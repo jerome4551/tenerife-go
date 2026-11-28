@@ -460,7 +460,8 @@
           if (a === 'rep' || (a && a.rep != null)) {
             if (desdeBusto) { d.aPostura(d.inicio, 0); d.cuadro(0.001, true); }
             if (d.modo !== 'rep') { d.aRep(desdeBusto ? 0 : 0.6); if (a.rep != null) d.tau = a.rep; }
-            yo.repVisible = true; yo.chipRep.classList.toggle('tgv-oculto', !d.reps);
+            /* la cuenta de repeticiones no sale en lo que no se cuenta (una carrera: sinCuenta) */
+            yo.repVisible = !yo.co.sinCuenta; yo.chipRep.classList.toggle('tgv-oculto', !d.reps || !yo.repVisible);
           } else if (a && a.sec) {
             if (desdeBusto || !d.E) { d.aPostura(a.desde || d.inicio, 0); d.cuadro(0.001, true); }
             d.aSecuencia(a.sec, a.desde);

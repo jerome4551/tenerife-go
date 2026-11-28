@@ -470,14 +470,18 @@
         return sobre(P, { pd: { a: [t[0] - 3.5, t[1] + 6.5, t[2] - 9.5], polo: [-0.5, 0, 1] }, td: { tob: 34 } });
       };
       var d = sobre(brazos, { pel: [0, PIE + ALTO_E - 0.4, Z_PIE], p: enBorde(9, 0) }), a = en(0), b = en(40);
+      /* (28-11-2026) el pie que se cruza por detrás del otro tobillo (y el que vuelve al borde) se levanta primero del escalón, de plano
+         (d1), con los dos tobillos clavados a ese camino: de un tirón y suelto, la punta bajaba antes de salir y atravesaba el canto
+         (3,6 cm). Los tiempos de cada paso son los de antes */
+      var d1 = sobre(brazos, { pel: [1.5, PIE + ALTO_E - 0.6, Z_PIE], pi: enBorde(9, 0), pd: { a: [-9, ALTO_E + D.tobillo + 10, Z_PIE - 6], polo: [-0.2, 0, 1] }, td: { punta: [-0.03, -0.12, 0.992], arriba: [0, 0.992, 0.12] } });
       return {
         vista: [[100, 10], [150, 14]], rastro: 'tli', esfuerzo: [0, 1], clavos: ['ti'],
         material: [ESCALON],
-        posturas: { d: d, a: a, b: b, a2: refleja(a), b2: refleja(b) },
+        posturas: { d: d, d1: d1, a: a, b: b, d2: refleja(d1), a2: refleja(a), b2: refleja(b) },
         inicio: 'a', encuadra: ['d'],
         rep: [['b', 1.3, 'suave'], ['b', 0.55], ['a', 1.8, 'freno'], ['a', 0.35]],
-        pasos: [{ sec: [['d', 0.5, null, T2], ['a', 1.3, 'suave', ['ti']]], desde: 'd' }, 'rep',
-                { sec: [['b', 0.4, null, ['ti']], ['a', 1.5, 'freno', ['ti']], ['d', 0.6, 'suave', ['ti']], ['a2', 0.7, 'suave', ['td']], ['b2', 1.2, 'suave', ['td']]], desde: 'b' }]
+        pasos: [{ sec: [['d', 0.5, null, T2], ['d1', 0.55, 'entra', T2], ['a', 0.75, 'sale', T2]], desde: 'd' }, 'rep',
+                { sec: [['b', 0.4, null, ['ti']], ['a', 1.5, 'freno', ['ti']], ['d1', 0.3, 'entra', T2], ['d', 0.3, 'sale', T2], ['d2', 0.3, 'entra', T2], ['a2', 0.4, 'sale', T2], ['b2', 1.2, 'suave', ['td']]], desde: 'b' }]
       };
     })();
     /* con una mancuerna en una mano: la otra mano se apoya de plano en la pared, que queda delante, justo pasado el escalón (la muñeca, a
@@ -526,6 +530,8 @@
     function bloque(madera, ancho) { return ['escalon', { med: [ancho || 70, BLOQUE, 24], en: [0, Z_TOB + 12 - 3 + 12], madera: madera }]; }
     function pieEnBloque(x, talon) { return { suelo: [x, Z_TOB], abre: 4, alto: BLOQUE, talon: talon, polo: [0.1, 1, 0.4] }; }
     function pieEnSuelo(x, z, talon) { return { suelo: [x, z == null ? 30 : z], abre: 5, talon: talon || 0, polo: [0.1, 1, 0.4] }; }
+    /* el pie que va del suelo al bloque (o vuelve), en el aire: por encima del borde y de plano (28-11-2026) */
+    var PIE_AL_BLOQUE = { a: [12, BLOQUE + D.tobillo + 5, 31], polo: [0.1, 1, 0.4] }, PIE_PASA = { punta: [0.07, -0.05, 0.996], arriba: [0, 0.999, 0.05] };
     function sentadoEn(inc, extra) { return sobre({ pel: [0, 55, 0], giro: [0, inc, 0], cab: [-inc * 0.5, 0, 0] }, extra || {}); }
     /* y en un banco bajo (35 cm), con los pies en el suelo: la cadera queda a la altura de las rodillas y la espinilla a plomo, que es como
        las rodillas hacen ángulo recto con los pies planos (en el banco de 44, a Jérôme los muslos le bajan hacia las rodillas) */
@@ -542,13 +548,16 @@
         return conAgarre(P, [G, c[1], c[2]], [1, 0.2, -0.8]);
       };
       var s = con2({ p: pieEnSuelo(12, 28) }), f1 = con2({ pi: pieEnBloque(12, 0), pd: reflejo(pieEnSuelo(12, 28)) }), n = con2({ p: pieEnBloque(12, 0) });
+      /* (28-11-2026) cada pie pasa al bloque por el aire, por encima de su borde (f0, f2), con los dos tobillos clavados a ese camino: del
+         suelo al bloque de un tirón, y con ese pie suelto, la punta atravesaba la esquina del bloque (4 cm). Los tiempos, los de antes */
+      var f0 = con2({ pi: PIE_AL_BLOQUE, ti: PIE_PASA, pd: reflejo(pieEnSuelo(12, 28)) }), f2 = con2({ pi: pieEnBloque(12, 0), pd: reflejo(PIE_AL_BLOQUE), td: reflejo(PIE_PASA) });
       return {
         vista: [[70, 10], [26, 16]], rastro: 'tli', esfuerzo: [0, 1], clavos: T2,
         material: [BANCO_DETRAS, bloque(true), ['barra', { largo: 150, discos: 13 }]],
-        posturas: { s: s, f1: f1, n: n, a: con2({ p: pieEnBloque(12, -15) }), b: con2({ p: pieEnBloque(12, 34) }) },
+        posturas: { s: s, f0: f0, f1: f1, f2: f2, n: n, a: con2({ p: pieEnBloque(12, -15) }), b: con2({ p: pieEnBloque(12, 34) }) },
         inicio: 'a', encuadra: ['s'],
         rep: [['b', 1.6, 'suave'], ['b', 0.4], ['a', 1.9, 'freno'], ['a', 0.4]],
-        pasos: ['s', { sec: [['f1', 0.8, 'suave', ['td']], ['n', 0.8, 'suave', ['ti']]], desde: 's' }, 'rep']
+        pasos: ['s', { sec: [['f0', 0.45, 'entra'], ['f1', 0.35, 'sale'], ['f2', 0.4, 'entra'], ['n', 0.4, 'sale']], desde: 's' }, 'rep']
       };
     })();
     /* con mancuernas: la parte delantera de los pies, en el borde de un escalón bajo; coloca las mancuernas de pie sobre las rodillas (hasta
@@ -578,13 +587,16 @@
          el mismo sitio, la coge la derecha (x2) */
       var medio = [0, 82, 27], centro = sentadoEn(10, { p: pieEnSuelo(13, 27), m: DE_PIE_EN_MANO });
       var x = conAgarre(conAgarre(centro, medio, [1, -0.6, -0.6], 'bi'), medio, [-1, -0.6, -0.6], 'bd');
+      /* (28-11-2026) el pie que deja el bloque, y el que va a él, pasa por el aire por encima de su borde (sx, sx2: con las manos ya en
+         el centro), con los dos tobillos clavados a ese camino: de un tirón y suelto, la punta atravesaba la esquina del bloque (4 cm) */
+      var sx = sobre(x, { pi: PIE_AL_BLOQUE, ti: PIE_PASA }), sx2 = sobre(x, { pd: reflejo(PIE_AL_BLOQUE), td: reflejo(PIE_PASA) });
       return {
         vista: [[62, 10], [-30, 16]], rastro: 'tli', esfuerzo: [0, 1], clavos: T2,
-        material: [BANCO_DETRAS, bloque(true), ['mancuernas', { lado: 'i', otra: 'd', reposo: {}, reposoEn: ['x2', 's2', 'b2'] }]],
-        posturas: { s: s, a: a, b: b, x: x, x2: x, s2: alReves(0), b2: alReves(34) },
+        material: [BANCO_DETRAS, bloque(true), ['mancuernas', { lado: 'i', otra: 'd', reposo: {}, reposoEn: ['x2', 'sx2', 's2', 'b2'] }]],
+        posturas: { s: s, a: a, b: b, sx: sx, x: x, x2: x, sx2: sx2, s2: alReves(0), b2: alReves(34) },
         inicio: 'a', encuadra: ['s'],
         rep: [['b', 1.6, 'suave'], ['b', 0.35], ['a', 1.9, 'freno'], ['a', 0.35]],
-        pasos: ['s', 'rep', { sec: [['s', 0.5, 'suave'], ['x', 0.9, 'suave', []], ['x2', 0.05, null, []], ['s2', 0.9, 'suave', []], ['b2', 1.3, 'suave']], desde: 'a' }]
+        pasos: ['s', 'rep', { sec: [['s', 0.5, 'suave'], ['sx', 0.45, 'entra'], ['x', 0.45, 'sale'], ['x2', 0.05, null], ['sx2', 0.45, 'entra'], ['s2', 0.45, 'sale'], ['b2', 1.3, 'suave']], desde: 'a' }]
       };
     })();
     /* sin peso: sentado, con las rodillas en ángulo recto y los pies en el suelo; sube los talones cargando el peso sobre la base de los
@@ -726,13 +738,17 @@
       var enEsc = { suelo: [10, 26], abre: 2, alto: ALTO_E, polo: [0, 0.2, 1] }, atras = { suelo: [-10, -8], abre: 4 };
       var s = sobre(cintura, { pel: [0, PIE, -8], pi: { suelo: [10, -8], abre: 4 }, pd: atras });
       var a = sobre(cintura, { pel: [0, PIE - 2, 3], pi: enEsc, pd: atras }), b = sobre(cintura, { pel: [0, 81.7, 14.8], giro: [0, 4, 0], pi: enEsc, pd: atras });
+      /* (28-11-2026) el pie que sube al escalón, y el que baja de él, pasa por el aire por delante del canto (r), con los dos tobillos
+         clavados a ese camino: de la postura de abajo a la de arriba de un tirón, y con ese pie suelto, la zapatilla atravesaba el
+         escalón (la punta, hasta 14 cm dentro). Los tiempos de cada paso son los de antes */
+      var r = sobre(cintura, { pel: [-1.5, PIE - 0.6, -6.5], giro: [0, 2, 0], pd: atras, pi: { a: [10, ALTO_E + 14, -4], polo: [0.05, 0.2, 1] }, ti: { punta: [0.03, -0.06, 0.998], arriba: [0, 0.998, 0.06] } });
       return {
         vista: [[96, 10], [40, 14]], isometrico: 'b', clavos: T2,
         material: [['escalon', { med: [86, ALTO_E, 40], en: [0, 36] }]],
-        posturas: { s: s, a: a, b: b, a2: refleja(a), b2: refleja(b) },
+        posturas: { s: s, r: r, a: a, b: b, r2: refleja(r), a2: refleja(a), b2: refleja(b) },
         inicio: 's', encuadra: ['b'],
-        pasos: [{ sec: [['s', 0.5], ['a', 1.3, 'suave', ['td']]], desde: 's' }, { sec: [['b', 2.0, 'suave']], desde: 'a' },
-                { sec: [['b', 0.5], ['a', 0.8, 'suave'], ['s', 0.8, 'suave', ['td']], ['a2', 0.9, 'suave', ['ti']], ['b2', 1.4, 'suave']], desde: 'b' }]
+        pasos: [{ sec: [['s', 0.5], ['r', 0.6, 'entra'], ['a', 0.7, 'sale']], desde: 's' }, { sec: [['b', 2.0, 'suave']], desde: 'a' },
+                { sec: [['b', 0.5], ['a', 0.8, 'suave'], ['r', 0.4, 'entra'], ['s', 0.4, 'sale'], ['r2', 0.45, 'entra'], ['a2', 0.45, 'sale'], ['b2', 1.4, 'suave']], desde: 'b' }]
       };
     })();
     /* con toalla, sentado en el suelo: una pierna estirada (la otra, recogida, con el pie en el suelo) y una toalla por la planta del pie, con

@@ -293,16 +293,28 @@
       rep: bajaSube('b', 'a', [1.8, 0.3, 1.3, 0.5]),
       pasos: ['sop', { sec: [['arr', 0.9, 'suave', ['mi@1:34', 'md@1:-34']], ['p1', 0.7, 'suave', ['mi@1:34', 'md@1:-34', 'ti']], ['a', 0.7, 'suave', ['mi@1:34', 'md@1:-34', 'td']]], desde: 'sop' }, 'rep', { rep: 2.1 }]
     };
-    /* el escalón: sube un pie, sube el otro; baja; y cambia de pierna */
-    var arribaE = 20, zE = 36;
+    /* el escalón: sube un pie, sube el otro; baja; y cambia de pierna.
+       (28-11-2026) Cada pie sube casi a plomo por delante del canto y le pasa por encima (r1: el primero; u2: el segundo, con el cuerpo
+       ya sobre la pierna de arriba), con los dos tobillos clavados a ese camino. Antes iba de la postura de abajo a la de arriba de un
+       tirón y con ese pie suelto: la zapatilla atravesaba la esquina del escalón (la punta, hasta 15 cm dentro). El primer pie tarda
+       0,6 s en levantarse (y 0,3 en posarse): al entrar en la repetición desde parado, el Director pasa 0,6 s mezclando lo que había con
+       lo que viene, y en ese rato el pie tiene que ir en línea recta (si ya fuera hacia el escalón, la mezcla lo metería en él). Lo
+       demás dura lo de antes (1 s la subida, 1,1 s la bajada) */
+    var arribaE = 20, zE = 36, T2_ESC = ['ti', 'td'];
     var enSuelo = { suelo: [10, 0], abre: 5 }, enEsc = { suelo: [10, zE], abre: 5, alto: arribaE };
+    var PIE_SUBE = { punta: [0.07, -0.06, 0.996], arriba: [0, 0.998, 0.06] };
     var p1 = { pel: [0, PIE + 1, 9], giro: [0, 8, 0], pi: enEsc, pd: reflejo(enSuelo) };
+    var r1 = { pel: [-1.5, PIE - 0.5, 1.5], giro: [0, 3, 0], pd: reflejo(enSuelo), pi: { a: [10, arribaE + 14, 1], polo: [0.08, 0.2, 1] }, ti: PIE_SUBE };
+    var u2 = { pel: [1.5, PIE + arribaE - 10, 25], giro: [0, 12, 0], cab: [-6, 0, 0], pi: enEsc, pd: { a: [-10, arribaE + 15, 1.5], polo: [-0.08, 0.2, 1] }, td: reflejo(PIE_SUBE) };
+    var subeBaja = function (r, p) {
+      return [[r, 0.6, 'entra'], [p, 0.3, 'sale'], ['u' + r, 0.55, 'entra'], ['arr', 0.45, 'sale'], ['arr', 0.3],
+              ['u' + r, 0.5, 'entra'], [p, 0.6, 'sale'], [r, 0.3, 'entra'], ['a', 0.3, 'sale'], ['a', 0.25]];
+    };
     COREO['subida-escalon'] = {
-      vista: [98, 34], rastro: 'pel', esfuerzo: [1, 7],
+      vista: [98, 34], rastro: 'pel', esfuerzo: [2, 3, 12, 13], clavos: T2_ESC,
       material: [['escalon', { med: [86, arribaE, 40], en: [0, zE + 4] }]],
-      posturas: { a: { p: enSuelo }, p1: p1, q1: refleja(p1), arr: { pel: [0, PIE + arribaE, zE], p: enEsc } },
-      rep: [['p1', 0.6, 'suave', ['td']], ['arr', 1.0, 'empuje', ['ti']], ['arr', 0.3, null, ['ti', 'td']], ['p1', 1.1, 'freno', ['ti']], ['a', 0.6, 'suave', ['td']], ['a', 0.25, null, ['ti', 'td']],
-            ['q1', 0.6, 'suave', ['ti']], ['arr', 1.0, 'empuje', ['td']], ['arr', 0.3, null, ['ti', 'td']], ['q1', 1.1, 'freno', ['td']], ['a', 0.6, 'suave', ['ti']], ['a', 0.25, null, ['ti', 'td']]],
+      posturas: { a: { p: enSuelo }, r1: r1, p1: p1, ur1: u2, r2: refleja(r1), q1: refleja(p1), ur2: refleja(u2), arr: { pel: [0, PIE + arribaE, zE], p: enEsc } },
+      rep: subeBaja('r1', 'p1').concat(subeBaja('r2', 'q1')),
       pasos: ['a', 'rep', 'rep']
     };
     /* contra la pared: la espalda resbala por ella */

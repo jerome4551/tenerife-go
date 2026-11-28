@@ -21,7 +21,7 @@ vectorial que se mueve dentro de la app. Aquí están sus fuentes; lo que la app
 | `src/20-figura.js` | la cámara y el cuerpo, dibujado por masas a tres tintas: torso, brazos y piernas, manos con dedos, zapatillas que se doblan, el brillo de los músculos |
 | `src/30-cabeza.js` | la cabeza, con volumen: gira de verdad (ya no son tres dibujos). Las caras, la mirada y el tupé, que va un instante detrás |
 | `src/40-escenario.js` | la escena: el orden de pintado, la sombra, los tres decorados (fuera, calistenia, gimnasio; día y noche) |
-| `src/50-material.js` | barra (y la barra Z), mancuernas, pesa rusa, banco, banco predicador, soporte, barra de dominadas, escalón, pared, polea, toallas, banda elástica, poste, las máquinas y el multipower, el fitball, el disco, el balón medicinal, la cinta de suspensión, las anillas, la rueda… |
+| `src/50-material.js` | barra (y la barra Z), mancuernas, pesa rusa, banco, banco predicador, soporte, barra de dominadas, escalón, pared, polea, toallas, banda elástica, poste, las máquinas y el multipower, el fitball, el disco, el balón medicinal, la cinta de suspensión, las anillas, la rueda, la pista (el suelo que pasa bajo quien corre sin moverse del sitio) y la escalera… |
 | `src/55-vida.js` | lo que le da vida: respira, llega por partes, cabecea al frenar, reparte el peso, acompaña con la mano al hablar |
 | `src/60-director.js` | interpreta una coreografía: repetición, secuencias, lo clavado, la estela, los avisos, el encuadre; y los gestos del presentador |
 | `src/70-coreografias.js` | **las coreografías**, una por ejercicio: el bloque 1 (los 40 más conocidos de los 12 grupos) y las ayudas comunes (`tabla`, `bajaSube`, `aLosLados`, las manos; y las de cualquier bloque: `conAgarre`, `estirado`, `inclinado`, `colgando`, `anteTronco`, `cuelga`/`activo`, `barraD`, `manoHacia`, `deTalon`, `enPunta`, `enSuMuslo`, `pieSobreSuelo`…) |
@@ -41,6 +41,7 @@ vectorial que se mueve dentro de la app. Aquí están sus fuentes; lo que la app
 | `src/7e-accesorios.js` | las coreografías del bloque 15: **con cinta de suspensión, fitball, disco, balón medicinal, anillas y rueda** (37, de todos los grupos), por material (el disco: la sentadilla, la elevación frontal, el curl invertido, la pinza y la sissy; el balón medicinal: los dos lanzamientos y la rotación sentado; el fitball: el puente, los dos curls femorales, el crunch, la extensión lumbar, el encogimiento de rodillas, la pica, las dos flexiones y el curl sentado; la flexión sobre balón y la lastrada; las dominadas lastradas; la rueda y los dos rollouts con barra; las anillas: los fondos y el soporte; y la cinta de suspensión: de cara al anclaje, los remos, los cuatro curls y la sentadilla, y de espaldas, el press, la extensión de tríceps, los fondos y la flexión con los pies en los estribos) |
 | `src/7f-estiramientos.js` | las coreografías del bloque 16: **estiramientos sin material** (30, de cuello, espalda alta, hombros, pecho, dorsal y brazos), por cómo se colocan (de pie: el pecho con las manos a la espalda, los brazos arriba, el costado, los codos con las manos en la nuca, la espalda alta, el giro de cabeza, los omóplatos, las tijeras, los círculos de codos y de muñecas, las letras T-L e Y-W, la marcha de dedos, la oración invertida y los giros de muñeca; en el suelo: los dos perros boca abajo, los antebrazos a cuatro patas, enhebrar la aguja, la rotación con la mano en la nuca y la postura del niño hacia un lado; en la pared: subir las manos, la espalda con las manos en la pared, los hombros de espaldas a ella, el durmiente y el barrido circular; tumbado y sentado: el libro abierto, la rotación de hombros, el abrazo y la zancada baja con rotación) |
 | `src/7g-estiramientos-piernas.js` | las coreografías del bloque 17: **estiramientos sin material de tronco, cadera y piernas** (41), por cómo se colocan (de pie, el tronco: de puntillas con los brazos arriba, la extensión con las manos en las caderas, las dos inclinaciones laterales, el desplazamiento lateral, la rotación con los brazos cruzados, los círculos de cadera, la flexión y alcance, el molino y las dos rotaciones con un pie atrás; de pie, las piernas: los isquiotibiales con el talón adelantado y desde cuclillas, la patada al frente, el flexor de la cadera y las zancadas con giro, lateral y lateral con rotación; con una pared o un escalón: la banda iliotibial, los aductores y el gemelo; de rodillas: el tobillo y la cadera con giro; boca arriba: el flexor de la cadera, la rodilla al lado, la mariposa, la báscula pélvica, las dos torsiones y los isquiotibiales con el talón en la pared; en el suelo: el glúteo sentado, el 90/90, la paloma, la plancha con la cadera abajo y arriba y el perro con una pierna elevada; y caminando: abrazando la rodilla, con el tobillo y la rodilla al pecho, estirando el cuádriceps, abrir y cerrar la puerta y la patada con la pierna recta) |
+| `src/7h-piernas-sin-material.js` | las coreografías del bloque 18: **sin material, cuádriceps e isquiotibiales** (33), por cómo se hacen (corriendo o andando sin moverse del sitio, con el suelo pasando por debajo: la carrera continua, el sprint largo, cuesta abajo, los progresivos, el trote con arrancada, el fartlek, la carrera lanzada, por sendero, la marcha en el sitio, el skipping B y la marcha B, la salida por caída, el sprint corto, las aceleraciones, de espaldas, el sprint de ida y vuelta tocando el suelo, agachado, y andar sobre obstáculos; de pie: las tres sentadillas —con alcance al suelo y subida de puntillas, con flexión de tronco y con los brazos en Y—, los toques de talón, el curl femoral con curl de brazos, el guerrero I, el saltador alto y los saltos en diagonal; el escalón: la subida con elevación de rodilla y el impulso a una pierna; la escalera: subir y bajar con la barandilla, el sprint, de dos en dos y el salto desde el primer escalón; y en la arena, el cangrejo) |
 | `src/80-reproductor.js` | el vídeo: cabecera, un tramo por paso, cierre; los mandos; la voz (y qué voz); sus textos (11 idiomas) |
 | `src/85-lienzo.js` | Samsung Internet: el dibujo en un canvas que copia el SVG, porque su modo oscuro repinta los SVG (el mismo arreglo que el del tour, en `modulos/guia.js`; 12 de noviembre de 2026) |
 | `src/90-huellas.js` | lo escribe `construir.py`: la huella de los pasos con los que se hizo cada coreografía (todas; al motor van las del bloque 1 y a cada trozo, las suyas) |
@@ -176,7 +177,10 @@ llega a su sitio tan estirado como en las posturas: abajo, «Lo tenso»), `picad
 encuadre, corrido eso en las dos vistas, en px de los 400 del dibujo: en un pino, la cabeza y las manos caen justo
 bajo los rótulos de los músculos, y con `corre: [50, 0]` quedan a su derecha), `sobreManos: true` (anda sobre las
 manos: el tronco no va un instante detrás de la cadera, que es lo que hace «la vida» en los demás; con los brazos
-estirados y las manos clavadas, esa demora las dejaba fuera de alcance. Lo lleva el pino contra la pared).
+estirados y las manos clavadas, esa demora las dejaba fuera de alcance. Lo lleva el pino contra la pared), `sinDemora: true`
+(lo mismo, dicho por lo que hace: lo llevan las carreras con pasos cortos y giros, donde esa demora giraba las piernas que
+no van clavadas) y `sinCuenta: true` (no se cuentan repeticiones: en una carrera continua, cada vuelta de la repetición es
+una zancada).
 
 Los clavos: `'ti'` (el tobillo, donde esté), `'mi@0:28'` (la mano al agarre del material 0, a 28 cm
 del centro), `'mi=x,y,z'` (a un punto).
@@ -208,6 +212,15 @@ movimiento se quedaba a medias en más de la mitad de los vídeos.
 La repetición no vuelve a empezar de un paso `'rep'` al siguiente: sigue por donde iba. `{ rep: 2.1 }` solo cuenta
 cuando se llega a ese paso desde una postura o una secuencia (o saltando a él con los mandos).
 
+**La repetición sale de la postura de `inicio`, y tiene que acabar en ella.** Al repetirse, el primer tramo parte de
+`inicio`: si la última postura de `rep` es otra y no está donde ella, en cada vuelta hay un cuadro en que Jérôme salta de
+la una a la otra. Cuando el vídeo empieza en otra postura (sentado, antes de levantar la cadera; de pie, antes de echar a
+andar), esa va en el primer paso (`pasos: ['sen', { sec: […], desde: 'sen' }, 'rep']`) y en `encuadra`, e `inicio` sigue
+siendo la de la repetición. Lo mide `pruebas/movimiento.js` (bloque 18: abajo).
+
+**Un vídeo hecho solo de secuencias** (sin `rep`) se encuadra con la postura de `inicio` y nada más: las demás hay que
+decírselas con `encuadra` (en `7h`, `unasCuantas(P)`: una de cada tres).
+
 ## Los bloques
 
 Los ejercicios se hacen por bloques, y cada bloque nuevo va en su trozo `7x` (`construir.py` apunta la huella de los
@@ -215,7 +228,7 @@ pasos de cada ejercicio y saca cada `7N`, de `71` en adelante, a su fichero de `
 catálogo tenía hasta el 13-11-2026, y las cuentas de la tabla («quedan N») son sobre esos 533. Desde ese día el catálogo
 crece con ejercicios para casa y fuera (950 fichas el 13-11, 958 el 14-11): los que pasan de aquellas 533 (botellas, silla,
 mochila, toalla, mesa, aparatos biosaludables…) van en los bloques 16 en adelante; los primeros, los que no piden
-material (16 y 17).
+material (16 a 21).
 
 | bloque | trozo | qué |
 |---|---|---|
@@ -236,6 +249,7 @@ material (16 y 17).
 | 15 | `7e-accesorios.js` | con cinta de suspensión (11), fitball (10), disco (7), balón medicinal (4), anillas (2) y rueda o barra que rueda (3), de todos los grupos: 37. Con él, **534 con vídeo: las 533 primeras, todas** (y la rotación externa con bufanda, de las nuevas) |
 | 16 | `7f-estiramientos.js` | estiramientos sin material (o con una pared), de las fichas nuevas: 30 (cuello, espalda alta, hombros, pecho, dorsal y brazos). Con él, **564 con vídeo** |
 | 17 | `7g-estiramientos-piernas.js` | estiramientos sin material (o con una pared, un escalón, una esterilla o un cojín) de tronco, cadera y piernas, de las fichas nuevas: 41. Con él, **605 con vídeo** |
+| 18 | `7h-piernas-sin-material.js` | sin material (o con un escalón, una escalera o unas cajas de zapatos), de las fichas nuevas: cuádriceps (28) e isquiotibiales (5), 33. Con él, **638 con vídeo** |
 
 En un trozo de bloque, los ejercicios van **por familias**, con una función por familia (en `71-pecho.js`:
 `tumbado(inclinación)`, `brazo(inclinación, desde el hombro)`, `pressMancuernas`, `pressBarra`, `aperturas`, `cruce`,
@@ -640,6 +654,110 @@ una pierna (38 cm) de la rodilla: con medio centímetro de menos, la rodilla sal
 - **El material** (abajo): un cojín es una `esterilla` gruesa y corta; y la `pared` puede verse de canto (`grueso`, `alto`) y
   tapar de verdad lo que tiene detrás (`tapa: true`): la esquina de un muro, con una pierna a cada lado.
 
+### Lo que salió en el bloque 18 (28 de noviembre de 2026)
+
+- **Correr sin moverse del sitio** (`7h-piernas-sin-material.js`). Jérôme no cruza la pantalla: corre o anda en el sitio y lo que
+  pasa es el suelo (el material `pista`, abajo: piedrecillas, sus huellas, unas rayas, una cuesta, unas cajas). Las posturas no
+  se escriben: salen de una cuenta.
+  - **Un estilo** es una lista de números: la velocidad (`v`), dónde cae el pie por delante de la cadera (`a`) y de dónde
+    despega por detrás (`b`), el vuelo (`tf`; negativo, los dos pies en el suelo: andar), cuánto cede la rodilla al caer, a medio
+    apoyo y al despegar (`kL`, `kM`, `kO`), el talón (`thL`, `thM`, `thO`), por dónde pasa el pie en el aire (`w1`… `yf`), la
+    inclinación (`lean`), los brazos (`aF`, `aB`, `cF`, `cB`), hacia dónde mira (`rum`)… De un estilo a otro se pasa mezclando
+    los números (`estilo(base, cambios)`, `entreEstilos`): `TROTE`, `RAPIDO`, `SUAVE`, `VIVO`, `ANDA`, `FRENA`, `QUIETO`,
+    `ARRANCA`, `EN_SITIO`, `ATRAS`, `AGACHADO`, `DE_LADO`…
+  - **`ritmo(claves)`** reparte los pasos en el tiempo: `claves` es `[[segundo, estilo], …]`, y una carrera que cambia de
+    ritmo es una lista de claves. **`carrera(plan)`** saca una postura cada 0,05 s: el pie que pisa va clavado a su huella, que
+    retrocede con el suelo; la cadera, a la altura que deja la pierna de apoyo (en el aire, la de un salto; y nunca más alta de
+    lo que da de sí una pierna estirada, pise o vaya por el aire); el pie libre, por los puntos de su estilo; los brazos, con la
+    zancada.
+  - **`vuelta(claves)`**: una repetición que se repite. Con una sola clave, dos o cuatro zancadas iguales (la carrera
+    continua, la marcha en el sitio); con varias, una historia (trotar, arrancar, frenar, andar…) que tiene que acabar en el
+    estilo en que empieza. **`tramo(o)`**: de parado a parado, o desde una postura con los pies ya plantados (`pies`): las
+    salidas, los sprints, el ir y volver (`sentido: -1`, `origen`), con su paso atrás si hace falta (`atras`).
+  - **Tres maneras de montar el vídeo.** Una repetición larga (la carrera continua y las historias), con
+    `pasos: [{ rep: 0 }, { rep: 8.4 }]` y **cada parte de la historia durando lo que su texto en castellano**: de un paso `rep`
+    al siguiente la repetición sigue por donde iba, y si la parte dura otra cosa, el texto habla de lo que ya pasó (la carrera
+    lanzada: 9,5 s de carrerilla, 7,2 s lanzado y 4,4 s para frenar y andar). O secuencias que empiezan y acaban en una postura
+    quieta (de pie, en la salida, con la mano en el suelo), cada una con su `dura`. O una repetición que va de parado a parado
+    (la salida por caída).
+  - **Lo que hubo que afinar, y vale para la próxima.** Tras despegar, la pierna no se estira más (un punto de paso justo
+    detrás del despegue); el codo se dobla hacia donde va el brazo (si no, «ala de pollo» en lo alto del braceo), y con el
+    brazo por detrás el antebrazo no se mete hacia dentro; de correr a andar hay que pasar por un estilo de frenada (con el
+    vuelo a cero y todavía deprisa, la rodilla da un `pico`); la zapatilla sigue doblada un instante tras despegar (plana, la
+    punta barre el suelo); el primer paso desde parado va derecho al frente; al andar, la rodilla cede antes de despegar
+    (`kO: 40`: si no, la cadera baja 2 cm de golpe cuando pisa el otro pie); para acabar de pie, la velocidad llega a cero
+    antes del penúltimo paso y los dos últimos se quedan (`hasta: Infinity`, `queda: [x, z]`); y con pasos cortos y giros,
+    `sinDemora`.
+- **La repetición sale de `inicio`** (arriba, «Una coreografía»). Andar sobre obstáculos empezaba de pie (`inicio: 'de'`) y su
+  repetición acababa a medio paso: en cada vuelta, un cuadro con los pies juntos, de 35 cm en un tobillo. No lo veía nada: el
+  límite de un pie es 36 cm por cuadro, y eran dos cuadros seguidos (ida y vuelta), así que tampoco era un `pico`.
+  **`pruebas/movimiento.js` mide ahora lo que hay de la última postura de la repetición a la de inicio** (1,5 cm como mucho) y
+  sale con 1 si se pasa. De las 638, ninguna.
+- **Las manos «casi reflejadas»** (`pruebas/espejos.js`). Una carrera hecha con cuentas trae cientos de posturas que son casi
+  el reflejo de otras (dos instantes de una zancada, con el ritmo cambiando): el esqueleto casa a menos de 0,35 cm y por eso
+  contaban como pareja, pero las yemas quedaban a 0,4 cm sin que la mano estuviera mal, y el control salía en rojo. A lo que se
+  apartan las yemas se le descuenta ahora 2,5 veces lo que no casa el esqueleto; en las parejas escritas a mano, que casan del
+  todo, la medida es la de siempre.
+- **Una escalera de verdad** (el material `escalera`, abajo). Aquí sí va de abajo arriba: no pasa el suelo, pasa él. Las
+  posturas se dicen en el marco de quien anda (`andando(cara, q)`: `f`, hacia delante; `cara`, 1 si sube y −1 si baja de cara a
+  la bajada) y cada pie va clavado a su camino. Subiendo (`subirAndando`), el pie se levanta a plomo antes de avanzar (la punta
+  queda a 3 cm de la contrahuella: si saliera hacia delante, daría en ella), pasa por encima del canto y pisa; bajando
+  (`bajarAndando`), cruza el canto con la punta hacia abajo y pisa el peldaño de abajo por su parte de delante, mientras la
+  pierna de apoyo cede; corriendo o de dos en dos (`zancadasArriba`), cae sobre la parte de delante del pie, empuja y, de dos en
+  dos, vuela. Arriba y abajo, la media vuelta en el sitio (`mediaGiro`). **Ningún control sabe dónde están los peldaños** (solo
+  el suelo de cada pie plantado, `alto`): que ningún pie atraviese uno se mide aparte, cuadro a cuadro, con la cuenta
+  `peldanos.js` de las herramientas de la nota 69 (abajo, «Los pies y lo que pisan»).
+- **La mano en la barandilla** (`m.barra`): el antebrazo tiene que **cruzar** la barra. Si va a lo largo de ella (el seno del
+  ángulo entre los dos, por debajo de 0,2), la mano deja de seguirla y gira de golpe (39° en un cuadro, bajando con la mano 22 cm
+  por delante). Se coge cerca del cuerpo (8 cm por delante de la cadera) y con el codo detrás.
+- **Unas cajas en la pista** (andar sobre obstáculos): pasan con el suelo, una entre cada dos huellas; el paso es más largo
+  (58 cm: caben la caja y el pie) y el pie sube pronto, pasa alto y baja tarde. Que no pise ninguna se mide con `cajas.js`
+  (herramientas): lo más cerca, 3,5 cm por encima.
+- **El brazo casi estirado y la mano que da tirones.** La palma sale de la bisagra del codo; con el codo a menos de unos 10°
+  (y la respiración quita otros tantos) no sabe hacia dónde mira y gira de golpe. Al balancear los brazos en un salto, el codo
+  va doblado 14° o más; en reposo, `aLosLados`; y los brazos que suben por delante hasta arriba (el guerrero I) llevan el mismo
+  codo (`polo`) de una postura a otra y el giro del antebrazo cerca del de la anterior (`cerca`, en `manoHacia`). Lo enseña el
+  freno de la mano (`freno.js`, herramientas): hay que pasarlo.
+- **Un vídeo de secuencias no se encuadra solo** (arriba): los sprints se veían bien de lado y, al girar, sin cabeza.
+- **Los pies y lo que pisan: el escalón, el cajón, la escalera, el banco.** `contactos.js` mide las zapatillas contra el suelo y
+  las paredes, y nada más: de un escalón solo sabe la altura a la que pisa el pie plantado (`alto`). Un pie que va del suelo al
+  escalón **de una postura a la otra, de un tirón**, corta la esquina por dentro, y eso no lo veía ningún control; en imagen se ve
+  poco (la zapatilla se pinta por delante). La cuenta `peldanos.js` (herramientas de la nota 69) lee del material los bultos
+  (`escalon`, `escalera` y, con `BANCOS=1`, el asiento de los bancos planos) y mide, en el vídeo cuadro a cuadro, lo que se mete
+  cada zapatilla. Pasada por los 638, salieron once vídeos de bloques anteriores con la punta entre 3 y 15 cm dentro (la subida
+  al escalón del bloque 1, el salto al cajón, las dominadas negativas, las elevaciones de talón en escalón y en bloque, dos
+  estiramientos en escalón, las subidas al banco, la Copenhague), uno más en el límite (el impulso alterno, 1 cm) y tres de
+  este bloque. Están todos arreglados, y la receta es siempre la misma:
+  - **el pie que sube se levanta primero, casi a plomo, por delante del canto** (una postura de paso con el tobillo dicho en el
+    aire: `pi: { a: [x, y, z] }` y `ti` con la punta y el empeine), **y solo después avanza**; el que baja, al revés;
+  - **con los dos tobillos clavados** en esos tramos (`['ti', 'td']`): clavado, el tobillo va en línea recta de una postura a
+    la siguiente; suelto, va por donde lo lleven los ángulos de la pierna, que suele ser primero hacia delante;
+  - la punta queda unos 17 cm por delante del tobillo: la postura de paso se pone con el tobillo a 18 o 19 cm del bulto;
+  - al despegar de un escalón, el tobillo del pie que empuja sigue clavado a su camino (suelto, se va primero hacia atrás y la
+    punta se arrastra por dentro de la tapa).
+  Hoy ninguna zapatilla se mete más de 1 cm en un escalón, un cajón, una escalera o el asiento de un banco plano (22 vídeos con
+  escalón o escalera; 101 con los bancos). **No es un control del repositorio**: es una cuenta que hay que pasar cuando un
+  bloque trae algo a lo que subirse.
+- **La mezcla al entrar en una repetición o en una secuencia.** Al pasar de una postura quieta a una repetición, el Director
+  tarda 0,6 s en mezclar lo que había con lo que viene (0,45 s si es una secuencia). Si en ese rato la repetición ya hace algo
+  que pide un camino exacto (levantar un pie y llevarlo a un escalón, despegar de un peldaño), el pie mezclado va por otro
+  sitio: a medio camino entre donde estaba y donde debería. **El primer tramo tiene que ser una línea recta desde la postura
+  de la que se viene y durar al menos lo que la mezcla** (o ser una pausa): en la subida al escalón el primer pie tarda 0,6 s
+  en levantarse, y en el salto desde el primer escalón se queda agachado 0,65 s antes de saltar (`{ rep: 0.7 }` entra ahí).
+- **Las piernas cruzadas.** En la carrera agachado, la vuelta acababa con un número par de pasos y los dos últimos caían
+  cambiados: de lado ante la raya, con el pie izquierdo donde tocaba el derecho y las piernas una dentro de otra. Tampoco lo
+  veía nada, y a tamaño de móvil parecía una postura abierta. Con un tramo que acaba de lado (`finales`), **el último paso es
+  el del pie que queda del lado hacia el que va**: el número de pasos (`n`) tiene que salir con ese pie. Lo mide `cruzadas.js`
+  (herramientas): en los 638, solo cruzan las piernas los que lo hacen adrede (la zancada cruzada, la paloma, la banda
+  iliotibial de pie…).
+- **La mano abierta junto al suelo** (`hueco`, en `contactos.js`, y es un control de la auditoría): una mano abierta, con la
+  palma hacia abajo, a menos de 6 cm del suelo y sin tocarlo, en una postura de la repetición o mantenida. La mano que va por
+  el aire en el paso del cangrejo sube 7,5 cm por eso. `mide.sh` (herramientas) lo lista.
+- **Las dos patadas con la pierna recta, del bloque 17, corregidas** (`7g-estiramientos-piernas.js`): caminando, el tronco va
+  erguido y es el brazo el que va hacia la punta del pie (antes se doblaba 36° por la columna para tocarla); de pie, la ficha
+  dice «se inclina desde la cintura», y eso hace, con la espalda recta (antes, 40° de columna: encorvado).
+- **El material** (abajo): la `pista` y la `escalera`.
+
 ## El material (`50-material.js`)
 
 `barra` (con discos; `z: true`, la barra Z; `una: 'i'`, la lleva una mano por el centro; `almohadilla: true`, con un rulo de goma
@@ -760,6 +878,21 @@ El material del bloque 15:
   asas (en los pies, los estribos). Cuelga de una `barra_dominadas` puesta de pórtico.
 - `anillas`: `{ alto, sep, z }`: cada aro, en su puño, y su cinta hasta su anclaje.
 - `rueda`: `{ radio }`: entre los dos puños, con su eje de mango.
+
+El material del bloque 18:
+
+- `pista`: el suelo que pasa bajo quien corre sin moverse del sitio. `{ av: { postura: [cm, s] } (lo andado y el tiempo en
+  cada postura: lo da la carrera), ciclo: [cm, s] (lo que mide una vuelta de la repetición), huellas: [[s, cm, x, ángulo], …]
+  (cada huella aparece cuando se pisa; las de las vueltas anteriores, siempre), rayas: [{ en, ancho, largo }], marcas: n |
+  [[cm, x, radio, 'piedra' | 'raiz'], …] (piedrecillas, que se repiten cada `periodo`), cuesta (grados: una rampa cuesta abajo,
+  con `alto`), cajas: [[cm, x, largo, ancho, alto], …] (unos obstáculos que pasan con el suelo y tapan lo que les queda
+  detrás) }`. No guarda nada de un cuadro a otro: dónde está el suelo sale de entre qué dos posturas va. Sin `av` se queda
+  quieta: vale para pintar una raya en la arena (el cangrejo).
+- `escalera`: unos peldaños macizos, el último más hondo (el rellano). `{ en: [x, z] (su pie: por donde empieza el primer
+  peldaño), sentido (1: sube hacia +z; −1, hacia −z), n (cuántos, con el rellano), huella (28), contra (17), ancho (110),
+  rellano (80), baranda (−1 | 1: a qué lado, en x), altoBaranda (86, por encima de la línea de los cantos), madera }`. Cada
+  peldaño tapa lo que le queda detrás, como el escalón: `tapa` es aquí una lista (`40-escenario.js`). El pie plantado en un
+  peldaño lleva su `alto`.
 
 ## Cómo se hace una
 

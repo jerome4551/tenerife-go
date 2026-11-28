@@ -15,7 +15,7 @@
         aplicar = N.aplicar, arco = N.arco, barraD = N.barraD, clavar = N.clavar, clavosB = N.clavosB, colgando = N.colgando,
         conAgarre = N.conAgarre, cuelga = N.cuelga, el = N.el, entre = N.entre, estirado = N.estirado, girar = N.girar, giroY = N.giroY,
         inclinado = N.inclinado, largo = N.largo, lejos = N.lejos, mas = N.mas, menos = N.menos, mezcla = N.mezcla, miraBarra = N.miraBarra,
-        por = N.por, refleja = N.refleja, resolver = N.resolver, sobre = N.sobre, tabla = N.tabla, une = N.une, unidad = N.unidad,
+        plano = N.plano, por = N.por, refleja = N.refleja, resolver = N.resolver, sobre = N.sobre, tabla = N.tabla, une = N.une, unidad = N.unidad,
         yColgado = N.yColgado;
   /* ───────────────────────── las coreografías: DORSAL (bloque 3) ─────────────────────────
      Las mismas reglas que en 70-coreografias.js: cada una sale de los pasos verificados de su ficha y no añade técnica
@@ -84,7 +84,10 @@
     /* solo la bajada: de un cajón, con un saltito, arriba; y de ahí, despacio, hasta colgar con los brazos estirados.
        (20-11-2026) El cajón, 16 cm más atrás: subido a él la barra le queda a la altura de la frente, y con el cajón justo debajo
        (como estaba) se quedaba de pie con la barra dentro de la cabeza (11 cm). Ahora espera detrás de ella, y de ahí salta arriba,
-       que también es detrás. En el cajón, los pies van clavados (al agacharse para saltar se le iban 2,5 cm) */
+       que también es detrás. En el cajón, los pies van clavados (al agacharse para saltar se le iban 2,5 cm).
+       (28-11-2026) Para volver al cajón desde abajo, primero posa los pies en él (ea: colgado aún, con las rodillas dobladas) y después
+       se pone de pie con los pies ya clavados. Antes iba de colgar a estar de pie de un tirón: las piernas se estiraban antes de que
+       subiera la cadera y los pies se hundían en el cajón (12 cm) */
     COREO['dominadas-negativas'] = (function () {
       var H = 60, ZC = -20, G = 28, T = clavosB(G).concat(['ti', 'td']);
       var recogidas = { p: { e: 4, z: 0, c: 96 }, t: { tob: 18 } };       /* las piernas dobladas hacia atrás: no tocan el cajón */
@@ -97,10 +100,13 @@
           e0: enCajon(H + D.pelvis - 11, { giro: [0, 4, 0], cab: [-10, 0, 0] }),
           b: sobre(arriba(G, 174), recogidas),
           b2: sobre(arriba(G, 174, { hom: [-3, -2.6] }), recogidas),
-          a: sobre(miraBarra(cuelga(G), -5, -12), recogidas)
+          a: sobre(miraBarra(cuelga(G), -5, -12), recogidas),
+          /* los pies vienen de atrás por encima del cajón, ya de plano (em), y se posan (ea) */
+          em: sobre(miraBarra(cuelga(G), -5, -12), { pi: { a: [10, H + 19, ZC - 8], polo: [0.1, 0.3, 1] }, pd: { a: [-10, H + 19, ZC - 8], polo: [-0.1, 0.3, 1] }, t: { punta: [0, -0.1, 0.995], arriba: [0, 0.995, 0.1] } }),
+          ea: sobre(miraBarra(cuelga(G), -5, -12), { p: { suelo: [10, ZC], alto: H, abre: 6, polo: [0.1, 0.3, 1] } })
         },
         inicio: 'b2', encuadra: ['e'],
-        rep: [['a', 4.4, 'freno'], ['a', 0.6], ['e', 0.9, 'suave'], ['e0', 0.4, 'suave', T], ['b2', 0.6, 'empuje'], ['b2', 0.8]],
+        rep: [['a', 4.4, 'freno'], ['a', 0.6], ['em', 0.24, 'entra', T], ['ea', 0.16, 'sale', T], ['e', 0.5, 'suave', T], ['e0', 0.4, 'suave', T], ['b2', 0.6, 'empuje'], ['b2', 0.8]],
         pasos: [{ sec: [['e', 1.5], ['e0', 0.45, 'suave', T], ['b', 0.6, 'empuje']], desde: 'e' }, 'b2', 'rep']
       };
     })();

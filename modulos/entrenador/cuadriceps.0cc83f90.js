@@ -377,21 +377,23 @@
 
     /* ── la subida al banco (44 cm; atravesado delante): sube una pierna, sube y lleva la otra a su lado; baja en el mismo orden (primero
        la que subió primero); y la siguiente repetición empieza con la otra pierna. El pie que sube o baja no va en línea recta: pasa por
-       delante del canto del banco, por encima de su tapa (u, v, x, y). carga: los brazos y lo que llevan; K: lo clavado de más ── */
+       delante del canto del banco, por encima de su tapa (u, v, x, y). carga: los brazos y lo que llevan; K: lo clavado de más.
+       (28-11-2026) De paso, el tobillo queda a 8 cm por delante de donde pisaba en el suelo (antes, a 15): con 15, la punta de la
+       zapatilla entraba por debajo del canto del asiento y lo atravesaba al subir (3,4 cm) ── */
     function subidaBanco(carga, K) {
       var H = 44, ZB = 40, ZA = ZB - 4, suelo = { suelo: [10, 0], abre: 5 }, arriba = { suelo: [10, ZA], abre: 5, alto: H, polo: [0.05, 0.2, 1] }, P = {}, k, T = T2.concat(K || []);
       var enAire = function (y, z, cae) { return { a: [10, y, z], polo: [0.05, 0.2, 1] }; };
       P.a = sobre(carga, { p: suelo });
       /* sube el pie izquierdo: en el aire, ante el canto (u); en el banco (p) */
-      P.u = sobre(carga, { pel: [-2.5, PIE - 0.6, 2], pi: enAire(H + D.tobillo + 7, 15), ti: alAire(4, 0.1), pd: reflejo(suelo) });
+      P.u = sobre(carga, { pel: [-2.5, PIE - 0.6, 2], pi: enAire(H + D.tobillo + 7, 8), ti: alAire(4, 0.1), pd: reflejo(suelo) });
       P.p = sobre(carga, { pel: [0, PIE - 1, 11], giro: [0, 9, 0], pi: arriba, pd: reflejo(suelo) });
       /* sube el cuerpo sobre la pierna izquierda; el pie derecho deja el suelo y sube ante el canto (v), y se posa al lado (arr) */
-      P.v = sobre(carga, { pel: [1.5, PIE + H - 9, ZA - 5], giro: [0, 7, 0], pi: arriba, pd: { a: [-10, H + D.tobillo + 7, 15], polo: [-0.05, 0.2, 1] }, td: alAire(-4, 0.1) });
+      P.v = sobre(carga, { pel: [1.5, PIE + H - 9, ZA - 5], giro: [0, 7, 0], pi: arriba, pd: { a: [-10, H + D.tobillo + 7, 8], polo: [-0.05, 0.2, 1] }, td: alAire(-4, 0.1) });
       P.arr = sobre(carga, { pel: [0, PIE + H, ZA], p: arriba });
       /* baja en el mismo orden: el pie izquierdo sale hacia atrás por encima del canto (x) y pisa el suelo (q); después baja el derecho (y) */
-      P.x = sobre(carga, { pel: [-1.5, PIE + H - 9, ZA - 5], giro: [0, 7, 0], pi: enAire(H + D.tobillo + 7, 15), ti: alAire(4, 0.1), pd: reflejo(arriba) });
+      P.x = sobre(carga, { pel: [-1.5, PIE + H - 9, ZA - 5], giro: [0, 7, 0], pi: enAire(H + D.tobillo + 7, 8), ti: alAire(4, 0.1), pd: reflejo(arriba) });
       P.q = sobre(carga, { pel: [0, PIE - 1, 11], giro: [0, 9, 0], pi: suelo, pd: reflejo(arriba) });
-      P.y = sobre(carga, { pel: [2.5, PIE - 0.6, 2], pi: suelo, pd: { a: [-10, H + D.tobillo + 7, 15], polo: [-0.05, 0.2, 1] }, td: alAire(-4, 0.1) });
+      P.y = sobre(carga, { pel: [2.5, PIE - 0.6, 2], pi: suelo, pd: { a: [-10, H + D.tobillo + 7, 8], polo: [-0.05, 0.2, 1] }, td: alAire(-4, 0.1) });
       var sube = [['u', 0.5, 'entra', T], ['p', 0.4, 'sale', T], ['v', 0.85, 'empuje', T], ['arr', 0.45, 'sale', T], ['arr', 0.35, null, T]];
       var baja = [['x', 0.5, 'entra', T], ['q', 0.85, 'freno', T], ['y', 0.5, 'entra', T], ['a', 0.45, 'sale', T], ['a', 0.3, null, T]];
       var otro = function (l) { return l.map(function (t) { return [t[0] === 'a' || t[0] === 'arr' ? t[0] : t[0] + '2', t[1], t[2], t[3]]; }); };
@@ -759,18 +761,23 @@
       /* a medio empuje: el pie rueda sobre su parte delantera y los brazos ya pasan por delante */
       P.m = { pel: [0, 76, -2], giro: [0, 24, 0], cab: [-19, 0, 0], p: abajo(20), b: { e: 2, z: 8, g: 0, c: 14 }, m: SUELTA };
       P.d = { pel: [0, PIE + q[1] - 3, q[0] + 7], giro: [0, 14, 0], cab: [-10, 0, 0], p: abajo(46), b: { e: 54, z: 7, g: 0, c: 18 }, m: SUELTA };
+      /* (28-11-2026) recién despegado (v0): los pies suben casi a plomo, por delante del cajón, y solo después van hacia él, con los
+         tobillos clavados a ese camino. Antes iban del suelo a lo más alto del salto de un tirón, y la punta de la zapatilla atravesaba
+         la esquina del cajón (6 cm) */
+      P.v0 = { pel: [0, 111, 20], giro: [0, 17, 0], col: [3, 0, 0], cab: [-12, 0, 0], pi: { a: [9, 50, 9], polo: [0.12, 0.1, 1] }, pd: { a: [-9, 50, 9], polo: [-0.12, 0.1, 1] }, t: { tob: 30 }, b: { e: 80, z: 8, g: 0, c: 22 }, m: SUELTA };
       P.v = { pel: [0, PIE + H + 6, ZA - 16], giro: [0, 22, 0], col: [8, 0, 0], cab: [-16, 0, 0], p: { e: 84, z: 3, c: 104 }, t: { tob: 6 }, b: { e: 104, z: 8, g: 0, c: 26 }, m: SUELTA };
       P.l = { pel: [0, H + 63, ZA - 16], giro: [0, 32, 0], cab: [-26, 0, 0], p: arriba, b: { e: 72, z: 8, g: 0, c: 24 }, m: SUELTA };
       P.e = { pel: [0, H + PIE, ZA], p: arriba, b: aLosLados(12), m: SUELTA };
-      /* a bajar andando: el pie izquierdo sale hacia atrás por encima del canto (x) y pisa el suelo (y); después baja el derecho (z) */
-      P.x = { pel: [-2, H + PIE - 9, ZA - 6], giro: [0, 6, 0], pd: reflejo(arriba), pi: { a: [9, H + D.tobillo + 6, ZC - 12], polo: [0.1, 0.2, 1] }, ti: alAire(4, 0.1), b: aLosLados(14), m: SUELTA };
+      /* a bajar andando: el pie izquierdo sale hacia atrás por encima del canto (x) y pisa el suelo (y); después baja el derecho (z).
+         (28-11-2026) De paso, el pie queda 7 cm más atrás (el tobillo, a 19 cm del cajón): al bajar, la punta rozaba la esquina (2 cm) */
+      P.x = { pel: [-2, H + PIE - 9, ZA - 6], giro: [0, 6, 0], pd: reflejo(arriba), pi: { a: [9, H + D.tobillo + 6, ZC - 19], polo: [0.1, 0.2, 1] }, ti: alAire(4, 0.1), b: aLosLados(14), m: SUELTA };
       P.y = { pel: [0, PIE - 3, 9], giro: [0, 8, 0], pi: abajo(), pd: reflejo(arriba), b: aLosLados(14), m: SUELTA };
-      P.z = { pel: [2, PIE - 0.6, 2], pi: abajo(), pd: { a: [-9, H + D.tobillo + 6, ZC - 12], polo: [-0.1, 0.2, 1] }, td: alAire(-4, 0.1), b: aLosLados(13), m: SUELTA };
+      P.z = { pel: [2, PIE - 0.6, 2], pi: abajo(), pd: { a: [-9, H + D.tobillo + 6, ZC - 19], polo: [-0.1, 0.2, 1] }, td: alAire(-4, 0.1), b: aLosLados(13), m: SUELTA };
       return {
         vista: [[62, 14], [104, 12]], rastro: 'pel', esfuerzo: [2], zoom: 0.94,
         material: [['escalon', { med: [70, H, 50], en: [0, ZC + 25], madera: true }]],
         posturas: P, encuadra: ['e', 'v'],
-        rep: [['b', 0.75, 'suave', T2], ['b', 0.1, null, T2], ['m', 0.15, 'entra', T2], ['d', 0.09, 'lineal', T2], ['v', 0.26, 'sale', NADA], ['l', 0.24, 'entra', NADA], ['l', 0.2, null, T2], ['e', 0.8, 'suave', T2], ['e', 0.3, null, T2],
+        rep: [['b', 0.75, 'suave', T2], ['b', 0.1, null, T2], ['m', 0.15, 'entra', T2], ['d', 0.09, 'lineal', T2], ['v0', 0.11, 'lineal', T2], ['v', 0.15, 'sale', T2], ['l', 0.24, 'entra', NADA], ['l', 0.2, null, T2], ['e', 0.8, 'suave', T2], ['e', 0.3, null, T2],
               ['x', 0.5, 'entra', T2], ['y', 0.6, 'sale', T2], ['z', 0.5, 'entra', T2], ['a', 0.45, 'sale', T2], ['a', 0.45, null, T2]],
         pasos: ['a', 'rep', 'rep']
       };
@@ -806,7 +813,9 @@
       var P = { e: e, c: c, m: m, d: d, v: v, k: k };
       ['e', 'c', 'm', 'd', 'v', 'k'].forEach(function (n) { P[n + '2'] = refleja(P[n]); });
       var salto = function (r, o, ka) {
-        return [['c' + r, 0.34, 'suave', T2], ['m' + r, 0.13, 'entra', ka], ['d' + r, 0.07, 'lineal', ka], ['v' + r, 0.15, 'sale', NADA], ['k' + o, 0.2, 'entra', NADA],
+        /* (28-11-2026) al despegar, el tobillo del pie del escalón sigue clavado a su camino (en línea recta hacia donde va): suelto, el pie
+           se iba primero hacia atrás, arrastrando la punta 1 cm por dentro de la tapa del escalón (un cuadro) */
+        return [['c' + r, 0.34, 'suave', T2], ['m' + r, 0.13, 'entra', ka], ['d' + r, 0.07, 'lineal', ka], ['v' + r, 0.15, 'sale', ka], ['k' + o, 0.2, 'entra', NADA],
                 ['c' + o, 0.22, 'sale', T2], ['e' + o, 0.5, 'suave', T2], ['e' + o, 0.75, null, T2]];
       };
       return {

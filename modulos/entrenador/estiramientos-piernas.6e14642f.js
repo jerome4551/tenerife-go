@@ -332,13 +332,15 @@
        izquierdo; el brazo izquierdo va hacia atrás; vuelve y repite con la pierna derecha y la mano izquierda */
     COREO['patada-frontal-toque-alterno'] = (function () {
       var a = sobre(ABIERTO, { b: EN_CINTURA, m: SUELTA });
-      var b0 = { pel: [-8.5, PIE - 0.7, -3], giro: [0, 10, 0], col: [40, 0, 28], cab: [-20, -8, 0], pd: { suelo: [-15, 0], abre: 8 } }, c = resolver(b0).i.cad;
+      /* (24-11-2026) El tronco se inclina desde la cintura, con la espalda recta, y gira hacia la pierna: antes se doblaba casi todo por
+         la columna (40°) y quedaba encorvado sobre la pierna. La mano va hacia el pie, hasta donde llega el brazo */
+      var b0 = { pel: [-8.5, PIE - 0.7, -6], giro: [0, 24, 0], col: [10, 0, 24], cab: [-18, -8, 0], pd: { suelo: [-15, 0], abre: 8 } }, c = resolver(b0).i.cad;
       var b1 = sobre(b0, { pi: { a: [c[0], c[1] - 1.5, c[2] + 77.6], polo: [0, 1, 0.2] }, ti: { tob: 2 } }), E = resolver(b1), F = mas(E.i.tob, [0, 12, 12]), u = unidad(menos(F, E.d.hom));
       var b2_ = sobre(b1, { bd: { a: mas(E.d.hom, por(u, Math.min(L_BRAZO - 0.5, largo(menos(F, E.d.hom)) - 15))), polo: [-1, -0.3, -0.2] }, bi: { a: mas(E.i.hom, por(unidad([0.35, -0.3, -0.9]), L_BRAZO - 0.8)), polo: [1, 0.3, 0.2] } });
       var b = sobre(b2_, { md: manoHacia(b2_, 'd', u, [0, -1, 0.2], 'abierta'), mi: manoHacia(b2_, 'i', [0.35, -0.3, -0.9], [-1, 0, -0.3], 'abierta') }), br = espejo(b);
       /* de paso (k): la pierna, a medio subir, y las manos, ya fuera de la cintura: la derecha, ante el pecho (en línea recta desde la
          cintura hasta el pie pasaría rozando el muslo que sube) */
-      var k0 = { pel: [-5, PIE - 0.7, -1.5], giro: [0, 5, 0], col: [18, 0, 12], cab: [-8, -4, 0], pd: { suelo: [-15, 0], abre: 8 } }, ck = resolver(k0).i.cad;
+      var k0 = { pel: [-5, PIE - 0.7, -3], giro: [0, 12, 0], col: [5, 0, 12], cab: [-9, -4, 0], pd: { suelo: [-15, 0], abre: 8 } }, ck = resolver(k0).i.cad;
       var k = sobre(k0, { pi: { a: [ck[0], ck[1] - 59.4, ck[2] + 49.9], polo: [0, 1, 0.2] }, ti: { tob: 2 }, bd: { a: [-9, HY - 12, 31], en: 'torax', polo: [-1, -0.7, 0] }, bi: { a: [23, HY - 30, -12], en: 'torax', polo: [1, 0.2, -0.6] }, m: { tipo: 'suelta', prono: 30 } }), kr = espejo(k);
       var KD = ['td'], KI = ['ti'];
       return {
@@ -541,7 +543,9 @@
       var borde = function (x, t) { return { suelo: [x, ZB + 3.5 - D.bola], alto: H, abre: 2, talon: t }; };          /* la bola, 3,5 cm dentro */
       var alto = function (y, punta) { var c = punta || 0; return { punta: [0, -Math.sin(c * RAD), Math.cos(c * RAD)], arriba: [0, Math.cos(c * RAD), Math.sin(c * RAD)] }; };
       P.p0 = sobre(SUELTO, { pel: [0, PIE, ZB - 30], p: { suelo: [10, ZB - 30], abre: 4 } });
-      P.r1 = sobre(SUELTO, { pel: [1.5, PIE - 0.5, ZB - 28], pi: { suelo: [10, ZB - 30], abre: 4 }, pd: { a: [-9, 34, ZB - 11], polo: [0, 0.2, 1] }, td: alto(0, 6) });
+      /* (28-11-2026) el pie que sube queda, de paso, 7,5 cm más atrás (la punta, aún por delante del escalón) y va a ese punto con los
+         dos tobillos clavados, en línea recta: suelto, iba primero hacia delante y la punta atravesaba la esquina del escalón (4 cm) */
+      P.r1 = sobre(SUELTO, { pel: [1.5, PIE - 0.5, ZB - 28], pi: { suelo: [10, ZB - 30], abre: 4 }, pd: { a: [-9, 34, ZB - 18.5], polo: [0, 0.2, 1] }, td: alto(0, 6) });
       P.r2 = sobre(SUELTO, { pel: [0, PIE + 1, ZB - 20], pi: { suelo: [10, ZB - 30], abre: 4, talon: 25 }, pd: entero(-9) });
       P.l1 = sobre(SUELTO, { pel: [-2.5, PIE + 16, ZB - 3], pd: entero(-9), pi: { a: [9, 33.5, ZB - 22], polo: [0, 0.2, 1] }, ti: alto(0, 10) });
       var arriba_ = function (extra) { return sobre({ pel: [0, 105.2, ZB - 1], pd: entero(-9), pi: borde(9, 8) }, extra); };
@@ -569,7 +573,7 @@
         vista: [[108, 10], [152, 14]], isometrico: 'f', clavos: K4, clavosEn: { p0: T2, e: T2 }, zoom: 0.9,
         material: [['escalon', { med: [70, H, FONDO], en: [0, ZB + FONDO / 2] }], ['pared', { z: ZP, normal: [0, 0, -1], ancho: 130 }]],
         posturas: P, inicio: 'p0', encuadra: ['p0', 'e', 'f'],
-        pasos: [{ sec: [['p0', 0.5, null, T2], ['r1', 0.5, 'entra', KI], ['r2', 0.5, 'sale', KI], ['r2', 0.15, null, T2], ['l1', 0.6, 'entra', KD], ['e', 0.6, 'sale', KD]], desde: 'p0' },
+        pasos: [{ sec: [['p0', 0.5, null, T2], ['r1', 0.5, 'entra', T2], ['r2', 0.5, 'sale', T2], ['r2', 0.15, null, T2], ['l1', 0.6, 'entra', T2], ['e', 0.6, 'sale', T2]], desde: 'p0' },
                 { sec: [['m', 0.7, 'entra', T2], ['v', 0.6, 'lineal', T2], ['y', 0.4, 'sale', T2]], desde: 'e' },
                 { sec: [['f', 1.8, 'suave'], ['f', 1.3], ['y', 0.8, 'suave'], ['c1', 0.3, 'entra', KD.concat(M2)], ['c2', 0.3, 'sale', KD.concat(M2)], ['c12', 0.3, 'entra', KI.concat(M2)], ['y2', 0.3, 'sale', KI.concat(M2)], ['f2', 1.5, 'suave']], desde: 'y' }]
       };
@@ -1220,7 +1224,7 @@
     })();
 
     /* la patada con la pierna recta, caminando: mientras camina, lanza hacia delante una pierna estirada, con la punta del pie hacia
-       arriba; lleva hacia la punta de ese pie la mano contraria (el tronco se inclina y gira un poco hacia ella); da unos pasos y repite
+       arriba; lleva hacia la punta de ese pie la mano contraria (con el tronco erguido: gira un poco hacia ella); da unos pasos y repite
        con la otra pierna */
     COREO['patada-pierna-recta-caminando'] = (function () {
       var P = {}, W = caminata(P, SUELTO);
@@ -1228,7 +1232,10 @@
       var medio = enUnaPierna({ pi: { e: 40, z: 0, c: 10 }, ti: { tob: 4 } }, SUELTO);
       /* la mano derecha, hacia la punta del pie izquierdo: el brazo, estirado hacia ella */
       var toca = (function () {
-        var Q = enUnaPierna({ pi: { e: 84, z: 0, c: 4 }, ti: { tob: 0 } }, { giro: [0, 6, 0], col: [36, 0, 22], cab: [-18, -8, 0], hom: { i: [0, 0], d: [3, -1] }, bi: { e: 24, z: 176, g: 176, c: 14 }, mi: SUELTA });
+        /* (24-11-2026) El tronco, erguido: apenas se inclina y gira un poco hacia la pierna; es el brazo el que va hacia la punta del
+           pie, estirado al frente (antes el tronco se doblaba 36° por la columna para llegar a tocarla, y quedaba encorvado: las
+           fuentes de referencia de este ejercicio piden el tronco alto y la pierna a la altura de la cadera) */
+        var Q = enUnaPierna({ pi: { e: 86, z: 0, c: 4 }, ti: { tob: 0 } }, { giro: [0, 7, 0], col: [6, 0, 16], cab: [-7, -6, 0], hom: { i: [0, -1], d: [1, 3] }, bi: { e: 24, z: 176, g: 176, c: 14 }, mi: SUELTA });
         var E = resolver(Q), F = mas(E.i.tob, mas(por(E.i.punta, 17), por(E.i.arriba, -2))), u = unidad(menos(F, E.d.hom));
         /* el brazo, casi estirado (el codo, unos 20 grados: estirado del todo, la mano no sabe hacia dónde mira y gira de golpe al ir y al volver) */
         var R = sobre(Q, { bd: { a: mas(E.d.hom, por(u, Math.min(L_BRAZO - 0.9, largo(menos(F, E.d.hom)) - 15))), polo: [-1, -0.3, -0.2] } });

@@ -46,7 +46,9 @@
     this.cab.pintar(E, cam, lista);
     if (!this.soloFigura) for (i = 0; i < this.material.length; i++) {
       this.material[i].pintar(E, cam, lista, ctx);
-      if (this.material[i].tapa) taparCon(lista, this.material[i].tapa, cam);
+      /* lo que tapa: una caja o, en una escalera, una por peldaño */
+      var tp = this.material[i].tapa, j;
+      if (tp && tp.length != null) for (j = 0; j < tp.length; j++) taparCon(lista, tp[j], cam); else if (tp) taparCon(lista, tp, cam);
     }
     lista.sort(function (a, b) { return a.z - b.z; });
     var clave = '';

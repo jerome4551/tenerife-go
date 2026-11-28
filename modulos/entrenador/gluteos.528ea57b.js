@@ -233,8 +233,9 @@
       var H = 44, a0 = recostado(), S = resolver(a0).d.hom, AB = antebrazoEn(S), ci = resolver(a0).i.cad, dy = H + 5.4 - ci[1];
       var TA = [ci[0] + 1, H + 5.4, ci[2] + Math.sqrt(77.8 * 77.8 - 1 - dy * dy)];
       var a = piernaArriba(piernaAbajo(sobre(a0, AB)), 0), enBanco = { pi: { a: TA, polo: [-1, 0, 0] }, ti: { tob: 8 } };
-      /* recogida (la rodilla doblada, el pie aún bajo) y levantada (el pie ya por encima de la tapa, sin llegar a ella) */
-      var m1 = sobre(a, { pi: { a: [ci[0] - 3, 24, ci[2] + 50], polo: [-1, 0.5, 0] }, ti: { tob: 8 } }), m2 = sobre(a, { pi: { a: [ci[0] - 1, H + 14, ci[2] + 51], polo: [-1, 0.4, 0] }, ti: { tob: 8 } });
+      /* recogida (la rodilla doblada, el pie aún bajo) y levantada (el pie ya por encima de la tapa, sin llegar a ella).
+         (28-11-2026) Las dos, 8 cm más recogidas: al subir, la punta de la zapatilla pasaba por dentro del canto del banco (3 cm) */
+      var m1 = sobre(a, { pi: { a: [ci[0] - 3, 24, ci[2] + 41.5], polo: [-1, 0.5, 0] }, ti: { tob: 8 } }), m2 = sobre(a, { pi: { a: [ci[0] - 1, H + 14, ci[2] + 43], polo: [-1, 0.4, 0] }, ti: { tob: 8 } });
       var b = sobre(a, enBanco);
       var linea = function (x) { return enLinea(x, S, AB); }, beta = busca(function (x) { return largo(menos(resolver(linea(x)).i.cad, TA)); }, 77.8, 0, 40);
       var c0 = sobre(linea(beta), enBanco), cdc = resolver(c0).d.cad, yT = 26, dyc = cdc[1] - yT;

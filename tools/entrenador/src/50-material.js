@@ -529,12 +529,171 @@
     /* tapa lo que le queda detrás y por debajo de la tapa; lo que tiene encima, nunca */
     this.tapa = { min: [c[0] - m[0] / 2, 0, c[2] - m[2] / 2], max: [c[0] + m[0] / 2, m[1], c[2] + m[2] / 2], z: it.z };
   };
+  /* ── la escalera: unos peldaños macizos (el último, el rellano) y, si se dice, la barandilla ──
+     o: { en: [x, z] (el pie de la escalera: por donde empieza el primer peldaño), sentido (1: sube hacia +Z; −1: hacia −Z), n (cuántos
+     peldaños, con el rellano: 4), huella (28), contra (17), ancho (110), rellano (el fondo del último: 80), baranda (−1 | 1: a qué
+     lado, en x; va a «altoBaranda», 86 cm, por encima de la línea de los cantos), madera: true }
+     Cada peldaño tapa lo que le queda detrás, como el escalón (40-escenario.js, taparCon): «tapa» es aquí una lista */
+  MATERIAL.escalera = function (esc, o) {
+    o = o || {}; this.o = o; this.antes = true;
+    var n = o.n || 4, i, col = o.madera ? ['#dab173', M_COL.madera, M_COL.maderaS, M_COL.maderaS] : ['#efe7d6', '#d6ccb6', '#b5aa92', '#b5aa92'];
+    this.c = []; for (i = 0; i < n; i++) this.c.push(new Caja(col));
+    this.tubos = []; if (o.baranda) for (i = 0; i < n + 5; i++) this.tubos.push(new Cilindro(M_COL.cromoS));
+  };
+  MATERIAL.escalera.prototype.colocar = function () {};
+  /* el peldaño i (0, el primero): de dónde a dónde va (en z) y lo que levanta */
+  MATERIAL.escalera.prototype.peld = function (i) {
+    var o = this.o, n = o.n || 4, hu = o.huella || 28, s = o.sentido === -1 ? -1 : 1, z0 = (o.en ? o.en[1] : 0) + s * i * hu, z1 = z0 + s * (i === n - 1 ? (o.rellano || 80) : hu);
+    return { za: Math.min(z0, z1), zb: Math.max(z0, z1), alto: (i + 1) * (o.contra || 17) };
+  };
+  MATERIAL.escalera.prototype.extremos = function () {
+    var o = this.o, n = o.n || 4, x = o.en ? o.en[0] : 0, w = (o.ancho || 110) / 2, a = this.peld(0), b = this.peld(n - 1), top = b.alto + (o.baranda ? (o.altoBaranda || 86) : 0);
+    return [[x - w, 0, Math.min(a.za, b.za)], [x + w, 0, Math.max(a.zb, b.zb)], [x - w, top, Math.min(a.za, b.za)], [x + w, top, Math.max(a.zb, b.zb)]];
+  };
+  /* por dónde va la barandilla, a la altura de z: paralela a la línea de los cantos y, sobre el rellano, horizontal */
+  MATERIAL.escalera.prototype.baranda = function (z) {
+    var o = this.o, n = o.n || 4, hu = o.huella || 28, co = o.contra || 17, s = o.sentido === -1 ? -1 : 1, d = s * (z - (o.en ? o.en[1] : 0));
+    return (o.altoBaranda || 86) + co * (1 + entre(d / hu, -0.5, n - 1));
+  };
+  MATERIAL.escalera.prototype.pintar = function (E, cam, lista) {
+    var o = this.o, n = o.n || 4, x = o.en ? o.en[0] : 0, w = o.ancho || 110, i, q, yo = this, sg = o.sesgo == null ? -30 : o.sesgo;
+    this.tapa = [];
+    for (i = 0; i < n; i++) {
+      q = this.peld(i);
+      this.c[i].pon(cam, [x, q.alto / 2, (q.za + q.zb) / 2], BASE0, [w, q.alto, q.zb - q.za], lista, sg, 'fondo');
+      this.tapa.push({ min: [x - w / 2, 0, q.za], max: [x + w / 2, q.alto, q.zb], z: lista[lista.length - 1].z });
+    }
+    if (o.baranda) {
+      /* los postes (abajo, donde empieza el rellano y al final) y el pasamanos, en tramos cortos: cada uno, a su fondo */
+      var xb = x + o.baranda * (w / 2 - 4), s = o.sentido === -1 ? -1 : 1, z0 = o.en ? o.en[1] : 0, hu = o.huella || 28, zr = z0 + s * (n - 1) * hu, zf = zr + s * ((o.rellano || 80) - 4), k = 0, zs = [z0 - s * 6], pt = function (z) { return [xb, yo.baranda(z), z]; };
+      for (i = 1; i < n; i++) zs.push(z0 + s * i * hu);
+      zs.push(zf);
+      for (i = 0; i < zs.length - 1; i++) this.tubos[k++].pon(cam, pt(zs[i]), pt(zs[i + 1]), 2.1, lista, -3);
+      [[zs[0], 0], [zr, (n) * (o.contra || 17)], [zf, n * (o.contra || 17)]].forEach(function (p) { yo.tubos[k++].pon(cam, [xb, p[1], p[0]], pt(p[0]), 1.9, lista, -3.5); });
+    }
+  };
   /* ── la esterilla ── (y, más gruesa y más corta, un cojín: med: [ancho, grueso, largo]; descansa en el suelo) */
   MATERIAL.esterilla = function (esc, o) { this.o = o || {}; this.c = new Caja(['#5B4FCF', '#463cab', '#3a3190', '#3a3190']); this.antes = true; };
   MATERIAL.esterilla.prototype.colocar = function () {};
   MATERIAL.esterilla.prototype.pintar = function (E, cam, lista) {
     var o = this.o, B = giroY(o.rumbo || 0), m = o.med || [62, 1.6, 180];
     this.c.pon(cam, [o.en ? o.en[0] : 0, m[1] / 2, o.en ? o.en[1] : 0], B, m, lista, -400);
+  };
+  /* ── la pista: el suelo que pasa ── (bloque 18, 24-11-2026)
+     Quien corre no se mueve del sitio: la cámara va con él, y lo que pasa hacia atrás es el suelo. Aquí va lo que se ve en él: unas
+     piedrecillas a los lados, las huellas que va dejando en la arena y las rayas que se le pinten (la salida, el punto de giro). La
+     coreografía dice cuánto lleva corrido en cada postura, y entre dos posturas se va en línea con el tiempo del tramo (los tramos de
+     una carrera son 'lineal'): nada de esto tiene memoria, así que saltar a un paso con los mandos lo deja todo en su sitio.
+     o: { av: { postura: [cm corridos, segundo] }, ciclo: [cm, segundos] (si es una repetición: lo que corre y lo que tarda en una
+     vuelta), huellas: [[segundo en que pisa, cm (dónde, en la pista), x, hacia dónde apunta], …], rayas: [{ en (cm, en la pista), ancho, largo }],
+     marcas: cuántas piedrecillas por tramo (9) o [[cm, x, radio, 'piedra' | 'raiz'], …], periodo (cm: cada cuánto se repiten; 300),
+     ventana: [detrás, delante] (cm: hasta dónde se dibuja), cuesta: grados (cuesta abajo, hacia delante) y alto (a qué altura queda
+     el suelo bajo la cadera: la cuesta es una rampa sobre el suelo de siempre), cajas: [[cm (dónde, en la pista), x, largo, ancho,
+     alto], …] (unos obstáculos pequeños, como cajas de zapatos, que pasan con el suelo) }
+     La pista va a lo largo de Z y Jérôme corre hacia +Z (corriendo hacia −Z, lo corrido baja) */
+  MATERIAL.pista = function (esc, o) {
+    o = o || {}; this.o = o; this.esc = esc; this.g = crear('g'); this.antes = true; this.s = 0; this.tau = 0;
+    var i, yo = this, r = o.semilla || 7, azar = function () { r = (r * 16807) % 2147483647; return r / 2147483647; };
+    this.per = o.periodo || 300; this.tan = Math.tan((o.cuesta || 0) * RAD); this.alto = o.cuesta ? (o.alto == null ? 30 : o.alto) : 0;
+    this.ven = o.ventana || [-330, 330];
+    if (o.cuesta) this.rampa = new Prisma(4, ['#b9955f', '#dcc08f', '#b9955f', '#b9955f'], '#c7a672');
+    this.rayas = (o.rayas || []).map(function () { return crear('path', { fill: '#fffaf0', stroke: 'rgba(120,84,40,.55)', 'stroke-width': 0.7, 'stroke-linejoin': 'round' }, yo.g); });
+    this.hue = []; for (i = 0; i < (o.huellas ? 14 : 0); i++) this.hue.push(crear('path', { fill: '#8a6230' }, this.g));
+    this.M = Array.isArray(o.marcas) ? o.marcas.map(function (m) { return { c: m[0], x: m[1], r: m[2] || 3, raiz: m[3] === 'raiz', k: azar() }; }) : [];
+    if (!Array.isArray(o.marcas)) for (i = 0, r = o.semilla || 7; i < (o.marcas == null ? 9 : o.marcas); i++) {
+      var lado = i % 2 ? 1 : -1, n = o.marcas == null ? 9 : o.marcas;
+      this.M.push({ c: (i + 0.15 + 0.7 * azar()) * this.per / n, x: lado * (20 + 38 * azar()), r: 1.5 + 2.1 * azar(), k: azar() });
+    }
+    /* las cajas (unos obstáculos pequeños que pasan con el suelo): cada una, el cuerpo y su tapa */
+    this.cj = (o.cajas || []).map(function () { return [new Caja(['#f4eee2', '#e2d8c4', '#c3b8a1', '#c3b8a1']), new Caja(['#3fc7ba', M_COL.agua, '#0e8a7e', '#0e8a7e'])]; });
+    this.mar = this.M.map(function (m) { return [crear('path', { fill: m.raiz ? 'none' : '#b89667', stroke: m.raiz ? '#8a6a44' : 'none', 'stroke-linecap': 'round' }, yo.g), crear('path', { fill: m.raiz ? 'none' : '#fff1d2', stroke: m.raiz ? '#b89667' : 'none', 'stroke-linecap': 'round' }, yo.g)]; });
+  };
+  /* un punto de la pista (x, a lo ancho; z, por delante de la cadera), en el mundo: sobre el suelo, o sobre la cuesta */
+  MATERIAL.pista.prototype.pt = function (x, z) { return [x, this.alto - this.tan * z, z]; };
+  MATERIAL.pista.prototype.colocar = function (E, ctx) {
+    var o = this.o, av = o.av || {}, c = o.ciclo, a, b, u;
+    if (!ctx || ctx.de == null) return;
+    a = av[ctx.de]; b = ctx.a == null ? a : av[ctx.a]; u = ctx.u == null ? 1 : ctx.u;
+    if (!a) a = b; if (!b) b = a;
+    if (a) {
+      var sb = b[0], tb = b[1];
+      if (c && sb - a[0] < -c[0] / 2) { sb += c[0]; tb += c[1]; } else if (c && sb - a[0] > c[0] / 2) { sb -= c[0]; tb -= c[1]; }
+      this.s = a[0] + (sb - a[0]) * u; this.tau = a[1] + (tb - a[1]) * u;
+    }
+    if (o.cuesta) ctx.sueloY = this.alto;
+  };
+  /* una elipse tendida en la pista (ra, a lo largo; rb, a lo ancho), como se ve: cuatro arcos */
+  MATERIAL.pista.prototype.elipse = function (cam, x, z, ra, rb, g) {
+    var K = 0.5523, yo = this, c = Math.cos((g || 0) * RAD), s = Math.sin((g || 0) * RAD);
+    var q = function (ux, uz) { var p = cam.p(yo.pt(x + ux * rb * c + uz * ra * s, z - ux * rb * s + uz * ra * c)); return n1(p[0]) + ',' + n1(p[1]); };
+    return 'M' + q(1, 0) + ' C' + q(1, K) + ' ' + q(K, 1) + ' ' + q(0, 1) + ' C' + q(-K, 1) + ' ' + q(-1, K) + ' ' + q(-1, 0) + ' C' + q(-1, -K) + ' ' + q(-K, -1) + ' ' + q(0, -1) + ' C' + q(K, -1) + ' ' + q(1, -K) + ' ' + q(1, 0) + 'z';
+  };
+  MATERIAL.pista.prototype.pintar = function (E, cam, lista) {
+    var o = this.o, yo = this, s = this.s, v0 = this.ven[0], v1 = this.ven[1], noche = this.esc && this.esc.tema === 'noche', i, n = 0, z, m, k;
+    /* lo que se ve de cada cosa según por dónde anda en la ventana: aparece y se va poco a poco por las dos puntas */
+    var ve = function (zz) { return entre((zz - v0) / 70, 0, 1) * entre((v1 - zz) / 70, 0, 1); };
+    if (this.rampa) {
+      this.rampa.col = noche ? ['#232844', '#3a4166', '#232844', '#232844'] : ['#b9955f', '#dcc08f', '#b9955f', '#b9955f']; this.rampa.tapa = noche ? '#2c3252' : '#c7a672';
+      var zA = o.rampa ? o.rampa[0] : -230, zB = o.rampa ? o.rampa[1] : (this.alto - 0.6) / this.tan;
+      this.rampa.pon(cam, [0, 0, 0], BASE0, [[zA, 0], [zA, this.alto - this.tan * zA], [zB, this.alto - this.tan * zB], [zB, 0]], o.anchoRampa || 130, lista, -420);
+    }
+    (o.rayas || []).forEach(function (q, j) {
+      var el = yo.rayas[j], zc = q.en - s, a = (q.ancho || 7) / 2, l = (q.largo || 120) / 2, op = ve(zc);
+      if (op <= 0.01) { pon(el, 'opacity', '0'); return; }
+      var P = [[-l, zc - a], [l, zc - a], [l, zc + a], [-l, zc + a]].map(function (w) { var p = cam.p(yo.pt(w[0], w[1])); return n1(p[0]) + ',' + n1(p[1]); });
+      pon(el, 'd', 'M' + P.join(' L') + 'z'); pon(el, 'opacity', n2(op * (noche ? 0.55 : 0.92)));
+    });
+    /* las huellas: las que ya ha dejado (y, si es una repetición, las de las vueltas de antes) */
+    if (o.huellas) {
+      var c = o.ciclo, col = noche ? '#0a0d1e' : '#8a6230';
+      for (k = 0; k < (c ? 4 : 1) && n < this.hue.length; k++) for (i = 0; i < o.huellas.length && n < this.hue.length; i++) {
+        m = o.huellas[i];
+        if (!k && m[0] > this.tau + 0.01) continue;
+        z = m[1] - (c ? k * c[0] : 0) - s;
+        if (z <= v0 || z >= v1) continue;
+        pon(this.hue[n], 'd', this.elipse(cam, m[2], z, 12.4, 4.6, m[3])); pon(this.hue[n], 'fill', col); pon(this.hue[n], 'opacity', n2(ve(z) * (noche ? 0.4 : 0.3))); n++;
+      }
+      for (; n < this.hue.length; n++) pon(this.hue[n], 'opacity', '0');
+    }
+    /* las piedrecillas (y las raíces de un sendero), que se repiten cada «per» cm */
+    this.M.forEach(function (q, j) {
+      var a = yo.mar[j][0], b = yo.mar[j][1], zz = q.c - s - v0; zz = zz - Math.floor(zz / yo.per) * yo.per + v0;
+      var op = zz < v1 ? ve(zz) : 0;
+      if (op <= 0.01) { pon(a, 'opacity', '0'); pon(b, 'opacity', '0'); return; }
+      if (q.raiz) {
+        var p1 = cam.p(yo.pt(q.x - q.r, zz - 3)), p2 = cam.p(yo.pt(q.x, zz + 4)), p3 = cam.p(yo.pt(q.x + q.r, zz - 2)), d = 'M' + n1(p1[0]) + ',' + n1(p1[1]) + ' Q' + n1(p2[0]) + ',' + n1(p2[1] - 2.2 * cam.esc) + ' ' + n1(p3[0]) + ',' + n1(p3[1]);
+        pon(a, 'd', d); pon(a, 'stroke-width', n1(3.4 * cam.esc)); pon(a, 'stroke', noche ? '#171b33' : '#8a6a44'); pon(a, 'opacity', n2(op));
+        pon(b, 'd', d); pon(b, 'stroke-width', n1(1.1 * cam.esc)); pon(b, 'stroke', noche ? '#3a4166' : '#b89667'); pon(b, 'opacity', n2(op));
+        return;
+      }
+      /* una piedra: su bulto, y la luz arriba a la izquierda */
+      var pc = cam.p(yo.pt(q.x, zz)), R = q.r * cam.esc, ry = R * (0.5 + 0.2 * q.k);
+      var bulto = function (cx, cy, rx, ry2) { return 'M' + n1(cx - rx) + ',' + n1(cy) + ' Q' + n1(cx - rx) + ',' + n1(cy - 2 * ry2) + ' ' + n1(cx) + ',' + n1(cy - 2 * ry2) + ' Q' + n1(cx + rx) + ',' + n1(cy - 2 * ry2) + ' ' + n1(cx + rx) + ',' + n1(cy) + ' Q' + n1(cx) + ',' + n1(cy + ry2 * 0.8) + ' ' + n1(cx - rx) + ',' + n1(cy) + 'z'; };
+      pon(a, 'd', bulto(pc[0], pc[1], R, ry)); pon(a, 'fill', noche ? '#3a4166' : (q.k > 0.5 ? '#b89667' : '#a98a63')); pon(a, 'opacity', n2(op));
+      pon(b, 'd', bulto(pc[0] - R * 0.22, pc[1] - ry * 0.75, R * 0.5, ry * 0.42)); pon(b, 'fill', noche ? '#6b74a6' : '#fff1d2'); pon(b, 'opacity', n2(op * 0.85));
+    });
+    lista.push({ z: -410, el: this.g });
+    /* las cajas: [c, x, largo, ancho, alto] (c, por dónde va su centro en la pista). Con una vuelta que se repite, la copia que le queda
+       más cerca. Tapan lo que les queda detrás, como el escalón (40-escenario.js, taparCon) */
+    if (this.cj.length) {
+      var Lc = o.ciclo ? Math.abs(o.ciclo[0]) : 0;
+      this.tapa = [];
+      (o.cajas || []).forEach(function (q, j) {
+        var zz = q[0] - s, x = q[1] || 0, l = q[2] || 18, w = q[3] || 32, h = q[4] || 12;
+        if (Lc) zz = zz + Lc / 2 - Math.floor((zz + Lc / 2) / Lc) * Lc - Lc / 2;
+        if (zz <= v0 || zz >= v1) return;
+        yo.cj[j][0].pon(cam, [x, h / 2, zz], BASE0, [w, h, l], lista, -30, 'fondo');
+        var it = lista[lista.length - 1];
+        yo.tapa.push({ min: [x - w / 2, 0, zz - l / 2], max: [x + w / 2, h, zz + l / 2], z: it.z });
+        yo.cj[j][1].pon(cam, [x, h - 1.6, zz], BASE0, [w + 1.4, 3.6, l + 1.4], lista, -29.9, 'fondo');
+        lista[lista.length - 1].z = it.z + 0.1;
+      });
+    }
+  };
+  /* dónde está ahora cada caja (para las pruebas): [x, z, largo, ancho, alto] */
+  MATERIAL.pista.prototype.cajasAhora = function () {
+    var o = this.o, s = this.s, Lc = o.ciclo ? Math.abs(o.ciclo[0]) : 0;
+    return (o.cajas || []).map(function (q) { var zz = q[0] - s; if (Lc) zz = zz + Lc / 2 - Math.floor((zz + Lc / 2) / Lc) * Lc - Lc / 2; return [q[1] || 0, zz, q[2] || 18, q[3] || 32, q[4] || 12]; });
   };
   /* ── la pared: un paño vertical, que no tape a Jérôme ──
      o: { x, z (por dónde pasa su cara), normal (hacia el lado libre), ancho, alto, grueso (lo que se ve de su canto: 8) y tapa: true

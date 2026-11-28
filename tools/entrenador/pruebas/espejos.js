@@ -7,7 +7,11 @@
    que lo hacen adrede (la desviación radial y cubital con peso: trabaja una mano; los círculos de muñecas con los dedos entrelazados:
    las dos giran hacia el mismo lado). Con todos tarda un minuto.
    (23-11-2026: reflejo(), en 10-esqueleto.js, no daba la vuelta a lo que se ladea la muñeca, y en nueve vídeos la mano de la postura
-   reflejada quedaba ladeada al revés, con las yemas de 4 a 28 cm de su sitio. Ninguna otra medida lo veía: la mano no se metía en nada.) */
+   reflejada quedaba ladeada al revés, con las yemas de 4 a 28 cm de su sitio. Ninguna otra medida lo veía: la mano no se metía en nada.)
+   (24-11-2026: una carrera hecha con cuentas, bloque 18, trae cientos de posturas que son CASI el reflejo de otras: dos instantes de
+   una zancada con el ritmo cambiando. El esqueleto casa a menos de 0,35 cm y por eso cuentan como pareja, pero las yemas quedaban a
+   0,4 cm sin que la mano estuviera mal. A lo que se apartan las yemas se le descuenta 2,5 veces lo que no casa el esqueleto: en las
+   parejas escritas a mano, que casan del todo, la medida es la de siempre.) */
 'use strict';
 const C = require('./contactos.js'), T = C.carga();
 const arg = process.argv[2] || 'todos', UMB = +(process.argv[3] || 0.3), ids = arg === 'todos' ? Object.keys(T.COREO) : arg.split(',');
@@ -26,12 +30,14 @@ for (const id of ids) {
     if (asim < 2) continue;
     for (let b = a + 1; b < ns.length; b++) {
       const B = d.K[ns[b]]; if (!B || !B.i || !B.i.dedos) continue;
-      let es = lar(sub(mx(sub(A.cab, A.pel)), sub(B.cab, B.pel))) <= 0.5;
-      for (const k of ['i', 'd']) for (const p of PTS) if (es && lar(sub(mx(sub(A[k][p], A.pel)), sub(B[OTRO[k]][p], B.pel))) > 0.35) es = false;
+      let es = lar(sub(mx(sub(A.cab, A.pel)), sub(B.cab, B.pel))) <= 0.5, holgura = 0;
+      for (const k of ['i', 'd']) for (const p of PTS) if (es) { const e = lar(sub(mx(sub(A[k][p], A.pel)), sub(B[OTRO[k]][p], B.pel))); if (e > 0.35) es = false; else holgura = Math.max(holgura, e); }
       if (!es) continue;
       parejas++;
       for (const k of ['i', 'd']) {
-        const dy = lar(sub(mx(sub(A[k].dedos, A.pel)), sub(B[OTRO[k]].dedos, B.pel)));
+        /* lo que el esqueleto de la pareja no casa (la holgura) se lo lleva la mano multiplicado: con el codo y la muñeca a 0,35 cm de
+           su reflejo, las yemas (a 16 cm de la muñeca) pueden quedar a un centímetro sin que la mano tenga culpa. Se le descuenta */
+        const dy = Math.max(0, lar(sub(mx(sub(A[k].dedos, A.pel)), sub(B[OTRO[k]].dedos, B.pel))) - 2.5 * holgura);
         if (dy > peor[0]) { peor[0] = dy; peor[1] = ns[a] + ' ↔ ' + ns[b] + ' · la mano ' + k + ' de ' + ns[a]; peor[2] = ang(mx(A[k].mano.palma), B[OTRO[k]].mano.palma); }
       }
     }
