@@ -1,7 +1,7 @@
-# Revisión de los 1043 lugares
+# Revisión de los 1053 lugares
 
-**27 de noviembre de 2026.** Generado con `node tools/informe_lugares.js`.
-Barre los 1043, no una muestra. Lo que no se puede comprobar desde aquí sale
+**28 de noviembre de 2026.** Generado con `node tools/informe_lugares.js`.
+Barre los 1053, no una muestra. Lo que no se puede comprobar desde aquí sale
 contado y listado, no callado.
 
 ## 0 · El estado de cada área, de un vistazo
@@ -21,7 +21,7 @@ el «deducida» es el resultado honesto, no una tarea pendiente.
 | `idiomas` | **cerrado** | Diez idiomas. auditar_idioma.js da 0 hallazgos en los diez sobre 1.705 textos de lugar y 544 de interfaz cada uno. 0 etiquetas sin |
 | `asistente` | **cerrado** | 122 respuestas x 10 idiomas = 1220, todas alcanzables desde el buscador; ninguna en un solo idioma (CHAT_KB fuera, 12/10/2026). La |
 | `mapa_sin_conexion` | **cerrado** | 76 controles en verde, 99,77 % de pixeles pintados con el estilo de la app, 12 teselas sin red. |
-| `coordenadas` | abierto | 233 verificadas con su fuente · 810 sin mirar · 21 puestas a ojo · 16 redondas a proposito |
+| `coordenadas` | abierto | 243 verificadas con su fuente · 810 sin mirar · 21 puestas a ojo · 16 redondas a proposito |
 | `municipio_de_cada_ficha` | **cerrado** | Aqui NO se escriben las cifras: las cuenta `node tools/auditar_municipio.js` al ejecutarse, porque un numero escrito a mano se que |
 | `lugares_en_el_mar` | **cerrado** | 0 fichas fuera de tierra que no sean puertos, marinas o charcos. |
 | `avisos_aemet` | **cerrado** | tools/probar_avisos_aemet.py 24 de 24 con copias reales de AEMET (tools/pruebas/aemet/); tools/probar_avisos.js 75 de 75 en un nav |
@@ -98,7 +98,7 @@ parecía que todo fallaba siempre.
 
 | | fichas |
 |---|---|
-| **Coordenada verificada**, con su fuente apuntada en `datos/verificado.json` | **233** |
+| **Coordenada verificada**, con su fuente apuntada en `datos/verificado.json` | **243** |
 | Coordenada nunca comprobada por nadie | **810** |
 
 **Lo que no está verificado no es que esté mal: es que nadie lo ha mirado
@@ -128,12 +128,15 @@ De dónde viene cada una:
 | `bollullo` | 2026-09-06 | Censo Nacional de Zonas de Aguas de Bano 2025 · Bandera Azul 2026 · Google Places (listas de playas y charcos, «ninguna coordenada estimada»)  [listasplayascharcos.md] |
 | `boxeo-camacho-laguna` | 2026-11-26 | Marcador de Jerome en Google Maps, captura del 26-11-2026 (28.4476084, -16.2986208; «Dirección cercana: …, Av. Taco, 170, 38108 La Laguna») |
 | `boxeo-fighters-laguna` | 2026-11-26 | Marcador de Jerome en Google Maps, captura del 26-11-2026 (28.4477611, -16.2976015; «Dirección cercana: The Fighters club, C. París, 2, 4, 38108 La Laguna») |
+| `boxeo-genio-realejos` | 2026-11-27 | Marcador de Jerome en Google Maps, captura del 27-11-2026 (28.3980126, -16.5778143; «Dirección cercana: Genio Team, C. la Longuera, 39, 38418 Longuera») |
 | `boxeo-gioboxe-sct` | 2026-11-26 | Marcador de Jerome en Google Maps, captura del 26-11-2026 (28.4497418, -16.2878450; «Dirección cercana: …, C. Los Arcangeles, 18, 38010 Santa Cruz de Tenerife») |
 | `boxeo-kerchak-sanmiguel` | 2026-11-27 | Marcador de Jerome en Google Maps, captura del 27-11-2026 (28.0444844, -16.6363847; «Dirección cercana: KERCHAK FIGHTERS TEAM, C. Nuestra Señora del Rosario, 2, C, 38639 Oroteanda Baja») |
+| `boxeo-kratos-realejos` | 2026-11-27 | Marcador de Jerome en Google Maps, captura del 27-11-2026 (28.3965300, -16.5771628; «Cerca de Estadio de Atletismo Iván R. Ramallo, Los Realejos»; «Dirección cercana: Kratos Gym, C. República Dominicana, 38418 Los Realejos») |
 | `boxeo-laesquina-arona` | 2026-11-27 | Marcador de Jerome en Google Maps, captura del 27-11-2026 (28.0791203, -16.6825542; «Dirección cercana: LA ESQUINA BOXING, C. Grama, 2, Loc 2, 38627 La Camella») |
 | `boxeo-lagunajab-laguna` | 2026-11-26 | Marcador de Jerome en Google Maps, captura del 26-11-2026 (28.4861573, -16.3178546; «Dirección cercana: C. San Juan, 45D, 38204 La Laguna») |
 | `boxeo-oyateam-sct` | 2026-11-26 | Marcador de Jerome en Google Maps, captura del 26-11-2026 (28.4560860, -16.2840235; «Dirección cercana: Escuela de boxeo OYA TEAM, Av. Príncipes de España, 10, 38010 Santa Cruz de Tenerife») |
 | `boxeo-povedano-arona` | 2026-11-27 | Marcador de Jerome en Google Maps, captura del 27-11-2026 (28.0599860, -16.7270537; «Junto a Estadio Antonio Domínguez Alfonso, Arona»; «Dirección cercana: …, Av. Arquitecto Gómez Cuesta, 17, 38660 Arona») |
+| `boxeo-proteam-tacoronte` | 2026-11-27 | Marcador de Jerome en Google Maps, captura del 27-11-2026 (28.4838873, -16.4109155; «Dirección cercana: …, Ctra. Gral. Tejina-Tacoronte, 56B, 38350 Tacoronte») |
 | `boxeo-richikb-sct` | 2026-11-26 | Marcador de Jerome en Google Maps, captura del 26-11-2026 (28.4663835, -16.2612566; «Dirección cercana: …, C. Ramón y Cajal, 51, 38004 Santa Cruz de Tenerife») |
 | `boxeo-teamsamuel-granadilla` | 2026-11-27 | Marcador de Jerome en Google Maps, captura del 27-11-2026 (28.0583285, -16.5856768; «Dirección cercana: …, C. la Pastilla, 38611») |
 | `camping-las-lajas` | 2026-09-28 | Cabildo de Tenerife, Tenerife ON, enlace «Acceso» de la ficha de la zona de acampada: tenerifeon.es/equipamientos/zona-de-acampada/las-lajas. Aportada por Jerome el 28 de septiembre de 2026. |
@@ -221,10 +224,14 @@ De dónde viene cada una:
 | `marcial-bjjaborigen-adeje` | 2026-11-27 | Marcador de Jerome en Google Maps, captura del 27-11-2026 (28.0845729, -16.7228577; «Junto a RED GYM, Costa Adeje»; «Dirección cercana: RED GYM, C. Alemania, 10, 38660 Costa Adeje»); Jerome, el 27-11: «Red gym será el de jiu jistu» |
 | `marcial-graciebarra-granadilla` | 2026-11-27 | Marcador de Jerome en Google Maps, captura del 27-11-2026 (28.0733559, -16.5574888; «Dirección cercana: Gracie Barra Granadilla Jiu Jitsu & Defensa Personal, de Abona, C. Hermano Pedro, No. 38, 38611 San Isidro») |
 | `marcial-halcon-sct` | 2026-11-26 | Marcador de Jerome en Google Maps, captura del 26-11-2026 (28.4658639, -16.2716740; «Dirección cercana: Judo Halcón, C. de Santiago Beyro, 14, 38007 Santa Cruz de Tenerife») |
+| `marcial-karatecanarias-realejos` | 2026-11-27 | Marcador de Jerome en Google Maps, captura del 27-11-2026 (28.3812640, -16.5839632; «Cerca de Ayuntamiento de Los Realejos, Los Realejos»; «Dirección cercana: KarateCanariastudio, edificio doctor, Avenida Canarias, Calle Dr. Antonio Gonzalez, 2, 38410 Los Realejos») |
 | `marcial-kunshinoken-adeje` | 2026-11-27 | Marcador de Jerome en Google Maps, captura del 27-11-2026 (28.1213527, -16.7385942; «Cerca de Pabellon las Torres- Fyffes, Adeje»; «Dirección cercana: Kunshi No Ken CD, 38670 Adeje») |
+| `marcial-kuubukan-sauzal` | 2026-11-27 | Marcador de Jerome en Google Maps, captura del 27-11-2026 (28.4817160, -16.4299605; «Dirección cercana: …, C. la Ermita, 15, 38360 El Sauzal») |
 | `marcial-samgukestrella-arona` | 2026-11-27 | Marcador de Jerome en Google Maps, captura del 27-11-2026 (28.0164318, -16.6742571; «Dirección cercana: Club TaeKwonDo Samguk La Estrella, C. Lomo Negro, 18, 38632 La Estrella») |
 | `marcial-samgukvalle-arona` | 2026-11-27 | Marcador de Jerome en Google Maps, captura del 27-11-2026 (28.0911740, -16.6608746; «Dirección cercana: Club Taekwondo Samguk Valle San Lorenzo, C. Era del Balo, 48, 38627 Valle de San Lorenzo») |
+| `marcial-sanchezbjj-orotava` | 2026-11-27 | Marcador de Jerome en Google Maps, captura del 27-11-2026 (28.3889620, -16.5216478; «Cerca de Jardines del Marquesado de la Quinta Roja, La Orotava»; «Dirección cercana: …, Ed. Usos Múltiples La Torrita, C. Educadora Lucía Mesa, 2, 38300 La Orotava») |
 | `marcial-tora-granadilla` | 2026-11-27 | Marcador de Jerome en Google Maps, captura del 27-11-2026 (28.0723214, -16.5537974; «Dirección cercana: …, C. Arguayoda, 9, 38611 San Isidro») |
+| `marcial-valhalla-orotava` | 2026-11-27 | Marcador de Jerome en Google Maps, captura del 27-11-2026 (28.3895150, -16.5203637; «Cerca de CEIP Santo Tomás De Aquino, La Orotava»; «Dirección cercana: Valhalla Contact Sports - Artes marciales, Av. la Torrita, 40, 38300 La Orotava») |
 | `marcial-zinkin-arona` | 2026-11-27 | Marcador de Jerome en Google Maps, captura del 27-11-2026 (28.0105706, -16.6410121; «Junto a Alondras Park, Costa del Silencio»; «Dirección cercana: …, Minerva, 16 - Alondras Park, c 106, 38630 Costa del Silencio») |
 | `mercadillo-la-victoria` | 2026-09-25 | Parche municipios-bloque1-B, metodo DERIVADO (no hay coordenada publicada). Punto medio entre «Casa de la Castana» (museo, OSM, 28.432695,-16.471387) y «Terrero Municipal de Lucha y Deportes» (OSM, 28.433360,-16.471129), separados 78 m, que es como el Ayuntamiento situa el mercadillo. Los tres pasos del parche se resolvieron con el OSM del propio repositorio (tools/osm_cerca.py) porque Overpass esta cerrado desde aqui: paso 1 exactamente 1 elemento, paso 2 ningun amenity=marketplace a 250 m (y 15 en toda la isla, asi que el extracto no los filtra), paso 3 exactamente 1. Se mueve 2.109 m. DERIVADO, no medido: si aparece la coordenada publicada, se cambia. |
 | `mercadona-granadilla` | 2026-09-27 | OSM del repositorio: «Mercadona» (supermarket), el unico de esa marca en 6 km, y cae en Granadilla de Abona como dice la ficha (14 paradas sin raya en medio, todas de Granadilla). El pin redondo estaba a 1.028 m. |
@@ -322,11 +329,14 @@ De dónde viene cada una:
 | `tea-tenerife` | 2026-09-27 | OSM del repositorio: «Tenerife Espacio de las Artes» (arts_centre), el nombre exacto de la ficha, a 45 m del pin redondo. Unico con ese nombre en la isla. |
 | `tejita` | 2026-09-06 | Censo Nacional de Zonas de Aguas de Bano 2025 · Bandera Azul 2026 · Google Places (listas de playas y charcos, «ninguna coordenada estimada»)  [listasplayascharcos.md] |
 | `teresitas` | 2026-09-06 | Censo Nacional de Zonas de Aguas de Bano 2025 · Bandera Azul 2026 · Google Places (listas de playas y charcos, «ninguna coordenada estimada»)  [listasplayascharcos.md] |
+| `terrero-alvarez-santaursula` | 2026-11-27 | Censo de instalaciones deportivas de la isla de Tenerife (Cabildo de Tenerife, datos.tenerife.es, CC BY), instalación 380393011 «Terrero de Lucha El Calvario», dato de 2019; OpenStreetMap (extracto de Geofabrik del 26-09-2026) lo pone a 6 m (area/356779260, «Terrero de El Calvario»); el nombre, el de RTVC («el terrero de lucha José Álvarez Gutiérrez de Santa Úrsula», final del Trofeo «Pancho Camurria», 19-04-2026) |
 | `terrero-canteras-laguna` | 2026-11-26 | Censo de instalaciones deportivas de la isla de Tenerife (Cabildo de Tenerife, datos.tenerife.es, CC BY), instalación 380239013 «Terrero Lucha Las Canteras», dato de 2019; el nombre, el de la página del Club de Lucha Canaria UniVlag (Universidad de La Laguna) |
 | `terrero-chaval-laguna` | 2026-11-27 | Guía agroturística «La Laguna Ecotours: Valle de Guerra» (Ayuntamiento de San Cristóbal de La Laguna, turismo.aytolalaguna.es, 2023), parada A del itinerario complementario, «Terrero de lucha de Valle de Guerra»: X 364837, Y 3156170 (UTM 28N); sus paradas de la iglesia del Rosario y de la Casa de Carta casan con OpenStreetMap a 3 y 7 m. El marcador de Jerome («Cerca de Terrero de Lucha Valle de Guerra») queda a 117 m |
-| `terrero-mencey-tegueste` | 2026-11-26 | OpenStreetMap, area/496986244 («Terrero Insular Mencey Tegueste»), extracto de Geofabrik del 26-09-2026; el censo del Cabildo (380466008, de 2019) lo pone a 8 m |
+| `terrero-mencey-tegueste` | 2026-11-28 | Censo de instalaciones deportivas de la isla de Tenerife (Cabildo de Tenerife, datos.tenerife.es, CC BY), instalación 380466008 «Terrero Insular Mencey Tegueste», dato de 2019; OpenStreetMap (extracto de Geofabrik del 26-09-2026) lo pone a 7 m (area/496986244, «Terrero Insular Mencey Tegueste») |
+| `terrero-municipal-victoria` | 2026-11-27 | Censo de instalaciones deportivas de la isla de Tenerife (Cabildo de Tenerife, datos.tenerife.es, CC BY), instalación 380511006 «Terrero Municipal de Lucha La Victoria», dato de 2019; OpenStreetMap (extracto de Geofabrik del 26-09-2026) lo pone a 5 m (area/432734354, «Terrero Municipal de Lucha y Deportes»); el alias, el de RTVC («el Terrero de Acentejo, en La Victoria», Torneo DISA-Gobierno de Canarias de 2026) |
 | `terrero-panchosuarez-sct` | 2026-11-26 | Marcador de Jerome en Google Maps, captura del 26-11-2026 (28.4812111, -16.2601237; «Dirección cercana: Terrero Insular de lucha Pancho Suárez., Carr. los Campitos, s/nº, 38170 Santa Cruz de Tenerife») |
 | `terrero-pollito-granadilla` | 2026-11-27 | Censo de instalaciones deportivas de la isla de Tenerife (Cabildo de Tenerife, datos.tenerife.es, CC BY), instalación 380178022 «Terrero Municipal de Lucha Polito», dato de 2019; OpenStreetMap (area/4804644, «Terrero de lucha Pollito de la Barriada», extracto de Geofabrik del 26-09-2026) lo pone a 22 m; el nombre, el de RTVC («el terrero de Ángel Armas "Pollito de la barriada" de San Isidro», 2025) |
+| `terrero-santiagoyanes-puerto` | 2026-11-27 | Censo de instalaciones deportivas de la isla de Tenerife (Cabildo de Tenerife, datos.tenerife.es, CC BY), instalación 380282037 «Terrero Lucha "Santiago Yanes"», dato de 2019; OpenStreetMap (extracto de Geofabrik del 26-09-2026) lo pone a 10 m (area/210830800, «Terrero de Lucha Santiago Yanes»); el nombre, el de RTVC (fase previa del Trofeo «Pancho Camurria», abril de 2026) y el alias, el de Diario de Avisos («el terrero Santiago Yanes de Punta Brava», 2019) |
 | `terrero-tomasgonzalez-sanmiguel` | 2026-11-27 | Censo de instalaciones deportivas de la isla de Tenerife (Cabildo de Tenerife, datos.tenerife.es, CC BY), instalación 380355026 «Terrero Municipal de Lucha Canaria San Miguel de Abona», dato de 2019; el nombre, el de RTVC («el terrero Tomás González de San Miguel de Abona», 2025) |
 | `turismo-cv-pedregales` | 2026-09-27 | OSM del repositorio: «Centro de Visitantes Los Pedregales» (information), a 21 m de la coordenada redonda anterior. Elemento unico con ese nombre en el extracto. |
 | `wc-benijo` | 2026-09-01 | Cuatro playas vuelven a su sitio, y sus satélites con ellas |
@@ -400,7 +410,7 @@ cuáles, así que desde aquí no se pueden separar.
 ## 1 · Con cuánta precisión está escrita cada coordenada
 
 Decimales **significativos** —los ceros de la derecha no cuentan— del eje
-menos preciso de cada ficha. Es la cuenta entera de los 1043, no un umbral:
+menos preciso de cada ficha. Es la cuenta entera de los 1053, no un umbral:
 
 | decimales | cuadrícula | fichas |
 |---|---|---|
@@ -408,8 +418,8 @@ menos preciso de cada ficha. Es la cuenta entera de los 1043, no un umbral:
 | 2 | ~1,1 km | **29** |
 | 3 | ~110 m | **135** |
 | 4 | ~11 m | **547** |
-| 5 | ~1 m | **50** |
-| 6 | ~10 cm | **251** |
+| 5 | ~1 m | **52** |
+| 6 | ~10 cm | **259** |
 | 7 | ~1 cm | **28** |
 | 15 |  | **1** |
 
@@ -588,9 +598,9 @@ Salida de `node tools/auditar_municipio.js`:
 
 ```
 === el municipio que dice la ficha, contra donde cae el punto ===
-  lugares....................................... 1043
-    que nombran un municipio.................... 576
-    de esos, comprobados contra el POLIGONO del Cabildo 566
+  lugares....................................... 1053
+    que nombran un municipio.................... 586
+    de esos, comprobados contra el POLIGONO del Cabildo 576
     y con el punto en el agua: no cae en ningun municipio 10
   solo nombran una zona de varios municipios.... 15
   no declaran municipio......................... 452
@@ -642,14 +652,14 @@ tenerife.es, webtenerife.com, eldia.es y los dos endpoints de Overpass dan
 `000` o `403`. Todo lo de arriba sale de cruzar datos que ya estaban dentro
 del repositorio.
 
-## 6 · Lo que sí queda comprobado sobre los 1043
+## 6 · Lo que sí queda comprobado sobre los 1053
 
 | comprobación | resultado |
 |---|---|
-| Caen dentro de la caja de Tenerife | **1043 de 1043** |
-| Caen en tierra (capa `earth` de OSM) | **1034** de 1043; 9 en el agua a propósito, exentas con su motivo, y **0** que tendrían que estar en tierra (`auditar_en_el_mar.py`) |
-| Ids únicos y con el formato `[a-z0-9-]` | **1043** de 1043 |
-| Tienen `desc` y `cat` en los once idiomas | **1043** de 1043 |
+| Caen dentro de la caja de Tenerife | **1053 de 1053** |
+| Caen en tierra (capa `earth` de OSM) | **1044** de 1053; 9 en el agua a propósito, exentas con su motivo, y **0** que tendrían que estar en tierra (`auditar_en_el_mar.py`) |
+| Ids únicos y con el formato `[a-z0-9-]` | **1053** de 1053 |
+| Tienen `desc` y `cat` en los once idiomas | **1053** de 1053 |
 | Referencias huérfanas desde el planificador | **0** de 161 |
 | Zonas de baño sin orientación | **0** de 99 |
 | `lifeguard` con un valor que no sea true/false/null | **0** |
