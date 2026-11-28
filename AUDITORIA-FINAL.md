@@ -11735,6 +11735,53 @@ controles en verde (la prueba que le pone ese tope por vídeo a ella misma sigue
 leídos en el registro; 2.362 nombres propios en cirílico y ninguna variante sospechosa; 61 tablas y 3.980 filas, y
 6.257 filas dentro y fuera del fuente; «Organice su día», 32 de 32; `app/www/`, 255 ficheros.
 
+## El combate del norte (bloque 5c, nota 74) y el terrero de Tegueste con el punto del censo (28 de noviembre)
+
+**Los diez.** Diez lugares del norte, de Tacoronte a Los Realejos, en las tres categorías del 5a, elegidos como los
+del 5a y el 5b: las opiniones de los clientes en Google se leen para elegir, y en la app no sale ninguna reseña ni
+ninguna nota, ni se guarda nada de Google. Siete clubes con el marcador de Jérôme (capturas del 27-11): de boxeo y
+kickboxing, Pro-Team Tacoronte, y Kratos Gym y Genio Team (Los Realejos); de artes marciales, Sánchez School BJJ y
+Valhalla Contact Sports (La Orotava), KarateCanariastudio (Los Realejos) y Dojo Kuubukan (El Sauzal). Y tres terreros
+con luchadas en 2025-26 (RTVC), con el punto del censo de instalaciones deportivas del Cabildo (dato de 2019) y su
+alias de búsqueda: el José Álvarez Gutiérrez («Terrero de Santa Úrsula»), el Municipal de La Victoria («Terrero de
+Acentejo») y el Santiago Yanes («Terrero de Punta Brava», en Puerto de la Cruz). En La Matanza de Acentejo, ninguno.
+Cuatro clubes se quedan fuera: Jérôme, mirándolos en Street View, no vio un lugar correcto («Nada de cartel y otro son
+casa»): MuayThai La Victoria, Unión Nakmuay Fight Club (La Orotava), Club Vera Thai y SM Martial Arts (Puerto de la
+Cruz); si alguien los ve abiertos, entran con su marcador. Con el 5a y el 5b, 13 lugares de boxeo y kickboxing, 12 de
+artes marciales y 9 de lucha canaria. Es el parche de esa sesión (el `0012` de la versión 2), con `git am`, sin
+cambios.
+
+**Tegueste.** El Terrero Insular Mencey Tegueste (del 5a) pasa al punto del censo del Cabildo (instalación 380466008,
+dato de 2019): de 28.524970, -16.339218, el de OpenStreetMap, a 28.524988, -16.339288. Es lo que quedó pendiente en la
+entrada del 27 de noviembre (el `0013`). El nombre y el texto no cambian; `datos/verificado.json` dice las dos
+fuentes.
+
+**Lo comprobado aquí.** Los tres parches, sobre `6859c2c`, dan los árboles de la nota (`0f8488ca…`, `e0ccd1ef…` y
+`9b2e19ef…`), y los 21 ficheros, sus sumas. Comparados con la adaptación del 5c hecha aquí sobre el mismo `main` (la
+versión 1 llevada de 1043 a 1053), son iguales salvo tres frases de la historia (la fecha, el 28 y no el 27; la
+redacción del README; el corte de una línea de «Idiomas»): va la de la versión 2. El censo no se ha podido abrir desde
+aquí (el portal de datos abiertos del Cabildo no deja bajarlo): los puntos del censo son los que leyó la sesión del
+mapa. Con el extracto de OpenStreetMap del repositorio, los cuatro caen dentro de su municipio y a 5,6 m (Santa
+Úrsula), 5,1 m (La Victoria), 9,5 m (Santiago Yanes) y 7,1 m (Tegueste) de su área de OpenStreetMap: redondeado, lo
+que dice `datos/verificado.json` (6, 5, 10 y 7 m; la nota daba 6,0 y 10,2 m en el primero y el tercero). Las cifras,
+de 1043 a 1053 lugares (47 categorías; 70 con alias de búsqueda): el schema.org, las fichas de las dos tiendas (en
+polaco, «1053 miejsca»; en rumano, «1053 de locuri»), las notas a Apple, el README, `auditar_datos.js` y este
+documento («Idiomas»: 61 tablas, 3.980 filas y 6.277). El rumano de los diez, en `idiomas/ro-fuente/lugares-13.json`
+(20 textos; `lugares_traduccion.js ro --probar`: casan 2.430 de 2.430); el polaco, en
+`idiomas/pl-lugares/18-combate-norte.json`. Lo que se monta con las herramientas (`ro.json`, `pl.json`, la ficha de
+Google Play, las zonas de los lugares y los nombres del mapa en chino), rehecho sobre el árbol final: no cambia nada.
+`REVISION-LUGARES.md` (el `0014`), igual al que da aquí `informe_lugares.js` con las librerías de verdad.
+
+**La auditoría entera** (comb5cv2a, sobre ese árbol, de 12:17 a 15:14 UTC): en verde salvo dos. `auditar_cielo.js`, 1
+de 311: el paso de la ISS del 2 de diciembre a las 18:34 (el orden de sus instantes, con la ISS en la sombra de la
+Tierra), igual en `main`, y en cola. Y `auditar_entrenador.js`, otra vez parado en el vídeo de cada ejercicio
+(esperando a `window.entero` sin gastar CPU, diez minutos seguidos); se paró a mano y la auditoría siguió con el
+resto. Sola, sobre este árbol, con la copia que apunta cada vídeo y le da 3 minutos (fuera del repositorio), pasó
+entera sin colgarse: 1.210 pases y 88 controles en verde (la prueba que le pone ese tope por vídeo a ella misma sigue
+en cola). Del resto: 159.220 textos leídos en el registro; 2.362 nombres propios en cirílico y ninguna variante
+sospechosa; 61 tablas y 3.980 filas, y 6.277 filas dentro y fuera del fuente; «Organice su día», 32 de 32; el «Pase de
+viaje», 287 de 287; `app/www/`, 255 ficheros.
+
 ## La política de privacidad · lo que decía y lo que la app hace
 
 Decía dos cosas que no eran ciertas, en los diez idiomas:
