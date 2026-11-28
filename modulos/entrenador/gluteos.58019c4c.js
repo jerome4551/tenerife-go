@@ -1,4 +1,4 @@
-/* modulos/entrenador/gluteos.<huella>.js — Jérôme, el entrenador: las coreografías de «gluteos» (43 ejercicios).
+/* modulos/entrenador/gluteos.<huella>.js — Jérôme, el entrenador: las coreografías de «gluteos» (47 ejercicios).
    Lo pide modulos/entrenador.js al abrir la ficha de uno de ellos (TG_ENTRENADOR.pedir); solo, no hace nada.
    <huella> son los 8 primeros caracteres del sha256 de este fichero: si cambia una coma, cambia el nombre, y cada
    motor pide los suyos. Recibe del motor lo que usa de él (N) y le devuelve las huellas de los pasos de sus fichas.
@@ -11,12 +11,12 @@
   T._trozo('gluteos', function (N) {
     var ALTO_MUN = N.ALTO_MUN, BRAZO = N.BRAZO, C = N.C, COREO = N.COREO, D = N.D, EN_SUELO = N.EN_SUELO, LADOS = N.LADOS, PIE = N.PIE,
         PLANA_PARED = N.PLANA_PARED, PRONO = N.PRONO, PUNO = N.PUNO, RAD = N.RAD, SUELTA = N.SUELTA, SUPINO_SUELO = N.SUPINO_SUELO, V = N.V,
-        aLosLados = N.aLosLados, aUnBrazo = N.aUnBrazo, abre = N.abre, aplicar = N.aplicar, apoyada = N.apoyada, arco = N.arco,
+        aLosLados = N.aLosLados, aUnBrazo = N.aUnBrazo, abre = N.abre, activo = N.activo, aplicar = N.aplicar, apoyada = N.apoyada, arco = N.arco,
         bajaSube = N.bajaSube, bajoZapa = N.bajoZapa, baseDe = N.baseDe, baseEjes = N.baseEjes, busca = N.busca, colgando = N.colgando,
         conAgarre = N.conAgarre, cuelga = N.cuelga, deLado = N.deLado, deTalon = N.deTalon, el = N.el, enPunta = N.enPunta,
         enSusMuslos = N.enSusMuslos, entre = N.entre, girar = N.girar, giroY = N.giroY, inclinado = N.inclinado, largo = N.largo, linea = N.linea,
-        mas = N.mas, menos = N.menos, plano = N.plano, por = N.por, punto = N.punto, refleja = N.refleja, reflejo = N.reflejo, resolver = N.resolver,
-        sinParte = N.sinParte, sobre = N.sobre, unidad = N.unidad;
+        manoHacia = N.manoHacia, mas = N.mas, menos = N.menos, plano = N.plano, por = N.por, punto = N.punto, refleja = N.refleja,
+        reflejo = N.reflejo, resolver = N.resolver, sinParte = N.sinParte, sobre = N.sobre, unidad = N.unidad;
   /* ───────────────────────── las coreografías: GLÚTEOS (bloque 10) ─────────────────────────
      Las mismas reglas que en 70-coreografias.js: cada una sale de los pasos verificados de su ficha y no añade técnica
      que la ficha no diga. Van por familias: tumbado de lado (la abducción, la aducción y la almeja), de pie con apoyo en la
@@ -118,6 +118,32 @@
         posturas: P, inicio: 'a', encuadra: ['a', 'd', 'a2', 'vs'],
         pasos: ['a', { sec: [['c1', 0.7, 'suave'], ['c2', 1.0, 'suave'], ['c', 1.0, 'suave']], desde: 'a' },
                 { sec: [['d', 1.5, 'suave'], ['d', 0.45], ['c', 1.8, 'freno'], ['c', 0.2], ['c2', 0.5, 'suave'], ['c1', 0.6, 'suave'], ['a', 0.5, 'suave']].concat(vuelta), desde: 'c' }]
+      };
+    })();
+
+    /* la recogida de pierna (bloque 19): de lado, con las piernas estiradas, mantiene la pierna de arriba un poco elevada sobre la de abajo
+       (a la altura de su cadera: tendida en el aire); dobla la cadera y la rodilla de esa pierna hasta formar un ángulo recto,
+       manteniendo la pierna y el pie a la misma altura durante todo el movimiento (el muslo va hacia delante del cuerpo y la espinilla
+       queda hacia los pies: todo, en un plano paralelo al suelo); vuelve a estirarla con control y, al terminar, cambia de lado.
+       El tobillo va clavado a su camino, que es una recta a esa altura; la rodilla, hacia delante */
+    COREO['recogida-pierna-tumbado-de-lado'] = (function () {
+      var base = almohada(deLado()), abajo = piernaAbajo(base), a0 = piernaArriba(abajo, 0), a = piernaArriba(abajo, 9.5), P = { a0: a0, a: a };
+      var ci = resolver(abajo).i.cad, ya = resolver(a).i.tob[1], KI = ['ti'];
+      /* la pierna de arriba con el muslo «g» grados hacia delante del cuerpo y la rodilla doblada lo mismo (la espinilla sigue mirando
+         hacia los pies): el tobillo, a su altura */
+      var recoge = function (g) {
+        var r = g * RAD;
+        return sobre(abajo, { pi: piernaCon(abajo, 'i', [ci[0] - D.muslo * Math.sin(r), ya, ci[2] + D.muslo * Math.cos(r) + D.pierna], 0), ti: { tob: 8 } });
+      };
+      P.m = recoge(48); P.b = recoge(90);
+      P.a02 = refleja(a0); P.a2 = refleja(a); P.m2 = refleja(P.m); P.b2 = refleja(P.b);
+      var vuelta = darLaVuelta(P, 'v', 'a0');
+      return {
+        vista: [[-52, 22], [-88, 14]], rastro: 'ri', esfuerzo: [0, 1],
+        posturas: P, inicio: 'a', encuadra: ['a0', 'a', 'b', 'a02', 'vs'],
+        rep: [['m', 0.9, 'entra', KI], ['b', 0.9, 'sale', KI], ['b', 0.5], ['m', 1.0, 'entra', KI], ['a', 1.0, 'sale', KI], ['a', 0.4]],
+        pasos: [{ sec: [['a0', 1.0], ['a', 1.4, 'suave']], desde: 'a0' }, 'rep',
+                { sec: [['m', 0.9, 'entra', KI], ['a', 0.9, 'sale', KI], ['a0', 0.8, 'suave']].concat(vuelta, [['a2', 0.9, 'suave'], ['m2', 0.8, 'entra', ['td']], ['b2', 0.8, 'sale', ['td']]]), desde: 'b', dura: 8.6 }]
       };
     })();
 
@@ -869,6 +895,67 @@
       };
     })();
 
+    /* ── caminando, con la rodilla arriba antes de cada zancada (bloque 19) ── De pie en z = −L, sube la rodilla izquierda como al marchar
+       (d1: el talón, ya arriba; k1), da la zancada al frente (el pie izquierdo, a z = 0) y baja (b1: ahí hace su gesto, g1); se levanta
+       sobre la pierna de delante (u1), el otro pie pasa a su lado (w1) y sube la rodilla derecha (k2); da la zancada con ella (z = L: lo
+       mismo, reflejado), y acaba de pie en z = L. gesto(postura de abajo, 'i' | 'd' la pierna de delante): [de camino, el gesto];
+       devuelve las posturas y los tramos de cada parte */
+    function conRodilla(x, gesto) {
+      var Z = zancadas(x), L = Z_LARGO, I = {}, P = {}, n;
+      var rodilla = function (z) { return { pel: [-2.6, PIE - 0.9, z - L + 1.5], pd: { suelo: [-x, z - L], abre: 2 }, pi: { e: 82, z: 1, c: 90 }, ti: { tob: 10 } }; };
+      var despega = function (z) { return { pel: [-1.6, PIE - 0.5, z - L + 0.6], pd: { suelo: [-x, z - L], abre: 2 }, pi: { suelo: [x, z - L], abre: 2, talon: 36 } }; };
+      /* al marchar: el brazo contrario a la rodilla que sube, delante; el otro, algo atrás */
+      var marcha = { bd: { e: 30, z: 0, g: 0, c: 62 }, bi: { e: 14, z: 180, g: 180, c: 26 }, m: SUELTA };
+      I.e0 = Z.pie(-L); I.d1 = despega(0); I.k1 = sobre(rodilla(0), marcha); I.v1 = Z.va(0); I.t1 = Z.talon(0); I.f1 = Z.alta(0); I.b1 = Z.baja(0); I.u1 = Z.alza(0); I.w1 = Z.pasa(0);
+      I.k2 = refleja(sobre(rodilla(L), marcha)); I.v2 = refleja(Z.va(L)); I.t2 = refleja(Z.talon(L)); I.f2 = refleja(Z.alta(L)); I.b2 = refleja(Z.baja(L)); I.u2 = refleja(Z.alza(L)); I.e2 = Z.pie(L);
+      for (n in I) P[n] = SUELTOS(I[n]);
+      var g1 = gesto(P.b1, 'i'), g2 = gesto(P.b2, 'd');
+      P.m1 = g1[0]; P.g1 = g1[1]; P.m2 = g2[0]; P.g2 = g2[1];
+      var T = function (m, sg, c) { return [m, sg, c, T2]; };
+      return {
+        P: P,
+        sale: [T('e0', 0.5), T('d1', 0.3, 'entra'), T('k1', 0.55, 'sale'), T('k1', 0.35), T('v1', 0.4, 'entra'), T('t1', 0.25, 'lineal'), T('f1', 0.25, 'sale'), T('b1', 1.0, 'freno')],
+        gesto: [T('m1', 0.5, 'entra'), T('g1', 0.65, 'sale')],
+        sigue: [T('g1', 0.4), T('m1', 0.45, 'entra'), T('u1', 0.55, 'empuje'), T('w1', 0.4, 'lineal'), T('k2', 0.45, 'sale'), T('k2', 0.3), T('v2', 0.4, 'entra'), T('t2', 0.25, 'lineal'), T('f2', 0.25, 'sale'), T('b2', 0.95, 'freno'),
+                T('m2', 0.45, 'entra'), T('g2', 0.6, 'sale'), T('g2', 1.0), T('m2', 0.45, 'entra'), T('u2', 0.55, 'empuje'), T('e2', 0.5, 'sale')]
+      };
+    }
+    function duraDe(sec) { var t = 0; sec.forEach(function (q) { t += q[1]; }); return Math.ceil(t * 10) / 10 + 0.4; }
+
+    /* la zancada caminando con el brazo arriba: sube una rodilla como al marchar y, desde esa posición, da una zancada hacia delante; en la
+       zancada estira hacia arriba el brazo contrario a la pierna de delante, con el abdomen activo y apretando el glúteo de la pierna de
+       atrás; se levanta, avanza y repite con la otra pierna a lo largo de un tramo corto */
+    COREO['zancada-caminando-brazo-arriba'] = (function () {
+      var ARR = { a: [D.hombroX - 1.5, D.hombroY + 53.6, 1.5], en: 'torax', polo: [1, 0.1, 0.6] }, MED = { a: [D.hombroX - 1, D.hombroY + 16, 41], en: 'torax', polo: [1, -0.5, 0.2] };
+      var W = conRodilla(13, function (B, del) {
+        var k = del === 'i' ? 'd' : 'i', sg = k === 'i' ? 1 : -1, c = {}, c2 = {}, h = {};
+        c['b' + k] = k === 'i' ? MED : reflejo(MED); c['m' + k] = { tipo: 'abierta', prono: 0 };
+        c2['b' + k] = k === 'i' ? ARR : reflejo(ARR); h[k] = [3.5, 0]; h[k === 'i' ? 'd' : 'i'] = [0, 0]; c2.hom = h;
+        var Q = sobre(B, c2), m = {};
+        m['m' + k] = manoHacia(Q, k, [0, 1, 0], [-sg, 0, 0], 'abierta', 0);
+        return [sobre(B, c), sobre(Q, m)];
+      });
+      return {
+        vista: [[70, 12], [26, 14]], rastro: 'pel', clavos: T2, zoom: 0.92,
+        posturas: W.P, inicio: 'e0', encuadra: ['e0', 'g1', 'g2', 'e2'],
+        pasos: [{ sec: W.sale, desde: 'e0' }, { sec: W.gesto, desde: 'b1' }, { sec: W.sigue, desde: 'g1', dura: duraDe(W.sigue) }]
+      };
+    })();
+
+    /* con giro de tronco: sube una rodilla como al marchar y da una zancada hacia delante; en la zancada abre los brazos y gira el tronco
+       hacia el lado de la pierna de delante, sin girar la pelvis; se levanta y sigue avanzando, alternando la pierna de delante */
+    COREO['zancada-caminando-giro'] = (function () {
+      var W = conRodilla(13, function (B, del) {
+        var sg = del === 'i' ? 1 : -1, abre = function (e, c) { return { b: { e: e, z: 88, g: 80, c: c }, m: { tipo: 'abierta', prono: 90 } }; };
+        return [sobre(B, sobre(abre(50, 14), { col: [0, 0, sg * 8] })), sobre(B, sobre(abre(87, 8), { col: [0, 0, sg * 40], cab: [0, sg * 22, 0], hom: [0, -1] }))];
+      });
+      return {
+        vista: [[64, 12], [18, 16]], rastro: 'hombros', clavos: T2, zoom: 0.9,
+        posturas: W.P, inicio: 'e0', encuadra: ['e0', 'g1', 'g2', 'e2'],
+        pasos: [{ sec: W.sale, desde: 'e0' }, { sec: W.gesto, desde: 'b1' }, { sec: W.sigue, desde: 'g1', dura: duraDe(W.sigue) }]
+      };
+    })();
+
     /* caminando, con mancuernas: una en cada mano, de pie con los pies a la anchura de los hombros; da un paso largo, hasta que la rodilla de
        delante forma más o menos un ángulo recto y la de atrás queda cerca del suelo, sin tocarlo; completa el paso poniéndose de pie (junta
        el pie de atrás al de delante) y sigue con la otra pierna */
@@ -931,6 +1018,44 @@
         posturas: P, inicio: 'a', encuadra: ['a', 'b', 'b2'],
         rep: una('').concat(una('2')),
         pasos: ['a', { sec: una('').slice(0, 3), desde: 'a' }, { sec: [['b', 1.4, 'freno', T2]], desde: 'h' }, { rep: 2.6 }]
+      };
+    })();
+
+    /* las zancadas laterales encadenadas (bloque 19): de lado al sentido de la marcha, da una zancada lateral y se sienta hacia atrás en
+       esa posición, sin que la rodilla pase de la punta del pie; da un pequeño paso saltado para recolocarse (el pie de atrás viene junto
+       al otro, con un botecito) y repite la zancada lateral hacia el mismo lado, avanzando a lo largo de un tramo corto. La repetición:
+       dos zancadas hacia su derecha y, de vuelta, dos hacia su izquierda (las mismas, reflejadas), mirando siempre al frente */
+    COREO['zancadas-laterales-encadenadas'] = (function () {
+      var PASO = 64, L = lateral(SUELTOS), P = {}, rep = [], br = function (e, z, c) { return { b: { e: e, z: z, g: z, c: c }, m: SUELTA }; };
+      L.l = sobre(L.l, br(14, 70, 14)); L.w = sobre(L.w, br(22, 30, 14)); L.h = sobre(L.h, br(48, 12, 16)); L.b = sobre(SUELTOS(L.b), br(84, 8, 18));
+      /* el paso saltado: sobre la pierna que guía, el otro pie viene por el aire (r); un botecito, con los dos pies en el aire (s); y cae
+         con los pies otra vez a la anchura de la cadera, un paso más allá */
+      var cae = { punta: [0, -0.3, 0.954], arriba: [0, 0.954, 0.3] };
+      L.r = sobre(SUELTOS({ pel: [-58, 82.6, -3], giro: [0, 6, 0], cab: [-4, 0, 0], pd: { suelo: [-74, 0], abre: 0, talon: 16 }, pi: { a: [-30, 16, 1], polo: [0.2, 0.1, 1] }, ti: alAire(0) }), br(20, 50, 22));
+      L.s = sobre(SUELTOS({ pel: [-63.2, PIE + 2.2, -0.5], pd: { a: [-74, D.tobillo + 5, 0], polo: [-0.05, 0.1, 1] }, td: cae, pi: { a: [-52.5, D.tobillo + 7, 0.5], polo: [0.1, 0.1, 1] }, ti: cae }), br(16, 80, 20));
+      /* la misma postura, corrida «dx» hacia su izquierda (todo lo dicho en el mundo) */
+      var corre = function (Q, dx) {
+        var R = {}, k, tr = function (q) { var n = {}, j; for (j in q) n[j] = q[j]; if (q.suelo) n.suelo = [q.suelo[0] + dx, q.suelo[1]]; if (q.a && !q.en) n.a = [q.a[0] + dx, q.a[1], q.a[2]]; return n; };
+        for (k in Q) R[k] = Q[k];
+        R.pel = [Q.pel[0] + dx, Q.pel[1], Q.pel[2]]; ['pi', 'pd'].forEach(function (q) { if (Q[q]) R[q] = tr(Q[q]); });
+        return R;
+      };
+      var T = function (m, sg, c) { return [m, sg, c, T2]; };
+      var una = function (pre, Q, dx, llega) {
+        ['l', 'w', 'h', 'b', 'r', 's'].forEach(function (q) { P[pre + q] = corre(Q[q], dx); });
+        return [T(pre + 'l', 0.35, 'entra'), T(pre + 'w', 0.35, 'sale'), T(pre + 'h', 0.5, 'suave'), T(pre + 'b', 1.0, 'freno'), T(pre + 'b', 0.4),
+                T(pre + 'h', 0.5, 'empuje'), T(pre + 'r', 0.3, 'lineal'), T(pre + 's', 0.2, 'lineal'), T(llega, 0.24, 'sale'), T(llega, 0.2)];
+      };
+      var M = {}; ['l', 'w', 'h', 'b', 'r', 's'].forEach(function (q) { M[q] = refleja(L[q]); });
+      P.a0 = L.a; P.a1 = corre(L.a, -PASO); P.a2 = corre(L.a, -2 * PASO);
+      var d1 = una('d', L, 0, 'a1'), d2 = una('e', L, -PASO, 'a2'), i1 = una('i', M, -2 * PASO, 'a1'), i2 = una('j', M, -PASO, 'a0');
+      rep = d1.concat(d2, i1, i2);
+      return {
+        vista: [[24, 14], [-62, 12]], rastro: 'pel', esfuerzo: [5, 15, 25, 35], clavos: T2, zoom: 0.9,
+        posturas: P, inicio: 'a0', encuadra: ['a0', 'db', 'eb', 'a2', 'ib'],
+        rep: rep,
+        pasos: [{ sec: d1.slice(0, 4).concat([T('db', 1.0), T('dh', 0.55, 'empuje'), T('dl', 0.45, 'lineal'), T('a0', 0.4, 'sale'), T('a0', 0.35)], d1.slice(0, 4)), desde: 'a0', dura: 7.5 },
+                { rep: 2.6 }]
       };
     })();
 
@@ -1230,6 +1355,6 @@
       };
     })();
   })();
-    return {"abduccion-tumbado-lado": "1389c93a56aa", "aduccion-tumbado-lado": "8e7963758620", "almeja": "6bbafb43da49", "almeja-plancha-lateral": "f4f6f7923ce5", "copenhague-rodilla": "188964946062", "copenhague": "727eea2da3b5", "patada-gluteo-cuadrupedia": "780cab940a15", "patada-lateral-cuadrupedia": "31b9a175e016", "estiramiento-rana": "942d71268f9f", "rana-boca-abajo": "33fc493e3d35", "elevacion-lateral-pierna-pie": "05f2a9379f4e", "extension-cadera-de-pie": "a86379c74018", "empuje-isometrico-pared": "d126da8ffbf1", "puente-gluteos-extension-pierna": "4098c5db60f8", "puente-gluteos-una-pierna": "a58aa22a14c6", "hip-thrust-barra": "b820d3c57dbe", "hip-thrust-mancuernas": "dc2300bd1c9e", "hip-thrust-una-pierna": "bab34ea1f9d2", "patada-gluteo-polea": "30233c1dc776", "aduccion-cadera-polea": "5f4dd1d91a74", "pull-through-polea": "737dc89ec005", "peso-muerto-sumo-kettlebell": "92ef44693600", "swing-kettlebell": "edc767424f23", "zancada-estatica": "33341610b063", "zancada-frontal": "2e2f1b4d1866", "zancada-mancuernas": "6a603fde9f37", "zancada-barra": "171dfbff963e", "zancada-atras-mancuernas": "1785df0c481b", "zancada-atras-barra": "7b848f7ec56c", "zancada-caminando": "87d2cc23982c", "zancada-caminando-mancuernas": "57cca78a8534", "zancada-cruzada": "1ff3227a1b50", "zancada-lateral": "a176c84b9ff1", "zancada-lateral-mancuernas": "081ac4ae5810", "zancada-atras-salto": "a674f5372a55", "zancada-salto": "074217004d93", "salto-lateral-un-pie": "e3bc61ac3ec1", "sentadilla-bulgara-barra": "72bf07fa78ed", "sentadilla-bulgara-mancuerna": "cc49849e5800", "subida-lateral-escalon": "fe073c27cf0c", "peso-muerto-sumo": "b51d13e45e2d", "estiramiento-gluteo-tumbado": "2e5135c553f1", "estiramiento-mariposa": "a7dcc2f44374"};
+    return {"abduccion-tumbado-lado": "1389c93a56aa", "aduccion-tumbado-lado": "8e7963758620", "recogida-pierna-tumbado-de-lado": "da333484f83c", "almeja": "6bbafb43da49", "almeja-plancha-lateral": "f4f6f7923ce5", "copenhague-rodilla": "188964946062", "copenhague": "727eea2da3b5", "patada-gluteo-cuadrupedia": "780cab940a15", "patada-lateral-cuadrupedia": "31b9a175e016", "estiramiento-rana": "942d71268f9f", "rana-boca-abajo": "33fc493e3d35", "elevacion-lateral-pierna-pie": "05f2a9379f4e", "extension-cadera-de-pie": "a86379c74018", "empuje-isometrico-pared": "d126da8ffbf1", "puente-gluteos-extension-pierna": "4098c5db60f8", "puente-gluteos-una-pierna": "a58aa22a14c6", "hip-thrust-barra": "b820d3c57dbe", "hip-thrust-mancuernas": "dc2300bd1c9e", "hip-thrust-una-pierna": "bab34ea1f9d2", "patada-gluteo-polea": "30233c1dc776", "aduccion-cadera-polea": "5f4dd1d91a74", "pull-through-polea": "737dc89ec005", "peso-muerto-sumo-kettlebell": "92ef44693600", "swing-kettlebell": "edc767424f23", "zancada-estatica": "33341610b063", "zancada-frontal": "2e2f1b4d1866", "zancada-mancuernas": "6a603fde9f37", "zancada-barra": "171dfbff963e", "zancada-atras-mancuernas": "1785df0c481b", "zancada-atras-barra": "7b848f7ec56c", "zancada-caminando": "87d2cc23982c", "zancada-caminando-brazo-arriba": "021d05518b51", "zancada-caminando-giro": "00b9999ba2ab", "zancada-caminando-mancuernas": "57cca78a8534", "zancada-cruzada": "1ff3227a1b50", "zancada-lateral": "a176c84b9ff1", "zancadas-laterales-encadenadas": "f57d50764f1e", "zancada-lateral-mancuernas": "081ac4ae5810", "zancada-atras-salto": "a674f5372a55", "zancada-salto": "074217004d93", "salto-lateral-un-pie": "e3bc61ac3ec1", "sentadilla-bulgara-barra": "72bf07fa78ed", "sentadilla-bulgara-mancuerna": "cc49849e5800", "subida-lateral-escalon": "fe073c27cf0c", "peso-muerto-sumo": "b51d13e45e2d", "estiramiento-gluteo-tumbado": "2e5135c553f1", "estiramiento-mariposa": "a7dcc2f44374"};
   });
 })();

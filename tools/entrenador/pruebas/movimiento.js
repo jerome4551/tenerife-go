@@ -21,7 +21,7 @@ const TX = JSON.parse(fs.readFileSync(path.join(RAIZ, 'datos/cuerpo/ejercicios-e
 const nodo = () => ({ style: {}, childNodes: [], classList: { add() {}, remove() {}, toggle() {} }, setAttribute() {}, getAttribute() { return ''; }, appendChild(c) { return c; }, insertBefore(c) { return c; }, removeChild() {}, get firstChild() { return null; } });
 function director(co) {
   const esc = { material: (co.material || []).map(q => { try { return new T.MATERIAL[q[0]]({ defs: nodo() }, q[1] || {}); } catch (e) { return { colocar() {} }; } }), poner() {}, detras: nodo(), encima: nodo(), cam: new T.Camara(),
-    cab: { emocion() {}, parpadea() {}, m: {}, habla: 0, t: 0, paso() {}, hablar() {} }, fig: {}, pintar() {} };
+    cab: { emocion() {}, parpadea() {}, cerrar() {}, m: {}, habla: 0, t: 0, paso() {}, hablar() {} }, fig: {}, pintar() {} };
   const d = new T.Director(esc); d.cargar(co); d.pintarRastro = () => {}; d.pintarMarcas = () => {};
   return d;
 }

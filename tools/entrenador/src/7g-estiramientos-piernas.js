@@ -1205,21 +1205,32 @@
 
     /* la patada con la pierna recta, caminando: mientras camina, lanza hacia delante una pierna estirada, con la punta del pie hacia
        arriba; lleva hacia la punta de ese pie la mano contraria (con el tronco erguido: gira un poco hacia ella); da unos pasos y repite
-       con la otra pierna */
+       con la otra pierna.
+       (28-11-2026, Jerome: «mira online la mejor manera de hacerlo») La mano espera delante, con el brazo estirado, y es LA PIERNA la que
+       sube hasta ella: la punta del pie llega a tocar las yemas, un poco por encima de la altura de la cadera, con el tronco alto y la
+       espalda recta. Así lo describen las fuentes de la ficha (Wesleyan: «step & kick leg up, alt arm & toe touch»; Therapeutic
+       Associates: el brazo contrario, hacia la punta del pie) y las de referencia (BMC Sports Science 2022, «straight-leg march»: los
+       brazos al frente y la pierna estirada sube hacia las manos; JMU y The Citadel: la punta toca la mano contraria, con buena postura y
+       la espalda recta). Lo que ninguna pide es doblar el tronco para alcanzar el pie */
     COREO['patada-pierna-recta-caminando'] = (function () {
       var P = {}, W = caminata(P, SUELTO);
-      var arriba0 = enUnaPierna({ pi: { e: 80, z: 0, c: 4 }, ti: { tob: 0 } }, sobre(SUELTO, { giro: [0, 3, 0] }));
+      var arriba0 = enUnaPierna({ pi: { e: 93, z: 0, c: 4 }, ti: { tob: 0 } }, sobre(SUELTO, { giro: [0, 3, 0] }));
       var medio = enUnaPierna({ pi: { e: 40, z: 0, c: 10 }, ti: { tob: 4 } }, SUELTO);
       /* la mano derecha, hacia la punta del pie izquierdo: el brazo, estirado hacia ella */
       var toca = (function () {
         /* (24-11-2026) El tronco, erguido: apenas se inclina y gira un poco hacia la pierna; es el brazo el que va hacia la punta del
            pie, estirado al frente (antes el tronco se doblaba 36° por la columna para llegar a tocarla, y quedaba encorvado: las
            fuentes de referencia de este ejercicio piden el tronco alto y la pierna a la altura de la cadera) */
-        var Q = enUnaPierna({ pi: { e: 86, z: 0, c: 4 }, ti: { tob: 0 } }, { giro: [0, 7, 0], col: [6, 0, 16], cab: [-7, -6, 0], hom: { i: [0, -1], d: [1, 3] }, bi: { e: 24, z: 176, g: 176, c: 14 }, mi: SUELTA });
-        var E = resolver(Q), F = mas(E.i.tob, mas(por(E.i.punta, 17), por(E.i.arriba, -2))), u = unidad(menos(F, E.d.hom));
-        /* el brazo, casi estirado (el codo, unos 20 grados: estirado del todo, la mano no sabe hacia dónde mira y gira de golpe al ir y al volver) */
-        var R = sobre(Q, { bd: { a: mas(E.d.hom, por(u, Math.min(L_BRAZO - 0.9, largo(menos(F, E.d.hom)) - 15))), polo: [-1, -0.3, -0.2] } });
-        return sobre(R, { md: manoHacia(R, 'd', u, [0, -1, 0.2], 'abierta') });
+        /* (28-11-2026) Y la pierna, hasta la mano: sube 8° por encima de la horizontal (antes se quedaba 13° por debajo y las yemas, a 24 cm
+           de la punta del pie). El tronco sigue igual de alto (12° de la vertical) y gira un poco más hacia la pierna (22°) */
+        var Q = enUnaPierna({ pi: { e: 106, z: 0, c: 4 }, ti: { tob: 0 } }, { giro: [0, 6, 0], col: [5, 0, 22], cab: [-7, -6, 0], hom: { i: [0, -1], d: [1, 5] }, bi: { e: 24, z: 176, g: 176, c: 14 }, mi: SUELTA });
+        /* las yemas, sobre la puntera de la zapatilla (Y: un dedo por encima de su extremo); el brazo va derecho hacia ahí, casi estirado
+           (el codo, unos 25 grados: estirado del todo, la mano no sabe hacia dónde mira y gira de golpe al ir y al volver), y la mano
+           sigue la línea del brazo, con la palma hacia abajo (con la palma dicha a plomo, los dedos apuntaban 23° más arriba que el brazo
+           y las yemas pasaban a 6 cm de la puntera) */
+        var E = resolver(Q), Y = mas(mas(E.i.tob, mas(por(E.i.punta, D.punta), por(E.i.arriba, -1.5))), [0, 1, 0]), u = unidad(menos(Y, E.d.hom));
+        var R = sobre(Q, { bd: { a: mas(E.d.hom, por(u, Math.min(L_BRAZO - 0.9, largo(menos(Y, E.d.hom)) - D.dedos))), polo: [-0.2, -1, 0] } });
+        return sobre(R, { md: manoHacia(R, 'd', u, sinParte([0, -1, 0], u), 'abierta') });
       })();
       /* la pierna pasa recogida junto a la otra (como en un paso corriente) y de ahí se lanza: de puntillas atrás a medio subir, estirada, la
          punta barría el suelo */
@@ -1235,4 +1246,57 @@
                 { sec: [['e1', 0.3, null, apoyo(1)]].concat(baja(1), W.sigue(1), W.pasoCorriente(2), W.pasoCorriente(3), conMano(4), [['e4', 0.7, null, apoyo(4)]], baja(4), W.acaba(4)), desde: 'e1', dura: 5.5 }]
       };
     })();
+    /* ── dos marchas del bloque 19 (glúteos y cadera, sin material): van aquí porque son caminatas ── */
+    /* la marcha de equilibrio con pausa: abre los brazos a los lados a la altura de los hombros y fija la mirada en un punto delante de él;
+       camina en línea recta poniendo un pie delante del otro; y en cada paso levanta la pierna de atrás (la rodilla, al frente) y hace una
+       breve pausa antes de llevarla adelante */
+    COREO['marcha-equilibrio-pausa'] = (function () {
+      var CRUZ = { b: { e: 89, z: 90, g: 90, c: 6 }, m: { tipo: 'abierta', prono: 90 } }, P = {}, W = caminata(P, CRUZ);
+      var lento = function (l, k) { return l.map(function (q) { return [q[0], q[1] * k, q[2], q[3]]; }); };
+      P.de = dePie(SUELTO);
+      var pasa = enUnaPierna({ pi: { a: [SEP - 1, 18.5, -8], polo: [0, 0.1, 1] }, ti: { punta: [0, -0.2, 0.98], arriba: [0, 0.98, 0.2] } }, sobre(CRUZ, { pel: [-2.6, PIE - 0.8, 1] }));
+      var arriba_ = enUnaPierna({ pi: { e: 54, z: 0, c: 76 }, ti: { tob: 10 } }, CRUZ);
+      var pausa = function (k) { return W.gesto(k, [['t', pasa, 0.36, 'entra'], ['g', arriba_, 0.5, 'sale']]).concat([['g' + k, 0.9, null, apoyo(k)]]); };
+      var fin = pausa(2).concat(lento(W.sigue(2), 1.3), pausa(3), lento(W.acaba(3), 1.3));
+      return {
+        vista: [[-52, 12], [30, 12]], rastro: 'rodillas', clavos: T2, zoom: 0.9,
+        posturas: P, inicio: 'de', encuadra: ['de', 's0', 'g2', 'f3'],
+        pasos: [{ sec: [['de', 0.8], ['s0', 1.3, 'suave']], desde: 'de' },
+                { sec: lento(W.sale().concat(W.pasoCorriente(1)), 1.5), desde: 's0' },
+                { sec: fin, desde: 'd2' }]
+      };
+    })();
+
+    /* la marcha con alcance hacia el pie: da un paso y se queda sobre esa pierna mientras sube la rodilla de la otra hasta que el muslo
+       queda paralelo al suelo; activa el abdomen y aprieta el glúteo de la pierna de apoyo; después se inclina hacia delante y lleva el
+       brazo contrario hacia el pie de apoyo (la pierna libre se va atrás, que es lo que lo equilibra); vuelve arriba, da un paso y repite
+       con la otra pierna */
+    COREO['marcha-con-alcance-al-pie'] = (function () {
+      var P = {}, W = caminata(P, SUELTO);
+      var pasa = enUnaPierna({ pi: { a: [SEP - 1, 18.5, -8], polo: [0, 0.1, 1] }, ti: { punta: [0, -0.2, 0.98], arriba: [0, 0.98, 0.2] } }, sobre(SUELTO, { pel: [-2.6, PIE - 0.8, 1] }));
+      var arriba_ = enUnaPierna({ pi: { e: 88, z: 0, c: 92 }, ti: { tob: 8 } }, SUELTO);
+      /* inclinado «inc» grados sobre la pierna derecha, con la cadera atrás; la izquierda, atrás (dicha por su tobillo: a «pierna» grados
+         de la vertical y con «largo» de la cadera al tobillo) */
+      var inclina = function (inc, pierna, largo_, y, z, extra) {
+        var a = pierna * RAD, Q = sobre({ pel: [-3.5, y, z], giro: [0, inc, 0], cab: [-inc * 0.3, 0, 0], pd: pieP('d', 0) }, extra), c = resolver(Q).i.cad;
+        return sobre(Q, { pi: { a: mas(c, por([0, -Math.cos(a), -Math.sin(a)], largo_)), polo: [0, -Math.sin(a) * 0.5, 1] }, ti: { tob: 22 } });
+      };
+      var medio = inclina(36, 20, 62, PIE - 3.5, -5, { b: { cuelga: [0, 2], largo: 49 }, m: SUELTA });
+      var toca = (function () {
+        var Q = inclina(82, 86, 77, PIE - 7.5, -13, { col: [4, 0, 0], bd: { e: 50, z: 96, g: 96, c: 22 }, md: SUELTA }), E = resolver(Q);
+        var pie = mas(E.d.tob, [3, 7, 10]), h = E.i.hom, u = unidad(menos(pie, h));
+        var R = sobre(Q, { bi: { a: mas(h, por(u, Math.min(L_BRAZO - 0.6, largo(menos(pie, h)) - D.dedos))), polo: [0.7, -0.2, -1] } });
+        return sobre(R, { mi: manoHacia(R, 'i', u, sinParte([0, -0.2, -1], u), 'abierta') });
+      })();
+      var sube = function (k) { return W.gesto(k, [['t', pasa, 0.34, 'entra'], ['k', arriba_, 0.56, 'sale']]); };
+      var alcanza = function (k) { W.gesto(k, [['m', medio, 0.6, 'entra'], ['a', toca, 0.8, 'sale']]); var K = apoyo(k); return [['m' + k, 0.6, 'entra', K], ['a' + k, 0.8, 'sale', K], ['a' + k, 0.6, null, K], ['m' + k, 0.6, 'entra', K], ['k' + k, 0.6, 'sale', K]]; };
+      var fin = [['k1', 0.3, null, apoyo(1)]].concat(alcanza(1), W.sigue(1), sube(2), [['k2', 0.5, null, apoyo(2)]], alcanza(2), W.acaba(2)), T = 0;
+      fin.forEach(function (q) { T += q[1]; });
+      return {
+        vista: [[-56, 14], [34, 12]], rastro: 'mi', clavos: T2, zoom: 0.9,
+        posturas: P, inicio: 's0', encuadra: ['s0', 'k1', 'a1', 'a2', 'f2'],
+        pasos: [{ sec: W.sale().concat(sube(1)), desde: 's0' }, 'k1', { sec: fin, desde: 'k1', dura: Math.ceil(T * 10) / 10 + 0.4 }]
+      };
+    })();
+
   })();

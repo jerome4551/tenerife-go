@@ -1419,12 +1419,14 @@
        suelta: [{ de, a, en: [x, y, z], u: [u0, u1], va, vuelve }] (un lanzamiento: en el tramo que va de la postura «de» a la «a», el
        balón deja las manos en u0 —el avance del tramo, de 0 a 1—, llega a «en» en u1 y vuelve a ellas al acabar el tramo; va y
        vuelve: con qué curva, 'sale' y 'entra' si no se dice) }
-     Si no, va entre las dos manos ── */
+     Si no, va entre las dos manos. reposo: [x, z] (bloque 19): donde espera, en el suelo, hasta que lo cogen (mientras dure lo que
+     diga «reposo» en la coreografía, o reposoEn: [posturas] aquí: como las mancuernas) ── */
   MATERIAL.balon_medicinal = function (esc, o) { this.o = o || {}; this.e = new Esfera(esc.defs, 'tgm' + (++N_MAT), '#d9682e', '#f39a5b', '#8f3d14'); this.antes = !!this.o.en; };
   MATERIAL.balon_medicinal.prototype.colocar = function () {};
   MATERIAL.balon_medicinal.prototype.centro = function (E, ctx) {
     var o = this.o, R = o.radio || 11, c, i, q, u, t, w;
     if (o.en) return [o.en[0], R, o.en[1]];
+    if (enReposo(o, ctx)) return [o.reposo[0], R, o.reposo[1]];
     c = mezcla(E.i.agarre, E.d.agarre, 0.5);
     for (i = 0; o.suelta && ctx && i < o.suelta.length; i++) {
       q = o.suelta[i]; u = ctx.u;
@@ -1435,7 +1437,7 @@
     }
     return c;
   };
-  MATERIAL.balon_medicinal.prototype.extremos = function () { var o = this.o, R = o.radio || 11, L = []; if (o.en) L.push([o.en[0] - R, 0, o.en[1]], [o.en[0] + R, 2 * R, o.en[1]]); (o.suelta || []).forEach(function (q) { L.push([q.en[0], q.en[1] + R, q.en[2]]); }); return L; };
+  MATERIAL.balon_medicinal.prototype.extremos = function () { var o = this.o, R = o.radio || 11, L = []; if (o.en) L.push([o.en[0] - R, 0, o.en[1]], [o.en[0] + R, 2 * R, o.en[1]]); if (o.reposo) L.push([o.reposo[0] - R, 0, o.reposo[1]], [o.reposo[0] + R, 2 * R, o.reposo[1]]); (o.suelta || []).forEach(function (q) { L.push([q.en[0], q.en[1] + R, q.en[2]]); }); return L; };
   MATERIAL.balon_medicinal.prototype.pintar = function (E, cam, lista, ctx) {
     this.e.pon(cam, this.centro(E, ctx), this.o.radio || 11, lista, this.o.sesgo == null ? 1.2 : this.o.sesgo);
   };

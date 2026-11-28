@@ -260,6 +260,11 @@
       psi1: 42, psiH: 28, psiM: 8, psiPre: -6, vy0: 20, vy1: -12, lean: 2, colF: 0, cabG: 2, grav: 0,
       aF: 17, aB: -14, cF: 22, cB: 12, abd: 7, gam: 5, yawP: 4, yawS: 4, sway: 1.6
     });
+    /* (28-11-2026, bloque 19) andando, con los codos algo más doblados. Con el brazo casi estirado (de 12° a 22°), al acabar el braceo
+       hacia atrás el codo se quedaba en 2° y la palma daba un giro de 22° a 27° en un cuadro, que el motor tenía que frenar: 66 veces
+       en el fartlek, 42 en la carrera lanzada y 32 andando sobre obstáculos (y 190 en las aceleraciones en cuesta, al hacerlas). Lo
+       llevan esos cuatro; los demás que andan no lo tenían y siguen como estaban */
+    var ANDA_CODOS = estilo(ANDA, { cF: 34, cB: 24 });
     /* frenando: aún al trote, con el pie cayendo más por delante */
     var FRENA = estilo(SUAVE, { v: 180, a: 21, lean: 1, kL: 12, aF: 20, aB: -26 });
     /* de pie y quieto: los brazos, colgando */
@@ -395,6 +400,127 @@
       };
     })();
 
+    /* ── cuesta arriba (bloque 19) ── La misma cuenta con la cuesta al revés (negativa: sube hacia delante). La rampa se dibuja entera, así
+       que su pie queda detrás de él, fuera del cuadro: «alto» (lo que mide bajo su cadera) da para eso */
+    function cuestaArriba(g, alto) { var t = Math.tan(g * RAD); return { cuesta: -g, alto: alto, rampa: [-(alto - 0.6) / t, 250] }; }
+
+    /* la carrera cuesta arriba: al subir se inclina desde los tobillos y no desde la cintura (el pie cae bajo la cadera y empuja hasta
+       muy atrás: el cuerpo entero va echado hacia delante, con la espalda recta); acorta los pasos sin perder cadencia y sube las
+       rodillas un poco más que en llano; y bracea algo más de lo normal, de delante atrás y sin cruzar los brazos, con el tronco erguido y
+       la mirada al frente */
+    COREO['carrera-cuesta-arriba'] = (function () {
+      var E = estilo(TROTE, { v: 196, a: 10, b: 30, tf: 0.05, kL: 54, kM: 54, kO: 20, grav: 0.5, thL: 12, thM: 5, thO: 58, lean: 10, colF: 0, cabG: 4, zh: -28, yh: 40, zm: 8, ym: 43, zf: 12, yf: 17, aF: 38, aB: -46, cF: 96, cB: 80, gam: 10, abd: 10 });
+      var C = cuestaArriba(8, 34), W = vuelta([[0, E]], C);
+      return {
+        vista: [[-78, 9], [-30, 13]], clavos: [], zoom: 0.8, sinCuenta: true, posturas: W.P, inicio: W.ini, rep: W.sec, material: [W.pista(C)],
+        pasos: ['rep', 'rep', 'rep']
+      };
+    })();
+
+    /* las aceleraciones en cuesta suave: en una cuesta de pendiente suave hace aceleraciones cortas cuesta arriba; se inclina desde los
+       tobillos y acorta los pasos, sin alargar la zancada por delante del cuerpo; y recupera bien entre una aceleración y la siguiente
+       (andando) para que cada una salga limpia. La repetición son dos aceleraciones y la recuperación; cada parte dura lo que su texto */
+    COREO['aceleraciones-en-cuesta'] = (function () {
+      var ANDA_C = estilo(ANDA, { v: 76, a: 12, b: 24, kL: 38, kM: 30, kO: 20, pm: 0.5, lean: 5, cabG: 4, aF: 15, aB: -12, cF: 34, cB: 24 });
+      var VIVO_C = estilo(RAPIDO, { v: 330, a: 9, b: 35, tf: 0.07, kL: 44, kM: 46, kO: 14, thL: 14, lean: 14, colF: 0, cabG: 6, zh: -20, yh: 52, zm: 11, ym: 47, aF: 50, aB: -56, grav: 0.5, puno: 0 });
+      var SALE_C = estilo(VIVO_C, { v: 190, a: 4, b: 38, tf: 0.04, lean: 24, cabG: 10, kL: 50, kM: 54, zh: -22, yh: 38, ym: 40 });
+      var FRENA_C = estilo(SUAVE, { v: 170, a: 14, tf: 0.03, lean: 4, kL: 30, kM: 36, kO: 20, aF: 20, aB: -26, grav: 0.5 });
+      var C = cuestaArriba(5, 28);
+      var W = vuelta([[0, ANDA_C], [0.9, ANDA_C], [1.7, SALE_C], [2.7, VIVO_C], [5.0, VIVO_C], [5.8, FRENA_C], [6.5, ANDA_C], [7.6, ANDA_C], [8.4, SALE_C], [9.4, VIVO_C], [12.3, VIVO_C], [13.1, FRENA_C], [13.9, ANDA_C], [20.6, ANDA_C]], C);
+      return {
+        vista: [[-78, 9], [-30, 13]], clavos: [], zoom: 0.8, posturas: W.P, inicio: W.ini, rep: W.sec, material: [W.pista(C)],
+        pasos: [{ rep: 0 }, { rep: 6.5 }, { rep: 13.9 }]
+      };
+    })();
+
+    /* las rodillas altas al trote: trota con pasos cortos y rápidos subiendo las rodillas por encima de la cintura; con la rodilla
+       arriba, lleva también el talón y la punta del pie hacia arriba; y mueve los brazos desde el hombro, con los codos fijos en ángulo
+       recto, avanzando despacio a lo largo de un tramo corto */
+    var RODILLAS = estilo(SKIP_B, {
+      v: 62, a: 3, b: 9, tf: 0.085, tcMax: 0.24, kL: 14, kM: 22, kO: 9, thL: 18, thM: 12, thO: 46,
+      w1: 0.14, e1: 0, r1: 14, w2: 0.32, zh: 7, yh: 42, w3: 0.52, zm: 23, ym: 68, w4: 0.78, zf: 9, yf: 30, psi1: 50, psiH: 12, psiM: -14, psiPre: -6, vy0: 130, vy1: -130, garra: 0,
+      lean: 1, colF: 0, cabG: 1, aF: 44, aB: -40, cF: 90, cB: 90, abd: 8, gam: 6, yawP: 2, yawS: 3, sway: 0.8, puno: 0
+    });
+    COREO['rodillas-altas-trote'] = (function () {
+      var W = vuelta([[0, RODILLAS]], { zancadas: 6 });
+      return { vista: [[-74, 9], [-26, 12]], clavos: [], zoom: 0.84, sinCuenta: true, rastro: 'rodillas', posturas: W.P, inicio: W.ini, rep: W.sec, material: [W.pista()], pasos: ['rep', 'rep', 'rep'] };
+    })();
+
+    /* caminar cuesta arriba a paso potente: en las cuestas empinadas cambia la carrera por una marcha rápida y potente, con pasos más
+       cortos y rápidos; se inclina un poco desde los tobillos, no desde la cintura, y empuja cada paso con los glúteos; y, si la pendiente
+       es muy fuerte, puede apoyar las manos en la parte baja de los muslos para ayudarse. La repetición es la historia entera (sube
+       corriendo, pasa a la marcha, y al final apoya las manos), y cada parte dura lo que su texto.
+       Con las manos en los muslos el tronco se echa mucho más adelante: de pie derecho, el brazo de Jérôme no llega a la parte baja del
+       muslo. Cada mano va en su muslo, por delante y a 24 cm de la cadera, mientras llega (con el muslo adelantado, que es cuando empuja);
+       con la pierna ya atrás el brazo se estira del todo y la mano resbala muslo arriba hasta donde alcanza */
+    /* cada postura de una vuelta, con su instante: f(nombre, segundo) */
+    function cadaPostura(W, f) { var t = 0; f(W.ini, 0); W.sec.forEach(function (q, i) { t += q[1]; if (i < W.sec.length - 1) f(q[0], t); }); }
+    function manosEnMuslos(W, t0, t1, dt) {
+      var LB = D.brazo + D.antebrazo - 0.6;
+      cadaPostura(W, function (n, t) {
+        var Q = W.P[n], w = suave01((t - t0) / dt) * suave01((t1 - t) / dt);
+        if (w <= 0) return;
+        var E = resolver(Q), c = {};
+        ['i', 'd'].forEach(function (k) {
+          var L = E[k], sg = k === 'i' ? 1 : -1;
+          var en = function (s_) { return mas(L.cad, mas(por(L.qu, s_), mas(por(L.frenteMuslo, 11.6), [sg * 1.5, 0, 0]))); };
+          var s_ = 24, alc = function (x) { return largo(menos(en(x), L.hom)); };
+          if (alc(s_) > LB) s_ = alc(6) > LB ? 6 : busca(alc, LB, 6, 24);
+          var q = en(s_), d = menos(q, L.hom), l = largo(d);
+          if (l > LB) q = mas(L.hom, por(d, LB / l));
+          var A = mezcla(L.mun, q, w), polo = unidad(mezcla(unidad(menos(L.cod, L.hom)), [0.5 * sg, -0.2, -1], w));
+          c['b' + k] = { a: A, polo: polo };
+        });
+        var R = sobre(Q, c), m = {};
+        ['i', 'd'].forEach(function (k) {
+          var L = E[k], sg = k === 'i' ? 1 : -1, h = manoHacia(R, k, mas(mas(por(L.qu, 0.95), por(L.frenteMuslo, -0.18)), [-0.2 * sg, 0, 0]), mas(mas(por(L.frenteMuslo, -0.96), por(L.qu, -0.18)), [0.25 * sg, 0, 0]), 'plana', 0);
+          m['m' + k] = { tipo: w > 0.5 ? 'plana' : 'suelta', prono: h.prono * w, mun: h.mun * w, lat: h.lat * w };
+        });
+        W.P[n] = sobre(R, m);
+      });
+      return W;
+    }
+    COREO['caminar-cuesta-arriba-paso-potente'] = (function () {
+      var CORRE = estilo(TROTE, { v: 150, a: 9, b: 28, tf: 0.045, kL: 56, kM: 56, kO: 20, thL: 14, thM: 6, thO: 56, lean: 13, colF: 0, cabG: 5, zh: -24, yh: 38, zm: 9, ym: 44, zf: 11, yf: 18, aF: 36, aB: -42, gam: 10, abd: 10, grav: 0.5 });
+      var POTENTE = estilo(ANDA, { v: 104, a: 15, b: 25, tf: -0.07, tcMax: 0.9, kL: 54, kM: 40, kO: 16, pm: 0.5, thO: 46, lean: 13, colF: 0, cabG: 6, zh: -15, yh: 20, zm: 6, ym: 22, zf: 5, yf: 9, aF: 34, aB: -28, cF: 58, cB: 34, abd: 9, gam: 8, sway: 1.8 });
+      var FRENO = estilo(CORRE, { v: 128, tf: 0.0, aF: 30, aB: -34 });
+      var MANOS = estilo(POTENTE, { v: 92, lean: 44, colF: 8, cabG: 24, kL: 58, aF: 20, aB: -6, cF: 30, cB: 20 });
+      var C = cuestaArriba(13, 52);
+      var W = vuelta([[0, CORRE], [2.3, CORRE], [2.9, FRENO], [3.5, POTENTE], [15.3, POTENTE], [16.2, MANOS], [21.7, MANOS], [22.4, POTENTE], [23.2, CORRE]], C);
+      manosEnMuslos(W, 15.7, 22.2, 0.6);
+      return {
+        vista: [[-78, 9], [-30, 13]], clavos: [], zoom: 0.78, posturas: W.P, inicio: W.ini, rep: W.sec, material: [W.pista(C)],
+        pasos: [{ rep: 0 }, { rep: 8.2 }, { rep: 15.6 }]
+      };
+    })();
+
+    /* el skipping con la rodilla hacia fuera: hace un skipping normal llevando la rodilla al frente a lo largo de un tramo corto; vuelve
+       al inicio y repite, esta vez llevando la rodilla hacia fuera, de lado, abriendo la cadera. La repetición son las dos pasadas
+       seguidas (cada una dura lo que su texto): en la segunda, la pierna que va por el aire abre la rodilla hacia su lado tanto más
+       cuanto más sube (rodillaFuera: el tobillo se aparta, la rodilla apunta al lado y el pie gira con ella) */
+    function rodillaFuera(W, peso) {
+      cadaPostura(W, function (n, t) {
+        var Q = W.P[n], w = peso(t), c = {};
+        if (w <= 0) return;
+        ['i', 'd'].forEach(function (k) {
+          var p = Q['p' + k], pie = Q['t' + k], sg = k === 'i' ? 1 : -1;
+          if (!p || !p.a || !pie) return;
+          var q = w * suave01((p.a[1] - 12) / 38), g = sg * 58 * q * RAD, cs = Math.cos(g), sn = Math.sin(g);
+          var gy = function (v) { return [v[0] * cs + v[2] * sn, v[1], -v[0] * sn + v[2] * cs]; };
+          c['p' + k] = { a: [p.a[0] + sg * 21 * q, p.a[1] - 5 * q, p.a[2] * (1 - 0.5 * q)], polo: unidad([sg * (0.1 + 1.7 * q), 0.2, 1 - 0.78 * q]) };
+          c['t' + k] = { punta: gy(pie.punta), arriba: gy(pie.arriba), flex: pie.flex };
+        });
+        W.P[n] = sobre(Q, c);
+      });
+      return W;
+    }
+    COREO['skipping-rodilla-hacia-fuera'] = (function () {
+      var SKIP = estilo(RODILLAS, { v: 84, a: 4, b: 11, ym: 64, zm: 22 });
+      var W = vuelta([[0, SKIP]], { zancadas: 26 }), T = W.ciclo[1];
+      rodillaFuera(W, function (t) { return suave01((t - 6.45) / 0.5) * suave01((T - 0.1 - t) / 0.45); });
+      return { vista: [[-34, 10], [-76, 9]], clavos: [], zoom: 0.84, rastro: 'rodillas', posturas: W.P, inicio: W.ini, rep: W.sec, material: [W.pista()], pasos: [{ rep: 0 }, { rep: 6.7 }] };
+    })();
+
     /* los progresivos (rectas de aceleración): empieza a correr suave al principio de un tramo corto y aumenta la velocidad poco a poco a
        lo largo del tramo, sin llegar a esprintar. La repetición es un progresivo entero: suave, cada vez más deprisa, y vuelta al trote */
     COREO.progresivos = (function () {
@@ -417,7 +543,7 @@
     /* el fartlek (cambios de ritmo): durante una carrera a su ritmo normal, elige un punto a lo lejos y corre lo más fuerte que puede
        hasta llegar a él; camina hasta que el pulso y la respiración bajan y vuelve a su ritmo normal de carrera */
     COREO.fartlek = (function () {
-      var W = vuelta([[0, TROTE], [2.4, TROTE], [3.1, RAPIDO], [7.0, RAPIDO], [8.0, FRENA], [8.7, ANDA], [12.8, ANDA], [13.9, TROTE], [15.6, TROTE]]);
+      var W = vuelta([[0, TROTE], [2.4, TROTE], [3.1, RAPIDO], [7.0, RAPIDO], [8.0, FRENA], [8.7, ANDA_CODOS], [12.8, ANDA_CODOS], [13.9, TROTE], [15.6, TROTE]]);
       return {
         vista: [[-78, 9], [-24, 12]], clavos: [], zoom: 0.8, posturas: W.P, inicio: W.ini, rep: W.sec, material: [W.pista()],
         pasos: [{ rep: 0 }, { rep: 8.4 }]
@@ -456,7 +582,7 @@
     COREO['carrera-lanzada'] = (function () {
       var LANZADO = estilo(RAPIDO, { a: 9, kM: 32, lean: 7, puno: 0, aF: 46, aB: -52 });
       /* cada parte dura lo que su texto en pantalla (en castellano: 9,5 s, 7,2 s y 4,4 s): la carrerilla, el tramo lanzado y la recuperación */
-      var W = vuelta([[0, SUAVE], [1.6, SUAVE], [8.6, RAPIDO], [9.5, LANZADO], [16.5, LANZADO], [17.5, FRENA], [18.2, ANDA], [20.0, ANDA], [20.8, SUAVE], [21.1, SUAVE]]);
+      var W = vuelta([[0, SUAVE], [1.6, SUAVE], [8.6, RAPIDO], [9.5, LANZADO], [16.5, LANZADO], [17.5, FRENA], [18.2, ANDA_CODOS], [20.0, ANDA_CODOS], [20.8, SUAVE], [21.1, SUAVE]]);
       return {
         vista: [[-78, 9], [-24, 12]], clavos: [], zoom: 0.8, posturas: W.P, inicio: W.ini, rep: W.sec,
         material: [W.pista({ rayas: [{ en: W.R.av(9.5) }, { en: W.R.av(16.5) }] })],
@@ -793,7 +919,10 @@
        frente con el pie derecho mientras sube los brazos, con las palmas enfrentadas; deja el pie derecho al frente y gira el izquierdo
        hacia fuera 45-60 grados (sobre su parte de delante: el talón baja hacia dentro); flexiona la rodilla derecha sin que pase de la
        punta, con la pierna de atrás estirada y el talón en el suelo; baja la cadera y encara el tronco al frente estirando los brazos
-       hacia arriba; y mantiene */
+       hacia arriba; mantiene y cambia de lado.
+       (28-11-2026, Jerome: «sí», que se vea el otro lado) En el último paso, tras mantener, deshace el camino (sube la cadera, el pie de
+       atrás vuelve sobre su parte de delante, empuja con el de delante y junta los pies) y lo repite todo con el pie izquierdo al frente:
+       las mismas posturas, reflejadas. El paso dura lo que eso tarda (`dura`), en todos los idiomas */
     COREO['guerrero-uno'] = (function () {
       var pies = { suelo: [10, 0], abre: 6 }, ZD = 90, delante = { suelo: [-10, ZD], abre: 3, polo: [-0.05, 0.2, 1] };
       var a = { pel: [0, PIE - 0.3, 0], p: pies, b: aLosLados(8), m: SUELTA };
@@ -812,10 +941,14 @@
       var atras = { suelo: [ax, az], abre: 50, polo: [0.5, 0.1, 1] };
       var g2 = arribaG({ pel: [0, 68, 54], giro: [14, 4, 0], col: [0, 0, -8], pi: atras, pd: delante }, 3.5, g1);
       var g3 = arribaG({ pel: [0, 60, 60], giro: [4, 3, 0], col: [-4, 0, -3], cab: [-2, 0, 0], pi: atras, pd: delante }, 4.6, g2);
+      var P = { a: a, p1: p1, g1: g1, g2: g2, g3: g3 };
+      ['p1', 'g1', 'g2', 'g3'].forEach(function (n) { P[n + 'b'] = refleja(P[n]); });
       return {
         vista: [[-62, 10], [-118, 12]], isometrico: 'g3', clavos: T2,
-        posturas: { a: a, p1: p1, g1: g1, g2: g2, g3: g3 }, inicio: 'a', encuadra: ['a', 'g1', 'g3'],
-        pasos: [{ sec: [['a', 0.5], ['p1', 0.55, 'entra'], ['g1', 0.65, 'sale']], desde: 'a' }, { sec: [['g2', 1.7, 'suave']], desde: 'g1' }, { sec: [['g3', 1.9, 'suave']], desde: 'g2' }]
+        posturas: P, inicio: 'a', encuadra: ['a', 'g1', 'g3', 'g1b', 'g3b'],
+        pasos: [{ sec: [['a', 0.5], ['p1', 0.55, 'entra'], ['g1', 0.65, 'sale']], desde: 'a' }, { sec: [['g2', 1.7, 'suave']], desde: 'g1' },
+                { sec: [['g3', 1.9, 'suave'], ['g3', 1.0], ['g2', 0.9, 'suave'], ['g1', 0.7, 'suave'], ['p1', 0.5, 'entra'], ['a', 0.5, 'sale'],
+                        ['p1b', 0.55, 'entra'], ['g1b', 0.65, 'sale'], ['g2b', 1.3, 'suave'], ['g3b', 1.5, 'suave']], desde: 'g2', dura: 11.5 }]
       };
     })();
 
@@ -1233,7 +1366,7 @@
       var PASA = estilo(ANDA, {
         v: 72, a: 25, b: 26, tf: -0.07, tcMax: 1.3, kO: 40, thO: 46, p2: 0.6,
         w1: 0.16, e1: 2, r1: 22, w2: 0.36, zh: -12, yh: 33, w3: 0.6, zm: 12, ym: 34, w4: 0.84, zf: 2, yf: 21, psi1: 36, psiH: 16, psiM: 0, psiPre: -8, vy0: 90, vy1: -70,
-        lean: 3, cabG: 12, aF: 14, aB: -10, sway: 2.2
+        lean: 3, cabG: 12, aF: 14, aB: -10, cF: 34, cB: 24, sway: 2.2
       });
       var W = vuelta([[0, PASA]], { zancadas: 4 }), H = W.huellas, cajas = [], i;
       for (i = 1; i <= 3; i++) cajas.push([(H[i][1] + H[i + 1][1]) / 2, 0, 18, 32, 12]);
@@ -1297,4 +1430,188 @@
         pasos: ['sen', { sec: [['mesa', 1.2, 'empuje', K4]], desde: 'sen' }, 'rep']
       };
     })();
+    /* el paso del cangrejo bajando escaleras: sentado en lo alto de la escalera (en el peldaño de debajo del rellano), con los pies dos
+       escalones más abajo y separados al ancho de los hombros, y las manos atrás, en el escalón de arriba; eleva despacio la cadera
+       apretando los glúteos; y baja los escalones moviendo a la vez el brazo y la pierna contrarios, empujando con las manos contra el
+       escalón para que los hombros no suban. Lo cuarto es un consejo (hace falta buen equilibrio).
+       Cada vez bajan un peldaño una mano y el pie contrario, por el aire (…m: primero pasan el canto y después bajan a plomo). Al bajar
+       la primera pareja el cuerpo baja casi el peldaño entero (16 de 17 cm): la pierna que se adelanta no llega a un escalón 28 cm más
+       allá y 17 más abajo si la cadera no va tras ella; con la segunda solo avanza */
+    COREO['cangrejo-bajando-escaleras'] = (function () {
+      var K4 = ['mi', 'md', 'ti', 'td'], ZP = 70, NT = 5, XM = 21, XF = 17, P = {}, PIE_AIRE = { punta: [0, -0.08, 0.997], arriba: [0, 0.997, 0.08] };
+      var canto = function (j) { return ZP - HU * (j - 1); };                 /* el canto de delante del peldaño j */
+      var zMano = function (j) { return canto(j) - 18; }, zPie = function (j) { return j > 0 ? canto(j) - 20 : ZP + 8; };
+      /* la cadera, en [y, z]; cada mano y cada pie, en su peldaño (m: { i, d }, p: { i, d }) o por el aire (aire: { mi: [z, y], td: [z, y]… }) */
+      var con = function (y, z, m, p, aire, extra) {
+        var Q = sobre({ pel: [0, y, z], giro: [0, -24, 0], cab: [18, 0, 0], hom: [-1.5, 0] }, extra || {});
+        aire = aire || {};
+        ['i', 'd'].forEach(function (k) {
+          var sg = k === 'i' ? 1 : -1, am = aire['m' + k], ap = aire['t' + k];
+          Q['b' + k] = { a: am ? [sg * XM, am[1], am[0]] : [sg * XM, CO * m[k] + ALTO_MUN, zMano(m[k])], polo: [0.12 * sg, 0.3, -1] };
+          Q['p' + k] = ap ? { a: [sg * XF, ap[1], ap[0]], polo: [0.1 * sg, 1, 0.3] } : { suelo: [sg * XF, zPie(p[k])], abre: 4, alto: CO * p[k], polo: [0.1 * sg, 1, 0.3] };
+          if (ap) Q['t' + k] = PIE_AIRE;
+        });
+        /* las manos, de plano y con los dedos hacia fuera: la mano que se queda atrás, en el peldaño de arriba, tiene el hombro por delante
+           y más abajo, y con los dedos hacia delante la muñeca tendría que doblarse 108° (al soltarla, giraba de golpe) */
+        ['i', 'd'].forEach(function (k) { var d = [k === 'i' ? 1 : -1, 0, 0], g = manoHacia(Q, k, d, [0, -1, 0], 'abierta'); Q['m' + k] = aire['m' + k] ? g : une(g, apoyada(d)); });
+        return Q;
+      };
+      var H0 = NT, dos = function (j) { return { i: j, d: j }; };
+      var y0 = function (H) { return CO * H + 8; }, z0 = function (H) { return zMano(H) + 32; };
+      /* sentado en el peldaño H0 − 1: primero, con las manos en los muslos; después van atrás, al rellano (m: de camino, por el aire) */
+      var sentado = { giro: [0, -13, 0], cab: [6, 0, 0], hom: [0, 0] }, YS = CO * (H0 - 1) + 11.5, ZS = z0(H0) - 4;
+      P.s0 = enSusMuslos({ pel: [0, YS, ZS], giro: [0, -4, 0], col: [8, 0, 0], cab: [2, 0, 0], pi: { suelo: [XF, zPie(H0 - 3)], abre: 4, alto: CO * (H0 - 3), polo: [0.1, 1, 0.3] }, pd: { suelo: [-XF, zPie(H0 - 3)], abre: 4, alto: CO * (H0 - 3), polo: [-0.1, 1, 0.3] } });
+      P.sm = con(YS, ZS, dos(H0), dos(H0 - 3), { mi: [zMano(H0) + 6, CO * H0 + ALTO_MUN + 9], md: [zMano(H0) + 6, CO * H0 + ALTO_MUN + 9] }, { giro: [0, -9, 0], col: [4, 0, 0], cab: [4, 0, 0], hom: [0, 0] });
+      P.sen = con(YS, ZS, dos(H0), dos(H0 - 3), null, sentado);
+      /* un peldaño: de las manos en H (los pies, en H − 3) a las manos en H − 1; n: cómo se llaman sus posturas */
+      var sec = [], PAUSA = 0.28;
+      var peldano = function (H, n) {
+        var F = H - 3, y = y0(H), z = z0(H), arriba_ = CO * H + ALTO_MUN + 6, pieAlto = CO * F + D.tobillo + 5.5;
+        P[n + 'a'] = con(y - 7, z + 9, dos(H), dos(F), { md: [zMano(H) + 20, arriba_], ti: [zPie(F) + 30, pieAlto] });
+        P[n + 'b'] = con(y - 16, z + 20, { i: H, d: H - 1 }, { i: F - 1, d: F });
+        P[n + 'c'] = con(y - 16.5, z + 24, { i: H, d: H - 1 }, { i: F - 1, d: F }, { mi: [zMano(H) + 20, arriba_], td: [zPie(F) + 30, pieAlto] });
+        P[n + 'd'] = con(y - 17, z + 28, dos(H - 1), dos(F - 1));
+        sec.push([n + 'a', 0.55, 'entra', ['mi', 'td']], [n + 'b', 0.6, 'sale', ['mi', 'td']], [n + 'b', PAUSA], [n + 'c', 0.55, 'entra', ['md', 'ti']], [n + 'd', 0.6, 'sale', ['md', 'ti']], [n + 'd', PAUSA]);
+      };
+      P.up = con(y0(H0), z0(H0), dos(H0), dos(H0 - 3));
+      peldano(H0, 'x'); peldano(H0 - 1, 'y');
+      return {
+        vista: [[-62, 14], [-22, 22]], rastro: 'pel', clavos: K4, clavosEn: { s0: ['ti', 'td'] }, zoom: 0.8,
+        material: [escalera(ZP, NT, { sentido: -1, rellano: 64, ancho: 104 })],
+        posturas: P, inicio: 's0', encuadra: ['s0', 'up', 'yd'],
+        pasos: [{ sec: [['s0', 1.2, null, T2], ['sm', 0.9, 'entra', T2], ['sen', 0.7, 'sale', T2]], desde: 's0' },
+                { sec: [['up', 1.9, 'suave']], desde: 'sen' },
+                { sec: [['up', 0.6]].concat(sec), desde: 'up' },
+                'nota']
+      };
+    })();
+
+    /* ── ir y volver por la arena (bloque 19) ── La misma postura, dada la vuelta (180°) alrededor de la vertical que pasa por [0, cz]; y
+       la media vuelta en el sitio (los pies, a «r» del centro; giran con el cuerpo), de mirar a «de» grados a mirar a «de» + 180 */
+    function dadaLaVuelta(Q, cz) {
+      var R = {}, k, pt = function (a) { return [-a[0], a[1], 2 * cz - a[2]]; }, vec = function (v) { return [-v[0], v[1], -v[2]]; };
+      for (k in Q) R[k] = Q[k];
+      if (Q.p) { delete R.p; R.pi = Q.p; R.pd = reflejo(Q.p); }
+      R.pel = pt(Q.pel || [0, PIE, 0]); R.giro = [(Q.giro ? Q.giro[0] : 0) + 180, Q.giro ? Q.giro[1] : 0, Q.giro ? Q.giro[2] : 0];
+      ['pi', 'pd'].forEach(function (q) {
+        var a = R[q], n = {}, j; if (!a) return;
+        for (j in a) n[j] = a[j];
+        if (a.suelo) { n.suelo = [-a.suelo[0], 2 * cz - a.suelo[1]]; if (a.rumbo != null) n.rumbo = a.rumbo + 180; }
+        if (a.a) n.a = pt(a.a);
+        if (a.polo) n.polo = vec(a.polo);
+        R[q] = n;
+      });
+      ['ti', 'td'].forEach(function (q) { var a = Q[q]; if (a && a.punta) R[q] = { punta: vec(a.punta), arriba: vec(a.arriba), flex: a.flex }; });
+      return R;
+    }
+    function vueltaEn(P, pre, cz, r, de, extra, llega, seg) {
+      [60, 120].forEach(function (g, i) {
+        var t = (de + g) * RAD, c = Math.cos(t), sn = Math.sin(t);
+        P[pre + (i + 1)] = sobre({ pel: [0, PIE - 1, cz], giro: [de + g, 0, 0], pi: { suelo: [r * c, cz - r * sn], abre: 6 }, pd: { suelo: [-r * c, cz + r * sn], abre: 6 } }, extra || {});
+      });
+      var d = (seg || 0.7) / 5;
+      return [[pre + '1', 2 * d, 'entra', T2], [pre + '2', d, 'lineal', T2], [llega, 2 * d, 'sale', T2]];
+    }
+    /* unas piedrecillas quietas a los lados del tramo (z de z0 a z1): para que se vea que avanza */
+    function piedras(z0, z1) {
+      var m = [], r = 29, az = function () { r = (r * 16807) % 2147483647; return r / 2147483647; }, z;
+      for (z = z0; z <= z1; z += 22) m.push([z + 10 * az(), 52 + 26 * az(), 1.5 + 1.9 * az()], [z + 11 + 10 * az(), -52 - 26 * az(), 1.5 + 1.9 * az()]);
+      return ['pista', { marcas: m, periodo: 1e6 }];
+    }
+
+    /* el patinador hacia delante, en la arena: con las rodillas flexionadas y el tronco erguido, da el primer paso con un pie en diagonal
+       hacia delante, sin que la pierna de atrás toque la arena (queda en el aire, cruzada por detrás); con el peso en la cadera y la
+       rodilla por detrás de la punta del pie, se impulsa hacia el otro pie, también en diagonal hacia delante; acompaña cada impulso con
+       el brazo contrario a la pierna que avanza y sigue patinando hacia delante; después vuelve al punto de partida (da media vuelta y
+       vuelve patinando: las mismas posturas, giradas) */
+    COREO['patinador-adelante-arena'] = (function () {
+      var X = 26, DZ = 32, X0 = 14, ZT = 4 * DZ + 28, P = {}, pies = { suelo: [X0, 0], abre: 6 }, brazos = { b: aLosLados(12), m: SUELTA };
+      P.de = { pel: [0, PIE - 0.4, 0], p: pies, b: aLosLados(10), m: SUELTA };
+      P.a = sobre({ pel: [0, PIE - 7, -2], giro: [0, 6, 0], cab: [-4, 0, 0], p: pies }, brazos);
+      var S = [['d', -X0, 0], ['i', X, DZ], ['d', -X, 2 * DZ], ['i', X, 3 * DZ], ['d', -X, 4 * DZ]], sec = [], i;
+      var entre2 = function (A, B, u) { return [A[0] + (B[0] - A[0]) * u, A[1] + (B[1] - A[1]) * u]; };
+      for (i = 1; i < S.length; i++) {
+        var de = S[i - 1], a = S[i], p0 = [de[1], de[2]], p1 = [a[1], a[2]], sg = a[0] === 'i' ? 1 : -1, m = entre2(p0, p1, 0.4);
+        /* el impulso: sobre el pie que empuja, de puntillas, con el cuerpo ya hacia donde va y el otro pie por el aire */
+        P['t' + i] = sobreUna(de[0], p0, { y: 81, dx: (p1[0] - p0[0]) * 0.22, dz: (p1[1] - p0[1]) * 0.3, lean: 12, talon: 36, libre: [m[0], 15, m[1]], cae: 0.2, f: 0.1 });
+        /* en el aire: bajo y largo */
+        var c = entre2(p0, p1, 0.6), l = entre2(p0, p1, 0.9), r = entre2(p0, p1, 0.18);
+        P['v' + i] = sobre({ pel: [c[0] - sg * 4, 84.5, c[1]], giro: [0, 10, 0], cab: [-8, 0, 0] }, a[0] === 'i' ? brazosCorre(-0.5, 0.5) : brazosCorre(0.5, -0.5));
+        P['v' + i]['p' + a[0]] = { a: [l[0], 14, l[1] + 3], polo: [0.08 * sg, 0.2, 1] }; P['v' + i]['t' + a[0]] = a[0] === 'i' ? alAire(4, 0.12) : reflejo(alAire(4, 0.12));
+        P['v' + i]['p' + de[0]] = { a: [r[0], 24, r[1] - 8], polo: [-0.08 * sg, 0.2, 1] }; P['v' + i]['t' + de[0]] = de[0] === 'i' ? alAire(4, 0.5) : reflejo(alAire(4, 0.5));
+        /* al caer: la cadera, atrás y baja (la rodilla, por detrás de la punta del pie); la otra pierna, cruzada por detrás y en el aire */
+        P['l' + i] = sobreUna(a[0], p1, { y: 71, dx: -sg * 2, dz: -6, lean: 15, libre: [p1[0] - sg * 25, 25, p1[1] - 30], cae: 0.45 });
+        P['h' + i] = sobreUna(a[0], p1, { y: 74.5, dx: -sg * 2, dz: -5, lean: 12, libre: [p1[0] - sg * 28, 20, p1[1] - 33], cae: 0.4 });
+        sec.push([['t' + i, i === 1 ? 0.36 : 0.24, 'entra', ['t' + de[0]]], ['v' + i, 0.18, 'lineal', NADA], ['l' + i, 0.2, 'sale', ['t' + a[0]]], ['h' + i, 0.4, 'suave', ['t' + a[0]]]]);
+      }
+      /* para: el pie de atrás viene adelante y se queda de pie, con los dos pies en ZT */
+      P.j = sobreUna('d', [-X, 4 * DZ], { y: 82, dx: 5, dz: 10, lean: 8, talon: 20, libre: [X0, 15, 4 * DZ + 16], cae: 0.1, f: 0.2 });
+      P.b = sobre({ pel: [0, PIE - 1, ZT], pi: { suelo: [X0, ZT], abre: 6 }, pd: { suelo: [-X0, ZT], abre: 6 } }, brazos);
+      var para = [['j', 0.36, 'entra', ['td']], ['b', 0.4, 'sale', T2]];
+      var ida = [].concat(sec[1], sec[2], sec[3], para), n, nombres = Object.keys(P);
+      nombres.forEach(function (q) { P[q + 'r'] = dadaLaVuelta(P[q], ZT / 2); });
+      var gira = function (l) { return l.map(function (q) { return [q[0] + 'r', q[1], q[2], q[3]]; }); };
+      var rep = ida.concat(vueltaEn(P, 'u', ZT, X0, 0, brazos, 'ar', 0.75), gira([['a', 0.25, null, T2]].concat(sec[0], ida)), vueltaEn(P, 'w', 0, X0, 180, brazos, 'a', 0.75), [['a', 0.25, null, T2]], sec[0]);
+      return {
+        vista: [[-38, 17], [-84, 9]], rastro: 'pel', zoom: 0.94, clavos: T2, sinCuenta: true, material: [piedras(-30, ZT + 30)],
+        posturas: P, inicio: 'h1', encuadra: ['de', 'a', 'b', 'l2', 'l3', 'v2', 'u1'],
+        rep: rep,
+        pasos: [{ sec: [['de', 0.7, null, T2], ['a', 1.1, 'suave', T2], ['a', 0.5, null, T2]].concat(sec[0]), desde: 'de' }, { rep: 0 }, 'rep']
+      };
+    })();
+
+    /* el skipping de potencia: con un pie adelantado, la cabeza alta y las rodillas algo flexionadas, da un paso y salta con fuerza hacia
+       arriba mientras sube la rodilla de la otra pierna; al subir esa rodilla, lanza con fuerza hacia delante y arriba el brazo contrario
+       y lleva el otro brazo atrás; al caer (sobre la pierna que saltó), repite enseguida guiando con la otra pierna y sigue alternando a
+       lo largo de un tramo; y gana altura a medida que domina el gesto (cada salto, algo más alto). La repetición: tres saltos de ida,
+       media vuelta y tres de vuelta (las mismas posturas, giradas) */
+    COREO['skipping-potencia'] = (function () {
+      var X = 11, AV = 16, PASO = 30, Z1 = 20, P = {}, sec = [], brazos = { b: aLosLados(12), m: SUELTA };
+      var arribaF = function (sg, alto, z) { return { a: [sg * (D.hombroX - 2), HY + alto, z], en: 'torax', polo: [sg * 0.6, -0.7, 0.3] }; };
+      /* los brazos: «f», cuánto va lanzado el del lado que salta (0, aún atrás; 1, arriba del todo); el otro, al revés */
+      var conBrazos = function (Q, A, f) {
+        var sg = A === 'i' ? 1 : -1, B = A === 'i' ? 'd' : 'i', c = { m: SUELTA };
+        c['b' + A] = f > 0.5 ? arribaF(sg, 14 + 24 * (f - 0.5) * 2, 30 - 8 * (f - 0.5) * 2) : (A === 'i' ? brazoCorre(-0.8 + 3.4 * f) : reflejo(brazoCorre(-0.8 + 3.4 * f)));
+        c['b' + B] = B === 'i' ? brazoCorre(0.6 - 1.6 * f) : reflejo(brazoCorre(0.6 - 1.6 * f));
+        return sobre(Q, c);
+      };
+      P.s0 = sobre({ pel: [0, PIE - 0.6, 0], pi: { suelo: [X, 0], abre: 5 }, pd: { suelo: [-X, 0], abre: 5 } }, brazos);
+      /* con el pie izquierdo adelantado y las rodillas algo flexionadas; m: de camino, el pie por el aire */
+      P.em = sobre({ pel: [-2.5, PIE - 2, 3], giro: [0, 3, 0], pd: { suelo: [-X, 0], abre: 5 }, pi: { a: [X, D.tobillo + 6, Z1 * 0.55], polo: [0.08, 0.2, 1] }, ti: alAire(4, 0.1) }, brazos);
+      P.e = sobre({ pel: [0, PIE - 4.5, Z1 * 0.45], giro: [0, 5, 0], cab: [-4, 0, 0], pi: { suelo: [X, Z1], abre: 5 }, pd: { suelo: [-X, 0], abre: 5, talon: 14 } }, brazos);
+      /* un salto: carga sobre el pie A (en z), despega, sube (la cadera, «alto» por encima de estar de pie) y cae en el mismo pie, AV más allá */
+      var salto = function (n, A, z, alto) {
+        var sg = A === 'i' ? 1 : -1, B = A === 'i' ? 'd' : 'i', xa = sg * X, xb = -sg * (X - 2), px = sg * 2.5, c = {}, t = {}, v = {}, l = {};
+        c = { pel: [px, 79.5, z - 2], giro: [0, 9, 0], cab: [-7, 0, 0] };
+        c['p' + A] = { suelo: [xa, z], abre: 5, polo: [0.08 * sg, 0.2, 1] }; c['p' + B] = { a: [xb, 17, z - 27], polo: [-0.08 * sg, 0.2, 1] }; c['t' + B] = B === 'i' ? alAire(4, 0.42) : reflejo(alAire(4, 0.42));
+        t = { pel: [px, 89.5, z + 5], giro: [0, 4, 0], cab: [-4, 0, 0] };
+        t['p' + A] = { suelo: [xa, z], abre: 5, talon: 42, polo: [0.08 * sg, 0.2, 1] }; t['p' + B] = { a: [xb, 55, z + 40], polo: [-0.05 * sg, 0.5, 1] }; t['t' + B] = puntaAlta(8);
+        v = { pel: [px, PIE + alto, z + AV * 0.55], giro: [0, 2, 0], cab: [-2, 0, 0], hom: [1.5, 0] };
+        v['p' + A] = { a: [xa, PIE + alto - 76.2, z + AV * 0.55 - 7], polo: [0.08 * sg, 0.1, 1] }; v['t' + A] = A === 'i' ? alAire(4, 0.78) : reflejo(alAire(4, 0.78));
+        v['p' + B] = { a: [xb, PIE + alto - 27, z + AV * 0.55 + 34], polo: [-0.05 * sg, 0.6, 1] }; v['t' + B] = puntaAlta(10);
+        l = { pel: [px, 80.5, z + AV - 2], giro: [0, 7, 0], cab: [-6, 0, 0] };
+        l['p' + A] = { suelo: [xa, z + AV], abre: 5, polo: [0.08 * sg, 0.2, 1] }; l['p' + B] = { a: [xb, 24, z + AV + 24], polo: [-0.05 * sg, 0.3, 1] }; l['t' + B] = B === 'i' ? alAire(4, 0.2) : reflejo(alAire(4, 0.2));
+        P['c' + n] = conBrazos(c, A, 0); P['t' + n] = conBrazos(t, A, 0.72); P['v' + n] = conBrazos(v, A, 1); P['l' + n] = conBrazos(l, A, 0.3);
+        return [['c' + n, n === 1 ? 0.34 : 0.3, 'suave', n === 1 ? T2 : ['t' + B]], ['t' + n, 0.17, 'entra', ['t' + A]], ['v' + n, 0.2, 'sale', NADA], ['l' + n, 0.22, 'entra', NADA], ['l' + n, 0.08, null, ['t' + A]]];
+      };
+      var puntaAlta = function (g) { var r = g * RAD; return { punta: [0, Math.sin(r), Math.cos(r)], arriba: [0, Math.cos(r), -Math.sin(r)] }; };
+      var z = Z1, s1 = salto(1, 'i', z, 13); z += AV + PASO;
+      var s2 = salto(2, 'd', z, 16); z += AV + PASO;
+      var s3 = salto(3, 'i', z, 19); z += AV;
+      /* para: el pie de atrás viene junto al otro */
+      P.b = sobre({ pel: [0, PIE - 0.6, z], pi: { suelo: [X, z], abre: 5 }, pd: { suelo: [-X, z], abre: 5 } }, brazos);
+      var ZB = z, para = [['b', 0.5, 'sale', ['ti']], ['b', 0.15, null, T2]];
+      var ida = [['em', 0.3, 'entra', T2], ['e', 0.3, 'sale', T2], ['e', 0.25, null, T2]].concat(s1, s2, s3, para), nombres = Object.keys(P);
+      nombres.forEach(function (q) { P[q + 'r'] = dadaLaVuelta(P[q], ZB / 2); });
+      var gira = function (l) { return l.map(function (q) { return [q[0] + 'r', q[1], q[2], q[3]]; }); };
+      var rep = ida.concat(vueltaEn(P, 'u', ZB, X, 0, brazos, 's0r', 0.7), gira(ida), vueltaEn(P, 'w', 0, X, 180, brazos, 's0', 0.7));
+      var t1 = 0.85; s1.forEach(function (q) { t1 += q[1]; });
+      return {
+        vista: [[-66, 11], [-24, 13]], rastro: 'pel', zoom: 0.9, clavos: T2, sinCuenta: true, material: [piedras(-30, ZB + 30)],
+        posturas: P, inicio: 's0', encuadra: ['s0', 'b', 'v1', 'v2', 'v3', 'u1'],
+        rep: rep,
+        pasos: [{ sec: [['s0', 0.7, null, T2], ['em', 0.4, 'entra', T2], ['e', 0.45, 'sale', T2], ['e', 0.8, null, T2]].concat(s1), desde: 's0' }, { rep: t1 }, 'rep']
+      };
+    })();
+
   })();

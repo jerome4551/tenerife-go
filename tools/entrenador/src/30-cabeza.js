@@ -261,8 +261,8 @@
     this.gota = [0, 1].map(function () { var q = crear('g', null, g); crear('path', { d: 'M0,-10 C0,-10 -6.5,0.5 -6.5,5.5 a6.5,6.5 0 0 0 13,0 C6.5,0.5 0,-10 0,-10z', fill: '#8fd6fb', stroke: '#3aa0d8', 'stroke-width': 1.2 }, q); return q; });
     /* el estado de la cara: cada cosa va hacia su meta con suavidad */
     this.e = EMO.contento; this.emo = 'contento';
-    this.v = { aI: 1, aD: 1, bb: 0.25, cIy: 0, cIr: 0, cDy: 0, cDr: 0, mx: 0, my: 0, rubor: 0.24, sudor: 0 };
-    this.m = { aI: 1, aD: 1, bb: 0.25, cIy: 0, cIr: 0, cDy: 0, cDr: 0, mx: 0, my: 0, rubor: 0.24, sudor: 0 };
+    this.v = { aI: 1, aD: 1, bb: 0.25, cIy: 0, cIr: 0, cDy: 0, cDr: 0, mx: 0, my: 0, rubor: 0.24, sudor: 0, cierra: 0 };
+    this.m = { aI: 1, aD: 1, bb: 0.25, cIy: 0, cIr: 0, cDy: 0, cDr: 0, mx: 0, my: 0, rubor: 0.24, sudor: 0, cierra: 0 };
     this.bocaN = 'sonrisa'; this.bocaBase = 'sonrisa'; this.parp = 0; this.parpT = -1; this.prox = 1.4; this.t = 0; this.habla = 0; this.bocaT = 0;
     /* el tupé va un instante detrás de la cabeza: se ladea, se echa atrás y se estira */
     this.peloA = new Muelle(17, 0.25); this.peloF = new Muelle(17, 0.25); this.peloY = new Muelle(20, 0.3);
@@ -280,6 +280,8 @@
   Cabeza.prototype.hablar = function (seg) { this.habla = seg ? this.t + seg : 0; if (!seg) this.bocaN = this.bocaBase; };
   Cabeza.prototype.letra = function (ch) { var v = visema(ch); this.bocaN = v || this.bocaBase; };
   Cabeza.prototype.parpadea = function () { if (this.parpT < 0) this.parpT = 0; };
+  /* los ojos, cerrados mientras se diga (un equilibrio con los ojos cerrados: bloque 19); sea cual sea el gesto de la cara */
+  Cabeza.prototype.cerrar = function (si) { this.m.cierra = si ? 1 : 0; };
   /* un paso de tiempo: el parpadeo, la boca que habla y lo que va hacia su meta */
   Cabeza.prototype.paso = function (dt, parado) {
     var v = this.v, m = this.m, k = parado ? 1 : 1 - Math.exp(-dt * 14), n;
@@ -408,7 +410,7 @@
     [0, 1].forEach(function (n) {
       var r = yo.ojo[n];
       if (!calco(r.g, PL.ojo[n])) return;
-      var a2 = entre((n ? v.aD : v.aI) * (1 - parp), 0, 1.4), arcoO = ojos[n] < 0.2 ? (e.arco || 0) : -9, cl = a2.toFixed(2) + '|' + bbS + '|' + arcoO;
+      var a2 = entre((n ? v.aD : v.aI) * (1 - parp) * (1 - v.cierra), 0, 1.4), arcoO = ojos[n] < 0.2 ? (e.arco || 0) : -9, cl = a2.toFixed(2) + '|' + bbS + '|' + arcoO;
       if (r._c !== cl) {
         r._c = cl;
         var F = ojoFormas(a2, entorna, arcoO, n ? 1 : -1);

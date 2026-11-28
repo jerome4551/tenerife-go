@@ -590,6 +590,9 @@
     /* (20-11-2026) y a cuál va y por dónde anda el tramo (de 0 a 1, en tiempo): lo que se lanza y vuelve (el balón medicinal) lo necesita */
     this.ctx.a = this.busto ? null : this.modo === 'sec' ? this.secA : this.modo === 'rep' ? (this.tramo ? this.tramo.a : null) : this.meta;
     this.ctx.u = this.busto ? null : this.modo === 'sec' ? this.secU : this.modo === 'rep' ? (this.tramo ? this.tramoU : 0) : 1;
+    /* (bloque 19) los ojos, cerrados: en las posturas que la coreografía diga (ojosCerrados), al llegar a ellas y mientras las mantiene */
+    var oc = !this.busto && this.co && this.co.ojosCerrados;
+    esc.cab.cerrar(!!oc && oc.indexOf(this.ctx.a) >= 0 && (this.ctx.de === this.ctx.a || this.ctx.u > 0.7));
     /* el material, la figura y lo demás */
     var mats = esc.material, j;
     for (j = 0; j < mats.length; j++) { mats[j].colocar(E, this.ctx); mats[j].oculto = this.busto; }

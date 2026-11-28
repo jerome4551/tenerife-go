@@ -47,7 +47,17 @@ function paredes(co) {
 }
 /* las tapas de los bancos planos (a su altura: 44 cm si no se dice) */
 function tapas(co) {
-  return (co.material || []).filter(q => q[0] === 'banco' && (q[1] || {}).respaldo == null).map(q => { const o = q[1] || {}, r = (o.rumbo || 0) * Math.PI / 180; return { c: [o.en ? o.en[0] : 0, o.alto || 44, o.en ? o.en[1] : 0], n: [0, 1, 0], ux: [Math.cos(r), 0, -Math.sin(r)], uz: [Math.sin(r), 0, Math.cos(r)], a: (o.ancho || 28) / 2, l: (o.largo || 120) / 2 }; });
+  const bancos = (co.material || []).filter(q => q[0] === 'banco' && (q[1] || {}).respaldo == null).map(q => { const o = q[1] || {}, r = (o.rumbo || 0) * Math.PI / 180; return { c: [o.en ? o.en[0] : 0, o.alto || 44, o.en ? o.en[1] : 0], n: [0, 1, 0], ux: [Math.cos(r), 0, -Math.sin(r)], uz: [Math.sin(r), 0, Math.cos(r)], a: (o.ancho || 28) / 2, l: (o.largo || 120) / 2 }; });
+  /* (bloque 19) y los peldaños de una escalera: una mano puede apoyarse de plano en ellos (el cangrejo bajando escaleras) */
+  const peld = [];
+  (co.material || []).filter(q => q[0] === 'escalera').forEach(q => {
+    const o = q[1] || {}, n = o.n || 4, hu = o.huella || 28, s = o.sentido === -1 ? -1 : 1, x = o.en ? o.en[0] : 0;
+    for (let i = 0; i < n; i++) {
+      const z0 = (o.en ? o.en[1] : 0) + s * i * hu, z1 = z0 + s * (i === n - 1 ? (o.rellano || 80) : hu);
+      peld.push({ c: [x, (i + 1) * (o.contra || 17), (z0 + z1) / 2], n: [0, 1, 0], ux: [1, 0, 0], uz: [0, 0, 1], a: (o.ancho || 110) / 2, l: Math.abs(z1 - z0) / 2 });
+    }
+  });
+  return bancos.concat(peld);
 }
 const enTapa = (P, B) => Math.abs(dot(sub(P, B.c), B.ux)) <= B.a + 3 && Math.abs(dot(sub(P, B.c), B.uz)) <= B.l + 3;
 const enPano = (P, W) => Math.abs(dot(sub(P, W.c), W.t)) <= W.w / 2 + 1 && P[1] >= -1 && P[1] <= W.h + 1;
@@ -118,7 +128,7 @@ function giroMano(Ea, Eb, k) {
 /* un Director de verdad sobre un escenario de mentira (no pinta) */
 function director(T, co) {
   const esc = { material: (co.material || []).map(q => { try { return new T.MATERIAL[q[0]]({ defs: nodo() }, q[1] || {}); } catch (e) { return { colocar() {}, roto: String(e && e.message) }; } }), poner() {}, detras: nodo(), encima: nodo(), cam: new T.Camara(),
-    cab: { emocion() {}, parpadea() {}, m: {}, habla: 0, t: 0, paso() {}, hablar() {} }, fig: {}, pintar() {} };
+    cab: { emocion() {}, parpadea() {}, cerrar() {}, m: {}, habla: 0, t: 0, paso() {}, hablar() {} }, fig: {}, pintar() {} };
   const d = new T.Director(esc); d.cargar(co); d.pintarRastro = () => {}; d.pintarMarcas = () => {};
   return d;
 }

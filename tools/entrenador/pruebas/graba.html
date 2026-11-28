@@ -27,7 +27,7 @@ document.getElementById('sec').textContent = tr('cuerpoEjercicios') !== 'cuerpoE
 document.getElementById('firma').textContent = TG_ENTRENADOR.textos.entCon[lang] || TG_ENTRENADOR.textos.entCon.es;
 var R = TG_ENTRENADOR.montar(document.getElementById('caja'), {
   id: id, nombre: t[0], pasos: t[1], pasosEs: x.tx.es[1], prim: x.g, sec: x.s, nombres: nombres, nivel: x.n, entorno: Q.get('amb') || x.e[0],
-  etiquetas: [tr('cuerpoEnt_' + x.e[0]), tr('cuerpoNivel_' + x.n)].concat(x.m.filter(function (m) { return m !== 'ninguno'; }).map(function (m) { return tr('cuerpoMat_' + m); }))
+  etiquetas: [tr(x.e[0] === 'casa' ? 'cuerpoSitio_casa' : 'cuerpoEnt_' + x.e[0]), tr('cuerpoNivel_' + x.n)].concat(x.m.filter(function (m) { return m !== 'ninguno'; }).map(function (m) { return tr('cuerpoMat_' + m); }))
 }, { idioma: lang, tema: Q.get('tema') || 'dia' });
 R.raiz.setAttribute('data-tema', 'noche');      /* los rótulos, en oscuro; el decorado, de día */
 /* lento=1: a cámara lenta, con su botón («½×»): los pasos del ejercicio duran entonces lo que su movimiento */

@@ -17,8 +17,8 @@ for i in ids:
     e = E[i]
     ej[i] = {'g': e['g'], 's': [x for x in e['s'] if x not in e['g']], 'e': e['e'], 'm': e['m'], 'n': e['n'], 't': e['t'], 'tx': {l: TX[l][i] for l in IDIOMAS if i in TX[l]}}
 src = (repo / 'modulos/cuerpo.js').read_text(encoding='utf-8')
-ui = {}
-for m in re.finditer(r'^\s*"(cuerpo(?:G|Ent|Nivel|Mat|Tipo)_[a-z0-9_]+|cuerpoEjercicios|cuerpoComoSeHace|cuerpoMusculos|cuerpoPrincipal|cuerpoSecundario)": (\{.*?\}),?\s*$', src, re.M):
+ui = {}          # (28-11-2026) «En casa» es cuerpoSitio_casa (nombreEnt, en modulos/cuerpo.js): sin él, las páginas de prueba y la muestra enseñaban «cuerpoEnt_casa»
+for m in re.finditer(r'^\s*"(cuerpo(?:G|Ent|Nivel|Mat|Tipo)_[a-z0-9_]+|cuerpoSitio_casa|cuerpoEjercicios|cuerpoComoSeHace|cuerpoMusculos|cuerpoPrincipal|cuerpoSecundario)": (\{.*?\}),?\s*$', src, re.M):
     ui[m.group(1)] = json.loads(m.group(2))
 out = 'window.TG_MUESTRA = ' + json.dumps({'ui': ui, 'ej': ej, 'total': len(E)}, ensure_ascii=False, separators=(',', ':')) + ';\n'
 (aqui / 'pruebas' / 'datos-muestra.js').write_text(out, encoding='utf-8')

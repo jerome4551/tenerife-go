@@ -9,14 +9,14 @@
   var T = window.TG_ENTRENADOR;
   if (!T || typeof T._trozo !== 'function') return;
   T._trozo('dorsal', function (N) {
-    var ALTO = N.ALTO, ALTO_BARRA = N.ALTO_BARRA, BRAZO = N.BRAZO, COLGADO = N.COLGADO, COREO = N.COREO, D = N.D, DE_PIE = N.DE_PIE,
-        Director = N.Director, EN_BARRA = N.EN_BARRA, EN_BARRA_SUP = N.EN_BARRA_SUP, PIE = N.PIE, RAD = N.RAD, SUELTA = N.SUELTA, V = N.V,
-        aLocal = N.aLocal, aLosLados = N.aLosLados, abre = N.abre, activo = N.activo, agarreDe = N.agarreDe, anteTronco = N.anteTronco,
-        aplicar = N.aplicar, arco = N.arco, barraD = N.barraD, clavar = N.clavar, clavosB = N.clavosB, colgando = N.colgando,
-        conAgarre = N.conAgarre, cuelga = N.cuelga, el = N.el, entre = N.entre, estirado = N.estirado, girar = N.girar, giroY = N.giroY,
-        inclinado = N.inclinado, largo = N.largo, lejos = N.lejos, mas = N.mas, menos = N.menos, mezcla = N.mezcla, miraBarra = N.miraBarra,
-        plano = N.plano, por = N.por, refleja = N.refleja, resolver = N.resolver, sobre = N.sobre, tabla = N.tabla, une = N.une, unidad = N.unidad,
-        yColgado = N.yColgado;
+    var ALTO = N.ALTO, ALTO_BARRA = N.ALTO_BARRA, ALTO_CANTO = N.ALTO_CANTO, ALTO_MUN = N.ALTO_MUN, BRAZO = N.BRAZO, COLGADO = N.COLGADO,
+        COREO = N.COREO, D = N.D, DE_PIE = N.DE_PIE, Director = N.Director, EN_BARRA = N.EN_BARRA, EN_BARRA_SUP = N.EN_BARRA_SUP,
+        EN_SUELO = N.EN_SUELO, PIE = N.PIE, RAD = N.RAD, SUELTA = N.SUELTA, V = N.V, aLocal = N.aLocal, aLosLados = N.aLosLados, abre = N.abre,
+        activo = N.activo, agarreDe = N.agarreDe, anteTronco = N.anteTronco, aplicar = N.aplicar, apoyada = N.apoyada, arco = N.arco,
+        barraD = N.barraD, clavar = N.clavar, clavosB = N.clavosB, colgando = N.colgando, conAgarre = N.conAgarre, cuelga = N.cuelga, el = N.el,
+        entre = N.entre, estirado = N.estirado, girar = N.girar, giroY = N.giroY, inclinado = N.inclinado, largo = N.largo, lejos = N.lejos,
+        mas = N.mas, menos = N.menos, mezcla = N.mezcla, miraBarra = N.miraBarra, plano = N.plano, por = N.por, refleja = N.refleja,
+        resolver = N.resolver, sobre = N.sobre, tabla = N.tabla, une = N.une, unidad = N.unidad, yColgado = N.yColgado;
   /* ───────────────────────── las coreografías: DORSAL (bloque 3) ─────────────────────────
      Las mismas reglas que en 70-coreografias.js: cada una sale de los pasos verificados de su ficha y no añade técnica
      que la ficha no diga. Van por familias: colgado de la barra, el front lever, los jalones, los remos, la polea a una
@@ -638,21 +638,31 @@
       return sobre(DE_RODILLAS, sobre({ pel: [0, 5.5 + Math.sqrt(1600 - atras * atras), -atras], giro: [0, cabeceo, 0] }, extra || {}));
     }
     var T4R = ['ti', 'td', 'mi', 'md'];
-    /* con las manos en el banco y los brazos estirados: la cadera va hacia atrás, la cabeza sigue en línea y los pulgares giran hacia arriba */
+    /* con las manos en el banco y los brazos estirados: la cadera va hacia atrás, la cabeza sigue en línea y los pulgares giran hacia arriba.
+       (28-11-2026, Jerome: «arréglalo, no quiero problema escondido») Medido con la cuenta del dibujo (herramientas de la nota 77,
+       manos_banco.js), las manos se metían en el asiento más de lo que se dijo en la nota 69: al ir a apoyarse iban derechas desde los
+       costados y atravesaban el canto del banco (14 cm dentro), y apoyadas seguían la línea del antebrazo, que baja hacia el banco: los
+       dedos, hasta 10 cm dentro del cojín (no se veía: la mano se pinta encima del banco). Ahora: van al banco por arriba (s: pasan
+       por encima del canto, ya planas, y se posan); apoyadas, la palma y los dedos se dicen en el mundo (planas sobre la tapa; después,
+       de canto, con los pulgares arriba), haga lo que haga el antebrazo; y de canto la muñeca sube a su altura (ALTO_CANTO), pasando
+       por una postura a medio girar (g) algo más alta: en línea recta, a mitad de giro el canto del meñique se hundía 1,2 cm */
     COREO['estiramiento-dorsal-rodillas-banco'] = (function () {
-      var MUN = [19, 46.5, 80.5];
-      var plana = { tipo: 'abierta', prono: 90, mun: -14 }, canto = { tipo: 'plana', palma: [-1, 0, 0], mun: 0 };
-      var enBanco = { a: MUN, polo: [0.6, -1, -0.2] };
+      var TAPA = 44, X = 19, ZM = 80, CODO = [0.6, -1, -0.2];
+      var plana = EN_SUELO, canto = apoyada([0, 0, 1], [-1, 0, 0]);
+      var porArriba = { a: [X, TAPA + 16, ZM - 30.5], polo: CODO }, enBanco = { a: [X, TAPA + ALTO_MUN, ZM], polo: CODO }, deCanto = { a: [X, TAPA + ALTO_CANTO, ZM], polo: CODO };
+      var aMedias = { a: [X, TAPA + 4.7, ZM], polo: CODO }, medioGiro = apoyada([0, 0, 1], [-0.707, -0.707, 0]);
       return {
         vista: [74, [40, 22]], isometrico: 'e', clavos: T4R, clavosEn: { k: ['ti', 'td'] },      /* de rodillas, antes de apoyarlas, las manos cuelgan sueltas */
-        material: [['banco', { rumbo: 90, en: [0, MUN[2] + 6], largo: 110 }]],
+        material: [['banco', { rumbo: 90, en: [0, ZM + 6], largo: 110 }]],
         posturas: {
           k: arrodillado(0, 0, { b: aLosLados(8), m: SUELTA }),
+          s: arrodillado(0, 30, { cab: [-10, 0, 0], b: porArriba, m: plana }),
           h: arrodillado(0, 55, { cab: [-18, 0, 0], b: enBanco, m: plana }),
-          e: arrodillado(16, 95, { cab: [-8, 0, 0], hom: [3, 0], b: enBanco, m: canto })
+          g: arrodillado(8, 63.3, { cab: [-15, 0, 0], hom: [1.5, 0], b: aMedias, m: medioGiro }),
+          e: arrodillado(16, 78, { cab: [-13, 0, 0], hom: [3, 0], b: deCanto, m: canto })
         },
         inicio: 'k', encuadra: ['h', 'e'],
-        pasos: ['k', { sec: [['h', 1.8, 'suave']], desde: 'k' }, { sec: [['e', 2.2, 'suave']], desde: 'h' }, 'e']
+        pasos: ['k', { sec: [['s', 1.0, 'entra'], ['h', 0.8, 'sale']], desde: 'k' }, { sec: [['g', 1.15, 'entra'], ['e', 1.15, 'sale']], desde: 'h' }, 'e']
       };
     })();
     /* con los codos en el banco (en su borde: la cabeza queda por encima del asiento), las palmas juntas y las manos hacia arriba: el
