@@ -1,7 +1,7 @@
-# Revisión de los 1053 lugares
+# Revisión de los 1055 lugares
 
 **28 de noviembre de 2026.** Generado con `node tools/informe_lugares.js`.
-Barre los 1053, no una muestra. Lo que no se puede comprobar desde aquí sale
+Barre los 1055, no una muestra. Lo que no se puede comprobar desde aquí sale
 contado y listado, no callado.
 
 ## 0 · El estado de cada área, de un vistazo
@@ -21,7 +21,7 @@ el «deducida» es el resultado honesto, no una tarea pendiente.
 | `idiomas` | **cerrado** | Diez idiomas. auditar_idioma.js da 0 hallazgos en los diez sobre 1.705 textos de lugar y 544 de interfaz cada uno. 0 etiquetas sin |
 | `asistente` | **cerrado** | 122 respuestas x 10 idiomas = 1220, todas alcanzables desde el buscador; ninguna en un solo idioma (CHAT_KB fuera, 12/10/2026). La |
 | `mapa_sin_conexion` | **cerrado** | 76 controles en verde, 99,77 % de pixeles pintados con el estilo de la app, 12 teselas sin red. |
-| `coordenadas` | abierto | 243 verificadas con su fuente · 810 sin mirar · 21 puestas a ojo · 16 redondas a proposito |
+| `coordenadas` | abierto | 245 verificadas con su fuente · 810 sin mirar · 21 puestas a ojo · 16 redondas a proposito |
 | `municipio_de_cada_ficha` | **cerrado** | Aqui NO se escriben las cifras: las cuenta `node tools/auditar_municipio.js` al ejecutarse, porque un numero escrito a mano se que |
 | `lugares_en_el_mar` | **cerrado** | 0 fichas fuera de tierra que no sean puertos, marinas o charcos. |
 | `avisos_aemet` | **cerrado** | tools/probar_avisos_aemet.py 24 de 24 con copias reales de AEMET (tools/pruebas/aemet/); tools/probar_avisos.js 75 de 75 en un nav |
@@ -98,7 +98,7 @@ parecía que todo fallaba siempre.
 
 | | fichas |
 |---|---|
-| **Coordenada verificada**, con su fuente apuntada en `datos/verificado.json` | **243** |
+| **Coordenada verificada**, con su fuente apuntada en `datos/verificado.json` | **245** |
 | Coordenada nunca comprobada por nadie | **810** |
 
 **Lo que no está verificado no es que esté mal: es que nadie lo ha mirado
@@ -134,6 +134,7 @@ De dónde viene cada una:
 | `boxeo-kratos-realejos` | 2026-11-27 | Marcador de Jerome en Google Maps, captura del 27-11-2026 (28.3965300, -16.5771628; «Cerca de Estadio de Atletismo Iván R. Ramallo, Los Realejos»; «Dirección cercana: Kratos Gym, C. República Dominicana, 38418 Los Realejos») |
 | `boxeo-laesquina-arona` | 2026-11-27 | Marcador de Jerome en Google Maps, captura del 27-11-2026 (28.0791203, -16.6825542; «Dirección cercana: LA ESQUINA BOXING, C. Grama, 2, Loc 2, 38627 La Camella») |
 | `boxeo-lagunajab-laguna` | 2026-11-26 | Marcador de Jerome en Google Maps, captura del 26-11-2026 (28.4861573, -16.3178546; «Dirección cercana: C. San Juan, 45D, 38204 La Laguna») |
+| `boxeo-numa-guiaisora` | 2026-11-28 | Marcador de Jerome en Google Maps, captura del 28-11-2026 (28.1808576, -16.8182679; «Dirección cercana: Boxing Numa Club, C. Isla de Gran Canaria, 24b, 38687 Playa San Juan»); el nombre, el de su web (numaboxing.com: «Numa Boxing Club»), y de alias el de Google |
 | `boxeo-oyateam-sct` | 2026-11-26 | Marcador de Jerome en Google Maps, captura del 26-11-2026 (28.4560860, -16.2840235; «Dirección cercana: Escuela de boxeo OYA TEAM, Av. Príncipes de España, 10, 38010 Santa Cruz de Tenerife») |
 | `boxeo-povedano-arona` | 2026-11-27 | Marcador de Jerome en Google Maps, captura del 27-11-2026 (28.0599860, -16.7270537; «Junto a Estadio Antonio Domínguez Alfonso, Arona»; «Dirección cercana: …, Av. Arquitecto Gómez Cuesta, 17, 38660 Arona») |
 | `boxeo-proteam-tacoronte` | 2026-11-27 | Marcador de Jerome en Google Maps, captura del 27-11-2026 (28.4838873, -16.4109155; «Dirección cercana: …, Ctra. Gral. Tejina-Tacoronte, 56B, 38350 Tacoronte») |
@@ -224,6 +225,7 @@ De dónde viene cada una:
 | `marcial-bjjaborigen-adeje` | 2026-11-27 | Marcador de Jerome en Google Maps, captura del 27-11-2026 (28.0845729, -16.7228577; «Junto a RED GYM, Costa Adeje»; «Dirección cercana: RED GYM, C. Alemania, 10, 38660 Costa Adeje»); Jerome, el 27-11: «Red gym será el de jiu jistu» |
 | `marcial-graciebarra-granadilla` | 2026-11-27 | Marcador de Jerome en Google Maps, captura del 27-11-2026 (28.0733559, -16.5574888; «Dirección cercana: Gracie Barra Granadilla Jiu Jitsu & Defensa Personal, de Abona, C. Hermano Pedro, No. 38, 38611 San Isidro») |
 | `marcial-halcon-sct` | 2026-11-26 | Marcador de Jerome en Google Maps, captura del 26-11-2026 (28.4658639, -16.2716740; «Dirección cercana: Judo Halcón, C. de Santiago Beyro, 14, 38007 Santa Cruz de Tenerife») |
+| `marcial-jjsur-guiaisora` | 2026-11-28 | Marcador de Jerome en Google Maps, captura del 28-11-2026 (28.2026344, -16.8287912; «Dirección cercana: Jiu Jitsu Tenerife Sur, C. Mirador, 13, 38686 Alcalá») |
 | `marcial-karatecanarias-realejos` | 2026-11-27 | Marcador de Jerome en Google Maps, captura del 27-11-2026 (28.3812640, -16.5839632; «Cerca de Ayuntamiento de Los Realejos, Los Realejos»; «Dirección cercana: KarateCanariastudio, edificio doctor, Avenida Canarias, Calle Dr. Antonio Gonzalez, 2, 38410 Los Realejos») |
 | `marcial-kunshinoken-adeje` | 2026-11-27 | Marcador de Jerome en Google Maps, captura del 27-11-2026 (28.1213527, -16.7385942; «Cerca de Pabellon las Torres- Fyffes, Adeje»; «Dirección cercana: Kunshi No Ken CD, 38670 Adeje») |
 | `marcial-kuubukan-sauzal` | 2026-11-27 | Marcador de Jerome en Google Maps, captura del 27-11-2026 (28.4817160, -16.4299605; «Dirección cercana: …, C. la Ermita, 15, 38360 El Sauzal») |
@@ -410,7 +412,7 @@ cuáles, así que desde aquí no se pueden separar.
 ## 1 · Con cuánta precisión está escrita cada coordenada
 
 Decimales **significativos** —los ceros de la derecha no cuentan— del eje
-menos preciso de cada ficha. Es la cuenta entera de los 1053, no un umbral:
+menos preciso de cada ficha. Es la cuenta entera de los 1055, no un umbral:
 
 | decimales | cuadrícula | fichas |
 |---|---|---|
@@ -419,7 +421,7 @@ menos preciso de cada ficha. Es la cuenta entera de los 1053, no un umbral:
 | 3 | ~110 m | **135** |
 | 4 | ~11 m | **547** |
 | 5 | ~1 m | **52** |
-| 6 | ~10 cm | **259** |
+| 6 | ~10 cm | **261** |
 | 7 | ~1 cm | **28** |
 | 15 |  | **1** |
 
@@ -598,9 +600,9 @@ Salida de `node tools/auditar_municipio.js`:
 
 ```
 === el municipio que dice la ficha, contra donde cae el punto ===
-  lugares....................................... 1053
-    que nombran un municipio.................... 586
-    de esos, comprobados contra el POLIGONO del Cabildo 576
+  lugares....................................... 1055
+    que nombran un municipio.................... 588
+    de esos, comprobados contra el POLIGONO del Cabildo 578
     y con el punto en el agua: no cae en ningun municipio 10
   solo nombran una zona de varios municipios.... 15
   no declaran municipio......................... 452
@@ -652,14 +654,14 @@ tenerife.es, webtenerife.com, eldia.es y los dos endpoints de Overpass dan
 `000` o `403`. Todo lo de arriba sale de cruzar datos que ya estaban dentro
 del repositorio.
 
-## 6 · Lo que sí queda comprobado sobre los 1053
+## 6 · Lo que sí queda comprobado sobre los 1055
 
 | comprobación | resultado |
 |---|---|
-| Caen dentro de la caja de Tenerife | **1053 de 1053** |
-| Caen en tierra (capa `earth` de OSM) | **1044** de 1053; 9 en el agua a propósito, exentas con su motivo, y **0** que tendrían que estar en tierra (`auditar_en_el_mar.py`) |
-| Ids únicos y con el formato `[a-z0-9-]` | **1053** de 1053 |
-| Tienen `desc` y `cat` en los once idiomas | **1053** de 1053 |
+| Caen dentro de la caja de Tenerife | **1055 de 1055** |
+| Caen en tierra (capa `earth` de OSM) | **1046** de 1055; 9 en el agua a propósito, exentas con su motivo, y **0** que tendrían que estar en tierra (`auditar_en_el_mar.py`) |
+| Ids únicos y con el formato `[a-z0-9-]` | **1055** de 1055 |
+| Tienen `desc` y `cat` en los once idiomas | **1055** de 1055 |
 | Referencias huérfanas desde el planificador | **0** de 161 |
 | Zonas de baño sin orientación | **0** de 99 |
 | `lifeguard` con un valor que no sea true/false/null | **0** |
