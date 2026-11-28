@@ -11782,6 +11782,56 @@ en cola). Del resto: 159.220 textos leídos en el registro; 2.362 nombres propio
 sospechosa; 61 tablas y 3.980 filas, y 6.277 filas dentro y fuera del fuente; «Organice su día», 32 de 32; el «Pase de
 viaje», 287 de 287; `app/www/`, 255 ficheros.
 
+## Jérôme, notas 69 y 77: el bloque 18 (638 con vídeo), las dos patadas y doce vídeos corregidos (28 de noviembre)
+
+**De dónde sale.** El zip de la sesión del entrenador, `jerome-entrenador-nota-69.zip` (sus 83 huellas, bien), con un
+parche, el `0030`, detrás del `0029` de la nota 67. Trae el bloque 18: las 33 fichas de cuádriceps e isquiotibiales
+que no piden material (carreras, marchas, escaleras, sentadillas y saltos), con dos materiales nuevos, la pista (el
+suelo que pasa por debajo mientras Jérôme corre en el sitio) y la escalera: 638 ejercicios con vídeo, de 958. Las dos
+patadas con la pierna recta del bloque 17, con el tronco alto: es el «verifícalo» de Jérôme, y las fuentes de ese
+ejercicio que cita la nota piden la espalda recta y la mano hacia el pie, no encorvarse a buscarlo. Y doce vídeos de
+antes en los que un pie atravesaba la esquina del escalón, del cajón o del banco al subir o al bajar (de 1 a 15,6 cm,
+sin que ningún control lo midiera), que ahora pasa por encima del canto. Cambian dos controles:
+`pruebas/movimiento.js` mide además que la repetición acabe donde empieza (es más estricto), y `pruebas/espejos.js`
+descuenta, en las parejas de posturas casi reflejadas que traen las carreras, lo que el propio esqueleto no casa; en
+las escritas a mano mide como siempre.
+
+**Puesto y comprobado aquí.** Sobre `main` (`5dd9084`), el `0030` de la nota 69 solo chocaba en
+`tools/entrenador/LEEME.md`: dos líneas que en `main` dicen «11 idiomas» y «once idiomas» desde que se encendió el
+rumano, y que en la copia de esa sesión, sin rumano, dicen «10» y «diez». Se puso el LÉEME del parche con esas dos
+líneas de `main`, y el resto, con `git apply`, tal cual: así se quedan los textos del vídeo en rumano de
+`src/80-reproductor.js` y `modulos/entrenador.js`, que la copia de esa sesión no tiene (es lo que difiere de su
+`repo/`, con la lista de idiomas y una línea de estado de la plantilla de la muestra). Después llegó la nota 77 con
+ese `0030` rehecho sobre `main`: la sesión del entrenador avisa de que el de la nota 69, puesto como decía su nota,
+con los ficheros de su `repo/`, quitaba del reproductor los 21 textos en rumano. El rehecho da el mismo árbol que el
+de aquí (`293a9221…`), y es el que va. `construir.py --comprobar` y `app_preparar.js --comprobar`, en verde: el motor,
+los 17 trozos y `con-video.json` salen de sus fuentes, y `app/www/` lleva el trozo nuevo (256 ficheros). En las 1.539
+líneas nuevas de las fuentes no hay red, ni `eval`, ni `innerHTML`, ni escrituras. Las cuentas sin navegador dan lo
+que dice la nota 69: `contactos.js`, los 638 dentro de los límites; `movimiento.js`, lo clavado 0,000 cm, el cuerpo
+10,8 cm por cuadro, una mano o un pie 34,2, y al repetirse 0,0; `espejos.js`, 11.837 parejas reflejadas y ninguna a
+0,3 cm; `manocabeza.js`, los nueve de siempre.
+
+**Lo que la nota 69 dejaba para decidir**, y Jérôme contestó a la sesión del entrenador el 28-11: la patada caminando,
+que dejaba la mano a 24 cm de la punta del pie («mira online la mejor manera de hacerlo»); el guerrero I, que enseñaba
+un lado («sí», los dos); la subida al escalón del bloque 1, 0,3 s más lenta al subir el primer pie («verifícalo
+online»); y las yemas que se hundían en el cojín en `estiramiento-dorsal-rodillas-banco` («arréglalo, no quiero
+problema escondido»). Va en el `0031` de la nota 77, aparte, con el bloque 19.
+
+**La auditoría entera** (ent69a, sobre ese árbol, de 16:50 a 19:50 UTC): en verde salvo dos. `auditar_cielo.js`, 1 de
+311: el paso de la ISS del 2 de diciembre a las 18:34, igual en `main`, y en cola. Y `auditar_entrenador.js`, parado
+otra vez en el vídeo de cada ejercicio (esperando a `window.entero` sin gastar CPU, diez minutos seguidos); se paró a
+mano y la auditoría siguió con el resto. Sola, sobre este árbol, con la copia que apunta cada vídeo y le da 3 minutos
+(fuera del repositorio), pasó entera sin colgarse: los 638 vídeos, en castellano y en otro idioma (1.276 pases y
+1.143.979 cuadros), y los 88 controles en verde (la prueba que le pone ese tope por vídeo a ella misma sigue en cola).
+Del resto: 159.220 textos leídos en el registro; 2.362 nombres propios en cirílico y ninguna variante sospechosa; 61
+tablas y 3.980 filas, y 6.277 filas dentro y fuera del fuente; «Organice su día», 32 de 32; el «Pase de viaje», 287 de
+287; `app/www/`, 256 ficheros.
+
+**Lo que no está comprobado**, como dice la nota: nada en un teléfono de verdad; los pies contra las máquinas, la
+pelota y los bancos con respaldo, sin cuenta que los mida; y la técnica de carrera (cuánto se inclina, dónde cae el
+pie, cuánto bracea), que son números de esa sesión dentro de lo que dice cada ficha, sin que un entrenador de
+atletismo los haya visto.
+
 ## La política de privacidad · lo que decía y lo que la app hace
 
 Decía dos cosas que no eran ciertas, en los diez idiomas:
