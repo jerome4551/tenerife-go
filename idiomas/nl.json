@@ -1041,5 +1041,15 @@
  "boxeo-teamsamuel-granadilla": {"desc": "Sportschool voor boksen en kickboksen in Granadilla de Abona. Vraag of een proefles mogelijk is.", "cat": "Boksen en kickboksen · Granadilla de Abona"},
  "marcial-graciebarra-granadilla": {"desc": "Jiu-jitsuclub in Granadilla de Abona. Vraag of een proefles mogelijk is.", "cat": "Vechtsporten · Granadilla de Abona"},
  "marcial-tora-granadilla": {"desc": "Karateclub in Granadilla de Abona. Vraag of een proefles mogelijk is.", "cat": "Vechtsporten · Granadilla de Abona"},
- "terrero-pollito-granadilla": {"desc": "Arena voor Canarisch worstelen in Granadilla de Abona. De wedstrijden worden aangekondigd door de Canarische worstelbond van Tenerife.", "cat": "Canarisch worstelen · Granadilla de Abona"}
+ "terrero-pollito-granadilla": {"desc": "Arena voor Canarisch worstelen in Granadilla de Abona. De wedstrijden worden aangekondigd door de Canarische worstelbond van Tenerife.", "cat": "Canarisch worstelen · Granadilla de Abona"},
+ "boxeo-proteam-tacoronte": {"desc": "Boksschool in Tacoronte. Vraag of een proefles mogelijk is.", "cat": "Boksen en kickboksen · Tacoronte"},
+ "boxeo-kratos-realejos": {"desc": "Vechtsportschool in Los Realejos. Vraag of een proefles mogelijk is.", "cat": "Boksen en kickboksen · Los Realejos"},
+ "boxeo-genio-realejos": {"desc": "Vechtsportschool in Los Realejos. Vraag of een proefles mogelijk is.", "cat": "Boksen en kickboksen · Los Realejos"},
+ "marcial-sanchezbjj-orotava": {"desc": "Jiu-jitsuclub in La Orotava. Vraag of een proefles mogelijk is.", "cat": "Vechtsporten · La Orotava"},
+ "marcial-valhalla-orotava": {"desc": "School voor vechtkunsten in La Orotava. Vraag of een proefles mogelijk is.", "cat": "Vechtsporten · La Orotava"},
+ "marcial-karatecanarias-realejos": {"desc": "Karateclub in Los Realejos. Vraag of een proefles mogelijk is.", "cat": "Vechtsporten · Los Realejos"},
+ "marcial-kuubukan-sauzal": {"desc": "School voor vechtkunsten in El Sauzal. Vraag of een proefles mogelijk is.", "cat": "Vechtsporten · El Sauzal"},
+ "terrero-alvarez-santaursula": {"desc": "Arena voor Canarisch worstelen in Santa Úrsula. De wedstrijden worden aangekondigd door de Canarische worstelbond van Tenerife.", "cat": "Canarisch worstelen · Santa Úrsula"},
+ "terrero-municipal-victoria": {"desc": "Arena voor Canarisch worstelen in La Victoria de Acentejo. De wedstrijden worden aangekondigd door de Canarische worstelbond van Tenerife.", "cat": "Canarisch worstelen · La Victoria de Acentejo"},
+ "terrero-santiagoyanes-puerto": {"desc": "Arena voor Canarisch worstelen in Puerto de la Cruz. De wedstrijden worden aangekondigd door de Canarische worstelbond van Tenerife.", "cat": "Canarisch worstelen · Puerto de la Cruz"}
 }

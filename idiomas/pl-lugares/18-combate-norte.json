@@ -1,0 +1,42 @@
+{
+ "boxeo-proteam-tacoronte": {
+  "desc": "Klub bokserski w Tacoronte. Proszę zapytać, czy można przyjść na zajęcia próbne.",
+  "cat": "Boks i kickboxing · Tacoronte"
+ },
+ "boxeo-kratos-realejos": {
+  "desc": "Klub sportów walki w Los Realejos. Proszę zapytać, czy można przyjść na zajęcia próbne.",
+  "cat": "Boks i kickboxing · Los Realejos"
+ },
+ "boxeo-genio-realejos": {
+  "desc": "Klub sportów walki w Los Realejos. Proszę zapytać, czy można przyjść na zajęcia próbne.",
+  "cat": "Boks i kickboxing · Los Realejos"
+ },
+ "marcial-sanchezbjj-orotava": {
+  "desc": "Klub jiu-jitsu w La Orotava. Proszę zapytać, czy można przyjść na zajęcia próbne.",
+  "cat": "Sztuki walki · La Orotava"
+ },
+ "marcial-valhalla-orotava": {
+  "desc": "Szkoła sztuk walki w La Orotava. Proszę zapytać, czy można przyjść na zajęcia próbne.",
+  "cat": "Sztuki walki · La Orotava"
+ },
+ "marcial-karatecanarias-realejos": {
+  "desc": "Klub karate w Los Realejos. Proszę zapytać, czy można przyjść na zajęcia próbne.",
+  "cat": "Sztuki walki · Los Realejos"
+ },
+ "marcial-kuubukan-sauzal": {
+  "desc": "Szkoła sztuk walki w El Sauzal. Proszę zapytać, czy można przyjść na zajęcia próbne.",
+  "cat": "Sztuki walki · El Sauzal"
+ },
+ "terrero-alvarez-santaursula": {
+  "desc": "Arena zapasów kanaryjskich w Santa Úrsula. Walki ogłasza Federacja Zapasów Kanaryjskich na Teneryfie.",
+  "cat": "Zapasy kanaryjskie · Santa Úrsula"
+ },
+ "terrero-municipal-victoria": {
+  "desc": "Arena zapasów kanaryjskich w La Victoria de Acentejo. Walki ogłasza Federacja Zapasów Kanaryjskich na Teneryfie.",
+  "cat": "Zapasy kanaryjskie · La Victoria de Acentejo"
+ },
+ "terrero-santiagoyanes-puerto": {
+  "desc": "Arena zapasów kanaryjskich w Puerto de la Cruz. Walki ogłasza Federacja Zapasów Kanaryjskich na Teneryfie.",
+  "cat": "Zapasy kanaryjskie · Puerto de la Cruz"
+ }
+}

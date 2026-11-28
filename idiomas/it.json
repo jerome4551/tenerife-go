@@ -1041,5 +1041,15 @@
  "boxeo-teamsamuel-granadilla": {"desc": "Palestra di boxe e kickboxing a Granadilla de Abona. Chieda se è possibile una lezione di prova.", "cat": "Boxe e kickboxing · Granadilla de Abona"},
  "marcial-graciebarra-granadilla": {"desc": "Club di jiu-jitsu a Granadilla de Abona. Chieda se è possibile una lezione di prova.", "cat": "Arti marziali · Granadilla de Abona"},
  "marcial-tora-granadilla": {"desc": "Club di karate a Granadilla de Abona. Chieda se è possibile una lezione di prova.", "cat": "Arti marziali · Granadilla de Abona"},
- "terrero-pollito-granadilla": {"desc": "Arena di lotta canaria a Granadilla de Abona. Gli incontri sono annunciati dalla Federazione di lotta canaria di Tenerife.", "cat": "Lotta canaria · Granadilla de Abona"}
+ "terrero-pollito-granadilla": {"desc": "Arena di lotta canaria a Granadilla de Abona. Gli incontri sono annunciati dalla Federazione di lotta canaria di Tenerife.", "cat": "Lotta canaria · Granadilla de Abona"},
+ "boxeo-proteam-tacoronte": {"desc": "Palestra di boxe a Tacoronte. Chieda se è possibile una lezione di prova.", "cat": "Boxe e kickboxing · Tacoronte"},
+ "boxeo-kratos-realejos": {"desc": "Palestra di sport da combattimento a Los Realejos. Chieda se è possibile una lezione di prova.", "cat": "Boxe e kickboxing · Los Realejos"},
+ "boxeo-genio-realejos": {"desc": "Palestra di sport da combattimento a Los Realejos. Chieda se è possibile una lezione di prova.", "cat": "Boxe e kickboxing · Los Realejos"},
+ "marcial-sanchezbjj-orotava": {"desc": "Club di jiu-jitsu a La Orotava. Chieda se è possibile una lezione di prova.", "cat": "Arti marziali · La Orotava"},
+ "marcial-valhalla-orotava": {"desc": "Scuola di arti marziali a La Orotava. Chieda se è possibile una lezione di prova.", "cat": "Arti marziali · La Orotava"},
+ "marcial-karatecanarias-realejos": {"desc": "Club di karate a Los Realejos. Chieda se è possibile una lezione di prova.", "cat": "Arti marziali · Los Realejos"},
+ "marcial-kuubukan-sauzal": {"desc": "Scuola di arti marziali a El Sauzal. Chieda se è possibile una lezione di prova.", "cat": "Arti marziali · El Sauzal"},
+ "terrero-alvarez-santaursula": {"desc": "Arena di lotta canaria a Santa Úrsula. Gli incontri sono annunciati dalla Federazione di lotta canaria di Tenerife.", "cat": "Lotta canaria · Santa Úrsula"},
+ "terrero-municipal-victoria": {"desc": "Arena di lotta canaria a La Victoria de Acentejo. Gli incontri sono annunciati dalla Federazione di lotta canaria di Tenerife.", "cat": "Lotta canaria · La Victoria de Acentejo"},
+ "terrero-santiagoyanes-puerto": {"desc": "Arena di lotta canaria a Puerto de la Cruz. Gli incontri sono annunciati dalla Federazione di lotta canaria di Tenerife.", "cat": "Lotta canaria · Puerto de la Cruz"}
 }

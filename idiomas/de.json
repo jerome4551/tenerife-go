@@ -1041,5 +1041,15 @@
  "boxeo-teamsamuel-granadilla": {"desc": "Studio für Boxen und Kickboxen in Granadilla de Abona. Fragen Sie, ob eine Probestunde möglich ist.", "cat": "Boxen und Kickboxen · Granadilla de Abona"},
  "marcial-graciebarra-granadilla": {"desc": "Jiu-Jitsu-Verein in Granadilla de Abona. Fragen Sie, ob eine Probestunde möglich ist.", "cat": "Kampfkünste · Granadilla de Abona"},
  "marcial-tora-granadilla": {"desc": "Karateverein in Granadilla de Abona. Fragen Sie, ob eine Probestunde möglich ist.", "cat": "Kampfkünste · Granadilla de Abona"},
- "terrero-pollito-granadilla": {"desc": "Kampfplatz für Kanarisches Ringen in Granadilla de Abona. Die Kämpfe kündigt der Verband für Kanarisches Ringen auf Teneriffa an.", "cat": "Kanarisches Ringen · Granadilla de Abona"}
+ "terrero-pollito-granadilla": {"desc": "Kampfplatz für Kanarisches Ringen in Granadilla de Abona. Die Kämpfe kündigt der Verband für Kanarisches Ringen auf Teneriffa an.", "cat": "Kanarisches Ringen · Granadilla de Abona"},
+ "boxeo-proteam-tacoronte": {"desc": "Boxstudio in Tacoronte. Fragen Sie, ob eine Probestunde möglich ist.", "cat": "Boxen und Kickboxen · Tacoronte"},
+ "boxeo-kratos-realejos": {"desc": "Kampfsportstudio in Los Realejos. Fragen Sie, ob eine Probestunde möglich ist.", "cat": "Boxen und Kickboxen · Los Realejos"},
+ "boxeo-genio-realejos": {"desc": "Kampfsportstudio in Los Realejos. Fragen Sie, ob eine Probestunde möglich ist.", "cat": "Boxen und Kickboxen · Los Realejos"},
+ "marcial-sanchezbjj-orotava": {"desc": "Jiu-Jitsu-Verein in La Orotava. Fragen Sie, ob eine Probestunde möglich ist.", "cat": "Kampfkünste · La Orotava"},
+ "marcial-valhalla-orotava": {"desc": "Kampfkunstschule in La Orotava. Fragen Sie, ob eine Probestunde möglich ist.", "cat": "Kampfkünste · La Orotava"},
+ "marcial-karatecanarias-realejos": {"desc": "Karateverein in Los Realejos. Fragen Sie, ob eine Probestunde möglich ist.", "cat": "Kampfkünste · Los Realejos"},
+ "marcial-kuubukan-sauzal": {"desc": "Kampfkunstschule in El Sauzal. Fragen Sie, ob eine Probestunde möglich ist.", "cat": "Kampfkünste · El Sauzal"},
+ "terrero-alvarez-santaursula": {"desc": "Kampfplatz für Kanarisches Ringen in Santa Úrsula. Die Kämpfe kündigt der Verband für Kanarisches Ringen auf Teneriffa an.", "cat": "Kanarisches Ringen · Santa Úrsula"},
+ "terrero-municipal-victoria": {"desc": "Kampfplatz für Kanarisches Ringen in La Victoria de Acentejo. Die Kämpfe kündigt der Verband für Kanarisches Ringen auf Teneriffa an.", "cat": "Kanarisches Ringen · La Victoria de Acentejo"},
+ "terrero-santiagoyanes-puerto": {"desc": "Kampfplatz für Kanarisches Ringen in Puerto de la Cruz. Die Kämpfe kündigt der Verband für Kanarisches Ringen auf Teneriffa an.", "cat": "Kanarisches Ringen · Puerto de la Cruz"}
 }

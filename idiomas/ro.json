@@ -1041,5 +1041,15 @@
  "boxeo-teamsamuel-granadilla": {"desc": "Sală de box și kickbox în Granadilla de Abona. Întrebați dacă se poate face o oră de probă.", "cat": "Box și kickbox · Granadilla de Abona"},
  "marcial-graciebarra-granadilla": {"desc": "Club de jiu-jitsu în Granadilla de Abona. Întrebați dacă se poate face o oră de probă.", "cat": "Arte marțiale · Granadilla de Abona"},
  "marcial-tora-granadilla": {"desc": "Club de karate în Granadilla de Abona. Întrebați dacă se poate face o oră de probă.", "cat": "Arte marțiale · Granadilla de Abona"},
- "terrero-pollito-granadilla": {"desc": "Arenă de lupte canariene în Granadilla de Abona. Meciurile sunt anunțate de Federația de lupte canariene din Tenerife.", "cat": "Lupte canariene · Granadilla de Abona"}
+ "terrero-pollito-granadilla": {"desc": "Arenă de lupte canariene în Granadilla de Abona. Meciurile sunt anunțate de Federația de lupte canariene din Tenerife.", "cat": "Lupte canariene · Granadilla de Abona"},
+ "boxeo-proteam-tacoronte": {"desc": "Sală de box în Tacoronte. Întrebați dacă se poate face o oră de probă.", "cat": "Box și kickbox · Tacoronte"},
+ "boxeo-kratos-realejos": {"desc": "Sală de sporturi de luptă în Los Realejos. Întrebați dacă se poate face o oră de probă.", "cat": "Box și kickbox · Los Realejos"},
+ "boxeo-genio-realejos": {"desc": "Sală de sporturi de luptă în Los Realejos. Întrebați dacă se poate face o oră de probă.", "cat": "Box și kickbox · Los Realejos"},
+ "marcial-sanchezbjj-orotava": {"desc": "Club de jiu-jitsu în La Orotava. Întrebați dacă se poate face o oră de probă.", "cat": "Arte marțiale · La Orotava"},
+ "marcial-valhalla-orotava": {"desc": "Școală de arte marțiale în La Orotava. Întrebați dacă se poate face o oră de probă.", "cat": "Arte marțiale · La Orotava"},
+ "marcial-karatecanarias-realejos": {"desc": "Club de karate în Los Realejos. Întrebați dacă se poate face o oră de probă.", "cat": "Arte marțiale · Los Realejos"},
+ "marcial-kuubukan-sauzal": {"desc": "Școală de arte marțiale în El Sauzal. Întrebați dacă se poate face o oră de probă.", "cat": "Arte marțiale · El Sauzal"},
+ "terrero-alvarez-santaursula": {"desc": "Arenă de lupte canariene în Santa Úrsula. Meciurile sunt anunțate de Federația de lupte canariene din Tenerife.", "cat": "Lupte canariene · Santa Úrsula"},
+ "terrero-municipal-victoria": {"desc": "Arenă de lupte canariene în La Victoria de Acentejo. Meciurile sunt anunțate de Federația de lupte canariene din Tenerife.", "cat": "Lupte canariene · La Victoria de Acentejo"},
+ "terrero-santiagoyanes-puerto": {"desc": "Arenă de lupte canariene în Puerto de la Cruz. Meciurile sunt anunțate de Federația de lupte canariene din Tenerife.", "cat": "Lupte canariene · Puerto de la Cruz"}
 }

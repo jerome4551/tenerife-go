@@ -1041,5 +1041,15 @@
  "boxeo-teamsamuel-granadilla": {"desc": "格拉納迪利亞的拳擊和踢拳館。請詢問是否可以上體驗課。", "cat": "拳擊和踢拳 · 格拉納迪利亞"},
  "marcial-graciebarra-granadilla": {"desc": "格拉納迪利亞的柔術俱樂部。請詢問是否可以上體驗課。", "cat": "武術 · 格拉納迪利亞"},
  "marcial-tora-granadilla": {"desc": "格拉納迪利亞的空手道俱樂部。請詢問是否可以上體驗課。", "cat": "武術 · 格拉納迪利亞"},
- "terrero-pollito-granadilla": {"desc": "格拉納迪利亞的加那利摔跤場。比賽由特內里費島加那利摔跤聯合會公布。", "cat": "加那利摔跤 · 格拉納迪利亞"}
+ "terrero-pollito-granadilla": {"desc": "格拉納迪利亞的加那利摔跤場。比賽由特內里費島加那利摔跤聯合會公布。", "cat": "加那利摔跤 · 格拉納迪利亞"},
+ "boxeo-proteam-tacoronte": {"desc": "塔科龍特的拳擊館。請詢問是否可以上體驗課。", "cat": "拳擊和踢拳 · 塔科龍特"},
+ "boxeo-kratos-realejos": {"desc": "洛斯雷亞萊霍斯的格鬥館。請詢問是否可以上體驗課。", "cat": "拳擊和踢拳 · 洛斯雷亞萊霍斯"},
+ "boxeo-genio-realejos": {"desc": "洛斯雷亞萊霍斯的格鬥館。請詢問是否可以上體驗課。", "cat": "拳擊和踢拳 · 洛斯雷亞萊霍斯"},
+ "marcial-sanchezbjj-orotava": {"desc": "拉奧羅塔瓦的柔術俱樂部。請詢問是否可以上體驗課。", "cat": "武術 · 拉奧羅塔瓦"},
+ "marcial-valhalla-orotava": {"desc": "拉奧羅塔瓦的武術學校。請詢問是否可以上體驗課。", "cat": "武術 · 拉奧羅塔瓦"},
+ "marcial-karatecanarias-realejos": {"desc": "洛斯雷亞萊霍斯的空手道俱樂部。請詢問是否可以上體驗課。", "cat": "武術 · 洛斯雷亞萊霍斯"},
+ "marcial-kuubukan-sauzal": {"desc": "埃爾紹薩爾的武術學校。請詢問是否可以上體驗課。", "cat": "武術 · 埃爾紹薩爾"},
+ "terrero-alvarez-santaursula": {"desc": "聖烏蘇拉的加那利摔跤場。比賽由特內里費島加那利摔跤聯合會公布。", "cat": "加那利摔跤 · 聖烏蘇拉"},
+ "terrero-municipal-victoria": {"desc": "維多利亞德阿森特霍的加那利摔跤場。比賽由特內里費島加那利摔跤聯合會公布。", "cat": "加那利摔跤 · 維多利亞德阿森特霍"},
+ "terrero-santiagoyanes-puerto": {"desc": "克魯斯港的加那利摔跤場。比賽由特內里費島加那利摔跤聯合會公布。", "cat": "加那利摔跤 · 克魯斯港"}
 }

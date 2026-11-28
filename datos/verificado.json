@@ -978,6 +978,46 @@
   "terrero-pollito-granadilla": {
    "fecha": "2026-11-27",
    "fuente": "Censo de instalaciones deportivas de la isla de Tenerife (Cabildo de Tenerife, datos.tenerife.es, CC BY), instalación 380178022 «Terrero Municipal de Lucha Polito», dato de 2019; OpenStreetMap (area/4804644, «Terrero de lucha Pollito de la Barriada», extracto de Geofabrik del 26-09-2026) lo pone a 22 m; el nombre, el de RTVC («el terrero de Ángel Armas \"Pollito de la barriada\" de San Isidro», 2025)"
+  },
+  "boxeo-proteam-tacoronte": {
+   "fecha": "2026-11-27",
+   "fuente": "Marcador de Jerome en Google Maps, captura del 27-11-2026 (28.4838873, -16.4109155; «Dirección cercana: …, Ctra. Gral. Tejina-Tacoronte, 56B, 38350 Tacoronte»)"
+  },
+  "boxeo-kratos-realejos": {
+   "fecha": "2026-11-27",
+   "fuente": "Marcador de Jerome en Google Maps, captura del 27-11-2026 (28.3965300, -16.5771628; «Cerca de Estadio de Atletismo Iván R. Ramallo, Los Realejos»; «Dirección cercana: Kratos Gym, C. República Dominicana, 38418 Los Realejos»)"
+  },
+  "boxeo-genio-realejos": {
+   "fecha": "2026-11-27",
+   "fuente": "Marcador de Jerome en Google Maps, captura del 27-11-2026 (28.3980126, -16.5778143; «Dirección cercana: Genio Team, C. la Longuera, 39, 38418 Longuera»)"
+  },
+  "marcial-sanchezbjj-orotava": {
+   "fecha": "2026-11-27",
+   "fuente": "Marcador de Jerome en Google Maps, captura del 27-11-2026 (28.3889620, -16.5216478; «Cerca de Jardines del Marquesado de la Quinta Roja, La Orotava»; «Dirección cercana: …, Ed. Usos Múltiples La Torrita, C. Educadora Lucía Mesa, 2, 38300 La Orotava»)"
+  },
+  "marcial-valhalla-orotava": {
+   "fecha": "2026-11-27",
+   "fuente": "Marcador de Jerome en Google Maps, captura del 27-11-2026 (28.3895150, -16.5203637; «Cerca de CEIP Santo Tomás De Aquino, La Orotava»; «Dirección cercana: Valhalla Contact Sports - Artes marciales, Av. la Torrita, 40, 38300 La Orotava»)"
+  },
+  "marcial-karatecanarias-realejos": {
+   "fecha": "2026-11-27",
+   "fuente": "Marcador de Jerome en Google Maps, captura del 27-11-2026 (28.3812640, -16.5839632; «Cerca de Ayuntamiento de Los Realejos, Los Realejos»; «Dirección cercana: KarateCanariastudio, edificio doctor, Avenida Canarias, Calle Dr. Antonio Gonzalez, 2, 38410 Los Realejos»)"
+  },
+  "marcial-kuubukan-sauzal": {
+   "fecha": "2026-11-27",
+   "fuente": "Marcador de Jerome en Google Maps, captura del 27-11-2026 (28.4817160, -16.4299605; «Dirección cercana: …, C. la Ermita, 15, 38360 El Sauzal»)"
+  },
+  "terrero-alvarez-santaursula": {
+   "fecha": "2026-11-27",
+   "fuente": "Censo de instalaciones deportivas de la isla de Tenerife (Cabildo de Tenerife, datos.tenerife.es, CC BY), instalación 380393011 «Terrero de Lucha El Calvario», dato de 2019; OpenStreetMap (extracto de Geofabrik del 26-09-2026) lo pone a 6 m (area/356779260, «Terrero de El Calvario»); el nombre, el de RTVC («el terrero de lucha José Álvarez Gutiérrez de Santa Úrsula», final del Trofeo «Pancho Camurria», 19-04-2026)"
+  },
+  "terrero-municipal-victoria": {
+   "fecha": "2026-11-27",
+   "fuente": "Censo de instalaciones deportivas de la isla de Tenerife (Cabildo de Tenerife, datos.tenerife.es, CC BY), instalación 380511006 «Terrero Municipal de Lucha La Victoria», dato de 2019; OpenStreetMap (extracto de Geofabrik del 26-09-2026) lo pone a 5 m (area/432734354, «Terrero Municipal de Lucha y Deportes»); el alias, el de RTVC («el Terrero de Acentejo, en La Victoria», Torneo DISA-Gobierno de Canarias de 2026)"
+  },
+  "terrero-santiagoyanes-puerto": {
+   "fecha": "2026-11-27",
+   "fuente": "Censo de instalaciones deportivas de la isla de Tenerife (Cabildo de Tenerife, datos.tenerife.es, CC BY), instalación 380282037 «Terrero Lucha \"Santiago Yanes\"», dato de 2019; OpenStreetMap (extracto de Geofabrik del 26-09-2026) lo pone a 10 m (area/210830800, «Terrero de Lucha Santiago Yanes»); el nombre, el de RTVC (fase previa del Trofeo «Pancho Camurria», abril de 2026) y el alias, el de Diario de Avisos («el terrero Santiago Yanes de Punta Brava», 2019)"
   }
  },
  "areas": {

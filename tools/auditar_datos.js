@@ -218,8 +218,10 @@ console.log('\n=== lugares ===');
    1031 -> 1044 el 27 de noviembre de 2026: los trece del bloque 5b (nota 73), de Adeje, Arona, San Miguel de Abona
    y Granadilla de Abona: cuatro de boxeo y kickboxing, siete de artes marciales y dos terreros.
    1044 -> 1043 el 27 de noviembre de 2026: fuera Fitness work (Candelaria, del bloque 4e) hasta que se
-   confirme su nombre. */
-debe('lugares', PLACES.length, PLACES.length === 1043);
+   confirme su nombre.
+   1043 -> 1053 el 28 de noviembre de 2026: los diez del bloque 5c (nota 74), del norte: tres de boxeo y kickboxing, cuatro
+   de artes marciales y tres terreros. */
+debe('lugares', PLACES.length, PLACES.length === 1053);
 /* Y el resumen de arriba de AUDITORIA-FINAL.md («# 1 · Qué hay»): decia 787
    con 980 en el mapa (17 de octubre de 2026). Ahora se coteja aqui. */
 {

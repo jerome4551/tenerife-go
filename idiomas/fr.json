@@ -1041,5 +1041,15 @@
  "boxeo-teamsamuel-granadilla": {"desc": "Salle de boxe et de kickboxing à Granadilla de Abona. Demandez si un cours d'essai est possible.", "cat": "Boxe et kickboxing · Granadilla de Abona"},
  "marcial-graciebarra-granadilla": {"desc": "Club de jiu-jitsu à Granadilla de Abona. Demandez si un cours d'essai est possible.", "cat": "Arts martiaux · Granadilla de Abona"},
  "marcial-tora-granadilla": {"desc": "Club de karaté à Granadilla de Abona. Demandez si un cours d'essai est possible.", "cat": "Arts martiaux · Granadilla de Abona"},
- "terrero-pollito-granadilla": {"desc": "Arène de lutte canarienne à Granadilla de Abona. Les combats sont annoncés par la Fédération de lutte canarienne de Tenerife.", "cat": "Lutte canarienne · Granadilla de Abona"}
+ "terrero-pollito-granadilla": {"desc": "Arène de lutte canarienne à Granadilla de Abona. Les combats sont annoncés par la Fédération de lutte canarienne de Tenerife.", "cat": "Lutte canarienne · Granadilla de Abona"},
+ "boxeo-proteam-tacoronte": {"desc": "Salle de boxe à Tacoronte. Demandez si un cours d'essai est possible.", "cat": "Boxe et kickboxing · Tacoronte"},
+ "boxeo-kratos-realejos": {"desc": "Salle de sports de combat à Los Realejos. Demandez si un cours d'essai est possible.", "cat": "Boxe et kickboxing · Los Realejos"},
+ "boxeo-genio-realejos": {"desc": "Salle de sports de combat à Los Realejos. Demandez si un cours d'essai est possible.", "cat": "Boxe et kickboxing · Los Realejos"},
+ "marcial-sanchezbjj-orotava": {"desc": "Club de jiu-jitsu à La Orotava. Demandez si un cours d'essai est possible.", "cat": "Arts martiaux · La Orotava"},
+ "marcial-valhalla-orotava": {"desc": "École d'arts martiaux à La Orotava. Demandez si un cours d'essai est possible.", "cat": "Arts martiaux · La Orotava"},
+ "marcial-karatecanarias-realejos": {"desc": "Club de karaté à Los Realejos. Demandez si un cours d'essai est possible.", "cat": "Arts martiaux · Los Realejos"},
+ "marcial-kuubukan-sauzal": {"desc": "École d'arts martiaux à El Sauzal. Demandez si un cours d'essai est possible.", "cat": "Arts martiaux · El Sauzal"},
+ "terrero-alvarez-santaursula": {"desc": "Arène de lutte canarienne à Santa Úrsula. Les combats sont annoncés par la Fédération de lutte canarienne de Tenerife.", "cat": "Lutte canarienne · Santa Úrsula"},
+ "terrero-municipal-victoria": {"desc": "Arène de lutte canarienne à La Victoria de Acentejo. Les combats sont annoncés par la Fédération de lutte canarienne de Tenerife.", "cat": "Lutte canarienne · La Victoria de Acentejo"},
+ "terrero-santiagoyanes-puerto": {"desc": "Arène de lutte canarienne à Puerto de la Cruz. Les combats sont annoncés par la Fédération de lutte canarienne de Tenerife.", "cat": "Lutte canarienne · Puerto de la Cruz"}
 }

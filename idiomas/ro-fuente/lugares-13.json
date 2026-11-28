@@ -1,0 +1,147 @@
+{
+ "_": "Rumano (ro) de las fichas de combate del mapa (bloque 5c de «Su deporte», nota 74): los del norte (Tacoronte, El Sauzal, La Victoria de Acentejo, Santa Úrsula, La Orotava, Puerto de la Cruz y Los Realejos), al final de places[]. Cada texto lleva el castellano que traduce. Lo monta tools/lugares_traduccion.js en idiomas/ro.json cuando todos los trozos casen con index.html.",
+ "idioma": "ro",
+ "fichero": "idiomas/ro.json",
+ "filas": [
+  {
+   "tabla": "places",
+   "clave": "boxeo-proteam-tacoronte.desc",
+   "es": "Gimnasio de boxeo en Tacoronte. Pregunte si admite una clase de prueba.",
+   "forma": "texto",
+   "ro": "Sală de box în Tacoronte. Întrebați dacă se poate face o oră de probă."
+  },
+  {
+   "tabla": "places",
+   "clave": "boxeo-proteam-tacoronte.cat",
+   "es": "Boxeo y kickboxing · Tacoronte",
+   "forma": "texto",
+   "ro": "Box și kickbox · Tacoronte"
+  },
+  {
+   "tabla": "places",
+   "clave": "boxeo-kratos-realejos.desc",
+   "es": "Gimnasio de deportes de combate en Los Realejos. Pregunte si admite una clase de prueba.",
+   "forma": "texto",
+   "ro": "Sală de sporturi de luptă în Los Realejos. Întrebați dacă se poate face o oră de probă."
+  },
+  {
+   "tabla": "places",
+   "clave": "boxeo-kratos-realejos.cat",
+   "es": "Boxeo y kickboxing · Los Realejos",
+   "forma": "texto",
+   "ro": "Box și kickbox · Los Realejos"
+  },
+  {
+   "tabla": "places",
+   "clave": "boxeo-genio-realejos.desc",
+   "es": "Gimnasio de deportes de combate en Los Realejos. Pregunte si admite una clase de prueba.",
+   "forma": "texto",
+   "ro": "Sală de sporturi de luptă în Los Realejos. Întrebați dacă se poate face o oră de probă."
+  },
+  {
+   "tabla": "places",
+   "clave": "boxeo-genio-realejos.cat",
+   "es": "Boxeo y kickboxing · Los Realejos",
+   "forma": "texto",
+   "ro": "Box și kickbox · Los Realejos"
+  },
+  {
+   "tabla": "places",
+   "clave": "marcial-sanchezbjj-orotava.desc",
+   "es": "Club de jiu-jitsu en La Orotava. Pregunte si admite una clase de prueba.",
+   "forma": "texto",
+   "ro": "Club de jiu-jitsu în La Orotava. Întrebați dacă se poate face o oră de probă."
+  },
+  {
+   "tabla": "places",
+   "clave": "marcial-sanchezbjj-orotava.cat",
+   "es": "Artes marciales · La Orotava",
+   "forma": "texto",
+   "ro": "Arte marțiale · La Orotava"
+  },
+  {
+   "tabla": "places",
+   "clave": "marcial-valhalla-orotava.desc",
+   "es": "Escuela de artes marciales en La Orotava. Pregunte si admite una clase de prueba.",
+   "forma": "texto",
+   "ro": "Școală de arte marțiale în La Orotava. Întrebați dacă se poate face o oră de probă."
+  },
+  {
+   "tabla": "places",
+   "clave": "marcial-valhalla-orotava.cat",
+   "es": "Artes marciales · La Orotava",
+   "forma": "texto",
+   "ro": "Arte marțiale · La Orotava"
+  },
+  {
+   "tabla": "places",
+   "clave": "marcial-karatecanarias-realejos.desc",
+   "es": "Club de karate en Los Realejos. Pregunte si admite una clase de prueba.",
+   "forma": "texto",
+   "ro": "Club de karate în Los Realejos. Întrebați dacă se poate face o oră de probă."
+  },
+  {
+   "tabla": "places",
+   "clave": "marcial-karatecanarias-realejos.cat",
+   "es": "Artes marciales · Los Realejos",
+   "forma": "texto",
+   "ro": "Arte marțiale · Los Realejos"
+  },
+  {
+   "tabla": "places",
+   "clave": "marcial-kuubukan-sauzal.desc",
+   "es": "Escuela de artes marciales en El Sauzal. Pregunte si admite una clase de prueba.",
+   "forma": "texto",
+   "ro": "Școală de arte marțiale în El Sauzal. Întrebați dacă se poate face o oră de probă."
+  },
+  {
+   "tabla": "places",
+   "clave": "marcial-kuubukan-sauzal.cat",
+   "es": "Artes marciales · El Sauzal",
+   "forma": "texto",
+   "ro": "Arte marțiale · El Sauzal"
+  },
+  {
+   "tabla": "places",
+   "clave": "terrero-alvarez-santaursula.desc",
+   "es": "Terrero de lucha canaria en Santa Úrsula. Las luchadas las anuncia la Federación Insular de Lucha Canaria de Tenerife.",
+   "forma": "texto",
+   "ro": "Arenă de lupte canariene în Santa Úrsula. Meciurile sunt anunțate de Federația de lupte canariene din Tenerife."
+  },
+  {
+   "tabla": "places",
+   "clave": "terrero-alvarez-santaursula.cat",
+   "es": "Lucha canaria · Santa Úrsula",
+   "forma": "texto",
+   "ro": "Lupte canariene · Santa Úrsula"
+  },
+  {
+   "tabla": "places",
+   "clave": "terrero-municipal-victoria.desc",
+   "es": "Terrero de lucha canaria en La Victoria de Acentejo. Las luchadas las anuncia la Federación Insular de Lucha Canaria de Tenerife.",
+   "forma": "texto",
+   "ro": "Arenă de lupte canariene în La Victoria de Acentejo. Meciurile sunt anunțate de Federația de lupte canariene din Tenerife."
+  },
+  {
+   "tabla": "places",
+   "clave": "terrero-municipal-victoria.cat",
+   "es": "Lucha canaria · La Victoria de Acentejo",
+   "forma": "texto",
+   "ro": "Lupte canariene · La Victoria de Acentejo"
+  },
+  {
+   "tabla": "places",
+   "clave": "terrero-santiagoyanes-puerto.desc",
+   "es": "Terrero de lucha canaria en Puerto de la Cruz. Las luchadas las anuncia la Federación Insular de Lucha Canaria de Tenerife.",
+   "forma": "texto",
+   "ro": "Arenă de lupte canariene în Puerto de la Cruz. Meciurile sunt anunțate de Federația de lupte canariene din Tenerife."
+  },
+  {
+   "tabla": "places",
+   "clave": "terrero-santiagoyanes-puerto.cat",
+   "es": "Lucha canaria · Puerto de la Cruz",
+   "forma": "texto",
+   "ro": "Lupte canariene · Puerto de la Cruz"
+  }
+ ]
+}
