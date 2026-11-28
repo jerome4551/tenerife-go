@@ -1051,5 +1051,7 @@
  "marcial-kuubukan-sauzal": {"desc": "School voor vechtkunsten in El Sauzal. Vraag of een proefles mogelijk is.", "cat": "Vechtsporten · El Sauzal"},
  "terrero-alvarez-santaursula": {"desc": "Arena voor Canarisch worstelen in Santa Úrsula. De wedstrijden worden aangekondigd door de Canarische worstelbond van Tenerife.", "cat": "Canarisch worstelen · Santa Úrsula"},
  "terrero-municipal-victoria": {"desc": "Arena voor Canarisch worstelen in La Victoria de Acentejo. De wedstrijden worden aangekondigd door de Canarische worstelbond van Tenerife.", "cat": "Canarisch worstelen · La Victoria de Acentejo"},
- "terrero-santiagoyanes-puerto": {"desc": "Arena voor Canarisch worstelen in Puerto de la Cruz. De wedstrijden worden aangekondigd door de Canarische worstelbond van Tenerife.", "cat": "Canarisch worstelen · Puerto de la Cruz"}
+ "terrero-santiagoyanes-puerto": {"desc": "Arena voor Canarisch worstelen in Puerto de la Cruz. De wedstrijden worden aangekondigd door de Canarische worstelbond van Tenerife.", "cat": "Canarisch worstelen · Puerto de la Cruz"},
+ "boxeo-numa-guiaisora": {"desc": "Boksclub in Guía de Isora. Vraag of een proefles mogelijk is.", "cat": "Boksen en kickboksen · Guía de Isora"},
+ "marcial-jjsur-guiaisora": {"desc": "Jiu-jitsuclub in Guía de Isora. Vraag of een proefles mogelijk is.", "cat": "Vechtsporten · Guía de Isora"}
 }

@@ -1051,5 +1051,7 @@
  "marcial-kuubukan-sauzal": {"desc": "埃爾紹薩爾的武術學校。請詢問是否可以上體驗課。", "cat": "武術 · 埃爾紹薩爾"},
  "terrero-alvarez-santaursula": {"desc": "聖烏蘇拉的加那利摔跤場。比賽由特內里費島加那利摔跤聯合會公布。", "cat": "加那利摔跤 · 聖烏蘇拉"},
  "terrero-municipal-victoria": {"desc": "維多利亞德阿森特霍的加那利摔跤場。比賽由特內里費島加那利摔跤聯合會公布。", "cat": "加那利摔跤 · 維多利亞德阿森特霍"},
- "terrero-santiagoyanes-puerto": {"desc": "克魯斯港的加那利摔跤場。比賽由特內里費島加那利摔跤聯合會公布。", "cat": "加那利摔跤 · 克魯斯港"}
+ "terrero-santiagoyanes-puerto": {"desc": "克魯斯港的加那利摔跤場。比賽由特內里費島加那利摔跤聯合會公布。", "cat": "加那利摔跤 · 克魯斯港"},
+ "boxeo-numa-guiaisora": {"desc": "圭亞德伊索拉的拳擊俱樂部。請詢問是否可以上體驗課。", "cat": "拳擊和踢拳 · 圭亞德伊索拉"},
+ "marcial-jjsur-guiaisora": {"desc": "圭亞德伊索拉的柔術俱樂部。請詢問是否可以上體驗課。", "cat": "武術 · 圭亞德伊索拉"}
 }

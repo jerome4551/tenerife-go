@@ -1051,5 +1051,7 @@
  "marcial-kuubukan-sauzal": {"desc": "Martial arts school in El Sauzal. Ask whether a trial class is available.", "cat": "Martial arts · El Sauzal"},
  "terrero-alvarez-santaursula": {"desc": "Canarian wrestling ring in Santa Úrsula. Bouts are announced by the Tenerife Canarian Wrestling Federation.", "cat": "Canarian wrestling · Santa Úrsula"},
  "terrero-municipal-victoria": {"desc": "Canarian wrestling ring in La Victoria de Acentejo. Bouts are announced by the Tenerife Canarian Wrestling Federation.", "cat": "Canarian wrestling · La Victoria de Acentejo"},
- "terrero-santiagoyanes-puerto": {"desc": "Canarian wrestling ring in Puerto de la Cruz. Bouts are announced by the Tenerife Canarian Wrestling Federation.", "cat": "Canarian wrestling · Puerto de la Cruz"}
+ "terrero-santiagoyanes-puerto": {"desc": "Canarian wrestling ring in Puerto de la Cruz. Bouts are announced by the Tenerife Canarian Wrestling Federation.", "cat": "Canarian wrestling · Puerto de la Cruz"},
+ "boxeo-numa-guiaisora": {"desc": "Boxing club in Guía de Isora. Ask whether a trial class is available.", "cat": "Boxing and kickboxing · Guía de Isora"},
+ "marcial-jjsur-guiaisora": {"desc": "Jiu-jitsu club in Guía de Isora. Ask whether a trial class is available.", "cat": "Martial arts · Guía de Isora"}
 }

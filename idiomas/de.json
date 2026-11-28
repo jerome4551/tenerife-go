@@ -1051,5 +1051,7 @@
  "marcial-kuubukan-sauzal": {"desc": "Kampfkunstschule in El Sauzal. Fragen Sie, ob eine Probestunde möglich ist.", "cat": "Kampfkünste · El Sauzal"},
  "terrero-alvarez-santaursula": {"desc": "Kampfplatz für Kanarisches Ringen in Santa Úrsula. Die Kämpfe kündigt der Verband für Kanarisches Ringen auf Teneriffa an.", "cat": "Kanarisches Ringen · Santa Úrsula"},
  "terrero-municipal-victoria": {"desc": "Kampfplatz für Kanarisches Ringen in La Victoria de Acentejo. Die Kämpfe kündigt der Verband für Kanarisches Ringen auf Teneriffa an.", "cat": "Kanarisches Ringen · La Victoria de Acentejo"},
- "terrero-santiagoyanes-puerto": {"desc": "Kampfplatz für Kanarisches Ringen in Puerto de la Cruz. Die Kämpfe kündigt der Verband für Kanarisches Ringen auf Teneriffa an.", "cat": "Kanarisches Ringen · Puerto de la Cruz"}
+ "terrero-santiagoyanes-puerto": {"desc": "Kampfplatz für Kanarisches Ringen in Puerto de la Cruz. Die Kämpfe kündigt der Verband für Kanarisches Ringen auf Teneriffa an.", "cat": "Kanarisches Ringen · Puerto de la Cruz"},
+ "boxeo-numa-guiaisora": {"desc": "Boxverein in Guía de Isora. Fragen Sie, ob eine Probestunde möglich ist.", "cat": "Boxen und Kickboxen · Guía de Isora"},
+ "marcial-jjsur-guiaisora": {"desc": "Jiu-Jitsu-Verein in Guía de Isora. Fragen Sie, ob eine Probestunde möglich ist.", "cat": "Kampfkünste · Guía de Isora"}
 }

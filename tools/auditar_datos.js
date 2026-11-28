@@ -220,8 +220,10 @@ console.log('\n=== lugares ===');
    1044 -> 1043 el 27 de noviembre de 2026: fuera Fitness work (Candelaria, del bloque 4e) hasta que se
    confirme su nombre.
    1043 -> 1053 el 28 de noviembre de 2026: los diez del bloque 5c (nota 74), del norte: tres de boxeo y kickboxing, cuatro
-   de artes marciales y tres terreros. */
-debe('lugares', PLACES.length, PLACES.length === 1053);
+   de artes marciales y tres terreros.
+   1053 -> 1055 el 28 de noviembre de 2026: los dos del bloque 5d (nota 76), de Guía de Isora: uno de boxeo y
+   kickboxing y uno de artes marciales. */
+debe('lugares', PLACES.length, PLACES.length === 1055);
 /* Y el resumen de arriba de AUDITORIA-FINAL.md («# 1 · Qué hay»): decia 787
    con 980 en el mapa (17 de octubre de 2026). Ahora se coteja aqui. */
 {

@@ -1051,5 +1051,7 @@
  "marcial-kuubukan-sauzal": {"desc": "Scuola di arti marziali a El Sauzal. Chieda se è possibile una lezione di prova.", "cat": "Arti marziali · El Sauzal"},
  "terrero-alvarez-santaursula": {"desc": "Arena di lotta canaria a Santa Úrsula. Gli incontri sono annunciati dalla Federazione di lotta canaria di Tenerife.", "cat": "Lotta canaria · Santa Úrsula"},
  "terrero-municipal-victoria": {"desc": "Arena di lotta canaria a La Victoria de Acentejo. Gli incontri sono annunciati dalla Federazione di lotta canaria di Tenerife.", "cat": "Lotta canaria · La Victoria de Acentejo"},
- "terrero-santiagoyanes-puerto": {"desc": "Arena di lotta canaria a Puerto de la Cruz. Gli incontri sono annunciati dalla Federazione di lotta canaria di Tenerife.", "cat": "Lotta canaria · Puerto de la Cruz"}
+ "terrero-santiagoyanes-puerto": {"desc": "Arena di lotta canaria a Puerto de la Cruz. Gli incontri sono annunciati dalla Federazione di lotta canaria di Tenerife.", "cat": "Lotta canaria · Puerto de la Cruz"},
+ "boxeo-numa-guiaisora": {"desc": "Club di boxe a Guía de Isora. Chieda se è possibile una lezione di prova.", "cat": "Boxe e kickboxing · Guía de Isora"},
+ "marcial-jjsur-guiaisora": {"desc": "Club di jiu-jitsu a Guía de Isora. Chieda se è possibile una lezione di prova.", "cat": "Arti marziali · Guía de Isora"}
 }

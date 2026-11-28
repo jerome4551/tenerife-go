@@ -1018,6 +1018,14 @@
   "terrero-santiagoyanes-puerto": {
    "fecha": "2026-11-27",
    "fuente": "Censo de instalaciones deportivas de la isla de Tenerife (Cabildo de Tenerife, datos.tenerife.es, CC BY), instalación 380282037 «Terrero Lucha \"Santiago Yanes\"», dato de 2019; OpenStreetMap (extracto de Geofabrik del 26-09-2026) lo pone a 10 m (area/210830800, «Terrero de Lucha Santiago Yanes»); el nombre, el de RTVC (fase previa del Trofeo «Pancho Camurria», abril de 2026) y el alias, el de Diario de Avisos («el terrero Santiago Yanes de Punta Brava», 2019)"
+  },
+  "boxeo-numa-guiaisora": {
+   "fecha": "2026-11-28",
+   "fuente": "Marcador de Jerome en Google Maps, captura del 28-11-2026 (28.1808576, -16.8182679; «Dirección cercana: Boxing Numa Club, C. Isla de Gran Canaria, 24b, 38687 Playa San Juan»); el nombre, el de su web (numaboxing.com: «Numa Boxing Club»), y de alias el de Google"
+  },
+  "marcial-jjsur-guiaisora": {
+   "fecha": "2026-11-28",
+   "fuente": "Marcador de Jerome en Google Maps, captura del 28-11-2026 (28.2026344, -16.8287912; «Dirección cercana: Jiu Jitsu Tenerife Sur, C. Mirador, 13, 38686 Alcalá»)"
   }
  },
  "areas": {

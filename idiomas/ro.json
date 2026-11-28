@@ -1051,5 +1051,7 @@
  "marcial-kuubukan-sauzal": {"desc": "Școală de arte marțiale în El Sauzal. Întrebați dacă se poate face o oră de probă.", "cat": "Arte marțiale · El Sauzal"},
  "terrero-alvarez-santaursula": {"desc": "Arenă de lupte canariene în Santa Úrsula. Meciurile sunt anunțate de Federația de lupte canariene din Tenerife.", "cat": "Lupte canariene · Santa Úrsula"},
  "terrero-municipal-victoria": {"desc": "Arenă de lupte canariene în La Victoria de Acentejo. Meciurile sunt anunțate de Federația de lupte canariene din Tenerife.", "cat": "Lupte canariene · La Victoria de Acentejo"},
- "terrero-santiagoyanes-puerto": {"desc": "Arenă de lupte canariene în Puerto de la Cruz. Meciurile sunt anunțate de Federația de lupte canariene din Tenerife.", "cat": "Lupte canariene · Puerto de la Cruz"}
+ "terrero-santiagoyanes-puerto": {"desc": "Arenă de lupte canariene în Puerto de la Cruz. Meciurile sunt anunțate de Federația de lupte canariene din Tenerife.", "cat": "Lupte canariene · Puerto de la Cruz"},
+ "boxeo-numa-guiaisora": {"desc": "Club de box în Guía de Isora. Întrebați dacă se poate face o oră de probă.", "cat": "Box și kickbox · Guía de Isora"},
+ "marcial-jjsur-guiaisora": {"desc": "Club de jiu-jitsu în Guía de Isora. Întrebați dacă se poate face o oră de probă.", "cat": "Arte marțiale · Guía de Isora"}
 }

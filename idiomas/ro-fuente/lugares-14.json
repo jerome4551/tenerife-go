@@ -1,0 +1,35 @@
+{
+ "_": "Rumano (ro) de las fichas de combate del mapa (bloque 5d de «Su deporte», nota 76): los del noroeste y el oeste (los dos de Guía de Isora), al final de places[]. Cada texto lleva el castellano que traduce. Lo monta tools/lugares_traduccion.js en idiomas/ro.json cuando todos los trozos casen con index.html.",
+ "idioma": "ro",
+ "fichero": "idiomas/ro.json",
+ "filas": [
+  {
+   "tabla": "places",
+   "clave": "boxeo-numa-guiaisora.desc",
+   "es": "Club de boxeo en Guía de Isora. Pregunte si admite una clase de prueba.",
+   "forma": "texto",
+   "ro": "Club de box în Guía de Isora. Întrebați dacă se poate face o oră de probă."
+  },
+  {
+   "tabla": "places",
+   "clave": "boxeo-numa-guiaisora.cat",
+   "es": "Boxeo y kickboxing · Guía de Isora",
+   "forma": "texto",
+   "ro": "Box și kickbox · Guía de Isora"
+  },
+  {
+   "tabla": "places",
+   "clave": "marcial-jjsur-guiaisora.desc",
+   "es": "Club de jiu-jitsu en Guía de Isora. Pregunte si admite una clase de prueba.",
+   "forma": "texto",
+   "ro": "Club de jiu-jitsu în Guía de Isora. Întrebați dacă se poate face o oră de probă."
+  },
+  {
+   "tabla": "places",
+   "clave": "marcial-jjsur-guiaisora.cat",
+   "es": "Artes marciales · Guía de Isora",
+   "forma": "texto",
+   "ro": "Arte marțiale · Guía de Isora"
+  }
+ ]
+}
