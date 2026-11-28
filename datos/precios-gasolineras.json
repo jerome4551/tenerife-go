@@ -6,9 +6,9 @@
   "La app no ensena estos precios si «fecha» tiene mas de 2 dias."
  ],
  "fuente": "Ministerio para la Transicion Ecologica y el Reto Demografico, Geoportal de Gasolineras",
- "fecha": "2026-11-28T07:58:50Z",
- "fecha_ministerio": "28/11/2026 8:58:50",
- "franja": "2026-11-28 07:00",
+ "fecha": "2026-11-28T15:39:41Z",
+ "fecha_ministerio": "28/11/2026 16:39:41",
+ "franja": "2026-11-28 15:00",
  "municipios": {
   "Adeje": {
    "gasolineras": 14,
@@ -247,19 +247,9 @@
    ],
    "diesel": [
     {
-     "id": "gas-7752-guimar",
-     "ideess": "7752",
-     "precio": 1.595
-    },
-    {
-     "id": "gas-7881-guimar",
-     "ideess": "7881",
-     "precio": 1.595
-    },
-    {
-     "id": "gas-8749-guimar",
-     "ideess": "8749",
-     "precio": 1.595
+     "id": "gas-12479-guimar",
+     "ideess": "12479",
+     "precio": 1.545
     }
    ]
   },
@@ -355,8 +345,18 @@
    "cuantas": 2,
    "g95": [
     {
+     "id": "gas-10970-los-realejos",
+     "ideess": "10970",
+     "precio": 1.379
+    },
+    {
      "id": "gas-14769-los-realejos",
      "ideess": "14769",
+     "precio": 1.379
+    },
+    {
+     "id": "gas-15044-los-realejos",
+     "ideess": "15044",
      "precio": 1.379
     },
     {
@@ -367,8 +367,18 @@
    ],
    "diesel": [
     {
+     "id": "gas-10970-los-realejos",
+     "ideess": "10970",
+     "precio": 1.559
+    },
+    {
      "id": "gas-14769-los-realejos",
      "ideess": "14769",
+     "precio": 1.559
+    },
+    {
+     "id": "gas-15044-los-realejos",
+     "ideess": "15044",
      "precio": 1.559
     },
     {
@@ -406,19 +416,14 @@
      "precio": 1.089
     },
     {
-     "id": "gas-15534-san-cristobal-de-la-laguna",
-     "ideess": "15534",
+     "id": "gas-13837-san-cristobal-de-la-laguna",
+     "ideess": "13837",
      "precio": 1.295
     },
     {
-     "id": "gas-7686-san-cristobal-de-la-laguna",
-     "ideess": "7686",
-     "precio": 1.395
-    },
-    {
-     "id": "gas-7701-san-cristobal-de-la-laguna",
-     "ideess": "7701",
-     "precio": 1.395
+     "id": "gas-15534-san-cristobal-de-la-laguna",
+     "ideess": "15534",
+     "precio": 1.295
     }
    ],
    "diesel": [
@@ -428,19 +433,14 @@
      "precio": 1.389
     },
     {
+     "id": "gas-13837-san-cristobal-de-la-laguna",
+     "ideess": "13837",
+     "precio": 1.479
+    },
+    {
      "id": "gas-15534-san-cristobal-de-la-laguna",
      "ideess": "15534",
-     "precio": 1.498
-    },
-    {
-     "id": "gas-7686-san-cristobal-de-la-laguna",
-     "ideess": "7686",
-     "precio": 1.597
-    },
-    {
-     "id": "gas-7701-san-cristobal-de-la-laguna",
-     "ideess": "7701",
-     "precio": 1.597
+     "precio": 1.479
     }
    ]
   },
@@ -448,6 +448,16 @@
    "gasolineras": 10,
    "cuantas": 2,
    "g95": [
+    {
+     "id": "gas-13201-san-miguel-de-abona",
+     "ideess": "13201",
+     "precio": 1.359
+    },
+    {
+     "id": "gas-13292-san-miguel-de-abona",
+     "ideess": "13292",
+     "precio": 1.359
+    },
     {
      "id": "gas-15913-san-miguel-de-abona",
      "ideess": "15913",
@@ -460,6 +470,16 @@
     }
    ],
    "diesel": [
+    {
+     "id": "gas-13201-san-miguel-de-abona",
+     "ideess": "13201",
+     "precio": 1.545
+    },
+    {
+     "id": "gas-13292-san-miguel-de-abona",
+     "ideess": "13292",
+     "precio": 1.545
+    },
     {
      "id": "gas-15913-san-miguel-de-abona",
      "ideess": "15913",
@@ -607,7 +627,7 @@
    "diesel": 1.689
   },
   "gas-10633-san-miguel-de-abona": {
-   "g95": 1.505,
+   "g95": 1.515,
    "diesel": 1.689
   },
   "gas-10635-arafo": {
@@ -639,8 +659,8 @@
    "diesel": 1.699
   },
   "gas-10970-los-realejos": {
-   "g95": 1.429,
-   "diesel": 1.609
+   "g95": 1.379,
+   "diesel": 1.559
   },
   "gas-10990-los-realejos": {
    "g95": 1.518,
@@ -651,8 +671,8 @@
    "diesel": 1.729
   },
   "gas-11394-santa-cruz-de-tenerife": {
-   "g95": 1.549,
-   "diesel": 1.719
+   "g95": 1.559,
+   "diesel": 1.729
   },
   "gas-11525-adeje": {
    "g95": 1.524,
@@ -691,7 +711,7 @@
   },
   "gas-12479-guimar": {
    "g95": 1.379,
-   "diesel": 1.699
+   "diesel": 1.545
   },
   "gas-12523-candelaria": {
    "g95": 1.479,
@@ -710,16 +730,16 @@
    "diesel": 1.708
   },
   "gas-13201-san-miguel-de-abona": {
-   "g95": 1.498,
-   "diesel": 1.688
+   "g95": 1.359,
+   "diesel": 1.545
   },
   "gas-13228-adeje": {
    "g95": 1.505,
    "diesel": 1.699
   },
   "gas-13292-san-miguel-de-abona": {
-   "g95": 1.379,
-   "diesel": 1.699
+   "g95": 1.359,
+   "diesel": 1.545
   },
   "gas-13353-san-cristobal-de-la-laguna": {
    "g95": 1.479,
@@ -734,8 +754,8 @@
    "diesel": 1.689
   },
   "gas-13837-san-cristobal-de-la-laguna": {
-   "g95": 1.399,
-   "diesel": 1.699
+   "g95": 1.295,
+   "diesel": 1.479
   },
   "gas-13966-santa-cruz-de-tenerife": {
    "g95": 1.199,
@@ -774,8 +794,8 @@
    "diesel": 1.679
   },
   "gas-15044-los-realejos": {
-   "g95": 1.397,
-   "diesel": 1.579
+   "g95": 1.379,
+   "diesel": 1.559
   },
   "gas-15101-tegueste": {
    "g95": 1.469,
@@ -787,7 +807,7 @@
   },
   "gas-15534-san-cristobal-de-la-laguna": {
    "g95": 1.295,
-   "diesel": 1.498
+   "diesel": 1.479
   },
   "gas-15575-san-cristobal-de-la-laguna": {
    "g95": 1.089,
@@ -831,7 +851,7 @@
   },
   "gas-16466-santa-cruz-de-tenerife": {
    "g95": 1.295,
-   "diesel": 1.699
+   "diesel": 1.649
   },
   "gas-16520-san-miguel-de-abona": {
    "g95": 1.359,
@@ -1283,7 +1303,7 @@
   },
   "gas-8772-arona": {
    "g95": 1.505,
-   "diesel": 1.689
+   "diesel": 1.699
   },
   "gas-8776-la-orotava": {
    "g95": 1.549,
@@ -1402,8 +1422,8 @@
    "diesel": 1.689
   },
   "gas-tf82-guia-isora": {
-   "g95": 1.655,
-   "diesel": 1.749
+   "g95": 1.524,
+   "diesel": 1.699
   }
  }
 }
