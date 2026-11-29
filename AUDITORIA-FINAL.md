@@ -11884,6 +11884,44 @@ pelo en las medias vueltas, un brazo que roce el muslo contrario al cruzar) solo
 baja o bracea son números de esa sesión dentro de lo que dice cada ficha, sin que un fisioterapeuta o un entrenador
 los haya visto.
 
+## El combate del noroeste y del oeste (bloque 5d, nota 76): dos clubes de Guía de Isora (29 de noviembre)
+
+**Los dos.** El zip `mapa-combate-bloque-5d.zip` (sus 104 huellas, bien), con dos parches hechos sobre `5dd9084`: el
+`0015`, el 5d, y el `0016`, `REVISION-LUGARES.md`. Entran dos lugares de Guía de Isora, con los marcadores que Jérôme
+mandó el 28-11: Numa Boxing Club, en Playa San Juan (boxeo y kickboxing; de alias, «Boxing Numa Club», el nombre que
+le da Google, y el de la ficha, el de su web), y Jiu Jitsu Tenerife Sur, en Alcalá (artes marciales). Elegidos como
+los del 5a, el 5b y el 5c: en la app no sale ninguna reseña ni ninguna nota, ni se guarda nada de Google. Las fichas
+llevan las frases del 5b («Club de boxeo…», «Club de jiu-jitsu… Pregunte si admite una clase de prueba.») con el
+pueblo como en la ficha de Dura Gym (4d), así que en los once idiomas no hay ninguna traducción nueva. Tres clubes se
+quedan fuera porque no llegó su marcador (Tenerife Point Fighting, Xerach kickboxing y Rocky M. Box), y ningún
+terrero: el de Las Lajas no ha tenido luchadas en 2025-26. De 1053 a 1055 lugares (47 categorías; 71 con alias de
+búsqueda); con el 5a, el 5b y el 5c, 14 de boxeo y kickboxing, 13 de artes marciales y 9 de lucha canaria. Las cifras,
+en el schema.org, las fichas de las dos tiendas (en polaco, «1055 miejsc»; en rumano, «1055 de locuri»), las notas a
+Apple, el README, `auditar_datos.js` y este documento («Idiomas»: 61 tablas, 3.980 filas y 6.281).
+
+**Puesto y comprobado aquí.** Los dos parches, con `git am` sobre `main` (`878220d`), entran sin tocar nada. De los 21
+ficheros que dejan, 20 tienen la huella que da la nota; `AUDITORIA-FINAL.md` solo añade, frente a la suya, las dos
+entradas del entrenador publicadas después de `5dd9084` (102 líneas). Con las librerías de verdad: `informe_lugares.js
+--comprobar`, al día (rehecho entero, solo cambia la fecha); `auditar_en_el_mar.py`, 1055 medidos y 0 fuera de tierra;
+`auditar_ubicacion.py`, la misma salida que en `main`. `lugares_traduccion.js ro --probar`: casan 2.434 de 2.434. Lo
+que se monta con las herramientas (`ro.json`, `pl.json`, la ficha de Google Play, las zonas de los lugares y los
+nombres del mapa en chino), rehecho sobre el árbol final: no cambia nada. Los dos puntos son los de los marcadores
+redondeados a seis decimales, caen dentro de Guía de Isora y quedan a 110 m (`puerto-playa-san-juan`) y a 188 m
+(`puertito-alcala`) del lugar más cercano. Y la nota 76 explica las dos distancias de la nota 74 que aquí salían
+distintas (6,0 y 10,2 m frente a 5,6 y 9,5): la herramienta de esa sesión le pasaba la latitud y la longitud al revés
+a la cuenta de la distancia. Lo que dice `datos/verificado.json` («a 6 m», «a 10 m») va redondeado y sigue valiendo.
+
+**La auditoría entera** (comb5da, sobre ese árbol, de 02:18 a 05:20 UTC): en verde salvo dos. `auditar_cielo.js`, 1 de
+311: el paso de la ISS del 2 de diciembre a las 18:34, igual en `main`, y en cola. Y `auditar_entrenador.js`, parado
+otra vez en el vídeo de cada ejercicio (esperando a `window.entero` sin gastar CPU, diez minutos seguidos); se paró a
+mano y la auditoría siguió con el resto. Sola, sobre este árbol, con la copia que apunta cada vídeo y le da 3 minutos
+(fuera del repositorio), pasó entera sin colgarse: los 673 vídeos, en castellano y en otro idioma (1.346 pases), y los
+88 controles en verde (la primera vez la cortó un reinicio de la máquina a las 05:25; la copia, que se había quedado
+en `tools/`, se quitó antes de repetirla). Del resto: 1055 lugares en el código, en el resumen y en lo que se lee, 71
+con alias; 159.264 textos leídos en el registro; 2.362 nombres propios en cirílico y ninguna variante sospechosa; 61
+tablas y 3.980 filas, y 6.281 filas dentro y fuera del fuente; «Organice su día», 32 de 32; el «Pase de viaje», 287 de
+287; `app/www/`, 257 ficheros.
+
 ## La política de privacidad · lo que decía y lo que la app hace
 
 Decía dos cosas que no eran ciertas, en los diez idiomas:
