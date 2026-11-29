@@ -11832,6 +11832,58 @@ pelota y los bancos con respaldo, sin cuenta que los mida; y la técnica de carr
 pie, cuánto bracea), que son números de esa sesión dentro de lo que dice cada ficha, sin que un entrenador de
 atletismo los haya visto.
 
+## Jérôme, nota 77: el bloque 19 (673 con vídeo), la patada, el guerrero y el dorsal en banco (29 de noviembre)
+
+**De dónde sale.** El zip de la sesión del entrenador, `jerome-entrenador-nota-77.zip` (sus 86 huellas, bien). Su
+`0030`, el bloque 18 rehecho sobre `main`, ya está publicado (la entrada anterior); su `0031` trae el bloque 19: 35
+fichas de glúteos y cadera que no piden material, 673 ejercicios con vídeo, de 958. Veintiuno van en una fuente nueva,
+`7i-gluteos-sin-material.js`, con su trozo, el decimoctavo; ocho, con el generador de carreras y la escalera del
+bloque 18; cuatro, con las zancadas y lo tumbado de lado de `79-gluteos.js`; y dos, con lo que estira caminando. Lo
+nuevo del motor: se desplaza de lado de verdad y vuelve (la cámara no lo sigue), la cuesta también sube, cierra los
+ojos cuando la ficha lo pide (la cigüeña), una pelota espera en el suelo y el cangrejo baja una escalera;
+`pruebas/contactos.js` sabe ahora que una mano plana sobre un peldaño está apoyada.
+
+**Lo que contestó Jérôme a lo que dejaba la nota 69** (a la sesión del entrenador, el 28-11). La patada caminando: la
+pierna recta sube ahora hasta la mano contraria, que espera estirada al frente, con el tronco alto, como piden las
+guías de calentamiento que cita la nota; de las yemas a la punta del pie, 2,0 cm (antes, 24,4). El guerrero I enseña
+los dos lados. La subida al escalón del bloque 1, cotejada con lo que piden las guías que cita la nota (el NHS, la
+Clínica Mayo y la NSCA): pisa con el pie entero, sube y baja con control y alterna, así que no se toca. Y el
+estiramiento dorsal de rodillas en banco, arreglado: las manos se hundían 14,2 cm en el asiento y la cabeza 10,2 en el
+tablero; ahora, 0,6 cm (lo que se hunde una mano apoyada en un cojín) y la cabeza queda a 4,9 cm. Además, tres del
+bloque 18 (el fartlek, la carrera lanzada y andar sobre obstáculos) andaban con el codo casi estirado y la mano daba
+un tirón en cada paso: ahora andan con el codo entre 24° y 34°. Según la nota, de los 638 vídeos de antes cambian esos
+seis y ninguno más.
+
+**Puesto y comprobado aquí.** El `0031`, con `git am` sobre `main` (`e1eeb23`), entra sin tocar nada, y los 31
+ficheros de su `repo/` son iguales a los de la rama. `construir.py --comprobar` (el motor, los 18 trozos y
+`con-video.json` salen de sus fuentes) y `app_preparar.js --comprobar`, en verde; `app/www/`, 257 ficheros. En las
+1.299 líneas nuevas de las fuentes y las pruebas no hay red, ni `eval`, ni `innerHTML`, ni escrituras. Las cuentas sin
+navegador dan lo que dice la nota: `contactos.js`, los 673 dentro de los límites; `movimiento.js`, lo clavado 0,000
+cm, el cuerpo 10,8 cm por cuadro, una mano o un pie 34,4, y al repetirse 0,0; `espejos.js`, 18.943 parejas reflejadas
+y ninguna a 0,3 cm; `manocabeza.js`, los nueve de siempre. Y, como pide la nota, la página de muestra (no va en la
+app) dice ya que los bloques 1 a 19 están en la app.
+
+**Para decidir (Jérôme), lo que deja la nota 77.** La carioca con elevación de rodilla vuelve dando media vuelta, con
+la misma pierna guiando (se puede hacer que vuelva sin girarse); el skipping con la rodilla hacia fuera no enseña la
+vuelta al inicio (corre en el sitio); en «recoger un objeto», el objeto es una pelota pequeña; y el equilibrio con
+apoyo se hace en la pared (la ficha da también la silla).
+
+**La auditoría entera** (ent77b, sobre ese árbol, de las 21:34 del 28-11 a la 01:01 UTC; la primera, de las 21:15, la
+cortó un reinicio de la máquina a las 21:33, sin ningún rojo hasta entonces): en verde salvo dos. `auditar_cielo.js`,
+1 de 311: el paso de la ISS del 2 de diciembre a las 18:34, igual en `main`, y en cola. Y `auditar_entrenador.js`,
+parado otra vez en el vídeo de cada ejercicio (esperando a `window.entero` sin gastar CPU, diez minutos seguidos); se
+paró a mano y la auditoría siguió con el resto. Sola, sobre este árbol, con la copia que apunta cada vídeo y le da 3
+minutos (fuera del repositorio), pasó entera sin colgarse: los 673 vídeos, en castellano y en otro idioma (1.346 pases
+y 1.210.498 cuadros, lo que da la nota), y los 88 controles en verde (la prueba que le pone ese tope por vídeo a ella
+misma sigue en cola). Del resto: 159.220 textos leídos en el registro; 2.362 nombres propios en cirílico y ninguna
+variante sospechosa; 61 tablas y 3.980 filas, y 6.277 filas dentro y fuera del fuente; «Organice su día», 32 de 32; el
+«Pase de viaje», 287 de 287; `app/www/`, 257 ficheros.
+
+**Lo que no está comprobado**, como dice la nota: nada en un teléfono de verdad; lo que no se sabe medir (la ropa y el
+pelo en las medias vueltas, un brazo que roce el muslo contrario al cruzar) solo se ha mirado; y cuánto se inclina,
+baja o bracea son números de esa sesión dentro de lo que dice cada ficha, sin que un fisioterapeuta o un entrenador
+los haya visto.
+
 ## La política de privacidad · lo que decía y lo que la app hace
 
 Decía dos cosas que no eran ciertas, en los diez idiomas:
