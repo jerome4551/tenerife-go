@@ -11991,6 +11991,56 @@ pare. Del resto: 159.264 textos leídos en el registro; 2.362 nombres propios en
 sospechosa; 61 tablas y 3.980 filas, y 6.281 filas dentro y fuera del fuente; «Organice su día», 32 de 32; el «Pase de
 viaje», 287 de 287; `app/www/`, 257 ficheros.
 
+## Jérôme, nota 79: el bloque 20 (707 con vídeo) y seis vídeos en que un brazo atravesaba al otro (29 de noviembre)
+
+**De dónde sale.** El zip de la sesión del entrenador, `jerome-entrenador-nota-79.zip` (sus 66 huellas, bien), con un
+parche hecho sobre `main` (`878220d`): el `0032`. Trae el bloque 20 de `claude/ENTRENADOR-SIN-VIDEO.md`: 34 fichas sin
+material, de pantorrilla y del tren superior, y con ellas 707 ejercicios con vídeo, de 958. Van repartidas por los
+trozos de sus músculos: nueve en la espalda alta, ocho en antebrazo y pantorrilla, siete en las piernas sin material,
+cuatro en los hombros, tres en el pecho y tres en los glúteos sin material. Lo nuevo del motor: la cabeza se desliza
+sin inclinarse (la retracción cervical va 4,6 cm atrás sin bajar ni subir la barbilla); una mano de plano en el aire
+no cuenta como apoyada (la que se despega del suelo en las flexiones); los ojos cerrados no se abren de una postura a
+otra que también los cierra; un paseo que sale de parado y acaba parado (de puntillas, sobre los talones y talón
+contra punta); el pogo que avanza; y los saltos en el sitio y de un pie a otro.
+
+**Lo corregido de antes.** Seis vídeos que ya estaban en la app, en los que un antebrazo o una muñeca atravesaba al
+otro por el camino: «Equilibrio sobre una pierna con los brazos cruzados» (del bloque 19: al cambiar de pierna se
+reflejaba también el cruce de los brazos), «Estiramiento de hombro con el brazo cruzado», «Abrazo: estiramiento de la
+espalda alta», «Marcha de dedos por una pared imaginaria», «Pájaros en polea sentado» y «Estiramiento en posición de
+oración». Según la nota, de los 673 vídeos de antes cambian esos seis y los otros 667 salen idénticos cuadro a cuadro.
+
+**Puesto y comprobado aquí.** El `0032`, con `git am` sobre `main` (`4ab0a45`), entra sin tocar nada, y los 22
+ficheros de su `repo/` son iguales a los de la rama (los siete trozos que cambian, con su huella nueva en el nombre).
+`construir.py --comprobar` (el motor, los 18 trozos y `con-video.json` salen de sus fuentes) y `app_preparar.js
+--comprobar`, en verde. De 673 a 707 con vídeo: los 34 nuevos son los de la nota y no se quita ninguno. En las 794
+líneas nuevas de las fuentes no hay red, ni `eval`, ni `innerHTML`, ni almacenamiento. Las cuentas sin navegador dan
+lo que dice la nota: `contactos.js`, los 707 dentro de los límites; `movimiento.js`, 707 vídeos y ninguno fuera, lo
+clavado 0,000 cm, el cuerpo 10,8 cm por cuadro, una mano o un pie 34,4, y al repetirse 0,0; `espejos.js`, 27.932
+parejas de posturas reflejadas y ningún vídeo con las yemas a 0,3 cm o más de su reflejo (y los dos de siempre con las
+manos distintas a propósito); `manocabeza.js`, los nueve de siempre, ninguno de los 40 de esta nota. Y, como pide la
+nota, la página de muestra (no va en la app) dice ya que los bloques 1 a 20 están en la app.
+
+**Lo que la nota 79 dejaba para decidir** ya lo ha contestado Jérôme, y va en la nota 80 (su `0033`, en cola detrás de
+este): los brazos cruzados en X sobre el pecho, que uno vaya de verdad por delante del otro; el control nuevo para que
+un antebrazo no atraviese al otro, en la auditoría; la mano que aún giraba de golpe en el estiramiento de hombro con
+el brazo cruzado y en la marcha de dedos, arreglada; el apoyo «por si necesita apoyarse», una silla; y la posición en
+tándem, con un pie delante y después con el otro.
+
+**La auditoría entera** (e79a, sobre ese árbol, de 19:14 a 23:13 UTC): todo en verde (FIN 0), y sin nada que parase
+ninguna prueba (el vigilante solo avisaba, y no tuvo que hacerlo). `auditar_entrenador.js`, los 88 controles en verde:
+los 707 vídeos, en castellano y en otro idioma (1.414 pases y 1.265.855 cuadros, lo que da la nota);
+`probar_cuerpo.js`, 879; el cielo, 311 de 311. Del resto: 159.264 textos leídos en el registro; 2.362 nombres propios
+en cirílico y ninguna variante sospechosa; 61 tablas y 3.980 filas, y 6.281 filas dentro y fuera del fuente; «Organice
+su día», 32 de 32; el «Pase de viaje», 287 de 287; `app/www/`, 257 ficheros. Los tres rojos que la nota da también en
+`main` sin el parche (`auditar_arranque.js`, `auditar_sin_traducir.js` y el paso de la ISS de `auditar_cielo.js`):
+aquí, los dos primeros salen en verde en las auditorías enteras, y el del cielo se arregló en la entrada anterior.
+
+**Lo que no está comprobado**, como dice la nota: nada en un teléfono de verdad; lo que no se sabe medir (que un brazo
+no roce el tronco al cruzarse en el skipping, que la ropa se pinte en su orden) solo se ha mirado; cuánto se inclina,
+sube o se mece son números de esa sesión dentro de lo que dice cada ficha, sin que un fisioterapeuta o un entrenador
+los haya visto; y en los dos vídeos «con historia», cada parte dura lo que su texto en castellano, así que en otro
+idioma el texto puede ir algo por delante o por detrás de lo que se ve.
+
 ## La política de privacidad · lo que decía y lo que la app hace
 
 Decía dos cosas que no eran ciertas, en los diez idiomas:
