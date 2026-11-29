@@ -2256,8 +2256,14 @@ async function satelites(b) {
     /* el primero puede ser el maximo, igual que el ultimo: si sale de la sombra de
        la Tierra ya bajando, lo mas alto que se ve es donde aparece (la ISS el
        5-11-2026 culmina a 47,8° a las 05:35:43, aun en la sombra, y sale al Sol a
-       las 05:36:03, a 46,3°); si entra en la sombra subiendo, donde desaparece */
-    if (!((x.desdeSombra ? x.ini <= x.max : x.ini < x.max) && x.max <= x.fin)) malPaso.push(q + ': orden de instantes');
+       las 05:36:03, a 46,3°); si entra en la sombra subiendo, donde desaparece.
+       Y lo mismo si ya estaba arriba al oscurecer y bajando: lo mas alto que se ve es
+       donde aparece, con el Sol a −6° (29-11-2026: la ISS el 2-12-2026 a las
+       18:34:54, a 15,5° y bajando, hasta los 10° de las 18:35:41; el control lo daba
+       por desordenado, y la app lo dice bien: «ya arriba al oscurecer»); y al
+       amanecer, si sigue subiendo cuando el cielo se aclara, donde se pierde */
+    const maxEnBorde = (x.crepIni && x.max === x.ini) || (x.crepFin && x.max === x.fin);
+    if (!((x.desdeSombra || x.crepIni ? x.ini <= x.max : x.ini < x.max) && x.max <= x.fin)) malPaso.push(q + ': orden de instantes');
     if (!(x.dur >= 20 && Math.abs((x.fin - x.ini) / 1000 - x.dur) < 1.5)) malPaso.push(q + ': duracion ' + x.dur);
     if (!(x.altMax >= 10 && x.altMax >= x.altIni - 0.01 && x.altMax >= x.altFin - 0.01)) malPaso.push(q + ': el maximo no es el maximo');
     /* ya arriba al oscurecer (o aun arriba al amanecer): el paso empieza (acaba) con el Sol a −6° */
@@ -2273,7 +2279,8 @@ async function satelites(b) {
        19:33:17, y se daba hasta las 19:33:27, a 10 grados) */
     if (!(x.solIni && x.solFin)) malPaso.push(q + ': en la aparicion o en la desaparicion no esta al Sol');
     if (!(x.solMax && x.sombraMax < 1)) malPaso.push(q + ': en el maximo no esta al Sol');
-    if (!(x.solObsIni < -5.95 && x.solObsFin < -5.95 && x.solObsMax < -6)) malPaso.push(q + ': el Sol del observador no esta bajo −6°');
+    /* en el maximo, bajo −6°; si el maximo es el borde del crepusculo, con la misma holgura que ese borde */
+    if (!(x.solObsIni < -5.95 && x.solObsFin < -5.95 && x.solObsMax < (maxEnBorde ? -5.95 : -6))) malPaso.push(q + ': el Sol del observador no esta bajo −6°');
     if (i && x.max < r.pasos[i - 1].max) malPaso.push(q + ': desordenado');
     if (x.fin < r.ahora - 3600000) malPaso.push(q + ': ya pasado');
   });
