@@ -1053,5 +1053,12 @@
  "terrero-municipal-victoria": {"desc": "Arena di lotta canaria a La Victoria de Acentejo. Gli incontri sono annunciati dalla Federazione di lotta canaria di Tenerife.", "cat": "Lotta canaria · La Victoria de Acentejo"},
  "terrero-santiagoyanes-puerto": {"desc": "Arena di lotta canaria a Puerto de la Cruz. Gli incontri sono annunciati dalla Federazione di lotta canaria di Tenerife.", "cat": "Lotta canaria · Puerto de la Cruz"},
  "boxeo-numa-guiaisora": {"desc": "Club di boxe a Guía de Isora. Chieda se è possibile una lezione di prova.", "cat": "Boxe e kickboxing · Guía de Isora"},
- "marcial-jjsur-guiaisora": {"desc": "Club di jiu-jitsu a Guía de Isora. Chieda se è possibile una lezione di prova.", "cat": "Arti marziali · Guía de Isora"}
+ "marcial-jjsur-guiaisora": {"desc": "Club di jiu-jitsu a Guía de Isora. Chieda se è possibile una lezione di prova.", "cat": "Arti marziali · Guía de Isora"},
+ "boxeo-powerkick-candelaria": {"desc": "Club di kickboxing a Candelaria. Chieda se è possibile una lezione di prova.", "cat": "Boxe e kickboxing · Candelaria"},
+ "marcial-canaryjj-guimar": {"desc": "Club di jiu-jitsu a Güímar. Chieda se è possibile una lezione di prova.", "cat": "Arti marziali · Güímar"},
+ "marcial-shudokan-guimar": {"desc": "Club di judo a Güímar. Chieda se è possibile una lezione di prova.", "cat": "Arti marziali · Güímar"},
+ "terrero-marianito-guimar": {"desc": "Arena di lotta canaria a Güímar. Gli incontri sono annunciati dalla Federazione di lotta canaria di Tenerife.", "cat": "Lotta canaria · Güímar"},
+ "terrero-cesarrodriguez-arafo": {"desc": "Arena di lotta canaria ad Arafo. Gli incontri sono annunciati dalla Federazione di lotta canaria di Tenerife.", "cat": "Lotta canaria · Arafo"},
+ "terrero-araya-candelaria": {"desc": "Arena di lotta canaria a Candelaria. Gli incontri sono annunciati dalla Federazione di lotta canaria di Tenerife.", "cat": "Lotta canaria · Candelaria"},
+ "terrero-benildofrias-fasnia": {"desc": "Arena di lotta canaria a Fasnia. Gli incontri sono annunciati dalla Federazione di lotta canaria di Tenerife.", "cat": "Lotta canaria · Fasnia"}
 }

@@ -1026,6 +1026,34 @@
   "marcial-jjsur-guiaisora": {
    "fecha": "2026-11-28",
    "fuente": "Marcador de Jerome en Google Maps, captura del 28-11-2026 (28.2026344, -16.8287912; «Dirección cercana: Jiu Jitsu Tenerife Sur, C. Mirador, 13, 38686 Alcalá»)"
+  },
+  "boxeo-powerkick-candelaria": {
+   "fecha": "2026-11-29",
+   "fuente": "Marcador de Jerome en Google Maps, captura del 29-11-2026 (28.3589460, -16.3678999; «Dirección cercana: …, C. la Piscina, 13, 38530 Candelaria»)"
+  },
+  "marcial-canaryjj-guimar": {
+   "fecha": "2026-11-29",
+   "fuente": "Marcador de Jerome en Google Maps, captura del 29-11-2026 (28.2954422, -16.3749182; «Cerca de CP El Puertito, Puertito de Güímar»; «Dirección cercana: Canary Islands Jiu Jitsu, C. Juan Sebastián Elcano, 3, 38508 Puertito de Güímar»)"
+  },
+  "marcial-shudokan-guimar": {
+   "fecha": "2026-11-29",
+   "fuente": "Marcador de Jerome en Google Maps, captura del 29-11-2026 (28.3152942, -16.4134297; «Dirección cercana: Club Shudokan, C. Pablo Iglesias, 17, 38500 Güímar»)"
+  },
+  "terrero-marianito-guimar": {
+   "fecha": "2026-11-29",
+   "fuente": "Marcador de Jerome en Google Maps, captura del 29-11-2026 (28.3172939, -16.4053465; «Frente a Biblioteca Pública Municipal, Güímar»; «Dirección cercana: C. del Poeta Aristides Hernandez Mora, 13, 38500 Güímar»); OpenStreetMap (extracto de Geofabrik del 26-09-2026) lo pone a 22 m, y el marcador cae dentro del rectángulo de su área (area/193045283, «Terrero Insular de Lucha»); el nombre, el de la placa de 2017 (Diario de Avisos, junio de 2017: «la nueva denominación del terrero de lucha de Güímar como terrero Mariano Díaz Hernández “Marianito”») y el alias, el de RTVC («El Terrero Mariano Díaz de Tasagaya», final de la Liga CaixaBank de Tenerife de Segunda Categoría, 28-02-2026)"
+  },
+  "terrero-cesarrodriguez-arafo": {
+   "fecha": "2026-11-29",
+   "fuente": "Marcador de Jerome en Google Maps, captura del 29-11-2026 (28.3343380, -16.4215209; «Dirección cercana: Terrero Lucha Canaria César Rodriguez, Av. Reyes de España, 51, 38550 Arafo»); en OpenStreetMap no está; el nombre, el del programa de las fiestas de Arafo de 2026 («Terrero César Rodríguez», 16-08-2026) y el de las jornadas de los Juegos Cabildo de 2025-26 («César Rodríguez (Arafo)»)"
+  },
+  "terrero-araya-candelaria": {
+   "fecha": "2026-11-29",
+   "fuente": "OpenStreetMap (extracto de Geofabrik del 26-09-2026), area/572107039 «Terrero de Lucha Araya» (el centro de su área); la dirección, la de la página del Ayuntamiento de Candelaria («Terrero de lucha canaria de Araya»: «Calle Simón Higuera Mederos, s/n. Araya»), y esa calle pasa a 27 m; el nombre, el de esa página"
+  },
+  "terrero-benildofrias-fasnia": {
+   "fecha": "2026-11-29",
+   "fuente": "Marcador de Jerome en Google Maps, captura del 29-11-2026 (28.2352883, -16.4393429; «Cerca de Consultorio Local Fasnia, Fasnia»; «Dirección cercana: Campo de Lucha \"Benildo Frías\", C. Emiliano Diaz Castro, 32, 38570 Fasnia»); en OpenStreetMap no está; el nombre, el de eldiario.es («el terrero Benildo Frías de Fasnia», junio de 2026)"
   }
  },
  "areas": {

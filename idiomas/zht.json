@@ -1053,5 +1053,12 @@
  "terrero-municipal-victoria": {"desc": "維多利亞德阿森特霍的加那利摔跤場。比賽由特內里費島加那利摔跤聯合會公布。", "cat": "加那利摔跤 · 維多利亞德阿森特霍"},
  "terrero-santiagoyanes-puerto": {"desc": "克魯斯港的加那利摔跤場。比賽由特內里費島加那利摔跤聯合會公布。", "cat": "加那利摔跤 · 克魯斯港"},
  "boxeo-numa-guiaisora": {"desc": "圭亞德伊索拉的拳擊俱樂部。請詢問是否可以上體驗課。", "cat": "拳擊和踢拳 · 圭亞德伊索拉"},
- "marcial-jjsur-guiaisora": {"desc": "圭亞德伊索拉的柔術俱樂部。請詢問是否可以上體驗課。", "cat": "武術 · 圭亞德伊索拉"}
+ "marcial-jjsur-guiaisora": {"desc": "圭亞德伊索拉的柔術俱樂部。請詢問是否可以上體驗課。", "cat": "武術 · 圭亞德伊索拉"},
+ "boxeo-powerkick-candelaria": {"desc": "坎德拉里亞的踢拳俱樂部。請詢問是否可以上體驗課。", "cat": "拳擊和踢拳 · 坎德拉里亞"},
+ "marcial-canaryjj-guimar": {"desc": "圭馬爾的柔術俱樂部。請詢問是否可以上體驗課。", "cat": "武術 · 圭馬爾"},
+ "marcial-shudokan-guimar": {"desc": "圭馬爾的柔道俱樂部。請詢問是否可以上體驗課。", "cat": "武術 · 圭馬爾"},
+ "terrero-marianito-guimar": {"desc": "圭馬爾的加那利摔跤場。比賽由特內里費島加那利摔跤聯合會公布。", "cat": "加那利摔跤 · 圭馬爾"},
+ "terrero-cesarrodriguez-arafo": {"desc": "阿拉福的加那利摔跤場。比賽由特內里費島加那利摔跤聯合會公布。", "cat": "加那利摔跤 · 阿拉福"},
+ "terrero-araya-candelaria": {"desc": "坎德拉里亞的加那利摔跤場。比賽由特內里費島加那利摔跤聯合會公布。", "cat": "加那利摔跤 · 坎德拉里亞"},
+ "terrero-benildofrias-fasnia": {"desc": "法斯尼亞的加那利摔跤場。比賽由特內里費島加那利摔跤聯合會公布。", "cat": "加那利摔跤 · 法斯尼亞"}
 }

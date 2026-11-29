@@ -1053,5 +1053,12 @@
  "terrero-municipal-victoria": {"desc": "Kampfplatz für Kanarisches Ringen in La Victoria de Acentejo. Die Kämpfe kündigt der Verband für Kanarisches Ringen auf Teneriffa an.", "cat": "Kanarisches Ringen · La Victoria de Acentejo"},
  "terrero-santiagoyanes-puerto": {"desc": "Kampfplatz für Kanarisches Ringen in Puerto de la Cruz. Die Kämpfe kündigt der Verband für Kanarisches Ringen auf Teneriffa an.", "cat": "Kanarisches Ringen · Puerto de la Cruz"},
  "boxeo-numa-guiaisora": {"desc": "Boxverein in Guía de Isora. Fragen Sie, ob eine Probestunde möglich ist.", "cat": "Boxen und Kickboxen · Guía de Isora"},
- "marcial-jjsur-guiaisora": {"desc": "Jiu-Jitsu-Verein in Guía de Isora. Fragen Sie, ob eine Probestunde möglich ist.", "cat": "Kampfkünste · Guía de Isora"}
+ "marcial-jjsur-guiaisora": {"desc": "Jiu-Jitsu-Verein in Guía de Isora. Fragen Sie, ob eine Probestunde möglich ist.", "cat": "Kampfkünste · Guía de Isora"},
+ "boxeo-powerkick-candelaria": {"desc": "Kickboxverein in Candelaria. Fragen Sie, ob eine Probestunde möglich ist.", "cat": "Boxen und Kickboxen · Candelaria"},
+ "marcial-canaryjj-guimar": {"desc": "Jiu-Jitsu-Verein in Güímar. Fragen Sie, ob eine Probestunde möglich ist.", "cat": "Kampfkünste · Güímar"},
+ "marcial-shudokan-guimar": {"desc": "Judoverein in Güímar. Fragen Sie, ob eine Probestunde möglich ist.", "cat": "Kampfkünste · Güímar"},
+ "terrero-marianito-guimar": {"desc": "Kampfplatz für Kanarisches Ringen in Güímar. Die Kämpfe kündigt der Verband für Kanarisches Ringen auf Teneriffa an.", "cat": "Kanarisches Ringen · Güímar"},
+ "terrero-cesarrodriguez-arafo": {"desc": "Kampfplatz für Kanarisches Ringen in Arafo. Die Kämpfe kündigt der Verband für Kanarisches Ringen auf Teneriffa an.", "cat": "Kanarisches Ringen · Arafo"},
+ "terrero-araya-candelaria": {"desc": "Kampfplatz für Kanarisches Ringen in Candelaria. Die Kämpfe kündigt der Verband für Kanarisches Ringen auf Teneriffa an.", "cat": "Kanarisches Ringen · Candelaria"},
+ "terrero-benildofrias-fasnia": {"desc": "Kampfplatz für Kanarisches Ringen in Fasnia. Die Kämpfe kündigt der Verband für Kanarisches Ringen auf Teneriffa an.", "cat": "Kanarisches Ringen · Fasnia"}
 }

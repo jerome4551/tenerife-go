@@ -1053,5 +1053,12 @@
  "terrero-municipal-victoria": {"desc": "Arena voor Canarisch worstelen in La Victoria de Acentejo. De wedstrijden worden aangekondigd door de Canarische worstelbond van Tenerife.", "cat": "Canarisch worstelen · La Victoria de Acentejo"},
  "terrero-santiagoyanes-puerto": {"desc": "Arena voor Canarisch worstelen in Puerto de la Cruz. De wedstrijden worden aangekondigd door de Canarische worstelbond van Tenerife.", "cat": "Canarisch worstelen · Puerto de la Cruz"},
  "boxeo-numa-guiaisora": {"desc": "Boksclub in Guía de Isora. Vraag of een proefles mogelijk is.", "cat": "Boksen en kickboksen · Guía de Isora"},
- "marcial-jjsur-guiaisora": {"desc": "Jiu-jitsuclub in Guía de Isora. Vraag of een proefles mogelijk is.", "cat": "Vechtsporten · Guía de Isora"}
+ "marcial-jjsur-guiaisora": {"desc": "Jiu-jitsuclub in Guía de Isora. Vraag of een proefles mogelijk is.", "cat": "Vechtsporten · Guía de Isora"},
+ "boxeo-powerkick-candelaria": {"desc": "Kickboksclub in Candelaria. Vraag of een proefles mogelijk is.", "cat": "Boksen en kickboksen · Candelaria"},
+ "marcial-canaryjj-guimar": {"desc": "Jiu-jitsuclub in Güímar. Vraag of een proefles mogelijk is.", "cat": "Vechtsporten · Güímar"},
+ "marcial-shudokan-guimar": {"desc": "Judoclub in Güímar. Vraag of een proefles mogelijk is.", "cat": "Vechtsporten · Güímar"},
+ "terrero-marianito-guimar": {"desc": "Arena voor Canarisch worstelen in Güímar. De wedstrijden worden aangekondigd door de Canarische worstelbond van Tenerife.", "cat": "Canarisch worstelen · Güímar"},
+ "terrero-cesarrodriguez-arafo": {"desc": "Arena voor Canarisch worstelen in Arafo. De wedstrijden worden aangekondigd door de Canarische worstelbond van Tenerife.", "cat": "Canarisch worstelen · Arafo"},
+ "terrero-araya-candelaria": {"desc": "Arena voor Canarisch worstelen in Candelaria. De wedstrijden worden aangekondigd door de Canarische worstelbond van Tenerife.", "cat": "Canarisch worstelen · Candelaria"},
+ "terrero-benildofrias-fasnia": {"desc": "Arena voor Canarisch worstelen in Fasnia. De wedstrijden worden aangekondigd door de Canarische worstelbond van Tenerife.", "cat": "Canarisch worstelen · Fasnia"}
 }

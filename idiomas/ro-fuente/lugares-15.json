@@ -1,0 +1,105 @@
+{
+ "_": "Rumano (ro) de las fichas de combate del mapa (bloque 5e de «Su deporte», nota 78): los del este (Candelaria, Güímar, Arafo y Fasnia), al final de places[]. Cada texto lleva el castellano que traduce. Lo monta tools/lugares_traduccion.js en idiomas/ro.json cuando todos los trozos casen con index.html.",
+ "idioma": "ro",
+ "fichero": "idiomas/ro.json",
+ "filas": [
+  {
+   "tabla": "places",
+   "clave": "boxeo-powerkick-candelaria.desc",
+   "es": "Club de kickboxing en Candelaria. Pregunte si admite una clase de prueba.",
+   "forma": "texto",
+   "ro": "Club de kickbox în Candelaria. Întrebați dacă se poate face o oră de probă."
+  },
+  {
+   "tabla": "places",
+   "clave": "boxeo-powerkick-candelaria.cat",
+   "es": "Boxeo y kickboxing · Candelaria",
+   "forma": "texto",
+   "ro": "Box și kickbox · Candelaria"
+  },
+  {
+   "tabla": "places",
+   "clave": "marcial-canaryjj-guimar.desc",
+   "es": "Club de jiu-jitsu en Güímar. Pregunte si admite una clase de prueba.",
+   "forma": "texto",
+   "ro": "Club de jiu-jitsu în Güímar. Întrebați dacă se poate face o oră de probă."
+  },
+  {
+   "tabla": "places",
+   "clave": "marcial-canaryjj-guimar.cat",
+   "es": "Artes marciales · Güímar",
+   "forma": "texto",
+   "ro": "Arte marțiale · Güímar"
+  },
+  {
+   "tabla": "places",
+   "clave": "marcial-shudokan-guimar.desc",
+   "es": "Club de judo en Güímar. Pregunte si admite una clase de prueba.",
+   "forma": "texto",
+   "ro": "Club de judo în Güímar. Întrebați dacă se poate face o oră de probă."
+  },
+  {
+   "tabla": "places",
+   "clave": "marcial-shudokan-guimar.cat",
+   "es": "Artes marciales · Güímar",
+   "forma": "texto",
+   "ro": "Arte marțiale · Güímar"
+  },
+  {
+   "tabla": "places",
+   "clave": "terrero-marianito-guimar.desc",
+   "es": "Terrero de lucha canaria en Güímar. Las luchadas las anuncia la Federación Insular de Lucha Canaria de Tenerife.",
+   "forma": "texto",
+   "ro": "Arenă de lupte canariene în Güímar. Meciurile sunt anunțate de Federația de lupte canariene din Tenerife."
+  },
+  {
+   "tabla": "places",
+   "clave": "terrero-marianito-guimar.cat",
+   "es": "Lucha canaria · Güímar",
+   "forma": "texto",
+   "ro": "Lupte canariene · Güímar"
+  },
+  {
+   "tabla": "places",
+   "clave": "terrero-cesarrodriguez-arafo.desc",
+   "es": "Terrero de lucha canaria en Arafo. Las luchadas las anuncia la Federación Insular de Lucha Canaria de Tenerife.",
+   "forma": "texto",
+   "ro": "Arenă de lupte canariene în Arafo. Meciurile sunt anunțate de Federația de lupte canariene din Tenerife."
+  },
+  {
+   "tabla": "places",
+   "clave": "terrero-cesarrodriguez-arafo.cat",
+   "es": "Lucha canaria · Arafo",
+   "forma": "texto",
+   "ro": "Lupte canariene · Arafo"
+  },
+  {
+   "tabla": "places",
+   "clave": "terrero-araya-candelaria.desc",
+   "es": "Terrero de lucha canaria en Candelaria. Las luchadas las anuncia la Federación Insular de Lucha Canaria de Tenerife.",
+   "forma": "texto",
+   "ro": "Arenă de lupte canariene în Candelaria. Meciurile sunt anunțate de Federația de lupte canariene din Tenerife."
+  },
+  {
+   "tabla": "places",
+   "clave": "terrero-araya-candelaria.cat",
+   "es": "Lucha canaria · Candelaria",
+   "forma": "texto",
+   "ro": "Lupte canariene · Candelaria"
+  },
+  {
+   "tabla": "places",
+   "clave": "terrero-benildofrias-fasnia.desc",
+   "es": "Terrero de lucha canaria en Fasnia. Las luchadas las anuncia la Federación Insular de Lucha Canaria de Tenerife.",
+   "forma": "texto",
+   "ro": "Arenă de lupte canariene în Fasnia. Meciurile sunt anunțate de Federația de lupte canariene din Tenerife."
+  },
+  {
+   "tabla": "places",
+   "clave": "terrero-benildofrias-fasnia.cat",
+   "es": "Lucha canaria · Fasnia",
+   "forma": "texto",
+   "ro": "Lupte canariene · Fasnia"
+  }
+ ]
+}

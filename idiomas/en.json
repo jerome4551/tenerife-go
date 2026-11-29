@@ -1053,5 +1053,12 @@
  "terrero-municipal-victoria": {"desc": "Canarian wrestling ring in La Victoria de Acentejo. Bouts are announced by the Tenerife Canarian Wrestling Federation.", "cat": "Canarian wrestling · La Victoria de Acentejo"},
  "terrero-santiagoyanes-puerto": {"desc": "Canarian wrestling ring in Puerto de la Cruz. Bouts are announced by the Tenerife Canarian Wrestling Federation.", "cat": "Canarian wrestling · Puerto de la Cruz"},
  "boxeo-numa-guiaisora": {"desc": "Boxing club in Guía de Isora. Ask whether a trial class is available.", "cat": "Boxing and kickboxing · Guía de Isora"},
- "marcial-jjsur-guiaisora": {"desc": "Jiu-jitsu club in Guía de Isora. Ask whether a trial class is available.", "cat": "Martial arts · Guía de Isora"}
+ "marcial-jjsur-guiaisora": {"desc": "Jiu-jitsu club in Guía de Isora. Ask whether a trial class is available.", "cat": "Martial arts · Guía de Isora"},
+ "boxeo-powerkick-candelaria": {"desc": "Kickboxing club in Candelaria. Ask whether a trial class is available.", "cat": "Boxing and kickboxing · Candelaria"},
+ "marcial-canaryjj-guimar": {"desc": "Jiu-jitsu club in Güímar. Ask whether a trial class is available.", "cat": "Martial arts · Güímar"},
+ "marcial-shudokan-guimar": {"desc": "Judo club in Güímar. Ask whether a trial class is available.", "cat": "Martial arts · Güímar"},
+ "terrero-marianito-guimar": {"desc": "Canarian wrestling ring in Güímar. Bouts are announced by the Tenerife Canarian Wrestling Federation.", "cat": "Canarian wrestling · Güímar"},
+ "terrero-cesarrodriguez-arafo": {"desc": "Canarian wrestling ring in Arafo. Bouts are announced by the Tenerife Canarian Wrestling Federation.", "cat": "Canarian wrestling · Arafo"},
+ "terrero-araya-candelaria": {"desc": "Canarian wrestling ring in Candelaria. Bouts are announced by the Tenerife Canarian Wrestling Federation.", "cat": "Canarian wrestling · Candelaria"},
+ "terrero-benildofrias-fasnia": {"desc": "Canarian wrestling ring in Fasnia. Bouts are announced by the Tenerife Canarian Wrestling Federation.", "cat": "Canarian wrestling · Fasnia"}
 }

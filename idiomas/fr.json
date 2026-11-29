@@ -1053,5 +1053,12 @@
  "terrero-municipal-victoria": {"desc": "Arène de lutte canarienne à La Victoria de Acentejo. Les combats sont annoncés par la Fédération de lutte canarienne de Tenerife.", "cat": "Lutte canarienne · La Victoria de Acentejo"},
  "terrero-santiagoyanes-puerto": {"desc": "Arène de lutte canarienne à Puerto de la Cruz. Les combats sont annoncés par la Fédération de lutte canarienne de Tenerife.", "cat": "Lutte canarienne · Puerto de la Cruz"},
  "boxeo-numa-guiaisora": {"desc": "Club de boxe à Guía de Isora. Demandez si un cours d'essai est possible.", "cat": "Boxe et kickboxing · Guía de Isora"},
- "marcial-jjsur-guiaisora": {"desc": "Club de jiu-jitsu à Guía de Isora. Demandez si un cours d'essai est possible.", "cat": "Arts martiaux · Guía de Isora"}
+ "marcial-jjsur-guiaisora": {"desc": "Club de jiu-jitsu à Guía de Isora. Demandez si un cours d'essai est possible.", "cat": "Arts martiaux · Guía de Isora"},
+ "boxeo-powerkick-candelaria": {"desc": "Club de kickboxing à Candelaria. Demandez si un cours d'essai est possible.", "cat": "Boxe et kickboxing · Candelaria"},
+ "marcial-canaryjj-guimar": {"desc": "Club de jiu-jitsu à Güímar. Demandez si un cours d'essai est possible.", "cat": "Arts martiaux · Güímar"},
+ "marcial-shudokan-guimar": {"desc": "Club de judo à Güímar. Demandez si un cours d'essai est possible.", "cat": "Arts martiaux · Güímar"},
+ "terrero-marianito-guimar": {"desc": "Arène de lutte canarienne à Güímar. Les combats sont annoncés par la Fédération de lutte canarienne de Tenerife.", "cat": "Lutte canarienne · Güímar"},
+ "terrero-cesarrodriguez-arafo": {"desc": "Arène de lutte canarienne à Arafo. Les combats sont annoncés par la Fédération de lutte canarienne de Tenerife.", "cat": "Lutte canarienne · Arafo"},
+ "terrero-araya-candelaria": {"desc": "Arène de lutte canarienne à Candelaria. Les combats sont annoncés par la Fédération de lutte canarienne de Tenerife.", "cat": "Lutte canarienne · Candelaria"},
+ "terrero-benildofrias-fasnia": {"desc": "Arène de lutte canarienne à Fasnia. Les combats sont annoncés par la Fédération de lutte canarienne de Tenerife.", "cat": "Lutte canarienne · Fasnia"}
 }

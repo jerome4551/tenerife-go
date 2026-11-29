@@ -1,0 +1,30 @@
+{
+ "boxeo-powerkick-candelaria": {
+  "desc": "Klub kickboxingu w Candelaria. Proszę zapytać, czy można przyjść na zajęcia próbne.",
+  "cat": "Boks i kickboxing · Candelaria"
+ },
+ "marcial-canaryjj-guimar": {
+  "desc": "Klub jiu-jitsu w Güímar. Proszę zapytać, czy można przyjść na zajęcia próbne.",
+  "cat": "Sztuki walki · Güímar"
+ },
+ "marcial-shudokan-guimar": {
+  "desc": "Klub judo w Güímar. Proszę zapytać, czy można przyjść na zajęcia próbne.",
+  "cat": "Sztuki walki · Güímar"
+ },
+ "terrero-marianito-guimar": {
+  "desc": "Arena zapasów kanaryjskich w Güímar. Walki ogłasza Federacja Zapasów Kanaryjskich na Teneryfie.",
+  "cat": "Zapasy kanaryjskie · Güímar"
+ },
+ "terrero-cesarrodriguez-arafo": {
+  "desc": "Arena zapasów kanaryjskich w Arafo. Walki ogłasza Federacja Zapasów Kanaryjskich na Teneryfie.",
+  "cat": "Zapasy kanaryjskie · Arafo"
+ },
+ "terrero-araya-candelaria": {
+  "desc": "Arena zapasów kanaryjskich w Candelaria. Walki ogłasza Federacja Zapasów Kanaryjskich na Teneryfie.",
+  "cat": "Zapasy kanaryjskie · Candelaria"
+ },
+ "terrero-benildofrias-fasnia": {
+  "desc": "Arena zapasów kanaryjskich w Fasnia. Walki ogłasza Federacja Zapasów Kanaryjskich na Teneryfie.",
+  "cat": "Zapasy kanaryjskie · Fasnia"
+ }
+}
