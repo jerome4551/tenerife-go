@@ -6,9 +6,9 @@
   "La app no ensena estos precios si «fecha» tiene mas de 2 dias."
  ],
  "fuente": "Ministerio para la Transicion Ecologica y el Reto Demografico, Geoportal de Gasolineras",
- "fecha": "2026-11-29T07:39:11Z",
- "fecha_ministerio": "29/11/2026 8:39:11",
- "franja": "2026-11-29 07:00",
+ "fecha": "2026-11-29T15:41:03Z",
+ "fecha_ministerio": "29/11/2026 16:41:03",
+ "franja": "2026-11-29 15:00",
  "municipios": {
   "Adeje": {
    "gasolineras": 14,
@@ -45,14 +45,14 @@
     {
      "id": "gas-16177-arafo",
      "ideess": "16177",
-     "precio": 1.379
+     "precio": 1.369
     }
    ],
    "diesel": [
     {
      "id": "gas-16177-arafo",
      "ideess": "16177",
-     "precio": 1.559
+     "precio": 1.545
     }
    ]
   },
@@ -438,7 +438,7 @@
     {
      "id": "gas-15575-san-cristobal-de-la-laguna",
      "ideess": "15575",
-     "precio": 1.089
+     "precio": 1.189
     },
     {
      "id": "gas-13837-san-cristobal-de-la-laguna",
@@ -652,8 +652,8 @@
    "diesel": 1.689
   },
   "gas-10633-san-miguel-de-abona": {
-   "g95": 1.519,
-   "diesel": 1.699
+   "g95": 1.529,
+   "diesel": 1.709
   },
   "gas-10635-arafo": {
    "g95": 1.479,
@@ -697,7 +697,7 @@
   },
   "gas-11394-santa-cruz-de-tenerife": {
    "g95": 1.549,
-   "diesel": 1.719
+   "diesel": 1.729
   },
   "gas-11525-adeje": {
    "g95": 1.524,
@@ -835,7 +835,7 @@
    "diesel": 1.479
   },
   "gas-15575-san-cristobal-de-la-laguna": {
-   "g95": 1.089,
+   "g95": 1.189,
    "diesel": 1.389
   },
   "gas-15713-el-rosario": {
@@ -863,8 +863,8 @@
    "diesel": 1.649
   },
   "gas-16177-arafo": {
-   "g95": 1.379,
-   "diesel": 1.559
+   "g95": 1.369,
+   "diesel": 1.545
   },
   "gas-16267-arafo": {
    "g95": 1.389,
@@ -1327,8 +1327,8 @@
    "diesel": 1.609
   },
   "gas-8772-arona": {
-   "g95": 1.519,
-   "diesel": 1.699
+   "g95": 1.529,
+   "diesel": 1.709
   },
   "gas-8776-la-orotava": {
    "g95": 1.549,
