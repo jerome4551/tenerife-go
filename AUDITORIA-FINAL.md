@@ -11922,6 +11922,33 @@ con alias; 159.264 textos leídos en el registro; 2.362 nombres propios en cirí
 tablas y 3.980 filas, y 6.281 filas dentro y fuera del fuente; «Organice su día», 32 de 32; el «Pase de viaje», 287 de
 287; `app/www/`, 257 ficheros.
 
+## Las categorías de la App Store, con el identificador de la API (29 de noviembre)
+
+**Por qué.** `fastlane deliver`, que sube la ficha a App Store Connect, traduce todavía «Travel» y «Navigation» con la
+tabla de nombres antiguos de spaceship (`LEGACY_CATEGORY_ITC_MAP`), pero avisa de que están obsoletos: «Category
+'Travel' from iTunesConnect has been deprecated. Please replace with 'TRAVEL'». La documentación de deliver da la
+lista de categorías con su identificador, y `TRAVEL` y `NAVIGATION` están en ella (docs.fastlane.tools/actions/deliver
+y el código de fastlane, `app_category.rb` y `upload_metadata.rb`, leídos el 29-11-2026). Es el pendiente n.º 246 de
+la lista.
+
+**El cambio.** `datos/app-store/ficha.json` lleva `TRAVEL` y `NAVIGATION`. `app_store_metadata.js --comprobar` mira
+ahora las dos (antes, solo que la primera dijera «Travel»), y `auditar_app_store.js` admite los siete identificadores
+de la API que antes admitía con el nombre antiguo (`TRAVEL`, `NAVIGATION`, `REFERENCE`, `EDUCATION`, `WEATHER`,
+`UTILITIES` y `LIFESTYLE`, los siete en esa lista); con los valores de antes, los dos controles salen en rojo.
+`LANZAMIENTO-APP-STORE.md` §5.1 lo dice. En App Store Connect la categoría se sigue viendo como «Travel» y
+«Navigation»: solo cambia cómo se escribe en el fichero que lee fastlane. **No se ha subido nada**: con la 1.0.0 en
+revisión de Apple no se lanza `ficha` ni `testflight`, y esto va con la 1.0.1. Google Play no cambia: su ficha se pasa
+a mano en Play Console, donde la categoría se llama «Viajes y guías locales».
+
+**La auditoría entera** (t246a, sobre ese árbol, de 06:59 a 10:04 UTC): en verde salvo dos, los de siempre.
+`auditar_cielo.js`, 1 de 311: el paso de la ISS del 2 de diciembre a las 18:34, igual en `main` (va aparte, con su
+arreglo). Y `auditar_entrenador.js`, parado otra vez en el vídeo de cada ejercicio; se paró a mano y la auditoría
+siguió. Sola, con la copia que apunta cada vídeo y le da 3 minutos (fuera del repositorio), pasó entera: 1.346 pases y
+los 88 controles en verde (la primera vez la cortó, ya en la última parte y con los 673 vídeos en verde, el tope de 70
+minutos de esa copia; con 120, acabó en 72). Del resto: «copyright y categorias (TRAVEL y NAVIGATION…)» y «categoria
+TRAVEL (secundaria NAVIGATION)» en verde; 159.264 textos leídos en el registro; 61 tablas y 3.980 filas, y 6.281 filas
+dentro y fuera del fuente; «Organice su día», 32 de 32; el «Pase de viaje», 287 de 287; `app/www/`, 257 ficheros.
+
 ## La política de privacidad · lo que decía y lo que la app hace
 
 Decía dos cosas que no eran ciertas, en los diez idiomas:
