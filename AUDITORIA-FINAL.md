@@ -11949,6 +11949,48 @@ minutos de esa copia; con 120, acabó en 72). Del resto: «copyright y categoria
 TRAVEL (secundaria NAVIGATION)» en verde; 159.264 textos leídos en el registro; 61 tablas y 3.980 filas, y 6.281 filas
 dentro y fuera del fuente; «Organice su día», 32 de 32; el «Pase de viaje», 287 de 287; `app/www/`, 257 ficheros.
 
+## Los dos rojos de siempre: la ISS del 2 de diciembre y el entrenador, que no se colgaba (29 de noviembre)
+
+**El cielo.** En las auditorías enteras del 28 y el 29 de noviembre, `auditar_cielo.js` daba 1 de 311 en rojo, igual
+en `main`: el paso de la ISS del 2 de diciembre a las 18:34 («orden de instantes» y «el Sol del observador no está
+bajo −6°»). La app estaba bien; el control era demasiado estricto. Ese paso ya está arriba cuando oscurece: con el Sol
+a −6°, a las 18:34:54, la ISS está a 15,5° y bajando, y se pierde a 10° a las 18:35:42; lo más alto que se ve es donde
+aparece, y la app lo pone «ya arriba al oscurecer». El control pedía el máximo después de la aparición (o en ella,
+solo si salía de la sombra de la Tierra) y el Sol del máximo bajo −6° justos. Ahora, si el paso empieza al oscurecer,
+el máximo puede caer en la aparición, como cuando sale de la sombra; y si el máximo cae en el borde del crepúsculo (al
+oscurecer o al amanecer), el Sol del máximo tiene la misma holgura que el de ese borde (−5,95°). Medido con la app
+sobre este árbol, con los elementos de CelesTrak de las 04:38 UTC del 29-11: aparición y máximo a las 18:34:54,5, a
+15,54°; desaparición a las 18:35:42,0, a 10,02°; el Sol del observador, a −5,995° en las dos primeras y a −6,157° en
+la última. Con esos elementos sale otro igual, el de la ISS del 4 de diciembre: aparece al oscurecer a las 18:35:04,2,
+a 20,76° y bajando, y se pierde a 10,06° a las 18:36:19,8; el control lo da bien también. Solo cambia
+`tools/auditar_cielo.js`; `modulos/cielo.js` y sus datos, no. Con el arreglo, 311 de 311.
+
+**El entrenador no se colgaba.** En ocho apartados de arriba (los gimnasios 4c y 4d, lo publicado el 27 de noviembre,
+el combate 5c, los bloques 18 y 19 del entrenador, el combate 5d y las categorías de la App Store) se dice que
+`auditar_entrenador.js` se quedó parado o se colgó en «el vídeo de cada ejercicio, entero», esperando a
+`window.entero` sin gastar CPU, y que se paró a mano. No estaba parado: se paraba desde fuera una prueba que seguía su
+curso. Medido hoy con la prueba tal cual: en el bucle de los vídeos (1.346 pases, cerca de una hora), node solo espera
+al navegador y gasta 2 centésimas de segundo de CPU cada 20 s; el navegador tiene dos procesos de página, uno quieto
+todo el rato y el que dibuja, al 100 %. El vigilante que se le ponía a la auditoría (fuera del repositorio) avisaba si
+la CPU de node no cambiaba en 10 minutos, y entonces se paraba a mano; y las dos veces que se pasó sola con un tope
+(60 minutos el 26 de noviembre y 70 el 29), el tope llegó antes que el final: entera, la prueba dura aquí de 51 a 72
+minutos (71 la de hoy, tal cual). La copia que apunta cada vídeo se pasaba sola y sin ese vigilante: por eso acababa.
+Lo comprobado hoy, con copias fuera del repositorio que solo le añaden el depurador de Chrome: la página, parada dos
+veces con 20 s de diferencia, iba por el vídeo 27 (en su cuadro 620) y después por el 31, con el reloj del reproductor
+corriendo; y la prueba tal cual, sola y sin nada que la pare, pasó entera: los 673 vídeos en castellano y en otro
+idioma (1.346 pases, 1.210.498 cuadros) y los 88 controles en verde, en 71 minutos (de 17:29 a 18:40 UTC). Lo que
+dicen esos apartados de las copias con traza (1.210 y 1.346 pases, 88 controles en verde) sigue siendo cierto, y los
+ficheros del entrenador eran los de `main`. Lo que quedaba en cola, darle a la prueba un tope por vídeo, no hace
+falta: `tools/auditar_entrenador.js` no cambia; cambia cómo se vigila (si avanza, no si node gasta CPU).
+
+**La auditoría entera** (diag1, sobre el árbol del arreglo del cielo, de 12:52 a 16:48 UTC): todo en verde (FIN 0). El
+cielo, 311 de 311. `auditar_entrenador.js`, en la copia que apunta cada vídeo y, si uno tardara más de 120 s, para la
+página con el depurador y dice dónde está (fuera del repositorio): ninguno tardó; 1.346 pases y los 88 controles en
+verde. Y la prueba tal cual, sola sobre el mismo árbol (e4): 88 controles en verde, en 71 minutos y sin nada que la
+pare. Del resto: 159.264 textos leídos en el registro; 2.362 nombres propios en cirílico y ninguna variante
+sospechosa; 61 tablas y 3.980 filas, y 6.281 filas dentro y fuera del fuente; «Organice su día», 32 de 32; el «Pase de
+viaje», 287 de 287; `app/www/`, 257 ficheros.
+
 ## La política de privacidad · lo que decía y lo que la app hace
 
 Decía dos cosas que no eran ciertas, en los diez idiomas:
