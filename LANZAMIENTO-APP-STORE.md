@@ -141,7 +141,8 @@ la app los pide a la web viva.
 
 - *Platforms*: iOS. *Name*: Tenerife Go. *Primary language*: Spanish
   (Spain). *Bundle ID*: el de 3.2. *SKU*: `tenerife-go`.
-- *Category*: Travel; secundaria Navigation (`ficha.json`). *Content
+- *Category*: Travel; secundaria Navigation (en `ficha.json`, con su
+  identificador de la API: `TRAVEL` y `NAVIGATION`). *Content
   Rights* («¿contiene, muestra o accede a contenido de terceros?»): **sí**,
   y se tienen los derechos: datos con licencia abierta y su atribución en
   la app (OpenStreetMap, ODbL; el GTFS de TITSA; los resúmenes de Wikipedia

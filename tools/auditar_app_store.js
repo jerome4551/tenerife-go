@@ -116,7 +116,9 @@ ok(F.urlSoporte === F.urlPrivacidad && F.urlPrivacidad === F.urlMarketing + 'pri
    'Support URL y Privacy Policy URL son privacidad.html, Marketing URL es la web, y las tres en el dominio (https://tenerifego.app/)');
 const priv = fs.readFileSync(path.join(RAIZ, 'privacidad.html'), 'utf8');
 ok(/mailto:[^"]+@[^"]+/.test(priv) && /Tenerife/.test(priv), 'privacidad.html lleva el correo de contacto y el lugar: vale como Support URL');
-ok(['Travel', 'Navigation', 'Reference', 'Education', 'Weather', 'Utilities', 'Lifestyle'].includes(F.categoria) && F.categoriaSecundaria !== F.categoria,
+/* (29-11-2026) con el identificador de la API de App Store Connect, el que pide deliver: «Travel» lo traduce todavia, pero esta
+   obsoleto. Los siete, de la lista de categorias de docs.fastlane.tools/actions/deliver */
+ok(['TRAVEL', 'NAVIGATION', 'REFERENCE', 'EDUCATION', 'WEATHER', 'UTILITIES', 'LIFESTYLE'].includes(F.categoria) && F.categoriaSecundaria !== F.categoria,
    'categoria ' + F.categoria + ' (secundaria ' + F.categoriaSecundaria + ')');
 
 const vistas = new Set();

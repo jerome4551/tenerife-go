@@ -101,7 +101,10 @@ if (COMPROBAR) {
   }
   const gb = fs.readFileSync(path.join(DESTINO, 'metadata', 'en-GB', 'description.txt'), 'utf8'), us = fs.readFileSync(path.join(DESTINO, 'metadata', 'en-US', 'description.txt'), 'utf8');
   ok(gb !== us && /favourites/.test(gb) && /favorites/.test(us), 'en-US es la variante americana y en-GB la britanica');
-  ok(/^\d{4} /.test(fs.readFileSync(path.join(DESTINO, 'metadata', 'copyright.txt'), 'utf8')) && /Travel/.test(fs.readFileSync(path.join(DESTINO, 'metadata', 'primary_category.txt'), 'utf8')), 'copyright y categoria');
+  /* (29-11-2026) las categorias, con el identificador de la API de App Store Connect: deliver traduce todavia «Travel» y
+     «Navigation» (LEGACY_CATEGORY_ITC_MAP de spaceship), pero avisa de que estan obsoletos («Please replace with 'TRAVEL'») */
+  const cat1 = fs.readFileSync(path.join(DESTINO, 'metadata', 'primary_category.txt'), 'utf8'), cat2 = fs.readFileSync(path.join(DESTINO, 'metadata', 'secondary_category.txt'), 'utf8');
+  ok(/^\d{4} /.test(fs.readFileSync(path.join(DESTINO, 'metadata', 'copyright.txt'), 'utf8')) && cat1 === 'TRAVEL\n' && cat2 === 'NAVIGATION\n', 'copyright y categorias (TRAVEL y NAVIGATION, los identificadores de App Store Connect)', JSON.stringify([cat1, cat2]));
   const notas = fs.readFileSync(path.join(DESTINO, 'metadata', 'review_information', 'notes.txt'), 'utf8');
   ok(notas.length > 300 && Buffer.byteLength(notas, 'utf8') <= 4000 && /privacidad\.html/.test(notas) && /offline/.test(notas), 'las notas al revisor (de LANZAMIENTO-APP-STORE.md §5.5), menos de 4000 bytes');
   if (capturas) {
