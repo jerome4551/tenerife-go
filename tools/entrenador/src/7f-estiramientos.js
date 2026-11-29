@@ -180,7 +180,10 @@
       var en = function (y, z, d) {
         return manos(sobre(BASE, { bi: aTorax(12.5, HY + y + d, z, [1, -0.8, 0]), bd: { a: [-12.5, HY + y - d, z], en: 'torax', polo: [-1, -0.8, 0] }, cab: [-Math.max(0, y) * 0.22, 0, 0] }), [0, 1, 0], [0, 0, 1]);
       };
-      var t = sobre(BASE, { bi: aTorax(-9, HY - 27, -11.5, [1, -0.4, -0.7]), bd: { a: [9, HY - 23.5, -11.5], en: 'torax', polo: [-1, -0.4, -0.7] }, m: SUELTA, hom: [0, -2] });
+      /* (29-11-2026, bloque 20) detrás de la espalda, el antebrazo derecho va por detrás del izquierdo (6,5 cm más atrás) y algo más
+         alto: iban los dos pegados a la espalda, a 3,5 cm de altura uno de otro, y por el camino un antebrazo atravesaba al otro
+         cuatro veces (los ejes, a 0,1 cm) */
+      var t = sobre(BASE, { bi: aTorax(-9, HY - 28, -11.5, [1, -0.4, -0.7]), bd: { a: [9, HY - 23, -18], en: 'torax', polo: [-1, -0.4, -0.7] }, m: SUELTA, hom: [0, -2] });
       return {
         vista: [[64, 10], [150, 14]], isometrico: 'w4', clavos: T2, zoom: 0.9,
         posturas: { de: DE, w0: en(-8, 40, 0), w1: en(6, 42, 2.6), w2: en(20, 40, -2.6), w3: en(34, 33, 2.6), w4: en(47, 13, 0), t: t }, inicio: 'de', encuadra: ['de', 'w4'],
@@ -671,7 +674,9 @@
       return {
         vista: [[28, 14], [150, 22]], isometrico: 'b', clavos: T2,
         posturas: { s: s, t: t, m: m, b: b }, inicio: 's', encuadra: ['s', 't'],
-        pasos: [{ sec: [['s', 0.6], ['t', 1.8, 'suave']], desde: 's' }, { sec: [['m', 1.0, 'entra'], ['b', 1.3, 'sale']], desde: 't' }, { sec: [['b', 2.4], ['s', 1.9, 'suave']], desde: 'b' }]
+        /* (29-11-2026, bloque 20) al relajar, los brazos se descruzan por donde vinieron (m, por delante del pecho) y bajan a los muslos:
+           derechos del abrazo a los muslos, un antebrazo atravesaba al otro (los ejes, a 0,0 cm) */
+        pasos: [{ sec: [['s', 0.6], ['t', 1.8, 'suave']], desde: 's' }, { sec: [['m', 1.0, 'entra'], ['b', 1.3, 'sale']], desde: 't' }, { sec: [['b', 2.2], ['m', 0.9, 'entra'], ['s', 1.2, 'sale']], desde: 'b' }]
       };
     })();
 

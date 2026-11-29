@@ -443,4 +443,71 @@
                 { sec: [['b', 0.4, null, ['mi', 'ti', 'td']], ['a', 1.0, 'suave', ['mi', 'ti', 'td']]].concat(vuelta, [['b2', 1.5, 'suave', ['md', 'ti', 'td']]]), desde: 'b' }]
       };
     })();
+    /* ══════════ el bloque 20 (28-11-2026): tres flexiones sin material ══════════ */
+    (function () {
+      var W = [19, ALTO_MUN, 13.3], POLO = [0.55, 0.25, -1], MANOS = ['mi', 'md'], PIES = ['ti', 'td'], K4 = ['mi', 'md', 'ti', 'td'];
+      var JUNTOS = { e: 4.5, z: -90, c: 0 };                              /* los pies, juntos */
+      /* tumbado, las manos van algo más abiertas y más atrás que en la flexión del bloque 1, y el codo, encima de la mano: con las manos bajo
+         los hombros y el pecho en el suelo el brazo no cabe doblado */
+      var WS = [25, ALTO_MUN, 9], POLO_S = [0.25, 0.8, -1];
+      var enSuelo = function (extra) { return tabla(-1.1, sobre({ b: { a: WS, polo: POLO_S }, cab: [-20, 0, 0] }, extra || {})); };        /* tumbado: el pecho, la cadera y los muslos, en el suelo */
+      /* los brazos, en cruz y despegados del suelo: la T */
+      var enT = function (extra) {
+        var P = enSuelo(sobre({ hom: [0, -2.4], m: { tipo: 'plana', palma: [0, -1, 0] } }, extra || {})), h = resolver(P).i.hom, L = D.brazo + D.antebrazo - 0.5;
+        return sobre(P, { b: { a: [h[0] + Math.sqrt(L * L - 16), h[1] + 4, h[2]], polo: [0, 0.3, -1] } });
+      };
+      /* la flexión con despegue de manos: desde el suelo, empuja todo el cuerpo de una vez hasta la plancha alta; baja hasta que el pecho,
+         la cadera y los muslos llegan a la vez; y, sin mover nada más, despega las manos y abre los brazos en T; las vuelve a apoyar */
+      /* (las manos se despegan primero en su sitio, «u», y después se abren: de un tirón, barrían el suelo) */
+      var enAire = function () { return enSuelo({ b: { a: [WS[0], WS[1] + 6.5, WS[2]], polo: POLO_S }, m: une(EN_SUELO, { peso: 0.97 }), hom: [0, -1.6] }); };        /* la mano sigue de plano, como apoyada, para que los dedos no apunten al suelo; «peso» dice que va en el aire, de paso */
+      COREO['flexion-despegue-manos'] = {
+        vista: [78, [32, 34]], picado: 16, rastro: 'pecho', esfuerzo: [6], clavos: K4,
+        posturas: { s: enSuelo(), u: enAire(), t: enT(), a: tablaAlta(WS, POLO) }, inicio: 's',
+        rep: [['u', 0.35, 'suave', PIES], ['t', 0.7, 'suave', PIES], ['t', 0.5, null, PIES], ['u', 0.7, 'suave', PIES], ['s', 0.35, 'suave', PIES], ['s', 0.25],        /* de «u» a la T, las muñecas van clavadas a su camino (en línea recta, por encima del suelo) */
+              ['a', 1.2, 'empuje'], ['a', 0.45], ['s', 1.6, 'freno'], ['s', 0.25]],
+        pasos: [{ sec: [['s', 0.8], ['a', 1.3, 'empuje']], desde: 's' }, { sec: [['s', 1.7, 'freno']], desde: 'a' }, 'rep']
+      };
+      /* la flexión con una pierna elevada: en plancha alta, con los dedos separados y los pies juntos; baja hasta que los brazos quedan
+         paralelos al suelo y, a la vez, levanta una pierna estirada hasta que la punta llega a la altura del otro talón; sube, y alterna */
+      COREO['flexion-una-pierna'] = (function () {
+        var m = apoyada([0, 0, 1], null, 'separados'), base = { p: JUNTOS, m: m };
+        var a = tablaAlta(W, POLO, base);
+        /* abajo: el hombro, a la altura del codo */
+        var ang = busca(function (x) { var E = resolver(tabla(x, sobre(base, { b: { a: W, polo: POLO } }))); return E.i.hom[1] - E.i.cod[1]; }, 0, 1, 24);
+        var b = tabla(ang, sobre(base, { b: { a: W, polo: POLO }, cab: [-22, 0, 0], pi: { e: -11, z: -90 + 68, c: 0 } }));
+        return {
+          vista: [78, [32, 34]], picado: 16, rastro: 'pecho', esfuerzo: [2, 6], clavos: K4, clavosEn: { b: ['mi', 'md', 'td'], b2: ['mi', 'md', 'ti'] },
+          posturas: { a: a, b: b, b2: refleja(b) }, inicio: 'a',
+          rep: [['b', 1.6, 'freno', ['mi', 'md', 'td']], ['b', 0.25, null, ['mi', 'md', 'td']], ['a', 1.2, 'empuje', ['mi', 'md', 'td']], ['a', 0.45],
+                ['b2', 1.6, 'freno', ['mi', 'md', 'ti']], ['b2', 0.25, null, ['mi', 'md', 'ti']], ['a', 1.2, 'empuje', ['mi', 'md', 'ti']], ['a', 0.45]],
+          pasos: ['a', { sec: [['b', 1.7, 'freno', ['mi', 'md', 'td']]], desde: 'a' }, { rep: 1.85 }]
+        };
+      })();
+      /* la flexión en T de ocho tiempos: de firmes, baja en cuclillas, apoya las manos y lanza las piernas atrás hasta la plancha alta; baja
+         al suelo y abre los brazos en T; empuja hasta la plancha; recoge las piernas en cuclillas y se pone de pie */
+      COREO['flexion-en-t-ocho-tiempos'] = (function () {
+        var ZF = -27, P = {};
+        /* (de pie, las palmas van dichas, hacia dentro: sin decir, con el brazo casi estirado la mano giraba hasta 56° en un cuadro al bajar y al subir) */
+        P.f = { pel: [0, PIE, ZF], p: { suelo: [6, ZF], abre: 4 }, b: { e: 8, z: 90, g: 0, c: 6 }, mi: { tipo: 'suelta', palma: [-1, 0, 0] }, md: { tipo: 'suelta', palma: [1, 0, 0] } };        /* (los brazos, 3° más abiertos que colgando: con la palma de cara al muslo, al mecerse lo rozaba) */
+        /* en cuclillas, con las manos en el suelo: el tronco se inclina lo que piden los brazos */
+        P.c = aUnBrazo(function (x) { return { pel: [0, 37, ZF - 17], giro: [0, x, 0], col: [16, 0, 0], cab: [-22, 0, 0], p: { suelo: [9, ZF], abre: 9, talon: 24, polo: [0.35, 0.2, 1] }, b: { a: WS, polo: [0.8, 0.2, -0.6] }, m: EN_SUELO }; }, WS, 30, 88);
+        /* por el aire, de las cuclillas a la plancha (y al revés): las manos, en su sitio; los pies, a medio camino y sin tocar el suelo */
+        P.v = aUnBrazo(function (x) { return { pel: [0, 47, -40], giro: [0, x, 0], col: [8, 0, 0], cab: [-22, 0, 0], p: { a: [9, 35, -72], polo: [0, 0.3, 1] }, t: { tob: 10 }, b: { a: WS, polo: [0.8, 0.2, -0.6] }, m: EN_SUELO }; }, WS, 40, 89);
+        /* a medio bajar (y a medio subir): las manos van por delante de las rodillas, no a través de los muslos */
+        P.c0 = { pel: [0, 62, ZF - 13], giro: [0, 40, 0], col: [8, 0, 0], cab: [-12, 0, 0], p: { suelo: [9, ZF], abre: 9, polo: [0.35, 0.2, 1] }, b: { a: [21, 36, ZF + 34], polo: [0.8, 0, -0.6] }, m: { tipo: 'suelta', palma: [0, -0.3, -1] } };        /* la palma, hacia atrás (de través al antebrazo, que apunta al suelo): dicha hacia abajo, a lo largo de él, giraba 55° en un cuadro */
+        P.a = tablaAlta(WS, POLO); P.s = enSuelo(); P.u = enAire(); P.t = enT();
+        var T = function (n, d, k, c) { return c ? [n, d, k || null, c] : [n, d, k || null]; };
+        var baja = [T('c0', 0.6, 'suave', PIES), T('c', 0.6, 'suave', PIES), T('c', 0.15), T('v', 0.3, 'sale', K4), T('a', 0.32, 'entra', K4), T('a', 0.3)];        /* los tobillos, clavados a su camino: van en línea recta por el aire */
+        var alSuelo = [T('s', 1.4, 'freno'), T('s', 0.2), T('u', 0.35, 'suave', PIES), T('t', 0.7, 'suave', PIES), T('t', 0.45, null, PIES)];
+        var sube = [T('u', 0.7, 'suave', PIES), T('s', 0.35, 'suave', PIES), T('s', 0.15), T('a', 1.2, 'empuje'), T('a', 0.3)];
+        var recoge = [T('v', 0.3, 'sale', K4), T('c', 0.32, 'entra', K4), T('c', 0.2), T('c0', 0.55, 'suave', PIES), T('f', 0.65, 'suave', PIES), T('f', 0.5, null, PIES)];
+        var dura = function (q) { return q.reduce(function (x, y) { return x + y[1]; }, 0); };
+        return {
+          vista: [[72, 16], [28, 30]], rastro: 'pecho', esfuerzo: [14], clavos: K4, clavosEn: { f: PIES, c: K4 },
+          posturas: P, inicio: 'f',
+          rep: baja.concat(alSuelo, sube, recoge),
+          pasos: [{ sec: [T('f', 0.6)].concat(baja), desde: 'f' }, { sec: alSuelo, desde: 'a' }, { sec: sube, desde: 't' }, { rep: dura(baja) + dura(alSuelo) + dura(sube) }]
+        };
+      })();
+    })();
   })();

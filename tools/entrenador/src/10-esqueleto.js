@@ -108,7 +108,7 @@
       var m = deLado(P, 'm', k) || {};
       var gm = GESTO[m.tipo] || GESTO.suelta;
       S.m[k] = { tipo: m.tipo || 'suelta', prono: m.prono || 0, mun: m.mun || 0, lat: m.lat || 0, c: gm[0], ci: gm[1], ab: gm[2], pu: gm[3], ap: gm[4] || 0, pal: m.palma ? unidad(m.palma) : null, bar: m.barra ? unidad(m.barra) : null, w: m.palma || m.barra ? 1 : 0,
-                 ded: m.palma && m.dedos ? unidad(m.dedos) : null, wd: m.palma && m.dedos ? 1 : 0 };
+                 ded: m.palma && m.dedos ? unidad(m.dedos) : null, wd: m.palma && m.dedos ? (m.peso == null ? 1 : m.peso) : 0 };       /* (bloque 20) peso < 1: de plano, pero en el aire y de paso (no es una mano apoyada) */
       /* ── la pierna ── */
       var q = deLado(P, 'p', k) || { suelo: [s * D.caderaX, 0], abre: 6 };
       var cad = mas(S.p, aplicar(S.B, [s * D.caderaX, 0, 0]));
@@ -142,7 +142,15 @@
     var Bl = componer(S.B, R), Bt = componer(Bl, R);
     var pl = mas(S.p, aplicar(S.B, [0, D.lumbar, 0])), pt = mas(pl, aplicar(Bl, [0, D.torax, 0]));
     var h = S.cab, Bc = componer(Bt, componer(giroY(h[1] || 0), componer(giroX(h[0] || 0), giroZ(-(h[2] || 0)))));
-    return { Bl: Bl, Bt: Bt, Bc: Bc, pl: pl, pt: pt, pcue: mas(pt, aplicar(Bt, [0, D.cuello, 0])), pcab: mas(pt, aplicar(Bt, [0, D.cabeza, 0])) };
+    /* (bloque 20) la cabeza puede además deslizarse sobre el cuello sin girar: cab[3], cm hacia delante (negativo, hacia atrás: la retracción
+       cervical, «meter la barbilla»), y cab[4], cm hacia arriba, en los ejes del tórax. Si no se dicen, no hay nada que sumar */
+    return { Bl: Bl, Bt: Bt, Bc: Bc, pl: pl, pt: pt, pcue: mas(pt, aplicar(Bt, [0, D.cuello, 0])), pcab: mas(pt, aplicar(Bt, [0, D.cabeza + (h[4] || 0), h[3] || 0])) };
+  }
+  /* el giro de la cabeza se mezcla como cualquier terna; su deslizamiento (cab[3] y cab[4]), solo si alguna de las dos posturas lo trae */
+  function mezclaCab(a, b, t) {
+    var r = mezcla(a, b, t);
+    if (a[3] || b[3] || a[4] || b[4]) { r[3] = (a[3] || 0) + ((b[3] || 0) - (a[3] || 0)) * t; r[4] = (a[4] || 0) + ((b[4] || 0) - (a[4] || 0)) * t; }
+    return r;
   }
   /* la base de una mano: hacia dónde va, el eje de lo que agarra y hacia dónde mira la palma */
   function manoDe(k, uw, lw, bw, m) {
@@ -239,7 +247,7 @@
   function mezclar(A, Bb, t) {
     var a = A.S, b = Bb.S;
     if (t <= 0) return A; if (t >= 1) return Bb;
-    var S = { p: mezcla(a.p, b.p, t), B: mezclaBase(a.B, b.B, t), col: mezcla(a.col, b.col, t), cab: mezcla(a.cab, b.cab, t), hom: {}, b: {}, q: {}, m: {}, t: {} };
+    var S = { p: mezcla(a.p, b.p, t), B: mezclaBase(a.B, b.B, t), col: mezcla(a.col, b.col, t), cab: mezclaCab(a.cab, b.cab, t), hom: {}, b: {}, q: {}, m: {}, t: {} };
     LADOS.forEach(function (k) {
       S.hom[k] = [mezclaN(a.hom[k][0], b.hom[k][0], t), mezclaN(a.hom[k][1], b.hom[k][1], t)];
       S.b[k] = { u: arco(a.b[k].u, b.b[k].u, t), l: arco(a.b[k].l, b.b[k].l, t), b: a.b[k].b && b.b[k].b ? unidad(mezcla(a.b[k].b, b.b[k].b, t)) : (a.b[k].b || b.b[k].b) };

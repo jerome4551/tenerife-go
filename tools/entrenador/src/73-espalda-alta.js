@@ -438,4 +438,140 @@
         pasos: ['a', 'rep', { sec: ida2.concat(vuelta), desde: 'c0' }]
       };
     })();
+    /* ══════════ el bloque 20 (28-11-2026): sin material ══════════
+       Boca abajo (la L, el nadador, un brazo o una pierna, el remo), de pie (el remo desde arriba, los codos altos, la T inclinado) y el
+       cuello (la retracción cervical, de pie y a cuatro patas). */
+    /* un brazo solo, estirado desde su hombro (k: 'i' o 'd'), a «ang» grados de la línea del cuerpo y con la muñeca a «y» del suelo */
+    function brazoDe(P, k, ang, y, m) {
+      var h = resolver(P)[k].hom, s = k === 'i' ? 1 : -1, L = D.brazo + D.antebrazo - 0.4, q = Math.sqrt(1 - (y - h[1]) * (y - h[1]) / (L * L)), o = {};
+      o['b' + k] = { a: [h[0] + s * L * q * Math.sin(ang * RAD), y, h[2] + L * q * Math.cos(ang * RAD)], polo: [s * 0.5, 0.2, -1] };
+      if (m) o['m' + k] = m;
+      return sobre(P, o);
+    }
+    var PALMA_SUELO = { tipo: 'plana', palma: [0, -1, 0] }, G_BA = 7;
+    function tendida(k) { return apoyada([(k === 'i' ? 1 : -1) * Math.sin(G_BA * RAD), 0, Math.cos(G_BA * RAD)]); }
+    /* la L: los brazos, abiertos en ángulo recto con el tronco y los codos doblados en ángulo recto (los antebrazos, hacia delante, apoyados);
+       se despegan unos centímetros sin estirar los codos: el codo, el antebrazo y la mano suben a la vez */
+    COREO['elevacion-prona-l'] = (function () {
+      function enL(y, hom) {
+        var P = bocaAbajo({ m: PALMA_SUELO, hom: hom }), h = resolver(P).i.hom, ye = y + 1.3, x = Math.sqrt(D.brazo * D.brazo - (ye - h[1]) * (ye - h[1]));
+        return sobre(P, { b: { a: [h[0] + x, y, h[2] + Math.sqrt(D.antebrazo * D.antebrazo - 1.3 * 1.3)], polo: [x, ye - h[1], 0] } });
+      }
+      return {
+        vista: [[-38, 28], [-146, 34]], rastro: 'manos', esfuerzo: [0, 1],
+        posturas: { a: enL(ALTO_MUN + 0.05, [0, 0]), b: enL(12.5, [-1, -3.2]) }, inicio: 'a',
+        rep: [['b', 1.3, 'empuje'], ['b', 0.9], ['a', 1.8, 'freno'], ['a', 0.5]],
+        pasos: ['a', { sec: [['b', 1.4, 'empuje']], desde: 'a' }, { rep: 2.2 }]
+      };
+    })();
+    /* el nadador: los brazos por delante, con las palmas en el suelo; despega el brazo izquierdo y la pierna derecha mientras levanta la
+       cabeza y arquea un poco la espalda; vuelve, y lo hace con los contrarios */
+    COREO.nadador = (function () {
+      var a = brazoDe(brazoDe(bocaAbajo({}), 'i', G_BA, ALTO_MUN, tendida('i')), 'd', G_BA, ALTO_MUN, tendida('d'));
+      var arco = bocaAbajo({ col: [-10, 0, 0], cab: [-46, 0, 0], hom: { i: [-1.5, -3.2], d: [0, 0] }, pd: { e: -9, z: 0, c: 0 } });
+      var b = brazoDe(brazoDe(arco, 'i', G_BA, 20, PALMA_SUELO), 'd', G_BA, ALTO_MUN, tendida('d'));
+      return {
+        vista: [[-52, 20], [-146, 32]], rastro: 'manos', esfuerzo: [0, 1, 4, 5],
+        posturas: { a: a, b: b, b2: refleja(b) }, inicio: 'a',
+        rep: [['b', 1.2, 'empuje'], ['b', 0.9], ['a', 1.4, 'freno'], ['a', 0.3], ['b2', 1.2, 'empuje'], ['b2', 0.9], ['a', 1.4, 'freno'], ['a', 0.3]],
+        pasos: ['a', { sec: [['b', 1.3, 'empuje']], desde: 'a' }, { rep: 2.1 }]
+      };
+    })();
+    /* un brazo o una pierna: las palmas, enfrentadas (las manos, de canto); sube despacio un brazo unos centímetros, estirado, sin arquear
+       la espalda ni levantar la cabeza; lo baja; y, como variante, lo mismo con una pierna */
+    COREO['elevacion-brazo-pierna-prono'] = (function () {
+      var canto = function (k) { return enSuelo(palmaA(k === 'i' ? G_BA : -G_BA), k === 'i' ? G_BA : -G_BA); };
+      var mi = { tipo: 'plana', palma: [-Math.cos(G_BA * RAD), 0, Math.sin(G_BA * RAD)], dedos: [Math.sin(G_BA * RAD), 0, Math.cos(G_BA * RAD)] };
+      var md = { tipo: 'plana', palma: [Math.cos(G_BA * RAD), 0, Math.sin(G_BA * RAD)], dedos: [-Math.sin(G_BA * RAD), 0, Math.cos(G_BA * RAD)] };
+      var base = function (extra) { return brazoDe(brazoDe(bocaAbajo(extra || {}), 'i', G_BA, ALTO_CANTO, mi), 'd', G_BA, ALTO_CANTO, md); };
+      var a = base(), bi = brazoDe(base({ hom: { i: [-1, -2.6], d: [0, 0] } }), 'i', G_BA, ALTO_CANTO + 12, { tipo: 'plana', palma: mi.palma });
+      var pd = base({ pd: { e: -8, z: 0, c: 0 } });
+      var T = function (n, d, k) { return [n, d, k || null]; };
+      var brazos = [T('bi', 1.5, 'suave'), T('bi', 1.1), T('a', 1.5, 'suave'), T('a', 0.4), T('bd', 1.5, 'suave'), T('bd', 1.1), T('a', 1.5, 'suave')];
+      var piernas = [T('pd', 1.5, 'suave'), T('pd', 1.1), T('a', 1.5, 'suave'), T('a', 0.4), T('pi', 1.5, 'suave'), T('pi', 1.1), T('a', 1.5, 'suave')];
+      return {
+        vista: [[-52, 20], [-146, 32]], rastro: 'manos', sinCuenta: true,
+        posturas: { a: a, bi: bi, bd: refleja(bi), pd: pd, pi: refleja(pd) },
+        pasos: ['a', { sec: brazos, desde: 'a', dura: 9.0 }, { sec: piernas, desde: 'a', dura: 9.0 }]
+      };
+    })();
+    /* el remo boca abajo: los brazos por delante, con las palmas hacia abajo y algo despegados; levanta un poco la cabeza y el pecho mientras
+       tira de los brazos hacia atrás, cerrando los puños al acercarse a los hombros, con los pies juntos; y deshace el camino sin apoyarlos */
+    COREO['remo-prono'] = (function () {
+      var juntos = { p: { e: 4.5, z: -90, c: 0 } };
+      var a0 = brazoDe(brazoDe(bocaAbajo(juntos), 'i', G_BA, ALTO_MUN, tendida('i')), 'd', G_BA, ALTO_MUN, tendida('d'));
+      var a = brazoEn(bocaAbajo(sobre(juntos, { m: PALMA_SUELO, hom: [-1, -2.4] })), G_BA, 12.5);        /* a menos de unos 6 cm del suelo, una mano abierta parece que va a apoyarse */
+      var b = bocaAbajo(sobre(juntos, { col: [-9, 0, 0], cab: [-26, 0, 0], hom: [-1.5, -3.4], b: { a: [29, 23.5, -1.5], en: 'torax', polo: [0.75, -1, -0.45] }, m: { tipo: 'puno', palma: [0, -1, 0] } }));
+      return {
+        vista: [[-52, 20], [-146, 32]], rastro: 'manos', esfuerzo: [0, 1],
+        posturas: { a0: a0, a: a, b: b }, inicio: 'a', encuadra: ['a0'],
+        rep: [['b', 1.4, 'empuje'], ['b', 0.7], ['a', 1.7, 'freno'], ['a', 0.4]],
+        pasos: [{ sec: [['a0', 0.8], ['a', 1.3, 'suave']], desde: 'a0' }, { sec: [['b', 1.5, 'empuje']], desde: 'a' }, { rep: 2.1 }]
+      };
+    })();
+    /* el mismo remo, de pie: los brazos, estirados por encima de la cabeza, con las palmas hacia delante; levanta un poco la barbilla y el
+       pecho mientras los baja hacia los costados doblando los codos, y cierra los puños al llegar a los hombros; y vuelve a subirlos */
+    COREO['remo-prono-de-pie'] = (function () {
+      var pies = { p: { suelo: [16, 0], abre: 8 } };
+      var a = sobre(pies, { b: { e: 174, z: 0, g: 0, c: 5 }, m: { tipo: 'abierta', palma: [0, 0, 1] } });
+      var b = sobre(pies, { col: [-5, 0, 0], cab: [-13, 0, 0], hom: [-1, -2.6], b: { a: [29.5, 22.5, 2], en: 'torax', polo: [0.75, -1, -0.35] }, m: { tipo: 'puno', palma: [0, 0, 1] } });
+      return {
+        vista: [[-34, 12], [-104, 10]], rastro: 'manos', esfuerzo: [0, 1],
+        posturas: { s: sobre(pies, { b: aLosLados(8), m: SUELTA }), a: a, b: b }, inicio: 'a', encuadra: ['s'],
+        rep: [['b', 1.4, 'empuje'], ['b', 0.6], ['a', 1.5, 'suave'], ['a', 0.4]],
+        pasos: [{ sec: [['s', 0.6], ['a', 1.7, 'suave']], desde: 's' }, { sec: [['b', 1.5, 'empuje']], desde: 'a' }, { rep: 2.0 }]
+      };
+    })();
+    /* los codos altos: las manos en el pecho y los codos a la altura de los hombros; los codos van hacia atrás juntando los omóplatos; un
+       momento, y vuelven */
+    COREO['retraccion-escapular-codos-altos'] = (function () {
+      var pies = { p: { suelo: [10, 0], abre: 6 } };
+      var mano = { tipo: 'abierta', palma: [0, -0.15, -1] };        /* en el pecho: solo la palma (con los dedos dichos, la cuenta la tomaría por una mano apoyada en el suelo) */
+      var P = function (x, z, hom, polo) { return sobre(pies, { hom: hom, b: { a: [x, 17, z], en: 'torax', polo: polo }, m: mano }); };
+      return {
+        vista: [[-28, 12], [-118, 22]], rastro: 'ci', esfuerzo: [0, 1],
+        /* (de pie, las palmas van dichas, hacia dentro: sin decir, al empezar a doblarse el codo la mano giraba 48° en un cuadro) */
+        posturas: { s: sobre(pies, { b: aLosLados(8), mi: { tipo: 'suelta', palma: [-1, 0, 0] }, md: { tipo: 'suelta', palma: [1, 0, 0] } }), a: P(20.5, 12, [0, 0], [1, 0.1, 0.25]), b: P(23.5, 10.4, [0, -3.6], [1, 0.1, -0.8]) },        /* cada mano, en su lado del pecho: las yemas llegan al esternón */
+        inicio: 'a', encuadra: ['s'],
+        rep: [['b', 1.2, 'suave'], ['b', 1.0], ['a', 1.3, 'suave'], ['a', 0.5]],
+        pasos: [{ sec: [['s', 0.6], ['a', 1.7, 'suave']], desde: 's' }, { sec: [['b', 1.3, 'suave']], desde: 'a' }, { rep: 2.2 }]
+      };
+    })();
+    /* la T inclinado: de pie, el tronco a unos 45 grados, doblándose por la cadera; el abdomen dentro y los hombros lejos de las orejas; los
+       brazos se abren hasta la altura de los hombros, en T, con las palmas hacia abajo; y se mantiene */
+    COREO['t-isometrica-inclinado'] = (function () {
+      var inc = function (extra) { return inclinado(45, extra); };
+      var cuelgan = function (hom) { return colgando(inc({ m: SUELTA, hom: hom }), D.hombroX + 1, 0); };
+      var t = (function () { var P = inc({ hom: [-2.2, -1.6], m: PALMA_SUELO }), h = resolver(P).i.hom, L = D.brazo + D.antebrazo - 0.6; return sobre(P, { b: { a: [h[0] + L, h[1] + 0.5, h[2]], polo: [0.2, -0.4, -1] } }); })();
+      return {
+        vista: [[-62, 14], [-150, 24]], isometrico: 't', clavos: ['ti', 'td'],
+        posturas: { s: { p: { suelo: [11, 0], abre: 7 }, b: aLosLados(8), m: SUELTA }, a: cuelgan([0, 0]), a2: cuelgan([-2.2, -1]), t: t },
+        inicio: 'a', encuadra: ['s'],
+        pasos: [{ sec: [['s', 0.7], ['a', 1.9, 'suave']], desde: 's' }, { sec: [['a2', 1.3, 'suave']], desde: 'a' }, { sec: [['t', 1.8, 'suave']], desde: 'a2' }]
+      };
+    })();
+    /* la retracción cervical («meter la barbilla»): la barbilla baja hacia el pecho; después se desliza hacia atrás, sin girar la cabeza, y
+       se mantiene; y el cuello se relaja. La cabeza se desliza con cab[3] (10-esqueleto.js) */
+    var METE = [9, 0, 0, -4.6, 0.4];
+    COREO['retraccion-cervical'] = (function () {
+      var P = function (cab) { return { p: { suelo: [10, 0], abre: 6 }, b: aLosLados(8), m: SUELTA, cab: cab }; };
+      return {
+        vista: [[-82, 10], [-38, 12]], rastro: 'barbilla', isometrico: 'c', clavos: ['ti', 'td'],
+        posturas: { a: P([0, 0, 0]), b: P([34, 0, 0]), c: P(METE) },
+        pasos: [{ sec: [['a', 0.8], ['b', 1.9, 'suave']], desde: 'a' }, { sec: [['c', 2.0, 'suave']], desde: 'b' }, { sec: [['c', 0.8], ['a', 1.7, 'suave']], desde: 'c' }]
+      };
+    })();
+    /* lo mismo, a cuatro patas, mirando al suelo: la barbilla hacia el pecho y, después, hacia atrás (hacia el techo), metiéndola; la mirada,
+       en el mismo punto del suelo */
+    COREO['retraccion-cervical-cuatro-patas'] = (function () {
+      var ZR = -34, piernas = { a: [10, 7, ZR - 38], polo: [0, -1, 0.3] }, pies = { punta: [0, -0.1, -1], arriba: [0, -1, 0.1] };
+      var P = function (cab, w) { return function (ang) { return { pel: [0, 47, ZR], giro: [0, ang, 0], cab: cab, p: piernas, t: pies, b: { a: w, polo: [0.4, 0.2, -1] }, m: EN_SUELO }; }; };
+      var W0 = [19, ALTO_MUN, ZR + 43], h0 = resolver(aUnBrazo(P([0, 0, 0], W0), W0, 55, 89)).i.hom, W = [19, ALTO_MUN, h0[2]];
+      var en = function (cab) { return aUnBrazo(P(cab, W), W, 55, 89); };
+      return {
+        vista: [[-78, 16], [-34, 30]], rastro: 'barbilla', isometrico: 'c', clavos: ['mi', 'md', 'ti', 'td'],
+        posturas: { a: en([0, 0, 0]), b: en([30, 0, 0]), c: en([10, 0, 0, -4.6, 0.4]) },
+        pasos: ['a', { sec: [['b', 1.8, 'suave'], ['b', 0.5], ['c', 1.9, 'suave']], desde: 'a' }, { sec: [['c', 1.2], ['a', 1.8, 'suave']], desde: 'c' }]
+      };
+    })();
   })();

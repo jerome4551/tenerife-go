@@ -9,7 +9,7 @@
     if (P.pel) R.pel = [-P.pel[0], P.pel[1], P.pel[2]];
     if (P.giro) R.giro = [-(P.giro[0] || 0), P.giro[1] || 0, -(P.giro[2] || 0)];
     if (P.col) R.col = [P.col[0] || 0, -(P.col[1] || 0), -(P.col[2] || 0)];
-    if (P.cab) R.cab = [P.cab[0] || 0, -(P.cab[1] || 0), -(P.cab[2] || 0)];
+    if (P.cab) { R.cab = [P.cab[0] || 0, -(P.cab[1] || 0), -(P.cab[2] || 0)]; if (P.cab[3] || P.cab[4]) { R.cab[3] = P.cab[3] || 0; R.cab[4] = P.cab[4] || 0; } }   /* el deslizamiento de la cabeza no cambia de lado */
     if (P.hom && !P.hom.length) R.hom = { i: P.hom.d, d: P.hom.i };
     ['b', 'm', 'p', 't'].forEach(function (q) {
       delete R[q + 'i']; delete R[q + 'd'];
@@ -590,9 +590,10 @@
     /* (20-11-2026) y a cuál va y por dónde anda el tramo (de 0 a 1, en tiempo): lo que se lanza y vuelve (el balón medicinal) lo necesita */
     this.ctx.a = this.busto ? null : this.modo === 'sec' ? this.secA : this.modo === 'rep' ? (this.tramo ? this.tramo.a : null) : this.meta;
     this.ctx.u = this.busto ? null : this.modo === 'sec' ? this.secU : this.modo === 'rep' ? (this.tramo ? this.tramoU : 0) : 1;
-    /* (bloque 19) los ojos, cerrados: en las posturas que la coreografía diga (ojosCerrados), al llegar a ellas y mientras las mantiene */
+    /* (bloque 19) los ojos, cerrados: en las posturas que la coreografía diga (ojosCerrados), al llegar a ellas y mientras las mantiene.
+       (Bloque 20) Y de una de ellas a otra (el cuerpo que se mece con los ojos cerrados) no los abre */
     var oc = !this.busto && this.co && this.co.ojosCerrados;
-    esc.cab.cerrar(!!oc && oc.indexOf(this.ctx.a) >= 0 && (this.ctx.de === this.ctx.a || this.ctx.u > 0.7));
+    esc.cab.cerrar(!!oc && oc.indexOf(this.ctx.a) >= 0 && (oc.indexOf(this.ctx.de) >= 0 || this.ctx.u > 0.7));
     /* el material, la figura y lo demás */
     var mats = esc.material, j;
     for (j = 0; j < mats.length; j++) { mats[j].colocar(E, this.ctx); mats[j].oculto = this.busto; }

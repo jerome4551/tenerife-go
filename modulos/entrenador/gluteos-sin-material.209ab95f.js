@@ -1,4 +1,4 @@
-/* modulos/entrenador/gluteos-sin-material.<huella>.js — Jérôme, el entrenador: las coreografías de «gluteos-sin-material» (21 ejercicios).
+/* modulos/entrenador/gluteos-sin-material.<huella>.js — Jérôme, el entrenador: las coreografías de «gluteos-sin-material» (24 ejercicios).
    Lo pide modulos/entrenador.js al abrir la ficha de uno de ellos (TG_ENTRENADOR.pedir); solo, no hace nada.
    <huella> son los 8 primeros caracteres del sha256 de este fichero: si cambia una coma, cambia el nombre, y cada
    motor pide los suyos. Recibe del motor lo que usa de él (N) y le devuelve las huellas de los pasos de sus fichas.
@@ -205,10 +205,15 @@
       var P = {};
       P.de = dePie(); P.m = dePie(CRUZA_M); P.x = cruzados(dePie({}));
       /* la rodilla, doblada (el muslo, casi a plomo; el pie, atrás y arriba); la pierna de apoyo, estirada */
-      P.u = cruzados(sobreLaDerecha({ pi: { e: 16, z: 3, c: 86 }, ti: { tob: 20 } }, {}, 0.3));
+      var arriba_ = sobreLaDerecha({ pi: { e: 16, z: 3, c: 86 }, ti: { tob: 20 } }, {}, 0.3);
+      P.u = cruzados(arriba_);
       /* de camino, el talón ya despegado y la punta aún en el suelo */
-      P.k = cruzados(sobre({ pel: [-2, PIE - 0.3, 0.3], pd: { suelo: [-9, 0], abre: 5 } }, { pi: { suelo: [9, 0], abre: 5, talon: 38 } }));
-      P.u2 = espejo(P.u); P.k2 = espejo(P.k);
+      var punta_ = sobre({ pel: [-2, PIE - 0.3, 0.3], pd: { suelo: [-9, 0], abre: 5 } }, { pi: { suelo: [9, 0], abre: 5, talon: 38 } });
+      P.k = cruzados(punta_);
+      /* (29-11-2026, bloque 20) con la otra pierna, los brazos siguen cruzados como estaban (el izquierdo, por encima). Antes se
+         reflejaba la postura entera, también los brazos: al cambiar de pierna pasaban en 0,4 s a tener el derecho por encima, y un
+         antebrazo atravesaba al otro (los ejes, a 0,0 cm) */
+      P.u2 = cruzados(espejo(arriba_)); P.k2 = cruzados(espejo(punta_));
       var KD = ['td'], KI = ['ti'];
       return {
         vista: [[-58, 10], [-14, 12]], isometrico: 'u', clavos: T2, clavosEn: { u: KD, u2: KI },
@@ -787,7 +792,84 @@
       };
     })();
 
+    /* ══════════════════════════════ EL BLOQUE 20: TRES EQUILIBRIOS (dos, con los ojos cerrados) ══════════════════════════════ */
+    /* (Son de la pantorrilla; van aquí porque usan lo de este archivo: de pie, sobre una pierna, los brazos cruzados.)
+       Con los ojos cerrados el cuerpo se mece: dos posturas casi iguales (la cadera, un dedo a un lado y al otro; el tronco, un par de
+       grados al contrario) entre las que va y viene despacio. Las dos son de ojos cerrados, y de una a otra no los abre.
+       La pared «por si pierde el equilibrio» va a su izquierda, a un palmo del codo: no la toca */
+    function mece(Q, dx, dz) { return sobre(Q, { pel: [Q.pel[0] + dx, Q.pel[1], Q.pel[2] + (dz || 0)], col: [0, -dx * 1.8, 0], cab: [0, 0, dx * 1.3] }); }
+    var X_PARED = 42;
+
+    /* a una pierna, con los brazos cruzados y los ojos cerrados: de pie junto a una pared; se apoya en una sola pierna, cruza los brazos
+       sobre el pecho y cierra los ojos; mantiene el equilibrio cuanto puede (hasta 60 segundos por pierna) y cambia de pierna. Al cambiar,
+       abre los ojos y los brazos siguen cruzados como estaban */
+    COREO['apoyo-una-pierna-ojos-cerrados'] = (function () {
+      var P = {}, arriba_ = { pi: { e: 16, z: 3, c: 86 }, ti: { tob: 20 } }, punta_ = { pi: { suelo: [9, 0], abre: 5, talon: 38 } };
+      P.de = dePie();
+      P.kp = sobreLaDerecha(punta_, SUELTO, 0.3);                      /* el talón, ya arriba; la punta, aún en el suelo */
+      P.k = sobreLaDerecha(arriba_, SUELTO, 0.3);
+      P.m = sobreLaDerecha(arriba_, CRUZA_M, 0.3);
+      P.x = cruzados(sobreLaDerecha(arriba_, {}, 0.3));
+      P.o = mece(P.x, 1.0, 0.3); P.ow = mece(P.x, -0.9, -0.2);
+      P.xp = cruzados(sobreLaDerecha(punta_, {}, 0.3));
+      P.xd = cruzados(dePie({}));
+      P.xp2 = cruzados(espejo(sobreLaDerecha(punta_, {}, 0.3)));
+      P.x2 = cruzados(espejo(sobreLaDerecha(arriba_, {}, 0.3)));
+      P.o2 = mece(P.x2, -1.0, 0.3); P.ow2 = mece(P.x2, 0.9, -0.2);
+      var KD = ['td'], KI = ['ti'];
+      return {
+        vista: [[-52, 10], [-14, 12]], clavos: T2, ojosCerrados: ['o', 'ow', 'o2', 'ow2'], zoom: 0.96,
+        material: [['pared', { x: X_PARED, z: 0, normal: [-1, 0, 0], ancho: 130 }]],
+        posturas: P, inicio: 'de', encuadra: ['de', 'x', 'x2'],
+        pasos: ['de',
+                { sec: [['kp', 0.4, 'entra'], ['k', 0.8, 'sale', KD], ['k', 0.25, null, KD], ['m', 0.6, 'entra', KD], ['x', 0.7, 'sale', KD], ['x', 0.3, null, KD], ['o', 0.9, 'suave', KD]], desde: 'de' },
+                { sec: [['ow', 1.2, 'suave', KD], ['o', 1.2, 'suave', KD], ['x', 0.5, 'suave', KD], ['xp', 0.65, 'entra', KD], ['xd', 0.4, 'sale'], ['xd', 0.2], ['xp2', 0.4, 'entra'], ['x2', 0.75, 'sale', KI],
+                        ['o2', 0.8, 'suave', KI], ['ow2', 1.2, 'suave', KI], ['o2', 1.2, 'suave', KI]], desde: 'o', dura: 8.9 }]
+      };
+    })();
+
+    /* con los pies juntos y los ojos cerrados: de pie junto a una pared, con los pies juntos y los brazos cruzados; cierra los ojos y
+       mantiene el equilibrio 20-30 segundos. Junta los pies llevando el izquierdo junto al derecho (las zapatillas, a medio centímetro) */
+    COREO['equilibrio-pies-juntos-ojos-cerrados'] = (function () {
+      var P = {}, JX = -9 + 10.6, pd = { suelo: [-9, 0], abre: 5 };
+      var juntos = function (extra) { return sobre({ pel: [-3.7, PIE - 0.3, 0], pd: pd, pi: { suelo: [JX, 0], abre: 5 } }, extra || SUELTO); };
+      P.de = dePie();
+      P.l = sobre({ pel: [-3, PIE - 0.5, 0.3], pd: pd, pi: { a: [5.5, D.tobillo + 3.2, 0.6], polo: [0.1, 0.2, 1] }, ti: { punta: [0.087, -0.05, 0.995], arriba: [0, 0.999, 0.05] } }, SUELTO);
+      P.j = juntos();
+      P.m = juntos(CRUZA_M);
+      P.x = cruzados(juntos({}));
+      P.o = mece(P.x, 0.8, 0.5); P.ow = mece(P.x, -0.8, -0.4);
+      return {
+        vista: [[-52, 10], [-14, 12]], clavos: T2, ojosCerrados: ['o', 'ow'], zoom: 0.96,
+        material: [['pared', { x: X_PARED, z: 0, normal: [-1, 0, 0], ancho: 130 }]],
+        posturas: P, inicio: 'de', encuadra: ['de', 'x'],
+        /* el pie que va por el aire también va clavado a su camino (de una postura a otra, en línea recta): suelto, al bajar se hundía 4,3 cm en el suelo */
+        pasos: [{ sec: [['de', 0.5], ['l', 0.45, 'entra'], ['j', 0.45, 'sale'], ['j', 0.25], ['m', 0.7, 'entra'], ['x', 0.8, 'sale']], desde: 'de' },
+                { sec: [['o', 0.9, 'suave'], ['ow', 1.4, 'suave'], ['o', 1.4, 'suave'], ['ow', 1.4, 'suave'], ['o', 1.4, 'suave']], desde: 'x', dura: 6.8 }]
+      };
+    })();
+
+    /* la posición tándem: de pie, coloca un pie justo delante del otro, de forma que solo se toquen el talón del de delante y la punta
+       del de atrás; mantiene la posición y, si puede, cierra los ojos. El izquierdo va por el aire a ponerse delante del derecho, en su
+       misma línea (de talón a punta, una zapatilla mide 24 cm: quedan a 4 mm); la cadera, entre los dos */
+    COREO['posicion-tandem'] = (function () {
+      var P = {}, X = 8, LP = D.talon + D.punta + 0.4, br = { b: aLosLados(11), m: SUELTA }, pd = { suelo: [-X, 0], abre: 0 };
+      P.de = sobre({ pel: [0, PIE - 0.3, 0], p: { suelo: [X, 0], abre: 0 } }, br);
+      P.l0 = sobre({ pel: [-3.5, PIE - 0.4, 1], pd: pd, pi: { suelo: [X, 0], abre: 0, talon: 34 } }, br);
+      P.l1 = sobre({ pel: [-5.5, PIE - 0.7, 4.5], pd: pd, pi: { a: [7, 15, 19], polo: [0.1, 0.2, 1] }, ti: { tob: 8 } }, br);
+      P.l2 = sobre({ pel: [-6.8, PIE - 0.9, 8.5], pd: pd, pi: { a: [-X + 1, 12.5, LP + 1.5], polo: [0.1, 0.2, 1] }, ti: { tob: 4 } }, br);
+      P.t = sobre({ pel: [-X + 0.6, PIE - 1.3, LP / 2], pd: pd, pi: { suelo: [-X, LP], abre: 0 } }, br);
+      P.o = mece(P.t, 1.0, 0.2); P.ow = mece(P.t, -0.9, -0.2);
+      var KD = ['td'];
+      return {
+        vista: [[-64, 12], [-22, 14]], clavos: T2, ojosCerrados: ['o', 'ow'], zoom: 0.96,
+        posturas: P, inicio: 'de', encuadra: ['de', 't'],
+        pasos: [{ sec: [['de', 0.5], ['l0', 0.35, 'entra'], ['l1', 0.42, 'lineal', KD], ['l2', 0.42, 'lineal', KD], ['t', 0.4, 'sale', KD], ['t', 0.3]], desde: 'de' },
+                { sec: [['t', 1.0], ['o', 0.8, 'suave'], ['ow', 1.3, 'suave'], ['o', 1.3, 'suave'], ['ow', 1.3, 'suave'], ['o', 1.3, 'suave']], desde: 't', dura: 7.3 }]
+      };
+    })();
+
   })();
-    return {"mesa-invertida": "cb419e7d02b4", "plancha-invertida-antebrazos": "1eabd1e9febb", "plancha-invertida-elevacion-pierna": "87f30c07ffe1", "equilibrio-una-pierna-apoyo": "5a598974dde6", "equilibrio-una-pierna-brazos-cruzados": "ad3a7efae946", "la-ciguena-equilibrio": "86bc146d7a8c", "paso-atras-elevacion-frontal": "ac7f6ff9c9b3", "paso-lateral-elevacion-brazos": "d900af382bd3", "pendulo-pierna-lateral": "62e80907334a", "equilibrio-estrella": "cb70cbde1efb", "alcances-una-pierna-reloj": "88f153ef99b2", "recoger-objeto-una-pierna": "36cac93e6213", "caminar-de-lado": "bca949278757", "desplazamiento-lateral": "28445482cd1c", "paso-cruzado-lateral": "2b9b65165d10", "carioca": "ef4f4bd2051b", "carioca-elevacion-rodilla": "d6422d582e3d", "rodillas-altas-laterales": "58d3aff58d84", "skipping-lateral-cruzado": "31d0c646d95d", "desplazamiento-lateral-con-giro": "c48068807776", "giro-y-zancada": "4ce09ff76a15"};
+    return {"mesa-invertida": "cb419e7d02b4", "plancha-invertida-antebrazos": "1eabd1e9febb", "plancha-invertida-elevacion-pierna": "87f30c07ffe1", "equilibrio-una-pierna-apoyo": "5a598974dde6", "equilibrio-una-pierna-brazos-cruzados": "ad3a7efae946", "la-ciguena-equilibrio": "86bc146d7a8c", "paso-atras-elevacion-frontal": "ac7f6ff9c9b3", "paso-lateral-elevacion-brazos": "d900af382bd3", "pendulo-pierna-lateral": "62e80907334a", "equilibrio-estrella": "cb70cbde1efb", "alcances-una-pierna-reloj": "88f153ef99b2", "recoger-objeto-una-pierna": "36cac93e6213", "caminar-de-lado": "bca949278757", "desplazamiento-lateral": "28445482cd1c", "paso-cruzado-lateral": "2b9b65165d10", "carioca": "ef4f4bd2051b", "carioca-elevacion-rodilla": "d6422d582e3d", "rodillas-altas-laterales": "58d3aff58d84", "skipping-lateral-cruzado": "31d0c646d95d", "desplazamiento-lateral-con-giro": "c48068807776", "giro-y-zancada": "4ce09ff76a15", "apoyo-una-pierna-ojos-cerrados": "e59a5ca236c5", "equilibrio-pies-juntos-ojos-cerrados": "996ec289e41e", "posicion-tandem": "e8777d9cc39e"};
   });
 })();

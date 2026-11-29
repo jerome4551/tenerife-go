@@ -33,7 +33,7 @@
     if (t <= L[0].t) return L[0];
     for (i = L.length - 1; i > 0; i--) if (L[i - 1].t <= t) break;
     var a = L[i - 1], b = L[i], u = b.t > a.t ? entre((t - a.t) / (b.t - a.t), 0, 1) : 1;
-    return { B: mezclaBase(a.B, b.B, u), col: mezcla(a.col, b.col, u), cab: mezcla(a.cab, b.cab, u) };
+    return { B: mezclaBase(a.B, b.B, u), col: mezcla(a.col, b.col, u), cab: mezclaCab(a.cab, b.cab, u) };
   };
   /* E: el esqueleto de este instante, aún sin clavar. o: { busto, esf, rep, dePie, habla, libres: { i, d }, sobreManos } */
   Vida.prototype.paso = function (E, dt, o) {

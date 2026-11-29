@@ -1,4 +1,4 @@
-/* modulos/entrenador/hombros.<huella>.js — Jérôme, el entrenador: las coreografías de «hombros» (34 ejercicios).
+/* modulos/entrenador/hombros.<huella>.js — Jérôme, el entrenador: las coreografías de «hombros» (38 ejercicios).
    Lo pide modulos/entrenador.js al abrir la ficha de uno de ellos (TG_ENTRENADOR.pedir); solo, no hace nada.
    <huella> son los 8 primeros caracteres del sha256 de este fichero: si cambia una coma, cambia el nombre, y cada
    motor pide los suyos. Recibe del motor lo que usa de él (N) y le devuelve las huellas de los pasos de sus fichas.
@@ -9,15 +9,15 @@
   var T = window.TG_ENTRENADOR;
   if (!T || typeof T._trozo !== 'function') return;
   T._trozo('hombros', function (N) {
-    var ALTO = N.ALTO, ALTO_MUN = N.ALTO_MUN, BANCO_DETRAS = N.BANCO_DETRAS, BRAZO = N.BRAZO, COREO = N.COREO, D = N.D, DE_PIE = N.DE_PIE,
-        EN_SUELO = N.EN_SUELO, HOMBRO = N.HOMBRO, PIE = N.PIE, PIES_PUNTA = N.PIES_PUNTA, RAD = N.RAD, SUELTA = N.SUELTA, TOB_PUNTA = N.TOB_PUNTA,
-        V = N.V, aLosLados = N.aLosLados, aUnBrazo = N.aUnBrazo, abre = N.abre, anteTronco = N.anteTronco, aplicar = N.aplicar, apoyada = N.apoyada,
-        arco = N.arco, bajaSube = N.bajaSube, busca = N.busca, cabezaAPlano = N.cabezaAPlano, colgando = N.colgando, conAgarre = N.conAgarre,
-        cruz = N.cruz, cuelga = N.cuelga, el = N.el, entre = N.entre, estirado = N.estirado, flexion = N.flexion, girar = N.girar,
-        inclinado = N.inclinado, largo = N.largo, lejos = N.lejos, mas = N.mas, menos = N.menos, miembroAPlano = N.miembroAPlano,
-        pieSobreSuelo = N.pieSobreSuelo, por = N.por, punto = N.punto, quieto = N.quieto, refleja = N.refleja, reflejo = N.reflejo,
-        resolver = N.resolver, sentadoAlBorde = N.sentadoAlBorde, sentadoEnRespaldo = N.sentadoEnRespaldo, silla5 = N.silla5, sobre = N.sobre,
-        tabla = N.tabla, troncoAPlano = N.troncoAPlano, une = N.une, unidad = N.unidad, zapaAPlano = N.zapaAPlano;
+    var ALTO = N.ALTO, ALTO_CANTO = N.ALTO_CANTO, ALTO_MUN = N.ALTO_MUN, BANCO_DETRAS = N.BANCO_DETRAS, BRAZO = N.BRAZO, COREO = N.COREO, D = N.D,
+        DE_PIE = N.DE_PIE, EN_SUELO = N.EN_SUELO, HOMBRO = N.HOMBRO, PIE = N.PIE, PIES_PUNTA = N.PIES_PUNTA, RAD = N.RAD, SUELTA = N.SUELTA,
+        TOB_PUNTA = N.TOB_PUNTA, V = N.V, aDosBrazos = N.aDosBrazos, aLosLados = N.aLosLados, aUnBrazo = N.aUnBrazo, abre = N.abre,
+        anteTronco = N.anteTronco, aplicar = N.aplicar, apoyada = N.apoyada, arco = N.arco, bajaSube = N.bajaSube, busca = N.busca,
+        cabezaAPlano = N.cabezaAPlano, colgando = N.colgando, conAgarre = N.conAgarre, cruz = N.cruz, cuelga = N.cuelga, el = N.el, entre = N.entre,
+        estirado = N.estirado, flexion = N.flexion, girar = N.girar, inclinado = N.inclinado, largo = N.largo, lejos = N.lejos, mas = N.mas,
+        menos = N.menos, miembroAPlano = N.miembroAPlano, pieSobreSuelo = N.pieSobreSuelo, por = N.por, punto = N.punto, quieto = N.quieto,
+        refleja = N.refleja, reflejo = N.reflejo, resolver = N.resolver, sentadoAlBorde = N.sentadoAlBorde, sentadoEnRespaldo = N.sentadoEnRespaldo,
+        silla5 = N.silla5, sobre = N.sobre, tabla = N.tabla, troncoAPlano = N.troncoAPlano, une = N.une, unidad = N.unidad, zapaAPlano = N.zapaAPlano;
   /* ───────────────────────── las coreografías: HOMBROS (bloque 5) ─────────────────────────
      Las mismas reglas que en 70-coreografias.js: cada una sale de los pasos verificados de su ficha y no añade técnica
      que la ficha no diga. Van por familias: los press, las elevaciones, el deltoides posterior (los pájaros, las aperturas
@@ -475,16 +475,21 @@
       return {
         vista: [18, 148], picado: 12, rastro: 'manos', esfuerzo: [0, 1], clavos: ['ti', 'td'],
         material: [BANCO_DETRAS,
-                   ['polea', { en: [X, ZPP], rumbo: 90, alto: HP, a: 'd', agarre: 'asa', reposo: Ri, reposoEn: ['s', 'g1'], encuadre: 130 }],
+                   ['polea', { en: [X, ZPP], rumbo: 90, alto: HP, a: 'd', agarre: 'asa', reposo: Ri, reposoEn: ['s', 'g1', 'gm'], encuadre: 130 }],
                    ['polea', { en: [-X, ZPP], rumbo: -90, alto: HP, a: 'i', agarre: 'asa', reposo: Rd, reposoEn: ['s'], encuadre: 130 }]],
         posturas: {
           s: sobre(base, { b: cuelgaI, m: SUELTA }), g1: g1, g2: g2,
+          /* (29-11-2026, bloque 20) a medio camino de un asa a la otra, ya derecho: la mano que trae la primera asa ha pasado por
+             delante de la otra, que sigue colgando en su sitio; y esa sale después a por la segunda, por delante de la primera. Yendo
+             las dos a la vez de un lado al otro, las muñecas se cruzaban a la misma altura delante de las espinillas y una atravesaba
+             a la otra (a 1,5 cm) */
+          gm: sobre(base, { bi: { a: [8, 30, 46], polo: [1, 0.2, -0.6] }, mi: ASA_A(-1, 0.2), bd: reflejo(cuelgaI), md: SUELTA }),
           a: sobre(base, { b: cuelgaI, m: ASA_A(-1, 0.2) }),
           b: enCruz(sobre(base, { hom: [-0.5, -2.5], m: ABAJO_Z }), 2)
         },
         inicio: 'a', encuadra: ['s', 'g1', 'g2'],
         rep: [['b', 1.4, 'empuje'], ['b', 0.7], ['a', 1.9, 'freno'], ['a', 0.4]],
-        pasos: ['s', { sec: [['g1', 1.1, 'suave'], ['g1', 0.2], ['g2', 1.6, 'suave'], ['g2', 0.2], ['a', 1.1, 'suave']], desde: 's' }, 'rep']
+        pasos: ['s', { sec: [['g1', 1.1, 'suave'], ['g1', 0.2], ['gm', 0.8, 'entra'], ['g2', 0.8, 'sale'], ['g2', 0.2], ['a', 1.1, 'suave']], desde: 's' }, 'rep']
       };
     })();
 
@@ -856,7 +861,9 @@
         posturas: { de: de, c1: c1, h1: h1, c2: refleja(c1), h2: refleja(h1) },
         inicio: 'de', encuadra: ['h1', 'h2'],
         pasos: [{ sec: [['de', 0.6], ['c1', 1.5, 'suave']], desde: 'de' }, { sec: [['h1', 1.4, 'suave']], desde: 'c1' },
-                { sec: [['h1', 0.35], ['de', 1.0, 'suave'], ['c2', 1.1, 'suave'], ['h2', 1.2, 'suave']], desde: 'h1' }]
+                /* (29-11-2026, bloque 20) al soltar, primero baja la mano que sujeta (c1) y después el brazo cruzado: los dos a la vez,
+                   el antebrazo derecho atravesaba al izquierdo (los ejes, a 0,2 cm) */
+                { sec: [['h1', 0.35], ['c1', 0.7, 'suave'], ['de', 0.8, 'suave'], ['c2', 1.0, 'suave'], ['h2', 1.2, 'suave']], desde: 'h1' }]
       };
     })();
     /* el estiramiento del durmiente: tumbado de lado sobre el hombro que se estira, con ese brazo delante a 90 grados y el codo doblado
@@ -890,7 +897,99 @@
         pasos: ['a', { sec: [['r', 1.7, 'suave']], desde: 'a' }, { sec: [['s0', 1.5, 'suave'], ['s0', 0.3], ['s', 2.2, 'suave']], desde: 'r' }]
       };
     })();
+    /* ══════════ el bloque 20 (28-11-2026): sin material ══════════
+       A cuatro patas y en plancha alta con una mano adelantada (los omóplatos sostienen el tronco), y dos en la pared. */
+    (function () {
+      var AD = 22;                                        /* lo que se adelanta la mano: «unos 15-30 cm por delante del hombro» */
+      var DENTRO_I = apoyada(unidad([-1, 0, 0.3])), DENTRO_D = apoyada(unidad([1, 0, 0.3]));        /* girados hacia dentro: las yemas, hacia el centro */
+      var K4 = ['mi', 'md', 'ti', 'td'], SIN_D = ['mi', 'ti', 'td'], SIN_I = ['md', 'ti', 'td'];
+      /* las dos manos, cada una en su sitio (wi, wd) y con su giro: el tronco se inclina lo que pide el brazo que más pide */
+      function conManos(base, lo, hi) {
+        return function (wi, wd, mi, md, extra) {
+          return aDosBrazos(function (x) { return base(x, sobre({ bi: { a: wi, polo: [0.5, 0.25, -1] }, bd: { a: wd, polo: [-0.5, 0.25, -1] }, mi: mi, md: md }, extra || {})); }, wi, wd, lo, hi);
+        };
+      }
+      /* las posturas de una mano adelantada (la derecha) y su reflejo: a, las dos bajo los hombros; v, la derecha por el aire; g, adelantada */
+      function adelanta(pone, zm, extraG) {
+        var wi = [19, ALTO_MUN, zm], wd = [-19, ALTO_MUN, zm], P = {};
+        P.a = pone(wi, wd, EN_SUELO, EN_SUELO);
+        P.v = pone(wi, [-19, ALTO_MUN + 6, zm + AD * 0.5], apoyada(unidad([-0.6, 0, 1])), apoyada(unidad([0.6, 0, 1])));
+        P.g = pone(wi, [-19, ALTO_MUN, zm + AD], DENTRO_I, DENTRO_D, extraG);
+        P.v2 = refleja(P.v); P.g2 = refleja(P.g);
+        return P;
+      }
+      /* a cuatro patas: las rodillas bajo la cadera y las manos bajo los hombros; se adelanta una mano y se giran los dos brazos hacia dentro;
+         se mantiene, y con la otra */
+      COREO['apoyo-escapular-mano-adelantada'] = (function () {
+        var ZR = -34, piernas = { a: [10, 7, ZR - 38], polo: [0, -1, 0.3] }, pies = { punta: [0, -0.1, -1], arriba: [0, -1, 0.1] };
+        var base = function (ang, extra) { return sobre({ pel: [0, 47, ZR], giro: [0, ang, 0], cab: [-8, 0, 0], p: piernas, t: pies }, extra); };
+        var pone = conManos(base, 55, 89), W0 = [19, ALTO_MUN, ZR + 43], zm = resolver(pone(W0, [-19, ALTO_MUN, ZR + 43], EN_SUELO, EN_SUELO)).i.hom[2];
+        var P = adelanta(pone, zm);
+        return {
+          vista: [[-64, 22], [-150, 30]], picado: 14, isometrico: 'g', clavos: K4, posturas: P, inicio: 'a',
+          pasos: ['a', { sec: [['v', 0.7, 'suave', SIN_D], ['g', 0.9, 'suave', SIN_D]], desde: 'a' },
+                  { sec: [['g', 2.4], ['v', 0.7, 'suave', SIN_D], ['a', 0.7, 'suave', SIN_D], ['a', 0.3], ['v2', 0.7, 'suave', SIN_I], ['g2', 0.9, 'suave', SIN_I]], desde: 'g', dura: 8.6 }]
+        };
+      })();
+      /* lo mismo en plancha alta; con la mano adelantada, el hombro del otro lado se deja bajar hacia el suelo, y se mantiene */
+      COREO['apoyo-escapular-plancha-hombro-abajo'] = (function () {
+        var base = function (ang, extra) { return tabla(ang, extra); }, pone = conManos(base, 6, 36);
+        var zm = resolver(pone([19, ALTO_MUN, 18], [-19, ALTO_MUN, 18], EN_SUELO, EN_SUELO)).i.hom[2];
+        var P = adelanta(pone, zm), wi = [19, ALTO_MUN, zm];
+        P.h = pone(wi, [-19, ALTO_MUN, zm + AD], DENTRO_I, DENTRO_D, { hom: { i: [0.4, -4], d: [0, 0.6] }, col: [0, 0, 4] });
+        P.h2 = refleja(P.h);
+        return {
+          vista: [[-64, 18], [-150, 28]], isometrico: 'h', clavos: K4, posturas: P, inicio: 'a',
+          pasos: ['a', { sec: [['v', 0.7, 'suave', SIN_D], ['g', 0.9, 'suave', SIN_D]], desde: 'a' },
+                  { sec: [['h', 1.5, 'suave'], ['h', 2.2], ['g', 1.0, 'suave'], ['v', 0.7, 'suave', SIN_D], ['a', 0.7, 'suave', SIN_D], ['a', 0.3], ['v2', 0.7, 'suave', SIN_I], ['g2', 0.9, 'suave', SIN_I], ['h2', 1.5, 'suave']], desde: 'g', dura: 12.4 }]
+        };
+      })();
+    })();
+    /* el deslizamiento de antebrazos: de cara a la pared, los antebrazos apoyados en ella a la altura de los hombros, con los dedos hacia
+       arriba (las manos, de canto); suben hacia el techo sin dejar de apretar la pared, y vuelven a bajar */
+    COREO['deslizamiento-antebrazos-pared'] = (function () {
+      var XM = D.hombroX, SUBE = 20, CODO = 6.2;                                 /* el codo queda a unos 6 cm de la pared: el antebrazo es más grueso que la mano */
+      var canto = function (s) { return apoyada([0, 1, 0], [-s, 0, 0], 'plana'); };
+      var de = function (fi, wy, zp, polo) {
+        return { pel: [0, 8 + 78 * Math.cos(fi * RAD), 78 * Math.sin(fi * RAD)], giro: [0, fi, 0], p: { suelo: [10, 0], abre: 4 },
+                 bi: { a: [XM, wy, zp - ALTO_CANTO], polo: [0.05, polo, 1] }, bd: { a: [-XM, wy, zp - ALTO_CANTO], polo: [-0.05, polo, 1] }, mi: canto(1), md: canto(-1) };
+      };
+      var h = resolver(de(0, 150, 60, 0)).i.hom, ZP = h[2] + D.brazo + CODO - 0.3, Y0 = h[1] + D.antebrazo - 0.4;
+      var a = de(0, Y0, ZP, 0);
+      /* de camino a la pared: las manos suben por delante del pecho y llegan a ella de frente (en línea recta desde los costados la atravesarían) */
+      var v = de(0, Y0 - 1, ZP - 8, -0.25);
+      /* (29-11-2026) antes de eso suben por delante del cuerpo con los codos doblados: delante de la cintura (m0) y delante de los hombros
+         (m1), siempre a más de un palmo del hombro. Derecha desde donde cuelga hasta delante de la cara, la muñeca pasaba pegada al
+         hombro con el codo doblado del todo (175°), y la palma daba un giro de 67° en un cuadro */
+      var suelta = { mi: { tipo: 'suelta', palma: [-1, 0, 0] }, md: { tipo: 'suelta', palma: [1, 0, 0] } }, pies = { p: { suelo: [10, 0], abre: 4 } };
+      var m0 = sobre(pies, sobre(suelta, { bi: { a: [XM + 1, 108, 16], polo: [0.3, -1, -0.4] }, bd: { a: [-XM - 1, 108, 16], polo: [-0.3, -1, -0.4] } }));
+      var m = sobre(pies, sobre(suelta, { bi: { a: [XM + 0.5, 128, 17], polo: [0.2, -1, 0.15] }, bd: { a: [-XM - 0.5, 128, 17], polo: [-0.2, -1, 0.15] } }));
+      /* arriba: el cuerpo se acerca a la pared lo justo para que el codo siga a la misma distancia de ella */
+      var fi = busca(function (x) { return resolver(de(x, Y0 + SUBE, ZP, 0.75)).i.cod[2]; }, ZP - CODO, 0, 14), y = de(fi, Y0 + SUBE, ZP, 0.75);
+      return {
+        vista: [[124, 12], [78, 10]], rastro: 'manos', esfuerzo: [0], clavos: ['ti', 'td', 'mi', 'md'], clavosEn: { s: ['ti', 'td'] },
+        material: [['pared', { z: ZP, normal: [0, 0, -1], ancho: 130 }]],
+        posturas: { s: { p: { suelo: [10, 0], abre: 4 }, b: aLosLados(8), m: SUELTA }, m0: m0, m: m, v: v, a: a, y: y },
+        inicio: 'a', encuadra: ['s'],
+        rep: [['y', 1.7, 'suave'], ['y', 0.4], ['a', 1.8, 'freno'], ['a', 0.4]],
+        pasos: [{ sec: [['s', 0.6], ['m0', 0.6, 'entra', ['ti', 'td']], ['m', 0.6, 'lineal', ['ti', 'td']], ['v', 0.6, 'sale', ['ti', 'td']], ['a', 0.6, 'suave', ['ti', 'td']]], desde: 's' }, { sec: [['y', 1.8, 'suave']], desde: 'a' }, { rep: 2.1 }]
+      };
+    })();
+    /* la extensión isométrica: de espaldas a la pared, el codo doblado en ángulo recto y pegado al costado; el codo empuja la pared hacia
+       atrás, cada vez con más fuerza; se mantiene y se relaja. No se mueve nada: se ve en el hombro y en la cara */
+    COREO['extension-isometrica-hombro-pared'] = (function () {
+      var ZP = -13.4, base = { pel: [0, PIE - 0.9, -1.2], p: { suelo: [9, ZP + D.talon + 0.6], abre: 5 }, bd: aLosLados(8), md: SUELTA };
+      var h = resolver(base).i.hom, zc = ZP + 5, dz = h[2] - zc, yc = h[1] - Math.sqrt(D.brazo * D.brazo - dz * dz - 6.25);
+      var dobla = function (aprieta, hom) { return sobre(base, { hom: { i: hom, d: [0, 0] }, bi: { a: [h[0] + 2.5, yc + (aprieta ? 0.4 : 0), zc - (aprieta ? 0.6 : 0) + D.antebrazo - 0.3], polo: [0.2, -1, -1] }, mi: { tipo: 'puno' } }); };
+      return {
+        vista: [[-56, 12], [-112, 10]], isometrico: 'b', clavos: ['ti', 'td'],
+        material: [['pared', { z: ZP, normal: [0, 0, 1], ancho: 150 }]],
+        posturas: { s: sobre(base, { bi: aLosLados(8), mi: SUELTA }), a: dobla(false, [0, 0]), b: dobla(true, [-0.5, -1.3]) },
+        inicio: 'a', encuadra: ['s'],
+        pasos: [{ sec: [['s', 0.7], ['a', 1.6, 'suave']], desde: 's' }, { sec: [['b', 1.6, 'empuje']], desde: 'a' }, { sec: [['b', 2.8], ['a', 1.3, 'suave']], desde: 'b' }]        /* 4,1 s: el paso más corto (en inglés) dura 4,51 */
+      };
+    })();
   })();
-    return {"press-hombros-barra-sentado": "d66b94946187", "press-hombros-mancuernas": "38003bb6c4eb", "press-hombro-mancuerna-un-brazo": "2775529078f5", "press-arnold": "30a9a896a67a", "press-hombros-inclinado-mancuernas": "5a2942f116c9", "press-hombros-rotacion": "1fe650641685", "push-press": "9c23439d230d", "elevaciones-laterales-sentado": "a522e4675689", "elevacion-frontal-barra": "d13a016dcf7a", "elevacion-lateral-polea": "d9768e4b90df", "apertura-inversa-polea-un-brazo": "7c1dd69f0b58", "rotacion-externa-polea": "82e2462542b8", "pajaro-polea-inclinado": "80de90e40db8", "elevacion-frontal-polea": "b01ed4163239", "pajaros-mancuernas": "377c97f4ed0b", "pajaros-tumbado-banco": "2e8a120c3539", "pajaro-tumbado-un-brazo": "5e522017d6c4", "remo-deltoides-posterior-mancuernas": "512a375699fa", "remo-deltoides-posterior-barra": "92d511ee56d3", "aperturas-inversas-polea": "94ad20265333", "pajaros-polea-sentado": "11ad0428e77f", "rotacion-externa-mancuerna-tumbado": "9e58747504ca", "rotacion-interna-polea": "502383813ddb", "empuje-isometrico-hombro-pared": "2114f9da73fd", "flexion-pica": "d338d144be1b", "flexion-pica-pies-elevados": "89c2229d768a", "flexion-pseudoplancha": "f94d2cd5cdcd", "flexion-hindu": "2941e2517f2f", "pino-libre": "ceb6859fcff7", "flexion-pino-pared": "b189f45c00e7", "pino-pared": "bc5d3a16d718", "circulos-brazos": "4feceeff49aa", "estiramiento-hombro-cruzado": "5fcc791d96b7", "estiramiento-durmiente": "cd8c68cb3d9d"};
+    return {"press-hombros-barra-sentado": "d66b94946187", "press-hombros-mancuernas": "38003bb6c4eb", "press-hombro-mancuerna-un-brazo": "2775529078f5", "press-arnold": "30a9a896a67a", "press-hombros-inclinado-mancuernas": "5a2942f116c9", "press-hombros-rotacion": "1fe650641685", "push-press": "9c23439d230d", "elevaciones-laterales-sentado": "a522e4675689", "elevacion-frontal-barra": "d13a016dcf7a", "elevacion-lateral-polea": "d9768e4b90df", "apertura-inversa-polea-un-brazo": "7c1dd69f0b58", "rotacion-externa-polea": "82e2462542b8", "pajaro-polea-inclinado": "80de90e40db8", "elevacion-frontal-polea": "b01ed4163239", "pajaros-mancuernas": "377c97f4ed0b", "pajaros-tumbado-banco": "2e8a120c3539", "pajaro-tumbado-un-brazo": "5e522017d6c4", "remo-deltoides-posterior-mancuernas": "512a375699fa", "remo-deltoides-posterior-barra": "92d511ee56d3", "aperturas-inversas-polea": "94ad20265333", "pajaros-polea-sentado": "11ad0428e77f", "rotacion-externa-mancuerna-tumbado": "9e58747504ca", "rotacion-interna-polea": "502383813ddb", "empuje-isometrico-hombro-pared": "2114f9da73fd", "flexion-pica": "d338d144be1b", "flexion-pica-pies-elevados": "89c2229d768a", "flexion-pseudoplancha": "f94d2cd5cdcd", "flexion-hindu": "2941e2517f2f", "pino-libre": "ceb6859fcff7", "flexion-pino-pared": "b189f45c00e7", "pino-pared": "bc5d3a16d718", "circulos-brazos": "4feceeff49aa", "estiramiento-hombro-cruzado": "5fcc791d96b7", "estiramiento-durmiente": "cd8c68cb3d9d", "apoyo-escapular-mano-adelantada": "747aa81ee095", "apoyo-escapular-plancha-hombro-abajo": "fac4b39e08dc", "deslizamiento-antebrazos-pared": "55741f7c0fb8", "extension-isometrica-hombro-pared": "4f5b2ccfeeba"};
   });
 })();
