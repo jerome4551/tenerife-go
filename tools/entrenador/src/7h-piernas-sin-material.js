@@ -1637,6 +1637,10 @@
     /* cuánto del gesto lleva en el instante t un paseo: 0 quieto, 1 andando (medio segundo para entrar y otro medio para salir) */
     function cuantoAnda(W, t) { return suave01((t - W.anda[0] + 0.3) / 0.6) * suave01((W.para - t) / 0.6); }
 
+    /* (29-11-2026, bloque 21) «una superficie estable, como una mesa o una silla, por si necesita apoyar una mano»: una silla, que es lo
+       que todos tienen en casa (Jerome: «la mesa es más alta e incómoda»). A su izquierda (del lado de lejos de la cámara), un paso por
+       delante y con el respaldo hacia él, a mano; no la toca. Pasa con el suelo: sale de junto a una y se para junto a la siguiente */
+    var SILLA_CERCA = [[30, 60, 90]];
     /* caminar de puntillas: cerca de una superficie estable, por si necesita apoyar una mano; y camina hacia delante de puntillas. Los
        talones no bajan en ningún momento del paseo: el pie cae sobre su parte de delante (30°), pisa (34°) y despega (42°) */
     var DE_PUNTILLAS = estilo(ANDA, {
@@ -1646,7 +1650,7 @@
     });
     COREO['caminar-de-puntillas'] = (function () {
       var W = paseo(DE_PUNTILLAS, 6.6);
-      return { vista: [[-72, 10], [-30, 13]], clavos: T2, zoom: 0.86, sinCuenta: true, rastro: 'tli', posturas: W.P, inicio: W.ini, rep: W.sec, material: [W.pista()], pasos: [W.ini, { rep: 0 }] };
+      return { vista: [[-72, 10], [-30, 13]], clavos: T2, zoom: 0.86, sinCuenta: true, rastro: 'tli', posturas: W.P, inicio: W.ini, rep: W.sec, material: [W.pista({ sillas: SILLA_CERCA })], pasos: [W.ini, { rep: 0 }] };
     })();
 
     /* caminar sobre los talones: cerca de una superficie estable, por si necesita apoyar una mano; y camina hacia delante dando pasos solo
@@ -1683,7 +1687,7 @@
     });
     COREO['caminar-sobre-talones'] = (function () {
       var W = enTalones(paseo(SOBRE_TALONES, 6.6), 17);
-      return { vista: [[-72, 10], [-30, 13]], clavos: T2, zoom: 0.86, sinCuenta: true, rastro: 'pi', posturas: W.P, inicio: W.ini, rep: W.sec, material: [W.pista()], pasos: [W.ini, { rep: 0 }] };
+      return { vista: [[-72, 10], [-30, 13]], clavos: T2, zoom: 0.86, sinCuenta: true, rastro: 'pi', posturas: W.P, inicio: W.ini, rep: W.sec, material: [W.pista({ sillas: SILLA_CERCA })], pasos: [W.ini, { rep: 0 }] };
     })();
 
     /* la marcha talón-punta: de pie y erguido, abre los brazos a los lados a la altura de los hombros y fija la mirada en un punto delante
@@ -1802,6 +1806,79 @@
       var W = vuelta([[0, SKIP_ATRAS]], { zancadas: 40 }), T = W.ciclo[1], t2 = T * 0.56;
       rodillaFuera(W, function (t) { return suave01((t - t2) / 0.5) * suave01((T - 0.1 - t) / 0.45); });
       return { vista: [[-78, 9], [-34, 12]], clavos: [], zoom: 0.84, sinCuenta: true, rastro: 'rodillas', posturas: W.P, inicio: W.ini, rep: W.sec, material: [W.pista()], pasos: [{ rep: 0 }, { rep: t2 + 0.3 }] };
+    })();
+
+    /* ══════════════════════════════ EL BLOQUE 21: CORRER CON LOS BRAZOS PUESTOS ══════════════════════════════
+       (Son del abdomen: correr sin el braceo obliga al tronco a sujetarse solo. Van aquí porque corren con lo de este archivo.)
+       brazosPuestos(W, peso, fijo, mano, porElLado): en cada postura de la vuelta W, mientras peso(t) vale 1 los brazos van a fijo(sg) (la
+       muñeca y hacia dónde dobla el codo, dichos en el tórax; sg: 1, el izquierdo) y las manos, como diga mano(Bt, sg); con 0 corren
+       sueltos, como los lleva el generador; entre medias la muñeca va de un sitio al otro (porElLado: pasando por colgar junto a la
+       cadera, que de la espalda al frente en línea recta atravesaría el tronco) y la palma gira poco a poco */
+    function brazosPuestos(W, peso, fijo, mano, porElLado) {
+      cadaPostura(W, function (n, t) {
+        var w = entre(peso(t), 0, 1);
+        if (w <= 0) return;
+        var Q = W.P[n], Bt = resolver(Q).Bt, c = {};
+        ['i', 'd'].forEach(function (k) {
+          var sg = k === 'i' ? 1 : -1, corre = Q['b' + k], F = fijo(sg), w1 = porElLado ? suave01(w * 2) : w, w2 = porElLado ? suave01(w * 2 - 1) : 0;
+          var L = porElLado ? { a: [sg * 25.5, HY - 46, 0], polo: [sg * 0.3, -0.2, -1] } : F;
+          /* de la espalda al costado, la muñeca rodea la cintura por detrás y por fuera (una curva con su punto de control ahí): en línea
+             recta la cortaba, y el motor, que saca la mano del cuerpo, la echaba primero atrás y luego de golpe al lado */
+          var u = 1 - w2, rodeo = porElLado ? mas(mas(por(F.a, (1 - u) * (1 - u)), por([sg * 27, HY - 37, -19], 2 * u * (1 - u))), por(L.a, u * u)) : F.a;
+          c['b' + k] = { a: mezcla(corre.a, rodeo, w1), en: 'torax', polo: mezcla(mezcla(corre.polo, L.polo, w1), F.polo, w2) };
+        });
+        /* la palma va girando de como la lleva suelta (con el brazo donde ya está) a como se dice: de golpe a media mezcla, la mano se daba
+           la vuelta entre dos posturas (las yemas, 30 cm en un cuadro) */
+        var R = sobre(Q, c), E = resolver(R), m = {};
+        ['i', 'd'].forEach(function (k) { var M = mano(Bt, k === 'i' ? 1 : -1); m['m' + k] = { tipo: M.tipo, palma: unidad(mezcla(E[k].mano.palma, M.palma, suave01(w)), M.palma) }; });
+        W.P[n] = sobre(R, m);
+      });
+      return W;
+    }
+    /* sobre el pie derecho, con la pierna izquierda recogida bajo la cadera (la postura de partida de las dos) */
+    function recogidaBajoLaCadera(brazos) { return sobre({ pel: [-3.2, PIE - 0.8, 0], pd: { suelo: [-7, 0], abre: 4 }, pi: { e: 36, z: 2, c: 98 }, ti: { tob: 20 } }, brazos); }
+    /* la carrera, con el tronco erguido. La repetición son los dos tramos seguidos, y no se corta al cambiar de texto: los brazos se sueltan
+       en t2, que es cuando acaba el segundo texto en castellano (como las dos pasadas del skipping hacia atrás); en los demás idiomas, un
+       poco antes o un poco después. La vuelta dura lo que haga falta para que el tramo con los brazos libres llegue hasta «fin» (cuando
+       acaba el tercer texto en el idioma en que más tarda, que es el alemán) sin volver a empezar */
+    var ERGUIDO = estilo(SUAVE, { lean: 2, colF: 0, cabG: 3 });
+    function carreraEnDosTramos(t2, fin, cambio) {
+      var d = cambio || 0.6, paso = vuelta([[0, ERGUIDO]], { zancadas: 2 }).ciclo[1] / 4, W = vuelta([[0, ERGUIDO]], { zancadas: Math.ceil((fin + d + 0.2) / paso / 2) });
+      W.peso = function (t) { var T = W.ciclo[1]; return 1 - suave01((t - t2) / d) + suave01((t - (T - d)) / d); };
+      return W;
+    }
+
+    /* la carrera con los brazos al frente: sobre un pie, con la otra pierna recogida bajo la cadera y los brazos estirados al frente a la
+       altura de los hombros, con las manos juntas; corre así un tramo corto, con el tronco erguido y sin inclinarse desde la cintura; y
+       después corre el mismo tramo con los brazos libres. Los suelta a los 6,7 s */
+    COREO['carrera-brazos-al-frente'] = (function () {
+      var T2_ = 6.7, W = carreraEnDosTramos(T2_, 13.1);
+      var alFrente = function (sg) { return { a: [sg * 2.4, HY - 1, 46.8], polo: [sg, -0.4, -0.1] }; };
+      var juntas = function (Bt, sg) { return { tipo: 'plana', palma: aplicar(Bt, [-sg, 0, 0]) }; };
+      brazosPuestos(W, W.peso, alFrente, juntas);
+      var u0 = recogidaBajoLaCadera({}), Bt = resolver(u0).Bt;
+      W.P.u = sobre(u0, { bi: { a: alFrente(1).a, en: 'torax', polo: alFrente(1).polo }, bd: { a: alFrente(-1).a, en: 'torax', polo: alFrente(-1).polo }, mi: juntas(Bt, 1), md: juntas(Bt, -1) });
+      return {
+        vista: [[-74, 10], [-30, 13]], clavos: [], zoom: 0.82, sinCuenta: true, rastro: 'manos', posturas: W.P, inicio: W.ini, encuadra: ['u', W.ini], rep: W.sec, material: [W.pista()],
+        pasos: ['u', { rep: 0 }, { rep: T2_ + 0.2 }]
+      };
+    })();
+
+    /* la carrera con las manos juntas a la espalda: sobre un pie, con la otra pierna recogida bajo la cadera y las manos juntas detrás de la
+       espalda; corre así un tramo corto (el cuerpo tiende a inclinarse hacia delante y hay que resistirlo, con el tronco erguido); y
+       después corre el mismo tramo moviendo los brazos con normalidad. Las manos, una sobre otra a la altura de los riñones, con las palmas
+       hacia fuera; los codos, abiertos. Las suelta a los 9,7 s, en un segundo: rodean la cintura antes de ponerse a bracear */
+    COREO['carrera-manos-a-la-espalda'] = (function () {
+      var T2_ = 9.7, W = carreraEnDosTramos(T2_, 17.5, 1.0);
+      var atras = function (sg) { return { a: [sg * 3.2, HY - 32 + sg, -14.4 + sg * 0.9], polo: [sg, -0.25, -0.5] }; };
+      var deEspaldas = function (Bt) { return { tipo: 'suelta', palma: aplicar(Bt, [0, 0, -1]) }; };
+      brazosPuestos(W, W.peso, atras, deEspaldas, true);
+      var u0 = recogidaBajoLaCadera({}), Bt = resolver(u0).Bt;
+      W.P.u = sobre(u0, { bi: { a: atras(1).a, en: 'torax', polo: atras(1).polo }, bd: { a: atras(-1).a, en: 'torax', polo: atras(-1).polo }, m: deEspaldas(Bt) });
+      return {
+        vista: [[-78, 9], [-138, 12]], clavos: [], zoom: 0.82, sinCuenta: true, rastro: 'pel', posturas: W.P, inicio: W.ini, encuadra: ['u', W.ini], rep: W.sec, material: [W.pista()],
+        pasos: ['u', { rep: 0 }, { rep: T2_ + 0.3 }]
+      };
     })();
 
   })();

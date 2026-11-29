@@ -21,17 +21,17 @@ vectorial que se mueve dentro de la app. Aquí están sus fuentes; lo que la app
 | `src/20-figura.js` | la cámara y el cuerpo, dibujado por masas a tres tintas: torso, brazos y piernas, manos con dedos, zapatillas que se doblan, el brillo de los músculos |
 | `src/30-cabeza.js` | la cabeza, con volumen: gira de verdad (ya no son tres dibujos). Las caras, la mirada y el tupé, que va un instante detrás |
 | `src/40-escenario.js` | la escena: el orden de pintado, la sombra, los tres decorados (fuera, calistenia, gimnasio; día y noche) |
-| `src/50-material.js` | barra (y la barra Z), mancuernas, pesa rusa, banco, banco predicador, soporte, barra de dominadas, escalón, pared, polea, toallas, banda elástica, poste, las máquinas y el multipower, el fitball, el disco, el balón medicinal, la cinta de suspensión, las anillas, la rueda, la pista (el suelo que pasa bajo quien corre sin moverse del sitio) y la escalera… |
-| `src/55-vida.js` | lo que le da vida: respira, llega por partes, cabecea al frenar, reparte el peso, acompaña con la mano al hablar |
+| `src/50-material.js` | barra (y la barra Z), mancuernas, pesa rusa, banco, banco predicador, soporte, barra de dominadas, escalón, pared, polea, toallas, banda elástica, poste, las máquinas y el multipower, el fitball, el disco, el balón medicinal, la cinta de suspensión, las anillas, la rueda, la pista (el suelo que pasa bajo quien corre sin moverse del sitio), la escalera y (bloque 21) la silla de casa… |
+| `src/55-vida.js` | lo que le da vida: respira, llega por partes (y qué partes no, si la coreografía lo dice: `sobreManos`, `columnaSinDemora`), cabecea al frenar, reparte el peso, acompaña con la mano al hablar |
 | `src/60-director.js` | interpreta una coreografía: repetición, secuencias, lo clavado, la estela, los avisos, el encuadre; y los gestos del presentador |
-| `src/70-coreografias.js` | **las coreografías**, una por ejercicio: el bloque 1 (los 40 más conocidos de los 12 grupos) y las ayudas comunes (`tabla`, `bajaSube`, `aLosLados`, las manos; y las de cualquier bloque: `conAgarre`, `estirado`, `inclinado`, `colgando`, `anteTronco`, `cuelga`/`activo`, `barraD`, `manoHacia`, `deTalon`, `enPunta`, `enSuMuslo`, `pieSobreSuelo`…) |
+| `src/70-coreografias.js` | **las coreografías**, una por ejercicio: el bloque 1 (los 40 más conocidos de los 12 grupos) y las ayudas comunes (`tabla`, `bajaSube`, `aLosLados`, las manos; y las de cualquier bloque: `conAgarre`, `estirado`, `inclinado`, `colgando`, `anteTronco`, `cuelga`/`activo`, `barraD`, `manoHacia`, `deTalon`, `enPunta`, `enSuMuslo`, `pieSobreSuelo`, y los brazos cruzados sobre el pecho, uno por delante del otro: `cruzadosEnPecho`, `cruzandoEnPecho`…) |
 | `src/71-pecho.js` | las coreografías del bloque 2: **pecho** (35), por familias (tumbado en un banco, las poleas, las flexiones, los fondos, los estiramientos) Y 3 del bloque 20 (las flexiones con despegue de manos, a una pierna y en T en ocho tiempos: `enSuelo`, `enAire`, `enT`). |
 | `src/72-dorsal.js` | las coreografías del bloque 3: **dorsal** (35), por familias (colgado de la barra, el front lever, los jalones, los remos, la polea a una mano, los estiramientos) |
 | `src/73-espalda-alta.js` | las coreografías del bloque 4: **espalda alta** (30), por familias (los encogimientos, el remo sentado en polea, los remos libres, los omóplatos, tumbado boca abajo, los estiramientos del cuello) Y 9 del bloque 20 (tumbado boca abajo: `tendida`, `brazoDe`; los remos sin peso; las dos retracciones cervicales, con la cabeza que se desliza: `METE`). |
 | `src/74-hombros.js` | las coreografías del bloque 5: **hombros** (34), por familias (los press, las elevaciones, la polea a una mano, el deltoides posterior, entre dos poleas, los rotadores, la pica y el pino, la movilidad y los estiramientos) Y 4 del bloque 20 (los dos apoyos escapulares: `conManos`, `adelanta`; el deslizamiento de antebrazos y la extensión isométrica en la pared). |
 | `src/75-biceps.js` | las coreografías del bloque 6: **bíceps** (36), por familias (de pie con barra, con mancuernas y con pesa rusa; en un banco; el banco predicador y la araña; las poleas; la barra fija; el estiramiento) |
 | `src/76-triceps.js` | las coreografías del bloque 7: **tríceps** (37), por familias (tumbado: el press francés y sus variantes; por encima de la cabeza; las patadas; las poleas; los press en banco; los fondos y las flexiones; el estiramiento) |
-| `src/77-antebrazo-pantorrilla.js` | las coreografías del bloque 8: **antebrazo** (16) y **pantorrilla** (19), por familias (los curls de muñeca; la muñeca, de pie; los paseos con carga; la dominada con toallas; las flexiones sobre las yemas; los estiramientos de la muñeca · las elevaciones de talón de pie, en escalón, con barra y sentado; el tibial; los saltos; los estiramientos) Y 8 del bloque 20, en su propia función (abrir y cerrar las manos, el tirón de dedos, el equilibrio de puntillas y talones, el saltador sin salto y los saltos en el sitio: `dePie2`, `enAire`, `planta`, `salto`). |
+| `src/77-antebrazo-pantorrilla.js` | las coreografías del bloque 8: **antebrazo** (16) y **pantorrilla** (19), por familias (los curls de muñeca; la muñeca, de pie; los paseos con carga; la dominada con toallas; las flexiones sobre las yemas; los estiramientos de la muñeca · las elevaciones de talón de pie, en escalón, con barra y sentado; el tibial; los saltos; los estiramientos) Y 8 del bloque 20, en su propia función (abrir y cerrar las manos, el tirón de dedos, el equilibrio de puntillas y talones, el saltador sin salto y los saltos en el sitio: `dePie2`, `enAire`, `planta`, `salto`) Y 2 del bloque 21, del abdomen, que saltan con eso (el salto con cuarto de giro y la rodilla al pecho de un pie a otro). |
 | `src/78-cuadriceps.js` | las coreografías del bloque 9: **cuádriceps** (31), por familias (las sentadillas sobre los dos pies: con mancuernas, con barra, con apoyo, en la pared, la hindú; sentarse y levantarse; los escalones; a una pierna; de rodillas; en el suelo; los estiramientos de pie y tumbado de lado; los saltos) |
 | `src/79-gluteos.js` | las coreografías del bloque 10: **glúteos** (43; y 4 del bloque 19: `conRodilla`, las zancadas laterales encadenadas y la recogida de pierna), por familias (tumbado de lado; de lado sobre el antebrazo y las planchas de Copenhague; a cuatro patas y boca abajo; de pie con las manos en la pared; el puente y el hip thrust; las poleas, con la tobillera y con la cuerda; la pesa rusa; las zancadas: en el sitio, al frente, atrás, andando, cruzada y de lado, sin peso, con mancuernas y con barra; la búlgara; el escalón de lado; el peso muerto sumo; los estiramientos; los saltos) |
 | `src/7a-isquiotibiales.js` | las coreografías del bloque 11: **isquiotibiales** (22), por familias (la bisagra de cadera sobre los dos pies: el peso muerto rumano en polea, los buenos días y los pesos muertos con las piernas rígidas y con apoyo escalonado; el peso muerto a una pierna: sin peso, con pesa rusa, con mancuerna, en polea y con salto; los curls: de pie, en polea, deslizando los talones sobre una toalla y el nórdico; boca abajo en el banco; el balanceo de pierna; los estiramientos y el isométrico sentado) |
@@ -41,8 +41,9 @@ vectorial que se mueve dentro de la app. Aquí están sus fuentes; lo que la app
 | `src/7e-accesorios.js` | las coreografías del bloque 15: **con cinta de suspensión, fitball, disco, balón medicinal, anillas y rueda** (37, de todos los grupos), por material (el disco: la sentadilla, la elevación frontal, el curl invertido, la pinza y la sissy; el balón medicinal: los dos lanzamientos y la rotación sentado; el fitball: el puente, los dos curls femorales, el crunch, la extensión lumbar, el encogimiento de rodillas, la pica, las dos flexiones y el curl sentado; la flexión sobre balón y la lastrada; las dominadas lastradas; la rueda y los dos rollouts con barra; las anillas: los fondos y el soporte; y la cinta de suspensión: de cara al anclaje, los remos, los cuatro curls y la sentadilla, y de espaldas, el press, la extensión de tríceps, los fondos y la flexión con los pies en los estribos) |
 | `src/7f-estiramientos.js` | las coreografías del bloque 16: **estiramientos sin material** (30, de cuello, espalda alta, hombros, pecho, dorsal y brazos), por cómo se colocan (de pie: el pecho con las manos a la espalda, los brazos arriba, el costado, los codos con las manos en la nuca, la espalda alta, el giro de cabeza, los omóplatos, las tijeras, los círculos de codos y de muñecas, las letras T-L e Y-W, la marcha de dedos, la oración invertida y los giros de muñeca; en el suelo: los dos perros boca abajo, los antebrazos a cuatro patas, enhebrar la aguja, la rotación con la mano en la nuca y la postura del niño hacia un lado; en la pared: subir las manos, la espalda con las manos en la pared, los hombros de espaldas a ella, el durmiente y el barrido circular; tumbado y sentado: el libro abierto, la rotación de hombros, el abrazo y la zancada baja con rotación) |
 | `src/7g-estiramientos-piernas.js` | las coreografías del bloque 17: **estiramientos sin material de tronco, cadera y piernas** (41; y las 2 marchas del bloque 19), por cómo se colocan (de pie, el tronco: de puntillas con los brazos arriba, la extensión con las manos en las caderas, las dos inclinaciones laterales, el desplazamiento lateral, la rotación con los brazos cruzados, los círculos de cadera, la flexión y alcance, el molino y las dos rotaciones con un pie atrás; de pie, las piernas: los isquiotibiales con el talón adelantado y desde cuclillas, la patada al frente, el flexor de la cadera y las zancadas con giro, lateral y lateral con rotación; con una pared o un escalón: la banda iliotibial, los aductores y el gemelo; de rodillas: el tobillo y la cadera con giro; boca arriba: el flexor de la cadera, la rodilla al lado, la mariposa, la báscula pélvica, las dos torsiones y los isquiotibiales con el talón en la pared; en el suelo: el glúteo sentado, el 90/90, la paloma, la plancha con la cadera abajo y arriba y el perro con una pierna elevada; y caminando: abrazando la rodilla, con el tobillo y la rodilla al pecho, estirando el cuádriceps, abrir y cerrar la puerta y la patada con la pierna recta) |
-| `src/7h-piernas-sin-material.js` | las coreografías del bloque 18: **sin material, cuádriceps e isquiotibiales** (33; y 8 del bloque 19: `cuestaArriba`, `manosEnMuslos`, `rodillaFuera`, el cangrejo en la escalera, `dadaLaVuelta`), por cómo se hacen (corriendo o andando sin moverse del sitio, con el suelo pasando por debajo: la carrera continua, el sprint largo, cuesta abajo, los progresivos, el trote con arrancada, el fartlek, la carrera lanzada, por sendero, la marcha en el sitio, el skipping B y la marcha B, la salida por caída, el sprint corto, las aceleraciones, de espaldas, el sprint de ida y vuelta tocando el suelo, agachado, y andar sobre obstáculos; de pie: las tres sentadillas —con alcance al suelo y subida de puntillas, con flexión de tronco y con los brazos en Y—, los toques de talón, el curl femoral con curl de brazos, el guerrero I, el saltador alto y los saltos en diagonal; el escalón: la subida con elevación de rodilla y el impulso a una pierna; la escalera: subir y bajar con la barandilla, el sprint, de dos en dos y el salto desde el primer escalón; y en la arena, el cangrejo) Y 7 del bloque 20, de la pantorrilla (`paseo`: sale de parado, anda y se para donde salió; `enTalones`, `rodea`, los saltitos, el pogo avanzando y los dos skipping). |
+| `src/7h-piernas-sin-material.js` | las coreografías del bloque 18: **sin material, cuádriceps e isquiotibiales** (33; y 8 del bloque 19: `cuestaArriba`, `manosEnMuslos`, `rodillaFuera`, el cangrejo en la escalera, `dadaLaVuelta`), por cómo se hacen (corriendo o andando sin moverse del sitio, con el suelo pasando por debajo: la carrera continua, el sprint largo, cuesta abajo, los progresivos, el trote con arrancada, el fartlek, la carrera lanzada, por sendero, la marcha en el sitio, el skipping B y la marcha B, la salida por caída, el sprint corto, las aceleraciones, de espaldas, el sprint de ida y vuelta tocando el suelo, agachado, y andar sobre obstáculos; de pie: las tres sentadillas —con alcance al suelo y subida de puntillas, con flexión de tronco y con los brazos en Y—, los toques de talón, el curl femoral con curl de brazos, el guerrero I, el saltador alto y los saltos en diagonal; el escalón: la subida con elevación de rodilla y el impulso a una pierna; la escalera: subir y bajar con la barandilla, el sprint, de dos en dos y el salto desde el primer escalón; y en la arena, el cangrejo) Y 7 del bloque 20, de la pantorrilla (`paseo`: sale de parado, anda y se para donde salió; `enTalones`, `rodea`, los saltitos, el pogo avanzando y los dos skipping) Y 2 del bloque 21, del abdomen (las carreras con los brazos al frente y con las manos a la espalda: `brazosPuestos`, `carreraEnDosTramos`). |
 | `src/7i-gluteos-sin-material.js` | las coreografías del bloque 19: **sin material, glúteos y cadera** (21 de sus 35), por cómo se hacen (boca arriba sobre las manos o los antebrazos: la mesa invertida y las dos planchas invertidas; los equilibrios sobre una pierna: con las yemas en la pared, con los brazos cruzados y la cigüeña, que acaba con los ojos cerrados; un paso y los brazos: atrás con elevación frontal, lateral con elevación lateral y el péndulo de pierna; alcanzar lejos sobre una pierna: la estrella, los alcances en reloj y recoger una pelota del suelo; de lado, andando de verdad y con vuelta: caminar de lado, el desplazamiento lateral y el de la media vuelta, el paso cruzado, las dos cariocas, las rodillas altas laterales y el skipping lateral con cruce; y el giro y zancada con alcance al suelo). Las otras 14 van en el trozo cuyas herramientas usan: 8 en `7h` (las tres cuestas, las rodillas altas al trote, el skipping con la rodilla hacia fuera, el cangrejo bajando escaleras, el patinador en la arena y el skipping de potencia), 4 en `79` (las dos zancadas caminando con la rodilla arriba, las laterales encadenadas y la recogida tumbado de lado) y 2 en `7g` (las marchas de equilibrio con pausa y con alcance al pie) Y 3 del bloque 20, de la pantorrilla (los equilibrios con los ojos cerrados y el tándem: `mece`). |
+| `src/7j-abdomen-sin-material.js` | las coreografías del bloque 21: **sin material, abdomen y lumbares** (27 de sus 31), por cómo se hacen (las planchas sobre las manos: las tres subidas rápidas de cadera, el escalador, la rodilla al codo contrario, el gusano y el gateo Spiderman; sobre los antebrazos: la arcoíris y la V invertida; sobre los antebrazos y las rodillas: con presión y con brazo o pierna en el aire; de lado: sobre la mano, con el brazo arriba, y de pie contra la pared; boca arriba: el giro de piernas en el aire, los dos V-up, el remero, el crunch con los pies en la pared y las cuatro presiones de mano contra rodilla; sentado, reclinado sobre las manos: las dos recogidas de piernas con giro; de pie: la rodilla arriba y el leñador; y en un banco: el encogimiento de rodillas). Con sus ayudas: `encaja` (una postura que depende de varios números a la vez), `apoyadaYLibre` (la mano que deja de estar apoyada), `uve`, `enVcodos`, `reclinado`, `manoEnRodilla`. Las otras 4 van en el trozo cuyas herramientas usan: 2 en `7h` (las carreras) y 2 en `77` (los saltos). |
 | `src/80-reproductor.js` | el vídeo: cabecera, un tramo por paso, cierre; los mandos; la voz (y qué voz); sus textos (11 idiomas) |
 | `src/85-lienzo.js` | Samsung Internet: el dibujo en un canvas que copia el SVG, porque su modo oscuro repinta los SVG (el mismo arreglo que el del tour, en `modulos/guia.js`; 12 de noviembre de 2026) |
 | `src/90-huellas.js` | lo escribe `construir.py`: la huella de los pasos con los que se hizo cada coreografía (todas; al motor van las del bloque 1 y a cada trozo, las suyas) |
@@ -180,7 +181,7 @@ bajo los rótulos de los músculos, y con `corre: [50, 0]` quedan a su derecha),
 manos: el tronco no va un instante detrás de la cadera, que es lo que hace «la vida» en los demás; con los brazos
 estirados y las manos clavadas, esa demora las dejaba fuera de alcance. Lo lleva el pino contra la pared), `sinDemora: true`
 (lo mismo, dicho por lo que hace: lo llevan las carreras con pasos cortos y giros, donde esa demora giraba las piernas que
-no van clavadas) y `sinCuenta: true` (no se cuentan repeticiones: en una carrera continua, cada vuelta de la repetición es
+no van clavadas), `columnaSinDemora: true` (bloque 21: tampoco la columna va detrás —«la vida» la lleva 0,08 s después—; lo llevan las planchas en las que la espalda se arquea y se endereza deprisa con las manos clavadas y los codos estirados, donde esa demora dejaba los hombros hasta 3 cm fuera de alcance de las manos) y `sinCuenta: true` (no se cuentan repeticiones: en una carrera continua, cada vuelta de la repetición es
 una zancada). Y `ojosCerrados: ['o', 'o2']` (bloque 19): las posturas en las que Jérôme cierra los ojos, al llegar a ellas y
 mientras las mantiene (la cigüeña; lo obedecen `60-director.js` y `Cabeza.cerrar`, en `30-cabeza.js`). Desde el bloque 20, de una de
 esas posturas a otra no los abre: así puede mecerse con los ojos cerrados (dos posturas casi iguales entre las que va y viene).
@@ -255,6 +256,7 @@ material (16 a 21).
 | 18 | `7h-piernas-sin-material.js` | sin material (o con un escalón, una escalera o unas cajas de zapatos), de las fichas nuevas: cuádriceps (28) e isquiotibiales (5), 33. Con él, **638 con vídeo** |
 | 19 | `7i-gluteos-sin-material.js` (21) y `7h` (8), `79` (4), `7g` (2) | sin material (o con una pared o una escalera), de las fichas nuevas: glúteos y cadera, 35. Con él, **673 con vídeo** |
 | 20 | `73` (9), `77` (8), `7h` (7), `74` (4), `71` (3), `7i` (3) | sin material (o con una pared), de las fichas nuevas: pantorrilla (16), espalda alta (9), hombros (4), pecho (3) y antebrazo (2), 34. Con él, **707 con vídeo** |
+| 21 | `7j-abdomen-sin-material.js` (27) y `7h` (2), `77` (2) | sin material (o con una pared o un banco del parque), de las fichas nuevas: abdomen y lumbares, 31. Con él, **738 con vídeo**: todas las fichas que no piden material |
 
 En un trozo de bloque, los ejercicios van **por familias**, con una función por familia (en `71-pecho.js`:
 `tumbado(inclinación)`, `brazo(inclinación, desde el hombro)`, `pressMancuernas`, `pressBarra`, `aperturas`, `cruce`,
@@ -861,6 +863,70 @@ una pierna (38 cm) de la rodilla: con medio centímetro de menos, la rodilla sal
 - **La pierna recogida «con el pie bajo la cadera».** Es eso: la rodilla, algo adelante (34°), y el pie, a plomo bajo la cadera.
   Con el muslo a plomo y la rodilla a 90° el pie queda detrás, no debajo.
 
+### Lo que salió en el bloque 21 (29 de noviembre de 2026)
+
+- **Dónde va cada uno.** El bloque (31: abdomen y lumbares, sin material) estrena trozo, `7j` (27), y deja en el trozo de sus
+  herramientas los que corren (`7h`, 2) y los que saltan (`77`, 2). Con él tienen vídeo **todas las fichas que no piden
+  material** (738 de 958).
+- **Un antebrazo no atraviesa al otro: ahora lo mide la auditoría** (`anteEnAnte`, en `20-figura.js`; `antebrazo-pasa` y
+  `antebrazos-dentro`, en `contactos.js`). Los ejes de los dos antebrazos y el radio de la sección que se dibuja: mientras se
+  cruzan en X (lejos de codos y muñecas: las manos juntas no son un cruce), ni uno pasa al otro lado del otro ni se mete en él
+  más de 2,5 cm. Pasada a todos, salieron 18 de bloques anteriores, y están arreglados. **Los brazos cruzados sobre el pecho**
+  tienen receta común (`cruzadosEnPecho`, en `70-coreografias.js`): cada mano en el hombro contrario y el antebrazo izquierdo
+  por encima y por delante del derecho (los ejes, a 9 cm), dicho todo en el tórax: vale de pie, tumbado o cabeza abajo. De
+  camino (`cruzandoEnPecho`) las manos llegan por delante y el brazo de abajo se coloca antes que el de arriba.
+- **La silla** (`silla`, y `sillas` en la `pista`). «Una mesa o una silla, por si necesita apoyarse» es una silla: la tienen
+  todos en casa, y está en lo que la app da por hecho que hay («¿Qué tiene en casa?»). Va a su lado, a mano; no la toca.
+- **La columna sin demora** (`columnaSinDemora`). «La vida» lleva la columna 0,08 s detrás de la pelvis. En las subidas rápidas
+  de cadera la espalda pasa de arqueada a recta en menos de medio segundo con las manos clavadas y los codos estirados, y con
+  esa demora los hombros quedaban hasta 3 cm fuera de alcance de las manos (se soltaban del suelo). Con la clave, no hay demora.
+- **Encajar varios números a la vez** (`encaja`, en `7j`). `busca` halla un número; cuando son varios y dependen unos de otros
+  —la cadera que gira en la plancha arcoíris con los codos y las puntas de los pies en su sitio: dónde va la pelvis, cuánto
+  gira y cuánto se dobla la columna, nueve números— se da la lista de errores (el hombro, a un brazo del codo; los dos a la
+  misma altura; las piernas, estiradas…) y se encaja por mínimos cuadrados, cada etapa desde la anterior (de golpe se va a
+  otra solución).
+- **Lo que no se puede con los pies y las manos quietos.** Con los codos y las puntas de los pies clavados, la cadera no baja
+  sin más: el cuerpo ya es una recta. En la arcoíris baja porque los hombros se van 2 cm hacia los pies (el brazo gira sobre
+  el codo). Y en la V invertida sobre los antebrazos, sin andar con los pies, la cadera sube hasta medio metro y no más: más
+  cerrada, los hombros se hunden detrás de los codos y la cabeza da en el suelo.
+- **La mano que deja de estar apoyada** (`apoyadaYLibre`). De una mano apoyada (dicha en el mundo: la palma y los dedos) a
+  otra suelta, el motor mezcla las dos maneras de decirla; si la suelta de partida mira al revés que la apoyada, a media
+  mezcla pasa por cero y la mano se da la vuelta en un cuadro (las yemas, 25 cm). La apoyada lleva además el giro de
+  antebrazo y la muñeca que la dejan casi igual estando suelta (se encajan). Y que el codo doble hacia donde pide la mano:
+  con los dedos hacia la cabeza, hacia los pies.
+- **El motor saca la mano del muslo, y eso puede dar un tirón.** Si de camino la muñeca corta el tronco o roza un muslo, el
+  Director la aparta, y al acabar de apartarla el brazo se estira o salta de golpe (el codo, 14 cm en un cuadro; las yemas,
+  30). No se arregla en el destino sino en el camino: una postura de paso que rodee (la mano va a la rodilla por fuera del
+  muslo; de la espalda al costado, rodeando la cintura: `brazosPuestos`, con una curva).
+- **El codo que cambia de lado sin que nadie lo vea.** De un brazo doblado a otro doblado, si en medio los dos huesos se
+  alinean, el codo sale por el otro lado: la postura de paso tiene que doblar ya hacia donde doblará la siguiente.
+- **Correr con los brazos puestos** (`7h`: `brazosPuestos`). La vuelta de la carrera es la misma, y en cada postura los brazos
+  van de como los lleva el generador a donde se dice (al frente con las manos juntas, a la espalda) según un peso que cambia
+  con el tiempo: la repetición son los dos tramos seguidos. **`{ rep: t }` no corta una repetición que ya va**: entre dos pasos
+  seguidos que son la repetición, sigue dando vueltas; así que los brazos se sueltan cuando acaba el texto en castellano, y en
+  los demás idiomas un poco antes o después (como las dos pasadas del skipping hacia atrás).
+- **El gusano** (`uve`). De doblado con las manos en el suelo a la plancha manda el ángulo de la cadera, que se abre con lo
+  que avanzan las manos (de 30° a 180°); el cuerpo entero gira sobre el tobillo hasta dejar estirado el brazo que más pide.
+  Con los pies, lo mismo al revés: manda el pie de atrás de los que pisan, y la pierna que adelanta se dobla.
+- **El gateo Spiderman.** La rodilla llega a su mano con el pie junto a la cadera (la cadera va a 30 cm del suelo: el muslo
+  sale hacia delante y la espinilla vuelve hacia atrás). Con la mano y el pie quietos mientras el cuerpo pasa, el paso sale
+  de ahí: 36 cm, que es lo que la mano que pisa delante tarda en quedar bajo su hombro.
+- **Las manos juntas con los brazos estirados, y desde dónde se mira** (el leñador sin peso). Con las manos juntas, los dos
+  brazos solo llegan estirados si las manos van en el plano medio del tórax (a 48 cm de los hombros, los codos a 163°): a un
+  lado de él, uno llega recto y el otro doblado 50°, y arriba el antebrazo le rozaba la frente (1,6 cm dentro: lo dice
+  `pruebas/manocabeza.js`, que hay que pasar a cada bloque). Adónde apuntan lo pone el giro del tronco. Y la cámara, del lado
+  contrario al que suben las manos: desde el suyo, arriba los brazos le tapan la cara. Como hace las dos diagonales, lleva una
+  vista desde cada lado: cada una enseña limpia una de las dos.
+- **De un lado y después del otro** (Jerome, 29-11-2026, por la posición tándem: «que si no solo trabaja un lado»). Lo que se
+  hace de un lado se enseña también del otro, lo diga o no la ficha: el tándem cambia de pie y el leñador hace las dos
+  diagonales (baja, cambia de lado por abajo y sube hacia el otro). Queda de un solo lado la plancha lateral contra la pared:
+  para apoyar el otro antebrazo tendría que darse la vuelta, y desde sus dos cámaras se le vería de espaldas (está por decidir).
+- **Las piernas juntas son las zapatillas tocándose** (unos 10,8 cm de eje a eje; las espinillas, 12). En el encogimiento en el
+  banco iban cerradas 4,5° y una zapatilla se metía 3,7 cm en la otra: desde las dos vistas del vídeo no se veía (una tapa a la
+  otra), y lo dijo la cuenta de las piernas (`piernas.js`, herramientas), que también hay que pasar a cada bloque.
+- **Lo que queda sin tocar.** En el salto con la rodilla al pecho, cada mano cambia de sitio dos veces en medio segundo y
+  quiere girar de 21° a 27° en un cuadro (el motor reparte lo que pasa de 20°): con las palmas dichas giraba más (46°).
+
 ## El material (`50-material.js`)
 
 `barra` (con discos; `z: true`, la barra Z; `una: 'i'`, la lleva una mano por el centro; `almohadilla: true`, con un rulo de goma
@@ -989,8 +1055,12 @@ El material del bloque 18:
   (cada huella aparece cuando se pisa; las de las vueltas anteriores, siempre), rayas: [{ en, ancho, largo }], marcas: n |
   [[cm, x, radio, 'piedra' | 'raiz'], …] (piedrecillas, que se repiten cada `periodo`), cuesta (grados: una rampa cuesta abajo,
   con `alto`), cajas: [[cm, x, largo, ancho, alto], …] (unos obstáculos que pasan con el suelo y tapan lo que les queda
-  detrás) }`. No guarda nada de un cuadro a otro: dónde está el suelo sale de entre qué dos posturas va. Sin `av` se queda
-  quieta: vale para pintar una raya en la arena (el cangrejo).
+  detrás), sillas: [[cm, x, rumbo], …] (bloque 21: unas sillas que pasan con el suelo, una por vuelta; lejos por detrás se
+  desvanecen, que si no se verían flotando sobre el mar del fondo) }`. No guarda nada de un cuadro a otro: dónde está el suelo
+  sale de entre qué dos posturas va. Sin `av` se queda quieta: vale para pintar una raya en la arena (el cangrejo).
+- `silla` (bloque 21): una silla de casa, de madera (el asiento, dos listones de respaldo y cuatro patas). `{ en: [x, z],
+  rumbo (hacia dónde mira el asiento), alto (45: el del asiento), ancho (40), fondo (40), respaldo (88: hasta dónde llega) }`.
+  Es el apoyo «por si hace falta» de los equilibrios y de los paseos de pantorrilla: va a su lado, a mano, y no la toca.
 - `escalera`: unos peldaños macizos, el último más hondo (el rellano). `{ en: [x, z] (su pie: por donde empieza el primer
   peldaño), sentido (1: sube hacia +z; −1, hacia −z), n (cuántos, con el rellano), huella (28), contra (17), ancho (110),
   rellano (80), baranda (−1 | 1: a qué lado, en x), altoBaranda (86, por encima de la línea de los cantos), madera }`. Cada
@@ -1106,6 +1176,8 @@ piernas y brazos rectos y clavados que se doblaban de paso (66) y tramos que no 
 | `dobla-rep` | en la repetición, lo que cualquier rodilla o codo se doblan de paso de más sobre sus dos puntas | 45° |
 | `enlace` | lo que se aparta el final de un tramo del principio del siguiente (o de la postura en la que se queda) | 1,5 cm |
 | `cabeza-barra`, `cabeza-barra-vida` | lo que una barra, un tubo o un cable se meten en la cabeza (antes, 2,5 y 3,5) | 1,5 cm |
+| `antebrazo-pasa` (bloque 21) | las veces que, con los dos antebrazos cruzados en X, uno pasa al otro lado del otro de un cuadro al siguiente | ninguna |
+| `antebrazos-dentro` (bloque 21) | cruzados en X, lo que un antebrazo se mete en el otro (los ejes de los dos y el radio de la sección que se dibuja: `anteEnAnte`, en `20-figura.js`) | 2,5 cm |
 
 ## Las manos y los muslos (`60-director.js`, `20-figura.js`)
 

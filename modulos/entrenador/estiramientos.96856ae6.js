@@ -130,10 +130,13 @@
     })();
 
     /* las tijeras de brazos: de pie, levanta los brazos al frente a la altura de los hombros y los cruza; después lleva los codos hacia
-       atrás y aprieta los omóplatos */
+       atrás y aprieta los omóplatos.
+       (29-11-2026, bloque 21) El brazo derecho cruza por encima del izquierdo, y se cruzan más cerca de las muñecas (el antebrazo es ahí
+       más fino): los ejes de los dos antebrazos quedan a 10 cm. Antes las muñecas iban a 4 cm de altura una de otra y los antebrazos se
+       cruzaban por la mitad, uno a través del otro (los ejes, a 1,2 cm) */
     COREO['tijeras-brazos-omoplatos'] = (function () {
       var mano = { tipo: 'suelta', palma: [0, -1, 0] };
-      var x = sobre(BASE, { bi: aTorax(-9, HY - 3, 45, [1, -0.5, 0]), bd: { a: [9, HY + 1, 43.5], en: 'torax', polo: [-1, -0.5, 0] }, m: mano, hom: [0, 2] });
+      var x = sobre(BASE, { bi: aTorax(-5, HY - 7.5, 45, [1, -0.5, 0]), bd: { a: [5, HY + 5, 44], en: 'torax', polo: [-1, -0.5, 0] }, m: mano, hom: [0, 2] });
       var r = sobre(BASE, { b: aTorax(26, HY - 3, 9, [0.7, -0.15, -1]), m: mano, hom: [0, -3.6], col: [-3, 0, 0] });
       return {
         vista: [[30, 14], [150, 26]], rastro: 'manos', esfuerzo: [0], clavos: T2,
@@ -202,13 +205,22 @@
       /* (29-11-2026, bloque 20) detrás de la espalda, el antebrazo derecho va por detrás del izquierdo (6,5 cm más atrás) y algo más
          alto: iban los dos pegados a la espalda, a 3,5 cm de altura uno de otro, y por el camino un antebrazo atravesaba al otro
          cuatro veces (los ejes, a 0,1 cm) */
-      var t = sobre(BASE, { bi: aTorax(-9, HY - 28, -11.5, [1, -0.4, -0.7]), bd: { a: [9, HY - 23, -18], en: 'torax', polo: [-1, -0.4, -0.7] }, m: SUELTA, hom: [0, -2] });
+      /* (29-11-2026, bloque 21) y llegan por orden: primero el izquierdo, a su sitio (t1: el derecho espera detrás de la cadera), y
+         después el derecho, que pasa por detrás de él y se queda detrás (su muñeca, a 9 cm del eje del antebrazo izquierdo: la mano
+         llega al codo contrario). Los dos a la vez, la muñeca derecha se metía en el antebrazo izquierdo por el camino (5,1 cm) y
+         acababa dentro de él, junto al codo (a 2,6 cm de su eje). Las palmas van dichas (colgando, hacia el muslo; detrás, hacia la espalda): sin decirlas, la mano quería
+         girar de golpe al doblarse el codo detrás del cuerpo (hasta 46° en un cuadro) */
+      var CUELGA = { tipo: 'suelta', palma: [-1, 0, 0] }, A_LA_ESPALDA = { tipo: 'suelta', palma: [0, 0.2, 1] };
+      var de2 = sobre(BASE, { b: aLosLados(8), m: CUELGA });
+      var t = sobre(BASE, { bi: aTorax(-9, HY - 28, -11.5, [1, -0.4, -0.7]), bd: { a: [5, HY - 23, -23.5], en: 'torax', polo: [-1, -0.4, -0.7] }, m: A_LA_ESPALDA, hom: [0, -2] });
+      var t1 = sobre(t, { bd: { a: [-24, HY - 41, -19], en: 'torax', polo: [-1, -0.2, -0.7] }, md: { tipo: 'suelta', palma: [0.6, 0, 0.8] }, hom: { i: [0, -2], d: [0, -1] } });
       return {
         vista: [[64, 10], [150, 14]], isometrico: 'w4', clavos: T2, zoom: 0.9,
-        posturas: { de: DE, w0: en(-8, 40, 0), w1: en(6, 42, 2.6), w2: en(20, 40, -2.6), w3: en(34, 33, 2.6), w4: en(47, 13, 0), t: t }, inicio: 'de', encuadra: ['de', 'w4'],
+        posturas: { de: DE, de2: de2, w0: en(-8, 40, 0), w1: en(6, 42, 2.6), w2: en(20, 40, -2.6), w3: en(34, 33, 2.6), w4: en(47, 13, 0), t1: t1, t: t }, inicio: 'de', encuadra: ['de', 'w4'],
         pasos: [{ sec: [['de', 0.6], ['w0', 1.7, 'suave']], desde: 'de' },
                 { sec: [['w1', 0.7, 'suave'], ['w2', 0.7, 'suave'], ['w3', 0.7, 'suave'], ['w4', 0.8, 'suave'], ['w4', 2.4], ['w3', 0.8, 'suave'], ['w2', 0.7, 'suave'], ['w1', 0.7, 'suave'], ['w0', 0.7, 'suave']], desde: 'w0' },
-                { sec: [['de', 1.3, 'suave'], ['t', 2.0, 'suave']], desde: 'w0' }]
+                /* de las manos en alto a colgar, con el giro de siempre (de); y ya colgando, la misma postura con la palma dicha (de2) */
+                { sec: [['de', 1.2, 'suave'], ['de2', 0.08], ['t1', 0.95, 'entra'], ['t', 1.07, 'sale']], desde: 'w0' }]
       };
     })();
 
@@ -690,12 +702,15 @@
       /* el brazo izquierdo, por encima y por delante del derecho: los antebrazos se cruzan a 10 cm uno de otro; las manos, sobre el hombro contrario */
       var b = sobre(base, { bi: aTorax(-17, HY + 1, 16.5, [0.2, -0.45, 1]), bd: { a: [17, HY - 8.5, 12.5], en: 'torax', polo: [-0.2, -0.9, 1] }, mi: { tipo: 'suelta', palma: [0.5, 0, -0.87] }, md: { tipo: 'suelta', palma: [-0.5, 0, -0.87] },
         hom: [0, 4], col: [10, 0, 0], cab: [8, 0, 0] });
+      /* (29-11-2026, bloque 21) el brazo derecho se coloca primero y el izquierdo, que entre tanto sube por delante, se le pone encima
+         (m1): los dos a la vez, la muñeca derecha pasaba por dentro del antebrazo izquierdo, junto al codo (3,3 cm) */
+      var m1 = sobre(base, { bi: aTorax(12, HY - 4, 29, [1, -0.8, -0.1]), mi: m.mi, bd: b.bd, md: b.md, hom: [0, 3], col: [7.5, 0, 0], cab: [6, 0, 0] });
       return {
         vista: [[28, 14], [150, 22]], isometrico: 'b', clavos: T2,
-        posturas: { s: s, t: t, m: m, b: b }, inicio: 's', encuadra: ['s', 't'],
+        posturas: { s: s, t: t, m: m, m1: m1, b: b }, inicio: 's', encuadra: ['s', 't'],
         /* (29-11-2026, bloque 20) al relajar, los brazos se descruzan por donde vinieron (m, por delante del pecho) y bajan a los muslos:
            derechos del abrazo a los muslos, un antebrazo atravesaba al otro (los ejes, a 0,0 cm) */
-        pasos: [{ sec: [['s', 0.6], ['t', 1.8, 'suave']], desde: 's' }, { sec: [['m', 1.0, 'entra'], ['b', 1.3, 'sale']], desde: 't' }, { sec: [['b', 2.2], ['m', 0.9, 'entra'], ['s', 1.2, 'sale']], desde: 'b' }]
+        pasos: [{ sec: [['s', 0.6], ['t', 1.8, 'suave']], desde: 's' }, { sec: [['m', 1.0, 'entra'], ['m1', 0.55, 'lineal'], ['b', 0.75, 'sale']], desde: 't' }, { sec: [['b', 2.2], ['m1', 0.5, 'entra'], ['m', 0.45, 'lineal'], ['s', 1.15, 'sale']], desde: 'b' }]
       };
     })();
 

@@ -13,11 +13,12 @@
         DE_PIE = N.DE_PIE, EN_SUELO = N.EN_SUELO, HOMBRO = N.HOMBRO, PIE = N.PIE, PIES_PUNTA = N.PIES_PUNTA, PRONO = N.PRONO, RAD = N.RAD,
         SUELTA = N.SUELTA, SUPINO = N.SUPINO, SUPINO_SUELO = N.SUPINO_SUELO, TOB_PUNTA = N.TOB_PUNTA, V = N.V, aLocal = N.aLocal,
         aUnBrazo = N.aUnBrazo, abre = N.abre, aplicar = N.aplicar, apoyada = N.apoyada, arco = N.arco, bajaSube = N.bajaSube, busca = N.busca,
-        cabezaAPlano = N.cabezaAPlano, colgando = N.colgando, conAgarre = N.conAgarre, cuelga = N.cuelga, deTalon = N.deTalon, el = N.el,
-        entre = N.entre, estirado = N.estirado, flexion = N.flexion, flexionG = N.flexionG, huecoPelota = N.huecoPelota, inclinado = N.inclinado,
-        largo = N.largo, manoHacia = N.manoHacia, mas = N.mas, menos = N.menos, miraBarra = N.miraBarra, pelotaContra = N.pelotaContra,
-        plano = N.plano, por = N.por, punto = N.punto, quieto = N.quieto, reflejo = N.reflejo, resolver = N.resolver, sobre = N.sobre,
-        tabla = N.tabla, tablaAlta = N.tablaAlta, troncoAPlano = N.troncoAPlano, une = N.une, unidad = N.unidad, zapaAPlano = N.zapaAPlano;
+        cabezaAPlano = N.cabezaAPlano, colgando = N.colgando, conAgarre = N.conAgarre, cruzadosEnPecho = N.cruzadosEnPecho, cuelga = N.cuelga,
+        deTalon = N.deTalon, el = N.el, entre = N.entre, estirado = N.estirado, flexion = N.flexion, flexionG = N.flexionG,
+        huecoPelota = N.huecoPelota, inclinado = N.inclinado, largo = N.largo, manoHacia = N.manoHacia, mas = N.mas, menos = N.menos,
+        miraBarra = N.miraBarra, pelotaContra = N.pelotaContra, plano = N.plano, por = N.por, punto = N.punto, quieto = N.quieto,
+        reflejo = N.reflejo, resolver = N.resolver, sobre = N.sobre, tabla = N.tabla, tablaAlta = N.tablaAlta, troncoAPlano = N.troncoAPlano,
+        une = N.une, unidad = N.unidad, zapaAPlano = N.zapaAPlano;
   /* ───────────────────────── las coreografías: CON CINTA DE SUSPENSIÓN, FITBALL, DISCO, BALÓN MEDICINAL, ANILLAS Y RUEDA (bloque 15) ─────────────────────────
      Las mismas reglas que en 70-coreografias.js: cada una sale de los pasos verificados de su ficha y no añade técnica
      que la ficha no diga. Son de todos los grupos, y lo que tienen en común es el material (50-material.js): el disco y
@@ -356,14 +357,13 @@
       var d = unidad(dir), k = busca(function (x) { return aPelota(sobre(P, { pel: mas(P.pel, por(d, x)) }), piezas, C); }, 0, lo == null ? -8 : lo, hi == null ? 8 : hi);
       return sobre(P, { pel: mas(P.pel, por(d, k)) });
     }
-    var CRUZ = { a: [-7, 11, 13.5], en: 'torax', polo: [1, -0.7, 0.3] };
 
     /* el crunch en fitball: sentado en la pelota con los pies firmes en el suelo, se desliza hasta que la zona lumbar queda apoyada en
        lo alto; con las manos cruzadas sobre el pecho sube la cabeza, los hombros y el pecho; hace una pausa y vuelve despacio.
        La cadera no se mueve: queda en la cara de delante de la pelota, a 22° de la cima, y la espalda se arquea sobre ella */
     COREO['crunch-fitball'] = (function () {
       var C = [0, RF, 0], FI = 22 * RAD, dir = [0, Math.cos(FI), Math.sin(FI)];
-      var a = posada({ pel: mas(C, por(dir, RF + 11)), giro: [0, -68, 0], col: [-30, 0, 0], cab: [10, 0, 0], p: { suelo: [14, 53], abre: 8, polo: [0.25, 1, 0.3] }, b: CRUZ, m: SUELTA }, TRONCO, C, dir);
+      var a = posada(cruzadosEnPecho({ pel: mas(C, por(dir, RF + 11)), giro: [0, -68, 0], col: [-30, 0, 0], cab: [10, 0, 0], p: { suelo: [14, 53], abre: 8, polo: [0.25, 1, 0.3] } }), TRONCO, C, dir);
       return {
         vista: [74, [30, 32]], picado: 12, rastro: 'hombros', esfuerzo: [0, 1], clavos: T2,
         material: [pelota({ en: [0, 0] })],

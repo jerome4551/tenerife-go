@@ -18,6 +18,8 @@
    · video(T, id, pasos): el vídeo como se ve, cuadro a cuadro (30 por segundo), con la vida (respira, se balancea, llega por
      partes): lo que una mano se mete en un muslo, quieto y en cualquier cuadro, y lo que cambia de un cuadro al siguiente lo que el
      Director la aparta (no puede dar tirones); y la cabeza contra los cilindros del material, también cuadro a cuadro.
+     Y (bloque 21, 29-11-2026) los dos antebrazos (T.anteEnAnte): mientras se cruzan en X, lo que uno se mete en el otro
+     (antebrazos-dentro) y las veces que uno pasa al otro lado del otro de un cuadro al siguiente (antebrazo-pasa).
    juzga(m, v) dice qué se sale de LIMITES. Lo usa tools/auditar_entrenador.js (sección 1).
 
    El suelo es y = 0; las paredes, las del material ('pared'); los bancos planos, su tapa. Lo demás (un escalón, un cajón, la silla)
@@ -269,7 +271,7 @@ function video(T, id, pasos, fps) {
      ven; y la mano tal como sale antes de que el Director la frene (sinGolpe) */
   let crudo = null; const sg0 = d.sinGolpe;
   if (sg0) d.sinGolpe = function (E, dt) { crudo = E; return sg0.call(this, E, dt); };
-  let H = [];
+  let H = [], antX = null;      /* antX: los dos antebrazos, en el cuadro de antes (anteEnAnte) */
   const sube = (c, v, donde) => { if (!R[c] || v > R[c][0]) R[c] = [r1(v), donde]; };
   const cierra = () => {
     for (let n = 1; n < H.length; n++) {
@@ -309,6 +311,7 @@ function video(T, id, pasos, fps) {
     else if (a && a.sec) { if (deCerca || !d.E) { d.aPostura(a.desde || d.inicio, 0); d.cuadro(0.001, true); } d.aSecuencia(a.sec, a.desde); }
     else d.aPostura(typeof a === 'string' ? a : d.inicio, deCerca ? 0 : 0.7);
     let ant = null, dentro = 0;
+    if (deCerca) antX = null;
     /* la repetición se mira entera dos veces, dure lo que dure el texto del paso: el empalme del final con el principio también es vídeo */
     for (let n = 0, N = Math.round((d.modo === 'rep' ? Math.max(dur, 2 * d.T + 0.5) : dur) / DT); n < N; n++) {
       barra = 1e9; crudo = null; const Ev = d.cuadro(DT, false); R.cuadros++;
@@ -317,6 +320,15 @@ function video(T, id, pasos, fps) {
       dentro = d.modo === 'rep' && d.w >= 1 ? dentro + 1 : 0;
       H.push({ E: Ev, P: puntosDe(Ev), W: MIEMBROS.map(m => doblez(Ev, m[0], m[1])), donde, rep: dentro > 8, freno: { i: crudo ? giroMano(crudo, Ev, 'i') : 0, d: crudo ? giroMano(crudo, Ev, 'd') : 0 } });
       for (const k of ['i', 'd']) sube('rodilla-reves-vida', reves(T, Ev, k), 'rodilla ' + k + ' · ' + donde);
+      /* (29-11-2026, bloque 21) un antebrazo no atraviesa al otro: mientras se cruzan en X (el punto en que más se acercan cae dentro de
+         los dos, no en una punta: las manos juntas no cuentan), lo que uno se mete en el otro; y si de un cuadro al siguiente cambia
+         cuál de los dos pasa por delante, es que uno ha pasado a través del otro (cuántas veces, y la primera) */
+      const ax = T.anteEnAnte(Ev);
+      if (ax.enX) {
+        sube('antebrazos-dentro', ax.dentro, 's ' + ax.s.toFixed(2) + ', t ' + ax.t.toFixed(2) + ', los ejes a ' + r1(ax.d) + ' cm · ' + donde);
+        if (antX && antX.enX && antX.lado * ax.lado < 0 && Math.abs(antX.lado - ax.lado) < 12) R['antebrazo-pasa'] = [(R['antebrazo-pasa'] || [0])[0] + 1, (R['antebrazo-pasa'] || [0, donde])[1]];
+      }
+      antX = ax;
       for (const k of ['i', 'd']) {
         ap[k] = sub(ult.E[k].mun, ult.E0[k].mun);
         if (ant) { const s = lar(sub(ap[k], ant[k])) / DT; if (s > R.tiron[0]) R.tiron = [r1(s), 'mano ' + k + ' · ' + donde]; }
@@ -349,7 +361,8 @@ const LIMITES = {
   'pelota-cuerpo': -1.5, 'pelota-mano': -3.0, 'pelota-posada': 1.5,
   'rodilla-reves': 1.0, 'rodilla-reves-vida': 1.0, 'lado': 1.5, 'pico': 0,
   'dobla-clavado': 6, 'dobla-rep-libre': 30, 'dobla-rep-viaja': 20, 'dobla-rep': 45, 'enlace': 1.5,
-  'mano-gira': 21, 'mano-gira-rep': 45
+  'mano-gira': 21, 'mano-gira-rep': 45,
+  'antebrazo-pasa': 0, 'antebrazos-dentro': 2.5
 };
 /* lo que se sale: [{ que, v, donde }] */
 function juzga(m, v) {
@@ -379,7 +392,8 @@ const NOMBRE = {
   'dobla-rep-viaja': 'en la repetición, el pie o la mano clavados que viajan con el miembro recto en las dos puntas lo doblan de paso (grados)',
   'dobla-rep': 'en la repetición, una rodilla o un codo se doblan de paso mucho más que en sus dos puntas (grados): falta una postura',
   'enlace': 'un tramo no acaba donde empieza lo siguiente (cm): da un tirón',
-  'mano-gira': 'una mano gira de golpe (grados en un cuadro, en el vídeo)', 'mano-gira-rep': 'en la repetición, una mano da un giro que el Director tiene que frenar (grados)'
+  'mano-gira': 'una mano gira de golpe (grados en un cuadro, en el vídeo)', 'mano-gira-rep': 'en la repetición, una mano da un giro que el Director tiene que frenar (grados)',
+  'antebrazo-pasa': 'un antebrazo pasa a través del otro (veces, en el vídeo)', 'antebrazos-dentro': 'un antebrazo, dentro del otro mientras se cruzan en X (cm, en el vídeo)'
 };
 module.exports = { carga, mide, video, juzga, cabezaBarra, pintado, enPelota, ctxDe, director, tramosDe, quietasDe, LIMITES, NOMBRE };
 

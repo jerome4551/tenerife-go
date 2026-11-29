@@ -12,11 +12,12 @@
     var ALTO = N.ALTO, ALTO_MUN = N.ALTO_MUN, BANCO_DETRAS = N.BANCO_DETRAS, BRAZO = N.BRAZO, COREO = N.COREO, D = N.D, EN_BARRA = N.EN_BARRA,
         EN_SUELO = N.EN_SUELO, PIE = N.PIE, PLANA_PARED = N.PLANA_PARED, PRONO = N.PRONO, PUNO = N.PUNO, RAD = N.RAD, SUELTA = N.SUELTA,
         SUPINO_SUELO = N.SUPINO_SUELO, aLosLados = N.aLosLados, abre = N.abre, aplicar = N.aplicar, apoyada = N.apoyada, bajaSube = N.bajaSube,
-        bajoZapa = N.bajoZapa, baseEjes = N.baseEjes, busca = N.busca, colgando = N.colgando, conAgarre = N.conAgarre, deTalon = N.deTalon,
-        el = N.el, enPunta = N.enPunta, enSuMuslo = N.enSuMuslo, enSusMuslos = N.enSusMuslos, entre = N.entre, estirado = N.estirado,
-        inclinado = N.inclinado, largo = N.largo, lejos = N.lejos, manoHacia = N.manoHacia, mas = N.mas, menos = N.menos, n1 = N.n1, n2 = N.n2,
-        plano = N.plano, por = N.por, porArco = N.porArco, punto = N.punto, puntoEnMuslo = N.puntoEnMuslo, refleja = N.refleja, reflejo = N.reflejo,
-        resolver = N.resolver, sinParte = N.sinParte, sobre = N.sobre, unidad = N.unidad;
+        bajoZapa = N.bajoZapa, baseEjes = N.baseEjes, busca = N.busca, colgando = N.colgando, conAgarre = N.conAgarre,
+        cruzadosEnPecho = N.cruzadosEnPecho, deTalon = N.deTalon, el = N.el, enPunta = N.enPunta, enSuMuslo = N.enSuMuslo,
+        enSusMuslos = N.enSusMuslos, entre = N.entre, estirado = N.estirado, inclinado = N.inclinado, largo = N.largo, lejos = N.lejos,
+        manoHacia = N.manoHacia, mas = N.mas, menos = N.menos, n1 = N.n1, n2 = N.n2, plano = N.plano, por = N.por, porArco = N.porArco,
+        punto = N.punto, puntoEnMuslo = N.puntoEnMuslo, refleja = N.refleja, reflejo = N.reflejo, resolver = N.resolver, sinParte = N.sinParte,
+        sobre = N.sobre, unidad = N.unidad;
   /* ───────────────────────── las coreografías: CUÁDRICEPS (bloque 9) ─────────────────────────
      Las mismas reglas que en 70-coreografias.js: cada una sale de los pasos verificados de su ficha y no añade técnica
      que la ficha no diga. Van por familias: las sentadillas sobre los dos pies (con mancuernas, con barra, con apoyo, en la
@@ -31,8 +32,9 @@
     /* agachado sobre los dos pies: la cadera a «y» del suelo y «z» por detrás de los tobillos, el tronco «inc» grados hacia delante y la
        cabeza mirando al frente */
     function agachado(pies, y, z, inc, extra) { return sobre({ pel: [0, y, z], giro: [0, inc, 0], cab: [-inc * 0.85, 0, 0], p: pies }, extra || {}); }
-    /* los brazos cruzados sobre el pecho y las manos detrás de la cabeza (como en el bloque 1) */
-    var CRUZ = { a: [-7, 11, 13.5], en: 'torax', polo: [1, -0.7, 0.3] }, NUCA = { a: [8, 37, -8], en: 'torax', polo: [1, 0.2, 0.15] };
+    /* las manos detrás de la cabeza (como en el bloque 1). Los brazos cruzados sobre el pecho son los de 70-coreografias.js
+       (cruzadosEnPecho; 29-11-2026: antes, los dos antebrazos en X en un mismo plano, uno a través del otro) */
+    var NUCA = { a: [8, 37, -8], en: 'torax', polo: [1, 0.2, 0.15] };
 
     /* un pie en el aire, mirando «g» grados hacia fuera y con la punta algo caída (el izquierdo; el derecho, con −g) */
     function alAire(g, cae) { var c = cae == null ? 0.14 : cae, k = Math.sqrt(1 - c * c), t = g * RAD; return { punta: [k * Math.sin(t), -c, k * Math.cos(t)], arriba: [c * Math.sin(t), k, c * Math.cos(t)] }; }
@@ -173,10 +175,13 @@
 
     /* frontal, con barra: la barra, en lo alto del pecho, sobre la parte delantera de los hombros, sujeta con los brazos cruzados (cada
        mano encima de la barra, junto al hombro contrario; los codos, altos y al frente); la cabeza y la espalda rectas y las puntas de los
-       pies un poco hacia fuera; baja despacio hasta que los muslos quedan paralelos al suelo y vuelve despacio arriba */
+       pies un poco hacia fuera; baja despacio hasta que los muslos quedan paralelos al suelo y vuelve despacio arriba.
+       (29-11-2026, bloque 21) El antebrazo izquierdo va por encima del derecho: su codo, más alto, y el del derecho, a la altura del
+       hombro (los ejes de los dos antebrazos, a 9 cm donde se cruzan). Antes los dos codos iban casi a la misma altura y un antebrazo
+       atravesaba al otro (los ejes, a 3,7 cm) */
     COREO['sentadilla-frontal-barra'] = (function () {
       var pies = { suelo: [20, 0], abre: 13, polo: [0.34, 0.1, 1] }, M = { tipo: 'plana', prono: 90 };
-      var brazos = { bi: { a: [-12, 26.6, 11.5], en: 'torax', polo: [0.3, 0.35, 1] }, bd: { a: [12, 24.4, 11.5], en: 'torax', polo: [-0.3, 0.1, 1] }, m: M };
+      var brazos = { bi: { a: [-12, 26.6, 11.5], en: 'torax', polo: [0.25, 0.55, 0.8] }, bd: { a: [12, 24.4, 11.5], en: 'torax', polo: [-0.25, -0.15, 0.97] }, m: M };
       var a = sobre(brazos, { pel: [0, altoCon(10), 0], p: pies }), b = agachado(pies, 45.5, -20, 22, sobre(brazos, { col: [-3, 0, 0] }));
       return {
         vista: [50, 90], rastro: 'pel', esfuerzo: [2], clavos: T2, material: [['barra', { ancla: 'torax', en: [0, 22.5, 10.8] }]],
@@ -322,10 +327,10 @@
        levanta hasta quedar de pie; y vuelve a sentarse despacio y con control. La silla: el asiento, de 38 cm, y el respaldo, de 46 */
     COREO['sentarse-levantarse-pie-adelantado'] = (function () {
       var LR = 46, ZH = -11, ZS = ZH + 10.6, atras = { suelo: [-10, ZS + 33], abre: 4, polo: [-0.1, 0.6, 1] }, delante = { suelo: [10, ZS + 47], abre: 4, polo: [0.1, 0.6, 1] };
-      var base = { b: CRUZ, m: SUELTA, pi: delante, pd: atras };
-      var s = sobre(base, { pel: [0, 55, ZS], giro: [0, -1, 0], cab: [1, 0, 0] });
-      var l = sobre(base, { pel: [0, 58.5, ZS + 9], giro: [0, 38, 0], col: [3, 0, 0], cab: [-31, 0, 0] });
-      var a = sobre(base, { pel: [0, altoCon(8.5), ZS + 39] });
+      var base = { pi: delante, pd: atras };
+      var s = cruzadosEnPecho(sobre(base, { pel: [0, 55, ZS], giro: [0, -1, 0], cab: [1, 0, 0] }));
+      var l = cruzadosEnPecho(sobre(base, { pel: [0, 58.5, ZS + 9], giro: [0, 38, 0], col: [3, 0, 0], cab: [-31, 0, 0] }));
+      var a = cruzadosEnPecho(sobre(base, { pel: [0, altoCon(8.5), ZS + 39] }));
       return {
         vista: [66, 24], rastro: 'pel', clavos: T2,
         material: [['banco', { en: [0, ZH - (38 + LR) / 2 + 38], rumbo: 180, largo: 38 + LR, respaldo: 85 }], ['pared', { z: ZH - LR * Math.cos(85 * RAD) - 4.2, normal: [0, 0, 1], ancho: 150 }]],
@@ -494,7 +499,7 @@
     /* el curl nórdico inverso: de rodillas, con los brazos cruzados sobre el pecho y el tronco erguido; con la cadera estirada y el tronco
        rígido (de las rodillas a la cabeza, una línea), se inclina despacio hacia atrás doblando las rodillas; y las estira para volver */
     COREO['curl-nordico-inverso'] = (function () {
-      var en = function (g) { return sobre(DE_RODILLAS, { pel: [0, 5.5 + 40 * Math.cos(g * RAD), -40 * Math.sin(g * RAD)], giro: [0, -g, 0], cab: [g * 0.25, 0, 0], b: CRUZ, m: SUELTA }); };
+      var en = function (g) { return cruzadosEnPecho(sobre(DE_RODILLAS, { pel: [0, 5.5 + 40 * Math.cos(g * RAD), -40 * Math.sin(g * RAD)], giro: [0, -g, 0], cab: [g * 0.25, 0, 0] })); };
       var posturas = { k: en(0), e: en(34) }, baja = porArco(posturas, 'ke', posturas.k, posturas.e, 'e', 2, 2.7, K_ROD, T2), sube = porArco(posturas, 'ek', posturas.e, posturas.k, 'k', 2, 1.9, K_ROD, T2);
       var pausa = [['e', 0.35, null, T2]], arriba = [['k', 0.5, null, T2]];
       return {

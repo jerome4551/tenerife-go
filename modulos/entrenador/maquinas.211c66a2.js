@@ -12,11 +12,11 @@
     var ALTO = N.ALTO, C = N.C, COREO = N.COREO, D = N.D, EN_BARRA = N.EN_BARRA, EN_BARRA_SUP = N.EN_BARRA_SUP, HOMBRO = N.HOMBRO, M_COL = N.M_COL,
         PIE = N.PIE, PL = N.PL, RAD = N.RAD, SUELTA = N.SUELTA, aLocal = N.aLocal, aLosLados = N.aLosLados, abre = N.abre, aplicar = N.aplicar,
         bajaSube = N.bajaSube, bancoDe = N.bancoDe, busca = N.busca, clavar = N.clavar, clavo = N.clavo, colgando = N.colgando,
-        conAgarre = N.conAgarre, cuelga = N.cuelga, deTalon = N.deTalon, el = N.el, enSusMuslos = N.enSusMuslos, entre = N.entre,
-        estirado = N.estirado, flexion = N.flexion, inclinado = N.inclinado, largo = N.largo, lejos = N.lejos, mas = N.mas, menos = N.menos,
-        mezcla = N.mezcla, plano = N.plano, por = N.por, porArco = N.porArco, punto = N.punto, quieto = N.quieto, reflejo = N.reflejo,
-        resolver = N.resolver, sentadoEnRespaldo = N.sentadoEnRespaldo, silla5 = N.silla5, sobre = N.sobre, tumbadoEn = N.tumbadoEn,
-        unidad = N.unidad;
+        conAgarre = N.conAgarre, cruzadosEnPecho = N.cruzadosEnPecho, cuelga = N.cuelga, deTalon = N.deTalon, el = N.el, enSusMuslos = N.enSusMuslos,
+        entre = N.entre, estirado = N.estirado, flexion = N.flexion, inclinado = N.inclinado, largo = N.largo, lejos = N.lejos, mas = N.mas,
+        menos = N.menos, mezcla = N.mezcla, plano = N.plano, por = N.por, porArco = N.porArco, punto = N.punto, quieto = N.quieto,
+        reflejo = N.reflejo, resolver = N.resolver, sentadoEnRespaldo = N.sentadoEnRespaldo, silla5 = N.silla5, sobre = N.sobre,
+        tumbadoEn = N.tumbadoEn, unidad = N.unidad;
   /* ───────────────────────── las coreografías: EN MÁQUINA Y EN MULTIPOWER (bloque 14) ─────────────────────────
      Las mismas reglas que en 70-coreografias.js: cada una sale de los pasos verificados de su ficha y no añade técnica
      que la ficha no diga. Son de todos los grupos, y lo que tienen en común es la máquina (50-material.js, «maquina»):
@@ -383,8 +383,8 @@
        (la cadera gira sobre ellas) y, cerca de la horizontal, dobla la cadera sobre la almohadilla hasta que el tronco queda casi vertical
        hacia abajo; para subir, extiende primero la cadera y, en la horizontal, dobla las rodillas */
     COREO['elevacion-gluteo-isquio'] = (function () {
-      var YA = 100, A = [9, YA, -40], K = [YA, -2], CRUZ = { a: [-7, 11, 13.5], en: 'torax', polo: [1, -0.7, 0.3] }, PIE_G = { punta: [0, -1, 0], arriba: [0, 0, 1] };
-      var en = function (alfa, cadera, cab) { var h = mas([0, K[0], K[1]], por(dir(alfa), D.muslo)); return { pel: h, giro: [0, 90 - alfa + cadera, 0], cab: [cab || 0, 0, 0], p: { a: A, polo: [0, -1, 0.5] }, t: PIE_G, b: CRUZ, m: SUELTA }; };
+      var YA = 100, A = [9, YA, -40], K = [YA, -2], PIE_G = { punta: [0, -1, 0], arriba: [0, 0, 1] };
+      var en = function (alfa, cadera, cab) { var h = mas([0, K[0], K[1]], por(dir(alfa), D.muslo)); return cruzadosEnPecho({ pel: h, giro: [0, 90 - alfa + cadera, 0], cab: [cab || 0, 0, 0], p: { a: A, polo: [0, -1, 0.5] }, t: PIE_G }); };
       var P = { a: en(90, 0), h: en(4, 0, -14), v: en(4, 78, -6) };
       var sube = porArco(P, 'u', P.h, P.a, 'a', 3, 2.0, K), baja = porArco(P, 'd', P.a, P.h, 'h', 3, 2.3, K), vuelve = porArco(P, 'w', P.h, P.a, 'a', 3, 2.3, K);
       return {

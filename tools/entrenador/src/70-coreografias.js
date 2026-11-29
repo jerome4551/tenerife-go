@@ -255,6 +255,33 @@
     return sobre(P, c);
   }
 
+  /* ══════════ los brazos, cruzados sobre el pecho (29-11-2026, bloque 21) ══════════
+     Cada mano, en el hombro contrario; el antebrazo izquierdo, por encima y por delante del derecho: sus ejes quedan a 9 cm y uno no
+     se mete en el otro. Todo va dicho en el tórax, así que vale de pie, sentado, tumbado, boca abajo o cabeza abajo. (Es la receta de
+     la rotación de tronco de pie y de los equilibrios de los bloques 17 y 19, que la tenían dicha para estar de pie. Los primeros
+     bloques cruzaban los brazos con las dos muñecas en un mismo sitio reflejado: los dos antebrazos en X en un mismo plano, uno a
+     través del otro. Se veía al mirarlo, y ninguna medida lo decía: ahora lo mide anteEnAnte, 20-figura.js.)
+       cruzadosEnPecho(P)     la postura P con los brazos cruzados
+       cruzandoEnPecho(P, f)  de camino. f = 0 (o nada): los dos antebrazos por delante del pecho, sin cruzar. f = 1: el derecho, ya en
+                              su sitio, y el izquierdo, aún delante. Para cruzarlos se pasa por 0 y por 1; para soltarlos, al revés:
+                              el derecho llega primero y el izquierdo se le pone encima (los dos a la vez, la muñeca derecha pasaba
+                              por dentro del antebrazo izquierdo, junto al codo: 4,6 cm) */
+  var CRUZ_I = { a: [-16, D.hombroY - 1.5, 15.5], en: 'torax', polo: [0.25, -0.6, 1] }, CRUZ_D = { a: [16, D.hombroY - 10.5, 12], en: 'torax', polo: [-0.25, -1, 0.9] };
+  var CRUZ_ANTE = { a: [13, D.hombroY - 15, 29], en: 'torax', polo: [1, -0.8, -0.1] }, CRUZ_SUELTA = { tipo: 'suelta', prono: 30 };
+  /* mientras el derecho se coloca, el izquierdo sube por delante hasta la altura del pecho: desde ahí se le pone encima sin rozarlo */
+  var CRUZ_ANTE_ALTO = { a: [12, D.hombroY - 5, 28], en: 'torax', polo: [1, -0.8, -0.1] };
+  function cruzManos(Q, lados) {
+    var Bt = resolver(Q).Bt, w = function (v) { return aplicar(Bt, v); }, c = {};
+    if (lados.indexOf('i') >= 0) c.mi = manoHacia(Q, 'i', w([-0.8, 0.5, -0.33]), w([0.4, 0, -0.92]), 'suelta', 30);
+    if (lados.indexOf('d') >= 0) c.md = manoHacia(Q, 'd', w([0.8, 0.5, -0.33]), w([-0.4, 0, -0.92]), 'suelta', 30);
+    return sobre(Q, c);
+  }
+  function cruzadosEnPecho(P) { return cruzManos(sobre(P, { bi: CRUZ_I, bd: CRUZ_D, hom: P.hom || [0, 2] }), 'id'); }
+  function cruzandoEnPecho(P, f) {
+    if (!f) return sobre(P, { b: CRUZ_ANTE, m: CRUZ_SUELTA });
+    return cruzManos(sobre(P, { bi: CRUZ_ANTE_ALTO, mi: CRUZ_SUELTA, bd: CRUZ_D, hom: P.hom || [0, 2] }), 'd');
+  }
+
   /* ══════════ CUÁDRICEPS ══════════ */
   (function () {
     var pies = { suelo: [14, 0], abre: 14, polo: [0.32, 0.1, 1] };
@@ -317,8 +344,9 @@
       rep: subeBaja('r1', 'p1').concat(subeBaja('r2', 'q1')),
       pasos: ['a', 'rep', 'rep']
     };
-    /* contra la pared: la espalda resbala por ella */
-    var cruz = { a: [-7, 11, 13.5], en: 'torax', polo: [1, -0.7, 0.3] };
+    /* contra la pared: la espalda resbala por ella.
+       (29-11-2026, bloque 21) Los brazos se cruzan de verdad, uno por delante del otro (cruzadosEnPecho): antes iban los dos antebrazos
+       en X en un mismo plano, uno a través del otro. Llegan por delante (m) y el derecho se coloca primero (m1) */
     /* mientras la espalda baja por la pared, los pies se separan de ella de uno en uno, por el aire: primero el izquierdo (w1, y queda
        plantado: w2) y después el derecho (w3). Los tobillos van clavados a ese camino: ningún pie atraviesa el suelo */
     var cerca = { suelo: [10, 8], abre: 4 }, lejos = { suelo: [11, 39], abre: 4, polo: [0.1, 0.4, 1] }, PIE_AIRE_S = { punta: [0, -0.34, 0.94], arriba: [0, 0.94, 0.34] };
@@ -330,10 +358,11 @@
         w2: { pel: [0, 67, -1], pi: lejos, pd: reflejo(cerca) },
         w3: { pel: [0, 56, -1], pi: lejos, pd: { a: [-10.5, 20, 25], polo: [-0.1, 0.3, 1] }, td: PIE_AIRE_S },
         b: { pel: [0, 46, -1], p: lejos },
-        c: { pel: [0, 46, -1], p: lejos, b: cruz, m: SUELTA }
+        m: cruzandoEnPecho({ pel: [0, 46, -1], p: lejos }), m1: cruzandoEnPecho({ pel: [0, 46, -1], p: lejos }, 1),
+        c: cruzadosEnPecho({ pel: [0, 46, -1], p: lejos })
       },
       inicio: 'b', encuadra: ['a'],
-      pasos: [{ sec: [['a', 0.5], ['w1', 0.5, 'entra'], ['w2', 0.6, 'sale'], ['w3', 0.6, 'entra'], ['b', 0.6, 'sale']], desde: 'a' }, 'b', { sec: [['c', 0.9, 'suave']], desde: 'b' }]
+      pasos: [{ sec: [['a', 0.5], ['w1', 0.5, 'entra'], ['w2', 0.6, 'sale'], ['w3', 0.6, 'entra'], ['b', 0.6, 'sale']], desde: 'a' }, 'b', { sec: [['m', 0.6, 'entra'], ['m1', 0.45, 'lineal'], ['c', 0.55, 'sale']], desde: 'b' }]
     };
     /* con salto: en el aire no hay nada clavado.
        (22-11-2026) Los brazos, atrás, se dicen por detrás de verdad (e negativo: el brazo, 30° por detrás del tronco, y el codo doblado
@@ -468,8 +497,10 @@
 
   /* ══════════ PANTORRILLAS ══════════ */
   (function () {
+    /* (29-11-2026, bloque 21) «sujétese si lo necesita al respaldo de una silla»: la silla, a su derecha (del lado de lejos de la cámara),
+       un paso por delante y con el respaldo a mano. No la toca */
     COREO['elevacion-talones-de-pie'] = {
-      vista: [90, 36], rastro: 'tli', esfuerzo: [0, 1], clavos: ['ti', 'td'],
+      vista: [90, 36], rastro: 'tli', esfuerzo: [0, 1], clavos: ['ti', 'td'], material: [['silla', { en: [-62, 24], rumbo: -90 }]],
       posturas: {
         a: { p: { suelo: [17, 0], abre: 4 } },
         b: { pel: [0, PIE + 6, 8], p: { suelo: [17, 0], abre: 4, talon: 42 } }

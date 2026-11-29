@@ -13,11 +13,11 @@
         EN_SUELO = N.EN_SUELO, PIE = N.PIE, PIES_PUNTA = N.PIES_PUNTA, RAD = N.RAD, SUELTA = N.SUELTA, SUPINO_SUELO = N.SUPINO_SUELO,
         TOB_PUNTA = N.TOB_PUNTA, V = N.V, aLocal = N.aLocal, aLosLados = N.aLosLados, aUnBrazo = N.aUnBrazo, abre = N.abre, aplicar = N.aplicar,
         apoyada = N.apoyada, arco = N.arco, bajoZapa = N.bajoZapa, baseDe = N.baseDe, baseEjes = N.baseEjes, busca = N.busca,
-        cabezaAPlano = N.cabezaAPlano, colgando = N.colgando, conAgarre = N.conAgarre, curva = N.curva, el = N.el, entre = N.entre,
-        estirado = N.estirado, flexion = N.flexion, girar = N.girar, giroX = N.giroX, giroY = N.giroY, inclinado = N.inclinado, largo = N.largo,
-        lejos = N.lejos, linea = N.linea, mas = N.mas, menos = N.menos, mezcla = N.mezcla, plano = N.plano, por = N.por, punto = N.punto,
-        refleja = N.refleja, reflejo = N.reflejo, resolver = N.resolver, signo = N.signo, sinParte = N.sinParte, sobre = N.sobre, tabla = N.tabla,
-        tablaAlta = N.tablaAlta, troncoAPlano = N.troncoAPlano, unidad = N.unidad;
+        cabezaAPlano = N.cabezaAPlano, colgando = N.colgando, conAgarre = N.conAgarre, cruzadosEnPecho = N.cruzadosEnPecho, curva = N.curva,
+        el = N.el, entre = N.entre, estirado = N.estirado, flexion = N.flexion, girar = N.girar, giroX = N.giroX, giroY = N.giroY,
+        inclinado = N.inclinado, largo = N.largo, lejos = N.lejos, linea = N.linea, mas = N.mas, menos = N.menos, mezcla = N.mezcla, plano = N.plano,
+        por = N.por, punto = N.punto, refleja = N.refleja, reflejo = N.reflejo, resolver = N.resolver, signo = N.signo, sinParte = N.sinParte,
+        sobre = N.sobre, tabla = N.tabla, tablaAlta = N.tablaAlta, troncoAPlano = N.troncoAPlano, unidad = N.unidad;
   /* ───────────────────────── las coreografías: ABDOMEN Y LUMBARES (bloque 12) ─────────────────────────
      Las mismas reglas que en 70-coreografias.js: cada una sale de los pasos verificados de su ficha y no añade técnica
      que la ficha no diga. Van por familias: las planchas sobre las manos (alta, con toque de hombro, arriba y abajo y con
@@ -761,8 +761,9 @@
       };
     })();
 
-    /* ══════════════════════════════ EN BANCO, CON LOS PIES BAJO LOS RODILLOS ══════════════════════════════ */
-    var CRUZ = { a: [-7, 11, 13.5], en: 'torax', polo: [1, -0.7, 0.3] };
+    /* ══════════════════════════════ EN BANCO, CON LOS PIES BAJO LOS RODILLOS ══════════════════════════════
+       (29-11-2026, bloque 21) Los brazos cruzados sobre el pecho son los de 70-coreografias.js (cruzadosEnPecho): uno por delante del
+       otro. Antes iban los dos antebrazos en X en un mismo plano, uno a través del otro */
 
     /* el crunch en banco declinado: boca arriba en un banco declinado (20°: la cabeza, más baja que la cadera), con las rodillas sobre el
        rodillo de arriba, los pies sujetos bajo el de abajo y los brazos cruzados sobre el pecho; sube el tronco despacio enrollando la
@@ -772,7 +773,7 @@
       var DEC = 20, H = 58, LA = 30, LAR = 122, ZB = 2, s = Math.sin(DEC * RAD), c = Math.cos(DEC * RAD);
       var zh = ZB + LAR / 2 - LA, sup = function (d) { return [0, H - d * s, zh - d * c]; }, n = [0, c, -s];         /* la bisagra y el respaldo, cuesta abajo */
       var pel = mas(sup(7), por(n, 11.5)), K = [10, H + 7.4, zh + LA + 1.5], T = [10, K[1] - 36.2, K[2] - 11.5];
-      var a = { pel: pel, giro: [0, -90 - DEC, 0], cab: [0, 0, 0], b: CRUZ, m: SUELTA, p: { a: T, polo: menos(K, mezcla([10, pel[1], pel[2]], T, 0.5)) }, t: { tob: 2 } };
+      var a = cruzadosEnPecho({ pel: pel, giro: [0, -90 - DEC, 0], cab: [0, 0, 0], p: { a: T, polo: menos(K, mezcla([10, pel[1], pel[2]], T, 0.5)) }, t: { tob: 2 } });
       var b = sobre(a, { col: [38, 0, 0] });
       var loc = function (z) { return -(z - ZB); };
       return {
@@ -790,7 +791,7 @@
        la horizontal */
     COREO['hiperextension-lumbar'] = (function () {
       var H = 90, ZP = 10, pel = [0, H + 11.5, ZP], T = [10, H + 8.2, ZP - 77.4];
-      var con = function (g, cab) { return { pel: pel, giro: [0, 90 + g, 0], cab: [cab, 0, 0], b: CRUZ, m: SUELTA, p: { a: T, polo: [0, -1, 0.1] }, t: { punta: [0, -0.94, -0.34], arriba: [0, 0.34, -0.94] } }; };
+      var con = function (g, cab) { return cruzadosEnPecho({ pel: pel, giro: [0, 90 + g, 0], cab: [cab, 0, 0], p: { a: T, polo: [0, -1, 0.1] }, t: { punta: [0, -0.94, -0.34], arriba: [0, 0.34, -0.94] } }); };
       var ZC = ZP - 26;                               /* el cojín: de ZP − 48 a ZP − 4 */
       return {
         vista: [[-68, 8], [-126, 16]], rastro: 'hombros', esfuerzo: [0, 1], clavos: T2,

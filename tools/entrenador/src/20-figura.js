@@ -703,6 +703,35 @@
     });
     return max;
   }
+  /* (29-11-2026, bloque 21) LOS DOS ANTEBRAZOS, uno contra otro: para que ninguno atraviese al otro. Sus ejes (del codo a la muñeca), el
+     punto de cada uno más cercano al otro y, ahí, lo que mide cada antebrazo hacia el otro (el radio de la sección que se dibuja,
+     CUERPO.ante, sin lo poco que se corre su centro). Devuelve:
+       d       lo que separa los dos ejes (cm)
+       s, t    dónde cae ese punto en el izquierdo y en el derecho (0, el codo; 1, la muñeca)
+       enX     si se cruzan en X: el punto cae dentro de los dos antebrazos (no en una punta: las manos juntas no son un cruce) y no
+               van paralelos
+       lado    de qué lado del derecho pasa el izquierdo (cm, con signo): si cambia de signo de un cuadro al siguiente mientras se
+               cruzan en X, uno ha pasado a través del otro
+       dentro  lo que uno se mete en el otro (> 0, dentro; 0, se tocan; < 0, lo que los separa)
+     Lo usa tools/entrenador/pruebas/contactos.js (video): «antebrazo-pasa» y «antebrazos-dentro» */
+  function anteEnAnte(E) {
+    var I = E.i, Dr = E.d, d1 = menos(I.mun, I.cod), d2 = menos(Dr.mun, Dr.cod), r = menos(I.cod, Dr.cod);
+    var a = punto(d1, d1), e = punto(d2, d2), f = punto(d2, r), c = punto(d1, r), b = punto(d1, d2), den = a * e - b * b;
+    var s = den > 1e-9 ? entre((b * f - c * e) / den, 0, 1) : 0, t = (b * s + f) / e;
+    if (t < 0) { t = 0; s = entre(-c / a, 0, 1); } else if (t > 1) { t = 1; s = entre((b - c) / a, 0, 1); }
+    var u = menos(mas(I.cod, por(d1, s)), mas(Dr.cod, por(d2, t))), n = cruz(d1, d2), nn = largo(n) || 1, d = largo(u), S = CUERPO.ante.piel[0].s;
+    var hacia = d > 1e-6 ? por(u, 1 / d) : unidad(n, [0, 1, 0]);
+    /* el radio de la sección a «w» del antebrazo de L (0, el codo; 1, la muñeca), en la dirección «h» */
+    var radio = function (L, k, w, h) {
+      var x = w * D.antebrazo, i = 1, p, q, m, sa, sb, lat = por(unidad(cruz(L.lw, L.frenteAnte), [1, 0, 0]), k === 'i' ? -1 : 1), cx, cz, ro;
+      while (i < S.length - 1 && x > S[i][0]) i++;
+      p = S[i - 1]; q = S[i]; m = entre((x - p[0]) / ((q[0] - p[0]) || 1), 0, 1); sa = p[1] + (q[1] - p[1]) * m; sb = p[2] + (q[2] - p[2]) * m;
+      cx = punto(h, lat); cz = punto(h, L.frenteAnte); ro = Math.sqrt(cx * cx + cz * cz) || 1e-6; cx /= ro; cz /= ro;
+      return sa * sb / Math.sqrt(sb * sb * cx * cx + sa * sa * cz * cz);
+    };
+    return { d: d, s: s, t: t, lado: punto(u, n) / nn, enX: s > 0.03 && s < 0.97 && t > 0.03 && t < 0.97 && nn / Math.sqrt(a * e) > 0.2,
+             dentro: radio(I, 'i', s, por(hacia, -1)) + radio(Dr, 'd', t, hacia) - d };
+  }
   /* ── las manos no se meten en los muslos ──
      apartaMano(E, k): cuánto y hacia dónde hay que mover la muñeca k para que su mano (tal como se dibuja) salga de los dos muslos
      (su piel y, arriba, la pernera), y cómo de adentro está. Devuelve { v, c } o null si no toca ninguno:

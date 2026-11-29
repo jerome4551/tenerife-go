@@ -32,6 +32,9 @@
  *    · LO QUE SALTA, LO QUE SE DOBLA Y LO QUE GIRA DE GOLPE (22 de noviembre de 2026), en el vídeo cuadro a cuadro: las rodillas no
  *      doblan hacia atrás; ninguna rodilla ni ningún codo cambian de lado, y nada cambia de sitio, de un cuadro al siguiente;
  *      la mano no gira de golpe; lo que va recto y clavado no se dobla de paso; y los tramos enlazan;
+ *    · UN ANTEBRAZO NO ATRAVIESA AL OTRO (29 de noviembre de 2026, bloque 21), en el vídeo cuadro a cuadro: mientras los dos antebrazos se
+ *      cruzan en X, ninguno pasa al otro lado del otro de un cuadro al siguiente, ni se mete en él más de 2,5 cm (anteEnAnte, en
+ *      20-figura.js: los ejes de los dos y el radio de la sección que se dibuja). Las manos juntas no son un cruce;
  *    · los gestos del presentador (saluda, la visera, «¡vamos!», el consejo, el pulgar…): sus posturas
  *      existen, ninguna mano levantada se sale del cuadro y ninguna va más deprisa de lo que se ve;
  *    · la voz: con las voces que enseña un iPhone (las «Eloquence», robóticas), un PC o un Android,
@@ -283,6 +286,14 @@ const huella = pasos => crypto.createHash('sha256').update(pasos.join('\n'), 'ut
   ok(!deC('dobla-clavado', 'dobla-rep-viaja', 'dobla-rep-libre', 'dobla-rep').length, 'lo recto no se dobla de paso: la pierna o el brazo clavados que van rectos en las dos posturas de un tramo no se doblan más de ' + CT.LIMITES['dobla-clavado'] + '° por el camino; y en la repetición, lo clavado que viaja, ni ' +
     CT.LIMITES['dobla-rep-viaja'] + '°, lo libre, ni ' + CT.LIMITES['dobla-rep-libre'] + '°, y nada se dobla de paso ' + CT.LIMITES['dobla-rep'] + '° más que en sus dos puntas (lo que se dobla tanto lo dice una postura)',
     deC('dobla-clavado', 'dobla-rep-viaja', 'dobla-rep-libre', 'dobla-rep').slice(0, 6));
+  /* UN ANTEBRAZO NO ATRAVIESA AL OTRO (bloque 21, 29 de noviembre de 2026). Los brazos cruzados sobre el pecho de los primeros bloques
+     iban con los dos antebrazos en X en un mismo plano, uno a través del otro; y en seis vídeos de los bloques 16, 17 y 19, al cruzar
+     los brazos o al cambiar de lado, un antebrazo pasaba a través del otro. Se veía al mirarlo y ninguna medida lo decía. Ahora, en el
+     vídeo cuadro a cuadro (contactos.js, video): mientras se cruzan en X (el punto en que más se acercan sus ejes cae dentro de los dos
+     antebrazos, no en una punta: las manos juntas, palma con palma o las dos en una mancuerna, no son un cruce), ni cambia de un cuadro al
+     siguiente cuál de los dos pasa por delante, ni uno se mete en el otro más de lo que cede la carne */
+  ok(!deC('antebrazo-pasa', 'antebrazos-dentro').length, 'un antebrazo no atraviesa al otro: en el vídeo, cuadro a cuadro, mientras los dos se cruzan en X ninguno pasa al otro lado del otro, ni se mete en él más de ' + String(CT.LIMITES['antebrazos-dentro']).replace('.', ',') + ' cm (el radio de cada uno donde se cruzan, menos lo que separa sus ejes)',
+    deC('antebrazo-pasa', 'antebrazos-dentro').slice(0, 6));
   ok(!deC('enlace').length, 'los tramos enlazan: donde acaba un tramo empieza el siguiente, y donde acaba una secuencia, la postura en la que se queda (ningún punto del cuerpo a más de ' + String(CT.LIMITES.enlace).replace('.', ',') + ' cm)', deC('enlace').slice(0, 6));
   /* LAS PELOTAS (bloque 15, 20 de noviembre de 2026). El fitball y el balón medicinal tampoco son suelo, pared ni banco: se espía
      Esfera.pon igual que Cilindro.pon y se mide cada pieza del cuerpo, tal como se dibuja, contra cada pelota que pinta el material

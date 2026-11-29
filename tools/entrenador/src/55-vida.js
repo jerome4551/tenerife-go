@@ -35,7 +35,7 @@
     var a = L[i - 1], b = L[i], u = b.t > a.t ? entre((t - a.t) / (b.t - a.t), 0, 1) : 1;
     return { B: mezclaBase(a.B, b.B, u), col: mezcla(a.col, b.col, u), cab: mezclaCab(a.cab, b.cab, u) };
   };
-  /* E: el esqueleto de este instante, aún sin clavar. o: { busto, esf, rep, dePie, habla, libres: { i, d }, sobreManos } */
+  /* E: el esqueleto de este instante, aún sin clavar. o: { busto, esf, rep, dePie, habla, libres: { i, d }, sobreManos, sinColumna } */
   Vida.prototype.paso = function (E, dt, o) {
     if (quieto()) return E;
     var S = E.S, yo = this, k;
@@ -51,7 +51,10 @@
       /* (sobreManos: quien anda sobre las manos se sostiene en ellas, y el tronco no va detrás de la cadera: con los brazos
          estirados y las manos clavadas, esa demora las dejaría fuera de alcance) */
       if (!o.sobreManos) B = this.hace(DEMORA.tronco).B;
-      col = this.hace(DEMORA.columna).col.slice(); cab = this.hace(DEMORA.cabeza).cab.slice();
+      /* (29-11-2026, bloque 21; sinColumna: la coreografía dice columnaSinDemora) y si además la espalda se arquea y se endereza deprisa
+         con las manos clavadas (la cadera que baja y sube rápido en plancha, sin doblar los codos), tampoco la columna: con ella
+         0,08 s por detrás, los hombros quedaban hasta 3 cm fuera de alcance de las manos */
+      col = o.sinColumna ? S.col.slice() : this.hace(DEMORA.columna).col.slice(); cab = this.hace(DEMORA.cabeza).cab.slice();
     }
     /* ── respira ── */
     this.fatiga += ((o.rep || o.esf > 0.3 ? 1 : 0) - this.fatiga) * (1 - Math.exp(-dt / (o.rep ? 12 : 7)));

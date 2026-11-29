@@ -13,9 +13,9 @@
         PLANA_PARED = N.PLANA_PARED, PRONO = N.PRONO, RAD = N.RAD, SUELTA = N.SUELTA, Z_BIS = N.Z_BIS, aDosBrazos = N.aDosBrazos,
         aLosLados = N.aLosLados, aUnBrazo = N.aUnBrazo, abre = N.abre, apoyada = N.apoyada, arco = N.arco, bajaSube = N.bajaSube, busca = N.busca,
         colgando = N.colgando, cruz = N.cruz, el = N.el, entre = N.entre, estirado = N.estirado, flexion = N.flexion, girar = N.girar,
-        inclinado = N.inclinado, largo = N.largo, lejos = N.lejos, linea = N.linea, mediaVuelta = N.mediaVuelta, menos = N.menos, plano = N.plano,
-        por = N.por, punto = N.punto, refleja = N.refleja, resolver = N.resolver, sobre = N.sobre, tabla = N.tabla, tablaAlta = N.tablaAlta,
-        une = N.une;
+        inclinado = N.inclinado, largo = N.largo, lejos = N.lejos, linea = N.linea, mas = N.mas, mediaVuelta = N.mediaVuelta, menos = N.menos,
+        plano = N.plano, por = N.por, punto = N.punto, refleja = N.refleja, resolver = N.resolver, sobre = N.sobre, tabla = N.tabla,
+        tablaAlta = N.tablaAlta, une = N.une, unidad = N.unidad;
   /* ───────────────────────── las coreografías: PECHO (bloque 2) ─────────────────────────
      Las mismas reglas que en 70-coreografias.js: cada una sale de los pasos verificados de su ficha y no añade técnica
      que la ficha no diga. Aquí van por familias (tumbado en un banco, las poleas, las flexiones…), con sus ayudas. */
@@ -165,17 +165,23 @@
       };
     })();
 
-    /* ── los pullover: tumbado, la carga baja en arco por detrás de la cabeza y vuelve sobre el pecho ── */
-    COREO['pullover-mancuerna'] = {
-      vista: [82, 142], picado: 14, rastro: 'manos', esfuerzo: [2], clavos: ['ti', 'td'],
-      material: [banco(0), ['mancuernas', { lado: 'i', dos: true }]],       /* una, entre las dos manos, en línea con los antebrazos */
-      posturas: {
-        a: tumbado(0, { b: { a: [4, 102.6, -8], polo: [1, -0.3, 0.6] }, m: NEUTRO }),       /* los codos, casi estirados (unos 20°), y así todo el arco */
-        b: tumbado(0, { b: { a: [5, 52, -61.6], polo: [1, 0.5, 0.3] }, m: NEUTRO })
-      },
-      rep: [['b', 1.9, 'freno'], ['b', 0.3], ['a', 1.5, 'empuje'], ['a', 0.4]],
-      pasos: ['a', 'rep', { rep: 2.2 }]
-    };
+    /* ── los pullover: tumbado, la carga baja en arco por detrás de la cabeza y vuelve sobre el pecho ──
+       (29-11-2026, bloque 21) A medio arco hay una postura (m): de arriba a abajo de un tirón, cada hueso gira por su arco y las muñecas,
+       que van a 4 cm del centro, se cruzaban a medio camino (hasta 1,6 cm al otro lado): un antebrazo atravesaba al otro junto a la
+       muñeca dos veces en cada repetición. Con ella cada muñeca sigue en su lado todo el arco */
+    COREO['pullover-mancuerna'] = (function () {
+      var a = tumbado(0, { b: { a: [4, 102.6, -8], polo: [1, -0.3, 0.6] }, m: NEUTRO });       /* los codos, casi estirados (unos 20°), y así todo el arco */
+      var b = tumbado(0, { b: { a: [5, 52, -61.6], polo: [1, 0.5, 0.3] }, m: NEUTRO });
+      var h = resolver(a).i.hom, ra = menos(a.b.a, h), rb = menos(b.b.a, h), w = mas(h, por(unidad(mas(unidad(ra), unidad(rb))), (largo(ra) + largo(rb)) / 2));
+      var m = tumbado(0, { b: { a: [4.5, w[1], w[2]], polo: [1, 0.1, 0.45] }, m: NEUTRO });
+      return {
+        vista: [82, 142], picado: 14, rastro: 'manos', esfuerzo: [3, 4], clavos: ['ti', 'td'],
+        material: [banco(0), ['mancuernas', { lado: 'i', dos: true }]],       /* una, entre las dos manos, en línea con los antebrazos */
+        posturas: { a: a, m: m, b: b },
+        rep: [['m', 0.95, 'entra'], ['b', 0.95, 'sale'], ['b', 0.3], ['m', 0.75, 'entra'], ['a', 0.75, 'sale'], ['a', 0.4]],
+        pasos: ['a', 'rep', { rep: 2.2 }]
+      };
+    })();
     /* con barra: la cabeza, algo por fuera del banco; las manos, a unos 35 cm una de otra */
     COREO['pullover-barra-brazos-flexionados'] = (function () {
       var t = { pel: [0, 55, 12], giro: [0, -90, 0], p: { suelo: [17, 50], abre: 8, polo: [0.2, 1, 0.3] }, m: PRONO };

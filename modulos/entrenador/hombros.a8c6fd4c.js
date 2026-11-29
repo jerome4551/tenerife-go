@@ -10,9 +10,9 @@
   if (!T || typeof T._trozo !== 'function') return;
   T._trozo('hombros', function (N) {
     var ALTO = N.ALTO, ALTO_CANTO = N.ALTO_CANTO, ALTO_MUN = N.ALTO_MUN, BANCO_DETRAS = N.BANCO_DETRAS, BRAZO = N.BRAZO, COREO = N.COREO, D = N.D,
-        DE_PIE = N.DE_PIE, EN_SUELO = N.EN_SUELO, HOMBRO = N.HOMBRO, PIE = N.PIE, PIES_PUNTA = N.PIES_PUNTA, RAD = N.RAD, SUELTA = N.SUELTA,
-        TOB_PUNTA = N.TOB_PUNTA, V = N.V, aDosBrazos = N.aDosBrazos, aLosLados = N.aLosLados, aUnBrazo = N.aUnBrazo, abre = N.abre,
-        anteTronco = N.anteTronco, aplicar = N.aplicar, apoyada = N.apoyada, arco = N.arco, bajaSube = N.bajaSube, busca = N.busca,
+        DE_PIE = N.DE_PIE, Director = N.Director, EN_SUELO = N.EN_SUELO, HOMBRO = N.HOMBRO, PIE = N.PIE, PIES_PUNTA = N.PIES_PUNTA, RAD = N.RAD,
+        SUELTA = N.SUELTA, TOB_PUNTA = N.TOB_PUNTA, V = N.V, aDosBrazos = N.aDosBrazos, aLosLados = N.aLosLados, aUnBrazo = N.aUnBrazo,
+        abre = N.abre, anteTronco = N.anteTronco, aplicar = N.aplicar, apoyada = N.apoyada, arco = N.arco, bajaSube = N.bajaSube, busca = N.busca,
         cabezaAPlano = N.cabezaAPlano, colgando = N.colgando, conAgarre = N.conAgarre, cruz = N.cruz, cuelga = N.cuelga, el = N.el, entre = N.entre,
         estirado = N.estirado, flexion = N.flexion, girar = N.girar, inclinado = N.inclinado, largo = N.largo, lejos = N.lejos, mas = N.mas,
         menos = N.menos, miembroAPlano = N.miembroAPlano, pieSobreSuelo = N.pieSobreSuelo, por = N.por, punto = N.punto, quieto = N.quieto,
@@ -445,7 +445,10 @@
       var k = busca(function (x) { return largo(menos(resolver(paso(x)).i.hom, Rd)); }, BRAZO - 1.5, 0, 60);
       var g1 = conAgarre(sobre(paso(k), { mi: ASA_A(-1, 0.2), bd: aLosLados(14), md: SUELTA }), Rd, [0.3, -0.6, 0.7], 'bi');
       /* y hacia la otra: la mano izquierda ya lleva su asa, ante el pecho */
-      var g2 = conAgarre(sobre(refleja(paso(k)), { md: ASA_A(1, 0.2), bi: desdeHombro([-9, -10, 27], [0.5, -1, 0.1]), mi: ASA_A(-1, 0.3) }), Ri, [-0.3, -0.6, 0.7], 'bd');
+      /* (29-11-2026, bloque 21) el brazo izquierdo cruza por encima del derecho: su muñeca, más alta, y su codo, hacia fuera y no
+         hacia abajo; el derecho pasa por debajo. Antes las muñecas iban a 7 cm de altura una de otra con los dos codos hacia abajo, y
+         un antebrazo atravesaba al otro (los ejes, a 1,7 cm de camino y a 3,4 con los brazos cruzados) */
+      var g2 = conAgarre(sobre(refleja(paso(k)), { md: ASA_A(1, 0.2), bi: desdeHombro([-9, -6, 27], [1, -0.35, 0.2]), mi: ASA_A(-1, 0.3) }), Ri, [-0.3, -0.6, 0.7], 'bd');
       var hy = HOMBRO;
       return {
         vista: [0, [38, 16]], rastro: 'manos', esfuerzo: [0, 1], clavos: ['ti', 'td'],
@@ -453,7 +456,7 @@
                    ['polea', { en: [-X, ZPP], rumbo: -90, alto: HP, a: 'i', agarre: 'asa', reposo: Rd, reposoEn: ['s'], encuadre: 150 }]],
         posturas: {
           s: sobre(centro, { b: aLosLados(8), m: SUELTA }), g1: g1, g2: g2,
-          a: sobre(centro, { bi: { a: [-12, hy - 8, 31], polo: [1, -0.8, 0.2] }, bd: { a: [12, hy - 15, 33], polo: [-1, -0.8, 0.2] }, mi: ASA_A(-1, 0), md: ASA_A(1, 0) }),
+          a: sobre(centro, { bi: { a: [-12, hy - 5, 31], polo: [1, -0.35, 0.2] }, bd: { a: [12, hy - 17, 33], polo: [-1, -1.1, 0.2] }, mi: ASA_A(-1, 0), md: ASA_A(1, 0) }),
           b: sobre(centro, { hom: [0, -2.5], bi: { a: [D.hombroX + 50.4, hy - 3, -3], polo: [0.3, -0.4, -1] }, bd: { a: [-(D.hombroX + 50.4), hy - 3, -3], polo: [-0.3, -0.4, -1] }, mi: ASA_A(-0.4, 0.9), md: ASA_A(0.4, 0.9) })
         },
         inicio: 'a', encuadra: ['s', 'g1', 'g2'],
@@ -852,10 +855,14 @@
       var pies = { p: { suelo: [11, 0], abre: 7 } };
       var cruza = { a: [-27, D.hombroY - 2, 21.5], en: 'torax', polo: [0, -0.5, 1] };                      /* el izquierdo, cruzado ante el pecho */
       var sujeta = { a: [-5, 12, 25], en: 'torax', polo: [-0.6, -1, 0.2] };                                /* la mano derecha lo sujeta por encima del codo */
-      var c1 = sobre(pies, { hom: { i: [0, 2.2], d: [0, 0] }, bi: cruza, mi: { tipo: 'suelta' }, bd: aLosLados(10), md: SUELTA });
-      var h1 = sobre(pies, { hom: { i: [0, 2.6], d: [0, 0.5] }, bi: { a: [-28, D.hombroY - 2, 19.5], en: 'torax', polo: [0, -0.5, 1] }, mi: { tipo: 'suelta' },
+      /* (29-11-2026, bloque 21) las palmas van dichas: la del brazo que cuelga, hacia el muslo; la del que cruza, hacia el pecho. Sin
+         decirlas, la palma sale de la bisagra del codo, y con el brazo casi estirado, al subir a cruzarse y al bajar, la mano quería
+         girar de golpe (hasta 98° en un cuadro, cuatro veces: el Director lo frenaba) */
+      var CUELGA = { tipo: 'suelta', palma: [-1, 0, 0] }, AL_PECHO = { tipo: 'suelta', palma: [0.25, 0, -1] };
+      var c1 = sobre(pies, { hom: { i: [0, 2.2], d: [0, 0] }, bi: cruza, mi: AL_PECHO, bd: aLosLados(10), md: reflejo(CUELGA) });
+      var h1 = sobre(pies, { hom: { i: [0, 2.6], d: [0, 0.5] }, bi: { a: [-28, D.hombroY - 2, 19.5], en: 'torax', polo: [0, -0.5, 1] }, mi: AL_PECHO,
         bd: sujeta, md: { tipo: 'abierta', palma: [0.15, 0, -1], mun: 12 } });
-      var de = sobre(pies, { b: aLosLados(10), m: SUELTA });
+      var de = sobre(pies, { b: aLosLados(10), m: CUELGA });
       return {
         vista: [14, 58], isometrico: 'h1', clavos: ['ti', 'td'],
         posturas: { de: de, c1: c1, h1: h1, c2: refleja(c1), h2: refleja(h1) },

@@ -512,6 +512,37 @@
       yo.p[i * 2].pon(cam, [s * w, 0, z0 - l + 8], [s * w, h, z0 - l + 8], 2.4, lista, -4); yo.p[i * 2 + 1].pon(cam, [s * w, 0, z0 + l - 8], [s * w, h, z0 + l - 8], 2.4, lista, -4);
     });
   };
+  /* ── la silla (29-11-2026, bloque 21): una silla de casa, de madera: las cuatro patas, el asiento y el respaldo (los dos largueros, que
+     son las patas de atrás, y dos travesaños) ──
+     Es el apoyo que casi todo el mundo tiene en casa («por si necesita apoyarse»: Jerome, 29-11-2026: «todos la tienen»; una mesa es
+     más alta e incómoda). No tiene agarre: quien se sujeta a ella va con su postura.
+     SillaDib es el dibujo (lo usa también la pista, para las sillas que pasan con el suelo); MATERIAL.silla, una silla quieta.
+     o: { en: [x, z] (el centro del asiento), rumbo (hacia dónde mira quien se sentara en ella: 0, a +Z), alto (el del asiento: 45),
+     ancho (40), fondo (40), respaldo (hasta dónde sube: 88) } */
+  function SillaDib() {
+    var m = ['#dab173', M_COL.madera, M_COL.maderaS, M_COL.maderaS];
+    this.asiento = new Caja(m); this.trav = [new Caja(m), new Caja(m)];
+    this.patas = [0, 1, 2, 3].map(function () { return new Cilindro(M_COL.maderaS, 'rgba(255,255,255,.3)'); });
+  }
+  /* c: dónde está en el suelo el centro del asiento; op: cuánto se ve (de 0 a 1; si no se dice, del todo) */
+  SillaDib.prototype.pon = function (cam, c, o, lista, sesgo, op) {
+    var B = giroY(o.rumbo || 0), h = o.alto || 45, w = (o.ancho || 40) / 2, f = (o.fondo || 40) / 2, r = o.respaldo || 88, sg = sesgo || 0, yo = this;
+    var al = function (x, y, z) { return mas(c, aplicar(B, [x, y, z])); };
+    this.asiento.pon(cam, al(0, h - 1.8, 0), B, [2 * w, 3.6, 2 * f], lista, sg);
+    /* las patas de delante, hasta el asiento; las de atrás siguen hasta lo alto del respaldo, algo echadas hacia atrás */
+    this.patas[0].pon(cam, al(-w + 2, 0, f - 2), al(-w + 2, h - 3, f - 2), 1.9, lista, sg); this.patas[1].pon(cam, al(w - 2, 0, f - 2), al(w - 2, h - 3, f - 2), 1.9, lista, sg);
+    this.patas[2].pon(cam, al(-w + 2, 0, -f + 1), al(-w + 2, r, -f - 3), 1.9, lista, sg); this.patas[3].pon(cam, al(w - 2, 0, -f + 1), al(w - 2, r, -f - 3), 1.9, lista, sg);
+    [[r - 5, 9], [r - 22, 6]].forEach(function (q, i) { yo.trav[i].pon(cam, al(0, q[0], -f + 1 - 4 * q[0] / r), B, [2 * w - 4, q[1], 2.4], lista, sg); });
+    [this.asiento.g, this.trav[0].g, this.trav[1].g].concat(this.patas.map(function (q) { return q.g; })).forEach(function (g) { pon(g, 'opacity', op == null || op >= 0.99 ? '1' : n2(op)); });
+  };
+  MATERIAL.silla = function (esc, o) { this.o = o || {}; this.d = new SillaDib(); this.antes = true; };
+  MATERIAL.silla.prototype.colocar = function () {};
+  MATERIAL.silla.prototype.centro = function () { var o = this.o; return [o.en ? o.en[0] : 0, 0, o.en ? o.en[1] : 0]; };
+  MATERIAL.silla.prototype.extremos = function () {
+    var o = this.o, B = giroY(o.rumbo || 0), c = this.centro(), w = (o.ancho || 40) / 2, f = (o.fondo || 40) / 2, r = o.respaldo || 88;
+    return [[-w, 0, f], [w, 0, f], [-w, 0, -f], [w, 0, -f], [-w, r, -f - 3], [w, r, -f - 3]].map(function (q) { return mas(c, aplicar(B, q)); });
+  };
+  MATERIAL.silla.prototype.pintar = function (E, cam, lista) { this.d.pon(cam, this.centro(), this.o, lista, this.o.sesgo || 0); };
   /* ── el escalón o el cajón ── */
   MATERIAL.escalon = function (esc, o) {
     this.o = o || {}; this.c = new Caja(o.madera ? ['#dab173', M_COL.madera, M_COL.maderaS, M_COL.maderaS] : ['#4a5364', M_COL.hierro, M_COL.hierroS, M_COL.hierroS]);
@@ -589,7 +620,9 @@
      marcas: cuántas piedrecillas por tramo (9) o [[cm, x, radio, 'piedra' | 'raiz'], …], periodo (cm: cada cuánto se repiten; 300),
      ventana: [detrás, delante] (cm: hasta dónde se dibuja), cuesta: grados (cuesta abajo, hacia delante) y alto (a qué altura queda
      el suelo bajo la cadera: la cuesta es una rampa sobre el suelo de siempre), cajas: [[cm (dónde, en la pista), x, largo, ancho,
-     alto], …] (unos obstáculos pequeños, como cajas de zapatos, que pasan con el suelo) }
+     alto], …] (unos obstáculos pequeños, como cajas de zapatos, que pasan con el suelo), sillas: [[cm (dónde, en la pista), x, rumbo], …]
+     (bloque 21: una silla junto al camino, que pasa con el suelo; con una vuelta que se repite, hay una en cada vuelta: sale de junto a
+     una y se para junto a la siguiente) }
      La pista va a lo largo de Z y Jérôme corre hacia +Z (corriendo hacia −Z, lo corrido baja) */
   MATERIAL.pista = function (esc, o) {
     o = o || {}; this.o = o; this.esc = esc; this.g = crear('g'); this.antes = true; this.s = 0; this.tau = 0;
@@ -606,6 +639,8 @@
     }
     /* las cajas (unos obstáculos pequeños que pasan con el suelo): cada una, el cuerpo y su tapa */
     this.cj = (o.cajas || []).map(function () { return [new Caja(['#f4eee2', '#e2d8c4', '#c3b8a1', '#c3b8a1']), new Caja(['#3fc7ba', M_COL.agua, '#0e8a7e', '#0e8a7e'])]; });
+    /* las sillas (bloque 21): de cada una, tres dibujos (la de esta vuelta, la de antes y la siguiente) */
+    this.sl = (o.sillas || []).map(function () { return [new SillaDib(), new SillaDib(), new SillaDib()]; });
     this.mar = this.M.map(function (m) { return [crear('path', { fill: m.raiz ? 'none' : '#b89667', stroke: m.raiz ? '#8a6a44' : 'none', 'stroke-linecap': 'round' }, yo.g), crear('path', { fill: m.raiz ? 'none' : '#fff1d2', stroke: m.raiz ? '#b89667' : 'none', 'stroke-linecap': 'round' }, yo.g)]; });
   };
   /* un punto de la pista (x, a lo ancho; z, por delante de la cadera), en el mundo: sobre el suelo, o sobre la cuesta */
@@ -687,6 +722,21 @@
         yo.tapa.push({ min: [x - w / 2, 0, zz - l / 2], max: [x + w / 2, h, zz + l / 2], z: it.z });
         yo.cj[j][1].pon(cam, [x, h - 1.6, zz], BASE0, [w + 1.4, 3.6, l + 1.4], lista, -29.9, 'fondo');
         lista[lista.length - 1].z = it.z + 0.1;
+      });
+    }
+    /* las sillas: [c, x, rumbo] (c, por dónde va en la pista el centro de su asiento). Pasan con el suelo y aparecen y se van poco a
+       poco, como las piedras; con una vuelta que se repite, también las copias de las vueltas de al lado */
+    if (this.sl.length) {
+      var Ls = o.ciclo ? Math.abs(o.ciclo[0]) : 0;
+      (o.sillas || []).forEach(function (q, j) {
+        var zz = q[0] - s, kk, zk, opk;
+        if (Ls) zz = zz + Ls / 2 - Math.floor((zz + Ls / 2) / Ls) * Ls - Ls / 2;
+        for (kk = -1; kk <= 1; kk++) {
+          /* por detrás se va pronto (de 140 a 200 cm): más lejos, vista de frente, quedaría sobre el mar del decorado */
+          zk = zz + kk * Ls; opk = !Ls && kk ? 0 : entre((zk + 200) / 60, 0, 1) * entre((300 - zk) / 60, 0, 1);
+          if (opk <= 0.01) continue;
+          yo.sl[j][kk + 1].pon(cam, yo.pt(q[1] || 0, zk), { rumbo: q[2] || 0 }, lista, 0, opk);
+        }
       });
     }
   };

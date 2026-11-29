@@ -336,14 +336,13 @@
       var d = unidad(dir), k = busca(function (x) { return aPelota(sobre(P, { pel: mas(P.pel, por(d, x)) }), piezas, C); }, 0, lo == null ? -8 : lo, hi == null ? 8 : hi);
       return sobre(P, { pel: mas(P.pel, por(d, k)) });
     }
-    var CRUZ = { a: [-7, 11, 13.5], en: 'torax', polo: [1, -0.7, 0.3] };
 
     /* el crunch en fitball: sentado en la pelota con los pies firmes en el suelo, se desliza hasta que la zona lumbar queda apoyada en
        lo alto; con las manos cruzadas sobre el pecho sube la cabeza, los hombros y el pecho; hace una pausa y vuelve despacio.
        La cadera no se mueve: queda en la cara de delante de la pelota, a 22° de la cima, y la espalda se arquea sobre ella */
     COREO['crunch-fitball'] = (function () {
       var C = [0, RF, 0], FI = 22 * RAD, dir = [0, Math.cos(FI), Math.sin(FI)];
-      var a = posada({ pel: mas(C, por(dir, RF + 11)), giro: [0, -68, 0], col: [-30, 0, 0], cab: [10, 0, 0], p: { suelo: [14, 53], abre: 8, polo: [0.25, 1, 0.3] }, b: CRUZ, m: SUELTA }, TRONCO, C, dir);
+      var a = posada(cruzadosEnPecho({ pel: mas(C, por(dir, RF + 11)), giro: [0, -68, 0], col: [-30, 0, 0], cab: [10, 0, 0], p: { suelo: [14, 53], abre: 8, polo: [0.25, 1, 0.3] } }), TRONCO, C, dir);
       return {
         vista: [74, [30, 32]], picado: 12, rastro: 'hombros', esfuerzo: [0, 1], clavos: T2,
         material: [pelota({ en: [0, 0] })],

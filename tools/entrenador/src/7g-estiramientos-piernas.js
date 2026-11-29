@@ -127,16 +127,16 @@
 
     /* la rotación de tronco, con los brazos cruzados: de pie y erguido, cruza los brazos sobre el pecho (cada mano, en el hombro contrario;
        llegan por delante); gira desde la cintura para llevar el pecho hacia un lado, sin mover los pies; vuelve al centro y repite hacia
-       el otro. El brazo izquierdo, por encima del derecho: los antebrazos, a 9 cm uno de otro */
+       el otro. El brazo izquierdo, por encima del derecho: los antebrazos, a 9 cm uno de otro.
+       (29-11-2026, bloque 21) Es la receta común (70-coreografias.js), y al cruzarlos el derecho llega primero (m1): los dos a la vez,
+       la muñeca derecha pasaba por dentro del antebrazo izquierdo */
     COREO['rotacion-tronco-de-pie'] = (function () {
-      var m = sobre(BASE, { b: aTorax(13, HY - 15, 29, [1, -0.8, -0.1]), m: { tipo: 'suelta', prono: 30 } });
-      var x0 = sobre(BASE, { bi: aTorax(-16, HY - 1.5, 15.5, [0.25, -0.6, 1]), bd: { a: [16, HY - 10.5, 12], en: 'torax', polo: [-0.25, -1, 0.9] }, hom: [0, 2] });
-      var x = sobre(x0, { mi: manoHacia(x0, 'i', [-0.8, 0.5, -0.33], [0.4, 0, -0.92], 'suelta', 30), md: manoHacia(x0, 'd', [0.8, 0.5, -0.33], [-0.4, 0, -0.92], 'suelta', 30) });
+      var m = cruzandoEnPecho(BASE), m1 = cruzandoEnPecho(BASE, 1), x = cruzadosEnPecho(BASE);
       var g = sobre(x, { col: [0, 0, 46] }), g2 = sobre(x, { col: [0, 0, -46] });
       return {
         vista: [[16, 12], [-40, 16]], isometrico: 'g', clavos: T2,
-        posturas: { de: DE, m: m, x: x, g: g, g2: g2 }, inicio: 'de', encuadra: ['de'],
-        pasos: [{ sec: [['de', 0.5], ['m', 0.9, 'entra'], ['x', 1.0, 'sale']], desde: 'de' }, { sec: [['g', 1.9, 'suave']], desde: 'x' }, { sec: [['g', 0.5], ['x', 1.2, 'suave'], ['g2', 1.8, 'suave']], desde: 'g' }]
+        posturas: { de: DE, m: m, m1: m1, x: x, g: g, g2: g2 }, inicio: 'de', encuadra: ['de'],
+        pasos: [{ sec: [['de', 0.5], ['m', 0.75, 'entra'], ['m1', 0.5, 'lineal'], ['x', 0.65, 'sale']], desde: 'de' }, { sec: [['g', 1.9, 'suave']], desde: 'x' }, { sec: [['g', 0.5], ['x', 1.2, 'suave'], ['g2', 1.8, 'suave']], desde: 'g' }]
       };
     })();
 

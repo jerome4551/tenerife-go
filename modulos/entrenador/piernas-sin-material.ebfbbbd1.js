@@ -1,4 +1,4 @@
-/* modulos/entrenador/piernas-sin-material.<huella>.js — Jérôme, el entrenador: las coreografías de «piernas-sin-material» (48 ejercicios).
+/* modulos/entrenador/piernas-sin-material.<huella>.js — Jérôme, el entrenador: las coreografías de «piernas-sin-material» (50 ejercicios).
    Lo pide modulos/entrenador.js al abrir la ficha de uno de ellos (TG_ENTRENADOR.pedir); solo, no hace nada.
    <huella> son los 8 primeros caracteres del sha256 de este fichero: si cambia una coma, cambia el nombre, y cada
    motor pide los suyos. Recibe del motor lo que usa de él (N) y le devuelve las huellas de los pasos de sus fichas.
@@ -11,12 +11,12 @@
   T._trozo('piernas-sin-material', function (N) {
     var ALTO_MUN = N.ALTO_MUN, ANCHO = N.ANCHO, C = N.C, COREO = N.COREO, D = N.D, Director = N.Director, EN_SUELO = N.EN_SUELO,
         MATERIAL = N.MATERIAL, PIE = N.PIE, PIES_PUNTA = N.PIES_PUNTA, RAD = N.RAD, SUELTA = N.SUELTA, V = N.V, aLosLados = N.aLosLados,
-        aUnBrazo = N.aUnBrazo, abre = N.abre, activo = N.activo, apoyada = N.apoyada, arco = N.arco, bajaSube = N.bajaSube, busca = N.busca,
-        colgando = N.colgando, conAgarre = N.conAgarre, cruz = N.cruz, curva = N.curva, deTalon = N.deTalon, el = N.el, enSusMuslos = N.enSusMuslos,
-        entre = N.entre, estirado = N.estirado, flexion = N.flexion, inclinado = N.inclinado, largo = N.largo, lejos = N.lejos,
-        manoHacia = N.manoHacia, mas = N.mas, menos = N.menos, mezcla = N.mezcla, plano = N.plano, pon = N.pon, por = N.por, punto = N.punto,
-        quieto = N.quieto, refleja = N.refleja, reflejo = N.reflejo, resolver = N.resolver, sobre = N.sobre, tablaAlta = N.tablaAlta, une = N.une,
-        unidad = N.unidad;
+        aUnBrazo = N.aUnBrazo, abre = N.abre, activo = N.activo, aplicar = N.aplicar, apoyada = N.apoyada, arco = N.arco, bajaSube = N.bajaSube,
+        busca = N.busca, colgando = N.colgando, conAgarre = N.conAgarre, cruz = N.cruz, curva = N.curva, deTalon = N.deTalon, el = N.el,
+        enSusMuslos = N.enSusMuslos, entre = N.entre, estirado = N.estirado, flexion = N.flexion, inclinado = N.inclinado, largo = N.largo,
+        lejos = N.lejos, manoHacia = N.manoHacia, mas = N.mas, menos = N.menos, mezcla = N.mezcla, plano = N.plano, pon = N.pon, por = N.por,
+        punto = N.punto, quieto = N.quieto, refleja = N.refleja, reflejo = N.reflejo, resolver = N.resolver, sobre = N.sobre,
+        tablaAlta = N.tablaAlta, une = N.une, unidad = N.unidad;
   /* ───────────────────────── las coreografías: SIN MATERIAL, CUÁDRICEPS E ISQUIOTIBIALES (bloque 18) ─────────────────────────
      Las fichas de casa y de fuera que trabajan las piernas sin pedir nada (o un escalón, o una escalera): las carreras y sus
      ejercicios de técnica, las escaleras, las marchas, las sentadillas y los saltos. Las mismas reglas que en 70-coreografias.js:
@@ -1656,6 +1656,10 @@
     /* cuánto del gesto lleva en el instante t un paseo: 0 quieto, 1 andando (medio segundo para entrar y otro medio para salir) */
     function cuantoAnda(W, t) { return suave01((t - W.anda[0] + 0.3) / 0.6) * suave01((W.para - t) / 0.6); }
 
+    /* (29-11-2026, bloque 21) «una superficie estable, como una mesa o una silla, por si necesita apoyar una mano»: una silla, que es lo
+       que todos tienen en casa (Jerome: «la mesa es más alta e incómoda»). A su izquierda (del lado de lejos de la cámara), un paso por
+       delante y con el respaldo hacia él, a mano; no la toca. Pasa con el suelo: sale de junto a una y se para junto a la siguiente */
+    var SILLA_CERCA = [[30, 60, 90]];
     /* caminar de puntillas: cerca de una superficie estable, por si necesita apoyar una mano; y camina hacia delante de puntillas. Los
        talones no bajan en ningún momento del paseo: el pie cae sobre su parte de delante (30°), pisa (34°) y despega (42°) */
     var DE_PUNTILLAS = estilo(ANDA, {
@@ -1665,7 +1669,7 @@
     });
     COREO['caminar-de-puntillas'] = (function () {
       var W = paseo(DE_PUNTILLAS, 6.6);
-      return { vista: [[-72, 10], [-30, 13]], clavos: T2, zoom: 0.86, sinCuenta: true, rastro: 'tli', posturas: W.P, inicio: W.ini, rep: W.sec, material: [W.pista()], pasos: [W.ini, { rep: 0 }] };
+      return { vista: [[-72, 10], [-30, 13]], clavos: T2, zoom: 0.86, sinCuenta: true, rastro: 'tli', posturas: W.P, inicio: W.ini, rep: W.sec, material: [W.pista({ sillas: SILLA_CERCA })], pasos: [W.ini, { rep: 0 }] };
     })();
 
     /* caminar sobre los talones: cerca de una superficie estable, por si necesita apoyar una mano; y camina hacia delante dando pasos solo
@@ -1702,7 +1706,7 @@
     });
     COREO['caminar-sobre-talones'] = (function () {
       var W = enTalones(paseo(SOBRE_TALONES, 6.6), 17);
-      return { vista: [[-72, 10], [-30, 13]], clavos: T2, zoom: 0.86, sinCuenta: true, rastro: 'pi', posturas: W.P, inicio: W.ini, rep: W.sec, material: [W.pista()], pasos: [W.ini, { rep: 0 }] };
+      return { vista: [[-72, 10], [-30, 13]], clavos: T2, zoom: 0.86, sinCuenta: true, rastro: 'pi', posturas: W.P, inicio: W.ini, rep: W.sec, material: [W.pista({ sillas: SILLA_CERCA })], pasos: [W.ini, { rep: 0 }] };
     })();
 
     /* la marcha talón-punta: de pie y erguido, abre los brazos a los lados a la altura de los hombros y fija la mirada en un punto delante
@@ -1823,7 +1827,80 @@
       return { vista: [[-78, 9], [-34, 12]], clavos: [], zoom: 0.84, sinCuenta: true, rastro: 'rodillas', posturas: W.P, inicio: W.ini, rep: W.sec, material: [W.pista()], pasos: [{ rep: 0 }, { rep: t2 + 0.3 }] };
     })();
 
+    /* ══════════════════════════════ EL BLOQUE 21: CORRER CON LOS BRAZOS PUESTOS ══════════════════════════════
+       (Son del abdomen: correr sin el braceo obliga al tronco a sujetarse solo. Van aquí porque corren con lo de este archivo.)
+       brazosPuestos(W, peso, fijo, mano, porElLado): en cada postura de la vuelta W, mientras peso(t) vale 1 los brazos van a fijo(sg) (la
+       muñeca y hacia dónde dobla el codo, dichos en el tórax; sg: 1, el izquierdo) y las manos, como diga mano(Bt, sg); con 0 corren
+       sueltos, como los lleva el generador; entre medias la muñeca va de un sitio al otro (porElLado: pasando por colgar junto a la
+       cadera, que de la espalda al frente en línea recta atravesaría el tronco) y la palma gira poco a poco */
+    function brazosPuestos(W, peso, fijo, mano, porElLado) {
+      cadaPostura(W, function (n, t) {
+        var w = entre(peso(t), 0, 1);
+        if (w <= 0) return;
+        var Q = W.P[n], Bt = resolver(Q).Bt, c = {};
+        ['i', 'd'].forEach(function (k) {
+          var sg = k === 'i' ? 1 : -1, corre = Q['b' + k], F = fijo(sg), w1 = porElLado ? suave01(w * 2) : w, w2 = porElLado ? suave01(w * 2 - 1) : 0;
+          var L = porElLado ? { a: [sg * 25.5, HY - 46, 0], polo: [sg * 0.3, -0.2, -1] } : F;
+          /* de la espalda al costado, la muñeca rodea la cintura por detrás y por fuera (una curva con su punto de control ahí): en línea
+             recta la cortaba, y el motor, que saca la mano del cuerpo, la echaba primero atrás y luego de golpe al lado */
+          var u = 1 - w2, rodeo = porElLado ? mas(mas(por(F.a, (1 - u) * (1 - u)), por([sg * 27, HY - 37, -19], 2 * u * (1 - u))), por(L.a, u * u)) : F.a;
+          c['b' + k] = { a: mezcla(corre.a, rodeo, w1), en: 'torax', polo: mezcla(mezcla(corre.polo, L.polo, w1), F.polo, w2) };
+        });
+        /* la palma va girando de como la lleva suelta (con el brazo donde ya está) a como se dice: de golpe a media mezcla, la mano se daba
+           la vuelta entre dos posturas (las yemas, 30 cm en un cuadro) */
+        var R = sobre(Q, c), E = resolver(R), m = {};
+        ['i', 'd'].forEach(function (k) { var M = mano(Bt, k === 'i' ? 1 : -1); m['m' + k] = { tipo: M.tipo, palma: unidad(mezcla(E[k].mano.palma, M.palma, suave01(w)), M.palma) }; });
+        W.P[n] = sobre(R, m);
+      });
+      return W;
+    }
+    /* sobre el pie derecho, con la pierna izquierda recogida bajo la cadera (la postura de partida de las dos) */
+    function recogidaBajoLaCadera(brazos) { return sobre({ pel: [-3.2, PIE - 0.8, 0], pd: { suelo: [-7, 0], abre: 4 }, pi: { e: 36, z: 2, c: 98 }, ti: { tob: 20 } }, brazos); }
+    /* la carrera, con el tronco erguido. La repetición son los dos tramos seguidos, y no se corta al cambiar de texto: los brazos se sueltan
+       en t2, que es cuando acaba el segundo texto en castellano (como las dos pasadas del skipping hacia atrás); en los demás idiomas, un
+       poco antes o un poco después. La vuelta dura lo que haga falta para que el tramo con los brazos libres llegue hasta «fin» (cuando
+       acaba el tercer texto en el idioma en que más tarda, que es el alemán) sin volver a empezar */
+    var ERGUIDO = estilo(SUAVE, { lean: 2, colF: 0, cabG: 3 });
+    function carreraEnDosTramos(t2, fin, cambio) {
+      var d = cambio || 0.6, paso = vuelta([[0, ERGUIDO]], { zancadas: 2 }).ciclo[1] / 4, W = vuelta([[0, ERGUIDO]], { zancadas: Math.ceil((fin + d + 0.2) / paso / 2) });
+      W.peso = function (t) { var T = W.ciclo[1]; return 1 - suave01((t - t2) / d) + suave01((t - (T - d)) / d); };
+      return W;
+    }
+
+    /* la carrera con los brazos al frente: sobre un pie, con la otra pierna recogida bajo la cadera y los brazos estirados al frente a la
+       altura de los hombros, con las manos juntas; corre así un tramo corto, con el tronco erguido y sin inclinarse desde la cintura; y
+       después corre el mismo tramo con los brazos libres. Los suelta a los 6,7 s */
+    COREO['carrera-brazos-al-frente'] = (function () {
+      var T2_ = 6.7, W = carreraEnDosTramos(T2_, 13.1);
+      var alFrente = function (sg) { return { a: [sg * 2.4, HY - 1, 46.8], polo: [sg, -0.4, -0.1] }; };
+      var juntas = function (Bt, sg) { return { tipo: 'plana', palma: aplicar(Bt, [-sg, 0, 0]) }; };
+      brazosPuestos(W, W.peso, alFrente, juntas);
+      var u0 = recogidaBajoLaCadera({}), Bt = resolver(u0).Bt;
+      W.P.u = sobre(u0, { bi: { a: alFrente(1).a, en: 'torax', polo: alFrente(1).polo }, bd: { a: alFrente(-1).a, en: 'torax', polo: alFrente(-1).polo }, mi: juntas(Bt, 1), md: juntas(Bt, -1) });
+      return {
+        vista: [[-74, 10], [-30, 13]], clavos: [], zoom: 0.82, sinCuenta: true, rastro: 'manos', posturas: W.P, inicio: W.ini, encuadra: ['u', W.ini], rep: W.sec, material: [W.pista()],
+        pasos: ['u', { rep: 0 }, { rep: T2_ + 0.2 }]
+      };
+    })();
+
+    /* la carrera con las manos juntas a la espalda: sobre un pie, con la otra pierna recogida bajo la cadera y las manos juntas detrás de la
+       espalda; corre así un tramo corto (el cuerpo tiende a inclinarse hacia delante y hay que resistirlo, con el tronco erguido); y
+       después corre el mismo tramo moviendo los brazos con normalidad. Las manos, una sobre otra a la altura de los riñones, con las palmas
+       hacia fuera; los codos, abiertos. Las suelta a los 9,7 s, en un segundo: rodean la cintura antes de ponerse a bracear */
+    COREO['carrera-manos-a-la-espalda'] = (function () {
+      var T2_ = 9.7, W = carreraEnDosTramos(T2_, 17.5, 1.0);
+      var atras = function (sg) { return { a: [sg * 3.2, HY - 32 + sg, -14.4 + sg * 0.9], polo: [sg, -0.25, -0.5] }; };
+      var deEspaldas = function (Bt) { return { tipo: 'suelta', palma: aplicar(Bt, [0, 0, -1]) }; };
+      brazosPuestos(W, W.peso, atras, deEspaldas, true);
+      var u0 = recogidaBajoLaCadera({}), Bt = resolver(u0).Bt;
+      W.P.u = sobre(u0, { bi: { a: atras(1).a, en: 'torax', polo: atras(1).polo }, bd: { a: atras(-1).a, en: 'torax', polo: atras(-1).polo }, m: deEspaldas(Bt) });
+      return {
+        vista: [[-78, 9], [-138, 12]], clavos: [], zoom: 0.82, sinCuenta: true, rastro: 'pel', posturas: W.P, inicio: W.ini, encuadra: ['u', W.ini], rep: W.sec, material: [W.pista()],
+        pasos: ['u', { rep: 0 }, { rep: T2_ + 0.3 }]
+      };
+    })();
+
   })();
-    return {"carrera-continua-buena-tecnica": "857e82c19f7e", "sprint-largo": "a2b2d015fcc5", "carrera-cuesta-abajo": "d29450d28466", "carrera-cuesta-arriba": "db2d1082fe79", "aceleraciones-en-cuesta": "1340ea9f9515", "rodillas-altas-trote": "ed0763501e52", "caminar-cuesta-arriba-paso-potente": "2faa7ea4eaee", "skipping-rodilla-hacia-fuera": "085dd5b10c72", "progresivos": "25fd4bd5b0fb", "trote-y-arrancada": "4f066a69d6a4", "fartlek": "d17ea82c22f6", "sprint-corto": "c6c27fc8a465", "carrera-lanzada": "3c3fe94a6bf5", "carrera-por-sendero": "c35cddfc9c7b", "marcha-en-el-sitio": "002f1998b23e", "skipping-b": "b59d352f15c5", "marcha-b": "3f71b791747b", "salida-por-caida": "fe308374752d", "aceleraciones-cortas": "b80c7a79f4c7", "carrera-de-espaldas": "1fbfec5f6df8", "sprint-ida-vuelta-toque-suelo": "512f9cc381fe", "carrera-agachado": "6cd3b0a4d74a", "sentadilla-alcance-sobre-puntas": "c901a689e484", "sentadilla-y-flexion-de-tronco": "1bc0b4628830", "sentadilla-en-y": "68a900dbbc78", "toques-talon-al-frente": "3f4830d5a1b1", "curl-femoral-con-curl-brazos": "c64ce56dfaa2", "guerrero-uno": "383b609a2826", "saltador-alto": "82d913ccd207", "saltos-diagonales-adelante-atras": "43cedabd58b6", "subida-banco-elevacion-rodilla": "6a2206a94c11", "impulso-una-pierna-escalon": "4e2433d38d2a", "subir-bajar-escaleras": "a1f0375db8d5", "sprint-escaleras": "d4cc8ade1f4d", "subir-escaleras-de-dos-en-dos": "0f5c79270c79", "salto-desde-primer-escalon": "b958f2e364ca", "caminar-sobre-obstaculos": "198bef2e2003", "cangrejo-arena": "b79f2be8ec91", "cangrejo-bajando-escaleras": "ba061d4b7923", "patinador-adelante-arena": "6bc5e7776ab9", "skipping-potencia": "cae531275620", "caminar-de-puntillas": "39d3a7f261e7", "caminar-sobre-talones": "2d1e20e5a543", "marcha-talon-punta": "b6b61da77d4f", "saltitos-alternos-avanzando": "f7370fb134c9", "saltos-pogo-avanzando": "a1220f024adb", "skipping-brazos-cruzados": "27024834509a", "skipping-hacia-atras": "e44d7ce4a4cc"};
+    return {"carrera-continua-buena-tecnica": "857e82c19f7e", "sprint-largo": "a2b2d015fcc5", "carrera-cuesta-abajo": "d29450d28466", "carrera-cuesta-arriba": "db2d1082fe79", "aceleraciones-en-cuesta": "1340ea9f9515", "rodillas-altas-trote": "ed0763501e52", "caminar-cuesta-arriba-paso-potente": "2faa7ea4eaee", "skipping-rodilla-hacia-fuera": "085dd5b10c72", "progresivos": "25fd4bd5b0fb", "trote-y-arrancada": "4f066a69d6a4", "fartlek": "d17ea82c22f6", "sprint-corto": "c6c27fc8a465", "carrera-lanzada": "3c3fe94a6bf5", "carrera-por-sendero": "c35cddfc9c7b", "marcha-en-el-sitio": "002f1998b23e", "skipping-b": "b59d352f15c5", "marcha-b": "3f71b791747b", "salida-por-caida": "fe308374752d", "aceleraciones-cortas": "b80c7a79f4c7", "carrera-de-espaldas": "1fbfec5f6df8", "sprint-ida-vuelta-toque-suelo": "512f9cc381fe", "carrera-agachado": "6cd3b0a4d74a", "sentadilla-alcance-sobre-puntas": "c901a689e484", "sentadilla-y-flexion-de-tronco": "1bc0b4628830", "sentadilla-en-y": "68a900dbbc78", "toques-talon-al-frente": "3f4830d5a1b1", "curl-femoral-con-curl-brazos": "c64ce56dfaa2", "guerrero-uno": "383b609a2826", "saltador-alto": "82d913ccd207", "saltos-diagonales-adelante-atras": "43cedabd58b6", "subida-banco-elevacion-rodilla": "6a2206a94c11", "impulso-una-pierna-escalon": "4e2433d38d2a", "subir-bajar-escaleras": "a1f0375db8d5", "sprint-escaleras": "d4cc8ade1f4d", "subir-escaleras-de-dos-en-dos": "0f5c79270c79", "salto-desde-primer-escalon": "b958f2e364ca", "caminar-sobre-obstaculos": "198bef2e2003", "cangrejo-arena": "b79f2be8ec91", "cangrejo-bajando-escaleras": "ba061d4b7923", "patinador-adelante-arena": "6bc5e7776ab9", "skipping-potencia": "cae531275620", "caminar-de-puntillas": "39d3a7f261e7", "caminar-sobre-talones": "2d1e20e5a543", "marcha-talon-punta": "b6b61da77d4f", "saltitos-alternos-avanzando": "f7370fb134c9", "saltos-pogo-avanzando": "a1220f024adb", "skipping-brazos-cruzados": "27024834509a", "skipping-hacia-atras": "e44d7ce4a4cc", "carrera-brazos-al-frente": "b6497d16748c", "carrera-manos-a-la-espalda": "25ef92ae6169"};
   });
 })();

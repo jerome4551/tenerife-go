@@ -364,8 +364,8 @@
        (la cadera gira sobre ellas) y, cerca de la horizontal, dobla la cadera sobre la almohadilla hasta que el tronco queda casi vertical
        hacia abajo; para subir, extiende primero la cadera y, en la horizontal, dobla las rodillas */
     COREO['elevacion-gluteo-isquio'] = (function () {
-      var YA = 100, A = [9, YA, -40], K = [YA, -2], CRUZ = { a: [-7, 11, 13.5], en: 'torax', polo: [1, -0.7, 0.3] }, PIE_G = { punta: [0, -1, 0], arriba: [0, 0, 1] };
-      var en = function (alfa, cadera, cab) { var h = mas([0, K[0], K[1]], por(dir(alfa), D.muslo)); return { pel: h, giro: [0, 90 - alfa + cadera, 0], cab: [cab || 0, 0, 0], p: { a: A, polo: [0, -1, 0.5] }, t: PIE_G, b: CRUZ, m: SUELTA }; };
+      var YA = 100, A = [9, YA, -40], K = [YA, -2], PIE_G = { punta: [0, -1, 0], arriba: [0, 0, 1] };
+      var en = function (alfa, cadera, cab) { var h = mas([0, K[0], K[1]], por(dir(alfa), D.muslo)); return cruzadosEnPecho({ pel: h, giro: [0, 90 - alfa + cadera, 0], cab: [cab || 0, 0, 0], p: { a: A, polo: [0, -1, 0.5] }, t: PIE_G }); };
       var P = { a: en(90, 0), h: en(4, 0, -14), v: en(4, 78, -6) };
       var sube = porArco(P, 'u', P.h, P.a, 'a', 3, 2.0, K), baja = porArco(P, 'd', P.a, P.h, 'h', 3, 2.3, K), vuelve = porArco(P, 'w', P.h, P.a, 'a', 3, 2.3, K);
       return {

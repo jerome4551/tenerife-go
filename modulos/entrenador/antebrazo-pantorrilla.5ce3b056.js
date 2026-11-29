@@ -1,4 +1,4 @@
-/* modulos/entrenador/antebrazo-pantorrilla.<huella>.js — Jérôme, el entrenador: las coreografías de «antebrazo-pantorrilla» (43 ejercicios).
+/* modulos/entrenador/antebrazo-pantorrilla.<huella>.js — Jérôme, el entrenador: las coreografías de «antebrazo-pantorrilla» (45 ejercicios).
    Lo pide modulos/entrenador.js al abrir la ficha de uno de ellos (TG_ENTRENADOR.pedir); solo, no hace nada.
    <huella> son los 8 primeros caracteres del sha256 de este fichero: si cambia una coma, cambia el nombre, y cada
    motor pide los suyos. Recibe del motor lo que usa de él (N) y le devuelve las huellas de los pasos de sus fichas.
@@ -859,7 +859,9 @@
         };
       })();
       /* de puntillas y de talones: sube a las puntas de los pies y mantiene; después apoya solo los talones, con las puntas levantadas, y
-         mantiene; y alterna. (La mesa o la barandilla «por si necesita apoyarse» no se dibuja.) De talones, el pie gira sobre su talón */
+         mantiene; y alterna. De talones, el pie gira sobre su talón.
+         (29-11-2026, bloque 21) El apoyo «por si necesita apoyarse» es una silla, a su izquierda y con el respaldo a mano (la ficha dice
+         «una mesa o una barandilla»; Jerome: la silla es lo que todos tienen en casa, y una mesa es más alta e incómoda). No la toca */
       COREO['equilibrio-puntillas-talones'] = (function () {
         var G = 36, q = deTalon(G), TH = 17 * RAD, X = 10;
         var a = sobre({ pel: [0, PIE, 0], p: { suelo: [X, 0], abre: 5 } }, QUIETO);
@@ -869,7 +871,7 @@
         var t = { pel: [0, PIE + yt - D.tobillo - 1.6, zt - 4.5], giro: [0, 7, 0], cab: [-5, 0, 0], p: { a: [X, yt, zt], polo: [0, 0.1, 1] },
                   t: { punta: [0, Math.sin(TH), Math.cos(TH)], arriba: [0, Math.cos(TH), -Math.sin(TH)] }, b: { e: 22, z: 20, g: 0, c: 14 }, m: SUELTA };
         return {
-          vista: [[-62, 10], [-18, 12]], rastro: 'tli', clavos: ['ti', 'td'],
+          vista: [[-62, 10], [-18, 12]], rastro: 'tli', clavos: ['ti', 'td'], material: [['silla', { en: [60, 24], rumbo: 90 }]],
           posturas: { a: a, p: p, t: t }, inicio: 'a',
           rep: [['p', 1.2, 'suave'], ['p', 1.7], ['a', 0.9, 'suave'], ['t', 1.0, 'suave'], ['t', 1.7], ['a', 0.9, 'suave']],
           pasos: ['a', { sec: [['p', 1.3, 'suave']], desde: 'a' }, { rep: 2.9 }]
@@ -1010,8 +1012,89 @@
                   { sec: cambia, desde: 'q', dura: dura(cambia) + 0.4 }]
         };
       })();
+
+      /* ══════════ el bloque 21 (29-11-2026): dos saltos del abdomen ══════════
+         (Van aquí porque saltan con lo de arriba: dePie2, enAire y sus tiempos.) */
+      /* el salto con cuarto de giro alterno: de pie, con las piernas separadas, en media sentadilla y con las manos a la altura del pecho, mirando
+         al frente; salta hacia arriba y gira la cadera para llevar las piernas 90 grados a la izquierda, sin dejar que gire el tronco (la cabeza
+         y el pecho siguen mirando al frente); salta de nuevo para volver, con los pies a la misma anchura, y repite hacia la derecha.
+         La pelvis y los pies giran 90° (los pies quedan en la misma línea, uno delante de otro para quien mira de frente); la columna gira 72° al
+         revés y la cabeza, el resto: la cara sigue de frente. De cada media sentadilla cede, se estira hasta las puntas, vuela y cae */
+      COREO['salto-cuarto-de-giro-alterno'] = (function () {
+        var P = {}, S = 14, HY = D.hombroY, XZ = function (g, sg) { var r = g * RAD; return [sg * S * Math.cos(r), -sg * S * Math.sin(r)]; };
+        var manos = function (Q) { var Bt = resolver(Q).Bt; return sobre(Q, { mi: { tipo: 'puno', palma: aplicar(Bt, [-1, 0, 0]) }, md: { tipo: 'puno', palma: aplicar(Bt, [1, 0, 0]) } }); };
+        var arriba = function (g) { return { col: [0, 0, -g * 0.8], cab: [0, -g * 0.2, 0], bi: { a: [7.5, HY - 8, 23], en: 'torax', polo: [1, -0.9, -0.2] }, bd: { a: [-7.5, HY - 8, 23], en: 'torax', polo: [-1, -0.9, -0.2] } }; };
+        /* una media sentadilla mirando a «g» grados, con sus cuatro momentos: n, nq (cede), np (estirado, de puntillas: al despegar) y nc (al caer) */
+        var planta4 = function (n, g) {
+          var de = function (o) { return manos(dePie2(XZ(g, 1), XZ(g, -1), une({ rumbo: g, abre: 6, extra: arriba(g) }, o))); };
+          P[n] = de({ baja: 14, inc: 13 }); P[n + 'q'] = de({ baja: 19.5, inc: 17 }); P[n + 'p'] = de({ baja: 1.2, inc: 4, talon: 28 }); P[n + 'c'] = de({ baja: 5, inc: 8, talon: 12 });
+        };
+        planta4('a', 0); planta4('g', 90); planta4('h', -90);
+        var vuelo = function (g) { return manos(enAire(XZ(g, 1), XZ(g, -1), 14, { rumbo: g, inc: 3, extra: une(arriba(g), { t: { tob: 9 } }) })); };      /* las puntas, casi planas: girando, la zapatilla que cae de punta cortaba el suelo */
+        P.v1 = vuelo(45); P.v2 = vuelo(-45);
+        var brinco = function (de, a, v, pausa) {
+          return [T(de + 'q', 0.16, 'suave'), T(de + 'p', 0.11, 'lineal'), T(v, 0.15, 'sale', NADA), T(a + 'c', 0.15, 'entra', NADA), T(a + 'q', 0.13, 'suave'), T(a, 0.2, 'suave'), T(a, pausa)];
+        };
+        var ida = brinco('a', 'g', 'v1', 0.35), rep = ida.concat(brinco('g', 'a', 'v1', 0.25), brinco('a', 'h', 'v2', 0.35), brinco('h', 'a', 'v2', 0.25));
+        return {
+          vista: [[8, 12], [-56, 16]], rastro: 'pel', esfuerzo: [0, 1, 7, 8, 14, 15, 21, 22], clavos: ['ti', 'td'],
+          posturas: P, inicio: 'a', encuadra: ['a', 'g', 'v1'],
+          rep: rep,
+          pasos: ['a', { sec: ida, desde: 'a' }, { rep: dura(ida) }]
+        };
+      })();
+
+      /* la rodilla al pecho saltando de un pie a otro: de pie, con las piernas separadas y las manos en la cintura; da un pequeño salto para caer
+         sobre el pie izquierdo mientras sube la rodilla derecha hacia el pecho (la mano derecha baja hacia el tobillo derecho y la izquierda
+         toca la rodilla derecha); salta al pie derecho subiendo la rodilla izquierda, con las manos al revés, y sigue alternando.
+         Sobre un pie (a 13 cm del centro), la cadera se va hacia él; el tronco se inclina y se redondea para que las manos lleguen */
+      COREO['rodilla-al-pecho-saltando-de-lado'] = (function () {
+        var P = {}, XS = 13, CINT = { a: [16, 13, 6], en: 'pelvis', polo: [1, 0, -0.3] }, enCintura = { b: CINT, m: SUELTA };
+        /* de camino (al despegar y en el aire), las manos no van en línea recta de un sitio al siguiente (atravesaban el muslo que baja o
+           el que sube): la que deja la rodilla sube primero por delante del pecho (ALTA) y luego baja por fuera (FUERA); la que deja el
+           tobillo sale por fuera y pasa después por delante del pecho, camino de la otra rodilla. FUERA va baja, con el codo hacia fuera
+           y atrás, como dobla después al alcanzar el tobillo (más arriba, el brazo se estiraba del todo y el codo cambiaba de lado) */
+        var HYs = D.hombroY, ALTA = function (sg) { return { a: [sg * 8, HYs - 14, 31], en: 'torax', polo: [sg, -0.7, -0.2] }; }, FUERA = function (sg, y) { return { a: [sg * 29, HYs - (y || 38), 23], en: 'torax', polo: [sg, -0.3, -0.5] }; };
+        /* (las manos de camino van sueltas, sin la palma dicha: dichas —hacia dentro, o hacia abajo la que va a la rodilla—, al cambiar de
+           sitio tan deprisa el antebrazo giraba bajo una palma quieta y la mano quería girar hasta 46° en un cuadro; sueltas, 27°) */
+        var DE_PASO = FUERA(1);      /* bajas, con el codo hacia fuera y atrás: como dobla después al alcanzar el tobillo (más arriba, de camino el brazo se estiraba del todo y el codo cambiaba de lado) */
+        P.a = sobre({ pel: [0, PIE - 0.4, 0], p: { suelo: [16, 0], abre: 6 } }, enCintura);
+        P.aq = sobre({ pel: [1.5, PIE - 5.5, 0], giro: [0, 4, 0], p: { suelo: [16, 0], abre: 6 } }, enCintura);
+        /* sobre el pie izquierdo, con la rodilla derecha arriba: «baja», lo que cede la pierna de apoyo; «talon», lo que sube su talón */
+        var sobreI = function (talon, baja, e, manos) {
+          var g = deTalon(talon || 0);
+          var Q = { pel: [XS - 4.5, PIE - (baja || 0) + g[1], g[0]], giro: [0, 8, -3], col: [20, 0, 0], cab: [-8, 0, 0], pi: { suelo: [XS, 0], abre: 4, talon: talon || 0 }, pd: { e: e, z: 0, c: 96 }, td: { tob: 12 }, b: DE_PASO, m: SUELTA };
+          if (!manos) return Q;
+          var E = resolver(Q), K = E.d.rod, tob = E.d.tob;
+          /* la izquierda, sobre la rodilla derecha (su cara de arriba); la derecha, estirada hacia el tobillo derecho, por fuera */
+          var n = unidad([0.25, 0.8, 0.3]), C = mas(K, por(n, 6.6)), dir = unidad(sinParte(menos(C, E.i.hom), n));
+          Q = sobre(Q, { bi: { a: mas(C, mas(por(n, 1.6), por(dir, -D.mano))), polo: [1, -0.4, -0.3] } });
+          Q = sobre(Q, { mi: manoHacia(Q, 'i', dir, por(n, -1), 'plana') });
+          Q = estirado(Q, mas(tob, [-13, 10, 2]), 'bd', 3, [-1, -0.2, -0.4]);      /* por fuera de la pierna, a un palmo del tobillo: más cerca, de camino la mano rozaba el muslo por debajo y el motor, al apartarla, estiraba el brazo de golpe */
+          return sobre(Q, { md: { tipo: 'suelta', palma: [1, 0, 0.2] } });
+        };
+        P.i = sobreI(0, 3.2, 112, true); P.iq = sobreI(0, 6.5, 104, true); P.ip = sobre(sobreI(24, 1.5, 96), { bi: ALTA(1), bd: FUERA(-1) });
+        P.d = refleja(P.i); P.dq = refleja(P.iq); P.dp = refleja(P.ip);
+        /* en el aire, de un pie al otro: el que venía arriba baja y el que pisaba sube; las manos, de camino */
+        var enVuelo = function (x, yi, yd, zi, zd) {
+          return { pel: [x, PIE + 5.5, 1], giro: [0, 6, 0], col: [10, 0, 0], cab: [-5, 0, 0], pi: { a: [11, D.tobillo + yi, zi], polo: [0.05, 0.3, 1] }, pd: { a: [-11, D.tobillo + yd, zd], polo: [-0.05, 0.3, 1] }, t: { tob: 22 },
+            b: DE_PASO, m: SUELTA };
+        };
+        P.v0 = sobre(enVuelo(2.5, 9, 20, 0, 9), { ti: { tob: 7 } });           /* de los dos pies al izquierdo, que cae casi plano */
+        P.vid = sobre(enVuelo(-1.5, 22, 10, 8, 0), { td: { tob: 7 }, bi: FUERA(1, 31), bd: ALTA(-1) });        /* del izquierdo al derecho: el izquierdo ya sube, el derecho baja a pisar */
+        P.vdi = refleja(P.vid);
+        var KI = ['ti'], KD = ['td'], T2_ = ['ti', 'td'];
+        var entra = [T('aq', 0.2, 'suave', T2_), T('v0', 0.17, 'sale', NADA), T('iq', 0.17, 'entra', NADA), T('i', 0.2, 'suave', KI), T('i', 0.25, null, KI)];
+        var cambio = function (de, a, v, Kde, Ka) { return [T(de + 'q', 0.14, 'suave', Kde), T(de + 'p', 0.1, 'lineal', Kde), T(v, 0.16, 'sale', NADA), T(a + 'q', 0.17, 'entra', NADA), T(a, 0.2, 'suave', Ka), T(a, 0.25, null, Ka)]; };
+        return {
+          vista: [[14, 10], [-52, 12]], rastro: 'rodillas', esfuerzo: [0, 1, 6, 7], clavos: T2_, clavosEn: { i: KI, iq: KI, ip: KI, d: KD, dq: KD, dp: KD },
+          posturas: P, inicio: 'i', encuadra: ['a', 'i', 'd'],
+          rep: cambio('i', 'd', 'vid', KI, KD).concat(cambio('d', 'i', 'vdi', KD, KI)),
+          pasos: ['a', { sec: entra, desde: 'a' }, 'rep']
+        };
+      })();
     })();
   })();
-    return {"curl-muneca-barra": "4266eb432a67", "curl-muneca-inverso-barra": "1fd63d360b95", "curl-muneca-mancuernas": "7aa0fc37af51", "curl-muneca-inverso-mancuernas": "d0445519b44b", "desviacion-radial-cubital-peso": "83ea64be8000", "curl-muneca-polea": "018ea2199778", "flexoextension-muneca-de-pie": "79bcff36bf27", "pronacion-supinacion-mancuerna": "e089843c5818", "paseo-granjero": "4f3f01c25ab8", "paseo-granjero-toalla": "000ab7b0d711", "paseo-mancuerna-por-extremo": "78c12ff57d0e", "dominada-con-toallas": "c4ac5564db96", "flexiones-yemas-dedos": "e44fd2e78a14", "estiramiento-flexores-muneca": "06005f8d2c7e", "estiramiento-extensores-muneca": "c07b3c3e48c4", "estiramiento-oracion": "b2bcc0aff59b", "elevacion-talon-una-pierna": "523e85ee24f5", "elevacion-talones-bajada-una-pierna": "d24b81b2acdc", "elevacion-talon-una-pierna-escalon": "c7735180efe2", "elevacion-talones-escalon-mancuerna": "76908d2c4260", "elevacion-talones-barra": "008a1f756a34", "elevacion-talones-sentado-barra": "17d31911ca5b", "elevacion-talones-sentado-mancuernas": "1414ec21b015", "elevacion-talon-sentado-una-pierna": "cbc69b5a115b", "elevacion-talones-sentado": "d16c9e155f78", "elevacion-tibial-de-pie": "4d6423829fc2", "toques-puntas-sentado": "4d727ce9db67", "saltos-pogo-altos": "a11de34fcb70", "saltos-pogo-laterales": "0f9b5ac44cd7", "saltos-laterales-una-pierna": "6347536b32d7", "estiramiento-soleo-pared": "fc149250bd1f", "estiramiento-soleo-escalon": "a2991f81025c", "estiramiento-pantorrilla-toalla": "adef27d88a3c", "estiramiento-tibial-rodillas": "a5082796d817", "estiramiento-tobillo-sentado": "29969aaebf7c", "abrir-cerrar-manos": "9f07a9909db7", "tiron-dedos-enganchados": "53e1d5a77fef", "equilibrio-puntillas-talones": "f2e6935f4523", "saltador-alto-sin-salto": "024e4328e0f4", "medio-salto-tijera": "f1a64eecc70f", "salto-con-giro-alterno": "c66e6d2469b3", "saltos-cruzando-pies": "c0a93d6e55ac", "saltos-pata-coja-en-el-sitio": "e3e2b872a64d"};
+    return {"curl-muneca-barra": "4266eb432a67", "curl-muneca-inverso-barra": "1fd63d360b95", "curl-muneca-mancuernas": "7aa0fc37af51", "curl-muneca-inverso-mancuernas": "d0445519b44b", "desviacion-radial-cubital-peso": "83ea64be8000", "curl-muneca-polea": "018ea2199778", "flexoextension-muneca-de-pie": "79bcff36bf27", "pronacion-supinacion-mancuerna": "e089843c5818", "paseo-granjero": "4f3f01c25ab8", "paseo-granjero-toalla": "000ab7b0d711", "paseo-mancuerna-por-extremo": "78c12ff57d0e", "dominada-con-toallas": "c4ac5564db96", "flexiones-yemas-dedos": "e44fd2e78a14", "estiramiento-flexores-muneca": "06005f8d2c7e", "estiramiento-extensores-muneca": "c07b3c3e48c4", "estiramiento-oracion": "b2bcc0aff59b", "elevacion-talon-una-pierna": "523e85ee24f5", "elevacion-talones-bajada-una-pierna": "d24b81b2acdc", "elevacion-talon-una-pierna-escalon": "c7735180efe2", "elevacion-talones-escalon-mancuerna": "76908d2c4260", "elevacion-talones-barra": "008a1f756a34", "elevacion-talones-sentado-barra": "17d31911ca5b", "elevacion-talones-sentado-mancuernas": "1414ec21b015", "elevacion-talon-sentado-una-pierna": "cbc69b5a115b", "elevacion-talones-sentado": "d16c9e155f78", "elevacion-tibial-de-pie": "4d6423829fc2", "toques-puntas-sentado": "4d727ce9db67", "saltos-pogo-altos": "a11de34fcb70", "saltos-pogo-laterales": "0f9b5ac44cd7", "saltos-laterales-una-pierna": "6347536b32d7", "estiramiento-soleo-pared": "fc149250bd1f", "estiramiento-soleo-escalon": "a2991f81025c", "estiramiento-pantorrilla-toalla": "adef27d88a3c", "estiramiento-tibial-rodillas": "a5082796d817", "estiramiento-tobillo-sentado": "29969aaebf7c", "abrir-cerrar-manos": "9f07a9909db7", "tiron-dedos-enganchados": "53e1d5a77fef", "equilibrio-puntillas-talones": "f2e6935f4523", "saltador-alto-sin-salto": "024e4328e0f4", "medio-salto-tijera": "f1a64eecc70f", "salto-con-giro-alterno": "c66e6d2469b3", "saltos-cruzando-pies": "c0a93d6e55ac", "saltos-pata-coja-en-el-sitio": "e3e2b872a64d", "salto-cuarto-de-giro-alterno": "ccdb4e60fce3", "rodilla-al-pecho-saltando-de-lado": "b9a60f9d0638"};
   });
 })();
