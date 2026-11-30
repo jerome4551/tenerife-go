@@ -18,6 +18,58 @@
     });
     return R;
   }
+  /* (29-11-2026) rotada(P, g, c): la misma postura, vuelta «g» grados sobre la vertical que pasa por c = [x, z] (el origen, si no se dice): la pelvis, hacia
+     dónde mira (g positivo: hacia +X, como el rumbo) y todo lo que va dicho en el mundo (dónde pisa un pie, a dónde va una mano o un
+     tobillo, hacia dónde mira una palma, una punta o una barra). Lo que va dicho en el cuerpo (ángulos, o «en» el tórax o la pelvis)
+     gira con él y no se toca. Lo que se escribe una vez para los dos lados (b, m, p, t) se parte en sus dos lados: reflejar y girar
+     no da lo mismo que girar y reflejar. Si no trae piernas, se le ponen las de por defecto (que pisan en ±X del mundo). No sabe
+     girar una postura con «base»: esa trae su orientación dicha de otra manera.
+     Con d = [dx, dz], además, corrida eso por el suelo después de girarla (movida(P, d) es solo eso, y vale también con «base») */
+  function rotada(P, g, c, d) {
+    if (P.base && g) throw new Error('rotada: la postura trae «base»');
+    var R = {}, k, cs = Math.cos(g * RAD), sn = Math.sin(g * RAD), cx = c ? c[0] : 0, cz = c ? c[1] : 0, dx = d ? d[0] : 0, dz = d ? d[1] : 0;
+    var dir = function (v) { return [v[0] * cs + v[2] * sn, v[1], -v[0] * sn + v[2] * cs]; };
+    var pos = function (v) { var w = dir([v[0] - cx, v[1], v[2] - cz]); return [w[0] + cx + dx, w[1], w[2] + cz + dz]; };
+    var miembro = function (q, brazo, s) {
+      var r = {}, n, d;
+      for (n in q) r[n] = q[n];
+      if (q.a && !q.en) r.a = pos(q.a);
+      if (q.polo && !q.en) r.polo = dir(q.polo);
+      /* el codo de un brazo que va a un punto del mundo y no dice hacia dónde: el esqueleto lo pone hacia fuera, abajo y atrás, en los
+         ejes del mundo; aquí se dice ya, vuelto. Y el brazo que cuelga lleva sus ejes vueltos */
+      if (brazo && q.a && !q.en && !q.polo) r.polo = dir([s * 0.5, -1, -0.4]);
+      if (q.cuelga) r.gira = (q.gira || 0) + g;
+      if (q.suelo) { d = pos([q.suelo[0], 0, q.suelo[1]]); r.suelo = [d[0], d[2]]; if (q.rumbo != null) r.rumbo = q.rumbo + g; }
+      ['punta', 'arriba', 'palma', 'barra', 'dedos'].forEach(function (n) { if (q[n]) r[n] = dir(q[n]); });
+      return r;
+    };
+    for (k in P) R[k] = P[k];
+    R.pel = pos(P.pel || [0, D.pelvis, 0]);
+    if (g || !P.base) R.giro = [((P.giro && P.giro[0]) || 0) + g, (P.giro && P.giro[1]) || 0, (P.giro && P.giro[2]) || 0];
+    if (!P.p && !P.pi && !P.pd) R.p = { suelo: [D.caderaX, 0], abre: 6 };
+    ['b', 'm', 'p', 't'].forEach(function (q) {
+      var los = R[q];
+      delete R[q];
+      if (los && !R[q + 'i']) R[q + 'i'] = los;
+      if (los && !R[q + 'd']) R[q + 'd'] = reflejo(los);
+      if (R[q + 'i']) R[q + 'i'] = miembro(R[q + 'i'], q === 'b', 1);
+      if (R[q + 'd']) R[q + 'd'] = miembro(R[q + 'd'], q === 'b', -1);
+    });
+    return R;
+  }
+  /* la misma postura, corrida d = [dx, dz] por el suelo: la pelvis y todo lo dicho en el mundo (para lo que anda sobre la pista: la
+     postura «de viaje», llevada a su sitio) */
+  function movida(P, d) { return rotada(P, 0, null, d); }
+  /* la misma postura, vista en un espejo puesto de través (el plano Z = z0; 0 si no se dice): del otro lado y mirando hacia atrás. Es
+     reflejarla y darle media vuelta. Para lo que se hace primero de un lado y después del otro junto a algo que no se mueve (una pared,
+     una polea): el cuerpo se da la vuelta y lo de fuera sigue donde estaba */
+  function deVuelta(P, z0) {
+    var R = refleja(P);
+    /* el pie plantado que dice hacia dónde apunta («rumbo»): reflejo() no lo toca (hay coreografías que cuentan con eso), y en un espejo
+       apunta hacia el otro lado */
+    ['p', 'pi', 'pd'].forEach(function (k) { var q = R[k], r, n; if (q && q.rumbo != null) { r = {}; for (n in q) r[n] = q[n]; r.rumbo = -q.rumbo; R[k] = r; } });
+    return rotada(R, 180, [0, z0 || 0]);
+  }
   /* una postura sobre otra: lo que diga la segunda manda */
   function sobre(base, cambios) {
     var R = {}, k;
@@ -515,7 +567,10 @@
       e = s.curva(entre((this.tau - s.t0) / s.dur, 0, 1)); A = this.K[s.de]; B = this.K[s.a];
       this.secDe = s.de; this.secA = s.a; this.secU = entre((this.tau - s.t0) / s.dur, 0, 1);
       E = s.de === s.a ? A : mezclar(A, B, e); clavos = s.clavos ? s.clavos.map(clavo) : this.clavos; tr = s;
-      this.esf += (0 - this.esf) * (1 - Math.exp(-dt * 5));
+      /* (29-11-2026) co.aguanta: las posturas que se mantienen dentro de una secuencia (el segundo lado de lo que se hace de un lado y
+         después del otro) enseñan el esfuerzo como la isométrica */
+      var agu = s.de === s.a && this.co && this.co.aguanta && this.co.aguanta.indexOf(s.a) >= 0;
+      this.esf += ((agu ? 0.8 : 0) - this.esf) * (1 - Math.exp(-dt * (agu ? 4 : 5)));
       if (this.tau >= this.secT) { this.modo = 'postura'; this.w = 1; }
     } else {
       E = this.K[this.meta] || this.K.listo; A = B = E;
@@ -550,6 +605,15 @@
     this.vida.mide(E, parado ? 0 : dt);
     /* la cámara: hacia su vista, con suavidad; de cerca, se va acercando muy despacio */
     var cam = esc.cam, V = this.vistas[this.vista], kk = 1 - Math.exp(-dt * 5.5);
+    /* del otro lado (co.vistaB y co.ladoB): la cámara va de un juego de vistas al otro a la vez que el cuerpo se da la vuelta. Sin memoria:
+       sale de las dos posturas entre las que está, así que saltar a un paso con los mandos la deja en su sitio */
+    if (this.vistasB) {
+      var LB = this.co.ladoB || {}, pb = function (n) { return LB[n] || 0; }, VB = this.vistasB[this.vista];
+      var wB = this.modo === 'postura' ? pb(this.meta) : tr ? pb(tr.de) + (pb(tr.a) - pb(tr.de)) * e : 0;
+      this.wB = wB;
+      if (wB >= 1) V = VB;
+      else if (wB > 0) V = { rumbo: V.rumbo + (VB.rumbo - V.rumbo) * wB, picado: V.picado + (VB.picado - V.picado) * wB, esc: V.esc + (VB.esc - V.esc) * wB, mira: mezcla(V.mira, VB.mira, wB), ox: V.ox + (VB.ox - V.ox) * wB, oy: V.oy + (VB.oy - V.oy) * wB };
+    }
     if (this.busto) {
       if (!parado) this.tBusto += dt;
       var cerca = quieto() ? 0 : CURVA.suave(entre(this.tBusto / 5, 0, 1));
@@ -648,35 +712,55 @@
       });
     });
   };
-  /* ── el encuadre: que todo lo que pasa quepa, visto desde cada vista ── */
+  /* ── el encuadre: que todo lo que pasa quepa, visto desde cada vista ──
+     (29-11-2026) Lo que se hace de un lado y después del otro dando media vuelta lleva dos juegos de vistas: co.vista, para el primer
+     lado, y co.vistaB, para el segundo (los mismos rumbos vistos desde el otro extremo, para que se le siga viendo de frente y no de
+     espaldas). co.ladoB dice de qué lado es cada postura: { postura: 1 } si ya es del segundo, y entre 0 y 1 las de paso, mientras se da
+     la vuelta (la cámara va con él). En cada juego cabe lo de su lado: co.encuadra y co.encuadraB. «Girar» cambia de vista dentro del
+     juego que toque. Los rumbos de vistaB se escriben seguidos de los de vista (de −12 a −168 se va por −90; por el otro lado sería 192) */
   Director.prototype.encuadrar = function () {
-    var co = this.co, pts = [], n, yo = this, mats = this.esc.material;
+    var co = this.co, n, yo = this, mats = this.esc.material, LB = co.vistaB ? (co.ladoB || {}) : {};
     var usadas = {}; usadas[this.inicio] = 1;
     (co.rep || []).forEach(function (s) { usadas[s[0]] = 1; });
     (co.encuadra || []).forEach(function (s) { usadas[s] = 1; });
-    for (n in usadas) {
-      var E = this.suelto(n) ? this.K[n] : this.clavar(this.K[n], this.K[n], this.K[n], 0, this.clavos);
-      /* la cabeza: lo alto del tupé (a 43 cm de la barbilla) y sus lados */
-      pts.push(mas(E.cab, aplicar(E.Bc, [0, 43, 3])), mas(E.cab, aplicar(E.Bc, [0, 18, 14])), mas(E.cab, aplicar(E.Bc, [0, 18, -14])), E.pel);
-      LADOS.forEach(function (k) { pts.push(E[k].dedos, E[k].cod, E[k].rod, E[k].dedosPie, E[k].talon, E[k].hom); });
-      mats.forEach(function (m) { m.colocar(E); if (m.extremos) pts = pts.concat(m.extremos(E)); });
-    }
-    var mn = [1e9, 1e9, 1e9], mx = [-1e9, -1e9, -1e9];
-    pts.forEach(function (p) { for (var i = 0; i < 3; i++) { mn[i] = Math.min(mn[i], p[i]); mx[i] = Math.max(mx[i], p[i]); } });
-    mn[1] = Math.min(mn[1], 0);
-    var mira = [(mn[0] + mx[0]) / 2, (mn[1] + mx[1]) / 2, (mn[2] + mx[2]) / 2];
-    var rumbos = co.vista || [35, 90], picado = co.picado == null ? 9 : co.picado, cam = new Camara();
-    /* cada vista, con su escala: lo que se ve cabe entre la barra de arriba y el borde de abajo */
-    this.vistas = rumbos.map(function (r) {
-      /* una vista es un rumbo, o [rumbo, picado] si esa se mira desde otra altura */
-      var pic = r.length ? r[1] : picado; if (r.length) r = r[0];
-      cam.rumbo = r; cam.picado = pic; cam.esc = 1; cam.ox = 0; cam.oy = 0; cam.mira = mira; cam.calc();
-      var a = [1e9, 1e9], b = [-1e9, -1e9];
-      pts.forEach(function (p) { var q = cam.p(p); a[0] = Math.min(a[0], q[0]); a[1] = Math.min(a[1], q[1]); b[0] = Math.max(b[0], q[0]); b[1] = Math.max(b[1], q[1]); });
-      var e = entre(Math.min((ANCHO - 36) / (b[0] - a[0] + 12), (ALTO - 96) / (b[1] - a[1] + 8)) * (co.zoom || 1), 0.9, 2.6);
-      /* corre: [dx, dy], si lo que importa cae justo bajo las etiquetas de los músculos (en un pino, la cabeza y las manos): el encuadre se corre eso */
-      var cr = co.corre || [0, 0];
-      return { rumbo: r, picado: pic, esc: e, mira: mira, ox: ANCHO / 2 - (a[0] + b[0]) / 2 * e + cr[0], oy: 58 + (ALTO - 96) / 2 - (a[1] + b[1]) / 2 * e + 4 + cr[1] };
+    var deB = {}; (co.encuadraB || []).forEach(function (s) { deB[s] = 1; });
+    for (n in usadas) if (LB[n] >= 1) { deB[n] = 1; delete usadas[n]; }
+    var picado = co.picado == null ? 9 : co.picado, cam = new Camara();
+    /* las vistas de un juego: lo que tiene que caber (unas posturas) y desde dónde se mira */
+    var juego = function (nombres, rumbos) {
+      var pts = [], n;
+      for (n in nombres) {
+        var E = yo.suelto(n) ? yo.K[n] : yo.clavar(yo.K[n], yo.K[n], yo.K[n], 0, yo.clavos);
+        /* la cabeza: lo alto del tupé (a 43 cm de la barbilla) y sus lados */
+        pts.push(mas(E.cab, aplicar(E.Bc, [0, 43, 3])), mas(E.cab, aplicar(E.Bc, [0, 18, 14])), mas(E.cab, aplicar(E.Bc, [0, 18, -14])), E.pel);
+        LADOS.forEach(function (k) { pts.push(E[k].dedos, E[k].cod, E[k].rod, E[k].dedosPie, E[k].talon, E[k].hom); });
+        mats.forEach(function (m) { m.colocar(E); if (m.extremos) pts = pts.concat(m.extremos(E)); });
+      }
+      var mn = [1e9, 1e9, 1e9], mx = [-1e9, -1e9, -1e9];
+      pts.forEach(function (p) { for (var i = 0; i < 3; i++) { mn[i] = Math.min(mn[i], p[i]); mx[i] = Math.max(mx[i], p[i]); } });
+      mn[1] = Math.min(mn[1], 0);
+      var mira = [(mn[0] + mx[0]) / 2, (mn[1] + mx[1]) / 2, (mn[2] + mx[2]) / 2];
+      /* cada vista, con su escala: lo que se ve cabe entre la barra de arriba y el borde de abajo */
+      return rumbos.map(function (r) {
+        /* una vista es un rumbo, o [rumbo, picado] si esa se mira desde otra altura */
+        var pic = r.length ? r[1] : picado; if (r.length) r = r[0];
+        cam.rumbo = r; cam.picado = pic; cam.esc = 1; cam.ox = 0; cam.oy = 0; cam.mira = mira; cam.calc();
+        var a = [1e9, 1e9], b = [-1e9, -1e9];
+        pts.forEach(function (p) { var q = cam.p(p); a[0] = Math.min(a[0], q[0]); a[1] = Math.min(a[1], q[1]); b[0] = Math.max(b[0], q[0]); b[1] = Math.max(b[1], q[1]); });
+        var e = entre(Math.min((ANCHO - 36) / (b[0] - a[0] + 12), (ALTO - 96) / (b[1] - a[1] + 8)) * (co.zoom || 1), 0.9, 2.6);
+        /* corre: [dx, dy], si lo que importa cae justo bajo las etiquetas de los músculos (en un pino, la cabeza y las manos): el encuadre se corre eso */
+        var cr = co.corre || [0, 0];
+        return { rumbo: r, picado: pic, esc: e, mira: mira, ox: ANCHO / 2 - (a[0] + b[0]) / 2 * e + cr[0], oy: 58 + (ALTO - 96) / 2 - (a[1] + b[1]) / 2 * e + 4 + cr[1], cx: (a[0] + b[0]) / 2, cy: (a[1] + b[1]) / 2 };
+      });
+    };
+    this.vistas = juego(usadas, co.vista || [35, 90]);
+    this.vistasB = co.vistaB ? juego(deB, co.vistaB) : null; this.wB = 0;
+    /* los dos juegos, a la misma escala (la menor de las dos, vista a vista): al pasar al otro lado no se acerca ni se aleja. Y un 2 %
+       más lejos: cada juego encuadra lo suyo desde su rumbo, y mientras la cámara va de uno a otro lo que le queda más cerca se ve más
+       bajo (el picado); en el Pallof de rodillas, a media vuelta, le quedaban 3,9 px por abajo (el límite son 4) */
+    if (this.vistasB) this.vistas.forEach(function (v, i) {
+      var w = yo.vistasB[i], e = Math.min(v.esc, w.esc) * 0.98, cr = co.corre || [0, 0];
+      [v, w].forEach(function (q) { q.esc = e; q.ox = ANCHO / 2 - q.cx * e + cr[0]; q.oy = 58 + (ALTO - 96) / 2 - q.cy * e + 4 + cr[1]; });
     });
     /* el busto: de frente, de cerca, para saludar y para los consejos */
     this.vBusto = { rumbo: 0, picado: BUSTO.picado, esc: BUSTO.esc, mira: BUSTO.mira, ox: ANCHO / 2, oy: BUSTO.oy };

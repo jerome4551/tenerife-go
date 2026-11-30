@@ -13,7 +13,7 @@
         EN_SUELO = N.EN_SUELO, PIE = N.PIE, PLANA_PARED = N.PLANA_PARED, PRONO = N.PRONO, PUNO = N.PUNO, RAD = N.RAD, SUELTA = N.SUELTA,
         SUPINO_SUELO = N.SUPINO_SUELO, aLosLados = N.aLosLados, abre = N.abre, aplicar = N.aplicar, apoyada = N.apoyada, bajaSube = N.bajaSube,
         bajoZapa = N.bajoZapa, baseEjes = N.baseEjes, busca = N.busca, colgando = N.colgando, conAgarre = N.conAgarre,
-        cruzadosEnPecho = N.cruzadosEnPecho, deTalon = N.deTalon, el = N.el, enPunta = N.enPunta, enSuMuslo = N.enSuMuslo,
+        cruzadosEnPecho = N.cruzadosEnPecho, deTalon = N.deTalon, dosLados = N.dosLados, el = N.el, enPunta = N.enPunta, enSuMuslo = N.enSuMuslo,
         enSusMuslos = N.enSusMuslos, entre = N.entre, estirado = N.estirado, inclinado = N.inclinado, largo = N.largo, lejos = N.lejos,
         manoHacia = N.manoHacia, mas = N.mas, menos = N.menos, n1 = N.n1, n2 = N.n2, plano = N.plano, por = N.por, porArco = N.porArco,
         punto = N.punto, puntoEnMuslo = N.puntoEnMuslo, refleja = N.refleja, reflejo = N.reflejo, resolver = N.resolver, sinParte = N.sinParte,
@@ -831,6 +831,11 @@
         pasos: ['e', 'rep', 'rep', 'rep']
       };
     })();
+
+    /* ── (nota 81) cuando cambia de lado, cambia la cámara ── Los que hacen un lado y después el otro dándose la vuelta: el segundo se veía
+       de espaldas. [el ejercicio, la última postura del primer lado, la primera del segundo] (dosLados, en 70-coreografias.js) */
+    [['estiramiento-cuadriceps-tumbado', 'r', 'a2', { por: 0 }]].forEach(function (q) { COREO[q[0]] = dosLados(COREO[q[0]], q[1], q[2], q[3]); });
+
   })();
     return {"sentadilla-mancuernas": "c6ff61582506", "sentadilla-prisionero": "db9cc3079475", "sentadilla-sumo-mancuerna": "3c5a7fd3fa80", "sentadilla-frontal-mancuernas": "78e8727e5448", "sentadilla-sumo-barra": "69056a007525", "sentadilla-al-banco-barra": "ab325fa78420", "sentadilla-frontal-barra": "f1e20cecb6e1", "sentadilla-por-encima-cabeza": "20af7ff5f9f0", "sentadilla-hack-barra": "b7f6e4427044", "media-sentadilla-apoyo": "cc8f53c415ac", "sentadilla-deslizando-pared": "8ec8e0eee9f6", "sentadilla-hindu": "4806ef9c53fc", "sentarse-levantarse": "d5449dee5cae", "sentarse-levantarse-pie-adelantado": "a8e1d71c7291", "extension-rodilla-sentado": "d9728411b7f8", "bajada-escalon": "f9d6db85b920", "subida-banco-mancuernas": "01d5e2879cf0", "subida-banco-barra": "008d61188fe2", "sentadilla-una-pierna": "1d66cf2ceae4", "sentadilla-camaron": "ccc5e97d5447", "sentadilla-pistol": "3adc6cc54c0a", "curl-nordico-inverso": "3cd42f5f2b05", "estiramiento-flexor-cadera-rodillas": "8aa323311a85", "elevacion-pierna-recta": "32a0b414d346", "cuadriceps-isometrico-toalla": "71fd512a7d6f", "estiramiento-cuadriceps-tumbado": "7f550ebbee2e", "estiramiento-cuadriceps-de-pie": "8f51e6988e63", "salto-rodillas-pecho": "4539fbaeca0e", "salto-horizontal": "c24e2240464b", "salto-cajon": "3bd1c7602998", "impulso-alterno-escalon": "4287dab8892e"};
   });

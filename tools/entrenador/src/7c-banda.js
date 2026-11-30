@@ -363,7 +363,8 @@
       var b = sobre(base, { pi: { e: MUSLO, z: 0, c: 4 }, ti: { tob: 4 } });
       return {
         vista: [[62, 10], [112, 12]], rastro: 'ti', esfuerzo: [0, 1], clavos: T2, clavosEn: { b: TD },
-        material: [['poste', { en: [10, ZP], alto: 150 }], ['banda', { lazos: [{ en: 'tobillo-i' }, { en: [10, H, ZP], r: 3.7 }], tiras: [{ de: [10, H, ZP + 3.5], a: 'lazo:0' }] }]],
+        /* (nota 81) «si lo necesita, agárrese a un apoyo estable»: una silla, a su derecha y con el respaldo a mano (al otro lado de la cámara). No la toca */
+        material: [['poste', { en: [10, ZP], alto: 150 }], ['banda', { lazos: [{ en: 'tobillo-i' }, { en: [10, H, ZP], r: 3.7 }], tiras: [{ de: [10, H, ZP + 3.5], a: 'lazo:0' }] }], ['silla', { en: [-62, 24], rumbo: -90 }]],
         posturas: { a: a, m: m, b: b }, inicio: 'm', encuadra: ['a', 'b'],
         rep: [['b', 1.2, 'empuje', TD], ['b', 0.5, null, TD], ['m', 1.7, 'freno', TD], ['m', 0.4, null, TD]],
         pasos: ['a', { sec: [['m', 1, 'suave']], desde: 'a' }, { sec: [['b', 1.2, 'empuje', TD]], desde: 'm' }, { rep: 1.2 }]
@@ -774,4 +775,10 @@
         pasos: ['s', { sec: [['n', 1.4, 'suave']], desde: 's' }, 'rep']
       };
     })();
+
+    /* ── (nota 81) cuando cambia de lado, cambia la cámara ── Los que hacen un lado y después el otro dándose la vuelta: el segundo se veía
+       de espaldas. [el ejercicio, la última postura del primer lado, la primera del segundo] (dosLados, en 70-coreografias.js) */
+    [['almeja-banda', 'a', 'a2'],
+     ['press-pallof-banda-rodillas', 'a', 'a2']].forEach(function (q) { COREO[q[0]] = dosLados(COREO[q[0]], q[1], q[2], q[3]); });
+
   })();

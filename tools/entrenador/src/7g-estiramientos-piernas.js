@@ -159,7 +159,9 @@
       for (i = 1; i <= N; i++) { ida.push(['c' + (i % N), T, 'lineal']); vuelta.push(['c' + ((N - i) % N), T, 'lineal']); }
       P.a = a;
       return {
-        vista: [[24, 18], [100, 12]], rastro: 'pel', clavos: T2,
+        /* (nota 81) «si lo necesita, sujétese con las dos manos a una encimera o al respaldo de una silla»: la silla, delante y con el respaldo
+           hacia él, a mano de las dos. No la toca. La primera vista pasa de 24° a 58°: de frente, la silla le tapaba la cadera */
+        vista: [[58, 18], [100, 12]], rastro: 'pel', clavos: T2, material: [['silla', { en: [0, 64], rumbo: 0 }]],
         posturas: P, inicio: 'a', encuadra: ['a', 'c0', 'c2', 'c4', 'c6'],
         pasos: ['a', { sec: [['c0', 0.8, 'suave']].concat(ida, ida), desde: 'a', dura: 7.0 }, { sec: [['c0', 0.4]].concat(vuelta, vuelta), desde: 'c0', dura: 6.6 }]
       };
@@ -1298,5 +1300,10 @@
         pasos: [{ sec: W.sale().concat(sube(1)), desde: 's0' }, 'k1', { sec: fin, desde: 'k1', dura: Math.ceil(T * 10) / 10 + 0.4 }]
       };
     })();
+
+    /* ── (nota 81) cuando cambia de lado, cambia la cámara ── Los que hacen un lado y después el otro dándose la vuelta: el segundo se veía
+       de espaldas. [el ejercicio, la última postura del primer lado, la primera del segundo] (dosLados, en 70-coreografias.js) */
+    [['estiramiento-banda-iliotibial-de-pie', 'p0', 'p0g'],
+     ['estiramiento-aductores-escalon', 'a0', 'a0g']].forEach(function (q) { COREO[q[0]] = dosLados(COREO[q[0]], q[1], q[2], q[3]); });
 
   })();

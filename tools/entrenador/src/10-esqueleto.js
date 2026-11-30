@@ -69,6 +69,7 @@
     if (q.palma) r.palma = [-q.palma[0], q.palma[1], q.palma[2]];
     if (q.barra) r.barra = [-q.barra[0], q.barra[1], q.barra[2]];
     if (q.dedos) r.dedos = [-q.dedos[0], q.dedos[1], q.dedos[2]];
+    if (q.gira) r.gira = -q.gira;            /* (29-11-2026) el brazo que cuelga con los ejes vueltos: del otro lado, vueltos al revés */
     /* lo que se ladea la muñeca (lat) gira sobre la palma sin signo de lado (manoDe): en el otro lado es el giro contrario. Sin esto,
        la mano reflejada quedaba ladeada hacia el lado opuesto (23-11-2026: las posturas del otro lado de nueve vídeos, con las yemas
        de 4 a 28 cm de donde les tocaba) */
@@ -90,7 +91,12 @@
       /* ── el brazo ── */
       var a = deLado(P, 'b', k) || { e: 7, z: 90, g: 90, c: 12 };
       var hom = mas(T.pt, aplicar(T.Bt, [s * D.hombroX, D.hombroY + S.hom[k][0], S.hom[k][1]]));
-      if (a.cuelga) a = { a: mas(hom, [s * a.cuelga[0], -(a.largo || 50), a.cuelga[1]]), polo: a.polo || [s * 0.6, 0, -1] };
+      /* el brazo que cuelga: la mano, bajo el hombro, corrida [hacia fuera, hacia delante] en los ejes del mundo; «gira» (29-11-2026): esos
+         ejes, vueltos esos grados sobre la vertical (lo pone rotada(), en 60-director.js, cuando el cuerpo no mira a +Z) */
+      if (a.cuelga) {
+        var cgi = (a.gira || 0) * RAD, cgc = Math.cos(cgi), cgs = Math.sin(cgi), cox = s * a.cuelga[0], coz = a.cuelga[1];
+        a = { a: mas(hom, [cox * cgc + coz * cgs, -(a.largo || 50), -cox * cgs + coz * cgc]), polo: a.polo || [s * 0.6 * cgc - cgs, 0, -s * 0.6 * cgs - cgc] };
+      }
       if (a.a) {
         var marco = a.en === 'torax' ? T.Bt : a.en === 'pelvis' ? S.B : null;
         var meta = marco ? mas(a.en === 'torax' ? T.pt : S.p, aplicar(marco, a.a)) : a.a;
@@ -120,7 +126,9 @@
           pq = aplicar(S.B, [s * 0.25, 0.1, 1]);
           /* con el tronco muy inclinado hacia delante (una bisagra de cadera), «delante de la pelvis» es el suelo y la rodilla se
              iría hacia fuera: con el pie plantado, la rodilla va hacia donde apunta el pie */
-          if (pie) { var wq = entre((-S.B[2][1] - 0.766) / 0.174, 0, 1); if (wq > 0) pq = mezcla(pq, [pie.punta[0] + s * 0.08, 0.5, pie.punta[2]], wq * wq * (3 - 2 * wq)); }
+          /* (29-11-2026) ese pelo hacia fuera (0,08) va en el eje de lado del cuerpo, no en el X del mundo: con el cuerpo vuelto (rotada, en
+             60-director.js) la rodilla dobla hacia el mismo sitio. Mirando a +Z es lo mismo que antes */
+          if (pie) { var wq = entre((-S.B[2][1] - 0.766) / 0.174, 0, 1); if (wq > 0) pq = mezcla(pq, [pie.punta[0] + s * 0.08 * Math.cos(rumbo * RAD), 0.5, pie.punta[2] - s * 0.08 * Math.sin(rumbo * RAD)], wq * wq * (3 - 2 * wq)); }
         }
         var rq = dosHuesos(cad, q.a, D.muslo, D.pierna, mas(cad, por(pq, 100)));
         S.q[k] = { u: aLocal(S.B, unidad(menos(rq.medio, cad))), l: aLocal(S.B, unidad(menos(rq.fin, rq.medio))) };

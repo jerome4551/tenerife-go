@@ -1002,4 +1002,12 @@
         pasos: [{ sec: [['c', 0.9], ['t', 1.3, 'empuje']], desde: 'c' }, { sec: [['l', 1.7, 'freno']], desde: 't' }, { rep: 1.9 }]
       };
     })();
+
+    /* ── (nota 81) cuando cambia de lado, cambia la cámara ── Los que hacen un lado y después el otro dándose la vuelta: el segundo se veía
+       de espaldas. [el ejercicio, la última postura del primer lado, la primera del segundo] (dosLados, en 70-coreografias.js) */
+    [['plancha-lateral', 'a', 'a2'],
+     ['plancha-lateral-dinamica', 'a', 'a2'],
+     ['plancha-lateral-rodillas', 'a', 'a2'],
+     ['press-pallof-polea', 'a', 'a2']].forEach(function (q) { COREO[q[0]] = dosLados(COREO[q[0]], q[1], q[2], q[3]); });
+
   })();

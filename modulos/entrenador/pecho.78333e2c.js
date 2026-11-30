@@ -12,9 +12,9 @@
     var ALTO_MUN = N.ALTO_MUN, C = N.C, COREO = N.COREO, D = N.D, EN_BARRA = N.EN_BARRA, EN_SUELO = N.EN_SUELO, PIE = N.PIE,
         PLANA_PARED = N.PLANA_PARED, PRONO = N.PRONO, RAD = N.RAD, SUELTA = N.SUELTA, Z_BIS = N.Z_BIS, aDosBrazos = N.aDosBrazos,
         aLosLados = N.aLosLados, aUnBrazo = N.aUnBrazo, abre = N.abre, apoyada = N.apoyada, arco = N.arco, bajaSube = N.bajaSube, busca = N.busca,
-        colgando = N.colgando, cruz = N.cruz, el = N.el, entre = N.entre, estirado = N.estirado, flexion = N.flexion, girar = N.girar,
-        inclinado = N.inclinado, largo = N.largo, lejos = N.lejos, linea = N.linea, mas = N.mas, mediaVuelta = N.mediaVuelta, menos = N.menos,
-        plano = N.plano, por = N.por, punto = N.punto, refleja = N.refleja, resolver = N.resolver, sobre = N.sobre, tabla = N.tabla,
+        colgando = N.colgando, cruz = N.cruz, dosLados = N.dosLados, el = N.el, entre = N.entre, estirado = N.estirado, flexion = N.flexion,
+        girar = N.girar, inclinado = N.inclinado, largo = N.largo, lejos = N.lejos, linea = N.linea, mas = N.mas, mediaVuelta = N.mediaVuelta,
+        menos = N.menos, plano = N.plano, por = N.por, punto = N.punto, refleja = N.refleja, resolver = N.resolver, sobre = N.sobre, tabla = N.tabla,
         tablaAlta = N.tablaAlta, une = N.une, unidad = N.unidad;
   /* ───────────────────────── las coreografías: PECHO (bloque 2) ─────────────────────────
      Las mismas reglas que en 70-coreografias.js: cada una sale de los pasos verificados de su ficha y no añade técnica
@@ -456,15 +456,20 @@
         a2: sobre(vuelto, { giro: [180, 0, 0] }),
         b2: sobre(vuelto, { pel: [6, 86, -2], giro: [218, 0, 0], cab: [0, -10, 0] })
       };
-      /* para cambiar de lado se da la vuelta (de cara a la pared), con los brazos sueltos, y apoya la otra mano */
-      var vuelta = mediaVuelta(posturas, 'v', 1.4, { b: aLosLados(8), m: SUELTA }, 'a2');
+      /* para cambiar de lado se da la vuelta, con los brazos sueltos, y apoya la otra mano. (Nota 81) La da de espaldas a la pared y de cara a
+         la cámara (antes, de cara a la pared), y la cámara pasa con él al otro lado: dosLados, al final del fichero */
+      /* antes de girar baja el brazo (v0) y hasta haber girado (v3) no apoya la otra mano: girando de espaldas a la pared con una mano yendo
+         o viniendo de ella, la mano se metía en la pared a medio camino (1,9 cm). Esa mano va clavada a su camino, que es recto */
+      var SUELTOS = { b: aLosLados(8), m: SUELTA };
+      posturas.v0 = SUELTOS; posturas.v3 = sobre({ pi: vuelto.pi, pd: vuelto.pd, giro: [180, 0, 0] }, SUELTOS);
+      var vuelta = [['v0', 0.5, 'suave', ['mi', 'ti', 'td']]].concat(mediaVuelta(posturas, 'v', 1.4, SUELTOS, 'v3', -1), [['a2', 0.6, 'suave', ['md', 'ti', 'td']]]);
       return {
         vista: [-34, -150], isometrico: 'b', clavos: [],
         material: [['pared', { x: punto[0] + ALTO_MUN, z: 0, normal: [-1, 0, 0], ancho: 130 }]],
         posturas: posturas,
         encuadra: ['b', 'b2'],
         pasos: ['a', { sec: [['b', 1.7, 'suave', ['mi', 'ti', 'td']]], desde: 'a' },
-                { sec: [['b', 0.4, null, ['mi', 'ti', 'td']], ['a', 1.0, 'suave', ['mi', 'ti', 'td']]].concat(vuelta, [['b2', 1.5, 'suave', ['md', 'ti', 'td']]]), desde: 'b' }]
+                { sec: [['b', 0.4, null, ['mi', 'ti', 'td']], ['a', 1.0, 'suave', ['mi', 'ti', 'td']]].concat(vuelta, [['b2', 1.5, 'suave', ['md', 'ti', 'td']]]), desde: 'b', dura: 6.0 }]
       };
     })();
     /* ══════════ el bloque 20 (28-11-2026): tres flexiones sin material ══════════ */
@@ -534,6 +539,11 @@
         };
       })();
     })();
+
+    /* ── (nota 81) cuando cambia de lado, cambia la cámara ── Los que hacen un lado y después el otro dándose la vuelta: el segundo se veía
+       de espaldas. [el ejercicio, la última postura del primer lado, la primera del segundo] (dosLados, en 70-coreografias.js) */
+    [['estiramiento-pecho-pared', 'v0', 'v3']].forEach(function (q) { COREO[q[0]] = dosLados(COREO[q[0]], q[1], q[2], q[3]); });
+
   })();
     return {"press-banca-mancuernas": "ea7e2428539f", "press-inclinado-mancuernas": "ec72ffef0e80", "press-inclinado-mancuernas-agarre-neutro": "60d10b66214b", "press-declinado-mancuernas": "45c9428d0f5a", "press-mancuerna-un-brazo": "66bd8ec609e1", "press-mancuernas-juntas": "f091713b4a71", "press-suelo-mancuernas": "6dfbda271d6b", "press-inclinado-barra": "55155a5da1b0", "press-declinado-barra": "f979c8c00d1e", "aperturas-mancuernas": "280ac673880f", "aperturas-inclinadas-mancuernas": "424fe64cf9dd", "aperturas-declinadas-mancuernas": "61480bf7b82e", "apertura-mancuerna-un-brazo": "07aab169f9f8", "pullover-mancuerna": "f95f5139fb5b", "pullover-barra-brazos-flexionados": "438b948a4041", "cruce-poleas": "bf3634bd668f", "cruce-poleas-bajo-alto": "b5881a421586", "cruce-poleas-alto-bajo": "31e1daaddc42", "press-pecho-polea-un-brazo": "f98b97747751", "aperturas-polea-banco-plano": "9b499a8c4931", "aperturas-polea-banco-inclinado": "90b53f929484", "aperturas-polea-sentado": "f38143f27693", "flexion-pared": "4fc6b2c075b4", "flexion-inclinada": "0d583fcb2245", "flexion-declinada": "9b633bee29db", "flexion-rodillas": "e04101fe4fe8", "flexion-abierta": "5ef35ab79883", "flexion-manos-escalonadas": "3d73f42d667e", "flexion-arquero": "552ca8b5da70", "flexion-explosiva": "dacd796e5eec", "flexion-deficit": "c09f9f22c1f2", "fondos-paralelas": "f581ec3ed8d1", "estiramiento-pecho-sentado": "9036a173b2a4", "estiramiento-pecho-marco-puerta": "608bc0ca7dd6", "estiramiento-pecho-pared": "1e80b89c616c", "flexion-despegue-manos": "a58981776f33", "flexion-una-pierna": "1a0aa82d92ee", "flexion-en-t-ocho-tiempos": "bdc4d6f46f09"};
   });

@@ -49,7 +49,7 @@ vectorial que se mueve dentro de la app. Aquí están sus fuentes; lo que la app
 | `src/90-huellas.js` | lo escribe `construir.py`: la huella de los pasos con los que se hizo cada coreografía (todas; al motor van las del bloque 1 y a cada trozo, las suyas) |
 | `src/95-trozos.js` | las coreografías, por trozos: qué fichero tiene cada ejercicio, y pedirlo cuando hace falta (`pedir`, `todo`, `_trozo`) |
 | `src/99-salida.js` | `window.TG_ENTRENADOR` |
-| `pruebas/` | hojas de contacto, un ejercicio desde varios lados (`vistas.html`), el repaso paso a paso contra la ficha (`repaso.py`), las medidas de una postura (`mide.js`), el camino de una postura a otra (`camino.js`: dónde una zapatilla baja del suelo), los contactos (`contactos.js`: el suelo, las paredes, la mano que se apoya y las manos en los muslos, de todas o de una; lo usa la auditoría), el movimiento (`movimiento.js`), la mano contra la cabeza (`manocabeza.js`), las manos de las posturas reflejadas (`espejos.js`), los gestos fotograma a fotograma, el reproductor suelto, las capturas y la grabación a MP4 |
+| `pruebas/` | hojas de contacto, un ejercicio desde varios lados (`vistas.html`), el repaso paso a paso contra la ficha (`repaso.py`), las medidas de una postura (`mide.js`), el camino de una postura a otra (`camino.js`: dónde una zapatilla baja del suelo), los contactos (`contactos.js`: el suelo, las paredes, la mano que se apoya y las manos en los muslos, de todas o de una; lo usa la auditoría), el movimiento (`movimiento.js`), la mano contra la cabeza (`manocabeza.js`), las manos de las posturas reflejadas (`espejos.js`), las posturas giradas, dadas la vuelta o corridas (`rotada.js`), desde dónde ve la cámara a Jérôme (`camara.js`: quién se da la vuelta y queda de espaldas), los gestos fotograma a fotograma, el reproductor suelto, las capturas y la grabación a MP4 |
 | `muestra/` | la página de muestra (un solo fichero, para enseñarla en el móvil) |
 
 ## Por trozos (16 de noviembre de 2026)
@@ -132,7 +132,7 @@ Con `bi`/`bd`, `mi`/`md`, `pi`/`pd`, `ti`/`td` se da cada lado por separado.
 | `hom: [sube, adelanta]` | los hombros (encogerlos, juntar omóplatos: adelanta −) |
 | `b: { e, z, g, c }` | el brazo por ángulos: `e` cuánto se levanta (0 cuelga, 90 horizontal), `z` hacia dónde (0 al frente, 90 al lado), `g` giro del húmero, `c` el codo |
 | `b: { a: [x, y, z], polo: [...], en: 'torax' \| 'pelvis' }` | el brazo por destino: la muñeca va a ese punto (del mundo, o del tórax o la pelvis) y el codo tira hacia `polo` |
-| `b: { cuelga: [dx, dz], largo }` | el brazo colgando a plomo del hombro (peso muerto) |
+| `b: { cuelga: [dx, dz], largo, gira }` | el brazo colgando a plomo del hombro (peso muerto); `gira`: los grados que giran sobre la vertical ese `[dx, dz]` y su `polo` (lo pone `rotada`) |
 | `m: { tipo, prono, mun, lat }` | la mano: `puno`, `abierta`, `plana`, `suelta`, `indice`, `pulgar`, `separados` (abierta, con los dedos bien separados) y `yemas` (esa misma en tienda: apoyada solo en las yemas y el pulgar, o en garra sobre algo ancho); un gesto pasa a otro poco a poco: los dedos se cierran, no saltan. `prono` 90 palma abajo o atrás, −90 arriba o adelante; `mun`, cuánto se dobla la muñeca (+ hacia la palma, − hacia el dorso); `lat`, cuánto se ladea (+ hacia el pulgar en la mano izquierda; no se refleja en la derecha) |
 | `m: { tipo, barra: [x, y, z], palma: [x, y, z] }` | la mano que **agarra algo**: se dice, en el mundo, a lo largo de qué va lo que agarra (`barra`) y hacia dónde mira la palma (`palma`; con `barra`, solo de qué lado queda), y el antebrazo gira lo que haga falta, esté el codo donde esté. `EN_BARRA` (la palma hacia delante: una dominada, un press tumbado), `EN_BARRA_SUP` (hacia él). Con `prono` solo, el puño gira con el codo y acaba atravesado en la barra |
 | `m: { tipo, palma: [x, y, z], dedos: [x, y, z] }` | la mano que **se apoya de plano** en algo: se dice, en el mundo, hacia dónde mira la palma y hacia dónde van los dedos, y la mano se queda así haga lo que haga el antebrazo (sin `dedos`, los dedos siguen la línea del antebrazo y la mano se inclina con él: las yemas se hunden o el talón de la mano se levanta). `apoyada(dedos, palma, tipo)` la escribe; `EN_SUELO` (la palma abajo, los dedos al frente) y `PLANA_PARED` (la palma hacia la pared de delante, los dedos arriba). La muñeca de una mano apoyada va a **`ALTO_MUN` (2,7 cm)** de su superficie; de canto (el meñique abajo), a `ALTO_CANTO` (5,1) Con `peso` (bloque 20; de 0 a 1, por omisión 1) la mano va así de plano pero **en el aire**: con menos de 1 las cuentas no la toman por una mano apoyada (la mano que se despega del suelo en una flexión: `peso: 0.97`) |
@@ -142,7 +142,11 @@ Con `bi`/`bd`, `mi`/`md`, `pi`/`pd`, `ti`/`td` se da cada lado por separado.
 
 Ayudas: `sobre(base, cambios)`, `refleja(postura)`, `tabla(ángulo, extra)` (en plancha sobre las
 puntas), `aLosLados(codo)`, `PUNO`, `PRONO`, `SUPINO`, `SUELTA`, `PALMA_ABAJO`, `EN_BARRA`, `EN_BARRA_SUP`, `COLGADO`,
-`bajaSube`, `subeBaja`.
+`bajaSube`, `subeBaja`. Y, desde la nota 81 (`60-director.js`), para lo que se hace de un lado y después del otro junto a algo que
+no se mueve (una pared, una silla, una barandilla): `rotada(postura, grados, [x, z])` (la misma postura girada sobre la vertical
+en torno a ese punto: gira `pel`, `giro`, y todo lo dicho en el mundo —manos, pies, `polo`, `suelo`, `rumbo`, lo que `cuelga`—) y
+`deVuelta(postura, z0)` (su reflejo de través, en el plano Z = z0: reflejada y con media vuelta; queda donde estaba, mirando al
+otro lado y con el otro costado hacia lo mismo). No valen para las posturas dichas con `base` (dan error).
 
 La rodilla de un pie plantado se dobla hacia delante de la pelvis; con el tronco muy inclinado (una bisagra de cadera:
 más de 50°) va hacia donde apunta el pie, que es por donde se dobla de verdad. Si hace falta otra cosa, `polo`.
@@ -185,6 +189,17 @@ no van clavadas), `columnaSinDemora: true` (bloque 21: tampoco la columna va det
 una zancada). Y `ojosCerrados: ['o', 'o2']` (bloque 19): las posturas en las que Jérôme cierra los ojos, al llegar a ellas y
 mientras las mantiene (la cigüeña; lo obedecen `60-director.js` y `Cabeza.cerrar`, en `30-cabeza.js`). Desde el bloque 20, de una de
 esas posturas a otra no los abre: así puede mecerse con los ojos cerrados (dos posturas casi iguales entre las que va y viene).
+
+**Cuando cambia de lado, cambia la cámara** (nota 81; Jérôme: «de espalda no se verá correctamente. Cuando cambia de lado,
+cambia la cámara o el ángulo de vista»). Lo que se hace de un lado y después del otro dándose la vuelta lleva un segundo juego
+de vistas: `vistaB: [[-168, 10], [-128, 12]]` (tantas como `vista`; con «Girar» se cambia de vista dentro del juego del lado en
+que esté), `ladoB: { postura: 1, … }` (de qué lado es cada postura: 1, del segundo; entre 0 y 1, las de paso mientras se da la
+vuelta: la cámara va de un juego al otro con ese peso, por el camino corto; las que no están, 0) y `encuadraB: [...]` (las
+posturas del segundo lado que tienen que caber en su juego, como `encuadra` en el primero). Los rumbos de `vistaB` se escriben
+«seguidos» de los de `vista` (de −12 a −168 se va por −90, no por +90: por donde él da la cara mientras gira). Y `aguanta:
+['bB']`: las posturas que una secuencia mantiene (un tramo de esa postura a ella misma) enseñando el esfuerzo, como la
+`isometrico` cuando el paso entero es mantener; hace falta para el segundo lado, que se mantiene dentro de una secuencia.
+`auditar_entrenador.js` comprueba las cuatro claves.
 
 Los clavos: `'ti'` (el tobillo, donde esté), `'mi@0:28'` (la mano al agarre del material 0, a 28 cm
 del centro), `'mi=x,y,z'` (a un punto).
@@ -919,13 +934,55 @@ una pierna (38 cm) de la rodilla: con medio centímetro de menos, la rodilla sal
   vista desde cada lado: cada una enseña limpia una de las dos.
 - **De un lado y después del otro** (Jerome, 29-11-2026, por la posición tándem: «que si no solo trabaja un lado»). Lo que se
   hace de un lado se enseña también del otro, lo diga o no la ficha: el tándem cambia de pie y el leñador hace las dos
-  diagonales (baja, cambia de lado por abajo y sube hacia el otro). Queda de un solo lado la plancha lateral contra la pared:
-  para apoyar el otro antebrazo tendría que darse la vuelta, y desde sus dos cámaras se le vería de espaldas (está por decidir).
+  diagonales (baja, cambia de lado por abajo y sube hacia el otro). Quedaba de un solo lado la plancha lateral contra la pared:
+  para apoyar el otro antebrazo tiene que darse la vuelta, y desde sus dos cámaras se le veía de espaldas (nota 81: se da la
+  vuelta y la cámara pasa con él al otro lado).
 - **Las piernas juntas son las zapatillas tocándose** (unos 10,8 cm de eje a eje; las espinillas, 12). En el encogimiento en el
   banco iban cerradas 4,5° y una zapatilla se metía 3,7 cm en la otra: desde las dos vistas del vídeo no se veía (una tapa a la
   otra), y lo dijo la cuenta de las piernas (`piernas.js`, herramientas), que también hay que pasar a cada bloque.
 - **Lo que queda sin tocar.** En el salto con la rodilla al pecho, cada mano cambia de sitio dos veces en medio segundo y
   quiere girar de 21° a 27° en un cuadro (el motor reparte lo que pasa de 20°): con las palmas dichas giraba más (46°).
+
+### Lo que salió en la nota 81 (29 de noviembre de 2026)
+
+Sin vídeos nuevos (siguen 738): lo que Jerome decidió al ver la nota 80.
+
+- **Cuando cambia de lado, cambia la cámara** (Jerome: «de espalda no se verá correctamente. Cuando cambia de lado, cambia la
+  cámara o el ángulo de vista»). Quien hace un lado y después el otro dándose la vuelta quedaba de espaldas en el segundo. Ahora
+  la coreografía lleva un segundo juego de vistas (`vistaB`, `ladoB`, `encuadraB`: arriba, en «Una coreografía») y el Director
+  pasa de uno a otro mientras él se da la vuelta. Los dos juegos van **a la misma escala** (la menor): al pasar de lado no se
+  acerca ni se aleja. `dosLados(co, de, a, o)` (`70-coreografias.js`) se lo pone a una coreografía ya hecha sin tocar sus
+  posturas: el segundo juego es el primero en un espejo (el plano que lleva el frente del pecho de un lado al del otro). Lo
+  llevan veinte de antes (al final de cada trozo): los doce tumbados de lado o en plancha lateral (se dan la vuelta por boca
+  arriba: la cámara pasa por los pies o por la cabeza), el cuádriceps y el libro abierto tumbados, los cuatro de pie junto a
+  una pared o un escalón, los dos Pallof, enhebrar la aguja y la zancada baja con rotación.
+- **La media vuelta, de cara a la cámara.** La cámara va de una vista a su reflejo por el camino corto; si él gira por el otro
+  lado, a media vuelta se le ve la espalda. En la plancha lateral contra la pared gira por −X; en los dos estiramientos con la
+  mano en la pared (`mediaVuelta(…, −1)`), de espaldas a la pared, y antes baja el brazo (y no apoya la otra mano hasta haber
+  girado): con una mano yendo o viniendo de la pared mientras gira, se metía en ella. En los dos Pallof gira de cara a la polea
+  (por el otro lado el cable se le enrollaría) y se le ve la espalda medio segundo, solo mientras gira.
+- **De un lado y después del otro, junto a algo que no se mueve**: `deVuelta(postura)` (el otro lado, donde estaba) y
+  `rotada(postura, grados, [x, z])` (las posturas de la vuelta); `movida(postura, [dx, dz])` la corre por el suelo. Las prueba
+  `pruebas/rotada.js` con todas las posturas de todos los vídeos. Una mano que no dice hacia dónde mira no gira con el cuerpo:
+  quien gire una postura así tiene que decir la mano. Y `refleja` no cambia el `rumbo` de un pie plantado (hay coreografías
+  que cuentan con eso): `deVuelta` sí.
+- **Mantener dentro de una secuencia** (`aguanta`): el segundo lado de una isométrica se mantiene en una secuencia, y sin eso
+  no enseñaba el esfuerzo. La postura tiene que mantenerse de verdad: un tramo de ella a ella misma.
+- **El gateo, sobre la pista** (Jerome: «busca la mejor manera de enseñar el ejercicio»). Lo que recorre un camino con las
+  manos en el suelo también va sobre la pista: se escribe «de viaje» y cada postura se lleva a su sitio con `movida`, corrida lo
+  que lleva andado (`av`). Sobre la pista los tramos son **lineales**: el suelo pasa a paso constante (la pista va con el
+  tiempo del tramo, no con su curva) y lo apoyado tiene que ir con él. La media vuelta sobre manos y pies se hace con `rotada`:
+  la mano y el pie contrarios, por el aire, y el cuerpo siempre a medio camino de lo apoyado. Las piedras de la pista, por
+  fuera de donde pisan las manos (`marcas` dichas una a una).
+- **Los apoyos que nombra la ficha se dibujan** (Jerome: «si es necesario usar la pared o barandilla tiene que aparecer en el
+  vídeo y en buena calidad»). La `barandilla` (material nuevo) y la de la pista (`baranda`), la `silla` y la `pared`, del lado
+  de lejos de la cámara y a mano; no los toca si la ficha dice «si lo necesita». Una pared a la espalda («si se balancea,
+  apóyese») queda a un par de dedos. Y **una pared delante de él no se puede ver de frente** (queda entre él y la cámara, y una
+  pared no tapa a Jérôme): el paso que la nombra se ve desde detrás, con las yemas en ella (el paso cruzado lateral: `vistaB` y
+  la pared con `soloDeCara`), y las manos clavadas a su camino: sueltas, entre postura y postura se metían en la pared.
+- **La ficha que cambia.** `equilibrio-puntillas-talones` dice ya «junto a una silla firme» en los once idiomas (y en
+  `idiomas/ro-fuente/`): es lo que el vídeo enseñaba. Al cambiar un paso en castellano cambia su huella (`src/90-huellas.js`,
+  sola al construir) y el trozo que la lleva.
 
 ## El material (`50-material.js`)
 
@@ -950,6 +1007,7 @@ va con los pies, deslizándose por el suelo: el curl de isquios deslizando los t
   de su canto). Va siempre detrás de Jérôme. Con `tapa: true` (y la normal a lo largo de un eje) **tapa de verdad lo que queda
   detrás de su bulto**: el extremo de un muro visto de canto (`ancho: 18, grueso: 70, alto: 132`), junto al que se tumba con una
   pierna a cada lado.
+  (Nota 81) `soloDeCara: true`: vista por detrás no se pinta ni su canto (la pared que queda entre Jérôme y la cámara).
 - `banco`: `respaldo: 45` lo inclina; `85`, casi vertical (una silla); **negativo, declinado**. Con el respaldo
   levantado va con `rumbo: 180` (el respaldo sale hacia −Z, donde queda la cabeza de quien se tumba). `tapa: true`: el
   respaldo tapa de verdad lo que tiene detrás (para quien se pone de pie al otro lado, con un brazo por encima).
@@ -998,6 +1056,10 @@ va con los pies, deslizándose por el suelo: el curl de isquios deslizando los t
   de un pie al otro). Con `agarreY` (y `agarreZ`) tiene `agarre`: `'mi@1:22'` clava la mano a ella.
 
 - `poste`: `{ en: [x, z], alto, r }`. Un tubo con su pie; no tiene agarre: la mano que se sujeta a él va con su postura.
+- `barandilla` (nota 81): un pasamanos cromado sobre postes de hierro con su pie, y un larguero más fino abajo. `{ de: [x, z],
+  a: [x, z] (por dónde va, en el suelo), alto (90), postes (2: en las puntas), bajo (46; 0, sin larguero), vuelo (8: lo que el
+  pasamanos sobresale de los postes) }`. El pasamanos va en tramos cortos, cada uno a su fondo. `pasamanos()` da los dos
+  extremos de su eje, para quien le ponga la mano.
 - `banda`: `{ tiras: [...], lazos: [...], color }`. Una **tira** va de un punto a otro (`de`, `a`) pasando por los que se digan
   (`por`), y es más fina cuanto más se estira (`largo0`, lo que mide sin estirar). Un punto es: del mundo (`[x, y, z]`); una mano
   (`'mano-i'`, o `'manos'`, entre las dos); un pie que la pisa (`'pie-i'`, bajo el arco; `'bola-i'`, bajo la parte de delante: sale
@@ -1058,6 +1120,8 @@ El material del bloque 18:
   detrás), sillas: [[cm, x, rumbo], …] (bloque 21: unas sillas que pasan con el suelo, una por vuelta; lejos por detrás se
   desvanecen, que si no se verían flotando sobre el mar del fondo) }`. No guarda nada de un cuadro a otro: dónde está el suelo
   sale de entre qué dos posturas va. Sin `av` se queda quieta: vale para pintar una raya en la arena (el cangrejo).
+  (Nota 81) `baranda: { x, alto, cada, bajo, de, a }`: una barandilla a lo largo del camino, a ese lado (x); el pasamanos no pasa
+  y los postes sí, con el suelo, uno cada `cada` cm (150). Y vale también para lo que anda con las manos (el gateo).
 - `silla` (bloque 21): una silla de casa, de madera (el asiento, dos listones de respaldo y cuatro patas). `{ en: [x, z],
   rumbo (hacia dónde mira el asiento), alto (45: el del asiento), ancho (40), fondo (40), respaldo (88: hasta dónde llega) }`.
   Es el apoyo «por si hace falta» de los equilibrios y de los paseos de pantorrilla: va a su lado, a mano, y no la toca.

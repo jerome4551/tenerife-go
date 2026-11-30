@@ -1391,7 +1391,9 @@
       for (i = 1; i <= 3; i++) cajas.push([(H[i][1] + H[i + 1][1]) / 2, 0, 18, 32, 12]);
       var P = {}, k; for (k in W.P) P[k] = W.P[k];
       P.de = { pel: [0, PIE - 0.4, 0], cab: [9, 0, 0], p: { suelo: [9, 0], abre: 6 }, b: aLosLados(10), m: SUELTA };
-      var pista = W.pista({ cajas: cajas, marcas: 0 }); pista[1].av.de = [0, 0];
+      /* (nota 81) «Póngase al lado de una mesa o una barandilla para apoyarse cuando lo necesite»: la barandilla, a lo largo del camino y a
+         su izquierda (al otro lado de la cámara); los postes pasan con el suelo. No la toca */
+      var pista = W.pista({ cajas: cajas, marcas: 0, baranda: { x: 54, alto: 92 } }); pista[1].av.de = [0, 0];
       return {
         /* (la repetición sale de su primera postura, que es la de inicio; de pie, «de», solo está en el primer paso) */
         vista: [[-74, 12], [-30, 15]], clavos: [], zoom: 0.84, sinCuenta: true, posturas: P, inicio: W.ini, encuadra: ['de'], rep: W.sec, material: [pista],
@@ -1743,7 +1745,10 @@
       });
       W.P.de = sobre(W.P[W.ini], { bi: aLosLados(8), bd: aLosLados(8), m: SUELTA });
       return {
-        vista: [[-34, 12], [-76, 10]], clavos: T2, zoom: 0.86, sinCuenta: true, posturas: W.P, inicio: W.ini, encuadra: [W.ini], rep: W.sec, material: [W.pista()],
+        /* (nota 81) «Si lo necesita, roce una pared con los dedos para no perder el equilibrio»: la pared, a lo largo del camino y a su izquierda
+           (al otro lado de la cámara), a dos dedos de las yemas de esa mano. No la toca */
+        vista: [[-34, 12], [-76, 10]], clavos: T2, zoom: 0.86, sinCuenta: true, posturas: W.P, inicio: W.ini, encuadra: [W.ini], rep: W.sec,
+        material: [W.pista(), ['pared', { x: 92.5, z: 40, normal: [-1, 0, 0], ancho: 720 }]],
         pasos: [{ sec: [['de', 0.7, null, T2], [W.ini, 1.3, 'suave', T2]], desde: 'de' }, { rep: 0 }, { rep: 2.6 }, { rep: 5.4 }]
       };
     })();

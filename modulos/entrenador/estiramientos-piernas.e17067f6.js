@@ -13,12 +13,12 @@
         MATERIAL = N.MATERIAL, PIE = N.PIE, RAD = N.RAD, SUELTA = N.SUELTA, SUPINO_SUELO = N.SUPINO_SUELO, V = N.V, aLosLados = N.aLosLados,
         aUnBrazo = N.aUnBrazo, abre = N.abre, aplicar = N.aplicar, apoyada = N.apoyada, bajoZapa = N.bajoZapa, baseDe = N.baseDe,
         baseEjes = N.baseEjes, busca = N.busca, colgando = N.colgando, conAgarre = N.conAgarre, cruz = N.cruz, cruzadosEnPecho = N.cruzadosEnPecho,
-        cruzandoEnPecho = N.cruzandoEnPecho, cuelga = N.cuelga, curva = N.curva, deLado = N.deLado, deTalon = N.deTalon, el = N.el,
-        enSuMuslo = N.enSuMuslo, enSusMuslos = N.enSusMuslos, entre = N.entre, estirado = N.estirado, flexion = N.flexion, inclinado = N.inclinado,
-        largo = N.largo, manoAPlano = N.manoAPlano, manoHacia = N.manoHacia, mas = N.mas, mediaVuelta = N.mediaVuelta, menos = N.menos,
-        mezcla = N.mezcla, plano = N.plano, por = N.por, porArco = N.porArco, punto = N.punto, quieto = N.quieto, refleja = N.refleja,
-        reflejo = N.reflejo, resolver = N.resolver, sinParte = N.sinParte, sobre = N.sobre, tablaAlta = N.tablaAlta, une = N.une, unidad = N.unidad,
-        zapaAPlano = N.zapaAPlano;
+        cruzandoEnPecho = N.cruzandoEnPecho, cuelga = N.cuelga, curva = N.curva, deLado = N.deLado, deTalon = N.deTalon, dosLados = N.dosLados,
+        el = N.el, enSuMuslo = N.enSuMuslo, enSusMuslos = N.enSusMuslos, entre = N.entre, estirado = N.estirado, flexion = N.flexion,
+        inclinado = N.inclinado, largo = N.largo, manoAPlano = N.manoAPlano, manoHacia = N.manoHacia, mas = N.mas, mediaVuelta = N.mediaVuelta,
+        menos = N.menos, mezcla = N.mezcla, plano = N.plano, por = N.por, porArco = N.porArco, punto = N.punto, quieto = N.quieto,
+        refleja = N.refleja, reflejo = N.reflejo, resolver = N.resolver, sinParte = N.sinParte, sobre = N.sobre, tablaAlta = N.tablaAlta,
+        une = N.une, unidad = N.unidad, zapaAPlano = N.zapaAPlano;
   /* ───────────────────────── las coreografías: ESTIRAMIENTOS SIN MATERIAL, DE TRONCO, CADERA Y PIERNAS (bloque 17) ─────────────────────────
      Las fichas de casa y de fuera que no piden nada (o una pared, o un escalón): el tronco de pie, la cadera, los glúteos, los
      isquiotibiales, el cuádriceps y la pantorrilla, y las que se hacen caminando. Las mismas reglas que en 70-coreografias.js: cada
@@ -180,7 +180,9 @@
       for (i = 1; i <= N; i++) { ida.push(['c' + (i % N), T, 'lineal']); vuelta.push(['c' + ((N - i) % N), T, 'lineal']); }
       P.a = a;
       return {
-        vista: [[24, 18], [100, 12]], rastro: 'pel', clavos: T2,
+        /* (nota 81) «si lo necesita, sujétese con las dos manos a una encimera o al respaldo de una silla»: la silla, delante y con el respaldo
+           hacia él, a mano de las dos. No la toca. La primera vista pasa de 24° a 58°: de frente, la silla le tapaba la cadera */
+        vista: [[58, 18], [100, 12]], rastro: 'pel', clavos: T2, material: [['silla', { en: [0, 64], rumbo: 0 }]],
         posturas: P, inicio: 'a', encuadra: ['a', 'c0', 'c2', 'c4', 'c6'],
         pasos: ['a', { sec: [['c0', 0.8, 'suave']].concat(ida, ida), desde: 'a', dura: 7.0 }, { sec: [['c0', 0.4]].concat(vuelta, vuelta), desde: 'c0', dura: 6.6 }]
       };
@@ -1319,6 +1321,11 @@
         pasos: [{ sec: W.sale().concat(sube(1)), desde: 's0' }, 'k1', { sec: fin, desde: 'k1', dura: Math.ceil(T * 10) / 10 + 0.4 }]
       };
     })();
+
+    /* ── (nota 81) cuando cambia de lado, cambia la cámara ── Los que hacen un lado y después el otro dándose la vuelta: el segundo se veía
+       de espaldas. [el ejercicio, la última postura del primer lado, la primera del segundo] (dosLados, en 70-coreografias.js) */
+    [['estiramiento-banda-iliotibial-de-pie', 'p0', 'p0g'],
+     ['estiramiento-aductores-escalon', 'a0', 'a0g']].forEach(function (q) { COREO[q[0]] = dosLados(COREO[q[0]], q[1], q[2], q[3]); });
 
   })();
     return {"estiramiento-puntillas-brazos-arriba": "aafebe3eaa17", "extension-tronco-de-pie": "c3914e416f3a", "inclinacion-lateral-de-pie": "6f84d82785d8", "inclinacion-lateral-brazo-arriba": "1bfaaca3d7c3", "desplazamiento-lateral-tronco": "2f7f7cd4c5a1", "rotacion-tronco-de-pie": "c9f4515d056e", "circulos-cadera-de-pie": "dd42c106a684", "flexion-y-alcance": "111b74246807", "molino-de-pie": "cb50c51f2138", "rotacion-de-pie-brazos-largos": "a7814c1a93d2", "rotacion-de-pie-brazos-cruzados": "6ba936e4e9c4", "estiramiento-isquios-de-pie-talon": "00114a2caea9", "estiramiento-isquios-desde-cuclillas": "3a231228da93", "patada-frontal-toque-alterno": "3fd9c21ac32e", "estiramiento-flexor-cadera-de-pie": "3c0ed8407e73", "estiramiento-cadera-zancada-giro": "435c27d8b90f", "estiramiento-ingle-zancada-lateral": "51ddc235e577", "zancada-lateral-rotacion": "d67702f89a24", "estiramiento-banda-iliotibial-de-pie": "214a8fdffc1d", "estiramiento-aductores-escalon": "41d0c9591f32", "estiramiento-gemelo-escalon": "67c2d4b1b45d", "movilidad-tobillo-semi-rodillas": "404a976016f6", "estiramiento-cadera-rodillas-giro": "15a1be595291", "estiramiento-flexor-cadera-tumbado": "71d7a272d794", "estiramiento-cadera-rodilla-al-lado": "97ddbf5e81cd", "mariposa-tumbado": "3afd9ecbe633", "bascula-pelvica-tumbado": "3bae66f23cc5", "torsion-figura-cuatro-tumbado": "47041d9d86f2", "torsion-tumbado-una-rodilla": "56799e3e9445", "estiramiento-gluteo-sentado-pierna-cruzada": "d76e8df3fb05", "rotacion-cadera-90-90": "81c0eedc1d7c", "postura-de-la-paloma": "90e4a23b72cf", "extension-y-flexion-en-plancha": "a5a4f2a531b4", "perro-boca-abajo-pierna-elevada": "99810300ce2d", "estiramiento-isquios-talon-pared": "2fe5a137e7b9", "caminar-abrazando-rodilla": "9a47fa394e7e", "caminar-tobillo-rodilla-al-pecho": "3e528d6737d3", "caminar-estirando-cuadriceps": "9fa416621561", "abrir-la-puerta-caminando": "63e7afe187c8", "cerrar-la-puerta-caminando": "6044ccc506ea", "patada-pierna-recta-caminando": "ffbe02254c88", "marcha-equilibrio-pausa": "7992ac2bec16", "marcha-con-alcance-al-pie": "89ff00177f27"};

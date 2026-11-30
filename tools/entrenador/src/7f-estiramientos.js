@@ -743,4 +743,11 @@
                         ['s22', 0.34, 'entra', K4], ['s12', 0.34, 'lineal', K4], ['s02', 0.32, 'lineal', K4], ['s002', 0.16, 'lineal', K4], ['a2', 0.2, 'sale', K4], ['a2', 0.25, null, K4], ['m2', 0.4, 'entra', KIm], ['u2', 1.1, 'sale', KIm]], desde: 'u', dura: 6.9 }]
       };
     })();
+
+    /* ── (nota 81) cuando cambia de lado, cambia la cámara ── Los que hacen un lado y después el otro dándose la vuelta: el segundo se veía
+       de espaldas. [el ejercicio, la última postura del primer lado, la primera del segundo] (dosLados, en 70-coreografias.js) */
+    [['libro-abierto-tumbado', 'a', 'a2', { por: 0 }],
+     ['enhebrar-la-aguja', 'a', 'b2', { espejo: ['b', 'b2'] }],
+     ['zancada-corredor-rotacion', 'a', 'a2', { espejo: ['u', 'u2'] }]].forEach(function (q) { COREO[q[0]] = dosLados(COREO[q[0]], q[1], q[2], q[3]); });
+
   })();

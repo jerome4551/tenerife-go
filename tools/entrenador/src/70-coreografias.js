@@ -163,13 +163,64 @@
      el pie se hundiría). mediaVuelta(posturas, pre, seg, extra): añade las dos posturas intermedias (pre1 y pre2: de pie, con «extra») y
      devuelve los tres tramos, con los tobillos clavados a su camino; el último llega a «llega», que pone quien llama (con giro 180 y
      los pies donde les toca: el izquierdo en x = −10 y el derecho en x = 10) */
-  function mediaVuelta(posturas, pre, seg, extra, llega) {
+  function mediaVuelta(posturas, pre, seg, extra, llega, sentido) {
     var d = seg / 5, T2V = ['ti', 'td'];
+    /* (nota 81) sentido −1: la da por el otro lado, pasando de frente a −X (hacia donde esté la cámara, para que no se le vea de espaldas) */
     [60, 120].forEach(function (g, i) {
+      g *= sentido === -1 ? -1 : 1;
       var c = Math.cos(g * RAD), s = Math.sin(g * RAD);
       posturas[pre + (i + 1)] = sobre({ giro: [g, 0, 0], pi: { suelo: [10 * c, -10 * s], abre: 6 }, pd: { suelo: [-10 * c, 10 * s], abre: 6 } }, extra || {});
     });
     return [[pre + '1', 2 * d, 'entra', T2V], [pre + '2', d, 'lineal', T2V], [llega, 2 * d, 'sale', T2V]];
+  }
+  /* ── cuando cambia de lado, cambia la cámara ── (nota 81; Jérôme: «de espalda no se verá correctamente. Cuando cambia de lado, cambia la
+     cámara o el ángulo de vista».) A una coreografía que hace un lado y después el otro dándose la vuelta le pone lo que el Director
+     necesita para seguirle (60-director.js: vistaB, ladoB, encuadraB), sin tocar sus posturas ni sus tiempos:
+       dosLados(co, de, a, o)   de: la última postura del primer lado antes de darse la vuelta; a: la primera del segundo.
+     Las dos tienen que estar, en ese orden, en una secuencia de «pasos»: lo que hay entre ellas es la vuelta, y la cámara pasa de un
+     juego de vistas al otro a la vez, repartida por el tiempo de esos tramos; lo que viene después de «a», en esa secuencia y en los
+     pasos siguientes, es del segundo lado. El segundo juego de vistas es el primero en un espejo: el plano que lleva el frente del
+     pecho en «de» al de «a» (el plano Z = cte si mira a +Z y después a −Z). De una vista a su reflejo la cámara va por el camino corto;
+     o.por (un rumbo) dice por dónde pasar cuando los dos caminos miden lo mismo o conviene el largo; o.espejo: [postura, postura], las dos
+     de las que sale el espejo cuando «de» y «a» no sirven (a cuatro patas o en plancha el pecho mira al suelo) */
+  function dosLados(co, de, a, o) {
+    o = o || {};
+    var P = co.posturas, V = co.vista || [35, 90], RD = RAD, mira = function (n) { var f = aplicar(resolver(P[n]).Bt, [0, 0, 1]); return Math.atan2(f[0], f[2]) / RD; };
+    var corto = function (x) { return ((x % 360) + 540) % 360 - 180; };
+    var fa = mira(o.espejo ? o.espejo[0] : de), fb = mira(o.espejo ? o.espejo[1] : a), m = fa + corto(fb - fa) / 2, i, j, k, ladoB = {}, hecho = false;
+    m = Math.round(m * 2) / 2;
+    var vistaB = V.map(function (v) {
+      var r = typeof v === 'number' ? v : v[0], rb = r + corto(2 * m - 2 * r);
+      if (o.por != null) { var s1 = corto(o.por - r) >= 0 ? 1 : -1; rb = r + s1 * (((s1 * (2 * m - 2 * r)) % 360 + 360) % 360); }      /* hacia donde quede «por», lo que haga falta */
+      rb = Math.round(rb * 100) / 100;
+      return typeof v === 'number' ? rb : [rb, v[1]];
+    });
+    for (i = 0; i < co.pasos.length && !hecho; i++) {
+      var sec = co.pasos[i] && co.pasos[i].sec, nom, ia = -1, id = -1, t = 0, T = 0;
+      if (!sec) continue;
+      nom = [co.pasos[i].desde || co.inicio].concat(sec.map(function (q) { return q[0]; }));
+      for (j = 1; j < nom.length; j++) if (nom[j] === a) { ia = j; break; }
+      if (ia < 0) continue;
+      for (j = ia - 1; j >= 0; j--) if (nom[j] === de) { id = j; break; }
+      if (id < 0) throw new Error('dosLados: «' + de + '» no va antes de «' + a + '»');
+      for (j = id + 1; j <= ia; j++) T += sec[j - 1][1];
+      for (j = id + 1; j <= ia; j++) { t += sec[j - 1][1]; if (ladoB[nom[j]] == null) ladoB[nom[j]] = Math.round(t / T * 1000) / 1000; }
+      for (j = ia; j < nom.length; j++) ladoB[nom[j]] = 1;
+      for (k = i + 1; k < co.pasos.length; k++) {
+        var p = co.pasos[k];
+        if (typeof p === 'string' && P[p]) ladoB[p] = 1; else if (p && p.sec) p.sec.forEach(function (q) { ladoB[q[0]] = 1; }); else if (p && (p === 'rep' || p.rep != null)) throw new Error('dosLados: tras la vuelta viene la repetición');
+      }
+      hecho = true;
+    }
+    if (!hecho) throw new Error('dosLados: «' + a + '» no está en ninguna secuencia');
+    /* lo que no puede ser: una postura de antes de la vuelta, o de la repetición, que también salga después */
+    co.pasos.slice(0, i - 1).forEach(function (p) { var ns = typeof p === 'string' ? [p] : p && p.sec ? p.sec.map(function (q) { return q[0]; }) : []; ns.forEach(function (n) { if (ladoB[n] >= 1) throw new Error('dosLados: «' + n + '» sale antes y después de la vuelta'); }); });
+    (co.rep || []).forEach(function (q) { if (ladoB[q[0]] >= 1) throw new Error('dosLados: «' + q[0] + '» es de la repetición y del segundo lado'); });
+    var R = {}, enB = [];
+    for (k in co) R[k] = co[k];
+    for (k in ladoB) if (ladoB[k] >= 1) enB.push(k);
+    R.vistaB = vistaB; R.ladoB = ladoB; R.encuadraB = (co.encuadraB || []).concat(enB.filter(function (n) { return (co.encuadraB || []).indexOf(n) < 0; }));
+    return R;
   }
   /* ── sentado en un banco (nacieron en el bloque 5, con los hombros) ── */
   var Z_BIS = 24;                                   /* la bisagra del banco con respaldo (largo 124, asiento 38) */
@@ -339,7 +390,8 @@
     };
     COREO['subida-escalon'] = {
       vista: [98, 34], rastro: 'pel', esfuerzo: [2, 3, 12, 13], clavos: T2_ESC,
-      material: [['escalon', { med: [86, arribaE, 40], en: [0, zE + 4] }]],
+      /* (nota 81) «a ser posible con barandilla o con una pared cerca para apoyarse»: la barandilla, a su derecha (al otro lado de la cámara) */
+      material: [['escalon', { med: [86, arribaE, 40], en: [0, zE + 4] }], ['barandilla', { de: [-50, -52], a: [-50, zE + 44], alto: 100 }]],
       posturas: { a: { p: enSuelo }, r1: r1, p1: p1, ur1: u2, r2: refleja(r1), q1: refleja(p1), ur2: refleja(u2), arr: { pel: [0, PIE + arribaE, zE], p: enEsc } },
       rep: subeBaja('r1', 'p1').concat(subeBaja('r2', 'q1')),
       pasos: ['a', 'rep', 'rep']
@@ -512,7 +564,8 @@
     var alto = 20;
     COREO['elevacion-talones-escalon'] = {
       vista: [90, 40], rastro: 'tli', esfuerzo: [0, 1], clavos: ['ti', 'td'],
-      material: [['escalon', { med: [86, alto, 40], en: [0, 19.5] }]],
+      /* (nota 81) «sujetándose a una barandilla o a la pared si lo necesita»: la barandilla, a su derecha y a mano (al otro lado de la cámara) */
+      material: [['escalon', { med: [86, alto, 40], en: [0, 19.5] }], ['barandilla', { de: [-50, -46], a: [-50, 76], alto: 106 }]],
       posturas: {
         a: { pel: [0, PIE + alto - 1.6, -10.4], p: { suelo: [11, -10], abre: 3, alto: alto, talon: -9 } },
         b: { pel: [0, PIE + alto + 5.6, -2.4], p: { suelo: [11, -10], abre: 3, alto: alto, talon: 40 } }

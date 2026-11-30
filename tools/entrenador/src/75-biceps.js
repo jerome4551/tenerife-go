@@ -47,25 +47,27 @@
     var FLEX = { pel: [0, PIE - 2.5, -1.5], giro: [0, 1, 0], p: { suelo: [15, 0], abre: 8 } };       /* «con las rodillas algo flexionadas» */
     var RECTO = { p: { suelo: [13, 0], abre: 8 } };
     var Z_MUSLO = 13.2;                               /* a esa distancia por delante de la cadera queda la barra apoyada en los muslos */
-    /* o: { base, G (cada mano, del centro), mano, barra (el material), arriba (hasta dónde: grados), pausa, baja } */
+    /* o: { base, G (cada mano, del centro), mano, barra (el material), arriba (hasta dónde: grados), pausa, baja, pared (nota 81: la z de una
+       pared a su espalda, para las fichas que dicen «si se balancea, apóyese en una pared»: queda a un par de dedos, y no se apoya) } */
     function curlBarra(o) {
       var P = sobre(o.base || FLEX, { m: o.mano || SUP_BARRA }), zb = resolver(P).pel[2] + Z_MUSLO, C = codoHacia(P, o.G, zb, 12);
       var dx = abre(C, o.G), fa = fiPara(C, zb, dx), fb = o.arriba || 146, pausa = o.pausa == null ? 0.3 : o.pausa;
       return {
-        vista: o.vista || [50, 0], rastro: 'manos', esfuerzo: [0], clavos: ['ti', 'td'], material: [o.barra],
+        vista: o.vista || [50, 0], rastro: 'manos', esfuerzo: [0], clavos: ['ti', 'td'],
+        material: [o.barra].concat(o.pared == null ? [] : [['pared', { z: o.pared, normal: [0, 0, 1], ancho: 190 }]]),
         posturas: { a: sobre(P, { b: doblado(P, C, fa, dx) }), b: sobre(P, { b: doblado(P, C, fb, dx) }) },
         rep: [['b', 1.25, 'empuje'], ['b', pausa], ['a', o.baja || 2.0, 'freno'], ['a', 0.45]],
         pasos: ['a', 'rep', { rep: 1.25 }]
       };
     }
     /* con la barra Z, en las rampas de fuera: apoyada en los muslos, sube hasta el pecho sin mover los codos y baja despacio */
-    COREO['curl-barra-z'] = curlBarra({ G: 22.5, mano: SEMI, barra: ['barra', { z: true }] });
+    COREO['curl-barra-z'] = curlBarra({ G: 22.5, mano: SEMI, barra: ['barra', { z: true }], pared: -19.5 });
     /* la barra Z «por la parte más interior»: las manos, a unos 10 cm una de otra; arriba, una pausa breve */
     COREO['curl-barra-z-agarre-estrecho'] = curlBarra({ base: RECTO, G: 9.5, mano: SEMI, barra: ['barra', { z: true }], pausa: 0.7 });
     /* con las manos tan abiertas como resulte cómodo */
     COREO['curl-barra-agarre-ancho'] = curlBarra({ G: 36, barra: ['barra', { largo: 170, discos: 13 }], pausa: 0.7, vista: [24, 72] });
     /* con las manos a unos 30 centímetros */
-    COREO['curl-barra-agarre-estrecho'] = curlBarra({ G: 15, barra: ['barra', { largo: 150, discos: 13 }], pausa: 0.7 });
+    COREO['curl-barra-agarre-estrecho'] = curlBarra({ G: 15, barra: ['barra', { largo: 150, discos: 13 }], pausa: 0.7, pared: -19.5 });
     /* invertido: las palmas hacia abajo, a la anchura de los hombros; los codos, abajo y pegados a los costados */
     COREO['curl-invertido-barra'] = curlBarra({ base: RECTO, G: 20, mano: PRO_BARRA, barra: ['barra', { largo: 150, discos: 13 }], arriba: 142 });
     /* a una mano: una barra sin discos, cogida por el centro para que quede equilibrada; la mano libre, a un lado; sube hasta que el
@@ -644,15 +646,25 @@
         a2: sobre(vuelto, { giro: [180, 0, 0] }),
         b2: girado2(x2)
       };
-      /* la media vuelta, de cara a la pared y con los brazos sueltos: los pies giran con el cuerpo, sin atravesar el suelo */
-      var vuelta = mediaVuelta(posturas, 'v', 1.1, { b: aLosLados(8), m: SUELTA }, 'a2'), T2 = ['ti', 'td'];
+      /* la media vuelta, con los brazos sueltos: los pies giran con el cuerpo, sin atravesar el suelo. (Nota 81) La da de espaldas a la pared y
+         de cara a la cámara (antes, de cara a la pared), y la cámara pasa con él al otro lado (dosLados, al final del fichero). Antes de
+         girar baja el brazo (v0) y hasta haber girado (v3) no apoya la otra mano: si no, a medio camino la mano se metía en la pared
+         (1,6 cm). Esa mano va clavada a su camino, que es recto */
+      var SUELTOS = { b: aLosLados(8), m: SUELTA }, T2 = ['ti', 'td'];
+      posturas.v0 = SUELTOS; posturas.v3 = sobre({ pi: vuelto.pi, pd: vuelto.pd, giro: [180, 0, 0] }, SUELTOS);
+      var vuelta = [['v0', 0.5, 'suave', ['mi', 'ti', 'td']]].concat(mediaVuelta(posturas, 'v', 1.1, SUELTOS, 'v3', -1), [['a2', 0.6, 'suave', ['md', 'ti', 'td']]]);
       return {
         vista: [-34, -150], isometrico: 'b2', clavos: [],
         material: [['pared', { x: punto[0] + ALTO_MUN, z: 0, normal: [-1, 0, 0], ancho: 130 }]],
         posturas: posturas,
         inicio: 's', encuadra: ['b', 'b2'],
         pasos: ['s', { sec: [['a', 1.4, 'suave', T2]], desde: 's' },
-                { sec: [['b', 1.4, 'suave', ['mi', 'ti', 'td']], ['b', 0.7, null, ['mi', 'ti', 'td']], ['a', 0.7, 'suave', ['mi', 'ti', 'td']]].concat(vuelta, [['b2', 1.1, 'suave', ['md', 'ti', 'td']]]), desde: 'a' }]
+                { sec: [['b', 1.4, 'suave', ['mi', 'ti', 'td']], ['b', 0.7, null, ['mi', 'ti', 'td']], ['a', 0.7, 'suave', ['mi', 'ti', 'td']]].concat(vuelta, [['b2', 1.1, 'suave', ['md', 'ti', 'td']]]), desde: 'a', dura: 6.7 }]
       };
     })();
+
+    /* ── (nota 81) cuando cambia de lado, cambia la cámara ── Los que hacen un lado y después el otro dándose la vuelta: el segundo se veía
+       de espaldas. [el ejercicio, la última postura del primer lado, la primera del segundo] (dosLados, en 70-coreografias.js) */
+    [['estiramiento-biceps-pared', 'v0', 'v3']].forEach(function (q) { COREO[q[0]] = dosLados(COREO[q[0]], q[1], q[2], q[3]); });
+
   })();

@@ -13,10 +13,10 @@
         PIES_PUNTA = N.PIES_PUNTA, PLANA_PARED = N.PLANA_PARED, RAD = N.RAD, SUELTA = N.SUELTA, SUPINO_SUELO = N.SUPINO_SUELO,
         TOB_PUNTA = N.TOB_PUNTA, V = N.V, aLosLados = N.aLosLados, aUnBrazo = N.aUnBrazo, abre = N.abre, aplicar = N.aplicar, apoyada = N.apoyada,
         bajoZapa = N.bajoZapa, baseEjes = N.baseEjes, busca = N.busca, cabezaAPlano = N.cabezaAPlano, colgando = N.colgando, cruz = N.cruz,
-        cuelga = N.cuelga, curva = N.curva, deTalon = N.deTalon, el = N.el, enSusMuslos = N.enSusMuslos, entre = N.entre, estirado = N.estirado,
-        girar = N.girar, largo = N.largo, lejos = N.lejos, manoHacia = N.manoHacia, mas = N.mas, menos = N.menos, mezcla = N.mezcla, n2 = N.n2,
-        plano = N.plano, por = N.por, porArco = N.porArco, punto = N.punto, refleja = N.refleja, reflejo = N.reflejo, resolver = N.resolver,
-        signo = N.signo, sinParte = N.sinParte, sobre = N.sobre, tablaAlta = N.tablaAlta, une = N.une, unidad = N.unidad;
+        cuelga = N.cuelga, curva = N.curva, deTalon = N.deTalon, dosLados = N.dosLados, el = N.el, enSusMuslos = N.enSusMuslos, entre = N.entre,
+        estirado = N.estirado, girar = N.girar, largo = N.largo, lejos = N.lejos, manoHacia = N.manoHacia, mas = N.mas, menos = N.menos,
+        mezcla = N.mezcla, n2 = N.n2, plano = N.plano, por = N.por, porArco = N.porArco, punto = N.punto, refleja = N.refleja, reflejo = N.reflejo,
+        resolver = N.resolver, signo = N.signo, sinParte = N.sinParte, sobre = N.sobre, tablaAlta = N.tablaAlta, une = N.une, unidad = N.unidad;
   /* ───────────────────────── las coreografías: ESTIRAMIENTOS SIN MATERIAL (bloque 16) ─────────────────────────
      Cuello, espalda alta, hombros, pecho, dorsal y brazos: las fichas nuevas de casa y de fuera que no piden nada (o una
      pared). Las mismas reglas que en 70-coreografias.js: cada una sale de los pasos verificados de su ficha y no añade
@@ -762,6 +762,13 @@
                         ['s22', 0.34, 'entra', K4], ['s12', 0.34, 'lineal', K4], ['s02', 0.32, 'lineal', K4], ['s002', 0.16, 'lineal', K4], ['a2', 0.2, 'sale', K4], ['a2', 0.25, null, K4], ['m2', 0.4, 'entra', KIm], ['u2', 1.1, 'sale', KIm]], desde: 'u', dura: 6.9 }]
       };
     })();
+
+    /* ── (nota 81) cuando cambia de lado, cambia la cámara ── Los que hacen un lado y después el otro dándose la vuelta: el segundo se veía
+       de espaldas. [el ejercicio, la última postura del primer lado, la primera del segundo] (dosLados, en 70-coreografias.js) */
+    [['libro-abierto-tumbado', 'a', 'a2', { por: 0 }],
+     ['enhebrar-la-aguja', 'a', 'b2', { espejo: ['b', 'b2'] }],
+     ['zancada-corredor-rotacion', 'a', 'a2', { espejo: ['u', 'u2'] }]].forEach(function (q) { COREO[q[0]] = dosLados(COREO[q[0]], q[1], q[2], q[3]); });
+
   })();
     return {"estiramiento-pecho-manos-entrelazadas-espalda": "a49d0f911e27", "estiramiento-brazos-arriba-manos-entrelazadas": "ab344f8a3b8f", "estiramiento-lateral-brazos-arriba": "34e16c6c88e7", "apertura-codos-manos-nuca": "ebcce4461aa0", "estiramiento-espalda-alta-manos-delante": "eeae1bb39225", "giro-cabeza-estiramiento": "6dfc550aa42d", "separar-juntar-omoplatos-brazos-al-frente": "85cca1df61eb", "tijeras-brazos-omoplatos": "eaf5510e07b3", "circulos-codos-manos-hombros": "6c97c4f9fbe5", "letras-t-l-brazos": "05888e2d19ea", "letras-y-w-candelabro": "2d576e791f76", "marcha-dedos-movilidad-hombros": "f3fb322e7fc6", "circulos-munecas-dedos-entrelazados": "4f0e50bb7e91", "estiramiento-oracion-invertida": "7e3507edd135", "rotaciones-muneca": "c334aa7804f2", "perro-boca-abajo": "cba0639aaee5", "perro-boca-abajo-desde-plancha": "d4b8286e4bf2", "estiramiento-antebrazos-rodillas-manos-suelo": "2a973a95ea12", "enhebrar-la-aguja": "9916f023c60d", "rotacion-cuadrupedia-mano-nuca": "1d0fa271fbc0", "postura-nino-lateral": "c54eb220ccd2", "subir-manos-por-la-pared": "73929101b2eb", "estiramiento-espalda-manos-pared": "3c315994cca4", "estiramiento-hombros-pared-brazos-en-cruz": "bd3f0c690204", "estiramiento-durmiente-de-pie-pared": "b315e941616c", "barrido-circular-brazo-pared": "4c9cb184d8d0", "libro-abierto-tumbado": "b8fa62e5fc9c", "rotacion-hombros-tumbado": "05baa2f1442a", "abrazo-espalda-alta": "fa29f75a6888", "zancada-corredor-rotacion": "c835b5cee56f"};
   });

@@ -158,6 +158,8 @@
       var KD = ['td'], KI = ['ti'];
       return {
         vista: [[-64, 12], [-114, 14]], rastro: 'pel', esfuerzo: [], clavos: T2, clavosEn: { c: KD, b: KD, b2: KI },
+        /* (nota 81) «si lo necesita, agárrese a un apoyo estable»: una silla, a su izquierda y con el respaldo a mano (al otro lado de la cámara). No la toca */
+        material: [['silla', { en: [60, 24], rumbo: 90 }]],
         posturas: P, inicio: 'a', encuadra: ['a', 'b', 'b2'],
         pasos: ['a', { sec: [['m', 0.6, 'entra'], ['c', 1.3, 'sale']], desde: 'a' }, { sec: [['b', 1.8, 'suave', KD]], desde: 'c' },
                 { sec: [['c', 0.7, 'entra', KD], ['m', 0.5, 'lineal'], ['a', 0.45, 'sale'], ['a', 0.2], ['m2', 0.45, 'entra'], ['c2', 0.6, 'lineal'], ['b2', 0.9, 'sale', KI]], desde: 'b' }]
@@ -272,6 +274,8 @@
       var una = function (r, K) { return [['m' + r, 0.35, 'entra', K], ['b' + r, 0.95, 'sale', K], ['b' + r, 1.0, null, K], ['m' + r, 1.2, 'entra', K], ['a', 0.4, 'sale', K], ['a', 0.25, null, T2]]; };
       return {
         vista: [[72, 12], [118, 12]], rastro: 'ti', esfuerzo: [1, 2, 7, 8], clavos: T2, clavosEn: { b: KD, b2: KI },
+        /* (nota 81) «agárrese a un apoyo si lo necesita»: una silla, a su derecha y con el respaldo a mano (al otro lado de la cámara). No la toca */
+        material: [['silla', { en: [-62, 24], rumbo: -90 }]],
         posturas: { a: a, m: m, b: b, m2: refleja(m), b2: refleja(b) }, inicio: 'a', encuadra: ['b'],
         rep: una('', KD).concat(una('2', KI)),
         pasos: ['a', { sec: [['m', 0.4, 'entra', KD], ['b', 1.0, 'sale', KD]], desde: 'a' }, { rep: 1.3 }]

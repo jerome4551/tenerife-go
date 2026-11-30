@@ -292,14 +292,22 @@
 
     /* el gateo Spiderman en la arena: en plancha, en un extremo del recorrido, baja el cuerpo hacia la arena; a la vez, lleva la mano izquierda
        hacia delante y hacia fuera, y la rodilla derecha hacia la mano derecha; con la cadera baja y el abdomen firme, sigue alternando
-       hasta cubrir el recorrido (se ven tres pasos más, de ida).
+       hasta cubrir el recorrido marcado, ida y vuelta.
        El cuerpo va tendido y bajo (la cadera, a 30 cm de la arena, y los hombros, a 28), con los codos doblados. Cada mano pisa 36 cm por
        delante de su hombro y 30 cm fuera del centro, y ahí sigue mientras el cuerpo avanza hasta tenerla debajo; cada pie pisa junto a
        su cadera, por fuera, con la rodilla muy doblada y adelantada hasta su mano, y se queda atrás 36 cm antes de volver. La mano y el
        pie contrarios van a la vez por el aire. En el primer paso el cuerpo no avanza: sale de la plancha, y la pierna de atrás sigue
-       estirada */
+       estirada.
+       (Nota 81; Jérôme: «El gateo arréglalo y busca la mejor manera de enseñar el ejercicio».) Se enseña entero y de cerca: va sobre la
+       pista (la arena pasa por debajo y él no se va del cuadro), con las dos rayas del recorrido. Sale de detrás de la primera; tras el
+       cuarto paso junta manos y pies (un paso corto) con las manos ante la segunda; ahí da media vuelta sobre manos y pies, por −X (de
+       cara a la cámara): en cinco tiempos, con la mano y el pie contrarios por el aire cada vez (45°, 90°, 90°, 90° y 45°: el cuerpo
+       queda siempre a 22,5° de lo que tiene apoyado); y vuelve igual, hasta cruzar la raya de salida. A la vuelta la cámara pasa al
+       otro juego de vistas (vistaB): se le ve de cara los dos viajes, desde el mismo lado del recorrido.
+       Las posturas se escriben «de viaje» (V: por donde iría sin pista) con lo recorrido de cada una (AV), y a la coreografía van
+       llevadas a su sitio (movida). Sobre la pista los tramos son lineales: el suelo pasa a paso constante y lo apoyado va con él */
     COREO['gateo-spiderman-arena'] = (function () {
-      var A = 36, YH = 30, XM = 30, XP = 30, ZH0 = -70, DS = resolver({ pel: [0, YH, 0], giro: [0, 92, 0] }).i.hom[2], P = {}, EN_AIRE = { tipo: 'abierta', palma: [0, -1, 0], dedos: [0, 0, 1], peso: 0.9 };
+      var A = 36, YH = 30, XM = 30, XP = 30, ZH0 = -70, DS = resolver({ pel: [0, YH, 0], giro: [0, 92, 0] }).i.hom[2], P = {}, V = {}, AV = {}, EN_AIRE = { tipo: 'abierta', palma: [0, -1, 0], dedos: [0, 0, 1], peso: 0.9 };
       var ZPL = ZH0 - Math.sqrt(L_PIERNA * L_PIERNA - (YH - TOB_PUNTA) * (YH - TOB_PUNTA));      /* los tobillos, en la plancha */
       /* una mano: z y, si va por el aire, cuánto sube; un pie: z, lo que sube y cuánto levanta el talón; o «recta»: la pierna de la plancha */
       var cuerpo = function (zh, mi, md, pi, pd, extra) {
@@ -315,27 +323,82 @@
       };
       /* la plancha alta y la baja (las manos, bajo los hombros y algo abiertas) */
       var zs0 = ZH0 + DS, recta = { recta: 1 }, ang = Math.asin((YH - TOB_PUNTA) / L_PIERNA) / RAD;
-      P.pl = aUnBrazo(function (x) { var s_ = Math.sin(x * RAD), c_ = Math.cos(x * RAD); return { pel: [0, TOB_PUNTA + L_PIERNA * s_, ZPL + L_PIERNA * c_], giro: [0, 90 - x, 0], cab: [-16, 0, 0], p: { a: [10, TOB_PUNTA, ZPL], polo: [0, -1, 0.3] }, t: PIES_PUNTA, b: { a: [26, ALTO_MUN, zs0 + 6], polo: [1, 0.3, -0.6] }, m: EN_SUELO }; }, [26, ALTO_MUN, zs0 + 6], 6, 40);
-      P.lo = cuerpo(ZH0, { x: 26, z: zs0 + 6 }, { x: 26, z: zs0 + 6 }, recta, recta, { giro: [0, 90 - ang + 3, 0], cab: [-30, 0, 0] });
-      /* el estado k (1, 2…): el cuerpo, en zh; la mano y el pie que acaban de pisar (izq: la mano izquierda y el pie derecho) y los otros dos */
-      var estados = [], sec = [], k;
-      var zhDe = function (k) { return ZH0 + (k - 1) * A; };
-      var estado = function (k) {
-        var zh = zhDe(k), zs = zh + DS, izq = k % 2 === 1, delante = { z: zs + 36 }, detras = k === 1 ? { x: 26, z: zs0 + 6 } : { z: zs }, piso = { z: zh + 2, talon: 42 }, atras = k === 1 ? recta : { z: zh + 2 - A, talon: 66 };
+      V.pl = aUnBrazo(function (x) { var s_ = Math.sin(x * RAD), c_ = Math.cos(x * RAD); return { pel: [0, TOB_PUNTA + L_PIERNA * s_, ZPL + L_PIERNA * c_], giro: [0, 90 - x, 0], cab: [-16, 0, 0], p: { a: [10, TOB_PUNTA, ZPL], polo: [0, -1, 0.3] }, t: PIES_PUNTA, b: { a: [26, ALTO_MUN, zs0 + 6], polo: [1, 0.3, -0.6] }, m: EN_SUELO }; }, [26, ALTO_MUN, zs0 + 6], 6, 40);
+      V.lo = cuerpo(ZH0, { x: 26, z: zs0 + 6 }, { x: 26, z: zs0 + 6 }, recta, recta, { giro: [0, 90 - ang + 3, 0], cab: [-30, 0, 0] });
+      AV.pl = AV.lo = 0;
+      /* el gateo desde una postura de salida, hacia +Z. El estado k (1, 2…): la cadera, en zh1 + (k − 1)·A; la mano y el pie que acaban de pisar
+         (k impar: la mano izquierda y el pie derecho) y los otros dos. «plancha»: sale de la plancha baja (el primer paso, con las manos donde
+         las tenía y la pierna de atrás estirada); si no, de la postura recogida (manos bajo los hombros y pies atrás) */
+      var estado = function (k, zh1, plancha) {
+        var zh = zh1 + (k - 1) * A, zs = zh + DS, izq = k % 2 === 1, de1 = plancha && k === 1;
+        var delante = { z: zs + 36 }, detras = de1 ? { x: 26, z: zs0 + 6 } : { z: zs }, piso = { z: zh + 2, talon: 42 }, atras = de1 ? recta : { z: zh + 2 - A, talon: 66 };
         return izq ? cuerpo(zh, delante, detras, atras, piso) : cuerpo(zh, detras, delante, piso, atras);
       };
       /* de camino al estado k: el cuerpo, a medias; la mano y el pie que van a pisar, por el aire */
-      var medio = function (k) {
-        var zh = (zhDe(Math.max(k - 1, 1)) + zhDe(k)) / 2, zs = zh + DS, izq = k % 2 === 1;
-        var manoA = k === 1 ? { x: 28, z: zs0 + 6 + 15, y: 8 } : { z: zs + 36 - A / 2 - A / 2 + A / 2, y: 8 }, manoQ = k === 1 ? { x: 26, z: zs0 + 6 } : { z: zs + A / 2 };
-        var pieA = { z: k === 1 ? (ZPL + zh + 2) / 2 : zh + 2 - A / 2, y: k === 1 ? 5 : 7 }, pieQ = k === 2 ? { z: zh + 2 - A / 2, talon: 54 } : k === 1 ? recta : { z: zh + 2 - A / 2, talon: 54 };
+      var medio = function (k, zh1, plancha) {
+        var zhB = zh1 + (k - 1) * A, zh = k === 1 ? zhB : zhB - A / 2, zsB = zhB + DS, izq = k % 2 === 1, manoA, manoQ, pieA, pieQ;
+        if (k === 1 && plancha) { manoA = { x: 28, z: zs0 + 6 + 15, y: 8 }; manoQ = { x: 26, z: zs0 + 6 }; pieA = { z: (ZPL + zh + 2) / 2, y: 5 }; pieQ = recta; }
+        else if (k === 1) { manoA = { z: zsB + 18, y: 8 }; manoQ = { z: zsB }; pieA = { z: zhB + 2 - A / 2, y: 7 }; pieQ = { z: zhB + 2 - A, talon: 66 }; }
+        else { manoA = { z: zsB, y: 8 }; manoQ = { z: zsB }; pieA = { z: zhB + 2 - A, y: 7 }; pieQ = { z: zhB + 2 - A, talon: 54 }; }
         return izq ? cuerpo(zh, manoA, manoQ, pieQ, pieA) : cuerpo(zh, manoQ, manoA, pieA, pieQ);
       };
-      for (k = 1; k <= 4; k++) { P['m' + k] = medio(k); P['e' + k] = estado(k); sec.push(['m' + k, 0.42, 'entra', K4], ['e' + k, 0.42, 'sale', K4], ['e' + k, 0.25, null, K4]); }
+      /* recogido: tras el estado n, un paso corto que junta las manos bajo los hombros y los pies atrás (lo da la pareja a la que le toca: la
+         del estado n + 1), con la cadera un paso más allá; y de camino a él */
+      var recogido = function (n, zh1, y) {
+        var zh = zh1 + n * A, zs = zh + DS, m = y ? { z: zs, y: 8 } : { z: zs }, f = y ? { z: zh + 2 - A, y: 7 } : { z: zh + 2 - A, talon: 66 };
+        return cuerpo(zh, m, m, f, f);
+      };
+      var aRecogido = function (n, zh1) {
+        var zhN = zh1 + (n - 1) * A, zh = zhN + A / 2, zsN = zhN + DS, izq = (n + 1) % 2 === 1;
+        var manoA = { z: zsN + 18, y: 8 }, manoQ = { z: zsN + 36 }, pieA = { z: zhN + 2 - A / 2, y: 7 }, pieQ = { z: zhN + 2, talon: 54 };
+        return izq ? cuerpo(zh, manoA, manoQ, pieQ, pieA) : cuerpo(zh, manoQ, manoA, pieA, pieQ);
+      };
+      /* la ida: la salida y tres pasos más, y el corto que recoge. T, lo que avanza la cadera */
+      var N = 4, T = N * A, ida = [], k, lin = function (n, seg) { return [n, seg, 'lineal', K4]; };
+      for (k = 1; k <= N; k++) {
+        V['m' + k] = medio(k, ZH0, true); V['e' + k] = estado(k, ZH0, true); AV['m' + k] = k === 1 ? 0 : (k - 1.5) * A; AV['e' + k] = (k - 1) * A;
+        if (k > 1) ida.push(lin('m' + k, 0.4), lin('e' + k, 0.4));
+      }
+      V.sm = aRecogido(N, ZH0); V.s = recogido(N, ZH0); AV.sm = (N - 0.5) * A; AV.s = T; ida.push(lin('sm', 0.4), lin('s', 0.4));
+      /* la media vuelta, en torno al centro de lo apoyado: la pareja 1 (la mano derecha y el pie izquierdo, que es a la que le toca) y la 2,
+         cada una a su ángulo y, si va por el aire, levantada; el cuerpo, al suyo */
+      var zhS = ZH0 + T, C0 = [0, zhS + (DS + 2 - A) / 2], SL = recogido(N, ZH0, true), giro = [];
+      var vuelto = function (beta, a1, y1, a2, y2) {
+        var B = rotada(V.s, beta, C0), R1 = rotada(y1 ? SL : V.s, a1, C0), R2 = rotada(y2 ? SL : V.s, a2, C0), Q = {};
+        [['bd', R1], ['md', R1], ['pi', R1], ['ti', R1], ['bi', R2], ['mi', R2], ['pd', R2], ['td', R2]].forEach(function (q) { if (q[1][q[0]]) Q[q[0]] = q[1][q[0]]; else delete B[q[0]]; });
+        return sobre(B, Q);
+      };
+      /* [el cuerpo, la pareja 1, la pareja 2] al acabar cada tiempo */
+      var TIEMPOS = [[-22.5, -45, 0], [-67.5, -45, -90], [-112.5, -135, -90], [-157.5, -135, -180], [-180, -180, -180]], antes = [0, 0, 0], ladoB = {};
+      TIEMPOS.forEach(function (q, i) {
+        var una = i % 2 === 0, mb = (antes[0] + q[0]) / 2, m1 = (antes[1] + q[1]) / 2, m2 = (antes[2] + q[2]) / 2, corto = i === 0 || i === TIEMPOS.length - 1;
+        V['g' + (i + 1) + 'm'] = vuelto(mb, m1, una, m2, !una); V['g' + (i + 1)] = vuelto(q[0], q[1], false, q[2], false);
+        AV['g' + (i + 1) + 'm'] = AV['g' + (i + 1)] = T;
+        ladoB['g' + (i + 1) + 'm'] = -mb / 180; ladoB['g' + (i + 1)] = -q[0] / 180;
+        giro.push(lin('g' + (i + 1) + 'm', corto ? 0.2 : 0.26), lin('g' + (i + 1), corto ? 0.2 : 0.26));
+        antes = q;
+      });
+      /* la vuelta: el mismo gateo desde la postura recogida, dado la vuelta en torno a ese centro; lo recorrido baja */
+      var vuelta = [], alReves = function (Q) { return rotada(Q, -180, C0); };
+      for (k = 1; k <= N; k++) {
+        V['r' + k + 'm'] = alReves(medio(k, zhS, false)); V['r' + k] = alReves(estado(k, zhS, false));
+        AV['r' + k + 'm'] = T - (k === 1 ? 0 : (k - 1.5) * A); AV['r' + k] = T - (k - 1) * A;
+        vuelta.push(lin('r' + k + 'm', 0.4), lin('r' + k, 0.4));
+      }
+      V.rsm = alReves(aRecogido(N, zhS)); V.rs = alReves(recogido(N, zhS)); AV.rsm = A / 2; AV.rs = 0; vuelta.push(lin('rsm', 0.4), lin('rs', 0.4));
+      /* a su sitio: cada postura, corrida hacia atrás lo que lleva recorrido; y la pista, con las dos rayas (ante las yemas en la salida y
+         al recoger) y unas piedras a los lados, fuera de donde pisan las manos */
+      var av = {}, t = 0, YEMA = resolver(V.s).i.dedos[2] - (zhS + DS);
+      Object.keys(V).forEach(function (n) { P[n] = movida(V[n], [0, -AV[n]]); av[n] = [AV[n], 0]; if (n.charAt(0) === 'r') ladoB[n] = 1; });
+      var RAYAS = [{ en: zs0 + 6 + YEMA + 7, largo: 170 }, { en: zs0 + T + YEMA + 7, largo: 170 }];
+      var PIEDRAS = [[20, 70, 2.6], [64, -82, 3.2], [118, 88, 1.9], [150, -66, 2.4], [196, 74, 3.3], [238, -90, 2.1], [262, 64, 1.7], [286, -72, 2.8]];
       return {
-        vista: [[-72, 13], [-128, 26]], rastro: 'pel', clavos: K4, sobreManos: true,
-        posturas: P, inicio: 'pl', encuadra: ['pl', 'e4'],
-        pasos: [{ sec: [['pl', 0.8, null, K4], ['lo', 1.4, 'freno', K4]], desde: 'pl' }, { sec: sec.slice(0, 3), desde: 'lo' }, { sec: sec.slice(3), desde: 'e1' }]
+        vista: [[-72, 13], [-128, 26]], vistaB: [[-108, 13], [-52, 26]], ladoB: ladoB, clavos: K4, sobreManos: true,
+        material: [['pista', { av: av, rayas: RAYAS, marcas: PIEDRAS, periodo: 300 }]],
+        posturas: P, inicio: 'pl', encuadra: ['pl', 'lo', 'e1', 'e2', 'e3', 's'], encuadraB: ['g5', 'r1', 'r2', 'r3', 'rs'],
+        pasos: [{ sec: [['pl', 0.8, null, K4], ['lo', 1.4, 'freno', K4]], desde: 'pl' },
+                { sec: [['m1', 0.42, 'entra', K4], ['e1', 0.42, 'sale', K4]], desde: 'lo' },
+                { sec: [['e1', 0.3, null, K4]].concat(ida, [['s', 0.25, null, K4]], giro, [['g5', 0.15, null, K4]], vuelta), desde: 'e1', dura: 11.2 }]
       };
     })();
 
@@ -565,7 +628,11 @@
        (de 13 cm: primero el de fuera, y el otro lo sigue) y el cuerpo se va inclinando, recto de los pies a la cabeza (17°; más lejos, el
        hombro queda colgando por debajo del codo, que sigue donde se apoyó: a la altura del hombro de pie): se encajan dónde va la
        cadera y lo que se dobla la cintura para que el hombro siga a un brazo del codo, las piernas lleguen estiradas a los pies y el
-       tronco siga la línea de las piernas (con los pies juntos, la pelvis se inclina la mitad que ellas) */
+       tronco siga la línea de las piernas (con los pies juntos, la pelvis se inclina la mitad que ellas).
+       (29-11-2026) Y después, del otro lado (Jerome: «de un lado y después del otro»; «de espalda no se verá correctamente: cuando cambia
+       de lado, cambia la cámara»): de vuelta junto a la pared baja el brazo, se da media vuelta en el sitio (por el lado de fuera: de
+       cara a quien mira) y repite con el otro antebrazo. Las posturas del segundo lado son las del primero en un espejo puesto de través
+       (deVuelta), y la cámara se va con él al otro extremo (vistaB): se le sigue viendo de frente y la pared pasa de un lado al otro */
     COREO['plancha-lateral-pared'] = (function () {
       var SEP = 5.3, PASO = 13, YT = 8.15, P = {}, de0 = { pel: [0, PIE - 0.3, 0], p: { suelo: [SEP, 0], abre: 0 } };
       var h = resolver(de0).i.hom, CW = [h[0] + D.brazo, h[1], h[2]], XW = CW[0] + 4.96, WW = [XW - 2.9, CW[1], CW[2] + 23.92];
@@ -594,17 +661,29 @@
         pon('l' + k + 'm', ladeado(xi - PASO / 2, xd, 6, 0, x)); xi -= PASO; pon('l' + k, ladeado(xi, xd, 0, 0, x));
       }
       P.b = sobre(P.l2, {});
-      var K = ['mi', 'ti', 'td'], T2s = ['ti', 'td'];
-      var sale = ida.map(function (n, i) { return [n, i % 2 ? 0.34 : 0.3, i % 2 ? 'sale' : 'entra', K]; });
-      var vuelve = ida.slice(0, -1).reverse().concat(['de']).map(function (n, i) { return [n, i % 2 ? 0.34 : 0.3, i % 2 ? 'sale' : 'entra', K]; });
+      var K = ['mi', 'ti', 'td'], T2s = ['ti', 'td'], KB = ['md', 'ti', 'td'], n;
+      var tramos = function (lista, k) { return lista.map(function (n, i) { return [n, i % 2 ? 0.34 : 0.3, i % 2 ? 'sale' : 'entra', k]; }); };
+      var vuelta = ida.slice(0, -1).reverse().concat(['de']);
+      /* las del otro lado llevan una B detrás; el último paso lateral llega a la que se mantiene (bB), que así se mantiene de verdad: de bB a bB */
+      var idaB = ida.map(function (n, i) { return i === ida.length - 1 ? 'bB' : n + 'B'; }), vueltaB = vuelta.map(function (n) { return n + 'B'; });
+      /* el otro lado: cada postura, de vuelta; y la media vuelta, por −X (de cara a la cámara), en tres giros de 60° con los tobillos
+         clavados a su camino, como la del motor (mediaVuelta), que va por +X */
+      var clavosEn = { d0: T2s, dm: T2s, v1: T2s, v2: T2s, d0B: T2s, dmB: T2s }, ladoB = { v1: 0.12, v2: 0.55 };
+      Object.keys(P).forEach(function (n) { P[n + 'B'] = deVuelta(P[n]); ladoB[n + 'B'] = 1; if (!clavosEn[n + 'B']) clavosEn[n + 'B'] = KB; });
+      P.v1 = rotada(P.d0, -60); P.v2 = rotada(P.d0, -120);
       return {
-        vista: [[-12, 10], [-52, 12]], isometrico: 'b', clavos: K, clavosEn: { d0: T2s, dm: T2s },
+        vista: [[-12, 10], [-52, 12]], vistaB: [[-168, 10], [-128, 12]], ladoB: ladoB,
+        isometrico: 'b', aguanta: ['bB'], clavos: K, clavosEn: clavosEn,
         material: [['pared', { x: XW, z: 6, normal: [-1, 0, 0], ancho: 150 }]],
-        posturas: P, inicio: 'd0', encuadra: ['de', 'b'],
+        posturas: P, inicio: 'd0', encuadra: ['de', 'b'], encuadraB: ['deB', 'bB'],
         pasos: [{ sec: [['d0', 0.7, null, T2s], ['dm', 0.7, 'entra', T2s], ['de', 0.7, 'sale', T2s]], desde: 'd0' },
-                { sec: [['de', 0.5, null, K]].concat(sale), desde: 'de' },
+                { sec: [['de', 0.5, null, K]].concat(tramos(ida, K)), desde: 'de' },
                 'b',
-                { sec: [['b', 0.6, null, K]].concat(vuelve), desde: 'b' }]
+                /* vuelve; baja el brazo, media vuelta y el otro antebrazo a la pared; separa los pies, mantiene y vuelve */
+                { sec: [['b', 0.6, null, K]].concat(tramos(vuelta, K),
+                    [['dm', 0.6, 'entra', T2s], ['d0', 0.6, 'sale', T2s], ['v1', 0.5, 'entra', T2s], ['v2', 0.4, 'lineal', T2s], ['d0B', 0.5, 'sale', T2s],
+                     ['dmB', 0.7, 'entra', T2s], ['deB', 0.7, 'sale', T2s], ['deB', 0.3, null, KB]],
+                    tramos(idaB, KB), [['bB', 2.4, null, KB]], tramos(vueltaB, KB)), desde: 'b', dura: 15.4 }]
       };
     })();
 
@@ -930,5 +1009,9 @@
         pasos: ['s', { sec: [['sm', 0.8, 'entra', NADA], ['a', 0.9, 'sale', NADA]], desde: 's' }, { sec: rep.slice(0, 2), desde: 'a' }, { rep: 1.05 }]
       };
     })();
+
+    /* ── (nota 81) cuando cambia de lado, cambia la cámara ── Los que hacen un lado y después el otro dándose la vuelta: el segundo se veía
+       de espaldas. [el ejercicio, la última postura del primer lado, la primera del segundo] (dosLados, en 70-coreografias.js) */
+    [['plancha-lateral-mano-brazo-arriba', 'a', 'a2']].forEach(function (q) { COREO[q[0]] = dosLados(COREO[q[0]], q[1], q[2], q[3]); });
 
   })();

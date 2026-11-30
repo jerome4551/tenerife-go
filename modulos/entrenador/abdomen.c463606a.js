@@ -14,10 +14,10 @@
         TOB_PUNTA = N.TOB_PUNTA, V = N.V, aLocal = N.aLocal, aLosLados = N.aLosLados, aUnBrazo = N.aUnBrazo, abre = N.abre, aplicar = N.aplicar,
         apoyada = N.apoyada, arco = N.arco, bajoZapa = N.bajoZapa, baseDe = N.baseDe, baseEjes = N.baseEjes, busca = N.busca,
         cabezaAPlano = N.cabezaAPlano, colgando = N.colgando, conAgarre = N.conAgarre, cruzadosEnPecho = N.cruzadosEnPecho, curva = N.curva,
-        el = N.el, entre = N.entre, estirado = N.estirado, flexion = N.flexion, girar = N.girar, giroX = N.giroX, giroY = N.giroY,
-        inclinado = N.inclinado, largo = N.largo, lejos = N.lejos, linea = N.linea, mas = N.mas, menos = N.menos, mezcla = N.mezcla, plano = N.plano,
-        por = N.por, punto = N.punto, refleja = N.refleja, reflejo = N.reflejo, resolver = N.resolver, signo = N.signo, sinParte = N.sinParte,
-        sobre = N.sobre, tabla = N.tabla, tablaAlta = N.tablaAlta, troncoAPlano = N.troncoAPlano, unidad = N.unidad;
+        dosLados = N.dosLados, el = N.el, entre = N.entre, estirado = N.estirado, flexion = N.flexion, girar = N.girar, giroX = N.giroX,
+        giroY = N.giroY, inclinado = N.inclinado, largo = N.largo, lejos = N.lejos, linea = N.linea, mas = N.mas, menos = N.menos, mezcla = N.mezcla,
+        plano = N.plano, por = N.por, punto = N.punto, refleja = N.refleja, reflejo = N.reflejo, resolver = N.resolver, signo = N.signo,
+        sinParte = N.sinParte, sobre = N.sobre, tabla = N.tabla, tablaAlta = N.tablaAlta, troncoAPlano = N.troncoAPlano, unidad = N.unidad;
   /* ───────────────────────── las coreografías: ABDOMEN Y LUMBARES (bloque 12) ─────────────────────────
      Las mismas reglas que en 70-coreografias.js: cada una sale de los pasos verificados de su ficha y no añade técnica
      que la ficha no diga. Van por familias: las planchas sobre las manos (alta, con toque de hombro, arriba y abajo y con
@@ -1022,6 +1022,14 @@
         pasos: [{ sec: [['c', 0.9], ['t', 1.3, 'empuje']], desde: 'c' }, { sec: [['l', 1.7, 'freno']], desde: 't' }, { rep: 1.9 }]
       };
     })();
+
+    /* ── (nota 81) cuando cambia de lado, cambia la cámara ── Los que hacen un lado y después el otro dándose la vuelta: el segundo se veía
+       de espaldas. [el ejercicio, la última postura del primer lado, la primera del segundo] (dosLados, en 70-coreografias.js) */
+    [['plancha-lateral', 'a', 'a2'],
+     ['plancha-lateral-dinamica', 'a', 'a2'],
+     ['plancha-lateral-rodillas', 'a', 'a2'],
+     ['press-pallof-polea', 'a', 'a2']].forEach(function (q) { COREO[q[0]] = dosLados(COREO[q[0]], q[1], q[2], q[3]); });
+
   })();
     return {"plancha-alta": "25537df06abb", "plancha-toque-hombro": "9165943058fd", "plancha-arriba-abajo": "2fe3d09737a0", "plancha-alta-rotacion": "01b47a84d85f", "gateo-oso": "c7a31b444b05", "perro-pajaro": "b173d208b6db", "gato-vaca": "cb27002b7782", "postura-del-nino": "f2b78a3cf392", "plancha-lateral": "189b0947ddba", "plancha-lateral-dinamica": "19731e8f8614", "plancha-lateral-rodillas": "b0c3f3566970", "superman": "60189a4edea3", "estiramiento-cobra": "f14883ee377d", "toques-talon-laterales": "62ebe1cbee53", "toques-talon-tumbado": "28666789155c", "abdominal-completo": "ee9f5da78322", "crunch-bicicleta": "807bbee01c7c", "crunch-inverso": "1fbb4ca7d376", "patadas-alternas": "bea883c0b0c8", "rodillas-al-pecho": "d2254e7bbbbb", "rotacion-rodillas-tumbado": "bcf3534d699b", "retraccion-abdominal": "37cd3348cc69", "posicion-hueca": "7c9f6061b1e1", "elevacion-piernas-banco": "7343c9869454", "giro-ruso": "63fb58d6e280", "l-sit": "f18d392f3fc1", "l-sit-pies-apoyados": "b517d63cca44", "l-sit-encogido": "c8dda84742ad", "elevacion-piernas-colgado": "78072b85c30e", "pies-a-la-barra": "685c198b1ab6", "limpiaparabrisas-colgado": "04a8433ec8c6", "crunch-declinado": "0c29abfa3338", "hiperextension-lumbar": "eab788ab6de0", "crunch-lateral-de-pie": "329f745adc84", "flexion-lateral-mancuerna": "69a7743085e7", "paseo-maleta": "517aafb2a2b0", "press-pallof-polea": "b16c49dafe4c", "lenador-polea": "169e11e44404", "crunch-polea": "3914ac819c67", "rotacion-landmine": "661e8e02e705"};
   });

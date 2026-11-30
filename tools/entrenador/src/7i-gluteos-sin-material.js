@@ -567,8 +567,13 @@
 
     /* el paso cruzado lateral: se desplaza de lado cruzando un pie por delante del otro; después lleva el otro pie a su lado para
        juntarlo y sigue avanzando; los pasos, pequeños (cuanto más cortos, más trabaja el equilibrio; si lo necesita, puede apoyar los
-       dedos en una pared: no se enseña); y repite hacia el otro lado. El pie que cruza rodea la punta del otro y se posa pasado él, un
-       palmo más adelante; el otro sale de detrás y se pone a su lado. Al acabar cada tramo, los pies se igualan */
+       dedos en una pared); y repite hacia el otro lado. El pie que cruza rodea la punta del otro y se posa pasado él, un
+       palmo más adelante; el otro sale de detrás y se pone a su lado. Al acabar cada tramo, los pies se igualan.
+       (Nota 81; Jerome: «si es necesario usar la pared o barandilla tiene que aparecer en el vídeo».) La pared va delante de él, a lo largo
+       de por donde se desplaza: de frente (que es desde donde se ve cómo cruza los pies) queda entre él y la cámara y no se pinta, como
+       todas (una pared no tapa a Jérôme). Así que el paso 3, el que la nombra, se ve desde detrás (vistaB): levanta las manos, apoya las
+       yemas en ella y sigue desplazándose con las manos en la pared (van con los hombros: resbalan por ella); al acabar las baja y la
+       cámara vuelve delante para el otro lado. Las posturas de ese paso son las mismas de la ida, con las manos en la pared (…w) */
     COREO['paso-cruzado-lateral'] = (function () {
       var AV = 23.5, CR = 10.5, ZC = 17, N = 4;
       var W = lateral({ pies: { i: [6.5, 0], d: [-6.5, 0] }, alto: PIE - 2.4, lean: 1, abre: 3, tm: 0.5, tl: 0.55, pausa: 0.14, brazos: function () { return { b: { e: 11, z: 90, g: 90, c: 14 }, m: SUELTA }; } });
@@ -586,11 +591,28 @@
       for (i = 0; i < N; i++) vuelta = vuelta.concat(juntar(cruza(-1)));
       vuelta = vuelta.concat(iguala(-1, 'a'));
       var t1 = duraDe(c1[0]) + duraDe(c1[1]);
+      /* la pared, por delante de donde pasa por el aire el pie que cruza; y las yemas en ella: la muñeca, a lo que mide la mano en tienda */
+      var ZW = 56, P = W.P, YEMAS = { tipo: 'yemas', palma: [0, 0, 1], dedos: [0, 1, 0] }, ladoB = {}, enB = [];
+      var conManos = function (Q, d) {
+        var E = resolver(Q), c = {};
+        ['i', 'd'].forEach(function (k) { var sg = k === 'i' ? 1 : -1, h = E[k].hom; c['b' + k] = { a: [h[0] + sg * 4, h[1] - 10, ZW - d], polo: [sg * 0.7, -1, -0.4] }; c['m' + k] = YEMAS; });
+        return sobre(Q, c);
+      };
+      /* a qué distancia de la pared va la muñeca para que la mano (las yemas, que es lo que más sale) la toque sin meterse: 2 mm */
+      var DM = busca(function (d) { var E = resolver(conManos(P.q2, d)); return manoAPlano(E.i, E.S.m.i, [0, 0, ZW], [0, 0, -1]); }, 0.2, 2, 26);
+      /* con las manos clavadas a su camino (de un sitio de la pared a otro, en línea recta): sueltas, entre postura y postura se metían en ella */
+      var M2 = ['mi', 'md'];
+      var idaW = ida.map(function (q) { var n = q[0] + 'w'; if (!P[n]) { P[n] = conManos(P[q[0]], DM); ladoB[n] = 1; enB.push(n); } return [n, q[1], q[2], (q[3] || T2).concat(M2)]; });
+      P.q2w = conManos(P.q2, DM); ladoB.q2w = 1;
+      var ultima = ida[ida.length - 1][0];
       return {
-        vista: [[-18, 12], [-64, 12]], rastro: 'pel', clavos: T2, sinCuenta: true, zoom: 0.9, material: [arena(-40, AV * N + 50)],
-        posturas: W.P, inicio: 'a', encuadra: ['a', 'q' + (2 * N)],
+        vista: [[-18, 12], [-64, 12]], vistaB: [[-150, 14], [-116, 12]], ladoB: ladoB, rastro: 'pel', clavos: T2, sinCuenta: true, zoom: 0.9,
+        material: [arena(-40, AV * N + 50), ['pared', { x: AV * N / 2, z: ZW, normal: [0, 0, -1], ancho: 340, soloDeCara: true }]],
+        posturas: P, inicio: 'a', encuadra: ['a', 'q' + (2 * N)], encuadraB: ['q2w', ultima + 'w'],
         rep: c1[0].concat(c1[1], ida, vuelta),
-        pasos: [{ sec: [['a', 0.7]].concat(c1[0]), desde: 'a' }, { sec: c1[1], desde: 'q1' }, { rep: t1 }, { rep: t1 + duraDe(ida), dura: Math.ceil(duraDe(vuelta) * 10) / 10 + 0.3 }]
+        pasos: [{ sec: [['a', 0.7]].concat(c1[0]), desde: 'a' }, { sec: c1[1], desde: 'q1' },
+                { sec: [['q2w', 1.0, 'suave', T2]].concat(idaW, [[ultima, 0.9, 'suave', T2]]), desde: 'q2', dura: Math.ceil((1.9 + duraDe(ida)) * 10) / 10 + 0.3 },
+                { rep: t1 + duraDe(ida), dura: Math.ceil(duraDe(vuelta) * 10) / 10 + 0.3 }]
       };
     })();
 

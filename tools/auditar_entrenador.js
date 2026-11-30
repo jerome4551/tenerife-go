@@ -230,6 +230,21 @@ const huella = pasos => crypto.createHash('sha256').update(pasos.join('\n'), 'ut
     const num = v => typeof v === 'number' && isFinite(v);
     if (!Array.isArray(co.vista) || co.vista.length < 1 || co.vista.length > 2 || !co.vista.every(v => num(v) || (Array.isArray(v) && v.length === 2 && num(v[0]) && num(v[1]) && v[1] >= 0 && v[1] <= 60))) peros.push('vista');
     if (co.picado != null && !(num(co.picado) && co.picado >= 0 && co.picado <= 60)) peros.push('picado');
+    /* (nota 81) el segundo juego de vistas, para lo que se hace de un lado y después del otro dándose la vuelta: tantas como «vista», y
+       «ladoB» dice de qué lado es cada postura (1: ya del segundo; entre 0 y 1, las de paso); alguna tiene que serlo del todo */
+    const unaVista = v => num(v) || (Array.isArray(v) && v.length === 2 && num(v[0]) && num(v[1]) && v[1] >= 0 && v[1] <= 60);
+    if (co.vistaB != null) {
+      if (!Array.isArray(co.vistaB) || !Array.isArray(co.vista) || co.vistaB.length !== co.vista.length || !co.vistaB.every(unaVista)) peros.push('vistaB');
+      const LB = co.ladoB;
+      if (!LB || typeof LB !== 'object' || Array.isArray(LB) || !Object.keys(LB).some(n => LB[n] === 1)) peros.push('ladoB: ninguna postura es del segundo lado');
+      else Object.keys(LB).forEach(n => { if (!hay(n)) peros.push('ladoB: la postura «' + n + '» no existe'); else if (!(num(LB[n]) && LB[n] >= 0 && LB[n] <= 1)) peros.push('ladoB «' + n + '»'); });
+      if (co.encuadraB != null && (!Array.isArray(co.encuadraB) || co.encuadraB.some(n => !hay(n) || !(LB && LB[n] === 1)))) peros.push('encuadraB');
+    } else if (co.ladoB != null || co.encuadraB != null) peros.push('ladoB o encuadraB, sin vistaB');
+    /* (nota 81) las posturas que se mantienen dentro de una secuencia con cara de esfuerzo: existen y la secuencia se queda en ellas */
+    if (co.aguanta != null) {
+      const quietas = {}; (co.pasos || []).forEach(p => { if (p && p.sec) p.sec.forEach((q, i) => { if ((i ? p.sec[i - 1][0] : p.desde) === q[0]) quietas[q[0]] = 1; }); });
+      if (!Array.isArray(co.aguanta) || co.aguanta.some(n => !hay(n) || !quietas[n])) peros.push('aguanta');
+    }
     /* las posturas clave: todo número, y los pies no bajan del suelo (ni de lo que pisan) */
     Object.keys(P).forEach(n => {
       let S; try { S = T.resolver(P[n]); } catch (e) { peros.push('postura ' + n + ': ' + e.message); return; }

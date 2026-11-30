@@ -729,7 +729,8 @@
       var r = sobre(cintura, { pel: [-1.5, PIE - 0.6, -6.5], giro: [0, 2, 0], pd: atras, pi: { a: [10, ALTO_E + 14, -4], polo: [0.05, 0.2, 1] }, ti: { punta: [0.03, -0.06, 0.998], arriba: [0, 0.998, 0.06] } });
       return {
         vista: [[96, 10], [40, 14]], isometrico: 'b', clavos: T2,
-        material: [['escalon', { med: [86, ALTO_E, 40], en: [0, 36] }]],
+        /* (nota 81) «sujétese a la barandilla o a la pared si lo necesita»: la barandilla, a su derecha y a mano (al otro lado de la cámara) */
+        material: [['escalon', { med: [86, ALTO_E, 40], en: [0, 36] }], ['barandilla', { de: [-50, -56], a: [-50, 74], alto: 94 }]],
         posturas: { s: s, r: r, a: a, b: b, r2: refleja(r), a2: refleja(a), b2: refleja(b) },
         inicio: 's', encuadra: ['b'],
         pasos: [{ sec: [['s', 0.5], ['r', 0.6, 'entra'], ['a', 0.7, 'sale']], desde: 's' }, { sec: [['b', 2.0, 'suave']], desde: 'a' },

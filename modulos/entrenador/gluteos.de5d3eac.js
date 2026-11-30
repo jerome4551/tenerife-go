@@ -13,7 +13,7 @@
         PLANA_PARED = N.PLANA_PARED, PRONO = N.PRONO, PUNO = N.PUNO, RAD = N.RAD, SUELTA = N.SUELTA, SUPINO_SUELO = N.SUPINO_SUELO, V = N.V,
         aLosLados = N.aLosLados, aUnBrazo = N.aUnBrazo, abre = N.abre, activo = N.activo, aplicar = N.aplicar, apoyada = N.apoyada, arco = N.arco,
         bajaSube = N.bajaSube, bajoZapa = N.bajoZapa, baseDe = N.baseDe, baseEjes = N.baseEjes, busca = N.busca, colgando = N.colgando,
-        conAgarre = N.conAgarre, cuelga = N.cuelga, deLado = N.deLado, deTalon = N.deTalon, el = N.el, enPunta = N.enPunta,
+        conAgarre = N.conAgarre, cuelga = N.cuelga, deLado = N.deLado, deTalon = N.deTalon, dosLados = N.dosLados, el = N.el, enPunta = N.enPunta,
         enSusMuslos = N.enSusMuslos, entre = N.entre, girar = N.girar, giroY = N.giroY, inclinado = N.inclinado, largo = N.largo, linea = N.linea,
         manoHacia = N.manoHacia, mas = N.mas, menos = N.menos, plano = N.plano, por = N.por, punto = N.punto, refleja = N.refleja,
         reflejo = N.reflejo, resolver = N.resolver, sinParte = N.sinParte, sobre = N.sobre, unidad = N.unidad;
@@ -1354,6 +1354,15 @@
         pasos: ['s', { sec: [['m', 0.8, 'entra', T2], ['x', 0.9, 'sale', T2]], desde: 's' }, { sec: [['e', 1.8, 'suave', T2]], desde: 'x' }]
       };
     })();
+
+    /* ── (nota 81) cuando cambia de lado, cambia la cámara ── Los que hacen un lado y después el otro dándose la vuelta: el segundo se veía
+       de espaldas. [el ejercicio, la última postura del primer lado, la primera del segundo] (dosLados, en 70-coreografias.js) */
+    [['abduccion-tumbado-lado', 'a', 'a2', { por: 0 }],
+     ['aduccion-tumbado-lado', 'a', 'a2'],
+     ['recogida-pierna-tumbado-de-lado', 'a0', 'a02'],
+     ['almeja', 'a', 'a2'],
+     ['almeja-plancha-lateral', 'a', 'a2']].forEach(function (q) { COREO[q[0]] = dosLados(COREO[q[0]], q[1], q[2], q[3]); });
+
   })();
     return {"abduccion-tumbado-lado": "1389c93a56aa", "aduccion-tumbado-lado": "8e7963758620", "recogida-pierna-tumbado-de-lado": "da333484f83c", "almeja": "6bbafb43da49", "almeja-plancha-lateral": "f4f6f7923ce5", "copenhague-rodilla": "188964946062", "copenhague": "727eea2da3b5", "patada-gluteo-cuadrupedia": "780cab940a15", "patada-lateral-cuadrupedia": "31b9a175e016", "estiramiento-rana": "942d71268f9f", "rana-boca-abajo": "33fc493e3d35", "elevacion-lateral-pierna-pie": "05f2a9379f4e", "extension-cadera-de-pie": "a86379c74018", "empuje-isometrico-pared": "d126da8ffbf1", "puente-gluteos-extension-pierna": "4098c5db60f8", "puente-gluteos-una-pierna": "a58aa22a14c6", "hip-thrust-barra": "b820d3c57dbe", "hip-thrust-mancuernas": "dc2300bd1c9e", "hip-thrust-una-pierna": "bab34ea1f9d2", "patada-gluteo-polea": "30233c1dc776", "aduccion-cadera-polea": "5f4dd1d91a74", "pull-through-polea": "737dc89ec005", "peso-muerto-sumo-kettlebell": "92ef44693600", "swing-kettlebell": "edc767424f23", "zancada-estatica": "33341610b063", "zancada-frontal": "2e2f1b4d1866", "zancada-mancuernas": "6a603fde9f37", "zancada-barra": "171dfbff963e", "zancada-atras-mancuernas": "1785df0c481b", "zancada-atras-barra": "7b848f7ec56c", "zancada-caminando": "87d2cc23982c", "zancada-caminando-brazo-arriba": "021d05518b51", "zancada-caminando-giro": "00b9999ba2ab", "zancada-caminando-mancuernas": "57cca78a8534", "zancada-cruzada": "1ff3227a1b50", "zancada-lateral": "a176c84b9ff1", "zancadas-laterales-encadenadas": "f57d50764f1e", "zancada-lateral-mancuernas": "081ac4ae5810", "zancada-atras-salto": "a674f5372a55", "zancada-salto": "074217004d93", "salto-lateral-un-pie": "e3bc61ac3ec1", "sentadilla-bulgara-barra": "72bf07fa78ed", "sentadilla-bulgara-mancuerna": "cc49849e5800", "subida-lateral-escalon": "fe073c27cf0c", "peso-muerto-sumo": "b51d13e45e2d", "estiramiento-gluteo-tumbado": "2e5135c553f1", "estiramiento-mariposa": "a7dcc2f44374"};
   });

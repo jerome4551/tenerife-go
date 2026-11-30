@@ -603,6 +603,62 @@
       [[zs[0], 0], [zr, (n) * (o.contra || 17)], [zf, n * (o.contra || 17)]].forEach(function (p) { yo.tubos[k++].pon(cam, [xb, p[1], p[0]], pt(p[0]), 1.9, lista, -3.5); });
     }
   };
+  /* ── la barandilla: un pasamanos sobre sus postes, algo firme a lo que agarrarse (nota 81; Jerome: «si es necesario usar la pared o
+     barandilla tiene que aparecer en el vídeo y en buena calidad») ──
+     o: { de: [x, z], a: [x, z] (de dónde a dónde va, por el suelo), alto (el del pasamanos: 90), postes (cuántos, repartidos de punta a
+     punta: 2), bajo (a qué altura va el larguero de abajo, más fino: 46; 0, sin él), vuelo (lo que el pasamanos sobresale de los postes
+     de las puntas: 8) }
+     BarandaDib es el dibujo (lo usa también la pista, para la barandilla que va a lo largo del camino). El pasamanos va en tramos cortos,
+     cada uno a su fondo: pasa por delante o por detrás de Jérôme según donde le quede */
+  function BarandaDib(postes, tramos, conBajo) {
+    var i;
+    this.postes = []; this.pies = []; this.mano = []; this.bajo = [];
+    for (i = 0; i < postes; i++) { this.postes.push(new Cilindro(M_COL.hierro, 'rgba(255,255,255,.22)')); this.pies.push(new Disco(M_COL.hierroL, M_COL.hierroS, M_COL.hierro)); }
+    for (i = 0; i < tramos; i++) { this.mano.push(new Cilindro(M_COL.cromo, 'rgba(255,255,255,.6)')); if (conBajo) this.bajo.push(new Cilindro(M_COL.hierroL, 'rgba(255,255,255,.2)')); }
+  }
+  /* un poste con su pie, en p = [x, y, z] (su pie), de «h» de alto; op: cuánto se ve */
+  BarandaDib.prototype.poste = function (i, cam, p, h, lista, sg, op) {
+    var c = this.postes[i], d = this.pies[i], ver = op == null || op >= 0.99 ? '1' : n2(op);
+    if (op != null && op <= 0.01) { pon(c.g, 'opacity', '0'); pon(d.g, 'opacity', '0'); return; }
+    d.pon(cam, [p[0], p[1] + 1, p[2]], [0, 1, 0], 7, 2, lista, sg - 1);
+    c.pon(cam, [p[0], p[1] + 1, p[2]], [p[0], p[1] + h - 1, p[2]], 2.3, lista, sg);
+    pon(c.g, 'opacity', ver); pon(d.g, 'opacity', ver);
+  };
+  /* un tramo del pasamanos (y del larguero de abajo, a «yb» si lo hay), de p a q (a ras de suelo; se suben a su altura aquí) */
+  BarandaDib.prototype.tramo = function (i, cam, p, q, h, yb, lista, sg, op) {
+    var m = this.mano[i], b = this.bajo[i], ver = op == null || op >= 0.99 ? '1' : n2(op), oculto = op != null && op <= 0.01;
+    if (oculto) { pon(m.g, 'opacity', '0'); if (b) pon(b.g, 'opacity', '0'); return; }
+    m.pon(cam, [p[0], p[1] + h, p[2]], [q[0], q[1] + h, q[2]], 2.6, lista, sg + 0.5); pon(m.g, 'opacity', ver);
+    if (b) { if (yb) { b.pon(cam, [p[0], p[1] + yb, p[2]], [q[0], q[1] + yb, q[2]], 1.5, lista, sg - 0.5); pon(b.g, 'opacity', ver); } else pon(b.g, 'opacity', '0'); }
+  };
+  MATERIAL.barandilla = function (esc, o) {
+    o = o || {}; this.o = o; this.antes = true;
+    var p = this.puntas(), v = o.vuelo == null ? 8 : o.vuelo;
+    this.np = Math.max(2, o.postes || 2); this.nt = Math.max(2, Math.ceil((Math.hypot(p[1][0] - p[0][0], p[1][1] - p[0][1]) + 2 * v) / 28));
+    this.d = new BarandaDib(this.np, this.nt, o.bajo !== 0);
+  };
+  MATERIAL.barandilla.prototype.colocar = function () {};
+  MATERIAL.barandilla.prototype.puntas = function () { var o = this.o; return [o.de || [-60, 40], o.a || [60, 40]]; };
+  MATERIAL.barandilla.prototype.extremos = function () {
+    var p = this.puntas(), h = this.o.alto || 90;
+    return [[p[0][0], 0, p[0][1]], [p[1][0], 0, p[1][1]], [p[0][0], h + 3, p[0][1]], [p[1][0], h + 3, p[1][1]]];
+  };
+  /* por dónde va el pasamanos (su eje): los dos extremos, para las pruebas y para quien le ponga la mano */
+  MATERIAL.barandilla.prototype.pasamanos = function () {
+    var o = this.o, p = this.puntas(), h = o.alto || 90, v = o.vuelo == null ? 8 : o.vuelo, dx = p[1][0] - p[0][0], dz = p[1][1] - p[0][1], l = Math.hypot(dx, dz) || 1;
+    return [[p[0][0] - dx / l * v, h, p[0][1] - dz / l * v], [p[1][0] + dx / l * v, h, p[1][1] + dz / l * v]];
+  };
+  MATERIAL.barandilla.prototype.pintar = function (E, cam, lista) {
+    var o = this.o, p = this.puntas(), h = o.alto || 90, n = this.np, m = this.nt, sg = o.sesgo == null ? -4 : o.sesgo, i, t;
+    var dx = p[1][0] - p[0][0], dz = p[1][1] - p[0][1], l = Math.hypot(dx, dz) || 1, v = o.vuelo == null ? 8 : o.vuelo, yb = o.bajo == null ? 46 : o.bajo, L = l + 2 * v;
+    var en = function (t) { return [p[0][0] + dx / l * t, 0, p[0][1] + dz / l * t]; };     /* a «t» cm de la primera punta, en el suelo */
+    for (i = 0; i < n; i++) this.d.poste(i, cam, en(l * i / (n - 1)), h, lista, sg);
+    /* el larguero de abajo va solo de poste a poste: sus tramos, recortados a eso */
+    for (i = 0; i < m; i++) {
+      this.d.tramo(i, cam, en(-v + L * i / m), en(-v + L * (i + 1) / m), h, 0, lista, sg);
+      if (yb && this.d.bajo[i]) { t = [entre(-v + L * i / m, 0, l), entre(-v + L * (i + 1) / m, 0, l)]; var q1 = en(t[0]), q2 = en(t[1]); this.d.bajo[i].pon(cam, [q1[0], yb, q1[2]], [q2[0], yb, q2[2]], 1.5, lista, sg - 0.5); pon(this.d.bajo[i].g, 'opacity', '1'); }
+    }
+  };
   /* ── la esterilla ── (y, más gruesa y más corta, un cojín: med: [ancho, grueso, largo]; descansa en el suelo) */
   MATERIAL.esterilla = function (esc, o) { this.o = o || {}; this.c = new Caja(['#5B4FCF', '#463cab', '#3a3190', '#3a3190']); this.antes = true; };
   MATERIAL.esterilla.prototype.colocar = function () {};
@@ -641,6 +697,8 @@
     this.cj = (o.cajas || []).map(function () { return [new Caja(['#f4eee2', '#e2d8c4', '#c3b8a1', '#c3b8a1']), new Caja(['#3fc7ba', M_COL.agua, '#0e8a7e', '#0e8a7e'])]; });
     /* las sillas (bloque 21): de cada una, tres dibujos (la de esta vuelta, la de antes y la siguiente) */
     this.sl = (o.sillas || []).map(function () { return [new SillaDib(), new SillaDib(), new SillaDib()]; });
+    /* la barandilla a lo largo del camino (nota 81): el pasamanos, en tramos, y los postes que pasan con el suelo */
+    if (o.baranda) { this.nbt = Math.ceil((this.ven[1] - this.ven[0]) / 30); this.nbp = Math.ceil((this.ven[1] - this.ven[0]) / (o.baranda.cada || 150)) + 1; this.bar = new BarandaDib(this.nbp, this.nbt, o.baranda.bajo !== 0); }
     this.mar = this.M.map(function (m) { return [crear('path', { fill: m.raiz ? 'none' : '#b89667', stroke: m.raiz ? '#8a6a44' : 'none', 'stroke-linecap': 'round' }, yo.g), crear('path', { fill: m.raiz ? 'none' : '#fff1d2', stroke: m.raiz ? '#b89667' : 'none', 'stroke-linecap': 'round' }, yo.g)]; });
   };
   /* un punto de la pista (x, a lo ancho; z, por delante de la cadera), en el mundo: sobre el suelo, o sobre la cuesta */
@@ -739,6 +797,19 @@
         }
       });
     }
+    if (this.bar) this.pintarBaranda(cam, lista);
+  };
+  /* la barandilla a lo largo del camino: baranda: { x (a qué lado y a cuánto: −52), alto (90), cada (cada cuánto va un poste: 150), bajo (46; 0,
+     sin larguero de abajo), de, a (hasta dónde llega por detrás y por delante, en cm desde la cadera: −200 y 300) }. El pasamanos no pasa
+     (es igual a lo largo); los postes sí, con el suelo. Aparece y se va poco a poco por las dos puntas, como las sillas */
+  MATERIAL.pista.prototype.pintarBaranda = function (cam, lista) {
+    var b = this.o.baranda, x = b.x == null ? -52 : b.x, h = b.alto || 90, cada = b.cada || 150, yb = b.bajo == null ? 46 : b.bajo, z0 = b.de == null ? -200 : b.de, z1 = b.a == null ? 300 : b.a, yo = this, i, k = 0;
+    var ve = function (zz) { return entre((zz - z0) / 60, 0, 1) * entre((z1 - zz) / 60, 0, 1); };
+    var n = this.nbt, paso = (z1 - z0) / n;
+    for (i = 0; i < n; i++) this.bar.tramo(i, cam, yo.pt(x, z0 + paso * i), yo.pt(x, z0 + paso * (i + 1)), h, yb, lista, -4, ve(z0 + paso * (i + 0.5)));
+    var zz = -this.s - z0; zz = zz - Math.floor(zz / cada) * cada + z0;      /* el primer poste por detrás */
+    for (; zz < z1 && k < this.nbp; zz += cada) this.bar.poste(k++, cam, yo.pt(x, zz), h, lista, -4, ve(zz));
+    for (; k < this.nbp; k++) this.bar.poste(k, cam, yo.pt(x, z0), h, lista, -4, 0);
   };
   /* dónde está ahora cada caja (para las pruebas): [x, z, largo, ancho, alto] */
   MATERIAL.pista.prototype.cajasAhora = function () {
@@ -746,7 +817,8 @@
     return (o.cajas || []).map(function (q) { var zz = q[0] - s; if (Lc) zz = zz + Lc / 2 - Math.floor((zz + Lc / 2) / Lc) * Lc - Lc / 2; return [q[1] || 0, zz, q[2] || 18, q[3] || 32, q[4] || 12]; });
   };
   /* ── la pared: un paño vertical, que no tape a Jérôme ──
-     o: { x, z (por dónde pasa su cara), normal (hacia el lado libre), ancho, alto, grueso (lo que se ve de su canto: 8) y tapa: true
+     o: { x, z (por dónde pasa su cara), normal (hacia el lado libre), ancho, alto, grueso (lo que se ve de su canto: 8), soloDeCara: true
+     (vista por detrás no se pinta ni su canto) y tapa: true
      (el extremo de un muro, con una pierna a cada lado: lo que queda detrás de él se pinta detrás; solo con la normal a lo largo de
      un eje) } */
   MATERIAL.pared = function (esc, o) {
@@ -773,6 +845,9 @@
     /* si la cámara ve la cara de la pared, va detrás de todo; si la ve por detrás, no se pinta la cara (solo el canto) */
     var ve = punto(n, cam.k);
     this.f.style.display = ve > 0.05 ? '' : 'none'; this.l.style.display = ve > 0.05 ? '' : 'none';
+    /* (nota 81) soloDeCara: vista por detrás no se pinta nada, tampoco el canto (la pared que queda entre Jérôme y la cámara: su canto,
+       suelto, cruzaba el cuadro como un listón) */
+    this.z.style.display = o.soloDeCara && ve <= 0.05 ? 'none' : '';
     lista.push({ z: -500, el: this.g });
     /* el extremo de un muro: lo que queda detrás de su bulto (el paño y su grueso) va detrás de él (taparCon, en 40-escenario.js) */
     if (o.tapa) {

@@ -438,15 +438,20 @@
         a2: sobre(vuelto, { giro: [180, 0, 0] }),
         b2: sobre(vuelto, { pel: [6, 86, -2], giro: [218, 0, 0], cab: [0, -10, 0] })
       };
-      /* para cambiar de lado se da la vuelta (de cara a la pared), con los brazos sueltos, y apoya la otra mano */
-      var vuelta = mediaVuelta(posturas, 'v', 1.4, { b: aLosLados(8), m: SUELTA }, 'a2');
+      /* para cambiar de lado se da la vuelta, con los brazos sueltos, y apoya la otra mano. (Nota 81) La da de espaldas a la pared y de cara a
+         la cámara (antes, de cara a la pared), y la cámara pasa con él al otro lado: dosLados, al final del fichero */
+      /* antes de girar baja el brazo (v0) y hasta haber girado (v3) no apoya la otra mano: girando de espaldas a la pared con una mano yendo
+         o viniendo de ella, la mano se metía en la pared a medio camino (1,9 cm). Esa mano va clavada a su camino, que es recto */
+      var SUELTOS = { b: aLosLados(8), m: SUELTA };
+      posturas.v0 = SUELTOS; posturas.v3 = sobre({ pi: vuelto.pi, pd: vuelto.pd, giro: [180, 0, 0] }, SUELTOS);
+      var vuelta = [['v0', 0.5, 'suave', ['mi', 'ti', 'td']]].concat(mediaVuelta(posturas, 'v', 1.4, SUELTOS, 'v3', -1), [['a2', 0.6, 'suave', ['md', 'ti', 'td']]]);
       return {
         vista: [-34, -150], isometrico: 'b', clavos: [],
         material: [['pared', { x: punto[0] + ALTO_MUN, z: 0, normal: [-1, 0, 0], ancho: 130 }]],
         posturas: posturas,
         encuadra: ['b', 'b2'],
         pasos: ['a', { sec: [['b', 1.7, 'suave', ['mi', 'ti', 'td']]], desde: 'a' },
-                { sec: [['b', 0.4, null, ['mi', 'ti', 'td']], ['a', 1.0, 'suave', ['mi', 'ti', 'td']]].concat(vuelta, [['b2', 1.5, 'suave', ['md', 'ti', 'td']]]), desde: 'b' }]
+                { sec: [['b', 0.4, null, ['mi', 'ti', 'td']], ['a', 1.0, 'suave', ['mi', 'ti', 'td']]].concat(vuelta, [['b2', 1.5, 'suave', ['md', 'ti', 'td']]]), desde: 'b', dura: 6.0 }]
       };
     })();
     /* ══════════ el bloque 20 (28-11-2026): tres flexiones sin material ══════════ */
@@ -516,4 +521,9 @@
         };
       })();
     })();
+
+    /* ── (nota 81) cuando cambia de lado, cambia la cámara ── Los que hacen un lado y después el otro dándose la vuelta: el segundo se veía
+       de espaldas. [el ejercicio, la última postura del primer lado, la primera del segundo] (dosLados, en 70-coreografias.js) */
+    [['estiramiento-pecho-pared', 'v0', 'v3']].forEach(function (q) { COREO[q[0]] = dosLados(COREO[q[0]], q[1], q[2], q[3]); });
+
   })();
