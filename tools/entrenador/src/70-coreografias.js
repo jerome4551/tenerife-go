@@ -233,6 +233,14 @@
   /* en el extremo de un banco plano, que queda detrás: el tronco, a «inc» grados hacia delante */
   var BANCO_DETRAS = ['banco', { en: [0, -20], largo: 96 }];
   function sentadoAlBorde(inc, extra) { return sobre({ pel: [0, 55, 0], giro: [0, inc, 0], cab: [-inc * 0.5, 0, 0], p: { suelo: [13, 42], abre: 7 } }, extra || {}); }
+  /* ── (bloque 22) sentado en un banco del parque con respaldo (50-material.js, banco_parque: sus listones van echados 12° hacia atrás) ──
+     apoyado: con la espalda en el respaldo (el tronco, echado como él y a 11,5 cm de sus listones, como en los demás bancos); si no,
+     sin tocarlo, con el tronco a «inc» grados hacia delante. bancoParque(apoyado, o): el banco, donde le toca a cada uno */
+  function sentadoEnParque(apoyado, inc, extra) {
+    return sobre(apoyado ? { pel: [0, 55, 0], giro: [0, -12, 0], cab: [6, 0, 0], p: { suelo: [13, 43], abre: 7 } }
+      : { pel: [0, 55, 0], giro: [0, inc || 0, 0], cab: [-(inc || 0) * 0.5, 0, 0], p: { suelo: [13, 42], abre: 7 } }, extra || {});
+  }
+  function bancoParque(apoyado, o) { return ['banco_parque', une({ en: [0, apoyado ? 11.6 : 4], respaldo: true }, o || {})]; }
   /* ── tumbado boca arriba en un banco (como en el bloque 2, que guarda las suyas; estas son para cualquier bloque) ──
      ang: 0, plano; 45, inclinado; −15, declinado (la cabeza más baja que la cadera). Inclinado o declinado, el banco va con rumbo 180:
      el respaldo sale del asiento hacia −Z, que es donde queda la cabeza. La espalda, a 11,5 cm del respaldo; la cadera, a 11 del asiento */

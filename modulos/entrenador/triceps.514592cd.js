@@ -1,4 +1,4 @@
-/* modulos/entrenador/triceps.<huella>.js — Jérôme, el entrenador: las coreografías de «triceps» (37 ejercicios).
+/* modulos/entrenador/triceps.<huella>.js — Jérôme, el entrenador: las coreografías de «triceps» (44 ejercicios).
    Lo pide modulos/entrenador.js al abrir la ficha de uno de ellos (TG_ENTRENADOR.pedir); solo, no hace nada.
    <huella> son los 8 primeros caracteres del sha256 de este fichero: si cambia una coma, cambia el nombre, y cada
    motor pide los suyos. Recibe del motor lo que usa de él (N) y le devuelve las huellas de los pasos de sus fichas.
@@ -12,11 +12,12 @@
     var ALTO = N.ALTO, ALTO_MUN = N.ALTO_MUN, C = N.C, COREO = N.COREO, D = N.D, DE_PIE = N.DE_PIE, EN_BARRA = N.EN_BARRA,
         EN_BARRA_SUP = N.EN_BARRA_SUP, EN_SUELO = N.EN_SUELO, PIE = N.PIE, RAD = N.RAD, SUELTA = N.SUELTA, SUPINO_SUELO = N.SUPINO_SUELO, V = N.V,
         aUnBrazo = N.aUnBrazo, abre = N.abre, aplicar = N.aplicar, apoyada = N.apoyada, arco = N.arco, arcoRodillas = N.arcoRodillas,
-        bancoDe = N.bancoDe, busca = N.busca, colgando = N.colgando, conAgarre = N.conAgarre, cuelga = N.cuelga, el = N.el, entre = N.entre,
-        estirado = N.estirado, flexion = N.flexion, flexionG = N.flexionG, girar = N.girar, inclinado = N.inclinado, largo = N.largo,
-        manoEnMuslo = N.manoEnMuslo, mas = N.mas, menos = N.menos, mezcla = N.mezcla, plano = N.plano, por = N.por, porArco = N.porArco,
-        punto = N.punto, quieto = N.quieto, resolver = N.resolver, sentadoEnRespaldo = N.sentadoEnRespaldo, sinParte = N.sinParte, sobre = N.sobre,
-        tabla = N.tabla, tablaAlta = N.tablaAlta, tumbadoEn = N.tumbadoEn, une = N.une, unidad = N.unidad;
+        bancoDe = N.bancoDe, bancoParque = N.bancoParque, busca = N.busca, colgando = N.colgando, conAgarre = N.conAgarre, cuelga = N.cuelga,
+        dosLados = N.dosLados, el = N.el, entre = N.entre, estirado = N.estirado, flexion = N.flexion, flexionG = N.flexionG, girar = N.girar,
+        inclinado = N.inclinado, largo = N.largo, manoEnMuslo = N.manoEnMuslo, mas = N.mas, menos = N.menos, mezcla = N.mezcla, plano = N.plano,
+        por = N.por, porArco = N.porArco, punto = N.punto, quieto = N.quieto, refleja = N.refleja, reflejo = N.reflejo, resolver = N.resolver,
+        sentadoAlBorde = N.sentadoAlBorde, sentadoEnParque = N.sentadoEnParque, sentadoEnRespaldo = N.sentadoEnRespaldo, sinParte = N.sinParte,
+        sobre = N.sobre, tabla = N.tabla, tablaAlta = N.tablaAlta, tumbadoEn = N.tumbadoEn, une = N.une, unidad = N.unidad;
   /* ───────────────────────── las coreografías: TRÍCEPS (bloque 7) ─────────────────────────
      Las mismas reglas que en 70-coreografias.js: cada una sale de los pasos verificados de su ficha y no añade técnica
      que la ficha no diga. Van por familias: tumbado (el press francés y sus variantes), por encima de la cabeza (de pie y
@@ -612,6 +613,164 @@
       };
     })();
 
+    /* ══════════ con botellas (bloque 22): el peso que hay en casa ══════════
+       Las mismas posturas que con mancuernas donde la ficha dice lo mismo; cambia lo que lleva en la mano (50-material.js, botellas) y lo
+       que cada ficha diga de más o de menos */
+    var T2 = ['ti', 'td'];
+    /* ── una sola botella con las dos manos ── Atravesada ante él, entre las dos palmas: una en su fondo y la otra en su tapón (cada mano,
+       a 13,8 cm de su mitad). Así los antebrazos pueden abrirse sin tropezar con ella, y nada de ella apunta a la cara cuando sube.
+       No hace falta rodear la cabeza, como con la mancuerna que cuelga de las manos: mide 3,8 cm por debajo de ellas y pasa por encima.
+       Del pecho (p) sube por delante de la frente (m1) y por encima de ella (m2), con los codos abiertos, y queda arriba (a) con los brazos
+       estirados y algo hacia atrás, como en los demás; b: los codos, doblados «abajo» grados.
+       (Cogida como una barra corta, un puño junto al otro, sus puntas le daban en los antebrazos; y entre las palmas a lo largo de los
+       pulgares, que es como se coge para beber, el tapón le pasaba por la cara al subirla.)
+       o: { base, tilt, abajo, previa: [a cuánto del hombro hacia arriba, y hacia delante, la tiene antes de subirla] } */
+    var BOTELLA_2 = ['botellas', { dos: true, entrePalmas: true }], EN_PUNTA = { tipo: 'suelta', palma: [-1, 0, 0] };
+    function botellaDosManos(o) {
+      var G = 13.8, P0 = sobre(o.base, { m: EN_PUNTA }), P = sobre(P0, ARRIBA), A = alto(P, o.tilt == null ? 11 : o.tilt, G);
+      var en = function (Q, d, polo) { var q = resolver(Q).i.hom; return conAgarre(Q, [G, q[1] + d[0], q[2] + d[1]], polo); }, pr = o.previa || [-15, 24];
+      return {
+        p: en(P0, pr, [0.6, -1, 0.1]),
+        m1: en(sobre(P0, { hom: [3, 0], cab: [-6, 0, 0] }), [42, 29], [1, -0.5, 0.1]),
+        m2: en(sobre(P, { cab: [-2, 0, 0] }), [55, 14], [1, -0.1, 0.2]),
+        a: A.en(12), b: A.en(o.abajo)
+      };
+    }
+    var SUBE_BOTELLA = [['m1', 0.9, 'entra'], ['m2', 0.55, 'lineal'], ['a', 0.6, 'sale']];
+    /* (las vistas: sus gemelas con mancuerna entran en diagonal desde detrás, a 112°, y su segunda vista es la de delante. Aquí van al
+       revés: «de espaldas no se verá correctamente», Jerome. Desde delante y de lado, a 58°, se le ve la cara y la botella se ve igual
+       bajar por detrás de la cabeza; y sentado, el respaldo del banco no le tapa la espalda. La de detrás queda de segunda) */
+    /* de pie: la sujeta con las dos manos; la sube y la lleva justo por detrás de la cabeza; con los codos cerca de las orejas, estira los
+       brazos; y la baja hasta que los codos quedan en ángulo recto, y los vuelve a estirar */
+    COREO['extension-triceps-dos-manos-botella'] = {
+      vista: [58, 112], rastro: 'manos', esfuerzo: [2], clavos: T2, material: [BOTELLA_2],
+      posturas: botellaDosManos({ base: DE_PIE, abajo: 90 }),
+      inicio: 'a',
+      rep: [['b', 1.8, 'freno'], ['b', 0.3], ['a', 1.3, 'empuje'], ['a', 0.4]],
+      pasos: ['p', { sec: SUBE_BOTELLA.concat([['a', 0.15], ['b', 1.6, 'freno']]), desde: 'p' }, { sec: [['a', 1.3, 'empuje']], desde: 'b' }, 'rep']
+    };
+    /* en el banco del parque: sentado con la espalda recta y los pies en el suelo, con la botella en las dos manos; la sube por encima de la
+       cabeza hasta estirar los codos; deja que el peso los doble despacio y la baja por detrás de la cabeza; y los vuelve a estirar */
+    COREO['extension-triceps-sentado-banco-parque-botella'] = {
+      vista: [58, 112], rastro: 'manos', esfuerzo: [2], clavos: T2, material: [bancoParque(false), BOTELLA_2],
+      posturas: botellaDosManos({ base: sentadoEnParque(false, 0), abajo: 105, previa: [-17, 24] }),
+      inicio: 'a',
+      rep: [['b', 2.0, 'freno'], ['b', 0.3], ['a', 1.3, 'empuje'], ['a', 0.4]],
+      pasos: ['p', { sec: SUBE_BOTELLA, desde: 'p' }, 'rep']
+    };
+    /* ── las patadas con botellas ── */
+    /* sentado en una silla sin respaldo (un taburete): erguido, con los pies a la anchura de la cadera y una botella ligera en cada mano;
+       lleva los brazos atrás con los codos en ángulo recto, pegados y paralelos, y las palmas hacia el cuerpo; estira los codos despacio
+       hasta tener los brazos rectos hacia atrás, y aguanta; y los dobla con cuidado. Sentado derecho, el brazo va 45° hacia atrás */
+    COREO['patada-triceps-sentado-silla-botellas'] = (function () {
+      var P = sobre(sentadoAlBorde(0), { p: { suelo: [10.5, 42], abre: 6 }, m: AL_CUERPO }), q = Math.SQRT1_2;
+      var K = patada(P, [0.1, -q, -q], [0, -q, q]);
+      return {
+        vista: [70, 112], rastro: 'manos', clavos: T2, aguanta: ['b'],
+        material: [['silla', { en: [0, 0], sinRespaldo: true, sesgo: -20 }], ['botellas', { forma: 'pequena' }]],
+        posturas: { s: colgando(P, 25, 0), a: K.a, b: K.b },
+        inicio: 's', encuadra: ['s', 'b'],
+        pasos: ['s', { sec: [['a', 1.4, 'suave']], desde: 's' }, { sec: [['b', 1.9, 'empuje'], ['b', 1.2]], desde: 'a' }, { sec: [['a', 2.1, 'freno']], desde: 'b' }]
+      };
+    })();
+    /* con dos botellas, de pie: dobla la cadera e inclina el tronco con la espalda recta (a 65° de la vertical); lleva los codos por detrás
+       del cuerpo juntando los omóplatos (el brazo, 12° por encima de la línea del tronco; los antebrazos cuelgan a plomo); y con los brazos
+       quietos ahí, estira y dobla los codos */
+    COREO['patada-triceps-dos-botellas'] = (function () {
+      var ANG = 65, g = (90 - ANG - 12) * RAD, P = inclinado(ANG, { m: AL_CUERPO }), E0 = sobre(DE_PIE, { m: AL_CUERPO });
+      var Pa = sobre(P, { hom: [0, -2] }), dir = [0.07, -Math.sin(g), -Math.cos(g)], C = mas(resolver(Pa).i.hom, por(unidad(dir), D.brazo));
+      var en = function (fi) { return sobre(Pa, { b: flexion(Pa, C, fi, [0, -1, 0]) }); }, plomo = Math.acos(entre(-unidad(dir)[1], -1, 1)) / RAD;
+      return {
+        vista: [80, 122], rastro: 'manos', esfuerzo: [0], clavos: T2, material: [['botellas']],
+        posturas: { e: colgando(E0, 25, 2), s: colgando(P, 24, 0), a: en(plomo), b: en(12) },
+        inicio: 'a', encuadra: ['e'],
+        rep: [['b', 1.1, 'empuje'], ['b', 0.4], ['a', 1.9, 'freno'], ['a', 0.4]],
+        pasos: [{ sec: [['s', 1.6, 'suave']], desde: 'e' }, { sec: [['a', 1.2, 'suave']], desde: 's' }, 'rep']
+      };
+    })();
+    /* el talón al glúteo con extensión de brazos: de pie, con una botella en cada mano, dobla los brazos con los codos altos y pegados a
+       la cabeza (las botellas, detrás de ella); lleva un talón al glúteo mientras estira los dos brazos por encima de la cabeza,
+       inclinándose un poco hacia la pierna de apoyo; vuelve, y la otra pierna */
+    COREO['talon-gluteo-extension-brazos-botellas'] = (function () {
+      var pies = { suelo: [10, 0], abre: 5 }, G = 12, KD = ['td'], KI = ['ti'], PLANO = { punta: [0, -0.1, 0.995], arriba: [0, 0.995, 0.1] };
+      /* las palmas, una frente a otra: dicho en el mundo (con el brazo casi estirado el codo no dice hacia dónde mira la mano) */
+      var brazos = function (Q, fi) { var R = sobre(Q, sobre(ARRIBA, { m: AL_CUERPO })); return alto(R, 12, G).en(fi); };
+      var talon = function (Q, gr) { var c = resolver(Q).i.cad, t = gr * RAD; return { a: [c[0], c[1] - D.muslo - D.pierna * Math.cos(t), c[2] - D.pierna * Math.sin(t)], polo: [0, -0.2, 1] }; };
+      var de_pie = { pel: [0, PIE - 0.3, 0], p: pies }, B = { pel: [-2.5, PIE - 0.3, 0], giro: [0, 0, -3], pd: reflejo(pies) };
+      var e = colgando(sobre(de_pie, { m: AL_CUERPO }), 26, 2), a = brazos(de_pie, 118);
+      var m = brazos(sobre(B, { pel: [-1.5, PIE - 0.3, 0], giro: [0, 0, -1], pi: { a: [10, 13, -8], polo: [0, 0, 1] }, ti: PLANO }), 96);
+      var b = brazos(sobre(B, { pi: talon(B, 112), ti: { tob: 26 } }), 12);
+      var una = function (r, K) { return [['m' + r, 0.35, 'entra', K], ['b' + r, 0.95, 'sale', K], ['b' + r, 0.7, null, K], ['m' + r, 1.1, 'entra', K], ['a', 0.4, 'sale', K], ['a', 0.25, null, T2]]; };
+      return {
+        vista: [[62, 12], [112, 14]], rastro: 'manos', esfuerzo: [1, 2, 7, 8], clavos: T2, clavosEn: { b: KD, b2: KI }, material: [['botellas']],
+        posturas: { e: e, a: a, m: m, b: b, m2: refleja(m), b2: refleja(b) }, inicio: 'a', encuadra: ['b', 'e'],
+        rep: una('', KD).concat(una('2', KI)),
+        pasos: [{ sec: [['a', 1.6, 'suave']], desde: 'e' }, { sec: [['m', 0.4, 'entra', KD], ['b', 1.0, 'sale', KD]], desde: 'a' }, { rep: 1.3 }]
+      };
+    })();
+
+    /* ── a una mano, de un brazo y después del otro ── */
+    /* por encima de la cabeza: de pie, con la botella en una mano y la palma hacia dentro, sube ese brazo hacia el techo; lo sujeta por
+       debajo del codo con la otra mano (que llega por delante de la cara, sin taparla: el codo, adelantado); dobla despacio el codo y
+       lleva la botella hacia el hombro, por detrás de la cabeza, y vuelve a estirar sin bloquear; y cambia de brazo: baja la botella por
+       delante, la otra mano la coge ante el pecho (t) y hace lo mismo del otro lado, que la cámara pasa a ver como veía el primero.
+       Las vistas, al revés que su gemela con mancuerna (118° y 60°): entra por la de delante, donde se ve la mano que sujeta el brazo */
+    COREO['extension-triceps-botella-una-mano'] = (function () {
+      var E0 = sobre(DE_PIE, { mi: AL_CUERPO, md: SUELTA });
+      var P = sobre(DE_PIE, { hom: { i: [4, 0], d: [0, 0] }, cab: [8, 0, 0], mi: NEU, md: SUELTA, bd: { e: 6, z: 80, g: 90, c: 10 } });
+      var hacia = [-0.5, 0, -0.87], A = alzado(P, [0, 1, -0.06], hacia, 12), h = A.h;
+      var abajo = function (g) { return sobre(P, { bi: { a: mas(A.C, por(unidad(menos(g, A.C)), D.antebrazo)), polo: menos(A.C, h) } }); };
+      /* la otra mano, en el brazo: a 8 cm del codo hacia el hombro, por delante */
+      var q = mas(mezcla(A.C, h, 8 / D.brazo), [-0.5, 0, 6.2]);
+      var sujeta = function (Q) { return conAgarre(sobre(Q, { md: { tipo: 'suelta', palma: [0.2, 0, -1] } }), q, [-0.3, -1, 0.75], 'bd'); };
+      var a0 = sobre(P, { bi: flexion(P, A.C, 12, hacia) }), a = sujeta(a0), b = sujeta(abajo([h[0] - 8, h[1] + 12, -25]));
+      /* el cambio: las dos manos, ante el pecho, una frente a otra (a 9 cm): la botella, de pie entre ellas */
+      var T0 = sobre(DE_PIE, { m: AL_CUERPO }), ht = resolver(T0).i.hom;
+      var t = conAgarre(conAgarre(T0, [4.5, ht[1] - 16, ht[2] + 24], [0.9, -1, 0.1], 'bi'), [-4.5, ht[1] - 16, ht[2] + 24], [-0.9, -1, 0.1], 'bd');
+      /* y baja (y la otra sube) por fuera, con el brazo casi estirado (d1: a 30° sobre la horizontal y casi de lado, a 75° del frente), y de
+         ahí al pecho por debajo de la barbilla. Por delante (como estuvo: a 50° y de frente) la botella pasaba a 2,1 cm del tupé y, vista
+         de frente, se dibujaba medio segundo por delante de la cara; doblando el codo, el tapón le daría en la frente */
+      var D0 = sobre(DE_PIE, { hom: { i: [2, 0], d: [0, 0] }, mi: AL_CUERPO, md: SUELTA, bd: { e: 6, z: 80, g: 90, c: 10 } }), hd = resolver(D0).i.hom;
+      var e30 = 30 * RAD, f75 = 75 * RAD;
+      var d1 = estirado(D0, [hd[0] + 57 * Math.cos(e30) * Math.sin(f75), hd[1] + 57 * Math.sin(e30), hd[2] + 57 * Math.cos(e30) * Math.cos(f75)], 'bi', 2.5, [0.3, -1, 0.2]);
+      return dosLados({
+        vista: [60, 118], rastro: 'mi', esfuerzo: [2], clavos: T2, material: [['botellas', { lado: 'i', cambia: { d: ['t', 'd2', 'a2', 'b2'] } }]],
+        posturas: { e: colgando(E0, 25.5, 2), a0: a0, a: a, b: b, d1: d1, t: t, d2: refleja(d1), a2: refleja(a), b2: refleja(b) },
+        inicio: 'a', encuadra: ['a0', 'e'],
+        rep: [['b', 2.0, 'freno'], ['b', 0.4], ['a', 1.4, 'empuje'], ['a', 0.4]],
+        pasos: [{ sec: [['a0', 1.6, 'suave']], desde: 'e' }, { sec: [['a', 1.1, 'suave']], desde: 'a0' }, 'rep',
+                { sec: [['a', 0.6, 'suave'], ['d1', 0.8, 'entra'], ['t', 0.9, 'sale'], ['t', 0.3], ['d2', 0.9, 'entra'], ['a2', 1.0, 'sale'], ['a2', 0.25], ['b2', 2.0, 'freno'], ['b2', 0.4], ['a2', 1.4, 'empuje']],
+                  desde: 'a', dura: 9.4 }]
+      }, 'a', 'a2', { por: 0 });           /* la cámara pasa por delante: el cambio de mano se hace ante el pecho */
+    })();
+    /* la patada con una botella: la pierna contraria delante, la otra mano en ese muslo y el tronco inclinado; el brazo, pegado al tronco y
+       paralelo a él, con el codo doblado y el antebrazo colgando; estira el codo del todo y vuelve despacio. Y después, del otro lado
+       (Jerome: de un lado y después del otro): se endereza, junta el pie de atrás con el de delante mientras pasa la botella a la otra
+       mano (t), lleva atrás el otro pie y repite con las posturas reflejadas. El último paso dura lo que eso tarda (dura) */
+    COREO['patada-triceps-botella'] = (function () {
+      var ANG = 60, s = Math.sin(ANG * RAD), c = Math.cos(ANG * RAD), KD = ['td'], KI = ['ti'];
+      var pies = { pd: { suelo: [-10, 18], abre: 5 }, pi: { suelo: [11, -30], abre: 8, talon: 16 } };
+      var E0 = sobre(pies, { pel: [0, PIE - 4, -6], mi: AL_CUERPO, md: SUELTA }), h0 = resolver(E0).i.hom;
+      var P = manoEnMuslo(sobre(pies, { pel: [0, 80, -10], giro: [0, ANG, 0], cab: [-25, 0, 0], mi: AL_CUERPO }), 0.6), h = resolver(P).i.hom;
+      var K = patada(P, [0.15, -c, -s], [0, -s, c], 'bi');           /* (el brazo, un poco más abierto que con la mancuerna: la botella es más larga y pasa junto al muslo) */
+      var e = estirado(E0, [26, h0[1] - 60, h0[2] + 2], 'bi', 0.3, [1, 0.2, -0.6]);
+      /* el cambio: de pie con los pies juntos (los dos, donde estaba el de delante), las manos ante el vientre, una frente a otra */
+      var J = { pel: [0, PIE - 0.4, 17], p: { suelo: [10, 18], abre: 6 }, m: AL_CUERPO }, hj = resolver(J).i.hom, PLANO = { punta: [0, -0.1, 0.995], arriba: [0, 0.995, 0.1] };
+      var t = conAgarre(conAgarre(J, [4.5, hj[1] - 23, hj[2] + 27], [0.9, -1, 0], 'bi'), [-4.5, hj[1] - 23, hj[2] + 27], [-0.9, -1, 0], 'bd');
+      /* el paso: el pie que viaja, a medio camino y a 5 cm del suelo; las manos, ya de camino */
+      var M = { pel: [0, PIE - 2, 6], pd: pies.pd, pi: { a: [10.5, 13, -8], polo: [0.1, 0, 1] }, ti: PLANO, m: AL_CUERPO }, hm = resolver(M).i.hom;
+      var em = conAgarre(conAgarre(M, [17, hm[1] - 40, hm[2] + 24], [1, -0.6, -0.3], 'bi'), [-17, hm[1] - 40, hm[2] + 24], [-1, -0.6, -0.3], 'bd');
+      return dosLados({
+        vista: [78, 118], rastro: 'mi', clavos: T2, aguanta: ['b', 'b2'], material: [['botellas', { lado: 'i', cambia: { d: ['t', 'em2', 'e2', 's2', 'a2', 'b2'] } }]],
+        posturas: { e: e, s: estirado(P, [22, h[1] - 60, h[2] + 2], 'bi', 0.3, [1, 0.2, -0.6]), a: K.a, b: K.b, em: em, t: t,
+                    em2: refleja(em), e2: refleja(e), s2: refleja(estirado(P, [22, h[1] - 60, h[2] + 2], 'bi', 0.3, [1, 0.2, -0.6])), a2: refleja(K.a), b2: refleja(K.b) },
+        inicio: 'a', encuadra: ['e', 'b'],
+        pasos: [{ sec: [['s', 1.5, 'suave']], desde: 'e' }, { sec: [['a', 1.2, 'suave']], desde: 's' },
+                { sec: [['b', 1.1, 'empuje'], ['b', 0.4], ['a', 1.9, 'freno'], ['a', 0.3], ['s', 0.8, 'suave'], ['e', 1.1, 'suave'], ['em', 0.35, 'entra', KD], ['t', 0.45, 'sale', KD], ['t', 0.3],
+                        ['em2', 0.35, 'entra', KI], ['e2', 0.45, 'sale', KI], ['s2', 1.3, 'suave'], ['a2', 1.1, 'suave'], ['a2', 0.2], ['b2', 1.1, 'empuje'], ['b2', 0.4], ['a2', 1.9, 'freno']], desde: 'a', dura: 14.2 }]
+      }, 'e', 'e2');
+    })();
+
     /* ══════════ el estiramiento ══════════
        De pie: levanta un brazo (el izquierdo; el cambio de brazo no se hace) y dobla el codo para llevar la mano hacia la espalda; con la
        otra mano, que llega por detrás de la cabeza, sujeta el codo y lo empuja con suavidad hacia atrás (unos 10 cm) y hacia abajo (2,5);
@@ -635,6 +794,6 @@
       };
     })();
   })();
-    return {"press-frances-barra-z": "b20130094743", "press-frances-barra": "9eb841b20383", "press-frances-mancuernas": "b59b592c7fe4", "extension-triceps-tumbado-una-mancuerna": "7fb71b2c4945", "extension-triceps-tumbado-un-brazo": "bdd1bc02d02e", "press-frances-inclinado-mancuernas": "2ddf4120251e", "press-frances-declinado-barra-z": "cd7ff5c85568", "press-frances-declinado-mancuernas": "3659844ed836", "press-frances-suelo": "9b3a389c0ba6", "extension-triceps-sobre-cabeza-mancuerna": "b908a9e2b537", "extension-triceps-sentado-mancuerna": "67dec4bd5871", "extension-triceps-un-brazo-mancuerna": "e3a3b9b1cc30", "extension-triceps-sobre-cabeza-barra": "51e7cbafc38c", "patada-triceps-mancuerna": "b6f63b0ba787", "patada-triceps-dos-mancuernas": "a30122c4b427", "patada-triceps-polea": "fa88b3cd73c9", "patada-triceps-banco-inclinado": "2e7472455072", "extension-triceps-polea-barra": "45eb2995ee38", "extension-triceps-polea-barra-v": "78229c79286b", "extension-triceps-polea-agarre-inverso": "6ff3aa1b3c58", "extension-triceps-polea-un-brazo": "25e0b379d4c4", "extension-triceps-polea-sobre-cabeza": "d2fa0a4a1d48", "extension-triceps-polea-baja-un-brazo": "8765bbc5395a", "extension-triceps-polea-tumbado": "fbf8907bc601", "press-banca-agarre-cerrado": "1f4d639c9894", "press-banca-agarre-inverso": "c99bf7210a7c", "press-jm": "293deb7bd38b", "press-mancuernas-codos-pegados": "4a549c7ccdfd", "press-tate": "5da45cdb961a", "fondos-entre-bancos": "cade6ab8aa0b", "fondos-banco-con-rotacion": "f42c711933d7", "fondos-suelo": "f6498a1e076d", "fondos-paralelas-triceps": "a87543f05ec9", "soporte-paralelas": "86d01ecdce17", "flexion-codos-pegados": "4d0d5acff632", "flexion-triceps-rodillas-postura-nino": "40cad99c1148", "estiramiento-triceps": "23749630bc7a"};
+    return {"press-frances-barra-z": "b20130094743", "press-frances-barra": "9eb841b20383", "press-frances-mancuernas": "b59b592c7fe4", "extension-triceps-tumbado-una-mancuerna": "7fb71b2c4945", "extension-triceps-tumbado-un-brazo": "bdd1bc02d02e", "press-frances-inclinado-mancuernas": "2ddf4120251e", "press-frances-declinado-barra-z": "cd7ff5c85568", "press-frances-declinado-mancuernas": "3659844ed836", "press-frances-suelo": "9b3a389c0ba6", "extension-triceps-sobre-cabeza-mancuerna": "b908a9e2b537", "extension-triceps-sentado-mancuerna": "67dec4bd5871", "extension-triceps-un-brazo-mancuerna": "e3a3b9b1cc30", "extension-triceps-sobre-cabeza-barra": "51e7cbafc38c", "patada-triceps-mancuerna": "b6f63b0ba787", "patada-triceps-dos-mancuernas": "a30122c4b427", "patada-triceps-polea": "fa88b3cd73c9", "patada-triceps-banco-inclinado": "2e7472455072", "extension-triceps-polea-barra": "45eb2995ee38", "extension-triceps-polea-barra-v": "78229c79286b", "extension-triceps-polea-agarre-inverso": "6ff3aa1b3c58", "extension-triceps-polea-un-brazo": "25e0b379d4c4", "extension-triceps-polea-sobre-cabeza": "d2fa0a4a1d48", "extension-triceps-polea-baja-un-brazo": "8765bbc5395a", "extension-triceps-polea-tumbado": "fbf8907bc601", "press-banca-agarre-cerrado": "1f4d639c9894", "press-banca-agarre-inverso": "c99bf7210a7c", "press-jm": "293deb7bd38b", "press-mancuernas-codos-pegados": "4a549c7ccdfd", "press-tate": "5da45cdb961a", "fondos-entre-bancos": "cade6ab8aa0b", "fondos-banco-con-rotacion": "f42c711933d7", "fondos-suelo": "f6498a1e076d", "fondos-paralelas-triceps": "a87543f05ec9", "soporte-paralelas": "86d01ecdce17", "flexion-codos-pegados": "4d0d5acff632", "flexion-triceps-rodillas-postura-nino": "40cad99c1148", "extension-triceps-dos-manos-botella": "1c090012aa1a", "extension-triceps-sentado-banco-parque-botella": "9902781ff8a4", "patada-triceps-sentado-silla-botellas": "a5ad077bfdc5", "patada-triceps-dos-botellas": "a71a848e9253", "talon-gluteo-extension-brazos-botellas": "dc6a4312bbe8", "extension-triceps-botella-una-mano": "6c4cedcddbfd", "patada-triceps-botella": "f889dacaa91d", "estiramiento-triceps": "23749630bc7a"};
   });
 })();

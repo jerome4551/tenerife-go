@@ -283,7 +283,7 @@ const huella = pasos => crypto.createHash('sha256').update(pasos.join('\n'), 'ut
   /* LA CABEZA Y LAS BARRAS (20 de noviembre de 2026). Nada de lo de arriba miraba el material que no es suelo, pared ni banco: en
      nueve vídeos una barra o los ramales de una cuerda le cruzaban la cabeza (hasta 13 cm) y la auditoría salía verde. Ahora al
      material se le hace pintar con Cilindro.pon espiado y se mide la cabeza contra cada cilindro que dibuja, sea de lo que sea */
-  ok(!deC('cabeza-barra', 'cabeza-barra-vida').length, 'la cabeza y las barras: ningún cilindro del material (una barra, un tubo o un asa de una máquina, un mango, un ramal de cuerda) se le mete en la cabeza más de ' +
+  ok(!deC('cabeza-barra', 'cabeza-barra-vida').length, 'la cabeza y las barras: ningún cilindro del material (una barra, un tubo o un asa de una máquina, un mango, un ramal de cuerda, una botella o una garrafa) se le mete en la cabeza más de ' +
     String(-CT.LIMITES['cabeza-barra']).replace('.', ',') + ' cm en ningún tramo ni postura, ni más de ' + String(-CT.LIMITES['cabeza-barra-vida']).replace('.', ',') + ' en el vídeo cuadro a cuadro', deC('cabeza-barra', 'cabeza-barra-vida').slice(0, 6));
   ok(!deC('pie-deriva').length, 'el pie que no se mueve, no se va: el tobillo que acaba un tramo donde lo empezó no se aparta más de ' + CT.LIMITES['pie-deriva'] + ' cm por el camino (lo que apoya y no se mueve va clavado)', deC('pie-deriva').slice(0, 6));
   /* LO QUE SALTA, LO QUE SE DOBLA Y LO QUE GIRA DE GOLPE (22 de noviembre de 2026). Todo lo de arriba mira dónde está cada cosa en un

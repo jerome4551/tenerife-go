@@ -1,4 +1,4 @@
-/* modulos/entrenador/biceps.<huella>.js — Jérôme, el entrenador: las coreografías de «biceps» (36 ejercicios).
+/* modulos/entrenador/biceps.<huella>.js — Jérôme, el entrenador: las coreografías de «biceps» (50 ejercicios).
    Lo pide modulos/entrenador.js al abrir la ficha de uno de ellos (TG_ENTRENADOR.pedir); solo, no hace nada.
    <huella> son los 8 primeros caracteres del sha256 de este fichero: si cambia una coma, cambia el nombre, y cada
    motor pide los suyos. Recibe del motor lo que usa de él (N) y le devuelve las huellas de los pasos de sus fichas.
@@ -12,12 +12,12 @@
     var ALTO_BARRA = N.ALTO_BARRA, ALTO_MUN = N.ALTO_MUN, BANCO_DETRAS = N.BANCO_DETRAS, BRAZO = N.BRAZO, C = N.C, COLGADO = N.COLGADO,
         COREO = N.COREO, D = N.D, EN_BARRA_SUP = N.EN_BARRA_SUP, EN_SUELO = N.EN_SUELO, PIE = N.PIE, RAD = N.RAD, SUELTA = N.SUELTA,
         SUPINO_SUELO = N.SUPINO_SUELO, aLosLados = N.aLosLados, aUnBrazo = N.aUnBrazo, abre = N.abre, activo = N.activo, agarreDe = N.agarreDe,
-        apoyada = N.apoyada, arco = N.arco, barraD = N.barraD, busca = N.busca, clavosB = N.clavosB, colgando = N.colgando, conAgarre = N.conAgarre,
-        cuelga = N.cuelga, dosLados = N.dosLados, el = N.el, entre = N.entre, estirado = N.estirado, flexion = N.flexion, flexionG = N.flexionG,
-        girar = N.girar, inclinado = N.inclinado, largo = N.largo, mas = N.mas, mediaVuelta = N.mediaVuelta, menos = N.menos, mezcla = N.mezcla,
-        miraBarra = N.miraBarra, plano = N.plano, por = N.por, punto = N.punto, refleja = N.refleja, reflejo = N.reflejo, resolver = N.resolver,
-        sentadoAlBorde = N.sentadoAlBorde, sentadoEnRespaldo = N.sentadoEnRespaldo, silla5 = N.silla5, sinParte = N.sinParte, sobre = N.sobre,
-        unidad = N.unidad;
+        apoyada = N.apoyada, arco = N.arco, bancoParque = N.bancoParque, barraD = N.barraD, busca = N.busca, clavosB = N.clavosB,
+        colgando = N.colgando, conAgarre = N.conAgarre, cuelga = N.cuelga, dosLados = N.dosLados, el = N.el, entre = N.entre, estirado = N.estirado,
+        flexion = N.flexion, flexionG = N.flexionG, girar = N.girar, inclinado = N.inclinado, largo = N.largo, mas = N.mas,
+        mediaVuelta = N.mediaVuelta, menos = N.menos, mezcla = N.mezcla, miraBarra = N.miraBarra, plano = N.plano, por = N.por, punto = N.punto,
+        refleja = N.refleja, reflejo = N.reflejo, resolver = N.resolver, sentadoAlBorde = N.sentadoAlBorde, sentadoEnParque = N.sentadoEnParque,
+        sentadoEnRespaldo = N.sentadoEnRespaldo, silla5 = N.silla5, sinParte = N.sinParte, sobre = N.sobre, unidad = N.unidad;
   /* ───────────────────────── las coreografías: BÍCEPS (bloque 6) ─────────────────────────
      Las mismas reglas que en 70-coreografias.js: cada una sale de los pasos verificados de su ficha y no añade técnica
      que la ficha no diga. Van por familias: de pie con una barra, de pie con mancuernas (y con la pesa rusa), en un banco
@@ -104,17 +104,17 @@
 
     /* ══════════ de pie, con mancuernas ══════════ */
     /* una y luego la otra: en el paso 2 sube una y se queda arriba; en el 3 la baja y repite con el otro brazo.
-       o: { base, mano, ade, fuera, abajo, arriba (grados del antebrazo), vista } */
+       o: { base, mano, ade, fuera, abajo, arriba (grados del antebrazo), vista; y (bloque 22) sube, baja (lo que tarda), material } */
     function alterno(o) {
       var P = sobre(o.base, { m: o.mano }), C = codoDe(P, o.ade, o.fuera);
       var ab = doblado(P, C, o.abajo), ar = doblado(P, C, o.arriba);
-      var i = sobre(P, { bi: ar, bd: reflejo(ab) });
+      var i = sobre(P, { bi: ar, bd: reflejo(ab) }), su = o.sube || 1.2, ba = o.baja || 1.6;
       return {
-        vista: o.vista || [44, 0], rastro: 'mi', esfuerzo: [2, 6], clavos: ['ti', 'td'], material: [['mancuernas']],
+        vista: o.vista || [44, 0], rastro: 'mi', esfuerzo: [2, 6], clavos: ['ti', 'td'], material: o.material || [['mancuernas']],
         posturas: { a: sobre(P, { b: ab }), i: i, d: refleja(i) },
         inicio: 'i',
-        rep: [['a', 1.6, 'freno'], ['a', 0.25], ['d', 1.2, 'empuje'], ['d', 0.35], ['a', 1.6, 'freno'], ['a', 0.25], ['i', 1.2, 'empuje'], ['i', 0.35]],
-        pasos: ['a', { sec: [['i', 1.2, 'empuje']], desde: 'a' }, 'rep']
+        rep: [['a', ba, 'freno'], ['a', 0.25], ['d', su, 'empuje'], ['d', 0.35], ['a', ba, 'freno'], ['a', 0.25], ['i', su, 'empuje'], ['i', 0.35]],
+        pasos: ['a', { sec: [['i', su, 'empuje']], desde: 'a' }, 'rep']
       };
     }
     var SEPARADOS = { pel: [0, PIE - 2.5, -1.5], giro: [0, 1, 0], p: { suelo: [18, 0], abre: 9 } };       /* los pies separados y las rodillas algo flexionadas */
@@ -683,11 +683,209 @@
       };
     })();
 
+    /* ══════════ con botellas, garrafas o latas (bloque 22): el peso que hay en casa ══════════
+       Las mismas posturas que con mancuernas donde la ficha dice lo mismo; lo que cambia es lo que lleva en la mano (50-material.js, botellas)
+       y lo que cada ficha diga de más o de menos (los pies, la silla, el banco del parque). Donde la ficha no dice hacia dónde miran las
+       palmas, van hacia delante todo el camino (el curl de siempre), sin giros que no pida */
+    var CADERA = { p: { suelo: [10.5, 0], abre: 7 } };                /* «con los pies a la anchura de la cadera» */
+    var PIE_ADELANTADO = { pi: { suelo: [10, 8], abre: 5 }, pd: { suelo: [-10, -5], abre: 5 } };       /* «con un pie algo adelantado» */
+    /* una botella en cada mano, a los lados: cruzada ante el muslo si las palmas miran hacia delante o hacia atrás (con el fondo hacia
+       dentro), y de delante atrás junto a él si miran al cuerpo; el brazo, un poco más abierto que con una mancuerna, para que no tropiece
+       con el muslo */
+    function conBotellas(P, mano, ade, fuera, fi) { var Q = sobre(P, { m: mano || SUP }), C = codoDe(Q, ade == null ? 5 : ade, fuera == null ? 8 : fuera); return { P: Q, C: C, b: doblado(Q, C, fi == null ? 14 : fi) }; }
+    /* con botellas de agua: de pie, una en cada mano; con los brazos pegados a los costados, dobla los codos despacio hasta que llegan a los
+       hombros; y las baja despacio */
+    COREO['curl-biceps-botellas'] = (function () {
+      var L = conBotellas(CADERA), P = L.P;
+      return {
+        vista: [46, 0], rastro: 'mi', esfuerzo: [0], clavos: ['ti', 'td'], material: [['botellas']],
+        posturas: { a: sobre(P, { b: L.b }), b: sobre(P, { b: doblado(P, L.C, 146) }) },
+        rep: [['b', 1.7, 'empuje'], ['b', 0.3], ['a', 2.1, 'freno'], ['a', 0.45]],
+        pasos: ['a', 'rep', { rep: 2.0 }]
+      };
+    })();
+    /* el alterno con garrafas: una en cada mano, con las palmas hacia arriba (hacia delante, con los brazos colgando) y los codos cerca del
+       cuerpo; sube despacio una; la baja despacio y sube la otra. La garrafa cuelga de su asa, a plomo */
+    COREO['curl-alterno-garrafas'] = alterno({ base: RECTO, mano: SUP, ade: 3, fuera: 9, abajo: 12, arriba: 140, sube: 1.7, baja: 1.9, material: [['botellas', { forma: 'garrafa' }]] });
+    /* el martillo alterno: con un pie algo adelantado, una botella en cada mano junto a los muslos y las palmas mirando al cuerpo; sube una
+       hacia la parte delantera del hombro sin girar la muñeca, mientras el otro brazo se queda abajo; la baja despacio hasta estirar el
+       codo, y el otro brazo */
+    COREO['curl-martillo-alterno-botellas'] = alterno({ base: PIE_ADELANTADO, mano: NEU, ade: 2, fuera: 7, abajo: 5, arriba: 144, baja: 1.9, vista: [50, 0], material: [['botellas']] });
+    /* el martillo: lo mismo, con los dos brazos a la vez; los hombros, abajo y atrás; los codos no se adelantan */
+    COREO['curl-martillo-botellas'] = (function () {
+      var P = sobre(PIE_ADELANTADO, { hom: [-1, -1], m: NEU }), C = codoDe(P, 2, 7);
+      return {
+        vista: [52, 0], rastro: 'mi', esfuerzo: [0], clavos: ['ti', 'td'], material: [['botellas']],
+        posturas: { a: sobre(P, { b: doblado(P, C, 5) }), b: sobre(P, { b: doblado(P, C, 142) }) },
+        rep: [['b', 1.3, 'empuje'], ['b', 0.3], ['a', 2.0, 'freno'], ['a', 0.45]],
+        pasos: ['a', 'rep', { rep: 1.6 }]
+      };
+    })();
+    /* de arrastre: las palmas hacia delante; los codos van hacia atrás y las botellas suben rozando el tronco hasta la altura del pecho;
+       una pausa arriba, y bajan despacio por el mismo camino */
+    COREO['curl-arrastre-botellas'] = (function () {
+      var L = conBotellas(RECTO), P = L.P, h = resolver(P).i.hom, g0 = agarreDe(sobre(P, { b: L.b }));
+      var g1 = [h[0] + 5, h[1] - 15.5, h[2] + 14];
+      var en = function (k, polo) { return conAgarre(P, mezcla(g0, g1, k), polo); };
+      return {
+        vista: [64, 14], rastro: 'mi', esfuerzo: [0, 1], clavos: ['ti', 'td'], material: [['botellas']],
+        posturas: { a: sobre(P, { b: L.b }), m: en(0.5, [0.35, -0.75, -1]), b: sobre(en(1, [0.3, -0.55, -1]), { hom: [0, -1.5] }) },
+        rep: [['m', 0.7, 'entra'], ['b', 0.7, 'sale'], ['b', 0.7], ['m', 1.0, 'lineal'], ['a', 1.0, 'sale'], ['a', 0.45]],
+        pasos: ['a', 'rep', { rep: 1.4 }]
+      };
+    })();
+    /* invertido: las palmas hacia abajo (hacia atrás, con los brazos colgando) y los brazos estirados; con los codos abajo y pegados a los
+       costados, las botellas suben hacia los hombros; y bajan despacio. El fondo de la botella, hacia dentro, como en los demás */
+    COREO['curl-invertido-botellas'] = (function () {
+      var L = conBotellas(RECTO, PRO), P = L.P;
+      return {
+        vista: [46, 0], rastro: 'mi', esfuerzo: [0], clavos: ['ti', 'td'], material: [['botellas', { alReves: true }]],
+        posturas: { a: sobre(P, { b: L.b }), b: sobre(P, { b: doblado(P, L.C, 140) }) },
+        rep: [['b', 1.3, 'empuje'], ['b', 0.3], ['a', 2.0, 'freno'], ['a', 0.45]],
+        pasos: ['a', 'rep', { rep: 1.6 }]
+      };
+    })();
+    /* el martillo cruzado: los brazos a los lados y las palmas mirando hacia dentro; una botella sube hacia el hombro contrario, cruzando
+       el brazo por delante del tronco, y baja; y el otro brazo, hacia el otro hombro */
+    COREO['curl-martillo-cruzado-botellas'] = (function () {
+      /* las palmas, hacia dentro: dicho en el mundo en todas las posturas (abajo es lo mismo que el giro neutro; mezclado con él, la mano
+         daba un tironcito al pasar de uno a otro) */
+      var P = sobre(RECTO, { m: { tipo: 'puno', palma: [-1, 0, 0] } }), C = codoDe(P, 2, 7), ab = doblado(P, C, 6), h = resolver(P).i.hom, Q = sobre(P, { bd: reflejo(ab) });
+      /* arriba, la palma mira al pecho y la botella queda de pie ante él, con el tapón hacia arriba (dicho en el mundo: con el antebrazo
+         cruzado, el giro del codo la echaría contra el cuello). Y de camino pasa por delante de la cadera, no a través de ella (im) */
+      var i = conAgarre(sobre(Q, { mi: { tipo: 'puno', palma: [0, 0, -1] } }), [-h[0] + 8, h[1] - 12, h[2] + 19.5], [1, -1, 0.5], 'bi');
+      var im = conAgarre(sobre(Q, { mi: { tipo: 'puno', palma: [-0.8, 0, -0.6] } }), [h[0] - 7, h[1] - 37, h[2] + 25], [1, -1, 0.2], 'bi');
+      return {
+        vista: [18, 62], rastro: 'mi', esfuerzo: [0, 1, 6, 7], clavos: ['ti', 'td'], material: [['botellas']],
+        posturas: { a: sobre(P, { b: ab }), i: i, d: refleja(i), im: im, dm: refleja(im) },
+        rep: [['dm', 0.6, 'entra'], ['d', 0.7, 'sale'], ['d', 0.35], ['dm', 0.9, 'entra'], ['a', 1.0, 'sale'], ['a', 0.25],
+              ['im', 0.6, 'entra'], ['i', 0.7, 'sale'], ['i', 0.35], ['im', 0.9, 'entra'], ['a', 1.0, 'sale'], ['a', 0.25]],
+        pasos: ['a', { sec: [['im', 0.6, 'entra'], ['i', 0.7, 'sale'], ['i', 0.35], ['im', 0.9, 'entra'], ['a', 1.0, 'sale']], desde: 'a' }, 'rep']
+      };
+    })();
+    /* Zottman: sube con las palmas hacia delante; arriba, una pausa, las gira hacia abajo y baja; abajo, otra pausa, y las vuelve a girar
+       hacia delante */
+    COREO['curl-zottman-botellas'] = (function () {
+      /* (abajo, el antebrazo algo más adelantado: con las palmas hacia atrás el tapón queda hacia dentro, ante el muslo) */
+      var L = conBotellas(RECTO, SUP, 5, 8, 20), P = L.P, C = L.C, Pp = sobre(P, { m: PRO }), arriba_ = doblado(P, C, 144);
+      return {
+        vista: [40, -4], rastro: 'mi', esfuerzo: [2], clavos: ['ti', 'td'], material: [['botellas']],
+        posturas: { a: sobre(P, { b: L.b }), u: sobre(P, { b: arriba_ }), up: sobre(Pp, { b: arriba_ }), ap: sobre(Pp, { b: L.b }) },
+        inicio: 'ap', encuadra: ['a'],
+        rep: [['a', 0.9, 'suave'], ['a', 0.3], ['u', 1.3, 'empuje'], ['u', 0.5], ['up', 0.9, 'suave'], ['up', 0.2], ['ap', 2.3, 'freno'], ['ap', 0.5]],
+        pasos: ['a', { sec: [['u', 1.3, 'empuje']], desde: 'a' }, { sec: [['u', 0.5], ['up', 0.9, 'suave'], ['up', 0.2], ['ap', 2.3, 'freno']], desde: 'u' }, { rep: 6.4 }]
+      };
+    })();
+
+    /* el curl y el press con latas: una en cada mano, a los lados, con las palmas hacia delante; con los codos pegados al cuerpo las sube y,
+       arriba, abre los codos hacia los lados (los brazos, en ángulo recto; las latas, a la altura de los ojos); estira los brazos y las junta
+       por sus bordes encima de la cabeza; y deshace el camino. De la subida a los codos abiertos la palma gira de mirar al hombro a mirar
+       hacia delante: de paso mira hacia dentro (ce), para que no dude por dónde. Arriba, como en los tríceps: Jérôme tiene la cabeza grande
+       y los brazos estirados con las manos juntas no caben a sus lados; sube los hombros, mete la barbilla y los lleva algo hacia atrás */
+    COREO['curl-press-latas'] = (function () {
+      var L = conBotellas(RECTO, SUP, 5, 6, 12), P = L.P, h = resolver(P).i.hom;
+      var DENTRO = { tipo: 'puno', barra: [0, 0, 1], palma: [-1, 0, 0] }, DELANTE = { tipo: 'puno', barra: [1, 0, 0], palma: [0, 0, 1] };
+      var Pu = sobre(P, { hom: [4, 0], cab: [10, 0, 0], m: DELANTE }), hu = resolver(Pu).i.hom;
+      var c = sobre(P, { b: doblado(P, L.C, 150) });
+      var ce = conAgarre(sobre(P, { m: DENTRO }), [h[0] + 13, h[1] + 13, h[2] + 12], [1, -0.9, 0.1]);
+      var e = conAgarre(sobre(P, { m: DELANTE }), [h[0] + 25.6, h[1] + 23.5, h[2] + 2], [1, -0.5, 0]);
+      var u = conAgarre(Pu, [5.7, hu[1] + 55, hu[2] - 13.7], [1, -0.2, 0.5]);
+      return {
+        vista: [30, 80], rastro: 'manos', clavos: ['ti', 'td'], material: [['botellas', { forma: 'lata' }]],
+        posturas: { a: sobre(P, { b: L.b }), c: c, ce: ce, e: e, u: u },
+        pasos: ['a',
+          { sec: [['c', 1.7, 'empuje'], ['c', 0.3], ['ce', 0.7, 'entra'], ['e', 0.75, 'sale']], desde: 'a' },
+          { sec: [['u', 1.3, 'empuje']], desde: 'e' },
+          { sec: [['e', 1.4, 'freno'], ['ce', 0.55, 'entra'], ['c', 0.55, 'sale'], ['a', 1.7, 'freno']], desde: 'u' }]
+      };
+    })();
+    /* con una garrafa a dos manos: de pie, con los pies a la anchura de la cadera, la sujeta delante del cuerpo con las dos manos; mete un
+       poco la pelvis; dobla los codos y la sube despacio hasta el pecho, con las palmas hacia el techo; y la baja despacio estirándolos.
+       La garrafa va tumbada sobre las dos palmas («con el tapón bien cerrado»), que la sujetan por debajo: abajo, con la muñeca doblada
+       hacia ella; arriba, con las palmas hacia el techo. Las manos no cambian de sitio bajo ella: el antebrazo gira en un cono, como con una
+       barra (codoHacia, abre). «Meta la pelvis»: la pelvis gira 6° hacia atrás y la zona lumbar se aplana lo mismo; el tronco sigue derecho */
+    COREO['curl-garrafa-dos-manos'] = (function () {
+      var G = 7.5, Z = 17.5, palma = function (mun) { return { tipo: 'suelta', prono: -90, mun: mun }; };
+      var en = function (Q, fi, mun) {
+        var R = sobre(Q, { m: palma(mun) }), zb = resolver(R).pel[2] + Z, C = codoHacia(R, G, zb, 14), dx = abre(C, G);
+        return sobre(R, { b: doblado(R, C, fi == null ? fiPara(C, zb, dx) : fi, dx) });
+      };
+      var METIDA = sobre(CADERA, { giro: [0, -6, 0], col: [6, 0, 0] });
+      return {
+        vista: [40, 84], rastro: 'manos', esfuerzo: [0], clavos: ['ti', 'td'], material: [['botellas', { forma: 'garrafa', dos: true, tumbada: true }]],
+        posturas: { a: en(CADERA, null, 42), a2: en(METIDA, null, 42), b: en(METIDA, 112, 6) },
+        inicio: 'a2',
+        rep: [['b', 1.9, 'empuje'], ['b', 0.3], ['a2', 2.2, 'freno'], ['a2', 0.45]],
+        pasos: ['a', { sec: [['a2', 1.2, 'suave']], desde: 'a' }, 'rep', { rep: 2.2 }]
+      };
+    })();
+
+    /* ── sentado, con botellas ── */
+    var SILLA_DETRAS = ['silla', { en: [0, -2], sesgo: -20 }];       /* la silla de casa: sentado en su mitad de delante, sin tocar el respaldo */
+    /* en una silla: erguido, sin apoyarse en el respaldo, con los pies en el suelo y una botella pequeña en cada mano; con los brazos a los
+       lados y los codos pegados al cuerpo, las lleva hacia los hombros; y vuelve despacio. Los brazos cuelgan por fuera del asiento */
+    COREO['curl-biceps-sentado-silla-botellas'] = (function () {
+      var P = sobre(sentadoAlBorde(0), { m: SUP }), C = codoDe(P, 3, 11);
+      return {
+        vista: [-40, 6], rastro: 'mi', esfuerzo: [0], clavos: ['ti', 'td'], material: [SILLA_DETRAS, ['botellas', { forma: 'pequena' }]],
+        posturas: { a: sobre(P, { b: doblado(P, C, 8) }), b: sobre(P, { b: doblado(P, C, 146) }) },
+        rep: [['b', 1.3, 'empuje'], ['b', 0.3], ['a', 2.0, 'freno'], ['a', 0.45]],
+        pasos: ['a', 'rep', { rep: 1.6 }]
+      };
+    })();
+    /* en el banco del parque, con la espalda apoyada en el respaldo y una botella en cada mano (junto a los muslos, por encima del asiento:
+       el banco es ancho y los brazos no cuelgan); dobla despacio los dos codos a la vez y las lleva hacia el pecho; y las baja con suavidad */
+    COREO['curl-sentado-botellas-banco-parque'] = (function () {
+      var P = sentadoEnParque(true, 0, { m: SUP }), C = codoDe(P, 4, 12.5);
+      return {
+        vista: [-36, 12], rastro: 'mi', esfuerzo: [0], clavos: ['ti', 'td'], material: [bancoParque(true), ['botellas']],
+        posturas: { a: sobre(P, { b: doblado(P, C, 52) }), b: sobre(P, { b: doblado(P, C, 138) }) },
+        rep: [['b', 1.8, 'empuje'], ['b', 0.3], ['a', 2.1, 'freno'], ['a', 0.45]],
+        pasos: ['a', 'rep', { rep: 2.1 }]
+      };
+    })();
+    /* ── el curl concentrado, en casa y en el parque: de un brazo y después del otro ──
+       Sentado con las piernas separadas y el peso en una mano, colgando entre las piernas (s); apoya la parte de atrás de ese brazo en la
+       cara interna del muslo del mismo lado (a); con la palma hacia delante lo sube hacia el hombro sin despegarlo y lo baja despacio (la
+       repetición); y cambia de brazo: las dos manos se juntan entre las piernas, la otra lo coge (t) y hace lo mismo del otro lado, que la
+       cámara pasa a ver como veía el primero (dosLados).
+       La botella va con el fondo hacia fuera (alReves): con la palma hacia delante queda cruzada entre las piernas, y lo largo de ella
+       (el cuello y el tapón) cabe hacia dentro, no contra la espinilla.
+       o: { asiento, forma, vista; cuelga: lo que cuelga por debajo del puño (una garrafa pequeña: 23 cm): abajo el antebrazo no llega a
+       plomo: se queda adelantado lo justo para que no toque el suelo, y hacia delante, entre los pies } */
+    function concentradoCasa(o) {
+      var S = abierto({ suelo: [29, 34], abre: 24 }), C = enMusloDentro(S(0), 0.8);
+      var inc = busca(function (x) { return largo(menos(resolver(S(x)).i.hom, C)); }, D.brazo, 30, 88);
+      var P = S(inc, { mi: SUP }), hP = resolver(P).i.hom;
+      /* abajo: el antebrazo, a plomo; o, con algo que cuelga, adelantado lo justo para que eso quede a 3 cm del suelo */
+      var ta = o.cuelga ? Math.acos(entre((C[1] - o.cuelga - 3) / (D.antebrazo + D.mano), -1, 1)) : 0;
+      /* (la botella, cruzada, con el antebrazo un dedo hacia dentro de la plomada: su fondo no roza la espinilla) */
+      var abajo = { a: mas(C, por(o.cuelga ? [0, -Math.cos(ta), Math.sin(ta)] : unidad([-0.08, -1, 0]), D.antebrazo)), polo: menos(C, hP) };
+      var AL_CENTRO = { tipo: 'puno', palma: [-1, 0, 0] };         /* las palmas, una frente a otra (dicho en el mundo: con el brazo colgando estirado el codo no lo dice) */
+      var P0 = S(14, { mi: AL_CENTRO }), h0 = resolver(P0).i.hom;
+      var con = function (Q) { return sobre(Q, { bd: reflejo(sobreMuslo(Q)), md: EN_MUSLO }); };
+      var a = con(sobre(P, { bi: abajo })), b = con(sobre(P, { bi: flexion(P, C, 140, [0, -1, 0]) }));
+      /* el cambio: las dos manos, juntas entre las piernas (a 9 cm una de otra), con el tronco como estaba; van y vienen en línea recta (K4) */
+      var T0 = S(inc, { m: AL_CENTRO }), yT = Math.max(o.cuelga ? 34 : 30, hP[1] - 54), zT = hP[2] + 6, K4 = ['mi', 'md', 'ti', 'td'];
+      var t = conAgarre(conAgarre(T0, [4.5, yT, zT], [1, 0.1, -0.5], 'bi'), [-4.5, yT, zT], [-1, 0.1, -0.5], 'bd');
+      return dosLados({
+        vista: o.vista || [-28, 44], rastro: 'mi', esfuerzo: [0], aguanta: ['b2'], clavos: ['ti', 'td'],
+        material: [o.asiento, ['botellas', { forma: o.forma, lado: 'i', alReves: !o.cuelga, cambia: { d: ['t', 'a2', 'b2'] } }]],
+        posturas: { s: con(estirado(P0, [3, h0[1] - 100, h0[2] + 34], 'bi', 0.5, [1, 0.2, -0.4])), a: a, b: b, t: t, a2: refleja(a), b2: refleja(b) },
+        inicio: 'a', encuadra: ['s'],
+        rep: [['b', 1.3, 'empuje'], ['b', 0.35], ['a', 2.0, 'freno'], ['a', 0.45]],
+        pasos: ['s', { sec: [['a', 1.6, 'suave']], desde: 's' }, 'rep',
+                { sec: [['a', 0.7, 'suave'], ['t', 1.1, 'suave', K4], ['t', 0.3], ['a2', 1.2, 'suave', K4], ['a2', 0.25], ['b2', 1.3, 'empuje'], ['b2', 0.35], ['a2', 2.0, 'freno']], desde: 'a', dura: 8 }]
+      }, 'a', 'a2');
+    }
+    COREO['curl-concentrado-botella-silla'] = concentradoCasa({ asiento: ['silla', { en: [0, -4], sesgo: -20 }], forma: 'botella' });
+    COREO['curl-concentrado-garrafa-banco-parque'] = concentradoCasa({ asiento: bancoParque(false, { en: [0, 0] }), forma: 'garrafita', cuelga: 23 });
+
     /* ── (nota 81) cuando cambia de lado, cambia la cámara ── Los que hacen un lado y después el otro dándose la vuelta: el segundo se veía
        de espaldas. [el ejercicio, la última postura del primer lado, la primera del segundo] (dosLados, en 70-coreografias.js) */
     [['estiramiento-biceps-pared', 'v0', 'v3']].forEach(function (q) { COREO[q[0]] = dosLados(COREO[q[0]], q[1], q[2], q[3]); });
 
   })();
-    return {"curl-barra-z": "49740a9b2d10", "curl-barra-z-agarre-estrecho": "eb2b9b031c69", "curl-barra-agarre-ancho": "1f335f883347", "curl-barra-agarre-estrecho": "552503d97091", "curl-invertido-barra": "b72937f3eca8", "curl-barra-una-mano": "0eaeef2420ca", "curl-alterno-mancuernas": "e0813f593947", "curl-martillo-alterno": "d65bb4ec6dd1", "curl-martillo-cruzado": "2aedcef6da17", "curl-arrastre": "601c945889d7", "curl-zottman": "a5630f582437", "curl-invertido-mancuernas": "a2976149a923", "curl-kettlebell": "7d0f8cc88b8a", "curl-kettlebell-una-mano": "bfb012b8a84d", "curl-mancuernas-sentado": "4eab367d82de", "curl-inclinado-mancuernas": "baf6b1f07685", "curl-tumbado-banco": "985003b5b2f6", "curl-arana-mancuernas": "f62c806f3260", "curl-banco-inclinado-de-pie": "10c87c0fc965", "curl-concentrado": "ab3e48cb2803", "curl-concentrado-barra": "0719d317d3e5", "curl-predicador-barra": "ff9b97fde86d", "curl-predicador-mancuerna": "f3acfd9d5da0", "curl-predicador-martillo": "251f0121bf57", "curl-zottman-predicador": "1544293924b5", "curl-predicador-polea": "8bb7bba25bd7", "curl-arana-barra": "dcfaaa10bcd1", "curl-polea-baja": "73d6ab0fc69d", "curl-martillo-polea-cuerda": "398bb612444a", "curl-polea-una-mano": "835a1293eae0", "curl-polea-alta": "7de691557dd4", "curl-tumbado-polea": "c8a6c33bdb7f", "remo-invertido-supino": "0b52f2b036d3", "curl-biceps-peso-corporal": "45052903ce6b", "muscle-up": "3df16b708d6a", "estiramiento-biceps-pared": "47b10edc0fc6"};
+    return {"curl-barra-z": "49740a9b2d10", "curl-barra-z-agarre-estrecho": "eb2b9b031c69", "curl-barra-agarre-ancho": "1f335f883347", "curl-barra-agarre-estrecho": "552503d97091", "curl-invertido-barra": "b72937f3eca8", "curl-barra-una-mano": "0eaeef2420ca", "curl-alterno-mancuernas": "e0813f593947", "curl-martillo-alterno": "d65bb4ec6dd1", "curl-martillo-cruzado": "2aedcef6da17", "curl-arrastre": "601c945889d7", "curl-zottman": "a5630f582437", "curl-invertido-mancuernas": "a2976149a923", "curl-kettlebell": "7d0f8cc88b8a", "curl-kettlebell-una-mano": "bfb012b8a84d", "curl-mancuernas-sentado": "4eab367d82de", "curl-inclinado-mancuernas": "baf6b1f07685", "curl-tumbado-banco": "985003b5b2f6", "curl-arana-mancuernas": "f62c806f3260", "curl-banco-inclinado-de-pie": "10c87c0fc965", "curl-concentrado": "ab3e48cb2803", "curl-concentrado-barra": "0719d317d3e5", "curl-predicador-barra": "ff9b97fde86d", "curl-predicador-mancuerna": "f3acfd9d5da0", "curl-predicador-martillo": "251f0121bf57", "curl-zottman-predicador": "1544293924b5", "curl-predicador-polea": "8bb7bba25bd7", "curl-arana-barra": "dcfaaa10bcd1", "curl-polea-baja": "73d6ab0fc69d", "curl-martillo-polea-cuerda": "398bb612444a", "curl-polea-una-mano": "835a1293eae0", "curl-polea-alta": "7de691557dd4", "curl-tumbado-polea": "c8a6c33bdb7f", "remo-invertido-supino": "0b52f2b036d3", "curl-biceps-peso-corporal": "45052903ce6b", "muscle-up": "3df16b708d6a", "estiramiento-biceps-pared": "47b10edc0fc6", "curl-biceps-botellas": "8408eea61e51", "curl-alterno-garrafas": "5830338dc2e6", "curl-martillo-alterno-botellas": "a164b0cf9f74", "curl-martillo-botellas": "9a574ac2cb83", "curl-arrastre-botellas": "1e35c47a9a38", "curl-invertido-botellas": "95fc7a06c6fe", "curl-martillo-cruzado-botellas": "8646d4b8d315", "curl-zottman-botellas": "fa9d81517b0f", "curl-press-latas": "b548fc58a1be", "curl-garrafa-dos-manos": "fa14c2e90d80", "curl-biceps-sentado-silla-botellas": "1e148c79f306", "curl-sentado-botellas-banco-parque": "e48d75c132f9", "curl-concentrado-botella-silla": "a0808d400f91", "curl-concentrado-garrafa-banco-parque": "ea3fbf674039"};
   });
 })();

@@ -59,16 +59,26 @@ function tapas(co) {
       peld.push({ c: [x, (i + 1) * (o.contra || 17), (z0 + z1) / 2], n: [0, 1, 0], ux: [1, 0, 0], uz: [0, 0, 1], a: (o.ancho || 110) / 2, l: Math.abs(z1 - z0) / 2 });
     }
   });
-  return bancos.concat(peld);
+  /* (bloque 22) y el tablero de una mesa y el asiento de un banco del parque */
+  const muebles = (co.material || []).filter(q => q[0] === 'mesa' || q[0] === 'banco_parque').map(q => {
+    const o = q[1] || {}, r = (o.rumbo || 0) * Math.PI / 180, mesa = q[0] === 'mesa';
+    return { c: [o.en ? o.en[0] : 0, o.alto || (mesa ? 73 : 44), o.en ? o.en[1] : 0], n: [0, 1, 0], ux: [Math.cos(r), 0, -Math.sin(r)], uz: [Math.sin(r), 0, Math.cos(r)], a: (mesa ? (o.ancho || 90) : (o.largo || 150)) / 2, l: (o.fondo || (mesa ? 46 : 40)) / 2 };
+  });
+  return bancos.concat(peld, muebles);
 }
 const enTapa = (P, B) => Math.abs(dot(sub(P, B.c), B.ux)) <= B.a + 3 && Math.abs(dot(sub(P, B.c), B.uz)) <= B.l + 3;
 const enPano = (P, W) => Math.abs(dot(sub(P, W.c), W.t)) <= W.w / 2 + 1 && P[1] >= -1 && P[1] <= W.h + 1;
-/* los cilindros y las esferas que pinta el material: se espían Cilindro.pon y Esfera.pon (50-material.js) mientras se le hace pintar */
+/* los cilindros y las esferas que pinta el material: se espían Cilindro.pon, Esfera.pon y Torneado.pon (50-material.js) mientras se le hace pintar */
 let ESPIA = null, ESPIA_E = null;
 function espiar(T) {
   const P = T.Cilindro.prototype; if (P.pon.espia) return;
   const pon = P.pon; P.pon = function (cam, p, q, r) { if (ESPIA) ESPIA.push([p.slice(), q.slice(), r]); return pon.apply(this, arguments); }; P.pon.espia = true;
   const Q = T.Esfera.prototype, ponE = Q.pon; Q.pon = function (cam, c, R) { if (ESPIA_E) ESPIA_E.push([c.slice(), R]); return ponE.apply(this, arguments); };
+  /* (bloque 22) y los cuerpos torneados (las botellas, las latas, las garrafas): cada tramo cuenta como un cilindro, con su radio mayor */
+  if (T.Torneado) {
+    const R = T.Torneado.prototype, ponT = R.pon;
+    R.pon = function (cam, base, eje) { if (ESPIA) for (const q of this.tr) ESPIA.push([[base[0] + eje[0] * q[0], base[1] + eje[1] * q[0], base[2] + eje[2] * q[0]], [base[0] + eje[0] * q[1], base[1] + eje[1] * q[1], base[2] + eje[2] * q[1]], Math.max(q[2], q[3])]); return ponT.apply(this, arguments); };
+  }
 }
 /* lo que pinta el material en un instante: { cil: [[p, q, r]…], esf: [[c, R]…] } */
 function pintado(T, esc, E, ctx, colocar) {

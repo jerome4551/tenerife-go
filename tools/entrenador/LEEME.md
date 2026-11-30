@@ -272,6 +272,7 @@ material (16 a 21).
 | 19 | `7i-gluteos-sin-material.js` (21) y `7h` (8), `79` (4), `7g` (2) | sin material (o con una pared o una escalera), de las fichas nuevas: glúteos y cadera, 35. Con él, **673 con vídeo** |
 | 20 | `73` (9), `77` (8), `7h` (7), `74` (4), `71` (3), `7i` (3) | sin material (o con una pared), de las fichas nuevas: pantorrilla (16), espalda alta (9), hombros (4), pecho (3) y antebrazo (2), 34. Con él, **707 con vídeo** |
 | 21 | `7j-abdomen-sin-material.js` (27) y `7h` (2), `77` (2) | sin material (o con una pared o un banco del parque), de las fichas nuevas: abdomen y lumbares, 31. Con él, **738 con vídeo**: todas las fichas que no piden material |
+| 22 | `75` (14), `76` (7), `77` (9) | con botellas o garrafas, de las fichas nuevas: bíceps (14), tríceps (7) y antebrazo (9), 30. Cada uno, junto a su gemelo de mancuernas, con sus herramientas. Con él, **768 con vídeo** |
 
 En un trozo de bloque, los ejercicios van **por familias**, con una función por familia (en `71-pecho.js`:
 `tumbado(inclinación)`, `brazo(inclinación, desde el hombro)`, `pressMancuernas`, `pressBarra`, `aperturas`, `cruce`,
@@ -984,6 +985,63 @@ Sin vídeos nuevos (siguen 738): lo que Jerome decidió al ver la nota 80.
   `idiomas/ro-fuente/`): es lo que el vídeo enseñaba. Al cambiar un paso en castellano cambia su huella (`src/90-huellas.js`,
   sola al construir) y el trozo que la lleva.
 
+### Lo que salió en el bloque 22 (30 de noviembre de 2026)
+
+- **Dónde va cada uno.** El bloque (30: bíceps, tríceps y antebrazo «con botellas o garrafas») no estrena trozo: cada vídeo va junto
+  a su gemelo de mancuernas, en `75`, `76` y `77`, y usa sus herramientas (el codo que no se mueve, la patada, el brazo en alto,
+  de rodillas ante el banco, el paseo). Donde la ficha dice lo mismo que la de mancuernas, la postura es la misma; cambia lo que
+  lleva en la mano y lo que la ficha diga de más (los pies, la silla, el banco del parque, la mesa).
+- **Una botella no es una mancuerna: mide 25 cm y se coge por un lado.** Del puño hacia el tapón quedan 17 cm, y el tapón va del
+  lado del pulgar: en cada postura hay que mirar hacia dónde apunta. En el martillo cruzado apuntaba al cuello (ahora la palma
+  mira al pecho, dicha en el mundo, y la botella queda de pie ante él); en el Zottman, con las palmas hacia atrás, al muslo (el
+  antebrazo, más adelantado); en el curl concentrado, a la espinilla (va `alReves`). Y con las palmas hacia delante o hacia
+  atrás va cruzada ante el muslo: el brazo, un poco más abierto que con una mancuerna (`conBotellas`).
+- **Una sola botella con las dos manos, por encima de la cabeza**: probadas tres maneras. Como una barra corta (un puño junto al
+  otro), sus puntas daban en los antebrazos en cuanto se abrían los codos. Entre las palmas a lo largo de los pulgares (como se
+  coge para beber), el tapón pasaba por la cara al subirla. Queda **atravesada entre las dos palmas, una en su fondo y otra en
+  su tapón**: nada de ella apunta a la cara y los codos pueden abrirse. Sube por delante de la frente y por encima de ella
+  mirándola (con la cabeza algo hacia atrás, el tupé le deja paso) y no hace falta rodear la cabeza, como con la mancuerna.
+- **La garrafa a dos manos va tumbada sobre las palmas** («con las palmas hacia el techo», «con el tapón bien cerrado»): las
+  manos no cambian de sitio bajo ella y el antebrazo gira en un cono, como con una barra. «Meta un poco la pelvis»: la pelvis
+  gira 6° hacia atrás y la zona lumbar se aplana lo mismo.
+- **El curl concentrado con garrafa**: sentado, con el codo en el muslo, el puño queda a un palmo del suelo y una garrafa que
+  cuelga no cabe: abajo el antebrazo se queda adelantado lo justo para que no lo toque, hacia delante, entre los pies.
+- **Las latas a la altura de los ojos**: Jérôme tiene la cabeza grande (los ojos, a 28 cm de los hombros), y con los brazos en
+  ángulo recto las latas le quedan ahí. Arriba, como en los tríceps: los brazos, algo hacia atrás.
+- **De un lado y después del otro** (Jerome), en los ocho que trabajan un brazo, lo diga o no su ficha: los dos concentrados, la
+  extensión a una mano y la patada pasan la botella a la otra mano a la vista y la cámara cambia de lado (`dosLados`; en la
+  extensión pasa por delante, `por: 0`, que es donde se hace el cambio); en la patada, además, cambia el pie de delante en dos
+  pasos. **Los cuatro de la mesa**: sentado en un taburete junto a ella, con el antebrazo encima; acabado el primer lado pasa el
+  peso a la otra mano en el regazo, gira media vuelta en el taburete alejándose de la mesa, con los pies en el aire, y queda
+  con la mesa al otro lado: mide de fondo lo que dos antebrazos (47 cm), así que su otro borde le queda donde le quedaba el
+  primero. Las posturas del segundo lado son las del primero, reflejadas y vueltas (`rotada(refleja(P), 180)`).
+- **De espaldas, ni al darse la vuelta** («de espaldas no se verá correctamente», Jerome). En la mesa la cámara se puso primero
+  del lado de la mesa, con el brazo que trabaja por delante: al girar en el taburete (alejándose de la mesa, o sea de la cámara)
+  se le veía la espalda 0,8 s, y con la mesa tapándolo. Va **del lado contrario** (`vista: [[-52, 20], [-18, 34]]`, `por: -90`):
+  la mesa queda detrás de él, el antebrazo se ve encima de ella y la media vuelta es hacia la cámara. En el paseo con garrafas,
+  lo mismo: la media vuelta es hacia su izquierda, así que la cámara va a su izquierda (su gemelo con mancuernas la tiene a la
+  derecha). `pruebas/camara.js video <ids>` dice lo más de espaldas que se ve cada vista y cuántos segundos pasa de 100°: en la
+  vista de entrada de estos cinco, 0,0 s. La regla, para cualquier vídeo que se dé la vuelta: **la cámara, del lado hacia el que
+  gira**.
+- **El brazo, a la mesa, por arriba**: del regazo al tablero de un tirón, el codo atravesaba su canto. Va por dos posturas de
+  paso: con el codo por delante y fuera del tablero, y 9 cm por encima de donde descansa.
+- **El paseo con garrafas**: a la vuelta la cámara cambia de lado y lo ve venir, como a la ida; no da la segunda media vuelta
+  (la ficha acaba en «vuelva al punto de partida»). Su segunda vista es la de detrás, como la de su gemelo.
+- **Las tres extensiones de tríceps por encima de la cabeza llevan las vistas al revés que sus gemelas con mancuerna**, que
+  entran en diagonal desde detrás (112° y 118°) y tienen la de delante de segunda. Con la botella, desde delante y de lado (58°
+  y 60°) se le ve la cara, la botella se ve igual bajar por detrás de la cabeza, la mano que sujeta el brazo se ve (a una mano)
+  y el respaldo del banco no le tapa la espalda (sentado). La de detrás queda de segunda, como en las patadas (el brazo se
+  estira hacia atrás) y en el talón al glúteo (el talón sube por detrás). **En los 30, la vista de entrada es de frente o de
+  lado** (lo más, 80° del frente: `auditoria/la-camara-y-la-espalda.txt` de la nota 82).
+- **La auditoría ve las botellas**: `contactos.js` espía `Torneado.pon` como espía `Cilindro.pon` (cada tramo, un cilindro con
+  su radio mayor), así que «la cabeza y las barras» las mide. Y el tablero de la mesa y el asiento del banco del parque son
+  tapas donde una mano de plano puede apoyarse.
+- **Lo que no mide la auditoría y se midió aparte** (herramientas de la nota 82, fuera del repositorio): cada botella, lata o
+  garrafa contra cada pieza del cuerpo, contra la otra, contra el suelo y contra los muebles, en el vídeo cuadro a cuadro
+  (bolas inscritas a lo largo de su eje y los aros de sus cantos); si salta de una mano a otra; y lo que el antebrazo se hunde
+  en el tablero donde descansa. Así salió que el peso volvía de golpe a la primera mano en dos tramos de paso (faltaban en
+  `cambia`).
+
 ## El material (`50-material.js`)
 
 `barra` (con discos; `z: true`, la barra Z; `una: 'i'`, la lleva una mano por el centro; `almohadilla: true`, con un rulo de goma
@@ -1125,6 +1183,31 @@ El material del bloque 18:
 - `silla` (bloque 21): una silla de casa, de madera (el asiento, dos listones de respaldo y cuatro patas). `{ en: [x, z],
   rumbo (hacia dónde mira el asiento), alto (45: el del asiento), ancho (40), fondo (40), respaldo (88: hasta dónde llega) }`.
   Es el apoyo «por si hace falta» de los equilibrios y de los paseos de pantorrilla: va a su lado, a mano, y no la toca.
+  Con `sinRespaldo: true` (bloque 22) es un taburete («una silla sin respaldo»): las cuatro patas llegan solo al asiento. Para
+  sentarse en ella va con `sesgo: -20` (detrás de quien se sienta).
+- `botellas` (bloque 22): el peso que hay en casa. `forma`: `'botella'` (de litro: 25 cm de alto y 7,6 de ancho), `'pequena'` (de
+  medio litro), `'lata'` (de conserva), `'garrafa'` (de cinco litros, con su cinta de asa) o `'garrafita'` («una garrafa pequeña»,
+  de dos litros). Cada una es un **cuerpo torneado** (`Torneado`: tramos a lo largo de su eje, cada uno con el radio de sus dos
+  puntas y su color, pintados del más lejano al más cercano en un solo grupo: de cada uno, la tapa de detrás, el costado y la de
+  delante). La botella y la lata van en el puño como una mancuerna, a lo largo de su eje y **con el tapón del lado del pulgar**
+  (`alReves: true`, del lado del meñique), cogidas por debajo de la etiqueta; se pintan en tres trozos (lo que queda por debajo
+  del puño, lo que va dentro y lo que asoma), cada uno con su fondo, para que el puño tape lo que agarra y no lo que asoma hacia
+  la cámara. **La garrafa cuelga de su asa, a plomo; y si así se metiera en su antebrazo (la mano por encima del codo), se aparta
+  de él lo justo para quedar apoyada** (`cuelgaDe`: mide el antebrazo, con su grueso, contra el perfil de la garrafa).
+  `lado: 'i' | 'd'`, una sola (si no, una en cada mano); `cambia: { d: [posturas] }`, pasa de una mano a otra a la vista (como en
+  `mancuernas`: **en la lista tienen que estar todas las posturas de las que sale un tramo con la otra mano, también las de
+  paso**; si falta una, en ese tramo vuelve a la primera mano de golpe); `dos: true`, una sola entre las dos manos (a lo largo
+  de los pulgares, o de `ejeDos`); con `entrePalmas: true`, atravesada, con una palma en su fondo y otra en su tapón; con
+  `tumbada: true`, la garrafa tumbada sobre las dos palmas; `bolsa: true`, dentro de una bolsa que cuelga del puño (la bolsa mira
+  siempre a la cámara); `reposo: { i: [x, y, z], d }`, dónde espera su base, de pie.
+- `mesa` (bloque 22): una mesa de casa, de madera. `{ en: [x, z] (el centro del tablero), rumbo, alto (73), ancho (90, a lo largo
+  de x), fondo (46) }`. El tablero lleva su fondo en lo más lejano de él (lo que descansa encima se pinta después) y **las patas
+  y el faldón van siempre antes que él** (la cámara mira desde arriba: si no, el faldón se veía a través del tablero).
+- `banco_parque` (bloque 22): listones de madera sobre dos pies de hierro. `{ en: [x, z] (el centro del asiento), rumbo, largo
+  (150), alto (44), fondo (40), respaldo: true }`. Quien se sienta mira a +Z. El asiento va detrás de quien se sienta; **el
+  respaldo y los pies, con su fondo de verdad**: visto desde detrás, el respaldo tapa. `sentadoEnParque(apoyado, inc)` y
+  `bancoParque(apoyado)` (`70-coreografias.js`) sientan a Jérôme en él, con la espalda en el respaldo o sin tocarlo. Sin
+  respaldo es el banco ante el que se arrodilla (los antebrazos lo cruzan).
 - `escalera`: unos peldaños macizos, el último más hondo (el rellano). `{ en: [x, z] (su pie: por donde empieza el primer
   peldaño), sentido (1: sube hacia +z; −1, hacia −z), n (cuántos, con el rellano), huella (28), contra (17), ancho (110),
   rellano (80), baranda (−1 | 1: a qué lado, en x), altoBaranda (86, por encima de la línea de los cantos), madera }`. Cada

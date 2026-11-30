@@ -292,6 +292,195 @@
       }
     }, this);
   };
+  /* ── lo que hay en casa (bloque 22): las botellas de agua, las latas y las garrafas ──
+     Un cuerpo torneado (una botella, una lata, el cuerpo de una garrafa): tramos a lo largo de su eje, cada uno con el radio de sus dos
+     puntas y su color. Se pintan del más lejano al más cercano (de cada uno, la tapa de detrás, el costado y la tapa de delante) en un
+     solo grupo: así ninguno queda detrás del que no debe, mire la cámara desde donde mire.
+     tramos: [[de, a, r0, r1, costado, tapa, borde]] (cm desde la base); luz: [de, a, r], por dónde va el reflejo */
+  function Torneado(tramos, luz) {
+    var yo = this; this.g = crear('g'); this.tr = tramos; this.sentido = 0; this.lz = luz || null;
+    this.n = tramos.map(function (q) {
+      var g = crear('g', null, yo.g), b = q[6] || 'none';
+      return { g: g, f: crear('ellipse', { fill: q[4], stroke: b, 'stroke-width': 0.7 }, g), s: crear('path', { fill: q[4] }, g),
+               l: crear('path', { fill: 'none', stroke: b, 'stroke-width': 0.7, 'stroke-linecap': 'round' }, g), c: crear('ellipse', { fill: q[5] || q[4], stroke: b, 'stroke-width': 0.7 }, g) };
+    });
+    if (this.lz) { this.luz = trazo('', 'rgba(255,255,255,.62)', 1); this.g.appendChild(this.luz); }
+  }
+  /* base: dónde está su base; eje: hacia dónde va (hacia el tapón); z: su fondo en la lista */
+  Torneado.prototype.pon = function (cam, base, eje, lista, z) {
+    var e = cam.d(eje), ez = e[2], l2 = Math.sqrt(e[0] * e[0] + e[1] * e[1]), ang = l2 > 1e-3 ? Math.atan2(e[1], e[0]) : 0, az = Math.abs(ez), k = cam.esc;
+    var sen = ez >= 0 ? 1 : -1, yo = this, rot = 'rotate(' + n1(ang / RAD) + ')', ux = -Math.sin(ang), uy = Math.cos(ang);
+    if (sen !== this.sentido) { this.sentido = sen; (sen > 0 ? this.n : this.n.slice().reverse()).forEach(function (q) { yo.g.appendChild(q.g); }); if (this.luz) this.g.appendChild(this.luz); }
+    var P = function (t) { return cam.p(mas(base, por(eje, t))); };
+    var el = function (x, c, r) { pon(x, 'transform', 'translate(' + n1(c[0]) + ',' + n1(c[1]) + ') ' + rot); pon(x, 'rx', n1(Math.max(0.5, r * k * az))); pon(x, 'ry', n1(Math.max(0.5, r * k))); };
+    var pt = function (c, r) { return n1(c[0] + ux * r) + ',' + n1(c[1] + uy * r); };
+    this.tr.forEach(function (q, i) {
+      var a = P(sen > 0 ? q[0] : q[1]), b = P(sen > 0 ? q[1] : q[0]), ra = sen > 0 ? q[2] : q[3], rb = sen > 0 ? q[3] : q[2], n = yo.n[i];
+      el(n.f, a, ra); el(n.c, b, rb);
+      pon(n.s, 'd', 'M' + pt(a, ra * k) + ' L' + pt(b, rb * k) + ' L' + pt(b, -rb * k) + ' L' + pt(a, -ra * k) + 'z');
+      pon(n.l, 'd', 'M' + pt(a, ra * k) + ' L' + pt(b, rb * k) + ' M' + pt(a, -ra * k) + ' L' + pt(b, -rb * k));
+    });
+    if (this.luz) {
+      /* el reflejo, a lo largo, corrido hacia arriba a la izquierda (como el de los cilindros) */
+      var lz = this.lz, sg = uy > 0 ? -1 : 1, d = sg * lz[2] * 0.5 * k, a2 = P(lz[0]), b2 = P(lz[1]);
+      pon(this.luz, 'd', 'M' + pt(a2, d) + ' L' + pt(b2, d)); pon(this.luz, 'stroke-width', n1(Math.max(0.6, lz[2] * 0.3 * k)));
+    }
+    if (lista) lista.push({ z: z, el: this.g });
+  };
+  /* los tramos que caen entre «de» y «a» (cortando el que cruza) */
+  function cortaTramos(tramos, de, a) {
+    var r = [];
+    tramos.forEach(function (q) {
+      var x0 = Math.max(q[0], de), x1 = Math.min(q[1], a), l = (q[1] - q[0]) || 1;
+      if (x1 - x0 < 1e-6) return;
+      r.push([x0, x1, q[2] + (q[3] - q[2]) * (x0 - q[0]) / l, q[2] + (q[3] - q[2]) * (x1 - q[0]) / l, q[4], q[5], q[6]]);
+    });
+    return r;
+  }
+  /* cada forma: sus tramos, lo que mide de alto, su radio y por dónde se coge (a cuánto de su base va el centro del puño). La garrafa,
+     además: cuánto sube su asa (una cinta que sale del cuello y pasa por encima del tapón) y hasta dónde llega lo recto de su cuerpo.
+     botella: de litro (25 cm de alto y 7,6 de ancho); pequena: de medio litro (20 y 6,2); lata: de conserva (11 y 7,2); garrafa: de
+     cinco litros (27,6 y 16,4); garrafita: «una garrafa pequeña», de dos litros (19 y 12), con el asa más corta */
+  var BOT_FORMA = {};
+  function formaDe(nombre) {
+    if (BOT_FORMA[nombre]) return BOT_FORMA[nombre];
+    var A = '#a9d8ec', AC = '#c9ebf7', AB = '#5ea5c8', W = '#f8f5ee', WB = '#cfc8b6', T = M_COL.agua, TC = '#4fd3c5', TB = '#0e8a7e', MZ = '#2f7fc1', MB = '#235f91', F;
+    var esc = function (l, k, kr, kc) { return l.map(function (q) { return [q[0] * k, q[1] * k, q[2] * (q[7] ? kc : kr), q[3] * (q[8] ? kc : kr), q[4], q[5], q[6]]; }); };
+    if (nombre === 'lata') {
+      F = { alto: 11, r: 3.6, coge: 5.5, luz: [1, 10, 3.6],
+            tramos: [[0, 0.5, 3.45, 3.6, '#c7ced8', '#aab3bf', '#8b95a3'], [0.5, 3.2, 3.6, 3.6, '#d8473f', null, '#a8342e'], [3.2, 7.8, 3.63, 3.63, '#f6f0dc', null, WB],
+                     [7.8, 10.5, 3.6, 3.6, '#d8473f', null, '#a8342e'], [10.5, 11, 3.6, 3.45, '#c7ced8', '#e3e7ee', '#8b95a3']] };
+    } else if (nombre === 'garrafa' || nombre === 'garrafita') {
+      var chica = nombre === 'garrafita', kg = chica ? 19 / 27.6 : 1, kq = chica ? 6 / 8.2 : 1, R = 8.2;
+      /* (los dos últimos números de un tramo: si su radio de abajo y el de arriba son del cuello, que no mengua tanto como el cuerpo) */
+      F = { alto: 27.6 * kg, r: R * kq, asa: chica ? 4 : 8, recto: 18.5 * kg, cuello: 25.2 * kg, rc: 3.35 * (0.5 + 0.5 * kq), k: kg, luz: [2 * kg, 17.5 * kg, R * kq],
+            tramos: esc([[0, 1.2, R * 0.9, R, A, AC, AB], [1.2, 7.5, R, R, A, null, AB], [7.5, 9.8, R + 0.08, R + 0.08, W, null, WB], [9.8, 12.2, R + 0.08, R + 0.08, MZ, null, MB],
+                         [12.2, 14.5, R + 0.08, R + 0.08, W, null, WB], [14.5, 18.5, R, R, A, null, AB], [18.5, 23.2, R, 2.9, A, null, AB, 0, 1], [23.2, 25.1, 2.9, 2.7, A, null, AB, 1, 1],
+                         [24.9, 25.5, 3.35, 3.35, T, null, TB, 1, 1], [25.5, 27.6, 3.1, 3.1, T, TC, TB, 1, 1]], kg, kq, 0.5 + 0.5 * kq) };
+    } else {
+      var kb = nombre === 'pequena' ? 0.8 : 1, kr = nombre === 'pequena' ? 3.1 / 3.8 : 1, Rb = 3.8;
+      /* se coge por debajo de la etiqueta, que asoma por encima del puño */
+      F = { alto: 25 * kb, r: Rb * kr, coge: 7.8 * kb, luz: [1.5 * kb, 15.5 * kb, Rb * kr],
+            tramos: esc([[0, 0.9, Rb * 0.87, Rb, A, AC, AB], [0.9, 10.6, Rb, Rb, A, null, AB], [10.6, 12.5, Rb + 0.06, Rb + 0.06, W, null, WB], [12.5, 14.3, Rb + 0.06, Rb + 0.06, MZ, null, MB],
+                         [14.3, 16.2, Rb + 0.06, Rb + 0.06, W, null, WB], [16.2, 16.4, Rb, Rb, A, null, AB], [16.4, 19.6, Rb, 1.7, A, null, AB, 0, 1], [19.6, 22.3, 1.7, 1.55, A, null, AB, 1, 1],
+                         [22.1, 22.7, 2.05, 2.05, T, null, TB, 1, 1], [22.7, 25, 1.95, 1.95, T, TC, TB, 1, 1]], kb, kr, 0.6 + 0.4 * kr) };
+    }
+    return (BOT_FORMA[nombre] = F);
+  }
+  var PUNO_ANCHO = 4.3;                 /* lo que tapa el puño a cada lado de su centro, a lo largo de lo que agarra */
+  /* el dibujo de una: la botella y la lata, en tres trozos (lo que queda por debajo del puño, lo que va dentro y lo que asoma por encima),
+     cada uno con su fondo: así el puño tapa lo que agarra y no lo que le asoma hacia la cámara. La garrafa, entera, y su asa */
+  function BotellaDib(forma, bolsa) {
+    var f = this.f = formaDe(forma);
+    if (bolsa) { this.saco = crear('path', { fill: 'rgba(255,255,255,.74)', stroke: '#cfcabd', 'stroke-width': 0.8, 'stroke-linejoin': 'round' }); this.asas = trazo('', '#e6e2d6', 1.2); }
+    if (f.asa) { this.cuerpo = new Torneado(f.tramos, f.luz); this.asa = trazo('', '#0e8a7e', 2); this.trozos = [this.cuerpo]; return; }
+    var a = f.coge - PUNO_ANCHO, b = f.coge + PUNO_ANCHO, lz = f.luz;
+    var luzEn = function (x0, x1) { var p = Math.max(lz[0], x0), q = Math.min(lz[1], x1); return q - p > 1 ? [p, q, lz[2]] : null; };
+    this.cortes = [[0, a], [a, b], [b, f.alto]];
+    this.trozos = this.cortes.map(function (c) { return new Torneado(cortaTramos(f.tramos, c[0], c[1]), luzEn(c[0], c[1])); });
+  }
+  /* base: dónde está su base; e: su eje, hacia el tapón; zc: el fondo del puño que la lleva (si la lleva alguno) */
+  BotellaDib.prototype.pon = function (cam, base, e, lista, sg) {
+    var yo = this;
+    this.trozos.forEach(function (t, i) { var c = yo.cortes[i]; t.pon(cam, base, e, lista, cam.p(mas(base, por(e, (c[0] + c[1]) / 2)))[2] + sg); });
+  };
+  /* dentro de una bolsa («un peso ligero, como una lata dentro de una bolsa»): la bolsa cuelga a plomo del puño (sus asas, 7 cm; su saco, hasta
+     25 por debajo), siempre de cara a la cámara, y lo que lleva va de pie en su fondo. c: el centro del puño */
+  var BOLSA_FONDO = 24.4;
+  BotellaDib.prototype.ponBolsa = function (cam, c, lista, sg) {
+    var base = [c[0], c[1] - BOLSA_FONDO, c[2]], k = cam.esc, p0 = cam.p(c), p1 = cam.p([c[0], c[1] - 25, c[2]]);
+    var dx = p1[0] - p0[0], dy = p1[1] - p0[1], l = Math.sqrt(dx * dx + dy * dy) || 1, ux = -dy / l, uy = dx / l;
+    var P = function (t, s) { var q = cam.p([c[0], c[1] - t, c[2]]); return n1(q[0] + ux * s * k) + ',' + n1(q[1] + uy * s * k); };
+    this.pon(cam, base, [0, 1, 0], lista, sg);
+    pon(this.saco, 'd', 'M' + P(7, -5) + ' L' + P(7, 5) + ' Q' + P(12, 9.5) + ' ' + P(18, 9) + ' Q' + P(26, 8.6) + ' ' + P(25.4, 0) + ' Q' + P(26, -8.6) + ' ' + P(18, -9) + ' Q' + P(12, -9.5) + ' ' + P(7, -5) + 'z');
+    pon(this.asas, 'd', 'M' + P(7, -4.2) + ' L' + P(0.5, -1) + ' M' + P(7, 4.2) + ' L' + P(0.5, 1)); pon(this.asas, 'stroke-width', n1(Math.max(0.7, 0.9 * k)));
+    lista.push({ z: cam.p([base[0], base[1] + 5.5, base[2]])[2] + sg + 4, el: this.saco }, { z: cam.p(c)[2] + sg - 0.1, el: this.asas });
+  };
+  /* la garrafa tumbada (sobre las palmas): su cuerpo, sin más; el asa cae junto al cuello y no se dibuja */
+  BotellaDib.prototype.ponTumbada = function (cam, base, e, lista, sg) { this.cuerpo.pon(cam, base, e, lista, cam.p(mas(base, por(e, this.f.alto * 0.42)))[2] + sg); };
+  /* la garrafa: c, el asa (el centro del puño); abajo: hacia dónde cuelga; a: el eje del puño (la cinta pasa por él) */
+  BotellaDib.prototype.ponGarrafa = function (cam, c, abajo, a, lista, sg) {
+    var f = this.f, base = mas(c, por(abajo, f.asa + f.alto)), arriba = por(abajo, -1), lado = unidad(sinParte(a, abajo), [1, 0, 0]);
+    this.cuerpo.pon(cam, base, arriba, lista, cam.p(mas(base, por(arriba, f.alto * 0.4)))[2] + sg);
+    var al = function (t, x) { return cam.p(mas(mas(base, por(arriba, t)), por(lado, x))); };
+    var p1 = al(f.cuello, f.rc), p2 = al(f.cuello, -f.rc), q1 = al(f.alto + f.asa * 0.75, f.rc + 2.2), q2 = al(f.alto + f.asa * 0.75, -f.rc - 2.2), m1 = al(f.alto + f.asa, 2.6), m2 = al(f.alto + f.asa, -2.6);
+    var s = function (p) { return n1(p[0]) + ',' + n1(p[1]); };
+    pon(this.asa, 'd', 'M' + s(p1) + ' Q' + s(q1) + ' ' + s(m1) + ' L' + s(m2) + ' Q' + s(q2) + ' ' + s(p2)); pon(this.asa, 'stroke-width', n1(1.5 * cam.esc));
+    lista.push({ z: cam.p(c)[2] + sg - 0.1, el: this.asa });
+  };
+  /* el radio de una forma a «t» de su base (0 si cae fuera) */
+  function radioForma(f, t) {
+    var r = 0;
+    f.tramos.forEach(function (q) { if (t >= q[0] && t <= q[1]) r = Math.max(r, q[2] + (q[3] - q[2]) * (t - q[0]) / ((q[1] - q[0]) || 1)); });
+    return r;
+  }
+  /* lo que mide de grueso el antebrazo que se dibuja, del codo (0) a la muñeca (1): su medio ancho (20-figura.js, CUERPO.ante) */
+  var ANTE_R = [[0, 5.0], [0.21, 5.65], [0.46, 4.9], [0.75, 3.75], [1, 3.45]];
+  function radioAnte(u) { for (var i = 1; i < ANTE_R.length; i++) if (u <= ANTE_R[i][0]) { var a = ANTE_R[i - 1], b = ANTE_R[i]; return a[1] + (b[1] - a[1]) * (u - a[0]) / (b[0] - a[0]); } return ANTE_R[ANTE_R.length - 1][1]; }
+  /* hacia dónde cuelga una garrafa de la mano L: a plomo. Y si así se metiera en su antebrazo (con la mano por encima del codo, al final
+     de un curl), se aparta de él hacia el dorso de la mano lo justo para quedar apoyada en él, que es lo que hace una garrafa de verdad.
+     Se mide el antebrazo (trece puntos de su eje, cada uno con su grueso) contra el cuerpo de la garrafa: lo que cada punto se mete en
+     ella, de lado (su radio a esa altura, más el del antebrazo, menos lo que dista de su eje) */
+  function cuelgaDe(L, f) {
+    var c = L.agarre, w = unidad(sinParte(por(L.mano.palma, -1), [0, 1, 0]), [0, 0, 1]), d0 = f.asa + f.alto, da = menos(L.mun, L.cod), i;
+    var hacia = function (g) { return [w[0] * Math.sin(g), -Math.cos(g), w[2] * Math.sin(g)]; };
+    var mete = function (g) {
+      var ab = hacia(g), base = mas(c, por(ab, d0)), m = -1e9;
+      for (var j = 0; j <= 12; j++) {
+        var u = j / 12, v = menos(mas(L.cod, por(da, u)), base), t = -punto(v, ab), R = t > f.alto ? (t < f.alto + f.asa * 0.5 ? f.rc : 0) : radioForma(f, t);
+        if (R > 0) m = Math.max(m, R + radioAnte(u) - largo(mas(v, por(ab, t))));
+      }
+      return m;
+    };
+    if (mete(0) <= 0) return [0, -1, 0];
+    var lo = 0, hi = 1.3, md;
+    for (i = 0; i < 16; i++) { md = (lo + hi) / 2; if (mete(md) > 0) lo = md; else hi = md; }
+    return hacia(hi);
+  }
+  /* o: { forma: 'botella' | 'pequena' | 'lata' | 'garrafa' | 'garrafita', lado: 'i' | 'd' (una sola, en esa mano; si no, una en cada mano),
+     dos: true (una sola, entre las dos manos: a lo largo de los pulgares; o de ejeDos, dicho en el marco del tórax), sube (cuánto se
+     corre a lo largo de su eje), cambia: { i: [posturas] } (con lado: 'd': en los tramos que salen de esas posturas la lleva la otra mano),
+     alReves: true (el tapón, del lado del meñique), tumbada: true (con dos: la garrafa, tumbada sobre las dos palmas, con el tapón hacia
+     su izquierda), entrePalmas: true (con dos: la botella, atravesada, con una palma en su fondo y la otra en su tapón), bolsa: true (va
+     dentro de una bolsa, que cuelga del puño), reposo: { i: [x, y, z], d: […] } (dónde espera su base, de pie, en las posturas que la coreografía diga en «reposo») }
+     La botella y la lata van en el puño como una mancuerna: a lo largo de su eje, con el tapón del lado del pulgar. La garrafa cuelga de
+     su asa (cuelgaDe) */
+  MATERIAL.botellas = function (esc, o) {
+    o = o || {}; this.o = o; this.lados = o.dos ? ['i'] : o.lado ? [o.lado] : ['i', 'd'];
+    this.f = formaDe(o.forma || 'botella');
+    this.p = {}; this.lados.forEach(function (k) { this.p[k] = new BotellaDib(o.forma || 'botella', o.bolsa); }, this);
+  };
+  MATERIAL.botellas.prototype.colocar = function (E, ctx) {
+    var q = this.o.cambia, k;
+    this.suelta = enReposo(this.o, ctx); this.lleva = null;
+    if (q && ctx && ctx.de) for (k in q) if (q[k].indexOf(ctx.de) >= 0) this.lleva = k;
+  };
+  /* dónde va cada una ahora (para pintarla y para medirla): la botella y la lata, { k, base, e }; la garrafa, { k, c, abajo, e, garrafa } */
+  MATERIAL.botellas.prototype.sitios = function (E) {
+    var o = this.o, yo = this, f = this.f;
+    return this.lados.map(function (k) {
+      var L = E[yo.lleva || k], c = L.agarre, e = L.mano.eje;
+      if (yo.suelta && o.reposo && o.reposo[k]) return f.asa ? { k: k, c: mas(o.reposo[k], [0, f.alto + f.asa, 0]), abajo: [0, -1, 0], e: [0, 0, 1], garrafa: true } : { k: k, base: o.reposo[k], e: [0, 1, 0] };
+      if (o.cambia) { var sc = entre((largo(menos(E.i.agarre, E.d.agarre)) - 11) / 16, 0, 1); c = mezcla(mezcla(E.i.agarre, E.d.agarre, 0.5), L.agarre, sc * sc * (3 - 2 * sc)); }
+      /* la de las dos manos: entre las palmas, que se miran, a lo largo de los pulgares (o de ejeDos, si se dice) */
+      if (o.dos) { c = mezcla(E.i.agarre, E.d.agarre, 0.5); e = o.ejeDos ? aplicar(E.Bt, o.ejeDos) : unidad(mas(E.i.mano.eje, E.d.mano.eje), [0, 1, 0]); }
+      if (o.bolsa) return { k: k, c: c, base: [c[0], c[1] - BOLSA_FONDO, c[2]], e: [0, 1, 0], bolsa: true };
+      if (o.alReves) e = por(e, -1);
+      /* entre las dos palmas, por sus puntas: su eje, de una mano a la otra (el tapón, hacia su izquierda), y su mitad, entre las dos */
+      if (o.entrePalmas) { e = unidad(menos(E.i.agarre, E.d.agarre), [1, 0, 0]); return { k: k, base: mas(c, por(e, -f.alto / 2)), e: e }; }
+      if (o.tumbada) {
+        /* sobre las dos palmas: su eje, de una mano a la otra; su centro, a su radio (y lo que abulta la mano) de las palmas, hacia donde miran */
+        e = unidad(menos(E.i.agarre, E.d.agarre), [1, 0, 0]);
+        return { k: k, base: mas(mas(c, por(unidad(sinParte(mas(E.i.mano.palma, E.d.mano.palma), e), [0, 1, 0]), f.r + 1.3)), por(e, -f.alto * 0.42)), e: e, tumbada: true };
+      }
+      if (f.asa) return { k: k, c: c, abajo: o.dos ? [0, -1, 0] : cuelgaDe(L, f), e: o.dos ? unidad(menos(E.i.agarre, E.d.agarre), [1, 0, 0]) : L.mano.eje, garrafa: true };
+      return { k: k, base: mas(c, por(e, (o.sube || 0) - f.coge)), e: e };
+    });
+  };
+  MATERIAL.botellas.prototype.pintar = function (E, cam, lista) {
+    var yo = this;
+    this.sitios(E).forEach(function (q) { if (q.garrafa) yo.p[q.k].ponGarrafa(cam, q.c, q.abajo, q.e, lista, 0.5); else if (q.bolsa) yo.p[q.k].ponBolsa(cam, q.c, lista, 0.5); else if (q.tumbada) yo.p[q.k].ponTumbada(cam, q.base, q.e, lista, 0.5); else yo.p[q.k].pon(cam, q.base, q.e, lista, 0.5); });
+  };
   /* ── la pesa rusa: cuelga de la mano (o de las dos). cuelga: true, a plomo de su asa, que va en la palma: en un curl, con la mano
      ya arriba, la bola queda por fuera del antebrazo (del lado del dorso de la mano) ── */
   MATERIAL.kettlebell = function (esc, o) {
@@ -518,7 +707,7 @@
      más alta e incómoda). No tiene agarre: quien se sujeta a ella va con su postura.
      SillaDib es el dibujo (lo usa también la pista, para las sillas que pasan con el suelo); MATERIAL.silla, una silla quieta.
      o: { en: [x, z] (el centro del asiento), rumbo (hacia dónde mira quien se sentara en ella: 0, a +Z), alto (el del asiento: 45),
-     ancho (40), fondo (40), respaldo (hasta dónde sube: 88) } */
+     ancho (40), fondo (40), respaldo (hasta dónde sube: 88), sinRespaldo: true (bloque 22: un taburete, «una silla sin respaldo») } */
   function SillaDib() {
     var m = ['#dab173', M_COL.madera, M_COL.maderaS, M_COL.maderaS];
     this.asiento = new Caja(m); this.trav = [new Caja(m), new Caja(m)];
@@ -531,8 +720,12 @@
     this.asiento.pon(cam, al(0, h - 1.8, 0), B, [2 * w, 3.6, 2 * f], lista, sg);
     /* las patas de delante, hasta el asiento; las de atrás siguen hasta lo alto del respaldo, algo echadas hacia atrás */
     this.patas[0].pon(cam, al(-w + 2, 0, f - 2), al(-w + 2, h - 3, f - 2), 1.9, lista, sg); this.patas[1].pon(cam, al(w - 2, 0, f - 2), al(w - 2, h - 3, f - 2), 1.9, lista, sg);
-    this.patas[2].pon(cam, al(-w + 2, 0, -f + 1), al(-w + 2, r, -f - 3), 1.9, lista, sg); this.patas[3].pon(cam, al(w - 2, 0, -f + 1), al(w - 2, r, -f - 3), 1.9, lista, sg);
-    [[r - 5, 9], [r - 22, 6]].forEach(function (q, i) { yo.trav[i].pon(cam, al(0, q[0], -f + 1 - 4 * q[0] / r), B, [2 * w - 4, q[1], 2.4], lista, sg); });
+    /* (bloque 22) sinRespaldo: un taburete; las de atrás llegan solo hasta el asiento, como las de delante */
+    if (o.sinRespaldo) { this.patas[2].pon(cam, al(-w + 2, 0, -f + 2), al(-w + 2, h - 3, -f + 2), 1.9, lista, sg); this.patas[3].pon(cam, al(w - 2, 0, -f + 2), al(w - 2, h - 3, -f + 2), 1.9, lista, sg); }
+    else {
+      this.patas[2].pon(cam, al(-w + 2, 0, -f + 1), al(-w + 2, r, -f - 3), 1.9, lista, sg); this.patas[3].pon(cam, al(w - 2, 0, -f + 1), al(w - 2, r, -f - 3), 1.9, lista, sg);
+      [[r - 5, 9], [r - 22, 6]].forEach(function (q, i) { yo.trav[i].pon(cam, al(0, q[0], -f + 1 - 4 * q[0] / r), B, [2 * w - 4, q[1], 2.4], lista, sg); });
+    }
     [this.asiento.g, this.trav[0].g, this.trav[1].g].concat(this.patas.map(function (q) { return q.g; })).forEach(function (g) { pon(g, 'opacity', op == null || op >= 0.99 ? '1' : n2(op)); });
   };
   MATERIAL.silla = function (esc, o) { this.o = o || {}; this.d = new SillaDib(); this.antes = true; };
@@ -540,9 +733,81 @@
   MATERIAL.silla.prototype.centro = function () { var o = this.o; return [o.en ? o.en[0] : 0, 0, o.en ? o.en[1] : 0]; };
   MATERIAL.silla.prototype.extremos = function () {
     var o = this.o, B = giroY(o.rumbo || 0), c = this.centro(), w = (o.ancho || 40) / 2, f = (o.fondo || 40) / 2, r = o.respaldo || 88;
-    return [[-w, 0, f], [w, 0, f], [-w, 0, -f], [w, 0, -f], [-w, r, -f - 3], [w, r, -f - 3]].map(function (q) { return mas(c, aplicar(B, q)); });
+    return [[-w, 0, f], [w, 0, f], [-w, 0, -f], [w, 0, -f]].concat(o.sinRespaldo ? [[-w, o.alto || 45, 0], [w, o.alto || 45, 0]] : [[-w, r, -f - 3], [w, r, -f - 3]]).map(function (q) { return mas(c, aplicar(B, q)); });
   };
   MATERIAL.silla.prototype.pintar = function (E, cam, lista) { this.d.pon(cam, this.centro(), this.o, lista, this.o.sesgo || 0); };
+  /* ── la mesa (bloque 22): una mesa de casa, de madera: el tablero, su faldón y las cuatro patas ──
+     Para apoyar el antebrazo («apoye el antebrazo en una mesa, con la muñeca por fuera del borde»). No tiene agarre: quien se apoya en ella
+     va con su postura. o: { en: [x, z] (el centro del tablero), rumbo, alto (el de encima del tablero: 73), ancho (a lo largo de x: 90),
+     fondo (a lo largo de z: 46) } */
+  MATERIAL.mesa = function (esc, o) {
+    var m = ['#dab173', M_COL.madera, M_COL.maderaS, M_COL.maderaS], f = ['#c99a5b', '#b3854a', M_COL.maderaS, M_COL.maderaS];
+    this.o = o || {}; this.tablero = new Caja(m); this.faldon = [0, 1, 2, 3].map(function () { return new Caja(f); });
+    this.patas = [0, 1, 2, 3].map(function () { return new Caja(f); });
+    this.antes = true;
+  };
+  MATERIAL.mesa.prototype.colocar = function () {};
+  MATERIAL.mesa.prototype.medidas = function () { var o = this.o; return { c: [o.en ? o.en[0] : 0, 0, o.en ? o.en[1] : 0], B: giroY(o.rumbo || 0), h: o.alto || 73, w: (o.ancho || 90) / 2, f: (o.fondo || 46) / 2 }; };
+  MATERIAL.mesa.prototype.extremos = function () {
+    var q = this.medidas();
+    return [[-1, -1], [1, -1], [1, 1], [-1, 1]].reduce(function (r, s) { return r.concat([mas(q.c, aplicar(q.B, [s[0] * q.w, 0, s[1] * q.f])), mas(q.c, aplicar(q.B, [s[0] * q.w, q.h, s[1] * q.f]))]); }, []);
+  };
+  MATERIAL.mesa.prototype.pintar = function (E, cam, lista) {
+    var q = this.medidas(), sg = this.o.sesgo || 0, yo = this, G = 3, P = 4.6, m = 3.5, hf = 7;
+    var al = function (x, y, z) { return mas(q.c, aplicar(q.B, [x, y, z])); };
+    /* el tablero, con su fondo en lo más lejano de él: lo que descansa encima se pinta después. Y las patas y el faldón, que van debajo,
+       siempre antes que él (la cámara mira desde arriba): si no, el faldón se veía a través del tablero */
+    this.tablero.pon(cam, al(0, q.h - G / 2, 0), q.B, [2 * q.w, G, 2 * q.f], lista, sg - 0.5, 'fondo');
+    var zt = lista[lista.length - 1].z, debajo = function () { var it = lista[lista.length - 1]; it.z = Math.min(it.z, zt - 0.2 - lista.length * 0.001); };
+    [[-1, -1], [1, -1], [1, 1], [-1, 1]].forEach(function (s, i) {
+      yo.patas[i].pon(cam, al(s[0] * (q.w - m - P / 2), (q.h - G) / 2, s[1] * (q.f - m - P / 2)), q.B, [P, q.h - G, P], lista, sg - 1); debajo();
+    });
+    [[0, -1], [0, 1]].forEach(function (s, i) { yo.faldon[i].pon(cam, al(0, q.h - G - hf / 2, s[1] * (q.f - m - P / 2)), q.B, [2 * (q.w - m) - P, hf, 2], lista, sg - 1.5); debajo(); });
+    [[-1, 0], [1, 0]].forEach(function (s, i) { yo.faldon[2 + i].pon(cam, al(s[0] * (q.w - m - P / 2), q.h - G - hf / 2, 0), q.B, [2, hf, 2 * (q.f - m) - P], lista, sg - 1.5); debajo(); });
+  };
+  /* ── el banco del parque (bloque 22): listones de madera sobre dos pies de hierro, con respaldo o sin él ──
+     Quien se sienta mira hacia +Z (rumbo 0) y el banco va a lo largo de x. o: { en: [x, z] (el centro del asiento), rumbo, largo (150),
+     alto (el de encima del asiento: 44), fondo (40), respaldo: true (tres listones echados 12° hacia atrás, hasta 86 cm) } */
+  var BP_LISTON = 2.6, BP_ECHADO = 12;
+  MATERIAL.banco_parque = function (esc, o) {
+    var m = ['#dba878', '#c48a55', '#9c6a3c', '#9c6a3c'], yo = this;
+    this.o = o || {};
+    this.asiento = [0, 1, 2, 3].map(function () { return new Caja(m); });
+    this.resp = this.o.respaldo ? [0, 1, 2].map(function () { return new Caja(m); }) : [];
+    this.hierros = []; for (var i = 0; i < (this.o.respaldo ? 8 : 6); i++) yo.hierros.push(new Cilindro('#2b313c', 'rgba(255,255,255,.22)'));
+    this.antes = true;
+  };
+  MATERIAL.banco_parque.prototype.colocar = function () {};
+  MATERIAL.banco_parque.prototype.medidas = function () { var o = this.o; return { c: [o.en ? o.en[0] : 0, 0, o.en ? o.en[1] : 0], B: giroY(o.rumbo || 0), h: o.alto || 44, l: (o.largo || 150) / 2, f: (o.fondo || 40) / 2 }; };
+  /* el respaldo: el plano de sus listones (por delante), que sale del canto de atrás del asiento echado hacia atrás. Devuelve, en el marco
+     del banco, un punto de ese plano a «t» cm del asiento y hacia dónde mira (hacia quien se sienta) */
+  MATERIAL.banco_parque.prototype.respaldo = function (t) {
+    var q = this.medidas(), s = Math.sin(BP_ECHADO * RAD), c = Math.cos(BP_ECHADO * RAD);
+    return { p: mas(q.c, aplicar(q.B, [0, q.h + t * c, -q.f - 1 - t * s])), n: aplicar(q.B, [0, s, c]), sube: aplicar(q.B, [0, c, -s]) };
+  };
+  MATERIAL.banco_parque.prototype.extremos = function () {
+    var q = this.medidas(), r = [], alto = this.o.respaldo ? 44 : 0;
+    [[-1, -1], [1, -1], [1, 1], [-1, 1]].forEach(function (s) { r.push(mas(q.c, aplicar(q.B, [s[0] * q.l, 0, s[1] * q.f])), mas(q.c, aplicar(q.B, [s[0] * q.l, q.h, s[1] * q.f]))); });
+    if (alto) r.push(mas(q.c, aplicar(q.B, [-q.l, q.h + 42, -q.f - 10])), mas(q.c, aplicar(q.B, [q.l, q.h + 42, -q.f - 10])));
+    return r;
+  };
+  MATERIAL.banco_parque.prototype.pintar = function (E, cam, lista) {
+    var q = this.medidas(), o = this.o, sg = o.sesgo == null ? -14 : o.sesgo, yo = this, an = (2 * q.f - 3 * 1.3) / 4, n = 0;
+    var al = function (x, y, z) { return mas(q.c, aplicar(q.B, [x, y, z])); };
+    this.asiento.forEach(function (c, i) { c.pon(cam, al(0, q.h - BP_LISTON / 2, -q.f + an / 2 + i * (an + 1.3)), q.B, [2 * q.l, BP_LISTON, an], lista, sg, 'fondo'); });
+    var s = Math.sin(BP_ECHADO * RAD), cs = Math.cos(BP_ECHADO * RAD), Br = componer(q.B, giroX(BP_ECHADO)), zr = -q.f - 1 - 1.2;
+    /* el asiento va detrás de quien se sienta en él (sg); el respaldo y los pies, con su fondo de verdad: desde detrás, tapan */
+    this.resp.forEach(function (c, i) { var t = 16 + i * 12.5; c.pon(cam, al(0, q.h + t * cs, zr - t * s), Br, [2 * q.l, 9.5, 2.4], lista, 0); });
+    /* los pies de hierro, a 16 cm de cada punta: la pata de delante, la de atrás (que con respaldo sigue hasta lo alto de él), el
+       travesaño bajo el asiento y, con respaldo, el brazo que une la pata de atrás con el canto de delante */
+    [-1, 1].forEach(function (lado) {
+      var x = lado * (q.l - 16), hierro = function (a, b, r) { yo.hierros[n++].pon(cam, a, b, r, lista, -1); };
+      hierro(al(x, 0, q.f - 4), al(x, q.h - BP_LISTON, q.f - 5), 2.1);
+      hierro(al(x, 0, -q.f - 3), o.respaldo ? al(x, q.h + 43 * cs, zr - 1.4 - 43 * s) : al(x, q.h - BP_LISTON, -q.f + 3), 2.1);
+      hierro(al(x, q.h - BP_LISTON - 1.7, -q.f + 1), al(x, q.h - BP_LISTON - 1.7, q.f - 3), 1.7);
+      if (o.respaldo) hierro(al(x, q.h + 20, zr - 1.4 - 20 * s / cs), al(x, q.h + 19, q.f - 6), 1.6);
+    });
+  };
   /* ── el escalón o el cajón ── */
   MATERIAL.escalon = function (esc, o) {
     this.o = o || {}; this.c = new Caja(o.madera ? ['#dab173', M_COL.madera, M_COL.maderaS, M_COL.maderaS] : ['#4a5364', M_COL.hierro, M_COL.hierroS, M_COL.hierroS]);
