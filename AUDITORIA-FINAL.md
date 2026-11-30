@@ -12041,6 +12041,73 @@ sube o se mece son números de esa sesión dentro de lo que dice cada ficha, sin
 los haya visto; y en los dos vídeos «con historia», cada parte dura lo que su texto en castellano, así que en otro
 idioma el texto puede ir algo por delante o por detrás de lo que se ve.
 
+## Jérôme, nota 80: el bloque 21 (738 con vídeo), los brazos cruzados, uno por delante, y la silla (30 de noviembre)
+
+**De dónde sale.** El zip de la sesión del entrenador, `jerome-entrenador-nota-80.zip` (sus 92 huellas, bien), con un
+parche que va detrás del `0032` de la entrada anterior: el `0033`. Trae el bloque 21 de
+`claude/ENTRENADOR-SIN-VIDEO.md`: 31 fichas sin material, de abdomen y lumbares, y con ellas 738 ejercicios con vídeo,
+de 958. Según la nota, ya tienen vídeo todas las fichas que no piden material: las 220 que faltan piden algo
+(botellas, mochila, silla, toalla o mesa, o los aparatos del parque). Veintisiete van en un trozo nuevo, el
+decimonoveno, `7j-abdomen-sin-material.js`; dos carreras, en las piernas sin material, y dos saltos, en antebrazo y
+pantorrilla. Lo nuevo del motor: la columna sin demora en las subidas rápidas de cadera (con la demora de siempre, los
+hombros se iban medio centímetro fuera del alcance de las manos), una postura que depende de varios números a la vez
+se encaja por mínimos cuadrados, la mano que deja de estar apoyada sin darse la vuelta, correr con los brazos puestos
+un tramo y libres el siguiente, y el gusano.
+
+**Lo que Jérôme mandó de la nota 79.** Los brazos cruzados en X: medido con el grosor con que se dibuja cada
+antebrazo, uno se metía en el otro hasta 9,0 cm, o lo atravesaba; ahora uno va de verdad por delante del otro en los
+18 vídeos que sacó la cuenta (doce con los brazos cruzados sobre el pecho, que salen de una receta común, y seis a su
+manera), y lo más que se meten ahora, en los 738, es 1,7 cm (el límite, 2,5). El control nuevo, en
+`tools/auditar_entrenador.js` (89 controles): mientras los dos antebrazos se cruzan en X, ninguno pasa al otro lado
+del otro de un cuadro al siguiente, ni se mete en él más de 2,5 cm. La mano que giraba de golpe en el estiramiento de
+hombro con el brazo cruzado y en la marcha de dedos: ahora ninguna racha (las palmas van dichas). La silla, material
+nuevo: a mano y sin tocarla, en los cinco vídeos que piden un apoyo «por si lo necesita» (caminar de puntillas y sobre
+los talones, el equilibrio con los brazos cruzados, el de puntillas y talones, cuya ficha no dice silla y va por lo
+que dijo Jérôme, y la elevación de talones de pie); la silla ya es uno de los objetos de «¿Qué tiene en casa?», y la
+app no cambia. Y la posición en tándem, con el pie izquierdo delante y después con el derecho; la sesión lo ha tomado
+como regla: lo que se hace de un lado se enseña también del otro.
+
+**Puesto y comprobado aquí.** El `0033`, con `git am` encima del `0032` ya publicado, choca solo en la página de
+muestra (no va en la app), en la frase que ya decía que el bloque 20 está en la app: juntada a mano; los otros 36
+ficheros son iguales a los de su `repo/`. `construir.py --comprobar` (el motor, los 19 trozos y `con-video.json` salen
+de sus fuentes) y `app_preparar.js --comprobar`, en verde. De 707 a 738 con vídeo: los 31 nuevos son los de la nota y
+no se quita ninguno. En las 1.360 líneas nuevas de las fuentes, las pruebas y la auditoría no hay red, ni `eval`, ni
+`innerHTML`, ni almacenamiento, ni escrituras de ficheros. Las cuentas sin navegador dan lo que dice la nota:
+`contactos.js`, los 738 dentro de los límites; `movimiento.js`, 738 vídeos y ninguno fuera, lo clavado 0,000 cm, el
+cuerpo 10,8 cm por cuadro, una mano o un pie 34,4, y al repetirse 0,0; `espejos.js`, 30.412 parejas de posturas
+reflejadas y ningún vídeo con las yemas a 0,3 cm o más de su reflejo (y los dos de siempre con las manos distintas a
+propósito); `manocabeza.js`, los nueve de siempre (en `pullover-mancuerna`, uno de los 24 de antes que cambian, de 5,7
+cm a 5,2). Y la página de muestra dice ya que los bloques 1 a 21 están en la app.
+
+**Para decidir (Jérôme), lo que deja la nota 80.** La plancha lateral en la pared se enseña de un solo lado: para
+apoyar el otro antebrazo tendría que darse la vuelta, y desde sus dos cámaras se le vería de espaldas; es la única del
+bloque que no hace un lado y después el otro. Los vídeos de antes que se hacen de un solo lado: una cuenta gruesa saca
+193 de 738 con alguna postura de un lado sin su reflejo, y en 97 de ellos la ficha misma habla del otro lado (a la
+cuenta le sobran los que andan o corren y los que son asimétricos por naturaleza); es un trabajo aparte y grande, y la
+sesión propone empezar por esos 97. La mano que quiere girar de golpe en los vídeos de antes: pasada la cuenta a todos
+por primera vez, 118 de 738 tienen algún cuadro así, y 39 de más de 90° (el motor lo reparte y la auditoría pasa);
+propone un repaso aparte, empezando por esos 39. Y el apoyo «por si lo necesita» en otros vídeos, sin dibujar todavía:
+caminar sobre obstáculos, los círculos de cadera de pie y los que nombran una pared, una barandilla o un apoyo
+estable.
+
+**La auditoría entera** (e80a, sobre ese árbol, de las 23:43 del 29-11 a las 03:41 UTC): todo en verde (FIN 0), sin
+nada que parase ninguna prueba. `auditar_entrenador.js`, los 89 controles en verde, el nuevo entre ellos: los 738
+vídeos, en castellano y en otro idioma (1.476 pases y 1.325.101 cuadros, lo que da la nota); `probar_cuerpo.js`, 879;
+el cielo, 311 de 311. La nota avisa de que allí, sobre `main`, otro control del cielo, el de la brújula («Brújula
+corregida…»), no siempre salía igual: aquí ha salido en verde en las seis auditorías enteras de estos dos días, y con
+el arreglo del cielo las tres últimas y los controles tras cada rebase dan 311 de 311. `auditar_arranque.js` (0 textos
+distintos al arrancar) y `auditar_sin_traducir.js` (0 en la interfaz), en verde. Del resto: 159.264 textos leídos en
+el registro; 2.362 nombres propios en cirílico y ninguna variante sospechosa; 61 tablas y 3.980 filas, y 6.281 filas
+dentro y fuera del fuente; «Organice su día», 32 de 32; el «Pase de viaje», 287 de 287; `app/www/`, 258 ficheros (uno
+más: el trozo nuevo).
+
+**Lo que no está comprobado**, como dice la nota: nada en un teléfono de verdad; lo que no se sabe medir solo se ha
+mirado, y en este bloque tres cosas se le pasaron a la vista a la sesión y las sacó una cuenta al final (el leñador
+con el antebrazo en la frente y de un solo lado, y las zapatillas una dentro de otra en el banco; arregladas), así que
+puede haber otras que ninguna cuenta mida todavía; cuánto gira, sube o se inclina son números de esa sesión dentro de
+lo que dice cada ficha, sin que un fisioterapeuta o un entrenador los haya visto; y en las dos carreras los brazos se
+sueltan cuando acaba el texto en castellano, así que en otro idioma, un poco antes o después.
+
 ## La política de privacidad · lo que decía y lo que la app hace
 
 Decía dos cosas que no eran ciertas, en los diez idiomas:
