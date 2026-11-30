@@ -842,8 +842,9 @@
       })();
       /* de puntillas y de talones: sube a las puntas de los pies y mantiene; después apoya solo los talones, con las puntas levantadas, y
          mantiene; y alterna. De talones, el pie gira sobre su talón.
-         (29-11-2026, bloque 21) El apoyo «por si necesita apoyarse» es una silla, a su izquierda y con el respaldo a mano (la ficha dice
-         «una mesa o una barandilla»; Jerome: la silla es lo que todos tienen en casa, y una mesa es más alta e incómoda). No la toca */
+         (29-11-2026, bloque 21) El apoyo «por si necesita apoyarse» es una silla, a su izquierda y con el respaldo a mano (la ficha decía
+         «una mesa o una barandilla»; Jerome: la silla es lo que todos tienen en casa, y una mesa es más alta e incómoda). No la toca.
+         (Nota 81) La ficha ya lo dice, en los once idiomas: «junto a una silla firme» (Jerome: «si se puede hacer con silla cambia el texto») */
       COREO['equilibrio-puntillas-talones'] = (function () {
         var G = 36, q = deTalon(G), TH = 17 * RAD, X = 10;
         var a = sobre({ pel: [0, PIE, 0], p: { suelo: [X, 0], abre: 5 } }, QUIETO);
