@@ -12108,6 +12108,53 @@ puede haber otras que ninguna cuenta mida todavía; cuánto gira, sube o se incl
 lo que dice cada ficha, sin que un fisioterapeuta o un entrenador los haya visto; y en las dos carreras los brazos se
 sueltan cuando acaba el texto en castellano, así que en otro idioma, un poco antes o después.
 
+## El combate del este (bloque 5e, nota 78): tres clubes y cuatro terreros, de Candelaria a Fasnia (30 de noviembre)
+
+**Los siete.** El zip `mapa-combate-bloque-5e.zip` (sus 114 huellas, bien), con dos parches hechos sobre `4ab0a45`: el
+`0017`, el 5e, y el `0018`, `REVISION-LUGARES.md`. Es la quinta y última zona del bloque 5 (el combate) del plan de
+«Su deporte»: con ella, el bloque cubre los 31 municipios. Entran siete lugares del este, en las tres categorías del
+5a: tres clubes, AFC Candelaria PowerKick (Candelaria, boxeo y kickboxing), Canary Islands Jiu Jitsu (en el Puertito
+de Güímar) y el Club Shudokan (Güímar), los dos de artes marciales; y cuatro terreros de lucha canaria: el Mariano
+Díaz «Marianito» (Güímar; de alias, «Terrero de Tasagaya»), el César Rodríguez (Arafo; «Terrero de Arafo»), el de
+Araya (Candelaria) y el Benildo Frías (Fasnia; «Terrero de Fasnia»). Seis van en el marcador que Jérôme mandó el
+29-11. El de Araya llegó sin marcador, con el centro de su área en OpenStreetMap y la calle de la página del
+Ayuntamiento; preguntado, Jérôme mandó el suyo el 30-11 (28.3624849, -16.3956081; «Junto a CEIP Araya»), y ahí va, en
+un commit aparte: el centro de OpenStreetMap queda a 22 m, en el mismo terrero. Los cuatro terreros han tenido
+luchadas en 2025-26, según la prensa, la Federación Insular y el Cabildo que cita la nota. Los clubes, elegidos como
+los del 5a al 5d: en la app no sale ninguna reseña ni ninguna nota, ni se guarda nada de Google. Las fichas llevan las
+frases que ya estaban (el jiu-jitsu, como Gracie Barra; el judo, como Judo Halcón; los terreros, como los nueve de
+antes) y una nueva, en los once idiomas: «Club de kickboxing en Candelaria. Pregunte si admite una clase de prueba.».
+De 1055 a 1062 lugares (47 categorías; 74 con alias de búsqueda); con el 5a al 5d, 15 de boxeo y kickboxing, 15 de
+artes marciales y 13 de lucha canaria. Arafo entra en los nombres chinos del mapa (阿拉福), y en búlgaro el gimnasio de
+Fasnia del 4e dice ya «във Фасния», como el resto de la app delante de «ф». El terrero de El Escobonal se queda fuera
+hasta tener su punto: no está en OpenStreetMap y no llegó su marcador.
+
+**Puesto y comprobado aquí.** Los dos parches, con `git am` sobre `main` (`5378538`, con los bloques 20 y 21 del
+entrenador ya publicados), entran sin tocar nada: 20 de sus ficheros son iguales a los de su `repo/`, y
+`AUDITORIA-FINAL.md` es el suyo más los dos apartados del entrenador de estos días. Con las librerías de verdad,
+`informe_lugares.js --comprobar` dice que `REVISION-LUGARES.md` está al día con los 1062; `auditar_en_el_mar.py` mide
+los 1062 contra la tierra de OpenStreetMap: ninguno de tierra fuera de ella, y 9 en el agua a propósito (puertos,
+marinas y charcos); `auditar_ubicacion.py` (las 99 playas y charcos, contra el agua del mapa), ninguna tierra adentro
+ni a más de 800 m del agua. `zonas_lugares.py --comprobar`, `app_store_metadata.js --comprobar`, `auditar_datos.js`,
+`auditar_readme.js` y `auditar_app_store.js`, en verde. Lo que se genera sale igual que en el parche:
+`idiomas/pl.json` (`lugares_idioma.js montar pl`), `idiomas/ro.json` (`lugares_traduccion.js ro`), la ficha de Google
+Play (`google_play_ficha.js --escribir`), los nombres chinos del mapa y las zonas. En rumano casan 2.448 de 2.448
+textos (1062 lugares), y `revisar_rumano.py` da con los nuevos 14 filas, 0 errores y 0 avisos.
+
+**La auditoría entera** (c5eb, sobre el árbol final, con Araya en el marcador de Jérôme, de 10:03 a 14:38 UTC): todo
+en verde (FIN 0), sin nada que parase ninguna prueba; la de antes, con el punto de OpenStreetMap (c5ea, de 04:03 a
+08:00), también. Con el punto nuevo, `informe_lugares.js --comprobar`, `auditar_en_el_mar.py` (1062 medidos, ninguno
+fuera de tierra), `zonas_lugares.py --comprobar`, `auditar_municipio.js`, `municipio.py` y `auditar_datos.js`, en
+verde, y `REVISION-LUGARES.md`, rehecho. Del resto: 1062 lugares en el código, en el resumen y en lo que se lee, 74
+con alias (en polaco, con un filtro puesto, «Pokazano 73 z 1062 miejsc»); 159.418 textos leídos en el registro; 2.362
+nombres propios en cirílico y ninguna variante sospechosa; 61 tablas y 3.980 filas, y 6.295 filas dentro y fuera del
+fuente; el cielo, 311 de 311; «Su cuerpo», 879; el entrenador, 89 con los 738 vídeos; «Organice su día», 32 de 32; el
+«Pase de viaje», 287 de 287; `app/www/`, 258 ficheros.
+
+**Lo que queda.** El terrero de El Escobonal, con el censo del Cabildo o con su marcador. El censo (datos.tenerife.es)
+no se puede bajar desde aquí: esa web no deja; si Jérôme lo trae, entra en `datos/` y los terreros pueden pasar al
+punto del censo con su marcador de control, como Tegueste en el 5c.
+
 ## La política de privacidad · lo que decía y lo que la app hace
 
 Decía dos cosas que no eran ciertas, en los diez idiomas:
