@@ -1,6 +1,6 @@
 # Revisión de los 1062 lugares
 
-**29 de noviembre de 2026.** Generado con `node tools/informe_lugares.js`.
+**30 de noviembre de 2026.** Generado con `node tools/informe_lugares.js`.
 Barre los 1062, no una muestra. Lo que no se puede comprobar desde aquí sale
 contado y listado, no callado.
 
@@ -335,7 +335,7 @@ De dónde viene cada una:
 | `tejita` | 2026-09-06 | Censo Nacional de Zonas de Aguas de Bano 2025 · Bandera Azul 2026 · Google Places (listas de playas y charcos, «ninguna coordenada estimada»)  [listasplayascharcos.md] |
 | `teresitas` | 2026-09-06 | Censo Nacional de Zonas de Aguas de Bano 2025 · Bandera Azul 2026 · Google Places (listas de playas y charcos, «ninguna coordenada estimada»)  [listasplayascharcos.md] |
 | `terrero-alvarez-santaursula` | 2026-11-27 | Censo de instalaciones deportivas de la isla de Tenerife (Cabildo de Tenerife, datos.tenerife.es, CC BY), instalación 380393011 «Terrero de Lucha El Calvario», dato de 2019; OpenStreetMap (extracto de Geofabrik del 26-09-2026) lo pone a 6 m (area/356779260, «Terrero de El Calvario»); el nombre, el de RTVC («el terrero de lucha José Álvarez Gutiérrez de Santa Úrsula», final del Trofeo «Pancho Camurria», 19-04-2026) |
-| `terrero-araya-candelaria` | 2026-11-29 | OpenStreetMap (extracto de Geofabrik del 26-09-2026), area/572107039 «Terrero de Lucha Araya» (el centro de su área); la dirección, la de la página del Ayuntamiento de Candelaria («Terrero de lucha canaria de Araya»: «Calle Simón Higuera Mederos, s/n. Araya»), y esa calle pasa a 27 m; el nombre, el de esa página |
+| `terrero-araya-candelaria` | 2026-11-30 | Marcador de Jerome en Google Maps, captura del 30-11-2026 (28.3624849, -16.3956081; «Junto a CEIP Araya, Araya»; «Dirección cercana: Terrero de Lucha Canaria de Araya, 38540 Araya, Santa Cruz de Tenerife»; 9J63+XQR Araya); OpenStreetMap (extracto de Geofabrik del 26-09-2026) pone el centro de su área (area/572107039 «Terrero de Lucha Araya») a 22 m; la dirección, la de la página del Ayuntamiento de Candelaria («Terrero de lucha canaria de Araya»: «Calle Simón Higuera Mederos, s/n. Araya»); el nombre, el de esa página |
 | `terrero-benildofrias-fasnia` | 2026-11-29 | Marcador de Jerome en Google Maps, captura del 29-11-2026 (28.2352883, -16.4393429; «Cerca de Consultorio Local Fasnia, Fasnia»; «Dirección cercana: Campo de Lucha "Benildo Frías", C. Emiliano Diaz Castro, 32, 38570 Fasnia»); en OpenStreetMap no está; el nombre, el de eldiario.es («el terrero Benildo Frías de Fasnia», junio de 2026) |
 | `terrero-canteras-laguna` | 2026-11-26 | Censo de instalaciones deportivas de la isla de Tenerife (Cabildo de Tenerife, datos.tenerife.es, CC BY), instalación 380239013 «Terrero Lucha Las Canteras», dato de 2019; el nombre, el de la página del Club de Lucha Canaria UniVlag (Universidad de La Laguna) |
 | `terrero-cesarrodriguez-arafo` | 2026-11-29 | Marcador de Jerome en Google Maps, captura del 29-11-2026 (28.3343380, -16.4215209; «Dirección cercana: Terrero Lucha Canaria César Rodriguez, Av. Reyes de España, 51, 38550 Arafo»); en OpenStreetMap no está; el nombre, el del programa de las fiestas de Arafo de 2026 («Terrero César Rodríguez», 16-08-2026) y el de las jornadas de los Juegos Cabildo de 2025-26 («César Rodríguez (Arafo)») |
@@ -427,8 +427,8 @@ menos preciso de cada ficha. Es la cuenta entera de los 1062, no un umbral:
 | 2 | ~1,1 km | **29** |
 | 3 | ~110 m | **135** |
 | 4 | ~11 m | **548** |
-| 5 | ~1 m | **54** |
-| 6 | ~10 cm | **265** |
+| 5 | ~1 m | **53** |
+| 6 | ~10 cm | **266** |
 | 7 | ~1 cm | **28** |
 | 15 |  | **1** |
 
