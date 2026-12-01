@@ -10383,7 +10383,7 @@ const places = [
 
   { id:"teresitas", category:"playa", cats:["parking"], name:"Playa Las Teresitas", emoji:"🏝️", color:"#e67e22", lat:28.5097, lng:-16.1847, aguaCalidad:"excelente", aguaCalidadAnio:2025, lifeguard:true, blueFlag:false,
     parking:{ plazas:null, gratis:true, precioHora:null, precioDia:null, precioFecha:null, aviso:{es:"Acceso por la TF-11 desde Santa Cruz. Guagua 910 cada 10-15 min en hora punta: primera sobre las 5:00 y última sobre las 23:00."} },
-    desc:{ es:"La playa urbana más bonita de Tenerife. Arena dorada del Sahara, palmeras y aguas tranquilas. Socorrismo Cruz Roja todo el año." },
+    desc:{ es:"La gran playa de Santa Cruz, junto al pueblo de San Andrés: unos 1,3 km de arena dorada traída del Sahara, abierta en 1973. Palmeras y aguas tranquilas al abrigo del rompeolas. El salvamento lo presta Cruz Roja." },
     cat:{ es:"Playa Icónica" },
     tags:["Arena Sahara","Familiar","Santa Cruz"] },
 
@@ -10398,7 +10398,7 @@ const places = [
     tags:["Arena Negra","Salvaje","Roques","Anaga"] },
 
   { id:"el-medano", category:"playa", name:"El Médano", alias:"Playa El Médano · Playa de Leocadio Machado", emoji:"🪁", color:"#3498db", lat:28.0443, lng:-16.5384, aguaCalidad:"excelente", aguaCalidadAnio:2025, lifeguard:true, blueFlag:false,
-    desc:{ es:"Capital europea del windsurf y kitesurf. Larga playa con vientos constantes y la Montaña Roja. También figura en algunos registros oficiales como Playa de Leocadio Machado." },
+    desc:{ es:"Uno de los grandes sitios del windsurf y el kitesurf: según Turismo de Tenerife, aquí sopla viento unos 300 días al año. Larga playa de arena junto al pueblo, con la Montaña Roja al fondo. También figura en algunos registros oficiales como Playa de Leocadio Machado." },
     cat:{ es:"Playa de Windsurf · Granadilla" },
     tags:["Windsurf","Kitesurf","Montaña Roja"] },
 
@@ -10429,8 +10429,8 @@ const places = [
     cat:{ es:"Pueblo Pesquero · Guía de Isora" },
     tags:["Tranquila","Pescado","Bandera Azul"] },
 
-  { id:"alcala", category:"playa", name:"Playa Alcalá", emoji:"🐟", color:"#006064", lat:28.2006, lng:-16.8286, lifeguard:false, blueFlag:false,
-    desc:{ es:"Pequeña cala de arena negra con aguas muy claras. Pueblo pesquero auténtico. Sin masificación y sin socorrismo." },
+  { id:"alcala", category:"playa", name:"Playa Alcalá", emoji:"🐟", color:"#006064", lat:28.2006, lng:-16.8286, lifeguard:null, blueFlag:false,
+    desc:{ es:"Pequeña cala urbana de arena gris y picón, junto al muelle de los barcos de pesca de Alcalá, en Guía de Isora. Al atardecer se ve La Gomera en el horizonte. Por el paseo marítimo se llega a los charcos de La Jaquita." },
     cat:{ es:"Cala Local · Guía de Isora" },
     tags:["Cala","Arena Negra","Local"] },
 
@@ -10440,7 +10440,7 @@ const places = [
     tags:["Exclusiva","Lujo","Dorada"] },
 
   { id:"arena", category:"playa", name:"Playa La Arena", emoji:"⚫", color:"#455a64", lat:28.229694, lng:-16.841028, aguaCalidad:"excelente", aguaCalidadAnio:2025, lifeguard:true, blueFlag:false,
-    desc:{ es:"Playa de arena negra fina en el casco de Puerto de Santiago, de 140 m de largo y unos 40 de ancho. Bandera Azul desde hace décadas. Una de las zonas menos ventosas y más cálidas de la isla, resguardada del alisio. ⚠️ Pero está abierta a mar abierto: hay corrientes y oleaje de moderado a fuerte con resaca importante. Báñese con precaución y haga caso siempre a la bandera del socorrista. Puestos de salvamento, duchas, lavapiés, aseos y alquiler de hamacas. Rampas y pasarelas de madera para sillas de ruedas y carritos. Vistas a La Gomera y a los Acantilados de Los Gigantes. Parada de guagua La Arena (7232) a pie de playa. La 477 directa desde Costa Adeje empieza sobre las 5:30, y el último regreso desde Los Gigantes sale sobre las 20:40." },
+    desc:{ es:"Playa de arena negra fina en el casco de Puerto de Santiago, de 140 m de largo y unos 40 de ancho. Una de las zonas menos ventosas y más cálidas de la isla, resguardada del alisio. ⚠️ Pero está abierta a mar abierto: hay corrientes y oleaje de moderado a fuerte con resaca importante. Báñese con precaución y haga caso siempre a la bandera del socorrista. Puestos de salvamento, duchas, lavapiés, aseos y alquiler de hamacas. Rampas y pasarelas de madera para sillas de ruedas y carritos. Vistas a La Gomera y a los Acantilados de Los Gigantes. Parada de guagua La Arena (7232) a pie de playa. La 477 directa desde Costa Adeje empieza sobre las 5:30, y el último regreso desde Los Gigantes sale sobre las 20:40." },
     cat:{ es:"Arena Negra · Puerto Santiago" },
     tags:["Arena Negra","Puerto Santiago"] },
 
@@ -11064,7 +11064,7 @@ const places = [
     tags:["Calatrava","Arquitectura","Música","Icónico"] },
 
   { id:"piramides-guimar", category:"museo", name:"Pirámides de Güímar", emoji:"🔺", color:"#f57f17", lat:28.3208, lng:-16.4138,
-    desc:{ es:"Misteriosas pirámides escalonadas descubiertas por Thor Heyerdahl. Museo etnográfico." },
+    desc:{ es:"Seis pirámides escalonadas en Chacona, dentro de un parque etnográfico y jardín botánico. Thor Heyerdahl las relacionó con civilizaciones antiguas; las excavaciones de la Universidad de La Laguna (1991-1998) y los documentos de la época las sitúan en el siglo XIX: majanos, piedras que los agricultores amontonaban al despejar sus tierras. El parque, impulsado por Heyerdahl y el naviero Fred Olsen, abrió en 1998. Abre todos los días de 10:00 a 18:00, salvo el 1 de enero y el 25 de diciembre." },
     cat:{ es:"Arqueología" },
     tags:["Pirámides","Misterio","Heyerdahl","Guanches"] },
 
@@ -13885,7 +13885,7 @@ const places = [
   // ══════════════════════════════════════════════════════════
 
   { id:"ciudad-santa-cruz", category:"ciudad", name:"Santa Cruz de Tenerife", emoji:"🏙️", color:"#1565c0", lat:28.4671, lng:-16.2472,
-    desc:{ es:"Capital de Tenerife y de la provincia. Ciudad vibrante con el famoso Carnaval (2º del mundo), el Auditorio Calatrava, el Parque García Sanabria y la animada calle del Castillo. Puerto de cruceros más activo de Canarias." },
+    desc:{ es:"Capital de Tenerife y de la provincia. Su Carnaval es Fiesta de Interés Turístico Internacional desde 1980. Para ver: el Auditorio de Tenerife, obra de Santiago Calatrava, el Parque García Sanabria y la animada calle del Castillo." },
     cat:{ es:"Capital de Tenerife · 210.000 hab." },
     tags:["Capital","Carnaval","Puerto","Auditorio","Cultura","Compras"] },
 
@@ -13905,12 +13905,12 @@ const places = [
     tags:["Colonial","Flores","Corpus","Balcones","Valle","Histórico"] },
 
   { id:"ciudad-adeje", category:"ciudad", name:"Adeje", emoji:"🏛️", color:"#e65100", lat:28.1221, lng:-16.7338,
-    desc:{ es:"Municipio que alberga la Costa Adeje y el sur turístico. La villa de Adeje tiene un encantador casco antiguo con la iglesia de Santa Úrsula y el Barranco del Infierno. El municipio más visitado de Tenerife." },
+    desc:{ es:"Municipio del suroeste con Costa Adeje, la gran zona de hoteles y playas. Es el municipio de Tenerife que más turistas aloja: más de un tercio de los que se hospedan en la isla. Tierra adentro, la villa de Adeje conserva su casco antiguo, con la iglesia de Santa Úrsula, y de allí sale el sendero del Barranco del Infierno, con reserva y de pago." },
     cat:{ es:"Municipio · Sur de Tenerife" },
     tags:["Turismo","Sur","Costa Adeje","Barranco","Iglesia","Lujo"] },
 
   { id:"ciudad-arona", category:"ciudad", name:"Arona", emoji:"🌴", color:"#2e7d32", lat:28.0999, lng:-16.68,
-    desc:{ es:"Municipio que engloba Los Cristianos y Las Américas. La villa de Arona en las medianías conserva su esencia rural. Jungle Park y las mejores playas del sur hacen de este municipio uno de los más turísticos de la isla." },
+    desc:{ es:"Municipio del sur con Los Cristianos y parte de Playa de las Américas, que comparte con Adeje. La villa de Arona, en las medianías, conserva su esencia rural. Con Jungle Park y las playas de su costa, es, después de Adeje, el municipio de Tenerife que más turistas aloja." },
     cat:{ es:"Municipio · Los Cristianos · Las Américas" },
     tags:["Sur","Turismo","Playas","Los Cristianos"] },
 
@@ -13949,7 +13949,7 @@ const places = [
     tags:["Lujo","5 Estrellas","Siam Park","Playas","Sur","Spa"] },
 
   { id:"nucleo-los-gigantes", category:"municipio", name:"Los Gigantes", emoji:"⛰️", color:"#455a64", lat:28.24564, lng:-16.84014,
-    desc:{ es:"Pueblo enclavado bajo los acantilados más impresionantes de España (hasta 600 m). Puerto marinero con excursiones en barco para ver ballenas y delfines. Playa La Arena de arena negra. Ambiente muy tranquilo y local." },
+    desc:{ es:"Pueblo al pie de los acantilados de Los Gigantes, que forman parte del Parque Rural de Teno: paredes de hasta 600 m que caen a pico al mar. Desde su puerto salen barcos para ver ballenas y delfines, y desde el mar es como mejor se aprecia la altura de los acantilados." },
     cat:{ es:"Puerto · Oeste de Tenerife" },
     tags:["Acantilados","Ballenas","Delfines","Barco","Arena Negra","Oeste"] },
 
@@ -13988,7 +13988,7 @@ const places = [
     tags:["Vino","DO","Guachinches","Norte","Colonial","Acentejo"] },
 
   { id:"ciudad-tegueste", category:"ciudad", name:"Tegueste", emoji:"🌾", color:"#558b2f", lat:28.5228, lng:-16.3379,
-    desc:{ es:"Municipio rural y vinícola entre La Laguna y Anaga. Conserva tradiciones canarias auténticas. Fiestas de San Marcos en abril con danzas y baile mago. Únicos vinos blancos de altitud. Sin costa pero con encanto rural intacto. Bien conectado con La Laguna en guagua." },
+    desc:{ es:"Municipio rural y de viñedos junto al Parque Rural de Anaga, rodeado por el municipio de La Laguna. Es de los pocos de Tenerife sin costa. Su casco histórico es Bien de Interés Cultural desde 1986. A finales de abril o principios de mayo celebra la romería de San Marcos, con carretas, trajes tradicionales y música folclórica." },
     cat:{ es:"Pueblo Rural · Norte" },
     tags:["Rural","Vino","Tradición","San Marcos","Sin Costa","Norte"] },
 
@@ -14008,12 +14008,12 @@ const places = [
     tags:["Vino","Guachinches","Histórico","Guanches","Norte","Acentejo"] },
 
   { id:"ciudad-victoria", category:"ciudad", name:"La Victoria de Acentejo", emoji:"🏞️", color:"#33691e", lat:28.434, lng:-16.4709,
-    desc:{ es:"Pueblo donde los conquistadores se vengaron en 1495. Hoy es comarca tranquila de viñedos, frutales y guachinches familiares. Bosque de pino canario en las medianías. Cantera de tradiciones locales." },
+    desc:{ es:"Su nombre recuerda la victoria de los castellanos sobre los guanches en la segunda batalla de Acentejo, durante la conquista de la isla. Hoy es tierra de viñas y, sobre todo, de guachinches: tascas que abren cada fin de semana y a las que viene gente de toda la isla." },
     cat:{ es:"Pueblo Histórico · Norte" },
     tags:["Histórico","Vino","Tranquilo","Norte","Acentejo","Pinos"] },
 
   { id:"ciudad-santa-ursula", category:"ciudad", name:"Santa Úrsula", emoji:"🌅", color:"#e65100", lat:28.4252, lng:-16.4915,
-    desc:{ es:"Municipio con uno de los miradores más famosos: el Mirador de Humboldt, desde donde Alexander von Humboldt admiró el Valle de La Orotava. Restaurantes con vistas espectaculares y la mejor carne asada de la isla." },
+    desc:{ es:"Municipio del norte entre La Victoria y La Orotava, de costa acantilada. Desde el Mirador de La Quinta se ven los acantilados de Acentejo y el océano. Es uno de los municipios del norte con más guachinches. El Mirador de Humboldt, sobre el Valle de La Orotava, queda a pocos minutos, ya en el término de La Orotava." },
     cat:{ es:"Mirador & Carne · Norte" },
     tags:["Humboldt","Mirador","Carne","Valle","Norte"] },
 
@@ -14058,17 +14058,17 @@ const places = [
     tags:["Golf","Sur","Histórico","Turismo"] },
 
   { id:"ciudad-arico", category:"ciudad", name:"Arico", emoji:"🏜️", color:"#bf360c", lat:28.1657, lng:-16.5009,
-    desc:{ es:"Municipio del sureste, el segundo más extenso de Tenerife después de La Orotava. Paisaje árido, malpaís volcánico y la playa virgen de Los Abrigos. Faro de Punta de Abona. Reserva del cielo, ideal astronomía." },
+    desc:{ es:"Municipio del sureste, el segundo más extenso de Tenerife después de La Orotava. Paisaje de barrancos y volcanes: en lo alto del municipio empezó, el último día de 1704, la erupción de Siete Fuentes. En la costa, Tajao y El Porís, pueblos para bañarse y comer pescado, y el faro de Punta de Abona. Conocido por sus vinos y sus quesos." },
     cat:{ es:"Municipio · Sureste" },
     tags:["Sureste","Árido","Faro","Astronomía","Volcánico","Extenso"] },
 
   { id:"ciudad-fasnia", category:"ciudad", name:"Fasnia", emoji:"🌋", color:"#4e342e", lat:28.2366, lng:-16.4409,
-    desc:{ es:"Pequeño municipio del sureste con paisaje volcánico negro. El Volcán de Fasnia (última erupción 1705) marca la zona. Playas de roca como Los Roques y agua templada todo el año. Muy local, sin turismo masivo." },
+    desc:{ es:"Pequeño municipio rural del sureste, tranquilo y con poco turismo. El volcán de Fasnia entró en erupción en enero de 1705: fue uno de los tres de la erupción de 1704-1705, con Siete Fuentes y Las Arenas (Arafo). En lo alto de la montaña de Fasnia hay una ermita con la Virgen de los Dolores, y en la costa están las formaciones de roca de Los Roques." },
     cat:{ es:"Pueblo Volcánico · Sureste" },
     tags:["Volcánico","Sureste","Local","Tranquilo","Sin Turismo"] },
 
   { id:"ciudad-arafo", category:"ciudad", name:"Arafo", emoji:"🎻", color:"#8d6e63", lat:28.3402, lng:-16.4184,
-    desc:{ es:"Pueblo del Valle de Güímar conocido como 'Villa de la Música' por su tradición musical centenaria. Bandas, charangas y agrupaciones folclóricas. Almendros en flor en febrero, miel artesanal premiada y vino blanco de medianías." },
+    desc:{ es:"Pueblo del Valle de Güímar al que llaman «el Pueblo de la Música», por su larga tradición de bandas y agrupaciones musicales. En sus montes está el volcán de Las Arenas, o de Arafo, que entró en erupción el 2 de febrero de 1705: fue el último de los tres volcanes de la erupción de 1704-1705." },
     cat:{ es:"Villa de la Música · Sureste" },
     tags:["Música","Sureste","Almendros","Miel","Vino","Tradición"] },
 
@@ -14587,7 +14587,7 @@ const places = [
     tags:["Mirador","Los Realejos","Norte","Valle Orotava","Parapente","Aparcamiento"] },
 
   { id:"mir-archipenque", warn:"vertigo", category:"mirador", name:"Mirador de Archipenque", emoji:"🌅", color:"#bf360c", lat:28.2404, lng:-16.837,
-    desc:{ es:"El mirador más impresionante para ver los Acantilados de Los Gigantes. Situado en la carretera TF-454 sobre Puerto de Santiago. Vistas directas a los acantilados de 300-600 m, la Punta de Teno, La Palma y La Gomera en días despejados. Pequeña cafetería y tienda de souvenirs. Parking gratuito. Atardecer espectacular." },
+    desc:{ es:"Mirador en la carretera TF-454, en la bajada hacia Puerto de Santiago. Abajo, el pueblo de Los Gigantes con su puerto deportivo y sus acantilados; en el horizonte, La Gomera, y a la derecha, el faro de la Punta de Teno. Tiene aparcamiento y acceso para sillas de ruedas. Muy bonito al atardecer." },
     cat:{ es:"Mirador · Los Gigantes · Acantilados" },
     tags:["Mirador","Los Gigantes","Acantilados","Oeste","Puesta de Sol","Cafetería","Teno","Santiago del Teide"] },
 
@@ -14768,7 +14768,7 @@ const places = [
     tags:["Guachinche","Los Silos","Noroeste","Remoto","Auténtico","Vino"] },
 
   { id:"casa-del-vino-sauzal", category:"gastronomia", cats:["gastronomia","museo"], name:"Casa del Vino La Baranda (El Sauzal)", emoji:"🍷", color:"#6a1b9a", lat:28.4705, lng:-16.4346,
-    desc:{ es:"Museo del Vino de Tenerife en una casa rural del siglo XVII en El Sauzal. Cubre todas las denominaciones de origen de la isla: Tacoronte-Acentejo, Valle de La Orotava, Ycoden-Daute-Isora, Abona y Valle de Güímar. Cata de vinos y quesos locales a precio reducido. Restaurante con vistas al Teide. Conciertos clásicos en el patio en verano (julio-agosto, martes alternos 20:30h). Adyacente Casa de la Miel. Acceso: bien señalizado desde la salida El Sauzal de la TF-5. Guaguas 101 y 104 desde Puerto de la Cruz y Santa Cruz." },
+    desc:{ es:"La Casa del Vino, en una hacienda canaria del siglo XVII en El Sauzal, dedicada a los vinos y productos de Tenerife. En su sala de catas se prueban vinos de las cinco denominaciones de origen de la isla (Tacoronte-Acentejo, Valle de La Orotava, Ycoden-Daute-Isora, Abona y Valle de Güímar), con miel, quesos y otros productos de la isla. Tiene restaurante, tienda y aparcamiento, y al lado está la Casa de la Miel." },
     cat:{ es:"Museo del Vino · El Sauzal · Norte · Enoturismo" },
     tags:["Casa del Vino","El Sauzal","Vino","Museo","Enoturismo","Cata","DO Tenerife","Norte","Teide"] },
 
@@ -15127,7 +15127,7 @@ const places = [
     tags:["Museo","Carnaval","Santa Cruz","Cultura","Internacional"] },
 
   { id:"casa-carta-valle-guerra", category:"museo", name:"Casa de Carta (Museo de Etnografía)", emoji:"🏛️", color:"#8d6e63", lat:28.5142, lng:-16.3899,
-    desc:{ es:"Casa señorial del siglo XVII, hoy una de las dos sedes del Museo de Historia y Antropología de Tenerife. Arquitectura colonial canaria única. Colecciones de vida rural, trajes y utensilios históricos." },
+    desc:{ es:"Casa señorial canaria del siglo XVIII en Valle de Guerra, hoy una de las dos sedes del Museo de Historia y Antropología de Tenerife. Lleva el nombre del capitán Matías Rodríguez Carta, que la compró en 1726, y abrió como museo en 1987. En sus salas se ven trajes tradicionales y piezas de la cultura popular canaria." },
     cat:{ es:"Museo Etnografía · Valle de Guerra" },
     tags:["Museo","Etnografía","Valle de Guerra","Colonial","Cultura","Norte"] },
 

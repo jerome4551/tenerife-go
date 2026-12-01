@@ -22,7 +22,9 @@
  *     sigue al movil, el Teide se nombra en la mira, arrastrar ajusta y «↺» lo quita; la lista;
  *     la camara; el «atras» cierra primero la hoja y luego la vista; fuera de Tenerife pide un
  *     mirador; un relieve que no llega intacto no pinta nada;
- *   · las rutas: las cuatro; la de Teno con sus avisos de la carretera y del vertigo y el enlace a
+ *   · las rutas: las ocho (las cuatro del principio, en su orden, y desde la nota 90 el vino, el
+ *     sur, la costa este y el oeste, con el aviso del vertigo de Archipenque); la de Teno con sus
+ *     avisos de la carretera y del vertigo y el enlace a
  *     «Antes de salir» (que se abre encima); a OSRM solo van las paradas, nunca la posicion, y
  *     el dibujo se guarda y no se vuelve a pedir; «▶» lee una parada; «Empezar la ruta»: pantalla
  *     encendida, cada parada al llegar, las que se pasan de largo, «Saltar», el final y, en Teno,
@@ -274,7 +276,9 @@ const girar = (p, alpha) => p.evaluate(a => { for (let i = 0; i < 8; i++) window
     const RESEÑAS = { gc: [dms(27, 57, 42.93989), -dms(15, 34, 18.38392)], go: [dms(28, 6, 35.04), -dms(17, 14, 54.06)], lp: [dms(28, 45, 16), -dms(17, 53, 6)], hi: [dms(27, 43, 45.48353), -dms(18, 2, 25.69146)] };
     ok(islas.length === 4 && islas.every(x => RESEÑAS[x.id] && Math.abs(x.lat - RESEÑAS[x.id][0]) < 1e-9 && Math.abs(x.lng - RESEÑAS[x.id][1]) < 1e-9), 'las cimas de las otras islas, en las coordenadas de las reseñas del IGN', islas.map(x => x.id));
     const rutas = await p.evaluate(() => TG_PASE._prueba.rutas.map(r => ({ id: r.id, n: r.paradas.length, P: TG_PASE._prueba.paradasDe(r).map(x => { const d = TG_PASE._prueba.textoLugar(x); return [x.id, !!(d && d.txt.length > 40 && d.lg === 'es')]; }) })));
-    ok(rutas.length === 4 && rutas.every(r => r.P.length === r.n && r.P.every(x => x[1])), 'las cuatro rutas: cada parada es un lugar de la app, con su descripcion para leer', rutas.map(r => r.id + ':' + r.P.filter(x => x[1]).length + '/' + r.n));
+    ok(rutas.map(r => r.id).join() === 'teide,anaga,teno,norte,vino,sur,este,oeste' && rutas.every(r => r.P.length === r.n && r.P.every(x => x[1])), 'las ocho rutas: cada parada es un lugar de la app, con su descripcion para leer', rutas.map(r => r.id + ':' + r.P.filter(x => x[1]).length + '/' + r.n));
+    const avOeste = await p.evaluate(() => TG_PASE._prueba.paradasDe(TG_PASE._prueba.rutas.find(r => r.id === 'oeste')).filter(x => x.warn).map(x => x.id + ':' + x.warn));
+    ok(avOeste.join() === 'mir-archipenque:vertigo', 'el oeste lleva el aviso del vertigo, el del Mirador de Archipenque', avOeste);
     const tes = await p.evaluate(() => TG_PASE._prueba.tesoro.paradas);
     let cerca = [];
     for (let i = 0; i < tes.length; i++) for (let j = i + 1; j < tes.length; j++) { const d = await p.evaluate(([a, c]) => TG_PASE._prueba.distGC(a, c), [tes[i], tes[j]]); if (d < 150) cerca.push(tes[i].id + '-' + tes[j].id + ' ' + Math.round(d)); }
@@ -374,7 +378,7 @@ const girar = (p, alpha) => p.evaluate(a => { for (let i = 0; i < 8; i++) window
     ok(!errores.length, 'sin errores de pagina', errores.slice(0, 3));
     await ctx.close();
     for (const [hash, que, comprobar] of [['#pase', 'el «Pase»', () => document.getElementById('pase-titulo').textContent === 'Pase de viaje'],
-                                         ['#pase-rutas', 'las rutas', () => document.querySelectorAll('.pase-ruta-item').length === 4],
+                                         ['#pase-rutas', 'las rutas', () => document.querySelectorAll('.pase-ruta-item').length === 8],
                                          ['#pase-tesoro', 'la busqueda', () => !!document.querySelector('.pase-pista')]]) {
       const a = await abrirApp(b, 'es', { hash, geo: PLAZA });
       await a.p.waitForFunction(() => window.TG_PASE && TG_PASE.abierto(), null, { timeout: 8000 }).catch(() => {});
@@ -462,7 +466,7 @@ const girar = (p, alpha) => p.evaluate(a => { for (let i = 0; i < 8; i++) window
     const { ctx, p, errores } = await abrirApp(b, 'es', { geo: PLAZA });
     await abrirPase(p);
     await p.evaluate(() => document.querySelectorAll('#pase-cuerpo .pase-tarjeta .pase-btn')[1].click()); await p.waitForTimeout(400);
-    ok(await p.evaluate(() => document.querySelectorAll('.pase-ruta-item').length === 4), 'las cuatro rutas');
+    ok(await p.evaluate(() => document.querySelectorAll('.pase-ruta-item').length === 8), 'las ocho rutas');
     await p.evaluate(() => document.querySelectorAll('.pase-ruta-item')[2].click()); await p.waitForTimeout(1200);
     const avisos = await p.evaluate(() => [...document.querySelectorAll('#pase-cuerpo .pase-caja li')].map(x => x.textContent));
     ok(avisos.length === 2 && /Carretera de montaña/.test(avisos.join()) && /acantilados/.test(avisos.join()), 'Teno: los avisos de la carretera y del vertigo, los de sus fichas', avisos);
