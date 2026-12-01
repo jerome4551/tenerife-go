@@ -1082,6 +1082,38 @@
   "calistenia-lasrosas-rosario": {
    "fecha": "2026-11-30",
    "fuente": "Marcador de Jerome en Google Maps, captura del 30-11-2026 (28.4395461, -16.3702961; «Cerca de Centro integral de Formación y Empleo Lomo Pelado, La Esperanza»; «Dirección cercana: Parque Juvenil de Las Rosas, Calle Ronda, 6, 38290 La Esperanza»); no está en el fichero del Cabildo; en OpenStreetMap, el marcador cae dentro de una zona de juegos"
+  },
+  "calistenia-madronal-adeje": {
+   "fecha": "2026-12-01",
+   "fuente": "Marcador de Jerome en Google Maps, captura del 01-12-2026 (28.0956571, -16.7247685; «Dirección cercana: Calistenia El Madroñal, Av. Kurt Konrad Mayer, 33, 38670 Costa Adeje»); no está en el fichero del Cabildo; en OpenStreetMap, el marcador queda a 18 m de una pista deportiva y a 25 m de la calle El Sauce"
+  },
+  "deporte-valle-san-lorenzo-kenguru": {
+   "fecha": "2026-12-01",
+   "fuente": "Cabildo de Tenerife, datos abiertos: «Centros deportivos y de ocio en Tenerife» (CC BY; el portal lo da actualizado el 31-05-2026; leído el 01-12-2026): «Parque calistenia», Zona Recreativa El Almendro, s/n, 38626 Arona, referencia «Valle San Lorenzo» (28.09103436, -16.64902071; dado de alta el 24-10-2023); en OpenStreetMap cae dentro de un parque, a 28 m del punto del parque El Almendro. El punto que tenía la ficha (28.091, -16.649, de mayo, sin fuente) quedaba a 4 m"
+  },
+  "calistenia-arenales-arona": {
+   "fecha": "2026-12-01",
+   "fuente": "Cabildo de Tenerife, datos abiertos: «Centros deportivos y de ocio en Tenerife» (CC BY; el portal lo da actualizado el 31-05-2026; leído el 01-12-2026): «Parque calistenia», Calle Arenales, s/n, 38650 Arona (28.06036646, -16.72409066; dado de alta el 24-10-2023); en OpenStreetMap cae dentro de un parque, a 48 m de la calle Arenales"
+  },
+  "calistenia-lasrosas-arona": {
+   "fecha": "2026-12-01",
+   "fuente": "Marcador de Jerome en Google Maps, captura del 01-12-2026 (28.0199253, -16.6541456; «Junto a Parque Urbano de las Rosas Calistenia, Arona»; «Dirección cercana: Parque Urbano de las Rosas Calistenia, C. Cefeo, 4, 38631 Arona»); no está en el fichero del Cabildo; en OpenStreetMap, el marcador cae dentro de un parque. El Ayuntamiento inauguró el parque urbano de Las Rosas el 18-03-2022, con un sector de actividad física con calistenia (Diario de Avisos, «Cuatro parques en uno en Las Rosas», 03-2022; El Día)"
+  },
+  "calistenia-puerto-sanmiguel": {
+   "fecha": "2026-12-01",
+   "fuente": "Cabildo de Tenerife, datos abiertos: «Centros deportivos y de ocio en Tenerife» (CC BY; el portal lo da actualizado el 31-05-2026; leído el 01-12-2026): «Parque calistenia», zona Puerto de San Miguel, s/n, 38639, referencia «Amarilla Golf» (28.02197436, -16.61147499; dado de alta el 02-11-2023). El fichero lo pone en Arona, pero el punto cae en San Miguel de Abona (por el polígono del municipio); en OpenStreetMap, junto al paseo de la costa"
+  },
+  "calistenia-medano-granadilla": {
+   "fecha": "2026-12-01",
+   "fuente": "Cabildo de Tenerife, datos abiertos: «Centros deportivos y de ocio en Tenerife» (CC BY; el portal lo da actualizado el 31-05-2026; leído el 01-12-2026): «Parque calistenia», Plaza de Galicia, s/n, 38612 Granadilla de Abona, referencia «El Medano» (28.04631515, -16.53601192; dado de alta el 24-10-2023); en OpenStreetMap cae dentro de un parque con zona de juegos, a 25 m del punto de la plaza de Galicia. El Ayuntamiento lo anunció en 2021 (Tenerife Weekly, 24-10-2021: un parque de calistenia en la plaza Galicia)"
+  },
+  "calistenia-abrigos-granadilla": {
+   "fecha": "2026-12-01",
+   "fuente": "Cabildo de Tenerife, datos abiertos: «Centros deportivos y de ocio en Tenerife» (CC BY; el portal lo da actualizado el 31-05-2026; leído el 01-12-2026): «Parque calistenia», Calle La Gaviota, s/n, 38618 Granadilla de Abona, referencia «Los Abrigos» (28.03109349, -16.59269149; dado de alta el 02-11-2023); en OpenStreetMap, a 9 m de una pista deportiva. que.es (20-02-2019): un circuito de workout y un parque de calistenia en Los Abrigos, junto al polideportivo"
+  },
+  "deporte-san-isidro-zona": {
+   "fecha": "2026-12-01",
+   "fuente": "Cabildo de Tenerife, datos abiertos: «Centros deportivos y de ocio en Tenerife» (CC BY; el portal lo da actualizado el 31-05-2026; leído el 01-12-2026): «Parque calistenia», Avenida Santa Cruz, 32, 38611 Granadilla de Abona, referencia «San Isidro» (28.08151372, -16.56141722; dado de alta el 24-10-2023); en OpenStreetMap, a 13 m del paseo de Cha Joaquina. El Ayuntamiento lo anunció en 2021 en el parque Cha Joaquina (Tenerife Weekly, 24-10-2021). El punto que tenía la ficha (28.0815, -16.5614, de mayo, sin fuente) quedaba a 2 m"
   }
  },
  "areas": {
@@ -1225,9 +1257,6 @@
   },
   "acc-paseo-garachico": {
    "motivo": "Paseo costero: un recorrido."
-  },
-  "deporte-costa-adeje-paseo": {
-   "motivo": "Paseo maritimo con aparatos repartidos a lo largo."
   },
   "kayak-punta-teno": {
    "motivo": "Tramo de costa, no un embarcadero concreto."

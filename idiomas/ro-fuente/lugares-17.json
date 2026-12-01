@@ -1,0 +1,119 @@
+{
+ "_": "Rumano (ro) de los parques de calistenia del mapa (bloque 6b de «Su deporte», nota 86): los del sur (Adeje, Arona, San Miguel de Abona y Granadilla de Abona), al final de places[]; dos son de mayo, con su id, y su ficha de antes sale de lugares-2.json. Cada texto lleva el castellano que traduce. Lo monta tools/lugares_traduccion.js en idiomas/ro.json cuando todos los trozos casen con index.html.",
+ "idioma": "ro",
+ "fichero": "idiomas/ro.json",
+ "filas": [
+  {
+   "tabla": "places",
+   "clave": "calistenia-madronal-adeje.desc",
+   "es": "Parque de calistenia al aire libre en Adeje, con barras para entrenar con el propio peso.",
+   "forma": "texto",
+   "ro": "Parc de calistenie în aer liber în Adeje, cu bare pentru antrenament cu greutatea propriului corp."
+  },
+  {
+   "tabla": "places",
+   "clave": "calistenia-madronal-adeje.cat",
+   "es": "Parques de calistenia · Adeje",
+   "forma": "texto",
+   "ro": "Parcuri de calistenie · Adeje"
+  },
+  {
+   "tabla": "places",
+   "clave": "deporte-valle-san-lorenzo-kenguru.desc",
+   "es": "Parque de calistenia al aire libre en Valle San Lorenzo, con barras para entrenar con el propio peso.",
+   "forma": "texto",
+   "ro": "Parc de calistenie în aer liber în Valle San Lorenzo, cu bare pentru antrenament cu greutatea propriului corp."
+  },
+  {
+   "tabla": "places",
+   "clave": "deporte-valle-san-lorenzo-kenguru.cat",
+   "es": "Parques de calistenia · Valle San Lorenzo",
+   "forma": "texto",
+   "ro": "Parcuri de calistenie · Valle San Lorenzo"
+  },
+  {
+   "tabla": "places",
+   "clave": "calistenia-arenales-arona.desc",
+   "es": "Parque de calistenia al aire libre en Arona, con barras para entrenar con el propio peso.",
+   "forma": "texto",
+   "ro": "Parc de calistenie în aer liber în Arona, cu bare pentru antrenament cu greutatea propriului corp."
+  },
+  {
+   "tabla": "places",
+   "clave": "calistenia-arenales-arona.cat",
+   "es": "Parques de calistenia · Arona",
+   "forma": "texto",
+   "ro": "Parcuri de calistenie · Arona"
+  },
+  {
+   "tabla": "places",
+   "clave": "calistenia-lasrosas-arona.desc",
+   "es": "Parque de calistenia al aire libre en Arona, con barras para entrenar con el propio peso.",
+   "forma": "texto",
+   "ro": "Parc de calistenie în aer liber în Arona, cu bare pentru antrenament cu greutatea propriului corp."
+  },
+  {
+   "tabla": "places",
+   "clave": "calistenia-lasrosas-arona.cat",
+   "es": "Parques de calistenia · Arona",
+   "forma": "texto",
+   "ro": "Parcuri de calistenie · Arona"
+  },
+  {
+   "tabla": "places",
+   "clave": "calistenia-puerto-sanmiguel.desc",
+   "es": "Parque de calistenia al aire libre en San Miguel de Abona, con barras para entrenar con el propio peso.",
+   "forma": "texto",
+   "ro": "Parc de calistenie în aer liber în San Miguel de Abona, cu bare pentru antrenament cu greutatea propriului corp."
+  },
+  {
+   "tabla": "places",
+   "clave": "calistenia-puerto-sanmiguel.cat",
+   "es": "Parques de calistenia · San Miguel de Abona",
+   "forma": "texto",
+   "ro": "Parcuri de calistenie · San Miguel de Abona"
+  },
+  {
+   "tabla": "places",
+   "clave": "calistenia-medano-granadilla.desc",
+   "es": "Parque de calistenia al aire libre en Granadilla de Abona, con barras para entrenar con el propio peso.",
+   "forma": "texto",
+   "ro": "Parc de calistenie în aer liber în Granadilla de Abona, cu bare pentru antrenament cu greutatea propriului corp."
+  },
+  {
+   "tabla": "places",
+   "clave": "calistenia-medano-granadilla.cat",
+   "es": "Parques de calistenia · Granadilla de Abona",
+   "forma": "texto",
+   "ro": "Parcuri de calistenie · Granadilla de Abona"
+  },
+  {
+   "tabla": "places",
+   "clave": "calistenia-abrigos-granadilla.desc",
+   "es": "Parque de calistenia al aire libre en Granadilla de Abona, con barras para entrenar con el propio peso.",
+   "forma": "texto",
+   "ro": "Parc de calistenie în aer liber în Granadilla de Abona, cu bare pentru antrenament cu greutatea propriului corp."
+  },
+  {
+   "tabla": "places",
+   "clave": "calistenia-abrigos-granadilla.cat",
+   "es": "Parques de calistenia · Granadilla de Abona",
+   "forma": "texto",
+   "ro": "Parcuri de calistenie · Granadilla de Abona"
+  },
+  {
+   "tabla": "places",
+   "clave": "deporte-san-isidro-zona.desc",
+   "es": "Parque de calistenia al aire libre en Granadilla de Abona, con barras para entrenar con el propio peso.",
+   "forma": "texto",
+   "ro": "Parc de calistenie în aer liber în Granadilla de Abona, cu bare pentru antrenament cu greutatea propriului corp."
+  },
+  {
+   "tabla": "places",
+   "clave": "deporte-san-isidro-zona.cat",
+   "es": "Parques de calistenia · Granadilla de Abona",
+   "forma": "texto",
+   "ro": "Parcuri de calistenie · Granadilla de Abona"
+  }
+ ]
+}

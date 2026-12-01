@@ -187,14 +187,6 @@
   "desc": "Plaża El Médano oferuje bezpłatne obiekty sportowe wyjątkowe na Teneryfie: boiska do siatkówki plażowej, strefę piłki plażowej, kosze do koszykówki i miejsce do kalisteniki przy promenadzie. Stolica windsurfingu i kitesurfingu na Teneryfie. Promenada jest jedną z najbardziej gwarnych na południu, z młodą i sportową atmosferą. Wszystko na wolnym powietrzu i bezpłatnie.",
   "cat": "Sport plażowy · El Médano · Południe"
  },
- "deporte-costa-adeje-paseo": {
-  "desc": "Promenada Costa Adeje ma plenerowe strefy kalisteniki i fitnessu między Playa del Duque a Playa Fañabé. Drążki do podciągania, poręcze, niskie drążki i zewnętrzne maszyny siłowe zamontowane przez urząd gminy Adeje. Bezpłatnie i całodobowo. Widok na morze podczas ćwiczeń. Bardzo używane zarówno przez turystów, jak i mieszkańców.",
-  "cat": "Fitness · Kalistenika · Costa Adeje"
- },
- "deporte-los-cristianos-paseo": {
-  "desc": "Promenada Los Cristianos ma plenerową strefę kalisteniki z drążkami do podciągania, poręczami i sprzętem do street workoutu zamontowanym przy plaży. Bezpośredni widok na morze i port. Całkowicie bezpłatnie. Dostępne całą dobę. Bardzo uczęszczana wcześnie rano i o zmierzchu. Otoczenie plaży czyni z niej jedną z siłowni plenerowych o najlepszej atmosferze na Teneryfie.",
-  "cat": "Street workout · Los Cristianos"
- },
  "deporte-puerto-cruz-piscina": {
   "desc": "Puerto de la Cruz ma plenerową strefę biegania i fitnessu wzdłuż nadmorskiej promenady przy basenach Lago Martiánez. Bezpłatna przestrzeń do ćwiczeń na zewnątrz z widokiem na Atlantyk. Nadmorska promenada Puerto de la Cruz jest jedną z najpiękniejszych na północy do uprawiania sportu o wschodzie słońca. Drążki do kalisteniki w obrębie nadmorskiego parku.",
   "cat": "Bieganie · Kalistenika · Puerto de la Cruz"
@@ -202,10 +194,6 @@
  "deporte-orotava-parque": {
   "desc": "La Orotava ma bezpłatne plenerowe strefy sportowe w kilku punktach gminy: boiska do futsalu i koszykówki w parku Ranilla, drążki do kalisteniki w parku gminnym i miejsce do swobodnego treningu. Wstęp bezpłatny. Gmina inwestuje w publiczne obiekty sportowe dla mieszkańców i odwiedzających.",
   "cat": "Sport publiczny · La Orotava"
- },
- "deporte-san-isidro-zona": {
-  "desc": "San Isidro (Granadilla de Abona) ma bezpłatną publiczną strefę sportową z plenerowymi boiskami do futsalu i strefą kalisteniki w parku gminnym. Bardzo używana przez mieszkańców. Spokojna i autentyczna część południa, z dala od masowej turystyki. Rodzinna, sąsiedzka atmosfera. Wstęp wolny przez cały dzień.",
-  "cat": "Sport publiczny · San Isidro · Południe"
  },
  "deporte-candelaria-paseo": {
   "desc": "Promenada Candelarii ma plenerową strefę kalisteniki i pas do biegania nad samym morzem, z widokiem na Bazylikę Matki Bożej z Candelarii. Drążki zamontowane przez urząd gminy. Całkowicie bezpłatnie. Otoczenie jest spektakularne: czarny piasek wulkaniczny, posągi guanczów i Atlantyk. Idealne na sesję sportu z historią i krajobrazem.",
@@ -246,10 +234,6 @@
  "deporte-pista-multideporte-tacoronte": {
   "desc": "Ogólnodostępne boisko wielofunkcyjne w Tacoronte, zamontowane przez Cabildo de Tenerife w 2024 roku w ramach Wyspiarskiego Planu Infrastruktury Sportowej („Tenerife Saludable”). Z atestem do koszykówki, siatkówki, piłki ręcznej, futsalu i badmintona. Do swobodnego użytku bez rezerwacji, dla każdego wieku. Tacoronte to winiarska gmina północy, znana z win DO Tacoronte-Acentejo. To boisko dołącza do obiektów sportowych gminy.",
   "cat": "Wielofunkcyjne · Tacoronte · Północ"
- },
- "deporte-valle-san-lorenzo-kenguru": {
-  "desc": "Park kalisteniki Kenguru Pro w Valle San Lorenzo, gmina Arona (kod 38626). Dobrze wyposażony do treningu na wolnym powietrzu, ze swobodną atmosferą i cieniem. Poidełko w pobliżu. Poziom średniozaawansowany. Stałe miejsce spotkań społeczności street workoutu z południa wyspy. Bezpłatny i otwarty przez cały dzień.",
-  "cat": "Kalistenika Kenguru Pro · Valle San Lorenzo"
  },
  "bici-bc1-inicio": {
   "desc": "Punkt startowy oficjalnej trasy rowerowej BC-1 Cabildo, najdłuższej na Teneryfie (84,8 km). Zaczyna się w La Esperanza i przecina północ ze wschodu na zachód przez wiecznie zielone lasy, bory sosnowe i masyw Teno. Oznakowana na pomarańczowo. Wskaźnik IBP: 120 (wysoki). Tylko dla rowerzystów w dobrej formie i z doświadczeniem. Kask obowiązkowy.",

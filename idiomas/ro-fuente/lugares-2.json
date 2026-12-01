@@ -2021,34 +2021,6 @@
   },
   {
    "tabla": "places",
-   "clave": "deporte-costa-adeje-paseo.desc",
-   "es": "El paseo marítimo de Costa Adeje cuenta con zonas de calistenia y fitness al aire libre entre Playa del Duque y Playa Fañabé. Barras de dominadas, paralelas, barras bajas y máquinas de musculación exterior instaladas por el ayuntamiento de Adeje. Gratuito y abierto las 24h. Vista al mar mientras hace deporte. Muy usado tanto por turistas como por residentes.",
-   "forma": "texto",
-   "ro": "Promenada din Costa Adeje are zone de calistenie și fitness în aer liber între Playa del Duque și Playa Fañabé. Bare de tracțiuni, paralele, bare joase și aparate de forță pentru exterior, montate de primăria din Adeje. Gratuit și deschis 24h. Faceți sport cu priveliște spre mare. Foarte folosit atât de turiști, cât și de localnici."
-  },
-  {
-   "tabla": "places",
-   "clave": "deporte-costa-adeje-paseo.cat",
-   "es": "Fitness · Calistenia · Costa Adeje",
-   "forma": "texto",
-   "ro": "Fitness · Calistenie · Costa Adeje"
-  },
-  {
-   "tabla": "places",
-   "clave": "deporte-los-cristianos-paseo.desc",
-   "es": "El paseo marítimo de Los Cristianos incluye una zona de calistenia outdoor con barras de dominadas, fondos y equipamiento de street workout instalado junto a la playa. Vista directa al mar y al puerto. Totalmente gratuito. Disponible las 24h. Muy concurrido por la mañana temprano y al atardecer. El entorno de playa lo convierte en uno de los gimnasios al aire libre con mejor ambiente de Tenerife.",
-   "forma": "texto",
-   "ro": "Promenada din Los Cristianos are o zonă de calistenie în aer liber, cu bare de tracțiuni, paralele pentru flotări și echipamente de street workout montate lângă plajă. Priveliște directă spre mare și spre port. Complet gratuit. Disponibil 24h. Foarte frecventat dimineața devreme și la apus. Cadrul de plajă face din acest loc una dintre sălile de sport în aer liber cu cea mai bună atmosferă din Tenerife."
-  },
-  {
-   "tabla": "places",
-   "clave": "deporte-los-cristianos-paseo.cat",
-   "es": "Street Workout · Los Cristianos",
-   "forma": "texto",
-   "ro": "Street Workout · Los Cristianos"
-  },
-  {
-   "tabla": "places",
    "clave": "deporte-puerto-cruz-piscina.desc",
    "es": "Puerto de la Cruz cuenta con zona de running y fitness al aire libre a lo largo de su paseo costero junto a las piscinas de Lago Martiánez. Espacio para ejercicio exterior gratuito con vistas al Atlántico. El paseo costero de Puerto de la Cruz es uno de los más bonitos del norte para hacer deporte al amanecer. Barras de calistenia en el entorno del parque costero.",
    "forma": "texto",
@@ -2074,20 +2046,6 @@
    "es": "Deporte Público · La Orotava",
    "forma": "texto",
    "ro": "Sport în aer liber · La Orotava"
-  },
-  {
-   "tabla": "places",
-   "clave": "deporte-san-isidro-zona.desc",
-   "es": "San Isidro (Granadilla de Abona) cuenta con zona deportiva pública gratuita con pistas de fútbol sala outdoor y zona de calistenia en el parque municipal. Muy utilizada por residentes locales. Zona del sur tranquila y auténtica alejada del turismo masivo. Ambiente familiar y vecinal. Acceso libre todo el día.",
-   "forma": "texto",
-   "ro": "San Isidro (Granadilla de Abona) are o zonă de sport publică și gratuită, cu terenuri de futsal în aer liber și o zonă de calistenie în parcul municipal. Foarte folosită de localnici. O zonă liniștită și autentică din sud, departe de turismul de masă. Atmosferă familială, de cartier. Acces liber toată ziua."
-  },
-  {
-   "tabla": "places",
-   "clave": "deporte-san-isidro-zona.cat",
-   "es": "Deporte Público · San Isidro · Sur",
-   "forma": "texto",
-   "ro": "Sport în aer liber · San Isidro · Sud"
   },
   {
    "tabla": "places",
@@ -2228,20 +2186,6 @@
    "es": "Multideporte · Tacoronte · Norte",
    "forma": "texto",
    "ro": "Multisport · Tacoronte · Nord"
-  },
-  {
-   "tabla": "places",
-   "clave": "deporte-valle-san-lorenzo-kenguru.desc",
-   "es": "Parque de calistenia Kenguru Pro en Valle San Lorenzo, municipio de Arona (CP 38626). Bien equipado para entrenamiento al aire libre, con ambiente relajado y con sombra. Fuente de agua cercana. Nivel intermedio. Punto de encuentro habitual para la comunidad de street workout del sur de la isla. Gratuito y abierto todo el día.",
-   "forma": "texto",
-   "ro": "Parc de calistenie Kenguru Pro în Valle San Lorenzo, municipalitatea Arona (CP 38626). Bine echipat pentru antrenament în aer liber, cu o atmosferă relaxată și cu umbră. Cișmea în apropiere. Nivel intermediar. Punct de întâlnire obișnuit pentru comunitatea de street workout din sudul insulei. Gratuit și deschis toată ziua."
-  },
-  {
-   "tabla": "places",
-   "clave": "deporte-valle-san-lorenzo-kenguru.cat",
-   "es": "Calistenia Kenguru Pro · Valle San Lorenzo",
-   "forma": "texto",
-   "ro": "Calistenie Kenguru Pro · Valle San Lorenzo"
   },
   {
    "tabla": "places",

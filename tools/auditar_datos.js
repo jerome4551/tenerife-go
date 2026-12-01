@@ -228,8 +228,12 @@ console.log('\n=== lugares ===');
    1062 -> 1063 el 1 de diciembre de 2026: el bloque 6a (nota 82), la calistenia del área metropolitana:
    cinco parques nuevos (Las Indias, Taco, El Paso, Tegueste y Las Rosas) y cuatro de «Deporte al aire
    libre» fuera (un duplicado de La Granja, Chimisay y dos sin fuente: la zona de fitness del García
-   Sanabria y el «Parque Las Avenidas»). */
-debe('lugares', PLACES.length, PLACES.length === 1063);
+   Sanabria y el «Parque Las Avenidas»).
+   1063 -> 1067 el 1 de diciembre de 2026: el bloque 6b (nota 86), la calistenia del sur: seis parques
+   nuevos (El Madroñal, Las Américas, Las Rosas, el Puerto de San Miguel, El Médano y Los Abrigos) y
+   dos de «Deporte al aire libre» fuera (la zona de fitness del paseo de Costa Adeje, sin fuente, y la
+   de Los Cristianos, que no entra entre los tres de Arona). */
+debe('lugares', PLACES.length, PLACES.length === 1067);
 /* Y el resumen de arriba de AUDITORIA-FINAL.md («# 1 · Qué hay»): decia 787
    con 980 en el mapa (17 de octubre de 2026). Ahora se coteja aqui. */
 {
