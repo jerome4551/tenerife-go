@@ -449,6 +449,10 @@
     '#hz-vista .hz-chip{pointer-events:auto;min-height:32px;padding:5px 11px;border-radius:999px;font:inherit;font-size:.78rem;font-weight:700;',
     'border:1px solid rgba(255,255,255,.16);background:rgba(15,17,23,.66);color:#f0ece4;font-variant-numeric:tabular-nums;}',
     '#hz-vista button.hz-chip{cursor:pointer;}',
+    '#hz-vista .hz-chips-fila{display:flex;align-items:center;gap:6px;}',
+    '#hz-vista .hz-chip.hz-como{width:32px;height:32px;padding:0;border-radius:50%;font-size:.95rem;color:#8FD3FF;border-color:rgba(143,211,255,.55);}',
+    '#hz-vista .hz-hoja .pase-como-lista{padding:0 2px 2px 22px;}',
+    '#hz-vista .hz-hoja .pase-como-nota{padding:0 2px;}',
     '#hz-vista .hz-chip[hidden]{display:none;}',
     '#hz-vista .hz-lectura{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom,0px));',
     'width:min(560px,calc(100% - 20px));padding:10px 14px 9px;border-radius:16px;text-align:center;pointer-events:none;',
@@ -529,7 +533,12 @@
     var cModo = el('div', 'hz-chip'); cModo.hidden = true;
     var cAjuste = el('button', 'hz-chip'); cAjuste.type = 'button'; cAjuste.hidden = true;
     cAjuste.addEventListener('click', function () { VI.ajuste = 0; pintarChips(); pedirCuadro(); });
-    chips.appendChild(cRumbo); chips.appendChild(cModo); chips.appendChild(cAjuste);
+    /* «?»: «Cómo funciona», la leyenda de este modo (1 de diciembre de 2026: abrirComo, abajo). Va a la
+       izquierda del rumbo, en su misma fila: la columna no crece hacia abajo, donde salen los avisos */
+    var cComo = el('button', 'hz-chip hz-como', '?'); cComo.type = 'button';
+    cComo.addEventListener('click', function () { abrirComo(); });
+    var filaChips = el('div', 'hz-chips-fila'); filaChips.appendChild(cComo); filaChips.appendChild(cRumbo);
+    chips.appendChild(filaChips); chips.appendChild(cModo); chips.appendChild(cAjuste);
     fila2.appendChild(desde); fila2.appendChild(chips);
     d.appendChild(fila2);
     var obj = el('div', 'hz-obj'); obj.hidden = true;
@@ -554,7 +563,7 @@
     document.body.appendChild(d);
     VI = {
       d: d, cv: cv, g: cv.getContext('2d'), video: video, tit: tit, bx: bx, bcam: bcam, blis: blis, desde: desde, desdeE: desdeE, desdeN: desdeN,
-      cRumbo: cRumbo, cModo: cModo, cAjuste: cAjuste, objEl: obj, objN: objN, objX: objX, lectN: lectN, lectS: lectS, lect: lect,
+      cRumbo: cRumbo, cModo: cModo, cAjuste: cAjuste, cComo: cComo, objEl: obj, objN: objN, objX: objX, lectN: lectN, lectS: lectS, lect: lect,
       aviso: aviso, estado: estado, estT: estT, barra: barra, barraI: barraI, acc: acc,
       hoja: hoja, hojaT: hojaT, hojaX: hojaX, hojaC: hojaC, hojaTipo: null, hojaHist: false,
       V: { az: 0, alt: 0, fov: 60, camara: false, sensores: false, base: null },
@@ -577,6 +586,8 @@
     VI.desdeN.textContent = VI.origen ? (VI.origen.tipo === 'pos' ? t('hzMiPos') : VI.origen.nombre()) : t('hzMiPos');
     VI.desde.setAttribute('aria-label', t('hzDesde') + ': ' + VI.desdeN.textContent + '. ' + t('hzElegir'));
     VI.cAjuste.setAttribute('aria-label', t('hzQuitarAjuste'));
+    VI.cComo.hidden = !hayComo();
+    if (hayComo()) VI.cComo.setAttribute('aria-label', TG_PASE.texto('paseComo'));
     VI.objX.setAttribute('aria-label', t('hzDejar'));
     VI.hojaX.setAttribute('aria-label', cerrarTxt());
     pintarChips();
@@ -761,6 +772,16 @@
     c.appendChild(f);
     c.appendChild(el('p', 'hz-nota', t('hzNombresOsm')));
     c.appendChild(el('p', 'hz-nota', t('hzIslasFuente')));
+    try { VI.hojaT.focus({ preventScroll: true }); } catch (e) {}
+  }
+  /* «Cómo funciona» (1 de diciembre de 2026): la leyenda de este modo, en la hoja de abajo. Sus
+     filas viven en modulos/pase.js (PASE_UI, paseComoHz…), que esta cargado siempre que esto se
+     abre (se abre desde el «Pase»); si no lo estuviera, el «?» no sale */
+  function hayComo() { return !!(window.TG_PASE && typeof TG_PASE.leyenda === 'function' && typeof TG_PASE.texto === 'function'); }
+  function abrirComo() {
+    if (!VI || !hayComo()) return;
+    var c = abrirHoja('como', TG_PASE.texto('paseComo'));
+    TG_PASE.leyenda('hz', c, true);
     try { VI.hojaT.focus({ preventScroll: true }); } catch (e) {}
   }
   /* con brujula, una flecha lleva hasta el; sin ella, la vista gira hasta el */
@@ -1212,7 +1233,7 @@
   }
   window.addEventListener('popstate', alAtras);
   document.addEventListener('keydown', alTeclado);
-  try { TG_IDIOMA.registrar('«¿Qué estoy viendo?»', function () { if (VI) { textos(); if (VI.R && VI.origen) prepararYCalcular(null); } }); } catch (e) {}
+  try { TG_IDIOMA.registrar('«¿Qué estoy viendo?»', function () { if (VI) { textos(); if (VI.hojaTipo === 'como') abrirComo(); if (VI.R && VI.origen) prepararYCalcular(null); } }); } catch (e) {}
 
   /* Para modulos/pase.js y para tools/probar_pase.js */
   window.TG_HORIZONTE = {

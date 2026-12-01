@@ -26,7 +26,16 @@
  *     «Antes de salir» (que se abre encima); a OSRM solo van las paradas, nunca la posicion, y
  *     el dibujo se guarda y no se vuelve a pedir; «▶» lee una parada; «Empezar la ruta»: pantalla
  *     encendida, cada parada al llegar, las que se pasan de largo, «Saltar», el final y, en Teno,
- *     el paso a la busqueda del tesoro; sin permiso de ubicacion lo dice;
+ *     el paso a la busqueda del tesoro; sin permiso de ubicacion lo dice, y «Estoy aquí» y
+ *     «Saltar» sirven para ir sin ella (tambien empezando por la otra punta);
+ *   · (1 de diciembre de 2026) en los dos sentidos y en cualquier orden: el Teide desde el sur
+ *     (Vilaflor primero) no acaba al empezar; el norte empezado en el Puerto de la Cruz no pierde
+ *     las cuatro primeras; Teno al reves no dice «Ya está en Garachico» en Santiago del Teide;
+ *     un movil sin Wake Lock no promete la pantalla encendida; las dos puntas, con «Cómo llegar»;
+ *   · «Cómo funciona», la leyenda de los tres modos: en las tablas, y que cada boton que cita es
+ *     el de verdad en los once idiomas; en cada idioma, en la tarjeta de cada modo, arriba de las
+ *     rutas y en la busqueda (abiertas, caben y no queda castellano) y el «?» de «¿Qué estoy
+ *     viendo?», que la abre en su hoja;
  *   · la busqueda: lejos, lo dice y ofrece como llegar; con el GPS fino, cada sitio se encuentra
  *     al llegar y con el GPS grueso no; «Estoy aquí» lejos dice cuanto falta; «Me rindo» lo dice
  *     y ofrece el camino a pie; lo encontrado sigue al volver a abrir la app; «Empezar de nuevo»
@@ -49,12 +58,15 @@ const ANDROID = 'Mozilla/5.0 (Linux; Android 15; SM-S921B) AppleWebKit/537.36 (K
 /* lo que no puede quedar en castellano en otro idioma */
 const CASTELLANO = ['Pase de viaje', 'Gratis por ahora', 'Rutas en coche', 'Búsqueda del tesoro', '¿Qué estoy viendo?', 'Empezar la ruta', 'Cómo llegar',
   'Quien conduce', 'Próxima parada', 'Pista 1 de', 'Una ayuda', 'Me rindo', 'Estoy aquí', 'Mi posición', 'Lo que se ve', 'Arrastre para girar',
-  'Calculando', 'Esperando', 'paradas', 'En esta ruta', 'Se juega a pie'];
+  'Calculando', 'Esperando', 'paradas', 'En esta ruta', 'Se juega a pie',
+  /* «Cómo funciona» (1 de diciembre de 2026), que se lee abierta */
+  'Cómo funciona', 'dos sentidos', 'Antes de arrancar', 'giro a giro', 'Lo encontrado se guarda', 'Si los nombres no cuadran'];
 /* textos que pueden ser iguales al castellano: nombres propios, unidades y marcas */
 const IGUALES = /^(paseRuta_anaga|paseTesoroDonde|paseKm|paseM|paseDur|paseDurMin|hzKm|hzM|hzTeide|hzIsla_(gc|go|lp|hi)|hzRumbo[A-Z]+|hzTipoCima|hzA|paseA)$/;
 const PLAZA = { latitude: 28.4682, longitude: -16.2546, accuracy: 20 };          /* Plaza de España, Santa Cruz */
 const HUMBOLDT = { latitude: 28.4078, longitude: -16.5072, accuracy: 10 };       /* Mirador de Humboldt (su ficha) */
 const MADRID = { latitude: 40.4168, longitude: -3.7038, accuracy: 20 };
+const LOS_CRISTIANOS = { latitude: 28.0506, longitude: -16.7166, accuracy: 20 };   /* el sur, donde duerme casi todo el que viene */
 const SENSORES = ['accelerometer', 'gyroscope', 'magnetometer'];
 
 let fallos = 0, hechos = 0;
@@ -94,7 +106,7 @@ async function abrirApp(b, L, opc) {
   const p = await ctx.newPage();
   const errores = []; p.on('pageerror', e => errores.push(e.message));
   p.osrm = [];
-  await p.addInitScript(([tesoro]) => {
+  await p.addInitScript(([tesoro, sinLock]) => {
     try { localStorage.setItem('tenerife.tour.seen', '99'); localStorage.setItem('tgo_consent', JSON.stringify({ v: 'denied', t: Date.now() })); } catch (e) {}
     if (tesoro) try { localStorage.setItem('tenerife.pase.tesoro', tesoro); } catch (e) {}
     /* la pantalla encendida: se cuenta cuantas veces se pide */
@@ -108,8 +120,9 @@ async function abrirApp(b, L, opc) {
         cancel() { this.speaking = false; }, pause() {}, resume() {}, addEventListener() {}, removeEventListener() {} };
       Object.defineProperty(window, 'speechSynthesis', { configurable: true, value: falsa });
     } catch (e) {}
-    try { Object.defineProperty(navigator, 'wakeLock', { configurable: true, value: { request: () => { window.__despierto++; return Promise.resolve({ release: () => Promise.resolve(), addEventListener() {} }); } } }); } catch (e) {}
-  }, [opc.tesoro || null]);
+    /* sinLock: un movil que no deja tener la pantalla encendida (sin Wake Lock) */
+    try { Object.defineProperty(navigator, 'wakeLock', { configurable: true, value: sinLock ? undefined : { request: () => { window.__despierto++; return Promise.resolve({ release: () => Promise.resolve(), addEventListener() {} }); } } }); } catch (e) {}
+  }, [opc.tesoro || null, !!opc.sinLock]);
   await p.route('**/*', r => {
     const u = r.request().url();
     if (u.startsWith('http://127.0.0.1:' + PUERTO + '/')) {
@@ -180,6 +193,23 @@ const girar = (p, alpha) => p.evaluate(a => { for (let i = 0; i < 8; i++) window
     ok(!huecos.length, 'ningun texto vacio en los once idiomas', huecos.slice(0, 8));
     ok(!marcas.length, 'las mismas {marcas} que el castellano', marcas.slice(0, 8));
     ok(!iguales.length, 'nada igual al castellano salvo nombres propios y unidades', iguales.slice(0, 8));
+    /* «Cómo funciona» (1 de diciembre de 2026): la leyenda de los tres modos, y los botones que cita, por
+       su rotulo de verdad en cada idioma (si un boton cambia de nombre, esto avisa: su fila de la leyenda
+       tambien tiene que cambiar). En los rotulos con {x}, cada trozo de fuera */
+    const como = await p.evaluate(() => TG_PASE._prueba.como);
+    ok(como.hz.pasos.length === 4 && como.hz.nota && como.rutas.pasos.length === 5 && como.tesoro.pasos.length === 5 &&
+       [].concat(como.hz.pasos, [como.hz.nota], como.rutas.pasos, como.tesoro.pasos, ['paseComo']).every(k => t.pase[k]),
+       'la leyenda de los tres modos: 4 pasos y una nota, 5 y 5, todos con su fila', como);
+    const CITA = [['paseComoRutas1', 'pase', 'paseLlegarA'], ['paseComoRutas2', 'pase', 'paseEmpezar'], ['paseComoRutas5', 'pase', 'paseEstoyAqui'],
+      ['paseComoRutas5', 'pase', 'paseSaltar'], ['paseComoRutas5', 'pase', 'paseRepetir'], ['paseComoTesoro3', 'pase', 'paseAyuda'],
+      ['paseComoTesoro3', 'pase', 'paseRendirse'], ['paseComoTesoro4', 'pase', 'paseEstoyAqui'], ['paseComoTesoro5', 'pase', 'paseTesoroOtraVez'],
+      ['paseGpsNo', 'pase', 'paseEstoyAqui'], ['paseGpsNo', 'pase', 'paseSaltar'], ['paseComoHz1', 'hz', 'hzDesde']];
+    const citas = [];
+    for (const [k, tabla, rot] of CITA) for (const L of LANGS) {
+      const trozos = String(t[tabla][rot][L]).split(/\{[a-z]+\}/).map(s => s.trim()).filter(Boolean);
+      if (!trozos.length || !trozos.every(s => t.pase[k][L].includes(s))) citas.push(k + '.' + L + ' sin «' + t[tabla][rot][L] + '»');
+    }
+    ok(!citas.length, 'la leyenda cita cada boton por su rotulo de verdad, en los once idiomas (' + CITA.length * LANGS.length + ' citas)', citas.slice(0, 6));
     const cielo = JSON.parse(fs.readFileSync(path.join(RAIZ, 'datos', 'cielo.json'), 'utf8')).declinacion.anios;
     const decl = await p.evaluate(() => TG_HORIZONTE._prueba.decl);
     ok(JSON.stringify(decl) === JSON.stringify(cielo), 'la declinacion, la de datos/cielo.json (WMM2025)', decl);
@@ -222,6 +252,14 @@ const girar = (p, alpha) => p.evaluate(a => { for (let i = 0; i < 8; i++) window
       if (nombre === 'las rutas') { await p.evaluate(() => document.querySelectorAll('#pase-cuerpo .pase-tarjeta .pase-btn')[1].click()); await p.waitForTimeout(400); }
       if (nombre === 'una ruta') { await p.evaluate(() => document.querySelectorAll('.pase-ruta-item')[2].click()); await p.waitForTimeout(700); }
       if (nombre === 'la busqueda') { await p.goBack(); await p.waitForTimeout(300); await p.goBack(); await p.waitForTimeout(300); await p.evaluate(() => document.querySelectorAll('#pase-cuerpo .pase-tarjeta .pase-btn')[2].click()); await p.waitForTimeout(800); }
+      /* «Cómo funciona»: la de cada modo en el inicio, la de las rutas arriba de la lista y la de la busqueda en ella;
+         se abren todas para medir lo que ocupan y leer lo que dicen */
+      const ESPERA = { 'el «Pase»': [['hz', 4, 1], ['rutas', 5, 0], ['tesoro', 5, 0]], 'las rutas': [['rutas', 5, 0]], 'una ruta': [], 'la busqueda': [['tesoro', 5, 0]] }[nombre];
+      const hay = await p.evaluate(() => [...document.querySelectorAll('#pase-cuerpo details.pase-como')].map(d => { d.open = true;
+        return [d.getAttribute('data-como'), d.querySelectorAll('li').length, d.querySelectorAll('.pase-como-nota').length, d.querySelector('summary').textContent]; }));
+      const titCom = await p.evaluate(() => TG_PASE.filas.paseComo[currentLang]);
+      ok(JSON.stringify(hay.map(x => x.slice(0, 3))) === JSON.stringify(ESPERA) && hay.every(x => x[3] === titCom), L + ': «' + titCom + '» en ' + nombre, hay);
+      await p.waitForTimeout(150);
       for (const ancho of [360, 402]) {
         await p.setViewportSize({ width: ancho, height: 800 });
         const d = await p.evaluate(DESBORDE, '#pase-panel');
@@ -241,6 +279,17 @@ const girar = (p, alpha) => p.evaluate(a => { for (let i = 0; i < 8; i++) window
       const d = await p.evaluate(DESBORDE, '#hz-vista');
       ok(!d.length, L + ': «¿Qué estoy viendo?» cabe a ' + ancho + ' px', d);
     }
+    /* su «?»: la leyenda, en la hoja de abajo, en su idioma; cabe; el «atras» la cierra */
+    await p.tap('#hz-vista .hz-como'); await p.waitForTimeout(300);
+    const hojaComo = await p.evaluate(() => { const h = document.querySelector('#hz-vista .hz-hoja'); return { abierta: !h.hidden, tit: h.querySelector('.hz-hoja-t').textContent, li: [...h.querySelectorAll('.pase-como-lista li')].map(x => x.textContent), nota: (h.querySelector('.pase-como-nota') || {}).textContent, aria: document.querySelector('#hz-vista .hz-como').getAttribute('aria-label') }; });
+    const filasHz = await p.evaluate(() => ['paseComo', 'paseComoHz1', 'paseComoHz2', 'paseComoHz3', 'paseComoHz4', 'paseComoHzNota'].map(k => TG_PASE.filas[k][currentLang]));
+    ok(hojaComo.abierta && hojaComo.tit === filasHz[0] && hojaComo.aria === filasHz[0] && JSON.stringify(hojaComo.li) === JSON.stringify(filasHz.slice(1, 5)) && hojaComo.nota === filasHz[5], L + ': el «?» de «¿Qué estoy viendo?» abre «' + filasHz[0] + '»', hojaComo);
+    await p.setViewportSize({ width: 360, height: 800 }); await p.waitForTimeout(150);
+    const dHoja = await p.evaluate(DESBORDE, '#hz-vista');
+    ok(!dHoja.length, L + ': y cabe a 360 px', dHoja);
+    await p.goBack(); await p.waitForTimeout(400);
+    ok(await p.evaluate(() => { const v = TG_HORIZONTE._prueba.vista(); return !!(v && v.hoja.hidden); }), L + ': el «atras» cierra la leyenda y deja la vista');
+    await p.setViewportSize({ width: 402, height: 874 }); await p.waitForTimeout(150);
     await p.tap('#hz-vista .hz-arriba .hz-btn:last-child'); await p.waitForTimeout(300);
     const th = await p.innerText('#hz-vista');
     if (L !== 'es') { const quedan = CASTELLANO.filter(f => th.includes(f)); ok(!quedan.length, L + ': ningun texto castellano en «¿Qué estoy viendo?»', quedan); }
@@ -303,8 +352,8 @@ const girar = (p, alpha) => p.evaluate(a => { for (let i = 0; i < 8; i++) window
     await p.evaluate(() => { const c = document.querySelector('#hz-vista .hz-lienzo'), r = c.getBoundingClientRect(); const ev = (t, x) => c.dispatchEvent(new PointerEvent(t, { pointerId: 7, clientX: x, clientY: r.height / 2, bubbles: true, pointerType: 'touch' })); ev('pointerdown', 150); ev('pointermove', 190); ev('pointermove', 230); ev('pointerup', 230); });
     await p.waitForTimeout(300);
     v = await vista(p);
-    ok(Math.abs(v.ajuste) > 3 && await p.isVisible('#hz-vista .hz-chips button.hz-chip'), 'arrastrar ajusta la brujula y sale «↺»', v.ajuste);
-    await p.tap('#hz-vista .hz-chips button.hz-chip'); await p.waitForTimeout(300);
+    ok(Math.abs(v.ajuste) > 3 && await p.isVisible('#hz-vista .hz-chips button.hz-chip:not(.hz-como)'), 'arrastrar ajusta la brujula y sale «↺»', v.ajuste);
+    await p.tap('#hz-vista .hz-chips button.hz-chip:not(.hz-como)'); await p.waitForTimeout(300);
     v = await vista(p);
     ok(v.ajuste === 0, '«↺» quita el ajuste');
     /* la lista */
@@ -368,6 +417,10 @@ const girar = (p, alpha) => p.evaluate(a => { for (let i = 0; i < 8; i++) window
     ok(JSON.stringify(pedidas) === JSON.stringify(paradas), 'a OSRM van solo las ocho paradas, nunca la posicion', pedidas.length);
     ok(await p.evaluate(() => { const o = JSON.parse(localStorage.getItem('tenerife.pase.trazado.v1.teno') || 'null'); return !!(o && o.c.length > 1 && o.tramos.length === 7); }), 'el dibujo se guarda en el dispositivo');
     ok(await p.evaluate(() => /km · unos/.test(document.querySelector('#pase-cuerpo .pase-dato').textContent) && /OSRM/.test(document.querySelector('.pase-creditos').textContent)), 'con el dibujo, los km y el tiempo, y OSRM citado');
+    /* las dos puntas: la ruta se hace en los dos sentidos */
+    const llegarA = await p.evaluate(() => [...document.querySelectorAll('#pase-cuerpo .pase-acciones a.pase-btn')].map(a => [a.textContent, a.href]));
+    ok(llegarA.length === 2 && llegarA[0][0] === 'Cómo llegar a Santiago del Teide' && llegarA[1][0] === 'Cómo llegar a Garachico' &&
+       /destination=28\.2974\d*,-16\.8155/.test(llegarA[0][1]) && /destination=28\.3755\d*,-16\.7627/.test(llegarA[1][1]), 'cómo llegar a sus dos puntas (Santiago del Teide y Garachico)', llegarA);
     await p.goBack(); await p.waitForTimeout(300);
     await p.evaluate(() => document.querySelectorAll('.pase-ruta-item')[2].click()); await p.waitForTimeout(800);
     ok(p.osrm.length === 1, 'al volver a la ruta no se vuelve a pedir');
@@ -387,6 +440,7 @@ const girar = (p, alpha) => p.evaluate(a => { for (let i = 0; i < 8; i++) window
     /* «Empezar la ruta» */
     await botonPase(p, /Empezar la ruta/); await p.waitForTimeout(600);
     ok(await p.evaluate(() => window.__despierto >= 1), 'la pantalla se queda encendida');
+    ok(await p.evaluate(() => /La pantalla se queda encendida/.test(document.getElementById('pase-cuerpo').innerText)), 'y lo dice');
     const est = () => p.evaluate(() => { const M = TG_PASE._prueba.estado().marcha; return M ? { i: M.i, est: M.est.slice(), fin: M.fin, prox: document.querySelector('.pase-prox-n').textContent, texto: M.texto } : null; });
     const P = await p.evaluate(() => TG_PASE._prueba.paradasDe(TG_PASE._prueba.rutas[2]).map(x => ({ latitude: +x.lat, longitude: +x.lng })));
     await ctx.setGeolocation(Object.assign({ accuracy: 15 }, P[0])); await p.waitForTimeout(1500);
@@ -394,17 +448,18 @@ const girar = (p, alpha) => p.evaluate(a => { for (let i = 0; i < 8; i++) window
     ok(e && e.est[0] === 'hecha' && e.i === 1 && /Cherfe/.test(e.prox) && /Santiago del Teide/.test(e.texto), 'al llegar a la primera parada se lee, y la siguiente es Cherfe', e);
     await p.waitForFunction(() => __dicho.some(x => /^Próxima parada/.test(x.t)), null, { timeout: 12000 }).catch(() => {});
     const dicho = await p.evaluate(() => __dicho.map(x => x.t));
-    ok(dicho.some(x => /^Teno: Masca y Garachico\. 8 paradas\. La primera: Santiago del Teide\.$/.test(x)) && dicho.includes('Santiago del Teide.') && dicho.some(x => /^Próxima parada: Mirador de Cherfe, a \d/.test(x)),
+    ok(dicho.some(x => /^Teno: Masca y Garachico\. 8 paradas\. Cada una se contará al llegar\.$/.test(x)) && dicho.includes('Santiago del Teide.') && dicho.some(x => /^Próxima parada: Mirador de Cherfe, a \d/.test(x)),
        'la voz: al empezar, la ruta; al llegar, la parada, su descripcion y la siguiente (con los km de la carretera)', dicho.slice(-4).map(x => x.slice(0, 70)));
     await ctx.setGeolocation(Object.assign({ accuracy: 15 }, P[3])); await p.waitForTimeout(1500);
     e = await est();
-    ok(e.est[1] === 'saltada' && e.est[2] === 'saltada' && e.est[3] === 'hecha' && e.i === 4, 'las paradas que se pasan de largo quedan saltadas', e.est);
+    ok(e.est[1] === null && e.est[2] === null && e.est[3] === 'hecha' && e.i === 4 && !e.fin, 'las que se pasan de largo no se pierden: siguen sin contar (se cuentan si se pasa por ellas)', e.est);
     await botonPase(p, /^Saltar$/); await p.waitForTimeout(300);
     e = await est();
     ok(e.est[4] === 'saltada' && e.i === 5, '«Saltar» pasa a la siguiente');
     await ctx.setGeolocation(Object.assign({ accuracy: 15 }, P[7])); await p.waitForTimeout(1500);
     e = await est();
     ok(e.fin && e.est[7] === 'hecha', 'en la ultima parada, la ruta termina', e);
+    ok(JSON.stringify(e.est) === JSON.stringify(['hecha', 'saltada', 'saltada', 'hecha', 'saltada', 'saltada', 'saltada', 'hecha']), 'y las que quedaron sin contar salen saltadas', e.est);
     ok(await p.evaluate(() => /Garachico: hay una búsqueda del tesoro/.test(document.querySelector('.pase-fin').innerText)), 'al acabar Teno, la busqueda del tesoro de Garachico');
     await botonPase(p, /Búsqueda del tesoro/); await p.waitForTimeout(800);
     ok(await p.evaluate(() => !!document.querySelector('.pase-pista') && !TG_PASE._prueba.estado().marcha), 'que se abre (y la ruta ya no vigila el GPS)');
@@ -412,14 +467,85 @@ const girar = (p, alpha) => p.evaluate(a => { for (let i = 0; i < 8; i++) window
     ok(await p.evaluate(() => TG_PASE.abierto() && document.getElementById('pase-titulo').textContent === 'Pase de viaje'), 'el «atras» desde la busqueda vuelve al «Pase»');
     ok(!errores.length, 'sin errores de pagina', errores.slice(0, 3));
     await ctx.close();
-    /* sin permiso de ubicacion */
+    /* sin permiso de ubicacion: lo dice y dice qué hacer; «Estoy aquí» cuenta la de la pantalla y «Saltar» pasa.
+       Antes de contar ninguna, «Saltar» solo mueve la de la pantalla: asi se puede empezar por la otra punta */
     const s = await abrirApp(b, 'es', { sinPermiso: true });
     await abrirPase(s.p);
     await s.p.evaluate(() => document.querySelectorAll('#pase-cuerpo .pase-tarjeta .pase-btn')[1].click()); await s.p.waitForTimeout(300);
     await s.p.evaluate(() => document.querySelectorAll('.pase-ruta-item')[0].click()); await s.p.waitForTimeout(600);
     await botonPase(s.p, /Empezar la ruta/); await s.p.waitForTimeout(1500);
-    ok(await s.p.evaluate(() => /Sin permiso para la ubicación/.test(document.querySelector('.pase-gps').textContent)), 'sin permiso de ubicacion, lo dice (y se puede ir con «Saltar»)');
+    ok(await s.p.evaluate(() => /Sin permiso para la ubicación.*«Estoy aquí»/.test(document.querySelector('.pase-gps').textContent)), 'sin permiso de ubicacion, lo dice y dice qué hacer («Estoy aquí»)');
+    const sEst = () => s.p.evaluate(() => { const M = TG_PASE._prueba.estado().marcha; return { i: M.i, est: M.est.slice(), fin: M.fin, prox: document.querySelector('.pase-prox-n').textContent, aqui: !document.querySelector('.pase-botones .ancho').hidden }; });
+    let se = await sEst();
+    ok(se.i === 0 && /La Orotava/.test(se.prox) && se.aqui, 'sin ubicacion, en el orden de la lista: La Orotava, con «Estoy aquí»', se);
+    for (let k = 0; k < 5; k++) { await botonPase(s.p, /^Saltar$/); await s.p.waitForTimeout(150); }
+    se = await sEst();
+    ok(se.i === 5 && se.est.every(x => x === null) && !se.fin, 'antes de contar ninguna, «Saltar» solo mueve la de la pantalla (hasta la otra punta, Vilaflor)', se);
+    await s.p.evaluate(() => { window.__dicho = []; });
+    await botonPase(s.p, /^Estoy aquí$/); await s.p.waitForTimeout(400);
+    se = await sEst();
+    ok(se.est[5] === 'hecha' && se.i === 4 && !se.fin, '«Estoy aquí» en Vilaflor la cuenta y la ruta sigue al revés', se);
+    ok(await s.p.evaluate(() => __dicho.length >= 1 && __dicho[0].t === 'Vilaflor de Chasna.'), 'y la lee', await s.p.evaluate(() => __dicho.slice(0, 2).map(x => x.t.slice(0, 50))));
+    await botonPase(s.p, /^Saltar$/); await s.p.waitForTimeout(200);
+    se = await sEst();
+    ok(se.est[4] === 'saltada' && se.i === 3, 'contada una, «Saltar» la deja saltada y pasa a la siguiente', se);
     await s.ctx.close();
+
+    /* en los dos sentidos y en cualquier orden (1 de diciembre de 2026): antes, quien subia al Teide desde el
+       sur pasaba primero por Vilaflor (la ultima) y la ruta acababa nada mas empezar, con las otras cinco
+       saltadas; y quien empezaba el norte en el Puerto de la Cruz perdia las cuatro primeras */
+    const marcha = async (geo, ruta, opc) => {
+      const a = await abrirApp(b, 'es', Object.assign({ geo }, opc || {}));
+      await abrirPase(a.p);
+      await a.p.evaluate(() => document.querySelectorAll('#pase-cuerpo .pase-tarjeta .pase-btn')[1].click()); await a.p.waitForTimeout(300);
+      await a.p.evaluate(n => document.querySelectorAll('.pase-ruta-item')[n].click(), ruta); await a.p.waitForTimeout(700);
+      await botonPase(a.p, /Empezar la ruta/); await a.p.waitForTimeout(1500);
+      a.P = await a.p.evaluate(n => TG_PASE._prueba.paradasDe(TG_PASE._prueba.rutas[n]).map(x => ({ latitude: +x.lat, longitude: +x.lng })), ruta);
+      a.est = () => a.p.evaluate(() => { const M = TG_PASE._prueba.estado().marcha; return M ? { i: M.i, dir: M.dir, est: M.est.slice(), fin: M.fin, prox: document.querySelector('.pase-prox-n').textContent, finTxt: document.querySelector('.pase-fin').innerText } : null; });
+      a.ir = async q => { await a.ctx.setGeolocation(Object.assign({ accuracy: 15 }, q)); await a.p.waitForTimeout(1300); return a.est(); };
+      return a;
+    };
+    {
+      const a = await marcha(LOS_CRISTIANOS, 0);
+      let e = await a.est();
+      ok(e && e.i === 5 && e.dir === -1 && /Vilaflor/.test(e.prox) && !e.fin, 'el Teide desde el sur: antes de llegar, la proxima es la punta mas cercana (Vilaflor)', e);
+      e = await a.ir(a.P[5]);
+      ok(e.est[5] === 'hecha' && !e.fin && e.i === 4 && e.dir === -1, 'en Vilaflor (la ultima) se cuenta y la ruta sigue, al reves: la proxima, las Narices del Teide', e);
+      await a.p.waitForFunction(() => __dicho.some(x => /^Próxima parada: Mirador de las Narices del Teide/.test(x.t)), null, { timeout: 9000 }).catch(() => {});
+      ok(await a.p.evaluate(() => __dicho.some(x => /^Próxima parada: Mirador de las Narices del Teide, a \d/.test(x.t)) && !__dicho.some(x => /Fin de la ruta/.test(x.t))), 'y lo dice (con los km), sin «Fin de la ruta»', await a.p.evaluate(() => __dicho.map(x => x.t.slice(0, 60)).slice(-3)));
+      e = await a.ir(a.P[3]);
+      ok(e.est[3] === 'hecha' && e.est[4] === null && e.i === 2 && !e.fin, 'por la TF-21, el Llano de Ucanca se cuenta y la proxima son los Roques de García', e);
+      await a.ir(a.P[1]); e = await a.ir(a.P[0]);
+      ok(e.fin && JSON.stringify(e.est) === JSON.stringify(['hecha', 'hecha', 'saltada', 'hecha', 'saltada', 'hecha']), 'y en La Orotava acaba, con las que no piso saltadas', e.est);
+      ok(!a.errores.length, 'sin errores de pagina', a.errores.slice(0, 3));
+      await a.ctx.close();
+    }
+    {
+      const a = await marcha({ latitude: 28.416, longitude: -16.5506, accuracy: 15 }, 3);
+      let e = await a.est();
+      ok(e && e.est[4] === 'hecha' && e.est.filter(x => x).length === 1 && !e.fin && e.i === 5, 'El norte empezado en el Puerto de la Cruz (la 5.ª): se cuenta y no se pierde ninguna', e);
+      e = await a.ir(a.P[3]);
+      ok(e.est[3] === 'hecha' && e.dir === -1 && e.i === 2 && !e.fin, 'hacia el este, La Orotava: el sentido cambia y la proxima es el Mirador de Humboldt', e);
+      e = await a.ir(a.P[0]);
+      ok(e.fin && e.est[0] === 'hecha' && e.est[7] === 'saltada', 'y en Tacoronte acaba', e.est);
+      await a.ctx.close();
+    }
+    {
+      const a = await marcha({ latitude: 28.3665, longitude: -16.7222, accuracy: 15 }, 2);
+      let e = await a.est();
+      ok(e && e.i === 7 && e.dir === -1, 'Teno desde Icod: la proxima es Garachico, la punta mas cercana', e);
+      e = await a.ir(a.P[7]);
+      ok(e.est[7] === 'hecha' && !e.fin && e.i === 6, 'Garachico se cuenta y la ruta sigue al reves (Buenavista del Norte)', e);
+      e = await a.ir(a.P[0]);
+      ok(e.fin && !/Garachico: hay una búsqueda del tesoro/.test(e.finTxt), 'Teno al reves acaba en Santiago del Teide, y no dice «Ya está en Garachico»', e.finTxt);
+      await a.ctx.close();
+    }
+    {
+      const a = await marcha(PLAZA, 0, { sinLock: true });
+      ok(await a.p.evaluate(() => /no deja que la app mantenga la pantalla encendida/.test(document.getElementById('pase-cuerpo').innerText) && !/La pantalla se queda encendida/.test(document.getElementById('pase-cuerpo').innerText)),
+         'un movil que no deja tener la pantalla encendida: no lo promete, lo dice y dice qué hacer');
+      await a.ctx.close();
+    }
   }
 
   /* ── la busqueda del tesoro, en castellano ── */

@@ -11,7 +11,8 @@
    LAS RUTAS EN COCHE (RUTAS). Cuatro: el Teide por Las Cañadas, Anaga, Teno con Masca y Garachico,
    y el norte. Sus paradas son lugares de la app (places[], por su id): lo que se lee al llegar es
    la descripcion de cada uno, la misma de su ficha, en el idioma de la app (o en el que la ficha
-   la tenga, con la voz de ese idioma). Al llegar a menos de RADIO_PARADA de una parada se lee sola
+   la tenga, con la voz de ese idioma). Al llegar a menos de RADIO_PARADA de una parada se lee sola,
+   en el orden en que se pase y en los dos sentidos (ver empezar(), 1 de diciembre de 2026)
    (watchPosition, con la pantalla encendida: Wake Lock); nadie tiene que tocar el movil, y el
    primer aviso de la pantalla de la ruta es que quien conduce no lo toca. El dibujo de la
    carretera lo calcula OSRM (router.project-osrm.org, el servidor de rutas que la app ya usa),
@@ -30,6 +31,9 @@
 
    «¿QUÉ ESTOY VIENDO?» vive en modulos/horizonte.js; este fichero solo pide el permiso de los
    sensores en el mismo toque (iOS no lo deja pedir despues) y lo abre.
+
+   «CÓMO FUNCIONA» (COMO, 1 de diciembre de 2026): la leyenda de cada uno de los tres modos, plegada
+   en su tarjeta, arriba de las rutas y en la busqueda, y en la hoja del «?» de horizonte.js.
 
    COMO SE PINTA. Con createElement y textContent; innerHTML solo para los SVG de este fichero.
    Los textos, de PASE_UI (once idiomas). Cada pantalla es una entrada del historial: el boton
@@ -72,7 +76,7 @@
     "paseVozNota": {"es": "Cada parada se lee en voz alta al llegar, con la voz del móvil. Hace falta la ubicación, la app abierta y la pantalla encendida.", "en": "Each stop is read aloud as you arrive, using the phone’s voice. It needs your location, with the app open and the screen on.", "fr": "Chaque arrêt est lu à voix haute à votre arrivée, avec la voix du téléphone. Il faut la localisation, l’app ouverte et l’écran allumé.", "de": "Jeder Halt wird bei der Ankunft mit der Stimme des Handys vorgelesen. Dafür braucht es den Standort, die geöffnete App und den eingeschalteten Bildschirm.", "it": "Ogni tappa viene letta ad alta voce all’arrivo, con la voce del telefono. Servono la posizione, l’app aperta e lo schermo acceso.", "nl": "Elke stop wordt bij aankomst voorgelezen met de stem van de telefoon. Daarvoor zijn uw locatie, de geopende app en een ingeschakeld scherm nodig.", "zh": "每到一站，手机会用语音朗读介绍。需要开启定位，并保持应用打开、屏幕常亮。", "zht": "每到一站，手機會用語音朗讀介紹。需要開啟定位，並保持應用程式開啟、螢幕常亮。", "bg": "Всяка спирка се прочита на глас при пристигане, с гласа на телефона. Нужни са местоположението, отвореното приложение и включен екран.", "pl": "Każdy przystanek jest odczytywany na głos po dotarciu, głosem telefonu. Potrzebna jest lokalizacja, otwarta aplikacja i włączony ekran.", "ro": "Fiecare oprire este citită cu voce tare când ajungeți, cu vocea telefonului. Este nevoie de localizare, de aplicația deschisă și de ecranul aprins."},
     "paseSinVoz": {"es": "Este móvil no tiene voz instalada para este idioma: cada parada saldrá en la pantalla.", "en": "This phone has no voice installed for this language: each stop will be shown on screen.", "fr": "Ce téléphone n’a pas de voix installée pour cette langue : chaque arrêt s’affichera à l’écran.", "de": "Auf diesem Handy ist keine Stimme für diese Sprache installiert: Jeder Halt erscheint auf dem Bildschirm.", "it": "Questo telefono non ha una voce installata per questa lingua: ogni tappa comparirà sullo schermo.", "nl": "Op deze telefoon is geen stem voor deze taal geïnstalleerd: elke stop verschijnt op het scherm.", "zh": "这部手机没有安装该语言的语音：每一站的介绍会显示在屏幕上。", "zht": "這支手機沒有安裝該語言的語音：每一站的介紹會顯示在螢幕上。", "bg": "На този телефон няма инсталиран глас за този език: всяка спирка ще се показва на екрана.", "pl": "Na tym telefonie nie ma zainstalowanego głosu dla tego języka: każdy przystanek pojawi się na ekranie.", "ro": "Acest telefon nu are instalată o voce pentru această limbă: fiecare oprire va apărea pe ecran."},
     "paseEmpezar": {"es": "Empezar la ruta", "en": "Start the route", "fr": "Commencer l’itinéraire", "de": "Route starten", "it": "Inizia l’itinerario", "nl": "Route starten", "zh": "开始路线", "zht": "開始路線", "bg": "Започни маршрута", "pl": "Rozpocznij trasę", "ro": "Începeți traseul"},
-    "paseLlegar": {"es": "Cómo llegar a la salida", "en": "Directions to the start", "fr": "Itinéraire jusqu’au départ", "de": "Weg zum Startpunkt", "it": "Come arrivare alla partenza", "nl": "Route naar het startpunt", "zh": "前往起点的路线", "zht": "前往起點的路線", "bg": "Как да стигнете до началото", "pl": "Dojazd do punktu startowego", "ro": "Cum ajungeți la punctul de plecare"},
+    "paseLlegarA": {"es": "Cómo llegar a {x}", "en": "Directions to {x}", "fr": "Itinéraire jusqu’à {x}", "de": "Weg nach {x}", "it": "Come arrivare a {x}", "nl": "Route naar {x}", "zh": "前往{x}的路线", "zht": "前往{x}的路線", "bg": "Как да стигнете до {x}", "pl": "Dojazd do {x}", "ro": "Cum ajungeți la {x}"},
     "paseEscuchar": {"es": "Escuchar: {x}", "en": "Listen: {x}", "fr": "Écouter : {x}", "de": "Anhören: {x}", "it": "Ascolta: {x}", "nl": "Beluisteren: {x}", "zh": "收听：{x}", "zht": "收聽：{x}", "bg": "Слушай: {x}", "pl": "Posłuchaj: {x}", "ro": "Ascultați: {x}"},
     "paseParar": {"es": "Parar", "en": "Stop", "fr": "Arrêter", "de": "Stopp", "it": "Ferma", "nl": "Stoppen", "zh": "停止", "zht": "停止", "bg": "Спри", "pl": "Zatrzymaj", "ro": "Opriți"},
     "paseEnRuta": {"es": "En esta ruta", "en": "On this route", "fr": "Sur cet itinéraire", "de": "Auf dieser Route", "it": "Su questo itinerario", "nl": "Op deze route", "zh": "本路线须知", "zht": "本路線須知", "bg": "По този маршрут", "pl": "Na tej trasie", "ro": "Pe acest traseu"},
@@ -84,7 +88,7 @@
     "paseProxima": {"es": "Próxima parada", "en": "Next stop", "fr": "Prochain arrêt", "de": "Nächster Halt", "it": "Prossima tappa", "nl": "Volgende stop", "zh": "下一站", "zht": "下一站", "bg": "Следваща спирка", "pl": "Następny przystanek", "ro": "Următoarea oprire"},
     "paseDeN": {"es": "{i} de {n}", "en": "{i} of {n}", "fr": "{i} sur {n}", "de": "{i} von {n}", "it": "{i} di {n}", "nl": "{i} van {n}", "zh": "第 {i} 站，共 {n} 站", "zht": "第 {i} 站，共 {n} 站", "bg": "{i} от {n}", "pl": "{i} z {n}", "ro": "{i} din {n}"},
     "paseEsperaGps": {"es": "Esperando la posición…", "en": "Waiting for your location…", "fr": "En attente de votre position…", "de": "Warten auf Ihren Standort…", "it": "In attesa della posizione…", "nl": "Wachten op uw locatie…", "zh": "正在等待定位…", "zht": "正在等待定位…", "bg": "Изчакване на местоположението…", "pl": "Oczekiwanie na lokalizację…", "ro": "Se așteaptă poziția…"},
-    "paseGpsNo": {"es": "Sin permiso para la ubicación: la ruta no puede saber cuándo llega a cada parada. Puede ir parada a parada con «Saltar».", "en": "No location permission: the route can’t tell when you reach each stop. You can go stop by stop with “Skip”.", "fr": "Pas d’autorisation de localisation : l’itinéraire ne peut pas savoir quand vous arrivez à chaque arrêt. Vous pouvez avancer arrêt par arrêt avec « Passer ».", "de": "Keine Standortberechtigung: Die Route erkennt nicht, wann Sie an einem Halt ankommen. Mit „Überspringen“ geht es Halt für Halt weiter.", "it": "Nessun permesso per la posizione: l’itinerario non può sapere quando arriva a ogni tappa. Può andare avanti tappa per tappa con «Salta».", "nl": "Geen toestemming voor uw locatie: de route weet niet wanneer u bij een stop aankomt. Met ‘Overslaan’ gaat u stop voor stop verder.", "zh": "没有定位权限：路线无法知道您何时到达各站。可以用「跳过」逐站前进。", "zht": "沒有定位權限：路線無法知道您何時抵達各站。可以用「跳過」逐站前進。", "bg": "Няма разрешение за местоположението: маршрутът не може да разбере кога стигате до всяка спирка. Можете да продължавате спирка по спирка с „Пропусни“.", "pl": "Brak dostępu do lokalizacji: trasa nie wie, kiedy dociera się do przystanku. Można przechodzić od przystanku do przystanku przyciskiem „Pomiń”.", "ro": "Fără permisiune pentru localizare, traseul nu poate ști când ajungeți la fiecare oprire. Puteți merge din oprire în oprire cu „Omiteți”."},
+    "paseGpsNo": {"es": "Sin permiso para la ubicación, la ruta no sabe cuándo llega a cada parada: al llegar, toque «Estoy aquí» y se la cuenta. «Saltar» pasa a la siguiente.", "en": "Without location permission, the route can’t tell when you reach each stop: when you get there, tap “I’m here” and it tells you about it. “Skip” moves to the next one.", "fr": "Sans autorisation de localisation, l’itinéraire ne sait pas quand vous arrivez à chaque arrêt : une fois sur place, touchez « J’y suis » pour l’écouter. « Passer » va au suivant.", "de": "Ohne Standortberechtigung erkennt die Route nicht, wann Sie an einem Halt ankommen: Tippen Sie dort auf „Ich bin da“, dann wird er erzählt. „Überspringen“ geht zum nächsten.", "it": "Senza il permesso per la posizione, l’itinerario non sa quando arriva a ogni tappa: una volta lì, tocchi «Sono qui» e gliela racconta. «Salta» passa alla successiva.", "nl": "Zonder toestemming voor uw locatie weet de route niet wanneer u bij een stop aankomt: tik daar op ‘Ik ben er’ en u hoort erover. ‘Overslaan’ gaat naar de volgende.", "zh": "没有定位权限，路线无法知道您何时到达各站：到站后请点按「我到了」收听讲解；「跳过」前往下一站。", "zht": "沒有定位權限，路線無法知道您何時抵達各站：到站後請點按「我到了」收聽講解；「跳過」前往下一站。", "bg": "Без разрешение за местоположението маршрутът не знае кога стигате до всяка спирка: когато пристигнете, докоснете „Тук съм“ и ще чуете разказа. „Пропусни“ минава към следващата.", "pl": "Bez dostępu do lokalizacji trasa nie wie, kiedy dociera się do przystanku: na miejscu wystarczy dotknąć „Jestem na miejscu”, żeby go wysłuchać. „Pomiń” przechodzi do następnego.", "ro": "Fără permisiune pentru localizare, traseul nu știe când ajungeți la fiecare oprire: când ajungeți, atingeți „Sunt aici” și vi se prezintă. „Omiteți” trece la următoarea."},
     "paseImprecisa": {"es": "Su posición tiene un margen de {m}.", "en": "Your location is only accurate to {m}.", "fr": "Votre position a une marge de {m}.", "de": "Ihr Standort ist nur auf {m} genau.", "it": "La sua posizione ha un margine di {m}.", "nl": "Uw locatie heeft een marge van {m}.", "zh": "您的位置误差约 {m}。", "zht": "您的位置誤差約 {m}。", "bg": "Местоположението ви е с точност до {m}.", "pl": "Lokalizacja ma margines błędu {m}.", "ro": "Poziția dumneavoastră are o marjă de eroare de {m}."},
     "pasePausar": {"es": "Pausar la voz", "en": "Pause the voice", "fr": "Mettre la voix en pause", "de": "Stimme anhalten", "it": "Metti in pausa la voce", "nl": "Stem pauzeren", "zh": "暂停语音", "zht": "暫停語音", "bg": "Пауза на гласа", "pl": "Wstrzymaj głos", "ro": "Puneți vocea pe pauză"},
     "paseVozSi": {"es": "Activar la voz", "en": "Turn the voice on", "fr": "Réactiver la voix", "de": "Stimme einschalten", "it": "Riattiva la voce", "nl": "Stem aanzetten", "zh": "开启语音", "zht": "開啟語音", "bg": "Включи гласа", "pl": "Włącz głos", "ro": "Porniți vocea"},
@@ -92,10 +96,11 @@
     "paseSaltar": {"es": "Saltar", "en": "Skip", "fr": "Passer", "de": "Überspringen", "it": "Salta", "nl": "Overslaan", "zh": "跳过", "zht": "跳過", "bg": "Пропусни", "pl": "Pomiń", "ro": "Omiteți"},
     "paseTerminar": {"es": "Terminar", "en": "Finish", "fr": "Terminer", "de": "Beenden", "it": "Termina", "nl": "Beëindigen", "zh": "结束", "zht": "結束", "bg": "Край", "pl": "Zakończ", "ro": "Încheiați"},
     "paseFin": {"es": "Ruta terminada. ¡Buen viaje!", "en": "Route finished. Enjoy the rest of your trip!", "fr": "Itinéraire terminé. Bonne route !", "de": "Route beendet. Gute Weiterfahrt!", "it": "Itinerario terminato. Buon viaggio!", "nl": "Route afgelopen. Goede reis!", "zh": "路线结束，旅途愉快！", "zht": "路線結束，旅途愉快！", "bg": "Маршрутът приключи. Приятен път!", "pl": "Trasa zakończona. Szerokiej drogi!", "ro": "Traseu încheiat. Drum bun!"},
-    "paseVozIntro": {"es": "{r}. {n} paradas. La primera: {p}.", "en": "{r}. {n} stops. The first: {p}.", "fr": "{r}. {n} arrêts. Le premier : {p}.", "de": "{r}. {n} Stationen. Die erste: {p}.", "it": "{r}. {n} tappe. La prima: {p}.", "nl": "{r}. {n} stops. De eerste: {p}.", "zh": "{r}。共 {n} 站。第一站：{p}。", "zht": "{r}。共 {n} 站。第一站：{p}。", "bg": "{r}. {n} спирки. Първата: {p}.", "pl": "{r}. Przystanków: {n}. Pierwszy: {p}.", "ro": "{r}. Opriri: {n}. Prima: {p}."},
+    "paseVozIntro": {"es": "{r}. {n} paradas. Cada una se contará al llegar.", "en": "{r}. {n} stops. Each one will be described as you arrive.", "fr": "{r}. {n} arrêts. Chacun sera présenté à votre arrivée.", "de": "{r}. {n} Stationen. Jede wird bei der Ankunft vorgestellt.", "it": "{r}. {n} tappe. Ognuna verrà raccontata all’arrivo.", "nl": "{r}. {n} stops. Elke stop wordt bij aankomst voorgelezen.", "zh": "{r}。共 {n} 站，每到一站都会自动讲解。", "zht": "{r}。共 {n} 站，每到一站都會自動講解。", "bg": "{r}. {n} спирки. Всяка ще бъде представена при пристигане.", "pl": "{r}. Przystanków: {n}. Każdy zostanie opisany po dotarciu.", "ro": "{r}. Opriri: {n}. Fiecare va fi prezentată când ajungeți."},
     "paseVozSiguiente": {"es": "Próxima parada: {p}, a {d}.", "en": "Next stop: {p}, {d} away.", "fr": "Prochain arrêt : {p}, à {d}.", "de": "Nächster Halt: {p}, in {d}.", "it": "Prossima tappa: {p}, a {d}.", "nl": "Volgende stop: {p}, op {d}.", "zh": "下一站：{p}，距离 {d}。", "zht": "下一站：{p}，距離 {d}。", "bg": "Следваща спирка: {p}, на {d}.", "pl": "Następny przystanek: {p}, {d} stąd.", "ro": "Următoarea oprire: {p}, la {d}."},
     "paseVozFin": {"es": "Última parada. Fin de la ruta.", "en": "Last stop. End of the route.", "fr": "Dernier arrêt. Fin de l’itinéraire.", "de": "Letzter Halt. Ende der Route.", "it": "Ultima tappa. Fine dell’itinerario.", "nl": "Laatste stop. Einde van de route.", "zh": "最后一站。路线结束。", "zht": "最後一站。路線結束。", "bg": "Последна спирка. Край на маршрута.", "pl": "Ostatni przystanek. Koniec trasy.", "ro": "Ultima oprire. Sfârșitul traseului."},
     "pasePantalla": {"es": "La pantalla se queda encendida mientras dura la ruta: si la apaga o cambia de app, la ruta se para hasta que vuelva.", "en": "The screen stays on while the route runs: if you turn it off or switch apps, the route pauses until you come back.", "fr": "L’écran reste allumé pendant l’itinéraire : si vous l’éteignez ou changez d’app, l’itinéraire s’interrompt jusqu’à votre retour.", "de": "Der Bildschirm bleibt während der Route an: Wenn Sie ihn ausschalten oder die App wechseln, pausiert die Route, bis Sie zurückkommen.", "it": "Lo schermo resta acceso durante l’itinerario: se lo spegne o cambia app, l’itinerario si ferma finché non torna.", "nl": "Het scherm blijft aan zolang de route loopt: zet u het uit of wisselt u van app, dan pauzeert de route tot u terugkomt.", "zh": "路线进行时屏幕会保持常亮：如果关闭屏幕或切换到其他应用，路线会暂停，直到您回来。", "zht": "路線進行時螢幕會保持常亮：如果關閉螢幕或切換到其他應用程式，路線會暫停，直到您回來。", "bg": "Докато трае маршрутът, екранът остава включен: ако го изключите или смените приложението, маршрутът спира, докато не се върнете.", "pl": "Podczas trasy ekran pozostaje włączony: po jego wyłączeniu albo przejściu do innej aplikacji trasa się zatrzymuje do czasu powrotu.", "ro": "Ecranul rămâne aprins cât durează traseul: dacă îl stingeți sau schimbați aplicația, traseul se oprește până reveniți."},
+    "pasePantallaNo": {"es": "Este móvil no deja que la app mantenga la pantalla encendida: mientras dure la ruta, desactive el bloqueo automático en los ajustes del móvil, o la ruta se parará al apagarse la pantalla.", "en": "This phone doesn’t let the app keep the screen on: for as long as the route lasts, turn off auto-lock in the phone’s settings, or the route will stop when the screen goes off.", "fr": "Ce téléphone ne laisse pas l’app garder l’écran allumé : pendant l’itinéraire, désactivez le verrouillage automatique dans les réglages du téléphone, sinon l’itinéraire s’arrêtera quand l’écran s’éteindra.", "de": "Dieses Handy lässt die App den Bildschirm nicht eingeschaltet halten: Schalten Sie für die Dauer der Route die automatische Sperre in den Einstellungen des Handys aus, sonst stoppt die Route, wenn der Bildschirm ausgeht.", "it": "Questo telefono non permette all’app di tenere acceso lo schermo: per tutto l’itinerario disattivi il blocco automatico nelle impostazioni del telefono, altrimenti l’itinerario si fermerà quando lo schermo si spegne.", "nl": "Deze telefoon laat de app het scherm niet aan houden: zet zolang de route duurt de automatische vergrendeling uit in de instellingen van uw telefoon, anders stopt de route als het scherm uitgaat.", "zh": "这部手机不允许应用保持屏幕常亮：路线进行期间，请在手机设置中关闭自动锁定，否则屏幕熄灭时路线会停止。", "zht": "這支手機不允許應用程式保持螢幕常亮：路線進行期間，請在手機設定中關閉自動鎖定，否則螢幕熄滅時路線會停止。", "bg": "Този телефон не позволява на приложението да държи екрана включен: докато трае маршрутът, изключете автоматичното заключване в настройките на телефона, иначе маршрутът ще спре, когато екранът изгасне.", "pl": "Ten telefon nie pozwala aplikacji utrzymać włączonego ekranu: na czas trasy trzeba wyłączyć automatyczną blokadę w ustawieniach telefonu, bo inaczej trasa zatrzyma się po wygaszeniu ekranu.", "ro": "Acest telefon nu permite aplicației să țină ecranul aprins: cât durează traseul, dezactivați blocarea automată din setările telefonului, altfel traseul se oprește când se stinge ecranul."},
     "paseIrTesoro": {"es": "Ya está en Garachico: hay una búsqueda del tesoro a pie.", "en": "You’re in Garachico: there’s a treasure hunt on foot.", "fr": "Vous êtes à Garachico : une chasse au trésor à pied vous attend.", "de": "Sie sind in Garachico: Hier gibt es eine Schatzsuche zu Fuß.", "it": "È a Garachico: c’è una caccia al tesoro a piedi.", "nl": "U bent in Garachico: er is een schattenjacht te voet.", "zh": "您已到加拉奇科：这里有一场步行寻宝游戏。", "zht": "您已到加拉奇科：這裡有一場步行尋寶遊戲。", "bg": "Вече сте в Гарачико: тук има търсене на съкровище пеша.", "pl": "To już Garachico: czeka tu piesze poszukiwanie skarbu.", "ro": "Sunteți deja în Garachico: aici vă așteaptă o vânătoare de comori pe jos."},
     "paseVozSiguienteSin": {"es": "Próxima parada: {p}.", "en": "Next stop: {p}.", "fr": "Prochain arrêt : {p}.", "de": "Nächster Halt: {p}.", "it": "Prossima tappa: {p}.", "nl": "Volgende stop: {p}.", "zh": "下一站：{p}。", "zht": "下一站：{p}。", "bg": "Следваща спирка: {p}.", "pl": "Następny przystanek: {p}.", "ro": "Următoarea oprire: {p}."},
     "paseLlegarGarachico": {"es": "Cómo llegar a Garachico", "en": "Directions to Garachico", "fr": "Itinéraire jusqu’à Garachico", "de": "Weg nach Garachico", "it": "Come arrivare a Garachico", "nl": "Route naar Garachico", "zh": "前往加拉奇科的路线", "zht": "前往加拉奇科的路線", "bg": "Как да стигнете до Гарачико", "pl": "Dojazd do Garachico", "ro": "Cum ajungeți la Garachico"},
@@ -136,7 +141,23 @@
     "paseTesoroPista_muelle": {"es": "Una playa pequeña, de callaos y arena, en medio del puerto pesquero: buena parte del muelle se usa para bañarse.", "en": "A small beach of pebbles and sand in the middle of the fishing port: much of the dock is used for swimming.", "fr": "Une petite plage de galets et de sable au milieu du port de pêche : une bonne partie du quai sert à la baignade.", "de": "Ein kleiner Strand aus Kieseln und Sand mitten im Fischerhafen: Ein großer Teil der Mole wird zum Baden genutzt.", "it": "Una piccola spiaggia di ciottoli e sabbia in mezzo al porto peschereccio: buona parte del molo si usa per fare il bagno.", "nl": "Een klein strand van kiezels en zand midden in de vissershaven: een groot deel van de kade wordt gebruikt om te zwemmen.", "zh": "渔港中央的一片小海滩，有卵石也有沙子：码头的大部分地方都用来游泳。", "zht": "漁港中央的一片小海灘，有卵石也有沙子：碼頭的大部分地方都用來游泳。", "bg": "Малък плаж с камъчета и пясък насред рибарското пристанище: голяма част от кея се използва за къпане.", "pl": "Mała plaża z otoczaków i piasku w samym środku portu rybackiego: duża część nabrzeża służy do kąpieli.", "ro": "O plajă mică, cu bolovani și nisip, în mijlocul portului pescăresc: o bună parte din dig se folosește pentru scăldat."},
     "paseTesoroDato_convento": {"es": "El antiguo convento de San Francisco, del siglo XVI, está frente a la plaza de la Libertad. Hoy es la Casa de la Cultura, con la biblioteca y el archivo municipal.", "en": "The former convent of San Francisco, from the 16th century, stands opposite the Plaza de la Libertad. Today it is the Casa de la Cultura, with the town library and archive.", "fr": "L’ancien couvent de San Francisco, du XVIe siècle, se trouve face à la Plaza de la Libertad. C’est aujourd’hui la Casa de la Cultura, avec la bibliothèque et les archives municipales.", "de": "Das ehemalige Kloster San Francisco aus dem 16. Jahrhundert liegt gegenüber der Plaza de la Libertad. Heute ist es die Casa de la Cultura mit der Stadtbibliothek und dem Gemeindearchiv.", "it": "L’antico convento di San Francisco, del XVI secolo, si trova di fronte a Plaza de la Libertad. Oggi è la Casa de la Cultura, con la biblioteca e l’archivio comunale.", "nl": "Het voormalige klooster van San Francisco, uit de 16e eeuw, staat tegenover de Plaza de la Libertad. Nu is het de Casa de la Cultura, met de gemeentebibliotheek en het gemeentearchief.", "zh": "圣弗朗西斯科旧修道院建于16世纪，位于自由广场（Plaza de la Libertad）对面。如今是文化之家，设有市立图书馆和档案馆。", "zht": "聖弗朗西斯科舊修道院建於16世紀，位於自由廣場（Plaza de la Libertad）對面。如今是文化之家，設有市立圖書館和檔案館。", "bg": "Старият манастир „Сан Франсиско“ от XVI век се намира срещу площад „Пласа де ла Либертад“. Днес е Домът на културата, с общинската библиотека и архив.", "pl": "Dawny klasztor San Francisco z XVI wieku stoi naprzeciw Plaza de la Libertad. Dziś mieści się w nim Dom Kultury (Casa de la Cultura) z biblioteką i archiwum miejskim.", "ro": "Fosta mănăstire San Francisco, din secolul al XVI-lea, se află în fața pieței Plaza de la Libertad. Astăzi este Casa de Cultură, cu biblioteca și arhiva municipală."},
     "paseTesoroDato_castillo": {"es": "El castillo de San Miguel. Felipe II mandó construirlo en 1575 para defender la costa y proteger Garachico de los ataques piratas.", "en": "The castle of San Miguel. Philip II ordered it built in 1575 to defend the coast and protect Garachico from pirate attacks.", "fr": "Le château de San Miguel. Philippe II l’a fait construire en 1575 pour défendre la côte et protéger Garachico des attaques de pirates.", "de": "Die Burg San Miguel. Philipp II. ließ sie 1575 bauen, um die Küste zu verteidigen und Garachico vor Piratenangriffen zu schützen.", "it": "Il castello di San Miguel. Filippo II lo fece costruire nel 1575 per difendere la costa e proteggere Garachico dagli attacchi dei pirati.", "nl": "Het kasteel van San Miguel. Filips II liet het in 1575 bouwen om de kust te verdedigen en Garachico tegen piratenaanvallen te beschermen.", "zh": "圣米格尔城堡。1575年，费利佩二世下令修建它，用来保卫海岸，保护加拉奇科免受海盗袭击。", "zht": "聖米格爾城堡。1575年，費利佩二世下令修建它，用來保衛海岸，保護加拉奇科免受海盜襲擊。", "bg": "Замъкът „Сан Мигел“. Филип II нарежда да бъде построен през 1575 г., за да брани брега и да пази Гарачико от пиратски нападения.", "pl": "Zamek San Miguel. Filip II kazał go zbudować w 1575 roku, by bronić wybrzeża i chronić Garachico przed napadami piratów.", "ro": "Castelul San Miguel. Filip al II-lea a poruncit construirea lui în 1575, ca să apere coasta și să ferească Garachico de atacurile piraților."},
-    "paseTesoroDato_muelle": {"es": "La playa del Muelle: pequeña, de callaos y arena, en medio del puerto pesquero. Tiene duchas y vestuarios.", "en": "El Muelle beach: small, with pebbles and sand, in the middle of the fishing port. It has showers and changing rooms.", "fr": "La plage d’El Muelle : petite, de galets et de sable, au milieu du port de pêche. Elle a des douches et des vestiaires.", "de": "Der Strand El Muelle: klein, aus Kieseln und Sand, mitten im Fischerhafen. Es gibt Duschen und Umkleiden.", "it": "La spiaggia del Muelle: piccola, di ciottoli e sabbia, in mezzo al porto peschereccio. Ha docce e spogliatoi.", "nl": "Het strand El Muelle: klein, van kiezels en zand, midden in de vissershaven. Er zijn douches en kleedhokjes.", "zh": "码头海滩（Playa del Muelle）：小巧，有卵石也有沙子，位于渔港中央。设有淋浴和更衣室。", "zht": "碼頭海灘（Playa del Muelle）：小巧，有卵石也有沙子，位於漁港中央。設有淋浴和更衣室。", "bg": "Плажът „Ел Муеле“: малък, с камъчета и пясък, насред рибарското пристанище. Има душове и съблекални.", "pl": "Plaża El Muelle: mała, z otoczaków i piasku, w samym środku portu rybackiego. Są prysznice i przebieralnie.", "ro": "Plaja El Muelle: mică, cu bolovani și nisip, în mijlocul portului pescăresc. Are dușuri și vestiare."}
+    "paseTesoroDato_muelle": {"es": "La playa del Muelle: pequeña, de callaos y arena, en medio del puerto pesquero. Tiene duchas y vestuarios.", "en": "El Muelle beach: small, with pebbles and sand, in the middle of the fishing port. It has showers and changing rooms.", "fr": "La plage d’El Muelle : petite, de galets et de sable, au milieu du port de pêche. Elle a des douches et des vestiaires.", "de": "Der Strand El Muelle: klein, aus Kieseln und Sand, mitten im Fischerhafen. Es gibt Duschen und Umkleiden.", "it": "La spiaggia del Muelle: piccola, di ciottoli e sabbia, in mezzo al porto peschereccio. Ha docce e spogliatoi.", "nl": "Het strand El Muelle: klein, van kiezels en zand, midden in de vissershaven. Er zijn douches en kleedhokjes.", "zh": "码头海滩（Playa del Muelle）：小巧，有卵石也有沙子，位于渔港中央。设有淋浴和更衣室。", "zht": "碼頭海灘（Playa del Muelle）：小巧，有卵石也有沙子，位於漁港中央。設有淋浴和更衣室。", "bg": "Плажът „Ел Муеле“: малък, с камъчета и пясък, насред рибарското пристанище. Има душове и съблекални.", "pl": "Plaża El Muelle: mała, z otoczaków i piasku, w samym środku portu rybackiego. Są prysznice i przebieralnie.", "ro": "Plaja El Muelle: mică, cu bolovani și nisip, în mijlocul portului pescăresc. Are dușuri și vestiare."},
+    "paseComo": {"es": "Cómo funciona", "en": "How it works", "fr": "Comment ça marche", "de": "So funktioniert’s", "it": "Come funziona", "nl": "Zo werkt het", "zh": "使用说明", "zht": "使用說明", "bg": "Как работи", "pl": "Jak to działa", "ro": "Cum funcționează"},
+    "paseComoHz1": {"es": "Calcula lo que se ve desde donde está, con su ubicación. Fuera de Tenerife, o sin ubicación, toque «Desde» y elija un mirador.", "en": "It works out what can be seen from where you are, using your location. Outside Tenerife, or without location, tap “From” and choose a viewpoint.", "fr": "L’app calcule ce que l’on voit de l’endroit où vous êtes, grâce à votre position. Hors de Tenerife, ou sans localisation, touchez « Depuis » et choisissez un belvédère.", "de": "Die App berechnet mit Ihrem Standort, was man dort sieht, wo Sie gerade sind. Außerhalb Teneriffas oder ohne Standortfreigabe tippen Sie auf „Standort“ und wählen einen Aussichtspunkt.", "it": "L’app calcola che cosa si vede dal punto in cui si trova, con la sua posizione. Fuori da Tenerife, o senza posizione, tocchi «Da» e scelga un belvedere.", "nl": "De app berekent met uw locatie wat er te zien is vanaf de plek waar u bent. Buiten Tenerife, of zonder locatie, tikt u op ‘Vanaf’ en kiest u een uitkijkpunt.", "zh": "应用会根据您的位置，计算从您所在的地方能看到什么。如果您不在特内里费岛或没有定位，请点按「观察点」，选择一个观景台。", "zht": "應用程式會根據您的位置，計算從您所在的地方能看到什麼。如果您不在特內里費島或沒有定位，請點按「觀察點」，選擇一個觀景台。", "bg": "Приложението изчислява по местоположението ви какво се вижда от мястото, където сте. Извън Тенерифе или без местоположение докоснете „Гледна точка“ и изберете панорамно място.", "pl": "Aplikacja na podstawie lokalizacji oblicza, co widać z miejsca, w którym się stoi. Poza Teneryfą albo bez lokalizacji wystarczy dotknąć „Punkt obserwacji” i wybrać punkt widokowy.", "ro": "Aplicația calculează, după localizarea dumneavoastră, ce se vede din locul în care sunteți. În afara insulei Tenerife sau fără localizare, atingeți „Punct de observație” și alegeți un punct de belvedere."},
+    "paseComoHz2": {"es": "Levante el móvil y apunte al horizonte: cada sitio sale con su nombre (cimas en amarillo, pueblos en blanco, islas en azul) y lo que queda en la raya del centro se nombra abajo.", "en": "Hold up your phone and point it at the horizon: each place appears with its name (peaks in yellow, towns in white, islands in blue), and whatever is on the centre line is named at the bottom.", "fr": "Levez le téléphone et pointez l’horizon : chaque lieu s’affiche avec son nom (sommets en jaune, localités en blanc, îles en bleu) et ce qui se trouve sur la ligne du centre est nommé en bas.", "de": "Halten Sie das Handy hoch und richten Sie es auf den Horizont: Jeder Ort erscheint mit seinem Namen (Gipfel gelb, Orte weiß, Inseln blau), und was auf der Mittellinie liegt, wird unten genannt.", "it": "Sollevi il telefono e lo punti verso l’orizzonte: ogni luogo compare con il suo nome (cime in giallo, paesi in bianco, isole in azzurro) e ciò che si trova sulla linea centrale viene indicato in basso.", "nl": "Houd uw telefoon omhoog en richt op de horizon: elke plek verschijnt met zijn naam (toppen in geel, plaatsen in wit, eilanden in blauw) en wat op de middenlijn staat, wordt onderaan genoemd.", "zh": "举起手机，对准地平线：每个地点都会显示名称（山峰为黄色，村镇为白色，岛屿为蓝色），位于中间竖线上的地点会在下方显示。", "zht": "舉起手機，對準地平線：每個地點都會顯示名稱（山峰為黃色，村鎮為白色，島嶼為藍色），位於中間豎線上的地點會在下方顯示。", "bg": "Вдигнете телефона и го насочете към хоризонта: всяко място се показва с името си (върховете в жълто, селищата в бяло, островите в синьо), а това, което е на средната линия, се назовава долу.", "pl": "Wystarczy unieść telefon i skierować go na horyzont: każde miejsce pojawia się z nazwą (szczyty na żółto, miejscowości na biało, wyspy na niebiesko), a to, co jest na środkowej linii, zostaje nazwane na dole.", "ro": "Ridicați telefonul și îndreptați-l spre orizont: fiecare loc apare cu numele lui (vârfurile cu galben, localitățile cu alb, insulele cu albastru), iar ce se află pe linia din mijloc este numit jos."},
+    "paseComoHz3": {"es": "Si los nombres no cuadran con lo que ve, arrastre a un lado hasta que cuadren; «↺» quita el ajuste. Si el móvil no tiene brújula, arrastre para girar la vista.", "en": "If the names don’t line up with what you see, drag sideways until they do; “↺” removes the adjustment. If the phone has no compass, drag to turn the view.", "fr": "Si les noms ne correspondent pas à ce que vous voyez, faites glisser sur le côté jusqu’à ce qu’ils correspondent ; « ↺ » annule le réglage. Si le téléphone n’a pas de boussole, faites glisser pour tourner la vue.", "de": "Wenn die Namen nicht zu dem passen, was Sie sehen, wischen Sie zur Seite, bis sie passen; „↺“ nimmt die Korrektur zurück. Hat das Handy keinen Kompass, wischen Sie, um die Ansicht zu drehen.", "it": "Se i nomi non coincidono con ciò che vede, trascini di lato finché non coincidono; «↺» annulla la regolazione. Se il telefono non ha la bussola, trascini per girare la vista.", "nl": "Kloppen de namen niet met wat u ziet, sleep dan opzij tot ze kloppen; ‘↺’ wist de correctie. Heeft de telefoon geen kompas, sleep dan om het beeld te draaien.", "zh": "如果名称和您看到的对不上，请左右拖动直到吻合；点按「↺」可取消校正。如果手机没有指南针，拖动即可转动视角。", "zht": "如果名稱和您看到的對不上，請左右拖曳直到吻合；點按「↺」可取消校正。如果手機沒有指南針，拖曳即可轉動視角。", "bg": "Ако имената не съвпадат с това, което виждате, плъзнете встрани, докато съвпаднат; „↺“ премахва корекцията. Ако телефонът няма компас, плъзнете, за да завъртите изгледа.", "pl": "Jeśli nazwy nie zgadzają się z tym, co widać, wystarczy przeciągnąć w bok, aż się zgodzą; „↺” usuwa korektę. Jeśli telefon nie ma kompasu, przeciągnięcie obraca widok.", "ro": "Dacă numele nu se potrivesc cu ce vedeți, glisați într-o parte până se potrivesc; „↺” anulează ajustarea. Dacă telefonul nu are busolă, glisați pentru a roti imaginea."},
+    "paseComoHz4": {"es": "El botón de la cámara pone la imagen real detrás de los nombres, y el de la lista enseña todo lo que se ve desde ahí: toque uno y la app le lleva hasta él.", "en": "The camera button puts the real view behind the names, and the list button shows everything that can be seen from there: tap one and the app takes you to it.", "fr": "Le bouton de la caméra place l’image réelle derrière les noms, et celui de la liste montre tout ce que l’on voit d’ici : touchez-en un et l’app vous y conduit.", "de": "Mit der Kamerataste erscheint das echte Bild hinter den Namen, und die Listentaste zeigt alles, was man von dort aus sieht: Tippen Sie auf einen Eintrag, und die App führt Sie dorthin.", "it": "Il pulsante della fotocamera mette l’immagine reale dietro i nomi, e quello della lista mostra tutto ciò che si vede da lì: ne tocchi uno e l’app la guida verso di esso.", "nl": "Met de cameraknop ziet u het echte beeld achter de namen, en de lijstknop toont alles wat u vandaar kunt zien: tik op een naam en de app brengt u ernaartoe.", "zh": "相机按钮会把实景放在名称后面；列表按钮列出从这里能看到的全部地点：点按其中一个，应用会带您找到它。", "zht": "相機按鈕會把實景放在名稱後面；清單按鈕列出從這裡能看到的全部地點：點按其中一個，應用程式會帶您找到它。", "bg": "Бутонът на камерата слага истинската картина зад имената, а бутонът на списъка показва всичко, което се вижда оттам: докоснете едно и приложението ще ви отведе до него.", "pl": "Przycisk aparatu pokazuje prawdziwy obraz za nazwami, a przycisk listy – wszystko, co stamtąd widać: wystarczy dotknąć jednej pozycji, a aplikacja do niej doprowadzi.", "ro": "Butonul camerei pune imaginea reală în spatele numelor, iar butonul listei arată tot ce se vede de acolo: atingeți un nume și aplicația vă conduce până la el."},
+    "paseComoHzNota": {"es": "Con calima, nubes o mar de nubes, puede no verse lo que dice la app.", "en": "In haze or cloud, or above a sea of clouds, you may not see what the app shows.", "fr": "Avec la calima, les nuages ou une mer de nuages, on peut ne pas voir ce que l’app indique.", "de": "Bei Calima, Wolken oder Wolkenmeer ist das Angezeigte vielleicht nicht zu sehen.", "it": "Con la calima, le nuvole o il mare di nuvole, ciò che indica l’app potrebbe non vedersi.", "nl": "Bij calima, bewolking of een wolkenzee is wat de app toont misschien niet te zien.", "zh": "遇到沙尘霾、云层或云海时，可能看不到应用所示的地点。", "zht": "遇到沙塵霾、雲層或雲海時，可能看不到應用程式所示的地點。", "bg": "При калима, облаци или море от облаци показаното от приложението може да не се вижда.", "pl": "Przy calimie, chmurach lub morzu chmur to, co pokazuje aplikacja, może być niewidoczne.", "ro": "Cu praf din Sahara (calima), cu nori sau cu mare de nori, se poate ca ce arată aplicația să nu se vadă."},
+    "paseComoRutas1": {"es": "Elija una ruta y vaya hasta una de sus dos puntas: se puede hacer en los dos sentidos. «Cómo llegar a…» abre la app de mapas del móvil.", "en": "Choose a route and go to either end: it works in both directions. “Directions to…” opens your phone’s maps app.", "fr": "Choisissez un itinéraire et rendez-vous à l’une de ses deux extrémités : il se fait dans les deux sens. « Itinéraire jusqu’à… » ouvre l’app de cartes du téléphone.", "de": "Wählen Sie eine Route und fahren Sie zu einem ihrer beiden Enden: Sie lässt sich in beide Richtungen fahren. „Weg nach …“ öffnet die Karten-App des Handys.", "it": "Scelga un itinerario e vada a uno dei suoi due estremi: si può fare nei due sensi. «Come arrivare a…» apre l’app di mappe del telefono.", "nl": "Kies een route en ga naar een van de twee uiteinden: hij kan in beide richtingen. ‘Route naar…’ opent de kaarten-app van uw telefoon.", "zh": "选择一条路线，前往它的任意一端：两个方向都可以走。「前往……的路线」会打开手机的地图应用。", "zht": "選擇一條路線，前往它的任一端：兩個方向都可以走。「前往……的路線」會開啟手機的地圖應用程式。", "bg": "Изберете маршрут и отидете до единия му край: може да се кара и в двете посоки. „Как да стигнете до…“ отваря приложението за карти на телефона.", "pl": "Wystarczy wybrać trasę i dojechać do jednego z jej końców: można ją przejechać w obu kierunkach. „Dojazd do…” otwiera aplikację z mapami w telefonie.", "ro": "Alegeți un traseu și mergeți la unul dintre cele două capete ale lui: se poate face în ambele sensuri. „Cum ajungeți la…” deschide aplicația de hărți a telefonului."},
+    "paseComoRutas2": {"es": "Antes de arrancar, toque «Empezar la ruta» y deje la app abierta: al llegar a cada parada, una voz le cuenta qué es. Quien conduce no toca el móvil.", "en": "Before you set off, tap “Start the route” and leave the app open: as you reach each stop, a voice tells you what it is. Whoever is driving doesn’t touch the phone.", "fr": "Avant de partir, touchez « Commencer l’itinéraire » et laissez l’app ouverte : à chaque arrêt, une voix vous dit ce que c’est. Le conducteur ne touche pas au téléphone.", "de": "Tippen Sie vor der Abfahrt auf „Route starten“ und lassen Sie die App geöffnet: An jedem Halt erzählt Ihnen eine Stimme, was es dort gibt. Wer fährt, fasst das Handy nicht an.", "it": "Prima di partire, tocchi «Inizia l’itinerario» e lasci l’app aperta: a ogni tappa una voce le racconta che cos’è. Chi guida non tocca il telefono.", "nl": "Tik voor vertrek op ‘Route starten’ en laat de app open: bij elke stop vertelt een stem u wat het is. Wie rijdt, raakt de telefoon niet aan.", "zh": "出发前点按「开始路线」，并保持应用打开：每到一站，语音会为您介绍。开车的人不要碰手机。", "zht": "出發前點按「開始路線」，並保持應用程式開啟：每到一站，語音會為您介紹。開車的人不要碰手機。", "bg": "Преди тръгване докоснете „Започни маршрута“ и оставете приложението отворено: на всяка спирка глас ще ви разкаже какво е. Шофьорът не пипа телефона.", "pl": "Przed wyjazdem wystarczy dotknąć „Rozpocznij trasę” i zostawić aplikację otwartą: na każdym przystanku głos opowie, co to za miejsce. Kierowca nie dotyka telefonu.", "ro": "Înainte de plecare, atingeți „Începeți traseul” și lăsați aplicația deschisă: la fiecare oprire, o voce vă spune ce este. Cine conduce nu atinge telefonul."},
+    "paseComoRutas3": {"es": "La app no le guía giro a giro: siga las señales. Si cambia de app o se apaga la pantalla, la ruta se para hasta que vuelva.", "en": "The app doesn’t give turn-by-turn directions: follow the road signs. If you switch apps or the screen goes off, the route pauses until you come back.", "fr": "L’app ne vous guide pas virage par virage : suivez les panneaux. Si vous changez d’app ou si l’écran s’éteint, l’itinéraire s’interrompt jusqu’à votre retour.", "de": "Die App gibt keine Abbiegehinweise: Folgen Sie der Beschilderung. Wenn Sie die App wechseln oder der Bildschirm ausgeht, pausiert die Route, bis Sie zurückkommen.", "it": "L’app non dà indicazioni svolta per svolta: segua i cartelli. Se cambia app o lo schermo si spegne, l’itinerario si ferma finché non torna.", "nl": "De app geeft geen aanwijzingen per afslag: volg de borden. Wisselt u van app of gaat het scherm uit, dan pauzeert de route tot u terugkomt.", "zh": "应用不提供逐路口导航，请按路牌行驶。如果切换到其他应用或屏幕熄灭，路线会暂停，直到您回来。", "zht": "應用程式不提供逐路口導航，請依路標行駛。如果切換到其他應用程式或螢幕熄滅，路線會暫停，直到您回來。", "bg": "Приложението не води завой по завой: следвайте пътните табели. Ако смените приложението или екранът изгасне, маршрутът спира, докато не се върнете.", "pl": "Aplikacja nie prowadzi zakręt po zakręcie: trzeba kierować się znakami. Po przejściu do innej aplikacji albo wygaśnięciu ekranu trasa się zatrzymuje do czasu powrotu.", "ro": "Aplicația nu vă ghidează viraj cu viraj: urmați indicatoarele. Dacă schimbați aplicația sau ecranul se stinge, traseul se oprește până reveniți."},
+    "paseComoRutas4": {"es": "En el mapa, la línea dorada es la carretera y cada número, una parada: dorada, ya contada; gris, saltada; con borde blanco, la próxima. El punto azul es usted.", "en": "On the map, the gold line is the road and each number is a stop: gold, already told; grey, skipped; with a white ring, the next one. The blue dot is you.", "fr": "Sur la carte, la ligne dorée est la route et chaque numéro un arrêt : doré, déjà présenté ; gris, passé ; cerclé de blanc, le prochain. Le point bleu, c’est vous.", "de": "Auf der Karte ist die goldene Linie die Straße und jede Zahl ein Halt: golden schon erzählt, grau übersprungen, weiß umrandet der nächste. Der blaue Punkt sind Sie.", "it": "Sulla mappa la linea dorata è la strada e ogni numero una tappa: dorata, già raccontata; grigia, saltata; con il bordo bianco, la prossima. Il punto blu è lei.", "nl": "Op de kaart is de gouden lijn de weg en elk nummer een stop: goud is al verteld, grijs is overgeslagen, met een witte rand is de volgende. De blauwe stip bent u.", "zh": "地图上，金色线是道路，每个数字是一站：金色表示已讲解，灰色表示已跳过，白色边框表示下一站。蓝点是您的位置。", "zht": "地圖上，金色線是道路，每個數字是一站：金色表示已講解，灰色表示已跳過，白色邊框表示下一站。藍點是您的位置。", "bg": "На картата златната линия е пътят, а всяко число е спирка: златиста – вече разказана; сива – пропусната; с бял кант – следващата. Синята точка сте вие.", "pl": "Na mapie złota linia to droga, a każdy numer to przystanek: złoty – już opisany; szary – pominięty; z białą obwódką – następny. Niebieska kropka to bieżąca pozycja.", "ro": "Pe hartă, linia aurie este drumul, iar fiecare număr este o oprire: aurie – deja prezentată; gri – omisă; cu margine albă – următoarea. Punctul albastru sunteți dumneavoastră."},
+    "paseComoRutas5": {"es": "«Estoy aquí» cuenta la parada de la pantalla si la ubicación no la detecta; «Saltar» pasa a la siguiente, y «Repetir» vuelve a decir lo último.", "en": "“I’m here” tells you about the stop on screen if your location doesn’t pick it up; “Skip” moves to the next one, and “Repeat” says the last message again.", "fr": "« J’y suis » présente l’arrêt affiché si la localisation ne le détecte pas ; « Passer » va au suivant, et « Répéter » redit le dernier message.", "de": "„Ich bin da“ erzählt den angezeigten Halt, falls der Standort ihn nicht erkennt; „Überspringen“ geht zum nächsten, und „Wiederholen“ sagt das Letzte noch einmal.", "it": "«Sono qui» racconta la tappa sullo schermo se la posizione non la rileva; «Salta» passa alla successiva, e «Ripeti» ridice l’ultimo messaggio.", "nl": "‘Ik ben er’ vertelt over de stop op het scherm als uw locatie die niet oppikt; ‘Overslaan’ gaat naar de volgende, en ‘Herhalen’ zegt het laatste nog eens.", "zh": "如果定位没有识别到屏幕上的这一站，点按「我到了」即可收听讲解；「跳过」前往下一站，「重播」再听一遍刚才的内容。", "zht": "如果定位沒有偵測到螢幕上的這一站，點按「我到了」即可收聽講解；「跳過」前往下一站，「重播」再聽一遍剛才的內容。", "bg": "„Тук съм“ разказва за спирката на екрана, ако местоположението не я засече; „Пропусни“ минава към следващата, а „Повтори“ казва отново последното.", "pl": "„Jestem na miejscu” opisuje przystanek widoczny na ekranie, jeśli lokalizacja go nie wykryje; „Pomiń” przechodzi do następnego, a „Powtórz” odtwarza ostatni komunikat jeszcze raz.", "ro": "„Sunt aici” prezintă oprirea de pe ecran dacă localizarea nu o detectează; „Omiteți” trece la următoarea, iar „Repetați” spune din nou ultimul mesaj."},
+    "paseComoTesoro1": {"es": "Se juega a pie por el casco de Garachico, con la ubicación encendida. Si está lejos, la app le dice cómo llegar.", "en": "It’s played on foot around the old town of Garachico, with location on. If you’re far away, the app tells you how to get there.", "fr": "Le jeu se fait à pied dans le centre historique de Garachico, localisation activée. Si vous êtes loin, l’app vous indique comment y aller.", "de": "Gespielt wird zu Fuß in der Altstadt von Garachico, mit eingeschaltetem Standort. Sind Sie weit weg, zeigt Ihnen die App den Weg dorthin.", "it": "Si gioca a piedi nel centro storico di Garachico, con la posizione attiva. Se è lontano, l’app le indica come arrivarci.", "nl": "Het spel gaat te voet door de oude kern van Garachico, met uw locatie aan. Bent u ver weg, dan wijst de app u de weg erheen.", "zh": "这是在加拉奇科老城里步行进行的游戏，需要开启定位。如果您离得远，应用会告诉您怎么过去。", "zht": "這是在加拉奇科老城裡步行進行的遊戲，需要開啟定位。如果您離得遠，應用程式會告訴您怎麼過去。", "bg": "Играе се пеша из стария град на Гарачико, с включено местоположение. Ако сте далеч, приложението ще ви покаже как да стигнете.", "pl": "Gra się pieszo na starym mieście w Garachico, z włączoną lokalizacją. Z daleka aplikacja pokaże, jak tam dotrzeć.", "ro": "Se joacă pe jos prin centrul istoric din Garachico, cu localizarea pornită. Dacă sunteți departe, aplicația vă arată cum ajungeți acolo."},
+    "paseComoTesoro2": {"es": "Lea la pista, adivine qué sitio es y vaya hasta allí: a unos pasos, la pista queda encontrada y sale la siguiente.", "en": "Read the clue, work out which place it is and walk there: a few steps away, the clue counts as found and the next one appears.", "fr": "Lisez l’indice, devinez de quel lieu il s’agit et allez-y : à quelques pas, l’indice est trouvé et le suivant apparaît.", "de": "Lesen Sie den Hinweis, finden Sie heraus, welcher Ort gemeint ist, und gehen Sie hin: Ein paar Schritte davor gilt der Hinweis als gefunden, und der nächste erscheint.", "it": "Legga l’indizio, indovini di che luogo si tratta e ci vada: a pochi passi, l’indizio è trovato e compare il successivo.", "nl": "Lees de aanwijzing, raad welke plek het is en loop ernaartoe: een paar stappen ervandaan telt de aanwijzing als gevonden en verschijnt de volgende.", "zh": "阅读线索，猜出是哪个地点，然后走过去：走到离它几步远时，这条线索就算找到了，下一条随即出现。", "zht": "閱讀線索，猜出是哪個地點，然後走過去：走到離它幾步遠時，這條線索就算找到了，下一條隨即出現。", "bg": "Прочетете следата, познайте кое е мястото и отидете дотам: на няколко крачки от него следата се смята за открита и се появява следващата.", "pl": "Wystarczy przeczytać wskazówkę, odgadnąć miejsce i tam dojść: kilka kroków od niego wskazówka zostaje zaliczona i pojawia się następna.", "ro": "Citiți indiciul, ghiciți ce loc este și mergeți acolo: la câțiva pași de el, indiciul se consideră găsit și apare următorul."},
+    "paseComoTesoro3": {"es": "Bajo la pista ve cuánto le queda y si se acerca. «Una ayuda» le dice hacia dónde está; «Me rindo», qué sitio es y cómo llegar a pie.", "en": "Under the clue you can see how far there is to go and whether you’re getting closer. “A hint” tells you which direction it is in; “I give up” tells you what the place is and how to walk there.", "fr": "Sous l’indice, vous voyez la distance restante et si vous vous rapprochez. « Un coup de pouce » vous dit dans quelle direction il se trouve ; « J’abandonne », de quel lieu il s’agit et comment y aller à pied.", "de": "Unter dem Hinweis sehen Sie, wie weit es noch ist und ob Sie näher kommen. „Ein Tipp“ verrät die Richtung; „Ich gebe auf“ nennt den Ort und den Fußweg dorthin.", "it": "Sotto l’indizio vede quanto manca e se si sta avvicinando. «Un aiuto» le dice in che direzione si trova; «Mi arrendo», di che luogo si tratta e come arrivarci a piedi.", "nl": "Onder de aanwijzing ziet u hoe ver het nog is en of u dichterbij komt. ‘Een hint’ vertelt in welke richting het ligt; ‘Ik geef het op’ zegt welke plek het is en hoe u er te voet komt.", "zh": "线索下方会显示还有多远，以及您是否在靠近。「提示」会告诉您它在哪个方向；「我放弃」会告诉您答案和步行路线。", "zht": "線索下方會顯示還有多遠，以及您是否在靠近。「提示」會告訴您它在哪個方向；「我放棄」會告訴您答案和步行路線。", "bg": "Под следата виждате колко ви остава и дали се приближавате. „Подсказка“ ви казва в каква посока е; „Предавам се“ – кое е мястото и как да стигнете пеша.", "pl": "Pod wskazówką widać, ile jeszcze zostało i czy odległość maleje. „Podpowiedź” mówi, w którą stronę iść; „Poddaję się” zdradza miejsce i drogę pieszo.", "ro": "Sub indiciu vedeți cât mai aveți și dacă vă apropiați. „Un ajutor” vă spune în ce direcție se află; „Renunț”, ce loc este și cum ajungeți acolo pe jos."},
+    "paseComoTesoro4": {"es": "Si ya está en el sitio y no se marca, toque «Estoy aquí».", "en": "If you’re already there and it hasn’t been ticked off, tap “I’m here”.", "fr": "Si vous êtes sur place et que l’indice n’est pas validé, touchez « J’y suis ».", "de": "Wenn Sie schon dort sind und der Hinweis nicht abgehakt wird, tippen Sie auf „Ich bin da“.", "it": "Se è già sul posto e l’indizio non risulta trovato, tocchi «Sono qui».", "nl": "Bent u er al en wordt de aanwijzing niet afgevinkt, tik dan op ‘Ik ben er’.", "zh": "如果您已到达地点但没有被识别，请点按「我到了」。", "zht": "如果您已抵達地點但沒有被偵測到，請點按「我到了」。", "bg": "Ако вече сте на мястото, а следата не се отбелязва, докоснете „Тук съм“.", "pl": "Jeśli to już właściwe miejsce, a wskazówka nie została zaliczona, wystarczy dotknąć „Jestem na miejscu”.", "ro": "Dacă sunteți deja la locul respectiv și indiciul nu se bifează, atingeți „Sunt aici”."},
+    "paseComoTesoro5": {"es": "Lo encontrado se guarda en este móvil; «Empezar de nuevo» lo borra.", "en": "What you find is saved on this phone; “Start again” clears it.", "fr": "Ce que vous trouvez est enregistré sur ce téléphone ; « Recommencer » l’efface.", "de": "Was Sie finden, bleibt auf diesem Handy gespeichert; „Neu beginnen“ löscht es.", "it": "Ciò che trova resta salvato su questo telefono; «Ricomincia» lo cancella.", "nl": "Wat u vindt, blijft op deze telefoon bewaard; ‘Opnieuw beginnen’ wist het.", "zh": "找到的线索会保存在这部手机上；「重新开始」会清除记录。", "zht": "找到的線索會儲存在這支手機上；「重新開始」會清除紀錄。", "bg": "Откритото се пази в този телефон; „Започни отначало“ го изтрива.", "pl": "Znalezione wskazówki zapisują się w tym telefonie; „Zacznij od nowa” je kasuje.", "ro": "Ce găsiți se păstrează pe acest telefon; „Începeți din nou” șterge totul."}
   };
 
   /* Las rutas, por el id de sus paradas en places[] (orden de marcha). Revisadas el 21 de noviembre
@@ -429,18 +450,24 @@
   }
 
   /* ── PANTALLA ENCENDIDA Y GPS ───────────────────────────────────── */
+  /* Si el movil no deja tener la pantalla encendida (sin Wake Lock, o lo niega), la ruta lo dice
+     y dice que hacer (pasePantallaNo), en vez de prometer que se queda encendida: con la pantalla
+     apagada no se oye nada (1 de diciembre de 2026) */
   var LOCK = null;
+  function sinPantalla(v) { if (S.sinLock === v) return; S.sinLock = v; if (S.marcha) repintarMarcha(); }
   function despierto(si) {
     try {
-      if (si && !LOCK && navigator.wakeLock && navigator.wakeLock.request) {
-        navigator.wakeLock.request('screen').then(function (l) {
-          if (!S.despierto) { l.release(); return; }
-          LOCK = l;
-          try { l.addEventListener('release', function () { if (LOCK === l) LOCK = null; }); } catch (e) {}
-        }).catch(function () {});
+      if (si && !LOCK) {
+        if (navigator.wakeLock && navigator.wakeLock.request) {
+          navigator.wakeLock.request('screen').then(function (l) {
+            if (!S.despierto) { l.release(); return; }
+            LOCK = l; sinPantalla(false);
+            try { l.addEventListener('release', function () { if (LOCK === l) LOCK = null; }); } catch (e) {}
+          }).catch(function () { if (S.despierto && !document.hidden) sinPantalla(true); });
+        } else sinPantalla(true);
       }
       if (!si && LOCK) { LOCK.release().catch(function () {}); LOCK = null; }
-    } catch (e) {}
+    } catch (e) { if (si) sinPantalla(true); }
     S.despierto = !!si;
   }
   function vigilar(alPos, alError) {
@@ -570,7 +597,32 @@
     var sc = $('pase-scroll');
     if (sc && !S.mantener) sc.scrollTop = 0;
   }
-  function tarjeta(svg, titulo, lema, fn) {
+  /* ── «CÓMO FUNCIONA»: LA LEYENDA DE CADA MODO (1 de diciembre de 2026) ──
+     Jerome: «falta la leyenda de cómo funciona cada uno de estos modos». Va plegada en la tarjeta
+     de cada modo del inicio, arriba de la lista de rutas y de la busqueda, y en «¿Qué estoy
+     viendo?» con su boton «?» (modulos/horizonte.js la pide aqui: TG_PASE.leyenda). Dice lo que
+     hace el codigo: los botones que cita, por su rotulo en cada idioma (tools/probar_pase.js
+     comprueba que son los de los botones), y los colores, los de pintarMapa() y los rotulos de
+     horizonte.js. Si cambia un boton o un color, cambia su fila */
+  var COMO = {
+    hz: { pasos: ['paseComoHz1', 'paseComoHz2', 'paseComoHz3', 'paseComoHz4'], nota: 'paseComoHzNota' },
+    rutas: { pasos: ['paseComoRutas1', 'paseComoRutas2', 'paseComoRutas3', 'paseComoRutas4', 'paseComoRutas5'] },
+    tesoro: { pasos: ['paseComoTesoro1', 'paseComoTesoro2', 'paseComoTesoro3', 'paseComoTesoro4', 'paseComoTesoro5'] }
+  };
+  /* abierta: en una hoja que ya es la leyenda (la de «¿Qué estoy viendo?»), la lista sin plegar */
+  function leyenda(id, cont, abierta) {
+    var L = COMO[id];
+    if (!L) return null;
+    var caja = abierta ? cont : el('details', 'pase-como');
+    if (!abierta) { caja.setAttribute('data-como', id); caja.appendChild(el('summary', null, t('paseComo'))); }
+    var ol = el('ol', 'pase-como-lista');
+    L.pasos.forEach(function (k) { ol.appendChild(el('li', null, t(k))); });
+    caja.appendChild(ol);
+    if (L.nota) caja.appendChild(el('p', 'pase-como-nota', t(L.nota)));
+    if (cont && !abierta) cont.appendChild(caja);
+    return caja;
+  }
+  function tarjeta(svg, titulo, lema, fn, como) {
     var s = el('section', 'pase-tarjeta'), ico = el('div', 'pase-tarjeta-ico');
     ico.setAttribute('aria-hidden', 'true'); ico.innerHTML = svg;
     var txt = el('div', 'pase-tarjeta-txt'), h = el('h3', null, titulo);
@@ -580,6 +632,7 @@
     var b = boton(t('paseAbrir'), 'pase-btn oro', fn);
     b.setAttribute('aria-label', t('paseAbrir') + ': ' + titulo);
     txt.appendChild(b);
+    if (como) leyenda(como, txt);
     s.appendChild(ico); s.appendChild(txt);
     return s;
   }
@@ -587,9 +640,9 @@
     c.appendChild(el('p', 'pase-intro', t('paseIntro')));
     var av = el('p', 'pase-error'); av.setAttribute('role', 'alert'); av.hidden = true; c.appendChild(av);
     S.avisoInicio = av;
-    c.appendChild(tarjeta(SVG_OJO, t('paseHzTit'), t('paseHzLema'), function () { abrirHorizonte(); }));
-    c.appendChild(tarjeta(SVG_COCHE, t('paseRutasTit'), t('paseRutasLema'), function () { ir({ v: 'rutas' }); }));
-    c.appendChild(tarjeta(SVG_COFRE, t('paseTesoroTit') + ' · ' + t('paseTesoroDonde'), t('paseTesoroLema'), function () { ir({ v: 'tesoro' }); }));
+    c.appendChild(tarjeta(SVG_OJO, t('paseHzTit'), t('paseHzLema'), function () { abrirHorizonte(); }, 'hz'));
+    c.appendChild(tarjeta(SVG_COCHE, t('paseRutasTit'), t('paseRutasLema'), function () { ir({ v: 'rutas' }); }, 'rutas'));
+    c.appendChild(tarjeta(SVG_COFRE, t('paseTesoroTit') + ' · ' + t('paseTesoroDonde'), t('paseTesoroLema'), function () { ir({ v: 'tesoro' }); }, 'tesoro'));
   }
   /* «¿Qué estoy viendo?»: el permiso de los sensores, en este mismo toque (iOS solo lo deja pedir
      dentro de un toque, y cargar el modulo lleva un momento); luego modulos/horizonte.js */
@@ -612,6 +665,7 @@
   /* ── LAS RUTAS ──────────────────────────────────────────────────── */
   function vistaRutas(c) {
     c.appendChild(el('p', 'pase-intro', t('paseRutasLema')));
+    leyenda('rutas', c);
     RUTAS.forEach(function (r) {
       var P = paradasDe(r);
       if (P.length < 2) return;
@@ -681,20 +735,41 @@
     c.appendChild(ol);
     var acc = el('div', 'pase-acciones');
     acc.appendChild(boton(t('paseEmpezar'), 'pase-btn oro grande', function () { empezar(r); }));
-    var a = el('a', 'pase-btn', t('paseLlegar'));
-    a.href = urlComoLlegar(P[0].lat, P[0].lng, 'd'); a.target = '_blank'; a.rel = 'noopener';
-    acc.appendChild(a);
+    /* las dos puntas: la ruta se hace en los dos sentidos (empezar(), abajo) */
+    [P[0], P[P.length - 1]].forEach(function (q) {
+      var a = el('a', 'pase-btn', t('paseLlegarA', { x: nombre(q) }));
+      a.href = urlComoLlegar(q.lat, q.lng, 'd'); a.target = '_blank'; a.rel = 'noopener';
+      acc.appendChild(a);
+    });
     c.appendChild(acc);
   }
   /* «Empezar la ruta»: lo primero que se dice va dentro de este toque (en iOS, lo que se dice luego
-     al llegar a cada parada ya no necesita otro); despues el GPS y la pantalla encendida */
+     al llegar a cada parada ya no necesita otro); despues el GPS y la pantalla encendida.
+
+     EN LOS DOS SENTIDOS Y EN CUALQUIER ORDEN (1 de diciembre de 2026). Antes las paradas se
+     contaban en el orden de la lista y llegar a una daba por saltadas todas las de antes: quien
+     subia al Teide desde el sur pasaba primero por Vilaflor, la ultima, y la ruta se daba por
+     terminada nada mas empezar, con las otras cinco saltadas («Última parada. Fin de la ruta.»);
+     quien empezaba «El norte» en el Puerto de la Cruz perdia las cuatro primeras. Ahora:
+       · cada parada sin contar se cuenta al llegar a ella, en el orden en que se pase;
+       · el sentido sale de las dos ultimas contadas, o de la punta por la que se empieza; antes de
+         contar ninguna, de la punta mas cercana (la primera posicion), y si la primera contada es
+         una de en medio, ese supuesto puede cambiar;
+       · la «Próxima parada» es la siguiente sin contar en ese sentido, y la ruta acaba al contar la
+         ultima en ese sentido; las que quedan sin contar salen saltadas;
+       · «Estoy aquí» cuenta la de la pantalla (sin permiso de ubicacion, o si no la detecta), y
+         «Saltar» pasa a la siguiente: antes de contar ninguna solo mueve la de la pantalla (sin
+         ubicacion se puede ir asi hasta la otra punta y empezar por ella).
+     M.est[k]: null (sin contar), 'hecha' o 'saltada'. M.i: la de la pantalla (-1: aun ninguna).
+     M.dir: 1 (de la primera a la ultima), -1 (al reves), 0 (aun no se sabe). M.seguro: el sentido
+     ya no es un supuesto. M.ult: la ultima contada (-1: ninguna) */
   function empezar(r) {
     var P = paradasDe(r);
     if (P.length < 2) return;
-    S.marcha = { r: r, P: P, i: 0, est: P.map(function () { return null; }), voz: true, pos: null, gps: null, gpsNo: false,
+    S.marcha = { r: r, P: P, i: -1, dir: 0, seguro: false, ult: -1, est: P.map(function () { return null; }), voz: true, pos: null, gps: null, gpsNo: false,
                  fin: false, ultimo: null, texto: null, tr: leerTrazado(r, P), ui: null };
     ir({ v: 'marcha', id: r.id });
-    var intro = [{ txt: t('paseVozIntro', { r: t('paseRuta_' + r.id), n: P.length, p: nombre(P[0]) }), lg: lang() }];
+    var intro = [{ txt: t('paseVozIntro', { r: t('paseRuta_' + r.id), n: P.length }), lg: lang() }];
     S.marcha.ultimo = intro;
     decir(intro);
     S.marcha.gps = vigilar(alPosMarcha, alErrorMarcha);
@@ -711,15 +786,16 @@
     var cv = el('canvas', 'pase-mapa'); cv.setAttribute('role', 'img'); cv.setAttribute('aria-label', t('paseMapaAria')); c.appendChild(cv);
     var texto = el('div', 'pase-texto'); c.appendChild(texto);
     var bots = el('div', 'pase-botones');
+    var bAqui = boton(t('paseEstoyAqui'), 'pase-btn oro ancho', function () { aquiMarcha(); });
     var bVoz = boton('', 'pase-btn', function () { M.voz = !M.voz; if (!M.voz) callar(); repintarMarcha(); });
     var bRep = boton(t('paseRepetir'), 'pase-btn', function () { if (M.ultimo) decir(M.ultimo); });
     var bSal = boton(t('paseSaltar'), 'pase-btn', function () { saltar(); });
     var bFin = boton(t('paseTerminar'), 'pase-btn', function () { atras(); });
-    [bVoz, bRep, bSal, bFin].forEach(function (b) { bots.appendChild(b); });
+    [bAqui, bVoz, bRep, bSal, bFin].forEach(function (b) { bots.appendChild(b); });
     c.appendChild(bots);
-    c.appendChild(el('p', 'pase-nota', t('pasePantalla')));
+    var pant = el('p', 'pase-nota'); c.appendChild(pant);
     var fin = el('section', 'pase-fin'); fin.hidden = true; c.appendChild(fin);
-    M.ui = { eye: eye, n: n, d: d, gps: gps, cv: cv, texto: texto, bVoz: bVoz, bSal: bSal, fin: fin };
+    M.ui = { eye: eye, n: n, d: d, gps: gps, cv: cv, texto: texto, bAqui: bAqui, bVoz: bVoz, bSal: bSal, pant: pant, fin: fin };
     requestAnimationFrame(repintarMarcha);
   }
   function repintarMarcha() {
@@ -728,76 +804,129 @@
     var U = M.ui, P = M.P;
     if (M.fin) {
       U.eye.textContent = ''; U.n.textContent = t('paseFin'); U.d.textContent = '';
-      U.bSal.hidden = true;
+      U.bSal.hidden = true; U.bAqui.hidden = true;
       if (U.fin.hidden) {
         U.fin.hidden = false;
-        if (M.r.id === 'teno') {
+        /* la busqueda del tesoro, si la ruta acaba en Garachico: la de Teno hecha al reves acaba
+           en Santiago del Teide, y «Ya está en Garachico» seria falso */
+        if (M.r.id === 'teno' && M.ult >= 0 && P[M.ult].id === 'ciudad-garachico') {
           U.fin.appendChild(el('p', null, t('paseIrTesoro')));
           U.fin.appendChild(boton(t('paseTesoroTit') + ' · ' + t('paseTesoroDonde'), 'pase-btn oro', function () { irDesdeInicio({ v: 'tesoro' }); }));
         } else U.fin.hidden = true;
       }
     } else {
-      var p = P[M.i];
-      U.eye.textContent = t('paseProxima') + ' · ' + t('paseDeN', { i: M.i + 1, n: P.length });
-      if (U.n.textContent !== nombre(p)) U.n.textContent = nombre(p);
-      U.d.textContent = M.pos ? t('paseA', { d: distTxt(distGC(M.pos, p)) }) : '';
+      var p = M.i >= 0 ? P[M.i] : null, np = p ? nombre(p) : '…';
+      U.eye.textContent = t('paseProxima') + (p ? ' · ' + t('paseDeN', { i: M.i + 1, n: P.length }) : '');
+      if (U.n.textContent !== np) U.n.textContent = np;
+      U.d.textContent = (p && M.pos) ? t('paseA', { d: distTxt(distGC(M.pos, p)) }) : '';
+      U.bSal.hidden = !p; U.bAqui.hidden = !p;
     }
     U.gps.textContent = M.fin ? '' : (M.gpsNo ? t('paseGpsNo') : (!M.pos ? t('paseEsperaGps') : (M.pos.acc > 200 ? t('paseImprecisa', { m: distTxt(M.pos.acc) }) : '')));
     U.gps.hidden = !U.gps.textContent;
     U.bVoz.textContent = M.voz ? t('pasePausar') : t('paseVozSi');
     U.bVoz.setAttribute('aria-pressed', M.voz ? 'false' : 'true');
+    U.pant.textContent = t(S.sinLock ? 'pasePantallaNo' : 'pasePantalla');
+    U.pant.className = S.sinLock && !M.fin ? 'pase-gps' : 'pase-nota';
     U.texto.textContent = M.texto || '';
     U.texto.hidden = !M.texto;
     pintarMapa(U.cv, P, { trazado: M.tr, hechas: M.est, i: M.fin ? -1 : M.i, pos: M.pos });
   }
-  /* cada posicion: ¿esta ya en alguna de las paradas que quedan? (la siguiente o una de mas
-     adelante, si se ha saltado alguna). Con mas de 200 m de margen no se decide nada */
+  /* la primera sin contar despues de 'desde' en el sentido 'dir' (-1 si no queda ninguna) */
+  function siguienteEn(desde, dir) {
+    var M = S.marcha;
+    for (var j = desde + dir; j >= 0 && j < M.P.length; j += dir) if (!M.est[j]) return j;
+    return -1;
+  }
+  /* la siguiente desde k en el sentido de la marcha; si el sentido aun es un supuesto y por ahi no
+     queda ninguna, el otro */
+  function siguienteDe(k) {
+    var M = S.marcha, dir = M.dir || 1, sig = siguienteEn(k, dir);
+    if (sig < 0 && !M.seguro) { var otra = siguienteEn(k, -dir); if (otra >= 0) { M.dir = -dir; sig = otra; } }
+    return sig;
+  }
+  /* cada posicion: ¿esta en alguna parada sin contar? (la mas cercana, si hay dos). Con mas de 200 m
+     de margen no se decide nada. Con la primera posicion, el sentido supuesto: hacia la punta mas
+     cercana */
   function alPosMarcha(pos) {
     var M = S.marcha;
     if (!M || M.fin) return;
     M.pos = pos; M.gpsNo = false;
+    if (!M.dir) {
+      M.dir = distGC(pos, M.P[0]) <= distGC(pos, M.P[M.P.length - 1]) ? 1 : -1;
+      M.i = siguienteEn(M.dir > 0 ? -1 : M.P.length, M.dir);
+    }
     if (pos.acc <= 200) {
-      for (var k = M.i; k < M.P.length; k++) {
-        if (distGC(pos, M.P[k]) <= RADIO_PARADA + Math.min(pos.acc, 100)) { llegar(k); break; }
+      var k = -1, dk = Infinity;
+      for (var j = 0; j < M.P.length; j++) {
+        if (M.est[j]) continue;
+        var dj = distGC(pos, M.P[j]);
+        if (dj <= RADIO_PARADA + Math.min(pos.acc, 100) && dj < dk) { k = j; dk = dj; }
       }
+      if (k >= 0) llegar(k);
     }
     repintarMarcha();
   }
+  /* sin permiso de ubicacion: en el orden de la lista, con «Estoy aquí» y «Saltar» */
   function alErrorMarcha(e) {
     var M = S.marcha;
     if (!M) return;
-    if (e && e.code === 1) M.gpsNo = true;
+    if (e && e.code === 1) {
+      M.gpsNo = true;
+      if (!M.dir && !M.fin) { M.dir = 1; M.i = siguienteEn(-1, 1); }
+    }
     repintarMarcha();
   }
-  function siguienteParte(k) {
-    var M = S.marcha, q = M.P[k + 1], tr = M.tr;
-    if (tr && tr.tramos && tr.tramos[k]) return { txt: t('paseVozSiguiente', { p: nombre(q), d: distTxt(tr.tramos[k]) }), lg: lang() };
-    return { txt: t('paseVozSiguienteSin', { p: nombre(q) }), lg: lang() };
+  /* lo que se dice de la siguiente: con los km de la carretera hasta ella (los tramos de OSRM de en
+     medio, que son de paradas ya contadas o saltadas), o sin ellos */
+  function siguienteParte(k, sig) {
+    var M = S.marcha, tr = M.tr, m = 0, a = Math.min(k, sig), b = Math.max(k, sig);
+    if (tr && tr.tramos) for (var j = a; j < b; j++) m += +tr.tramos[j] || 0;
+    if (m > 0) return { txt: t('paseVozSiguiente', { p: nombre(M.P[sig]), d: distTxt(m) }), lg: lang() };
+    return { txt: t('paseVozSiguienteSin', { p: nombre(M.P[sig]) }), lg: lang() };
   }
   function llegar(k) {
-    var M = S.marcha, P = M.P;
-    for (var j = M.i; j < k; j++) M.est[j] = 'saltada';
-    M.est[k] = 'hecha'; M.i = k + 1;
+    var M = S.marcha, P = M.P, n = P.length;
+    if (M.ult < 0) { if (k === 0) { M.dir = 1; M.seguro = true; } else if (k === n - 1) { M.dir = -1; M.seguro = true; } }
+    else { M.dir = k > M.ult ? 1 : -1; M.seguro = true; }
+    M.est[k] = 'hecha'; M.ult = k;
+    var sig = siguienteDe(k);
+    M.i = sig;
     var p = P[k], d = textoLugar(p), partes = [{ txt: nombre(p) + '.', lg: lang() }];
     if (d) partes.push(d);
     var a = limpiar(avisoTxt(p)); if (a) partes.push({ txt: a, lg: lang() });
-    partes.push(k + 1 < P.length ? siguienteParte(k) : { txt: t('paseVozFin'), lg: lang() });
+    partes.push(sig >= 0 ? siguienteParte(k, sig) : { txt: t('paseVozFin'), lg: lang() });
     M.ultimo = partes;
     M.texto = nombre(p) + '. ' + (d ? d.txt : '');
     if (M.voz) decir(partes);
     try { if (navigator.vibrate) navigator.vibrate(40); } catch (e) {}
-    if (k + 1 >= P.length) acabar();
+    if (sig < 0) acabar();
+  }
+  /* «Estoy aquí»: la de la pantalla se cuenta ya, como si la ubicacion la hubiera visto */
+  function aquiMarcha() {
+    var M = S.marcha;
+    if (!M || M.fin || M.i < 0) return;
+    llegar(M.i);
+    repintarMarcha();
   }
   function saltar() {
     var M = S.marcha;
-    if (!M || M.fin) return;
-    M.est[M.i] = 'saltada'; M.i++;
-    if (M.i >= M.P.length) { acabar(); M.ultimo = [{ txt: t('paseVozFin'), lg: lang() }]; }
-    else M.ultimo = [siguienteParte(M.i - 1)];
+    if (!M || M.fin || M.i < 0) return;
+    var k = M.i, dir = M.dir || 1;
+    if (M.ult >= 0) M.est[k] = 'saltada';
+    var sig = siguienteEn(k, dir);
+    if (sig < 0 && M.ult >= 0 && !M.seguro) { var otra = siguienteEn(k, -dir); if (otra >= 0) { M.dir = -dir; sig = otra; } }
+    M.i = sig;
+    if (sig < 0) { acabar(); M.ultimo = [{ txt: t('paseVozFin'), lg: lang() }]; }
+    else M.ultimo = [{ txt: t('paseVozSiguienteSin', { p: nombre(M.P[sig]) }), lg: lang() }];
     if (M.voz) decir(M.ultimo);
     repintarMarcha();
   }
-  function acabar() { var M = S.marcha; M.fin = true; dejarDeVigilar(M.gps); M.gps = null; despierto(false); }
+  /* al acabar, las que quedan sin contar salen saltadas (gris en el mapa) */
+  function acabar() {
+    var M = S.marcha; M.fin = true; M.i = -1;
+    for (var k = 0; k < M.est.length; k++) if (!M.est[k]) M.est[k] = 'saltada';
+    dejarDeVigilar(M.gps); M.gps = null; despierto(false);
+  }
   function pararMarcha() { var M = S.marcha; if (!M) return; dejarDeVigilar(M.gps); despierto(false); callar(); S.marcha = null; }
 
   /* ── LA BUSQUEDA DEL TESORO ─────────────────────────────────────── */
@@ -814,6 +943,7 @@
     var hechas = leerTesoro(), n = TESORO.paradas.length, i = primeraPendiente(hechas);
     c.appendChild(el('p', 'pase-intro', t('paseTesoroLema')));
     c.appendChild(el('p', 'pase-nota', t('paseTesoroComo')));
+    leyenda('tesoro', c);
     var prog = el('div', 'pase-progreso'); prog.setAttribute('aria-hidden', 'true');
     TESORO.paradas.forEach(function (x, k) { prog.appendChild(el('span', 'pase-punto' + (hechas.indexOf(x.id) >= 0 ? ' hecho' : (k === i ? ' actual' : '')))); });
     c.appendChild(prog);
@@ -965,10 +1095,13 @@
   (function () { var b = $('pase-atras'); if (b) b.addEventListener('click', atras); })();
   try { TG_IDIOMA.registrar('«Pase de viaje»', function () { if (S.abierto) { S.mantener = true; pintar(); S.mantener = false; } }); } catch (e) {}
 
-  /* Para index.html (abrirPase) y para tools/probar_pase.js */
+  /* Para index.html (abrirPase), para modulos/horizonte.js (la leyenda de «¿Qué estoy viendo?»: leyenda y
+     texto) y para tools/probar_pase.js */
   window.TG_PASE = {
     abrir: abrir, cerrar: cerrar, abierto: function () { return S.abierto; }, filas: PASE_UI,
+    leyenda: leyenda, texto: function (k, v) { return t(k, v); },
     _prueba: {
+      como: COMO, aqui: aquiMarcha,
       rutas: RUTAS, tesoro: TESORO, contorno: CONTORNO, estado: function () { return S; }, paradasDe: paradasDe, textoLugar: textoLugar,
       leerTesoro: leerTesoro, borrarTesoro: borrarTesoro, leerTrazado: leerTrazado, pedirTrazado: pedirTrazado, distGC: distGC,
       alPosMarcha: alPosMarcha, alPosTesoro: alPosTesoro, num: num, distTxt: distTxt, durTxt: durTxt, radio: RADIO_PARADA, radioTesoro: RADIO_TESORO
