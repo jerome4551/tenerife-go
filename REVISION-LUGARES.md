@@ -1,7 +1,7 @@
-# Revisión de los 1067 lugares
+# Revisión de los 1077 lugares
 
 **1 de diciembre de 2026.** Generado con `node tools/informe_lugares.js`.
-Barre los 1067, no una muestra. Lo que no se puede comprobar desde aquí sale
+Barre los 1077, no una muestra. Lo que no se puede comprobar desde aquí sale
 contado y listado, no callado.
 
 ## 0 · El estado de cada área, de un vistazo
@@ -21,7 +21,7 @@ el «deducida» es el resultado honesto, no una tarea pendiente.
 | `idiomas` | **cerrado** | Diez idiomas. auditar_idioma.js da 0 hallazgos en los diez sobre 1.705 textos de lugar y 544 de interfaz cada uno. 0 etiquetas sin |
 | `asistente` | **cerrado** | 122 respuestas x 10 idiomas = 1220, todas alcanzables desde el buscador; ninguna en un solo idioma (CHAT_KB fuera, 12/10/2026). La |
 | `mapa_sin_conexion` | **cerrado** | 76 controles en verde, 99,77 % de pixeles pintados con el estilo de la app, 12 teselas sin red. |
-| `coordenadas` | abierto | 267 verificadas con su fuente · 800 sin mirar · 20 puestas a ojo · 15 redondas a proposito |
+| `coordenadas` | abierto | 279 verificadas con su fuente · 798 sin mirar · 20 puestas a ojo · 15 redondas a proposito |
 | `municipio_de_cada_ficha` | **cerrado** | Aqui NO se escriben las cifras: las cuenta `node tools/auditar_municipio.js` al ejecutarse, porque un numero escrito a mano se que |
 | `lugares_en_el_mar` | **cerrado** | 0 fichas fuera de tierra que no sean puertos, marinas o charcos. |
 | `avisos_aemet` | **cerrado** | tools/probar_avisos_aemet.py 24 de 24 con copias reales de AEMET (tools/pruebas/aemet/); tools/probar_avisos.js 75 de 75 en un nav |
@@ -98,8 +98,8 @@ parecía que todo fallaba siempre.
 
 | | fichas |
 |---|---|
-| **Coordenada verificada**, con su fuente apuntada en `datos/verificado.json` | **267** |
-| Coordenada nunca comprobada por nadie | **800** |
+| **Coordenada verificada**, con su fuente apuntada en `datos/verificado.json` | **279** |
+| Coordenada nunca comprobada por nadie | **798** |
 
 **Lo que no está verificado no es que esté mal: es que nadie lo ha mirado
 todavía.** Son dos cosas distintas y este informe no las mezcla.
@@ -143,14 +143,24 @@ De dónde viene cada una:
 | `boxeo-teamsamuel-granadilla` | 2026-11-27 | Marcador de Jerome en Google Maps, captura del 27-11-2026 (28.0583285, -16.5856768; «Dirección cercana: …, C. la Pastilla, 38611») |
 | `calistenia-abrigos-granadilla` | 2026-12-01 | Cabildo de Tenerife, datos abiertos: «Centros deportivos y de ocio en Tenerife» (CC BY; el portal lo da actualizado el 31-05-2026; leído el 01-12-2026): «Parque calistenia», Calle La Gaviota, s/n, 38618 Granadilla de Abona, referencia «Los Abrigos» (28.03109349, -16.59269149; dado de alta el 02-11-2023); en OpenStreetMap, a 9 m de una pista deportiva. que.es (20-02-2019): un circuito de workout y un parque de calistenia en Los Abrigos, junto al polideportivo |
 | `calistenia-arenales-arona` | 2026-12-01 | Cabildo de Tenerife, datos abiertos: «Centros deportivos y de ocio en Tenerife» (CC BY; el portal lo da actualizado el 31-05-2026; leído el 01-12-2026): «Parque calistenia», Calle Arenales, s/n, 38650 Arona (28.06036646, -16.72409066; dado de alta el 24-10-2023); en OpenStreetMap cae dentro de un parque, a 48 m de la calle Arenales |
+| `calistenia-calvario-santaursula` | 2026-12-01 | Marcador de Jerome en Google Maps, captura del 01-12-2026 (28.4230077, -16.5000738; «Dirección cercana: Calistenia El Calvario, C. el Tamganillo, 11, 38390 Sta Úrsula»; el «Cerca de…» nombra un negocio y no se copia); no está en el fichero del Cabildo; en OpenStreetMap, a 5 m de una pista deportiva, a 66 m de la calle el Tanganillo y a 81 m del Terrero de El Calvario |
 | `calistenia-elpaso-laguna` | 2026-11-30 | Marcador de Jerome en Google Maps, captura del 30-11-2026 (28.4556818, -16.3029646; «Dirección cercana: Parque de barras calistenia El Paso, Av. el Paso, 56, 38108 La Laguna»); no está en el fichero del Cabildo ni en OpenStreetMap; en OpenStreetMap, el marcador cae dentro de un parque |
+| `calistenia-hoyamachado-tacoronte` | 2026-12-01 | Cabildo de Tenerife, datos abiertos: «Centros deportivos y de ocio en Tenerife» (CC BY; el portal lo da actualizado el 31-05-2026; leído el 01-12-2026): «Parque calistenia», Parque Hoya Machado, s/n, 38350 Tacoronte (28.48001205, -16.41423084; dado de alta el 23-10-2023); en OpenStreetMap cae dentro de un parque, y el «Parque urbano deportivo Hoya Machado» está a 35 m |
+| `calistenia-iberoamericana-orotava` | 2026-12-01 | Marcador de Jerome en Google Maps, captura del 01-12-2026 (28.3937228, -16.5244085; «Cerca de CEIP San Agustín, La Orotava»; la «Dirección cercana» no nombra el parque y no se copia); no está en el fichero del Cabildo; en OpenStreetMap cae dentro de un parque sin nombre, a 49 m de una pista, a 66 m de la Avenida de la Comunidad Iberoamericana y a 80 m del CEIP San Agustín |
 | `calistenia-lasindias-sct` | 2026-12-01 | Cabildo de Tenerife, datos abiertos: «Centros deportivos y de ocio en Tenerife» (CC BY; el portal lo da actualizado el 31-05-2026; leído el 01-12-2026): «Parque calistenia», Parque Las Indias, s/n, 38008 Santa Cruz de Tenerife (28.46802532, -16.27185945; dado de alta el 23-10-2023) |
 | `calistenia-lasrosas-arona` | 2026-12-01 | Marcador de Jerome en Google Maps, captura del 01-12-2026 (28.0199253, -16.6541456; «Junto a Parque Urbano de las Rosas Calistenia, Arona»; «Dirección cercana: Parque Urbano de las Rosas Calistenia, C. Cefeo, 4, 38631 Arona»); no está en el fichero del Cabildo; en OpenStreetMap, el marcador cae dentro de un parque. El Ayuntamiento inauguró el parque urbano de Las Rosas el 18-03-2022, con un sector de actividad física con calistenia (Diario de Avisos, «Cuatro parques en uno en Las Rosas», 03-2022; El Día) |
 | `calistenia-lasrosas-rosario` | 2026-11-30 | Marcador de Jerome en Google Maps, captura del 30-11-2026 (28.4395461, -16.3702961; «Cerca de Centro integral de Formación y Empleo Lomo Pelado, La Esperanza»; «Dirección cercana: Parque Juvenil de Las Rosas, Calle Ronda, 6, 38290 La Esperanza»); no está en el fichero del Cabildo; en OpenStreetMap, el marcador cae dentro de una zona de juegos |
 | `calistenia-madronal-adeje` | 2026-12-01 | Marcador de Jerome en Google Maps, captura del 01-12-2026 (28.0956571, -16.7247685; «Dirección cercana: Calistenia El Madroñal, Av. Kurt Konrad Mayer, 33, 38670 Costa Adeje»); no está en el fichero del Cabildo; en OpenStreetMap, el marcador queda a 18 m de una pista deportiva y a 25 m de la calle El Sauce |
 | `calistenia-medano-granadilla` | 2026-12-01 | Cabildo de Tenerife, datos abiertos: «Centros deportivos y de ocio en Tenerife» (CC BY; el portal lo da actualizado el 31-05-2026; leído el 01-12-2026): «Parque calistenia», Plaza de Galicia, s/n, 38612 Granadilla de Abona, referencia «El Medano» (28.04631515, -16.53601192; dado de alta el 24-10-2023); en OpenStreetMap cae dentro de un parque con zona de juegos, a 25 m del punto de la plaza de Galicia. El Ayuntamiento lo anunció en 2021 (Tenerife Weekly, 24-10-2021: un parque de calistenia en la plaza Galicia) |
+| `calistenia-nateros-matanza` | 2026-12-01 | Cabildo de Tenerife, datos abiertos: «Centros deportivos y de ocio en Tenerife» (CC BY; el portal lo da actualizado el 31-05-2026; leído el 01-12-2026): «Parque calistenia», Calle San Cristobal, s/n, 38379 La Matanza, referencia «Los Nateros» (28.4429778, -16.44120564; dado de alta el 24-10-2023); en OpenStreetMap, a 7 m de la calle San Cristóbal y a 11 m del «Circuito de Jogging Los Nateros» |
+| `calistenia-nazareno-realejos` | 2026-12-01 | Marcador de Jerome en Google Maps, captura del 01-12-2026 (28.3798197, -16.5831451; «Cerca de Ayuntamiento de Los Realejos, Los Realejos»; «Dirección cercana: Calistenia El Nazareno, C. Reyes Catolicos, 3, 38410 Los Realejos»); no está en el fichero del Cabildo; el texto de mayo de la app (el de deporte-realejos-street-workout) ya decía que Los Realejos tiene parques «en El Nazareno»; en OpenStreetMap, a 22 m de la calle Reyes Católicos y del Paseo las Pasteleras, y a 58 m de la Avenida de Los Remedios |
+| `calistenia-palmeras-santaursula` | 2026-12-01 | Cabildo de Tenerife, datos abiertos: «Centros deportivos y de ocio en Tenerife» (CC BY; el portal lo da actualizado el 31-05-2026; leído el 01-12-2026): «Parque calistenia», Avenida Las Palmeras, s/n, 38390 Santa Úrsula (28.42708063, -16.49122554; dado de alta el 23-10-2023); en OpenStreetMap cae dentro de una zona deportiva, a 25 m de la avenida; calisthenics-parks.com tiene un sitio de ejercicio en la Avenida Las Palmeras de Santa Úrsula |
+| `calistenia-pinar-victoria` | 2026-12-01 | Cabildo de Tenerife, datos abiertos: «Centros deportivos y de ocio en Tenerife» (CC BY; el portal lo da actualizado el 31-05-2026; leído el 01-12-2026): «Parque calistenia», Calle Domingo Salazar, s/n, 38380 La Victoria (28.43231667, -16.473231; dado de alta el 23-10-2023); en OpenStreetMap cae dentro de un parque, a 87 m de una zona de juegos y a 190 m del Complejo Deportivo El Pinar; calisthenics-parks.com pone sus dos sitios de La Victoria de Acentejo en la calle Domingo Salazar, uno con el nombre de «Parque el pinar» |
 | `calistenia-puerto-sanmiguel` | 2026-12-01 | Cabildo de Tenerife, datos abiertos: «Centros deportivos y de ocio en Tenerife» (CC BY; el portal lo da actualizado el 31-05-2026; leído el 01-12-2026): «Parque calistenia», zona Puerto de San Miguel, s/n, 38639, referencia «Amarilla Golf» (28.02197436, -16.61147499; dado de alta el 02-11-2023). El fichero lo pone en Arona, pero el punto cae en San Miguel de Abona (por el polígono del municipio); en OpenStreetMap, junto al paseo de la costa |
+| `calistenia-realejobajo-realejos` | 2026-12-01 | Marcador de Jerome en Google Maps, captura del 01-12-2026 (28.3848830, -16.5896589; «Dirección cercana: Parque de Perros, Cam. de Icod el Alto, 1, 38419 Los Realejos»; el «Cerca de…» nombra un espacio que no consta como público y no se copia); y calisthenics-parks.com (el sitio 32569, «Parque de Perros», Camino de Icod el Alto, 1): barra de dominadas, paralelas y escalera horizontal de dos alturas, con fotos de marzo de 2026. No está en el fichero del Cabildo; en OpenStreetMap, a 12 m del borde de un parque sin nombre, a 31 m de una zona de juegos y a 67 m del Camino de Icod el Alto; el barrio, Realejo Bajo |
 | `calistenia-taco-laguna` | 2026-12-01 | Cabildo de Tenerife, datos abiertos: «Centros deportivos y de ocio en Tenerife» (CC BY; el portal lo da actualizado el 31-05-2026; leído el 01-12-2026): «Parque calistenia», Calle El Cristo, 26, 38108 La Laguna, referencia «Parque Las Torres de Taco» (28.45413962, -16.29473149; dado de alta el 23-10-2023); en OpenStreetMap cae dentro del parque. El Ayuntamiento lo inauguró en julio de 2023 en el Complejo Deportivo Parque Las Torres de Taco (Diario de Avisos: «La Laguna inaugura un parque de calistenia en el complejo deportivo de Taco»). El marcador de Jerome en Google Maps, captura del 30-11-2026 (28.4534106, -16.2948928; «Dirección cercana: Compejo Deportivo Parque Las Torres, 38108 La Laguna») queda a 83 m, en una pista del complejo |
+| `calistenia-taoro-puertocruz` | 2026-12-01 | Cabildo de Tenerife, datos abiertos: «Centros deportivos y de ocio en Tenerife» (CC BY; el portal lo da actualizado el 31-05-2026; leído el 01-12-2026): «Parque calistenia», Camino La Sortija, s/n, 38400 Puerto de la Cruz, referencia «Parque Taoro» (28.40997816, -16.54774634; dado de alta el 23-10-2023); en OpenStreetMap cae dentro de un parque, a 28 m del Camino de las Sortijas y a 47 m del parque canino Taoro Can |
+| `calistenia-toscal-realejos` | 2026-12-01 | Cabildo de Tenerife, datos abiertos: «Centros deportivos y de ocio en Tenerife» (CC BY; el portal lo da actualizado el 31-05-2026; leído el 01-12-2026): «Gimnasio al aire libre», Calle Ecuador, s/n, 38418 Los Realejos (28.3962815, -16.57369141; dado de alta el 23-10-2023); y calisthenics-parks.com (el sitio 13473, «Outdoor gym - Los Realejos», calle Los Potreros, 38417): barras de dominadas, paralelas, escalera horizontal, espaldera y barras bajas. En OpenStreetMap, el punto cae dentro de un parque, en el cruce de la calle Ecuador (26 m) con la calle Los Potreros (24 m); el barrio, Toscal-Longuera |
 | `calistenia-zamorano-tegueste` | 2026-12-01 | Cabildo de Tenerife, datos abiertos: «Centros deportivos y de ocio en Tenerife» (CC BY; el portal lo da actualizado el 31-05-2026; leído el 01-12-2026): «Parque calistenia», Carretera General TF-13, s/n, 38280 Tegueste (28.52061381, -16.33515593; dado de alta el 23-10-2023); en OpenStreetMap cae dentro de un parque, junto a la carretera de La Laguna a Punta del Hidalgo |
 | `camping-las-lajas` | 2026-09-28 | Cabildo de Tenerife, Tenerife ON, enlace «Acceso» de la ficha de la zona de acampada: tenerifeon.es/equipamientos/zona-de-acampada/las-lajas. Aportada por Jerome el 28 de septiembre de 2026. |
 | `castillo-san-miguel-garachico` | 2026-10-17 | OSM area/195580026 «Castillo de San Miguel» (fort), a 0 m. Sin fuente oficial: con el OK de Jerome, que vive en la isla y conoce el sitio («vivo aquí y conozco estos lugares», 17/10/2026)  [datos/entregas/lanzamiento-lugares.json, pendiente_de_jerome] |
@@ -172,6 +182,8 @@ De dónde viene cada una:
 | `cueva-viento` | 2026-09-27 | OSM del repositorio: «Cueva del Viento Centro de Visitantes» (attraction), a 2 m de la coordenada redonda anterior. Elemento unico con ese nombre en el extracto. |
 | `deporte-orotava-parque` | 2026-09-27 | OSM del repositorio: «Complejo Deportivo El Mayorazgo» (sports_centre), a 1 m del pin redondo: el punto ya estaba encima, lo que faltaba eran los decimales. Es el complejo deportivo municipal de La Orotava. |
 | `deporte-parque-granja` | 2026-12-01 | Cabildo de Tenerife, datos abiertos: «Centros deportivos y de ocio en Tenerife» (CC BY; el portal lo da actualizado el 31-05-2026; leído el 01-12-2026): «Parque calistenia», Parque La Granja, s/n, 38007 Santa Cruz de Tenerife (28.46235418, -16.2655509; dado de alta el 23-10-2023). El marcador de Jerome en Google Maps, captura del 30-11-2026 (28.4623310, -16.2655129) queda a 4 m; el punto que tenía la ficha (28.4631, -16.2653, de mayo, sin fuente), a 86 m |
+| `deporte-puerto-cruz-piscina` | 2026-12-01 | Marcador de Jerome en Google Maps, captura del 01-12-2026 (28.4179513, -16.5416852; «Cerca de Playa Martiánez, Puerto de la Cruz»; «Dirección cercana: Parque de Calistenia "Playa Martianez", Av. de Cristobal Colón, 18A, 38400 Puerto de la Cruz»); y calisthenics-parks.com (el sitio 31354, «Paseo Marítimo de Cristobal Colon», Avenida de Cristóbal Colón 22, 38400 Puerto de la Cruz): barras de dominadas y paralelas. No está en el fichero del Cabildo; en OpenStreetMap, a 48 m de la Playa Martiánez y a 58 m de la Avenida Cristóbal Colón |
+| `deporte-realejos-street-workout` | 2026-12-01 | Marcador de Jerome en Google Maps, captura del 01-12-2026 (28.3891738, -16.5632197; «Dirección cercana: Street Workout Los Realejos, C. los Afligidos, 121, 38419 Los Realejos»; el «Cerca de…» nombra una finca que no consta como sitio público y no se copia); no está en el fichero del Cabildo; el texto de mayo de la app hablaba de un parque de calistenia en ese barrio (lo llamaba «La Montaña»); en OpenStreetMap, a 16 m de un parque sin nombre, a 23 m de la calle Barbuzano y a 24 m de la calle Los Afligidos; el barrio, La Montañeta (a 174 m) |
 | `deporte-san-isidro-zona` | 2026-12-01 | Cabildo de Tenerife, datos abiertos: «Centros deportivos y de ocio en Tenerife» (CC BY; el portal lo da actualizado el 31-05-2026; leído el 01-12-2026): «Parque calistenia», Avenida Santa Cruz, 32, 38611 Granadilla de Abona, referencia «San Isidro» (28.08151372, -16.56141722; dado de alta el 24-10-2023); en OpenStreetMap, a 13 m del paseo de Cha Joaquina. El Ayuntamiento lo anunció en 2021 en el parque Cha Joaquina (Tenerife Weekly, 24-10-2021). El punto que tenía la ficha (28.0815, -16.5614, de mayo, sin fuente) quedaba a 2 m |
 | `deporte-sc-plaza-espana` | 2026-12-01 | Cabildo de Tenerife, datos abiertos: «Centros deportivos y de ocio en Tenerife» (CC BY; el portal lo da actualizado el 31-05-2026; leído el 01-12-2026): «Parque calistenia», Avenida Marítima, s/n, 38003 Santa Cruz de Tenerife, referencia «Plaza Cabildo de Tenerife» (28.46597559, -16.24628699; dado de alta el 23-10-2023). El punto que tenía la ficha (28.4674, -16.2502, de mayo, sin fuente) quedaba a 414 m |
 | `deporte-valle-san-lorenzo-kenguru` | 2026-12-01 | Cabildo de Tenerife, datos abiertos: «Centros deportivos y de ocio en Tenerife» (CC BY; el portal lo da actualizado el 31-05-2026; leído el 01-12-2026): «Parque calistenia», Zona Recreativa El Almendro, s/n, 38626 Arona, referencia «Valle San Lorenzo» (28.09103436, -16.64902071; dado de alta el 24-10-2023); en OpenStreetMap cae dentro de un parque, a 28 m del punto del parque El Almendro. El punto que tenía la ficha (28.091, -16.649, de mayo, sin fuente) quedaba a 4 m |
@@ -434,16 +446,16 @@ cuáles, así que desde aquí no se pueden separar.
 ## 1 · Con cuánta precisión está escrita cada coordenada
 
 Decimales **significativos** —los ceros de la derecha no cuentan— del eje
-menos preciso de cada ficha. Es la cuenta entera de los 1067, no un umbral:
+menos preciso de cada ficha. Es la cuenta entera de los 1077, no un umbral:
 
 | decimales | cuadrícula | fichas |
 |---|---|---|
 | 1 | ~11 km | **2** |
 | 2 | ~1,1 km | **29** |
 | 3 | ~110 m | **131** |
-| 4 | ~11 m | **542** |
-| 5 | ~1 m | **54** |
-| 6 | ~10 cm | **280** |
+| 4 | ~11 m | **540** |
+| 5 | ~1 m | **56** |
+| 6 | ~10 cm | **290** |
 | 7 | ~1 cm | **28** |
 | 15 |  | **1** |
 
@@ -503,7 +515,7 @@ caigan a la vez por casualidad es una entre un millón.
 
 ## 2 · Fichas que comparten coordenada exacta
 
-**62 grupos, 136 fichas.** La mayoría es a propósito: una playa y su
+**62 grupos, 135 fichas.** La mayoría es a propósito: una playa y su
 webcam, una playa y su ficha de accesibilidad, un área recreativa y su
 zona de acampada, un puerto y los tres negocios que salen de él.
 
@@ -532,7 +544,7 @@ Son pares o tríos donde las acompañantes llevan prefijo conocido (`wc-`,
 - `mirador-teide` = `wc-teide-parque`
 - `piscinas-garachico` = `wc-garachico`
 - `piscina-jover-tejina` = `acc-piscina-jover`
-- `lago-martianez` = `deporte-puerto-cruz-piscina` = `wc-martianez`
+- `lago-martianez` = `wc-martianez`
 - `loro-parque` = `acc-loro-parque`
 - `playa-callao` = `surf-callao-salvaje`
 - `playa-torviscas` = `acc-playa-torviscas`
@@ -618,9 +630,9 @@ Salida de `node tools/auditar_municipio.js`:
 
 ```
 === el municipio que dice la ficha, contra donde cae el punto ===
-  lugares....................................... 1067
-    que nombran un municipio.................... 601
-    de esos, comprobados contra el POLIGONO del Cabildo 591
+  lugares....................................... 1077
+    que nombran un municipio.................... 611
+    de esos, comprobados contra el POLIGONO del Cabildo 601
     y con el punto en el agua: no cae en ningun municipio 10
   solo nombran una zona de varios municipios.... 15
   no declaran municipio......................... 451
@@ -672,14 +684,14 @@ tenerife.es, webtenerife.com, eldia.es y los dos endpoints de Overpass dan
 `000` o `403`. Todo lo de arriba sale de cruzar datos que ya estaban dentro
 del repositorio.
 
-## 6 · Lo que sí queda comprobado sobre los 1067
+## 6 · Lo que sí queda comprobado sobre los 1077
 
 | comprobación | resultado |
 |---|---|
-| Caen dentro de la caja de Tenerife | **1067 de 1067** |
-| Caen en tierra (capa `earth` de OSM) | **1058** de 1067; 9 en el agua a propósito, exentas con su motivo, y **0** que tendrían que estar en tierra (`auditar_en_el_mar.py`) |
-| Ids únicos y con el formato `[a-z0-9-]` | **1067** de 1067 |
-| Tienen `desc` y `cat` en los once idiomas | **1067** de 1067 |
+| Caen dentro de la caja de Tenerife | **1077 de 1077** |
+| Caen en tierra (capa `earth` de OSM) | **1068** de 1077; 9 en el agua a propósito, exentas con su motivo, y **0** que tendrían que estar en tierra (`auditar_en_el_mar.py`) |
+| Ids únicos y con el formato `[a-z0-9-]` | **1077** de 1077 |
+| Tienen `desc` y `cat` en los once idiomas | **1077** de 1077 |
 | Referencias huérfanas desde el planificador | **0** de 161 |
 | Zonas de baño sin orientación | **0** de 99 |
 | `lifeguard` con un valor que no sea true/false/null | **0** |
