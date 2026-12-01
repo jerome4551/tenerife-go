@@ -14222,7 +14222,7 @@ entradas del bloque del Teide.
 `idiomas/`, ni en el menú. Las respuestas están; la app todavía no sabe
 enseñarlas.
 
-## Idiomas · 61 tablas, 4001 filas (y 6.347 filas, dentro y fuera del fuente)
+## Idiomas · 61 tablas, 4002 filas (y 6.348 filas, dentro y fuera del fuente)
 
 *(Cifras del 12 de octubre: 34 filas nuevas de `UI_TX` para los avisos de
 AEMET, 3 del asistente para «socorro», 6 para ordenar los favoritos y 2 para
@@ -14525,8 +14525,8 @@ no la secundaria**.
 | Ids de lugar que cumplen `[a-z0-9-]` | **1077** |
 | Con calidad de agua, y su año | **46** · 46 |
 | Con alias de búsqueda, que los 3 filtros leen | **83** |
-| Con aviso `warn`, y su tipo existe en `WARN_I18N` | **116** · 0 huérfanos |
-| De esos, `warn:"mar"` | **49** |
+| Con aviso `warn`, y su tipo existe en `WARN_I18N` | **117** · 0 huérfanos |
+| De esos, `warn:"mar"` | **50** |
 | URLs de lugar sin cifrar | **0** de 28 |
 
 Cada cifra de esta tabla, y las dos del texto de abajo (los filtros del alias

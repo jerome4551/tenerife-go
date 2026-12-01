@@ -8939,6 +8939,10 @@ const IDIOMAS_INCOMPLETOS = [];
                             ficha duplicada nucleo-granadilla, que llevaba
                             "Чарко дел Пино"; al quedarse en una, el control
                             la vio rara y la canto
+   CIRILICO-OK: Пинто       el apellido del instituto "Канариас Кабрера Пинто"
+                            (La Laguna), una sola vez; no es "Пино" (pino), que
+                            con el Pino Gordo de Vilaflor (nota 89) sale cuatro
+                            veces y paso a frecuente
    CIRILICO-OK: Мейса       Meissa (HIP 26207), estrella de la carta del cielo,
                             con su nombre de las traducciones de Stellarium
                             (CIELO_UAI, en modulos/cielo.js); no es "Меса",
@@ -10342,7 +10346,7 @@ const places = [
     tags:["Laurisilva","UNESCO","Senderismo"] },
 
   { id:"icod", category:"naturaleza", name:"Drago Milenario", emoji:"🌳", color:"#2ecc71", lat:28.3665, lng:-16.7222,
-    desc:{ es:"El árbol más viejo de Canarias con más de 800 años. Pueblo de Icod y bodegas tradicionales." },
+    desc:{ es:"El mayor y más antiguo drago (Dracaena draco) que se conoce: se le calculan más de 800 años. Monumento Nacional. Pueblo de Icod y bodegas tradicionales." },
     cat:{ es:"Árbol Centenario" },
     tags:["Drago","Naturaleza","Histórico"] },
 
@@ -10388,7 +10392,7 @@ const places = [
     cat:{ es:"Playa de Lujo · Costa Adeje" },
     tags:["Lujo","Adeje","Familia","Bandera Azul"] },
 
-  { id:"benijo", warn:"mar", category:"playa", name:"Playa Benijo", emoji:"🌊", color:"#2c3e50", lat:28.5759, lng:-16.1852, lifeguard:true, blueFlag:false,
+  { id:"benijo", warn:"mar", category:"playa", name:"Playa Benijo", emoji:"🌊", color:"#2c3e50", lat:28.5759, lng:-16.1852, lifeguard:null, blueFlag:false,
     desc:{ es:"Arena negra volcánica con roques. Salvaje y agreste, perfecta para fotografía. Socorrismo solo en verano." },
     cat:{ es:"Playa Salvaje · Anaga" },
     tags:["Arena Negra","Salvaje","Roques","Anaga"] },
@@ -10513,7 +10517,7 @@ const places = [
     tags:["Volcánico","Sendero","Plataneras","Acantilado","La Guancha","Punta de Marrero","Norte"] },
 
 
-  { id:"masca", warn:"carretera", category:"montana", cats:["parking"], parking:{ plazas:null, gratis:true, precioHora:null, precioDia:null, precioFecha:null, aviso:{ es:"Plazas limitadas en cordón, con restricción estricta: máximo 2 horas entre las 08:00 y las 14:00, bajo riesgo de sanción." } }, name:"Masca", emoji:"🏔️", color:"#8e44ad", lat:28.3054, lng:-16.8399,
+  { id:"masca", warn:"masca", category:"montana", cats:["parking"], parking:{ plazas:null, gratis:true, precioHora:null, precioDia:null, precioFecha:null, aviso:{ es:"Plazas limitadas en cordón, con restricción estricta: máximo 2 horas entre las 08:00 y las 14:00, bajo riesgo de sanción." } }, name:"Masca", emoji:"🏔️", color:"#8e44ad", lat:28.3054, lng:-16.8399,
     desc:{ es:"Pueblo escondido en montañas. El barranco termina en playa virgen espectacular." },
     cat:{ es:"Pueblo y Barranco" },
     tags:["Barranco","Senderismo","Fotografía"] },
@@ -10525,7 +10529,7 @@ const places = [
     tags:["Astronomía","Estrellas","Ciencia"] },
 
   { id:"roques-garcia", category:"montana", cats:["montana","naturaleza","senderismo"], name:"Roques de García · Roque Cinchado", emoji:"🗿", color:"#a0522d", lat:28.2247, lng:-16.6317,
-    desc:{ es:"La ruta más visitada del Parque Nacional del Teide. Circular 3,5 km, 2 horas, fácil con algunos desniveles. Parte del Parador. Rodea los espectaculares Roques de García (el famoso 'Roque Cinchado' aparecía en los antiguos billetes de 1000 pesetas). Vistas al Teide, la Caldera, y mirador a la Llano de Ucanca. Buses 348/342. Aparcamiento gratuito amplio." },
+    desc:{ es:"Sendero circular que sale del Mirador de La Ruleta, el más visitado del Parque Nacional del Teide, junto al Parador: 3,5 km, 2 horas, fácil con algunos desniveles. Rodea los espectaculares Roques de García (el famoso 'Roque Cinchado' aparecía en los antiguos billetes de 1000 pesetas). Vistas al Teide, la Caldera y el Llano de Ucanca. Buses 348/342." },
     cat:{ es:"Volcánico" },
     tags:["Senderismo","Volcánico","Fotografía","Icónico","Teide","Roca","Circular","Fácil","Popular"] },
 
@@ -10886,11 +10890,11 @@ const places = [
     tags:["Mirador","Teide","Cráter","Teleférico","360°","Cumbre"] },
 
   { id:"mirador-punta-homem", category:"montana", name:"Mirador Cruz del Carmen", emoji:"🔭", color:"#283593", lat:28.5303, lng:-16.2805,
-    desc:{ es:"Centro de visitantes de Anaga. Mirador espectacular al mar y al bosque de laurisilva." },
+    desc:{ es:"Centro de visitantes de Anaga. Mirador en plena laurisilva con vistas a la Vega Lagunera, a la ciudad de La Laguna y, en días claros, al Teide." },
     cat:{ es:"Mirador · Anaga" },
     tags:["Mirador","Anaga","Centro Visitantes"] },
 
-  { id:"mirador-maska", warn:"carretera", category:"montana", name:"Mirador de Masca", emoji:"🔭", color:"#bf360c", lat:28.306, lng:-16.8404,
+  { id:"mirador-maska", warn:"masca", category:"montana", name:"Mirador de Masca", emoji:"🔭", color:"#bf360c", lat:28.306, lng:-16.8404,
     desc:{ es:"Vistas impresionantes al barranco y al pueblo de Masca enclavado entre montañas." },
     cat:{ es:"Mirador · Teno" },
     tags:["Mirador","Masca","Barranco","Dramático"] },
@@ -10920,7 +10924,7 @@ const places = [
     tags:["Senderismo","360°","Monumento Natural","Cardonal","Tabaibal","Los Cristianos"] },
 
   { id:"llano-ucanca", category:"montana", name:"Llano de Ucanca", emoji:"🌅", color:"#546e7a", lat:28.2113, lng:-16.6351,
-    desc:{ es:"La llanura más sobrecogedora del Parque Nacional del Teide. Un mar de arena volcánica negra rodeado de montañas y el Teide al fondo. Al amanecer se llena de colores naranjas y morados imposibles. El silencio aquí es absoluto, casi sagrado. El mismo paisaje que maravilló a Humboldt y a los primeros exploradores europeos. Acceso en coche, sin esfuerzo." },
+    desc:{ es:"La mayor llanura del Parque Nacional del Teide, formada por los materiales finos que el agua arrastra desde las paredes de la caldera, con el Teide y Pico Viejo al fondo. Tras lluvias fuertes, muy de vez en cuando, se forma un charco en el que se refleja el Teide. Mirador en el km 48,1 de la TF-21: acceso en coche, sin esfuerzo." },
     cat:{ es:"Llanura · Parque Nacional Teide" },
     tags:["Amanecer","Teide","Fotogénico","Parque Nacional","Mágico","Sin Esfuerzo"] },
 
@@ -11162,7 +11166,7 @@ const places = [
     tags:["Iglesia","Convento","Barroco","La Orotava","Milagro","Norte"] },
 
   { id:"mirador-humboldt", category:"mirador", cats:["mirador","montana"], name:"Mirador de Humboldt", emoji:"🌋", color:"#558b2f", lat:28.4078, lng:-16.5072,
-    desc:{ es:"⚠️ La planta baja del edificio sigue cerrada desde julio de 2014, cuando un juzgado ordenó cerrar el negocio que la ocupaba; el mirador está abierto y desde él se toman las famosas fotos del Valle de La Orotava. Mirador histórico a 320 m sobre el nivel del mar en la carretera TF-21 entre Santa Úrsula y La Orotava. Bautizado en honor a Alexander von Humboldt, que en 1799 quedó arrodillado ante la belleza del Valle de La Orotava. Vistas panorámicas del valle, Puerto de la Cruz, Los Realejos, los volcanes El Fraile y Las Arenas y el Teide al fondo. Inaugurado en 2010. Parking, área de descanso. Accesible." },
+    desc:{ es:"⚠️ La planta baja del edificio sigue cerrada desde julio de 2014, cuando un juzgado ordenó cerrar el negocio que la ocupaba; el mirador está abierto y desde él se toman las famosas fotos del Valle de La Orotava. Mirador histórico a 320 m sobre el nivel del mar en la carretera TF-21 entre Santa Úrsula y La Orotava. Bautizado en honor a Alexander von Humboldt, que en 1799 quedó maravillado ante la belleza del Valle de La Orotava. Vistas panorámicas del valle, Puerto de la Cruz, Los Realejos, los volcanes El Fraile y Las Arenas y el Teide al fondo. En febrero de 2023 el Cabildo prohibió aparcar a ambos lados de la carretera junto al mirador, por la caída de piedras de la ladera." },
     cat:{ es:"Mirador · La Orotava" },
     tags:["Mirador","Vistas","Historia","Humboldt","La Orotava","Norte","Cafetería","Valle Orotava","Teide"] },
 
@@ -11352,7 +11356,7 @@ const places = [
 
   { id:"teide-teleforico", category:"familia", name:"Teleférico del Teide", emoji:"🚡", color:"#e64a19", lat:28.2545, lng:-16.6258,
     reserva:true,
-    desc:{ es:"Sube hasta 3.555 m en 8 minutos. Reserva imprescindible. Vistas de todo el archipiélago." },
+    desc:{ es:"Sube hasta 3.555 m en unos 8 minutos. Reserva imprescindible: el billete solo se vende por internet y las plazas son limitadas. No pueden subir niños menores de 3 años, embarazadas ni personas con problemas de corazón o con movilidad reducida. En días claros se ven La Gomera, El Hierro, La Palma y Gran Canaria." },
     cat:{ es:"Teleférico · Parque Nacional" },
     tags:["Teleférico","Teide","Imprescindible","Familia"] },
 
@@ -11559,8 +11563,8 @@ const places = [
     cat:{ es:"Cala · Adeje" },
     tags:["Tortugas","Snorkel","Cala","Chiringuito","La Caleta","Oeste"] },
 
-  { id:"roque-bodegas", category:"playa", name:"Playa Roque de las Bodegas", emoji:"🌊", color:"#1a237e", lat:28.569, lng:-16.2051, lifeguard:false, blueFlag:false,
-    desc:{ es:"Playa salvaje de arena negra y grava en Anaga, muy cerca de Benijo. Roques imponentes saliendo del mar y olas rompiendo con fuerza. Sin servicios ni socorrismo: naturaleza pura." },
+  { id:"roque-bodegas", warn:"mar", category:"playa", name:"Playa Roque de las Bodegas", emoji:"🌊", color:"#1a237e", lat:28.569, lng:-16.2051, lifeguard:null, blueFlag:false,
+    desc:{ es:"Playa de arena negra y grava en Anaga, muy cerca de Benijo: la mayor y más concurrida de Taganana. Roques imponentes saliendo del mar y olas rompiendo con fuerza. Bares y restaurantes junto a la playa; socorrismo solo en verano." },
     cat:{ es:"Playa Salvaje · Anaga" },
     tags:["Salvaje","Roques","Anaga","Fotografía","Arena Negra"] },
 
@@ -13886,7 +13890,7 @@ const places = [
     tags:["Capital","Carnaval","Puerto","Auditorio","Cultura","Compras"] },
 
   { id:"ciudad-laguna", category:"ciudad", name:"San Cristóbal de La Laguna", emoji:"🎓", color:"#7b1fa2", lat:28.4879, lng:-16.3159,
-    desc:{ es:"Ciudad Patrimonio de la Humanidad UNESCO. Primera ciudad planificada del Atlántico, modelo de las ciudades coloniales americanas. Universidad, ambiente estudiantil, catedral, calles históricas y el mejor tapeo de la isla." },
+    desc:{ es:"Ciudad Patrimonio de la Humanidad UNESCO. Primera ciudad colonial española sin murallas, modelo de muchas ciudades coloniales de América. Universidad, ambiente estudiantil, catedral, calles históricas y el mejor tapeo de la isla." },
     cat:{ es:"Patrimonio UNESCO · La Laguna" },
     tags:["UNESCO","Histórico","Universidad","Tapas","Colonial","Cultura"] },
 
@@ -14039,12 +14043,12 @@ const places = [
     tags:["Pinos","Queso","Mirador","Norte","Rural","Vino"] },
 
   { id:"ciudad-santiago-teide", category:"ciudad", name:"Santiago del Teide", emoji:"⛰️", color:"#5d4037", lat:28.2974, lng:-16.8155,
-    desc:{ es:"Municipio que incluye Tamaimo, Puerto Santiago y Los Gigantes. Pueblo de montaña tranquilo a 925 m de altitud, ideal punto de partida para senderos. De aquí sale la guagua 355 de TITSA hacia el caserío de Masca (Buenavista del Norte), donde empieza el camino del barranco. Volcán Chinyero, última erupción de 1909. Mucho turismo rural." },
+    desc:{ es:"Municipio que incluye Tamaimo, Puerto Santiago y Los Gigantes. Pueblo de montaña tranquilo a unos 930 m de altitud, ideal punto de partida para senderos. De aquí sale la guagua 355 de TITSA hacia el caserío de Masca (Buenavista del Norte), donde empieza el camino del barranco. Volcán Chinyero, última erupción de 1909. Mucho turismo rural." },
     cat:{ es:"Pueblo de Montaña · Oeste" },
     tags:["Montaña","Chinyero","Senderismo","Oeste","Rural"] },
 
   { id:"ciudad-vilaflor", category:"ciudad", name:"Vilaflor de Chasna", emoji:"🌲", color:"#1b5e20", lat:28.1589, lng:-16.637,
-    desc:{ es:"El pueblo más alto de Canarias, a 1.400 m. Aire purísimo, pinares centenarios y vinos de altitud únicos. Puerta sur al Parque Nacional del Teide. Famoso por las castañas, almendros y los mejores pinos canarios." },
+    desc:{ es:"El pueblo más alto de Canarias, a 1.400 m. Aire purísimo, pinares centenarios y vinos de altitud únicos. Puerta sur al Parque Nacional del Teide. Tierra de papas, viñas y almendros, y del Pino Gordo, uno de los pinos canarios más grandes." },
     cat:{ es:"Pueblo más Alto de Canarias · Sur" },
     tags:["Más Alto","Pinos","Vino","Teide","Sur","Castañas"] },
 
@@ -14088,7 +14092,7 @@ const places = [
     tags:["Anaga","Faro","Piscinas","Senderismo","Norte","Auténtico"] },
 
   { id:"nucleo-taganana", category:"municipio", name:"Taganana", emoji:"🍇", color:"#33691e", lat:28.5606, lng:-16.2182,
-    desc:{ es:"Pueblo del corazón verde de Anaga, accesible por una carretera serpenteante entre laurisilva. Casas tradicionales colgadas en la ladera, viñedos en bancales y dos playas cercanas: Almáciga y Benijo. Anaga es Reserva de la Biosfera de la UNESCO." },
+    desc:{ es:"Pueblo del corazón verde de Anaga, accesible por una carretera serpenteante entre laurisilva. Casas tradicionales colgadas en la ladera, viñedos en bancales y tres playas cercanas: Roque de las Bodegas, Almáciga y Benijo. Anaga es Reserva de la Biosfera de la UNESCO." },
     cat:{ es:"Pueblo · Anaga UNESCO" },
     tags:["Anaga","UNESCO","Laurisilva","Vino","Playas","Auténtico"] },
 
@@ -14613,7 +14617,7 @@ const places = [
     tags:["Mirador","Lomo Molino","El Tanque","Isla Baja","Teide","Norte","Viñedos","Noroeste"] },
 
   { id:"mir-narices-teide", category:"mirador", name:"Mirador de las Narices del Teide", emoji:"🌋", color:"#b71c1c", lat:28.2384, lng:-16.6983,
-    desc:{ es:"Uno de los miradores más impresionantes del Parque Nacional del Teide, en el km 3,5 de la carretera TF-38 (Guía de Isora). Vista directa al Pico Viejo (cráter a unos 3.100 m) y a los 5 km² de coladas de lava negra de la última gran erupción de 1798, que generó las 'bocas de fuego' conocidas como las Narices del Teide (cima a 2.752 m). En días despejados se ven La Gomera, La Palma y El Hierro. Parking gratuito. Ideal para amanecer y atardecer, especialmente en otoño e invierno. A unos 14 km del Teleférico del Teide por carretera." },
+    desc:{ es:"Uno de los miradores más impresionantes del Parque Nacional del Teide, en el km 3,2 de la carretera TF-38 (Guía de Isora). Vista directa al Pico Viejo (cráter a unos 3.100 m) y a las coladas de lava negra de la erupción de 1798, la última dentro del Parque Nacional y la más larga de las históricas de Tenerife, que abrió las 'bocas de fuego' conocidas como las Narices del Teide (cima a 2.752 m). En días despejados se ven La Gomera, La Palma y El Hierro. A unos 14 km del Teleférico del Teide por carretera." },
     cat:{ es:"Mirador · Narices del Teide · TF-38" },
     tags:["Mirador","Narices del Teide","Pico Viejo","Volcán","Teide","TF-38","Lava","1798","Impresionante","Parking"] },
 
@@ -35512,7 +35516,7 @@ function closePrivacyPanel() {
    ============================================================ */
 (function () {
   'use strict';
-  var WARN_ICON = { mar: '\ud83c\udf0a', altura: '\ud83c\udfd4\ufe0f', sendero: '\ud83e\udd7e', vertigo: '\u26a0\ufe0f', incendio: '\ud83d\udd25', carretera: '\ud83d\ude97' };
+  var WARN_ICON = { mar: '\ud83c\udf0a', altura: '\ud83c\udfd4\ufe0f', sendero: '\ud83e\udd7e', vertigo: '\u26a0\ufe0f', incendio: '\ud83d\udd25', carretera: '\ud83d\ude97', masca: '\ud83d\udea7' };
   var WARN_I18N = {
     mar: {
       es: "Mar con oleaje y corrientes: báñese solo con mar en calma y respete banderas y cierres.",
@@ -35579,6 +35583,17 @@ function closePrivacyPanel() {
       zh: "狭窄多弯的山路：请慢行，会车时利用加宽处。",
       zht: "狹窄多彎的山路：請慢行，會車時利用加寬處。",
       bg: "Тесен планински път със завои: карайте спокойно и използвайте разширенията за разминаване.", pl: "Wąska, kręta droga górska: jechać spokojnie i korzystać z mijanek.", ro: "Drum de munte îngust și cu curbe: conduceți calm și folosiți lărgirile drumului ca să faceți loc mașinilor din sens opus."
+    },
+    masca: {
+      es: "Carretera de montaña estrecha y con curvas (TF-436): conduzca con calma y use los ensanches para cruzarse. Con alerta por incendio u otra emergencia, el Cabildo puede cerrarla de 9:00 a 16:00 a los coches de visitantes y de alquiler; pasan los vecinos, los trabajadores y el transporte colectivo, como la guagua 355.",
+      en: "Narrow, winding mountain road (TF-436): drive calmly and use passing bays to let cars through. During a fire or other emergency alert, the Cabildo may close it from 9:00 to 16:00 to visitors’ and rental cars; residents, workers and public transport, such as bus 355, can still get through.",
+      fr: "Route de montagne étroite et sinueuse (TF-436) : conduisez prudemment et utilisez les élargissements pour vous croiser. En cas d’alerte incendie ou d’autre urgence, le Cabildo peut la fermer de 9 h à 16 h aux voitures des visiteurs et de location ; seuls passent les habitants, les travailleurs et les transports collectifs, comme le bus 355.",
+      de: "Enge, kurvige Bergstraße (TF-436): ruhig fahren und Ausweichstellen zum Passieren nutzen. Bei Waldbrand- oder anderem Notfallalarm kann der Cabildo sie von 9 bis 16 Uhr für Besucher- und Mietwagen sperren; durch dürfen nur Anwohner, Beschäftigte und öffentliche Verkehrsmittel wie der Bus 355.",
+      it: "Strada di montagna stretta e tortuosa (TF-436): guidi con calma e usi le piazzole per incrociare. In caso di allerta incendi o di altra emergenza, il Cabildo può chiuderla dalle 9:00 alle 16:00 alle auto dei visitatori e a noleggio; passano solo residenti, lavoratori e trasporto collettivo, come l’autobus 355.",
+      nl: "Smalle bochtige bergweg (TF-436): rijd rustig en gebruik passeerplaatsen om elkaar te passeren. Bij een brand- of ander noodalarm kan de Cabildo de weg van 9.00 tot 16.00 uur afsluiten voor auto’s van bezoekers en huurauto’s; alleen bewoners, werknemers en openbaar vervoer, zoals bus 355, mogen erdoor.",
+      zh: "狭窄多弯的山路（TF-436）：请慢行，会车时利用加宽处。遇火灾或其他紧急警报时，岛政府可在9:00至16:00禁止游客车辆和租赁车通行；只有居民、上班人员和公共交通（如355路公交）可以通过。",
+      zht: "狹窄多彎的山路（TF-436）：請慢行，會車時利用加寬處。遇火災或其他緊急警報時，島政府可在9:00至16:00禁止遊客車輛和租賃車通行；只有居民、上班人員和公共交通（如355路公車）可以通過。",
+      bg: "Тесен планински път със завои (TF-436): карайте спокойно и използвайте разширенията за разминаване. При тревога за пожар или друга извънредна ситуация Кабилдото може да го затвори от 9:00 до 16:00 за колите на посетители и колите под наем; минават само местните жители, работещите и обществения транспорт, като автобус 355.", pl: "Wąska, kręta droga górska (TF-436): jechać spokojnie i korzystać z mijanek. W razie alarmu pożarowego lub innego zagrożenia Cabildo może ją zamknąć w godz. 9:00–16:00 dla samochodów turystów i aut z wypożyczalni; przejadą tylko mieszkańcy, pracownicy i transport zbiorowy, np. autobus 355.", ro: "Drum de munte îngust și cu curbe (TF-436): conduceți calm și folosiți lărgirile drumului ca să faceți loc mașinilor din sens opus. La alertă de incendiu sau altă urgență, Cabildo îl poate închide între 9:00 și 16:00 pentru mașinile vizitatorilor și cele închiriate; trec doar localnicii, cei care lucrează acolo și transportul în comun, cum ar fi autobuzul 355."
     }
   };
   function warnLang() {
