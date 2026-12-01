@@ -1,7 +1,7 @@
-# Revisión de los 1063 lugares
+# Revisión de los 1067 lugares
 
 **1 de diciembre de 2026.** Generado con `node tools/informe_lugares.js`.
-Barre los 1063, no una muestra. Lo que no se puede comprobar desde aquí sale
+Barre los 1067, no una muestra. Lo que no se puede comprobar desde aquí sale
 contado y listado, no callado.
 
 ## 0 · El estado de cada área, de un vistazo
@@ -21,7 +21,7 @@ el «deducida» es el resultado honesto, no una tarea pendiente.
 | `idiomas` | **cerrado** | Diez idiomas. auditar_idioma.js da 0 hallazgos en los diez sobre 1.705 textos de lugar y 544 de interfaz cada uno. 0 etiquetas sin |
 | `asistente` | **cerrado** | 122 respuestas x 10 idiomas = 1220, todas alcanzables desde el buscador; ninguna en un solo idioma (CHAT_KB fuera, 12/10/2026). La |
 | `mapa_sin_conexion` | **cerrado** | 76 controles en verde, 99,77 % de pixeles pintados con el estilo de la app, 12 teselas sin red. |
-| `coordenadas` | abierto | 259 verificadas con su fuente · 804 sin mirar · 21 puestas a ojo · 16 redondas a proposito |
+| `coordenadas` | abierto | 267 verificadas con su fuente · 800 sin mirar · 20 puestas a ojo · 15 redondas a proposito |
 | `municipio_de_cada_ficha` | **cerrado** | Aqui NO se escriben las cifras: las cuenta `node tools/auditar_municipio.js` al ejecutarse, porque un numero escrito a mano se que |
 | `lugares_en_el_mar` | **cerrado** | 0 fichas fuera de tierra que no sean puertos, marinas o charcos. |
 | `avisos_aemet` | **cerrado** | tools/probar_avisos_aemet.py 24 de 24 con copias reales de AEMET (tools/pruebas/aemet/); tools/probar_avisos.js 75 de 75 en un nav |
@@ -98,8 +98,8 @@ parecía que todo fallaba siempre.
 
 | | fichas |
 |---|---|
-| **Coordenada verificada**, con su fuente apuntada en `datos/verificado.json` | **259** |
-| Coordenada nunca comprobada por nadie | **804** |
+| **Coordenada verificada**, con su fuente apuntada en `datos/verificado.json` | **267** |
+| Coordenada nunca comprobada por nadie | **800** |
 
 **Lo que no está verificado no es que esté mal: es que nadie lo ha mirado
 todavía.** Son dos cosas distintas y este informe no las mezcla.
@@ -141,9 +141,15 @@ De dónde viene cada una:
 | `boxeo-proteam-tacoronte` | 2026-11-27 | Marcador de Jerome en Google Maps, captura del 27-11-2026 (28.4838873, -16.4109155; «Dirección cercana: …, Ctra. Gral. Tejina-Tacoronte, 56B, 38350 Tacoronte») |
 | `boxeo-richikb-sct` | 2026-11-26 | Marcador de Jerome en Google Maps, captura del 26-11-2026 (28.4663835, -16.2612566; «Dirección cercana: …, C. Ramón y Cajal, 51, 38004 Santa Cruz de Tenerife») |
 | `boxeo-teamsamuel-granadilla` | 2026-11-27 | Marcador de Jerome en Google Maps, captura del 27-11-2026 (28.0583285, -16.5856768; «Dirección cercana: …, C. la Pastilla, 38611») |
+| `calistenia-abrigos-granadilla` | 2026-12-01 | Cabildo de Tenerife, datos abiertos: «Centros deportivos y de ocio en Tenerife» (CC BY; el portal lo da actualizado el 31-05-2026; leído el 01-12-2026): «Parque calistenia», Calle La Gaviota, s/n, 38618 Granadilla de Abona, referencia «Los Abrigos» (28.03109349, -16.59269149; dado de alta el 02-11-2023); en OpenStreetMap, a 9 m de una pista deportiva. que.es (20-02-2019): un circuito de workout y un parque de calistenia en Los Abrigos, junto al polideportivo |
+| `calistenia-arenales-arona` | 2026-12-01 | Cabildo de Tenerife, datos abiertos: «Centros deportivos y de ocio en Tenerife» (CC BY; el portal lo da actualizado el 31-05-2026; leído el 01-12-2026): «Parque calistenia», Calle Arenales, s/n, 38650 Arona (28.06036646, -16.72409066; dado de alta el 24-10-2023); en OpenStreetMap cae dentro de un parque, a 48 m de la calle Arenales |
 | `calistenia-elpaso-laguna` | 2026-11-30 | Marcador de Jerome en Google Maps, captura del 30-11-2026 (28.4556818, -16.3029646; «Dirección cercana: Parque de barras calistenia El Paso, Av. el Paso, 56, 38108 La Laguna»); no está en el fichero del Cabildo ni en OpenStreetMap; en OpenStreetMap, el marcador cae dentro de un parque |
 | `calistenia-lasindias-sct` | 2026-12-01 | Cabildo de Tenerife, datos abiertos: «Centros deportivos y de ocio en Tenerife» (CC BY; el portal lo da actualizado el 31-05-2026; leído el 01-12-2026): «Parque calistenia», Parque Las Indias, s/n, 38008 Santa Cruz de Tenerife (28.46802532, -16.27185945; dado de alta el 23-10-2023) |
+| `calistenia-lasrosas-arona` | 2026-12-01 | Marcador de Jerome en Google Maps, captura del 01-12-2026 (28.0199253, -16.6541456; «Junto a Parque Urbano de las Rosas Calistenia, Arona»; «Dirección cercana: Parque Urbano de las Rosas Calistenia, C. Cefeo, 4, 38631 Arona»); no está en el fichero del Cabildo; en OpenStreetMap, el marcador cae dentro de un parque. El Ayuntamiento inauguró el parque urbano de Las Rosas el 18-03-2022, con un sector de actividad física con calistenia (Diario de Avisos, «Cuatro parques en uno en Las Rosas», 03-2022; El Día) |
 | `calistenia-lasrosas-rosario` | 2026-11-30 | Marcador de Jerome en Google Maps, captura del 30-11-2026 (28.4395461, -16.3702961; «Cerca de Centro integral de Formación y Empleo Lomo Pelado, La Esperanza»; «Dirección cercana: Parque Juvenil de Las Rosas, Calle Ronda, 6, 38290 La Esperanza»); no está en el fichero del Cabildo; en OpenStreetMap, el marcador cae dentro de una zona de juegos |
+| `calistenia-madronal-adeje` | 2026-12-01 | Marcador de Jerome en Google Maps, captura del 01-12-2026 (28.0956571, -16.7247685; «Dirección cercana: Calistenia El Madroñal, Av. Kurt Konrad Mayer, 33, 38670 Costa Adeje»); no está en el fichero del Cabildo; en OpenStreetMap, el marcador queda a 18 m de una pista deportiva y a 25 m de la calle El Sauce |
+| `calistenia-medano-granadilla` | 2026-12-01 | Cabildo de Tenerife, datos abiertos: «Centros deportivos y de ocio en Tenerife» (CC BY; el portal lo da actualizado el 31-05-2026; leído el 01-12-2026): «Parque calistenia», Plaza de Galicia, s/n, 38612 Granadilla de Abona, referencia «El Medano» (28.04631515, -16.53601192; dado de alta el 24-10-2023); en OpenStreetMap cae dentro de un parque con zona de juegos, a 25 m del punto de la plaza de Galicia. El Ayuntamiento lo anunció en 2021 (Tenerife Weekly, 24-10-2021: un parque de calistenia en la plaza Galicia) |
+| `calistenia-puerto-sanmiguel` | 2026-12-01 | Cabildo de Tenerife, datos abiertos: «Centros deportivos y de ocio en Tenerife» (CC BY; el portal lo da actualizado el 31-05-2026; leído el 01-12-2026): «Parque calistenia», zona Puerto de San Miguel, s/n, 38639, referencia «Amarilla Golf» (28.02197436, -16.61147499; dado de alta el 02-11-2023). El fichero lo pone en Arona, pero el punto cae en San Miguel de Abona (por el polígono del municipio); en OpenStreetMap, junto al paseo de la costa |
 | `calistenia-taco-laguna` | 2026-12-01 | Cabildo de Tenerife, datos abiertos: «Centros deportivos y de ocio en Tenerife» (CC BY; el portal lo da actualizado el 31-05-2026; leído el 01-12-2026): «Parque calistenia», Calle El Cristo, 26, 38108 La Laguna, referencia «Parque Las Torres de Taco» (28.45413962, -16.29473149; dado de alta el 23-10-2023); en OpenStreetMap cae dentro del parque. El Ayuntamiento lo inauguró en julio de 2023 en el Complejo Deportivo Parque Las Torres de Taco (Diario de Avisos: «La Laguna inaugura un parque de calistenia en el complejo deportivo de Taco»). El marcador de Jerome en Google Maps, captura del 30-11-2026 (28.4534106, -16.2948928; «Dirección cercana: Compejo Deportivo Parque Las Torres, 38108 La Laguna») queda a 83 m, en una pista del complejo |
 | `calistenia-zamorano-tegueste` | 2026-12-01 | Cabildo de Tenerife, datos abiertos: «Centros deportivos y de ocio en Tenerife» (CC BY; el portal lo da actualizado el 31-05-2026; leído el 01-12-2026): «Parque calistenia», Carretera General TF-13, s/n, 38280 Tegueste (28.52061381, -16.33515593; dado de alta el 23-10-2023); en OpenStreetMap cae dentro de un parque, junto a la carretera de La Laguna a Punta del Hidalgo |
 | `camping-las-lajas` | 2026-09-28 | Cabildo de Tenerife, Tenerife ON, enlace «Acceso» de la ficha de la zona de acampada: tenerifeon.es/equipamientos/zona-de-acampada/las-lajas. Aportada por Jerome el 28 de septiembre de 2026. |
@@ -166,7 +172,9 @@ De dónde viene cada una:
 | `cueva-viento` | 2026-09-27 | OSM del repositorio: «Cueva del Viento Centro de Visitantes» (attraction), a 2 m de la coordenada redonda anterior. Elemento unico con ese nombre en el extracto. |
 | `deporte-orotava-parque` | 2026-09-27 | OSM del repositorio: «Complejo Deportivo El Mayorazgo» (sports_centre), a 1 m del pin redondo: el punto ya estaba encima, lo que faltaba eran los decimales. Es el complejo deportivo municipal de La Orotava. |
 | `deporte-parque-granja` | 2026-12-01 | Cabildo de Tenerife, datos abiertos: «Centros deportivos y de ocio en Tenerife» (CC BY; el portal lo da actualizado el 31-05-2026; leído el 01-12-2026): «Parque calistenia», Parque La Granja, s/n, 38007 Santa Cruz de Tenerife (28.46235418, -16.2655509; dado de alta el 23-10-2023). El marcador de Jerome en Google Maps, captura del 30-11-2026 (28.4623310, -16.2655129) queda a 4 m; el punto que tenía la ficha (28.4631, -16.2653, de mayo, sin fuente), a 86 m |
+| `deporte-san-isidro-zona` | 2026-12-01 | Cabildo de Tenerife, datos abiertos: «Centros deportivos y de ocio en Tenerife» (CC BY; el portal lo da actualizado el 31-05-2026; leído el 01-12-2026): «Parque calistenia», Avenida Santa Cruz, 32, 38611 Granadilla de Abona, referencia «San Isidro» (28.08151372, -16.56141722; dado de alta el 24-10-2023); en OpenStreetMap, a 13 m del paseo de Cha Joaquina. El Ayuntamiento lo anunció en 2021 en el parque Cha Joaquina (Tenerife Weekly, 24-10-2021). El punto que tenía la ficha (28.0815, -16.5614, de mayo, sin fuente) quedaba a 2 m |
 | `deporte-sc-plaza-espana` | 2026-12-01 | Cabildo de Tenerife, datos abiertos: «Centros deportivos y de ocio en Tenerife» (CC BY; el portal lo da actualizado el 31-05-2026; leído el 01-12-2026): «Parque calistenia», Avenida Marítima, s/n, 38003 Santa Cruz de Tenerife, referencia «Plaza Cabildo de Tenerife» (28.46597559, -16.24628699; dado de alta el 23-10-2023). El punto que tenía la ficha (28.4674, -16.2502, de mayo, sin fuente) quedaba a 414 m |
+| `deporte-valle-san-lorenzo-kenguru` | 2026-12-01 | Cabildo de Tenerife, datos abiertos: «Centros deportivos y de ocio en Tenerife» (CC BY; el portal lo da actualizado el 31-05-2026; leído el 01-12-2026): «Parque calistenia», Zona Recreativa El Almendro, s/n, 38626 Arona, referencia «Valle San Lorenzo» (28.09103436, -16.64902071; dado de alta el 24-10-2023); en OpenStreetMap cae dentro de un parque, a 28 m del punto del parque El Almendro. El punto que tenía la ficha (28.091, -16.649, de mayo, sin fuente) quedaba a 4 m |
 | `el-duque` | 2026-09-06 | Censo Nacional de Zonas de Aguas de Bano 2025 · Bandera Azul 2026 · Google Places (listas de playas y charcos, «ninguna coordenada estimada»)  [listasplayascharcos.md] |
 | `el-medano` | 2026-09-06 | Censo Nacional de Zonas de Aguas de Bano 2025 · Bandera Azul 2026 · Google Places (listas de playas y charcos, «ninguna coordenada estimada»)  [listasplayascharcos.md] |
 | `el-pris` | 2026-09-06 | Censo Nacional de Zonas de Aguas de Bano 2025 · Bandera Azul 2026 · Google Places (listas de playas y charcos, «ninguna coordenada estimada»)  [listasplayascharcos.md] |
@@ -426,20 +434,20 @@ cuáles, así que desde aquí no se pueden separar.
 ## 1 · Con cuánta precisión está escrita cada coordenada
 
 Decimales **significativos** —los ceros de la derecha no cuentan— del eje
-menos preciso de cada ficha. Es la cuenta entera de los 1063, no un umbral:
+menos preciso de cada ficha. Es la cuenta entera de los 1067, no un umbral:
 
 | decimales | cuadrícula | fichas |
 |---|---|---|
 | 1 | ~11 km | **2** |
 | 2 | ~1,1 km | **29** |
-| 3 | ~110 m | **133** |
-| 4 | ~11 m | **544** |
+| 3 | ~110 m | **131** |
+| 4 | ~11 m | **542** |
 | 5 | ~1 m | **54** |
-| 6 | ~10 cm | **272** |
+| 6 | ~10 cm | **280** |
 | 7 | ~1 cm | **28** |
 | 15 |  | **1** |
 
-**15 son redondas a propósito**: su coordenada es un rótulo, no una
+**14 son redondas a propósito**: su coordenada es un rótulo, no una
 posición. El Parque Rural de Anaga son 14.419 hectáreas y la Caldera de Las
 Cañadas tiene 16 km de diámetro; un sendero es un recorrido. Están declaradas
 una a una con su motivo en `coordenada_de_zona`, y no se vuelven a pedir:
@@ -450,7 +458,6 @@ una a una con su motivo en `coordenada_de_zona`, y no se vuelven a pedir:
 - `bici-bc5-vilaflor` — Ruta MTB: un recorrido.
 - `caldeira-canadas` — La Caldera de Las Cañadas entera, unos 16 km de diametro.
 - `corona-forestal` — Parque Natural Corona Forestal, el mayor espacio protegido de Canarias.
-- `deporte-costa-adeje-paseo` — Paseo maritimo con aparatos repartidos a lo largo.
 - `escal-canada-capricho` — Zona de escalada: varias vias en un sector.
 - `gr131-tramo1-esperanza-caldera` — Tramo de un GR: un recorrido de kilometros.
 - `kayak-punta-teno` — Tramo de costa, no un embarcadero concreto.
@@ -460,7 +467,7 @@ una a una con su motivo en `coordenada_de_zona`, y no se vuelven a pedir:
 - `riscos-chio` — Paisaje volcanico: una extension, no un punto.
 - `sendero-la-orotava` — Un sendero es un recorrido.
 
-**21 fichas tienen los dos ejes con 3 decimales o menos**: eso no es una
+**20 fichas tienen los dos ejes con 3 decimales o menos**: eso no es una
 coordenada sacada de una fuente, es un marcador puesto a ojo. Que los dos
 caigan a la vez por casualidad es una entre un millón.
 
@@ -479,7 +486,7 @@ caigan a la vez por casualidad es una entre un millón.
 | `pp-guimar` | Parapente — Ladera de Güímar (Este) | 28.3100, -16.4050 | Güímar |
 | `sala-westerdahl` | Museo de Arte Contemporáneo Eduardo Westerdahl (MACEW) | 28.418, -16.55 | Puerto de la Cruz |
 
-### Las otras 11, con 3 decimales (~110 m)
+### Las otras 10, con 3 decimales (~110 m)
 
 | id | qué es | escrita | municipio |
 |---|---|---|---|
@@ -487,7 +494,6 @@ caigan a la vez por casualidad es una entre un millón.
 | `bici-bc2-inicio` | BC-2 Ruta MTB Principiantes — Corona Forestal | 28.3720, -16.4890 | La Orotava |
 | `buceo-puerto-cruz` | Buceo Puerto de la Cruz — Centro Atlantik | 28.4150, -16.5480 | Puerto de la Cruz |
 | `deporte-skatepark-laguna-copernico` | Skatepark La Laguna (C/ Copérnico) | 28.4930, -16.3150 | San Cristóbal de La Laguna |
-| `deporte-valle-san-lorenzo-kenguru` | Valle San Lorenzo — Calistenia Kenguru Pro | 28.091, -16.649 | Arona |
 | `hiperdino-arona-montaneta` | HiperDino Valle San Lorenzo (Arona) | 28.0980, -16.6820 | Arona |
 | `mercadillo-santa-cruz` | Rastro de Santa Cruz | 28.4580, -16.2490 | Santa Cruz de Tenerife |
 | `parkinson-tf-granadilla` | Párkinson Tenerife — Unidad Granadilla 🤝 | 28.122, -16.579 | Granadilla de Abona |
@@ -578,7 +584,7 @@ Puede ser correcto —dos cosas en el mismo sitio— o una coordenada copiada.
 
 ## 3 · Pares a menos de 25 m que no comparten coordenada
 
-**21 pares.** A esa distancia los dos pines se solapan en el mapa.
+**20 pares.** A esa distancia los dos pines se solapan en el mapa.
 
 - 10 m · `gym-redgym-adeje` y `marcial-bjjaborigen-adeje`
 - 10 m · `pp-la-corona` y `mir-la-corona-guimar`
@@ -596,7 +602,6 @@ Puede ser correcto —dos cosas en el mismo sitio— o una coordenada copiada.
 - 22 m · `sendero-bosque-enigmas` y `acc-sendero-sentidos`
 - 22 m · `bici-anaga-cruz-carmen` y `acc-sendero-sentidos`
 - 22 m · `acc-sendero-sentidos` y `turismo-cv-cruz-carmen`
-- 22 m · `gas-7766-arona` y `deporte-los-cristianos-paseo`
 - 22 m · `pk-plaza-europa-pc` y `playa-san-telmo`
 - 23 m · `cs-arona` y `hiperdino-arona-montaneta`
 - 23 m · `cs-santiago-teide` y `gas-9664-santiago-del-teide`
@@ -613,12 +618,12 @@ Salida de `node tools/auditar_municipio.js`:
 
 ```
 === el municipio que dice la ficha, contra donde cae el punto ===
-  lugares....................................... 1063
-    que nombran un municipio.................... 596
-    de esos, comprobados contra el POLIGONO del Cabildo 586
+  lugares....................................... 1067
+    que nombran un municipio.................... 601
+    de esos, comprobados contra el POLIGONO del Cabildo 591
     y con el punto en el agua: no cae en ningun municipio 10
   solo nombran una zona de varios municipios.... 15
-  no declaran municipio......................... 452
+  no declaran municipio......................... 451
 
   nombran una ZONA, que no es un municipio: no hay nada que comprobar
       bici-alquiler-sur             dice «Las Américas»  ·  el poligono dice «Adeje»
@@ -658,7 +663,7 @@ que cada semana saliera una lista nueva.
 | **Que el sitio exista** | pasó con `charco-infierno-arafo` y con `montana-colorada`, que se dieron de baja. No hay forma de saberlo sin una fuente de fuera |
 | **Horarios, precios y teléfonos** | cambian y no hay contra qué contrastarlos |
 | **Lo que dice cada descripción** | que un pueblo sea «famoso por sus aguacates» no se puede verificar con lo que hay dentro del repositorio |
-| **El municipio de 452 fichas** | no declaran ninguno en el `cat` ni en el nombre, así que no hay nada que contrastar |
+| **El municipio de 451 fichas** | no declaran ninguno en el `cat` ni en el nombre, así que no hay nada que contrastar |
 | **El de 15 más** | solo nombran una zona que abarca varios municipios, no un municipio |
 | **El de 10 que sí lo nombran** | el punto cae en el agua, fuera de todos los polígonos: no hay con qué compararlo |
 
@@ -667,14 +672,14 @@ tenerife.es, webtenerife.com, eldia.es y los dos endpoints de Overpass dan
 `000` o `403`. Todo lo de arriba sale de cruzar datos que ya estaban dentro
 del repositorio.
 
-## 6 · Lo que sí queda comprobado sobre los 1063
+## 6 · Lo que sí queda comprobado sobre los 1067
 
 | comprobación | resultado |
 |---|---|
-| Caen dentro de la caja de Tenerife | **1063 de 1063** |
-| Caen en tierra (capa `earth` de OSM) | **1054** de 1063; 9 en el agua a propósito, exentas con su motivo, y **0** que tendrían que estar en tierra (`auditar_en_el_mar.py`) |
-| Ids únicos y con el formato `[a-z0-9-]` | **1063** de 1063 |
-| Tienen `desc` y `cat` en los once idiomas | **1063** de 1063 |
+| Caen dentro de la caja de Tenerife | **1067 de 1067** |
+| Caen en tierra (capa `earth` de OSM) | **1058** de 1067; 9 en el agua a propósito, exentas con su motivo, y **0** que tendrían que estar en tierra (`auditar_en_el_mar.py`) |
+| Ids únicos y con el formato `[a-z0-9-]` | **1067** de 1067 |
+| Tienen `desc` y `cat` en los once idiomas | **1067** de 1067 |
 | Referencias huérfanas desde el planificador | **0** de 161 |
 | Zonas de baño sin orientación | **0** de 99 |
 | `lifeguard` con un valor que no sea true/false/null | **0** |
