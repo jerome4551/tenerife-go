@@ -2021,20 +2021,6 @@
   },
   {
    "tabla": "places",
-   "clave": "deporte-puerto-cruz-piscina.desc",
-   "es": "Puerto de la Cruz cuenta con zona de running y fitness al aire libre a lo largo de su paseo costero junto a las piscinas de Lago Martiánez. Espacio para ejercicio exterior gratuito con vistas al Atlántico. El paseo costero de Puerto de la Cruz es uno de los más bonitos del norte para hacer deporte al amanecer. Barras de calistenia en el entorno del parque costero.",
-   "forma": "texto",
-   "ro": "Puerto de la Cruz are o zonă de alergare și fitness în aer liber de-a lungul promenadei de pe coastă, lângă piscinele Lago Martiánez. Spațiu gratuit pentru exerciții în aer liber, cu priveliște spre Atlantic. Promenada de pe coastă din Puerto de la Cruz este una dintre cele mai frumoase din nord pentru sport în zori. Bare de calistenie în zona parcului de pe coastă."
-  },
-  {
-   "tabla": "places",
-   "clave": "deporte-puerto-cruz-piscina.cat",
-   "es": "Running · Calistenia · Puerto de la Cruz",
-   "forma": "texto",
-   "ro": "Alergare · Calistenie · Puerto de la Cruz"
-  },
-  {
-   "tabla": "places",
    "clave": "deporte-orotava-parque.desc",
    "es": "La Orotava dispone de zonas deportivas al aire libre gratuitas en varios puntos del municipio: pistas de fútbol sala y baloncesto en el Parque del Ranilla, barras de calistenia en el parque municipal y espacio de entrenamiento libre. Acceso gratuito. El municipio invierte en instalaciones deportivas públicas para residentes y visitantes.",
    "forma": "texto",
@@ -2102,20 +2088,6 @@
    "es": "Multideporte · Arona · Plan Cabildo 2025",
    "forma": "texto",
    "ro": "Multisport · Arona · Planul Cabildo 2025"
-  },
-  {
-   "tabla": "places",
-   "clave": "deporte-realejos-street-workout.desc",
-   "es": "Parque de calistenia y street workout en el Parque Juan Marrero, núcleo de La Montaña (Los Realejos). Homologado por la Federación Mundial de Street Workout y Calistenia (WSWCF). Financiado al 80% por el Cabildo de Tenerife y al 20% por el Ayuntamiento. Totalmente gratuito y al aire libre. Los Realejos cuenta también con parques en El Nazareno y en el Parque Juan Carlos I (junto a los institutos y el Mercado Municipal). Abierto 24 horas.",
-   "forma": "texto",
-   "ro": "Parc de calistenie și street workout în Parque Juan Marrero, în La Montaña (Los Realejos). Omologat de Federația Mondială de Street Workout și Calistenie (WSWCF). Finanțat în proporție de 80% de Cabildo de Tenerife și de 20% de primărie. Complet gratuit și în aer liber. Los Realejos are și parcuri în El Nazareno și în Parque Juan Carlos I (lângă licee și piața municipală). Deschis 24 de ore."
-  },
-  {
-   "tabla": "places",
-   "clave": "deporte-realejos-street-workout.cat",
-   "es": "Street Workout · WSWCF · Los Realejos",
-   "forma": "texto",
-   "ro": "Street Workout · WSWCF · Los Realejos"
   },
   {
    "tabla": "places",

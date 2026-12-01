@@ -1,0 +1,175 @@
+{
+ "_": "Rumano (ro) de los parques de calistenia del mapa (bloque 6c de «Su deporte», nota 88): los del norte (Tacoronte, La Matanza de Acentejo, La Victoria de Acentejo, Santa Úrsula, Puerto de la Cruz, La Orotava y Los Realejos), al final de places[]; los dos de mayo que pasan a la capa salen de lugares-2.json y su texto nuevo va aquí. Cada texto lleva el castellano que traduce. Lo monta tools/lugares_traduccion.js en idiomas/ro.json cuando todos los trozos casen con index.html.",
+ "idioma": "ro",
+ "fichero": "idiomas/ro.json",
+ "filas": [
+  {
+   "tabla": "places",
+   "clave": "calistenia-hoyamachado-tacoronte.desc",
+   "es": "Parque de calistenia al aire libre en Tacoronte, con barras para entrenar con el propio peso.",
+   "forma": "texto",
+   "ro": "Parc de calistenie în aer liber în Tacoronte, cu bare pentru antrenament cu greutatea propriului corp."
+  },
+  {
+   "tabla": "places",
+   "clave": "calistenia-hoyamachado-tacoronte.cat",
+   "es": "Parques de calistenia · Tacoronte",
+   "forma": "texto",
+   "ro": "Parcuri de calistenie · Tacoronte"
+  },
+  {
+   "tabla": "places",
+   "clave": "calistenia-nateros-matanza.desc",
+   "es": "Parque de calistenia al aire libre en La Matanza de Acentejo, con barras para entrenar con el propio peso.",
+   "forma": "texto",
+   "ro": "Parc de calistenie în aer liber în La Matanza de Acentejo, cu bare pentru antrenament cu greutatea propriului corp."
+  },
+  {
+   "tabla": "places",
+   "clave": "calistenia-nateros-matanza.cat",
+   "es": "Parques de calistenia · La Matanza de Acentejo",
+   "forma": "texto",
+   "ro": "Parcuri de calistenie · La Matanza de Acentejo"
+  },
+  {
+   "tabla": "places",
+   "clave": "calistenia-pinar-victoria.desc",
+   "es": "Parque de calistenia al aire libre en La Victoria de Acentejo, con barras para entrenar con el propio peso.",
+   "forma": "texto",
+   "ro": "Parc de calistenie în aer liber în La Victoria de Acentejo, cu bare pentru antrenament cu greutatea propriului corp."
+  },
+  {
+   "tabla": "places",
+   "clave": "calistenia-pinar-victoria.cat",
+   "es": "Parques de calistenia · La Victoria de Acentejo",
+   "forma": "texto",
+   "ro": "Parcuri de calistenie · La Victoria de Acentejo"
+  },
+  {
+   "tabla": "places",
+   "clave": "calistenia-palmeras-santaursula.desc",
+   "es": "Parque de calistenia al aire libre en Santa Úrsula, con barras para entrenar con el propio peso.",
+   "forma": "texto",
+   "ro": "Parc de calistenie în aer liber în Santa Úrsula, cu bare pentru antrenament cu greutatea propriului corp."
+  },
+  {
+   "tabla": "places",
+   "clave": "calistenia-palmeras-santaursula.cat",
+   "es": "Parques de calistenia · Santa Úrsula",
+   "forma": "texto",
+   "ro": "Parcuri de calistenie · Santa Úrsula"
+  },
+  {
+   "tabla": "places",
+   "clave": "calistenia-calvario-santaursula.desc",
+   "es": "Parque de calistenia al aire libre en Santa Úrsula, con barras para entrenar con el propio peso.",
+   "forma": "texto",
+   "ro": "Parc de calistenie în aer liber în Santa Úrsula, cu bare pentru antrenament cu greutatea propriului corp."
+  },
+  {
+   "tabla": "places",
+   "clave": "calistenia-calvario-santaursula.cat",
+   "es": "Parques de calistenia · Santa Úrsula",
+   "forma": "texto",
+   "ro": "Parcuri de calistenie · Santa Úrsula"
+  },
+  {
+   "tabla": "places",
+   "clave": "calistenia-taoro-puertocruz.desc",
+   "es": "Parque de calistenia al aire libre en Puerto de la Cruz, con barras para entrenar con el propio peso.",
+   "forma": "texto",
+   "ro": "Parc de calistenie în aer liber în Puerto de la Cruz, cu bare pentru antrenament cu greutatea propriului corp."
+  },
+  {
+   "tabla": "places",
+   "clave": "calistenia-taoro-puertocruz.cat",
+   "es": "Parques de calistenia · Puerto de la Cruz",
+   "forma": "texto",
+   "ro": "Parcuri de calistenie · Puerto de la Cruz"
+  },
+  {
+   "tabla": "places",
+   "clave": "deporte-puerto-cruz-piscina.desc",
+   "es": "Parque de calistenia al aire libre en Puerto de la Cruz, con barras para entrenar con el propio peso.",
+   "forma": "texto",
+   "ro": "Parc de calistenie în aer liber în Puerto de la Cruz, cu bare pentru antrenament cu greutatea propriului corp."
+  },
+  {
+   "tabla": "places",
+   "clave": "deporte-puerto-cruz-piscina.cat",
+   "es": "Parques de calistenia · Puerto de la Cruz",
+   "forma": "texto",
+   "ro": "Parcuri de calistenie · Puerto de la Cruz"
+  },
+  {
+   "tabla": "places",
+   "clave": "calistenia-iberoamericana-orotava.desc",
+   "es": "Parque de calistenia al aire libre en La Orotava, con barras para entrenar con el propio peso.",
+   "forma": "texto",
+   "ro": "Parc de calistenie în aer liber în La Orotava, cu bare pentru antrenament cu greutatea propriului corp."
+  },
+  {
+   "tabla": "places",
+   "clave": "calistenia-iberoamericana-orotava.cat",
+   "es": "Parques de calistenia · La Orotava",
+   "forma": "texto",
+   "ro": "Parcuri de calistenie · La Orotava"
+  },
+  {
+   "tabla": "places",
+   "clave": "calistenia-toscal-realejos.desc",
+   "es": "Parque de calistenia al aire libre en Los Realejos, con barras para entrenar con el propio peso.",
+   "forma": "texto",
+   "ro": "Parc de calistenie în aer liber în Los Realejos, cu bare pentru antrenament cu greutatea propriului corp."
+  },
+  {
+   "tabla": "places",
+   "clave": "calistenia-toscal-realejos.cat",
+   "es": "Parques de calistenia · Los Realejos",
+   "forma": "texto",
+   "ro": "Parcuri de calistenie · Los Realejos"
+  },
+  {
+   "tabla": "places",
+   "clave": "calistenia-realejobajo-realejos.desc",
+   "es": "Parque de calistenia al aire libre en Los Realejos, con barras para entrenar con el propio peso.",
+   "forma": "texto",
+   "ro": "Parc de calistenie în aer liber în Los Realejos, cu bare pentru antrenament cu greutatea propriului corp."
+  },
+  {
+   "tabla": "places",
+   "clave": "calistenia-realejobajo-realejos.cat",
+   "es": "Parques de calistenia · Los Realejos",
+   "forma": "texto",
+   "ro": "Parcuri de calistenie · Los Realejos"
+  },
+  {
+   "tabla": "places",
+   "clave": "calistenia-nazareno-realejos.desc",
+   "es": "Parque de calistenia al aire libre en Los Realejos, con barras para entrenar con el propio peso.",
+   "forma": "texto",
+   "ro": "Parc de calistenie în aer liber în Los Realejos, cu bare pentru antrenament cu greutatea propriului corp."
+  },
+  {
+   "tabla": "places",
+   "clave": "calistenia-nazareno-realejos.cat",
+   "es": "Parques de calistenia · Los Realejos",
+   "forma": "texto",
+   "ro": "Parcuri de calistenie · Los Realejos"
+  },
+  {
+   "tabla": "places",
+   "clave": "deporte-realejos-street-workout.desc",
+   "es": "Parque de calistenia al aire libre en Los Realejos, con barras para entrenar con el propio peso.",
+   "forma": "texto",
+   "ro": "Parc de calistenie în aer liber în Los Realejos, cu bare pentru antrenament cu greutatea propriului corp."
+  },
+  {
+   "tabla": "places",
+   "clave": "deporte-realejos-street-workout.cat",
+   "es": "Parques de calistenia · Los Realejos",
+   "forma": "texto",
+   "ro": "Parcuri de calistenie · Los Realejos"
+  }
+ ]
+}

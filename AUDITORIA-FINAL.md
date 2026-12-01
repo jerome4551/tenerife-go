@@ -27,7 +27,7 @@ faq/         10 ficheros · 122 respuestas del asistente en cada idioma
 
 | | |
 |---|---|
-| Lugares | **1067**, con descripción y categoría en 11 idiomas (lo coteja `auditar_datos.js`) |
+| Lugares | **1077**, con descripción y categoría en 11 idiomas (lo coteja `auditar_datos.js`) |
 | Líneas | **183** — las 181 del GTFS de TITSA + L1 y L2 del tranvía |
 | Paradas | **6.263** referencias sobre un catálogo de **2.514** marquesinas |
 | Idiomas | es · en · fr · de · it · nl · zh · zht · bg · **pl** — los diez terminados |
@@ -14163,7 +14163,7 @@ entradas del bloque del Teide.
 `idiomas/`, ni en el menú. Las respuestas están; la app todavía no sabe
 enseñarlas.
 
-## Idiomas · 61 tablas, 3997 filas (y 6.323 filas, dentro y fuera del fuente)
+## Idiomas · 61 tablas, 3997 filas (y 6.343 filas, dentro y fuera del fuente)
 
 *(Cifras del 12 de octubre: 34 filas nuevas de `UI_TX` para los avisos de
 AEMET, 3 del asistente para «socorro», 6 para ordenar los favoritos y 2 para
@@ -14462,10 +14462,10 @@ no la secundaria**.
 | Paradas o lugares fuera de Tenerife | **0** |
 | Parada repetida consecutiva en una línea | **0** |
 | `via` con punto mal formado | **0** de 26.593 |
-| Lugares completos (id, nombre, categoría, coordenada, color, emoji) | **1067** |
-| Ids de lugar que cumplen `[a-z0-9-]` | **1067** |
+| Lugares completos (id, nombre, categoría, coordenada, color, emoji) | **1077** |
+| Ids de lugar que cumplen `[a-z0-9-]` | **1077** |
 | Con calidad de agua, y su año | **46** · 46 |
-| Con alias de búsqueda, que los 3 filtros leen | **82** |
+| Con alias de búsqueda, que los 3 filtros leen | **83** |
 | Con aviso `warn`, y su tipo existe en `WARN_I18N` | **116** · 0 huérfanos |
 | De esos, `warn:"mar"` | **49** |
 | URLs de lugar sin cifrar | **0** de 28 |
@@ -14551,6 +14551,9 @@ nuevos y cuatro sitios de «Deporte al aire libre» fuera (dos filas más de `pl
 Y ese mismo día, de 1063 a 1067 lugares: la calistenia del sur (bloque 6b, nota 86), con seis parques nuevos y dos
 sitios de «Deporte al aire libre» fuera (ocho filas más de `places[]` en cada idioma de `idiomas/*.json`: 2.458):
 61 tablas, 3.997 filas y 6.323.
+Y ese mismo día, de 1067 a 1077 lugares: la calistenia del norte (bloque 6c, nota 88), con diez parques nuevos y dos
+de «Deporte al aire libre» que pasan a la capa con su id (veinte filas más de `places[]` en cada idioma de
+`idiomas/*.json`: 2.478): 61 tablas, 3.997 filas y 6.343.
 
 Lo que aparece y **viene de TITSA tal cual**: las paradas 5279 «La Romántica» y
 5280 «Geranios» comparten coordenada exacta en `stops.txt`, y 73 paradas no

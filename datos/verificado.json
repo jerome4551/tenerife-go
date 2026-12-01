@@ -1114,6 +1114,54 @@
   "deporte-san-isidro-zona": {
    "fecha": "2026-12-01",
    "fuente": "Cabildo de Tenerife, datos abiertos: «Centros deportivos y de ocio en Tenerife» (CC BY; el portal lo da actualizado el 31-05-2026; leído el 01-12-2026): «Parque calistenia», Avenida Santa Cruz, 32, 38611 Granadilla de Abona, referencia «San Isidro» (28.08151372, -16.56141722; dado de alta el 24-10-2023); en OpenStreetMap, a 13 m del paseo de Cha Joaquina. El Ayuntamiento lo anunció en 2021 en el parque Cha Joaquina (Tenerife Weekly, 24-10-2021). El punto que tenía la ficha (28.0815, -16.5614, de mayo, sin fuente) quedaba a 2 m"
+  },
+  "calistenia-hoyamachado-tacoronte": {
+   "fecha": "2026-12-01",
+   "fuente": "Cabildo de Tenerife, datos abiertos: «Centros deportivos y de ocio en Tenerife» (CC BY; el portal lo da actualizado el 31-05-2026; leído el 01-12-2026): «Parque calistenia», Parque Hoya Machado, s/n, 38350 Tacoronte (28.48001205, -16.41423084; dado de alta el 23-10-2023); en OpenStreetMap cae dentro de un parque, y el «Parque urbano deportivo Hoya Machado» está a 35 m"
+  },
+  "calistenia-nateros-matanza": {
+   "fecha": "2026-12-01",
+   "fuente": "Cabildo de Tenerife, datos abiertos: «Centros deportivos y de ocio en Tenerife» (CC BY; el portal lo da actualizado el 31-05-2026; leído el 01-12-2026): «Parque calistenia», Calle San Cristobal, s/n, 38379 La Matanza, referencia «Los Nateros» (28.4429778, -16.44120564; dado de alta el 24-10-2023); en OpenStreetMap, a 7 m de la calle San Cristóbal y a 11 m del «Circuito de Jogging Los Nateros»"
+  },
+  "calistenia-pinar-victoria": {
+   "fecha": "2026-12-01",
+   "fuente": "Cabildo de Tenerife, datos abiertos: «Centros deportivos y de ocio en Tenerife» (CC BY; el portal lo da actualizado el 31-05-2026; leído el 01-12-2026): «Parque calistenia», Calle Domingo Salazar, s/n, 38380 La Victoria (28.43231667, -16.473231; dado de alta el 23-10-2023); en OpenStreetMap cae dentro de un parque, a 87 m de una zona de juegos y a 190 m del Complejo Deportivo El Pinar; calisthenics-parks.com pone sus dos sitios de La Victoria de Acentejo en la calle Domingo Salazar, uno con el nombre de «Parque el pinar»"
+  },
+  "calistenia-palmeras-santaursula": {
+   "fecha": "2026-12-01",
+   "fuente": "Cabildo de Tenerife, datos abiertos: «Centros deportivos y de ocio en Tenerife» (CC BY; el portal lo da actualizado el 31-05-2026; leído el 01-12-2026): «Parque calistenia», Avenida Las Palmeras, s/n, 38390 Santa Úrsula (28.42708063, -16.49122554; dado de alta el 23-10-2023); en OpenStreetMap cae dentro de una zona deportiva, a 25 m de la avenida; calisthenics-parks.com tiene un sitio de ejercicio en la Avenida Las Palmeras de Santa Úrsula"
+  },
+  "calistenia-calvario-santaursula": {
+   "fecha": "2026-12-01",
+   "fuente": "Marcador de Jerome en Google Maps, captura del 01-12-2026 (28.4230077, -16.5000738; «Dirección cercana: Calistenia El Calvario, C. el Tamganillo, 11, 38390 Sta Úrsula»; el «Cerca de…» nombra un negocio y no se copia); no está en el fichero del Cabildo; en OpenStreetMap, a 5 m de una pista deportiva, a 66 m de la calle el Tanganillo y a 81 m del Terrero de El Calvario"
+  },
+  "calistenia-taoro-puertocruz": {
+   "fecha": "2026-12-01",
+   "fuente": "Cabildo de Tenerife, datos abiertos: «Centros deportivos y de ocio en Tenerife» (CC BY; el portal lo da actualizado el 31-05-2026; leído el 01-12-2026): «Parque calistenia», Camino La Sortija, s/n, 38400 Puerto de la Cruz, referencia «Parque Taoro» (28.40997816, -16.54774634; dado de alta el 23-10-2023); en OpenStreetMap cae dentro de un parque, a 28 m del Camino de las Sortijas y a 47 m del parque canino Taoro Can"
+  },
+  "deporte-puerto-cruz-piscina": {
+   "fecha": "2026-12-01",
+   "fuente": "Marcador de Jerome en Google Maps, captura del 01-12-2026 (28.4179513, -16.5416852; «Cerca de Playa Martiánez, Puerto de la Cruz»; «Dirección cercana: Parque de Calistenia \"Playa Martianez\", Av. de Cristobal Colón, 18A, 38400 Puerto de la Cruz»); y calisthenics-parks.com (el sitio 31354, «Paseo Marítimo de Cristobal Colon», Avenida de Cristóbal Colón 22, 38400 Puerto de la Cruz): barras de dominadas y paralelas. No está en el fichero del Cabildo; en OpenStreetMap, a 48 m de la Playa Martiánez y a 58 m de la Avenida Cristóbal Colón"
+  },
+  "calistenia-iberoamericana-orotava": {
+   "fecha": "2026-12-01",
+   "fuente": "Marcador de Jerome en Google Maps, captura del 01-12-2026 (28.3937228, -16.5244085; «Cerca de CEIP San Agustín, La Orotava»; la «Dirección cercana» no nombra el parque y no se copia); no está en el fichero del Cabildo; en OpenStreetMap cae dentro de un parque sin nombre, a 49 m de una pista, a 66 m de la Avenida de la Comunidad Iberoamericana y a 80 m del CEIP San Agustín"
+  },
+  "calistenia-toscal-realejos": {
+   "fecha": "2026-12-01",
+   "fuente": "Cabildo de Tenerife, datos abiertos: «Centros deportivos y de ocio en Tenerife» (CC BY; el portal lo da actualizado el 31-05-2026; leído el 01-12-2026): «Gimnasio al aire libre», Calle Ecuador, s/n, 38418 Los Realejos (28.3962815, -16.57369141; dado de alta el 23-10-2023); y calisthenics-parks.com (el sitio 13473, «Outdoor gym - Los Realejos», calle Los Potreros, 38417): barras de dominadas, paralelas, escalera horizontal, espaldera y barras bajas. En OpenStreetMap, el punto cae dentro de un parque, en el cruce de la calle Ecuador (26 m) con la calle Los Potreros (24 m); el barrio, Toscal-Longuera"
+  },
+  "calistenia-realejobajo-realejos": {
+   "fecha": "2026-12-01",
+   "fuente": "Marcador de Jerome en Google Maps, captura del 01-12-2026 (28.3848830, -16.5896589; «Dirección cercana: Parque de Perros, Cam. de Icod el Alto, 1, 38419 Los Realejos»; el «Cerca de…» nombra un espacio que no consta como público y no se copia); y calisthenics-parks.com (el sitio 32569, «Parque de Perros», Camino de Icod el Alto, 1): barra de dominadas, paralelas y escalera horizontal de dos alturas, con fotos de marzo de 2026. No está en el fichero del Cabildo; en OpenStreetMap, a 12 m del borde de un parque sin nombre, a 31 m de una zona de juegos y a 67 m del Camino de Icod el Alto; el barrio, Realejo Bajo"
+  },
+  "calistenia-nazareno-realejos": {
+   "fecha": "2026-12-01",
+   "fuente": "Marcador de Jerome en Google Maps, captura del 01-12-2026 (28.3798197, -16.5831451; «Cerca de Ayuntamiento de Los Realejos, Los Realejos»; «Dirección cercana: Calistenia El Nazareno, C. Reyes Catolicos, 3, 38410 Los Realejos»); no está en el fichero del Cabildo; el texto de mayo de la app (el de deporte-realejos-street-workout) ya decía que Los Realejos tiene parques «en El Nazareno»; en OpenStreetMap, a 22 m de la calle Reyes Católicos y del Paseo las Pasteleras, y a 58 m de la Avenida de Los Remedios"
+  },
+  "deporte-realejos-street-workout": {
+   "fecha": "2026-12-01",
+   "fuente": "Marcador de Jerome en Google Maps, captura del 01-12-2026 (28.3891738, -16.5632197; «Dirección cercana: Street Workout Los Realejos, C. los Afligidos, 121, 38419 Los Realejos»; el «Cerca de…» nombra una finca que no consta como sitio público y no se copia); no está en el fichero del Cabildo; el texto de mayo de la app hablaba de un parque de calistenia en ese barrio (lo llamaba «La Montaña»); en OpenStreetMap, a 16 m de un parque sin nombre, a 23 m de la calle Barbuzano y a 24 m de la calle Los Afligidos; el barrio, La Montañeta (a 174 m)"
   }
  },
  "areas": {
