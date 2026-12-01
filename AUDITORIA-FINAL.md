@@ -12155,6 +12155,62 @@ fuente; el cielo, 311 de 311; «Su cuerpo», 879; el entrenador, 89 con los 738 
 no se puede bajar desde aquí: esa web no deja; si Jérôme lo trae, entra en `datos/` y los terreros pueden pasar al
 punto del censo con su marcador de control, como Tegueste en el 5c.
 
+## El «Pase de viaje» (nota 85): «Cómo funciona» en los tres modos, y las rutas en los dos sentidos (1 de diciembre)
+
+**De dónde sale.** Jérôme, el 1 de diciembre a las 00:02 (hora de Canarias), con una captura del «Pase de viaje»: que
+se comprueben los tres modos («¿Qué estoy viendo?», las rutas en coche con audio y la búsqueda del tesoro) en los once
+idiomas, que cada uno haga lo que dice sin guiar mal a nadie, y que cada modo tenga su leyenda de cómo funciona. Llegó
+el zip `pase-de-viaje-nota-85.zip` (sus 33 huellas, bien), con un parche, el `0038`, hecho sobre `e6ebb00`.
+
+**Lo que guiaba mal, y lo que cambia.** Las paradas de cada ruta se contaban en el orden de la lista, y llegar a una
+daba por saltadas todas las de antes: quien subía al Teide desde el sur pasaba primero por Vilaflor, la última, y oía
+«Última parada. Fin de la ruta.» nada más empezar. Ahora cada parada se cuenta al llegar a ella, en el orden en que se
+pase; el sentido sale de las dos últimas contadas (o de la punta por la que se empieza), y la ruta acaba al contar la
+última en ese sentido. Sin permiso de ubicación, «Saltar» no leía ninguna parada: la ruta lleva ahora «Estoy aquí»,
+que cuenta la parada de la pantalla como si la ubicación la hubiera visto. «La pantalla se queda encendida» salía
+también en un móvil que no lo deja: ahora la app lo mira y, si no puede, dice que se desactive el bloqueo automático
+mientras dure la ruta. «Cómo llegar a…», a las dos puntas; la voz del principio ya no nombra «la primera»; y lo de «Ya
+está en Garachico: hay una búsqueda del tesoro» solo se dice si la ruta acaba en Garachico. La leyenda «Cómo
+funciona», plegada, en los tres modos (en el inicio del «Pase», en la lista de rutas y en la búsqueda, y un «?» en
+«¿Qué estoy viendo?»), cuenta lo que hace el código y cita cada botón por el rótulo que lleva en cada idioma:
+`probar_pase.js` coteja esas 132 citas. Toca `modulos/pase.js`, `modulos/horizonte.js`, un bloque de estilo de
+`index.html`, `tools/probar_pase.js` y una fila del README; `sw.js` no cambia (los dos módulos ya iban en el
+precache). Ninguna dirección nueva fuera de la app, ningún `innerHTML` nuevo.
+
+**Puesto y comprobado aquí.** El `0038`, con `git am` sobre `e6ebb00`, da el árbol que dice la nota (`55447854…`);
+sobre `main` (`986cb45`, que de `e6ebb00` solo había movido los datos de los robots y `.claude/settings.json`) entra
+igual, con el mismo `patch-id` (`9e621f4b…`). Las filas: 18 nuevas, 2 cambiadas y una menos («Cómo llegar a la
+salida»), 17 más en `PASE_UI`: 61 tablas, 3.997 filas y 6.312 dentro y fuera del fuente (el título de «Idiomas», al
+día). Leídas las filas nuevas en los once idiomas, seis frases no sonaban como las diría quien habla ese idioma, y se
+cambian en un commit aparte, sin tocar ningún rótulo citado: en inglés, «already told» pasa a «already described»,
+como en la voz del principio; en alemán, tres «erzählt» pasan a «vorgestellt» / «stellt … vor», como en la voz; en
+neerlandés, «al verteld» pasa a «al besproken»; y en polaco, «Z daleka aplikacja…» pasa a «Gdy jest się daleko,
+aplikacja…», sin doble sentido.
+
+**La auditoría entera** (pase85, sobre el árbol final, de 10:22 a 14:34 UTC): dos controles en rojo, y los dos por lo
+mismo: las cifras del título de «Idiomas» de este fichero, que aún decían 3.980 y 6.295 (`auditar_web.js` y
+`barrido_idiomas.js`); con este apartado dicen 3.997 y 6.312. Nada más en rojo, nada que parase ninguna prueba, y el
+árbol, sin cambios al acabar. El «Pase de viaje», 387 de 387 (eran 287). Lo nuevo: la leyenda cita cada botón por su
+rótulo de verdad en los once idiomas (132 citas); en cada idioma, «Cómo funciona» en el inicio, en las rutas y en la
+búsqueda, que cabe a 360 y 402 px y sin castellano fuera del castellano, y el «?» de «¿Qué estoy viendo?»; en
+castellano, «Cómo llegar a…» a las dos puntas (en la de Teno, a Santiago del Teide y a Garachico); el Teide desde el
+sur (en Vilaflor sigue al revés, sin «Fin de la ruta», y acaba en La Orotava con las que no pisó saltadas); el norte
+empezado en el Puerto de la Cruz (no pierde ninguna y acaba en Tacoronte); Teno desde Icod (al revés, y sin «Ya está
+en Garachico» en Santiago del Teide); sin ubicación, «Estoy aquí» y «Saltar», también hasta la otra punta; y un móvil
+sin Wake Lock, que no promete la pantalla encendida y dice qué hacer. Del resto: 1062 lugares, 74 con alias (en
+polaco, con un filtro puesto, «Pokazano 73 z 1062 miejsc»); 159.605 textos leídos en el registro; 2.362 nombres
+propios en cirílico y ninguna variante sospechosa; el cielo, 311 de 311; «Su cuerpo», 879; el entrenador, 89 con los
+738 vídeos; «Organice su día», 686 de 686; el lector de avisos de AEMET, 32 de 32; `app/www/`, 258 ficheros.
+
+**Lo que no está comprobado.** En un teléfono de verdad: el GPS en un coche, la voz, la brújula y la cámara (aquí,
+Chromium sin cabeza con posiciones y sensores de mentira). La pantalla encendida en la app de las tiendas: la app
+(Capacitor 8) no lleva ningún plugin para eso, y no se sabe si su WKWebView deja usar Wake Lock; la prueba es de
+Jérôme: con una ruta empezada, dejar el iPhone dos minutos sin tocarlo; si se apaga, lo que lo arregla es un plugin de
+pantalla encendida, y eso es una versión nueva de la app. Las traducciones de las filas nuevas (las del rumano
+también) son de la otra sesión y mías, con las palabras que cada idioma ya tenía en la app: no las ha leído un nativo.
+Y si la primera parada contada es una de en medio y se sigue hacia el otro lado, la voz puede anunciar una vez la
+«Próxima parada» equivocada; en la siguiente parada el sentido se corrige solo.
+
 ## La política de privacidad · lo que decía y lo que la app hace
 
 Decía dos cosas que no eran ciertas, en los diez idiomas:
@@ -13996,7 +14052,7 @@ entradas del bloque del Teide.
 `idiomas/`, ni en el menú. Las respuestas están; la app todavía no sabe
 enseñarlas.
 
-## Idiomas · 61 tablas, 3980 filas (y 6.295 filas, dentro y fuera del fuente)
+## Idiomas · 61 tablas, 3997 filas (y 6.312 filas, dentro y fuera del fuente)
 
 *(Cifras del 12 de octubre: 34 filas nuevas de `UI_TX` para los avisos de
 AEMET, 3 del asistente para «socorro», 6 para ordenar los favoritos y 2 para
@@ -14375,6 +14431,9 @@ Y ese mismo día, de 1053 a 1055 lugares: los dos sitios de combate de Guía de 
 filas más de `places[]` en cada idioma de `idiomas/*.json` (2.434): 61 tablas, 3.980 filas y 6.281.
 Y el 29 de noviembre, de 1055 a 1062 lugares: los siete sitios de combate del este (bloque 5e, nota 78), con catorce filas más
 de `places[]` en cada idioma de `idiomas/*.json` (2.448): 61 tablas, 3.980 filas y 6.295.
+Y el 1 de diciembre, el «Pase de viaje» (nota 85): la leyenda «Cómo funciona» de los tres modos, «Cómo llegar a…»
+a las dos puntas de cada ruta y el aviso de la pantalla encendida, 18 filas nuevas de `PASE_UI`, y una menos («Cómo
+llegar a la salida»): 61 tablas, 3.997 filas y 6.312.
 
 Lo que aparece y **viene de TITSA tal cual**: las paradas 5279 «La Romántica» y
 5280 «Geranios» comparten coordenada exacta en `stops.txt`, y 73 paradas no
