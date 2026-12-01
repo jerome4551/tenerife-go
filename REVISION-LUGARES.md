@@ -1,7 +1,7 @@
-# Revisión de los 1062 lugares
+# Revisión de los 1063 lugares
 
-**30 de noviembre de 2026.** Generado con `node tools/informe_lugares.js`.
-Barre los 1062, no una muestra. Lo que no se puede comprobar desde aquí sale
+**1 de diciembre de 2026.** Generado con `node tools/informe_lugares.js`.
+Barre los 1063, no una muestra. Lo que no se puede comprobar desde aquí sale
 contado y listado, no callado.
 
 ## 0 · El estado de cada área, de un vistazo
@@ -21,7 +21,7 @@ el «deducida» es el resultado honesto, no una tarea pendiente.
 | `idiomas` | **cerrado** | Diez idiomas. auditar_idioma.js da 0 hallazgos en los diez sobre 1.705 textos de lugar y 544 de interfaz cada uno. 0 etiquetas sin |
 | `asistente` | **cerrado** | 122 respuestas x 10 idiomas = 1220, todas alcanzables desde el buscador; ninguna en un solo idioma (CHAT_KB fuera, 12/10/2026). La |
 | `mapa_sin_conexion` | **cerrado** | 76 controles en verde, 99,77 % de pixeles pintados con el estilo de la app, 12 teselas sin red. |
-| `coordenadas` | abierto | 252 verificadas con su fuente · 810 sin mirar · 21 puestas a ojo · 16 redondas a proposito |
+| `coordenadas` | abierto | 259 verificadas con su fuente · 804 sin mirar · 21 puestas a ojo · 16 redondas a proposito |
 | `municipio_de_cada_ficha` | **cerrado** | Aqui NO se escriben las cifras: las cuenta `node tools/auditar_municipio.js` al ejecutarse, porque un numero escrito a mano se que |
 | `lugares_en_el_mar` | **cerrado** | 0 fichas fuera de tierra que no sean puertos, marinas o charcos. |
 | `avisos_aemet` | **cerrado** | tools/probar_avisos_aemet.py 24 de 24 con copias reales de AEMET (tools/pruebas/aemet/); tools/probar_avisos.js 75 de 75 en un nav |
@@ -98,8 +98,8 @@ parecía que todo fallaba siempre.
 
 | | fichas |
 |---|---|
-| **Coordenada verificada**, con su fuente apuntada en `datos/verificado.json` | **252** |
-| Coordenada nunca comprobada por nadie | **810** |
+| **Coordenada verificada**, con su fuente apuntada en `datos/verificado.json` | **259** |
+| Coordenada nunca comprobada por nadie | **804** |
 
 **Lo que no está verificado no es que esté mal: es que nadie lo ha mirado
 todavía.** Son dos cosas distintas y este informe no las mezcla.
@@ -141,6 +141,11 @@ De dónde viene cada una:
 | `boxeo-proteam-tacoronte` | 2026-11-27 | Marcador de Jerome en Google Maps, captura del 27-11-2026 (28.4838873, -16.4109155; «Dirección cercana: …, Ctra. Gral. Tejina-Tacoronte, 56B, 38350 Tacoronte») |
 | `boxeo-richikb-sct` | 2026-11-26 | Marcador de Jerome en Google Maps, captura del 26-11-2026 (28.4663835, -16.2612566; «Dirección cercana: …, C. Ramón y Cajal, 51, 38004 Santa Cruz de Tenerife») |
 | `boxeo-teamsamuel-granadilla` | 2026-11-27 | Marcador de Jerome en Google Maps, captura del 27-11-2026 (28.0583285, -16.5856768; «Dirección cercana: …, C. la Pastilla, 38611») |
+| `calistenia-elpaso-laguna` | 2026-11-30 | Marcador de Jerome en Google Maps, captura del 30-11-2026 (28.4556818, -16.3029646; «Dirección cercana: Parque de barras calistenia El Paso, Av. el Paso, 56, 38108 La Laguna»); no está en el fichero del Cabildo ni en OpenStreetMap; en OpenStreetMap, el marcador cae dentro de un parque |
+| `calistenia-lasindias-sct` | 2026-12-01 | Cabildo de Tenerife, datos abiertos: «Centros deportivos y de ocio en Tenerife» (CC BY; el portal lo da actualizado el 31-05-2026; leído el 01-12-2026): «Parque calistenia», Parque Las Indias, s/n, 38008 Santa Cruz de Tenerife (28.46802532, -16.27185945; dado de alta el 23-10-2023) |
+| `calistenia-lasrosas-rosario` | 2026-11-30 | Marcador de Jerome en Google Maps, captura del 30-11-2026 (28.4395461, -16.3702961; «Cerca de Centro integral de Formación y Empleo Lomo Pelado, La Esperanza»; «Dirección cercana: Parque Juvenil de Las Rosas, Calle Ronda, 6, 38290 La Esperanza»); no está en el fichero del Cabildo; en OpenStreetMap, el marcador cae dentro de una zona de juegos |
+| `calistenia-taco-laguna` | 2026-12-01 | Cabildo de Tenerife, datos abiertos: «Centros deportivos y de ocio en Tenerife» (CC BY; el portal lo da actualizado el 31-05-2026; leído el 01-12-2026): «Parque calistenia», Calle El Cristo, 26, 38108 La Laguna, referencia «Parque Las Torres de Taco» (28.45413962, -16.29473149; dado de alta el 23-10-2023); en OpenStreetMap cae dentro del parque. El Ayuntamiento lo inauguró en julio de 2023 en el Complejo Deportivo Parque Las Torres de Taco (Diario de Avisos: «La Laguna inaugura un parque de calistenia en el complejo deportivo de Taco»). El marcador de Jerome en Google Maps, captura del 30-11-2026 (28.4534106, -16.2948928; «Dirección cercana: Compejo Deportivo Parque Las Torres, 38108 La Laguna») queda a 83 m, en una pista del complejo |
+| `calistenia-zamorano-tegueste` | 2026-12-01 | Cabildo de Tenerife, datos abiertos: «Centros deportivos y de ocio en Tenerife» (CC BY; el portal lo da actualizado el 31-05-2026; leído el 01-12-2026): «Parque calistenia», Carretera General TF-13, s/n, 38280 Tegueste (28.52061381, -16.33515593; dado de alta el 23-10-2023); en OpenStreetMap cae dentro de un parque, junto a la carretera de La Laguna a Punta del Hidalgo |
 | `camping-las-lajas` | 2026-09-28 | Cabildo de Tenerife, Tenerife ON, enlace «Acceso» de la ficha de la zona de acampada: tenerifeon.es/equipamientos/zona-de-acampada/las-lajas. Aportada por Jerome el 28 de septiembre de 2026. |
 | `castillo-san-miguel-garachico` | 2026-10-17 | OSM area/195580026 «Castillo de San Miguel» (fort), a 0 m. Sin fuente oficial: con el OK de Jerome, que vive en la isla y conoce el sitio («vivo aquí y conozco estos lugares», 17/10/2026)  [datos/entregas/lanzamiento-lugares.json, pendiente_de_jerome] |
 | `charco-abrigos` | 2026-09-06 | Censo Nacional de Zonas de Aguas de Bano 2025 · Bandera Azul 2026 · Google Places (listas de playas y charcos, «ninguna coordenada estimada»)  [listasplayascharcos.md] |
@@ -160,6 +165,8 @@ De dónde viene cada una:
 | `cueva-santo-hermano-pedro` | 2026-10-17 | OSM node/313038499 «Cueva del Santo Hermano Pedro» (cave_entrance); Turismo de Tenerife, ficha de la cueva: «TF-643, 38600 Granadilla», cerca del aeropuerto  [datos/entregas/lanzamiento-lugares.json] |
 | `cueva-viento` | 2026-09-27 | OSM del repositorio: «Cueva del Viento Centro de Visitantes» (attraction), a 2 m de la coordenada redonda anterior. Elemento unico con ese nombre en el extracto. |
 | `deporte-orotava-parque` | 2026-09-27 | OSM del repositorio: «Complejo Deportivo El Mayorazgo» (sports_centre), a 1 m del pin redondo: el punto ya estaba encima, lo que faltaba eran los decimales. Es el complejo deportivo municipal de La Orotava. |
+| `deporte-parque-granja` | 2026-12-01 | Cabildo de Tenerife, datos abiertos: «Centros deportivos y de ocio en Tenerife» (CC BY; el portal lo da actualizado el 31-05-2026; leído el 01-12-2026): «Parque calistenia», Parque La Granja, s/n, 38007 Santa Cruz de Tenerife (28.46235418, -16.2655509; dado de alta el 23-10-2023). El marcador de Jerome en Google Maps, captura del 30-11-2026 (28.4623310, -16.2655129) queda a 4 m; el punto que tenía la ficha (28.4631, -16.2653, de mayo, sin fuente), a 86 m |
+| `deporte-sc-plaza-espana` | 2026-12-01 | Cabildo de Tenerife, datos abiertos: «Centros deportivos y de ocio en Tenerife» (CC BY; el portal lo da actualizado el 31-05-2026; leído el 01-12-2026): «Parque calistenia», Avenida Marítima, s/n, 38003 Santa Cruz de Tenerife, referencia «Plaza Cabildo de Tenerife» (28.46597559, -16.24628699; dado de alta el 23-10-2023). El punto que tenía la ficha (28.4674, -16.2502, de mayo, sin fuente) quedaba a 414 m |
 | `el-duque` | 2026-09-06 | Censo Nacional de Zonas de Aguas de Bano 2025 · Bandera Azul 2026 · Google Places (listas de playas y charcos, «ninguna coordenada estimada»)  [listasplayascharcos.md] |
 | `el-medano` | 2026-09-06 | Censo Nacional de Zonas de Aguas de Bano 2025 · Bandera Azul 2026 · Google Places (listas de playas y charcos, «ninguna coordenada estimada»)  [listasplayascharcos.md] |
 | `el-pris` | 2026-09-06 | Censo Nacional de Zonas de Aguas de Bano 2025 · Bandera Azul 2026 · Google Places (listas de playas y charcos, «ninguna coordenada estimada»)  [listasplayascharcos.md] |
@@ -419,16 +426,16 @@ cuáles, así que desde aquí no se pueden separar.
 ## 1 · Con cuánta precisión está escrita cada coordenada
 
 Decimales **significativos** —los ceros de la derecha no cuentan— del eje
-menos preciso de cada ficha. Es la cuenta entera de los 1062, no un umbral:
+menos preciso de cada ficha. Es la cuenta entera de los 1063, no un umbral:
 
 | decimales | cuadrícula | fichas |
 |---|---|---|
 | 1 | ~11 km | **2** |
 | 2 | ~1,1 km | **29** |
-| 3 | ~110 m | **135** |
-| 4 | ~11 m | **548** |
-| 5 | ~1 m | **53** |
-| 6 | ~10 cm | **266** |
+| 3 | ~110 m | **133** |
+| 4 | ~11 m | **544** |
+| 5 | ~1 m | **54** |
+| 6 | ~10 cm | **272** |
 | 7 | ~1 cm | **28** |
 | 15 |  | **1** |
 
@@ -490,7 +497,7 @@ caigan a la vez por casualidad es una entre un millón.
 
 ## 2 · Fichas que comparten coordenada exacta
 
-**63 grupos, 140 fichas.** La mayoría es a propósito: una playa y su
+**62 grupos, 136 fichas.** La mayoría es a propósito: una playa y su
 webcam, una playa y su ficha de accesibilidad, un área recreativa y su
 zona de acampada, un puerto y los tres negocios que salen de él.
 
@@ -543,7 +550,7 @@ Son pares o tríos donde las acompañantes llevan prefijo conocido (`wc-`,
 - `ciudad-orotava` = `wc-orotava`
 - `nucleo-los-gigantes` = `wc-gigantes`
 
-### 21 grupos que conviene mirar
+### 20 grupos que conviene mirar
 
 Aquí dos fichas distintas comparten punto sin que el prefijo lo explique.
 Puede ser correcto —dos cosas en el mismo sitio— o una coordenada copiada.
@@ -556,8 +563,8 @@ Puede ser correcto —dos cosas en el mismo sitio— o una coordenada copiada.
 - `sendero-roque-bodegas` = `roque-bodegas`  ·  `28.569,-16.2051`
 - `gr131-tramo2-portillo-guajara` = `acc-teide-portillo` = `turismo-cv-portillo`  ·  `28.3045,-16.5666`
 - `mercado-lagunero` = `mercadillo-la-laguna`  ·  `28.4929,-16.3135`
-- `parque-garcia-sanabria` = `deporte-garcia-sanabria` = `parque-garcia-sanabria-pet`  ·  `28.472,-16.2535`
-- `parque-la-granja` = `deporte-parque-granja` = `parque-la-granja-sct`  ·  `28.4631,-16.2653`
+- `parque-garcia-sanabria` = `parque-garcia-sanabria-pet`  ·  `28.472,-16.2535`
+- `parque-la-granja` = `parque-la-granja-sct`  ·  `28.4631,-16.2653`
 - `park-montillo` = `parque-el-montillo`  ·  `28.4454,-16.4542`
 - `mujer-san-miguel` = `ciudad-san-miguel`  ·  `28.0968,-16.616`
 - `playa-puertito` = `playa-cabezo`  ·  `28.2906,-16.3779`
@@ -566,7 +573,6 @@ Puede ser correcto —dos cosas en el mismo sitio— o una coordenada copiada.
 - `buceo-los-cristianos` = `kayak-los-cristianos` = `pesca-deportiva-los-cristianos`  ·  `28.049,-16.7195`
 - `buceo-puerto-colon` = `pesca-deportiva-puerto-colon`  ·  `28.0795,-16.738`
 - `deporte-medano-playa` = `bici-ruta-medano-teide`  ·  `28.0475,-16.539`
-- `deporte-sc-plaza-espana` = `wc-plaza-espana`  ·  `28.4674,-16.2502`
 - `faro-punta-hidalgo` = `mir-punta-hidalgo`  ·  `28.5763,-16.3287`
 - `acc-playa-troya` = `wc-troya`  ·  `28.0682,-16.7329`
 
@@ -607,9 +613,9 @@ Salida de `node tools/auditar_municipio.js`:
 
 ```
 === el municipio que dice la ficha, contra donde cae el punto ===
-  lugares....................................... 1062
-    que nombran un municipio.................... 595
-    de esos, comprobados contra el POLIGONO del Cabildo 585
+  lugares....................................... 1063
+    que nombran un municipio.................... 596
+    de esos, comprobados contra el POLIGONO del Cabildo 586
     y con el punto en el agua: no cae en ningun municipio 10
   solo nombran una zona de varios municipios.... 15
   no declaran municipio......................... 452
@@ -661,14 +667,14 @@ tenerife.es, webtenerife.com, eldia.es y los dos endpoints de Overpass dan
 `000` o `403`. Todo lo de arriba sale de cruzar datos que ya estaban dentro
 del repositorio.
 
-## 6 · Lo que sí queda comprobado sobre los 1062
+## 6 · Lo que sí queda comprobado sobre los 1063
 
 | comprobación | resultado |
 |---|---|
-| Caen dentro de la caja de Tenerife | **1062 de 1062** |
-| Caen en tierra (capa `earth` de OSM) | **1053** de 1062; 9 en el agua a propósito, exentas con su motivo, y **0** que tendrían que estar en tierra (`auditar_en_el_mar.py`) |
-| Ids únicos y con el formato `[a-z0-9-]` | **1062** de 1062 |
-| Tienen `desc` y `cat` en los once idiomas | **1062** de 1062 |
+| Caen dentro de la caja de Tenerife | **1063 de 1063** |
+| Caen en tierra (capa `earth` de OSM) | **1054** de 1063; 9 en el agua a propósito, exentas con su motivo, y **0** que tendrían que estar en tierra (`auditar_en_el_mar.py`) |
+| Ids únicos y con el formato `[a-z0-9-]` | **1063** de 1063 |
+| Tienen `desc` y `cat` en los once idiomas | **1063** de 1063 |
 | Referencias huérfanas desde el planificador | **0** de 161 |
 | Zonas de baño sin orientación | **0** de 99 |
 | `lifeguard` con un valor que no sea true/false/null | **0** |
