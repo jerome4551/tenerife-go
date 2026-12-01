@@ -12211,6 +12211,80 @@ también) son de la otra sesión y mías, con las palabras que cada idioma ya te
 Y si la primera parada contada es una de en medio y se sigue hacia el otro lado, la voz puede anunciar una vez la
 «Próxima parada» equivocada; en la siguiente parada el sentido se corrige solo.
 
+## La calistenia (bloques 6a y 6b): quince parques en una capa nueva, de Santa Cruz a Granadilla (1 de diciembre)
+
+**De dónde sale.** Jérôme, el 30 de noviembre a las 23:57, con cuatro marcadores: «Si hazlo y mira también si no
+tienen online un archivo con todas las zonas de calistenia y sigue con el próximo bloque». El archivo existe: «Centros
+deportivos y de ocio en Tenerife», de los datos abiertos del Cabildo (CC BY), con 36 parques de calistenia y 14
+gimnasios al aire libre, cada uno con su coordenada. Desde aquí el portal no deja bajarlo (sale la página de bloqueo
+del CIT), y Jérôme lo trajo el 1 de diciembre (1.168 filas; sha256 `9c4d0d63…`). Llegaron dos zips:
+`mapa-calistenia-bloque-6a.zip` (nota 82: el `0019`, el 6a, y el `0020`, `REVISION-LUGARES.md`; sus 139 huellas, bien)
+y `mapa-calistenia-bloque-6b.zip` (nota 86: el `0021` y el `0022`; sus 115 huellas, bien); y, después,
+`mapa-calistenia-6a-6b-version-2.zip` (sus 111 huellas, bien), los cuatro rehechos sobre el `main` del «Pase de viaje»
+(`4ebea23`). Se sube la versión 2. Jérôme pidió que el 6a se subiera con el 6b («se sube con la B»), y a lo que el 6b
+hace con los sitios de mayo de su zona contestó el mismo día: «Si están verificados cámbialos».
+
+**Lo que entra.** Una categoría nueva, 🤸 «Parques de calistenia», en la pestaña «Deporte» (48 categorías), con quince
+parques. Siete del área metropolitana (el 6a): La Granja, la Avenida Marítima y Las Indias, en Santa Cruz; Taco y El
+Paso, en La Laguna; el de Tegueste; y el Parque Juvenil de Las Rosas, en El Rosario. Y ocho del sur (el 6b): El
+Madroñal, en Adeje; Valle San Lorenzo, Las Américas y Las Rosas, en Arona; el Puerto de San Miguel, en San Miguel de
+Abona; y El Médano, Los Abrigos y San Isidro, en Granadilla de Abona. Cuatro de mayo de «Deporte al aire libre» pasan
+a la capa con su id, para que sus enlaces y favoritos sigan (La Granja, la Avenida Marítima, Valle San Lorenzo y San
+Isidro), con el nombre, el texto y el punto rehechos; y seis salen del mapa, a `LUGARES_RETIRADOS`: el duplicado de La
+Granja, Chimisay (no entra entre los tres de Santa Cruz), la «zona de fitness» del García Sanabria (ninguna fuente la
+da) y el «Parque Las Avenidas» (no existe), del 6a; y el paseo de Costa Adeje (ninguna fuente da esa zona) y el de Los
+Cristianos (no entra entre los tres de Arona), del 6b. «Deporte al aire libre» pasa de 24 a 14. De 1062 a 1067
+lugares, 82 con alias de búsqueda. El punto de cada uno, el del fichero del Cabildo cuando lo tiene (once) y, si no,
+el marcador de Jérôme (El Paso, Las Rosas de El Rosario, El Madroñal y Las Rosas de Arona). Se eligieron como los
+gimnasios y el combate: hasta tres por municipio, leyendo por dentro lo que dicen quienes entrenan allí; en la app no
+sale ninguna reseña ni ninguna nota, y de Google no se guarda nada. La ficha, una frase en los once idiomas, sin
+horarios ni nada de las opiniones: «Parque de calistenia al aire libre en Arona, con barras para entrenar con el
+propio peso.». Añaza y El Galeón no entran: Jérôme no vio barras en Street View.
+
+**Puesto y comprobado aquí.** Los cuatro parches dan, sobre `e6ebb00`, los árboles que dicen las dos notas, y sobre
+`986cb45`, los de la 86, con sus mismos `patch-id`; los 23 ficheros de `repo/` del 6b son iguales a los del árbol.
+(Dos capturas del zip del 6a salen con las tildes del nombre cambiadas al abrirlo; su contenido da la huella de la
+lista.) Sobre el `main` de hoy, con la nota 85, la versión 1 solo choca en `AUDITORIA-FINAL.md`, en el título de
+«Idiomas» y en su historia de cifras; aquí se resolvió como dice la nota 86, con lo de `main` y las cifras que da
+`barrido_idiomas.js` sobre cada árbol (6.315 con el 6a y 6.323 con el 6b; 3.997 filas, las de la nota 85), y la
+versión 2 lo resuelve igual: sus cuatro parches dan sobre `4ebea23` los árboles que dice (`459aeb37…` con los cuatro),
+y ese árbol es el que se auditó aquí salvo una línea de esa historia («Y ese mismo día», donde aquí quedaba «Y el 1 de
+diciembre»). Sus mensajes ya dicen las cifras de ahora. El fichero del Cabildo, con una herramienta propia
+(`comparar_cabildo_6b.py`): los once puntos están tal cual en su fila «Parque calistenia», con el código postal, la
+fecha de alta y la referencia que cita `datos/verificado.json`, y el punto de `places[]` es el del fichero redondeado
+a seis decimales; en cinco, la dirección se escribe algo distinto que en el fichero («Plaza de Galicia» por «Plaza,
+plazoleta de Galicia», «zona…» sin «Lugar,», «TF-13» y «Marítima»). Las 50 filas leídas en el chat son filas del
+fichero en todas sus columnas (la de la calle Ecuador, de Los Realejos, con el código INE 38031, que le faltaba). Los
+cuatro marcadores de Jérôme, contra el mapa de OpenStreetMap de la app (`cerca_osm.py`, también propia): El Madroñal,
+a 18 m de una pista deportiva, a 25 m de la calle El Sauce y a 83 m de la avenida Kurt Konrad Mayer, la de su
+marcador; Las Rosas de Arona, dentro de un parque y a 74 m de la calle Cefeo, la de su marcador; El Paso, dentro de un
+parque y a 78 m de la avenida El Paso; y Las Rosas de El Rosario, dentro de una zona de juegos. Sin navegador, todo en
+verde: `auditar_datos.js` (1067 lugares, 82 con alias), `auditar_readme.js`, `barrido_idiomas.js` (6.323),
+`probar_retirados.js` (los seis), `auditar_municipio.js` y `municipio.py` (cada uno en su municipio por el polígono;
+el del Puerto de San Miguel, en San Miguel de Abona, aunque el fichero diga Arona), `app_store_metadata.js`,
+`auditar_app_store.js`, `informe_lugares.js --comprobar`, `auditar_en_el_mar.py` (1067 medidos: ninguno de tierra
+fuera de ella, y 9 en el agua a propósito), `auditar_ubicacion.py`, `auditar_redondeo.py`, `zonas_lugares.py
+--comprobar` (la «Ruta del día», 81 en el norte y 59 en el sur), `nombres_chinos_mapa.py --comprobar` («Valle de San
+Lorenzo» sigue en chino en el mapa), `revisar_rumano.py` (16 filas, 0 errores y 0 avisos), `lugares_traduccion.js ro
+--probar` (2.458 de 2.458) y `app_preparar.js --comprobar`; y lo que se genera (`idiomas/pl.json`, `idiomas/ro.json`,
+la ficha de Google Play, las zonas, los nombres chinos y `REVISION-LUGARES.md`) sale igual. Leídos los 176 textos de
+los ocho del 6b en los once idiomas (los del 6a, con el 6a): la frase del 6a con el pueblo como ya lo dice la app (en
+italiano «ad Arona», en polaco «w Aronie», en búlgaro «във Вале Сан Лоренсо»).
+
+**La auditoría entera** (cal6ab, sobre el árbol final, de 15:14 a 19:19 UTC): en verde. Nada en rojo, nada que parase
+ninguna prueba, y el árbol, sin cambios al acabar. 1067 lugares, 82 con alias (en polaco, con un filtro puesto,
+«Pokazano 73 z 1067 miejsc»); preguntados al asistente en los once idiomas, los 1067 por su nombre entero y las 48
+categorías por su rótulo; 196 pantallas y fichas por idioma, y ningún texto sin traducir; 159.733 textos leídos en el
+registro; 2.359 nombres propios en cirílico y ninguna variante sospechosa; el «Pase de viaje», 387 de 387; el cielo,
+311 de 311; «Su cuerpo», 879; el entrenador, 89 con los 738 vídeos; «Organice su día», 686 de 686; el lector de avisos
+de AEMET, 32 de 32; `app/www/`, 258 ficheros.
+
+**Lo que queda.** El 6c (el norte), con los marcadores que Jérôme mande. Dos propuestas de la nota 86, de Jérôme:
+guardar el fichero del Cabildo en el repositorio (con su fuente y su licencia), base del 6c al 6e; y quitar las 50
+filas de etiquetas que ya no lleva ninguna ficha (`auditar_etiquetas.js`, que sale en verde igual). Y con «calistenia»
+en el buscador, la lista enseña los ocho primeros por el orden de `places[]`: cuatro de «Deporte al aire libre» del
+norte y del este y cuatro del 6a; se arregla con el 6c y el 6e, cuando esos cuatro pasen a la capa.
+
 ## La política de privacidad · lo que decía y lo que la app hace
 
 Decía dos cosas que no eran ciertas, en los diez idiomas:
