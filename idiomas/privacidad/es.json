@@ -3,14 +3,14 @@
 "ppEnlaceWeb":"Versión web",
 "ppCerrar":"✕ Cerrar",
 "ppTitulo":"🔒 Política de Privacidad",
-"ppActualizado":"— Última actualización: noviembre de 2026",
+"ppActualizado":"— Última actualización: diciembre de 2026",
 
 "ppRespTitulo":"Responsable del tratamiento",
 "ppRespDir":"· Tenerife, Islas Canarias, España.",
 
 "ppDatosTitulo":"Qué datos se tratan",
 "ppDatosGeo":"Geolocalización:",
-"ppDatosGeoTxt":"solo cuando la activa, para enseñarle dónde está en el mapa, lo que tiene cerca y la ruta hasta un lugar, para comprobar que está en los lugares que marca como visitados y, en el «Pase de viaje», para leerle cada parada al llegar, para la búsqueda del tesoro y para «¿Qué estoy viendo?». No se guarda en ningún servidor. Si pide una ruta en coche, las coordenadas de origen y destino se envían al servicio de rutas para calcularla.",
+"ppDatosGeoTxt":"solo cuando la activa, para enseñarle dónde está en el mapa, lo que tiene cerca y la ruta hasta un lugar, para comprobar que está en los lugares que marca como visitados y, en el «Pase de viaje», para leerle cada parada al llegar (en la app para iPhone, también con la pantalla apagada, mientras dura la ruta), para la búsqueda del tesoro y para «¿Qué estoy viendo?». No se guarda en ningún servidor. Si pide una ruta en coche, las coordenadas de origen y destino se envían al servicio de rutas para calcularla.",
 "ppDatosCuenta":"Cuenta (opcional):",
 "ppDatosCuentaTxt":"correo electrónico y contraseña. Los gestiona",
 "ppDatosRls":", que guarda la contraseña cifrada; nosotros no la vemos.",

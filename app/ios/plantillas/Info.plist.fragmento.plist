@@ -24,7 +24,7 @@
   </array>
   <!-- los permisos, con lo que dice la politica de privacidad -->
   <key>NSLocationWhenInUseUsageDescription</key>
-  <string>Geolocalización: solo cuando la activa, para enseñarle dónde está en el mapa, lo que tiene cerca y la ruta hasta un lugar, para comprobar que está en los lugares que marca como visitados y, en el «Pase de viaje», para leerle cada parada al llegar, para la búsqueda del tesoro y para «¿Qué estoy viendo?». No se guarda en ningún servidor. Si pide una ruta en coche, las coordenadas de origen y destino se envían al servicio de rutas para calcularla.</string>
+  <string>Geolocalización: solo cuando la activa, para enseñarle dónde está en el mapa, lo que tiene cerca y la ruta hasta un lugar, para comprobar que está en los lugares que marca como visitados y, en el «Pase de viaje», para leerle cada parada al llegar (en la app para iPhone, también con la pantalla apagada, mientras dura la ruta), para la búsqueda del tesoro y para «¿Qué estoy viendo?». No se guarda en ningún servidor. Si pide una ruta en coche, las coordenadas de origen y destino se envían al servicio de rutas para calcularla.</string>
   <key>NSMotionUsageDescription</key>
   <string>Orientación del móvil (opcional): solo mientras usa «Apunte al cielo» o «¿Qué estoy viendo?»: la brújula, el giroscopio y el acelerómetro dicen hacia dónde apunta, para nombrar lo que tiene delante. Se usa en el dispositivo y no se guarda ni se envía.</string>
   <key>NSCameraUsageDescription</key>
@@ -32,6 +32,13 @@
   <!-- la app solo usa HTTPS (cifrado exento): asi App Store Connect no pregunta por el cifrado en cada subida -->
   <key>ITSAppUsesNonExemptEncryption</key>
   <false/>
+  <!-- la ruta del «Pase de viaje» con la pantalla apagada (ios/plantillas/nativo/PaseRuta.swift): mientras
+       dura, la ubicacion y la voz siguen en segundo plano, como en los navegadores del coche -->
+  <key>UIBackgroundModes</key>
+  <array>
+    <string>audio</string>
+    <string>location</string>
+  </array>
   <!-- vertical y apaisado, en iPhone y en iPad, como la web -->
   <key>UISupportedInterfaceOrientations</key>
   <array>

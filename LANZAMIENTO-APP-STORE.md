@@ -382,6 +382,25 @@ Xcode 27 (§8).
    Island y en un iPad: nada tapado (la cabecera ya respeta
    `env(safe-area-inset-top)`), y la luz roja pone en rojo lo que se ve.
 9. Vertical y apaisado, iPhone e iPad.
+10. **La ruta del «Pase de viaje» con la pantalla apagada** (desde el 1 de
+    diciembre de 2026, §9.5). En el coche, con el iPhone en el soporte:
+    «Pase de viaje» → «Rutas en coche con audio» → una ruta → «Empezar la
+    ruta», y apagar la pantalla con el botón lateral.
+    - Se oye la introducción («…, también con la pantalla apagada») y,
+      arriba, el indicador de la ubicación mientras dura la ruta.
+    - Con la pantalla apagada, al llegar a cada parada se oye su nombre, su
+      ficha y la siguiente; con música, la música baja y vuelve; con el
+      interruptor de silencio puesto, se oye igual.
+    - Con otra app delante (Mapas, con su ruta), también.
+    - Al volver a la app: lo contado está contado (dorado en el mapa) y la
+      próxima es la buena.
+    - «Terminar»: el indicador desaparece. En la última parada se oye «Fin
+      de la ruta» y el indicador desaparece al acabar de hablar.
+    - Una llamada en medio: al colgar, la voz sigue.
+    - Una ruta larga entera (Anaga o Teno) con la pantalla apagada, mirando
+      cuánto baja la batería: es lo que se quiere ahorrar. Si en algún
+      momento se queda callada, apuntar la hora, la parada y si sonaba
+      música (§9.5 dice qué mirar).
 
 ## 8. Lo que es otro trabajo (y no bloquea la primera versión)
 
@@ -595,6 +614,60 @@ del día con red (5), el iPad (8) y el apaisado (9): no paran la revisión, y lo
 salga irá en la 1.0.1. Y, para las versiones de después de abril de 2027,
 Xcode 27 (§8).
 
+### 9.5 La ruta con la pantalla apagada (1 de diciembre de 2026, nota 87)
+
+Jerome: «¿No podemos tener la app hablando con la pantalla apagada? Es
+importante para no gastar batería». En la web no se puede (con la pantalla
+apagada, Safari y Chrome paran la página, y con ella la ubicación y la voz).
+En la app sí, con un trozo de código nativo, el único que lleva:
+`app/ios/plantillas/nativo/` (`app/LEEME.md`).
+
+Lo que cambia para Apple:
+
+- El `Info.plist` lleva `UIBackgroundModes` con `location` y `audio` (en el
+  fragmento que escribe `tools/app_preparar.js`). Es lo que usan los
+  navegadores del coche: la ubicación sigue en segundo plano y la voz suena
+  con la pantalla apagada. Sin esos dos, la app no registra el plugin y la
+  ruta va como en la web.
+- Ningún permiso nuevo: el de la ubicación sigue siendo «mientras se usa».
+  La ruta se empieza con la app delante y sigue en segundo plano con el
+  indicador de iOS arriba; al llegar a la última parada, al tocar
+  «Terminar» o, como mucho, a las diez horas, la app deja de usarla.
+- La frase del permiso (la de la política de privacidad) lo dice: «…para
+  leerle cada parada al llegar (en la app para iPhone, también con la
+  pantalla apagada, mientras dura la ruta)…», en los once idiomas, y la
+  política lleva fecha de diciembre de 2026.
+- *App Review Information → Notes*, para la versión que lo lleve (Apple mira
+  que cada modo de segundo plano se use para lo que dice; en inglés):
+
+  > Background modes (location, audio): in Account → Your profile → Travel →
+  > Travel Pass → “Driving routes with audio”, after the user taps “Start
+  > the route”, the app reads each stop aloud as the car reaches it, also
+  > with the screen locked or with another app in front, like a car
+  > navigation app. Location is used only while that route runs (“While
+  > Using the App” authorization, with the location indicator shown) and
+  > stops at the last stop or when the user taps “Finish”. To hear it
+  > outside Tenerife: start a route, tap “I’m here” and lock the screen; the
+  > stop keeps being read aloud.
+
+- La versión: la 1.0.0 está en revisión desde el 24 de noviembre. Para
+  probar esto en TestFlight antes de que la aprueben, el build puede subir
+  como 1.0.0 (otro número de build). Si la 1.0.0 ya está aprobada, antes de
+  subirlo hay que poner `"version": "1.1.0"` en `app/package.json`: App
+  Store Connect no acepta builds nuevos de una versión ya publicada.
+- El flujo «App Store» prueba, antes de compilar, que la lógica nativa
+  cuenta las paradas igual que la web, con los casos de
+  `tools/pase_ruta_casos.json` (paso «La logica de la ruta con la pantalla
+  apagada…»). Si sale en rojo, para y no sube nada. Swift solo se compila
+  ahí: el código nativo no ha pasado por un compilador antes de esa primera
+  ejecución.
+
+Si en el coche se queda callada con la pantalla apagada (§7.10): las dos
+causas conocidas son que iOS deje de dar posiciones con la pantalla apagada
+(para eso está `CLBackgroundActivitySession`, desde iOS 17) o que la voz no
+suene en segundo plano (la sesión de audio `playback`/`voicePrompt`, que es
+la de los navegadores). La hora, la parada y si sonaba música dicen cuál.
+
 ## 10. Fuentes (leídas el 21 de octubre de 2026)
 
 - GitHub Actions: runners macOS estándar gratis en repositorios públicos,
@@ -638,3 +711,21 @@ Xcode 27 (§8).
   China continental, en la página de la app en App Store Connect. El 24: el
   aviso 90725 de la compilación 1.0.0 (4), en App Store Connect, y la imagen
   `xcode-27` de GitHub (github.blog/changelog/2026-10-16-xcode-27-runner-image-generally-available).
+- Leídas el 1 de diciembre de 2026, para la ruta con la pantalla apagada
+  (§9.5): el código propio de una app de Capacitor, un plugin con
+  `CAPBridgedPlugin` registrado en `capacitorDidLoad()`
+  (capacitorjs.com/docs/ios/custom-code y …/docs/ios/viewcontroller), y que
+  desde la 8.5 la vista la crea `SceneDelegate.swift` en código
+  (capacitorjs.com/docs/updating/8-5; la plantilla de @capacitor/cli 8.5.3,
+  `ios-spm-template`, lo hace así); la ubicación en segundo plano con el
+  permiso «mientras se usa», que tiene que empezar con la app delante, y
+  `CLBackgroundActivitySession` (developer.apple.com/videos/play/wwdc2023/10180
+  y los foros de Apple, hilos 812111 y 794480); la voz de los navegadores
+  (categoría `playback`, activar solo para hablar y soltar después, `duckOthers`:
+  «Audio Guidelines By App Type», developer.apple.com/library/archive/documentation/Audio/Conceptual/AudioSessionProgrammingGuide/AudioGuidelinesByAppType/AudioGuidelinesByAppType.html;
+  y para empezar a sonar desde el segundo plano, `playback` con `duckOthers` e
+  `interruptSpokenAudioAndMixWithOthers`, foros de Apple, hilo 668820). Un
+  aviso sin respuesta (foros de Apple, hilo 849627): una app con
+  `AVSpeechSynthesizer` cuya voz se paraba al bloquear la pantalla; si en el
+  iPhone pasa lo mismo (§7.10), el plan B es generar la voz con
+  `AVSpeechSynthesizer.write(_:toBufferCallback:)` y sonarla con `AVAudioEngine`.

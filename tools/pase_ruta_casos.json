@@ -1,0 +1,1459 @@
+{
+ "nota": "Generado por tools/pase_ruta_casos.js con la logica de la web (modulos/pase.js): no editar a mano. tools/probar_pase.js comprueba que la web da esto, y tools/probar_pase_ruta/main.swift que la app de iPhone (app/ios/plantillas/nativo/PaseRutaLogica.swift) da lo mismo. est: \"\" sin contar, \"hecha\", \"saltada\"; dice: \"llega k sigue j\" (j = -1: la ultima, fin de la ruta) o \"salta sigue j\".",
+ "radio": 350,
+ "margenMaximo": 100,
+ "precisionMaxima": 200,
+ "casos": [
+  {
+   "nombre": "Teno, de Santiago del Teide a Garachico: dos de largo, «Saltar» y la ultima",
+   "ruta": "teno",
+   "paradas": [
+    [
+     28.2974,
+     -16.8155
+    ],
+    [
+     28.299644,
+     -16.82402
+    ],
+    [
+     28.3054,
+     -16.8399
+    ],
+    [
+     28.3129,
+     -16.8457
+    ],
+    [
+     28.3279,
+     -16.8563
+    ],
+    [
+     28.3419,
+     -16.8616
+    ],
+    [
+     28.3718,
+     -16.851
+    ],
+    [
+     28.3755,
+     -16.7627
+    ]
+   ],
+   "pasos": [
+    {
+     "pos": [
+      28.2974,
+      -16.8155,
+      15
+     ]
+    },
+    {
+     "pos": [
+      28.3129,
+      -16.8457,
+      15
+     ]
+    },
+    {
+     "saltar": true
+    },
+    {
+     "pos": [
+      28.3755,
+      -16.7627,
+      15
+     ]
+    }
+   ],
+   "tras": [
+    {
+     "i": 1,
+     "dir": 1,
+     "seguro": true,
+     "ult": 0,
+     "fin": false,
+     "est": [
+      "hecha",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      ""
+     ],
+     "dice": "llega 0 sigue 1"
+    },
+    {
+     "i": 4,
+     "dir": 1,
+     "seguro": true,
+     "ult": 3,
+     "fin": false,
+     "est": [
+      "hecha",
+      "",
+      "",
+      "hecha",
+      "",
+      "",
+      "",
+      ""
+     ],
+     "dice": "llega 3 sigue 4"
+    },
+    {
+     "i": 5,
+     "dir": 1,
+     "seguro": true,
+     "ult": 3,
+     "fin": false,
+     "est": [
+      "hecha",
+      "",
+      "",
+      "hecha",
+      "saltada",
+      "",
+      "",
+      ""
+     ],
+     "dice": "salta sigue 5"
+    },
+    {
+     "i": -1,
+     "dir": 1,
+     "seguro": true,
+     "ult": 7,
+     "fin": true,
+     "est": [
+      "hecha",
+      "saltada",
+      "saltada",
+      "hecha",
+      "saltada",
+      "saltada",
+      "saltada",
+      "hecha"
+     ],
+     "dice": "llega 7 sigue -1"
+    }
+   ]
+  },
+  {
+   "nombre": "El Teide desde el sur: la primera posicion en Los Cristianos, Vilaflor primero y al reves",
+   "ruta": "teide",
+   "paradas": [
+    [
+     28.3915,
+     -16.5226
+    ],
+    [
+     28.2545,
+     -16.6258
+    ],
+    [
+     28.2247,
+     -16.6317
+    ],
+    [
+     28.2113,
+     -16.6351
+    ],
+    [
+     28.2384,
+     -16.6983
+    ],
+    [
+     28.1589,
+     -16.637
+    ]
+   ],
+   "pasos": [
+    {
+     "pos": [
+      28.0506,
+      -16.7166,
+      20
+     ]
+    },
+    {
+     "pos": [
+      28.1589,
+      -16.637,
+      15
+     ]
+    },
+    {
+     "pos": [
+      28.2113,
+      -16.6351,
+      15
+     ]
+    },
+    {
+     "pos": [
+      28.2545,
+      -16.6258,
+      15
+     ]
+    },
+    {
+     "pos": [
+      28.3915,
+      -16.5226,
+      15
+     ]
+    }
+   ],
+   "tras": [
+    {
+     "i": 5,
+     "dir": -1,
+     "seguro": false,
+     "ult": -1,
+     "fin": false,
+     "est": [
+      "",
+      "",
+      "",
+      "",
+      "",
+      ""
+     ],
+     "dice": ""
+    },
+    {
+     "i": 4,
+     "dir": -1,
+     "seguro": true,
+     "ult": 5,
+     "fin": false,
+     "est": [
+      "",
+      "",
+      "",
+      "",
+      "",
+      "hecha"
+     ],
+     "dice": "llega 5 sigue 4"
+    },
+    {
+     "i": 2,
+     "dir": -1,
+     "seguro": true,
+     "ult": 3,
+     "fin": false,
+     "est": [
+      "",
+      "",
+      "",
+      "hecha",
+      "",
+      "hecha"
+     ],
+     "dice": "llega 3 sigue 2"
+    },
+    {
+     "i": 0,
+     "dir": -1,
+     "seguro": true,
+     "ult": 1,
+     "fin": false,
+     "est": [
+      "",
+      "hecha",
+      "",
+      "hecha",
+      "",
+      "hecha"
+     ],
+     "dice": "llega 1 sigue 0"
+    },
+    {
+     "i": -1,
+     "dir": -1,
+     "seguro": true,
+     "ult": 0,
+     "fin": true,
+     "est": [
+      "hecha",
+      "hecha",
+      "saltada",
+      "hecha",
+      "saltada",
+      "hecha"
+     ],
+     "dice": "llega 0 sigue -1"
+    }
+   ]
+  },
+  {
+   "nombre": "El norte empezado en el Puerto de la Cruz (la 5.ª), hacia el este",
+   "ruta": "norte",
+   "paradas": [
+    [
+     28.4808,
+     -16.4127
+    ],
+    [
+     28.482232,
+     -16.434471
+    ],
+    [
+     28.4078,
+     -16.5072
+    ],
+    [
+     28.3915,
+     -16.5226
+    ],
+    [
+     28.416,
+     -16.5506
+    ],
+    [
+     28.395804,
+     -16.593971
+    ],
+    [
+     28.3935,
+     -16.6492
+    ],
+    [
+     28.3665,
+     -16.7222
+    ]
+   ],
+   "pasos": [
+    {
+     "pos": [
+      28.416,
+      -16.5506,
+      15
+     ]
+    },
+    {
+     "pos": [
+      28.3915,
+      -16.5226,
+      15
+     ]
+    },
+    {
+     "pos": [
+      28.4808,
+      -16.4127,
+      15
+     ]
+    }
+   ],
+   "tras": [
+    {
+     "i": 5,
+     "dir": 1,
+     "seguro": false,
+     "ult": 4,
+     "fin": false,
+     "est": [
+      "",
+      "",
+      "",
+      "",
+      "hecha",
+      "",
+      "",
+      ""
+     ],
+     "dice": "llega 4 sigue 5"
+    },
+    {
+     "i": 2,
+     "dir": -1,
+     "seguro": true,
+     "ult": 3,
+     "fin": false,
+     "est": [
+      "",
+      "",
+      "",
+      "hecha",
+      "hecha",
+      "",
+      "",
+      ""
+     ],
+     "dice": "llega 3 sigue 2"
+    },
+    {
+     "i": -1,
+     "dir": -1,
+     "seguro": true,
+     "ult": 0,
+     "fin": true,
+     "est": [
+      "hecha",
+      "saltada",
+      "saltada",
+      "hecha",
+      "hecha",
+      "saltada",
+      "saltada",
+      "saltada"
+     ],
+     "dice": "llega 0 sigue -1"
+    }
+   ]
+  },
+  {
+   "nombre": "Teno desde Icod: Garachico primero y al reves",
+   "ruta": "teno",
+   "paradas": [
+    [
+     28.2974,
+     -16.8155
+    ],
+    [
+     28.299644,
+     -16.82402
+    ],
+    [
+     28.3054,
+     -16.8399
+    ],
+    [
+     28.3129,
+     -16.8457
+    ],
+    [
+     28.3279,
+     -16.8563
+    ],
+    [
+     28.3419,
+     -16.8616
+    ],
+    [
+     28.3718,
+     -16.851
+    ],
+    [
+     28.3755,
+     -16.7627
+    ]
+   ],
+   "pasos": [
+    {
+     "pos": [
+      28.3665,
+      -16.7222,
+      15
+     ]
+    },
+    {
+     "pos": [
+      28.3755,
+      -16.7627,
+      15
+     ]
+    },
+    {
+     "pos": [
+      28.2974,
+      -16.8155,
+      15
+     ]
+    }
+   ],
+   "tras": [
+    {
+     "i": 7,
+     "dir": -1,
+     "seguro": false,
+     "ult": -1,
+     "fin": false,
+     "est": [
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      ""
+     ],
+     "dice": ""
+    },
+    {
+     "i": 6,
+     "dir": -1,
+     "seguro": true,
+     "ult": 7,
+     "fin": false,
+     "est": [
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "hecha"
+     ],
+     "dice": "llega 7 sigue 6"
+    },
+    {
+     "i": -1,
+     "dir": -1,
+     "seguro": true,
+     "ult": 0,
+     "fin": true,
+     "est": [
+      "hecha",
+      "saltada",
+      "saltada",
+      "saltada",
+      "saltada",
+      "saltada",
+      "saltada",
+      "hecha"
+     ],
+     "dice": "llega 0 sigue -1"
+    }
+   ]
+  },
+  {
+   "nombre": "El Teide sin permiso de ubicacion: «Saltar» hasta la otra punta, «Estoy aquí» y otra vez «Saltar»",
+   "ruta": "teide",
+   "paradas": [
+    [
+     28.3915,
+     -16.5226
+    ],
+    [
+     28.2545,
+     -16.6258
+    ],
+    [
+     28.2247,
+     -16.6317
+    ],
+    [
+     28.2113,
+     -16.6351
+    ],
+    [
+     28.2384,
+     -16.6983
+    ],
+    [
+     28.1589,
+     -16.637
+    ]
+   ],
+   "pasos": [
+    {
+     "sinPermiso": true
+    },
+    {
+     "saltar": true
+    },
+    {
+     "saltar": true
+    },
+    {
+     "saltar": true
+    },
+    {
+     "saltar": true
+    },
+    {
+     "saltar": true
+    },
+    {
+     "aqui": true
+    },
+    {
+     "saltar": true
+    }
+   ],
+   "tras": [
+    {
+     "i": 0,
+     "dir": 1,
+     "seguro": false,
+     "ult": -1,
+     "fin": false,
+     "est": [
+      "",
+      "",
+      "",
+      "",
+      "",
+      ""
+     ],
+     "dice": ""
+    },
+    {
+     "i": 1,
+     "dir": 1,
+     "seguro": false,
+     "ult": -1,
+     "fin": false,
+     "est": [
+      "",
+      "",
+      "",
+      "",
+      "",
+      ""
+     ],
+     "dice": "salta sigue 1"
+    },
+    {
+     "i": 2,
+     "dir": 1,
+     "seguro": false,
+     "ult": -1,
+     "fin": false,
+     "est": [
+      "",
+      "",
+      "",
+      "",
+      "",
+      ""
+     ],
+     "dice": "salta sigue 2"
+    },
+    {
+     "i": 3,
+     "dir": 1,
+     "seguro": false,
+     "ult": -1,
+     "fin": false,
+     "est": [
+      "",
+      "",
+      "",
+      "",
+      "",
+      ""
+     ],
+     "dice": "salta sigue 3"
+    },
+    {
+     "i": 4,
+     "dir": 1,
+     "seguro": false,
+     "ult": -1,
+     "fin": false,
+     "est": [
+      "",
+      "",
+      "",
+      "",
+      "",
+      ""
+     ],
+     "dice": "salta sigue 4"
+    },
+    {
+     "i": 5,
+     "dir": 1,
+     "seguro": false,
+     "ult": -1,
+     "fin": false,
+     "est": [
+      "",
+      "",
+      "",
+      "",
+      "",
+      ""
+     ],
+     "dice": "salta sigue 5"
+    },
+    {
+     "i": 4,
+     "dir": -1,
+     "seguro": true,
+     "ult": 5,
+     "fin": false,
+     "est": [
+      "",
+      "",
+      "",
+      "",
+      "",
+      "hecha"
+     ],
+     "dice": "llega 5 sigue 4"
+    },
+    {
+     "i": 3,
+     "dir": -1,
+     "seguro": true,
+     "ult": 5,
+     "fin": false,
+     "est": [
+      "",
+      "",
+      "",
+      "",
+      "saltada",
+      "hecha"
+     ],
+     "dice": "salta sigue 3"
+    }
+   ]
+  },
+  {
+   "nombre": "Anaga con el GPS grueso: con mas de 200 m de margen no se cuenta nada, con 200 si",
+   "ruta": "anaga",
+   "paradas": [
+    [
+     28.4879,
+     -16.3159
+    ],
+    [
+     28.5241,
+     -16.2881
+    ],
+    [
+     28.5303,
+     -16.2805
+    ],
+    [
+     28.532519,
+     -16.263787
+    ],
+    [
+     28.5492,
+     -16.2069
+    ],
+    [
+     28.5606,
+     -16.2182
+    ],
+    [
+     28.569,
+     -16.2051
+    ],
+    [
+     28.5759,
+     -16.1852
+    ]
+   ],
+   "pasos": [
+    {
+     "pos": [
+      28.4879,
+      -16.3159,
+      250
+     ]
+    },
+    {
+     "pos": [
+      28.4879,
+      -16.3159,
+      201
+     ]
+    },
+    {
+     "pos": [
+      28.4879,
+      -16.3159,
+      200
+     ]
+    }
+   ],
+   "tras": [
+    {
+     "i": 0,
+     "dir": 1,
+     "seguro": false,
+     "ult": -1,
+     "fin": false,
+     "est": [
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      ""
+     ],
+     "dice": ""
+    },
+    {
+     "i": 0,
+     "dir": 1,
+     "seguro": false,
+     "ult": -1,
+     "fin": false,
+     "est": [
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      ""
+     ],
+     "dice": ""
+    },
+    {
+     "i": 1,
+     "dir": 1,
+     "seguro": true,
+     "ult": 0,
+     "fin": false,
+     "est": [
+      "hecha",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      ""
+     ],
+     "dice": "llega 0 sigue 1"
+    }
+   ]
+  },
+  {
+   "nombre": "Laboratorio: el radio mas el margen del GPS, que llega como mucho a 100 m",
+   "ruta": "laboratorio",
+   "paradas": [
+    [
+     28.3,
+     -16.5
+    ],
+    [
+     28.318,
+     -16.5
+    ],
+    [
+     28.336,
+     -16.5
+    ]
+   ],
+   "pasos": [
+    {
+     "pos": [
+      28.2959081,
+      -16.5,
+      100
+     ]
+    },
+    {
+     "pos": [
+      28.295998,
+      -16.5,
+      150
+     ]
+    },
+    {
+     "pos": [
+      28.3212376,
+      -16.5,
+      5
+     ]
+    },
+    {
+     "pos": [
+      28.3211836,
+      -16.5,
+      5
+     ]
+    }
+   ],
+   "tras": [
+    {
+     "i": 0,
+     "dir": 1,
+     "seguro": false,
+     "ult": -1,
+     "fin": false,
+     "est": [
+      "",
+      "",
+      ""
+     ],
+     "dice": ""
+    },
+    {
+     "i": 1,
+     "dir": 1,
+     "seguro": true,
+     "ult": 0,
+     "fin": false,
+     "est": [
+      "hecha",
+      "",
+      ""
+     ],
+     "dice": "llega 0 sigue 1"
+    },
+    {
+     "i": 1,
+     "dir": 1,
+     "seguro": true,
+     "ult": 0,
+     "fin": false,
+     "est": [
+      "hecha",
+      "",
+      ""
+     ],
+     "dice": ""
+    },
+    {
+     "i": 2,
+     "dir": 1,
+     "seguro": true,
+     "ult": 1,
+     "fin": false,
+     "est": [
+      "hecha",
+      "hecha",
+      ""
+     ],
+     "dice": "llega 1 sigue 2"
+    }
+   ]
+  },
+  {
+   "nombre": "Laboratorio: de dos paradas dentro del radio, la mas cercana",
+   "ruta": "laboratorio",
+   "paradas": [
+    [
+     28.3,
+     -16.5
+    ],
+    [
+     28.3045,
+     -16.5
+    ],
+    [
+     28.36,
+     -16.5
+    ]
+   ],
+   "pasos": [
+    {
+     "pos": [
+      28.3019965,
+      -16.5,
+      10
+     ]
+    },
+    {
+     "pos": [
+      28.3045,
+      -16.5,
+      10
+     ]
+    }
+   ],
+   "tras": [
+    {
+     "i": 1,
+     "dir": 1,
+     "seguro": true,
+     "ult": 0,
+     "fin": false,
+     "est": [
+      "hecha",
+      "",
+      ""
+     ],
+     "dice": "llega 0 sigue 1"
+    },
+    {
+     "i": 2,
+     "dir": 1,
+     "seguro": true,
+     "ult": 1,
+     "fin": false,
+     "est": [
+      "hecha",
+      "hecha",
+      ""
+     ],
+     "dice": "llega 1 sigue 2"
+    }
+   ]
+  },
+  {
+   "nombre": "Laboratorio: empezada en medio, el sentido supuesto y luego el de verdad",
+   "ruta": "laboratorio",
+   "paradas": [
+    [
+     28.3,
+     -16.5
+    ],
+    [
+     28.318,
+     -16.5
+    ],
+    [
+     28.33,
+     -16.5
+    ],
+    [
+     28.354,
+     -16.5
+    ],
+    [
+     28.372,
+     -16.5
+    ]
+   ],
+   "pasos": [
+    {
+     "pos": [
+      28.33,
+      -16.5,
+      15
+     ]
+    },
+    {
+     "pos": [
+      28.318,
+      -16.5,
+      15
+     ]
+    },
+    {
+     "pos": [
+      28.3,
+      -16.5,
+      15
+     ]
+    }
+   ],
+   "tras": [
+    {
+     "i": 3,
+     "dir": 1,
+     "seguro": false,
+     "ult": 2,
+     "fin": false,
+     "est": [
+      "",
+      "",
+      "hecha",
+      "",
+      ""
+     ],
+     "dice": "llega 2 sigue 3"
+    },
+    {
+     "i": 0,
+     "dir": -1,
+     "seguro": true,
+     "ult": 1,
+     "fin": false,
+     "est": [
+      "",
+      "hecha",
+      "hecha",
+      "",
+      ""
+     ],
+     "dice": "llega 1 sigue 0"
+    },
+    {
+     "i": -1,
+     "dir": -1,
+     "seguro": true,
+     "ult": 0,
+     "fin": true,
+     "est": [
+      "hecha",
+      "hecha",
+      "hecha",
+      "saltada",
+      "saltada"
+     ],
+     "dice": "llega 0 sigue -1"
+    }
+   ]
+  },
+  {
+   "nombre": "Laboratorio: empezada en medio, «Saltar» da la vuelta si por ahi no queda ninguna",
+   "ruta": "laboratorio",
+   "paradas": [
+    [
+     28.3,
+     -16.5
+    ],
+    [
+     28.318,
+     -16.5
+    ],
+    [
+     28.336,
+     -16.5
+    ],
+    [
+     28.354,
+     -16.5
+    ]
+   ],
+   "pasos": [
+    {
+     "pos": [
+      28.3809796,
+      -16.5,
+      10
+     ]
+    },
+    {
+     "pos": [
+      28.318,
+      -16.5,
+      15
+     ]
+    },
+    {
+     "saltar": true
+    },
+    {
+     "saltar": true
+    },
+    {
+     "saltar": true
+    }
+   ],
+   "tras": [
+    {
+     "i": 3,
+     "dir": -1,
+     "seguro": false,
+     "ult": -1,
+     "fin": false,
+     "est": [
+      "",
+      "",
+      "",
+      ""
+     ],
+     "dice": ""
+    },
+    {
+     "i": 0,
+     "dir": -1,
+     "seguro": false,
+     "ult": 1,
+     "fin": false,
+     "est": [
+      "",
+      "hecha",
+      "",
+      ""
+     ],
+     "dice": "llega 1 sigue 0"
+    },
+    {
+     "i": 2,
+     "dir": 1,
+     "seguro": false,
+     "ult": 1,
+     "fin": false,
+     "est": [
+      "saltada",
+      "hecha",
+      "",
+      ""
+     ],
+     "dice": "salta sigue 2"
+    },
+    {
+     "i": 3,
+     "dir": 1,
+     "seguro": false,
+     "ult": 1,
+     "fin": false,
+     "est": [
+      "saltada",
+      "hecha",
+      "saltada",
+      ""
+     ],
+     "dice": "salta sigue 3"
+    },
+    {
+     "i": -1,
+     "dir": 1,
+     "seguro": false,
+     "ult": 1,
+     "fin": true,
+     "est": [
+      "saltada",
+      "hecha",
+      "saltada",
+      "saltada"
+     ],
+     "dice": "salta sigue -1"
+    }
+   ]
+  },
+  {
+   "nombre": "Laboratorio: «Saltar» sin contar ninguna hasta pasar la ultima acaba la ruta; despues, nada",
+   "ruta": "laboratorio",
+   "paradas": [
+    [
+     28.3,
+     -16.5
+    ],
+    [
+     28.318,
+     -16.5
+    ],
+    [
+     28.336,
+     -16.5
+    ]
+   ],
+   "pasos": [
+    {
+     "sinPermiso": true
+    },
+    {
+     "saltar": true
+    },
+    {
+     "saltar": true
+    },
+    {
+     "saltar": true
+    },
+    {
+     "aqui": true
+    },
+    {
+     "saltar": true
+    },
+    {
+     "pos": [
+      28.318,
+      -16.5,
+      15
+     ]
+    }
+   ],
+   "tras": [
+    {
+     "i": 0,
+     "dir": 1,
+     "seguro": false,
+     "ult": -1,
+     "fin": false,
+     "est": [
+      "",
+      "",
+      ""
+     ],
+     "dice": ""
+    },
+    {
+     "i": 1,
+     "dir": 1,
+     "seguro": false,
+     "ult": -1,
+     "fin": false,
+     "est": [
+      "",
+      "",
+      ""
+     ],
+     "dice": "salta sigue 1"
+    },
+    {
+     "i": 2,
+     "dir": 1,
+     "seguro": false,
+     "ult": -1,
+     "fin": false,
+     "est": [
+      "",
+      "",
+      ""
+     ],
+     "dice": "salta sigue 2"
+    },
+    {
+     "i": -1,
+     "dir": 1,
+     "seguro": false,
+     "ult": -1,
+     "fin": true,
+     "est": [
+      "saltada",
+      "saltada",
+      "saltada"
+     ],
+     "dice": "salta sigue -1"
+    },
+    {
+     "i": -1,
+     "dir": 1,
+     "seguro": false,
+     "ult": -1,
+     "fin": true,
+     "est": [
+      "saltada",
+      "saltada",
+      "saltada"
+     ],
+     "dice": ""
+    },
+    {
+     "i": -1,
+     "dir": 1,
+     "seguro": false,
+     "ult": -1,
+     "fin": true,
+     "est": [
+      "saltada",
+      "saltada",
+      "saltada"
+     ],
+     "dice": ""
+    },
+    {
+     "i": -1,
+     "dir": 1,
+     "seguro": false,
+     "ult": -1,
+     "fin": true,
+     "est": [
+      "saltada",
+      "saltada",
+      "saltada"
+     ],
+     "dice": ""
+    }
+   ]
+  },
+  {
+   "nombre": "Laboratorio: «Estoy aquí» antes de la primera posicion no hace nada",
+   "ruta": "laboratorio",
+   "paradas": [
+    [
+     28.3,
+     -16.5
+    ],
+    [
+     28.318,
+     -16.5
+    ],
+    [
+     28.336,
+     -16.5
+    ]
+   ],
+   "pasos": [
+    {
+     "aqui": true
+    },
+    {
+     "saltar": true
+    },
+    {
+     "pos": [
+      28.255034,
+      -16.5,
+      10
+     ]
+    },
+    {
+     "aqui": true
+    },
+    {
+     "pos": [
+      28.336,
+      -16.5,
+      15
+     ]
+    }
+   ],
+   "tras": [
+    {
+     "i": -1,
+     "dir": 0,
+     "seguro": false,
+     "ult": -1,
+     "fin": false,
+     "est": [
+      "",
+      "",
+      ""
+     ],
+     "dice": ""
+    },
+    {
+     "i": -1,
+     "dir": 0,
+     "seguro": false,
+     "ult": -1,
+     "fin": false,
+     "est": [
+      "",
+      "",
+      ""
+     ],
+     "dice": ""
+    },
+    {
+     "i": 0,
+     "dir": 1,
+     "seguro": false,
+     "ult": -1,
+     "fin": false,
+     "est": [
+      "",
+      "",
+      ""
+     ],
+     "dice": ""
+    },
+    {
+     "i": 1,
+     "dir": 1,
+     "seguro": true,
+     "ult": 0,
+     "fin": false,
+     "est": [
+      "hecha",
+      "",
+      ""
+     ],
+     "dice": "llega 0 sigue 1"
+    },
+    {
+     "i": -1,
+     "dir": 1,
+     "seguro": true,
+     "ult": 2,
+     "fin": true,
+     "est": [
+      "hecha",
+      "saltada",
+      "hecha"
+     ],
+     "dice": "llega 2 sigue -1"
+    }
+   ]
+  }
+ ]
+}

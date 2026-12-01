@@ -101,6 +101,15 @@ jobs:
           if [ -n "$X" ]; then sudo xcode-select -s "$X"; fi
           xcodebuild -version
 
+      # La ruta del «Pase de viaje» con la pantalla apagada (1 de diciembre de 2026): su logica nativa
+      # tiene que contar las paradas exactamente como la de la web, con los casos que salen de ella
+      # (tools/probar_pase.js lo comprueba en la web). Swift solo esta en el Mac: se prueba aqui, antes
+      # de compilar, y si algo no coincide, para y no sube nada.
+      - name: La logica de la ruta con la pantalla apagada, con los casos de la web
+        run: |
+          swiftc -O ios/plantillas/nativo/PaseRutaLogica.swift ../tools/probar_pase_ruta/main.swift -o "$RUNNER_TEMP/probar_pase_ruta"
+          "$RUNNER_TEMP/probar_pase_ruta" ../tools/pase_ruta_casos.json
+
       - uses: actions/setup-node@v4
         with:
           node-version: 22

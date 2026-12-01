@@ -41,6 +41,12 @@
  *     uso con texto en cada idioma, CFBundleLocalizations con los once,
  *     el manifiesto de privacidad bien formado y sin rastreo, el icono de
  *     1024 sin transparencia, el arranque de 2732x2732);
+ *   · (1 de diciembre de 2026) que la ruta del «Pase de viaje» con la
+ *     pantalla apagada tiene lo suyo: el codigo nativo de
+ *     ios/plantillas/nativo/ (que aplicar.sh copia y conecta), los modos de
+ *     segundo plano «location» y «audio», los mismos metodos en el plugin
+ *     que en modulos/pase.js, y su prueba en el Mac del flujo antes de
+ *     compilar;
  *   · que los .strings generados son los de hoy (si la politica cambia y
  *     no se vuelve a pasar, para aqui);
  *   · y que app/www/ no se cuela en git (.gitignore).
@@ -217,6 +223,13 @@ ${locs}
   <!-- la app solo usa HTTPS (cifrado exento): asi App Store Connect no pregunta por el cifrado en cada subida -->
   <key>ITSAppUsesNonExemptEncryption</key>
   <false/>
+  <!-- la ruta del «Pase de viaje» con la pantalla apagada (ios/plantillas/nativo/PaseRuta.swift): mientras
+       dura, la ubicacion y la voz siguen en segundo plano, como en los navegadores del coche -->
+  <key>UIBackgroundModes</key>
+  <array>
+    <string>audio</string>
+    <string>location</string>
+  </array>
   <!-- vertical y apaisado, en iPhone y en iPad, como la web -->
   <key>UISupportedInterfaceOrientations</key>
   <array>
@@ -374,7 +387,37 @@ function comprobar(montado) {
     const bien = Object.keys(CLAVES_USO).every(k => new RegExp('^"' + k + '" = ".{20,}";$', 'm').test(s));
     ok(bien && s === stringsDe(l), (LPROJ[l] || l) + '.lproj/InfoPlist.strings: las tres frases, las de la politica de hoy');
   }
-  const priv = fs.existsSync(path.join(PLANTILLAS, 'PrivacyInfo.xcprivacy')) ? fs.readFileSync(path.join(PLANTILLAS, 'PrivacyInfo.xcprivacy'), 'utf8') : '';
+  /* la ruta del «Pase de viaje» con la pantalla apagada (1 de diciembre de 2026): el codigo nativo de
+     ios/plantillas/nativo/, que aplicar.sh copia y conecta (SceneDelegate.swift) e incluir.rb mete en el
+     target; los dos modos de segundo plano que necesita; los metodos que modulos/pase.js e index.html le
+     piden, los mismos que el plugin declara (uno que falte en el plugin seria una promesa que nunca
+     responde, y la ruta se quedaria muda); y su logica, que el Mac del flujo prueba con los casos de la
+     web antes de compilar */
+  const NATIVO = path.join(PLANTILLAS, 'nativo');
+  const swift = f => fs.existsSync(path.join(NATIVO, f)) ? fs.readFileSync(path.join(NATIVO, f), 'utf8') : '';
+  const pluginSwift = swift('PaseRuta.swift'), logicaSwift = swift('PaseRutaLogica.swift'), vistaSwift = swift('TGOBridgeViewController.swift');
+  const modos = (plist.match(/<key>UIBackgroundModes<\/key>\s*<array>([\s\S]*?)<\/array>/) || [, ''])[1];
+  ok(/<string>location<\/string>/.test(modos) && /<string>audio<\/string>/.test(modos),
+     'Info.plist.fragmento.plist: UIBackgroundModes con «location» y «audio» (la ruta con la pantalla apagada)');
+  ok(/@objc\(PaseRutaPlugin\)/.test(pluginSwift) && /let jsName = "PaseRuta"/.test(pluginSwift) && /final class PaseRutaLogica/.test(logicaSwift)
+     && /class TGOBridgeViewController: CAPBridgeViewController/.test(vistaSwift) && /registerPluginInstance\(PaseRutaPlugin\(\)\)/.test(vistaSwift)
+     && /if PaseRutaPlugin\.puedeSeguirConLaPantallaApagada/.test(vistaSwift) && /modos\.contains\("location"\) && modos\.contains\("audio"\)/.test(pluginSwift),
+     'ios/plantillas/nativo/: el plugin PaseRuta, su logica y la vista que lo registra (solo si el Info.plist trae los dos modos)');
+  const declarados = [...pluginSwift.matchAll(/CAPPluginMethod\(name: "(\w+)"/g)].map(m => m[1]).sort();
+  const pedidos = [...new Set([...lee('modulos/pase.js').matchAll(/plugin\(\)\.(\w+)\(/g)].map(m => m[1]).filter(x => x !== 'addListener')
+    .concat(/R\.estado\(\)/.test(index) ? ['estado'] : []))].sort();
+  ok(declarados.length >= 8 && pedidos.every(x => declarados.includes(x)) && declarados.every(x => pedidos.includes(x)),
+     'lo que modulos/pase.js e index.html piden al plugin es lo que declara (' + declarados.join(', ') + ')', 'declara ' + declarados.join(',') + ' · piden ' + pedidos.join(','));
+  const aplicarSh = fs.readFileSync(path.join(PLANTILLAS, 'aplicar.sh'), 'utf8'), incluirRb = fs.readFileSync(path.join(PLANTILLAS, 'incluir.rb'), 'utf8');
+  ok(/nativo\/\*\.swift/.test(aplicarSh) && /TGOBridgeViewController\(\)/.test(aplicarSh) && /UIBackgroundModes/.test(aplicarSh)
+     && ['PaseRuta.swift', 'PaseRutaLogica.swift', 'TGOBridgeViewController.swift'].every(f => incluirRb.includes(f)),
+     'aplicar.sh copia el codigo nativo y pone la vista en SceneDelegate.swift; incluir.rb lo mete en el target');
+  const flujo = lee('.github/workflows/app-store.yml');
+  ok(/swiftc [^\n]*ios\/plantillas\/nativo\/PaseRutaLogica\.swift [^\n]*tools\/probar_pase_ruta\/main\.swift/.test(flujo) && /tools\/pase_ruta_casos\.json/.test(flujo)
+     && flujo.indexOf('probar_pase_ruta') > 0 && flujo.indexOf('probar_pase_ruta') < flujo.indexOf('fastlane ios subir_testflight')
+     && existe('tools/probar_pase_ruta/main.swift') && existe('tools/pase_ruta_casos.json'),
+     'app-store.yml prueba la logica nativa con los casos de la web (tools/pase_ruta_casos.json) antes de compilar');
+  const priv =fs.existsSync(path.join(PLANTILLAS, 'PrivacyInfo.xcprivacy')) ? fs.readFileSync(path.join(PLANTILLAS, 'PrivacyInfo.xcprivacy'), 'utf8') : '';
   ok(/<key>NSPrivacyTracking<\/key>\s*<false\/>/.test(priv) && /<key>NSPrivacyTrackingDomains<\/key>\s*<array\/>/.test(priv)
      && /NSPrivacyCollectedDataTypeEmailAddress/.test(priv) && /NSPrivacyCollectedDataTypeUserID/.test(priv) && /NSPrivacyCollectedDataTypeOtherUserContent/.test(priv)
      && /NSPrivacyCollectedDataTypePreciseLocation/.test(priv) && /NSPrivacyCollectedDataTypeSearchHistory/.test(priv)

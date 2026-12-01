@@ -3,7 +3,9 @@
 # aplicar.sh copio a ios/App/App/ y Xcode no recoge solo: el manifiesto de
 # privacidad (PrivacyInfo.xcprivacy) y las frases de los permisos en los once
 # idiomas (<idioma>.lproj/InfoPlist.strings), y los idiomas en «Localizations»
-# (knownRegions). Lo que en un Mac se haria con «Add Files to App…», hecho
+# (knownRegions). Y desde el 1 de diciembre de 2026 el codigo nativo de la
+# ruta del «Pase de viaje» con la pantalla apagada (los .swift de nativo/).
+# Lo que en un Mac se haria con «Add Files to App…», hecho
 # aqui con la gema xcodeproj (viene con fastlane), para la App Store sin Mac.
 # Desde el 21 de octubre de 2026 (LANZAMIENTO-APP-STORE.md §9). Sin Mac aqui:
 # comprobado en seco; se ve pasar en la primera ejecucion del workflow.
@@ -67,6 +69,26 @@ else
       cambios += 1
     end
     puts "  InfoPlist.strings: #{idiomas.size} idiomas (#{idiomas.join(' ')}) en el target y en Localizations"
+  end
+  # 4. el codigo nativo de la ruta del «Pase de viaje» con la pantalla apagada (1 de diciembre de
+  #    2026), que aplicar.sh copio de nativo/: a la fase de compilar del target
+  nativos = %w[PaseRutaLogica.swift PaseRuta.swift TGOBridgeViewController.swift]
+  hay = nativos.select { |f| File.exist?(File.join(carpeta, f)) }
+  if hay.empty?
+    puts '  *** no hay PaseRuta.swift ni los otros en ios/App/App/: antes, aplicar.sh ***'
+  else
+    hay.each do |f|
+      ref = grupo.files.find { |x| x.path == f }
+      unless ref
+        ref = grupo.new_file(f)
+        cambios += 1
+      end
+      unless target.source_build_phase.files_references.include?(ref)
+        target.add_file_references([ref])
+        cambios += 1
+      end
+    end
+    puts "  codigo nativo: #{hay.join(' ')} en el target"
   end
   proyecto.save if cambios > 0
   puts cambios > 0 ? "  proyecto guardado (#{cambios} cambios)" : '  nada que cambiar: ya estaba'
