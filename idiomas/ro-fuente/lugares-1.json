@@ -34,9 +34,9 @@
   {
    "tabla": "places",
    "clave": "icod.desc",
-   "es": "El árbol más viejo de Canarias con más de 800 años. Pueblo de Icod y bodegas tradicionales.",
+   "es": "El mayor y más antiguo drago (Dracaena draco) que se conoce: se le calculan más de 800 años. Monumento Nacional. Pueblo de Icod y bodegas tradicionales.",
    "forma": "texto",
-   "ro": "Cel mai bătrân arbore din Insulele Canare, cu peste 800 de ani. Orășelul Icod și crame tradiționale."
+   "ro": "Cel mai mare și mai vechi dragonier (Dracaena draco) cunoscut, cu peste 800 de ani după estimări. Monument național. Orășelul Icod și crame tradiționale."
   },
   {
    "tabla": "places",
@@ -62,9 +62,9 @@
   {
    "tabla": "places",
    "clave": "acantilados-gigantes.desc",
-   "es": "Los acantilados más impresionantes de España con hasta 600 m de altura. La forma más espectacular de verlos es desde el mar en barco. Habitat de delfines y ballenas piloto todo el año.",
+   "es": "Paredes de hasta 600 m de altura que caen a pico al mar y forman parte del Parque Rural de Teno. Desde el mar, en barco, es como mejor se aprecia su altura. En estas aguas viven todo el año delfines mulares y calderones, también llamados ballenas piloto.",
    "forma": "texto",
-   "ro": "Cele mai impresionante faleze din Spania, de până la 600 m înălțime. Cel mai spectaculos se văd de pe mare, dintr-o barcă. Aici trăiesc tot anul delfini și balene-pilot."
+   "ro": "Pereți de până la 600 m, care cad drept în mare și fac parte din Parcul Rural Teno. Înălțimea lor se vede cel mai bine de pe mare, dintr-o barcă. În aceste ape trăiesc tot anul delfini cu bot gros și balene-pilot."
   },
   {
    "tabla": "places",
@@ -132,9 +132,9 @@
   {
    "tabla": "places",
    "clave": "teresitas.desc",
-   "es": "La playa urbana más bonita de Tenerife. Arena dorada del Sahara, palmeras y aguas tranquilas. Socorrismo Cruz Roja todo el año.",
+   "es": "La gran playa de Santa Cruz, junto al pueblo de San Andrés: unos 1,3 km de arena dorada traída del Sahara, abierta en 1973. Palmeras y aguas tranquilas al abrigo del rompeolas. El salvamento lo presta Cruz Roja.",
    "forma": "texto",
-   "ro": "Cea mai frumoasă plajă urbană din Tenerife. Nisip auriu din Sahara, palmieri și ape liniștite. Salvamari de la Crucea Roșie tot anul."
+   "ro": "Marea plajă a orașului Santa Cruz, lângă satul San Andrés: circa 1,3 km de nisip auriu adus din Sahara, deschisă în 1973. Palmieri și apă liniștită la adăpostul digului. Salvamarii sunt de la Crucea Roșie."
   },
   {
    "tabla": "places",
@@ -181,9 +181,9 @@
   {
    "tabla": "places",
    "clave": "el-medano.desc",
-   "es": "Capital europea del windsurf y kitesurf. Larga playa con vientos constantes y la Montaña Roja. También figura en algunos registros oficiales como Playa de Leocadio Machado.",
+   "es": "Uno de los grandes sitios del windsurf y el kitesurf: según Turismo de Tenerife, aquí sopla viento unos 300 días al año. Larga playa de arena junto al pueblo, con la Montaña Roja al fondo. También figura en algunos registros oficiales como Playa de Leocadio Machado.",
    "forma": "texto",
-   "ro": "Capitala europeană a windsurfingului și a kitesurfingului. Plajă lungă, cu vânt constant, și Montaña Roja alături. În unele registre oficiale apare și sub numele Playa de Leocadio Machado."
+   "ro": "Unul dintre marile locuri de windsurf și kitesurf: potrivit Turismo de Tenerife, aici bate vântul cam 300 de zile pe an. Plajă lungă de nisip lângă localitate, cu Montaña Roja în fundal. În unele registre oficiale apare și ca Playa de Leocadio Machado."
   },
   {
    "tabla": "places",
@@ -265,9 +265,9 @@
   {
    "tabla": "places",
    "clave": "alcala.desc",
-   "es": "Pequeña cala de arena negra con aguas muy claras. Pueblo pesquero auténtico. Sin masificación y sin socorrismo.",
+   "es": "Pequeña cala urbana de arena gris y picón, junto al muelle de los barcos de pesca de Alcalá, en Guía de Isora. Al atardecer se ve La Gomera en el horizonte. Por el paseo marítimo se llega a los charcos de La Jaquita.",
    "forma": "texto",
-   "ro": "Golfuleț cu nisip negru și ape foarte limpezi. Sat de pescari autentic. Fără aglomerație și fără salvamari."
+   "ro": "Mic golf urban cu nisip cenușiu și lapilli, lângă cheiul bărcilor de pescuit din Alcalá, în Guía de Isora. La apus, La Gomera se vede la orizont. Pe promenadă se ajunge la piscinele naturale de La Jaquita."
   },
   {
    "tabla": "places",
@@ -293,9 +293,9 @@
   {
    "tabla": "places",
    "clave": "arena.desc",
-   "es": "Playa de arena negra fina en el casco de Puerto de Santiago, de 140 m de largo y unos 40 de ancho. Bandera Azul desde hace décadas. Una de las zonas menos ventosas y más cálidas de la isla, resguardada del alisio. ⚠️ Pero está abierta a mar abierto: hay corrientes y oleaje de moderado a fuerte con resaca importante. Báñese con precaución y haga caso siempre a la bandera del socorrista. Puestos de salvamento, duchas, lavapiés, aseos y alquiler de hamacas. Rampas y pasarelas de madera para sillas de ruedas y carritos. Vistas a La Gomera y a los Acantilados de Los Gigantes. Parada de guagua La Arena (7232) a pie de playa. La 477 directa desde Costa Adeje empieza sobre las 5:30, y el último regreso desde Los Gigantes sale sobre las 20:40.",
+   "es": "Playa de arena negra fina en el casco de Puerto de Santiago, de 140 m de largo y unos 40 de ancho. Según Turismo de Tenerife, en esta costa predominan las temperaturas suaves y el sol buena parte del año. ⚠️ Pero está abierta a mar abierto: hay corrientes y oleaje de moderado a fuerte con resaca importante. Báñese con precaución y haga caso siempre a la bandera del socorrista. Puestos de salvamento, duchas, lavapiés, aseos y alquiler de hamacas. Rampas y pasarelas de madera para sillas de ruedas y carritos. Vistas a La Gomera y a los Acantilados de Los Gigantes. Parada de guagua La Arena (7232) a pie de playa. La 477 directa desde Costa Adeje empieza sobre las 5:30, y el último regreso desde Los Gigantes sale sobre las 20:40.",
    "forma": "texto",
-   "ro": "Plajă cu nisip negru fin în centrul localității Puerto de Santiago, lungă de 140 m și lată de circa 40. Steagul Albastru de zeci de ani. Una dintre zonele cele mai ferite de vânt și cele mai calde ale insulei, la adăpost de alizeu. ⚠️ Însă este deschisă spre larg: există curenți și valuri de la moderate la puternice, cu un curent de retur însemnat. Faceți baie cu prudență și respectați întotdeauna steagul salvamarului. Posturi de salvamar, dușuri, spălătoare pentru picioare, toalete și șezlonguri de închiriat. Rampe și pasarele de lemn pentru scaune cu rotile și cărucioare. Priveliști spre La Gomera și spre falezele Los Gigantes. Stația de autobuz La Arena (7232), chiar lângă plajă. Linia 477, directă din Costa Adeje, începe pe la 5:30, iar ultima cursă de întoarcere pleacă din Los Gigantes pe la 20:40."
+   "ro": "Plajă cu nisip negru fin în centrul localității Puerto de Santiago, lungă de 140 m și lată de circa 40. Potrivit Turismo de Tenerife, pe această coastă predomină o mare parte a anului temperaturile blânde și soarele. ⚠️ Însă este deschisă spre larg: există curenți și valuri de la moderate la puternice, cu un curent de retur însemnat. Faceți baie cu prudență și respectați întotdeauna steagul salvamarului. Posturi de salvamar, dușuri, spălătoare pentru picioare, toalete și șezlonguri de închiriat. Rampe și pasarele de lemn pentru scaune cu rotile și cărucioare. Priveliști spre La Gomera și spre falezele Los Gigantes. Stația de autobuz La Arena (7232), chiar lângă plajă. Linia 477, directă din Costa Adeje, începe pe la 5:30, iar ultima cursă de întoarcere pleacă din Los Gigantes pe la 20:40."
   },
   {
    "tabla": "places",
@@ -538,9 +538,9 @@
   {
    "tabla": "places",
    "clave": "roques-garcia.desc",
-   "es": "La ruta más visitada del Parque Nacional del Teide. Circular 3,5 km, 2 horas, fácil con algunos desniveles. Parte del Parador. Rodea los espectaculares Roques de García (el famoso 'Roque Cinchado' aparecía en los antiguos billetes de 1000 pesetas). Vistas al Teide, la Caldera, y mirador a la Llano de Ucanca. Buses 348/342. Aparcamiento gratuito amplio.",
+   "es": "Sendero circular que sale del Mirador de La Ruleta, el más visitado del Parque Nacional del Teide, junto al Parador: 3,5 km, 2 horas, fácil con algunos desniveles. Rodea los espectaculares Roques de García (el famoso 'Roque Cinchado' aparecía en los antiguos billetes de 1000 pesetas). Vistas al Teide, la Caldera y el Llano de Ucanca. Buses 348/342.",
    "forma": "texto",
-   "ro": "Cel mai vizitat traseu din Parcul Național Teide. Circuit de 3,5 km, 2 ore, ușor, cu câteva diferențe de nivel. Pornește de la Parador. Înconjoară spectaculoasele Roques de García (celebrul „Roque Cinchado” apărea pe vechile bancnote de 1000 de pesete). Priveliști spre Teide și spre calderă, plus un punct de belvedere spre Llano de Ucanca. Autobuzele 348/342. Parcare gratuită, spațioasă."
+   "ro": "Traseu circular care pornește de la punctul de belvedere La Ruleta, cel mai vizitat din Parcul Național Teide, de lângă Parador: 3,5 km, 2 ore, ușor, cu câteva diferențe de nivel. Înconjoară spectaculoasele Roques de García (celebrul „Roque Cinchado” apărea pe vechile bancnote de 1000 de pesete). Priveliști spre Teide, spre calderă și spre Llano de Ucanca. Autobuzele 348/342."
   },
   {
    "tabla": "places",
@@ -1196,9 +1196,9 @@
   {
    "tabla": "places",
    "clave": "mirador-pico-ingles.desc",
-   "es": "El mirador más impresionante de Anaga a 980 m. Vista de 360° sobre toda la isla, el norte y el océano. A menudo por encima de las nubes. Acceso en coche por la TF-12.",
+   "es": "Mirador de Anaga a 980 m. Vista de 360° sobre toda la isla, el norte y el océano. A menudo por encima de las nubes. Acceso en coche por la TF-12.",
    "forma": "texto",
-   "ro": "Cel mai impresionant punct de belvedere din Anaga, la 980 m. Priveliște de 360° asupra întregii insule, a nordului și a oceanului. Adesea deasupra norilor. Acces cu mașina pe TF-12."
+   "ro": "Punct de belvedere din Anaga, la 980 m. Priveliște de 360° asupra întregii insule, a nordului și a oceanului. Adesea deasupra norilor. Acces cu mașina pe TF-12."
   },
   {
    "tabla": "places",
@@ -1392,9 +1392,9 @@
   {
    "tabla": "places",
    "clave": "mirador-punta-homem.desc",
-   "es": "Centro de visitantes de Anaga. Mirador espectacular al mar y al bosque de laurisilva.",
+   "es": "Centro de visitantes de Anaga. Mirador en plena laurisilva con vistas a la Vega Lagunera, a la ciudad de La Laguna y, en días claros, al Teide.",
    "forma": "texto",
-   "ro": "Centrul de vizitatori al masivului Anaga. Punct de belvedere spectaculos spre mare și spre pădurea de laur."
+   "ro": "Centrul de vizitatori al masivului Anaga. Punct de belvedere în mijlocul pădurii de laur, cu priveliști spre Vega Lagunera, spre orașul La Laguna și, în zilele senine, spre Teide."
   },
   {
    "tabla": "places",
@@ -1476,9 +1476,9 @@
   {
    "tabla": "places",
    "clave": "llano-ucanca.desc",
-   "es": "La llanura más sobrecogedora del Parque Nacional del Teide. Un mar de arena volcánica negra rodeado de montañas y el Teide al fondo. Al amanecer se llena de colores naranjas y morados imposibles. El silencio aquí es absoluto, casi sagrado. El mismo paisaje que maravilló a Humboldt y a los primeros exploradores europeos. Acceso en coche, sin esfuerzo.",
+   "es": "La mayor llanura del Parque Nacional del Teide, formada por los materiales finos que el agua arrastra desde las paredes de la caldera, con el Teide y Pico Viejo al fondo. Tras lluvias fuertes, muy de vez en cuando, se forma un charco en el que se refleja el Teide. Mirador en el km 48,1 de la TF-21: acceso en coche, sin esfuerzo.",
    "forma": "texto",
-   "ro": "Cea mai impresionantă câmpie din Parcul Național Teide. O mare de nisip vulcanic negru, înconjurată de munți, cu Teide în fundal. La răsărit se umple de culori incredibile, portocalii și violete. Liniștea aici este absolută, aproape sacră. Același peisaj care l-a uimit pe Humboldt și pe primii exploratori europeni. Acces cu mașina, fără efort."
+   "ro": "Cea mai mare câmpie din Parcul Național Teide, formată din materialul fin pe care apa îl aduce de pe pereții calderei, cu Teide și Pico Viejo în fundal. Din când în când, după ploi puternice, se formează o baltă în care se oglindește Teide. Punct de belvedere la kilometrul 48,1 al drumului TF-21: acces cu mașina, fără efort."
   },
   {
    "tabla": "places",
@@ -1742,9 +1742,9 @@
   {
    "tabla": "places",
    "clave": "piramides-guimar.desc",
-   "es": "Misteriosas pirámides escalonadas descubiertas por Thor Heyerdahl. Museo etnográfico.",
+   "es": "Seis pirámides escalonadas en Chacona, dentro de un parque etnográfico y jardín botánico. Thor Heyerdahl las relacionó con civilizaciones antiguas; las excavaciones de la Universidad de La Laguna (1991-1998) y los documentos de la época las sitúan en el siglo XIX: majanos, piedras que los agricultores amontonaban al despejar sus tierras. El parque, impulsado por Heyerdahl y el naviero Fred Olsen, abrió en 1998. Abre todos los días de 10:00 a 18:00, salvo el 1 de enero y el 25 de diciembre.",
    "forma": "texto",
-   "ro": "Piramide misterioase în trepte, descoperite de Thor Heyerdahl. Muzeu etnografic."
+   "ro": "Șase piramide în trepte la Chacona, într-un parc etnografic cu grădină botanică. Thor Heyerdahl le lega de civilizații antice; săpăturile Universității din La Laguna (1991–1998) și documentele vremii le datează din secolul al XIX-lea: majanos, pietre pe care agricultorii le adunau în grămezi când își curățau terenurile. Parcul, inițiat de Heyerdahl și de armatorul Fred Olsen, s-a deschis în 1998. Deschis zilnic între 10:00 și 18:00, cu excepția zilelor de 1 ianuarie și 25 decembrie."
   },
   {
    "tabla": "places",
@@ -2008,9 +2008,9 @@
   {
    "tabla": "places",
    "clave": "mirador-humboldt.desc",
-   "es": "⚠️ La planta baja del edificio sigue cerrada desde julio de 2014, cuando un juzgado ordenó cerrar el negocio que la ocupaba; el mirador está abierto y desde él se toman las famosas fotos del Valle de La Orotava. Mirador histórico a 320 m sobre el nivel del mar en la carretera TF-21 entre Santa Úrsula y La Orotava. Bautizado en honor a Alexander von Humboldt, que en 1799 quedó arrodillado ante la belleza del Valle de La Orotava. Vistas panorámicas del valle, Puerto de la Cruz, Los Realejos, los volcanes El Fraile y Las Arenas y el Teide al fondo. Inaugurado en 2010. Parking, área de descanso. Accesible.",
+   "es": "⚠️ La planta baja del edificio sigue cerrada desde julio de 2014, cuando un juzgado ordenó cerrar el negocio que la ocupaba; el mirador está abierto y desde él se toman las famosas fotos del Valle de La Orotava. Mirador histórico a 320 m sobre el nivel del mar en la carretera TF-21 entre Santa Úrsula y La Orotava. Bautizado en honor a Alexander von Humboldt, que en 1799 quedó maravillado ante la belleza del Valle de La Orotava. Vistas panorámicas del valle, Puerto de la Cruz, Los Realejos, los volcanes El Fraile y Las Arenas y el Teide al fondo. En febrero de 2023 el Cabildo prohibió aparcar a ambos lados de la carretera junto al mirador, por la caída de piedras de la ladera.",
    "forma": "texto",
-   "ro": "⚠️ Parterul clădirii este închis din iulie 2014, când o instanță a dispus închiderea afacerii care îl ocupa; punctul de belvedere este deschis, iar de aici se fac celebrele fotografii ale văii La Orotava. Punct de belvedere istoric, la 320 m deasupra nivelului mării, pe drumul TF-21, între Santa Úrsula și La Orotava. Poartă numele lui Alexander von Humboldt, care în 1799 a îngenuncheat în fața frumuseții văii La Orotava. Priveliști panoramice spre vale, Puerto de la Cruz, Los Realejos, vulcanii El Fraile și Las Arenas și, în fundal, Teide. Inaugurat în 2010. Parcare, zonă de odihnă. Accesibil."
+   "ro": "⚠️ Parterul clădirii este închis din iulie 2014, când o instanță a dispus închiderea afacerii care îl ocupa; punctul de belvedere este deschis, iar de aici se fac celebrele fotografii ale văii La Orotava. Punct de belvedere istoric, la 320 m deasupra nivelului mării, pe drumul TF-21, între Santa Úrsula și La Orotava. Poartă numele lui Alexander von Humboldt, care în 1799 a rămas fermecat de frumusețea văii La Orotava. Priveliști panoramice spre vale, Puerto de la Cruz, Los Realejos, vulcanii El Fraile și Las Arenas și, în fundal, Teide. În februarie 2023, Cabildo a interzis parcarea pe ambele părți ale drumului de lângă punctul de belvedere, din cauza pietrelor care cad de pe versant."
   },
   {
    "tabla": "places",
@@ -2470,9 +2470,9 @@
   {
    "tabla": "places",
    "clave": "teide-teleforico.desc",
-   "es": "Sube hasta 3.555 m en 8 minutos. Reserva imprescindible. Vistas de todo el archipiélago.",
+   "es": "Sube hasta 3.555 m en unos 8 minutos. Reserva imprescindible: el billete solo se vende por internet y las plazas son limitadas. No pueden subir niños menores de 3 años, embarazadas ni personas con problemas de corazón o con movilidad reducida. En días claros se ven La Gomera, El Hierro, La Palma y Gran Canaria.",
    "forma": "texto",
-   "ro": "Telecabina urcă până la 3.555 m în 8 minute. Rezervarea este indispensabilă. Priveliști spre tot arhipelagul."
+   "ro": "Telecabina urcă până la 3.555 m în aproximativ 8 minute. Rezervarea este indispensabilă: biletele se vând doar online, iar locurile sunt limitate. Nu pot urca copiii sub 3 ani, femeile însărcinate și persoanele cu probleme cardiace sau cu mobilitate redusă. În zilele senine se văd La Gomera, El Hierro, La Palma și Gran Canaria."
   },
   {
    "tabla": "places",

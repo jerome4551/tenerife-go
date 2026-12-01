@@ -173,7 +173,7 @@
   "cat": "Punkt widokowy · Teno · Grzbiet"
  },
  "mir-bailadero": {
-  "desc": "Jeden z najbardziej spektakularnych punktów widokowych Anagi, na grzbiecie masywu, nad wioską Taganana. Widoki na północ i na Atlantyk.",
+  "desc": "Punkt widokowy na grzbiecie masywu Anaga, nad wioską Taganana. Widoki na północ i na Atlantyk.",
   "cat": "Punkt widokowy · Anaga · Grzbiet"
  },
  "mir-ermita-palmar": {
@@ -221,7 +221,7 @@
   "cat": "Targ · Piątki · Icod"
  },
  "surf-medano": {
-  "desc": "Stolica windsurfingu i kitesurfingu na Teneryfie. Stały pasat z północnego wschodu. Gospodarz mistrzostw świata PWA. Idealna dla wszystkich poziomów.",
+  "desc": "Stolica windsurfingu i kitesurfingu na Teneryfie. Stały pasat z północnego wschodu. Gospodarz mistrzostw świata PWA. Do windsurfingu idealna dla początkujących i zaawansowanych; do kitesurfingu nieodpowiednia dla początkujących bez nadzoru.",
   "cat": "Windsurfing · Kitesurfing · Mistrzostwa świata"
  },
  "surf-playa-socorro": {
@@ -265,7 +265,7 @@
   "cat": "Punkt widokowy · Los Realejos · Dolina La Orotava"
  },
  "mir-archipenque": {
-  "desc": "Najbardziej imponujący punkt widokowy na klify Los Gigantes. Położony przy drodze TF-454 nad Puerto de Santiago. Bezpośrednie widoki na klify o wysokości 300-600 m, Punta de Teno, La Palmę i La Gomerę w pogodne dni. Mała kawiarnia i sklep z pamiątkami. Bezpłatny parking. Spektakularny zachód słońca.",
+  "desc": "Punkt widokowy przy drodze TF-454, na zjeździe do Puerto de Santiago. W dole Los Gigantes z przystanią jachtową i klifami, na horyzoncie La Gomera, po prawej latarnia na Punta de Teno. Parking i dostęp dla wózków. Szczególnie piękny o zachodzie słońca.",
   "cat": "Punkt widokowy · Los Gigantes · Klify"
  },
  "mir-punta-hidalgo": {
@@ -289,7 +289,7 @@
   "cat": "Punkt widokowy · Północny zachód · El Tanque · Teide"
  },
  "mir-narices-teide": {
-  "desc": "Jeden z najbardziej imponujących punktów widokowych Parku Narodowego Teide, na 3,5 km drogi TF-38 (Guía de Isora). Bezpośredni widok na Pico Viejo (krater na wysokości około 3100 m) i na 5 km² potoków czarnej lawy z ostatniej wielkiej erupcji z 1798 roku, która otworzyła „paszcze ognia” znane jako Nosy Teide (szczyt na wysokości 2752 m). W pogodne dni widać La Gomerę, La Palmę i El Hierro. Bezpłatny parking. Idealny o wschodzie i zachodzie słońca, zwłaszcza jesienią i zimą. Około 14 km drogą od kolejki linowej na Teide.",
+  "desc": "Punkt widokowy w Parku Narodowym Teide, na 3,2 km drogi TF-38 (Guía de Isora). Bezpośredni widok na Pico Viejo (krater na wysokości około 3100 m) i na potoki czarnej lawy z erupcji z 1798 roku, ostatniej na terenie Parku Narodowego i najdłuższej z historycznych erupcji na Teneryfie, która otworzyła „paszcze ognia” znane jako Nosy Teide (szczyt na wysokości 2752 m). W pogodne dni widać La Gomerę, La Palmę i El Hierro. Około 14 km drogą od kolejki linowej na Teide.",
   "cat": "Punkt widokowy · Nosy Teide · TF-38"
  },
  "mir-rambleta-teide": {
@@ -313,8 +313,8 @@
   "cat": "Surfing średniozaawansowany-zaawansowany · Anaga · Północ"
  },
  "windsurf-el-medano": {
-  "desc": "El Médano, na południowo-wschodnim wybrzeżu Teneryfy (Granadilla de Abona), to światowa mekka windsurfingu i kitesurfingu. Stałe pasaty z północnego wschodu (15-30 węzłów, niemal codziennie przez cały rok) czynią z niej jedną z najlepszych wietrznych plaż Europy. Playa El Cabezo jest gospodarzem PWA Grand Slam World Cup Tenerife, mistrzostw świata w windsurfingu — rozgrywanych każdego lata z udziałem ponad 160 zawodników z ponad 20 krajów (konkurencje Wave i Slalom X). Wind Center Playa Surf (oficjalny sponsor PWA) oferuje wypożyczenie sprzętu do windsurfingu, kitesurfingu, wingfoilu i SUP w pierwszej linii. Zajęcia dla wszystkich poziomów. El Médano to również stolica kitesurfingu wyspy, z idealnymi warunkami na Playa La Tejita i w El Cabezo. 18 000 turystów sportowych rocznie.",
-  "cat": "Windsurfing · Kitesurfing · El Médano · PWA World Cup · Światowa mekka"
+  "desc": "El Médano, na południowo-wschodnim wybrzeżu Teneryfy (Granadilla de Abona), jest według Turismo de Tenerife stolicą windsurfingu i kitesurfingu na wyspie. Wiatr wieje tu około 300 dni w roku, głównie ze wschodu i z północnego wschodu: mniej więcej od 10 do 25 węzłów od października do kwietnia i od 15 do 30 od maja do września. Każdego lata plaża El Cabezo gości Mistrzostwa Świata PWA w windsurfingu. Do windsurfingu zatoka El Médano nadaje się dla początkujących i zaawansowanych; El Cabezo, z falami, jest dla doświadczonych; a La Tejita, niedaleko, to szeroka piaszczysta plaża z dobrym wiatrem. W miejscowości są szkoły z lekcjami i wypożyczalnie sprzętu. W kitesurfingu żadne z tych trzech miejsc nie jest dla początkujących bez nadzoru.",
+  "cat": "Windsurfing · Kitesurfing · El Médano · PWA World Cup"
  },
  "windsurf-la-tejita": {
   "desc": "Playa de La Tejita, na południe od El Médano, to par excellence strefa kitesurfingu południowego wschodu Teneryfy. Plaża z ciemnym piaskiem o długości 1 km przy Montaña Roja (Specjalny Rezerwat Przyrody). Stałe pasaty i mniej przeszkód niż w El Cabezo. Płytka woda przy brzegu — idealna do nauki kitesurfingu. Strefa oznakowana dla kąpiących się i kitesurferów. Z La Tejity działa kilka centrów kitesurfingu z zajęciami i wypożyczeniem sprzętu. Wstęp wolny — bezpłatny parking. Montaña Roja w tle daje niepowtarzalny krajobraz.",

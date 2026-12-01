@@ -608,9 +608,9 @@
   {
    "tabla": "places",
    "clave": "ciudad-santa-cruz.desc",
-   "es": "Capital de Tenerife y de la provincia. Ciudad vibrante con el famoso Carnaval (2º del mundo), el Auditorio Calatrava, el Parque García Sanabria y la animada calle del Castillo. Puerto de cruceros más activo de Canarias.",
+   "es": "Capital de Tenerife y de la provincia. Su Carnaval es Fiesta de Interés Turístico Internacional desde 1980. Para ver: el Auditorio de Tenerife, obra de Santiago Calatrava, el Parque García Sanabria y la animada calle del Castillo.",
    "forma": "texto",
-   "ro": "Capitala insulei Tenerife și a provinciei. Un oraș plin de viață, cu celebrul Carnaval (al 2-lea din lume), auditoriul lui Calatrava (Auditorio de Tenerife), parcul García Sanabria și Calle del Castillo, o stradă plină de animație. Cel mai activ port de croazieră din Insulele Canare."
+   "ro": "Capitala insulei Tenerife și a provinciei. Carnavalul ei este, din 1980, sărbătoare de interes turistic internațional. De văzut: Auditorio de Tenerife, operă a lui Santiago Calatrava, parcul García Sanabria și animata Calle del Castillo."
   },
   {
    "tabla": "places",
@@ -622,9 +622,9 @@
   {
    "tabla": "places",
    "clave": "ciudad-laguna.desc",
-   "es": "Ciudad Patrimonio de la Humanidad UNESCO. Primera ciudad planificada del Atlántico, modelo de las ciudades coloniales americanas. Universidad, ambiente estudiantil, catedral, calles históricas y el mejor tapeo de la isla.",
+   "es": "Ciudad Patrimonio de la Humanidad UNESCO. Primera ciudad colonial española sin murallas, modelo de muchas ciudades coloniales de América. Universidad, ambiente estudiantil, catedral y calles históricas.",
    "forma": "texto",
-   "ro": "Oraș inclus în Patrimoniul Mondial UNESCO. Primul oraș planificat din Atlantic, model pentru orașele coloniale din America. Universitate, atmosferă studențească, catedrală, străzi istorice și cele mai bune tapas de pe insulă."
+   "ro": "Oraș inclus în Patrimoniul Mondial UNESCO. Primul oraș colonial spaniol fără ziduri de apărare, model pentru multe orașe coloniale din America. Universitate, atmosferă studențească, catedrală și străzi istorice."
   },
   {
    "tabla": "places",
@@ -636,9 +636,9 @@
   {
    "tabla": "places",
    "clave": "ciudad-puerto-cruz.desc",
-   "es": "La ciudad turística del norte por excelencia. Playa Jardín de Manrique, Loro Parque, Lago Martiánez, calles coloniales y la mejor oferta cultural del norte. Microclima excelente todo el año.",
+   "es": "El primer destino turístico de Canarias: según Turismo de Tenerife, aquí llegaron los primeros turistas de la isla, atraídos por su clima. Playa Jardín de Manrique, Loro Parque, Lago Martiánez y calles coloniales.",
    "forma": "texto",
-   "ro": "Orașul turistic prin excelență al nordului. Playa Jardín, proiectată de Manrique, Loro Parque, Lago Martiánez, străzi coloniale și cea mai bună ofertă culturală din nord. Microclimat excelent tot anul."
+   "ro": "Prima destinație turistică din Insulele Canare: potrivit Turismo de Tenerife, aici au venit primii turiști ai insulei, atrași de climă. Playa Jardín, proiectată de Manrique, Loro Parque, Lago Martiánez și străzi coloniale."
   },
   {
    "tabla": "places",
@@ -650,9 +650,9 @@
   {
    "tabla": "places",
    "clave": "ciudad-orotava.desc",
-   "es": "Villa colonial con la arquitectura canaria más auténtica. Famosa por las alfombras de flores en Corpus Christi. Casa de los Balcones, jardines del Ayuntamiento y vistas panorámicas al Valle de La Orotava con el Teide al fondo.",
+   "es": "Villa colonial cuyo casco histórico fue declarado Conjunto Histórico-Artístico en 1976. Famosa por las alfombras de flores en Corpus Christi. Casa de los Balcones, jardines del Ayuntamiento y vistas panorámicas al Valle de La Orotava con el Teide al fondo.",
    "forma": "texto",
-   "ro": "Orășel colonial, cu cea mai autentică arhitectură canariană. Celebru pentru covoarele de flori de Corpus Christi. Casa de los Balcones, grădinile primăriei și priveliști panoramice spre Valle de La Orotava, cu Teide în fundal."
+   "ro": "Orășel colonial, al cărui centru istoric a fost declarat ansamblu istoric și artistic (Conjunto Histórico-Artístico) în 1976. Celebru pentru covoarele de flori de Corpus Christi. Casa de los Balcones, grădinile primăriei și priveliști panoramice spre Valle de La Orotava, cu Teide în fundal."
   },
   {
    "tabla": "places",
@@ -664,9 +664,9 @@
   {
    "tabla": "places",
    "clave": "ciudad-adeje.desc",
-   "es": "Municipio que alberga la Costa Adeje y el sur turístico. La villa de Adeje tiene un encantador casco antiguo con la iglesia de Santa Úrsula y el Barranco del Infierno. El municipio más visitado de Tenerife.",
+   "es": "Municipio del suroeste con Costa Adeje, la gran zona de hoteles y playas. Es el municipio de Tenerife que más turistas aloja: más de un tercio de los que se hospedan en la isla. Tierra adentro, la villa de Adeje conserva su casco antiguo, con la iglesia de Santa Úrsula, y de allí sale el sendero del Barranco del Infierno, con reserva y de pago.",
    "forma": "texto",
-   "ro": "Municipalitatea în care se află Costa Adeje și sudul turistic. Orășelul Adeje are un centru vechi fermecător, cu biserica Santa Úrsula și cu Barranco del Infierno. Cea mai vizitată municipalitate din Tenerife."
+   "ro": "Comună din sud-vest care cuprinde Costa Adeje, marea zonă de hoteluri și plaje. Este comuna din Tenerife care găzduiește cei mai mulți turiști: peste o treime dintre cei care se cazează pe insulă. În interior, localitatea Adeje își păstrează centrul vechi, cu biserica Santa Úrsula, iar de acolo pornește traseul prin Barranco del Infierno, cu rezervare și contra cost."
   },
   {
    "tabla": "places",
@@ -678,9 +678,9 @@
   {
    "tabla": "places",
    "clave": "ciudad-arona.desc",
-   "es": "Municipio que engloba Los Cristianos y Las Américas. La villa de Arona en las medianías conserva su esencia rural. Jungle Park y las mejores playas del sur hacen de este municipio uno de los más turísticos de la isla.",
+   "es": "Municipio del sur con Los Cristianos y parte de Playa de las Américas, que comparte con Adeje. La villa de Arona, en las medianías, conserva su esencia rural. Con Jungle Park y las playas de su costa, es, después de Adeje, el municipio de Tenerife que más turistas aloja.",
    "forma": "texto",
-   "ro": "Municipalitatea care cuprinde Los Cristianos și Las Américas. Orășelul Arona, din zona de altitudine medie (medianías), își păstrează caracterul rural. Jungle Park și cele mai bune plaje din sud fac din această municipalitate una dintre cele mai turistice de pe insulă."
+   "ro": "Comună din sud care cuprinde Los Cristianos și o parte din Playa de las Américas, pe care o împarte cu Adeje. Localitatea Arona, din zona de altitudine medie, își păstrează caracterul rural. Cu Jungle Park și plajele de pe coastă, este, după Adeje, comuna din Tenerife care găzduiește cei mai mulți turiști."
   },
   {
    "tabla": "places",
@@ -692,9 +692,9 @@
   {
    "tabla": "places",
    "clave": "ciudad-garachico.desc",
-   "es": "El pueblo más bonito de Tenerife. Antigua capital comercial arrasada por un volcán en 1706. Piscinas naturales El Caletón, Castillo de San Miguel, Convento de San Francisco e iglesia mudéjar. Atmósfera única e irrepetible.",
+   "es": "Antigua capital comercial arrasada por un volcán en 1706. Piscinas naturales El Caletón, Castillo de San Miguel, Convento de San Francisco e iglesia mudéjar. Desde 2021 forma parte de la red de Los Pueblos más Bonitos de España.",
    "forma": "texto",
-   "ro": "Cea mai frumoasă localitate din Tenerife. Fostă capitală comercială, distrusă de erupția vulcanică din 1706. Piscinele naturale El Caletón, Castillo de San Miguel, Convento de San Francisco și o biserică în stil mudejar. O atmosferă unică, de neegalat."
+   "ro": "Fostă capitală comercială, distrusă de erupția vulcanică din 1706. Piscinele naturale El Caletón, Castillo de San Miguel, Convento de San Francisco și o biserică în stil mudejar. Din 2021 face parte din rețeaua celor mai frumoase sate din Spania (Los Pueblos más Bonitos de España)."
   },
   {
    "tabla": "places",
@@ -734,9 +734,9 @@
   {
    "tabla": "places",
    "clave": "ciudad-guimar.desc",
-   "es": "Conocido por las Pirámides de Güímar, misteriosas construcciones estudiadas por Thor Heyerdahl. Valle fértil en la vertiente sureste de la Cumbre Dorsal. Artesanía local y productos agrícolas de gran calidad.",
+   "es": "Güímar está en el valle del mismo nombre, en el sureste de la isla, entre Candelaria y Fasnia. Aquí están las Pirámides de Güímar, que Thor Heyerdahl relacionó con civilizaciones antiguas; las excavaciones de la Universidad de La Laguna y los documentos de la época las sitúan en el siglo XIX. En la costa, la Reserva Natural Especial del Malpaís de Güímar, protegida desde 1987, con un gran cono volcánico. Cada 7 de septiembre, en la Bajada del Socorro, una de las romerías más importantes de Tenerife, la imagen de la Virgen se lleva desde la iglesia de San Pedro hasta la ermita de El Socorro, junto al mar.",
    "forma": "texto",
-   "ro": "Cunoscut pentru Piramidele din Güímar, construcții misterioase studiate de Thor Heyerdahl. Vale fertilă pe versantul de sud-est al crestei Cumbre Dorsal. Meșteșuguri locale și produse agricole de mare calitate."
+   "ro": "Güímar se află în valea cu același nume, în sud-estul insulei, între Candelaria și Fasnia. Aici sunt Piramidele din Güímar, pe care Thor Heyerdahl le lega de civilizații antice; săpăturile Universității din La Laguna și documentele vremii le datează din secolul al XIX-lea. Pe coastă se află Malpaís de Güímar, rezervație naturală specială protejată din 1987, cu un con vulcanic mare. În fiecare an, pe 7 septembrie, la Bajada del Socorro, unul dintre cele mai importante pelerinaje din Tenerife, statuia Fecioarei este purtată de la biserica San Pedro până la capela El Socorro, lângă mare."
   },
   {
    "tabla": "places",
@@ -776,9 +776,9 @@
   {
    "tabla": "places",
    "clave": "nucleo-los-gigantes.desc",
-   "es": "Pueblo enclavado bajo los acantilados más impresionantes de España (hasta 600 m). Puerto marinero con excursiones en barco para ver ballenas y delfines. Playa La Arena de arena negra. Ambiente muy tranquilo y local.",
+   "es": "Pueblo al pie de los acantilados de Los Gigantes, que forman parte del Parque Rural de Teno: paredes de hasta 600 m que caen a pico al mar. Desde su puerto salen barcos para ver ballenas y delfines, y desde el mar es como mejor se aprecia la altura de los acantilados.",
    "forma": "texto",
-   "ro": "Localitate așezată la poalele celor mai impresionante faleze din Spania (până la 600 m). Port marinăresc cu excursii cu barca pentru observarea balenelor și a delfinilor. Playa La Arena, cu nisip negru. Atmosferă foarte liniștită și locală."
+   "ro": "Localitate la poalele falezelor Los Gigantes, care fac parte din Parcul Rural Teno: pereți de până la 600 m care cad drept în mare. Din portul ei pleacă bărci pentru observarea balenelor și delfinilor, iar de pe mare se vede cel mai bine cât de înalte sunt falezele."
   },
   {
    "tabla": "places",
@@ -860,9 +860,9 @@
   {
    "tabla": "places",
    "clave": "ciudad-tacoronte.desc",
-   "es": "Capital del vino tinto de Tenerife. Denominación de Origen Tacoronte-Acentejo, la más antigua de Canarias. Iglesia de Santa Catalina, casco histórico colonial y los mejores guachinches de la isla en sus medianías.",
+   "es": "Municipio vinícola del norte. Denominación de Origen Tacoronte-Acentejo, la más antigua de Canarias. Iglesia de Santa Catalina, casco histórico colonial y guachinches en sus medianías, muchos solo por temporadas.",
    "forma": "texto",
-   "ro": "Capitala vinului roșu din Tenerife. Denumirea de origine Tacoronte-Acentejo, cea mai veche din Insulele Canare. Biserica Santa Catalina, centrul istoric colonial și cele mai bune guachinches (taverne tradiționale) de pe insulă, în zona de altitudine medie (medianías)."
+   "ro": "Comună viticolă din nord. Denumirea de origine Tacoronte-Acentejo, cea mai veche din Insulele Canare. Biserica Santa Catalina, centrul istoric colonial și guachinches (taverne tradiționale) în zona de altitudine medie (medianías), multe deschise doar în sezon."
   },
   {
    "tabla": "places",
@@ -874,9 +874,9 @@
   {
    "tabla": "places",
    "clave": "ciudad-tegueste.desc",
-   "es": "Municipio rural y vinícola entre La Laguna y Anaga. Conserva tradiciones canarias auténticas. Fiestas de San Marcos en abril con danzas y baile mago. Únicos vinos blancos de altitud. Sin costa pero con encanto rural intacto. Bien conectado con La Laguna en guagua.",
+   "es": "Municipio rural y de viñedos junto al Parque Rural de Anaga, rodeado por el municipio de La Laguna. Es de los pocos de Tenerife sin costa. Su casco histórico es Bien de Interés Cultural desde 1986. A finales de abril o principios de mayo celebra la romería de San Marcos, con carretas, trajes tradicionales y música folclórica.",
    "forma": "texto",
-   "ro": "Municipalitate rurală și viticolă între La Laguna și Anaga. Aici se păstrează tradiții canariene autentice. Sărbătorile San Marcos, în aprilie, cu dansuri și baile mago (bal popular canarian, în port tradițional). Vinuri albe unice, de altitudine. Fără ieșire la mare, dar cu un farmec rural intact. Legături bune cu autobuzul spre La Laguna."
+   "ro": "Comună rurală, cu podgorii, la marginea Parcului Rural Anaga, înconjurată în întregime de comuna La Laguna. Este una dintre puținele comune din Tenerife fără ieșire la mare. Centrul istoric este Bun de Interes Cultural din 1986. La sfârșitul lui aprilie sau la începutul lui mai are loc romería de San Marcos, cu căruțe, costume tradiționale și muzică folclorică."
   },
   {
    "tabla": "places",
@@ -930,9 +930,9 @@
   {
    "tabla": "places",
    "clave": "ciudad-victoria.desc",
-   "es": "Pueblo donde los conquistadores se vengaron en 1495. Hoy es comarca tranquila de viñedos, frutales y guachinches familiares. Bosque de pino canario en las medianías. Cantera de tradiciones locales.",
+   "es": "Su nombre recuerda la victoria de los castellanos sobre los guanches en la segunda batalla de Acentejo, durante la conquista de la isla. Hoy es tierra de viñas y, sobre todo, de guachinches: tascas que abren cada fin de semana y a las que viene gente de toda la isla.",
    "forma": "texto",
-   "ro": "Localitatea în care cuceritorii și-au luat revanșa în 1495. Astăzi este un ținut liniștit, cu podgorii, livezi și guachinches familiale. Pădure de pin canarian în zona de altitudine medie (medianías). Un izvor de tradiții locale."
+   "ro": "Numele amintește de victoria castilienilor asupra guanșilor în a doua bătălie de la Acentejo, în timpul cuceririi insulei. Azi este un ținut al viilor și, mai ales, al guachinches: localuri care se deschid în fiecare weekend și atrag oameni de pe toată insula."
   },
   {
    "tabla": "places",
@@ -944,9 +944,9 @@
   {
    "tabla": "places",
    "clave": "ciudad-santa-ursula.desc",
-   "es": "Municipio con uno de los miradores más famosos: el Mirador de Humboldt, desde donde Alexander von Humboldt admiró el Valle de La Orotava. Restaurantes con vistas espectaculares y la mejor carne asada de la isla.",
+   "es": "Municipio del norte entre La Victoria y La Orotava, de costa acantilada. Desde el Mirador de La Quinta se ven los acantilados de Acentejo y el océano. Es uno de los municipios del norte con más guachinches. El Mirador de Humboldt, sobre el Valle de La Orotava, queda a pocos minutos, ya en el término de La Orotava.",
    "forma": "texto",
-   "ro": "Municipalitate cu unul dintre cele mai faimoase puncte de belvedere: Mirador de Humboldt, de unde Alexander von Humboldt a admirat Valle de La Orotava. Restaurante cu priveliști spectaculoase și cea mai bună carne la grătar de pe insulă."
+   "ro": "Comună din nord, între La Victoria și La Orotava, cu o coastă de faleze. De la punctul de belvedere La Quinta se văd falezele din Acentejo și oceanul. Este una dintre comunele din nord cu cele mai multe guachinches. Punctul de belvedere Humboldt, deasupra văii La Orotava, este la câteva minute, deja pe teritoriul comunei La Orotava."
   },
   {
    "tabla": "places",
@@ -958,9 +958,9 @@
   {
    "tabla": "places",
    "clave": "ciudad-san-juan-rambla.desc",
-   "es": "Pequeño pueblo costero del norte con casco histórico colonial y piscinas naturales. Charco de la Laja, una de las piscinas naturales más fotografiadas de Tenerife. Plátanos, vino y tranquilidad total.",
+   "es": "Pequeño pueblo costero del norte con casco histórico colonial y piscinas naturales. Una de ellas es el Charco de la Laja. Plátanos y vino.",
    "forma": "texto",
-   "ro": "Mică localitate de pe coasta de nord, cu un centru istoric colonial și piscine naturale. Charco de la Laja, una dintre cele mai fotografiate piscine naturale din Tenerife. Banane, vin și liniște deplină."
+   "ro": "Mică localitate de pe coasta de nord, cu un centru istoric colonial și piscine naturale. Una dintre ele este Charco de la Laja. Banane și vin."
   },
   {
    "tabla": "places",
@@ -1000,9 +1000,9 @@
   {
    "tabla": "places",
    "clave": "ciudad-buenavista.desc",
-   "es": "Municipio del extremo noroeste, puerta al Parque Rural de Teno. Campo de golf de diseño, Faro de Teno, playa de Las Arenas y los paisajes más vírgenes y verdes de Tenerife. Acceso a Masca por el norte.",
+   "es": "Municipio del extremo noroeste, puerta al Parque Rural de Teno. Campo de golf de diseño, Faro de Teno y playa de Las Arenas. Acceso a Masca por el norte.",
    "forma": "texto",
-   "ro": "Municipalitate din extremitatea de nord-vest a insulei, poarta de intrare în Parcul Rural Teno. Teren de golf de autor, Faro de Teno, plaja Las Arenas și cele mai sălbatice și mai verzi peisaje din Tenerife. Acces spre Masca dinspre nord."
+   "ro": "Municipalitate din extremitatea de nord-vest a insulei, poarta de intrare în Parcul Rural Teno. Teren de golf de autor, Faro de Teno și plaja Las Arenas. Acces spre Masca dinspre nord."
   },
   {
    "tabla": "places",
@@ -1028,9 +1028,9 @@
   {
    "tabla": "places",
    "clave": "ciudad-santiago-teide.desc",
-   "es": "Municipio que incluye Tamaimo, Puerto Santiago y Los Gigantes. Pueblo de montaña tranquilo a 925 m de altitud, ideal punto de partida para senderos. De aquí sale la guagua 355 de TITSA hacia el caserío de Masca (Buenavista del Norte), donde empieza el camino del barranco. Volcán Chinyero, última erupción de 1909. Mucho turismo rural.",
+   "es": "Municipio que incluye Tamaimo, Puerto Santiago y Los Gigantes. Pueblo de montaña tranquilo a unos 930 m de altitud, ideal punto de partida para senderos. De aquí sale la guagua 355 de TITSA hacia el caserío de Masca (Buenavista del Norte), donde empieza el camino del barranco. Volcán Chinyero, última erupción de 1909. Mucho turismo rural.",
    "forma": "texto",
-   "ro": "Municipalitate care cuprinde Tamaimo, Puerto Santiago și Los Gigantes. Localitate de munte liniștită, la 925 m altitudine, punct de plecare ideal pentru trasee de drumeție. De aici pleacă autobuzul 355 al TITSA spre cătunul Masca (Buenavista del Norte), unde începe traseul prin defileu. Vulcanul Chinyero, cu ultima erupție în 1909. Mult turism rural."
+   "ro": "Municipalitate care cuprinde Tamaimo, Puerto Santiago și Los Gigantes. Localitate de munte liniștită, la circa 930 m altitudine, punct de plecare ideal pentru trasee de drumeție. De aici pleacă autobuzul 355 al TITSA spre cătunul Masca (Buenavista del Norte), unde începe traseul prin defileu. Vulcanul Chinyero, cu ultima erupție în 1909. Mult turism rural."
   },
   {
    "tabla": "places",
@@ -1042,9 +1042,9 @@
   {
    "tabla": "places",
    "clave": "ciudad-vilaflor.desc",
-   "es": "El pueblo más alto de Canarias, a 1.400 m. Aire purísimo, pinares centenarios y vinos de altitud únicos. Puerta sur al Parque Nacional del Teide. Famoso por las castañas, almendros y los mejores pinos canarios.",
+   "es": "El pueblo más alto de Canarias, a 1.400 m. Puerta sur al Parque Nacional del Teide. Tierra de papas, viñas y almendros, y del Pino Gordo, uno de los pinos canarios más grandes.",
    "forma": "texto",
-   "ro": "Cea mai înaltă localitate din Insulele Canare, la 1.400 m. Aer foarte curat, păduri de pini seculari și vinuri de altitudine unice. Poarta de sud spre Parcul Național Teide. Renumită pentru castane, migdali și cei mai frumoși pini canarieni."
+   "ro": "Cea mai înaltă localitate din Insulele Canare, la 1.400 m. Poarta de sud spre Parcul Național Teide. Ținut al cartofilor, al viței de vie și al migdalilor, unde crește Pino Gordo, unul dintre cei mai mari pini canarieni."
   },
   {
    "tabla": "places",
@@ -1070,9 +1070,9 @@
   {
    "tabla": "places",
    "clave": "ciudad-arico.desc",
-   "es": "Municipio del sureste, el segundo más extenso de Tenerife después de La Orotava. Paisaje árido, malpaís volcánico y la playa virgen de Los Abrigos. Faro de Punta de Abona. Reserva del cielo, ideal astronomía.",
+   "es": "Municipio del sureste, el segundo más extenso de Tenerife después de La Orotava. Paisaje de barrancos y volcanes: en lo alto del municipio empezó, el último día de 1704, la erupción de Siete Fuentes. En la costa, Tajao y El Porís, pueblos para bañarse y comer pescado, y el faro de Punta de Abona. Conocido por sus vinos y sus quesos.",
    "forma": "texto",
-   "ro": "Municipalitate din sud-est, a doua ca întindere din Tenerife, după La Orotava. Peisaj arid, câmpuri de lavă (malpaís) și plaja sălbatică Los Abrigos. Faro de Punta de Abona. Rezervație a cerului, ideală pentru astronomie."
+   "ro": "Comună din sud-est, a doua ca întindere din Tenerife după La Orotava. Peisaj de râpe și vulcani: sus, în comună, a început în ultima zi a lui 1704 erupția de la Siete Fuentes. Pe coastă, Tajao și El Porís, sate unde se poate face baie și mânca pește, și farul de la Punta de Abona. Cunoscută pentru vinurile și brânzeturile sale."
   },
   {
    "tabla": "places",
@@ -1084,9 +1084,9 @@
   {
    "tabla": "places",
    "clave": "ciudad-fasnia.desc",
-   "es": "Pequeño municipio del sureste con paisaje volcánico negro. El Volcán de Fasnia (última erupción 1705) marca la zona. Playas de roca como Los Roques y agua templada todo el año. Muy local, sin turismo masivo.",
+   "es": "Pequeño municipio rural del sureste, tranquilo y con poco turismo. El volcán de Fasnia entró en erupción en enero de 1705: fue uno de los tres de la erupción de 1704-1705, con Siete Fuentes y Las Arenas (Arafo). En lo alto de la montaña de Fasnia hay una ermita con la Virgen de los Dolores, y en la costa están las formaciones de roca de Los Roques.",
    "forma": "texto",
-   "ro": "Mică municipalitate din sud-est, cu un peisaj vulcanic negru. Volcán de Fasnia (ultima erupție în 1705) definește zona. Plaje stâncoase, cum este Los Roques, și apă cu temperatură plăcută tot anul. Atmosferă foarte locală, fără turism de masă."
+   "ro": "Comună rurală mică și liniștită din sud-est, cu puțin turism. Vulcanul Fasnia a erupt în ianuarie 1705: a fost unul dintre cei trei vulcani ai erupției din 1704–1705, alături de Siete Fuentes și Las Arenas (Arafo). Pe vârful muntelui Fasnia se află o capelă cu Virgen de los Dolores, iar pe coastă, formațiunile de stâncă de la Los Roques."
   },
   {
    "tabla": "places",
@@ -1098,9 +1098,9 @@
   {
    "tabla": "places",
    "clave": "ciudad-arafo.desc",
-   "es": "Pueblo del Valle de Güímar conocido como 'Villa de la Música' por su tradición musical centenaria. Bandas, charangas y agrupaciones folclóricas. Almendros en flor en febrero, miel artesanal premiada y vino blanco de medianías.",
+   "es": "Pueblo del Valle de Güímar al que llaman «el Pueblo de la Música», por su larga tradición de bandas y agrupaciones musicales. En sus montes está el volcán de Las Arenas, o de Arafo, que entró en erupción el 2 de febrero de 1705: fue el último de los tres volcanes de la erupción de 1704-1705.",
    "forma": "texto",
-   "ro": "Localitate din Valle de Güímar, cunoscută drept „Villa de la Música” (Orășelul muzicii) datorită tradiției sale muzicale seculare. Fanfare, mici orchestre de petrecere (charangas) și grupuri folclorice. Migdali în floare în februarie, miere artizanală premiată și vin alb din zona de altitudine medie (medianías)."
+   "ro": "Localitate din Valle de Güímar numită „Satul muzicii”, datorită lungii sale tradiții de fanfare și formații muzicale. În munții de deasupra se află vulcanul Las Arenas, sau al Arafo-ului, care a erupt pe 2 februarie 1705: ultimul dintre cei trei vulcani ai erupției din 1704–1705."
   },
   {
    "tabla": "places",
@@ -1154,9 +1154,9 @@
   {
    "tabla": "places",
    "clave": "nucleo-taganana.desc",
-   "es": "Pueblo del corazón verde de Anaga, accesible por una carretera serpenteante entre laurisilva. Casas tradicionales colgadas en la ladera, viñedos en bancales y dos playas cercanas: Almáciga y Benijo. Anaga es Reserva de la Biosfera de la UNESCO.",
+   "es": "Pueblo del corazón verde de Anaga, accesible por una carretera serpenteante entre laurisilva. Casas tradicionales colgadas en la ladera, viñedos en bancales y tres playas cercanas: Roque de las Bodegas, Almáciga y Benijo. Anaga es Reserva de la Biosfera de la UNESCO.",
    "forma": "texto",
-   "ro": "Localitate din inima verde a masivului Anaga, la care se ajunge pe o șosea șerpuită prin pădurea de laur. Case tradiționale agățate de versant, podgorii în terase și două plaje în apropiere: Almáciga și Benijo. Anaga este rezervație a biosferei UNESCO."
+   "ro": "Localitate din inima verde a masivului Anaga, la care se ajunge pe o șosea șerpuită prin pădurea de laur. Case tradiționale agățate de versant, podgorii în terase și trei plaje în apropiere: Roque de las Bodegas, Almáciga și Benijo. Anaga este rezervație a biosferei UNESCO."
   },
   {
    "tabla": "places",
@@ -1308,9 +1308,9 @@
   {
    "tabla": "places",
    "clave": "nucleo-playa-san-juan.desc",
-   "es": "Pueblo pesquero auténtico de la costa oeste. Mercadillo de los miércoles muy popular. Pequeña playa de arena negra y aguas tranquilas. Restaurantes de pescado fresco a precios locales. Ambiente 100% canario sin turismo masivo.",
+   "es": "Pueblo de la costa oeste, en Guía de Isora, con puerto y cofradía de pescadores. Su playa, de arena oscura y aguas tranquilas, queda resguardada por el puerto y el espigón. El paseo marítimo, de casi 2 km, pasa junto a un horno de cal del siglo XIX y tiene cafés y restaurantes frente al mar. Los miércoles por la mañana hay mercadillo con productos de la zona.",
    "forma": "texto",
-   "ro": "Sat de pescari autentic pe coasta de vest. O piață locală (mercadillo) foarte populară, miercurea. Plajă mică, cu nisip negru și ape liniștite. Restaurante cu pește proaspăt la prețuri locale. Atmosferă 100% canariană, fără turism de masă."
+   "ro": "Localitate pe coasta de vest, în Guía de Isora, cu port și breaslă a pescarilor. Plaja, cu nisip închis la culoare și ape liniștite, e adăpostită de port și de dig. Promenada, lungă de aproape 2 km, trece pe lângă un cuptor de var din secolul al XIX-lea și are cafenele și restaurante cu vedere la mare. Miercurea dimineața e piață cu produse din zonă."
   },
   {
    "tabla": "places",
@@ -2148,9 +2148,9 @@
   {
    "tabla": "places",
    "clave": "mir-bailadero.desc",
-   "es": "Uno de los miradores más espectaculares de Anaga, en la cresta del macizo, sobre el pueblo de Taganana. Vistas al norte y al Atlántico.",
+   "es": "Mirador en la cresta del macizo de Anaga, sobre el pueblo de Taganana. Vistas al norte y al Atlántico.",
    "forma": "texto",
-   "ro": "Unul dintre cele mai spectaculoase puncte de belvedere din Anaga, pe creasta masivului, deasupra localității Taganana. Priveliști spre nord și spre Atlantic."
+   "ro": "Punct de belvedere pe creasta masivului Anaga, deasupra localității Taganana. Priveliști spre nord și spre Atlantic."
   },
   {
    "tabla": "places",
@@ -2316,9 +2316,9 @@
   {
    "tabla": "places",
    "clave": "surf-medano.desc",
-   "es": "Capital del windsurf y kitesurf en Tenerife. Viento alisio constante del NE. Sede del campeonato mundial PWA. Ideal para todos los niveles.",
+   "es": "Capital del windsurf y kitesurf en Tenerife. Viento alisio constante del NE. Sede del campeonato mundial PWA. En windsurf, ideal para principiantes y expertos; en kitesurf, no apto para principiantes sin supervisión.",
    "forma": "texto",
-   "ro": "Capitala windsurfingului și a kitesurfingului în Tenerife. Vânt alizeu constant dinspre nord-est. Gazda campionatului mondial PWA. Ideal pentru toate nivelurile."
+   "ro": "Capitala windsurfingului și a kitesurfingului în Tenerife. Vânt alizeu constant dinspre nord-est. Gazda campionatului mondial PWA. Pentru windsurfing, ideal pentru începători și experți; pentru kitesurfing, nepotrivit pentru începătorii fără supraveghere."
   },
   {
    "tabla": "places",
@@ -2470,9 +2470,9 @@
   {
    "tabla": "places",
    "clave": "mir-archipenque.desc",
-   "es": "El mirador más impresionante para ver los Acantilados de Los Gigantes. Situado en la carretera TF-454 sobre Puerto de Santiago. Vistas directas a los acantilados de 300-600 m, la Punta de Teno, La Palma y La Gomera en días despejados. Pequeña cafetería y tienda de souvenirs. Parking gratuito. Atardecer espectacular.",
+   "es": "Mirador en la carretera TF-454, en la bajada hacia Puerto de Santiago. Abajo, el pueblo de Los Gigantes con su puerto deportivo y sus acantilados; en el horizonte, La Gomera, y a la derecha, el faro de la Punta de Teno. Tiene aparcamiento y acceso para sillas de ruedas. Muy bonito al atardecer.",
    "forma": "texto",
-   "ro": "Cel mai impresionant punct de belvedere pentru a vedea falezele Los Gigantes. Se află pe drumul TF-454, deasupra localității Puerto de Santiago. Priveliște directă spre falezele înalte de 300-600 m, spre Punta de Teno și, în zilele senine, spre La Palma și La Gomera. O mică cafenea și un magazin de suveniruri. Parcare gratuită. Apus spectaculos."
+   "ro": "Punct de belvedere pe drumul TF-454, la coborârea spre Puerto de Santiago. Jos, Los Gigantes, cu portul de agrement și falezele; la orizont, La Gomera; în dreapta, farul de la Punta de Teno. Parcare și acces pentru scaune cu rotile. Deosebit de frumos la apus."
   },
   {
    "tabla": "places",
@@ -2554,9 +2554,9 @@
   {
    "tabla": "places",
    "clave": "mir-narices-teide.desc",
-   "es": "Uno de los miradores más impresionantes del Parque Nacional del Teide, en el km 3,5 de la carretera TF-38 (Guía de Isora). Vista directa al Pico Viejo (cráter a unos 3.100 m) y a los 5 km² de coladas de lava negra de la última gran erupción de 1798, que generó las 'bocas de fuego' conocidas como las Narices del Teide (cima a 2.752 m). En días despejados se ven La Gomera, La Palma y El Hierro. Parking gratuito. Ideal para amanecer y atardecer, especialmente en otoño e invierno. A unos 14 km del Teleférico del Teide por carretera.",
+   "es": "Mirador del Parque Nacional del Teide, en el km 3,2 de la carretera TF-38 (Guía de Isora). Vista directa al Pico Viejo (cráter a unos 3.100 m) y a las coladas de lava negra de la erupción de 1798, la última dentro del Parque Nacional y la más larga de las históricas de Tenerife, que abrió las 'bocas de fuego' conocidas como las Narices del Teide (cima a 2.752 m). En días despejados se ven La Gomera, La Palma y El Hierro. A unos 14 km del Teleférico del Teide por carretera.",
    "forma": "texto",
-   "ro": "Unul dintre cele mai impresionante puncte de belvedere din Parcul Național Teide, la kilometrul 3,5 al drumului TF-38 (Guía de Isora). Priveliște directă spre Pico Viejo (cu craterul la circa 3.100 m) și spre cei 5 km² de curgeri de lavă neagră lăsate de ultima mare erupție, cea din 1798, care a format „gurile de foc” cunoscute drept Narices del Teide (cu vârful la 2.752 m). În zilele senine se văd La Gomera, La Palma și El Hierro. Parcare gratuită. Ideal la răsărit și la apus, mai ales toamna și iarna. Până la stația de bază a telecabinei de pe Teide sunt circa 14 km pe drum."
+   "ro": "Punct de belvedere în Parcul Național Teide, la kilometrul 3,2 al drumului TF-38 (Guía de Isora). Priveliște directă spre Pico Viejo (cu craterul la circa 3.100 m) și spre curgerile de lavă neagră lăsate de erupția din 1798, ultima din interiorul Parcului Național și cea mai lungă dintre erupțiile istorice din Tenerife, care a format „gurile de foc” cunoscute drept Narices del Teide (cu vârful la 2.752 m). În zilele senine se văd La Gomera, La Palma și El Hierro. Până la stația de bază a telecabinei de pe Teide sunt circa 14 km pe drum."
   },
   {
    "tabla": "places",
@@ -2638,16 +2638,16 @@
   {
    "tabla": "places",
    "clave": "windsurf-el-medano.desc",
-   "es": "El Médano, en la costa sureste de Tenerife (Granadilla de Abona), es la meca mundial del windsurf y el kitesurf. Los vientos alisios constantes del noreste (15-30 nudos, casi diario todo el año) la convierten en una de las mejores playas de viento de Europa. La Playa El Cabezo es la sede del PWA Grand Slam World Cup Tenerife, el campeonato mundial de windsurf — celebrado cada verano con 160+ windsurfistas de 20+ naciones (modalidades Ola y Slalom X). Wind Center Playa Surf (patrocinador oficial del PWA) ofrece alquiler de windsurf, kitesurf, wingfoil y SUP en primera línea. Clases para todos los niveles. El Médano es también la capital del kitesurf de la isla, con condiciones ideales en la Playa La Tejita y el Cabezo. 18.000 turistas deportivos al año.",
+   "es": "El Médano, en la costa sureste de Tenerife (Granadilla de Abona), es la capital del windsurf y el kitesurf de la isla, según Turismo de Tenerife. Hay viento unos 300 días al año, sobre todo del este y del noreste: de 10 a 25 nudos, aproximadamente, de octubre a abril, y de 15 a 30 de mayo a septiembre. Cada verano, la playa de El Cabezo acoge el Campeonato del Mundo de Windsurf de la PWA. Para el windsurf, la bahía de El Médano sirve a principiantes y expertos; El Cabezo, con olas, es para gente con experiencia; y La Tejita, cerca, es una amplia playa de arena con buen viento. En el pueblo hay escuelas con clases y alquiler de material. En kitesurf, ninguno de estos tres sitios es para principiantes sin supervisión.",
    "forma": "texto",
-   "ro": "El Médano, pe coasta de sud-est a insulei Tenerife (Granadilla de Abona), este capitala mondială a windsurfingului și a kitesurfingului. Alizeele constante din nord-est (15-30 de noduri, aproape zilnic, tot anul) fac din El Médano una dintre cele mai bune plaje din Europa pentru sporturile cu vânt. Playa El Cabezo găzduiește PWA Grand Slam World Cup Tenerife, campionatul mondial de windsurfing, care are loc în fiecare vară, cu peste 160 de sportivi din peste 20 de țări (probele de valuri și Slalom X). Wind Center Playa Surf (sponsor oficial PWA) închiriază echipament de windsurfing, kitesurfing, wingfoil și SUP, chiar pe malul mării. Cursuri pentru toate nivelurile. El Médano este și capitala kitesurfingului de pe insulă, cu condiții ideale pe Playa La Tejita și la El Cabezo. 18.000 de turiști vin aici în fiecare an pentru sport."
+   "ro": "El Médano, pe coasta de sud-est a insulei Tenerife (Granadilla de Abona), este capitala windsurfingului și a kitesurfingului de pe insulă, potrivit Turismo de Tenerife. Vântul bate cam 300 de zile pe an, mai ales dinspre est și nord-est: aproximativ între 10 și 25 de noduri din octombrie până în aprilie și între 15 și 30 din mai până în septembrie. În fiecare vară, plaja El Cabezo găzduiește Campionatul Mondial de Windsurfing PWA. Pentru windsurfing, golful El Médano e potrivit atât pentru începători, cât și pentru experți; El Cabezo, cu valurile lui, e pentru cei cu experiență; iar La Tejita, aproape, e o plajă largă de nisip, cu vânt bun. În localitate există școli cu cursuri și închiriere de echipament. La kitesurfing, niciunul dintre aceste trei locuri nu e pentru începători fără supraveghere."
   },
   {
    "tabla": "places",
    "clave": "windsurf-el-medano.cat",
-   "es": "Windsurf · Kitesurf · El Médano · PWA World Cup · Meca Mundial",
+   "es": "Windsurf · Kitesurf · El Médano · PWA World Cup",
    "forma": "texto",
-   "ro": "Windsurfing · Kitesurfing · El Médano · PWA World Cup · Capitală mondială"
+   "ro": "Windsurfing · Kitesurfing · El Médano · PWA World Cup"
   },
   {
    "tabla": "places",

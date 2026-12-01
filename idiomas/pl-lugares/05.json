@@ -100,31 +100,31 @@
   "cat": "Latarnia nowoczesna · Punta del Hidalgo"
  },
  "ciudad-santa-cruz": {
-  "desc": "Stolica Teneryfy i prowincji. Tętniące życiem miasto ze słynnym karnawałem (2. na świecie), Auditorio Calatravy, parkiem García Sanabria i gwarną ulicą Castillo. Najbardziej ruchliwy port wycieczkowy Wysp Kanaryjskich.",
+  "desc": "Stolica Teneryfy i prowincji. Jej karnawał jest od 1980 roku świętem o międzynarodowym znaczeniu turystycznym. Warto zobaczyć: Auditorio de Tenerife projektu Santiago Calatravy, park García Sanabria i gwarną ulicę Castillo.",
   "cat": "Stolica Teneryfy · 210 000 mieszkańców"
  },
  "ciudad-laguna": {
-  "desc": "Miasto wpisane na listę światowego dziedzictwa UNESCO. Pierwsze planowane miasto Atlantyku, wzorzec dla kolonialnych miast Ameryki. Uniwersytet, studencka atmosfera, katedra, historyczne ulice i najlepsze tapas na wyspie.",
+  "desc": "Miasto wpisane na listę światowego dziedzictwa UNESCO. Pierwsze hiszpańskie miasto kolonialne bez murów obronnych, wzorzec dla wielu miast kolonialnych Ameryki. Uniwersytet, studencka atmosfera, katedra i historyczne ulice.",
   "cat": "Dziedzictwo UNESCO · La Laguna"
  },
  "ciudad-puerto-cruz": {
-  "desc": "Turystyczne miasto północy par excellence. Playa Jardín Manrique, Loro Parque, Lago Martiánez, kolonialne ulice i najlepsza oferta kulturalna północy. Znakomity mikroklimat przez cały rok.",
+  "desc": "Pierwszy cel turystyczny Wysp Kanaryjskich: według Turismo de Tenerife to tu przyjechali pierwsi turyści na wyspie, przyciągnięci klimatem. Playa Jardín Manrique, Loro Parque, Lago Martiánez i kolonialne ulice.",
   "cat": "Miasto turystyczne · Północ"
  },
  "ciudad-orotava": {
-  "desc": "Kolonialne miasteczko o najbardziej autentycznej architekturze kanaryjskiej. Słynne z kwiatowych dywanów na Boże Ciało. Casa de los Balcones, ogrody ratusza i panoramiczne widoki na Dolinę La Orotava z Teide w tle.",
+  "desc": "Kolonialne miasteczko, którego stare miasto w 1976 roku uznano za zespół historyczno-artystyczny (Conjunto Histórico-Artístico). Słynne z kwiatowych dywanów na Boże Ciało. Casa de los Balcones, ogrody ratusza i panoramiczne widoki na Dolinę La Orotava z Teide w tle.",
   "cat": "Miasteczko kolonialne · La Orotava"
  },
  "ciudad-adeje": {
-  "desc": "Gmina obejmująca Costa Adeje i turystyczne południe. Miasteczko Adeje ma urocze stare miasto z kościołem św. Urszuli i Barranco del Infierno. Najczęściej odwiedzana gmina Teneryfy.",
+  "desc": "Gmina na południowym zachodzie z Costa Adeje, wielką strefą hoteli i plaż. To gmina Teneryfy, w której nocuje najwięcej turystów: ponad jedna trzecia wszystkich przyjezdnych na wyspie. W głębi lądu miasteczko Adeje zachowało stare centrum z kościołem Santa Úrsula; stamtąd rusza szlak przez Barranco del Infierno, z rezerwacją i płatny.",
   "cat": "Gmina · Południe Teneryfy"
  },
  "ciudad-arona": {
-  "desc": "Gmina obejmująca Los Cristianos i Las Américas. Miasteczko Arona na średnich wysokościach zachowuje wiejski charakter. Jungle Park i najlepsze plaże południa czynią z tej gminy jedną z najbardziej turystycznych na wyspie.",
+  "desc": "Gmina na południu z Los Cristianos i częścią Playa de las Américas, którą dzieli z Adeje. Miasteczko Arona, na średnich wysokościach, zachowało wiejski charakter. Dzięki Jungle Park i plażom na wybrzeżu to, po Adeje, gmina Teneryfy, w której nocuje najwięcej turystów.",
   "cat": "Gmina · Los Cristianos · Las Américas"
  },
  "ciudad-garachico": {
-  "desc": "Najpiękniejsze miasteczko Teneryfy. Dawna stolica handlowa zniszczona przez wulkan w 1706 roku. Naturalne baseny El Caletón, zamek San Miguel, klasztor św. Franciszka i kościół w stylu mudéjar. Niepowtarzalna atmosfera.",
+  "desc": "Dawna stolica handlowa zniszczona przez wulkan w 1706 roku. Naturalne baseny El Caletón, zamek San Miguel, klasztor św. Franciszka i kościół w stylu mudéjar. Od 2021 roku należy do sieci Najpiękniejszych Wsi Hiszpanii (Los Pueblos más Bonitos de España).",
   "cat": "Miasteczko historyczne · Północny zachód"
  },
  "ciudad-icod": {
@@ -136,7 +136,7 @@
   "cat": "Sanktuarium · Wschód Teneryfy"
  },
  "ciudad-guimar": {
-  "desc": "Znane z Piramid Güímar, tajemniczych budowli badanych przez Thora Heyerdahla. Żyzna dolina na południowo-wschodnim zboczu grzbietu Cumbre Dorsal. Lokalne rzemiosło i produkty rolne wysokiej jakości.",
+  "desc": "Güímar leży w dolinie o tej samej nazwie, na południowym wschodzie wyspy, między Candelarią a Fasnią. Są tu Piramidy Güímar, które Thor Heyerdahl łączył z dawnymi cywilizacjami; wykopaliska Uniwersytetu La Laguna i dokumenty z epoki datują je na XIX wiek. Na wybrzeżu leży Malpaís de Güímar, Specjalny Rezerwat Przyrody chroniony od 1987 roku, z wielkim stożkiem wulkanicznym. Co roku 7 września, podczas Bajada del Socorro, jednej z najważniejszych pielgrzymek Teneryfy, figurę Matki Bożej niesie się z kościoła San Pedro do kaplicy El Socorro nad morzem.",
   "cat": "Dolina południowego wschodu · Güímar"
  },
  "ciudad-granadilla": {
@@ -148,7 +148,7 @@
   "cat": "Strefa luksusowa · Adeje"
  },
  "nucleo-los-gigantes": {
-  "desc": "Miejscowość wciśnięta pod najbardziej imponujące klify Hiszpanii (do 600 m). Port z rejsami na obserwację wielorybów i delfinów. Playa La Arena z czarnym piaskiem. Bardzo spokojna i lokalna atmosfera.",
+  "desc": "Miejscowość u stóp klifów Los Gigantes, należących do Parku Wiejskiego Teno: ścian do 600 m wysokości opadających pionowo do morza. Z portu wypływają łodzie na obserwację wielorybów i delfinów, a z morza najlepiej widać, jak wysokie są klify.",
   "cat": "Port · Zachód Teneryfy"
  },
  "nucleo-puerto-santiago": {
@@ -172,11 +172,11 @@
   "cat": "Gastronomia · Costa Adeje"
  },
  "ciudad-tacoronte": {
-  "desc": "Stolica czerwonego wina Teneryfy. Apelacja pochodzenia Tacoronte-Acentejo, najstarsza na Wyspach Kanaryjskich. Kościół św. Katarzyny, kolonialne stare miasto i najlepsze guachinches wyspy na średnich wysokościach.",
+  "desc": "Gmina winiarska na północy wyspy. Apelacja pochodzenia Tacoronte-Acentejo, najstarsza na Wyspach Kanaryjskich. Kościół św. Katarzyny, kolonialne stare miasto i guachinches na średnich wysokościach, wiele z nich czynnych tylko sezonowo.",
   "cat": "Wino i tradycja · Północ"
  },
  "ciudad-tegueste": {
-  "desc": "Wiejska i winiarska gmina między La Laguną a Anagą. Zachowuje autentyczne kanaryjskie tradycje. Święta św. Marka w kwietniu z tańcami i baile mago. Wyjątkowe wysokogórskie wina białe. Bez wybrzeża, ale z nienaruszonym wiejskim urokiem. Dobrze skomunikowany autobusem z La Laguną.",
+  "desc": "Wiejska gmina winiarska na skraju Parku Wiejskiego Anaga, otoczona ze wszystkich stron przez gminę La Laguna. Jedna z nielicznych gmin Teneryfy bez dostępu do morza. Zabytkowe centrum jest od 1986 roku dobrem kultury (Bien de Interés Cultural). Pod koniec kwietnia lub na początku maja odbywa się romería San Marcos, z wozami, tradycyjnymi strojami i muzyką folklorystyczną.",
   "cat": "Wioska wiejska · Północ"
  },
  "ciudad-realejos": {
@@ -192,15 +192,15 @@
   "cat": "Wioska winiarska · Północ"
  },
  "ciudad-victoria": {
-  "desc": "Miejscowość, w której konkwistadorzy wzięli odwet w 1495 roku. Dziś spokojny region winnic, sadów i rodzinnych guachinches. Bór sosny kanaryjskiej na średnich wysokościach. Skarbnica lokalnych tradycji.",
+  "desc": "Nazwa przypomina zwycięstwo Kastylijczyków nad Guanczami w drugiej bitwie pod Acentejo, w czasie podboju wyspy. Dziś to kraina winnic, a przede wszystkim guachinches: knajpek otwieranych w każdy weekend, do których przyjeżdżają ludzie z całej wyspy.",
   "cat": "Wioska historyczna · Północ"
  },
  "ciudad-santa-ursula": {
-  "desc": "Gmina z jednym z najsłynniejszych punktów widokowych: Mirador de Humboldt, skąd Alexander von Humboldt podziwiał Dolinę La Orotava. Restauracje ze spektakularnym widokiem i najlepsze pieczone mięso na wyspie.",
+  "desc": "Gmina na północy, między La Victorią a La Orotavą, z klifowym wybrzeżem. Z punktu widokowego La Quinta widać klify Acentejo i ocean. To jedna z gmin północy z największą liczbą guachinches. Punkt widokowy Humboldta nad Doliną La Orotava jest kilka minut stąd, już na terenie gminy La Orotava.",
   "cat": "Punkt widokowy i mięso · Północ"
  },
  "ciudad-san-juan-rambla": {
-  "desc": "Mała nadmorska miejscowość północy z kolonialnym starym miastem i naturalnymi basenami. Charco de la Laja, jeden z najczęściej fotografowanych naturalnych basenów Teneryfy. Banany, wino i całkowity spokój.",
+  "desc": "Mała nadmorska miejscowość północy z kolonialnym starym miastem i naturalnymi basenami. Jednym z nich jest Charco de la Laja. Banany i wino.",
   "cat": "Wioska nadmorska · Północ"
  },
  "ciudad-guancha": {
@@ -212,7 +212,7 @@
   "cat": "Wioska · Isla Baja"
  },
  "ciudad-buenavista": {
-  "desc": "Gmina na północno-zachodnim krańcu, brama do Parku Wiejskiego Teno. Projektowane pole golfowe, latarnia Teno, plaża Las Arenas i najbardziej dziewicze, zielone krajobrazy Teneryfy. Dojście do Maski od północy.",
+  "desc": "Gmina na północno-zachodnim krańcu, brama do Parku Wiejskiego Teno. Projektowane pole golfowe, latarnia Teno i plaża Las Arenas. Dojście do Maski od północy.",
   "cat": "Gmina · Isla Baja · Teno"
  },
  "ciudad-tanque": {
@@ -220,11 +220,11 @@
   "cat": "Wioska na średnich wysokościach · Północ"
  },
  "ciudad-santiago-teide": {
-  "desc": "Gmina obejmująca Tamaimo, Puerto Santiago i Los Gigantes. Spokojna górska miejscowość na 925 m n.p.m., idealny punkt wyjścia na szlaki. Stąd odjeżdża autobus TITSA nr 355 do osady Masca (Buenavista del Norte), gdzie zaczyna się szlak przez wąwóz. Wulkan Chinyero, ostatnia erupcja w 1909 roku. Dużo turystyki wiejskiej.",
+  "desc": "Gmina obejmująca Tamaimo, Puerto Santiago i Los Gigantes. Spokojna górska miejscowość na wysokości ok. 930 m n.p.m., idealny punkt wyjścia na szlaki. Stąd odjeżdża autobus TITSA nr 355 do osady Masca (Buenavista del Norte), gdzie zaczyna się szlak przez wąwóz. Wulkan Chinyero, ostatnia erupcja w 1909 roku. Dużo turystyki wiejskiej.",
   "cat": "Wioska górska · Zachód"
  },
  "ciudad-vilaflor": {
-  "desc": "Najwyżej położona wioska Wysp Kanaryjskich, 1400 m. Krystalicznie czyste powietrze, stuletnie bory sosnowe i wyjątkowe wysokogórskie wina. Południowa brama Parku Narodowego Teide. Słynie z kasztanów, migdałowców i najlepszych sosen kanaryjskich.",
+  "desc": "Najwyżej położona wioska Wysp Kanaryjskich, 1400 m. Południowa brama Parku Narodowego Teide. Kraina ziemniaków, winorośli i migdałowców, a także Pino Gordo, jednej z największych sosen kanaryjskich.",
   "cat": "Najwyżej położona wioska Wysp Kanaryjskich · Południe"
  },
  "ciudad-san-miguel": {
@@ -232,15 +232,15 @@
   "cat": "Gmina · Południe"
  },
  "ciudad-arico": {
-  "desc": "Gmina na południowym wschodzie, druga pod względem powierzchni na Teneryfie po La Orotava. Suchy krajobraz, pola lawowe i dziewicza plaża Los Abrigos. Latarnia Punta de Abona. Rezerwat nieba, idealny na astronomię.",
+  "desc": "Gmina na południowym wschodzie, druga co do wielkości na Teneryfie po La Orotavie. Krajobraz wąwozów i wulkanów: wysoko na terenie gminy w ostatni dzień 1704 roku zaczęła się erupcja Siete Fuentes. Na wybrzeżu Tajao i El Porís, wioski, w których można się wykąpać i zjeść rybę, oraz latarnia morska Punta de Abona. Słynie z win i serów.",
   "cat": "Gmina · Południowy wschód"
  },
  "ciudad-fasnia": {
-  "desc": "Mała gmina na południowym wschodzie z czarnym wulkanicznym krajobrazem. Wulkan Fasnia (ostatnia erupcja w 1705 roku) wyznacza charakter strefy. Skaliste plaże, jak Los Roques, i ciepła woda przez cały rok. Bardzo lokalnie, bez masowej turystyki.",
+  "desc": "Mała, spokojna wiejska gmina na południowym wschodzie, mało turystyczna. Wulkan Fasnia wybuchł w styczniu 1705 roku: był jednym z trzech wulkanów erupcji z lat 1704–1705, obok Siete Fuentes i Las Arenas (Arafo). Na szczycie góry Fasnia stoi kaplica z figurą Virgen de los Dolores, a na wybrzeżu są skalne formacje Los Roques.",
   "cat": "Wioska wulkaniczna · Południowy wschód"
  },
  "ciudad-arafo": {
-  "desc": "Miejscowość w Dolinie Güímar znana jako „Miasteczko Muzyki” dzięki stuletniej tradycji muzycznej. Orkiestry dęte, kapele i zespoły folklorystyczne. Kwitnące migdałowce w lutym, nagradzany rzemieślniczy miód i białe wino ze średnich wysokości.",
+  "desc": "Miejscowość w Dolinie Güímar nazywana „Miasteczkiem Muzyki” ze względu na długą tradycję orkiestr dętych i zespołów muzycznych. W górach nad nią leży wulkan Las Arenas, zwany też wulkanem Arafo, który wybuchł 2 lutego 1705 roku: ostatni z trzech wulkanów erupcji z lat 1704–1705.",
   "cat": "Miasteczko Muzyki · Południowy wschód"
  },
  "ciudad-rosario": {
@@ -256,7 +256,7 @@
   "cat": "Wioska Anagi · La Laguna"
  },
  "nucleo-taganana": {
-  "desc": "Miejscowość w zielonym sercu Anagi, dostępna krętą drogą wśród lasu wawrzynowego. Tradycyjne domy zawieszone na zboczu, tarasowe winnice i dwie pobliskie plaże: Almáciga i Benijo. Anaga jest rezerwatem biosfery UNESCO.",
+  "desc": "Miejscowość w zielonym sercu Anagi, dostępna krętą drogą wśród lasu wawrzynowego. Tradycyjne domy zawieszone na zboczu, tarasowe winnice i trzy pobliskie plaże: Roque de las Bodegas, Almáciga i Benijo. Anaga jest rezerwatem biosfery UNESCO.",
   "cat": "Wioska · Anaga UNESCO"
  },
  "nucleo-igueste-san-andres": {
@@ -300,7 +300,7 @@
   "cat": "Resort golfowy · San Miguel"
  },
  "nucleo-playa-san-juan": {
-  "desc": "Autentyczna wioska rybacka na zachodnim wybrzeżu. Bardzo popularny targ w środy. Mała plaża z czarnym piaskiem i spokojną wodą. Restauracje ze świeżą rybą w lokalnych cenach. Atmosfera w 100% kanaryjska, bez masowej turystyki.",
+  "desc": "Miejscowość na zachodnim wybrzeżu, w Guía de Isora, z portem i cechem rybackim. Plaża z ciemnym piaskiem i spokojną wodą jest osłonięta przez port i falochron. Promenada, długa na prawie 2 km, prowadzi obok pieca wapienniczego z XIX wieku i ma kawiarnie oraz restauracje z widokiem na morze. W środy rano odbywa się targ z produktami z okolicy.",
   "cat": "Wioska rybacka · Guía de Isora"
  },
  "nucleo-playa-paraiso": {

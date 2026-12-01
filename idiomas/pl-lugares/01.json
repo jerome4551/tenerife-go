@@ -8,7 +8,7 @@
   "cat": "Rezerwat biosfery · UNESCO"
  },
  "icod": {
-  "desc": "Najstarsze drzewo Wysp Kanaryjskich, ponad 800 lat. Miasteczko Icod i tradycyjne winiarnie.",
+  "desc": "Największe i najstarsze znane smocze drzewo (Dracaena draco), według szacunków ma ponad 800 lat. Pomnik narodowy. Miasteczko Icod i tradycyjne winiarnie.",
   "cat": "Drzewo stuletnie"
  },
  "montana-roja": {
@@ -16,7 +16,7 @@
   "cat": "Rezerwat przyrody · El Médano"
  },
  "acantilados-gigantes": {
-  "desc": "Najbardziej imponujące klify Hiszpanii, do 600 m wysokości. Najbardziej widowiskowo wyglądają od strony morza, z łodzi. Siedlisko delfinów i grindwali przez cały rok.",
+  "desc": "Ściany do 600 m wysokości, opadające pionowo do morza, należą do Parku Wiejskiego Teno. Ich wysokość najlepiej widać od strony morza, z łodzi. W tych wodach przez cały rok żyją butlonosy i grindwale.",
   "cat": "Klify · Zachód"
  },
  "bosque-esperanza": {
@@ -36,7 +36,7 @@
   "cat": "Punkt widokowy · Park narodowy"
  },
  "teresitas": {
-  "desc": "Najładniejsza plaża miejska na Teneryfie. Złoty piasek z Sahary, palmy i spokojna woda. Ratownicy Czerwonego Krzyża przez cały rok.",
+  "desc": "Wielka plaża Santa Cruz, przy wiosce San Andrés: około 1,3 km złocistego piasku przywiezionego z Sahary, otwarta w 1973 roku. Palmy i spokojna woda za falochronem. Ratowników zapewnia Czerwony Krzyż.",
   "cat": "Plaża ikoniczna",
   "aviso": "Dojazd drogą TF-11 z Santa Cruz. Autobus 910 co 10-15 min w godzinach szczytu: pierwszy około 5:00, ostatni około 23:00."
  },
@@ -49,7 +49,7 @@
   "cat": "Plaża dzika · Anaga"
  },
  "el-medano": {
-  "desc": "Europejska stolica windsurfingu i kitesurfingu. Długa plaża ze stałym wiatrem i Montaña Roja. W niektórych oficjalnych rejestrach występuje też jako Playa de Leocadio Machado.",
+  "desc": "Jedno z wielkich miejsc windsurfingu i kitesurfingu: według Turismo de Tenerife wiatr wieje tu około 300 dni w roku. Długa piaszczysta plaża przy miasteczku, z Montaña Roja w tle. W niektórych oficjalnych rejestrach figuruje też jako Playa de Leocadio Machado.",
   "cat": "Plaża windsurfingowa · Granadilla"
  },
  "bollullo": {
@@ -73,7 +73,7 @@
   "cat": "Wioska rybacka · Guía de Isora"
  },
  "alcala": {
-  "desc": "Mała zatoczka z czarnym piaskiem i bardzo przejrzystą wodą. Autentyczna wioska rybacka. Bez tłumów i bez ratowników.",
+  "desc": "Mała miejska zatoczka z szarym piaskiem i lapillami, obok pomostu łodzi rybackich w Alcalá, w Guía de Isora. O zachodzie słońca na horyzoncie widać La Gomerę. Promenadą dojdzie się do naturalnych basenów La Jaquita.",
   "cat": "Zatoczka lokalna · Guía de Isora"
  },
  "abama": {
@@ -81,7 +81,7 @@
   "cat": "Plaża ekskluzywna · Południe"
  },
  "arena": {
-  "desc": "Plaża z drobnym czarnym piaskiem w centrum Puerto de Santiago, 140 m długości i około 40 szerokości. Błękitna Flaga od dziesięcioleci. Jedna z najmniej wietrznych i najcieplejszych stref wyspy, osłonięta od pasatu. ⚠️ Ale jest otwarta na pełne morze: występują prądy i falowanie od umiarkowanego do silnego, ze znacznym cofaniem. Kąpać się ostrożnie i zawsze stosować się do flagi ratownika. Stanowiska ratownicze, prysznice, myjki do stóp, toalety i wypożyczalnia leżaków. Rampy i drewniane pomosty dla wózków inwalidzkich i dziecięcych. Widoki na La Gomerę i Klify Los Gigantes. Przystanek autobusowy La Arena (7232) przy samej plaży. Linia 477 bezpośrednio z Costa Adeje rusza około 5:30, a ostatni powrót z Los Gigantes odjeżdża około 20:40.",
+  "desc": "Plaża z drobnym czarnym piaskiem w centrum Puerto de Santiago, 140 m długości i około 40 szerokości. Według Turismo de Tenerife na tym wybrzeżu przez dużą część roku przeważają łagodne temperatury i słońce. ⚠️ Ale jest otwarta na pełne morze: występują prądy i falowanie od umiarkowanego do silnego, ze znacznym cofaniem. Kąpać się ostrożnie i zawsze stosować się do flagi ratownika. Stanowiska ratownicze, prysznice, myjki do stóp, toalety i wypożyczalnia leżaków. Rampy i drewniane pomosty dla wózków inwalidzkich i dziecięcych. Widoki na La Gomerę i Klify Los Gigantes. Przystanek autobusowy La Arena (7232) przy samej plaży. Linia 477 bezpośrednio z Costa Adeje rusza około 5:30, a ostatni powrót z Los Gigantes odjeżdża około 20:40.",
   "cat": "Czarny piasek · Puerto Santiago"
  },
  "playa-socorro": {
@@ -150,7 +150,7 @@
   "cat": "Astronomia"
  },
  "roques-garcia": {
-  "desc": "Najczęściej odwiedzana trasa Parku Narodowego Teide. Pętla 3,5 km, 2 godziny, łatwa z kilkoma podbiegami. Start przy Paradorze. Okrąża spektakularne Roques de García (słynny „Roque Cinchado” widniał na dawnych banknotach 1000 peset). Widoki na Teide, kalderę i punkt widokowy na Llano de Ucanca. Autobusy 348/342. Duży bezpłatny parking.",
+  "desc": "Pętla, która zaczyna się przy punkcie widokowym La Ruleta, najczęściej odwiedzanym w Parku Narodowym Teide, obok Paradoru: 3,5 km, 2 godziny, łatwa z kilkoma podbiegami. Okrąża spektakularne Roques de García (słynny „Roque Cinchado” widniał na dawnych banknotach 1000 peset). Widoki na Teide, kalderę i Llano de Ucanca. Autobusy 348/342.",
   "cat": "Wulkaniczny"
  },
  "montana-blanca": {
@@ -338,7 +338,7 @@
   "cat": "Golf · 9 dołków · Par 33 · Costa Adeje · Południe"
  },
  "mirador-pico-ingles": {
-  "desc": "Najbardziej imponujący punkt widokowy Anagi, na 980 m. Widok 360° na całą wyspę, północ i ocean. Często ponad chmurami. Dojazd samochodem drogą TF-12.",
+  "desc": "Punkt widokowy Anagi, na 980 m. Widok 360° na całą wyspę, północ i ocean. Często ponad chmurami. Dojazd samochodem drogą TF-12.",
   "cat": "Punkt widokowy 360° · Anaga"
  },
  "candelaria": {
@@ -394,7 +394,7 @@
   "cat": "Punkt widokowy · Stacja kolejki"
  },
  "mirador-punta-homem": {
-  "desc": "Centrum dla zwiedzających Anagi. Spektakularny punkt widokowy na morze i las wawrzynowy.",
+  "desc": "Centrum dla zwiedzających Anagi. Punkt widokowy w środku lasu wawrzynowego z widokiem na Vega Lagunera, miasto La Laguna, a w pogodne dni na Teide.",
   "cat": "Punkt widokowy · Anaga"
  },
  "mirador-maska": {

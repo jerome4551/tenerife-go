@@ -24,7 +24,8 @@
   },
   "romería: el texto la explica a continuacion («su romería, la fiesta en su honor») o pregunta que es": {
    "todos": ["romería@faq cul-07.a", "romería@faq cul-08.l", "romería@faq exc-10.a",
-             "ромерия@faq cul-07.a", "ромерия@faq cul-08.l", "ромерия@faq exc-10.a"]
+             "ромерия@faq cul-07.a", "ромерия@faq cul-08.l", "ромерия@faq exc-10.a",
+             "romería@lugar ciudad-tegueste.desc"]
   },
   "historia guanche: «mencey» era el rey y «menceyato» su reino, y el texto lo dice entre parentesis": {
    "todos": ["menceyes", "menceyato", "menceyatos"]
@@ -78,17 +79,13 @@
    "bg": ["dead@es:(dead hang)", "hang@es:(dead hang)", "toes@es:(toes to bar)", "bar@es:(toes to bar)", "hollow@es:(hollow hold)", "hold@es:(hollow hold)",
           "dead@es:(dead bug)", "bug@es:(dead bug)", "bird@es:(bird dog)", "dog@es:(bird dog)", "mountain@es:(mountain climber)", "climber@es:(mountain climber)"]
   },
-  "en chino, la palabra castellana entre parentesis DESPUES de traducirla, para reconocerla en los carteles": {
-   "zh": ["malpaís", "baile@es:baile mago", "mago@es:baile mago"],
-   "zht": ["malpaís", "baile@es:baile mago", "mago@es:baile mago"]
-  },
   "en rumano, la palabra castellana entre parentesis DESPUES de traducirla, para reconocerla en los carteles y en la carta: «bolovani rotunjiți (callaos)», «breaslă a pescarilor (cofradía)», «câmp de lavă (malpaís)» (las fichas de los bloques 5 a 8 del rumano y una respuesta del asistente del mapa). Cada una en su texto, para seguir mirando esa palabra en lo demas (el interruptor del rumano, 2026)": {
    "ro": ["fayal-brezal@lugar sendero-teno-baracan.desc", "fayal-brezal@lugar ar-las-lagunetas.desc", "tizón@lugar malpais-guimar.desc",
           "tizón@lugar lajiales-fasnia.desc", "picón@lugar montana-taco.desc", "picón@lugar ar-arenas-negras.desc",
           "piña@lugar guachinche-corujera.desc", "morcilla@lugar guachinche-el-patio.desc", "cofradía@lugar puertito-tajao.desc",
           "cofradía@lugar puertito-san-andres-norte.desc", "cofradía@lugar pesca-los-abrigos.desc", "halcón@lugar escal-guaria.desc",
-          "medianías@lugar bici-circular-santa-cruz.desc", "malpaís@lugar faro-abona.desc", "malpaís@lugar ciudad-arico.desc",
-          "charangas@lugar ciudad-arafo.desc", "mercadillo@lugar nucleo-las-galletas.desc", "mercadillo@lugar nucleo-playa-san-juan.desc",
+          "medianías@lugar bici-circular-santa-cruz.desc", "malpaís@lugar faro-abona.desc",
+          "mercadillo@lugar nucleo-las-galletas.desc",
           "callaos@lugar playa-callao-arona.desc", "callaos@lugar playa-las-bajas.desc", "monteverde@lugar mir-la-jardina.desc",
           "parrandas@faq cul-08.a"]
   },
@@ -152,6 +149,18 @@
    "zh": ["guagua@es:se le dice «guagua»"],
    "zht": ["guagua@es:se le dice «guagua»"],
    "bg": ["guagua@es:se le dice «guagua»"]
+  },
+  "nota 92 · majanos: el nombre canario de los montones de piedra que los agricultores levantaban al despejar sus tierras; es lo que son las Piramides de Guimar, y el texto lo explica a continuacion": {
+   "todos": ["majanos@lugar piramides-guimar.desc", "маханос@lugar piramides-guimar.desc"]
+  },
+  "nota 92 · el nombre cientifico, en latin y el mismo en todos los idiomas: el drago, Dracaena draco": {
+   "todos": ["draco@lugar icod.desc"]
+  },
+  "nota 92 · el nombre de la red, Los Pueblos mas Bonitos de España, entre parentesis detras de su traduccion: es el que se lee en el cartel del pueblo": {
+   "todos": ["más@lugar ciudad-garachico.desc", "Pueblos@lugar ciudad-garachico.desc"]
+  },
+  "nota 92 · nombre de sitio: la Vega Lagunera, la vega de La Laguna (el aleman escribe con mayuscula todos los sustantivos y por eso no se le reconoce como nombre)": {
+   "de": ["Lagunera@lugar mirador-punta-homem.desc"]
   }
  },
  "frases": {

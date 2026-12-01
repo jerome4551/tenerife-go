@@ -230,9 +230,9 @@
   {
    "tabla": "places",
    "clave": "roque-bodegas.desc",
-   "es": "Playa salvaje de arena negra y grava en Anaga, muy cerca de Benijo. Roques imponentes saliendo del mar y olas rompiendo con fuerza. Sin servicios ni socorrismo: naturaleza pura.",
+   "es": "Playa de arena negra y grava en Anaga, muy cerca de Benijo: la mayor y más concurrida de Taganana. Roques imponentes saliendo del mar y olas rompiendo con fuerza. Bares y restaurantes junto a la playa; socorrismo solo en verano.",
    "forma": "texto",
-   "ro": "Plajă sălbatică cu nisip negru și pietriș în Anaga, foarte aproape de Benijo. Stânci impunătoare care ies din mare și valuri care se sparg cu putere. Fără servicii și fără salvamari: natură în stare pură."
+   "ro": "Plajă cu nisip negru și pietriș în Anaga, foarte aproape de Benijo: cea mai mare și mai frecventată din Taganana. Stânci impunătoare care ies din mare și valuri care se sparg cu putere. Baruri și restaurante lângă plajă; salvamari doar vara."
   },
   {
    "tabla": "places",

@@ -300,9 +300,9 @@
   {
    "tabla": "places",
    "clave": "casa-del-vino-sauzal.desc",
-   "es": "Museo del Vino de Tenerife en una casa rural del siglo XVII en El Sauzal. Cubre todas las denominaciones de origen de la isla: Tacoronte-Acentejo, Valle de La Orotava, Ycoden-Daute-Isora, Abona y Valle de Güímar. Cata de vinos y quesos locales a precio reducido. Restaurante con vistas al Teide. Conciertos clásicos en el patio en verano (julio-agosto, martes alternos 20:30h). Adyacente Casa de la Miel. Acceso: bien señalizado desde la salida El Sauzal de la TF-5. Guaguas 101 y 104 desde Puerto de la Cruz y Santa Cruz.",
+   "es": "La Casa del Vino, en una hacienda canaria del siglo XVII en El Sauzal, dedicada a los vinos y productos de Tenerife. En su sala de catas se prueban vinos de las cinco denominaciones de origen de la isla (Tacoronte-Acentejo, Valle de La Orotava, Ycoden-Daute-Isora, Abona y Valle de Güímar), con miel, quesos y otros productos de la isla. Tiene restaurante, tienda y aparcamiento, y al lado está la Casa de la Miel.",
    "forma": "texto",
-   "ro": "Muzeul vinului din Tenerife, într-o casă rurală din secolul al XVII-lea, în El Sauzal. Cuprinde toate denumirile de origine ale insulei: Tacoronte-Acentejo, Valle de La Orotava, Ycoden-Daute-Isora, Abona și Valle de Güímar. Degustare de vinuri și brânzeturi locale, la preț redus. Restaurant cu priveliște spre Teide. Concerte de muzică clasică în curtea interioară, vara (iulie-august, o dată la două marți, la 20:30). Alături se află Casa de la Miel („Casa mierii”). Acces: bine semnalizat de la ieșirea El Sauzal de pe TF-5. Autobuzele 101 și 104, din Puerto de la Cruz și din Santa Cruz."
+   "ro": "Casa Vinului, într-o hacienda canariană din secolul al XVII-lea, în El Sauzal, dedicată vinurilor și produselor din Tenerife. În sala de degustare se gustă vinuri din cele cinci denumiri de origine ale insulei (Tacoronte-Acentejo, Valle de La Orotava, Ycoden-Daute-Isora, Abona și Valle de Güímar), cu miere, brânzeturi și alte produse locale. Are restaurant, magazin și parcare, iar alături se află Casa Mierii."
   },
   {
    "tabla": "places",
@@ -1294,9 +1294,9 @@
   {
    "tabla": "places",
    "clave": "casa-carta-valle-guerra.desc",
-   "es": "Casa señorial del siglo XVII, hoy una de las dos sedes del Museo de Historia y Antropología de Tenerife. Arquitectura colonial canaria única. Colecciones de vida rural, trajes y utensilios históricos.",
+   "es": "Casa señorial canaria del siglo XVIII en Valle de Guerra, hoy una de las dos sedes del Museo de Historia y Antropología de Tenerife. Lleva el nombre del capitán Matías Rodríguez Carta, que la compró en 1726, y abrió como museo en 1987. En sus salas se ven trajes tradicionales y piezas de la cultura popular canaria.",
    "forma": "texto",
-   "ro": "Conac din secolul al XVII-lea, astăzi unul dintre cele două sedii ale Muzeului de Istorie și Antropologie din Tenerife. Arhitectură colonială canariană unică. Colecții despre viața rurală, costume și ustensile istorice."
+   "ro": "Conac canarian din secolul al XVIII-lea, în Valle de Guerra, azi unul dintre cele două sedii ale Muzeului de Istorie și Antropologie din Tenerife. Poartă numele căpitanului Matías Rodríguez Carta, care l-a cumpărat în 1726, iar ca muzeu s-a deschis în 1987. În sălile lui se văd costume tradiționale și obiecte din cultura populară canariană."
   },
   {
    "tabla": "places",
