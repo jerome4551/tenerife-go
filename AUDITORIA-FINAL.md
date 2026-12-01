@@ -11667,7 +11667,7 @@ dos veces sin colgarse: sobre `main` publicado y sobre este árbol, 1.210 pases 
 ficheros del entrenador son los de `main`, byte a byte: el cuelgue es de la prueba, de vez en cuando, y queda en cola
 darle a ella misma ese tope por vídeo, para que diga cuál se quedó parado en vez de parar la auditoría. Del resto:
 158.167 textos leídos en el registro, cada idioma uno por uno; 2.361 nombres propios en cirílico y ninguna variante
-sospechosa; 61 tablas y 3.980 filas, y 6.184 filas dentro y fuera del fuente; «Organice su día», 32 de 32; `app/www/`,
+sospechosa; 61 tablas y 3.980 filas, y 6.184 filas dentro y fuera del fuente; avisos de AEMET, 32 de 32; `app/www/`,
 255 ficheros.
 
 ## Los gimnasios del noroeste y del oeste (bloque 4d, nota 68): cinco, y RoyalFit a la espera (26 de noviembre)
@@ -11700,7 +11700,7 @@ resto. Sola, sobre este árbol, con la copia de la prueba que apunta cada vídeo
 repositorio), pasó entera sin colgarse: 1.210 pases y 88 controles en verde, como en el 4c sobre `main` y sobre su
 árbol (la prueba que le pone ese tope por vídeo a ella misma sigue en cola). Del resto: 158.277 textos leídos en el
 registro, cada idioma uno por uno; 2.361 nombres propios en cirílico y ninguna variante sospechosa; 61 tablas y 3.980
-filas, y 6.194 filas dentro y fuera del fuente; «Organice su día», 32 de 32; `app/www/`, 255 ficheros.
+filas, y 6.194 filas dentro y fuera del fuente; avisos de AEMET, 32 de 32; `app/www/`, 255 ficheros.
 
 ## Lo publicado el 27 de noviembre (4e, 5a y 5b), verificado, y Fitness work fuera (28 de noviembre)
 
@@ -11733,7 +11733,7 @@ en francés): sola, 287 de 287. Y `auditar_entrenador.js`, otra vez parado en el
 copia que apunta cada vídeo y le da 3 minutos (fuera del repositorio), pasó entera sin colgarse: 1.210 pases y 88
 controles en verde (la prueba que le pone ese tope por vídeo a ella misma sigue en cola). Del resto: 159.000 textos
 leídos en el registro; 2.362 nombres propios en cirílico y ninguna variante sospechosa; 61 tablas y 3.980 filas, y
-6.257 filas dentro y fuera del fuente; «Organice su día», 32 de 32; `app/www/`, 255 ficheros.
+6.257 filas dentro y fuera del fuente; avisos de AEMET, 32 de 32; `app/www/`, 255 ficheros.
 
 ## El combate del norte (bloque 5c, nota 74) y el terrero de Tegueste con el punto del censo (28 de noviembre)
 
@@ -11779,7 +11779,7 @@ Tierra), igual en `main`, y en cola. Y `auditar_entrenador.js`, otra vez parado 
 resto. Sola, sobre este árbol, con la copia que apunta cada vídeo y le da 3 minutos (fuera del repositorio), pasó
 entera sin colgarse: 1.210 pases y 88 controles en verde (la prueba que le pone ese tope por vídeo a ella misma sigue
 en cola). Del resto: 159.220 textos leídos en el registro; 2.362 nombres propios en cirílico y ninguna variante
-sospechosa; 61 tablas y 3.980 filas, y 6.277 filas dentro y fuera del fuente; «Organice su día», 32 de 32; el «Pase de
+sospechosa; 61 tablas y 3.980 filas, y 6.277 filas dentro y fuera del fuente; avisos de AEMET, 32 de 32; el «Pase de
 viaje», 287 de 287; `app/www/`, 255 ficheros.
 
 ## Jérôme, notas 69 y 77: el bloque 18 (638 con vídeo), las dos patadas y doce vídeos corregidos (28 de noviembre)
@@ -11824,7 +11824,7 @@ mano y la auditoría siguió con el resto. Sola, sobre este árbol, con la copia
 (fuera del repositorio), pasó entera sin colgarse: los 638 vídeos, en castellano y en otro idioma (1.276 pases y
 1.143.979 cuadros), y los 88 controles en verde (la prueba que le pone ese tope por vídeo a ella misma sigue en cola).
 Del resto: 159.220 textos leídos en el registro; 2.362 nombres propios en cirílico y ninguna variante sospechosa; 61
-tablas y 3.980 filas, y 6.277 filas dentro y fuera del fuente; «Organice su día», 32 de 32; el «Pase de viaje», 287 de
+tablas y 3.980 filas, y 6.277 filas dentro y fuera del fuente; avisos de AEMET, 32 de 32; el «Pase de viaje», 287 de
 287; `app/www/`, 256 ficheros.
 
 **Lo que no está comprobado**, como dice la nota: nada en un teléfono de verdad; los pies contra las máquinas, la
@@ -11876,7 +11876,7 @@ paró a mano y la auditoría siguió con el resto. Sola, sobre este árbol, con 
 minutos (fuera del repositorio), pasó entera sin colgarse: los 673 vídeos, en castellano y en otro idioma (1.346 pases
 y 1.210.498 cuadros, lo que da la nota), y los 88 controles en verde (la prueba que le pone ese tope por vídeo a ella
 misma sigue en cola). Del resto: 159.220 textos leídos en el registro; 2.362 nombres propios en cirílico y ninguna
-variante sospechosa; 61 tablas y 3.980 filas, y 6.277 filas dentro y fuera del fuente; «Organice su día», 32 de 32; el
+variante sospechosa; 61 tablas y 3.980 filas, y 6.277 filas dentro y fuera del fuente; avisos de AEMET, 32 de 32; el
 «Pase de viaje», 287 de 287; `app/www/`, 257 ficheros.
 
 **Lo que no está comprobado**, como dice la nota: nada en un teléfono de verdad; lo que no se sabe medir (la ropa y el
@@ -11919,7 +11919,7 @@ mano y la auditoría siguió con el resto. Sola, sobre este árbol, con la copia
 88 controles en verde (la primera vez la cortó un reinicio de la máquina a las 05:25; la copia, que se había quedado
 en `tools/`, se quitó antes de repetirla). Del resto: 1055 lugares en el código, en el resumen y en lo que se lee, 71
 con alias; 159.264 textos leídos en el registro; 2.362 nombres propios en cirílico y ninguna variante sospechosa; 61
-tablas y 3.980 filas, y 6.281 filas dentro y fuera del fuente; «Organice su día», 32 de 32; el «Pase de viaje», 287 de
+tablas y 3.980 filas, y 6.281 filas dentro y fuera del fuente; avisos de AEMET, 32 de 32; el «Pase de viaje», 287 de
 287; `app/www/`, 257 ficheros.
 
 ## Las categorías de la App Store, con el identificador de la API (29 de noviembre)
@@ -11947,7 +11947,7 @@ siguió. Sola, con la copia que apunta cada vídeo y le da 3 minutos (fuera del 
 los 88 controles en verde (la primera vez la cortó, ya en la última parte y con los 673 vídeos en verde, el tope de 70
 minutos de esa copia; con 120, acabó en 72). Del resto: «copyright y categorias (TRAVEL y NAVIGATION…)» y «categoria
 TRAVEL (secundaria NAVIGATION)» en verde; 159.264 textos leídos en el registro; 61 tablas y 3.980 filas, y 6.281 filas
-dentro y fuera del fuente; «Organice su día», 32 de 32; el «Pase de viaje», 287 de 287; `app/www/`, 257 ficheros.
+dentro y fuera del fuente; avisos de AEMET, 32 de 32; el «Pase de viaje», 287 de 287; `app/www/`, 257 ficheros.
 
 ## Los dos rojos de siempre: la ISS del 2 de diciembre y el entrenador, que no se colgaba (29 de noviembre)
 
@@ -11988,7 +11988,7 @@ cielo, 311 de 311. `auditar_entrenador.js`, en la copia que apunta cada vídeo y
 página con el depurador y dice dónde está (fuera del repositorio): ninguno tardó; 1.346 pases y los 88 controles en
 verde. Y la prueba tal cual, sola sobre el mismo árbol (e4): 88 controles en verde, en 71 minutos y sin nada que la
 pare. Del resto: 159.264 textos leídos en el registro; 2.362 nombres propios en cirílico y ninguna variante
-sospechosa; 61 tablas y 3.980 filas, y 6.281 filas dentro y fuera del fuente; «Organice su día», 32 de 32; el «Pase de
+sospechosa; 61 tablas y 3.980 filas, y 6.281 filas dentro y fuera del fuente; avisos de AEMET, 32 de 32; el «Pase de
 viaje», 287 de 287; `app/www/`, 257 ficheros.
 
 ## Jérôme, nota 79: el bloque 20 (707 con vídeo) y seis vídeos en que un brazo atravesaba al otro (29 de noviembre)
@@ -12030,8 +12030,8 @@ tándem, con un pie delante y después con el otro.
 ninguna prueba (el vigilante solo avisaba, y no tuvo que hacerlo). `auditar_entrenador.js`, los 88 controles en verde:
 los 707 vídeos, en castellano y en otro idioma (1.414 pases y 1.265.855 cuadros, lo que da la nota);
 `probar_cuerpo.js`, 879; el cielo, 311 de 311. Del resto: 159.264 textos leídos en el registro; 2.362 nombres propios
-en cirílico y ninguna variante sospechosa; 61 tablas y 3.980 filas, y 6.281 filas dentro y fuera del fuente; «Organice
-su día», 32 de 32; el «Pase de viaje», 287 de 287; `app/www/`, 257 ficheros. Los tres rojos que la nota da también en
+en cirílico y ninguna variante sospechosa; 61 tablas y 3.980 filas, y 6.281 filas dentro y fuera del fuente; avisos de
+AEMET, 32 de 32; el «Pase de viaje», 287 de 287; `app/www/`, 257 ficheros. Los tres rojos que la nota da también en
 `main` sin el parche (`auditar_arranque.js`, `auditar_sin_traducir.js` y el paso de la ISS de `auditar_cielo.js`):
 aquí, los dos primeros salen en verde en las auditorías enteras, y el del cielo se arregló en la entrada anterior.
 
@@ -12098,7 +12098,7 @@ corregida…»), no siempre salía igual: aquí ha salido en verde en las seis a
 el arreglo del cielo las tres últimas y los controles tras cada rebase dan 311 de 311. `auditar_arranque.js` (0 textos
 distintos al arrancar) y `auditar_sin_traducir.js` (0 en la interfaz), en verde. Del resto: 159.264 textos leídos en
 el registro; 2.362 nombres propios en cirílico y ninguna variante sospechosa; 61 tablas y 3.980 filas, y 6.281 filas
-dentro y fuera del fuente; «Organice su día», 32 de 32; el «Pase de viaje», 287 de 287; `app/www/`, 258 ficheros (uno
+dentro y fuera del fuente; avisos de AEMET, 32 de 32; el «Pase de viaje», 287 de 287; `app/www/`, 258 ficheros (uno
 más: el trozo nuevo).
 
 **Lo que no está comprobado**, como dice la nota: nada en un teléfono de verdad; lo que no se sabe medir solo se ha
@@ -12148,7 +12148,7 @@ fuera de tierra), `zonas_lugares.py --comprobar`, `auditar_municipio.js`, `munic
 verde, y `REVISION-LUGARES.md`, rehecho. Del resto: 1062 lugares en el código, en el resumen y en lo que se lee, 74
 con alias (en polaco, con un filtro puesto, «Pokazano 73 z 1062 miejsc»); 159.418 textos leídos en el registro; 2.362
 nombres propios en cirílico y ninguna variante sospechosa; 61 tablas y 3.980 filas, y 6.295 filas dentro y fuera del
-fuente; el cielo, 311 de 311; «Su cuerpo», 879; el entrenador, 89 con los 738 vídeos; «Organice su día», 32 de 32; el
+fuente; el cielo, 311 de 311; «Su cuerpo», 879; el entrenador, 89 con los 738 vídeos; avisos de AEMET, 32 de 32; el
 «Pase de viaje», 287 de 287; `app/www/`, 258 ficheros.
 
 **Lo que queda.** El terrero de El Escobonal, con el censo del Cabildo o con su marcador. El censo (datos.tenerife.es)
