@@ -1054,6 +1054,34 @@
   "terrero-benildofrias-fasnia": {
    "fecha": "2026-11-29",
    "fuente": "Marcador de Jerome en Google Maps, captura del 29-11-2026 (28.2352883, -16.4393429; «Cerca de Consultorio Local Fasnia, Fasnia»; «Dirección cercana: Campo de Lucha \"Benildo Frías\", C. Emiliano Diaz Castro, 32, 38570 Fasnia»); en OpenStreetMap no está; el nombre, el de eldiario.es («el terrero Benildo Frías de Fasnia», junio de 2026)"
+  },
+  "deporte-parque-granja": {
+   "fecha": "2026-12-01",
+   "fuente": "Cabildo de Tenerife, datos abiertos: «Centros deportivos y de ocio en Tenerife» (CC BY; el portal lo da actualizado el 31-05-2026; leído el 01-12-2026): «Parque calistenia», Parque La Granja, s/n, 38007 Santa Cruz de Tenerife (28.46235418, -16.2655509; dado de alta el 23-10-2023). El marcador de Jerome en Google Maps, captura del 30-11-2026 (28.4623310, -16.2655129) queda a 4 m; el punto que tenía la ficha (28.4631, -16.2653, de mayo, sin fuente), a 86 m"
+  },
+  "deporte-sc-plaza-espana": {
+   "fecha": "2026-12-01",
+   "fuente": "Cabildo de Tenerife, datos abiertos: «Centros deportivos y de ocio en Tenerife» (CC BY; el portal lo da actualizado el 31-05-2026; leído el 01-12-2026): «Parque calistenia», Avenida Marítima, s/n, 38003 Santa Cruz de Tenerife, referencia «Plaza Cabildo de Tenerife» (28.46597559, -16.24628699; dado de alta el 23-10-2023). El punto que tenía la ficha (28.4674, -16.2502, de mayo, sin fuente) quedaba a 414 m"
+  },
+  "calistenia-lasindias-sct": {
+   "fecha": "2026-12-01",
+   "fuente": "Cabildo de Tenerife, datos abiertos: «Centros deportivos y de ocio en Tenerife» (CC BY; el portal lo da actualizado el 31-05-2026; leído el 01-12-2026): «Parque calistenia», Parque Las Indias, s/n, 38008 Santa Cruz de Tenerife (28.46802532, -16.27185945; dado de alta el 23-10-2023)"
+  },
+  "calistenia-taco-laguna": {
+   "fecha": "2026-12-01",
+   "fuente": "Cabildo de Tenerife, datos abiertos: «Centros deportivos y de ocio en Tenerife» (CC BY; el portal lo da actualizado el 31-05-2026; leído el 01-12-2026): «Parque calistenia», Calle El Cristo, 26, 38108 La Laguna, referencia «Parque Las Torres de Taco» (28.45413962, -16.29473149; dado de alta el 23-10-2023); en OpenStreetMap cae dentro del parque. El Ayuntamiento lo inauguró en julio de 2023 en el Complejo Deportivo Parque Las Torres de Taco (Diario de Avisos: «La Laguna inaugura un parque de calistenia en el complejo deportivo de Taco»). El marcador de Jerome en Google Maps, captura del 30-11-2026 (28.4534106, -16.2948928; «Dirección cercana: Compejo Deportivo Parque Las Torres, 38108 La Laguna») queda a 83 m, en una pista del complejo"
+  },
+  "calistenia-elpaso-laguna": {
+   "fecha": "2026-11-30",
+   "fuente": "Marcador de Jerome en Google Maps, captura del 30-11-2026 (28.4556818, -16.3029646; «Dirección cercana: Parque de barras calistenia El Paso, Av. el Paso, 56, 38108 La Laguna»); no está en el fichero del Cabildo ni en OpenStreetMap; en OpenStreetMap, el marcador cae dentro de un parque"
+  },
+  "calistenia-zamorano-tegueste": {
+   "fecha": "2026-12-01",
+   "fuente": "Cabildo de Tenerife, datos abiertos: «Centros deportivos y de ocio en Tenerife» (CC BY; el portal lo da actualizado el 31-05-2026; leído el 01-12-2026): «Parque calistenia», Carretera General TF-13, s/n, 38280 Tegueste (28.52061381, -16.33515593; dado de alta el 23-10-2023); en OpenStreetMap cae dentro de un parque, junto a la carretera de La Laguna a Punta del Hidalgo"
+  },
+  "calistenia-lasrosas-rosario": {
+   "fecha": "2026-11-30",
+   "fuente": "Marcador de Jerome en Google Maps, captura del 30-11-2026 (28.4395461, -16.3702961; «Cerca de Centro integral de Formación y Empleo Lomo Pelado, La Esperanza»; «Dirección cercana: Parque Juvenil de Las Rosas, Calle Ronda, 6, 38290 La Esperanza»); no está en el fichero del Cabildo; en OpenStreetMap, el marcador cae dentro de una zona de juegos"
   }
  },
  "areas": {

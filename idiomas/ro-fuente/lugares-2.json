@@ -1993,34 +1993,6 @@
   },
   {
    "tabla": "places",
-   "clave": "deporte-garcia-sanabria.desc",
-   "es": "El parque urbano más grande del centro de Santa Cruz (67.230 m²) cuenta con una zona de fitness al aire libre con máquinas de calistenia municipales, zona de corredores y amplio espacio para hacer deporte. Totalmente gratuito. Acceso libre todo el día. Muy usado por residentes locales para running matutino y ejercicio diario.",
-   "forma": "texto",
-   "ro": "Cel mai mare parc urban din centrul orașului Santa Cruz (67.230 m²) are o zonă de fitness în aer liber, cu aparate de calistenie ale primăriei, o zonă pentru alergători și mult spațiu pentru sport. Complet gratuit. Acces liber toată ziua. Foarte folosit de localnici pentru alergatul de dimineață și pentru exercițiile zilnice."
-  },
-  {
-   "tabla": "places",
-   "clave": "deporte-garcia-sanabria.cat",
-   "es": "Fitness · Parque · Santa Cruz",
-   "forma": "texto",
-   "ro": "Fitness · Parc · Santa Cruz"
-  },
-  {
-   "tabla": "places",
-   "clave": "deporte-parque-granja.desc",
-   "es": "Gran parque urbano de Santa Cruz con circuito de running bien definido entre palmeras y zonas verdes. Zona de calistenia con barras y paralelas instaladas por el Ayuntamiento. Anfiteatro y espacios abiertos para ejercicios en grupo. Acceso libre y gratuito. Muy frecuentado por deportistas locales al amanecer y al atardecer.",
-   "forma": "texto",
-   "ro": "Mare parc urban din Santa Cruz, cu un circuit de alergare bine delimitat printre palmieri și spații verzi. Zonă de calistenie cu bare și paralele montate de primărie. Amfiteatru și spații deschise pentru exerciții în grup. Acces liber și gratuit. Foarte frecventat de sportivii din zonă în zori și la apus."
-  },
-  {
-   "tabla": "places",
-   "clave": "deporte-parque-granja.cat",
-   "es": "Running · Calistenia · Santa Cruz",
-   "forma": "texto",
-   "ro": "Alergare · Calistenie · Santa Cruz"
-  },
-  {
-   "tabla": "places",
    "clave": "deporte-rambla-sc.desc",
    "es": "El paseo más emblemático de Santa Cruz para hacer running: 2,5 km de boulevard arbolado con carril diferenciado para corredores, ciclistas y peatones. Jalonado de esculturas y jardines. Gratuito y accesible todo el día. Uno de los recorridos urbanos más agradables de Canarias para ejercicio al aire libre, incluso en verano gracias a la sombra de los árboles.",
    "forma": "texto",
@@ -2119,20 +2091,6 @@
   },
   {
    "tabla": "places",
-   "clave": "deporte-laguna-parque-avenidas.desc",
-   "es": "El municipio de La Laguna, Patrimonio de la Humanidad, cuenta con zona de fitness y calistenia al aire libre en el Parque Las Avenidas y áreas cercanas. Instalaciones municipales gratuitas con barras, máquinas de ejercicio exterior y espacio para entrenamiento funcional. Muy usado por universitarios de la ULL. Acceso libre todo el día.",
-   "forma": "texto",
-   "ro": "Municipalitatea La Laguna, inclusă în Patrimoniul Mondial UNESCO, are o zonă de fitness și calistenie în aer liber în Parque Las Avenidas și în zonele din apropiere. Dotări municipale gratuite, cu bare, aparate pentru exerciții în aer liber și spațiu pentru antrenament funcțional. Foarte folosit de studenții de la ULL. Acces liber toată ziua."
-  },
-  {
-   "tabla": "places",
-   "clave": "deporte-laguna-parque-avenidas.cat",
-   "es": "Fitness · Calistenia · La Laguna",
-   "forma": "texto",
-   "ro": "Fitness · Calistenie · La Laguna"
-  },
-  {
-   "tabla": "places",
    "clave": "deporte-candelaria-paseo.desc",
    "es": "El paseo marítimo de Candelaria incluye zona de calistenia outdoor y carril de running junto al mar con vistas a la Basílica de la Virgen de Candelaria. Barras instaladas por el ayuntamiento. Totalmente gratuito. El entorno es espectacular: arena volcánica negra, estatuas de los guanches y el mar del Atlántico. Ideal para una sesión de deporte con historia y paisaje.",
    "forma": "texto",
@@ -2200,48 +2158,6 @@
    "es": "Street Workout · WSWCF · Los Realejos",
    "forma": "texto",
    "ro": "Street Workout · WSWCF · Los Realejos"
-  },
-  {
-   "tabla": "places",
-   "clave": "deporte-sc-tenerife-barmania.desc",
-   "es": "Parque de calistenia 'Barmanía Park' en Santa Cruz de Tenerife. Amplio y verde, con sombra natural. Barras de dominadas, paralelas y equipamiento de street workout. Fuente cercana. Punto de encuentro para entrenamiento en grupo. Nivel intermedio. Gratuito y al aire libre. Muy frecuentado por la comunidad local de calistenia de Tenerife.",
-   "forma": "texto",
-   "ro": "Parcul de calistenie „Barmanía Park” din Santa Cruz de Tenerife. Spațios și verde, cu umbră naturală. Bare de tracțiuni, paralele și echipamente de street workout. Cișmea în apropiere. Punct de întâlnire pentru antrenamente în grup. Nivel intermediar. Gratuit și în aer liber. Foarte frecventat de comunitatea locală de calistenie din Tenerife."
-  },
-  {
-   "tabla": "places",
-   "clave": "deporte-sc-tenerife-barmania.cat",
-   "es": "Calistenia · Barmanía · Santa Cruz",
-   "forma": "texto",
-   "ro": "Calistenie · Barmanía · Santa Cruz"
-  },
-  {
-   "tabla": "places",
-   "clave": "deporte-sc-chimisay.desc",
-   "es": "Parque de calistenia en el barrio de Chimisay, Santa Cruz (C/ Eladio Afonso y González 4, 38010). Barras de dominadas en buen estado, con fuente cercana. Ambiente de barrio, muy frecuentado por residentes locales. Acceso gratuito. Nivel intermedio. Los parques de calistenia de Santa Cruz cuentan con superficie de caucho para amortiguación de caídas y están abiertos todo el día.",
-   "forma": "texto",
-   "ro": "Parc de calistenie în cartierul Chimisay, Santa Cruz (C/ Eladio Afonso y González 4, 38010). Bare de tracțiuni în stare bună, cu o cișmea în apropiere. Atmosferă de cartier, foarte frecventat de localnici. Acces gratuit. Nivel intermediar. Parcurile de calistenie din Santa Cruz au suprafață din cauciuc care amortizează căderile și sunt deschise toată ziua."
-  },
-  {
-   "tabla": "places",
-   "clave": "deporte-sc-chimisay.cat",
-   "es": "Calistenia · Chimisay · Santa Cruz",
-   "forma": "texto",
-   "ro": "Calistenie · Chimisay · Santa Cruz"
-  },
-  {
-   "tabla": "places",
-   "clave": "deporte-sc-plaza-espana.desc",
-   "es": "Parque de calistenia junto al Túnel de la Plaza de España en el centro de Santa Cruz. Amplio espacio en zona urbana céntrica, con sombra. Barras en buen estado aunque con algo de desgaste. Punto habitual de encuentro para grupos de street workout. Muy bien ubicado para acceder desde cualquier punto de la capital. Gratuito y abierto todo el día.",
-   "forma": "texto",
-   "ro": "Parc de calistenie lângă tunelul din Plaza de España, în centrul orașului Santa Cruz. Spațiu larg într-o zonă urbană centrală, cu umbră. Bare în stare bună, deși puțin uzate. Punct obișnuit de întâlnire pentru grupurile de street workout. Foarte bine amplasat, ușor de ajuns din orice punct al capitalei. Gratuit și deschis toată ziua."
-  },
-  {
-   "tabla": "places",
-   "clave": "deporte-sc-plaza-espana.cat",
-   "es": "Calistenia · Centro · Santa Cruz",
-   "forma": "texto",
-   "ro": "Calistenie · Centru · Santa Cruz"
   },
   {
    "tabla": "places",

@@ -179,14 +179,6 @@
   "desc": "Los Abrigos to autentyczna i spokojna wioska rybacka na południu Teneryfy (gmina Granadilla de Abona), znana z restauracji ze świeżymi owocami morza. Mały port przyjmuje łodzie rybołówstwa tradycyjnego i kilka czarterów przybrzeżnego wędkarstwa sportowego: sargus, kielec, vieja (kanaryjska ryba papuzia), granik, barakuda, chopa. Także trolling na małe gatunki pelagiczne (bonito, listao, makrela, koryfena). Atmosfera w 100% lokalna. Bez turystycznego tłoku. Bractwo rybackie jest jednym z najaktywniejszych na południu.",
   "cat": "Wędkarstwo sportowe · Los Abrigos · Południe · Tradycyjne · Owoce morza"
  },
- "deporte-garcia-sanabria": {
-  "desc": "Największy park miejski w centrum Santa Cruz (67 230 m²) ma plenerową strefę fitness z gminnymi urządzeniami do kalisteniki, strefę dla biegaczy i dużo miejsca na uprawianie sportu. Całkowicie bezpłatnie. Wstęp wolny przez cały dzień. Bardzo używany przez mieszkańców do porannego biegania i codziennych ćwiczeń.",
-  "cat": "Fitness · Park · Santa Cruz"
- },
- "deporte-parque-granja": {
-  "desc": "Duży park miejski w Santa Cruz z dobrze wytyczoną trasą biegową wśród palm i zieleni. Strefa kalisteniki z drążkami i poręczami zamontowanymi przez urząd gminy. Amfiteatr i otwarte przestrzenie do ćwiczeń grupowych. Wstęp wolny i bezpłatny. Bardzo uczęszczany przez miejscowych sportowców o świcie i o zmierzchu.",
-  "cat": "Bieganie · Kalistenika · Santa Cruz"
- },
  "deporte-rambla-sc": {
   "desc": "Najbardziej charakterystyczna aleja Santa Cruz do biegania: 2,5 km zadrzewionego bulwaru z wydzielonym pasem dla biegaczy, rowerzystów i pieszych. Wzdłuż niej rzeźby i ogrody. Bezpłatna i dostępna przez cały dzień. Jedna z najprzyjemniejszych miejskich tras na Wyspach Kanaryjskich do ćwiczeń na wolnym powietrzu, nawet latem, dzięki cieniowi drzew.",
   "cat": "Bieganie · Bulwar · Santa Cruz"
@@ -215,10 +207,6 @@
   "desc": "San Isidro (Granadilla de Abona) ma bezpłatną publiczną strefę sportową z plenerowymi boiskami do futsalu i strefą kalisteniki w parku gminnym. Bardzo używana przez mieszkańców. Spokojna i autentyczna część południa, z dala od masowej turystyki. Rodzinna, sąsiedzka atmosfera. Wstęp wolny przez cały dzień.",
   "cat": "Sport publiczny · San Isidro · Południe"
  },
- "deporte-laguna-parque-avenidas": {
-  "desc": "Gmina La Laguna, wpisana na listę światowego dziedzictwa, ma plenerową strefę fitnessu i kalisteniki w parku Las Avenidas i w pobliskich terenach. Bezpłatne obiekty gminne z drążkami, zewnętrznymi maszynami do ćwiczeń i miejscem na trening funkcjonalny. Bardzo używane przez studentów ULL. Wstęp wolny przez cały dzień.",
-  "cat": "Fitness · Kalistenika · La Laguna"
- },
  "deporte-candelaria-paseo": {
   "desc": "Promenada Candelarii ma plenerową strefę kalisteniki i pas do biegania nad samym morzem, z widokiem na Bazylikę Matki Bożej z Candelarii. Drążki zamontowane przez urząd gminy. Całkowicie bezpłatnie. Otoczenie jest spektakularne: czarny piasek wulkaniczny, posągi guanczów i Atlantyk. Idealne na sesję sportu z historią i krajobrazem.",
   "cat": "Bieganie · Kalistenika · Candelaria"
@@ -238,18 +226,6 @@
  "deporte-realejos-street-workout": {
   "desc": "Park kalisteniki i street workoutu w parku Juan Marrero, w dzielnicy La Montaña (Los Realejos). Z atestem Światowej Federacji Street Workoutu i Kalisteniki (WSWCF). Sfinansowany w 80% przez Cabildo de Tenerife i w 20% przez urząd gminy. Całkowicie bezpłatny i na wolnym powietrzu. Los Realejos ma też parki w El Nazareno i w parku Juan Carlos I (przy szkołach średnich i targu gminnym). Otwarte całą dobę.",
   "cat": "Street workout · WSWCF · Los Realejos"
- },
- "deporte-sc-tenerife-barmania": {
-  "desc": "Park kalisteniki „Barmanía Park” w Santa Cruz de Tenerife. Przestronny i zielony, z naturalnym cieniem. Drążki do podciągania, poręcze i sprzęt do street workoutu. Fontanna w pobliżu. Miejsce spotkań na trening grupowy. Poziom średniozaawansowany. Bezpłatny i na wolnym powietrzu. Bardzo uczęszczany przez lokalną społeczność kalisteniki na Teneryfie.",
-  "cat": "Kalistenika · Barmanía · Santa Cruz"
- },
- "deporte-sc-chimisay": {
-  "desc": "Park kalisteniki w dzielnicy Chimisay w Santa Cruz (C/ Eladio Afonso y González 4, 38010). Drążki do podciągania w dobrym stanie, z fontanną w pobliżu. Dzielnicowa atmosfera, bardzo uczęszczany przez mieszkańców. Wstęp bezpłatny. Poziom średniozaawansowany. Parki kalisteniki w Santa Cruz mają gumową nawierzchnię amortyzującą upadki i są otwarte przez cały dzień.",
-  "cat": "Kalistenika · Chimisay · Santa Cruz"
- },
- "deporte-sc-plaza-espana": {
-  "desc": "Park kalisteniki przy tunelu Plaza de España w centrum Santa Cruz. Przestronne miejsce w centralnej strefie miejskiej, z cieniem. Drążki w dobrym stanie, choć trochę zużyte. Stałe miejsce spotkań grup street workoutu. Bardzo dobrze położony, z dojazdem z każdego punktu stolicy. Bezpłatny i otwarty przez cały dzień.",
-  "cat": "Kalistenika · Centrum · Santa Cruz"
  },
  "deporte-skatepark-granja-sc": {
   "desc": "Skatepark o powierzchni 2500 m² w parku La Granja w Santa Cruz, zaprojektowany przez architekta i skatera Daniela Yábara. Projekt wykorzystuje różnorodność krajobrazu Teneryfy: strefy o organicznych kształtach z betonu w odcieniach brązu i ochry, z bazaltowymi skałami jako naturalnymi przeszkodami. Centralna mini rampa, kilka quarterów, rampy, część street ze stopniami, drążkami i hubbami różnej wysokości, skrzynie i drążki na płaskim. Wstęp bezpłatny w obrębie parku.",

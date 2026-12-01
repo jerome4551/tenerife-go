@@ -27,7 +27,7 @@ faq/         10 ficheros · 122 respuestas del asistente en cada idioma
 
 | | |
 |---|---|
-| Lugares | **1062**, con descripción y categoría en 11 idiomas (lo coteja `auditar_datos.js`) |
+| Lugares | **1063**, con descripción y categoría en 11 idiomas (lo coteja `auditar_datos.js`) |
 | Líneas | **183** — las 181 del GTFS de TITSA + L1 y L2 del tranvía |
 | Paradas | **6.263** referencias sobre un catálogo de **2.514** marquesinas |
 | Idiomas | es · en · fr · de · it · nl · zh · zht · bg · **pl** — los diez terminados |
@@ -14052,7 +14052,7 @@ entradas del bloque del Teide.
 `idiomas/`, ni en el menú. Las respuestas están; la app todavía no sabe
 enseñarlas.
 
-## Idiomas · 61 tablas, 3997 filas (y 6.312 filas, dentro y fuera del fuente)
+## Idiomas · 61 tablas, 3997 filas (y 6.315 filas, dentro y fuera del fuente)
 
 *(Cifras del 12 de octubre: 34 filas nuevas de `UI_TX` para los avisos de
 AEMET, 3 del asistente para «socorro», 6 para ordenar los favoritos y 2 para
@@ -14351,10 +14351,10 @@ no la secundaria**.
 | Paradas o lugares fuera de Tenerife | **0** |
 | Parada repetida consecutiva en una línea | **0** |
 | `via` con punto mal formado | **0** de 26.593 |
-| Lugares completos (id, nombre, categoría, coordenada, color, emoji) | **1062** |
-| Ids de lugar que cumplen `[a-z0-9-]` | **1062** |
+| Lugares completos (id, nombre, categoría, coordenada, color, emoji) | **1063** |
+| Ids de lugar que cumplen `[a-z0-9-]` | **1063** |
 | Con calidad de agua, y su año | **46** · 46 |
-| Con alias de búsqueda, que los 3 filtros leen | **74** |
+| Con alias de búsqueda, que los 3 filtros leen | **78** |
 | Con aviso `warn`, y su tipo existe en `WARN_I18N` | **116** · 0 huérfanos |
 | De esos, `warn:"mar"` | **49** |
 | URLs de lugar sin cifrar | **0** de 28 |
@@ -14434,6 +14434,9 @@ de `places[]` en cada idioma de `idiomas/*.json` (2.448): 61 tablas, 3.980 filas
 Y el 1 de diciembre, el «Pase de viaje» (nota 85): la leyenda «Cómo funciona» de los tres modos, «Cómo llegar a…»
 a las dos puntas de cada ruta y el aviso de la pantalla encendida, 18 filas nuevas de `PASE_UI`, y una menos («Cómo
 llegar a la salida»): 61 tablas, 3.997 filas y 6.312.
+Y ese mismo día, de 1062 a 1063 lugares: la calistenia del área metropolitana (bloque 6a, nota 82), con cinco parques
+nuevos y cuatro sitios de «Deporte al aire libre» fuera (dos filas más de `places[]` en cada idioma de
+`idiomas/*.json`: 2.450) y «Parques de calistenia» en las categorías de `LANGS`: 61 tablas, 3.997 filas y 6.315.
 
 Lo que aparece y **viene de TITSA tal cual**: las paradas 5279 «La Romántica» y
 5280 «Geranios» comparten coordenada exacta en `stops.txt`, y 73 paradas no

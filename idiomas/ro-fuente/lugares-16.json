@@ -1,0 +1,105 @@
+{
+ "_": "Rumano (ro) de los parques de calistenia del mapa (bloque 6a de «Su deporte», nota 82): los del área metropolitana (Santa Cruz, La Laguna, Tegueste y El Rosario), al final de places[]; dos son de mayo, con su id, y su ficha de antes sale de lugares-2.json. Cada texto lleva el castellano que traduce. Lo monta tools/lugares_traduccion.js en idiomas/ro.json cuando todos los trozos casen con index.html.",
+ "idioma": "ro",
+ "fichero": "idiomas/ro.json",
+ "filas": [
+  {
+   "tabla": "places",
+   "clave": "deporte-parque-granja.desc",
+   "es": "Parque de calistenia al aire libre en Santa Cruz, con barras para entrenar con el propio peso.",
+   "forma": "texto",
+   "ro": "Parc de calistenie în aer liber în Santa Cruz, cu bare pentru antrenament cu greutatea propriului corp."
+  },
+  {
+   "tabla": "places",
+   "clave": "deporte-parque-granja.cat",
+   "es": "Parques de calistenia · Santa Cruz",
+   "forma": "texto",
+   "ro": "Parcuri de calistenie · Santa Cruz"
+  },
+  {
+   "tabla": "places",
+   "clave": "deporte-sc-plaza-espana.desc",
+   "es": "Parque de calistenia al aire libre en Santa Cruz, con barras para entrenar con el propio peso.",
+   "forma": "texto",
+   "ro": "Parc de calistenie în aer liber în Santa Cruz, cu bare pentru antrenament cu greutatea propriului corp."
+  },
+  {
+   "tabla": "places",
+   "clave": "deporte-sc-plaza-espana.cat",
+   "es": "Parques de calistenia · Santa Cruz",
+   "forma": "texto",
+   "ro": "Parcuri de calistenie · Santa Cruz"
+  },
+  {
+   "tabla": "places",
+   "clave": "calistenia-lasindias-sct.desc",
+   "es": "Parque de calistenia al aire libre en Santa Cruz, con barras para entrenar con el propio peso.",
+   "forma": "texto",
+   "ro": "Parc de calistenie în aer liber în Santa Cruz, cu bare pentru antrenament cu greutatea propriului corp."
+  },
+  {
+   "tabla": "places",
+   "clave": "calistenia-lasindias-sct.cat",
+   "es": "Parques de calistenia · Santa Cruz",
+   "forma": "texto",
+   "ro": "Parcuri de calistenie · Santa Cruz"
+  },
+  {
+   "tabla": "places",
+   "clave": "calistenia-taco-laguna.desc",
+   "es": "Parque de calistenia al aire libre en La Laguna, dentro de un complejo deportivo municipal, con barras para entrenar con el propio peso.",
+   "forma": "texto",
+   "ro": "Parc de calistenie în aer liber în La Laguna, într-un complex sportiv municipal, cu bare pentru antrenament cu greutatea propriului corp."
+  },
+  {
+   "tabla": "places",
+   "clave": "calistenia-taco-laguna.cat",
+   "es": "Parques de calistenia · La Laguna",
+   "forma": "texto",
+   "ro": "Parcuri de calistenie · La Laguna"
+  },
+  {
+   "tabla": "places",
+   "clave": "calistenia-elpaso-laguna.desc",
+   "es": "Parque de calistenia al aire libre en La Laguna, con barras para entrenar con el propio peso.",
+   "forma": "texto",
+   "ro": "Parc de calistenie în aer liber în La Laguna, cu bare pentru antrenament cu greutatea propriului corp."
+  },
+  {
+   "tabla": "places",
+   "clave": "calistenia-elpaso-laguna.cat",
+   "es": "Parques de calistenia · La Laguna",
+   "forma": "texto",
+   "ro": "Parcuri de calistenie · La Laguna"
+  },
+  {
+   "tabla": "places",
+   "clave": "calistenia-zamorano-tegueste.desc",
+   "es": "Parque de calistenia al aire libre en Tegueste, con barras para entrenar con el propio peso.",
+   "forma": "texto",
+   "ro": "Parc de calistenie în aer liber în Tegueste, cu bare pentru antrenament cu greutatea propriului corp."
+  },
+  {
+   "tabla": "places",
+   "clave": "calistenia-zamorano-tegueste.cat",
+   "es": "Parques de calistenia · Tegueste",
+   "forma": "texto",
+   "ro": "Parcuri de calistenie · Tegueste"
+  },
+  {
+   "tabla": "places",
+   "clave": "calistenia-lasrosas-rosario.desc",
+   "es": "Parque juvenil al aire libre en El Rosario, con barras para entrenar con el propio peso.",
+   "forma": "texto",
+   "ro": "Parc pentru tineri în aer liber în El Rosario, cu bare pentru antrenament cu greutatea propriului corp."
+  },
+  {
+   "tabla": "places",
+   "clave": "calistenia-lasrosas-rosario.cat",
+   "es": "Parques de calistenia · El Rosario",
+   "forma": "texto",
+   "ro": "Parcuri de calistenie · El Rosario"
+  }
+ ]
+}
