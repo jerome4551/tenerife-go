@@ -1,0 +1,7 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(gh api -X POST repos/jerome4551/tenerife-go/actions/workflows/comprobar-dominio.yml/dispatches -f ref=main)"
+    ]
+  }
+}
