@@ -1,6 +1,6 @@
 # Revisión de los 1077 lugares
 
-**1 de diciembre de 2026.** Generado con `node tools/informe_lugares.js`.
+**2 de diciembre de 2026.** Generado con `node tools/informe_lugares.js`.
 Barre los 1077, no una muestra. Lo que no se puede comprobar desde aquí sale
 contado y listado, no callado.
 
@@ -440,7 +440,7 @@ cuáles, así que desde aquí no se pueden separar.
 |---|---|
 | Calidad del agua del censo de zonas de baño, con su año | **46** |
 | Bandera Azul declarada | **11** |
-| Socorrista declarado (sí o no, no «se desconoce») | **39** |
+| Socorrista declarado (sí o no, no «se desconoce») | **35** |
 | Orientación de playa escrita a mano (las otras 87 son deducidas) | **12** |
 
 ## 1 · Con cuánta precisión está escrita cada coordenada
@@ -696,4 +696,4 @@ del repositorio.
 | Zonas de baño sin orientación | **0** de 99 |
 | `lifeguard` con un valor que no sea true/false/null | **0** |
 | Colores fuera de `#rrggbb` | **0** |
-| Avisos `warn` cuyo tipo no existe | **0** de 116 |
+| Avisos `warn` cuyo tipo no existe | **0** de 117 |
