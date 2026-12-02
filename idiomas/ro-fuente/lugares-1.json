@@ -167,9 +167,9 @@
   {
    "tabla": "places",
    "clave": "benijo.desc",
-   "es": "Arena negra volcánica con roques. Salvaje y agreste, perfecta para fotografía. Socorrismo solo en verano.",
+   "es": "Arena negra volcánica con roques. Salvaje y agreste, perfecta para fotografía.",
    "forma": "texto",
-   "ro": "Nisip negru vulcanic și stânci care ies din mare. O plajă sălbatică și aspră, perfectă pentru fotografie. Salvamari doar vara."
+   "ro": "Nisip negru vulcanic și stânci care ies din mare. O plajă sălbatică și aspră, perfectă pentru fotografie."
   },
   {
    "tabla": "places",
@@ -377,9 +377,9 @@
   {
    "tabla": "places",
    "clave": "almaciga.desc",
-   "es": "Playa salvaje en Taganana con arena negra y grava. Oleaje intenso. Socorrismo solo en verano.",
+   "es": "Playa salvaje en Taganana con arena negra y grava. Oleaje intenso.",
    "forma": "texto",
-   "ro": "Plajă sălbatică în Taganana, cu nisip negru și pietriș. Valuri puternice. Salvamari doar vara."
+   "ro": "Plajă sălbatică în Taganana, cu nisip negru și pietriș. Valuri puternice."
   },
   {
    "tabla": "places",
@@ -1476,7 +1476,7 @@
   {
    "tabla": "places",
    "clave": "llano-ucanca.desc",
-   "es": "La mayor llanura del Parque Nacional del Teide, formada por los materiales finos que el agua arrastra desde las paredes de la caldera, con el Teide y Pico Viejo al fondo. Tras lluvias fuertes, muy de vez en cuando, se forma un charco en el que se refleja el Teide. Mirador en el km 48,1 de la TF-21: acceso en coche, sin esfuerzo.",
+   "es": "La mayor llanura del Parque Nacional del Teide, formada por los materiales finos que el agua arrastra desde las paredes de la caldera, con el Teide y Pico Viejo al fondo. Tras lluvias fuertes, de vez en cuando, se forma un charco en el que se refleja el Teide. Mirador en el km 48,1 de la TF-21: acceso en coche, sin esfuerzo.",
    "forma": "texto",
    "ro": "Cea mai mare câmpie din Parcul Național Teide, formată din materialul fin pe care apa îl aduce de pe pereții calderei, cu Teide și Pico Viejo în fundal. Din când în când, după ploi puternice, se formează o baltă în care se oglindește Teide. Punct de belvedere la kilometrul 48,1 al drumului TF-21: acces cu mașina, fără efort."
   },
@@ -2470,9 +2470,9 @@
   {
    "tabla": "places",
    "clave": "teide-teleforico.desc",
-   "es": "Sube hasta 3.555 m en unos 8 minutos. Reserva imprescindible: el billete solo se vende por internet y las plazas son limitadas. No pueden subir niños menores de 3 años, embarazadas ni personas con problemas de corazón o con movilidad reducida. En días claros se ven La Gomera, El Hierro, La Palma y Gran Canaria.",
+   "es": "Sube hasta 3.555 m en unos 8 minutos. Reserva imprescindible: el billete solo se vende por internet y las plazas son limitadas. No pueden subir niños menores de 3 años, embarazadas ni personas con problemas de corazón o con movilidad reducida. En días claros, desde la cumbre, a la que se sube a pie y con autorización, se ven La Gomera, El Hierro, La Palma y Gran Canaria.",
    "forma": "texto",
-   "ro": "Telecabina urcă până la 3.555 m în aproximativ 8 minute. Rezervarea este indispensabilă: biletele se vând doar online, iar locurile sunt limitate. Nu pot urca copiii sub 3 ani, femeile însărcinate și persoanele cu probleme cardiace sau cu mobilitate redusă. În zilele senine se văd La Gomera, El Hierro, La Palma și Gran Canaria."
+   "ro": "Telecabina urcă până la 3.555 m în aproximativ 8 minute. Rezervarea este indispensabilă: biletele se vând doar online, iar locurile sunt limitate. Nu pot urca copiii sub 3 ani, femeile însărcinate și persoanele cu probleme cardiace sau cu mobilitate redusă. În zilele senine, de pe vârf, unde se urcă pe jos și cu autorizație, se văd La Gomera, El Hierro, La Palma și Gran Canaria."
   },
   {
    "tabla": "places",

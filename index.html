@@ -10393,7 +10393,7 @@ const places = [
     tags:["Lujo","Adeje","Familia","Bandera Azul"] },
 
   { id:"benijo", warn:"mar", category:"playa", name:"Playa Benijo", emoji:"🌊", color:"#2c3e50", lat:28.5759, lng:-16.1852, lifeguard:null, blueFlag:false,
-    desc:{ es:"Arena negra volcánica con roques. Salvaje y agreste, perfecta para fotografía. Socorrismo solo en verano." },
+    desc:{ es:"Arena negra volcánica con roques. Salvaje y agreste, perfecta para fotografía." },
     cat:{ es:"Playa Salvaje · Anaga" },
     tags:["Arena Negra","Salvaje","Roques","Anaga"] },
 
@@ -10469,8 +10469,8 @@ const places = [
     cat:{ es:"Cala Protegida · Icod" },
     tags:["Cala","Norte","Icod","Bandera Azul"] },
 
-  { id:"almaciga", category:"playa", name:"Playa Almáciga", emoji:"🏝️", color:"#1b5e20", lat:28.5721, lng:-16.1925, lifeguard:true, blueFlag:false,
-    desc:{ es:"Playa salvaje en Taganana con arena negra y grava. Oleaje intenso. Socorrismo solo en verano." },
+  { id:"almaciga", category:"playa", name:"Playa Almáciga", emoji:"🏝️", color:"#1b5e20", lat:28.5721, lng:-16.1925, lifeguard:null, blueFlag:false,
+    desc:{ es:"Playa salvaje en Taganana con arena negra y grava. Oleaje intenso." },
     cat:{ es:"Playa Salvaje · Anaga" },
     tags:["Salvaje","Anaga","Arena Negra"] },
 
@@ -10924,7 +10924,7 @@ const places = [
     tags:["Senderismo","360°","Monumento Natural","Cardonal","Tabaibal","Los Cristianos"] },
 
   { id:"llano-ucanca", category:"montana", name:"Llano de Ucanca", emoji:"🌅", color:"#546e7a", lat:28.2113, lng:-16.6351,
-    desc:{ es:"La mayor llanura del Parque Nacional del Teide, formada por los materiales finos que el agua arrastra desde las paredes de la caldera, con el Teide y Pico Viejo al fondo. Tras lluvias fuertes, muy de vez en cuando, se forma un charco en el que se refleja el Teide. Mirador en el km 48,1 de la TF-21: acceso en coche, sin esfuerzo." },
+    desc:{ es:"La mayor llanura del Parque Nacional del Teide, formada por los materiales finos que el agua arrastra desde las paredes de la caldera, con el Teide y Pico Viejo al fondo. Tras lluvias fuertes, de vez en cuando, se forma un charco en el que se refleja el Teide. Mirador en el km 48,1 de la TF-21: acceso en coche, sin esfuerzo." },
     cat:{ es:"Llanura · Parque Nacional Teide" },
     tags:["Amanecer","Teide","Fotogénico","Parque Nacional","Mágico","Sin Esfuerzo"] },
 
@@ -11356,7 +11356,7 @@ const places = [
 
   { id:"teide-teleforico", category:"familia", name:"Teleférico del Teide", emoji:"🚡", color:"#e64a19", lat:28.2545, lng:-16.6258,
     reserva:true,
-    desc:{ es:"Sube hasta 3.555 m en unos 8 minutos. Reserva imprescindible: el billete solo se vende por internet y las plazas son limitadas. No pueden subir niños menores de 3 años, embarazadas ni personas con problemas de corazón o con movilidad reducida. En días claros se ven La Gomera, El Hierro, La Palma y Gran Canaria." },
+    desc:{ es:"Sube hasta 3.555 m en unos 8 minutos. Reserva imprescindible: el billete solo se vende por internet y las plazas son limitadas. No pueden subir niños menores de 3 años, embarazadas ni personas con problemas de corazón o con movilidad reducida. En días claros, desde la cumbre, a la que se sube a pie y con autorización, se ven La Gomera, El Hierro, La Palma y Gran Canaria." },
     cat:{ es:"Teleférico · Parque Nacional" },
     tags:["Teleférico","Teide","Imprescindible","Familia"] },
 
@@ -11564,7 +11564,7 @@ const places = [
     tags:["Tortugas","Snorkel","Cala","Chiringuito","La Caleta","Oeste"] },
 
   { id:"roque-bodegas", warn:"mar", category:"playa", name:"Playa Roque de las Bodegas", emoji:"🌊", color:"#1a237e", lat:28.569, lng:-16.2051, lifeguard:null, blueFlag:false,
-    desc:{ es:"Playa de arena negra y grava en Anaga, muy cerca de Benijo: la mayor y más concurrida de Taganana. Roques imponentes saliendo del mar y olas rompiendo con fuerza. Bares y restaurantes junto a la playa; socorrismo solo en verano." },
+    desc:{ es:"Playa de arena negra y grava en Anaga, muy cerca de Benijo: la mayor y más concurrida de Taganana. Roques imponentes saliendo del mar y olas rompiendo con fuerza. Bares y restaurantes junto a la playa." },
     cat:{ es:"Playa Salvaje · Anaga" },
     tags:["Salvaje","Roques","Anaga","Fotografía","Arena Negra"] },
 
@@ -35587,13 +35587,13 @@ function closePrivacyPanel() {
     masca: {
       es: "Carretera de montaña estrecha y con curvas (TF-436): conduzca con calma y use los ensanches para cruzarse. Con alerta por incendio u otra emergencia, el Cabildo puede cerrarla de 9:00 a 16:00 a los coches de visitantes y de alquiler; pasan los vecinos, los trabajadores y el transporte colectivo, como la guagua 355.",
       en: "Narrow, winding mountain road (TF-436): drive calmly and use passing bays to let cars through. During a fire or other emergency alert, the Cabildo may close it from 9:00 to 16:00 to visitors’ and rental cars; residents, workers and public transport, such as bus 355, can still get through.",
-      fr: "Route de montagne étroite et sinueuse (TF-436) : conduisez prudemment et utilisez les élargissements pour vous croiser. En cas d’alerte incendie ou d’autre urgence, le Cabildo peut la fermer de 9h à 16h aux voitures des visiteurs et de location ; seuls passent les habitants, les travailleurs et les transports collectifs, comme le bus 355.",
-      de: "Enge, kurvige Bergstraße (TF-436): ruhig fahren und Ausweichstellen zum Passieren nutzen. Bei Waldbrand- oder anderem Notfallalarm kann der Cabildo sie von 9 bis 16 Uhr für Besucher- und Mietwagen sperren; durch dürfen nur Anwohner, Beschäftigte und öffentliche Verkehrsmittel wie der Bus 355.",
-      it: "Strada di montagna stretta e tortuosa (TF-436): guidi con calma e usi le piazzole per incrociare. In caso di allerta incendi o di altra emergenza, il Cabildo può chiuderla dalle 9:00 alle 16:00 alle auto dei visitatori e a noleggio; passano solo residenti, lavoratori e trasporto collettivo, come l’autobus 355.",
-      nl: "Smalle bochtige bergweg (TF-436): rijd rustig en gebruik passeerplaatsen om elkaar te passeren. Bij een brand- of ander noodalarm kan de Cabildo de weg van 9:00 tot 16:00 uur afsluiten voor auto’s van bezoekers en huurauto’s; alleen bewoners, werknemers en openbaar vervoer, zoals bus 355, mogen erdoor.",
-      zh: "狭窄多弯的山路（TF-436）：请慢行，会车时利用加宽处。遇火灾或其他紧急警报时，岛政府可在9:00至16:00禁止游客车辆和租赁车通行；只有居民、上班人员和公共交通（如355路公交）可以通过。",
-      zht: "狹窄多彎的山路（TF-436）：請慢行，會車時利用加寬處。遇火災或其他緊急警報時，島政府可在9:00至16:00禁止遊客車輛和租賃車通行；只有居民、上班人員和公共交通（如355路公車）可以通過。",
-      bg: "Тесен планински път със завои (TF-436): карайте спокойно и използвайте разширенията за разминаване. При тревога за пожар или друга извънредна ситуация Кабилдото може да го затвори от 9:00 до 16:00 за колите на посетители и колите под наем; минават само местните жители, работещите и обществения транспорт, като автобус 355.", pl: "Wąska, kręta droga górska (TF-436): jechać spokojnie i korzystać z mijanek. W razie alarmu pożarowego lub innego zagrożenia Cabildo może ją zamknąć w godz. 9:00–16:00 dla samochodów turystów i aut z wypożyczalni; przejadą tylko mieszkańcy, pracownicy i transport zbiorowy, np. autobus 355.", ro: "Drum de munte îngust și cu curbe (TF-436): conduceți calm și folosiți lărgirile drumului ca să faceți loc mașinilor din sens opus. La alertă de incendiu sau altă urgență, Cabildo îl poate închide între 9:00 și 16:00 pentru mașinile vizitatorilor și cele închiriate; trec doar localnicii, cei care lucrează acolo și transportul în comun, cum ar fi autobuzul 355."
+      fr: "Route de montagne étroite et sinueuse (TF-436) : conduisez prudemment et utilisez les élargissements pour vous croiser. En cas d’alerte incendie ou d’autre urgence, le Cabildo peut la fermer de 9h à 16h aux voitures des visiteurs et de location ; les habitants, les travailleurs et les transports collectifs, comme le bus 355, peuvent passer.",
+      de: "Enge, kurvige Bergstraße (TF-436): ruhig fahren und Ausweichstellen zum Passieren nutzen. Bei Waldbrand- oder anderem Notfallalarm kann der Cabildo sie von 9 bis 16 Uhr für Besucher- und Mietwagen sperren; Anwohner, Beschäftigte und öffentliche Verkehrsmittel wie der Bus 355 dürfen durchfahren.",
+      it: "Strada di montagna stretta e tortuosa (TF-436): guidi con calma e usi le piazzole per incrociare. In caso di allerta incendi o di altra emergenza, il Cabildo può chiuderla dalle 9:00 alle 16:00 alle auto dei visitatori e a noleggio; passano i residenti, i lavoratori e il trasporto collettivo, come l’autobus 355.",
+      nl: "Smalle bochtige bergweg (TF-436): rijd rustig en gebruik passeerplaatsen om elkaar te passeren. Bij een brand- of ander noodalarm kan de Cabildo de weg van 9:00 tot 16:00 uur afsluiten voor auto’s van bezoekers en huurauto’s; bewoners, werknemers en openbaar vervoer, zoals bus 355, mogen erdoor.",
+      zh: "狭窄多弯的山路（TF-436）：请慢行，会车时利用加宽处。遇火灾或其他紧急警报时，岛政府可在9:00至16:00禁止游客车辆和租赁车通行；居民、上班人员和公共交通（如355路公交）仍可通过。",
+      zht: "狹窄多彎的山路（TF-436）：請慢行，會車時利用加寬處。遇火災或其他緊急警報時，島政府可在9:00至16:00禁止遊客車輛和租賃車通行；居民、上班人員和公共交通（如355路公車）仍可通過。",
+      bg: "Тесен планински път със завои (TF-436): карайте спокойно и използвайте разширенията за разминаване. При тревога за пожар или друга извънредна ситуация Кабилдото може да го затвори от 9:00 до 16:00 за колите на посетители и колите под наем; минават местните жители, работещите и общественият транспорт, като автобус 355.", pl: "Wąska, kręta droga górska (TF-436): jechać spokojnie i korzystać z mijanek. W razie alarmu pożarowego lub innego zagrożenia Cabildo może ją zamknąć w godz. 9:00–16:00 dla samochodów turystów i aut z wypożyczalni; przejadą mieszkańcy, pracownicy i transport zbiorowy, np. autobus 355.", ro: "Drum de munte îngust și cu curbe (TF-436): conduceți calm și folosiți lărgirile drumului ca să faceți loc mașinilor din sens opus. La alertă de incendiu sau altă urgență, Cabildo îl poate închide între 9:00 și 16:00 pentru mașinile vizitatorilor și cele închiriate; trec localnicii, cei care lucrează acolo și transportul în comun, cum ar fi autobuzul 355."
     }
   };
   function warnLang() {
