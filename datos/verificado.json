@@ -1198,6 +1198,22 @@
   "calistenia-playasanjuan-guiaisora": {
    "fecha": "2026-12-01",
    "fuente": "Cabildo de Tenerife, datos abiertos: «Centros deportivos y de ocio en Tenerife» (CC BY; el portal lo da actualizado el 31-05-2026; leído el 01-12-2026): «Parque calistenia», Calle Marejadilla, s/n, 38687 Guía de Isora, referencia «Playa San Juan» (28.18285604, -16.82005947; dado de alta el 24-10-2023); y calisthenics-parks.com (el sitio 17882, «Outdoor gym Boardwalk San Juan», Calle Marejadilla 14, 38687 Guía de Isora): barras de dominadas, paralelas, escalera horizontal, espaldera, barras bajas y bancos. En OpenStreetMap, a 40 m de la calle Marejadilla y a 46 m de un parque"
+  },
+  "deporte-candelaria-paseo": {
+   "fecha": "2026-12-02",
+   "fuente": "Cabildo de Tenerife, datos abiertos: «Centros deportivos y de ocio en Tenerife» (CC BY; el portal lo da actualizado el 31-05-2026; leído el 01-12-2026): «Parque calistenia», Avenida Maritima, s/n, 38530 Candelaria, referencia «La Hornilla» (28.36029866, -16.36727911; dado de alta el 24-10-2023); y calisthenics-parks.com (el sitio 2991, «Candelaria - Street Workout Park - Kenguru.PRO», Avenida Marítima, 38530 Candelaria, junto al puerto): barras de dominadas, paralelas y espaldera. El texto de mayo de la app ya hablaba de una zona de calistenia en el paseo marítimo de Candelaria; su punto (28.3589, -16.3695), a 267 m, en el pueblo, no tenía fuente. En OpenStreetMap, a 20 m de la Avenida Marítima, a 38 m de la Playa de la Hornilla, a 96 m de la Piscina Municipal Nadador Juan Pérez Cruz y a 168 m del Puerto Deportivo La Galera"
+  },
+  "calistenia-lapalmita-guimar": {
+   "fecha": "2026-12-02",
+   "fuente": "Cabildo de Tenerife, datos abiertos: «Centros deportivos y de ocio en Tenerife» (CC BY; el portal lo da actualizado el 31-05-2026; leído el 01-12-2026): «Parque calistenia», Parque La Palmita, s/n, 38500 Güímar (28.3089272, -16.38766085; dado de alta el 24-10-2023), y a 50 m otra fila del mismo parque, «Parque La Palmita», Camino La Planta (dada de alta el 27-09-2024); y calisthenics-parks.com (el sitio 781, «Güimar - Outdoor Gym - Tenerife», diseminado Hoya del Cerco, 6, 38500 Güímar; Hoya del Cerco, en GeoNames, a unos 230 m): una barra alta y espaldera, en un parque infantil. En OpenStreetMap, a 57 m del Parque Recreativo La Palmita y a 117 m de la Carretera del Puertito"
+  },
+  "calistenia-puertito-guimar": {
+   "fecha": "2026-12-02",
+   "fuente": "Cabildo de Tenerife, datos abiertos: «Centros deportivos y de ocio en Tenerife» (CC BY; el portal lo da actualizado el 31-05-2026; leído el 01-12-2026): «Parque calistenia», Rambla de Los Pescadores, s/n, 38508 Güímar, referencia «Puertito de Guimar» (28.29194893, -16.37852375; dado de alta el 24-10-2023); y calisthenics-parks.com (el sitio 2386, «Puertito de Güímar - Calisthenics Park - Kenguru.PRO», Urbanización Las Palmeras 3, Puertito de Güímar): barras de dominadas, paralelas y espaldera. En OpenStreetMap, a 19 m del parque Rambla de los Pescadores y a 36 m de la Urbanización Las Palmeras; el pueblo, Puertito de Güímar (a 624 m)"
+  },
+  "calistenia-losroques-fasnia": {
+   "fecha": "2026-12-02",
+   "fuente": "Marcador de Jerome en Google Maps, captura del 02-12-2026 (28.2219844, -16.4148318; el «Cerca de…» nombra una cafetería y restaurante y no se copia; «Dirección cercana: Parque de calistenia, Av. Los Roques, 38570 Fasnia»). No está en calisthenics-parks.com; en el fichero del Cabildo, a 14 m, la fila «Polideportivo Los Roques» (Urbanización Los Roques, s/n, 38570 Fasnia; dada de alta el 27-09-2024), que no dice qué hay. Entra con el marcador de Jerome, que lo mete (02-12, hacia las 21:41). En OpenStreetMap, a 8 m de una pista sin nombre y a 27 m de la Avenida Los Roques; el caserío, Los Roques (a 217 m)"
   }
  },
  "areas": {

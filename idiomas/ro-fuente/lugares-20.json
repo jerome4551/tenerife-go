@@ -1,0 +1,63 @@
+{
+ "_": "Rumano (ro) de los parques de calistenia del mapa (bloque 6e de «Su deporte», nota 94): los del este (Candelaria, Güímar y Fasnia), al final de places[]; el de mayo que pasa a la capa sale de lugares-2.json y su texto nuevo va aquí. Cada texto lleva el castellano que traduce. Lo monta tools/lugares_traduccion.js en idiomas/ro.json cuando todos los trozos casen con index.html.",
+ "idioma": "ro",
+ "fichero": "idiomas/ro.json",
+ "filas": [
+  {
+   "tabla": "places",
+   "clave": "deporte-candelaria-paseo.desc",
+   "es": "Parque de calistenia al aire libre en Candelaria, con barras para entrenar con el propio peso.",
+   "forma": "texto",
+   "ro": "Parc de calistenie în aer liber în Candelaria, cu bare pentru antrenament cu greutatea propriului corp."
+  },
+  {
+   "tabla": "places",
+   "clave": "deporte-candelaria-paseo.cat",
+   "es": "Parques de calistenia · Candelaria",
+   "forma": "texto",
+   "ro": "Parcuri de calistenie · Candelaria"
+  },
+  {
+   "tabla": "places",
+   "clave": "calistenia-lapalmita-guimar.desc",
+   "es": "Parque de calistenia al aire libre en Güímar, con barras para entrenar con el propio peso.",
+   "forma": "texto",
+   "ro": "Parc de calistenie în aer liber în Güímar, cu bare pentru antrenament cu greutatea propriului corp."
+  },
+  {
+   "tabla": "places",
+   "clave": "calistenia-lapalmita-guimar.cat",
+   "es": "Parques de calistenia · Güímar",
+   "forma": "texto",
+   "ro": "Parcuri de calistenie · Güímar"
+  },
+  {
+   "tabla": "places",
+   "clave": "calistenia-puertito-guimar.desc",
+   "es": "Parque de calistenia al aire libre en Güímar, con barras para entrenar con el propio peso.",
+   "forma": "texto",
+   "ro": "Parc de calistenie în aer liber în Güímar, cu bare pentru antrenament cu greutatea propriului corp."
+  },
+  {
+   "tabla": "places",
+   "clave": "calistenia-puertito-guimar.cat",
+   "es": "Parques de calistenia · Güímar",
+   "forma": "texto",
+   "ro": "Parcuri de calistenie · Güímar"
+  },
+  {
+   "tabla": "places",
+   "clave": "calistenia-losroques-fasnia.desc",
+   "es": "Parque de calistenia al aire libre en Fasnia, con barras para entrenar con el propio peso.",
+   "forma": "texto",
+   "ro": "Parc de calistenie în aer liber în Fasnia, cu bare pentru antrenament cu greutatea propriului corp."
+  },
+  {
+   "tabla": "places",
+   "clave": "calistenia-losroques-fasnia.cat",
+   "es": "Parques de calistenia · Fasnia",
+   "forma": "texto",
+   "ro": "Parcuri de calistenie · Fasnia"
+  }
+ ]
+}

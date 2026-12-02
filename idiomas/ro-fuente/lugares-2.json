@@ -2035,20 +2035,6 @@
   },
   {
    "tabla": "places",
-   "clave": "deporte-candelaria-paseo.desc",
-   "es": "El paseo marítimo de Candelaria incluye zona de calistenia outdoor y carril de running junto al mar con vistas a la Basílica de la Virgen de Candelaria. Barras instaladas por el ayuntamiento. Totalmente gratuito. El entorno es espectacular: arena volcánica negra, estatuas de los guanches y el mar del Atlántico. Ideal para una sesión de deporte con historia y paisaje.",
-   "forma": "texto",
-   "ro": "Promenada din Candelaria are o zonă de calistenie în aer liber și o bandă de alergare lângă mare, cu priveliște spre Bazilica Fecioarei din Candelaria. Bare montate de primărie. Complet gratuit. Cadrul este spectaculos: nisip vulcanic negru, statuile guanșilor și Oceanul Atlantic. Ideal pentru o sesiune de sport cu istorie și peisaj."
-  },
-  {
-   "tabla": "places",
-   "clave": "deporte-candelaria-paseo.cat",
-   "es": "Running · Calistenia · Candelaria",
-   "forma": "texto",
-   "ro": "Alergare · Calistenie · Candelaria"
-  },
-  {
-   "tabla": "places",
    "clave": "deporte-palm-mar-fitness.desc",
    "es": "Palm-Mar, pequeño pueblo costero en el sur, dispone de zona de fitness municipal al aire libre y pistas de pádel y tenis de acceso público. Entorno tranquilo y muy local. Una de las pocas zonas del sur donde puede entrenar gratis con vistas al mar fuera de los circuitos turísticos. Ideal para deportistas que buscan tranquilidad.",
    "forma": "texto",

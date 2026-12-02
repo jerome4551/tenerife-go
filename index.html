@@ -193,7 +193,7 @@ window.onunhandledrejection = function(e) {
       "name": "Tenerife Go",
       "alternateName": "Tenerife GO — Mapa Interactivo de Tenerife",
       "url": "https://tenerifego.app/",
-      "description": "Guía turística gratuita de Tenerife con mapa interactivo: 1086 lugares, playas, senderos, miradores, gastronomía canaria, guachinches, transporte TITSA, rutas, planificador de día y avisos meteorológicos de AEMET. Disponible en 11 idiomas. Somos parte de ti.",
+      "description": "Guía turística gratuita de Tenerife con mapa interactivo: 1089 lugares, playas, senderos, miradores, gastronomía canaria, guachinches, transporte TITSA, rutas, planificador de día y avisos meteorológicos de AEMET. Disponible en 11 idiomas. Somos parte de ti.",
       "applicationCategory": "TravelApplication",
       "operatingSystem": "Web, Android, iOS",
       "browserRequirements": "Requires JavaScript",
@@ -202,7 +202,7 @@ window.onunhandledrejection = function(e) {
       "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" },
       "author": { "@type": "Person", "name": "Jérôme B" },
       "image": "https://tenerifego.app/og-image.jpg",
-      "featureList": "Mapa interactivo offline, 1086 puntos de interés, rutas A-B, planificador de día, favoritos sincronizados, avisos meteorológicos de AEMET, asistente virtual, transporte público TITSA, guachinches auténticos"
+      "featureList": "Mapa interactivo offline, 1089 puntos de interés, rutas A-B, planificador de día, favoritos sincronizados, avisos meteorológicos de AEMET, asistente virtual, transporte público TITSA, guachinches auténticos"
     },
     {
       "@type": "TouristDestination",
@@ -13530,11 +13530,6 @@ const places = [
     cat:{ es:"Deporte Público · La Orotava" },
     tags:["Fútbol Sala","Baloncesto","Calistenia","Gratuito","La Orotava","Norte","Municipal"] },
 
-  { id:"deporte-candelaria-paseo", category:"deporte_publico", name:"Candelaria — Paseo Deportivo y Calistenia", emoji:"🏃", color:"#0d47a1", lat:28.3589, lng:-16.3695,
-    desc:{ es:"El paseo marítimo de Candelaria incluye zona de calistenia outdoor y carril de running junto al mar con vistas a la Basílica de la Virgen de Candelaria. Barras instaladas por el ayuntamiento. Totalmente gratuito. El entorno es espectacular: arena volcánica negra, estatuas de los guanches y el mar del Atlántico. Ideal para una sesión de deporte con historia y paisaje." },
-    cat:{ es:"Running · Calistenia · Candelaria" },
-    tags:["Running","Calistenia","Gratuito","Candelaria","Este","Paseo Marítimo","Guanches"] },
-
   { id:"deporte-palm-mar-fitness", category:"deporte_publico", name:"Palm-Mar — Zona Fitness y Paddle", emoji:"🎾", color:"#00695c", lat:28.0289, lng:-16.6801,
     desc:{ es:"Palm-Mar, pequeño pueblo costero en el sur, dispone de zona de fitness municipal al aire libre y pistas de pádel y tenis de acceso público. Entorno tranquilo y muy local. Una de las pocas zonas del sur donde puede entrenar gratis con vistas al mar fuera de los circuitos turísticos. Ideal para deportistas que buscan tranquilidad." },
     cat:{ es:"Fitness · Pádel · Palm-Mar · Sur" },
@@ -16453,6 +16448,27 @@ const places = [
     desc:{ es:"Parque de calistenia al aire libre en Guía de Isora, con barras para entrenar con el propio peso." },
     cat:{ es:"Parques de calistenia · Guía de Isora" },
     tags:["Deportes","Guía de Isora"] },
+
+  /* ── Parques de calistenia del este (bloque 6e, nota 94): los de Candelaria, Güímar y Fasnia, hasta tres por
+     municipio; tres con el punto del fichero de centros deportivos del Cabildo y uno con el marcador de Jerome
+     (uno era de «Deporte al aire libre» y pasa aquí con su id). De dónde sale cada coordenada, en
+     datos/verificado.json ── */
+  { id:"deporte-candelaria-paseo", category:"calistenia", name:"Parque de calistenia de La Hornilla", emoji:"🤸", color:"#117864", lat:28.360299, lng:-16.367279,
+    desc:{ es:"Parque de calistenia al aire libre en Candelaria, con barras para entrenar con el propio peso." },
+    cat:{ es:"Parques de calistenia · Candelaria" },
+    tags:["Deportes","Candelaria"] },
+  { id:"calistenia-lapalmita-guimar", category:"calistenia", name:"Parque de calistenia de La Palmita", alias:"Parque La Palmita", emoji:"🤸", color:"#117864", lat:28.308927, lng:-16.387661,
+    desc:{ es:"Parque de calistenia al aire libre en Güímar, con barras para entrenar con el propio peso." },
+    cat:{ es:"Parques de calistenia · Güímar" },
+    tags:["Deportes","Güímar"] },
+  { id:"calistenia-puertito-guimar", category:"calistenia", name:"Parque de calistenia del Puertito de Güímar", emoji:"🤸", color:"#117864", lat:28.291949, lng:-16.378524,
+    desc:{ es:"Parque de calistenia al aire libre en Güímar, con barras para entrenar con el propio peso." },
+    cat:{ es:"Parques de calistenia · Güímar" },
+    tags:["Deportes","Güímar"] },
+  { id:"calistenia-losroques-fasnia", category:"calistenia", name:"Parque de calistenia de Los Roques", emoji:"🤸", color:"#117864", lat:28.221984, lng:-16.414832,
+    desc:{ es:"Parque de calistenia al aire libre en Fasnia, con barras para entrenar con el propio peso." },
+    cat:{ es:"Parques de calistenia · Fasnia" },
+    tags:["Deportes","Fasnia"] },
 ];
 
 /* Ya hay donde pegar. Si el fichero del idioma llego mientras se analizaba
@@ -33415,9 +33431,10 @@ const DP_ZONA_LUGAR = {
     'boxeo-numa-guiaisora boxeo-povedano-arona boxeo-powerkick-candelaria',
     'boxeo-teamsamuel-granadilla buceo-las-galletas buceo-los-cristianos buceo-los-gigantes',
     'buceo-puerto-colon calistenia-abrigos-granadilla calistenia-alcala-guiaisora',
-    'calistenia-arenales-arona calistenia-lasrosas-arona calistenia-madronal-adeje',
-    'calistenia-medano-granadilla calistenia-playaarena-santiagoteide',
-    'calistenia-playasanjuan-guiaisora calistenia-puerto-sanmiguel',
+    'calistenia-arenales-arona calistenia-lapalmita-guimar calistenia-lasrosas-arona',
+    'calistenia-losroques-fasnia calistenia-madronal-adeje calistenia-medano-granadilla',
+    'calistenia-playaarena-santiagoteide calistenia-playasanjuan-guiaisora',
+    'calistenia-puertito-guimar calistenia-puerto-sanmiguel',
     'calistenia-puertosantiago-santiagoteide camel-park camping-chio camping-el-contador',
     'camping-fuente-llano camping-las-lajas camping-madre-agua camping-nauta candelaria',
     'charco-abrigos charco-archile charco-golete ciudad-adeje ciudad-arafo ciudad-arico',

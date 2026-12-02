@@ -239,8 +239,11 @@ console.log('\n=== lugares ===');
    libre» que pasan a la capa con su id (Playa Martiánez y La Montañeta).
    1077 -> 1086 el 2 de diciembre de 2026: el bloque 6d (nota 91), la calistenia del noroeste y el oeste:
    nueve parques nuevos (El Molino, Santa Bárbara, Las Abiertas, La Caleta de Interián, Las Canteras, Puerto
-   Santiago, Playa de la Arena, Alcalá y Playa San Juan). */
-debe('lugares', PLACES.length, PLACES.length === 1086);
+   Santiago, Playa de la Arena, Alcalá y Playa San Juan).
+   1086 -> 1089 el 2 de diciembre de 2026: el bloque 6e (nota 94), la calistenia del este: tres parques
+   nuevos (La Palmita, el Puertito de Güímar y Los Roques) y uno de «Deporte al aire libre» que pasa a la
+   capa con su id (La Hornilla, el paseo de Candelaria). */
+debe('lugares', PLACES.length, PLACES.length === 1089);
 /* Y el resumen de arriba de AUDITORIA-FINAL.md («# 1 · Qué hay»): decia 787
    con 980 en el mapa (17 de octubre de 2026). Ahora se coteja aqui. */
 {
