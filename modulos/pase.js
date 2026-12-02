@@ -179,7 +179,7 @@
      la carretera. Las cuatro primeras van delante y en el mismo orden: las pruebas cuentan con ello */
   var RUTAS = [
     { id: 'teide', paradas: ['ciudad-orotava', 'teide-teleforico', 'roques-garcia', 'llano-ucanca', 'mir-narices-teide', 'ciudad-vilaflor'] },
-    { id: 'anaga', paradas: ['ciudad-laguna', 'mir-la-jardina', 'mirador-punta-homem', 'mirador-pico-ingles', 'mir-bailadero', 'nucleo-taganana', 'roque-bodegas', 'benijo'] },
+    { id: 'anaga', paradas: ['ciudad-laguna', 'mir-la-jardina', 'mirador-punta-homem', 'mirador-pico-ingles', 'mir-bailadero', 'nucleo-taganana', 'roque-bodegas'] },
     { id: 'teno', paradas: ['ciudad-santiago-teide', 'mir-cherfe', 'masca', 'mir-cruz-hilda', 'mir-baracan', 'mir-ermita-palmar', 'ciudad-buenavista', 'ciudad-garachico'] },
     { id: 'norte', paradas: ['ciudad-tacoronte', 'mir-la-garanona', 'mirador-humboldt', 'ciudad-orotava', 'ciudad-puerto-cruz', 'mir-rambla-castro', 'ciudad-san-juan-rambla', 'icod'] },
     { id: 'vino', paradas: ['ciudad-tegueste', 'casa-carta-valle-guerra', 'ciudad-tacoronte', 'casa-del-vino-sauzal', 'ciudad-matanza', 'ciudad-victoria', 'ciudad-santa-ursula'] },

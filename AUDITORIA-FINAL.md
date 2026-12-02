@@ -14527,7 +14527,7 @@ no la secundaria**.
 | Con alias de búsqueda, que los 3 filtros leen | **83** |
 | Con aviso `warn`, y su tipo existe en `WARN_I18N` | **117** · 0 huérfanos |
 | De esos, `warn:"mar"` | **50** |
-| URLs de lugar sin cifrar | **0** de 28 |
+| URLs de lugar sin cifrar | **0** de 31 |
 
 Cada cifra de esta tabla, y las dos del texto de abajo (los filtros del alias
 y las líneas con más de dos terminales), las coteja `auditar_datos.js`: si una
@@ -14613,6 +14613,8 @@ sitios de «Deporte al aire libre» fuera (ocho filas más de `places[]` en cada
 Y ese mismo día, de 1067 a 1077 lugares: la calistenia del norte (bloque 6c, nota 88), con diez parques nuevos y dos
 de «Deporte al aire libre» que pasan a la capa con su id (veinte filas más de `places[]` en cada idioma de
 `idiomas/*.json`: 2.478): 61 tablas, 3.997 filas y 6.343.
+Y el 2 de diciembre, las URLs de lugar, de 28 a 31: la fuente del cierre de la playa de Benijo, en su ficha y en la
+de su surf, y la del cierre de Las Gaviotas (nota 93), las tres con `estado:"cerrado"`.
 
 Lo que aparece y **viene de TITSA tal cual**: las paradas 5279 «La Romántica» y
 5280 «Geranios» comparten coordenada exacta en `stops.txt`, y 73 paradas no
