@@ -218,8 +218,8 @@
   "cat": "PR-TF 5 · Anaga (Trudny · 9 km · 4h)"
  },
  "prtf-6-3-benijo-draguillo": {
-  "desc": "8,4 km, 2,5-3 godziny. Startuje z legendarnej plaży Benijo i wspina się starymi wiejskimi drogami do przysiółka El Draguillo. Spektakularne widoki na Roques de Anaga, dzikie wybrzeże i lasy wawrzynowe. Trudność średnio-wysoka z powodu przewyższeń.",
-  "cat": "PR-TF 6.3 · Anaga (Średni · 8,4 km · 3h)"
+  "desc": "Wspina się z Benijo do Cruz de El Draguillo (482 m) drogą Camino del Paso del Hediondo: 2,19 km i 1 h 50 min, ponad 500 m podejścia, trudność średnia według Tenerife ON. Startuje na końcu drogi do Almácigi (TF-134) i prowadzi wśród licznych smoczych drzew i płatów lasu wawrzynowego, z widokiem na całą dolinę. Do Cruz de El Draguillo można dojść tylko pieszo.",
+  "cat": "PR-TF 6.3 · Anaga (Średni · 2,2 km · 1h 50min)"
  },
  "prtf-10-cruz-carmen-chinamada": {
   "desc": "Klasyczny szlak z Cruz del Carmen do jaskiniowego przysiółka Chinamada (zamieszkane domy w skale), jednej z etnograficznych pereł Anagi. 8,5 km w jedną stronę, 3,5 godziny. Przecina głęboki las wawrzynowy i spektakularne punkty widokowe. Można iść dalej do Punta del Hidalgo (wariant PR-TF 11). Autobusy 76, 77, 273 do Cruz del Carmen.",
@@ -350,7 +350,7 @@
   "cat": "D.O."
  },
  "siam-park": {
-  "desc": "Najlepszy park wodny świata. Gigantyczne fale, Wieża Smoka, biała plaża.",
+  "desc": "Park wodny w Costa Adeje inspirowany kulturą tajską. Wśród atrakcji: Tower of Power, z niemal pionowym spadkiem z 28 metrów, który kończy się pod akwarium z rekinami i płaszczkami; The Dragon, symulujący nieważkość; oraz Wave Palace, z falami o wysokości kilku metrów.",
   "cat": "Park wodny"
  },
  "jungle-park": {
@@ -374,7 +374,7 @@
   "cat": "Obszar przyrodniczy · Güímar · Wulkaniczny · Wschodnie wybrzeże"
  },
  "jardin-botanico-puerto-cruz": {
-  "desc": "Najstarszy ogród botaniczny Wysp Kanaryjskich i drugi najstarszy w Hiszpanii, założony w 1788 roku na rozkaz króla Karola III. Położony w Puerto de la Cruz (Calle Retama 2), mieści ponad 5000 gatunków tropikalnych i subtropikalnych oraz stuletnie drzewa o wysokości ponad 40 m. Dobro Kultury od 1994 roku. Godziny: 09:00–18:00 (zamknięte 1 stycznia, w Wielki Piątek i 25 grudnia). Dostępny pieszo z centrum Puerto de la Cruz.",
+  "desc": "Ogród aklimatyzacyjny założony w 1788 roku na rozkaz króla Karola III, by uprawiać gatunki z tropików. Położony w Puerto de la Cruz (Calle Retama 2), mieści ponad 3000 gatunków, głównie egzotycznych, oraz stuletnie okazy. Dobro Kultury w kategorii ogród historyczny. Godziny: 09:00–18:00 (zamknięte 1 stycznia, w Wielki Piątek i 25 grudnia). Dostępny pieszo z centrum Puerto de la Cruz.",
   "cat": "Ogród botaniczny · Puerto de la Cruz · 1788"
  },
  "jardines-victoria-orotava": {

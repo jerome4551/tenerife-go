@@ -776,16 +776,16 @@
   {
    "tabla": "places",
    "clave": "prtf-6-3-benijo-draguillo.desc",
-   "es": "8,4 km, 2,5-3 horas. Parte de la mítica Playa de Benijo y sube por antiguos caminos rurales hasta el caserío de El Draguillo. Vistas espectaculares de los Roques de Anaga, costa salvaje y bosques de laurisilva. Dificultad media-alta por el desnivel.",
+   "es": "Sube de Benijo a la Cruz de El Draguillo (482 m) por el Camino del Paso del Hediondo: 2,19 km y 1 h 50 min, con más de 500 m de desnivel de subida y dificultad media, según Tenerife ON. Sale del final de la carretera de Almáciga (TF-134) y pasa entre numerosos dragos y manchas de laurisilva, con vistas de todo el valle. A la Cruz de El Draguillo solo se llega a pie.",
    "forma": "texto",
-   "ro": "8,4 km, 2,5-3 ore. Pornește de la legendara Playa de Benijo și urcă pe vechi drumuri rurale până la cătunul El Draguillo. Priveliști spectaculoase spre Roques de Anaga, spre coasta sălbatică și spre pădurile de laur. Dificultate medie spre ridicată, din cauza diferenței de nivel."
+   "ro": "Urcă de la Benijo la Cruz de El Draguillo (482 m) pe Camino del Paso del Hediondo: 2,19 km și 1 h 50 min, cu peste 500 m de urcare și dificultate medie, potrivit Tenerife ON. Pornește de la capătul drumului spre Almáciga (TF-134) și trece printre numeroși dragonieri și pâlcuri de pădure de laur, cu priveliști spre toată valea. La Cruz de El Draguillo se ajunge doar pe jos."
   },
   {
    "tabla": "places",
    "clave": "prtf-6-3-benijo-draguillo.cat",
-   "es": "PR-TF 6.3 · Anaga (Medio · 8,4 km · 3h)",
+   "es": "PR-TF 6.3 · Anaga (Medio · 2,2 km · 1h 50min)",
    "forma": "texto",
-   "ro": "PR-TF 6.3 · Anaga (Mediu · 8,4 km · 3h)"
+   "ro": "PR-TF 6.3 · Anaga (Mediu · 2,2 km · 1h 50min)"
   },
   {
    "tabla": "places",
@@ -1238,9 +1238,9 @@
   {
    "tabla": "places",
    "clave": "siam-park.desc",
-   "es": "Mejor parque acuático del mundo. Olas gigantes, Torre del Dragón, playa blanca.",
+   "es": "Parque acuático de Costa Adeje inspirado en la cultura tailandesa. Entre sus atracciones, la Tower of Power (Torre del Poder), con 28 metros de caída casi vertical que acaba bajo un acuario de tiburones y rayas; The Dragon, que simula la ingravidez, y el Wave Palace (Palacio de Olas), con olas de varios metros.",
    "forma": "texto",
-   "ro": "Cel mai bun parc acvatic din lume. Valuri uriașe, Turnul Dragonului, plajă albă."
+   "ro": "Parc acvatic din Costa Adeje, inspirat de cultura thailandeză. Printre atracții: Tower of Power, cu o cădere aproape verticală de 28 de metri care se termină sub un acvariu cu rechini și pisici-de-mare; The Dragon, care simulează imponderabilitatea; și Wave Palace, cu valuri de câțiva metri."
   },
   {
    "tabla": "places",
@@ -1322,9 +1322,9 @@
   {
    "tabla": "places",
    "clave": "jardin-botanico-puerto-cruz.desc",
-   "es": "El jardín botánico más antiguo de Canarias y segundo más antiguo de España, fundado en 1788 por orden del rey Carlos III. Situado en Puerto de la Cruz (Calle Retama 2), alberga más de 5.000 especies tropicales y subtropicales y árboles centenarios de más de 40 m. Bien de Interés Cultural desde 1994. Horario: 09:00–18:00h (cerrado 1 enero, Viernes Santo, 25 diciembre). Accesible a pie desde el centro de Puerto de la Cruz.",
+   "es": "Jardín de aclimatación fundado en 1788 por orden del rey Carlos III, para cultivar especies de los trópicos. Situado en Puerto de la Cruz (Calle Retama 2), alberga más de 3.000 especies, sobre todo de flora exótica, y ejemplares centenarios. Bien de Interés Cultural, con categoría de Jardín Histórico. Horario: 09:00–18:00h (cerrado 1 enero, Viernes Santo, 25 diciembre). Accesible a pie desde el centro de Puerto de la Cruz.",
    "forma": "texto",
-   "ro": "Cea mai veche grădină botanică din Insulele Canare și a doua ca vechime din Spania, fondată în 1788 din ordinul regelui Carol al III-lea. Se află în Puerto de la Cruz (Calle Retama 2) și găzduiește peste 5.000 de specii tropicale și subtropicale, precum și arbori seculari de peste 40 m. Bun de interes cultural din 1994. Program: 09:00–18:00 (închis la 1 ianuarie, în Vinerea Mare și la 25 decembrie). Accesibilă pe jos din centrul orașului Puerto de la Cruz."
+   "ro": "Grădină de aclimatizare fondată în 1788 din ordinul regelui Carol al III-lea, pentru cultivarea speciilor de la tropice. Se află în Puerto de la Cruz (Calle Retama 2) și găzduiește peste 3.000 de specii, mai ales floră exotică, precum și exemplare seculare. Bun de interes cultural, în categoria Grădină istorică. Program: 09:00–18:00 (închis la 1 ianuarie, în Vinerea Mare și la 25 decembrie). Accesibilă pe jos din centrul orașului Puerto de la Cruz."
   },
   {
    "tabla": "places",
@@ -1812,9 +1812,9 @@
   {
    "tabla": "places",
    "clave": "cueva-viento.desc",
-   "es": "El tubo volcánico más largo de Europa con más de 18 km. Formado hace 27.000 años por la lava del Teide. Visitas guiadas limitadas. Imprescindible reservar.",
+   "es": "El tubo volcánico más grande de Europa, con 18,5 km topografiados. Se formó hace 27.000 años con la lava de la primera fase eruptiva del Pico Viejo, el volcán vecino del Teide. Visitas guiadas limitadas. Imprescindible reservar.",
    "forma": "texto",
-   "ro": "Cel mai lung tub vulcanic din Europa, cu peste 18 km. Format acum 27.000 de ani de lava vulcanului Teide. Vizite ghidate limitate. Rezervarea este indispensabilă."
+   "ro": "Cel mai mare tub vulcanic din Europa, cu 18,5 km cartografiați. S-a format acum 27.000 de ani din lava primei faze eruptive a vulcanului Pico Viejo, vecinul lui Teide. Vizite ghidate limitate. Rezervarea este indispensabilă."
   },
   {
    "tabla": "places",
@@ -2456,9 +2456,9 @@
   {
    "tabla": "places",
    "clave": "whale-watching.desc",
-   "es": "El mejor avistamiento de ballenas y delfines del Atlántico. 300+ ballenas piloto residentes todo el año.",
+   "es": "Desde Puerto Colón salen barcos para ver ballenas y delfines en la Franja Marina Teno-Rasca, zona especial de conservación que baña la costa oeste de Tenerife, de Buenavista del Norte a Arona, y donde se han registrado hasta 22 especies de cetáceos. El calderón tropical y el delfín mular viven allí todo el año; según el Ministerio para la Transición Ecológica, esta población residente de calderón tropical es una de las pocas que se conocen en el mundo. Contrate una empresa autorizada: sus barcos llevan la bandera amarilla Barco Azul.",
    "forma": "texto",
-   "ro": "Cea mai bună observare a balenelor și delfinilor din Atlantic. Peste 300 de balene-pilot rezidente tot anul."
+   "ro": "Din Puerto Colón pleacă bărci pentru observarea balenelor și delfinilor în Franja Marina Teno-Rasca, arie specială de conservare de-a lungul coastei de vest a insulei Tenerife, de la Buenavista del Norte la Arona, unde au fost înregistrate până la 22 de specii de cetacee. Balena-pilot cu înotătoare scurte și delfinul cu bot gros trăiesc acolo tot anul; potrivit Ministerului spaniol pentru Tranziție Ecologică, această populație rezidentă de balene-pilot este una dintre puținele cunoscute în lume. Alegeți o firmă autorizată: bărcile ei arborează steagul galben Barco Azul / Blue Boat."
   },
   {
    "tabla": "places",

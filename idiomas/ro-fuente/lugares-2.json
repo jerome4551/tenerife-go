@@ -1364,9 +1364,9 @@
   {
    "tabla": "places",
    "clave": "puerto-gigantes.desc",
-   "es": "Uno de los puertos deportivos más espectaculares de Canarias, enclavado al pie de los acantilados de Los Gigantes (600m). Salida de excursiones de avistamiento de cetáceos, buceo y snorkel. Restaurantes con vistas únicas a los acantilados. Puerto muy concurrido en verano. Totalmente accesible al público.",
+   "es": "Puerto deportivo al pie de los acantilados de Los Gigantes, paredes de hasta 600 metros del Parque Rural de Teno, junto a la playa de Los Guíos. De aquí salen barcos para ver cetáceos, excursiones en kayak y salidas de buceo y snorkel.",
    "forma": "texto",
-   "ro": "Unul dintre cele mai spectaculoase porturi de agrement din Insulele Canare, la poalele falezelor Los Gigantes (600 m). De aici pleacă excursii de observare a cetaceelor, de scufundări și de snorkeling. Restaurante cu priveliști unice spre faleze. Port foarte aglomerat vara. Complet accesibil publicului."
+   "ro": "Port de agrement la poalele falezelor Los Gigantes, pereți de până la 600 de metri din Parcul Rural Teno, lângă plaja Los Guíos. De aici pleacă bărcile pentru observarea cetaceelor, excursiile cu caiacul și ieșirile de scufundări și snorkeling."
   },
   {
    "tabla": "places",
@@ -1728,9 +1728,9 @@
   {
    "tabla": "places",
    "clave": "buceo-los-gigantes.desc",
-   "es": "Los Gigantes es uno de los mejores destinos de buceo de Tenerife, con algunos de los acantilados más altos de Europa (600 m) como telón de fondo submarino. Los Gigantes Diving Centre, en el embarcadero 6 de la Marina, lleva décadas operando inmersiones guiadas PADI a los mejores puntos: cueva de La Corona, arrecifes volcánicos, tortugas verdes y rayas. Visibilidad media 20-30 m. Temperatura del agua 18-24°C todo el año. Cursos Open Water desde cero. También snorkel y bautismos. Salidas diarias en barco. Abierto L-S 9:30-16:00.",
+   "es": "Centro de buceo en el puerto deportivo de Los Gigantes, al pie de los acantilados. Es centro PADI de cinco estrellas: inmersiones guiadas, cursos y snorkel, y reconoce las titulaciones de todas las agencias. La lancha sale del mismo puerto. Se bucea en la Franja Marina Teno-Rasca, zona especial de conservación, donde son habituales la tortuga boba y la tortuga verde.",
    "forma": "texto",
-   "ro": "Los Gigantes este una dintre cele mai bune destinații de scufundări din Tenerife, cu unele dintre cele mai înalte faleze din Europa (600 m) drept decor subacvatic. Los Gigantes Diving Centre, la debarcaderul 6 din portul de agrement, organizează de zeci de ani scufundări ghidate PADI în cele mai bune locuri: peștera La Corona, recifuri vulcanice, broaște-țestoase verzi și pisici-de-mare. Vizibilitate medie de 20-30 m. Temperatura apei: 18-24°C tot anul. Cursuri Open Water de la zero. De asemenea, snorkeling și botezuri de scufundare. Ieșiri zilnice cu barca. Deschis luni-sâmbătă, 9:30-16:00."
+   "ro": "Centru de scufundări în portul de agrement din Los Gigantes, la poalele falezelor. Este un centru PADI de cinci stele: scufundări ghidate, cursuri și snorkeling, și recunoaște brevetele tuturor organizațiilor. Barca pleacă din același port. Scufundările au loc în Franja Marina Teno-Rasca, arie specială de conservare unde țestoasa caretta și țestoasa verde sunt prezente în mod obișnuit."
   },
   {
    "tabla": "places",
@@ -1812,16 +1812,16 @@
   {
    "tabla": "places",
    "clave": "kayak-los-gigantes.desc",
-   "es": "Kayak bajo algunos de los acantilados más altos de Europa es la experiencia acuática más icónica de Tenerife. Desde el Puerto de Los Gigantes se palean junto a paredes volcánicas de hasta 600 metros de altura que caen verticalmente al mar. La ruta estándar va hasta el Barranco Seco, con parada para nadar en calas sin acceso por tierra. En temporada favorable se avistan delfines mulares, calderones grises y tortugas. Empresa de referencia: Teno Activo. Salidas todos los días del año. No se necesita experiencia previa — briefing básico en el puerto antes de salir. Duración: ~2 horas. Kayaks individuales y dobles.",
+   "es": "Desde el puerto de Los Gigantes salen excursiones guiadas en kayak junto a los acantilados de Los Gigantes, paredes de hasta 600 metros que caen a pico sobre el mar, en el Parque Rural de Teno. Las rutas cambian según la empresa y el estado del mar; algunas llegan a Barranco Seco, una cala a la que por tierra solo se llega a pie, por un sendero de montaña. Estas aguas son zona especial de conservación: el delfín mular y el calderón tropical viven aquí todo el año, y la tortuga boba y la tortuga verde son habituales.",
    "forma": "texto",
-   "ro": "O tură cu caiacul sub unele dintre cele mai înalte faleze din Europa este cea mai emblematică experiență pe apă din Tenerife. Din portul Los Gigantes se vâslește pe lângă pereți vulcanici de până la 600 de metri înălțime, care cad vertical în mare. Traseul obișnuit merge până la Barranco Seco, cu o oprire pentru înot în golfulețe la care nu se poate ajunge pe uscat. În sezonul potrivit se pot vedea delfini cu bot gros, delfini Risso și broaște-țestoase. Firmă de referință: Teno Activo. Ieșiri în fiecare zi a anului. Nu este nevoie de experiență — un scurt instructaj în port înainte de plecare. Durată: ~2 ore. Caiace de o persoană și de două persoane."
+   "ro": "Din portul Los Gigantes pleacă excursii ghidate cu caiacul pe lângă falezele Los Gigantes, pereți de până la 600 de metri care cad vertical în mare, în Parcul Rural Teno. Traseele diferă în funcție de firmă și de starea mării; unele ajung la Barranco Seco, un golfuleț la care pe uscat se ajunge doar pe jos, pe o potecă de munte. Aceste ape sunt arie specială de conservare: delfinul cu bot gros și balena-pilot cu înotătoare scurte trăiesc aici tot anul, iar țestoasa caretta și țestoasa verde sunt prezente în mod obișnuit."
   },
   {
    "tabla": "places",
    "clave": "kayak-los-gigantes.cat",
-   "es": "Kayak · Los Gigantes · Acantilados 600m · Toda la isla",
+   "es": "Kayak · Los Gigantes · Acantilados 600m",
    "forma": "texto",
-   "ro": "Caiac · Los Gigantes · Faleze de 600 m · Toată insula"
+   "ro": "Caiac · Los Gigantes · Faleze de 600 m"
   },
   {
    "tabla": "places",

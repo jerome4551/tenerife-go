@@ -1280,9 +1280,9 @@
   {
    "tabla": "places",
    "clave": "museo-carnaval-sct.desc",
-   "es": "Museo dedicado al Carnaval de Santa Cruz, declarado de Interés Turístico Internacional. Historia, trajes y fotografías del segundo carnaval más famoso del mundo tras el de Río.",
+   "es": "La Casa del Carnaval, abierta en 2017 en el Barranco de Santos, junto al Puente Galcerán (calle Aguere, 17): un espacio didáctico e interactivo sobre el Carnaval de Santa Cruz, declarado de Interés Turístico Internacional. Exposición permanente de trajes y elementos del Carnaval, que se renueva cada año, y aplicaciones para probarse disfraces. La entrada es gratuita: las entradas se reservan en su web.",
    "forma": "texto",
-   "ro": "Muzeu dedicat Carnavalului din Santa Cruz, declarat de interes turistic internațional. Istorie, costume și fotografii ale celui de-al doilea cel mai faimos carnaval din lume, după cel de la Rio."
+   "ro": "La Casa del Carnaval, deschisă în 2017 în Barranco de Santos, lângă podul Galcerán (calle Aguere, 17): un spațiu didactic și interactiv despre Carnavalul din Santa Cruz, declarat de interes turistic internațional. Expoziție permanentă de costume și obiecte ale Carnavalului, reînnoită în fiecare an, și aplicații pentru probarea costumelor. Intrarea este gratuită: biletele se rezervă pe site-ul său."
   },
   {
    "tabla": "places",
@@ -2064,9 +2064,9 @@
   {
    "tabla": "places",
    "clave": "wc-medano.desc",
-   "es": "Viento, olas y cometas: El Médano en directo, meca del windsurf.",
+   "es": "Viento, olas y cometas: El Médano en directo, la capital del windsurf y el kitesurf de la isla según Turismo de Tenerife.",
    "forma": "texto",
-   "ro": "Vânt, valuri și zmeie: El Médano în direct, Mecca windsurfingului."
+   "ro": "Vânt, valuri și zmeie: El Médano în direct, capitala windsurfingului și a kitesurfingului de pe insulă, potrivit Turismo de Tenerife."
   },
   {
    "tabla": "places",
