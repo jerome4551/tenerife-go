@@ -1162,6 +1162,42 @@
   "deporte-realejos-street-workout": {
    "fecha": "2026-12-01",
    "fuente": "Marcador de Jerome en Google Maps, captura del 01-12-2026 (28.3891738, -16.5632197; «Dirección cercana: Street Workout Los Realejos, C. los Afligidos, 121, 38419 Los Realejos»; el «Cerca de…» nombra una finca que no consta como sitio público y no se copia); no está en el fichero del Cabildo; el texto de mayo de la app hablaba de un parque de calistenia en ese barrio (lo llamaba «La Montaña»); en OpenStreetMap, a 16 m de un parque sin nombre, a 23 m de la calle Barbuzano y a 24 m de la calle Los Afligidos; el barrio, La Montañeta (a 174 m)"
+  },
+  "calistenia-elmolino-icod": {
+   "fecha": "2026-12-01",
+   "fuente": "Cabildo de Tenerife, datos abiertos: «Centros deportivos y de ocio en Tenerife» (CC BY; el portal lo da actualizado el 31-05-2026; leído el 01-12-2026): «Parque calistenia», Calle Antonio Perez Diaz, 22, 38430 Icod de los Vinos (28.37492489, -16.71196255; dado de alta el 23-10-2023); y calisthenics-parks.com (el sitio 3263, «Icod de los Vinos - Calisthenics Station - Estadio el Molino», Camino Las Charnecas 9, San Felipe): barras de dominadas, paralelas y espaldera. En OpenStreetMap, a 5 m de una pista, a 37 m del Pabellón Municipal José Leonardo Rodríguez García y a 62 m del Estadio el Molino"
+  },
+  "calistenia-santabarbara-icod": {
+   "fecha": "2026-12-02",
+   "fuente": "Marcador de Jerome en Google Maps, captura del 02-12-2026 (28.3716862, -16.6902518; «Cerca de Iglesia de Santa Bárbara, Icod de los Vinos»; «Dirección cercana: Parque de calistenia, C. Pérez Rijo, 9, 38434 Icod de los Vinos»). No está en el fichero del Cabildo ni en calisthenics-parks.com: entra con el marcador de Jerome, que lo mete (02-12, hacia las 09:35). En OpenStreetMap, a 19 m de la calle Pérez Rijo, a 27 m de una pista y a 52 m del Polideportivo Santa Bárbara; el barrio, Santa Bárbara (a 298 m)"
+  },
+  "calistenia-lasabiertas-icod": {
+   "fecha": "2026-12-02",
+   "fuente": "Marcador de Jerome en Google Maps, captura del 02-12-2026 (28.3412330, -16.7296166; «Junto a Ermita de Nuestra Señora del Carmen, Icod de los Vinos»; «Dirección cercana: Espacio de Ocio y Deporte Las Abiertas, Caserio las Abiertas, 7, 38439 Icod de los Vinos»). No está en el fichero del Cabildo ni en calisthenics-parks.com: entra con el marcador de Jerome, que lo mete (02-12, hacia las 09:35; se le dijo que en la vista de la calle de su captura solo se veía el parque infantil). En OpenStreetMap, el caserío Las Abiertas a 118 m, una escuela a 123 m y una pista a 132 m"
+  },
+  "calistenia-caleta-garachico": {
+   "fecha": "2026-12-01",
+   "fuente": "Cabildo de Tenerife, datos abiertos: «Centros deportivos y de ocio en Tenerife» (CC BY; el portal lo da actualizado el 31-05-2026; leído el 01-12-2026): «Parque calistenia», Calle Islas Canarias, 6, 38460, referencia «La Caleta» (28.37222055, -16.79154285; dado de alta el 23-10-2023). El fichero la pone en Los Silos, pero el punto cae en Garachico por el polígono del municipio (La Caleta de Interián está repartida entre los dos), y otra fila del mismo fichero, «Gimnasio aire libre», Avenida Daute, referencia «La Caleta de Interian», en Garachico, está a 8 m (28.37225528, -16.79161842; dada de alta el 27-09-2024). Y calisthenics-parks.com (el sitio 19423, «Calisthenics Park Garachico», Calle Sabino Berthelot 10, 38460 Garachico): barras de dominadas, paralelas, espaldera, barras bajas y anillas. En OpenStreetMap, a 23 m de un parque sin nombre, a 28 m de la calle Islas Canarias y a 44 m de la calle Sabino Berthelot"
+  },
+  "calistenia-lascanteras-buenavista": {
+   "fecha": "2026-12-02",
+   "fuente": "Marcador de Jerome en Google Maps, captura del 02-12-2026 (28.3665979, -16.8367986; el «Cerca de…» nombra un restaurante y no se copia; «Dirección cercana: Parque biosaludable Las Canteras, C. Trans. San Juan de Taco, 1, 38480 Buenavista del Nte.»). No está en el fichero del Cabildo ni en calisthenics-parks.com: entra con el marcador de Jerome, que lo mete (02-12, hacia las 09:35; en la vista de la calle de su captura se ven barras). En OpenStreetMap, a 30 m de la calle Doña Clotilde, a 59 m de la calle San Juan de Taco y a 66 m de un parque sin nombre; el barrio, Las Canteras (a 194 m)"
+  },
+  "calistenia-puertosantiago-santiagoteide": {
+   "fecha": "2026-12-02",
+   "fuente": "Marcador de Jerome en Google Maps, captura del 02-12-2026 (28.2386704, -16.8392213; el «Cerca de…» nombra un supermercado y no se copia; «Dirección cercana: Plaza de calistenia, Av. Quinto Centenario, 66, 38683 Santiago del Teide»); y calisthenics-parks.com (el sitio 31300, «Parque Calistenia Santiago Del Teide», Rotonda Pescadora, 38683 Santiago del Teide): barras de dominadas, paralelas, escalera horizontal y espaldera. No está en el fichero del Cabildo (su fila de Puerto de Santiago, la de Playa de la Arena, está a 701 m). En OpenStreetMap, a 9 m de un parque sin nombre, a 57 m de la Avenida Quinto Centenario y a 61 m de la Rotonda Pescadora; el barrio, Puerto Santiago (a 177 m)"
+  },
+  "calistenia-playaarena-santiagoteide": {
+   "fecha": "2026-12-01",
+   "fuente": "Cabildo de Tenerife, datos abiertos: «Centros deportivos y de ocio en Tenerife» (CC BY; el portal lo da actualizado el 31-05-2026; leído el 01-12-2026): «Parque calistenia», Calle Lajial, s/n, 38683, referencia «Puerto de Santiago» (28.232415, -16.83829426; dado de alta el 24-10-2023). El fichero la pone en Guía de Isora, pero el punto cae en Santiago del Teide por el polígono del municipio. Y calisthenics-parks.com (el sitio 5746, «Santiago del Teide - Parque Calistenia - Calle Leonardo Torriani», Calle Leonardo Torriani 2, Playa de la Arena): barras de dominadas, paralelas, escalera horizontal y espaldera. En OpenStreetMap, a 14 m de un parque sin nombre, a 23 m de una pista, a 29 m de la calle el Lajial y a 40 m de la calle Leonardo Torriani; el barrio, Playa de la Arena"
+  },
+  "calistenia-alcala-guiaisora": {
+   "fecha": "2026-12-01",
+   "fuente": "Cabildo de Tenerife, datos abiertos: «Centros deportivos y de ocio en Tenerife» (CC BY; el portal lo da actualizado el 31-05-2026; leído el 01-12-2026): «Parque calistenia», Paseo Maritimo Gabriel Escarrer, 3, 38686 Guía de Isora, referencia «Alcala» (28.20258474, -16.83228601; dado de alta el 24-10-2023), y en la misma dirección, a 20 m, una fila «Gimnasio al aire libre»; en OpenStreetMap, a 5 m de «Street Workout Alcalá» (una zona de ejercicio al aire libre) y a 7 m de un parque, junto al Paseo Marítimo Gabriel Escarrer (55 m)"
+  },
+  "calistenia-playasanjuan-guiaisora": {
+   "fecha": "2026-12-01",
+   "fuente": "Cabildo de Tenerife, datos abiertos: «Centros deportivos y de ocio en Tenerife» (CC BY; el portal lo da actualizado el 31-05-2026; leído el 01-12-2026): «Parque calistenia», Calle Marejadilla, s/n, 38687 Guía de Isora, referencia «Playa San Juan» (28.18285604, -16.82005947; dado de alta el 24-10-2023); y calisthenics-parks.com (el sitio 17882, «Outdoor gym Boardwalk San Juan», Calle Marejadilla 14, 38687 Guía de Isora): barras de dominadas, paralelas, escalera horizontal, espaldera, barras bajas y bancos. En OpenStreetMap, a 40 m de la calle Marejadilla y a 46 m de un parque"
   }
  },
  "areas": {

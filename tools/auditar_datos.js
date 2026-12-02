@@ -236,8 +236,11 @@ console.log('\n=== lugares ===');
    1067 -> 1077 el 1 de diciembre de 2026: el bloque 6c (nota 88), la calistenia del norte: diez parques
    nuevos (Hoya Machado, Los Nateros, El Pinar, la Avenida Las Palmeras, El Calvario, Taoro, la Avenida
    Comunidad Iberoamericana, Toscal-Longuera, Realejo Bajo y El Nazareno) y dos de «Deporte al aire
-   libre» que pasan a la capa con su id (Playa Martiánez y La Montañeta). */
-debe('lugares', PLACES.length, PLACES.length === 1077);
+   libre» que pasan a la capa con su id (Playa Martiánez y La Montañeta).
+   1077 -> 1086 el 2 de diciembre de 2026: el bloque 6d (nota 91), la calistenia del noroeste y el oeste:
+   nueve parques nuevos (El Molino, Santa Bárbara, Las Abiertas, La Caleta de Interián, Las Canteras, Puerto
+   Santiago, Playa de la Arena, Alcalá y Playa San Juan). */
+debe('lugares', PLACES.length, PLACES.length === 1086);
 /* Y el resumen de arriba de AUDITORIA-FINAL.md («# 1 · Qué hay»): decia 787
    con 980 en el mapa (17 de octubre de 2026). Ahora se coteja aqui. */
 {

@@ -1,0 +1,133 @@
+{
+ "_": "Rumano (ro) de los parques de calistenia del mapa (bloque 6d de «Su deporte», nota 91): los del noroeste y el oeste (Icod de los Vinos, Garachico, Buenavista del Norte, Santiago del Teide y Guía de Isora), al final de places[]. Cada texto lleva el castellano que traduce. Lo monta tools/lugares_traduccion.js en idiomas/ro.json cuando todos los trozos casen con index.html.",
+ "idioma": "ro",
+ "fichero": "idiomas/ro.json",
+ "filas": [
+  {
+   "tabla": "places",
+   "clave": "calistenia-elmolino-icod.desc",
+   "es": "Parque de calistenia al aire libre en Icod de los Vinos, con barras para entrenar con el propio peso.",
+   "forma": "texto",
+   "ro": "Parc de calistenie în aer liber în Icod de los Vinos, cu bare pentru antrenament cu greutatea propriului corp."
+  },
+  {
+   "tabla": "places",
+   "clave": "calistenia-elmolino-icod.cat",
+   "es": "Parques de calistenia · Icod de los Vinos",
+   "forma": "texto",
+   "ro": "Parcuri de calistenie · Icod de los Vinos"
+  },
+  {
+   "tabla": "places",
+   "clave": "calistenia-santabarbara-icod.desc",
+   "es": "Parque de calistenia al aire libre en Icod de los Vinos, con barras para entrenar con el propio peso.",
+   "forma": "texto",
+   "ro": "Parc de calistenie în aer liber în Icod de los Vinos, cu bare pentru antrenament cu greutatea propriului corp."
+  },
+  {
+   "tabla": "places",
+   "clave": "calistenia-santabarbara-icod.cat",
+   "es": "Parques de calistenia · Icod de los Vinos",
+   "forma": "texto",
+   "ro": "Parcuri de calistenie · Icod de los Vinos"
+  },
+  {
+   "tabla": "places",
+   "clave": "calistenia-lasabiertas-icod.desc",
+   "es": "Parque de calistenia al aire libre en Icod de los Vinos, con barras para entrenar con el propio peso.",
+   "forma": "texto",
+   "ro": "Parc de calistenie în aer liber în Icod de los Vinos, cu bare pentru antrenament cu greutatea propriului corp."
+  },
+  {
+   "tabla": "places",
+   "clave": "calistenia-lasabiertas-icod.cat",
+   "es": "Parques de calistenia · Icod de los Vinos",
+   "forma": "texto",
+   "ro": "Parcuri de calistenie · Icod de los Vinos"
+  },
+  {
+   "tabla": "places",
+   "clave": "calistenia-caleta-garachico.desc",
+   "es": "Parque de calistenia al aire libre en Garachico, con barras para entrenar con el propio peso.",
+   "forma": "texto",
+   "ro": "Parc de calistenie în aer liber în Garachico, cu bare pentru antrenament cu greutatea propriului corp."
+  },
+  {
+   "tabla": "places",
+   "clave": "calistenia-caleta-garachico.cat",
+   "es": "Parques de calistenia · Garachico",
+   "forma": "texto",
+   "ro": "Parcuri de calistenie · Garachico"
+  },
+  {
+   "tabla": "places",
+   "clave": "calistenia-lascanteras-buenavista.desc",
+   "es": "Parque de calistenia al aire libre en Buenavista del Norte, con barras para entrenar con el propio peso.",
+   "forma": "texto",
+   "ro": "Parc de calistenie în aer liber în Buenavista del Norte, cu bare pentru antrenament cu greutatea propriului corp."
+  },
+  {
+   "tabla": "places",
+   "clave": "calistenia-lascanteras-buenavista.cat",
+   "es": "Parques de calistenia · Buenavista del Norte",
+   "forma": "texto",
+   "ro": "Parcuri de calistenie · Buenavista del Norte"
+  },
+  {
+   "tabla": "places",
+   "clave": "calistenia-puertosantiago-santiagoteide.desc",
+   "es": "Parque de calistenia al aire libre en Santiago del Teide, con barras para entrenar con el propio peso.",
+   "forma": "texto",
+   "ro": "Parc de calistenie în aer liber în Santiago del Teide, cu bare pentru antrenament cu greutatea propriului corp."
+  },
+  {
+   "tabla": "places",
+   "clave": "calistenia-puertosantiago-santiagoteide.cat",
+   "es": "Parques de calistenia · Santiago del Teide",
+   "forma": "texto",
+   "ro": "Parcuri de calistenie · Santiago del Teide"
+  },
+  {
+   "tabla": "places",
+   "clave": "calistenia-playaarena-santiagoteide.desc",
+   "es": "Parque de calistenia al aire libre en Santiago del Teide, con barras para entrenar con el propio peso.",
+   "forma": "texto",
+   "ro": "Parc de calistenie în aer liber în Santiago del Teide, cu bare pentru antrenament cu greutatea propriului corp."
+  },
+  {
+   "tabla": "places",
+   "clave": "calistenia-playaarena-santiagoteide.cat",
+   "es": "Parques de calistenia · Santiago del Teide",
+   "forma": "texto",
+   "ro": "Parcuri de calistenie · Santiago del Teide"
+  },
+  {
+   "tabla": "places",
+   "clave": "calistenia-alcala-guiaisora.desc",
+   "es": "Parque de calistenia al aire libre en Guía de Isora, con barras para entrenar con el propio peso.",
+   "forma": "texto",
+   "ro": "Parc de calistenie în aer liber în Guía de Isora, cu bare pentru antrenament cu greutatea propriului corp."
+  },
+  {
+   "tabla": "places",
+   "clave": "calistenia-alcala-guiaisora.cat",
+   "es": "Parques de calistenia · Guía de Isora",
+   "forma": "texto",
+   "ro": "Parcuri de calistenie · Guía de Isora"
+  },
+  {
+   "tabla": "places",
+   "clave": "calistenia-playasanjuan-guiaisora.desc",
+   "es": "Parque de calistenia al aire libre en Guía de Isora, con barras para entrenar con el propio peso.",
+   "forma": "texto",
+   "ro": "Parc de calistenie în aer liber în Guía de Isora, cu bare pentru antrenament cu greutatea propriului corp."
+  },
+  {
+   "tabla": "places",
+   "clave": "calistenia-playasanjuan-guiaisora.cat",
+   "es": "Parques de calistenia · Guía de Isora",
+   "forma": "texto",
+   "ro": "Parcuri de calistenie · Guía de Isora"
+  }
+ ]
+}
