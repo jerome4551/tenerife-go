@@ -12322,6 +12322,65 @@ CC BY» en las fichas que salen de sus dos ficheros: los once parques de este y 
 de instalaciones deportivas. Es de la licencia, así que espera su sí. La segunda: con el 6c, «Street Workout» también
 se queda sin ficha (10 filas más).
 
+## La calistenia del norte (bloque 6c): doce parques, de Tacoronte a Los Realejos, y 1077 lugares (2 de diciembre)
+
+**De dónde sale.** Jérôme, el 1 de diciembre, con sus marcadores de Google Maps. A las 14:57, dos (La Orotava y El
+Calvario, en Santa Úrsula) de los ocho sitios que se le propusieron: «El resto no va mira por otros». A las 16:16, de
+los tres que se le mandaron después: «Si lo tiene en dos lugares ponlos». A las 18:48, los dos de Los Realejos. Y
+sobre los dos sitios de mayo de su zona («2 si»: que vuelvan), sus marcadores de las 23:21 y las 23:23. Llegó
+`mapa-calistenia-bloque-6c-version-3.zip` (nota 88: el `0023`, el 6c, y el `0024`, `REVISION-LUGARES.md`; sus 135
+huellas, bien, dos de ellas de capturas con tildes en el nombre, comprobadas por su contenido), que sustituye a las
+versiones 1 y 2. Se le preguntó a Jérôme por «Street Workout», que con el 6c se queda sin ficha, y contestó el 2 de
+diciembre: «si no sirve quítalo».
+
+**Lo que entra.** En la capa 🤸 «Parques de calistenia», doce parques del norte: Hoya Machado, en Tacoronte; Los
+Nateros, en La Matanza de Acentejo; El Pinar, en La Victoria de Acentejo; la Avenida Las Palmeras y El Calvario, en
+Santa Úrsula; Taoro (alias «Parque Taoro») y Playa Martiánez, en el Puerto de la Cruz; la Avenida Comunidad
+Iberoamericana, en La Orotava; y Toscal-Longuera, Realejo Bajo, El Nazareno y La Montañeta, en Los Realejos. En El
+Sauzal no sale ninguno. Seis puntos salen del fichero del Cabildo: cinco filas «Parque calistenia» y la del gimnasio
+al aire libre de la calle Ecuador, al que calisthenics-parks.com le da barras. Los otros seis son marcadores de
+Jérôme; Realejo Bajo y Playa Martiánez tienen también sus barras en calisthenics-parks.com. Los dos de mayo, la zona
+de Martiánez y el «Street Workout» de La Montaña, pasan a la capa con su id, con el marcador de Jérôme, el nombre de
+su sitio (La Montañeta es el barrio de la calle Los Afligidos) y la frase de los demás; salen sus textos de mayo, que
+daban datos sin fuente. Ninguno va a `LUGARES_RETIRADOS`. «Deporte al aire libre» pasa de 14 a 12, y la app, de 1067 a
+1077 lugares. La ficha, la frase del 6a en los once idiomas: «Parque de calistenia al aire libre en Los Realejos, con
+barras para entrenar con el propio peso.». Y un commit aparte quita de `idiomas/etiquetas/` las 10 filas de «Street
+Workout», que ya no lleva ninguna ficha.
+
+**Puesto y comprobado aquí.** Los dos parches dan los árboles y los `patch-id` que dice la nota, sobre `82192e9` y
+sobre `e72d3fc`; sobre el `main` de hoy, con la limpieza, los mismos `patch-id`. Sin navegador, todo en verde:
+`auditar_datos.js` (1077 lugares), `barrido_idiomas.js` (6.343), `probar_retirados.js`, `auditar_municipio.js` y
+`municipio.py` (los doce, cada uno en su municipio), `informe_lugares.js --comprobar`, `auditar_en_el_mar.py`,
+`auditar_ubicacion.py`, `zonas_lugares.py --comprobar`, `nombres_chinos_mapa.py --comprobar`, `auditar_etiquetas.js`
+(0 filas sin ficha), `revisar_rumano.py` (24 filas, 0 errores), `auditar_fuente_pl.js`, `castellano_suelto.js`,
+`lugares_traduccion.js ro --probar` (2.478 de 2.478) y `app_preparar.js --comprobar`; y lo que se genera sale igual
+(`REVISION-LUGARES.md`, salvo la fecha de su cabecera, que es la del día en que se saca). El fichero del Cabildo, con
+la herramienta propia (`comparar_cabildo_6c.py`): los diecisiete puntos que lo citan (los seis del 6c y los once del
+6a y el 6b) están tal cual en su fila, con su fecha de alta y su referencia, y el de `places[]` es el del fichero
+redondeado a seis decimales (en cinco del 6a y el 6b, la dirección se escribe algo distinto que en el fichero, como se
+dijo entonces); las 50 filas leídas en el chat son filas del fichero. Los siete puntos que no son filas «Parque
+calistenia», contra el mapa de OpenStreetMap de la app: La Orotava, Toscal-Longuera y La Montañeta, dentro de un
+parque (La Montañeta, a 24 m de la calle Los Afligidos); El Calvario, a 10 m de una pista deportiva y a 66 m de la
+calle el Tanganillo; Realejo Bajo, a 67 m del Camino de Icod el Alto, junto a un parque y una zona de juegos; El
+Nazareno, a 22 m de la calle Reyes Católicos; y Playa Martiánez, a 48 m de la playa y a 58 m de la Avenida Cristóbal
+Colón. Leídos los textos de los doce en los once idiomas: en polaco, cada pueblo como ya lo nombra la app («w
+Tacoronte», «w La Orotava»).
+
+**La auditoría entera** (cal6c3, sobre el árbol final, de 09:25 a 13:45 UTC): un control en rojo, `auditar_sw.js`, 3
+de 104, y los tres de la misma prueba: cuándo pregunta la app por una versión nueva (al volver antes de cinco minutos,
+con la página oculta y pasados cinco). La pregunta del arranque puede llegar segundos tarde, y la prueba espera tres
+segundos de calma antes de cambiar la versión; con la máquina cargada por la batería sin navegador, que se lanzó a la
+vez, llegó después y vio la versión nueva. El 6c no toca nada de eso, en las tres auditorías anteriores salió 104 de
+104, y pasada otra vez sola sobre el mismo árbol, con la máquina libre, dos veces: 104 de 104 las dos. Nada más en
+rojo, y el árbol, sin cambios al acabar. 1077 lugares, 83 con alias (en polaco, con un filtro puesto, «Pokazano 73 z
+1077 miejsc»); preguntados al asistente en los once idiomas, los 1077 por su nombre entero y las 48 categorías por su
+rótulo; 196 pantallas y fichas por idioma, y ningún texto sin traducir; 1.141 etiquetas distintas y 0 filas sin ficha;
+159.886 textos leídos en el registro; 2.357 nombres propios en cirílico y ninguna variante sospechosa; el «Pase de
+viaje», 387 de 387; el cielo, 311 de 311; «Su cuerpo», 879; el entrenador, 89 con los 738 vídeos; «Organice su día»,
+686 de 686; el lector de avisos de AEMET, 32 de 32; `app/www/`, 258 ficheros.
+
+**Lo que queda.** El 6d (noroeste y oeste) y el 6e (este).
+
 ## La política de privacidad · lo que decía y lo que la app hace
 
 Decía dos cosas que no eran ciertas, en los diez idiomas:
