@@ -12285,6 +12285,43 @@ filas de etiquetas que ya no lleva ninguna ficha (`auditar_etiquetas.js`, que sa
 en el buscador, la lista enseña los ocho primeros por el orden de `places[]`: cuatro de «Deporte al aire libre» del
 norte y del este y cuatro del 6a; se arregla con el 6c y el 6e, cuando esos cuatro pasen a la capa.
 
+## Limpieza: fuera 50 filas de etiquetas sin ficha, y el fichero del Cabildo, al repositorio (1 de diciembre)
+
+**De dónde sale.** Dos propuestas de las notas 82 y 86 que Jérôme aprobó el 1 de diciembre («Sí y si»). La primera,
+quitar las filas de etiquetas que ya no lleva ninguna ficha. La segunda, guardar en el repositorio el fichero del
+Cabildo «Centros deportivos y de ocio en Tenerife», del que salen los puntos de la calistenia.
+
+**Lo que entra.** Dos commits. El primero quita de `idiomas/etiquetas/` las 50 filas que ninguna de las 1067 fichas
+lleva: «Barras», «Caucho», «Ejercicio», «Grupo» y «Vecinal», en los diez idiomas. Eran de los sitios de mayo de
+«Deporte al aire libre» que el 6a y el 6b rehicieron o quitaron, y solo se borran esas 50 líneas. El segundo pone en
+`datos/cabildo/` el CSV tal cual lo trajo Jérôme (247.216 bytes, sha256 `9c4d0d63…`, 1.168 filas y 18 columnas) y su
+`LEEME.md`. El `LEEME.md` dice de dónde sale (el portal de datos abiertos del Cabildo, y su ficha en `datos.gob.es`),
+su licencia (CC BY, que pide reconocer la fuente), cómo es el fichero, para qué sirve y sus reglas: no se enlaza desde
+`index.html`, no entra en `sw.js` ni en la app, y ningún lugar cambia por una de sus filas sin mirarla y sin el OK de
+Jérôme.
+
+**Comprobado aquí.** `auditar_etiquetas.js` da 0 filas sin ficha y 0 etiquetas sin traducir ni declarar. Las cifras de
+«Idiomas» no cambian: `barrido_idiomas.js` sigue en 6.323. Con `app_preparar.js --comprobar`, el CSV no viaja en
+`app/www/`. El CSV del repositorio tiene la misma huella que el que subió Jérôme, y las cifras del `LEEME.md` salen
+del propio fichero: 64 filas de «parque deporte urbano» (36 «Parque calistenia»), 31 municipios y altas de 2016 a
+2024. `antes_de_subir.sh`: árbol limpio, sin espacios sueltos, sin secretos, y los JSON tocados se leen.
+
+**La auditoría entera** (limp1, sobre el árbol final): en verde. Empezó a las 22:00 UTC del 1 de diciembre. El
+contenedor se reinició a las 01:56 del día 2, dentro de «Antes de salir», con todo lo pasado en verde. Los tres
+controles que faltaban se pasaron aparte sobre el mismo árbol, con el mismo servidor, de 01:58 a 02:06:
+`probar_antes_coche.js` (250), `probar_pase.js` (387 de 387) y `probar_cifras_rectas.js` (14). Nada en rojo, y el
+árbol, sin cambios al acabar. Las cifras: 1067 lugares, 82 con alias (en polaco, con un filtro puesto, «Pokazano 73 z
+1067 miejsc»); preguntados al asistente en los once idiomas, los 1067 por su nombre entero; 1.143 etiquetas distintas
+y 0 filas sin ficha; 196 pantallas y fichas por idioma, y ningún texto sin traducir; 159.678 textos leídos en el
+registro; 2.359 nombres propios en cirílico y ninguna variante sospechosa; el cielo, 311 de 311; «Su cuerpo», 879; el
+entrenador, 89 con los 738 vídeos; «Organice su día», 686 de 686; el lector de avisos de AEMET, 32 de 32; `app/www/`,
+258 ficheros.
+
+**Lo que queda.** Dos preguntas a Jérôme. La primera, la línea de crédito «Cabildo de Tenerife · datos.tenerife.es ·
+CC BY» en las fichas que salen de sus dos ficheros: los once parques de este y los doce gimnasios y terreros del censo
+de instalaciones deportivas. Es de la licencia, así que espera su sí. La segunda: con el 6c, «Street Workout» también
+se queda sin ficha (10 filas más).
+
 ## La política de privacidad · lo que decía y lo que la app hace
 
 Decía dos cosas que no eran ciertas, en los diez idiomas:
