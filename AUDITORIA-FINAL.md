@@ -12499,6 +12499,69 @@ y ninguna variante sospechosa; el estado de los lugares, 29 de 29; el «Pase de 
 px, como antes: el mapa no puede subir más allá de su `maxBounds`, que es también la zona que cubre el mapa base sin
 conexión. Cambiarlo es decisión de Jérôme.
 
+## La calistenia del noroeste, el oeste y el este (bloques 6d y 6e): trece parques y 1089 lugares (3 de diciembre)
+
+**De dónde sale.** El 6d, de Jérôme el 2 de diciembre: de 09:25 a 09:28 (hora canaria), sus cuatro marcadores (Puerto
+Santiago, la calle Pérez Rijo de Icod, Las Abiertas y Las Canteras) y, hacia las 09:35, a la pregunta de cuáles de los
+tres de una sola fuente meter, los tres. El 6e, de Jérôme esa noche, a las 21:49: entra Los Roques, en Fasnia, con su
+marcador de las 21:41, y se quedan fuera Las Eras (Fasnia) y el de Vilaflor. Llegaron `mapa-calistenia-bloque-6d.zip`
+(nota 91; sus 127 huellas, bien) y `mapa-calistenia-bloque-6e-version-2.zip` (nota 94, versión 2, que sustituye a la
+1; sus 138 huellas, bien). Cuatro capturas con tilde en el nombre se comprobaron por su contenido.
+
+**Lo que entra.** En la capa 🤸 «Parques de calistenia», trece parques. Del 6d, nueve: El Molino, Santa Bárbara y Las
+Abiertas, en Icod de los Vinos; La Caleta de Interián, en Garachico; Las Canteras, en Buenavista del Norte; Puerto
+Santiago y Playa de la Arena, en Santiago del Teide; y Alcalá y Playa San Juan, en Guía de Isora. Cinco salen del
+fichero del Cabildo, con una segunda fuente (calisthenics-parks.com, o OpenStreetMap en Alcalá), y cuatro son
+marcadores de Jérôme (el de Puerto Santiago, también en calisthenics-parks.com). En San Juan de la Rambla, La Guancha,
+El Tanque y Los Silos no sale ninguno. Del 6e, cuatro: La Hornilla, en Candelaria; La Palmita (alias «Parque La
+Palmita») y el Puertito, en Güímar; y Los Roques, en Fasnia. Los tres primeros salen del fichero del Cabildo, con
+calisthenics-parks.com, y el de Los Roques es el marcador de Jérôme. En Arafo, Arico y Vilaflor no sale ninguno. La
+Hornilla es el sitio de mayo de Candelaria, `deporte-candelaria-paseo`, de «Deporte al aire libre»: pasa a la capa con
+su id, como Playa Martiánez y La Montañeta en el 6c, con el punto de la fila del fichero, a 267 m del de mayo, que no
+tenía fuente. La capa pasa de 27 a 40 parques; «Deporte al aire libre», de 12 a 11; los alias, de 83 a 84; y la app,
+de 1077 a 1089 lugares. La ficha, la frase del 6a en los once idiomas: «Parque de calistenia al aire libre en Fasnia,
+con barras para entrenar con el propio peso.».
+
+**Puesto y comprobado aquí.** Sobre la base de las notas (`f131c24`, con el 6d delante del 6e), los cuatro parches dan
+sus árboles y sus `patch-id`. Sobre el `main` de hoy, que ya lleva la serie del Pase, solo choca `AUDITORIA-FINAL.md`,
+como avisaban las notas. Se resolvió como dicen: se quedan las cifras de `main` y se les suman las del bloque. Quedan
+así el título de «Idiomas» (61 tablas, 4006 filas y 6.376), la tabla de los lugares (84 alias, 117 avisos, 50 del mar
+y 31 URLs) y las dos líneas del registro, con esas cifras y con la fecha del día en que entran. Los dos
+`REVISION-LUGARES.md` de los zips también chocaban; se regeneraron con `informe_lugares.js`, y salen iguales a los
+suyos salvo la fecha y las dos líneas que trae la serie del Pase (socorrista declarado, 35; avisos, 117). Frente al
+resultado de las notas, solo cambian esos dos ficheros. El fichero del Cabildo, con la herramienta propia
+(`comparar_cabildo_6c.py`): los veinticinco puntos que lo citan (los ocho de estos bloques y los diecisiete del 6a al
+6c) están tal cual en su fila, con su fecha de alta y su referencia, y el de `places[]` es el del fichero redondeado a
+seis decimales; en cinco del 6a y el 6b la dirección se escribe algo distinto que en el fichero, como se dijo
+entonces; las 50 filas leídas en el chat son filas del fichero. Los cinco marcadores de Jérôme: el punto de `places[]`
+es el del marcador, redondeado a seis decimales. Contra el mapa de OpenStreetMap de la app, el nombre de cada uno es
+el de su sitio: Santa Bárbara, a 19 m de la calle Pérez Rijo y a 52 m del Polideportivo Santa Bárbara; Las Abiertas, a
+118 m del caserío; Las Canteras, a 194 m del caserío y a 30 m de la calle Doña Clotilde; Puerto Santiago, a 57 m de la
+Avenida Quinto Centenario; Los Roques, a 27 m de la Avenida Los Roques. Leídos los textos de los trece en los once
+idiomas: en búlgaro, «във Фасния». Sin navegador, todo en verde: `auditar_datos.js` (1089 lugares),
+`barrido_idiomas.js` (6.376, y `AUDITORIA-FINAL.md` dice lo mismo), `probar_retirados.js`, `auditar_municipio.js` y
+`municipio.py`, `zonas_lugares.py --comprobar`, `informe_lugares.js --comprobar`, `auditar_readme.js`,
+`nombres_chinos_mapa.py --comprobar`, `auditar_fuente_pl.js`, `lugares_traduccion.js ro --probar` (2.502 de 2.502),
+`revisar_rumano.py` (los dos ficheros nuevos, 18 y 8 filas, 0 errores), `castellano_suelto.js`, `auditar_etiquetas.js`
+(0 filas sin ficha), `auditar_cirilico.py`, `google_play_ficha.js`, `app_preparar.js --comprobar`,
+`auditar_en_el_mar.py`, `auditar_ubicacion.py` y `auditar_idioma.js` en los diez idiomas; con navegador,
+`probar_estado.js` (29 de 29) y `probar_pase.js` (475 de 475).
+
+**La auditoría entera** (cal6de, sobre el árbol final, `e430c278`), en dos tramos, porque el contenedor se reinició:
+de 10:01 a 12:18 UTC, hasta «el perfil y los avatares», con `auditar_perfil.js` y `probar_fechas_oro.js` ya en verde;
+y el resto, desde `probar_perfil.js`, de 12:18 a 14:37, con la cabecera de `auditar.sh` y sus líneas desde ahí. Nada
+en rojo y nada que no se pudiera ejecutar, y el árbol, sin cambios al acabar. 1089 lugares, 84 con alias (en polaco,
+con un filtro puesto, «Pokazano 73 z 1089 miejsc»); preguntados al asistente en los once idiomas, los 1089 por su
+nombre entero y las 48 categorías por su rótulo; 196 pantallas y fichas por idioma, y ningún texto sin traducir; 1.138
+etiquetas distintas y 0 filas sin ficha; 160.226 textos leídos en el registro; 2.347 nombres propios en cirílico y
+ninguna variante sospechosa; el globo de los lugares del borde, 27 de 27; el estado de los lugares, 29 de 29; el «Pase
+de viaje», 475 de 475; el cielo, 311 de 311; «Su cuerpo», 879; el entrenador, 89 con los 738 vídeos; «Antes de salir»
+y «Mi coche», 250; «Organice su día», 686 de 686; el lector de avisos de AEMET, 32 de 32; el service worker, 104 de
+104; `app/www/`, 258 ficheros.
+
+**Lo que queda.** Con el 6e, la calistenia del bloque 6 de `PLAN-SU-DEPORTE.md` está entera: 40 parques en 23
+municipios.
+
 ## La política de privacidad · lo que decía y lo que la app hace
 
 Decía dos cosas que no eran ciertas, en los diez idiomas:
