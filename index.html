@@ -2123,6 +2123,14 @@ window.onunhandledrejection = function(e) {
      abierto, se saldría del mapa: ver «EL GLOBO QUE NO CABE». */
   .popup-inner.globo-encajado { overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; }
   .popup-inner.globo-encajado::-webkit-scrollbar { display: none; }
+  /* El globo de los lugares y de los anuncios, del ancho de lo que lleva dentro (3 de diciembre de 2026, nota 98).
+     Desde 768 px .popup-inner mide 280 px, y desde 1200, 320 («Desktop: popup más grande», más arriba), pero
+     Leaflet le daba al contenido del globo 261 (maxWidth: 260): lo de dentro se salía por la derecha (desde 1200,
+     los botones y las etiquetas, 33 px fuera del globo) o se comía el margen derecho (de 768 a 1199). Ahora el
+     globo mide lo que mide lo de dentro, que no cambia. Leaflet mide el globo al abrirlo (offsetWidth) y lo centra
+     en su marcador, como antes. Lo comprueba tools/probar_globo_borde.js. */
+  @media (min-width: 768px) { .globo-lugar .leaflet-popup-content { width: 280px !important; } }
+  @media (min-width: 1200px) { .globo-lugar .leaflet-popup-content { width: 320px !important; } }
   .popup-cat { font-size: 0.58rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); margin-bottom: 3px; }
 
   /* ── FOTO WIKIPEDIA ───────────────────────────────────── */
@@ -20267,8 +20275,9 @@ function _updateMarkersImpl() {
          de la isla choca con maxBounds: en escritorio, abrir Benijo, Almáciga, Roque de las Bodegas, el faro de Anaga,
          Punta del Hidalgo o Antequera paraba la animación de maxBounds, eso daba otro «moveend» y así, hasta
          «Maximum call stack size exceeded». autoPan sigue encuadrándolo al abrirse: se ve igual que antes.
-         Lo comprueba tools/probar_globo_borde.js. */
-      const popup = window.L.popup({ maxWidth: 260, closeButton: true, autoPan: true, autoPanPadding: [20, 70] })
+         Lo comprueba tools/probar_globo_borde.js.
+         globo-lugar: en escritorio, el globo del ancho de lo que lleva dentro (nota 98; ver .globo-lugar). */
+      const popup = window.L.popup({ maxWidth: 260, closeButton: true, autoPan: true, autoPanPadding: [20, 70], className: 'globo-lugar' })
         .setContent(() => htmlGlobo(place));
       marker.bindPopup(popup);
       if (GLOBO_FOTO_CATS.includes(place.category)) attachPhotoLoader(marker, place);
@@ -27468,10 +27477,10 @@ function renderAdMarkers() {
       </div>` : '';
 
     /* Sin keepInView, como el globo de los lugares (3 de diciembre de 2026): en el borde de la isla chocaba con
-       maxBounds. Ver «Sin keepInView» más arriba. */
+       maxBounds. Ver «Sin keepInView» más arriba. Con globo-lugar, del ancho de lo que lleva dentro (nota 98). */
     const popup = window.L.popup({
       maxWidth: 260, closeButton: true, autoPan: true,
-      autoPanPadding: [20, 70]
+      autoPanPadding: [20, 70], className: 'globo-lugar'
     }).setContent(`
       <div class="popup-inner">
         <div class="popup-cat" style="color:#c9a84c">${escapeHtml(tx('adRecommend'))}${safeZone ? ' · '+safeZone : ''}</div>

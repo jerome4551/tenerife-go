@@ -23,12 +23,21 @@
  * mientras se abre, si el globo o su marcador se salen del mapa, el mapa se mueve lo justo (sin salir de maxBounds) y
  * lo que no se puede mover se le quita al alto del globo, que se desliza por dentro, como en el móvil.
  *
+ * EL GLOBO DEL ANCHO DE LO QUE LLEVA DENTRO (nota 98, 3 de diciembre de 2026). En escritorio, desde 1200 px, los
+ * botones y las etiquetas del globo se salían 33 px por la derecha (de 768 a 1199, se comían el margen derecho):
+ * .popup-inner mide 280 px desde 768 y 320 desde 1200, y Leaflet le daba al contenido del globo 261 (maxWidth: 260).
+ * Jérôme: «Arréglalo ya». index.html, .globo-lugar: el contenido del globo, del ancho de .popup-inner; lo de dentro,
+ * igual que antes, y el globo, centrado en su marcador.
+ *
  * QUE MIRA.
  *   Sin navegador:
  *   1. que ningún L.popup de index.html ni de modulos/ lleva keepInView: true;
  *   2. que el mapa sigue con su maxBounds (si no, este control no probaría nada);
  *   2b. que index.html lleva el arreglo del globo que no cabe, y que vendor/leaflet.js sigue siendo la Leaflet 1.9.4
  *      con las piezas que usa (_limitCenter, _panAnim, _animatingZoom y _flyToFrame): si un día se cambia, avisa.
+ *   2c. que los dos globos que llevan .popup-inner (el de los lugares y el de los anuncios) llevan la clase globo-lugar,
+ *      y que el ancho que .globo-lugar le da al contenido es, en cada tamaño, el de .popup-inner (si uno cambia y el
+ *      otro no, lo de dentro vuelve a salirse o el globo queda más ancho que lo suyo).
  *   Con PUERTO, en la app servida:
  *   3. los tres lugares más cerca de cada lado del límite del mapa (norte, este, sur y oeste), en escritorio
  *      (1280 x 900) y en el móvil (390 x 844): se abre de cero index.html#lugar=ID y se mira que sale su globo, que no
@@ -44,6 +53,12 @@
  *      el mismo punto;
  *   9. que un globo acortado se lee entero: con la rueda, encima del globo, se llega a lo último (el botón del coche)
  *      y el mapa no se mueve.
+ *  10. que nada de lo de dentro se sale del globo por los lados, en el móvil (390 px), en una tableta (768 px) y en
+ *      escritorio (1280 px), con un lugar de en medio, el del norte acortado y un anuncio de prueba (sin red: se pinta
+ *      con renderAdMarkers); que el margen de la derecha no es menor que el de la izquierda (de 768 a 1199 px se
+ *      quedaba en 7 px, y el de la izquierda, en 22); que lo de dentro mide lo que mide .popup-inner en ese tamaño
+ *      (280 y 320 px), y que el globo está centrado en su marcador;
+ *  11. que el control sabe ver el fallo: sin la clase globo-lugar, en escritorio, lo de dentro vuelve a salirse.
  * Sale con 1 si algo falla.
  */
 'use strict';
@@ -72,6 +87,14 @@ const vendor = leer('vendor/leaflet.js');
 const piezas = ['_limitCenter:function', '_panAnim', '_inProgress', '_animatingZoom', '_flyToFrame'];
 ok(/Leaflet 1\.9\.4/.test(vendor) && piezas.every(k => vendor.includes(k)),
   'vendor/leaflet.js sigue siendo Leaflet 1.9.4, con _limitCenter, _panAnim, _animatingZoom y _flyToFrame', piezas.filter(k => !vendor.includes(k)));
+/* 2c — el globo del ancho de lo que lleva dentro (nota 98) */
+const opcionesPopup = [...html.matchAll(/window\.L\.popup\(\{([^}]*)\}\)/g)].map(m => m[1]);
+ok(opcionesPopup.length === 2 && opcionesPopup.every(o => /className: 'globo-lugar'/.test(o)) && (html.match(/class="popup-inner"/g) || []).length === 2,
+  'los dos globos con .popup-inner (lugares y anuncios) llevan la clase globo-lugar', opcionesPopup.map(o => o.replace(/\s+/g, ' ')));
+const anchoDentro = [...html.matchAll(/@media \(min-width: (\d+)px\) \{\n    \.popup-inner \{ min-width: (\d+)px;/g)].map(m => m[1] + ':' + m[2]);
+const anchoGlobo = [...html.matchAll(/@media \(min-width: (\d+)px\) \{ \.globo-lugar \.leaflet-popup-content \{ width: (\d+)px !important; \} \}/g)].map(m => m[1] + ':' + m[2]);
+ok(anchoGlobo.join(' ') === '768:280 1200:320' && anchoDentro.length >= 2 && anchoDentro.every(x => anchoGlobo.includes(x)),
+  'el contenido del globo, del ancho de .popup-inner en cada tamaño (' + anchoGlobo.join(', ') + ' px)', { globo: anchoGlobo, dentro: anchoDentro });
 const [S, O, N, E] = mb.slice(1).map(Number);
 
 /* los tres lugares más cerca de cada lado del límite */
@@ -148,6 +171,42 @@ async function abrir(b, vista, id, conKeepInView, sinArreglo) {
   return { ...r, err };
 }
 
+/* 10 y 11 — lo de dentro, sin salirse del globo por los lados (nota 98) */
+const ANUNCIO = { visible: true, lat: 28.1569, lng: -16.6372, name: 'Anuncio de prueba', tagline: 'Un anuncio de prueba, con dos líneas de texto, para ver el ancho del globo', zone: 'Vilaflor', contact: '922 000 000', promoText: '10 % en la segunda visita', promoUntil: '2026-12-31', emoji: '🍽' };
+async function abrirAncho(b, vista, id, sinClase) {
+  const ctx = await b.newContext({ viewport: { width: vista.width, height: vista.height }, isMobile: vista.movil, hasTouch: vista.movil, serviceWorkers: 'block' });
+  await ctx.route('**/*', r => { let h = ''; try { h = new URL(r.request().url()).host; } catch (e) {} return h === '127.0.0.1:' + PUERTO ? r.continue() : r.abort(); });
+  await ctx.addInitScript(() => { try { localStorage.setItem('tenerife.tour.seen', '99'); localStorage.setItem('tgo_consent', JSON.stringify({ v: 'denied', t: Date.now() })); localStorage.setItem('tg_lang', 'es'); } catch (e) {} });
+  const p = await ctx.newPage(), err = [];
+  p.on('pageerror', e => err.push(String(e && e.message || e).slice(0, 80)));
+  const anuncio = id === '@anuncio';
+  await p.goto(BASE + '?v=' + Date.now() + (anuncio ? '' : '#lugar=' + id), { waitUntil: 'load', timeout: 90000 });
+  await p.waitForTimeout(1200);
+  await p.evaluate(() => { const c = document.getElementById('v19-welcome-start'); if (c && c.offsetParent) c.click(); }).catch(() => {});
+  if (anuncio) {
+    await p.waitForTimeout(1500);
+    await p.evaluate(a => { adsPublicCache = [a]; renderAdMarkers(); const m = adMarkers[0]; map.setView([a.lat, a.lng], 15, { animate: false }); clusterGroup.zoomToShowLayer(m, () => m.openPopup()); }, ANUNCIO);
+  }
+  await p.waitForTimeout(anuncio ? 3000 : 4200);
+  if (sinClase) { await p.evaluate(() => { map._popup.getElement().classList.remove('globo-lugar'); map._popup.update(); }); await p.waitForTimeout(400); }
+  const r = await p.evaluate(() => {
+    const pop = map._popup; if (!pop || !pop.isOpen() || !pop.getElement().querySelector('.popup-inner')) return { globo: false };
+    const el = pop.getElement(), W = el.querySelector('.leaflet-popup-content-wrapper').getBoundingClientRect(), I = el.querySelector('.popup-inner').getBoundingClientRect();
+    let dcha = -1e9, izda = 1e9;
+    for (const e of el.querySelectorAll('.leaflet-popup-content *')) {
+      const q = e.getBoundingClientRect();
+      if (q.width < 0.5 || q.height < 0.5 || getComputedStyle(e).visibility === 'hidden') continue;
+      dcha = Math.max(dcha, q.right); izda = Math.min(izda, q.left);
+    }
+    const T = el.querySelector('.leaflet-popup-tip-container').getBoundingClientRect(), ic = pop._source && pop._source._icon && pop._source._icon.getBoundingClientRect();
+    return { globo: true, clase: el.classList.contains('globo-lugar'), sale: Math.round(dcha - W.right), saleIzda: Math.round(W.left - izda), dentro: Math.round(I.width), ancho: Math.round(W.width),
+      margenIzda: Math.round(I.left - W.left), margenDcha: Math.round(W.right - I.right),
+      punta: ic ? Math.round((T.left + T.right) / 2 - (ic.left + ic.right) / 2) : null, mide: pop._containerWidth === el.offsetWidth };
+  });
+  await ctx.close();
+  return { ...r, err };
+}
+
 const entero = r => r.globo && r.arriba >= 0 && r.abajo >= 0 && r.cruz && r.lados <= 1 && (!r.recortado || r.desliza > 0);
 const cuenta = r => 'arriba ' + r.arriba + ' px, abajo ' + r.abajo + ' px' + (r.recortado ? ', acortado: se desliza ' + r.desliza + ' px' : '');
 
@@ -218,6 +277,21 @@ const cuenta = r => 'arriba ' + r.arriba + ' px, abajo ' + r.abajo + ' px' + (r.
       norte + ' en escritorio, acortado: con la rueda se llega a lo último (' + fin.ultimo + ') y el mapa no se mueve', { antes, fin });
     await ctx.close();
   }
+
+  console.log('\n=== 10. lo de dentro no se sale del globo por los lados ===');
+  const TABLETA = { nombre: 'tableta', width: 768, height: 1024, movil: false };
+  for (const vista of [VISTAS[1], TABLETA, VISTAS[0]]) {
+    for (const id of ['castillo-san-felipe', norte, '@anuncio']) {
+      const r = await abrirAncho(b, vista, id);
+      const debe = vista.width >= 1200 ? 320 : vista.width >= 768 ? 280 : null;
+      ok(r.globo && r.err.length === 0 && r.sale <= 0 && r.saleIzda <= 0 && r.margenDcha >= r.margenIzda && (debe === null || r.dentro === debe) && Math.abs(r.punta || 0) <= 1 && r.mide,
+        vista.nombre + ' (' + vista.width + ' px), ' + (id === '@anuncio' ? 'un anuncio' : id) + ': nada se sale por los lados y el margen de la derecha es el de Leaflet (lo de dentro, ' + r.dentro + ' px; el globo, ' + r.ancho + '; márgenes ' + r.margenIzda + ' y ' + r.margenDcha + ' px), centrado en su marcador', r);
+    }
+  }
+  console.log('\n=== 11. el control sabe ver el fallo: sin la clase globo-lugar ===');
+  const sinC = await abrirAncho(b, VISTAS[0], 'castillo-san-felipe', true);
+  ok(sinC.globo && !sinC.clase && sinC.sale > 20, 'sin globo-lugar, en escritorio, lo de dentro del castillo de San Felipe vuelve a salirse por la derecha (' + sinC.sale + ' px)', sinC);
+
   await b.close();
   console.log('\n' + bien + ' bien, ' + malos + ' mal');
   process.exit(malos ? 1 : 0);
