@@ -12457,6 +12457,47 @@ su fuente; y el socorrismo de Las Gaviotas, cuando reabra. Cuando reabran Benijo
 el aviso, Benijo otra vez al final de la ruta de Anaga (`modulos/pase.js`) y `pase_ruta_casos.json` escrito otra vez.
 Y el 6d y el 6e de la calistenia.
 
+## El globo de un lugar del borde de la isla, sin keepInView: su enlace ya no revienta la pila (3 de diciembre)
+
+**De dónde sale.** De la comprobación en la web de la serie del Pase, el 3 de diciembre: en escritorio (1280 px),
+abrir `index.html#lugar=benijo` daba un error de página, «RangeError: Maximum call stack size exceeded». El globo se
+abría, pero con la pila reventada por debajo. Pasaba igual con Almáciga, Roque de las Bodegas, el faro de Anaga, Punta
+del Hidalgo y Antequera, los lugares más al norte y al este, y no en el móvil, ni con el Teide o Masca. Ya pasaba
+antes de la serie: sale igual en el `main` de antes de subirla (`a49b1bd`). Ningún control lo veía: la auditoría de la
+serie salió en verde con él.
+
+**La causa.** Con la pila alargada (`Error.stackTraceLimit = 400`), el mismo ciclo una y otra vez (65 vueltas en los
+400 marcos guardados): el globo, en cada «moveend», se vuelve a encuadrar (`keepInView`) y, para hacerlo, para la
+animación del mapa; parar la animación da otro «moveend». El mapa lleva `maxBounds`, que no deja salir de la isla: en
+el borde, cada «moveend» empezaba otra animación para volver dentro, el globo la paraba, y así sin fin.
+
+**Lo que cambia.** Fuera `keepInView` de los dos `L.popup` de `index.html`, el de los lugares y el de los anuncios,
+cada uno con su comentario. `autoPan` los sigue encuadrando al abrirse: medidos de cero, con su enlace, ocho lugares
+del borde (los seis del error, el faro de Teno y el de La Rasca) y el Teide, en escritorio y en el móvil, se ven igual
+que antes, con los mismos márgenes arriba y abajo, y sin error. Se probó también un freno dentro de Leaflet, que no
+deja repetir la función mientras se ejecuta: quitaba el error, pero dejaba el mapa moviéndose solo (17 y 18 «moveend»
+en tres segundos, en cinco lugares). Descartado.
+
+**El control nuevo**, `tools/probar_globo_borde.js`, en `tools/auditar.sh` detrás de `auditar_mapa.js`. Sin navegador:
+ningún `L.popup` de `index.html` ni de `modulos/` lleva `keepInView: true`, y el mapa sigue con su `maxBounds`. Con la
+app servida: los tres lugares más cerca de cada lado del límite del mapa (norte, este, sur y oeste), en escritorio y
+en el móvil, abiertos de cero con su enlace: su globo, ningún error de página y el mapa quieto entre el segundo 3 y el
+6. Y sabe ver el fallo: con `keepInView` puesto a mano en el globo del lugar más al norte, en escritorio, vuelve el
+error. Aquí, 27 de 27; contra el `main` de antes, 6 en rojo, los del norte y el este en escritorio.
+
+**La auditoría entera** (globo, sobre el árbol final, de 04:08 a 08:40 UTC, sin reinicios): nada en rojo y nada que no
+se pudiera ejecutar, y el árbol, sin cambios al acabar. El control nuevo, 27 de 27. 1077 lugares, 83 con alias (en
+polaco, con un filtro puesto, «Pokazano 73 z 1077 miejsc»); preguntados al asistente en los once idiomas, los 1077 por
+su nombre entero y las 48 categorías por su rótulo; 196 pantallas y fichas por idioma, y ningún texto sin traducir;
+1.138 etiquetas distintas y 0 filas sin ficha; 159.962 textos leídos en el registro; 2.346 nombres propios en cirílico
+y ninguna variante sospechosa; el estado de los lugares, 29 de 29; el «Pase de viaje», 475 de 475; el cielo, 311 de
+311; «Su cuerpo», 879; el entrenador, 89 con los 738 vídeos; «Antes de salir» y «Mi coche», 250; «Organice su día»,
+686 de 686; el lector de avisos de AEMET, 32 de 32; el service worker, 104 de 104; `app/www/`, 258 ficheros.
+
+**Lo que queda.** En escritorio, el globo de los lugares más al norte sale con la parte de arriba cortada, hasta 122
+px, como antes: el mapa no puede subir más allá de su `maxBounds`, que es también la zona que cubre el mapa base sin
+conexión. Cambiarlo es decisión de Jérôme.
+
 ## La política de privacidad · lo que decía y lo que la app hace
 
 Decía dos cosas que no eran ciertas, en los diez idiomas:
