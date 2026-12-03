@@ -766,7 +766,8 @@ que cada función lleva en la app. Compilar,
 firmar y subir no necesita un Mac en casa: `.github/workflows/app-store.yml`
 y `app/fastlane/Fastfile` lo hacen en una máquina macOS de GitHub (gratis en
 repositorios públicos), y `tools/app_store_metadata.js` pone la ficha y las
-capturas en el formato que `fastlane deliver` sube. Lo que Jerome tiene que
+capturas en el formato que `fastlane deliver` sube (y, desde la 1.1.0, las
+novedades de cada versión, de `datos/app-store/novedades.json`). Lo que Jerome tiene que
 decidir y hacer desde el móvil, y el paso a paso con Mac y sin él, está en
 `LANZAMIENTO-APP-STORE.md`.
 

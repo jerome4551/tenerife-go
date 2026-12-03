@@ -37,6 +37,14 @@
  *   · que las direcciones apunten a paginas que existen y que la de soporte
  *     lleve el correo de contacto (privacidad.html lo tiene).
  *
+ * LAS NOVEDADES DE LA VERSION (3 de diciembre de 2026, nota 98): desde la
+ * 1.1.0 van en datos/app-store/novedades.json, con su numero de version (las
+ * sube tools/app_store_metadata.js como release_notes.txt). Aqui, con las
+ * mismas reglas que la ficha (ni otras plataformas ni promesas), hasta 4000
+ * caracteres, en los once idiomas, cada una en su escritura y distinta de las
+ * demas, y lo que llevan entre comillas es un rotulo de la app en ese idioma
+ * (tambien los del «Pase de viaje», que viven en modulos/pase.js).
+ *
  *     node tools/auditar_app_store.js
  */
 'use strict';
@@ -47,6 +55,9 @@ const R = require('./rotulos_app');
 
 const html = fs.readFileSync(path.join(RAIZ, 'index.html'), 'utf8');
 const F = JSON.parse(fs.readFileSync(path.join(RAIZ, 'datos', 'app-store', 'ficha.json'), 'utf8'));
+const F_NOV = path.join(RAIZ, 'datos', 'app-store', 'novedades.json');
+const NOV = fs.existsSync(F_NOV) ? JSON.parse(fs.readFileSync(F_NOV, 'utf8')) : null;
+const PASE_UI = R.grab('var PASE_UI = {', 0, fs.readFileSync(path.join(RAIZ, 'modulos', 'pase.js'), 'utf8'));
 const IDIOMAS = ((html.match(/SUPPORTED_LANGS\s*=\s*\[([^\]]*)\]/) || [, ''])[1]).split(',').map(x => x.trim().replace(/['"]/g, '')).filter(Boolean);
 const MAR_COSTAS = R.grab('var MAR_COSTAS = [');
 
@@ -121,10 +132,13 @@ ok(/mailto:[^"]+@[^"]+/.test(priv) && /Tenerife/.test(priv), 'privacidad.html ll
 ok(['TRAVEL', 'NAVIGATION', 'REFERENCE', 'EDUCATION', 'WEATHER', 'UTILITIES', 'LIFESTYLE'].includes(F.categoria) && F.categoriaSecundaria !== F.categoria,
    'categoria ' + F.categoria + ' (secundaria ' + F.categoriaSecundaria + ')');
 
-const vistas = new Set();
+const vistas = new Set(), vistasNov = new Set();
+ok(!NOV || (/^\d+\.\d+\.\d+$/.test(NOV.version) && IDIOMAS.every(l => NOV.idiomas && NOV.idiomas[l])),
+   'datos/app-store/novedades.json: las de la ' + (NOV && NOV.version) + ', en los once idiomas', NOV && IDIOMAS.filter(l => !(NOV.idiomas || {})[l]).join(' '));
 for (const l of IDIOMAS) {
   const x = F.idiomas[l];
-  const todo = [x.nombre, x.subtitulo, x.promocion, x.descripcion, x.palabrasClave, x.novedades].join('\n');
+  const nov = NOV ? String((NOV.idiomas || {})[l] || '') : '';
+  const todo = [x.nombre, x.subtitulo, x.promocion, x.descripcion, x.palabrasClave, x.novedades, nov].join('\n');
   const fallos = [];
   if (!(x.nombre.length >= 2 && x.nombre.length <= 30)) fallos.push('nombre ' + x.nombre.length);
   if (x.subtitulo.length > 30) fallos.push('subtitulo ' + x.subtitulo.length);
@@ -165,6 +179,19 @@ for (const l of IDIOMAS) {
   ok(suyo && !vistas.has(x.descripcion), l + ': en su idioma (escritura y palabra testigo) y distinto de los demas');
   vistas.add(x.descripcion);
   ok(x.nombre === 'Tenerife Go', l + ': el nombre es «Tenerife Go» (el de manifest.webmanifest)');
+  if (NOV) {
+    const rotulos = ROTULOS_DE[l].concat(Object.values(PASE_UI).map(v => v && typeof v[l] === 'string' ? v[l].toLowerCase() : '').filter(Boolean));
+    const citasN = [...nov.matchAll(CITAS)].map(m => (m.slice(1).find(Boolean) || '').trim());
+    const fN = [];
+    if (!nov || nov.length > 4000) fN.push(nov.length + ' caracteres');
+    if (/<[a-z][^>]*>/i.test(nov)) fN.push('HTML');
+    const noSeVenN = citasN.filter(c => !rotulos.some(r => r.includes(c.toLowerCase())));
+    if (!citasN.length || noSeVenN.length) fN.push('entre comillas y no es un rotulo de la app: ' + (noSeVenN.join(' · ') || 'ninguna cita'));
+    if (ESCRITURA[l] && (nov.match(ESCRITURA[l]) || []).length < 40) fN.push('no esta en su escritura');
+    if (vistasNov.has(nov)) fN.push('igual que otro idioma');
+    vistasNov.add(nov);
+    ok(fN.length === 0, l + ': las novedades de la ' + NOV.version + ' (' + nov.length + ' caracteres), en su idioma, y lo que llevan entre comillas se lee asi en la app (' + citasN.join(' · ') + ')', fN.join('; '));
+  }
   for (const [v, y] of Object.entries(x.variantes || {})) {
     const f2 = [];
     if (!LOCALIZACIONES.includes(v) || !(F.tienda[l] || []).includes(v)) f2.push('variante ' + v + ' que no es una localizacion de este idioma');

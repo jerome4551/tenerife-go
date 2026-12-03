@@ -1,7 +1,7 @@
 {
   "name": "tenerife-go-app",
   "private": true,
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Tenerife Go para las tiendas: la misma PWA (../index.html) dentro de Capacitor. Ver LEEME.md y ../LANZAMIENTO-APP-STORE.md.",
   "scripts": {
     "preparar": "node ../tools/app_preparar.js",

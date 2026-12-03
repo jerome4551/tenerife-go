@@ -223,7 +223,8 @@ Campos y límites (los coteja `auditar_app_store.js`): *Name* 2–30, *Subtitle*
 *Description* ≤ 4000 en texto plano, *Keywords* ≤ 100 **bytes** (en chino y
 búlgaro cada letra son 2 o 3), *Support URL* y *Marketing URL* de
 `ficha.json`, *Copyright* «2026 Jérôme Bourgeois». *What's New* no existe en
-la primera versión.
+la primera versión; desde la 1.1.0, las de cada versión van en
+`datos/app-store/novedades.json`, con su número (§9.6).
 
 ### 5.3 Las capturas
 
@@ -291,7 +292,7 @@ que cubrir los SDK de terceros: Capacitor trae el suyo.
 - *Notes* (hasta 4000 bytes, en el idioma que sea). Propuesta, en inglés:
 
 > Tenerife Go is a free travel guide for the island of Tenerife. All of its content ships inside the app and works offline: the island map (vector tiles bundled), 1089 places, the 183 bus and tram lines, and a night-sky module computed on the device (Astronomy Engine) with an AR view that uses the camera, compass and motion sensors. The app does not load its interface from a remote web view. What it does fetch over the network: small daily data files (fuel prices, weather warnings, satellite orbital elements) from our site, with bundled copies as fallback; weather and sea forecasts (Open-Meteo); and, when the user asks for them, live fuel prices (Spanish Ministry open data), driving routes (OSRM), address search (Nominatim) and Wikipedia summaries.
-> Permissions are optional and asked in context: location (map and routes), camera and motion (only inside "Point at the sky"). The account is optional (email + password, our own system) and can be deleted from inside the app (Account → Delete account). The "Your body" section (exercises, training routines, a portion diary) works on the device and cites its sources; where it touches on health, it refers people to a doctor, or to 112 in an emergency. No in-app purchases, no subscriptions, no third-party ad networks; a local business that pays for a promotion is labelled as sponsored (there are none at the moment). Privacy policy: https://tenerifego.app/privacidad.html
+> Permissions are optional and asked in context: location (map, routes and the Travel Pass), camera and motion (only inside "Point at the sky" and Travel Pass → "What am I looking at?"). The account is optional (email + password, our own system) and can be deleted from inside the app (Account → Delete account). The "Your body" section (exercises, training routines, a portion diary) works on the device and cites its sources; where it touches on health, it refers people to a doctor, or to 112 in an emergency. No in-app purchases, no subscriptions, no third-party ad networks; a local business that pays for a promotion is labelled as sponsored (there are none at the moment). Privacy policy: https://tenerifego.app/privacidad.html
 
 ### 5.6 Antes de pulsar *Submit for Review*
 
@@ -614,6 +615,10 @@ del día con red (5), el iPad (8) y el apaisado (9): no paran la revisión, y lo
 salga irá en la 1.0.1. Y, para las versiones de después de abril de 2027,
 Xcode 27 (§8).
 
+Y llegó: **la 1.0.0, aprobada, está en la App Store desde el 30 de
+noviembre de 2026** (vista en su página el 3 de diciembre). Lo de después
+va en la 1.1.0 (§9.6).
+
 ### 9.5 La ruta con la pantalla apagada (1 de diciembre de 2026, nota 87)
 
 Jerome: «¿No podemos tener la app hablando con la pantalla apagada? Es
@@ -638,7 +643,9 @@ Lo que cambia para Apple:
   pantalla apagada, mientras dura la ruta)…», en los once idiomas, y la
   política lleva fecha de diciembre de 2026.
 - *App Review Information → Notes*, para la versión que lo lleve (Apple mira
-  que cada modo de segundo plano se use para lo que dice; en inglés):
+  que cada modo de segundo plano se use para lo que dice; en inglés). Desde
+  la 1.1.0 no hay que pegarlo: `tools/app_store_metadata.js` lo pone, en un
+  párrafo, detrás de las notas de §5.5, y `ficha` lo sube (§9.6):
 
   > Background modes (location, audio): in Account → Your profile → Travel →
   > Travel Pass → “Driving routes with audio”, after the user taps “Start
@@ -650,11 +657,10 @@ Lo que cambia para Apple:
   > outside Tenerife: start a route, tap “I’m here” and lock the screen; the
   > stop keeps being read aloud.
 
-- La versión: la 1.0.0 está en revisión desde el 24 de noviembre. Para
-  probar esto en TestFlight antes de que la aprueben, el build puede subir
-  como 1.0.0 (otro número de build). Si la 1.0.0 ya está aprobada, antes de
-  subirlo hay que poner `"version": "1.1.0"` en `app/package.json`: App
-  Store Connect no acepta builds nuevos de una versión ya publicada.
+- La versión: la 1.0.0 está publicada desde el 30 de noviembre, y App Store
+  Connect no acepta builds nuevos de una versión ya publicada: esto va en la
+  **1.1.0** (`app/package.json` y `app/package-lock.json`, nota 98), con sus
+  novedades (§9.6).
 - El flujo «App Store» prueba, antes de compilar, que la lógica nativa
   cuenta las paradas igual que la web, con los casos de
   `tools/pase_ruta_casos.json` (paso «La logica de la ruta con la pantalla
@@ -667,6 +673,66 @@ causas conocidas son que iOS deje de dar posiciones con la pantalla apagada
 (para eso está `CLBackgroundActivitySession`, desde iOS 17) o que la voz no
 suene en segundo plano (la sesión de audio `playback`/`voicePrompt`, que es
 la de los navegadores). La hora, la parada y si sonaba música dicen cuál.
+
+### 9.6 La 1.1.0: la ruta con la pantalla apagada, a la tienda (3 de diciembre de 2026, nota 98)
+
+Jerome, el 3 de diciembre: «Arréglalo ya y el audio». La 1.0.0 es la
+compilación 4, del 23 de noviembre; la 1.1.0 lleva todo lo de después: la
+ruta del «Pase de viaje» con la pantalla apagada (§9.5) y sus cuatro rutas
+nuevas, el rumano (once idiomas), más gimnasios, los sitios de combate y
+los parques de calistenia en el mapa, y las fichas corregidas.
+
+Lo que deja preparado la nota 98:
+
+- `"version": "1.1.0"` en `app/package.json` y `app/package-lock.json` (el
+  Fastfile la lee de ahí; el número de build es el de la ejecución del
+  flujo).
+- `datos/app-store/novedades.json`: las novedades de la 1.1.0 (*What's New
+  in This Version*), en los once idiomas y con su número de versión. Las
+  frases repiten las de la app que ya lo dicen, y lo que va entre comillas
+  son sus rótulos. `tools/app_store_metadata.js` las escribe en
+  `release_notes.txt` de cada localización solo si su versión es la de
+  `app/package.json` (las de una versión publicada no se vuelven a subir
+  con otra), y con `--comprobar` para si una versión que no es la primera
+  no trae las suyas: App Store Connect no deja enviarla a revisión sin
+  ellas. `tools/auditar_app_store.js` las coteja como la ficha: sin otras
+  plataformas ni promesas, cada una en su idioma, y lo que llevan entre
+  comillas es un rótulo de la app en ese idioma. Los campos «novedades» de
+  `ficha.json` se quedan vacíos.
+- Las notas al revisor: las de §5.5 y, detrás, el párrafo de los modos en
+  segundo plano de §9.5 (2106 bytes de 4000). `--comprobar` para si el
+  `Info.plist` pide la ubicación o el audio en segundo plano y las notas no
+  lo explican. En las de §5.5, la ubicación también en el «Pase de viaje», y
+  la cámara y los sensores también en «¿Qué estoy viendo?», como dicen los
+  textos de los permisos desde el 21 de noviembre (decían «solo en “Apunta
+  al cielo”»).
+
+Lo que hace Claude Code, cuando Jerome diga «sube»: aplicar la nota y, en
+Actions → «App Store» → *Run workflow*, `todo`. Los dos trabajos van a la
+vez:
+
+- `testflight` (macOS): primero el paso «La logica de la ruta con la
+  pantalla apagada, con los casos de la web» (el primer `swiftc` del código
+  nativo); si sale en verde, compila la app con el plugin y sube la 1.1.0
+  (con el número de la ejecución) a TestFlight. Si el código nativo no
+  compila, el paso «Firmar, archivar y subir a TestFlight» sale en rojo y
+  no sube nada: el registro dice el fichero y la línea.
+- `ficha` (Linux): las capturas en los once idiomas, `--comprobar` (ya con
+  las novedades y las notas) y `deliver`, que crea la versión 1.1.0 en App
+  Store Connect con la ficha (la rumana, por primera vez), las novedades,
+  las notas al revisor y las capturas. No envía nada a revisión.
+
+Lo que hace Jerome, desde el iPhone:
+
+1. TestFlight: cuando la 1.1.0 salga «Lista para enviar», instalarla y
+   hacer en el coche la prueba de §7.10, con una ruta entera y la pantalla
+   apagada.
+2. Si va bien: App Store Connect → la versión 1.1.0 → *Compilación*, la
+   1.1.0 que se probó; mirar *What's New* y las notas de *App Review
+   Information*; «Añadir para revisión» y «Enviar a revisión».
+3. Si en el coche algo falla (se calla con la pantalla apagada, el
+   indicador de la ubicación no se va…), no se envía: la hora, la parada y
+   lo que pasó (§9.5 dice qué mirar).
 
 ## 10. Fuentes (leídas el 21 de octubre de 2026)
 
