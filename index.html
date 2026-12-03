@@ -2118,6 +2118,11 @@ window.onunhandledrejection = function(e) {
   .leaflet-popup-tip { background: var(--panel) !important; }
   .leaflet-popup-close-button { color: var(--muted) !important; font-size: 16px !important; }
   .popup-inner { padding: 2px 4px; min-width: 200px; max-width: 280px; }
+  /* El globo que no cabe en el mapa (3 de diciembre de 2026, nota 96): se acorta y su cuerpo se desliza
+     por dentro, sin barra, como el del móvil (max-height: 55vh, más abajo). Solo lo lleva un globo que,
+     abierto, se saldría del mapa: ver «EL GLOBO QUE NO CABE». */
+  .popup-inner.globo-encajado { overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; }
+  .popup-inner.globo-encajado::-webkit-scrollbar { display: none; }
   .popup-cat { font-size: 0.58rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); margin-bottom: 3px; }
 
   /* ── FOTO WIKIPEDIA ───────────────────────────────────── */
@@ -17016,6 +17021,95 @@ map.on('popupclose', () => {
     for (let i = 0; i < act.length; i++) act[i].classList.remove('poi-active');
   } catch (err) {}
 });
+
+/* ── EL GLOBO QUE NO CABE (3 de diciembre de 2026, nota 96) ──────────────────────────────────────
+   Jérôme: «Los globos sí se cortan: tienen que arreglarlo sin hacer daño a la app ni modificar nada
+   más». Al quitar keepInView (tools/probar_globo_borde.js), Code dejó dicho que en escritorio el globo
+   de los lugares del norte sale cortado por arriba, hasta 122 px: autoPan sube el mapa para enseñarlo
+   entero, maxBounds lo devuelve (el mapa no sale de la isla) y el título y la ✕ se quedan debajo de la
+   barra. Medido (escritorio, 1280 x 900, con su enlace): el faro de Anaga, 121 px; Benijo, 114; el
+   faro de Punta del Hidalgo, 107. Y dos cortes más del mismo tipo: los globos que crecen al abrirse (los
+   rellenan los módulos en «popupopen», cuando autoPan ya los ha encuadrado) se quedan unos px debajo de
+   la barra; y en las pantallas bajas (portátiles de 768 y 720 px) los globos altos dejan los botones y
+   el marcador debajo de la barra de abajo (el kayak de Punta de Teno, 131 px en 1366 x 768).
+   Lo que hace, solo mientras el globo se abre (hasta que se toca el mapa o el globo, o 4 s): si un trozo
+   del globo o de su marcador queda fuera del mapa, el mapa se mueve lo justo para enseñarlo, sin salir
+   de maxBounds; y lo que el mapa no puede moverse se le quita al alto del globo, que se desliza por
+   dentro, como ya hace en el móvil. Un globo que cabe no se toca: ni el mapa se mueve ni el globo cambia.
+   Usa _limitCenter, _panAnim y _animatingZoom de Leaflet 1.9.4 (vendor/leaflet.js), como el pellizco de
+   más arriba usa _limitZoom. Lo comprueba tools/probar_globo_borde.js (con TG_GLOBO.activo = false se
+   ve el globo de antes, para comparar). */
+const TG_GLOBO = { activo: true, margen: 8, ventana: 4000 };
+(function () {
+  let ab = null;   // el globo que se está abriendo
+  const TOQUES = ['pointerdown', 'touchstart', 'wheel', 'keydown'];
+  const moviendose = () => !!((map._panAnim && map._panAnim._inProgress) || map._animatingZoom || map._flyToFrame);
+  /* lo que maxBounds deja mover el mapa en vertical: dy como en panBy (positivo, el mapa baja) */
+  function posible(dy) {
+    const z = map.getZoom(), c = map.project(map.getCenter(), z);
+    const f = map._limitCenter(map.unproject(c.add([0, dy]), z), z, map.options.maxBounds);
+    return Math.round(map.project(f, z).y - c.y);
+  }
+  const cuerpo = el => el && el.querySelector('.leaflet-popup-content > .popup-inner');
+  function soltar(inner) {
+    if (inner && inner.classList.contains('globo-encajado')) { inner.classList.remove('globo-encajado'); inner.style.maxHeight = ''; }
+  }
+  function terminar() {
+    const a = ab; if (!a) return;
+    ab = null;
+    clearTimeout(a.reloj);
+    if (a.ro) a.ro.disconnect();
+    map.off('moveend', pedir);
+    TOQUES.forEach(t => map.getContainer().removeEventListener(t, terminar, true));
+  }
+  function pedir() {
+    if (ab && !ab.pedido) { ab.pedido = true; requestAnimationFrame(revisar); }
+  }
+  function revisar() {
+    const a = ab; if (!a) return;
+    a.pedido = false;
+    if (!TG_GLOBO.activo || moviendose()) return;          // al pararse el mapa, «moveend» lo vuelve a pedir
+    const el = a.popup.getElement(), inner = cuerpo(el);
+    if (!inner || !a.popup.isOpen()) return;
+    const caja = map.getContainer().getBoundingClientRect(), g = el.getBoundingClientRect();
+    const tope = parseFloat(getComputedStyle(inner.parentNode).maxHeight);   // el del móvil (55vh); en escritorio, ninguno
+    const max = isFinite(tope) ? tope : Infinity;
+    const recortado = inner.classList.contains('globo-encajado');
+    const natural = Math.min(recortado ? inner.scrollHeight : inner.offsetHeight, max);   // el cuerpo sin recorte
+    const arriba = g.top - (natural - (recortado ? inner.clientHeight : natural));      // el globo sin recorte
+    const pie = caja.top + map.latLngToContainerPoint(a.popup.getLatLng()).y;           // la punta del marcador
+    const A = caja.top + TG_GLOBO.margen, Z = caja.bottom - TG_GLOBO.margen;
+    let recorte = Math.max(0, Math.ceil(pie - arriba - (Z - A)));   // lo que no cabe ni con el mapa bien puesto
+    const borde = arriba + recorte;                                   // el borde de arriba con ese recorte
+    let mover = Math.round(Math.min(Math.max(borde, A), Z - (pie - borde)) - borde);   // +: lo de dentro baja
+    if (Math.abs(mover) <= 1) mover = 0;
+    if (mover) {
+      const p = -posible(-mover);
+      if (mover > 0 && p < mover) recorte += mover - p;               // lo que el mapa no puede bajar, del alto
+      mover = Math.abs(p) <= 1 ? 0 : p;
+    }
+    if (recorte > 1) {
+      inner.style.maxHeight = Math.max(80, Math.floor(natural - recorte)) + 'px';
+      inner.classList.add('globo-encajado');
+    } else soltar(inner);
+    if (mover && a.veces++ < 4) map.panBy([0, -mover]);
+  }
+  map.on('popupopen', function (e) {
+    const el = e.popup && e.popup.getElement && e.popup.getElement();
+    if (!cuerpo(el)) return;
+    terminar();
+    const a = ab = { popup: e.popup, pedido: false, veces: 0 };
+    a.reloj = setTimeout(terminar, TG_GLOBO.ventana);
+    if (typeof ResizeObserver === 'function') { a.ro = new ResizeObserver(pedir); a.ro.observe(el); }
+    map.on('moveend', pedir);
+    TOQUES.forEach(t => map.getContainer().addEventListener(t, terminar, { capture: true, passive: true }));
+    pedir();
+  });
+  map.on('popupclose', function (e) {
+    soltar(cuerpo(e.popup && e.popup.getElement && e.popup.getElement()));
+    if (ab && ab.popup === e.popup) terminar();
+  });
+})();
 
 // Si el usuario está en modo picking (esperando que toque un marker) y en su
 // lugar toca el mapa en una zona vacía, cancelamos el picking pero dejamos
