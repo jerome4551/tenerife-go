@@ -12432,10 +12432,11 @@ a las máquinas (403) y no se forzó. Sin navegador, todo en verde: `auditar_dat
 filas sin ficha), `auditar_cirilico.py`, `google_play_ficha.js`, `app_preparar.js --comprobar`, `generar_privacidad.py
 --comprobar`, `auditar_seguridad.py`, `auditar_en_el_mar.py`, `auditar_ubicacion.py` y `auditar_idioma.js` en los diez
 idiomas (0 hallazgos); con navegador, `pase_ruta_casos.js` (12 casos, 52 pasos), `probar_estado.js` (29 de 29) y
-`probar_pase.js` (475 de 475). `revisar_rumano.py`, sobre los cuatro ficheros del rumano que cambian, da cuatro
+`probar_pase.js` (475 de 475). `revisar_rumano.py`, sobre los cuatro ficheros del rumano que cambian, da cinco
 «errores» que son de la herramienta y no del texto, leídos uno a uno: «25 decembrie» y «din 2021» (fechas, que en
-rumano no llevan «de») y el «ai» de «primii turiști ai insulei» y de «cei trei vulcani ai erupției», que es el
-artículo y no el tuteo.
+rumano no llevan «de») y el «ai» de «primii turiști ai insulei» (Puerto de la Cruz) y de «cei trei vulcani ai
+erupției» (Fasnia y Arafo), que es el artículo y no el tuteo. Aquí decía «cuatro»: se contó mal. Se corrigió el
+3 de diciembre, al pasar otra vez la misma herramienta sobre los cuatro ficheros, con la nota 95.
 
 **La auditoría entera** (pase93, sobre el árbol final, `3dff2367`), en tres tramos, porque el contenedor se reinició
 dos veces: de 21:59 a 23:24 UTC, los setenta primeros bloques de `tools/auditar.sh`, hasta «lo que se ve en pantalla»;
