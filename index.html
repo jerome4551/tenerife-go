@@ -20112,7 +20112,12 @@ function _updateMarkersImpl() {
       const marker = window.L.marker([place.lat, place.lng], { icon });
 
       // El globo se fabrica al abrirlo: ver htmlGlobo()
-      const popup = window.L.popup({ maxWidth: 260, closeButton: true, autoPan: true, autoPanPadding: [20, 70], keepInView: true })
+      /* Sin keepInView (3 de diciembre de 2026). Con él, el globo vuelve a encuadrarse en cada «moveend», y en el borde
+         de la isla choca con maxBounds: en escritorio, abrir Benijo, Almáciga, Roque de las Bodegas, el faro de Anaga,
+         Punta del Hidalgo o Antequera paraba la animación de maxBounds, eso daba otro «moveend» y así, hasta
+         «Maximum call stack size exceeded». autoPan sigue encuadrándolo al abrirse: se ve igual que antes.
+         Lo comprueba tools/probar_globo_borde.js. */
+      const popup = window.L.popup({ maxWidth: 260, closeButton: true, autoPan: true, autoPanPadding: [20, 70] })
         .setContent(() => htmlGlobo(place));
       marker.bindPopup(popup);
       if (GLOBO_FOTO_CATS.includes(place.category)) attachPhotoLoader(marker, place);
@@ -27311,9 +27316,11 @@ function renderAdMarkers() {
         📞 ${safeContact}
       </div>` : '';
 
+    /* Sin keepInView, como el globo de los lugares (3 de diciembre de 2026): en el borde de la isla chocaba con
+       maxBounds. Ver «Sin keepInView» más arriba. */
     const popup = window.L.popup({
       maxWidth: 260, closeButton: true, autoPan: true,
-      autoPanPadding: [20, 70], keepInView: true
+      autoPanPadding: [20, 70]
     }).setContent(`
       <div class="popup-inner">
         <div class="popup-cat" style="color:#c9a84c">${escapeHtml(tx('adRecommend'))}${safeZone ? ' · '+safeZone : ''}</div>

@@ -133,6 +133,10 @@ control mapa_base.py python3 tools/mapa_base.py --comprobar
 # tools/nombres_chinos_mapa.py y tiene que estar al dia (Jerome, 31 de octubre de 2026).
 control nombres_chinos_mapa.py python3 tools/nombres_chinos_mapa.py --comprobar
 control auditar_mapa.js node tools/auditar_mapa.js "$PUERTO"
+# El globo de un lugar del borde de la isla, abierto con su enlace (3 de diciembre de 2026): con keepInView, en
+# escritorio, Benijo o el faro de Anaga chocaban con maxBounds hasta «Maximum call stack size exceeded». Los tres
+# lugares mas cerca de cada lado del limite, en escritorio y en el movil: su globo, sin errores y el mapa quieto.
+control probar_globo_borde.js node tools/probar_globo_borde.js "$PUERTO"
 echo; echo "════════ idiomas, arranque y rendimiento ════════"
 control auditar_web.js node tools/auditar_web.js "$PUERTO"
 echo; echo "════════ filas de idioma en todo el fuente ════════"
