@@ -12562,6 +12562,62 @@ y «Mi coche», 250; «Organice su día», 686 de 686; el lector de avisos de AE
 **Lo que queda.** Con el 6e, la calistenia del bloque 6 de `PLAN-SU-DEPORTE.md` está entera: 40 parques en 23
 municipios.
 
+## Fichas sin falsas informaciones, segunda pasada: doce fichas corregidas frase a frase (nota 95, 3 de diciembre)
+
+**De dónde sale.** De la otra sesión, en `fichas-sin-falsas-informaciones-2-nota-95.zip` (nota 95). La primera versión
+llegó el 3 de diciembre por la mañana y se miró entera, pero no se subió: la otra sesión estaba rehaciendo la nota con
+lo que aquí se le había pedido. La segunda (sus 71 huellas, bien) trae el mismo parche, el `0045`: el mismo cambio,
+línea a línea, y el mismo `patch-id`. Es lo que la nota 92 dejó para otra pasada (las ballenas, el kayak de Los
+Gigantes, la webcam de El Médano y el emoji de Garachico), el PR-TF 6.3 de la nota 93 y un primer grupo de la lista de
+superlativos. Quince fichas, frase a frase, contra fuentes oficiales o publicadas: doce cambian y tres se quedan como
+estaban.
+
+**Lo que entra.** En los once idiomas, lo que ninguna fuente sostiene sale de doce fichas, y entra lo que sí tiene
+fuente. `whale-watching` deja «el mejor avistamiento de ballenas y delfines del Atlántico» y las «300+ ballenas
+piloto», y dice ahora que los barcos salen de Puerto Colón a la Franja Marina Teno-Rasca, zona especial de
+conservación con hasta 22 especies registradas, que el calderón tropical y el delfín mular viven allí todo el año, y
+que se contrate una empresa autorizada, cuyos barcos llevan la bandera amarilla Barco Azul. `kayak-los-gigantes`,
+`buceo-los-gigantes` y `puerto-gigantes` dejan los «más altos de Europa», «la experiencia más icónica» y los horarios
+escritos a mano, y dicen lo que dicen Turismo de Tenerife, el Cabildo, MITECO y PADI. `wc-medano` deja «la meca del
+windsurf». Garachico cambia su ⛩️ (un torii japonés) por 🏘️, el de los pueblos. El PR-TF 6.3 pasa de 8,4 km a 2,19 km
+y 1 h 50 min, de Benijo a la Cruz de El Draguillo, con los datos de Tenerife ON. El Jardín Botánico deja «el más
+antiguo de Canarias y el segundo de España», las 5.000 especies y los árboles de 40 m. La Cueva del Viento se formó
+con la lava del Pico Viejo, no del Teide. Siam Park deja «el mejor parque acuático del mundo». La Casa del Carnaval
+deja «el segundo carnaval del mundo tras el de Río». Y el faro de Punta del Hidalgo deja «el extremo noreste» y las
+piscinas «junto» a él. Cambian también dos categorías (la del kayak y la del PR-TF 6.3), salen seis etiquetas de
+cuatro fichas (tres del kayak, una del buceo, una del jardín y una del faro), y salen de sus tablas las filas de
+etiquetas que ya no usa ninguna. Las fuentes del polaco y del rumano, al día.
+
+**Puesto y comprobado aquí.** El `0045` entra limpio sobre el `main` de hoy, con el 6d y el 6e ya subidos, y con el
+mismo `patch-id`; sobre `345474e` da el árbol de la nota. Los textos de las doce fichas, leídos en los once idiomas,
+están bien; el «3.000» francés del Jardín Botánico lleva punto, como otras 48 cifras de las fichas francesas: se
+propone aparte una pasada para todas. Con la herramienta propia (`puntuacion_nueva.py`), ningún fallo de puntuación
+nuevo (el «г.,» búlgaro y el «Min.,» alemán son abreviaturas). Dos fuentes comprobadas aquí: la bandera amarilla del
+distintivo Barco Azul, en la sede electrónica del Gobierno de Canarias (trámite 3120), y los 2,2 km del PR-TF 6.3, en
+OpenStreetMap. La web de Tenerife ON no deja leer a las máquinas, y no se forzó; el extracto de su página que da el
+buscador trae la misma altitud mínima que la fuente de la nota, 80,70 m. Sin navegador, todo en verde sobre el `main`
+de hoy: `auditar_datos.js` (1089 lugares), `barrido_idiomas.js` (6.376, y `AUDITORIA-FINAL.md` dice lo mismo),
+`informe_lugares.js --comprobar` (con el `0045`, `REVISION-LUGARES.md` no cambia), `lugares_traduccion.js ro --probar`
+(2.502 de 2.502), `auditar_fuente_pl.js`, `castellano_suelto.js`, `auditar_etiquetas.js` (0 filas sin ficha),
+`auditar_cirilico.py`, `auditar_idioma.js` en los diez idiomas y los demás de la batería de siempre; con navegador,
+`probar_estado.js` (29 de 29) y `probar_pase.js` (475 de 475). `revisar_rumano.py` da los cinco avisos de la
+herramienta que ya había en `main` (fechas y el artículo «ai»), y ninguno en las fichas del `0045`.
+
+**La auditoría entera** (fichas95, sobre el árbol del `0045`, `9a504138`), en dos tramos, porque el contenedor se
+apagó a las 17:22 UTC con la sesión parada: de 15:16 a 17:22, hasta los tours con Jérôme, ya en verde; y el resto,
+desde el cielo, de 18:34 a 20:49, con la cabecera de `auditar.sh` y sus líneas desde ahí. Nada en rojo y nada que no
+se pudiera ejecutar, y el árbol, sin cambios al acabar. 1089 lugares, 84 con alias (en polaco, con un filtro puesto,
+«Pokazano 73 z 1089 miejsc»); preguntados al asistente en los once idiomas, los 1089 por su nombre entero y las 48
+categorías por su rótulo; 196 pantallas y fichas por idioma, y ningún texto sin traducir; 1.135 etiquetas distintas
+(tres menos que antes: las que el `0045` dejó sin ninguna ficha) y 0 filas sin ficha; 160.203 textos leídos en el
+registro; 2.350 nombres propios en cirílico y ninguna variante sospechosa; el globo de los lugares del borde, 27 de
+27; el estado de los lugares, 29 de 29; el «Pase de viaje», 475 de 475; el cielo, 311 de 311; «Su cuerpo», 879; el
+entrenador, 89 con los 738 vídeos; «Antes de salir» y «Mi coche», 250; «Organice su día», 686 de 686; el lector de
+avisos de AEMET, 32 de 32; el service worker, 104 de 104; `app/www/`, 258 ficheros.
+
+**Lo que queda.** De la lista de superlativos de la nota 92 quedan 104 fichas, para las próximas pasadas. Y la pasada
+de las cifras francesas, si Jérôme quiere.
+
 ## La política de privacidad · lo que decía y lo que la app hace
 
 Decía dos cosas que no eran ciertas, en los diez idiomas:
