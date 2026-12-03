@@ -6,9 +6,9 @@
   "La app no ensena estos precios si «fecha» tiene mas de 2 dias."
  ],
  "fuente": "Ministerio para la Transicion Ecologica y el Reto Demografico, Geoportal de Gasolineras",
- "fecha": "2026-12-02T15:09:59Z",
- "fecha_ministerio": "02/12/2026 16:09:59",
- "franja": "2026-12-02 15:00",
+ "fecha": "2026-12-03T07:45:24Z",
+ "fecha_ministerio": "03/12/2026 8:45:24",
+ "franja": "2026-12-03 07:00",
  "municipios": {
   "Adeje": {
    "gasolineras": 14,
@@ -79,26 +79,26 @@
    "cuantas": 2,
    "g95": [
     {
+     "id": "gas-10127-arona",
+     "ideess": "10127",
+     "precio": 1.399
+    },
+    {
      "id": "gas-7780-arona",
      "ideess": "7780",
      "precio": 1.49
-    },
-    {
-     "id": "gas-9483-arona",
-     "ideess": "9483",
-     "precio": 1.494
     }
    ],
    "diesel": [
     {
+     "id": "gas-10127-arona",
+     "ideess": "10127",
+     "precio": 1.589
+    },
+    {
      "id": "gas-7780-arona",
      "ideess": "7780",
      "precio": 1.66
-    },
-    {
-     "id": "gas-9947-arona",
-     "ideess": "9947",
-     "precio": 1.669
     }
    ]
   },
@@ -107,16 +107,16 @@
    "cuantas": 1,
    "g95": [
     {
-     "id": "gas-7786-candelaria",
-     "ideess": "7786",
-     "precio": 1.408
+     "id": "gas-7834-candelaria",
+     "ideess": "7834",
+     "precio": 1.389
     }
    ],
    "diesel": [
     {
      "id": "gas-7834-candelaria",
      "ideess": "7834",
-     "precio": 1.655
+     "precio": 1.585
     }
    ]
   },
@@ -163,7 +163,7 @@
     {
      "id": "gas-7718-fasnia",
      "ideess": "7718",
-     "precio": 1.459
+     "precio": 1.469
     }
    ],
    "diesel": [
@@ -186,7 +186,7 @@
     {
      "id": "gas-11690-granadilla-de-abona",
      "ideess": "11690",
-     "precio": 1.459
+     "precio": 1.469
     }
    ],
    "diesel": [
@@ -198,7 +198,7 @@
     {
      "id": "gas-11690-granadilla-de-abona",
      "ideess": "11690",
-     "precio": 1.629
+     "precio": 1.639
     }
    ]
   },
@@ -232,8 +232,18 @@
    ],
    "diesel": [
     {
+     "id": "gas-7752-guimar",
+     "ideess": "7752",
+     "precio": 1.655
+    },
+    {
      "id": "gas-7881-guimar",
      "ideess": "7881",
+     "precio": 1.655
+    },
+    {
+     "id": "gas-8749-guimar",
+     "ideess": "8749",
      "precio": 1.655
     }
    ]
@@ -279,22 +289,12 @@
    "cuantas": 1,
    "g95": [
     {
-     "id": "gas-7767-la-matanza-de-acentejo",
-     "ideess": "7767",
-     "precio": 1.409
-    },
-    {
      "id": "gas-7854-la-matanza-de-acentejo",
      "ideess": "7854",
      "precio": 1.409
     }
    ],
    "diesel": [
-    {
-     "id": "gas-7767-la-matanza-de-acentejo",
-     "ideess": "7767",
-     "precio": 1.609
-    },
     {
      "id": "gas-7854-la-matanza-de-acentejo",
      "ideess": "7854",
@@ -309,24 +309,24 @@
     {
      "id": "gas-15901-la-orotava",
      "ideess": "15901",
-     "precio": 1.389
+     "precio": 1.319
     },
     {
      "id": "gas-16315-la-orotava",
      "ideess": "16315",
-     "precio": 1.389
+     "precio": 1.319
     }
    ],
    "diesel": [
     {
      "id": "gas-15901-la-orotava",
      "ideess": "15901",
-     "precio": 1.565
+     "precio": 1.509
     },
     {
      "id": "gas-16315-la-orotava",
      "ideess": "16315",
-     "precio": 1.565
+     "precio": 1.509
     }
    ]
   },
@@ -342,7 +342,7 @@
     {
      "id": "gas-15044-los-realejos",
      "ideess": "15044",
-     "precio": 1.379
+     "precio": 1.299
     }
    ],
    "diesel": [
@@ -354,7 +354,7 @@
     {
      "id": "gas-15044-los-realejos",
      "ideess": "15044",
-     "precio": 1.559
+     "precio": 1.489
     }
    ]
   },
@@ -513,9 +513,9 @@
    "cuantas": 1,
    "g95": [
     {
-     "id": "gas-15182-tacoronte",
-     "ideess": "15182",
-     "precio": 1.445
+     "id": "gas-7770-tacoronte",
+     "ideess": "7770",
+     "precio": 1.439
     }
    ],
    "diesel": [
@@ -547,8 +547,8 @@
  },
  "estaciones": {
   "gas-10127-arona": {
-   "g95": 1.499,
-   "diesel": 1.685
+   "g95": 1.399,
+   "diesel": 1.589
   },
   "gas-10201-icod-de-los-vinos": {
    "g95": 1.499,
@@ -587,12 +587,12 @@
    "diesel": 1.689
   },
   "gas-10633-san-miguel-de-abona": {
-   "g95": 1.519,
-   "diesel": 1.695
+   "g95": 1.509,
+   "diesel": 1.705
   },
   "gas-10635-arafo": {
    "g95": 1.459,
-   "diesel": 1.665
+   "diesel": 1.655
   },
   "gas-10779-santiago-del-teide": {
    "g95": 1.48,
@@ -607,8 +607,8 @@
    "diesel": 1.688
   },
   "gas-10924-santa-cruz-de-tenerife": {
-   "g95": 1.419,
-   "diesel": 1.639
+   "g95": 1.319,
+   "diesel": 1.539
   },
   "gas-10950-fasnia": {
    "g95": 1.489,
@@ -620,7 +620,7 @@
   },
   "gas-10970-los-realejos": {
    "g95": 1.399,
-   "diesel": 1.589
+   "diesel": 1.579
   },
   "gas-10990-los-realejos": {
    "g95": 1.458,
@@ -631,8 +631,8 @@
    "diesel": 1.719
   },
   "gas-11394-santa-cruz-de-tenerife": {
-   "g95": 1.559,
-   "diesel": 1.719
+   "g95": 1.539,
+   "diesel": 1.709
   },
   "gas-11525-adeje": {
    "g95": 1.498,
@@ -647,8 +647,8 @@
    "diesel": 1.529
   },
   "gas-11690-granadilla-de-abona": {
-   "g95": 1.459,
-   "diesel": 1.629
+   "g95": 1.469,
+   "diesel": 1.639
   },
   "gas-11731-arico": {
    "g95": 1.499,
@@ -659,7 +659,7 @@
    "diesel": 1.669
   },
   "gas-12370-arona": {
-   "g95": 1.499,
+   "g95": 1.509,
    "diesel": 1.679
   },
   "gas-12381-la-orotava": {
@@ -678,8 +678,8 @@
    "diesel": 1.689
   },
   "gas-12630-arafo": {
-   "g95": 1.489,
-   "diesel": 1.665
+   "g95": 1.475,
+   "diesel": 1.669
   },
   "gas-12776-adeje": {
    "g95": 1.499,
@@ -702,8 +702,8 @@
    "diesel": 1.545
   },
   "gas-13353-san-cristobal-de-la-laguna": {
-   "g95": 1.479,
-   "diesel": 1.681
+   "g95": 1.435,
+   "diesel": 1.638
   },
   "gas-13639-adeje": {
    "g95": 1.349,
@@ -746,20 +746,20 @@
    "diesel": 1.489
   },
   "gas-14868-santa-cruz-de-tenerife": {
-   "g95": 1.379,
-   "diesel": 1.629
+   "g95": 1.279,
+   "diesel": 1.529
   },
   "gas-14982-tacoronte": {
    "g95": 1.469,
    "diesel": 1.669
   },
   "gas-15044-los-realejos": {
-   "g95": 1.379,
-   "diesel": 1.559
+   "g95": 1.299,
+   "diesel": 1.489
   },
   "gas-15101-tegueste": {
-   "g95": 1.469,
-   "diesel": 1.669
+   "g95": 1.459,
+   "diesel": 1.659
   },
   "gas-15182-tacoronte": {
    "g95": 1.445,
@@ -782,8 +782,8 @@
    "diesel": 1.509
   },
   "gas-15901-la-orotava": {
-   "g95": 1.389,
-   "diesel": 1.565
+   "g95": 1.319,
+   "diesel": 1.509
   },
   "gas-15913-san-miguel-de-abona": {
    "g95": 1.359,
@@ -806,8 +806,8 @@
    "diesel": 1.555
   },
   "gas-16315-la-orotava": {
-   "g95": 1.389,
-   "diesel": 1.565
+   "g95": 1.319,
+   "diesel": 1.509
   },
   "gas-16466-santa-cruz-de-tenerife": {
    "g95": 1.295,
@@ -859,7 +859,7 @@
   },
   "gas-7675-san-cristobal-de-la-laguna": {
    "g95": 1.439,
-   "diesel": 1.669
+   "diesel": 1.659
   },
   "gas-7676-san-miguel-de-abona": {
    "g95": 1.499,
@@ -882,8 +882,8 @@
    "diesel": 1.649
   },
   "gas-7684-los-realejos": {
-   "g95": 1.56,
-   "diesel": 1.73
+   "g95": 1.49,
+   "diesel": 1.67
   },
   "gas-7685-los-realejos": {
    "g95": 1.549,
@@ -922,11 +922,11 @@
    "diesel": 1.639
   },
   "gas-7713-santa-cruz-de-tenerife": {
-   "g95": 1.459,
+   "g95": 1.449,
    "diesel": 1.679
   },
   "gas-7718-fasnia": {
-   "g95": 1.459,
+   "g95": 1.469,
    "diesel": 1.655
   },
   "gas-7719-candelaria": {
@@ -970,7 +970,7 @@
    "diesel": 1.57
   },
   "gas-7733-tacoronte": {
-   "g95": 1.448,
+   "g95": 1.444,
    "diesel": 1.628
   },
   "gas-7734-san-cristobal-de-la-laguna": {
@@ -982,8 +982,8 @@
    "diesel": 1.659
   },
   "gas-7736-san-cristobal-de-la-laguna": {
-   "g95": 1.494,
-   "diesel": 1.674
+   "g95": 1.444,
+   "diesel": 1.644
   },
   "gas-7747-la-guancha": {
    "g95": 1.399,
@@ -994,16 +994,16 @@
    "diesel": 1.669
   },
   "gas-7752-guimar": {
-   "g95": 1.469,
-   "diesel": 1.665
+   "g95": 1.459,
+   "diesel": 1.655
   },
   "gas-7766-arona": {
    "g95": 1.499,
    "diesel": 1.685
   },
   "gas-7767-la-matanza-de-acentejo": {
-   "g95": 1.409,
-   "diesel": 1.609
+   "g95": 1.489,
+   "diesel": 1.685
   },
   "gas-7768-la-orotava": {
    "g95": 1.489,
@@ -1014,7 +1014,7 @@
    "diesel": 1.659
   },
   "gas-7770-tacoronte": {
-   "g95": 1.449,
+   "g95": 1.439,
    "diesel": 1.629
   },
   "gas-7776-adeje": {
@@ -1023,7 +1023,7 @@
   },
   "gas-7778-el-sauzal": {
    "g95": 1.469,
-   "diesel": 1.655
+   "diesel": 1.659
   },
   "gas-7780-arona": {
    "g95": 1.49,
@@ -1046,12 +1046,12 @@
    "diesel": 1.658
   },
   "gas-7815-santa-cruz-de-tenerife": {
-   "g95": 1.475,
-   "diesel": 1.685
+   "g95": 1.455,
+   "diesel": 1.679
   },
   "gas-7816-santa-cruz-de-tenerife": {
-   "g95": 1.475,
-   "diesel": 1.685
+   "g95": 1.455,
+   "diesel": 1.679
   },
   "gas-7817-san-cristobal-de-la-laguna": {
    "g95": 1.445,
@@ -1062,8 +1062,8 @@
    "diesel": 1.659
   },
   "gas-7819-san-cristobal-de-la-laguna": {
-   "g95": 1.469,
-   "diesel": 1.669
+   "g95": 1.459,
+   "diesel": 1.659
   },
   "gas-7827-los-silos": {
    "g95": 1.499,
@@ -1082,8 +1082,8 @@
    "diesel": 1.685
   },
   "gas-7834-candelaria": {
-   "g95": 1.459,
-   "diesel": 1.655
+   "g95": 1.389,
+   "diesel": 1.585
   },
   "gas-7835-fasnia": {
    "g95": 1.499,
@@ -1107,7 +1107,7 @@
   },
   "gas-7853-adeje": {
    "g95": 1.515,
-   "diesel": 1.716
+   "diesel": 1.704
   },
   "gas-7854-la-matanza-de-acentejo": {
    "g95": 1.409,
@@ -1130,8 +1130,8 @@
    "diesel": 1.665
   },
   "gas-7860-san-cristobal-de-la-laguna": {
-   "g95": 1.435,
-   "diesel": 1.665
+   "g95": 1.335,
+   "diesel": 1.565
   },
   "gas-7861-san-cristobal-de-la-laguna": {
    "g95": 1.459,
@@ -1214,11 +1214,11 @@
    "diesel": 1.609
   },
   "gas-8749-guimar": {
-   "g95": 1.469,
-   "diesel": 1.665
+   "g95": 1.459,
+   "diesel": 1.655
   },
   "gas-8751-san-cristobal-de-la-laguna": {
-   "g95": 1.429,
+   "g95": 1.439,
    "diesel": 1.669
   },
   "gas-8753-puerto-de-la-cruz": {
@@ -1230,8 +1230,8 @@
    "diesel": 1.679
   },
   "gas-8756-los-realejos": {
-   "g95": 1.529,
-   "diesel": 1.669
+   "g95": 1.429,
+   "diesel": 1.569
   },
   "gas-8757-los-realejos": {
    "g95": 1.489,
@@ -1263,7 +1263,7 @@
   },
   "gas-8772-arona": {
    "g95": 1.519,
-   "diesel": 1.695
+   "diesel": 1.705
   },
   "gas-8776-la-orotava": {
    "g95": 1.529,
@@ -1338,11 +1338,11 @@
    "diesel": 1.665
   },
   "gas-tf1-guaza": {
-   "g95": 1.508,
-   "diesel": 1.698
+   "g95": 1.498,
+   "diesel": 1.684
   },
   "gas-tf1-guimar": {
-   "g95": 1.459,
+   "g95": 1.469,
    "diesel": 1.655
   },
   "gas-tf2-lalaguna": {
@@ -1358,8 +1358,8 @@
    "diesel": 1.655
   },
   "gas-tf5-el-sauzal": {
-   "g95": 1.479,
-   "diesel": 1.669
+   "g95": 1.465,
+   "diesel": 1.659
   },
   "gas-tf5-lalaguna": {
    "g95": 1.439,
