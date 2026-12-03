@@ -12381,6 +12381,82 @@ viaje», 387 de 387; el cielo, 311 de 311; «Su cuerpo», 879; el entrenador, 89
 
 **Lo que queda.** El 6d (noroeste y oeste) y el 6e (este).
 
+## Pase de viaje con la pantalla apagada, ocho rutas revisadas y dos playas cerradas (notas 87 a 93, 3 de diciembre)
+
+**De dónde sale.** De la otra sesión, en `textos-de-code-y-playas-cerradas-nota-93.zip` (nota 93; sus 201 huellas,
+bien): seis parches: los cuatro de las notas 87, 89, 90 y 92, rehechos encima del 6c, y dos nuevos. Jérôme había
+pedido que la ruta del Pase siguiera hablando con la pantalla apagada («Es importante para no gastar batería», nota
+87); con las notas 89 y 90 llegó cada parada de las rutas revisada dato a dato. Con la nota 92 llegaron las fichas que
+se parecían a las paradas; con la 93, los cinco textos que aquí se pidieron cambiar y dos playas de Santa Cruz que la
+app daba por abiertas y están cerradas.
+
+**Lo que entra.** El `0039`: en la app de iPhone, la ruta sigue con la pantalla apagada, con el único código nativo
+que lleva (`app/ios/plantillas/nativo/`: la ubicación en segundo plano, con el permiso «mientras se usa» de siempre, y
+la voz del iPhone, con la misma lógica que `modulos/pase.js`); el flujo «App Store» prueba esa lógica en el Mac, antes
+de compilar, con los mismos casos que la web (`tools/pase_ruta_casos.json`: 12 casos, 52 pasos), y si no coinciden no
+sube nada; en la web no se puede, porque con la pantalla apagada el navegador para la página. Cuatro textos nuevos en
+los once idiomas, y la frase de la ubicación de la política de privacidad, que es también la del permiso de iOS:
+«también con la pantalla apagada, mientras dura la ruta», con el sí de Jérôme. El `0040` y el `0041`: ocho rutas en
+coche, las de Turismo de Tenerife (a las cuatro de antes se suman la ruta del vino, el sur, la costa este y el oeste),
+y veintinueve fichas de sus paradas corregidas en los once idiomas, cada dato con su fuente; un aviso nuevo, «masca»,
+para la TF-436. El `0042`: cinco fichas parecidas a las paradas y doce paradas con frases de opinión dichas como
+hechos, y las fuentes del polaco y del rumano al día. El `0043`: los cinco textos de aquí (el «solo» del aviso de
+Masca, las islas que se ven desde la cumbre del Teide y no desde el teleférico, el «socorrismo solo en verano» de tres
+playas, el «muy» de Ucanca y «Anaga es» en Taganana). El `0044`: Benijo (y su surf) y Las Gaviotas pasan a
+`estado:"cerrado"`, como Los Patos, con su fuente y el aviso del cierre al principio de la ficha, en los once idiomas,
+y la ruta de Anaga acaba en Roque de las Bodegas. Encima, dos commits de aquí: el espacio que quedó antes del punto
+final en la ficha francesa de Roque de las Bodegas, y `REVISION-LUGARES.md`, regenerado con `informe_lugares.js` como
+pidió la otra sesión (socorrista declarado, de 39 a 35; 117 avisos).
+
+**Puesto y comprobado aquí.** Los seis parches, sobre la base de la nota (`c42bd51` con el `0023` y el `0024` del 6c,
+árbol `e4610b4b`), dan su árbol, `48c920f1`; sobre el `main` de hoy, con el 6c ya subido, entran con los mismos
+`patch-id` y cambian exactamente lo mismo. La política de privacidad solo cambia en el `0039`: la frase de la
+ubicación y el mes. El código nativo, el de la nota 92, mirado aquí otra vez: ni red, ni ficheros, ni la ubicación en
+el registro, y suelta la ubicación al acabar la ruta, con «Terminar» o a las diez horas. Leídas en los once idiomas
+las ocho fichas del `0043` y el `0044`, y el aviso de Masca: un fallo, el espacio del francés, arreglado aparte. Con
+una herramienta propia (`puntuacion_nueva.py`), los fallos de puntuación en todo lo que cambia la serie: ese espacio y
+nada más (los «г.,» del búlgaro y el «n.p.m.,» del polaco son abreviaturas). Las fuentes de los cierres: de Benijo,
+Diario de Avisos (1-8-2026: «El Ayuntamiento de Santa Cruz ordenó, el año 2024, el cierre de esta zona de baño hasta
+que se puedan realizar los trabajos necesarios…» y «La Policía Local de Santa Cruz denunciará a los ciudadanos que
+accedan a la playa de Benijo») y elfolio.es (26-11-2026: cerrada desde el 8 de julio de 2024, «no existe una fecha
+oficial de reapertura»); de Las Gaviotas, Atlántico Hoy (3-6-2026: el Ayuntamiento «ha ordenado el cierre temporal»,
+«tras detectarse posibles desprendimientos en el talud situado junto a la carretera de acceso, a la altura de Playa
+Chica», y «tramitará un contrato de emergencia») y elfolio.es, que el 26 de noviembre la sigue dando por cerrada y sin
+fecha. La página del Ayuntamiento que la ficha da como fuente contestó aquí con un error 503; lo que dice sale en la
+prensa del mismo día. Que Benijo está al final de la TF-134 lo dicen varias guías; la web de Tenerife ON no deja leer
+a las máquinas (403) y no se forzó. Sin navegador, todo en verde: `auditar_datos.js` (1077 lugares, 31 URLs),
+`barrido_idiomas.js` (6.352), `probar_retirados.js`, `auditar_municipio.js`, `municipio.py`, `zonas_lugares.py
+--comprobar`, `informe_lugares.js --comprobar`, `auditar_readme.js`, `probar_socorristas.js` (52),
+`nombres_chinos_mapa.py --comprobar`, `auditar_fuente_pl.js`, `lugares_traduccion.js ro --probar` (2.478 de 2.478),
+`castellano_suelto.js`, `auditar_letras.js`, `auditar_frases.js`, `auditar_claves_tx.js`, `auditar_etiquetas.js` (0
+filas sin ficha), `auditar_cirilico.py`, `google_play_ficha.js`, `app_preparar.js --comprobar`, `generar_privacidad.py
+--comprobar`, `auditar_seguridad.py`, `auditar_en_el_mar.py`, `auditar_ubicacion.py` y `auditar_idioma.js` en los diez
+idiomas (0 hallazgos); con navegador, `pase_ruta_casos.js` (12 casos, 52 pasos), `probar_estado.js` (29 de 29) y
+`probar_pase.js` (475 de 475). `revisar_rumano.py`, sobre los cuatro ficheros del rumano que cambian, da cuatro
+«errores» que son de la herramienta y no del texto, leídos uno a uno: «25 decembrie» y «din 2021» (fechas, que en
+rumano no llevan «de») y el «ai» de «primii turiști ai insulei» y de «cei trei vulcani ai erupției», que es el
+artículo y no el tuteo.
+
+**La auditoría entera** (pase93, sobre el árbol final, `3dff2367`), en tres tramos, porque el contenedor se reinició
+dos veces: de 21:59 a 23:24 UTC, los setenta primeros bloques de `tools/auditar.sh`, hasta «lo que se ve en pantalla»;
+ese bloque, `barrido_pantallas.js`, que el segundo reinicio volvió a cortar, pasado solo de 23:51 a 00:31, con la
+memoria medida cada cinco segundos (no pasó de 1,3 GB de 16: los reinicios no venían de él); y el resto, desde los
+tours, de 00:31 a 03:13, con la cabecera de `auditar.sh` (sus funciones y su servidor) y sus líneas desde ahí. Nada en
+rojo y nada que no se pudiera ejecutar, y el árbol, sin cambios al acabar. 1077 lugares, 83 con alias (en polaco, con
+un filtro puesto, «Pokazano 73 z 1077 miejsc»); preguntados al asistente en los once idiomas, los 1077 por su nombre
+entero y las 48 categorías por su rótulo; 196 pantallas y fichas por idioma, y ningún texto sin traducir; 1.138
+etiquetas distintas y 0 filas sin ficha; 159.962 textos leídos en el registro; 2.346 nombres propios en cirílico y
+ninguna variante sospechosa; el estado de los lugares, 29 de 29; el «Pase de viaje», 475 de 475; el cielo, 311 de 311;
+«Su cuerpo», 879; el entrenador, 89 con los 738 vídeos; «Antes de salir» y «Mi coche», 250; «Organice su día», 686 de
+686; el lector de avisos de AEMET, 32 de 32; el service worker, 104 de 104; `app/www/`, 258 ficheros.
+
+**Lo que queda.** El código nativo del `0039` solo llega a los iPhone con una versión nueva de la app, y a Apple no se
+manda nada sin la orden de Jérôme. De la nota 93, sin tocar: el texto del PR-TF 6.3 (`prtf-6-3-benijo-draguillo`), que
+sale del final de la TF-134 en Benijo y no de la playa, y llega a la Cruz del Draguillo, con sus 8,4 km por mirar con
+su fuente; y el socorrismo de Las Gaviotas, cuando reabra. Cuando reabran Benijo y Las Gaviotas: fuera el `estado` y
+el aviso, Benijo otra vez al final de la ruta de Anaga (`modulos/pase.js`) y `pase_ruta_casos.json` escrito otra vez.
+Y el 6d y el 6e de la calistenia.
+
 ## La política de privacidad · lo que decía y lo que la app hace
 
 Decía dos cosas que no eran ciertas, en los diez idiomas:
