@@ -638,7 +638,7 @@
    "clave": "ciudad-puerto-cruz.desc",
    "es": "El primer destino turístico de Canarias: según Turismo de Tenerife, aquí llegaron los primeros turistas de la isla, atraídos por su clima. Playa Jardín de Manrique, Loro Parque, Lago Martiánez y calles coloniales.",
    "forma": "texto",
-   "ro": "Prima destinație turistică din Insulele Canare: potrivit Turismo de Tenerife, aici au venit primii turiști ai insulei, atrași de climă. Playa Jardín, proiectată de Manrique, Loro Parque, Lago Martiánez și străzi coloniale."
+   "ro": "Prima destinație turistică din Insulele Canare: potrivit Turismo de Tenerife, aici au venit primii turiști de pe insulă, atrași de climă. Playa Jardín, proiectată de Manrique, Loro Parque, Lago Martiánez și străzi coloniale."
   },
   {
    "tabla": "places",
@@ -694,7 +694,7 @@
    "clave": "ciudad-garachico.desc",
    "es": "Antigua capital comercial arrasada por un volcán en 1706. Piscinas naturales El Caletón, Castillo de San Miguel, Convento de San Francisco e iglesia mudéjar. Desde 2021 forma parte de la red de Los Pueblos más Bonitos de España.",
    "forma": "texto",
-   "ro": "Fostă capitală comercială, distrusă de erupția vulcanică din 1706. Piscinele naturale El Caletón, Castillo de San Miguel, Convento de San Francisco și o biserică în stil mudejar. Din 2021 face parte din rețeaua celor mai frumoase sate din Spania (Los Pueblos más Bonitos de España)."
+   "ro": "Fostă capitală comercială, distrusă de erupția vulcanică din 1706. Piscinele naturale El Caletón, Castillo de San Miguel, Convento de San Francisco și o biserică în stil mudejar. Face parte, din 2021, din rețeaua celor mai frumoase sate din Spania (Los Pueblos más Bonitos de España)."
   },
   {
    "tabla": "places",
@@ -1086,7 +1086,7 @@
    "clave": "ciudad-fasnia.desc",
    "es": "Pequeño municipio rural del sureste, tranquilo y con poco turismo. El volcán de Fasnia entró en erupción en enero de 1705: fue uno de los tres de la erupción de 1704-1705, con Siete Fuentes y Las Arenas (Arafo). En lo alto de la montaña de Fasnia hay una ermita con la Virgen de los Dolores, y en la costa están las formaciones de roca de Los Roques.",
    "forma": "texto",
-   "ro": "Comună rurală mică și liniștită din sud-est, cu puțin turism. Vulcanul Fasnia a erupt în ianuarie 1705: a fost unul dintre cei trei vulcani ai erupției din 1704–1705, alături de Siete Fuentes și Las Arenas (Arafo). Pe vârful muntelui Fasnia se află o capelă cu Virgen de los Dolores, iar pe coastă, formațiunile de stâncă de la Los Roques."
+   "ro": "Comună rurală mică și liniștită din sud-est, cu puțin turism. Vulcanul Fasnia a erupt în ianuarie 1705: a fost unul dintre cei trei vulcani din erupția din 1704–1705, alături de Siete Fuentes și Las Arenas (Arafo). Pe vârful muntelui Fasnia se află o capelă cu Virgen de los Dolores, iar pe coastă, formațiunile de stâncă de la Los Roques."
   },
   {
    "tabla": "places",
@@ -1100,7 +1100,7 @@
    "clave": "ciudad-arafo.desc",
    "es": "Pueblo del Valle de Güímar al que llaman «el Pueblo de la Música», por su larga tradición de bandas y agrupaciones musicales. En sus montes está el volcán de Las Arenas, o de Arafo, que entró en erupción el 2 de febrero de 1705: fue el último de los tres volcanes de la erupción de 1704-1705.",
    "forma": "texto",
-   "ro": "Localitate din Valle de Güímar numită „Satul muzicii”, datorită lungii sale tradiții de fanfare și formații muzicale. În munții de deasupra se află vulcanul Las Arenas, sau al Arafo-ului, care a erupt pe 2 februarie 1705: ultimul dintre cei trei vulcani ai erupției din 1704–1705."
+   "ro": "Localitate din Valle de Güímar numită „Satul muzicii”, datorită lungii sale tradiții de fanfare și formații muzicale. În munții de deasupra se află vulcanul Las Arenas, sau al Arafo-ului, care a erupt pe 2 februarie 1705: ultimul dintre cei trei vulcani din erupția din 1704–1705."
   },
   {
    "tabla": "places",

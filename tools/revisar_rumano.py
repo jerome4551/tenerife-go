@@ -17,7 +17,9 @@ ERRORES (no se entrega con uno solo):
   · un numero de 20 o mas (o acabado en 00) delante de un sustantivo sin
     «de»: «20 de minute», «48 de ore», pero «12 ore» y «2.150 m»
   · una fila con varias formas («|») que no trae las tres del rumano:
-    1 loc · 2-19 locuri · 20+ de locuri (la regla de CLDR)
+    1 loc · 2-19 locuri · 20+ de locuri (la regla de CLDR); y la palabra
+    que se cuenta sola, sin {n}, porque el numero lo pone el codigo (la
+    bienvenida: «loc|locuri|de locuri»), si no las trae
   · espacio antes de «?», «!», «:» o «;» (eso es frances, no rumano)
   · palabras castellanas sueltas (y, que, para, con, más, también...)
     fuera de los nombres propios y las citas declaradas; en las fichas de
@@ -113,10 +115,12 @@ def nombre_del_castellano(txt, palabras, j, es):
     a, b = palabras[j - 1], palabras[j + 1]
     return b.group(0)[0].isupper() and txt[a.start():b.end()] in es
 
-def revisar_texto(es, ro, ctx, R, exentos=(), plural_ok=False, nombres_es=False):
+def revisar_texto(es, ro, ctx, R, exentos=(), plural_ok=False, nombres_es=False, palabra=False):
     """plural_ok: la fila pasa por un formateador que elige la forma por el numero
     (chatFmt con {n} o {N}; tx() con {n}): el rumano puede traer sus tres formas
-    aunque el castellano no las necesite («980 de locuri» / «1012 locuri»)."""
+    aunque el castellano no las necesite («980 de locuri» / «1012 locuri»).
+    palabra: el texto es solo la palabra que se cuenta, y el numero lo pone el
+    codigo delante (PALABRA_CONTADA): trae sus tres formas, sin {n}."""
     if not isinstance(ro, str):
         R.e(ctx, 'no es un texto'); return
     if not ro.strip() and es.strip():
@@ -130,8 +134,10 @@ def revisar_texto(es, ro, ctx, R, exentos=(), plural_ok=False, nombres_es=False)
     fe, fr = formas(es), formas(ro)
     if len(fe) > 1 and len(fr) != 3:
         R.e(ctx, 'el castellano trae %d formas de plural y el rumano %d (el rumano pide 3: 1 · 2-19 · 20+ «de»)' % (len(fe), len(fr)))
-    if len(fe) == 1 and len(fr) > 1 and not (plural_ok and len(fr) == 3 and re.search(r'\{[nN]\}', ro)):
+    if len(fe) == 1 and len(fr) > 1 and not (len(fr) == 3 and (palabra or (plural_ok and re.search(r'\{[nN]\}', ro)))):
         R.e(ctx, 'el rumano trae «|» y el castellano no (solo vale en filas que eligen la forma por el numero)')
+    if palabra and len(fr) != 3:
+        R.e(ctx, 'la palabra que se cuenta pide sus tres formas (1 · 2-19 · 20+ con «de»: «loc|locuri|de locuri») y trae %d' % len(fr))
     if len(fr) == 3:
         num = '{n}' if '{n}' in ro else ('{N}' if '{N}' in ro else None)
         if num:
@@ -139,8 +145,11 @@ def revisar_texto(es, ro, ctx, R, exentos=(), plural_ok=False, nombres_es=False)
                 R.e(ctx, 'la forma de 1 o la de 2-19 lleva «de»')
             if not re.search(re.escape(num) + r'\s+de\s', fr[2]):
                 R.a(ctx, 'la tercera forma (20+) no lleva «de» detras del numero: ' + fr[2][:80])
-        elif not fr[2].startswith('de '):
-            R.a(ctx, 'la tercera forma (20+) no empieza por «de»: ' + fr[2][:80])
+        else:
+            if not fr[2].startswith('de '):
+                R.a(ctx, 'la tercera forma (20+) no empieza por «de»: ' + fr[2][:80])
+            if fr[0].startswith('de ') or fr[1].startswith('de '):
+                R.e(ctx, 'la forma de 1 o la de 2-19 empieza por «de»')
     # forma a forma, contra la del castellano
     for i, f in enumerate(fr):
         base = fe[min(i, len(fe) - 1)]
@@ -210,7 +219,10 @@ def revisar_texto(es, ro, ctx, R, exentos=(), plural_ok=False, nombres_es=False)
     # el «de» de los numeros
     for m in re.finditer(r'(?<![\d.,{])(\d{1,3}(?:\.\d{3})*|\d+)(?![\d.,:/])\s+([' + LETRA + r'][' + LETRA + r'/°.]*)', ro):
         n, w = m.group(1).replace('.', ''), m.group(2)
-        if w.lower() in UNIDADES or w.lower().rstrip('.') in UNIDADES or w.lower() in NO_SUSTANTIVO or w.lower() in MESES or w[0].isupper() or not necesita_de(n):
+        # «…și 25 decembrie.»: el mes con el punto de final de frase pegado sigue siendo un mes, y la fecha va sin
+        # «de». Solo se le quitaba el punto a las unidades (nota 104, 4-12-2026)
+        if (w.lower() in UNIDADES or w.lower().rstrip('.') in UNIDADES or w.lower() in NO_SUSTANTIVO or w.lower() in MESES
+                or w.lower().rstrip('.') in MESES or w[0].isupper() or not necesita_de(n)):
             continue
         if re.search(r'(?<![A-Za-z])[A-Z]{1,4}-$', ro[:m.start()]):
             continue   # el numero de un codigo, no una cantidad: «Drumul TF-24 trece…», «GR-131» (bloque 5)
@@ -228,7 +240,7 @@ def revisar_texto(es, ro, ctx, R, exentos=(), plural_ok=False, nombres_es=False)
     if falt:
         R.a(ctx, 'cifras del castellano que no estan: %s' % falt)
 
-def revisar(es, ro, ctx, R, exentos=(), plural_ok=False, nombres_es=False):
+def revisar(es, ro, ctx, R, exentos=(), plural_ok=False, nombres_es=False, palabra=False):
     if isinstance(es, dict):
         if not isinstance(ro, dict):
             R.e(ctx, 'el castellano es un objeto y el rumano no'); return
@@ -238,14 +250,14 @@ def revisar(es, ro, ctx, R, exentos=(), plural_ok=False, nombres_es=False):
             return
         for k in es:
             if k in ro:
-                revisar(es[k], ro[k], ctx + '.' + str(k), R, exentos, plural_ok, nombres_es)
+                revisar(es[k], ro[k], ctx + '.' + str(k), R, exentos, plural_ok, nombres_es, palabra)
     elif isinstance(es, list):
         if not isinstance(ro, list) or len(ro) != len(es):
             R.e(ctx, 'lista de otro largo'); return
         for i, (a, b) in enumerate(zip(es, ro)):
-            revisar(a, b, ctx + '[%d]' % i, R, exentos, plural_ok, nombres_es)
+            revisar(a, b, ctx + '[%d]' % i, R, exentos, plural_ok, nombres_es, palabra)
     elif isinstance(es, str):
-        revisar_texto(es, ro, ctx, R, exentos, plural_ok, nombres_es)
+        revisar_texto(es, ro, ctx, R, exentos, plural_ok, nombres_es, palabra)
     else:
         if es != ro:
             R.e(ctx, 'valor distinto: %r · %r' % (es, ro))
@@ -255,6 +267,12 @@ def revisar(es, ro, ctx, R, exentos=(), plural_ok=False, nombres_es=False):
 # con {n} y, si no lo hay, con {N}. Y T() de modulos/guia.js pasa siempre a tx()
 # {n} = el numero de lugares del mapa (bloque 4: «{n} de locuri pe hartă»).
 PLURAL_POR_NUMERO = {'CHAT_STR', 'GUIA_UI'}
+# Tablas cuyo texto es SOLO la palabra que se cuenta, y el numero lo pone el codigo delante: la bienvenida
+# («1012 locuri», «975 de locuri»; palabraLugares() de index.html elige la forma con PLURAL_FORMA y el total de
+# lugares). Traen sus tres formas sin {n}: «loc|locuri|de locuri». Con una sola, «de locuri», un total acabado en
+# 01-19 saldria mal; y eso fue lo que se quedo en idiomas/ro-fuente/interfaz.json desde que se encendio el
+# rumano hasta la nota 104 (4-12-2026): index.html ya traia las tres y la fuente no.
+PALABRA_CONTADA = {'WELCOME_PLACES_I18N'}
 # Tablas cuyos textos llevan los nombres de sitio en castellano, tal cual: las fichas de los
 # lugares (idiomas/ro-fuente/lugares-*.json, bloques 5 a 9). Ver nombre_del_castellano().
 TOPONIMOS = {'places'}
@@ -284,13 +302,13 @@ def main():
         for p in pares:
             revisar(p['es'], p['ro'], str(p.get('id')), R, EXENTOS | set(p.get('exentos', [])),
                     plural_ok=(p.get('tabla') in PLURAL_POR_NUMERO),   # la tabla, si el par la trae (bloque 4)
-                    nombres_es=(p.get('tabla') in TOPONIMOS))
+                    nombres_es=(p.get('tabla') in TOPONIMOS), palabra=(p.get('tabla') in PALABRA_CONTADA))
         n = len(pares)
     else:
         d = json.load(open(a[0], encoding='utf-8'))
         for f in d['filas']:
             revisar(f['es'], f['ro'], '%s/%s' % (f['tabla'], f['clave']), R, EXENTOS, plural_ok=(f['tabla'] in PLURAL_POR_NUMERO),
-                    nombres_es=(f['tabla'] in TOPONIMOS))
+                    nombres_es=(f['tabla'] in TOPONIMOS), palabra=(f['tabla'] in PALABRA_CONTADA))
         esp = d.get('especiales', {})
         for k, v in esp.get('FREQ_I18N', {}).items():
             revisar_texto(k, v, 'FREQ_I18N/' + k, R, EXENTOS)

@@ -39,6 +39,15 @@ const IDI_BASE = ['es','en','fr','de','it','nl','zh','zht'];
 const IDI = ((src.match(/SUPPORTED_LANGS\s*=\s*\[([^\]]*)\]/) || [, ''])[1])
   .split(',').map(x => x.trim().replace(/^['"]|['"]$/g, '')).filter(Boolean);
 if (!IDI.length) { console.error('no encuentro SUPPORTED_LANGS en index.html'); process.exit(1); }
+/* LOS SUFIJOS DE LA SEGUNDA FORMA DE FILA (labelEs, labelEn…, mas abajo) SALEN TAMBIEN DE IDI.
+   Estaban escritos a mano, «Zht|Es|En|Fr|De|It|Nl|Zh|Bg|Pl», y al entrar el rumano la lista se quedo en el
+   polaco: los 40 rotulos `labelRo` -los de 29 categorias y los de los 11 grupos del panel de filtros- no los
+   veia, y `barrido_idiomas.js ro` daba «sin ro: 40» con los 40 traducidos. Lo mismo que le paso al polaco con
+   su «pl: "?"», pero al reves: alli se callaba un hueco y aqui se cantaba uno que no habia. No salio antes porque
+   la auditoria solo pasaba «bg» (4 de diciembre de 2026, nota 104). Del mas largo al mas corto, para que
+   «Zht» no se lea como «Zh». */
+const SUFIJO = new RegExp('^(.+?)(' + IDI.map(l => l[0].toUpperCase() + l.slice(1))
+  .sort((a, b) => b.length - a.length).join('|') + ')$');
 const OBJ = process.argv[2] && process.argv[2][0] !== '-' ? process.argv[2] : null;
 const LISTA = process.argv.indexOf('--lista') !== -1;
 
@@ -143,7 +152,7 @@ for (const b of bloques) {
       {
         const fam = new Map();
         for (const [k, valor] of claves) {
-          const m = /^(.+?)(Zht|Es|En|Fr|De|It|Nl|Zh|Bg|Pl)$/.exec(k);
+          const m = SUFIJO.exec(k);
           if (!m) continue;
           const base = m[1], suf = m[2].toLowerCase();
           if (IDI.indexOf(suf) < 0) continue;

@@ -1,5 +1,5 @@
 {
- "_": "Rumano (ro) de la interfaz de index.html. Lo mete tools/poner_traduccion.js, que localiza cada fila por tabla + clave + castellano. No se edita a mano: sale de la entrega de la nota 41.",
+ "_": "Rumano (ro) de la interfaz de index.html. Lo mete tools/poner_traduccion.js, que localiza cada fila por tabla + clave + castellano. No se edita a mano: sale de la entrega de la nota 41. La palabra de la bienvenida (WELCOME_PLACES_I18N) trae sus tres formas, «loc|locuri|de locuri», como las dejó en index.html el interruptor del 20-11-2026: se puso al día con la nota 104 (4-12-2026).",
  "idioma": "ro",
  "filas": [
   {
@@ -4051,7 +4051,7 @@
    "clave": null,
    "forma": "texto",
    "es": "lugares",
-   "ro": "de locuri"
+   "ro": "loc|locuri|de locuri"
   },
   {
    "tabla": "LEG_I18N",
