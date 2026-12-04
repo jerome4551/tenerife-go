@@ -163,3 +163,5 @@ mapa de Tenerife»).
 
 - **4-12-2026, 14:45**: creado, con el CNIG (su sí del 3-12), la BVPB y la Biblioteca Nacional. Está en la rama
   `fotos-autorizaciones`; a `main` va cuando Jerome diga «sube».
+- **4-12-2026, tarde**: el trabajo por bloques del puzzle «Antes y ahora», que baja y prepara las fotos de estas fuentes,
+  en [`../antes-y-ahora/README.md`](../antes-y-ahora/README.md).
