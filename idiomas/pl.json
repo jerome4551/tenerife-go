@@ -1089,5 +1089,15 @@
  "calistenia-puertito-guimar": {"desc": "Park do kalisteniki na świeżym powietrzu w Güímar, z drążkami do ćwiczeń z ciężarem własnego ciała.", "cat": "Parki do kalisteniki · Güímar"},
  "calistenia-losroques-fasnia": {"desc": "Park do kalisteniki na świeżym powietrzu w Fasnia, z drążkami do ćwiczeń z ciężarem własnego ciała.", "cat": "Parki do kalisteniki · Fasnia"},
  "rocodromo-racoon-santacruz": {"desc": "Ścianka boulderowa w Santa Cruz: wspinaczka bez liny, nad materacami. Proszę zapytać w recepcji, czy można kupić wejście jednodniowe.", "cat": "Ścianka wspinaczkowa · Santa Cruz"},
- "rocodromo-centroescalada-laguna": {"desc": "Ścianka wspinaczkowa w La Laguna, z drogami do wspinaczki z liną i strefą boulderową. Proszę zapytać w recepcji, czy można kupić wejście jednodniowe.", "cat": "Ścianka wspinaczkowa · La Laguna"}
+ "rocodromo-centroescalada-laguna": {"desc": "Ścianka wspinaczkowa w La Laguna, z drogami do wspinaczki z liną i strefą boulderową. Proszę zapytać w recepcji, czy można kupić wejście jednodniowe.", "cat": "Ścianka wspinaczkowa · La Laguna"},
+ "natacion-acidalio-santacruz": {"desc": "Basen miejski w Santa Cruz, z niecką 50-metrową i drugą 25-metrową. Proszę zapytać o godziny pływania rekreacyjnego i o bilet jednorazowy.", "cat": "Basen miejski · Santa Cruz"},
+ "natacion-anaza-santacruz": {"desc": "Basen miejski w Santa Cruz. Proszę zapytać o godziny pływania rekreacyjnego i o bilet jednorazowy.", "cat": "Basen miejski · Santa Cruz"},
+ "natacion-ofra-santacruz": {"desc": "Basen w kompleksie sportowym Cabildo w Santa Cruz, z kursami pływania. Proszę zapytać o godziny pływania rekreacyjnego i o bilet jednorazowy.", "cat": "Basen Cabildo · Santa Cruz"},
+ "natacion-sanbenito-laguna": {"desc": "Miejskie centrum sportowe w La Laguna, z podgrzewanym basenem. Proszę zapytać o godziny pływania rekreacyjnego i o bilet jednorazowy.", "cat": "Centrum sportowe · La Laguna"},
+ "natacion-lacuesta-laguna": {"desc": "Miejskie centrum sportowe w La Laguna, z podgrzewanym basenem. Proszę zapytać o godziny pływania rekreacyjnego i o bilet jednorazowy.", "cat": "Centrum sportowe · La Laguna"},
+ "natacion-polvorin-laguna": {"desc": "Miejskie centrum sportowe w La Laguna, z podgrzewanym basenem. Proszę zapytać o godziny pływania rekreacyjnego i o bilet jednorazowy.", "cat": "Centrum sportowe · La Laguna"},
+ "natacion-lamatanza": {"desc": "Kryty basen miejski w La Matanza de Acentejo. Proszę zapytać o godziny pływania rekreacyjnego i o bilet jednorazowy.", "cat": "Basen miejski · La Matanza de Acentejo"},
+ "natacion-mayorazgo-orotava": {"desc": "Kryty basen miejski w La Orotava. Proszę zapytać o godziny pływania rekreacyjnego i o bilet jednorazowy.", "cat": "Basen miejski · La Orotava"},
+ "natacion-cdat-puerto": {"desc": "Centrum pływackie Cabildo w Puerto de la Cruz, na świeżym powietrzu, z niecką 50-metrową i drugą 25-metrową. Proszę zapytać o godziny pływania rekreacyjnego i o bilet jednorazowy.", "cat": "Basen Cabildo · Puerto de la Cruz"},
+ "natacion-realejos": {"desc": "Kryty basen miejski w Los Realejos. Proszę zapytać o godziny pływania rekreacyjnego i o bilet jednorazowy.", "cat": "Basen miejski · Los Realejos"}
 }

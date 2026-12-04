@@ -1,0 +1,42 @@
+{
+ "natacion-acidalio-santacruz": {
+  "desc": "Basen miejski w Santa Cruz, z niecką 50-metrową i drugą 25-metrową. Proszę zapytać o godziny pływania rekreacyjnego i o bilet jednorazowy.",
+  "cat": "Basen miejski · Santa Cruz"
+ },
+ "natacion-anaza-santacruz": {
+  "desc": "Basen miejski w Santa Cruz. Proszę zapytać o godziny pływania rekreacyjnego i o bilet jednorazowy.",
+  "cat": "Basen miejski · Santa Cruz"
+ },
+ "natacion-ofra-santacruz": {
+  "desc": "Basen w kompleksie sportowym Cabildo w Santa Cruz, z kursami pływania. Proszę zapytać o godziny pływania rekreacyjnego i o bilet jednorazowy.",
+  "cat": "Basen Cabildo · Santa Cruz"
+ },
+ "natacion-sanbenito-laguna": {
+  "desc": "Miejskie centrum sportowe w La Laguna, z podgrzewanym basenem. Proszę zapytać o godziny pływania rekreacyjnego i o bilet jednorazowy.",
+  "cat": "Centrum sportowe · La Laguna"
+ },
+ "natacion-lacuesta-laguna": {
+  "desc": "Miejskie centrum sportowe w La Laguna, z podgrzewanym basenem. Proszę zapytać o godziny pływania rekreacyjnego i o bilet jednorazowy.",
+  "cat": "Centrum sportowe · La Laguna"
+ },
+ "natacion-polvorin-laguna": {
+  "desc": "Miejskie centrum sportowe w La Laguna, z podgrzewanym basenem. Proszę zapytać o godziny pływania rekreacyjnego i o bilet jednorazowy.",
+  "cat": "Centrum sportowe · La Laguna"
+ },
+ "natacion-lamatanza": {
+  "desc": "Kryty basen miejski w La Matanza de Acentejo. Proszę zapytać o godziny pływania rekreacyjnego i o bilet jednorazowy.",
+  "cat": "Basen miejski · La Matanza de Acentejo"
+ },
+ "natacion-mayorazgo-orotava": {
+  "desc": "Kryty basen miejski w La Orotava. Proszę zapytać o godziny pływania rekreacyjnego i o bilet jednorazowy.",
+  "cat": "Basen miejski · La Orotava"
+ },
+ "natacion-cdat-puerto": {
+  "desc": "Centrum pływackie Cabildo w Puerto de la Cruz, na świeżym powietrzu, z niecką 50-metrową i drugą 25-metrową. Proszę zapytać o godziny pływania rekreacyjnego i o bilet jednorazowy.",
+  "cat": "Basen Cabildo · Puerto de la Cruz"
+ },
+ "natacion-realejos": {
+  "desc": "Kryty basen miejski w Los Realejos. Proszę zapytać o godziny pływania rekreacyjnego i o bilet jednorazowy.",
+  "cat": "Basen miejski · Los Realejos"
+ }
+}

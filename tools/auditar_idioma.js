@@ -412,7 +412,9 @@ const IGUAL_OK = {
        'Convento', 'Santuario', 'Ambulatorio', 'Turismo', 'Cala', 'Centro',
        'Calistenia', 'Calistenia Kenguru Pro', 'D.O.', 'Noroeste', 'Medio',
        /* la dificultad de un sendero (MIDE): «Alta», como en castellano (el PR-TF 51, nota 48) */
-       'Alta'],
+       'Alta',
+       /* la piscina de un complejo del Cabildo: «Piscina del Cabildo», como en castellano (el 6g, nota 103) */
+       'Piscina del Cabildo'],
   nl: ['Guachinche', 'Golf', 'Minigolf', 'Kayak', 'Fitness', 'Marina',
        'Street Workout', 'Skatepark', 'Windsurf', 'Caldera', 'Camping',
        'Modernista', 'Real Club Náutico', 'D.O.'],

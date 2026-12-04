@@ -1089,5 +1089,15 @@
  "calistenia-puertito-guimar": {"desc": "Parc de callisthénie en plein air à Güímar, avec des barres pour s'entraîner au poids du corps.", "cat": "Parcs de callisthénie · Güímar"},
  "calistenia-losroques-fasnia": {"desc": "Parc de callisthénie en plein air à Fasnia, avec des barres pour s'entraîner au poids du corps.", "cat": "Parcs de callisthénie · Fasnia"},
  "rocodromo-racoon-santacruz": {"desc": "Salle de bloc à Santa Cruz : escalade sans corde, au-dessus de tapis de réception. Demandez à l'accueil si une entrée à la journée est possible.", "cat": "Salle d'escalade · Santa Cruz"},
- "rocodromo-centroescalada-laguna": {"desc": "Salle d'escalade à La Laguna, avec des voies à grimper encordé et un espace de bloc. Demandez à l'accueil si une entrée à la journée est possible.", "cat": "Salle d'escalade · La Laguna"}
+ "rocodromo-centroescalada-laguna": {"desc": "Salle d'escalade à La Laguna, avec des voies à grimper encordé et un espace de bloc. Demandez à l'accueil si une entrée à la journée est possible.", "cat": "Salle d'escalade · La Laguna"},
+ "natacion-acidalio-santacruz": {"desc": "Piscine municipale à Santa Cruz, avec un bassin de 50 mètres et un autre de 25. Renseignez-vous sur les horaires de nage libre et sur l'entrée à la journée.", "cat": "Piscine municipale · Santa Cruz"},
+ "natacion-anaza-santacruz": {"desc": "Piscine municipale à Santa Cruz. Renseignez-vous sur les horaires de nage libre et sur l'entrée à la journée.", "cat": "Piscine municipale · Santa Cruz"},
+ "natacion-ofra-santacruz": {"desc": "Piscine du complexe sportif du Cabildo à Santa Cruz, avec des cours de natation. Renseignez-vous sur les horaires de nage libre et sur l'entrée à la journée.", "cat": "Piscine du Cabildo · Santa Cruz"},
+ "natacion-sanbenito-laguna": {"desc": "Complexe sportif municipal à La Laguna, avec une piscine chauffée. Renseignez-vous sur les horaires de nage libre et sur l'entrée à la journée.", "cat": "Complexe sportif · La Laguna"},
+ "natacion-lacuesta-laguna": {"desc": "Complexe sportif municipal à La Laguna, avec une piscine chauffée. Renseignez-vous sur les horaires de nage libre et sur l'entrée à la journée.", "cat": "Complexe sportif · La Laguna"},
+ "natacion-polvorin-laguna": {"desc": "Complexe sportif municipal à La Laguna, avec une piscine chauffée. Renseignez-vous sur les horaires de nage libre et sur l'entrée à la journée.", "cat": "Complexe sportif · La Laguna"},
+ "natacion-lamatanza": {"desc": "Piscine municipale couverte à La Matanza de Acentejo. Renseignez-vous sur les horaires de nage libre et sur l'entrée à la journée.", "cat": "Piscine municipale · La Matanza de Acentejo"},
+ "natacion-mayorazgo-orotava": {"desc": "Piscine municipale couverte à La Orotava. Renseignez-vous sur les horaires de nage libre et sur l'entrée à la journée.", "cat": "Piscine municipale · La Orotava"},
+ "natacion-cdat-puerto": {"desc": "Centre de natation du Cabildo à Puerto de la Cruz, en plein air, avec un bassin de 50 mètres et un autre de 25. Renseignez-vous sur les horaires de nage libre et sur l'entrée à la journée.", "cat": "Piscine du Cabildo · Puerto de la Cruz"},
+ "natacion-realejos": {"desc": "Piscine municipale couverte à Los Realejos. Renseignez-vous sur les horaires de nage libre et sur l'entrée à la journée.", "cat": "Piscine municipale · Los Realejos"}
 }

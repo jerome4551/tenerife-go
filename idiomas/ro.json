@@ -1089,5 +1089,15 @@
  "calistenia-puertito-guimar": {"desc": "Parc de calistenie în aer liber în Güímar, cu bare pentru antrenament cu greutatea propriului corp.", "cat": "Parcuri de calistenie · Güímar"},
  "calistenia-losroques-fasnia": {"desc": "Parc de calistenie în aer liber în Fasnia, cu bare pentru antrenament cu greutatea propriului corp.", "cat": "Parcuri de calistenie · Fasnia"},
  "rocodromo-racoon-santacruz": {"desc": "Sală de bouldering în Santa Cruz: escaladă fără coardă, deasupra saltelelor de protecție. Întrebați la recepție dacă se poate intra pentru o singură zi.", "cat": "Sală de escaladă · Santa Cruz"},
- "rocodromo-centroescalada-laguna": {"desc": "Sală de escaladă în La Laguna, cu trasee pentru escaladă cu coardă și o zonă de bouldering. Întrebați la recepție dacă se poate intra pentru o singură zi.", "cat": "Sală de escaladă · La Laguna"}
+ "rocodromo-centroescalada-laguna": {"desc": "Sală de escaladă în La Laguna, cu trasee pentru escaladă cu coardă și o zonă de bouldering. Întrebați la recepție dacă se poate intra pentru o singură zi.", "cat": "Sală de escaladă · La Laguna"},
+ "natacion-acidalio-santacruz": {"desc": "Piscină municipală în Santa Cruz, cu un bazin de 50 de metri și altul de 25. Întrebați de orele de înot liber și dacă există bilet pentru o zi.", "cat": "Piscină municipală · Santa Cruz"},
+ "natacion-anaza-santacruz": {"desc": "Piscină municipală în Santa Cruz. Întrebați de orele de înot liber și dacă există bilet pentru o zi.", "cat": "Piscină municipală · Santa Cruz"},
+ "natacion-ofra-santacruz": {"desc": "Piscina complexului sportiv al Cabildo (consiliul insular) în Santa Cruz, cu cursuri de înot. Întrebați de orele de înot liber și dacă există bilet pentru o zi.", "cat": "Piscina Cabildo-ului · Santa Cruz"},
+ "natacion-sanbenito-laguna": {"desc": "Complex sportiv municipal în La Laguna, cu piscină încălzită. Întrebați de orele de înot liber și dacă există bilet pentru o zi.", "cat": "Complex sportiv · La Laguna"},
+ "natacion-lacuesta-laguna": {"desc": "Complex sportiv municipal în La Laguna, cu piscină încălzită. Întrebați de orele de înot liber și dacă există bilet pentru o zi.", "cat": "Complex sportiv · La Laguna"},
+ "natacion-polvorin-laguna": {"desc": "Complex sportiv municipal în La Laguna, cu piscină încălzită. Întrebați de orele de înot liber și dacă există bilet pentru o zi.", "cat": "Complex sportiv · La Laguna"},
+ "natacion-lamatanza": {"desc": "Piscină municipală acoperită în La Matanza de Acentejo. Întrebați de orele de înot liber și dacă există bilet pentru o zi.", "cat": "Piscină municipală · La Matanza de Acentejo"},
+ "natacion-mayorazgo-orotava": {"desc": "Piscină municipală acoperită în La Orotava. Întrebați de orele de înot liber și dacă există bilet pentru o zi.", "cat": "Piscină municipală · La Orotava"},
+ "natacion-cdat-puerto": {"desc": "Centru de înot al Cabildo (consiliul insular) în Puerto de la Cruz, în aer liber, cu un bazin de 50 de metri și altul de 25. Întrebați de orele de înot liber și dacă există bilet pentru o zi.", "cat": "Piscina Cabildo-ului · Puerto de la Cruz"},
+ "natacion-realejos": {"desc": "Piscină municipală acoperită în Los Realejos. Întrebați de orele de înot liber și dacă există bilet pentru o zi.", "cat": "Piscină municipală · Los Realejos"}
 }

@@ -27,7 +27,7 @@ faq/         10 ficheros · 122 respuestas del asistente en cada idioma
 
 | | |
 |---|---|
-| Lugares | **1091**, con descripción y categoría en 11 idiomas (lo coteja `auditar_datos.js`) |
+| Lugares | **1101**, con descripción y categoría en 11 idiomas (lo coteja `auditar_datos.js`) |
 | Líneas | **183** — las 181 del GTFS de TITSA + L1 y L2 del tranvía |
 | Paradas | **6.263** referencias sobre un catálogo de **2.514** marquesinas |
 | Idiomas | es · en · fr · de · it · nl · zh · zht · bg · **pl** — los diez terminados |
@@ -14611,7 +14611,7 @@ entradas del bloque del Teide.
 `idiomas/`, ni en el menú. Las respuestas están; la app todavía no sabe
 enseñarlas.
 
-## Idiomas · 61 tablas, 4006 filas (y 6.380 filas, dentro y fuera del fuente)
+## Idiomas · 61 tablas, 4006 filas (y 6.401 filas, dentro y fuera del fuente)
 
 *(Cifras del 12 de octubre: 34 filas nuevas de `UI_TX` para los avisos de
 AEMET, 3 del asistente para «socorro», 6 para ordenar los favoritos y 2 para
@@ -14910,10 +14910,10 @@ no la secundaria**.
 | Paradas o lugares fuera de Tenerife | **0** |
 | Parada repetida consecutiva en una línea | **0** |
 | `via` con punto mal formado | **0** de 26.593 |
-| Lugares completos (id, nombre, categoría, coordenada, color, emoji) | **1091** |
-| Ids de lugar que cumplen `[a-z0-9-]` | **1091** |
+| Lugares completos (id, nombre, categoría, coordenada, color, emoji) | **1101** |
+| Ids de lugar que cumplen `[a-z0-9-]` | **1101** |
 | Con calidad de agua, y su año | **46** · 46 |
-| Con alias de búsqueda, que los 3 filtros leen | **85** |
+| Con alias de búsqueda, que los 3 filtros leen | **89** |
 | Con aviso `warn`, y su tipo existe en `WARN_I18N` | **117** · 0 huérfanos |
 | De esos, `warn:"mar"` | **50** |
 | URLs de lugar sin cifrar | **0** de 31 |
@@ -15012,6 +15012,9 @@ Y ese mismo día, de 1086 a 1089 lugares: la calistenia del este (bloque 6e, not
 2.502): 61 tablas, 4.006 filas y 6.376.
 Y el 4 de diciembre, de 1089 a 1091 lugares: los rocódromos (bloque 6f, nota 100), con dos nuevos en la capa de
 escalada (cuatro filas más de `places[]` en cada idioma de `idiomas/*.json`: 2.506): 61 tablas, 4.006 filas y 6.380.
+Y ese mismo día, de 1091 a 1101 lugares: la natación del área metropolitana y del norte (bloque 6g, nota 103), con
+diez piscinas (veinte filas más de `places[]` en cada idioma de `idiomas/*.json`: 2.526) y «Natación» en las
+categorías de `LANGS`: 61 tablas, 4.006 filas y 6.401.
 
 Lo que aparece y **viene de TITSA tal cual**: las paradas 5279 «La Romántica» y
 5280 «Geranios» comparten coordenada exacta en `stops.txt`, y 73 paradas no

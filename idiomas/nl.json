@@ -1089,5 +1089,15 @@
  "calistenia-puertito-guimar": {"desc": "Calisthenicspark in de buitenlucht in Güímar, met stangen om met het eigen lichaamsgewicht te trainen.", "cat": "Calisthenicsparken · Güímar"},
  "calistenia-losroques-fasnia": {"desc": "Calisthenicspark in de buitenlucht in Fasnia, met stangen om met het eigen lichaamsgewicht te trainen.", "cat": "Calisthenicsparken · Fasnia"},
  "rocodromo-racoon-santacruz": {"desc": "Boulderhal in Santa Cruz: klimmen zonder touw, boven valmatten. Vraag bij de receptie of een dagpas mogelijk is.", "cat": "Klimhal · Santa Cruz"},
- "rocodromo-centroescalada-laguna": {"desc": "Klimhal in La Laguna, met touwroutes en een bouldergedeelte. Vraag bij de receptie of een dagpas mogelijk is.", "cat": "Klimhal · La Laguna"}
+ "rocodromo-centroescalada-laguna": {"desc": "Klimhal in La Laguna, met touwroutes en een bouldergedeelte. Vraag bij de receptie of een dagpas mogelijk is.", "cat": "Klimhal · La Laguna"},
+ "natacion-acidalio-santacruz": {"desc": "Gemeentelijk zwembad in Santa Cruz, met een bad van 50 meter en een van 25 meter. Vraag naar de uren voor vrij zwemmen en of er een dagkaart is.", "cat": "Gemeentelijk zwembad · Santa Cruz"},
+ "natacion-anaza-santacruz": {"desc": "Gemeentelijk zwembad in Santa Cruz. Vraag naar de uren voor vrij zwemmen en of er een dagkaart is.", "cat": "Gemeentelijk zwembad · Santa Cruz"},
+ "natacion-ofra-santacruz": {"desc": "Zwembad van het sportcomplex van het Cabildo in Santa Cruz, met zwemlessen. Vraag naar de uren voor vrij zwemmen en of er een dagkaart is.", "cat": "Zwembad van het Cabildo · Santa Cruz"},
+ "natacion-sanbenito-laguna": {"desc": "Gemeentelijk sportcentrum in La Laguna, met een verwarmd zwembad. Vraag naar de uren voor vrij zwemmen en of er een dagkaart is.", "cat": "Sportcentrum · La Laguna"},
+ "natacion-lacuesta-laguna": {"desc": "Gemeentelijk sportcentrum in La Laguna, met een verwarmd zwembad. Vraag naar de uren voor vrij zwemmen en of er een dagkaart is.", "cat": "Sportcentrum · La Laguna"},
+ "natacion-polvorin-laguna": {"desc": "Gemeentelijk sportcentrum in La Laguna, met een verwarmd zwembad. Vraag naar de uren voor vrij zwemmen en of er een dagkaart is.", "cat": "Sportcentrum · La Laguna"},
+ "natacion-lamatanza": {"desc": "Overdekt gemeentelijk zwembad in La Matanza de Acentejo. Vraag naar de uren voor vrij zwemmen en of er een dagkaart is.", "cat": "Gemeentelijk zwembad · La Matanza de Acentejo"},
+ "natacion-mayorazgo-orotava": {"desc": "Overdekt gemeentelijk zwembad in La Orotava. Vraag naar de uren voor vrij zwemmen en of er een dagkaart is.", "cat": "Gemeentelijk zwembad · La Orotava"},
+ "natacion-cdat-puerto": {"desc": "Zwemcentrum van het Cabildo in Puerto de la Cruz, in de openlucht, met een bad van 50 meter en een van 25 meter. Vraag naar de uren voor vrij zwemmen en of er een dagkaart is.", "cat": "Zwembad van het Cabildo · Puerto de la Cruz"},
+ "natacion-realejos": {"desc": "Overdekt gemeentelijk zwembad in Los Realejos. Vraag naar de uren voor vrij zwemmen en of er een dagkaart is.", "cat": "Gemeentelijk zwembad · Los Realejos"}
 }

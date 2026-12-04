@@ -1089,5 +1089,15 @@
  "calistenia-puertito-guimar": {"desc": "Outdoor calisthenics park in Güímar, with bars for bodyweight training.", "cat": "Calisthenics parks · Güímar"},
  "calistenia-losroques-fasnia": {"desc": "Outdoor calisthenics park in Fasnia, with bars for bodyweight training.", "cat": "Calisthenics parks · Fasnia"},
  "rocodromo-racoon-santacruz": {"desc": "Bouldering gym in Santa Cruz: climbing without a rope, over crash mats. Ask at reception whether a day pass is available.", "cat": "Climbing gym · Santa Cruz"},
- "rocodromo-centroescalada-laguna": {"desc": "Climbing gym in La Laguna, with roped routes and a bouldering area. Ask at reception whether a day pass is available.", "cat": "Climbing gym · La Laguna"}
+ "rocodromo-centroescalada-laguna": {"desc": "Climbing gym in La Laguna, with roped routes and a bouldering area. Ask at reception whether a day pass is available.", "cat": "Climbing gym · La Laguna"},
+ "natacion-acidalio-santacruz": {"desc": "Municipal swimming pool in Santa Cruz, with a 50-metre pool and a 25-metre one. Ask about the free-swim hours and whether a day ticket is available.", "cat": "Municipal pool · Santa Cruz"},
+ "natacion-anaza-santacruz": {"desc": "Municipal swimming pool in Santa Cruz. Ask about the free-swim hours and whether a day ticket is available.", "cat": "Municipal pool · Santa Cruz"},
+ "natacion-ofra-santacruz": {"desc": "Swimming pool at the Cabildo sports complex in Santa Cruz, with swimming courses. Ask about the free-swim hours and whether a day ticket is available.", "cat": "Cabildo pool · Santa Cruz"},
+ "natacion-sanbenito-laguna": {"desc": "Municipal sports centre in La Laguna, with a heated pool. Ask about the free-swim hours and whether a day ticket is available.", "cat": "Sports centre · La Laguna"},
+ "natacion-lacuesta-laguna": {"desc": "Municipal sports centre in La Laguna, with a heated pool. Ask about the free-swim hours and whether a day ticket is available.", "cat": "Sports centre · La Laguna"},
+ "natacion-polvorin-laguna": {"desc": "Municipal sports centre in La Laguna, with a heated pool. Ask about the free-swim hours and whether a day ticket is available.", "cat": "Sports centre · La Laguna"},
+ "natacion-lamatanza": {"desc": "Indoor municipal swimming pool in La Matanza de Acentejo. Ask about the free-swim hours and whether a day ticket is available.", "cat": "Municipal pool · La Matanza de Acentejo"},
+ "natacion-mayorazgo-orotava": {"desc": "Indoor municipal swimming pool in La Orotava. Ask about the free-swim hours and whether a day ticket is available.", "cat": "Municipal pool · La Orotava"},
+ "natacion-cdat-puerto": {"desc": "Cabildo swimming centre in Puerto de la Cruz, outdoors, with a 50-metre pool and a 25-metre one. Ask about the free-swim hours and whether a day ticket is available.", "cat": "Cabildo pool · Puerto de la Cruz"},
+ "natacion-realejos": {"desc": "Indoor municipal swimming pool in Los Realejos. Ask about the free-swim hours and whether a day ticket is available.", "cat": "Municipal pool · Los Realejos"}
 }

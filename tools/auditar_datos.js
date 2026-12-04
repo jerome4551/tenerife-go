@@ -244,8 +244,11 @@ console.log('\n=== lugares ===');
    nuevos (La Palmita, el Puertito de Güímar y Los Roques) y uno de «Deporte al aire libre» que pasa a la
    capa con su id (La Hornilla, el paseo de Candelaria).
    1089 -> 1091 el 4 de diciembre de 2026: el bloque 6f (nota 100), los rocódromos: dos nuevos en la capa de
-   escalada (Racoon Climbing, en Santa Cruz, y el Centro de Escalada Tenerife, en La Laguna). */
-debe('lugares', PLACES.length, PLACES.length === 1091);
+   escalada (Racoon Climbing, en Santa Cruz, y el Centro de Escalada Tenerife, en La Laguna).
+   1091 -> 1101 el 4 de diciembre de 2026: el bloque 6g (nota 103), la natación del área metropolitana y del
+   norte: la categoría «Natación» y diez piscinas (tres en Santa Cruz, tres en La Laguna, una en La Matanza
+   de Acentejo, una en La Orotava, una en Puerto de la Cruz y una en Los Realejos). */
+debe('lugares', PLACES.length, PLACES.length === 1101);
 /* Y el resumen de arriba de AUDITORIA-FINAL.md («# 1 · Qué hay»): decia 787
    con 980 en el mapa (17 de octubre de 2026). Ahora se coteja aqui. */
 {

@@ -1,0 +1,147 @@
+{
+ "_": "Rumano (ro) de la natación del mapa (bloque 6g de «Su deporte», nota 103): las piscinas de Santa Cruz, La Laguna, La Matanza de Acentejo, La Orotava, Puerto de la Cruz y Los Realejos, en la categoría nueva «Natación», al final de places[]. Cada texto lleva el castellano que traduce. Lo monta tools/lugares_traduccion.js en idiomas/ro.json cuando todos los trozos casen con index.html.",
+ "idioma": "ro",
+ "fichero": "idiomas/ro.json",
+ "filas": [
+  {
+   "tabla": "places",
+   "clave": "natacion-acidalio-santacruz.desc",
+   "es": "Piscina municipal en Santa Cruz, con un vaso de 50 metros y otro de 25. Pregunte por el horario de nado libre y por la entrada de un día.",
+   "forma": "texto",
+   "ro": "Piscină municipală în Santa Cruz, cu un bazin de 50 de metri și altul de 25. Întrebați de orele de înot liber și dacă există bilet pentru o zi."
+  },
+  {
+   "tabla": "places",
+   "clave": "natacion-acidalio-santacruz.cat",
+   "es": "Piscina municipal · Santa Cruz",
+   "forma": "texto",
+   "ro": "Piscină municipală · Santa Cruz"
+  },
+  {
+   "tabla": "places",
+   "clave": "natacion-anaza-santacruz.desc",
+   "es": "Piscina municipal en Santa Cruz. Pregunte por el horario de nado libre y por la entrada de un día.",
+   "forma": "texto",
+   "ro": "Piscină municipală în Santa Cruz. Întrebați de orele de înot liber și dacă există bilet pentru o zi."
+  },
+  {
+   "tabla": "places",
+   "clave": "natacion-anaza-santacruz.cat",
+   "es": "Piscina municipal · Santa Cruz",
+   "forma": "texto",
+   "ro": "Piscină municipală · Santa Cruz"
+  },
+  {
+   "tabla": "places",
+   "clave": "natacion-ofra-santacruz.desc",
+   "es": "Piscina del complejo deportivo del Cabildo en Santa Cruz, con cursos de natación. Pregunte por el horario de nado libre y por la entrada de un día.",
+   "forma": "texto",
+   "ro": "Piscina complexului sportiv al Cabildo (consiliul insular) în Santa Cruz, cu cursuri de înot. Întrebați de orele de înot liber și dacă există bilet pentru o zi."
+  },
+  {
+   "tabla": "places",
+   "clave": "natacion-ofra-santacruz.cat",
+   "es": "Piscina del Cabildo · Santa Cruz",
+   "forma": "texto",
+   "ro": "Piscina Cabildo-ului · Santa Cruz"
+  },
+  {
+   "tabla": "places",
+   "clave": "natacion-sanbenito-laguna.desc",
+   "es": "Complejo deportivo municipal en La Laguna, con piscina climatizada. Pregunte por el horario de nado libre y por la entrada de un día.",
+   "forma": "texto",
+   "ro": "Complex sportiv municipal în La Laguna, cu piscină încălzită. Întrebați de orele de înot liber și dacă există bilet pentru o zi."
+  },
+  {
+   "tabla": "places",
+   "clave": "natacion-sanbenito-laguna.cat",
+   "es": "Complejo deportivo · La Laguna",
+   "forma": "texto",
+   "ro": "Complex sportiv · La Laguna"
+  },
+  {
+   "tabla": "places",
+   "clave": "natacion-lacuesta-laguna.desc",
+   "es": "Complejo deportivo municipal en La Laguna, con piscina climatizada. Pregunte por el horario de nado libre y por la entrada de un día.",
+   "forma": "texto",
+   "ro": "Complex sportiv municipal în La Laguna, cu piscină încălzită. Întrebați de orele de înot liber și dacă există bilet pentru o zi."
+  },
+  {
+   "tabla": "places",
+   "clave": "natacion-lacuesta-laguna.cat",
+   "es": "Complejo deportivo · La Laguna",
+   "forma": "texto",
+   "ro": "Complex sportiv · La Laguna"
+  },
+  {
+   "tabla": "places",
+   "clave": "natacion-polvorin-laguna.desc",
+   "es": "Complejo deportivo municipal en La Laguna, con piscina climatizada. Pregunte por el horario de nado libre y por la entrada de un día.",
+   "forma": "texto",
+   "ro": "Complex sportiv municipal în La Laguna, cu piscină încălzită. Întrebați de orele de înot liber și dacă există bilet pentru o zi."
+  },
+  {
+   "tabla": "places",
+   "clave": "natacion-polvorin-laguna.cat",
+   "es": "Complejo deportivo · La Laguna",
+   "forma": "texto",
+   "ro": "Complex sportiv · La Laguna"
+  },
+  {
+   "tabla": "places",
+   "clave": "natacion-lamatanza.desc",
+   "es": "Piscina municipal cubierta en La Matanza de Acentejo. Pregunte por el horario de nado libre y por la entrada de un día.",
+   "forma": "texto",
+   "ro": "Piscină municipală acoperită în La Matanza de Acentejo. Întrebați de orele de înot liber și dacă există bilet pentru o zi."
+  },
+  {
+   "tabla": "places",
+   "clave": "natacion-lamatanza.cat",
+   "es": "Piscina municipal · La Matanza de Acentejo",
+   "forma": "texto",
+   "ro": "Piscină municipală · La Matanza de Acentejo"
+  },
+  {
+   "tabla": "places",
+   "clave": "natacion-mayorazgo-orotava.desc",
+   "es": "Piscina municipal cubierta en La Orotava. Pregunte por el horario de nado libre y por la entrada de un día.",
+   "forma": "texto",
+   "ro": "Piscină municipală acoperită în La Orotava. Întrebați de orele de înot liber și dacă există bilet pentru o zi."
+  },
+  {
+   "tabla": "places",
+   "clave": "natacion-mayorazgo-orotava.cat",
+   "es": "Piscina municipal · La Orotava",
+   "forma": "texto",
+   "ro": "Piscină municipală · La Orotava"
+  },
+  {
+   "tabla": "places",
+   "clave": "natacion-cdat-puerto.desc",
+   "es": "Centro de natación del Cabildo en Puerto de la Cruz, al aire libre, con una piscina de 50 metros y otra de 25. Pregunte por el horario de nado libre y por la entrada de un día.",
+   "forma": "texto",
+   "ro": "Centru de înot al Cabildo (consiliul insular) în Puerto de la Cruz, în aer liber, cu un bazin de 50 de metri și altul de 25. Întrebați de orele de înot liber și dacă există bilet pentru o zi."
+  },
+  {
+   "tabla": "places",
+   "clave": "natacion-cdat-puerto.cat",
+   "es": "Piscina del Cabildo · Puerto de la Cruz",
+   "forma": "texto",
+   "ro": "Piscina Cabildo-ului · Puerto de la Cruz"
+  },
+  {
+   "tabla": "places",
+   "clave": "natacion-realejos.desc",
+   "es": "Piscina municipal cubierta en Los Realejos. Pregunte por el horario de nado libre y por la entrada de un día.",
+   "forma": "texto",
+   "ro": "Piscină municipală acoperită în Los Realejos. Întrebați de orele de înot liber și dacă există bilet pentru o zi."
+  },
+  {
+   "tabla": "places",
+   "clave": "natacion-realejos.cat",
+   "es": "Piscina municipal · Los Realejos",
+   "forma": "texto",
+   "ro": "Piscină municipală · Los Realejos"
+  }
+ ]
+}

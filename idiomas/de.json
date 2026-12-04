@@ -1089,5 +1089,15 @@
  "calistenia-puertito-guimar": {"desc": "Calisthenics-Park im Freien in Güímar, mit Stangen für das Training mit dem eigenen Körpergewicht.", "cat": "Calisthenics-Parks · Güímar"},
  "calistenia-losroques-fasnia": {"desc": "Calisthenics-Park im Freien in Fasnia, mit Stangen für das Training mit dem eigenen Körpergewicht.", "cat": "Calisthenics-Parks · Fasnia"},
  "rocodromo-racoon-santacruz": {"desc": "Boulderhalle in Santa Cruz: Klettern ohne Seil, über Weichbodenmatten. Fragen Sie an der Rezeption, ob es eine Tageskarte gibt.", "cat": "Kletterhalle · Santa Cruz"},
- "rocodromo-centroescalada-laguna": {"desc": "Kletterhalle in La Laguna, mit Seilrouten und einem Boulderbereich. Fragen Sie an der Rezeption, ob es eine Tageskarte gibt.", "cat": "Kletterhalle · La Laguna"}
+ "rocodromo-centroescalada-laguna": {"desc": "Kletterhalle in La Laguna, mit Seilrouten und einem Boulderbereich. Fragen Sie an der Rezeption, ob es eine Tageskarte gibt.", "cat": "Kletterhalle · La Laguna"},
+ "natacion-acidalio-santacruz": {"desc": "Städtisches Schwimmbad in Santa Cruz, mit einem 50-Meter-Becken und einem 25-Meter-Becken. Fragen Sie nach den Zeiten für freies Schwimmen und nach einer Tageskarte.", "cat": "Städtisches Schwimmbad · Santa Cruz"},
+ "natacion-anaza-santacruz": {"desc": "Städtisches Schwimmbad in Santa Cruz. Fragen Sie nach den Zeiten für freies Schwimmen und nach einer Tageskarte.", "cat": "Städtisches Schwimmbad · Santa Cruz"},
+ "natacion-ofra-santacruz": {"desc": "Schwimmbad der Sportanlage des Cabildo in Santa Cruz, mit Schwimmkursen. Fragen Sie nach den Zeiten für freies Schwimmen und nach einer Tageskarte.", "cat": "Schwimmbad des Cabildo · Santa Cruz"},
+ "natacion-sanbenito-laguna": {"desc": "Städtisches Sportzentrum in La Laguna, mit beheiztem Schwimmbecken. Fragen Sie nach den Zeiten für freies Schwimmen und nach einer Tageskarte.", "cat": "Sportzentrum · La Laguna"},
+ "natacion-lacuesta-laguna": {"desc": "Städtisches Sportzentrum in La Laguna, mit beheiztem Schwimmbecken. Fragen Sie nach den Zeiten für freies Schwimmen und nach einer Tageskarte.", "cat": "Sportzentrum · La Laguna"},
+ "natacion-polvorin-laguna": {"desc": "Städtisches Sportzentrum in La Laguna, mit beheiztem Schwimmbecken. Fragen Sie nach den Zeiten für freies Schwimmen und nach einer Tageskarte.", "cat": "Sportzentrum · La Laguna"},
+ "natacion-lamatanza": {"desc": "Städtisches Hallenbad in La Matanza de Acentejo. Fragen Sie nach den Zeiten für freies Schwimmen und nach einer Tageskarte.", "cat": "Städtisches Schwimmbad · La Matanza de Acentejo"},
+ "natacion-mayorazgo-orotava": {"desc": "Städtisches Hallenbad in La Orotava. Fragen Sie nach den Zeiten für freies Schwimmen und nach einer Tageskarte.", "cat": "Städtisches Schwimmbad · La Orotava"},
+ "natacion-cdat-puerto": {"desc": "Schwimmzentrum des Cabildo in Puerto de la Cruz, unter freiem Himmel, mit einem 50-Meter-Becken und einem 25-Meter-Becken. Fragen Sie nach den Zeiten für freies Schwimmen und nach einer Tageskarte.", "cat": "Schwimmbad des Cabildo · Puerto de la Cruz"},
+ "natacion-realejos": {"desc": "Städtisches Hallenbad in Los Realejos. Fragen Sie nach den Zeiten für freies Schwimmen und nach einer Tageskarte.", "cat": "Städtisches Schwimmbad · Los Realejos"}
 }
