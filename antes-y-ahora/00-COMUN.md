@@ -44,8 +44,8 @@ camino que dice cada una:
 | Fuente | Qué | Cómo |
 |---|---|---|
 | CNIG, Fototeca Digital | Fotos aéreas: vuelos de 1982 a 2002 y el PNOA de 2005 a 2024 | Su visor, `fototeca.cnig.es` |
-| BVPB (copias de la FEDAC) | Fotos antiguas de 1864 a 1945 que pasan la regla | La ficha de la BVPB y su PDF |
-| Biblioteca Nacional (BDH) | Cuatro registros de 1905 | Su visor, `bdh-rd.bne.es` |
+| BVPB (copias de la FEDAC) | Fotos antiguas de 1864 a 1945 que pasan la regla | La ficha de la BVPB y su PDF: las baja el `B0` (`B0-DESCARGA.md`), y `B3` a `B6` las toman de `entregas/B0/` |
+| Biblioteca Nacional (BDH) | Cuatro registros de 1905 | Su visor, `bdh-rd.bne.es`: también las baja el `B0` |
 | Jerome | Las fotos de hoy de Los Cristianos (y las que vaya haciendo) | Las manda él |
 
 **Nunca**: la web de la FEDAC (`fotosantiguascanarias.org`, «Todos los derechos reservados»), Europeana para bajar

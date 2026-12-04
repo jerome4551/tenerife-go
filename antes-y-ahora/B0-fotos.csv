@@ -1,0 +1,101 @@
+n,bloque,municipio,ine,ficha_app,uso,fuente,numero,titulo,fecha,autor_editor,regla,registro_bvpb,nota
+1,B3,Puerto de la Cruz,38028,park-taoro,principal,BVPB,1605,HOTEL TAORO Y JARDINES,1893,Carl Norman (1861–1936),con autor muerto antes de 1946,495055,N1
+2,B3,Puerto de la Cruz,38028,park-taoro,otra,BVPB,563,HOTEL TAORO,1890–1895,Rodrigo de la Puerta y Vila (1853–1931),con autor muerto antes de 1946,entre 494156 y 494180,
+3,B3,Puerto de la Cruz,38028,park-taoro,otra,BVPB,1436,HOTEL TAORO,década de 1890,Carl Norman (1861–1936),con autor muerto antes de 1946,entre 494886 y 495053,postal; la 1458 la repite
+4,B3,Puerto de la Cruz,38028,park-taoro,otra,BVPB,1603,HOTEL TAORO Y JARDINES,década de 1890,Carl Norman (1861–1936),con autor muerto antes de 1946,495053,postal
+5,B3,Puerto de la Cruz,38028,park-taoro,otra,BVPB,1614,JARDINES DEL HOTEL TAORO,década de 1890,Carl Norman (1861–1936),con autor muerto antes de 1946,495064,postal
+6,B3,Puerto de la Cruz,38028,park-taoro,otra,BVPB,1721,HOTEL TAORO Y JARDINES,década de 1890,Carl Norman (1861–1936),con autor muerto antes de 1946,495171,postal; la 1722 la repite
+7,B3,Puerto de la Cruz,38028,jardin-botanico-puerto-cruz,principal,BVPB,1704,JARDÍN BOTÁNICO,1893,Carl Norman (1861–1936),con autor muerto antes de 1946,495154,N2
+8,B3,Puerto de la Cruz,38028,jardin-botanico-puerto-cruz,otra,BVPB,7907,Fuente del Jardín Botánico,1893,Carl Norman (1861–1936),con autor muerto antes de 1946,512261 o 512260,
+9,B3,Puerto de la Cruz,38028,jardin-botanico-puerto-cruz,otra,BVPB,8347,Fuente del Jardín Botánico,1893,Carl Norman (1861–1936),con autor muerto antes de 1946,512701 o 512700,
+10,B3,Puerto de la Cruz,38028,lago-martianez,principal,BVPB,1659,MARTIÁNEZ,1893,Carl Norman (1861–1936),con autor muerto antes de 1946,495109,N3
+11,B3,Puerto de la Cruz,38028,lago-martianez,otra,BVPB,1703,RISCO Y BAHÍA MARTIANEZ,antes de 1914,Marcos Baeza Carrillo (1858–1914),con autor muerto antes de 1946,495153,
+12,B3,Puerto de la Cruz,38028,lago-martianez,otra,BVPB,1648,PLAYA DE MARTIÁNEZ,década de 1900,postal; editor: Wildpret Hnos.,"postal sin autor, publicada antes de 1946",495098,
+13,B3,Puerto de la Cruz,38028,lago-martianez,otra,BVPB,3598,Playa Martiánez,1934,impresa,"impresa sin autor, publicada antes de 1946",497048,comprobar en la ficha que es impresa («imagen fotomecánica»)
+14,B3,Puerto de la Cruz,38028,ermita-san-telmo,principal,BVPB,1609,"SAN TELMO, EL TAORO Y TEIDE",1893,Carl Norman (1861–1936),con autor muerto antes de 1946,495059,N4
+15,B3,Puerto de la Cruz,38028,ermita-san-telmo,otra,BVPB,1669,PASEO Y ERMITA DE SAN TELMO,década de 1890,postal; editor: Nobrega's English Bazar,"postal sin autor, publicada antes de 1946",495119,
+16,B3,Puerto de la Cruz,38028,ciudad-puerto-cruz,otra,BVPB,703,PANORÁMICA DESDE EL RISCO DE LA ALTURA,1893,Carl Norman (1861–1936),con autor muerto antes de 1946,entre 494296 y 494320,
+17,B3,Puerto de la Cruz,38028,ciudad-puerto-cruz,otra,BVPB,1449,"PUERTO DE LA CRUZ, REBOSO EN EL MUELLE",1893,Carl Norman (1861–1936),con autor muerto antes de 1946,entre 494899 y 495066,
+18,B3,Puerto de la Cruz,38028,ciudad-puerto-cruz,otra,BVPB,1681,PALACIO THERMAL,1905–1910,postal,"postal sin autor, publicada antes de 1946",495131 (abierta),
+19,B3,La Orotava,38026,ciudad-orotava,principal,BVPB,562,VALLE DE LA OROTAVA,1890–1895,Rodrigo de la Puerta y Vila (1853–1931),con autor muerto antes de 1946,494155 (abierta),N5
+20,B3,La Orotava,38026,ciudad-orotava,otra,BVPB,1466,VALLE DE LA OROTAVA,1893,Carl Norman (1861–1936),con autor muerto antes de 1946,494916,la 1468 la repite
+21,B3,La Orotava,38026,ciudad-orotava,otra,BVPB,1473,VALLE DE LA OROTAVA,década de 1890,Carl Norman (1861–1936),con autor muerto antes de 1946,494923,postal
+22,B3,La Orotava,38026,ciudad-orotava,principal,BVPB,1452,ALFOMBRA DE FLORES EN LA OROTAVA,1905,postal,"postal sin autor, publicada antes de 1946",494902 (abierta),N6
+23,B3,La Orotava,38026,ciudad-orotava,otra,BVPB,1509,"LA OROTAVA, ALFOMBRA DE FLORES",1900,Marcos Baeza Carrillo (1858–1914),con autor muerto antes de 1946,494959,
+24,B3,La Orotava,38026,caldeira-canadas,principal,BVPB,1561,EL TEIDE,hacia 1900,postal; editor: Maison Alexandre,"postal sin autor, publicada antes de 1946",495011,N7 (una de las tres)
+25,B3,La Orotava,38026,caldeira-canadas,principal,BVPB,1566,EL TEIDE,hacia 1900,postal; editor: Nobrega's English Bazar,"postal sin autor, publicada antes de 1946",495016,N7 (una de las tres)
+26,B3,La Orotava,38026,caldeira-canadas,principal,BVPB,1565,EL TEIDE,hacia 1900,postal,"postal sin autor, publicada antes de 1946",495015,N7 (una de las tres)
+27,B3,La Orotava,38026,caldeira-canadas,otra,BVPB,1551,CRÁTER DEL TEIDE,década de 1900,postal,"postal sin autor, publicada antes de 1946",495001,
+28,B3,La Orotava,38026,caldeira-canadas,otra,BVPB,1554,"EL TEIDE, CUEVA DEL HIELO",década de 1900,postal,"postal sin autor, publicada antes de 1946",495004,
+29,B3,La Orotava,38026,caldeira-canadas,otra,BVPB,1550,"LAS CAÑADAS, OBSERVATORIO METEOROLÓGICO",1900–1910,postal,"postal sin autor, publicada antes de 1946",495000,
+30,B3,La Orotava,38026,caldeira-canadas,otra,BVPB,1555,"LAS CAÑADAS, OBSERVATORIO Y TEIDE",1905–1910,postal,"postal sin autor, publicada antes de 1946",495005,
+31,B3,La Orotava,38026,caldeira-canadas,otra,BVPB,1547,ROQUE DEL PERAL. LAS CAÑADAS DEL TEIDE,antes de 1914,Marcos Baeza Carrillo (1858–1914),con autor muerto antes de 1946,494997,
+32,B3,La Orotava,38026,iglesia-orotava,otra,BVPB,1495,IGLESIA DE LA OROTAVA,1910–1915,postal,"postal sin autor, publicada antes de 1946",494945,
+33,B3,La Orotava,38026,iglesia-orotava,otra,BVPB,7561,IGLESIA DE LA CONCEPCIÓN,1864–1868,Juan González Méndez (1824–1907),con autor muerto antes de 1946,511916,"en la BVPB, signatura 7562; estereoscopía"
+34,B3,La Orotava,38026,casa-balcones,[REVISAR],BVPB,1485,CASA DE BALCONES,1900–1905,postal,"postal sin autor, publicada antes de 1946",494935,¿es la casa de los Balcones?
+35,B3,La Orotava,38026,casa-balcones,[REVISAR],BVPB,1455,CASA DE LOS BALCONES,1925–1930,postal,"postal sin autor, publicada antes de 1946",494905,¿qué casa es?
+36,B3,La Orotava,38026,casa-balcones,[REVISAR],BVPB,1477,CASA DE LOS BALCONES,1925–1930,postal,"postal sin autor, publicada antes de 1946",494927,¿qué casa es?
+37,B3,Los Realejos,38031,ciudad-realejos,principal,BVPB,2416,LOS REALEJOS,1893,Carl Norman (1861–1936),con autor muerto antes de 1946,495866,N8
+38,B3,Los Realejos,38031,ciudad-realejos,principal,BVPB,7548,VISTA DEL REALEJO BAJO,1864–1868,sin autor,"sin autor, de antes de 1876 (verificada)",511903,"N8 (la otra); en la BVPB, signatura 7549; estereoscopía"
+39,B3,Los Realejos,38031,ciudad-realejos,otra,BVPB,1775,DRAGO DEL REALEJO,1890–1895,postal; editor: Maison Alexandre,"postal sin autor, publicada antes de 1946",495225 (abierta),
+40,B3,Los Realejos,38031,mir-rambla-castro,otra,BVPB,1765,RAMBLA DE CASTRO,antes de 1914,Marcos Baeza Carrillo (1858–1914),con autor muerto antes de 1946,495215,
+41,B3,La Matanza de Acentejo,38025,ciudad-matanza,principal,BVPB,1587,PANORÁMICA DEL TEIDE DESDE LA MATANZA,1893,Carl Norman (1861–1936),con autor muerto antes de 1946,495037,N9
+42,B3,La Matanza de Acentejo,38025,ciudad-matanza,otra,BVPB,7735,LA MATANZA,1893,Carl Norman (1861–1936),con autor muerto antes de 1946,512089 o 512088,
+43,B3,La Matanza de Acentejo,38025,ciudad-matanza,otra,BVPB,1589,LLEGANDO A LA MATANZA,1893,Carl Norman (1861–1936),con autor muerto antes de 1946,495039,la 1587 en postal coloreada
+44,B3,Tacoronte,38043,ciudad-tacoronte,principal,BVPB,2451,CARRETERA DE TACORONTE Y TRANVÍA,1915–1920,postal,"postal sin autor, publicada antes de 1946",495901,N10
+45,B3,Tacoronte,38043,ciudad-tacoronte,otra,BVPB,1570,CASAS PAJIZAS EN LA CARRETERA A TACORONTE,1900–1905,postal; editor: Wildpret Hermanas,"postal sin autor, publicada antes de 1946",495020,
+46,B3,San Juan de la Rambla,38034,ciudad-san-juan-rambla,principal,BVPB,1769,SAN JUAN DE LAS RAMBLAS. PANORÁMICA,1893,Carl Norman (1861–1936),con autor muerto antes de 1946,495219,
+47,B3,San Juan de la Rambla,38034,ciudad-san-juan-rambla,otra,BVPB,1770,LAS AGUAS DE SAN JUAN,1900–1905,postal,"postal sin autor, publicada antes de 1946",495220,
+48,B3,Santa Úrsula,38039,ciudad-santa-ursula,principal,BVPB,1751,SANTA ÚRSULA,1895–1900,postal; editor: Wildpret Bros.,"postal sin autor, publicada antes de 1946",495201,
+49,B4,Santa Cruz de Tenerife,38038,castillo-san-cristobal,principal,BVPB,790,"SANTA CRUZ, PUERTO Y CASTILLO DE SAN CRISTÓBAL",1868,sin autor,"sin autor, de antes de 1876 (verificada)",hacia 494407,M1
+50,B4,Santa Cruz de Tenerife,38038,castillo-san-cristobal,principal,BVPB,2214,CAÑÓN TIGRE,décadas de 1920–1930,postal; editor: Centro de Propaganda y Fomento del Turismo,"postal sin autor, publicada antes de 1946",495664,M2
+51,B4,Santa Cruz de Tenerife,38038,teatro-guimera,principal,BVPB,737,VISTA PARCIAL: TEATRO Y RECOVA,1866,Juan González Méndez (1824–1907),con autor muerto antes de 1946,entre 494330 y 494354,M3
+52,B4,Santa Cruz de Tenerife,38038,ciudad-santa-cruz,principal,BVPB,2158,"SANTA CRUZ, PLAZA DE LA CANDELARIA (DE LA CONSTITUCIÓN)",1890–1895,postal,"postal sin autor, publicada antes de 1946",495608,M4
+53,B4,Santa Cruz de Tenerife,38038,ciudad-santa-cruz,otra,BVPB,2157,"SANTA CRUZ, PLAZA DE LA CANDELARIA (DE LA CONSTITUCIÓN)",1895–1900,postal,"postal sin autor, publicada antes de 1946",495607,¿se ven el castillo de San Cristóbal o el palacio de Carta?
+54,B4,Santa Cruz de Tenerife,38038,ciudad-santa-cruz,[REVISAR],BVPB,2169,PLAZA DE LA CANDELARIA O DE LA REPÚBLICA,década de 1930,postal,"postal sin autor, publicada antes de 1946",495619,¿se ven el castillo de San Cristóbal o el palacio de Carta?
+55,B4,Santa Cruz de Tenerife,38038,ciudad-santa-cruz,[REVISAR],BVPB,2170,PLAZA DE LA CANDELARIA,década de 1900,postal,"postal sin autor, publicada antes de 1946",495620,¿se ven el castillo de San Cristóbal o el palacio de Carta?
+56,B4,Santa Cruz de Tenerife,38038,nucleo-san-andres,principal,BVPB,1440,CASTILLO DE SAN ANDRÉS,1895–1900,postal,"postal sin autor, publicada antes de 1946",entre 494890 y 495057,M5
+57,B4,Santa Cruz de Tenerife,38038,nucleo-san-andres,otra,BVPB,2082,CASTILLO DE SAN ANDRÉS,década de 1890,postal,"postal sin autor, publicada antes de 1946",495532,la 2084 la repite
+58,B4,Santa Cruz de Tenerife,38038,iglesia-concepcion,otra,BVPB,802,"SANTA CRUZ, CASAS COLONIALES E IGLESIA DE LA CONCEPCIÓN",1870–1875,sin autor,"sin autor, de antes de 1876 (verificada)",entre 494252 y 494419,
+59,B4,Santa Cruz de Tenerife,38038,iglesia-concepcion,otra,BVPB,7550,LA CONCEPCIÓN,1864–1868,sin autor,"sin autor, de antes de 1876 (verificada)",511905,"en la BVPB, signatura 7551; estereoscopía"
+60,B4,Santa Cruz de Tenerife,38038,ciudad-santa-cruz,otra,BVPB,2089,PANORÁMICA DE SANTA CRUZ,1893,Carl Norman (1861–1936),con autor muerto antes de 1946,495539,
+61,B4,Santa Cruz de Tenerife,38038,ciudad-santa-cruz,otra,BVPB,2138,"SANTA CRUZ DESDE EL MUELLE, ENTRADA A LA CIUDAD",1893,Carl Norman (1861–1936),con autor muerto antes de 1946,495588,
+62,B4,Santa Cruz de Tenerife,38038,nucleo-taganana,[REVISAR],BVPB,1789,CAMINO DE TAGANANA,1900–1905,postal,"postal sin autor, publicada antes de 1946",495239,¿qué pueblo es?
+63,B4,San Cristóbal de La Laguna,38023,plaza-adelantado-laguna,principal,BVPB,1463,"LA LAGUNA, FUENTE DE LA PLAZA DEL ADELANTADO",1890–1895,postal,"postal sin autor, publicada antes de 1946",494913,M6
+64,B4,San Cristóbal de La Laguna,38023,plaza-adelantado-laguna,otra,BVPB,2459,AYUNTAMIENTO Y PLAZA DEL ADELANTADO,1910–1915,postal,"postal sin autor, publicada antes de 1946",495909,
+65,B4,San Cristóbal de La Laguna,38023,plaza-adelantado-laguna,otra,BVPB,2442,FUENTE Y PLAZA DEL ADELANTADO,1910–1915,"José González Rivero, «Foto Rivero» (1886–1933)",con autor muerto antes de 1946,495892,
+66,B4,San Cristóbal de La Laguna,38023,casa-lercaro,principal,BVPB,1470,CASA LERCARO,década de 1930,postal,"postal sin autor, publicada antes de 1946",494920,M7
+67,B4,San Cristóbal de La Laguna,38023,catedral-laguna,otra,BVPB,2455,PLAZA DE LA CATEDRAL,1910–1915,postal,"postal sin autor, publicada antes de 1946",495905,
+68,B4,San Cristóbal de La Laguna,38023,ciudad-laguna,otra,BVPB,2471,"LA LAGUNA, DRAGO DEL SEMINARIO",1900–1905,postal; editor: Bazar Francés,"postal sin autor, publicada antes de 1946",495921 (abierta),
+69,B4,San Cristóbal de La Laguna,38023,palacio-nava-laguna,otra,BVPB,2432,PALACIO DE NAVA,1910–1915,postal,"postal sin autor, publicada antes de 1946",495882,
+70,B4,San Cristóbal de La Laguna,38023,anaga,otra,BVPB,3879,EN EL MONTE DE LAS MERCEDES,1893,Carl Norman (1861–1936),con autor muerto antes de 1946,497329,
+71,B4,El Rosario,38032,bosque-esperanza,principal,BVPB,1571,"LA ESPERANZA, BOSQUE",1905–1910,postal; editor: Centro de Propaganda y Fomento del Turismo,"postal sin autor, publicada antes de 1946",495021,
+72,B5,Icod de los Vinos,38022,icod,principal,BVPB,7913,DRAGO,1893,Carl Norman (1861–1936),con autor muerto antes de 1946,512267 o 512266,NO1
+73,B5,Icod de los Vinos,38022,icod,otra,BVPB,1726,DRAGO DE ICOD,1890–1895,postal,"postal sin autor, publicada antes de 1946",495176,
+74,B5,Icod de los Vinos,38022,icod,otra,BVPB,1754,DRAGO DE ICOD,1895–1900,postal,"postal sin autor, publicada antes de 1946",495204,
+75,B5,Icod de los Vinos,38022,ciudad-icod,otra,BVPB,1730,ICOD Y EL TEIDE NEVADO,1893,Carl Norman (1861–1936),con autor muerto antes de 1946,495180,
+76,B5,Icod de los Vinos,38022,iglesia-san-marcos-icod,otra,BVPB,1576,"IGLESIA, DRAGO Y PLÁTANOS",1915–1920,postal,"postal sin autor, publicada antes de 1946",495026,
+77,B5,Icod de los Vinos,38022,ciudad-icod,otra,BVPB,8683,PLAZA DE LA PILA,1893,Carl Norman (1861–1936),con autor muerto antes de 1946,513037 o 513036,
+78,B5,Icod de los Vinos,38022,ciudad-icod,otra,BVPB,7555,PALMERAS Y DRAGOS,1864–1868,sin autor,"sin autor, de antes de 1876 (verificada)",511910,"en la BVPB, signatura 7556; estereoscopía"
+79,B5,Garachico,38015,ciudad-garachico,principal,BVPB,7910,ROQUE DE GARACHICO,1893,Carl Norman (1861–1936),con autor muerto antes de 1946,512264 o 512263,NO2
+80,B5,Garachico,38015,ciudad-garachico,otra,BVPB,536,CARRETERA DE LA COSTA Y ROQUE DE GARACHICO,1893,Carl Norman (1861–1936),con autor muerto antes de 1946,hacia 494129,
+81,B5,Garachico,38015,ciudad-garachico,otra,BVPB,3607,ROQUE DE GARACHICO,1937,impresa,"impresa sin autor, publicada antes de 1946",497057,
+82,B5,Garachico,38015,ciudad-garachico,otra,BVPB,709,GARACHICO,1890–1895,Marcos Baeza Carrillo (1858–1914),con autor muerto antes de 1946,entre 494302 y 494326,
+83,B5,Garachico,38015,ciudad-garachico,otra,BVPB,1673,GARACHICO,1890–1895,postal; editor: English Bazar,"postal sin autor, publicada antes de 1946",495123,
+84,B5,Los Silos,38042,ciudad-silos,[REVISAR],BVPB,1697,ROQUE EN ZONA NORTE DE TENERIFE,1910–1915,postal; editor: Nels (Bruselas),"postal sin autor, publicada antes de 1946",495147,¿qué roque es?
+85,B5,Guía de Isora,38019,nucleo-guia-isora,[REVISAR],BVPB,1556,PANORÁMICA DEL TEIDE,1900–1905,postal; editor: Bazar Francés,"postal sin autor, publicada antes de 1946",495006,¿desde dónde está hecha?
+86,B6,Granadilla de Abona,38017,el-medano,principal,BVPB,1785,EL MÉDANO,1890–1895,postal coloreada,"postal sin autor, publicada antes de 1946",495235,S1
+87,B6,Granadilla de Abona,38017,ciudad-granadilla,otra,BVPB,1724,IGLESIA DE GRANADILLA,1925–1930,postal,"postal sin autor, publicada antes de 1946",495174,
+88,B6,Vilaflor de Chasna,38052,ciudad-vilaflor,principal,BVPB,1828,VILAFLOR. PANORÁMICA,antes de 1914,Marcos Baeza Carrillo (1858–1914),con autor muerto antes de 1946,495278,S2
+89,B6,Vilaflor de Chasna,38052,ciudad-vilaflor,otra,BVPB,1768,VILAFLOR,década de 1900,postal; editor: Nobrega's English Bazar,"postal sin autor, publicada antes de 1946",495218,
+90,B6,Vilaflor de Chasna,38052,ciudad-vilaflor,otra,BVPB,1826,LLEGADA A VILAFLOR,década de 1900,postal,"postal sin autor, publicada antes de 1946",495276,
+91,B6,Vilaflor de Chasna,38052,ciudad-vilaflor,otra,BVPB,1827,CARRETERA DE VILAFLOR,década de 1920,postal,"postal sin autor, publicada antes de 1946",495277,
+92,B6,Arico,38005,ciudad-arico,principal,BVPB,1575,IGLESIA DE ARICO,1905–1910,postal,"postal sin autor, publicada antes de 1946",495025,
+93,B6,Güímar,38020,ciudad-guimar,principal,BVPB,7911,PANORÁMICA DE GÜÍMAR,1893,Carl Norman (1861–1936),con autor muerto antes de 1946,512265 o 512264,S4
+94,B6,Güímar,38020,ciudad-guimar,otra,BVPB,8681,ROPA TENDIDA EN LOS LAVADEROS DE CHACAICA,1893,Carl Norman (1861–1936),con autor muerto antes de 1946,513035 o 513034,
+95,B6,Güímar,38020,ciudad-guimar,otra,BVPB,1592,PATIO DEL HOTEL DEL BUEN RETIRO. GÜÍMAR,1900,Marcos Baeza Carrillo (1858–1914),con autor muerto antes de 1946,495042,
+96,B6,Güímar,38020,ciudad-guimar,otra,BVPB,1367,LAVANDERAS DE CHACAICA. GÜÍMAR.,década de 1910,postal,"postal sin autor, publicada antes de 1946",entre 494817 y 494984,
+97,B4,San Cristóbal de La Laguna,38023,ciudad-laguna,otra,BNE,0000160606,La Laguna (Tenerife): Paseo Alonso del Castillo,1905,postal; editor: Librería de Sucesor M. Curbelo,"postal sin autor, publicada antes de 1946",—,
+98,B4,San Cristóbal de La Laguna,38023,ciudad-laguna,otra,BNE,0000160557,La Laguna de Tenerife,1905,«Fot. Rivero»: José González Rivero (1886–1933),con autor muerto antes de 1946,—,
+99,B4,Santa Cruz y La Laguna,,,otra,BNE,0000160559,[Vistas Santa Cruz de Tenerife y La Laguna],1905,juego de postales; editor: Centro de Propaganda y Fomento del Turismo,"postal sin autor, publicada antes de 1946",—,una fila por postal; que ninguna lleve otro autor
+100,—,"por ver, postal a postal",,,otra,BNE,0000160551,[Tenerife],1905,juego de postales; editor: Nobrega's English Bazar,"postal sin autor, publicada antes de 1946",—,una fila por postal; que ninguna lleve otro autor

@@ -20,6 +20,7 @@ una historia y cómo se entrega), y luego el bloque que toque.
 
 | Orden | Bloque | Qué | Ya preparado |
 |---|---|---|---|
+| 1 | [`B0-DESCARGA.md`](B0-DESCARGA.md) | Las fotos antiguas, todas de una vez: un zip para Jerome y las copias de trabajo en la rama | La lista: 96 fotos de la BVPB y 4 registros de la BNE |
 | 1 | [`B1-LOS-CRISTIANOS.md`](B1-LOS-CRISTIANOS.md) | Los Cristianos y Arona, para la J1 | 9 puzzles; 7 historias escritas y 3 candidatas |
 | 1 | [`B2-DESDE-EL-AIRE.md`](B2-DESDE-EL-AIRE.md) | Un puzzle por municipio desde el aire (CNIG), los 31, y 8 núcleos | Los 31 puntos, los vuelos y los créditos |
 | 2 | [`B7-ONCE-IDIOMAS.md`](B7-ONCE-IDIOMAS.md) | Los textos de `B1` y `B2` en los once idiomas | Las reglas |
@@ -33,6 +34,11 @@ una historia y cómo se entrega), y luego el bloque que toque.
 Los del mismo número pueden ir a la vez, en sesiones distintas. Los bloques `B3` a `B6` son para la J5 (el resto de la
 isla, por zonas); **con qué entra la J1 lo decide Jerome** (propuesta: `B1` y las 31 parejas aéreas de `B2`).
 
+**`B0`, `B1` y `B2` necesitan salir a internet** (la BVPB, la BNE y el CNIG). El 4-12-2026, los chats de la cuenta de
+Jerome solo salían hacia GitHub: antes de abrirlos, se activa el acceso a internet del código en los ajustes de Claude y
+se abre un chat nuevo (`B0-DESCARGA.md`, al principio). **`B3` a `B6` van después de `B0`**: toman sus fotos de
+`entregas/B0/`, y no les hace falta.
+
 ## Cómo se abre cada sesión
 
 Se pega esto, cambiando el bloque:
@@ -41,6 +47,14 @@ Se pega esto, cambiando el bloque:
 «Antes y ahora», bloque B3. En la rama fotos-autorizaciones de jerome4551/tenerife-go, lee antes-y-ahora/00-COMUN.md y
 antes-y-ahora/B3-NORTE.md, y haz el bloque. Las fuentes autorizadas, en fotos-autorizaciones/README.md. Entrega en
 antes-y-ahora/entregas/B3/. Nada a main.
+```
+
+Para el `B0`:
+
+```
+«Antes y ahora», bloque B0. En la rama fotos-autorizaciones de jerome4551/tenerife-go, lee antes-y-ahora/00-COMUN.md y
+antes-y-ahora/B0-DESCARGA.md, y baja todas las fotos de la lista. Entrega en antes-y-ahora/entregas/B0/ y mándame el
+zip. Nada a main.
 ```
 
 ## Cómo trabajan varias sesiones a la vez
