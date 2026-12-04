@@ -12618,6 +12618,93 @@ avisos de AEMET, 32 de 32; el service worker, 104 de 104; `app/www/`, 258 ficher
 **Lo que queda.** De la lista de superlativos de la nota 92 quedan 104 fichas, para las próximas pasadas. Y la pasada
 de las cifras francesas, si Jérôme quiere.
 
+## El globo que no cabe o se sale, los castillos, Anaga en chino y la 1.1.0 preparada (notas 96 y 98, 3 de diciembre)
+
+**De dónde sale.** De la otra sesión, en dos zips. `globo-que-no-cabe-y-castillos-nota-96.zip` (nota 96) trae el
+`0046` y el `0047`, y `globo-ancho-y-version-1-1-0-nota-98.zip` (nota 98), el `0048` y el `0049`. Al arreglar el error
+de página de los globos del borde (sin `keepInView`), quedó dicho que el globo de los lugares del norte se cortaba por
+arriba en escritorio, y lo decidía Jérôme. La otra sesión lo midió: hasta 121 px en el faro de Anaga, con el título y
+la ✕ debajo de la barra, y en un portátil, globos altos cortados por abajo (131 px en el kayak de Punta de Teno).
+Jérôme, el 3 de diciembre: «Los globos si se corta, tienen que arreglarlo sin hacer daño a la app o modificar
+cualquier cosas». De los dos castillos que llevaban 🏯, el castillo japonés: «Icono ponle dos otro que pueden tener
+relaciones con aquí». Y a lo que la nota 96 dejó visto, el globo que en escritorio se salía por la derecha, y a la
+ruta del «Pase de viaje» con la pantalla apagada (nota 87): «Arréglalo ya y el audio». Entre la 96 y la 98 va un
+commit de aquí: Anaga y Chamorga en chino, que la otra sesión vio mal escritos en la ficha del faro de Anaga al hacer
+la nota 97.
+
+**Lo que entra.** En `index.html`, «EL GLOBO QUE NO CABE». Solo mientras el globo se abre: hasta que se toca el mapa
+(`pointerdown`, `touchstart`, `wheel` o una tecla), se cierra el globo o pasan 4 segundos. Con el mapa parado, si un
+trozo del globo o de su marcador queda fuera del mapa (con 8 px de margen), el mapa se mueve lo justo sin salir de
+`maxBounds` (lo calcula `map._limitCenter`, lo mismo que usa `maxBounds`). Lo que aun así no cabe se le quita al alto
+del cuerpo del globo, que entonces se desliza por dentro, sin barra, como el del móvil. Un globo que cabe no se toca.
+`maxBounds`, el zoom y `autoPan` quedan como estaban, y no se escribe HTML (ni `innerHTML`): solo un `max-height` y
+una clase, que se quitan al cerrar. Los castillos de San Felipe (Puerto de la Cruz) y de San Miguel (Garachico) pasan
+de 🏯 a 🏰, el que ya llevan los otros tres castillos de la isla en la app; los textos, igual. En chino, diez cadenas de
+seis fichas escribían Anaga como 安加 o 安纳加 y Chamorga como 查莫加, cuando la app escribe 阿纳加 (94 veces) y 查莫尔加; en las
+diez, el castellano dice «Anaga» o «Chamorga» (el faro de Anaga, con Punta de Anaga, el parque rural y Chamorga; el
+mirador del Pino Galdo; la farmacia y la zona de baño de Valleseco, en la avenida de Anaga, y las categorías de las
+áreas recreativas de Llano de los Viejos y La Quebrada), y pasan a 阿纳加 y 查莫尔加 (en el tradicional, 阿納加 y 查莫爾加), y nada
+más. El globo, del ancho de lo que lleva dentro (`0048`): en escritorio, el cuerpo del globo (`.popup-inner`) mide 280
+px desde 768 px de pantalla y 320 desde 1200, pero Leaflet le daba al contenido 261 (`maxWidth: 260`, más uno). Desde
+1200 px, los botones y las etiquetas quedaban 33 px fuera del globo por la derecha, y de 768 a 1199 se comían el
+margen derecho. Los dos globos con `.popup-inner`, el de los lugares y el de los anuncios, llevan ahora la clase
+`globo-lugar`, y su contenido mide lo que mide `.popup-inner`: el globo lo rodea, centrado en su marcador, y lo de
+dentro no cambia; el del GPS y los de las paradas, como estaban. `tools/probar_globo_borde.js` crece con todo esto:
+que el arreglo está y Leaflet sigue siendo el 1.9.4 con lo que usa, los globos enteros en escritorio, móvil y
+portátil, que un globo que cabe no cambia, que uno acortado se lee entero con la rueda, que nada de lo de dentro se
+sale por los lados (en el móvil, una tableta y escritorio, con un anuncio de prueba) y, sin cada arreglo, que vuelve a
+verse el fallo. Y la 1.1.0 (`0049`), preparada y sin subir: la 1.0.0 está en la App Store desde el 30 de noviembre, y
+App Store Connect no acepta compilaciones nuevas de una versión publicada. `app/package.json` y su `package-lock.json`
+pasan a la 1.1.0; `datos/app-store/novedades.json` (nuevo) trae sus novedades («What's New») en los once idiomas, con
+frases y rótulos que ya están en la app; `tools/app_store_metadata.js` las escribe para la tienda, con las notas al
+revisor de siempre y, detrás, el párrafo de los modos en segundo plano (2.106 bytes de 4.000);
+`tools/auditar_app_store.js` las coteja como la ficha; y `LANZAMIENTO-APP-STORE.md` dice, en el §9.6, lo que falta.
+Publicar esto en `main` no sube nada a Apple: el flujo «App Store» solo se lanza a mano, y se lanzará cuando Jérôme
+diga «sube».
+
+**Puesto y comprobado aquí.** Los cuatro parches entran con los `patch-id` de sus zips (el `0046` y el `0047` de la
+96, el `0048` y el `0049` de la 98), y el commit de Anaga va entre los de la 96 y los de la 98. El código del globo,
+leído entero: no escribe HTML, deja de mirar al primer toque o a los 4 segundos y, al cerrar el globo, quita lo que
+puso. La 98 trae el mismo arreglo del ancho que se había escrito aquí, medido en 54 aperturas y con un control más
+completo: va el suyo, y el de aquí no se usa. Medido aquí con su control, `tools/probar_globo_borde.js`, 76 de 76: sin
+la clase, el cuerpo del globo del castillo de San Felipe vuelve a pasar 33 px del borde derecho en escritorio; con
+ella, el cuerpo mide 320 px dentro de un globo de 368 (280 dentro de 328 en una tableta de 768), con 22 px de margen a
+la izquierda y 26 a la derecha, centrado en su marcador. En chino, cada una de las diez cadenas dice en castellano
+«Anaga» o «Chamorga», y `nombres_chinos_mapa.py --comprobar` sigue en verde. La 1.1.0, leída entera:
+`.github/workflows/app-store.yml` solo se lanza a mano (`workflow_dispatch`), así que publicarla no sube nada; las
+herramientas de la tienda solo leen ficheros del repositorio y escriben en una carpeta temporal, sin red; las notas al
+revisor que se subirían (2.106 bytes) dicen lo que hace la app; y las novedades, leídas en los once idiomas, repiten
+frases y rótulos que ya están en la app (los dos rótulos entre comillas, «Pase de viaje» y «Rutas en coche con audio»,
+y las «ocho rutas» del lema). Sin navegador, en verde: `auditar_app_store.js`, `app_store_metadata.js --comprobar`,
+`auditar_readme.js`, `auditar_seguridad.py`, `app_preparar.js --comprobar`, `informe_lugares.js --comprobar` y la
+batería de siempre; con navegador, `probar_estado.js` (29 de 29) y `probar_pase.js` (475 de 475).
+
+**La auditoría entera** (nota9698, sobre el árbol final, `c30c61a9`), en dos tramos, porque el contenedor se reinició
+a las 00:40 UTC: de 21:36 a 00:40, hasta «Su cuerpo», con `probar_cuerpo.js` (879) y las tres herramientas de la isla
+ya en verde; y el resto, desde `auditar_entrenador.js`, de 00:41 a 02:11, con la cabecera de `auditar.sh` y sus líneas
+desde ahí. En el primer tramo, `auditar_sw.js` no pudo arrancar: el puerto 9032, que necesita, lo tenía todavía un
+servidor que la batería de aquí dejó encendido. No era un hallazgo de la app. Se paró ese servidor y el control se
+pasó otra vez al empezar el segundo tramo, sobre el mismo árbol: 104 de 104. Nada en rojo, y el árbol, sin cambios al
+acabar. 1089 lugares, 84 con alias (en polaco, con un filtro puesto, «Pokazano 73 z 1089 miejsc»); preguntados al
+asistente en los once idiomas, los 1089 por su nombre entero y las 48 categorías por su rótulo; 196 pantallas y fichas
+por idioma, y ningún texto sin traducir; 1.135 etiquetas distintas y 0 filas sin ficha; 160.203 textos leídos en el
+registro; 2.350 nombres propios en cirílico y ninguna variante sospechosa; el globo, 76 de 76; el estado de los
+lugares, 29 de 29; el «Pase de viaje», 475 de 475; el cielo, 311 de 311; «Su cuerpo», 879; el entrenador, 89 con los
+738 vídeos; «Antes de salir» y «Mi coche», 250; «Organice su día», 686 de 686; el lector de avisos de AEMET, 32 de 32;
+el service worker, 104 de 104; `app/www/`, 258 ficheros; y la ficha de la tienda, con las novedades de la 1.1.0, en
+verde (`auditar_app_store.js` y `app_store_metadata.js --comprobar`).
+
+**Lo que queda.** En el móvil, los botones flotantes tapan unos 11 px de los lados del globo, según la otra sesión,
+antes y después igual: para Jérôme. Antes de subir la 1.1.0, dos frases de las novedades, propuestas a Jérôme y sin
+cambiar todavía: «Fichas corregidas, cada una con sus fuentes» (la app no enseña las fuentes de las fichas; se propone
+«revisadas y corregidas según fuentes oficiales o publicadas») y, en inglés, búlgaro y rumano, «con otra app delante»
+traducido al pie de la letra («in the foreground», «на преден план» e «în prim-plan»), también en la frase de la app
+que lo dice. La 1.1.0 solo sube a Apple cuando Jérôme diga «sube». Y la nota 97 (los trece senderos PR-TF de Anaga),
+que llegó a la vez, no sube todavía: pone en rojo `nombres_chinos_mapa.py --comprobar`. La categoría del PR-TF 1 acaba
+en «Monteverde», y la herramienta lo toma por el lugar del mapa con ese nombre: si se rehiciera el bloque, el mapa en
+chino pondría «常绿林» («bosque siempreverde») en ese rótulo. Vuelve a la otra sesión, con el cierre del PR-TF 6.2, que
+según Tenerife ON es solo de una parte del sendero.
+
 ## La política de privacidad · lo que decía y lo que la app hace
 
 Decía dos cosas que no eran ciertas, en los diez idiomas:
