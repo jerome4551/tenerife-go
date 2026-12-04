@@ -1,0 +1,165 @@
+# Fotos de los juegos: de dónde se pueden bajar ya, y quién lo autorizó
+
+Tenerife Go · empezado el 4-12-2026. La lista de las fuentes de las que se pueden bajar fotos para los juegos («Antes y
+ahora»), con lo que cubre cada una, su crédito exacto y **la prueba de la autorización** en [`pruebas/`](pruebas/).
+
+**La regla, de Jerome (4-12-2026, 13:03):** «Siempre que otro deja la autorización lo pone en este mismo archivo para
+saber dónde quitarle las fotos. En este mismo archivo adjuntamos las pruebas de autorización en caso que un día nos
+preguntan quien dejó autorización por usarlas.»
+
+## 0 · Cómo se usa
+
+- **Se baja solo lo del apartado 1.** Lo del 2 no, hasta que llegue su autorización y pase al 1 con su prueba. Lo del
+  3, nunca.
+- **Para «Antes y ahora» en Los Cristianos (J1)**, lo primero: el fotograma de 1982 y el PNOA de 2024 del CNIG (1.1).
+- **Al bajar cada foto**:
+  - de la fuente y por el camino que dice su apartado, nunca de una copia en otra web;
+  - en su JSON: la fuente, la ficha o el fotograma, el día en que se bajó, la licencia, el crédito exacto y su sha256;
+  - la copia que va a la app, sin metadatos;
+  - el chat las revisa una a una antes de usarlas;
+  - esta carpeta es solo para las autorizaciones y sus pruebas: las fotos van aparte.
+- **Cuando llega una autorización nueva** (lo hace quien la recibe, chat o Code):
+  1. la prueba, en `pruebas/`, con la fecha y la entidad en el nombre: el correo o el documento copiado sin datos
+     personales de nadie (nombres de personas, DNI o NIE, direcciones, teléfonos o firmas particulares), y sus adjuntos
+     (condiciones, capturas) tal cual llegaron, con su sha256;
+  2. la fuente, al apartado 1: quién lo dijo y cuándo, qué cubre y qué no, el crédito exacto y qué se baja;
+  3. fuera del apartado 2;
+  4. una línea en el registro (apartado 5).
+- **El original de cada correo se queda en el buzón `tenerife.go.app@gmail.com`.** Aquí va una copia: el repositorio es
+  público, y por eso no lleva nombres de personas ni datos personales.
+
+## 1 · Autorizadas ya
+
+### 1.1 · CNIG (Instituto Geográfico Nacional): fotos aéreas y mapas
+
+- **Quién y cuándo**: el Servicio de Fototeca del CNIG (`fototeca@cnig.es`, Área de productos geográficos), por correo,
+  el 3-12-2026 a las 12:32, 12:46 y 13:12 (hora de Canarias). Prueba:
+  [`pruebas/2026-12-03_CNIG_correos.md`](pruebas/2026-12-03_CNIG_correos.md), con las tres capturas del crédito que mandó.
+- **Lo que dijo** (12:32), a la pregunta de si podíamos usarlas en la app, también con fines comerciales: «nuestros datos
+  son públicos y abiertos, están sujetos a una licencia compatible con CC-BY 4.0, por lo que no es necesario pedir una
+  autorización expresa, puede usarlos, pero sí que es necesario y obligatorio mencionar la procedencia.»
+- **La licencia** (los enlaces que dio): [condiciones de uso del IGN](http://www.ign.es/resources/licencia/Condiciones_licenciaUso_IGN.pdf)
+  y [política de datos](http://www.ign.es/web/ign/portal/politica-datos).
+- **Los vuelos sobre Los Cristianos** (12:32), en su visor, la [Fototeca Digital](https://fototeca.cnig.es/fototeca/):
+
+  | Vuelo | Año | Fotograma | Visor |
+  |---|---|---|---|
+  | Interministerial | 1982 | `/Vuelos_Historicos/Vuelo_interministerial/HUSO_28/A-0004_1102_038_0002.jp2` | [abrir](https://fototeca.cnig.es/fototeca?center=-1859459.7713787556,3256342.896696035&zoom=14.479276907418468&srs=EPSG:3857&photogram=/Vuelos_Historicos/Vuelo_interministerial/HUSO_28/A-0004_1102_038_0002.jp2&baseLayer=0) |
+  | Nacional | 1984 | `/Vuelos_Historicos/Vuelo_Nacional/HUSO_28/A-0005_1118-1124_00L_0005_cog.tif` | [abrir](https://fototeca.cnig.es/fototeca?center=-1859459.7713787556,3256342.896696035&zoom=14.479276907418468&srs=EPSG:3857&photogram=/Vuelos_Historicos/Vuelo_Nacional/HUSO_28/A-0005_1118-1124_00L_0005_cog.tif&baseLayer=0) |
+  | Costas | 1989 | `/Vuelos_Historicos/vuelo89/1102/0110200186904.ecw` y `/Vuelos_Historicos/vuelo89/1102/0110200186906.ecw` | [abrir](https://fototeca.cnig.es/fototeca?center=-1859459.7713787556,3256342.896696035&zoom=14.479276907418468&srs=EPSG:3857&photogram=/Vuelos_Historicos/vuelo89/1102/0110200186904.ecw,/Vuelos_Historicos/vuelo89/1102/0110200186906.ecw&baseLayer=0) |
+  | Quinquenal | 2002 | `/Vuelos_Historicos/vuelo_quinquenal/HUSO_28/A-0007_1102_001_8996_cog.tif` | [abrir](https://fototeca.cnig.es/fototeca?center=-1859459.7713787556,3256342.896696035&zoom=14.479276907418468&srs=EPSG:3857&photogram=/Vuelos_Historicos/vuelo_quinquenal/HUSO_28/A-0007_1102_001_8996_cog.tif&baseLayer=0) |
+  | PNOA | 2005, 2012, 2015, 2018, 2021 y 2024 | en el mismo visor | — |
+
+  En el visor hay un vídeo que explica cómo manejarlo y cómo sacar los certificados: en el icono del rectángulo, a la
+  derecha (CNIG, 12:32).
+- **Los otros 30 municipios** (13:12): el Interministerial, el Nacional y el Quinquenal cubren toda la isla; el de
+  Costas, solo la costa. El fotograma de cada sitio se busca en el visor (la cobertura del Interministerial, por
+  ejemplo, [aquí](https://fototeca.cnig.es/fototeca?center=-1854102.5044974582,3263182.232495037&zoom=12.050977681426325&srs=EPSG:3857&photogram=/Vuelos_Historicos/Vuelo_interministerial/HUSO_28/A-0004_1096_030_0003.jp2&baseLayer=0)).
+- **Los mapas** (13:12), «con la misma licencia», cambiando en el crédito el nombre del producto:
+  - mapas antiguos y cartas náuticas, en la [Cartoteca](https://www.ign.es/web/ign/portal/ctc-area-cartoteca) y su
+    [catálogo](https://www.ign.es/web/catalogo-cartoteca/), filtrando por Tenerife;
+  - las ediciones antiguas del MTN25 y del MTN50, en el [Centro de Descargas](https://centrodedescargas.cnig.es/CentroDescargas/mapa-topografico-nacional):
+    [MTN25, ediciones impresas](https://centrodedescargas.cnig.es/CentroDescargas/mtn25-edicion-impresa) y
+    [MTN50, ediciones impresas](https://centrodedescargas.cnig.es/CentroDescargas/mtn50-edicion-impresa);
+  - los mapas de otros autores que guarda la Cartoteca (el turístico de 1983 con planos de Los Cristianos, por ejemplo),
+    mirados uno a uno antes de usarlos.
+- **Lo que no tiene** (13:12): vuelos de Tenerife anteriores al Interministerial (para esos, el CECAF, por si los tiene:
+  apartado 2) ni fotos oblicuas.
+- **El crédito**, obligatorio, junto a la imagen. Para cada producto, el de su fila en la
+  [tabla del Sistema Cartográfico Nacional](https://www.scne.es/productos.php) (con su selector). Hay tres tipos: el 1 y
+  el 2, si no se modifica; **el 3, si se genera un producto nuevo: es el del puzle, que recorta el fotograma y lo corta
+  en piezas** (lo confirmó el CNIG a las 12:46). Los ya leídos, de las capturas del CNIG:
+
+  | Producto | Crédito del puzle (tipo 3) |
+  |---|---|
+  | Vuelo Interministerial 1976-1986 (el fotograma de 1982) | «Obra derivada de VueloInterministerial 1976-1986 CC-BY 4.0 scne.es» |
+  | PNOA 2024 (en el selector: Fotogramas › Fotogramas PNOA 2021-actualidad › 2024) | «Obra derivada de PNOA 2024 CC-BY 4.0 scne.es» |
+  | MTN25 histórico 1994-2019 | «Obra derivada de MTN25_historico 1994-2019 CC-BY 4.0 ign.es» |
+
+  Los demás (el Nacional, el de Costas, el Quinquenal, los otros PNOA, el MTN50, otras ediciones del MTN25): se lee su
+  fila en la tabla al bajarlos y se copia tal cual, con el día, al JSON de la foto. Si se usara sin modificar: tipo 1 o
+  2, en la misma fila.
+
+### 1.2 · BVPB: las fotos antiguas de la colección José A. Pérez Cruz (FEDAC)
+
+- **Quién**: nadie lo autoriza por correo: la licencia está publicada en cada ficha de la Biblioteca Virtual de
+  Patrimonio Bibliográfico (Ministerio de Cultura): «La copia digital se distribuye bajo licencia Attribution 4.0
+  International (CC BY 4.0)». Leído el 1-12-2026 en seis fichas. Prueba: [`pruebas/BVPB_licencia.md`](pruebas/BVPB_licencia.md).
+- **La licencia es de la copia digital.** Además, la foto tiene que estar libre de derechos de autor: **la regla de la
+  foto antigua** (una lectura prudente de la ley, no un consejo legal):
+  - con autor: que muriera antes de 1946;
+  - sin autor: que se publicara antes de 1946 (las postales y las imágenes impresas de antes de 1946 pasan);
+  - sin autor y sin publicar: solo si es de antes de 1876 y está verificada (lo decidió Jerome el 1-12-2026);
+  - los autores sin muerte conocida no pasan mientras no se sepa.
+- **Qué se baja**: solo las fotos que ya pasan esa regla, una a una, en las listas del proyecto «Aplication mapa de
+  Tenerife»: `JUEGOS-FOTOS-INVENTARIO.md` (apartados 5 y 6) y `JUEGOS-FOTOS-POSTALES.md` (apartados 2 y 7). En Arona, de
+  momento, ninguna.
+- **Cómo se encuentra cada una**: el número de la FEDAC es la signatura de la BVPB, y el registro de la ficha es la
+  signatura más un desfase que cambia por lotes (`JUEGOS-FOTOS-INVENTARIO.md`, apartado 4). Se abre la ficha prevista,
+  se mira que la signatura y el título son los de la foto, se baja su PDF y se saca la imagen sin recomprimirla.
+- **Nunca de la web de la FEDAC** (`fotosantiguascanarias.org`): allí dice «Todos los derechos reservados».
+- **El crédito**: la licencia CC BY 4.0 pide reconocer la autoría (el autor, si se sabe) y la fuente, enlazar la
+  licencia y decir si se ha modificado (el puzle la recorta y la corta en piezas). El texto exacto de cada foto lo fija el
+  chat al revisarla, y va en su JSON.
+
+### 1.3 · Biblioteca Nacional de España: sus imágenes de dominio público
+
+- **Quién**: su aviso legal autoriza a usar sus imágenes en dominio público, también con fines comerciales, con licencia
+  CC BY 4.0 o equivalente, salvo que se diga expresamente otra cosa. Leído el 1-12-2026 y otra vez el 4-12-2026. Prueba:
+  [`pruebas/BNE_licencia.md`](pruebas/BNE_licencia.md).
+- **El crédito**: «Imágenes procedentes de los fondos de la Biblioteca Nacional de España».
+- **Qué se baja**, de la Biblioteca Digital Hispánica (no de Europeana, que muestra otra licencia):
+
+  | Registro | Título | Fecha | Autor o editor | ¿Pasa la regla? |
+  |---|---|---|---|---|
+  | [0000160606](http://bdh-rd.bne.es/viewer.vm?id=0000160606&page=1) | La Laguna (Tenerife): Paseo Alonso del Castillo | 1905 | sin autor; editor: Librería de Sucesor M. Curbelo | sí (postal sin autor) |
+  | [0000160551](http://bdh-rd.bne.es/viewer.vm?id=0000160551&page=1) | [Tenerife] | 1905 | sin autor; editor: Nobrega's English Bazar (juego de postales) | sí, si ninguna postal lleva otro autor |
+  | [0000160559](http://bdh-rd.bne.es/viewer.vm?id=0000160559&page=1) | [Vistas Santa Cruz de Tenerife y La Laguna] | 1905 | sin autor; editor: Centro de Propaganda y Fomento del Turismo (juego de postales) | sí, si ninguna postal lleva otro autor |
+  | [0000160557](http://bdh-rd.bne.es/viewer.vm?id=0000160557&page=1) | La Laguna de Tenerife | 1905 | «Fot. Rivero»: José González Rivero (1886–1933) | sí |
+  | [0000164552](http://bdh-rd.bne.es/viewer.vm?id=0000164552&page=1) | [Vistas de Santa Cruz de Tenerife] | 1920–1945 | Patronato Nacional del Turismo; dentro, «Foto Baena» y «JG» | **no**: no se baja |
+
+  Al bajar cada una, se mira que su ficha en la BDH no diga otra licencia.
+
+## 2 · Pedidas, sin autorización todavía: no se baja nada
+
+Estado del 4-12-2026, a las 14:40. El detalle de cada petición, en `JUEGOS-FOTOS-PERMISOS.md` (proyecto «Aplication
+mapa de Tenerife»).
+
+| Entidad | Qué tiene | Cómo va | Lo siguiente |
+|---|---|---|---|
+| Autoridad Portuaria de Santa Cruz de Tenerife | Fotos antiguas del puerto de Los Cristianos | Instancia firmada, enviada el 3-12 y registrada (justificante, 4-12, 07:46) | Esperar su respuesta |
+| CECAF (Centro Cartográfico y Fotográfico del Ejército del Aire) | Vuelos sobre Tenerife anteriores a 1982 | Es de pago. Su formulario, enviado el 4-12 a las 12:58 | Su presupuesto: decide Jerome antes de pagar nada |
+| Catastro (Dirección General del Catastro) | Fotos aéreas de 1956, en su cartografía histórica (gratis, en su Sede Electrónica) | Las condiciones de uso no se han podido leer todavía | Leerlas al bajar la hoja de Arona: hasta entonces, no se usa |
+| Archivo Histórico Provincial de Santa Cruz de Tenerife | Fotos en otros fondos, menos descritas | Contestó el 4-12: intentará localizar alguna de Los Cristianos (y para las aéreas de 1956, remite al Catastro) | Esperar |
+| GRAFCAN (Cartográfica de Canarias) | Su Fototeca (IDECanarias) | Se ve gratis en su visor, pero la licencia de uso no está publicada; incidencia abierta el 3-12 | Esperar |
+| Ayuntamiento de Arona | Fotos antiguas de Arona y Los Cristianos | Patrimonio Histórico, sin respuesta; la oficina de turismo de Las Vistas lo pasó a la Concejalía de Turismo | Esperar |
+| FEDAC (directamente) | Lo que no está en la BVPB | Sin respuesta | Esperar |
+| Centro de Fotografía Isla de Tenerife (TEA) | Fotos antiguas | Sin respuesta | Esperar |
+| Diario de Avisos y El Día | Sus archivos fotográficos | Sin respuesta (a El Día, reenviado a otra dirección) | Esperar |
+| Real Sociedad Económica de Amigos del País de Tenerife | Fotos antiguas | Sin respuesta | Esperar |
+| Museo de Historia y Antropología (Museos de Tenerife) | Fotos antiguas | Sin respuesta | Esperar |
+| Turismo de Tenerife y Turismo de Islas Canarias | Sus bancos de imágenes | Sin respuesta | Esperar |
+| Cofradía de Pescadores de Las Mercedes (Los Cristianos) | El muelle, los barcos, la playa; fotos de las familias | Sin respuesta | Esperar |
+
+## 3 · No se bajan para la app
+
+- **La web de la FEDAC** (`fotosantiguascanarias.org`): «Todos los derechos reservados». Sus fotos, solo por la BVPB (1.2).
+- **Europeana**: sirve para buscar; las copias se bajan de quien las publica (la BVPB, la BNE).
+- **Wikimedia Commons**, para las fotos de hoy: no (`PLAN-JUEGOS.md`, apartado 1).
+- **Las 3 fotos antiguas sacadas de internet el 2-12-2026**: solo para el prototipo privado.
+
+## 4 · Las pruebas
+
+| Archivo | Qué prueba | El original |
+|---|---|---|
+| [`pruebas/2026-12-03_CNIG_correos.md`](pruebas/2026-12-03_CNIG_correos.md) | El CNIG: que se pueden usar, citando la procedencia; los vuelos; los mapas; el crédito | El hilo del 3-12-2026, en `tenerife.go.app@gmail.com` |
+| [`pruebas/2026-12-03_CNIG_credito-vuelo-interministerial.png`](pruebas/2026-12-03_CNIG_credito-vuelo-interministerial.png) | El crédito del Interministerial | Adjunto del correo de las 12:32 |
+| [`pruebas/2026-12-03_CNIG_credito-PNOA-2024.png`](pruebas/2026-12-03_CNIG_credito-PNOA-2024.png) | El crédito del PNOA 2024 | Adjunto del correo de las 12:46 |
+| [`pruebas/2026-12-03_CNIG_credito-MTN25-historico.png`](pruebas/2026-12-03_CNIG_credito-MTN25-historico.png) | El crédito del MTN25 histórico | Adjunto del correo de las 13:12 |
+| [`pruebas/BVPB_licencia.md`](pruebas/BVPB_licencia.md) | La licencia de las copias de la BVPB | Sus fichas, leídas el 1-12-2026 |
+| [`pruebas/BNE_licencia.md`](pruebas/BNE_licencia.md) | La licencia de la Biblioteca Nacional | Su aviso legal, leído el 1-12-2026 y el 4-12-2026 |
+
+## 5 · Registro
+
+- **4-12-2026, 14:45**: creado, con el CNIG (su sí del 3-12), la BVPB y la Biblioteca Nacional. Está en la rama
+  `fotos-autorizaciones`; a `main` va cuando Jerome diga «sube».
