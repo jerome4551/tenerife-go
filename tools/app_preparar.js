@@ -118,6 +118,10 @@ const CARPETAS = [
      Dentro de la app no hay service worker ni otra manera de traerlas: van todas, y los videos salen sin
      conexion desde el primer dia */
   ['modulos/entrenador', f => /^[a-z0-9-]+\.[0-9a-f]{8}\.js$/.test(f)],
+  /* y las fotos de los Juegos (4 de diciembre de 2026, «Antes y ahora»): en la web se guardan al jugar
+     (sw.js, JUEGOS_FOTOS), pero dentro de la app no hay service worker: van todas, con la huella de su
+     contenido en el nombre (tools/juegos_construir.py), y el salón no ofrece descargarlas */
+  ['juegos/fotos', f => /^[a-z0-9-]+\.[0-9a-f]{8}\.jpg$/.test(f)],
   ['vendor', f => /\.(js|css|txt)$/.test(f)],
   ['vendor/fuentes', f => /\.woff2$/.test(f)],
   ['vendor/images', f => /\.png$/.test(f)],

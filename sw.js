@@ -46,6 +46,13 @@ const TESELAS_TOPE = 1200;
    actualizar. Son decenas de megas y volver a pedirlos porque ha salido una
    version nueva de la app seria una tomadura de pelo. */
 const MAPA_OSM = 'tgo-mapa-osm-v1';
+
+/* Las fotos de los Juegos (4 de diciembre de 2026, «Antes y ahora»): aparte, como las teselas, para que una
+   version nueva de la app no las borre. No van en el precache: se guardan al jugar con cada una, y el boton
+   «Jugar sin conexión» del salon (modulos/juegos.js) baja las de una zona de una vez. Cache primero: cada
+   foto lleva en el nombre la huella de su contenido (tools/juegos_construir.py), asi que una foto nueva es
+   un fichero nuevo; las que ya no estan en los datos las quita el salon. */
+const JUEGOS_FOTOS = 'tgo-juegos-fotos';
 const CORE = [
   './', './index.html', './manifest.webmanifest',
   /* La red de guaguas y tranvia: salio de index.html el 9 de octubre de 2026
@@ -101,6 +108,9 @@ const CORE = [
   /* El «Pase de viaje» y «¿Qué estoy viendo?» (21 de noviembre de 2026): las rutas se usan ya
      en el coche y la vista, en un mirador, muchas veces sin cobertura. «Red primero» abajo. */
   './modulos/pase.js', './modulos/horizonte.js',
+  /* Los Juegos (4 de diciembre de 2026): el salon y el puzzle de «Antes y ahora», con sus datos dentro. Se
+     juega en el sitio, a veces sin cobertura. Las fotos no: van aparte (JUEGOS_FOTOS). «Red primero» abajo. */
+  './modulos/juegos.js', './modulos/juego-puzzle.js',
   /* Los satelites (21 de octubre de 2026): el motor SGP4 y los elementos
      orbitales que renueva el robot cada dia. Los elementos van tambien «red
      primero» abajo: cambian a diario. */
@@ -168,7 +178,7 @@ self.addEventListener('install', e => {
 self.addEventListener('activate', e => {
   e.waitUntil(
     caches.keys()
-      .then(keys => Promise.all(keys.filter(k => k !== CACHE && k !== TESELAS && k !== MAPA_OSM).map(k => caches.delete(k))))
+      .then(keys => Promise.all(keys.filter(k => k !== CACHE && k !== TESELAS && k !== MAPA_OSM && k !== JUEGOS_FOTOS).map(k => caches.delete(k))))
       // las teselas de OSM que guardaron las versiones de antes se van: ver esTeselaOSM()
       .then(() => caches.open(TESELAS).then(c => c.keys().then(ks =>
         Promise.all(ks.filter(k => { try { return esTeselaOSM(new URL(k.url)); } catch (_) { return false; } })
@@ -337,6 +347,17 @@ self.addEventListener('fetch', e => {
     return; // no cachear apis, tiempo ni rutas - siempre fresco
   }
 
+  /* Las fotos de los Juegos: de su cache si estan; si no, de la red, y se guardan ahi (no en el de la app) */
+  if (/\/juegos\/fotos\/[a-z0-9.-]+\.jpg$/.test(url.pathname) && (!self.location || url.origin === self.location.origin)) {
+    e.respondWith(
+      caches.open(JUEGOS_FOTOS).then(c => c.match(req).then(r => r || fetch(req).then(res => {
+        if (guardableShell(res)) { const copia = res.clone(); e.waitUntil(c.put(req, copia).catch(() => {})); }
+        return res;
+      }))).catch(() => Response.error())
+    );
+    return;
+  }
+
   e.respondWith(
     caches.match(req).then(cached => {
       /* El panel de EMERGENCIAS (22 de octubre de 2026): de la cache al
@@ -423,6 +444,8 @@ self.addEventListener('fetch', e => {
           url.pathname.endsWith('/modulos/micoche.js') ||
           url.pathname.endsWith('/modulos/pase.js') ||
           url.pathname.endsWith('/modulos/horizonte.js') ||
+          url.pathname.endsWith('/modulos/juegos.js') ||
+          url.pathname.endsWith('/modulos/juego-puzzle.js') ||
           /\/mapa\/tenerife-relieve(-ao)?\.(png|json)$/.test(url.pathname) ||
           url.pathname.endsWith('/datos/cielo.json') ||
           url.pathname.endsWith('/datos/satelites.json') ||

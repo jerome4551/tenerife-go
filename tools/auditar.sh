@@ -55,9 +55,10 @@ echo "  scripts en linea: $(ls chk/*.js 2>/dev/null | wc -l), con fallo: $mal"
 # Y modulos/guia.js, Jérôme y sus tours (10 de noviembre de 2026).
 # Y modulos/antes.js y modulos/micoche.js, «Antes de salir» y «Mi coche y mi posición» (20 de noviembre de 2026).
 # Y modulos/pase.js y modulos/horizonte.js, el «Pase de viaje» y «¿Qué estoy viendo?» (21 de noviembre de 2026).
+# Y modulos/juegos.js y modulos/juego-puzzle.js, los Juegos y «Antes y ahora» (4 de diciembre de 2026).
 # Y modulos/entrenador.js, el vídeo de cada ejercicio de «Su cuerpo» (12 de noviembre de 2026), y sus trozos, las
 # coreografías por grupos de modulos/entrenador/ (16 de noviembre de 2026; cada una lleva en el nombre la huella de su contenido).
-for f in sw.js enviar-notificacion.js datos/titsa.js modulos/cielo.js modulos/avatares.js modulos/perfil.js modulos/emergencias.js modulos/cuerpo.js modulos/isla3d.js modulos/guia.js modulos/antes.js modulos/micoche.js modulos/pase.js modulos/horizonte.js modulos/entrenador.js modulos/entrenador/*.js; do
+for f in sw.js enviar-notificacion.js datos/titsa.js modulos/cielo.js modulos/avatares.js modulos/perfil.js modulos/emergencias.js modulos/cuerpo.js modulos/isla3d.js modulos/guia.js modulos/antes.js modulos/micoche.js modulos/pase.js modulos/horizonte.js modulos/juegos.js modulos/juego-puzzle.js modulos/entrenador.js modulos/entrenador/*.js; do
   if node --check "$f"; then echo "  $f ok"; else mal=$((mal+1)); fi
 done
 [ "$mal" != 0 ] && falla sintaxis
@@ -390,6 +391,14 @@ echo; echo "════════ el «Pase de viaje» (gratis por ahora): «
 # El contorno del mapa pequeño lo comprueba este mismo control en el navegador; volver a sacarlo
 # (tools/pase_contorno.py) solo hace falta si cambia el relieve.
 control probar_pase.js node tools/probar_pase.js "$PUERTO"
+echo; echo "════════ los Juegos: «Antes y ahora», el puzzle de fotos de Tenerife con su historia (J1) ════════"
+# Desde el 4 de diciembre de 2026. Se cargan al abrirlos: el salon (modulos/juegos.js), desde la pestaña «Viaje» del
+# pasaporte, y el puzzle (modulos/juego-puzzle.js). Sus datos salen de las entregas de antes-y-ahora/ y los escribe
+# tools/juegos_construir.py, que copia las fotos a juegos/fotos/ con su sha256 (--comprobar no escribe: falla si algo no
+# casa). Y el juego de verdad, en un movil emulado: lo que se toca, «su foto» con y sin GPS, lo guardado, sin red con el
+# service worker, y los once idiomas a 320, 360, 375 y 402 px.
+control juegos_construir.py python3 tools/juegos_construir.py --comprobar
+control probar_juegos.js node tools/probar_juegos.js "$PUERTO"
 echo; echo "════════ las cifras, rectas en toda la app (la letra de los titulos las traia de estilo antiguo) ════════"
 # Desde el 21 de noviembre de 2026 (Jérôme: «Si es un sí pues si»). Una regla de index.html; el control mira que
 # esta, que nada se la quita, que la letra tiene «lnum» y, en la app servida, que las cifras salen rectas.

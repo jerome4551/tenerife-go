@@ -12705,6 +12705,60 @@ en «Monteverde», y la herramienta lo toma por el lugar del mapa con ese nombre
 chino pondría «常绿林» («bosque siempreverde») en ese rótulo. Vuelve a la otra sesión, con el cierre del PR-TF 6.2, que
 según Tenerife ON es solo de una parte del sendero.
 
+## «Antes y ahora» en la app: los Juegos, etapa J1 (bloques B1 a B8 de `antes-y-ahora/`, 4 de diciembre)
+
+**De dónde sale.** Del chat, en un zip: no tiene red y no pudo subir nada. Jérôme, el 4 de diciembre, con el trabajo
+ya repartido en bloques en `antes-y-ahora/`: «Aquí arremos todos los bloques para no tener que empezar de zero». `B1` a
+`B7` preparan los puzzles (`antes-y-ahora/entregas/`: las fotos, ya elegidas, de las fuentes autorizadas de
+`fotos-autorizaciones/`, y sus historias, leídas en sus fuentes y en los once idiomas); `B8` lo mete en la app, como el
+prototipo que Jérôme aprobó el 3 de diciembre («Perfecto»).
+
+**Lo que entra.** En la pestaña «Viaje» del pasaporte, detrás del «Pase», la tarjeta «Juegos» (y el enlace `#juegos`),
+que abre encima el salón (`modulos/juegos.js`, 8970, entre el «Pase» y «Antes de salir»): el juego, lo conseguido, el
+sonido, los colores (día, noche o como el móvil), «Jugar sin conexión» por zonas, con lo que pesa cada una, y «Borrar lo
+jugado». Lo jugado se queda en el móvil (`tenerife.juegos`, con versión y leído campo a campo): ni cuenta, ni anuncios,
+ni rastreo. Y «Antes y ahora» (`modulos/juego-puzzle.js`), el puzzle del prototipo: piezas de verdad (12, 24 o 48), la
+historia por partes en una cinta mientras se forma, y al acabar la historia entera, con su clase (dato curioso, hecho
+histórico o leyenda: también en la tarjeta de cada foto y en la cinta, para que una leyenda no se lea como un hecho),
+«Para pensar», sus fuentes, el crédito de la foto y «Siguiente»; las parejas (antigua y de hoy), con la cortina. Con «su
+foto», que no sale del móvil, el sitio sale del GPS de la foto (leído en el móvil y no guardado), del mapa o de la lista
+de los 31 municipios, y se cuenta su historia; un «Para pensar» que habla de otra foto no sale con la suya. Los datos
+los escribe `tools/juegos_construir.py` desde las entregas: entra un puzzle solo si sus fotos están, y las fotos van a
+`juegos/fotos/` con la huella de su contenido en el nombre y su sha256 en los datos (`--comprobar` no necesita Pillow).
+Hoy entran las tres fotos de Jérôme de Los Cristianos; las 31 parejas aéreas del CNIG (`B2`) están por bajar y entran
+solas cuando estén. `sw.js`: los dos módulos, en el precache y «red primero»; las fotos, no: se guardan al usarlas en su
+propio caché, `tgo-juegos-fotos`, que una versión nueva de la app no borra. La política de privacidad, en los once
+idiomas: la cámara (y el GPS de la foto) de «Antes y ahora» y lo que guardan los Juegos; con ella, `privacidad.html` y
+los textos de los permisos del iPhone. `tools/app_preparar.js` lleva las fotos dentro de la app de las tiendas (sin
+service worker), y allí el salón no ofrece descargarlas. Los controles de idiomas pidieron tres cambios en los textos
+de `B7` (los siglos en italiano con números romanos, como las fichas; «la década de 1860» con el año en todos los
+idiomas; y «cinco millones» con letras en chino), y se declararon con su motivo las palabras castellanas que las
+historias explican y las que se escriben igual en otro idioma (`idiomas/castellano-aceptado.json`), cuatro nombres
+enteros de sitio y el crédito de las fotos (`tools/auditar_idioma.js`). Nada de fuera: ni CDN, ni dominios nuevos, ni
+cambios en la política de contenido; todo con `textContent`.
+
+**Comprobado.** `tools/probar_juegos.js`, nuevo en `auditar.sh` con `juegos_construir.py --comprobar` y la sintaxis de
+los dos módulos: 161 de 161 (sin navegador, los datos, las fotos con su sha256, el service worker en un ámbito de
+mentira, los enganches, la política y el código; en Chromium, todo lo que se toca, «su foto» con el GPS de Los
+Cristianos, del Teide y de Madrid y sin GPS, lo guardado roto o de otra versión, el módulo que no llega, `#juegos`, sin
+red con el service worker, y los once idiomas a 320, 360, 375 y 402 px, con 396 capturas). Y `auditar.sh` entera:
+en el chat, sin red y con su límite de dos horas, llegó hasta «lo que se ve en pantalla, en los
+once idiomas» (196 pantallas y fichas por idioma, 0 textos sin traducir). En rojo salieron solo las cifras de «Idiomas»
+de este documento (`auditar_web.js` y `barrido_idiomas.js`: ya puestas, 63 tablas, 4122 filas y 6.741) y
+`auditar_idioma.js` en nueve idiomas (los siglos en italiano, «cinco millones» en chino, cuatro nombres enteros de sitio
+y el crédito de las fotos: arreglado o declarado arriba); pasados otra vez, en verde. Tres controles no pudieron
+arrancar porque al contenedor le falta `pmtiles` (`auditar_ubicacion.py`, `auditar_en_el_mar.py` e
+`informe_lugares.js`): no son hallazgos. Lo que la batería no alcanzó se pasó aparte, en verde: el cielo (305), el
+perfil (74 y 155, con la tarjeta nueva en «Viaje»), las fechas de oro, la figura (64), las emergencias (42), la isla de
+«Su cuerpo», el GR 131, el relieve y los cinco robots, los tours de Jérôme (en los once idiomas), las cifras rectas (14 de 14) y el «Pase de viaje» (475 de 475). Sin pasar en el chat, y para Code con `auditar.sh`
+entera: `probar_cuerpo.js`, `auditar_entrenador.js`, `auditar_isla3d.js`, `probar_emergencias.js` y
+`probar_antes_coche.js`, de módulos que esta entrega no toca.
+
+**Lo que queda.** Para Jérôme, antes de subir: los «Para pensar» (`antes-y-ahora/entregas/B8/PARA-PENSAR.md`), con qué
+fotos sale la J1 (hoy serían tres puzzles; la propuesta es esperar a las 31 parejas aéreas) y el crédito de sus fotos.
+Bajar las fotos del CNIG (`B2/DESCARGAS-CNIG.md`) y decidir su peso en la app de las tiendas. Un nativo por idioma
+para los textos nuevos.
+
 ## La política de privacidad · lo que decía y lo que la app hace
 
 Decía dos cosas que no eran ciertas, en los diez idiomas:
@@ -14546,7 +14600,7 @@ entradas del bloque del Teide.
 `idiomas/`, ni en el menú. Las respuestas están; la app todavía no sabe
 enseñarlas.
 
-## Idiomas · 61 tablas, 4006 filas (y 6.376 filas, dentro y fuera del fuente)
+## Idiomas · 63 tablas, 4122 filas (y 6.741 filas, dentro y fuera del fuente)
 
 *(Cifras del 12 de octubre: 34 filas nuevas de `UI_TX` para los avisos de
 AEMET, 3 del asistente para «socorro», 6 para ordenar los favoritos y 2 para
@@ -14945,6 +14999,11 @@ y 6.370.
 Y ese mismo día, de 1086 a 1089 lugares: la calistenia del este (bloque 6e, nota 94), con tres parques nuevos y uno de
 «Deporte al aire libre» que pasa a la capa con su id (seis filas más de `places[]` en cada idioma de `idiomas/*.json`:
 2.502): 61 tablas, 4.006 filas y 6.376.
+Y el 4 de diciembre, los Juegos y «Antes y ahora» (`antes-y-ahora/`, bloque B8, la J1): dos tablas más,
+`PUZZLE_TX` (`modulos/juego-puzzle.js`, 85 filas: el puzzle) y `SALON_TX` (`modulos/juegos.js`, 29: el salón), y dos
+filas más en `UI_TX` (la tarjeta del pasaporte); y en los datos del puzzle, que `tools/fuente.js` pega al fuente con el
+módulo, las historias, los «Para pensar», los nombres de los sitios y los créditos de las fotos, en los once idiomas:
+63 tablas, 4.122 filas y 6.741.
 
 Lo que aparece y **viene de TITSA tal cual**: las paradas 5279 «La Romántica» y
 5280 «Geranios» comparten coordenada exacta en `stops.txt`, y 73 paradas no

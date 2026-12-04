@@ -62,9 +62,20 @@ Sesión del chat del 4-12-2026. Rama `fotos-autorizaciones`.
 
 `fuente/gen/fusionar_idiomas.py` no deja pasar un texto sin sus once idiomas, con comillas ASCII, con espacios de más,
 con cifras distintas en `zh` y `zht`, con un espacio detrás de un signo chino o con «в» delante de В/Ф en búlgaro, ni
-un castellano distinto del de las historias. Avisa (sin parar) si un año del castellano no sale igual en otro idioma: el
-único aviso es «la década de 1860», que en italiano, chino, búlgaro y polaco se dice «los años sesenta del XIX».
+un castellano distinto del de las historias. Avisa (sin parar) si un año del castellano no sale igual en otro idioma: ya
+no avisa de nada (la «década de 1860», ver abajo).
 
-**Cuando entren en la app**, Code pasa además los controles de idiomas de la app (`barrido_idiomas.js`,
-`barrido_pantallas.js`, `castellano_suelto.js`, `auditar_sin_traducir.js`, `auditar_letras.js`, `auditar_escrituras.js`,
-`auditar_claves_tx.js`, `auditar_registro.js`), que esta sesión no ha corrido sobre estos textos.
+**Al entrar en la app (B8, 4-12-2026)** se pasaron los controles de idiomas de la app sobre estos textos, y pidieron tres
+cambios, ya hechos:
+
+- **Los siglos, en italiano, con números romanos**, como en las fichas de la app («nel XVI secolo», no «nel
+  Cinquecento»): doce frases. `auditar_idioma.js` compara las cifras, y «Cinquecento» no lleva el 16 del «siglo XVI».
+- **«La década de 1860»** con el año en todos: «Nel decennio del 1860», «1860年代», «През 1860-те години» y «Około 1860
+  roku» (como el neerlandés, «Rond 1860»).
+- **«Cinco millones»**, en chino, con letras: «五百万» y «五百萬» (el castellano no lo dice con cifras).
+
+Y se declararon, con su motivo, lo que se queda igual a propósito: en `idiomas/castellano-aceptado.json`, las palabras
+que las historias explican («galletas», «malpaís», «calheta», «silos», «tanque») y las que se escriben igual en otro
+idioma («silos», «norias», «orientales», «puzzles»); en `tools/auditar_idioma.js`, los nombres enteros de cuatro sitios
+(Vilaflor de Chasna, Pirámides de Güímar, Playa de las Américas, San Cristóbal de La Laguna) y el crédito «Foto: Jérôme
+Bourgeois · Tenerife Go» en italiano, alemán, neerlandés y rumano.

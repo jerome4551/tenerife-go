@@ -1771,6 +1771,12 @@
       aviso.hidden = true;
       if (typeof window.abrirPase === 'function') window.abrirPase(); else aviso.hidden = false;
     });
+    /* «Abrir» de la tarjeta «Juegos» (4 de diciembre de 2026): el salón, encima del perfil (index.html, abrirJuegos) */
+    $('tgp-juegos-abrir').addEventListener('click', function () {
+      var aviso = $('tgp-juegos-error');
+      aviso.hidden = true;
+      if (typeof window.abrirJuegos === 'function') window.abrirJuegos(); else aviso.hidden = false;
+    });
     $('tgp-tabs').addEventListener('click', function (e) { var b = e.target.closest('.tgp-tab'); if (b) irAPestana(b.dataset.pestana, false); });
     $('tgp-tabs').addEventListener('keydown', function (e) {
       var i = PESTANAS.indexOf(st.pestana), n = PESTANAS.length, j = null;
@@ -1914,11 +1920,12 @@
      lo cierra); sin esto, el mismo Escape cerraba tambien el perfil de debajo, con la
      conversacion. Su «atras», en el popstate de abajo (tgSos). Y desde el 21 de noviembre de 2026, el
      «Pase de viaje» (modulos/pase.js), que se abre encima desde la pestaña «Viaje»: sin esto, su
-     Escape volvia atras dentro del «Pase» y cerraba a la vez el perfil de debajo */
+     Escape volvia atras dentro del «Pase» y cerraba a la vez el perfil de debajo. Y desde el 4 de diciembre
+     de 2026, los Juegos (modulos/juegos.js), que se abren encima desde la misma pestaña, por lo mismo */
   function fichaEncima() {
     var m = document.getElementById('auth-modal-backdrop'), a = document.getElementById('admin-overlay'), c = window.TG_CUERPO,
-      s = document.getElementById('sos-panel'), pa = document.getElementById('pase-panel');
-    return !!((m && m.classList.contains('show')) || (a && a.classList.contains('open')) || (s && !s.hidden) || (pa && !pa.hidden) ||
+      s = document.getElementById('sos-panel'), pa = document.getElementById('pase-panel'), jg = document.getElementById('juegos-panel');
+    return !!((m && m.classList.contains('show')) || (a && a.classList.contains('open')) || (s && !s.hidden) || (pa && !pa.hidden) || (jg && !jg.hidden) ||
       (c && (typeof c.encima === 'function' ? c.encima() : typeof c.abierto === 'function' && c.abierto())));
   }
   /* el «atras» del movil: el back() que hace cerrar() llega aqui tambien, y se distingue del dedo */
@@ -2482,6 +2489,17 @@ svg.tg-avatar { display: block; width: 100%; height: auto; }
     </div>
     <p class="tgp-cuerpo-error" id="tgp-pase-error" role="alert" hidden>No se pudo abrir. Compruebe la conexión e inténtelo de nuevo.</p>
   </section>
+  <section class="tgp-card tgp-cuerpo tgp-juegos" id="tgp-juegos">
+    <div class="tgp-cuerpo-fila">
+      <div class="tgp-cuerpo-mini tgp-juegos-mini" aria-hidden="true"><svg viewBox="0 0 72 108"><rect x="8" y="24" width="56" height="66" rx="8" fill="#18202d" stroke="#D4AF37" stroke-width="1.6"/><circle cx="48" cy="40" r="4.2" fill="#F5C76B"/><path d="M12 74l13-13 6 4 8-17 7 10 14 16z" fill="#35445d" stroke="#F5C76B" stroke-width="1.4" stroke-linejoin="round"/><path d="M13 82c5-3 9 3 14 0s9 3 14 0 9 3 14 0" fill="none" stroke="#8FD3FF" stroke-width="1.6" stroke-linecap="round"/><path d="M45 9h5.5a3.2 3.2 0 1 1 6.2 0H62v5.2a3.2 3.2 0 1 1 0 6.2V26H45z" fill="#D4AF37" stroke="#0F1117" stroke-width="1.2" stroke-linejoin="round" transform="rotate(14 53.5 17.5)"/></svg></div>
+      <div class="tgp-cuerpo-txt">
+        <div class="tgp-card-head"><h2 id="tgp-juegos-h">Juegos</h2></div>
+        <p class="tgp-note" id="tgp-juegos-lema">«Antes y ahora»: forme una foto de Tenerife pieza a pieza y descubra su historia.</p>
+        <button type="button" class="tgp-btn gold wide" id="tgp-juegos-abrir" aria-labelledby="tgp-juegos-abrir-txt tgp-juegos-h"><span id="tgp-juegos-abrir-txt">Abrir</span></button>
+      </div>
+    </div>
+    <p class="tgp-cuerpo-error" id="tgp-juegos-error" role="alert" hidden>No se pudo abrir. Compruebe la conexión e inténtelo de nuevo.</p>
+  </section>
   <section class="tgp-card" id="tgp-avatares">
     <div class="tgp-card-head"><h2 id="tgp-avatares-h">Elija su avatar</h2></div>
     <div class="tgp-sets" id="tgp-sets" role="group" aria-labelledby="tgp-avatares-h">
@@ -2664,6 +2682,10 @@ svg.tg-avatar { display: block; width: 100%; height: auto; }
     ['#tgp-pase-lema', 'tx', 'paseTarjeta'],
     ['#tgp-pase-abrir-txt', 'tx', 'perfilCuerpoAbrir'],
     ['#tgp-pase-error', 'tx', 'paseNoAbre'],
+    ['#tgp-juegos-h', 'tx', 'juegosTitulo'],
+    ['#tgp-juegos-lema', 'tx', 'juegosTarjeta'],
+    ['#tgp-juegos-abrir-txt', 'tx', 'perfilCuerpoAbrir'],
+    ['#tgp-juegos-error', 'tx', 'paseNoAbre'],
     ['#tgp-name-edit', 'aria', 'perfilEditarNombre'],
     ['#tgp-hero .tgp-lema', 'tx', 'perfilLema'],
     ['#tgp-avatares h2', 'tx', 'perfilElegirAvatar'],

@@ -28,7 +28,7 @@
   <key>NSMotionUsageDescription</key>
   <string>Orientación del móvil (opcional): solo mientras usa «Apunte al cielo» o «¿Qué estoy viendo?»: la brújula, el giroscopio y el acelerómetro dicen hacia dónde apunta, para nombrar lo que tiene delante. Se usa en el dispositivo y no se guarda ni se envía.</string>
   <key>NSCameraUsageDescription</key>
-  <string>Cámara (opcional): solo si la activa en «Apunte al cielo» o en «¿Qué estoy viendo?», para pintar las estrellas, o los nombres de lo que se ve, sobre la imagen. La imagen no se guarda, no se analiza y no sale del móvil; solo si toca 📸 en «Apunte al cielo» se compone una captura con las estrellas encima, que se guarda o se comparte desde su móvil sin pasar por ningún servidor.</string>
+  <string>Cámara (opcional): solo si la activa en «Apunte al cielo» o en «¿Qué estoy viendo?», para pintar las estrellas, o los nombres de lo que se ve, sobre la imagen. La imagen no se guarda, no se analiza y no sale del móvil; solo si toca 📸 en «Apunte al cielo» se compone una captura con las estrellas encima, que se guarda o se comparte desde su móvil sin pasar por ningún servidor. En «Antes y ahora» (Juegos) puede hacer una foto, o elegirla de su galería, para jugar un puzzle con ella: se corta en piezas en el móvil y, si lleva el lugar donde se hizo (GPS), se lee ahí mismo para contarle la historia de ese sitio. Ni la foto ni el lugar se guardan ni salen del móvil.</string>
   <!-- la app solo usa HTTPS (cifrado exento): asi App Store Connect no pregunta por el cifrado en cada subida -->
   <key>ITSAppUsesNonExemptEncryption</key>
   <false/>

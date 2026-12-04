@@ -439,7 +439,10 @@ for (const L of ['en', 'de', 'it', 'nl', 'pl', 'ro']) IGUAL_OK[L].push('MTB Anag
    pilla la cosecha automatica, que mira el ultimo trozo. Son nombres
    propios: se escriben igual en cualquier idioma de alfabeto latino. */
 const LUGARES_EXTRA = ['La Granja', 'La Manzanilla', 'Barmanía', 'Chimisay',
-                       'Anaga', 'Teno', 'Vilaflor'];
+                       'Anaga', 'Teno', 'Vilaflor',
+                       /* los nombres enteros de los sitios de «Antes y ahora» (los Juegos, 4 de diciembre de
+                          2026): el catalogo los escribe mas cortos (Vilaflor, La Laguna, Güímar, Las Américas) */
+                       'Vilaflor de Chasna', 'Pirámides de Güímar', 'Playa de las Américas', 'San Cristóbal de La Laguna'];
 
 /* Rotulos de la interfaz que este idioma deja igual a proposito. El frances
    traduce "Friendly Zone" y el ingles no puede; el ingles dice "Bundle"
@@ -507,6 +510,12 @@ IGUAL_UI.it.push('+ 1 serie');
    2026, #120): «3 × 10 con 50 kg» y «3 serie con 50 kg». «con» es la misma preposición en las dos lenguas, y
    las marcas las rellena la app con cifras y con «serie», que ya es italiano */
 IGUAL_UI.it.push('{series} × {reps} con {kg} kg', '{series} con {kg} kg');
+/* «Antes y ahora» (los Juegos, 4 de diciembre de 2026): el credito de las fotos de Jerome, «Foto: Jérôme Bourgeois ·
+   Tenerife Go», es el mismo en italiano, aleman, neerlandes y rumano, que dicen «Foto» como el castellano; y en
+   polaco, lo que dice el lector de pantalla de cada tarjeta, «{tipo}: {pie}. Historia: {h}.», porque «historia» es la
+   palabra polaca */
+for (const L of ['it', 'de', 'nl', 'ro']) IGUAL_UI[L].push('Foto: Jérôme Bourgeois', 'Tenerife Go');
+IGUAL_UI.pl.push('{tipo}: {pie}. Historia: {h}.');
 
 /* Los nombres de sitio no se declaran a mano: se sacan del propio catalogo.
    El ultimo trozo de cada `cat` en castellano es siempre el municipio o el

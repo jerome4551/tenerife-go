@@ -10,8 +10,8 @@ frases de población, la nota del censo, el «Para pensar» de las parejas aére
 sitio» y los créditos de las fotos (y las fechas que salen en ellos). Cada texto es un objeto con los once
 (`B7-ONCE-IDIOMAS.md`, apartado 3).
 
-**Falta**: que lo lea un nativo de cada idioma (`IDIOMAS.md`, con las dudas) y los controles de idiomas de la app
-cuando entre (`B8`).
+**Falta**: que lo lea un nativo de cada idioma (`IDIOMAS.md`, con las dudas). Los controles de idiomas de la app se
+pasaron al entrar (`B8`, 4-12-2026) y pidieron tres cambios, ya hechos (`IDIOMAS.md`, «Lo que se comprueba solo»).
 
 ## Dónde está todo
 

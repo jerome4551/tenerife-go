@@ -161,6 +161,24 @@
   },
   "nota 92 · nombre de sitio: la Vega Lagunera, la vega de La Laguna (el aleman escribe con mayuscula todos los sustantivos y por eso no se le reconoce como nombre)": {
    "de": ["Lagunera@lugar mirador-punta-homem.desc"]
+  },
+  "«Antes y ahora» (Juegos, 4 de diciembre de 2026) · la historia explica de dónde viene el nombre y cita, entre comillas, la palabra castellana (o portuguesa) que lo explica: «galletas» (Las Galletas), «malpaís» (San Juan de la Rambla) y «calheta», del portugués (Las Galletas). En chino, también «silos» (Los Silos) y «tanque» (El Tanque), detrás de lo que significan": {
+   "en": ["galletas@es:Ningún documento lo une a las galletas", "malpaís@es:Al principio se llamó Malpaís de Icode"],
+   "fr": ["galletas@es:Ningún documento lo une a las galletas", "malpaís@es:Al principio se llamó Malpaís de Icode"],
+   "de": ["galletas@es:Ningún documento lo une a las galletas"],
+   "it": ["galletas@es:Ningún documento lo une a las galletas", "malpaís@es:Al principio se llamó Malpaís de Icode"],
+   "nl": ["galletas@es:Ningún documento lo une a las galletas", "malpaís@es:Al principio se llamó Malpaís de Icode"],
+   "pl": ["galletas@es:Ningún documento lo une a las galletas", "malpaís@es:Al principio se llamó Malpaís de Icode"],
+   "ro": ["galletas@es:Ningún documento lo une a las galletas", "malpaís@es:Al principio se llamó Malpaís de Icode"],
+   "zh": ["galletas@es:Ningún documento lo une a las galletas", "malpaís@es:Al principio se llamó Malpaís de Icode", "calheta@es:del portugués «calheta»", "silos@es:Viene de tres silos", "tanque@es:El nombre viene de un tanque"],
+   "zht": ["galletas@es:Ningún documento lo une a las galletas", "malpaís@es:Al principio se llamó Malpaís de Icode", "calheta@es:del portugués «calheta»", "silos@es:Viene de tres silos", "tanque@es:El nombre viene de un tanque"],
+   "bg": ["гайетас@es:Ningún documento lo une a las galletas", "малпаис@es:Al principio se llamó Malpaís de Icode"]
+  },
+  "«Antes y ahora» (Juegos, 4 de diciembre de 2026) · palabras de ese idioma que se escriben igual que en castellano: «silos» (inglés, francés, alemán e italiano), «norias» y «orientales» (francés), y «puzzles» (inglés, francés y alemán; en la política de privacidad)": {
+   "en": ["silos", "puzzles"],
+   "fr": ["silos", "norias", "orientales", "puzzles"],
+   "de": ["silos", "puzzles"],
+   "it": ["silos"]
   }
  },
  "frases": {
