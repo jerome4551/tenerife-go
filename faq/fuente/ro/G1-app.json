@@ -103,7 +103,7 @@
  "app-06": {
   "es": {
    "l": "¿Funciona sin conexión?",
-   "a": "📴 Sí, una vez que la haya abierto con conexión. Sin red siguen funcionando los lugares y sus fichas, el buscador, las categorías, las guaguas con sus paradas, el cielo 🔭 y este asistente. En las capas del mapa tiene «Isla offline», un mapa de toda la isla que va dentro de la app; «Satélite» y «Topo» guardan además las zonas que ya ha mirado. Lo que llega en directo sí necesita conexión: el tiempo, el estado del mar, la previsión de nubes del cielo, la ruta en coche y las webcams."
+   "a": "📴 Sí, una vez que la haya abierto con conexión. Sin red siguen funcionando los lugares y sus fichas, el buscador, las categorías, las guaguas con sus paradas, el cielo 🔭 y este asistente. En las capas del mapa tiene «Isla offline», un mapa de toda la isla que va dentro de la app; «Satélite» y «Relieve» guardan además las zonas que ya ha mirado. Lo que llega en directo sí necesita conexión: el tiempo, el estado del mar, la previsión de nubes del cielo, la ruta en coche y las webcams."
   },
   "l": "Funcționează fără conexiune?",
   "k": [
@@ -116,7 +116,7 @@
    "functioneaza fara internet",
    "fara retea"
   ],
-  "a": "📴 Da, după ce ați deschis-o o dată cu conexiune. Fără rețea continuă să funcționeze locurile și fișele lor, căutarea, categoriile, autobuzele cu stațiile lor, cerul 🔭 și acest asistent. În straturile hărții aveți „Insula offline”, o hartă a întregii insule care vine inclusă în aplicație; „Satelit” și „Topo” păstrează în plus zonele pe care le-ați văzut deja. Ce vine în direct are nevoie de conexiune: vremea, starea mării, prognoza norilor pentru cer, traseul cu mașina și camerele web."
+  "a": "📴 Da, după ce ați deschis-o o dată cu conexiune. Fără rețea continuă să funcționeze locurile și fișele lor, căutarea, categoriile, autobuzele cu stațiile lor, cerul 🔭 și acest asistent. În straturile hărții aveți „Insula offline”, o hartă a întregii insule care vine inclusă în aplicație; „Satelit” și „Relief” păstrează în plus zonele pe care le-ați văzut deja. Ce vine în direct are nevoie de conexiune: vremea, starea mării, prognoza norilor pentru cer, traseul cu mașina și camerele web."
  },
  "app-07": {
   "es": {
