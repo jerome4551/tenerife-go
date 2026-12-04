@@ -124,17 +124,17 @@
    },
    {
     "texto": {
-     "es": "Hoy está en la Lista Roja del Patrimonio, por su abandono.",
-     "en": "Today it is on the Heritage Red List because it has been neglected.",
-     "fr": "Aujourd’hui, elle figure sur la Liste rouge du patrimoine, faute d’entretien.",
-     "de": "Heute steht er wegen Verwahrlosung auf der Roten Liste des Kulturerbes.",
-     "it": "Oggi è nella Lista rossa del patrimonio, per il suo abbandono.",
-     "nl": "Nu staat hij op de Rode Lijst van het erfgoed, omdat hij verwaarloosd is.",
-     "zh": "如今，由于年久失修，它被列入了「遗产红色名录」。",
-     "zht": "如今，由於年久失修，它被列入了「遺產紅色名錄」。",
-     "bg": "Днес е в Червения списък на наследството, защото е изоставена.",
-     "pl": "Dziś, z powodu zaniedbania, figuruje na Czerwonej Liście Dziedzictwa.",
-     "ro": "Astăzi se află pe Lista Roșie a Patrimoniului, din cauza abandonului."
+     "es": "Por su abandono, entró en la Lista Roja del Patrimonio.",
+     "en": "Because it was neglected, it was put on the Heritage Red List.",
+     "fr": "Faute d’entretien, elle a été inscrite sur la Liste rouge du patrimoine.",
+     "de": "Wegen Verwahrlosung kam er auf die Rote Liste des Kulturerbes.",
+     "it": "Per il suo abbandono, è entrata nella Lista rossa del patrimonio.",
+     "nl": "Omdat hij verwaarloosd werd, kwam hij op de Rode Lijst van het erfgoed.",
+     "zh": "由于年久失修，它被列入了「遗产红色名录」。",
+     "zht": "由於年久失修，它被列入了「遺產紅色名錄」。",
+     "bg": "Тъй като била изоставена, попаднала в Червения списък на наследството.",
+     "pl": "Z powodu zaniedbania trafiła na Czerwoną Listę Dziedzictwa.",
+     "ro": "Din cauza abandonului, a ajuns pe Lista Roșie a Patrimoniului."
     },
     "fuentes": [
      {
@@ -147,7 +147,7 @@
   "pensar": {
    "es": "Busque en la foto antigua dónde está hoy su hotel, su calle o su playa. ¿Qué había allí?",
    "en": "Find in the old photo where your hotel, street or beach is today. What was there?",
-   "fr": "Cherchez sur la photo ancienne l’endroit où se trouvent aujourd’hui votre hôtel, votre rue ou votre plage. Qu’y avait-il ?",
+   "fr": "Cherchez sur la photo ancienne l’endroit où se trouvent aujourd’hui votre hôtel, votre rue ou votre plage. Qu’y avait-il ?",
    "de": "Suchen Sie auf dem alten Foto, wo heute Ihr Hotel, Ihre Straße oder Ihr Strand liegt. Was war dort?",
    "it": "Cerchi nella foto antica dove si trovano oggi il Suo albergo, la Sua via o la Sua spiaggia. Che cosa c’era lì?",
    "nl": "Zoek op de oude foto waar nu uw hotel, uw straat of uw strand ligt. Wat stond daar?",
@@ -162,7 +162,7 @@
   "en_el_prototipo": false,
   "pensar_estado": "propuesta: Jerome la ve antes de integrarla (B8, apartado 2)",
   "idiomas": "traducida por el chat a mano el 4-12-2026; sin leer por un nativo (IDIOMAS.md)",
-  "notas": "Lo de los piratas (Turismo de Tenerife) solo se vio en el buscador: no entra."
+  "notas": "Lo de los piratas (Turismo de Tenerife) solo se vio en el buscador: no entra. Verificación 4-12-2026: decía «Hoy está en la Lista Roja»; la fuente es de 2018 y desde 2023 hay un proyecto de rehabilitación. Ahora dice que entró en la lista por su abandono, que sigue siendo cierto. Corregido en los 11 idiomas."
  },
  "nota": "Su postal del castillo está en B4 (M5).",
  "preparado": "2026-12-04"

@@ -12707,7 +12707,8 @@ según Tenerife ON es solo de una parte del sendero.
 
 ## «Antes y ahora» en la app: los Juegos, etapa J1 (bloques B1 a B8 de `antes-y-ahora/`, 4 de diciembre)
 
-**De dónde sale.** Del chat, en un zip: no tiene red y no pudo subir nada. Jérôme, el 4 de diciembre, con el trabajo
+**De dónde sale.** Del chat, en un zip: desde el chat no se sube nada (así lo quiere Jérôme, y su terminal no tiene
+red). Jérôme, el 4 de diciembre, con el trabajo
 ya repartido en bloques en `antes-y-ahora/`: «Aquí arremos todos los bloques para no tener que empezar de zero». `B1` a
 `B7` preparan los puzzles (`antes-y-ahora/entregas/`: las fotos, ya elegidas, de las fuentes autorizadas de
 `fotos-autorizaciones/`, y sus historias, leídas en sus fuentes y en los once idiomas); `B8` lo mete en la app, como el
@@ -12735,7 +12736,26 @@ de `B7` (los siglos en italiano con números romanos, como las fichas; «la déc
 idiomas; y «cinco millones» con letras en chino), y se declararon con su motivo las palabras castellanas que las
 historias explican y las que se escriben igual en otro idioma (`idiomas/castellano-aceptado.json`), cuatro nombres
 enteros de sitio y el crédito de las fotos (`tools/auditar_idioma.js`). Nada de fuera: ni CDN, ni dominios nuevos, ni
-cambios en la política de contenido; todo con `textContent`.
+cambios en la política de contenido; en el código nuevo, los textos van con `textContent` y no hay ningún `innerHTML`.
+
+**Verificado antes de mandarlo.** Jérôme lo pidió antes de enviarlo a Code: «verificas tu trabajo para no mandar falsas
+informaciones». Las cinco historias de la J1 se cotejaron otra vez, frase a frase, con sus fuentes abiertas; de las
+otras 32 (las de los municipios, para «su foto»), once, sobre todo fechas, cifras y frases con «hoy». Salieron cuatro
+frases que no decían exactamente lo que dice su fuente, y se corrigieron en los once idiomas: El Rosario («son hoy dos
+distritos» de Santa Cruz; la fuente dice que hoy son el distrito Suroeste), Fasnia (su volcán llegó «semanas después»
+del de Siete Fuentes; fueron días, del 31-12-1704 al 5-1-1705: ahora, «poco después»), la torre de San Andrés («hoy está
+en la Lista Roja», con una fuente de 2018 y un proyecto de rehabilitación desde 2023: ahora, que entró en la lista por su
+abandono) y Los Cristianos, que va tomando el relevo de Arona como centro administrativo del sur (faltaba
+«administrativo»; y la etiqueta de su fuente ya no dice «cita a Pedro de Olive», que allí se cita para otra cosa). Las
+otras veintiuna historias se leyeron en sus fuentes al escribirlas y esta vez no se volvieron a abrir. Las traducciones:
+las de la J1, releídas en los once idiomas, y las 37 historias, enteras, en inglés, búlgaro, polaco y rumano; salieron
+dos verbos en presente en un relato en pasado (búlgaro) y una frase de La Victoria que no decía después de qué batalla
+(polaco). Y lo que se ve: las 396 capturas, rehechas al final y miradas por idioma (los once a 320 px, el francés
+también a 402). En francés, «:», «?» o «»» podían empezar línea, porque iban detrás de un espacio normal: ahora es un
+espacio que no se corta (en los textos del juego, y en los de las historias con un arreglo de `fusionar_idiomas.py`,
+como el de las cifras); y el crédito de las fotos dejaba «Go» solo en una línea a 320 px: ahora lleva espacios duros
+y se corta «Foto: Jérôme Bourgeois ·» / «Tenerife Go» (declarado así en `auditar_idioma.js`). El resto de la app
+escribe el francés con espacio normal delante de «:» (454 veces en `idiomas/fr.json`): no se ha tocado.
 
 **Comprobado.** `tools/probar_juegos.js`, nuevo en `auditar.sh` con `juegos_construir.py --comprobar` y la sintaxis de
 los dos módulos: 161 de 161 (sin navegador, los datos, las fotos con su sha256, el service worker en un ámbito de
@@ -12750,14 +12770,18 @@ y el crédito de las fotos: arreglado o declarado arriba); pasados otra vez, en 
 arrancar porque al contenedor le falta `pmtiles` (`auditar_ubicacion.py`, `auditar_en_el_mar.py` e
 `informe_lugares.js`): no son hallazgos. Lo que la batería no alcanzó se pasó aparte, en verde: el cielo (305), el
 perfil (74 y 155, con la tarjeta nueva en «Viaje»), las fechas de oro, la figura (64), las emergencias (42), la isla de
-«Su cuerpo», el GR 131, el relieve y los cinco robots, los tours de Jérôme (en los once idiomas), las cifras rectas (14 de 14) y el «Pase de viaje» (475 de 475). Sin pasar en el chat, y para Code con `auditar.sh`
-entera: `probar_cuerpo.js`, `auditar_entrenador.js`, `auditar_isla3d.js`, `probar_emergencias.js` y
-`probar_antes_coche.js`, de módulos que esta entrega no toca.
+«Su cuerpo», el GR 131, el relieve y los cinco robots, los tours de Jérôme (en los once idiomas), las cifras rectas (14 de 14) y el «Pase de viaje» (475 de 475). Y después, también aparte, los
+de módulos que esta entrega no toca: `probar_antes_coche.js` (250), `probar_emergencias.js` (284), `auditar_isla3d.js`
+(57) y `probar_cuerpo.js` (879), en verde; `auditar_entrenador.js` pasó sus 56 primeros controles sin nada en rojo,
+pero su paso de los vídeos (738 ejercicios, cuadro a cuadro) no cabe en el chat: queda para Code, con `auditar.sh`
+entera.
 
-**Lo que queda.** Para Jérôme, antes de subir: los «Para pensar» (`antes-y-ahora/entregas/B8/PARA-PENSAR.md`), con qué
-fotos sale la J1 (hoy serían tres puzzles; la propuesta es esperar a las 31 parejas aéreas) y el crédito de sus fotos.
-Bajar las fotos del CNIG (`B2/DESCARGAS-CNIG.md`) y decidir su peso en la app de las tiendas. Un nativo por idioma
-para los textos nuevos.
+**Lo que decidió Jérôme** (4 de diciembre): sí a los «Para pensar» de sus tres fotos
+(`antes-y-ahora/entregas/B8/PARA-PENSAR.md`) y al crédito de sus fotos; la J1 **espera** a las 31 parejas aéreas: no
+sale con tres puzzles, y a `main` no va nada hasta entonces.
+
+**Lo que queda.** Bajar las fotos del CNIG (`B2/DESCARGAS-CNIG.md`) y decidir su peso en la app de las tiendas; que
+Jérôme vea los «Para pensar» de «su foto», que salen con la J1; un nativo por idioma para los textos nuevos.
 
 ## La política de privacidad · lo que decía y lo que la app hace
 

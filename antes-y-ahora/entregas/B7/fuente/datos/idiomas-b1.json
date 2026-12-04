@@ -15,7 +15,7 @@
  "h-nombre-los-cristianos/partes/0": {
   "es": "Los guanches llamaban «cristianos» a los conquistadores.",
   "en": "The Guanches called the conquerors “Christians”.",
-  "fr": "Les Guanches appelaient les conquérants «chrétiens».",
+  "fr": "Les Guanches appelaient les conquérants « chrétiens ».",
   "de": "Die Guanchen nannten die Eroberer „Christen“.",
   "it": "I guanci chiamavano «cristiani» i conquistatori.",
   "nl": "De Guanchen noemden de veroveraars ‘christenen’.",
@@ -34,20 +34,20 @@
   "nl": "Aan deze kust gingen de christenen aan land, onder leiding van kapitein Grimón, om een opstand in de Mesas de Guaza neer te slaan.",
   "zh": "基督徒在格里蒙上尉的率领下，从这片海岸登陆，去平定瓜萨台地（Mesas de Guaza）的一场叛乱。",
   "zht": "基督徒在格里蒙上尉的率領下，從這片海岸登陸，去平定瓜薩台地（Mesas de Guaza）的一場叛亂。",
-  "bg": "На този бряг слизат християните, водени от капитан Гримон, за да потушат бунт в Месас де Гуаса.",
+  "bg": "На този бряг слезли християните, водени от капитан Гримон, за да потушат бунт в Месас де Гуаса.",
   "pl": "Na tym wybrzeżu wylądowali chrześcijanie pod wodzą kapitana Grimóna, by stłumić bunt w Mesas de Guaza.",
   "ro": "Pe această coastă au debarcat creștinii, conduși de căpitanul Grimón, ca să înăbușe o răscoală în Mesas de Guaza."
  },
  "h-nombre-los-cristianos/partes/2": {
   "es": "Y el lugar del desembarco se quedó con ese nombre: Los Cristianos.",
   "en": "And the landing place kept that name: Los Cristianos, “the Christians”.",
-  "fr": "Et le lieu du débarquement garda ce nom : Los Cristianos, «les chrétiens».",
+  "fr": "Et le lieu du débarquement garda ce nom : Los Cristianos, « les chrétiens ».",
   "de": "Und der Landeplatz behielt diesen Namen: Los Cristianos, „die Christen“.",
   "it": "E il luogo dello sbarco prese quel nome: Los Cristianos, «i cristiani».",
   "nl": "En de plek van de landing hield die naam: Los Cristianos, ‘de christenen’.",
   "zh": "登陆的地方从此就叫这个名字：洛斯克里斯蒂亚诺斯，意思是「基督徒们」。",
   "zht": "登陸的地方從此就叫這個名字：洛斯克里斯蒂亞諾斯，意思是「基督徒們」。",
-  "bg": "И мястото на слизането запазва това име: Лос Кристианос, „християните“.",
+  "bg": "И мястото на слизането запазило това име: Лос Кристианос, „християните“.",
   "pl": "A miejsce lądowania zachowało tę nazwę: Los Cristianos, czyli „chrześcijanie”.",
   "ro": "Iar locul debarcării a rămas cu acest nume: Los Cristianos, „creștinii”."
  },
@@ -262,7 +262,7 @@
  "h-temporal-1979/partes/2": {
   "es": "Los daños superaron los 130 millones de pesetas: para el Gobierno central, fue «catastrófico».",
   "en": "The damage exceeded 130 million pesetas: the central government called it “catastrophic”.",
-  "fr": "Les dégâts dépassèrent 130 millions de pesetas : pour le gouvernement central, ce fut «catastrophique».",
+  "fr": "Les dégâts dépassèrent 130 millions de pesetas : pour le gouvernement central, ce fut « catastrophique ».",
   "de": "Der Schaden lag über 130 Millionen Peseten: Für die Zentralregierung war es „katastrophal“.",
   "it": "I danni superarono i 130 milioni di pesetas: per il governo centrale fu «catastrofico».",
   "nl": "De schade bedroeg meer dan 130 miljoen peseta: voor de centrale regering was het ‘catastrofaal’.",
@@ -390,17 +390,17 @@
   "ro": "În 1798, Arona s-a despărțit de Vilaflor: primăria socotește acest an drept începutul istoriei sale."
  },
  "h-los-cristianos-arona/partes/2": {
-  "es": "Hoy Los Cristianos va tomando el relevo del pueblo de Arona como centro del sur: aquí están el Centro Cultural y los Juzgados de Arona.",
-  "en": "Today Los Cristianos is taking over from the town of Arona as the centre of the south: the Cultural Centre and the Arona courts are here.",
-  "fr": "Aujourd’hui, Los Cristianos prend peu à peu le relais du village d’Arona comme centre du sud : c’est ici que se trouvent le Centre culturel et le tribunal d’Arona.",
-  "de": "Heute löst Los Cristianos den Ort Arona als Zentrum des Südens nach und nach ab: Hier stehen das Kulturzentrum und das Gericht von Arona.",
-  "it": "Oggi Los Cristianos sta prendendo il posto del paese di Arona come centro del sud: qui si trovano il Centro culturale e il tribunale di Arona.",
-  "nl": "Vandaag neemt Los Cristianos de rol van het dorp Arona als centrum van het zuiden geleidelijk over: hier staan het Cultureel Centrum en de rechtbank van Arona.",
-  "zh": "如今，洛斯克里斯蒂亚诺斯正逐渐取代阿罗纳镇，成为南部的中心：阿罗纳的文化中心和法院都设在这里。",
-  "zht": "如今，洛斯克里斯蒂亞諾斯正逐漸取代阿羅納鎮，成為南部的中心：阿羅納的文化中心和法院都設在這裡。",
-  "bg": "Днес Лос Кристианос постепенно поема от градчето Арона ролята на център на юга: тук са Културният център и съдът на Арона.",
-  "pl": "Dziś Los Cristianos stopniowo przejmuje od miasteczka Arona rolę centrum południa: tu mieszczą się Centrum Kultury i sąd Arony.",
-  "ro": "Astăzi, Los Cristianos preia treptat de la orășelul Arona rolul de centru al sudului: aici se află Centrul Cultural și judecătoria din Arona."
+  "es": "Hoy Los Cristianos va tomando el relevo del pueblo de Arona como centro administrativo del sur: aquí están el Centro Cultural y los Juzgados de Arona.",
+  "en": "Today Los Cristianos is taking over from the town of Arona as the administrative centre of the south: the Cultural Centre and the Arona courts are here.",
+  "fr": "Aujourd’hui, Los Cristianos prend peu à peu le relais du village d’Arona comme centre administratif du sud : c’est ici que se trouvent le Centre culturel et le tribunal d’Arona.",
+  "de": "Heute löst Los Cristianos den Ort Arona als Verwaltungszentrum des Südens nach und nach ab: Hier stehen das Kulturzentrum und das Gericht von Arona.",
+  "it": "Oggi Los Cristianos sta prendendo il posto del paese di Arona come centro amministrativo del sud: qui si trovano il Centro culturale e il tribunale di Arona.",
+  "nl": "Vandaag neemt Los Cristianos de rol van het dorp Arona als bestuurlijk centrum van het zuiden geleidelijk over: hier staan het Cultureel Centrum en de rechtbank van Arona.",
+  "zh": "如今，洛斯克里斯蒂亚诺斯正逐渐取代阿罗纳镇，成为南部的行政中心：阿罗纳的文化中心和法院都设在这里。",
+  "zht": "如今，洛斯克里斯蒂亞諾斯正逐漸取代阿羅納鎮，成為南部的行政中心：阿羅納的文化中心和法院都設在這裡。",
+  "bg": "Днес Лос Кристианос постепенно поема от градчето Арона ролята на административен център на юга: тук са Културният център и съдът на Арона.",
+  "pl": "Dziś Los Cristianos stopniowo przejmuje od miasteczka Arona rolę centrum administracyjnego południa: tu mieszczą się Centrum Kultury i sąd Arony.",
+  "ro": "Astăzi, Los Cristianos preia treptat de la orășelul Arona rolul de centru administrativ al sudului: aici se află Centrul Cultural și judecătoria din Arona."
  },
  "h-los-cristianos-arona/pensar": {
   "es": "El pueblo de Arona está en lo alto y Los Cristianos, en la costa. ¿Por qué cree que el centro se ha ido acercando al mar?",
@@ -431,7 +431,7 @@
  "h-guayota/partes/0": {
   "es": "Los guanches llamaban al Teide Echeyde, que quiere decir «morada de Guayota, el Maligno».",
   "en": "The Guanches called Teide Echeyde, which means “home of Guayota, the Evil One”.",
-  "fr": "Les Guanches appelaient le Teide Echeyde, ce qui veut dire «demeure de Guayota, le Malin».",
+  "fr": "Les Guanches appelaient le Teide Echeyde, ce qui veut dire « demeure de Guayota, le Malin ».",
   "de": "Die Guanchen nannten den Teide Echeyde, das heißt „Wohnstatt Guayotas, des Bösen“.",
   "it": "I guanci chiamavano il Teide Echeyde, che significa «dimora di Guayota, il Maligno».",
   "nl": "De Guanchen noemden de Teide Echeyde, wat ‘woonplaats van Guayota, de Boze’ betekent.",
@@ -730,7 +730,7 @@
  "h-las-galletas/titulo": {
   "es": "Galletas que no son de comer",
   "en": "“Galletas” you can’t eat",
-  "fr": "Des «galletas» qui ne se mangent pas",
+  "fr": "Des « galletas » qui ne se mangent pas",
   "de": "„Galletas“, die man nicht essen kann",
   "it": "«Galletas» che non si mangiano",
   "nl": "‘Galletas’ die je niet kunt eten",
@@ -769,7 +769,7 @@
  "h-las-galletas/partes/2": {
   "es": "Para la Academia Canaria de la Lengua, lo más probable es que venga del portugués «calheta», una cala pequeña. Ningún documento lo une a las galletas de los barcos.",
   "en": "For the Canarian Academy of Language, it most likely comes from the Portuguese “calheta”, a small cove. No document links it to ship’s biscuits, “galletas” in Spanish.",
-  "fr": "Pour l’Académie canarienne de la langue, il vient très probablement du portugais «calheta», une petite crique. Aucun document ne le relie aux biscuits de mer, «galletas» en espagnol.",
+  "fr": "Pour l’Académie canarienne de la langue, il vient très probablement du portugais « calheta », une petite crique. Aucun document ne le relie aux biscuits de mer, « galletas » en espagnol.",
   "de": "Für die Kanarische Sprachakademie kommt er höchstwahrscheinlich vom portugiesischen „calheta“, einer kleinen Bucht. Kein Dokument verbindet ihn mit dem Schiffszwieback, auf Spanisch „galletas“.",
   "it": "Per l’Accademia canaria della lingua, con ogni probabilità viene dal portoghese «calheta», una piccola cala. Nessun documento lo collega alle gallette dei marinai, «galletas» in spagnolo.",
   "nl": "Volgens de Canarische Taalacademie komt hij waarschijnlijk van het Portugese ‘calheta’, een kleine inham. Geen enkel document verbindt hem met scheepsbeschuit, in het Spaans ‘galletas’.",
@@ -782,7 +782,7 @@
  "h-las-galletas/partes/3": {
   "es": "A su lado nació Ten-Bel, de «Tenerife» y «Bélgica»: la primera urbanización turística del sur.",
   "en": "Next to it, Ten-Bel was born, from “Tenerife” and “Bélgica” (Belgium): the first holiday resort in the south.",
-  "fr": "À côté naquit Ten-Bel, de «Tenerife» et «Bélgica» (Belgique) : le premier lotissement touristique du sud.",
+  "fr": "À côté naquit Ten-Bel, de « Tenerife » et « Bélgica » (Belgique) : le premier lotissement touristique du sud.",
   "de": "Daneben entstand Ten-Bel, aus „Tenerife“ und „Bélgica“ (Belgien): die erste Urlaubssiedlung des Südens.",
   "it": "Accanto nacque Ten-Bel, da «Tenerife» e «Bélgica» (Belgio): il primo villaggio turistico del sud.",
   "nl": "Ernaast ontstond Ten-Bel, van ‘Tenerife’ en ‘Bélgica’ (België): het eerste vakantieoord van het zuiden.",

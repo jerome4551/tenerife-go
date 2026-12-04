@@ -513,8 +513,9 @@ IGUAL_UI.it.push('{series} × {reps} con {kg} kg', '{series} con {kg} kg');
 /* «Antes y ahora» (los Juegos, 4 de diciembre de 2026): el credito de las fotos de Jerome, «Foto: Jérôme Bourgeois ·
    Tenerife Go», es el mismo en italiano, aleman, neerlandes y rumano, que dicen «Foto» como el castellano; y en
    polaco, lo que dice el lector de pantalla de cada tarjeta, «{tipo}: {pie}. Historia: {h}.», porque «historia» es la
-   palabra polaca */
-for (const L of ['it', 'de', 'nl', 'ro']) IGUAL_UI[L].push('Foto: Jérôme Bourgeois', 'Tenerife Go');
+   palabra polaca. Desde la verificación del 4-12-2026, el crédito lleva espacios duros («Tenerife\u00a0Go»), para
+   que no se corte «Go» solo en una línea */
+for (const L of ['it', 'de', 'nl', 'ro']) IGUAL_UI[L].push('Foto: Jérôme Bourgeois', 'Tenerife Go', 'Tenerife\u00a0Go');
 IGUAL_UI.pl.push('{tipo}: {pie}. Historia: {h}.');
 
 /* Los nombres de sitio no se declaran a mano: se sacan del propio catalogo.

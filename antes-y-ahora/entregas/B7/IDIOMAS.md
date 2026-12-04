@@ -79,3 +79,19 @@ que las historias explican («galletas», «malpaís», «calheta», «silos», 
 idioma («silos», «norias», «orientales», «puzzles»); en `tools/auditar_idioma.js`, los nombres enteros de cuatro sitios
 (Vilaflor de Chasna, Pirámides de Güímar, Playa de las Américas, San Cristóbal de La Laguna) y el crédito «Foto: Jérôme
 Bourgeois · Tenerife Go» en italiano, alemán, neerlandés y rumano.
+
+**En la verificación antes de mandarlo (4-12-2026)** se cambiaron cuatro frases, en los once idiomas, porque no decían
+exactamente lo que dice su fuente (el porqué, en la nota de cada historia en `historias-es.json` y en `B8/ENTREGA.md`):
+`h-rosario/partes/2` (hoy es el distrito Suroeste, no «dos distritos»; en los otros idiomas, con su nombre traducido:
+Southwest, Sud-Ouest, Südwest, Sud-Ovest, Zuidwest, 西南区, Югозападния район, Południowo-Zachodnia, Sud-Vest),
+`h-fasnia/partes/1` («poco después», no «semanas después»), `h-san-andres/partes/2` (entró en la Lista Roja, en pasado)
+y `h-los-cristianos-arona/partes/2` (centro **administrativo** del sur). Y en búlgaro, `h-nombre-los-cristianos/partes/1`
+y `/2` pasan al pasado del relato («слезли», «запазило»), como el resto de la historia. En polaco, `h-victoria/partes/0` decía
+«Później» («después») sin decir de qué: ahora, «Po pierwszej bitwie pod Acentejo…», como el castellano («Después de
+La Matanza…»).
+
+**El francés, sin cortes delante de «:»** (4-12-2026, visto en las capturas): `fuente/gen/fusionar_idiomas.py` pone
+un espacio que no se corta (U+00A0) delante de «:», «;», «?», «!» y «»» y detrás de «« », como ya hacía con las
+cifras. Los `idiomas-bN.json` siguen con espacios normales, para que se puedan editar a mano. Y el crédito de las
+fotos de Jerome (`poblacion_idiomas.py`) lleva espacios duros en «Bourgeois ·» y en «Tenerife Go», para que «Go» no
+se quede solo en una línea.

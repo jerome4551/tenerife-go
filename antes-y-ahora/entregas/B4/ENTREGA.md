@@ -43,10 +43,10 @@ es esa, buscar por la signatura en la BVPB.
 - **El castillo que está bajo la plaza** (`h-castillo`, hecho histórico): sin dudas abiertas.
 - **El cañón y el almirante** (`h-tigre`, leyenda): sin dudas abiertas.
 - **El teatro más antiguo de Canarias** (`h-guimera`, hecho histórico): Sin «triunfó en catalán»: la fuente del Ayuntamiento leída no lo dice.
-- **La torre rota** (`h-san-andres`, hecho histórico): Lo de los piratas (Turismo de Tenerife) solo se vio en el buscador: no entra.
+- **La torre rota** (`h-san-andres`, hecho histórico): Lo de los piratas (Turismo de Tenerife) solo se vio en el buscador: no entra. Verificación 4-12-2026: decía «Hoy está en la Lista Roja»; la fuente es de 2018 y desde 2023 hay un proyecto de rehabilitación. Ahora dice que entró en la lista por su abandono, que sigue siendo cierto. Corregido en los 11 idiomas.
 - **La ciudad que sirvió de modelo a América** (`h-laguna`, hecho histórico): sin dudas abiertas.
 - **El fantasma de Catalina** (`h-lercaro`, leyenda): Para todas las edades: no se cuenta cómo murió. La duda sobre si existió, del artículo de 2014 (citando al personal del museo).
-- **El día que El Rosario se hizo pequeño** (`h-rosario`, hecho histórico): sin dudas abiertas.
+- **El día que El Rosario se hizo pequeño** (`h-rosario`, hecho histórico): Verificación 4-12-2026: decía «son hoy dos distritos»; la fuente dice que en 1972 pasaron a ser los distritos Once y Doce y que hoy son el distrito Suroeste. Corregido en los 11 idiomas.
 - **Barcos en un pueblo sin mar** (`h-tegueste`, dato curioso): sin dudas abiertas.
 
 ## Lo que no se pudo, y las dudas

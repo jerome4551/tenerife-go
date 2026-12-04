@@ -52,6 +52,9 @@ for k, v in todo.items():
     for l in ('fr', 'bg', 'pl'):
         v[l] = re.sub(r'(\d) (\d{3})(?!\d)', '\\1\u00a0\\2', v[l])
         v[l] = re.sub(r'(\d) (\d{3})(?!\d)', '\\1\u00a0\\2', v[l])
+    # en francés, el espacio de delante de : ; ? ! » y el de detrás de « no se cortan (4-12-2026: a 320 px
+    # «: La Gomera…» empezaba línea)
+    v['fr'] = re.sub(r' ([:;?!»])', '\u00a0\\1', v['fr']).replace('« ', '«\u00a0')
     todo[k] = {l: v[l] for l in L11 if l in v}
 
 # las claves de las historias: todas deben estar

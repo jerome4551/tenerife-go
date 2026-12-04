@@ -68,7 +68,7 @@
   "titulo": {
    "es": "¿Pirámides?",
    "en": "Pyramids?",
-   "fr": "Des pyramides ?",
+   "fr": "Des pyramides ?",
    "de": "Pyramiden?",
    "it": "Piramidi?",
    "nl": "Piramides?",
@@ -83,7 +83,7 @@
     "texto": {
      "es": "En 1990, el explorador Thor Heyerdahl leyó en un periódico de Tenerife que en Güímar había «pirámides».",
      "en": "In 1990 the explorer Thor Heyerdahl read in a Tenerife newspaper that there were “pyramids” in Güímar.",
-     "fr": "En 1990, l’explorateur Thor Heyerdahl lut dans un journal de Tenerife qu’il y avait des «pyramides» à Güímar.",
+     "fr": "En 1990, l’explorateur Thor Heyerdahl lut dans un journal de Tenerife qu’il y avait des « pyramides » à Güímar.",
      "de": "1990 las der Forscher Thor Heyerdahl in einer Zeitung auf Teneriffa, dass es in Güímar „Pyramiden“ gebe.",
      "it": "Nel 1990 l’esploratore Thor Heyerdahl lesse in un giornale di Tenerife che a Güímar c’erano delle «piramidi».",
      "nl": "In 1990 las ontdekkingsreiziger Thor Heyerdahl in een krant op Tenerife dat er in Güímar ‘piramides’ stonden.",
@@ -125,7 +125,7 @@
     "texto": {
      "es": "Pero la Universidad de La Laguna excavó entre 1991 y 1998: debajo de ellas había cerámica del siglo XIX.",
      "en": "But the University of La Laguna excavated between 1991 and 1998: underneath them was 19th-century pottery.",
-     "fr": "Mais l’université de La Laguna fouilla le site entre 1991 et 1998 : sous elles, il y avait de la céramique du XIXe siècle.",
+     "fr": "Mais l’université de La Laguna fouilla le site entre 1991 et 1998 : sous elles, il y avait de la céramique du XIXe siècle.",
      "de": "Doch die Universität La Laguna grub zwischen 1991 und 1998: Darunter lag Keramik aus dem 19. Jahrhundert.",
      "it": "Ma l’Università di La Laguna scavò tra il 1991 e il 1998: sotto c’era ceramica del XIX secolo.",
      "nl": "Maar de Universiteit van La Laguna deed er tussen 1991 en 1998 opgravingen: eronder lag aardewerk uit de 19e eeuw.",
@@ -146,7 +146,7 @@
     "texto": {
      "es": "Y unos papeles de notaría lo confirman: se hicieron entre 1854 y 1872, con las piedras que los agricultores quitaban de los campos.",
      "en": "And notary’s papers confirm it: they were built between 1854 and 1872, with the stones farmers cleared from their fields.",
-     "fr": "Et des actes notariés le confirment : elles furent bâties entre 1854 et 1872, avec les pierres que les agriculteurs retiraient des champs.",
+     "fr": "Et des actes notariés le confirment : elles furent bâties entre 1854 et 1872, avec les pierres que les agriculteurs retiraient des champs.",
      "de": "Und Notarsunterlagen bestätigen es: Sie entstanden zwischen 1854 und 1872 aus den Steinen, die Bauern von ihren Feldern räumten.",
      "it": "E alcuni atti notarili lo confermano: furono fatte tra il 1854 e il 1872, con le pietre che i contadini toglievano dai campi.",
      "nl": "En notariële akten bevestigen het: ze werden tussen 1854 en 1872 gemaakt met de stenen die boeren van hun akkers haalden.",
@@ -167,7 +167,7 @@
   "pensar": {
    "es": "¿Pirámides antiguas o piedras de los agricultores? ¿Qué pruebas pediría usted para decidir?",
    "en": "Ancient pyramids or farmers’ stones? What evidence would you ask for to decide?",
-   "fr": "Pyramides antiques ou pierres d’agriculteurs ? Quelles preuves demanderiez-vous pour trancher ?",
+   "fr": "Pyramides antiques ou pierres d’agriculteurs ? Quelles preuves demanderiez-vous pour trancher ?",
    "de": "Alte Pyramiden oder Steine von Bauern? Welche Beweise würden Sie verlangen, um zu entscheiden?",
    "it": "Piramidi antiche o pietre dei contadini? Quali prove chiederebbe per decidere?",
    "nl": "Oude piramides of stenen van boeren? Welk bewijs zou u vragen om te beslissen?",
@@ -206,7 +206,7 @@
   "frase": {
    "es": "En el censo de 1981 se contaron en Güímar 13.485 personas; según el padrón de 2026, hoy viven 22.121.",
    "en": "The 1981 census counted 13,485 people in Güímar; according to the 2026 municipal register, 22,121 live there today.",
-   "fr": "Le recensement de 1981 a compté 13 485 personnes à Güímar ; selon le registre municipal de 2026, 22 121 y vivent aujourd’hui.",
+   "fr": "Le recensement de 1981 a compté 13 485 personnes à Güímar ; selon le registre municipal de 2026, 22 121 y vivent aujourd’hui.",
    "de": "Bei der Volkszählung von 1981 wurden in Güímar 13.485 Menschen gezählt; laut Melderegister von 2026 leben dort heute 22.121.",
    "it": "Nel censimento del 1981 a Güímar si contarono 13.485 persone; secondo l’anagrafe del 2026, oggi ci vivono 22.121.",
    "nl": "Bij de volkstelling van 1981 werden in Güímar 13.485 mensen geteld; volgens het bevolkingsregister van 2026 wonen er nu 22.121.",
@@ -219,7 +219,7 @@
   "nota": {
    "es": "El censo contaba a quien pasó allí la noche del censo, también a los visitantes; el padrón cuenta a quien vive allí.",
    "en": "The census counted everyone who spent census night there, visitors included; the municipal register counts the people who live there.",
-   "fr": "Le recensement comptait ceux qui avaient passé la nuit du recensement sur place, visiteurs compris ; le registre municipal compte ceux qui y vivent.",
+   "fr": "Le recensement comptait ceux qui avaient passé la nuit du recensement sur place, visiteurs compris ; le registre municipal compte ceux qui y vivent.",
    "de": "Die Volkszählung erfasste alle, die in der Zählnacht dort übernachteten, auch Besucher; das Einwohnerregister zählt, wer dort wohnt.",
    "it": "Il censimento contava chi aveva passato lì la notte del censimento, visitatori compresi; l’anagrafe conta chi ci vive.",
    "nl": "De volkstelling telde iedereen die er de nacht van de telling doorbracht, ook bezoekers; het bevolkingsregister telt wie er woont.",

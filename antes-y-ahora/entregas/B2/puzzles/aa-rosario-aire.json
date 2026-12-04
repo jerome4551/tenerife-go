@@ -123,17 +123,17 @@
    },
    {
     "texto": {
-     "es": "Aquellas tierras son hoy dos distritos de Santa Cruz.",
-     "en": "Those lands are now two districts of Santa Cruz.",
-     "fr": "Ces terres forment aujourd’hui deux districts de Santa Cruz.",
-     "de": "Diese Gebiete sind heute zwei Stadtbezirke von Santa Cruz.",
-     "it": "Quelle terre sono oggi due distretti di Santa Cruz.",
-     "nl": "Die gronden zijn nu twee stadsdelen van Santa Cruz.",
-     "zh": "那片土地如今是圣克鲁斯的两个区。",
-     "zht": "那片土地如今是聖克魯斯的兩個區。",
-     "bg": "Днес тези земи са два района на Санта Крус.",
-     "pl": "Te ziemie są dziś dwiema dzielnicami Santa Cruz.",
-     "ro": "Acele pământuri sunt astăzi două districte ale orașului Santa Cruz."
+     "es": "Aquellas tierras son hoy el distrito Suroeste de Santa Cruz.",
+     "en": "Those lands now form the Southwest district of Santa Cruz.",
+     "fr": "Ces terres forment aujourd’hui le district Sud-Ouest de Santa Cruz.",
+     "de": "Diese Gebiete bilden heute den Stadtbezirk Südwest von Santa Cruz.",
+     "it": "Quelle terre oggi formano il distretto Sud-Ovest di Santa Cruz.",
+     "nl": "Die gronden vormen nu het stadsdeel Zuidwest van Santa Cruz.",
+     "zh": "那片土地如今是圣克鲁斯的西南区。",
+     "zht": "那片土地如今是聖克魯斯的西南區。",
+     "bg": "Днес тези земи образуват Югозападния район на Санта Крус.",
+     "pl": "Te ziemie tworzą dziś dzielnicę Południowo-Zachodnią Santa Cruz.",
+     "ro": "Acele pământuri formează astăzi districtul Sud-Vest al orașului Santa Cruz."
     },
     "fuentes": [
      {
@@ -167,7 +167,7 @@
   "pensar": {
    "es": "¿Qué cree que cambia para una familia que, sin mudarse, pasa a vivir en otro municipio?",
    "en": "What do you think changes for a family that, without moving house, ends up living in another municipality?",
-   "fr": "Qu’est-ce qui change, à votre avis, pour une famille qui, sans déménager, se retrouve dans une autre commune ?",
+   "fr": "Qu’est-ce qui change, à votre avis, pour une famille qui, sans déménager, se retrouve dans une autre commune ?",
    "de": "Was ändert sich wohl für eine Familie, die ohne Umzug plötzlich in einer anderen Gemeinde wohnt?",
    "it": "Che cosa crede che cambi per una famiglia che, senza traslocare, si ritrova a vivere in un altro comune?",
    "nl": "Wat verandert er volgens u voor een gezin dat, zonder te verhuizen, ineens in een andere gemeente woont?",
@@ -181,7 +181,8 @@
   "leida": "2026-12-04",
   "en_el_prototipo": false,
   "pensar_estado": "propuesta: Jerome la ve antes de integrarla (B8, apartado 2)",
-  "idiomas": "traducida por el chat a mano el 4-12-2026; sin leer por un nativo (IDIOMAS.md)"
+  "idiomas": "traducida por el chat a mano el 4-12-2026; sin leer por un nativo (IDIOMAS.md)",
+  "notas": "Verificación 4-12-2026: decía «son hoy dos distritos»; la fuente dice que en 1972 pasaron a ser los distritos Once y Doce y que hoy son el distrito Suroeste. Corregido en los 11 idiomas."
  },
  "historia_bloque": "B4",
  "poblacion": {
@@ -206,7 +207,7 @@
   "frase": {
    "es": "En el censo de 1981 se contaron en El Rosario 5.570 personas; según el padrón de 2026, hoy viven 18.124.",
    "en": "The 1981 census counted 5,570 people in El Rosario; according to the 2026 municipal register, 18,124 live there today.",
-   "fr": "Le recensement de 1981 a compté 5 570 personnes à El Rosario ; selon le registre municipal de 2026, 18 124 y vivent aujourd’hui.",
+   "fr": "Le recensement de 1981 a compté 5 570 personnes à El Rosario ; selon le registre municipal de 2026, 18 124 y vivent aujourd’hui.",
    "de": "Bei der Volkszählung von 1981 wurden in El Rosario 5.570 Menschen gezählt; laut Melderegister von 2026 leben dort heute 18.124.",
    "it": "Nel censimento del 1981 ad El Rosario si contarono 5.570 persone; secondo l’anagrafe del 2026, oggi ci vivono 18.124.",
    "nl": "Bij de volkstelling van 1981 werden in El Rosario 5.570 mensen geteld; volgens het bevolkingsregister van 2026 wonen er nu 18.124.",
@@ -219,7 +220,7 @@
   "nota": {
    "es": "El censo contaba a quien pasó allí la noche del censo, también a los visitantes; el padrón cuenta a quien vive allí.",
    "en": "The census counted everyone who spent census night there, visitors included; the municipal register counts the people who live there.",
-   "fr": "Le recensement comptait ceux qui avaient passé la nuit du recensement sur place, visiteurs compris ; le registre municipal compte ceux qui y vivent.",
+   "fr": "Le recensement comptait ceux qui avaient passé la nuit du recensement sur place, visiteurs compris ; le registre municipal compte ceux qui y vivent.",
    "de": "Die Volkszählung erfasste alle, die in der Zählnacht dort übernachteten, auch Besucher; das Einwohnerregister zählt, wer dort wohnt.",
    "it": "Il censimento contava chi aveva passato lì la notte del censimento, visitatori compresi; l’anagrafe conta chi ci vive.",
    "nl": "De volkstelling telde iedereen die er de nacht van de telling doorbracht, ook bezoekers; het bevolkingsregister telt wie er woont.",

@@ -670,7 +670,7 @@ function trozosCastellano(tablas, L) {
     ok(!await p.evaluate(() => caches.open('tgo-juegos-fotos').then(c => c.match('juegos/fotos/vieja.00000000.jpg')).then(Boolean)), 'una foto que ya no esta en los datos se va del cache');
     await p.tap('button[data-zona="los-cristianos"]');
     await p.waitForFunction(() => { const b = document.querySelector('button[data-zona="los-cristianos"]'); return b && b.classList.contains('listo'); }, null, { timeout: 15000 }).catch(() => {});
-    ok(/lista para jugar sin conexión/.test(await texto(p, 'button[data-zona="los-cristianos"]')), '«Descargar Los Cristianos»: las fotos de la zona, listas para jugar sin conexion', await texto(p, 'button[data-zona="los-cristianos"]'));
+    ok(/ya se puede jugar sin conexión/.test(await texto(p, 'button[data-zona="los-cristianos"]')), '«Descargar Los Cristianos»: las fotos de la zona, listas para jugar sin conexion', await texto(p, 'button[data-zona="los-cristianos"]'));
     const n = await p.evaluate(() => caches.open('tgo-juegos-fotos').then(c => c.keys()).then(k => k.length));
     ok(n === 6, 'las seis (tres fotos y sus miniaturas), en su cache', n);
     await p.evaluate(() => TG_JUEGOS.cerrar()); await p.waitForTimeout(600);
@@ -679,7 +679,9 @@ function trozosCastellano(tablas, L) {
     await p.evaluate(() => abrirJuegos());
     await p.waitForFunction(() => window.TG_JUEGOS && TG_JUEGOS.abierto() && document.getElementById('juegos-jugar'), null, { timeout: 10000 }).catch(() => {});
     ok(await p.evaluate(() => !!(window.TG_JUEGOS && TG_JUEGOS.abierto() && document.getElementById('juegos-jugar'))), 'sin red, el salon abre de la cache');
-    ok(/lista para jugar sin conexión/.test(await texto(p, 'button[data-zona="los-cristianos"]') || ''), 'y sabe que la zona ya esta descargada');
+    // El salón mira la caché después de pintarse (es asíncrono): con la máquina cargada, el texto llega un poco después.
+    await p.waitForFunction(() => { const b = document.querySelector('button[data-zona="los-cristianos"]'); return b && b.classList.contains('listo'); }, null, { timeout: 15000 }).catch(() => {});
+    ok(/ya se puede jugar sin conexión/.test(await texto(p, 'button[data-zona="los-cristianos"]') || ''), 'y sabe que la zona ya esta descargada', await texto(p, 'button[data-zona="los-cristianos"]'));
     await jugar(p); await tocarFoto(p, 'aa-los-cristianos-cardones-hoy');
     ok(await p.evaluate(() => TG_PUZZLE._prueba.PZ.fuente.width > 100), 'y se juega con la foto de la cache');
     await resolver(p); await leerHistoria(p);

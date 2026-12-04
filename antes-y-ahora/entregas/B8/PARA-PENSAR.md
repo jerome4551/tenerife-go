@@ -4,6 +4,10 @@ B8 · 4 de diciembre de 2026. La regla (`B8-LA-APP.md`, 2): «Para pensar» es n
 
 Sale al final de la historia, después de sus fuentes, en un recuadro propio («PARA PENSAR»).
 
+**Lo que dijo Jerome (4-12-2026)**: sí a los tres del apartado 1 (sus fotos de Los Cristianos). Los del apartado 2 salen
+también con la J1, que espera a las parejas aéreas: si quiere cambiar alguno, se cambia antes de publicarla. Los de los
+apartados 3 y 4, cuando lleguen sus fotos.
+
 ## 1 · Los que salen ya, con las tres fotos de Los Cristianos (J1)
 
 | Foto | Historia | Para pensar |

@@ -39,7 +39,7 @@ es esa, buscar por la signatura en la BVPB.
 - **¿Pirámides?** (`h-piramides`, dato curioso): sin dudas abiertas.
 - **La Virgen de la playa** (`h-candelaria`, leyenda): sin dudas abiertas.
 - **El hospital que nunca se usó** (`h-abades`, hecho histórico): Para todas las edades: sin detalles de la enfermedad. Las ruinas son peligrosas (munición y alambre, según la fuente): el juego no invita a entrar.
-- **Cuatro volcanes en año y medio** (`h-fasnia`, hecho histórico): sin dudas abiertas.
+- **Cuatro volcanes en año y medio** (`h-fasnia`, hecho histórico): Verificación 4-12-2026: decía «semanas después»; Siete Fuentes empezó el 31-12-1704 y Fasnia el 5-1-1705 (Smithsonian GVP, Volkiblog). «Poco después» vale para las dos cronologías. Corregido en los 11 idiomas.
 - **La lava que separó dos pueblos** (`h-arafo`, hecho histórico): Con calma, como historia: la fuente habla de víctimas por el pánico; no se cuenta.
 - **El pueblo que nació de una ermita** (`h-san-miguel`, hecho histórico): sin dudas abiertas.
 - **Una casa con castillo** (`h-casa-fuerte`, hecho histórico): sin dudas abiertas.

@@ -36,7 +36,7 @@ cuando se sabe, enlace al visor, crédito); «su foto» con sus dos zonas (Los C
 - **Cardones y tuneras** (`h-cardones`, dato curioso): sin dudas abiertas.
 - **El temporal de 1979** (`h-temporal-1979`, hecho histórico): El artículo da dos fechas que no casan (agosto y enero): se dice solo el año. El «Para pensar» dice 1982: si el fotograma elegido es otro año, se cambia.
 - **De caserío a ciudad** (`h-caserio-ciudad`, hecho histórico): Pendiente: la fuente primaria (el diccionario de Pedro de Olive, 1865) no se ha encontrado en línea el 4-12-2026.
-- **Los Cristianos y Arona** (`h-los-cristianos-arona`, hecho histórico): sin dudas abiertas.
+- **Los Cristianos y Arona** (`h-los-cristianos-arona`, hecho histórico): Verificación 4-12-2026: la fuente dice «administrative centre of the south»; el texto decía solo «centro del sur» y ahora dice «centro administrativo del sur». La etiqueta de la fuente ya no dice «cita a Pedro de Olive»: Olive solo se cita allí para una descripción del siglo XIX, no para esta frase. Corregido en los 11 idiomas.
 - **Guayota, el demonio del Teide** (`h-guayota`, leyenda): Respecto al prototipo, solo se añade «Cuenta la leyenda que» en la parte 2, para que se lea como leyenda.
 - **El despegue del sur** (`h-despegue-sur`, hecho histórico): La fecha del primer hotel (el Gran Tinerfe) no casa entre los dos artículos (1972 y 1975): no se da.
 - **Los suecos que vinieron al sol** (`h-suecos`, dato curioso): sin dudas abiertas.

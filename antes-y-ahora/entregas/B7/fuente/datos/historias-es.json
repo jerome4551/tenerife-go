@@ -48,9 +48,10 @@
   "partes": [
    {"texto": "Los Cristianos pertenece al municipio de Arona.", "fuentes": ["wikipedia-los-cristianos"]},
    {"texto": "En 1798, Arona se separó de Vilaflor: el Ayuntamiento lo cuenta como el comienzo de su historia.", "fuentes": ["arona-bic"]},
-   {"texto": "Hoy Los Cristianos va tomando el relevo del pueblo de Arona como centro del sur: aquí están el Centro Cultural y los Juzgados de Arona.", "fuentes": ["wikipedia-los-cristianos"]}],
+   {"texto": "Hoy Los Cristianos va tomando el relevo del pueblo de Arona como centro administrativo del sur: aquí están el Centro Cultural y los Juzgados de Arona.", "fuentes": ["wikipedia-los-cristianos"]}],
   "pensar": "El pueblo de Arona está en lo alto y Los Cristianos, en la costa. ¿Por qué cree que el centro se ha ido acercando al mar?",
-  "estado": "escrita en el prototipo (fuentes leídas el 2-12-2026)"},
+  "estado": "escrita en el prototipo (fuentes leídas el 2-12-2026)",
+  "notas": "Verificación 4-12-2026: la fuente dice «administrative centre of the south»; el texto decía solo «centro del sur» y ahora dice «centro administrativo del sur». La etiqueta de la fuente ya no dice «cita a Pedro de Olive»: Olive solo se cita allí para una descripción del siglo XIX, no para esta frase. Corregido en los 11 idiomas."},
 
  "h-guayota": {"bloque": "B1", "clase": "leyenda", "titulo": "Guayota, el demonio del Teide",
   "partes": [
@@ -249,10 +250,10 @@
   "partes": [
    {"texto": "La torre de San Andrés se hizo para defender esta costa.", "fuentes": ["da-2018-san-andres"]},
    {"texto": "En 1894, una avenida de agua del barranco la rompió, y no se volvió a levantar.", "fuentes": ["da-2018-san-andres"]},
-   {"texto": "Hoy está en la Lista Roja del Patrimonio, por su abandono.", "fuentes": ["da-2018-san-andres"]}],
+   {"texto": "Por su abandono, entró en la Lista Roja del Patrimonio.", "fuentes": ["da-2018-san-andres"]}],
   "pensar": "Esta postal es de después de 1894. ¿Sale la torre entera, o ya rota?",
   "estado": "leída en sus fuentes (4-12-2026)",
-  "notas": "Lo de los piratas (Turismo de Tenerife) solo se vio en el buscador: no entra."},
+  "notas": "Lo de los piratas (Turismo de Tenerife) solo se vio en el buscador: no entra. Verificación 4-12-2026: decía «Hoy está en la Lista Roja»; la fuente es de 2018 y desde 2023 hay un proyecto de rehabilitación. Ahora dice que entró en la lista por su abandono, que sigue siendo cierto. Corregido en los 11 idiomas."},
 
  "h-laguna": {"bloque": "B4", "clase": "hecho", "titulo": "La ciudad que sirvió de modelo a América",
   "partes": [
@@ -277,10 +278,11 @@
   "partes": [
    {"texto": "En 1972, El Rosario cedió a Santa Cruz una gran parte de su territorio.", "fuentes": ["rtvc-2022-rosario"]},
    {"texto": "Unos 11.000 vecinos amanecieron en otro municipio.", "fuentes": ["rtvc-2022-rosario"]},
-   {"texto": "Aquellas tierras son hoy dos distritos de Santa Cruz.", "fuentes": ["rtvc-2022-rosario"]},
+   {"texto": "Aquellas tierras son hoy el distrito Suroeste de Santa Cruz.", "fuentes": ["rtvc-2022-rosario"]},
    {"texto": "Por eso el censo de El Rosario bajó de 15.783 personas en 1970 a 5.570 en 1981.", "fuentes": ["ine-3071"]}],
   "pensar": "¿Qué cree que cambia para una familia que, sin mudarse, pasa a vivir en otro municipio?",
-  "estado": "leída en sus fuentes (4-12-2026)"},
+  "estado": "leída en sus fuentes (4-12-2026)",
+  "notas": "Verificación 4-12-2026: decía «son hoy dos distritos»; la fuente dice que en 1972 pasaron a ser los distritos Once y Doce y que hoy son el distrito Suroeste. Corregido en los 11 idiomas."},
 
  "h-tegueste": {"bloque": "B4", "clase": "dato", "titulo": "Barcos en un pueblo sin mar",
   "partes": [
@@ -414,10 +416,11 @@
  "h-fasnia": {"bloque": "B6", "clase": "hecho", "titulo": "Cuatro volcanes en año y medio",
   "partes": [
    {"texto": "Entre finales de 1704 y 1705 hubo en el sur de Tenerife tres erupciones seguidas: Siete Fuentes, Fasnia y Arafo.", "fuentes": ["da-2026-arafo"]},
-   {"texto": "El volcán de Fasnia fue el segundo de la cadena, semanas después del de Siete Fuentes.", "fuentes": ["da-2026-arafo"]},
+   {"texto": "El volcán de Fasnia fue el segundo de la cadena, poco después del de Siete Fuentes.", "fuentes": ["da-2026-arafo"]},
    {"texto": "Y en 1706 llegaría el cuarto: el de Garachico, en el norte.", "fuentes": ["da-2026-arafo"]}],
   "pensar": "En año y medio hubo cuatro volcanes en la isla. ¿Cómo cree que lo vivieron los vecinos?",
-  "estado": "leída en sus fuentes (4-12-2026)"},
+  "estado": "leída en sus fuentes (4-12-2026)",
+  "notas": "Verificación 4-12-2026: decía «semanas después»; Siete Fuentes empezó el 31-12-1704 y Fasnia el 5-1-1705 (Smithsonian GVP, Volkiblog). «Poco después» vale para las dos cronologías. Corregido en los 11 idiomas."},
 
  "h-arafo": {"bloque": "B6", "clase": "hecho", "titulo": "La lava que separó dos pueblos",
   "partes": [

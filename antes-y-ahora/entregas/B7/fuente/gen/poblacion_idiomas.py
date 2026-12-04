@@ -105,7 +105,7 @@ json.dump(salida, open(os.path.join(DATOS, 'poblacion-idiomas.json'), 'w', encod
 # ---------- créditos ----------
 FOTO = {'es': 'Foto', 'en': 'Photo', 'fr': 'Photo', 'de': 'Foto', 'it': 'Foto', 'nl': 'Foto', 'zh': '摄影',
         'zht': '攝影', 'bg': 'Снимка', 'pl': 'Zdjęcie', 'ro': 'Foto'}
-DOS_PUNTOS = {l: (' : ' if l == 'fr' else ('：' if l in ('zh', 'zht') else ': ')) for l in FOTO}
+DOS_PUNTOS = {l: ('\u00a0: ' if l == 'fr' else ('：' if l in ('zh', 'zht') else ': ')) for l in FOTO}
 MODIF = {'es': 'modificada', 'en': 'modified', 'fr': 'modifiée', 'de': 'bearbeitet', 'it': 'modificata', 'nl': 'bewerkt',
          'zh': '已修改', 'zht': '已修改', 'bg': 'обработена', 'pl': 'zmodyfikowane', 'ro': 'modificată'}
 FECHAS = {
@@ -144,7 +144,9 @@ def credito_bvpb(autor, fecha):
 
 
 def credito_jerome():
-    return {l: FOTO[l] + DOS_PUNTOS[l] + 'Jérôme Bourgeois · Tenerife Go' for l in L11}
+    # con espacios duros: a 320 px se cortaba «… Tenerife» / «Go» (4-12-2026); así se corta «… Bourgeois ·» /
+    # «Tenerife Go»
+    return {l: FOTO[l] + DOS_PUNTOS[l] + 'Jérôme Bourgeois\u00a0· Tenerife\u00a0Go' for l in L11}
 
 
 def fecha_mostrar(f):
