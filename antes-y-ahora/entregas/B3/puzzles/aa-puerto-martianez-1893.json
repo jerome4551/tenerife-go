@@ -1,0 +1,195 @@
+{
+ "id": "aa-puerto-martianez-1893",
+ "bloque": "B3",
+ "municipio": "Puerto de la Cruz",
+ "ine": "38028",
+ "nucleo": null,
+ "ficha_app": "lago-martianez",
+ "coordenadas": [
+  28.4188,
+  -16.5443
+ ],
+ "tipo": "antigua",
+ "etapa": "J5",
+ "antigua": {
+  "fuente": "BVPB (copia digital de la colección José A. Pérez Cruz, FEDAC)",
+  "autorizacion": "../../../fotos-autorizaciones/README.md (1.2)",
+  "signatura": "1659",
+  "titulo": "MARTIÁNEZ",
+  "fecha": "1893",
+  "fecha_mostrar": {
+   "es": "1893",
+   "en": "1893",
+   "fr": "1893",
+   "de": "1893",
+   "it": "1893",
+   "nl": "1893",
+   "zh": "1893",
+   "zht": "1893",
+   "bg": "1893",
+   "pl": "1893",
+   "ro": "1893"
+  },
+  "autor": "Carl Norman (1861–1936)",
+  "editor": null,
+  "ficha": "https://bvpb.mcu.es/es/consulta/registro.do?id=495109",
+  "ficha_estado": "495109 (prevista)",
+  "regla": "autor muerto antes de 1946",
+  "licencia": "CC BY 4.0",
+  "licencia_texto": "La copia digital se distribuye bajo licencia Attribution 4.0 International (CC BY 4.0)",
+  "licencia_leida": null,
+  "credito": {
+   "es": "Carl Norman, 1893 · Biblioteca Virtual de Patrimonio Bibliográfico · CC BY 4.0 · modificada",
+   "en": "Carl Norman, 1893 · Biblioteca Virtual de Patrimonio Bibliográfico · CC BY 4.0 · modified",
+   "fr": "Carl Norman, 1893 · Biblioteca Virtual de Patrimonio Bibliográfico · CC BY 4.0 · modifiée",
+   "de": "Carl Norman, 1893 · Biblioteca Virtual de Patrimonio Bibliográfico · CC BY 4.0 · bearbeitet",
+   "it": "Carl Norman, 1893 · Biblioteca Virtual de Patrimonio Bibliográfico · CC BY 4.0 · modificata",
+   "nl": "Carl Norman, 1893 · Biblioteca Virtual de Patrimonio Bibliográfico · CC BY 4.0 · bewerkt",
+   "zh": "Carl Norman, 1893 · Biblioteca Virtual de Patrimonio Bibliográfico · CC BY 4.0 · 已修改",
+   "zht": "Carl Norman, 1893 · Biblioteca Virtual de Patrimonio Bibliográfico · CC BY 4.0 · 已修改",
+   "bg": "Carl Norman, 1893 · Biblioteca Virtual de Patrimonio Bibliográfico · CC BY 4.0 · обработена",
+   "pl": "Carl Norman, 1893 · Biblioteca Virtual de Patrimonio Bibliográfico · CC BY 4.0 · zmodyfikowane",
+   "ro": "Carl Norman, 1893 · Biblioteca Virtual de Patrimonio Bibliográfico · CC BY 4.0 · modificată"
+  },
+  "credito_estado": "propuesto: se confirma con la ficha al bajarla",
+  "original": null,
+  "fichero": null,
+  "sha256": null,
+  "estado": "falta bajarla: la BVPB no deja que un programa lea sus fichas; Jerome abre la ficha en el móvil, comprueba la signatura y el título, baja el PDF y lo manda (DESCARGAS.md)"
+ },
+ "hoy": {
+  "fuente": "pendiente: la hace Jerome desde el mismo sitio",
+  "fichero": null
+ },
+ "historia": {
+  "id": "h-martianez",
+  "clase": "hecho",
+  "titulo": {
+   "es": "De las rocas al lago",
+   "en": "From rocks to lake",
+   "fr": "Des rochers au lac",
+   "de": "Von den Felsen zum See",
+   "it": "Dalle rocce al lago",
+   "nl": "Van rotsen tot meer",
+   "zh": "从礁石到湖泊",
+   "zht": "從礁石到湖泊",
+   "bg": "От скалите до езерото",
+   "pl": "Od skał do jeziora",
+   "ro": "De la stânci la lac"
+  },
+  "partes": [
+   {
+    "texto": {
+     "es": "Donde hoy está el Lago, en los llanos de Martiánez, había charcos naturales entre las rocas.",
+     "en": "Where the Lago (“lake”) stands today, on the Martiánez flats, there were natural rock pools.",
+     "fr": "Là où se trouve aujourd’hui le Lago (le «lac»), sur les plaines de Martiánez, il y avait des bassins naturels entre les rochers.",
+     "de": "Wo heute der Lago („See“) liegt, auf der Ebene von Martiánez, gab es natürliche Felsbecken.",
+     "it": "Dove oggi c’è il Lago, nella piana di Martiánez, c’erano pozze naturali tra le rocce.",
+     "nl": "Waar nu het Lago (‘meer’) ligt, op de vlakte van Martiánez, lagen natuurlijke poelen tussen de rotsen.",
+     "zh": "如今马蒂亚内斯湖所在的马蒂亚内斯平地上，过去是礁石间的天然水洼。",
+     "zht": "如今馬蒂亞內斯湖所在的馬蒂亞內斯平地上，過去是礁石間的天然水窪。",
+     "bg": "Там, където днес е Лаго („Езерото“), на равнината Мартианес, имало естествени вирове между скалите.",
+     "pl": "Tam, gdzie dziś jest Lago („jezioro”), na równinie Martiánez, były naturalne baseny wśród skał.",
+     "ro": "Acolo unde azi se află Lago („lacul”), pe câmpia Martiánez, erau bălți naturale printre stânci."
+    },
+    "fuentes": [
+     {
+      "nombre": "Wikipedia (en), Lago Martiánez",
+      "url": "https://en.wikipedia.org/wiki/Lago_Marti%C3%A1nez"
+     }
+    ]
+   },
+   {
+    "texto": {
+     "es": "César Manrique lo diseñó con piedra volcánica.",
+     "en": "César Manrique designed it using volcanic stone.",
+     "fr": "César Manrique le dessina avec de la pierre volcanique.",
+     "de": "César Manrique entwarf ihn mit Vulkangestein.",
+     "it": "César Manrique lo progettò con pietra vulcanica.",
+     "nl": "César Manrique ontwierp het met vulkanisch gesteente.",
+     "zh": "塞萨尔·曼里克用火山石设计了它。",
+     "zht": "塞薩爾·曼里克用火山石設計了它。",
+     "bg": "Сесар Манрике го проектирал с вулканичен камък.",
+     "pl": "César Manrique zaprojektował go z kamienia wulkanicznego.",
+     "ro": "César Manrique l-a proiectat cu piatră vulcanică."
+    },
+    "fuentes": [
+     {
+      "nombre": "Wikipedia (en), Lago Martiánez",
+      "url": "https://en.wikipedia.org/wiki/Lago_Marti%C3%A1nez"
+     },
+     {
+      "nombre": "Diario de Avisos, I. Sánchez, «César Manrique y el Puerto de la Cruz» (01-06-2019)",
+      "url": "https://diariodeavisos.elespanol.com/2019/06/cesar-manrique-y-el-puerto-de-la-cruz/"
+     }
+    ]
+   },
+   {
+    "texto": {
+     "es": "El 19 de abril de 1975 le enseñó la maqueta al ministro de Información y Turismo.",
+     "en": "On 19 April 1975 he showed the model to the Minister of Information and Tourism.",
+     "fr": "Le 19 avril 1975, il présenta la maquette au ministre de l’Information et du Tourisme.",
+     "de": "Am 19. April 1975 zeigte er das Modell dem Minister für Information und Tourismus.",
+     "it": "Il 19 aprile 1975 mostrò il plastico al ministro dell’Informazione e del Turismo.",
+     "nl": "Op 19 april 1975 liet hij de maquette zien aan de minister van Informatie en Toerisme.",
+     "zh": "1975年4月19日，他向西班牙新闻与旅游部长展示了模型。",
+     "zht": "1975年4月19日，他向西班牙新聞與旅遊部長展示了模型。",
+     "bg": "На 19 април 1975 г. той показал макета на министъра на информацията и туризма.",
+     "pl": "19 kwietnia 1975 roku pokazał makietę ministrowi informacji i turystyki.",
+     "ro": "Pe 19 aprilie 1975 i-a arătat macheta ministrului informațiilor și turismului."
+    },
+    "fuentes": [
+     {
+      "nombre": "Fundación César Manrique, archivo «Obra con César Manrique», Amigó y Olcina (imágenes 1 de 2)",
+      "url": "https://fcmanrique.org/wp-content/uploads/Juan-Alfredo-Amigo-y-Jose-Luis-Olcina.-Obra-con-Cesar-Manrique_-imagenes-1-de-2.pdf"
+     }
+    ]
+   },
+   {
+    "texto": {
+     "es": "El Lago se inauguró el 30 de abril de 1977.",
+     "en": "The Lago opened on 30 April 1977.",
+     "fr": "Le Lago fut inauguré le 30 avril 1977.",
+     "de": "Der Lago wurde am 30. April 1977 eröffnet.",
+     "it": "Il Lago fu inaugurato il 30 aprile 1977.",
+     "nl": "Het Lago werd geopend op 30 april 1977.",
+     "zh": "马蒂亚内斯湖于1977年4月30日落成开放。",
+     "zht": "馬蒂亞內斯湖於1977年4月30日落成開放。",
+     "bg": "Лаго е открито на 30 април 1977 г.",
+     "pl": "Lago otwarto 30 kwietnia 1977 roku.",
+     "ro": "Lago a fost inaugurat pe 30 aprilie 1977."
+    },
+    "fuentes": [
+     {
+      "nombre": "Fundación César Manrique, archivo «Obra con César Manrique», Amigó y Olcina (imágenes 1 de 2)",
+      "url": "https://fcmanrique.org/wp-content/uploads/Juan-Alfredo-Amigo-y-Jose-Luis-Olcina.-Obra-con-Cesar-Manrique_-imagenes-1-de-2.pdf"
+     },
+     {
+      "nombre": "Diario de Avisos, I. Sánchez, «César Manrique y el Puerto de la Cruz» (01-06-2019)",
+      "url": "https://diariodeavisos.elespanol.com/2019/06/cesar-manrique-y-el-puerto-de-la-cruz/"
+     }
+    ]
+   }
+  ],
+  "pensar": {
+   "es": "Compare las dos fotos: ¿qué queda hoy de la costa de rocas de 1893?",
+   "en": "Compare the two photos: what is left today of the rocky shore of 1893?",
+   "fr": "Comparez les deux photos : que reste-t-il aujourd’hui de la côte rocheuse de 1893 ?",
+   "de": "Vergleichen Sie die beiden Fotos: Was ist von der felsigen Küste von 1893 heute noch übrig?",
+   "it": "Confronti le due foto: che cosa resta oggi della costa rocciosa del 1893?",
+   "nl": "Vergelijk de twee foto’s: wat is er nu nog over van de rotskust van 1893?",
+   "zh": "比较一下两张照片：1893年那片礁石海岸，今天还剩下什么？",
+   "zht": "比較一下兩張照片：1893年那片礁石海岸，今天還剩下什麼？",
+   "bg": "Сравнете двете снимки: какво е останало днес от скалистия бряг от 1893 г.?",
+   "pl": "Warto porównać oba zdjęcia: co zostało dziś ze skalistego brzegu z 1893 roku?",
+   "ro": "Comparați cele două fotografii: ce a mai rămas astăzi din țărmul stâncos din 1893?"
+  },
+  "estado": "leída en sus fuentes",
+  "leida": "2026-12-04",
+  "en_el_prototipo": false,
+  "pensar_estado": "propuesta: Jerome la ve antes de integrarla (B8, apartado 2)",
+  "idiomas": "traducida por el chat a mano el 4-12-2026; sin leer por un nativo (IDIOMAS.md)",
+  "notas": "El día de la inauguración sale de un pie de foto del archivo de la Fundación César Manrique (sustituye a EcuRed)."
+ },
+ "preparado": "2026-12-04"
+}

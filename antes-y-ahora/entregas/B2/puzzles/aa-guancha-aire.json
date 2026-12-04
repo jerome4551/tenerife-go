@@ -1,0 +1,225 @@
+{
+ "id": "aa-guancha-aire",
+ "bloque": "B2",
+ "municipio": "La Guancha",
+ "ine": "38018",
+ "nucleo": null,
+ "ficha_app": "ciudad-guancha",
+ "coordenadas": [
+  28.3729,
+  -16.6534
+ ],
+ "tipo": "aire",
+ "antigua": {
+  "fuente": "CNIG, Fototeca Digital",
+  "autorizacion": "../../../fotos-autorizaciones/README.md (1.1)",
+  "vuelo": "Interministerial",
+  "año": null,
+  "fotograma": null,
+  "visor": "https://fototeca.cnig.es/fototeca?center=-1853848.0,3296069.8&zoom=15&srs=EPSG:3857",
+  "licencia": "CC BY 4.0",
+  "licencia_texto": "Uso libre citando la procedencia (CNIG, correo del 3-12-2026)",
+  "credito": {
+   "es": "Obra derivada de VueloInterministerial 1976-1986 CC-BY 4.0 scne.es",
+   "en": "Obra derivada de VueloInterministerial 1976-1986 CC-BY 4.0 scne.es",
+   "fr": "Obra derivada de VueloInterministerial 1976-1986 CC-BY 4.0 scne.es",
+   "de": "Obra derivada de VueloInterministerial 1976-1986 CC-BY 4.0 scne.es",
+   "it": "Obra derivada de VueloInterministerial 1976-1986 CC-BY 4.0 scne.es",
+   "nl": "Obra derivada de VueloInterministerial 1976-1986 CC-BY 4.0 scne.es",
+   "zh": "Obra derivada de VueloInterministerial 1976-1986 CC-BY 4.0 scne.es",
+   "zht": "Obra derivada de VueloInterministerial 1976-1986 CC-BY 4.0 scne.es",
+   "bg": "Obra derivada de VueloInterministerial 1976-1986 CC-BY 4.0 scne.es",
+   "pl": "Obra derivada de VueloInterministerial 1976-1986 CC-BY 4.0 scne.es",
+   "ro": "Obra derivada de VueloInterministerial 1976-1986 CC-BY 4.0 scne.es"
+  },
+  "credito_leido": "captura del CNIG del 3-12-2026",
+  "original": null,
+  "fichero": null,
+  "sha256": null,
+  "estado": "falta elegir el fotograma en el visor y bajarlo"
+ },
+ "hoy": {
+  "fuente": "CNIG, PNOA",
+  "año": 2024,
+  "visor": "https://fototeca.cnig.es/fototeca?center=-1853848.0,3296069.8&zoom=15&srs=EPSG:3857",
+  "licencia": "CC BY 4.0",
+  "credito": {
+   "es": "Obra derivada de PNOA 2024 CC-BY 4.0 scne.es",
+   "en": "Obra derivada de PNOA 2024 CC-BY 4.0 scne.es",
+   "fr": "Obra derivada de PNOA 2024 CC-BY 4.0 scne.es",
+   "de": "Obra derivada de PNOA 2024 CC-BY 4.0 scne.es",
+   "it": "Obra derivada de PNOA 2024 CC-BY 4.0 scne.es",
+   "nl": "Obra derivada de PNOA 2024 CC-BY 4.0 scne.es",
+   "zh": "Obra derivada de PNOA 2024 CC-BY 4.0 scne.es",
+   "zht": "Obra derivada de PNOA 2024 CC-BY 4.0 scne.es",
+   "bg": "Obra derivada de PNOA 2024 CC-BY 4.0 scne.es",
+   "pl": "Obra derivada de PNOA 2024 CC-BY 4.0 scne.es",
+   "ro": "Obra derivada de PNOA 2024 CC-BY 4.0 scne.es"
+  },
+  "credito_leido": "captura del CNIG del 3-12-2026",
+  "original": null,
+  "fichero": null,
+  "sha256": null,
+  "estado": "falta bajar el PNOA 2024 con el mismo encuadre que la antigua"
+ },
+ "historia": {
+  "id": "h-guancha",
+  "clase": "leyenda",
+  "titulo": {
+   "es": "La fuente de la guancha",
+   "en": "The spring of the Guanche woman",
+   "fr": "La fontaine de la Guanche",
+   "de": "Die Quelle der Guanchin",
+   "it": "La fonte della Guancha",
+   "nl": "De bron van de Guanche-vrouw",
+   "zh": "关切女子的泉水",
+   "zht": "關切女子的泉水",
+   "bg": "Изворът на гуанчката",
+   "pl": "Źródło La Guancha",
+   "ro": "Izvorul de la La Guancha"
+  },
+  "partes": [
+   {
+    "texto": {
+     "es": "Cuenta la tradición que, durante la conquista, unos soldados castellanos vieron a una mujer guanche cogiendo agua en una fuente.",
+     "en": "Tradition says that during the conquest, some Castilian soldiers saw a Guanche woman fetching water at a spring.",
+     "fr": "La tradition raconte que, pendant la conquête, des soldats castillans virent une femme guanche puiser de l’eau à une fontaine.",
+     "de": "Der Überlieferung nach sahen kastilische Soldaten während der Eroberung eine Guanchin, die an einer Quelle Wasser schöpfte.",
+     "it": "Racconta la tradizione che, durante la conquista, alcuni soldati castigliani videro una donna dei guanci prendere acqua a una fonte.",
+     "nl": "Volgens de overlevering zagen Castiliaanse soldaten tijdens de verovering een Guanche-vrouw water halen bij een bron.",
+     "zh": "据传说，征服时期，几名卡斯蒂利亚士兵看见一位关切女子在泉边打水。",
+     "zht": "據傳說，征服時期，幾名卡斯蒂利亞士兵看見一位關切女子在泉邊打水。",
+     "bg": "Според преданието по време на завладяването кастилски войници видели една гуанчка да налива вода от извор.",
+     "pl": "Tradycja mówi, że w czasie podboju kastylijscy żołnierze zobaczyli kobietę z ludu guanczów, która nabierała wodę ze źródła.",
+     "ro": "Tradiția spune că, în timpul cuceririi, niște soldați castilieni au văzut o femeie din neamul guanșilor luând apă de la un izvor."
+    },
+    "fuentes": [
+     {
+      "nombre": "Wikipedia en español (Hispanopedia), La Guancha",
+      "url": "https://es.hispanopedia.com/wiki/La_Guancha"
+     }
+    ]
+   },
+   {
+    "texto": {
+     "es": "Y llamaron al lugar Fuente de la Guancha.",
+     "en": "And they called the place Fuente de la Guancha, “the Guanche woman’s spring”.",
+     "fr": "Et ils appelèrent l’endroit Fuente de la Guancha, «la fontaine de la Guanche».",
+     "de": "Und sie nannten den Ort Fuente de la Guancha, „Quelle der Guanchin“.",
+     "it": "E chiamarono il luogo Fuente de la Guancha, «la fonte della donna dei guanci».",
+     "nl": "En ze noemden de plek Fuente de la Guancha, ‘de bron van de Guanche-vrouw’.",
+     "zh": "于是他们把这个地方叫作「关切女子之泉」（Fuente de la Guancha）。",
+     "zht": "於是他們把這個地方叫作「關切女子之泉」（Fuente de la Guancha）。",
+     "bg": "И нарекли мястото Фуенте де ла Гуанча — „изворът на гуанчката“.",
+     "pl": "I nazwali to miejsce Fuente de la Guancha, czyli „źródło kobiety z ludu guanczów”.",
+     "ro": "Și au numit locul Fuente de la Guancha, „izvorul femeii din neamul guanșilor”."
+    },
+    "fuentes": [
+     {
+      "nombre": "Wikipedia en español (Hispanopedia), La Guancha",
+      "url": "https://es.hispanopedia.com/wiki/La_Guancha"
+     }
+    ]
+   },
+   {
+    "texto": {
+     "es": "En 1579 se levantó junto a esa fuente una ermita al Dulce Nombre de Jesús.",
+     "en": "In 1579 a chapel to the Holy Name of Jesus was built next to that spring.",
+     "fr": "En 1579, une chapelle dédiée au Doux Nom de Jésus fut élevée près de cette fontaine.",
+     "de": "1579 errichtete man neben dieser Quelle eine Kapelle zum Heiligsten Namen Jesu.",
+     "it": "Nel 1579 accanto a quella fonte fu costruita una cappella al Dolce Nome di Gesù.",
+     "nl": "In 1579 werd naast die bron een kapel gebouwd, gewijd aan de Zoete Naam van Jezus.",
+     "zh": "1579年，人们在那眼泉水旁建起了一座献给「耶稣圣名」的小教堂。",
+     "zht": "1579年，人們在那眼泉水旁建起了一座獻給「耶穌聖名」的小教堂。",
+     "bg": "През 1579 г. до този извор бил издигнат параклис на Сладкото име Исусово.",
+     "pl": "W 1579 roku obok tego źródła wzniesiono kaplicę Najsłodszego Imienia Jezus.",
+     "ro": "În 1579 s-a ridicat lângă acel izvor o capelă închinată Preadulcelui Nume al lui Iisus."
+    },
+    "fuentes": [
+     {
+      "nombre": "Wikipedia en español (Hispanopedia), La Guancha",
+      "url": "https://es.hispanopedia.com/wiki/La_Guancha"
+     }
+    ]
+   }
+  ],
+  "pensar": {
+   "es": "Muchos sitios de la isla guardan en su nombre un recuerdo de los guanches. ¿Conoce alguno?",
+   "en": "Many places on the island keep a memory of the Guanches in their names. Do you know any?",
+   "fr": "Beaucoup de lieux de l’île gardent dans leur nom un souvenir des Guanches. En connaissez-vous un ?",
+   "de": "Viele Orte der Insel tragen in ihrem Namen eine Erinnerung an die Guanchen. Kennen Sie einen?",
+   "it": "Molti luoghi dell’isola conservano nel nome un ricordo dei guanci. Ne conosce qualcuno?",
+   "nl": "Veel plaatsen op het eiland dragen in hun naam een herinnering aan de Guanchen. Kent u er een?",
+   "zh": "岛上许多地名都保留着关切人的痕迹。您知道哪些？",
+   "zht": "島上許多地名都保留著關切人的痕跡。您知道哪些？",
+   "bg": "Много места на острова пазят в името си спомен за гуанчите. Знаете ли някое?",
+   "pl": "Wiele miejsc na wyspie zachowało w nazwie pamięć o guanczach. Czy przychodzi na myśl któreś z nich?",
+   "ro": "Multe locuri de pe insulă păstrează în nume o amintire a guanșilor. Cunoașteți vreunul?"
+  },
+  "estado": "leída en sus fuentes",
+  "leida": "2026-12-04",
+  "en_el_prototipo": false,
+  "pensar_estado": "propuesta: Jerome la ve antes de integrarla (B8, apartado 2)",
+  "idiomas": "traducida por el chat a mano el 4-12-2026; sin leer por un nativo (IDIOMAS.md)",
+  "notas": "Para todas las edades: no se cuenta el final de la tradición. Hispanopedia cita al Ayuntamiento de La Guancha y a Díaz Pérez (1985)."
+ },
+ "historia_bloque": "B5",
+ "poblacion": {
+  "censo": {
+   "año": 1981,
+   "personas": 4878,
+   "tipo": "población de hecho (quien pasó allí la noche del censo)",
+   "fuente": {
+    "nombre": "INE, tabla 3071, población de hecho de los censos (1900-1991)",
+    "url": "https://www.ine.es/jaxiT3/Tabla.htm?t=3071"
+   }
+  },
+  "padron": {
+   "año": 2026,
+   "personas": 5687,
+   "tipo": "cifra oficial del padrón a 1 de enero",
+   "fuente": {
+    "nombre": "INE, tabla 2892, cifras oficiales del Padrón municipal (Santa Cruz de Tenerife)",
+    "url": "https://www.ine.es/jaxiT3/Tabla.htm?t=2892"
+   }
+  },
+  "frase": {
+   "es": "En el censo de 1981 se contaron en La Guancha 4.878 personas; según el padrón de 2026, hoy viven 5.687.",
+   "en": "The 1981 census counted 4,878 people in La Guancha; according to the 2026 municipal register, 5,687 live there today.",
+   "fr": "Le recensement de 1981 a compté 4 878 personnes à La Guancha ; selon le registre municipal de 2026, 5 687 y vivent aujourd’hui.",
+   "de": "Bei der Volkszählung von 1981 wurden in La Guancha 4.878 Menschen gezählt; laut Melderegister von 2026 leben dort heute 5.687.",
+   "it": "Nel censimento del 1981 a La Guancha si contarono 4.878 persone; secondo l’anagrafe del 2026, oggi ci vivono 5.687.",
+   "nl": "Bij de volkstelling van 1981 werden in La Guancha 4.878 mensen geteld; volgens het bevolkingsregister van 2026 wonen er nu 5.687.",
+   "zh": "1981年人口普查时，拉关查共统计到4878人；据2026年户籍登记，如今这里有5687位居民。",
+   "zht": "1981年人口普查時，拉關查共統計到4878人；據2026年戶籍登記，如今這裡有5687位居民。",
+   "bg": "При преброяването от 1981 г. в Ла Гуанча са преброени 4 878 души; според регистъра на населението от 2026 г. днес там живеят 5 687 души.",
+   "pl": "W spisie ludności z 1981 roku w gminie La Guancha naliczono 4878 osób; według rejestru mieszkańców z 2026 roku mieszka tam dziś 5687 osób.",
+   "ro": "La recensământul din 1981, în La Guancha au fost numărate 4.878 de persoane; potrivit registrului populației din 2026, astăzi locuiesc acolo 5.687 de persoane."
+  },
+  "nota": {
+   "es": "El censo contaba a quien pasó allí la noche del censo, también a los visitantes; el padrón cuenta a quien vive allí.",
+   "en": "The census counted everyone who spent census night there, visitors included; the municipal register counts the people who live there.",
+   "fr": "Le recensement comptait ceux qui avaient passé la nuit du recensement sur place, visiteurs compris ; le registre municipal compte ceux qui y vivent.",
+   "de": "Die Volkszählung erfasste alle, die in der Zählnacht dort übernachteten, auch Besucher; das Einwohnerregister zählt, wer dort wohnt.",
+   "it": "Il censimento contava chi aveva passato lì la notte del censimento, visitatori compresi; l’anagrafe conta chi ci vive.",
+   "nl": "De volkstelling telde iedereen die er de nacht van de telling doorbracht, ook bezoekers; het bevolkingsregister telt wie er woont.",
+   "zh": "人口普查统计的是普查当晚在当地过夜的所有人，包括游客；户籍登记统计的是在当地居住的人。",
+   "zht": "人口普查統計的是普查當晚在當地過夜的所有人，包括遊客；戶籍登記統計的是在當地居住的人。",
+   "bg": "Преброяването отчитало всички, пренощували там в нощта на преброяването, включително гостите; регистърът на населението отчита живеещите там.",
+   "pl": "Spis ludności obejmował wszystkich, którzy spędzili tam noc spisu, także przyjezdnych; rejestr mieszkańców liczy tych, którzy tam mieszkają.",
+   "ro": "Recensământul îi număra pe toți cei care petreceau acolo noaptea recensământului, inclusiv vizitatorii; registrul populației îi numără pe cei care locuiesc acolo."
+  },
+  "nota_fuente": {
+   "nombre": "INE, «Alteraciones de los municipios en los Censos de Población desde 1842», metodología",
+   "url": "https://ine.es/alteraciones/alteraciones_municipios_metodologia.pdf"
+  },
+  "aviso": "El censo es el más cercano al fotograma (1981, si es de 1980 a 1986). Si el fotograma es de otro año, se cambia (B2, apartado 4).",
+  "serie_censos": {
+   "1960": 3630,
+   "1970": 4249,
+   "1981": 4878,
+   "1991": 5015
+  }
+ },
+ "preparado": "2026-12-04"
+}

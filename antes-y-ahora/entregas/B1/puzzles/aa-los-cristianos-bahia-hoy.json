@@ -1,0 +1,140 @@
+{
+ "id": "aa-los-cristianos-bahia-hoy",
+ "bloque": "B1",
+ "municipio": "Arona",
+ "ine": "38006",
+ "nucleo": "Los Cristianos",
+ "ficha_app": "puerto-los-cristianos",
+ "coordenadas": [
+  28.0489,
+  -16.7145
+ ],
+ "tipo": "hoy",
+ "antigua": null,
+ "hoy": {
+  "fuente": "Jerome (foto propia)",
+  "foto": "IMG_3500",
+  "fichero": "fotos/aa-los-cristianos-bahia-hoy.jpg",
+  "credito": {
+   "es": "Foto: Jérôme Bourgeois · Tenerife Go",
+   "en": "Photo: Jérôme Bourgeois · Tenerife Go",
+   "fr": "Photo : Jérôme Bourgeois · Tenerife Go",
+   "de": "Foto: Jérôme Bourgeois · Tenerife Go",
+   "it": "Foto: Jérôme Bourgeois · Tenerife Go",
+   "nl": "Foto: Jérôme Bourgeois · Tenerife Go",
+   "zh": "摄影：Jérôme Bourgeois · Tenerife Go",
+   "zht": "攝影：Jérôme Bourgeois · Tenerife Go",
+   "bg": "Снимка: Jérôme Bourgeois · Tenerife Go",
+   "pl": "Zdjęcie: Jérôme Bourgeois · Tenerife Go",
+   "ro": "Foto: Jérôme Bourgeois · Tenerife Go"
+  },
+  "credito_estado": "propuesto en B1: lo confirma Jerome",
+  "nota": "Copia del prototipo (1600 × 1200, sin metadatos). Para la copia de trabajo de 2000 px hace falta el original de Jerome.",
+  "sha256": "f242e8c9429ab95a16b22dadceb6362cdc9c06302d54534b054200309e71bcfa",
+  "bytes": 484076,
+  "ancho": 1600,
+  "alto": 1200
+ },
+ "historia": {
+  "id": "h-puerto-islas",
+  "clase": "hecho",
+  "titulo": {
+   "es": "El puerto de las islas",
+   "en": "The port of the islands",
+   "fr": "Le port des îles",
+   "de": "Der Hafen zu den Inseln",
+   "it": "Il porto delle isole",
+   "nl": "De haven van de eilanden",
+   "zh": "通往群岛的港口",
+   "zht": "通往群島的港口",
+   "bg": "Пристанището към островите",
+   "pl": "Port na wyspy",
+   "ro": "Portul insulelor"
+  },
+  "partes": [
+   {
+    "texto": {
+     "es": "Desde este puerto salen barcos hacia otras tres islas: La Gomera, La Palma y El Hierro.",
+     "en": "Ships leave this port for three other islands: La Gomera, La Palma and El Hierro.",
+     "fr": "De ce port partent des bateaux vers trois autres îles : La Gomera, La Palma et El Hierro.",
+     "de": "Von diesem Hafen fahren Schiffe zu drei anderen Inseln: La Gomera, La Palma und El Hierro.",
+     "it": "Da questo porto partono navi verso altre tre isole: La Gomera, La Palma ed El Hierro.",
+     "nl": "Vanuit deze haven varen schepen naar drie andere eilanden: La Gomera, La Palma en El Hierro.",
+     "zh": "从这个港口有船开往另外三座岛：拉戈梅拉岛、拉帕尔马岛和耶罗岛。",
+     "zht": "從這個港口有船開往另外三座島：拉戈梅拉島、拉帕爾馬島和耶羅島。",
+     "bg": "От това пристанище тръгват кораби към три други острова: Ла Гомера, Ла Палма и Ел Иеро.",
+     "pl": "Z tego portu odpływają statki na trzy inne wyspy: La Gomerę, La Palmę i El Hierro.",
+     "ro": "Din acest port pleacă vapoare spre alte trei insule: La Gomera, La Palma și El Hierro."
+    },
+    "fuentes": [
+     {
+      "nombre": "Turismo de Tenerife, Puerto de Los Cristianos",
+      "url": "https://www.webtenerife.co.uk/plan-trip/travelling/ports/puerto-de-los-cristianos/"
+     }
+    ]
+   },
+   {
+    "texto": {
+     "es": "Atracan en San Sebastián de La Gomera, en La Estaca (El Hierro) y en Santa Cruz de La Palma.",
+     "en": "They dock at San Sebastián de La Gomera, at La Estaca (El Hierro) and at Santa Cruz de La Palma.",
+     "fr": "Ils accostent à San Sebastián de La Gomera, à La Estaca (El Hierro) et à Santa Cruz de La Palma.",
+     "de": "Sie legen in San Sebastián de La Gomera, in La Estaca (El Hierro) und in Santa Cruz de La Palma an.",
+     "it": "Attraccano a San Sebastián de La Gomera, a La Estaca (El Hierro) e a Santa Cruz de La Palma.",
+     "nl": "Ze leggen aan in San Sebastián de La Gomera, in La Estaca (El Hierro) en in Santa Cruz de La Palma.",
+     "zh": "船停靠在拉戈梅拉岛的圣塞巴斯蒂安、耶罗岛的拉埃斯塔卡港和拉帕尔马岛的圣克鲁斯。",
+     "zht": "船停靠在拉戈梅拉島的聖塞巴斯蒂安、耶羅島的拉埃斯塔卡港和拉帕爾馬島的聖克魯斯。",
+     "bg": "Акостират в Сан Себастиан де Ла Гомера, в Ла Естака (Ел Иеро) и в Санта Крус де Ла Палма.",
+     "pl": "Przybijają do San Sebastián de La Gomera, do La Estaca (El Hierro) i do Santa Cruz de La Palma.",
+     "ro": "Acostează la San Sebastián de La Gomera, la La Estaca (El Hierro) și la Santa Cruz de La Palma."
+    },
+    "fuentes": [
+     {
+      "nombre": "Turismo de Tenerife, Puerto de Los Cristianos",
+      "url": "https://www.webtenerife.co.uk/plan-trip/travelling/ports/puerto-de-los-cristianos/"
+     }
+    ]
+   },
+   {
+    "texto": {
+     "es": "Dos navieras cubren estas rutas.",
+     "en": "Two shipping companies run these routes.",
+     "fr": "Deux compagnies maritimes assurent ces lignes.",
+     "de": "Zwei Reedereien bedienen diese Strecken.",
+     "it": "Due compagnie di navigazione coprono queste rotte.",
+     "nl": "Twee rederijen varen op deze routes.",
+     "zh": "有两家航运公司经营这些航线。",
+     "zht": "有兩家航運公司經營這些航線。",
+     "bg": "Две корабни компании обслужват тези линии.",
+     "pl": "Te trasy obsługują dwa przedsiębiorstwa żeglugowe.",
+     "ro": "Două companii de navigație acoperă aceste rute."
+    },
+    "fuentes": [
+     {
+      "nombre": "Turismo de Tenerife, Puerto de Los Cristianos",
+      "url": "https://www.webtenerife.co.uk/plan-trip/travelling/ports/puerto-de-los-cristianos/"
+     }
+    ]
+   }
+  ],
+  "pensar": {
+   "es": "¿Qué cree que llevaban los barcos de este puerto antes de que llegaran los turistas?",
+   "en": "What do you think the boats from this port carried before the tourists came?",
+   "fr": "À votre avis, que transportaient les bateaux de ce port avant l’arrivée des touristes ?",
+   "de": "Was haben die Schiffe dieses Hafens wohl transportiert, bevor die Touristen kamen?",
+   "it": "Che cosa crede che trasportassero le barche di questo porto prima dell’arrivo dei turisti?",
+   "nl": "Wat vervoerden de boten uit deze haven volgens u voordat de toeristen kwamen?",
+   "zh": "在游客到来之前，您觉得这个港口的船都运些什么？",
+   "zht": "在遊客到來之前，您覺得這個港口的船都運些什麼？",
+   "bg": "Какво според вас са превозвали корабите от това пристанище, преди да дойдат туристите?",
+   "pl": "Co przewoziły łodzie z tego portu, zanim przybyli turyści?",
+   "ro": "Ce credeți că transportau bărcile din acest port înainte să sosească turiștii?"
+  },
+  "estado": "leída en sus fuentes",
+  "leida": "2026-12-02",
+  "en_el_prototipo": true,
+  "pensar_estado": "propuesta: Jerome la ve antes de integrarla (B8, apartado 2)",
+  "idiomas": "traducida por el chat a mano el 4-12-2026; sin leer por un nativo (IDIOMAS.md)",
+  "notas": "La fuente no dice la frecuencia: no se dice «todos los días»."
+ },
+ "preparado": "2026-12-04"
+}

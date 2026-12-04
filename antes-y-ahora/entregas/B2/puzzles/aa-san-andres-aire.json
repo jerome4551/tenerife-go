@@ -1,0 +1,169 @@
+{
+ "id": "aa-san-andres-aire",
+ "bloque": "B2",
+ "municipio": "Santa Cruz de Tenerife",
+ "ine": "38038",
+ "nucleo": "San Andrés",
+ "ficha_app": "nucleo-san-andres",
+ "coordenadas": [
+  28.5055,
+  -16.1925
+ ],
+ "tipo": "aire",
+ "antigua": {
+  "fuente": "CNIG, Fototeca Digital",
+  "autorizacion": "../../../fotos-autorizaciones/README.md (1.1)",
+  "vuelo": "Interministerial",
+  "año": null,
+  "fotograma": null,
+  "visor": "https://fototeca.cnig.es/fototeca?center=-1802540.9,3312856.6&zoom=15&srs=EPSG:3857",
+  "licencia": "CC BY 4.0",
+  "licencia_texto": "Uso libre citando la procedencia (CNIG, correo del 3-12-2026)",
+  "credito": {
+   "es": "Obra derivada de VueloInterministerial 1976-1986 CC-BY 4.0 scne.es",
+   "en": "Obra derivada de VueloInterministerial 1976-1986 CC-BY 4.0 scne.es",
+   "fr": "Obra derivada de VueloInterministerial 1976-1986 CC-BY 4.0 scne.es",
+   "de": "Obra derivada de VueloInterministerial 1976-1986 CC-BY 4.0 scne.es",
+   "it": "Obra derivada de VueloInterministerial 1976-1986 CC-BY 4.0 scne.es",
+   "nl": "Obra derivada de VueloInterministerial 1976-1986 CC-BY 4.0 scne.es",
+   "zh": "Obra derivada de VueloInterministerial 1976-1986 CC-BY 4.0 scne.es",
+   "zht": "Obra derivada de VueloInterministerial 1976-1986 CC-BY 4.0 scne.es",
+   "bg": "Obra derivada de VueloInterministerial 1976-1986 CC-BY 4.0 scne.es",
+   "pl": "Obra derivada de VueloInterministerial 1976-1986 CC-BY 4.0 scne.es",
+   "ro": "Obra derivada de VueloInterministerial 1976-1986 CC-BY 4.0 scne.es"
+  },
+  "credito_leido": "captura del CNIG del 3-12-2026",
+  "original": null,
+  "fichero": null,
+  "sha256": null,
+  "estado": "falta elegir el fotograma en el visor y bajarlo",
+  "nota": "En la costa: mirar también el de Costas (1989)."
+ },
+ "hoy": {
+  "fuente": "CNIG, PNOA",
+  "año": 2024,
+  "visor": "https://fototeca.cnig.es/fototeca?center=-1802540.9,3312856.6&zoom=15&srs=EPSG:3857",
+  "licencia": "CC BY 4.0",
+  "credito": {
+   "es": "Obra derivada de PNOA 2024 CC-BY 4.0 scne.es",
+   "en": "Obra derivada de PNOA 2024 CC-BY 4.0 scne.es",
+   "fr": "Obra derivada de PNOA 2024 CC-BY 4.0 scne.es",
+   "de": "Obra derivada de PNOA 2024 CC-BY 4.0 scne.es",
+   "it": "Obra derivada de PNOA 2024 CC-BY 4.0 scne.es",
+   "nl": "Obra derivada de PNOA 2024 CC-BY 4.0 scne.es",
+   "zh": "Obra derivada de PNOA 2024 CC-BY 4.0 scne.es",
+   "zht": "Obra derivada de PNOA 2024 CC-BY 4.0 scne.es",
+   "bg": "Obra derivada de PNOA 2024 CC-BY 4.0 scne.es",
+   "pl": "Obra derivada de PNOA 2024 CC-BY 4.0 scne.es",
+   "ro": "Obra derivada de PNOA 2024 CC-BY 4.0 scne.es"
+  },
+  "credito_leido": "captura del CNIG del 3-12-2026",
+  "original": null,
+  "fichero": null,
+  "sha256": null,
+  "estado": "falta bajar el PNOA 2024 con el mismo encuadre que la antigua"
+ },
+ "historia": {
+  "id": "h-san-andres",
+  "clase": "hecho",
+  "titulo": {
+   "es": "La torre rota",
+   "en": "The broken tower",
+   "fr": "La tour brisée",
+   "de": "Der zerbrochene Turm",
+   "it": "La torre spezzata",
+   "nl": "De gebroken toren",
+   "zh": "断裂的塔楼",
+   "zht": "斷裂的塔樓",
+   "bg": "Разрушената кула",
+   "pl": "Złamana wieża",
+   "ro": "Turnul frânt"
+  },
+  "partes": [
+   {
+    "texto": {
+     "es": "La torre de San Andrés se hizo para defender esta costa.",
+     "en": "The tower of San Andrés was built to defend this coast.",
+     "fr": "La tour de San Andrés fut construite pour défendre cette côte.",
+     "de": "Der Turm von San Andrés wurde zur Verteidigung dieser Küste gebaut.",
+     "it": "La torre di San Andrés fu costruita per difendere questa costa.",
+     "nl": "De toren van San Andrés werd gebouwd om deze kust te verdedigen.",
+     "zh": "圣安德烈斯塔楼是为了守卫这段海岸而建的。",
+     "zht": "聖安德烈斯塔樓是為了守衛這段海岸而建的。",
+     "bg": "Кулата на Сан Андрес е построена, за да защитава този бряг.",
+     "pl": "Wieżę San Andrés zbudowano, by broniła tego wybrzeża.",
+     "ro": "Turnul din San Andrés a fost construit ca să apere această coastă."
+    },
+    "fuentes": [
+     {
+      "nombre": "Diario de Avisos, «Una nueva vida para la torre» (04-11-2018)",
+      "url": "https://diariodeavisos.elespanol.com/2018/11/una-nueva-vida-para-la-torre/"
+     }
+    ]
+   },
+   {
+    "texto": {
+     "es": "En 1894, una avenida de agua del barranco la rompió, y no se volvió a levantar.",
+     "en": "In 1894 a flash flood from the ravine broke it, and it was never rebuilt.",
+     "fr": "En 1894, une crue du ravin la brisa, et elle ne fut jamais relevée.",
+     "de": "1894 zerstörte ihn eine Sturzflut aus der Schlucht, und er wurde nie wieder aufgebaut.",
+     "it": "Nel 1894 una piena del burrone la spezzò, e non fu più ricostruita.",
+     "nl": "In 1894 brak een vloedgolf uit de kloof hem in tweeën, en hij werd nooit herbouwd.",
+     "zh": "1894年，峡谷里冲下的山洪冲毁了塔楼，此后再也没有重建。",
+     "zht": "1894年，峽谷裡沖下的山洪沖毀了塔樓，此後再也沒有重建。",
+     "bg": "През 1894 г. придошли води от дерето я разрушили и тя никога не била възстановена.",
+     "pl": "W 1894 roku wezbrane wody z wąwozu ją przełamały i nigdy jej nie odbudowano.",
+     "ro": "În 1894, o viitură venită pe râpă l-a frânt și nu a mai fost reconstruit."
+    },
+    "fuentes": [
+     {
+      "nombre": "Diario de Avisos, «Una nueva vida para la torre» (04-11-2018)",
+      "url": "https://diariodeavisos.elespanol.com/2018/11/una-nueva-vida-para-la-torre/"
+     }
+    ]
+   },
+   {
+    "texto": {
+     "es": "Hoy está en la Lista Roja del Patrimonio, por su abandono.",
+     "en": "Today it is on the Heritage Red List because it has been neglected.",
+     "fr": "Aujourd’hui, elle figure sur la Liste rouge du patrimoine, faute d’entretien.",
+     "de": "Heute steht er wegen Verwahrlosung auf der Roten Liste des Kulturerbes.",
+     "it": "Oggi è nella Lista rossa del patrimonio, per il suo abbandono.",
+     "nl": "Nu staat hij op de Rode Lijst van het erfgoed, omdat hij verwaarloosd is.",
+     "zh": "如今，由于年久失修，它被列入了「遗产红色名录」。",
+     "zht": "如今，由於年久失修，它被列入了「遺產紅色名錄」。",
+     "bg": "Днес е в Червения списък на наследството, защото е изоставена.",
+     "pl": "Dziś, z powodu zaniedbania, figuruje na Czerwonej Liście Dziedzictwa.",
+     "ro": "Astăzi se află pe Lista Roșie a Patrimoniului, din cauza abandonului."
+    },
+    "fuentes": [
+     {
+      "nombre": "Diario de Avisos, «Una nueva vida para la torre» (04-11-2018)",
+      "url": "https://diariodeavisos.elespanol.com/2018/11/una-nueva-vida-para-la-torre/"
+     }
+    ]
+   }
+  ],
+  "pensar": {
+   "es": "Busque en la foto antigua dónde está hoy su hotel, su calle o su playa. ¿Qué había allí?",
+   "en": "Find in the old photo where your hotel, street or beach is today. What was there?",
+   "fr": "Cherchez sur la photo ancienne l’endroit où se trouvent aujourd’hui votre hôtel, votre rue ou votre plage. Qu’y avait-il ?",
+   "de": "Suchen Sie auf dem alten Foto, wo heute Ihr Hotel, Ihre Straße oder Ihr Strand liegt. Was war dort?",
+   "it": "Cerchi nella foto antica dove si trovano oggi il Suo albergo, la Sua via o la Sua spiaggia. Che cosa c’era lì?",
+   "nl": "Zoek op de oude foto waar nu uw hotel, uw straat of uw strand ligt. Wat stond daar?",
+   "zh": "在老照片里找找：今天您住的酒店、您的街道或您的海滩在什么位置？那里当时有什么？",
+   "zht": "在老照片裡找找：今天您住的飯店、您的街道或您的海灘在什麼位置？那裡當時有什麼？",
+   "bg": "Потърсете на старата снимка къде днес е вашият хотел, вашата улица или вашият плаж. Какво е имало там?",
+   "pl": "Warto poszukać na starym zdjęciu miejsca, gdzie dziś stoi hotel, biegnie ulica albo leży plaża. Co tam wtedy było?",
+   "ro": "Căutați în fotografia veche locul unde se află azi hotelul, strada sau plaja dumneavoastră. Ce era acolo?"
+  },
+  "estado": "leída en sus fuentes",
+  "leida": "2026-12-04",
+  "en_el_prototipo": false,
+  "pensar_estado": "propuesta: Jerome la ve antes de integrarla (B8, apartado 2)",
+  "idiomas": "traducida por el chat a mano el 4-12-2026; sin leer por un nativo (IDIOMAS.md)",
+  "notas": "Lo de los piratas (Turismo de Tenerife) solo se vio en el buscador: no entra."
+ },
+ "nota": "Su postal del castillo está en B4 (M5).",
+ "preparado": "2026-12-04"
+}

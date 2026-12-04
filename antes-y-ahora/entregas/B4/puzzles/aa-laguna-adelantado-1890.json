@@ -1,0 +1,190 @@
+{
+ "id": "aa-laguna-adelantado-1890",
+ "bloque": "B4",
+ "municipio": "San Cristóbal de La Laguna",
+ "ine": "38023",
+ "nucleo": null,
+ "ficha_app": "plaza-adelantado-laguna",
+ "coordenadas": [
+  28.4875,
+  -16.3135
+ ],
+ "tipo": "antigua",
+ "etapa": "J5",
+ "antigua": {
+  "fuente": "BVPB (copia digital de la colección José A. Pérez Cruz, FEDAC)",
+  "autorizacion": "../../../fotos-autorizaciones/README.md (1.2)",
+  "signatura": "1463",
+  "titulo": "LA LAGUNA, FUENTE DE LA PLAZA DEL ADELANTADO",
+  "fecha": "1890–1895",
+  "fecha_mostrar": {
+   "es": "1890–1895",
+   "en": "1890–1895",
+   "fr": "1890–1895",
+   "de": "1890–1895",
+   "it": "1890–1895",
+   "nl": "1890–1895",
+   "zh": "1890–1895",
+   "zht": "1890–1895",
+   "bg": "1890–1895",
+   "pl": "1890–1895",
+   "ro": "1890–1895"
+  },
+  "autor": null,
+  "editor": null,
+  "ficha": "https://bvpb.mcu.es/es/consulta/registro.do?id=494913",
+  "ficha_estado": "494913 (prevista)",
+  "regla": "sin autor, publicada antes de 1946 (postal o impresa)",
+  "licencia": "CC BY 4.0",
+  "licencia_texto": "La copia digital se distribuye bajo licencia Attribution 4.0 International (CC BY 4.0)",
+  "licencia_leida": null,
+  "credito": {
+   "es": "1890–1895 · Biblioteca Virtual de Patrimonio Bibliográfico · CC BY 4.0 · modificada",
+   "en": "1890–1895 · Biblioteca Virtual de Patrimonio Bibliográfico · CC BY 4.0 · modified",
+   "fr": "1890–1895 · Biblioteca Virtual de Patrimonio Bibliográfico · CC BY 4.0 · modifiée",
+   "de": "1890–1895 · Biblioteca Virtual de Patrimonio Bibliográfico · CC BY 4.0 · bearbeitet",
+   "it": "1890–1895 · Biblioteca Virtual de Patrimonio Bibliográfico · CC BY 4.0 · modificata",
+   "nl": "1890–1895 · Biblioteca Virtual de Patrimonio Bibliográfico · CC BY 4.0 · bewerkt",
+   "zh": "1890–1895 · Biblioteca Virtual de Patrimonio Bibliográfico · CC BY 4.0 · 已修改",
+   "zht": "1890–1895 · Biblioteca Virtual de Patrimonio Bibliográfico · CC BY 4.0 · 已修改",
+   "bg": "1890–1895 · Biblioteca Virtual de Patrimonio Bibliográfico · CC BY 4.0 · обработена",
+   "pl": "1890–1895 · Biblioteca Virtual de Patrimonio Bibliográfico · CC BY 4.0 · zmodyfikowane",
+   "ro": "1890–1895 · Biblioteca Virtual de Patrimonio Bibliográfico · CC BY 4.0 · modificată"
+  },
+  "credito_estado": "propuesto: se confirma con la ficha al bajarla",
+  "original": null,
+  "fichero": null,
+  "sha256": null,
+  "estado": "falta bajarla: la BVPB no deja que un programa lea sus fichas; Jerome abre la ficha en el móvil, comprueba la signatura y el título, baja el PDF y lo manda (DESCARGAS.md)"
+ },
+ "hoy": {
+  "fuente": "pendiente: la hace Jerome desde el mismo sitio",
+  "fichero": null
+ },
+ "historia": {
+  "id": "h-laguna",
+  "clase": "hecho",
+  "titulo": {
+   "es": "La ciudad que sirvió de modelo a América",
+   "en": "The city that became a model for the Americas",
+   "fr": "La ville qui servit de modèle à l’Amérique",
+   "de": "Die Stadt, die Amerika als Vorbild diente",
+   "it": "La città che fece da modello all’America",
+   "nl": "De stad die model stond voor Amerika",
+   "zh": "成为美洲范本的城市",
+   "zht": "成為美洲範本的城市",
+   "bg": "Градът, който стана образец за Америка",
+   "pl": "Miasto, które było wzorem dla Ameryki",
+   "ro": "Orașul care a fost model pentru America"
+  },
+  "partes": [
+   {
+    "texto": {
+     "es": "El 2 de diciembre de 1999, la UNESCO declaró La Laguna Patrimonio de la Humanidad.",
+     "en": "On 2 December 1999 UNESCO declared La Laguna a World Heritage Site.",
+     "fr": "Le 2 décembre 1999, l’UNESCO inscrivit La Laguna au patrimoine mondial.",
+     "de": "Am 2. Dezember 1999 erklärte die UNESCO La Laguna zum Welterbe.",
+     "it": "Il 2 dicembre 1999 l’UNESCO dichiarò La Laguna patrimonio dell’umanità.",
+     "nl": "Op 2 december 1999 riep UNESCO La Laguna uit tot werelderfgoed.",
+     "zh": "1999年12月2日，联合国教科文组织将拉拉古纳列为世界遗产。",
+     "zht": "1999年12月2日，聯合國教科文組織將拉拉古納列為世界遺產。",
+     "bg": "На 2 декември 1999 г. ЮНЕСКО обявила Ла Лагуна за обект на световното наследство.",
+     "pl": "2 grudnia 1999 roku UNESCO wpisało La Lagunę na listę światowego dziedzictwa.",
+     "ro": "Pe 2 decembrie 1999, UNESCO a declarat La Laguna patrimoniu mondial."
+    },
+    "fuentes": [
+     {
+      "nombre": "Turismo del Ayuntamiento de La Laguna, Ciudad Patrimonio de la Humanidad",
+      "url": "https://turismo.aytolalaguna.es/en/world-heritage-town-unesco/"
+     },
+     {
+      "nombre": "UNESCO, decisión 23 COM VIII.C.1 (1999), San Cristóbal de La Laguna",
+      "url": "https://whc.unesco.org/en/decisions/2634"
+     }
+    ]
+   },
+   {
+    "texto": {
+     "es": "Fue la primera ciudad colonial española sin murallas.",
+     "en": "It was the first Spanish colonial city without walls.",
+     "fr": "Ce fut la première ville coloniale espagnole sans remparts.",
+     "de": "Sie war die erste spanische Kolonialstadt ohne Stadtmauern.",
+     "it": "Fu la prima città coloniale spagnola senza mura.",
+     "nl": "Het was de eerste Spaanse koloniale stad zonder stadsmuren.",
+     "zh": "它是西班牙第一座不设城墙的殖民城市。",
+     "zht": "它是西班牙第一座不設城牆的殖民城市。",
+     "bg": "Бил първият испански колониален град без крепостни стени.",
+     "pl": "Było to pierwsze hiszpańskie miasto kolonialne bez murów.",
+     "ro": "A fost primul oraș colonial spaniol fără ziduri."
+    },
+    "fuentes": [
+     {
+      "nombre": "UNESCO, decisión 23 COM VIII.C.1 (1999), San Cristóbal de La Laguna",
+      "url": "https://whc.unesco.org/en/decisions/2634"
+     }
+    ]
+   },
+   {
+    "texto": {
+     "es": "Su plano se trazó con la ciencia de su tiempo: la navegación.",
+     "en": "Its street plan was laid out with the science of its time: navigation.",
+     "fr": "Son plan fut tracé avec la science de son temps : la navigation.",
+     "de": "Ihr Stadtplan wurde mit der Wissenschaft ihrer Zeit angelegt: der Navigation.",
+     "it": "La sua pianta fu tracciata con la scienza del suo tempo: la navigazione.",
+     "nl": "Het stratenplan werd uitgezet met de wetenschap van die tijd: de navigatie.",
+     "zh": "它的城市布局是用当时的科学——航海术——规划的。",
+     "zht": "它的城市佈局是用當時的科學——航海術——規劃的。",
+     "bg": "Планът му бил начертан с науката на онова време: навигацията.",
+     "pl": "Jego plan wytyczono zgodnie z nauką tamtych czasów: nawigacją.",
+     "ro": "Planul lui a fost trasat cu știința vremii: navigația."
+    },
+    "fuentes": [
+     {
+      "nombre": "Turismo del Ayuntamiento de La Laguna, Ciudad Patrimonio de la Humanidad",
+      "url": "https://turismo.aytolalaguna.es/en/world-heritage-town-unesco/"
+     }
+    ]
+   },
+   {
+    "texto": {
+     "es": "Y sirvió de modelo a muchas ciudades coloniales de América.",
+     "en": "And it served as a model for many colonial cities in the Americas.",
+     "fr": "Et elle servit de modèle à de nombreuses villes coloniales d’Amérique.",
+     "de": "Und sie diente vielen Kolonialstädten in Amerika als Vorbild.",
+     "it": "E fece da modello a molte città coloniali d’America.",
+     "nl": "En ze stond model voor veel koloniale steden in Amerika.",
+     "zh": "它也成为美洲许多殖民城市的范本。",
+     "zht": "它也成為美洲許多殖民城市的範本。",
+     "bg": "И станал образец за много колониални градове в Америка.",
+     "pl": "I stało się wzorem dla wielu miast kolonialnych w Ameryce.",
+     "ro": "Și a servit drept model multor orașe coloniale din America."
+    },
+    "fuentes": [
+     {
+      "nombre": "UNESCO, decisión 23 COM VIII.C.1 (1999), San Cristóbal de La Laguna",
+      "url": "https://whc.unesco.org/en/decisions/2634"
+     }
+    ]
+   }
+  ],
+  "pensar": {
+   "es": "Fíjese en cómo se cruzan las calles. ¿Ha visto un trazado así en alguna ciudad de América?",
+   "en": "Look at how the streets cross. Have you seen a layout like this in a city in the Americas?",
+   "fr": "Regardez comment les rues se croisent. Avez-vous déjà vu un tel tracé dans une ville d’Amérique ?",
+   "de": "Achten Sie darauf, wie sich die Straßen kreuzen. Haben Sie so einen Grundriss schon in einer Stadt in Amerika gesehen?",
+   "it": "Guardi come si incrociano le strade. Ha visto una pianta così in qualche città d’America?",
+   "nl": "Let op hoe de straten elkaar kruisen. Heeft u zo’n stratenplan al eens in een stad in Amerika gezien?",
+   "zh": "注意看街道是怎样交叉的。您在美洲的城市里见过这样的布局吗？",
+   "zht": "注意看街道是怎樣交叉的。您在美洲的城市裡見過這樣的佈局嗎？",
+   "bg": "Вижте как се пресичат улиците. Виждали ли сте такъв план в някой град в Америка?",
+   "pl": "Warto przyjrzeć się, jak krzyżują się ulice. Czy podobny układ można spotkać w jakimś mieście w Ameryce?",
+   "ro": "Priviți cum se intersectează străzile. Ați văzut un asemenea plan în vreun oraș din America?"
+  },
+  "estado": "leída en sus fuentes",
+  "leida": "2026-12-04",
+  "en_el_prototipo": false,
+  "pensar_estado": "propuesta: Jerome la ve antes de integrarla (B8, apartado 2)",
+  "idiomas": "traducida por el chat a mano el 4-12-2026; sin leer por un nativo (IDIOMAS.md)"
+ },
+ "preparado": "2026-12-04"
+}

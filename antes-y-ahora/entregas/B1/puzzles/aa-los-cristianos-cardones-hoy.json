@@ -1,0 +1,160 @@
+{
+ "id": "aa-los-cristianos-cardones-hoy",
+ "bloque": "B1",
+ "municipio": "Arona",
+ "ine": "38006",
+ "nucleo": "Los Cristianos",
+ "ficha_app": "nucleo-los-cristianos",
+ "coordenadas": [
+  28.0489,
+  -16.7116
+ ],
+ "tipo": "hoy",
+ "antigua": null,
+ "hoy": {
+  "fuente": "Jerome (foto propia)",
+  "foto": "IMG_3506",
+  "fichero": "fotos/aa-los-cristianos-cardones-hoy.jpg",
+  "credito": {
+   "es": "Foto: Jérôme Bourgeois · Tenerife Go",
+   "en": "Photo: Jérôme Bourgeois · Tenerife Go",
+   "fr": "Photo : Jérôme Bourgeois · Tenerife Go",
+   "de": "Foto: Jérôme Bourgeois · Tenerife Go",
+   "it": "Foto: Jérôme Bourgeois · Tenerife Go",
+   "nl": "Foto: Jérôme Bourgeois · Tenerife Go",
+   "zh": "摄影：Jérôme Bourgeois · Tenerife Go",
+   "zht": "攝影：Jérôme Bourgeois · Tenerife Go",
+   "bg": "Снимка: Jérôme Bourgeois · Tenerife Go",
+   "pl": "Zdjęcie: Jérôme Bourgeois · Tenerife Go",
+   "ro": "Foto: Jérôme Bourgeois · Tenerife Go"
+  },
+  "credito_estado": "propuesto en B1: lo confirma Jerome",
+  "nota": "Copia del prototipo (1600 × 1200, sin metadatos). Para la copia de trabajo de 2000 px hace falta el original de Jerome.",
+  "sha256": "1bad3a721c790fc2c4b548a6739a30083bd67fbca4324e2e12a7b8620f5ca03c",
+  "bytes": 621957,
+  "ancho": 1600,
+  "alto": 1200
+ },
+ "historia": {
+  "id": "h-cardones",
+  "clase": "dato",
+  "titulo": {
+   "es": "Cardones y tuneras",
+   "en": "Cardón and prickly pears",
+   "fr": "Cardons et figuiers de Barbarie",
+   "de": "Cardón und Feigenkakteen",
+   "it": "Cardoni e fichi d’India",
+   "nl": "Cardón en vijgcactussen",
+   "zh": "加那利大戟与仙人掌",
+   "zht": "加那利大戟與仙人掌",
+   "bg": "Кардони и опунции",
+   "pl": "Kardony i opuncje",
+   "ro": "Cardoni și smochini indieni"
+  },
+  "partes": [
+   {
+    "texto": {
+     "es": "El cardón es un endemismo canario: en estado natural, solo crece en estas islas.",
+     "en": "The cardón (Canary Island spurge) is endemic: in the wild, it grows only on these islands.",
+     "fr": "Le cardón (euphorbe des Canaries) est endémique : à l’état sauvage, il ne pousse que sur ces îles.",
+     "de": "Der Cardón (Kanaren-Wolfsmilch) ist endemisch: In freier Natur wächst er nur auf diesen Inseln.",
+     "it": "Il cardón (euforbia delle Canarie) è endemico: in natura cresce solo su queste isole.",
+     "nl": "De cardón (Canarische wolfsmelk) is endemisch: in het wild groeit hij alleen op deze eilanden.",
+     "zh": "加那利大戟（cardón）是加那利特有植物：在野外，它只生长在这几座岛上。",
+     "zht": "加那利大戟（cardón）是加那利特有植物：在野外，它只生長在這幾座島上。",
+     "bg": "Кардонът (канарска млечка) е ендемит: в природата расте само на тези острови.",
+     "pl": "Kardon (wilczomlecz kanaryjski) to endemit: w naturze rośnie tylko na tych wyspach.",
+     "ro": "Cardonul (laptele-câinelui canarian) este endemic: în natură crește doar pe aceste insule."
+    },
+    "fuentes": [
+     {
+      "nombre": "MITECO, Euphorbia canariensis (PDF)",
+      "url": "https://www.miteco.gob.es/content/dam/miteco/es/biodiversidad/temas/inventarios-nacionales/iect_euphorbia_canariensis_tcm30-164143.pdf"
+     }
+    ]
+   },
+   {
+    "texto": {
+     "es": "Puede medir de 2 a 4 metros.",
+     "en": "It can grow 2 to 4 metres tall.",
+     "fr": "Il peut mesurer de 2 à 4 mètres.",
+     "de": "Er kann 2 bis 4 Meter hoch werden.",
+     "it": "Può misurare da 2 a 4 metri.",
+     "nl": "Hij kan 2 tot 4 meter hoog worden.",
+     "zh": "它可以长到2至4米高。",
+     "zht": "它可以長到2至4公尺高。",
+     "bg": "Може да достигне от 2 до 4 метра.",
+     "pl": "Może mieć od 2 do 4 metrów.",
+     "ro": "Poate măsura între 2 și 4 metri."
+    },
+    "fuentes": [
+     {
+      "nombre": "MITECO, Euphorbia canariensis (PDF)",
+      "url": "https://www.miteco.gob.es/content/dam/miteco/es/biodiversidad/temas/inventarios-nacionales/iect_euphorbia_canariensis_tcm30-164143.pdf"
+     }
+    ]
+   },
+   {
+    "texto": {
+     "es": "En las tuneras vive la cochinilla, un insecto que se alimenta de su savia. De ella se sacaba el carmín, un tinte rojo muy valioso.",
+     "en": "The cochineal, an insect that feeds on their sap, lives on the prickly pears. It was the source of carmine, a very valuable red dye.",
+     "fr": "Sur les figuiers de Barbarie vit la cochenille, un insecte qui se nourrit de leur sève. On en tirait le carmin, une teinture rouge très précieuse.",
+     "de": "Auf den Feigenkakteen lebt die Cochenille, ein Insekt, das sich von ihrem Saft ernährt. Aus ihr gewann man Karmin, einen sehr wertvollen roten Farbstoff.",
+     "it": "Sui fichi d’India vive la cocciniglia, un insetto che si nutre della loro linfa. Da essa si ricavava il carminio, una tintura rossa molto preziosa.",
+     "nl": "Op de vijgcactussen leeft de cochenilleluis, een insect dat zich voedt met hun sap. Daaruit haalde men karmijn, een zeer waardevolle rode kleurstof.",
+     "zh": "仙人掌上生活着胭脂虫，一种靠吸食其汁液为生的小昆虫。人们从中提取胭脂红，一种非常珍贵的红色染料。",
+     "zht": "仙人掌上生活著胭脂蟲，一種靠吸食其汁液為生的小昆蟲。人們從中提取胭脂紅，一種非常珍貴的紅色染料。",
+     "bg": "По опунциите живее кошенилът — насекомо, което се храни с техния сок. От него се добивал кармин, много ценна червена боя.",
+     "pl": "Na opuncjach żyje koszenila, owad żywiący się ich sokiem. Pozyskiwano z niej karmin, bardzo cenny czerwony barwnik.",
+     "ro": "Pe smochinii indieni trăiește coșenila, o insectă care se hrănește cu seva lor. Din ea se obținea carminul, un colorant roșu foarte prețios."
+    },
+    "fuentes": [
+     {
+      "nombre": "RTVC, «Las tuneras de las islas, bajo la amenaza de la nueva cochinilla»",
+      "url": "https://rtvc.es/las-tuneras-de-las-islas-bajo-la-amenaza-de-la-nueva-cochinilla/"
+     }
+    ]
+   },
+   {
+    "texto": {
+     "es": "En el siglo XIX, la cochinilla fue la gran industria de Canarias, hasta que llegó el tinte sintético.",
+     "en": "In the 19th century, cochineal was the great industry of the Canary Islands, until synthetic dye arrived.",
+     "fr": "Au XIXe siècle, la cochenille fut la grande industrie des Canaries, jusqu’à l’arrivée de la teinture synthétique.",
+     "de": "Im 19. Jahrhundert war die Cochenille der große Wirtschaftszweig der Kanaren, bis der synthetische Farbstoff kam.",
+     "it": "Nell’Ottocento la cocciniglia fu la grande industria delle Canarie, finché non arrivò la tintura sintetica.",
+     "nl": "In de 19e eeuw was cochenille de grote bedrijfstak van de Canarische Eilanden, tot de synthetische kleurstof kwam.",
+     "zh": "19世纪，胭脂虫是加那利群岛的支柱产业，直到合成染料出现。",
+     "zht": "19世紀，胭脂蟲是加那利群島的支柱產業，直到合成染料出現。",
+     "bg": "През XIX век кошенилът бил големият отрасъл на Канарските острови, докато не се появила синтетичната боя.",
+     "pl": "W XIX wieku koszenila była wielkim przemysłem Wysp Kanaryjskich, dopóki nie pojawił się syntetyczny barwnik.",
+     "ro": "În secolul al XIX-lea, coșenila a fost marea industrie a Canarelor, până la apariția colorantului sintetic."
+    },
+    "fuentes": [
+     {
+      "nombre": "Xataka, la maldición de los cultivos canarios",
+      "url": "https://www.xataka.com/ecologia-y-naturaleza/maldicion-cultivos-canarios-todo-mundo-sabe-que-platano-esta-crisis-nadie-sabe-podra-salir-ella/amp"
+     }
+    ]
+   }
+  ],
+  "pensar": {
+   "es": "Un insecto tan pequeño fue la gran industria de las islas. ¿Qué cree que pasó con quienes vivían de él cuando llegó el tinte sintético?",
+   "en": "Such a tiny insect was the islands’ great industry. What do you think happened to the people who lived from it when synthetic dye arrived?",
+   "fr": "Un si petit insecte fut la grande industrie des îles. À votre avis, que sont devenus ceux qui en vivaient quand la teinture synthétique est arrivée ?",
+   "de": "Ein so kleines Insekt war der große Wirtschaftszweig der Inseln. Was ist wohl aus den Menschen geworden, die davon lebten, als der synthetische Farbstoff kam?",
+   "it": "Un insetto così piccolo fu la grande industria delle isole. Che cosa crede che sia successo a chi ne viveva quando arrivò la tintura sintetica?",
+   "nl": "Zo’n klein insect was de grote bedrijfstak van de eilanden. Wat gebeurde er volgens u met wie ervan leefde toen de synthetische kleurstof kwam?",
+   "zh": "这么小的一种昆虫，曾是群岛的支柱产业。合成染料出现后，您觉得靠它为生的人们怎么样了？",
+   "zht": "這麼小的一種昆蟲，曾是群島的支柱產業。合成染料出現後，您覺得靠它為生的人們怎麼樣了？",
+   "bg": "Толкова малко насекомо било големият отрасъл на островите. Какво според вас станало с хората, които живеели от него, когато се появила синтетичната боя?",
+   "pl": "Tak mały owad był wielkim przemysłem wysp. Co stało się z ludźmi, którzy z niego żyli, gdy pojawił się syntetyczny barwnik?",
+   "ro": "O insectă atât de mică a fost marea industrie a insulelor. Ce credeți că s-a întâmplat cu cei care trăiau din ea când a apărut colorantul sintetic?"
+  },
+  "estado": "leída en sus fuentes",
+  "leida": "2026-12-02",
+  "en_el_prototipo": true,
+  "pensar_estado": "propuesta: Jerome la ve antes de integrarla (B8, apartado 2)",
+  "idiomas": "traducida por el chat a mano el 4-12-2026; sin leer por un nativo (IDIOMAS.md)"
+ },
+ "preparado": "2026-12-04"
+}

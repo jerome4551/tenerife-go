@@ -1,0 +1,255 @@
+{
+ "id": "aa-garachico-aire",
+ "bloque": "B2",
+ "municipio": "Garachico",
+ "ine": "38015",
+ "nucleo": null,
+ "ficha_app": "ciudad-garachico",
+ "coordenadas": [
+  28.3755,
+  -16.7627
+ ],
+ "tipo": "aire",
+ "antigua": {
+  "fuente": "CNIG, Fototeca Digital",
+  "autorizacion": "../../../fotos-autorizaciones/README.md (1.1)",
+  "vuelo": "Interministerial",
+  "año": null,
+  "fotograma": null,
+  "visor": "https://fototeca.cnig.es/fototeca?center=-1866015.2,3296398.8&zoom=15&srs=EPSG:3857",
+  "licencia": "CC BY 4.0",
+  "licencia_texto": "Uso libre citando la procedencia (CNIG, correo del 3-12-2026)",
+  "credito": {
+   "es": "Obra derivada de VueloInterministerial 1976-1986 CC-BY 4.0 scne.es",
+   "en": "Obra derivada de VueloInterministerial 1976-1986 CC-BY 4.0 scne.es",
+   "fr": "Obra derivada de VueloInterministerial 1976-1986 CC-BY 4.0 scne.es",
+   "de": "Obra derivada de VueloInterministerial 1976-1986 CC-BY 4.0 scne.es",
+   "it": "Obra derivada de VueloInterministerial 1976-1986 CC-BY 4.0 scne.es",
+   "nl": "Obra derivada de VueloInterministerial 1976-1986 CC-BY 4.0 scne.es",
+   "zh": "Obra derivada de VueloInterministerial 1976-1986 CC-BY 4.0 scne.es",
+   "zht": "Obra derivada de VueloInterministerial 1976-1986 CC-BY 4.0 scne.es",
+   "bg": "Obra derivada de VueloInterministerial 1976-1986 CC-BY 4.0 scne.es",
+   "pl": "Obra derivada de VueloInterministerial 1976-1986 CC-BY 4.0 scne.es",
+   "ro": "Obra derivada de VueloInterministerial 1976-1986 CC-BY 4.0 scne.es"
+  },
+  "credito_leido": "captura del CNIG del 3-12-2026",
+  "original": null,
+  "fichero": null,
+  "sha256": null,
+  "estado": "falta elegir el fotograma en el visor y bajarlo",
+  "nota": "Cerca de la costa: mirar también el de Costas (1989)."
+ },
+ "hoy": {
+  "fuente": "CNIG, PNOA",
+  "año": 2024,
+  "visor": "https://fototeca.cnig.es/fototeca?center=-1866015.2,3296398.8&zoom=15&srs=EPSG:3857",
+  "licencia": "CC BY 4.0",
+  "credito": {
+   "es": "Obra derivada de PNOA 2024 CC-BY 4.0 scne.es",
+   "en": "Obra derivada de PNOA 2024 CC-BY 4.0 scne.es",
+   "fr": "Obra derivada de PNOA 2024 CC-BY 4.0 scne.es",
+   "de": "Obra derivada de PNOA 2024 CC-BY 4.0 scne.es",
+   "it": "Obra derivada de PNOA 2024 CC-BY 4.0 scne.es",
+   "nl": "Obra derivada de PNOA 2024 CC-BY 4.0 scne.es",
+   "zh": "Obra derivada de PNOA 2024 CC-BY 4.0 scne.es",
+   "zht": "Obra derivada de PNOA 2024 CC-BY 4.0 scne.es",
+   "bg": "Obra derivada de PNOA 2024 CC-BY 4.0 scne.es",
+   "pl": "Obra derivada de PNOA 2024 CC-BY 4.0 scne.es",
+   "ro": "Obra derivada de PNOA 2024 CC-BY 4.0 scne.es"
+  },
+  "credito_leido": "captura del CNIG del 3-12-2026",
+  "original": null,
+  "fichero": null,
+  "sha256": null,
+  "estado": "falta bajar el PNOA 2024 con el mismo encuadre que la antigua"
+ },
+ "historia": {
+  "id": "h-garachico",
+  "clase": "hecho",
+  "titulo": {
+   "es": "El puerto que tapó la lava",
+   "en": "The port the lava buried",
+   "fr": "Le port que la lave combla",
+   "de": "Der Hafen, den die Lava füllte",
+   "it": "Il porto che la lava coprì",
+   "nl": "De haven die de lava vulde",
+   "zh": "被熔岩填平的港口",
+   "zht": "被熔岩填平的港口",
+   "bg": "Пристанището, което лавата затрупа",
+   "pl": "Port, który zasypała lawa",
+   "ro": "Portul acoperit de lavă"
+  },
+  "partes": [
+   {
+    "texto": {
+     "es": "En el siglo XVI, por el puerto de Garachico salía el azúcar de buena parte del norte de Tenerife.",
+     "en": "In the 16th century, sugar from much of northern Tenerife was shipped out through the port of Garachico.",
+     "fr": "Au XVIe siècle, le sucre d’une grande partie du nord de Tenerife partait par le port de Garachico.",
+     "de": "Im 16. Jahrhundert wurde der Zucker aus einem großen Teil des Nordens von Teneriffa über den Hafen von Garachico verschifft.",
+     "it": "Nel Cinquecento dal porto di Garachico partiva lo zucchero di buona parte del nord di Tenerife.",
+     "nl": "In de 16e eeuw werd de suiker uit een groot deel van het noorden van Tenerife verscheept via de haven van Garachico.",
+     "zh": "16世纪，特内里费北部大部分地区的蔗糖都从加拉奇科港运出。",
+     "zht": "16世紀，特內里費北部大部分地區的蔗糖都從加拉奇科港運出。",
+     "bg": "През XVI век през пристанището на Гарачико излизала захарта от голяма част от северен Тенерифе.",
+     "pl": "W XVI wieku przez port Garachico wywożono cukier z dużej części północnej Teneryfy.",
+     "ro": "În secolul al XVI-lea, prin portul Garachico pleca zahărul din bună parte a nordului insulei Tenerife."
+    },
+    "fuentes": [
+     {
+      "nombre": "C. Romero Ruiz y E. Beltrán Yanes, «El impacto de las coladas de 1706 en la ciudad de Garachico», Investigaciones Geográficas n.º 63 (2015)",
+      "url": "https://www.redalyc.org/pdf/176/17639633007.pdf"
+     }
+    ]
+   },
+   {
+    "texto": {
+     "es": "El 5 de mayo de 1706 empezó la erupción del volcán de Arenas Negras, o de Trevejo, y su lava rellenó la bahía.",
+     "en": "On 5 May 1706 the eruption of the Arenas Negras volcano, also called Trevejo, began, and its lava filled the bay.",
+     "fr": "Le 5 mai 1706 commença l’éruption du volcan d’Arenas Negras, ou de Trevejo, et sa lave combla la baie.",
+     "de": "Am 5. Mai 1706 begann der Ausbruch des Vulkans Arenas Negras, auch Trevejo genannt, und seine Lava füllte die Bucht.",
+     "it": "Il 5 maggio 1706 cominciò l’eruzione del vulcano di Arenas Negras, o di Trevejo, e la sua lava riempì la baia.",
+     "nl": "Op 5 mei 1706 begon de uitbarsting van de vulkaan Arenas Negras, ook Trevejo genoemd, en zijn lava vulde de baai.",
+     "zh": "1706年5月5日，阿雷纳斯内格拉斯火山（又称特雷韦霍火山）开始喷发，熔岩填满了海湾。",
+     "zht": "1706年5月5日，阿雷納斯內格拉斯火山（又稱特雷韋霍火山）開始噴發，熔岩填滿了海灣。",
+     "bg": "На 5 май 1706 г. започнало изригването на вулкана Аренас Неграс, наричан още Тревехо, и лавата му запълнила залива.",
+     "pl": "5 maja 1706 roku zaczęła się erupcja wulkanu Arenas Negras, zwanego też Trevejo, a jego lawa wypełniła zatokę.",
+     "ro": "Pe 5 mai 1706 a început erupția vulcanului Arenas Negras, sau Trevejo, iar lava lui a umplut golful."
+    },
+    "fuentes": [
+     {
+      "nombre": "C. Romero Ruiz y E. Beltrán Yanes, «El impacto de las coladas de 1706 en la ciudad de Garachico», Investigaciones Geográficas n.º 63 (2015)",
+      "url": "https://www.redalyc.org/pdf/176/17639633007.pdf"
+     },
+     {
+      "nombre": "RTVC, «El IGN recuerda la erupción del 5 de mayo de 1706 en Garachico» (09-05-2023)",
+      "url": "https://rtvc.es/el-ign-recuerda-la-erupcion-del-5-de-mayo-de-1706-en-garachico/"
+     }
+    ]
+   },
+   {
+    "texto": {
+     "es": "Según el IGN, fue la erupción de mayor impacto económico de la historia de Canarias. Los cronistas de entonces no cuentan víctimas.",
+     "en": "According to Spain’s National Geographic Institute (IGN), it was the eruption with the greatest economic impact in the history of the Canary Islands. The chroniclers of the time record no victims.",
+     "fr": "Selon l’Institut géographique national espagnol (IGN), ce fut l’éruption au plus fort impact économique de l’histoire des Canaries. Les chroniqueurs de l’époque ne mentionnent pas de victimes.",
+     "de": "Laut dem spanischen Nationalen Geographischen Institut (IGN) war es der Ausbruch mit den größten wirtschaftlichen Folgen in der Geschichte der Kanaren. Die Chronisten der Zeit berichten von keinen Opfern.",
+     "it": "Secondo l’Istituto geografico nazionale spagnolo (IGN), fu l’eruzione di maggiore impatto economico nella storia delle Canarie. I cronisti dell’epoca non riportano vittime.",
+     "nl": "Volgens het Spaanse Nationaal Geografisch Instituut (IGN) was het de uitbarsting met de grootste economische gevolgen in de geschiedenis van de Canarische Eilanden. De kroniekschrijvers van toen melden geen slachtoffers.",
+     "zh": "据西班牙国家地理研究所称，这是加那利群岛历史上经济影响最大的一次火山喷发。当时的编年史作者没有记载伤亡。",
+     "zht": "據西班牙國家地理研究所稱，這是加那利群島歷史上經濟影響最大的一次火山噴發。當時的編年史作者沒有記載傷亡。",
+     "bg": "Според Испанския национален географски институт това е изригването с най-голямо икономическо въздействие в историята на Канарските острови. Летописците от онова време не споменават жертви.",
+     "pl": "Według hiszpańskiego Narodowego Instytutu Geograficznego (IGN) była to erupcja o największych skutkach gospodarczych w historii Wysp Kanaryjskich. Ówcześni kronikarze nie wspominają o ofiarach.",
+     "ro": "Potrivit Institutului Geografic Național al Spaniei (IGN), a fost erupția cu cel mai mare impact economic din istoria Canarelor. Cronicarii vremii nu pomenesc de victime."
+    },
+    "fuentes": [
+     {
+      "nombre": "RTVC, «El IGN recuerda la erupción del 5 de mayo de 1706 en Garachico» (09-05-2023)",
+      "url": "https://rtvc.es/el-ign-recuerda-la-erupcion-del-5-de-mayo-de-1706-en-garachico/"
+     },
+     {
+      "nombre": "C. Romero Ruiz y E. Beltrán Yanes, «El impacto de las coladas de 1706 en la ciudad de Garachico», Investigaciones Geográficas n.º 63 (2015)",
+      "url": "https://www.redalyc.org/pdf/176/17639633007.pdf"
+     }
+    ]
+   },
+   {
+    "texto": {
+     "es": "Sobre aquellas coladas creció después el pueblo.",
+     "en": "The town later grew on top of those lava flows.",
+     "fr": "C’est sur ces coulées que le village se développa ensuite.",
+     "de": "Auf diesen Lavaströmen wuchs später der Ort.",
+     "it": "Su quelle colate crebbe poi il paese.",
+     "nl": "Op die lavastromen groeide later het dorp.",
+     "zh": "后来，小镇就在那些熔岩流上发展起来。",
+     "zht": "後來，小鎮就在那些熔岩流上發展起來。",
+     "bg": "Върху онези лавови потоци по-късно израснало селището.",
+     "pl": "Na tych potokach lawy wyrosło potem miasteczko.",
+     "ro": "Pe acele curgeri de lavă a crescut apoi localitatea."
+    },
+    "fuentes": [
+     {
+      "nombre": "C. Romero Ruiz y E. Beltrán Yanes, «El impacto de las coladas de 1706 en la ciudad de Garachico», Investigaciones Geográficas n.º 63 (2015)",
+      "url": "https://www.redalyc.org/pdf/176/17639633007.pdf"
+     }
+    ]
+   }
+  ],
+  "pensar": {
+   "es": "Mire la foto: ¿dónde cree que estaba la bahía antigua?",
+   "en": "Look at the photo: where do you think the old bay was?",
+   "fr": "Regardez la photo : où se trouvait l’ancienne baie, à votre avis ?",
+   "de": "Sehen Sie sich das Foto an: Wo lag wohl die alte Bucht?",
+   "it": "Guardi la foto: dove crede che fosse la vecchia baia?",
+   "nl": "Kijk naar de foto: waar lag volgens u de oude baai?",
+   "zh": "看看照片：您觉得原来的海湾在哪里？",
+   "zht": "看看照片：您覺得原來的海灣在哪裡？",
+   "bg": "Погледнете снимката: къде според вас е бил старият залив?",
+   "pl": "Warto przyjrzeć się zdjęciu: gdzie była dawna zatoka?",
+   "ro": "Priviți fotografia: unde credeți că era vechiul golf?"
+  },
+  "estado": "leída en sus fuentes",
+  "leida": "2026-12-04",
+  "en_el_prototipo": false,
+  "pensar_estado": "propuesta: Jerome la ve antes de integrarla (B8, apartado 2)",
+  "idiomas": "traducida por el chat a mano el 4-12-2026; sin leer por un nativo (IDIOMAS.md)",
+  "notas": "CORREGIDA: en 1706 Garachico ya no era el principal puerto de Tenerife (lo perdió en 1633, según el artículo académico); no se dice."
+ },
+ "historia_bloque": "B5",
+ "poblacion": {
+  "censo": {
+   "año": 1981,
+   "personas": 4677,
+   "tipo": "población de hecho (quien pasó allí la noche del censo)",
+   "fuente": {
+    "nombre": "INE, tabla 3071, población de hecho de los censos (1900-1991)",
+    "url": "https://www.ine.es/jaxiT3/Tabla.htm?t=3071"
+   }
+  },
+  "padron": {
+   "año": 2026,
+   "personas": 4871,
+   "tipo": "cifra oficial del padrón a 1 de enero",
+   "fuente": {
+    "nombre": "INE, tabla 2892, cifras oficiales del Padrón municipal (Santa Cruz de Tenerife)",
+    "url": "https://www.ine.es/jaxiT3/Tabla.htm?t=2892"
+   }
+  },
+  "frase": {
+   "es": "En el censo de 1981 se contaron en Garachico 4.677 personas; según el padrón de 2026, hoy viven 4.871.",
+   "en": "The 1981 census counted 4,677 people in Garachico; according to the 2026 municipal register, 4,871 live there today.",
+   "fr": "Le recensement de 1981 a compté 4 677 personnes à Garachico ; selon le registre municipal de 2026, 4 871 y vivent aujourd’hui.",
+   "de": "Bei der Volkszählung von 1981 wurden in Garachico 4.677 Menschen gezählt; laut Melderegister von 2026 leben dort heute 4.871.",
+   "it": "Nel censimento del 1981 a Garachico si contarono 4.677 persone; secondo l’anagrafe del 2026, oggi ci vivono 4.871.",
+   "nl": "Bij de volkstelling van 1981 werden in Garachico 4.677 mensen geteld; volgens het bevolkingsregister van 2026 wonen er nu 4.871.",
+   "zh": "1981年人口普查时，加拉奇科共统计到4677人；据2026年户籍登记，如今这里有4871位居民。",
+   "zht": "1981年人口普查時，加拉奇科共統計到4677人；據2026年戶籍登記，如今這裡有4871位居民。",
+   "bg": "При преброяването от 1981 г. в Гарачико са преброени 4 677 души; според регистъра на населението от 2026 г. днес там живеят 4 871 души.",
+   "pl": "W spisie ludności z 1981 roku w gminie Garachico naliczono 4677 osób; według rejestru mieszkańców z 2026 roku mieszka tam dziś 4871 osób.",
+   "ro": "La recensământul din 1981, în Garachico au fost numărate 4.677 de persoane; potrivit registrului populației din 2026, astăzi locuiesc acolo 4.871 de persoane."
+  },
+  "nota": {
+   "es": "El censo contaba a quien pasó allí la noche del censo, también a los visitantes; el padrón cuenta a quien vive allí.",
+   "en": "The census counted everyone who spent census night there, visitors included; the municipal register counts the people who live there.",
+   "fr": "Le recensement comptait ceux qui avaient passé la nuit du recensement sur place, visiteurs compris ; le registre municipal compte ceux qui y vivent.",
+   "de": "Die Volkszählung erfasste alle, die in der Zählnacht dort übernachteten, auch Besucher; das Einwohnerregister zählt, wer dort wohnt.",
+   "it": "Il censimento contava chi aveva passato lì la notte del censimento, visitatori compresi; l’anagrafe conta chi ci vive.",
+   "nl": "De volkstelling telde iedereen die er de nacht van de telling doorbracht, ook bezoekers; het bevolkingsregister telt wie er woont.",
+   "zh": "人口普查统计的是普查当晚在当地过夜的所有人，包括游客；户籍登记统计的是在当地居住的人。",
+   "zht": "人口普查統計的是普查當晚在當地過夜的所有人，包括遊客；戶籍登記統計的是在當地居住的人。",
+   "bg": "Преброяването отчитало всички, пренощували там в нощта на преброяването, включително гостите; регистърът на населението отчита живеещите там.",
+   "pl": "Spis ludności obejmował wszystkich, którzy spędzili tam noc spisu, także przyjezdnych; rejestr mieszkańców liczy tych, którzy tam mieszkają.",
+   "ro": "Recensământul îi număra pe toți cei care petreceau acolo noaptea recensământului, inclusiv vizitatorii; registrul populației îi numără pe cei care locuiesc acolo."
+  },
+  "nota_fuente": {
+   "nombre": "INE, «Alteraciones de los municipios en los Censos de Población desde 1842», metodología",
+   "url": "https://ine.es/alteraciones/alteraciones_municipios_metodologia.pdf"
+  },
+  "aviso": "El censo es el más cercano al fotograma (1981, si es de 1980 a 1986). Si el fotograma es de otro año, se cambia (B2, apartado 4).",
+  "serie_censos": {
+   "1960": 4869,
+   "1970": 4487,
+   "1981": 4677,
+   "1991": 5755
+  }
+ },
+ "preparado": "2026-12-04"
+}

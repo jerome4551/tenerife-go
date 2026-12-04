@@ -1,0 +1,168 @@
+{
+ "id": "aa-san-andres-castillo-1895",
+ "bloque": "B4",
+ "municipio": "Santa Cruz de Tenerife",
+ "ine": "38038",
+ "nucleo": null,
+ "ficha_app": "nucleo-san-andres",
+ "coordenadas": [
+  28.5055,
+  -16.1925
+ ],
+ "tipo": "antigua",
+ "etapa": "J5",
+ "antigua": {
+  "fuente": "BVPB (copia digital de la colección José A. Pérez Cruz, FEDAC)",
+  "autorizacion": "../../../fotos-autorizaciones/README.md (1.2)",
+  "signatura": "1440",
+  "titulo": "CASTILLO DE SAN ANDRÉS",
+  "fecha": "1895–1900",
+  "fecha_mostrar": {
+   "es": "1895–1900",
+   "en": "1895–1900",
+   "fr": "1895–1900",
+   "de": "1895–1900",
+   "it": "1895–1900",
+   "nl": "1895–1900",
+   "zh": "1895–1900",
+   "zht": "1895–1900",
+   "bg": "1895–1900",
+   "pl": "1895–1900",
+   "ro": "1895–1900"
+  },
+  "autor": null,
+  "editor": null,
+  "ficha": null,
+  "ficha_estado": "entre 494890 y 495057",
+  "regla": "sin autor, publicada antes de 1946 (postal o impresa)",
+  "licencia": "CC BY 4.0",
+  "licencia_texto": "La copia digital se distribuye bajo licencia Attribution 4.0 International (CC BY 4.0)",
+  "licencia_leida": null,
+  "credito": {
+   "es": "1895–1900 · Biblioteca Virtual de Patrimonio Bibliográfico · CC BY 4.0 · modificada",
+   "en": "1895–1900 · Biblioteca Virtual de Patrimonio Bibliográfico · CC BY 4.0 · modified",
+   "fr": "1895–1900 · Biblioteca Virtual de Patrimonio Bibliográfico · CC BY 4.0 · modifiée",
+   "de": "1895–1900 · Biblioteca Virtual de Patrimonio Bibliográfico · CC BY 4.0 · bearbeitet",
+   "it": "1895–1900 · Biblioteca Virtual de Patrimonio Bibliográfico · CC BY 4.0 · modificata",
+   "nl": "1895–1900 · Biblioteca Virtual de Patrimonio Bibliográfico · CC BY 4.0 · bewerkt",
+   "zh": "1895–1900 · Biblioteca Virtual de Patrimonio Bibliográfico · CC BY 4.0 · 已修改",
+   "zht": "1895–1900 · Biblioteca Virtual de Patrimonio Bibliográfico · CC BY 4.0 · 已修改",
+   "bg": "1895–1900 · Biblioteca Virtual de Patrimonio Bibliográfico · CC BY 4.0 · обработена",
+   "pl": "1895–1900 · Biblioteca Virtual de Patrimonio Bibliográfico · CC BY 4.0 · zmodyfikowane",
+   "ro": "1895–1900 · Biblioteca Virtual de Patrimonio Bibliográfico · CC BY 4.0 · modificată"
+  },
+  "credito_estado": "propuesto: se confirma con la ficha al bajarla",
+  "original": null,
+  "fichero": null,
+  "sha256": null,
+  "estado": "falta bajarla: la BVPB no deja que un programa lea sus fichas; Jerome abre la ficha en el móvil, comprueba la signatura y el título, baja el PDF y lo manda (DESCARGAS.md)",
+  "ficha_buscar": "Buscar en la BVPB por la signatura 1440 («CASTILLO DE SAN ANDRÉS»)."
+ },
+ "hoy": {
+  "fuente": "pendiente: la hace Jerome desde el mismo sitio",
+  "fichero": null
+ },
+ "historia": {
+  "id": "h-san-andres",
+  "clase": "hecho",
+  "titulo": {
+   "es": "La torre rota",
+   "en": "The broken tower",
+   "fr": "La tour brisée",
+   "de": "Der zerbrochene Turm",
+   "it": "La torre spezzata",
+   "nl": "De gebroken toren",
+   "zh": "断裂的塔楼",
+   "zht": "斷裂的塔樓",
+   "bg": "Разрушената кула",
+   "pl": "Złamana wieża",
+   "ro": "Turnul frânt"
+  },
+  "partes": [
+   {
+    "texto": {
+     "es": "La torre de San Andrés se hizo para defender esta costa.",
+     "en": "The tower of San Andrés was built to defend this coast.",
+     "fr": "La tour de San Andrés fut construite pour défendre cette côte.",
+     "de": "Der Turm von San Andrés wurde zur Verteidigung dieser Küste gebaut.",
+     "it": "La torre di San Andrés fu costruita per difendere questa costa.",
+     "nl": "De toren van San Andrés werd gebouwd om deze kust te verdedigen.",
+     "zh": "圣安德烈斯塔楼是为了守卫这段海岸而建的。",
+     "zht": "聖安德烈斯塔樓是為了守衛這段海岸而建的。",
+     "bg": "Кулата на Сан Андрес е построена, за да защитава този бряг.",
+     "pl": "Wieżę San Andrés zbudowano, by broniła tego wybrzeża.",
+     "ro": "Turnul din San Andrés a fost construit ca să apere această coastă."
+    },
+    "fuentes": [
+     {
+      "nombre": "Diario de Avisos, «Una nueva vida para la torre» (04-11-2018)",
+      "url": "https://diariodeavisos.elespanol.com/2018/11/una-nueva-vida-para-la-torre/"
+     }
+    ]
+   },
+   {
+    "texto": {
+     "es": "En 1894, una avenida de agua del barranco la rompió, y no se volvió a levantar.",
+     "en": "In 1894 a flash flood from the ravine broke it, and it was never rebuilt.",
+     "fr": "En 1894, une crue du ravin la brisa, et elle ne fut jamais relevée.",
+     "de": "1894 zerstörte ihn eine Sturzflut aus der Schlucht, und er wurde nie wieder aufgebaut.",
+     "it": "Nel 1894 una piena del burrone la spezzò, e non fu più ricostruita.",
+     "nl": "In 1894 brak een vloedgolf uit de kloof hem in tweeën, en hij werd nooit herbouwd.",
+     "zh": "1894年，峡谷里冲下的山洪冲毁了塔楼，此后再也没有重建。",
+     "zht": "1894年，峽谷裡沖下的山洪沖毀了塔樓，此後再也沒有重建。",
+     "bg": "През 1894 г. придошли води от дерето я разрушили и тя никога не била възстановена.",
+     "pl": "W 1894 roku wezbrane wody z wąwozu ją przełamały i nigdy jej nie odbudowano.",
+     "ro": "În 1894, o viitură venită pe râpă l-a frânt și nu a mai fost reconstruit."
+    },
+    "fuentes": [
+     {
+      "nombre": "Diario de Avisos, «Una nueva vida para la torre» (04-11-2018)",
+      "url": "https://diariodeavisos.elespanol.com/2018/11/una-nueva-vida-para-la-torre/"
+     }
+    ]
+   },
+   {
+    "texto": {
+     "es": "Hoy está en la Lista Roja del Patrimonio, por su abandono.",
+     "en": "Today it is on the Heritage Red List because it has been neglected.",
+     "fr": "Aujourd’hui, elle figure sur la Liste rouge du patrimoine, faute d’entretien.",
+     "de": "Heute steht er wegen Verwahrlosung auf der Roten Liste des Kulturerbes.",
+     "it": "Oggi è nella Lista rossa del patrimonio, per il suo abbandono.",
+     "nl": "Nu staat hij op de Rode Lijst van het erfgoed, omdat hij verwaarloosd is.",
+     "zh": "如今，由于年久失修，它被列入了「遗产红色名录」。",
+     "zht": "如今，由於年久失修，它被列入了「遺產紅色名錄」。",
+     "bg": "Днес е в Червения списък на наследството, защото е изоставена.",
+     "pl": "Dziś, z powodu zaniedbania, figuruje na Czerwonej Liście Dziedzictwa.",
+     "ro": "Astăzi se află pe Lista Roșie a Patrimoniului, din cauza abandonului."
+    },
+    "fuentes": [
+     {
+      "nombre": "Diario de Avisos, «Una nueva vida para la torre» (04-11-2018)",
+      "url": "https://diariodeavisos.elespanol.com/2018/11/una-nueva-vida-para-la-torre/"
+     }
+    ]
+   }
+  ],
+  "pensar": {
+   "es": "Esta postal es de después de 1894. ¿Sale la torre entera, o ya rota?",
+   "en": "This postcard is from after 1894. Is the tower still whole, or already broken?",
+   "fr": "Cette carte postale date d’après 1894. La tour y est-elle entière, ou déjà brisée ?",
+   "de": "Diese Postkarte stammt aus der Zeit nach 1894. Ist der Turm darauf noch ganz oder schon zerbrochen?",
+   "it": "Questa cartolina è di dopo il 1894. La torre è ancora intera, o già spezzata?",
+   "nl": "Deze ansichtkaart is van na 1894. Staat de toren er nog heel op, of al gebroken?",
+   "zh": "这张明信片拍摄于1894年之后。照片上的塔楼还是完整的，还是已经断了？",
+   "zht": "這張明信片拍攝於1894年之後。照片上的塔樓還是完整的，還是已經斷了？",
+   "bg": "Тази картичка е от след 1894 г. Кулата цяла ли е на нея, или вече разрушена?",
+   "pl": "Ta pocztówka powstała po 1894 roku. Czy wieża jest na niej cała, czy już złamana?",
+   "ro": "Această carte poștală este de după 1894. Apare turnul întreg sau deja frânt?"
+  },
+  "estado": "leída en sus fuentes",
+  "leida": "2026-12-04",
+  "en_el_prototipo": false,
+  "pensar_estado": "propuesta: Jerome la ve antes de integrarla (B8, apartado 2)",
+  "idiomas": "traducida por el chat a mano el 4-12-2026; sin leer por un nativo (IDIOMAS.md)",
+  "notas": "Lo de los piratas (Turismo de Tenerife) solo se vio en el buscador: no entra."
+ },
+ "comprobar": "Al mirar la postal: que se vea la torre (rota o entera) para que el «Para pensar» tenga respuesta.",
+ "preparado": "2026-12-04"
+}

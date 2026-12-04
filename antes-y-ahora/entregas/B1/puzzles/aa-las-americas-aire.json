@@ -1,0 +1,196 @@
+{
+ "id": "aa-las-americas-aire",
+ "bloque": "B1",
+ "municipio": "Arona",
+ "ine": "38006",
+ "nucleo": "Playa de las Américas",
+ "ficha_app": "playa-americas",
+ "coordenadas": [
+  28.062,
+  -16.7342
+ ],
+ "tipo": "aire",
+ "antigua": {
+  "fuente": "CNIG, Fototeca Digital",
+  "autorizacion": "../../../fotos-autorizaciones/README.md (1.1)",
+  "vuelo": "Interministerial",
+  "año": null,
+  "fotograma": null,
+  "visor": "https://fototeca.cnig.es/fototeca?center=-1862842.6,3256792.8&zoom=15&srs=EPSG:3857",
+  "licencia": "CC BY 4.0",
+  "licencia_texto": "Uso libre citando la procedencia (CNIG, correo del 3-12-2026)",
+  "credito": {
+   "es": "Obra derivada de VueloInterministerial 1976-1986 CC-BY 4.0 scne.es",
+   "en": "Obra derivada de VueloInterministerial 1976-1986 CC-BY 4.0 scne.es",
+   "fr": "Obra derivada de VueloInterministerial 1976-1986 CC-BY 4.0 scne.es",
+   "de": "Obra derivada de VueloInterministerial 1976-1986 CC-BY 4.0 scne.es",
+   "it": "Obra derivada de VueloInterministerial 1976-1986 CC-BY 4.0 scne.es",
+   "nl": "Obra derivada de VueloInterministerial 1976-1986 CC-BY 4.0 scne.es",
+   "zh": "Obra derivada de VueloInterministerial 1976-1986 CC-BY 4.0 scne.es",
+   "zht": "Obra derivada de VueloInterministerial 1976-1986 CC-BY 4.0 scne.es",
+   "bg": "Obra derivada de VueloInterministerial 1976-1986 CC-BY 4.0 scne.es",
+   "pl": "Obra derivada de VueloInterministerial 1976-1986 CC-BY 4.0 scne.es",
+   "ro": "Obra derivada de VueloInterministerial 1976-1986 CC-BY 4.0 scne.es"
+  },
+  "credito_leido": "captura del CNIG del 3-12-2026",
+  "original": null,
+  "fichero": null,
+  "sha256": null,
+  "estado": "falta elegir el fotograma en el visor y bajarlo"
+ },
+ "hoy": {
+  "fuente": "CNIG, PNOA",
+  "año": 2024,
+  "visor": "https://fototeca.cnig.es/fototeca?center=-1862842.6,3256792.8&zoom=15&srs=EPSG:3857",
+  "licencia": "CC BY 4.0",
+  "credito": {
+   "es": "Obra derivada de PNOA 2024 CC-BY 4.0 scne.es",
+   "en": "Obra derivada de PNOA 2024 CC-BY 4.0 scne.es",
+   "fr": "Obra derivada de PNOA 2024 CC-BY 4.0 scne.es",
+   "de": "Obra derivada de PNOA 2024 CC-BY 4.0 scne.es",
+   "it": "Obra derivada de PNOA 2024 CC-BY 4.0 scne.es",
+   "nl": "Obra derivada de PNOA 2024 CC-BY 4.0 scne.es",
+   "zh": "Obra derivada de PNOA 2024 CC-BY 4.0 scne.es",
+   "zht": "Obra derivada de PNOA 2024 CC-BY 4.0 scne.es",
+   "bg": "Obra derivada de PNOA 2024 CC-BY 4.0 scne.es",
+   "pl": "Obra derivada de PNOA 2024 CC-BY 4.0 scne.es",
+   "ro": "Obra derivada de PNOA 2024 CC-BY 4.0 scne.es"
+  },
+  "credito_leido": "captura del CNIG del 3-12-2026",
+  "original": null,
+  "fichero": null,
+  "sha256": null,
+  "estado": "falta bajar el PNOA 2024 con el mismo encuadre que la antigua"
+ },
+ "historia": {
+  "id": "h-despegue-sur",
+  "clase": "hecho",
+  "titulo": {
+   "es": "El despegue del sur",
+   "en": "The take-off of the south",
+   "fr": "L’essor du sud",
+   "de": "Der Aufbruch des Südens",
+   "it": "Il decollo del sud",
+   "nl": "De opmars van het zuiden",
+   "zh": "南部的腾飞",
+   "zht": "南部的騰飛",
+   "bg": "Възходът на юга",
+   "pl": "Rozkwit południa",
+   "ro": "Avântul sudului"
+  },
+  "partes": [
+   {
+    "texto": {
+     "es": "Donde hoy está Playa de las Américas, antes solo había un erial.",
+     "en": "Where Playa de las Américas stands today, there was once only barren land.",
+     "fr": "Là où se trouve aujourd’hui Playa de las Américas, il n’y avait autrefois qu’une terre en friche.",
+     "de": "Wo heute Playa de las Américas liegt, gab es früher nur brachliegendes Land.",
+     "it": "Dove oggi c’è Playa de las Américas, prima c’era solo una terra incolta.",
+     "nl": "Waar nu Playa de las Américas ligt, was vroeger alleen braakland.",
+     "zh": "如今美洲海滩所在的地方，从前只是一片荒地。",
+     "zht": "如今美洲海灘所在的地方，從前只是一片荒地。",
+     "bg": "Там, където днес е Плая де лас Америкас, някога имало само пустееща земя.",
+     "pl": "Tam, gdzie dziś leży Playa de las Américas, był kiedyś tylko nieużytek.",
+     "ro": "Acolo unde azi se află Playa de las Américas, odinioară era doar un pământ pustiu."
+    },
+    "fuentes": [
+     {
+      "nombre": "Diario de Avisos, Nacho Martín, «El ‘milagro’ para promocionar el Sur cumple 50 años» (22-01-2024)",
+      "url": "https://diariodeavisos.elespanol.com/2024/01/el-milagro-para-promocionar-el-sur-cumple-50-anos/"
+     },
+     {
+      "nombre": "Diario de Avisos, J. C. Mateu, «Medio siglo del primer hotel en Playa de Las Américas» (09-07-2022)",
+      "url": "https://diariodeavisos.elespanol.com/2022/07/hotel-playa-de-las-americas/"
+     }
+    ]
+   },
+   {
+    "texto": {
+     "es": "En 1965 llegó a la isla la familia Puig, industriales catalanes, con la idea de levantar aquí un gran destino turístico.",
+     "en": "In 1965 the Puig family, Catalan industrialists, came to the island with the idea of building a great holiday destination here.",
+     "fr": "En 1965, la famille Puig, des industriels catalans, arriva sur l’île avec l’idée de créer ici une grande destination touristique.",
+     "de": "1965 kam die Familie Puig, katalanische Industrielle, auf die Insel, mit der Idee, hier ein großes Urlaubsziel zu bauen.",
+     "it": "Nel 1965 arrivò sull’isola la famiglia Puig, industriali catalani, con l’idea di costruire qui una grande meta turistica.",
+     "nl": "In 1965 kwam de familie Puig, Catalaanse industriëlen, naar het eiland met het plan hier een grote vakantiebestemming te bouwen.",
+     "zh": "1965年，加泰罗尼亚实业家普伊格（Puig）家族来到岛上，打算在这里建起一个大型旅游胜地。",
+     "zht": "1965年，加泰隆尼亞實業家普伊格（Puig）家族來到島上，打算在這裡建起一個大型旅遊勝地。",
+     "bg": "През 1965 г. на острова пристигнало семейство Пуч, каталонски индустриалци, с идеята да изградят тук голям туристически курорт.",
+     "pl": "W 1965 roku na wyspę przybyła rodzina Puig, katalońscy przemysłowcy, z pomysłem, by zbudować tu wielki ośrodek turystyczny.",
+     "ro": "În 1965 a sosit pe insulă familia Puig, industriași catalani, cu ideea de a construi aici o mare destinație turistică."
+    },
+    "fuentes": [
+     {
+      "nombre": "Diario de Avisos, J. C. Mateu, «Medio siglo del primer hotel en Playa de Las Américas» (09-07-2022)",
+      "url": "https://diariodeavisos.elespanol.com/2022/07/hotel-playa-de-las-americas/"
+     },
+     {
+      "nombre": "Diario de Avisos, Nacho Martín, «El ‘milagro’ para promocionar el Sur cumple 50 años» (22-01-2024)",
+      "url": "https://diariodeavisos.elespanol.com/2024/01/el-milagro-para-promocionar-el-sur-cumple-50-anos/"
+     }
+    ]
+   },
+   {
+    "texto": {
+     "es": "En 1973 se creó en Tenerife el primer Patronato de Turismo de España.",
+     "en": "In 1973 Spain’s first tourist board was created in Tenerife.",
+     "fr": "En 1973 fut créé à Tenerife le premier office de tourisme d’Espagne.",
+     "de": "1973 wurde auf Teneriffa der erste Tourismusverband Spaniens gegründet.",
+     "it": "Nel 1973 nacque a Tenerife il primo ente del turismo della Spagna.",
+     "nl": "In 1973 werd op Tenerife het eerste toeristenbureau van Spanje opgericht.",
+     "zh": "1973年，西班牙第一个旅游促进局在特内里费成立。",
+     "zht": "1973年，西班牙第一個旅遊促進局在特內里費成立。",
+     "bg": "През 1973 г. на Тенерифе било създадено първото туристическо настоятелство в Испания.",
+     "pl": "W 1973 roku na Teneryfie powstała pierwsza w Hiszpanii rada ds. turystyki.",
+     "ro": "În 1973 s-a creat în Tenerife primul consiliu de turism din Spania."
+    },
+    "fuentes": [
+     {
+      "nombre": "Diario de Avisos, Nacho Martín, «El ‘milagro’ para promocionar el Sur cumple 50 años» (22-01-2024)",
+      "url": "https://diariodeavisos.elespanol.com/2024/01/el-milagro-para-promocionar-el-sur-cumple-50-anos/"
+     }
+    ]
+   },
+   {
+    "texto": {
+     "es": "En 1975, la primera estadística contó 1.100.000 turistas. En 2024 ya pasaban de cinco millones.",
+     "en": "In 1975 the first count recorded 1,100,000 tourists. By 2024 there were more than five million.",
+     "fr": "En 1975, la première statistique compta 1 100 000 touristes. En 2024, ils étaient déjà plus de cinq millions.",
+     "de": "1975 zählte die erste Statistik 1.100.000 Touristen. 2024 waren es schon mehr als fünf Millionen.",
+     "it": "Nel 1975 la prima statistica contò 1.100.000 turisti. Nel 2024 erano già più di cinque milioni.",
+     "nl": "In 1975 telde de eerste statistiek 1.100.000 toeristen. In 2024 waren het er al meer dan vijf miljoen.",
+     "zh": "1975年，第一份统计记录了110万名游客。到2024年，已经超过500万。",
+     "zht": "1975年，第一份統計記錄了110萬名遊客。到2024年，已經超過500萬。",
+     "bg": "През 1975 г. първата статистика отчела 1 100 000 туристи. През 2024 г. те вече били над пет милиона.",
+     "pl": "W 1975 roku pierwsza statystyka odnotowała 1 100 000 turystów. W 2024 roku było ich już ponad pięć milionów.",
+     "ro": "În 1975, prima statistică a numărat 1.100.000 de turiști. În 2024 erau deja peste cinci milioane."
+    },
+    "fuentes": [
+     {
+      "nombre": "Diario de Avisos, Nacho Martín, «El ‘milagro’ para promocionar el Sur cumple 50 años» (22-01-2024)",
+      "url": "https://diariodeavisos.elespanol.com/2024/01/el-milagro-para-promocionar-el-sur-cumple-50-anos/"
+     }
+    ]
+   }
+  ],
+  "pensar": {
+   "es": "En la foto antigua, ¿cuántos edificios cuenta? ¿Y en la de hoy?",
+   "en": "How many buildings can you count in the old photo? And in today’s?",
+   "fr": "Combien de bâtiments comptez-vous sur la photo ancienne ? Et sur celle d’aujourd’hui ?",
+   "de": "Wie viele Gebäude zählen Sie auf dem alten Foto? Und auf dem von heute?",
+   "it": "Quanti edifici conta nella foto antica? E in quella di oggi?",
+   "nl": "Hoeveel gebouwen telt u op de oude foto? En op die van nu?",
+   "zh": "老照片里您能数出几栋楼？今天的照片里呢？",
+   "zht": "老照片裡您能數出幾棟樓？今天的照片裡呢？",
+   "bg": "Колко сгради преброявате на старата снимка? А на днешната?",
+   "pl": "Ile budynków widać na starym zdjęciu? A na dzisiejszym?",
+   "ro": "Câte clădiri numărați în fotografia veche? Dar în cea de azi?"
+  },
+  "estado": "leída en sus fuentes",
+  "leida": "2026-12-04",
+  "en_el_prototipo": false,
+  "pensar_estado": "propuesta: Jerome la ve antes de integrarla (B8, apartado 2)",
+  "idiomas": "traducida por el chat a mano el 4-12-2026; sin leer por un nativo (IDIOMAS.md)",
+  "notas": "La fecha del primer hotel (el Gran Tinerfe) no casa entre los dos artículos (1972 y 1975): no se da."
+ },
+ "preparado": "2026-12-04"
+}

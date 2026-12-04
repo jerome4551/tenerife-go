@@ -1,0 +1,251 @@
+{
+ "id": "aa-icod-aire",
+ "bloque": "B2",
+ "municipio": "Icod de los Vinos",
+ "ine": "38022",
+ "nucleo": null,
+ "ficha_app": "ciudad-icod",
+ "coordenadas": [
+  28.3671,
+  -16.7138
+ ],
+ "tipo": "aire",
+ "antigua": {
+  "fuente": "CNIG, Fototeca Digital",
+  "autorizacion": "../../../fotos-autorizaciones/README.md (1.1)",
+  "vuelo": "Interministerial",
+  "año": null,
+  "fotograma": null,
+  "visor": "https://fototeca.cnig.es/fototeca?center=-1860571.7,3295336.0&zoom=15&srs=EPSG:3857",
+  "licencia": "CC BY 4.0",
+  "licencia_texto": "Uso libre citando la procedencia (CNIG, correo del 3-12-2026)",
+  "credito": {
+   "es": "Obra derivada de VueloInterministerial 1976-1986 CC-BY 4.0 scne.es",
+   "en": "Obra derivada de VueloInterministerial 1976-1986 CC-BY 4.0 scne.es",
+   "fr": "Obra derivada de VueloInterministerial 1976-1986 CC-BY 4.0 scne.es",
+   "de": "Obra derivada de VueloInterministerial 1976-1986 CC-BY 4.0 scne.es",
+   "it": "Obra derivada de VueloInterministerial 1976-1986 CC-BY 4.0 scne.es",
+   "nl": "Obra derivada de VueloInterministerial 1976-1986 CC-BY 4.0 scne.es",
+   "zh": "Obra derivada de VueloInterministerial 1976-1986 CC-BY 4.0 scne.es",
+   "zht": "Obra derivada de VueloInterministerial 1976-1986 CC-BY 4.0 scne.es",
+   "bg": "Obra derivada de VueloInterministerial 1976-1986 CC-BY 4.0 scne.es",
+   "pl": "Obra derivada de VueloInterministerial 1976-1986 CC-BY 4.0 scne.es",
+   "ro": "Obra derivada de VueloInterministerial 1976-1986 CC-BY 4.0 scne.es"
+  },
+  "credito_leido": "captura del CNIG del 3-12-2026",
+  "original": null,
+  "fichero": null,
+  "sha256": null,
+  "estado": "falta elegir el fotograma en el visor y bajarlo"
+ },
+ "hoy": {
+  "fuente": "CNIG, PNOA",
+  "año": 2024,
+  "visor": "https://fototeca.cnig.es/fototeca?center=-1860571.7,3295336.0&zoom=15&srs=EPSG:3857",
+  "licencia": "CC BY 4.0",
+  "credito": {
+   "es": "Obra derivada de PNOA 2024 CC-BY 4.0 scne.es",
+   "en": "Obra derivada de PNOA 2024 CC-BY 4.0 scne.es",
+   "fr": "Obra derivada de PNOA 2024 CC-BY 4.0 scne.es",
+   "de": "Obra derivada de PNOA 2024 CC-BY 4.0 scne.es",
+   "it": "Obra derivada de PNOA 2024 CC-BY 4.0 scne.es",
+   "nl": "Obra derivada de PNOA 2024 CC-BY 4.0 scne.es",
+   "zh": "Obra derivada de PNOA 2024 CC-BY 4.0 scne.es",
+   "zht": "Obra derivada de PNOA 2024 CC-BY 4.0 scne.es",
+   "bg": "Obra derivada de PNOA 2024 CC-BY 4.0 scne.es",
+   "pl": "Obra derivada de PNOA 2024 CC-BY 4.0 scne.es",
+   "ro": "Obra derivada de PNOA 2024 CC-BY 4.0 scne.es"
+  },
+  "credito_leido": "captura del CNIG del 3-12-2026",
+  "original": null,
+  "fichero": null,
+  "sha256": null,
+  "estado": "falta bajar el PNOA 2024 con el mismo encuadre que la antigua"
+ },
+ "historia": {
+  "id": "h-drago",
+  "clase": "dato",
+  "titulo": {
+   "es": "¿Cuántos años tiene el Drago?",
+   "en": "How old is the Drago?",
+   "fr": "Quel âge a le Drago ?",
+   "de": "Wie alt ist der Drago?",
+   "it": "Quanti anni ha il Drago?",
+   "nl": "Hoe oud is de Drago?",
+   "zh": "千年龙血树有多少岁？",
+   "zht": "千年龍血樹有多少歲？",
+   "bg": "На колко години е драконовото дърво?",
+   "pl": "Ile lat ma Drago?",
+   "ro": "Câți ani are Drago?"
+  },
+  "partes": [
+   {
+    "texto": {
+     "es": "Le llaman el Drago Milenario, pero el Ayuntamiento de Icod le da «más de 800 años», y ni eso es seguro.",
+     "en": "It is called the Drago Milenario, the “thousand-year-old dragon tree”, but Icod town council gives it “more than 800 years”, and even that is not certain.",
+     "fr": "On l’appelle le Drago Milenario, le «dragonnier millénaire», mais la mairie d’Icod lui donne «plus de 800 ans», et même cela n’est pas sûr.",
+     "de": "Man nennt ihn Drago Milenario, den „tausendjährigen Drachenbaum“, doch die Gemeinde Icod gibt ihm „mehr als 800 Jahre“, und selbst das ist nicht sicher.",
+     "it": "Lo chiamano Drago Milenario, la «dracena millenaria», ma il Comune di Icod gli dà «più di 800 anni», e nemmeno questo è sicuro.",
+     "nl": "Hij heet de Drago Milenario, de ‘duizendjarige drakenbloedboom’, maar de gemeente Icod geeft hem ‘meer dan 800 jaar’, en zelfs dat is niet zeker.",
+     "zh": "人们叫它「千年龙血树」，但伊科德市政府说它「800多岁」，而这个说法也不确定。",
+     "zht": "人們叫它「千年龍血樹」，但伊科德市政府說它「800多歲」，而這個說法也不確定。",
+     "bg": "Наричат го Хилядолетното драконово дърво, но община Икод му дава „над 800 години“, а и това не е сигурно.",
+     "pl": "Nazywa się je Drago Milenario, „tysiącletnim smoczym drzewem”, ale urząd gminy Icod podaje „ponad 800 lat”, i nawet to nie jest pewne.",
+     "ro": "I se spune Drago Milenario, „arborele-dragon milenar”, dar primăria din Icod îi dă „peste 800 de ani”, și nici asta nu e sigur."
+    },
+    "fuentes": [
+     {
+      "nombre": "La Maleta Inquieta, J. Garzón y R. Delgado, «Drago Milenario» (2026)",
+      "url": "https://lamaletainquieta.com/drago-milenario/"
+     }
+    ]
+   },
+   {
+    "texto": {
+     "es": "Un drago no tiene anillos como otros árboles: su edad se calcula contando los pisos de ramas, porque se ramifica cada vez que florece.",
+     "en": "A dragon tree has no growth rings like other trees: its age is estimated by counting the tiers of branches, because it branches each time it flowers.",
+     "fr": "Un dragonnier n’a pas de cernes comme les autres arbres : on estime son âge en comptant les étages de branches, car il se ramifie à chaque floraison.",
+     "de": "Ein Drachenbaum hat keine Jahresringe wie andere Bäume: Sein Alter schätzt man an den Astetagen, denn er verzweigt sich jedes Mal, wenn er blüht.",
+     "it": "Una dracena non ha anelli come gli altri alberi: la sua età si calcola contando i piani di rami, perché si ramifica ogni volta che fiorisce.",
+     "nl": "Een drakenbloedboom heeft geen jaarringen zoals andere bomen: zijn leeftijd schat men door de takverdiepingen te tellen, want hij vertakt zich telkens als hij bloeit.",
+     "zh": "龙血树不像别的树那样有年轮：它每开一次花就分一次枝，所以要数枝杈的层数来估算树龄。",
+     "zht": "龍血樹不像別的樹那樣有年輪：它每開一次花就分一次枝，所以要數枝杈的層數來估算樹齡。",
+     "bg": "Драконовото дърво няма годишни пръстени като другите дървета: възрастта му се изчислява по етажите на клоните, защото се разклонява всеки път, когато цъфти.",
+     "pl": "Smocze drzewo nie ma słojów jak inne drzewa: jego wiek ocenia się, licząc piętra gałęzi, bo rozgałęzia się za każdym razem, gdy zakwita.",
+     "ro": "Un arbore-dragon nu are inele ca alți copaci: vârsta i se calculează numărând etajele de ramuri, pentru că se ramifică de fiecare dată când înflorește."
+    },
+    "fuentes": [
+     {
+      "nombre": "La Maleta Inquieta, J. Garzón y R. Delgado, «Drago Milenario» (2026)",
+      "url": "https://lamaletainquieta.com/drago-milenario/"
+     }
+    ]
+   },
+   {
+    "texto": {
+     "es": "Su savia se vuelve roja al aire: es la «sangre de drago», que en el siglo XV se vendía en Europa para tintes y remedios.",
+     "en": "Its sap turns red in the air: this is “dragon’s blood”, which in the 15th century was sold in Europe for dyes and remedies.",
+     "fr": "Sa sève devient rouge à l’air : c’est le «sang-dragon», qu’on vendait en Europe au XVe siècle pour des teintures et des remèdes.",
+     "de": "Sein Saft färbt sich an der Luft rot: das „Drachenblut“, das im 15. Jahrhundert in Europa für Farbstoffe und Heilmittel verkauft wurde.",
+     "it": "La sua linfa all’aria diventa rossa: è il «sangue di drago», che nel Quattrocento si vendeva in Europa per tinture e rimedi.",
+     "nl": "Zijn sap wordt rood aan de lucht: dat is ‘drakenbloed’, dat in de 15e eeuw in Europa werd verkocht voor verfstoffen en geneesmiddelen.",
+     "zh": "它的树液遇到空气会变红，这就是「龙血」。15世纪时，龙血在欧洲被当作染料和药材出售。",
+     "zht": "它的樹液遇到空氣會變紅，這就是「龍血」。15世紀時，龍血在歐洲被當作染料和藥材出售。",
+     "bg": "Сокът му почервенява на въздуха: това е „драконовата кръв“, която през XV век се продавала в Европа за бои и лекове.",
+     "pl": "Jego sok czerwienieje na powietrzu: to „smocza krew”, którą w XV wieku sprzedawano w Europie jako barwnik i lekarstwo.",
+     "ro": "Seva lui se înroșește în aer: este „sângele de dragon”, care în secolul al XV-lea se vindea în Europa pentru vopsele și leacuri."
+    },
+    "fuentes": [
+     {
+      "nombre": "La Maleta Inquieta, J. Garzón y R. Delgado, «Drago Milenario» (2026)",
+      "url": "https://lamaletainquieta.com/drago-milenario/"
+     }
+    ]
+   },
+   {
+    "texto": {
+     "es": "Cuenta la tradición que su fama de milenario le vino del gran drago de La Orotava, al que se daban miles de años, cuando un temporal lo tumbó en 1867.",
+     "en": "Tradition says it inherited its “thousand-year” fame from the great dragon tree of La Orotava, said to be thousands of years old, when a storm brought that tree down in 1867.",
+     "fr": "La tradition raconte qu’il hérita sa réputation de millénaire du grand dragonnier de La Orotava, auquel on prêtait des milliers d’années, quand une tempête abattit celui-ci en 1867.",
+     "de": "Der Überlieferung nach erbte er seinen Ruf als Tausendjähriger vom großen Drachenbaum von La Orotava, dem man Jahrtausende zuschrieb, als ein Sturm diesen 1867 umwarf.",
+     "it": "Racconta la tradizione che la sua fama di millenario gli venne dalla grande dracena di La Orotava, a cui si davano migliaia di anni, quando una tempesta la abbatté nel 1867.",
+     "nl": "Volgens de overlevering erfde hij zijn faam als duizendjarige van de grote drakenbloedboom van La Orotava, die duizenden jaren oud zou zijn, toen een storm die boom in 1867 omverblies.",
+     "zh": "据传说，1867年拉奥罗塔瓦那棵据称有几千岁的大龙血树被风暴刮倒后，「千年」的名声就转到了它身上。",
+     "zht": "據傳說，1867年拉奧羅塔瓦那棵據稱有幾千歲的大龍血樹被風暴颳倒後，「千年」的名聲就轉到了它身上。",
+     "bg": "Според преданието славата на хилядолетно дърво му останала от голямото драконово дърво в Ла Оротава, на което приписвали хиляди години, след като буря го повалила през 1867 г.",
+     "pl": "Według tradycji sławę tysiąclatka przejął po wielkim smoczym drzewie z La Orotava, któremu przypisywano tysiące lat, gdy w 1867 roku powaliła je burza.",
+     "ro": "Tradiția spune că faima de milenar i-a venit de la marele arbore-dragon din La Orotava, căruia i se dădeau mii de ani, după ce o furtună l-a doborât în 1867."
+    },
+    "fuentes": [
+     {
+      "nombre": "La Maleta Inquieta, J. Garzón y R. Delgado, «Drago Milenario» (2026)",
+      "url": "https://lamaletainquieta.com/drago-milenario/"
+     },
+     {
+      "nombre": "Flora Canaria, «Los pisos de vegetación de Humboldt»",
+      "url": "https://floracanaria.com/canary_islands_flora/canarias/pisos_vegetacion_humboldt.html"
+     }
+    ],
+    "leyenda": true
+   }
+  ],
+  "pensar": {
+   "es": "Nadie sabe con certeza su edad. Llamarlo «Milenario», ¿es un error o una leyenda?",
+   "en": "No one knows its age for sure. Is calling it “thousand-year-old” a mistake or a legend?",
+   "fr": "Personne ne connaît son âge avec certitude. L’appeler «millénaire», est-ce une erreur ou une légende ?",
+   "de": "Niemand kennt sein Alter genau. Ist „tausendjährig“ ein Irrtum oder eine Legende?",
+   "it": "Nessuno conosce con certezza la sua età. Chiamarlo «millenario» è un errore o una leggenda?",
+   "nl": "Niemand weet zijn leeftijd zeker. Is hem ‘duizendjarig’ noemen een vergissing of een legende?",
+   "zh": "没有人确切知道它的年龄。叫它「千年」，是个错误，还是一个传说？",
+   "zht": "沒有人確切知道它的年齡。叫它「千年」，是個錯誤，還是一個傳說？",
+   "bg": "Никой не знае със сигурност възрастта му. Да го наричаш „хилядолетно“ грешка ли е, или легенда?",
+   "pl": "Nikt nie zna dokładnie jego wieku. Czy nazywanie go „tysiącletnim” to błąd, czy legenda?",
+   "ro": "Nimeni nu-i știe sigur vârsta. A-i spune „milenar” e o greșeală sau o legendă?"
+  },
+  "estado": "leída en sus fuentes",
+  "leida": "2026-12-04",
+  "en_el_prototipo": false,
+  "pensar_estado": "propuesta: Jerome la ve antes de integrarla (B8, apartado 2)",
+  "idiomas": "traducida por el chat a mano el 4-12-2026; sin leer por un nativo (IDIOMAS.md)",
+  "notas": "Fuente de divulgación que cita al Ayuntamiento de Icod. Sin el estudio botánico leído: no se da otra cifra."
+ },
+ "historia_bloque": "B5",
+ "poblacion": {
+  "censo": {
+   "año": 1981,
+   "personas": 18612,
+   "tipo": "población de hecho (quien pasó allí la noche del censo)",
+   "fuente": {
+    "nombre": "INE, tabla 3071, población de hecho de los censos (1900-1991)",
+    "url": "https://www.ine.es/jaxiT3/Tabla.htm?t=3071"
+   }
+  },
+  "padron": {
+   "año": 2026,
+   "personas": 24710,
+   "tipo": "cifra oficial del padrón a 1 de enero",
+   "fuente": {
+    "nombre": "INE, tabla 2892, cifras oficiales del Padrón municipal (Santa Cruz de Tenerife)",
+    "url": "https://www.ine.es/jaxiT3/Tabla.htm?t=2892"
+   }
+  },
+  "frase": {
+   "es": "En el censo de 1981 se contaron en Icod de los Vinos 18.612 personas; según el padrón de 2026, hoy viven 24.710.",
+   "en": "The 1981 census counted 18,612 people in Icod de los Vinos; according to the 2026 municipal register, 24,710 live there today.",
+   "fr": "Le recensement de 1981 a compté 18 612 personnes à Icod de los Vinos ; selon le registre municipal de 2026, 24 710 y vivent aujourd’hui.",
+   "de": "Bei der Volkszählung von 1981 wurden in Icod de los Vinos 18.612 Menschen gezählt; laut Melderegister von 2026 leben dort heute 24.710.",
+   "it": "Nel censimento del 1981 ad Icod de los Vinos si contarono 18.612 persone; secondo l’anagrafe del 2026, oggi ci vivono 24.710.",
+   "nl": "Bij de volkstelling van 1981 werden in Icod de los Vinos 18.612 mensen geteld; volgens het bevolkingsregister van 2026 wonen er nu 24.710.",
+   "zh": "1981年人口普查时，伊科德共统计到18612人；据2026年户籍登记，如今这里有24710位居民。",
+   "zht": "1981年人口普查時，伊科德共統計到18612人；據2026年戶籍登記，如今這裡有24710位居民。",
+   "bg": "При преброяването от 1981 г. в Икод де лос Винос са преброени 18 612 души; според регистъра на населението от 2026 г. днес там живеят 24 710 души.",
+   "pl": "W spisie ludności z 1981 roku w gminie Icod de los Vinos naliczono 18 612 osób; według rejestru mieszkańców z 2026 roku mieszka tam dziś 24 710 osób.",
+   "ro": "La recensământul din 1981, în Icod de los Vinos au fost numărate 18.612 persoane; potrivit registrului populației din 2026, astăzi locuiesc acolo 24.710 persoane."
+  },
+  "nota": {
+   "es": "El censo contaba a quien pasó allí la noche del censo, también a los visitantes; el padrón cuenta a quien vive allí.",
+   "en": "The census counted everyone who spent census night there, visitors included; the municipal register counts the people who live there.",
+   "fr": "Le recensement comptait ceux qui avaient passé la nuit du recensement sur place, visiteurs compris ; le registre municipal compte ceux qui y vivent.",
+   "de": "Die Volkszählung erfasste alle, die in der Zählnacht dort übernachteten, auch Besucher; das Einwohnerregister zählt, wer dort wohnt.",
+   "it": "Il censimento contava chi aveva passato lì la notte del censimento, visitatori compresi; l’anagrafe conta chi ci vive.",
+   "nl": "De volkstelling telde iedereen die er de nacht van de telling doorbracht, ook bezoekers; het bevolkingsregister telt wie er woont.",
+   "zh": "人口普查统计的是普查当晚在当地过夜的所有人，包括游客；户籍登记统计的是在当地居住的人。",
+   "zht": "人口普查統計的是普查當晚在當地過夜的所有人，包括遊客；戶籍登記統計的是在當地居住的人。",
+   "bg": "Преброяването отчитало всички, пренощували там в нощта на преброяването, включително гостите; регистърът на населението отчита живеещите там.",
+   "pl": "Spis ludności obejmował wszystkich, którzy spędzili tam noc spisu, także przyjezdnych; rejestr mieszkańców liczy tych, którzy tam mieszkają.",
+   "ro": "Recensământul îi număra pe toți cei care petreceau acolo noaptea recensământului, inclusiv vizitatorii; registrul populației îi numără pe cei care locuiesc acolo."
+  },
+  "nota_fuente": {
+   "nombre": "INE, «Alteraciones de los municipios en los Censos de Población desde 1842», metodología",
+   "url": "https://ine.es/alteraciones/alteraciones_municipios_metodologia.pdf"
+  },
+  "aviso": "El censo es el más cercano al fotograma (1981, si es de 1980 a 1986). Si el fotograma es de otro año, se cambia (B2, apartado 4).",
+  "serie_censos": {
+   "1960": 15042,
+   "1970": 18883,
+   "1981": 18612,
+   "1991": 21329
+  }
+ },
+ "preparado": "2026-12-04"
+}

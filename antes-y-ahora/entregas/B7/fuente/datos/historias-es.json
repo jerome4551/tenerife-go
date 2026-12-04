@@ -1,0 +1,448 @@
+{
+ "h-nombre-los-cristianos": {"bloque": "B1", "clase": "hecho", "titulo": "Por qué se llama Los Cristianos",
+  "partes": [
+   {"texto": "Los guanches llamaban «cristianos» a los conquistadores.", "fuentes": ["da-2018-toponimia"]},
+   {"texto": "Por esta costa desembarcaron los cristianos, al mando del capitán Grimón, para sofocar una rebelión en las Mesas de Guaza.", "fuentes": ["da-2018-toponimia"]},
+   {"texto": "Y el lugar del desembarco se quedó con ese nombre: Los Cristianos.", "fuentes": ["da-2018-toponimia"]},
+   {"texto": "La montaña de Los Cristianos tenía nombre guanche: Chajofé, según Bethencourt Alfonso.", "fuentes": ["ulpgc-guanchismos-15061"]}],
+  "pensar": "Mire la playa: ¿por qué cree que alguien elegiría este sitio para desembarcar?",
+  "estado": "escrita en el prototipo (fuentes leídas el 2-12-2026)"},
+
+ "h-puerto-islas": {"bloque": "B1", "clase": "hecho", "titulo": "El puerto de las islas",
+  "partes": [
+   {"texto": "Desde este puerto salen barcos hacia otras tres islas: La Gomera, La Palma y El Hierro.", "fuentes": ["webtenerife-puerto-cristianos"]},
+   {"texto": "Atracan en San Sebastián de La Gomera, en La Estaca (El Hierro) y en Santa Cruz de La Palma.", "fuentes": ["webtenerife-puerto-cristianos"]},
+   {"texto": "Dos navieras cubren estas rutas.", "fuentes": ["webtenerife-puerto-cristianos"]}],
+  "pensar": "¿Qué cree que llevaban los barcos de este puerto antes de que llegaran los turistas?",
+  "estado": "escrita en el prototipo (fuentes leídas el 2-12-2026)",
+  "notas": "La fuente no dice la frecuencia: no se dice «todos los días»."},
+
+ "h-cardones": {"bloque": "B1", "clase": "dato", "titulo": "Cardones y tuneras",
+  "partes": [
+   {"texto": "El cardón es un endemismo canario: en estado natural, solo crece en estas islas.", "fuentes": ["miteco-cardon"]},
+   {"texto": "Puede medir de 2 a 4 metros.", "fuentes": ["miteco-cardon"]},
+   {"texto": "En las tuneras vive la cochinilla, un insecto que se alimenta de su savia. De ella se sacaba el carmín, un tinte rojo muy valioso.", "fuentes": ["rtvc-tuneras"]},
+   {"texto": "En el siglo XIX, la cochinilla fue la gran industria de Canarias, hasta que llegó el tinte sintético.", "fuentes": ["xataka-cultivos"]}],
+  "pensar": "Un insecto tan pequeño fue la gran industria de las islas. ¿Qué cree que pasó con quienes vivían de él cuando llegó el tinte sintético?",
+  "estado": "escrita en el prototipo (fuentes leídas el 2-12-2026)"},
+
+ "h-temporal-1979": {"bloque": "B1", "clase": "hecho", "titulo": "El temporal de 1979",
+  "partes": [
+   {"texto": "En 1979, un temporal azotó el puerto de Los Cristianos.", "fuentes": ["da-2024-temporal-1979"]},
+   {"texto": "Las olas arrancaron 160 de los 200 metros del espigón, y los ferris no pudieron salir durante varios días.", "fuentes": ["da-2024-temporal-1979"]},
+   {"texto": "Los daños superaron los 130 millones de pesetas: para el Gobierno central, fue «catastrófico».", "fuentes": ["da-2024-temporal-1979"]}],
+  "pensar": "Esta foto es de 1982, tres años después del temporal. Compare el puerto de entonces con el de hoy: ¿cuánto ha crecido?",
+  "estado": "escrita en el prototipo (fuentes leídas el 2-12-2026)",
+  "notas": "El artículo da dos fechas que no casan (agosto y enero): se dice solo el año. El «Para pensar» dice 1982: si el fotograma elegido es otro año, se cambia."},
+
+ "h-caserio-ciudad": {"bloque": "B1", "clase": "hecho", "titulo": "De caserío a ciudad",
+  "partes": [
+   {"texto": "En la década de 1860, Los Cristianos era un caserío de Arona: tres casas de una planta, una de dos y una choza.", "fuentes": ["wikipedia-los-cristianos"]},
+   {"texto": "En 2017 ya vivían aquí 21.235 personas.", "fuentes": ["wikipedia-los-cristianos"]},
+   {"texto": "Y hoy, el turismo es lo que más empleo da.", "fuentes": ["wikipedia-los-cristianos"]}],
+  "pensar": "En la foto antigua, ¿qué había donde hoy están los hoteles?",
+  "estado": "escrita en el prototipo (fuentes leídas el 2-12-2026)",
+  "notas": "Pendiente: la fuente primaria (el diccionario de Pedro de Olive, 1865) no se ha encontrado en línea el 4-12-2026."},
+
+ "h-los-cristianos-arona": {"bloque": "B1", "clase": "hecho", "titulo": "Los Cristianos y Arona",
+  "partes": [
+   {"texto": "Los Cristianos pertenece al municipio de Arona.", "fuentes": ["wikipedia-los-cristianos"]},
+   {"texto": "En 1798, Arona se separó de Vilaflor: el Ayuntamiento lo cuenta como el comienzo de su historia.", "fuentes": ["arona-bic"]},
+   {"texto": "Hoy Los Cristianos va tomando el relevo del pueblo de Arona como centro del sur: aquí están el Centro Cultural y los Juzgados de Arona.", "fuentes": ["wikipedia-los-cristianos"]}],
+  "pensar": "El pueblo de Arona está en lo alto y Los Cristianos, en la costa. ¿Por qué cree que el centro se ha ido acercando al mar?",
+  "estado": "escrita en el prototipo (fuentes leídas el 2-12-2026)"},
+
+ "h-guayota": {"bloque": "B1", "clase": "leyenda", "titulo": "Guayota, el demonio del Teide",
+  "partes": [
+   {"texto": "Los guanches llamaban al Teide Echeyde, que quiere decir «morada de Guayota, el Maligno».", "fuentes": ["miteco-teide-historia"]},
+   {"texto": "Cuenta la leyenda que un día Guayota raptó a Magec, el dios del Sol, y lo encerró dentro del volcán. La isla se quedó a oscuras.", "fuentes": ["miteco-teide-historia"]},
+   {"texto": "Los guanches rogaron a Achamán, el dios supremo del cielo. Él liberó al Sol y venció a Guayota.", "fuentes": ["miteco-teide-historia"]},
+   {"texto": "Y selló la boca del volcán con una enorme roca: el Pan de Azúcar, el cono de la cima del Teide.", "fuentes": ["miteco-teide-historia"]}],
+  "pensar": "Mire la cima del Teide: ¿ve el Pan de Azúcar del que habla la leyenda?",
+  "estado": "escrita en el prototipo (fuentes leídas el 2-12-2026)",
+  "notas": "Respecto al prototipo, solo se añade «Cuenta la leyenda que» en la parte 2, para que se lea como leyenda."},
+
+ "h-despegue-sur": {"bloque": "B1", "clase": "hecho", "titulo": "El despegue del sur",
+  "partes": [
+   {"texto": "Donde hoy está Playa de las Américas, antes solo había un erial.", "fuentes": ["da-2024-patronato", "da-2022-gran-tinerfe"]},
+   {"texto": "En 1965 llegó a la isla la familia Puig, industriales catalanes, con la idea de levantar aquí un gran destino turístico.", "fuentes": ["da-2022-gran-tinerfe", "da-2024-patronato"]},
+   {"texto": "En 1973 se creó en Tenerife el primer Patronato de Turismo de España.", "fuentes": ["da-2024-patronato"]},
+   {"texto": "En 1975, la primera estadística contó 1.100.000 turistas. En 2024 ya pasaban de cinco millones.", "fuentes": ["da-2024-patronato"]}],
+  "pensar": "En la foto antigua, ¿cuántos edificios cuenta? ¿Y en la de hoy?",
+  "estado": "leída en sus fuentes (4-12-2026)",
+  "notas": "La fecha del primer hotel (el Gran Tinerfe) no casa entre los dos artículos (1972 y 1975): no se da."},
+
+ "h-suecos": {"bloque": "B1", "clase": "dato", "titulo": "Los suecos que vinieron al sol",
+  "partes": [
+   {"texto": "A finales de los años 50 llegaron a Los Cristianos los primeros suecos: personas en silla de ruedas que buscaban un clima suave.", "fuentes": ["svk-historia"]},
+   {"texto": "Empezaron en una casa alquilada del pueblo, y en 1963 se terminó la Casa Sueca, con fisioterapia y terapia ocupacional.", "fuentes": ["svk-historia"]},
+   {"texto": "La iglesia sueca cuenta que con ellos empezó el turismo en esta parte de la isla.", "fuentes": ["svk-historia"]},
+   {"texto": "Hoy la Casa Sueca es una iglesia, en el paseo marítimo.", "fuentes": ["svk-kyrkan"]}],
+  "pensar": "Para alguien de Suecia, ¿qué tendría de especial un invierno aquí?",
+  "estado": "leída en sus fuentes (4-12-2026)"},
+
+ "h-piratas-1746": {"bloque": "B1", "clase": "leyenda", "titulo": "Piratas en el puerto",
+  "partes": [
+   {"texto": "Según el Libro de Milagros de Adeje, el 18 de enero de 1746 desembarcaron piratas ingleses en el puerto de Los Cristianos.", "fuentes": ["da-2022-adeje-leyendas"]},
+   {"texto": "Durante horas atacaron la costa.", "fuentes": ["da-2022-adeje-leyendas"]},
+   {"texto": "Cuenta la tradición que un centenar de vecinos, refugiados en la iglesia, vieron moverse la imagen de la Virgen de la Encarnación, con el rostro brillante.", "fuentes": ["da-2022-adeje-leyendas"]},
+   {"texto": "Varios testigos lo firmaron seis días después. Es uno de los 23 prodigios que recoge el libro.", "fuentes": ["da-2022-adeje-leyendas"]}],
+  "pensar": "Muchas leyendas nacen de un hecho real. ¿Qué parte de esta cree que pasó de verdad?",
+  "estado": "leída en sus fuentes (4-12-2026)",
+  "notas": "Una sola fuente, de un investigador de leyendas; no se ha encontrado otra de historia. El artículo no dice en qué iglesia estaban."},
+
+ "h-las-galletas": {"bloque": "B1", "clase": "dato", "titulo": "Galletas que no son de comer",
+  "partes": [
+   {"texto": "El nombre de Las Galletas ya aparece en repartos de tierras de 1516 y 1522.", "fuentes": ["tw-2025-galletas"]},
+   {"texto": "Nadie sabe seguro de dónde viene.", "fuentes": ["tw-2025-galletas"]},
+   {"texto": "Para la Academia Canaria de la Lengua, lo más probable es que venga del portugués «calheta», una cala pequeña. Ningún documento lo une a las galletas de los barcos.", "fuentes": ["tw-2025-galletas"]},
+   {"texto": "A su lado nació Ten-Bel, de «Tenerife» y «Bélgica»: la primera urbanización turística del sur.", "fuentes": ["da-2023-tenbel", "da-2024-patronato"]}],
+  "pensar": "Busque en la foto la pequeña cala del pueblo. ¿Le parece que el nombre le viene bien?",
+  "estado": "leída en sus fuentes (4-12-2026)",
+  "notas": "Lo de la Academia Canaria de la Lengua llega por El Día (traducido por Tenerife Weekly); el texto de la Academia no se ha leído directamente."},
+
+ "h-taoro": {"bloque": "B3", "clase": "hecho", "titulo": "El primer gran hotel",
+  "partes": [
+   {"texto": "A finales del siglo XIX llegaban a este valle viajeros europeos enfermos, sobre todo del pulmón, en busca de un clima suave.", "fuentes": ["glemus-sanatorium"]},
+   {"texto": "En 1886 nació en el Puerto la primera compañía turística de Canarias.", "fuentes": ["glemus-sanatorium"]},
+   {"texto": "El Gran Hotel Taoro abrió el 22 de diciembre de 1890, con planos del arquitecto francés Adolph Coquet. Se considera el primer gran hotel de lujo de España.", "fuentes": ["alimarket-2017-taoro", "forbes-2025-taoro"]},
+   {"texto": "En 1975 dejó de ser hotel. Tras casi medio siglo y una gran restauración, ha vuelto a abrir.", "fuentes": ["hoteldesigns-2025-taoro", "forbes-2025-taoro", "da-2026-taoro"]}],
+  "pensar": "Hace más de 130 años, muchos viajeros venían a este valle por su salud. ¿A qué vienen hoy?",
+  "pensar_aire": "En el censo de 1981 se contaron aquí más personas de las que hoy viven. ¿Quiénes cree que eran?",
+  "estado": "leída en sus fuentes (4-12-2026)",
+  "notas": "La fecha de la reapertura no casa (septiembre-octubre de 2025 y 13-03-2026): no se da. Sin Agatha Christie (no se leyó la fuente)."},
+
+ "h-botanico": {"bloque": "B3", "clase": "hecho", "titulo": "El jardín del rey",
+  "partes": [
+   {"texto": "Lo mandó crear el rey Carlos III, por una Real Orden del 17 de agosto de 1788.", "fuentes": ["garcia-cabezon-jardin", "webtenerife-botanico"]},
+   {"texto": "Era un jardín de aclimatación: las plantas de los trópicos se acostumbraban aquí a un clima nuevo antes de llevarlas a los jardines de Madrid y Aranjuez.", "fuentes": ["darias-jardineria", "webtenerife-botanico"]},
+   {"texto": "El rey se lo encargó a Alonso de Nava Grimón, marqués de Villanueva del Prado.", "fuentes": ["garcia-cabezon-jardin"]},
+   {"texto": "Se pensó en tres sitios: La Laguna, Santa Úrsula y el Puerto. Ganó el Puerto.", "fuentes": ["darias-jardineria"]}],
+  "pensar": "Si usted fuera el marqués, ¿por qué elegiría el Puerto y no La Laguna?",
+  "estado": "leída en sus fuentes (4-12-2026)"},
+
+ "h-martianez": {"bloque": "B3", "clase": "hecho", "titulo": "De las rocas al lago",
+  "partes": [
+   {"texto": "Donde hoy está el Lago, en los llanos de Martiánez, había charcos naturales entre las rocas.", "fuentes": ["wikipedia-martianez"]},
+   {"texto": "César Manrique lo diseñó con piedra volcánica.", "fuentes": ["wikipedia-martianez", "da-2019-manrique"]},
+   {"texto": "El 19 de abril de 1975 le enseñó la maqueta al ministro de Información y Turismo.", "fuentes": ["fcm-amigo-olcina"]},
+   {"texto": "El Lago se inauguró el 30 de abril de 1977.", "fuentes": ["fcm-amigo-olcina", "da-2019-manrique"]}],
+  "pensar": "Compare las dos fotos: ¿qué queda hoy de la costa de rocas de 1893?",
+  "estado": "leída en sus fuentes (4-12-2026)",
+  "notas": "El día de la inauguración sale de un pie de foto del archivo de la Fundación César Manrique (sustituye a EcuRed)."},
+
+ "h-san-telmo": {"bloque": "B3", "clase": "hecho", "titulo": "La ermita de los pescadores",
+  "partes": [
+   {"texto": "En 1626, los pescadores del Puerto levantaron aquí una pequeña ermita a su patrón, San Telmo.", "fuentes": ["da-2026-san-telmo"]},
+   {"texto": "La imagen del santo la regaló en 1783 el mayordomo de la ermita.", "fuentes": ["da-2026-san-telmo"]},
+   {"texto": "Desde 2000 es Bien de Interés Cultural.", "fuentes": ["da-2026-san-telmo"]},
+   {"texto": "Hoy la rodean tiendas, heladerías y una de las zonas de baño más concurridas del Puerto.", "fuentes": ["da-2026-san-telmo"]}],
+  "pensar": "En 1893, la ermita estaba casi sola junto al mar. ¿Qué tiene hoy alrededor?",
+  "estado": "leída en sus fuentes (4-12-2026)",
+  "notas": "El decreto del BIC (Decreto 21/2000) no se ha leído en el BOC: el año sale del artículo."},
+
+ "h-humboldt": {"bloque": "B3", "clase": "hecho", "titulo": "El valle de Humboldt",
+  "partes": [
+   {"texto": "El 19 de junio de 1799, el naturalista Alexander von Humboldt desembarcó en Santa Cruz. Solo pasó seis días en Tenerife.", "fuentes": ["da-2018-humboldt", "floracanaria-humboldt"]},
+   {"texto": "En La Orotava vio el drago de Franchy, un drago gigante que un temporal tumbó en 1867.", "fuentes": ["da-2018-humboldt", "floracanaria-humboldt"]},
+   {"texto": "Cuenta una historia popular que, al ver el valle, se arrodilló. Puede que sea solo una leyenda.", "fuentes": ["floracanaria-humboldt"], "leyenda": true},
+   {"texto": "Hoy un mirador del valle lleva su nombre.", "fuentes": ["floracanaria-humboldt"]}],
+  "pensar": "Humboldt vio este valle hace más de 200 años. ¿Qué cree que reconocería hoy, y qué no?",
+  "estado": "leída en sus fuentes (4-12-2026)",
+  "notas": "La parte 3 es una leyenda, dicha como tal (fuente de divulgación). Sin la estatua de 2009 (no se leyó la fuente)."},
+
+ "h-alfombras": {"bloque": "B3", "clase": "hecho", "titulo": "Una calle de pétalos",
+  "partes": [
+   {"texto": "En 1847, Leonor del Castillo hizo una alfombra de flores delante de su casa para el paso del Corpus.", "fuentes": ["ophe-alfombras", "hgutierrez-machado"]},
+   {"texto": "Había visto esa costumbre en Torre del Greco, cerca de Nápoles.", "fuentes": ["hgutierrez-machado"]},
+   {"texto": "Al principio eran de pétalos. Las arenas volcánicas del Teide llegaron a la plaza en 1912.", "fuentes": ["ophe-alfombras", "hgutierrez-machado"]},
+   {"texto": "Desde 2007 son Bien de Interés Cultural.", "fuentes": ["ophe-alfombras"]}],
+  "pensar": "Una alfombra así dura unas horas. ¿Por qué cree que se sigue haciendo cada año?",
+  "estado": "leída en sus fuentes (4-12-2026)",
+  "notas": "1847 es la fecha «de referencia»: otras fuentes dicen entre 1844 y 1847."},
+
+ "h-realejos": {"bloque": "B3", "clase": "hecho", "titulo": "Donde acabó la conquista",
+  "partes": [
+   {"texto": "Aquí se rindieron los guanches ante las tropas castellanas, un 25 de julio: así acabó la conquista de Tenerife, en 1496.", "fuentes": ["realejos-guia-2014"]},
+   {"texto": "Se levantó entonces la iglesia de Santiago Apóstol, que se considera el templo más antiguo de la isla.", "fuentes": ["realejos-folleto-santiago", "realejos-guia-2014"]},
+   {"texto": "Es Monumento Histórico Nacional desde 1983.", "fuentes": ["realejos-guia-2014"]},
+   {"texto": "Realejo Alto y Realejo Bajo fueron dos municipios hasta el 6 de enero de 1955, cuando se unieron.", "fuentes": ["rtvc-2025-realejos-fusion", "realejos-guia-2014"]}],
+  "pensar": "¿Por qué cree que el municipio se llama Los Realejos, en plural?",
+  "estado": "leída en sus fuentes (4-12-2026)",
+  "notas": "El año de la unión, del Ayuntamiento y RTVC (1955), no el de EcuRed (1954). Fuente académica (Rumeu de Armas, 1975) no leída en línea."},
+
+ "h-matanza": {"bloque": "B3", "clase": "hecho", "titulo": "Un nombre que viene de una batalla",
+  "partes": [
+   {"texto": "En mayo de 1494, en el barranco de Acentejo, los guanches del mencey Bencomo vencieron al ejército castellano de Alonso Fernández de Lugo.", "fuentes": ["usal-acentejo", "hispanopedia-matanza"]},
+   {"texto": "De esa batalla viene el nombre de La Matanza.", "fuentes": ["hispanopedia-matanza"]},
+   {"texto": "Hasta 1916 se llamó solo La Matanza. Ese año se le añadió «de Acentejo», para distinguirla de otros pueblos con el mismo nombre.", "fuentes": ["hispanopedia-matanza"]}],
+  "pensar": "La Matanza y La Victoria son vecinas. Busque en el mapa el barranco que hay entre las dos: ¿qué cree que pasó allí?",
+  "estado": "leída en sus fuentes (4-12-2026)"},
+
+ "h-victoria": {"bloque": "B3", "clase": "hecho", "titulo": "Otra batalla, otro nombre",
+  "partes": [
+   {"texto": "Después de La Matanza hubo una segunda batalla en Acentejo, y esta vez ganaron los castellanos.", "fuentes": ["hispanopedia-victoria"]},
+   {"texto": "De esa victoria viene el nombre del pueblo.", "fuentes": ["hispanopedia-victoria"]},
+   {"texto": "Según la tradición, detrás de la iglesia queda un pino que la vio, y a su sombra se dijo la primera misa.", "fuentes": ["hispanopedia-victoria"], "leyenda": true},
+   {"texto": "Como La Matanza, en 1916 recibió el apellido «de Acentejo».", "fuentes": ["hispanopedia-victoria"]}],
+  "pensar": "Un pueblo se llama La Matanza y su vecino, La Victoria. ¿Qué cree que cuentan juntos sus nombres?",
+  "estado": "leída en sus fuentes (4-12-2026)",
+  "notas": "La fecha de la segunda batalla no casa (diciembre de 1494 o de 1495): no se da."},
+
+ "h-tranvia": {"bloque": "B3", "clase": "hecho", "titulo": "El tranvía que se fue y volvió",
+  "partes": [
+   {"texto": "En 1901 empezó a funcionar un tranvía eléctrico entre Santa Cruz y La Laguna.", "fuentes": ["da-2023-tranvia", "metrotenerife-2018-tranvia"]},
+   {"texto": "En 1904 llegó hasta Tacoronte: desde Santa Cruz se tardaba hora y media.", "fuentes": ["da-2023-tranvia", "metrotenerife-2018-tranvia"]},
+   {"texto": "En 1956 dejó de circular: los coches y las guaguas lo habían desplazado.", "fuentes": ["metrotenerife-2018-tranvia", "da-2023-tranvia"]},
+   {"texto": "En 2007 volvió el tranvía entre Santa Cruz y La Laguna.", "fuentes": ["wikipedia-tenerife-tram"]}],
+  "pensar": "En la postal, el tranvía va por la carretera. ¿Qué pasa hoy por ese mismo sitio?",
+  "estado": "leída en sus fuentes (4-12-2026)",
+  "notas": "Los días no casan entre las fuentes (inauguración y cierre): solo los años. Wikipedia (Tenerife Tram) da 1951 para el cierre; DA y Metrotenerife, 1956."},
+
+ "h-san-juan-rambla": {"bloque": "B3", "clase": "hecho", "titulo": "Un pueblo que cambió de nombre",
+  "partes": [
+   {"texto": "Lo fundó en el siglo XVI un colono portugués, Martín Rodríguez.", "fuentes": ["involcan-san-juan"]},
+   {"texto": "Al principio se llamó Malpaís de Icode, y después San Juan del Malpaís.", "fuentes": ["involcan-san-juan"]},
+   {"texto": "A mediados del siglo XVI tomó el nombre de dos de sus núcleos: San Juan y La Rambla.", "fuentes": ["involcan-san-juan"]}],
+  "pensar": "Al principio se llamó Malpaís. ¿Por qué cree que le cambiaron el nombre?",
+  "estado": "leída en sus fuentes (4-12-2026)"},
+
+ "h-sauzal": {"bloque": "B3", "clase": "dato", "titulo": "El pueblo de los sauces",
+  "partes": [
+   {"texto": "Cuando llegaron los colonos, en el siglo XVI, aquí crecían muchos sauces canarios.", "fuentes": ["hispanopedia-sauzal"]},
+   {"texto": "De ellos viene el nombre: El Sauzal. Al principio también lo llamaron El Sauzalejo.", "fuentes": ["hispanopedia-sauzal"]},
+   {"texto": "Hoy tiene cuatro árboles monumentales: dos dragos, un acebuche y una palmera canaria.", "fuentes": ["hispanopedia-sauzal"]}],
+  "pensar": "Muchos sitios llevan el nombre de lo que crecía en ellos. ¿Conoce otro en la isla?",
+  "estado": "leída en sus fuentes (4-12-2026)",
+  "notas": "Hispanopedia cita al Ayuntamiento de El Sauzal y los Acuerdos del Cabildo (1965); los árboles, al Cabildo."},
+
+ "h-castillo": {"bloque": "B4", "clase": "hecho", "titulo": "El castillo que está bajo la plaza",
+  "partes": [
+   {"texto": "El castillo de San Cristóbal se construyó en 1575 y fue el principal de la bahía.", "fuentes": ["museos-castillo"]},
+   {"texto": "En 1928 lo derribaron: la ciudad crecía.", "fuentes": ["museos-castillo", "rtvc-2026-castillo"]},
+   {"texto": "En junio de 2006, al reformar la plaza de España, aparecieron sus restos. Hoy se visitan bajo la plaza.", "fuentes": ["museos-castillo", "rtvc-2026-castillo"]},
+   {"texto": "Y su plano está dibujado en el fondo del lago de la plaza.", "fuentes": ["rtvc-2026-castillo"]}],
+  "pensar": "La próxima vez que cruce la plaza de España, ¿qué cree que hay bajo sus pies?",
+  "pensar_aire": "Cuando se hizo la foto antigua, los restos del castillo seguían ocultos bajo la plaza. ¿Qué más cree que puede guardar una ciudad bajo sus calles?",
+  "estado": "leída en sus fuentes (4-12-2026)"},
+
+ "h-tigre": {"bloque": "B4", "clase": "leyenda", "titulo": "El cañón y el almirante",
+  "partes": [
+   {"texto": "En la noche del 24 al 25 de julio de 1797, los barcos del contraalmirante Nelson atacaron Santa Cruz.", "fuentes": ["museos-castillo", "rtvc-2026-castillo"]},
+   {"texto": "Según la tradición, un disparo de este cañón, El Tigre, le hirió el brazo derecho.", "fuentes": ["museos-castillo"]},
+   {"texto": "Pero ningún documento dice qué cañón fue: según el historiador Rumeu de Armas, pudo ser El Tigre o cualquiera de los 67 cañones.", "fuentes": ["museos-gesta-revisitada"]},
+   {"texto": "Es de bronce, del siglo XVIII, mide unos 3 metros y pesa unos 2.000 kilos. Está en el castillo de San Cristóbal desde 2009.", "fuentes": ["rtvc-2026-castillo", "museos-castillo"]}],
+  "pensar": "Era de noche y disparaban muchos cañones a la vez. ¿Cómo cree que se pudo saber cuál fue?",
+  "estado": "leída en sus fuentes (4-12-2026)"},
+
+ "h-guimera": {"bloque": "B4", "clase": "hecho", "titulo": "El teatro más antiguo de Canarias",
+  "partes": [
+   {"texto": "Se inauguró el 26 de enero de 1851: fue el primer teatro de Canarias.", "fuentes": ["fuentes-perez-guimera", "rtvc-guimera"]},
+   {"texto": "Se levantó donde estaba un antiguo convento de los dominicos.", "fuentes": ["fuentes-perez-guimera"]},
+   {"texto": "Lleva el nombre de Ángel Guimerá, un autor de teatro nacido en Santa Cruz en 1845.", "fuentes": ["aytosc-centenario-guimera"]},
+   {"texto": "El teatro tomó su nombre tras la muerte del escritor, en 1924.", "fuentes": ["aytosc-centenario-guimera", "fuentes-perez-guimera"]}],
+  "pensar": "En la foto de 1866, ¿qué edificio reconoce todavía hoy?",
+  "estado": "leída en sus fuentes (4-12-2026)",
+  "notas": "Sin «triunfó en catalán»: la fuente del Ayuntamiento leída no lo dice."},
+
+ "h-san-andres": {"bloque": "B4", "clase": "hecho", "titulo": "La torre rota",
+  "partes": [
+   {"texto": "La torre de San Andrés se hizo para defender esta costa.", "fuentes": ["da-2018-san-andres"]},
+   {"texto": "En 1894, una avenida de agua del barranco la rompió, y no se volvió a levantar.", "fuentes": ["da-2018-san-andres"]},
+   {"texto": "Hoy está en la Lista Roja del Patrimonio, por su abandono.", "fuentes": ["da-2018-san-andres"]}],
+  "pensar": "Esta postal es de después de 1894. ¿Sale la torre entera, o ya rota?",
+  "estado": "leída en sus fuentes (4-12-2026)",
+  "notas": "Lo de los piratas (Turismo de Tenerife) solo se vio en el buscador: no entra."},
+
+ "h-laguna": {"bloque": "B4", "clase": "hecho", "titulo": "La ciudad que sirvió de modelo a América",
+  "partes": [
+   {"texto": "El 2 de diciembre de 1999, la UNESCO declaró La Laguna Patrimonio de la Humanidad.", "fuentes": ["laguna-turismo-unesco", "unesco-929"]},
+   {"texto": "Fue la primera ciudad colonial española sin murallas.", "fuentes": ["unesco-929"]},
+   {"texto": "Su plano se trazó con la ciencia de su tiempo: la navegación.", "fuentes": ["laguna-turismo-unesco"]},
+   {"texto": "Y sirvió de modelo a muchas ciudades coloniales de América.", "fuentes": ["unesco-929"]}],
+  "pensar": "Fíjese en cómo se cruzan las calles. ¿Ha visto un trazado así en alguna ciudad de América?",
+  "estado": "leída en sus fuentes (4-12-2026)"},
+
+ "h-lercaro": {"bloque": "B4", "clase": "leyenda", "titulo": "El fantasma de Catalina",
+  "partes": [
+   {"texto": "Cuenta una leyenda de La Laguna que por la casa Lercaro pasea el fantasma de una joven, Catalina.", "fuentes": ["esceptico-2012", "esceptico-2014"]},
+   {"texto": "Según la leyenda, la quisieron casar contra su voluntad.", "fuentes": ["esceptico-2014"]},
+   {"texto": "Desde 1993, la casa es el Museo de Historia y Antropología de Tenerife.", "fuentes": ["wikipedia-mha"]},
+   {"texto": "En 2012, investigadores de la Universidad de La Laguna y del Instituto de Astrofísica pasaron una noche en ella: los pasos eran el suelo viejo y las vitrinas, y las voces llegaban de la calle.", "fuentes": ["esceptico-2012"]}],
+  "pensar": "Ni siquiera se sabe si Catalina existió. ¿Por qué cree que algunas leyendas duran siglos?",
+  "estado": "leída en sus fuentes (4-12-2026)",
+  "notas": "Para todas las edades: no se cuenta cómo murió. La duda sobre si existió, del artículo de 2014 (citando al personal del museo)."},
+
+ "h-rosario": {"bloque": "B4", "clase": "hecho", "titulo": "El día que El Rosario se hizo pequeño",
+  "partes": [
+   {"texto": "En 1972, El Rosario cedió a Santa Cruz una gran parte de su territorio.", "fuentes": ["rtvc-2022-rosario"]},
+   {"texto": "Unos 11.000 vecinos amanecieron en otro municipio.", "fuentes": ["rtvc-2022-rosario"]},
+   {"texto": "Aquellas tierras son hoy dos distritos de Santa Cruz.", "fuentes": ["rtvc-2022-rosario"]},
+   {"texto": "Por eso el censo de El Rosario bajó de 15.783 personas en 1970 a 5.570 en 1981.", "fuentes": ["ine-3071"]}],
+  "pensar": "¿Qué cree que cambia para una familia que, sin mudarse, pasa a vivir en otro municipio?",
+  "estado": "leída en sus fuentes (4-12-2026)"},
+
+ "h-tegueste": {"bloque": "B4", "clase": "dato", "titulo": "Barcos en un pueblo sin mar",
+  "partes": [
+   {"texto": "Tegueste no tiene ni un metro de costa.", "fuentes": ["eldebate-2026-tegueste"]},
+   {"texto": "Pero cada cuatro años, en la Librea, unos barcos sobre ruedas y un castillo escenifican una batalla en la plaza.", "fuentes": ["eldebate-2026-tegueste", "rtvc-2026-librea"]},
+   {"texto": "La fiesta nace de una promesa del pueblo a la Virgen de los Remedios, en 1583.", "fuentes": ["rtvc-2026-librea"]},
+   {"texto": "Desde 2007 es Bien de Interés Cultural.", "fuentes": ["rtvc-2026-librea"]}],
+  "pensar": "¿Por qué cree que un pueblo sin mar celebra su fiesta con barcos?",
+  "estado": "leída en sus fuentes (4-12-2026)"},
+
+ "h-drago": {"bloque": "B5", "clase": "dato", "titulo": "¿Cuántos años tiene el Drago?",
+  "partes": [
+   {"texto": "Le llaman el Drago Milenario, pero el Ayuntamiento de Icod le da «más de 800 años», y ni eso es seguro.", "fuentes": ["maleta-drago"]},
+   {"texto": "Un drago no tiene anillos como otros árboles: su edad se calcula contando los pisos de ramas, porque se ramifica cada vez que florece.", "fuentes": ["maleta-drago"]},
+   {"texto": "Su savia se vuelve roja al aire: es la «sangre de drago», que en el siglo XV se vendía en Europa para tintes y remedios.", "fuentes": ["maleta-drago"]},
+   {"texto": "Cuenta la tradición que su fama de milenario le vino del gran drago de La Orotava, al que se daban miles de años, cuando un temporal lo tumbó en 1867.", "fuentes": ["maleta-drago", "floracanaria-humboldt"], "leyenda": true}],
+  "pensar": "Nadie sabe con certeza su edad. Llamarlo «Milenario», ¿es un error o una leyenda?",
+  "estado": "leída en sus fuentes (4-12-2026)",
+  "notas": "Fuente de divulgación que cita al Ayuntamiento de Icod. Sin el estudio botánico leído: no se da otra cifra."},
+
+ "h-garachico": {"bloque": "B5", "clase": "hecho", "titulo": "El puerto que tapó la lava",
+  "partes": [
+   {"texto": "En el siglo XVI, por el puerto de Garachico salía el azúcar de buena parte del norte de Tenerife.", "fuentes": ["romero-beltran-2015"]},
+   {"texto": "El 5 de mayo de 1706 empezó la erupción del volcán de Arenas Negras, o de Trevejo, y su lava rellenó la bahía.", "fuentes": ["romero-beltran-2015", "rtvc-2023-ign-1706"]},
+   {"texto": "Según el IGN, fue la erupción de mayor impacto económico de la historia de Canarias. Los cronistas de entonces no cuentan víctimas.", "fuentes": ["rtvc-2023-ign-1706", "romero-beltran-2015"]},
+   {"texto": "Sobre aquellas coladas creció después el pueblo.", "fuentes": ["romero-beltran-2015"]}],
+  "pensar": "Mire la foto: ¿dónde cree que estaba la bahía antigua?",
+  "estado": "leída en sus fuentes (4-12-2026)",
+  "notas": "CORREGIDA: en 1706 Garachico ya no era el principal puerto de Tenerife (lo perdió en 1633, según el artículo académico); no se dice."},
+
+ "h-tanque": {"bloque": "B5", "clase": "dato", "titulo": "Un pueblo con nombre de estanque",
+  "partes": [
+   {"texto": "El nombre viene de un tanque, un estanque de agua, que hicieron los primeros pobladores europeos en el siglo XVI.", "fuentes": ["hispanopedia-tanque"]},
+   {"texto": "En 1706, la erupción que tapó el puerto de Garachico también llegó a El Tanque.", "fuentes": ["rtvc-2023-ign-1706", "hispanopedia-tanque"]},
+   {"texto": "La lava destruyó su ermita, que se volvió a levantar a partir de 1728.", "fuentes": ["hispanopedia-tanque"]}],
+  "pensar": "¿Por qué cree que un estanque era tan importante como para dar nombre a un pueblo?",
+  "estado": "leída en sus fuentes (4-12-2026)"},
+
+ "h-silos": {"bloque": "B5", "clase": "dato", "titulo": "Los tres silos",
+  "partes": [
+   {"texto": "Tras la conquista se asentó aquí la familia portuguesa de Gonzalo Yanes.", "fuentes": ["hispanopedia-silos"]},
+   {"texto": "El nombre de Los Silos aparece por primera vez en 1509, en un reparto de tierras.", "fuentes": ["hispanopedia-silos"]},
+   {"texto": "Viene de tres silos que hizo Gonzalo Yanes para guardar el cereal.", "fuentes": ["hispanopedia-silos"]}],
+  "pensar": "Si el pueblo se llama así por sus silos, ¿qué cree que se cultivaba en estas tierras?",
+  "estado": "leída en sus fuentes (4-12-2026)",
+  "notas": "La sección de la bandera de esa página tiene datos inventados (lo avisa su propia nota): no se usa."},
+
+ "h-buenavista": {"bloque": "B5", "clase": "dato", "titulo": "Un pueblo con acta de nacimiento",
+  "partes": [
+   {"texto": "Buenavista tiene escritura de fundación propia: la firmaron el 26 de febrero de 1513 compañeros del conquistador.", "fuentes": ["hgonzalez-buenavista"]},
+   {"texto": "Muchos de sus primeros vecinos venían de Sevilla, y el pueblo se trazó como las ciudades de la Península.", "fuentes": ["hgonzalez-buenavista"]},
+   {"texto": "Entre 1536 y 1691 se levantaron en su término nueve ermitas, una de ellas en la Punta de Teno.", "fuentes": ["hgonzalez-buenavista"]}],
+  "pensar": "Buenavista: ¿por qué cree que le pusieron ese nombre?",
+  "estado": "leída en sus fuentes (4-12-2026)"},
+
+ "h-chinyero": {"bloque": "B5", "clase": "hecho", "titulo": "La última erupción",
+  "partes": [
+   {"texto": "El 18 de noviembre de 1909, a primera hora de la tarde, empezó la erupción del Chinyero, en Santiago del Teide.", "fuentes": ["mncn-chinyero"]},
+   {"texto": "Duró unos diez días y es la última que ha habido en Tenerife.", "fuentes": ["mncn-chinyero", "rtvc-2025-chinyero"]},
+   {"texto": "No causó daños a las personas.", "fuentes": ["mncn-chinyero"]},
+   {"texto": "Fue la primera erupción que la prensa siguió día a día, y el geólogo Lucas Fernández Navarro la estudió a fondo.", "fuentes": ["mncn-chinyero"]}],
+  "pensar": "Hace más de cien años, la gente seguía esta erupción en el periódico. ¿Cómo la seguiría usted hoy?",
+  "estado": "leída en sus fuentes (4-12-2026)"},
+
+ "h-guia-isora": {"bloque": "B5", "clase": "dato", "titulo": "Un apellido para el pueblo",
+  "partes": [
+   {"texto": "Al principio, toda esta zona se llamaba Isora.", "fuentes": ["hispanopedia-guia-isora"]},
+   {"texto": "Lo de Guía vino después, por una imagen de la Virgen de la Luz o de Guía hallada en el siglo XVI.", "fuentes": ["hispanopedia-guia-isora"]},
+   {"texto": "Hasta 1916 el municipio se llamó solo Guía. Ese año, un Real Decreto le añadió «de Isora», para no confundirlo con otros pueblos del mismo nombre.", "fuentes": ["hispanopedia-guia-isora"]},
+   {"texto": "Ese mismo año recibieron su apellido La Matanza y La Victoria: «de Acentejo».", "fuentes": ["hispanopedia-matanza", "hispanopedia-victoria"]}],
+  "pensar": "¿Conoce otro pueblo de la isla que tenga «apellido»?",
+  "estado": "leída en sus fuentes (4-12-2026)",
+  "notas": "El significado de «Isora» (princesa o malpaís) no se da: no hay fuente académica."},
+
+ "h-guancha": {"bloque": "B5", "clase": "leyenda", "titulo": "La fuente de la guancha",
+  "partes": [
+   {"texto": "Cuenta la tradición que, durante la conquista, unos soldados castellanos vieron a una mujer guanche cogiendo agua en una fuente.", "fuentes": ["hispanopedia-guancha"]},
+   {"texto": "Y llamaron al lugar Fuente de la Guancha.", "fuentes": ["hispanopedia-guancha"]},
+   {"texto": "En 1579 se levantó junto a esa fuente una ermita al Dulce Nombre de Jesús.", "fuentes": ["hispanopedia-guancha"]}],
+  "pensar": "Muchos sitios de la isla guardan en su nombre un recuerdo de los guanches. ¿Conoce alguno?",
+  "estado": "leída en sus fuentes (4-12-2026)",
+  "notas": "Para todas las edades: no se cuenta el final de la tradición. Hispanopedia cita al Ayuntamiento de La Guancha y a Díaz Pérez (1985)."},
+
+ "h-camellos": {"bloque": "B6", "clase": "dato", "titulo": "Camellos en Tenerife",
+  "partes": [
+   {"texto": "En Canarias, al dromedario se le llama simplemente camello.", "fuentes": ["aderlan-camello"]},
+   {"texto": "Llegaron con los primeros europeos, desde la costa de África: los guanches no los conocían.", "fuentes": ["gobcan-camello", "aderlan-camello"]},
+   {"texto": "Labraban, trillaban, movían norias y cargaban de todo. En el sur de Tenerife había muchos.", "fuentes": ["aderlan-camello", "gobcan-camello"]},
+   {"texto": "Las máquinas del campo los fueron sustituyendo. Hoy quedan sobre todo en las islas orientales, para paseos de turistas.", "fuentes": ["gobcan-camello"]}],
+  "pensar": "¿Qué animal de la postal ya no vería hoy en El Médano? ¿Qué hace hoy su trabajo?",
+  "estado": "leída en sus fuentes (4-12-2026)",
+  "notas": "Sin «única raza de camélido reconocida en Europa»: el PDF de Agropalca no se pudo abrir y el informe de 2008 solo dice «candidata»."},
+
+ "h-hermano-pedro": {"bloque": "B6", "clase": "hecho", "titulo": "El pastor que se hizo santo",
+  "partes": [
+   {"texto": "Vilaflor, a unos 1.400 metros, es el pueblo más alto de Tenerife.", "fuentes": ["wikiwand-vilaflor"]},
+   {"texto": "Aquí nació en 1626 Pedro de San José de Betancur, el Hermano Pedro. De niño fue pastor.", "fuentes": ["da-2022-hermano-pedro", "da-2026-hermano-pedro-pastor"]},
+   {"texto": "Con 23 años dejó Tenerife, y en Guatemala dedicó su vida a los más pobres: fundó un hospital y una escuela para niños sin recursos.", "fuentes": ["da-2022-hermano-pedro"]},
+   {"texto": "En 2002 fue declarado santo: el primer santo canario.", "fuentes": ["da-2022-hermano-pedro"]}],
+  "pensar": "Un pastor de este pueblo de montaña acabó al otro lado del océano. ¿Qué cree que le hizo irse?",
+  "estado": "leída en sus fuentes (4-12-2026)",
+  "notas": "El día de su nacimiento no casa (19 o 21 de marzo): solo el año."},
+
+ "h-piramides": {"bloque": "B6", "clase": "dato", "titulo": "¿Pirámides?",
+  "partes": [
+   {"texto": "En 1990, el explorador Thor Heyerdahl leyó en un periódico de Tenerife que en Güímar había «pirámides».", "fuentes": ["wikipedia-piramides"]},
+   {"texto": "Pensó que se parecían a las de Egipto y América, y defendió que estaban relacionadas.", "fuentes": ["wikipedia-piramides"]},
+   {"texto": "Pero la Universidad de La Laguna excavó entre 1991 y 1998: debajo de ellas había cerámica del siglo XIX.", "fuentes": ["wikipedia-piramides"]},
+   {"texto": "Y unos papeles de notaría lo confirman: se hicieron entre 1854 y 1872, con las piedras que los agricultores quitaban de los campos.", "fuentes": ["da-2026-piramides-1872"]}],
+  "pensar": "¿Pirámides antiguas o piedras de los agricultores? ¿Qué pruebas pediría usted para decidir?",
+  "estado": "leída en sus fuentes (4-12-2026)"},
+
+ "h-candelaria": {"bloque": "B6", "clase": "leyenda", "titulo": "La Virgen de la playa",
+  "partes": [
+   {"texto": "Cuenta la tradición que dos pastores guanches encontraron una imagen de la Virgen en la playa de Chimisay, hoy El Socorro, en Güímar.", "fuentes": ["da-2026-ceremonia-guanche", "hperera-candelaria"]},
+   {"texto": "Lo contó fray Alonso de Espinosa en un libro publicado en Sevilla en 1594.", "fuentes": ["hperera-candelaria"]},
+   {"texto": "Cada 14 de agosto se representa el hallazgo. El cronista oficial de Candelaria fecha la primera representación en 1749.", "fuentes": ["da-2026-ceremonia-guanche"]},
+   {"texto": "La imagen que veneraron los guanches se perdió en el aluvión de 1826.", "fuentes": ["hperera-candelaria"]}],
+  "pensar": "La imagen de hoy no es la que encontraron los pastores. ¿Por qué cree que la fiesta se sigue celebrando igual?",
+  "estado": "leída en sus fuentes (4-12-2026)"},
+
+ "h-abades": {"bloque": "B6", "clase": "hecho", "titulo": "El hospital que nunca se usó",
+  "partes": [
+   {"texto": "En 1943 se empezó a construir en Abades un gran hospital para enfermos de lepra, con 34 edificios y una iglesia.", "fuentes": ["fagis-abades"]},
+   {"texto": "Antes de terminarlo llegaron medicinas nuevas, y ya no hizo falta aislar a los enfermos.", "fuentes": ["fagis-abades"]},
+   {"texto": "Fue el último de su clase que se planeó en España. Hoy quedan sus ruinas.", "fuentes": ["fagis-abades"]}],
+  "pensar": "¿Por qué cree que se dejó a medias un hospital tan grande?",
+  "estado": "leída en sus fuentes (4-12-2026)",
+  "notas": "Para todas las edades: sin detalles de la enfermedad. Las ruinas son peligrosas (munición y alambre, según la fuente): el juego no invita a entrar."},
+
+ "h-fasnia": {"bloque": "B6", "clase": "hecho", "titulo": "Cuatro volcanes en año y medio",
+  "partes": [
+   {"texto": "Entre finales de 1704 y 1705 hubo en el sur de Tenerife tres erupciones seguidas: Siete Fuentes, Fasnia y Arafo.", "fuentes": ["da-2026-arafo"]},
+   {"texto": "El volcán de Fasnia fue el segundo de la cadena, semanas después del de Siete Fuentes.", "fuentes": ["da-2026-arafo"]},
+   {"texto": "Y en 1706 llegaría el cuarto: el de Garachico, en el norte.", "fuentes": ["da-2026-arafo"]}],
+  "pensar": "En año y medio hubo cuatro volcanes en la isla. ¿Cómo cree que lo vivieron los vecinos?",
+  "estado": "leída en sus fuentes (4-12-2026)"},
+
+ "h-arafo": {"bloque": "B6", "clase": "hecho", "titulo": "La lava que separó dos pueblos",
+  "partes": [
+   {"texto": "El 2 de febrero de 1705, en plenas fiestas de la Candelaria, empezó la erupción del volcán de Las Arenas, en Arafo.", "fuentes": ["da-2026-arafo"]},
+   {"texto": "Fue la última de una cadena que había empezado semanas antes en Siete Fuentes y Fasnia.", "fuentes": ["da-2026-arafo"]},
+   {"texto": "Su lava dejó una barrera de piedra que separó para siempre Arafo y Güímar.", "fuentes": ["da-2026-arafo"]},
+   {"texto": "Se llevó fuentes y tierras de cultivo, y Arafo se quedó sin agua.", "fuentes": ["da-2026-arafo"]}],
+  "pensar": "Busque en la foto la colada que separa Arafo de Güímar. ¿La ve?",
+  "estado": "leída en sus fuentes (4-12-2026)",
+  "notas": "Con calma, como historia: la fuente habla de víctimas por el pánico; no se cuenta."},
+
+ "h-san-miguel": {"bloque": "B6", "clase": "hecho", "titulo": "El pueblo que nació de una ermita",
+  "partes": [
+   {"texto": "Hacia 1665 se levantó aquí una ermita a San Miguel Arcángel, y a su alrededor nació el pueblo.", "fuentes": ["hispanopedia-san-miguel"]},
+   {"texto": "En 1796 la ermita pasó a ser parroquia, y los vecinos pidieron separarse de Vilaflor.", "fuentes": ["hispanopedia-san-miguel"]},
+   {"texto": "El 13 de marzo de 1798 se aprobó la separación: así nació el municipio.", "fuentes": ["hispanopedia-san-miguel"]},
+   {"texto": "Ese mismo año también se separó Arona.", "fuentes": ["arona-bic"]}],
+  "pensar": "Vilaflor está en lo alto y San Miguel, más cerca del mar. ¿Por qué cree que los vecinos querían su propio ayuntamiento?",
+  "estado": "leída en sus fuentes (4-12-2026)"},
+
+ "h-casa-fuerte": {"bloque": "B6", "clase": "hecho", "titulo": "Una casa con castillo",
+  "partes": [
+   {"texto": "En 1556, Pedro de Ponte, regidor de Tenerife, levantó en Adeje una casa fuerte, protegida por un castillo contra los piratas.", "fuentes": ["da-2022-casa-fuerte"]},
+   {"texto": "Durante tres siglos fue el centro de la vida de Adeje.", "fuentes": ["da-2022-casa-fuerte"]},
+   {"texto": "Desde 1986 es Bien de Interés Cultural, pero hoy está en ruinas, y el Ayuntamiento ha empezado a expropiarla.", "fuentes": ["da-2022-casa-fuerte"]}],
+  "pensar": "¿Por qué cree que una casa necesitaba un castillo?",
+  "estado": "leída en sus fuentes (4-12-2026)"}
+}

@@ -1,0 +1,167 @@
+{
+ "id": "aa-los-cristianos-aire-1982",
+ "bloque": "B1",
+ "municipio": "Arona",
+ "ine": "38006",
+ "nucleo": "Los Cristianos",
+ "ficha_app": "nucleo-los-cristianos",
+ "coordenadas": [
+  28.0489,
+  -16.7116
+ ],
+ "tipo": "aire",
+ "antigua": {
+  "fuente": "CNIG, Fototeca Digital",
+  "autorizacion": "../../../fotos-autorizaciones/README.md (1.1)",
+  "vuelo": "Interministerial",
+  "año": 1982,
+  "fotograma": "/Vuelos_Historicos/Vuelo_interministerial/HUSO_28/A-0004_1102_038_0002.jp2",
+  "visor": "https://fototeca.cnig.es/fototeca?center=-1860326.8,3255140.4&zoom=15&srs=EPSG:3857",
+  "licencia": "CC BY 4.0",
+  "licencia_texto": "Uso libre citando la procedencia (CNIG, correo del 3-12-2026)",
+  "credito": {
+   "es": "Obra derivada de VueloInterministerial 1976-1986 CC-BY 4.0 scne.es",
+   "en": "Obra derivada de VueloInterministerial 1976-1986 CC-BY 4.0 scne.es",
+   "fr": "Obra derivada de VueloInterministerial 1976-1986 CC-BY 4.0 scne.es",
+   "de": "Obra derivada de VueloInterministerial 1976-1986 CC-BY 4.0 scne.es",
+   "it": "Obra derivada de VueloInterministerial 1976-1986 CC-BY 4.0 scne.es",
+   "nl": "Obra derivada de VueloInterministerial 1976-1986 CC-BY 4.0 scne.es",
+   "zh": "Obra derivada de VueloInterministerial 1976-1986 CC-BY 4.0 scne.es",
+   "zht": "Obra derivada de VueloInterministerial 1976-1986 CC-BY 4.0 scne.es",
+   "bg": "Obra derivada de VueloInterministerial 1976-1986 CC-BY 4.0 scne.es",
+   "pl": "Obra derivada de VueloInterministerial 1976-1986 CC-BY 4.0 scne.es",
+   "ro": "Obra derivada de VueloInterministerial 1976-1986 CC-BY 4.0 scne.es"
+  },
+  "credito_leido": "captura del CNIG del 3-12-2026",
+  "original": null,
+  "fichero": null,
+  "sha256": null,
+  "estado": "fotograma dado por el CNIG: falta bajarlo"
+ },
+ "hoy": {
+  "fuente": "CNIG, PNOA",
+  "año": 2024,
+  "visor": "https://fototeca.cnig.es/fototeca?center=-1860326.8,3255140.4&zoom=15&srs=EPSG:3857",
+  "licencia": "CC BY 4.0",
+  "credito": {
+   "es": "Obra derivada de PNOA 2024 CC-BY 4.0 scne.es",
+   "en": "Obra derivada de PNOA 2024 CC-BY 4.0 scne.es",
+   "fr": "Obra derivada de PNOA 2024 CC-BY 4.0 scne.es",
+   "de": "Obra derivada de PNOA 2024 CC-BY 4.0 scne.es",
+   "it": "Obra derivada de PNOA 2024 CC-BY 4.0 scne.es",
+   "nl": "Obra derivada de PNOA 2024 CC-BY 4.0 scne.es",
+   "zh": "Obra derivada de PNOA 2024 CC-BY 4.0 scne.es",
+   "zht": "Obra derivada de PNOA 2024 CC-BY 4.0 scne.es",
+   "bg": "Obra derivada de PNOA 2024 CC-BY 4.0 scne.es",
+   "pl": "Obra derivada de PNOA 2024 CC-BY 4.0 scne.es",
+   "ro": "Obra derivada de PNOA 2024 CC-BY 4.0 scne.es"
+  },
+  "credito_leido": "captura del CNIG del 3-12-2026",
+  "original": null,
+  "fichero": null,
+  "sha256": null,
+  "estado": "falta bajar el PNOA 2024 con el mismo encuadre que la antigua"
+ },
+ "historia": {
+  "id": "h-temporal-1979",
+  "clase": "hecho",
+  "titulo": {
+   "es": "El temporal de 1979",
+   "en": "The storm of 1979",
+   "fr": "La tempête de 1979",
+   "de": "Der Sturm von 1979",
+   "it": "La tempesta del 1979",
+   "nl": "De storm van 1979",
+   "zh": "1979年的风暴",
+   "zht": "1979年的風暴",
+   "bg": "Бурята от 1979 г.",
+   "pl": "Sztorm z 1979 roku",
+   "ro": "Furtuna din 1979"
+  },
+  "partes": [
+   {
+    "texto": {
+     "es": "En 1979, un temporal azotó el puerto de Los Cristianos.",
+     "en": "In 1979, a storm battered the port of Los Cristianos.",
+     "fr": "En 1979, une tempête frappa le port de Los Cristianos.",
+     "de": "1979 traf ein Sturm den Hafen von Los Cristianos.",
+     "it": "Nel 1979 una tempesta si abbatté sul porto di Los Cristianos.",
+     "nl": "In 1979 teisterde een storm de haven van Los Cristianos.",
+     "zh": "1979年，一场风暴袭击了洛斯克里斯蒂亚诺斯港。",
+     "zht": "1979年，一場風暴襲擊了洛斯克里斯蒂亞諾斯港。",
+     "bg": "През 1979 г. буря връхлетяла пристанището на Лос Кристианос.",
+     "pl": "W 1979 roku sztorm uderzył w port Los Cristianos.",
+     "ro": "În 1979, o furtună a lovit portul din Los Cristianos."
+    },
+    "fuentes": [
+     {
+      "nombre": "Diario de Avisos, la tempestad de 1979 en el puerto de Los Cristianos (2024)",
+      "url": "https://diariodeavisos.elespanol.com/2024/01/tempestad-1979-destrozo-puerto-de-los-cristianos/"
+     }
+    ]
+   },
+   {
+    "texto": {
+     "es": "Las olas arrancaron 160 de los 200 metros del espigón, y los ferris no pudieron salir durante varios días.",
+     "en": "The waves tore away 160 of the breakwater’s 200 metres, and the ferries could not sail for several days.",
+     "fr": "Les vagues arrachèrent 160 des 200 mètres de la digue, et les ferries ne purent pas partir pendant plusieurs jours.",
+     "de": "Die Wellen rissen 160 der 200 Meter der Mole weg, und die Fähren konnten mehrere Tage nicht auslaufen.",
+     "it": "Le onde strapparono 160 dei 200 metri del molo, e i traghetti non poterono partire per diversi giorni.",
+     "nl": "De golven sloegen 160 van de 200 meter van de pier weg, en de veerboten konden dagenlang niet uitvaren.",
+     "zh": "海浪卷走了200米防波堤中的160米，渡轮好几天都无法出航。",
+     "zht": "海浪捲走了200公尺防波堤中的160公尺，渡輪好幾天都無法出航。",
+     "bg": "Вълните откъснали 160 от 200-те метра на вълнолома и фериботите не можели да излизат няколко дни.",
+     "pl": "Fale zerwały 160 z 200 metrów falochronu, a promy przez kilka dni nie mogły wypłynąć.",
+     "ro": "Valurile au smuls 160 din cei 200 de metri ai digului, iar feriboturile n-au putut ieși câteva zile."
+    },
+    "fuentes": [
+     {
+      "nombre": "Diario de Avisos, la tempestad de 1979 en el puerto de Los Cristianos (2024)",
+      "url": "https://diariodeavisos.elespanol.com/2024/01/tempestad-1979-destrozo-puerto-de-los-cristianos/"
+     }
+    ]
+   },
+   {
+    "texto": {
+     "es": "Los daños superaron los 130 millones de pesetas: para el Gobierno central, fue «catastrófico».",
+     "en": "The damage exceeded 130 million pesetas: the central government called it “catastrophic”.",
+     "fr": "Les dégâts dépassèrent 130 millions de pesetas : pour le gouvernement central, ce fut «catastrophique».",
+     "de": "Der Schaden lag über 130 Millionen Peseten: Für die Zentralregierung war es „katastrophal“.",
+     "it": "I danni superarono i 130 milioni di pesetas: per il governo centrale fu «catastrofico».",
+     "nl": "De schade bedroeg meer dan 130 miljoen peseta: voor de centrale regering was het ‘catastrofaal’.",
+     "zh": "损失超过1.3亿比塞塔：西班牙中央政府称之为「灾难性的」。",
+     "zht": "損失超過1.3億比塞塔：西班牙中央政府稱之為「災難性的」。",
+     "bg": "Щетите надхвърлили 130 милиона песети: за централното правителство това било „катастрофално“.",
+     "pl": "Straty przekroczyły 130 milionów peset: dla rządu centralnego była to „katastrofa”.",
+     "ro": "Pagubele au depășit 130 de milioane de pesete: pentru guvernul central a fost „catastrofal”."
+    },
+    "fuentes": [
+     {
+      "nombre": "Diario de Avisos, la tempestad de 1979 en el puerto de Los Cristianos (2024)",
+      "url": "https://diariodeavisos.elespanol.com/2024/01/tempestad-1979-destrozo-puerto-de-los-cristianos/"
+     }
+    ]
+   }
+  ],
+  "pensar": {
+   "es": "Esta foto es de 1982, tres años después del temporal. Compare el puerto de entonces con el de hoy: ¿cuánto ha crecido?",
+   "en": "This photo is from 1982, three years after the storm. Compare the port then and now: how much has it grown?",
+   "fr": "Cette photo date de 1982, trois ans après la tempête. Comparez le port d’alors et celui d’aujourd’hui : de combien a-t-il grandi ?",
+   "de": "Dieses Foto ist von 1982, drei Jahre nach dem Sturm. Vergleichen Sie den Hafen von damals mit dem von heute: Wie sehr ist er gewachsen?",
+   "it": "Questa foto è del 1982, tre anni dopo la tempesta. Confronti il porto di allora con quello di oggi: quanto è cresciuto?",
+   "nl": "Deze foto is van 1982, drie jaar na de storm. Vergelijk de haven van toen met die van nu: hoeveel is hij gegroeid?",
+   "zh": "这张照片摄于1982年，风暴过后三年。比较一下当年和今天的港口：它扩大了多少？",
+   "zht": "這張照片攝於1982年，風暴過後三年。比較一下當年和今天的港口：它擴大了多少？",
+   "bg": "Тази снимка е от 1982 г., три години след бурята. Сравнете пристанището тогава и днес: колко е пораснало?",
+   "pl": "To zdjęcie jest z 1982 roku, trzy lata po sztormie. Warto porównać ówczesny port z dzisiejszym: o ile się rozrósł?",
+   "ro": "Această fotografie este din 1982, la trei ani după furtună. Comparați portul de atunci cu cel de azi: cât a crescut?"
+  },
+  "estado": "leída en sus fuentes",
+  "leida": "2026-12-02",
+  "en_el_prototipo": true,
+  "pensar_estado": "propuesta: Jerome la ve antes de integrarla (B8, apartado 2)",
+  "idiomas": "traducida por el chat a mano el 4-12-2026; sin leer por un nativo (IDIOMAS.md)",
+  "notas": "El artículo da dos fechas que no casan (agosto y enero): se dice solo el año. El «Para pensar» dice 1982: si el fotograma elegido es otro año, se cambia."
+ },
+ "preparado": "2026-12-04"
+}

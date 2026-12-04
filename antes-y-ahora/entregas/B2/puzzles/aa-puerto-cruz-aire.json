@@ -1,0 +1,259 @@
+{
+ "id": "aa-puerto-cruz-aire",
+ "bloque": "B2",
+ "municipio": "Puerto de la Cruz",
+ "ine": "38028",
+ "nucleo": null,
+ "ficha_app": "ciudad-puerto-cruz",
+ "coordenadas": [
+  28.416,
+  -16.5506
+ ],
+ "tipo": "aire",
+ "antigua": {
+  "fuente": "CNIG, Fototeca Digital",
+  "autorizacion": "../../../fotos-autorizaciones/README.md (1.1)",
+  "vuelo": "Interministerial",
+  "año": null,
+  "fotograma": null,
+  "visor": "https://fototeca.cnig.es/fototeca?center=-1842404.4,3301523.8&zoom=15&srs=EPSG:3857",
+  "licencia": "CC BY 4.0",
+  "licencia_texto": "Uso libre citando la procedencia (CNIG, correo del 3-12-2026)",
+  "credito": {
+   "es": "Obra derivada de VueloInterministerial 1976-1986 CC-BY 4.0 scne.es",
+   "en": "Obra derivada de VueloInterministerial 1976-1986 CC-BY 4.0 scne.es",
+   "fr": "Obra derivada de VueloInterministerial 1976-1986 CC-BY 4.0 scne.es",
+   "de": "Obra derivada de VueloInterministerial 1976-1986 CC-BY 4.0 scne.es",
+   "it": "Obra derivada de VueloInterministerial 1976-1986 CC-BY 4.0 scne.es",
+   "nl": "Obra derivada de VueloInterministerial 1976-1986 CC-BY 4.0 scne.es",
+   "zh": "Obra derivada de VueloInterministerial 1976-1986 CC-BY 4.0 scne.es",
+   "zht": "Obra derivada de VueloInterministerial 1976-1986 CC-BY 4.0 scne.es",
+   "bg": "Obra derivada de VueloInterministerial 1976-1986 CC-BY 4.0 scne.es",
+   "pl": "Obra derivada de VueloInterministerial 1976-1986 CC-BY 4.0 scne.es",
+   "ro": "Obra derivada de VueloInterministerial 1976-1986 CC-BY 4.0 scne.es"
+  },
+  "credito_leido": "captura del CNIG del 3-12-2026",
+  "original": null,
+  "fichero": null,
+  "sha256": null,
+  "estado": "falta elegir el fotograma en el visor y bajarlo",
+  "nota": "Cerca de la costa: mirar también el de Costas (1989)."
+ },
+ "hoy": {
+  "fuente": "CNIG, PNOA",
+  "año": 2024,
+  "visor": "https://fototeca.cnig.es/fototeca?center=-1842404.4,3301523.8&zoom=15&srs=EPSG:3857",
+  "licencia": "CC BY 4.0",
+  "credito": {
+   "es": "Obra derivada de PNOA 2024 CC-BY 4.0 scne.es",
+   "en": "Obra derivada de PNOA 2024 CC-BY 4.0 scne.es",
+   "fr": "Obra derivada de PNOA 2024 CC-BY 4.0 scne.es",
+   "de": "Obra derivada de PNOA 2024 CC-BY 4.0 scne.es",
+   "it": "Obra derivada de PNOA 2024 CC-BY 4.0 scne.es",
+   "nl": "Obra derivada de PNOA 2024 CC-BY 4.0 scne.es",
+   "zh": "Obra derivada de PNOA 2024 CC-BY 4.0 scne.es",
+   "zht": "Obra derivada de PNOA 2024 CC-BY 4.0 scne.es",
+   "bg": "Obra derivada de PNOA 2024 CC-BY 4.0 scne.es",
+   "pl": "Obra derivada de PNOA 2024 CC-BY 4.0 scne.es",
+   "ro": "Obra derivada de PNOA 2024 CC-BY 4.0 scne.es"
+  },
+  "credito_leido": "captura del CNIG del 3-12-2026",
+  "original": null,
+  "fichero": null,
+  "sha256": null,
+  "estado": "falta bajar el PNOA 2024 con el mismo encuadre que la antigua"
+ },
+ "historia": {
+  "id": "h-taoro",
+  "clase": "hecho",
+  "titulo": {
+   "es": "El primer gran hotel",
+   "en": "The first grand hotel",
+   "fr": "Le premier grand hôtel",
+   "de": "Das erste Grandhotel",
+   "it": "Il primo grande albergo",
+   "nl": "Het eerste grand hotel",
+   "zh": "第一家大饭店",
+   "zht": "第一家大飯店",
+   "bg": "Първият голям хотел",
+   "pl": "Pierwszy wielki hotel",
+   "ro": "Primul mare hotel"
+  },
+  "partes": [
+   {
+    "texto": {
+     "es": "A finales del siglo XIX llegaban a este valle viajeros europeos enfermos, sobre todo del pulmón, en busca de un clima suave.",
+     "en": "In the late 19th century, sick European travellers, mostly with lung complaints, came to this valley in search of a mild climate.",
+     "fr": "À la fin du XIXe siècle, des voyageurs européens malades, surtout des poumons, venaient dans cette vallée chercher un climat doux.",
+     "de": "Ende des 19. Jahrhunderts kamen kranke Reisende aus Europa in dieses Tal, vor allem Lungenkranke, auf der Suche nach einem milden Klima.",
+     "it": "Alla fine dell’Ottocento arrivavano in questa valle viaggiatori europei malati, soprattutto ai polmoni, in cerca di un clima mite.",
+     "nl": "Eind 19e eeuw kwamen zieke Europese reizigers, vooral met longziekten, naar deze vallei op zoek naar een zacht klimaat.",
+     "zh": "19世纪末，一些患病的欧洲旅客——大多是肺病患者——来到这座山谷，寻找温和的气候。",
+     "zht": "19世紀末，一些患病的歐洲旅客——大多是肺病患者——來到這座山谷，尋找溫和的氣候。",
+     "bg": "В края на XIX век в тази долина идвали болни пътешественици от Европа, най-вече с белодробни болести, за да търсят мек климат.",
+     "pl": "Pod koniec XIX wieku do tej doliny przyjeżdżali chorzy podróżnicy z Europy, zwłaszcza z chorobami płuc, w poszukiwaniu łagodnego klimatu.",
+     "ro": "La sfârșitul secolului al XIX-lea veneau în această vale călători europeni bolnavi, mai ales de plămâni, în căutarea unei clime blânde."
+    },
+    "fuentes": [
+     {
+      "nombre": "N. González Lemus, «La Compañía de Hoteles y Sanatorium del Valle de La Orotava. Primera compañía turística de Canarias», XV Coloquio de Historia Canario-Americana (ULPGC)",
+      "url": "https://mdc.ulpgc.es/files/original/b8429dfce0bef3988c8fe578184ed504792427fa.pdf"
+     }
+    ]
+   },
+   {
+    "texto": {
+     "es": "En 1886 nació en el Puerto la primera compañía turística de Canarias.",
+     "en": "In 1886 the first tourism company in the Canary Islands was founded in Puerto de la Cruz.",
+     "fr": "En 1886 naquit à Puerto de la Cruz la première compagnie touristique des Canaries.",
+     "de": "1886 entstand in Puerto de la Cruz das erste Tourismusunternehmen der Kanaren.",
+     "it": "Nel 1886 nacque a Puerto de la Cruz la prima compagnia turistica delle Canarie.",
+     "nl": "In 1886 werd in Puerto de la Cruz het eerste toeristische bedrijf van de Canarische Eilanden opgericht.",
+     "zh": "1886年，加那利群岛第一家旅游公司在克鲁斯港成立。",
+     "zht": "1886年，加那利群島第一家旅遊公司在克魯斯港成立。",
+     "bg": "През 1886 г. в Пуерто де ла Крус се появила първата туристическа компания на Канарските острови.",
+     "pl": "W 1886 roku w Puerto de la Cruz powstała pierwsza firma turystyczna na Wyspach Kanaryjskich.",
+     "ro": "În 1886 s-a înființat la Puerto de la Cruz prima companie de turism din Canare."
+    },
+    "fuentes": [
+     {
+      "nombre": "N. González Lemus, «La Compañía de Hoteles y Sanatorium del Valle de La Orotava. Primera compañía turística de Canarias», XV Coloquio de Historia Canario-Americana (ULPGC)",
+      "url": "https://mdc.ulpgc.es/files/original/b8429dfce0bef3988c8fe578184ed504792427fa.pdf"
+     }
+    ]
+   },
+   {
+    "texto": {
+     "es": "El Gran Hotel Taoro abrió el 22 de diciembre de 1890, con planos del arquitecto francés Adolph Coquet. Se considera el primer gran hotel de lujo de España.",
+     "en": "The Gran Hotel Taoro opened on 22 December 1890, designed by the French architect Adolph Coquet. It is considered Spain’s first great luxury hotel.",
+     "fr": "Le Gran Hotel Taoro ouvrit le 22 décembre 1890, sur des plans de l’architecte français Adolph Coquet. On le considère comme le premier grand hôtel de luxe d’Espagne.",
+     "de": "Das Gran Hotel Taoro öffnete am 22. Dezember 1890, nach Plänen des französischen Architekten Adolph Coquet. Es gilt als das erste große Luxushotel Spaniens.",
+     "it": "Il Gran Hotel Taoro aprì il 22 dicembre 1890, su progetto dell’architetto francese Adolph Coquet. È considerato il primo grande albergo di lusso della Spagna.",
+     "nl": "Het Gran Hotel Taoro ging open op 22 december 1890, naar ontwerp van de Franse architect Adolph Coquet. Het geldt als het eerste grote luxehotel van Spanje.",
+     "zh": "塔奥罗大饭店于1890年12月22日开业，由法国建筑师阿道夫·科凯设计。它被视为西班牙第一家豪华大饭店。",
+     "zht": "塔奧羅大飯店於1890年12月22日開業，由法國建築師阿道夫·科凱設計。它被視為西班牙第一家豪華大飯店。",
+     "bg": "Гран Хотел Таоро отворил врати на 22 декември 1890 г., по проект на френския архитект Адолф Коке. Смята се за първия голям луксозен хотел в Испания.",
+     "pl": "Gran Hotel Taoro otwarto 22 grudnia 1890 roku według projektu francuskiego architekta Adolpha Coqueta. Uchodzi za pierwszy wielki luksusowy hotel w Hiszpanii.",
+     "ro": "Gran Hotel Taoro s-a deschis pe 22 decembrie 1890, după planurile arhitectului francez Adolph Coquet. Este considerat primul mare hotel de lux din Spania."
+    },
+    "fuentes": [
+     {
+      "nombre": "Alimarket, «El Cabildo saca a subasta el canario ‘Taoro’» (15-06-2017)",
+      "url": "https://www.alimarket.es/hoteles/noticia_amp/241080/el-cabildo-saca-a-subasta-el-canario--taoro---con-intencion-de-orientarlo-al-mercado-de-alta-gama"
+     },
+     {
+      "nombre": "Forbes España, «Reabre el Gran Hotel Taoro» (22-10-2025)",
+      "url": "https://forbes.es/?p=816854"
+     }
+    ]
+   },
+   {
+    "texto": {
+     "es": "En 1975 dejó de ser hotel. Tras casi medio siglo y una gran restauración, ha vuelto a abrir.",
+     "en": "In 1975 it stopped being a hotel. After almost half a century and a major restoration, it has reopened.",
+     "fr": "En 1975, il cessa d’être un hôtel. Après presque un demi-siècle et une grande restauration, il a rouvert.",
+     "de": "1975 hörte es auf, ein Hotel zu sein. Nach fast einem halben Jahrhundert und einer großen Restaurierung ist es wieder geöffnet.",
+     "it": "Nel 1975 smise di essere un albergo. Dopo quasi mezzo secolo e un grande restauro, ha riaperto.",
+     "nl": "In 1975 hield het op een hotel te zijn. Na bijna een halve eeuw en een grote restauratie is het weer open.",
+     "zh": "1975年，它不再作为酒店经营。将近半个世纪后，经过大规模修复，它重新开业了。",
+     "zht": "1975年，它不再作為飯店經營。將近半個世紀後，經過大規模修復，它重新開業了。",
+     "bg": "През 1975 г. престанал да бъде хотел. След почти половин век и голяма реставрация отново е отворен.",
+     "pl": "W 1975 roku przestał być hotelem. Po prawie pół wieku i wielkiej renowacji znów jest otwarty.",
+     "ro": "În 1975 a încetat să mai fie hotel. După aproape o jumătate de secol și o mare restaurare, s-a redeschis."
+    },
+    "fuentes": [
+     {
+      "nombre": "Hotel Designs, «Gran Hotel Taoro reclaims its place…» (28-08-2025)",
+      "url": "https://hoteldesigns.net/industry-news/gran-hotel-taoro-reclaims-its-place-as-a-cultural-and-architectural-landmark/"
+     },
+     {
+      "nombre": "Forbes España, «Reabre el Gran Hotel Taoro» (22-10-2025)",
+      "url": "https://forbes.es/?p=816854"
+     },
+     {
+      "nombre": "Diario de Avisos, el Gran Hotel Taoro reabre (13-03-2026)",
+      "url": "https://diariodeavisos.elespanol.com/2026/03/taoro/amp/"
+     }
+    ]
+   }
+  ],
+  "pensar": {
+   "es": "En el censo de 1981 se contaron aquí más personas de las que hoy viven. ¿Quiénes cree que eran?",
+   "en": "The 1981 census counted more people here than live here today. Who do you think they were?",
+   "fr": "Le recensement de 1981 a compté ici plus de personnes qu’il n’en vit aujourd’hui. Qui étaient-elles, à votre avis ?",
+   "de": "Bei der Volkszählung von 1981 wurden hier mehr Menschen gezählt, als heute hier wohnen. Wer waren sie wohl?",
+   "it": "Nel censimento del 1981 qui si contarono più persone di quante ci vivano oggi. Chi crede che fossero?",
+   "nl": "Bij de volkstelling van 1981 werden hier meer mensen geteld dan er nu wonen. Wie waren dat volgens u?",
+   "zh": "1981年人口普查时，这里统计到的人比如今的居民还多。您觉得他们是谁？",
+   "zht": "1981年人口普查時，這裡統計到的人比如今的居民還多。您覺得他們是誰？",
+   "bg": "При преброяването от 1981 г. тук били преброени повече хора, отколкото живеят днес. Кои според вас са били те?",
+   "pl": "W spisie z 1981 roku naliczono tu więcej osób, niż mieszka dziś. Kim byli ci ludzie?",
+   "ro": "La recensământul din 1981 au fost numărați aici mai mulți oameni decât locuiesc astăzi. Cine credeți că erau?"
+  },
+  "estado": "leída en sus fuentes",
+  "leida": "2026-12-04",
+  "en_el_prototipo": false,
+  "pensar_estado": "propuesta: Jerome la ve antes de integrarla (B8, apartado 2)",
+  "idiomas": "traducida por el chat a mano el 4-12-2026; sin leer por un nativo (IDIOMAS.md)",
+  "notas": "La fecha de la reapertura no casa (septiembre-octubre de 2025 y 13-03-2026): no se da. Sin Agatha Christie (no se leyó la fuente)."
+ },
+ "historia_bloque": "B3",
+ "poblacion": {
+  "censo": {
+   "año": 1981,
+   "personas": 39241,
+   "tipo": "población de hecho (quien pasó allí la noche del censo)",
+   "fuente": {
+    "nombre": "INE, tabla 3071, población de hecho de los censos (1900-1991)",
+    "url": "https://www.ine.es/jaxiT3/Tabla.htm?t=3071"
+   }
+  },
+  "padron": {
+   "año": 2026,
+   "personas": 31198,
+   "tipo": "cifra oficial del padrón a 1 de enero",
+   "fuente": {
+    "nombre": "INE, tabla 2892, cifras oficiales del Padrón municipal (Santa Cruz de Tenerife)",
+    "url": "https://www.ine.es/jaxiT3/Tabla.htm?t=2892"
+   }
+  },
+  "frase": {
+   "es": "En el censo de 1981 se contaron en Puerto de la Cruz 39.241 personas; según el padrón de 2026, hoy viven 31.198.",
+   "en": "The 1981 census counted 39,241 people in Puerto de la Cruz; according to the 2026 municipal register, 31,198 live there today.",
+   "fr": "Le recensement de 1981 a compté 39 241 personnes à Puerto de la Cruz ; selon le registre municipal de 2026, 31 198 y vivent aujourd’hui.",
+   "de": "Bei der Volkszählung von 1981 wurden in Puerto de la Cruz 39.241 Menschen gezählt; laut Melderegister von 2026 leben dort heute 31.198.",
+   "it": "Nel censimento del 1981 a Puerto de la Cruz si contarono 39.241 persone; secondo l’anagrafe del 2026, oggi ci vivono 31.198.",
+   "nl": "Bij de volkstelling van 1981 werden in Puerto de la Cruz 39.241 mensen geteld; volgens het bevolkingsregister van 2026 wonen er nu 31.198.",
+   "zh": "1981年人口普查时，克鲁斯港共统计到39241人；据2026年户籍登记，如今这里有31198位居民。",
+   "zht": "1981年人口普查時，克魯斯港共統計到39241人；據2026年戶籍登記，如今這裡有31198位居民。",
+   "bg": "При преброяването от 1981 г. в Пуерто де ла Крус са преброени 39 241 души; според регистъра на населението от 2026 г. днес там живеят 31 198 души.",
+   "pl": "W spisie ludności z 1981 roku w gminie Puerto de la Cruz naliczono 39 241 osób; według rejestru mieszkańców z 2026 roku mieszka tam dziś 31 198 osób.",
+   "ro": "La recensământul din 1981, în Puerto de la Cruz au fost numărate 39.241 de persoane; potrivit registrului populației din 2026, astăzi locuiesc acolo 31.198 de persoane."
+  },
+  "nota": {
+   "es": "El censo contaba a quien pasó allí la noche del censo, también a los visitantes; el padrón cuenta a quien vive allí.",
+   "en": "The census counted everyone who spent census night there, visitors included; the municipal register counts the people who live there.",
+   "fr": "Le recensement comptait ceux qui avaient passé la nuit du recensement sur place, visiteurs compris ; le registre municipal compte ceux qui y vivent.",
+   "de": "Die Volkszählung erfasste alle, die in der Zählnacht dort übernachteten, auch Besucher; das Einwohnerregister zählt, wer dort wohnt.",
+   "it": "Il censimento contava chi aveva passato lì la notte del censimento, visitatori compresi; l’anagrafe conta chi ci vive.",
+   "nl": "De volkstelling telde iedereen die er de nacht van de telling doorbracht, ook bezoekers; het bevolkingsregister telt wie er woont.",
+   "zh": "人口普查统计的是普查当晚在当地过夜的所有人，包括游客；户籍登记统计的是在当地居住的人。",
+   "zht": "人口普查統計的是普查當晚在當地過夜的所有人，包括遊客；戶籍登記統計的是在當地居住的人。",
+   "bg": "Преброяването отчитало всички, пренощували там в нощта на преброяването, включително гостите; регистърът на населението отчита живеещите там.",
+   "pl": "Spis ludności obejmował wszystkich, którzy spędzili tam noc spisu, także przyjezdnych; rejestr mieszkańców liczy tych, którzy tam mieszkają.",
+   "ro": "Recensământul îi număra pe toți cei care petreceau acolo noaptea recensământului, inclusiv vizitatorii; registrul populației îi numără pe cei care locuiesc acolo."
+  },
+  "nota_fuente": {
+   "nombre": "INE, «Alteraciones de los municipios en los Censos de Población desde 1842», metodología",
+   "url": "https://ine.es/alteraciones/alteraciones_municipios_metodologia.pdf"
+  },
+  "aviso": "El censo es el más cercano al fotograma (1981, si es de 1980 a 1986). Si el fotograma es de otro año, se cambia (B2, apartado 4).",
+  "serie_censos": {
+   "1960": 15248,
+   "1970": 45970,
+   "1981": 39241,
+   "1991": 39549
+  }
+ },
+ "preparado": "2026-12-04"
+}

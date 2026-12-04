@@ -1,0 +1,195 @@
+{
+ "id": "aa-realejos-1893",
+ "bloque": "B3",
+ "municipio": "Los Realejos",
+ "ine": "38031",
+ "nucleo": null,
+ "ficha_app": "ciudad-realejos",
+ "coordenadas": [
+  28.3852,
+  -16.5841
+ ],
+ "tipo": "antigua",
+ "etapa": "J5",
+ "antigua": {
+  "fuente": "BVPB (copia digital de la colección José A. Pérez Cruz, FEDAC)",
+  "autorizacion": "../../../fotos-autorizaciones/README.md (1.2)",
+  "signatura": "2416",
+  "titulo": "LOS REALEJOS",
+  "fecha": "1893",
+  "fecha_mostrar": {
+   "es": "1893",
+   "en": "1893",
+   "fr": "1893",
+   "de": "1893",
+   "it": "1893",
+   "nl": "1893",
+   "zh": "1893",
+   "zht": "1893",
+   "bg": "1893",
+   "pl": "1893",
+   "ro": "1893"
+  },
+  "autor": "Carl Norman (1861–1936)",
+  "editor": null,
+  "ficha": "https://bvpb.mcu.es/es/consulta/registro.do?id=495866",
+  "ficha_estado": "495866 (prevista)",
+  "regla": "autor muerto antes de 1946",
+  "licencia": "CC BY 4.0",
+  "licencia_texto": "La copia digital se distribuye bajo licencia Attribution 4.0 International (CC BY 4.0)",
+  "licencia_leida": null,
+  "credito": {
+   "es": "Carl Norman, 1893 · Biblioteca Virtual de Patrimonio Bibliográfico · CC BY 4.0 · modificada",
+   "en": "Carl Norman, 1893 · Biblioteca Virtual de Patrimonio Bibliográfico · CC BY 4.0 · modified",
+   "fr": "Carl Norman, 1893 · Biblioteca Virtual de Patrimonio Bibliográfico · CC BY 4.0 · modifiée",
+   "de": "Carl Norman, 1893 · Biblioteca Virtual de Patrimonio Bibliográfico · CC BY 4.0 · bearbeitet",
+   "it": "Carl Norman, 1893 · Biblioteca Virtual de Patrimonio Bibliográfico · CC BY 4.0 · modificata",
+   "nl": "Carl Norman, 1893 · Biblioteca Virtual de Patrimonio Bibliográfico · CC BY 4.0 · bewerkt",
+   "zh": "Carl Norman, 1893 · Biblioteca Virtual de Patrimonio Bibliográfico · CC BY 4.0 · 已修改",
+   "zht": "Carl Norman, 1893 · Biblioteca Virtual de Patrimonio Bibliográfico · CC BY 4.0 · 已修改",
+   "bg": "Carl Norman, 1893 · Biblioteca Virtual de Patrimonio Bibliográfico · CC BY 4.0 · обработена",
+   "pl": "Carl Norman, 1893 · Biblioteca Virtual de Patrimonio Bibliográfico · CC BY 4.0 · zmodyfikowane",
+   "ro": "Carl Norman, 1893 · Biblioteca Virtual de Patrimonio Bibliográfico · CC BY 4.0 · modificată"
+  },
+  "credito_estado": "propuesto: se confirma con la ficha al bajarla",
+  "original": null,
+  "fichero": null,
+  "sha256": null,
+  "estado": "falta bajarla: la BVPB no deja que un programa lea sus fichas; Jerome abre la ficha en el móvil, comprueba la signatura y el título, baja el PDF y lo manda (DESCARGAS.md)"
+ },
+ "hoy": {
+  "fuente": "pendiente: la hace Jerome desde el mismo sitio",
+  "fichero": null
+ },
+ "historia": {
+  "id": "h-realejos",
+  "clase": "hecho",
+  "titulo": {
+   "es": "Donde acabó la conquista",
+   "en": "Where the conquest ended",
+   "fr": "Là où finit la conquête",
+   "de": "Wo die Eroberung endete",
+   "it": "Dove finì la conquista",
+   "nl": "Waar de verovering eindigde",
+   "zh": "征服结束的地方",
+   "zht": "征服結束的地方",
+   "bg": "Където свършило завладяването",
+   "pl": "Tu skończył się podbój",
+   "ro": "Unde s-a încheiat cucerirea"
+  },
+  "partes": [
+   {
+    "texto": {
+     "es": "Aquí se rindieron los guanches ante las tropas castellanas, un 25 de julio: así acabó la conquista de Tenerife, en 1496.",
+     "en": "Here the Guanches surrendered to the Castilian troops on a 25th of July: that is how the conquest of Tenerife ended, in 1496.",
+     "fr": "C’est ici que les Guanches se rendirent aux troupes castillanes, un 25 juillet : ainsi s’acheva la conquête de Tenerife, en 1496.",
+     "de": "Hier ergaben sich die Guanchen an einem 25. Juli den kastilischen Truppen: So endete 1496 die Eroberung Teneriffas.",
+     "it": "Qui i guanci si arresero alle truppe castigliane, un 25 luglio: così finì la conquista di Tenerife, nel 1496.",
+     "nl": "Hier gaven de Guanchen zich op een 25 juli over aan de Castiliaanse troepen: zo eindigde in 1496 de verovering van Tenerife.",
+     "zh": "1496年7月25日，关切人在这里向卡斯蒂利亚军队投降，特内里费的征服就此结束。",
+     "zht": "1496年7月25日，關切人在這裡向卡斯蒂利亞軍隊投降，特內里費的征服就此結束。",
+     "bg": "Тук гуанчите се предали на кастилските войски на 25 юли: така през 1496 г. завършило завладяването на Тенерифе.",
+     "pl": "Tu, 25 lipca, guanczowie poddali się wojskom kastylijskim: tak w 1496 roku zakończył się podbój Teneryfy.",
+     "ro": "Aici s-au predat guanșii trupelor castiliene, într-un 25 iulie: așa s-a încheiat cucerirea insulei Tenerife, în 1496."
+    },
+    "fuentes": [
+     {
+      "nombre": "Turismo de Los Realejos, Guía General (2014)",
+      "url": "https://losrealejos.travel/documentos/Guias_turisticas/ES%20-%20Guia%20General%20(2014).pdf"
+     }
+    ]
+   },
+   {
+    "texto": {
+     "es": "Se levantó entonces la iglesia de Santiago Apóstol, que se considera el templo más antiguo de la isla.",
+     "en": "The church of Santiago Apóstol (St James the Apostle) was then built; it is considered the oldest church on the island.",
+     "fr": "On éleva alors l’église de Santiago Apóstol (saint Jacques), considérée comme la plus ancienne de l’île.",
+     "de": "Damals entstand die Kirche Santiago Apóstol (Apostel Jakobus), die als ältestes Gotteshaus der Insel gilt.",
+     "it": "Fu allora costruita la chiesa di Santiago Apóstol (san Giacomo apostolo), considerata il tempio più antico dell’isola.",
+     "nl": "Toen werd de kerk van Santiago Apóstol (de apostel Jakobus) gebouwd, die geldt als het oudste godshuis van het eiland.",
+     "zh": "随后，这里建起了使徒圣雅各教堂（Santiago Apóstol），它被视为岛上最古老的教堂。",
+     "zht": "隨後，這裡建起了使徒聖雅各教堂（Santiago Apóstol），它被視為島上最古老的教堂。",
+     "bg": "Тогава била издигната църквата „Сантяго Апостол“ (Свети апостол Яков), смятана за най-стария храм на острова.",
+     "pl": "Wzniesiono wtedy kościół Santiago Apóstol (św. Jakuba Apostoła), uważany za najstarszą świątynię wyspy.",
+     "ro": "Atunci a fost ridicată biserica Santiago Apóstol (Sfântul Apostol Iacob), considerată cel mai vechi lăcaș de cult de pe insulă."
+    },
+    "fuentes": [
+     {
+      "nombre": "Turismo de Los Realejos, folleto de la iglesia del Apóstol Santiago",
+      "url": "https://losrealejos.travel/wp-content/uploads/2022/06/Folleto-Santiago-Apostol-BAJA.pdf"
+     },
+     {
+      "nombre": "Turismo de Los Realejos, Guía General (2014)",
+      "url": "https://losrealejos.travel/documentos/Guias_turisticas/ES%20-%20Guia%20General%20(2014).pdf"
+     }
+    ]
+   },
+   {
+    "texto": {
+     "es": "Es Monumento Histórico Nacional desde 1983.",
+     "en": "It has been a National Historic Monument since 1983.",
+     "fr": "Elle est monument historique national depuis 1983.",
+     "de": "Seit 1983 ist sie nationales Baudenkmal.",
+     "it": "È monumento storico nazionale dal 1983.",
+     "nl": "Sinds 1983 is ze nationaal historisch monument.",
+     "zh": "自1983年起，它是国家历史古迹。",
+     "zht": "自1983年起，它是國家歷史古蹟。",
+     "bg": "От 1983 г. е национален исторически паметник.",
+     "pl": "Od 1983 roku jest narodowym zabytkiem historycznym.",
+     "ro": "Din 1983 este monument istoric național."
+    },
+    "fuentes": [
+     {
+      "nombre": "Turismo de Los Realejos, Guía General (2014)",
+      "url": "https://losrealejos.travel/documentos/Guias_turisticas/ES%20-%20Guia%20General%20(2014).pdf"
+     }
+    ]
+   },
+   {
+    "texto": {
+     "es": "Realejo Alto y Realejo Bajo fueron dos municipios hasta el 6 de enero de 1955, cuando se unieron.",
+     "en": "Realejo Alto and Realejo Bajo were two separate municipalities until 6 January 1955, when they merged.",
+     "fr": "Realejo Alto et Realejo Bajo furent deux communes jusqu’au 6 janvier 1955, date de leur union.",
+     "de": "Realejo Alto und Realejo Bajo waren zwei Gemeinden, bis sie sich am 6. Januar 1955 zusammenschlossen.",
+     "it": "Realejo Alto e Realejo Bajo furono due comuni fino al 6 gennaio 1955, quando si unirono.",
+     "nl": "Realejo Alto en Realejo Bajo waren twee gemeenten tot 6 januari 1955, toen ze samengingen.",
+     "zh": "上雷亚莱霍（Realejo Alto）和下雷亚莱霍（Realejo Bajo）原本是两个市镇，直到1955年1月6日才合并。",
+     "zht": "上雷亞萊霍（Realejo Alto）和下雷亞萊霍（Realejo Bajo）原本是兩個市鎮，直到1955年1月6日才合併。",
+     "bg": "Реалехо Алто и Реалехо Бахо били две общини до 6 януари 1955 г., когато се обединили.",
+     "pl": "Realejo Alto i Realejo Bajo były dwiema gminami aż do 6 stycznia 1955 roku, kiedy się połączyły.",
+     "ro": "Realejo Alto și Realejo Bajo au fost două municipii până pe 6 ianuarie 1955, când s-au unit."
+    },
+    "fuentes": [
+     {
+      "nombre": "RTVC, «Los Realejos celebra el 70 aniversario de su fusión» (17-10-2025)",
+      "url": "https://rtvc.es/los-realejos-70-aniversario-fusion-17-octubre-2025/"
+     },
+     {
+      "nombre": "Turismo de Los Realejos, Guía General (2014)",
+      "url": "https://losrealejos.travel/documentos/Guias_turisticas/ES%20-%20Guia%20General%20(2014).pdf"
+     }
+    ]
+   }
+  ],
+  "pensar": {
+   "es": "¿Por qué cree que el municipio se llama Los Realejos, en plural?",
+   "en": "Why do you think the municipality is called Los Realejos, in the plural?",
+   "fr": "Pourquoi, à votre avis, la commune s’appelle-t-elle Los Realejos, au pluriel ?",
+   "de": "Warum heißt die Gemeinde wohl Los Realejos, in der Mehrzahl?",
+   "it": "Perché crede che il comune si chiami Los Realejos, al plurale?",
+   "nl": "Waarom heet de gemeente volgens u Los Realejos, in het meervoud?",
+   "zh": "您觉得这个市镇为什么叫洛斯雷亚莱霍斯（Los Realejos），用的是复数？",
+   "zht": "您覺得這個市鎮為什麼叫洛斯雷亞萊霍斯（Los Realejos），用的是複數？",
+   "bg": "Защо според вас общината се казва Лос Реалехос, в множествено число?",
+   "pl": "Dlaczego gmina nazywa się Los Realejos, w liczbie mnogiej?",
+   "ro": "De ce credeți că municipiul se numește Los Realejos, la plural?"
+  },
+  "estado": "leída en sus fuentes",
+  "leida": "2026-12-04",
+  "en_el_prototipo": false,
+  "pensar_estado": "propuesta: Jerome la ve antes de integrarla (B8, apartado 2)",
+  "idiomas": "traducida por el chat a mano el 4-12-2026; sin leer por un nativo (IDIOMAS.md)",
+  "notas": "El año de la unión, del Ayuntamiento y RTVC (1955), no el de EcuRed (1954). Fuente académica (Rumeu de Armas, 1975) no leída en línea."
+ },
+ "preparado": "2026-12-04"
+}

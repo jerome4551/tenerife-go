@@ -1,0 +1,169 @@
+{
+ "id": "aa-matanza-teide-1893",
+ "bloque": "B3",
+ "municipio": "La Matanza de Acentejo",
+ "ine": "38025",
+ "nucleo": null,
+ "ficha_app": "ciudad-matanza",
+ "coordenadas": [
+  28.4481,
+  -16.458
+ ],
+ "tipo": "antigua",
+ "etapa": "J5",
+ "antigua": {
+  "fuente": "BVPB (copia digital de la colección José A. Pérez Cruz, FEDAC)",
+  "autorizacion": "../../../fotos-autorizaciones/README.md (1.2)",
+  "signatura": "1587",
+  "titulo": "PANORÁMICA DEL TEIDE DESDE LA MATANZA",
+  "fecha": "1893",
+  "fecha_mostrar": {
+   "es": "1893",
+   "en": "1893",
+   "fr": "1893",
+   "de": "1893",
+   "it": "1893",
+   "nl": "1893",
+   "zh": "1893",
+   "zht": "1893",
+   "bg": "1893",
+   "pl": "1893",
+   "ro": "1893"
+  },
+  "autor": "Carl Norman (1861–1936)",
+  "editor": null,
+  "ficha": "https://bvpb.mcu.es/es/consulta/registro.do?id=495037",
+  "ficha_estado": "495037 (prevista)",
+  "regla": "autor muerto antes de 1946",
+  "licencia": "CC BY 4.0",
+  "licencia_texto": "La copia digital se distribuye bajo licencia Attribution 4.0 International (CC BY 4.0)",
+  "licencia_leida": null,
+  "credito": {
+   "es": "Carl Norman, 1893 · Biblioteca Virtual de Patrimonio Bibliográfico · CC BY 4.0 · modificada",
+   "en": "Carl Norman, 1893 · Biblioteca Virtual de Patrimonio Bibliográfico · CC BY 4.0 · modified",
+   "fr": "Carl Norman, 1893 · Biblioteca Virtual de Patrimonio Bibliográfico · CC BY 4.0 · modifiée",
+   "de": "Carl Norman, 1893 · Biblioteca Virtual de Patrimonio Bibliográfico · CC BY 4.0 · bearbeitet",
+   "it": "Carl Norman, 1893 · Biblioteca Virtual de Patrimonio Bibliográfico · CC BY 4.0 · modificata",
+   "nl": "Carl Norman, 1893 · Biblioteca Virtual de Patrimonio Bibliográfico · CC BY 4.0 · bewerkt",
+   "zh": "Carl Norman, 1893 · Biblioteca Virtual de Patrimonio Bibliográfico · CC BY 4.0 · 已修改",
+   "zht": "Carl Norman, 1893 · Biblioteca Virtual de Patrimonio Bibliográfico · CC BY 4.0 · 已修改",
+   "bg": "Carl Norman, 1893 · Biblioteca Virtual de Patrimonio Bibliográfico · CC BY 4.0 · обработена",
+   "pl": "Carl Norman, 1893 · Biblioteca Virtual de Patrimonio Bibliográfico · CC BY 4.0 · zmodyfikowane",
+   "ro": "Carl Norman, 1893 · Biblioteca Virtual de Patrimonio Bibliográfico · CC BY 4.0 · modificată"
+  },
+  "credito_estado": "propuesto: se confirma con la ficha al bajarla",
+  "original": null,
+  "fichero": null,
+  "sha256": null,
+  "estado": "falta bajarla: la BVPB no deja que un programa lea sus fichas; Jerome abre la ficha en el móvil, comprueba la signatura y el título, baja el PDF y lo manda (DESCARGAS.md)"
+ },
+ "hoy": {
+  "fuente": "pendiente: la hace Jerome desde el mismo sitio",
+  "fichero": null
+ },
+ "historia": {
+  "id": "h-matanza",
+  "clase": "hecho",
+  "titulo": {
+   "es": "Un nombre que viene de una batalla",
+   "en": "A name that comes from a battle",
+   "fr": "Un nom né d’une bataille",
+   "de": "Ein Name aus einer Schlacht",
+   "it": "Un nome che viene da una battaglia",
+   "nl": "Een naam die uit een veldslag komt",
+   "zh": "源自一场战役的名字",
+   "zht": "源自一場戰役的名字",
+   "bg": "Име, родено от битка",
+   "pl": "Nazwa wzięta z bitwy",
+   "ro": "Un nume venit dintr-o bătălie"
+  },
+  "partes": [
+   {
+    "texto": {
+     "es": "En mayo de 1494, en el barranco de Acentejo, los guanches del mencey Bencomo vencieron al ejército castellano de Alonso Fernández de Lugo.",
+     "en": "In May 1494, in the Acentejo ravine, the Guanches of the mencey (king) Bencomo defeated the Castilian army of Alonso Fernández de Lugo.",
+     "fr": "En mai 1494, dans le ravin d’Acentejo, les Guanches du mencey (roi) Bencomo vainquirent l’armée castillane d’Alonso Fernández de Lugo.",
+     "de": "Im Mai 1494 besiegten in der Schlucht von Acentejo die Guanchen des Mencey (Königs) Bencomo das kastilische Heer von Alonso Fernández de Lugo.",
+     "it": "Nel maggio del 1494, nel burrone di Acentejo, i guanci del mencey (re) Bencomo sconfissero l’esercito castigliano di Alonso Fernández de Lugo.",
+     "nl": "In mei 1494 versloegen de Guanchen van mencey (koning) Bencomo in de kloof van Acentejo het Castiliaanse leger van Alonso Fernández de Lugo.",
+     "zh": "1494年5月，在阿森特霍峡谷，门塞伊（关切人国王）本科莫率领的关切人打败了阿隆索·费尔南德斯·德卢戈的卡斯蒂利亚军队。",
+     "zht": "1494年5月，在阿森特霍峽谷，門塞伊（關切人國王）本科莫率領的關切人打敗了阿隆索·費爾南德斯·德盧戈的卡斯蒂利亞軍隊。",
+     "bg": "През май 1494 г. в клисурата Асентехо гуанчите на менсея (краля) Бенкомо разбили кастилската армия на Алонсо Фернандес де Луго.",
+     "pl": "W maju 1494 roku w wąwozie Acentejo guanczowie menceya (króla) Bencoma pokonali kastylijską armię Alonsa Fernándeza de Lugo.",
+     "ro": "În mai 1494, în râpa Acentejo, guanșii regelui (mencey) Bencomo au învins armata castiliană a lui Alonso Fernández de Lugo."
+    },
+    "fuentes": [
+     {
+      "nombre": "J. J. Vilariño Rodríguez, reseña de «La batalla de Acentejo: entre la historia y la leyenda», El Futuro del Pasado n.º 2 (2011)",
+      "url": "https://revistas.usal.es/index.php/1989-9289/article/download/24677/23382/"
+     },
+     {
+      "nombre": "Wikipedia en español (Hispanopedia), La Matanza de Acentejo",
+      "url": "https://es.hispanopedia.com/wiki/La_Matanza_de_Acentejo"
+     }
+    ]
+   },
+   {
+    "texto": {
+     "es": "De esa batalla viene el nombre de La Matanza.",
+     "en": "That battle gave La Matanza its name: in Spanish, “the slaughter”.",
+     "fr": "C’est de cette bataille que vient le nom de La Matanza : «le massacre», en espagnol.",
+     "de": "Von dieser Schlacht stammt der Name La Matanza: auf Spanisch „das Gemetzel“.",
+     "it": "Da quella battaglia viene il nome di La Matanza: in spagnolo, «la strage».",
+     "nl": "Van die slag komt de naam La Matanza: Spaans voor ‘de slachting’.",
+     "zh": "拉马坦萨（La Matanza）这个名字就来自那场战役，西班牙语意为「屠杀」。",
+     "zht": "拉馬坦薩（La Matanza）這個名字就來自那場戰役，西班牙語意為「屠殺」。",
+     "bg": "От тази битка идва името Ла Матанса — на испански „клането“.",
+     "pl": "Od tej bitwy pochodzi nazwa La Matanza — po hiszpańsku „rzeź”.",
+     "ro": "Din acea bătălie vine numele La Matanza: în spaniolă, „măcelul”."
+    },
+    "fuentes": [
+     {
+      "nombre": "Wikipedia en español (Hispanopedia), La Matanza de Acentejo",
+      "url": "https://es.hispanopedia.com/wiki/La_Matanza_de_Acentejo"
+     }
+    ]
+   },
+   {
+    "texto": {
+     "es": "Hasta 1916 se llamó solo La Matanza. Ese año se le añadió «de Acentejo», para distinguirla de otros pueblos con el mismo nombre.",
+     "en": "Until 1916 it was simply La Matanza. That year “de Acentejo” was added, to tell it apart from other towns with the same name.",
+     "fr": "Jusqu’en 1916, elle s’appelait simplement La Matanza. Cette année-là, on ajouta «de Acentejo», pour la distinguer d’autres villages du même nom.",
+     "de": "Bis 1916 hieß der Ort nur La Matanza. In jenem Jahr kam „de Acentejo“ dazu, zur Unterscheidung von anderen Orten gleichen Namens.",
+     "it": "Fino al 1916 si chiamò solo La Matanza. Quell’anno le fu aggiunto «de Acentejo», per distinguerla da altri paesi con lo stesso nome.",
+     "nl": "Tot 1916 heette het gewoon La Matanza. Dat jaar kwam er ‘de Acentejo’ bij, om het te onderscheiden van andere plaatsen met dezelfde naam.",
+     "zh": "1916年以前，它只叫拉马坦萨。那一年，名字后面加上了「德阿森特霍」（de Acentejo），以便和其他同名的地方区分开。",
+     "zht": "1916年以前，它只叫拉馬坦薩。那一年，名字後面加上了「德阿森特霍」（de Acentejo），以便和其他同名的地方區分開。",
+     "bg": "До 1916 г. се казвало само Ла Матанса. Тогава към името добавили „де Асентехо“, за да го различават от други селища със същото име.",
+     "pl": "Do 1916 roku nazywała się po prostu La Matanza. W tym roku dodano „de Acentejo”, by odróżnić ją od innych miejscowości o tej samej nazwie.",
+     "ro": "Până în 1916 s-a numit doar La Matanza. În acel an i s-a adăugat „de Acentejo”, ca să se deosebească de alte localități cu același nume."
+    },
+    "fuentes": [
+     {
+      "nombre": "Wikipedia en español (Hispanopedia), La Matanza de Acentejo",
+      "url": "https://es.hispanopedia.com/wiki/La_Matanza_de_Acentejo"
+     }
+    ]
+   }
+  ],
+  "pensar": {
+   "es": "La Matanza y La Victoria son vecinas. Busque en el mapa el barranco que hay entre las dos: ¿qué cree que pasó allí?",
+   "en": "La Matanza and La Victoria are neighbours. Find the ravine between them on the map: what do you think happened there?",
+   "fr": "La Matanza et La Victoria sont voisines. Cherchez sur la carte le ravin qui les sépare : que s’y est-il passé, à votre avis ?",
+   "de": "La Matanza und La Victoria sind Nachbarorte. Suchen Sie auf der Karte die Schlucht zwischen beiden: Was ist dort wohl geschehen?",
+   "it": "La Matanza e La Victoria sono vicine. Cerchi sulla mappa il burrone tra le due: che cosa crede che sia successo lì?",
+   "nl": "La Matanza en La Victoria zijn buren. Zoek op de kaart de kloof ertussen: wat is daar volgens u gebeurd?",
+   "zh": "拉马坦萨和维多利亚德阿森特霍是邻居。在地图上找找两地之间的那条峡谷：您觉得那里发生过什么？",
+   "zht": "拉馬坦薩和維多利亞德阿森特霍是鄰居。在地圖上找找兩地之間的那條峽谷：您覺得那裡發生過什麼？",
+   "bg": "Ла Матанса и Ла Виктория са съседи. Потърсете на картата клисурата между тях: какво според вас се е случило там?",
+   "pl": "La Matanza i La Victoria to sąsiadki. Warto znaleźć na mapie wąwóz między nimi: co się tam wydarzyło?",
+   "ro": "La Matanza și La Victoria sunt vecine. Căutați pe hartă râpa dintre ele: ce credeți că s-a întâmplat acolo?"
+  },
+  "estado": "leída en sus fuentes",
+  "leida": "2026-12-04",
+  "en_el_prototipo": false,
+  "pensar_estado": "propuesta: Jerome la ve antes de integrarla (B8, apartado 2)",
+  "idiomas": "traducida por el chat a mano el 4-12-2026; sin leer por un nativo (IDIOMAS.md)"
+ },
+ "preparado": "2026-12-04"
+}

@@ -1,0 +1,198 @@
+{
+ "id": "aa-el-medano-aire",
+ "bloque": "B2",
+ "municipio": "Granadilla de Abona",
+ "ine": "38017",
+ "nucleo": "El Médano",
+ "ficha_app": "el-medano",
+ "coordenadas": [
+  28.0443,
+  -16.5384
+ ],
+ "tipo": "aire",
+ "antigua": {
+  "fuente": "CNIG, Fototeca Digital",
+  "autorizacion": "../../../fotos-autorizaciones/README.md (1.1)",
+  "vuelo": "Interministerial",
+  "año": null,
+  "fotograma": null,
+  "visor": "https://fototeca.cnig.es/fototeca?center=-1841046.3,3254560.2&zoom=15&srs=EPSG:3857",
+  "licencia": "CC BY 4.0",
+  "licencia_texto": "Uso libre citando la procedencia (CNIG, correo del 3-12-2026)",
+  "credito": {
+   "es": "Obra derivada de VueloInterministerial 1976-1986 CC-BY 4.0 scne.es",
+   "en": "Obra derivada de VueloInterministerial 1976-1986 CC-BY 4.0 scne.es",
+   "fr": "Obra derivada de VueloInterministerial 1976-1986 CC-BY 4.0 scne.es",
+   "de": "Obra derivada de VueloInterministerial 1976-1986 CC-BY 4.0 scne.es",
+   "it": "Obra derivada de VueloInterministerial 1976-1986 CC-BY 4.0 scne.es",
+   "nl": "Obra derivada de VueloInterministerial 1976-1986 CC-BY 4.0 scne.es",
+   "zh": "Obra derivada de VueloInterministerial 1976-1986 CC-BY 4.0 scne.es",
+   "zht": "Obra derivada de VueloInterministerial 1976-1986 CC-BY 4.0 scne.es",
+   "bg": "Obra derivada de VueloInterministerial 1976-1986 CC-BY 4.0 scne.es",
+   "pl": "Obra derivada de VueloInterministerial 1976-1986 CC-BY 4.0 scne.es",
+   "ro": "Obra derivada de VueloInterministerial 1976-1986 CC-BY 4.0 scne.es"
+  },
+  "credito_leido": "captura del CNIG del 3-12-2026",
+  "original": null,
+  "fichero": null,
+  "sha256": null,
+  "estado": "falta elegir el fotograma en el visor y bajarlo",
+  "nota": "En la costa: mirar también el de Costas (1989)."
+ },
+ "hoy": {
+  "fuente": "CNIG, PNOA",
+  "año": 2024,
+  "visor": "https://fototeca.cnig.es/fototeca?center=-1841046.3,3254560.2&zoom=15&srs=EPSG:3857",
+  "licencia": "CC BY 4.0",
+  "credito": {
+   "es": "Obra derivada de PNOA 2024 CC-BY 4.0 scne.es",
+   "en": "Obra derivada de PNOA 2024 CC-BY 4.0 scne.es",
+   "fr": "Obra derivada de PNOA 2024 CC-BY 4.0 scne.es",
+   "de": "Obra derivada de PNOA 2024 CC-BY 4.0 scne.es",
+   "it": "Obra derivada de PNOA 2024 CC-BY 4.0 scne.es",
+   "nl": "Obra derivada de PNOA 2024 CC-BY 4.0 scne.es",
+   "zh": "Obra derivada de PNOA 2024 CC-BY 4.0 scne.es",
+   "zht": "Obra derivada de PNOA 2024 CC-BY 4.0 scne.es",
+   "bg": "Obra derivada de PNOA 2024 CC-BY 4.0 scne.es",
+   "pl": "Obra derivada de PNOA 2024 CC-BY 4.0 scne.es",
+   "ro": "Obra derivada de PNOA 2024 CC-BY 4.0 scne.es"
+  },
+  "credito_leido": "captura del CNIG del 3-12-2026",
+  "original": null,
+  "fichero": null,
+  "sha256": null,
+  "estado": "falta bajar el PNOA 2024 con el mismo encuadre que la antigua"
+ },
+ "historia": {
+  "id": "h-camellos",
+  "clase": "dato",
+  "titulo": {
+   "es": "Camellos en Tenerife",
+   "en": "Camels in Tenerife",
+   "fr": "Des chameaux à Tenerife",
+   "de": "Kamele auf Teneriffa",
+   "it": "Cammelli a Tenerife",
+   "nl": "Kamelen op Tenerife",
+   "zh": "特内里费的骆驼",
+   "zht": "特內里費的駱駝",
+   "bg": "Камили на Тенерифе",
+   "pl": "Wielbłądy na Teneryfie",
+   "ro": "Cămile în Tenerife"
+  },
+  "partes": [
+   {
+    "texto": {
+     "es": "En Canarias, al dromedario se le llama simplemente camello.",
+     "en": "In the Canary Islands, the dromedary is simply called a camel.",
+     "fr": "Aux Canaries, on appelle le dromadaire tout simplement chameau.",
+     "de": "Auf den Kanaren nennt man das Dromedar einfach Kamel.",
+     "it": "Alle Canarie il dromedario si chiama semplicemente cammello.",
+     "nl": "Op de Canarische Eilanden heet de dromedaris gewoon kameel.",
+     "zh": "在加那利群岛，人们把单峰驼直接叫作骆驼。",
+     "zht": "在加那利群島，人們把單峰駝直接叫作駱駝。",
+     "bg": "На Канарските острови дромедара наричат просто камила.",
+     "pl": "Na Wyspach Kanaryjskich dromadera nazywa się po prostu wielbłądem.",
+     "ro": "În Canare, dromaderului i se spune pur și simplu cămilă."
+    },
+    "fuentes": [
+     {
+      "nombre": "ADERLAN, UCM y U. de Córdoba, «Camello canario» (2008)",
+      "url": "https://www.ucm.es/data/cont/docs/345-2016-12-07-Camello_canario.pdf"
+     }
+    ]
+   },
+   {
+    "texto": {
+     "es": "Llegaron con los primeros europeos, desde la costa de África: los guanches no los conocían.",
+     "en": "They came with the first Europeans, from the coast of Africa: the Guanches had never known them.",
+     "fr": "Ils arrivèrent avec les premiers Européens, depuis la côte africaine : les Guanches ne les connaissaient pas.",
+     "de": "Sie kamen mit den ersten Europäern von der afrikanischen Küste: Die Guanchen kannten sie nicht.",
+     "it": "Arrivarono con i primi europei, dalla costa africana: i guanci non li conoscevano.",
+     "nl": "Ze kwamen met de eerste Europeanen mee, van de Afrikaanse kust: de Guanchen kenden ze niet.",
+     "zh": "骆驼是随着第一批欧洲人从非洲海岸来到这里的：关切人以前从没见过它们。",
+     "zht": "駱駝是隨著第一批歐洲人從非洲海岸來到這裡的：關切人以前從沒見過牠們。",
+     "bg": "Дошли с първите европейци от бреговете на Африка: гуанчите не ги познавали.",
+     "pl": "Przybyły z pierwszymi Europejczykami z wybrzeży Afryki: guanczowie ich nie znali.",
+     "ro": "Au venit odată cu primii europeni, de pe coasta Africii: guanșii nu le cunoșteau."
+    },
+    "fuentes": [
+     {
+      "nombre": "Gobierno de Canarias, Ganadería, «Camello Canario»",
+      "url": "https://www.gobiernodecanarias.org/ganaderia/temas/razas_autoctonas/camello_canario.html"
+     },
+     {
+      "nombre": "ADERLAN, UCM y U. de Córdoba, «Camello canario» (2008)",
+      "url": "https://www.ucm.es/data/cont/docs/345-2016-12-07-Camello_canario.pdf"
+     }
+    ]
+   },
+   {
+    "texto": {
+     "es": "Labraban, trillaban, movían norias y cargaban de todo. En el sur de Tenerife había muchos.",
+     "en": "They ploughed, threshed, turned waterwheels and carried all kinds of loads. There were many in the south of Tenerife.",
+     "fr": "Ils labouraient, battaient le grain, faisaient tourner les norias et portaient de tout. Il y en avait beaucoup dans le sud de Tenerife.",
+     "de": "Sie pflügten, droschen, trieben Schöpfräder an und trugen Lasten aller Art. Im Süden Teneriffas gab es viele.",
+     "it": "Aravano, trebbiavano, facevano girare le norie e portavano di tutto. Nel sud di Tenerife ce n’erano molti.",
+     "nl": "Ze ploegden, dorsten, dreven waterraderen aan en droegen van alles. In het zuiden van Tenerife waren er veel.",
+     "zh": "它们耕地、打谷、拉水车，什么都驮。特内里费南部曾经有很多骆驼。",
+     "zht": "牠們耕地、打穀、拉水車，什麼都馱。特內里費南部曾經有很多駱駝。",
+     "bg": "Орели, вършеели, въртели водни колела и пренасяли всякакви товари. В южната част на Тенерифе имало много.",
+     "pl": "Orały, młóciły, obracały koła wodne i nosiły wszelkie ładunki. Na południu Teneryfy było ich wiele.",
+     "ro": "Arau, treierau, învârteau roți de apă și cărau de toate. În sudul insulei Tenerife erau multe."
+    },
+    "fuentes": [
+     {
+      "nombre": "ADERLAN, UCM y U. de Córdoba, «Camello canario» (2008)",
+      "url": "https://www.ucm.es/data/cont/docs/345-2016-12-07-Camello_canario.pdf"
+     },
+     {
+      "nombre": "Gobierno de Canarias, Ganadería, «Camello Canario»",
+      "url": "https://www.gobiernodecanarias.org/ganaderia/temas/razas_autoctonas/camello_canario.html"
+     }
+    ]
+   },
+   {
+    "texto": {
+     "es": "Las máquinas del campo los fueron sustituyendo. Hoy quedan sobre todo en las islas orientales, para paseos de turistas.",
+     "en": "Farm machines gradually replaced them. Today they are found mostly on the eastern islands, giving rides to tourists.",
+     "fr": "Les machines agricoles les remplacèrent peu à peu. Aujourd’hui, il en reste surtout dans les îles orientales, pour des promenades de touristes.",
+     "de": "Landmaschinen ersetzten sie nach und nach. Heute gibt es sie vor allem auf den östlichen Inseln, für Ausritte mit Touristen.",
+     "it": "Le macchine agricole li sostituirono a poco a poco. Oggi restano soprattutto nelle isole orientali, per le passeggiate dei turisti.",
+     "nl": "Landbouwmachines namen hun werk geleidelijk over. Nu zijn ze vooral nog op de oostelijke eilanden te vinden, voor ritjes met toeristen.",
+     "zh": "农业机械逐渐取代了它们。如今，骆驼主要还生活在东部的岛屿上，供游客骑乘游览。",
+     "zht": "農業機械逐漸取代了牠們。如今，駱駝主要還生活在東部的島嶼上，供遊客騎乘遊覽。",
+     "bg": "Селскостопанските машини постепенно ги изместили. Днес се срещат най-вече на източните острови, за разходки с туристи.",
+     "pl": "Maszyny rolnicze stopniowo je zastąpiły. Dziś spotyka się je głównie na wyspach wschodnich, gdzie wożą turystów.",
+     "ro": "Mașinile agricole le-au înlocuit treptat. Astăzi le găsiți mai ales pe insulele din est, la plimbări cu turiști."
+    },
+    "fuentes": [
+     {
+      "nombre": "Gobierno de Canarias, Ganadería, «Camello Canario»",
+      "url": "https://www.gobiernodecanarias.org/ganaderia/temas/razas_autoctonas/camello_canario.html"
+     }
+    ]
+   }
+  ],
+  "pensar": {
+   "es": "Busque en la foto antigua dónde está hoy su hotel, su calle o su playa. ¿Qué había allí?",
+   "en": "Find in the old photo where your hotel, street or beach is today. What was there?",
+   "fr": "Cherchez sur la photo ancienne l’endroit où se trouvent aujourd’hui votre hôtel, votre rue ou votre plage. Qu’y avait-il ?",
+   "de": "Suchen Sie auf dem alten Foto, wo heute Ihr Hotel, Ihre Straße oder Ihr Strand liegt. Was war dort?",
+   "it": "Cerchi nella foto antica dove si trovano oggi il Suo albergo, la Sua via o la Sua spiaggia. Che cosa c’era lì?",
+   "nl": "Zoek op de oude foto waar nu uw hotel, uw straat of uw strand ligt. Wat stond daar?",
+   "zh": "在老照片里找找：今天您住的酒店、您的街道或您的海滩在什么位置？那里当时有什么？",
+   "zht": "在老照片裡找找：今天您住的飯店、您的街道或您的海灘在什麼位置？那裡當時有什麼？",
+   "bg": "Потърсете на старата снимка къде днес е вашият хотел, вашата улица или вашият плаж. Какво е имало там?",
+   "pl": "Warto poszukać na starym zdjęciu miejsca, gdzie dziś stoi hotel, biegnie ulica albo leży plaża. Co tam wtedy było?",
+   "ro": "Căutați în fotografia veche locul unde se află azi hotelul, strada sau plaja dumneavoastră. Ce era acolo?"
+  },
+  "estado": "leída en sus fuentes",
+  "leida": "2026-12-04",
+  "en_el_prototipo": false,
+  "pensar_estado": "propuesta: Jerome la ve antes de integrarla (B8, apartado 2)",
+  "idiomas": "traducida por el chat a mano el 4-12-2026; sin leer por un nativo (IDIOMAS.md)",
+  "notas": "Sin «única raza de camélido reconocida en Europa»: el PDF de Agropalca no se pudo abrir y el informe de 2008 solo dice «candidata»."
+ },
+ "nota": "Su postal antigua está en B6 (S1). Misma historia que el puzzle de Granadilla: decide Jerome si van los dos.",
+ "preparado": "2026-12-04"
+}

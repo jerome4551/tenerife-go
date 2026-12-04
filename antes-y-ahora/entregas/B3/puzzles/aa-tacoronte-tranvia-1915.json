@@ -1,0 +1,199 @@
+{
+ "id": "aa-tacoronte-tranvia-1915",
+ "bloque": "B3",
+ "municipio": "Tacoronte",
+ "ine": "38043",
+ "nucleo": null,
+ "ficha_app": "ciudad-tacoronte",
+ "coordenadas": [
+  28.4808,
+  -16.4127
+ ],
+ "tipo": "antigua",
+ "etapa": "J5",
+ "antigua": {
+  "fuente": "BVPB (copia digital de la colección José A. Pérez Cruz, FEDAC)",
+  "autorizacion": "../../../fotos-autorizaciones/README.md (1.2)",
+  "signatura": "2451",
+  "titulo": "CARRETERA DE TACORONTE Y TRANVÍA",
+  "fecha": "1915–1920",
+  "fecha_mostrar": {
+   "es": "1915–1920",
+   "en": "1915–1920",
+   "fr": "1915–1920",
+   "de": "1915–1920",
+   "it": "1915–1920",
+   "nl": "1915–1920",
+   "zh": "1915–1920",
+   "zht": "1915–1920",
+   "bg": "1915–1920",
+   "pl": "1915–1920",
+   "ro": "1915–1920"
+  },
+  "autor": null,
+  "editor": null,
+  "ficha": "https://bvpb.mcu.es/es/consulta/registro.do?id=495901",
+  "ficha_estado": "495901 (prevista)",
+  "regla": "sin autor, publicada antes de 1946 (postal o impresa)",
+  "licencia": "CC BY 4.0",
+  "licencia_texto": "La copia digital se distribuye bajo licencia Attribution 4.0 International (CC BY 4.0)",
+  "licencia_leida": null,
+  "credito": {
+   "es": "1915–1920 · Biblioteca Virtual de Patrimonio Bibliográfico · CC BY 4.0 · modificada",
+   "en": "1915–1920 · Biblioteca Virtual de Patrimonio Bibliográfico · CC BY 4.0 · modified",
+   "fr": "1915–1920 · Biblioteca Virtual de Patrimonio Bibliográfico · CC BY 4.0 · modifiée",
+   "de": "1915–1920 · Biblioteca Virtual de Patrimonio Bibliográfico · CC BY 4.0 · bearbeitet",
+   "it": "1915–1920 · Biblioteca Virtual de Patrimonio Bibliográfico · CC BY 4.0 · modificata",
+   "nl": "1915–1920 · Biblioteca Virtual de Patrimonio Bibliográfico · CC BY 4.0 · bewerkt",
+   "zh": "1915–1920 · Biblioteca Virtual de Patrimonio Bibliográfico · CC BY 4.0 · 已修改",
+   "zht": "1915–1920 · Biblioteca Virtual de Patrimonio Bibliográfico · CC BY 4.0 · 已修改",
+   "bg": "1915–1920 · Biblioteca Virtual de Patrimonio Bibliográfico · CC BY 4.0 · обработена",
+   "pl": "1915–1920 · Biblioteca Virtual de Patrimonio Bibliográfico · CC BY 4.0 · zmodyfikowane",
+   "ro": "1915–1920 · Biblioteca Virtual de Patrimonio Bibliográfico · CC BY 4.0 · modificată"
+  },
+  "credito_estado": "propuesto: se confirma con la ficha al bajarla",
+  "original": null,
+  "fichero": null,
+  "sha256": null,
+  "estado": "falta bajarla: la BVPB no deja que un programa lea sus fichas; Jerome abre la ficha en el móvil, comprueba la signatura y el título, baja el PDF y lo manda (DESCARGAS.md)"
+ },
+ "hoy": {
+  "fuente": "pendiente: la hace Jerome desde el mismo sitio",
+  "fichero": null
+ },
+ "historia": {
+  "id": "h-tranvia",
+  "clase": "hecho",
+  "titulo": {
+   "es": "El tranvía que se fue y volvió",
+   "en": "The tram that left and came back",
+   "fr": "Le tramway qui partit et revint",
+   "de": "Die Straßenbahn, die ging und wiederkam",
+   "it": "Il tram che se ne andò e tornò",
+   "nl": "De tram die verdween en terugkwam",
+   "zh": "离开又回来的有轨电车",
+   "zht": "離開又回來的有軌電車",
+   "bg": "Трамваят, който си отиде и се върна",
+   "pl": "Tramwaj, który zniknął i wrócił",
+   "ro": "Tramvaiul care a plecat și s-a întors"
+  },
+  "partes": [
+   {
+    "texto": {
+     "es": "En 1901 empezó a funcionar un tranvía eléctrico entre Santa Cruz y La Laguna.",
+     "en": "In 1901 an electric tram began running between Santa Cruz and La Laguna.",
+     "fr": "En 1901, un tramway électrique commença à circuler entre Santa Cruz et La Laguna.",
+     "de": "1901 nahm eine elektrische Straßenbahn zwischen Santa Cruz und La Laguna den Betrieb auf.",
+     "it": "Nel 1901 cominciò a funzionare un tram elettrico tra Santa Cruz e La Laguna.",
+     "nl": "In 1901 ging er een elektrische tram rijden tussen Santa Cruz en La Laguna.",
+     "zh": "1901年，圣克鲁斯和拉拉古纳之间开通了一条电车线路。",
+     "zht": "1901年，聖克魯斯和拉拉古納之間開通了一條電車線路。",
+     "bg": "През 1901 г. между Санта Крус и Ла Лагуна тръгнал електрически трамвай.",
+     "pl": "W 1901 roku między Santa Cruz a La Laguną zaczął kursować tramwaj elektryczny.",
+     "ro": "În 1901 a început să circule un tramvai electric între Santa Cruz și La Laguna."
+    },
+    "fuentes": [
+     {
+      "nombre": "Diario de Avisos, «Así era el antiguo tranvía de Tenerife…» (14-08-2023)",
+      "url": "https://diariodeavisos.elespanol.com/2023/08/asi-era-el-antiguo-tranvia-de-tenerife-desde-santa-cruz-a-tacoronte-pasando-por-la-laguna/"
+     },
+     {
+      "nombre": "Metrotenerife y Ayto. de La Laguna, exposición del tranvía de La Cuesta (2018)",
+      "url": "https://metrotenerife.com/wp-content/uploads/2018/12/notaaytolaguna_exposicion_tranvia_lacuesta_201218.pdf"
+     }
+    ]
+   },
+   {
+    "texto": {
+     "es": "En 1904 llegó hasta Tacoronte: desde Santa Cruz se tardaba hora y media.",
+     "en": "In 1904 it reached Tacoronte: the trip from Santa Cruz took an hour and a half.",
+     "fr": "En 1904, il arriva jusqu’à Tacoronte : depuis Santa Cruz, il fallait une heure et demie.",
+     "de": "1904 fuhr sie bis Tacoronte: Ab Santa Cruz dauerte die Fahrt anderthalb Stunden.",
+     "it": "Nel 1904 arrivò fino a Tacoronte: da Santa Cruz ci voleva un’ora e mezza.",
+     "nl": "In 1904 reed hij door tot Tacoronte: vanaf Santa Cruz duurde de rit anderhalf uur.",
+     "zh": "1904年，线路延伸到了塔科龙特：从圣克鲁斯出发要一个半小时。",
+     "zht": "1904年，線路延伸到了塔科龍特：從聖克魯斯出發要一個半小時。",
+     "bg": "През 1904 г. стигнал до Такоронте: от Санта Крус пътят траел час и половина.",
+     "pl": "W 1904 roku dotarł do Tacoronte: z Santa Cruz jechało się półtorej godziny.",
+     "ro": "În 1904 a ajuns până la Tacoronte: de la Santa Cruz drumul dura o oră și jumătate."
+    },
+    "fuentes": [
+     {
+      "nombre": "Diario de Avisos, «Así era el antiguo tranvía de Tenerife…» (14-08-2023)",
+      "url": "https://diariodeavisos.elespanol.com/2023/08/asi-era-el-antiguo-tranvia-de-tenerife-desde-santa-cruz-a-tacoronte-pasando-por-la-laguna/"
+     },
+     {
+      "nombre": "Metrotenerife y Ayto. de La Laguna, exposición del tranvía de La Cuesta (2018)",
+      "url": "https://metrotenerife.com/wp-content/uploads/2018/12/notaaytolaguna_exposicion_tranvia_lacuesta_201218.pdf"
+     }
+    ]
+   },
+   {
+    "texto": {
+     "es": "En 1956 dejó de circular: los coches y las guaguas lo habían desplazado.",
+     "en": "In 1956 it stopped running: cars and buses had pushed it aside.",
+     "fr": "En 1956, il cessa de circuler : les voitures et les autobus l’avaient supplanté.",
+     "de": "1956 wurde der Betrieb eingestellt: Autos und Busse hatten die Straßenbahn verdrängt.",
+     "it": "Nel 1956 smise di circolare: le auto e gli autobus l’avevano soppiantato.",
+     "nl": "In 1956 stopte hij: auto’s en bussen hadden hem verdrongen.",
+     "zh": "1956年，电车停运了：汽车和公交车已经取代了它。",
+     "zht": "1956年，電車停運了：汽車和公車已經取代了它。",
+     "bg": "През 1956 г. спрял да се движи: колите и автобусите го били изместили.",
+     "pl": "W 1956 roku przestał kursować: wyparły go samochody i autobusy.",
+     "ro": "În 1956 a încetat să mai circule: mașinile și autobuzele îl înlocuiseră."
+    },
+    "fuentes": [
+     {
+      "nombre": "Metrotenerife y Ayto. de La Laguna, exposición del tranvía de La Cuesta (2018)",
+      "url": "https://metrotenerife.com/wp-content/uploads/2018/12/notaaytolaguna_exposicion_tranvia_lacuesta_201218.pdf"
+     },
+     {
+      "nombre": "Diario de Avisos, «Así era el antiguo tranvía de Tenerife…» (14-08-2023)",
+      "url": "https://diariodeavisos.elespanol.com/2023/08/asi-era-el-antiguo-tranvia-de-tenerife-desde-santa-cruz-a-tacoronte-pasando-por-la-laguna/"
+     }
+    ]
+   },
+   {
+    "texto": {
+     "es": "En 2007 volvió el tranvía entre Santa Cruz y La Laguna.",
+     "en": "In 2007 the tram returned between Santa Cruz and La Laguna.",
+     "fr": "En 2007, le tramway revint entre Santa Cruz et La Laguna.",
+     "de": "2007 kehrte die Straßenbahn zwischen Santa Cruz und La Laguna zurück.",
+     "it": "Nel 2007 il tram tornò tra Santa Cruz e La Laguna.",
+     "nl": "In 2007 kwam de tram terug tussen Santa Cruz en La Laguna.",
+     "zh": "2007年，圣克鲁斯和拉拉古纳之间又有了有轨电车。",
+     "zht": "2007年，聖克魯斯和拉拉古納之間又有了有軌電車。",
+     "bg": "През 2007 г. трамваят се върнал между Санта Крус и Ла Лагуна.",
+     "pl": "W 2007 roku tramwaj wrócił na trasę między Santa Cruz a La Laguną.",
+     "ro": "În 2007, tramvaiul s-a întors între Santa Cruz și La Laguna."
+    },
+    "fuentes": [
+     {
+      "nombre": "Wikipedia (en), Tenerife Tram",
+      "url": "https://en.wikipedia.org/wiki/Tenerife_Tram"
+     }
+    ]
+   }
+  ],
+  "pensar": {
+   "es": "En la postal, el tranvía va por la carretera. ¿Qué pasa hoy por ese mismo sitio?",
+   "en": "In the postcard the tram runs along the road. What goes along that same spot today?",
+   "fr": "Sur la carte postale, le tramway passe sur la route. Qu’est-ce qui passe aujourd’hui au même endroit ?",
+   "de": "Auf der Postkarte fährt die Straßenbahn auf der Landstraße. Was fährt heute an derselben Stelle?",
+   "it": "Nella cartolina il tram passa sulla strada. Che cosa passa oggi nello stesso punto?",
+   "nl": "Op de ansichtkaart rijdt de tram over de weg. Wat komt er nu op diezelfde plek langs?",
+   "zh": "明信片上，电车沿着公路行驶。如今同一个地方，经过的是什么？",
+   "zht": "明信片上，電車沿著公路行駛。如今同一個地方，經過的是什麼？",
+   "bg": "На пощенската картичка трамваят минава по шосето. Какво минава днес на същото място?",
+   "pl": "Na pocztówce tramwaj jedzie szosą. Co jeździ tamtędy dzisiaj?",
+   "ro": "Pe cartea poștală, tramvaiul merge pe șosea. Ce trece astăzi prin același loc?"
+  },
+  "estado": "leída en sus fuentes",
+  "leida": "2026-12-04",
+  "en_el_prototipo": false,
+  "pensar_estado": "propuesta: Jerome la ve antes de integrarla (B8, apartado 2)",
+  "idiomas": "traducida por el chat a mano el 4-12-2026; sin leer por un nativo (IDIOMAS.md)",
+  "notas": "Los días no casan entre las fuentes (inauguración y cierre): solo los años. Wikipedia (Tenerife Tram) da 1951 para el cierre; DA y Metrotenerife, 1956."
+ },
+ "preparado": "2026-12-04"
+}

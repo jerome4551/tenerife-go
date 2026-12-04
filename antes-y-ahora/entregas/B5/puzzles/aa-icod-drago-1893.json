@@ -1,0 +1,193 @@
+{
+ "id": "aa-icod-drago-1893",
+ "bloque": "B5",
+ "municipio": "Icod de los Vinos",
+ "ine": "38022",
+ "nucleo": null,
+ "ficha_app": "icod",
+ "coordenadas": [
+  28.3665,
+  -16.7222
+ ],
+ "tipo": "antigua",
+ "etapa": "J5",
+ "antigua": {
+  "fuente": "BVPB (copia digital de la colección José A. Pérez Cruz, FEDAC)",
+  "autorizacion": "../../../fotos-autorizaciones/README.md (1.2)",
+  "signatura": "7913",
+  "titulo": "DRAGO",
+  "fecha": "1893",
+  "fecha_mostrar": {
+   "es": "1893",
+   "en": "1893",
+   "fr": "1893",
+   "de": "1893",
+   "it": "1893",
+   "nl": "1893",
+   "zh": "1893",
+   "zht": "1893",
+   "bg": "1893",
+   "pl": "1893",
+   "ro": "1893"
+  },
+  "autor": "Carl Norman (1861–1936)",
+  "editor": null,
+  "ficha": null,
+  "ficha_estado": "512267 o 512266 (prevista)",
+  "regla": "autor muerto antes de 1946",
+  "licencia": "CC BY 4.0",
+  "licencia_texto": "La copia digital se distribuye bajo licencia Attribution 4.0 International (CC BY 4.0)",
+  "licencia_leida": null,
+  "credito": {
+   "es": "Carl Norman, 1893 · Biblioteca Virtual de Patrimonio Bibliográfico · CC BY 4.0 · modificada",
+   "en": "Carl Norman, 1893 · Biblioteca Virtual de Patrimonio Bibliográfico · CC BY 4.0 · modified",
+   "fr": "Carl Norman, 1893 · Biblioteca Virtual de Patrimonio Bibliográfico · CC BY 4.0 · modifiée",
+   "de": "Carl Norman, 1893 · Biblioteca Virtual de Patrimonio Bibliográfico · CC BY 4.0 · bearbeitet",
+   "it": "Carl Norman, 1893 · Biblioteca Virtual de Patrimonio Bibliográfico · CC BY 4.0 · modificata",
+   "nl": "Carl Norman, 1893 · Biblioteca Virtual de Patrimonio Bibliográfico · CC BY 4.0 · bewerkt",
+   "zh": "Carl Norman, 1893 · Biblioteca Virtual de Patrimonio Bibliográfico · CC BY 4.0 · 已修改",
+   "zht": "Carl Norman, 1893 · Biblioteca Virtual de Patrimonio Bibliográfico · CC BY 4.0 · 已修改",
+   "bg": "Carl Norman, 1893 · Biblioteca Virtual de Patrimonio Bibliográfico · CC BY 4.0 · обработена",
+   "pl": "Carl Norman, 1893 · Biblioteca Virtual de Patrimonio Bibliográfico · CC BY 4.0 · zmodyfikowane",
+   "ro": "Carl Norman, 1893 · Biblioteca Virtual de Patrimonio Bibliográfico · CC BY 4.0 · modificată"
+  },
+  "credito_estado": "propuesto: se confirma con la ficha al bajarla",
+  "original": null,
+  "fichero": null,
+  "sha256": null,
+  "estado": "falta bajarla: la BVPB no deja que un programa lea sus fichas; Jerome abre la ficha en el móvil, comprueba la signatura y el título, baja el PDF y lo manda (DESCARGAS.md)",
+  "ficha_buscar": "Buscar en la BVPB por la signatura 7913 («DRAGO»)."
+ },
+ "hoy": {
+  "fuente": "pendiente: la hace Jerome desde el mismo sitio",
+  "fichero": null
+ },
+ "historia": {
+  "id": "h-drago",
+  "clase": "dato",
+  "titulo": {
+   "es": "¿Cuántos años tiene el Drago?",
+   "en": "How old is the Drago?",
+   "fr": "Quel âge a le Drago ?",
+   "de": "Wie alt ist der Drago?",
+   "it": "Quanti anni ha il Drago?",
+   "nl": "Hoe oud is de Drago?",
+   "zh": "千年龙血树有多少岁？",
+   "zht": "千年龍血樹有多少歲？",
+   "bg": "На колко години е драконовото дърво?",
+   "pl": "Ile lat ma Drago?",
+   "ro": "Câți ani are Drago?"
+  },
+  "partes": [
+   {
+    "texto": {
+     "es": "Le llaman el Drago Milenario, pero el Ayuntamiento de Icod le da «más de 800 años», y ni eso es seguro.",
+     "en": "It is called the Drago Milenario, the “thousand-year-old dragon tree”, but Icod town council gives it “more than 800 years”, and even that is not certain.",
+     "fr": "On l’appelle le Drago Milenario, le «dragonnier millénaire», mais la mairie d’Icod lui donne «plus de 800 ans», et même cela n’est pas sûr.",
+     "de": "Man nennt ihn Drago Milenario, den „tausendjährigen Drachenbaum“, doch die Gemeinde Icod gibt ihm „mehr als 800 Jahre“, und selbst das ist nicht sicher.",
+     "it": "Lo chiamano Drago Milenario, la «dracena millenaria», ma il Comune di Icod gli dà «più di 800 anni», e nemmeno questo è sicuro.",
+     "nl": "Hij heet de Drago Milenario, de ‘duizendjarige drakenbloedboom’, maar de gemeente Icod geeft hem ‘meer dan 800 jaar’, en zelfs dat is niet zeker.",
+     "zh": "人们叫它「千年龙血树」，但伊科德市政府说它「800多岁」，而这个说法也不确定。",
+     "zht": "人們叫它「千年龍血樹」，但伊科德市政府說它「800多歲」，而這個說法也不確定。",
+     "bg": "Наричат го Хилядолетното драконово дърво, но община Икод му дава „над 800 години“, а и това не е сигурно.",
+     "pl": "Nazywa się je Drago Milenario, „tysiącletnim smoczym drzewem”, ale urząd gminy Icod podaje „ponad 800 lat”, i nawet to nie jest pewne.",
+     "ro": "I se spune Drago Milenario, „arborele-dragon milenar”, dar primăria din Icod îi dă „peste 800 de ani”, și nici asta nu e sigur."
+    },
+    "fuentes": [
+     {
+      "nombre": "La Maleta Inquieta, J. Garzón y R. Delgado, «Drago Milenario» (2026)",
+      "url": "https://lamaletainquieta.com/drago-milenario/"
+     }
+    ]
+   },
+   {
+    "texto": {
+     "es": "Un drago no tiene anillos como otros árboles: su edad se calcula contando los pisos de ramas, porque se ramifica cada vez que florece.",
+     "en": "A dragon tree has no growth rings like other trees: its age is estimated by counting the tiers of branches, because it branches each time it flowers.",
+     "fr": "Un dragonnier n’a pas de cernes comme les autres arbres : on estime son âge en comptant les étages de branches, car il se ramifie à chaque floraison.",
+     "de": "Ein Drachenbaum hat keine Jahresringe wie andere Bäume: Sein Alter schätzt man an den Astetagen, denn er verzweigt sich jedes Mal, wenn er blüht.",
+     "it": "Una dracena non ha anelli come gli altri alberi: la sua età si calcola contando i piani di rami, perché si ramifica ogni volta che fiorisce.",
+     "nl": "Een drakenbloedboom heeft geen jaarringen zoals andere bomen: zijn leeftijd schat men door de takverdiepingen te tellen, want hij vertakt zich telkens als hij bloeit.",
+     "zh": "龙血树不像别的树那样有年轮：它每开一次花就分一次枝，所以要数枝杈的层数来估算树龄。",
+     "zht": "龍血樹不像別的樹那樣有年輪：它每開一次花就分一次枝，所以要數枝杈的層數來估算樹齡。",
+     "bg": "Драконовото дърво няма годишни пръстени като другите дървета: възрастта му се изчислява по етажите на клоните, защото се разклонява всеки път, когато цъфти.",
+     "pl": "Smocze drzewo nie ma słojów jak inne drzewa: jego wiek ocenia się, licząc piętra gałęzi, bo rozgałęzia się za każdym razem, gdy zakwita.",
+     "ro": "Un arbore-dragon nu are inele ca alți copaci: vârsta i se calculează numărând etajele de ramuri, pentru că se ramifică de fiecare dată când înflorește."
+    },
+    "fuentes": [
+     {
+      "nombre": "La Maleta Inquieta, J. Garzón y R. Delgado, «Drago Milenario» (2026)",
+      "url": "https://lamaletainquieta.com/drago-milenario/"
+     }
+    ]
+   },
+   {
+    "texto": {
+     "es": "Su savia se vuelve roja al aire: es la «sangre de drago», que en el siglo XV se vendía en Europa para tintes y remedios.",
+     "en": "Its sap turns red in the air: this is “dragon’s blood”, which in the 15th century was sold in Europe for dyes and remedies.",
+     "fr": "Sa sève devient rouge à l’air : c’est le «sang-dragon», qu’on vendait en Europe au XVe siècle pour des teintures et des remèdes.",
+     "de": "Sein Saft färbt sich an der Luft rot: das „Drachenblut“, das im 15. Jahrhundert in Europa für Farbstoffe und Heilmittel verkauft wurde.",
+     "it": "La sua linfa all’aria diventa rossa: è il «sangue di drago», che nel Quattrocento si vendeva in Europa per tinture e rimedi.",
+     "nl": "Zijn sap wordt rood aan de lucht: dat is ‘drakenbloed’, dat in de 15e eeuw in Europa werd verkocht voor verfstoffen en geneesmiddelen.",
+     "zh": "它的树液遇到空气会变红，这就是「龙血」。15世纪时，龙血在欧洲被当作染料和药材出售。",
+     "zht": "它的樹液遇到空氣會變紅，這就是「龍血」。15世紀時，龍血在歐洲被當作染料和藥材出售。",
+     "bg": "Сокът му почервенява на въздуха: това е „драконовата кръв“, която през XV век се продавала в Европа за бои и лекове.",
+     "pl": "Jego sok czerwienieje na powietrzu: to „smocza krew”, którą w XV wieku sprzedawano w Europie jako barwnik i lekarstwo.",
+     "ro": "Seva lui se înroșește în aer: este „sângele de dragon”, care în secolul al XV-lea se vindea în Europa pentru vopsele și leacuri."
+    },
+    "fuentes": [
+     {
+      "nombre": "La Maleta Inquieta, J. Garzón y R. Delgado, «Drago Milenario» (2026)",
+      "url": "https://lamaletainquieta.com/drago-milenario/"
+     }
+    ]
+   },
+   {
+    "texto": {
+     "es": "Cuenta la tradición que su fama de milenario le vino del gran drago de La Orotava, al que se daban miles de años, cuando un temporal lo tumbó en 1867.",
+     "en": "Tradition says it inherited its “thousand-year” fame from the great dragon tree of La Orotava, said to be thousands of years old, when a storm brought that tree down in 1867.",
+     "fr": "La tradition raconte qu’il hérita sa réputation de millénaire du grand dragonnier de La Orotava, auquel on prêtait des milliers d’années, quand une tempête abattit celui-ci en 1867.",
+     "de": "Der Überlieferung nach erbte er seinen Ruf als Tausendjähriger vom großen Drachenbaum von La Orotava, dem man Jahrtausende zuschrieb, als ein Sturm diesen 1867 umwarf.",
+     "it": "Racconta la tradizione che la sua fama di millenario gli venne dalla grande dracena di La Orotava, a cui si davano migliaia di anni, quando una tempesta la abbatté nel 1867.",
+     "nl": "Volgens de overlevering erfde hij zijn faam als duizendjarige van de grote drakenbloedboom van La Orotava, die duizenden jaren oud zou zijn, toen een storm die boom in 1867 omverblies.",
+     "zh": "据传说，1867年拉奥罗塔瓦那棵据称有几千岁的大龙血树被风暴刮倒后，「千年」的名声就转到了它身上。",
+     "zht": "據傳說，1867年拉奧羅塔瓦那棵據稱有幾千歲的大龍血樹被風暴颳倒後，「千年」的名聲就轉到了它身上。",
+     "bg": "Според преданието славата на хилядолетно дърво му останала от голямото драконово дърво в Ла Оротава, на което приписвали хиляди години, след като буря го повалила през 1867 г.",
+     "pl": "Według tradycji sławę tysiąclatka przejął po wielkim smoczym drzewie z La Orotava, któremu przypisywano tysiące lat, gdy w 1867 roku powaliła je burza.",
+     "ro": "Tradiția spune că faima de milenar i-a venit de la marele arbore-dragon din La Orotava, căruia i se dădeau mii de ani, după ce o furtună l-a doborât în 1867."
+    },
+    "fuentes": [
+     {
+      "nombre": "La Maleta Inquieta, J. Garzón y R. Delgado, «Drago Milenario» (2026)",
+      "url": "https://lamaletainquieta.com/drago-milenario/"
+     },
+     {
+      "nombre": "Flora Canaria, «Los pisos de vegetación de Humboldt»",
+      "url": "https://floracanaria.com/canary_islands_flora/canarias/pisos_vegetacion_humboldt.html"
+     }
+    ],
+    "leyenda": true
+   }
+  ],
+  "pensar": {
+   "es": "Nadie sabe con certeza su edad. Llamarlo «Milenario», ¿es un error o una leyenda?",
+   "en": "No one knows its age for sure. Is calling it “thousand-year-old” a mistake or a legend?",
+   "fr": "Personne ne connaît son âge avec certitude. L’appeler «millénaire», est-ce une erreur ou une légende ?",
+   "de": "Niemand kennt sein Alter genau. Ist „tausendjährig“ ein Irrtum oder eine Legende?",
+   "it": "Nessuno conosce con certezza la sua età. Chiamarlo «millenario» è un errore o una leggenda?",
+   "nl": "Niemand weet zijn leeftijd zeker. Is hem ‘duizendjarig’ noemen een vergissing of een legende?",
+   "zh": "没有人确切知道它的年龄。叫它「千年」，是个错误，还是一个传说？",
+   "zht": "沒有人確切知道它的年齡。叫它「千年」，是個錯誤，還是一個傳說？",
+   "bg": "Никой не знае със сигурност възрастта му. Да го наричаш „хилядолетно“ грешка ли е, или легенда?",
+   "pl": "Nikt nie zna dokładnie jego wieku. Czy nazywanie go „tysiącletnim” to błąd, czy legenda?",
+   "ro": "Nimeni nu-i știe sigur vârsta. A-i spune „milenar” e o greșeală sau o legendă?"
+  },
+  "estado": "leída en sus fuentes",
+  "leida": "2026-12-04",
+  "en_el_prototipo": false,
+  "pensar_estado": "propuesta: Jerome la ve antes de integrarla (B8, apartado 2)",
+  "idiomas": "traducida por el chat a mano el 4-12-2026; sin leer por un nativo (IDIOMAS.md)",
+  "notas": "Fuente de divulgación que cita al Ayuntamiento de Icod. Sin el estudio botánico leído: no se da otra cifra."
+ },
+ "preparado": "2026-12-04"
+}

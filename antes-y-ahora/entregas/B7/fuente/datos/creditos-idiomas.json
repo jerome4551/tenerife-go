@@ -1,0 +1,82 @@
+{
+ "jerome": {
+  "es": "Foto: Jérôme Bourgeois · Tenerife Go",
+  "en": "Photo: Jérôme Bourgeois · Tenerife Go",
+  "fr": "Photo : Jérôme Bourgeois · Tenerife Go",
+  "de": "Foto: Jérôme Bourgeois · Tenerife Go",
+  "it": "Foto: Jérôme Bourgeois · Tenerife Go",
+  "nl": "Foto: Jérôme Bourgeois · Tenerife Go",
+  "zh": "摄影：Jérôme Bourgeois · Tenerife Go",
+  "zht": "攝影：Jérôme Bourgeois · Tenerife Go",
+  "bg": "Снимка: Jérôme Bourgeois · Tenerife Go",
+  "pl": "Zdjęcie: Jérôme Bourgeois · Tenerife Go",
+  "ro": "Foto: Jérôme Bourgeois · Tenerife Go"
+ },
+ "modificada": {
+  "es": "modificada",
+  "en": "modified",
+  "fr": "modifiée",
+  "de": "bearbeitet",
+  "it": "modificata",
+  "nl": "bewerkt",
+  "zh": "已修改",
+  "zht": "已修改",
+  "bg": "обработена",
+  "pl": "zmodyfikowane",
+  "ro": "modificată"
+ },
+ "fechas": {
+  "hacia 1900": {
+   "es": "hacia 1900",
+   "en": "c. 1900",
+   "fr": "vers 1900",
+   "de": "um 1900",
+   "it": "verso il 1900",
+   "nl": "rond 1900",
+   "zh": "约1900年",
+   "zht": "約1900年",
+   "bg": "около 1900 г.",
+   "pl": "ok. 1900",
+   "ro": "în jurul anului 1900"
+  },
+  "décadas de 1920–1930": {
+   "es": "décadas de 1920–1930",
+   "en": "1920s–1930s",
+   "fr": "années 1920–1930",
+   "de": "1920er–1930er Jahre",
+   "it": "anni 1920–1930",
+   "nl": "jaren 1920–1930",
+   "zh": "1920至1930年代",
+   "zht": "1920至1930年代",
+   "bg": "1920–1930-те години",
+   "pl": "lata 1920–1930",
+   "ro": "anii 1920–1930"
+  },
+  "década de 1930": {
+   "es": "década de 1930",
+   "en": "1930s",
+   "fr": "années 1930",
+   "de": "1930er Jahre",
+   "it": "anni Trenta",
+   "nl": "jaren dertig",
+   "zh": "1930年代",
+   "zht": "1930年代",
+   "bg": "30-те години на XX век",
+   "pl": "lata 30. XX wieku",
+   "ro": "anii 1930"
+  },
+  "antes de 1914": {
+   "es": "antes de 1914",
+   "en": "before 1914",
+   "fr": "avant 1914",
+   "de": "vor 1914",
+   "it": "prima del 1914",
+   "nl": "vóór 1914",
+   "zh": "1914年以前",
+   "zht": "1914年以前",
+   "bg": "преди 1914 г.",
+   "pl": "przed 1914",
+   "ro": "înainte de 1914"
+  }
+ }
+}

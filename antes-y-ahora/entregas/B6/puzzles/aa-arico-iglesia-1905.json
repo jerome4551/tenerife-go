@@ -1,0 +1,69 @@
+{
+ "id": "aa-arico-iglesia-1905",
+ "bloque": "B6",
+ "municipio": "Arico",
+ "ine": "38005",
+ "nucleo": null,
+ "ficha_app": "ciudad-arico",
+ "coordenadas": [
+  28.1657,
+  -16.5009
+ ],
+ "tipo": "antigua",
+ "etapa": "J5",
+ "antigua": {
+  "fuente": "BVPB (copia digital de la colección José A. Pérez Cruz, FEDAC)",
+  "autorizacion": "../../../fotos-autorizaciones/README.md (1.2)",
+  "signatura": "1575",
+  "titulo": "IGLESIA DE ARICO",
+  "fecha": "1905–1910",
+  "fecha_mostrar": {
+   "es": "1905–1910",
+   "en": "1905–1910",
+   "fr": "1905–1910",
+   "de": "1905–1910",
+   "it": "1905–1910",
+   "nl": "1905–1910",
+   "zh": "1905–1910",
+   "zht": "1905–1910",
+   "bg": "1905–1910",
+   "pl": "1905–1910",
+   "ro": "1905–1910"
+  },
+  "autor": null,
+  "editor": null,
+  "ficha": "https://bvpb.mcu.es/es/consulta/registro.do?id=495025",
+  "ficha_estado": "495025 (prevista)",
+  "regla": "sin autor, publicada antes de 1946 (postal o impresa)",
+  "licencia": "CC BY 4.0",
+  "licencia_texto": "La copia digital se distribuye bajo licencia Attribution 4.0 International (CC BY 4.0)",
+  "licencia_leida": null,
+  "credito": {
+   "es": "1905–1910 · Biblioteca Virtual de Patrimonio Bibliográfico · CC BY 4.0 · modificada",
+   "en": "1905–1910 · Biblioteca Virtual de Patrimonio Bibliográfico · CC BY 4.0 · modified",
+   "fr": "1905–1910 · Biblioteca Virtual de Patrimonio Bibliográfico · CC BY 4.0 · modifiée",
+   "de": "1905–1910 · Biblioteca Virtual de Patrimonio Bibliográfico · CC BY 4.0 · bearbeitet",
+   "it": "1905–1910 · Biblioteca Virtual de Patrimonio Bibliográfico · CC BY 4.0 · modificata",
+   "nl": "1905–1910 · Biblioteca Virtual de Patrimonio Bibliográfico · CC BY 4.0 · bewerkt",
+   "zh": "1905–1910 · Biblioteca Virtual de Patrimonio Bibliográfico · CC BY 4.0 · 已修改",
+   "zht": "1905–1910 · Biblioteca Virtual de Patrimonio Bibliográfico · CC BY 4.0 · 已修改",
+   "bg": "1905–1910 · Biblioteca Virtual de Patrimonio Bibliográfico · CC BY 4.0 · обработена",
+   "pl": "1905–1910 · Biblioteca Virtual de Patrimonio Bibliográfico · CC BY 4.0 · zmodyfikowane",
+   "ro": "1905–1910 · Biblioteca Virtual de Patrimonio Bibliográfico · CC BY 4.0 · modificată"
+  },
+  "credito_estado": "propuesto: se confirma con la ficha al bajarla",
+  "original": null,
+  "fichero": null,
+  "sha256": null,
+  "estado": "falta bajarla: la BVPB no deja que un programa lea sus fichas; Jerome abre la ficha en el móvil, comprueba la signatura y el título, baja el PDF y lo manda (DESCARGAS.md)"
+ },
+ "hoy": {
+  "fuente": "pendiente: la hace Jerome desde el mismo sitio",
+  "fichero": null
+ },
+ "historia": null,
+ "pendiente": [
+  "Sin historia con fuente sólida: no entra hasta tenerla."
+ ],
+ "preparado": "2026-12-04"
+}

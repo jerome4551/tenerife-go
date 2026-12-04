@@ -1,0 +1,70 @@
+# B7 · Los once idiomas — quién ha leído qué
+
+Sesión del chat del 4-12-2026. Rama `fotos-autorizaciones`.
+
+## Quién lo ha hecho
+
+- **Traducido a mano por el chat** (Claude), sin traductores automáticos, texto a texto, releyendo cada uno contra su
+  castellano. Son 309 textos: los títulos, las partes y el «Para pensar» de las 48 historias, las 31 frases de
+  población y cuatro textos comunes (el «Para pensar» de las parejas aéreas, la nota del censo, «Aún no tenemos la
+  historia de este sitio» y los créditos).
+- **Ningún nativo lo ha leído todavía**, en ningún idioma. Antes de publicar, conviene que lo lea alguien de cada idioma
+  (al menos el alemán, el inglés y el francés, que son los visitantes que más llegan).
+- **El vocabulario, el de la app**: los nombres y las palabras se han mirado en `idiomas/<idioma>.json`, en `index.html` y
+  en `MAPA_NOMBRES_ZH`. `RUMANO-PLAN.md` (los glosarios del rumano) no está en el repositorio y esta sesión no lo pudo
+  leer: el rumano sigue las palabras de `idiomas/ro.json`.
+
+## Lo que se ha decidido
+
+- **Los nombres de los sitios**, en castellano (Puerto de la Cruz, La Orotava…); en chino, los de `MAPA_NOMBRES_ZH`
+  (los que faltan, como ya los escribe la app en sus fichas: 阿里科 Arico, 埃尔罗萨里奥 El Rosario, 埃尔坦克 El Tanque,
+  比拉弗洛尔 Vilaflor, 奇内罗 Chinyero, 特诺 Teno); en búlgaro, en cirílico como en sus fichas (Лас Гайетас, Чинйеро,
+  Тревехо, Ечейде, Хилядолетното драконово дърво, Ермано Педро).
+- **Cuando la historia depende de lo que quiere decir un nombre en castellano**, se dice entre comillas en cada idioma:
+  Los Cristianos («los cristianos»), La Matanza («la matanza»), La Victoria, El Sauzal («el sauzal»), Malpaís, el
+  tanque, los silos, Buenavista, Guía, Las Galletas y «calheta», El Tigre, el Lago, el Drago Milenario y el Hermano
+  Pedro. Es la traducción del nombre, no un dato nuevo.
+- **Las cifras**, como la app en cada idioma: punto en castellano, alemán, italiano, neerlandés y rumano (21.235); coma
+  en inglés (21,235); espacio duro en francés y búlgaro (21 235) y en polaco desde las cinco cifras; en chino sin
+  separador (21235), y con 万 donde el castellano redondea (1.100.000 → 110万).
+- **Las fechas**, con el formato de cada idioma (22 December 1890, 22. Dezember 1890, 1890年12月22日, 22 декември
+  1890 г.…).
+- **Los plurales**: en polaco, tres formas, y el verbo concuerda (naliczono 3609 osób; mieszkają tam dziś 9452 osoby);
+  en rumano, «de» desde 20 (6.098 de persoane, pero 3.609 persoane); en chino, ninguno.
+- **Las trampas ya vistas**: en italiano, «ad» delante de un nombre que empieza por vocal (ad Arafo, ad Icod, ad El
+  Médano); en búlgaro, «във» delante de В o Ф (във Вилафлор, във Фасния); en polaco, «w gminie Arona» para no tener que
+  declinar los nombres en castellano (y «Arony» donde la app ya lo declina).
+- **El chino, dos veces**: `zh` y `zht` con las mismas filas y las mismas cifras (comprobado); el tradicional con 公尺
+  para los metros y 牠 para los animales; comillas 「」; nada de espacio detrás de un signo chino. Escrito con la
+  herramienta de escribir ficheros, nunca con heredoc.
+- **Ni una comilla ASCII** (ni doble ni simple) en ningún texto: se usan “ ”, « », „ “, ‘ ’ y ’ (comprobado).
+- **De usted** en los once; en polaco, sin «Pan/Pani», con frases impersonales como la app («Warto…», «Czy…?»).
+- **«Para pensar»**, una pregunta natural en cada idioma, no palabra a palabra.
+- **Los créditos**: el del CNIG, igual en los once, porque es la fórmula exacta que pide su licencia («Obra derivada de
+  … CC-BY 4.0 scne.es»; si Jerome prefiere traducir «Obra derivada de», se cambia en `generar.py`); el de Jerome, con
+  «Foto» en cada idioma; el de la BVPB, con «modificada» en cada idioma y el nombre de la biblioteca en castellano.
+
+## Las dudas para un nativo
+
+- **Inglés**: «councillor» para regidor; «Hermano Pedro (“Brother Peter”)».
+- **Francés**: «échevin» para regidor; «Fête-Dieu» para el Corpus.
+- **Alemán**: «Ratsherr» para regidor; «Konteradmiral»; «Ort» o «Gemeinde» según el caso.
+- **Italiano**: «ad» también delante de E («ad El Médano»); «guanci» como en la app; el título «La fonte della Guancha»
+  (para no escribir «guancia», que es otra palabra).
+- **Neerlandés**: «Maagd van los Remedios»; «schout-bij-nacht» para contraalmirante.
+- **Chino**: el tradicional sigue el uso de Taiwán (公尺, 牠); los nombres que no estaban en la app los ha transcrito el
+  chat (奇米赛 Chimisay, 阿巴德斯 Abades, 埃尔索科罗 El Socorro).
+- **Búlgaro**: «Лаго» (neutro, como «езерото»); «гуанчка»; «Чимисай».
+- **Polaco**: las declinaciones de nombres (La Lagunę, Bencoma, Alonsa Fernándeza de Lugo, Franchy’ego).
+- **Rumano**: «guanșii» como en la app; «Preadulcelui Nume al lui Iisus»; «Fecioarei de los Remedios».
+
+## Lo que se comprueba solo
+
+`fuente/gen/fusionar_idiomas.py` no deja pasar un texto sin sus once idiomas, con comillas ASCII, con espacios de más,
+con cifras distintas en `zh` y `zht`, con un espacio detrás de un signo chino o con «в» delante de В/Ф en búlgaro, ni
+un castellano distinto del de las historias. Avisa (sin parar) si un año del castellano no sale igual en otro idioma: el
+único aviso es «la década de 1860», que en italiano, chino, búlgaro y polaco se dice «los años sesenta del XIX».
+
+**Cuando entren en la app**, Code pasa además los controles de idiomas de la app (`barrido_idiomas.js`,
+`barrido_pantallas.js`, `castellano_suelto.js`, `auditar_sin_traducir.js`, `auditar_letras.js`, `auditar_escrituras.js`,
+`auditar_claves_tx.js`, `auditar_registro.js`), que esta sesión no ha corrido sobre estos textos.

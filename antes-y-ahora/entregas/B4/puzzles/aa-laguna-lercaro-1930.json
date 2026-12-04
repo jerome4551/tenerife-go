@@ -1,0 +1,191 @@
+{
+ "id": "aa-laguna-lercaro-1930",
+ "bloque": "B4",
+ "municipio": "San Cristóbal de La Laguna",
+ "ine": "38023",
+ "nucleo": null,
+ "ficha_app": "casa-lercaro",
+ "coordenadas": [
+  28.4895,
+  -16.3149
+ ],
+ "tipo": "antigua",
+ "etapa": "J5",
+ "antigua": {
+  "fuente": "BVPB (copia digital de la colección José A. Pérez Cruz, FEDAC)",
+  "autorizacion": "../../../fotos-autorizaciones/README.md (1.2)",
+  "signatura": "1470",
+  "titulo": "CASA LERCARO",
+  "fecha": "década de 1930",
+  "fecha_mostrar": {
+   "es": "década de 1930",
+   "en": "1930s",
+   "fr": "années 1930",
+   "de": "1930er Jahre",
+   "it": "anni Trenta",
+   "nl": "jaren dertig",
+   "zh": "1930年代",
+   "zht": "1930年代",
+   "bg": "30-те години на XX век",
+   "pl": "lata 30. XX wieku",
+   "ro": "anii 1930"
+  },
+  "autor": null,
+  "editor": null,
+  "ficha": "https://bvpb.mcu.es/es/consulta/registro.do?id=494920",
+  "ficha_estado": "494920 (prevista)",
+  "regla": "sin autor, publicada antes de 1946 (postal o impresa)",
+  "licencia": "CC BY 4.0",
+  "licencia_texto": "La copia digital se distribuye bajo licencia Attribution 4.0 International (CC BY 4.0)",
+  "licencia_leida": null,
+  "credito": {
+   "es": "década de 1930 · Biblioteca Virtual de Patrimonio Bibliográfico · CC BY 4.0 · modificada",
+   "en": "1930s · Biblioteca Virtual de Patrimonio Bibliográfico · CC BY 4.0 · modified",
+   "fr": "années 1930 · Biblioteca Virtual de Patrimonio Bibliográfico · CC BY 4.0 · modifiée",
+   "de": "1930er Jahre · Biblioteca Virtual de Patrimonio Bibliográfico · CC BY 4.0 · bearbeitet",
+   "it": "anni Trenta · Biblioteca Virtual de Patrimonio Bibliográfico · CC BY 4.0 · modificata",
+   "nl": "jaren dertig · Biblioteca Virtual de Patrimonio Bibliográfico · CC BY 4.0 · bewerkt",
+   "zh": "1930年代 · Biblioteca Virtual de Patrimonio Bibliográfico · CC BY 4.0 · 已修改",
+   "zht": "1930年代 · Biblioteca Virtual de Patrimonio Bibliográfico · CC BY 4.0 · 已修改",
+   "bg": "30-те години на XX век · Biblioteca Virtual de Patrimonio Bibliográfico · CC BY 4.0 · обработена",
+   "pl": "lata 30. XX wieku · Biblioteca Virtual de Patrimonio Bibliográfico · CC BY 4.0 · zmodyfikowane",
+   "ro": "anii 1930 · Biblioteca Virtual de Patrimonio Bibliográfico · CC BY 4.0 · modificată"
+  },
+  "credito_estado": "propuesto: se confirma con la ficha al bajarla",
+  "original": null,
+  "fichero": null,
+  "sha256": null,
+  "estado": "falta bajarla: la BVPB no deja que un programa lea sus fichas; Jerome abre la ficha en el móvil, comprueba la signatura y el título, baja el PDF y lo manda (DESCARGAS.md)"
+ },
+ "hoy": {
+  "fuente": "pendiente: la hace Jerome desde el mismo sitio",
+  "fichero": null
+ },
+ "historia": {
+  "id": "h-lercaro",
+  "clase": "leyenda",
+  "titulo": {
+   "es": "El fantasma de Catalina",
+   "en": "Catalina’s ghost",
+   "fr": "Le fantôme de Catalina",
+   "de": "Catalinas Geist",
+   "it": "Il fantasma di Catalina",
+   "nl": "De geest van Catalina",
+   "zh": "卡塔利娜的幽灵",
+   "zht": "卡塔利娜的幽靈",
+   "bg": "Призракът на Каталина",
+   "pl": "Duch Cataliny",
+   "ro": "Fantoma Catalinei"
+  },
+  "partes": [
+   {
+    "texto": {
+     "es": "Cuenta una leyenda de La Laguna que por la casa Lercaro pasea el fantasma de una joven, Catalina.",
+     "en": "A La Laguna legend says that the ghost of a young woman, Catalina, walks through the Casa Lercaro.",
+     "fr": "Une légende de La Laguna raconte que le fantôme d’une jeune femme, Catalina, erre dans la maison Lercaro.",
+     "de": "Eine Legende aus La Laguna erzählt, dass im Haus Lercaro der Geist einer jungen Frau umgeht: Catalina.",
+     "it": "Una leggenda di La Laguna racconta che nella casa Lercaro si aggira il fantasma di una giovane, Catalina.",
+     "nl": "Volgens een legende uit La Laguna dwaalt in het huis Lercaro de geest rond van een jonge vrouw, Catalina.",
+     "zh": "拉拉古纳流传着一个传说：莱尔卡罗宅邸里游荡着一位名叫卡塔利娜的年轻女子的幽灵。",
+     "zht": "拉拉古納流傳著一個傳說：萊爾卡羅宅邸裡遊蕩著一位名叫卡塔利娜的年輕女子的幽靈。",
+     "bg": "Легенда от Ла Лагуна разказва, че из къщата Леркаро броди призракът на младо момиче — Каталина.",
+     "pl": "Legenda z La Laguny głosi, że po domu Lercaro przechadza się duch młodej kobiety, Cataliny.",
+     "ro": "O legendă din La Laguna spune că prin casa Lercaro umblă fantoma unei tinere, Catalina."
+    },
+    "fuentes": [
+     {
+      "nombre": "El Escéptico Digital n.º 257 (2012), nota de la Universidad de La Laguna",
+      "url": "https://www.escepticos.es/index.php/node/2278"
+     },
+     {
+      "nombre": "C. J. Álvarez, El Escéptico Digital n.º 265 (2014)",
+      "url": "https://escepticos.es/index.php/node/3756"
+     }
+    ]
+   },
+   {
+    "texto": {
+     "es": "Según la leyenda, la quisieron casar contra su voluntad.",
+     "en": "According to the legend, they wanted to marry her off against her will.",
+     "fr": "Selon la légende, on voulut la marier contre son gré.",
+     "de": "Der Legende nach wollte man sie gegen ihren Willen verheiraten.",
+     "it": "Secondo la leggenda, la vollero far sposare contro la sua volontà.",
+     "nl": "Volgens de legende wilde men haar tegen haar wil uithuwelijken.",
+     "zh": "据传说，有人想让她违背自己的意愿出嫁。",
+     "zht": "據傳說，有人想讓她違背自己的意願出嫁。",
+     "bg": "Според легендата искали да я омъжат против волята ѝ.",
+     "pl": "Według legendy chciano ją wydać za mąż wbrew jej woli.",
+     "ro": "Potrivit legendei, au vrut s-o mărite împotriva voinței ei."
+    },
+    "fuentes": [
+     {
+      "nombre": "C. J. Álvarez, El Escéptico Digital n.º 265 (2014)",
+      "url": "https://escepticos.es/index.php/node/3756"
+     }
+    ]
+   },
+   {
+    "texto": {
+     "es": "Desde 1993, la casa es el Museo de Historia y Antropología de Tenerife.",
+     "en": "Since 1993 the house has been the Museum of History and Anthropology of Tenerife.",
+     "fr": "Depuis 1993, la maison abrite le Musée d’histoire et d’anthropologie de Tenerife.",
+     "de": "Seit 1993 ist das Haus das Museum für Geschichte und Anthropologie Teneriffas.",
+     "it": "Dal 1993 la casa ospita il Museo di storia e antropologia di Tenerife.",
+     "nl": "Sinds 1993 is het huis het Museum voor Geschiedenis en Antropologie van Tenerife.",
+     "zh": "自1993年起，这座宅邸成为特内里费历史与人类学博物馆。",
+     "zht": "自1993年起，這座宅邸成為特內里費歷史與人類學博物館。",
+     "bg": "От 1993 г. в къщата се помещава Музеят за история и антропология на Тенерифе.",
+     "pl": "Od 1993 roku w domu mieści się Muzeum Historii i Antropologii Teneryfy.",
+     "ro": "Din 1993, casa adăpostește Muzeul de Istorie și Antropologie al insulei Tenerife."
+    },
+    "fuentes": [
+     {
+      "nombre": "Wikipedia (en), Museum of the History of Tenerife",
+      "url": "https://en.wikipedia.org/wiki/Museum_of_the_History_of_Tenerife"
+     }
+    ]
+   },
+   {
+    "texto": {
+     "es": "En 2012, investigadores de la Universidad de La Laguna y del Instituto de Astrofísica pasaron una noche en ella: los pasos eran el suelo viejo y las vitrinas, y las voces llegaban de la calle.",
+     "en": "In 2012 researchers from the University of La Laguna and the Astrophysics Institute spent a night there: the “footsteps” were the old floor and the display cases, and the voices came from the street.",
+     "fr": "En 2012, des chercheurs de l’université de La Laguna et de l’Institut d’astrophysique y passèrent une nuit : les «pas» venaient du vieux plancher et des vitrines, et les voix, de la rue.",
+     "de": "2012 verbrachten Forscher der Universität La Laguna und des Instituts für Astrophysik eine Nacht im Haus: Die „Schritte“ waren der alte Boden und die Vitrinen, und die Stimmen kamen von der Straße.",
+     "it": "Nel 2012 ricercatori dell’Università di La Laguna e dell’Istituto di Astrofisica vi passarono una notte: i «passi» erano il vecchio pavimento e le vetrine, e le voci venivano dalla strada.",
+     "nl": "In 2012 brachten onderzoekers van de Universiteit van La Laguna en het Instituut voor Astrofysica er een nacht door: de ‘voetstappen’ waren de oude vloer en de vitrines, en de stemmen kwamen van de straat.",
+     "zh": "2012年，拉拉古纳大学和天体物理研究所的研究人员在宅邸里过了一夜：所谓的「脚步声」来自老旧的地板和展柜，说话声则来自街上。",
+     "zht": "2012年，拉拉古納大學和天體物理研究所的研究人員在宅邸裡過了一夜：所謂的「腳步聲」來自老舊的地板和展櫃，說話聲則來自街上。",
+     "bg": "През 2012 г. изследователи от Университета на Ла Лагуна и от Института по астрофизика прекарали нощ в къщата: „стъпките“ били старият под и витрините, а гласовете идвали от улицата.",
+     "pl": "W 2012 roku badacze z Uniwersytetu La Laguna i Instytutu Astrofizyki spędzili tam noc: „kroki” okazały się starą podłogą i gablotami, a głosy dochodziły z ulicy.",
+     "ro": "În 2012, cercetători de la Universitatea din La Laguna și de la Institutul de Astrofizică au petrecut o noapte acolo: „pașii” erau podeaua veche și vitrinele, iar vocile veneau din stradă."
+    },
+    "fuentes": [
+     {
+      "nombre": "El Escéptico Digital n.º 257 (2012), nota de la Universidad de La Laguna",
+      "url": "https://www.escepticos.es/index.php/node/2278"
+     }
+    ]
+   }
+  ],
+  "pensar": {
+   "es": "Ni siquiera se sabe si Catalina existió. ¿Por qué cree que algunas leyendas duran siglos?",
+   "en": "No one even knows whether Catalina existed. Why do you think some legends last for centuries?",
+   "fr": "On ne sait même pas si Catalina a existé. Pourquoi, à votre avis, certaines légendes durent-elles des siècles ?",
+   "de": "Man weiß nicht einmal, ob es Catalina gab. Warum halten sich manche Legenden wohl jahrhundertelang?",
+   "it": "Non si sa nemmeno se Catalina sia esistita. Perché crede che alcune leggende durino secoli?",
+   "nl": "Men weet niet eens of Catalina heeft bestaan. Waarom blijven sommige legendes volgens u eeuwenlang bestaan?",
+   "zh": "甚至没有人知道卡塔利娜是否真的存在过。您觉得为什么有些传说能流传几百年？",
+   "zht": "甚至沒有人知道卡塔利娜是否真的存在過。您覺得為什麼有些傳說能流傳幾百年？",
+   "bg": "Дори не се знае дали Каталина е съществувала. Защо според вас някои легенди живеят векове?",
+   "pl": "Nie wiadomo nawet, czy Catalina istniała. Dlaczego niektóre legendy trwają przez wieki?",
+   "ro": "Nici măcar nu se știe dacă a existat Catalina. De ce credeți că unele legende durează secole?"
+  },
+  "estado": "leída en sus fuentes",
+  "leida": "2026-12-04",
+  "en_el_prototipo": false,
+  "pensar_estado": "propuesta: Jerome la ve antes de integrarla (B8, apartado 2)",
+  "idiomas": "traducida por el chat a mano el 4-12-2026; sin leer por un nativo (IDIOMAS.md)",
+  "notas": "Para todas las edades: no se cuenta cómo murió. La duda sobre si existió, del artículo de 2014 (citando al personal del museo)."
+ },
+ "preparado": "2026-12-04"
+}

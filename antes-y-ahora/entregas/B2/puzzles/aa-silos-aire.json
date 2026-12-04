@@ -1,0 +1,226 @@
+{
+ "id": "aa-silos-aire",
+ "bloque": "B2",
+ "municipio": "Los Silos",
+ "ine": "38042",
+ "nucleo": null,
+ "ficha_app": "ciudad-silos",
+ "coordenadas": [
+  28.3655,
+  -16.8169
+ ],
+ "tipo": "aire",
+ "antigua": {
+  "fuente": "CNIG, Fototeca Digital",
+  "autorizacion": "../../../fotos-autorizaciones/README.md (1.1)",
+  "vuelo": "Interministerial",
+  "año": null,
+  "fotograma": null,
+  "visor": "https://fototeca.cnig.es/fototeca?center=-1872048.7,3295133.6&zoom=15&srs=EPSG:3857",
+  "licencia": "CC BY 4.0",
+  "licencia_texto": "Uso libre citando la procedencia (CNIG, correo del 3-12-2026)",
+  "credito": {
+   "es": "Obra derivada de VueloInterministerial 1976-1986 CC-BY 4.0 scne.es",
+   "en": "Obra derivada de VueloInterministerial 1976-1986 CC-BY 4.0 scne.es",
+   "fr": "Obra derivada de VueloInterministerial 1976-1986 CC-BY 4.0 scne.es",
+   "de": "Obra derivada de VueloInterministerial 1976-1986 CC-BY 4.0 scne.es",
+   "it": "Obra derivada de VueloInterministerial 1976-1986 CC-BY 4.0 scne.es",
+   "nl": "Obra derivada de VueloInterministerial 1976-1986 CC-BY 4.0 scne.es",
+   "zh": "Obra derivada de VueloInterministerial 1976-1986 CC-BY 4.0 scne.es",
+   "zht": "Obra derivada de VueloInterministerial 1976-1986 CC-BY 4.0 scne.es",
+   "bg": "Obra derivada de VueloInterministerial 1976-1986 CC-BY 4.0 scne.es",
+   "pl": "Obra derivada de VueloInterministerial 1976-1986 CC-BY 4.0 scne.es",
+   "ro": "Obra derivada de VueloInterministerial 1976-1986 CC-BY 4.0 scne.es"
+  },
+  "credito_leido": "captura del CNIG del 3-12-2026",
+  "original": null,
+  "fichero": null,
+  "sha256": null,
+  "estado": "falta elegir el fotograma en el visor y bajarlo",
+  "nota": "Cerca de la costa: mirar también el de Costas (1989)."
+ },
+ "hoy": {
+  "fuente": "CNIG, PNOA",
+  "año": 2024,
+  "visor": "https://fototeca.cnig.es/fototeca?center=-1872048.7,3295133.6&zoom=15&srs=EPSG:3857",
+  "licencia": "CC BY 4.0",
+  "credito": {
+   "es": "Obra derivada de PNOA 2024 CC-BY 4.0 scne.es",
+   "en": "Obra derivada de PNOA 2024 CC-BY 4.0 scne.es",
+   "fr": "Obra derivada de PNOA 2024 CC-BY 4.0 scne.es",
+   "de": "Obra derivada de PNOA 2024 CC-BY 4.0 scne.es",
+   "it": "Obra derivada de PNOA 2024 CC-BY 4.0 scne.es",
+   "nl": "Obra derivada de PNOA 2024 CC-BY 4.0 scne.es",
+   "zh": "Obra derivada de PNOA 2024 CC-BY 4.0 scne.es",
+   "zht": "Obra derivada de PNOA 2024 CC-BY 4.0 scne.es",
+   "bg": "Obra derivada de PNOA 2024 CC-BY 4.0 scne.es",
+   "pl": "Obra derivada de PNOA 2024 CC-BY 4.0 scne.es",
+   "ro": "Obra derivada de PNOA 2024 CC-BY 4.0 scne.es"
+  },
+  "credito_leido": "captura del CNIG del 3-12-2026",
+  "original": null,
+  "fichero": null,
+  "sha256": null,
+  "estado": "falta bajar el PNOA 2024 con el mismo encuadre que la antigua"
+ },
+ "historia": {
+  "id": "h-silos",
+  "clase": "dato",
+  "titulo": {
+   "es": "Los tres silos",
+   "en": "The three silos",
+   "fr": "Les trois silos",
+   "de": "Die drei Silos",
+   "it": "I tre silos",
+   "nl": "De drie silo’s",
+   "zh": "三座粮仓",
+   "zht": "三座糧倉",
+   "bg": "Трите силоза",
+   "pl": "Trzy silosy",
+   "ro": "Cele trei silozuri"
+  },
+  "partes": [
+   {
+    "texto": {
+     "es": "Tras la conquista se asentó aquí la familia portuguesa de Gonzalo Yanes.",
+     "en": "After the conquest, the Portuguese family of Gonzalo Yanes settled here.",
+     "fr": "Après la conquête, la famille portugaise de Gonzalo Yanes s’installa ici.",
+     "de": "Nach der Eroberung ließ sich hier die portugiesische Familie von Gonzalo Yanes nieder.",
+     "it": "Dopo la conquista qui si stabilì la famiglia portoghese di Gonzalo Yanes.",
+     "nl": "Na de verovering vestigde de Portugese familie van Gonzalo Yanes zich hier.",
+     "zh": "征服之后，葡萄牙人贡萨洛·亚内斯一家在这里定居。",
+     "zht": "征服之後，葡萄牙人貢薩洛·亞內斯一家在這裡定居。",
+     "bg": "След завладяването тук се заселило португалското семейство на Гонсало Янес.",
+     "pl": "Po podboju osiadła tu portugalska rodzina Gonzala Yanesa.",
+     "ro": "După cucerire s-a stabilit aici familia portugheză a lui Gonzalo Yanes."
+    },
+    "fuentes": [
+     {
+      "nombre": "Wikipedia en español (Hispanopedia), Los Silos",
+      "url": "https://es.hispanopedia.com/wiki/Los_Silos"
+     }
+    ]
+   },
+   {
+    "texto": {
+     "es": "El nombre de Los Silos aparece por primera vez en 1509, en un reparto de tierras.",
+     "en": "The name Los Silos first appears in 1509, in a land grant.",
+     "fr": "Le nom de Los Silos apparaît pour la première fois en 1509, dans une répartition de terres.",
+     "de": "Der Name Los Silos taucht erstmals 1509 auf, in einer Landzuteilung.",
+     "it": "Il nome di Los Silos compare per la prima volta nel 1509, in un’assegnazione di terre.",
+     "nl": "De naam Los Silos duikt voor het eerst op in 1509, in een landtoewijzing.",
+     "zh": "洛斯西洛斯这个名字最早出现在1509年的一份土地分配文书里。",
+     "zht": "洛斯西洛斯這個名字最早出現在1509年的一份土地分配文書裡。",
+     "bg": "Името Лос Силос се появява за първи път през 1509 г., в разпределение на земи.",
+     "pl": "Nazwa Los Silos pojawia się po raz pierwszy w 1509 roku, w nadaniu ziemi.",
+     "ro": "Numele Los Silos apare pentru prima dată în 1509, într-o împărțire de pământ."
+    },
+    "fuentes": [
+     {
+      "nombre": "Wikipedia en español (Hispanopedia), Los Silos",
+      "url": "https://es.hispanopedia.com/wiki/Los_Silos"
+     }
+    ]
+   },
+   {
+    "texto": {
+     "es": "Viene de tres silos que hizo Gonzalo Yanes para guardar el cereal.",
+     "en": "It comes from three silos that Gonzalo Yanes built to store grain.",
+     "fr": "Il vient de trois silos que fit construire Gonzalo Yanes pour garder le grain.",
+     "de": "Er geht auf drei Silos zurück, die Gonzalo Yanes zur Lagerung von Getreide anlegte.",
+     "it": "Viene da tre silos che Gonzalo Yanes costruì per conservare il grano.",
+     "nl": "Hij komt van drie silo’s die Gonzalo Yanes bouwde om graan in op te slaan.",
+     "zh": "它来自贡萨洛·亚内斯为储存粮食而修建的三座粮仓（西班牙语「silos」）。",
+     "zht": "它來自貢薩洛·亞內斯為儲存糧食而修建的三座糧倉（西班牙語「silos」）。",
+     "bg": "Идва от три силоза, които Гонсало Янес направил, за да съхранява зърното.",
+     "pl": "Pochodzi od trzech silosów, które Gonzalo Yanes zbudował do przechowywania zboża.",
+     "ro": "Vine de la trei silozuri pe care Gonzalo Yanes le-a făcut ca să păstreze cerealele."
+    },
+    "fuentes": [
+     {
+      "nombre": "Wikipedia en español (Hispanopedia), Los Silos",
+      "url": "https://es.hispanopedia.com/wiki/Los_Silos"
+     }
+    ]
+   }
+  ],
+  "pensar": {
+   "es": "Si el pueblo se llama así por sus silos, ¿qué cree que se cultivaba en estas tierras?",
+   "en": "If the town is named after its silos, what do you think was grown on this land?",
+   "fr": "Si le village doit son nom à ses silos, que cultivait-on sur ces terres, à votre avis ?",
+   "de": "Wenn der Ort nach seinen Silos benannt ist: Was wurde hier wohl angebaut?",
+   "it": "Se il paese si chiama così per i suoi silos, che cosa crede che si coltivasse su queste terre?",
+   "nl": "Als het dorp naar zijn silo’s is genoemd, wat werd er volgens u op deze grond verbouwd?",
+   "zh": "既然这个小镇因粮仓得名，您觉得这片土地上当年种的是什么？",
+   "zht": "既然這個小鎮因糧倉得名，您覺得這片土地上當年種的是什麼？",
+   "bg": "Щом селището носи името на силозите си, какво според вас се е отглеждало по тези земи?",
+   "pl": "Skoro miejscowość wzięła nazwę od silosów, co uprawiano na tych ziemiach?",
+   "ro": "Dacă localitatea se numește așa după silozurile ei, ce credeți că se cultiva pe aceste pământuri?"
+  },
+  "estado": "leída en sus fuentes",
+  "leida": "2026-12-04",
+  "en_el_prototipo": false,
+  "pensar_estado": "propuesta: Jerome la ve antes de integrarla (B8, apartado 2)",
+  "idiomas": "traducida por el chat a mano el 4-12-2026; sin leer por un nativo (IDIOMAS.md)",
+  "notas": "La sección de la bandera de esa página tiene datos inventados (lo avisa su propia nota): no se usa."
+ },
+ "historia_bloque": "B5",
+ "poblacion": {
+  "censo": {
+   "año": 1981,
+   "personas": 5148,
+   "tipo": "población de hecho (quien pasó allí la noche del censo)",
+   "fuente": {
+    "nombre": "INE, tabla 3071, población de hecho de los censos (1900-1991)",
+    "url": "https://www.ine.es/jaxiT3/Tabla.htm?t=3071"
+   }
+  },
+  "padron": {
+   "año": 2026,
+   "personas": 4788,
+   "tipo": "cifra oficial del padrón a 1 de enero",
+   "fuente": {
+    "nombre": "INE, tabla 2892, cifras oficiales del Padrón municipal (Santa Cruz de Tenerife)",
+    "url": "https://www.ine.es/jaxiT3/Tabla.htm?t=2892"
+   }
+  },
+  "frase": {
+   "es": "En el censo de 1981 se contaron en Los Silos 5.148 personas; según el padrón de 2026, hoy viven 4.788.",
+   "en": "The 1981 census counted 5,148 people in Los Silos; according to the 2026 municipal register, 4,788 live there today.",
+   "fr": "Le recensement de 1981 a compté 5 148 personnes à Los Silos ; selon le registre municipal de 2026, 4 788 y vivent aujourd’hui.",
+   "de": "Bei der Volkszählung von 1981 wurden in Los Silos 5.148 Menschen gezählt; laut Melderegister von 2026 leben dort heute 4.788.",
+   "it": "Nel censimento del 1981 a Los Silos si contarono 5.148 persone; secondo l’anagrafe del 2026, oggi ci vivono 4.788.",
+   "nl": "Bij de volkstelling van 1981 werden in Los Silos 5.148 mensen geteld; volgens het bevolkingsregister van 2026 wonen er nu 4.788.",
+   "zh": "1981年人口普查时，洛斯西洛斯共统计到5148人；据2026年户籍登记，如今这里有4788位居民。",
+   "zht": "1981年人口普查時，洛斯西洛斯共統計到5148人；據2026年戶籍登記，如今這裡有4788位居民。",
+   "bg": "При преброяването от 1981 г. в Лос Силос са преброени 5 148 души; според регистъра на населението от 2026 г. днес там живеят 4 788 души.",
+   "pl": "W spisie ludności z 1981 roku w gminie Los Silos naliczono 5148 osób; według rejestru mieszkańców z 2026 roku mieszka tam dziś 4788 osób.",
+   "ro": "La recensământul din 1981, în Los Silos au fost numărate 5.148 de persoane; potrivit registrului populației din 2026, astăzi locuiesc acolo 4.788 de persoane."
+  },
+  "nota": {
+   "es": "El censo contaba a quien pasó allí la noche del censo, también a los visitantes; el padrón cuenta a quien vive allí.",
+   "en": "The census counted everyone who spent census night there, visitors included; the municipal register counts the people who live there.",
+   "fr": "Le recensement comptait ceux qui avaient passé la nuit du recensement sur place, visiteurs compris ; le registre municipal compte ceux qui y vivent.",
+   "de": "Die Volkszählung erfasste alle, die in der Zählnacht dort übernachteten, auch Besucher; das Einwohnerregister zählt, wer dort wohnt.",
+   "it": "Il censimento contava chi aveva passato lì la notte del censimento, visitatori compresi; l’anagrafe conta chi ci vive.",
+   "nl": "De volkstelling telde iedereen die er de nacht van de telling doorbracht, ook bezoekers; het bevolkingsregister telt wie er woont.",
+   "zh": "人口普查统计的是普查当晚在当地过夜的所有人，包括游客；户籍登记统计的是在当地居住的人。",
+   "zht": "人口普查統計的是普查當晚在當地過夜的所有人，包括遊客；戶籍登記統計的是在當地居住的人。",
+   "bg": "Преброяването отчитало всички, пренощували там в нощта на преброяването, включително гостите; регистърът на населението отчита живеещите там.",
+   "pl": "Spis ludności obejmował wszystkich, którzy spędzili tam noc spisu, także przyjezdnych; rejestr mieszkańców liczy tych, którzy tam mieszkają.",
+   "ro": "Recensământul îi număra pe toți cei care petreceau acolo noaptea recensământului, inclusiv vizitatorii; registrul populației îi numără pe cei care locuiesc acolo."
+  },
+  "nota_fuente": {
+   "nombre": "INE, «Alteraciones de los municipios en los Censos de Población desde 1842», metodología",
+   "url": "https://ine.es/alteraciones/alteraciones_municipios_metodologia.pdf"
+  },
+  "aviso": "El censo es el más cercano al fotograma (1981, si es de 1980 a 1986). Si el fotograma es de otro año, se cambia (B2, apartado 4).",
+  "serie_censos": {
+   "1960": 4773,
+   "1970": 4994,
+   "1981": 5148,
+   "1991": 5089
+  }
+ },
+ "preparado": "2026-12-04"
+}

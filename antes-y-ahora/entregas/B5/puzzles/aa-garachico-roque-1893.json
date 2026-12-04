@@ -1,0 +1,196 @@
+{
+ "id": "aa-garachico-roque-1893",
+ "bloque": "B5",
+ "municipio": "Garachico",
+ "ine": "38015",
+ "nucleo": null,
+ "ficha_app": "ciudad-garachico",
+ "coordenadas": [
+  28.3755,
+  -16.7627
+ ],
+ "tipo": "antigua",
+ "etapa": "J5",
+ "antigua": {
+  "fuente": "BVPB (copia digital de la colección José A. Pérez Cruz, FEDAC)",
+  "autorizacion": "../../../fotos-autorizaciones/README.md (1.2)",
+  "signatura": "7910",
+  "titulo": "ROQUE DE GARACHICO",
+  "fecha": "1893",
+  "fecha_mostrar": {
+   "es": "1893",
+   "en": "1893",
+   "fr": "1893",
+   "de": "1893",
+   "it": "1893",
+   "nl": "1893",
+   "zh": "1893",
+   "zht": "1893",
+   "bg": "1893",
+   "pl": "1893",
+   "ro": "1893"
+  },
+  "autor": "Carl Norman (1861–1936)",
+  "editor": null,
+  "ficha": null,
+  "ficha_estado": "512264 o 512263 (prevista)",
+  "regla": "autor muerto antes de 1946",
+  "licencia": "CC BY 4.0",
+  "licencia_texto": "La copia digital se distribuye bajo licencia Attribution 4.0 International (CC BY 4.0)",
+  "licencia_leida": null,
+  "credito": {
+   "es": "Carl Norman, 1893 · Biblioteca Virtual de Patrimonio Bibliográfico · CC BY 4.0 · modificada",
+   "en": "Carl Norman, 1893 · Biblioteca Virtual de Patrimonio Bibliográfico · CC BY 4.0 · modified",
+   "fr": "Carl Norman, 1893 · Biblioteca Virtual de Patrimonio Bibliográfico · CC BY 4.0 · modifiée",
+   "de": "Carl Norman, 1893 · Biblioteca Virtual de Patrimonio Bibliográfico · CC BY 4.0 · bearbeitet",
+   "it": "Carl Norman, 1893 · Biblioteca Virtual de Patrimonio Bibliográfico · CC BY 4.0 · modificata",
+   "nl": "Carl Norman, 1893 · Biblioteca Virtual de Patrimonio Bibliográfico · CC BY 4.0 · bewerkt",
+   "zh": "Carl Norman, 1893 · Biblioteca Virtual de Patrimonio Bibliográfico · CC BY 4.0 · 已修改",
+   "zht": "Carl Norman, 1893 · Biblioteca Virtual de Patrimonio Bibliográfico · CC BY 4.0 · 已修改",
+   "bg": "Carl Norman, 1893 · Biblioteca Virtual de Patrimonio Bibliográfico · CC BY 4.0 · обработена",
+   "pl": "Carl Norman, 1893 · Biblioteca Virtual de Patrimonio Bibliográfico · CC BY 4.0 · zmodyfikowane",
+   "ro": "Carl Norman, 1893 · Biblioteca Virtual de Patrimonio Bibliográfico · CC BY 4.0 · modificată"
+  },
+  "credito_estado": "propuesto: se confirma con la ficha al bajarla",
+  "original": null,
+  "fichero": null,
+  "sha256": null,
+  "estado": "falta bajarla: la BVPB no deja que un programa lea sus fichas; Jerome abre la ficha en el móvil, comprueba la signatura y el título, baja el PDF y lo manda (DESCARGAS.md)",
+  "ficha_buscar": "Buscar en la BVPB por la signatura 7910 («ROQUE DE GARACHICO»)."
+ },
+ "hoy": {
+  "fuente": "pendiente: la hace Jerome desde el mismo sitio",
+  "fichero": null
+ },
+ "historia": {
+  "id": "h-garachico",
+  "clase": "hecho",
+  "titulo": {
+   "es": "El puerto que tapó la lava",
+   "en": "The port the lava buried",
+   "fr": "Le port que la lave combla",
+   "de": "Der Hafen, den die Lava füllte",
+   "it": "Il porto che la lava coprì",
+   "nl": "De haven die de lava vulde",
+   "zh": "被熔岩填平的港口",
+   "zht": "被熔岩填平的港口",
+   "bg": "Пристанището, което лавата затрупа",
+   "pl": "Port, który zasypała lawa",
+   "ro": "Portul acoperit de lavă"
+  },
+  "partes": [
+   {
+    "texto": {
+     "es": "En el siglo XVI, por el puerto de Garachico salía el azúcar de buena parte del norte de Tenerife.",
+     "en": "In the 16th century, sugar from much of northern Tenerife was shipped out through the port of Garachico.",
+     "fr": "Au XVIe siècle, le sucre d’une grande partie du nord de Tenerife partait par le port de Garachico.",
+     "de": "Im 16. Jahrhundert wurde der Zucker aus einem großen Teil des Nordens von Teneriffa über den Hafen von Garachico verschifft.",
+     "it": "Nel Cinquecento dal porto di Garachico partiva lo zucchero di buona parte del nord di Tenerife.",
+     "nl": "In de 16e eeuw werd de suiker uit een groot deel van het noorden van Tenerife verscheept via de haven van Garachico.",
+     "zh": "16世纪，特内里费北部大部分地区的蔗糖都从加拉奇科港运出。",
+     "zht": "16世紀，特內里費北部大部分地區的蔗糖都從加拉奇科港運出。",
+     "bg": "През XVI век през пристанището на Гарачико излизала захарта от голяма част от северен Тенерифе.",
+     "pl": "W XVI wieku przez port Garachico wywożono cukier z dużej części północnej Teneryfy.",
+     "ro": "În secolul al XVI-lea, prin portul Garachico pleca zahărul din bună parte a nordului insulei Tenerife."
+    },
+    "fuentes": [
+     {
+      "nombre": "C. Romero Ruiz y E. Beltrán Yanes, «El impacto de las coladas de 1706 en la ciudad de Garachico», Investigaciones Geográficas n.º 63 (2015)",
+      "url": "https://www.redalyc.org/pdf/176/17639633007.pdf"
+     }
+    ]
+   },
+   {
+    "texto": {
+     "es": "El 5 de mayo de 1706 empezó la erupción del volcán de Arenas Negras, o de Trevejo, y su lava rellenó la bahía.",
+     "en": "On 5 May 1706 the eruption of the Arenas Negras volcano, also called Trevejo, began, and its lava filled the bay.",
+     "fr": "Le 5 mai 1706 commença l’éruption du volcan d’Arenas Negras, ou de Trevejo, et sa lave combla la baie.",
+     "de": "Am 5. Mai 1706 begann der Ausbruch des Vulkans Arenas Negras, auch Trevejo genannt, und seine Lava füllte die Bucht.",
+     "it": "Il 5 maggio 1706 cominciò l’eruzione del vulcano di Arenas Negras, o di Trevejo, e la sua lava riempì la baia.",
+     "nl": "Op 5 mei 1706 begon de uitbarsting van de vulkaan Arenas Negras, ook Trevejo genoemd, en zijn lava vulde de baai.",
+     "zh": "1706年5月5日，阿雷纳斯内格拉斯火山（又称特雷韦霍火山）开始喷发，熔岩填满了海湾。",
+     "zht": "1706年5月5日，阿雷納斯內格拉斯火山（又稱特雷韋霍火山）開始噴發，熔岩填滿了海灣。",
+     "bg": "На 5 май 1706 г. започнало изригването на вулкана Аренас Неграс, наричан още Тревехо, и лавата му запълнила залива.",
+     "pl": "5 maja 1706 roku zaczęła się erupcja wulkanu Arenas Negras, zwanego też Trevejo, a jego lawa wypełniła zatokę.",
+     "ro": "Pe 5 mai 1706 a început erupția vulcanului Arenas Negras, sau Trevejo, iar lava lui a umplut golful."
+    },
+    "fuentes": [
+     {
+      "nombre": "C. Romero Ruiz y E. Beltrán Yanes, «El impacto de las coladas de 1706 en la ciudad de Garachico», Investigaciones Geográficas n.º 63 (2015)",
+      "url": "https://www.redalyc.org/pdf/176/17639633007.pdf"
+     },
+     {
+      "nombre": "RTVC, «El IGN recuerda la erupción del 5 de mayo de 1706 en Garachico» (09-05-2023)",
+      "url": "https://rtvc.es/el-ign-recuerda-la-erupcion-del-5-de-mayo-de-1706-en-garachico/"
+     }
+    ]
+   },
+   {
+    "texto": {
+     "es": "Según el IGN, fue la erupción de mayor impacto económico de la historia de Canarias. Los cronistas de entonces no cuentan víctimas.",
+     "en": "According to Spain’s National Geographic Institute (IGN), it was the eruption with the greatest economic impact in the history of the Canary Islands. The chroniclers of the time record no victims.",
+     "fr": "Selon l’Institut géographique national espagnol (IGN), ce fut l’éruption au plus fort impact économique de l’histoire des Canaries. Les chroniqueurs de l’époque ne mentionnent pas de victimes.",
+     "de": "Laut dem spanischen Nationalen Geographischen Institut (IGN) war es der Ausbruch mit den größten wirtschaftlichen Folgen in der Geschichte der Kanaren. Die Chronisten der Zeit berichten von keinen Opfern.",
+     "it": "Secondo l’Istituto geografico nazionale spagnolo (IGN), fu l’eruzione di maggiore impatto economico nella storia delle Canarie. I cronisti dell’epoca non riportano vittime.",
+     "nl": "Volgens het Spaanse Nationaal Geografisch Instituut (IGN) was het de uitbarsting met de grootste economische gevolgen in de geschiedenis van de Canarische Eilanden. De kroniekschrijvers van toen melden geen slachtoffers.",
+     "zh": "据西班牙国家地理研究所称，这是加那利群岛历史上经济影响最大的一次火山喷发。当时的编年史作者没有记载伤亡。",
+     "zht": "據西班牙國家地理研究所稱，這是加那利群島歷史上經濟影響最大的一次火山噴發。當時的編年史作者沒有記載傷亡。",
+     "bg": "Според Испанския национален географски институт това е изригването с най-голямо икономическо въздействие в историята на Канарските острови. Летописците от онова време не споменават жертви.",
+     "pl": "Według hiszpańskiego Narodowego Instytutu Geograficznego (IGN) była to erupcja o największych skutkach gospodarczych w historii Wysp Kanaryjskich. Ówcześni kronikarze nie wspominają o ofiarach.",
+     "ro": "Potrivit Institutului Geografic Național al Spaniei (IGN), a fost erupția cu cel mai mare impact economic din istoria Canarelor. Cronicarii vremii nu pomenesc de victime."
+    },
+    "fuentes": [
+     {
+      "nombre": "RTVC, «El IGN recuerda la erupción del 5 de mayo de 1706 en Garachico» (09-05-2023)",
+      "url": "https://rtvc.es/el-ign-recuerda-la-erupcion-del-5-de-mayo-de-1706-en-garachico/"
+     },
+     {
+      "nombre": "C. Romero Ruiz y E. Beltrán Yanes, «El impacto de las coladas de 1706 en la ciudad de Garachico», Investigaciones Geográficas n.º 63 (2015)",
+      "url": "https://www.redalyc.org/pdf/176/17639633007.pdf"
+     }
+    ]
+   },
+   {
+    "texto": {
+     "es": "Sobre aquellas coladas creció después el pueblo.",
+     "en": "The town later grew on top of those lava flows.",
+     "fr": "C’est sur ces coulées que le village se développa ensuite.",
+     "de": "Auf diesen Lavaströmen wuchs später der Ort.",
+     "it": "Su quelle colate crebbe poi il paese.",
+     "nl": "Op die lavastromen groeide later het dorp.",
+     "zh": "后来，小镇就在那些熔岩流上发展起来。",
+     "zht": "後來，小鎮就在那些熔岩流上發展起來。",
+     "bg": "Върху онези лавови потоци по-късно израснало селището.",
+     "pl": "Na tych potokach lawy wyrosło potem miasteczko.",
+     "ro": "Pe acele curgeri de lavă a crescut apoi localitatea."
+    },
+    "fuentes": [
+     {
+      "nombre": "C. Romero Ruiz y E. Beltrán Yanes, «El impacto de las coladas de 1706 en la ciudad de Garachico», Investigaciones Geográficas n.º 63 (2015)",
+      "url": "https://www.redalyc.org/pdf/176/17639633007.pdf"
+     }
+    ]
+   }
+  ],
+  "pensar": {
+   "es": "Mire la foto: ¿dónde cree que estaba la bahía antigua?",
+   "en": "Look at the photo: where do you think the old bay was?",
+   "fr": "Regardez la photo : où se trouvait l’ancienne baie, à votre avis ?",
+   "de": "Sehen Sie sich das Foto an: Wo lag wohl die alte Bucht?",
+   "it": "Guardi la foto: dove crede che fosse la vecchia baia?",
+   "nl": "Kijk naar de foto: waar lag volgens u de oude baai?",
+   "zh": "看看照片：您觉得原来的海湾在哪里？",
+   "zht": "看看照片：您覺得原來的海灣在哪裡？",
+   "bg": "Погледнете снимката: къде според вас е бил старият залив?",
+   "pl": "Warto przyjrzeć się zdjęciu: gdzie była dawna zatoka?",
+   "ro": "Priviți fotografia: unde credeți că era vechiul golf?"
+  },
+  "estado": "leída en sus fuentes",
+  "leida": "2026-12-04",
+  "en_el_prototipo": false,
+  "pensar_estado": "propuesta: Jerome la ve antes de integrarla (B8, apartado 2)",
+  "idiomas": "traducida por el chat a mano el 4-12-2026; sin leer por un nativo (IDIOMAS.md)",
+  "notas": "CORREGIDA: en 1706 Garachico ya no era el principal puerto de Tenerife (lo perdió en 1633, según el artículo académico); no se dice."
+ },
+ "preparado": "2026-12-04"
+}

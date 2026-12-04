@@ -1,0 +1,196 @@
+{
+ "id": "aa-santa-cruz-teatro-1866",
+ "bloque": "B4",
+ "municipio": "Santa Cruz de Tenerife",
+ "ine": "38038",
+ "nucleo": null,
+ "ficha_app": "teatro-guimera",
+ "coordenadas": [
+  28.4669,
+  -16.2517
+ ],
+ "tipo": "antigua",
+ "etapa": "J5",
+ "antigua": {
+  "fuente": "BVPB (copia digital de la colección José A. Pérez Cruz, FEDAC)",
+  "autorizacion": "../../../fotos-autorizaciones/README.md (1.2)",
+  "signatura": "737",
+  "titulo": "VISTA PARCIAL: TEATRO Y RECOVA",
+  "fecha": "1866",
+  "fecha_mostrar": {
+   "es": "1866",
+   "en": "1866",
+   "fr": "1866",
+   "de": "1866",
+   "it": "1866",
+   "nl": "1866",
+   "zh": "1866",
+   "zht": "1866",
+   "bg": "1866",
+   "pl": "1866",
+   "ro": "1866"
+  },
+  "autor": "Juan González Méndez (1824–1907)",
+  "editor": null,
+  "ficha": null,
+  "ficha_estado": "entre 494330 y 494354",
+  "regla": "autor muerto antes de 1946",
+  "licencia": "CC BY 4.0",
+  "licencia_texto": "La copia digital se distribuye bajo licencia Attribution 4.0 International (CC BY 4.0)",
+  "licencia_leida": null,
+  "credito": {
+   "es": "Juan González Méndez, 1866 · Biblioteca Virtual de Patrimonio Bibliográfico · CC BY 4.0 · modificada",
+   "en": "Juan González Méndez, 1866 · Biblioteca Virtual de Patrimonio Bibliográfico · CC BY 4.0 · modified",
+   "fr": "Juan González Méndez, 1866 · Biblioteca Virtual de Patrimonio Bibliográfico · CC BY 4.0 · modifiée",
+   "de": "Juan González Méndez, 1866 · Biblioteca Virtual de Patrimonio Bibliográfico · CC BY 4.0 · bearbeitet",
+   "it": "Juan González Méndez, 1866 · Biblioteca Virtual de Patrimonio Bibliográfico · CC BY 4.0 · modificata",
+   "nl": "Juan González Méndez, 1866 · Biblioteca Virtual de Patrimonio Bibliográfico · CC BY 4.0 · bewerkt",
+   "zh": "Juan González Méndez, 1866 · Biblioteca Virtual de Patrimonio Bibliográfico · CC BY 4.0 · 已修改",
+   "zht": "Juan González Méndez, 1866 · Biblioteca Virtual de Patrimonio Bibliográfico · CC BY 4.0 · 已修改",
+   "bg": "Juan González Méndez, 1866 · Biblioteca Virtual de Patrimonio Bibliográfico · CC BY 4.0 · обработена",
+   "pl": "Juan González Méndez, 1866 · Biblioteca Virtual de Patrimonio Bibliográfico · CC BY 4.0 · zmodyfikowane",
+   "ro": "Juan González Méndez, 1866 · Biblioteca Virtual de Patrimonio Bibliográfico · CC BY 4.0 · modificată"
+  },
+  "credito_estado": "propuesto: se confirma con la ficha al bajarla",
+  "original": null,
+  "fichero": null,
+  "sha256": null,
+  "estado": "falta bajarla: la BVPB no deja que un programa lea sus fichas; Jerome abre la ficha en el móvil, comprueba la signatura y el título, baja el PDF y lo manda (DESCARGAS.md)",
+  "ficha_buscar": "Buscar en la BVPB por la signatura 737 («VISTA PARCIAL: TEATRO Y RECOVA»)."
+ },
+ "hoy": {
+  "fuente": "pendiente: la hace Jerome desde el mismo sitio",
+  "fichero": null
+ },
+ "historia": {
+  "id": "h-guimera",
+  "clase": "hecho",
+  "titulo": {
+   "es": "El teatro más antiguo de Canarias",
+   "en": "The oldest theatre in the Canary Islands",
+   "fr": "Le plus ancien théâtre des Canaries",
+   "de": "Das älteste Theater der Kanaren",
+   "it": "Il teatro più antico delle Canarie",
+   "nl": "Het oudste theater van de Canarische Eilanden",
+   "zh": "加那利群岛最古老的剧院",
+   "zht": "加那利群島最古老的劇院",
+   "bg": "Най-старият театър на Канарските острови",
+   "pl": "Najstarszy teatr Wysp Kanaryjskich",
+   "ro": "Cel mai vechi teatru din Canare"
+  },
+  "partes": [
+   {
+    "texto": {
+     "es": "Se inauguró el 26 de enero de 1851: fue el primer teatro de Canarias.",
+     "en": "It opened on 26 January 1851: it was the first theatre in the Canary Islands.",
+     "fr": "Il fut inauguré le 26 janvier 1851 : ce fut le premier théâtre des Canaries.",
+     "de": "Es wurde am 26. Januar 1851 eröffnet: Es war das erste Theater der Kanaren.",
+     "it": "Fu inaugurato il 26 gennaio 1851: fu il primo teatro delle Canarie.",
+     "nl": "Het werd geopend op 26 januari 1851: het was het eerste theater van de Canarische Eilanden.",
+     "zh": "它于1851年1月26日落成，是加那利群岛的第一座剧院。",
+     "zht": "它於1851年1月26日落成，是加那利群島的第一座劇院。",
+     "bg": "Открит е на 26 януари 1851 г.: бил първият театър на Канарските острови.",
+     "pl": "Otwarto go 26 stycznia 1851 roku: był to pierwszy teatr na Wyspach Kanaryjskich.",
+     "ro": "A fost inaugurat pe 26 ianuarie 1851: a fost primul teatru din Canare."
+    },
+    "fuentes": [
+     {
+      "nombre": "G. Fuentes Pérez, el Teatro Guimerá en el siglo XIX, XX Coloquio de Historia Canario-Americana (ULPGC)",
+      "url": "https://mdc.ulpgc.es/files/original/7ca24f0e0b36e1af3fb01630e7f21b51b2cf1642.pdf"
+     },
+     {
+      "nombre": "RTVC, «Episodios Insulares» sobre el Teatro Guimerá",
+      "url": "https://rtvc.es/episodios-insulares-cuenta-la-fascinante-historia-del-teatro-guimera/"
+     }
+    ]
+   },
+   {
+    "texto": {
+     "es": "Se levantó donde estaba un antiguo convento de los dominicos.",
+     "en": "It was built where an old Dominican convent once stood.",
+     "fr": "Il fut construit à l’emplacement d’un ancien couvent dominicain.",
+     "de": "Es entstand an der Stelle eines alten Dominikanerklosters.",
+     "it": "Sorse dove c’era un antico convento domenicano.",
+     "nl": "Het verrees op de plek van een oud dominicanenklooster.",
+     "zh": "它建在一座旧多明我会修道院的原址上。",
+     "zht": "它建在一座舊多明我會修道院的原址上。",
+     "bg": "Издигнат е на мястото на стар доминикански манастир.",
+     "pl": "Stanął w miejscu dawnego klasztoru dominikanów.",
+     "ro": "A fost ridicat pe locul unei vechi mănăstiri dominicane."
+    },
+    "fuentes": [
+     {
+      "nombre": "G. Fuentes Pérez, el Teatro Guimerá en el siglo XIX, XX Coloquio de Historia Canario-Americana (ULPGC)",
+      "url": "https://mdc.ulpgc.es/files/original/7ca24f0e0b36e1af3fb01630e7f21b51b2cf1642.pdf"
+     }
+    ]
+   },
+   {
+    "texto": {
+     "es": "Lleva el nombre de Ángel Guimerá, un autor de teatro nacido en Santa Cruz en 1845.",
+     "en": "It is named after Ángel Guimerá, a playwright born in Santa Cruz in 1845.",
+     "fr": "Il porte le nom d’Ángel Guimerá, auteur de théâtre né à Santa Cruz en 1845.",
+     "de": "Es trägt den Namen von Ángel Guimerá, einem Theaterautor, der 1845 in Santa Cruz geboren wurde.",
+     "it": "Porta il nome di Ángel Guimerá, autore teatrale nato a Santa Cruz nel 1845.",
+     "nl": "Het is genoemd naar Ángel Guimerá, een toneelschrijver die in 1845 in Santa Cruz werd geboren.",
+     "zh": "剧院以安赫尔·吉梅拉的名字命名，他是一位剧作家，1845年生于圣克鲁斯。",
+     "zht": "劇院以安赫爾·吉梅拉的名字命名，他是一位劇作家，1845年生於聖克魯斯。",
+     "bg": "Носи името на Анхел Гимера, драматург, роден в Санта Крус през 1845 г.",
+     "pl": "Nosi imię Ángela Guimerá, autora sztuk teatralnych urodzonego w Santa Cruz w 1845 roku.",
+     "ro": "Poartă numele lui Ángel Guimerá, autor de teatru născut la Santa Cruz în 1845."
+    },
+    "fuentes": [
+     {
+      "nombre": "Ayuntamiento de Santa Cruz de Tenerife, anteproyecto del Centenario Guimerá",
+      "url": "https://www.santacruzdetenerife.es/web/fileadmin/user_upload/web/Ayuntamiento/Presupuestos_Generales/Presupuesto_2024/OAC/0.6_ANTEPROYECTO_CENTENARIO_ANGEL_GUIMERA_.pdf"
+     }
+    ]
+   },
+   {
+    "texto": {
+     "es": "El teatro tomó su nombre tras la muerte del escritor, en 1924.",
+     "en": "The theatre took his name after the writer’s death, in 1924.",
+     "fr": "Le théâtre prit son nom après la mort de l’écrivain, en 1924.",
+     "de": "Das Theater erhielt seinen Namen nach dem Tod des Schriftstellers im Jahr 1924.",
+     "it": "Il teatro prese il suo nome dopo la morte dello scrittore, nel 1924.",
+     "nl": "Het theater kreeg zijn naam na de dood van de schrijver, in 1924.",
+     "zh": "1924年这位作家去世后，剧院改用了他的名字。",
+     "zht": "1924年這位作家去世後，劇院改用了他的名字。",
+     "bg": "Театърът приел името му след смъртта на писателя през 1924 г.",
+     "pl": "Teatr przyjął jego imię po śmierci pisarza w 1924 roku.",
+     "ro": "Teatrul i-a luat numele după moartea scriitorului, în 1924."
+    },
+    "fuentes": [
+     {
+      "nombre": "Ayuntamiento de Santa Cruz de Tenerife, anteproyecto del Centenario Guimerá",
+      "url": "https://www.santacruzdetenerife.es/web/fileadmin/user_upload/web/Ayuntamiento/Presupuestos_Generales/Presupuesto_2024/OAC/0.6_ANTEPROYECTO_CENTENARIO_ANGEL_GUIMERA_.pdf"
+     },
+     {
+      "nombre": "G. Fuentes Pérez, el Teatro Guimerá en el siglo XIX, XX Coloquio de Historia Canario-Americana (ULPGC)",
+      "url": "https://mdc.ulpgc.es/files/original/7ca24f0e0b36e1af3fb01630e7f21b51b2cf1642.pdf"
+     }
+    ]
+   }
+  ],
+  "pensar": {
+   "es": "En la foto de 1866, ¿qué edificio reconoce todavía hoy?",
+   "en": "In the 1866 photo, which building can you still recognise today?",
+   "fr": "Sur la photo de 1866, quel bâtiment reconnaissez-vous encore aujourd’hui ?",
+   "de": "Welches Gebäude auf dem Foto von 1866 erkennen Sie heute noch?",
+   "it": "Nella foto del 1866, quale edificio riconosce ancora oggi?",
+   "nl": "Welk gebouw op de foto uit 1866 herkent u vandaag nog?",
+   "zh": "在1866年的照片里，您还能认出哪栋建筑？",
+   "zht": "在1866年的照片裡，您還能認出哪棟建築？",
+   "bg": "Коя сграда от снимката от 1866 г. разпознавате и днес?",
+   "pl": "Który budynek ze zdjęcia z 1866 roku można rozpoznać jeszcze dziś?",
+   "ro": "În fotografia din 1866, ce clădire recunoașteți și astăzi?"
+  },
+  "estado": "leída en sus fuentes",
+  "leida": "2026-12-04",
+  "en_el_prototipo": false,
+  "pensar_estado": "propuesta: Jerome la ve antes de integrarla (B8, apartado 2)",
+  "idiomas": "traducida por el chat a mano el 4-12-2026; sin leer por un nativo (IDIOMAS.md)",
+  "notas": "Sin «triunfó en catalán»: la fuente del Ayuntamiento leída no lo dice."
+ },
+ "preparado": "2026-12-04"
+}

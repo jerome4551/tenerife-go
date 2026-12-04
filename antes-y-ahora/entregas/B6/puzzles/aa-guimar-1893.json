@@ -1,0 +1,188 @@
+{
+ "id": "aa-guimar-1893",
+ "bloque": "B6",
+ "municipio": "Güímar",
+ "ine": "38020",
+ "nucleo": null,
+ "ficha_app": "ciudad-guimar",
+ "coordenadas": [
+  28.3106,
+  -16.4126
+ ],
+ "tipo": "antigua",
+ "etapa": "J5",
+ "antigua": {
+  "fuente": "BVPB (copia digital de la colección José A. Pérez Cruz, FEDAC)",
+  "autorizacion": "../../../fotos-autorizaciones/README.md (1.2)",
+  "signatura": "7911",
+  "titulo": "PANORÁMICA DE GÜÍMAR",
+  "fecha": "1893",
+  "fecha_mostrar": {
+   "es": "1893",
+   "en": "1893",
+   "fr": "1893",
+   "de": "1893",
+   "it": "1893",
+   "nl": "1893",
+   "zh": "1893",
+   "zht": "1893",
+   "bg": "1893",
+   "pl": "1893",
+   "ro": "1893"
+  },
+  "autor": "Carl Norman (1861–1936)",
+  "editor": null,
+  "ficha": null,
+  "ficha_estado": "512265 o 512264 (prevista)",
+  "regla": "autor muerto antes de 1946",
+  "licencia": "CC BY 4.0",
+  "licencia_texto": "La copia digital se distribuye bajo licencia Attribution 4.0 International (CC BY 4.0)",
+  "licencia_leida": null,
+  "credito": {
+   "es": "Carl Norman, 1893 · Biblioteca Virtual de Patrimonio Bibliográfico · CC BY 4.0 · modificada",
+   "en": "Carl Norman, 1893 · Biblioteca Virtual de Patrimonio Bibliográfico · CC BY 4.0 · modified",
+   "fr": "Carl Norman, 1893 · Biblioteca Virtual de Patrimonio Bibliográfico · CC BY 4.0 · modifiée",
+   "de": "Carl Norman, 1893 · Biblioteca Virtual de Patrimonio Bibliográfico · CC BY 4.0 · bearbeitet",
+   "it": "Carl Norman, 1893 · Biblioteca Virtual de Patrimonio Bibliográfico · CC BY 4.0 · modificata",
+   "nl": "Carl Norman, 1893 · Biblioteca Virtual de Patrimonio Bibliográfico · CC BY 4.0 · bewerkt",
+   "zh": "Carl Norman, 1893 · Biblioteca Virtual de Patrimonio Bibliográfico · CC BY 4.0 · 已修改",
+   "zht": "Carl Norman, 1893 · Biblioteca Virtual de Patrimonio Bibliográfico · CC BY 4.0 · 已修改",
+   "bg": "Carl Norman, 1893 · Biblioteca Virtual de Patrimonio Bibliográfico · CC BY 4.0 · обработена",
+   "pl": "Carl Norman, 1893 · Biblioteca Virtual de Patrimonio Bibliográfico · CC BY 4.0 · zmodyfikowane",
+   "ro": "Carl Norman, 1893 · Biblioteca Virtual de Patrimonio Bibliográfico · CC BY 4.0 · modificată"
+  },
+  "credito_estado": "propuesto: se confirma con la ficha al bajarla",
+  "original": null,
+  "fichero": null,
+  "sha256": null,
+  "estado": "falta bajarla: la BVPB no deja que un programa lea sus fichas; Jerome abre la ficha en el móvil, comprueba la signatura y el título, baja el PDF y lo manda (DESCARGAS.md)",
+  "ficha_buscar": "Buscar en la BVPB por la signatura 7911 («PANORÁMICA DE GÜÍMAR»)."
+ },
+ "hoy": {
+  "fuente": "pendiente: la hace Jerome desde el mismo sitio",
+  "fichero": null
+ },
+ "historia": {
+  "id": "h-piramides",
+  "clase": "dato",
+  "titulo": {
+   "es": "¿Pirámides?",
+   "en": "Pyramids?",
+   "fr": "Des pyramides ?",
+   "de": "Pyramiden?",
+   "it": "Piramidi?",
+   "nl": "Piramides?",
+   "zh": "金字塔？",
+   "zht": "金字塔？",
+   "bg": "Пирамиди?",
+   "pl": "Piramidy?",
+   "ro": "Piramide?"
+  },
+  "partes": [
+   {
+    "texto": {
+     "es": "En 1990, el explorador Thor Heyerdahl leyó en un periódico de Tenerife que en Güímar había «pirámides».",
+     "en": "In 1990 the explorer Thor Heyerdahl read in a Tenerife newspaper that there were “pyramids” in Güímar.",
+     "fr": "En 1990, l’explorateur Thor Heyerdahl lut dans un journal de Tenerife qu’il y avait des «pyramides» à Güímar.",
+     "de": "1990 las der Forscher Thor Heyerdahl in einer Zeitung auf Teneriffa, dass es in Güímar „Pyramiden“ gebe.",
+     "it": "Nel 1990 l’esploratore Thor Heyerdahl lesse in un giornale di Tenerife che a Güímar c’erano delle «piramidi».",
+     "nl": "In 1990 las ontdekkingsreiziger Thor Heyerdahl in een krant op Tenerife dat er in Güímar ‘piramides’ stonden.",
+     "zh": "1990年，探险家托尔·海尔达尔在特内里费的一份报纸上读到，圭马尔有「金字塔」。",
+     "zht": "1990年，探險家托爾·海爾達爾在特內里費的一份報紙上讀到，圭馬爾有「金字塔」。",
+     "bg": "През 1990 г. изследователят Тур Хейердал прочел в тенерифски вестник, че в Гуимар има „пирамиди“.",
+     "pl": "W 1990 roku podróżnik Thor Heyerdahl przeczytał w gazecie z Teneryfy, że w Güímar są „piramidy”.",
+     "ro": "În 1990, exploratorul Thor Heyerdahl a citit într-un ziar din Tenerife că la Güímar existau „piramide”."
+    },
+    "fuentes": [
+     {
+      "nombre": "Wikipedia (en), Pyramids of Güímar",
+      "url": "https://en.wikipedia.org/wiki/Pyramids_of_G%C3%BC%C3%ADmar"
+     }
+    ]
+   },
+   {
+    "texto": {
+     "es": "Pensó que se parecían a las de Egipto y América, y defendió que estaban relacionadas.",
+     "en": "He thought they looked like those of Egypt and the Americas, and argued that they were connected.",
+     "fr": "Il pensa qu’elles ressemblaient à celles d’Égypte et d’Amérique, et soutint qu’elles étaient liées.",
+     "de": "Er fand, sie ähnelten denen in Ägypten und Amerika, und vertrat die These, sie hingen zusammen.",
+     "it": "Pensò che somigliassero a quelle d’Egitto e d’America, e sostenne che fossero collegate.",
+     "nl": "Hij vond dat ze leken op die van Egypte en Amerika, en verdedigde dat ze met elkaar verband hielden.",
+     "zh": "他认为它们很像埃及和美洲的金字塔，并主张它们之间有关联。",
+     "zht": "他認為它們很像埃及和美洲的金字塔，並主張它們之間有關聯。",
+     "bg": "Сметнал, че приличат на пирамидите в Египет и Америка, и защитавал тезата, че са свързани.",
+     "pl": "Uznał, że przypominają piramidy z Egiptu i Ameryki, i dowodził, że są ze sobą powiązane.",
+     "ro": "A crezut că semănau cu cele din Egipt și America și a susținut că erau legate între ele."
+    },
+    "fuentes": [
+     {
+      "nombre": "Wikipedia (en), Pyramids of Güímar",
+      "url": "https://en.wikipedia.org/wiki/Pyramids_of_G%C3%BC%C3%ADmar"
+     }
+    ]
+   },
+   {
+    "texto": {
+     "es": "Pero la Universidad de La Laguna excavó entre 1991 y 1998: debajo de ellas había cerámica del siglo XIX.",
+     "en": "But the University of La Laguna excavated between 1991 and 1998: underneath them was 19th-century pottery.",
+     "fr": "Mais l’université de La Laguna fouilla le site entre 1991 et 1998 : sous elles, il y avait de la céramique du XIXe siècle.",
+     "de": "Doch die Universität La Laguna grub zwischen 1991 und 1998: Darunter lag Keramik aus dem 19. Jahrhundert.",
+     "it": "Ma l’Università di La Laguna scavò tra il 1991 e il 1998: sotto c’era ceramica dell’Ottocento.",
+     "nl": "Maar de Universiteit van La Laguna deed er tussen 1991 en 1998 opgravingen: eronder lag aardewerk uit de 19e eeuw.",
+     "zh": "但拉拉古纳大学在1991年至1998年间进行了发掘：它们下面压着19世纪的陶器。",
+     "zht": "但拉拉古納大學在1991年至1998年間進行了發掘：它們下面壓著19世紀的陶器。",
+     "bg": "Но Университетът на Ла Лагуна правил разкопки между 1991 и 1998 г.: под тях имало керамика от XIX век.",
+     "pl": "Jednak Uniwersytet La Laguna prowadził tam wykopaliska w latach 1991–1998: pod nimi znaleziono ceramikę z XIX wieku.",
+     "ro": "Dar Universitatea din La Laguna a făcut săpături între 1991 și 1998: sub ele era ceramică din secolul al XIX-lea."
+    },
+    "fuentes": [
+     {
+      "nombre": "Wikipedia (en), Pyramids of Güímar",
+      "url": "https://en.wikipedia.org/wiki/Pyramids_of_G%C3%BC%C3%ADmar"
+     }
+    ]
+   },
+   {
+    "texto": {
+     "es": "Y unos papeles de notaría lo confirman: se hicieron entre 1854 y 1872, con las piedras que los agricultores quitaban de los campos.",
+     "en": "And notary’s papers confirm it: they were built between 1854 and 1872, with the stones farmers cleared from their fields.",
+     "fr": "Et des actes notariés le confirment : elles furent bâties entre 1854 et 1872, avec les pierres que les agriculteurs retiraient des champs.",
+     "de": "Und Notarsunterlagen bestätigen es: Sie entstanden zwischen 1854 und 1872 aus den Steinen, die Bauern von ihren Feldern räumten.",
+     "it": "E alcuni atti notarili lo confermano: furono fatte tra il 1854 e il 1872, con le pietre che i contadini toglievano dai campi.",
+     "nl": "En notariële akten bevestigen het: ze werden tussen 1854 en 1872 gemaakt met de stenen die boeren van hun akkers haalden.",
+     "zh": "公证文书也证实了这一点：它们建于1854年至1872年间，用的是农民从田里清出来的石头。",
+     "zht": "公證文書也證實了這一點：它們建於1854年至1872年間，用的是農民從田裡清出來的石頭。",
+     "bg": "И нотариални документи го потвърждават: направени са между 1854 и 1872 г. с камъните, които земеделците махали от нивите.",
+     "pl": "Potwierdzają to akta notarialne: zbudowano je w latach 1854–1872 z kamieni, które rolnicy usuwali z pól.",
+     "ro": "Iar niște acte notariale o confirmă: au fost făcute între 1854 și 1872, cu pietrele pe care agricultorii le scoteau de pe câmpuri."
+    },
+    "fuentes": [
+     {
+      "nombre": "Diario de Avisos, A. Cabrera, «El documento de 1872 que desmontó el misterio de las pirámides de Güímar» (01-09-2026)",
+      "url": "https://diariodeavisos.elespanol.com/canariasenred/el-documento-de-1872-que-desmonto-en-canarias-el-misterio-de-las-piramides-de-guimar/"
+     }
+    ]
+   }
+  ],
+  "pensar": {
+   "es": "¿Pirámides antiguas o piedras de los agricultores? ¿Qué pruebas pediría usted para decidir?",
+   "en": "Ancient pyramids or farmers’ stones? What evidence would you ask for to decide?",
+   "fr": "Pyramides antiques ou pierres d’agriculteurs ? Quelles preuves demanderiez-vous pour trancher ?",
+   "de": "Alte Pyramiden oder Steine von Bauern? Welche Beweise würden Sie verlangen, um zu entscheiden?",
+   "it": "Piramidi antiche o pietre dei contadini? Quali prove chiederebbe per decidere?",
+   "nl": "Oude piramides of stenen van boeren? Welk bewijs zou u vragen om te beslissen?",
+   "zh": "古代金字塔，还是农民堆的石头？您需要什么证据才能下结论？",
+   "zht": "古代金字塔，還是農民堆的石頭？您需要什麼證據才能下結論？",
+   "bg": "Древни пирамиди или камъни на земеделци? Какви доказателства бихте поискали, за да решите?",
+   "pl": "Dawne piramidy czy kamienie rolników? Jakie dowody pozwoliłyby to rozstrzygnąć?",
+   "ro": "Piramide străvechi sau pietrele agricultorilor? Ce dovezi ați cere ca să decideți?"
+  },
+  "estado": "leída en sus fuentes",
+  "leida": "2026-12-04",
+  "en_el_prototipo": false,
+  "pensar_estado": "propuesta: Jerome la ve antes de integrarla (B8, apartado 2)",
+  "idiomas": "traducida por el chat a mano el 4-12-2026; sin leer por un nativo (IDIOMAS.md)"
+ },
+ "nota": "Comparte la historia de las «pirámides» con las parejas aéreas de Güímar: decide Jerome si van todas.",
+ "preparado": "2026-12-04"
+}

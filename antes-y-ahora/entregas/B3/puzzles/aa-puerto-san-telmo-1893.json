@@ -1,0 +1,187 @@
+{
+ "id": "aa-puerto-san-telmo-1893",
+ "bloque": "B3",
+ "municipio": "Puerto de la Cruz",
+ "ine": "38028",
+ "nucleo": null,
+ "ficha_app": "ermita-san-telmo",
+ "coordenadas": [
+  28.41755,
+  -16.545617
+ ],
+ "tipo": "antigua",
+ "etapa": "J5",
+ "antigua": {
+  "fuente": "BVPB (copia digital de la colección José A. Pérez Cruz, FEDAC)",
+  "autorizacion": "../../../fotos-autorizaciones/README.md (1.2)",
+  "signatura": "1609",
+  "titulo": "SAN TELMO, EL TAORO Y TEIDE",
+  "fecha": "1893",
+  "fecha_mostrar": {
+   "es": "1893",
+   "en": "1893",
+   "fr": "1893",
+   "de": "1893",
+   "it": "1893",
+   "nl": "1893",
+   "zh": "1893",
+   "zht": "1893",
+   "bg": "1893",
+   "pl": "1893",
+   "ro": "1893"
+  },
+  "autor": "Carl Norman (1861–1936)",
+  "editor": null,
+  "ficha": "https://bvpb.mcu.es/es/consulta/registro.do?id=495059",
+  "ficha_estado": "495059 (prevista)",
+  "regla": "autor muerto antes de 1946",
+  "licencia": "CC BY 4.0",
+  "licencia_texto": "La copia digital se distribuye bajo licencia Attribution 4.0 International (CC BY 4.0)",
+  "licencia_leida": null,
+  "credito": {
+   "es": "Carl Norman, 1893 · Biblioteca Virtual de Patrimonio Bibliográfico · CC BY 4.0 · modificada",
+   "en": "Carl Norman, 1893 · Biblioteca Virtual de Patrimonio Bibliográfico · CC BY 4.0 · modified",
+   "fr": "Carl Norman, 1893 · Biblioteca Virtual de Patrimonio Bibliográfico · CC BY 4.0 · modifiée",
+   "de": "Carl Norman, 1893 · Biblioteca Virtual de Patrimonio Bibliográfico · CC BY 4.0 · bearbeitet",
+   "it": "Carl Norman, 1893 · Biblioteca Virtual de Patrimonio Bibliográfico · CC BY 4.0 · modificata",
+   "nl": "Carl Norman, 1893 · Biblioteca Virtual de Patrimonio Bibliográfico · CC BY 4.0 · bewerkt",
+   "zh": "Carl Norman, 1893 · Biblioteca Virtual de Patrimonio Bibliográfico · CC BY 4.0 · 已修改",
+   "zht": "Carl Norman, 1893 · Biblioteca Virtual de Patrimonio Bibliográfico · CC BY 4.0 · 已修改",
+   "bg": "Carl Norman, 1893 · Biblioteca Virtual de Patrimonio Bibliográfico · CC BY 4.0 · обработена",
+   "pl": "Carl Norman, 1893 · Biblioteca Virtual de Patrimonio Bibliográfico · CC BY 4.0 · zmodyfikowane",
+   "ro": "Carl Norman, 1893 · Biblioteca Virtual de Patrimonio Bibliográfico · CC BY 4.0 · modificată"
+  },
+  "credito_estado": "propuesto: se confirma con la ficha al bajarla",
+  "original": null,
+  "fichero": null,
+  "sha256": null,
+  "estado": "falta bajarla: la BVPB no deja que un programa lea sus fichas; Jerome abre la ficha en el móvil, comprueba la signatura y el título, baja el PDF y lo manda (DESCARGAS.md)"
+ },
+ "hoy": {
+  "fuente": "pendiente: la hace Jerome desde el mismo sitio",
+  "fichero": null
+ },
+ "historia": {
+  "id": "h-san-telmo",
+  "clase": "hecho",
+  "titulo": {
+   "es": "La ermita de los pescadores",
+   "en": "The fishermen’s chapel",
+   "fr": "La chapelle des pêcheurs",
+   "de": "Die Kapelle der Fischer",
+   "it": "La cappella dei pescatori",
+   "nl": "De kapel van de vissers",
+   "zh": "渔民的小教堂",
+   "zht": "漁民的小教堂",
+   "bg": "Параклисът на рибарите",
+   "pl": "Kaplica rybaków",
+   "ro": "Capela pescarilor"
+  },
+  "partes": [
+   {
+    "texto": {
+     "es": "En 1626, los pescadores del Puerto levantaron aquí una pequeña ermita a su patrón, San Telmo.",
+     "en": "In 1626 the fishermen of Puerto de la Cruz built a small chapel here to their patron saint, San Telmo.",
+     "fr": "En 1626, les pêcheurs de Puerto de la Cruz élevèrent ici une petite chapelle à leur patron, San Telmo.",
+     "de": "1626 errichteten die Fischer von Puerto de la Cruz hier eine kleine Kapelle für ihren Schutzpatron, San Telmo.",
+     "it": "Nel 1626 i pescatori di Puerto de la Cruz costruirono qui una piccola cappella al loro patrono, San Telmo.",
+     "nl": "In 1626 bouwden de vissers van Puerto de la Cruz hier een kleine kapel voor hun beschermheilige, San Telmo.",
+     "zh": "1626年，克鲁斯港的渔民在这里为他们的主保圣人圣特尔莫建了一座小教堂。",
+     "zht": "1626年，克魯斯港的漁民在這裡為他們的主保聖人聖特爾莫建了一座小教堂。",
+     "bg": "През 1626 г. рибарите от Пуерто де ла Крус издигнали тук малък параклис на своя покровител Сан Телмо.",
+     "pl": "W 1626 roku rybacy z Puerto de la Cruz postawili tu małą kaplicę swojemu patronowi, San Telmo.",
+     "ro": "În 1626, pescarii din Puerto de la Cruz au ridicat aici o mică capelă pentru ocrotitorul lor, San Telmo."
+    },
+    "fuentes": [
+     {
+      "nombre": "Diario de Avisos, G. Gulesserian, la ermita de San Telmo del Puerto de la Cruz (04-10-2026)",
+      "url": "https://diariodeavisos.elespanol.com/2026/10/deterioro-ermita-san-telmo-puerto-de-la-cruz/"
+     }
+    ]
+   },
+   {
+    "texto": {
+     "es": "La imagen del santo la regaló en 1783 el mayordomo de la ermita.",
+     "en": "The statue of the saint was given in 1783 by the chapel’s steward.",
+     "fr": "La statue du saint fut offerte en 1783 par l’intendant de la chapelle.",
+     "de": "Die Heiligenfigur schenkte 1783 der Verwalter der Kapelle.",
+     "it": "La statua del santo fu donata nel 1783 dall’amministratore della cappella.",
+     "nl": "Het beeld van de heilige werd in 1783 geschonken door de beheerder van de kapel.",
+     "zh": "1783年，小教堂的管事捐赠了这尊圣像。",
+     "zht": "1783年，小教堂的管事捐贈了這尊聖像。",
+     "bg": "Статуята на светеца била подарена през 1783 г. от настоятеля на параклиса.",
+     "pl": "Figurę świętego podarował w 1783 roku zarządca kaplicy.",
+     "ro": "Statuia sfântului a fost dăruită în 1783 de administratorul capelei."
+    },
+    "fuentes": [
+     {
+      "nombre": "Diario de Avisos, G. Gulesserian, la ermita de San Telmo del Puerto de la Cruz (04-10-2026)",
+      "url": "https://diariodeavisos.elespanol.com/2026/10/deterioro-ermita-san-telmo-puerto-de-la-cruz/"
+     }
+    ]
+   },
+   {
+    "texto": {
+     "es": "Desde 2000 es Bien de Interés Cultural.",
+     "en": "Since 2000 it has been a protected heritage site (Bien de Interés Cultural).",
+     "fr": "Depuis 2000, elle est classée Bien d’intérêt culturel.",
+     "de": "Seit 2000 ist sie als Kulturgut (Bien de Interés Cultural) geschützt.",
+     "it": "Dal 2000 è Bene di interesse culturale.",
+     "nl": "Sinds 2000 is ze beschermd cultureel erfgoed (Bien de Interés Cultural).",
+     "zh": "自2000年起，它被列为文化遗产保护单位。",
+     "zht": "自2000年起，它被列為文化遺產保護單位。",
+     "bg": "От 2000 г. е обект от културен интерес.",
+     "pl": "Od 2000 roku jest chronionym zabytkiem (Bien de Interés Cultural).",
+     "ro": "Din 2000 este bun de interes cultural."
+    },
+    "fuentes": [
+     {
+      "nombre": "Diario de Avisos, G. Gulesserian, la ermita de San Telmo del Puerto de la Cruz (04-10-2026)",
+      "url": "https://diariodeavisos.elespanol.com/2026/10/deterioro-ermita-san-telmo-puerto-de-la-cruz/"
+     }
+    ]
+   },
+   {
+    "texto": {
+     "es": "Hoy la rodean tiendas, heladerías y una de las zonas de baño más concurridas del Puerto.",
+     "en": "Today it is surrounded by shops, ice-cream parlours and one of the busiest bathing areas in Puerto de la Cruz.",
+     "fr": "Aujourd’hui, elle est entourée de boutiques, de glaciers et de l’une des zones de baignade les plus fréquentées de Puerto de la Cruz.",
+     "de": "Heute umgeben sie Geschäfte, Eisdielen und einer der belebtesten Badeplätze von Puerto de la Cruz.",
+     "it": "Oggi è circondata da negozi, gelaterie e da una delle zone di balneazione più frequentate di Puerto de la Cruz.",
+     "nl": "Nu staan er winkels en ijssalons omheen, en ligt ze bij een van de drukste zwemplekken van Puerto de la Cruz.",
+     "zh": "如今，它周围是商店、冰淇淋店，还有克鲁斯港最热闹的游泳区之一。",
+     "zht": "如今，它周圍是商店、冰淇淋店，還有克魯斯港最熱鬧的游泳區之一。",
+     "bg": "Днес е заобиколен от магазини, сладоледени и една от най-посещаваните зони за къпане в Пуерто де ла Крус.",
+     "pl": "Dziś otaczają ją sklepy, lodziarnie i jedno z najbardziej obleganych kąpielisk w Puerto de la Cruz.",
+     "ro": "Astăzi este înconjurată de magazine, gelaterii și una dintre cele mai aglomerate zone de scăldat din Puerto de la Cruz."
+    },
+    "fuentes": [
+     {
+      "nombre": "Diario de Avisos, G. Gulesserian, la ermita de San Telmo del Puerto de la Cruz (04-10-2026)",
+      "url": "https://diariodeavisos.elespanol.com/2026/10/deterioro-ermita-san-telmo-puerto-de-la-cruz/"
+     }
+    ]
+   }
+  ],
+  "pensar": {
+   "es": "En 1893, la ermita estaba casi sola junto al mar. ¿Qué tiene hoy alrededor?",
+   "en": "In 1893 the chapel stood almost alone by the sea. What is around it today?",
+   "fr": "En 1893, la chapelle était presque seule au bord de la mer. Qu’y a-t-il autour aujourd’hui ?",
+   "de": "1893 stand die Kapelle fast allein am Meer. Was ist heute um sie herum?",
+   "it": "Nel 1893 la cappella era quasi sola sul mare. Che cosa ha intorno oggi?",
+   "nl": "In 1893 stond de kapel bijna alleen aan zee. Wat staat er nu omheen?",
+   "zh": "1893年，这座小教堂几乎孤零零地立在海边。如今它周围有什么？",
+   "zht": "1893年，這座小教堂幾乎孤零零地立在海邊。如今它周圍有什麼？",
+   "bg": "През 1893 г. параклисът стоял почти сам до морето. Какво има около него днес?",
+   "pl": "W 1893 roku kaplica stała niemal samotnie nad morzem. Co ją otacza dziś?",
+   "ro": "În 1893, capela era aproape singură lângă mare. Ce are în jur astăzi?"
+  },
+  "estado": "leída en sus fuentes",
+  "leida": "2026-12-04",
+  "en_el_prototipo": false,
+  "pensar_estado": "propuesta: Jerome la ve antes de integrarla (B8, apartado 2)",
+  "idiomas": "traducida por el chat a mano el 4-12-2026; sin leer por un nativo (IDIOMAS.md)",
+  "notas": "El decreto del BIC (Decreto 21/2000) no se ha leído en el BOC: el año sale del artículo."
+ },
+ "preparado": "2026-12-04"
+}

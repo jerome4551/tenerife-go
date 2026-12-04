@@ -1,0 +1,195 @@
+{
+ "id": "aa-orotava-alfombra-1905",
+ "bloque": "B3",
+ "municipio": "La Orotava",
+ "ine": "38026",
+ "nucleo": null,
+ "ficha_app": "ciudad-orotava",
+ "coordenadas": [
+  28.3915,
+  -16.5226
+ ],
+ "tipo": "antigua",
+ "etapa": "J5",
+ "antigua": {
+  "fuente": "BVPB (copia digital de la colección José A. Pérez Cruz, FEDAC)",
+  "autorizacion": "../../../fotos-autorizaciones/README.md (1.2)",
+  "signatura": "1452",
+  "titulo": "ALFOMBRA DE FLORES EN LA OROTAVA",
+  "fecha": "1905",
+  "fecha_mostrar": {
+   "es": "1905",
+   "en": "1905",
+   "fr": "1905",
+   "de": "1905",
+   "it": "1905",
+   "nl": "1905",
+   "zh": "1905",
+   "zht": "1905",
+   "bg": "1905",
+   "pl": "1905",
+   "ro": "1905"
+  },
+  "autor": null,
+  "editor": null,
+  "ficha": "https://bvpb.mcu.es/es/consulta/registro.do?id=494902",
+  "ficha_estado": "494902 (abierta)",
+  "regla": "sin autor, publicada antes de 1946 (postal o impresa)",
+  "licencia": "CC BY 4.0",
+  "licencia_texto": "La copia digital se distribuye bajo licencia Attribution 4.0 International (CC BY 4.0)",
+  "licencia_leida": null,
+  "credito": {
+   "es": "1905 · Biblioteca Virtual de Patrimonio Bibliográfico · CC BY 4.0 · modificada",
+   "en": "1905 · Biblioteca Virtual de Patrimonio Bibliográfico · CC BY 4.0 · modified",
+   "fr": "1905 · Biblioteca Virtual de Patrimonio Bibliográfico · CC BY 4.0 · modifiée",
+   "de": "1905 · Biblioteca Virtual de Patrimonio Bibliográfico · CC BY 4.0 · bearbeitet",
+   "it": "1905 · Biblioteca Virtual de Patrimonio Bibliográfico · CC BY 4.0 · modificata",
+   "nl": "1905 · Biblioteca Virtual de Patrimonio Bibliográfico · CC BY 4.0 · bewerkt",
+   "zh": "1905 · Biblioteca Virtual de Patrimonio Bibliográfico · CC BY 4.0 · 已修改",
+   "zht": "1905 · Biblioteca Virtual de Patrimonio Bibliográfico · CC BY 4.0 · 已修改",
+   "bg": "1905 · Biblioteca Virtual de Patrimonio Bibliográfico · CC BY 4.0 · обработена",
+   "pl": "1905 · Biblioteca Virtual de Patrimonio Bibliográfico · CC BY 4.0 · zmodyfikowane",
+   "ro": "1905 · Biblioteca Virtual de Patrimonio Bibliográfico · CC BY 4.0 · modificată"
+  },
+  "credito_estado": "propuesto: se confirma con la ficha al bajarla",
+  "original": null,
+  "fichero": null,
+  "sha256": null,
+  "estado": "falta bajarla: la BVPB no deja que un programa lea sus fichas; Jerome abre la ficha en el móvil, comprueba la signatura y el título, baja el PDF y lo manda (DESCARGAS.md)"
+ },
+ "hoy": {
+  "fuente": "pendiente: la hace Jerome desde el mismo sitio",
+  "fichero": null
+ },
+ "historia": {
+  "id": "h-alfombras",
+  "clase": "hecho",
+  "titulo": {
+   "es": "Una calle de pétalos",
+   "en": "A street of petals",
+   "fr": "Une rue de pétales",
+   "de": "Eine Straße aus Blütenblättern",
+   "it": "Una strada di petali",
+   "nl": "Een straat van bloemblaadjes",
+   "zh": "花瓣铺成的街道",
+   "zht": "花瓣鋪成的街道",
+   "bg": "Улица от листенца",
+   "pl": "Ulica z płatków",
+   "ro": "O stradă de petale"
+  },
+  "partes": [
+   {
+    "texto": {
+     "es": "En 1847, Leonor del Castillo hizo una alfombra de flores delante de su casa para el paso del Corpus.",
+     "en": "In 1847 Leonor del Castillo made a carpet of flowers in front of her house for the Corpus Christi procession.",
+     "fr": "En 1847, Leonor del Castillo fit un tapis de fleurs devant sa maison pour le passage de la procession de la Fête-Dieu.",
+     "de": "1847 legte Leonor del Castillo vor ihrem Haus einen Blumenteppich für die Fronleichnamsprozession.",
+     "it": "Nel 1847 Leonor del Castillo fece un tappeto di fiori davanti a casa sua per il passaggio della processione del Corpus Domini.",
+     "nl": "In 1847 maakte Leonor del Castillo voor haar huis een bloementapijt voor de sacramentsprocessie (Corpus Christi).",
+     "zh": "1847年，莱昂诺尔·德尔卡斯蒂略在自家门前铺了一张花毯，迎接基督圣体节的游行队伍经过。",
+     "zht": "1847年，萊昂諾爾·德爾卡斯蒂略在自家門前鋪了一張花毯，迎接基督聖體節的遊行隊伍經過。",
+     "bg": "През 1847 г. Леонор дел Кастильо направила килим от цветя пред дома си за шествието на празника Корпус Кристи.",
+     "pl": "W 1847 roku Leonor del Castillo ułożyła przed swoim domem dywan z kwiatów na przejście procesji Bożego Ciała.",
+     "ro": "În 1847, Leonor del Castillo a făcut un covor de flori în fața casei sale pentru procesiunea de Corpus Christi."
+    },
+    "fuentes": [
+     {
+      "nombre": "Observatorio del Patrimonio Histórico Español (Univ. de Granada), «Las alfombras del Corpus de La Orotava»",
+      "url": "https://www.ugr.es/~ophe/018DECLARACIONES/018-003h.htm"
+     },
+     {
+      "nombre": "A. S. Hernández Gutiérrez, «Tomás Machado, arquitecto y alfombrista» (ULPGC)",
+      "url": "https://mdc.ulpgc.es/files/original/5153bf798d09f35b4fce88cda8b5cef3583bfb66.pdf"
+     }
+    ]
+   },
+   {
+    "texto": {
+     "es": "Había visto esa costumbre en Torre del Greco, cerca de Nápoles.",
+     "en": "She had seen the custom in Torre del Greco, near Naples.",
+     "fr": "Elle avait vu cette coutume à Torre del Greco, près de Naples.",
+     "de": "Den Brauch hatte sie in Torre del Greco bei Neapel gesehen.",
+     "it": "Aveva visto quell’usanza a Torre del Greco, vicino a Napoli.",
+     "nl": "Ze had die gewoonte gezien in Torre del Greco, bij Napels.",
+     "zh": "她曾在那不勒斯附近的托雷德尔格雷科见过这种习俗。",
+     "zht": "她曾在那不勒斯附近的托雷德爾格雷科見過這種習俗。",
+     "bg": "Била видяла този обичай в Торе дел Греко, близо до Неапол.",
+     "pl": "Ten zwyczaj widziała w Torre del Greco koło Neapolu.",
+     "ro": "Văzuse acest obicei la Torre del Greco, lângă Napoli."
+    },
+    "fuentes": [
+     {
+      "nombre": "A. S. Hernández Gutiérrez, «Tomás Machado, arquitecto y alfombrista» (ULPGC)",
+      "url": "https://mdc.ulpgc.es/files/original/5153bf798d09f35b4fce88cda8b5cef3583bfb66.pdf"
+     }
+    ]
+   },
+   {
+    "texto": {
+     "es": "Al principio eran de pétalos. Las arenas volcánicas del Teide llegaron a la plaza en 1912.",
+     "en": "At first they were made of petals. The volcanic sands of Teide reached the square in 1912.",
+     "fr": "Au début, ils étaient faits de pétales. Les sables volcaniques du Teide arrivèrent sur la place en 1912.",
+     "de": "Anfangs bestanden sie aus Blütenblättern. Die vulkanischen Sande des Teide kamen 1912 auf den Platz.",
+     "it": "All’inizio erano di petali. Le sabbie vulcaniche del Teide arrivarono in piazza nel 1912.",
+     "nl": "Eerst waren ze van bloemblaadjes. Het vulkanische zand van de Teide kwam in 1912 op het plein.",
+     "zh": "起初，花毯是用花瓣铺成的。1912年，泰德峰的火山砂第一次出现在广场上。",
+     "zht": "起初，花毯是用花瓣鋪成的。1912年，泰德峰的火山砂第一次出現在廣場上。",
+     "bg": "Отначало били от листенца. Вулканичните пясъци на Тейде стигнали до площада през 1912 г.",
+     "pl": "Na początku układano je z płatków. Wulkaniczne piaski z Teide pojawiły się na placu w 1912 roku.",
+     "ro": "La început erau din petale. Nisipurile vulcanice de pe Teide au ajuns în piață în 1912."
+    },
+    "fuentes": [
+     {
+      "nombre": "Observatorio del Patrimonio Histórico Español (Univ. de Granada), «Las alfombras del Corpus de La Orotava»",
+      "url": "https://www.ugr.es/~ophe/018DECLARACIONES/018-003h.htm"
+     },
+     {
+      "nombre": "A. S. Hernández Gutiérrez, «Tomás Machado, arquitecto y alfombrista» (ULPGC)",
+      "url": "https://mdc.ulpgc.es/files/original/5153bf798d09f35b4fce88cda8b5cef3583bfb66.pdf"
+     }
+    ]
+   },
+   {
+    "texto": {
+     "es": "Desde 2007 son Bien de Interés Cultural.",
+     "en": "Since 2007 they have been protected as heritage (Bien de Interés Cultural).",
+     "fr": "Depuis 2007, ils sont classés Bien d’intérêt culturel.",
+     "de": "Seit 2007 sind sie als Kulturgut (Bien de Interés Cultural) geschützt.",
+     "it": "Dal 2007 sono Bene di interesse culturale.",
+     "nl": "Sinds 2007 zijn ze beschermd cultureel erfgoed (Bien de Interés Cultural).",
+     "zh": "自2007年起，花毯被列为文化遗产保护项目。",
+     "zht": "自2007年起，花毯被列為文化遺產保護項目。",
+     "bg": "От 2007 г. са обект от културен интерес.",
+     "pl": "Od 2007 roku są chronionym dobrem kultury (Bien de Interés Cultural).",
+     "ro": "Din 2007 sunt bun de interes cultural."
+    },
+    "fuentes": [
+     {
+      "nombre": "Observatorio del Patrimonio Histórico Español (Univ. de Granada), «Las alfombras del Corpus de La Orotava»",
+      "url": "https://www.ugr.es/~ophe/018DECLARACIONES/018-003h.htm"
+     }
+    ]
+   }
+  ],
+  "pensar": {
+   "es": "Una alfombra así dura unas horas. ¿Por qué cree que se sigue haciendo cada año?",
+   "en": "A carpet like this lasts a few hours. Why do you think people still make it every year?",
+   "fr": "Un tel tapis ne dure que quelques heures. Pourquoi, à votre avis, continue-t-on à le faire chaque année ?",
+   "de": "So ein Teppich hält nur ein paar Stunden. Warum wird er wohl trotzdem jedes Jahr gelegt?",
+   "it": "Un tappeto così dura qualche ora. Perché crede che lo si faccia ancora ogni anno?",
+   "nl": "Zo’n tapijt blijft maar een paar uur liggen. Waarom wordt het volgens u toch elk jaar gemaakt?",
+   "zh": "这样一张花毯只能保留几个小时。您觉得为什么人们每年还要继续铺？",
+   "zht": "這樣一張花毯只能保留幾個小時。您覺得為什麼人們每年還要繼續鋪？",
+   "bg": "Такъв килим трае само няколко часа. Защо според вас продължават да го правят всяка година?",
+   "pl": "Taki dywan przetrwa kilka godzin. Dlaczego wciąż układa się go co roku?",
+   "ro": "Un asemenea covor ține doar câteva ore. De ce credeți că se face în continuare în fiecare an?"
+  },
+  "estado": "leída en sus fuentes",
+  "leida": "2026-12-04",
+  "en_el_prototipo": false,
+  "pensar_estado": "propuesta: Jerome la ve antes de integrarla (B8, apartado 2)",
+  "idiomas": "traducida por el chat a mano el 4-12-2026; sin leer por un nativo (IDIOMAS.md)",
+  "notas": "1847 es la fecha «de referencia»: otras fuentes dicen entre 1844 y 1847."
+ },
+ "preparado": "2026-12-04"
+}

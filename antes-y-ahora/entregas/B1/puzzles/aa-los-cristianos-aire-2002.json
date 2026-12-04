@@ -1,0 +1,177 @@
+{
+ "id": "aa-los-cristianos-aire-2002",
+ "bloque": "B1",
+ "municipio": "Arona",
+ "ine": "38006",
+ "nucleo": "Los Cristianos",
+ "ficha_app": "nucleo-los-cristianos",
+ "coordenadas": [
+  28.0489,
+  -16.7116
+ ],
+ "tipo": "aire",
+ "antigua": {
+  "fuente": "CNIG, Fototeca Digital",
+  "autorizacion": "../../../fotos-autorizaciones/README.md (1.1)",
+  "vuelo": "Quinquenal",
+  "año": 2002,
+  "fotograma": "/Vuelos_Historicos/vuelo_quinquenal/HUSO_28/A-0007_1102_001_8996_cog.tif",
+  "visor": "https://fototeca.cnig.es/fototeca?center=-1860326.8,3255140.4&zoom=15&srs=EPSG:3857",
+  "licencia": "CC BY 4.0",
+  "licencia_texto": "Uso libre citando la procedencia (CNIG, correo del 3-12-2026)",
+  "credito": null,
+  "credito_leido": "por leer en scne.es/productos.php al bajarlo: vuelo Quinquenal",
+  "original": null,
+  "fichero": null,
+  "sha256": null,
+  "estado": "fotograma dado por el CNIG: falta bajarlo",
+  "nota": "Propuesta del chat: un «antes» más de Los Cristianos (lo decide Jerome)."
+ },
+ "hoy": {
+  "fuente": "CNIG, PNOA",
+  "año": 2024,
+  "visor": "https://fototeca.cnig.es/fototeca?center=-1860326.8,3255140.4&zoom=15&srs=EPSG:3857",
+  "licencia": "CC BY 4.0",
+  "credito": {
+   "es": "Obra derivada de PNOA 2024 CC-BY 4.0 scne.es",
+   "en": "Obra derivada de PNOA 2024 CC-BY 4.0 scne.es",
+   "fr": "Obra derivada de PNOA 2024 CC-BY 4.0 scne.es",
+   "de": "Obra derivada de PNOA 2024 CC-BY 4.0 scne.es",
+   "it": "Obra derivada de PNOA 2024 CC-BY 4.0 scne.es",
+   "nl": "Obra derivada de PNOA 2024 CC-BY 4.0 scne.es",
+   "zh": "Obra derivada de PNOA 2024 CC-BY 4.0 scne.es",
+   "zht": "Obra derivada de PNOA 2024 CC-BY 4.0 scne.es",
+   "bg": "Obra derivada de PNOA 2024 CC-BY 4.0 scne.es",
+   "pl": "Obra derivada de PNOA 2024 CC-BY 4.0 scne.es",
+   "ro": "Obra derivada de PNOA 2024 CC-BY 4.0 scne.es"
+  },
+  "credito_leido": "captura del CNIG del 3-12-2026",
+  "original": null,
+  "fichero": null,
+  "sha256": null,
+  "estado": "falta bajar el PNOA 2024 con el mismo encuadre que la antigua"
+ },
+ "historia": {
+  "id": "h-piratas-1746",
+  "clase": "leyenda",
+  "titulo": {
+   "es": "Piratas en el puerto",
+   "en": "Pirates in the port",
+   "fr": "Des pirates au port",
+   "de": "Piraten im Hafen",
+   "it": "Pirati nel porto",
+   "nl": "Piraten in de haven",
+   "zh": "港口来了海盗",
+   "zht": "港口來了海盜",
+   "bg": "Пирати в пристанището",
+   "pl": "Piraci w porcie",
+   "ro": "Pirați în port"
+  },
+  "partes": [
+   {
+    "texto": {
+     "es": "Según el Libro de Milagros de Adeje, el 18 de enero de 1746 desembarcaron piratas ingleses en el puerto de Los Cristianos.",
+     "en": "According to the Book of Miracles of Adeje, English pirates landed at the port of Los Cristianos on 18 January 1746.",
+     "fr": "Selon le Livre des miracles d’Adeje, des pirates anglais débarquèrent au port de Los Cristianos le 18 janvier 1746.",
+     "de": "Laut dem Wunderbuch von Adeje landeten am 18. Januar 1746 englische Piraten im Hafen von Los Cristianos.",
+     "it": "Secondo il Libro dei miracoli di Adeje, il 18 gennaio 1746 sbarcarono pirati inglesi nel porto di Los Cristianos.",
+     "nl": "Volgens het Wonderboek van Adeje gingen op 18 januari 1746 Engelse piraten aan land in de haven van Los Cristianos.",
+     "zh": "据阿德赫的《奇迹之书》记载，1746年1月18日，英国海盗在洛斯克里斯蒂亚诺斯港登陆。",
+     "zht": "據阿德赫的《奇蹟之書》記載，1746年1月18日，英國海盜在洛斯克里斯蒂亞諾斯港登陸。",
+     "bg": "Според Книгата на чудесата от Адехе на 18 януари 1746 г. английски пирати слезли на брега в пристанището на Лос Кристианос.",
+     "pl": "Według Księgi cudów z Adeje 18 stycznia 1746 roku w porcie Los Cristianos wylądowali angielscy piraci.",
+     "ro": "Potrivit Cărții minunilor din Adeje, pe 18 ianuarie 1746 au debarcat pirați englezi în portul Los Cristianos."
+    },
+    "fuentes": [
+     {
+      "nombre": "Diario de Avisos, J. G. González, «4 leyendas y misterios de Tenerife: Adeje oculto» (18-05-2022)",
+      "url": "https://diariodeavisos.elespanol.com/2022/05/leyendas-y-misterios-de-tenerife/"
+     }
+    ]
+   },
+   {
+    "texto": {
+     "es": "Durante horas atacaron la costa.",
+     "en": "For hours they attacked the coast.",
+     "fr": "Pendant des heures, ils attaquèrent la côte.",
+     "de": "Stundenlang griffen sie die Küste an.",
+     "it": "Per ore attaccarono la costa.",
+     "nl": "Urenlang vielen ze de kust aan.",
+     "zh": "他们对海岸攻击了好几个小时。",
+     "zht": "他們對海岸攻擊了好幾個小時。",
+     "bg": "Часове наред нападали брега.",
+     "pl": "Przez wiele godzin atakowali wybrzeże.",
+     "ro": "Ore în șir au atacat coasta."
+    },
+    "fuentes": [
+     {
+      "nombre": "Diario de Avisos, J. G. González, «4 leyendas y misterios de Tenerife: Adeje oculto» (18-05-2022)",
+      "url": "https://diariodeavisos.elespanol.com/2022/05/leyendas-y-misterios-de-tenerife/"
+     }
+    ]
+   },
+   {
+    "texto": {
+     "es": "Cuenta la tradición que un centenar de vecinos, refugiados en la iglesia, vieron moverse la imagen de la Virgen de la Encarnación, con el rostro brillante.",
+     "en": "Tradition says that about a hundred locals, sheltering in the church, saw the image of the Virgin of the Incarnation move, her face shining.",
+     "fr": "La tradition raconte qu’une centaine d’habitants, réfugiés dans l’église, virent bouger l’image de la Vierge de l’Incarnation, le visage brillant.",
+     "de": "Der Überlieferung nach sahen rund hundert Einwohner, die in der Kirche Schutz suchten, wie sich das Bild der Jungfrau der Menschwerdung bewegte, mit leuchtendem Gesicht.",
+     "it": "Racconta la tradizione che un centinaio di abitanti, rifugiati nella chiesa, videro muoversi l’immagine della Vergine dell’Incarnazione, con il volto luminoso.",
+     "nl": "Volgens de overlevering zagen zo’n honderd inwoners, die in de kerk schuilden, het beeld van de Maagd van de Menswording bewegen, met een stralend gezicht.",
+     "zh": "据传说，约一百名躲进教堂的村民看见「道成肉身圣母」像动了起来，面容闪闪发亮。",
+     "zht": "據傳說，約一百名躲進教堂的村民看見「道成肉身聖母」像動了起來，面容閃閃發亮。",
+     "bg": "Според преданието около сто жители, скрили се в църквата, видели как образът на Дева Мария на Въплъщението се раздвижил, а лицето ѝ засияло.",
+     "pl": "Tradycja mówi, że około stu mieszkańców, którzy schronili się w kościele, zobaczyło, jak wizerunek Matki Bożej Wcielenia się poruszył, a jej twarz zajaśniała.",
+     "ro": "Tradiția spune că vreo sută de localnici, adăpostiți în biserică, au văzut cum se mișcă statuia Fecioarei Întrupării, cu chipul strălucitor."
+    },
+    "fuentes": [
+     {
+      "nombre": "Diario de Avisos, J. G. González, «4 leyendas y misterios de Tenerife: Adeje oculto» (18-05-2022)",
+      "url": "https://diariodeavisos.elespanol.com/2022/05/leyendas-y-misterios-de-tenerife/"
+     }
+    ]
+   },
+   {
+    "texto": {
+     "es": "Varios testigos lo firmaron seis días después. Es uno de los 23 prodigios que recoge el libro.",
+     "en": "Several witnesses signed a statement six days later. It is one of the 23 wonders recorded in the book.",
+     "fr": "Plusieurs témoins le signèrent six jours plus tard. C’est l’un des 23 prodiges que rapporte le livre.",
+     "de": "Mehrere Zeugen unterschrieben es sechs Tage später. Es ist eines der 23 Wunder, die das Buch verzeichnet.",
+     "it": "Diversi testimoni lo firmarono sei giorni dopo. È uno dei 23 prodigi raccolti nel libro.",
+     "nl": "Enkele getuigen ondertekenden het zes dagen later. Het is een van de 23 wonderen die het boek beschrijft.",
+     "zh": "六天后，几位见证人签字作证。这是书中记载的23件奇事之一。",
+     "zht": "六天後，幾位見證人簽字作證。這是書中記載的23件奇事之一。",
+     "bg": "Няколко свидетели го подписали шест дни по-късно. Това е едно от 23-те чудеса, описани в книгата.",
+     "pl": "Kilku świadków podpisało to sześć dni później. To jeden z 23 cudów opisanych w księdze.",
+     "ro": "Mai mulți martori au semnat mărturia șase zile mai târziu. Este una dintre cele 23 de minuni din carte."
+    },
+    "fuentes": [
+     {
+      "nombre": "Diario de Avisos, J. G. González, «4 leyendas y misterios de Tenerife: Adeje oculto» (18-05-2022)",
+      "url": "https://diariodeavisos.elespanol.com/2022/05/leyendas-y-misterios-de-tenerife/"
+     }
+    ]
+   }
+  ],
+  "pensar": {
+   "es": "Muchas leyendas nacen de un hecho real. ¿Qué parte de esta cree que pasó de verdad?",
+   "en": "Many legends grow out of something that really happened. Which part of this one do you think is true?",
+   "fr": "Beaucoup de légendes naissent d’un fait réel. Selon vous, quelle partie de celle-ci est vraiment arrivée ?",
+   "de": "Viele Legenden entstehen aus einem wahren Ereignis. Welcher Teil dieser Geschichte ist Ihrer Meinung nach wirklich passiert?",
+   "it": "Molte leggende nascono da un fatto reale. Quale parte di questa crede che sia successa davvero?",
+   "nl": "Veel legendes ontstaan uit iets wat echt gebeurd is. Welk deel van deze is volgens u echt gebeurd?",
+   "zh": "许多传说都源于真实的事件。您觉得这个传说里哪一部分是真的？",
+   "zht": "許多傳說都源於真實的事件。您覺得這個傳說裡哪一部分是真的？",
+   "bg": "Много легенди се раждат от истинско събитие. Коя част от тази според вас наистина се е случила?",
+   "pl": "Wiele legend rodzi się z prawdziwych wydarzeń. Która część tej mogła wydarzyć się naprawdę?",
+   "ro": "Multe legende se nasc dintr-o întâmplare reală. Ce parte din aceasta credeți că s-a petrecut cu adevărat?"
+  },
+  "estado": "leída en sus fuentes",
+  "leida": "2026-12-04",
+  "en_el_prototipo": false,
+  "pensar_estado": "propuesta: Jerome la ve antes de integrarla (B8, apartado 2)",
+  "idiomas": "traducida por el chat a mano el 4-12-2026; sin leer por un nativo (IDIOMAS.md)",
+  "notas": "Una sola fuente, de un investigador de leyendas; no se ha encontrado otra de historia. El artículo no dice en qué iglesia estaban."
+ },
+ "preparado": "2026-12-04"
+}

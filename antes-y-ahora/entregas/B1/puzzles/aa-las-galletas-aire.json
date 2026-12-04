@@ -1,0 +1,193 @@
+{
+ "id": "aa-las-galletas-aire",
+ "bloque": "B1",
+ "municipio": "Arona",
+ "ine": "38006",
+ "nucleo": "Las Galletas",
+ "ficha_app": "nucleo-las-galletas",
+ "coordenadas": [
+  28.0072,
+  -16.654
+ ],
+ "tipo": "aire",
+ "antigua": {
+  "fuente": "CNIG, Fototeca Digital",
+  "autorizacion": "../../../fotos-autorizaciones/README.md (1.1)",
+  "vuelo": "Interministerial",
+  "año": null,
+  "fotograma": null,
+  "visor": "https://fototeca.cnig.es/fototeca?center=-1853914.8,3249881.6&zoom=15&srs=EPSG:3857",
+  "licencia": "CC BY 4.0",
+  "licencia_texto": "Uso libre citando la procedencia (CNIG, correo del 3-12-2026)",
+  "credito": {
+   "es": "Obra derivada de VueloInterministerial 1976-1986 CC-BY 4.0 scne.es",
+   "en": "Obra derivada de VueloInterministerial 1976-1986 CC-BY 4.0 scne.es",
+   "fr": "Obra derivada de VueloInterministerial 1976-1986 CC-BY 4.0 scne.es",
+   "de": "Obra derivada de VueloInterministerial 1976-1986 CC-BY 4.0 scne.es",
+   "it": "Obra derivada de VueloInterministerial 1976-1986 CC-BY 4.0 scne.es",
+   "nl": "Obra derivada de VueloInterministerial 1976-1986 CC-BY 4.0 scne.es",
+   "zh": "Obra derivada de VueloInterministerial 1976-1986 CC-BY 4.0 scne.es",
+   "zht": "Obra derivada de VueloInterministerial 1976-1986 CC-BY 4.0 scne.es",
+   "bg": "Obra derivada de VueloInterministerial 1976-1986 CC-BY 4.0 scne.es",
+   "pl": "Obra derivada de VueloInterministerial 1976-1986 CC-BY 4.0 scne.es",
+   "ro": "Obra derivada de VueloInterministerial 1976-1986 CC-BY 4.0 scne.es"
+  },
+  "credito_leido": "captura del CNIG del 3-12-2026",
+  "original": null,
+  "fichero": null,
+  "sha256": null,
+  "estado": "falta elegir el fotograma en el visor y bajarlo",
+  "nota": "En la costa: mirar también el de Costas (1989)."
+ },
+ "hoy": {
+  "fuente": "CNIG, PNOA",
+  "año": 2024,
+  "visor": "https://fototeca.cnig.es/fototeca?center=-1853914.8,3249881.6&zoom=15&srs=EPSG:3857",
+  "licencia": "CC BY 4.0",
+  "credito": {
+   "es": "Obra derivada de PNOA 2024 CC-BY 4.0 scne.es",
+   "en": "Obra derivada de PNOA 2024 CC-BY 4.0 scne.es",
+   "fr": "Obra derivada de PNOA 2024 CC-BY 4.0 scne.es",
+   "de": "Obra derivada de PNOA 2024 CC-BY 4.0 scne.es",
+   "it": "Obra derivada de PNOA 2024 CC-BY 4.0 scne.es",
+   "nl": "Obra derivada de PNOA 2024 CC-BY 4.0 scne.es",
+   "zh": "Obra derivada de PNOA 2024 CC-BY 4.0 scne.es",
+   "zht": "Obra derivada de PNOA 2024 CC-BY 4.0 scne.es",
+   "bg": "Obra derivada de PNOA 2024 CC-BY 4.0 scne.es",
+   "pl": "Obra derivada de PNOA 2024 CC-BY 4.0 scne.es",
+   "ro": "Obra derivada de PNOA 2024 CC-BY 4.0 scne.es"
+  },
+  "credito_leido": "captura del CNIG del 3-12-2026",
+  "original": null,
+  "fichero": null,
+  "sha256": null,
+  "estado": "falta bajar el PNOA 2024 con el mismo encuadre que la antigua"
+ },
+ "historia": {
+  "id": "h-las-galletas",
+  "clase": "dato",
+  "titulo": {
+   "es": "Galletas que no son de comer",
+   "en": "“Galletas” you can’t eat",
+   "fr": "Des «galletas» qui ne se mangent pas",
+   "de": "„Galletas“, die man nicht essen kann",
+   "it": "«Galletas» che non si mangiano",
+   "nl": "‘Galletas’ die je niet kunt eten",
+   "zh": "不能吃的「饼干」",
+   "zht": "不能吃的「餅乾」",
+   "bg": "Галети, които не се ядат",
+   "pl": "„Galletas”, których nie da się zjeść",
+   "ro": "„Galletas” care nu se mănâncă"
+  },
+  "partes": [
+   {
+    "texto": {
+     "es": "El nombre de Las Galletas ya aparece en repartos de tierras de 1516 y 1522.",
+     "en": "The name Las Galletas already appears in land grants from 1516 and 1522.",
+     "fr": "Le nom de Las Galletas apparaît déjà dans des répartitions de terres de 1516 et 1522.",
+     "de": "Der Name Las Galletas taucht schon in Landzuteilungen von 1516 und 1522 auf.",
+     "it": "Il nome di Las Galletas compare già in assegnazioni di terre del 1516 e del 1522.",
+     "nl": "De naam Las Galletas staat al in landtoewijzingen van 1516 en 1522.",
+     "zh": "「拉斯加列塔斯」这个名字早在1516年和1522年的土地分配文书中就已出现。",
+     "zht": "「拉斯加列塔斯」這個名字早在1516年和1522年的土地分配文書中就已出現。",
+     "bg": "Името Лас Гайетас се появява още в разпределения на земи от 1516 и 1522 г.",
+     "pl": "Nazwa Las Galletas pojawia się już w nadaniach ziemi z 1516 i 1522 roku.",
+     "ro": "Numele Las Galletas apare deja în împărțiri de pământ din 1516 și 1522."
+    },
+    "fuentes": [
+     {
+      "nombre": "Tenerife Weekly (de El Día), «Canary Names: The “Small Cove”…» (14-09-2025)",
+      "url": "https://tenerifeweekly.com/2025/09/14/canary-names-the-small-cove-that-inspired-one-of-tenerifes-most-touristic-areas"
+     }
+    ]
+   },
+   {
+    "texto": {
+     "es": "Nadie sabe seguro de dónde viene.",
+     "en": "No one knows for sure where it comes from.",
+     "fr": "Personne ne sait avec certitude d’où il vient.",
+     "de": "Niemand weiß sicher, woher er kommt.",
+     "it": "Nessuno sa con certezza da dove venga.",
+     "nl": "Niemand weet zeker waar hij vandaan komt.",
+     "zh": "没有人确切知道它从何而来。",
+     "zht": "沒有人確切知道它從何而來。",
+     "bg": "Никой не знае със сигурност откъде идва.",
+     "pl": "Nikt nie wie na pewno, skąd się wzięła.",
+     "ro": "Nimeni nu știe sigur de unde vine."
+    },
+    "fuentes": [
+     {
+      "nombre": "Tenerife Weekly (de El Día), «Canary Names: The “Small Cove”…» (14-09-2025)",
+      "url": "https://tenerifeweekly.com/2025/09/14/canary-names-the-small-cove-that-inspired-one-of-tenerifes-most-touristic-areas"
+     }
+    ]
+   },
+   {
+    "texto": {
+     "es": "Para la Academia Canaria de la Lengua, lo más probable es que venga del portugués «calheta», una cala pequeña. Ningún documento lo une a las galletas de los barcos.",
+     "en": "For the Canarian Academy of Language, it most likely comes from the Portuguese “calheta”, a small cove. No document links it to ship’s biscuits, “galletas” in Spanish.",
+     "fr": "Pour l’Académie canarienne de la langue, il vient très probablement du portugais «calheta», une petite crique. Aucun document ne le relie aux biscuits de mer, «galletas» en espagnol.",
+     "de": "Für die Kanarische Sprachakademie kommt er höchstwahrscheinlich vom portugiesischen „calheta“, einer kleinen Bucht. Kein Dokument verbindet ihn mit dem Schiffszwieback, auf Spanisch „galletas“.",
+     "it": "Per l’Accademia canaria della lingua, con ogni probabilità viene dal portoghese «calheta», una piccola cala. Nessun documento lo collega alle gallette dei marinai, «galletas» in spagnolo.",
+     "nl": "Volgens de Canarische Taalacademie komt hij waarschijnlijk van het Portugese ‘calheta’, een kleine inham. Geen enkel document verbindt hem met scheepsbeschuit, in het Spaans ‘galletas’.",
+     "zh": "加那利语言学院认为，它很可能来自葡萄牙语的「calheta」，意思是小海湾。没有任何文献把它和船上的饼干（西班牙语叫「galletas」）联系起来。",
+     "zht": "加那利語言學院認為，它很可能來自葡萄牙語的「calheta」，意思是小海灣。沒有任何文獻把它和船上的餅乾（西班牙語叫「galletas」）聯繫起來。",
+     "bg": "Според Канарската академия за езика най-вероятно идва от португалското „калета“ — малък залив. Никой документ не го свързва с корабните галети, на испански „гайетас“.",
+     "pl": "Według Kanaryjskiej Akademii Języka najpewniej pochodzi od portugalskiego „calheta”, czyli małej zatoczki. Żaden dokument nie łączy jej z sucharami okrętowymi, po hiszpańsku „galletas”.",
+     "ro": "Pentru Academia Canariană a Limbii, cel mai probabil vine din portughezul „calheta”, un golfuleț. Niciun document nu-l leagă de pesmeții corăbierilor, „galletas” în spaniolă."
+    },
+    "fuentes": [
+     {
+      "nombre": "Tenerife Weekly (de El Día), «Canary Names: The “Small Cove”…» (14-09-2025)",
+      "url": "https://tenerifeweekly.com/2025/09/14/canary-names-the-small-cove-that-inspired-one-of-tenerifes-most-touristic-areas"
+     }
+    ]
+   },
+   {
+    "texto": {
+     "es": "A su lado nació Ten-Bel, de «Tenerife» y «Bélgica»: la primera urbanización turística del sur.",
+     "en": "Next to it, Ten-Bel was born, from “Tenerife” and “Bélgica” (Belgium): the first holiday resort in the south.",
+     "fr": "À côté naquit Ten-Bel, de «Tenerife» et «Bélgica» (Belgique) : le premier lotissement touristique du sud.",
+     "de": "Daneben entstand Ten-Bel, aus „Tenerife“ und „Bélgica“ (Belgien): die erste Urlaubssiedlung des Südens.",
+     "it": "Accanto nacque Ten-Bel, da «Tenerife» e «Bélgica» (Belgio): il primo villaggio turistico del sud.",
+     "nl": "Ernaast ontstond Ten-Bel, van ‘Tenerife’ en ‘Bélgica’ (België): het eerste vakantieoord van het zuiden.",
+     "zh": "旁边诞生了「Ten-Bel」，名字取自「特内里费」和「比利时」：这是南部第一个旅游住宅区。",
+     "zht": "旁邊誕生了「Ten-Bel」，名字取自「特內里費」和「比利時」：這是南部第一個旅遊住宅區。",
+     "bg": "До него възникнал Тен-Бел, от „Тенерифе“ и „Белхика“ (Белгия): първият туристически комплекс на юга.",
+     "pl": "Obok powstało Ten-Bel, od „Tenerife” i „Bélgica” (Belgia): pierwsze osiedle turystyczne na południu.",
+     "ro": "Alături a apărut Ten-Bel, de la „Tenerife” și „Bélgica” (Belgia): primul complex turistic din sud."
+    },
+    "fuentes": [
+     {
+      "nombre": "Diario de Avisos, J. C. Mateu, «Ten-Bel, el paraíso olvidado que busca renacer» (14-05-2023)",
+      "url": "https://diariodeavisos.elespanol.com/2023/05/ten-bel-paraiso-olvidado-busca-renacer/"
+     },
+     {
+      "nombre": "Diario de Avisos, Nacho Martín, «El ‘milagro’ para promocionar el Sur cumple 50 años» (22-01-2024)",
+      "url": "https://diariodeavisos.elespanol.com/2024/01/el-milagro-para-promocionar-el-sur-cumple-50-anos/"
+     }
+    ]
+   }
+  ],
+  "pensar": {
+   "es": "Busque en la foto la pequeña cala del pueblo. ¿Le parece que el nombre le viene bien?",
+   "en": "Find the village’s little cove in the photo. Do you think the name suits it?",
+   "fr": "Cherchez sur la photo la petite crique du village. Le nom lui va-t-il bien, selon vous ?",
+   "de": "Suchen Sie auf dem Foto die kleine Bucht des Ortes. Passt der Name Ihrer Meinung nach?",
+   "it": "Cerchi nella foto la piccola cala del paese. Le sembra che il nome le stia bene?",
+   "nl": "Zoek op de foto de kleine inham van het dorp. Past de naam er volgens u bij?",
+   "zh": "在照片里找找村子的小海湾。您觉得这个名字合适吗？",
+   "zht": "在照片裡找找村子的小海灣。您覺得這個名字合適嗎？",
+   "bg": "Потърсете на снимката малкия залив на селото. Подхожда ли му според вас името?",
+   "pl": "Warto poszukać na zdjęciu małej zatoczki miasteczka. Czy nazwa do niej pasuje?",
+   "ro": "Căutați în fotografie golfulețul satului. Vi se pare că numele i se potrivește?"
+  },
+  "estado": "leída en sus fuentes",
+  "leida": "2026-12-04",
+  "en_el_prototipo": false,
+  "pensar_estado": "propuesta: Jerome la ve antes de integrarla (B8, apartado 2)",
+  "idiomas": "traducida por el chat a mano el 4-12-2026; sin leer por un nativo (IDIOMAS.md)",
+  "notas": "Lo de la Academia Canaria de la Lengua llega por El Día (traducido por Tenerife Weekly); el texto de la Academia no se ha leído directamente."
+ },
+ "preparado": "2026-12-04"
+}

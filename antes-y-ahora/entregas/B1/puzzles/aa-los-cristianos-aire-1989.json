@@ -1,0 +1,156 @@
+{
+ "id": "aa-los-cristianos-aire-1989",
+ "bloque": "B1",
+ "municipio": "Arona",
+ "ine": "38006",
+ "nucleo": "Los Cristianos",
+ "ficha_app": "nucleo-los-cristianos",
+ "coordenadas": [
+  28.0489,
+  -16.7116
+ ],
+ "tipo": "aire",
+ "antigua": {
+  "fuente": "CNIG, Fototeca Digital",
+  "autorizacion": "../../../fotos-autorizaciones/README.md (1.1)",
+  "vuelo": "Costas",
+  "año": 1989,
+  "fotograma": "/Vuelos_Historicos/vuelo89/1102/0110200186904.ecw y /Vuelos_Historicos/vuelo89/1102/0110200186906.ecw",
+  "visor": "https://fototeca.cnig.es/fototeca?center=-1860326.8,3255140.4&zoom=15&srs=EPSG:3857",
+  "licencia": "CC BY 4.0",
+  "licencia_texto": "Uso libre citando la procedencia (CNIG, correo del 3-12-2026)",
+  "credito": null,
+  "credito_leido": "por leer en scne.es/productos.php al bajarlo: vuelo de Costas",
+  "original": null,
+  "fichero": null,
+  "sha256": null,
+  "estado": "fotograma dado por el CNIG: falta bajarlo",
+  "nota": "El de Costas (1:5.000) es el más detallado. Son dos fotogramas: mirar cuál cubre el pueblo entero."
+ },
+ "hoy": {
+  "fuente": "CNIG, PNOA",
+  "año": 2024,
+  "visor": "https://fototeca.cnig.es/fototeca?center=-1860326.8,3255140.4&zoom=15&srs=EPSG:3857",
+  "licencia": "CC BY 4.0",
+  "credito": {
+   "es": "Obra derivada de PNOA 2024 CC-BY 4.0 scne.es",
+   "en": "Obra derivada de PNOA 2024 CC-BY 4.0 scne.es",
+   "fr": "Obra derivada de PNOA 2024 CC-BY 4.0 scne.es",
+   "de": "Obra derivada de PNOA 2024 CC-BY 4.0 scne.es",
+   "it": "Obra derivada de PNOA 2024 CC-BY 4.0 scne.es",
+   "nl": "Obra derivada de PNOA 2024 CC-BY 4.0 scne.es",
+   "zh": "Obra derivada de PNOA 2024 CC-BY 4.0 scne.es",
+   "zht": "Obra derivada de PNOA 2024 CC-BY 4.0 scne.es",
+   "bg": "Obra derivada de PNOA 2024 CC-BY 4.0 scne.es",
+   "pl": "Obra derivada de PNOA 2024 CC-BY 4.0 scne.es",
+   "ro": "Obra derivada de PNOA 2024 CC-BY 4.0 scne.es"
+  },
+  "credito_leido": "captura del CNIG del 3-12-2026",
+  "original": null,
+  "fichero": null,
+  "sha256": null,
+  "estado": "falta bajar el PNOA 2024 con el mismo encuadre que la antigua"
+ },
+ "historia": {
+  "id": "h-caserio-ciudad",
+  "clase": "hecho",
+  "titulo": {
+   "es": "De caserío a ciudad",
+   "en": "From hamlet to town",
+   "fr": "Du hameau à la ville",
+   "de": "Vom Weiler zur Stadt",
+   "it": "Da borgo a città",
+   "nl": "Van gehucht tot stad",
+   "zh": "从小村落到城镇",
+   "zht": "從小村落到城鎮",
+   "bg": "От махала до град",
+   "pl": "Od przysiółka do miasta",
+   "ro": "De la cătun la oraș"
+  },
+  "partes": [
+   {
+    "texto": {
+     "es": "En la década de 1860, Los Cristianos era un caserío de Arona: tres casas de una planta, una de dos y una choza.",
+     "en": "In the 1860s, Los Cristianos was a hamlet of Arona: three one-storey houses, a two-storey house and a hut.",
+     "fr": "Dans les années 1860, Los Cristianos était un hameau d’Arona : trois maisons de plain-pied, une à étage et une cabane.",
+     "de": "In den 1860er-Jahren war Los Cristianos ein Weiler von Arona: drei einstöckige Häuser, ein zweistöckiges und eine Hütte.",
+     "it": "Negli anni Sessanta dell’Ottocento, Los Cristianos era un borgo di Arona: tre case a un piano, una a due piani e una capanna.",
+     "nl": "Rond 1860 was Los Cristianos een gehucht van Arona: drie huizen van één verdieping, één van twee en een hut.",
+     "zh": "19世纪60年代，洛斯克里斯蒂亚诺斯还是阿罗纳的一个小村落：三栋平房、一栋两层的房子和一间小屋。",
+     "zht": "19世紀60年代，洛斯克里斯蒂亞諾斯還是阿羅納的一個小村落：三棟平房、一棟兩層的房子和一間小屋。",
+     "bg": "През 60-те години на XIX век Лос Кристианос бил махала на Арона: три едноетажни къщи, една двуетажна и една колиба.",
+     "pl": "W latach 60. XIX wieku Los Cristianos było przysiółkiem Arony: trzy parterowe domy, jeden piętrowy i chata.",
+     "ro": "În anii 1860, Los Cristianos era un cătun al Aronei: trei case cu un nivel, una cu două și o colibă."
+    },
+    "fuentes": [
+     {
+      "nombre": "Wikipedia (en), Los Cristianos (cita a Pedro de Olive)",
+      "url": "https://en.wikipedia.org/wiki/Los_Cristianos"
+     }
+    ]
+   },
+   {
+    "texto": {
+     "es": "En 2017 ya vivían aquí 21.235 personas.",
+     "en": "By 2017, 21,235 people lived here.",
+     "fr": "En 2017, 21 235 personnes y vivaient déjà.",
+     "de": "2017 lebten hier bereits 21.235 Menschen.",
+     "it": "Nel 2017 qui vivevano già 21.235 persone.",
+     "nl": "In 2017 woonden hier al 21.235 mensen.",
+     "zh": "到2017年，这里已有21235人居住。",
+     "zht": "到2017年，這裡已有21235人居住。",
+     "bg": "През 2017 г. тук вече живеели 21 235 души.",
+     "pl": "W 2017 roku mieszkało tu już 21 235 osób.",
+     "ro": "În 2017 locuiau deja aici 21.235 de oameni."
+    },
+    "fuentes": [
+     {
+      "nombre": "Wikipedia (en), Los Cristianos (cita a Pedro de Olive)",
+      "url": "https://en.wikipedia.org/wiki/Los_Cristianos"
+     }
+    ]
+   },
+   {
+    "texto": {
+     "es": "Y hoy, el turismo es lo que más empleo da.",
+     "en": "And today, tourism is the biggest employer.",
+     "fr": "Et aujourd’hui, le tourisme est ce qui donne le plus d’emplois.",
+     "de": "Und heute schafft der Tourismus die meisten Arbeitsplätze.",
+     "it": "E oggi il turismo è ciò che dà più lavoro.",
+     "nl": "En vandaag zorgt het toerisme voor de meeste banen.",
+     "zh": "如今，旅游业是这里提供就业最多的行业。",
+     "zht": "如今，旅遊業是這裡提供就業最多的行業。",
+     "bg": "А днес туризмът дава най-много работа.",
+     "pl": "A dziś najwięcej pracy daje turystyka.",
+     "ro": "Iar azi, turismul este cel care oferă cele mai multe locuri de muncă."
+    },
+    "fuentes": [
+     {
+      "nombre": "Wikipedia (en), Los Cristianos (cita a Pedro de Olive)",
+      "url": "https://en.wikipedia.org/wiki/Los_Cristianos"
+     }
+    ]
+   }
+  ],
+  "pensar": {
+   "es": "En la foto antigua, ¿qué había donde hoy están los hoteles?",
+   "en": "In the old photo, what was there where the hotels stand today?",
+   "fr": "Sur la photo ancienne, qu’y avait-il là où se trouvent aujourd’hui les hôtels ?",
+   "de": "Was war auf dem alten Foto dort, wo heute die Hotels stehen?",
+   "it": "Nella foto antica, che cosa c’era dove oggi ci sono gli alberghi?",
+   "nl": "Wat stond er op de oude foto waar nu de hotels staan?",
+   "zh": "在老照片里，如今酒店所在的地方当时是什么？",
+   "zht": "在老照片裡，如今飯店所在的地方當時是什麼？",
+   "bg": "На старата снимка какво е имало там, където днес са хотелите?",
+   "pl": "Co było na starym zdjęciu tam, gdzie dziś stoją hotele?",
+   "ro": "În fotografia veche, ce era acolo unde azi sunt hotelurile?"
+  },
+  "estado": "leída en sus fuentes",
+  "leida": "2026-12-02",
+  "en_el_prototipo": true,
+  "pensar_estado": "propuesta: Jerome la ve antes de integrarla (B8, apartado 2)",
+  "idiomas": "traducida por el chat a mano el 4-12-2026; sin leer por un nativo (IDIOMAS.md)",
+  "notas": "Pendiente: la fuente primaria (el diccionario de Pedro de Olive, 1865) no se ha encontrado en línea el 4-12-2026."
+ },
+ "preparado": "2026-12-04"
+}

@@ -1,0 +1,85 @@
+{
+ "id": "aa-taganana-aire",
+ "bloque": "B2",
+ "municipio": "Santa Cruz de Tenerife",
+ "ine": "38038",
+ "nucleo": "Taganana",
+ "ficha_app": "nucleo-taganana",
+ "coordenadas": [
+  28.5606,
+  -16.2182
+ ],
+ "tipo": "aire",
+ "antigua": {
+  "fuente": "CNIG, Fototeca Digital",
+  "autorizacion": "../../../fotos-autorizaciones/README.md (1.1)",
+  "vuelo": "Interministerial",
+  "año": null,
+  "fotograma": null,
+  "visor": "https://fototeca.cnig.es/fototeca?center=-1805401.8,3319838.2&zoom=15&srs=EPSG:3857",
+  "licencia": "CC BY 4.0",
+  "licencia_texto": "Uso libre citando la procedencia (CNIG, correo del 3-12-2026)",
+  "credito": {
+   "es": "Obra derivada de VueloInterministerial 1976-1986 CC-BY 4.0 scne.es",
+   "en": "Obra derivada de VueloInterministerial 1976-1986 CC-BY 4.0 scne.es",
+   "fr": "Obra derivada de VueloInterministerial 1976-1986 CC-BY 4.0 scne.es",
+   "de": "Obra derivada de VueloInterministerial 1976-1986 CC-BY 4.0 scne.es",
+   "it": "Obra derivada de VueloInterministerial 1976-1986 CC-BY 4.0 scne.es",
+   "nl": "Obra derivada de VueloInterministerial 1976-1986 CC-BY 4.0 scne.es",
+   "zh": "Obra derivada de VueloInterministerial 1976-1986 CC-BY 4.0 scne.es",
+   "zht": "Obra derivada de VueloInterministerial 1976-1986 CC-BY 4.0 scne.es",
+   "bg": "Obra derivada de VueloInterministerial 1976-1986 CC-BY 4.0 scne.es",
+   "pl": "Obra derivada de VueloInterministerial 1976-1986 CC-BY 4.0 scne.es",
+   "ro": "Obra derivada de VueloInterministerial 1976-1986 CC-BY 4.0 scne.es"
+  },
+  "credito_leido": "captura del CNIG del 3-12-2026",
+  "original": null,
+  "fichero": null,
+  "sha256": null,
+  "estado": "falta elegir el fotograma en el visor y bajarlo",
+  "nota": "En la costa: mirar también el de Costas (1989)."
+ },
+ "hoy": {
+  "fuente": "CNIG, PNOA",
+  "año": 2024,
+  "visor": "https://fototeca.cnig.es/fototeca?center=-1805401.8,3319838.2&zoom=15&srs=EPSG:3857",
+  "licencia": "CC BY 4.0",
+  "credito": {
+   "es": "Obra derivada de PNOA 2024 CC-BY 4.0 scne.es",
+   "en": "Obra derivada de PNOA 2024 CC-BY 4.0 scne.es",
+   "fr": "Obra derivada de PNOA 2024 CC-BY 4.0 scne.es",
+   "de": "Obra derivada de PNOA 2024 CC-BY 4.0 scne.es",
+   "it": "Obra derivada de PNOA 2024 CC-BY 4.0 scne.es",
+   "nl": "Obra derivada de PNOA 2024 CC-BY 4.0 scne.es",
+   "zh": "Obra derivada de PNOA 2024 CC-BY 4.0 scne.es",
+   "zht": "Obra derivada de PNOA 2024 CC-BY 4.0 scne.es",
+   "bg": "Obra derivada de PNOA 2024 CC-BY 4.0 scne.es",
+   "pl": "Obra derivada de PNOA 2024 CC-BY 4.0 scne.es",
+   "ro": "Obra derivada de PNOA 2024 CC-BY 4.0 scne.es"
+  },
+  "credito_leido": "captura del CNIG del 3-12-2026",
+  "original": null,
+  "fichero": null,
+  "sha256": null,
+  "estado": "falta bajar el PNOA 2024 con el mismo encuadre que la antigua"
+ },
+ "historia": null,
+ "nota": "Historia por buscar. La postal 1789 «Camino de Taganana» está por mirar (B4).",
+ "pensar": {
+  "es": "Busque en la foto antigua dónde está hoy su hotel, su calle o su playa. ¿Qué había allí?",
+  "en": "Find in the old photo where your hotel, street or beach is today. What was there?",
+  "fr": "Cherchez sur la photo ancienne l’endroit où se trouvent aujourd’hui votre hôtel, votre rue ou votre plage. Qu’y avait-il ?",
+  "de": "Suchen Sie auf dem alten Foto, wo heute Ihr Hotel, Ihre Straße oder Ihr Strand liegt. Was war dort?",
+  "it": "Cerchi nella foto antica dove si trovano oggi il Suo albergo, la Sua via o la Sua spiaggia. Che cosa c’era lì?",
+  "nl": "Zoek op de oude foto waar nu uw hotel, uw straat of uw strand ligt. Wat stond daar?",
+  "zh": "在老照片里找找：今天您住的酒店、您的街道或您的海滩在什么位置？那里当时有什么？",
+  "zht": "在老照片裡找找：今天您住的飯店、您的街道或您的海灘在什麼位置？那裡當時有什麼？",
+  "bg": "Потърсете на старата снимка къде днес е вашият хотел, вашата улица или вашият плаж. Какво е имало там?",
+  "pl": "Warto poszukać na starym zdjęciu miejsca, gdzie dziś stoi hotel, biegnie ulica albo leży plaża. Co tam wtedy było?",
+  "ro": "Căutați în fotografia veche locul unde se află azi hotelul, strada sau plaja dumneavoastră. Ce era acolo?"
+ },
+ "pendiente": [
+  "Sin historia con fuente sólida todavía."
+ ],
+ "preparado": "2026-12-04"
+}

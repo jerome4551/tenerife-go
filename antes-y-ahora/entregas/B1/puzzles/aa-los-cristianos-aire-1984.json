@@ -1,0 +1,176 @@
+{
+ "id": "aa-los-cristianos-aire-1984",
+ "bloque": "B1",
+ "municipio": "Arona",
+ "ine": "38006",
+ "nucleo": "Los Cristianos",
+ "ficha_app": "nucleo-los-cristianos",
+ "coordenadas": [
+  28.0489,
+  -16.7116
+ ],
+ "tipo": "aire",
+ "antigua": {
+  "fuente": "CNIG, Fototeca Digital",
+  "autorizacion": "../../../fotos-autorizaciones/README.md (1.1)",
+  "vuelo": "Nacional",
+  "año": 1984,
+  "fotograma": "/Vuelos_Historicos/Vuelo_Nacional/HUSO_28/A-0005_1118-1124_00L_0005_cog.tif",
+  "visor": "https://fototeca.cnig.es/fototeca?center=-1860326.8,3255140.4&zoom=15&srs=EPSG:3857",
+  "licencia": "CC BY 4.0",
+  "licencia_texto": "Uso libre citando la procedencia (CNIG, correo del 3-12-2026)",
+  "credito": null,
+  "credito_leido": "por leer en scne.es/productos.php al bajarlo: vuelo Nacional",
+  "original": null,
+  "fichero": null,
+  "sha256": null,
+  "estado": "fotograma dado por el CNIG: falta bajarlo",
+  "nota": "Propuesta del chat: un «antes» más de Los Cristianos (lo decide Jerome)."
+ },
+ "hoy": {
+  "fuente": "CNIG, PNOA",
+  "año": 2024,
+  "visor": "https://fototeca.cnig.es/fototeca?center=-1860326.8,3255140.4&zoom=15&srs=EPSG:3857",
+  "licencia": "CC BY 4.0",
+  "credito": {
+   "es": "Obra derivada de PNOA 2024 CC-BY 4.0 scne.es",
+   "en": "Obra derivada de PNOA 2024 CC-BY 4.0 scne.es",
+   "fr": "Obra derivada de PNOA 2024 CC-BY 4.0 scne.es",
+   "de": "Obra derivada de PNOA 2024 CC-BY 4.0 scne.es",
+   "it": "Obra derivada de PNOA 2024 CC-BY 4.0 scne.es",
+   "nl": "Obra derivada de PNOA 2024 CC-BY 4.0 scne.es",
+   "zh": "Obra derivada de PNOA 2024 CC-BY 4.0 scne.es",
+   "zht": "Obra derivada de PNOA 2024 CC-BY 4.0 scne.es",
+   "bg": "Obra derivada de PNOA 2024 CC-BY 4.0 scne.es",
+   "pl": "Obra derivada de PNOA 2024 CC-BY 4.0 scne.es",
+   "ro": "Obra derivada de PNOA 2024 CC-BY 4.0 scne.es"
+  },
+  "credito_leido": "captura del CNIG del 3-12-2026",
+  "original": null,
+  "fichero": null,
+  "sha256": null,
+  "estado": "falta bajar el PNOA 2024 con el mismo encuadre que la antigua"
+ },
+ "historia": {
+  "id": "h-suecos",
+  "clase": "dato",
+  "titulo": {
+   "es": "Los suecos que vinieron al sol",
+   "en": "The Swedes who came for the sun",
+   "fr": "Les Suédois venus chercher le soleil",
+   "de": "Die Schweden, die der Sonne wegen kamen",
+   "it": "Gli svedesi venuti per il sole",
+   "nl": "De Zweden die voor de zon kwamen",
+   "zh": "为阳光而来的瑞典人",
+   "zht": "為陽光而來的瑞典人",
+   "bg": "Шведите, които дойдоха заради слънцето",
+   "pl": "Szwedzi, którzy przyjechali do słońca",
+   "ro": "Suedezii veniți după soare"
+  },
+  "partes": [
+   {
+    "texto": {
+     "es": "A finales de los años 50 llegaron a Los Cristianos los primeros suecos: personas en silla de ruedas que buscaban un clima suave.",
+     "en": "In the late 1950s the first Swedes came to Los Cristianos: wheelchair users looking for a mild climate.",
+     "fr": "À la fin des années 1950, les premiers Suédois arrivèrent à Los Cristianos : des personnes en fauteuil roulant qui cherchaient un climat doux.",
+     "de": "Ende der 1950er-Jahre kamen die ersten Schweden nach Los Cristianos: Menschen im Rollstuhl, die ein mildes Klima suchten.",
+     "it": "Alla fine degli anni Cinquanta arrivarono a Los Cristianos i primi svedesi: persone in sedia a rotelle che cercavano un clima mite.",
+     "nl": "Eind jaren vijftig kwamen de eerste Zweden naar Los Cristianos: mensen in een rolstoel die een zacht klimaat zochten.",
+     "zh": "20世纪50年代末，第一批瑞典人来到洛斯克里斯蒂亚诺斯：他们是坐轮椅的人，来寻找温和的气候。",
+     "zht": "20世紀50年代末，第一批瑞典人來到洛斯克里斯蒂亞諾斯：他們是坐輪椅的人，來尋找溫和的氣候。",
+     "bg": "В края на 50-те години в Лос Кристианос пристигнали първите шведи: хора в инвалидни колички, които търсели мек климат.",
+     "pl": "Pod koniec lat 50. do Los Cristianos przyjechali pierwsi Szwedzi: osoby na wózkach inwalidzkich szukające łagodnego klimatu.",
+     "ro": "La sfârșitul anilor ’50 au sosit la Los Cristianos primii suedezi: oameni în scaun cu rotile care căutau o climă blândă."
+    },
+    "fuentes": [
+     {
+      "nombre": "Svenska kyrkan Teneriffa, «Historia» (en sueco)",
+      "url": "https://www.svenskakyrkan.se/teneriffa/historia"
+     }
+    ]
+   },
+   {
+    "texto": {
+     "es": "Empezaron en una casa alquilada del pueblo, y en 1963 se terminó la Casa Sueca, con fisioterapia y terapia ocupacional.",
+     "en": "They started in a rented house in the village, and in 1963 the Casa Sueca was finished, with physiotherapy and occupational therapy.",
+     "fr": "Ils commencèrent dans une maison louée du village, et en 1963 la Casa Sueca fut achevée, avec kinésithérapie et ergothérapie.",
+     "de": "Sie begannen in einem gemieteten Haus im Dorf, und 1963 wurde die Casa Sueca fertig, mit Physiotherapie und Ergotherapie.",
+     "it": "Cominciarono in una casa in affitto del paese, e nel 1963 fu terminata la Casa Sueca, con fisioterapia e terapia occupazionale.",
+     "nl": "Ze begonnen in een gehuurd huis in het dorp, en in 1963 was de Casa Sueca klaar, met fysiotherapie en ergotherapie.",
+     "zh": "他们起初住在村里一栋租来的房子里；1963年，「瑞典之家」（Casa Sueca）落成，提供物理治疗和职业治疗。",
+     "zht": "他們起初住在村裡一棟租來的房子裡；1963年，「瑞典之家」（Casa Sueca）落成，提供物理治療和職能治療。",
+     "bg": "Започнали в наета къща в селото, а през 1963 г. била завършена Каса Суека, с физиотерапия и трудотерапия.",
+     "pl": "Zaczęli w wynajętym domu we wsi, a w 1963 roku ukończono Casa Sueca, z fizjoterapią i terapią zajęciową.",
+     "ro": "Au început într-o casă închiriată din sat, iar în 1963 a fost gata Casa Sueca, cu fizioterapie și terapie ocupațională."
+    },
+    "fuentes": [
+     {
+      "nombre": "Svenska kyrkan Teneriffa, «Historia» (en sueco)",
+      "url": "https://www.svenskakyrkan.se/teneriffa/historia"
+     }
+    ]
+   },
+   {
+    "texto": {
+     "es": "La iglesia sueca cuenta que con ellos empezó el turismo en esta parte de la isla.",
+     "en": "The Swedish church says that tourism in this part of the island began with them.",
+     "fr": "L’Église suédoise raconte que le tourisme commença avec eux dans cette partie de l’île.",
+     "de": "Die Schwedische Kirche erzählt, dass mit ihnen der Tourismus in diesem Teil der Insel begann.",
+     "it": "La Chiesa svedese racconta che con loro cominciò il turismo in questa parte dell’isola.",
+     "nl": "De Zweedse kerk vertelt dat met hen het toerisme in dit deel van het eiland begon.",
+     "zh": "瑞典教会说，这一带的旅游业就是从他们开始的。",
+     "zht": "瑞典教會說，這一帶的旅遊業就是從他們開始的。",
+     "bg": "Шведската църква разказва, че с тях започнал туризмът в тази част на острова.",
+     "pl": "Szwedzki Kościół podaje, że to od nich zaczęła się turystyka w tej części wyspy.",
+     "ro": "Biserica suedeză povestește că odată cu ei a început turismul în această parte a insulei."
+    },
+    "fuentes": [
+     {
+      "nombre": "Svenska kyrkan Teneriffa, «Historia» (en sueco)",
+      "url": "https://www.svenskakyrkan.se/teneriffa/historia"
+     }
+    ]
+   },
+   {
+    "texto": {
+     "es": "Hoy la Casa Sueca es una iglesia, en el paseo marítimo.",
+     "en": "Today the Casa Sueca is a church on the seafront promenade.",
+     "fr": "Aujourd’hui, la Casa Sueca est une église, sur la promenade du bord de mer.",
+     "de": "Heute ist die Casa Sueca eine Kirche an der Strandpromenade.",
+     "it": "Oggi la Casa Sueca è una chiesa, sul lungomare.",
+     "nl": "Vandaag is de Casa Sueca een kerk aan de boulevard.",
+     "zh": "如今，「瑞典之家」是一座教堂，就在海滨步道旁。",
+     "zht": "如今，「瑞典之家」是一座教堂，就在海濱步道旁。",
+     "bg": "Днес Каса Суека е църква на крайбрежната алея.",
+     "pl": "Dziś Casa Sueca jest kościołem przy nadmorskiej promenadzie.",
+     "ro": "Astăzi, Casa Sueca este o biserică, pe promenada de pe malul mării."
+    },
+    "fuentes": [
+     {
+      "nombre": "Svenska kyrkan Teneriffa, «Bilder från kyrkan» (en sueco)",
+      "url": "https://www.svenskakyrkan.se/teneriffa/bilder-pa-kyrkan"
+     }
+    ]
+   }
+  ],
+  "pensar": {
+   "es": "Para alguien de Suecia, ¿qué tendría de especial un invierno aquí?",
+   "en": "For someone from Sweden, what would be special about a winter here?",
+   "fr": "Pour quelqu’un venu de Suède, qu’aurait de spécial un hiver ici ?",
+   "de": "Was wäre für jemanden aus Schweden an einem Winter hier besonders?",
+   "it": "Per qualcuno della Svezia, che cosa avrebbe di speciale un inverno qui?",
+   "nl": "Wat zou er voor iemand uit Zweden bijzonder zijn aan een winter hier?",
+   "zh": "对一个瑞典人来说，在这里过冬有什么特别之处？",
+   "zht": "對一個瑞典人來說，在這裡過冬有什麼特別之處？",
+   "bg": "За човек от Швеция какво би било особеното в една зима тук?",
+   "pl": "Co dla kogoś ze Szwecji byłoby wyjątkowego w zimie spędzonej tutaj?",
+   "ro": "Pentru cineva din Suedia, ce ar avea special o iarnă aici?"
+  },
+  "estado": "leída en sus fuentes",
+  "leida": "2026-12-04",
+  "en_el_prototipo": false,
+  "pensar_estado": "propuesta: Jerome la ve antes de integrarla (B8, apartado 2)",
+  "idiomas": "traducida por el chat a mano el 4-12-2026; sin leer por un nativo (IDIOMAS.md)"
+ },
+ "preparado": "2026-12-04"
+}

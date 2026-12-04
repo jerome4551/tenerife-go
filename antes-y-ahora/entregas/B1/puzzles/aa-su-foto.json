@@ -1,0 +1,282 @@
+{
+ "id": "aa-su-foto",
+ "bloque": "B1",
+ "tipo": "su-foto",
+ "como": "El jugador hace o elige una foto; se corta en piezas en el móvil y no sale de él. Si está cerca de un sitio con historia, se le cuenta.",
+ "zonas": [
+  {
+   "nombre": "Los Cristianos",
+   "centro": [
+    28.0489,
+    -16.7116
+   ],
+   "radio_m": 1500,
+   "historia": {
+    "id": "h-nombre-los-cristianos",
+    "clase": "hecho",
+    "titulo": {
+     "es": "Por qué se llama Los Cristianos",
+     "en": "Why it is called Los Cristianos",
+     "fr": "Pourquoi on l’appelle Los Cristianos",
+     "de": "Warum es Los Cristianos heißt",
+     "it": "Perché si chiama Los Cristianos",
+     "nl": "Waarom het Los Cristianos heet",
+     "zh": "洛斯克里斯蒂亚诺斯名字的由来",
+     "zht": "洛斯克里斯蒂亞諾斯名字的由來",
+     "bg": "Защо се казва Лос Кристианос",
+     "pl": "Skąd nazwa Los Cristianos",
+     "ro": "De ce se numește Los Cristianos"
+    },
+    "partes": [
+     {
+      "texto": {
+       "es": "Los guanches llamaban «cristianos» a los conquistadores.",
+       "en": "The Guanches called the conquerors “Christians”.",
+       "fr": "Les Guanches appelaient les conquérants «chrétiens».",
+       "de": "Die Guanchen nannten die Eroberer „Christen“.",
+       "it": "I guanci chiamavano «cristiani» i conquistatori.",
+       "nl": "De Guanchen noemden de veroveraars ‘christenen’.",
+       "zh": "关切人把征服者称为「基督徒」。",
+       "zht": "關切人把征服者稱為「基督徒」。",
+       "bg": "Гуанчите наричали завоевателите „християни“.",
+       "pl": "Guanczowie nazywali zdobywców „chrześcijanami”.",
+       "ro": "Guanșii îi numeau pe cuceritori „creștini”."
+      },
+      "fuentes": [
+       {
+        "nombre": "Diario de Avisos, «Orígenes de toponimia canaria» (2018)",
+        "url": "https://diariodeavisos.elespanol.com/2018/06/origenes-de-toponimia-canaria-2/"
+       }
+      ]
+     },
+     {
+      "texto": {
+       "es": "Por esta costa desembarcaron los cristianos, al mando del capitán Grimón, para sofocar una rebelión en las Mesas de Guaza.",
+       "en": "The Christians landed on this coast, led by Captain Grimón, to put down a rebellion in the Mesas de Guaza.",
+       "fr": "Les chrétiens débarquèrent sur cette côte, sous les ordres du capitaine Grimón, pour réprimer une rébellion dans les Mesas de Guaza.",
+       "de": "An dieser Küste landeten die Christen unter Hauptmann Grimón, um einen Aufstand in den Mesas de Guaza niederzuschlagen.",
+       "it": "Su questa costa sbarcarono i cristiani, al comando del capitano Grimón, per sedare una ribellione nelle Mesas de Guaza.",
+       "nl": "Aan deze kust gingen de christenen aan land, onder leiding van kapitein Grimón, om een opstand in de Mesas de Guaza neer te slaan.",
+       "zh": "基督徒在格里蒙上尉的率领下，从这片海岸登陆，去平定瓜萨台地（Mesas de Guaza）的一场叛乱。",
+       "zht": "基督徒在格里蒙上尉的率領下，從這片海岸登陸，去平定瓜薩台地（Mesas de Guaza）的一場叛亂。",
+       "bg": "На този бряг слизат християните, водени от капитан Гримон, за да потушат бунт в Месас де Гуаса.",
+       "pl": "Na tym wybrzeżu wylądowali chrześcijanie pod wodzą kapitana Grimóna, by stłumić bunt w Mesas de Guaza.",
+       "ro": "Pe această coastă au debarcat creștinii, conduși de căpitanul Grimón, ca să înăbușe o răscoală în Mesas de Guaza."
+      },
+      "fuentes": [
+       {
+        "nombre": "Diario de Avisos, «Orígenes de toponimia canaria» (2018)",
+        "url": "https://diariodeavisos.elespanol.com/2018/06/origenes-de-toponimia-canaria-2/"
+       }
+      ]
+     },
+     {
+      "texto": {
+       "es": "Y el lugar del desembarco se quedó con ese nombre: Los Cristianos.",
+       "en": "And the landing place kept that name: Los Cristianos, “the Christians”.",
+       "fr": "Et le lieu du débarquement garda ce nom : Los Cristianos, «les chrétiens».",
+       "de": "Und der Landeplatz behielt diesen Namen: Los Cristianos, „die Christen“.",
+       "it": "E il luogo dello sbarco prese quel nome: Los Cristianos, «i cristiani».",
+       "nl": "En de plek van de landing hield die naam: Los Cristianos, ‘de christenen’.",
+       "zh": "登陆的地方从此就叫这个名字：洛斯克里斯蒂亚诺斯，意思是「基督徒们」。",
+       "zht": "登陸的地方從此就叫這個名字：洛斯克里斯蒂亞諾斯，意思是「基督徒們」。",
+       "bg": "И мястото на слизането запазва това име: Лос Кристианос, „християните“.",
+       "pl": "A miejsce lądowania zachowało tę nazwę: Los Cristianos, czyli „chrześcijanie”.",
+       "ro": "Iar locul debarcării a rămas cu acest nume: Los Cristianos, „creștinii”."
+      },
+      "fuentes": [
+       {
+        "nombre": "Diario de Avisos, «Orígenes de toponimia canaria» (2018)",
+        "url": "https://diariodeavisos.elespanol.com/2018/06/origenes-de-toponimia-canaria-2/"
+       }
+      ]
+     },
+     {
+      "texto": {
+       "es": "La montaña de Los Cristianos tenía nombre guanche: Chajofé, según Bethencourt Alfonso.",
+       "en": "The mountain of Los Cristianos had a Guanche name: Chajofé, according to Bethencourt Alfonso.",
+       "fr": "La montagne de Los Cristianos avait un nom guanche : Chajofé, selon Bethencourt Alfonso.",
+       "de": "Der Berg von Los Cristianos hatte einen Guanchen-Namen: Chajofé, laut Bethencourt Alfonso.",
+       "it": "La montagna di Los Cristianos aveva un nome guancio: Chajofé, secondo Bethencourt Alfonso.",
+       "nl": "De berg van Los Cristianos had een Guanche-naam: Chajofé, volgens Bethencourt Alfonso.",
+       "zh": "据贝当古·阿方索（Bethencourt Alfonso）记载，洛斯克里斯蒂亚诺斯的那座山有个关切语名字：查霍费（Chajofé）。",
+       "zht": "據貝當古·阿方索（Bethencourt Alfonso）記載，洛斯克里斯蒂亞諾斯的那座山有個關切語名字：查霍費（Chajofé）。",
+       "bg": "Планината на Лос Кристианос имала гуанчско име: Чахофе, според Бетанкур Алфонсо.",
+       "pl": "Góra Los Cristianos miała nazwę w języku guanczów: Chajofé, według Bethencourta Alfonsa.",
+       "ro": "Muntele din Los Cristianos avea un nume guanș: Chajofé, după Bethencourt Alfonso."
+      },
+      "fuentes": [
+       {
+        "nombre": "Guanchismos (ULPGC)",
+        "url": "https://guanchismos.ulpgc.es/item/15061"
+       }
+      ]
+     }
+    ],
+    "pensar": {
+     "es": "Mire la playa: ¿por qué cree que alguien elegiría este sitio para desembarcar?",
+     "en": "Look at the beach: why do you think someone would choose this spot to land?",
+     "fr": "Regardez la plage : pourquoi, à votre avis, choisir cet endroit pour débarquer ?",
+     "de": "Sehen Sie sich den Strand an: Warum würde man wohl gerade hier an Land gehen?",
+     "it": "Guardi la spiaggia: perché crede che qualcuno sceglierebbe questo posto per sbarcare?",
+     "nl": "Kijk naar het strand: waarom zou iemand juist hier aan land gaan, denkt u?",
+     "zh": "看看这片海滩：您觉得为什么有人会选这里登陆？",
+     "zht": "看看這片海灘：您覺得為什麼有人會選這裡登陸？",
+     "bg": "Погледнете плажа: защо според вас някой би избрал това място, за да слезе на брега?",
+     "pl": "Warto spojrzeć na plażę: dlaczego ktoś miałby wybrać właśnie to miejsce na lądowanie?",
+     "ro": "Priviți plaja: de ce credeți că cineva ar alege acest loc ca să debarce?"
+    },
+    "estado": "leída en sus fuentes",
+    "leida": "2026-12-02",
+    "en_el_prototipo": true,
+    "pensar_estado": "propuesta: Jerome la ve antes de integrarla (B8, apartado 2)",
+    "idiomas": "traducida por el chat a mano el 4-12-2026; sin leer por un nativo (IDIOMAS.md)"
+   }
+  },
+  {
+   "nombre": "El Teide",
+   "centro": [
+    28.2724,
+    -16.6425
+   ],
+   "radio_m": 9000,
+   "historia": {
+    "id": "h-guayota",
+    "clase": "leyenda",
+    "titulo": {
+     "es": "Guayota, el demonio del Teide",
+     "en": "Guayota, the demon of Teide",
+     "fr": "Guayota, le démon du Teide",
+     "de": "Guayota, der Dämon des Teide",
+     "it": "Guayota, il demone del Teide",
+     "nl": "Guayota, de demon van de Teide",
+     "zh": "瓜约塔：泰德峰的恶魔",
+     "zht": "瓜約塔：泰德峰的惡魔",
+     "bg": "Гуайота, демонът на Тейде",
+     "pl": "Guayota, demon Teide",
+     "ro": "Guayota, demonul din Teide"
+    },
+    "partes": [
+     {
+      "texto": {
+       "es": "Los guanches llamaban al Teide Echeyde, que quiere decir «morada de Guayota, el Maligno».",
+       "en": "The Guanches called Teide Echeyde, which means “home of Guayota, the Evil One”.",
+       "fr": "Les Guanches appelaient le Teide Echeyde, ce qui veut dire «demeure de Guayota, le Malin».",
+       "de": "Die Guanchen nannten den Teide Echeyde, das heißt „Wohnstatt Guayotas, des Bösen“.",
+       "it": "I guanci chiamavano il Teide Echeyde, che significa «dimora di Guayota, il Maligno».",
+       "nl": "De Guanchen noemden de Teide Echeyde, wat ‘woonplaats van Guayota, de Boze’ betekent.",
+       "zh": "关切人把泰德峰叫作「埃切伊德」（Echeyde），意思是「恶神瓜约塔的居所」。",
+       "zht": "關切人把泰德峰叫作「埃切伊德」（Echeyde），意思是「惡神瓜約塔的居所」。",
+       "bg": "Гуанчите наричали Тейде Ечейде, което означава „обиталище на Гуайота, Злия“.",
+       "pl": "Guanczowie nazywali Teide Echeyde, co znaczy „siedziba Guayoty, Złego”.",
+       "ro": "Guanșii numeau vulcanul Teide Echeyde, adică „locuința lui Guayota, Cel Rău”."
+      },
+      "fuentes": [
+       {
+        "nombre": "Parque Nacional del Teide (MITECO), Historia",
+        "url": "https://www.miteco.gob.es/es/parques-nacionales-oapn/red-parques-nacionales/parques-nacionales/teide/historia.html"
+       }
+      ]
+     },
+     {
+      "texto": {
+       "es": "Cuenta la leyenda que un día Guayota raptó a Magec, el dios del Sol, y lo encerró dentro del volcán. La isla se quedó a oscuras.",
+       "en": "Legend has it that one day Guayota kidnapped Magec, the god of the Sun, and locked him inside the volcano. The island was left in darkness.",
+       "fr": "La légende raconte qu’un jour Guayota enleva Magec, le dieu du Soleil, et l’enferma dans le volcan. L’île resta dans le noir.",
+       "de": "Der Legende nach entführte Guayota eines Tages Magec, den Gott der Sonne, und sperrte ihn in den Vulkan. Die Insel lag im Dunkeln.",
+       "it": "Narra la leggenda che un giorno Guayota rapì Magec, il dio del Sole, e lo rinchiuse dentro il vulcano. L’isola rimase al buio.",
+       "nl": "Volgens de legende ontvoerde Guayota op een dag Magec, de zonnegod, en sloot hem op in de vulkaan. Het eiland bleef in het donker.",
+       "zh": "传说有一天，瓜约塔劫走了太阳神马格克（Magec），把他关进火山里。整座岛陷入一片黑暗。",
+       "zht": "傳說有一天，瓜約塔劫走了太陽神馬格克（Magec），把他關進火山裡。整座島陷入一片黑暗。",
+       "bg": "Според легендата един ден Гуайота отвлякъл Магек, бога на Слънцето, и го затворил във вулкана. Островът потънал в мрак.",
+       "pl": "Legenda głosi, że pewnego dnia Guayota porwał Mageca, boga Słońca, i zamknął go we wnętrzu wulkanu. Wyspa pogrążyła się w ciemności.",
+       "ro": "Legenda spune că într-o zi Guayota l-a răpit pe Magec, zeul Soarelui, și l-a închis în vulcan. Insula a rămas în întuneric."
+      },
+      "fuentes": [
+       {
+        "nombre": "Parque Nacional del Teide (MITECO), Historia",
+        "url": "https://www.miteco.gob.es/es/parques-nacionales-oapn/red-parques-nacionales/parques-nacionales/teide/historia.html"
+       }
+      ]
+     },
+     {
+      "texto": {
+       "es": "Los guanches rogaron a Achamán, el dios supremo del cielo. Él liberó al Sol y venció a Guayota.",
+       "en": "The Guanches prayed to Achamán, the supreme god of the sky. He freed the Sun and defeated Guayota.",
+       "fr": "Les Guanches implorèrent Achamán, le dieu suprême du ciel. Il libéra le Soleil et vainquit Guayota.",
+       "de": "Die Guanchen flehten Achamán an, den höchsten Gott des Himmels. Er befreite die Sonne und besiegte Guayota.",
+       "it": "I guanci pregarono Achamán, il dio supremo del cielo. Lui liberò il Sole e sconfisse Guayota.",
+       "nl": "De Guanchen smeekten Achamán, de oppergod van de hemel. Hij bevrijdde de zon en versloeg Guayota.",
+       "zh": "关切人向天上的至高神阿查曼（Achamán）祈求。他放出了太阳，打败了瓜约塔。",
+       "zht": "關切人向天上的至高神阿查曼（Achamán）祈求。他放出了太陽，打敗了瓜約塔。",
+       "bg": "Гуанчите се помолили на Ачаман, върховния бог на небето. Той освободил Слънцето и победил Гуайота.",
+       "pl": "Guanczowie błagali Achamána, najwyższego boga nieba. Uwolnił on Słońce i pokonał Guayotę.",
+       "ro": "Guanșii s-au rugat la Achamán, zeul suprem al cerului. El a eliberat Soarele și l-a învins pe Guayota."
+      },
+      "fuentes": [
+       {
+        "nombre": "Parque Nacional del Teide (MITECO), Historia",
+        "url": "https://www.miteco.gob.es/es/parques-nacionales-oapn/red-parques-nacionales/parques-nacionales/teide/historia.html"
+       }
+      ]
+     },
+     {
+      "texto": {
+       "es": "Y selló la boca del volcán con una enorme roca: el Pan de Azúcar, el cono de la cima del Teide.",
+       "en": "And he sealed the mouth of the volcano with a huge rock: the Pan de Azúcar, the cone at the top of Teide.",
+       "fr": "Et il scella la bouche du volcan avec un énorme rocher : le Pan de Azúcar, le cône au sommet du Teide.",
+       "de": "Und er verschloss den Schlund des Vulkans mit einem riesigen Felsen: dem Pan de Azúcar, dem Kegel auf dem Gipfel des Teide.",
+       "it": "E sigillò la bocca del vulcano con un’enorme roccia: il Pan de Azúcar, il cono sulla cima del Teide.",
+       "nl": "En hij sloot de mond van de vulkaan af met een enorme rots: de Pan de Azúcar, de kegel op de top van de Teide.",
+       "zh": "他还用一块巨石封住了火山口：那就是「糖面包」（Pan de Azúcar），泰德峰顶的那座火山锥。",
+       "zht": "他還用一塊巨石封住了火山口：那就是「糖麵包」（Pan de Azúcar），泰德峰頂的那座火山錐。",
+       "bg": "И запечатал устието на вулкана с огромна скала: Пан де Асукар, конуса на върха на Тейде.",
+       "pl": "I zamknął krater wulkanu ogromną skałą: to Pan de Azúcar, stożek na szczycie Teide.",
+       "ro": "Și a pecetluit gura vulcanului cu o stâncă uriașă: Pan de Azúcar, conul din vârful muntelui Teide."
+      },
+      "fuentes": [
+       {
+        "nombre": "Parque Nacional del Teide (MITECO), Historia",
+        "url": "https://www.miteco.gob.es/es/parques-nacionales-oapn/red-parques-nacionales/parques-nacionales/teide/historia.html"
+       }
+      ]
+     }
+    ],
+    "pensar": {
+     "es": "Mire la cima del Teide: ¿ve el Pan de Azúcar del que habla la leyenda?",
+     "en": "Look at the top of Teide: can you see the Pan de Azúcar the legend talks about?",
+     "fr": "Regardez le sommet du Teide : voyez-vous le Pan de Azúcar dont parle la légende ?",
+     "de": "Schauen Sie auf den Gipfel des Teide: Sehen Sie den Pan de Azúcar, von dem die Legende erzählt?",
+     "it": "Guardi la cima del Teide: vede il Pan de Azúcar di cui parla la leggenda?",
+     "nl": "Kijk naar de top van de Teide: ziet u de Pan de Azúcar waar de legende over vertelt?",
+     "zh": "看看泰德峰顶：您能看到传说里的「糖面包」吗？",
+     "zht": "看看泰德峰頂：您能看到傳說裡的「糖麵包」嗎？",
+     "bg": "Погледнете върха на Тейде: виждате ли Пан де Асукар, за който разказва легендата?",
+     "pl": "Warto spojrzeć na szczyt Teide: czy widać Pan de Azúcar, o którym mówi legenda?",
+     "ro": "Priviți vârful Teide: vedeți Pan de Azúcar, despre care vorbește legenda?"
+    },
+    "estado": "leída en sus fuentes",
+    "leida": "2026-12-02",
+    "en_el_prototipo": true,
+    "pensar_estado": "propuesta: Jerome la ve antes de integrarla (B8, apartado 2)",
+    "idiomas": "traducida por el chat a mano el 4-12-2026; sin leer por un nativo (IDIOMAS.md)",
+    "notas": "Respecto al prototipo, solo se añade «Cuenta la leyenda que» en la parte 2, para que se lea como leyenda."
+   }
+  }
+ ],
+ "sin_historia": {
+  "es": "Aún no tenemos la historia de este sitio.",
+  "en": "We don’t have this place’s story yet.",
+  "fr": "Nous n’avons pas encore l’histoire de ce lieu.",
+  "de": "Die Geschichte dieses Ortes haben wir noch nicht.",
+  "it": "Non abbiamo ancora la storia di questo luogo.",
+  "nl": "We hebben het verhaal van deze plek nog niet.",
+  "zh": "我们暂时还没有这个地方的故事。",
+  "zht": "我們暫時還沒有這個地方的故事。",
+  "bg": "Все още нямаме историята на това място.",
+  "pl": "Historii tego miejsca jeszcze nie mamy.",
+  "ro": "Încă nu avem povestea acestui loc."
+ },
+ "nota": "Cada historia de B3 a B6 puede servir aquí con las coordenadas de su ficha (B1, apartado 3).",
+ "preparado": "2026-12-04"
+}

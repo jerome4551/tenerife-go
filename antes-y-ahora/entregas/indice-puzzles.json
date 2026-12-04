@@ -1,0 +1,613 @@
+{
+ "preparado": "2026-12-04",
+ "puzzles": [
+  {
+   "id": "aa-los-cristianos-playa-hoy",
+   "bloque": "B1",
+   "tipo": "hoy",
+   "municipio": "Arona",
+   "nucleo": "Los Cristianos",
+   "historia": "h-nombre-los-cristianos",
+   "foto_lista": true
+  },
+  {
+   "id": "aa-los-cristianos-bahia-hoy",
+   "bloque": "B1",
+   "tipo": "hoy",
+   "municipio": "Arona",
+   "nucleo": "Los Cristianos",
+   "historia": "h-puerto-islas",
+   "foto_lista": true
+  },
+  {
+   "id": "aa-los-cristianos-cardones-hoy",
+   "bloque": "B1",
+   "tipo": "hoy",
+   "municipio": "Arona",
+   "nucleo": "Los Cristianos",
+   "historia": "h-cardones",
+   "foto_lista": true
+  },
+  {
+   "id": "aa-los-cristianos-aire-1982",
+   "bloque": "B1",
+   "tipo": "aire",
+   "municipio": "Arona",
+   "nucleo": "Los Cristianos",
+   "historia": "h-temporal-1979",
+   "foto_lista": false
+  },
+  {
+   "id": "aa-los-cristianos-aire-1984",
+   "bloque": "B1",
+   "tipo": "aire",
+   "municipio": "Arona",
+   "nucleo": "Los Cristianos",
+   "historia": "h-suecos",
+   "foto_lista": false
+  },
+  {
+   "id": "aa-los-cristianos-aire-1989",
+   "bloque": "B1",
+   "tipo": "aire",
+   "municipio": "Arona",
+   "nucleo": "Los Cristianos",
+   "historia": "h-caserio-ciudad",
+   "foto_lista": false
+  },
+  {
+   "id": "aa-los-cristianos-aire-2002",
+   "bloque": "B1",
+   "tipo": "aire",
+   "municipio": "Arona",
+   "nucleo": "Los Cristianos",
+   "historia": "h-piratas-1746",
+   "foto_lista": false
+  },
+  {
+   "id": "aa-las-americas-aire",
+   "bloque": "B1",
+   "tipo": "aire",
+   "municipio": "Arona",
+   "nucleo": "Playa de las Américas",
+   "historia": "h-despegue-sur",
+   "foto_lista": false
+  },
+  {
+   "id": "aa-las-galletas-aire",
+   "bloque": "B1",
+   "tipo": "aire",
+   "municipio": "Arona",
+   "nucleo": "Las Galletas",
+   "historia": "h-las-galletas",
+   "foto_lista": false
+  },
+  {
+   "id": "aa-arona-aire",
+   "bloque": "B1",
+   "tipo": "aire",
+   "municipio": "Arona",
+   "nucleo": null,
+   "historia": "h-los-cristianos-arona",
+   "foto_lista": false
+  },
+  {
+   "id": "aa-adeje-aire",
+   "bloque": "B2",
+   "tipo": "aire",
+   "municipio": "Adeje",
+   "nucleo": null,
+   "historia": "h-casa-fuerte",
+   "foto_lista": false
+  },
+  {
+   "id": "aa-arafo-aire",
+   "bloque": "B2",
+   "tipo": "aire",
+   "municipio": "Arafo",
+   "nucleo": null,
+   "historia": "h-arafo",
+   "foto_lista": false
+  },
+  {
+   "id": "aa-arico-aire",
+   "bloque": "B2",
+   "tipo": "aire",
+   "municipio": "Arico",
+   "nucleo": null,
+   "historia": "h-abades",
+   "foto_lista": false
+  },
+  {
+   "id": "aa-buenavista-aire",
+   "bloque": "B2",
+   "tipo": "aire",
+   "municipio": "Buenavista del Norte",
+   "nucleo": null,
+   "historia": "h-buenavista",
+   "foto_lista": false
+  },
+  {
+   "id": "aa-candelaria-aire",
+   "bloque": "B2",
+   "tipo": "aire",
+   "municipio": "Candelaria",
+   "nucleo": null,
+   "historia": "h-candelaria",
+   "foto_lista": false
+  },
+  {
+   "id": "aa-rosario-aire",
+   "bloque": "B2",
+   "tipo": "aire",
+   "municipio": "El Rosario",
+   "nucleo": null,
+   "historia": "h-rosario",
+   "foto_lista": false
+  },
+  {
+   "id": "aa-sauzal-aire",
+   "bloque": "B2",
+   "tipo": "aire",
+   "municipio": "El Sauzal",
+   "nucleo": null,
+   "historia": "h-sauzal",
+   "foto_lista": false
+  },
+  {
+   "id": "aa-tanque-aire",
+   "bloque": "B2",
+   "tipo": "aire",
+   "municipio": "El Tanque",
+   "nucleo": null,
+   "historia": "h-tanque",
+   "foto_lista": false
+  },
+  {
+   "id": "aa-fasnia-aire",
+   "bloque": "B2",
+   "tipo": "aire",
+   "municipio": "Fasnia",
+   "nucleo": null,
+   "historia": "h-fasnia",
+   "foto_lista": false
+  },
+  {
+   "id": "aa-garachico-aire",
+   "bloque": "B2",
+   "tipo": "aire",
+   "municipio": "Garachico",
+   "nucleo": null,
+   "historia": "h-garachico",
+   "foto_lista": false
+  },
+  {
+   "id": "aa-granadilla-aire",
+   "bloque": "B2",
+   "tipo": "aire",
+   "municipio": "Granadilla de Abona",
+   "nucleo": null,
+   "historia": "h-camellos",
+   "foto_lista": false
+  },
+  {
+   "id": "aa-guia-isora-aire",
+   "bloque": "B2",
+   "tipo": "aire",
+   "municipio": "Guía de Isora",
+   "nucleo": null,
+   "historia": "h-guia-isora",
+   "foto_lista": false
+  },
+  {
+   "id": "aa-guimar-aire",
+   "bloque": "B2",
+   "tipo": "aire",
+   "municipio": "Güímar",
+   "nucleo": null,
+   "historia": "h-piramides",
+   "foto_lista": false
+  },
+  {
+   "id": "aa-icod-aire",
+   "bloque": "B2",
+   "tipo": "aire",
+   "municipio": "Icod de los Vinos",
+   "nucleo": null,
+   "historia": "h-drago",
+   "foto_lista": false
+  },
+  {
+   "id": "aa-guancha-aire",
+   "bloque": "B2",
+   "tipo": "aire",
+   "municipio": "La Guancha",
+   "nucleo": null,
+   "historia": "h-guancha",
+   "foto_lista": false
+  },
+  {
+   "id": "aa-matanza-aire",
+   "bloque": "B2",
+   "tipo": "aire",
+   "municipio": "La Matanza de Acentejo",
+   "nucleo": null,
+   "historia": "h-matanza",
+   "foto_lista": false
+  },
+  {
+   "id": "aa-orotava-aire",
+   "bloque": "B2",
+   "tipo": "aire",
+   "municipio": "La Orotava",
+   "nucleo": null,
+   "historia": "h-humboldt",
+   "foto_lista": false
+  },
+  {
+   "id": "aa-victoria-aire",
+   "bloque": "B2",
+   "tipo": "aire",
+   "municipio": "La Victoria de Acentejo",
+   "nucleo": null,
+   "historia": "h-victoria",
+   "foto_lista": false
+  },
+  {
+   "id": "aa-realejos-aire",
+   "bloque": "B2",
+   "tipo": "aire",
+   "municipio": "Los Realejos",
+   "nucleo": null,
+   "historia": "h-realejos",
+   "foto_lista": false
+  },
+  {
+   "id": "aa-silos-aire",
+   "bloque": "B2",
+   "tipo": "aire",
+   "municipio": "Los Silos",
+   "nucleo": null,
+   "historia": "h-silos",
+   "foto_lista": false
+  },
+  {
+   "id": "aa-puerto-cruz-aire",
+   "bloque": "B2",
+   "tipo": "aire",
+   "municipio": "Puerto de la Cruz",
+   "nucleo": null,
+   "historia": "h-taoro",
+   "foto_lista": false
+  },
+  {
+   "id": "aa-laguna-aire",
+   "bloque": "B2",
+   "tipo": "aire",
+   "municipio": "San Cristóbal de La Laguna",
+   "nucleo": null,
+   "historia": "h-laguna",
+   "foto_lista": false
+  },
+  {
+   "id": "aa-san-juan-rambla-aire",
+   "bloque": "B2",
+   "tipo": "aire",
+   "municipio": "San Juan de la Rambla",
+   "nucleo": null,
+   "historia": "h-san-juan-rambla",
+   "foto_lista": false
+  },
+  {
+   "id": "aa-san-miguel-aire",
+   "bloque": "B2",
+   "tipo": "aire",
+   "municipio": "San Miguel de Abona",
+   "nucleo": null,
+   "historia": "h-san-miguel",
+   "foto_lista": false
+  },
+  {
+   "id": "aa-santa-cruz-aire",
+   "bloque": "B2",
+   "tipo": "aire",
+   "municipio": "Santa Cruz de Tenerife",
+   "nucleo": null,
+   "historia": "h-castillo",
+   "foto_lista": false
+  },
+  {
+   "id": "aa-santa-ursula-aire",
+   "bloque": "B2",
+   "tipo": "aire",
+   "municipio": "Santa Úrsula",
+   "nucleo": null,
+   "historia": null,
+   "foto_lista": false
+  },
+  {
+   "id": "aa-santiago-teide-aire",
+   "bloque": "B2",
+   "tipo": "aire",
+   "municipio": "Santiago del Teide",
+   "nucleo": null,
+   "historia": "h-chinyero",
+   "foto_lista": false
+  },
+  {
+   "id": "aa-tacoronte-aire",
+   "bloque": "B2",
+   "tipo": "aire",
+   "municipio": "Tacoronte",
+   "nucleo": null,
+   "historia": "h-tranvia",
+   "foto_lista": false
+  },
+  {
+   "id": "aa-tegueste-aire",
+   "bloque": "B2",
+   "tipo": "aire",
+   "municipio": "Tegueste",
+   "nucleo": null,
+   "historia": "h-tegueste",
+   "foto_lista": false
+  },
+  {
+   "id": "aa-vilaflor-aire",
+   "bloque": "B2",
+   "tipo": "aire",
+   "municipio": "Vilaflor de Chasna",
+   "nucleo": null,
+   "historia": "h-hermano-pedro",
+   "foto_lista": false
+  },
+  {
+   "id": "aa-el-medano-aire",
+   "bloque": "B2",
+   "tipo": "aire",
+   "municipio": "Granadilla de Abona",
+   "nucleo": "El Médano",
+   "historia": "h-camellos",
+   "foto_lista": false
+  },
+  {
+   "id": "aa-san-andres-aire",
+   "bloque": "B2",
+   "tipo": "aire",
+   "municipio": "Santa Cruz de Tenerife",
+   "nucleo": "San Andrés",
+   "historia": "h-san-andres",
+   "foto_lista": false
+  },
+  {
+   "id": "aa-taganana-aire",
+   "bloque": "B2",
+   "tipo": "aire",
+   "municipio": "Santa Cruz de Tenerife",
+   "nucleo": "Taganana",
+   "historia": null,
+   "foto_lista": false
+  },
+  {
+   "id": "aa-piramides-guimar-aire",
+   "bloque": "B2",
+   "tipo": "aire",
+   "municipio": "Güímar",
+   "nucleo": "Pirámides de Güímar",
+   "historia": "h-piramides",
+   "foto_lista": false
+  },
+  {
+   "id": "aa-puerto-taoro-1893",
+   "bloque": "B3",
+   "tipo": "antigua",
+   "municipio": "Puerto de la Cruz",
+   "nucleo": null,
+   "historia": "h-taoro",
+   "foto_lista": false
+  },
+  {
+   "id": "aa-puerto-botanico-1893",
+   "bloque": "B3",
+   "tipo": "antigua",
+   "municipio": "Puerto de la Cruz",
+   "nucleo": null,
+   "historia": "h-botanico",
+   "foto_lista": false
+  },
+  {
+   "id": "aa-puerto-martianez-1893",
+   "bloque": "B3",
+   "tipo": "antigua",
+   "municipio": "Puerto de la Cruz",
+   "nucleo": null,
+   "historia": "h-martianez",
+   "foto_lista": false
+  },
+  {
+   "id": "aa-puerto-san-telmo-1893",
+   "bloque": "B3",
+   "tipo": "antigua",
+   "municipio": "Puerto de la Cruz",
+   "nucleo": null,
+   "historia": "h-san-telmo",
+   "foto_lista": false
+  },
+  {
+   "id": "aa-orotava-valle-1890",
+   "bloque": "B3",
+   "tipo": "antigua",
+   "municipio": "La Orotava",
+   "nucleo": null,
+   "historia": "h-humboldt",
+   "foto_lista": false
+  },
+  {
+   "id": "aa-orotava-alfombra-1905",
+   "bloque": "B3",
+   "tipo": "antigua",
+   "municipio": "La Orotava",
+   "nucleo": null,
+   "historia": "h-alfombras",
+   "foto_lista": false
+  },
+  {
+   "id": "aa-teide-1900",
+   "bloque": "B3",
+   "tipo": "antigua",
+   "municipio": "La Orotava",
+   "nucleo": null,
+   "historia": "h-guayota",
+   "foto_lista": false
+  },
+  {
+   "id": "aa-realejos-1893",
+   "bloque": "B3",
+   "tipo": "antigua",
+   "municipio": "Los Realejos",
+   "nucleo": null,
+   "historia": "h-realejos",
+   "foto_lista": false
+  },
+  {
+   "id": "aa-matanza-teide-1893",
+   "bloque": "B3",
+   "tipo": "antigua",
+   "municipio": "La Matanza de Acentejo",
+   "nucleo": null,
+   "historia": "h-matanza",
+   "foto_lista": false
+  },
+  {
+   "id": "aa-tacoronte-tranvia-1915",
+   "bloque": "B3",
+   "tipo": "antigua",
+   "municipio": "Tacoronte",
+   "nucleo": null,
+   "historia": "h-tranvia",
+   "foto_lista": false
+  },
+  {
+   "id": "aa-santa-cruz-castillo-1868",
+   "bloque": "B4",
+   "tipo": "antigua",
+   "municipio": "Santa Cruz de Tenerife",
+   "nucleo": null,
+   "historia": "h-castillo",
+   "foto_lista": false
+  },
+  {
+   "id": "aa-santa-cruz-tigre-1925",
+   "bloque": "B4",
+   "tipo": "antigua",
+   "municipio": "Santa Cruz de Tenerife",
+   "nucleo": null,
+   "historia": "h-tigre",
+   "foto_lista": false
+  },
+  {
+   "id": "aa-santa-cruz-teatro-1866",
+   "bloque": "B4",
+   "tipo": "antigua",
+   "municipio": "Santa Cruz de Tenerife",
+   "nucleo": null,
+   "historia": "h-guimera",
+   "foto_lista": false
+  },
+  {
+   "id": "aa-santa-cruz-candelaria-1890",
+   "bloque": "B4",
+   "tipo": "antigua",
+   "municipio": "Santa Cruz de Tenerife",
+   "nucleo": null,
+   "historia": null,
+   "foto_lista": false
+  },
+  {
+   "id": "aa-san-andres-castillo-1895",
+   "bloque": "B4",
+   "tipo": "antigua",
+   "municipio": "Santa Cruz de Tenerife",
+   "nucleo": null,
+   "historia": "h-san-andres",
+   "foto_lista": false
+  },
+  {
+   "id": "aa-laguna-adelantado-1890",
+   "bloque": "B4",
+   "tipo": "antigua",
+   "municipio": "San Cristóbal de La Laguna",
+   "nucleo": null,
+   "historia": "h-laguna",
+   "foto_lista": false
+  },
+  {
+   "id": "aa-laguna-lercaro-1930",
+   "bloque": "B4",
+   "tipo": "antigua",
+   "municipio": "San Cristóbal de La Laguna",
+   "nucleo": null,
+   "historia": "h-lercaro",
+   "foto_lista": false
+  },
+  {
+   "id": "aa-icod-drago-1893",
+   "bloque": "B5",
+   "tipo": "antigua",
+   "municipio": "Icod de los Vinos",
+   "nucleo": null,
+   "historia": "h-drago",
+   "foto_lista": false
+  },
+  {
+   "id": "aa-garachico-roque-1893",
+   "bloque": "B5",
+   "tipo": "antigua",
+   "municipio": "Garachico",
+   "nucleo": null,
+   "historia": "h-garachico",
+   "foto_lista": false
+  },
+  {
+   "id": "aa-el-medano-1890",
+   "bloque": "B6",
+   "tipo": "antigua",
+   "municipio": "Granadilla de Abona",
+   "nucleo": null,
+   "historia": "h-camellos",
+   "foto_lista": false
+  },
+  {
+   "id": "aa-vilaflor-1914",
+   "bloque": "B6",
+   "tipo": "antigua",
+   "municipio": "Vilaflor de Chasna",
+   "nucleo": null,
+   "historia": "h-hermano-pedro",
+   "foto_lista": false
+  },
+  {
+   "id": "aa-arico-iglesia-1905",
+   "bloque": "B6",
+   "tipo": "antigua",
+   "municipio": "Arico",
+   "nucleo": null,
+   "historia": null,
+   "foto_lista": false
+  },
+  {
+   "id": "aa-guimar-1893",
+   "bloque": "B6",
+   "tipo": "antigua",
+   "municipio": "Güímar",
+   "nucleo": null,
+   "historia": "h-piramides",
+   "foto_lista": false
+  },
+  {
+   "id": "aa-su-foto",
+   "bloque": "B1",
+   "tipo": "su-foto"
+  }
+ ]
+}

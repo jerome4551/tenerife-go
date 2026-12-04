@@ -1,0 +1,160 @@
+{
+ "id": "aa-los-cristianos-playa-hoy",
+ "bloque": "B1",
+ "municipio": "Arona",
+ "ine": "38006",
+ "nucleo": "Los Cristianos",
+ "ficha_app": "nucleo-los-cristianos",
+ "coordenadas": [
+  28.0489,
+  -16.7116
+ ],
+ "tipo": "hoy",
+ "antigua": null,
+ "hoy": {
+  "fuente": "Jerome (foto propia)",
+  "foto": "IMG_3493",
+  "fichero": "fotos/aa-los-cristianos-playa-hoy.jpg",
+  "credito": {
+   "es": "Foto: Jérôme Bourgeois · Tenerife Go",
+   "en": "Photo: Jérôme Bourgeois · Tenerife Go",
+   "fr": "Photo : Jérôme Bourgeois · Tenerife Go",
+   "de": "Foto: Jérôme Bourgeois · Tenerife Go",
+   "it": "Foto: Jérôme Bourgeois · Tenerife Go",
+   "nl": "Foto: Jérôme Bourgeois · Tenerife Go",
+   "zh": "摄影：Jérôme Bourgeois · Tenerife Go",
+   "zht": "攝影：Jérôme Bourgeois · Tenerife Go",
+   "bg": "Снимка: Jérôme Bourgeois · Tenerife Go",
+   "pl": "Zdjęcie: Jérôme Bourgeois · Tenerife Go",
+   "ro": "Foto: Jérôme Bourgeois · Tenerife Go"
+  },
+  "credito_estado": "propuesto en B1: lo confirma Jerome",
+  "nota": "Copia del prototipo (1600 × 1200, sin metadatos). Para la copia de trabajo de 2000 px hace falta el original de Jerome.",
+  "sha256": "6b08fe6fe9a6ba0e692335d4568d66060325084476fc5b7973ad4abfd30c4c72",
+  "bytes": 410238,
+  "ancho": 1600,
+  "alto": 1200
+ },
+ "historia": {
+  "id": "h-nombre-los-cristianos",
+  "clase": "hecho",
+  "titulo": {
+   "es": "Por qué se llama Los Cristianos",
+   "en": "Why it is called Los Cristianos",
+   "fr": "Pourquoi on l’appelle Los Cristianos",
+   "de": "Warum es Los Cristianos heißt",
+   "it": "Perché si chiama Los Cristianos",
+   "nl": "Waarom het Los Cristianos heet",
+   "zh": "洛斯克里斯蒂亚诺斯名字的由来",
+   "zht": "洛斯克里斯蒂亞諾斯名字的由來",
+   "bg": "Защо се казва Лос Кристианос",
+   "pl": "Skąd nazwa Los Cristianos",
+   "ro": "De ce se numește Los Cristianos"
+  },
+  "partes": [
+   {
+    "texto": {
+     "es": "Los guanches llamaban «cristianos» a los conquistadores.",
+     "en": "The Guanches called the conquerors “Christians”.",
+     "fr": "Les Guanches appelaient les conquérants «chrétiens».",
+     "de": "Die Guanchen nannten die Eroberer „Christen“.",
+     "it": "I guanci chiamavano «cristiani» i conquistatori.",
+     "nl": "De Guanchen noemden de veroveraars ‘christenen’.",
+     "zh": "关切人把征服者称为「基督徒」。",
+     "zht": "關切人把征服者稱為「基督徒」。",
+     "bg": "Гуанчите наричали завоевателите „християни“.",
+     "pl": "Guanczowie nazywali zdobywców „chrześcijanami”.",
+     "ro": "Guanșii îi numeau pe cuceritori „creștini”."
+    },
+    "fuentes": [
+     {
+      "nombre": "Diario de Avisos, «Orígenes de toponimia canaria» (2018)",
+      "url": "https://diariodeavisos.elespanol.com/2018/06/origenes-de-toponimia-canaria-2/"
+     }
+    ]
+   },
+   {
+    "texto": {
+     "es": "Por esta costa desembarcaron los cristianos, al mando del capitán Grimón, para sofocar una rebelión en las Mesas de Guaza.",
+     "en": "The Christians landed on this coast, led by Captain Grimón, to put down a rebellion in the Mesas de Guaza.",
+     "fr": "Les chrétiens débarquèrent sur cette côte, sous les ordres du capitaine Grimón, pour réprimer une rébellion dans les Mesas de Guaza.",
+     "de": "An dieser Küste landeten die Christen unter Hauptmann Grimón, um einen Aufstand in den Mesas de Guaza niederzuschlagen.",
+     "it": "Su questa costa sbarcarono i cristiani, al comando del capitano Grimón, per sedare una ribellione nelle Mesas de Guaza.",
+     "nl": "Aan deze kust gingen de christenen aan land, onder leiding van kapitein Grimón, om een opstand in de Mesas de Guaza neer te slaan.",
+     "zh": "基督徒在格里蒙上尉的率领下，从这片海岸登陆，去平定瓜萨台地（Mesas de Guaza）的一场叛乱。",
+     "zht": "基督徒在格里蒙上尉的率領下，從這片海岸登陸，去平定瓜薩台地（Mesas de Guaza）的一場叛亂。",
+     "bg": "На този бряг слизат християните, водени от капитан Гримон, за да потушат бунт в Месас де Гуаса.",
+     "pl": "Na tym wybrzeżu wylądowali chrześcijanie pod wodzą kapitana Grimóna, by stłumić bunt w Mesas de Guaza.",
+     "ro": "Pe această coastă au debarcat creștinii, conduși de căpitanul Grimón, ca să înăbușe o răscoală în Mesas de Guaza."
+    },
+    "fuentes": [
+     {
+      "nombre": "Diario de Avisos, «Orígenes de toponimia canaria» (2018)",
+      "url": "https://diariodeavisos.elespanol.com/2018/06/origenes-de-toponimia-canaria-2/"
+     }
+    ]
+   },
+   {
+    "texto": {
+     "es": "Y el lugar del desembarco se quedó con ese nombre: Los Cristianos.",
+     "en": "And the landing place kept that name: Los Cristianos, “the Christians”.",
+     "fr": "Et le lieu du débarquement garda ce nom : Los Cristianos, «les chrétiens».",
+     "de": "Und der Landeplatz behielt diesen Namen: Los Cristianos, „die Christen“.",
+     "it": "E il luogo dello sbarco prese quel nome: Los Cristianos, «i cristiani».",
+     "nl": "En de plek van de landing hield die naam: Los Cristianos, ‘de christenen’.",
+     "zh": "登陆的地方从此就叫这个名字：洛斯克里斯蒂亚诺斯，意思是「基督徒们」。",
+     "zht": "登陸的地方從此就叫這個名字：洛斯克里斯蒂亞諾斯，意思是「基督徒們」。",
+     "bg": "И мястото на слизането запазва това име: Лос Кристианос, „християните“.",
+     "pl": "A miejsce lądowania zachowało tę nazwę: Los Cristianos, czyli „chrześcijanie”.",
+     "ro": "Iar locul debarcării a rămas cu acest nume: Los Cristianos, „creștinii”."
+    },
+    "fuentes": [
+     {
+      "nombre": "Diario de Avisos, «Orígenes de toponimia canaria» (2018)",
+      "url": "https://diariodeavisos.elespanol.com/2018/06/origenes-de-toponimia-canaria-2/"
+     }
+    ]
+   },
+   {
+    "texto": {
+     "es": "La montaña de Los Cristianos tenía nombre guanche: Chajofé, según Bethencourt Alfonso.",
+     "en": "The mountain of Los Cristianos had a Guanche name: Chajofé, according to Bethencourt Alfonso.",
+     "fr": "La montagne de Los Cristianos avait un nom guanche : Chajofé, selon Bethencourt Alfonso.",
+     "de": "Der Berg von Los Cristianos hatte einen Guanchen-Namen: Chajofé, laut Bethencourt Alfonso.",
+     "it": "La montagna di Los Cristianos aveva un nome guancio: Chajofé, secondo Bethencourt Alfonso.",
+     "nl": "De berg van Los Cristianos had een Guanche-naam: Chajofé, volgens Bethencourt Alfonso.",
+     "zh": "据贝当古·阿方索（Bethencourt Alfonso）记载，洛斯克里斯蒂亚诺斯的那座山有个关切语名字：查霍费（Chajofé）。",
+     "zht": "據貝當古·阿方索（Bethencourt Alfonso）記載，洛斯克里斯蒂亞諾斯的那座山有個關切語名字：查霍費（Chajofé）。",
+     "bg": "Планината на Лос Кристианос имала гуанчско име: Чахофе, според Бетанкур Алфонсо.",
+     "pl": "Góra Los Cristianos miała nazwę w języku guanczów: Chajofé, według Bethencourta Alfonsa.",
+     "ro": "Muntele din Los Cristianos avea un nume guanș: Chajofé, după Bethencourt Alfonso."
+    },
+    "fuentes": [
+     {
+      "nombre": "Guanchismos (ULPGC)",
+      "url": "https://guanchismos.ulpgc.es/item/15061"
+     }
+    ]
+   }
+  ],
+  "pensar": {
+   "es": "Mire la playa: ¿por qué cree que alguien elegiría este sitio para desembarcar?",
+   "en": "Look at the beach: why do you think someone would choose this spot to land?",
+   "fr": "Regardez la plage : pourquoi, à votre avis, choisir cet endroit pour débarquer ?",
+   "de": "Sehen Sie sich den Strand an: Warum würde man wohl gerade hier an Land gehen?",
+   "it": "Guardi la spiaggia: perché crede che qualcuno sceglierebbe questo posto per sbarcare?",
+   "nl": "Kijk naar het strand: waarom zou iemand juist hier aan land gaan, denkt u?",
+   "zh": "看看这片海滩：您觉得为什么有人会选这里登陆？",
+   "zht": "看看這片海灘：您覺得為什麼有人會選這裡登陸？",
+   "bg": "Погледнете плажа: защо според вас някой би избрал това място, за да слезе на брега?",
+   "pl": "Warto spojrzeć na plażę: dlaczego ktoś miałby wybrać właśnie to miejsce na lądowanie?",
+   "ro": "Priviți plaja: de ce credeți că cineva ar alege acest loc ca să debarce?"
+  },
+  "estado": "leída en sus fuentes",
+  "leida": "2026-12-02",
+  "en_el_prototipo": true,
+  "pensar_estado": "propuesta: Jerome la ve antes de integrarla (B8, apartado 2)",
+  "idiomas": "traducida por el chat a mano el 4-12-2026; sin leer por un nativo (IDIOMAS.md)"
+ },
+ "preparado": "2026-12-04"
+}

@@ -1,0 +1,199 @@
+{
+ "id": "aa-puerto-taoro-1893",
+ "bloque": "B3",
+ "municipio": "Puerto de la Cruz",
+ "ine": "38028",
+ "nucleo": null,
+ "ficha_app": "park-taoro",
+ "coordenadas": [
+  28.4133,
+  -16.5483
+ ],
+ "tipo": "antigua",
+ "etapa": "J5",
+ "antigua": {
+  "fuente": "BVPB (copia digital de la colección José A. Pérez Cruz, FEDAC)",
+  "autorizacion": "../../../fotos-autorizaciones/README.md (1.2)",
+  "signatura": "1605",
+  "titulo": "HOTEL TAORO Y JARDINES",
+  "fecha": "1893",
+  "fecha_mostrar": {
+   "es": "1893",
+   "en": "1893",
+   "fr": "1893",
+   "de": "1893",
+   "it": "1893",
+   "nl": "1893",
+   "zh": "1893",
+   "zht": "1893",
+   "bg": "1893",
+   "pl": "1893",
+   "ro": "1893"
+  },
+  "autor": "Carl Norman (1861–1936)",
+  "editor": null,
+  "ficha": "https://bvpb.mcu.es/es/consulta/registro.do?id=495055",
+  "ficha_estado": "495055 (prevista)",
+  "regla": "autor muerto antes de 1946",
+  "licencia": "CC BY 4.0",
+  "licencia_texto": "La copia digital se distribuye bajo licencia Attribution 4.0 International (CC BY 4.0)",
+  "licencia_leida": null,
+  "credito": {
+   "es": "Carl Norman, 1893 · Biblioteca Virtual de Patrimonio Bibliográfico · CC BY 4.0 · modificada",
+   "en": "Carl Norman, 1893 · Biblioteca Virtual de Patrimonio Bibliográfico · CC BY 4.0 · modified",
+   "fr": "Carl Norman, 1893 · Biblioteca Virtual de Patrimonio Bibliográfico · CC BY 4.0 · modifiée",
+   "de": "Carl Norman, 1893 · Biblioteca Virtual de Patrimonio Bibliográfico · CC BY 4.0 · bearbeitet",
+   "it": "Carl Norman, 1893 · Biblioteca Virtual de Patrimonio Bibliográfico · CC BY 4.0 · modificata",
+   "nl": "Carl Norman, 1893 · Biblioteca Virtual de Patrimonio Bibliográfico · CC BY 4.0 · bewerkt",
+   "zh": "Carl Norman, 1893 · Biblioteca Virtual de Patrimonio Bibliográfico · CC BY 4.0 · 已修改",
+   "zht": "Carl Norman, 1893 · Biblioteca Virtual de Patrimonio Bibliográfico · CC BY 4.0 · 已修改",
+   "bg": "Carl Norman, 1893 · Biblioteca Virtual de Patrimonio Bibliográfico · CC BY 4.0 · обработена",
+   "pl": "Carl Norman, 1893 · Biblioteca Virtual de Patrimonio Bibliográfico · CC BY 4.0 · zmodyfikowane",
+   "ro": "Carl Norman, 1893 · Biblioteca Virtual de Patrimonio Bibliográfico · CC BY 4.0 · modificată"
+  },
+  "credito_estado": "propuesto: se confirma con la ficha al bajarla",
+  "original": null,
+  "fichero": null,
+  "sha256": null,
+  "estado": "falta bajarla: la BVPB no deja que un programa lea sus fichas; Jerome abre la ficha en el móvil, comprueba la signatura y el título, baja el PDF y lo manda (DESCARGAS.md)"
+ },
+ "hoy": {
+  "fuente": "pendiente: la hace Jerome desde el mismo sitio",
+  "fichero": null
+ },
+ "historia": {
+  "id": "h-taoro",
+  "clase": "hecho",
+  "titulo": {
+   "es": "El primer gran hotel",
+   "en": "The first grand hotel",
+   "fr": "Le premier grand hôtel",
+   "de": "Das erste Grandhotel",
+   "it": "Il primo grande albergo",
+   "nl": "Het eerste grand hotel",
+   "zh": "第一家大饭店",
+   "zht": "第一家大飯店",
+   "bg": "Първият голям хотел",
+   "pl": "Pierwszy wielki hotel",
+   "ro": "Primul mare hotel"
+  },
+  "partes": [
+   {
+    "texto": {
+     "es": "A finales del siglo XIX llegaban a este valle viajeros europeos enfermos, sobre todo del pulmón, en busca de un clima suave.",
+     "en": "In the late 19th century, sick European travellers, mostly with lung complaints, came to this valley in search of a mild climate.",
+     "fr": "À la fin du XIXe siècle, des voyageurs européens malades, surtout des poumons, venaient dans cette vallée chercher un climat doux.",
+     "de": "Ende des 19. Jahrhunderts kamen kranke Reisende aus Europa in dieses Tal, vor allem Lungenkranke, auf der Suche nach einem milden Klima.",
+     "it": "Alla fine dell’Ottocento arrivavano in questa valle viaggiatori europei malati, soprattutto ai polmoni, in cerca di un clima mite.",
+     "nl": "Eind 19e eeuw kwamen zieke Europese reizigers, vooral met longziekten, naar deze vallei op zoek naar een zacht klimaat.",
+     "zh": "19世纪末，一些患病的欧洲旅客——大多是肺病患者——来到这座山谷，寻找温和的气候。",
+     "zht": "19世紀末，一些患病的歐洲旅客——大多是肺病患者——來到這座山谷，尋找溫和的氣候。",
+     "bg": "В края на XIX век в тази долина идвали болни пътешественици от Европа, най-вече с белодробни болести, за да търсят мек климат.",
+     "pl": "Pod koniec XIX wieku do tej doliny przyjeżdżali chorzy podróżnicy z Europy, zwłaszcza z chorobami płuc, w poszukiwaniu łagodnego klimatu.",
+     "ro": "La sfârșitul secolului al XIX-lea veneau în această vale călători europeni bolnavi, mai ales de plămâni, în căutarea unei clime blânde."
+    },
+    "fuentes": [
+     {
+      "nombre": "N. González Lemus, «La Compañía de Hoteles y Sanatorium del Valle de La Orotava. Primera compañía turística de Canarias», XV Coloquio de Historia Canario-Americana (ULPGC)",
+      "url": "https://mdc.ulpgc.es/files/original/b8429dfce0bef3988c8fe578184ed504792427fa.pdf"
+     }
+    ]
+   },
+   {
+    "texto": {
+     "es": "En 1886 nació en el Puerto la primera compañía turística de Canarias.",
+     "en": "In 1886 the first tourism company in the Canary Islands was founded in Puerto de la Cruz.",
+     "fr": "En 1886 naquit à Puerto de la Cruz la première compagnie touristique des Canaries.",
+     "de": "1886 entstand in Puerto de la Cruz das erste Tourismusunternehmen der Kanaren.",
+     "it": "Nel 1886 nacque a Puerto de la Cruz la prima compagnia turistica delle Canarie.",
+     "nl": "In 1886 werd in Puerto de la Cruz het eerste toeristische bedrijf van de Canarische Eilanden opgericht.",
+     "zh": "1886年，加那利群岛第一家旅游公司在克鲁斯港成立。",
+     "zht": "1886年，加那利群島第一家旅遊公司在克魯斯港成立。",
+     "bg": "През 1886 г. в Пуерто де ла Крус се появила първата туристическа компания на Канарските острови.",
+     "pl": "W 1886 roku w Puerto de la Cruz powstała pierwsza firma turystyczna na Wyspach Kanaryjskich.",
+     "ro": "În 1886 s-a înființat la Puerto de la Cruz prima companie de turism din Canare."
+    },
+    "fuentes": [
+     {
+      "nombre": "N. González Lemus, «La Compañía de Hoteles y Sanatorium del Valle de La Orotava. Primera compañía turística de Canarias», XV Coloquio de Historia Canario-Americana (ULPGC)",
+      "url": "https://mdc.ulpgc.es/files/original/b8429dfce0bef3988c8fe578184ed504792427fa.pdf"
+     }
+    ]
+   },
+   {
+    "texto": {
+     "es": "El Gran Hotel Taoro abrió el 22 de diciembre de 1890, con planos del arquitecto francés Adolph Coquet. Se considera el primer gran hotel de lujo de España.",
+     "en": "The Gran Hotel Taoro opened on 22 December 1890, designed by the French architect Adolph Coquet. It is considered Spain’s first great luxury hotel.",
+     "fr": "Le Gran Hotel Taoro ouvrit le 22 décembre 1890, sur des plans de l’architecte français Adolph Coquet. On le considère comme le premier grand hôtel de luxe d’Espagne.",
+     "de": "Das Gran Hotel Taoro öffnete am 22. Dezember 1890, nach Plänen des französischen Architekten Adolph Coquet. Es gilt als das erste große Luxushotel Spaniens.",
+     "it": "Il Gran Hotel Taoro aprì il 22 dicembre 1890, su progetto dell’architetto francese Adolph Coquet. È considerato il primo grande albergo di lusso della Spagna.",
+     "nl": "Het Gran Hotel Taoro ging open op 22 december 1890, naar ontwerp van de Franse architect Adolph Coquet. Het geldt als het eerste grote luxehotel van Spanje.",
+     "zh": "塔奥罗大饭店于1890年12月22日开业，由法国建筑师阿道夫·科凯设计。它被视为西班牙第一家豪华大饭店。",
+     "zht": "塔奧羅大飯店於1890年12月22日開業，由法國建築師阿道夫·科凱設計。它被視為西班牙第一家豪華大飯店。",
+     "bg": "Гран Хотел Таоро отворил врати на 22 декември 1890 г., по проект на френския архитект Адолф Коке. Смята се за първия голям луксозен хотел в Испания.",
+     "pl": "Gran Hotel Taoro otwarto 22 grudnia 1890 roku według projektu francuskiego architekta Adolpha Coqueta. Uchodzi za pierwszy wielki luksusowy hotel w Hiszpanii.",
+     "ro": "Gran Hotel Taoro s-a deschis pe 22 decembrie 1890, după planurile arhitectului francez Adolph Coquet. Este considerat primul mare hotel de lux din Spania."
+    },
+    "fuentes": [
+     {
+      "nombre": "Alimarket, «El Cabildo saca a subasta el canario ‘Taoro’» (15-06-2017)",
+      "url": "https://www.alimarket.es/hoteles/noticia_amp/241080/el-cabildo-saca-a-subasta-el-canario--taoro---con-intencion-de-orientarlo-al-mercado-de-alta-gama"
+     },
+     {
+      "nombre": "Forbes España, «Reabre el Gran Hotel Taoro» (22-10-2025)",
+      "url": "https://forbes.es/?p=816854"
+     }
+    ]
+   },
+   {
+    "texto": {
+     "es": "En 1975 dejó de ser hotel. Tras casi medio siglo y una gran restauración, ha vuelto a abrir.",
+     "en": "In 1975 it stopped being a hotel. After almost half a century and a major restoration, it has reopened.",
+     "fr": "En 1975, il cessa d’être un hôtel. Après presque un demi-siècle et une grande restauration, il a rouvert.",
+     "de": "1975 hörte es auf, ein Hotel zu sein. Nach fast einem halben Jahrhundert und einer großen Restaurierung ist es wieder geöffnet.",
+     "it": "Nel 1975 smise di essere un albergo. Dopo quasi mezzo secolo e un grande restauro, ha riaperto.",
+     "nl": "In 1975 hield het op een hotel te zijn. Na bijna een halve eeuw en een grote restauratie is het weer open.",
+     "zh": "1975年，它不再作为酒店经营。将近半个世纪后，经过大规模修复，它重新开业了。",
+     "zht": "1975年，它不再作為飯店經營。將近半個世紀後，經過大規模修復，它重新開業了。",
+     "bg": "През 1975 г. престанал да бъде хотел. След почти половин век и голяма реставрация отново е отворен.",
+     "pl": "W 1975 roku przestał być hotelem. Po prawie pół wieku i wielkiej renowacji znów jest otwarty.",
+     "ro": "În 1975 a încetat să mai fie hotel. După aproape o jumătate de secol și o mare restaurare, s-a redeschis."
+    },
+    "fuentes": [
+     {
+      "nombre": "Hotel Designs, «Gran Hotel Taoro reclaims its place…» (28-08-2025)",
+      "url": "https://hoteldesigns.net/industry-news/gran-hotel-taoro-reclaims-its-place-as-a-cultural-and-architectural-landmark/"
+     },
+     {
+      "nombre": "Forbes España, «Reabre el Gran Hotel Taoro» (22-10-2025)",
+      "url": "https://forbes.es/?p=816854"
+     },
+     {
+      "nombre": "Diario de Avisos, el Gran Hotel Taoro reabre (13-03-2026)",
+      "url": "https://diariodeavisos.elespanol.com/2026/03/taoro/amp/"
+     }
+    ]
+   }
+  ],
+  "pensar": {
+   "es": "Hace más de 130 años, muchos viajeros venían a este valle por su salud. ¿A qué vienen hoy?",
+   "en": "Over 130 years ago, many travellers came to this valley for their health. What do people come for today?",
+   "fr": "Il y a plus de 130 ans, beaucoup de voyageurs venaient dans cette vallée pour leur santé. Et aujourd’hui, pourquoi vient-on ?",
+   "de": "Vor über 130 Jahren kamen viele Reisende der Gesundheit wegen in dieses Tal. Weshalb kommt man heute?",
+   "it": "Più di 130 anni fa molti viaggiatori venivano in questa valle per la salute. Oggi perché si viene?",
+   "nl": "Meer dan 130 jaar geleden kwamen veel reizigers voor hun gezondheid naar deze vallei. Waarvoor komen mensen nu?",
+   "zh": "130多年前，许多旅客为了健康来到这座山谷。如今人们来这里是为了什么？",
+   "zht": "130多年前，許多旅客為了健康來到這座山谷。如今人們來這裡是為了什麼？",
+   "bg": "Преди повече от 130 години мнозина идвали в тази долина заради здравето си. А днес защо идват?",
+   "pl": "Ponad 130 lat temu wielu podróżnych przyjeżdżało do tej doliny dla zdrowia. Po co przyjeżdża się tu dzisiaj?",
+   "ro": "Acum peste 130 de ani, mulți călători veneau în această vale pentru sănătate. Pentru ce vin oamenii astăzi?"
+  },
+  "estado": "leída en sus fuentes",
+  "leida": "2026-12-04",
+  "en_el_prototipo": false,
+  "pensar_estado": "propuesta: Jerome la ve antes de integrarla (B8, apartado 2)",
+  "idiomas": "traducida por el chat a mano el 4-12-2026; sin leer por un nativo (IDIOMAS.md)",
+  "notas": "La fecha de la reapertura no casa (septiembre-octubre de 2025 y 13-03-2026): no se da. Sin Agatha Christie (no se leyó la fuente)."
+ },
+ "preparado": "2026-12-04"
+}

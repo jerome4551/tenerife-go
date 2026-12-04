@@ -1,0 +1,224 @@
+{
+ "id": "aa-san-juan-rambla-aire",
+ "bloque": "B2",
+ "municipio": "San Juan de la Rambla",
+ "ine": "38034",
+ "nucleo": null,
+ "ficha_app": "ciudad-san-juan-rambla",
+ "coordenadas": [
+  28.3935,
+  -16.6492
+ ],
+ "tipo": "aire",
+ "antigua": {
+  "fuente": "CNIG, Fototeca Digital",
+  "autorizacion": "../../../fotos-autorizaciones/README.md (1.1)",
+  "vuelo": "Interministerial",
+  "año": null,
+  "fotograma": null,
+  "visor": "https://fototeca.cnig.es/fototeca?center=-1853380.5,3298676.3&zoom=15&srs=EPSG:3857",
+  "licencia": "CC BY 4.0",
+  "licencia_texto": "Uso libre citando la procedencia (CNIG, correo del 3-12-2026)",
+  "credito": {
+   "es": "Obra derivada de VueloInterministerial 1976-1986 CC-BY 4.0 scne.es",
+   "en": "Obra derivada de VueloInterministerial 1976-1986 CC-BY 4.0 scne.es",
+   "fr": "Obra derivada de VueloInterministerial 1976-1986 CC-BY 4.0 scne.es",
+   "de": "Obra derivada de VueloInterministerial 1976-1986 CC-BY 4.0 scne.es",
+   "it": "Obra derivada de VueloInterministerial 1976-1986 CC-BY 4.0 scne.es",
+   "nl": "Obra derivada de VueloInterministerial 1976-1986 CC-BY 4.0 scne.es",
+   "zh": "Obra derivada de VueloInterministerial 1976-1986 CC-BY 4.0 scne.es",
+   "zht": "Obra derivada de VueloInterministerial 1976-1986 CC-BY 4.0 scne.es",
+   "bg": "Obra derivada de VueloInterministerial 1976-1986 CC-BY 4.0 scne.es",
+   "pl": "Obra derivada de VueloInterministerial 1976-1986 CC-BY 4.0 scne.es",
+   "ro": "Obra derivada de VueloInterministerial 1976-1986 CC-BY 4.0 scne.es"
+  },
+  "credito_leido": "captura del CNIG del 3-12-2026",
+  "original": null,
+  "fichero": null,
+  "sha256": null,
+  "estado": "falta elegir el fotograma en el visor y bajarlo"
+ },
+ "hoy": {
+  "fuente": "CNIG, PNOA",
+  "año": 2024,
+  "visor": "https://fototeca.cnig.es/fototeca?center=-1853380.5,3298676.3&zoom=15&srs=EPSG:3857",
+  "licencia": "CC BY 4.0",
+  "credito": {
+   "es": "Obra derivada de PNOA 2024 CC-BY 4.0 scne.es",
+   "en": "Obra derivada de PNOA 2024 CC-BY 4.0 scne.es",
+   "fr": "Obra derivada de PNOA 2024 CC-BY 4.0 scne.es",
+   "de": "Obra derivada de PNOA 2024 CC-BY 4.0 scne.es",
+   "it": "Obra derivada de PNOA 2024 CC-BY 4.0 scne.es",
+   "nl": "Obra derivada de PNOA 2024 CC-BY 4.0 scne.es",
+   "zh": "Obra derivada de PNOA 2024 CC-BY 4.0 scne.es",
+   "zht": "Obra derivada de PNOA 2024 CC-BY 4.0 scne.es",
+   "bg": "Obra derivada de PNOA 2024 CC-BY 4.0 scne.es",
+   "pl": "Obra derivada de PNOA 2024 CC-BY 4.0 scne.es",
+   "ro": "Obra derivada de PNOA 2024 CC-BY 4.0 scne.es"
+  },
+  "credito_leido": "captura del CNIG del 3-12-2026",
+  "original": null,
+  "fichero": null,
+  "sha256": null,
+  "estado": "falta bajar el PNOA 2024 con el mismo encuadre que la antigua"
+ },
+ "historia": {
+  "id": "h-san-juan-rambla",
+  "clase": "hecho",
+  "titulo": {
+   "es": "Un pueblo que cambió de nombre",
+   "en": "A town that changed its name",
+   "fr": "Un village qui changea de nom",
+   "de": "Ein Ort, der seinen Namen wechselte",
+   "it": "Un paese che cambiò nome",
+   "nl": "Een dorp dat van naam veranderde",
+   "zh": "改过名字的小镇",
+   "zht": "改過名字的小鎮",
+   "bg": "Селище, което смени името си",
+   "pl": "Miejscowość, która zmieniła nazwę",
+   "ro": "Un sat care și-a schimbat numele"
+  },
+  "partes": [
+   {
+    "texto": {
+     "es": "Lo fundó en el siglo XVI un colono portugués, Martín Rodríguez.",
+     "en": "It was founded in the 16th century by a Portuguese settler, Martín Rodríguez.",
+     "fr": "Il fut fondé au XVIe siècle par un colon portugais, Martín Rodríguez.",
+     "de": "Gegründet wurde der Ort im 16. Jahrhundert von einem portugiesischen Siedler, Martín Rodríguez.",
+     "it": "Lo fondò nel Cinquecento un colono portoghese, Martín Rodríguez.",
+     "nl": "Het werd in de 16e eeuw gesticht door een Portugese kolonist, Martín Rodríguez.",
+     "zh": "16世纪，一位名叫马丁·罗德里格斯的葡萄牙移民建立了这个小镇。",
+     "zht": "16世紀，一位名叫馬丁·羅德里格斯的葡萄牙移民建立了這個小鎮。",
+     "bg": "Основал го през XVI век португалски заселник — Мартин Родригес.",
+     "pl": "Założył ją w XVI wieku portugalski osadnik Martín Rodríguez.",
+     "ro": "L-a întemeiat în secolul al XVI-lea un colonist portughez, Martín Rodríguez."
+    },
+    "fuentes": [
+     {
+      "nombre": "INVOLCAN, geoturismo n.º 9, San Juan de la Rambla",
+      "url": "https://tfgeoturismo.involcan.org/wp-content/uploads/2020/03/9.-San-Juan-de-la-Rambla-20190816-WEB.pdf"
+     }
+    ]
+   },
+   {
+    "texto": {
+     "es": "Al principio se llamó Malpaís de Icode, y después San Juan del Malpaís.",
+     "en": "At first it was called Malpaís de Icode — a “malpaís” is a rough field of lava — and later San Juan del Malpaís.",
+     "fr": "Au début, il s’appelait Malpaís de Icode — un «malpaís» est une coulée de lave rugueuse —, puis San Juan del Malpaís.",
+     "de": "Zuerst hieß er Malpaís de Icode – ein „Malpaís“ ist rauer Lavaboden –, später San Juan del Malpaís.",
+     "it": "All’inizio si chiamò Malpaís de Icode (un «malpaís» è un terreno di lava aspra), e poi San Juan del Malpaís.",
+     "nl": "Eerst heette het Malpaís de Icode (een ‘malpaís’ is ruw lavagebied), later San Juan del Malpaís.",
+     "zh": "它最初叫马尔帕伊斯德伊科德（Malpaís de Icode；malpaís指崎岖的熔岩地），后来改叫圣胡安德尔马尔帕伊斯（San Juan del Malpaís）。",
+     "zht": "它最初叫馬爾帕伊斯德伊科德（Malpaís de Icode；malpaís指崎嶇的熔岩地），後來改叫聖胡安德爾馬爾帕伊斯（San Juan del Malpaís）。",
+     "bg": "Отначало се казвало Малпаис де Икоде — „малпаис“ е неравна лавова земя, — а после Сан Хуан дел Малпаис.",
+     "pl": "Na początku nazywała się Malpaís de Icode („malpaís” to nierówne pole lawy), a potem San Juan del Malpaís.",
+     "ro": "La început s-a numit Malpaís de Icode (un „malpaís” este un teren aspru de lavă), apoi San Juan del Malpaís."
+    },
+    "fuentes": [
+     {
+      "nombre": "INVOLCAN, geoturismo n.º 9, San Juan de la Rambla",
+      "url": "https://tfgeoturismo.involcan.org/wp-content/uploads/2020/03/9.-San-Juan-de-la-Rambla-20190816-WEB.pdf"
+     }
+    ]
+   },
+   {
+    "texto": {
+     "es": "A mediados del siglo XVI tomó el nombre de dos de sus núcleos: San Juan y La Rambla.",
+     "en": "In the mid-16th century it took the names of two of its villages: San Juan and La Rambla.",
+     "fr": "Au milieu du XVIe siècle, il prit le nom de deux de ses hameaux : San Juan et La Rambla.",
+     "de": "Mitte des 16. Jahrhunderts übernahm er die Namen zweier seiner Ortsteile: San Juan und La Rambla.",
+     "it": "A metà del Cinquecento prese il nome di due delle sue frazioni: San Juan e La Rambla.",
+     "nl": "Halverwege de 16e eeuw nam het de namen aan van twee van zijn kernen: San Juan en La Rambla.",
+     "zh": "16世纪中叶，它改用了境内两个村落的名字：圣胡安和拉兰布拉。",
+     "zht": "16世紀中葉，它改用了境內兩個村落的名字：聖胡安和拉蘭布拉。",
+     "bg": "В средата на XVI век приело името на две от селцата си: Сан Хуан и Ла Рамбла.",
+     "pl": "W połowie XVI wieku przyjęła nazwę od dwóch swoich osad: San Juan i La Rambla.",
+     "ro": "Pe la mijlocul secolului al XVI-lea a luat numele a două dintre așezările sale: San Juan și La Rambla."
+    },
+    "fuentes": [
+     {
+      "nombre": "INVOLCAN, geoturismo n.º 9, San Juan de la Rambla",
+      "url": "https://tfgeoturismo.involcan.org/wp-content/uploads/2020/03/9.-San-Juan-de-la-Rambla-20190816-WEB.pdf"
+     }
+    ]
+   }
+  ],
+  "pensar": {
+   "es": "Al principio se llamó Malpaís. ¿Por qué cree que le cambiaron el nombre?",
+   "en": "At first it was called Malpaís. Why do you think the name was changed?",
+   "fr": "Au début, il s’appelait Malpaís. Pourquoi, à votre avis, a-t-on changé son nom ?",
+   "de": "Zuerst hieß er Malpaís. Warum hat man den Namen wohl geändert?",
+   "it": "All’inizio si chiamava Malpaís. Perché crede che gli abbiano cambiato nome?",
+   "nl": "Eerst heette het Malpaís. Waarom is de naam volgens u veranderd?",
+   "zh": "它最初叫马尔帕伊斯。您觉得人们为什么给它改了名？",
+   "zht": "它最初叫馬爾帕伊斯。您覺得人們為什麼給它改了名？",
+   "bg": "Отначало се казвало Малпаис. Защо според вас са сменили името?",
+   "pl": "Na początku nazywała się Malpaís. Dlaczego zmieniono jej nazwę?",
+   "ro": "La început se numea Malpaís. De ce credeți că i-au schimbat numele?"
+  },
+  "estado": "leída en sus fuentes",
+  "leida": "2026-12-04",
+  "en_el_prototipo": false,
+  "pensar_estado": "propuesta: Jerome la ve antes de integrarla (B8, apartado 2)",
+  "idiomas": "traducida por el chat a mano el 4-12-2026; sin leer por un nativo (IDIOMAS.md)"
+ },
+ "historia_bloque": "B3",
+ "poblacion": {
+  "censo": {
+   "año": 1981,
+   "personas": 4464,
+   "tipo": "población de hecho (quien pasó allí la noche del censo)",
+   "fuente": {
+    "nombre": "INE, tabla 3071, población de hecho de los censos (1900-1991)",
+    "url": "https://www.ine.es/jaxiT3/Tabla.htm?t=3071"
+   }
+  },
+  "padron": {
+   "año": 2026,
+   "personas": 5043,
+   "tipo": "cifra oficial del padrón a 1 de enero",
+   "fuente": {
+    "nombre": "INE, tabla 2892, cifras oficiales del Padrón municipal (Santa Cruz de Tenerife)",
+    "url": "https://www.ine.es/jaxiT3/Tabla.htm?t=2892"
+   }
+  },
+  "frase": {
+   "es": "En el censo de 1981 se contaron en San Juan de la Rambla 4.464 personas; según el padrón de 2026, hoy viven 5.043.",
+   "en": "The 1981 census counted 4,464 people in San Juan de la Rambla; according to the 2026 municipal register, 5,043 live there today.",
+   "fr": "Le recensement de 1981 a compté 4 464 personnes à San Juan de la Rambla ; selon le registre municipal de 2026, 5 043 y vivent aujourd’hui.",
+   "de": "Bei der Volkszählung von 1981 wurden in San Juan de la Rambla 4.464 Menschen gezählt; laut Melderegister von 2026 leben dort heute 5.043.",
+   "it": "Nel censimento del 1981 a San Juan de la Rambla si contarono 4.464 persone; secondo l’anagrafe del 2026, oggi ci vivono 5.043.",
+   "nl": "Bij de volkstelling van 1981 werden in San Juan de la Rambla 4.464 mensen geteld; volgens het bevolkingsregister van 2026 wonen er nu 5.043.",
+   "zh": "1981年人口普查时，圣胡安德拉兰布拉共统计到4464人；据2026年户籍登记，如今这里有5043位居民。",
+   "zht": "1981年人口普查時，聖胡安德拉蘭布拉共統計到4464人；據2026年戶籍登記，如今這裡有5043位居民。",
+   "bg": "При преброяването от 1981 г. в Сан Хуан де ла Рамбла са преброени 4 464 души; според регистъра на населението от 2026 г. днес там живеят 5 043 души.",
+   "pl": "W spisie ludności z 1981 roku w gminie San Juan de la Rambla naliczono 4464 osoby; według rejestru mieszkańców z 2026 roku mieszkają tam dziś 5043 osoby.",
+   "ro": "La recensământul din 1981, în San Juan de la Rambla au fost numărate 4.464 de persoane; potrivit registrului populației din 2026, astăzi locuiesc acolo 5.043 de persoane."
+  },
+  "nota": {
+   "es": "El censo contaba a quien pasó allí la noche del censo, también a los visitantes; el padrón cuenta a quien vive allí.",
+   "en": "The census counted everyone who spent census night there, visitors included; the municipal register counts the people who live there.",
+   "fr": "Le recensement comptait ceux qui avaient passé la nuit du recensement sur place, visiteurs compris ; le registre municipal compte ceux qui y vivent.",
+   "de": "Die Volkszählung erfasste alle, die in der Zählnacht dort übernachteten, auch Besucher; das Einwohnerregister zählt, wer dort wohnt.",
+   "it": "Il censimento contava chi aveva passato lì la notte del censimento, visitatori compresi; l’anagrafe conta chi ci vive.",
+   "nl": "De volkstelling telde iedereen die er de nacht van de telling doorbracht, ook bezoekers; het bevolkingsregister telt wie er woont.",
+   "zh": "人口普查统计的是普查当晚在当地过夜的所有人，包括游客；户籍登记统计的是在当地居住的人。",
+   "zht": "人口普查統計的是普查當晚在當地過夜的所有人，包括遊客；戶籍登記統計的是在當地居住的人。",
+   "bg": "Преброяването отчитало всички, пренощували там в нощта на преброяването, включително гостите; регистърът на населението отчита живеещите там.",
+   "pl": "Spis ludności obejmował wszystkich, którzy spędzili tam noc spisu, także przyjezdnych; rejestr mieszkańców liczy tych, którzy tam mieszkają.",
+   "ro": "Recensământul îi număra pe toți cei care petreceau acolo noaptea recensământului, inclusiv vizitatorii; registrul populației îi numără pe cei care locuiesc acolo."
+  },
+  "nota_fuente": {
+   "nombre": "INE, «Alteraciones de los municipios en los Censos de Población desde 1842», metodología",
+   "url": "https://ine.es/alteraciones/alteraciones_municipios_metodologia.pdf"
+  },
+  "aviso": "El censo es el más cercano al fotograma (1981, si es de 1980 a 1986). Si el fotograma es de otro año, se cambia (B2, apartado 4).",
+  "serie_censos": {
+   "1960": 4271,
+   "1970": 4765,
+   "1981": 4464,
+   "1991": 4437
+  }
+ },
+ "preparado": "2026-12-04"
+}

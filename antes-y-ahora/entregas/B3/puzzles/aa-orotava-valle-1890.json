@@ -1,0 +1,196 @@
+{
+ "id": "aa-orotava-valle-1890",
+ "bloque": "B3",
+ "municipio": "La Orotava",
+ "ine": "38026",
+ "nucleo": null,
+ "ficha_app": "ciudad-orotava",
+ "coordenadas": [
+  28.3915,
+  -16.5226
+ ],
+ "tipo": "antigua",
+ "etapa": "J5",
+ "antigua": {
+  "fuente": "BVPB (copia digital de la colección José A. Pérez Cruz, FEDAC)",
+  "autorizacion": "../../../fotos-autorizaciones/README.md (1.2)",
+  "signatura": "562",
+  "titulo": "VALLE DE LA OROTAVA",
+  "fecha": "1890–1895",
+  "fecha_mostrar": {
+   "es": "1890–1895",
+   "en": "1890–1895",
+   "fr": "1890–1895",
+   "de": "1890–1895",
+   "it": "1890–1895",
+   "nl": "1890–1895",
+   "zh": "1890–1895",
+   "zht": "1890–1895",
+   "bg": "1890–1895",
+   "pl": "1890–1895",
+   "ro": "1890–1895"
+  },
+  "autor": "Rodrigo de la Puerta y Vila (1853–1931)",
+  "editor": null,
+  "ficha": "https://bvpb.mcu.es/es/consulta/registro.do?id=494155",
+  "ficha_estado": "494155 (abierta)",
+  "regla": "autor muerto antes de 1946",
+  "licencia": "CC BY 4.0",
+  "licencia_texto": "La copia digital se distribuye bajo licencia Attribution 4.0 International (CC BY 4.0)",
+  "licencia_leida": null,
+  "credito": {
+   "es": "Rodrigo de la Puerta y Vila, 1890–1895 · Biblioteca Virtual de Patrimonio Bibliográfico · CC BY 4.0 · modificada",
+   "en": "Rodrigo de la Puerta y Vila, 1890–1895 · Biblioteca Virtual de Patrimonio Bibliográfico · CC BY 4.0 · modified",
+   "fr": "Rodrigo de la Puerta y Vila, 1890–1895 · Biblioteca Virtual de Patrimonio Bibliográfico · CC BY 4.0 · modifiée",
+   "de": "Rodrigo de la Puerta y Vila, 1890–1895 · Biblioteca Virtual de Patrimonio Bibliográfico · CC BY 4.0 · bearbeitet",
+   "it": "Rodrigo de la Puerta y Vila, 1890–1895 · Biblioteca Virtual de Patrimonio Bibliográfico · CC BY 4.0 · modificata",
+   "nl": "Rodrigo de la Puerta y Vila, 1890–1895 · Biblioteca Virtual de Patrimonio Bibliográfico · CC BY 4.0 · bewerkt",
+   "zh": "Rodrigo de la Puerta y Vila, 1890–1895 · Biblioteca Virtual de Patrimonio Bibliográfico · CC BY 4.0 · 已修改",
+   "zht": "Rodrigo de la Puerta y Vila, 1890–1895 · Biblioteca Virtual de Patrimonio Bibliográfico · CC BY 4.0 · 已修改",
+   "bg": "Rodrigo de la Puerta y Vila, 1890–1895 · Biblioteca Virtual de Patrimonio Bibliográfico · CC BY 4.0 · обработена",
+   "pl": "Rodrigo de la Puerta y Vila, 1890–1895 · Biblioteca Virtual de Patrimonio Bibliográfico · CC BY 4.0 · zmodyfikowane",
+   "ro": "Rodrigo de la Puerta y Vila, 1890–1895 · Biblioteca Virtual de Patrimonio Bibliográfico · CC BY 4.0 · modificată"
+  },
+  "credito_estado": "propuesto: se confirma con la ficha al bajarla",
+  "original": null,
+  "fichero": null,
+  "sha256": null,
+  "estado": "falta bajarla: la BVPB no deja que un programa lea sus fichas; Jerome abre la ficha en el móvil, comprueba la signatura y el título, baja el PDF y lo manda (DESCARGAS.md)"
+ },
+ "hoy": {
+  "fuente": "pendiente: la hace Jerome desde el mismo sitio",
+  "fichero": null
+ },
+ "historia": {
+  "id": "h-humboldt",
+  "clase": "hecho",
+  "titulo": {
+   "es": "El valle de Humboldt",
+   "en": "Humboldt’s valley",
+   "fr": "La vallée de Humboldt",
+   "de": "Humboldts Tal",
+   "it": "La valle di Humboldt",
+   "nl": "Het dal van Humboldt",
+   "zh": "洪堡的山谷",
+   "zht": "洪堡的山谷",
+   "bg": "Долината на Хумболт",
+   "pl": "Dolina Humboldta",
+   "ro": "Valea lui Humboldt"
+  },
+  "partes": [
+   {
+    "texto": {
+     "es": "El 19 de junio de 1799, el naturalista Alexander von Humboldt desembarcó en Santa Cruz. Solo pasó seis días en Tenerife.",
+     "en": "On 19 June 1799 the naturalist Alexander von Humboldt landed in Santa Cruz. He spent only six days in Tenerife.",
+     "fr": "Le 19 juin 1799, le naturaliste Alexander von Humboldt débarqua à Santa Cruz. Il ne passa que six jours à Tenerife.",
+     "de": "Am 19. Juni 1799 ging der Naturforscher Alexander von Humboldt in Santa Cruz an Land. Er blieb nur sechs Tage auf Teneriffa.",
+     "it": "Il 19 giugno 1799 il naturalista Alexander von Humboldt sbarcò a Santa Cruz. Rimase a Tenerife solo sei giorni.",
+     "nl": "Op 19 juni 1799 ging de natuuronderzoeker Alexander von Humboldt in Santa Cruz aan land. Hij bleef maar zes dagen op Tenerife.",
+     "zh": "1799年6月19日，博物学家亚历山大·冯·洪堡在圣克鲁斯登陆。他在特内里费只待了六天。",
+     "zht": "1799年6月19日，博物學家亞歷山大·馮·洪堡在聖克魯斯登陸。他在特內里費只待了六天。",
+     "bg": "На 19 юни 1799 г. естественикът Александър фон Хумболт слязъл на брега в Санта Крус. Прекарал на Тенерифе само шест дни.",
+     "pl": "19 czerwca 1799 roku przyrodnik Alexander von Humboldt wylądował w Santa Cruz. Spędził na Teneryfie tylko sześć dni.",
+     "ro": "Pe 19 iunie 1799, naturalistul Alexander von Humboldt a debarcat la Santa Cruz. A petrecut în Tenerife doar șase zile."
+    },
+    "fuentes": [
+     {
+      "nombre": "Diario de Avisos, H. Luengo, «Humboldt y su tiempo» (17-11-2018)",
+      "url": "https://diariodeavisos.elespanol.com/2018/11/humboldt-y-su-tiempo/"
+     },
+     {
+      "nombre": "Flora Canaria, «Los pisos de vegetación de Humboldt»",
+      "url": "https://floracanaria.com/canary_islands_flora/canarias/pisos_vegetacion_humboldt.html"
+     }
+    ]
+   },
+   {
+    "texto": {
+     "es": "En La Orotava vio el drago de Franchy, un drago gigante que un temporal tumbó en 1867.",
+     "en": "In La Orotava he saw the Franchy dragon tree, a giant drago that a storm brought down in 1867.",
+     "fr": "À La Orotava, il vit le dragonnier de Franchy, un dragonnier géant qu’une tempête abattit en 1867.",
+     "de": "In La Orotava sah er den Drachenbaum von Franchy, einen riesigen Drago, den 1867 ein Sturm umwarf.",
+     "it": "A La Orotava vide la dracena di Franchy, una dracena gigante che una tempesta abbatté nel 1867.",
+     "nl": "In La Orotava zag hij de drakenbloedboom van Franchy, een reusachtige drago die in 1867 door een storm omviel.",
+     "zh": "在拉奥罗塔瓦，他见到了弗兰奇龙血树，那是一棵巨大的龙血树，1867年被一场风暴刮倒。",
+     "zht": "在拉奧羅塔瓦，他見到了弗蘭奇龍血樹，那是一棵巨大的龍血樹，1867年被一場風暴颳倒。",
+     "bg": "В Ла Оротава видял драконовото дърво на Франчи — гигантско дърво, което буря повалила през 1867 г.",
+     "pl": "W La Orotava zobaczył smocze drzewo Franchy’ego, olbrzymie drzewo, które w 1867 roku powaliła burza.",
+     "ro": "La La Orotava a văzut arborele-dragon al lui Franchy, un arbore uriaș pe care o furtună l-a doborât în 1867."
+    },
+    "fuentes": [
+     {
+      "nombre": "Diario de Avisos, H. Luengo, «Humboldt y su tiempo» (17-11-2018)",
+      "url": "https://diariodeavisos.elespanol.com/2018/11/humboldt-y-su-tiempo/"
+     },
+     {
+      "nombre": "Flora Canaria, «Los pisos de vegetación de Humboldt»",
+      "url": "https://floracanaria.com/canary_islands_flora/canarias/pisos_vegetacion_humboldt.html"
+     }
+    ]
+   },
+   {
+    "texto": {
+     "es": "Cuenta una historia popular que, al ver el valle, se arrodilló. Puede que sea solo una leyenda.",
+     "en": "A popular story says that when he saw the valley, he knelt down. It may be only a legend.",
+     "fr": "Une histoire populaire raconte qu’en voyant la vallée, il s’agenouilla. Ce n’est peut-être qu’une légende.",
+     "de": "Eine volkstümliche Geschichte erzählt, er sei beim Anblick des Tals auf die Knie gefallen. Vielleicht ist das nur eine Legende.",
+     "it": "Una storia popolare racconta che, vedendo la valle, si inginocchiò. Forse è solo una leggenda.",
+     "nl": "Volgens een volksverhaal knielde hij neer toen hij het dal zag. Misschien is het maar een legende.",
+     "zh": "民间流传着一个故事：他看到这座山谷时，跪了下来。这或许只是个传说。",
+     "zht": "民間流傳著一個故事：他看到這座山谷時，跪了下來。這或許只是個傳說。",
+     "bg": "Народна история разказва, че като видял долината, коленичил. Може би това е само легенда.",
+     "pl": "Według popularnej opowieści na widok doliny uklęknął. Być może to tylko legenda.",
+     "ro": "O poveste populară spune că, văzând valea, a îngenuncheat. Poate că e doar o legendă."
+    },
+    "fuentes": [
+     {
+      "nombre": "Flora Canaria, «Los pisos de vegetación de Humboldt»",
+      "url": "https://floracanaria.com/canary_islands_flora/canarias/pisos_vegetacion_humboldt.html"
+     }
+    ],
+    "leyenda": true
+   },
+   {
+    "texto": {
+     "es": "Hoy un mirador del valle lleva su nombre.",
+     "en": "Today a viewpoint over the valley bears his name.",
+     "fr": "Aujourd’hui, un belvédère de la vallée porte son nom.",
+     "de": "Heute trägt ein Aussichtspunkt über dem Tal seinen Namen.",
+     "it": "Oggi un belvedere sulla valle porta il suo nome.",
+     "nl": "Nu draagt een uitkijkpunt over het dal zijn naam.",
+     "zh": "如今，山谷中的一座观景台以他的名字命名。",
+     "zht": "如今，山谷中的一座觀景台以他的名字命名。",
+     "bg": "Днес една панорамна площадка над долината носи името му.",
+     "pl": "Dziś jego imię nosi punkt widokowy nad doliną.",
+     "ro": "Astăzi, un belvedere din vale îi poartă numele."
+    },
+    "fuentes": [
+     {
+      "nombre": "Flora Canaria, «Los pisos de vegetación de Humboldt»",
+      "url": "https://floracanaria.com/canary_islands_flora/canarias/pisos_vegetacion_humboldt.html"
+     }
+    ]
+   }
+  ],
+  "pensar": {
+   "es": "Humboldt vio este valle hace más de 200 años. ¿Qué cree que reconocería hoy, y qué no?",
+   "en": "Humboldt saw this valley more than 200 years ago. What do you think he would recognise today, and what not?",
+   "fr": "Humboldt a vu cette vallée il y a plus de 200 ans. Que reconnaîtrait-il aujourd’hui, à votre avis, et que ne reconnaîtrait-il pas ?",
+   "de": "Humboldt sah dieses Tal vor über 200 Jahren. Was würde er heute wohl wiedererkennen und was nicht?",
+   "it": "Humboldt vide questa valle più di 200 anni fa. Che cosa crede che riconoscerebbe oggi, e che cosa no?",
+   "nl": "Humboldt zag dit dal meer dan 200 jaar geleden. Wat zou hij nu volgens u herkennen, en wat niet?",
+   "zh": "洪堡在200多年前见过这座山谷。您觉得今天他还能认出什么，又会认不出什么？",
+   "zht": "洪堡在200多年前見過這座山谷。您覺得今天他還能認出什麼，又會認不出什麼？",
+   "bg": "Хумболт видял тази долина преди повече от 200 години. Какво според вас би познал днес и какво — не?",
+   "pl": "Humboldt widział tę dolinę ponad 200 lat temu. Co rozpoznałby dziś, a czego już nie?",
+   "ro": "Humboldt a văzut această vale acum peste 200 de ani. Ce credeți că ar recunoaște astăzi și ce nu?"
+  },
+  "estado": "leída en sus fuentes",
+  "leida": "2026-12-04",
+  "en_el_prototipo": false,
+  "pensar_estado": "propuesta: Jerome la ve antes de integrarla (B8, apartado 2)",
+  "idiomas": "traducida por el chat a mano el 4-12-2026; sin leer por un nativo (IDIOMAS.md)",
+  "notas": "La parte 3 es una leyenda, dicha como tal (fuente de divulgación). Sin la estatua de 2009 (no se leyó la fuente)."
+ },
+ "preparado": "2026-12-04"
+}

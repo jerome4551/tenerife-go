@@ -1,0 +1,249 @@
+{
+ "id": "aa-tegueste-aire",
+ "bloque": "B2",
+ "municipio": "Tegueste",
+ "ine": "38046",
+ "nucleo": null,
+ "ficha_app": "ciudad-tegueste",
+ "coordenadas": [
+  28.5228,
+  -16.3379
+ ],
+ "tipo": "aire",
+ "antigua": {
+  "fuente": "CNIG, Fototeca Digital",
+  "autorizacion": "../../../fotos-autorizaciones/README.md (1.1)",
+  "vuelo": "Interministerial",
+  "año": null,
+  "fotograma": null,
+  "visor": "https://fototeca.cnig.es/fototeca?center=-1818726.7,3315048.2&zoom=15&srs=EPSG:3857",
+  "licencia": "CC BY 4.0",
+  "licencia_texto": "Uso libre citando la procedencia (CNIG, correo del 3-12-2026)",
+  "credito": {
+   "es": "Obra derivada de VueloInterministerial 1976-1986 CC-BY 4.0 scne.es",
+   "en": "Obra derivada de VueloInterministerial 1976-1986 CC-BY 4.0 scne.es",
+   "fr": "Obra derivada de VueloInterministerial 1976-1986 CC-BY 4.0 scne.es",
+   "de": "Obra derivada de VueloInterministerial 1976-1986 CC-BY 4.0 scne.es",
+   "it": "Obra derivada de VueloInterministerial 1976-1986 CC-BY 4.0 scne.es",
+   "nl": "Obra derivada de VueloInterministerial 1976-1986 CC-BY 4.0 scne.es",
+   "zh": "Obra derivada de VueloInterministerial 1976-1986 CC-BY 4.0 scne.es",
+   "zht": "Obra derivada de VueloInterministerial 1976-1986 CC-BY 4.0 scne.es",
+   "bg": "Obra derivada de VueloInterministerial 1976-1986 CC-BY 4.0 scne.es",
+   "pl": "Obra derivada de VueloInterministerial 1976-1986 CC-BY 4.0 scne.es",
+   "ro": "Obra derivada de VueloInterministerial 1976-1986 CC-BY 4.0 scne.es"
+  },
+  "credito_leido": "captura del CNIG del 3-12-2026",
+  "original": null,
+  "fichero": null,
+  "sha256": null,
+  "estado": "falta elegir el fotograma en el visor y bajarlo"
+ },
+ "hoy": {
+  "fuente": "CNIG, PNOA",
+  "año": 2024,
+  "visor": "https://fototeca.cnig.es/fototeca?center=-1818726.7,3315048.2&zoom=15&srs=EPSG:3857",
+  "licencia": "CC BY 4.0",
+  "credito": {
+   "es": "Obra derivada de PNOA 2024 CC-BY 4.0 scne.es",
+   "en": "Obra derivada de PNOA 2024 CC-BY 4.0 scne.es",
+   "fr": "Obra derivada de PNOA 2024 CC-BY 4.0 scne.es",
+   "de": "Obra derivada de PNOA 2024 CC-BY 4.0 scne.es",
+   "it": "Obra derivada de PNOA 2024 CC-BY 4.0 scne.es",
+   "nl": "Obra derivada de PNOA 2024 CC-BY 4.0 scne.es",
+   "zh": "Obra derivada de PNOA 2024 CC-BY 4.0 scne.es",
+   "zht": "Obra derivada de PNOA 2024 CC-BY 4.0 scne.es",
+   "bg": "Obra derivada de PNOA 2024 CC-BY 4.0 scne.es",
+   "pl": "Obra derivada de PNOA 2024 CC-BY 4.0 scne.es",
+   "ro": "Obra derivada de PNOA 2024 CC-BY 4.0 scne.es"
+  },
+  "credito_leido": "captura del CNIG del 3-12-2026",
+  "original": null,
+  "fichero": null,
+  "sha256": null,
+  "estado": "falta bajar el PNOA 2024 con el mismo encuadre que la antigua"
+ },
+ "historia": {
+  "id": "h-tegueste",
+  "clase": "dato",
+  "titulo": {
+   "es": "Barcos en un pueblo sin mar",
+   "en": "Ships in a town without sea",
+   "fr": "Des bateaux dans un village sans mer",
+   "de": "Schiffe in einem Ort ohne Meer",
+   "it": "Navi in un paese senza mare",
+   "nl": "Schepen in een dorp zonder zee",
+   "zh": "没有海的小镇里的船",
+   "zht": "沒有海的小鎮裡的船",
+   "bg": "Кораби в село без море",
+   "pl": "Statki w miasteczku bez morza",
+   "ro": "Corăbii într-un sat fără mare"
+  },
+  "partes": [
+   {
+    "texto": {
+     "es": "Tegueste no tiene ni un metro de costa.",
+     "en": "Tegueste does not have a single metre of coastline.",
+     "fr": "Tegueste n’a pas un seul mètre de côte.",
+     "de": "Tegueste hat keinen einzigen Meter Küste.",
+     "it": "Tegueste non ha nemmeno un metro di costa.",
+     "nl": "Tegueste heeft geen meter kust.",
+     "zh": "特格斯特连一米海岸线都没有。",
+     "zht": "特格斯特連一公尺海岸線都沒有。",
+     "bg": "Тегесте няма нито метър бряг.",
+     "pl": "Tegueste nie ma ani metra wybrzeża.",
+     "ro": "Tegueste nu are niciun metru de coastă."
+    },
+    "fuentes": [
+     {
+      "nombre": "El Debate, C. Royo-Villanova, «Tegueste, la cara tranquila y auténtica de Tenerife» (29-07-2026)",
+      "url": "https://www.eldebate.com/estilo-vida/viajar/20260729/tegueste-cara-tranquila-autentica-tenerife-lejos-turismo-sol-playa_444325.html"
+     }
+    ]
+   },
+   {
+    "texto": {
+     "es": "Pero cada cuatro años, en la Librea, unos barcos sobre ruedas y un castillo escenifican una batalla en la plaza.",
+     "en": "But every four years, at the Librea festival, ships on wheels and a castle stage a battle in the square.",
+     "fr": "Mais tous les quatre ans, lors de la Librea, des bateaux sur roues et un château mettent en scène une bataille sur la place.",
+     "de": "Doch alle vier Jahre, bei der Librea, stellen Schiffe auf Rädern und eine Burg auf dem Platz eine Schlacht nach.",
+     "it": "Ma ogni quattro anni, nella Librea, navi su ruote e un castello mettono in scena una battaglia in piazza.",
+     "nl": "Maar om de vier jaar, tijdens de Librea, spelen schepen op wielen en een kasteel op het plein een veldslag na.",
+     "zh": "但每四年，在「利布雷亚」节（Librea）上，装着轮子的船和一座城堡会在广场上演一场战斗。",
+     "zht": "但每四年，在「利布雷亞」節（Librea）上，裝著輪子的船和一座城堡會在廣場上演一場戰鬥。",
+     "bg": "Но на всеки четири години, по време на празника Либрея, кораби на колела и крепост пресъздават битка на площада.",
+     "pl": "Ale co cztery lata, podczas święta Librea, statki na kołach i zamek odgrywają na placu bitwę.",
+     "ro": "Dar o dată la patru ani, la sărbătoarea Librea, corăbii pe roți și un castel pun în scenă o bătălie în piață."
+    },
+    "fuentes": [
+     {
+      "nombre": "El Debate, C. Royo-Villanova, «Tegueste, la cara tranquila y auténtica de Tenerife» (29-07-2026)",
+      "url": "https://www.eldebate.com/estilo-vida/viajar/20260729/tegueste-cara-tranquila-autentica-tenerife-lejos-turismo-sol-playa_444325.html"
+     },
+     {
+      "nombre": "RTVC, Tegueste presenta las Fiestas de Los Remedios 2026 con la Librea (18-08-2026)",
+      "url": "https://rtvc.es/tegueste-presenta-las-fiestas-de-los-remedios-2026-con-la-librea-18-agosto-2026/"
+     }
+    ]
+   },
+   {
+    "texto": {
+     "es": "La fiesta nace de una promesa del pueblo a la Virgen de los Remedios, en 1583.",
+     "en": "The festival goes back to a vow the townspeople made to the Virgin of Los Remedios in 1583.",
+     "fr": "La fête naît d’un vœu fait par les habitants à la Vierge de los Remedios, en 1583.",
+     "de": "Das Fest geht auf ein Gelübde zurück, das die Bewohner 1583 der Virgen de los Remedios ablegten.",
+     "it": "La festa nasce da un voto del paese alla Virgen de los Remedios, nel 1583.",
+     "nl": "Het feest gaat terug op een gelofte van het dorp aan de Maagd van los Remedios, in 1583.",
+     "zh": "这个节日源于1583年村民向雷梅迪奥斯圣母许下的一个誓愿。",
+     "zht": "這個節日源於1583年村民向雷梅迪奧斯聖母許下的一個誓願。",
+     "bg": "Празникът води началото си от обет, който жителите дали на Дева Мария де лос Ремедиос през 1583 г.",
+     "pl": "Święto wywodzi się ze ślubowania, które mieszkańcy złożyli w 1583 roku Matce Bożej de los Remedios.",
+     "ro": "Sărbătoarea se trage dintr-un legământ făcut de localnici Fecioarei de los Remedios, în 1583."
+    },
+    "fuentes": [
+     {
+      "nombre": "RTVC, Tegueste presenta las Fiestas de Los Remedios 2026 con la Librea (18-08-2026)",
+      "url": "https://rtvc.es/tegueste-presenta-las-fiestas-de-los-remedios-2026-con-la-librea-18-agosto-2026/"
+     }
+    ]
+   },
+   {
+    "texto": {
+     "es": "Desde 2007 es Bien de Interés Cultural.",
+     "en": "Since 2007 it has been protected heritage (Bien de Interés Cultural).",
+     "fr": "Depuis 2007, elle est classée Bien d’intérêt culturel.",
+     "de": "Seit 2007 ist es als Kulturgut (Bien de Interés Cultural) geschützt.",
+     "it": "Dal 2007 è Bene di interesse culturale.",
+     "nl": "Sinds 2007 is het beschermd cultureel erfgoed (Bien de Interés Cultural).",
+     "zh": "自2007年起，它被列为文化遗产保护项目。",
+     "zht": "自2007年起，它被列為文化遺產保護項目。",
+     "bg": "От 2007 г. е обект от културен интерес.",
+     "pl": "Od 2007 roku jest chronionym dobrem kultury (Bien de Interés Cultural).",
+     "ro": "Din 2007 este bun de interes cultural."
+    },
+    "fuentes": [
+     {
+      "nombre": "RTVC, Tegueste presenta las Fiestas de Los Remedios 2026 con la Librea (18-08-2026)",
+      "url": "https://rtvc.es/tegueste-presenta-las-fiestas-de-los-remedios-2026-con-la-librea-18-agosto-2026/"
+     }
+    ]
+   }
+  ],
+  "pensar": {
+   "es": "¿Por qué cree que un pueblo sin mar celebra su fiesta con barcos?",
+   "en": "Why do you think a town with no sea celebrates its festival with ships?",
+   "fr": "Pourquoi, à votre avis, un village sans mer fête-t-il avec des bateaux ?",
+   "de": "Warum feiert ein Ort ohne Meer sein Fest wohl mit Schiffen?",
+   "it": "Perché crede che un paese senza mare festeggi con le navi?",
+   "nl": "Waarom viert een dorp zonder zee zijn feest volgens u met schepen?",
+   "zh": "您觉得，一个没有海的小镇为什么要用船来庆祝节日？",
+   "zht": "您覺得，一個沒有海的小鎮為什麼要用船來慶祝節日？",
+   "bg": "Защо според вас село без море празнува с кораби?",
+   "pl": "Dlaczego miasteczko bez morza świętuje ze statkami?",
+   "ro": "De ce credeți că un sat fără mare își face sărbătoarea cu corăbii?"
+  },
+  "estado": "leída en sus fuentes",
+  "leida": "2026-12-04",
+  "en_el_prototipo": false,
+  "pensar_estado": "propuesta: Jerome la ve antes de integrarla (B8, apartado 2)",
+  "idiomas": "traducida por el chat a mano el 4-12-2026; sin leer por un nativo (IDIOMAS.md)"
+ },
+ "historia_bloque": "B4",
+ "poblacion": {
+  "censo": {
+   "año": 1981,
+   "personas": 6504,
+   "tipo": "población de hecho (quien pasó allí la noche del censo)",
+   "fuente": {
+    "nombre": "INE, tabla 3071, población de hecho de los censos (1900-1991)",
+    "url": "https://www.ine.es/jaxiT3/Tabla.htm?t=3071"
+   }
+  },
+  "padron": {
+   "año": 2026,
+   "personas": 11452,
+   "tipo": "cifra oficial del padrón a 1 de enero",
+   "fuente": {
+    "nombre": "INE, tabla 2892, cifras oficiales del Padrón municipal (Santa Cruz de Tenerife)",
+    "url": "https://www.ine.es/jaxiT3/Tabla.htm?t=2892"
+   }
+  },
+  "frase": {
+   "es": "En el censo de 1981 se contaron en Tegueste 6.504 personas; según el padrón de 2026, hoy viven 11.452.",
+   "en": "The 1981 census counted 6,504 people in Tegueste; according to the 2026 municipal register, 11,452 live there today.",
+   "fr": "Le recensement de 1981 a compté 6 504 personnes à Tegueste ; selon le registre municipal de 2026, 11 452 y vivent aujourd’hui.",
+   "de": "Bei der Volkszählung von 1981 wurden in Tegueste 6.504 Menschen gezählt; laut Melderegister von 2026 leben dort heute 11.452.",
+   "it": "Nel censimento del 1981 a Tegueste si contarono 6.504 persone; secondo l’anagrafe del 2026, oggi ci vivono 11.452.",
+   "nl": "Bij de volkstelling van 1981 werden in Tegueste 6.504 mensen geteld; volgens het bevolkingsregister van 2026 wonen er nu 11.452.",
+   "zh": "1981年人口普查时，特格斯特共统计到6504人；据2026年户籍登记，如今这里有11452位居民。",
+   "zht": "1981年人口普查時，特格斯特共統計到6504人；據2026年戶籍登記，如今這裡有11452位居民。",
+   "bg": "При преброяването от 1981 г. в Тегесте са преброени 6 504 души; според регистъра на населението от 2026 г. днес там живеят 11 452 души.",
+   "pl": "W spisie ludności z 1981 roku w gminie Tegueste naliczono 6504 osoby; według rejestru mieszkańców z 2026 roku mieszkają tam dziś 11 452 osoby.",
+   "ro": "La recensământul din 1981, în Tegueste au fost numărate 6.504 persoane; potrivit registrului populației din 2026, astăzi locuiesc acolo 11.452 de persoane."
+  },
+  "nota": {
+   "es": "El censo contaba a quien pasó allí la noche del censo, también a los visitantes; el padrón cuenta a quien vive allí.",
+   "en": "The census counted everyone who spent census night there, visitors included; the municipal register counts the people who live there.",
+   "fr": "Le recensement comptait ceux qui avaient passé la nuit du recensement sur place, visiteurs compris ; le registre municipal compte ceux qui y vivent.",
+   "de": "Die Volkszählung erfasste alle, die in der Zählnacht dort übernachteten, auch Besucher; das Einwohnerregister zählt, wer dort wohnt.",
+   "it": "Il censimento contava chi aveva passato lì la notte del censimento, visitatori compresi; l’anagrafe conta chi ci vive.",
+   "nl": "De volkstelling telde iedereen die er de nacht van de telling doorbracht, ook bezoekers; het bevolkingsregister telt wie er woont.",
+   "zh": "人口普查统计的是普查当晚在当地过夜的所有人，包括游客；户籍登记统计的是在当地居住的人。",
+   "zht": "人口普查統計的是普查當晚在當地過夜的所有人，包括遊客；戶籍登記統計的是在當地居住的人。",
+   "bg": "Преброяването отчитало всички, пренощували там в нощта на преброяването, включително гостите; регистърът на населението отчита живеещите там.",
+   "pl": "Spis ludności obejmował wszystkich, którzy spędzili tam noc spisu, także przyjezdnych; rejestr mieszkańców liczy tych, którzy tam mieszkają.",
+   "ro": "Recensământul îi număra pe toți cei care petreceau acolo noaptea recensământului, inclusiv vizitatorii; registrul populației îi numără pe cei care locuiesc acolo."
+  },
+  "nota_fuente": {
+   "nombre": "INE, «Alteraciones de los municipios en los Censos de Población desde 1842», metodología",
+   "url": "https://ine.es/alteraciones/alteraciones_municipios_metodologia.pdf"
+  },
+  "aviso": "El censo es el más cercano al fotograma (1981, si es de 1980 a 1986). Si el fotograma es de otro año, se cambia (B2, apartado 4).",
+  "serie_censos": {
+   "1960": 4217,
+   "1970": 5312,
+   "1981": 6504,
+   "1991": 7979
+  }
+ },
+ "preparado": "2026-12-04"
+}

@@ -1,0 +1,245 @@
+{
+ "id": "aa-rosario-aire",
+ "bloque": "B2",
+ "municipio": "El Rosario",
+ "ine": "38032",
+ "nucleo": null,
+ "ficha_app": "ciudad-rosario",
+ "coordenadas": [
+  28.451,
+  -16.3672
+ ],
+ "tipo": "aire",
+ "antigua": {
+  "fuente": "CNIG, Fototeca Digital",
+  "autorizacion": "../../../fotos-autorizaciones/README.md (1.1)",
+  "vuelo": "Interministerial",
+  "año": null,
+  "fotograma": null,
+  "visor": "https://fototeca.cnig.es/fototeca?center=-1821988.4,3305954.5&zoom=15&srs=EPSG:3857",
+  "licencia": "CC BY 4.0",
+  "licencia_texto": "Uso libre citando la procedencia (CNIG, correo del 3-12-2026)",
+  "credito": {
+   "es": "Obra derivada de VueloInterministerial 1976-1986 CC-BY 4.0 scne.es",
+   "en": "Obra derivada de VueloInterministerial 1976-1986 CC-BY 4.0 scne.es",
+   "fr": "Obra derivada de VueloInterministerial 1976-1986 CC-BY 4.0 scne.es",
+   "de": "Obra derivada de VueloInterministerial 1976-1986 CC-BY 4.0 scne.es",
+   "it": "Obra derivada de VueloInterministerial 1976-1986 CC-BY 4.0 scne.es",
+   "nl": "Obra derivada de VueloInterministerial 1976-1986 CC-BY 4.0 scne.es",
+   "zh": "Obra derivada de VueloInterministerial 1976-1986 CC-BY 4.0 scne.es",
+   "zht": "Obra derivada de VueloInterministerial 1976-1986 CC-BY 4.0 scne.es",
+   "bg": "Obra derivada de VueloInterministerial 1976-1986 CC-BY 4.0 scne.es",
+   "pl": "Obra derivada de VueloInterministerial 1976-1986 CC-BY 4.0 scne.es",
+   "ro": "Obra derivada de VueloInterministerial 1976-1986 CC-BY 4.0 scne.es"
+  },
+  "credito_leido": "captura del CNIG del 3-12-2026",
+  "original": null,
+  "fichero": null,
+  "sha256": null,
+  "estado": "falta elegir el fotograma en el visor y bajarlo"
+ },
+ "hoy": {
+  "fuente": "CNIG, PNOA",
+  "año": 2024,
+  "visor": "https://fototeca.cnig.es/fototeca?center=-1821988.4,3305954.5&zoom=15&srs=EPSG:3857",
+  "licencia": "CC BY 4.0",
+  "credito": {
+   "es": "Obra derivada de PNOA 2024 CC-BY 4.0 scne.es",
+   "en": "Obra derivada de PNOA 2024 CC-BY 4.0 scne.es",
+   "fr": "Obra derivada de PNOA 2024 CC-BY 4.0 scne.es",
+   "de": "Obra derivada de PNOA 2024 CC-BY 4.0 scne.es",
+   "it": "Obra derivada de PNOA 2024 CC-BY 4.0 scne.es",
+   "nl": "Obra derivada de PNOA 2024 CC-BY 4.0 scne.es",
+   "zh": "Obra derivada de PNOA 2024 CC-BY 4.0 scne.es",
+   "zht": "Obra derivada de PNOA 2024 CC-BY 4.0 scne.es",
+   "bg": "Obra derivada de PNOA 2024 CC-BY 4.0 scne.es",
+   "pl": "Obra derivada de PNOA 2024 CC-BY 4.0 scne.es",
+   "ro": "Obra derivada de PNOA 2024 CC-BY 4.0 scne.es"
+  },
+  "credito_leido": "captura del CNIG del 3-12-2026",
+  "original": null,
+  "fichero": null,
+  "sha256": null,
+  "estado": "falta bajar el PNOA 2024 con el mismo encuadre que la antigua"
+ },
+ "historia": {
+  "id": "h-rosario",
+  "clase": "hecho",
+  "titulo": {
+   "es": "El día que El Rosario se hizo pequeño",
+   "en": "The day El Rosario got smaller",
+   "fr": "Le jour où El Rosario rapetissa",
+   "de": "Der Tag, an dem El Rosario kleiner wurde",
+   "it": "Il giorno in cui El Rosario diventò piccolo",
+   "nl": "De dag dat El Rosario kleiner werd",
+   "zh": "埃尔罗萨里奥变小的那一天",
+   "zht": "埃爾羅薩里奧變小的那一天",
+   "bg": "Денят, в който Ел Росарио се смали",
+   "pl": "Dzień, w którym El Rosario się zmniejszyło",
+   "ro": "Ziua în care El Rosario s-a micșorat"
+  },
+  "partes": [
+   {
+    "texto": {
+     "es": "En 1972, El Rosario cedió a Santa Cruz una gran parte de su territorio.",
+     "en": "In 1972 El Rosario handed over a large part of its territory to Santa Cruz.",
+     "fr": "En 1972, El Rosario céda à Santa Cruz une grande partie de son territoire.",
+     "de": "1972 trat El Rosario einen großen Teil seines Gebiets an Santa Cruz ab.",
+     "it": "Nel 1972 El Rosario cedette a Santa Cruz gran parte del suo territorio.",
+     "nl": "In 1972 stond El Rosario een groot deel van zijn grondgebied af aan Santa Cruz.",
+     "zh": "1972年，埃尔罗萨里奥把很大一部分辖区划给了圣克鲁斯。",
+     "zht": "1972年，埃爾羅薩里奧把很大一部分轄區劃給了聖克魯斯。",
+     "bg": "През 1972 г. Ел Росарио отстъпило на Санта Крус голяма част от територията си.",
+     "pl": "W 1972 roku gmina El Rosario oddała Santa Cruz dużą część swojego terytorium.",
+     "ro": "În 1972, El Rosario a cedat orașului Santa Cruz o mare parte din teritoriul său."
+    },
+    "fuentes": [
+     {
+      "nombre": "RTVC, Santa Cruz y El Rosario conmemoran la cesión del territorio (30-12-2022)",
+      "url": "https://rtvc.es/conemoracion-territorio-cedido-para-el-distrito-suroeste/"
+     }
+    ]
+   },
+   {
+    "texto": {
+     "es": "Unos 11.000 vecinos amanecieron en otro municipio.",
+     "en": "Some 11,000 residents woke up in a different municipality.",
+     "fr": "Quelque 11 000 habitants se réveillèrent dans une autre commune.",
+     "de": "Rund 11.000 Einwohner wachten in einer anderen Gemeinde auf.",
+     "it": "Circa 11.000 abitanti si svegliarono in un altro comune.",
+     "nl": "Zo’n 11.000 inwoners werden wakker in een andere gemeente.",
+     "zh": "约1.1万名居民一觉醒来，就属于另一个市镇了。",
+     "zht": "約1.1萬名居民一覺醒來，就屬於另一個市鎮了。",
+     "bg": "Около 11 000 жители се събудили в друга община.",
+     "pl": "Około 11 000 mieszkańców obudziło się w innej gminie.",
+     "ro": "Vreo 11.000 de locuitori s-au trezit într-un alt municipiu."
+    },
+    "fuentes": [
+     {
+      "nombre": "RTVC, Santa Cruz y El Rosario conmemoran la cesión del territorio (30-12-2022)",
+      "url": "https://rtvc.es/conemoracion-territorio-cedido-para-el-distrito-suroeste/"
+     }
+    ]
+   },
+   {
+    "texto": {
+     "es": "Aquellas tierras son hoy dos distritos de Santa Cruz.",
+     "en": "Those lands are now two districts of Santa Cruz.",
+     "fr": "Ces terres forment aujourd’hui deux districts de Santa Cruz.",
+     "de": "Diese Gebiete sind heute zwei Stadtbezirke von Santa Cruz.",
+     "it": "Quelle terre sono oggi due distretti di Santa Cruz.",
+     "nl": "Die gronden zijn nu twee stadsdelen van Santa Cruz.",
+     "zh": "那片土地如今是圣克鲁斯的两个区。",
+     "zht": "那片土地如今是聖克魯斯的兩個區。",
+     "bg": "Днес тези земи са два района на Санта Крус.",
+     "pl": "Te ziemie są dziś dwiema dzielnicami Santa Cruz.",
+     "ro": "Acele pământuri sunt astăzi două districte ale orașului Santa Cruz."
+    },
+    "fuentes": [
+     {
+      "nombre": "RTVC, Santa Cruz y El Rosario conmemoran la cesión del territorio (30-12-2022)",
+      "url": "https://rtvc.es/conemoracion-territorio-cedido-para-el-distrito-suroeste/"
+     }
+    ]
+   },
+   {
+    "texto": {
+     "es": "Por eso el censo de El Rosario bajó de 15.783 personas en 1970 a 5.570 en 1981.",
+     "en": "That is why El Rosario’s census count fell from 15,783 people in 1970 to 5,570 in 1981.",
+     "fr": "C’est pourquoi le recensement d’El Rosario passa de 15 783 personnes en 1970 à 5 570 en 1981.",
+     "de": "Deshalb sank die Zahl bei der Volkszählung in El Rosario von 15.783 Menschen 1970 auf 5.570 im Jahr 1981.",
+     "it": "Per questo il censimento di El Rosario scese da 15.783 persone nel 1970 a 5.570 nel 1981.",
+     "nl": "Daarom daalde de volkstelling van El Rosario van 15.783 mensen in 1970 naar 5.570 in 1981.",
+     "zh": "因此，埃尔罗萨里奥的普查人口从1970年的15783人降到了1981年的5570人。",
+     "zht": "因此，埃爾羅薩里奧的普查人口從1970年的15783人降到了1981年的5570人。",
+     "bg": "Затова при преброяването населението на Ел Росарио спаднало от 15 783 души през 1970 г. на 5 570 през 1981 г.",
+     "pl": "Dlatego według spisów liczba ludności El Rosario spadła z 15 783 osób w 1970 roku do 5 570 w 1981 roku.",
+     "ro": "De aceea, la recensământ, El Rosario a scăzut de la 15.783 de persoane în 1970 la 5.570 în 1981."
+    },
+    "fuentes": [
+     {
+      "nombre": "INE, tabla 3071, población de hecho de los censos (1900-1991)",
+      "url": "https://www.ine.es/jaxiT3/Tabla.htm?t=3071"
+     }
+    ]
+   }
+  ],
+  "pensar": {
+   "es": "¿Qué cree que cambia para una familia que, sin mudarse, pasa a vivir en otro municipio?",
+   "en": "What do you think changes for a family that, without moving house, ends up living in another municipality?",
+   "fr": "Qu’est-ce qui change, à votre avis, pour une famille qui, sans déménager, se retrouve dans une autre commune ?",
+   "de": "Was ändert sich wohl für eine Familie, die ohne Umzug plötzlich in einer anderen Gemeinde wohnt?",
+   "it": "Che cosa crede che cambi per una famiglia che, senza traslocare, si ritrova a vivere in un altro comune?",
+   "nl": "Wat verandert er volgens u voor een gezin dat, zonder te verhuizen, ineens in een andere gemeente woont?",
+   "zh": "一个家庭没有搬家，却成了另一个市镇的居民。您觉得对他们来说，什么会改变？",
+   "zht": "一個家庭沒有搬家，卻成了另一個市鎮的居民。您覺得對他們來說，什麼會改變？",
+   "bg": "Какво според вас се променя за едно семейство, което, без да се мести, вече живее в друга община?",
+   "pl": "Co zmienia się dla rodziny, która bez przeprowadzki nagle mieszka w innej gminie?",
+   "ro": "Ce credeți că se schimbă pentru o familie care, fără să se mute, ajunge să locuiască în alt municipiu?"
+  },
+  "estado": "leída en sus fuentes",
+  "leida": "2026-12-04",
+  "en_el_prototipo": false,
+  "pensar_estado": "propuesta: Jerome la ve antes de integrarla (B8, apartado 2)",
+  "idiomas": "traducida por el chat a mano el 4-12-2026; sin leer por un nativo (IDIOMAS.md)"
+ },
+ "historia_bloque": "B4",
+ "poblacion": {
+  "censo": {
+   "año": 1981,
+   "personas": 5570,
+   "tipo": "población de hecho (quien pasó allí la noche del censo)",
+   "fuente": {
+    "nombre": "INE, tabla 3071, población de hecho de los censos (1900-1991)",
+    "url": "https://www.ine.es/jaxiT3/Tabla.htm?t=3071"
+   }
+  },
+  "padron": {
+   "año": 2026,
+   "personas": 18124,
+   "tipo": "cifra oficial del padrón a 1 de enero",
+   "fuente": {
+    "nombre": "INE, tabla 2892, cifras oficiales del Padrón municipal (Santa Cruz de Tenerife)",
+    "url": "https://www.ine.es/jaxiT3/Tabla.htm?t=2892"
+   }
+  },
+  "frase": {
+   "es": "En el censo de 1981 se contaron en El Rosario 5.570 personas; según el padrón de 2026, hoy viven 18.124.",
+   "en": "The 1981 census counted 5,570 people in El Rosario; according to the 2026 municipal register, 18,124 live there today.",
+   "fr": "Le recensement de 1981 a compté 5 570 personnes à El Rosario ; selon le registre municipal de 2026, 18 124 y vivent aujourd’hui.",
+   "de": "Bei der Volkszählung von 1981 wurden in El Rosario 5.570 Menschen gezählt; laut Melderegister von 2026 leben dort heute 18.124.",
+   "it": "Nel censimento del 1981 ad El Rosario si contarono 5.570 persone; secondo l’anagrafe del 2026, oggi ci vivono 18.124.",
+   "nl": "Bij de volkstelling van 1981 werden in El Rosario 5.570 mensen geteld; volgens het bevolkingsregister van 2026 wonen er nu 18.124.",
+   "zh": "1981年人口普查时，埃尔罗萨里奥共统计到5570人；据2026年户籍登记，如今这里有18124位居民。",
+   "zht": "1981年人口普查時，埃爾羅薩里奧共統計到5570人；據2026年戶籍登記，如今這裡有18124位居民。",
+   "bg": "При преброяването от 1981 г. в Ел Росарио са преброени 5 570 души; според регистъра на населението от 2026 г. днес там живеят 18 124 души.",
+   "pl": "W spisie ludności z 1981 roku w gminie El Rosario naliczono 5570 osób; według rejestru mieszkańców z 2026 roku mieszkają tam dziś 18 124 osoby.",
+   "ro": "La recensământul din 1981, în El Rosario au fost numărate 5.570 de persoane; potrivit registrului populației din 2026, astăzi locuiesc acolo 18.124 de persoane."
+  },
+  "nota": {
+   "es": "El censo contaba a quien pasó allí la noche del censo, también a los visitantes; el padrón cuenta a quien vive allí.",
+   "en": "The census counted everyone who spent census night there, visitors included; the municipal register counts the people who live there.",
+   "fr": "Le recensement comptait ceux qui avaient passé la nuit du recensement sur place, visiteurs compris ; le registre municipal compte ceux qui y vivent.",
+   "de": "Die Volkszählung erfasste alle, die in der Zählnacht dort übernachteten, auch Besucher; das Einwohnerregister zählt, wer dort wohnt.",
+   "it": "Il censimento contava chi aveva passato lì la notte del censimento, visitatori compresi; l’anagrafe conta chi ci vive.",
+   "nl": "De volkstelling telde iedereen die er de nacht van de telling doorbracht, ook bezoekers; het bevolkingsregister telt wie er woont.",
+   "zh": "人口普查统计的是普查当晚在当地过夜的所有人，包括游客；户籍登记统计的是在当地居住的人。",
+   "zht": "人口普查統計的是普查當晚在當地過夜的所有人，包括遊客；戶籍登記統計的是在當地居住的人。",
+   "bg": "Преброяването отчитало всички, пренощували там в нощта на преброяването, включително гостите; регистърът на населението отчита живеещите там.",
+   "pl": "Spis ludności obejmował wszystkich, którzy spędzili tam noc spisu, także przyjezdnych; rejestr mieszkańców liczy tych, którzy tam mieszkają.",
+   "ro": "Recensământul îi număra pe toți cei care petreceau acolo noaptea recensământului, inclusiv vizitatorii; registrul populației îi numără pe cei care locuiesc acolo."
+  },
+  "nota_fuente": {
+   "nombre": "INE, «Alteraciones de los municipios en los Censos de Población desde 1842», metodología",
+   "url": "https://ine.es/alteraciones/alteraciones_municipios_metodologia.pdf"
+  },
+  "aviso": "El censo es el más cercano al fotograma (1981, si es de 1980 a 1986). Si el fotograma es de otro año, se cambia (B2, apartado 4).",
+  "serie_censos": {
+   "1960": 8118,
+   "1970": 15783,
+   "1981": 5570,
+   "1991": 8856
+  }
+ },
+ "preparado": "2026-12-04"
+}

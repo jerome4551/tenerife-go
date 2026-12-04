@@ -1,0 +1,194 @@
+{
+ "id": "aa-puerto-botanico-1893",
+ "bloque": "B3",
+ "municipio": "Puerto de la Cruz",
+ "ine": "38028",
+ "nucleo": null,
+ "ficha_app": "jardin-botanico-puerto-cruz",
+ "coordenadas": [
+  28.4116,
+  -16.5358
+ ],
+ "tipo": "antigua",
+ "etapa": "J5",
+ "antigua": {
+  "fuente": "BVPB (copia digital de la colección José A. Pérez Cruz, FEDAC)",
+  "autorizacion": "../../../fotos-autorizaciones/README.md (1.2)",
+  "signatura": "1704",
+  "titulo": "JARDÍN BOTÁNICO",
+  "fecha": "1893",
+  "fecha_mostrar": {
+   "es": "1893",
+   "en": "1893",
+   "fr": "1893",
+   "de": "1893",
+   "it": "1893",
+   "nl": "1893",
+   "zh": "1893",
+   "zht": "1893",
+   "bg": "1893",
+   "pl": "1893",
+   "ro": "1893"
+  },
+  "autor": "Carl Norman (1861–1936)",
+  "editor": null,
+  "ficha": "https://bvpb.mcu.es/es/consulta/registro.do?id=495154",
+  "ficha_estado": "495154 (prevista)",
+  "regla": "autor muerto antes de 1946",
+  "licencia": "CC BY 4.0",
+  "licencia_texto": "La copia digital se distribuye bajo licencia Attribution 4.0 International (CC BY 4.0)",
+  "licencia_leida": null,
+  "credito": {
+   "es": "Carl Norman, 1893 · Biblioteca Virtual de Patrimonio Bibliográfico · CC BY 4.0 · modificada",
+   "en": "Carl Norman, 1893 · Biblioteca Virtual de Patrimonio Bibliográfico · CC BY 4.0 · modified",
+   "fr": "Carl Norman, 1893 · Biblioteca Virtual de Patrimonio Bibliográfico · CC BY 4.0 · modifiée",
+   "de": "Carl Norman, 1893 · Biblioteca Virtual de Patrimonio Bibliográfico · CC BY 4.0 · bearbeitet",
+   "it": "Carl Norman, 1893 · Biblioteca Virtual de Patrimonio Bibliográfico · CC BY 4.0 · modificata",
+   "nl": "Carl Norman, 1893 · Biblioteca Virtual de Patrimonio Bibliográfico · CC BY 4.0 · bewerkt",
+   "zh": "Carl Norman, 1893 · Biblioteca Virtual de Patrimonio Bibliográfico · CC BY 4.0 · 已修改",
+   "zht": "Carl Norman, 1893 · Biblioteca Virtual de Patrimonio Bibliográfico · CC BY 4.0 · 已修改",
+   "bg": "Carl Norman, 1893 · Biblioteca Virtual de Patrimonio Bibliográfico · CC BY 4.0 · обработена",
+   "pl": "Carl Norman, 1893 · Biblioteca Virtual de Patrimonio Bibliográfico · CC BY 4.0 · zmodyfikowane",
+   "ro": "Carl Norman, 1893 · Biblioteca Virtual de Patrimonio Bibliográfico · CC BY 4.0 · modificată"
+  },
+  "credito_estado": "propuesto: se confirma con la ficha al bajarla",
+  "original": null,
+  "fichero": null,
+  "sha256": null,
+  "estado": "falta bajarla: la BVPB no deja que un programa lea sus fichas; Jerome abre la ficha en el móvil, comprueba la signatura y el título, baja el PDF y lo manda (DESCARGAS.md)"
+ },
+ "hoy": {
+  "fuente": "pendiente: la hace Jerome desde el mismo sitio",
+  "fichero": null
+ },
+ "historia": {
+  "id": "h-botanico",
+  "clase": "hecho",
+  "titulo": {
+   "es": "El jardín del rey",
+   "en": "The king’s garden",
+   "fr": "Le jardin du roi",
+   "de": "Der Garten des Königs",
+   "it": "Il giardino del re",
+   "nl": "De tuin van de koning",
+   "zh": "国王的花园",
+   "zht": "國王的花園",
+   "bg": "Градината на краля",
+   "pl": "Ogród króla",
+   "ro": "Grădina regelui"
+  },
+  "partes": [
+   {
+    "texto": {
+     "es": "Lo mandó crear el rey Carlos III, por una Real Orden del 17 de agosto de 1788.",
+     "en": "King Carlos III ordered it, by a Royal Order of 17 August 1788.",
+     "fr": "Le roi Carlos III ordonna sa création par un ordre royal du 17 août 1788.",
+     "de": "König Carlos III. ließ ihn anlegen, per königlicher Anordnung vom 17. August 1788.",
+     "it": "Lo fece creare il re Carlos III, con un ordine reale del 17 agosto 1788.",
+     "nl": "Koning Carlos III liet hem aanleggen, bij koninklijk besluit van 17 augustus 1788.",
+     "zh": "它是国王卡洛斯三世下令建造的，依据的是1788年8月17日的一道王室敕令。",
+     "zht": "它是國王卡洛斯三世下令建造的，依據的是1788年8月17日的一道王室敕令。",
+     "bg": "Създадена е по нареждане на крал Карлос III, с кралска заповед от 17 август 1788 г.",
+     "pl": "Założyć go kazał król Carlos III królewskim rozporządzeniem z 17 sierpnia 1788 roku.",
+     "ro": "A fost creată din ordinul regelui Carlos III, printr-un ordin regal din 17 august 1788."
+    },
+    "fuentes": [
+     {
+      "nombre": "A. García Cabezón, guía del Jardín de Aclimatación de La Orotava (ULPGC)",
+      "url": "https://mdc.ulpgc.es/files/original/4e779ef68398b5c8498c5d3cb6e010617c06f8c7.pdf"
+     },
+     {
+      "nombre": "Turismo de Tenerife, Jardín Botánico",
+      "url": "https://www.webtenerife.co.uk/what-see/gardens-and-parks/jardin-botanico/"
+     }
+    ]
+   },
+   {
+    "texto": {
+     "es": "Era un jardín de aclimatación: las plantas de los trópicos se acostumbraban aquí a un clima nuevo antes de llevarlas a los jardines de Madrid y Aranjuez.",
+     "en": "It was an acclimatisation garden: plants from the tropics got used to a new climate here before being taken to the gardens of Madrid and Aranjuez.",
+     "fr": "C’était un jardin d’acclimatation : les plantes des tropiques s’habituaient ici à un climat nouveau avant d’être emmenées dans les jardins de Madrid et d’Aranjuez.",
+     "de": "Es war ein Akklimatisierungsgarten: Pflanzen aus den Tropen gewöhnten sich hier an ein neues Klima, bevor sie in die Gärten von Madrid und Aranjuez kamen.",
+     "it": "Era un giardino di acclimatazione: le piante dei tropici si abituavano qui a un clima nuovo prima di essere portate nei giardini di Madrid e di Aranjuez.",
+     "nl": "Het was een acclimatisatietuin: planten uit de tropen wenden hier aan een nieuw klimaat voordat ze naar de tuinen van Madrid en Aranjuez gingen.",
+     "zh": "这是一座驯化园：热带植物先在这里适应新的气候，再被运往马德里和阿兰胡埃斯的花园。",
+     "zht": "這是一座馴化園：熱帶植物先在這裡適應新的氣候，再被運往馬德里和阿蘭胡埃斯的花園。",
+     "bg": "Била е аклиматизационна градина: растенията от тропиците свиквали тук с нов климат, преди да ги отнесат в градините на Мадрид и Аранхуес.",
+     "pl": "Był to ogród aklimatyzacyjny: rośliny z tropików przyzwyczajały się tu do nowego klimatu, zanim trafiły do ogrodów Madrytu i Aranjuez.",
+     "ro": "Era o grădină de aclimatizare: plantele de la tropice se obișnuiau aici cu o climă nouă înainte de a fi duse în grădinile din Madrid și Aranjuez."
+    },
+    "fuentes": [
+     {
+      "nombre": "A. Darias Príncipe, «Aportación a la jardinería de Canarias» (ULPGC)",
+      "url": "https://mdc.ulpgc.es/files/original/bfcb80b39dc1a9e1b8b09412902dd0762ccbf775.pdf"
+     },
+     {
+      "nombre": "Turismo de Tenerife, Jardín Botánico",
+      "url": "https://www.webtenerife.co.uk/what-see/gardens-and-parks/jardin-botanico/"
+     }
+    ]
+   },
+   {
+    "texto": {
+     "es": "El rey se lo encargó a Alonso de Nava Grimón, marqués de Villanueva del Prado.",
+     "en": "The king entrusted it to Alonso de Nava Grimón, Marquis of Villanueva del Prado.",
+     "fr": "Le roi le confia à Alonso de Nava Grimón, marquis de Villanueva del Prado.",
+     "de": "Der König beauftragte damit Alonso de Nava Grimón, den Marqués de Villanueva del Prado.",
+     "it": "Il re lo affidò ad Alonso de Nava Grimón, marchese di Villanueva del Prado.",
+     "nl": "De koning gaf de opdracht aan Alonso de Nava Grimón, markies van Villanueva del Prado.",
+     "zh": "国王把这项任务交给了比利亚努埃瓦德尔普拉多侯爵阿隆索·德纳瓦·格里蒙。",
+     "zht": "國王把這項任務交給了比利亞努埃瓦德爾普拉多侯爵阿隆索·德納瓦·格里蒙。",
+     "bg": "Кралят възложил задачата на Алонсо де Нава Гримон, маркиз на Вилянуева дел Прадо.",
+     "pl": "Prace król powierzył markizowi de Villanueva del Prado — był nim Alonso de Nava Grimón.",
+     "ro": "Regele i-a încredințat-o lui Alonso de Nava Grimón, marchiz de Villanueva del Prado."
+    },
+    "fuentes": [
+     {
+      "nombre": "A. García Cabezón, guía del Jardín de Aclimatación de La Orotava (ULPGC)",
+      "url": "https://mdc.ulpgc.es/files/original/4e779ef68398b5c8498c5d3cb6e010617c06f8c7.pdf"
+     }
+    ]
+   },
+   {
+    "texto": {
+     "es": "Se pensó en tres sitios: La Laguna, Santa Úrsula y el Puerto. Ganó el Puerto.",
+     "en": "Three places were considered: La Laguna, Santa Úrsula and Puerto de la Cruz. Puerto de la Cruz won.",
+     "fr": "On pensa à trois endroits : La Laguna, Santa Úrsula et Puerto de la Cruz. Puerto de la Cruz l’emporta.",
+     "de": "Drei Orte kamen in Frage: La Laguna, Santa Úrsula und Puerto de la Cruz. Puerto de la Cruz setzte sich durch.",
+     "it": "Si pensò a tre luoghi: La Laguna, Santa Úrsula e Puerto de la Cruz. Vinse Puerto de la Cruz.",
+     "nl": "Er waren drie plekken in beeld: La Laguna, Santa Úrsula en Puerto de la Cruz. Puerto de la Cruz won.",
+     "zh": "当时考虑过三个地方：拉拉古纳、圣乌苏拉和克鲁斯港。最后选中了克鲁斯港。",
+     "zht": "當時考慮過三個地方：拉拉古納、聖烏蘇拉和克魯斯港。最後選中了克魯斯港。",
+     "bg": "Обмисляли три места: Ла Лагуна, Санта Урсула и Пуерто де ла Крус. Избран бил Пуерто де ла Крус.",
+     "pl": "W grę wchodziły trzy miejsca: La Laguna, Santa Úrsula i Puerto de la Cruz. Wygrało Puerto de la Cruz.",
+     "ro": "S-au luat în calcul trei locuri: La Laguna, Santa Úrsula și Puerto de la Cruz. A câștigat Puerto de la Cruz."
+    },
+    "fuentes": [
+     {
+      "nombre": "A. Darias Príncipe, «Aportación a la jardinería de Canarias» (ULPGC)",
+      "url": "https://mdc.ulpgc.es/files/original/bfcb80b39dc1a9e1b8b09412902dd0762ccbf775.pdf"
+     }
+    ]
+   }
+  ],
+  "pensar": {
+   "es": "Si usted fuera el marqués, ¿por qué elegiría el Puerto y no La Laguna?",
+   "en": "If you were the marquis, why would you choose Puerto de la Cruz and not La Laguna?",
+   "fr": "Si vous étiez le marquis, pourquoi choisiriez-vous Puerto de la Cruz plutôt que La Laguna ?",
+   "de": "Wenn Sie der Marqués wären: Warum würden Sie Puerto de la Cruz wählen und nicht La Laguna?",
+   "it": "Se Lei fosse il marchese, perché sceglierebbe Puerto de la Cruz e non La Laguna?",
+   "nl": "Als u de markies was, waarom zou u dan Puerto de la Cruz kiezen en niet La Laguna?",
+   "zh": "如果您是那位侯爵，为什么会选克鲁斯港，而不是拉拉古纳？",
+   "zht": "如果您是那位侯爵，為什麼會選克魯斯港，而不是拉拉古納？",
+   "bg": "Ако бяхте маркизът, защо бихте избрали Пуерто де ла Крус, а не Ла Лагуна?",
+   "pl": "Dlaczego markiz mógł wybrać Puerto de la Cruz, a nie La Lagunę?",
+   "ro": "Dacă ați fi fost marchizul, de ce ați fi ales Puerto de la Cruz și nu La Laguna?"
+  },
+  "estado": "leída en sus fuentes",
+  "leida": "2026-12-04",
+  "en_el_prototipo": false,
+  "pensar_estado": "propuesta: Jerome la ve antes de integrarla (B8, apartado 2)",
+  "idiomas": "traducida por el chat a mano el 4-12-2026; sin leer por un nativo (IDIOMAS.md)"
+ },
+ "preparado": "2026-12-04"
+}

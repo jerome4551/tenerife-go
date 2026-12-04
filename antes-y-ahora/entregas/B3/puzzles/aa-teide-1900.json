@@ -1,0 +1,187 @@
+{
+ "id": "aa-teide-1900",
+ "bloque": "B3",
+ "municipio": "La Orotava",
+ "ine": "38026",
+ "nucleo": null,
+ "ficha_app": "caldeira-canadas",
+ "coordenadas": [
+  28.22,
+  -16.62
+ ],
+ "tipo": "antigua",
+ "etapa": "J5",
+ "antigua": {
+  "fuente": "BVPB (copia digital de la colección José A. Pérez Cruz, FEDAC)",
+  "autorizacion": "../../../fotos-autorizaciones/README.md (1.2)",
+  "signatura": "1561",
+  "titulo": "EL TEIDE",
+  "fecha": "hacia 1900",
+  "fecha_mostrar": {
+   "es": "hacia 1900",
+   "en": "c. 1900",
+   "fr": "vers 1900",
+   "de": "um 1900",
+   "it": "verso il 1900",
+   "nl": "rond 1900",
+   "zh": "约1900年",
+   "zht": "約1900年",
+   "bg": "около 1900 г.",
+   "pl": "ok. 1900",
+   "ro": "în jurul anului 1900"
+  },
+  "autor": null,
+  "editor": "Maison Alexandre",
+  "ficha": "https://bvpb.mcu.es/es/consulta/registro.do?id=495011",
+  "ficha_estado": "495011 (prevista)",
+  "regla": "sin autor, publicada antes de 1946 (postal o impresa)",
+  "licencia": "CC BY 4.0",
+  "licencia_texto": "La copia digital se distribuye bajo licencia Attribution 4.0 International (CC BY 4.0)",
+  "licencia_leida": null,
+  "credito": {
+   "es": "hacia 1900 · Biblioteca Virtual de Patrimonio Bibliográfico · CC BY 4.0 · modificada",
+   "en": "c. 1900 · Biblioteca Virtual de Patrimonio Bibliográfico · CC BY 4.0 · modified",
+   "fr": "vers 1900 · Biblioteca Virtual de Patrimonio Bibliográfico · CC BY 4.0 · modifiée",
+   "de": "um 1900 · Biblioteca Virtual de Patrimonio Bibliográfico · CC BY 4.0 · bearbeitet",
+   "it": "verso il 1900 · Biblioteca Virtual de Patrimonio Bibliográfico · CC BY 4.0 · modificata",
+   "nl": "rond 1900 · Biblioteca Virtual de Patrimonio Bibliográfico · CC BY 4.0 · bewerkt",
+   "zh": "约1900年 · Biblioteca Virtual de Patrimonio Bibliográfico · CC BY 4.0 · 已修改",
+   "zht": "約1900年 · Biblioteca Virtual de Patrimonio Bibliográfico · CC BY 4.0 · 已修改",
+   "bg": "около 1900 г. · Biblioteca Virtual de Patrimonio Bibliográfico · CC BY 4.0 · обработена",
+   "pl": "ok. 1900 · Biblioteca Virtual de Patrimonio Bibliográfico · CC BY 4.0 · zmodyfikowane",
+   "ro": "în jurul anului 1900 · Biblioteca Virtual de Patrimonio Bibliográfico · CC BY 4.0 · modificată"
+  },
+  "credito_estado": "propuesto: se confirma con la ficha al bajarla",
+  "original": null,
+  "fichero": null,
+  "sha256": null,
+  "estado": "falta bajarla: la BVPB no deja que un programa lea sus fichas; Jerome abre la ficha en el móvil, comprueba la signatura y el título, baja el PDF y lo manda (DESCARGAS.md)"
+ },
+ "hoy": {
+  "fuente": "pendiente: la hace Jerome desde el mismo sitio",
+  "fichero": null
+ },
+ "historia": {
+  "id": "h-guayota",
+  "clase": "leyenda",
+  "titulo": {
+   "es": "Guayota, el demonio del Teide",
+   "en": "Guayota, the demon of Teide",
+   "fr": "Guayota, le démon du Teide",
+   "de": "Guayota, der Dämon des Teide",
+   "it": "Guayota, il demone del Teide",
+   "nl": "Guayota, de demon van de Teide",
+   "zh": "瓜约塔：泰德峰的恶魔",
+   "zht": "瓜約塔：泰德峰的惡魔",
+   "bg": "Гуайота, демонът на Тейде",
+   "pl": "Guayota, demon Teide",
+   "ro": "Guayota, demonul din Teide"
+  },
+  "partes": [
+   {
+    "texto": {
+     "es": "Los guanches llamaban al Teide Echeyde, que quiere decir «morada de Guayota, el Maligno».",
+     "en": "The Guanches called Teide Echeyde, which means “home of Guayota, the Evil One”.",
+     "fr": "Les Guanches appelaient le Teide Echeyde, ce qui veut dire «demeure de Guayota, le Malin».",
+     "de": "Die Guanchen nannten den Teide Echeyde, das heißt „Wohnstatt Guayotas, des Bösen“.",
+     "it": "I guanci chiamavano il Teide Echeyde, che significa «dimora di Guayota, il Maligno».",
+     "nl": "De Guanchen noemden de Teide Echeyde, wat ‘woonplaats van Guayota, de Boze’ betekent.",
+     "zh": "关切人把泰德峰叫作「埃切伊德」（Echeyde），意思是「恶神瓜约塔的居所」。",
+     "zht": "關切人把泰德峰叫作「埃切伊德」（Echeyde），意思是「惡神瓜約塔的居所」。",
+     "bg": "Гуанчите наричали Тейде Ечейде, което означава „обиталище на Гуайота, Злия“.",
+     "pl": "Guanczowie nazywali Teide Echeyde, co znaczy „siedziba Guayoty, Złego”.",
+     "ro": "Guanșii numeau vulcanul Teide Echeyde, adică „locuința lui Guayota, Cel Rău”."
+    },
+    "fuentes": [
+     {
+      "nombre": "Parque Nacional del Teide (MITECO), Historia",
+      "url": "https://www.miteco.gob.es/es/parques-nacionales-oapn/red-parques-nacionales/parques-nacionales/teide/historia.html"
+     }
+    ]
+   },
+   {
+    "texto": {
+     "es": "Cuenta la leyenda que un día Guayota raptó a Magec, el dios del Sol, y lo encerró dentro del volcán. La isla se quedó a oscuras.",
+     "en": "Legend has it that one day Guayota kidnapped Magec, the god of the Sun, and locked him inside the volcano. The island was left in darkness.",
+     "fr": "La légende raconte qu’un jour Guayota enleva Magec, le dieu du Soleil, et l’enferma dans le volcan. L’île resta dans le noir.",
+     "de": "Der Legende nach entführte Guayota eines Tages Magec, den Gott der Sonne, und sperrte ihn in den Vulkan. Die Insel lag im Dunkeln.",
+     "it": "Narra la leggenda che un giorno Guayota rapì Magec, il dio del Sole, e lo rinchiuse dentro il vulcano. L’isola rimase al buio.",
+     "nl": "Volgens de legende ontvoerde Guayota op een dag Magec, de zonnegod, en sloot hem op in de vulkaan. Het eiland bleef in het donker.",
+     "zh": "传说有一天，瓜约塔劫走了太阳神马格克（Magec），把他关进火山里。整座岛陷入一片黑暗。",
+     "zht": "傳說有一天，瓜約塔劫走了太陽神馬格克（Magec），把他關進火山裡。整座島陷入一片黑暗。",
+     "bg": "Според легендата един ден Гуайота отвлякъл Магек, бога на Слънцето, и го затворил във вулкана. Островът потънал в мрак.",
+     "pl": "Legenda głosi, że pewnego dnia Guayota porwał Mageca, boga Słońca, i zamknął go we wnętrzu wulkanu. Wyspa pogrążyła się w ciemności.",
+     "ro": "Legenda spune că într-o zi Guayota l-a răpit pe Magec, zeul Soarelui, și l-a închis în vulcan. Insula a rămas în întuneric."
+    },
+    "fuentes": [
+     {
+      "nombre": "Parque Nacional del Teide (MITECO), Historia",
+      "url": "https://www.miteco.gob.es/es/parques-nacionales-oapn/red-parques-nacionales/parques-nacionales/teide/historia.html"
+     }
+    ]
+   },
+   {
+    "texto": {
+     "es": "Los guanches rogaron a Achamán, el dios supremo del cielo. Él liberó al Sol y venció a Guayota.",
+     "en": "The Guanches prayed to Achamán, the supreme god of the sky. He freed the Sun and defeated Guayota.",
+     "fr": "Les Guanches implorèrent Achamán, le dieu suprême du ciel. Il libéra le Soleil et vainquit Guayota.",
+     "de": "Die Guanchen flehten Achamán an, den höchsten Gott des Himmels. Er befreite die Sonne und besiegte Guayota.",
+     "it": "I guanci pregarono Achamán, il dio supremo del cielo. Lui liberò il Sole e sconfisse Guayota.",
+     "nl": "De Guanchen smeekten Achamán, de oppergod van de hemel. Hij bevrijdde de zon en versloeg Guayota.",
+     "zh": "关切人向天上的至高神阿查曼（Achamán）祈求。他放出了太阳，打败了瓜约塔。",
+     "zht": "關切人向天上的至高神阿查曼（Achamán）祈求。他放出了太陽，打敗了瓜約塔。",
+     "bg": "Гуанчите се помолили на Ачаман, върховния бог на небето. Той освободил Слънцето и победил Гуайота.",
+     "pl": "Guanczowie błagali Achamána, najwyższego boga nieba. Uwolnił on Słońce i pokonał Guayotę.",
+     "ro": "Guanșii s-au rugat la Achamán, zeul suprem al cerului. El a eliberat Soarele și l-a învins pe Guayota."
+    },
+    "fuentes": [
+     {
+      "nombre": "Parque Nacional del Teide (MITECO), Historia",
+      "url": "https://www.miteco.gob.es/es/parques-nacionales-oapn/red-parques-nacionales/parques-nacionales/teide/historia.html"
+     }
+    ]
+   },
+   {
+    "texto": {
+     "es": "Y selló la boca del volcán con una enorme roca: el Pan de Azúcar, el cono de la cima del Teide.",
+     "en": "And he sealed the mouth of the volcano with a huge rock: the Pan de Azúcar, the cone at the top of Teide.",
+     "fr": "Et il scella la bouche du volcan avec un énorme rocher : le Pan de Azúcar, le cône au sommet du Teide.",
+     "de": "Und er verschloss den Schlund des Vulkans mit einem riesigen Felsen: dem Pan de Azúcar, dem Kegel auf dem Gipfel des Teide.",
+     "it": "E sigillò la bocca del vulcano con un’enorme roccia: il Pan de Azúcar, il cono sulla cima del Teide.",
+     "nl": "En hij sloot de mond van de vulkaan af met een enorme rots: de Pan de Azúcar, de kegel op de top van de Teide.",
+     "zh": "他还用一块巨石封住了火山口：那就是「糖面包」（Pan de Azúcar），泰德峰顶的那座火山锥。",
+     "zht": "他還用一塊巨石封住了火山口：那就是「糖麵包」（Pan de Azúcar），泰德峰頂的那座火山錐。",
+     "bg": "И запечатал устието на вулкана с огромна скала: Пан де Асукар, конуса на върха на Тейде.",
+     "pl": "I zamknął krater wulkanu ogromną skałą: to Pan de Azúcar, stożek na szczycie Teide.",
+     "ro": "Și a pecetluit gura vulcanului cu o stâncă uriașă: Pan de Azúcar, conul din vârful muntelui Teide."
+    },
+    "fuentes": [
+     {
+      "nombre": "Parque Nacional del Teide (MITECO), Historia",
+      "url": "https://www.miteco.gob.es/es/parques-nacionales-oapn/red-parques-nacionales/parques-nacionales/teide/historia.html"
+     }
+    ]
+   }
+  ],
+  "pensar": {
+   "es": "Mire la cima del Teide: ¿ve el Pan de Azúcar del que habla la leyenda?",
+   "en": "Look at the top of Teide: can you see the Pan de Azúcar the legend talks about?",
+   "fr": "Regardez le sommet du Teide : voyez-vous le Pan de Azúcar dont parle la légende ?",
+   "de": "Schauen Sie auf den Gipfel des Teide: Sehen Sie den Pan de Azúcar, von dem die Legende erzählt?",
+   "it": "Guardi la cima del Teide: vede il Pan de Azúcar di cui parla la leggenda?",
+   "nl": "Kijk naar de top van de Teide: ziet u de Pan de Azúcar waar de legende over vertelt?",
+   "zh": "看看泰德峰顶：您能看到传说里的「糖面包」吗？",
+   "zht": "看看泰德峰頂：您能看到傳說裡的「糖麵包」嗎？",
+   "bg": "Погледнете върха на Тейде: виждате ли Пан де Асукар, за който разказва легендата?",
+   "pl": "Warto spojrzeć na szczyt Teide: czy widać Pan de Azúcar, o którym mówi legenda?",
+   "ro": "Priviți vârful Teide: vedeți Pan de Azúcar, despre care vorbește legenda?"
+  },
+  "estado": "leída en sus fuentes",
+  "leida": "2026-12-02",
+  "en_el_prototipo": true,
+  "pensar_estado": "propuesta: Jerome la ve antes de integrarla (B8, apartado 2)",
+  "idiomas": "traducida por el chat a mano el 4-12-2026; sin leer por un nativo (IDIOMAS.md)",
+  "notas": "Respecto al prototipo, solo se añade «Cuenta la leyenda que» en la parte 2, para que se lea como leyenda."
+ },
+ "preparado": "2026-12-04"
+}

@@ -1,0 +1,195 @@
+{
+ "id": "aa-santa-cruz-castillo-1868",
+ "bloque": "B4",
+ "municipio": "Santa Cruz de Tenerife",
+ "ine": "38038",
+ "nucleo": null,
+ "ficha_app": "castillo-san-cristobal",
+ "coordenadas": [
+  28.4677,
+  -16.2476
+ ],
+ "tipo": "antigua",
+ "etapa": "J5",
+ "antigua": {
+  "fuente": "BVPB (copia digital de la colección José A. Pérez Cruz, FEDAC)",
+  "autorizacion": "../../../fotos-autorizaciones/README.md (1.2)",
+  "signatura": "790",
+  "titulo": "SANTA CRUZ, PUERTO Y CASTILLO DE SAN CRISTÓBAL",
+  "fecha": "1868",
+  "fecha_mostrar": {
+   "es": "1868",
+   "en": "1868",
+   "fr": "1868",
+   "de": "1868",
+   "it": "1868",
+   "nl": "1868",
+   "zh": "1868",
+   "zht": "1868",
+   "bg": "1868",
+   "pl": "1868",
+   "ro": "1868"
+  },
+  "autor": null,
+  "editor": null,
+  "ficha": null,
+  "ficha_estado": "hacia 494407 (aproximada)",
+  "regla": "sin autor ni publicación conocida, de antes de 1876 y verificada",
+  "licencia": "CC BY 4.0",
+  "licencia_texto": "La copia digital se distribuye bajo licencia Attribution 4.0 International (CC BY 4.0)",
+  "licencia_leida": null,
+  "credito": {
+   "es": "1868 · Biblioteca Virtual de Patrimonio Bibliográfico · CC BY 4.0 · modificada",
+   "en": "1868 · Biblioteca Virtual de Patrimonio Bibliográfico · CC BY 4.0 · modified",
+   "fr": "1868 · Biblioteca Virtual de Patrimonio Bibliográfico · CC BY 4.0 · modifiée",
+   "de": "1868 · Biblioteca Virtual de Patrimonio Bibliográfico · CC BY 4.0 · bearbeitet",
+   "it": "1868 · Biblioteca Virtual de Patrimonio Bibliográfico · CC BY 4.0 · modificata",
+   "nl": "1868 · Biblioteca Virtual de Patrimonio Bibliográfico · CC BY 4.0 · bewerkt",
+   "zh": "1868 · Biblioteca Virtual de Patrimonio Bibliográfico · CC BY 4.0 · 已修改",
+   "zht": "1868 · Biblioteca Virtual de Patrimonio Bibliográfico · CC BY 4.0 · 已修改",
+   "bg": "1868 · Biblioteca Virtual de Patrimonio Bibliográfico · CC BY 4.0 · обработена",
+   "pl": "1868 · Biblioteca Virtual de Patrimonio Bibliográfico · CC BY 4.0 · zmodyfikowane",
+   "ro": "1868 · Biblioteca Virtual de Patrimonio Bibliográfico · CC BY 4.0 · modificată"
+  },
+  "credito_estado": "propuesto: se confirma con la ficha al bajarla",
+  "original": null,
+  "fichero": null,
+  "sha256": null,
+  "estado": "falta bajarla: la BVPB no deja que un programa lea sus fichas; Jerome abre la ficha en el móvil, comprueba la signatura y el título, baja el PDF y lo manda (DESCARGAS.md)",
+  "ficha_buscar": "Buscar en la BVPB por la signatura 790 («SANTA CRUZ, PUERTO Y CASTILLO DE SAN CRISTÓBAL»)."
+ },
+ "hoy": {
+  "fuente": "pendiente: la hace Jerome desde el mismo sitio",
+  "fichero": null
+ },
+ "historia": {
+  "id": "h-castillo",
+  "clase": "hecho",
+  "titulo": {
+   "es": "El castillo que está bajo la plaza",
+   "en": "The castle under the square",
+   "fr": "Le château sous la place",
+   "de": "Die Burg unter dem Platz",
+   "it": "Il castello sotto la piazza",
+   "nl": "Het kasteel onder het plein",
+   "zh": "广场下的城堡",
+   "zht": "廣場下的城堡",
+   "bg": "Крепостта под площада",
+   "pl": "Zamek pod placem",
+   "ro": "Castelul de sub piață"
+  },
+  "partes": [
+   {
+    "texto": {
+     "es": "El castillo de San Cristóbal se construyó en 1575 y fue el principal de la bahía.",
+     "en": "The Castle of San Cristóbal was built in 1575 and was the main fortress on the bay.",
+     "fr": "Le château de San Cristóbal fut construit en 1575 ; c’était le principal de la baie.",
+     "de": "Die Burg San Cristóbal wurde 1575 erbaut und war die wichtigste Festung der Bucht.",
+     "it": "Il castello di San Cristóbal fu costruito nel 1575 e fu il principale della baia.",
+     "nl": "Het kasteel van San Cristóbal werd in 1575 gebouwd en was het belangrijkste van de baai.",
+     "zh": "圣克里斯托瓦尔城堡建于1575年，曾是海湾最主要的城堡。",
+     "zht": "聖克里斯托瓦爾城堡建於1575年，曾是海灣最主要的城堡。",
+     "bg": "Крепостта Сан Кристобал е построена през 1575 г. и била главната в залива.",
+     "pl": "Zamek San Cristóbal zbudowano w 1575 roku; był najważniejszą twierdzą zatoki.",
+     "ro": "Castelul San Cristóbal a fost construit în 1575 și a fost principalul fort al golfului."
+    },
+    "fuentes": [
+     {
+      "nombre": "Museos de Tenerife (MHA), Centro de Interpretación «Castillo de San Cristóbal»",
+      "url": "https://www.museosdetenerife.org/mha-museo-de-historia-y-antropologia/?p=10741"
+     }
+    ]
+   },
+   {
+    "texto": {
+     "es": "En 1928 lo derribaron: la ciudad crecía.",
+     "en": "In 1928 it was pulled down: the city was growing.",
+     "fr": "En 1928, on le démolit : la ville grandissait.",
+     "de": "1928 wurde sie abgerissen: Die Stadt wuchs.",
+     "it": "Nel 1928 lo demolirono: la città cresceva.",
+     "nl": "In 1928 werd het gesloopt: de stad groeide.",
+     "zh": "1928年，城堡被拆除了：城市正在扩张。",
+     "zht": "1928年，城堡被拆除了：城市正在擴張。",
+     "bg": "През 1928 г. я съборили: градът растял.",
+     "pl": "W 1928 roku go zburzono: miasto się rozrastało.",
+     "ro": "În 1928 a fost dărâmat: orașul creștea."
+    },
+    "fuentes": [
+     {
+      "nombre": "Museos de Tenerife (MHA), Centro de Interpretación «Castillo de San Cristóbal»",
+      "url": "https://www.museosdetenerife.org/mha-museo-de-historia-y-antropologia/?p=10741"
+     },
+     {
+      "nombre": "RTVC, «Museos de Tenerife invita a adentrarse en la historia de Santa Cruz» (09-01-2026)",
+      "url": "https://rtvc.es/museos-de-tenerife-invita-a-adentrarse-en-la-historia-de-santa-cruz-9-enero-2026/"
+     }
+    ]
+   },
+   {
+    "texto": {
+     "es": "En junio de 2006, al reformar la plaza de España, aparecieron sus restos. Hoy se visitan bajo la plaza.",
+     "en": "In June 2006, during work on the Plaza de España, its remains came to light. Today they can be visited beneath the square.",
+     "fr": "En juin 2006, lors des travaux de la place d’Espagne, ses vestiges réapparurent. On les visite aujourd’hui sous la place.",
+     "de": "Im Juni 2006, beim Umbau der Plaza de España, kamen ihre Reste zum Vorschein. Heute kann man sie unter dem Platz besichtigen.",
+     "it": "Nel giugno 2006, durante i lavori in plaza de España, ne riaffiorarono i resti. Oggi si visitano sotto la piazza.",
+     "nl": "In juni 2006 kwamen bij de verbouwing van de Plaza de España de resten tevoorschijn. Nu kunt u ze onder het plein bezoeken.",
+     "zh": "2006年6月，在改造西班牙广场时，城堡遗迹重见天日。如今，人们可以在广场下面参观。",
+     "zht": "2006年6月，在改造西班牙廣場時，城堡遺跡重見天日。如今，人們可以在廣場下面參觀。",
+     "bg": "През юни 2006 г., при ремонта на площад Пласа де Еспаня, се появили останките ѝ. Днес те могат да се разгледат под площада.",
+     "pl": "W czerwcu 2006 roku, podczas przebudowy placu Plaza de España, odsłonięto jego pozostałości. Dziś można je zwiedzać pod placem.",
+     "ro": "În iunie 2006, la renovarea pieței Plaza de España, i-au apărut ruinele. Astăzi se pot vizita sub piață."
+    },
+    "fuentes": [
+     {
+      "nombre": "Museos de Tenerife (MHA), Centro de Interpretación «Castillo de San Cristóbal»",
+      "url": "https://www.museosdetenerife.org/mha-museo-de-historia-y-antropologia/?p=10741"
+     },
+     {
+      "nombre": "RTVC, «Museos de Tenerife invita a adentrarse en la historia de Santa Cruz» (09-01-2026)",
+      "url": "https://rtvc.es/museos-de-tenerife-invita-a-adentrarse-en-la-historia-de-santa-cruz-9-enero-2026/"
+     }
+    ]
+   },
+   {
+    "texto": {
+     "es": "Y su plano está dibujado en el fondo del lago de la plaza.",
+     "en": "And its ground plan is drawn on the bottom of the square’s pool.",
+     "fr": "Et son plan est dessiné au fond du bassin de la place.",
+     "de": "Und ihr Grundriss ist auf dem Boden des Wasserbeckens auf dem Platz nachgezeichnet.",
+     "it": "E la sua pianta è disegnata sul fondo del laghetto della piazza.",
+     "nl": "En de plattegrond is getekend op de bodem van de vijver op het plein.",
+     "zh": "城堡的平面图就画在广场水池的池底。",
+     "zht": "城堡的平面圖就畫在廣場水池的池底。",
+     "bg": "А планът ѝ е нарисуван на дъното на езерцето на площада.",
+     "pl": "A jego plan narysowano na dnie stawu na placu.",
+     "ro": "Iar planul lui este desenat pe fundul lacului din piață."
+    },
+    "fuentes": [
+     {
+      "nombre": "RTVC, «Museos de Tenerife invita a adentrarse en la historia de Santa Cruz» (09-01-2026)",
+      "url": "https://rtvc.es/museos-de-tenerife-invita-a-adentrarse-en-la-historia-de-santa-cruz-9-enero-2026/"
+     }
+    ]
+   }
+  ],
+  "pensar": {
+   "es": "La próxima vez que cruce la plaza de España, ¿qué cree que hay bajo sus pies?",
+   "en": "Next time you cross the Plaza de España, what do you think lies under your feet?",
+   "fr": "La prochaine fois que vous traverserez la place d’Espagne, qu’y aura-t-il sous vos pieds, à votre avis ?",
+   "de": "Wenn Sie das nächste Mal über die Plaza de España gehen: Was liegt wohl unter Ihren Füßen?",
+   "it": "La prossima volta che attraversa plaza de España, che cosa crede che ci sia sotto i Suoi piedi?",
+   "nl": "Wat ligt er volgens u onder uw voeten als u de volgende keer over de Plaza de España loopt?",
+   "zh": "下次您走过西班牙广场时，您觉得脚下有什么？",
+   "zht": "下次您走過西班牙廣場時，您覺得腳下有什麼？",
+   "bg": "Следващия път, когато минавате през Пласа де Еспаня, какво според вас ще има под краката ви?",
+   "pl": "Co kryje się pod stopami przechodniów na Plaza de España?",
+   "ro": "Data viitoare când traversați Plaza de España, ce credeți că se află sub picioarele dumneavoastră?"
+  },
+  "estado": "leída en sus fuentes",
+  "leida": "2026-12-04",
+  "en_el_prototipo": false,
+  "pensar_estado": "propuesta: Jerome la ve antes de integrarla (B8, apartado 2)",
+  "idiomas": "traducida por el chat a mano el 4-12-2026; sin leer por un nativo (IDIOMAS.md)"
+ },
+ "preparado": "2026-12-04"
+}
