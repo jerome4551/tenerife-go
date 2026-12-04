@@ -12705,6 +12705,71 @@ en «Monteverde», y la herramienta lo toma por el lugar del mapa con ese nombre
 chino pondría «常绿林» («bosque siempreverde») en ese rótulo. Vuelve a la otra sesión, con el cierre del PR-TF 6.2, que
 según Tenerife ON es solo de una parte del sendero.
 
+## Bloque 1 de la auditoría del 4 de diciembre: el aviso de instalar, el globo y doce retoques de idioma (nota 101)
+
+**De dónde sale.** De la auditoría completa que Jérôme pidió el 4 de diciembre a la sesión del Proyecto, repartida en
+ocho bloques. Este es el primero, en `auditoria-bloque-1.zip` (nota 101), con tres parches: el aviso de instalar (A1),
+el globo (A2 y A5) y doce retoques de idioma de su tabla C. Encima va un commit de aquí, las dos frases de las
+novedades de la 1.1.0, que Jérôme pidió cambiar antes de subirla («Primero las dos frases»). Aquí se había escrito
+otro arreglo para la ✕ del globo en el móvil: el globo se apartaba de los botones flotantes, que se quedaban a la
+vista. La auditoría lo arregla escondiendo mientras tanto el botón que pisa el globo. Con las dos capturas delante,
+Jérôme eligió la de la auditoría, que deja el globo más grande en los móviles pequeños, y el de aquí no se usa.
+
+**Lo que entra.** El aviso «Instalar Tenerife Go» ya no sale encima de lo que se abre: se pide a los 4 segundos, pero
+solo sale cuando su sitio sobre el mapa está libre, y se aparta en cuanto algo lo ocupa (un panel, un globo, la oferta
+del tour en camino). Antes pisaba la bienvenida, la oferta del tour, Emergencias, el perfil, el cielo, «Su cuerpo», la
+isla en 3D y otras pantallas, hasta que se cerraba con su ✕. El globo de un lugar ya no se cierra solo en las
+pantallas bajas (un iPhone SE dentro de Safari, un Android de 360 × 560, un móvil tumbado): al tocar su marcador, el
+grupo de marcadores lo retiraba porque quedaba por debajo del borde, y con él su globo; ahora el marcador del globo
+abierto cuenta como visible mientras esté a menos de una pantalla, como ya pasaba en escritorio. Y el botón flotante
+que pisa el globo abierto (la lupa, «Filtrar», el 3D, el coche, el trofeo, «Leyenda» y el zoom) se esconde mientras lo
+pisa y vuelve al cerrarlo: la ✕ ya no queda debajo de «Filtrar». Los retoques de idioma: «Organice su día» de usted,
+como el resto, en siete idiomas; el inglés, con la grafía británica del resto («Favourites», «centre», «catalogue»…);
+en neerlandés, «Bekijk deze plek op Tenerife»; en búlgaro, «{C}-те бряга»; en chino tradicional, 洗手間, «QR Code»,
+救生員值勤中 y 皺皮馬鈴薯; en francés, «manchots» y no «pingouins»; la capa de relieve con el mismo nombre en el menú, en el tour
+y en el asistente («Relieve», «Terrain», «Rzeźba terenu»…); la calidad del agua de baño como «Calidad del agua:
+excelente / buena / suficiente»; en inglés, «Reachable by bus (500 m)»; y en italiano, «Cieli sereni!». Y las dos
+frases de las novedades: «Fichas revisadas y corregidas según fuentes oficiales o publicadas, y otras mejoras», en los
+once, porque la app no enseña las fuentes de las fichas, y «con otra app delante» dicho como en cada idioma en inglés,
+búlgaro y rumano, también en la frase de la app que lo dice y en la nota al revisor.
+
+**Puesto y comprobado aquí.** Los tres parches entran con `git am` sobre el `main` del 4 de diciembre (`c28840b`), con
+sus mensajes y los mismos `patch-id`, y los 26 ficheros de la nota quedan iguales. El código, leído entero: no escribe
+HTML con `innerHTML`; el reloj que mira si el sitio del aviso está libre se para al cerrarlo, y al cerrarse el globo
+los botones vuelven a verse. Los doce retoques, leídos en su idioma, dicen lo mismo que el castellano. Pasado aquí,
+sobre el árbol con las dos frases: sin navegador, los controles de los datos y de los idiomas, el rumano (688 filas, 0
+errores y los 6 avisos de siempre), las preguntas frecuentes (129 en los once idiomas) y `auditar_idioma.js` en los
+diez idiomas, con 0 hallazgos en cada uno; con navegador, `probar_globo_borde.js` (83), `probar_instalar.js` (79 de
+79), `probar_superposiciones.js` (28), `auditar_desborde.js`, `probar_movil.js` (las 28), `probar_detalles_movil.js`
+(17), `auditar_mapa.js` (137), `auditar_web.js` (0 errores de página) y `auditar_app_store.js`. Todo en verde.
+
+**La auditoría entera** (bloque101, sobre el árbol con las dos frases, `407cff17`), de 15:51 a 19:48 UTC: todo en
+verde salvo un control de `probar_cuerpo.js` (1 de 879), «arrastrar 120 px con el dedo gira unos 66°», que dio 100°.
+No es del bloque, que no toca «Su cuerpo». Pasado aparte siete veces, con una copia que dice el ángulo también cuando
+sale bien: en el `main` del 4 de diciembre, sin el bloque, dio 66°, 107° y 99°; con el bloque, 87°, 91° y 85°. Al
+soltar el dedo en marcha, el personaje sigue girando por la inercia (si el último movimiento es de hace menos de 80
+ms), y cuánto depende de lo rápido que vaya la máquina. Esta era la más rápida de las últimas auditorías (el vídeo del
+entrenador, a 4,9 ms por cuadro; entre 5,1 y 9,7 en las quince anteriores que lo midieron), y el control salió en rojo
+en cuatro de las siete pasadas, dos en cada árbol. Se arregla en el control, no en la app, en un commit aparte: el
+dedo se para 150 ms antes de soltarse, y el control mide solo el arrastre (0,55° por px). Con el arreglo, cuatro
+pasadas, dos con el bloque y dos sin él: 66° y 132° en todas, «Girar» a 0° y a 180°, y los 879 controles en verde; y
+el control tal como queda en el repositorio, sobre el árbol final, también: 879 de 879. El árbol, sin cambios al
+acabar. Y lo demás: 1089 lugares, 84 con alias (en polaco, con un filtro puesto, «Pokazano 73 z 1089 miejsc»);
+preguntados al asistente en los once idiomas, los 1089 por su nombre entero y las 48 categorías por su rótulo; 196
+pantallas y fichas por idioma, y ningún texto sin traducir; 1.135 etiquetas distintas y 0 filas sin ficha; 160.203
+textos leídos en el registro; 2.347 nombres propios en cirílico y ninguna variante sospechosa; el globo, 83 de 83; el
+aviso de instalar, 79 de 79; el estado de los lugares, 29 de 29; el «Pase de viaje», 475 de 475; el cielo, 312; el
+perfil, 155; el entrenador, 89; «Antes de salir» y «Mi coche», 250; «Organice su día», 686 de 686; el lector de avisos
+de AEMET, 32 de 32; el service worker, 104 de 104; `app/www/`, 258 ficheros; y la ficha de la tienda, con las
+novedades de la 1.1.0, en verde.
+
+**Lo que queda.** Los siete bloques siguientes de la auditoría del 4 de diciembre, que irán llegando: entre ellos, los
+enlaces legales del pie, que en las pantallas muy pequeñas pisan un poco el globo encajado (su D4, en el bloque 5), y
+la ✕ del globo, que se toca pero mide 24 px. La 1.1.0 sube a Apple cuando Jérôme diga que está listo. Y la nota 97
+(los senderos de Anaga), que sigue esperando a la otra sesión, y el bloque de los rocódromos (nota 100), que espera el
+sí de Jérôme. El bloque 2 de la auditoría (nota 102, la dirección de «A→B» y «Con mascotas») llegó mientras se cerraba
+este y va detrás, con su auditoría entera.
+
 ## La política de privacidad · lo que decía y lo que la app hace
 
 Decía dos cosas que no eran ciertas, en los diez idiomas:
