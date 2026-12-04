@@ -443,9 +443,11 @@ for (const L of ['en', 'de', 'it', 'nl', 'pl', 'ro']) IGUAL_OK[L].push('MTB Anag
 const LUGARES_EXTRA = ['La Granja', 'La Manzanilla', 'Barmanía', 'Chimisay',
                        'Anaga', 'Teno', 'Vilaflor'];
 
-/* Rotulos de la interfaz que este idioma deja igual a proposito. El frances
-   traduce "Friendly Zone" y el ingles no puede; el ingles dice "Bundle"
-   donde el italiano dice "Pack". Por eso, otra vez, por idioma. */
+/* Rotulos de la interfaz que este idioma deja igual a proposito. El ingles
+   dice "Bundle" donde el italiano dice "Pack". Por eso, otra vez, por idioma.
+   («Friendly Zone 🐾» estuvo aqui en seis idiomas hasta el 4 de diciembre de
+   2026: desde la nota 102 la categoria se llama «Con mascotas 🐾» y cada
+   idioma la dice a su manera.) */
 const IGUAL_UI = {
   /* LOS NOMBRES DE FIESTA. El 9 de octubre de 2026 este control empezo a
      verlos (contaba llaves y se le escapaban; ver la seccion 2) y salieron
@@ -464,18 +466,18 @@ const IGUAL_UI = {
      Centauri», como el castellano, y el italiano escribe «Nebulosa
      planetaria» y «Nebulosa oscura» igual. Salen de las traducciones de
      Stellarium, no de un olvido. */
-  en: ['Friendly Zone 🐾', '🏪 Tenerife Go Shop', 'Kaus Australis'],
+  en: ['🏪 Tenerife Go Shop', 'Kaus Australis'],
   fr: ['Pack Tenerife Go', 'Carnaval de Santa Cruz', 'Kaus Australis'],
-  de: ['Friendly Zone 🐾', '🏪 Tenerife Go Shop', 'Kaus Australis'],
+  de: ['🏪 Tenerife Go Shop', 'Kaus Australis'],
   /* y la ficha (20 de octubre): «supergigante» es la palabra italiana */
   /* y la ficha del planeta (22 de octubre): «Temperatura media» se escribe igual en italiano */
-  it: ['Friendly Zone 🐾', 'Pack Tenerife Go', 'Alfa Centauri', 'Nebulosa planetaria', 'Nebulosa oscura', 'supergigante', 'Temperatura media: {t} °C'],
-  nl: ['Friendly Zone 🐾', 'Kaus Australis'],
+  it: ['Pack Tenerife Go', 'Alfa Centauri', 'Nebulosa planetaria', 'Nebulosa oscura', 'supergigante', 'Temperatura media: {t} °C'],
+  nl: ['Kaus Australis'],
   zh: [], zht: [], bg: [],
-  pl: ['Friendly Zone 🐾', '🏪 Tenerife Go Shop', 'Alfa Centauri', 'Kaus Australis'],
-  /* el rumano, como el polaco: la zona y la tienda se llaman asi (bloque 1 del rumano), y las dos
+  pl: ['🏪 Tenerife Go Shop', 'Alfa Centauri', 'Kaus Australis'],
+  /* el rumano, como el polaco: la tienda se llama asi (bloque 1 del rumano), y las dos
      estrellas, como las escriben el castellano y la UAI (bloque 2) */
-  ro: ['Friendly Zone 🐾', '🏪 Tenerife Go Shop', 'Alfa Centauri', 'Kaus Australis']
+  ro: ['🏪 Tenerife Go Shop', 'Alfa Centauri', 'Kaus Australis']
 };
 /* LOS AVATARES (modulos/perfil.js; 23 de octubre de 2026, con los de oro).
    Nombres propios que en estos idiomas se escriben igual que en castellano:

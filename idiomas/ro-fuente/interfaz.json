@@ -160,7 +160,7 @@
      "gasolinera": "Gasolineras",
      "gasolinera_barata": "Gasolineras más baratas",
      "faros": "Faros",
-     "petfriendly": "Friendly Zone 🐾",
+     "petfriendly": "Con mascotas 🐾",
      "accesible": "Accesible ♿",
      "puerto_comercial": "Puertos Comerciales",
      "puerto_ocio": "Puertos & Marinas",
@@ -342,7 +342,7 @@
      "gasolinera": "Benzinării",
      "gasolinera_barata": "Cele mai ieftine benzinării",
      "faros": "Faruri",
-     "petfriendly": "Friendly Zone 🐾",
+     "petfriendly": "Cu animale de companie 🐾",
      "accesible": "Accesibil ♿",
      "puerto_comercial": "Porturi comerciale",
      "puerto_ocio": "Porturi de agrement",
@@ -2619,8 +2619,8 @@
    "tabla": "(anonima)",
    "clave": "catPetsZona",
    "forma": "texto",
-   "es": "Friendly Zone 🐾",
-   "ro": "Friendly Zone 🐾"
+   "es": "Con mascotas 🐾",
+   "ro": "Cu animale de companie 🐾"
   },
   {
    "tabla": "(anonima)",
@@ -5795,7 +5795,6 @@
    "Veterinarios 24h": "Veterinari 24h",
    "Gasolineras": "Benzinării",
    "Gasolineras más baratas": "Cele mai ieftine benzinării",
-   "Friendly Zone": "Friendly Zone",
    "Accesible": "Accesibil",
    "Puertos Comerciales": "Porturi comerciale",
    "Puertos & Marinas": "Porturi de agrement",
