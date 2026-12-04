@@ -27,6 +27,12 @@
  *   · sin banner: la app ya instalada, despues de cerrarlo con «×» (y al
  *     volver), y Chrome de Android sin beforeinstallprompt, como antes;
  *   · a 320 y a 430 px, con los textos mas largos, dentro de la pantalla;
+ *   · (4 de diciembre de 2026, nota 101) solo sobre el mapa libre: en la
+ *     primera visita no sale encima de la bienvenida, ni de la oferta del tour,
+ *     ni durante el tour, y sale al cerrarlo, en el idioma elegido; al abrir un
+ *     panel (Emergencias) o el globo de un lugar se aparta de golpe y, al
+ *     cerrarlos, vuelve; y el control sabe ver el fallo: puesto a mano encima
+ *     de un panel, se ve que lo pisa y la app lo vuelve a apartar;
  *   · y ningun error de pagina.
  *
  *     node tools/probar_instalar.js [puerto]                      (auditar.sh)
@@ -89,12 +95,14 @@ async function abrir(ua, L, op) {
   p.on('pageerror', e => errores.push((L || '') + ' ' + e.message));
   /* fuera, solo la propia web: ni mapas ni fuentes de otros sitios */
   await p.route(u => new URL(u).origin !== ORIGEN, r => r.abort());
-  await p.addInitScript(inst => {
-    try { localStorage.setItem('tenerife.tour.seen', '99'); } catch (e) {}
+  await p.addInitScript(([inst, primera]) => {
+    try { if (!primera) localStorage.setItem('tenerife.tour.seen', '99'); } catch (e) {}
     if (inst) Object.defineProperty(navigator, 'standalone', { get: () => true });
-  }, !!op.instalada);
+  }, [!!op.instalada, !!op.primera]);
   await p.goto(op.url || BASE, { waitUntil: 'load' });
   await p.waitForTimeout(300);
+  /* la primera visita (nota 101): sin el tour visto y con la bienvenida delante; el caso elige idioma y entra */
+  if (op.primera) return { ctx, p };
   const lang = await p.$('.v19-w-lang[data-lang="' + (L || 'es') + '"]');
   if (lang) { await lang.click(); await p.waitForTimeout(150); }
   const empezar = await p.$('#v19-welcome-start');
@@ -265,6 +273,67 @@ async function enTandas(lista, n, fn) {
           s && bienPuesto(m, Math.min(480, ancho - 24) - 1, 150), JSON.stringify(m));
         await ctx.close();
       }
+    }
+    console.log('\n=== solo sobre el mapa libre (nota 101) ===');
+    const aLaVista = p => p.evaluate(() => { const b = document.querySelector('.pwa-install-banner'); return !!b && b.classList.contains('show') && getComputedStyle(b).visibility === 'visible'; });
+    const seVa = (p, ms) => p.waitForFunction(() => { const b = document.querySelector('.pwa-install-banner'); return !!b && !b.classList.contains('show') && getComputedStyle(b).visibility === 'hidden'; },
+      null, { timeout: ms || 3000, polling: 50 }).then(() => true, () => false);
+    /* lo que el aviso pisa: en 5 x 3 puntos de su caja, lo primero que no es suyo, si no es el mapa y mide 100 px o mas de alto */
+    /* aMano: lo pone a la vista sin esperar a que suba y lo mide en el mismo paso, antes de que la app lo vuelva a mirar */
+    const pisa = (p, aMano) => p.evaluate(aMano => {
+      const b = document.querySelector('.pwa-install-banner');
+      if (aMano) { b.style.transition = 'none'; b.classList.remove('cede'); b.classList.add('show'); }
+      const r = b.getBoundingClientRect(), mapa = document.getElementById('map'), fuera = new Set();
+      for (let j = 0; j < 3; j++) for (let i = 0; i < 5; i++) {
+        const e = document.elementsFromPoint(r.left + 10 + (r.width - 20) * i / 4, r.top + 8 + (r.height - 16) * j / 2).find(x => !b.contains(x));
+        if (!e || mapa.contains(e)) continue;
+        let a = e; while (a.parentElement && a.parentElement !== document.body) a = a.parentElement;
+        if (a.getBoundingClientRect().height >= 100) fuera.add(a.id ? '#' + a.id : '.' + String(a.className).split(' ')[0]);
+      }
+      if (aMano) b.style.transition = '';
+      return [...fuera];
+    }, !!aMano);
+    {
+      /* la primera visita: la bienvenida, la oferta del tour y el tour */
+      const { ctx, p } = await abrir(UA.safari, 'es', { primera: true });
+      const pedido = await p.waitForSelector('.pwa-install-banner', { state: 'attached', timeout: 9000 }).then(() => true, () => false);
+      await p.waitForTimeout(2500);
+      caso('en la primera visita, con la bienvenida delante: se pide a los 4 s y no sale encima de ella', pedido && !(await aLaVista(p)));
+      await p.click('.v19-w-lang[data-lang="de"]'); await p.waitForTimeout(150);
+      await p.click('#v19-welcome-start');
+      const oferta = await p.waitForSelector('.v19t-prompt', { timeout: 15000 }).then(() => true, () => false);
+      await p.waitForTimeout(3000);
+      caso('ni encima de la oferta del tour', oferta && !(await aLaVista(p)));
+      if (oferta) await p.click('.v19t-prompt .v19t-next');
+      const enTour = await p.waitForSelector('#v19-tour.open', { timeout: 8000 }).then(() => true, () => false);
+      await p.waitForTimeout(3000);
+      caso('ni durante el tour', enTour && !(await aLaVista(p)));
+      await p.evaluate(() => window.TG_GUIA.cerrar());
+      const s = await sale(p), m = await medir(p), encima = s ? await pisa(p) : ['no sale'];
+      caso('cerrado el tour, sale sobre el mapa libre, en el idioma elegido en la bienvenida («' + (m && m.linea) + '»)',
+        s && m && m.linea === T.accesoRapido.de && bienPuesto(m, 340, 130) && encima.length === 0, JSON.stringify({ m, encima }));
+      await ctx.close();
+    }
+    {
+      /* un panel y el globo de un lugar */
+      const { ctx, p } = await abrir(UA.safari, 'es');
+      const s0 = await sale(p);
+      await p.click('#v19-nav-sos');
+      const va1 = await seVa(p), m1 = await medir(p);
+      caso('al abrir Emergencias se aparta, y de golpe: fuera de la pantalla y sin verse en el mismo momento', s0 && va1 && escondido(m1), JSON.stringify(m1));
+      /* el control sabe ver el fallo: puesto a mano encima del panel */
+      const encima = await pisa(p, true), va2 = await seVa(p, 2500);
+      caso('el control sabe ver el fallo: puesto a mano encima de Emergencias, lo pisa (' + encima.join(', ') + '), y la app lo vuelve a apartar', encima.length > 0 && va2);
+      await p.evaluate(() => window.cerrarSOS());
+      const s1 = await sale(p), libre = s1 ? await pisa(p) : ['no sale'];
+      caso('cerrado el panel, vuelve, sobre el mapa libre', s1 && libre.length === 0, JSON.stringify(libre));
+      await p.evaluate(() => selectPlaceFromSuggestion('teide'));
+      const globo = await p.waitForSelector('#map .leaflet-popup', { timeout: 8000 }).then(() => true, () => false);
+      const va3 = await seVa(p, 2500);
+      caso('con el globo de un lugar abierto, se aparta', globo && va3);
+      await p.evaluate(() => map.closePopup());
+      caso('cerrado el globo, vuelve', await sale(p));
+      await ctx.close();
     }
     caso('sin errores de pagina', errores.length === 0, errores.join(' / '));
   } finally {

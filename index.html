@@ -24351,6 +24351,8 @@ window.addEventListener('hashchange', () => {
     visibility: visible;
     transition: transform var(--t-slower) var(--ease-emph), visibility 0s;
   }
+  /* tapado por lo que se acaba de abrir: se va de golpe, sin deslizarse por encima (nota 101) */
+  .pwa-install-banner.cede { transition: none; }
   .pwa-install-banner .pwa-ib-icon {
     width: 36px;
     height: 36px;
@@ -24824,25 +24826,112 @@ window.addEventListener('hashchange', () => {
 
     document.body.appendChild(el);
     installBannerEl = el;
-    /* se rotula al mostrarse, y sale a los 4 s: en la primera visita, encima
-       de la pantalla de bienvenida, que es donde se elige el idioma. Sin esto
-       se quedaba en el de antes (31 de octubre de 2026) */
+    /* se rotula al pedirlo, y se pide a los 4 s: en la primera visita, con la
+       pantalla de bienvenida delante, que es donde se elige el idioma. Sin esto
+       se quedaba en el de antes (31 de octubre de 2026). Desde la nota 101 no
+       sale encima de ella: espera a que el mapa este libre (avisoMirar) */
     try { TG_IDIOMA.registrar('banner de instalar', function () {
       if (installBannerEl) textoBanner(installBannerEl);
     }); } catch (e) {}
     return el;
   }
 
+  /* ── EL AVISO, SOLO SOBRE EL MAPA LIBRE (4 de diciembre de 2026, nota 101) ─────────────────────
+     La auditoría del 4 de diciembre lo midió pantalla a pantalla: el aviso (z-index 9999) se
+     quedaba encima de la bienvenida (tapaba parte del botón de empezar), de la oferta del tour, de
+     Emergencias, del perfil, del cielo, de «Su cuerpo», de la isla en 3D, de las guaguas, de las
+     fiestas, del asistente, de las rutas, de las categorías y de la leyenda, hasta que se cerraba
+     con su ✕. Solo se apartaba donde un módulo lo decía con su propia regla (html.antes-abierto,
+     coche-abierto, pase-abierto y hz-abierto).
+     Ahora «mostrarlo» es pedirlo: sale cuando su sitio sobre el mapa está libre y se aparta en
+     cuanto algo lo ocupa. Una sola regla, para lo que hay y para lo que venga. Su sitio está ocupado:
+       · si la oferta del tour está en camino (window.v19TourEnCamino: el módulo pesa y puede tardar);
+       · si hay un globo abierto en el mapa;
+       · si en alguno de los 15 puntos de su sitio lo que se tocaría no es el mapa, sino una capa
+         (fija, absoluta o pegada) de 100 px o más de ancho y de alto. Lo pequeño que vive sobre el
+         mapa (el 🏆, los enlaces del pie) no cuenta: se mira lo que tiene debajo.
+     Se mira cada 700 ms mientras está pedido, y un poco después de cada toque. Tapado, se va de
+     golpe (la clase «cede»: sin deslizarse por encima de lo que se acaba de abrir); vuelve cuando el
+     mapa lleva libre algo más de un segundo. «Instalar», la ✕ y «appinstalled» lo retiran del todo,
+     como antes. Las reglas de los módulos siguen: lo esconden en el mismo instante en que abren.
+     Lo comprueba tools/probar_instalar.js. */
+  var avisoPedido = false, avisoReloj = null, avisoLibreDesde = 0;
+  var AVISO_CADA = 700, AVISO_ESPERA = 1300, AVISO_CAPA = 100;
+
+  function avisoSitioOcupado(el) {
+    if (window.v19TourEnCamino) return true;
+    if (document.querySelector('#map .leaflet-popup')) return true;
+    var mapa = document.getElementById('map');
+    if (!mapa || !document.elementsFromPoint) return false;
+    var r = el.getBoundingClientRect();
+    /* escondido está bajado (translateY): su sitio es donde queda al subir */
+    var m = /matrix\(([^)]+)\)/.exec(getComputedStyle(el).transform || '');
+    var arriba = r.top - (m ? (parseFloat(m[1].split(',')[5]) || 0) : 0);
+    if (r.width < 40 || r.height < 20) return false;
+    for (var j = 0; j < 3; j++) for (var i = 0; i < 5; i++) {
+      var x = r.left + 10 + (r.width - 20) * i / 4, y = arriba + 8 + (r.height - 16) * j / 2;
+      var pila = document.elementsFromPoint(x, y);
+      for (var k = 0; k < pila.length; k++) {
+        var e = pila[k];
+        if (el.contains(e)) continue;
+        if (mapa.contains(e)) break;                                              // debajo está el mapa: punto libre
+        if (e === document.body || e === document.documentElement) return true;   // aquí no hay mapa
+        var capa = null;
+        for (var a = e; a && a !== document.body; a = a.parentElement) {
+          var pos = getComputedStyle(a).position;
+          if (pos === 'fixed' || pos === 'absolute' || pos === 'sticky') { capa = a; break; }
+        }
+        if (!capa) return true;                                                   // algo de la página que no es el mapa
+        var c = capa.getBoundingClientRect();
+        if (c.width >= AVISO_CAPA && c.height >= AVISO_CAPA) return true;
+        /* una capa pequeña (un botón flotante): se sigue con lo que tiene debajo */
+      }
+    }
+    return false;
+  }
+
+  function avisoMirar() {
+    var el = installBannerEl;
+    if (!avisoPedido || !el || document.hidden) return;
+    var ocupado;
+    try { ocupado = avisoSitioOcupado(el); } catch (_) { ocupado = false; }
+    if (ocupado) {
+      avisoLibreDesde = 0;
+      if (el.classList.contains('show')) { el.classList.add('cede'); el.classList.remove('show'); }
+      return;
+    }
+    if (el.classList.contains('show')) return;
+    var ahora = Date.now();
+    if (!avisoLibreDesde) { avisoLibreDesde = ahora; return; }
+    if (ahora - avisoLibreDesde < AVISO_ESPERA) return;
+    el.classList.remove('cede');
+    el.classList.add('show');
+  }
+  /* tras un toque, lo que se abre ya está puesto: se mira enseguida, sin esperar al reloj */
+  document.addEventListener('click', function () {
+    if (!avisoPedido) return;
+    setTimeout(safe(avisoMirar), 120);
+    setTimeout(safe(avisoMirar), 450);
+  }, true);
+
   function showInstallBanner() {
     if (isStandalone()) return;  // Ya instalada
     if (getInstallDismissed()) return;  // Usuario ya la rechazó
     var el = createInstallBanner();
     textoBanner(el);   // el elemento se reutiliza: puede venir de otro idioma
-    requestAnimationFrame(function() { el.classList.add('show'); });
+    /* se pide: sale cuando su sitio sobre el mapa está libre (avisoMirar) */
+    avisoPedido = true;
+    if (!avisoReloj) {
+      avisoLibreDesde = 0;
+      avisoReloj = setInterval(safe(avisoMirar), AVISO_CADA);
+      avisoMirar();
+    }
   }
 
   function hideInstallBanner() {
-    if (installBannerEl) installBannerEl.classList.remove('show');
+    avisoPedido = false;
+    if (avisoReloj) { clearInterval(avisoReloj); avisoReloj = null; }
+    if (installBannerEl) { installBannerEl.classList.remove('cede'); installBannerEl.classList.remove('show'); }
   }
 
   function showInstallInstructions() {
@@ -25710,14 +25799,19 @@ window.addEventListener('hashchange', () => {
   }
   /* el modulo no ha llegado (sin conexion y sin guardar todavia): se dice, y el tour sigue sin verse */
   function sinModulo() { try { showLayerToast(tx('tourSinModulo')); } catch (e) {} }
+  /* window.v19TourEnCamino: desde que se decide ofrecer el tour hasta que la oferta está puesta (o
+     se sabe que no va a salir). El módulo pesa 300 KB y con mala cobertura tarda; mientras, el
+     aviso de instalar espera, para no salir un momento y tener que apartarse (nota 101). */
   function ofrecer() {
-    if (tourSeen()) return;
-    cargar().then(function () { window.TG_GUIA.ofrecer('app'); }, function () {});
+    var listo = function () { window.v19TourEnCamino = false; };
+    if (tourSeen()) { listo(); return; }
+    cargar().then(function () { window.TG_GUIA.ofrecer('app'); }, function () {}).then(listo, listo);
   }
 
   // Llamado por hideWelcome() al cerrar la bienvenida
   window.v19MaybeOfferTour = function () {
     if (tourSeen()) return;
+    window.v19TourEnCamino = true;
     setTimeout(ofrecer, 450);
   };
   // El tour de la app, de principio a fin (las herramientas de tools/ lo llaman asi)
@@ -25833,7 +25927,7 @@ window.addEventListener('hashchange', () => {
     try { ws = localStorage.getItem('tenerife.welcome.seen') === '1'; } catch (e) {}
     var w = document.getElementById('v19-welcome');
     var hidden = !w || w.classList.contains('hidden') || w.style.display === 'none';
-    if (ws && hidden) setTimeout(ofrecer, 900);
+    if (ws && hidden) { window.v19TourEnCamino = true; setTimeout(ofrecer, 900); }
   }
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', initOffer);
