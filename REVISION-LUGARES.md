@@ -1,7 +1,7 @@
-# Revisión de los 1089 lugares
+# Revisión de los 1091 lugares
 
-**3 de diciembre de 2026.** Generado con `node tools/informe_lugares.js`.
-Barre los 1089, no una muestra. Lo que no se puede comprobar desde aquí sale
+**4 de diciembre de 2026.** Generado con `node tools/informe_lugares.js`.
+Barre los 1091, no una muestra. Lo que no se puede comprobar desde aquí sale
 contado y listado, no callado.
 
 ## 0 · El estado de cada área, de un vistazo
@@ -21,7 +21,7 @@ el «deducida» es el resultado honesto, no una tarea pendiente.
 | `idiomas` | **cerrado** | Diez idiomas. auditar_idioma.js da 0 hallazgos en los diez sobre 1.705 textos de lugar y 544 de interfaz cada uno. 0 etiquetas sin |
 | `asistente` | **cerrado** | 122 respuestas x 10 idiomas = 1220, todas alcanzables desde el buscador; ninguna en un solo idioma (CHAT_KB fuera, 12/10/2026). La |
 | `mapa_sin_conexion` | **cerrado** | 76 controles en verde, 99,77 % de pixeles pintados con el estilo de la app, 12 teselas sin red. |
-| `coordenadas` | abierto | 292 verificadas con su fuente · 797 sin mirar · 20 puestas a ojo · 15 redondas a proposito |
+| `coordenadas` | abierto | 294 verificadas con su fuente · 797 sin mirar · 20 puestas a ojo · 15 redondas a proposito |
 | `municipio_de_cada_ficha` | **cerrado** | Aqui NO se escriben las cifras: las cuenta `node tools/auditar_municipio.js` al ejecutarse, porque un numero escrito a mano se que |
 | `lugares_en_el_mar` | **cerrado** | 0 fichas fuera de tierra que no sean puertos, marinas o charcos. |
 | `avisos_aemet` | **cerrado** | tools/probar_avisos_aemet.py 24 de 24 con copias reales de AEMET (tools/pruebas/aemet/); tools/probar_avisos.js 75 de 75 en un nav |
@@ -98,7 +98,7 @@ parecía que todo fallaba siempre.
 
 | | fichas |
 |---|---|
-| **Coordenada verificada**, con su fuente apuntada en `datos/verificado.json` | **292** |
+| **Coordenada verificada**, con su fuente apuntada en `datos/verificado.json` | **294** |
 | Coordenada nunca comprobada por nadie | **797** |
 
 **Lo que no está verificado no es que esté mal: es que nadie lo ha mirado
@@ -359,6 +359,8 @@ De dónde viene cada una:
 | `puerto-colon-adeje` | 2026-09-26 | OSM del repositorio: el punto de la marina «Puerto Colon». El pin viejo estaba 384 m mas alla, en mar abierto, no en la darsena. |
 | `puerto-guimar` | 2026-09-06 | Censo Nacional de Zonas de Aguas de Bano 2025 · Bandera Azul 2026 · Google Places (listas de playas y charcos, «ninguna coordenada estimada»)  [listasplayascharcos.md] |
 | `punta-hidalgo` | 2026-09-06 | Censo Nacional de Zonas de Aguas de Bano 2025 · Bandera Azul 2026 · Google Places (listas de playas y charcos, «ninguna coordenada estimada»)  [listasplayascharcos.md] |
+| `rocodromo-centroescalada-laguna` | 2026-12-03 | OpenStreetMap, el extracto de Geofabrik con datos del 26-09-2026 (datos/osm-geofabrik/osm/osm_pois_tenerife.json; ODbL): «Centro de escalada tenerife», node/11051517751, fitness_centre (28.475118, -16.306112); la guía de turismo de Barceló («Escalada en Tenerife»: el Centro de Escalada Tenerife, Avda. de los Menceyes, 113, San Cristóbal de La Laguna, con 250 m² escalables y 8.000 presas, entre vías y zona de boulder) y Yumping (el Rocódromo El Muro, Avenida Los Menceyes, 113, 38205 La Laguna: 20 vías de unos 11 m de altura media y una zona de búlder), las dos leídas el 03-12-2026. En las teselas de OpenStreetMap de la app, dentro de un edificio, a 28 m de la Avenida de los Menceyes y a 91 m de la Parroquia de Nuestra Señora de Gracia |
+| `rocodromo-racoon-santacruz` | 2026-12-03 | OpenStreetMap, el extracto de Geofabrik con datos del 26-09-2026 (datos/osm-geofabrik/osm/osm_pois_tenerife.json; ODbL): «Racoon Climbing», node/12519434005, sports_centre (28.463608, -16.254069); y climbing.place (la ficha de Racoon Climbing: un rocódromo de búlder en el centro de Santa Cruz de Tenerife, en la Avenida de San Sebastián, 38005; leída el 03-12-2026). En las teselas de OpenStreetMap de la app, dentro de un edificio, a 6 m de la Avenida de San Sebastián y a 113 m de la Plaza de San Sebastián |
 | `roque-bodegas` | 2026-09-06 | Censo Nacional de Zonas de Aguas de Bano 2025 · Bandera Azul 2026 · Google Places (listas de playas y charcos, «ninguna coordenada estimada»)  [listasplayascharcos.md] |
 | `ruta-anaga-taganana` | 2026-09-06 | Censo Nacional de Zonas de Aguas de Bano 2025 · Bandera Azul 2026 · Google Places (listas de playas y charcos, «ninguna coordenada estimada»)  [listasplayascharcos.md] |
 | `san-juan` | 2026-09-06 | Censo Nacional de Zonas de Aguas de Bano 2025 · Bandera Azul 2026 · Google Places (listas de playas y charcos, «ninguna coordenada estimada»)  [listasplayascharcos.md] |
@@ -459,7 +461,7 @@ cuáles, así que desde aquí no se pueden separar.
 ## 1 · Con cuánta precisión está escrita cada coordenada
 
 Decimales **significativos** —los ceros de la derecha no cuentan— del eje
-menos preciso de cada ficha. Es la cuenta entera de los 1089, no un umbral:
+menos preciso de cada ficha. Es la cuenta entera de los 1091, no un umbral:
 
 | decimales | cuadrícula | fichas |
 |---|---|---|
@@ -468,7 +470,7 @@ menos preciso de cada ficha. Es la cuenta entera de los 1089, no un umbral:
 | 3 | ~110 m | **131** |
 | 4 | ~11 m | **539** |
 | 5 | ~1 m | **57** |
-| 6 | ~10 cm | **302** |
+| 6 | ~10 cm | **304** |
 | 7 | ~1 cm | **28** |
 | 15 |  | **1** |
 
@@ -643,9 +645,9 @@ Salida de `node tools/auditar_municipio.js`:
 
 ```
 === el municipio que dice la ficha, contra donde cae el punto ===
-  lugares....................................... 1089
-    que nombran un municipio.................... 623
-    de esos, comprobados contra el POLIGONO del Cabildo 613
+  lugares....................................... 1091
+    que nombran un municipio.................... 625
+    de esos, comprobados contra el POLIGONO del Cabildo 615
     y con el punto en el agua: no cae en ningun municipio 10
   solo nombran una zona de varios municipios.... 15
   no declaran municipio......................... 451
@@ -697,14 +699,14 @@ tenerife.es, webtenerife.com, eldia.es y los dos endpoints de Overpass dan
 `000` o `403`. Todo lo de arriba sale de cruzar datos que ya estaban dentro
 del repositorio.
 
-## 6 · Lo que sí queda comprobado sobre los 1089
+## 6 · Lo que sí queda comprobado sobre los 1091
 
 | comprobación | resultado |
 |---|---|
-| Caen dentro de la caja de Tenerife | **1089 de 1089** |
-| Caen en tierra (capa `earth` de OSM) | **1080** de 1089; 9 en el agua a propósito, exentas con su motivo, y **0** que tendrían que estar en tierra (`auditar_en_el_mar.py`) |
-| Ids únicos y con el formato `[a-z0-9-]` | **1089** de 1089 |
-| Tienen `desc` y `cat` en los once idiomas | **1089** de 1089 |
+| Caen dentro de la caja de Tenerife | **1091 de 1091** |
+| Caen en tierra (capa `earth` de OSM) | **1082** de 1091; 9 en el agua a propósito, exentas con su motivo, y **0** que tendrían que estar en tierra (`auditar_en_el_mar.py`) |
+| Ids únicos y con el formato `[a-z0-9-]` | **1091** de 1091 |
+| Tienen `desc` y `cat` en los once idiomas | **1091** de 1091 |
 | Referencias huérfanas desde el planificador | **0** de 161 |
 | Zonas de baño sin orientación | **0** de 99 |
 | `lifeguard` con un valor que no sea true/false/null | **0** |
