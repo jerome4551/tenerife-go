@@ -2122,6 +2122,10 @@ window.onunhandledrejection = function(e) {
      por dentro, sin barra, como el del móvil (max-height: 55vh, más abajo). Solo lo lleva un globo que,
      abierto, se saldría del mapa: ver «EL GLOBO QUE NO CABE». */
   .popup-inner.globo-encajado { overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; }
+  /* el botón flotante que pisa el globo abierto se aparta mientras lo pisa (nota 101, «EL GLOBO, SU MARCADOR Y
+     LOS BOTONES FLOTANTES»). Con el id o con dos clases: tiene que ganar a la regla de cada botón. */
+  .search-bar-wrap.cede-al-globo, .category-btn-wrap.cede-al-globo, #isla3d-btn.cede-al-globo, #coche-btn.cede-al-globo,
+  .tg-trophy-fab.cede-al-globo, .map-legend-toggle.cede-al-globo, .leaflet-control-zoom.cede-al-globo { visibility: hidden; pointer-events: none; }
   .popup-inner.globo-encajado::-webkit-scrollbar { display: none; }
   /* El globo de los lugares y de los anuncios, del ancho de lo que lleva dentro (3 de diciembre de 2026, nota 98).
      Desde 768 px .popup-inner mide 280 px, y desde 1200, 320 («Desktop: popup más grande», más arriba), pero
@@ -17047,7 +17051,7 @@ map.on('popupclose', () => {
    Usa _limitCenter, _panAnim y _animatingZoom de Leaflet 1.9.4 (vendor/leaflet.js), como el pellizco de
    más arriba usa _limitZoom. Lo comprueba tools/probar_globo_borde.js (con TG_GLOBO.activo = false se
    ve el globo de antes, para comparar). */
-const TG_GLOBO = { activo: true, margen: 8, ventana: 4000 };
+const TG_GLOBO = { activo: true, margen: 8, ventana: 4000, sujeta: true, aparta: true };   // sujeta y aparta: nota 101, más abajo
 (function () {
   let ab = null;   // el globo que se está abriendo
   const TOQUES = ['pointerdown', 'touchstart', 'wheel', 'keydown'];
@@ -17853,6 +17857,74 @@ const clusterGroup = L.markerClusterGroup({
   }
 });
 map.addLayer(clusterGroup);
+
+/* ── EL GLOBO, SU MARCADOR Y LOS BOTONES FLOTANTES (4 de diciembre de 2026, nota 101) ─────────────
+   Dos cosas que la auditoría del 4 de diciembre midió tocando de verdad el marcador de un lugar:
+   1. EL GLOBO QUE SE CERRABA SOLO. En una pantalla baja (un iPhone SE dentro de Safari, 375 x 553; un
+      Android de 360 x 560) el globo salía y, un cuarto de segundo después, desaparecía. Al abrirse,
+      autoPan baja el mapa para enseñar el globo entero; si el globo es más alto que el hueco, su
+      marcador queda por debajo del borde del mapa, y el grupo de marcadores, que en el móvil retira lo
+      que no se ve (removeOutsideVisibleBounds, sin margen cuando L.Browser.mobile), lo quitaba del mapa,
+      y con él su globo. «El globo que no cabe», de más arriba, no llegaba a tiempo: espera a que el mapa
+      se pare, y para entonces ya no había globo. Ahora el marcador del globo abierto cuenta como visible
+      para el grupo mientras esté a menos de una pantalla (TG_GLOBO.sujeta), y el arreglo de la nota 96 hace
+      el resto: encaja el globo y deja su marcador a la vista.
+   2. LA ✕ DEBAJO DE LOS BOTONES. El globo se abre con su borde de arriba a 70 px, a la altura de la lupa
+      y de «Filtrar»: con el marcador de media pantalla a la derecha (a 360 px de ancho, siempre), la ✕
+      quedaba debajo de «Filtrar», y el 3D y el coche, encima del texto; al tocar la ✕ se abría el filtro.
+      Ahora el botón flotante que pisa el globo se aparta mientras lo pisa (TG_GLOBO.aparta) y vuelve al
+      cerrarlo o al apartar el mapa. La lupa, solo si no se está escribiendo en ella.
+   Usa _getExpandedVisibleBounds y _mapBoundsInfinite de leaflet.markercluster (vendor/), y map._popup,
+   como el arreglo de la nota 96 usa lo suyo de Leaflet. Lo comprueban tools/probar_globo_borde.js
+   (12 a 15) y tools/probar_superposiciones.js. */
+(function () {
+  /* 1 — el marcador del globo abierto no se retira */
+  const visibles = clusterGroup._getExpandedVisibleBounds;
+  if (typeof visibles === 'function') clusterGroup._getExpandedVisibleBounds = function () {
+    const b = visibles.call(this);
+    try {
+      const g = TG_GLOBO.sujeta && map._popup;
+      /* a menos de una pantalla del borde, como en escritorio (allí el grupo ya deja ese margen): más lejos se retira,
+         y su globo se cierra, como siempre */
+      if (g && g.isOpen() && g._source && b !== this._mapBoundsInfinite && !b.contains(g.getLatLng())
+          && map.getBounds().pad(1).contains(g.getLatLng())) b.extend(g.getLatLng());
+    } catch (e) {}
+    return b;
+  };
+
+  /* 2 — el botón flotante que pisa el globo abierto se aparta */
+  const BOTONES = ['.search-bar-wrap', '.category-btn-wrap', '#isla3d-btn', '#coche-btn', '.tg-trophy-fab', '.map-legend-toggle', '.leaflet-control-zoom'];
+  const HOLGURA = 2;
+  let pedido = false, vigia = null;
+  function repasar() {
+    pedido = false;
+    const g = map._popup, el = TG_GLOBO.aparta && g && g.isOpen() && g.getElement();
+    let caja = null;
+    if (el) {
+      /* la caja del globo sin su punta. Con offsetHeight y no con el rectángulo de la caja: al abrirse, la
+         caja crece con una animación (v19PopupIn), y a medias se mediría más pequeña de lo que va a ser */
+      const c = el.getBoundingClientRect(), w = el.querySelector('.leaflet-popup-content-wrapper');
+      caja = { left: c.left, right: c.right, top: c.top, bottom: w ? c.top + w.offsetHeight : c.bottom };
+    }
+    for (const s of BOTONES) for (const b of document.querySelectorAll(s)) {
+      let pisa = false;
+      if (caja && !(s === '.search-bar-wrap' && b.contains(document.activeElement))) {
+        const r = b.getBoundingClientRect();
+        pisa = r.width > 0 && r.left < caja.right + HOLGURA && r.right > caja.left - HOLGURA && r.top < caja.bottom + HOLGURA && r.bottom > caja.top - HOLGURA;
+      }
+      if (b.classList.contains('cede-al-globo') !== pisa) b.classList.toggle('cede-al-globo', pisa);
+    }
+  }
+  const pedir = () => { if (!pedido) { pedido = true; requestAnimationFrame(repasar); } };
+  map.on('popupopen', e => {
+    pedir();
+    if (vigia) { vigia.disconnect(); vigia = null; }
+    const el = e.popup && e.popup.getElement && e.popup.getElement();
+    if (el && typeof ResizeObserver === 'function') { vigia = new ResizeObserver(pedir); vigia.observe(el); }   // el globo crece al rellenarse
+  });
+  map.on('popupclose', () => { if (vigia) { vigia.disconnect(); vigia = null; } pedir(); });
+  map.on('move zoomend resize', () => { if (map._popup && map._popup.isOpen()) pedir(); });
+})();
 
 function setStyle(style) {
   /* Version defensiva. El cambio de capa fallaba en la app instalada sin

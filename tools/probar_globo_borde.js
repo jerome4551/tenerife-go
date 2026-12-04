@@ -59,6 +59,19 @@
  *      quedaba en 7 px, y el de la izquierda, en 22); que lo de dentro mide lo que mide .popup-inner en ese tamaño
  *      (280 y 320 px), y que el globo está centrado en su marcador;
  *  11. que el control sabe ver el fallo: sin la clase globo-lugar, en escritorio, lo de dentro vuelve a salirse.
+ *
+ * EL GLOBO QUE SE CERRABA SOLO (nota 101, 4 de diciembre de 2026). La auditoría lo vio tocando de verdad un marcador:
+ * en una pantalla baja (un iPhone SE dentro de Safari, 375 x 553; un Android de 360 x 560; cualquier móvil tumbado; una
+ * tableta tumbada con un globo alto) el globo salía y, un cuarto de segundo después, desaparecía. autoPan baja el mapa
+ * para enseñar el globo; si es más alto que el hueco, su marcador queda por debajo del borde, y el grupo de marcadores,
+ * que en el móvil retira lo que no se ve, lo quitaba, y con él su globo, antes de que «El globo que no cabe» llegara
+ * a encajarlo. Ningún control lo veía: abren los globos en pantallas altas, con el enlace o desde el buscador.
+ * index.html, «EL GLOBO, SU MARCADOR Y LOS BOTONES FLOTANTES»: el marcador del globo abierto cuenta como visible.
+ *   2d. (sin navegador) que index.html lleva ese arreglo y que vendor/leaflet.markercluster.js sigue teniendo lo que usa;
+ *  12. en cinco pantallas bajas, con el marcador en el centro del mapa y un toque de verdad en él: el globo sale, no se
+ *      cierra, cabe en el mapa (ni cortado por arriba ni con su marcador por debajo del borde) y su ✕ se puede tocar;
+ *  13. que el control sabe ver el fallo: sin sujetar el marcador (TG_GLOBO.sujeta = false), en el iPhone SE dentro de
+ *      Safari el globo vuelve a cerrarse solo.
  * Sale con 1 si algo falla.
  */
 'use strict';
@@ -87,6 +100,11 @@ const vendor = leer('vendor/leaflet.js');
 const piezas = ['_limitCenter:function', '_panAnim', '_inProgress', '_animatingZoom', '_flyToFrame'];
 ok(/Leaflet 1\.9\.4/.test(vendor) && piezas.every(k => vendor.includes(k)),
   'vendor/leaflet.js sigue siendo Leaflet 1.9.4, con _limitCenter, _panAnim, _animatingZoom y _flyToFrame', piezas.filter(k => !vendor.includes(k)));
+/* 2d — el globo, su marcador y los botones flotantes (nota 101): su código, su estilo y lo que usa del grupo de marcadores */
+const grupo = leer('vendor/leaflet.markercluster.js');
+ok(/sujeta: true, aparta: true/.test(html) && /clusterGroup\._getExpandedVisibleBounds = function \(\) \{/.test(html) && /\.cede-al-globo \{ visibility: hidden; pointer-events: none; \}/.test(html)
+  && grupo.includes('_getExpandedVisibleBounds:function') && grupo.includes('_mapBoundsInfinite'),
+  'index.html lleva «EL GLOBO, SU MARCADOR Y LOS BOTONES FLOTANTES», y vendor/leaflet.markercluster.js, _getExpandedVisibleBounds y _mapBoundsInfinite');
 /* 2c — el globo del ancho de lo que lleva dentro (nota 98) */
 const opcionesPopup = [...html.matchAll(/window\.L\.popup\(\{([^}]*)\}\)/g)].map(m => m[1]);
 ok(opcionesPopup.length === 2 && opcionesPopup.every(o => /className: 'globo-lugar'/.test(o)) && (html.match(/class="popup-inner"/g) || []).length === 2,
@@ -291,6 +309,70 @@ const cuenta = r => 'arriba ' + r.arriba + ' px, abajo ' + r.abajo + ' px' + (r.
   console.log('\n=== 11. el control sabe ver el fallo: sin la clase globo-lugar ===');
   const sinC = await abrirAncho(b, VISTAS[0], 'castillo-san-felipe', true);
   ok(sinC.globo && !sinC.clase && sinC.sale > 20, 'sin globo-lugar, en escritorio, lo de dentro del castillo de San Felipe vuelve a salirse por la derecha (' + sinC.sale + ' px)', sinC);
+
+  console.log('\n=== 12. en una pantalla baja, el globo se queda abierto y entero (nota 101) ===');
+  const UA_MOVIL = 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1';
+  const BAJAS = [
+    { nombre: 'un iPhone SE dentro de Safari', width: 375, height: 553, id: 'loro-parque' },
+    { nombre: 'un Android pequeño dentro del navegador', width: 360, height: 560, id: 'loro-parque' },
+    { nombre: 'un móvil de 320 px dentro del navegador', width: 320, height: 460, id: 'loro-parque' },
+    { nombre: 'un móvil tumbado', width: 740, height: 360, id: 'loro-parque' },
+    { nombre: 'una tableta tumbada', width: 1024, height: 690, id: 'teresitas' },
+  ];
+  /* el marcador, en el centro del mapa, y un toque de verdad en él (ni el enlace ni el buscador) */
+  async function tocar(vista, sinSujetar) {
+    const ctx = await b.newContext({ viewport: { width: vista.width, height: vista.height }, isMobile: true, hasTouch: true, userAgent: UA_MOVIL, serviceWorkers: 'block' });
+    await ctx.route('**/*', r => { let h = ''; try { h = new URL(r.request().url()).host; } catch (e) {} return h === '127.0.0.1:' + PUERTO ? r.continue() : r.abort(); });
+    await ctx.addInitScript(() => { try { localStorage.setItem('tenerife.tour.seen', '99'); localStorage.setItem('tg_lang', 'es'); localStorage.setItem('tf_pwa_install_dismissed', '1'); } catch (e) {} });
+    const p = await ctx.newPage(), err = [];
+    p.on('pageerror', e => err.push(String(e && e.message || e).slice(0, 80)));
+    await p.goto(BASE + '?v=' + Date.now(), { waitUntil: 'load', timeout: 90000 });
+    await p.waitForFunction(() => typeof markerMap === 'object' && Object.keys(markerMap).length > 100, null, { timeout: 60000 });
+    await p.waitForTimeout(1200);
+    await p.evaluate(() => { const c = document.getElementById('v19-welcome-start'); if (c && c.offsetParent) c.click(); }).catch(() => {});
+    await p.waitForTimeout(1200);
+    const donde = await p.evaluate(([id, suelto]) => {
+      if (suelto) TG_GLOBO.sujeta = false;
+      const q = places.find(x => x.id === id);
+      map.setView([q.lat, q.lng], 15, { animate: false });
+      window.__tgGlobos = { abiertos: 0, cerrados: 0 };
+      map.on('popupopen', () => { window.__tgGlobos.abiertos++; });
+      map.on('popupclose', () => { window.__tgGlobos.cerrados++; });
+      return new Promise(listo => setTimeout(() => {
+        const m = markerMap[id], el = m && m.getElement && m.getElement();
+        if (!el) return listo(null);
+        const r = el.getBoundingClientRect(); listo({ x: r.left + r.width / 2, y: r.top + r.height / 2 });
+      }, 1500));
+    }, [vista.id, !!sinSujetar]);
+    if (!donde) { await ctx.close(); return { marcador: false, err }; }
+    await p.touchscreen.tap(donde.x, donde.y);
+    await p.waitForTimeout(3500);
+    const r = await p.evaluate(() => {
+      const o = { abiertos: window.__tgGlobos.abiertos, cerrados: window.__tgGlobos.cerrados };
+      const pop = document.querySelector('.leaflet-popup'), g = pop && pop.querySelector('.popup-inner');
+      o.sigue = !!g;
+      if (!g) return o;
+      const caja = map.getContainer().getBoundingClientRect(), rg = pop.getBoundingClientRect();
+      o.globo = g.getAttribute('data-place-id');
+      o.arriba = Math.round(rg.top - caja.top);                                                             // negativo: cortado por arriba
+      o.pie = Math.round(caja.height - map.latLngToContainerPoint(map._popup.getLatLng()).y);              // negativo: el marcador, por debajo del borde
+      const x = pop.querySelector('.leaflet-popup-close-button'), rx = x.getBoundingClientRect();
+      const e = document.elementFromPoint(rx.left + rx.width / 2, rx.top + rx.height / 2);
+      o.cruz = !!(e && x.contains(e));
+      return o;
+    });
+    await ctx.close();
+    return { marcador: true, ...r, err };
+  }
+  for (const vista of BAJAS) {
+    const r = await tocar(vista);
+    ok(r.marcador && r.abiertos >= 1 && r.cerrados === 0 && r.sigue && r.globo === vista.id && r.arriba >= 0 && r.pie >= 0 && r.cruz && r.err.length === 0,
+      vista.nombre + ' (' + vista.width + ' x ' + vista.height + '), ' + vista.id + ': al tocar su marcador el globo sale, se queda abierto y cabe en el mapa (a ' + r.arriba + ' px del borde de arriba; su marcador, a ' + r.pie + ' del de abajo), con su ✕ a la vista', r);
+  }
+  console.log('\n=== 13. el control sabe ver el fallo: sin sujetar el marcador del globo abierto ===');
+  const suelto = await tocar(BAJAS[0], true);
+  ok(suelto.marcador && suelto.abiertos >= 1 && suelto.cerrados >= 1 && !suelto.sigue,
+    'sin sujetar el marcador (TG_GLOBO.sujeta = false), en el iPhone SE dentro de Safari el globo sale y se cierra solo', suelto);
 
   await b.close();
   console.log('\n' + bien + ' bien, ' + malos + ' mal');
