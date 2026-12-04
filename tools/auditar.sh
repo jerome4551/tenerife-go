@@ -143,16 +143,36 @@ control probar_globo_borde.js node tools/probar_globo_borde.js "$PUERTO"
 echo; echo "════════ idiomas, arranque y rendimiento ════════"
 control auditar_web.js node tools/auditar_web.js "$PUERTO"
 echo; echo "════════ filas de idioma en todo el fuente ════════"
-control barrido_idiomas.js node tools/barrido_idiomas.js bg
+# La lista de idiomas sale del fuente, no escrita aqui: a mano se quedo en nueve y el idioma decimo no pasaba por
+# «cada idioma, uno por uno». Y este barrido decia «bg» a mano y en «bg» se quedo: el polaco y el rumano no
+# pasaban por aqui, y en rumano daba 40 huecos que no lo eran (nota 104, 4 de diciembre de 2026). Ahora pasa en cada
+# idioma que entro despues de los ocho de base; a esos ocho los mira en cada pasada («a las que les falta un
+# idioma base»).
+IDIOMAS=$(sed -n "s/.*SUPPORTED_LANGS *= *\[\([^]]*\)\].*/\1/p" index.html | head -1 | tr -d "'\" " | tr ',' ' ')
+[ -n "$IDIOMAS" ] || { echo "  FALLO: no encuentro SUPPORTED_LANGS en index.html"; falla SUPPORTED_LANGS; }
+barridos=0
+for L in $IDIOMAS; do
+  case " es en fr de it nl zh zht " in *" $L "*) continue;; esac
+  control "barrido_idiomas.js $L" node tools/barrido_idiomas.js "$L"
+  barridos=$((barridos+1))
+done
+# sin ningun idioma de mas, el barrido pasa igual: sus cifras tienen que ser las de AUDITORIA-FINAL.md
+[ "$barridos" -gt 0 ] || control barrido_idiomas.js node tools/barrido_idiomas.js
 echo; echo "════════ el polaco por bloques, contra pl.json ════════"
 control auditar_fuente_pl.js node tools/auditar_fuente_pl.js
+echo; echo "════════ el rumano, contra su fuente ════════"
+# Cada texto rumano tiene su fuente en idiomas/ro-fuente/, con el castellano que traduce, y cada clase de fuente,
+# su herramienta. Se pasaban a mano, nota a nota y solo sobre el fichero que tocaba cada una: la palabra de la
+# bienvenida estuvo en rojo desde que se encendio el rumano («1 problema, el de siempre») y el revisor daba
+# cinco errores en las fichas que se anotaban como «de la herramienta» y se dejaban (notas 92 y 95). La nota 104
+# (4 de diciembre de 2026) lo dejo todo en cero. auditar_fuente_ro.py las pasa todas, y
+# probar_revisar_rumano.py mira que el revisor siga diciendo lo que tiene que decir.
+control auditar_fuente_ro.py python3 tools/auditar_fuente_ro.py
+control probar_revisar_rumano.py python3 tools/probar_revisar_rumano.py
 echo; echo "════════ los idiomas que viven fuera de index.html ════════"
 control auditar_idiomas_fuera.js node tools/auditar_idiomas_fuera.js "$PUERTO"
 echo; echo "════════ cada idioma, uno por uno ════════"
-# La lista sale del fuente, no escrita aqui: a mano se quedo en nueve y el
-# idioma decimo no pasaba por este bloque.
-IDIOMAS=$(sed -n "s/.*SUPPORTED_LANGS *= *\[\([^]]*\)\].*/\1/p" index.html | head -1 | tr -d "'\" " | tr ',' ' ')
-[ -n "$IDIOMAS" ] || { echo "  FALLO: no encuentro SUPPORTED_LANGS en index.html"; falla SUPPORTED_LANGS; }
+# La lista, $IDIOMAS, sale del fuente y se saca mas arriba, en «filas de idioma en todo el fuente».
 # Con `| head -4` el estado que llegaba era el de head: este bloque no podia
 # ponerse rojo, y un idioma sin fila en ESCRITURA reventaba en silencio.
 for L in $IDIOMAS; do
