@@ -650,7 +650,7 @@ Lo que cambia para Apple:
   > Background modes (location, audio): in Account → Your profile → Travel →
   > Travel Pass → “Driving routes with audio”, after the user taps “Start
   > the route”, the app reads each stop aloud as the car reaches it, also
-  > with the screen locked or with another app in front, like a car
+  > with the screen locked or with another app in the foreground, like a car
   > navigation app. Location is used only while that route runs (“While
   > Using the App” authorization, with the location indicator shown) and
   > stops at the last stop or when the user taps “Finish”. To hear it
