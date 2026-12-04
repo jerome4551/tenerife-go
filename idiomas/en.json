@@ -1087,5 +1087,7 @@
  "calistenia-playasanjuan-guiaisora": {"desc": "Outdoor calisthenics park in Guía de Isora, with bars for bodyweight training.", "cat": "Calisthenics parks · Guía de Isora"},
  "calistenia-lapalmita-guimar": {"desc": "Outdoor calisthenics park in Güímar, with bars for bodyweight training.", "cat": "Calisthenics parks · Güímar"},
  "calistenia-puertito-guimar": {"desc": "Outdoor calisthenics park in Güímar, with bars for bodyweight training.", "cat": "Calisthenics parks · Güímar"},
- "calistenia-losroques-fasnia": {"desc": "Outdoor calisthenics park in Fasnia, with bars for bodyweight training.", "cat": "Calisthenics parks · Fasnia"}
+ "calistenia-losroques-fasnia": {"desc": "Outdoor calisthenics park in Fasnia, with bars for bodyweight training.", "cat": "Calisthenics parks · Fasnia"},
+ "rocodromo-racoon-santacruz": {"desc": "Bouldering gym in Santa Cruz: climbing without a rope, over crash mats. Ask at reception whether a day pass is available.", "cat": "Climbing gym · Santa Cruz"},
+ "rocodromo-centroescalada-laguna": {"desc": "Climbing gym in La Laguna, with roped routes and a bouldering area. Ask at reception whether a day pass is available.", "cat": "Climbing gym · La Laguna"}
 }

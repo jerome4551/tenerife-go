@@ -1087,5 +1087,7 @@
  "deporte-candelaria-paseo": {"desc": "Parc de calistenie în aer liber în Candelaria, cu bare pentru antrenament cu greutatea propriului corp.", "cat": "Parcuri de calistenie · Candelaria"},
  "calistenia-lapalmita-guimar": {"desc": "Parc de calistenie în aer liber în Güímar, cu bare pentru antrenament cu greutatea propriului corp.", "cat": "Parcuri de calistenie · Güímar"},
  "calistenia-puertito-guimar": {"desc": "Parc de calistenie în aer liber în Güímar, cu bare pentru antrenament cu greutatea propriului corp.", "cat": "Parcuri de calistenie · Güímar"},
- "calistenia-losroques-fasnia": {"desc": "Parc de calistenie în aer liber în Fasnia, cu bare pentru antrenament cu greutatea propriului corp.", "cat": "Parcuri de calistenie · Fasnia"}
+ "calistenia-losroques-fasnia": {"desc": "Parc de calistenie în aer liber în Fasnia, cu bare pentru antrenament cu greutatea propriului corp.", "cat": "Parcuri de calistenie · Fasnia"},
+ "rocodromo-racoon-santacruz": {"desc": "Sală de bouldering în Santa Cruz: escaladă fără coardă, deasupra saltelelor de protecție. Întrebați la recepție dacă se poate intra pentru o singură zi.", "cat": "Sală de escaladă · Santa Cruz"},
+ "rocodromo-centroescalada-laguna": {"desc": "Sală de escaladă în La Laguna, cu trasee pentru escaladă cu coardă și o zonă de bouldering. Întrebați la recepție dacă se poate intra pentru o singură zi.", "cat": "Sală de escaladă · La Laguna"}
 }

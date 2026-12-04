@@ -1087,5 +1087,7 @@
  "calistenia-playasanjuan-guiaisora": {"desc": "Parc de callisthénie en plein air à Guía de Isora, avec des barres pour s'entraîner au poids du corps.", "cat": "Parcs de callisthénie · Guía de Isora"},
  "calistenia-lapalmita-guimar": {"desc": "Parc de callisthénie en plein air à Güímar, avec des barres pour s'entraîner au poids du corps.", "cat": "Parcs de callisthénie · Güímar"},
  "calistenia-puertito-guimar": {"desc": "Parc de callisthénie en plein air à Güímar, avec des barres pour s'entraîner au poids du corps.", "cat": "Parcs de callisthénie · Güímar"},
- "calistenia-losroques-fasnia": {"desc": "Parc de callisthénie en plein air à Fasnia, avec des barres pour s'entraîner au poids du corps.", "cat": "Parcs de callisthénie · Fasnia"}
+ "calistenia-losroques-fasnia": {"desc": "Parc de callisthénie en plein air à Fasnia, avec des barres pour s'entraîner au poids du corps.", "cat": "Parcs de callisthénie · Fasnia"},
+ "rocodromo-racoon-santacruz": {"desc": "Salle de bloc à Santa Cruz : escalade sans corde, au-dessus de tapis de réception. Demandez à l'accueil si une entrée à la journée est possible.", "cat": "Salle d'escalade · Santa Cruz"},
+ "rocodromo-centroescalada-laguna": {"desc": "Salle d'escalade à La Laguna, avec des voies à grimper encordé et un espace de bloc. Demandez à l'accueil si une entrée à la journée est possible.", "cat": "Salle d'escalade · La Laguna"}
 }

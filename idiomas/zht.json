@@ -1087,5 +1087,7 @@
  "calistenia-playasanjuan-guiaisora": {"desc": "圭亞德伊索拉的戶外自重訓練公園，設有供徒手訓練的單槓。", "cat": "自重訓練公園 · 圭亞德伊索拉"},
  "calistenia-lapalmita-guimar": {"desc": "圭馬爾的戶外自重訓練公園，設有供徒手訓練的單槓。", "cat": "自重訓練公園 · 圭馬爾"},
  "calistenia-puertito-guimar": {"desc": "圭馬爾的戶外自重訓練公園，設有供徒手訓練的單槓。", "cat": "自重訓練公園 · 圭馬爾"},
- "calistenia-losroques-fasnia": {"desc": "法斯尼亞的戶外自重訓練公園，設有供徒手訓練的單槓。", "cat": "自重訓練公園 · 法斯尼亞"}
+ "calistenia-losroques-fasnia": {"desc": "法斯尼亞的戶外自重訓練公園，設有供徒手訓練的單槓。", "cat": "自重訓練公園 · 法斯尼亞"},
+ "rocodromo-racoon-santacruz": {"desc": "聖克魯斯的抱石館：不用繩索的攀岩，下方鋪有保護墊。請在櫃檯詢問是否提供單日入場。", "cat": "攀岩館 · 聖克魯斯"},
+ "rocodromo-centroescalada-laguna": {"desc": "拉拉古納的攀岩館，設有繩索攀登路線和抱石區。請在櫃檯詢問是否提供單日入場。", "cat": "攀岩館 · 拉拉古納"}
 }

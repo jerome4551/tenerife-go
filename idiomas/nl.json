@@ -1087,5 +1087,7 @@
  "calistenia-playasanjuan-guiaisora": {"desc": "Calisthenicspark in de buitenlucht in Guía de Isora, met stangen om met het eigen lichaamsgewicht te trainen.", "cat": "Calisthenicsparken · Guía de Isora"},
  "calistenia-lapalmita-guimar": {"desc": "Calisthenicspark in de buitenlucht in Güímar, met stangen om met het eigen lichaamsgewicht te trainen.", "cat": "Calisthenicsparken · Güímar"},
  "calistenia-puertito-guimar": {"desc": "Calisthenicspark in de buitenlucht in Güímar, met stangen om met het eigen lichaamsgewicht te trainen.", "cat": "Calisthenicsparken · Güímar"},
- "calistenia-losroques-fasnia": {"desc": "Calisthenicspark in de buitenlucht in Fasnia, met stangen om met het eigen lichaamsgewicht te trainen.", "cat": "Calisthenicsparken · Fasnia"}
+ "calistenia-losroques-fasnia": {"desc": "Calisthenicspark in de buitenlucht in Fasnia, met stangen om met het eigen lichaamsgewicht te trainen.", "cat": "Calisthenicsparken · Fasnia"},
+ "rocodromo-racoon-santacruz": {"desc": "Boulderhal in Santa Cruz: klimmen zonder touw, boven valmatten. Vraag bij de receptie of een dagpas mogelijk is.", "cat": "Klimhal · Santa Cruz"},
+ "rocodromo-centroescalada-laguna": {"desc": "Klimhal in La Laguna, met touwroutes en een bouldergedeelte. Vraag bij de receptie of een dagpas mogelijk is.", "cat": "Klimhal · La Laguna"}
 }

@@ -193,7 +193,7 @@ window.onunhandledrejection = function(e) {
       "name": "Tenerife Go",
       "alternateName": "Tenerife GO — Mapa Interactivo de Tenerife",
       "url": "https://tenerifego.app/",
-      "description": "Guía turística gratuita de Tenerife con mapa interactivo: 1089 lugares, playas, senderos, miradores, gastronomía canaria, guachinches, transporte TITSA, rutas, planificador de día y avisos meteorológicos de AEMET. Disponible en 11 idiomas. Somos parte de ti.",
+      "description": "Guía turística gratuita de Tenerife con mapa interactivo: 1091 lugares, playas, senderos, miradores, gastronomía canaria, guachinches, transporte TITSA, rutas, planificador de día y avisos meteorológicos de AEMET. Disponible en 11 idiomas. Somos parte de ti.",
       "applicationCategory": "TravelApplication",
       "operatingSystem": "Web, Android, iOS",
       "browserRequirements": "Requires JavaScript",
@@ -202,7 +202,7 @@ window.onunhandledrejection = function(e) {
       "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" },
       "author": { "@type": "Person", "name": "Jérôme B" },
       "image": "https://tenerifego.app/og-image.jpg",
-      "featureList": "Mapa interactivo offline, 1089 puntos de interés, rutas A-B, planificador de día, favoritos sincronizados, avisos meteorológicos de AEMET, asistente virtual, transporte público TITSA, guachinches auténticos"
+      "featureList": "Mapa interactivo offline, 1091 puntos de interés, rutas A-B, planificador de día, favoritos sincronizados, avisos meteorológicos de AEMET, asistente virtual, transporte público TITSA, guachinches auténticos"
     },
     {
       "@type": "TouristDestination",
@@ -16486,6 +16486,17 @@ const places = [
     desc:{ es:"Parque de calistenia al aire libre en Fasnia, con barras para entrenar con el propio peso." },
     cat:{ es:"Parques de calistenia · Fasnia" },
     tags:["Deportes","Fasnia"] },
+
+  /* ── Rocódromos (bloque 6f, nota 100): los de Santa Cruz y La Laguna, en la capa de escalada, abiertos al
+     público, con dos fuentes y el punto de OpenStreetMap. De dónde sale cada punto, en datos/verificado.json ── */
+  { id:"rocodromo-racoon-santacruz", category:"escalada", name:"Racoon Climbing", emoji:"🧗", color:"#4e342e", lat:28.463608, lng:-16.254069,
+    desc:{ es:"Rocódromo de búlder en Santa Cruz: escalada sin cuerda, sobre colchonetas. Pregunte en recepción si admite la entrada de un día." },
+    cat:{ es:"Rocódromo · Santa Cruz" },
+    tags:["Escalada","Rocódromo","Boulder","Santa Cruz"] },
+  { id:"rocodromo-centroescalada-laguna", category:"escalada", name:"Centro de Escalada Tenerife", alias:"Rocódromo El Muro", emoji:"🧗", color:"#4e342e", lat:28.475118, lng:-16.306112,
+    desc:{ es:"Rocódromo en La Laguna, con vías para escalar con cuerda y zona de búlder. Pregunte en recepción si admite la entrada de un día." },
+    cat:{ es:"Rocódromo · La Laguna" },
+    tags:["Escalada","Rocódromo","Boulder","La Laguna"] },
 ];
 
 /* Ya hay donde pegar. Si el fichero del idioma llego mientras se analizaba
@@ -33668,7 +33679,8 @@ const DP_ZONA_LUGAR = {
     'prtf-9-afur-carboneras puertito-los-silos puertito-san-andres-norte puertito-san-marcos',
     'puerto-chico-sct puerto-el-pris puerto-garachico puerto-marina-tenerife-sc',
     'puerto-mesa-del-mar puerto-pcruz-nautico puerto-radazul puerto-rcnt-santa-cruz',
-    'puerto-santa-cruz punta-hidalgo rcg-tenerife restaurante-drago roque-bodegas roques-garcia',
+    'puerto-santa-cruz punta-hidalgo rcg-tenerife restaurante-drago',
+    'rocodromo-centroescalada-laguna rocodromo-racoon-santacruz roque-bodegas roques-garcia',
     'ruta-anaga-taganana ruta-masca-playa ruta-pico-viejo sala-westerdahl san-marcos',
     'san-miguel-laguna san-miguel-santacruz sendero-afur-taganana sendero-bosque-enigmas',
     'sendero-guajara sendero-la-orotava sendero-pico-viejo sendero-pijaral',

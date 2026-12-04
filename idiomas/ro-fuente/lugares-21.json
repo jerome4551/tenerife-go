@@ -1,0 +1,35 @@
+{
+ "_": "Rumano (ro) de los rocódromos del mapa (bloque 6f de «Su deporte», nota 100): los de Santa Cruz y La Laguna, en la capa de escalada, al final de places[]. Cada texto lleva el castellano que traduce. Lo monta tools/lugares_traduccion.js en idiomas/ro.json cuando todos los trozos casen con index.html.",
+ "idioma": "ro",
+ "fichero": "idiomas/ro.json",
+ "filas": [
+  {
+   "tabla": "places",
+   "clave": "rocodromo-racoon-santacruz.desc",
+   "es": "Rocódromo de búlder en Santa Cruz: escalada sin cuerda, sobre colchonetas. Pregunte en recepción si admite la entrada de un día.",
+   "forma": "texto",
+   "ro": "Sală de bouldering în Santa Cruz: escaladă fără coardă, deasupra saltelelor de protecție. Întrebați la recepție dacă se poate intra pentru o singură zi."
+  },
+  {
+   "tabla": "places",
+   "clave": "rocodromo-racoon-santacruz.cat",
+   "es": "Rocódromo · Santa Cruz",
+   "forma": "texto",
+   "ro": "Sală de escaladă · Santa Cruz"
+  },
+  {
+   "tabla": "places",
+   "clave": "rocodromo-centroescalada-laguna.desc",
+   "es": "Rocódromo en La Laguna, con vías para escalar con cuerda y zona de búlder. Pregunte en recepción si admite la entrada de un día.",
+   "forma": "texto",
+   "ro": "Sală de escaladă în La Laguna, cu trasee pentru escaladă cu coardă și o zonă de bouldering. Întrebați la recepție dacă se poate intra pentru o singură zi."
+  },
+  {
+   "tabla": "places",
+   "clave": "rocodromo-centroescalada-laguna.cat",
+   "es": "Rocódromo · La Laguna",
+   "forma": "texto",
+   "ro": "Sală de escaladă · La Laguna"
+  }
+ ]
+}

@@ -1087,5 +1087,7 @@
  "deporte-candelaria-paseo": {"desc": "Park do kalisteniki na świeżym powietrzu w Candelaria, z drążkami do ćwiczeń z ciężarem własnego ciała.", "cat": "Parki do kalisteniki · Candelaria"},
  "calistenia-lapalmita-guimar": {"desc": "Park do kalisteniki na świeżym powietrzu w Güímar, z drążkami do ćwiczeń z ciężarem własnego ciała.", "cat": "Parki do kalisteniki · Güímar"},
  "calistenia-puertito-guimar": {"desc": "Park do kalisteniki na świeżym powietrzu w Güímar, z drążkami do ćwiczeń z ciężarem własnego ciała.", "cat": "Parki do kalisteniki · Güímar"},
- "calistenia-losroques-fasnia": {"desc": "Park do kalisteniki na świeżym powietrzu w Fasnia, z drążkami do ćwiczeń z ciężarem własnego ciała.", "cat": "Parki do kalisteniki · Fasnia"}
+ "calistenia-losroques-fasnia": {"desc": "Park do kalisteniki na świeżym powietrzu w Fasnia, z drążkami do ćwiczeń z ciężarem własnego ciała.", "cat": "Parki do kalisteniki · Fasnia"},
+ "rocodromo-racoon-santacruz": {"desc": "Ścianka boulderowa w Santa Cruz: wspinaczka bez liny, nad materacami. Proszę zapytać w recepcji, czy można kupić wejście jednodniowe.", "cat": "Ścianka wspinaczkowa · Santa Cruz"},
+ "rocodromo-centroescalada-laguna": {"desc": "Ścianka wspinaczkowa w La Laguna, z drogami do wspinaczki z liną i strefą boulderową. Proszę zapytać w recepcji, czy można kupić wejście jednodniowe.", "cat": "Ścianka wspinaczkowa · La Laguna"}
 }

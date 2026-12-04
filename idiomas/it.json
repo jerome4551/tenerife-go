@@ -1087,5 +1087,7 @@
  "calistenia-playasanjuan-guiaisora": {"desc": "Parco di calisthenics all'aperto a Guía de Isora, con sbarre per allenarsi a corpo libero.", "cat": "Parchi di calisthenics · Guía de Isora"},
  "calistenia-lapalmita-guimar": {"desc": "Parco di calisthenics all'aperto a Güímar, con sbarre per allenarsi a corpo libero.", "cat": "Parchi di calisthenics · Güímar"},
  "calistenia-puertito-guimar": {"desc": "Parco di calisthenics all'aperto a Güímar, con sbarre per allenarsi a corpo libero.", "cat": "Parchi di calisthenics · Güímar"},
- "calistenia-losroques-fasnia": {"desc": "Parco di calisthenics all'aperto a Fasnia, con sbarre per allenarsi a corpo libero.", "cat": "Parchi di calisthenics · Fasnia"}
+ "calistenia-losroques-fasnia": {"desc": "Parco di calisthenics all'aperto a Fasnia, con sbarre per allenarsi a corpo libero.", "cat": "Parchi di calisthenics · Fasnia"},
+ "rocodromo-racoon-santacruz": {"desc": "Palestra di boulder a Santa Cruz: arrampicata senza corda, sopra materassi di protezione. Chieda alla reception se è possibile l'ingresso giornaliero.", "cat": "Palestra di arrampicata · Santa Cruz"},
+ "rocodromo-centroescalada-laguna": {"desc": "Palestra di arrampicata a La Laguna, con vie da scalare in corda e una zona boulder. Chieda alla reception se è possibile l'ingresso giornaliero.", "cat": "Palestra di arrampicata · La Laguna"}
 }

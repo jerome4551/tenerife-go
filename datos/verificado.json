@@ -1214,6 +1214,14 @@
   "calistenia-losroques-fasnia": {
    "fecha": "2026-12-02",
    "fuente": "Marcador de Jerome en Google Maps, captura del 02-12-2026 (28.2219844, -16.4148318; el «Cerca de…» nombra una cafetería y restaurante y no se copia; «Dirección cercana: Parque de calistenia, Av. Los Roques, 38570 Fasnia»). No está en calisthenics-parks.com; en el fichero del Cabildo, a 14 m, la fila «Polideportivo Los Roques» (Urbanización Los Roques, s/n, 38570 Fasnia; dada de alta el 27-09-2024), que no dice qué hay. Entra con el marcador de Jerome, que lo mete (02-12, hacia las 21:41). En OpenStreetMap, a 8 m de una pista sin nombre y a 27 m de la Avenida Los Roques; el caserío, Los Roques (a 217 m)"
+  },
+  "rocodromo-racoon-santacruz": {
+   "fecha": "2026-12-03",
+   "fuente": "OpenStreetMap, el extracto de Geofabrik con datos del 26-09-2026 (datos/osm-geofabrik/osm/osm_pois_tenerife.json; ODbL): «Racoon Climbing», node/12519434005, sports_centre (28.463608, -16.254069); y climbing.place (la ficha de Racoon Climbing: un rocódromo de búlder en el centro de Santa Cruz de Tenerife, en la Avenida de San Sebastián, 38005; leída el 03-12-2026). En las teselas de OpenStreetMap de la app, dentro de un edificio, a 6 m de la Avenida de San Sebastián y a 113 m de la Plaza de San Sebastián"
+  },
+  "rocodromo-centroescalada-laguna": {
+   "fecha": "2026-12-03",
+   "fuente": "OpenStreetMap, el extracto de Geofabrik con datos del 26-09-2026 (datos/osm-geofabrik/osm/osm_pois_tenerife.json; ODbL): «Centro de escalada tenerife», node/11051517751, fitness_centre (28.475118, -16.306112); la guía de turismo de Barceló («Escalada en Tenerife»: el Centro de Escalada Tenerife, Avda. de los Menceyes, 113, San Cristóbal de La Laguna, con 250 m² escalables y 8.000 presas, entre vías y zona de boulder) y Yumping (el Rocódromo El Muro, Avenida Los Menceyes, 113, 38205 La Laguna: 20 vías de unos 11 m de altura media y una zona de búlder), las dos leídas el 03-12-2026. En las teselas de OpenStreetMap de la app, dentro de un edificio, a 28 m de la Avenida de los Menceyes y a 91 m de la Parroquia de Nuestra Señora de Gracia"
   }
  },
  "areas": {

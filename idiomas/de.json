@@ -1087,5 +1087,7 @@
  "calistenia-playasanjuan-guiaisora": {"desc": "Calisthenics-Park im Freien in Guía de Isora, mit Stangen für das Training mit dem eigenen Körpergewicht.", "cat": "Calisthenics-Parks · Guía de Isora"},
  "calistenia-lapalmita-guimar": {"desc": "Calisthenics-Park im Freien in Güímar, mit Stangen für das Training mit dem eigenen Körpergewicht.", "cat": "Calisthenics-Parks · Güímar"},
  "calistenia-puertito-guimar": {"desc": "Calisthenics-Park im Freien in Güímar, mit Stangen für das Training mit dem eigenen Körpergewicht.", "cat": "Calisthenics-Parks · Güímar"},
- "calistenia-losroques-fasnia": {"desc": "Calisthenics-Park im Freien in Fasnia, mit Stangen für das Training mit dem eigenen Körpergewicht.", "cat": "Calisthenics-Parks · Fasnia"}
+ "calistenia-losroques-fasnia": {"desc": "Calisthenics-Park im Freien in Fasnia, mit Stangen für das Training mit dem eigenen Körpergewicht.", "cat": "Calisthenics-Parks · Fasnia"},
+ "rocodromo-racoon-santacruz": {"desc": "Boulderhalle in Santa Cruz: Klettern ohne Seil, über Weichbodenmatten. Fragen Sie an der Rezeption, ob es eine Tageskarte gibt.", "cat": "Kletterhalle · Santa Cruz"},
+ "rocodromo-centroescalada-laguna": {"desc": "Kletterhalle in La Laguna, mit Seilrouten und einem Boulderbereich. Fragen Sie an der Rezeption, ob es eine Tageskarte gibt.", "cat": "Kletterhalle · La Laguna"}
 }

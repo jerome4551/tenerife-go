@@ -242,8 +242,10 @@ console.log('\n=== lugares ===');
    Santiago, Playa de la Arena, Alcalá y Playa San Juan).
    1086 -> 1089 el 2 de diciembre de 2026: el bloque 6e (nota 94), la calistenia del este: tres parques
    nuevos (La Palmita, el Puertito de Güímar y Los Roques) y uno de «Deporte al aire libre» que pasa a la
-   capa con su id (La Hornilla, el paseo de Candelaria). */
-debe('lugares', PLACES.length, PLACES.length === 1089);
+   capa con su id (La Hornilla, el paseo de Candelaria).
+   1089 -> 1091 el 4 de diciembre de 2026: el bloque 6f (nota 100), los rocódromos: dos nuevos en la capa de
+   escalada (Racoon Climbing, en Santa Cruz, y el Centro de Escalada Tenerife, en La Laguna). */
+debe('lugares', PLACES.length, PLACES.length === 1091);
 /* Y el resumen de arriba de AUDITORIA-FINAL.md («# 1 · Qué hay»): decia 787
    con 980 en el mapa (17 de octubre de 2026). Ahora se coteja aqui. */
 {
