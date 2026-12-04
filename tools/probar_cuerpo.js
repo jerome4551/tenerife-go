@@ -1548,13 +1548,18 @@ async function ejemplo(pg, mas) {
       await p22.evaluate(() => document.getElementById('tgc-velo').click()); await p22.waitForTimeout(300);
       prueba('…y el velo cierra la hoja', await p22.evaluate(() => document.getElementById('tgc-hoja').hidden && TG_CUERPO.tresD().motor.estado.sel === null));
     }
-    /* arrastrar: 120 px en horizontal con el dedo → unos 66° (0,55° por px), sin abrir la hoja; otros 120 → de espaldas */
+    /* arrastrar: 120 px en horizontal con el dedo → unos 66° (0,55° por px), sin abrir la hoja; otros 120 → de espaldas.
+       El dedo se para antes de soltarse (150 ms): soltado en marcha, el personaje sigue girando por la inercia (M3.suelta,
+       si el último movimiento es de hace menos de 80 ms), y cuánto depende de lo rápido que vaya la máquina. El 4-12-2026,
+       en siete pasadas, en main y con el bloque 1 de la auditoría de ese día, el primer arrastre dio 66° en una y entre
+       85° y 107° en las otras seis, y el control salió en rojo en cuatro. Así mide solo el arrastre */
     const centro = await p22.evaluate(() => { const r = TG_CUERPO.tresD().lienzo.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height * 0.45 }; });
     async function arrastra(dx) {
       const cdp = await c22.newCDPSession(p22);
       const pasos = 12, puntos = i => [{ x: centro.x + dx * i / pasos, y: centro.y }];
       await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: puntos(0) });
       for (let i = 1; i <= pasos; i++) { await cdp.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: puntos(i) }); await p22.waitForTimeout(16); }
+      await p22.waitForTimeout(150);   // el dedo, parado: al soltarlo no queda inercia
       await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
       await cdp.detach();
     }
