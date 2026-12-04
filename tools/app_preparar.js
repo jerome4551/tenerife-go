@@ -94,7 +94,12 @@ const SUELTOS = ['index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512
    tres ficheros que no llevaba. */
 const DATOS = ['titsa.js', 'cielo.json', 'satelites.json', 'precios-gasolineras.json',
   'gasolineras-municipio.json', 'avisos-aemet.json',
-  'sismos-ign.json', 'semaforo-involcan.json', 'alertas-canarias.json'];
+  'sismos-ign.json', 'semaforo-involcan.json', 'alertas-canarias.json',
+  /* y los nombres del mapa con los que «A→B» sugiere mientras se escribe (4 de diciembre de 2026,
+     nota 102). datos/servicios.json NO viaja, a proposito: es el interruptor de la busqueda de
+     direcciones y la app de las tiendas lo lee solo de la web viva (una copia de dentro seguiria
+     diciendo «activo» aunque en la web ya se hubiera apagado) */
+  'localidades.json'];
 const CARPETAS = [
   ['idiomas', f => IDIOMAS.includes(f.replace(/\.json$/, '')) && /\.json$/.test(f)],
   ['idiomas/etiquetas', f => /\.json$/.test(f)],
@@ -467,6 +472,16 @@ function comprobar(montado) {
      'app/: capacitor.config.json, package.json y ios/plantillas/aplicar.sh');
   const cfg = JSON.parse(fs.readFileSync(path.join(APP, 'capacitor.config.json'), 'utf8'));
   ok(cfg.webDir === 'www' && cfg.appName === 'Tenerife Go', 'capacitor.config.json: webDir www, appName «Tenerife Go»');
+  /* (4 de diciembre de 2026, nota 102) la politica de Nominatim pide que la app se identifique en lo que pide. En la
+     web lo hace el navegador (Referer: https://tenerifego.app/); la app de las tiendas no sale de esa direccion sino
+     de capacitor://localhost, que no dice de que app se trata, asi que su nombre y su direccion van detras del
+     User-Agent. Sin overrideUserAgent: lo que en index.html mira el User-Agent (iPhone, Safari…) tiene que seguir
+     viendo el de verdad */
+  ok(/^TenerifeGo \(\+https:\/\/tenerifego\.app\)$/.test(cfg.appendUserAgent || '') && cfg.overrideUserAgent === undefined
+     && !(cfg.ios && (cfg.ios.appendUserAgent !== undefined || cfg.ios.overrideUserAgent !== undefined)),
+     'capacitor.config.json: la app dice quien es en lo que pide (appendUserAgent: «TenerifeGo (+https://tenerifego.app)»)', cfg.appendUserAgent);
+  ok(!fs.existsSync(path.join(WWW, 'datos', 'servicios.json')) && fs.existsSync(path.join(WWW, 'datos', 'localidades.json')),
+     'en app/www/ viajan los nombres del mapa para «A→B» y no el interruptor (se lee de la web viva)');
   /* el identificador lo decidio Jerome el 30 de octubre de 2026 («Yo quiero
      tenerifego.app»), el mismo en Google Play, y no se cambia despues de
      publicar: si alguno de los cuatro sitios que lo llevan dice otra cosa, rojo.

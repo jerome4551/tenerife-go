@@ -2836,7 +2836,7 @@ window.onunhandledrejection = function(e) {
     border-radius: 10px; margin-top: 3px;
     z-index: 9999; overflow: hidden;
     box-shadow: 0 8px 28px rgba(0,0,0,0.6);
-    max-height: 200px; overflow-y: auto;
+    max-height: 330px; overflow-y: auto;
   }
   .route-addr-sug-item {
     padding: 10px 12px; font-size: 0.85rem; color: #ddd;
@@ -2846,8 +2846,22 @@ window.onunhandledrejection = function(e) {
     transition: background 0.12s;
   }
   .route-addr-sug-item:last-child { border-bottom: none; }
-  .route-addr-sug-item:active, .route-addr-sug-item:hover { background: rgba(201,168,76,0.13); }
+  .route-addr-sug-item:active { background: rgba(201,168,76,0.22); }
   .route-addr-sug-sub { font-size: 0.68rem; color: #777; display: block; margin-top: 1px; }
+  /* (4 de diciembre de 2026, nota 102) Las filas son botones, para llegar a ellas con el tabulador. «activa» es la que
+     elige Intro; «fuera», la que pregunta a OpenStreetMap; y con ellas, el mensaje (buscando, no se encontró…) y el
+     crédito de lo que viene de OpenStreetMap. */
+  button.route-addr-sug-item { width: 100%; min-height: 44px; background: none; border: 0; border-bottom: 1px solid rgba(255,255,255,0.05); text-align: left; font-family: inherit; }
+  .route-addr-sug-item.sola { align-items: center; }   /* una sola línea (sin municipio debajo): centrada en sus 44 px */
+  button.route-addr-sug-item:last-child { border-bottom: none; }
+  button.route-addr-sug-item:focus-visible { outline-offset: -2px; }
+  .route-addr-sug-item.activa { background: rgba(201,168,76,0.13); }
+  .route-addr-sug-item.fuera { color: #c9a84c; }
+  .route-addr-sug-item > span:last-child { min-width: 0; overflow-wrap: anywhere; }
+  .route-addr-sug-msg { padding: 10px 12px; font-size: 0.8rem; color: #bbb; line-height: 1.45; }
+  /* el crédito, siempre a la vista: pegado al pie de la lista aunque sus filas se deslicen */
+  .route-addr-sug-credito { position: sticky; bottom: 0; background: #1c1c1c; padding: 3px 12px 4px; font-size: 0.68rem; color: #888; text-align: right; border-top: 1px solid rgba(255,255,255,0.08); }
+  .route-addr-sug-credito a { color: #c9a84c; }
   /* ── Botón volver al lugar ── */
   .route-back-place-btn {
     display: none; align-items: center; gap: 6px;
@@ -6296,10 +6310,11 @@ window.onunhandledrejection = function(e) {
         <!-- Campo dirección origen -->
         <div class="route-addr-row" id="addr-origin-row">
           <input class="route-addr-input" id="addr-origin-input" type="text"
-            placeholder="O escriba una dirección…"
+            placeholder="O escriba una dirección…" aria-labelledby="route-lbl-origin" maxlength="120"
             autocomplete="off" autocorrect="off" spellcheck="false"
             onkeydown="routeAddrKeydown(event,'origin')"
             oninput="routeAddrInput(this,'origin')"
+            onfocus="routeAddrFocus('origin')"
             onclick="event.stopPropagation()">
           <button class="route-addr-btn" onclick="geocodeAddress('origin')" data-tx-title="tBuscar" title="Buscar" data-tx-aria="ariaBuscarOrigen" aria-label="Buscar origen">→</button>
           <div class="route-addr-suggestions" id="addr-origin-sug" style="display:none"></div>
@@ -6316,10 +6331,11 @@ window.onunhandledrejection = function(e) {
         <!-- Campo dirección destino -->
         <div class="route-addr-row" id="addr-dest-row">
           <input class="route-addr-input" id="addr-dest-input" type="text"
-            placeholder="O escriba una dirección…"
+            placeholder="O escriba una dirección…" aria-labelledby="route-lbl-dest" maxlength="120"
             autocomplete="off" autocorrect="off" spellcheck="false"
             onkeydown="routeAddrKeydown(event,'dest')"
             oninput="routeAddrInput(this,'dest')"
+            onfocus="routeAddrFocus('dest')"
             onclick="event.stopPropagation()">
           <button class="route-addr-btn" onclick="geocodeAddress('dest')" data-tx-title="tBuscar" title="Buscar" data-tx-aria="ariaBuscarDestino" aria-label="Buscar destino">→</button>
           <div class="route-addr-suggestions" id="addr-dest-sug" style="display:none"></div>
@@ -9381,7 +9397,7 @@ TG_FAQ.arrancar(currentLang);
 
 /* Textos de interfaz que faltaban: barra inferior, pestanas de Rutas
    y calculador A->B. Se aplican en setLang (ver applyUiTx). */
-const UI_TX = Object.assign({"parkingSpaces": {"es": "{n} plaza|{n} plazas", "en": "{n} space|{n} spaces", "fr": "{n} place|{n} places", "de": "{n} Platz|{n} Plätze", "it": "{n} posto|{n} posti", "nl": "{n} plaats|{n} plaatsen", "zh": "{n} 个车位", "zht": "{n} 個車位", "bg": "{n} място|{n} места", "pl": "{n} miejsce|{n} miejsca|{n} miejsc", "ro": "{n} loc|{n} locuri|{n} de locuri"}, "parkingFreeOfCharge": {"es": "Gratuito", "en": "Free", "fr": "Gratuit", "de": "Kostenlos", "it": "Gratuito", "nl": "Gratis", "zh": "免费", "zht": "免費", "bg": "Безплатно", pl: "Bezpłatny", ro: "Gratuit"}, "parkingApprox": {"es": "aprox.", "en": "approx.", "fr": "env.", "de": "ca.", "it": "circa", "nl": "ong.", "zh": "约", "zht": "約", "bg": "прибл.", pl: "ok.", ro: "aprox."}, "parkingMaxDay": {"es": "máx. {n} €/día", "en": "max. {n} €/day", "fr": "max. {n} €/jour", "de": "max. {n} €/Tag", "it": "max {n} €/giorno", "nl": "max. {n} €/dag", "zh": "每日最多 {n} €", "zht": "每日最多 {n} €", "bg": "макс. {n} €/ден", pl: "maks. {n} €/dzień", ro: "max. {n} €/zi"}, "parkingPriceDate": {"es": "precio de {f}", "en": "price as of {f}", "fr": "tarif de {f}", "de": "Preis Stand {f}", "it": "prezzo di {f}", "nl": "prijs per {f}", "zh": "{f} 价格", "zht": "{f} 價格", "bg": "цена от {f}", pl: "cena od {f}", ro: "preț din {f}"}, "parkingHere": {"es": "Se puede aparcar aquí", "en": "Parking available here", "fr": "Stationnement possible ici", "de": "Hier kann geparkt werden", "it": "Qui si può parcheggiare", "nl": "Hier kunt u parkeren", "zh": "此处可停车", "zht": "此處可停車", "bg": "Тук може да се паркира", pl: "Można tu zaparkować", ro: "Se poate parca aici"}},{"shopContact": {"es": "Contactar", "en": "Contact", "fr": "Contacter", "de": "Kontakt", "it": "Contatta", "nl": "Contact", "zh": "联系", "zht": "聯絡", "bg": "Свържи се", pl: "Kontakt", ro: "Contactați"}, "shopPartner": {"es": "Negocio Partner", "en": "Partner business", "fr": "Commerce partenaire", "de": "Partnerbetrieb", "it": "Attività partner", "nl": "Partnerbedrijf", "zh": "合作商家", "zht": "合作商家", "bg": "Партньорски бизнес", pl: "Firma partnerska", ro: "Afacere parteneră"}, "shopMaxPeople": {"es": "Máx. {n} persona|Máx. {n} personas", "en": "Max. {n} person|Max. {n} people", "fr": "Max. {n} personne|Max. {n} personnes", "de": "Max. {n} Person|Max. {n} Personen", "it": "Max {n} persona|Max {n} persone", "nl": "Max. {n} persoon|Max. {n} personen", "zh": "最多 {n} 人", "zht": "最多 {n} 人", "bg": "Макс. {n} човек|Макс. {n} души", "pl": "Maks. {n} osoba|Maks. {n} osoby|Maks. {n} osób", "ro": "Max. {n} persoană|Max. {n} persoane|Max. {n} de persoane"}, "cartEmpty": {"es": "Su cesta está vacía.", "en": "Your basket is empty.", "fr": "Votre panier est vide.", "de": "Ihr Warenkorb ist leer.", "it": "Il Suo carrello è vuoto.", "nl": "Uw mandje is leeg.", "zh": "购物篮是空的。", "zht": "購物籃是空的。", "bg": "Кошницата ви е празна.", pl: "Koszyk jest pusty.", ro: "Coșul dumneavoastră este gol."}, "cartEmptyHint": {"es": "Explore excursiones y souvenirs.", "en": "Browse tours and souvenirs.", "fr": "Parcourez les excursions et souvenirs.", "de": "Stöbern Sie in Touren und Souvenirs.", "it": "Esplori escursioni e souvenir.", "nl": "Bekijk excursies en souvenirs.", "zh": "浏览行程与纪念品。", "zht": "瀏覽行程與紀念品。", "bg": "Разгледайте екскурзии и сувенири.", pl: "Warto przejrzeć wycieczki i pamiątki.", ro: "Explorați excursiile și suvenirurile."}, "cartLoginMsg": {"es": "Inicie sesión para ver y guardar su cesta", "en": "Sign in to view and save your basket", "fr": "Connectez-vous pour voir et garder votre panier", "de": "Melden Sie sich an, um Ihren Warenkorb zu sehen und zu speichern", "it": "Acceda per vedere e salvare il carrello", "nl": "Log in om uw mandje te bekijken en te bewaren", "zh": "登录后即可查看并保存购物篮", "zht": "登入後即可查看並儲存購物籃", "bg": "Влезте, за да видите и запазите кошницата си", pl: "Aby zobaczyć i zapisać koszyk, trzeba się zalogować", ro: "Conectați-vă pentru a vedea și salva coșul"}, "cartLoginBtn": {"es": "Iniciar sesión", "en": "Sign in", "fr": "Se connecter", "de": "Anmelden", "it": "Accedi", "nl": "Inloggen", "zh": "登录", "zht": "登入", "bg": "Вход", pl: "Zaloguj się", ro: "Conectare"}, "adRecommend": {"es": "Patrocinado", "en": "Sponsored", "fr": "Sponsorisé", "de": "Anzeige", "it": "Sponsorizzato", "nl": "Gesponsord", "zh": "赞助", "zht": "贊助", "bg": "Спонсорирано", pl: "Sponsorowane", ro: "Sponsorizat"}, "adHasta": {"es": "hasta el {f}", "en": "until {f}", "fr": "jusqu’au {f}", "de": "bis {f}", "it": "fino al {f}", "nl": "tot {f}", "zh": "有效期至 {f}", "zht": "有效期至 {f}", "bg": "до {f}", pl: "do {f}", ro: "până la {f}"}},{"shopTitle":{"es":"Tienda","en":"Shop","fr":"Boutique","de":"Shop","it":"Negozio","nl":"Winkel","zh":"\u5546\u5e97","zht":"\u5546\u5e97", "bg":"Магазин", pl: "Sklep", ro: "Magazin"},"shopExc":{"es":"Excursiones","en":"Tours","fr":"Excursions","de":"Touren","it":"Escursioni","nl":"Excursies","zh":"\u884c\u7a0b","zht":"\u884c\u7a0b", "bg":"Екскурзии", pl: "Wycieczki", ro: "Excursii"},"shopSouv":{"es":"Souvenirs","en":"Souvenirs","fr":"Souvenirs","de":"Souvenirs","it":"Souvenir","nl":"Souvenirs","zh":"\u7eaa\u5ff5\u54c1","zht":"\u7d00\u5ff5\u54c1", "bg":"Сувенири", pl: "Pamiątki", ro: "Suveniruri"},"shopBiz":{"es":"Negocios","en":"Businesses","fr":"Commerces","de":"Betriebe","it":"Attivit\u00e0","nl":"Bedrijven","zh":"\u5546\u5bb6","zht":"\u5546\u5bb6", "bg":"Бизнеси", pl: "Firmy", ro: "Afaceri"},"shopAd":{"es":"An\u00fanciese","en":"Advertise","fr":"Annoncez-vous","de":"Werben","it":"Pubblicit\u00e0","nl":"Adverteren","zh":"\u6295\u653e\u5e7f\u544a","zht":"\u6295\u653e\u5ee3\u544a", "bg":"Рекламирайте се", pl: "Reklama", ro: "Promovare"},"shopSoon":{"es":"PR\u00d3XIMAMENTE","en":"COMING SOON","fr":"BIENT\u00d4T","de":"DEMN\u00c4CHST","it":"PROSSIMAMENTE","nl":"BINNENKORT","zh":"\u5373\u5c06\u63a8\u51fa","zht":"\u5373\u5c07\u63a8\u51fa", "bg":"СКОРО", pl: "WKRÓTCE", ro: "ÎN CURÂND"},"shopBook":{"es":"Reservar","en":"Book","fr":"R\u00e9server","de":"Buchen","it":"Prenota","nl":"Boeken","zh":"\u9884\u8ba2","zht":"\u9810\u8a02", "bg":"Резервирай", pl: "Rezerwuj", ro: "Rezervați"},"shopBuy":{"es":"Comprar","en":"Buy","fr":"Acheter","de":"Kaufen","it":"Acquista","nl":"Kopen","zh":"\u8d2d\u4e70","zht":"\u8cfc\u8cb7", "bg":"Купи", pl: "Kup", ro: "Cumpărați"},"shopPerson":{"es":"/ persona","en":"/ person","fr":"/ personne","de":"/ Person","it":"/ persona","nl":"/ persoon","zh":"/ \u4eba","zht":"/ \u4eba", "bg":"/ човек", pl: "/ osoba", ro: "/ persoană"},"shopUnit":{"es":"/ unidad","en":"/ unit","fr":"/ unit\u00e9","de":"/ St\u00fcck","it":"/ unit\u00e0","nl":"/ stuk","zh":"/ \u4ef6","zht":"/ \u4ef6", "bg":"/ брой", pl: "/ sztuka", ro: "/ bucată"},"shopBizEmpty":{"es":"Los primeros negocios partner aparecer\u00e1n aqu\u00ed.","en":"The first partner businesses will appear here.","fr":"Les premiers partenaires appara\u00eetront ici.","de":"Die ersten Partnerbetriebe erscheinen hier.","it":"Le prime attivit\u00e0 partner appariranno qui.","nl":"De eerste partnerbedrijven verschijnen hier.","zh":"\u9996\u6279\u5408\u4f5c\u5546\u5bb6\u5c06\u663e\u793a\u5728\u8fd9\u91cc\u3002","zht":"\u9996\u6279\u5408\u4f5c\u5546\u5bb6\u5c07\u986f\u793a\u5728\u9019\u88e1\u3002", "bg":"Първите партньорски бизнеси ще се появят тук.", pl: "Pierwsze firmy partnerskie pojawią się tutaj.", ro: "Primele afaceri partenere vor apărea aici."},"shopBizCta":{"es":"\u00bfTiene un negocio en Tenerife? \u00a1An\u00fanciese!","en":"Got a business in Tenerife? Advertise with us!","fr":"Vous avez un commerce \u00e0 Tenerife ? Annoncez-vous !","de":"Betrieb auf Teneriffa? Werben Sie hier!","it":"Ha un\u2019attivit\u00e0 a Tenerife? Si faccia pubblicit\u00e0!","nl":"Bedrijf op Tenerife? Adverteer hier!","zh":"\u5728\u7279\u5185\u91cc\u8d39\u6709\u751f\u610f\uff1f\u6765\u8fd9\u91cc\u6295\u653e\u5e7f\u544a\uff01","zht":"\u5728\u7279\u5167\u91cc\u8cbb\u6709\u751f\u610f\uff1f\u4f86\u9019\u88e1\u6295\u653e\u5ee3\u544a\uff01", "bg":"Имате бизнес на Тенерифе? Рекламирайте се!", pl: "Firma na Teneryfie? Warto się zareklamować!", ro: "Aveți o afacere în Tenerife? Promovați-o aici!"}},{"navHome":{"es":"Inicio","en":"Home","fr":"Accueil","de":"Start","it":"Home","nl":"Start","zh":"\u9996\u9875","zht":"\u9996\u9801", "bg":"Начало", pl: "Start", ro: "Acasă"},"navFav":{"es":"Favoritos","en":"Favourites","fr":"Favoris","de":"Favoriten","it":"Preferiti","nl":"Favorieten","zh":"\u6536\u85cf","zht":"\u6536\u85cf", "bg":"Любими", pl: "Ulubione", ro: "Favorite"},"navRoutes":{"es":"Rutas","en":"Routes","fr":"Itin\u00e9raires","de":"Routen","it":"Percorsi","nl":"Routes","zh":"\u8def\u7ebf","zht":"\u8def\u7dda", "bg":"Маршрути", pl: "Trasy", ro: "Trasee"},"navShop":{"es":"Tienda","en":"Shop","fr":"Boutique","de":"Shop","it":"Negozio","nl":"Winkel","zh":"\u5546\u5e97","zht":"\u5546\u5e97", "bg":"Магазин", pl: "Sklep", ro: "Magazin"},"navChat":{"es":"Asistente","en":"Assistant","fr":"Assistant","de":"Assistent","it":"Assistente","nl":"Assistent","zh":"\u52a9\u624b","zht":"\u52a9\u624b", "bg":"Асистент", pl: "Asystent", ro: "Asistent"},"navAccount":{"es":"Cuenta","en":"Account","fr":"Compte","de":"Konto","it":"Account","nl":"Account","zh":"\u8d26\u6237","zht":"\u5e33\u6236", "bg":"Профил", pl: "Konto", ro: "Cont"},"routeOrigin":{"es":"Origen","en":"From","fr":"D\u00e9part","de":"Start","it":"Partenza","nl":"Vanaf","zh":"\u8d77\u70b9","zht":"\u8d77\u9ede", "bg":"Откъде", pl: "Początek", ro: "Plecare"},"routeDest":{"es":"Destino","en":"To","fr":"Arriv\u00e9e","de":"Ziel","it":"Arrivo","nl":"Naar","zh":"\u7ec8\u70b9","zht":"\u7d42\u9ede", "bg":"Докъде", pl: "Cel", ro: "Destinație"},"routePickHint":{"es":"Toque aqu\u00ed para elegir\u2026","en":"Tap here to choose\u2026","fr":"Touchez ici pour choisir\u2026","de":"Hier tippen zum W\u00e4hlen\u2026","it":"Tocchi qui per scegliere\u2026","nl":"Tik hier om te kiezen\u2026","zh":"\u70b9\u6b64\u9009\u62e9\u2026","zht":"\u9ede\u6b64\u9078\u64c7\u2026", "bg":"Докоснете тук, за да изберете…", pl: "Dotknąć tutaj, żeby wybrać…", ro: "Atingeți aici pentru a alege…"},"routeAddrPh":{"es":"O escriba una direcci\u00f3n\u2026","en":"Or type an address\u2026","fr":"Ou saisis une adresse\u2026","de":"Oder Adresse eingeben\u2026","it":"Oppure scriva un indirizzo\u2026","nl":"Of typ een adres\u2026","zh":"\u6216\u8f93\u5165\u5730\u5740\u2026","zht":"\u6216\u8f38\u5165\u5730\u5740\u2026", "bg":"Или въведете адрес…", pl: "Albo adres…", ro: "Sau scrieți o adresă…"},"routeHint":{"es":"Elija en el mapa, escriba una direcci\u00f3n o use el GPS","en":"Pick on the map, type an address or use GPS","fr":"Choisissez sur la carte, saisissez une adresse ou utilisez le GPS","de":"Auf der Karte w\u00e4hlen, Adresse eingeben oder GPS nutzen","it":"Scelga sulla mappa, scriva un indirizzo o usi il GPS","nl":"Kies op de kaart, typ een adres of gebruik gps","zh":"\u5728\u5730\u56fe\u4e0a\u9009\u62e9\u3001\u8f93\u5165\u5730\u5740\u6216\u4f7f\u7528 GPS","zht":"\u5728\u5730\u5716\u4e0a\u9078\u64c7\u3001\u8f38\u5165\u5730\u5740\u6216\u4f7f\u7528 GPS", "bg":"Изберете на картата, въведете адрес или използвайте GPS", pl: "Można wybrać na mapie, wpisać adres albo użyć GPS", ro: "Alegeți pe hartă, scrieți o adresă sau folosiți GPS-ul"},"routeByCar":{"es":"En coche","en":"By car","fr":"En voiture","de":"Mit dem Auto","it":"In auto","nl":"Met de auto","zh":"\u81ea\u9a7e","zht":"\u81ea\u99d5", "bg":"С кола", pl: "Samochodem", ro: "Cu mașina"},"routeByBus":{"es":"En guagua","en":"By bus","fr":"En bus","de":"Mit dem Bus","it":"In autobus","nl":"Met de bus","zh":"\u516c\u4ea4","zht":"\u516c\u8eca", "bg":"С автобус", pl: "Autobusem", ro: "Cu autobuzul"},"routeCarDetail":{"es":"Ruta por carretera","en":"Road route","fr":"Itin\u00e9raire routier","de":"Stra\u00dfenroute","it":"Percorso stradale","nl":"Route over de weg","zh":"\u516c\u8def\u8def\u7ebf","zht":"\u516c\u8def\u8def\u7dda", "bg":"Маршрут по път", pl: "Trasa drogowa", ro: "Traseu rutier"},"routeBusCalc":{"es":"Calculando opciones de bus\u2026","en":"Checking bus options\u2026","fr":"Calcul des options de bus\u2026","de":"Busoptionen werden gepr\u00fcft\u2026","it":"Calcolo opzioni bus\u2026","nl":"Busopties berekenen\u2026","zh":"\u6b63\u5728\u67e5\u8be2\u516c\u4ea4\u65b9\u6848\u2026","zht":"\u6b63\u5728\u67e5\u8a62\u516c\u8eca\u65b9\u6848\u2026", "bg":"Изчисляване на автобусни варианти…", pl: "Obliczam połączenia autobusowe…", ro: "Se calculează variantele cu autobuzul…"},"routeBackPlace":{"es":"Volver al lugar","en":"Back to place","fr":"Retour au lieu","de":"Zur\u00fcck zum Ort","it":"Torna al luogo","nl":"Terug naar plek","zh":"\u8fd4\u56de\u5730\u70b9","zht":"\u8fd4\u56de\u5730\u9ede", "bg":"Обратно към мястото", pl: "Wróć do miejsca", ro: "Înapoi la fișa locului"},"routeMin":{"es":"min","en":"min","fr":"min","de":"Min.","it":"min","nl":"min","zh":"\u5206\u949f","zht":"\u5206\u9418", "bg":"мин", pl: "min", ro: "min"}});
+const UI_TX = Object.assign({"parkingSpaces": {"es": "{n} plaza|{n} plazas", "en": "{n} space|{n} spaces", "fr": "{n} place|{n} places", "de": "{n} Platz|{n} Plätze", "it": "{n} posto|{n} posti", "nl": "{n} plaats|{n} plaatsen", "zh": "{n} 个车位", "zht": "{n} 個車位", "bg": "{n} място|{n} места", "pl": "{n} miejsce|{n} miejsca|{n} miejsc", "ro": "{n} loc|{n} locuri|{n} de locuri"}, "parkingFreeOfCharge": {"es": "Gratuito", "en": "Free", "fr": "Gratuit", "de": "Kostenlos", "it": "Gratuito", "nl": "Gratis", "zh": "免费", "zht": "免費", "bg": "Безплатно", pl: "Bezpłatny", ro: "Gratuit"}, "parkingApprox": {"es": "aprox.", "en": "approx.", "fr": "env.", "de": "ca.", "it": "circa", "nl": "ong.", "zh": "约", "zht": "約", "bg": "прибл.", pl: "ok.", ro: "aprox."}, "parkingMaxDay": {"es": "máx. {n} €/día", "en": "max. {n} €/day", "fr": "max. {n} €/jour", "de": "max. {n} €/Tag", "it": "max {n} €/giorno", "nl": "max. {n} €/dag", "zh": "每日最多 {n} €", "zht": "每日最多 {n} €", "bg": "макс. {n} €/ден", pl: "maks. {n} €/dzień", ro: "max. {n} €/zi"}, "parkingPriceDate": {"es": "precio de {f}", "en": "price as of {f}", "fr": "tarif de {f}", "de": "Preis Stand {f}", "it": "prezzo di {f}", "nl": "prijs per {f}", "zh": "{f} 价格", "zht": "{f} 價格", "bg": "цена от {f}", pl: "cena od {f}", ro: "preț din {f}"}, "parkingHere": {"es": "Se puede aparcar aquí", "en": "Parking available here", "fr": "Stationnement possible ici", "de": "Hier kann geparkt werden", "it": "Qui si può parcheggiare", "nl": "Hier kunt u parkeren", "zh": "此处可停车", "zht": "此處可停車", "bg": "Тук може да се паркира", pl: "Można tu zaparkować", ro: "Se poate parca aici"}},{"shopContact": {"es": "Contactar", "en": "Contact", "fr": "Contacter", "de": "Kontakt", "it": "Contatta", "nl": "Contact", "zh": "联系", "zht": "聯絡", "bg": "Свържи се", pl: "Kontakt", ro: "Contactați"}, "shopPartner": {"es": "Negocio Partner", "en": "Partner business", "fr": "Commerce partenaire", "de": "Partnerbetrieb", "it": "Attività partner", "nl": "Partnerbedrijf", "zh": "合作商家", "zht": "合作商家", "bg": "Партньорски бизнес", pl: "Firma partnerska", ro: "Afacere parteneră"}, "shopMaxPeople": {"es": "Máx. {n} persona|Máx. {n} personas", "en": "Max. {n} person|Max. {n} people", "fr": "Max. {n} personne|Max. {n} personnes", "de": "Max. {n} Person|Max. {n} Personen", "it": "Max {n} persona|Max {n} persone", "nl": "Max. {n} persoon|Max. {n} personen", "zh": "最多 {n} 人", "zht": "最多 {n} 人", "bg": "Макс. {n} човек|Макс. {n} души", "pl": "Maks. {n} osoba|Maks. {n} osoby|Maks. {n} osób", "ro": "Max. {n} persoană|Max. {n} persoane|Max. {n} de persoane"}, "cartEmpty": {"es": "Su cesta está vacía.", "en": "Your basket is empty.", "fr": "Votre panier est vide.", "de": "Ihr Warenkorb ist leer.", "it": "Il Suo carrello è vuoto.", "nl": "Uw mandje is leeg.", "zh": "购物篮是空的。", "zht": "購物籃是空的。", "bg": "Кошницата ви е празна.", pl: "Koszyk jest pusty.", ro: "Coșul dumneavoastră este gol."}, "cartEmptyHint": {"es": "Explore excursiones y souvenirs.", "en": "Browse tours and souvenirs.", "fr": "Parcourez les excursions et souvenirs.", "de": "Stöbern Sie in Touren und Souvenirs.", "it": "Esplori escursioni e souvenir.", "nl": "Bekijk excursies en souvenirs.", "zh": "浏览行程与纪念品。", "zht": "瀏覽行程與紀念品。", "bg": "Разгледайте екскурзии и сувенири.", pl: "Warto przejrzeć wycieczki i pamiątki.", ro: "Explorați excursiile și suvenirurile."}, "cartLoginMsg": {"es": "Inicie sesión para ver y guardar su cesta", "en": "Sign in to view and save your basket", "fr": "Connectez-vous pour voir et garder votre panier", "de": "Melden Sie sich an, um Ihren Warenkorb zu sehen und zu speichern", "it": "Acceda per vedere e salvare il carrello", "nl": "Log in om uw mandje te bekijken en te bewaren", "zh": "登录后即可查看并保存购物篮", "zht": "登入後即可查看並儲存購物籃", "bg": "Влезте, за да видите и запазите кошницата си", pl: "Aby zobaczyć i zapisać koszyk, trzeba się zalogować", ro: "Conectați-vă pentru a vedea și salva coșul"}, "cartLoginBtn": {"es": "Iniciar sesión", "en": "Sign in", "fr": "Se connecter", "de": "Anmelden", "it": "Accedi", "nl": "Inloggen", "zh": "登录", "zht": "登入", "bg": "Вход", pl: "Zaloguj się", ro: "Conectare"}, "adRecommend": {"es": "Patrocinado", "en": "Sponsored", "fr": "Sponsorisé", "de": "Anzeige", "it": "Sponsorizzato", "nl": "Gesponsord", "zh": "赞助", "zht": "贊助", "bg": "Спонсорирано", pl: "Sponsorowane", ro: "Sponsorizat"}, "adHasta": {"es": "hasta el {f}", "en": "until {f}", "fr": "jusqu’au {f}", "de": "bis {f}", "it": "fino al {f}", "nl": "tot {f}", "zh": "有效期至 {f}", "zht": "有效期至 {f}", "bg": "до {f}", pl: "do {f}", ro: "până la {f}"}},{"shopTitle":{"es":"Tienda","en":"Shop","fr":"Boutique","de":"Shop","it":"Negozio","nl":"Winkel","zh":"\u5546\u5e97","zht":"\u5546\u5e97", "bg":"Магазин", pl: "Sklep", ro: "Magazin"},"shopExc":{"es":"Excursiones","en":"Tours","fr":"Excursions","de":"Touren","it":"Escursioni","nl":"Excursies","zh":"\u884c\u7a0b","zht":"\u884c\u7a0b", "bg":"Екскурзии", pl: "Wycieczki", ro: "Excursii"},"shopSouv":{"es":"Souvenirs","en":"Souvenirs","fr":"Souvenirs","de":"Souvenirs","it":"Souvenir","nl":"Souvenirs","zh":"\u7eaa\u5ff5\u54c1","zht":"\u7d00\u5ff5\u54c1", "bg":"Сувенири", pl: "Pamiątki", ro: "Suveniruri"},"shopBiz":{"es":"Negocios","en":"Businesses","fr":"Commerces","de":"Betriebe","it":"Attivit\u00e0","nl":"Bedrijven","zh":"\u5546\u5bb6","zht":"\u5546\u5bb6", "bg":"Бизнеси", pl: "Firmy", ro: "Afaceri"},"shopAd":{"es":"An\u00fanciese","en":"Advertise","fr":"Annoncez-vous","de":"Werben","it":"Pubblicit\u00e0","nl":"Adverteren","zh":"\u6295\u653e\u5e7f\u544a","zht":"\u6295\u653e\u5ee3\u544a", "bg":"Рекламирайте се", pl: "Reklama", ro: "Promovare"},"shopSoon":{"es":"PR\u00d3XIMAMENTE","en":"COMING SOON","fr":"BIENT\u00d4T","de":"DEMN\u00c4CHST","it":"PROSSIMAMENTE","nl":"BINNENKORT","zh":"\u5373\u5c06\u63a8\u51fa","zht":"\u5373\u5c07\u63a8\u51fa", "bg":"СКОРО", pl: "WKRÓTCE", ro: "ÎN CURÂND"},"shopBook":{"es":"Reservar","en":"Book","fr":"R\u00e9server","de":"Buchen","it":"Prenota","nl":"Boeken","zh":"\u9884\u8ba2","zht":"\u9810\u8a02", "bg":"Резервирай", pl: "Rezerwuj", ro: "Rezervați"},"shopBuy":{"es":"Comprar","en":"Buy","fr":"Acheter","de":"Kaufen","it":"Acquista","nl":"Kopen","zh":"\u8d2d\u4e70","zht":"\u8cfc\u8cb7", "bg":"Купи", pl: "Kup", ro: "Cumpărați"},"shopPerson":{"es":"/ persona","en":"/ person","fr":"/ personne","de":"/ Person","it":"/ persona","nl":"/ persoon","zh":"/ \u4eba","zht":"/ \u4eba", "bg":"/ човек", pl: "/ osoba", ro: "/ persoană"},"shopUnit":{"es":"/ unidad","en":"/ unit","fr":"/ unit\u00e9","de":"/ St\u00fcck","it":"/ unit\u00e0","nl":"/ stuk","zh":"/ \u4ef6","zht":"/ \u4ef6", "bg":"/ брой", pl: "/ sztuka", ro: "/ bucată"},"shopBizEmpty":{"es":"Los primeros negocios partner aparecer\u00e1n aqu\u00ed.","en":"The first partner businesses will appear here.","fr":"Les premiers partenaires appara\u00eetront ici.","de":"Die ersten Partnerbetriebe erscheinen hier.","it":"Le prime attivit\u00e0 partner appariranno qui.","nl":"De eerste partnerbedrijven verschijnen hier.","zh":"\u9996\u6279\u5408\u4f5c\u5546\u5bb6\u5c06\u663e\u793a\u5728\u8fd9\u91cc\u3002","zht":"\u9996\u6279\u5408\u4f5c\u5546\u5bb6\u5c07\u986f\u793a\u5728\u9019\u88e1\u3002", "bg":"Първите партньорски бизнеси ще се появят тук.", pl: "Pierwsze firmy partnerskie pojawią się tutaj.", ro: "Primele afaceri partenere vor apărea aici."},"shopBizCta":{"es":"\u00bfTiene un negocio en Tenerife? \u00a1An\u00fanciese!","en":"Got a business in Tenerife? Advertise with us!","fr":"Vous avez un commerce \u00e0 Tenerife ? Annoncez-vous !","de":"Betrieb auf Teneriffa? Werben Sie hier!","it":"Ha un\u2019attivit\u00e0 a Tenerife? Si faccia pubblicit\u00e0!","nl":"Bedrijf op Tenerife? Adverteer hier!","zh":"\u5728\u7279\u5185\u91cc\u8d39\u6709\u751f\u610f\uff1f\u6765\u8fd9\u91cc\u6295\u653e\u5e7f\u544a\uff01","zht":"\u5728\u7279\u5167\u91cc\u8cbb\u6709\u751f\u610f\uff1f\u4f86\u9019\u88e1\u6295\u653e\u5ee3\u544a\uff01", "bg":"Имате бизнес на Тенерифе? Рекламирайте се!", pl: "Firma na Teneryfie? Warto się zareklamować!", ro: "Aveți o afacere în Tenerife? Promovați-o aici!"}},{"navHome":{"es":"Inicio","en":"Home","fr":"Accueil","de":"Start","it":"Home","nl":"Start","zh":"\u9996\u9875","zht":"\u9996\u9801", "bg":"Начало", pl: "Start", ro: "Acasă"},"navFav":{"es":"Favoritos","en":"Favourites","fr":"Favoris","de":"Favoriten","it":"Preferiti","nl":"Favorieten","zh":"\u6536\u85cf","zht":"\u6536\u85cf", "bg":"Любими", pl: "Ulubione", ro: "Favorite"},"navRoutes":{"es":"Rutas","en":"Routes","fr":"Itin\u00e9raires","de":"Routen","it":"Percorsi","nl":"Routes","zh":"\u8def\u7ebf","zht":"\u8def\u7dda", "bg":"Маршрути", pl: "Trasy", ro: "Trasee"},"navShop":{"es":"Tienda","en":"Shop","fr":"Boutique","de":"Shop","it":"Negozio","nl":"Winkel","zh":"\u5546\u5e97","zht":"\u5546\u5e97", "bg":"Магазин", pl: "Sklep", ro: "Magazin"},"navChat":{"es":"Asistente","en":"Assistant","fr":"Assistant","de":"Assistent","it":"Assistente","nl":"Assistent","zh":"\u52a9\u624b","zht":"\u52a9\u624b", "bg":"Асистент", pl: "Asystent", ro: "Asistent"},"navAccount":{"es":"Cuenta","en":"Account","fr":"Compte","de":"Konto","it":"Account","nl":"Account","zh":"\u8d26\u6237","zht":"\u5e33\u6236", "bg":"Профил", pl: "Konto", ro: "Cont"},"routeOrigin":{"es":"Origen","en":"From","fr":"D\u00e9part","de":"Start","it":"Partenza","nl":"Vanaf","zh":"\u8d77\u70b9","zht":"\u8d77\u9ede", "bg":"Откъде", pl: "Początek", ro: "Plecare"},"routeDest":{"es":"Destino","en":"To","fr":"Arriv\u00e9e","de":"Ziel","it":"Arrivo","nl":"Naar","zh":"\u7ec8\u70b9","zht":"\u7d42\u9ede", "bg":"Докъде", pl: "Cel", ro: "Destinație"},"routePickHint":{"es":"Toque aqu\u00ed para elegir\u2026","en":"Tap here to choose\u2026","fr":"Touchez ici pour choisir\u2026","de":"Hier tippen zum W\u00e4hlen\u2026","it":"Tocchi qui per scegliere\u2026","nl":"Tik hier om te kiezen\u2026","zh":"\u70b9\u6b64\u9009\u62e9\u2026","zht":"\u9ede\u6b64\u9078\u64c7\u2026", "bg":"Докоснете тук, за да изберете…", pl: "Dotknąć tutaj, żeby wybrać…", ro: "Atingeți aici pentru a alege…"},"routeAddrPh":{"es":"O escriba una direcci\u00f3n\u2026","en":"Or type an address\u2026","fr":"Ou saisissez une adresse\u2026","de":"Oder Adresse eingeben\u2026","it":"Oppure scriva un indirizzo\u2026","nl":"Of typ een adres\u2026","zh":"\u6216\u8f93\u5165\u5730\u5740\u2026","zht":"\u6216\u8f38\u5165\u5730\u5740\u2026", "bg":"Или въведете адрес…", pl: "Albo adres…", ro: "Sau scrieți o adresă…"},"routeHint":{"es":"Elija en el mapa, escriba una direcci\u00f3n o use el GPS","en":"Pick on the map, type an address or use GPS","fr":"Choisissez sur la carte, saisissez une adresse ou utilisez le GPS","de":"Auf der Karte w\u00e4hlen, Adresse eingeben oder GPS nutzen","it":"Scelga sulla mappa, scriva un indirizzo o usi il GPS","nl":"Kies op de kaart, typ een adres of gebruik gps","zh":"\u5728\u5730\u56fe\u4e0a\u9009\u62e9\u3001\u8f93\u5165\u5730\u5740\u6216\u4f7f\u7528 GPS","zht":"\u5728\u5730\u5716\u4e0a\u9078\u64c7\u3001\u8f38\u5165\u5730\u5740\u6216\u4f7f\u7528 GPS", "bg":"Изберете на картата, въведете адрес или използвайте GPS", pl: "Można wybrać na mapie, wpisać adres albo użyć GPS", ro: "Alegeți pe hartă, scrieți o adresă sau folosiți GPS-ul"},"routeByCar":{"es":"En coche","en":"By car","fr":"En voiture","de":"Mit dem Auto","it":"In auto","nl":"Met de auto","zh":"\u81ea\u9a7e","zht":"\u81ea\u99d5", "bg":"С кола", pl: "Samochodem", ro: "Cu mașina"},"routeByBus":{"es":"En guagua","en":"By bus","fr":"En bus","de":"Mit dem Bus","it":"In autobus","nl":"Met de bus","zh":"\u516c\u4ea4","zht":"\u516c\u8eca", "bg":"С автобус", pl: "Autobusem", ro: "Cu autobuzul"},"routeCarDetail":{"es":"Ruta por carretera","en":"Road route","fr":"Itin\u00e9raire routier","de":"Stra\u00dfenroute","it":"Percorso stradale","nl":"Route over de weg","zh":"\u516c\u8def\u8def\u7ebf","zht":"\u516c\u8def\u8def\u7dda", "bg":"Маршрут по път", pl: "Trasa drogowa", ro: "Traseu rutier"},"routeBusCalc":{"es":"Calculando opciones de bus\u2026","en":"Checking bus options\u2026","fr":"Calcul des options de bus\u2026","de":"Busoptionen werden gepr\u00fcft\u2026","it":"Calcolo opzioni bus\u2026","nl":"Busopties berekenen\u2026","zh":"\u6b63\u5728\u67e5\u8be2\u516c\u4ea4\u65b9\u6848\u2026","zht":"\u6b63\u5728\u67e5\u8a62\u516c\u8eca\u65b9\u6848\u2026", "bg":"Изчисляване на автобусни варианти…", pl: "Obliczam połączenia autobusowe…", ro: "Se calculează variantele cu autobuzul…"},"routeBackPlace":{"es":"Volver al lugar","en":"Back to place","fr":"Retour au lieu","de":"Zur\u00fcck zum Ort","it":"Torna al luogo","nl":"Terug naar plek","zh":"\u8fd4\u56de\u5730\u70b9","zht":"\u8fd4\u56de\u5730\u9ede", "bg":"Обратно към мястото", pl: "Wróć do miejsca", ro: "Înapoi la fișa locului"},"routeMin":{"es":"min","en":"min","fr":"min","de":"Min.","it":"min","nl":"min","zh":"\u5206\u949f","zht":"\u5206\u9418", "bg":"мин", pl: "min", ro: "min"}});
 
 /* Mensajes del planificador que se anadieron despues. Van por tx(),
    asi que salen en el idioma que toque. El de "ya ha salido" hacia
@@ -35094,89 +35110,453 @@ function dpiNavigateTo(placeData) {
 
 
 // ════════════════════════════════════════════════════════
-//  AUTOCOMPLETADO DIRECCIÓN — Nominatim live
+//  LA DIRECCIÓN DE «A→B» — sugiere la app; a OpenStreetMap, solo cuando se pide
 // ════════════════════════════════════════════════════════
-var _addrTimer = {};
+/* (4 de diciembre de 2026, nota 102; auditoría del 4-12, A3)
+   La caja «O escriba una dirección…» preguntaba a Nominatim, el buscador de direcciones de
+   OpenStreetMap, a cada pausa de 420 ms al escribir. Su política de uso
+   (https://operations.osmfoundation.org/policies/nominatim/) lo prohíbe con todas las letras: el
+   autocompletado no se puede hacer contra su servidor, que es gratuito, va en servidores donados y
+   tiene muy poca capacidad; una petición por segundo como mucho; la app tiene que decir quién es; lo
+   ya preguntado se guarda y no se repite; el crédito se enseña; y la app tiene que poder dejar de
+   usarlo, si se lo piden, sin publicar otra versión. Lo que hace ahora:
+   · MIENTRAS SE ESCRIBE no sale nada de la app. Sugiere con lo que lleva dentro: sus lugares (los que
+     se pueden proponer: lugarSugerible) y los pueblos, barrios y parajes del mapa de la isla
+     (datos/localidades.json, que escribe tools/localidades.py con los nombres del mapa base). También
+     sin conexión.
+   · A OPENSTREETMAP SOLO SE LE PREGUNTA CUANDO SE PIDE: con el botón «→» o con la última fila de la
+     lista, «Buscar «…» en OpenStreetMap». Intro elige la fila marcada, que al principio es la primera.
+     Una petición por búsqueda; de una en una y con 1,1 s entre dos; lo ya preguntado no se vuelve a
+     preguntar mientras la app está abierta; y lo que llega se enseña en una lista, con su crédito, para
+     elegir (antes se cogía el primer resultado sin enseñarlo).
+   · EL INTERRUPTOR: antes de preguntar fuera se lee datos/servicios.json de la web viva, nunca de una
+     copia (sw.js no lo guarda, y la app de las tiendas no mira el que lleva dentro). Con
+     «"direcciones": { "activo": false }» ahí, la app deja de preguntar a Nominatim en todos los móviles
+     sin publicar nada; lo demás de la caja sigue igual. Si no se puede leer, tampoco se pregunta.
+   · QUIÉN PREGUNTA: en la web, el navegador manda la dirección de la app (Referer); en la app de las
+     tiendas, su nombre va en el User-Agent (appendUserAgent, en app/capacitor.config.json).
+   · LO QUE SE ACEPTA: solo puntos dentro del recuadro en el que «Calcular ruta» admite un punto
+     (calculateRoute). Antes la búsqueda cogía también La Gomera, y la ruta no salía sin decir por qué.
+   · LA LISTA, A LA VISTA: en un móvil salía debajo de lo que se ve (encuadrar, más abajo).
+   Las filas son botones: se llega a ellas con el tabulador. Lo comprueba tools/probar_direcciones.js. */
 var _routeBackPlace = null;
 
-function routeAddrKeydown(e, type) {
-  if (e.key === 'Enter')  { e.preventDefault(); geocodeAddress(type); }
-  if (e.key === 'Escape') { closeAddrSug(type); }
-}
-
-function routeAddrInput(input, type) {
-  var q = input.value.trim();
-  clearTimeout(_addrTimer[type]);
-  if (q.length < 3) { closeAddrSug(type); return; }
-  _addrTimer[type] = setTimeout(function() { fetchAddrSug(q, type); }, 420);
-}
-
-async function fetchAddrSug(q, type) {
-  var query = q.toLowerCase().indexOf('tenerife') >= 0 ? q : q + ', Tenerife';
-  var url = 'https://nominatim.openstreetmap.org/search?format=json&limit=5'
-          + '&q=' + encodeURIComponent(query)
-          + '&viewbox=-17.4,27.9,-16.0,28.62&bounded=1';
-  try {
-    var res  = await fetch(url, { headers: { 'Accept-Language': 'es' } });
-    var data = await res.json();
-    renderAddrSug(data, type);
-  } catch(err) {}
-}
-
-function renderAddrSug(results, type) {
-  var box = document.getElementById('addr-' + type + '-sug');
-  if (!box) return;
-  if (!results || !results.length) { box.style.display = 'none'; box.innerHTML = ''; return; }
-  box._data = results.map(function(r) {
-    var parts = r.display_name.split(',');
-    return { name: parts.slice(0,2).join(',').trim(), sub: parts.slice(2,4).join(',').trim(),
-             lat: parseFloat(r.lat), lng: parseFloat(r.lon) };
-  });
-  box.innerHTML = box._data.map(function(s, i) {
-    return '<div class="route-addr-sug-item" data-i="' + i + '">📍 <span><strong>'
-         + escapeHtml(s.name) + '</strong>'
-         + (s.sub ? '<span class="route-addr-sug-sub">' + escapeHtml(s.sub) + '</span>' : '')
-         + '</span></div>';
-  }).join('');
-  box.style.display = 'block';
-  box.onclick = function(e) {
-    var item = e.target.closest('.route-addr-sug-item');
-    if (!item) return;
-    var s = box._data[parseInt(item.getAttribute('data-i'))];
-    if (s) pickAddrSug(type, s.lat, s.lng, s.name);
-  };
-}
-
-function pickAddrSug(type, lat, lng, name) {
-  closeAddrSug(type);
-  var input = document.getElementById('addr-' + type + '-input');
-  if (input) input.value = '';
-  var pt = { id: 'addr-' + type, name: name, lat: lat, lng: lng, emoji: '📍' };
-  if (type === 'origin') {
-    routeOrigin = pt;
-    document.getElementById('stop-origin-name').textContent = '📍 ' + name;
-    document.getElementById('stop-origin-name').classList.remove('placeholder');
-    document.getElementById('stop-origin-clear').classList.add('visible');
-  } else {
-    routeDest = pt;
-    document.getElementById('stop-dest-name').textContent = '📍 ' + name;
-    document.getElementById('stop-dest-name').classList.remove('placeholder');
-    document.getElementById('stop-dest-clear').classList.add('visible');
-  }
-  checkRouteReady();
-}
-
-function closeAddrSug(type) {
-  var box = document.getElementById('addr-' + type + '-sug');
-  if (box) { box.style.display = 'none'; box.innerHTML = ''; }
-}
-
-document.addEventListener('click', function(e) {
-  ['origin','dest'].forEach(function(t) {
-    var row = document.getElementById('addr-' + t + '-row');
-    if (row && !row.contains(e.target)) closeAddrSug(t);
-  });
+Object.assign(UI_TX, {
+  "dirBuscarFuera": {"es": "Buscar «{q}» en OpenStreetMap", "en": "Search for “{q}” on OpenStreetMap", "fr": "Rechercher « {q} » sur OpenStreetMap", "de": "„{q}“ auf OpenStreetMap suchen", "it": "Cerca «{q}» su OpenStreetMap", "nl": "‘{q}’ zoeken op OpenStreetMap", "zh": "在 OpenStreetMap 上搜索“{q}”", "zht": "在 OpenStreetMap 上搜尋「{q}」", "bg": "Търси „{q}“ в OpenStreetMap", "pl": "Szukaj „{q}” w OpenStreetMap", "ro": "Căutați „{q}” pe OpenStreetMap"},
+  "dirBuscando": {"es": "Buscando la dirección…", "en": "Looking for the address…", "fr": "Recherche de l’adresse…", "de": "Adresse wird gesucht…", "it": "Ricerca dell’indirizzo…", "nl": "Adres zoeken…", "zh": "正在查找地址…", "zht": "正在查詢地址…", "bg": "Търсене на адреса…", "pl": "Szukam adresu…", "ro": "Se caută adresa…"},
+  "dirSinResultados": {"es": "No se encontró esa dirección en Tenerife. Pruebe con la calle y el pueblo.", "en": "That address wasn’t found in Tenerife. Try the street and the town.", "fr": "Adresse introuvable à Tenerife. Essayez avec la rue et la localité.", "de": "Diese Adresse wurde auf Teneriffa nicht gefunden. Versuchen Sie es mit Straße und Ort.", "it": "Indirizzo non trovato a Tenerife. Provi con la via e la località.", "nl": "Dit adres is niet gevonden op Tenerife. Probeer het met de straat en de plaats.", "zh": "在特内里费没有找到这个地址。请试试街道名加城镇名。", "zht": "在特內里費沒有找到這個地址。請試試街道名加城鎮名。", "bg": "Този адрес не е намерен на Тенерифе. Опитайте с улицата и населеното място.", "pl": "Nie znaleziono tego adresu na Teneryfie. Proszę spróbować z ulicą i miejscowością.", "ro": "Adresa nu a fost găsită în Tenerife. Încercați cu strada și localitatea."},
+  "dirSinRed": {"es": "No se pudo buscar la dirección. Compruebe la conexión e inténtelo de nuevo.", "en": "Couldn’t search for the address. Check your connection and try again.", "fr": "Impossible de rechercher l’adresse. Vérifiez la connexion et réessayez.", "de": "Die Adresssuche war nicht möglich. Prüfen Sie die Verbindung und versuchen Sie es erneut.", "it": "Non è stato possibile cercare l’indirizzo. Controlli la connessione e riprovi.", "nl": "Het adres zoeken is niet gelukt. Controleer de verbinding en probeer het opnieuw.", "zh": "无法搜索地址。请检查网络连接后重试。", "zht": "無法搜尋地址。請檢查網路連線後重試。", "bg": "Търсенето на адреса е неуспешно. Проверете връзката и опитайте отново.", "pl": "Nie udało się wyszukać adresu. Proszę sprawdzić połączenie i spróbować ponownie.", "ro": "Adresa nu s-a putut căuta. Verificați conexiunea și încercați din nou."},
+  "dirNoDisponible": {"es": "La búsqueda de direcciones no está disponible por ahora. Puede elegir el lugar en el mapa.", "en": "Address search isn’t available right now. You can choose the place on the map.", "fr": "La recherche d’adresses n’est pas disponible pour le moment. Vous pouvez choisir le lieu sur la carte.", "de": "Die Adresssuche ist derzeit nicht verfügbar. Sie können den Ort auf der Karte auswählen.", "it": "La ricerca degli indirizzi non è disponibile al momento. Può scegliere il luogo sulla mappa.", "nl": "Adressen zoeken is op dit moment niet beschikbaar. U kunt de plek op de kaart kiezen.", "zh": "地址搜索暂时不可用。您可以在地图上选择地点。", "zht": "地址搜尋暫時無法使用。您可以在地圖上選擇地點。", "bg": "Търсенето на адреси не е достъпно в момента. Можете да изберете мястото на картата.", "pl": "Wyszukiwanie adresów jest teraz niedostępne. Miejsce można wybrać na mapie.", "ro": "Căutarea adreselor nu este disponibilă momentan. Puteți alege locul pe hartă."}
 });
+
+const TG_DIRECCIONES = {
+  minimo: 2,          // letras para sugerir con lo de dentro
+  minimoFuera: 3,     // letras para preguntar fuera (dos, si no son letras latinas: en chino, «机场» ya es una búsqueda entera)
+  filas: 4,           // sugerencias de dentro, como mucho: con la fila de preguntar fuera, cinco, que es lo que cabe a la vista
+  separacion: 1100,   // ms entre dos preguntas a Nominatim (su política: una por segundo, como mucho)
+  plazo: 8000,        // ms que se espera a Nominatim y al interruptor
+  vigencia: 600000,   // ms que vale el interruptor ya leído (10 min)
+  descanso: 60000,    // ms sin preguntar cuando Nominatim dice que no (403, 429, 5xx)
+  guardadas: 40       // búsquedas que se recuerdan mientras la app está abierta
+};
+(function () {
+  const D = TG_DIRECCIONES;
+  const NOMINATIM = 'https://nominatim.openstreetmap.org/search';
+  const CREDITO = 'https://www.openstreetmap.org/copyright';
+  const TIPOS = ['origin', 'dest'];
+  /* a igualdad, primero los pueblos del mapa (de la ciudad al caserío: 0 a 4 en «tipos», datos/localidades.json), luego los
+     lugares de la app y luego los barrios y los parajes: al escribir «abad», Abades antes que la gasolinera de Abades */
+  const ORDEN_LUGAR = 4.5;
+  const vacio = () => ({ filas: [], marcada: -1, mensaje: '', turno: 0, buscando: '' });
+  const estado = { origin: vacio(), dest: vacio() };
+  const $ = (tipo, que) => document.getElementById('addr-' + tipo + '-' + que);
+  const limpio = s => String(s == null ? '' : s).replace(/\s+/g, ' ').trim();
+  /* plegado y solo letras y cifras, con un espacio entre palabras: «Güímar (El Puertito)» → «guimar el puertito» */
+  const palabras = s => sinTildes(s).replace(/[^a-z0-9]+/g, ' ').trim();
+  const bastante = t => t.length >= D.minimoFuera || (t.length >= 2 && /[\u2e80-\uffff]/.test(t));   // ¿da para preguntar fuera?
+  /* el recuadro en el que «Calcular ruta» admite un punto: el mismo de calculateRoute */
+  const enCaja = (lat, lng) => Number.isFinite(lat) && Number.isFinite(lng) && lat > 27.9 && lat < 28.7 && lng > -17.0 && lng < -16.0;
+
+  /* ── lo de dentro: los lugares de la app y los nombres del mapa ── */
+  let locs = null, locsPide = null;
+  const plegados = new WeakMap();   // lugar de la app → sus nombres plegados (el suyo y sus alias)
+  const ordenes = new WeakMap();    // lugar de la app → el orden del pueblo del mapa al que repite
+  function nombresDe(p) {
+    let c = plegados.get(p);
+    if (!c) {
+      c = [palabras(p.name)].concat(typeof p.alias === 'string' ? p.alias.split('·').map(palabras) : []).filter(Boolean);
+      plegados.set(p, c);
+    }
+    return c;
+  }
+  /* los lugares de la app que se sugieren: los que se pueden proponer (lugarSugerible: lo cerrado, no) y a los que se puede
+     trazar una ruta; una cámara en directo (las 16 de «webcam») no es un sitio al que ir: la playa que enseña tiene su ficha */
+  const propios = () => (typeof places === 'undefined' ? [] : places)
+    .filter(p => p && typeof p.name === 'string' && p.category !== 'webcam' && lugarSugerible(p) && enCaja(p.lat, p.lng));
+  function cargarLocalidades() {
+    if (locs || locsPide) return;
+    locsPide = fetch('./datos/localidades.json')
+      .then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+      .then(function (d) {
+        const porNombre = new Map(), lista = [];
+        propios().forEach(function (p) { const k = nombresDe(p)[0]; if (k) porNombre.set(k, (porNombre.get(k) || []).concat(p)); });
+        (Array.isArray(d.lugares) ? d.lugares : []).forEach(function (f) {
+          const nombre = f[0], lat = f[1], lng = f[2], muni = (d.municipios || [])[f[4]];
+          if (typeof nombre !== 'string' || typeof muni !== 'string' || !enCaja(lat, lng) || !Number.isFinite(f[3])) return;
+          const p = palabras(nombre);
+          if (!p) return;
+          /* el pueblo que la app ya tiene con ese nombre, a menos de unos 2 km, sale una sola vez: el de la app, y en el sitio del pueblo */
+          const gemelo = (porNombre.get(p) || []).find(x => Math.abs(x.lat - lat) < 0.018 && Math.abs(x.lng - lng) < 0.02);
+          if (gemelo) { ordenes.set(gemelo, Math.min(f[3], ordenes.has(gemelo) ? ordenes.get(gemelo) : ORDEN_LUGAR)); return; }
+          lista.push({ nombre: nombre, p: p, lat: lat, lng: lng, orden: f[3], muni: muni, igual: palabras(muni) === p });
+        });
+        locs = lista;
+        TIPOS.forEach(function (t) { if (estado[t].filas.some(f => f.clase !== 'resultado')) sugerir(t); });   // la lista que ya se ve, con los pueblos
+      })
+      .catch(function () { locsPide = null; });   // sin el fichero sugiere con los lugares de la app; al volver a la caja se pide otra vez
+  }
+  /* ¿casa el nombre con lo escrito? 0, es eso; 1, empieza así; 2, una de sus palabras empieza así;
+     3, cada palabra escrita empieza una de las suyas («playa cristianos»); -1, no */
+  function casa(n, q) {
+    if (n === q) return 0;
+    if (n.indexOf(q) === 0) return 1;
+    const con = ' ' + n;
+    if (con.indexOf(' ' + q) >= 0) return 2;
+    const t = q.split(' ');
+    return t.length > 1 && t.every(x => con.indexOf(' ' + x) >= 0) ? 3 : -1;
+  }
+  function deDentro(texto) {
+    const q = palabras(texto);
+    if (q.length < D.minimo) return [];
+    const h = [];
+    propios().forEach(function (p) {
+      const ns = nombresDe(p);
+      let r = -1;
+      ns.forEach(function (n) { const c = casa(n, q); if (c >= 0 && (r < 0 || c < r)) r = c; });
+      if (r >= 0) h.push({ r: r, o: ordenes.has(p) ? ordenes.get(p) : ORDEN_LUGAR, n: ns[0], lugar: p });
+    });
+    (locs || []).forEach(function (l) { const r = casa(l.p, q); if (r >= 0) h.push({ r: r, o: l.orden, n: l.p, loc: l }); });
+    /* lo que mejor casa; a igualdad, del pueblo al paraje; a igualdad, el nombre más corto */
+    h.sort((a, b) => a.r - b.r || a.o - b.o || a.n.length - b.n.length || (a.n < b.n ? -1 : a.n > b.n ? 1 : 0));
+    const vistas = {}, filas = [];
+    for (let i = 0; i < h.length && filas.length < D.filas; i++) {
+      const x = h[i];
+      let f;
+      if (x.lugar) {
+        const p = x.lugar, emoji = p.emoji || '📍', nombre = nombreLugar(p);
+        f = { clase: 'lugar', emoji: emoji, nombre: nombre, sub: localized(p.cat), punto: { id: p.id, name: nombre, lat: p.lat, lng: p.lng, emoji: emoji } };
+      } else {
+        const l = x.loc;
+        f = { clase: 'localidad', emoji: '📍', nombre: l.nombre, sub: l.igual ? '' : l.muni,
+              punto: { name: l.igual ? l.nombre : l.nombre + ', ' + l.muni, lat: l.lat, lng: l.lng, emoji: '📍' } };
+      }
+      if (vistas[f.nombre + '\n' + f.sub]) continue;   // dos nodos del mapa con el mismo nombre en el mismo municipio: una fila
+      vistas[f.nombre + '\n' + f.sub] = true;
+      filas.push(f);
+    }
+    return filas;
+  }
+
+  /* ── el interruptor: datos/servicios.json, de la web viva ── */
+  const interruptor = { activo: null, visto: 0, leyendo: null };
+  function leerInterruptor() {   // promesa de true o false; se rechaza si no se puede leer
+    if (interruptor.activo !== null && Date.now() - interruptor.visto < D.vigencia) return Promise.resolve(interruptor.activo);
+    if (interruptor.leyendo) return interruptor.leyendo;
+    const ctrl = new AbortController(), reloj = setTimeout(function () { ctrl.abort(); }, D.plazo);
+    /* no con tgoFetchDatos: en la app de las tiendas, sin la web viva daría la copia de dentro, que es justo la que no puede decidir */
+    interruptor.leyendo = fetch((window.TGO_NATIVO ? TGO_BASE_VIVA : './') + 'datos/servicios.json', { cache: 'no-store', signal: ctrl.signal })
+      .then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+      .then(function (d) {
+        interruptor.activo = !!(d && d.direcciones && d.direcciones.activo === true);
+        interruptor.visto = Date.now();
+        return interruptor.activo;
+      })
+      .finally(function () { clearTimeout(reloj); interruptor.leyendo = null; });
+    return interruptor.leyendo;
+  }
+
+  /* ── preguntar a Nominatim: de una en una, a 1,1 s de la anterior, y nunca dos veces lo mismo ── */
+  const guardado = new Map();   // lo escrito (en minúsculas) → lo que contestó
+  let cola = Promise.resolve(), ultima = 0, descansoHasta = 0;
+  function aFilas(datos) {
+    const vistas = {}, filas = [];
+    (Array.isArray(datos) ? datos : []).forEach(function (r) {
+      const lat = parseFloat(r && r.lat), lng = parseFloat(r && r.lon);
+      const trozos = String((r && r.display_name) || '').split(',').map(limpio).filter(Boolean);
+      if (!enCaja(lat, lng) || !trozos.length) return;
+      const nombre = trozos.slice(0, 2).join(', '), sub = trozos.slice(2, 4).join(', ');
+      if (vistas[nombre + '\n' + sub]) return;   // los tramos de una misma calle
+      vistas[nombre + '\n' + sub] = true;
+      filas.push({ clase: 'resultado', emoji: '📍', nombre: nombre, sub: sub, punto: { name: nombre, lat: lat, lng: lng, emoji: '📍' } });
+    });
+    return filas;
+  }
+  function pedirANominatim(texto) {
+    const q = sinTildes(texto).indexOf('tenerife') >= 0 ? texto : texto + ', Tenerife';
+    const url = NOMINATIM + '?format=json&limit=5&q=' + encodeURIComponent(q) + '&viewbox=-17,28.7,-16,27.9&bounded=1';
+    const ctrl = new AbortController(), reloj = setTimeout(function () { ctrl.abort(); }, D.plazo);
+    return fetch(url, { headers: { 'Accept-Language': 'es' }, referrerPolicy: 'strict-origin-when-cross-origin', signal: ctrl.signal })
+      .then(function (r) {
+        if (!r.ok) {
+          if (r.status === 403 || r.status === 429 || r.status >= 500) descansoHasta = Date.now() + D.descanso;
+          throw new Error('servicio');
+        }
+        return r.json();
+      })
+      .then(aFilas)
+      .finally(function () { clearTimeout(reloj); });
+  }
+  function preguntar(texto, vale) {   // promesa de las filas, o de null si entretanto se pidió otra cosa
+    const clave = texto.toLowerCase();
+    if (guardado.has(clave)) return Promise.resolve(guardado.get(clave));
+    const turno = cola.then(function () {
+      if (!vale()) return null;
+      if (guardado.has(clave)) return guardado.get(clave);   // la contestó la que iba delante
+      if (Date.now() < descansoHasta) throw new Error('servicio');
+      return new Promise(function (r) { setTimeout(r, Math.max(0, ultima + D.separacion - Date.now())); }).then(function () {
+        if (!vale()) return null;
+        ultima = Date.now();
+        return pedirANominatim(texto).then(function (filas) {
+          guardado.set(clave, filas);
+          if (guardado.size > D.guardadas) guardado.delete(guardado.keys().next().value);
+          return filas;
+        });
+      });
+    });
+    cola = turno.catch(function () {});
+    return turno;
+  }
+
+  /* ── la lista ── */
+  function boton(tipo, ocupado) {
+    const b = document.querySelector('#addr-' + tipo + '-row .route-addr-btn');
+    if (b) { b.textContent = ocupado ? '⏳' : '→'; b.disabled = !!ocupado; }
+  }
+  function pintar(tipo) {
+    const e = estado[tipo], caja = $(tipo, 'sug');
+    if (!caja) return;
+    caja.textContent = '';
+    if (e.mensaje) {
+      const m = document.createElement('div');
+      m.className = 'route-addr-sug-msg'; m.setAttribute('role', 'status'); m.textContent = e.mensaje;
+      caja.appendChild(m);
+    }
+    if (e.filas.length) {
+      const lista = document.createElement('div');
+      e.filas.forEach(function (f, i) {
+        const b = document.createElement('button'), ico = document.createElement('span'), cuerpo = document.createElement('span');
+        b.type = 'button';
+        b.className = 'route-addr-sug-item' + (f.clase === 'fuera' ? ' fuera sola' : f.sub ? '' : ' sola') + (i === e.marcada ? ' activa' : '');
+        b.setAttribute('data-i', i);
+        ico.setAttribute('aria-hidden', 'true'); ico.textContent = f.emoji;
+        const fuerte = document.createElement('strong');
+        if (f.clase === 'fuera') {
+          const trozos = tx('dirBuscarFuera').split('{q}');
+          fuerte.textContent = f.texto;
+          cuerpo.appendChild(document.createTextNode(trozos[0] || ''));
+          cuerpo.appendChild(fuerte);
+          cuerpo.appendChild(document.createTextNode(trozos[1] || ''));
+        } else {
+          fuerte.textContent = f.nombre;
+          cuerpo.appendChild(fuerte);
+          if (f.sub) { const s = document.createElement('span'); s.className = 'route-addr-sug-sub'; s.textContent = f.sub; cuerpo.appendChild(s); }
+        }
+        b.appendChild(ico); b.appendChild(cuerpo); lista.appendChild(b);
+      });
+      caja.appendChild(lista);
+      /* lo que viene de OpenStreetMap (los nombres del mapa y lo que contesta Nominatim), con su crédito */
+      if (e.filas.some(f => f.clase === 'localidad' || f.clase === 'resultado')) {
+        const pie = document.createElement('div'), a = document.createElement('a');
+        pie.className = 'route-addr-sug-credito'; pie.setAttribute('data-sin-traducir', 'credito de OpenStreetMap');
+        a.href = CREDITO; a.target = '_blank'; a.rel = 'noopener'; a.textContent = 'OpenStreetMap';
+        pie.appendChild(document.createTextNode('© ')); pie.appendChild(a);
+        caja.appendChild(pie);
+      }
+    }
+    caja.style.display = (e.mensaje || e.filas.length) ? 'block' : 'none';
+    encuadrar(tipo);
+  }
+  /* La lista, a la vista. Sale debajo de la caja, dentro del hueco del panel que se desliza, y en un móvil ese hueco es
+     corto: medido antes de esto, a 375 × 667 la lista del destino quedaba entera por debajo de lo que se ve (0 px), y a
+     320 × 568 asomaban 60 px de la del origen. Si no cabe, el hueco se desliza lo justo, sin esconder la caja por arriba;
+     y si aun así no cabe, la lista se acorta a lo que se ve y se desliza por dentro. «Lo que se ve» acaba donde acaba el
+     hueco o donde empieza el teclado del móvil (visualViewport), lo que llegue antes. */
+  function encuadrar(tipo) {
+    const caja = $(tipo, 'sug'), fila = document.getElementById('addr-' + tipo + '-row');
+    const hueco = caja && caja.closest('.route-tab-content');
+    if (!caja || !fila || !hueco) return;
+    caja.style.maxHeight = '';
+    if (caja.style.display === 'none') return;
+    const vv = window.visualViewport;
+    const h = hueco.getBoundingClientRect(), f = fila.getBoundingClientRect();
+    if (!h.height) return;   // el panel, encogido (eligiendo en el mapa) o cerrado
+    const fondo = Math.min(h.bottom, vv ? vv.offsetTop + vv.height : window.innerHeight) - 10;
+    let c = caja.getBoundingClientRect();
+    if (c.bottom <= fondo) return;
+    const sube = Math.min(c.bottom - fondo, Math.max(0, f.top - h.top - 6));
+    if (sube > 0) { hueco.scrollTop += sube; c = caja.getBoundingClientRect(); }
+    if (c.bottom > fondo) caja.style.maxHeight = Math.max(96, Math.round(fondo - c.top)) + 'px';
+  }
+  /* Dentro de un hueco que se desliza, lo justo para que «el» se vea entero («pie»: lo que tapa el crédito, pegado abajo).
+     Sin scrollIntoView: en un móvil bajo o tumbado desliza también la pantalla entera (ya pasó en modulos/perfil.js). */
+  function aLaVista(hueco, el, pie) {
+    const h = hueco.getBoundingClientRect(), r = el.getBoundingClientRect(), abajo = h.bottom - (pie || 0);
+    if (r.top < h.top) hueco.scrollTop -= h.top - r.top;
+    else if (r.bottom > abajo) hueco.scrollTop += Math.min(r.bottom - abajo, r.top - h.top);
+  }
+  function marcar(tipo, quieta) {   // quieta: la marca la ha movido el ratón, que ya está encima; la lista no se desliza
+    const e = estado[tipo], caja = $(tipo, 'sug');
+    if (!caja) return;
+    const credito = caja.querySelector('.route-addr-sug-credito');
+    caja.querySelectorAll('.route-addr-sug-item').forEach(function (b, i) {
+      b.classList.toggle('activa', i === e.marcada);
+      if (i === e.marcada && !quieta) aLaVista(caja, b, credito ? credito.offsetHeight : 0);
+    });
+  }
+  function soltar(tipo) {   // lo que se estuviera buscando ya no se espera: su respuesta no se pinta (y se guarda igual)
+    const e = estado[tipo];
+    e.turno++;
+    if (e.buscando) { e.buscando = ''; boton(tipo, false); }
+  }
+  function sugerir(tipo) {
+    const e = estado[tipo], campo = $(tipo, 'input');
+    if (!campo) return;
+    const texto = limpio(campo.value);
+    soltar(tipo);
+    e.mensaje = '';
+    e.filas = deDentro(texto);
+    if (bastante(texto) && interruptor.activo !== false) e.filas.push({ clase: 'fuera', emoji: '🔎', texto: texto });
+    e.marcada = e.filas.length ? 0 : -1;
+    pintar(tipo);
+  }
+  function cerrar(tipo) {
+    const e = estado[tipo];
+    if (!e.filas.length && !e.mensaje && !e.buscando) return;
+    soltar(tipo);
+    e.filas = []; e.marcada = -1; e.mensaje = '';
+    pintar(tipo);
+  }
+  function ponerPunto(tipo, punto) {
+    if (tipo === 'origin') routeOrigin = punto; else routeDest = punto;
+    const nombre = document.getElementById('stop-' + tipo + '-name');
+    nombre.textContent = punto.emoji + ' ' + punto.name;
+    nombre.classList.remove('placeholder');
+    document.getElementById('stop-' + tipo + '-clear').classList.add('visible');
+    checkRouteReady();
+  }
+  function elegir(tipo, i) {
+    const f = estado[tipo].filas[i], campo = $(tipo, 'input');
+    if (!f) return;
+    if (f.clase === 'fuera') { buscar(tipo); return; }
+    const enFila = document.activeElement, desdeFila = !!(enFila && enFila.closest && enFila.closest('.route-addr-suggestions'));
+    campo.value = '';
+    cerrar(tipo);
+    /* en el móvil, fuera el teclado, para que se vea lo elegido y «Calcular ruta»; con teclado, el foco vuelve de la fila (que ya no está) a la caja */
+    if (window.matchMedia && matchMedia('(pointer: coarse)').matches) campo.blur();
+    else if (desdeFila) campo.focus();
+    ponerPunto(tipo, Object.assign({ id: 'addr-' + tipo }, f.punto));
+    /* y que se vea lo elegido: su parada está justo encima de la caja, y el hueco puede haberse deslizado para la lista */
+    const parada = document.getElementById('stop-' + tipo), hueco = parada && parada.closest('.route-tab-content');
+    if (hueco && hueco.getBoundingClientRect().height) aLaVista(hueco, parada);
+  }
+  /* preguntar fuera: el botón «→», la fila «Buscar «…» en OpenStreetMap», o Intro sin ninguna fila marcada */
+  function buscar(tipo) {
+    const e = estado[tipo], campo = $(tipo, 'input');
+    const texto = campo ? limpio(campo.value) : '';
+    if (!bastante(texto) || e.buscando === texto) return;
+    soltar(tipo);
+    const turno = e.turno, vale = () => e.turno === turno;
+    e.buscando = texto; e.filas = []; e.marcada = -1; e.mensaje = tx('dirBuscando');
+    boton(tipo, true);
+    pintar(tipo);
+    const acabar = function (filas, mensaje) {
+      if (!vale()) return;
+      e.buscando = ''; boton(tipo, false);
+      e.filas = (filas || []).slice(); e.marcada = e.filas.length ? 0 : -1; e.mensaje = mensaje || '';
+      pintar(tipo);
+    };
+    if (navigator.onLine === false) { acabar(null, tx('dirSinRed')); return; }
+    leerInterruptor().then(function (activo) {
+      if (!vale()) return;
+      if (!activo) { acabar(null, tx('dirNoDisponible')); return; }
+      return preguntar(texto, vale).then(function (filas) {
+        if (filas) acabar(filas, filas.length ? '' : tx('dirSinResultados'));
+      });
+    }).catch(function (err) {
+      acabar(null, tx(err && err.message === 'servicio' ? 'dirNoDisponible' : 'dirSinRed'));
+    });
+  }
+  function tecla(ev, tipo) {
+    const e = estado[tipo];
+    if (ev.isComposing || ev.keyCode === 229) return;   // a medio componer (chino, japonés…): ese Intro es del teclado
+    if (ev.key === 'Enter') {
+      ev.preventDefault();
+      if (e.filas[e.marcada]) elegir(tipo, e.marcada); else buscar(tipo);
+    } else if (ev.key === 'ArrowDown' || ev.key === 'ArrowUp') {
+      const n = e.filas.length, paso = ev.key === 'ArrowDown' ? 1 : -1;
+      if (!n) return;
+      ev.preventDefault();
+      e.marcada = e.marcada < 0 ? (paso > 0 ? 0 : n - 1) : (e.marcada + paso + n) % n;
+      marcar(tipo);
+    } else if (ev.key === 'Escape' && (e.filas.length || e.mensaje)) {
+      ev.stopPropagation();
+      cerrar(tipo);
+    }
+  }
+  function foco(tipo) {
+    TIPOS.forEach(function (t) { if (t !== tipo) cerrar(t); });   // una lista abierta, no dos
+    cargarLocalidades();
+    if (navigator.onLine !== false) leerInterruptor().catch(function () {});   // para saberlo ya cuando se pida
+    const e = estado[tipo], campo = $(tipo, 'input');
+    if (campo && !e.filas.length && !e.mensaje && !e.buscando && limpio(campo.value)) sugerir(tipo);
+  }
+
+  TIPOS.forEach(function (tipo) {
+    const caja = $(tipo, 'sug');
+    if (!caja) return;
+    /* al tocar una fila, la caja de escribir no pierde el foco (el teclado del móvil no baila); el enlace del crédito, como cualquier enlace */
+    caja.addEventListener('mousedown', function (ev) { if (!ev.target.closest('a')) ev.preventDefault(); });
+    caja.addEventListener('click', function (ev) {
+      const b = ev.target.closest('.route-addr-sug-item');
+      if (b) elegir(tipo, parseInt(b.getAttribute('data-i'), 10));
+    });
+    /* el ratón mueve la marca (una sola fila señalada: la que se elegiría). Solo si se ha movido de verdad: al deslizarse
+       la lista bajo un puntero quieto, el navegador también avisa, y esa fila no la ha señalado nadie */
+    let rx = -1, ry = -1;
+    caja.addEventListener('mousemove', function (ev) {
+      if (ev.clientX === rx && ev.clientY === ry) return;
+      rx = ev.clientX; ry = ev.clientY;
+      const b = ev.target.closest('.route-addr-sug-item'), i = b ? parseInt(b.getAttribute('data-i'), 10) : -1;
+      if (i >= 0 && i !== estado[tipo].marcada) { estado[tipo].marcada = i; marcar(tipo, true); }
+    });
+  });
+  /* tocar fuera de la caja y de su lista la cierra. Con el camino del toque y no con contains(): la fila tocada ya no está
+     en la página cuando esto corre (la lista se ha vuelto a pintar), y contains() diría que el toque fue fuera */
+  document.addEventListener('click', function (ev) {
+    const camino = typeof ev.composedPath === 'function' ? ev.composedPath() : [];
+    TIPOS.forEach(function (tipo) {
+      const fila = document.getElementById('addr-' + tipo + '-row');
+      if (fila && camino.indexOf(fila) < 0 && !fila.contains(ev.target)) cerrar(tipo);
+    });
+  });
+  if (window.visualViewport) window.visualViewport.addEventListener('resize', function () {
+    TIPOS.forEach(function (tipo) { if (estado[tipo].filas.length || estado[tipo].mensaje) encuadrar(tipo); });
+  });
+  /* y al cerrarse el panel de Rutas sin tocar nada (el «atrás» del móvil), las dos listas se cierran con él */
+  (function () {
+    const panel = document.getElementById('route-panel');
+    if (!panel || typeof MutationObserver !== 'function') return;
+    new MutationObserver(function () { if (!panel.classList.contains('open')) TIPOS.forEach(cerrar); })
+      .observe(panel, { attributes: true, attributeFilter: ['class'] });
+  })();
+
+  D.foco = foco; D.sugerir = sugerir; D.tecla = tecla; D.buscar = buscar; D.cerrar = cerrar;
+})();
+/* lo que llama el marcado de las dos cajas */
+function routeAddrFocus(type) { TG_DIRECCIONES.foco(type); }
+function routeAddrInput(input, type) { TG_DIRECCIONES.sugerir(type); }
+function routeAddrKeydown(e, type) { TG_DIRECCIONES.tecla(e, type); }
+function geocodeAddress(type) { TG_DIRECCIONES.buscar(type); }
 
 function setRouteBackPlace(place) {
   _routeBackPlace = place;
@@ -35198,56 +35578,6 @@ function routeBackToPlace() {
       marker.openPopup();
     }
   }, 200);
-}
-
-// ── GEOCODIFICACIÓN (Nominatim OpenStreetMap, sin key) ────────────
-async function geocodeAddress(type) {
-  const inputId = type === 'origin' ? 'addr-origin-input' : 'addr-dest-input';
-  const btn = document.querySelector(`#addr-${type}-row .route-addr-btn`);
-  const input = document.getElementById(inputId);
-  const query = input ? input.value.trim() : '';
-  if (!query) return;
-
-  // Feedback
-  if (btn) { btn.textContent = '⏳'; btn.disabled = true; }
-
-  try {
-    // Añadir "Tenerife" si no lo incluye el usuario para mejorar precisión
-    const q = query.toLowerCase().includes('tenerife') ? query : query + ', Tenerife';
-    const url = `https://nominatim.openstreetmap.org/search?format=json&limit=1&q=${encodeURIComponent(q)}&viewbox=-17.4,27.9,-16.0,28.62&bounded=1`;
-    const res = await fetch(url, { headers: { 'Accept-Language': 'es' } });
-    const data = await res.json();
-
-    if (!data || !data.length) {
-      if (btn) { btn.textContent = '✕'; setTimeout(() => { btn.textContent = '→'; btn.disabled = false; }, 2000); }
-      input.style.borderColor = 'rgba(239,68,68,0.5)';
-      setTimeout(() => { input.style.borderColor = ''; }, 2000);
-      return;
-    }
-
-    const lat = parseFloat(data[0].lat);
-    const lng = parseFloat(data[0].lon);
-    const name = data[0].display_name.split(',').slice(0,2).join(',').trim();
-
-    const pt = { id: 'addr-' + type, name, lat, lng, emoji: '📍' };
-    if (type === 'origin') {
-      routeOrigin = pt;
-      document.getElementById('stop-origin-name').textContent = '📍 ' + name;
-      document.getElementById('stop-origin-name').classList.remove('placeholder');
-      document.getElementById('stop-origin-clear').classList.add('visible');
-    } else {
-      routeDest = pt;
-      document.getElementById('stop-dest-name').textContent = '📍 ' + name;
-      document.getElementById('stop-dest-name').classList.remove('placeholder');
-      document.getElementById('stop-dest-clear').classList.add('visible');
-    }
-    checkRouteReady();
-    if (input) input.value = '';
-    if (btn) { btn.textContent = '✅'; setTimeout(() => { btn.textContent = '→'; btn.disabled = false; }, 1500); }
-
-  } catch(e) {
-    if (btn) { btn.textContent = '→'; btn.disabled = false; }
-  }
 }
 
 // ── GUARDAR ITINERARIO EN RUTA DEL DÍA ────────────────────────────

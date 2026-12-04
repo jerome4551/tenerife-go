@@ -1,0 +1,10 @@
+{
+ "_": [
+  "El interruptor de los servicios de fuera que la app puede dejar de usar sin publicar otra versión (4 de diciembre de 2026, nota 102).",
+  "«direcciones»: la búsqueda de una dirección en «A→B», que pregunta a Nominatim (OpenStreetMap) solo cuando se le pide.",
+  "Para apagarla en todos los móviles, \"activo\": false y subir este fichero; para encenderla, true. Lo demás de la caja (sugerir lugares y pueblos) sigue igual.",
+  "Hay que apagarla si la Fundación OpenStreetMap lo pide o si Nominatim empieza a rechazar a la app: su política exige poder hacerlo sin actualizar la app.",
+  "La app lo lee de la web viva antes de preguntar fuera (index.html, TG_DIRECCIONES) y sw.js no lo guarda nunca; la app de las tiendas no lleva copia."
+ ],
+ "direcciones": { "activo": true }
+}

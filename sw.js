@@ -105,6 +105,12 @@ const CORE = [
      orbitales que renueva el robot cada dia. Los elementos van tambien «red
      primero» abajo: cambian a diario. */
   './vendor/satellite.js', './datos/satelites.json',
+  /* Los nombres del mapa para «A→B» (4 de diciembre de 2026, nota 102): los pueblos, barrios y
+     parajes del mapa base, con los que la caja de la direccion sugiere mientras se escribe sin
+     preguntar a nadie. Sin conexion tienen que estar, como el mapa del que salen. Van tambien
+     «red primero» abajo: los escribe tools/localidades.py, y con `cached || fetch` unos nuevos
+     no llegarian a quien ya tuviera los de antes. */
+  './datos/localidades.json',
   // Leaflet y MarkerCluster ya no vienen de un CDN: viven en ./vendor/.
   // Al ser del propio origen se precachean aqui, asi el mapa tambien
   // arranca sin conexion.
@@ -290,6 +296,13 @@ self.addEventListener('fetch', e => {
   // Las teselas de OpenStreetMap: solo red, sin pasar por aqui (esTeselaOSM).
   if (esTeselaOSM(url)) return;
 
+  /* El interruptor de los servicios de fuera (datos/servicios.json; 4 de diciembre de 2026, nota
+     102): solo red, sin pasar por aqui. Con el la app deja de preguntar direcciones a Nominatim
+     cuando haga falta, sin publicar otra version, y eso solo vale si lo que lee es lo que hay hoy
+     en la web: una copia guardada seguiria diciendo «activo» para siempre. Sin red no se lee, y
+     entonces la app no pregunta. */
+  if (url.pathname.endsWith('/datos/servicios.json')) return;
+
   if (esTesela(url)) {
     e.respondWith(
       fetch(req).then(res => {
@@ -405,6 +418,8 @@ self.addEventListener('fetch', e => {
          nuevo es un fichero nuevo, que nombra un indice nuevo, asi que esos se guardan
          con lo de por defecto (cache primero) y no se piden dos veces. Ni el motor ni
          los datos se precargan: se piden al abrir «Su cuerpo», si hay WebGL 2. */
+      /* Y los nombres del mapa para «A→B» (4 de diciembre de 2026, nota 102; datos/localidades.json):
+         red primero por lo mismo, y en el precache, arriba. */
       if (req.url.endsWith('index.html') || req.url.endsWith('/') ||
           url.pathname.endsWith('/borrar-cuenta.html') ||
           url.pathname.endsWith('/privacidad.html') ||
@@ -426,6 +441,7 @@ self.addEventListener('fetch', e => {
           /\/mapa\/tenerife-relieve(-ao)?\.(png|json)$/.test(url.pathname) ||
           url.pathname.endsWith('/datos/cielo.json') ||
           url.pathname.endsWith('/datos/satelites.json') ||
+          url.pathname.endsWith('/datos/localidades.json') ||
           url.pathname.endsWith('/datos/precios-gasolineras.json') ||
           url.pathname.endsWith('/datos/gasolineras-municipio.json') ||
           url.pathname.endsWith('/datos/avisos-aemet.json') ||

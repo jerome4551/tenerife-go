@@ -3,6 +3,7 @@
   "appName": "Tenerife Go",
   "webDir": "www",
   "loggingBehavior": "none",
+  "appendUserAgent": "TenerifeGo (+https://tenerifego.app)",
   "ios": {
     "contentInset": "never",
     "backgroundColor": "#0F1117"

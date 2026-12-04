@@ -39,6 +39,8 @@ LITERALES_FIJOS = {
     'Abrir Tenerife Go': 'el enlace que sale si otra web mete la app en un marco: corre antes '
                          'que la app y sus tablas de idioma (index.html, al principio)',
     '📡 GPS': 'el boton de posicion del panel de administracion: GPS se dice igual en los once idiomas',
+    'OpenStreetMap': 'el credito de la lista de direcciones de «A→B» («© OpenStreetMap», con el enlace a su licencia; '
+                     '4 de diciembre de 2026, nota 102): es un nombre propio y se escribe igual en los once idiomas',
 }
 
 

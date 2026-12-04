@@ -604,7 +604,7 @@ idiomas, sin el módulo y sin conexión.
 | OpenStreetMap · ArcGIS | Teselas del mapa | El mapa se queda gris |
 | Open-Meteo | Clima y microclimas, y las nubes de esta noche en el panel del cielo | No se muestra el tiempo; en el cielo, sin la tarjeta de nubes |
 | Marine Open-Meteo | Estado del mar en 7 costas | El panel 🌊 avisa de que no hay datos |
-| Nominatim | Búsqueda de direcciones | La búsqueda por texto no responde |
+| Nominatim | Búsqueda de una dirección en «A→B», solo cuando se pide (el botón «→» o la fila «Buscar «…» en OpenStreetMap»). Mientras se escribe sugiere la propia app, con sus lugares y los pueblos del mapa (`datos/localidades.json`). Se apaga sin publicar nada desde `datos/servicios.json` | La caja sigue sugiriendo lugares y pueblos; al buscar una calle dice que no se pudo |
 | OSRM | Rutas A→B; y, en el «Pase de viaje», el dibujo, los kilómetros y el tiempo de cada ruta en coche (solo van sus paradas, nunca la posición; se guarda en el dispositivo y no se vuelve a pedir) | No se calculan rutas; en el «Pase», el mapa pequeño une las paradas en línea recta, sin kilómetros |
 | Wikipedia | Fotos de los lugares; en el cielo, el resumen del astro que se abre | Las fichas salen sin foto; la del astro, sin resumen (lo ya leído se guarda 30 días) |
 | Supabase | Cuentas y favoritos, el perfil en la cuenta (solo con permiso), anuncios, panel admin, suscripciones push (la tienda está oculta: `TIENDA_ACTIVA = false`) | Esas secciones quedan vacías; el perfil sigue en el dispositivo y se sube cuando vuelve |
@@ -716,9 +716,14 @@ porque GitHub Pages no permite cabeceras propias.
 Conocido y sin resolver:
 
 - **Las coordenadas GPS exactas del usuario** se envían a
-  `router.project-osrm.org`, que es un servidor de demostración público,
-  y a `nominatim.openstreetmap.org`, cuya política de uso además pide un
-  User-Agent identificable.
+  `router.project-osrm.org`, que es un servidor de demostración público.
+  (A `nominatim.openstreetmap.org` no van coordenadas: va el texto de una
+  dirección, y solo cuando se pide buscarla. Desde el 4 de diciembre de 2026
+  la app sigue su política de uso: no le pregunta mientras se escribe, cada
+  dispositivo hace una petición por segundo como mucho y no pregunta dos
+  veces lo mismo, da el crédito, se puede apagar desde `datos/servicios.json`
+  y dice quién es: la web, con su dirección —el Referer—, y la app de las
+  tiendas, con su nombre detrás del User-Agent desde la próxima compilación.)
 - **`leaflet.markercluster` desborda la pila** en `zoomToShowLayer` con
   ciertos marcadores. Es anterior a la revisión de seguridad y sigue
   ahí.

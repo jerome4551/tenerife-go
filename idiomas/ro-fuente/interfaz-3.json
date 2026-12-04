@@ -1,0 +1,41 @@
+{
+ "_": "Rumano (ro) de las filas de la interfaz de index.html que llegaron con la nota 102 (4-12-2026, bloque 2 de la auditoría del 4-12): los cinco textos de la caja de la dirección de «A→B», que ahora sugiere con lo que la app lleva dentro y solo pregunta a OpenStreetMap cuando se le pide. Lo mete tools/poner_traduccion.js, que localiza cada fila por tabla + clave + castellano. No se edita a mano.",
+ "idioma": "ro",
+ "filas": [
+  {
+   "tabla": "(anonima)",
+   "clave": "dirBuscarFuera",
+   "forma": "texto",
+   "es": "Buscar «{q}» en OpenStreetMap",
+   "ro": "Căutați „{q}” pe OpenStreetMap"
+  },
+  {
+   "tabla": "(anonima)",
+   "clave": "dirBuscando",
+   "forma": "texto",
+   "es": "Buscando la dirección…",
+   "ro": "Se caută adresa…"
+  },
+  {
+   "tabla": "(anonima)",
+   "clave": "dirSinResultados",
+   "forma": "texto",
+   "es": "No se encontró esa dirección en Tenerife. Pruebe con la calle y el pueblo.",
+   "ro": "Adresa nu a fost găsită în Tenerife. Încercați cu strada și localitatea."
+  },
+  {
+   "tabla": "(anonima)",
+   "clave": "dirSinRed",
+   "forma": "texto",
+   "es": "No se pudo buscar la dirección. Compruebe la conexión e inténtelo de nuevo.",
+   "ro": "Adresa nu s-a putut căuta. Verificați conexiunea și încercați din nou."
+  },
+  {
+   "tabla": "(anonima)",
+   "clave": "dirNoDisponible",
+   "forma": "texto",
+   "es": "La búsqueda de direcciones no está disponible por ahora. Puede elegir el lugar en el mapa.",
+   "ro": "Căutarea adreselor nu este disponibilă momentan. Puteți alege locul pe hartă."
+  }
+ ]
+}

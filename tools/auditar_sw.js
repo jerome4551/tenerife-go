@@ -572,6 +572,44 @@ function opaca() {
     ok(i.texto === 'no' && sigue && await sigue.clone().text() === 'copia', 'una barra: una respuesta que no se puede guardar (un 404) se devuelve como antes y no pisa la copia', JSON.stringify({ texto: i.texto }));
   }
 
+  /* ── 9i. «A→B»: los nombres del mapa y el interruptor (4 de diciembre de 2026, nota 102) ──
+     La caja de la direccion sugiere, mientras se escribe, con datos/localidades.json (los
+     pueblos, barrios y parajes del mapa base), y antes de preguntar a Nominatim lee
+     datos/servicios.json:
+       · los nombres entran en el precache al instalar, salen sin red y van red primero (los
+         rehace tools/localidades.py con cada mapa base);
+       · el interruptor no pasa por el service worker: ni se guarda ni se sirve de una copia,
+         que seguiria diciendo «activo» para siempre. */
+  {
+    const src = fs.readFileSync(path.join(RAIZ, 'sw.js'), 'utf8');
+    const core = (src.match(/const CORE = \[([\s\S]*?)\];/) || [, ''])[1];
+    ok(core.includes("'./datos/localidades.json'"), 'datos/localidades.json esta en el precache (CORE)');
+    ok(!/servicios\.json/.test(core), 'datos/servicios.json, el interruptor, no esta en el precache');
+    const SITIO = 'https://tenerifego.app/';
+    class Peticion extends Request {
+      constructor(u, o) { super(typeof u === 'string' ? new URL(u, SITIO).href : u, o); }
+    }
+    const basica = txt => { const r = new Response(txt, { status: 200 }); Object.defineProperty(r, 'type', { value: 'basic' }); return r; };
+    const espera = () => new Promise(r => setTimeout(r, 20));
+    let version = 'red-1', hayRed = true;
+    const sw = cargarSW(async () => { if (!hayRed) throw new Error('sin red'); return basica(version); }, Peticion);
+    const esperas = [];
+    for (const f of sw.manejadores.install) f({ waitUntil: p => esperas.push(p) });
+    await Promise.all(esperas);
+    const app = await sw.cachesFalso.open((src.match(/const CACHE = '([^']+)'/) || [])[1]);
+    ok(!!(await app.match(new Request(SITIO + 'datos/localidades.json'))), 'al instalar la app, datos/localidades.json entra en el cache sin abrir «A→B»');
+    hayRed = false;
+    const r0 = await pedir(sw, SITIO + 'datos/localidades.json').catch(() => null);   // sin copia y sin red, el manejador falla: es un MAL, no un control roto
+    ok(r0 && r0.status === 200, 'sin red, datos/localidades.json sale del cache', r0 && r0.status);
+    hayRed = true; version = 'red-2';
+    const r2 = await pedir(sw, SITIO + 'datos/localidades.json').catch(() => null); await espera();
+    const t2 = r2 && await r2.text();
+    ok(t2 === 'red-2', 'datos/localidades.json: red primero, unos nombres nuevos llegan aunque ya haya otros guardados', t2);
+    const rS = await pedir(sw, SITIO + 'datos/servicios.json').catch(() => undefined); await espera();
+    ok(rS === null, 'datos/servicios.json no pasa por el service worker: solo red');
+    ok(!(await sw.cachesFalso.match(new Request(SITIO + 'datos/servicios.json'))), 'y no queda guardado en ninguna cache');
+  }
+
   /* ── 10. la unica suposicion que el ambito falso no puede comprobar ──
 
      Todo lo de arriba prueba el flujo, no el navegador. Lo que el arreglo da

@@ -356,6 +356,9 @@ const ROTULOS_IT = new Set([
   /* y los de «Antes de salir» (20 de noviembre de 2026), que este control no leia, y los del «Pase de viaje» y
      «¿Qué estoy viendo?» (21 de noviembre de 2026): escuchar una parada, la voz, leer el dato y buscar un mirador */
   'Vedi l’elenco', 'Ascolta: {x}', 'Metti in pausa la voce', 'Leggi ad alta voce', 'Cerca un belvedere',
+  /* y la última fila de la lista de la dirección de «A→B» (4 de diciembre de 2026, nota 102): es un botón, como
+     «Cerca destinazione», el «→» de esa misma caja */
+  'Cerca «{q}» su OpenStreetMap',
 ]);
 
 /* Los del bulgaro (22 de octubre de 2026): el boton en imperativo («Затвори»,
@@ -450,6 +453,9 @@ const ROTULOS_PL = new Set([
      quitar el ajuste de la brujula */
   'Zobacz na mapie', 'Pokaż listę', 'Posłuchaj: {x}', 'Włącz głos', 'Zacznij od nowa', 'Przeczytaj na głos', 'Szukaj punktu widokowego',
   'Usuń korektę kompasu',
+  /* y la última fila de la lista de la dirección de «A→B» (4 de diciembre de 2026, nota 102): es un botón, como
+     «Szukaj celu», el «→» de esa misma caja */
+  'Szukaj „{q}” w OpenStreetMap',
 ]);
 /* la voz de quien usa la app («Zaskocz mnie», «Zaprowadź mnie», «Przypomnij mi w
    aplikacji», lo que se escribe al asistente), como «Sorpréndeme» y «Llévame»

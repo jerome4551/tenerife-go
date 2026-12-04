@@ -129,6 +129,9 @@ echo; echo "════════ mapa sin conexion ════════"
 # El mapa base es un recorte del detallado (31 de octubre de 2026, tarde): tiene que ser el que
 # sale de mapa/tenerife-osm.pmtiles tal como esta, o los dos mapas dirian costas distintas.
 control mapa_base.py python3 tools/mapa_base.py --comprobar
+# Los nombres del mapa con los que «A→B» sugiere mientras se escribe (4 de diciembre de 2026, nota 102):
+# datos/localidades.json tiene que ser el que sale del mapa base tal como esta.
+control localidades.py python3 tools/localidades.py --comprobar
 # En chino, los pueblos del mapa con el nombre de las fichas: la tabla de index.html la escribe
 # tools/nombres_chinos_mapa.py y tiene que estar al dia (Jerome, 31 de octubre de 2026).
 control nombres_chinos_mapa.py python3 tools/nombres_chinos_mapa.py --comprobar
@@ -239,6 +242,11 @@ echo; echo "════════ rutas: guaguas a hora fija y lo que se ve a
 # «A→B» decia que no habia guagua entre La Laguna y el Puerto de la Cruz, con
 # la frase de la guagua del Teide, y varios textos salian en castellano.
 control probar_rutas.js node tools/probar_rutas.js "$PUERTO"
+echo; echo "════════ la direccion de «A→B»: sugiere la app, y a Nominatim solo se le pregunta cuando se pide ════════"
+# Desde el 4 de diciembre de 2026 (nota 102; auditoria del 4-12, A3). La caja preguntaba a Nominatim a cada
+# pausa al escribir, y su politica de uso lo prohibe. Con un Nominatim de mentira: ni una peticion mientras se
+# escribe, una por busqueda pedida, 1 s entre dos, nada dos veces, el interruptor, sin conexion y los once idiomas.
+control probar_direcciones.js node tools/probar_direcciones.js "$PUERTO"
 echo; echo "════════ «Organice su día» entero, en los once idiomas, con los tramos calculados ════════"
 # Desde el 13 de octubre de 2026: el tiempo entre paradas era un rotulo fijo
 # («En guagua ~25 min» para cualquier tramo) y varios titulos salian sin traducir.
