@@ -12770,6 +12770,110 @@ la ✕ del globo, que se toca pero mide 24 px. La 1.1.0 sube a Apple cuando Jér
 sí de Jérôme. El bloque 2 de la auditoría (nota 102, la dirección de «A→B» y «Con mascotas») llegó mientras se cerraba
 este y va detrás, con su auditoría entera.
 
+## Los rocódromos y la natación: 1107 lugares y la capa «Natación» en toda la isla (bloques 6f, 6g y 6h)
+
+**De dónde sale.** Del plan «Su deporte» de la sesión del mapa: el bloque 6f (nota 100, los rocódromos, en su versión
+2), el 6g (nota 103, la natación del área metropolitana y del norte, en su versión 2) y el 6h (nota 106, la natación
+del resto de la isla). Jérôme dio el «sube» de los rocódromos y de las piscinas el 5 de diciembre («Sí, sube los dos»,
+«Sí, las ocho») y, con el 6h ya en camino, «Lo que sale en verde publica». La piscina de El Mayorazgo (La Orotava)
+entra con su marcador. La de Los Realejos, que la versión 2 del 6g traía por un «sí» de la víspera, la dejó fuera al
+preguntársele otra vez («Fuera»), y también La Roquita, el rocódromo de La Laguna que solo tiene una fuente.
+
+**Lo que entra.** Dos rocódromos abiertos al público en la capa 🧗 «Escalada», que ya existía: Racoon Climbing, en
+Santa Cruz, y el Centro de Escalada Tenerife, en La Laguna, con su alias «Rocódromo El Muro». El punto de los dos es
+el de OpenStreetMap, y cada uno tiene otra fuente publicada (climbing.place; la guía de Barceló y Yumping). No hay
+fuente oficial de ninguno: entran con el sí de Jérôme. Y una categoría nueva en la pestaña «Deporte», 🏊 «Natación»,
+con dieciséis piscinas para nadar a largos, cubiertas o al aire libre: en Santa Cruz, la Acidalio Lorenzo, la de Añaza
+y la de Ofra; en La Laguna, San Benito, La Cuesta y El Polvorín; La Matanza; El Mayorazgo, en La Orotava; el Centro de
+Deportes Acuáticos del Puerto de la Cruz; Icod de los Vinos; el complejo Pancracio Socas, en Puerto de Santiago; El
+Galeón y Tenerife Top Training, en Adeje; Los Cristianos; La Jurada, en San Isidro; y Tasagaya, en Güímar. Quince son
+públicas; Tenerife Top Training es privado y vende accesos de un día a quien no vive en la isla (lo decidió Jérôme).
+Cada piscina tiene el punto de OpenStreetMap o del fichero de centros deportivos del Cabildo, y una segunda fuente
+oficial: la revisión del Plan Insular de Piscinas del Cabildo, los ayuntamientos o el Gobierno de Canarias. La de El
+Mayorazgo tiene el marcador de Jérôme en la nave de la piscina. Su ficha dice qué es y lo que dan las fuentes (los
+vasos de 50 m, cubierta o al aire libre), con el consejo de los gimnasios: «Pregunte por el horario de nado libre y
+por la entrada de un día». Sin horarios ni precios. El mapa pasa de 1089 a 1107 lugares, y de 48 a 49 categorías.
+
+**Puesto y comprobado aquí.** Los seis parches entran con `git am`, uno detrás de otro, sobre el `main` del 5 de
+diciembre, que ya lleva el bloque 1 de la auditoría. Llevan sus mensajes y los mismos `patch-id` que dicen sus notas,
+y los 21 ficheros que da la nota del 6h quedan iguales. No se usan las versiones 1 del 6f y del 6g, ni la piscina de
+El Mayorazgo que se había preparado aquí con el mismo punto y el mismo nombre: la versión 2 la trae con sus fuentes.
+Los Realejos sale en un commit de aquí, puesto detrás del 6h para que los tres bloques entren tal cual. Lo hace un
+script de sustituciones exactas, cada una con su número de veces, y lo que se rehace con su herramienta (las zonas, el
+polaco, el rumano, la ficha de Google Play y `REVISION-LUGARES.md`) se rehace con ella. Con 1107, en rumano, «1107
+locuri», sin «de». Leído todo en sus idiomas: dice lo mismo que el castellano, de usted, y escribe los pueblos como el
+resto de la app. El polaco ya decía «w Aronie» en diecisiete fichas, y el chino toma su nombre de `MAPA_NOMBRES_ZH`.
+Las dos fuentes de cada rocódromo están buscadas otra vez aquí, y las de las piscinas tienen sus fuentes oficiales
+apuntadas en `datos/verificado.json`. Para El Mayorazgo, el reglamento del complejo (BOP de Santa Cruz de Tenerife
+núm. 98, 16-06-2011) dice que es municipal, con piscina polivalente, calles de uso libre y uso puntual «con validez
+para un (1) día».
+
+**La auditoría entera**, la de la entrada siguiente: es la misma para estos bloques y para el bloque 2 de la
+auditoría.
+
+**Lo que queda.** La Roquita y Los Realejos, si Jérôme cambia de idea (La Roquita, con su marcador). Y lo visto de
+paso por la sesión del mapa: la ficha del Parque La Vega habla de un rocódromo que, por lo que se lee de él, cerró en
+febrero de 2026 (para la sesión de las fichas), y el surf de Playa Jardín tiene un punto redondeado que cae dentro del
+recinto del Centro de Deportes Acuáticos, a 20 m.
+
+## Bloque 2 de la auditoría del 4 de diciembre y el rumano en verde: la dirección de «A→B» y «Con mascotas»
+
+**De dónde sale.** El bloque 2 (nota 102) es el segundo de los ocho de la auditoría completa del 4 de diciembre: su
+punto A3, y dos cosas que salieron al hacerlo (A6 y C17), y la decisión de Jérôme sobre C10, «Pasa a con mascotas». La
+nota 104 viene de lo que Jérôme pidió al recibirlo: «Sigue y arregla el rojo del rumano».
+
+**Lo que entra.** La caja de la dirección de «A→B» ya no pregunta a Nominatim, el buscador de OpenStreetMap, a cada
+pausa al escribir (antes, «Los Cristianos» tecleado despacio eran doce peticiones; su política lo prohíbe). Mientras
+se escribe sugiere con lo que la app lleva dentro: sus lugares y los 1.731 pueblos, barrios y parajes del mapa base,
+en `datos/localidades.json`, que escribe `tools/localidades.py`, también sin conexión y sin tildes. A OpenStreetMap
+solo se le pregunta cuando se pide, con el botón «→» o con la última fila de la lista, una vez por búsqueda: de una en
+una, a 1,1 s como poco, sin repetir lo ya preguntado y con 60 s de descanso si contesta que no. Lo que llega se enseña
+en una lista para elegir, con su crédito, solo lo que cae en Tenerife y como texto. El interruptor
+`datos/servicios.json` apaga esa búsqueda en todos los móviles sin publicar otra versión: la app lo lee de la web, el
+service worker no lo guarda y, si no se puede leer, no se pregunta. La app de las tiendas dirá quién es
+(`appendUserAgent`) desde su próxima compilación. En los móviles, la lista de sugerencias se ve entera. En francés,
+«Ou saisissez une adresse…», de usted. Y la categoría de las playas y parques a los que se puede ir con perro pasa de
+«Friendly Zone 🐾» a «Con mascotas 🐾», con el nombre que ya tenía su grupo en cada idioma («Haustiere willkommen» en
+alemán, que es lo que cabe). La nota 104 pone en verde los tres rojos del rumano que se venían anotando: la palabra de
+la bienvenida, en su fuente con sus tres formas; el barrido de idiomas, que no reconocía `labelRo`; y cuatro frases de
+cuatro fichas, que el revisor marcaba y ahora dicen lo mismo de otra manera. Y hace que la auditoría lo mire: el
+barrido, en cada idioma añadido (búlgaro, polaco y rumano), y el rumano contra su fuente, con `auditar_fuente_ro.py` y
+`probar_revisar_rumano.py`.
+
+**Puesto y comprobado aquí.** Los parches entran con `git am` encima de los rocódromos y la natación, con sus mensajes
+y los mismos `patch-id`. Solo uno no entra, como preveía su nota: el tercero del bloque 2, que cambiaba las cifras del
+título de «Idiomas» desde las de antes. Las cifras están puestas en un commit de aquí, con lo que cuentan los
+controles: 61 tablas, 4011 filas y 6.418, más su línea en la crónica. Del código de la dirección, leído entero: lo que
+llega de fuera se escribe con `textContent`, la búsqueda va codificada, la política de seguridad de la página ya
+permitía los dos servicios y no cambia, y el interruptor solo enciende o apaga. Las cinco filas nuevas, leídas en los
+once idiomas: siguen el estilo de esa misma caja («Търси…» como «Търси начална точка», «Szukam adresu…» como «Szukam
+przystanków i linii…»). Las cuatro frases rumanas nuevas son correctas. Antes de la auditoría, la batería rápida salió
+en verde, con los controles nuevos: el rumano casa con su fuente, el revisor da 19 de 19 y el barrido, 6.418 filas
+completas en búlgaro, polaco y rumano.
+
+**La auditoría entera** (b106, sobre el árbol final, `55fbb159`, con los rocódromos, la natación, el bloque 2 y la
+nota 104), de 13:42 a 18:15 UTC: «AUDITORIA EN VERDE», ningún control en rojo ni roto, y el árbol, sin cambios al
+acabar. 1107 lugares, 94 con alias (en polaco, con un filtro puesto, «Pokazano 73 z 1107 miejsc»); preguntados al
+asistente en los once idiomas, los 1107 por su nombre entero y las 49 categorías por su rótulo; 197 pantallas y fichas
+por idioma, y ningún texto sin traducir; 1.136 etiquetas distintas y 0 filas sin ficha; 160.741 textos leídos en el
+registro; 2.346 nombres propios en cirílico y ninguna variante sospechosa; la dirección de «A→B», 155 de 155; el
+service worker, 111; el barrido de idiomas, 6.418 filas completas en búlgaro, polaco y rumano; el rumano contra su
+fuente, 0 en rojo, y el revisor, 19 de 19; el globo, 83; el aviso de instalar, 79 de 79; el estado de los lugares, 29
+de 29; «Organice su día», 686 de 686; el «Pase de viaje», 475 de 475; el cielo, 311; el perfil, 155; «Su cuerpo», 879,
+con el arrastre del personaje en verde; el entrenador, 89; «Antes de salir» y «Mi coche», 250; el lector de avisos de
+AEMET, 32 de 32; `app/www/`, 259 ficheros; y las fichas de las dos tiendas, en verde. Después, al poner la rama encima
+del `main` de las 18:20 UTC (seis commits de los robots, entre ellos los satélites nuevos), uno de los controles del
+cielo salió en rojo una vez (1 de 311), y su salida no se guardó: no se sabe cuál fue. Pasado otra vez sobre el mismo
+árbol, aparte y con los mismos controles de antes, 311 de 311 las dos veces. Nada de lo que entra aquí toca el cielo,
+y ese control ya había salido en rojo a ratos otras veces (los pasos de los satélites). Desde ahora, la herramienta de
+aquí que pasa esos controles guarda la salida entera de cada uno.
+
+**Lo que queda.** Una búsqueda de verdad contra Nominatim (aquí no hay red hacia él) y la lista sobre el teclado de un
+móvil de verdad: para mirarlo en el iPhone con el bloque publicado. Lo visto de paso por la auditoría, para su bloque
+5: en un móvil tumbado el panel de Rutas casi no deja sitio, y con el GPS fuera de Tenerife «Calcular ruta» no dice
+nada. Los seis bloques siguientes de la auditoría. «Antes y ahora» (J1), que va a la rama `fotos-autorizaciones` con
+su propia auditoría. Y la 1.1.0, a Apple cuando Jérôme diga que está listo.
+
 ## La política de privacidad · lo que decía y lo que la app hace
 
 Decía dos cosas que no eran ciertas, en los diez idiomas:
