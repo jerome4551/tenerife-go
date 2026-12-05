@@ -1,7 +1,7 @@
-# Revisión de los 1107 lugares
+# Revisión de los 1115 lugares
 
 **5 de diciembre de 2026.** Generado con `node tools/informe_lugares.js`.
-Barre los 1107, no una muestra. Lo que no se puede comprobar desde aquí sale
+Barre los 1115, no una muestra. Lo que no se puede comprobar desde aquí sale
 contado y listado, no callado.
 
 ## 0 · El estado de cada área, de un vistazo
@@ -21,7 +21,7 @@ el «deducida» es el resultado honesto, no una tarea pendiente.
 | `idiomas` | **cerrado** | Diez idiomas. auditar_idioma.js da 0 hallazgos en los diez sobre 1.705 textos de lugar y 544 de interfaz cada uno. 0 etiquetas sin |
 | `asistente` | **cerrado** | 122 respuestas x 10 idiomas = 1220, todas alcanzables desde el buscador; ninguna en un solo idioma (CHAT_KB fuera, 12/10/2026). La |
 | `mapa_sin_conexion` | **cerrado** | 76 controles en verde, 99,77 % de pixeles pintados con el estilo de la app, 12 teselas sin red. |
-| `coordenadas` | abierto | 310 verificadas con su fuente · 797 sin mirar · 20 puestas a ojo · 15 redondas a proposito |
+| `coordenadas` | abierto | 318 verificadas con su fuente · 797 sin mirar · 20 puestas a ojo · 15 redondas a proposito |
 | `municipio_de_cada_ficha` | **cerrado** | Aqui NO se escriben las cifras: las cuenta `node tools/auditar_municipio.js` al ejecutarse, porque un numero escrito a mano se que |
 | `lugares_en_el_mar` | **cerrado** | 0 fichas fuera de tierra que no sean puertos, marinas o charcos. |
 | `avisos_aemet` | **cerrado** | tools/probar_avisos_aemet.py 24 de 24 con copias reales de AEMET (tools/pruebas/aemet/); tools/probar_avisos.js 75 de 75 en un nav |
@@ -98,7 +98,7 @@ parecía que todo fallaba siempre.
 
 | | fichas |
 |---|---|
-| **Coordenada verificada**, con su fuente apuntada en `datos/verificado.json` | **310** |
+| **Coordenada verificada**, con su fuente apuntada en `datos/verificado.json` | **318** |
 | Coordenada nunca comprobada por nadie | **797** |
 
 **Lo que no está verificado no es que esté mal: es que nadie lo ha mirado
@@ -375,6 +375,14 @@ De dónde viene cada una:
 | `puerto-colon-adeje` | 2026-09-26 | OSM del repositorio: el punto de la marina «Puerto Colon». El pin viejo estaba 384 m mas alla, en mar abierto, no en la darsena. |
 | `puerto-guimar` | 2026-09-06 | Censo Nacional de Zonas de Aguas de Bano 2025 · Bandera Azul 2026 · Google Places (listas de playas y charcos, «ninguna coordenada estimada»)  [listasplayascharcos.md] |
 | `punta-hidalgo` | 2026-09-06 | Censo Nacional de Zonas de Aguas de Bano 2025 · Bandera Azul 2026 · Google Places (listas de playas y charcos, «ninguna coordenada estimada»)  [listasplayascharcos.md] |
+| `raqueta-360-laguna` | 2026-12-05 | el fichero «Centros deportivos y de ocio en Tenerife» de los datos abiertos del Cabildo (CC BY; datos/cabildo/centros-deportivos-y-de-ocio-en-tenerife.csv): «360 Padel Indoor», Camino Los Pescadores, 9, Z. I. Las Torres de Taco, nave 1A (28.45226057, -16.29578344; dado de alta el 15-02-2017). Segunda fuente: su página de reservas en Playtomic (playtomic.com/clubs/360-padel-indoor: seis pistas de pádel de cristal bajo techo, en el Camino Los Pescadores, 9); leídos el 05-12-2026 |
+| `raqueta-barrancosantos-santacruz` | 2026-12-05 | OpenStreetMap, el extracto de Geofabrik con datos del 26-09-2026 (datos/osm-geofabrik/osm/osm_pois_tenerife.json; ODbL): «Complejo deportivo Barranco de Santos», area/1431040914, sports_centre (28.464574, -16.257497); en las teselas de OpenStreetMap de la app (mapa/tenerife-osm.pmtiles), a 13 y a 21 m de dos pistas. Segunda fuente: Diario de Avisos (27-06-2026: el complejo del Servicio de Deportes del Ayuntamiento de Santa Cruz, con cinco pistas de pádel, tres de ellas cubiertas, que se reservan en santacruzentrena.es); leído el 05-12-2026 |
+| `raqueta-cdo-puerto` | 2026-12-05 | el fichero «Centros deportivos y de ocio en Tenerife» de los datos abiertos del Cabildo (CC BY; datos/cabildo/centros-deportivos-y-de-ocio-en-tenerife.csv): «Club de Tenis Puerto de la Cruz», calle Hibisco, 4 (28.40954031, -16.53973164; dado de alta el 09-05-2016; su web, cdopuertodelacruz.com, no se ha podido leer). Segunda fuente: padeldir.com (el «Centro Deportivo y de Ocio Puerto de la Cruz», en la calle Hibisco, 4, con sus pistas al aire libre); leídos el 05-12-2026 |
+| `raqueta-lasarenas-puerto` | 2026-12-05 | OpenStreetMap, el extracto de Geofabrik con datos del 26-09-2026 (datos/osm-geofabrik/osm/osm_pois_tenerife.json; ODbL): «Club de tenis y padel Las Arenas», area/86039889, sports_centre (28.398914, -16.547958); el fichero «Centros deportivos y de ocio en Tenerife» de los datos abiertos del Cabildo (CC BY; datos/cabildo/centros-deportivos-y-de-ocio-en-tenerife.csv) lo pone a 4 m («Club Tenis y Padel Las Arenas», carretera general TF-312 Puerto de la Cruz-Las Arenas, 129; dado de alta el 30-01-2019). Segunda fuente: su página de reservas en Playtomic (playtomic.com/clubs/club-padel-y-pickleball-las-arenas: tres pistas de pádel y dos de tenis); leídos el 05-12-2026 |
+| `raqueta-laspalmeras-guimar` | 2026-12-05 | el fichero «Centros deportivos y de ocio en Tenerife» de los datos abiertos del Cabildo (CC BY; datos/cabildo/centros-deportivos-y-de-ocio-en-tenerife.csv): «Club de Padel Las Palmeras», avenida Ingeniero Manuel González, 2 (28.29470135, -16.37759483; dado de alta el 27-09-2024; su web, tiendapadelpoint.com). Segunda fuente: su página de reservas en Playtomic (playtomic.com/clubs/las-palmeras-guimar-2-0: «Las Palmeras Guimar 2.0», cinco pistas de pádel al aire libre, en la avenida Ingeniero Manuel González, 1); leídos el 05-12-2026 |
+| `raqueta-miramar-realejos` | 2026-12-05 | OpenStreetMap, el extracto de Geofabrik con datos del 26-09-2026 (datos/osm-geofabrik/osm/osm_pois_tenerife.json; ODbL): «Club Miramar», area/707934556, sports_centre (28.401847, -16.577109); en las teselas de OpenStreetMap de la app (mapa/tenerife-osm.pmtiles), las pistas más cercanas quedan a 74 m. Segunda fuente: su página de reservas en Playtomic (playtomic.com/clubs/club-miramar: tres pistas de pádel de cristal, un espacio de fútbol sala, un jardín con piscina y su cafetería); leídos el 05-12-2026 |
+| `raqueta-tenier-santacruz` | 2026-12-05 | el fichero «Centros deportivos y de ocio en Tenerife» de los datos abiertos del Cabildo (CC BY; datos/cabildo/centros-deportivos-y-de-ocio-en-tenerife.csv): «Canarias Tennis Academy», Camino El Llanito, Los Campitos (28.48503497, -16.26072383; dado de alta el 20-02-2017); en las teselas de OpenStreetMap de la app (mapa/tenerife-osm.pmtiles), a 5 m de una pista. Segunda fuente: su página de reservas en Playtomic (playtomic.com/clubs/tenier-tennis-academy: «TENIER Los Campitos», cinco pistas de tenis de tierra batida, en la calle El Llanito, junto al campo de fútbol, y sus torneos); leídos el 05-12-2026 |
+| `raqueta-wurko-santacruz` | 2026-12-05 | el fichero «Centros deportivos y de ocio en Tenerife» de los datos abiertos del Cabildo (CC BY; datos/cabildo/centros-deportivos-y-de-ocio-en-tenerife.csv): «Helth Spacenta Cruz Padel» (así, en el fichero), Subida al Mayorazgo, 27, P. I. El Mayorazgo (28.44393812, -16.28527337; dado de alta el 15-02-2017; su web, wurkopadeltenerife.com). Segunda fuente: su página de reservas en Playtomic (playtomic.com/clubs/wurkopadel: 11 pistas de cristal y su escuela de pádel, en la Subida al Mayorazgo, 27); leídos el 05-12-2026 |
 | `rocodromo-centroescalada-laguna` | 2026-12-03 | OpenStreetMap, el extracto de Geofabrik con datos del 26-09-2026 (datos/osm-geofabrik/osm/osm_pois_tenerife.json; ODbL): «Centro de escalada tenerife», node/11051517751, fitness_centre (28.475118, -16.306112); la guía de turismo de Barceló («Escalada en Tenerife»: el Centro de Escalada Tenerife, Avda. de los Menceyes, 113, San Cristóbal de La Laguna, con 250 m² escalables y 8.000 presas, entre vías y zona de boulder) y Yumping (el Rocódromo El Muro, Avenida Los Menceyes, 113, 38205 La Laguna: 20 vías de unos 11 m de altura media y una zona de búlder), las dos leídas el 03-12-2026. En las teselas de OpenStreetMap de la app, dentro de un edificio, a 28 m de la Avenida de los Menceyes y a 91 m de la Parroquia de Nuestra Señora de Gracia |
 | `rocodromo-racoon-santacruz` | 2026-12-03 | OpenStreetMap, el extracto de Geofabrik con datos del 26-09-2026 (datos/osm-geofabrik/osm/osm_pois_tenerife.json; ODbL): «Racoon Climbing», node/12519434005, sports_centre (28.463608, -16.254069); y climbing.place (la ficha de Racoon Climbing: un rocódromo de búlder en el centro de Santa Cruz de Tenerife, en la Avenida de San Sebastián, 38005; leída el 03-12-2026). En las teselas de OpenStreetMap de la app, dentro de un edificio, a 6 m de la Avenida de San Sebastián y a 113 m de la Plaza de San Sebastián |
 | `roque-bodegas` | 2026-09-06 | Censo Nacional de Zonas de Aguas de Bano 2025 · Bandera Azul 2026 · Google Places (listas de playas y charcos, «ninguna coordenada estimada»)  [listasplayascharcos.md] |
@@ -477,7 +485,7 @@ cuáles, así que desde aquí no se pueden separar.
 ## 1 · Con cuánta precisión está escrita cada coordenada
 
 Decimales **significativos** —los ceros de la derecha no cuentan— del eje
-menos preciso de cada ficha. Es la cuenta entera de los 1107, no un umbral:
+menos preciso de cada ficha. Es la cuenta entera de los 1115, no un umbral:
 
 | decimales | cuadrícula | fichas |
 |---|---|---|
@@ -485,8 +493,8 @@ menos preciso de cada ficha. Es la cuenta entera de los 1107, no un umbral:
 | 2 | ~1,1 km | **29** |
 | 3 | ~110 m | **131** |
 | 4 | ~11 m | **540** |
-| 5 | ~1 m | **57** |
-| 6 | ~10 cm | **319** |
+| 5 | ~1 m | **58** |
+| 6 | ~10 cm | **326** |
 | 7 | ~1 cm | **28** |
 | 15 |  | **1** |
 
@@ -664,9 +672,9 @@ Salida de `node tools/auditar_municipio.js`:
 
 ```
 === el municipio que dice la ficha, contra donde cae el punto ===
-  lugares....................................... 1107
-    que nombran un municipio.................... 641
-    de esos, comprobados contra el POLIGONO del Cabildo 631
+  lugares....................................... 1115
+    que nombran un municipio.................... 649
+    de esos, comprobados contra el POLIGONO del Cabildo 639
     y con el punto en el agua: no cae en ningun municipio 10
   solo nombran una zona de varios municipios.... 15
   no declaran municipio......................... 451
@@ -718,14 +726,14 @@ tenerife.es, webtenerife.com, eldia.es y los dos endpoints de Overpass dan
 `000` o `403`. Todo lo de arriba sale de cruzar datos que ya estaban dentro
 del repositorio.
 
-## 6 · Lo que sí queda comprobado sobre los 1107
+## 6 · Lo que sí queda comprobado sobre los 1115
 
 | comprobación | resultado |
 |---|---|
-| Caen dentro de la caja de Tenerife | **1107 de 1107** |
-| Caen en tierra (capa `earth` de OSM) | **1098** de 1107; 9 en el agua a propósito, exentas con su motivo, y **0** que tendrían que estar en tierra (`auditar_en_el_mar.py`) |
-| Ids únicos y con el formato `[a-z0-9-]` | **1107** de 1107 |
-| Tienen `desc` y `cat` en los once idiomas | **1107** de 1107 |
+| Caen dentro de la caja de Tenerife | **1115 de 1115** |
+| Caen en tierra (capa `earth` de OSM) | **1106** de 1115; 9 en el agua a propósito, exentas con su motivo, y **0** que tendrían que estar en tierra (`auditar_en_el_mar.py`) |
+| Ids únicos y con el formato `[a-z0-9-]` | **1115** de 1115 |
+| Tienen `desc` y `cat` en los once idiomas | **1115** de 1115 |
 | Referencias huérfanas desde el planificador | **0** de 161 |
 | Zonas de baño sin orientación | **0** de 99 |
 | `lifeguard` con un valor que no sea true/false/null | **0** |
