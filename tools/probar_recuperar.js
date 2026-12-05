@@ -178,7 +178,7 @@ async function pedirElEnlace() {
   ok('abre el formulario del enlace', await activo(p, 'auth-form-olvido'));
   s = await estado(p);
   ok('con el email que ya estaba escrito', s.emailOlvido === 'ana@ejemplo.org', s.emailOlvido);
-  ok('en la pestaña de entrar, con las pestañas a la vista', s.pestanas === 'flex' && s.pestanaEntrar && !s.login, s);
+  ok('es una pantalla propia: sin pestañas (se sale con «Volver»)', s.pestanas === 'none' && !s.login, s);
   ok('todavia no se ha pedido nada', visto.recover.length === 0, visto.recover);
   await p.click('#auth-olvido-submit');
   ok('dice que lo ha enviado', await conMensaje(p, 'auth-olvido-msg'));

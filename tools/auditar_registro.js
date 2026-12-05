@@ -362,6 +362,9 @@ const ROTULOS_IT = new Set([
   /* y el botón de la contraseña nueva de «He olvidado mi contraseña» (4 de diciembre de 2026, nota 105): como
      «Accedi», el de entrar de esa misma cuenta */
   'Salva la password',
+  /* y dos rótulos de la página de la cuenta (5 de diciembre de 2026, nota 105): la entrada de la bienvenida, que
+     junta los de sus dos pestañas («Accedi» y «Registrati»), y el del ojo de las contraseñas, como «Chiudi» */
+  'Accedi o registrati', 'Mostra la password',
 ]);
 
 /* Los del bulgaro (22 de octubre de 2026): el boton en imperativo («Затвори»,
@@ -462,6 +465,9 @@ const ROTULOS_PL = new Set([
   /* y los tres botones de «He olvidado mi contraseña» (4 de diciembre de 2026, nota 105): como «Zaloguj się»,
      la pestaña de entrar de esa misma cuenta */
   'Wyślij link', 'Wróć do logowania', 'Zapisz hasło',
+  /* y dos rótulos de la página de la cuenta (5 de diciembre de 2026, nota 105): la entrada de la bienvenida, que
+     junta los de sus dos pestañas («Zaloguj się» y «Załóż konto»), y el del ojo de las contraseñas, como «Zamknij» */
+  'Zaloguj się lub załóż konto', 'Pokaż hasło',
 ]);
 /* la voz de quien usa la app («Zaskocz mnie», «Zaprowadź mnie», «Przypomnij mi w
    aplikacji», lo que se escribe al asistente), como «Sorpréndeme» y «Llévame»

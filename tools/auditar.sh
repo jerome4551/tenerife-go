@@ -273,6 +273,15 @@ echo; echo "════════ «He olvidado mi contraseña»: pedir el en
 # la sesion fuera de la barra de direcciones, la contraseña nueva con sus reglas, el enlace caducado, la pagina
 # recargada a medias, los once idiomas y la frase de la politica de privacidad.
 control probar_recuperar.js node tools/probar_recuperar.js "$PUERTO"
+echo; echo "════════ La página de la cuenta: la escena, la hoja y la entrada de la bienvenida ════════"
+# Desde el 5 de diciembre de 2026 (nota 105; Jerome: «la página debe estar más guapa»). La cuenta es una página:
+# arriba la escena, que escribe tools/escena_cuenta.py (aquí se mira que index.html lleva la suya); abajo, la
+# hoja. En el navegador: cada pantalla con su título, sus pestañas y su botón; el dibujo, que cabe y no pisa el
+# nombre en ningún tamaño, tampoco en un iPhone con lo que le tapa el teléfono (la barra de arriba y la raya de
+# abajo) ni, sin conexión, con el cartel de la app encima; la ✕; el ojo de las contraseñas; los once idiomas a
+# 320 px; el contraste; lo que se mueve y lo que no cuando se pide menos movimiento; y la entrada de la bienvenida.
+control escena_cuenta.py python3 tools/escena_cuenta.py --comprobar
+control probar_cuenta.js node tools/probar_cuenta.js "$PUERTO"
 echo; echo "════════ «Organice su día» entero, en los once idiomas, con los tramos calculados ════════"
 # Desde el 13 de octubre de 2026: el tiempo entre paradas era un rotulo fijo
 # («En guagua ~25 min» para cualquier tramo) y varios titulos salian sin traducir.

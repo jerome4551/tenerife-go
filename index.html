@@ -4319,260 +4319,253 @@ window.onunhandledrejection = function(e) {
   }
   .auth-btn.is-logged .auth-dot { opacity: 1; transform: scale(1); }
 
-  /* Modal de auth */
+  /* ══ LA CUENTA, UNA PÁGINA (5 de diciembre de 2026, nota 105) ═════════════════════════════════════════════
+     Jerome, 5-12: «la página debe estar más guapa […] Algo guapo visualmente es importante». La cuenta era una
+     ventana gris encima del mapa. Ahora es una página con dos partes:
+       · arriba, la escena (.auth-escena): el cielo de la bienvenida —el Teide sobre el mar de nubes, la luna
+         baja junto a la última luz—. Es lo único que llama la atención. Ocupa el alto que sobra y, donde sobra
+         poco, el dibujo se encoge con él. La escribe tools/escena_cuenta.py;
+       · abajo, la hoja (.auth-modal) con lo que hay que escribir, callada: campos grandes, rótulos en minúscula
+         y, por pantalla, un solo botón dorado macizo, el de «Comenzar» de la bienvenida.
+     En pantallas anchas (600 px o más) la página es una columna de 440 px en el centro. Lo que se mueve (la luna
+     que sube y las estrellas que aparecen al abrir; después, unas pocas que titilan y las nubes que derivan) solo
+     se mueve si el sistema no pide menos movimiento, y cada cosa en su capa, para que no se repinte lo demás. */
   .auth-modal-backdrop {
-    position: fixed;
-    inset: 0;
-    background: rgba(0,0,0,0.7);
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
-    z-index: 10000;
-    display: none;
-    align-items: center;
-    justify-content: center;
-    padding: 16px;
-    opacity: 0;
-    transition: opacity var(--t-slow) var(--ease-out);
+    position: fixed; inset: 0; z-index: 10000; display: none; align-items: center; justify-content: center;
+    background: #04060B;
   }
-  .auth-modal-backdrop.show { display: flex; opacity: 1; }
-  .auth-modal {
-    background: var(--panel);
-    border: 1px solid var(--border);
-    border-radius: 18px;
-    padding: 22px 20px 20px;
-    width: 100%;
-    max-width: 380px;
-    max-height: calc(100dvh - 32px);
-    overflow-y: auto;
-    box-shadow: var(--shadow-xl);
-    color: var(--text);
-    transform: translateY(20px) scale(0.97);
-    opacity: 0;
-    transition: transform var(--t-slow) var(--ease-emph), opacity var(--t-slow) var(--ease-out);
+  .auth-modal-backdrop.show { display: flex; }
+  /* Lo que tapa el teléfono: arriba, su barra (o la muesca, o la isla); abajo, la raya. En la app instalada la
+     página llega a los dos bordes de la pantalla (viewport-fit=cover): la ✕ y el nombre bajan lo que mide lo de
+     arriba, la escena crece eso mismo, y la hoja acaba por encima de lo de abajo.
+     Y lo que tapa la app: sin conexión, su cartel, arriba del todo y por encima de todo. Lo que mide lo apunta
+     el módulo de la cuenta en --ac-cartel (medirCartel); «lo de arriba» es lo mayor de los dos */
+  .auth-pagina {
+    --ac-arriba: max(env(safe-area-inset-top, 0px), var(--ac-cartel, 0px)); --ac-abajo: env(safe-area-inset-bottom, 0px);
+    position: relative; display: flex; flex-direction: column; width: 100%; height: 100%;
+    overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain;
+    background: #04060B; color: var(--text);
   }
-  .auth-modal-backdrop.show .auth-modal { transform: translateY(0) scale(1); opacity: 1; }
-  .auth-modal-header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    margin-bottom: 16px;
-  }
-  .auth-modal-title {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 1.5rem;
-    font-weight: 600;
-    color: var(--gold-light);
-    letter-spacing: 0.02em;
-  }
+  /* la ✕: arriba a la derecha, y ahí se queda aunque la página se deslice */
   .auth-modal-close {
-    background: rgba(255,255,255,0.05);
-    border: 1px solid rgba(255,255,255,0.1);
-    color: var(--muted);
-    width: 30px;
-    height: 30px;
-    border-radius: 50%;
-    cursor: pointer;
-    font-size: 1.1rem;
-    line-height: 1;
-    transition: all var(--t-normal) var(--ease-out);
+    position: sticky; top: calc(10px + var(--ac-arriba)); z-index: 3; align-self: flex-end; flex: 0 0 44px;
+    width: 44px; height: 44px; margin: calc(10px + var(--ac-arriba)) 10px calc(-54px - var(--ac-arriba)) 0;
+    border-radius: 50%; border: 1px solid rgba(240,236,228,0.22); background: rgba(8,10,16,0.5); color: var(--text);
+    font-family: inherit; font-size: 1.4rem; line-height: 1; cursor: pointer;
+    -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); -webkit-tap-highlight-color: transparent;
+    transition: border-color var(--t-normal) var(--ease-out), background var(--t-normal) var(--ease-out);
   }
-  .auth-modal-close:hover { color: var(--text); border-color: var(--gold); }
 
-  /* Tabs */
+  /* ── la escena ── */
+  /* su fondo: el del cielo por arriba (por si la escena es más alta que el dibujo) y, en los 40 px de abajo, el
+     del pie de las nubes: es lo que se ve por el cristal de la hoja cuando el dibujo, encogido, acaba antes */
+  .auth-escena {
+    --ac-min: 132px;
+    position: relative; flex: 1 0 calc(var(--ac-min) + var(--ac-arriba)); min-height: calc(var(--ac-min) + var(--ac-arriba));
+    overflow: hidden; container-type: size;
+    background: linear-gradient(180deg, #04060B 0, #04060B calc(100% - 40px), #0F121B calc(100% - 40px));
+  }
+  /* Las capas del dibujo: 390 × 560 unidades, ancladas abajo y en el centro. --ac-h es el alto de esas 560
+     unidades: el doble del alto de la escena (sin lo que tapa el teléfono por arriba), entre 250 y 560 px, y sin
+     que el dibujo pase del ancho de la escena (143,5 cqw son 560 unidades cuando 390 ocupan todo el ancho). Así
+     el monte cabe debajo del nombre en la escena más baja (132 px), y en una alta queda a su tamaño, con el
+     cielo encima. Lo que tapa la hoja por abajo (30 px) es siempre el mismo trozo del dibujo. Donde el
+     navegador no sabe medir la escena (cqh: Safari anterior al 16, de 2022), un alto fijo: 270 px, que cabe en
+     esa escena de 132, o 380 en las pantallas altas, donde la escena no baja de 156. Cada SVG ocupa el ancho de
+     la escena, recorta en su caja y solo es tan alto como lo que lleva (--alto, en unidades, se lo pone
+     tools/escena_cuenta.py; el cielo y las estrellas llegan un cuarto más arriba que el dibujo): ninguna capa
+     es más grande que la escena, y casi todas son una franja. */
+  .auth-capa {
+    --ac-h: 270px;
+    position: absolute; left: 0; bottom: calc(30px - var(--ac-h) * 0.0536); width: 100%; height: calc(var(--ac-h) * var(--alto, 700) / 560);
+    display: block; pointer-events: none;
+  }
+  @media (min-height: 821px) { .auth-escena { --ac-min: 156px; } .auth-capa { --ac-h: 380px; } }
+  @supports (height: 1cqh) {
+    .auth-escena { --ac-min: 132px; }
+    .auth-capa { --ac-h: min(clamp(250px, calc(200cqh - 2 * var(--ac-arriba)), 560px), 143.5cqw); }
+  }
+  /* las dos bandas de nubes derivan un 3 % a cada lado: su caja es un 4 % más ancha por cada lado, para que al
+     moverse no dejen ver el borde */
+  .auth-capa.ac-nubes-atras, .auth-capa.ac-nubes-delante { left: -4%; width: 108%; }
+  /* las que titilan van en tantos por ciento de las 390 × 560 unidades: su caja es la de ese dibujo */
+  .auth-capa.ac-titilan { left: 50%; width: calc(var(--ac-h) * 0.6964); height: var(--ac-h); transform: translateX(-50%); }
+  .ac-titilan i {
+    position: absolute; width: calc(0.51% * var(--r, 1)); aspect-ratio: 1; transform: translate(-50%, -50%);
+    border-radius: 50%; background: #fff; opacity: var(--o, .8);
+  }
+  .auth-marca {
+    position: absolute; left: 0; right: 0; top: calc(21px + var(--ac-arriba)); padding-left: 0.44em;
+    text-align: center; white-space: nowrap; font-family: 'Cormorant Garamond', serif; font-weight: 600;
+    font-size: clamp(0.9rem, 4.4vw, 1.1rem); line-height: 1.2; letter-spacing: 0.44em; text-transform: uppercase; color: #E2BD58;
+  }
+  @supports ((-webkit-background-clip: text) or (background-clip: text)) {
+    .auth-marca {
+      background: linear-gradient(180deg, #F8D88A 0%, #D4AF37 62%, #B8912F 100%);
+      -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+    }
+  }
+
+  /* ── la hoja ── */
+  .auth-modal {
+    position: relative; z-index: 1; flex: 0 0 auto; width: 100%; margin-top: -30px;
+    padding: 26px max(22px, calc(50% - 198px)) calc(22px + var(--ac-abajo));
+    border-radius: 30px 30px 0 0; background: linear-gradient(180deg, transparent 0, transparent 30px, #0D1018 30px);
+    box-shadow: 0 -18px 44px rgba(0,0,0,0.5); color: var(--text);
+  }
+  /* su borde de arriba, de cristal: deja ver, desenfocado, el mar de nubes que tapa. Solo esos 30 px: el
+     desenfoque se rehace cada vez que las nubes se mueven, y así cuesta poco */
+  .auth-modal::before {
+    content: ''; position: absolute; z-index: -1; left: 0; right: 0; top: 0; height: 31px; border-radius: 30px 30px 0 0;
+    border-top: 1px solid rgba(245,199,107,0.36); background: linear-gradient(180deg, rgba(20,25,38,0.76) 0, #0D1018 30px);
+    -webkit-backdrop-filter: blur(14px) saturate(1.25); backdrop-filter: blur(14px) saturate(1.25); pointer-events: none;
+  }
+  /* lo que el código esconde con «hidden» se esconde, tenga el display que tenga */
+  .auth-modal [hidden] { display: none !important; }
+  .auth-modal-header { margin: 0 0 6px; text-align: center; }
+  .auth-modal-title {
+    font-family: 'Cormorant Garamond', serif; font-size: 2.1rem; line-height: 1.12; font-weight: 600;
+    letter-spacing: 0.01em; color: var(--gold-light); text-wrap: balance;
+  }
+  .auth-modal[data-vista="olvido"] .auth-modal-title, .auth-modal[data-vista="nueva"] .auth-modal-title { font-size: 1.75rem; }
+  .auth-lema {
+    margin: 0 auto 18px; max-width: 30ch; text-align: center; color: rgba(240,236,228,0.7);
+    font-size: 0.92rem; line-height: 1.45; text-wrap: balance;
+  }
+  /* la frase y la salida de «invitado» son de las dos pantallas de entrar y crear la cuenta */
+  .auth-modal:not([data-vista="login"]):not([data-vista="signup"]) .auth-lema,
+  .auth-modal:not([data-vista="login"]):not([data-vista="signup"]) .auth-invitado { display: none; }
+
+  /* las dos pestañas: un interruptor */
   .auth-tabs {
-    display: flex;
-    gap: 2px;
-    background: rgba(255,255,255,0.04);
-    border-radius: 10px;
-    padding: 3px;
-    margin-bottom: 18px;
+    display: flex; padding: 4px; margin-bottom: 20px; border-radius: 999px;
+    background: rgba(255,255,255,0.045); border: 1px solid rgba(255,255,255,0.07);
   }
   .auth-tab {
-    flex: 1;
-    background: transparent;
-    border: none;
-    color: var(--muted);
-    padding: 9px 6px;
-    font-size: 0.75rem;
-    font-weight: 500;
-    border-radius: 8px;
-    cursor: pointer;
-    transition: all var(--t-normal) var(--ease-out);
-    letter-spacing: 0.02em;
+    flex: 1 1 0; min-width: 0; min-height: 44px; padding: 8px 6px; border: 0; border-radius: 999px; background: transparent;
+    color: rgba(240,236,228,0.7); font-family: inherit; font-size: 0.86rem; font-weight: 500; line-height: 1.2; cursor: pointer;
+    transition: color var(--t-normal) var(--ease-out), background var(--t-normal) var(--ease-out);
+    -webkit-tap-highlight-color: transparent;
   }
-  .auth-tab.active {
-    background: var(--gold);
-    color: #0F1117;
-  }
-  .auth-tab:not(.active):hover { color: var(--text); }
+  .auth-tab.active { background: rgba(212,175,55,0.16); color: var(--gold-light); box-shadow: inset 0 0 0 1px rgba(212,175,55,0.42); }
 
-  /* Formulario */
+  /* los formularios */
   .auth-form { display: none; }
   .auth-form.active { display: block; }
-  .auth-field {
-    margin-bottom: 14px;
-  }
-  .auth-field label {
-    display: block;
-    font-size: 0.7rem;
-    color: var(--muted);
-    margin-bottom: 5px;
-    letter-spacing: 0.05em;
-    text-transform: uppercase;
-  }
+  .auth-field { position: relative; margin-bottom: 14px; }
+  .auth-field label { display: block; margin-bottom: 7px; font-size: 0.84rem; font-weight: 500; line-height: 1.3; color: rgba(240,236,228,0.78); }
   .auth-field input {
-    width: 100%;
-    background: rgba(255,255,255,0.05);
-    border: 1px solid rgba(255,255,255,0.1);
-    color: var(--text);
-    padding: 11px 14px;
-    border-radius: 10px;
-    font-size: var(--letra-caja);
-    font-family: inherit;
-    transition: border-color var(--t-normal) var(--ease-out), background var(--t-normal) var(--ease-out);
-    -webkit-appearance: none;
-    appearance: none;
+    width: 100%; height: 52px; padding: 0 16px; border-radius: 14px; border: 1px solid rgba(240,236,228,0.16);
+    background: rgba(255,255,255,0.045); color: var(--text); font-family: inherit; font-size: var(--letra-caja);
+    transition: border-color var(--t-normal) var(--ease-out), background var(--t-normal) var(--ease-out), box-shadow var(--t-normal) var(--ease-out);
+    -webkit-appearance: none; appearance: none;
   }
-  .auth-field input:focus {
-    outline: none;
-    border-color: var(--gold);
-    background: rgba(255,255,255,0.07);
-    box-shadow: var(--shadow-glow);
-  }
+  .auth-field input::placeholder { color: rgba(240,236,228,0.5); }
+  /* el foco se marca en la propia caja (como el buscador): el aro de la regla general sobra */
+  .auth-field input:focus-visible { outline: none !important; }
+  .auth-field input:focus { border-color: var(--gold); background: rgba(255,255,255,0.07); box-shadow: 0 0 0 3px rgba(212,175,55,0.3); }
   .auth-field input:disabled { opacity: 0.5; cursor: not-allowed; }
-
-  /* Botones acción */
-  .auth-submit {
-    width: 100%;
-    background: var(--gold);
-    color: #0F1117;
-    border: none;
-    padding: 12px;
-    border-radius: 10px;
-    font-size: 0.9rem;
-    font-weight: 600;
-    cursor: pointer;
-    transition: all var(--t-normal) var(--ease-out);
-    letter-spacing: 0.03em;
-    margin-top: 4px;
+  /* lo que rellena el navegador (contraseñas guardadas) llega con su fondo claro: aquí, el de la hoja. Cada
+     nombre en su regla: un navegador que no conoce uno de los dos tira la regla entera */
+  .auth-field input:-webkit-autofill { -webkit-text-fill-color: var(--text); caret-color: var(--text); box-shadow: 0 0 0 1000px #181C26 inset; }
+  .auth-field input:-webkit-autofill:focus { box-shadow: 0 0 0 1000px #1C212C inset, 0 0 0 3px rgba(212,175,55,0.3); }
+  .auth-field input:autofill { -webkit-text-fill-color: var(--text); caret-color: var(--text); box-shadow: 0 0 0 1000px #181C26 inset; }
+  .auth-field input:autofill:focus { box-shadow: 0 0 0 1000px #1C212C inset, 0 0 0 3px rgba(212,175,55,0.3); }
+  /* Edge pone su propio ojo en las contraseñas: con el de la página basta */
+  .auth-field input::-ms-reveal, .auth-field input::-ms-clear { display: none; }
+  /* el ojo de las contraseñas */
+  .auth-field.con-ojo input { padding-right: 54px; }
+  .auth-ojo {
+    position: absolute; right: 4px; bottom: 4px; width: 44px; height: 44px; display: grid; place-items: center;
+    border: 0; border-radius: 12px; background: none; color: rgba(240,236,228,0.62); cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
   }
-  .auth-submit:hover:not(:disabled) { background: var(--gold-light); transform: translateY(-1px); }
-  .auth-submit:active:not(:disabled) { transform: translateY(0); }
-  .auth-submit:disabled { opacity: 0.5; cursor: not-allowed; }
+  .auth-ojo[aria-pressed="true"] { color: var(--gold-light); }
+  .auth-ojo[aria-pressed="true"] .auth-ojo-raya { display: none; }
+  .auth-field input:disabled + .auth-ojo { display: none; }
 
-  /* Guest panel */
+  /* el botón de cada pantalla: el de «Comenzar» */
+  .auth-submit, .auth-guest-btn {
+    width: 100%; min-height: 54px; margin-top: 8px; padding: 13px 20px; border-radius: 999px;
+    border: 1px solid rgba(245,199,107,0.9); background: linear-gradient(180deg, #e9c458 0%, #D4AF37 55%, #b8912f 100%);
+    color: #171106; font-family: inherit; font-weight: 700; font-size: 0.88rem; line-height: 1.3; letter-spacing: 0.16em;
+    text-transform: uppercase; text-wrap: balance; cursor: pointer;
+    box-shadow: 0 6px 22px rgba(212,175,55,0.26), inset 0 1px 0 rgba(255,255,255,0.45);
+    transition: transform 0.16s ease, filter 0.2s ease; -webkit-tap-highlight-color: transparent;
+  }
+  .auth-submit:active:not(:disabled), .auth-guest-btn:active { transform: scale(0.98); }
+  .auth-submit:disabled { opacity: 0.6; cursor: not-allowed; }
+
+  /* los enlaces: «¿Ha olvidado su contraseña?», junto a la contraseña; «Volver a iniciar sesión»; y la salida de
+     «invitado», al pie. De 44 px de alto, para el dedo */
+  .auth-olvido-btn {
+    display: block; width: fit-content; max-width: 100%; min-height: 44px; margin: -6px 0 0 auto; padding: 8px 2px;
+    border: 0; background: none; color: var(--gold-light); font-family: inherit; font-size: 0.88rem; line-height: 1.3;
+    text-align: right; cursor: pointer; -webkit-tap-highlight-color: transparent;
+  }
+  #auth-olvido-volver, #auth-invitado-volver { margin: 10px auto 0; text-align: center; }
+  .auth-invitado {
+    display: block; width: 100%; min-height: 44px; margin: 12px 0 -6px; padding: 8px; border: 0; background: none;
+    color: rgba(240,236,228,0.7); font-family: inherit; font-size: 0.88rem; line-height: 1.3; text-align: center;
+    text-decoration: underline; text-decoration-color: rgba(240,236,228,0.32); text-underline-offset: 4px; cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
   .auth-guest-hint {
-    color: var(--muted);
-    font-size: 0.85rem;
-    line-height: 1.5;
-    margin-bottom: 16px;
-    text-align: center;
+    margin: 0 auto 18px; max-width: 34ch; text-align: center; color: rgba(240,236,228,0.72);
+    font-size: 0.92rem; line-height: 1.5; text-wrap: balance;
   }
-  .auth-guest-btn {
-    width: 100%;
-    background: transparent;
-    color: var(--text);
-    border: 1px solid var(--border);
-    padding: 12px;
-    border-radius: 10px;
-    font-size: 0.9rem;
-    cursor: pointer;
-    transition: all var(--t-normal) var(--ease-out);
-    font-weight: 500;
-  }
-  .auth-guest-btn:hover { border-color: var(--gold); color: var(--gold-light); }
-  /* «Activar notificaciones»: con la sesion iniciada y, desde el 21 de
-     octubre de 2026, tambien en «Continuar como invitado» */
-  .auth-push-btn {
-    width: 100%; margin-top: 12px; padding: 12px; border: none; border-radius: 10px;
-    background: #D4AF37; color: #1a1a1a; font-weight: 600; cursor: pointer; font-family: inherit;
-  }
-  .auth-push-msg { margin-top: 8px; font-size: 13px; text-align: center; opacity: .9; color: #F5C76B; }
 
-  /* Mensajes (éxito/error) */
-  .auth-msg {
-    padding: 10px 12px;
-    border-radius: 8px;
-    font-size: 0.8rem;
-    line-height: 1.4;
-    margin-top: 12px;
-    display: none;
-  }
+  /* los mensajes */
+  .auth-msg { display: none; margin-top: 14px; padding: 12px 14px; border-radius: 14px; font-size: 0.86rem; line-height: 1.45; }
   .auth-msg.show { display: block; }
-  .auth-msg.error {
-    background: rgba(248,113,113,0.1);
-    border: 1px solid rgba(248,113,113,0.3);
-    color: #fca5a5;
-  }
-  .auth-msg.success {
-    background: rgba(74,222,128,0.1);
-    border: 1px solid rgba(74,222,128,0.3);
-    color: #86efac;
-  }
-
-  /* Panel cuando ya está logado */
-  .auth-logged {
-    text-align: center;
-    padding: 8px 0 4px;
-  }
-  .auth-logged-email {
-    color: var(--text);
-    font-weight: 500;
-    margin: 6px 0 4px;
-    word-break: break-all;
-  }
-  .auth-logged-label {
-    color: var(--muted);
-    font-size: 0.7rem;
-    letter-spacing: 0.05em;
-    text-transform: uppercase;
-  }
-  .auth-sync-status {
-    margin: 16px 0;
-    padding: 11px 12px;
-    border-radius: 10px;
-    background: rgba(74,222,128,0.08);
-    border: 1px solid rgba(74,222,128,0.25);
-    color: #86efac;
-    font-size: 0.78rem;
-    text-align: center;
-  }
-  .auth-logout-btn {
-    width: 100%;
-    background: rgba(248,113,113,0.1);
-    border: 1px solid rgba(248,113,113,0.3);
-    color: #fca5a5;
-    padding: 11px;
-    border-radius: 10px;
-    cursor: pointer;
-    font-size: 0.85rem;
-    font-weight: 500;
-    transition: all var(--t-normal) var(--ease-out);
-  }
-  .auth-logout-btn:hover { background: rgba(248,113,113,0.18); color: #fecaca; }
-  /* Eliminar la cuenta: discreto, y con la confirmacion dentro de la propia
-     ventana (traducida; el confirm() del navegador saldria en su idioma) */
-  /* «¿Ha olvidado su contraseña?» y «Volver a iniciar sesión» (4 de diciembre de 2026, nota 105): un enlace
-     debajo del boton, no otro boton; 44 px de alto, para el dedo. Y el email de la cuenta a la que se le
-     pone la contraseña nueva. */
-  .auth-olvido-btn { display: block; width: 100%; min-height: 44px; margin-top: 6px; background: none; border: none;
-    color: var(--gold-light); font-size: 0.85rem; text-decoration: underline; cursor: pointer; padding: 8px 6px;
-    font-family: inherit; }
-  .auth-olvido-btn:hover { color: var(--gold); }
-  .auth-nueva-email { text-align: center; margin: -6px 0 14px; word-break: break-all; }
-  .auth-borrar-btn { width: 100%; margin-top: 10px; background: none; border: none;
-    color: rgba(252,165,165,0.75); font-size: 0.78rem; text-decoration: underline;
-    cursor: pointer; padding: 6px; font-family: inherit; }
-  .auth-borrar-confirm { margin-top: 10px; padding: 12px; border-radius: 10px;
-    background: rgba(248,113,113,0.08); border: 1px solid rgba(248,113,113,0.3); }
-  .auth-borrar-confirm[hidden] { display: none; }
-  .auth-borrar-confirm p { margin: 0 0 10px; font-size: 0.82rem; line-height: 1.4; color: #fecaca; }
-  .auth-borrar-si { width: 100%; padding: 10px; border-radius: 9px; border: none; cursor: pointer;
-    background: #dc2626; color: #fff; font-weight: 600; font-size: 0.85rem; font-family: inherit; }
-  .auth-borrar-no { width: 100%; margin-top: 8px; padding: 9px; border-radius: 9px; cursor: pointer;
-    background: none; border: 1px solid rgba(255,255,255,0.25); color: rgba(255,255,255,0.85);
-    font-size: 0.82rem; font-family: inherit; }
+  .auth-msg.error { background: rgba(248,113,113,0.1); border: 1px solid rgba(248,113,113,0.32); color: #fca5a5; }
+  .auth-msg.success { background: rgba(74,222,128,0.1); border: 1px solid rgba(74,222,128,0.3); color: #86efac; }
   .auth-msg a { color: inherit; font-weight: 600; }
+
+  /* con la sesión iniciada */
+  .auth-logged { text-align: center; padding-top: 2px; }
+  .auth-logged-label { margin-bottom: 8px; color: rgba(240,236,228,0.7); font-size: 0.86rem; line-height: 1.3; }
+  .auth-logged-email {
+    width: fit-content; max-width: 100%; margin: 0 auto 16px; padding: 7px 16px; border-radius: 999px;
+    background: rgba(212,175,55,0.1); border: 1px solid rgba(212,175,55,0.3); color: var(--gold-light);
+    font-size: 0.92rem; font-weight: 500; line-height: 1.3; text-align: center; overflow-wrap: anywhere;
+  }
+  .auth-logged-email:empty { display: none; }
+  .auth-nueva-email { margin: -4px auto 18px; }
+  .auth-sync-status {
+    margin: 0 0 6px; padding: 11px 14px; border-radius: 14px; background: rgba(74,222,128,0.08);
+    border: 1px solid rgba(74,222,128,0.25); color: #86efac; font-size: 0.86rem; line-height: 1.4; text-align: center;
+  }
+  /* «Activar notificaciones» (con la sesión iniciada y, desde el 21 de octubre de 2026, también en «Continuar
+     como invitado»), «Cerrar sesión» y «Administrador»: píldoras de contorno */
+  .auth-push-btn, .auth-logout-btn, .auth-admin-btn {
+    width: 100%; min-height: 50px; margin-top: 12px; padding: 12px 16px; border-radius: 999px; font-family: inherit;
+    font-size: 0.92rem; font-weight: 500; line-height: 1.3; cursor: pointer;
+    transition: border-color var(--t-normal) var(--ease-out), background var(--t-normal) var(--ease-out);
+    -webkit-tap-highlight-color: transparent;
+  }
+  .auth-push-btn { background: rgba(212,175,55,0.08); border: 1px solid rgba(212,175,55,0.55); color: var(--gold-light); }
+  .auth-push-btn:disabled { opacity: 0.55; cursor: not-allowed; }
+  .auth-push-msg { margin-top: 8px; font-size: 13px; line-height: 1.4; text-align: center; color: #F5C76B; }
+  .auth-push-msg:empty { display: none; }
+  .auth-logout-btn, .auth-admin-btn { background: rgba(255,255,255,0.03); border: 1px solid rgba(240,236,228,0.24); color: var(--text); }
+  /* Eliminar la cuenta: discreto, al final, y con la confirmación dentro de la propia página (traducida; el
+     confirm() del navegador saldría en su idioma) */
+  .auth-borrar-btn {
+    display: block; width: 100%; min-height: 44px; margin-top: 8px; padding: 8px; border: 0; background: none;
+    color: rgba(240,236,228,0.66); font-family: inherit; font-size: 0.84rem; line-height: 1.3; text-decoration: underline;
+    text-decoration-color: rgba(240,236,228,0.3); text-underline-offset: 3px; cursor: pointer;
+  }
+  .auth-borrar-confirm { margin-top: 12px; padding: 14px; border-radius: 16px; background: rgba(248,113,113,0.08); border: 1px solid rgba(248,113,113,0.3); }
+  .auth-borrar-confirm p { margin: 0 0 12px; font-size: 0.86rem; line-height: 1.45; color: #fecaca; }
+  .auth-borrar-si {
+    width: 100%; min-height: 46px; padding: 10px 14px; border-radius: 999px; border: 0; cursor: pointer;
+    background: #dc2626; color: #fff; font-weight: 600; font-size: 0.88rem; line-height: 1.3; font-family: inherit;
+  }
+  .auth-borrar-no {
+    width: 100%; min-height: 46px; margin-top: 8px; padding: 10px 14px; border-radius: 999px; cursor: pointer; background: none;
+    border: 1px solid rgba(255,255,255,0.28); color: rgba(255,255,255,0.9); font-size: 0.86rem; line-height: 1.3; font-family: inherit;
+  }
 
   /* Spinner */
   .auth-spinner {
@@ -4588,12 +4581,62 @@ window.onunhandledrejection = function(e) {
   }
   @keyframes auth-spin { to { transform: rotate(360deg); } }
 
-  /* Móvil: ajustes */
-  @media (max-width: 500px) {
-    .auth-modal { padding: 18px 16px 16px; }
-    .auth-modal-title { font-size: 1.3rem; }
-    .auth-tab { font-size: 0.7rem; padding: 8px 4px; }
+  /* con el ratón encima. Solo donde hay ratón: en un móvil, lo último que se tocó se queda «con el ratón encima»,
+     y al cambiar de pantalla lo heredaba lo que caía debajo del dedo */
+  @media (hover: hover) {
+    .auth-modal-close:hover { border-color: var(--gold); background: rgba(8,10,16,0.72); }
+    .auth-tab:not(.active):hover, .auth-invitado:hover { color: var(--text); }
+    .auth-submit:hover:not(:disabled), .auth-guest-btn:hover { filter: brightness(1.06); }
+    .auth-olvido-btn:hover { text-decoration: underline; text-underline-offset: 3px; }
+    .auth-push-btn:hover:not(:disabled) { background: rgba(212,175,55,0.16); }
+    .auth-logout-btn:hover, .auth-admin-btn:hover { border-color: rgba(240,236,228,0.5); background: rgba(255,255,255,0.06); }
+    .auth-borrar-btn:hover { color: #fca5a5; }
   }
+  /* pantallas bajas (un iPhone SE, o Safari con sus barras): todo un poco más junto, para que quepa más */
+  @media (max-height: 700px) {
+    .auth-modal { padding-top: 22px; }
+    .auth-modal-title { font-size: 1.85rem; }
+    .auth-modal[data-vista="olvido"] .auth-modal-title, .auth-modal[data-vista="nueva"] .auth-modal-title { font-size: 1.6rem; }
+    .auth-lema { margin-bottom: 14px; }
+    .auth-tabs { margin-bottom: 16px; }
+    .auth-field { margin-bottom: 12px; }
+  }
+  /* y estrechas */
+  @media (max-width: 350px) {
+    .auth-modal { padding-left: 18px; padding-right: 18px; }
+  }
+  /* pantallas anchas: la página es una columna en el centro, con lo de detrás oscurecido. Queda a 24 px de los
+     bordes de la pantalla, o a lo que el aparato tape si es más: ahí no le tapa nada. Sin conexión, empieza
+     12 px por debajo del cartel de la app */
+  @media (min-width: 600px) {
+    .auth-modal-backdrop {
+      padding: max(24px, env(safe-area-inset-top, 0px), calc(var(--ac-cartel, 0px) + 12px)) max(24px, env(safe-area-inset-right, 0px)) max(24px, env(safe-area-inset-bottom, 0px)) max(24px, env(safe-area-inset-left, 0px));
+      background: rgba(4,6,11,0.84); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+    }
+    .auth-pagina {
+      --ac-arriba: 0px; --ac-abajo: 0px;
+      width: 440px; max-width: 100%; height: min(880px, 100%); border-radius: 28px;
+      border: 1px solid rgba(212,175,55,0.24); box-shadow: 0 30px 80px rgba(0,0,0,0.7);
+    }
+  }
+  /* lo que se mueve. La entrada (la hoja, las estrellas, la luna y cada pantalla) acaba donde cada cosa está
+     sin ella, y no deja nada puesto al acabar («backwards», no «both»): el navegador suelta la capa en que la
+     movía. Las que no acaban (las que titilan y las nubes) se quedan con la suya */
+  @media (prefers-reduced-motion: no-preference) {
+    .auth-modal-backdrop.show .auth-modal { animation: acHoja 0.5s cubic-bezier(.2,.8,.2,1) backwards; }
+    .auth-modal-backdrop.show .ac-estrellas { animation: acAparece 1.6s ease 0.1s backwards; }
+    .auth-modal-backdrop.show .ac-luna { animation: acLuna 1.4s cubic-bezier(.2,.7,.2,1) 0.1s backwards; }
+    .auth-modal-backdrop.show .ac-titilan i { animation: acTitila 4.4s ease-in-out infinite; }
+    .auth-modal-backdrop.show .ac-nubes-delante { animation: acDeriva 46s ease-in-out infinite alternate; will-change: transform; }
+    .auth-modal-backdrop.show .ac-nubes-atras { animation: acDeriva 72s ease-in-out infinite alternate-reverse; will-change: transform; }
+    .auth-form.active { animation: acVista 0.28s ease backwards; }
+  }
+  @keyframes acHoja { from { transform: translateY(28px); } to { transform: none; } }
+  @keyframes acAparece { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes acLuna { from { transform: translateY(9.5%); opacity: 0; } to { transform: none; opacity: 1; } }
+  @keyframes acTitila { 0%, 100% { opacity: var(--o, .8); } 50% { opacity: .12; } }
+  @keyframes acDeriva { from { transform: translateX(-3%); } to { transform: translateX(3%); } }
+  @keyframes acVista { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 
   /* ═══════════════════════════════════════════════════════════════
      V19 — Añadidos sobre el v18 (sin tocar nada del v18):
@@ -4895,6 +4938,21 @@ window.onunhandledrejection = function(e) {
                   inset 0 1px 0 rgba(255,255,255,0.45);
     }
   }
+
+  /* La entrada a la cuenta, debajo de «Comenzar» (5 de diciembre de 2026, nota 105; Jerome: «podríamos tenerla
+     en la página de inicio para que la gente no lo buscan»). Un enlace, no otro botón: «Comenzar» sigue siendo
+     lo primero, y la app se usa igual sin cuenta. Solo se enseña a quien no ha iniciado sesión (.lista, que
+     pone el módulo de la cuenta cuando lo sabe); hasta entonces su hueco está reservado, y la pantalla no salta
+     cuando aparece. */
+  .v19-w-cuenta {
+    visibility: hidden; margin-top: 12px; min-height: 44px; padding: 10px 16px; border: 0; background: none;
+    color: #F5C76B; font-family: 'DM Sans', sans-serif; font-size: 0.95rem; font-weight: 500; line-height: 1.3;
+    letter-spacing: 0.01em; text-decoration: underline; text-decoration-color: rgba(245,199,107,0.45);
+    text-underline-offset: 5px; cursor: pointer; transition: transform 0.45s ease;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .v19-w-cuenta.lista { visibility: visible; animation: v19RiseIn 0.7s ease 1.6s backwards; }
+  .v19-welcome.hidden .v19-w-cuenta { transform: translateY(10px); }
 
   /* Firma del autor en la pantalla de bienvenida */
   .v19-signature {
@@ -9819,6 +9877,14 @@ Object.assign(UI_TX, {
   "authNuevaGuardar": {"es": "Guardar la contraseña", "en": "Save the password", "fr": "Enregistrer le mot de passe", "de": "Passwort speichern", "it": "Salva la password", "nl": "Wachtwoord opslaan", "zh": "保存密码", "zht": "儲存密碼", "bg": "Запазване на паролата", "pl": "Zapisz hasło", "ro": "Salvați parola"},
   "authNuevaHecho": {"es": "Contraseña cambiada. Ya ha iniciado sesión.", "en": "Password changed. You are now logged in.", "fr": "Mot de passe modifié. Votre session est ouverte.", "de": "Passwort geändert. Sie sind jetzt angemeldet.", "it": "Password cambiata. Ora ha effettuato l’accesso.", "nl": "Wachtwoord gewijzigd. U bent nu ingelogd.", "zh": "密码已更改。您现已登录。", "zht": "密碼已變更。您現已登入。", "bg": "Паролата е сменена. Вече сте влезли в акаунта си.", "pl": "Hasło zostało zmienione. Można już korzystać z konta.", "ro": "Parola a fost schimbată. V-ați conectat."},
   "authNuevaIgual": {"es": "La contraseña nueva tiene que ser distinta de la anterior.", "en": "The new password must be different from the old one.", "fr": "Le nouveau mot de passe doit être différent de l’ancien.", "de": "Das neue Passwort muss sich vom alten unterscheiden.", "it": "La nuova password deve essere diversa dalla precedente.", "nl": "Het nieuwe wachtwoord moet anders zijn dan het oude.", "zh": "新密码必须与旧密码不同。", "zht": "新密碼必須與舊密碼不同。", "bg": "Новата парола трябва да е различна от старата.", "pl": "Nowe hasło musi być inne niż poprzednie.", "ro": "Parola nouă trebuie să fie diferită de cea veche."}
+});
+/* La página de la cuenta (5 de diciembre de 2026, nota 105): la frase de la hoja, la entrada de la bienvenida
+   («Iniciar sesión o crear cuenta») y el rótulo del ojo de las contraseñas, que es un botón de dos estados
+   (aria-pressed): dice siempre lo mismo. */
+Object.assign(UI_TX, {
+  "authLema": {"es": "Guarde sus favoritos y téngalos en todos sus dispositivos.", "en": "Save your favourites and have them on all your devices.", "fr": "Enregistrez vos favoris et retrouvez-les sur tous vos appareils.", "de": "Speichern Sie Ihre Favoriten und nutzen Sie sie auf allen Ihren Geräten.", "it": "Salvi i Suoi preferiti per averli su tutti i Suoi dispositivi.", "nl": "Bewaar uw favorieten en gebruik ze op al uw apparaten.", "zh": "保存您的收藏，并在您的所有设备上使用。", "zht": "儲存您的收藏，並在您的所有裝置上使用。", "bg": "Запазете любимите си и ги ползвайте на всичките си устройства.", "pl": "Ulubione można zapisać i mieć na wszystkich swoich urządzeniach.", "ro": "Salvați-vă favoritele și le veți avea pe toate dispozitivele dumneavoastră."},
+  "bienvenidaCuenta": {"es": "Iniciar sesión o crear cuenta", "en": "Log in or sign up", "fr": "Se connecter ou créer un compte", "de": "Anmelden oder registrieren", "it": "Accedi o registrati", "nl": "Inloggen of registreren", "zh": "登录或注册", "zht": "登入或註冊", "bg": "Вход или регистрация", "pl": "Zaloguj się lub załóż konto", "ro": "Conectare sau creare cont"},
+  "authVerContrasena": {"es": "Mostrar la contraseña", "en": "Show password", "fr": "Afficher le mot de passe", "de": "Passwort anzeigen", "it": "Mostra la password", "nl": "Wachtwoord tonen", "zh": "显示密码", "zht": "顯示密碼", "bg": "Показване на паролата", "pl": "Pokaż hasło", "ro": "Afișați parola"}
 });
 /* Borrar la cuenta desde la app (Google Play lo exige: LANZAMIENTO-PLAY.md
    1.2, 16 de octubre de 2026). cuentaBorrarBtn y cuentaBorrarPagina los
@@ -23696,17 +23762,33 @@ window.addEventListener('hashchange', () => {
      Se inserta al final del body para evitar conflictos con z-index.
      ════════════════════════════════════════════════════════════════════ -->
 <div class="auth-modal-backdrop" id="auth-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="auth-modal-title">
-  <div class="auth-modal" role="document">
+  <!-- La cuenta es una página (5 de diciembre de 2026, nota 105): la ✕, que se queda arriba aunque la página se
+       deslice; la escena; y la hoja con los formularios. -->
+  <div class="auth-pagina" id="auth-pagina">
+    <button type="button" class="auth-modal-close" id="auth-modal-close" data-tx-aria="ariaCerrar" aria-label="Cerrar">×</button>
+    <!-- LA ESCENA: la escribe tools/escena_cuenta.py. No se edita a mano: se cambia allí y se vuelve a pasar. -->
+    <div class="auth-escena" id="auth-escena" aria-hidden="true">
+      <svg class="auth-capa ac-fondo" viewBox="0 -140 390 700" preserveAspectRatio="xMidYMax meet" style="--alto:700" focusable="false"><defs><linearGradient id="ac-cielo" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="560"><stop offset="0" stop-color="#04060B"/><stop offset=".55" stop-color="#0A0F1E"/><stop offset=".84" stop-color="#171B33"/><stop offset="1" stop-color="#2B2333"/></linearGradient><radialGradient id="ac-luz" gradientUnits="userSpaceOnUse" cx="58" cy="508" r="210"><stop offset="0" stop-color="#FFB45A" stop-opacity=".66"/><stop offset=".34" stop-color="#FF9E3D" stop-opacity=".24"/><stop offset="1" stop-color="#FF9E3D" stop-opacity="0"/></radialGradient></defs><rect x="-500" y="-600" width="1390" height="1160" fill="url(#ac-cielo)"/><rect x="-160" y="290" width="440" height="270" fill="url(#ac-luz)"/></svg>
+      <svg class="auth-capa ac-estrellas" viewBox="0 -140 390 700" preserveAspectRatio="xMidYMax meet" style="--alto:700" focusable="false"><defs><pattern id="ac-campo" patternUnits="userSpaceOnUse" width="390" height="470"><circle cx="106.4" cy="307.9" r="0.55" fill="#DCE6FF" opacity=".52"/><circle cx="231.5" cy="188.7" r="0.5" fill="#FFFFFF" opacity=".47"/><circle cx="233.3" cy="388.6" r="0.7" fill="#F3EBDD" opacity=".52"/><circle cx="324.5" cy="361.9" r="0.9" fill="#FFFFFF" opacity=".58"/><circle cx="181.4" cy="383.7" r="0.7" fill="#FFFFFF" opacity=".65"/><circle cx="221.8" cy="371.6" r="0.9" fill="#F5C76B" opacity=".80"/><circle cx="44.2" cy="26" r="0.55" fill="#FFFFFF" opacity=".69"/><circle cx="144" cy="148" r="0.9" fill="#DCE6FF" opacity=".77"/><circle cx="72.2" cy="137" r="0.8" fill="#F3EBDD" opacity=".53"/><circle cx="381.9" cy="109.9" r="0.8" fill="#FFFFFF" opacity=".93"/><circle cx="84.2" cy="46.1" r="1.2" fill="#DCE6FF" opacity=".57"/><circle cx="273.4" cy="143.7" r="0.65" fill="#FFFFFF" opacity=".66"/><circle cx="163" cy="352.1" r="0.65" fill="#F5C76B" opacity=".47"/><circle cx="132.3" cy="32" r="0.8" fill="#FFFFFF" opacity=".57"/><circle cx="339.6" cy="344.5" r="0.8" fill="#DCE6FF" opacity=".50"/><circle cx="85.4" cy="122.1" r="0.55" fill="#FFFFFF" opacity=".75"/><circle cx="35" cy="222.1" r="0.9" fill="#FFFFFF" opacity=".90"/><circle cx="59.1" cy="249.6" r="0.6" fill="#DCE6FF" opacity=".61"/><circle cx="98.7" cy="415.6" r="0.9" fill="#F5C76B" opacity=".59"/><circle cx="337.2" cy="268.2" r="0.8" fill="#F3EBDD" opacity=".67"/><circle cx="243.4" cy="198.3" r="0.6" fill="#DCE6FF" opacity=".50"/><circle cx="53.2" cy="279.8" r="0.7" fill="#F3EBDD" opacity=".46"/><circle cx="260.3" cy="275.5" r="0.6" fill="#DCE6FF" opacity=".80"/><circle cx="12.4" cy="272" r="1.2" fill="#F5C76B" opacity=".37"/><circle cx="176.5" cy="27.7" r="0.55" fill="#FFFFFF" opacity=".91"/><circle cx="61.3" cy="192.5" r="1.2" fill="#F3EBDD" opacity=".44"/><circle cx="282.3" cy="110.7" r="0.7" fill="#FFFFFF" opacity=".54"/><circle cx="142.3" cy="25.2" r="1" fill="#FFFFFF" opacity=".40"/><circle cx="136.1" cy="249" r="0.7" fill="#F5C76B" opacity=".93"/><circle cx="198.9" cy="433.9" r="0.8" fill="#FFFFFF" opacity=".84"/><circle cx="342.3" cy="19.5" r="0.7" fill="#DCE6FF" opacity=".89"/><circle cx="98.1" cy="226.6" r="0.55" fill="#F5C76B" opacity=".74"/><circle cx="62.2" cy="48.7" r="0.6" fill="#FFFFFF" opacity=".40"/><circle cx="64.5" cy="381.2" r="0.6" fill="#FFFFFF" opacity=".70"/><circle cx="172.4" cy="418.1" r="0.9" fill="#FFFFFF" opacity=".56"/><circle cx="213" cy="269.8" r="0.8" fill="#FFFFFF" opacity=".60"/><circle cx="112.6" cy="242.7" r="0.5" fill="#FFFFFF" opacity=".45"/><circle cx="183.8" cy="378" r="0.8" fill="#FFFFFF" opacity=".60"/><circle cx="24.3" cy="143.2" r="0.8" fill="#FFFFFF" opacity=".59"/><circle cx="306.6" cy="14.5" r="1.2" fill="#FFFFFF" opacity=".66"/><circle cx="217.3" cy="260.5" r="0.9" fill="#DCE6FF" opacity=".81"/><circle cx="128.8" cy="84.3" r="0.7" fill="#FFFFFF" opacity=".65"/><circle cx="17.8" cy="267.6" r="1.2" fill="#FFFFFF" opacity=".41"/><circle cx="162" cy="400.8" r="0.55" fill="#DCE6FF" opacity=".81"/><circle cx="312.4" cy="215.5" r="1.2" fill="#F3EBDD" opacity=".81"/><circle cx="221.9" cy="432.7" r="1.2" fill="#FFFFFF" opacity=".85"/><circle cx="305.5" cy="164.6" r="0.9" fill="#FFFFFF" opacity=".77"/><circle cx="196.8" cy="75.6" r="0.5" fill="#FFFFFF" opacity=".71"/><circle cx="155" cy="386.9" r="1.2" fill="#F5C76B" opacity=".35"/><circle cx="151.5" cy="452.8" r="1.2" fill="#F5C76B" opacity=".64"/><circle cx="31.5" cy="152" r="0.55" fill="#FFFFFF" opacity=".38"/><circle cx="112.8" cy="349" r="0.9" fill="#FFFFFF" opacity=".46"/><circle cx="199.3" cy="244.3" r="0.65" fill="#FFFFFF" opacity=".49"/><circle cx="149.1" cy="109.4" r="0.55" fill="#FFFFFF" opacity=".60"/><circle cx="175.4" cy="353.9" r="0.65" fill="#FFFFFF" opacity=".74"/><circle cx="14.4" cy="193.6" r="0.9" fill="#FFFFFF" opacity=".36"/><circle cx="297.9" cy="455.6" r="1.2" fill="#DCE6FF" opacity=".72"/><circle cx="104.5" cy="219.5" r="0.9" fill="#FFFFFF" opacity=".54"/><circle cx="384.5" cy="9.9" r="0.8" fill="#FFFFFF" opacity=".50"/><circle cx="69.1" cy="94.6" r="0.9" fill="#FFFFFF" opacity=".57"/><circle cx="216.9" cy="91.9" r="0.7" fill="#F3EBDD" opacity=".94"/><circle cx="5.5" cy="141" r="0.5" fill="#FFFFFF" opacity=".58"/><circle cx="135.4" cy="355.1" r="0.55" fill="#F5C76B" opacity=".95"/><circle cx="82.3" cy="141.8" r="1" fill="#FFFFFF" opacity=".94"/><circle cx="240.4" cy="60.5" r="0.5" fill="#FFFFFF" opacity=".86"/><circle cx="279.9" cy="216.3" r="0.55" fill="#FFFFFF" opacity=".53"/><circle cx="189.7" cy="194.3" r="0.9" fill="#F3EBDD" opacity=".57"/><circle cx="315.1" cy="186.2" r="0.7" fill="#F5C76B" opacity=".77"/><circle cx="308.5" cy="250.2" r="0.6" fill="#F5C76B" opacity=".45"/><circle cx="57.5" cy="192.8" r="0.9" fill="#FFFFFF" opacity=".92"/><circle cx="300.5" cy="213.6" r="1" fill="#F5C76B" opacity=".93"/><circle cx="75.4" cy="279.7" r="1.2" fill="#F5C76B" opacity=".45"/><circle cx="329.8" cy="17.4" r="0.55" fill="#F3EBDD" opacity=".78"/><circle cx="201.7" cy="446.9" r="0.6" fill="#F3EBDD" opacity=".75"/><circle cx="128.5" cy="81.1" r="0.6" fill="#FFFFFF" opacity=".45"/><circle cx="227.1" cy="295.1" r="1.2" fill="#F3EBDD" opacity=".80"/><circle cx="253.8" cy="401.1" r="0.6" fill="#DCE6FF" opacity=".61"/><circle cx="344.2" cy="366.1" r="1.2" fill="#FFFFFF" opacity=".61"/><circle cx="266.8" cy="357.1" r="0.5" fill="#F3EBDD" opacity=".42"/><circle cx="286.9" cy="67.2" r="0.55" fill="#DCE6FF" opacity=".70"/><circle cx="220.3" cy="260.4" r="0.7" fill="#FFFFFF" opacity=".86"/><circle cx="231.6" cy="130.2" r="0.65" fill="#F5C76B" opacity=".40"/><circle cx="190.8" cy="445.6" r="0.5" fill="#DCE6FF" opacity=".61"/><circle cx="322.7" cy="157.2" r="0.55" fill="#FFFFFF" opacity=".60"/><circle cx="53.8" cy="177.4" r="0.9" fill="#F3EBDD" opacity=".86"/><circle cx="230.1" cy="378.7" r="0.65" fill="#FFFFFF" opacity=".85"/><circle cx="285" cy="118.4" r="0.8" fill="#F5C76B" opacity=".91"/><circle cx="123.7" cy="232.2" r="0.65" fill="#FFFFFF" opacity=".51"/></pattern><linearGradient id="ac-horizonte" gradientUnits="userSpaceOnUse" x1="0" y1="340" x2="0" y2="470"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#000"/></linearGradient><mask id="ac-apaga" maskUnits="userSpaceOnUse" x="-500" y="-470" width="1390" height="940"><rect x="-500" y="-470" width="1390" height="940" fill="url(#ac-horizonte)"/></mask></defs><rect x="-500" y="-470" width="1390" height="940" fill="url(#ac-campo)" mask="url(#ac-apaga)"/></svg>
+      <div class="auth-capa ac-titilan"><i style="left:10.5%;top:46.8%;--r:1.0;--o:.90;animation-delay:-0.1s"></i><i style="left:30.3%;top:56.8%;--r:0.8;--o:.80;animation-delay:-0.7s"></i><i style="left:43.8%;top:40.4%;--r:1.1;--o:.95;animation-delay:-0.1s"></i><i style="left:57.9%;top:61.1%;--r:0.8;--o:.85;animation-delay:-1s"></i><i style="left:74.1%;top:49.3%;--r:1.0;--o:.90;animation-delay:-3.9s"></i><i style="left:87.4%;top:63.6%;--r:0.9;--o:.80;animation-delay:-4.2s"></i><i style="left:81.5%;top:31.8%;--r:1.1;--o:.90;animation-delay:-0.1s"></i><i style="left:23.6%;top:27.1%;--r:0.9;--o:.85;animation-delay:-1.8s"></i></div>
+      <svg class="auth-capa ac-luna" viewBox="0 372 390 188" preserveAspectRatio="xMidYMax meet" style="--alto:188" focusable="false"><defs><filter id="ac-halo" filterUnits="userSpaceOnUse" x="2" y="378" width="120" height="120"><feGaussianBlur stdDeviation="9"/></filter><mask id="ac-creciente" maskUnits="userSpaceOnUse" x="32" y="408" width="60" height="60"><circle cx="62" cy="438" r="12" fill="#fff"/><circle cx="68" cy="434.2" r="10.8" fill="#000"/></mask></defs><circle cx="62" cy="438" r="19" fill="#F5C76B" opacity=".26" filter="url(#ac-halo)"/><rect x="32" y="408" width="60" height="60" fill="#F7D07A" mask="url(#ac-creciente)"/></svg>
+      <svg class="auth-capa ac-nubes-atras" viewBox="0 460 390 100" preserveAspectRatio="xMidYMax meet" style="--alto:100" focusable="false"><defs><linearGradient id="ac-nube-a" gradientUnits="userSpaceOnUse" x1="0" y1="484" x2="0" y2="524"><stop offset="0" stop-color="#D2B48F" stop-opacity=".6"/><stop offset="1" stop-color="#232A42" stop-opacity=".88"/></linearGradient><filter id="ac-suave-a" filterUnits="userSpaceOnUse" x="-540" y="460" width="1470" height="130"><feGaussianBlur stdDeviation="3.4"/></filter></defs><g fill="url(#ac-nube-a)" filter="url(#ac-suave-a)"><ellipse cx="-520" cy="498.7" rx="77.2" ry="15.8"/><ellipse cx="-429.4" cy="499.1" rx="75.5" ry="15.2"/><ellipse cx="-340.1" cy="499.7" rx="96.1" ry="17.2"/><ellipse cx="-250" cy="499.6" rx="74.6" ry="15.3"/><ellipse cx="-147.4" cy="501.4" rx="77.2" ry="17.7"/><ellipse cx="-54.7" cy="498.3" rx="98.8" ry="17"/><ellipse cx="47.2" cy="498.4" rx="96.3" ry="14.1"/><ellipse cx="133.8" cy="503.2" rx="86.8" ry="16"/><ellipse cx="233.7" cy="504" rx="88.5" ry="18.4"/><ellipse cx="334.4" cy="501.9" rx="83.4" ry="17.5"/><ellipse cx="423.9" cy="498.8" rx="101.5" ry="13.6"/><ellipse cx="522.2" cy="501.5" rx="99.3" ry="16.2"/><ellipse cx="610" cy="503.5" rx="75.2" ry="18.4"/><ellipse cx="701" cy="502" rx="89.5" ry="13.8"/><ellipse cx="790.6" cy="499.3" rx="98.4" ry="13.9"/><ellipse cx="877.2" cy="502.6" rx="90.4" ry="16.1"/></g></svg>
+      <svg class="auth-capa ac-monte" viewBox="0 408 390 152" preserveAspectRatio="xMidYMax meet" style="--alto:152" focusable="false"><defs><linearGradient id="ac-monte" gradientUnits="userSpaceOnUse" x1="0" y1="416" x2="0" y2="560"><stop offset="0" stop-color="#1C2339"/><stop offset="1" stop-color="#0A0E19"/></linearGradient><linearGradient id="ac-monte-luz" gradientUnits="userSpaceOnUse" x1="96" y1="0" x2="262" y2="0"><stop offset="0" stop-color="#FFB45A" stop-opacity=".36"/><stop offset=".42" stop-color="#FFB45A" stop-opacity=".17"/><stop offset=".72" stop-color="#FFB45A" stop-opacity=".05"/><stop offset="1" stop-color="#FFB45A" stop-opacity="0"/></linearGradient><linearGradient id="ac-filo" gradientUnits="userSpaceOnUse" x1="118" y1="487" x2="236" y2="416"><stop offset="0" stop-color="#F5C76B" stop-opacity="0"/><stop offset=".3" stop-color="#F5C76B" stop-opacity=".95"/><stop offset="1" stop-color="#F5C76B" stop-opacity=".22"/></linearGradient></defs><path d="M -70 527 C -30 522, 0 517, 30 511 C 80 500, 118 487, 150 471 C 162 465, 170 460, 178 456.5 C 185 453.5, 192 453.5, 198 450 C 207 444, 215 435, 222 427.5 C 224.5 425, 226.5 424, 228.5 422.8 C 231.5 420.6, 233.5 417.4, 236.5 416.4 C 238.5 415.7, 241.5 415.7, 243.5 416.4 C 246.5 417.4, 248.5 420.6, 251.5 422.8 C 253.5 424, 255.5 425.2, 258 427.5 C 268 438.5, 282 451, 300 463 C 324 478.5, 356 493, 400 505.5 C 440 515, 480 521, 530 526 L 530 600 L -70 600 Z" fill="url(#ac-monte)"/><path d="M -70 527 C -30 522, 0 517, 30 511 C 80 500, 118 487, 150 471 C 162 465, 170 460, 178 456.5 C 185 453.5, 192 453.5, 198 450 C 207 444, 215 435, 222 427.5 C 224.5 425, 226.5 424, 228.5 422.8 C 231.5 420.6, 233.5 417.4, 236.5 416.4 C 238.5 415.7, 241.5 415.7, 243.5 416.4 C 246.5 417.4, 248.5 420.6, 251.5 422.8 C 253.5 424, 255.5 425.2, 258 427.5 C 268 438.5, 282 451, 300 463 C 324 478.5, 356 493, 400 505.5 C 440 515, 480 521, 530 526 L 530 600 L -70 600 Z" fill="url(#ac-monte-luz)"/><path d="M 118 487 C 131 481, 141 475.5, 150 471 C 162 465, 170 460, 178 456.5 C 185 453.5, 192 453.5, 198 450 C 207 444, 215 435, 222 427.5 C 224.5 425, 226.5 424, 228.5 422.8 C 231.5 420.6, 233.5 417.4, 236.5 416.4" fill="none" stroke="url(#ac-filo)" stroke-width="1.3" stroke-linecap="round"/></svg>
+      <svg class="auth-capa ac-nubes-delante" viewBox="0 484 390 76" preserveAspectRatio="xMidYMax meet" style="--alto:76" focusable="false"><defs><linearGradient id="ac-nube-b" gradientUnits="userSpaceOnUse" x1="0" y1="506" x2="0" y2="560"><stop offset="0" stop-color="#9A9DB6" stop-opacity=".72"/><stop offset=".48" stop-color="#1B2134" stop-opacity=".97"/><stop offset="1" stop-color="#0F121B"/></linearGradient><filter id="ac-suave-b" filterUnits="userSpaceOnUse" x="-540" y="460" width="1470" height="130"><feGaussianBlur stdDeviation="3.4"/></filter></defs><g fill="url(#ac-nube-b)" filter="url(#ac-suave-b)"><ellipse cx="-520" cy="535.1" rx="97" ry="22.8"/><ellipse cx="-420.3" cy="534.3" rx="94.4" ry="23"/><ellipse cx="-315.3" cy="529.1" rx="98.5" ry="24.5"/><ellipse cx="-221.5" cy="531.1" rx="112" ry="21.4"/><ellipse cx="-122" cy="533.7" rx="116.4" ry="24.4"/><ellipse cx="-27.1" cy="532.8" rx="96.3" ry="25"/><ellipse cx="71" cy="531.2" rx="111.5" ry="23.9"/><ellipse cx="172" cy="535.7" rx="104.8" ry="22.1"/><ellipse cx="274" cy="531.3" rx="94" ry="23"/><ellipse cx="366.9" cy="532" rx="93.9" ry="21.2"/><ellipse cx="475.9" cy="530.5" rx="113.4" ry="23"/><ellipse cx="577.5" cy="533.9" rx="115.4" ry="23.2"/><ellipse cx="679.7" cy="529" rx="108.9" ry="24.1"/><ellipse cx="774.8" cy="529.4" rx="90.8" ry="24"/><ellipse cx="875.4" cy="531.3" rx="95.3" ry="20.8"/></g></svg>
+      <div class="auth-marca" data-sin-traducir="marca">Tenerife Go</div>
+    </div>
+    <!-- /LA ESCENA -->
+  <div class="auth-modal" id="auth-modal" role="document" data-vista="login">
     <div class="auth-modal-header">
       <div class="auth-modal-title" id="auth-modal-title">Su cuenta</div>
-      <button type="button" class="auth-modal-close" id="auth-modal-close" data-tx-aria="ariaCerrar" aria-label="Cerrar">×</button>
     </div>
+    <p class="auth-lema" id="auth-lema" data-tx="authLema">Guarde sus favoritos y téngalos en todos sus dispositivos.</p>
 
-    <!-- Tabs (solo cuando NO hay sesión) -->
+    <!-- Las dos pestañas (solo en las dos pantallas de entrar y crear la cuenta). «Continuar como invitado» es
+         la salida, al pie de la hoja -->
     <div class="auth-tabs" id="auth-tabs">
-      <button type="button" class="auth-tab active" data-tab="login" id="auth-tab-login">Iniciar sesión</button>
-      <button type="button" class="auth-tab" data-tab="signup" id="auth-tab-signup">Crear cuenta</button>
-      <button type="button" class="auth-tab" data-tab="guest" id="auth-tab-guest">Invitado</button>
+      <button type="button" class="auth-tab active" data-tab="login" id="auth-tab-login" aria-pressed="true">Iniciar sesión</button>
+      <button type="button" class="auth-tab" data-tab="signup" id="auth-tab-signup" aria-pressed="false">Crear cuenta</button>
     </div>
 
     <!-- Form Login -->
@@ -23715,13 +23797,14 @@ window.addEventListener('hashchange', () => {
         <label for="auth-login-email" id="auth-login-email-label">Email</label>
         <input type="email" id="auth-login-email" autocomplete="email" required maxlength="254" inputmode="email" autocapitalize="none" spellcheck="false"/>
       </div>
-      <div class="auth-field">
+      <div class="auth-field con-ojo">
         <label for="auth-login-password" id="auth-login-password-label">Contraseña</label>
-        <input type="password" id="auth-login-password" autocomplete="current-password" required minlength="6" maxlength="72"/>
+        <input type="password" id="auth-login-password" autocomplete="current-password" required minlength="6" maxlength="72" autocapitalize="none" autocorrect="off" spellcheck="false"/>
+        <button type="button" class="auth-ojo" data-para="auth-login-password" data-tx-aria="authVerContrasena" aria-label="Mostrar la contraseña" aria-pressed="false"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2.5 12s3.5-6.5 9.5-6.5S21.5 12 21.5 12s-3.5 6.5-9.5 6.5S2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/><path class="auth-ojo-raya" d="M4 4l16 16"/></svg></button>
       </div>
+      <button type="button" class="auth-olvido-btn" id="auth-olvido-btn" data-tx="authOlvidoEnlace">¿Ha olvidado su contraseña?</button>
       <button type="submit" class="auth-submit" id="auth-login-submit">Entrar</button>
       <div class="auth-msg" id="auth-login-msg" role="alert" aria-live="polite"></div>
-      <button type="button" class="auth-olvido-btn" id="auth-olvido-btn" data-tx="authOlvidoEnlace">¿Ha olvidado su contraseña?</button>
     </form>
 
     <!-- Form Signup -->
@@ -23730,15 +23813,15 @@ window.addEventListener('hashchange', () => {
         <label for="auth-signup-email" id="auth-signup-email-label">Email</label>
         <input type="email" id="auth-signup-email" autocomplete="email" required maxlength="254" inputmode="email" autocapitalize="none" spellcheck="false"/>
       </div>
-      <div class="auth-field">
+      <div class="auth-field con-ojo">
         <label for="auth-signup-password" id="auth-signup-password-label">Contraseña</label>
-        <input type="password" id="auth-signup-password" autocomplete="new-password" required minlength="8" maxlength="72"/>
+        <input type="password" id="auth-signup-password" autocomplete="new-password" required minlength="8" maxlength="72" autocapitalize="none" autocorrect="off" spellcheck="false"/>
+        <button type="button" class="auth-ojo" data-para="auth-signup-password" data-tx-aria="authVerContrasena" aria-label="Mostrar la contraseña" aria-pressed="false"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2.5 12s3.5-6.5 9.5-6.5S21.5 12 21.5 12s-3.5 6.5-9.5 6.5S2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/><path class="auth-ojo-raya" d="M4 4l16 16"/></svg></button>
       </div>
       <button type="submit" class="auth-submit" id="auth-signup-submit">Registrarme</button>
       <div class="auth-msg" id="auth-signup-msg" role="alert" aria-live="polite"></div>
     </form>
 
-    <!-- Panel invitado -->
     <!-- «He olvidado mi contraseña» (4 de diciembre de 2026, nota 105): pedir el enlace -->
     <form class="auth-form" id="auth-form-olvido" novalidate autocomplete="on">
       <p class="auth-guest-hint" id="auth-olvido-texto" data-tx="authOlvidoTexto">Escriba el email de su cuenta y le enviaremos un enlace para poner una contraseña nueva.</p>
@@ -23758,14 +23841,16 @@ window.addEventListener('hashchange', () => {
       <!-- Para el gestor de contraseñas del navegador: el email de la cuenta, como «usuario» de la contraseña
            nueva (lo pone abrirNueva). No se ve, no se escribe en él y no sale de aquí. -->
       <div class="auth-field" hidden><input type="email" id="auth-nueva-usuario" autocomplete="username" readonly tabindex="-1" aria-hidden="true"/></div>
-      <div class="auth-field">
+      <div class="auth-field con-ojo">
         <label for="auth-nueva-password" id="auth-nueva-password-label" data-tx="authNuevaLabel">Contraseña nueva</label>
-        <input type="password" id="auth-nueva-password" autocomplete="new-password" required minlength="8" maxlength="72"/>
+        <input type="password" id="auth-nueva-password" autocomplete="new-password" required minlength="8" maxlength="72" autocapitalize="none" autocorrect="off" spellcheck="false"/>
+        <button type="button" class="auth-ojo" data-para="auth-nueva-password" data-tx-aria="authVerContrasena" aria-label="Mostrar la contraseña" aria-pressed="false"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2.5 12s3.5-6.5 9.5-6.5S21.5 12 21.5 12s-3.5 6.5-9.5 6.5S2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/><path class="auth-ojo-raya" d="M4 4l16 16"/></svg></button>
       </div>
       <button type="submit" class="auth-submit" id="auth-nueva-submit" data-tx="authNuevaGuardar">Guardar la contraseña</button>
       <div class="auth-msg" id="auth-nueva-msg" role="alert" aria-live="polite"></div>
     </form>
 
+    <!-- Panel invitado -->
     <div class="auth-form" id="auth-form-guest">
       <p class="auth-guest-hint" id="auth-guest-hint">Puede usar la app igual. Sus favoritos se guardarán solo en este dispositivo.</p>
       <button type="button" class="auth-guest-btn" id="auth-guest-btn">Seguir sin cuenta</button>
@@ -23774,6 +23859,7 @@ window.addEventListener('hashchange', () => {
            recibe el endpoint, sus claves y el idioma). -->
       <button type="button" class="auth-push-btn" id="auth-push-btn-invitado" data-tx="pushBtnActivar">Activar notificaciones</button>
       <div class="auth-push-msg" id="auth-push-msg-invitado"></div>
+      <button type="button" class="auth-olvido-btn" id="auth-invitado-volver" data-tx="authOlvidoVolver">Volver a iniciar sesión</button>
     </div>
 
     <!-- Panel cuando ya hay sesión -->
@@ -23783,9 +23869,16 @@ window.addEventListener('hashchange', () => {
         <div class="auth-logged-email" id="auth-logged-email"></div>
       </div>
       <div class="auth-sync-status" id="auth-sync-status">Sus favoritos se guardan en la nube</div>
+      <button type="button" class="auth-push-btn" id="auth-push-btn" data-tx="pushBtnActivar">Activar notificaciones</button>
+      <div class="auth-push-msg" id="auth-push-msg"></div>
       <button type="button" class="auth-logout-btn" id="auth-logout-btn">Cerrar sesión</button>
+      <!-- Solo para quien es administrador: lo dice la base de datos
+           (es_admin), no el navegador. Vivia en la tienda hasta el 16 de
+           octubre de 2026. -->
+      <button type="button" class="auth-admin-btn" id="auth-admin-btn" hidden onclick="closeAuthModal(); openAdminOverlay();"
+        data-tx="admBtnAdmin">⚙️ Administrador</button>
       <!-- Eliminar la cuenta (Google Play lo exige; LANZAMIENTO-PLAY.md 1.2).
-           Llama a la funcion borrar_mi_cuenta (supabase/borrar-cuenta.sql). -->
+           Llama a la funcion borrar_mi_cuenta (supabase/borrar-cuenta.sql). Al final, y discreto. -->
       <button type="button" class="auth-borrar-btn" id="auth-borrar-btn" data-tx="cuentaBorrarBtn">Eliminar cuenta</button>
       <div class="auth-borrar-confirm" id="auth-borrar-confirm" hidden>
         <p data-tx="cuentaBorrarAviso">Se borrarán su cuenta, los favoritos que tiene guardados en la nube y, si los guardó allí, su perfil y sus progresos. No se puede deshacer.</p>
@@ -23793,17 +23886,13 @@ window.addEventListener('hashchange', () => {
         <button type="button" class="auth-borrar-no" id="auth-borrar-no" data-tx="cuentaBorrarNo">Cancelar</button>
       </div>
       <div class="auth-msg" id="auth-borrar-msg" role="alert" aria-live="polite"></div>
-      <button type="button" class="auth-push-btn" id="auth-push-btn" data-tx="pushBtnActivar">Activar notificaciones</button>
-      <div class="auth-push-msg" id="auth-push-msg"></div>
-      <!-- Solo para quien es administrador: lo dice la base de datos
-           (es_admin), no el navegador. Vivia en la tienda hasta el 16 de
-           octubre de 2026. -->
-      <button type="button" id="auth-admin-btn" hidden onclick="closeAuthModal(); openAdminOverlay();"
-        style="width:100%;margin-top:12px;background:none;border:1px solid rgba(201,168,76,0.45);color:#c9a84c;
-               border-radius:10px;padding:10px;font-size:0.8rem;cursor:pointer;letter-spacing:0.05em;font-family:inherit;"
-        data-tx="admBtnAdmin">⚙️ Administrador</button>
     </div>
+
+    <!-- La salida, al pie de las dos pantallas de entrar y crear la cuenta. Conserva el nombre que tenía de
+         pestaña (auth-tab-guest): abre lo mismo, el panel de invitado -->
+    <button type="button" class="auth-invitado" id="auth-tab-guest">Continuar como invitado</button>
   </div>
+  </div><!-- /auth-pagina -->
 </div>
 
 <!-- ════════════════════════════════════════════════════════════════════
@@ -23917,6 +24006,7 @@ window.addEventListener('hashchange', () => {
       }).catch(err => {
         console.warn('[AUTH] getSession excepción:', err);
         authReady = true;
+        pintarEntrada();
       });
 
       // Suscribirse a cambios de estado (login en otra pestaña, expiración…)
@@ -24092,6 +24182,8 @@ window.addEventListener('hashchange', () => {
   function getModalEls() {
     return {
       backdrop:  document.getElementById('auth-modal-backdrop'),
+      pagina:    document.getElementById('auth-pagina'),   // lo que se desliza (nota 105)
+      hoja:      document.getElementById('auth-modal'),    // la hoja de los formularios: lleva data-vista
       closeBtn:  document.getElementById('auth-modal-close'),
       tabs:      document.getElementById('auth-tabs'),
       tabLogin:  document.getElementById('auth-tab-login'),
@@ -24148,11 +24240,11 @@ window.addEventListener('hashchange', () => {
     const L_ = L();
     if (!els.title) return;
 
-    els.title.textContent = L_.authModalTitle || 'Su cuenta';
+    pintarTitulo();
     els.closeBtn.setAttribute('aria-label', L_.authClose || 'Cerrar');
     els.tabLogin.textContent  = L_.authTabLogin  || 'Iniciar sesión';
     els.tabSignup.textContent = L_.authTabSignup || 'Crear cuenta';
-    els.tabGuest.textContent  = L_.authTabGuest  || 'Invitado';
+    els.tabGuest.textContent  = L_.authTabGuest  || 'Continuar como invitado';
 
     els.loginEmailLabel.textContent    = L_.authEmailLabel    || 'Email';
     els.loginPasswordLabel.textContent = L_.authPasswordLabel || 'Contraseña';
@@ -24189,20 +24281,82 @@ window.addEventListener('hashchange', () => {
      idioma y cambiaba a otro seguia viendo el primero en toda la cuenta. */
   try { TG_IDIOMA.registrar('modal de cuenta', applyTranslations); } catch (e) {}
 
+  /* ── La página de la cuenta (5 de diciembre de 2026, nota 105) ── */
+  /* El título dice en qué se está: «Su cuenta» y, en las dos pantallas de «He olvidado mi contraseña», su
+     nombre. La pantalla la apunta showTab en la hoja (data-vista). Lo llaman showTab y applyTranslations (al
+     cambiar de idioma). */
+  function pintarTitulo() {
+    const els = getModalEls();
+    if (!els.title) return;
+    const vista = els.hoja ? els.hoja.getAttribute('data-vista') : '';
+    els.title.textContent = (vista === 'olvido' && tx('authOlvidoEnlace')) || (vista === 'nueva' && tx('authNuevaLabel')) ||
+      L().authModalTitle || 'Su cuenta';
+  }
+
+  /* El ojo de una contraseña: enseña lo escrito o vuelve a taparlo. */
+  function verContrasena(boton, ver) {
+    const campo = document.getElementById(boton.getAttribute('data-para'));
+    if (!campo) return;
+    campo.type = ver ? 'text' : 'password';
+    boton.setAttribute('aria-pressed', ver ? 'true' : 'false');
+  }
+  /* Al cambiar de pantalla y al cerrar la página, todas tapadas. */
+  function taparContrasenas() {
+    document.querySelectorAll('.auth-ojo').forEach(b => verContrasena(b, false));
+  }
+
+  /* La entrada de la bienvenida, debajo de «Comenzar»: solo para quien no ha iniciado sesión, y solo cuando ya
+     se sabe (authReady). Sin Supabase no hay cuenta en la que entrar, y no se enseña. */
+  function pintarEntrada() {
+    const entrada = document.getElementById('v19-welcome-cuenta');
+    if (entrada) entrada.classList.toggle('lista', !!sbClient && authReady && !currentUser);
+  }
+
+  /* Sin conexión, la app enseña arriba del todo su cartel (#offline-banner: fijo, y por encima de todos los
+     paneles). En un teléfono al que nada le tapa la pantalla por arriba (un Android, o Safari sin instalar)
+     taparía la ✕ y «TENERIFE GO»: la página baja lo que el cartel mida —38 px, o 54 donde su texto ocupa dos
+     líneas—, que queda apuntado en --ac-cartel (lo usa la hoja de estilo). Se mide al arrancar, cada vez que
+     el cartel aparece, se va o cambia de texto, y al cambiar el ancho de la pantalla. */
+  let altoCartel = -1;
+  function medirCartel() {
+    const cartel = document.getElementById('offline-banner');
+    const alto = cartel && cartel.classList.contains('visible') ? Math.ceil(cartel.getBoundingClientRect().height) : 0;
+    if (alto === altoCartel) return;
+    altoCartel = alto;
+    document.documentElement.style.setProperty('--ac-cartel', alto + 'px');
+  }
+  function vigilarCartel() {
+    const cartel = document.getElementById('offline-banner');
+    if (!cartel) return;
+    medirCartel();
+    if (typeof MutationObserver === 'function') {
+      new MutationObserver(medirCartel).observe(cartel, { attributes: true, attributeFilter: ['class'], childList: true, characterData: true, subtree: true });
+    }
+    window.addEventListener('resize', medirCartel);
+  }
+
   function showTab(tab) {
     const els = getModalEls();
-    [els.tabLogin, els.tabSignup, els.tabGuest].forEach(t => t.classList.remove('active'));
+    // las dos pestañas dicen cuál está puesta también a quien no las ve (aria-pressed)
+    [els.tabLogin, els.tabSignup].forEach(t => { t.classList.remove('active'); t.setAttribute('aria-pressed', 'false'); });
     [els.formLogin, els.formSignup, els.formGuest, els.formLogged, els.formOlvido, els.formNueva].forEach(f => { if (f) f.classList.remove('active'); });
 
-    if (tab === 'login')  { els.tabLogin.classList.add('active');  els.formLogin.classList.add('active'); }
-    if (tab === 'signup') { els.tabSignup.classList.add('active'); els.formSignup.classList.add('active'); }
-    if (tab === 'guest')  { els.tabGuest.classList.add('active');  els.formGuest.classList.add('active'); }
+    if (tab === 'login')  { els.tabLogin.classList.add('active');  els.tabLogin.setAttribute('aria-pressed', 'true');  els.formLogin.classList.add('active'); }
+    if (tab === 'signup') { els.tabSignup.classList.add('active'); els.tabSignup.setAttribute('aria-pressed', 'true'); els.formSignup.classList.add('active'); }
+    if (tab === 'guest')  { els.formGuest.classList.add('active'); }
     if (tab === 'logged') { els.formLogged.classList.add('active'); }
-    // «He olvidado mi contraseña» (nota 105): pedir el enlace es de la pestaña de entrar; la contraseña nueva,
-    // como la sesion iniciada, va sin pestañas
-    if (tab === 'olvido' && els.formOlvido) { els.tabLogin.classList.add('active'); els.formOlvido.classList.add('active'); }
+    // «He olvidado mi contraseña» (nota 105): pedir el enlace y la contraseña nueva son pantallas propias, como
+    // la de la sesión iniciada y la de invitado: sin pestañas. De pedir el enlace y de invitado se sale con
+    // «Volver a iniciar sesión»
+    if (tab === 'olvido' && els.formOlvido) { els.formOlvido.classList.add('active'); }
     if (tab === 'nueva' && els.formNueva)   { els.formNueva.classList.add('active'); }
-    els.tabs.style.display = (tab === 'logged' || tab === 'nueva') ? 'none' : 'flex';
+    els.tabs.style.display = (tab === 'login' || tab === 'signup') ? 'flex' : 'none';
+    // La página de la cuenta (nota 105): la hoja apunta la pantalla que enseña (su título y su estilo van con
+    // ella), las contraseñas vuelven a taparse y la pantalla nueva empieza por arriba
+    if (els.hoja) els.hoja.setAttribute('data-vista', tab);
+    pintarTitulo();
+    taparContrasenas();
+    if (els.pagina) els.pagina.scrollTop = 0;
     clearMessages();
   }
 
@@ -24460,6 +24614,20 @@ window.addEventListener('hashchange', () => {
     els.tabLogin.addEventListener('click',  () => showTab('login'));
     els.tabSignup.addEventListener('click', () => showTab('signup'));
     els.tabGuest.addEventListener('click',  () => showTab('guest'));
+
+    // La página de la cuenta (nota 105): de «invitado» se vuelve a entrar; el ojo de cada contraseña; y la
+    // entrada de la bienvenida
+    const volverInvitado = document.getElementById('auth-invitado-volver');
+    if (volverInvitado) volverInvitado.addEventListener('click', () => showTab('login'));
+    document.querySelectorAll('.auth-ojo').forEach(b => {
+      b.addEventListener('click', () => verContrasena(b, b.getAttribute('aria-pressed') !== 'true'));
+      // quien lo toca mientras escribe sigue en su campo, con el teclado abierto: el ojo no se queda el foco
+      b.addEventListener('mousedown', e => e.preventDefault());
+    });
+    const entrada = document.getElementById('v19-welcome-cuenta');
+    if (entrada) entrada.addEventListener('click', () => openAuthModal());
+    // y el cartel de «Sin conexión» de la app, que no tape la ✕
+    vigilarCartel();
 
     // Login
     els.formLogin.addEventListener('submit', async (e) => {
@@ -24723,8 +24891,12 @@ window.addEventListener('hashchange', () => {
   }
 
   function closeAuthModal() {
+    // la próxima vez, la página empieza por arriba (escondida no se puede subir, y al enseñarla seguía donde estaba)
+    const pagina = document.getElementById('auth-pagina');
+    if (pagina) pagina.scrollTop = 0;
     document.getElementById('auth-modal-backdrop').classList.remove('show');
     clearMessages();
+    taparContrasenas();
   }
 
   window.openAuthModal  = openAuthModal;
@@ -24747,6 +24919,8 @@ window.addEventListener('hashchange', () => {
     // Color dorado en el botón cuando hay sesión
     const navBtn = document.getElementById('v19-nav-account');
     if (navBtn) navBtn.classList.toggle('active', !!currentUser);
+    // y la entrada de la bienvenida (nota 105)
+    pintarEntrada();
   }
 
   // ─────────────────────────────────────────────────────────────────
@@ -25927,6 +26101,9 @@ window.addEventListener('hashchange', () => {
       <button type="button" class="v19-w-lang" data-lang="ro" onclick="setLang('ro')" data-sin-traducir="codigo de idioma">RO</button>
     </div>
     <button type="button" class="v19-w-btn" id="v19-welcome-start">Comenzar</button>
+    <!-- La entrada a la cuenta (5 de diciembre de 2026, nota 105). La enseña y la atiende el módulo de la
+         cuenta: pintarEntrada y bindForms -->
+    <button type="button" class="v19-w-cuenta" id="v19-welcome-cuenta" data-tx="bienvenidaCuenta">Iniciar sesión o crear cuenta</button>
   </div>
   <span class="v19-signature" aria-hidden="true" data-sin-traducir="firma del autor">By Jérôme B</span>
 </div>
