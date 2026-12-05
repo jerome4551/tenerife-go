@@ -31562,13 +31562,18 @@ function pushPedir() {
 /* Re-guardado silencioso e idempotente. Se llama al abrir si el permiso
    ya esta concedido: reenvia la suscripcion actual a Supabase por si un
    guardado anterior fallo (p.ej. clave mal configurada). Sin preguntar
-   nada y sin avisos: si ya estaba guardada, el servidor lo ignora. */
-async function pushReSync() {
+   nada y sin avisos: si ya estaba guardada, el servidor solo le pone el
+   idioma de ahora (guardar_push_sub, supabase/push-servicios.sql).
+   soloSiExiste (5 de diciembre de 2026): en una pestaña del navegador, sin
+   instalar, solo se pone al dia la suscripcion que ya hay; si no hay
+   ninguna, no se crea: eso solo lo hace «Activar notificaciones». */
+async function pushReSync(soloSiExiste) {
   try {
     if (Notification.permission !== 'granted') return;
     var reg = await navigator.serviceWorker.ready;
     var sub = await reg.pushManager.getSubscription();
     if (!sub) {
+      if (soloSiExiste) return;
       sub = await reg.pushManager.subscribe({
         userVisibleOnly: true,
         applicationServerKey: pushB64(VAPID_PUB)
@@ -31597,7 +31602,17 @@ async function pushReSync() {
 
 function pushInit() {
   if (window.TGO_NATIVO) return;                        // TGO-NATIVO: en la aplicacion de las tiendas no hay Web Push (el boton va oculto)
-  if (!pushSoportado() || !pushInstalada()) return;   // navegador suelto: ni preguntar
+  if (!pushSoportado()) return;
+  /* Navegador suelto: ni preguntar. Pero las notificaciones tambien se
+     activan en una pestaña, con los botones de Cuenta y del perfil (en el PC,
+     o en Android sin instalar), y esta comprobacion dejaba fuera su idioma: al
+     abrir no se le decia nada al servidor, y la frase seguia llegando en el
+     idioma con que se activaron (5 de diciembre de 2026). Si ya estan
+     activadas, se le dice el idioma de ahora, sin crear nada. */
+  if (!pushInstalada()) {
+    if (Notification.permission === 'granted') pushReSync(true);
+    return;
+  }
 
   // Si ya concedio el permiso, re-asegurar el guardado (idempotente) y salir.
   if (Notification.permission === 'granted') { pushReSync(); return; }
@@ -31627,15 +31642,25 @@ window.TG_PUSH = { pedir: pushPedir, textos: PUSH_TX, anadirBoton: pushAnadirBot
    vuelve a mandar con el idioma nuevo (pushReSync: no pregunta ni pinta
    nada), y tambien cada vez que se abre la app, como ya pasaba. Para que el
    servidor lo apunte, guardar_push_sub() tiene que poner el idioma nuevo en
-   una suscripcion que ya existia: supabase/push-idioma.sql. */
+   una suscripcion que ya existia: supabase/push-idioma.sql.
+   5 de diciembre de 2026, dos huecos (Jerome: «Verifica qué pasa»):
+   · Solo se hacia con la app instalada. Las notificaciones activadas en una
+     pestaña del navegador (el PC, Android sin instalar) no seguian nunca el
+     idioma: ahi se pone al dia la suscripcion que ya hay, sin crear ninguna.
+   · Si algo fallaba dentro del cambio de idioma (cualquiera de los repintados
+     que envuelven setLang), esta linea no llegaba a correr: el idioma nuevo
+     no se le decia al servidor hasta volver a abrir la app. Ahora corre
+     siempre (finally), y el fallo sigue saliendo como antes. */
 if (typeof window.setLang === 'function' && !window.__tgoPushLangHook) {
   window.__tgoPushLangHook = true;
   (function () {
     var _orig = window.setLang;
     window.setLang = function (lang) {
       var antes = currentLang;
-      _orig.call(this, lang);
-      try { if (currentLang !== antes && pushSoportado() && pushInstalada()) pushReSync(); } catch (e) {}
+      try { _orig.call(this, lang); }
+      finally {
+        try { if (currentLang !== antes && !window.TGO_NATIVO && pushSoportado()) pushReSync(!pushInstalada()); } catch (e) {}
+      }
     };
   })();
 }

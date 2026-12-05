@@ -33,10 +33,20 @@
  *      a cada una le llega una, y solo una (23 de octubre de 2026: leidas de
  *      una vez, a partir de la mil y una no le llegaba a nadie).
  *
+ *   1b. (5 de diciembre de 2026) Lo mismo en una pestaña del navegador, sin
+ *      instalar. La parte 1 se hace pasar por instalada y por eso no lo veia:
+ *      las notificaciones tambien se activan en una pestaña (los botones de
+ *      Cuenta y del perfil, en el PC o en Android sin instalar), y ahi ni al
+ *      abrir ni al cambiar de idioma se le decia nada al servidor. Y, ya
+ *      instalada, un fallo dentro del cambio de idioma se llevaba por delante
+ *      el aviso al servidor.
+ *
  *   Lo que esto no puede ver es la base de datos real: que guardar_push_sub()
  *   apunte el idioma nuevo depende de supabase/push-idioma.sql, que se
  *   ejecuta en Supabase (y se probo en un PostgreSQL 16 de verdad, ver
- *   AUDITORIA-FINAL.md).
+ *   AUDITORIA-FINAL.md). Desde el 20 de noviembre de 2026, la funcion es la
+ *   de supabase/push-servicios.sql, con los once idiomas (comprobada en la
+ *   base de datos el 5 de diciembre: pone el idioma nuevo a la que ya esta).
  *
  *     node tools/probar_notificacion_idioma.js [puerto]
  */
@@ -220,6 +230,122 @@ async function laApp() {
   ver(r2.apagado && r2.msg === r2.quiere && r2.lang === 'de', '[de] sin push en el navegador: el boton sin cuenta, apagado y con el motivo',
       JSON.stringify(r2));
   await nav2.close();
+}
+
+/* 1b · EN UNA PESTAÑA DEL NAVEGADOR, SIN INSTALAR (5 de diciembre de 2026).
+   Jerome: «Verifica qué pasa». Con las notificaciones activadas en una pestaña
+   (el PC, Android sin instalar), cambiar de idioma no se le decia nunca al
+   servidor: el setLang envuelto y pushInit() solo lo hacian con la app
+   instalada. Ese movil seguia recibiendo la frase en el idioma con que se
+   activaron. Y con la app instalada, si algo fallaba dentro del cambio de
+   idioma, el aviso al servidor no llegaba a salir. */
+async function abrirApp(op) {
+  const nav = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium' });
+  const ctx = await nav.newContext({ serviceWorkers: 'block', viewport: { width: 390, height: 844 } });
+  const pg = await ctx.newPage();
+  await pg.route('**/vendor/supabase.js', r => r.abort());
+  const llamadas = [];
+  await pg.route('**/rest/v1/rpc/guardar_push_sub', r => {
+    try { llamadas.push(JSON.parse(r.request().postData() || '{}')); } catch (e) { llamadas.push({ roto: true }); }
+    r.fulfill({ status: 204, body: '' });
+  });
+  await pg.addInitScript(o => {
+    try {
+      localStorage.setItem('tenerife.tour.seen', '99');
+      localStorage.setItem('tenerife.welcome.seen', '1');
+      localStorage.setItem('tg_lang', o.lang);
+    } catch (e) {}
+    const mm = window.matchMedia.bind(window);
+    window.matchMedia = q => /display-mode:\s*standalone/.test(q)
+      ? { matches: o.instalada, media: q, onchange: null, addListener() {}, removeListener() {}, addEventListener() {}, removeEventListener() {}, dispatchEvent() { return false; } }
+      : mm(q);
+    window.__pide = 0; window.__altas = 0;
+    window.Notification = function () {};
+    window.Notification.permission = o.permiso;
+    window.Notification.requestPermission = async () => { window.__pide++; return o.permiso; };
+    window.PushManager = function () {};
+    let sub = o.conSub ? { endpoint: 'https://fcm.googleapis.com/fcm/send/prueba-pestana',
+      toJSON() { return { endpoint: this.endpoint, keys: { p256dh: 'BPRUEBA', auth: 'APRUEBA' } }; } } : null;
+    const reg = { pushManager: {
+        getSubscription: async () => sub,
+        subscribe: async () => { window.__altas++; sub = { endpoint: 'https://fcm.googleapis.com/fcm/send/prueba-alta',
+          toJSON() { return { endpoint: this.endpoint, keys: { p256dh: 'BALTA', auth: 'AALTA' } }; } }; return sub; } },
+      addEventListener() {}, update: async () => {}, installing: null, waiting: null, active: null };
+    Object.defineProperty(navigator, 'serviceWorker', { configurable: true, value: {
+      ready: Promise.resolve(reg), register: async () => reg, addEventListener() {},
+      getRegistrations: async () => [], controller: null } });
+  }, op);
+  await pg.goto(BASE, { waitUntil: 'networkidle' });
+  const espera = async (n, ms) => { const t = Date.now() + ms; while (llamadas.length < n && Date.now() < t) await pg.waitForTimeout(50); };
+  const cuenta = () => pg.evaluate(() => ({ altas: window.__altas, pide: window.__pide, lang: currentLang }));
+  return { nav, pg, llamadas, espera, cuenta };
+}
+
+async function enUnaPestana() {
+  console.log('\n=== 1b · en una pestaña del navegador, sin instalar ===');
+  {
+    const { nav, pg, llamadas, espera, cuenta } = await abrirApp({ instalada: false, permiso: 'granted', conSub: true, lang: 'es' });
+    await espera(1, 8000);
+    ver(llamadas.length === 1 && llamadas[0].p_lang === 'es' && llamadas[0].p_endpoint === 'https://fcm.googleapis.com/fcm/send/prueba-pestana',
+        'activadas en una pestaña: al abrir, la suscripcion que ya hay se guarda con el idioma de la app («es»)',
+        '(llamadas: ' + llamadas.length + ', p_lang: ' + (llamadas[0] || {}).p_lang + ')');
+    for (const L of IDIOMAS.filter(l => l !== 'es')) {
+      const antes = llamadas.length;
+      await pg.evaluate(l => setLang(l), L);
+      await espera(antes + 1, 5000);
+      const ultima = llamadas[llamadas.length - 1] || {};
+      ver(llamadas.length === antes + 1 && ultima.p_lang === L, '[pestaña] al pasar a «' + L + '», se vuelve a guardar con «' + L + '»',
+          '(llamadas nuevas: ' + (llamadas.length - antes) + ', p_lang: ' + ultima.p_lang + ')');
+    }
+    {
+      const antes = llamadas.length, L = IDIOMAS[IDIOMAS.length - 1];
+      await pg.evaluate(l => setLang(l), L);
+      await pg.waitForTimeout(800);
+      ver(llamadas.length === antes, '[pestaña] elegir otra vez el mismo idioma no manda nada', '(llamadas nuevas: ' + (llamadas.length - antes) + ')');
+    }
+    {
+      /* la app de la tienda no tiene Web Push: ahi el cambio de idioma no manda nada.
+         Con la marca puesta, los datos se piden a la web viva: aqui no sale nada de la maquina. */
+      await pg.route(/^https:\/\/tenerifego\.app\//, r => r.abort());
+      const antes = llamadas.length;
+      await pg.evaluate(() => { window.TGO_NATIVO = true; setLang('de'); window.TGO_NATIVO = false; });
+      await pg.waitForTimeout(800);
+      ver(llamadas.length === antes, 'con la marca de la app de la tienda (TGO_NATIVO), cambiar de idioma no manda nada', '(llamadas nuevas: ' + (llamadas.length - antes) + ')');
+    }
+    const c = await cuenta();
+    ver(c.altas === 0 && c.pide === 0, '[pestaña] no se crea ninguna suscripcion ni se pide el permiso', JSON.stringify(c));
+    await nav.close();
+  }
+  /* sin suscripcion, con el permiso concedido (p. ej. la borro el navegador) y sin permiso: nada */
+  for (const [permiso, que] of [['granted', 'con el permiso y sin suscripcion'], ['default', 'sin haberlas activado nunca']]) {
+    const { nav, pg, llamadas, cuenta } = await abrirApp({ instalada: false, permiso, conSub: false, lang: 'es' });
+    await pg.waitForTimeout(1500);
+    const alAbrir = llamadas.length;
+    await pg.evaluate(() => setLang('fr'));
+    await pg.waitForTimeout(1200);
+    const c = await cuenta();
+    ver(alAbrir === 0 && llamadas.length === 0 && c.altas === 0 && c.pide === 0 && c.lang === 'fr',
+        '[pestaña] ' + que + ': ni al abrir ni al cambiar de idioma se guarda nada, ni se crea una suscripcion, ni se pregunta',
+        JSON.stringify({ alAbrir, llamadas: llamadas.length, c }));
+    await nav.close();
+  }
+  /* instalada, y algo falla dentro del cambio de idioma (aqui, el repintado de la leyenda) */
+  {
+    const { nav, pg, llamadas, espera, cuenta } = await abrirApp({ instalada: true, permiso: 'granted', conSub: true, lang: 'es' });
+    await espera(1, 8000);
+    const antes = llamadas.length;
+    const r = await pg.evaluate(() => {
+      window.updateLegendTexts = function () { throw new Error('fallo de prueba'); };
+      try { setLang('it'); return 'no lanzo'; } catch (e) { return e.message; }
+    });
+    await espera(antes + 1, 5000);
+    const ultima = llamadas[llamadas.length - 1] || {};
+    const c = await cuenta();
+    ver(r === 'fallo de prueba' && c.lang === 'it' && llamadas.length === antes + 1 && ultima.p_lang === 'it',
+        'instalada, con un fallo dentro del cambio de idioma: el fallo sale como antes y el idioma nuevo («it») se guarda igual',
+        JSON.stringify({ lanzo: r, lang: c.lang, llamadas: llamadas.length - antes, p_lang: ultima.p_lang }));
+    await nav.close();
+  }
 }
 
 /* lo que hace PostgREST con ?order=…&offset=…&limit=…: el trozo pedido, y nunca
@@ -495,6 +621,7 @@ const ok2 = (cond, que, detalle) => ver(cond, que, cond ? (detalle && detalle.st
 
 (async () => {
   await laApp();
+  await enUnaPestana();
   await elEnvio();
   await muchos();
   await elDomingo();
