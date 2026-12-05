@@ -51,6 +51,17 @@ on:
     - cron: '37 5 * * *'   # 05:37 UTC
     - cron: '7 6 * * *'    # 06:07 UTC
     - cron: '7 7 * * *'    # 07:07 UTC
+    #
+    # 5 DE DICIEMBRE: TRES DE RESERVA, DENTRO DE LA VENTANA. El 2 de diciembre
+    # GitHub lanzo los de las 00:07, 02:07 y 04:07 casi a su hora (00:13,
+    # 02:02 y 04:19 UTC), fuera de la ventana, y despues ninguno hasta las
+    # 21:05 y las 22:39: ninguno cayo dentro y ese dia no salio la
+    # notificacion. Estos tres caen dentro si GitHub va puntual, y el de las
+    # 09:07 tambien con 4-6 h de retraso. Si ya salio, push_sends devuelve
+    # 409 y salen con «Ya se envio hoy». Jerome: «Si».
+    - cron: '7 9 * * *'    # 09:07 UTC
+    - cron: '7 12 * * *'   # 12:07 UTC
+    - cron: '7 15 * * *'   # 15:07 UTC
   workflow_dispatch:
     inputs:
       forzar:

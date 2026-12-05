@@ -662,9 +662,12 @@ Cadena completa, y los tres eslabones tienen que estar:
    (lo que abre «Cuenta»), con sesión y sin ella, y en la ficha de la cuenta
    (con la sesión iniciada y en «Continuar como invitado»). La suscripción no
    va unida a ninguna cuenta.
-2. **El workflow** se lanza nueve veces, de las 00:07 a las 07:07 UTC,
-   porque GitHub retrasa sus crons varias horas. Envía el primero que cae
-   dentro de la ventana (de 7 a 16 h en Canarias): coge la frase del día de
+2. **El workflow** se lanza doce veces, de las 00:07 a las 15:07 UTC:
+   nueve de madrugada, porque GitHub retrasa sus crons varias horas, y tres
+   de reserva a las 09:07, 12:07 y 15:07, porque a veces lanza los primeros
+   a su hora y se salta los demás (el 2 de diciembre de 2026 ninguno cayó
+   dentro y no salió). Envía el primero que cae dentro de la ventana (de 7
+   a 16 h en Canarias): coge la frase del día de
    `frases.json` y la envía firmada con las claves VAPID; `push_sends`
    impide que salga dos veces el mismo día. Borra las suscripciones que
    devuelven 404 o 410.
