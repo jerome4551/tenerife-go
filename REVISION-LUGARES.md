@@ -1,7 +1,7 @@
-# Revisión de los 1101 lugares
+# Revisión de los 1108 lugares
 
-**4 de diciembre de 2026.** Generado con `node tools/informe_lugares.js`.
-Barre los 1101, no una muestra. Lo que no se puede comprobar desde aquí sale
+**5 de diciembre de 2026.** Generado con `node tools/informe_lugares.js`.
+Barre los 1108, no una muestra. Lo que no se puede comprobar desde aquí sale
 contado y listado, no callado.
 
 ## 0 · El estado de cada área, de un vistazo
@@ -21,7 +21,7 @@ el «deducida» es el resultado honesto, no una tarea pendiente.
 | `idiomas` | **cerrado** | Diez idiomas. auditar_idioma.js da 0 hallazgos en los diez sobre 1.705 textos de lugar y 544 de interfaz cada uno. 0 etiquetas sin |
 | `asistente` | **cerrado** | 122 respuestas x 10 idiomas = 1220, todas alcanzables desde el buscador; ninguna en un solo idioma (CHAT_KB fuera, 12/10/2026). La |
 | `mapa_sin_conexion` | **cerrado** | 76 controles en verde, 99,77 % de pixeles pintados con el estilo de la app, 12 teselas sin red. |
-| `coordenadas` | abierto | 304 verificadas con su fuente · 797 sin mirar · 20 puestas a ojo · 15 redondas a proposito |
+| `coordenadas` | abierto | 311 verificadas con su fuente · 797 sin mirar · 20 puestas a ojo · 15 redondas a proposito |
 | `municipio_de_cada_ficha` | **cerrado** | Aqui NO se escriben las cifras: las cuenta `node tools/auditar_municipio.js` al ejecutarse, porque un numero escrito a mano se que |
 | `lugares_en_el_mar` | **cerrado** | 0 fichas fuera de tierra que no sean puertos, marinas o charcos. |
 | `avisos_aemet` | **cerrado** | tools/probar_avisos_aemet.py 24 de 24 con copias reales de AEMET (tools/pruebas/aemet/); tools/probar_avisos.js 75 de 75 en un nav |
@@ -98,7 +98,7 @@ parecía que todo fallaba siempre.
 
 | | fichas |
 |---|---|
-| **Coordenada verificada**, con su fuente apuntada en `datos/verificado.json` | **304** |
+| **Coordenada verificada**, con su fuente apuntada en `datos/verificado.json` | **311** |
 | Coordenada nunca comprobada por nadie | **797** |
 
 **Lo que no está verificado no es que esté mal: es que nadie lo ha mirado
@@ -290,13 +290,20 @@ De dónde viene cada una:
 | `natacion-acidalio-santacruz` | 2026-12-04 | OpenStreetMap, el extracto de Geofabrik con datos del 26-09-2026 (datos/osm-geofabrik/osm/osm_pois_tenerife.json; ODbL): «Piscina Municipal Acidalio Lorenzo», area/2587949, swimming_pool (28.458016, -16.263869); el fichero «Centros deportivos y de ocio en Tenerife» de los datos abiertos del Cabildo (CC BY; datos/cabildo/centros-deportivos-y-de-ocio-en-tenerife.csv) la pone a 10 m («Piscina Municipal Acidalio Lorenzo», Calle Benito Pérez Armas, 1). Segunda fuente: la «Revisión del Plan Insular de Piscinas de Tenerife» del Cabildo (deportestenerife.es, diciembre de 2015; tomo II, las fichas de las instalaciones) (SC-PUB-02, «Piscina Municipal de Santa Cruz – Acidalio Lorenzo», pública) y el Ayuntamiento de Santa Cruz (el proyecto de adecuación de la piscina de 2015, en su perfil del contratante: «los dos vasos actualmente existentes (de 50 y 25…»); leídos el 04-12-2026 |
 | `natacion-anaza-santacruz` | 2026-12-04 | OpenStreetMap, el extracto de Geofabrik con datos del 26-09-2026 (datos/osm-geofabrik/osm/osm_pois_tenerife.json; ODbL): «Piscina Municipal Dácil Cabrera Flores», area/130091867, sports_centre (28.425976, -16.299325); el fichero «Centros deportivos y de ocio en Tenerife» de los datos abiertos del Cabildo (CC BY; datos/cabildo/centros-deportivos-y-de-ocio-en-tenerife.csv) la pone a 5 m («Piscina Municipal Dacil Cabrera Añaza», Añaza, 20). Segunda fuente: la «Revisión del Plan Insular de Piscinas de Tenerife» del Cabildo (deportestenerife.es, diciembre de 2015; tomo II, las fichas de las instalaciones) (SC-PUB-06, «Piscina Municipal de Añaza – Dácil Cabrera», pública) y la ordenanza de precios públicos de la piscina de Añaza del Ayuntamiento de Santa Cruz (17-10-2018, con su «entrada puntual»); leídos el 04-12-2026 |
 | `natacion-cdat-puerto` | 2026-12-04 | OpenStreetMap, el extracto de Geofabrik con datos del 26-09-2026 (datos/osm-geofabrik/osm/osm_pois_tenerife.json; ODbL): «Centro De Deportes Acuaticos De Tenerife», area/984745881 (28.414945, -16.557908); el fichero «Centros deportivos y de ocio en Tenerife» de los datos abiertos del Cabildo (CC BY; datos/cabildo/centros-deportivos-y-de-ocio-en-tenerife.csv) tiene a 14 m la piscina municipal de antes, en la misma parcela («Piscina Municipal Puerto de la Criz», Luis Lavaggi, 6). Segunda fuente: el Gobierno de Canarias (sus noticias del Centro de Deportes Acuáticos de Tenerife, CDAT, en Puerto de la Cruz, sede del Campeonato de España de natación artística y del Mundial júnior femenino de waterpolo de 2026) y teneriffa-news (el «Centro Insular de Deportes Acuáticos»: la piscina nueva, al aire libre, con una de 50 metros y otra de 25 y gradas para unas 500 personas). Que es del Cabildo: su Consejo de Gobierno aprobó la licitación de la «Remodelación de la piscina de Puerto de la Cruz en el Centro de Deportes Acuáticos» (que.es, 28-11-2019), y su presidente visitó las obras del Centro Insular, en la parcela de la antigua piscina municipal (Diario de Avisos, septiembre de 2022); leídos el 04-12-2026 |
+| `natacion-galeon-adeje` | 2026-12-05 | OpenStreetMap, el extracto de Geofabrik con datos del 26-09-2026 (datos/osm-geofabrik/osm/osm_pois_tenerife.json; ODbL): «Centro Deportivo El Galeón», area/170235851, sports_centre (28.113582, -16.729826); en las teselas de OpenStreetMap de la app (mapa/tenerife-osm.pmtiles), dentro de un edificio, con la natación de deporte; el fichero «Centros deportivos y de ocio en Tenerife» de los datos abiertos del Cabildo (CC BY; datos/cabildo/centros-deportivos-y-de-ocio-en-tenerife.csv) lo pone a 33 m («Nexsport Club El Galeon», Palo Mayor, 7, El Galeón; dado de alta el 03-10-2016). Segunda fuente: la «Revisión del Plan Insular de Piscinas de Tenerife» del Cabildo (deportestenerife.es, diciembre de 2015; tomo II, las fichas de las instalaciones) (ADE-PUB-01, «Piscina Municipal El Galeón», Av Palo Mayor, 7, pública) y swimmersguide.com (la piscina del Nexsport Club El Galeón, de 25 m, con su entrada por horas; precios de julio de 2018); leídos el 05-12-2026 |
+| `natacion-icod` | 2026-12-05 | el fichero «Centros deportivos y de ocio en Tenerife» de los datos abiertos del Cabildo (CC BY; datos/cabildo/centros-deportivos-y-de-ocio-en-tenerife.csv): «Piscina Municipal», Antonio Pérez Díaz, 12, La Centinela, Icod de los Vinos (28.37482404, -16.71189764; dada de alta el 09-05-2016); en OpenStreetMap no está: en las teselas de OpenStreetMap de la app (mapa/tenerife-osm.pmtiles), cae a 7 m de un edificio, y el Pabellón Municipal José Leonardo Rodríguez García (area/237142798 en el extracto de Geofabrik) queda a 46 m. Segunda fuente: la «Revisión del Plan Insular de Piscinas de Tenerife» del Cabildo (deportestenerife.es, diciembre de 2015; tomo II, las fichas de las instalaciones) (ICO-PUB-01, «Piscina Municipal de Icod de los Vinos», Calle Antonio Pérez Díaz, 15, pública) y El Día (28-05-2023, en Tenerife Weekly: en uso, cubierta); leídos el 05-12-2026 |
+| `natacion-jurada-granadilla` | 2026-12-05 | OpenStreetMap, el extracto de Geofabrik con datos del 26-09-2026 (datos/osm-geofabrik/osm/osm_pois_tenerife.json; ODbL): «Centro Deportivo La Jurada», area/539766206, fitness_centre (28.075062, -16.551815); el fichero «Centros deportivos y de ocio en Tenerife» de los datos abiertos del Cabildo (CC BY; datos/cabildo/centros-deportivos-y-de-ocio-en-tenerife.csv) pone el complejo a 51 m («Complejo Deportivo Granadilla de Abona», Las Acacias, San Isidro; dado de alta el 09-05-2016). Segunda fuente: la «Revisión del Plan Insular de Piscinas de Tenerife» del Cabildo (deportestenerife.es, diciembre de 2015; tomo II, las fichas de las instalaciones) (GRA-PUB-02, «Piscina Municipal La Jurada», C/ Las Acacias, s/n, 38611, pública) y el Ayuntamiento de Granadilla de Abona (el reglamento de uso de sus centros deportivos municipales, Los Hinojeros y La Jurada; y en su portal de transparencia, junio de 2025, las tarifas y los horarios del centro deportivo La Jurada); leídos el 05-12-2026 |
 | `natacion-lacuesta-laguna` | 2026-12-04 | el fichero «Centros deportivos y de ocio en Tenerife» de los datos abiertos del Cabildo (CC BY; datos/cabildo/centros-deportivos-y-de-ocio-en-tenerife.csv): «Complejo Deportivo La Cuesta», Laurisilva, s/n, La Cuesta (28.470193, -16.290923); en OpenStreetMap no está. Segunda fuente: «La Laguna Inclusiva», la guía del Ayuntamiento de La Laguna (aytolalaguna.es; «Centros deportivos accesibles») (el Complejo deportivo Fitness4all La Cuesta, Calle Laurisilva s/n: una piscina de agua climatizada y otra pequeña) y la «Revisión del Plan Insular de Piscinas de Tenerife» del Cabildo (deportestenerife.es, diciembre de 2015; tomo II, las fichas de las instalaciones) (LAG-PUB-04, pública); leídos el 04-12-2026 |
 | `natacion-lamatanza` | 2026-12-04 | el fichero «Centros deportivos y de ocio en Tenerife» de los datos abiertos del Cabildo (CC BY; datos/cabildo/centros-deportivos-y-de-ocio-en-tenerife.csv): «Piscina Municipal La Matanza de Acentejo», La Resbala, 37 (28.446671, -16.451099); en las teselas de OpenStreetMap de la app (mapa/tenerife-osm.pmtiles), OpenStreetMap la nombra a 32 m («Piscina Municipal de La Matanza de Acentejo»). Segunda fuente: la «Revisión del Plan Insular de Piscinas de Tenerife» del Cabildo (deportestenerife.es, diciembre de 2015; tomo II, las fichas de las instalaciones) (LMA-PUB-01, pública) y El Día (28-05-2023, en Tenerife Weekly: reabierta en mayo de 2023, cubierta, tras once meses de obras); leídos el 04-12-2026 |
+| `natacion-loscristianos-arona` | 2026-12-05 | OpenStreetMap, el extracto de Geofabrik con datos del 26-09-2026 (datos/osm-geofabrik/osm/osm_pois_tenerife.json; ODbL): «Piscina Municipal», area/124416828, swimming_pool (28.057208, -16.715546), en el «Polideportivo Jesús Domínguez "El Grillo"» (area/124419837, a 40 m); en las teselas de OpenStreetMap de la app (mapa/tenerife-osm.pmtiles), el vaso mide unos 51 × 22 m, y a 41 m hay otro de unos 25 × 13 m; el fichero del Cabildo no la tiene. Segunda fuente: la «Revisión del Plan Insular de Piscinas de Tenerife» del Cabildo (deportestenerife.es, diciembre de 2015; tomo II, las fichas de las instalaciones) (ARO-PUB-01, «Complejo Deportivo Jesús Domínguez Grillo», Av Chayofita, 12, pública), swimmersguide.com (un vaso de 50 m al aire libre y otro de 25 m para los cursos; precios de julio de 2018) y RTVC (19-11-2026: el programa de ejercicio acuático que el Ayuntamiento de Arona hace en la piscina municipal de Los Cristianos); leídos el 05-12-2026 |
 | `natacion-mayorazgo-orotava` | 2026-12-04 | Marcador de Jerome en Google Maps, captura del 04-12-2026 (28.3940561, -16.5311961; el «Junto a…» nombra un gimnasio y no se copia; «Dirección cercana: Piscina del Complejo Mayorazgo, C. Pintor Hernández Quintana, s/n, 38314 La Orotava»). En las teselas de OpenStreetMap de la app (mapa/tenerife-osm.pmtiles), cae dentro de un edificio, a 15 m de la calle Pintor Hernández Quintana; OpenStreetMap, el extracto de Geofabrik con datos del 26-09-2026 (datos/osm-geofabrik/osm/osm_pois_tenerife.json; ODbL) («Complejo Deportivo El Mayorazgo», area/552919474) y el fichero «Centros deportivos y de ocio en Tenerife» de los datos abiertos del Cabildo (CC BY; datos/cabildo/centros-deportivos-y-de-ocio-en-tenerife.csv) («Complejo Deportivo El Mayorazgo», Pintor Hernández Quintana, 7) ponen el complejo a 20 y 22 m. Segunda fuente: la «Revisión del Plan Insular de Piscinas de Tenerife» del Cabildo (deportestenerife.es, diciembre de 2015; tomo II, las fichas de las instalaciones) (ORO-PUB-01, «Complejo Deportivo El Mayorazgo», Pintor Hernández Quintana, s/n, pública); el Ayuntamiento de La Orotava (el reglamento de uso del complejo, BOP del 16-06-2011: una piscina polivalente con al menos dos calles de uso libre); El Día (28-05-2023, en Tenerife Weekly: en uso, cubierta) y Diario de Avisos (09-2023: una instalación de carácter municipal); leídos el 04-12-2026 |
 | `natacion-ofra-santacruz` | 2026-12-04 | el fichero «Centros deportivos y de ocio en Tenerife» de los datos abiertos del Cabildo (CC BY; datos/cabildo/centros-deportivos-y-de-ocio-en-tenerife.csv): «Piscina Concha Fernandez de Misa», Diego de Almagro, 1, Las Delicias (28.451308, -16.278984); la fila del complejo («Complejo Deportivo de Tenerife Santa Cruz-Ofra») queda a 19 m y el complejo en OpenStreetMap, el extracto de Geofabrik con datos del 26-09-2026 (datos/osm-geofabrik/osm/osm_pois_tenerife.json; ODbL) («Complejo Deportivo Insular Santa Cruz-Ofra», area/153593894), a 81 m. Segunda fuente: el Cabildo (tenerife.es: el Complejo Deportivo de Tenerife Santa Cruz-Ofra, en la calle Diego de Almagro, 1, con el Centro Insular de Tenis Salvador Lecuona, el pabellón Sergio Rodríguez y la piscina Concha Fernández de Misa, con cursos de natación y natación para bebés) y la «Revisión del Plan Insular de Piscinas de Tenerife» del Cabildo (deportestenerife.es, diciembre de 2015; tomo II, las fichas de las instalaciones) (SC-PUB-03, pública); leídos el 04-12-2026 |
+| `natacion-pancracio-santiagoteide` | 2026-12-05 | OpenStreetMap, el extracto de Geofabrik con datos del 26-09-2026 (datos/osm-geofabrik/osm/osm_pois_tenerife.json; ODbL): «Complejo Deportivo Pancracio Socas García», area/375583221, sports_centre (28.231785, -16.837128); en las teselas de OpenStreetMap de la app (mapa/tenerife-osm.pmtiles), dentro de un edificio; el fichero del Cabildo no lo tiene. Segunda fuente: la «Revisión del Plan Insular de Piscinas de Tenerife» del Cabildo (deportestenerife.es, diciembre de 2015; tomo II, las fichas de las instalaciones) (STA-PUB-01, «Complejo Deportivo Pancracio Socas García», calle Lajial, 8, Puerto de Santiago, pública) y El Día (12-03-2025, en Tenerife Weekly: la piscina del complejo, en Puerto de Santiago, entra en la red EPIC de piscinas inteligentes, con la mitad pagada por el Ayuntamiento, y la inaugura el alcalde); leídos el 05-12-2026 |
 | `natacion-polvorin-laguna` | 2026-12-04 | OpenStreetMap, el extracto de Geofabrik con datos del 26-09-2026 (datos/osm-geofabrik/osm/osm_pois_tenerife.json; ODbL): «Piscina Municipal El Polvorín», area/153717001, sports_centre (28.449010, -16.295200); el fichero «Centros deportivos y de ocio en Tenerife» de los datos abiertos del Cabildo (CC BY; datos/cabildo/centros-deportivos-y-de-ocio-en-tenerife.csv) pone el complejo a 99 m («Complejo Deportivo El Polvorín de Taco», Carretera General TF-194 La Cuesta-Taco). Segunda fuente: «La Laguna Inclusiva», la guía del Ayuntamiento de La Laguna (aytolalaguna.es; «Centros deportivos accesibles») (el Centro deportivo El Polvorín de Taco, Ctra. Gral. La Cuesta-Taco s/n: una piscina de agua climatizada y otra pequeña) y la «Revisión del Plan Insular de Piscinas de Tenerife» del Cabildo (deportestenerife.es, diciembre de 2015; tomo II, las fichas de las instalaciones) (LAG-PUB-05, «Piscina Municipal de El Polvorín de Taco», pública); leídos el 04-12-2026 |
 | `natacion-realejos` | 2026-12-04 | OpenStreetMap, el extracto de Geofabrik con datos del 26-09-2026 (datos/osm-geofabrik/osm/osm_pois_tenerife.json; ODbL): «Piscina Deportiva Municipal», area/730821320, sports_centre (28.383859, -16.582744); el fichero «Centros deportivos y de ocio en Tenerife» de los datos abiertos del Cabildo (CC BY; datos/cabildo/centros-deportivos-y-de-ocio-en-tenerife.csv) la pone a 2 m («Piscina Municipal de Los Realejos», San Isidro, 42; dada de alta el 18-10-2023). Segunda fuente: la «Revisión del Plan Insular de Piscinas de Tenerife» del Cabildo (deportestenerife.es, diciembre de 2015; tomo II, las fichas de las instalaciones) (REA-PUB-01, «Piscina Municipal de Los Realejos», Calle San Isidro, pública) y El Día (28-05-2023, en Tenerife Weekly: en uso, cubierta). El Ayuntamiento licitó en octubre de 2025 la «mejora, reforma y ampliación del edificio de la piscina municipal» (TED 657091-2025), y la licitación quedó desierta (su portal de transparencia, «Licitaciones anuladas»); leídos el 04-12-2026 |
 | `natacion-sanbenito-laguna` | 2026-12-04 | OpenStreetMap, el extracto de Geofabrik con datos del 26-09-2026 (datos/osm-geofabrik/osm/osm_pois_tenerife.json; ODbL): «Complejo Deportivo San Benito», node/9563433661, sports_centre (28.491351, -16.328426); el fichero «Centros deportivos y de ocio en Tenerife» de los datos abiertos del Cabildo (CC BY; datos/cabildo/centros-deportivos-y-de-ocio-en-tenerife.csv) lo pone a 7 m («Complejo Deportivo San Benito», Leopoldo de la Rosa Olivera, 4). Segunda fuente: «La Laguna Inclusiva», la guía del Ayuntamiento de La Laguna (aytolalaguna.es; «Centros deportivos accesibles») (el Centro deportivo San Benito, C/ Leopoldo de La Rosa s/n: una piscina de agua climatizada con calles de nado libre y otra pequeña con hidroterapia) y la «Revisión del Plan Insular de Piscinas de Tenerife» del Cabildo (deportestenerife.es, diciembre de 2015; tomo II, las fichas de las instalaciones) (LAG-PUB-03, pública); leídos el 04-12-2026 |
+| `natacion-t3-adeje` | 2026-12-05 | OpenStreetMap, en las teselas de OpenStreetMap de la app (mapa/tenerife-osm.pmtiles): el centro del vaso de 50 m (unos 51 × 25 m) del recinto de Tenerife Top Training (28.106846, -16.751174; la tesela 14/7429/6858); OpenStreetMap, el extracto de Geofabrik con datos del 26-09-2026 (datos/osm-geofabrik/osm/osm_pois_tenerife.json; ODbL) pone el recinto («Tenerife Top Training», area/170337124, sports_centre) a 125 m, en una de sus pistas, y el fichero «Centros deportivos y de ocio en Tenerife» de los datos abiertos del Cabildo (CC BY; datos/cabildo/centros-deportivos-y-de-ocio-en-tenerife.csv), a 176 m («Tenerife Top Training Centro Deportivo», Los Acantilados, La Caleta; dado de alta el 21-08-2017). Segunda fuente: la «Revisión del Plan Insular de Piscinas de Tenerife» del Cabildo (deportestenerife.es, diciembre de 2015; tomo II, las fichas de las instalaciones) (ADE-PRI-02, «T3 Tenerife Top Training», Av. de los Acantilados, s/n, privada) y su web (tenerifetoptraining.com: piscinas al aire libre, una olímpica de 50 m con 10 calles y otra de 25 m con 6; y sus precios de acceso diario para no residentes, con el gimnasio y la piscina según la disponibilidad); leídos el 05-12-2026. Entra por decisión de Jerome (05-12-2026): es privado y vende accesos de un día |
+| `natacion-tasagaya-guimar` | 2026-12-05 | OpenStreetMap, el extracto de Geofabrik con datos del 26-09-2026 (datos/osm-geofabrik/osm/osm_pois_tenerife.json; ODbL): «Piscina de Güímar Tasagaya», area/264653915, sports_centre (28.317131, -16.404961); el fichero «Centros deportivos y de ocio en Tenerife» de los datos abiertos del Cabildo (CC BY; datos/cabildo/centros-deportivos-y-de-ocio-en-tenerife.csv) la pone a 4 m («Piscina Municipal Alfredo Roen Martin», Poeta Arístides Hernández Mora, 13; dada de alta el 27-09-2024). Segunda fuente: la «Revisión del Plan Insular de Piscinas de Tenerife» del Cabildo (deportestenerife.es, diciembre de 2015; tomo II, las fichas de las instalaciones) (GUI-PUB-01, «Piscina Municipal Tasagaya Güímar», Calle del Poeta Arístides Hernández Mora, 15, pública) y el Ayuntamiento de Güímar (el reglamento de uso de la piscina municipal, en guimar.es, 21-04-2026: la piscina municipal cubierta de Tasagaya, con calles de uso libre); leídos el 05-12-2026 |
 | `nucleo-costa-adeje` | 2026-09-19 | OpenStreetMap, neighbourhood «Costa Adeje» |
 | `nucleo-los-gigantes` | 2026-09-19 | OpenStreetMap, neighbourhood «Los Gigantes» |
 | `nucleo-playa-san-juan` | 2026-09-06 | Censo Nacional de Zonas de Aguas de Bano 2025 · Bandera Azul 2026 · Google Places (listas de playas y charcos, «ninguna coordenada estimada»)  [listasplayascharcos.md] |
@@ -471,7 +478,7 @@ cuáles, así que desde aquí no se pueden separar.
 ## 1 · Con cuánta precisión está escrita cada coordenada
 
 Decimales **significativos** —los ceros de la derecha no cuentan— del eje
-menos preciso de cada ficha. Es la cuenta entera de los 1101, no un umbral:
+menos preciso de cada ficha. Es la cuenta entera de los 1108, no un umbral:
 
 | decimales | cuadrícula | fichas |
 |---|---|---|
@@ -480,7 +487,7 @@ menos preciso de cada ficha. Es la cuenta entera de los 1101, no un umbral:
 | 3 | ~110 m | **131** |
 | 4 | ~11 m | **540** |
 | 5 | ~1 m | **57** |
-| 6 | ~10 cm | **313** |
+| 6 | ~10 cm | **320** |
 | 7 | ~1 cm | **28** |
 | 15 |  | **1** |
 
@@ -621,7 +628,7 @@ Puede ser correcto —dos cosas en el mismo sitio— o una coordenada copiada.
 
 ## 3 · Pares a menos de 25 m que no comparten coordenada
 
-**22 pares.** A esa distancia los dos pines se solapan en el mapa.
+**23 pares.** A esa distancia los dos pines se solapan en el mapa.
 
 - 10 m · `gym-redgym-adeje` y `marcial-bjjaborigen-adeje`
 - 10 m · `pp-la-corona` y `mir-la-corona-guimar`
@@ -629,6 +636,7 @@ Puede ser correcto —dos cosas en el mismo sitio— o una coordenada copiada.
 - 11 m · `pesca-los-abrigos` y `zona-mariscos-los-abrigos`
 - 11 m · `turismo-sct` y `pk-plaza-espana`
 - 11 m · `ciudad-candelaria` y `pk-plaza-patrona-candelaria`
+- 13 m · `calistenia-elmolino-icod` y `natacion-icod`
 - 14 m · `rest-tipico-mirador-abona` y `pk-poris-abona`
 - 15 m · `kayak-punta-teno` y `faro-teno`
 - 19 m · `gas-7856-la-orotava` y `super-mercadona-orotava`
@@ -657,9 +665,9 @@ Salida de `node tools/auditar_municipio.js`:
 
 ```
 === el municipio que dice la ficha, contra donde cae el punto ===
-  lugares....................................... 1101
-    que nombran un municipio.................... 635
-    de esos, comprobados contra el POLIGONO del Cabildo 625
+  lugares....................................... 1108
+    que nombran un municipio.................... 642
+    de esos, comprobados contra el POLIGONO del Cabildo 632
     y con el punto en el agua: no cae en ningun municipio 10
   solo nombran una zona de varios municipios.... 15
   no declaran municipio......................... 451
@@ -711,14 +719,14 @@ tenerife.es, webtenerife.com, eldia.es y los dos endpoints de Overpass dan
 `000` o `403`. Todo lo de arriba sale de cruzar datos que ya estaban dentro
 del repositorio.
 
-## 6 · Lo que sí queda comprobado sobre los 1101
+## 6 · Lo que sí queda comprobado sobre los 1108
 
 | comprobación | resultado |
 |---|---|
-| Caen dentro de la caja de Tenerife | **1101 de 1101** |
-| Caen en tierra (capa `earth` de OSM) | **1092** de 1101; 9 en el agua a propósito, exentas con su motivo, y **0** que tendrían que estar en tierra (`auditar_en_el_mar.py`) |
-| Ids únicos y con el formato `[a-z0-9-]` | **1101** de 1101 |
-| Tienen `desc` y `cat` en los once idiomas | **1101** de 1101 |
+| Caen dentro de la caja de Tenerife | **1108 de 1108** |
+| Caen en tierra (capa `earth` de OSM) | **1099** de 1108; 9 en el agua a propósito, exentas con su motivo, y **0** que tendrían que estar en tierra (`auditar_en_el_mar.py`) |
+| Ids únicos y con el formato `[a-z0-9-]` | **1108** de 1108 |
+| Tienen `desc` y `cat` en los once idiomas | **1108** de 1108 |
 | Referencias huérfanas desde el planificador | **0** de 161 |
 | Zonas de baño sin orientación | **0** de 99 |
 | `lifeguard` con un valor que no sea true/false/null | **0** |
