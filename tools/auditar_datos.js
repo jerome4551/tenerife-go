@@ -252,8 +252,11 @@ console.log('\n=== lugares ===');
    piscinas en la capa «Natación» (una en Icod de los Vinos, una en Santiago del Teide, dos en Adeje, una en
    Arona, una en Granadilla de Abona y una en Güímar).
    1108 -> 1107 el 5 de diciembre de 2026, antes de publicarlo: fuera la piscina de Los Realejos del 6g
-   (Jérôme: «Fuera»). En la capa, dieciséis piscinas. */
-debe('lugares', PLACES.length, PLACES.length === 1107);
+   (Jérôme: «Fuera»). En la capa, dieciséis piscinas.
+   1107 -> 1115 el 5 de diciembre de 2026: el bloque 6i (nota 107), pádel, tenis y squash del área
+   metropolitana, del norte y del este: la categoría «Pádel, tenis y squash» y ocho clubes (tres en Santa
+   Cruz, uno en La Laguna, dos en Puerto de la Cruz, uno en Los Realejos y uno en Güímar). */
+debe('lugares', PLACES.length, PLACES.length === 1115);
 /* Y el resumen de arriba de AUDITORIA-FINAL.md («# 1 · Qué hay»): decia 787
    con 980 en el mapa (17 de octubre de 2026). Ahora se coteja aqui. */
 {

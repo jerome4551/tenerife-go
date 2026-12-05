@@ -1105,5 +1105,13 @@
  "natacion-t3-adeje": {"desc": "Centro sportivo privato di alto rendimento ad Adeje, con una vasca da 50 metri e una da 25, all'aperto. Vende ai non residenti ingressi giornalieri alla piscina e alla palestra, secondo la disponibilità.", "cat": "Centro sportivo privato · Adeje"},
  "natacion-loscristianos-arona": {"desc": "Piscina comunale ad Arona, con una vasca da 50 metri all'aperto. Chieda gli orari del nuoto libero e se c'è l'ingresso giornaliero.", "cat": "Piscina comunale · Arona"},
  "natacion-jurada-granadilla": {"desc": "Piscina comunale a Granadilla de Abona. Chieda gli orari del nuoto libero e se c'è l'ingresso giornaliero.", "cat": "Piscina comunale · Granadilla de Abona"},
- "natacion-tasagaya-guimar": {"desc": "Piscina comunale coperta a Güímar, con corsie per il nuoto libero. Chieda gli orari del nuoto libero e se c'è l'ingresso giornaliero.", "cat": "Piscina comunale · Güímar"}
+ "natacion-tasagaya-guimar": {"desc": "Piscina comunale coperta a Güímar, con corsie per il nuoto libero. Chieda gli orari del nuoto libero e se c'è l'ingresso giornaliero.", "cat": "Piscina comunale · Güímar"},
+ "raqueta-wurko-santacruz": {"desc": "Club di padel a Santa Cruz, con 11 campi in vetro e una scuola di padel. Prenoti il campo in anticipo e chieda se noleggiano l'attrezzatura.", "cat": "Club di padel · Santa Cruz"},
+ "raqueta-barrancosantos-santacruz": {"desc": "Centro sportivo comunale a Santa Cruz, con 5 campi da padel, di cui 3 coperti. Prenoti il campo in anticipo e chieda se noleggiano l'attrezzatura.", "cat": "Centro sportivo · Santa Cruz"},
+ "raqueta-tenier-santacruz": {"desc": "Scuola e club di tennis a Santa Cruz, con 5 campi in terra battuta. Prenoti il campo in anticipo e chieda se noleggiano l'attrezzatura.", "cat": "Scuola di tennis · Santa Cruz"},
+ "raqueta-360-laguna": {"desc": "Club di padel a La Laguna, con 6 campi in vetro al coperto. Prenoti il campo in anticipo e chieda se noleggiano l'attrezzatura.", "cat": "Club di padel · La Laguna"},
+ "raqueta-lasarenas-puerto": {"desc": "Club di padel e tennis a Puerto de la Cruz, con 3 campi da padel e 2 da tennis. Prenoti il campo in anticipo e chieda se noleggiano l'attrezzatura.", "cat": "Club di padel e tennis · Puerto de la Cruz"},
+ "raqueta-cdo-puerto": {"desc": "Club di tennis e padel a Puerto de la Cruz, con campi all'aperto. Prenoti il campo in anticipo e chieda se noleggiano l'attrezzatura.", "cat": "Club di tennis e padel · Puerto de la Cruz"},
+ "raqueta-miramar-realejos": {"desc": "Club sportivo a Los Realejos, con 3 campi da padel in vetro. Prenoti il campo in anticipo e chieda se noleggiano l'attrezzatura.", "cat": "Club sportivo · Los Realejos"},
+ "raqueta-laspalmeras-guimar": {"desc": "Club di padel a Güímar, con 5 campi all'aperto. Prenoti il campo in anticipo e chieda se noleggiano l'attrezzatura.", "cat": "Club di padel · Güímar"}
 }

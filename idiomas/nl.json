@@ -1105,5 +1105,13 @@
  "natacion-t3-adeje": {"desc": "Privé-sportcentrum voor topsport in Adeje, met een bad van 50 meter en een van 25 meter, in de openlucht. Het verkoopt dagkaarten voor niet-inwoners voor het zwembad en de sportschool, afhankelijk van de beschikbaarheid.", "cat": "Privé-sportcentrum · Adeje"},
  "natacion-loscristianos-arona": {"desc": "Gemeentelijk zwembad in Arona, met een buitenbad van 50 meter. Vraag naar de uren voor vrij zwemmen en of er een dagkaart is.", "cat": "Gemeentelijk zwembad · Arona"},
  "natacion-jurada-granadilla": {"desc": "Gemeentelijk zwembad in Granadilla de Abona. Vraag naar de uren voor vrij zwemmen en of er een dagkaart is.", "cat": "Gemeentelijk zwembad · Granadilla de Abona"},
- "natacion-tasagaya-guimar": {"desc": "Overdekt gemeentelijk zwembad in Güímar, met banen voor vrij zwemmen. Vraag naar de uren voor vrij zwemmen en of er een dagkaart is.", "cat": "Gemeentelijk zwembad · Güímar"}
+ "natacion-tasagaya-guimar": {"desc": "Overdekt gemeentelijk zwembad in Güímar, met banen voor vrij zwemmen. Vraag naar de uren voor vrij zwemmen en of er een dagkaart is.", "cat": "Gemeentelijk zwembad · Güímar"},
+ "raqueta-wurko-santacruz": {"desc": "Padelclub in Santa Cruz, met 11 glazen banen en een padelschool. Reserveer de baan op tijd en vraag of u materiaal kunt huren.", "cat": "Padelclub · Santa Cruz"},
+ "raqueta-barrancosantos-santacruz": {"desc": "Gemeentelijk sportcentrum in Santa Cruz, met 5 padelbanen, waarvan 3 overdekt. Reserveer de baan op tijd en vraag of u materiaal kunt huren.", "cat": "Sportcentrum · Santa Cruz"},
+ "raqueta-tenier-santacruz": {"desc": "Tennisschool en -club in Santa Cruz, met 5 gravelbanen. Reserveer de baan op tijd en vraag of u materiaal kunt huren.", "cat": "Tennisschool · Santa Cruz"},
+ "raqueta-360-laguna": {"desc": "Padelclub in La Laguna, met 6 overdekte glazen banen. Reserveer de baan op tijd en vraag of u materiaal kunt huren.", "cat": "Padelclub · La Laguna"},
+ "raqueta-lasarenas-puerto": {"desc": "Padel- en tennisclub in Puerto de la Cruz, met 3 padelbanen en 2 tennisbanen. Reserveer de baan op tijd en vraag of u materiaal kunt huren.", "cat": "Padel- en tennisclub · Puerto de la Cruz"},
+ "raqueta-cdo-puerto": {"desc": "Tennis- en padelclub in Puerto de la Cruz, met buitenbanen. Reserveer de baan op tijd en vraag of u materiaal kunt huren.", "cat": "Tennis- en padelclub · Puerto de la Cruz"},
+ "raqueta-miramar-realejos": {"desc": "Sportclub in Los Realejos, met 3 glazen padelbanen. Reserveer de baan op tijd en vraag of u materiaal kunt huren.", "cat": "Sportclub · Los Realejos"},
+ "raqueta-laspalmeras-guimar": {"desc": "Padelclub in Güímar, met 5 buitenbanen. Reserveer de baan op tijd en vraag of u materiaal kunt huren.", "cat": "Padelclub · Güímar"}
 }

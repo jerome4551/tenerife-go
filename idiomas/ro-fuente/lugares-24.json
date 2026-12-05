@@ -1,0 +1,119 @@
+{
+ "_": "Rumano (ro) del pádel, el tenis y el squash del mapa (bloque 6i de «Su deporte», nota 107): los clubes de Santa Cruz, La Laguna, Puerto de la Cruz, Los Realejos y Güímar, en la categoría nueva «Pádel, tenis y squash», al final de places[]. Cada texto lleva el castellano que traduce. Lo monta tools/lugares_traduccion.js en idiomas/ro.json cuando todos los trozos casen con index.html.",
+ "idioma": "ro",
+ "fichero": "idiomas/ro.json",
+ "filas": [
+  {
+   "tabla": "places",
+   "clave": "raqueta-wurko-santacruz.desc",
+   "es": "Club de pádel en Santa Cruz, con 11 pistas de cristal y escuela de pádel. Reserve la pista con antelación y pregunte si alquilan el material.",
+   "forma": "texto",
+   "ro": "Club de padel în Santa Cruz, cu 11 terenuri cu pereți de sticlă și o școală de padel. Rezervați terenul din timp și întrebați dacă se poate închiria echipament."
+  },
+  {
+   "tabla": "places",
+   "clave": "raqueta-wurko-santacruz.cat",
+   "es": "Club de pádel · Santa Cruz",
+   "forma": "texto",
+   "ro": "Club de padel · Santa Cruz"
+  },
+  {
+   "tabla": "places",
+   "clave": "raqueta-barrancosantos-santacruz.desc",
+   "es": "Complejo deportivo municipal en Santa Cruz, con 5 pistas de pádel, 3 de ellas cubiertas. Reserve la pista con antelación y pregunte si alquilan el material.",
+   "forma": "texto",
+   "ro": "Complex sportiv municipal în Santa Cruz, cu 5 terenuri de padel, dintre care 3 acoperite. Rezervați terenul din timp și întrebați dacă se poate închiria echipament."
+  },
+  {
+   "tabla": "places",
+   "clave": "raqueta-barrancosantos-santacruz.cat",
+   "es": "Complejo deportivo · Santa Cruz",
+   "forma": "texto",
+   "ro": "Complex sportiv · Santa Cruz"
+  },
+  {
+   "tabla": "places",
+   "clave": "raqueta-tenier-santacruz.desc",
+   "es": "Escuela y club de tenis en Santa Cruz, con 5 pistas de tierra batida. Reserve la pista con antelación y pregunte si alquilan el material.",
+   "forma": "texto",
+   "ro": "Școală și club de tenis în Santa Cruz, cu 5 terenuri de zgură. Rezervați terenul din timp și întrebați dacă se poate închiria echipament."
+  },
+  {
+   "tabla": "places",
+   "clave": "raqueta-tenier-santacruz.cat",
+   "es": "Escuela de tenis · Santa Cruz",
+   "forma": "texto",
+   "ro": "Școală de tenis · Santa Cruz"
+  },
+  {
+   "tabla": "places",
+   "clave": "raqueta-360-laguna.desc",
+   "es": "Club de pádel en La Laguna, con 6 pistas de cristal cubiertas. Reserve la pista con antelación y pregunte si alquilan el material.",
+   "forma": "texto",
+   "ro": "Club de padel în La Laguna, cu 6 terenuri acoperite cu pereți de sticlă. Rezervați terenul din timp și întrebați dacă se poate închiria echipament."
+  },
+  {
+   "tabla": "places",
+   "clave": "raqueta-360-laguna.cat",
+   "es": "Club de pádel · La Laguna",
+   "forma": "texto",
+   "ro": "Club de padel · La Laguna"
+  },
+  {
+   "tabla": "places",
+   "clave": "raqueta-lasarenas-puerto.desc",
+   "es": "Club de pádel y tenis en Puerto de la Cruz, con 3 pistas de pádel y 2 de tenis. Reserve la pista con antelación y pregunte si alquilan el material.",
+   "forma": "texto",
+   "ro": "Club de padel și tenis în Puerto de la Cruz, cu 3 terenuri de padel și 2 de tenis. Rezervați terenul din timp și întrebați dacă se poate închiria echipament."
+  },
+  {
+   "tabla": "places",
+   "clave": "raqueta-lasarenas-puerto.cat",
+   "es": "Club de pádel y tenis · Puerto de la Cruz",
+   "forma": "texto",
+   "ro": "Club de padel și tenis · Puerto de la Cruz"
+  },
+  {
+   "tabla": "places",
+   "clave": "raqueta-cdo-puerto.desc",
+   "es": "Club de tenis y pádel en Puerto de la Cruz, con pistas al aire libre. Reserve la pista con antelación y pregunte si alquilan el material.",
+   "forma": "texto",
+   "ro": "Club de tenis și padel în Puerto de la Cruz, cu terenuri în aer liber. Rezervați terenul din timp și întrebați dacă se poate închiria echipament."
+  },
+  {
+   "tabla": "places",
+   "clave": "raqueta-cdo-puerto.cat",
+   "es": "Club de tenis y pádel · Puerto de la Cruz",
+   "forma": "texto",
+   "ro": "Club de tenis și padel · Puerto de la Cruz"
+  },
+  {
+   "tabla": "places",
+   "clave": "raqueta-miramar-realejos.desc",
+   "es": "Club deportivo en Los Realejos, con 3 pistas de pádel de cristal. Reserve la pista con antelación y pregunte si alquilan el material.",
+   "forma": "texto",
+   "ro": "Club sportiv în Los Realejos, cu 3 terenuri de padel cu pereți de sticlă. Rezervați terenul din timp și întrebați dacă se poate închiria echipament."
+  },
+  {
+   "tabla": "places",
+   "clave": "raqueta-miramar-realejos.cat",
+   "es": "Club deportivo · Los Realejos",
+   "forma": "texto",
+   "ro": "Club sportiv · Los Realejos"
+  },
+  {
+   "tabla": "places",
+   "clave": "raqueta-laspalmeras-guimar.desc",
+   "es": "Club de pádel en Güímar, con 5 pistas al aire libre. Reserve la pista con antelación y pregunte si alquilan el material.",
+   "forma": "texto",
+   "ro": "Club de padel în Güímar, cu 5 terenuri în aer liber. Rezervați terenul din timp și întrebați dacă se poate închiria echipament."
+  },
+  {
+   "tabla": "places",
+   "clave": "raqueta-laspalmeras-guimar.cat",
+   "es": "Club de pádel · Güímar",
+   "forma": "texto",
+   "ro": "Club de padel · Güímar"
+  }
+ ]
+}

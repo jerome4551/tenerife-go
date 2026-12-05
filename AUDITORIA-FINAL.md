@@ -27,7 +27,7 @@ faq/         10 ficheros · 122 respuestas del asistente en cada idioma
 
 | | |
 |---|---|
-| Lugares | **1107**, con descripción y categoría en 11 idiomas (lo coteja `auditar_datos.js`) |
+| Lugares | **1115**, con descripción y categoría en 11 idiomas (lo coteja `auditar_datos.js`) |
 | Líneas | **183** — las 181 del GTFS de TITSA + L1 y L2 del tranvía |
 | Paradas | **6.263** referencias sobre un catálogo de **2.514** marquesinas |
 | Idiomas | es · en · fr · de · it · nl · zh · zht · bg · **pl** — los diez terminados |
@@ -14715,7 +14715,7 @@ entradas del bloque del Teide.
 `idiomas/`, ni en el menú. Las respuestas están; la app todavía no sabe
 enseñarlas.
 
-## Idiomas · 61 tablas, 4011 filas (y 6.418 filas, dentro y fuera del fuente)
+## Idiomas · 61 tablas, 4011 filas (y 6.435 filas, dentro y fuera del fuente)
 
 *(Cifras del 12 de octubre: 34 filas nuevas de `UI_TX` para los avisos de
 AEMET, 3 del asistente para «socorro», 6 para ordenar los favoritos y 2 para
@@ -15014,10 +15014,10 @@ no la secundaria**.
 | Paradas o lugares fuera de Tenerife | **0** |
 | Parada repetida consecutiva en una línea | **0** |
 | `via` con punto mal formado | **0** de 26.593 |
-| Lugares completos (id, nombre, categoría, coordenada, color, emoji) | **1107** |
-| Ids de lugar que cumplen `[a-z0-9-]` | **1107** |
+| Lugares completos (id, nombre, categoría, coordenada, color, emoji) | **1115** |
+| Ids de lugar que cumplen `[a-z0-9-]` | **1115** |
 | Con calidad de agua, y su año | **46** · 46 |
-| Con alias de búsqueda, que los 3 filtros leen | **94** |
+| Con alias de búsqueda, que los 3 filtros leen | **97** |
 | Con aviso `warn`, y su tipo existe en `WARN_I18N` | **117** · 0 huérfanos |
 | De esos, `warn:"mar"` | **50** |
 | URLs de lugar sin cifrar | **0** de 31 |
@@ -15127,6 +15127,9 @@ Jérôme dejó fuera (dos filas menos de `places[]` en cada idioma de `idiomas/*
 filas y 6.413.
 Y ese mismo día, cinco filas más de `UI_TX`, las de la dirección de «A→B» (bloque 2 de la auditoría del 4 de
 diciembre, nota 102): 61 tablas, 4.011 filas y 6.418.
+Y ese mismo día, de 1107 a 1115 lugares: el pádel, el tenis y el squash del área metropolitana, del norte y del este
+(bloque 6i, nota 107), con ocho clubes (dieciséis filas más de `places[]` en cada idioma de `idiomas/*.json`: 2.554) y
+«Pádel, tenis y squash» en las categorías de `LANGS`: 61 tablas, 4.011 filas y 6.435.
 
 Lo que aparece y **viene de TITSA tal cual**: las paradas 5279 «La Romántica» y
 5280 «Geranios» comparten coordenada exacta en `stops.txt`, y 73 paradas no

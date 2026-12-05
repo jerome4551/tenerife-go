@@ -1105,5 +1105,13 @@
  "natacion-t3-adeje": {"desc": "Private high-performance sports centre in Adeje, with a 50-metre pool and a 25-metre one, both outdoors. It sells day passes for non-residents to the pool and the gym, subject to availability.", "cat": "Private sports centre · Adeje"},
  "natacion-loscristianos-arona": {"desc": "Municipal swimming pool in Arona, with an outdoor 50-metre pool. Ask about the free-swim hours and whether a day ticket is available.", "cat": "Municipal pool · Arona"},
  "natacion-jurada-granadilla": {"desc": "Municipal swimming pool in Granadilla de Abona. Ask about the free-swim hours and whether a day ticket is available.", "cat": "Municipal pool · Granadilla de Abona"},
- "natacion-tasagaya-guimar": {"desc": "Indoor municipal swimming pool in Güímar, with lanes for free swimming. Ask about the free-swim hours and whether a day ticket is available.", "cat": "Municipal pool · Güímar"}
+ "natacion-tasagaya-guimar": {"desc": "Indoor municipal swimming pool in Güímar, with lanes for free swimming. Ask about the free-swim hours and whether a day ticket is available.", "cat": "Municipal pool · Güímar"},
+ "raqueta-wurko-santacruz": {"desc": "Padel club in Santa Cruz, with 11 glass-walled courts and a padel school. Book a court in advance and ask whether equipment can be hired.", "cat": "Padel club · Santa Cruz"},
+ "raqueta-barrancosantos-santacruz": {"desc": "Municipal sports centre in Santa Cruz, with 5 padel courts, 3 of them covered. Book a court in advance and ask whether equipment can be hired.", "cat": "Sports centre · Santa Cruz"},
+ "raqueta-tenier-santacruz": {"desc": "Tennis school and club in Santa Cruz, with 5 clay courts. Book a court in advance and ask whether equipment can be hired.", "cat": "Tennis school · Santa Cruz"},
+ "raqueta-360-laguna": {"desc": "Padel club in La Laguna, with 6 indoor glass-walled courts. Book a court in advance and ask whether equipment can be hired.", "cat": "Padel club · La Laguna"},
+ "raqueta-lasarenas-puerto": {"desc": "Padel and tennis club in Puerto de la Cruz, with 3 padel courts and 2 tennis courts. Book a court in advance and ask whether equipment can be hired.", "cat": "Padel and tennis club · Puerto de la Cruz"},
+ "raqueta-cdo-puerto": {"desc": "Tennis and padel club in Puerto de la Cruz, with outdoor courts. Book a court in advance and ask whether equipment can be hired.", "cat": "Tennis and padel club · Puerto de la Cruz"},
+ "raqueta-miramar-realejos": {"desc": "Sports club in Los Realejos, with 3 glass-walled padel courts. Book a court in advance and ask whether equipment can be hired.", "cat": "Sports club · Los Realejos"},
+ "raqueta-laspalmeras-guimar": {"desc": "Padel club in Güímar, with 5 outdoor courts. Book a court in advance and ask whether equipment can be hired.", "cat": "Padel club · Güímar"}
 }

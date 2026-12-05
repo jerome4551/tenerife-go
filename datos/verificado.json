@@ -1286,6 +1286,38 @@
   "natacion-tasagaya-guimar": {
    "fecha": "2026-12-05",
    "fuente": "OpenStreetMap, el extracto de Geofabrik con datos del 26-09-2026 (datos/osm-geofabrik/osm/osm_pois_tenerife.json; ODbL): «Piscina de Güímar Tasagaya», area/264653915, sports_centre (28.317131, -16.404961); el fichero «Centros deportivos y de ocio en Tenerife» de los datos abiertos del Cabildo (CC BY; datos/cabildo/centros-deportivos-y-de-ocio-en-tenerife.csv) la pone a 4 m («Piscina Municipal Alfredo Roen Martin», Poeta Arístides Hernández Mora, 13; dada de alta el 27-09-2024). Segunda fuente: la «Revisión del Plan Insular de Piscinas de Tenerife» del Cabildo (deportestenerife.es, diciembre de 2015; tomo II, las fichas de las instalaciones) (GUI-PUB-01, «Piscina Municipal Tasagaya Güímar», Calle del Poeta Arístides Hernández Mora, 15, pública) y el Ayuntamiento de Güímar (el reglamento de uso de la piscina municipal, en guimar.es, 21-04-2026: la piscina municipal cubierta de Tasagaya, con calles de uso libre); leídos el 05-12-2026"
+  },
+  "raqueta-wurko-santacruz": {
+   "fecha": "2026-12-05",
+   "fuente": "el fichero «Centros deportivos y de ocio en Tenerife» de los datos abiertos del Cabildo (CC BY; datos/cabildo/centros-deportivos-y-de-ocio-en-tenerife.csv): «Helth Spacenta Cruz Padel» (así, en el fichero), Subida al Mayorazgo, 27, P. I. El Mayorazgo (28.44393812, -16.28527337; dado de alta el 15-02-2017; su web, wurkopadeltenerife.com). Segunda fuente: su página de reservas en Playtomic (playtomic.com/clubs/wurkopadel: 11 pistas de cristal y su escuela de pádel, en la Subida al Mayorazgo, 27); leídos el 05-12-2026"
+  },
+  "raqueta-barrancosantos-santacruz": {
+   "fecha": "2026-12-05",
+   "fuente": "OpenStreetMap, el extracto de Geofabrik con datos del 26-09-2026 (datos/osm-geofabrik/osm/osm_pois_tenerife.json; ODbL): «Complejo deportivo Barranco de Santos», area/1431040914, sports_centre (28.464574, -16.257497); en las teselas de OpenStreetMap de la app (mapa/tenerife-osm.pmtiles), a 13 y a 21 m de dos pistas. Segunda fuente: Diario de Avisos (27-06-2026: el complejo del Servicio de Deportes del Ayuntamiento de Santa Cruz, con cinco pistas de pádel, tres de ellas cubiertas, que se reservan en santacruzentrena.es); leído el 05-12-2026"
+  },
+  "raqueta-tenier-santacruz": {
+   "fecha": "2026-12-05",
+   "fuente": "el fichero «Centros deportivos y de ocio en Tenerife» de los datos abiertos del Cabildo (CC BY; datos/cabildo/centros-deportivos-y-de-ocio-en-tenerife.csv): «Canarias Tennis Academy», Camino El Llanito, Los Campitos (28.48503497, -16.26072383; dado de alta el 20-02-2017); en las teselas de OpenStreetMap de la app (mapa/tenerife-osm.pmtiles), a 5 m de una pista. Segunda fuente: su página de reservas en Playtomic (playtomic.com/clubs/tenier-tennis-academy: «TENIER Los Campitos», cinco pistas de tenis de tierra batida, en la calle El Llanito, junto al campo de fútbol, y sus torneos); leídos el 05-12-2026"
+  },
+  "raqueta-360-laguna": {
+   "fecha": "2026-12-05",
+   "fuente": "el fichero «Centros deportivos y de ocio en Tenerife» de los datos abiertos del Cabildo (CC BY; datos/cabildo/centros-deportivos-y-de-ocio-en-tenerife.csv): «360 Padel Indoor», Camino Los Pescadores, 9, Z. I. Las Torres de Taco, nave 1A (28.45226057, -16.29578344; dado de alta el 15-02-2017). Segunda fuente: su página de reservas en Playtomic (playtomic.com/clubs/360-padel-indoor: seis pistas de pádel de cristal bajo techo, en el Camino Los Pescadores, 9); leídos el 05-12-2026"
+  },
+  "raqueta-lasarenas-puerto": {
+   "fecha": "2026-12-05",
+   "fuente": "OpenStreetMap, el extracto de Geofabrik con datos del 26-09-2026 (datos/osm-geofabrik/osm/osm_pois_tenerife.json; ODbL): «Club de tenis y padel Las Arenas», area/86039889, sports_centre (28.398914, -16.547958); el fichero «Centros deportivos y de ocio en Tenerife» de los datos abiertos del Cabildo (CC BY; datos/cabildo/centros-deportivos-y-de-ocio-en-tenerife.csv) lo pone a 4 m («Club Tenis y Padel Las Arenas», carretera general TF-312 Puerto de la Cruz-Las Arenas, 129; dado de alta el 30-01-2019). Segunda fuente: su página de reservas en Playtomic (playtomic.com/clubs/club-padel-y-pickleball-las-arenas: tres pistas de pádel y dos de tenis); leídos el 05-12-2026"
+  },
+  "raqueta-cdo-puerto": {
+   "fecha": "2026-12-05",
+   "fuente": "el fichero «Centros deportivos y de ocio en Tenerife» de los datos abiertos del Cabildo (CC BY; datos/cabildo/centros-deportivos-y-de-ocio-en-tenerife.csv): «Club de Tenis Puerto de la Cruz», calle Hibisco, 4 (28.40954031, -16.53973164; dado de alta el 09-05-2016; su web, cdopuertodelacruz.com, no se ha podido leer). Segunda fuente: padeldir.com (el «Centro Deportivo y de Ocio Puerto de la Cruz», en la calle Hibisco, 4, con sus pistas al aire libre); leídos el 05-12-2026"
+  },
+  "raqueta-miramar-realejos": {
+   "fecha": "2026-12-05",
+   "fuente": "OpenStreetMap, el extracto de Geofabrik con datos del 26-09-2026 (datos/osm-geofabrik/osm/osm_pois_tenerife.json; ODbL): «Club Miramar», area/707934556, sports_centre (28.401847, -16.577109); en las teselas de OpenStreetMap de la app (mapa/tenerife-osm.pmtiles), las pistas más cercanas quedan a 74 m. Segunda fuente: su página de reservas en Playtomic (playtomic.com/clubs/club-miramar: tres pistas de pádel de cristal, un espacio de fútbol sala, un jardín con piscina y su cafetería); leídos el 05-12-2026"
+  },
+  "raqueta-laspalmeras-guimar": {
+   "fecha": "2026-12-05",
+   "fuente": "el fichero «Centros deportivos y de ocio en Tenerife» de los datos abiertos del Cabildo (CC BY; datos/cabildo/centros-deportivos-y-de-ocio-en-tenerife.csv): «Club de Padel Las Palmeras», avenida Ingeniero Manuel González, 2 (28.29470135, -16.37759483; dado de alta el 27-09-2024; su web, tiendapadelpoint.com). Segunda fuente: su página de reservas en Playtomic (playtomic.com/clubs/las-palmeras-guimar-2-0: «Las Palmeras Guimar 2.0», cinco pistas de pádel al aire libre, en la avenida Ingeniero Manuel González, 1); leídos el 05-12-2026"
   }
  },
  "areas": {
