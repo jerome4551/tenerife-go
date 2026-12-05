@@ -1,5 +1,5 @@
 {
- "_": "Rumano (ro) de la natación del mapa (bloque 6g de «Su deporte», nota 103): las piscinas de Santa Cruz, La Laguna, La Matanza de Acentejo, La Orotava, Puerto de la Cruz y Los Realejos, en la categoría nueva «Natación», al final de places[]. Cada texto lleva el castellano que traduce. Lo monta tools/lugares_traduccion.js en idiomas/ro.json cuando todos los trozos casen con index.html.",
+ "_": "Rumano (ro) de la natación del mapa (bloque 6g de «Su deporte», nota 103): las piscinas de Santa Cruz, La Laguna, La Matanza de Acentejo, La Orotava y Puerto de la Cruz, en la categoría nueva «Natación», al final de places[]. Cada texto lleva el castellano que traduce. Lo monta tools/lugares_traduccion.js en idiomas/ro.json cuando todos los trozos casen con index.html.",
  "idioma": "ro",
  "fichero": "idiomas/ro.json",
  "filas": [
@@ -128,20 +128,6 @@
    "es": "Piscina del Cabildo · Puerto de la Cruz",
    "forma": "texto",
    "ro": "Piscina Cabildo-ului · Puerto de la Cruz"
-  },
-  {
-   "tabla": "places",
-   "clave": "natacion-realejos.desc",
-   "es": "Piscina municipal cubierta en Los Realejos. Pregunte por el horario de nado libre y por la entrada de un día.",
-   "forma": "texto",
-   "ro": "Piscină municipală acoperită în Los Realejos. Întrebați de orele de înot liber și dacă există bilet pentru o zi."
-  },
-  {
-   "tabla": "places",
-   "clave": "natacion-realejos.cat",
-   "es": "Piscina municipal · Los Realejos",
-   "forma": "texto",
-   "ro": "Piscină municipală · Los Realejos"
   }
  ]
 }

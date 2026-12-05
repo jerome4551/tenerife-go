@@ -250,8 +250,10 @@ console.log('\n=== lugares ===');
    de Acentejo, una en La Orotava, una en Puerto de la Cruz y una en Los Realejos).
    1101 -> 1108 el 5 de diciembre de 2026: el bloque 6h (nota 106), la natación del resto de la isla: siete
    piscinas en la capa «Natación» (una en Icod de los Vinos, una en Santiago del Teide, dos en Adeje, una en
-   Arona, una en Granadilla de Abona y una en Güímar). */
-debe('lugares', PLACES.length, PLACES.length === 1108);
+   Arona, una en Granadilla de Abona y una en Güímar).
+   1108 -> 1107 el 5 de diciembre de 2026, antes de publicarlo: fuera la piscina de Los Realejos del 6g
+   (Jérôme: «Fuera»). En la capa, dieciséis piscinas. */
+debe('lugares', PLACES.length, PLACES.length === 1107);
 /* Y el resumen de arriba de AUDITORIA-FINAL.md («# 1 · Qué hay»): decia 787
    con 980 en el mapa (17 de octubre de 2026). Ahora se coteja aqui. */
 {
