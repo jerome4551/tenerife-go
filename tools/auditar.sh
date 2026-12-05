@@ -267,6 +267,12 @@ echo; echo "════════ la direccion de «A→B»: sugiere la app, 
 # pausa al escribir, y su politica de uso lo prohibe. Con un Nominatim de mentira: ni una peticion mientras se
 # escribe, una por busqueda pedida, 1 s entre dos, nada dos veces, el interruptor, sin conexion y los once idiomas.
 control probar_direcciones.js node tools/probar_direcciones.js "$PUERTO"
+echo; echo "════════ «He olvidado mi contraseña»: pedir el enlace, volver del correo y poner la nueva ════════"
+# Desde el 4 de diciembre de 2026 (nota 105; auditoria del 4-12, A4). Quien olvidaba la contraseña perdia la
+# cuenta. Con un Supabase de mentira: lo que se le pide y con que direccion de vuelta, lo que se dice despues,
+# la sesion fuera de la barra de direcciones, la contraseña nueva con sus reglas, el enlace caducado, la pagina
+# recargada a medias, los once idiomas y la frase de la politica de privacidad.
+control probar_recuperar.js node tools/probar_recuperar.js "$PUERTO"
 echo; echo "════════ «Organice su día» entero, en los once idiomas, con los tramos calculados ════════"
 # Desde el 13 de octubre de 2026: el tiempo entre paradas era un rotulo fijo
 # («En guagua ~25 min» para cualquier tramo) y varios titulos salian sin traducir.

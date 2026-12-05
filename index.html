@@ -4552,6 +4552,14 @@ window.onunhandledrejection = function(e) {
   .auth-logout-btn:hover { background: rgba(248,113,113,0.18); color: #fecaca; }
   /* Eliminar la cuenta: discreto, y con la confirmacion dentro de la propia
      ventana (traducida; el confirm() del navegador saldria en su idioma) */
+  /* «¿Ha olvidado su contraseña?» y «Volver a iniciar sesión» (4 de diciembre de 2026, nota 105): un enlace
+     debajo del boton, no otro boton; 44 px de alto, para el dedo. Y el email de la cuenta a la que se le
+     pone la contraseña nueva. */
+  .auth-olvido-btn { display: block; width: 100%; min-height: 44px; margin-top: 6px; background: none; border: none;
+    color: var(--gold-light); font-size: 0.85rem; text-decoration: underline; cursor: pointer; padding: 8px 6px;
+    font-family: inherit; }
+  .auth-olvido-btn:hover { color: var(--gold); }
+  .auth-nueva-email { text-align: center; margin: -6px 0 14px; word-break: break-all; }
   .auth-borrar-btn { width: 100%; margin-top: 10px; background: none; border: none;
     color: rgba(252,165,165,0.75); font-size: 0.78rem; text-decoration: underline;
     cursor: pointer; padding: 6px; font-family: inherit; }
@@ -9795,6 +9803,23 @@ Object.assign(UI_TX, {
 /* La politica de privacidad, en los nueve idiomas. Estaba entera en
    castellano: un aleman o un chino leian el aviso legal en un idioma que no
    entienden, que es justo lo que un aviso legal no puede permitirse. */
+/* «He olvidado mi contraseña» (4 de diciembre de 2026, nota 105; auditoria del 4-12, A4): el enlace de la
+   pestaña de entrar, el formulario que pide el correo y el de la contraseña nueva. authOlvidoEnviado no dice
+   si hay cuenta con ese email: es lo mismo para toda peticion que Supabase acepta. */
+Object.assign(UI_TX, {
+  "authOlvidoEnlace": {"es": "¿Ha olvidado su contraseña?", "en": "Forgotten your password?", "fr": "Mot de passe oublié ?", "de": "Passwort vergessen?", "it": "Password dimenticata?", "nl": "Wachtwoord vergeten?", "zh": "忘记密码？", "zht": "忘記密碼？", "bg": "Забравена парола?", "pl": "Zapomniane hasło?", "ro": "Ați uitat parola?"},
+  "authOlvidoTexto": {"es": "Escriba el email de su cuenta y le enviaremos un enlace para poner una contraseña nueva.", "en": "Enter the email of your account and we will send you a link to set a new password.", "fr": "Saisissez l’email de votre compte et nous vous enverrons un lien pour choisir un nouveau mot de passe.", "de": "Geben Sie die E-Mail-Adresse Ihres Kontos ein. Wir schicken Ihnen einen Link, mit dem Sie ein neues Passwort festlegen können.", "it": "Scriva l’email del Suo account e Le invieremo un link per impostare una nuova password.", "nl": "Vul het e-mailadres van uw account in en we sturen u een link om een nieuw wachtwoord in te stellen.", "zh": "请输入您账户的电子邮箱，我们会向您发送一个用于设置新密码的链接。", "zht": "請輸入您帳戶的電子郵件，我們會向您傳送一個用來設定新密碼的連結。", "bg": "Въведете имейла на акаунта си и ще ви изпратим линк, с който да зададете нова парола.", "pl": "Proszę wpisać e-mail konta, a wyślemy link do ustawienia nowego hasła.", "ro": "Introduceți e-mailul contului dumneavoastră și vă vom trimite un link pentru a seta o parolă nouă."},
+  "authOlvidoEnviar": {"es": "Enviar el enlace", "en": "Send the link", "fr": "Envoyer le lien", "de": "Link senden", "it": "Invia il link", "nl": "Link versturen", "zh": "发送链接", "zht": "傳送連結", "bg": "Изпращане на линка", "pl": "Wyślij link", "ro": "Trimiteți linkul"},
+  "authOlvidoVolver": {"es": "Volver a iniciar sesión", "en": "Back to log in", "fr": "Retour à la connexion", "de": "Zurück zur Anmeldung", "it": "Torna all’accesso", "nl": "Terug naar inloggen", "zh": "返回登录", "zht": "返回登入", "bg": "Назад към входа", "pl": "Wróć do logowania", "ro": "Înapoi la conectare"},
+  "authOlvidoEnviado": {"es": "Si hay una cuenta con ese email, le hemos enviado un enlace para poner una contraseña nueva. Mire también en el correo no deseado.", "en": "If there is an account with that email, we have sent you a link to set a new password. Check your spam folder too.", "fr": "S’il existe un compte avec cet email, nous vous avons envoyé un lien pour choisir un nouveau mot de passe. Regardez aussi dans vos courriers indésirables.", "de": "Falls es ein Konto mit dieser E-Mail-Adresse gibt, haben wir Ihnen einen Link zum Festlegen eines neuen Passworts geschickt. Sehen Sie auch im Spam-Ordner nach.", "it": "Se esiste un account con questa email, Le abbiamo inviato un link per impostare una nuova password. Controlli anche nella posta indesiderata.", "nl": "Als er een account met dit e-mailadres bestaat, hebben we u een link gestuurd om een nieuw wachtwoord in te stellen. Kijk ook in uw map met ongewenste e-mail.", "zh": "如果该电子邮箱对应的账户存在，我们已向您发送用于设置新密码的链接。也请查看垃圾邮件文件夹。", "zht": "如果該電子郵件對應的帳戶存在，我們已向您傳送用來設定新密碼的連結。也請查看垃圾郵件資料夾。", "bg": "Ако има акаунт с този имейл, изпратихме ви линк, с който да зададете нова парола. Проверете и папката за спам.", "pl": "Jeśli istnieje konto z tym adresem e-mail, wysłaliśmy link do ustawienia nowego hasła. Warto sprawdzić też folder ze spamem.", "ro": "Dacă există un cont cu acest e-mail, v-am trimis un link pentru a seta o parolă nouă. Verificați și în dosarul de spam."},
+  "authOlvidoEspere": {"es": "Ya se ha pedido hace un momento. Espere unos minutos antes de volver a intentarlo.", "en": "It was requested a moment ago. Wait a few minutes before trying again.", "fr": "La demande vient d’être faite. Attendez quelques minutes avant de réessayer.", "de": "Der Link wurde gerade erst angefordert. Warten Sie einige Minuten, bevor Sie es erneut versuchen.", "it": "È stato appena richiesto. Attenda qualche minuto prima di riprovare.", "nl": "Het is zojuist aangevraagd. Wacht enkele minuten voordat u het opnieuw probeert.", "zh": "刚刚已经申请过。请等待几分钟后再试。", "zht": "剛剛已經申請過。請等待幾分鐘後再試。", "bg": "Вече е поискано преди малко. Изчакайте няколко минути, преди да опитате отново.", "pl": "O link poproszono przed chwilą. Proszę odczekać kilka minut przed kolejną próbą.", "ro": "A fost cerut acum câteva momente. Așteptați câteva minute înainte de a încerca din nou."},
+  "authEnlaceCaducado": {"es": "El enlace del correo ha caducado o ya se ha usado. Puede pedir otro aquí.", "en": "The link in the email has expired or has already been used. You can ask for another one here.", "fr": "Le lien de l’email a expiré ou a déjà été utilisé. Vous pouvez en demander un autre ici.", "de": "Der Link aus der E-Mail ist abgelaufen oder wurde bereits verwendet. Hier können Sie einen neuen anfordern.", "it": "Il link dell’email è scaduto o è già stato usato. Può richiederne un altro qui.", "nl": "De link uit de e-mail is verlopen of al gebruikt. U kunt hier een nieuwe aanvragen.", "zh": "邮件中的链接已过期或已被使用。您可以在这里重新申请。", "zht": "郵件中的連結已過期或已被使用。您可以在這裡重新申請。", "bg": "Линкът от имейла е изтекъл или вече е използван. Можете да поискате нов тук.", "pl": "Link z e-maila wygasł albo został już użyty. Tutaj można poprosić o nowy.", "ro": "Linkul din e-mail a expirat sau a fost deja folosit. Puteți cere altul aici."},
+  "authNuevaTexto": {"es": "Escriba la contraseña nueva de su cuenta.", "en": "Enter the new password for your account.", "fr": "Saisissez le nouveau mot de passe de votre compte.", "de": "Geben Sie das neue Passwort für Ihr Konto ein.", "it": "Scriva la nuova password del Suo account.", "nl": "Vul het nieuwe wachtwoord voor uw account in.", "zh": "请输入您账户的新密码。", "zht": "請輸入您帳戶的新密碼。", "bg": "Въведете новата парола за акаунта си.", "pl": "Proszę wpisać nowe hasło do konta.", "ro": "Introduceți parola nouă a contului dumneavoastră."},
+  "authNuevaLabel": {"es": "Contraseña nueva", "en": "New password", "fr": "Nouveau mot de passe", "de": "Neues Passwort", "it": "Nuova password", "nl": "Nieuw wachtwoord", "zh": "新密码", "zht": "新密碼", "bg": "Нова парола", "pl": "Nowe hasło", "ro": "Parolă nouă"},
+  "authNuevaGuardar": {"es": "Guardar la contraseña", "en": "Save the password", "fr": "Enregistrer le mot de passe", "de": "Passwort speichern", "it": "Salva la password", "nl": "Wachtwoord opslaan", "zh": "保存密码", "zht": "儲存密碼", "bg": "Запазване на паролата", "pl": "Zapisz hasło", "ro": "Salvați parola"},
+  "authNuevaHecho": {"es": "Contraseña cambiada. Ya ha iniciado sesión.", "en": "Password changed. You are now logged in.", "fr": "Mot de passe modifié. Votre session est ouverte.", "de": "Passwort geändert. Sie sind jetzt angemeldet.", "it": "Password cambiata. Ora ha effettuato l’accesso.", "nl": "Wachtwoord gewijzigd. U bent nu ingelogd.", "zh": "密码已更改。您现已登录。", "zht": "密碼已變更。您現已登入。", "bg": "Паролата е сменена. Вече сте влезли в акаунта си.", "pl": "Hasło zostało zmienione. Można już korzystać z konta.", "ro": "Parola a fost schimbată. V-ați conectat."},
+  "authNuevaIgual": {"es": "La contraseña nueva tiene que ser distinta de la anterior.", "en": "The new password must be different from the old one.", "fr": "Le nouveau mot de passe doit être différent de l’ancien.", "de": "Das neue Passwort muss sich vom alten unterscheiden.", "it": "La nuova password deve essere diversa dalla precedente.", "nl": "Het nieuwe wachtwoord moet anders zijn dan het oude.", "zh": "新密码必须与旧密码不同。", "zht": "新密碼必須與舊密碼不同。", "bg": "Новата парола трябва да е различна от старата.", "pl": "Nowe hasło musi być inne niż poprzednie.", "ro": "Parola nouă trebuie să fie diferită de cea veche."}
+});
 /* Borrar la cuenta desde la app (Google Play lo exige: LANZAMIENTO-PLAY.md
    1.2, 16 de octubre de 2026). cuentaBorrarBtn y cuentaBorrarPagina los
    leen tambien generar_borrar_cuenta.py y generar_privacidad.py: la
@@ -9853,7 +9878,7 @@ Object.assign(UI_TX, {
   "ppTercTitulo": {"es":"Terceros que reciben datos", "en":"Third parties that receive data", "fr":"Tiers qui reçoivent des données", "de":"Dritte, die Daten erhalten", "it":"Terzi che ricevono dati", "nl":"Derden die gegevens ontvangen", "zh":"接收数据的第三方", "zht":"接收資料的第三方", "bg":"Трети страни, които получават данни", "pl":"Podmioty trzecie, które otrzymują dane", "ro":"Terți care primesc date"},
   "ppTercIntro": {"es":"Para funcionar, la app pide datos a servicios externos. Todos reciben su dirección IP y, además:", "en":"To work, the app requests data from outside services. They all receive your IP address and, in addition:", "fr":"Pour fonctionner, l’app interroge des services externes. Tous reçoivent votre adresse IP et, en plus :", "de":"Damit sie funktioniert, fragt die App externe Dienste ab. Alle erhalten Ihre IP-Adresse und außerdem:", "it":"Per funzionare, l’app interroga servizi esterni. Tutti ricevono il Suo indirizzo IP e inoltre:", "nl":"Om te werken vraagt de app gegevens op bij externe diensten. Ze ontvangen allemaal uw IP-adres en daarnaast:", "zh":"为了正常运行，应用会向外部服务请求数据。它们都会收到您的 IP 地址，此外还有：", "zht":"為了正常運作，應用程式會向外部服務請求資料。它們都會收到您的 IP 位址，此外還有：", "bg":"За да работи, приложението заявява данни от външни услуги. Всички получават вашия IP адрес и освен това:", "pl":"Żeby działać, aplikacja pobiera dane z usług zewnętrznych. Wszystkie otrzymują adres IP urządzenia, a ponadto:", "ro":"Pentru a funcționa, aplicația cere date de la servicii externe. Toate primesc adresa dumneavoastră IP și, în plus:"},
   "ppTercSupabase": {"es":"cuenta, favoritos, suscripción de notificaciones y, con su permiso, el perfil y los progresos.", "en":"account, favourites, notification subscription and, with your permission, profile and progress.", "fr":"compte, favoris, abonnement aux notifications et, avec votre accord, profil et progrès.", "de":"Konto, Favoriten, Benachrichtigungs-Abo und, mit Ihrer Einwilligung, Profil und Fortschritte.", "it":"account, preferiti, iscrizione alle notifiche e, con il consenso, profilo e progressi.", "nl":"account, favorieten, meldingsabonnement en, met uw toestemming, profiel en voortgang.", "zh":"账户、收藏、通知订阅，以及经您同意的个人资料和进展。", "zht":"帳戶、收藏、通知訂閱，以及經您同意的個人檔案與進展。", "bg":"акаунт, любими, абонамент за известия и, с ваше съгласие, профил и напредък.", "pl":"konto, ulubione, subskrypcję powiadomień oraz – za zgodą – profil i postępy.", "ro":"contul, favoritele, abonamentul la notificări și, cu permisiunea dumneavoastră, profilul și progresele."},
-  "ppTercHibp": {"es":"al crear la cuenta, la app comprueba si la contraseña que eligió está en las listas de contraseñas robadas en ataques a otras webs. Solo envía un trozo pequeño de un código hecho a partir de la contraseña, nunca la contraseña ni su correo. La comparación final la hace su dispositivo.", "en":"when you create the account, the app checks whether the password you chose is on the lists of passwords stolen in attacks on other websites. It only sends a small piece of a code made from the password, never the password or your email address. The final comparison is done by your device.", "fr":"à la création du compte, l’app vérifie si le mot de passe que vous avez choisi figure dans les listes de mots de passe volés lors d’attaques contre d’autres sites. Elle n’envoie qu’un petit morceau d’un code calculé à partir du mot de passe, jamais le mot de passe ni votre adresse e-mail. La comparaison finale est faite par votre appareil.", "de":"beim Anlegen des Kontos prüft die App, ob das von Ihnen gewählte Passwort auf den Listen von Passwörtern steht, die bei Angriffen auf andere Websites gestohlen wurden. Sie sendet nur ein kleines Stück eines aus dem Passwort berechneten Codes, nie das Passwort oder Ihre E-Mail-Adresse. Den endgültigen Abgleich macht Ihr Gerät.", "it":"quando crea l’account, l’app controlla se la password che ha scelto compare negli elenchi di password rubate in attacchi ad altri siti. Invia solo un piccolo pezzo di un codice ricavato dalla password, mai la password né il Suo indirizzo e-mail. Il confronto finale lo fa il Suo dispositivo.", "nl":"bij het aanmaken van het account controleert de app of het wachtwoord dat u hebt gekozen op de lijsten staat van wachtwoorden die bij aanvallen op andere websites zijn gestolen. Ze verstuurt alleen een klein stukje van een code die uit het wachtwoord is berekend, nooit het wachtwoord of uw e-mailadres. De uiteindelijke vergelijking doet uw apparaat.", "zh":"创建账户时，应用会检查您选择的密码是否在其他网站遭攻击时被盗的密码列表中。它只发送根据密码生成的代码中的一小段，绝不发送密码或您的电子邮箱。最终比对由您的设备完成。", "zht":"建立帳戶時，應用程式會檢查您選擇的密碼是否在其他網站遭攻擊時被盜的密碼清單中。它只傳送根據密碼產生的代碼中的一小段，絕不傳送密碼或您的電子郵件。最終比對由您的裝置完成。", "bg":"при създаване на акаунта приложението проверява дали избраната от вас парола е в списъците с пароли, откраднати при атаки срещу други сайтове. То изпраща само малка част от код, получен от паролата, никога паролата или имейл адреса ви. Окончателното сравнение се прави от вашето устройство.", "pl":"przy zakładaniu konta aplikacja sprawdza, czy wybrane hasło jest na listach haseł skradzionych podczas ataków na inne strony. Wysyła tylko mały fragment kodu utworzonego z hasła, nigdy samego hasła ani adresu e-mail. Ostatecznego porównania dokonuje urządzenie.", "ro":"la crearea contului, aplicația verifică dacă parola aleasă se află pe listele de parole furate în atacuri asupra altor site-uri. Aplicația trimite doar o mică parte dintr-un cod generat din parolă, niciodată parola sau adresa de e-mail. Comparația finală o face dispozitivul dumneavoastră."},
+  "ppTercHibp": {"es":"al crear la cuenta o al poner una contraseña nueva, la app comprueba si la contraseña que eligió está en las listas de contraseñas robadas en ataques a otras webs. Solo envía un trozo pequeño de un código hecho a partir de la contraseña, nunca la contraseña ni su correo. La comparación final la hace su dispositivo.", "en":"when you create the account or set a new password, the app checks whether the password you chose is on the lists of passwords stolen in attacks on other websites. It only sends a small piece of a code made from the password, never the password or your email address. The final comparison is done by your device.", "fr":"à la création du compte ou au choix d’un nouveau mot de passe, l’app vérifie si le mot de passe que vous avez choisi figure dans les listes de mots de passe volés lors d’attaques contre d’autres sites. Elle n’envoie qu’un petit morceau d’un code calculé à partir du mot de passe, jamais le mot de passe ni votre adresse e-mail. La comparaison finale est faite par votre appareil.", "de":"beim Anlegen des Kontos oder beim Festlegen eines neuen Passworts prüft die App, ob das von Ihnen gewählte Passwort auf den Listen von Passwörtern steht, die bei Angriffen auf andere Websites gestohlen wurden. Sie sendet nur ein kleines Stück eines aus dem Passwort berechneten Codes, nie das Passwort oder Ihre E-Mail-Adresse. Den endgültigen Abgleich macht Ihr Gerät.", "it":"quando crea l’account o imposta una nuova password, l’app controlla se la password che ha scelto compare negli elenchi di password rubate in attacchi ad altri siti. Invia solo un piccolo pezzo di un codice ricavato dalla password, mai la password né il Suo indirizzo e-mail. Il confronto finale lo fa il Suo dispositivo.", "nl":"bij het aanmaken van het account of het instellen van een nieuw wachtwoord controleert de app of het wachtwoord dat u hebt gekozen op de lijsten staat van wachtwoorden die bij aanvallen op andere websites zijn gestolen. Ze verstuurt alleen een klein stukje van een code die uit het wachtwoord is berekend, nooit het wachtwoord of uw e-mailadres. De uiteindelijke vergelijking doet uw apparaat.", "zh":"创建账户或设置新密码时，应用会检查您选择的密码是否在其他网站遭攻击时被盗的密码列表中。它只发送根据密码生成的代码中的一小段，绝不发送密码或您的电子邮箱。最终比对由您的设备完成。", "zht":"建立帳戶或設定新密碼時，應用程式會檢查您選擇的密碼是否在其他網站遭攻擊時被盜的密碼清單中。它只傳送根據密碼產生的代碼中的一小段，絕不傳送密碼或您的電子郵件。最終比對由您的裝置完成。", "bg":"при създаване на акаунта или при задаване на нова парола приложението проверява дали избраната от вас парола е в списъците с пароли, откраднати при атаки срещу други сайтове. То изпраща само малка част от код, получен от паролата, никога паролата или имейл адреса ви. Окончателното сравнение се прави от вашето устройство.", "pl":"przy zakładaniu konta lub ustawianiu nowego hasła aplikacja sprawdza, czy wybrane hasło jest na listach haseł skradzionych podczas ataków na inne strony. Wysyła tylko mały fragment kodu utworzonego z hasła, nigdy samego hasła ani adresu e-mail. Ostatecznego porównania dokonuje urządzenie.", "ro":"la crearea contului sau la setarea unei parole noi, aplicația verifică dacă parola aleasă se află pe listele de parole furate în atacuri asupra altor site-uri. Aplicația trimite doar o mică parte dintr-un cod generat din parolă, niciodată parola sau adresa de e-mail. Comparația finală o face dispozitivul dumneavoastră."},
   "ppTercMapas": {"es":"las teselas del mapa, o sea qué zona está mirando.", "en":"the map tiles, which is to say which area you are looking at.", "fr":"les tuiles de la carte, c’est-à-dire la zone que vous regardez.", "de":"die Kartenkacheln, also welchen Bereich Sie gerade ansehen.", "it":"i tasselli della mappa, cioè quale zona sta guardando.", "nl":"de kaarttegels, oftewel welk gebied u bekijkt.", "zh":"地图瓦片，也就是您正在查看的区域。", "zht":"地圖圖磚，也就是您正在檢視的區域。", "bg":"плочките на картата, тоест кой район гледате.", "pl":"kafelki mapy, czyli to, jaki obszar jest oglądany.", "ro":"dalele hărții, adică zona pe care o priviți."},
   "ppTercOsrm": {"es":"origen y destino cuando calcula una ruta en coche, y las paradas de las rutas en coche del «Pase de viaje» (nunca su posición), para dibujar la carretera.", "en":"start and end points when you calculate a driving route, and the stops of the “Travel Pass” driving routes (never your location), to draw the road.", "fr":"départ et arrivée quand vous calculez un itinéraire en voiture, et les arrêts des itinéraires en voiture du « Pass voyage » (jamais votre position), pour dessiner la route.", "de":"Start und Ziel, wenn Sie eine Autoroute berechnen, und die Halte der Autorouten im „Urlaubspass“ (nie Ihr Standort), um die Straße zu zeichnen.", "it":"partenza e arrivo quando calcola un percorso in auto, e le tappe degli itinerari in auto del «Pass di viaggio» (mai la Sua posizione), per disegnare la strada.", "nl":"start en bestemming wanneer u een autoroute berekent, en de stops van de autoroutes in de ‘Vakantiepas’ (nooit uw locatie), om de weg te tekenen.", "zh":"计算驾车路线时的起点和终点，以及“旅行通行证”自驾路线的各站（从不包括您的位置），用于绘制道路。", "zht":"計算開車路線時的起點與終點，以及「旅行通行證」自駕路線的各站（從不包括您的位置），用於繪製道路。", "bg":"начало и край, когато изчислявате маршрут с кола, и спирките на маршрутите с кола от „Туристически пропуск“ (никога вашето местоположение), за да се начертае пътят.", "pl":"początek i cel przy wyznaczaniu trasy samochodem oraz przystanki tras samochodowych z „Karnetu podróżnego” (nigdy lokalizacja użytkownika), by narysować drogę.", "ro":"punctul de plecare și destinația când calculați un traseu cu mașina, precum și opririle traseelor cu mașina din «Abonament de călătorie» (niciodată poziția dumneavoastră), pentru a desena drumul."},
   "ppTercNominatim": {"es":"el texto que escribe al buscar una dirección.", "en":"the text you type when searching for an address.", "fr":"le texte que vous saisissez en cherchant une adresse.", "de":"den Text, den Sie bei der Adresssuche eingeben.", "it":"il testo che scrive cercando un indirizzo.", "nl":"de tekst die u typt bij het zoeken van een adres.", "zh":"您搜索地址时输入的文字。", "zht":"您搜尋地址時輸入的文字。", "bg":"текста, който пишете при търсене на адрес.", "pl":"tekst wpisany przy szukaniu adresu.", "ro":"textul pe care îl scrieți când căutați o adresă."},
@@ -23696,6 +23721,7 @@ window.addEventListener('hashchange', () => {
       </div>
       <button type="submit" class="auth-submit" id="auth-login-submit">Entrar</button>
       <div class="auth-msg" id="auth-login-msg" role="alert" aria-live="polite"></div>
+      <button type="button" class="auth-olvido-btn" id="auth-olvido-btn" data-tx="authOlvidoEnlace">¿Ha olvidado su contraseña?</button>
     </form>
 
     <!-- Form Signup -->
@@ -23713,6 +23739,33 @@ window.addEventListener('hashchange', () => {
     </form>
 
     <!-- Panel invitado -->
+    <!-- «He olvidado mi contraseña» (4 de diciembre de 2026, nota 105): pedir el enlace -->
+    <form class="auth-form" id="auth-form-olvido" novalidate autocomplete="on">
+      <p class="auth-guest-hint" id="auth-olvido-texto" data-tx="authOlvidoTexto">Escriba el email de su cuenta y le enviaremos un enlace para poner una contraseña nueva.</p>
+      <div class="auth-field">
+        <label for="auth-olvido-email" id="auth-olvido-email-label">Email</label>
+        <input type="email" id="auth-olvido-email" autocomplete="email" required maxlength="254" inputmode="email" autocapitalize="none" spellcheck="false"/>
+      </div>
+      <button type="submit" class="auth-submit" id="auth-olvido-submit" data-tx="authOlvidoEnviar">Enviar el enlace</button>
+      <div class="auth-msg" id="auth-olvido-msg" role="alert" aria-live="polite"></div>
+      <button type="button" class="auth-olvido-btn" id="auth-olvido-volver" data-tx="authOlvidoVolver">Volver a iniciar sesión</button>
+    </form>
+
+    <!-- La contraseña nueva: se abre al volver del enlace del correo -->
+    <form class="auth-form" id="auth-form-nueva" novalidate autocomplete="on">
+      <p class="auth-guest-hint" id="auth-nueva-texto" data-tx="authNuevaTexto">Escriba la contraseña nueva de su cuenta.</p>
+      <div class="auth-logged-email auth-nueva-email" id="auth-nueva-email"></div>
+      <!-- Para el gestor de contraseñas del navegador: el email de la cuenta, como «usuario» de la contraseña
+           nueva (lo pone abrirNueva). No se ve, no se escribe en él y no sale de aquí. -->
+      <div class="auth-field" hidden><input type="email" id="auth-nueva-usuario" autocomplete="username" readonly tabindex="-1" aria-hidden="true"/></div>
+      <div class="auth-field">
+        <label for="auth-nueva-password" id="auth-nueva-password-label" data-tx="authNuevaLabel">Contraseña nueva</label>
+        <input type="password" id="auth-nueva-password" autocomplete="new-password" required minlength="8" maxlength="72"/>
+      </div>
+      <button type="submit" class="auth-submit" id="auth-nueva-submit" data-tx="authNuevaGuardar">Guardar la contraseña</button>
+      <div class="auth-msg" id="auth-nueva-msg" role="alert" aria-live="polite"></div>
+    </form>
+
     <div class="auth-form" id="auth-form-guest">
       <p class="auth-guest-hint" id="auth-guest-hint">Puede usar la app igual. Sus favoritos se guardarán solo en este dispositivo.</p>
       <button type="button" class="auth-guest-btn" id="auth-guest-btn">Seguir sin cuenta</button>
@@ -23795,6 +23848,23 @@ window.addEventListener('hashchange', () => {
   let authReady   = false;       // True cuando ya conocemos el estado inicial
   let authBusy    = false;       // True cuando hay una operación en curso (login/signup/logout)
   let initialMergeDone = false;  // True tras la migración de favs locales → nube
+  /* «He olvidado mi contraseña» (4 de diciembre de 2026, nota 105; auditoria del 4-12, A4). Quien olvidaba la
+     contraseña perdia la cuenta: no habia como pedir otra. Ahora:
+       1. «¿Ha olvidado su contraseña?», en la pestaña de entrar, pide a Supabase el correo con el enlace
+          (resetPasswordForEmail). En pantalla no se dice si hay cuenta con ese email.
+       2. El enlace vuelve a la web con la sesion en la direccion (#access_token=…&type=recovery). El cliente
+          se crea con detectSessionInUrl: false y la libreria no lee la direccion (que es de la app: #lugar=,
+          #bus=, #sos), asi que se lee aqui: lo primero, se quita de la barra de direcciones -son las llaves
+          de la cuenta-; despues, setSession, que la valida contra Supabase.
+       3. Con esa sesion se pide la contraseña nueva (updateUser), con las reglas de crear la cuenta: 8
+          caracteres y que no haya salido en filtraciones.
+     En la aplicacion de las tiendas el enlace se abre en el navegador (TGO_BASE_VIVA, como el de confirmar
+     el email): la contraseña se cambia alli y despues se entra en la aplicacion con ella. */
+  let vuelta = null;          // lo que traia la direccion al volver de un correo de Supabase
+  let recuperando = false;    // hay sesion de recuperacion y falta poner la contraseña nueva
+  let ultimoEnlace = 0;       // cuando se pidio el ultimo enlace desde esta pagina
+  const MARCA_RECUPERANDO = 'tg-recuperando';   // en sessionStorage: sobrevive a recargar la pagina, no a cerrarla
+  const ESPERA_ENLACE = 60000;                  // entre dos enlaces pedidos desde esta pagina
 
   // Exponer mínimamente para que el resto de la app pueda preguntar
   window.AppAuth = {
@@ -23859,6 +23929,9 @@ window.addEventListener('hashchange', () => {
           // No es necesario hacer nada, el SDK ya actualizó el token
         }
       });
+
+      // La vuelta del correo de «He olvidado mi contraseña» (nota 105)
+      atenderVuelta();
     } catch (err) {
       console.error('[AUTH] Error inicializando Supabase:', err);
       authReady = true;
@@ -23889,6 +23962,11 @@ window.addEventListener('hashchange', () => {
     currentUser = null;
     initialMergeDone = false;
     updateAuthBtn();
+    // sin sesion no hay contraseña nueva que poner (nota 105)
+    if (recuperando) {
+      marcarRecuperando(false);
+      try { const f = getModalEls().formNueva; if (f && f.classList.contains('active')) showTab('login'); } catch (_) {}
+    }
     // Al cerrar sesión NO borramos los favoritos locales:
     // el usuario sigue viendo los suyos como invitado.
     window.dispatchEvent(new Event('tg-sesion'));
@@ -24041,7 +24119,21 @@ window.addEventListener('hashchange', () => {
       signupEmailLabel:    document.getElementById('auth-signup-email-label'),
       signupPasswordLabel: document.getElementById('auth-signup-password-label'),
       guestHint:     document.getElementById('auth-guest-hint'),
-      loggedLabel:   document.getElementById('auth-logged-label')
+      loggedLabel:   document.getElementById('auth-logged-label'),
+      // «He olvidado mi contraseña» (nota 105)
+      olvidoBtn:    document.getElementById('auth-olvido-btn'),
+      formOlvido:   document.getElementById('auth-form-olvido'),
+      olvidoEmail:  document.getElementById('auth-olvido-email'),
+      olvidoEmailLabel: document.getElementById('auth-olvido-email-label'),
+      olvidoSubmit: document.getElementById('auth-olvido-submit'),
+      olvidoMsg:    document.getElementById('auth-olvido-msg'),
+      olvidoVolver: document.getElementById('auth-olvido-volver'),
+      formNueva:     document.getElementById('auth-form-nueva'),
+      nuevaEmail:    document.getElementById('auth-nueva-email'),
+      nuevaUsuario:  document.getElementById('auth-nueva-usuario'),
+      nuevaPassword: document.getElementById('auth-nueva-password'),
+      nuevaSubmit:   document.getElementById('auth-nueva-submit'),
+      nuevaMsg:      document.getElementById('auth-nueva-msg')
     };
   }
 
@@ -24074,6 +24166,11 @@ window.addEventListener('hashchange', () => {
     els.signupPassword.placeholder = L_.authPasswordPlaceholder8 || L_.authPasswordPlaceholder || '';
     els.signupSubmit.textContent   = L_.authSignupBtn || 'Registrarme';
 
+    // «He olvidado mi contraseña» (nota 105): lo demas lleva su clave en data-tx
+    if (els.olvidoEmailLabel) els.olvidoEmailLabel.textContent = L_.authEmailLabel || 'Email';
+    if (els.olvidoEmail)      els.olvidoEmail.placeholder      = L_.authEmailPlaceholder || '';
+    if (els.nuevaPassword)    els.nuevaPassword.placeholder    = L_.authPasswordPlaceholder8 || L_.authPasswordPlaceholder || '';
+
     els.guestHint.textContent = L_.authGuestHint || '';
     els.guestBtn.textContent  = L_.authGuestBtn  || 'Seguir sin cuenta';
 
@@ -24095,19 +24192,23 @@ window.addEventListener('hashchange', () => {
   function showTab(tab) {
     const els = getModalEls();
     [els.tabLogin, els.tabSignup, els.tabGuest].forEach(t => t.classList.remove('active'));
-    [els.formLogin, els.formSignup, els.formGuest, els.formLogged].forEach(f => f.classList.remove('active'));
+    [els.formLogin, els.formSignup, els.formGuest, els.formLogged, els.formOlvido, els.formNueva].forEach(f => { if (f) f.classList.remove('active'); });
 
     if (tab === 'login')  { els.tabLogin.classList.add('active');  els.formLogin.classList.add('active'); }
     if (tab === 'signup') { els.tabSignup.classList.add('active'); els.formSignup.classList.add('active'); }
     if (tab === 'guest')  { els.tabGuest.classList.add('active');  els.formGuest.classList.add('active'); }
-    if (tab === 'logged') { els.tabs.style.display = 'none';       els.formLogged.classList.add('active'); }
-    else                  { els.tabs.style.display = 'flex'; }
+    if (tab === 'logged') { els.formLogged.classList.add('active'); }
+    // «He olvidado mi contraseña» (nota 105): pedir el enlace es de la pestaña de entrar; la contraseña nueva,
+    // como la sesion iniciada, va sin pestañas
+    if (tab === 'olvido' && els.formOlvido) { els.tabLogin.classList.add('active'); els.formOlvido.classList.add('active'); }
+    if (tab === 'nueva' && els.formNueva)   { els.formNueva.classList.add('active'); }
+    els.tabs.style.display = (tab === 'logged' || tab === 'nueva') ? 'none' : 'flex';
     clearMessages();
   }
 
   function clearMessages() {
     const els = getModalEls();
-    [els.loginMsg, els.signupMsg, document.getElementById('auth-borrar-msg')].forEach(m => {
+    [els.loginMsg, els.signupMsg, els.olvidoMsg, els.nuevaMsg, document.getElementById('auth-borrar-msg')].forEach(m => {
       if (!m) return;
       m.classList.remove('show', 'error', 'success');
       m.textContent = '';
@@ -24177,7 +24278,9 @@ window.addEventListener('hashchange', () => {
      primeros caracteres: devuelve todas las huellas filtradas que empiezan igual, con relleno (Add-Padding: entre 800 y
      1000 líneas, para que ni el tamaño diga nada) y la comparación se hace en el dispositivo. Nunca sale la contraseña ni
      el correo. true: ha salido en filtraciones; false: no; null: no se pudo saber (sin red, sin crypto.subtle o más de
-     6 s), y entonces no se impide crear la cuenta. Las líneas de relleno llevan la cuenta 0. */
+     6 s), y entonces no se impide crear la cuenta. Las líneas de relleno llevan la cuenta 0.
+     Desde el 4 de diciembre de 2026 (nota 105) pasa por aquí también la contraseña nueva de «He olvidado mi
+     contraseña», y la política lo dice (ppTercHibp). */
   async function contrasenaFiltrada(pass) {
     try {
       if (!window.crypto || !crypto.subtle || typeof TextEncoder === 'undefined') return null;
@@ -24213,6 +24316,123 @@ window.addEventListener('hashchange', () => {
     });
     if (error) throw error;
     return data;
+  }
+
+  /* ── «He olvidado mi contraseña» (nota 105) ── */
+  async function doRecuperar(email) {
+    if (!sbClient) throw new Error('Auth not configured');
+    const { error } = await sbClient.auth.resetPasswordForEmail(email, {
+      // La misma direccion de vuelta que el correo de confirmar la cuenta (doSignup): la web viva desde la
+      // aplicacion de las tiendas, y aqui mismo desde la web. Tiene que estar entre las «Redirect URLs» del
+      // proyecto de Supabase (Authentication → URL Configuration).
+      redirectTo: window.TGO_NATIVO ? TGO_BASE_VIVA : window.location.origin + window.location.pathname
+    });
+    if (error) throw error;
+  }
+
+  /* Los errores de estos dos formularios, por su codigo (los de Supabase Auth) y, si no lo trae, por su texto.
+     Lo demas, como siempre (mapAuthError). No se toca lo que dicen entrar y crear la cuenta. */
+  function mapRecuperarError(err) {
+    const cod = String((err && err.code) || ''), msg = String((err && err.message) || '').toLowerCase();
+    const est = err && err.status;
+    if (cod === 'same_password' || msg.includes('different from the old')) return tx('authNuevaIgual');
+    if (cod === 'over_email_send_rate_limit' || cod === 'over_request_rate_limit' || est === 429 ||
+        msg.includes('security purposes') || msg.includes('rate limit')) return tx('authOlvidoEspere');
+    if (cod === 'otp_expired' || cod === 'session_not_found' || cod === 'session_expired' ||
+        cod === 'refresh_token_not_found' || msg.includes('session missing') || est === 401 || est === 403) return tx('authEnlaceCaducado');
+    if (cod === 'weak_password') return L().authErrorCorta8 || mapAuthError(err);
+    return mapAuthError(err);
+  }
+
+  /* Lo que traia la direccion al volver de un correo de Supabase, y la direccion, limpia. La sesion llega en el
+     «#» (access_token, refresh_token, type); un enlace caducado o ya usado, como error_code: se mira en el «#» y
+     en la consulta. Se quita de la barra de direcciones ANTES de hacer nada con ello, sea del tipo que sea: con
+     esas dos cadenas se entra en la cuenta. null si la direccion no trae nada de Supabase. */
+  function leerVueltaDelCorreo() {
+    try {
+      const deSupabase = s => /(^|&)(access_token|error_code|error_description)=/.test(s);
+      const h = (location.hash || '').replace(/^#/, '');
+      const q = (location.search || '').replace(/^\?/, '');
+      const enHash = deSupabase(h), enConsulta = deSupabase(q);
+      if (!enHash && !enConsulta) return null;
+      const p = new URLSearchParams(enHash ? h : q);
+      const v = {
+        tipo:     p.get('type') || '',
+        acceso:   p.get('access_token') || '',
+        refresco: p.get('refresh_token') || '',
+        error:    p.get('error_code') || ((p.get('error_description') || p.get('error')) ? 'error' : '')
+      };
+      let consulta = location.search || '';
+      if (enConsulta) {
+        const c = new URLSearchParams(q);
+        ['error', 'error_code', 'error_description'].forEach(k => c.delete(k));
+        consulta = c.toString() ? '?' + c.toString() : '';
+      }
+      history.replaceState(history.state, '', location.pathname + consulta + (enHash ? '' : (location.hash || '')));
+      return v;
+    } catch (_) { return null; }
+  }
+
+  function marcarRecuperando(si) {
+    recuperando = !!si;
+    try { if (si) sessionStorage.setItem(MARCA_RECUPERANDO, '1'); else sessionStorage.removeItem(MARCA_RECUPERANDO); } catch (_) {}
+  }
+
+  /* El formulario de la contraseña nueva, con el email de la cuenta a la vista: se ve de quien es. */
+  function abrirNueva(email) {
+    applyTranslations();
+    const els = getModalEls();
+    if (!els.formNueva) return;
+    els.nuevaEmail.textContent = email || (currentUser && currentUser.email) || '';
+    // y, escondido, para el gestor de contraseñas del navegador: de que cuenta es la contraseña que va a guardar
+    if (els.nuevaUsuario) els.nuevaUsuario.value = els.nuevaEmail.textContent;
+    els.nuevaPassword.value = '';
+    els.nuevaPassword.disabled = false;
+    els.nuevaSubmit.hidden = false;
+    showTab('nueva');
+    els.backdrop.classList.add('show');
+  }
+
+  /* El formulario que pide el enlace; con un mensaje, si lo hay (el del enlace caducado). */
+  function abrirOlvido(clase, texto) {
+    applyTranslations();
+    const els = getModalEls();
+    if (!els.formOlvido) return;
+    showTab('olvido');
+    if (!els.olvidoEmail.value) els.olvidoEmail.value = (els.loginEmail.value || '').trim();
+    if (texto) showMessage(els.olvidoMsg, clase, texto);
+    els.backdrop.classList.add('show');
+  }
+
+  async function atenderVuelta() {
+    const v = vuelta;
+    vuelta = null;
+    if (!sbClient) return;
+    try {
+      if (!v) {
+        /* Sin vuelta: si la pagina se recargo a media recuperacion, la sesion sigue y la contraseña nueva sigue
+           sin ponerse. */
+        let marca = false;
+        try { marca = sessionStorage.getItem(MARCA_RECUPERANDO) === '1'; } catch (_) {}
+        if (!marca) return;
+        const r = await sbClient.auth.getSession();
+        const u = r && r.data && r.data.session && r.data.session.user;
+        if (u) { marcarRecuperando(true); abrirNueva(u.email); } else marcarRecuperando(false);
+        return;
+      }
+      if (v.error) { abrirOlvido('error', tx('authEnlaceCaducado')); return; }
+      /* Solo la recuperacion. La vuelta de confirmar el email (type=signup) sigue como estaba: no inicia sesion
+         aqui; ya solo se le quita de la direccion. */
+      if (v.tipo !== 'recovery' || !v.acceso || !v.refresco) return;
+      const { data, error } = await sbClient.auth.setSession({ access_token: v.acceso, refresh_token: v.refresco });
+      const u = !error && data && data.session && data.session.user;
+      if (!u) { abrirOlvido('error', tx('authEnlaceCaducado')); return; }
+      marcarRecuperando(true);
+      abrirNueva(u.email);
+    } catch (e) {
+      console.warn('[AUTH] la vuelta del correo:', e && e.message);
+      if (v) abrirOlvido('error', tx('authEnlaceCaducado'));
+    }
   }
 
   async function doLogout() {
@@ -24304,6 +24524,89 @@ window.addEventListener('hashchange', () => {
       }
     });
 
+    /* «He olvidado mi contraseña» (nota 105). El enlace abre el formulario con el email que ya estuviera
+       escrito; «Volver», la pestaña de entrar. */
+    if (els.olvidoBtn && els.formOlvido && els.formNueva) {
+      els.olvidoBtn.addEventListener('click', () => {
+        const escrito = (els.loginEmail.value || '').trim();
+        if (escrito) els.olvidoEmail.value = escrito;
+        abrirOlvido();
+      });
+      els.olvidoVolver.addEventListener('click', () => showTab('login'));
+
+      // Pedir el enlace
+      els.formOlvido.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        if (authBusy) return;
+        const email = (els.olvidoEmail.value || '').trim();
+        clearMessages();
+
+        if (!isValidEmail(email)) { showMessage(els.olvidoMsg, 'error', L().authErrorEmail || 'Email inválido'); return; }
+        if (!AUTH_CONFIGURED) { showMessage(els.olvidoMsg, 'error', tx('authNotConfigured')); return; }
+        // dos seguidos, no: Supabase limita los correos a una misma direccion (over_email_send_rate_limit) y los
+        // que salen cada hora
+        if (Date.now() - ultimoEnlace < ESPERA_ENLACE) { showMessage(els.olvidoMsg, 'error', tx('authOlvidoEspere')); return; }
+
+        authBusy = true;
+        setBusy(els.olvidoSubmit, true);
+        try {
+          await doRecuperar(email);
+          ultimoEnlace = Date.now();
+          // lo mismo para toda peticion que Supabase acepta: aqui no se dice si hay cuenta con ese email
+          showMessage(els.olvidoMsg, 'success', tx('authOlvidoEnviado'));
+        } catch (err) {
+          showMessage(els.olvidoMsg, 'error', mapRecuperarError(err));
+        } finally {
+          authBusy = false;
+          setBusy(els.olvidoSubmit, false, tx('authOlvidoEnviar'));
+        }
+      });
+
+      // Poner la contraseña nueva
+      els.formNueva.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        if (authBusy) return;
+        const pass = els.nuevaPassword.value || '';
+        clearMessages();
+
+        if (pass.length < 8) { showMessage(els.nuevaMsg, 'error', L().authErrorCorta8 || 'Contraseña corta'); return; }
+        if (!sbClient) { showMessage(els.nuevaMsg, 'error', tx('authNotConfigured')); return; }
+
+        authBusy = true;
+        setBusy(els.nuevaSubmit, true);
+        let hecho = false, caducado = false;
+        try {
+          if (await contrasenaFiltrada(pass) === true) { showMessage(els.nuevaMsg, 'error', L().authErrorFiltrada || 'Contraseña filtrada'); return; }
+          const { error } = await sbClient.auth.updateUser({ password: pass });
+          if (error) throw error;
+          hecho = true;
+        } catch (err) {
+          const texto = mapRecuperarError(err);
+          caducado = texto === tx('authEnlaceCaducado');
+          if (!caducado) showMessage(els.nuevaMsg, 'error', texto);
+        } finally {
+          authBusy = false;
+          setBusy(els.nuevaSubmit, false, tx('authNuevaGuardar'));
+        }
+        if (caducado) {
+          // la sesion del enlace ya no vale: se pide otro
+          marcarRecuperando(false);
+          abrirOlvido('error', tx('authEnlaceCaducado'));
+          return;
+        }
+        if (!hecho) return;
+        marcarRecuperando(false);
+        els.nuevaPassword.value = '';
+        els.nuevaPassword.disabled = true;
+        els.nuevaSubmit.hidden = true;
+        showMessage(els.nuevaMsg, 'success', tx('authNuevaHecho'));
+        // y, al poco, la cuenta: «Sesión iniciada como…»
+        setTimeout(() => {
+          if (els.formNueva.classList.contains('active') && els.backdrop.classList.contains('show')) openAuthModal();
+        }, 2500);
+      });
+    }
+
     // Invitado: simplemente cerrar el modal (la app ya funciona así)
     els.guestBtn.addEventListener('click', closeAuthModal);
 
@@ -24391,6 +24694,8 @@ window.addEventListener('hashchange', () => {
   // ─────────────────────────────────────────────────────────────────
   function openAuthModal() {
     applyTranslations();
+    // a media recuperacion, lo que falta es la contraseña nueva (nota 105)
+    if (currentUser && recuperando) { abrirNueva(currentUser.email); return; }
     if (currentUser) {
       const els = getModalEls();
       els.loggedEmail.textContent = currentUser.email || '';
@@ -24453,6 +24758,9 @@ window.addEventListener('hashchange', () => {
   // Arranque
   // ─────────────────────────────────────────────────────────────────
   function start() {
+    // Lo primero, y fuera del try de abajo: si la direccion trae la sesion de un correo de Supabase, se quita de
+    // la barra antes que nada (nota 105)
+    vuelta = leerVueltaDelCorreo();
     try {
       bindForms();
       applyTranslations();
@@ -36054,7 +36362,7 @@ function closePrivacyPanel() {
     <p data-tx="ppTercIntro">Para funcionar, la app pide datos a servicios externos. Todos reciben su dirección IP y, además:</p>
     <ul>
       <li><a href="https://supabase.com/privacy" target="_blank" rel="noopener" data-sin-traducir="nombre del proveedor">Supabase</a> — <span data-tx="ppTercSupabase">cuenta, favoritos, suscripción de notificaciones y, con su permiso, el perfil y los progresos.</span></li>
-      <li><a href="https://haveibeenpwned.com/Privacy" target="_blank" rel="noopener" data-sin-traducir="nombre del proveedor">Have I Been Pwned</a> — <span data-tx="ppTercHibp">al crear la cuenta, la app comprueba si la contraseña que eligió está en las listas de contraseñas robadas en ataques a otras webs. Solo envía un trozo pequeño de un código hecho a partir de la contraseña, nunca la contraseña ni su correo. La comparación final la hace su dispositivo.</span></li>
+      <li><a href="https://haveibeenpwned.com/Privacy" target="_blank" rel="noopener" data-sin-traducir="nombre del proveedor">Have I Been Pwned</a> — <span data-tx="ppTercHibp">al crear la cuenta o al poner una contraseña nueva, la app comprueba si la contraseña que eligió está en las listas de contraseñas robadas en ataques a otras webs. Solo envía un trozo pequeño de un código hecho a partir de la contraseña, nunca la contraseña ni su correo. La comparación final la hace su dispositivo.</span></li>
       <li><a href="https://osmfoundation.org/wiki/Privacy_Policy" target="_blank" rel="noopener" data-sin-traducir="nombre del proveedor">OpenStreetMap · ArcGIS</a> — <span data-tx="ppTercMapas">las teselas del mapa, o sea qué zona está mirando.</span></li>
       <li><a href="https://project-osrm.org/" target="_blank" rel="noopener" data-sin-traducir="nombre del proveedor">OSRM</a> — <span data-tx="ppTercOsrm">origen y destino cuando calcula una ruta en coche, y las paradas de las rutas en coche del «Pase de viaje» (nunca su posición), para dibujar la carretera.</span></li>
       <li><a href="https://osmfoundation.org/wiki/Privacy_Policy" target="_blank" rel="noopener" data-sin-traducir="nombre del proveedor">Nominatim</a> — <span data-tx="ppTercNominatim">el texto que escribe al buscar una dirección.</span></li>

@@ -38,7 +38,7 @@
 "ppTercTitulo":"Tiers qui reçoivent des données",
 "ppTercIntro":"Pour fonctionner, l’app interroge des services externes. Tous reçoivent votre adresse IP et, en plus :",
 "ppTercSupabase":"compte, favoris, abonnement aux notifications et, avec votre accord, profil et progrès.",
-"ppTercHibp":"à la création du compte, l’app vérifie si le mot de passe que vous avez choisi figure dans les listes de mots de passe volés lors d’attaques contre d’autres sites. Elle n’envoie qu’un petit morceau d’un code calculé à partir du mot de passe, jamais le mot de passe ni votre adresse e-mail. La comparaison finale est faite par votre appareil.",
+"ppTercHibp":"à la création du compte ou au choix d’un nouveau mot de passe, l’app vérifie si le mot de passe que vous avez choisi figure dans les listes de mots de passe volés lors d’attaques contre d’autres sites. Elle n’envoie qu’un petit morceau d’un code calculé à partir du mot de passe, jamais le mot de passe ni votre adresse e-mail. La comparaison finale est faite par votre appareil.",
 "ppTercMapas":"les tuiles de la carte, c’est-à-dire la zone que vous regardez.",
 "ppTercOsrm":"départ et arrivée quand vous calculez un itinéraire en voiture, et les arrêts des itinéraires en voiture du « Pass voyage » (jamais votre position), pour dessiner la route.",
 "ppTercNominatim":"le texte que vous saisissez en cherchant une adresse.",

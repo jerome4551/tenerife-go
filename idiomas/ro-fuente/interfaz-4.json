@@ -1,0 +1,90 @@
+{
+ "_": "Rumano (ro) de las filas de la interfaz de index.html que llegaron con la nota 105 (4-12-2026, bloque 3 de la auditoría del 4-12): los doce textos de «He olvidado mi contraseña», el enlace de la pestaña de entrar, el formulario que pide el correo con el enlace y el de la contraseña nueva. Lo mete tools/poner_traduccion.js, que localiza cada fila por tabla + clave + castellano. No se edita a mano.",
+ "idioma": "ro",
+ "filas": [
+  {
+   "tabla": "(anonima)",
+   "clave": "authOlvidoEnlace",
+   "forma": "texto",
+   "es": "¿Ha olvidado su contraseña?",
+   "ro": "Ați uitat parola?"
+  },
+  {
+   "tabla": "(anonima)",
+   "clave": "authOlvidoTexto",
+   "forma": "texto",
+   "es": "Escriba el email de su cuenta y le enviaremos un enlace para poner una contraseña nueva.",
+   "ro": "Introduceți e-mailul contului dumneavoastră și vă vom trimite un link pentru a seta o parolă nouă."
+  },
+  {
+   "tabla": "(anonima)",
+   "clave": "authOlvidoEnviar",
+   "forma": "texto",
+   "es": "Enviar el enlace",
+   "ro": "Trimiteți linkul"
+  },
+  {
+   "tabla": "(anonima)",
+   "clave": "authOlvidoVolver",
+   "forma": "texto",
+   "es": "Volver a iniciar sesión",
+   "ro": "Înapoi la conectare"
+  },
+  {
+   "tabla": "(anonima)",
+   "clave": "authOlvidoEnviado",
+   "forma": "texto",
+   "es": "Si hay una cuenta con ese email, le hemos enviado un enlace para poner una contraseña nueva. Mire también en el correo no deseado.",
+   "ro": "Dacă există un cont cu acest e-mail, v-am trimis un link pentru a seta o parolă nouă. Verificați și în dosarul de spam."
+  },
+  {
+   "tabla": "(anonima)",
+   "clave": "authOlvidoEspere",
+   "forma": "texto",
+   "es": "Ya se ha pedido hace un momento. Espere unos minutos antes de volver a intentarlo.",
+   "ro": "A fost cerut acum câteva momente. Așteptați câteva minute înainte de a încerca din nou."
+  },
+  {
+   "tabla": "(anonima)",
+   "clave": "authEnlaceCaducado",
+   "forma": "texto",
+   "es": "El enlace del correo ha caducado o ya se ha usado. Puede pedir otro aquí.",
+   "ro": "Linkul din e-mail a expirat sau a fost deja folosit. Puteți cere altul aici."
+  },
+  {
+   "tabla": "(anonima)",
+   "clave": "authNuevaTexto",
+   "forma": "texto",
+   "es": "Escriba la contraseña nueva de su cuenta.",
+   "ro": "Introduceți parola nouă a contului dumneavoastră."
+  },
+  {
+   "tabla": "(anonima)",
+   "clave": "authNuevaLabel",
+   "forma": "texto",
+   "es": "Contraseña nueva",
+   "ro": "Parolă nouă"
+  },
+  {
+   "tabla": "(anonima)",
+   "clave": "authNuevaGuardar",
+   "forma": "texto",
+   "es": "Guardar la contraseña",
+   "ro": "Salvați parola"
+  },
+  {
+   "tabla": "(anonima)",
+   "clave": "authNuevaHecho",
+   "forma": "texto",
+   "es": "Contraseña cambiada. Ya ha iniciado sesión.",
+   "ro": "Parola a fost schimbată. V-ați conectat."
+  },
+  {
+   "tabla": "(anonima)",
+   "clave": "authNuevaIgual",
+   "forma": "texto",
+   "es": "La contraseña nueva tiene que ser distinta de la anterior.",
+   "ro": "Parola nouă trebuie să fie diferită de cea veche."
+  }
+ ]
+}

@@ -146,8 +146,8 @@
      "ro": "contul, favoritele, abonamentul la notificări și, cu permisiunea dumneavoastră, profilul și progresele."
     },
     "ppTercHibp": {
-     "es": "al crear la cuenta, la app comprueba si la contraseña que eligió está en las listas de contraseñas robadas en ataques a otras webs. Solo envía un trozo pequeño de un código hecho a partir de la contraseña, nunca la contraseña ni su correo. La comparación final la hace su dispositivo.",
-     "ro": "la crearea contului, aplicația verifică dacă parola aleasă se află pe listele de parole furate în atacuri asupra altor site-uri. Aplicația trimite doar o mică parte dintr-un cod generat din parolă, niciodată parola sau adresa de e-mail. Comparația finală o face dispozitivul dumneavoastră."
+     "es": "al crear la cuenta o al poner una contraseña nueva, la app comprueba si la contraseña que eligió está en las listas de contraseñas robadas en ataques a otras webs. Solo envía un trozo pequeño de un código hecho a partir de la contraseña, nunca la contraseña ni su correo. La comparación final la hace su dispositivo.",
+     "ro": "la crearea contului sau la setarea unei parole noi, aplicația verifică dacă parola aleasă se află pe listele de parole furate în atacuri asupra altor site-uri. Aplicația trimite doar o mică parte dintr-un cod generat din parolă, niciodată parola sau adresa de e-mail. Comparația finală o face dispozitivul dumneavoastră."
     },
     "ppTercMapas": {
      "es": "las teselas del mapa, o sea qué zona está mirando.",

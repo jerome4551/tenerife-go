@@ -359,6 +359,9 @@ const ROTULOS_IT = new Set([
   /* y la última fila de la lista de la dirección de «A→B» (4 de diciembre de 2026, nota 102): es un botón, como
      «Cerca destinazione», el «→» de esa misma caja */
   'Cerca «{q}» su OpenStreetMap',
+  /* y el botón de la contraseña nueva de «He olvidado mi contraseña» (4 de diciembre de 2026, nota 105): como
+     «Accedi», el de entrar de esa misma cuenta */
+  'Salva la password',
 ]);
 
 /* Los del bulgaro (22 de octubre de 2026): el boton en imperativo («Затвори»,
@@ -456,6 +459,9 @@ const ROTULOS_PL = new Set([
   /* y la última fila de la lista de la dirección de «A→B» (4 de diciembre de 2026, nota 102): es un botón, como
      «Szukaj celu», el «→» de esa misma caja */
   'Szukaj „{q}” w OpenStreetMap',
+  /* y los tres botones de «He olvidado mi contraseña» (4 de diciembre de 2026, nota 105): como «Zaloguj się»,
+     la pestaña de entrar de esa misma cuenta */
+  'Wyślij link', 'Wróć do logowania', 'Zapisz hasło',
 ]);
 /* la voz de quien usa la app («Zaskocz mnie», «Zaprowadź mnie», «Przypomnij mi w
    aplikacji», lo que se escribe al asistente), como «Sorpréndeme» y «Llévame»
