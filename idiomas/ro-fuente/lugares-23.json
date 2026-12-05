@@ -1,0 +1,105 @@
+{
+ "_": "Rumano (ro) de la natación del resto de la isla (bloque 6h de «Su deporte», nota 106): las piscinas de Icod de los Vinos, Santiago del Teide, Adeje, Arona, Granadilla de Abona y Güímar, en la categoría «Natación», al final de places[]. Cada texto lleva el castellano que traduce. Lo monta tools/lugares_traduccion.js en idiomas/ro.json cuando todos los trozos casen con index.html.",
+ "idioma": "ro",
+ "fichero": "idiomas/ro.json",
+ "filas": [
+  {
+   "tabla": "places",
+   "clave": "natacion-icod.desc",
+   "es": "Piscina municipal cubierta en Icod de los Vinos. Pregunte por el horario de nado libre y por la entrada de un día.",
+   "forma": "texto",
+   "ro": "Piscină municipală acoperită în Icod de los Vinos. Întrebați de orele de înot liber și dacă există bilet pentru o zi."
+  },
+  {
+   "tabla": "places",
+   "clave": "natacion-icod.cat",
+   "es": "Piscina municipal · Icod de los Vinos",
+   "forma": "texto",
+   "ro": "Piscină municipală · Icod de los Vinos"
+  },
+  {
+   "tabla": "places",
+   "clave": "natacion-pancracio-santiagoteide.desc",
+   "es": "Complejo deportivo municipal en Santiago del Teide, con piscina. Pregunte por el horario de nado libre y por la entrada de un día.",
+   "forma": "texto",
+   "ro": "Complex sportiv municipal în Santiago del Teide, cu piscină. Întrebați de orele de înot liber și dacă există bilet pentru o zi."
+  },
+  {
+   "tabla": "places",
+   "clave": "natacion-pancracio-santiagoteide.cat",
+   "es": "Complejo deportivo · Santiago del Teide",
+   "forma": "texto",
+   "ro": "Complex sportiv · Santiago del Teide"
+  },
+  {
+   "tabla": "places",
+   "clave": "natacion-galeon-adeje.desc",
+   "es": "Piscina municipal en Adeje. Pregunte por el horario de nado libre y por la entrada de un día.",
+   "forma": "texto",
+   "ro": "Piscină municipală în Adeje. Întrebați de orele de înot liber și dacă există bilet pentru o zi."
+  },
+  {
+   "tabla": "places",
+   "clave": "natacion-galeon-adeje.cat",
+   "es": "Piscina municipal · Adeje",
+   "forma": "texto",
+   "ro": "Piscină municipală · Adeje"
+  },
+  {
+   "tabla": "places",
+   "clave": "natacion-t3-adeje.desc",
+   "es": "Centro deportivo privado de alto rendimiento en Adeje, con una piscina de 50 metros y otra de 25, al aire libre. Vende accesos de un día, para no residentes, a la piscina y al gimnasio, según la disponibilidad.",
+   "forma": "texto",
+   "ro": "Centru sportiv privat de performanță în Adeje, cu un bazin de 50 de metri și altul de 25, în aer liber. Vinde nerezidenților acces pentru o zi la piscină și la sala de fitness, în limita locurilor disponibile."
+  },
+  {
+   "tabla": "places",
+   "clave": "natacion-t3-adeje.cat",
+   "es": "Centro deportivo privado · Adeje",
+   "forma": "texto",
+   "ro": "Centru sportiv privat · Adeje"
+  },
+  {
+   "tabla": "places",
+   "clave": "natacion-loscristianos-arona.desc",
+   "es": "Piscina municipal en Arona, con un vaso de 50 metros al aire libre. Pregunte por el horario de nado libre y por la entrada de un día.",
+   "forma": "texto",
+   "ro": "Piscină municipală în Arona, cu un bazin de 50 de metri în aer liber. Întrebați de orele de înot liber și dacă există bilet pentru o zi."
+  },
+  {
+   "tabla": "places",
+   "clave": "natacion-loscristianos-arona.cat",
+   "es": "Piscina municipal · Arona",
+   "forma": "texto",
+   "ro": "Piscină municipală · Arona"
+  },
+  {
+   "tabla": "places",
+   "clave": "natacion-jurada-granadilla.desc",
+   "es": "Piscina municipal en Granadilla de Abona. Pregunte por el horario de nado libre y por la entrada de un día.",
+   "forma": "texto",
+   "ro": "Piscină municipală în Granadilla de Abona. Întrebați de orele de înot liber și dacă există bilet pentru o zi."
+  },
+  {
+   "tabla": "places",
+   "clave": "natacion-jurada-granadilla.cat",
+   "es": "Piscina municipal · Granadilla de Abona",
+   "forma": "texto",
+   "ro": "Piscină municipală · Granadilla de Abona"
+  },
+  {
+   "tabla": "places",
+   "clave": "natacion-tasagaya-guimar.desc",
+   "es": "Piscina municipal cubierta en Güímar, con calles de nado libre. Pregunte por el horario de nado libre y por la entrada de un día.",
+   "forma": "texto",
+   "ro": "Piscină municipală acoperită în Güímar, cu culoare pentru înot liber. Întrebați de orele de înot liber și dacă există bilet pentru o zi."
+  },
+  {
+   "tabla": "places",
+   "clave": "natacion-tasagaya-guimar.cat",
+   "es": "Piscina municipal · Güímar",
+   "forma": "texto",
+   "ro": "Piscină municipală · Güímar"
+  }
+ ]
+}

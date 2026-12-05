@@ -1099,5 +1099,12 @@
  "natacion-lamatanza": {"desc": "Overdekt gemeentelijk zwembad in La Matanza de Acentejo. Vraag naar de uren voor vrij zwemmen en of er een dagkaart is.", "cat": "Gemeentelijk zwembad · La Matanza de Acentejo"},
  "natacion-mayorazgo-orotava": {"desc": "Overdekt gemeentelijk zwembad in La Orotava. Vraag naar de uren voor vrij zwemmen en of er een dagkaart is.", "cat": "Gemeentelijk zwembad · La Orotava"},
  "natacion-cdat-puerto": {"desc": "Zwemcentrum van het Cabildo in Puerto de la Cruz, in de openlucht, met een bad van 50 meter en een van 25 meter. Vraag naar de uren voor vrij zwemmen en of er een dagkaart is.", "cat": "Zwembad van het Cabildo · Puerto de la Cruz"},
- "natacion-realejos": {"desc": "Overdekt gemeentelijk zwembad in Los Realejos. Vraag naar de uren voor vrij zwemmen en of er een dagkaart is.", "cat": "Gemeentelijk zwembad · Los Realejos"}
+ "natacion-realejos": {"desc": "Overdekt gemeentelijk zwembad in Los Realejos. Vraag naar de uren voor vrij zwemmen en of er een dagkaart is.", "cat": "Gemeentelijk zwembad · Los Realejos"},
+ "natacion-icod": {"desc": "Overdekt gemeentelijk zwembad in Icod de los Vinos. Vraag naar de uren voor vrij zwemmen en of er een dagkaart is.", "cat": "Gemeentelijk zwembad · Icod de los Vinos"},
+ "natacion-pancracio-santiagoteide": {"desc": "Gemeentelijk sportcentrum in Santiago del Teide, met een zwembad. Vraag naar de uren voor vrij zwemmen en of er een dagkaart is.", "cat": "Sportcentrum · Santiago del Teide"},
+ "natacion-galeon-adeje": {"desc": "Gemeentelijk zwembad in Adeje. Vraag naar de uren voor vrij zwemmen en of er een dagkaart is.", "cat": "Gemeentelijk zwembad · Adeje"},
+ "natacion-t3-adeje": {"desc": "Privé-sportcentrum voor topsport in Adeje, met een bad van 50 meter en een van 25 meter, in de openlucht. Het verkoopt dagkaarten voor niet-inwoners voor het zwembad en de sportschool, afhankelijk van de beschikbaarheid.", "cat": "Privé-sportcentrum · Adeje"},
+ "natacion-loscristianos-arona": {"desc": "Gemeentelijk zwembad in Arona, met een buitenbad van 50 meter. Vraag naar de uren voor vrij zwemmen en of er een dagkaart is.", "cat": "Gemeentelijk zwembad · Arona"},
+ "natacion-jurada-granadilla": {"desc": "Gemeentelijk zwembad in Granadilla de Abona. Vraag naar de uren voor vrij zwemmen en of er een dagkaart is.", "cat": "Gemeentelijk zwembad · Granadilla de Abona"},
+ "natacion-tasagaya-guimar": {"desc": "Overdekt gemeentelijk zwembad in Güímar, met banen voor vrij zwemmen. Vraag naar de uren voor vrij zwemmen en of er een dagkaart is.", "cat": "Gemeentelijk zwembad · Güímar"}
 }

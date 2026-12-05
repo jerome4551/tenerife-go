@@ -1,0 +1,30 @@
+{
+ "natacion-icod": {
+  "desc": "Kryty basen miejski w Icod de los Vinos. Proszę zapytać o godziny pływania rekreacyjnego i o bilet jednorazowy.",
+  "cat": "Basen miejski · Icod de los Vinos"
+ },
+ "natacion-pancracio-santiagoteide": {
+  "desc": "Miejskie centrum sportowe w Santiago del Teide, z basenem. Proszę zapytać o godziny pływania rekreacyjnego i o bilet jednorazowy.",
+  "cat": "Centrum sportowe · Santiago del Teide"
+ },
+ "natacion-galeon-adeje": {
+  "desc": "Basen miejski w Adeje. Proszę zapytać o godziny pływania rekreacyjnego i o bilet jednorazowy.",
+  "cat": "Basen miejski · Adeje"
+ },
+ "natacion-t3-adeje": {
+  "desc": "Prywatne centrum sportu wyczynowego w Adeje, z niecką 50-metrową i drugą 25-metrową, na świeżym powietrzu. Osobom spoza wyspy sprzedaje jednodniowe wejścia na basen i siłownię, w miarę wolnych miejsc.",
+  "cat": "Prywatne centrum sportowe · Adeje"
+ },
+ "natacion-loscristianos-arona": {
+  "desc": "Basen miejski w Aronie, z odkrytą niecką 50-metrową. Proszę zapytać o godziny pływania rekreacyjnego i o bilet jednorazowy.",
+  "cat": "Basen miejski · Arona"
+ },
+ "natacion-jurada-granadilla": {
+  "desc": "Basen miejski w Granadilla de Abona. Proszę zapytać o godziny pływania rekreacyjnego i o bilet jednorazowy.",
+  "cat": "Basen miejski · Granadilla de Abona"
+ },
+ "natacion-tasagaya-guimar": {
+  "desc": "Kryty basen miejski w Güímar, z torami do pływania rekreacyjnego. Proszę zapytać o godziny pływania rekreacyjnego i o bilet jednorazowy.",
+  "cat": "Basen miejski · Güímar"
+ }
+}

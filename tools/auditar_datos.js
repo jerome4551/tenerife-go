@@ -247,8 +247,11 @@ console.log('\n=== lugares ===');
    escalada (Racoon Climbing, en Santa Cruz, y el Centro de Escalada Tenerife, en La Laguna).
    1091 -> 1101 el 4 de diciembre de 2026: el bloque 6g (nota 103), la natación del área metropolitana y del
    norte: la categoría «Natación» y diez piscinas (tres en Santa Cruz, tres en La Laguna, una en La Matanza
-   de Acentejo, una en La Orotava, una en Puerto de la Cruz y una en Los Realejos). */
-debe('lugares', PLACES.length, PLACES.length === 1101);
+   de Acentejo, una en La Orotava, una en Puerto de la Cruz y una en Los Realejos).
+   1101 -> 1108 el 5 de diciembre de 2026: el bloque 6h (nota 106), la natación del resto de la isla: siete
+   piscinas en la capa «Natación» (una en Icod de los Vinos, una en Santiago del Teide, dos en Adeje, una en
+   Arona, una en Granadilla de Abona y una en Güímar). */
+debe('lugares', PLACES.length, PLACES.length === 1108);
 /* Y el resumen de arriba de AUDITORIA-FINAL.md («# 1 · Qué hay»): decia 787
    con 980 en el mapa (17 de octubre de 2026). Ahora se coteja aqui. */
 {

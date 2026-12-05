@@ -1099,5 +1099,12 @@
  "natacion-lamatanza": {"desc": "Piscina comunale coperta a La Matanza de Acentejo. Chieda gli orari del nuoto libero e se c'è l'ingresso giornaliero.", "cat": "Piscina comunale · La Matanza de Acentejo"},
  "natacion-mayorazgo-orotava": {"desc": "Piscina comunale coperta a La Orotava. Chieda gli orari del nuoto libero e se c'è l'ingresso giornaliero.", "cat": "Piscina comunale · La Orotava"},
  "natacion-cdat-puerto": {"desc": "Centro di nuoto del Cabildo a Puerto de la Cruz, all'aperto, con una vasca da 50 metri e una da 25. Chieda gli orari del nuoto libero e se c'è l'ingresso giornaliero.", "cat": "Piscina del Cabildo · Puerto de la Cruz"},
- "natacion-realejos": {"desc": "Piscina comunale coperta a Los Realejos. Chieda gli orari del nuoto libero e se c'è l'ingresso giornaliero.", "cat": "Piscina comunale · Los Realejos"}
+ "natacion-realejos": {"desc": "Piscina comunale coperta a Los Realejos. Chieda gli orari del nuoto libero e se c'è l'ingresso giornaliero.", "cat": "Piscina comunale · Los Realejos"},
+ "natacion-icod": {"desc": "Piscina comunale coperta a Icod de los Vinos. Chieda gli orari del nuoto libero e se c'è l'ingresso giornaliero.", "cat": "Piscina comunale · Icod de los Vinos"},
+ "natacion-pancracio-santiagoteide": {"desc": "Centro sportivo comunale a Santiago del Teide, con piscina. Chieda gli orari del nuoto libero e se c'è l'ingresso giornaliero.", "cat": "Centro sportivo · Santiago del Teide"},
+ "natacion-galeon-adeje": {"desc": "Piscina comunale ad Adeje. Chieda gli orari del nuoto libero e se c'è l'ingresso giornaliero.", "cat": "Piscina comunale · Adeje"},
+ "natacion-t3-adeje": {"desc": "Centro sportivo privato di alto rendimento ad Adeje, con una vasca da 50 metri e una da 25, all'aperto. Vende ai non residenti ingressi giornalieri alla piscina e alla palestra, secondo la disponibilità.", "cat": "Centro sportivo privato · Adeje"},
+ "natacion-loscristianos-arona": {"desc": "Piscina comunale ad Arona, con una vasca da 50 metri all'aperto. Chieda gli orari del nuoto libero e se c'è l'ingresso giornaliero.", "cat": "Piscina comunale · Arona"},
+ "natacion-jurada-granadilla": {"desc": "Piscina comunale a Granadilla de Abona. Chieda gli orari del nuoto libero e se c'è l'ingresso giornaliero.", "cat": "Piscina comunale · Granadilla de Abona"},
+ "natacion-tasagaya-guimar": {"desc": "Piscina comunale coperta a Güímar, con corsie per il nuoto libero. Chieda gli orari del nuoto libero e se c'è l'ingresso giornaliero.", "cat": "Piscina comunale · Güímar"}
 }

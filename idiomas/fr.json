@@ -1099,5 +1099,12 @@
  "natacion-lamatanza": {"desc": "Piscine municipale couverte à La Matanza de Acentejo. Renseignez-vous sur les horaires de nage libre et sur l'entrée à la journée.", "cat": "Piscine municipale · La Matanza de Acentejo"},
  "natacion-mayorazgo-orotava": {"desc": "Piscine municipale couverte à La Orotava. Renseignez-vous sur les horaires de nage libre et sur l'entrée à la journée.", "cat": "Piscine municipale · La Orotava"},
  "natacion-cdat-puerto": {"desc": "Centre de natation du Cabildo à Puerto de la Cruz, en plein air, avec un bassin de 50 mètres et un autre de 25. Renseignez-vous sur les horaires de nage libre et sur l'entrée à la journée.", "cat": "Piscine du Cabildo · Puerto de la Cruz"},
- "natacion-realejos": {"desc": "Piscine municipale couverte à Los Realejos. Renseignez-vous sur les horaires de nage libre et sur l'entrée à la journée.", "cat": "Piscine municipale · Los Realejos"}
+ "natacion-realejos": {"desc": "Piscine municipale couverte à Los Realejos. Renseignez-vous sur les horaires de nage libre et sur l'entrée à la journée.", "cat": "Piscine municipale · Los Realejos"},
+ "natacion-icod": {"desc": "Piscine municipale couverte à Icod de los Vinos. Renseignez-vous sur les horaires de nage libre et sur l'entrée à la journée.", "cat": "Piscine municipale · Icod de los Vinos"},
+ "natacion-pancracio-santiagoteide": {"desc": "Complexe sportif municipal à Santiago del Teide, avec piscine. Renseignez-vous sur les horaires de nage libre et sur l'entrée à la journée.", "cat": "Complexe sportif · Santiago del Teide"},
+ "natacion-galeon-adeje": {"desc": "Piscine municipale à Adeje. Renseignez-vous sur les horaires de nage libre et sur l'entrée à la journée.", "cat": "Piscine municipale · Adeje"},
+ "natacion-t3-adeje": {"desc": "Centre sportif privé de haut niveau à Adeje, avec un bassin de 50 mètres et un autre de 25, en plein air. Il vend aux non-résidents des entrées à la journée pour la piscine et la salle de sport, selon les disponibilités.", "cat": "Centre sportif privé · Adeje"},
+ "natacion-loscristianos-arona": {"desc": "Piscine municipale à Arona, avec un bassin de 50 mètres en plein air. Renseignez-vous sur les horaires de nage libre et sur l'entrée à la journée.", "cat": "Piscine municipale · Arona"},
+ "natacion-jurada-granadilla": {"desc": "Piscine municipale à Granadilla de Abona. Renseignez-vous sur les horaires de nage libre et sur l'entrée à la journée.", "cat": "Piscine municipale · Granadilla de Abona"},
+ "natacion-tasagaya-guimar": {"desc": "Piscine municipale couverte à Güímar, avec des lignes de nage libre. Renseignez-vous sur les horaires de nage libre et sur l'entrée à la journée.", "cat": "Piscine municipale · Güímar"}
 }

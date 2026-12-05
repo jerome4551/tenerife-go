@@ -1099,5 +1099,12 @@
  "natacion-lamatanza": {"desc": "Piscină municipală acoperită în La Matanza de Acentejo. Întrebați de orele de înot liber și dacă există bilet pentru o zi.", "cat": "Piscină municipală · La Matanza de Acentejo"},
  "natacion-mayorazgo-orotava": {"desc": "Piscină municipală acoperită în La Orotava. Întrebați de orele de înot liber și dacă există bilet pentru o zi.", "cat": "Piscină municipală · La Orotava"},
  "natacion-cdat-puerto": {"desc": "Centru de înot al Cabildo (consiliul insular) în Puerto de la Cruz, în aer liber, cu un bazin de 50 de metri și altul de 25. Întrebați de orele de înot liber și dacă există bilet pentru o zi.", "cat": "Piscina Cabildo-ului · Puerto de la Cruz"},
- "natacion-realejos": {"desc": "Piscină municipală acoperită în Los Realejos. Întrebați de orele de înot liber și dacă există bilet pentru o zi.", "cat": "Piscină municipală · Los Realejos"}
+ "natacion-realejos": {"desc": "Piscină municipală acoperită în Los Realejos. Întrebați de orele de înot liber și dacă există bilet pentru o zi.", "cat": "Piscină municipală · Los Realejos"},
+ "natacion-icod": {"desc": "Piscină municipală acoperită în Icod de los Vinos. Întrebați de orele de înot liber și dacă există bilet pentru o zi.", "cat": "Piscină municipală · Icod de los Vinos"},
+ "natacion-pancracio-santiagoteide": {"desc": "Complex sportiv municipal în Santiago del Teide, cu piscină. Întrebați de orele de înot liber și dacă există bilet pentru o zi.", "cat": "Complex sportiv · Santiago del Teide"},
+ "natacion-galeon-adeje": {"desc": "Piscină municipală în Adeje. Întrebați de orele de înot liber și dacă există bilet pentru o zi.", "cat": "Piscină municipală · Adeje"},
+ "natacion-t3-adeje": {"desc": "Centru sportiv privat de performanță în Adeje, cu un bazin de 50 de metri și altul de 25, în aer liber. Vinde nerezidenților acces pentru o zi la piscină și la sala de fitness, în limita locurilor disponibile.", "cat": "Centru sportiv privat · Adeje"},
+ "natacion-loscristianos-arona": {"desc": "Piscină municipală în Arona, cu un bazin de 50 de metri în aer liber. Întrebați de orele de înot liber și dacă există bilet pentru o zi.", "cat": "Piscină municipală · Arona"},
+ "natacion-jurada-granadilla": {"desc": "Piscină municipală în Granadilla de Abona. Întrebați de orele de înot liber și dacă există bilet pentru o zi.", "cat": "Piscină municipală · Granadilla de Abona"},
+ "natacion-tasagaya-guimar": {"desc": "Piscină municipală acoperită în Güímar, cu culoare pentru înot liber. Întrebați de orele de înot liber și dacă există bilet pentru o zi.", "cat": "Piscină municipală · Güímar"}
 }
