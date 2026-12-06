@@ -14814,7 +14814,7 @@ entradas del bloque del Teide.
 `idiomas/`, ni en el menú. Las respuestas están; la app todavía no sabe
 enseñarlas.
 
-## Idiomas · 61 tablas, 4011 filas (y 6.435 filas, dentro y fuera del fuente)
+## Idiomas · 61 tablas, 4026 filas (y 6.450 filas, dentro y fuera del fuente)
 
 *(Cifras del 12 de octubre: 34 filas nuevas de `UI_TX` para los avisos de
 AEMET, 3 del asistente para «socorro», 6 para ordenar los favoritos y 2 para
@@ -15229,6 +15229,8 @@ diciembre, nota 102): 61 tablas, 4.011 filas y 6.418.
 Y ese mismo día, de 1107 a 1115 lugares: el pádel, el tenis y el squash del área metropolitana, del norte y del este
 (bloque 6i, nota 107), con ocho clubes (dieciséis filas más de `places[]` en cada idioma de `idiomas/*.json`: 2.554) y
 «Pádel, tenis y squash» en las categorías de `LANGS`: 61 tablas, 4.011 filas y 6.435.
+Y el 6 de diciembre, quince filas más de `UI_TX`, las de «He olvidado mi contraseña» y la página de la cuenta
+(bloque 3 de la auditoría del 4 de diciembre, nota 105): 61 tablas, 4.026 filas y 6.450.
 
 Lo que aparece y **viene de TITSA tal cual**: las paradas 5279 «La Romántica» y
 5280 «Geranios» comparten coordenada exacta en `stops.txt`, y 73 paradas no
