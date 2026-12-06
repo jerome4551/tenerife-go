@@ -37,7 +37,7 @@ Publicada en GitHub Pages, en su dominio: <https://tenerifego.app/> (desde el
 | `datos/constelaciones.json` | Las 88 constelaciones de la UAI: área y puesto por tamaño, origen y estrella más brillante (las dos tablas de la UAI en Wikipedia), la página de donde sale la curiosidad de cada una (Star Tales de Ian Ridpath; Orión, Wikipedia) y lo que dice esa página, entre «» (`cita`). El panel del cielo lleva una copia sin las citas (`CIELO_CONS`). |
 | `idiomas/cielo/<idioma>.json` | Las curiosidades de las 88 constelaciones, un fichero por idioma (de 16 a 19 kB comprimido): el panel del cielo pide solo el del idioma de quien mira. |
 | `sw.js` | Service worker. Caché offline y notificaciones push. |
-| `manifest.webmanifest` | Manifiesto PWA: iconos, color de tema, `display: standalone`. |
+| `manifest.webmanifest` | Manifiesto PWA: iconos, color de tema, `display: standalone`, y la identidad de la app instalada (`id`) y su ámbito (`scope`), escritos con los valores que ya tenían. Lo coteja `tools/auditar_manifiesto.js`. |
 | `enviar-notificacion.js` | Script de Node que envía la notificación diaria. Corre en GitHub Actions, nunca en el navegador. |
 | `frases.json` | Las 365 frases de la notificación diaria, una por día del año. |
 | `vendor/` | Leaflet 1.9.4 y Leaflet.markercluster 1.5.3, alojados aquí en vez de en un CDN; las dos librerías del mapa sin conexión (`pmtiles.js` y `protomaps-leaflet.js`), las tipografías, Astronomy Engine (MIT), el motor de cálculo del panel del cielo, y satellite.js 7.1.0 (MIT), el SGP4 de los pasos de los satélites, compilado desde su fuente por `tools/satelites_construir.js` (se pide solo al abrir el panel). |
@@ -658,7 +658,9 @@ Cadena completa, y los tres eslabones tienen que estar:
 
 1. **La app** pide permiso y suscribe el dispositivo
    (`pushManager.subscribe`), y guarda la suscripción llamando a
-   `guardar_push_sub()`. La tarjeta que lo propone solo sale con la app
+   `guardar_push_sub()`, con el idioma de la app; cuando el idioma cambia,
+   vuelve a llamarla y la función se lo pone a la suscripción que ya hay
+   (`supabase/push-servicios.sql`). La tarjeta que lo propone solo sale con la app
    instalada en la pantalla de inicio: en iOS es obligatorio y en Android es
    lo sensato. El botón «Activar notificaciones» está siempre: en el perfil
    (lo que abre «Cuenta»), con sesión y sin ella, y en la ficha de la cuenta
@@ -751,15 +753,6 @@ Conocido y sin resolver:
 - **`leaflet.markercluster` desborda la pila** en `zoomToShowLayer` con
   ciertos marcadores. Es anterior a la revisión de seguridad y sigue
   ahí.
-- **`push_subs`**: se verificó que tiene RLS activa, una sola política de
-  INSERT y ninguna de SELECT, pero el cuerpo exacto no está volcado en
-  `supabase/favorites.sql`. Las dos consultas para completarlo están
-  escritas al final de ese fichero.
-- **El idioma de la notificación diaria**: la app vuelve a mandar la
-  suscripción cuando se cambia de idioma, pero `guardar_push_sub()` no toca
-  una que ya existe, y la frase sigue llegando en el idioma con que se
-  activó. Lo arregla `supabase/push-idioma.sql` (probado en un PostgreSQL
-  16), que hay que ejecutar una vez en Supabase.
 
 ---
 

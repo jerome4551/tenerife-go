@@ -81,6 +81,9 @@ echo; echo "════════ regresion XSS ════════"
 control auditar_xss.js node tools/auditar_xss.js "$PUERTO"
 echo; echo "════════ service worker · mapa sin conexion ════════"
 control auditar_sw.js node tools/auditar_sw.js "$PUERTO"
+# El manifiesto (6 de diciembre de 2026; auditoria del 4-12, D6): la identidad de la app instalada («id») y su
+# ambito («scope»), escritos con los valores que ya tenian; los iconos; y lo que dice Chromium al leerlo.
+control auditar_manifiesto.js node tools/auditar_manifiesto.js "$PUERTO"
 echo; echo "════════ ubicacion ════════"
 control auditar_ubicacion.py python3 tools/auditar_ubicacion.py
 echo; echo "════════ lugares en el mar ════════"
@@ -123,6 +126,12 @@ echo; echo "════════ lo que se sale de la pantalla, y el popup �
 control auditar_desborde.js node tools/auditar_desborde.js "$PUERTO"
 echo; echo "════════ las fichas de gasolinera, en pantalla, en los once idiomas ════════"
 control verificar_fichas_app.js node tools/verificar_fichas_app.js "$PUERTO"
+echo; echo "════════ lo que la app lanza por dentro y se calla: ningun nombre que no existe, ni dentro de un try ════════"
+# Desde el 6 de diciembre de 2026 (auditoria del 4-12, D1): «Parking cercano» llamaba a PARKINGS y a
+# fetchParkingTeresitas(), que no existen, dentro de un try vacio; cada ficha que se abria lanzaba un ReferenceError
+# que no veia nadie. Con el depurador de Chromium parado en cada excepcion, atrapada o no: al arrancar, al cambiar
+# de idioma y al abrir la ficha de un lugar de cada categoria.
+control probar_errores_callados.js node tools/probar_errores_callados.js "$PUERTO"
 echo; echo "════════ texto de reserva en castellano ════════"
 control auditar_reservas.py python3 tools/auditar_reservas.py
 echo; echo "════════ el horario de los socorristas ════════"

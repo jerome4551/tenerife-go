@@ -18712,41 +18712,10 @@ function openDetailSheet(placeId) {
       '</div>';
   }
 
-  // ===== BLOQUE 3: Parking cercano con aforo en ficha playa ======
-  try{
-    var nearbyParkings = PARKINGS.filter(function(p){
-      if(!place.lat || !place.lng) return false;
-      var d = Math.sqrt(Math.pow(p.lat-place.lat,2)+Math.pow(p.lng-place.lng,2));
-      return d < 0.02; // ~2km
-    }).sort(function(a,b){
-      var da=Math.sqrt(Math.pow(a.lat-place.lat,2)+Math.pow(a.lng-place.lng,2));
-      var db=Math.sqrt(Math.pow(b.lat-place.lat,2)+Math.pow(b.lng-place.lng,2));
-      return da-db;
-    }).slice(0,2);
-
-    if(nearbyParkings.length>0){
-      var parkingHtml = '<div style="margin-top:12px; padding:10px; background:rgba(212,175,55,0.08); border:1px solid rgba(212,175,55,0.2); border-radius:10px;">';
-      parkingHtml += '<div style="font-weight:700; font-size:0.8rem; margin-bottom:6px;">🅿️ '+(L.parkingNearby||'Parking cercano')+'</div>';
-      nearbyParkings.forEach(function(p){
-        var pName = (p.name && p.name[lang]) ? p.name[lang] : p.name.es;
-        parkingHtml += '<div style="display:flex; justify-content:space-between; align-items:center; padding:6px 0; font-size:0.78rem; border-bottom:1px solid rgba(255,255,255,0.06);">';
-        parkingHtml += '<span>'+escapeHtml(pName)+'</span>';
-        parkingHtml += '<span style="opacity:0.7;">'+p.capacity+' plazas</span>';
-        parkingHtml += '</div>';
-      });
-      parkingHtml += '<div style="font-size:0.65rem; opacity:0.5; margin-top:6px;">'+escapeHtml(L.parkingRealTime||'Tiempo real Teresitas')+'</div>';
-      parkingHtml += '</div>';
-      infoEl.innerHTML += parkingHtml;
-
-      // Intentar actualizar con dato real si es Teresitas
-      fetchParkingTeresitas().then(function(realData){
-        var listEl = infoEl.querySelectorAll('.parking-meta-real');
-        // Actualizar si es Teresitas
-      });
-    }
-  }catch(e){}
-
-
+  /* Aquí iba «Parking cercano» (quitado el 6 de diciembre de 2026; auditoría del 4-12, D1): filtraba una
+     lista PARKINGS y llamaba a fetchParkingTeresitas(), y ninguna de las dos existe. Fallaba cada vez que
+     se abría una ficha, callado dentro de un try vacío, y no pintaba nada. Los aparcamientos son lugares
+     del mapa (la categoría «parking»), sin ocupación en vivo: ninguna fuente la publica. */
 
   // Foto: intentar la misma foto del popup
   const photoEl = document.getElementById('detail-sheet-photo');

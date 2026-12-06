@@ -55,10 +55,13 @@
 --  poner igual al final.
 --
 --  20 de noviembre de 2026, el interruptor del rumano: once lenguas, con
---  'ro'. ESTA VERSION AUN NO ESTA APLICADA: hay que ejecutar este fichero
---  otra vez antes de publicar la app con el rumano. Con la funcion de
---  ahora, una suscripcion en rumano se guarda como 'es' y la frase de cada
---  manana le llega en castellano.
+--  'ro'. ESTA VERSION TAMBIEN ESTA APLICADA: el 25 de noviembre de 2026
+--  (migracion push_servicios_rumano). Comprobado el 6 de diciembre de 2026,
+--  solo leyendo: el cuerpo de la funcion de la base de datos es el de este
+--  fichero, letra por letra (1136 caracteres, md5
+--  6b60bcfbedc1f6f25eb3c5f52754d879), security definer y con search_path =
+--  public. Una suscripcion en rumano se guarda como 'ro'. Esta cabecera
+--  decia hasta ese dia que aun no estaba aplicada (auditoria del 4-12, D2).
 -- ═══════════════════════════════════════════════════════════════════
 
 create or replace function public.guardar_push_sub(p_endpoint text, p_p256dh text, p_auth text, p_lang text)
