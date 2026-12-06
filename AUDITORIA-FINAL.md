@@ -12973,6 +12973,139 @@ con el marcador de Jérôme. El bloque 6j, con la «Zona Fitness y Paddle» de P
 laguna» contesta con la ficha de La Laguna y, debajo, la capa sin ordenar por distancia (como «natación en la
 laguna»).
 
+## «He olvidado mi contraseña» y la página de la cuenta (bloque 3 de la auditoría del 4 de diciembre, nota 105)
+
+**De dónde sale.** El bloque 3 del plan de la auditoría del 4 de diciembre, su punto A4: «No hay «He olvidado mi
+contraseña». Quien la olvida pierde la cuenta». Y lo que Jérôme pidió el 5 de diciembre al ver ese bloque: que la
+cuenta fuera más guapa y que se pudiera entrar desde la bienvenida («Mejor puede preparar el bloque», de la segunda
+propuesta). Llega en su versión 3, auditada en su sesión antes de pasarla («Antes de pasarlo hazle una auditoría»).
+Jérôme dio el sí a la frase nueva de la política de privacidad («Sí, ese cambio») y, el 6 de diciembre, «105
+publícala».
+
+**Lo que entra.** Debajo de la contraseña, «¿Ha olvidado su contraseña?»: el email, «Enviar el enlace» y una respuesta
+que no dice si hay cuenta con ese email. El enlace del correo de Supabase vuelve a la web y abre «Contraseña nueva»,
+con el email de la cuenta a la vista y las reglas de crear la cuenta (8 caracteres y que no haya salido en
+filtraciones). Si el enlace ha caducado o ya se usó, lo dice y deja pedir otro. Lo que trae la dirección al volver del
+correo se quita de la barra de direcciones antes de hacer nada con ello, y la sesión se valida contra Supabase. La
+cuenta deja de ser una ventana y pasa a ser una página: arriba, el Teide de noche sobre el mar de nubes, dibujado en
+vectores por `tools/escena_cuenta.py`; abajo, la hoja con los formularios, un ojo para ver la contraseña y, al pie,
+«Continuar como invitado». En la bienvenida, debajo de «Comenzar», «Iniciar sesión o crear cuenta», solo para quien no
+ha entrado. Sin conexión, la página baja lo que mida el cartel de la app. Quince textos nuevos, en los once idiomas y
+de usted. La política de privacidad dice ahora que la contraseña se mira en las listas de filtradas «al crear la
+cuenta o al poner una contraseña nueva», en los once idiomas. Y dos controles nuevos: `probar_recuperar.js` (122) y
+`probar_cuenta.js` (239).
+
+**Puesto y comprobado aquí.** Los dos primeros parches entran con `git am` sobre el `main` del 6 de diciembre, con su
+mensaje y el mismo `patch-id` que da la nota. El tercero, el de las cifras de «Idiomas», no entra, como preveía su
+nota (el 6i las había cambiado antes): las cifras van en un commit de aquí, con lo que cuentan las herramientas, 61
+tablas, 4026 filas y 6.450 (15 más en cada una). El código de la cuenta, leído entero: lo que trae la dirección se
+quita de la barra lo primero, `setSession` valida la sesión, el texto de error de la dirección no se enseña nunca, lo
+nuevo se escribe con `textContent`, no hay `innerHTML` ni `eval` nuevos ni nada que se pida fuera, y la política de
+seguridad de la página no cambia. Las pruebas usan un Supabase de mentira y no salen de la máquina. Los quince textos,
+leídos en los once idiomas. Antes de la auditoría, en verde: `probar_recuperar.js` 122 de 122, `probar_cuenta.js` 239
+de 239, `escena_cuenta.py --comprobar` (7 capas, 14.093 bytes), la política generada igual que su herramienta, el
+rumano contra su fuente, el usted, `auditar_xss.js`, `probar_atras.js` 26, `probar_superposiciones.js` 28 y
+`probar_contrasena.js` 21.
+
+**La auditoría entera**, la de la entrada de la nota 111, dos más abajo: es la misma para las notas 105, 112 y 111.
+
+**Lo que queda.** Lo de Supabase lo hizo Jérôme el 6 de diciembre, antes de publicar, con la sesión del chat
+(«Supabase está hecho»): la dirección de vuelta ya estaba bien, la plantilla del correo de la contraseña es la de
+serie, con su enlace, y los correos de la cuenta salen ya por Resend, desde `no-reply@auth.tenerifego.app`. Le queda,
+con esto publicado, probar el correo una vez con su cuenta y otra con un email sin cuenta (no tiene que llegar nada),
+y mirar la página en su iPhone, en la app instalada y en Safari (aquí solo hay Chromium). La política de privacidad
+tiene que nombrar a Resend, que recibe el email de quien crea la cuenta o pide una contraseña nueva: espera el sí de
+Jérôme. Entrar con Apple es un bloque aparte.
+
+## El consejo del domingo «No llame al 112 para preguntar» abre «Qué pasa ahora» (nota 112)
+
+**De dónde sale.** El domingo 6 de diciembre, la notificación de la mañana trajo el consejo «Los avisos ES-Alert / No
+llame al 112 para preguntar: infórmese en las redes del 112 Canarias, en la radio, en la televisión o en el 012.».
+Jérôme: «Está guay pero porque enviar la gente en diferentes web? Mejor sería enviarlos a nuestro panel de alertas».
+Es el panel SOS: Jérôme le dio el sí («Sí, junto con la 105»).
+
+**Lo que entra.** Al tocar ese consejo, el panel SOS se abre en «Qué pasa ahora», los avisos oficiales (`#sos-ahora`),
+y no en la guía de ES-Alert. Los otros once consejos siguen abriendo su guía. La guía de ES-Alert acaba con la fila
+«Vea también · Qué pasa ahora», hecha con textos que ya estaban en los once idiomas. La frase no cambia: es lo que
+pide el 112 Canarias (no llamar al 112 para ampliar información), y la app no es un canal oficial. La sección queda
+arriba aunque el resumen llegue después, y «atrás» hace lo de siempre. Ese consejo vuelve el 28 de febrero de 2027.
+
+**Puesto y comprobado aquí.** El parche entra con `git am` sobre el `main` del 6 de diciembre, con el árbol, el
+`patch-id` y las sumas de sus cinco ficheros que da la nota, y encima de la 105 sin tocar ninguno de sus ficheros. El
+código, leído: el módulo pinta la fila con `createElement` y `textContent`; `index.html` y `sw.js` no cambian (sus dos
+expresiones ya dejaban pasar `#sos-ahora`). Antes de la auditoría, en verde: `probar_emergencias.js` 305,
+`probar_notificacion_idioma.js` (cada consejo abre una guía o una vista que el panel conoce, y el de `sosEsa5`,
+`#sos-ahora`), `auditar_emergencias.js` 42 y `vigia_sos.py --probar`.
+
+**La auditoría entera**, la de la entrada siguiente.
+
+## Los dos rojos de la auditoría del 6 de diciembre: el cielo y la visita guiada (nota 111)
+
+**De dónde sale.** Los dos rojos de la auditoría del 6 de diciembre, la de la nota 108 y el bloque 6i (en su entrada,
+«Pádel, tenis y squash»): la visita guiada, en la parte que quita «Su cuerpo», y el cielo, al poner la rama encima del
+`main` con los elementos nuevos de los satélites. Jérôme, con ese resumen: «Verifica porque salen en rojo y aporta la
+solución!». La nota 111 los reprodujo los dos sobre el `main` del 6 de diciembre: son de las pruebas, no de la app.
+
+**Lo que entra.** Dos pruebas, y la app no cambia (ni `index.html`, ni los módulos, ni los datos, ni `sw.js`). En el
+cielo (`tools/auditar_cielo.js`), la app da al satélite por iluminado mientras ve algo del disco del Sol, es decir,
+fuera de la umbra; el recálculo aparte usaba un cilindro del radio de la Tierra (iluminado si ve el centro del Sol).
+Entre las dos reglas está el radio aparente del Sol, 0,27°, y el paso de la ISS del 12 de diciembre cruza el borde de
+la sombra de refilón: 05:33:02 en la app y 05:33:13 en el recálculo, 11 s con un margen de 10. El recálculo usa ahora
+la regla de la app, hecha a mano, sin la sombra de satellite.js: vistos desde el satélite, la Tierra es un disco de
+radio asin(RT/|r|) y el Sol otro de radio asin(RSOL/|sol − r|), con el Sol de Astronomy Engine, la unidad astronómica
+de la UAI (2012) y el radio nominal del Sol de la UAI (2015); en la umbra, el del Sol queda entero detrás. El margen
+sigue en 10 s, y la línea del resultado dice «umbra en cono». En la visita guiada (`tools/auditar_tour.js`): sin las
+teselas de las calles, a los seis fallos la app pasa a la isla y lo dice en `#layer-toast`, al arrancar; el aviso se
+oculta, pero el elemento se queda con su texto, y la prueba leía el primer texto que hubiera: ese, de antes, y no el
+de la visita, que sale unas decenas de milisegundos después de pulsarla. Ahora vacía el aviso, pulsa y lee el primer
+texto que sale después (`avisoTras`), en las tres lecturas de las dos partes sin módulo. Y esas dos partes cortan
+siempre las teselas de las calles (las del servidor de `layers.streets` de `index.html`), como sin conexión: lo que
+ven ya no depende de la red de la máquina, y miran siempre el caso difícil. Si un día no se corta ninguna, lo dicen en
+rojo.
+
+**Puesto y comprobado aquí.** La nota llegó dos veces el mismo día; la versión 2 trae los mismos dos parches, byte a
+byte, y cambia lo que dice de `auditar_arranque.js` (abajo, en «Lo que queda»). Los dos parches entran con `git am`
+encima de las notas 105 y 112, con el `patch-id` y las sumas de sus dos ficheros que da la nota; no comparten ningún
+fichero con ellas. Leídos enteros: la cuenta de la umbra es la de la regla de la app (el ángulo entre la Tierra y el
+Sol vistos desde el satélite, contra la diferencia de sus dos radios aparentes), y las dos constantes, las de sus
+resoluciones de la UAI (149.597.870,7 km y 695.700 km); en la visita, las teselas cortadas son solo las de las calles,
+y nada cambia fuera de las dos pruebas. Las dos pruebas, enteras, sobre el árbol final: en el párrafo siguiente.
+
+**La auditoría entera** (b3112, sobre el árbol con las notas 105 y 112, `d12d9739`), de 10:55 a 14:59 UTC: todo en
+verde salvo un control, `auditar_cielo.js`, y el árbol, sin cambios al acabar. «He olvidado mi contraseña», 122 de
+122, y la página de la cuenta, 239 de 239; las emergencias, 305 y 42, con «Qué pasa ahora»; las notificaciones, cada
+móvil en su idioma, también en una pestaña; 1115 lugares, 97 con alias; preguntados al asistente en los once idiomas,
+los 1115 por su nombre entero y las 50 categorías por su rótulo; 198 pantallas y fichas por idioma, y ningún texto sin
+traducir; 1.136 etiquetas distintas; 161.268 textos leídos en el registro; 2.345 nombres propios en cirílico y ninguna
+variante sospechosa; los idiomas, 61 tablas y 4.026 filas, y el barrido, 6.450 filas completas en búlgaro, polaco y
+rumano (con lo que dice `AUDITORIA-FINAL.md`); la dirección de «A→B», 155 de 155; el service worker, 111; el globo,
+83; el aviso de instalar, 79 de 79; el estado de los lugares, 29 de 29; «Organice su día», 686 de 686; el «Pase de
+viaje», 475 de 475; el perfil, 155; «Su cuerpo», 879; el entrenador, 89; la isla en 3D, 57; «Antes de salir» y «Mi
+coche», 250; el lector de avisos de AEMET, 32 de 32; y `app/www/`, 259 ficheros. El rojo es el del cielo que ya estaba
+en `main` (1 de 311): el paso de la ISS del 12 de diciembre, a las 05:33:13 en el recálculo y a las 05:33:02 en la
+app. Con la 111 encima, sobre el árbol final (`e6c69cfd`), `auditar_cielo.js` entero, 311 de 311, con «umbra en cono»
+en la línea del recálculo, y `auditar_tour.js` entero, en verde: los once idiomas, las dos partes sin módulo y Samsung
+Internet; y el árbol, sin cambios. Después, al poner la rama encima del `main` de las 14:43 UTC (cuatro commits de los
+robots, entre ellos los elementos nuevos de los satélites, de época 6 de diciembre a las 03:17 UTC), los controles de
+los ficheros de los robots y de la app, en verde, salvo dos del cielo (2 de 311), que salen igual en ese `main` sin
+nada de esto (allí la parte del cielo da 3 de 149, con el de la ISS). El primer paso de la lista es uno de la ISS a
+las 07:08 del 8 de diciembre; la prueba pone el reloj en su punto más alto, a las 07:10, y a esa hora la app ya ha
+pasado «Esta noche» a la noche siguiente (cambia a las 7 de la mañana) y enseña primero el Hubble de esa tarde: la
+prueba esperaba la ISS en la tarjeta y en el .ics. Lo vio también la nota 114. Nada de lo que entra aquí toca el
+cielo.
+
+**Lo que queda.** Lo que la nota vio de paso, y aquí se ha mirado en el código: `auditar_arranque.js`, sin red, no se
+pone en rojo por ruido, sino por un fallo de la app. Cuando la app cambia de capa ella sola (se abre sin red, o se cae
+la red, y pasa a la isla; o vuelve la red, y vuelve a las calles), el nombre del botón de capas no se pone al día:
+`irAIslaSinRed()` y `volverDeIsla()` cambian la capa con `setStyle()`, y ese nombre solo lo cambian el botón, el menú
+de capas y el cambio de idioma. Dice «Calles» con el mapa ya en la isla, o «Isla offline» con el mapa ya en las
+calles, hasta que se toca el botón o se cambia de idioma. Se ve en pantallas de más de 500 px; en un móvil de pie ese
+nombre no sale. Y `auditar_sin_traducir.js`, sin red, ve el texto del aviso «Sin red», escondido, en el idioma de
+antes. Jérôme, al leerlo: «Arréglalo». Es la nota 114, que va aparte, con su auditoría entera: el nombre al día en la
+app, los avisos vacíos al esconderse y las dos pruebas mirando con red y sin red. Y los dos rojos del cielo con los
+elementos del 6 de diciembre (arriba): un paso de madrugada después de las 7, que la app ya no enseña en «Esta noche».
+Si se arregla la prueba o la app, lo decide Jérôme.
+
 ## La política de privacidad · lo que decía y lo que la app hace
 
 Decía dos cosas que no eran ciertas, en los diez idiomas:
