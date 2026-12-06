@@ -674,7 +674,9 @@ Cadena completa, y los tres eslabones tienen que estar:
    impide que salga dos veces el mismo día. Borra las suscripciones que
    devuelven 404 o 410.
 3. **El service worker** escucha `push` y muestra la notificación, y
-   `notificationclick` enfoca la app si ya está abierta.
+   `notificationclick` enfoca la app si ya está abierta. Al tocarla solo
+   se abre una dirección de la propia app: si el aviso trae otra, se abre
+   la app y nada más.
 
 Si falta el paso 3 no se ve nada: el navegador enseña su propio mensaje
 genérico y Chrome puede acabar cancelando la suscripción.

@@ -332,6 +332,74 @@ function opaca() {
     ok(c.abre.length === 1 && c.abre[0] === guia && c.foco === 0, 'con la app cerrada, la abre en la guia del consejo', JSON.stringify(c));
     const o = await tocar(['https://otro.sitio.invalid/'], guia);
     ok(o.abre.length === 1 && o.mensajes.length === 0, 'una ventana de otro sitio no recibe nada: se abre la app', JSON.stringify(o));
+
+    /* Solo se abre una direccion de la app (6 de diciembre de 2026; auditoria del 4-12, B2). La direccion
+       viene dentro del aviso y se abria tal cual: un aviso que no fuera nuestro podia llevar a cualquier web
+       con el nombre de la app encima. Lo que no cae dentro del sitio del service worker abre la app y nada
+       mas, con la app cerrada (lo que se abre) y con la app abierta (lo que se le dice a la pagina). */
+    const INICIO = SITIO + 'index.html';
+    const tocarEn = async (ambito, abiertas, datos) => {
+      sw.self_.registration.scope = ambito;
+      const hechas = { mensajes: [], foco: 0, abre: [] };
+      const ventanas = abiertas.map(u => ({ url: u, focus: async () => { hechas.foco++; }, postMessage: m => hechas.mensajes.push(m) }));
+      sw.self_.clients.matchAll = async () => ventanas;
+      sw.self_.clients.openWindow = async u => { hechas.abre.push(u); };
+      let p = null;
+      for (const f of sw.manejadores.notificationclick || []) f({ notification: { close() {}, data: datos }, waitUntil: x => { p = x; } });
+      await p;
+      return hechas;
+    };
+    const DE_FUERA = [
+      ['otra web', 'https://otro.sitio.invalid/premio'],
+      ['otra web, sin protocolo', '//otro.sitio.invalid/premio'],
+      ['un dominio que empieza igual', 'https://tenerifego.app.otro.invalid/'],
+      ['el dominio de la app como usuario de otro', 'https://tenerifego.app@otro.sitio.invalid/'],
+      ['la app sin https', 'http://tenerifego.app/'],
+      ['la app en otro puerto', 'https://tenerifego.app:8443/'],
+      ['un subdominio', 'https://www.tenerifego.app/'],
+      ['javascript:', 'javascript:alert(1)'],
+      ['data:', 'data:text/html,<p>hola</p>'],
+      ['algo que no es una direccion', 'https://'],
+      ['un numero', 7],
+      ['un objeto', { href: 'https://otro.sitio.invalid/' }]
+    ];
+    for (const [que, url] of DE_FUERA) {
+      const cerrada = await tocarEn(SITIO, [], { url });
+      ok(cerrada.abre.length === 1 && cerrada.abre[0] === INICIO, 'app cerrada, el aviso trae ' + que + ': se abre la app, no eso', JSON.stringify(cerrada.abre));
+      const abierta = await tocarEn(SITIO, [INICIO], { url });
+      ok(abierta.foco === 1 && abierta.abre.length === 0 && abierta.mensajes.length === 1 && abierta.mensajes[0].url === INICIO,
+         'app abierta, el aviso trae ' + que + ': viene al frente y a la pagina no se le pasa eso', JSON.stringify(abierta));
+    }
+    const sinDatos = await tocarEn(SITIO, [], undefined);
+    ok(sinDatos.abre.length === 1 && sinDatos.abre[0] === INICIO, 'un aviso sin direccion abre la app', JSON.stringify(sinDatos.abre));
+    const vacia = await tocarEn(SITIO, [], { url: '' });
+    ok(vacia.abre.length === 1 && vacia.abre[0] === INICIO, 'un aviso con la direccion vacia abre la app', JSON.stringify(vacia.abre));
+    const DE_LA_APP = [
+      ['./index.html', INICIO],
+      ['./index.html#sos', INICIO + '#sos'],
+      ['#antes-reservas', SITIO + '#antes-reservas'],
+      [SITIO, SITIO],
+      [SITIO + '#sos-semaforo', SITIO + '#sos-semaforo'],
+      [SITIO + 'index.html#pase-rutas', SITIO + 'index.html#pase-rutas'],
+      ['/privacidad.html#fr', SITIO + 'privacidad.html#fr'],
+      ['https://TENERIFEGO.APP/#sos', SITIO + '#sos']
+    ];
+    for (const [url, sale] of DE_LA_APP) {
+      const r = await tocarEn(SITIO, [], { url });
+      ok(r.abre.length === 1 && r.abre[0] === sale, 'una direccion de la app se abre tal cual: ' + url, JSON.stringify(r.abre));
+    }
+    /* Con la app en una carpeta (como estuvo en jerome4551.github.io/tenerife-go/): lo del mismo dominio
+       que queda fuera de la carpeta tampoco es la app. */
+    const CARPETA = 'https://ejemplo.invalid/tenerife-go/';
+    const fueraDeCarpeta = await tocarEn(CARPETA, [], { url: 'https://ejemplo.invalid/otra-cosa/' });
+    ok(fueraDeCarpeta.abre[0] === CARPETA + 'index.html', 'con la app en una carpeta, otra carpeta del mismo dominio no se abre: la app', JSON.stringify(fueraDeCarpeta.abre));
+    const subiendo = await tocarEn(CARPETA, [], { url: '../otra-cosa/' });
+    ok(subiendo.abre[0] === CARPETA + 'index.html', 'ni saliendo de la carpeta con «../»', JSON.stringify(subiendo.abre));
+    const pegada = await tocarEn(CARPETA, [], { url: 'https://ejemplo.invalid/tenerife-go-falsa/' });
+    ok(pegada.abre[0] === CARPETA + 'index.html', 'ni una carpeta cuyo nombre empieza igual', JSON.stringify(pegada.abre));
+    const dentro = await tocarEn(CARPETA, [], { url: './index.html#sos-semaforo' });
+    ok(dentro.abre[0] === CARPETA + 'index.html#sos-semaforo', 'y lo de dentro de la carpeta, si', JSON.stringify(dentro.abre));
+    sw.self_.registration.scope = SITIO;
   }
 
   /* ── 9e. el relieve de «La isla en 3D» (31 de octubre de 2026) ──

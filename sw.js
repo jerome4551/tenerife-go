@@ -562,9 +562,31 @@ self.addEventListener('push', e => {
    al frente no basta: se le dice a la pagina que la abra (el bloque
    EMERGENCIAS de index.html lo escucha). Cerrada, se abre con esa direccion
    y el panel la lee al arrancar. */
+
+/* SOLO SE ABRE UNA DIRECCION DE LA APP (6 de diciembre de 2026; auditoria
+   del 4-12, B2). La direccion viene dentro del aviso, y se abria tal cual,
+   fuera de donde fuera. Quien lograra enviar un aviso -le harian falta la
+   clave VAPID privada y las claves de la suscripcion- podia llevar a quien
+   lo tocara a cualquier web, con el nombre y el icono de Tenerife Go encima.
+   Ahora la direccion se resuelve contra el sitio de este service worker (su
+   ambito, self.registration.scope) y solo vale si cae dentro: mismo origen
+   -protocolo, dominio y puerto- y dentro de su carpeta. Si no, o si no se
+   entiende, se abre la app y nada mas. Se mira al tocar y no al recibir: asi
+   vale tambien para un aviso que mostro una version anterior. */
+function destinoDeLaApp(pedida) {
+  const ambito = self.registration.scope;
+  const inicio = new URL('./index.html', ambito).href;
+  if (typeof pedida !== 'string' || !pedida) return inicio;
+  try {
+    const u = new URL(pedida, ambito);
+    if (u.origin === new URL(ambito).origin && u.href.indexOf(ambito) === 0) return u.href;
+  } catch (_) {}
+  return inicio;
+}
+
 self.addEventListener('notificationclick', e => {
   e.notification.close();
-  const destino = (e.notification.data && e.notification.data.url) || './index.html';
+  const destino = destinoDeLaApp(e.notification.data && e.notification.data.url);
   e.waitUntil(
     self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then(lista => {
       for (const c of lista) {
