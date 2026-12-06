@@ -790,6 +790,18 @@ function opaca() {
       }
       const arranque = { pedidas: pedidasSW, aviso: await aviso() };
       ok(arranque.pedidas >= 1 && !arranque.aviso, 'al abrir la app se pregunta por la version (sin aviso: es la misma)', JSON.stringify(arranque));
+      /* Esa calma no basta (6 de diciembre de 2026): la pregunta del arranque llega a veces entre 5 y 9 s despues
+         de acabar la instalacion. Medido sobre el main de ese dia, en tres series: tras los 3 s de calma no habia
+         llegado en 3 pasadas de 12, en 4 de 10 y en 7 de 12. Cuando llega en los segundos siguientes, ve la
+         version nueva y pone en rojo los tres controles de abajo sin que la app haya hecho nada mal: paso en la
+         auditoria entera del bloque 4 y, a solas, en una pasada de diez (con el bloque y sin el). Ahora la cola
+         se vacia de verdad: una pregunta propia, que el navegador pone detras de la del arranque (o junta con
+         ella); cuando se resuelve, la del arranque ya ha pasado y sw.js se puede cambiar. Despues no llega
+         ninguna mas (24 pasadas de 24), y el control entero sale en verde 15 pasadas de 15. */
+      const vacia = await page.evaluate(() => Promise.race([
+        window.__pwaRegistration.update().then(() => 'ok', e => 'no pudo: ' + e.message),
+        new Promise(r => setTimeout(() => r('60 s sin resolverse'), 60000))]));
+      if (vacia !== 'ok') throw new Error('la pregunta puesta detras de la del arranque no acabo: ' + vacia);
       const antes = pedidasSW;
       versionSW = 2;
       /* a los pocos segundos de abrir: no se vuelve a preguntar */
