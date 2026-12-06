@@ -12874,6 +12874,105 @@ móvil de verdad: para mirarlo en el iPhone con el bloque publicado. Lo visto de
 nada. Los seis bloques siguientes de la auditoría. «Antes y ahora» (J1), que va a la rama `fotos-autorizaciones` con
 su propia auditoría. Y la 1.1.0, a Apple cuando Jérôme diga que está listo.
 
+## Las notificaciones en su idioma también en una pestaña del navegador (nota 108) y tres avisos de reserva
+
+**De dónde sale.** Jérôme, el 5 de diciembre, sobre las notificaciones y el idioma elegido: «Verifica qué pasa». La
+nota 108 (su versión 2, rehecha y probada sobre el `main` de las 20:00 UTC) encontró que el servidor estaba bien (cada
+suscripción recibe la frase en el idioma que tiene guardado) y que el fallo estaba en la app, en lo que le dice al
+servidor. Y al mirar por qué el 2 de diciembre no salió la notificación, Jérôme dio el «Si» a tres lanzamientos más
+del aviso diario.
+
+**Lo que entra.** En una pestaña del navegador (el PC, o Android sin instalar la app), con las notificaciones
+activadas, la app ya le dice al servidor el idioma: al abrirse, y al cambiar de idioma, la suscripción que ya hay se
+guarda con el idioma de ahora. Nunca se crea una ni se pide el permiso sin tocar «Activar notificaciones». Con la app
+instalada, si algo falla dentro del cambio de idioma, el aviso al servidor sale igual (va en un `finally`) y el fallo
+sigue saliendo como antes. La app de las tiendas no cambia: no tiene Web Push. `tools/probar_notificacion_idioma.js`
+mira ahora también la pestaña (su parte 1b). Y el aviso diario se lanza doce veces, de las 00:07 a las 15:07 UTC: las
+nueve de madrugada de antes y tres de reserva dentro de la ventana, a las 09:07, 12:07 y 15:07. El 2 de diciembre,
+según el registro de Actions, GitHub lanzó el flujo a las 00:13, 02:02 y 04:19 UTC, fuera de la ventana de 7 a 16 h de
+Canarias, y después ninguno hasta las 21:05: ninguna ejecución cayó dentro y no salió. No puede salir dos veces:
+`push_sends` tiene el día como clave única, se marca antes de enviar y el segundo intento recibe 409.
+
+**Puesto y comprobado aquí.** El parche de la nota 108 entra con `git am` sobre el `main` de las 20:00 UTC, con el
+árbol, las sumas de sus dos ficheros y el `patch-id` que da la nota. El código, leído entero: solo llama a
+`guardar_push_sub()` con lo que ya se guardaba (la política de privacidad ya dice que la suscripción se guarda con el
+idioma de la app), nada nuevo sale hacia fuera y no pinta nada en la página. Los tres lanzamientos, en un commit de
+aquí, con su comentario en el flujo y la frase del README que cuenta `auditar_readme.js` (12 lanzamientos, de las
+00:07 a las 15:07); el flujo, leído con un lector de YAML, y `auditar_seguridad.py`, en verde.
+`probar_notificacion_idioma.js`, aparte antes de la auditoría: 118 bien y 0 mal, con la parte 1b (al abrir, «es»; al
+pasar a cada uno de los otros diez, el suyo; sin suscripción o sin permiso, nada; con la marca de la app de la tienda,
+nada; y el fallo dentro del cambio de idioma).
+
+**La auditoría entera**, la de la entrada siguiente: es la misma para la nota 108, los tres lanzamientos y el bloque
+6i.
+
+**Lo que queda.** Si Jérôme quiere, mirarlo en el PC: con las notificaciones activadas en una pestaña, cambiar de
+idioma y ver en Supabase que esa suscripción cuenta ya en el nuevo (`select lang, count(*) from push_subs group by
+lang;`, solo lee).
+
+## Pádel, tenis y squash: 1115 lugares y una capa nueva en «Deporte» (bloque 6i)
+
+**De dónde sale.** Del plan «Su deporte» de la sesión del mapa: el bloque 6i (nota 107), la primera familia del resto
+de interior, que Jérôme eligió el 5 de diciembre por la tarde («Pádel, tenis y squash»). Va por zonas, como la
+natación: este bloque hace el área metropolitana, el norte y el este, y el 6j hará el noroeste, el oeste y el sur.
+
+**Lo que entra.** Una categoría nueva en la pestaña «Deporte», detrás de la natación: 🎾 «Pádel, tenis y squash», para
+los clubes donde se reserva pista por horas sin ser socio. Y ocho: en Santa Cruz, Wurkopadel, el Complejo Deportivo
+Barranco de Santos (municipal) y Tenier Tennis Academy, en Los Campitos; en La Laguna, 360 Padel Indoor; en Puerto de
+la Cruz, el Club Pádel y Pickleball Las Arenas y el Club de Tenis Puerto de la Cruz; en Los Realejos, el Club Miramar;
+y en Güímar, el Club de Pádel Las Palmeras. Seis tienen el punto del fichero de centros deportivos del Cabildo (Las
+Arenas, también el de OpenStreetMap, a 4 m); el Complejo Barranco de Santos y el Club Miramar, el de OpenStreetMap.
+Cada uno tiene una segunda fuente (su página de reservas, Diario de Avisos o padeldir.com), y los ocho entran con el
+sí de Jérôme («Sí, los ocho»). La ficha dice qué es y sus pistas, con lo que dan las fuentes, y un consejo: «Reserve
+la pista con antelación y pregunte si alquilan el material.». Sin horarios ni precios. El asistente lleva a la capa
+con «pádel», «tenis», «tennis», «squash» o «pista de tenis». El mapa pasa de 1107 a 1115 lugares, y de 49 a 50
+categorías.
+
+**Puesto y comprobado aquí.** El 6i se hizo sobre 1108 lugares, con la piscina de Los Realejos que Jérôme dejó fuera;
+aquí son de 1107 a 1115 (Jérôme: «Sí, con 1115»). Con `git am -3` solo chocaban esa cifra (en `index.html`, las fichas
+de las dos tiendas, `LANZAMIENTO-APP-STORE.md` y `AUDITORIA-FINAL.md`) y tres historias (`tools/auditar_datos.js`, la
+fila de `index.html` del README y el párrafo de «Idiomas»). Los resuelve un script de aquí, que comprueba cada bloque:
+los de la cifra, iguales salvo 1107 y 1116, y los otros, tal como se esperaban; las historias quedan una detrás de
+otra. Comparado línea a línea con el parche, lo que entra es lo mismo salvo esas cifras e historias. Las zonas, el
+polaco, el rumano y la ficha de Google Play, pasados por sus herramientas, quedan iguales, y `REVISION-LUGARES.md`
+está rehecho aquí con `informe_lugares.js` y las librerías de verdad (318 coordenadas con su fuente; contra el del
+zip, solo cambia lo de Los Realejos). Leído en los once idiomas: de usted, sin precios ni horarios, y con los pueblos
+como en el resto de la app (en búlgaro, «Гуимар», como ya lo escriben las demás fichas; en chino, el nombre del mapa).
+Antes de la auditoría, la batería rápida, en verde: 1115 lugares y 97 con alias, el barrido de idiomas con 6.435 filas
+completas en búlgaro, el rumano contra su fuente (16 filas nuevas, 0 errores), el «Pase de viaje» 475 de 475, el
+estado de los lugares 29 de 29, `auditar_idioma.js` sin hallazgos en los diez idiomas, y todos en tierra y en su
+municipio.
+
+**La auditoría entera** (p108, sobre el árbol final, `287e8b43`, con la nota 108, los tres lanzamientos y el 6i), de
+00:07 a 04:31 UTC: todo en verde salvo un control, `auditar_tour.js`, y el árbol, sin cambios al acabar. 1115 lugares,
+97 con alias (en polaco, con un filtro puesto, «Pokazano 73 z 1115 miejsc»); preguntados al asistente en los once
+idiomas, los 1115 por su nombre entero y las 50 categorías por su rótulo; 198 pantallas y fichas por idioma, y ningún
+texto sin traducir; 1.136 etiquetas distintas; 160.938 textos leídos en el registro; 2.344 nombres propios en cirílico
+y ninguna variante sospechosa; las notificaciones, cada móvil en su idioma, también en una pestaña; la dirección de
+«A→B», 155 de 155; el service worker, 111; el barrido de idiomas, 6.435 filas completas en búlgaro, polaco y rumano;
+el rumano contra su fuente, 0 en rojo, y el revisor, 19 de 19; el globo, 83; el aviso de instalar, 79 de 79; el estado
+de los lugares, 29 de 29; «Organice su día», 686 de 686; el «Pase de viaje», 475 de 475; el cielo, 311; el perfil,
+155; «Su cuerpo», 879; el entrenador, 89; «Antes de salir» y «Mi coche», 250; el lector de avisos de AEMET, 32 de 32;
+`app/www/`, 259 ficheros; y las fichas de las dos tiendas, en verde. El rojo: en la parte que quita «Su cuerpo», la
+visita tenía que decir que no se ha podido cargar, y en ese mismo aviso salió «Sin red: se pasa al mapa de la isla»,
+el que sale cuando fallan seis teselas seguidas del mapa de fuera. Esa parte corrió hacia las 02:10 UTC, cuando se
+reinició la sesión de aquí. Pasada aparte, tal cual, tres veces sobre el `main` de hoy y tres sobre la rama: bien las
+seis, con las doce teselas de fuera cargadas y sin el aviso «Sin red». Y `auditar_tour.js` entero, dos veces seguidas
+sobre el mismo árbol (`287e8b43`), aparte: en verde las dos, «sin los módulos» incluido, y el árbol, sin cambios. Nada
+de lo que entra toca la visita, el mapa ni sus avisos, y la nota 107 ya lo había visto en rojo en su sesión, sin red,
+con el 6i y sin él. Después, al poner la rama encima del `main` de las 05:25 UTC (doce commits de los robots, entre
+ellos los elementos nuevos de los satélites, de época 5 de diciembre a las 14:02 UTC), uno de los controles del cielo
+salió en rojo (1 de 311), y esta vez su salida está guardada: recalculado aparte, el paso de la ISS del 12 de
+diciembre empieza a las 05:33:13 y en la app a las 05:33:02, 11 s, y el margen es de 10 s. Sale igual, el mismo paso y
+los mismos segundos, en el `main` publicado sin nada de esto: viene de los elementos nuevos, no de lo que entra aquí,
+que no toca el cielo. Queda en rojo en `main` hasta que se arregle aparte.
+
+**Lo que queda.** El Parque Toscal (Los Realejos), que la nota deja fuera por una queja grave sobre un monitor: lo
+decide Jérôme. El Club de Pádel Los Príncipes (Los Realejos) y Tecnisur (La Laguna), que no tienen punto publicado:
+con el marcador de Jérôme. El bloque 6j, con la «Zona Fitness y Paddle» de Palm-Mar. Y, del asistente, «pádel en la
+laguna» contesta con la ficha de La Laguna y, debajo, la capa sin ordenar por distancia (como «natación en la
+laguna»).
+
 ## La política de privacidad · lo que decía y lo que la app hace
 
 Decía dos cosas que no eran ciertas, en los diez idiomas:
