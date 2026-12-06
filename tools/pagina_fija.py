@@ -19,7 +19,7 @@ navegador, como hace la app, y pone el <title> y el lang de la pagina en el
 idioma que se ve. Sin el, el titulo se queda en castellano y el texto se lee
 igual.
 """
-import html, json, os, subprocess, sys
+import base64, hashlib, html, json, os, subprocess, sys
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LANGS = ['es', 'en', 'fr', 'de', 'it', 'nl', 'zh', 'zht', 'bg', 'pl', 'ro']
@@ -139,6 +139,36 @@ JS = """
 """.strip('\n') % json.dumps(LANGS)
 
 
+def meta_csp(css, js):
+    """La CSP de una pagina fija, en su <meta> (6 de diciembre de 2026; auditoria del 4-12, B4:
+    404.html, borrar-cuenta.html y privacidad.html no llevaban ninguna).
+
+    Estas paginas no piden nada fuera: un <style>, un <script> y el icono, que es de casa. Asi que
+    la politica lo cierra todo (default-src 'none') y deja pasar solo eso: el icono ('self') y ESE
+    estilo y ESE guion, por la huella sha256 de su texto. No lleva 'unsafe-inline', a diferencia de
+    la de index.html: un <script> o un <style> que no sean los de la herramienta no corren. Tampoco
+    se puede enviar un formulario ni cambiar la base de los enlaces.
+
+    La huella es la del texto que queda entre las etiquetas, salto de linea de delante y de detras
+    incluidos: por eso se calcula aqui, con lo mismo que escribe la pagina, y no se copia a mano.
+    Quien toque la pagina a mano la rompe (el estilo deja de aplicarse y se verian los once idiomas
+    seguidos): --comprobar lo para, y tools/probar_csp.js abre las tres en un navegador.
+
+    Si algun dia se pone delante de la web un servicio que reescribe el HTML (Cloudflare lo hace
+    para ofuscar los correos o para minificar), el texto dejaria de ser el de la huella: habria que
+    apagarselo a estas paginas.
+
+    frame-ancestors no puede ir en un <meta> (el navegador lo ignora ahi); va lo que si vale."""
+    def huella(texto):
+        return "'sha256-" + base64.b64encode(hashlib.sha256(texto.encode('utf-8')).digest()).decode('ascii') + "'"
+    return ('<meta http-equiv="Content-Security-Policy" content="'
+            "default-src 'none'; "
+            f"script-src {huella(chr(10) + js + chr(10))}; "
+            f"style-src {huella(chr(10) + css + chr(10))}; "
+            "img-src 'self'; base-uri 'none'; form-action 'none'"
+            '">\n')
+
+
 def pagina(titulo, cuerpo, aviso, pie=()):
     """titulo y cuerpo: {idioma: ...}. titulo es texto (el <title> y el
     <h1>); cuerpo, HTML ya escapado. aviso: el comentario de cabecera (de
@@ -165,6 +195,7 @@ def pagina(titulo, cuerpo, aviso, pie=()):
         '<!DOCTYPE html>\n<html lang="es">\n<head>\n'
         f'<!-- {aviso} -->\n'
         '<meta charset="utf-8">\n'
+        + meta_csp(CSS, JS) +
         '<meta name="viewport" content="width=device-width, initial-scale=1">\n'
         '<meta name="theme-color" content="#0F1117">\n'
         f'<title>Tenerife Go — {esc(titulo["es"])}</title>\n'

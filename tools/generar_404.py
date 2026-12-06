@@ -16,7 +16,7 @@ import html, os, sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from pagina_fija import (LANGS, NOMBRES, HTML_LANG, CSS, JS, esc, textos,
-                         escribir_o_comprobar)
+                         meta_csp, escribir_o_comprobar)
 
 T = textos('404')
 C = textos('paginas')
@@ -47,6 +47,7 @@ pagina = (
     '<!DOCTYPE html>\n<html lang="es">\n<head>\n'
     '<!-- Generada por tools/generar_404.py desde idiomas/404/*.json. No se edita a mano. -->\n'
     '<meta charset="utf-8">\n'
+    + meta_csp(CSS404, JS) +       # su CSP, con la huella de su estilo, que no es el de las otras dos
     '<meta name="viewport" content="width=device-width, initial-scale=1">\n'
     '<meta name="theme-color" content="#0F1117">\n'
     f'<title>{esc(T["es"]["titulo"])}</title>\n'

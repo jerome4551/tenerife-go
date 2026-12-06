@@ -700,6 +700,20 @@ la app tiene manejadores `onclick` por todas partes y sin eso no
 arranca. La consecuencia práctica es que **la CSP no frena un XSS**.
 Quien lo frena es el escapado, y por eso importa tanto.
 
+**`connect-src` nombra, uno a uno, los dominios con los que la app
+habla.** El de Supabase es el del proyecto de la app
+(`aupjvdrubjytryzqirdn.supabase.co`, en https y en wss), no
+`*.supabase.co`: si el proyecto cambia, cambia ahí también. Los únicos
+comodines son los de Wikipedia.
+
+**Las tres páginas fijas llevan su propia CSP, y esa sí frena.**
+`404.html`, `borrar-cuenta.html` y `privacidad.html` no piden nada fuera:
+su política es `default-src 'none'`, con el icono de casa y con su
+estilo y su guion por la huella sha256 de su texto, sin
+`'unsafe-inline'`. La huella la calcula `tools/pagina_fija.py` al generar
+la página: tocarlas a mano las rompe. `tools/probar_csp.js` vigila las
+cuatro políticas, en los ficheros y en un navegador.
+
 Al escribir HTML:
 
 - `escapeHtml()` para el texto, `escapeAttr()` para los atributos.

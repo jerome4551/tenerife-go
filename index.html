@@ -164,7 +164,12 @@ window.onunhandledrejection = function(e) {
 </script>
 
 <title>Tenerife Go — Mapa Interactivo</title>
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob: https:; connect-src 'self' https://tenerifego.app https://*.supabase.co wss://*.supabase.co https://api.pwnedpasswords.com https://energia.serviciosmin.gob.es https://sedeaplicaciones.minetur.gob.es https://nominatim.openstreetmap.org https://router.project-osrm.org https://api.open-meteo.com https://marine-api.open-meteo.com https://*.wikipedia.org https://*.wikimedia.org; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'"/>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob: https:; connect-src 'self' https://tenerifego.app https://aupjvdrubjytryzqirdn.supabase.co wss://aupjvdrubjytryzqirdn.supabase.co https://api.pwnedpasswords.com https://energia.serviciosmin.gob.es https://sedeaplicaciones.minetur.gob.es https://nominatim.openstreetmap.org https://router.project-osrm.org https://api.open-meteo.com https://marine-api.open-meteo.com https://*.wikipedia.org https://*.wikimedia.org; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'"/>
+<!-- connect-src nombra el proyecto de Supabase de la app y no «*.supabase.co» (6 de
+     diciembre de 2026; auditoría del 4-12, B3): con el comodín, la app podía hablar con
+     el proyecto de Supabase de cualquiera. Si el proyecto cambia (SUPABASE_URL, en el
+     módulo de la cuenta), cambia también aquí, en https y en wss: lo coteja
+     tools/probar_csp.js. -->
 <!-- Sin Google Analytics desde el 30 de octubre de 2026 (Jerome: «Google
      analítica puedes quitarlo»), ni en la web ni en las tiendas, y sin él no
      hay aviso de cookies: la app no pone ninguna. -->
