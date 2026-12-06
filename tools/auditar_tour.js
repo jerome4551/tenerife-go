@@ -75,7 +75,10 @@
  * pestaña Cuerpo y «Abrir»), Escape cierra el tour y nada mas, «atras» cierra
  * la pantalla y el tour se va con ella, el boton es uno y se ve tambien en
  * «Aspecto» (desde ahi el tour vuelve a «Músculos»), el tema Noche, y sin el
- * modulo de la pantalla la visita lo dice.
+ * modulo de la pantalla la visita lo dice. Las dos partes sin modulo, tambien
+ * sin las teselas del mapa, como sin conexion: la app pasa a la isla al
+ * arrancar, con su aviso, y el de la visita tiene que salir despues (desde el
+ * 6-12-2026; antes dependian de la red de la maquina de las pruebas).
  * Y con Samsung Internet (11-11-2026: su modo oscuro le ponia a Jérôme la cara
  * casi negra, y alli se pinta en un canvas a partir de su SVG): la pregunta
  * del principio con canvas, igual que el SVG, y sin cambiar con el modo oscuro
@@ -276,6 +279,13 @@ const listo = (p, ms) => p.waitForFunction(() => { const t = document.getElement
 /* en miniatura Jérôme tapa la esquina del bocadillo a proposito: lo que no puede es tapar lo que se señala */
 const textoPaso = d => [d.titulo, d.cuerpo, d.chiste, d.nuevo].filter(Boolean).concat(d.botones).join(' ¦ ');
 
+/* Las teselas del mapa de calles, del servidor que pone index.html en layers.streets (6-12-2026): las cortan las
+   dos partes «sin el modulo» (entra(), opcion sinTeselas). */
+const TESELAS = (() => {
+  const m = html.match(/streets: L\.tileLayer\('https:\/\/([^/']+)\//);
+  return m ? new RegExp('^https://' + m[1].replace(/[.*+?^$()|[\]\\]/g, '\\$&').replace('{s}', '[a-z0-9-]+') + '/') : null;
+})();
+
 async function entra(b, L, opc) {
   opc = opc || {};
   const ctx = await b.newContext(Object.assign({ viewport: { width: 390, height: 844 }, serviceWorkers: 'block', reducedMotion: opc.movimiento ? 'no-preference' : 'reduce',
@@ -284,13 +294,29 @@ async function entra(b, L, opc) {
   await ctx.addInitScript(CONSENT);
   if (opc.sinModulo) await ctx.route('**/modulos/guia.js', r => r.abort());
   if (opc.sinCuerpo) await ctx.route('**/modulos/cuerpo.js', r => r.abort());
+  /* sinTeselas (6-12-2026): las teselas de las calles no llegan, como sin conexion, y la app pasa a la isla al
+     arrancar, con su aviso «Sin red: se pasa al mapa de la isla». Hasta ese dia se pedian de verdad, y lo que
+     veian las partes «sin el modulo» dependia de la red de la maquina de las pruebas en ese momento. */
+  let cortadas = 0;
+  if (opc.sinTeselas && TESELAS) await ctx.route(TESELAS, r => { cortadas++; return r.abort(); });
   const p = await ctx.newPage();
   const err = []; p.on('pageerror', e => err.push(e.message));
   await p.goto(URL_APP, { waitUntil: 'networkidle' });
   await p.waitForTimeout(500);
   await p.click('.v19-w-lang[data-lang="' + L + '"]'); await p.waitForTimeout(250);
   await p.click('#v19-welcome-start');
-  return { ctx, p, err };
+  return { ctx, p, err, cortadas: () => cortadas };
+}
+
+/* El aviso que da la app al hacer algo, en #layer-toast (6-12-2026): se vacia antes y se lee el primer texto que
+   sale despues. Hasta ese dia se leia el primer texto que hubiera, y el aviso se oculta pero se queda con su texto:
+   si antes habia salido otro (sin red, «Sin red: se pasa al mapa de la isla», al arrancar), se leia ese, y el
+   control decia que la visita no avisaba cuando si avisaba (la auditoria entera del 6-12-2026, hacia las 02:10
+   UTC: al reiniciarse la sesion de las pruebas, las teselas del mapa no llegaban). */
+async function avisoTras(p, accion, ms) {
+  await p.evaluate(() => { const t = document.getElementById('layer-toast'); if (t) t.textContent = ''; });
+  await accion();
+  return p.waitForFunction(() => { const t = document.getElementById('layer-toast'); return t && t.textContent; }, null, { timeout: ms }).then(h => h.jsonValue(), () => '');
 }
 
 /* la cabecera del panel del cielo: lo que se ve en ella, lo que se pisa y lo que se sale (el titulo, por su texto) */
@@ -918,32 +944,35 @@ async function aparte(b) {
     if (err.length) fallos.push(C + 'errores de pagina: ' + err.slice(0, 3).join(' | '));
     await ctx.close();
   }
-  /* sin el modulo de «Su cuerpo» (sin conexion y sin guardar todavia): la visita lo dice y no se abre nada */
+  /* sin el modulo de «Su cuerpo» (sin conexion y sin guardar todavia): la visita lo dice y no se abre nada. Sin
+     conexion tampoco llegan las teselas del mapa: la app pasa a la isla al arrancar, con su aviso, y la visita, al
+     pulsarla, tiene que dar el suyo (6-12-2026: avisoTras y sinTeselas) */
   {
-    const { ctx, p, err } = await entra(b, 'es', { sinCuerpo: true, antes: g => { try { localStorage.setItem('tenerife.tour.seen', g); } catch (e) {} }, dato: String(VERSION) });
+    const { ctx, p, err, cortadas } = await entra(b, 'es', { sinCuerpo: true, sinTeselas: true, antes: g => { try { localStorage.setItem('tenerife.tour.seen', g); } catch (e) {} }, dato: String(VERSION) });
     await p.waitForTimeout(700);
     await p.click('#map-legend-toggle').catch(() => {});
     await p.click('#leg-tour').catch(() => {});
     await p.waitForSelector('.tgg-menu', { timeout: 8000 }).catch(() => fallos.push('sin «Su cuerpo»: no sale el menu de visitas'));
-    await p.evaluate(() => { const o = document.querySelectorAll('.tgg-menu .tgg-op'); if (o.length) o[o.length - 1].click(); });
-    const aviso = await p.waitForFunction(() => { const t = document.getElementById('layer-toast'); return t && t.textContent; }, null, { timeout: 15000 }).then(h => h.jsonValue(), () => '');
+    const aviso = await avisoTras(p, () => p.evaluate(() => { const o = document.querySelectorAll('.tgg-menu .tgg-op'); if (o.length) o[o.length - 1].click(); }), 15000);
     const esperado = await p.evaluate(() => tx('tourSinModulo'));
+    if (!cortadas()) fallos.push('sin «Su cuerpo»: no se ha cortado ninguna tesela del mapa (¿otro servidor en layers.streets de index.html?)');
     if (!aviso || aviso !== esperado) fallos.push('sin «Su cuerpo»: la visita no dice que no se ha podido cargar («' + aviso + '»)');
     if (await p.evaluate(() => window.TG_GUIA.estado().abierto)) fallos.push('sin «Su cuerpo»: el tour se abre sin su pantalla');
     if (err.length) fallos.push('sin «Su cuerpo»: errores de pagina: ' + err.slice(0, 3).join(' | '));
     await ctx.close();
   }
-  /* sin el modulo (sin conexion y sin guardar todavia): la app sigue y lo dice */
+  /* sin el modulo (sin conexion y sin guardar todavia): la app sigue y lo dice. Sin las teselas del mapa, como la
+     de arriba */
   {
-    const { ctx, p, err } = await entra(b, 'es', { sinModulo: true });
+    const { ctx, p, err, cortadas } = await entra(b, 'es', { sinModulo: true, sinTeselas: true });
     await p.waitForTimeout(2500);
     if (await p.$('.v19t-prompt')) fallos.push('sin el modulo: sale la pregunta');
     const mapa = await p.evaluate(() => typeof map !== 'undefined' && !!map && document.getElementById('v19-welcome').classList.contains('hidden'));
     if (!mapa) fallos.push('sin el modulo: la app no arranca');
     await p.click('#map-legend-toggle').catch(() => {});
-    await p.click('#leg-tour').catch(() => {});
-    const aviso = await p.waitForFunction(() => { const t = document.getElementById('layer-toast'); return t && t.textContent; }, null, { timeout: 6000 }).then(h => h.jsonValue(), () => '');
+    const aviso = await avisoTras(p, () => p.click('#leg-tour').catch(() => {}), 6000);
     const esperado = await p.evaluate(() => tx('tourSinModulo'));
+    if (!cortadas()) fallos.push('sin el modulo: no se ha cortado ninguna tesela del mapa (¿otro servidor en layers.streets de index.html?)');
     if (!aviso || aviso !== esperado) fallos.push('sin el modulo: «Ver el tour» no dice que no se ha podido cargar («' + aviso + '»)');
     await p.click('#cielo-btn').catch(() => {});
     await p.waitForFunction(() => window.TG_CIELO && window.TG_CIELO.estado.datos, null, { timeout: 30000 }).catch(() => fallos.push('sin el modulo: el panel del cielo no carga'));
@@ -951,14 +980,13 @@ async function aparte(b) {
     if (await p.$('.tgg-pista')) fallos.push('sin el modulo: sale la pista del cielo');
     /* «Su cuerpo» se abre igual, con su boton (lo pone el cargador), sin pista, y el boton dice que el tour no ha llegado */
     await p.click('#cielo-cerrar').catch(() => {});
-    await p.evaluate(() => { const t = document.getElementById('layer-toast'); if (t) t.textContent = ''; window.abrirCuerpo(); });
+    await p.evaluate(() => window.abrirCuerpo());
     const cu = await p.waitForFunction(() => window.TG_CUERPO && window.TG_CUERPO.abierto() && !!document.getElementById('cuerpo-tour-btn'), null, { timeout: 30000 }).then(() => true, () => false);
     if (!cu) fallos.push('sin el modulo: «Su cuerpo» no se abre con su boton de Jérôme');
     else {
       await p.waitForTimeout(2200);
       if (await p.$('.tgg-pista')) fallos.push('sin el modulo: sale la pista de «Su cuerpo»');
-      await p.click('#cuerpo-tour-btn').catch(() => {});
-      const av2 = await p.waitForFunction(() => { const t = document.getElementById('layer-toast'); return t && t.textContent; }, null, { timeout: 6000 }).then(h => h.jsonValue(), () => '');
+      const av2 = await avisoTras(p, () => p.click('#cuerpo-tour-btn').catch(() => {}), 6000);
       if (av2 !== esperado) fallos.push('sin el modulo: el boton de Jérôme de «Su cuerpo» no dice que no se ha podido cargar («' + av2 + '»)');
     }
     if (err.length) fallos.push('sin el modulo: errores de pagina: ' + err.slice(0, 3).join(' | '));
