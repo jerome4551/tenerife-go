@@ -38,6 +38,7 @@
 "ppTercTitulo":"Terți care primesc date",
 "ppTercIntro":"Pentru a funcționa, aplicația cere date de la servicii externe. Toate primesc adresa dumneavoastră IP și, în plus:",
 "ppTercSupabase":"contul, favoritele, abonamentul la notificări și, cu permisiunea dumneavoastră, profilul și progresele.",
+"ppTercResend":"trimite e-mailurile contului: cel pentru confirmarea contului la creare și cel pentru setarea unei parole noi, dacă ați uitat-o pe cea veche. Supabase i le transmite, nu aplicația, așa că Resend nu primește adresa dumneavoastră IP, ci doar adresa de e-mail și mesajul. O copie a fiecărui e-mail se păstrează 30 de zile în Statele Unite, cu garanțiile Cadrului UE-SUA privind confidențialitatea datelor și ale clauzelor contractuale standard.",
 "ppTercHibp":"la crearea contului sau la setarea unei parole noi, aplicația verifică dacă parola aleasă se află pe listele de parole furate în atacuri asupra altor site-uri. Aplicația trimite doar o mică parte dintr-un cod generat din parolă, niciodată parola sau adresa de e-mail. Comparația finală o face dispozitivul dumneavoastră.",
 "ppTercMapas":"dalele hărții, adică zona pe care o priviți.",
 "ppTercOsrm":"punctul de plecare și destinația când calculați un traseu cu mașina, precum și opririle traseelor cu mașina din «Abonament de călătorie» (niciodată poziția dumneavoastră), pentru a desena drumul.",

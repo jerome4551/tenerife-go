@@ -38,6 +38,7 @@
 "ppTercTitulo":"Derden die gegevens ontvangen",
 "ppTercIntro":"Om te werken vraagt de app gegevens op bij externe diensten. Ze ontvangen allemaal uw IP-adres en daarnaast:",
 "ppTercSupabase":"account, favorieten, meldingsabonnement en, met uw toestemming, profiel en voortgang.",
+"ppTercResend":"verstuurt de e-mails van het account: die om het te bevestigen wanneer u het aanmaakt en die om een nieuw wachtwoord in te stellen als u het oude bent vergeten. Supabase geeft ze door, niet de app, dus Resend ontvangt uw IP-adres niet: alleen uw e-mailadres en het bericht. Resend bewaart van elke e-mail 30 dagen een kopie in de Verenigde Staten, met de waarborgen van het EU-VS-kader voor gegevensbescherming en van standaardcontractbepalingen.",
 "ppTercHibp":"bij het aanmaken van het account of het instellen van een nieuw wachtwoord controleert de app of het wachtwoord dat u hebt gekozen op de lijsten staat van wachtwoorden die bij aanvallen op andere websites zijn gestolen. Ze verstuurt alleen een klein stukje van een code die uit het wachtwoord is berekend, nooit het wachtwoord of uw e-mailadres. De uiteindelijke vergelijking doet uw apparaat.",
 "ppTercMapas":"de kaarttegels, oftewel welk gebied u bekijkt.",
 "ppTercOsrm":"start en bestemming wanneer u een autoroute berekent, en de stops van de autoroutes in de ‘Vakantiepas’ (nooit uw locatie), om de weg te tekenen.",

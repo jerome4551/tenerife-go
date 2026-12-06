@@ -145,6 +145,10 @@
      "es": "cuenta, favoritos, suscripción de notificaciones y, con su permiso, el perfil y los progresos.",
      "ro": "contul, favoritele, abonamentul la notificări și, cu permisiunea dumneavoastră, profilul și progresele."
     },
+    "ppTercResend": {
+     "es": "envía los correos de la cuenta: el de confirmarla al crearla y el de poner una contraseña nueva si olvida la suya. Se los pasa Supabase, no la app, así que no recibe su dirección IP: solo su correo electrónico y el mensaje. Guarda una copia de cada correo 30 días en Estados Unidos, con las garantías del Marco de Privacidad de Datos UE-EE. UU. y de las cláusulas contractuales tipo.",
+     "ro": "trimite e-mailurile contului: cel pentru confirmarea contului la creare și cel pentru setarea unei parole noi, dacă ați uitat-o pe cea veche. Supabase i le transmite, nu aplicația, așa că Resend nu primește adresa dumneavoastră IP, ci doar adresa de e-mail și mesajul. O copie a fiecărui e-mail se păstrează 30 de zile în Statele Unite, cu garanțiile Cadrului UE-SUA privind confidențialitatea datelor și ale clauzelor contractuale standard."
+    },
     "ppTercHibp": {
      "es": "al crear la cuenta o al poner una contraseña nueva, la app comprueba si la contraseña que eligió está en las listas de contraseñas robadas en ataques a otras webs. Solo envía un trozo pequeño de un código hecho a partir de la contraseña, nunca la contraseña ni su correo. La comparación final la hace su dispositivo.",
      "ro": "la crearea contului sau la setarea unei parole noi, aplicația verifică dacă parola aleasă se află pe listele de parole furate în atacuri asupra altor site-uri. Aplicația trimite doar o mică parte dintr-un cod generat din parolă, niciodată parola sau adresa de e-mail. Comparația finală o face dispozitivul dumneavoastră."

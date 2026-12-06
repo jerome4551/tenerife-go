@@ -43,6 +43,7 @@
 "ppTercTitulo":"Terceros que reciben datos",
 "ppTercIntro":"Para funcionar, la app pide datos a servicios externos. Todos reciben su dirección IP y, además:",
 "ppTercSupabase":"cuenta, favoritos, suscripción de notificaciones y, con su permiso, el perfil y los progresos.",
+"ppTercResend":"envía los correos de la cuenta: el de confirmarla al crearla y el de poner una contraseña nueva si olvida la suya. Se los pasa Supabase, no la app, así que no recibe su dirección IP: solo su correo electrónico y el mensaje. Guarda una copia de cada correo 30 días en Estados Unidos, con las garantías del Marco de Privacidad de Datos UE-EE. UU. y de las cláusulas contractuales tipo.",
 "ppTercHibp":"al crear la cuenta o al poner una contraseña nueva, la app comprueba si la contraseña que eligió está en las listas de contraseñas robadas en ataques a otras webs. Solo envía un trozo pequeño de un código hecho a partir de la contraseña, nunca la contraseña ni su correo. La comparación final la hace su dispositivo.",
 "ppTercMapas":"las teselas del mapa, o sea qué zona está mirando.",
 "ppTercOsrm":"origen y destino cuando calcula una ruta en coche, y las paradas de las rutas en coche del «Pase de viaje» (nunca su posición), para dibujar la carretera.",

@@ -108,6 +108,13 @@ MAIL_DIR = 'tenerife.go.app@gmail.com'
 # clave de lo que reciben.
 TERCEROS = [
     ('Supabase', 'https://supabase.com/privacy', 'ppTercSupabase'),
+    # Desde el 06/12/2026: los correos de la cuenta (el de confirmarla y el de la
+    # contraseña nueva) salen por el SMTP propio de Supabase, que es Resend. La app
+    # no habla con Resend: se los pasa Supabase, asi que no recibe la IP de nadie,
+    # y su fila lo dice, porque ppTercIntro dice que todos la reciben. Guarda los
+    # correos 30 dias en EE. UU. (resend.com/security/gdpr): la fila dice tambien
+    # con que garantias, las del Marco de Privacidad de Datos y las clausulas tipo.
+    ('Resend', 'https://resend.com/legal/privacy-policy', 'ppTercResend'),
     # Desde el 10/11/2026: al crear la cuenta, la comprobacion de contraseñas filtradas (k-anonimato).
     ('Have I Been Pwned', 'https://haveibeenpwned.com/Privacy', 'ppTercHibp'),
     ('OpenStreetMap · ArcGIS', 'https://osmfoundation.org/wiki/Privacy_Policy', 'ppTercMapas'),

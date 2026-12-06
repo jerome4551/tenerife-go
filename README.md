@@ -610,6 +610,7 @@ idiomas, sin el módulo y sin conexión.
 | OSRM | Rutas A→B; y, en el «Pase de viaje», el dibujo, los kilómetros y el tiempo de cada ruta en coche (solo van sus paradas, nunca la posición; se guarda en el dispositivo y no se vuelve a pedir) | No se calculan rutas; en el «Pase», el mapa pequeño une las paradas en línea recta, sin kilómetros |
 | Wikipedia | Fotos de los lugares; en el cielo, el resumen del astro que se abre | Las fichas salen sin foto; la del astro, sin resumen (lo ya leído se guarda 30 días) |
 | Supabase | Cuentas y favoritos, el perfil en la cuenta (solo con permiso), anuncios, panel admin, suscripciones push (la tienda está oculta: `TIENDA_ACTIVA = false`) | Esas secciones quedan vacías; el perfil sigue en el dispositivo y se sube cuando vuelve |
+| Resend | Los correos de la cuenta: el de confirmarla y el de poner una contraseña nueva. No los pide la app: Supabase los manda por su SMTP propio (`smtp.resend.com`, puerto 465), desde `no-reply@auth.tenerifego.app`, un subdominio verificado en Resend con sus registros DNS en Porkbun. La clave de Resend está solo en el panel de Supabase. El plan gratis manda 100 correos al día y 3.000 al mes, y Supabase, con SMTP propio, deja 30 por hora mientras no se cambie (Authentication → Rate Limits) | No se puede crear una cuenta (Supabase la deshace si no sale el correo de confirmación) ni pedir una contraseña nueva |
 
 **Los créditos de Open-Meteo.** Junto a cada dato suyo (el panel del mar,
 los microclimas, «El mar aquí» y el mar de los charcos en el globo, y las

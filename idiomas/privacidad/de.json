@@ -38,6 +38,7 @@
 "ppTercTitulo":"Dritte, die Daten erhalten",
 "ppTercIntro":"Damit sie funktioniert, fragt die App externe Dienste ab. Alle erhalten Ihre IP-Adresse und außerdem:",
 "ppTercSupabase":"Konto, Favoriten, Benachrichtigungs-Abo und, mit Ihrer Einwilligung, Profil und Fortschritte.",
+"ppTercResend":"versendet die E-Mails zum Konto: die zur Bestätigung beim Anlegen des Kontos und die zum Festlegen eines neuen Passworts, wenn Sie Ihres vergessen haben. Supabase übergibt sie an Resend, nicht die App; Resend erhält daher nicht Ihre IP-Adresse, sondern nur Ihre E-Mail-Adresse und die Nachricht. Eine Kopie jeder E-Mail wird 30 Tage lang in den USA gespeichert, abgesichert durch den Datenschutzrahmen EU-USA und Standardvertragsklauseln.",
 "ppTercHibp":"beim Anlegen des Kontos oder beim Festlegen eines neuen Passworts prüft die App, ob das von Ihnen gewählte Passwort auf den Listen von Passwörtern steht, die bei Angriffen auf andere Websites gestohlen wurden. Sie sendet nur ein kleines Stück eines aus dem Passwort berechneten Codes, nie das Passwort oder Ihre E-Mail-Adresse. Den endgültigen Abgleich macht Ihr Gerät.",
 "ppTercMapas":"die Kartenkacheln, also welchen Bereich Sie gerade ansehen.",
 "ppTercOsrm":"Start und Ziel, wenn Sie eine Autoroute berechnen, und die Halte der Autorouten im „Urlaubspass“ (nie Ihr Standort), um die Straße zu zeichnen.",

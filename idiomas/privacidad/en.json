@@ -38,6 +38,7 @@
 "ppTercTitulo":"Third parties that receive data",
 "ppTercIntro":"To work, the app requests data from outside services. They all receive your IP address and, in addition:",
 "ppTercSupabase":"account, favourites, notification subscription and, with your permission, profile and progress.",
+"ppTercResend":"sends the account emails: the one to confirm the account when you create it and the one to set a new password if you forget yours. They come from Supabase, not from the app, so Resend does not receive your IP address: only your email address and the message. It keeps a copy of each email for 30 days in the United States, with the safeguards of the EU-US Data Privacy Framework and of standard contractual clauses.",
 "ppTercHibp":"when you create the account or set a new password, the app checks whether the password you chose is on the lists of passwords stolen in attacks on other websites. It only sends a small piece of a code made from the password, never the password or your email address. The final comparison is done by your device.",
 "ppTercMapas":"the map tiles, which is to say which area you are looking at.",
 "ppTercOsrm":"start and end points when you calculate a driving route, and the stops of the “Travel Pass” driving routes (never your location), to draw the road.",
