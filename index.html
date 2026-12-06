@@ -18221,6 +18221,14 @@ function setStyle(style) {
     nueva.addTo(map);
     currentLayer = style;
 
+    /* El nombre del boton de capas, al dia con la capa que se ve, tambien cuando la app la cambia sola: al pasar a
+       la isla sin red y al volver de ella (irAIslaSinRed y volverDeIsla). Hasta el 6-12-2026 solo lo ponian
+       cycleMapLayer, setStyleFromMenu y setLang, y sin red el boton seguia diciendo «Calles» con el mapa ya en la
+       isla (en pantallas de mas de 500 px: en el movil de pie ese nombre no sale). Lo vigilan
+       tools/probar_sin_teselas.js y tools/auditar_arranque.js, con red y sin red. */
+    var rotuloCapa = document.getElementById('layers-active-label');
+    if (rotuloCapa) rotuloCapa.textContent = etiquetasCapas()[style] || style;
+
     // Si las teselas no llegan, avisar en vez de dejar el mapa vacio
     var fallos = 0;
     if (nueva.off) nueva.off('tileerror');
@@ -18369,7 +18377,7 @@ function showLayerMsg(txt) {
   try {
     /* un error quita el aviso normal que hubiera: salen en el mismo sitio y se pisaban (20-11-2026, bloque 7) */
     var normal = document.getElementById('layer-toast');
-    if (normal) { clearTimeout(normal._t); normal.style.display = 'none'; }
+    if (normal) { clearTimeout(normal._t); normal.style.display = 'none'; normal.textContent = ''; }
     var el = document.getElementById('layer-msg');
     if (!el) {
       el = document.createElement('div');
@@ -18383,7 +18391,8 @@ function showLayerMsg(txt) {
     el.textContent = txt;
     el.style.display = 'block';
     clearTimeout(el._t);
-    el._t = setTimeout(function () { el.style.display = 'none'; }, 5000);
+    /* al esconderse, sin su texto, como el aviso normal y avisoApp (6-12-2026) */
+    el._t = setTimeout(function () { el.style.display = 'none'; el.textContent = ''; }, 5000);
   } catch (e) {}
 }
 
@@ -21961,7 +21970,10 @@ function showLayerToast(txt) {
     el.textContent = txt;
     el.style.display = 'block';
     clearTimeout(el._t);
-    el._t = setTimeout(function () { el.style.display = 'none'; }, 1600);
+    /* al esconderse, sin su texto, como avisoApp (6-12-2026): se quedaba escondido en la pagina, en el idioma en que
+       salio, y al cambiar de idioma seguia ahi («Sin red: se pasa al mapa de la isla» en ingles con la app en
+       bulgaro, el texto que tools/auditar_sin_traducir.js veia sin red) */
+    el._t = setTimeout(function () { el.style.display = 'none'; el.textContent = ''; }, 1600);
   } catch (e) {}
 }
 
