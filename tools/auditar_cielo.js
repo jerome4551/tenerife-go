@@ -78,11 +78,12 @@
  *      siguiente a la epoca: cada paso cumple la regla (mas de 10 grados,
  *      al Sol, cielo oscuro), y la lista entera se recalcula AQUI APARTE
  *      (GMST y Sol de Astronomy Engine, ECEF y acimut/altura a mano, umbra
- *      cilindrica) y tiene que salir la misma; la tarjeta, el filtro del
- *      calendario, la carta (el punto pintado), «Apunta al cielo» (nombra
- *      al satelite y lo encuentra la busqueda), la ficha, el .ics con la
- *      alarma a media hora, el aviso; con elementos de 10 dias, lo dice y no
- *      ensena pasos; y los once idiomas sin texto roto ni palabras repetidas.
+ *      en cono, la regla de la app) y tiene que salir la misma; la tarjeta,
+ *      el filtro del calendario, la carta (el punto pintado), «Apunta al
+ *      cielo» (nombra al satelite y lo encuentra la busqueda), la ficha, el
+ *      .ics con la alarma a media hora, el aviso; con elementos de 10 dias,
+ *      lo dice y no ensena pasos; y los once idiomas sin texto roto ni
+ *      palabras repetidas.
  *  12. la noche guiada, el sistema solar hoy, la luz roja completa y «sin red
  *      en el Teide» (21 de octubre de 2026, tercer bloque): cada parada de
  *      la guia recalculada aparte (altura con el motor desde las coordenadas
@@ -2228,8 +2229,9 @@ async function quejas(b) {
    mas nueva de datos/satelites.json: asi el control vale igual el dia que
    se corre, con los elementos que haya. La lista de pasos se recalcula aqui
    aparte (en Node): GMST y Sol de Astronomy Engine, ECEF y acimut/altura a
-   mano, umbra cilindrica; la propagacion SGP4 es la misma biblioteca, ya
-   cotejada en 11a con los vectores oficiales. */
+   mano, umbra en cono (la regla de la app, desde el 6-12-2026: ver
+   pasosAparte); la propagacion SGP4 es la misma biblioteca, ya cotejada en
+   11a con los vectores oficiales. */
 async function satelites(b) {
   titulo('11. la Estacion Espacial y los satelites: pasos, tarjeta, calendario, carta, vista, ficha, .ics, avisos, idiomas');
   const { ctx, p, err } = await abrirApp(b, 390, 844, null, false, { permissions: ['camera', 'accelerometer', 'gyroscope', 'magnetometer'], isMobile: true, hasTouch: true });
@@ -2287,7 +2289,7 @@ async function satelites(b) {
   ok(!malPaso.length, 'cada paso cumple la regla: aparece y se pierde a 10° (o en la sombra de la Tierra), el maximo es el mas alto, el satelite al Sol en la aparicion, el maximo y la desaparicion, y el Sol del Teide bajo −6°, en orden y por venir', malPaso.slice(0, 4).join(' · '));
   /* la lista entera, recalculada aparte */
   const cruce = pasosAparte(T0, r.pasos);
-  ok(!cruce.mal.length, 'recalculados aqui aparte (GMST y Sol de Astronomy Engine, ECEF y acimut/altura a mano, umbra cilindrica): los mismos ' + r.pasos.length + ' pasos a ±10 s y ±1,5° en el maximo (' + cruce.n + ' de los de aqui con mas de un minuto, todos en la app); acimut y altura en cada maximo a ' + cruce.peor.toFixed(3) + '°', cruce.mal.slice(0, 4).join(' · '));
+  ok(!cruce.mal.length, 'recalculados aqui aparte (GMST y Sol de Astronomy Engine, ECEF y acimut/altura a mano, umbra en cono): los mismos ' + r.pasos.length + ' pasos a ±10 s y ±1,5° en el maximo (' + cruce.n + ' de los de aqui con mas de un minuto, todos en la app); acimut y altura en cada maximo a ' + cruce.peor.toFixed(3) + '°', cruce.mal.slice(0, 4).join(' · '));
   /* la tarjeta de esta noche y el filtro del calendario */
   const ui = await p.evaluate(async () => {
     const espera = ms => new Promise(r => setTimeout(r, ms));
@@ -2470,6 +2472,8 @@ async function satelites(b) {
 function pasosAparte(T0, pasos) {
   const SAT = require(path.join(RAIZ, 'vendor', 'satellite.js')), A = require(path.join(RAIZ, 'vendor', 'astronomy.browser.min.js'));
   const OBS = D.obs, RAD = Math.PI / 180, RT = 6378.137, F = 1 / 298.257223563, obs = new A.Observer(OBS.lat, OBS.lon, OBS.h);
+  /* en km: la unidad astronomica (UAI 2012, resolucion B2) y el radio nominal del Sol (UAI 2015, resolucion B3) */
+  const KM_UA = 149597870.7, RSOL = 695700;
   const lat = OBS.lat * RAD, lon = OBS.lon * RAD, e2 = F * (2 - F), N = RT / Math.sqrt(1 - e2 * Math.sin(lat) ** 2), h = OBS.h / 1000;
   const RO = [(N + h) * Math.cos(lat) * Math.cos(lon), (N + h) * Math.cos(lat) * Math.sin(lon), (N * (1 - e2) + h) * Math.sin(lat)];
   const donde = (rec, d) => {
@@ -2480,10 +2484,26 @@ function pasosAparte(T0, pasos) {
     const nn = -Math.sin(lat) * Math.cos(lon) * d3[0] - Math.sin(lat) * Math.sin(lon) * d3[1] + Math.cos(lat) * d3[2];
     const uu = Math.cos(lat) * Math.cos(lon) * d3[0] + Math.cos(lat) * Math.sin(lon) * d3[1] + Math.sin(lat) * d3[2];
     const dist = Math.hypot(ee, nn, uu), alt = Math.asin(uu / dist) / RAD, az = (Math.atan2(ee, nn) / RAD + 360) % 360;
-    const sv = A.RotateVector(A.Rotation_EQJ_EQD(t), A.GeoVector(A.Body.Sun, t, true)), sn = Math.hypot(sv.x, sv.y, sv.z), sh = [sv.x / sn, sv.y / sn, sv.z / sn];
-    const dot = r.x * sh[0] + r.y * sh[1] + r.z * sh[2], perp = Math.hypot(r.x - dot * sh[0], r.y - dot * sh[1], r.z - dot * sh[2]);
+    /* la sombra de la Tierra, con la regla de la app (6-12-2026): al Sol mientras
+       se vea algo del disco del Sol, es decir, fuera de la umbra. Visto desde el
+       satelite, la Tierra es un disco de radio asin(RT / |r|) y el Sol otro de
+       radio asin(RSOL / |sol - r|); en la umbra, el del Sol queda entero detras
+       del de la Tierra. Hasta ese dia aqui iba un cilindro del radio de la
+       Tierra (al Sol si se ve el centro del Sol), y entre las dos reglas esta el
+       radio del Sol, 0,27°: unos 4 s si el satelite cruza el borde de frente, y
+       mas cuanto mas de refilon. La ISS, el 12-12-2026, sale de la sombra a las
+       05:33:02 con la regla de la app y a las 05:33:13 con el cilindro (su
+       orbita tiene el Sol a 60° de su plano y el borde avanza 0,025° por
+       segundo), y con el margen de 10 s el control se puso en rojo con la app
+       bien. Con la misma regla solo queda lo que separa los dos Soles (el de
+       baja precision de satellite.js y el de Astronomy Engine) y el paso de
+       cada busqueda. */
+    const sv = A.RotateVector(A.Rotation_EQJ_EQD(t), A.GeoVector(A.Body.Sun, t, true));
+    const aSol = [sv.x * KM_UA - r.x, sv.y * KM_UA - r.y, sv.z * KM_UA - r.z], dSol = Math.hypot(aSol[0], aSol[1], aSol[2]), dr = Math.hypot(r.x, r.y, r.z);
+    const sep = Math.acos(Math.max(-1, Math.min(1, -(r.x * aSol[0] + r.y * aSol[1] + r.z * aSol[2]) / (dr * dSol))));
+    const umbra = sep <= Math.asin(RT / dr) - Math.asin(RSOL / dSol);
     const eq = A.Equator(A.Body.Sun, t, obs, true, false), solAlt = A.Horizon(t, obs, eq.ra, eq.dec, '').altitude;
-    return { alt, az, sol: !(dot < 0 && perp < RT), solAlt };
+    return { alt, az, sol: !umbra, solAlt };
   };
   /* las siete noches desde la de T0 (hora canaria), cada una de Sol a −6° a Sol a −6° */
   const partes = new Intl.DateTimeFormat('en-GB', { timeZone: 'Atlantic/Canary', hour: 'numeric', hourCycle: 'h23', year: 'numeric', month: '2-digit', day: '2-digit' }).formatToParts(T0).reduce((o, x) => (o[x.type] = x.value, o), {});
@@ -2517,10 +2537,11 @@ function pasosAparte(T0, pasos) {
     const m = mios.find(y => y.sat === x.sat && Math.abs(y.max - x.max) <= 10000);
     if (!m) { mal.push(x.sat + ' ' + new Date(x.max).toISOString().slice(0, 16) + ' no sale aqui'); continue; }
     /* si el maximo es el borde de la sombra (entra en ella subiendo, o sale
-       bajando), su altura es la de ese instante, y aqui la sombra es un
-       cilindro y en la app la umbra de satellite.js: unos segundos de
-       diferencia, y el satelite sube medio grado por segundo (Hubble, 27 de
-       octubre de 2026: 63,6° aqui y 65,4° en la app, 4 s). Ahi lo que se
+       bajando), su altura es la de ese instante, y el satelite puede subir
+       medio grado por segundo. Hasta el 6-12-2026 la sombra de aqui era un
+       cilindro y la de la app la umbra, a unos segundos una de otra (Hubble,
+       27 de octubre de 2026: 63,6° aqui y 65,4° en la app, 4 s); con la misma
+       regla queda menos de un segundo, el paso de cada busqueda. Ahi lo que se
        compara es la hora del borde (±10 s, abajo) y la posicion en el mismo
        instante (`peor`, 0,05°), no la altura maxima. */
     const enBorde = (x.aSombra && x.max === x.fin) || (x.desdeSombra && x.max === x.ini);
