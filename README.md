@@ -567,8 +567,9 @@ notificaciones push.
   (+34 922 470 012), que vale también desde un móvil extranjero; el
   900 202 202 de Salvamento Marítimo (en el mar, también el canal 16 de
   VHF); y el Servicio de Información Toxicológica (+34 91 562 04 20).
-- `#sos` abre el panel, `#sos-<guía>` una guía (`#sos-maremoto`), y en Android
-  el icono tiene el atajo «SOS».
+- `#sos` abre el panel, `#sos-<guía>` una guía (`#sos-maremoto`), `#sos-ahora`
+  el panel bajado hasta «Qué pasa ahora» (adonde lleva el consejo del domingo
+  que dice dónde informarse), y en Android el icono tiene el atajo «SOS».
 - Los textos, de usted en los once idiomas, van en `modulos/emergencias.js`
   (`EMERG_UI`); se declara con `CARGA-PEREZOSA:` para que `tools/fuente.js`
   lo pegue al fuente y las herramientas de idiomas lo vean. Los titulares de

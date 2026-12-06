@@ -118,7 +118,15 @@ function filaSOS(panel, k, lang) {
    abre esa guia. Solo filas que informan sin asustar: que es ES-Alert y que
    hacer cuando llega (tambien si es un simulacro), el hotel, el plan, la
    mochila, la montana. Doce, una cada domingo: cada una vuelve a los tres
-   meses. La primera, el 25 de octubre de 2026. */
+   meses. La primera, el 25 de octubre de 2026.
+   Un cuarto elemento, si lo hay, es la vista del panel que se abre en vez de
+   la guia: 'ahora' es «Que pasa ahora», los avisos oficiales (#sos-ahora).
+   Lo lleva el consejo que dice donde informarse (sosEsa5). Jerome, 6 de
+   diciembre de 2026, al recibirlo: «porque enviar la gente en diferentes
+   web? Mejor sería enviarlos a nuestro panel de alertas». La fila no cambia:
+   es lo que pide el 112 Canarias (no llamarle para pedir informacion, y
+   seguir sus redes, los medios y el 012), y la app no es un canal oficial:
+   sus robots pasan cada hora. */
 const CONSEJOS = [
   ['esalert',  'sosGuiaEsAlert',  'sosEsa2'],      // SIMULACRO o PRUEBA: es un ensayo
   ['visita',   'sosGuiaVisita',   'sosVis1'],      // pregunte en su hotel
@@ -126,7 +134,7 @@ const CONSEJOS = [
   ['semaforo', 'sosGuiaSemaforo', 'sosSemIntro'],  // que es el semaforo
   ['plan',     'sosGuiaPlan',     'sosPlan1'],     // un punto de encuentro
   ['visita',   'sosGuiaVisita',   'sosVis3'],      // los idiomas del 112
-  ['esalert',  'sosGuiaEsAlert',  'sosEsa5'],      // no llame al 112 para preguntar
+  ['esalert',  'sosGuiaEsAlert',  'sosEsa5', 'ahora'],  // no llame al 112 para preguntar; abre «Que pasa ahora»
   ['mochila',  'sosGuiaMochila',  'sosMocIntro'],  // la mochila
   ['visita',   'sosGuiaVisita',   'sosVis4'],      // ES-Alert en un movil extranjero
   ['montana',  'sosGuiaMontana',  'sosMon1'],      // diga a alguien su ruta
@@ -229,7 +237,7 @@ async function main() {
     try {
       panel = leerPanelSOS();
       for (const l of IDIOMAS_SOS) textoConsejo(panel, consejo, l);
-      console.log(`Domingo: en vez de la frase, el consejo ${consejo[0]}/${consejo[2]}: "${textoConsejo(panel, consejo, 'es').replace('\n', ' · ')}"`);
+      console.log(`Domingo: en vez de la frase, el consejo ${consejo[0]}/${consejo[2]}: "${textoConsejo(panel, consejo, 'es').replace('\n', ' · ')}" (lleva a #sos-${consejo[3] || consejo[0]})`);
     } catch (e) {
       console.log(`::warning::El consejo del domingo no sale (${e.message}): va la frase del dia.`);
       consejo = null;
@@ -241,7 +249,7 @@ async function main() {
     if (consejo) {
       const l = IDIOMAS_SOS.indexOf(lang) >= 0 ? lang : 'es';
       return { title: CONT.titulo[l] || CONT.titulo.es, body: textoConsejo(panel, consejo, l),
-               url: APP_URL + '#sos-' + consejo[0], lang: l };
+               url: APP_URL + '#sos-' + (consejo[3] || consejo[0]), lang: l };
     }
     return { title: CONT.titulo[lang] || CONT.titulo.es, body: fraseHoy[lang] || fraseHoy.es,
              url: APP_URL, lang: lang };

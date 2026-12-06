@@ -68,8 +68,10 @@
    filas de aqui, tal cual, en el idioma de cada movil: los domingos, un
    consejo (el titulo de una guia y una de sus filas) en vez de la frase del
    dia; y cuando el boletin de INVOLCAN cambia de color, el aviso con su fecha
-   y lo que pide ese color. Al tocarlas se abre su guia (#sos-<guia>).
-   Cambiar una de esas filas cambia tambien la notificacion.
+   y lo que pide ese color. Al tocarlas se abre su guia (#sos-<guia>), salvo
+   el consejo que dice donde informarse (sosEsa5), que abre «Que pasa ahora»,
+   los avisos oficiales del inicio (#sos-ahora, verAhora; 6 de diciembre de
+   2026). Cambiar una de esas filas cambia tambien la notificacion.
 
    COMO SE PINTA. Todo con createElement y textContent; innerHTML solo para los
    iconos SVG de este mismo fichero (SOS_ICO), nunca con nada que venga de
@@ -1010,7 +1012,8 @@
           { enlace: ['sosCanAena', URLS.aena] }],
       f: ['directriz', 'avisoCabildo', 'rtvcCabildo', 'loSeguridad', 'servicio112', 'esalert112', 'aenaVuelos', 'gobMar', 'gobCosteros', 'tuEuropa'] },
     { id: 'esalert', t: 'sosGuiaEsAlert', ico: 'alerta', grupo: 'prep',
-      b: [{ lista: ['sosEsa1', 'sosEsa7', 'sosEsa2', 'sosEsa3', 'sosEsa4', 'sosEsa5', 'sosEsa6', 'sosEsa8'] }],
+      b: [{ lista: ['sosEsa1', 'sosEsa7', 'sosEsa2', 'sosEsa3', 'sosEsa4', 'sosEsa5', 'sosEsa6', 'sosEsa8'] },
+          { ahora: 1 }],
       f: ['esalert112', 'esAlertTfe', 'tripticoEsAlert', 'cartelaEsAlert', 'incibe', 'volcanex'] },
     { id: 'planes', t: 'sosGuiaPlanes', ico: 'libro', grupo: 'prep',
       b: [{ p: 'sosPlnIntro' },
@@ -1100,7 +1103,8 @@
   };
 
   var S = { abierto: false, vista: 'inicio', historia: 0, cerrando: false, coords: null, coordsEstado: '',
-            sismos: null, semaforo: null, alertas: null, vivoPedido: 0, scroll: 0, vigia: 0, aemetFirma: '' };
+            sismos: null, semaforo: null, alertas: null, vivoPedido: 0, scroll: 0, vigia: 0, aemetFirma: '',
+            irAhora: false, ancla: null };
 
   /* ── TEXTOS ──────────────────────────────────────────────────────── */
   function L() { return (typeof currentLang !== 'undefined' && currentLang) ? currentLang : 'es'; }
@@ -1487,6 +1491,7 @@
         'sos-res-sismo', function () { irA('sismo'); }));
     }
     r.hidden = !r.childNodes.length;
+    reanclar();
   }
 
   /* ── VISTAS ──────────────────────────────────────────────────────── */
@@ -1515,6 +1520,21 @@
     b.appendChild(c);
     b.appendChild(ico('sigue', 'sos-ico-sigue'));
     b.addEventListener('click', function () { irA(g.id); });
+    return b;
+  }
+  /* «Vea tambien · Que pasa ahora» (6 de diciembre de 2026): desde la guia
+     de ES-Alert, los avisos oficiales del inicio, con las filas que ya
+     tiene el panel (sin texto nuevo). Ver verAhora. */
+  function filaAhora() {
+    var b = el('button', 'sos-fila sos-ir');
+    b.type = 'button';
+    b.appendChild(ico('info'));
+    var c = el('span', 'sos-fila-txt');
+    c.appendChild(el('span', 'sos-fila-s', t('sosVeaTambien')));
+    c.appendChild(el('span', 'sos-fila-t', t('sosEstadoTitulo')));
+    b.appendChild(c);
+    b.appendChild(ico('sigue', 'sos-ico-sigue'));
+    b.addEventListener('click', verAhora);
     return b;
   }
   function pintarInicio(c) {
@@ -1609,6 +1629,8 @@
       } else if (b.ir) {
         var gi = guia(b.ir);
         if (gi) { var fi = filaGuia(gi, 'antes'); fi.classList.add('sos-ir'); c.appendChild(fi); }
+      } else if (b.ahora) {
+        c.appendChild(filaAhora());
       } else if (b.coords) {
         var co = botonCoords(c);
         c.appendChild(co.caja);
@@ -1760,6 +1782,7 @@
   function pintar() {
     var c = cuerpo(); if (!c) return;
     estilos();
+    S.ancla = null;
     c.textContent = '';
     c.setAttribute('data-vista', S.vista);
     var g = S.vista === 'inicio' ? null : guia(S.vista);
@@ -1781,9 +1804,43 @@
       cerrarOtros();
     }
     if (nueva !== 'inicio') { irA(nueva); return; }
+    if (vista === 'ahora') { verAhora(); return; }
     pintar();
     var sc = scroller(); if (sc) sc.scrollTop = 0;
     enfocar();
+  }
+  /* «Que pasa ahora» (#sos-ahora; 6 de diciembre de 2026): el inicio, bajado
+     hasta los avisos oficiales. Lleva aqui el consejo del domingo que dice
+     donde informarse (enviar-notificacion.js; Jerome: «Mejor sería enviarlos
+     a nuestro panel de alertas») y la fila «Vea tambien» de la guia de
+     ES-Alert. Desde una guia se vuelve como con «atras» (alAtras), para que
+     el historial quede igual que siempre. */
+  var AHORA_AIRE = 14;   /* el mismo aire que arriba del todo (#sos-cuerpo) */
+  function verAhora() {
+    if (S.vista === 'inicio') { pintar(); llegarAhora(); return; }
+    S.irAhora = true;
+    if (S.historia === 2) { try { history.back(); return; } catch (e) {} }
+    S.historia = Math.min(S.historia, 1); S.vista = 'inicio'; pintar(); llegarAhora();
+  }
+  function llegarAhora() {
+    S.irAhora = false;
+    bajarAhora();
+    enfocar();
+  }
+  function bajarAhora() {
+    var sc = scroller(), s = document.getElementById('sos-ahora');
+    if (!sc || !s) { S.ancla = null; return; }
+    sc.scrollTop = Math.max(0, sc.scrollTop + s.getBoundingClientRect().top - sc.getBoundingClientRect().top - AHORA_AIRE);
+    S.ancla = sc.scrollTop;
+  }
+  /* Los datos llegan despues: si entonces aparece o crece el resumen de
+     arriba, la seccion bajaria. Se vuelve a subir mientras la persona no haya
+     movido la pantalla; si la ha movido, se la deja donde esta. */
+  function reanclar() {
+    if (S.ancla === null) return;
+    var sc = scroller();
+    if (!sc || !S.abierto || S.vista !== 'inicio' || Math.abs(sc.scrollTop - S.ancla) > 1) { S.ancla = null; return; }
+    bajarAhora();
   }
   /* De una guia a otra se sustituye la entrada del historial en vez de
      anadir otra: «atras» vuelve siempre al inicio, y al cerrar no queda
@@ -1822,7 +1879,7 @@
     cerrarYa();
   }
   function cerrarYa() {
-    S.abierto = false; S.cerrando = false; S.historia = 0; S.vista = 'inicio';
+    S.abierto = false; S.cerrando = false; S.historia = 0; S.vista = 'inicio'; S.irAhora = false; S.ancla = null;
     if (S.vigia) { clearInterval(S.vigia); S.vigia = 0; }
     var p = panel(); if (p) p.hidden = true;
     document.documentElement.classList.remove('sos-abierto');
@@ -1834,7 +1891,11 @@
   function alAtras() {
     if (!S.abierto) return;
     if (S.cerrando) { cerrarYa(); return; }
-    if (S.vista !== 'inicio') { S.historia = 1; S.vista = 'inicio'; pintar(); var sc = scroller(); if (sc) sc.scrollTop = S.scroll; enfocar(); return; }
+    if (S.vista !== 'inicio') {
+      S.historia = 1; S.vista = 'inicio'; pintar(); var sc = scroller(); if (sc) sc.scrollTop = S.scroll;
+      if (S.irAhora) llegarAhora(); else enfocar();
+      return;
+    }
     S.historia = 0; cerrarYa();
   }
   function enfocar() { var tit = document.getElementById('sos-titulo'); if (tit) { tit.setAttribute('tabindex', '-1'); try { tit.focus({ preventScroll: true }); } catch (e) {} } }

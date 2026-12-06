@@ -514,11 +514,25 @@ const subsIdiomas = pre => IDIOMAS.map(l => ({ endpoint: 'https://fcm.googleapis
 /* Los doce consejos, en su orden, copiados de enviar-notificacion.js a
    proposito: cambiar la lista alli sin mirar aqui lo canta este control. Solo
    filas que informan sin asustar (Jerome, 24 de octubre: «que no sea una
-   alarma que asuste a la gente»). */
+   alarma que asuste a la gente»). El cuarto, si lo hay, es la vista que abre
+   la notificacion en vez de la guia: el que dice donde informarse (sosEsa5)
+   lleva a «Que pasa ahora», los avisos oficiales del panel (Jerome, 6 de
+   diciembre de 2026: «Mejor sería enviarlos a nuestro panel de alertas»). */
 const CONSEJOS = [['esalert', 'sosGuiaEsAlert', 'sosEsa2'], ['visita', 'sosGuiaVisita', 'sosVis1'], ['esalert', 'sosGuiaEsAlert', 'sosEsa1'],
   ['semaforo', 'sosGuiaSemaforo', 'sosSemIntro'], ['plan', 'sosGuiaPlan', 'sosPlan1'], ['visita', 'sosGuiaVisita', 'sosVis3'],
-  ['esalert', 'sosGuiaEsAlert', 'sosEsa5'], ['mochila', 'sosGuiaMochila', 'sosMocIntro'], ['visita', 'sosGuiaVisita', 'sosVis4'],
+  ['esalert', 'sosGuiaEsAlert', 'sosEsa5', 'ahora'], ['mochila', 'sosGuiaMochila', 'sosMocIntro'], ['visita', 'sosGuiaVisita', 'sosVis4'],
   ['montana', 'sosGuiaMontana', 'sosMon1'], ['esalert', 'sosGuiaEsAlert', 'sosEsa3'], ['esalert', 'sosGuiaEsAlert', 'sosEsa8']];
+/* Las vistas del panel que no son una guia y que la notificacion puede abrir:
+   «Que pasa ahora» (modulos/emergencias.js, verAhora; la seccion #sos-ahora). */
+const VISTAS = ['ahora'];
+const destino = c => c[3] || c[0];
+/* Lo que index.html deja pasar, en sus dos caminos: la direccion con que se
+   abre la app (location.hash) y el mensaje del service worker con la app ya
+   abierta. Se leen sus dos expresiones del propio index.html. */
+const indexAcepta = h => {
+  const res = [...html.matchAll(/\/\^?#sos\(-\[a-z\]\+\)\?\$\//g)].map(m => new RegExp(m[0].slice(1, -1)));
+  return res.length === 2 && res.every(r => r.test(h));
+};
 
 async function elDomingo() {
   console.log('\n=== 4 · los domingos, un consejo del panel SOS en vez de la frase ===');
@@ -526,6 +540,17 @@ async function elDomingo() {
   for (const [g, t, f] of CONSEJOS) {
     const faltan = IDIOMAS.filter(l => !(FSOS[t] && FSOS[t][l]) || !(FSOS[f] && FSOS[f][l]));
     ok2(!faltan.length && guias.has(g + '/' + t), 'el consejo ' + g + '/' + f + ': su guia existe y sus dos filas estan en los ' + IDIOMAS.length + ' idiomas', faltan.join(' '));
+  }
+  /* la vista de cada consejo la abre la app: la expresion de index.html
+     (#sos o #sos-<algo>) la deja pasar, y el modulo la conoce. Y las que no
+     son una guia no se confunden con una (ninguna guia se llama asi). */
+  {
+    const idsGuias = new Set([...guias].map(x => x.split('/')[0]));
+    const malas = CONSEJOS.filter(c => c[3] !== undefined && (!VISTAS.includes(c[3]) || idsGuias.has(c[3]))).map(c => c[2] + '→' + c[3]);
+    ok2(!malas.length && VISTAS.every(v => new RegExp("vista === '" + v + "'").test(SOS_SRC) && indexAcepta('#sos-' + v)),
+        'cada consejo abre una guia o una vista que el panel conoce (' + VISTAS.map(v => '#sos-' + v).join(', ') + ')', malas.join(' '));
+    const esa5 = CONSEJOS.find(c => c[2] === 'sosEsa5');
+    ok2(esa5 && destino(esa5) === 'ahora', 'el consejo que dice donde informarse (sosEsa5) lleva a «Que pasa ahora», los avisos oficiales del panel', JSON.stringify(esa5));
   }
   // doce domingos seguidos desde el primero, y el decimotercero vuelve al primero
   for (let i = 0; i <= CONSEJOS.length; i++) {
@@ -537,11 +562,11 @@ async function elDomingo() {
     for (const s of subs) {
       const l = (s.lang && FRASES.frases[0][s.lang]) ? s.lang : 'es';
       const e = enviados.find(x => x.endpoint === s.endpoint);
-      const quiere = { title: FRASES.titulo[l], body: FSOS[c[1]][l] + '\n' + FSOS[c[2]][l], url: APP + '#sos-' + c[0], lang: l };
+      const quiere = { title: FRASES.titulo[l], body: FSOS[c[1]][l] + '\n' + FSOS[c[2]][l], url: APP + '#sos-' + destino(c), lang: l };
       if (!e || e.p.title !== quiere.title || e.p.body !== quiere.body || e.p.url !== quiere.url || e.p.lang !== l || e.p.tag !== undefined) malos.push(s.lang + ': ' + JSON.stringify(e && e.p));
     }
     ok2(enviados.length === subs.length && !malos.length, dia.toISOString().slice(0, 10) + ' (domingo): «' + FSOS[c[1]].es + '» · ' + c[2] +
-        ', en el idioma de cada uno, con el titulo de cada dia y lleva a #sos-' + c[0], malos.slice(0, 2).join(' | ') + (malos.length ? '' : '') + (enviados.length !== subs.length ? ' (' + enviados.length + ' envios) ' + lineas.join(' · ') : ''));
+        ', en el idioma de cada uno, con el titulo de cada dia y lleva a #sos-' + destino(c), malos.slice(0, 2).join(' | ') + (malos.length ? '' : '') + (enviados.length !== subs.length ? ' (' + enviados.length + ' envios) ' + lineas.join(' · ') : ''));
   }
   // un lunes, la frase de siempre
   {

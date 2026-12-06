@@ -29,6 +29,11 @@
  *     reintentar y el boton rojo del 112 sigue ahi, con su tel:112;
  *   · index.html#sos abre el panel (el atajo del icono en Android);
  *   · sin red y con el service worker: el panel abre de la cache.
+ * Y «Que pasa ahora» (#sos-ahora, 6 de diciembre de 2026), adonde lleva el
+ * consejo del domingo que dice donde informarse: con la app cerrada, con la
+ * app abierta (panel cerrado o en una guia) y desde la fila «Vea tambien» de
+ * la guia de ES-Alert, la seccion arriba y «atras» como siempre; y no se
+ * mueve si el resumen de arriba llega despues.
  * Cero errores de pagina. Sale con 1 si algo falla.
  */
 'use strict';
@@ -317,6 +322,123 @@ async function abrirApp(b, L, opc) {
     ok(!(await p.isVisible('#sos-panel')), 'un mensaje que no es eso no abre nada');
     ok(!errores.length, 'sin errores de pagina', errores);
     await ctx.close();
+  }
+
+  /* «Que pasa ahora» (#sos-ahora; 6 de diciembre de 2026). El consejo del
+     domingo que dice donde informarse (sosEsa5) lleva a los avisos oficiales
+     del panel y no a su guia (Jerome: «Mejor sería enviarlos a nuestro panel
+     de alertas»), y la guia de ES-Alert tiene la fila «Vea tambien · Que pasa
+     ahora». Las maneras de llegar: con la app cerrada (la direccion), con la
+     app abierta y el panel cerrado o en una guia (el mensaje del service
+     worker), y la fila. En todas, la seccion arriba, con el mismo aire que el
+     principio del panel, y «atras» como siempre. Y si el resumen de arriba
+     aparece despues (los datos llegan luego), la seccion no se mueve, tambien
+     sin el anclaje del navegador (Safari no lo tiene); pero si la persona ya
+     ha movido la pantalla, se la deja donde esta. */
+  console.log('— «Que pasa ahora» (#sos-ahora)');
+  {
+    const AIRE = 14;
+    const sitio = p => p.evaluate(() => {
+      const s = document.getElementById('sos-ahora'), sc = document.getElementById('sos-scroll'), c = document.getElementById('sos-cuerpo');
+      const r = document.getElementById('sos-resumen');
+      return { panel: !document.getElementById('sos-panel').hidden, vista: c ? c.getAttribute('data-vista') : null,
+               hueco: s && sc ? Math.round(s.getBoundingClientRect().top - sc.getBoundingClientRect().top) : null,
+               top: sc ? Math.round(sc.scrollTop) : null, resumen: !!(r && !r.hidden) };
+    });
+    const arriba = r => r.panel && r.vista === 'inicio' && r.top > 0 && Math.abs(r.hueco - AIRE) <= 2;
+    const listo = p => p.waitForFunction(() => window.TG_SOS && document.getElementById('sos-ahora') && !document.getElementById('sos-panel').hidden,
+      null, { timeout: 8000 }).catch(() => {});
+    const atrasNavegador = async p => { await p.evaluate(() => history.back()); await p.waitForTimeout(700); };
+    const AHORA = Date.now();
+    const iso = ms => new Date(ms).toISOString().replace(/\.\d{3}Z$/, 'Z');
+    const alertas = n => ({ fuente: 'Gobierno de Canarias', consultado: iso(AHORA - 20 * 60000), alertas: n ? [
+      { t: iso(AHORA - 2 * 3600000), titulo: 'PRUEBA · El Gobierno de Canarias declara la prealerta por viento en Tenerife', enlace: 'https://www3.gobiernodecanarias.org/noticias/prueba-ahora/' }] : [] });
+    let hayAlerta = false;
+    const conDatos = async p => {
+      await p.route('**/datos/avisos-aemet.json', r => r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(SIN_AVISOS) }));
+      await p.route('**/datos/alertas-canarias.json', r => r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(alertas(hayAlerta)) }));
+    };
+
+    /* 1 · con la app cerrada: se abre con la direccion de la notificacion */
+    {
+      const { ctx, p, errores } = await abrirApp(b, 'en', { hash: '#sos-ahora', antes: conDatos });
+      await listo(p); await p.waitForTimeout(400);
+      const r = await sitio(p);
+      ok(arriba(r) && !r.resumen, 'con la app cerrada, index.html#sos-ahora abre el panel en «Que pasa ahora», arriba', r);
+      await atrasNavegador(p);
+      ok(!(await p.isVisible('#sos-panel')), 'y «atras» cierra el panel, como siempre desde el inicio');
+      ok(!errores.length, 'sin errores de pagina', errores);
+      await ctx.close();
+    }
+
+    /* 2 · el resumen llega despues: sin el anclaje del navegador, como en
+       Safari, la seccion sigue arriba; si la persona ha movido la pantalla,
+       no se toca. Y con el anclaje de Chromium, tampoco se mueve dos veces. */
+    for (const sinAnclaje of [true, false]) {
+      hayAlerta = false;
+      const { ctx, p, errores } = await abrirApp(b, 'es', { hash: '#sos-ahora', antes: conDatos });
+      if (sinAnclaje) await p.addStyleTag({ content: '#sos-scroll { overflow-anchor: none; }' });
+      await listo(p); await p.waitForTimeout(400);
+      const r0 = await sitio(p);
+      hayAlerta = true;
+      await p.evaluate(() => TG_SOS.cargarVivo()); await p.waitForTimeout(500);
+      const r1 = await sitio(p);
+      const como = sinAnclaje ? 'sin el anclaje del navegador' : 'con el anclaje de Chromium';
+      ok(arriba(r0) && !r0.resumen && r1.resumen && arriba(r1) && r1.top > r0.top,
+         'llega una alerta despues y sale el resumen de arriba: «Que pasa ahora» no se mueve (' + como + ')', { r0, r1 });
+      if (sinAnclaje) {
+        const movida = await p.evaluate(() => { const sc = document.getElementById('sos-scroll'); sc.scrollTop -= 120; return Math.round(sc.scrollTop); });
+        hayAlerta = false;
+        await p.evaluate(() => TG_SOS.cargarVivo()); await p.waitForTimeout(500);
+        const r2 = await sitio(p);
+        ok(!r2.resumen && r2.top === movida, 'si la persona ya ha movido la pantalla, se la deja donde esta', { movida, r2 });
+      }
+      ok(!errores.length, 'sin errores de pagina', errores);
+      await ctx.close();
+    }
+
+    /* 3 · con la app abierta: el mensaje del service worker, con el panel
+       cerrado y con el panel en una guia */
+    {
+      hayAlerta = false;
+      const { ctx, p, errores } = await abrirApp(b, 'fr', { antes: conDatos });
+      const manda = d => p.evaluate(x => { navigator.serviceWorker.dispatchEvent(new MessageEvent('message', { data: x })); }, d);
+      await manda({ tgo: 'abrir', url: BASE + '#sos-ahora' });
+      await listo(p); await p.waitForTimeout(400);
+      let r = await sitio(p);
+      ok(arriba(r), 'con la app abierta y el panel cerrado, el consejo lo abre en «Que pasa ahora»', r);
+      await atrasNavegador(p);
+      ok(!(await p.isVisible('#sos-panel')), 'y «atras» lo cierra');
+      await p.evaluate(() => TG_SOS.ver('mochila')); await p.waitForTimeout(150);
+      await manda({ tgo: 'abrir', url: BASE + '#sos-ahora' }); await p.waitForTimeout(700);
+      r = await sitio(p);
+      ok(arriba(r), 'con el panel en una guia (la mochila), el consejo lleva al inicio, a «Que pasa ahora»', r);
+      await atrasNavegador(p);
+      ok(!(await p.isVisible('#sos-panel')), 'y «atras» cierra el panel: no queda la guia en el historial');
+      ok(!errores.length, 'sin errores de pagina', errores);
+      await ctx.close();
+    }
+
+    /* 4 · la fila «Vea tambien · Que pasa ahora» de la guia de ES-Alert, en
+       castellano y en chino */
+    for (const L of ['es', 'zh']) {
+      hayAlerta = false;
+      const { ctx, p, errores } = await abrirApp(b, L, { antes: conDatos });
+      /* con el cargador de index.html, como el boton: el modulo aun no esta */
+      await p.evaluate(() => abrirSOS('esalert'));
+      await p.waitForFunction(() => window.TG_SOS && document.getElementById('sos-cuerpo').getAttribute('data-vista') === 'esalert', null, { timeout: 8000 }).catch(() => {});
+      await p.waitForTimeout(150);
+      const fila = await p.locator('#sos-cuerpo .sos-ir').allInnerTexts();
+      const quiere = await p.evaluate(() => [TG_SOS.t('sosVeaTambien'), TG_SOS.t('sosEstadoTitulo')]);
+      ok(fila.length === 1 && quiere.every(x => fila[0].includes(x)), L + ': la guia de ES-Alert lleva la fila «' + quiere.join(' · ') + '»', fila);
+      await p.locator('#sos-cuerpo .sos-ir').click(); await p.waitForTimeout(700);
+      const r = await sitio(p);
+      ok(arriba(r), L + ': la fila lleva al inicio, a «Que pasa ahora»', r);
+      await atrasNavegador(p);
+      ok(!(await p.isVisible('#sos-panel')), L + ': y «atras» cierra el panel');
+      ok(!errores.length, L + ': sin errores de pagina', errores);
+      await ctx.close();
+    }
   }
 
   console.log('— sin red, con el service worker');
