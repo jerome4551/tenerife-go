@@ -1090,6 +1090,7 @@
  "calistenia-losroques-fasnia": {"desc": "Parc de calistenie în aer liber în Fasnia, cu bare pentru antrenament cu greutatea propriului corp.", "cat": "Parcuri de calistenie · Fasnia"},
  "rocodromo-racoon-santacruz": {"desc": "Sală de bouldering în Santa Cruz: escaladă fără coardă, deasupra saltelelor de protecție. Întrebați la recepție dacă se poate intra pentru o singură zi.", "cat": "Sală de escaladă · Santa Cruz"},
  "rocodromo-centroescalada-laguna": {"desc": "Sală de escaladă în La Laguna, cu trasee pentru escaladă cu coardă și o zonă de bouldering. Întrebați la recepție dacă se poate intra pentru o singură zi.", "cat": "Sală de escaladă · La Laguna"},
+ "rocodromo-laroquita-laguna": {"desc": "Sală de escaladă în La Laguna, gândită pentru familii, copii și evenimente. Întrebați înainte dacă se poate intra pentru o singură zi.", "cat": "Sală de escaladă · La Laguna"},
  "natacion-acidalio-santacruz": {"desc": "Piscină municipală în Santa Cruz, cu un bazin de 50 de metri și altul de 25. Întrebați de orele de înot liber și dacă există bilet pentru o zi.", "cat": "Piscină municipală · Santa Cruz"},
  "natacion-anaza-santacruz": {"desc": "Piscină municipală în Santa Cruz. Întrebați de orele de înot liber și dacă există bilet pentru o zi.", "cat": "Piscină municipală · Santa Cruz"},
  "natacion-ofra-santacruz": {"desc": "Piscina complexului sportiv al Cabildo (consiliul insular) în Santa Cruz, cu cursuri de înot. Întrebați de orele de înot liber și dacă există bilet pentru o zi.", "cat": "Piscina Cabildo-ului · Santa Cruz"},
@@ -1110,8 +1111,10 @@
  "raqueta-barrancosantos-santacruz": {"desc": "Complex sportiv municipal în Santa Cruz, cu 5 terenuri de padel, dintre care 3 acoperite. Rezervați terenul din timp și întrebați dacă se poate închiria echipament.", "cat": "Complex sportiv · Santa Cruz"},
  "raqueta-tenier-santacruz": {"desc": "Școală și club de tenis în Santa Cruz, cu 5 terenuri de zgură. Rezervați terenul din timp și întrebați dacă se poate închiria echipament.", "cat": "Școală de tenis · Santa Cruz"},
  "raqueta-360-laguna": {"desc": "Club de padel în La Laguna, cu 6 terenuri acoperite cu pereți de sticlă. Rezervați terenul din timp și întrebați dacă se poate închiria echipament.", "cat": "Club de padel · La Laguna"},
+ "raqueta-tecnisur-laguna": {"desc": "Club de padel în La Laguna, cu 6 terenuri acoperite. Rezervați terenul din timp și întrebați dacă se poate închiria echipament.", "cat": "Club de padel · La Laguna"},
  "raqueta-lasarenas-puerto": {"desc": "Club de padel și tenis în Puerto de la Cruz, cu 3 terenuri de padel și 2 de tenis. Rezervați terenul din timp și întrebați dacă se poate închiria echipament.", "cat": "Club de padel și tenis · Puerto de la Cruz"},
  "raqueta-cdo-puerto": {"desc": "Club de tenis și padel în Puerto de la Cruz, cu terenuri în aer liber. Rezervați terenul din timp și întrebați dacă se poate închiria echipament.", "cat": "Club de tenis și padel · Puerto de la Cruz"},
- "raqueta-miramar-realejos": {"desc": "Club sportiv în Los Realejos, cu 3 terenuri de padel cu pereți de sticlă. Rezervați terenul din timp și întrebați dacă se poate închiria echipament.", "cat": "Club sportiv · Los Realejos"},
+ "raqueta-miramar-realejos": {"desc": "Club sportiv în Los Realejos, cu 3 terenuri de tenis și 3 terenuri de padel cu pereți de sticlă. Rezervați terenul din timp și întrebați dacă se poate închiria echipament.", "cat": "Club sportiv · Los Realejos"},
+ "raqueta-principes-realejos": {"desc": "Club de padel în Los Realejos, cu 3 terenuri iluminate, pentru a juca și seara. Rezervați terenul din timp și întrebați dacă se poate închiria echipament.", "cat": "Club de padel · Los Realejos"},
  "raqueta-laspalmeras-guimar": {"desc": "Club de padel în Güímar, cu 5 terenuri în aer liber. Rezervați terenul din timp și întrebați dacă se poate închiria echipament.", "cat": "Club de padel · Güímar"}
 }

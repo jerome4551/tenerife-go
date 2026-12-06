@@ -1110,8 +1110,11 @@
  "raqueta-barrancosantos-santacruz": {"desc": "Complexe sportif municipal à Santa Cruz, avec 5 courts de padel, dont 3 couverts. Réservez le court à l'avance et demandez si l'on peut louer le matériel.", "cat": "Complexe sportif · Santa Cruz"},
  "raqueta-tenier-santacruz": {"desc": "École et club de tennis à Santa Cruz, avec 5 courts en terre battue. Réservez le court à l'avance et demandez si l'on peut louer le matériel.", "cat": "École de tennis · Santa Cruz"},
  "raqueta-360-laguna": {"desc": "Club de padel à La Laguna, avec 6 courts vitrés couverts. Réservez le court à l'avance et demandez si l'on peut louer le matériel.", "cat": "Club de padel · La Laguna"},
+ "raqueta-tecnisur-laguna": {"desc": "Club de padel à La Laguna, avec 6 courts couverts. Réservez le court à l'avance et demandez si l'on peut louer le matériel.", "cat": "Club de padel · La Laguna"},
  "raqueta-lasarenas-puerto": {"desc": "Club de padel et de tennis à Puerto de la Cruz, avec 3 courts de padel et 2 de tennis. Réservez le court à l'avance et demandez si l'on peut louer le matériel.", "cat": "Club de padel et de tennis · Puerto de la Cruz"},
  "raqueta-cdo-puerto": {"desc": "Club de tennis et de padel à Puerto de la Cruz, avec des courts en plein air. Réservez le court à l'avance et demandez si l'on peut louer le matériel.", "cat": "Club de tennis et de padel · Puerto de la Cruz"},
- "raqueta-miramar-realejos": {"desc": "Club sportif à Los Realejos, avec 3 courts de padel vitrés. Réservez le court à l'avance et demandez si l'on peut louer le matériel.", "cat": "Club sportif · Los Realejos"},
- "raqueta-laspalmeras-guimar": {"desc": "Club de padel à Güímar, avec 5 courts en plein air. Réservez le court à l'avance et demandez si l'on peut louer le matériel.", "cat": "Club de padel · Güímar"}
+ "raqueta-miramar-realejos": {"desc": "Club sportif à Los Realejos, avec 3 courts de tennis et 3 courts de padel vitrés. Réservez le court à l'avance et demandez si l'on peut louer le matériel.", "cat": "Club sportif · Los Realejos"},
+ "raqueta-principes-realejos": {"desc": "Club de padel à Los Realejos, avec 3 courts éclairés pour jouer le soir. Réservez le court à l'avance et demandez si l'on peut louer le matériel.", "cat": "Club de padel · Los Realejos"},
+ "raqueta-laspalmeras-guimar": {"desc": "Club de padel à Güímar, avec 5 courts en plein air. Réservez le court à l'avance et demandez si l'on peut louer le matériel.", "cat": "Club de padel · Güímar"},
+ "rocodromo-laroquita-laguna": {"desc": "Salle d'escalade à La Laguna, tournée vers les familles, les enfants et les événements. Demandez avant de venir si une entrée à la journée est possible.", "cat": "Salle d'escalade · La Laguna"}
 }

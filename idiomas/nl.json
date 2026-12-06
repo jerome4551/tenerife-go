@@ -1110,8 +1110,11 @@
  "raqueta-barrancosantos-santacruz": {"desc": "Gemeentelijk sportcentrum in Santa Cruz, met 5 padelbanen, waarvan 3 overdekt. Reserveer de baan op tijd en vraag of u materiaal kunt huren.", "cat": "Sportcentrum · Santa Cruz"},
  "raqueta-tenier-santacruz": {"desc": "Tennisschool en -club in Santa Cruz, met 5 gravelbanen. Reserveer de baan op tijd en vraag of u materiaal kunt huren.", "cat": "Tennisschool · Santa Cruz"},
  "raqueta-360-laguna": {"desc": "Padelclub in La Laguna, met 6 overdekte glazen banen. Reserveer de baan op tijd en vraag of u materiaal kunt huren.", "cat": "Padelclub · La Laguna"},
+ "raqueta-tecnisur-laguna": {"desc": "Padelclub in La Laguna, met 6 overdekte banen. Reserveer de baan op tijd en vraag of u materiaal kunt huren.", "cat": "Padelclub · La Laguna"},
  "raqueta-lasarenas-puerto": {"desc": "Padel- en tennisclub in Puerto de la Cruz, met 3 padelbanen en 2 tennisbanen. Reserveer de baan op tijd en vraag of u materiaal kunt huren.", "cat": "Padel- en tennisclub · Puerto de la Cruz"},
  "raqueta-cdo-puerto": {"desc": "Tennis- en padelclub in Puerto de la Cruz, met buitenbanen. Reserveer de baan op tijd en vraag of u materiaal kunt huren.", "cat": "Tennis- en padelclub · Puerto de la Cruz"},
- "raqueta-miramar-realejos": {"desc": "Sportclub in Los Realejos, met 3 glazen padelbanen. Reserveer de baan op tijd en vraag of u materiaal kunt huren.", "cat": "Sportclub · Los Realejos"},
- "raqueta-laspalmeras-guimar": {"desc": "Padelclub in Güímar, met 5 buitenbanen. Reserveer de baan op tijd en vraag of u materiaal kunt huren.", "cat": "Padelclub · Güímar"}
+ "raqueta-miramar-realejos": {"desc": "Sportclub in Los Realejos, met 3 tennisbanen en 3 glazen padelbanen. Reserveer de baan op tijd en vraag of u materiaal kunt huren.", "cat": "Sportclub · Los Realejos"},
+ "raqueta-principes-realejos": {"desc": "Padelclub in Los Realejos, met 3 verlichte banen om ook 's avonds te spelen. Reserveer de baan op tijd en vraag of u materiaal kunt huren.", "cat": "Padelclub · Los Realejos"},
+ "raqueta-laspalmeras-guimar": {"desc": "Padelclub in Güímar, met 5 buitenbanen. Reserveer de baan op tijd en vraag of u materiaal kunt huren.", "cat": "Padelclub · Güímar"},
+ "rocodromo-laroquita-laguna": {"desc": "Klimhal in La Laguna, gericht op gezinnen, kinderen en evenementen. Vraag vooraf of een dagpas mogelijk is.", "cat": "Klimhal · La Laguna"}
 }

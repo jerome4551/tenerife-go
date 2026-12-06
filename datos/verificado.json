@@ -1303,6 +1303,10 @@
    "fecha": "2026-12-05",
    "fuente": "el fichero «Centros deportivos y de ocio en Tenerife» de los datos abiertos del Cabildo (CC BY; datos/cabildo/centros-deportivos-y-de-ocio-en-tenerife.csv): «360 Padel Indoor», Camino Los Pescadores, 9, Z. I. Las Torres de Taco, nave 1A (28.45226057, -16.29578344; dado de alta el 15-02-2017). Segunda fuente: su página de reservas en Playtomic (playtomic.com/clubs/360-padel-indoor: seis pistas de pádel de cristal bajo techo, en el Camino Los Pescadores, 9); leídos el 05-12-2026"
   },
+  "raqueta-tecnisur-laguna": {
+   "fecha": "2026-12-05",
+   "fuente": "Marcador de Jerome en Google Maps, captura del 05-12-2026 (28.4584644, -16.2996652; el «Cerca de…» nombra un negocio y no se copia; «Dirección cercana: Tecnisur padel, C. Puntagorda, 9B, 38108 La Laguna»); no está en OpenStreetMap ni en el fichero del Cabildo; en las teselas de OpenStreetMap de la app (mapa/tenerife-osm.pmtiles), dentro de un edificio, a 6 m de la calle Garafía y a 102 m de la calle Puntagorda. Segunda fuente: su página de reservas en Playtomic (playtomic.com/clubs/tecnisur: «Tecnisur», calle Garafía, 6, 38108 La Laguna, con seis pistas de pádel cubiertas); leída el 05-12-2026"
+  },
   "raqueta-lasarenas-puerto": {
    "fecha": "2026-12-05",
    "fuente": "OpenStreetMap, el extracto de Geofabrik con datos del 26-09-2026 (datos/osm-geofabrik/osm/osm_pois_tenerife.json; ODbL): «Club de tenis y padel Las Arenas», area/86039889, sports_centre (28.398914, -16.547958); el fichero «Centros deportivos y de ocio en Tenerife» de los datos abiertos del Cabildo (CC BY; datos/cabildo/centros-deportivos-y-de-ocio-en-tenerife.csv) lo pone a 4 m («Club Tenis y Padel Las Arenas», carretera general TF-312 Puerto de la Cruz-Las Arenas, 129; dado de alta el 30-01-2019). Segunda fuente: su página de reservas en Playtomic (playtomic.com/clubs/club-padel-y-pickleball-las-arenas: tres pistas de pádel y dos de tenis); leídos el 05-12-2026"
@@ -1313,11 +1317,19 @@
   },
   "raqueta-miramar-realejos": {
    "fecha": "2026-12-05",
-   "fuente": "OpenStreetMap, el extracto de Geofabrik con datos del 26-09-2026 (datos/osm-geofabrik/osm/osm_pois_tenerife.json; ODbL): «Club Miramar», area/707934556, sports_centre (28.401847, -16.577109); en las teselas de OpenStreetMap de la app (mapa/tenerife-osm.pmtiles), las pistas más cercanas quedan a 74 m. Segunda fuente: su página de reservas en Playtomic (playtomic.com/clubs/club-miramar: tres pistas de pádel de cristal, un espacio de fútbol sala, un jardín con piscina y su cafetería); leídos el 05-12-2026"
+   "fuente": "OpenStreetMap, el extracto de Geofabrik con datos del 26-09-2026 (datos/osm-geofabrik/osm/osm_pois_tenerife.json; ODbL): «Club Miramar», area/707934556, sports_centre (28.401847, -16.577109); en las teselas de OpenStreetMap de la app (mapa/tenerife-osm.pmtiles), las pistas más cercanas quedan a 74 m. Segunda fuente: su página de reservas en Playtomic (playtomic.com/clubs/club-miramar: tres pistas de tenis, tres de pádel de cristal, un espacio de fútbol sala, un jardín con piscina y su cafetería, en la calle Tulipanes, 2); leídos el 05-12-2026"
+  },
+  "raqueta-principes-realejos": {
+   "fecha": "2026-12-05",
+   "fuente": "Marcador de Jerome en Google Maps, captura del 05-12-2026 (28.3793277, -16.5883902; el «Cerca de…» nombra un negocio y no se copia; «Dirección cercana: Club de Pádel Los Príncipes, C. Pablo García García, 27, 38416 Los Realejos»); no está en OpenStreetMap ni en el fichero del Cabildo; en las teselas de OpenStreetMap de la app (mapa/tenerife-osm.pmtiles), a 27 m de la calle Pablo García García y a 55 m de una pista. Segunda fuente: su página de reservas en Playtomic (playtomic.com/clubs/club-de-padel-los-principes: «Club de Pádel Los Príncipes», calle Pablo García García, 27, Los Realejos, con tres pistas de pádel e iluminación para jugar de noche); leída el 05-12-2026"
   },
   "raqueta-laspalmeras-guimar": {
    "fecha": "2026-12-05",
    "fuente": "el fichero «Centros deportivos y de ocio en Tenerife» de los datos abiertos del Cabildo (CC BY; datos/cabildo/centros-deportivos-y-de-ocio-en-tenerife.csv): «Club de Padel Las Palmeras», avenida Ingeniero Manuel González, 2 (28.29470135, -16.37759483; dado de alta el 27-09-2024; su web, tiendapadelpoint.com). Segunda fuente: su página de reservas en Playtomic (playtomic.com/clubs/las-palmeras-guimar-2-0: «Las Palmeras Guimar 2.0», cinco pistas de pádel al aire libre, en la avenida Ingeniero Manuel González, 1); leídos el 05-12-2026"
+  },
+  "rocodromo-laroquita-laguna": {
+   "fecha": "2026-12-05",
+   "fuente": "Marcador de Jerome en Google Maps, captura del 05-12-2026 (28.4938765, -16.3114652; «Cerca de Real Santuario del Santísimo Cristo de La Laguna»; «Dirección cercana: Rocódromo La Roquita, Cam. la Rúa, 16, 38201 La Laguna»); no está en OpenStreetMap ni en el fichero del Cabildo; en las teselas de OpenStreetMap de la app (mapa/tenerife-osm.pmtiles), a 6 m del Camino La Rúa. Segunda fuente: canariasclimb.com («Rocódromos de Tenerife», actualizada el 29-06-2026: el «Rocódromo La roquita», en La Laguna, en el camino la Rúa, entre los rocódromos privados, orientado a familias, niños y eventos); y la ficha de Infoisinfo, que lo pone en el Camino La Rúa, 16; leídas el 05-12-2026"
   }
  },
  "areas": {

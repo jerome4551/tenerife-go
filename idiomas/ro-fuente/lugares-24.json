@@ -1,5 +1,5 @@
 {
- "_": "Rumano (ro) del pádel, el tenis y el squash del mapa (bloque 6i de «Su deporte», nota 107): los clubes de Santa Cruz, La Laguna, Puerto de la Cruz, Los Realejos y Güímar, en la categoría nueva «Pádel, tenis y squash», al final de places[]. Cada texto lleva el castellano que traduce. Lo monta tools/lugares_traduccion.js en idiomas/ro.json cuando todos los trozos casen con index.html.",
+ "_": "Rumano (ro) del pádel, el tenis y el squash del mapa (bloque 6i de «Su deporte», notas 107 y 110): los clubes de Santa Cruz, La Laguna, Puerto de la Cruz, Los Realejos y Güímar, en la categoría nueva «Pádel, tenis y squash», al final de places[]; y La Roquita, en «Escalada», detrás de los rocódromos del 6f. Cada texto lleva el castellano que traduce. Lo monta tools/lugares_traduccion.js en idiomas/ro.json cuando todos los trozos casen con index.html.",
  "idioma": "ro",
  "fichero": "idiomas/ro.json",
  "filas": [
@@ -61,6 +61,20 @@
   },
   {
    "tabla": "places",
+   "clave": "raqueta-tecnisur-laguna.desc",
+   "es": "Club de pádel en La Laguna, con 6 pistas cubiertas. Reserve la pista con antelación y pregunte si alquilan el material.",
+   "forma": "texto",
+   "ro": "Club de padel în La Laguna, cu 6 terenuri acoperite. Rezervați terenul din timp și întrebați dacă se poate închiria echipament."
+  },
+  {
+   "tabla": "places",
+   "clave": "raqueta-tecnisur-laguna.cat",
+   "es": "Club de pádel · La Laguna",
+   "forma": "texto",
+   "ro": "Club de padel · La Laguna"
+  },
+  {
+   "tabla": "places",
    "clave": "raqueta-lasarenas-puerto.desc",
    "es": "Club de pádel y tenis en Puerto de la Cruz, con 3 pistas de pádel y 2 de tenis. Reserve la pista con antelación y pregunte si alquilan el material.",
    "forma": "texto",
@@ -90,9 +104,9 @@
   {
    "tabla": "places",
    "clave": "raqueta-miramar-realejos.desc",
-   "es": "Club deportivo en Los Realejos, con 3 pistas de pádel de cristal. Reserve la pista con antelación y pregunte si alquilan el material.",
+   "es": "Club deportivo en Los Realejos, con 3 pistas de tenis y 3 de pádel de cristal. Reserve la pista con antelación y pregunte si alquilan el material.",
    "forma": "texto",
-   "ro": "Club sportiv în Los Realejos, cu 3 terenuri de padel cu pereți de sticlă. Rezervați terenul din timp și întrebați dacă se poate închiria echipament."
+   "ro": "Club sportiv în Los Realejos, cu 3 terenuri de tenis și 3 terenuri de padel cu pereți de sticlă. Rezervați terenul din timp și întrebați dacă se poate închiria echipament."
   },
   {
    "tabla": "places",
@@ -100,6 +114,20 @@
    "es": "Club deportivo · Los Realejos",
    "forma": "texto",
    "ro": "Club sportiv · Los Realejos"
+  },
+  {
+   "tabla": "places",
+   "clave": "raqueta-principes-realejos.desc",
+   "es": "Club de pádel en Los Realejos, con 3 pistas iluminadas para jugar de noche. Reserve la pista con antelación y pregunte si alquilan el material.",
+   "forma": "texto",
+   "ro": "Club de padel în Los Realejos, cu 3 terenuri iluminate, pentru a juca și seara. Rezervați terenul din timp și întrebați dacă se poate închiria echipament."
+  },
+  {
+   "tabla": "places",
+   "clave": "raqueta-principes-realejos.cat",
+   "es": "Club de pádel · Los Realejos",
+   "forma": "texto",
+   "ro": "Club de padel · Los Realejos"
   },
   {
    "tabla": "places",
@@ -114,6 +142,20 @@
    "es": "Club de pádel · Güímar",
    "forma": "texto",
    "ro": "Club de padel · Güímar"
+  },
+  {
+   "tabla": "places",
+   "clave": "rocodromo-laroquita-laguna.desc",
+   "es": "Rocódromo en La Laguna, orientado a familias, niños y eventos. Pregunte antes de ir si admite la entrada de un día.",
+   "forma": "texto",
+   "ro": "Sală de escaladă în La Laguna, gândită pentru familii, copii și evenimente. Întrebați înainte dacă se poate intra pentru o singură zi."
+  },
+  {
+   "tabla": "places",
+   "clave": "rocodromo-laroquita-laguna.cat",
+   "es": "Rocódromo · La Laguna",
+   "forma": "texto",
+   "ro": "Sală de escaladă · La Laguna"
   }
  ]
 }

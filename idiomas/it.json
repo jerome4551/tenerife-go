@@ -1110,8 +1110,11 @@
  "raqueta-barrancosantos-santacruz": {"desc": "Centro sportivo comunale a Santa Cruz, con 5 campi da padel, di cui 3 coperti. Prenoti il campo in anticipo e chieda se noleggiano l'attrezzatura.", "cat": "Centro sportivo · Santa Cruz"},
  "raqueta-tenier-santacruz": {"desc": "Scuola e club di tennis a Santa Cruz, con 5 campi in terra battuta. Prenoti il campo in anticipo e chieda se noleggiano l'attrezzatura.", "cat": "Scuola di tennis · Santa Cruz"},
  "raqueta-360-laguna": {"desc": "Club di padel a La Laguna, con 6 campi in vetro al coperto. Prenoti il campo in anticipo e chieda se noleggiano l'attrezzatura.", "cat": "Club di padel · La Laguna"},
+ "raqueta-tecnisur-laguna": {"desc": "Club di padel a La Laguna, con 6 campi al coperto. Prenoti il campo in anticipo e chieda se noleggiano l'attrezzatura.", "cat": "Club di padel · La Laguna"},
  "raqueta-lasarenas-puerto": {"desc": "Club di padel e tennis a Puerto de la Cruz, con 3 campi da padel e 2 da tennis. Prenoti il campo in anticipo e chieda se noleggiano l'attrezzatura.", "cat": "Club di padel e tennis · Puerto de la Cruz"},
  "raqueta-cdo-puerto": {"desc": "Club di tennis e padel a Puerto de la Cruz, con campi all'aperto. Prenoti il campo in anticipo e chieda se noleggiano l'attrezzatura.", "cat": "Club di tennis e padel · Puerto de la Cruz"},
- "raqueta-miramar-realejos": {"desc": "Club sportivo a Los Realejos, con 3 campi da padel in vetro. Prenoti il campo in anticipo e chieda se noleggiano l'attrezzatura.", "cat": "Club sportivo · Los Realejos"},
- "raqueta-laspalmeras-guimar": {"desc": "Club di padel a Güímar, con 5 campi all'aperto. Prenoti il campo in anticipo e chieda se noleggiano l'attrezzatura.", "cat": "Club di padel · Güímar"}
+ "raqueta-miramar-realejos": {"desc": "Club sportivo a Los Realejos, con 3 campi da tennis e 3 campi da padel in vetro. Prenoti il campo in anticipo e chieda se noleggiano l'attrezzatura.", "cat": "Club sportivo · Los Realejos"},
+ "raqueta-principes-realejos": {"desc": "Club di padel a Los Realejos, con 3 campi illuminati per giocare anche di sera. Prenoti il campo in anticipo e chieda se noleggiano l'attrezzatura.", "cat": "Club di padel · Los Realejos"},
+ "raqueta-laspalmeras-guimar": {"desc": "Club di padel a Güímar, con 5 campi all'aperto. Prenoti il campo in anticipo e chieda se noleggiano l'attrezzatura.", "cat": "Club di padel · Güímar"},
+ "rocodromo-laroquita-laguna": {"desc": "Palestra di arrampicata a La Laguna, pensata per famiglie, bambini ed eventi. Chieda prima di andare se è possibile l'ingresso giornaliero.", "cat": "Palestra di arrampicata · La Laguna"}
 }

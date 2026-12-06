@@ -193,7 +193,7 @@ window.onunhandledrejection = function(e) {
       "name": "Tenerife Go",
       "alternateName": "Tenerife GO — Mapa Interactivo de Tenerife",
       "url": "https://tenerifego.app/",
-      "description": "Guía turística gratuita de Tenerife con mapa interactivo: 1115 lugares, playas, senderos, miradores, gastronomía canaria, guachinches, transporte TITSA, rutas, planificador de día y avisos meteorológicos de AEMET. Disponible en 11 idiomas. Somos parte de ti.",
+      "description": "Guía turística gratuita de Tenerife con mapa interactivo: 1118 lugares, playas, senderos, miradores, gastronomía canaria, guachinches, transporte TITSA, rutas, planificador de día y avisos meteorológicos de AEMET. Disponible en 11 idiomas. Somos parte de ti.",
       "applicationCategory": "TravelApplication",
       "operatingSystem": "Web, Android, iOS",
       "browserRequirements": "Requires JavaScript",
@@ -202,7 +202,7 @@ window.onunhandledrejection = function(e) {
       "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" },
       "author": { "@type": "Person", "name": "Jérôme B" },
       "image": "https://tenerifego.app/og-image.jpg",
-      "featureList": "Mapa interactivo offline, 1115 puntos de interés, rutas A-B, planificador de día, favoritos sincronizados, avisos meteorológicos de AEMET, asistente virtual, transporte público TITSA, guachinches auténticos"
+      "featureList": "Mapa interactivo offline, 1118 puntos de interés, rutas A-B, planificador de día, favoritos sincronizados, avisos meteorológicos de AEMET, asistente virtual, transporte público TITSA, guachinches auténticos"
     },
     {
       "@type": "TouristDestination",
@@ -16628,6 +16628,11 @@ const places = [
     desc:{ es:"Rocódromo en La Laguna, con vías para escalar con cuerda y zona de búlder. Pregunte en recepción si admite la entrada de un día." },
     cat:{ es:"Rocódromo · La Laguna" },
     tags:["Escalada","Rocódromo","Boulder","La Laguna"] },
+  /* La Roquita (La Laguna), con el marcador de Jerome del 05-12 (el resto del bloque 6i, nota 110) */
+  { id:"rocodromo-laroquita-laguna", category:"escalada", name:"Rocódromo La Roquita", emoji:"🧗", color:"#4e342e", lat:28.493877, lng:-16.311465,
+    desc:{ es:"Rocódromo en La Laguna, orientado a familias, niños y eventos. Pregunte antes de ir si admite la entrada de un día." },
+    cat:{ es:"Rocódromo · La Laguna" },
+    tags:["Escalada","Rocódromo","La Laguna"] },
 
   /* ── Natación del área metropolitana y del norte (bloque 6g, nota 103): las piscinas públicas para nadar de
      Santa Cruz, La Laguna, La Matanza de Acentejo, La Orotava y Puerto de la Cruz, hasta tres por
@@ -16708,8 +16713,8 @@ const places = [
   /* ── Pádel, tenis y squash del área metropolitana, del norte y del este (bloque 6i, nota 107): los clubes de
      Santa Cruz, La Laguna, Puerto de la Cruz, Los Realejos y Güímar donde se reserva pista por horas sin ser
      socio, hasta tres por municipio, por lo que dicen quienes juegan en ellos, sin publicar sus reseñas; cada uno
-     con el punto de OpenStreetMap o del fichero de centros deportivos del Cabildo, y una segunda fuente. De dónde
-     sale cada punto, en datos/verificado.json ── */
+     con el punto de OpenStreetMap, del fichero de centros deportivos del Cabildo o del marcador de Jerome, y una
+     segunda fuente. De dónde sale cada punto, en datos/verificado.json ── */
   { id:"raqueta-wurko-santacruz", category:"raqueta", name:"Wurkopadel", emoji:"🎾", color:"#9e9d24", lat:28.443938, lng:-16.285273,
     desc:{ es:"Club de pádel en Santa Cruz, con 11 pistas de cristal y escuela de pádel. Reserve la pista con antelación y pregunte si alquilan el material." },
     cat:{ es:"Club de pádel · Santa Cruz" },
@@ -16726,6 +16731,10 @@ const places = [
     desc:{ es:"Club de pádel en La Laguna, con 6 pistas de cristal cubiertas. Reserve la pista con antelación y pregunte si alquilan el material." },
     cat:{ es:"Club de pádel · La Laguna" },
     tags:["Pádel","La Laguna"] },
+  { id:"raqueta-tecnisur-laguna", category:"raqueta", name:"Tecnisur", emoji:"🎾", color:"#9e9d24", lat:28.458464, lng:-16.299665,
+    desc:{ es:"Club de pádel en La Laguna, con 6 pistas cubiertas. Reserve la pista con antelación y pregunte si alquilan el material." },
+    cat:{ es:"Club de pádel · La Laguna" },
+    tags:["Pádel","La Laguna"] },
   { id:"raqueta-lasarenas-puerto", category:"raqueta", name:"Club Pádel y Pickleball Las Arenas", alias:"Club de Tenis y Pádel Las Arenas", emoji:"🎾", color:"#9e9d24", lat:28.398914, lng:-16.547958,
     desc:{ es:"Club de pádel y tenis en Puerto de la Cruz, con 3 pistas de pádel y 2 de tenis. Reserve la pista con antelación y pregunte si alquilan el material." },
     cat:{ es:"Club de pádel y tenis · Puerto de la Cruz" },
@@ -16735,8 +16744,12 @@ const places = [
     cat:{ es:"Club de tenis y pádel · Puerto de la Cruz" },
     tags:["Tenis","Pádel","Puerto de la Cruz"] },
   { id:"raqueta-miramar-realejos", category:"raqueta", name:"Club Miramar", emoji:"🎾", color:"#9e9d24", lat:28.401847, lng:-16.577109,
-    desc:{ es:"Club deportivo en Los Realejos, con 3 pistas de pádel de cristal. Reserve la pista con antelación y pregunte si alquilan el material." },
+    desc:{ es:"Club deportivo en Los Realejos, con 3 pistas de tenis y 3 de pádel de cristal. Reserve la pista con antelación y pregunte si alquilan el material." },
     cat:{ es:"Club deportivo · Los Realejos" },
+    tags:["Tenis","Pádel","Los Realejos"] },
+  { id:"raqueta-principes-realejos", category:"raqueta", name:"Club de Pádel Los Príncipes", emoji:"🎾", color:"#9e9d24", lat:28.379328, lng:-16.588390,
+    desc:{ es:"Club de pádel en Los Realejos, con 3 pistas iluminadas para jugar de noche. Reserve la pista con antelación y pregunte si alquilan el material." },
+    cat:{ es:"Club de pádel · Los Realejos" },
     tags:["Pádel","Los Realejos"] },
   { id:"raqueta-laspalmeras-guimar", category:"raqueta", name:"Club de Pádel Las Palmeras", emoji:"🎾", color:"#9e9d24", lat:28.294701, lng:-16.377595,
     desc:{ es:"Club de pádel en Güímar, con 5 pistas al aire libre. Reserve la pista con antelación y pregunte si alquilan el material." },
@@ -34350,8 +34363,9 @@ const DP_ZONA_LUGAR = {
     'puerto-mesa-del-mar puerto-pcruz-nautico puerto-radazul puerto-rcnt-santa-cruz',
     'puerto-santa-cruz punta-hidalgo raqueta-360-laguna raqueta-barrancosantos-santacruz',
     'raqueta-cdo-puerto raqueta-lasarenas-puerto raqueta-miramar-realejos',
-    'raqueta-tenier-santacruz raqueta-wurko-santacruz rcg-tenerife restaurante-drago',
-    'rocodromo-centroescalada-laguna rocodromo-racoon-santacruz roque-bodegas roques-garcia',
+    'raqueta-principes-realejos raqueta-tecnisur-laguna raqueta-tenier-santacruz',
+    'raqueta-wurko-santacruz rcg-tenerife restaurante-drago rocodromo-centroescalada-laguna',
+    'rocodromo-laroquita-laguna rocodromo-racoon-santacruz roque-bodegas roques-garcia',
     'ruta-anaga-taganana ruta-masca-playa ruta-pico-viejo sala-westerdahl san-marcos',
     'san-miguel-laguna san-miguel-santacruz sendero-afur-taganana sendero-bosque-enigmas',
     'sendero-guajara sendero-la-orotava sendero-pico-viejo sendero-pijaral',

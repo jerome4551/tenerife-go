@@ -1090,6 +1090,7 @@
  "calistenia-losroques-fasnia": {"desc": "Park do kalisteniki na świeżym powietrzu w Fasnia, z drążkami do ćwiczeń z ciężarem własnego ciała.", "cat": "Parki do kalisteniki · Fasnia"},
  "rocodromo-racoon-santacruz": {"desc": "Ścianka boulderowa w Santa Cruz: wspinaczka bez liny, nad materacami. Proszę zapytać w recepcji, czy można kupić wejście jednodniowe.", "cat": "Ścianka wspinaczkowa · Santa Cruz"},
  "rocodromo-centroescalada-laguna": {"desc": "Ścianka wspinaczkowa w La Laguna, z drogami do wspinaczki z liną i strefą boulderową. Proszę zapytać w recepcji, czy można kupić wejście jednodniowe.", "cat": "Ścianka wspinaczkowa · La Laguna"},
+ "rocodromo-laroquita-laguna": {"desc": "Ścianka wspinaczkowa w La Laguna, nastawiona na rodziny, dzieci i imprezy. Proszę wcześniej zapytać, czy można kupić wejście jednodniowe.", "cat": "Ścianka wspinaczkowa · La Laguna"},
  "natacion-acidalio-santacruz": {"desc": "Basen miejski w Santa Cruz, z niecką 50-metrową i drugą 25-metrową. Proszę zapytać o godziny pływania rekreacyjnego i o bilet jednorazowy.", "cat": "Basen miejski · Santa Cruz"},
  "natacion-anaza-santacruz": {"desc": "Basen miejski w Santa Cruz. Proszę zapytać o godziny pływania rekreacyjnego i o bilet jednorazowy.", "cat": "Basen miejski · Santa Cruz"},
  "natacion-ofra-santacruz": {"desc": "Basen w kompleksie sportowym Cabildo w Santa Cruz, z kursami pływania. Proszę zapytać o godziny pływania rekreacyjnego i o bilet jednorazowy.", "cat": "Basen Cabildo · Santa Cruz"},
@@ -1110,8 +1111,10 @@
  "raqueta-barrancosantos-santacruz": {"desc": "Miejskie centrum sportowe w Santa Cruz, z 5 kortami do padla, w tym 3 zadaszonymi. Proszę zarezerwować kort z wyprzedzeniem i zapytać o wypożyczenie sprzętu.", "cat": "Centrum sportowe · Santa Cruz"},
  "raqueta-tenier-santacruz": {"desc": "Szkoła i klub tenisowy w Santa Cruz, z 5 kortami ziemnymi. Proszę zarezerwować kort z wyprzedzeniem i zapytać o wypożyczenie sprzętu.", "cat": "Szkoła tenisa · Santa Cruz"},
  "raqueta-360-laguna": {"desc": "Klub padlowy w La Laguna, z 6 krytymi kortami ze szklanymi ścianami. Proszę zarezerwować kort z wyprzedzeniem i zapytać o wypożyczenie sprzętu.", "cat": "Klub padlowy · La Laguna"},
+ "raqueta-tecnisur-laguna": {"desc": "Klub padlowy w La Laguna, z 6 krytymi kortami. Proszę zarezerwować kort z wyprzedzeniem i zapytać o wypożyczenie sprzętu.", "cat": "Klub padlowy · La Laguna"},
  "raqueta-lasarenas-puerto": {"desc": "Klub padlowo-tenisowy w Puerto de la Cruz, z 3 kortami do padla i 2 do tenisa. Proszę zarezerwować kort z wyprzedzeniem i zapytać o wypożyczenie sprzętu.", "cat": "Klub padlowo-tenisowy · Puerto de la Cruz"},
  "raqueta-cdo-puerto": {"desc": "Klub tenisowo-padlowy w Puerto de la Cruz, z kortami na świeżym powietrzu. Proszę zarezerwować kort z wyprzedzeniem i zapytać o wypożyczenie sprzętu.", "cat": "Klub tenisowo-padlowy · Puerto de la Cruz"},
- "raqueta-miramar-realejos": {"desc": "Klub sportowy w Los Realejos, z 3 kortami do padla ze szklanymi ścianami. Proszę zarezerwować kort z wyprzedzeniem i zapytać o wypożyczenie sprzętu.", "cat": "Klub sportowy · Los Realejos"},
+ "raqueta-miramar-realejos": {"desc": "Klub sportowy w Los Realejos, z 3 kortami tenisowymi i 3 kortami do padla ze szklanymi ścianami. Proszę zarezerwować kort z wyprzedzeniem i zapytać o wypożyczenie sprzętu.", "cat": "Klub sportowy · Los Realejos"},
+ "raqueta-principes-realejos": {"desc": "Klub padlowy w Los Realejos, z 3 oświetlonymi kortami do gry także wieczorem. Proszę zarezerwować kort z wyprzedzeniem i zapytać o wypożyczenie sprzętu.", "cat": "Klub padlowy · Los Realejos"},
  "raqueta-laspalmeras-guimar": {"desc": "Klub padlowy w Güímar, z 5 kortami na świeżym powietrzu. Proszę zarezerwować kort z wyprzedzeniem i zapytać o wypożyczenie sprzętu.", "cat": "Klub padlowy · Güímar"}
 }

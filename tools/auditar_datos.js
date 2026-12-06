@@ -255,8 +255,11 @@ console.log('\n=== lugares ===');
    (Jérôme: «Fuera»). En la capa, dieciséis piscinas.
    1107 -> 1115 el 5 de diciembre de 2026: el bloque 6i (nota 107), pádel, tenis y squash del área
    metropolitana, del norte y del este: la categoría «Pádel, tenis y squash» y ocho clubes (tres en Santa
-   Cruz, uno en La Laguna, dos en Puerto de la Cruz, uno en Los Realejos y uno en Güímar). */
-debe('lugares', PLACES.length, PLACES.length === 1115);
+   Cruz, uno en La Laguna, dos en Puerto de la Cruz, uno en Los Realejos y uno en Güímar).
+   1115 -> 1118 el 6 de diciembre de 2026: el resto del bloque 6i (nota 110): Tecnisur (La Laguna) y el Club
+   de Pádel Los Príncipes (Los Realejos), en «Pádel, tenis y squash», y La Roquita (La Laguna), en
+   «Escalada», los tres con el marcador de Jerome. */
+debe('lugares', PLACES.length, PLACES.length === 1118);
 /* Y el resumen de arriba de AUDITORIA-FINAL.md («# 1 · Qué hay»): decia 787
    con 980 en el mapa (17 de octubre de 2026). Ahora se coteja aqui. */
 {

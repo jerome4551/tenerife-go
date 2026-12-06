@@ -1110,8 +1110,11 @@
  "raqueta-barrancosantos-santacruz": {"desc": "Municipal sports centre in Santa Cruz, with 5 padel courts, 3 of them covered. Book a court in advance and ask whether equipment can be hired.", "cat": "Sports centre · Santa Cruz"},
  "raqueta-tenier-santacruz": {"desc": "Tennis school and club in Santa Cruz, with 5 clay courts. Book a court in advance and ask whether equipment can be hired.", "cat": "Tennis school · Santa Cruz"},
  "raqueta-360-laguna": {"desc": "Padel club in La Laguna, with 6 indoor glass-walled courts. Book a court in advance and ask whether equipment can be hired.", "cat": "Padel club · La Laguna"},
+ "raqueta-tecnisur-laguna": {"desc": "Padel club in La Laguna, with 6 indoor courts. Book a court in advance and ask whether equipment can be hired.", "cat": "Padel club · La Laguna"},
  "raqueta-lasarenas-puerto": {"desc": "Padel and tennis club in Puerto de la Cruz, with 3 padel courts and 2 tennis courts. Book a court in advance and ask whether equipment can be hired.", "cat": "Padel and tennis club · Puerto de la Cruz"},
  "raqueta-cdo-puerto": {"desc": "Tennis and padel club in Puerto de la Cruz, with outdoor courts. Book a court in advance and ask whether equipment can be hired.", "cat": "Tennis and padel club · Puerto de la Cruz"},
- "raqueta-miramar-realejos": {"desc": "Sports club in Los Realejos, with 3 glass-walled padel courts. Book a court in advance and ask whether equipment can be hired.", "cat": "Sports club · Los Realejos"},
- "raqueta-laspalmeras-guimar": {"desc": "Padel club in Güímar, with 5 outdoor courts. Book a court in advance and ask whether equipment can be hired.", "cat": "Padel club · Güímar"}
+ "raqueta-miramar-realejos": {"desc": "Sports club in Los Realejos, with 3 tennis courts and 3 glass-walled padel courts. Book a court in advance and ask whether equipment can be hired.", "cat": "Sports club · Los Realejos"},
+ "raqueta-principes-realejos": {"desc": "Padel club in Los Realejos, with 3 floodlit courts for playing after dark. Book a court in advance and ask whether equipment can be hired.", "cat": "Padel club · Los Realejos"},
+ "raqueta-laspalmeras-guimar": {"desc": "Padel club in Güímar, with 5 outdoor courts. Book a court in advance and ask whether equipment can be hired.", "cat": "Padel club · Güímar"},
+ "rocodromo-laroquita-laguna": {"desc": "Climbing gym in La Laguna, aimed at families, children and events. Ask before you go whether a day pass is available.", "cat": "Climbing gym · La Laguna"}
 }
