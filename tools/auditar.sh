@@ -73,6 +73,10 @@ control auditar_datos.js node tools/auditar_datos.js
 control probar_retirados.js node tools/probar_retirados.js
 echo; echo "════════ seguridad y codificacion ════════"
 control auditar_seguridad.py python3 tools/auditar_seguridad.py
+# Los robots de .github/workflows/ (6 de diciembre de 2026; auditoria del 4-12, B1): en el flujo del semaforo,
+# «npm install» corria en el paso que lleva la service_role de Supabase y la VAPID privada, y nada leia los flujos.
+# Ningun paso con secretos instala; web-push, de package-lock.json, con «npm ci --ignore-scripts». Sin red.
+control auditar_flujos.py python3 tools/auditar_flujos.py
 echo; echo "════════ regresion XSS ════════"
 control auditar_xss.js node tools/auditar_xss.js "$PUERTO"
 echo; echo "════════ service worker · mapa sin conexion ════════"

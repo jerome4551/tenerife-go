@@ -109,7 +109,35 @@ jobs:
           echo "::error::No se pudo apuntar el aviso del semaforo: no se envia"
           exit 1
 
+      # Hay algo que enviar? Lo dice el fichero que dejo --semaforo-decidir, que
+      # el paso de arriba borra si no pudo apuntarlo en el repo. En un paso
+      # propio, para que instalar y enviar sean dos pasos y no uno.
+      - name: Hay aviso que enviar?
+        id: aviso
+        run: |
+          if [ -s "$RUNNER_TEMP/aviso-semaforo.json" ]; then
+            echo "hay=si" >> "$GITHUB_OUTPUT"
+          else
+            echo "Nada que avisar"
+            echo "hay=no" >> "$GITHUB_OUTPUT"
+          fi
+
+      # SIN SECRETOS, A PROPOSITO (6 de diciembre de 2026; auditoria del 4-12,
+      # B1). «npm install web-push@3.6.7» iba dentro del paso de enviar, con la
+      # service_role de Supabase y la VAPID privada en el entorno: lo que un
+      # paquete ejecutara al instalarse las tenia a mano. Y solo web-push iba
+      # fijo: las 16 dependencias que trae debajo, no. Ahora:
+      #   · se instala aqui, en un paso que no lleva ningun secreto;
+      #   · «npm ci» pone lo que dice package-lock.json, cada paquete en su
+      #     version exacta y con su huella, y para si no cuadra;
+      #   · --ignore-scripts: ningun paquete ejecuta nada al instalarse.
+      # No juntarlo con el paso de enviar (lo vigila tools/auditar_flujos.py).
+      - name: Instalar web-push
+        if: steps.aviso.outputs.hay == 'si'
+        run: npm ci --ignore-scripts --no-audit --no-fund
+
       - name: Enviar el aviso
+        if: steps.aviso.outputs.hay == 'si'
         env:
           SUPABASE_URL:         ${{ secrets.SUPABASE_URL }}
           SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
@@ -117,10 +145,4 @@ jobs:
           VAPID_PRIVATE:        ${{ secrets.VAPID_PRIVATE }}
           VAPID_SUBJECT:        'mailto:tenerife.go.app@gmail.com'
           APP_URL:              'https://tenerifego.app/'
-        run: |
-          if [ ! -s "$RUNNER_TEMP/aviso-semaforo.json" ]; then
-            echo "Nada que avisar"
-            exit 0
-          fi
-          npm install --no-audit --no-fund web-push@3.6.7
-          node enviar-notificacion.js --semaforo-enviar "$RUNNER_TEMP/aviso-semaforo.json"
+        run: node enviar-notificacion.js --semaforo-enviar "$RUNNER_TEMP/aviso-semaforo.json"

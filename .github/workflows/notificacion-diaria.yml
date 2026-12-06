@@ -90,11 +90,18 @@ jobs:
         with:
           node-version: '20'
 
-      # Version exacta, no el rango "@3": el job corre con las claves VAPID
-      # y la service_role de Supabase en el entorno, asi que una release
-      # nueva de web-push entraria sola con acceso a esos secretos.
+      # web-push Y LO QUE TRAE DEBAJO, CADA PAQUETE EN SU VERSION EXACTA (6 de
+      # diciembre de 2026; auditoria del 4-12, B1). El paso de enviar lleva las
+      # claves VAPID y la service_role de Supabase en el entorno, y lo que se
+      # instala aqui corre en el. Con «npm install web-push@3.6.7» iba fijo
+      # web-push, pero no sus 16 dependencias: una release nueva de cualquiera
+      # de ellas entraba sola con acceso a esos secretos. «npm ci» pone lo que
+      # dice package-lock.json, con la huella de cada paquete, y para si no
+      # cuadra; --ignore-scripts, que ningun paquete ejecute nada al
+      # instalarse. Este paso va SIN SECRETOS a proposito: no juntarlo con el
+      # de enviar (lo vigila tools/auditar_flujos.py).
       - name: Instalar web-push
-        run: npm install --no-audit --no-fund web-push@3.6.7
+        run: npm ci --ignore-scripts --no-audit --no-fund
 
       - name: Enviar notificaciones
         env:

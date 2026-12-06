@@ -1,0 +1,10 @@
+{
+  "name": "tenerife-go-avisos",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Lo que necesita enviar-notificacion.js para enviar los avisos desde GitHub Actions: web-push, en su version exacta. Se instala con «npm ci --ignore-scripts», que pone lo que dice package-lock.json y nada mas. La app no usa nada de esto.",
+  "license": "UNLICENSED",
+  "dependencies": {
+    "web-push": "3.6.7"
+  }
+}

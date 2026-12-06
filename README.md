@@ -43,6 +43,7 @@ Publicada en GitHub Pages, en su dominio: <https://tenerifego.app/> (desde el
 | `vendor/` | Leaflet 1.9.4 y Leaflet.markercluster 1.5.3, alojados aquí en vez de en un CDN; las dos librerías del mapa sin conexión (`pmtiles.js` y `protomaps-leaflet.js`), las tipografías, Astronomy Engine (MIT), el motor de cálculo del panel del cielo, y satellite.js 7.1.0 (MIT), el SGP4 de los pasos de los satélites, compilado desde su fuente por `tools/satelites_construir.js` (se pide solo al abrir el panel). |
 | `supabase/*.sql` | Las tablas y sus políticas de seguridad, para poder recrear el proyecto. |
 | `.github/workflows/` | Los robots: la notificación diaria, los avisos de AEMET, los precios de las gasolineras, el mapa y los elementos orbitales de los satélites (`satelites.yml`, dos veces al día); y los cuatro del panel de emergencias: los terremotos del IGN cerca de Tenerife (`sismos-ign.yml`, cada hora), el semáforo del boletín semanal de INVOLCAN (`semaforo-involcan.yml`, cuatro veces al día), las alertas del Gobierno de Canarias (`alertas-canarias.yml`, cada hora) y el vigía de las páginas oficiales del panel (`vigia-sos.yml`, los lunes). Y el vigía de TITSA (`vigia-titsa.yml`, el día 22 de cada mes), que mira el GTFS oficial de las guaguas y avisa con una incidencia. Y dos que no son robots: «Generar relieve 3D» (`generar-relieve.yml`), que se lanza a mano y hace el relieve de «La isla en 3D», y `app-store.yml`: se lanza a mano y compila, firma y sube la app a TestFlight y su ficha a App Store Connect en una máquina macOS de GitHub (la App Store sin Mac). Y `comprobar-dominio.yml`, que tampoco es un robot: se lanza a mano y mira desde fuera que la web responde bien en su dominio (`tenerifego.app`). |
+| `package.json` y `package-lock.json` | Lo que `enviar-notificacion.js` necesita para enviar: `web-push`, en su versión exacta, y los paquetes que trae debajo, cada uno con su versión y su huella. Los dos robots que envían lo instalan con `npm ci --ignore-scripts`, en un paso que no lleva ningún secreto (lo vigila `tools/auditar_flujos.py`). La app no usa nada de esto. |
 | `tools/` | Los controles y las herramientas; `bash tools/auditar.sh` los pasa todos. Entre ellos, `verificar_red.js` (la red de guaguas), `extract_js.py`, `gtfs_red.py` y `auditar_readme.js`, que coteja las cifras de este fichero. |
 | `app/` | La misma aplicación para la App Store: el proyecto de Capacitor (`capacitor.config.json`, `package.json`), las plantillas de iOS (permisos en los once idiomas, manifiesto de privacidad, icono, arranque y, desde el 1 de diciembre de 2026, el código nativo de la ruta del «Pase de viaje» con la pantalla apagada, `ios/plantillas/nativo/`) y `LEEME.md`. `tools/app_preparar.js` monta `app/www/` desde la raíz; `datos/app-store/ficha.json` es la ficha de la tienda en los once idiomas. Los pasos, en `LANZAMIENTO-APP-STORE.md`. |
 | `AUDITORIA-FINAL.md` | Estado del proyecto, auditoría, lo que falta y las trampas conocidas. |
@@ -679,7 +680,10 @@ Si falta el paso 3 no se ve nada: el navegador enseña su propio mensaje
 genérico y Chrome puede acabar cancelando la suscripción.
 
 Las claves privadas —VAPID y `service_role`— viven **solo en GitHub
-Secrets**. Nunca en el repositorio.
+Secrets**. Nunca en el repositorio. Y el paso del robot que las lleva no
+instala nada: `web-push` se instala antes, en un paso sin secretos, con
+`npm ci --ignore-scripts`, que pone lo que dice `package-lock.json` y nada
+más, sin dejar que ningún paquete ejecute nada al instalarse.
 
 ---
 

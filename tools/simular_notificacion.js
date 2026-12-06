@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /* simular_notificacion.js — probar la notificacion diaria sin enviar nada.
  *
- *     npm install web-push@3.6.7
+ *     npm ci --ignore-scripts          (web-push, lo que dice package-lock.json)
  *     node tools/simular_notificacion.js "2026-09-08T13:47:30Z" "2026-08-28"
  *
  *   1er argumento: la hora UTC que se le hace creer al guion.

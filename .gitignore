@@ -1,6 +1,10 @@
 chk/
 __pycache__/
 
+# lo que «npm ci» instala en la raiz para enviar-notificacion.js (package.json y
+# package-lock.json, 6 de diciembre de 2026): se instala en cada ejecucion del flujo
+/node_modules/
+
 # volcado de trabajo de tools/lugares_idioma.js: sale de index.html
 idiomas/es-lugares*.json
 
