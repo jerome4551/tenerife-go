@@ -1,0 +1,147 @@
+{
+ "_": "Rumano (ro) del pádel, el tenis y el squash del sur y del noroeste (bloque 6j de «Su deporte», nota 113): los clubes de Adeje, Arona, San Miguel de Abona e Icod de los Vinos, en la capa «Pádel, tenis y squash», al final de places[]. Cada texto lleva el castellano que traduce. Lo monta tools/lugares_traduccion.js en idiomas/ro.json cuando todos los trozos casen con index.html.",
+ "idioma": "ro",
+ "fichero": "idiomas/ro.json",
+ "filas": [
+  {
+   "tabla": "places",
+   "clave": "raqueta-tenisur-adeje.desc",
+   "es": "Centro deportivo en Adeje, con pistas de tenis, de pádel y de squash. Reserve la pista con antelación y pregunte si alquilan el material.",
+   "forma": "texto",
+   "ro": "Centru sportiv în Adeje, cu terenuri de tenis, padel și squash. Rezervați terenul din timp și întrebați dacă se poate închiria echipament."
+  },
+  {
+   "tabla": "places",
+   "clave": "raqueta-tenisur-adeje.cat",
+   "es": "Centro deportivo · Adeje",
+   "forma": "texto",
+   "ro": "Centru sportiv · Adeje"
+  },
+  {
+   "tabla": "places",
+   "clave": "raqueta-miraverde-adeje.desc",
+   "es": "Club de tenis en Adeje. Reserve la pista con antelación y pregunte si alquilan el material.",
+   "forma": "texto",
+   "ro": "Club de tenis în Adeje. Rezervați terenul din timp și întrebați dacă se poate închiria echipament."
+  },
+  {
+   "tabla": "places",
+   "clave": "raqueta-miraverde-adeje.cat",
+   "es": "Club de tenis · Adeje",
+   "forma": "texto",
+   "ro": "Club de tenis · Adeje"
+  },
+  {
+   "tabla": "places",
+   "clave": "raqueta-toppadel-adeje.desc",
+   "es": "Club de pádel en Adeje, con 4 pistas de cristal, en el Tenerife Top Training (T3). Se entra por la parte de abajo del centro. Reserve la pista con antelación y pregunte si alquilan el material.",
+   "forma": "texto",
+   "ro": "Club de padel în Adeje, cu 4 terenuri cu pereți de sticlă, la Tenerife Top Training (T3). Intrarea este prin partea de jos a centrului. Rezervați terenul din timp și întrebați dacă se poate închiria echipament."
+  },
+  {
+   "tabla": "places",
+   "clave": "raqueta-toppadel-adeje.cat",
+   "es": "Club de pádel · Adeje",
+   "forma": "texto",
+   "ro": "Club de padel · Adeje"
+  },
+  {
+   "tabla": "places",
+   "clave": "raqueta-greenpadel-arona.desc",
+   "es": "Club de pádel en Arona, con 4 pistas al aire libre, iluminadas para jugar de noche. Reserve la pista con antelación y pregunte si alquilan el material.",
+   "forma": "texto",
+   "ro": "Club de padel în Arona, cu 4 terenuri în aer liber, iluminate pentru a juca și seara. Rezervați terenul din timp și întrebați dacă se poate închiria echipament."
+  },
+  {
+   "tabla": "places",
+   "clave": "raqueta-greenpadel-arona.cat",
+   "es": "Club de pádel · Arona",
+   "forma": "texto",
+   "ro": "Club de padel · Arona"
+  },
+  {
+   "tabla": "places",
+   "clave": "raqueta-laflorida-arona.desc",
+   "es": "Club de pádel en Arona, con 4 pistas panorámicas al aire libre. Reserve la pista con antelación y pregunte si alquilan el material.",
+   "forma": "texto",
+   "ro": "Club de padel în Arona, cu 4 terenuri panoramice în aer liber. Rezervați terenul din timp și întrebați dacă se poate închiria echipament."
+  },
+  {
+   "tabla": "places",
+   "clave": "raqueta-laflorida-arona.cat",
+   "es": "Club de pádel · Arona",
+   "forma": "texto",
+   "ro": "Club de padel · Arona"
+  },
+  {
+   "tabla": "places",
+   "clave": "raqueta-happydays-arona.desc",
+   "es": "Club de tenis en Arona, con 3 pistas de césped artificial. Reserve la pista con antelación y pregunte si alquilan el material.",
+   "forma": "texto",
+   "ro": "Club de tenis în Arona, cu 3 terenuri cu gazon artificial. Rezervați terenul din timp și întrebați dacă se poate închiria echipament."
+  },
+  {
+   "tabla": "places",
+   "clave": "raqueta-happydays-arona.cat",
+   "es": "Club de tenis · Arona",
+   "forma": "texto",
+   "ro": "Club de tenis · Arona"
+  },
+  {
+   "tabla": "places",
+   "clave": "raqueta-sanmiguel-sanmiguel.desc",
+   "es": "Club de pádel en San Miguel de Abona, con 7 pistas de cristal al aire libre. Reserve la pista con antelación y pregunte si alquilan el material.",
+   "forma": "texto",
+   "ro": "Club de padel în San Miguel de Abona, cu 7 terenuri cu pereți de sticlă în aer liber. Rezervați terenul din timp și întrebați dacă se poate închiria echipament."
+  },
+  {
+   "tabla": "places",
+   "clave": "raqueta-sanmiguel-sanmiguel.cat",
+   "es": "Club de pádel · San Miguel de Abona",
+   "forma": "texto",
+   "ro": "Club de padel · San Miguel de Abona"
+  },
+  {
+   "tabla": "places",
+   "clave": "raqueta-chafiras-sanmiguel.desc",
+   "es": "Club de pádel en San Miguel de Abona, con 3 pistas panorámicas cubiertas. Reserve la pista con antelación y pregunte si alquilan el material.",
+   "forma": "texto",
+   "ro": "Club de padel în San Miguel de Abona, cu 3 terenuri panoramice acoperite. Rezervați terenul din timp și întrebați dacă se poate închiria echipament."
+  },
+  {
+   "tabla": "places",
+   "clave": "raqueta-chafiras-sanmiguel.cat",
+   "es": "Club de pádel · San Miguel de Abona",
+   "forma": "texto",
+   "ro": "Club de padel · San Miguel de Abona"
+  },
+  {
+   "tabla": "places",
+   "clave": "raqueta-camel-sanmiguel.desc",
+   "es": "Club de pádel en San Miguel de Abona, con 5 pistas cubiertas. Reserve la pista con antelación y pregunte si alquilan el material.",
+   "forma": "texto",
+   "ro": "Club de padel în San Miguel de Abona, cu 5 terenuri acoperite. Rezervați terenul din timp și întrebați dacă se poate închiria echipament."
+  },
+  {
+   "tabla": "places",
+   "clave": "raqueta-camel-sanmiguel.cat",
+   "es": "Club de pádel · San Miguel de Abona",
+   "forma": "texto",
+   "ro": "Club de padel · San Miguel de Abona"
+  },
+  {
+   "tabla": "places",
+   "clave": "raqueta-northpadel-icod.desc",
+   "es": "Club de pádel en Icod de los Vinos. Reserve la pista con antelación y pregunte si alquilan el material.",
+   "forma": "texto",
+   "ro": "Club de padel în Icod de los Vinos. Rezervați terenul din timp și întrebați dacă se poate închiria echipament."
+  },
+  {
+   "tabla": "places",
+   "clave": "raqueta-northpadel-icod.cat",
+   "es": "Club de pádel · Icod de los Vinos",
+   "forma": "texto",
+   "ro": "Club de padel · Icod de los Vinos"
+  }
+ ]
+}

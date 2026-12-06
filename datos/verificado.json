@@ -1330,6 +1330,46 @@
   "rocodromo-laroquita-laguna": {
    "fecha": "2026-12-05",
    "fuente": "Marcador de Jerome en Google Maps, captura del 05-12-2026 (28.4938765, -16.3114652; «Cerca de Real Santuario del Santísimo Cristo de La Laguna»; «Dirección cercana: Rocódromo La Roquita, Cam. la Rúa, 16, 38201 La Laguna»); no está en OpenStreetMap ni en el fichero del Cabildo; en las teselas de OpenStreetMap de la app (mapa/tenerife-osm.pmtiles), a 6 m del Camino La Rúa. Segunda fuente: canariasclimb.com («Rocódromos de Tenerife», actualizada el 29-06-2026: el «Rocódromo La roquita», en La Laguna, en el camino la Rúa, entre los rocódromos privados, orientado a familias, niños y eventos); y la ficha de Infoisinfo, que lo pone en el Camino La Rúa, 16; leídas el 05-12-2026"
+  },
+  "raqueta-tenisur-adeje": {
+   "fecha": "2026-12-06",
+   "fuente": "OpenStreetMap, el extracto de Geofabrik con datos del 26-09-2026 (datos/osm-geofabrik/osm/osm_pois_tenerife.json; ODbL): «Centro Deportivo Tenisur», node/1452242213, sports_centre (28.077816, -16.727811); el fichero «Centros deportivos y de ocio en Tenerife» de los datos abiertos del Cabildo (CC BY; datos/cabildo/centros-deportivos-y-de-ocio-en-tenerife.csv) lo pone a 26 m («Centro Deportivo Tenisur», avenida Austria, 9, San Eugenio Alto; 28.07804438, -16.72774262; dado de alta el 05-07-2016; su web, centrodeportivotenisur.com, no se ha podido leer); en las teselas de OpenStreetMap de la app (mapa/tenerife-osm.pmtiles), tres pistas del tamaño de una de tenis, a 8, 19 y 20 m de la fila del fichero. Segunda fuente: el Ayuntamiento de Adeje (adeje.es, sus clubes deportivos: en squash, el «C.D. Juan Dámaso Sport Center (TENISUR)»; y su guía de empresas, empresas.adeje.es: «Centro Deportivo Tenisur», avenida Austria, 9, Costa Adeje-San Eugenio) y padeldir.com («Tenisur», avenida Austria, 9, con sus pistas de pádel); leídos el 06-12-2026"
+  },
+  "raqueta-miraverde-adeje": {
+   "fecha": "2026-12-06",
+   "fuente": "el fichero «Centros deportivos y de ocio en Tenerife» de los datos abiertos del Cabildo (CC BY; datos/cabildo/centros-deportivos-y-de-ocio-en-tenerife.csv): «Tenis Club Miraverde», calle El Laurel, 6, Miraverde (28.09170567, -16.72655178; dado de alta el 09-05-2016); OpenStreetMap, el extracto de Geofabrik con datos del 26-09-2026 (datos/osm-geofabrik/osm/osm_pois_tenerife.json; ODbL) tiene a 30 m «Tennisplatz» (node/7154144753, como restaurante); en las teselas de OpenStreetMap de la app (mapa/tenerife-osm.pmtiles), tres pistas del tamaño de una de tenis a menos de 31 m (y otra, de 40 × 20 m, a 47 m). Segunda fuente: la guía de empresas del Ayuntamiento de Adeje (empresas.adeje.es: «Club de Tenis Miraverde», calle Laurel (El), 6, Miraverde, Fañabé); leídos el 06-12-2026"
+  },
+  "raqueta-toppadel-adeje": {
+   "fecha": "2026-12-06",
+   "fuente": "Marcador de Jerome en Google Maps, captura del 06-12-2026 (28.1043207, -16.7516013; el «Cerca de…» nombra un negocio y no se copia; «Dirección cercana: Top Padel Adeje, Tenerife Top Training T3 ( al lado de la rotonda, Av. de los Acantatilados s/n. La Caleta ,Adeje La entrada a Top Padel Adeje es por la parte, baja del Centro, 38679 Adeje, Santa Cruz de Tenerife» (así, en la captura)); no está en OpenStreetMap ni en el fichero del Cabildo; en las teselas de OpenStreetMap de la app (mapa/tenerife-osm.pmtiles), a 12 m de la avenida de los Acantilados. Segunda fuente: su página de reservas en Playtomic (playtomic.com/clubs/top-padel-adeje: «Top Pádel Adeje», avenida de los Acantilados, s/n, La Caleta, con la entrada por la parte de abajo del centro Tenerife Top Training; cuatro pistas de pádel de cristal al aire libre) y la del Tenerife Top Training (tenerifetoptraining.com: «4 crystal padel courts»); leídas el 06-12-2026"
+  },
+  "raqueta-greenpadel-arona": {
+   "fecha": "2026-12-06",
+   "fuente": "OpenStreetMap, el extracto de Geofabrik con datos del 26-09-2026 (datos/osm-geofabrik/osm/osm_pois_tenerife.json; ODbL): «Green Padel», node/9137049918, fitness_centre (28.058639, -16.698960). Segunda fuente: su página de reservas en Playtomic (playtomic.com/clubs/green-padel: «Green Padel», urbanización Colinas de Guaza, 6, Los Cristianos, con cuatro pistas de pádel al aire libre e iluminación para jugar de noche); leídos el 06-12-2026"
+  },
+  "raqueta-laflorida-arona": {
+   "fecha": "2026-12-06",
+   "fuente": "el fichero «Centros deportivos y de ocio en Tenerife» de los datos abiertos del Cabildo (CC BY; datos/cabildo/centros-deportivos-y-de-ocio-en-tenerife.csv): «Club de Tenis La Florida», carretera general TF-28 Sur, 1, Valle San Lorenzo-La Florida (28.08550767, -16.66856802; dado de alta el 09-05-2016); en las teselas de OpenStreetMap de la app (mapa/tenerife-osm.pmtiles), a 40 m de las pistas. Segunda fuente: su página de reservas en Playtomic (playtomic.com/clubs/club-de-padel-la-florida: «Club de Pádel La Florida», calle Tamargada, 105, Arona, con cuatro pistas de pádel panorámicas al aire libre, y pickleball); leídos el 06-12-2026"
+  },
+  "raqueta-happydays-arona": {
+   "fecha": "2026-12-06",
+   "fuente": "OpenStreetMap, el extracto de Geofabrik con datos del 26-09-2026 (datos/osm-geofabrik/osm/osm_pois_tenerife.json; ODbL): «Happy Days Tennis», area/110955704, pitch (28.014017, -16.649948, el centro). Segunda fuente: su página de reservas en Playtomic (playtomic.com/clubs/happy-days: «Happy Days», calle Otero, 4, Arona, tenis) y livetheworld.com (sus tres pistas de tenis de césped artificial); leídos el 06-12-2026"
+  },
+  "raqueta-sanmiguel-sanmiguel": {
+   "fecha": "2026-12-06",
+   "fuente": "el fichero «Centros deportivos y de ocio en Tenerife» de los datos abiertos del Cabildo (CC BY; datos/cabildo/centros-deportivos-y-de-ocio-en-tenerife.csv): «Club de Padel San Miguel», avenida Lucio Díaz Flores Feo, 45, Z. I. Llano del Camello (28.05534365, -16.61731248; dado de alta el 15-02-2017; su web, clubdepadelsanmiguel.com); en las teselas de OpenStreetMap de la app (mapa/tenerife-osm.pmtiles), a 5 m de las pistas. Segunda fuente: su página de reservas en Playtomic (playtomic.com/clubs/club-de-padel-san-miguel: «Club De Pádel San Miguel», avenida Lucio Díaz Flores Feo, s/n, con siete pistas de pádel de cristal al aire libre); leídos el 06-12-2026"
+  },
+  "raqueta-chafiras-sanmiguel": {
+   "fecha": "2026-12-06",
+   "fuente": "Marcador de Jerome en Google Maps, captura del 06-12-2026 (28.0540853, -16.6088001; el «Cerca de…» nombra un negocio y no se copia; «Dirección cercana: INDOOR CHAFIRAS CLUB DE PADEL, C. Arujo, 16, 38639, Santa Cruz de Tenerife»); no está en OpenStreetMap ni en el fichero del Cabildo; en las teselas de OpenStreetMap de la app (mapa/tenerife-osm.pmtiles), dentro de un edificio, a 25 m de la calle Arujo. Segunda fuente: su página de reservas en Playtomic (playtomic.com/clubs/indoor-chafiras: «INDOOR CHAFIRAS», calle Arujo, 16, Las Chafiras, con tres pistas de pádel panorámicas cubiertas); leída el 06-12-2026"
+  },
+  "raqueta-camel-sanmiguel": {
+   "fecha": "2026-12-06",
+   "fuente": "Marcador de Jerome en Google Maps, captura del 06-12-2026 (28.0527385, -16.6152995; el «Cerca de…» nombra un negocio y no se copia; «Dirección cercana: Camel Padel Indoor, C. la Isa, 38, 38639 Llano del Camello, Santa Cruz de Tenerife»); no está en OpenStreetMap ni en el fichero del Cabildo; en las teselas de OpenStreetMap de la app (mapa/tenerife-osm.pmtiles), a 16 m de la calle La Isa. Segunda fuente: su página de reservas en Playtomic (playtomic.com/clubs/camel-padel-indoor: «CAMEL PADEL INDOOR», calle La Isa, 38, 38639, con cinco pistas de pádel cubiertas, clases y escuela de pádel); leída el 06-12-2026"
+  },
+  "raqueta-northpadel-icod": {
+   "fecha": "2026-12-06",
+   "fuente": "OpenStreetMap, el extracto de Geofabrik con datos del 26-09-2026 (datos/osm-geofabrik/osm/osm_pois_tenerife.json; ODbL): «North Padel Club», node/13947773501, sports_centre (28.368117, -16.702758). Sin segunda fuente: no está en el fichero del Cabildo ni en Playtomic (la página «north-padel-club» de Playtomic es de un club de Toronto). Entra con una sola fuente porque lo decidió Jerome (06-12-2026, 13:47, «North Padel Club»); leído el 06-12-2026"
   }
  },
  "areas": {

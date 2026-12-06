@@ -425,7 +425,10 @@ const IGUAL_OK = {
   /* y el rumano (el interruptor del rumano, 2026): karting, zoo y skatepark son palabras rumanas;
      guachinche no tiene otra (el glosario del rumano: invariable); y el club y «Street Workout», como
      los otros idiomas, se quedan como se llaman (bloques 5 y 6 del rumano) */
-  ro: ['Guachinche', 'Karting', 'Zoo', 'Skatepark', 'Street Workout', 'Real Club Náutico']
+  ro: ['Guachinche', 'Karting', 'Zoo', 'Skatepark', 'Street Workout', 'Real Club Náutico',
+       /* la categoría de los clubes de tenis: el rumano dice «Club de tenis», como el castellano (el 6j,
+          nota 113) */
+       'Club de tenis']
 };
 /* «MTB Anaga» (17 de octubre de 2026). La etiqueta de la ruta MTB de Cruz
    del Carmen era «MTB Anaga · Cruz del Carmen · ★ Top Tenerife»; la 1.5 de

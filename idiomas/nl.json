@@ -1116,5 +1116,15 @@
  "raqueta-miramar-realejos": {"desc": "Sportclub in Los Realejos, met 3 tennisbanen en 3 glazen padelbanen. Reserveer de baan op tijd en vraag of u materiaal kunt huren.", "cat": "Sportclub · Los Realejos"},
  "raqueta-principes-realejos": {"desc": "Padelclub in Los Realejos, met 3 verlichte banen om ook 's avonds te spelen. Reserveer de baan op tijd en vraag of u materiaal kunt huren.", "cat": "Padelclub · Los Realejos"},
  "raqueta-laspalmeras-guimar": {"desc": "Padelclub in Güímar, met 5 buitenbanen. Reserveer de baan op tijd en vraag of u materiaal kunt huren.", "cat": "Padelclub · Güímar"},
- "rocodromo-laroquita-laguna": {"desc": "Klimhal in La Laguna, gericht op gezinnen, kinderen en evenementen. Vraag vooraf of een dagpas mogelijk is.", "cat": "Klimhal · La Laguna"}
+ "rocodromo-laroquita-laguna": {"desc": "Klimhal in La Laguna, gericht op gezinnen, kinderen en evenementen. Vraag vooraf of een dagpas mogelijk is.", "cat": "Klimhal · La Laguna"},
+ "raqueta-tenisur-adeje": {"desc": "Sportcentrum in Adeje, met tennis-, padel- en squashbanen. Reserveer de baan op tijd en vraag of u materiaal kunt huren.", "cat": "Sportcentrum · Adeje"},
+ "raqueta-miraverde-adeje": {"desc": "Tennisclub in Adeje. Reserveer de baan op tijd en vraag of u materiaal kunt huren.", "cat": "Tennisclub · Adeje"},
+ "raqueta-toppadel-adeje": {"desc": "Padelclub in Adeje, met 4 glazen banen, in Tenerife Top Training (T3). De ingang is aan de onderkant van het centrum. Reserveer de baan op tijd en vraag of u materiaal kunt huren.", "cat": "Padelclub · Adeje"},
+ "raqueta-greenpadel-arona": {"desc": "Padelclub in Arona, met 4 buitenbanen, verlicht om ook 's avonds te spelen. Reserveer de baan op tijd en vraag of u materiaal kunt huren.", "cat": "Padelclub · Arona"},
+ "raqueta-laflorida-arona": {"desc": "Padelclub in Arona, met 4 panoramische buitenbanen. Reserveer de baan op tijd en vraag of u materiaal kunt huren.", "cat": "Padelclub · Arona"},
+ "raqueta-happydays-arona": {"desc": "Tennisclub in Arona, met 3 kunstgrasbanen. Reserveer de baan op tijd en vraag of u materiaal kunt huren.", "cat": "Tennisclub · Arona"},
+ "raqueta-sanmiguel-sanmiguel": {"desc": "Padelclub in San Miguel de Abona, met 7 glazen buitenbanen. Reserveer de baan op tijd en vraag of u materiaal kunt huren.", "cat": "Padelclub · San Miguel de Abona"},
+ "raqueta-chafiras-sanmiguel": {"desc": "Padelclub in San Miguel de Abona, met 3 overdekte panoramische banen. Reserveer de baan op tijd en vraag of u materiaal kunt huren.", "cat": "Padelclub · San Miguel de Abona"},
+ "raqueta-camel-sanmiguel": {"desc": "Padelclub in San Miguel de Abona, met 5 overdekte banen. Reserveer de baan op tijd en vraag of u materiaal kunt huren.", "cat": "Padelclub · San Miguel de Abona"},
+ "raqueta-northpadel-icod": {"desc": "Padelclub in Icod de los Vinos. Reserveer de baan op tijd en vraag of u materiaal kunt huren.", "cat": "Padelclub · Icod de los Vinos"}
 }

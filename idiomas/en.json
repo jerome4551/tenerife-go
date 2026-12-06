@@ -1116,5 +1116,15 @@
  "raqueta-miramar-realejos": {"desc": "Sports club in Los Realejos, with 3 tennis courts and 3 glass-walled padel courts. Book a court in advance and ask whether equipment can be hired.", "cat": "Sports club · Los Realejos"},
  "raqueta-principes-realejos": {"desc": "Padel club in Los Realejos, with 3 floodlit courts for playing after dark. Book a court in advance and ask whether equipment can be hired.", "cat": "Padel club · Los Realejos"},
  "raqueta-laspalmeras-guimar": {"desc": "Padel club in Güímar, with 5 outdoor courts. Book a court in advance and ask whether equipment can be hired.", "cat": "Padel club · Güímar"},
- "rocodromo-laroquita-laguna": {"desc": "Climbing gym in La Laguna, aimed at families, children and events. Ask before you go whether a day pass is available.", "cat": "Climbing gym · La Laguna"}
+ "rocodromo-laroquita-laguna": {"desc": "Climbing gym in La Laguna, aimed at families, children and events. Ask before you go whether a day pass is available.", "cat": "Climbing gym · La Laguna"},
+ "raqueta-tenisur-adeje": {"desc": "Sports centre in Adeje, with tennis, padel and squash courts. Book a court in advance and ask whether equipment can be hired.", "cat": "Sports centre · Adeje"},
+ "raqueta-miraverde-adeje": {"desc": "Tennis club in Adeje. Book a court in advance and ask whether equipment can be hired.", "cat": "Tennis club · Adeje"},
+ "raqueta-toppadel-adeje": {"desc": "Padel club in Adeje, with 4 glass-walled courts, at Tenerife Top Training (T3). The entrance is on the lower side of the centre. Book a court in advance and ask whether equipment can be hired.", "cat": "Padel club · Adeje"},
+ "raqueta-greenpadel-arona": {"desc": "Padel club in Arona, with 4 outdoor courts, floodlit for playing after dark. Book a court in advance and ask whether equipment can be hired.", "cat": "Padel club · Arona"},
+ "raqueta-laflorida-arona": {"desc": "Padel club in Arona, with 4 outdoor panoramic courts. Book a court in advance and ask whether equipment can be hired.", "cat": "Padel club · Arona"},
+ "raqueta-happydays-arona": {"desc": "Tennis club in Arona, with 3 artificial grass courts. Book a court in advance and ask whether equipment can be hired.", "cat": "Tennis club · Arona"},
+ "raqueta-sanmiguel-sanmiguel": {"desc": "Padel club in San Miguel de Abona, with 7 outdoor glass-walled courts. Book a court in advance and ask whether equipment can be hired.", "cat": "Padel club · San Miguel de Abona"},
+ "raqueta-chafiras-sanmiguel": {"desc": "Padel club in San Miguel de Abona, with 3 indoor panoramic courts. Book a court in advance and ask whether equipment can be hired.", "cat": "Padel club · San Miguel de Abona"},
+ "raqueta-camel-sanmiguel": {"desc": "Padel club in San Miguel de Abona, with 5 indoor courts. Book a court in advance and ask whether equipment can be hired.", "cat": "Padel club · San Miguel de Abona"},
+ "raqueta-northpadel-icod": {"desc": "Padel club in Icod de los Vinos. Book a court in advance and ask whether equipment can be hired.", "cat": "Padel club · Icod de los Vinos"}
 }

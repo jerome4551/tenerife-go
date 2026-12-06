@@ -1116,5 +1116,15 @@
  "raqueta-miramar-realejos": {"desc": "Sportclub in Los Realejos mit 3 Tennisplätzen und 3 Padelplätzen mit Glaswänden. Reservieren Sie den Platz im Voraus und fragen Sie, ob man die Ausrüstung leihen kann.", "cat": "Sportclub · Los Realejos"},
  "raqueta-principes-realejos": {"desc": "Padelclub in Los Realejos mit 3 beleuchteten Plätzen, auf denen man auch abends spielen kann. Reservieren Sie den Platz im Voraus und fragen Sie, ob man die Ausrüstung leihen kann.", "cat": "Padelclub · Los Realejos"},
  "raqueta-laspalmeras-guimar": {"desc": "Padelclub in Güímar mit 5 Außenplätzen. Reservieren Sie den Platz im Voraus und fragen Sie, ob man die Ausrüstung leihen kann.", "cat": "Padelclub · Güímar"},
- "rocodromo-laroquita-laguna": {"desc": "Kletterhalle in La Laguna, ausgerichtet auf Familien, Kinder und Veranstaltungen. Fragen Sie vorher, ob es eine Tageskarte gibt.", "cat": "Kletterhalle · La Laguna"}
+ "rocodromo-laroquita-laguna": {"desc": "Kletterhalle in La Laguna, ausgerichtet auf Familien, Kinder und Veranstaltungen. Fragen Sie vorher, ob es eine Tageskarte gibt.", "cat": "Kletterhalle · La Laguna"},
+ "raqueta-tenisur-adeje": {"desc": "Sportzentrum in Adeje mit Tennis-, Padel- und Squashplätzen. Reservieren Sie den Platz im Voraus und fragen Sie, ob man die Ausrüstung leihen kann.", "cat": "Sportzentrum · Adeje"},
+ "raqueta-miraverde-adeje": {"desc": "Tennisclub in Adeje. Reservieren Sie den Platz im Voraus und fragen Sie, ob man die Ausrüstung leihen kann.", "cat": "Tennisclub · Adeje"},
+ "raqueta-toppadel-adeje": {"desc": "Padelclub in Adeje mit 4 Glasplätzen im Tenerife Top Training (T3). Der Eingang liegt im unteren Teil des Zentrums. Reservieren Sie den Platz im Voraus und fragen Sie, ob man die Ausrüstung leihen kann.", "cat": "Padelclub · Adeje"},
+ "raqueta-greenpadel-arona": {"desc": "Padelclub in Arona mit 4 Plätzen im Freien, beleuchtet, sodass man auch abends spielen kann. Reservieren Sie den Platz im Voraus und fragen Sie, ob man die Ausrüstung leihen kann.", "cat": "Padelclub · Arona"},
+ "raqueta-laflorida-arona": {"desc": "Padelclub in Arona mit 4 Panoramaplätzen im Freien. Reservieren Sie den Platz im Voraus und fragen Sie, ob man die Ausrüstung leihen kann.", "cat": "Padelclub · Arona"},
+ "raqueta-happydays-arona": {"desc": "Tennisclub in Arona mit 3 Kunstrasenplätzen. Reservieren Sie den Platz im Voraus und fragen Sie, ob man die Ausrüstung leihen kann.", "cat": "Tennisclub · Arona"},
+ "raqueta-sanmiguel-sanmiguel": {"desc": "Padelclub in San Miguel de Abona mit 7 Glasplätzen im Freien. Reservieren Sie den Platz im Voraus und fragen Sie, ob man die Ausrüstung leihen kann.", "cat": "Padelclub · San Miguel de Abona"},
+ "raqueta-chafiras-sanmiguel": {"desc": "Padelclub in San Miguel de Abona mit 3 Panoramaplätzen in der Halle. Reservieren Sie den Platz im Voraus und fragen Sie, ob man die Ausrüstung leihen kann.", "cat": "Padelclub · San Miguel de Abona"},
+ "raqueta-camel-sanmiguel": {"desc": "Padelclub in San Miguel de Abona mit 5 Plätzen in der Halle. Reservieren Sie den Platz im Voraus und fragen Sie, ob man die Ausrüstung leihen kann.", "cat": "Padelclub · San Miguel de Abona"},
+ "raqueta-northpadel-icod": {"desc": "Padelclub in Icod de los Vinos. Reservieren Sie den Platz im Voraus und fragen Sie, ob man die Ausrüstung leihen kann.", "cat": "Padelclub · Icod de los Vinos"}
 }

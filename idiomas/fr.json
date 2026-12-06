@@ -1116,5 +1116,15 @@
  "raqueta-miramar-realejos": {"desc": "Club sportif à Los Realejos, avec 3 courts de tennis et 3 courts de padel vitrés. Réservez le court à l'avance et demandez si l'on peut louer le matériel.", "cat": "Club sportif · Los Realejos"},
  "raqueta-principes-realejos": {"desc": "Club de padel à Los Realejos, avec 3 courts éclairés pour jouer le soir. Réservez le court à l'avance et demandez si l'on peut louer le matériel.", "cat": "Club de padel · Los Realejos"},
  "raqueta-laspalmeras-guimar": {"desc": "Club de padel à Güímar, avec 5 courts en plein air. Réservez le court à l'avance et demandez si l'on peut louer le matériel.", "cat": "Club de padel · Güímar"},
- "rocodromo-laroquita-laguna": {"desc": "Salle d'escalade à La Laguna, tournée vers les familles, les enfants et les événements. Demandez avant de venir si une entrée à la journée est possible.", "cat": "Salle d'escalade · La Laguna"}
+ "rocodromo-laroquita-laguna": {"desc": "Salle d'escalade à La Laguna, tournée vers les familles, les enfants et les événements. Demandez avant de venir si une entrée à la journée est possible.", "cat": "Salle d'escalade · La Laguna"},
+ "raqueta-tenisur-adeje": {"desc": "Centre sportif à Adeje, avec des courts de tennis, de padel et de squash. Réservez le court à l'avance et demandez si l'on peut louer le matériel.", "cat": "Centre sportif · Adeje"},
+ "raqueta-miraverde-adeje": {"desc": "Club de tennis à Adeje. Réservez le court à l'avance et demandez si l'on peut louer le matériel.", "cat": "Club de tennis · Adeje"},
+ "raqueta-toppadel-adeje": {"desc": "Club de padel à Adeje, avec 4 courts vitrés, au Tenerife Top Training (T3). On entre par le bas du centre. Réservez le court à l'avance et demandez si l'on peut louer le matériel.", "cat": "Club de padel · Adeje"},
+ "raqueta-greenpadel-arona": {"desc": "Club de padel à Arona, avec 4 courts en plein air, éclairés pour jouer le soir. Réservez le court à l'avance et demandez si l'on peut louer le matériel.", "cat": "Club de padel · Arona"},
+ "raqueta-laflorida-arona": {"desc": "Club de padel à Arona, avec 4 courts panoramiques en plein air. Réservez le court à l'avance et demandez si l'on peut louer le matériel.", "cat": "Club de padel · Arona"},
+ "raqueta-happydays-arona": {"desc": "Club de tennis à Arona, avec 3 courts en gazon synthétique. Réservez le court à l'avance et demandez si l'on peut louer le matériel.", "cat": "Club de tennis · Arona"},
+ "raqueta-sanmiguel-sanmiguel": {"desc": "Club de padel à San Miguel de Abona, avec 7 courts vitrés en plein air. Réservez le court à l'avance et demandez si l'on peut louer le matériel.", "cat": "Club de padel · San Miguel de Abona"},
+ "raqueta-chafiras-sanmiguel": {"desc": "Club de padel à San Miguel de Abona, avec 3 courts panoramiques couverts. Réservez le court à l'avance et demandez si l'on peut louer le matériel.", "cat": "Club de padel · San Miguel de Abona"},
+ "raqueta-camel-sanmiguel": {"desc": "Club de padel à San Miguel de Abona, avec 5 courts couverts. Réservez le court à l'avance et demandez si l'on peut louer le matériel.", "cat": "Club de padel · San Miguel de Abona"},
+ "raqueta-northpadel-icod": {"desc": "Club de padel à Icod de los Vinos. Réservez le court à l'avance et demandez si l'on peut louer le matériel.", "cat": "Club de padel · Icod de los Vinos"}
 }

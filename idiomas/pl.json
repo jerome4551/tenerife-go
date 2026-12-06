@@ -1116,5 +1116,15 @@
  "raqueta-cdo-puerto": {"desc": "Klub tenisowo-padlowy w Puerto de la Cruz, z kortami na świeżym powietrzu. Proszę zarezerwować kort z wyprzedzeniem i zapytać o wypożyczenie sprzętu.", "cat": "Klub tenisowo-padlowy · Puerto de la Cruz"},
  "raqueta-miramar-realejos": {"desc": "Klub sportowy w Los Realejos, z 3 kortami tenisowymi i 3 kortami do padla ze szklanymi ścianami. Proszę zarezerwować kort z wyprzedzeniem i zapytać o wypożyczenie sprzętu.", "cat": "Klub sportowy · Los Realejos"},
  "raqueta-principes-realejos": {"desc": "Klub padlowy w Los Realejos, z 3 oświetlonymi kortami do gry także wieczorem. Proszę zarezerwować kort z wyprzedzeniem i zapytać o wypożyczenie sprzętu.", "cat": "Klub padlowy · Los Realejos"},
- "raqueta-laspalmeras-guimar": {"desc": "Klub padlowy w Güímar, z 5 kortami na świeżym powietrzu. Proszę zarezerwować kort z wyprzedzeniem i zapytać o wypożyczenie sprzętu.", "cat": "Klub padlowy · Güímar"}
+ "raqueta-laspalmeras-guimar": {"desc": "Klub padlowy w Güímar, z 5 kortami na świeżym powietrzu. Proszę zarezerwować kort z wyprzedzeniem i zapytać o wypożyczenie sprzętu.", "cat": "Klub padlowy · Güímar"},
+ "raqueta-tenisur-adeje": {"desc": "Centrum sportowe w Adeje, z kortami do tenisa, padla i squasha. Proszę zarezerwować kort z wyprzedzeniem i zapytać o wypożyczenie sprzętu.", "cat": "Centrum sportowe · Adeje"},
+ "raqueta-miraverde-adeje": {"desc": "Klub tenisowy w Adeje. Proszę zarezerwować kort z wyprzedzeniem i zapytać o wypożyczenie sprzętu.", "cat": "Klub tenisowy · Adeje"},
+ "raqueta-toppadel-adeje": {"desc": "Klub padlowy w Adeje, z 4 kortami ze szklanymi ścianami, w Tenerife Top Training (T3). Wejście jest od dolnej strony centrum. Proszę zarezerwować kort z wyprzedzeniem i zapytać o wypożyczenie sprzętu.", "cat": "Klub padlowy · Adeje"},
+ "raqueta-greenpadel-arona": {"desc": "Klub padlowy w Aronie, z 4 odkrytymi kortami, oświetlonymi do gry także wieczorem. Proszę zarezerwować kort z wyprzedzeniem i zapytać o wypożyczenie sprzętu.", "cat": "Klub padlowy · Arona"},
+ "raqueta-laflorida-arona": {"desc": "Klub padlowy w Aronie, z 4 odkrytymi kortami panoramicznymi. Proszę zarezerwować kort z wyprzedzeniem i zapytać o wypożyczenie sprzętu.", "cat": "Klub padlowy · Arona"},
+ "raqueta-happydays-arona": {"desc": "Klub tenisowy w Aronie, z 3 kortami ze sztuczną trawą. Proszę zarezerwować kort z wyprzedzeniem i zapytać o wypożyczenie sprzętu.", "cat": "Klub tenisowy · Arona"},
+ "raqueta-sanmiguel-sanmiguel": {"desc": "Klub padlowy w San Miguel de Abona, z 7 odkrytymi kortami ze szklanymi ścianami. Proszę zarezerwować kort z wyprzedzeniem i zapytać o wypożyczenie sprzętu.", "cat": "Klub padlowy · San Miguel de Abona"},
+ "raqueta-chafiras-sanmiguel": {"desc": "Klub padlowy w San Miguel de Abona, z 3 krytymi kortami panoramicznymi. Proszę zarezerwować kort z wyprzedzeniem i zapytać o wypożyczenie sprzętu.", "cat": "Klub padlowy · San Miguel de Abona"},
+ "raqueta-camel-sanmiguel": {"desc": "Klub padlowy w San Miguel de Abona, z 5 krytymi kortami. Proszę zarezerwować kort z wyprzedzeniem i zapytać o wypożyczenie sprzętu.", "cat": "Klub padlowy · San Miguel de Abona"},
+ "raqueta-northpadel-icod": {"desc": "Klub padlowy w Icod de los Vinos. Proszę zarezerwować kort z wyprzedzeniem i zapytać o wypożyczenie sprzętu.", "cat": "Klub padlowy · Icod de los Vinos"}
 }
