@@ -20,12 +20,25 @@
  * es texto que el arranque no repinta. No hace falta saber que textos son:
  * el propio setLang es la referencia.
  *
+ * CON RED Y SIN RED, LAS DOS, SIEMPRE (6-12-2026, nota 114). Las teselas de
+ * las calles se pedian de verdad, y lo que salia dependia de la red de la
+ * maquina de las pruebas: con red, en verde; sin red, la app pasaba sola a la
+ * isla y esto salia en rojo, y se apunto como cosa de la red (notas 107 y
+ * 110). No lo era: el boton de capas seguia diciendo «Calles» con el mapa ya
+ * en la isla, un fallo de verdad. Ahora se mira dos veces, sin depender de la
+ * red de nadie: «con red», con las teselas respondidas aqui (un PNG de un
+ * pixel), y «sin red», con las teselas cortadas, que es cuando la app cambia
+ * de capa sola. En cada carga se comprueba ademas que la app esta de verdad
+ * en esa capa (las calles o la isla) y que se han respondido o cortado
+ * teselas: si no, el control no estaria mirando lo que dice, y sale en rojo.
+ *
  *     node tools/auditar_arranque.js [puerto] [--lista]
  */
 'use strict';
 const { chromium } = require('/opt/node22/lib/node_modules/playwright');
 const PUERTO = process.argv[2] && process.argv[2][0] !== '-' ? process.argv[2] : '8777';
 const LISTA = process.argv.indexOf('--lista') !== -1;
+const PNG = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==', 'base64');
 
 const FOTO = () => {
   const FUERA = new Set(['SCRIPT', 'STYLE', 'NOSCRIPT', 'TEMPLATE']);
@@ -99,9 +112,22 @@ const FOTO = () => {
     return MEMO.get(k).then(m => r.fulfill(m)).catch(() => {});
   }
 
-  async function pinta(lang, arrancando) {
+  /* Las teselas de las calles, del servidor que pone index.html en layers.streets (6-12-2026, nota 114): «con red»
+     se responden aqui y «sin red» se cortan. */
+  const TESELAS = (() => {
+    const m = html.match(/streets: L\.tileLayer\('https:\/\/([^/']+)\//);
+    return m ? new RegExp('^https://' + m[1].replace(/[.*+?^$()|[\]\\]/g, '\\$&').replace('{s}', '[a-z0-9-]+') + '/') : null;
+  })();
+  if (!TESELAS) { console.log('no se encontro en index.html el servidor de las teselas de las calles (layers.streets)'); process.exit(1); }
+
+  async function pinta(lang, arrancando, red) {
     const ctx = await b.newContext({ viewport: { width: 390, height: 844 } });
     await ctx.route(u => /(^|\.)open-meteo\.com$/.test(u.hostname), memo);
+    let teselas = 0;
+    await ctx.route(TESELAS, r => {
+      teselas++;
+      return red === 'con' ? r.fulfill({ status: 200, contentType: 'image/png', body: PNG }) : r.abort('internetdisconnected');
+    });
     await ctx.addInitScript(l => {
       try { localStorage.setItem('tg_lang', l); } catch (e) {}
     }, arrancando ? lang : 'es');
@@ -115,40 +141,54 @@ const FOTO = () => {
       await p.waitForTimeout(1200);
     }
     const f = await p.evaluate(FOTO);
+    const capa = await p.evaluate(() => typeof currentLayer !== 'undefined' ? currentLayer : '?');
     await ctx.close();
-    return { f, errs };
+    return { f, errs, capa, teselas };
   }
 
-  console.log('=== texto que se queda en el idioma de arranque ===');
-  let malos = 0, mirados = 0, errores = 0;
-  const vistos = new Map();       // texto congelado -> idiomas donde pasa
-  for (const lang of IDIOMAS) {
-    const A = await pinta(lang, true);    // arranca en el idioma
-    const B = await pinta(lang, false);   // arranca en es y cambia
-    errores += A.errs.length + B.errs.length;
-    let n = 0;
-    for (const k in B.f) {
-      if (!(k in A.f)) continue;          // el nodo no existe en las dos: no se compara
-      mirados++;
-      if (A.f[k] === B.f[k]) continue;
-      n++;
-      const clave = B.f[k] + '  <=  ' + A.f[k];
-      if (!vistos.has(clave)) vistos.set(clave, []);
-      vistos.get(clave).push(lang);
+  let total = 0, errores = 0;
+  const fuera = [];               // cargas que no estan en la capa de su red: el control no miraria lo que dice
+  for (const red of ['con', 'sin']) {
+    const debe = red === 'con' ? 'streets' : 'isla';
+    console.log((red === 'sin' ? '\n' : '') + '=== texto que se queda en el idioma de arranque, ' + red + ' red ('
+      + (red === 'con' ? 'las teselas, respondidas aqui: el mapa de calles' : 'las teselas, cortadas: la app pasa sola a la isla') + ') ===');
+    let mirados = 0;
+    const vistos = new Map();     // texto congelado -> idiomas donde pasa
+    for (const lang of IDIOMAS) {
+      const A = await pinta(lang, true, red);    // arranca en el idioma
+      const B = await pinta(lang, false, red);   // arranca en es y cambia
+      errores += A.errs.length + B.errs.length;
+      for (const [cual, X] of [['arrancando en el', A], ['arrancando en es y con setLang', B]])
+        if (X.capa !== debe || !X.teselas)
+          fuera.push(red + ' red, ' + lang + ', ' + cual + ': capa «' + X.capa + '» (tendria que ser «' + debe + '»), '
+            + X.teselas + ' teselas ' + (red === 'con' ? 'respondidas' : 'cortadas'));
+      let n = 0;
+      for (const k in B.f) {
+        if (!(k in A.f)) continue;          // el nodo no existe en las dos: no se compara
+        mirados++;
+        if (A.f[k] === B.f[k]) continue;
+        n++;
+        const clave = B.f[k] + '  <=  ' + A.f[k];
+        if (!vistos.has(clave)) vistos.set(clave, []);
+        vistos.get(clave).push(lang);
+      }
+      console.log('  ' + lang.padEnd(4) + (n ? n + ' nodo(s) sin repintar' : 'igual que tras setLang'));
     }
-    malos += n;
-    console.log('  ' + lang.padEnd(4) + (n ? n + ' nodo(s) sin repintar' : 'igual que tras setLang'));
-  }
-  console.log('  nodos comparados............................. ' + mirados);
-  console.log('  textos distintos al arrancar................. ' + vistos.size);
-  console.log('  errores de pagina............................ ' + errores);
-  if (vistos.size) {
-    console.log('\n  deberia · se queda:');
-    for (const [t, ls] of vistos) {
-      console.log('   [' + ls.join(' ') + ']  ' + t.slice(0, 120));
-      if (!LISTA && vistos.size > 12) break;
+    console.log('  nodos comparados............................. ' + mirados);
+    console.log('  textos distintos al arrancar................. ' + vistos.size);
+    if (vistos.size) {
+      console.log('\n  deberia · se queda:');
+      for (const [t, ls] of vistos) {
+        console.log('   [' + ls.join(' ') + ']  ' + t.slice(0, 120));
+        if (!LISTA && vistos.size > 12) break;
+      }
     }
+    total += vistos.size;
   }
+  console.log('\n  errores de pagina............................ ' + errores);
+  console.log('  cargas en la capa de su red.................. ' + (IDIOMAS.length * 4 - fuera.length) + ' de ' + IDIOMAS.length * 4
+    + (fuera.length ? '   <--  MAL: el control no estaria mirando lo que dice' : ''));
+  fuera.slice(0, 12).forEach(x => console.log('   ' + x));
   await b.close();
-  process.exit(vistos.size || errores ? 1 : 0);
+  process.exit(total || errores || fuera.length ? 1 : 0);
 })();

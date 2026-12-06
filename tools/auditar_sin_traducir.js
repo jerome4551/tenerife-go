@@ -14,6 +14,17 @@
  * un pueblo), o un hueco. Los nombres propios se sacan de places[],
  * TITSA_LINES y el catalogo de paradas, no de una lista a mano.
  *
+ * CON RED Y SIN RED, LAS DOS, SIEMPRE (6-12-2026, nota 114). Las teselas de
+ * las calles se pedian de verdad: con red, en verde; sin red, la app pasaba
+ * sola a la isla con su aviso, «Sin red: se pasa al mapa de la isla», y ese
+ * aviso se quedaba escondido en la pagina, en ingles (el idioma con que
+ * arranca este navegador), y salia aqui como texto sin traducir. La app ya
+ * vacia sus avisos al esconderlos. Ahora se mira dos veces, sin depender de
+ * la red de nadie: «con red», con las teselas respondidas aqui (un PNG de un
+ * pixel), y «sin red», con las teselas cortadas. Y en cada una se comprueba
+ * que la app esta en la capa de su red (las calles o la isla) y que se han
+ * respondido o cortado teselas: si no, el control no miraria lo que dice.
+ *
  *     node tools/auditar_sin_traducir.js [puerto] [--lista]
  */
 'use strict';
@@ -21,9 +32,34 @@ const { chromium } = require('/opt/node22/lib/node_modules/playwright');
 const PUERTO = process.argv[2] && process.argv[2][0] !== '-' ? process.argv[2] : '8777';
 const LISTA = process.argv.indexOf('--lista') !== -1;
 
+const PNG = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==', 'base64');
+/* Las teselas de las calles, del servidor que pone index.html en layers.streets (6-12-2026, nota 114). */
+const TESELAS = (() => {
+  const html = require('fs').readFileSync(require('path').join(__dirname, '..', 'index.html'), 'utf8');
+  const m = html.match(/streets: L\.tileLayer\('https:\/\/([^/']+)\//);
+  return m ? new RegExp('^https://' + m[1].replace(/[.*+?^$()|[\]\\]/g, '\\$&').replace('{s}', '[a-z0-9-]+') + '/') : null;
+})();
+
 (async () => {
   const b = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium' });
-  const p = await b.newPage({ viewport: { width: 390, height: 844 } });
+  if (!TESELAS) { console.log('no se encontro en index.html el servidor de las teselas de las calles (layers.streets)'); process.exitCode = 1; await b.close(); return; }
+  let malos = 0;
+  for (const red of ['con', 'sin']) malos += await mirar(b, red);
+  process.exitCode = malos ? 1 : 0;
+  await b.close();
+})();
+
+/* red: 'con' (las teselas, respondidas aqui: el mapa de calles) o 'sin' (cortadas: la app pasa sola a la isla).
+   Devuelve cuantas cosas salen mal: los textos de la interfaz que no cambian y, si la app no esta en la capa de su
+   red o no se ha respondido ni cortado ninguna tesela, una mas. */
+async function mirar(b, red) {
+  const ctx = await b.newContext({ viewport: { width: 390, height: 844 } });
+  let teselas = 0;
+  await ctx.route(TESELAS, r => {
+    teselas++;
+    return red === 'con' ? r.fulfill({ status: 200, contentType: 'image/png', body: PNG }) : r.abort('internetdisconnected');
+  });
+  const p = await ctx.newPage();
   const errs = []; p.on('pageerror', e => errs.push(String(e)));
   await p.goto('http://127.0.0.1:' + PUERTO + '/index.html', { waitUntil: 'load' });
   await p.waitForTimeout(3500);
@@ -139,7 +175,10 @@ const LISTA = process.argv.indexOf('--lista') !== -1;
   quietos.forEach(x => grupo[x.z || 'interfaz'].push(x));
 
   const P = (t, v) => console.log('  ' + String(t).padEnd(46, '.') + ' ' + v);
-  console.log('=== texto que no cambia de es a bg y no es nombre propio ===');
+  const capa = await p.evaluate(() => typeof currentLayer !== 'undefined' ? currentLayer : '?');
+  const debe = red === 'con' ? 'streets' : 'isla';
+  console.log((red === 'sin' ? '\n' : '') + '=== texto que no cambia de es a bg y no es nombre propio, ' + red + ' red ('
+    + (red === 'con' ? 'las teselas, respondidas aqui: el mapa de calles' : 'las teselas, cortadas: la app pasa sola a la isla') + ') ===');
   P('nodos de texto y atributos mirados', c.length);
   P('nombres propios reconocidos', propios.length);
   P('en la interfaz', grupo.interfaz.length);
@@ -155,6 +194,9 @@ const LISTA = process.argv.indexOf('--lista') !== -1;
   if (LISTA) for (const z of ['interfaz', 'privacidad'])
     grupo[z].forEach(x => console.log('   ' + z.padEnd(11) + (x.atr || 'texto').padEnd(11) + String(x.id).slice(0, 24).padEnd(26) + x.t.slice(0, 58)));
   if (grupo.interfaz.length) console.log('      <--  MAL: eso sale igual en los otros diez idiomas');
-  process.exitCode = grupo.interfaz.length ? 1 : 0;
-  await b.close();
-})();
+  const enSuCapa = capa === debe && teselas > 0;
+  P('capa del mapa y teselas', capa + ', ' + teselas + ' ' + (red === 'con' ? 'respondidas' : 'cortadas')
+    + (enSuCapa ? '' : '   <--  MAL: tendria que ser «' + debe + '» con teselas ' + (red === 'con' ? 'respondidas' : 'cortadas') + ': el control no miraria lo que dice'));
+  await ctx.close();
+  return grupo.interfaz.length + (enSuCapa ? 0 : 1);
+}
