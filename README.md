@@ -650,6 +650,14 @@ pueden ejecutar `authenticated` y `service_role`: sin sesión, no.
 comodidad de interfaz; quien manda es la RLS del servidor. Si se añade
 una tabla nueva, la protección va en la política, no en el JavaScript.
 
+**Y en los permisos de tabla.** Supabase da todos los permisos a `anon`
+y a `authenticated` en cada tabla nueva de `public`, así que el fichero
+de una tabla nueva empieza por `revoke all … from anon, authenticated` y
+da después solo lo que usa la app, como `perfil.sql`. Las tablas de antes
+quedaron así el 7 de diciembre de 2026 (`supabase/permisos_minimos.sql`):
+la RLS ya no dejaba pasar nada, y ahora además los permisos de tabla son
+los justos, también para `TRUNCATE`, que la RLS no cubre.
+
 ---
 
 ## Notificación diaria
