@@ -299,6 +299,10 @@ echo; echo "════════ «Organice su día» entero, en los once id
 # Desde el 13 de octubre de 2026: el tiempo entre paradas era un rotulo fijo
 # («En guagua ~25 min» para cualquier tramo) y varios titulos salian sin traducir.
 control probar_organiza.js node tools/probar_organiza.js "$PUERTO"
+# Desde el 7 de diciembre de 2026 (la lectura del planificador linea por linea, tanda L2): sus botones con el dedo, con
+# el teclado y con un lector de pantalla. «📍 Ver mapa» dejaba el panel de Rutas encima del mapa, «⭐+» no subia los
+# favoritos a la cuenta y «🔄 Otro» sin otro no decia nada.
+control probar_organiza_botones.js node tools/probar_organiza_botones.js "$PUERTO"
 echo; echo "════════ el estado de los lugares: lo cerrado, ni en el planificador ni en ninguna sugerencia ════════"
 # Desde el 30 de octubre de 2026 (Jerome: «Regla general, sin excepciones por
 # nombre»): estado, fuente y verificado en la ficha de cada lugar.

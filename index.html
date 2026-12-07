@@ -20869,6 +20869,18 @@ function closeRoutePanel() {
   document.getElementById('route-toggle-btn').classList.remove('active');
   cancelPicking();
 }
+/* ¿El panel de Rutas tapa el centro del mapa, que es donde se pone un lugar al ir a él? En el movil, si: ocupa casi
+   toda la pantalla. En una pantalla ancha va a un lado y el mapa se ve al lado. «📍 Ver mapa» de «Organice su día» y
+   📍 e ℹ️ de «Ruta del día» movian el mapa por debajo del panel y no se veia nada (7 de diciembre de 2026, lectura del
+   planificador): ahora, si lo tapa, se cierra antes, como «Volver al lugar» (routeBackToPlace). Lo hecho en el
+   planificador no se pierde: al volver a Rutas sigue ahi. */
+function rutasTapanElMapa() {
+  const panel = document.getElementById('route-panel'), mapa = document.getElementById('map');
+  if (!panel || !mapa || !panel.classList.contains('open')) return false;
+  const b = panel.getBoundingClientRect(), m = mapa.getBoundingClientRect();
+  const x = m.left + m.width / 2, y = m.top + m.height / 2;
+  return x >= b.left && x <= b.right && y >= b.top && y <= b.bottom;
+}
 // Alias para compatibilidad con llamadas existentes
 function toggleDayTripPanel() {
   if (!routePanelOpen) toggleRoutePanel();
@@ -22663,12 +22675,14 @@ function updateDayTripBadge() { updateRouteBadge(); }
 function centerDayTripStop(placeId) {
   const place = places.find(p => p.id === placeId);
   if (!place) return;
+  if (rutasTapanElMapa()) closeRoutePanel();
   map.setView([place.lat, place.lng], 13, { animate: true });
 }
 
 function openDayTripStop(placeId) {
   const place = places.find(p => p.id === placeId);
   if (!place) return;
+  if (rutasTapanElMapa()) closeRoutePanel();
   const marker = markerMap[placeId];
   if (marker) {
     map.setView([place.lat, place.lng], 14, { animate: true });
@@ -24227,6 +24241,21 @@ window.addEventListener('hashchange', () => {
     // Aplicar la fusión al estado global vía API
     FA.replaceAll(merged);
   }
+
+  /* Los que se anaden de golpe sin toggleFavorite («⭐+» de «Organice su día»): la app avisa con «favoritos:anadidos»
+     y aqui se suben todos en una peticion, como los de la primera fusion (upsert: los que ya esten no se repiten). */
+  async function pushFavoritesToCloud(ids) {
+    if (!sbClient || !currentUser) return;
+    const rows = (Array.isArray(ids) ? ids : []).filter(isValidPlaceId).map(place_id => ({ user_id: currentUser.id, place_id }));
+    if (!rows.length) return;
+    const { error } = await sbClient
+      .from('favorites')
+      .upsert(rows, { onConflict: 'user_id,place_id' });
+    if (error) console.warn('[AUTH] pushFavoritesToCloud error:', error.message);
+  }
+  window.addEventListener('favoritos:anadidos', function (e) {
+    if (currentUser) pushFavoritesToCloud(e && e.detail && e.detail.ids);
+  });
 
   // ─────────────────────────────────────────────────────────────────
   // Hook para que toggleFavorite del script principal envíe a la nube.
@@ -34274,7 +34303,7 @@ const DP_CARDS = [
   {id:"pueblos",icon:"\ud83c\udfd8\ufe0f",cats:["municipio","ciudad","puerto_ocio"],tx:{"es":["Pueblos & Paseos","Casco antiguo, puertos"],"en":["Towns & Strolls","Old town, marinas"],"fr":["Villages & Balades","Vieille ville, ports"],"de":["D\u00f6rfer & Spazierg\u00e4nge","Altstadt, H\u00e4fen"],"it":["Paesi & Passeggiate","Centro storico, porti"],"nl":["Dorpen & Wandelen","Oude stad, havens"],"zh":["\u6751\u9547\u6f2b\u6b65","\u8001\u57ce\u3001\u7801\u5934"],"zht":["\u6751\u93ae\u6f2b\u6b65","\u8001\u57ce\u3001\u78bc\u982d"], "bg":["Градчета и разходки","Стар център, пристанища"], pl: ["Miasteczka i spacery","Stare miasto, porty"], ro: ["Localități și plimbări","Centre vechi, porturi"]}},
   {id:"petfriendly",icon:"\ud83d\udc15",cats:["petfriendly"],tx:{"es":["Con perro","Sitios pet friendly"],"en":["With dog","Pet friendly spots"],"fr":["Avec chien","Lieux pet friendly"],"de":["Mit Hund","Hundefreundlich"],"it":["Con cane","Luoghi pet friendly"],"nl":["Met hond","Hondvriendelijk"],"zh":["\u5e26\u5ba0\u7269","\u5ba0\u7269\u53cb\u597d\u5730\u70b9"],"zht":["\u651c\u5e36\u72ac\u96bb","\u5bf5\u7269\u53cb\u5584\u5730\u9ede"], "bg":["С куче","Места за домашни любимци"], pl: ["Z psem","Miejsca przyjazne zwierzętom"], ro: ["Cu câinele","Locuri pet friendly"]}},
   {id:"picnic",icon:"\ud83d\udd25",cats:["barbacoa","camping"],tx:{"es":["Picnic & BBQ","Zonas recreativas"],"en":["Picnic & BBQ","Recreation areas"],"fr":["Pique-nique & BBQ","Aires de loisirs"],"de":["Picknick & Grillen","Erholungsgebiete"],"it":["Picnic & BBQ","Aree ricreative"],"nl":["Picknick & BBQ","Recreatiegebieden"],"zh":["\u91ce\u9910\u70e7\u70e4","\u4f11\u95f2\u533a"],"zht":["\u91ce\u9910\u70e4\u8089","\u4f11\u9592\u5340"], "bg":["Пикник и барбекю","Зони за отдих"], pl: ["Piknik i grill","Strefy rekreacyjne"], ro: ["Picnic și grătar","Zone de agrement"]}},
-  {id:"mix",icon:"\u2728",cats:["naturaleza","montana","senderismo","mirador","playa","piscinas","cultura","museo","gastronomia","mercadillo","familia","municipio","puerto_ocio","deporte_publico","faros"],tx:{"es":["Sorpr\u00e9ndeme","Mezcla de todo"],"en":["Surprise me","A bit of everything"],"fr":["Surprends-moi","Un peu de tout"],"de":["\u00dcberrasch mich","Von allem etwas"],"it":["Sorprendimi","Un po di tutto"],"nl":["Verras me","Van alles wat"],"zh":["\u7ed9\u6211\u60ca\u559c","\u5404\u79cd\u6df7\u642d"],"zht":["\u7d66\u6211\u9a5a\u559c","\u5404\u7a2e\u6df7\u642d"], "bg":["Изненадай ме","По малко от всичко"], pl: ["Zaskocz mnie","Trochę wszystkiego"], ro: ["Surprinde-mă","Câte puțin din toate"]}},
+  {id:"mix",icon:"\u2728",cats:["naturaleza","montana","senderismo","mirador","playa","piscinas","cultura","museo","gastronomia","mercadillo","familia","municipio","puerto_ocio","deporte_publico","faros"],tx:{"es":["Sorpr\u00e9ndeme","Mezcla de todo"],"en":["Surprise me","A bit of everything"],"fr":["Surprends-moi","Un peu de tout"],"de":["\u00dcberrasch mich","Von allem etwas"],"it":["Sorprendimi","Un po\u2019 di tutto"],"nl":["Verras me","Van alles wat"],"zh":["\u7ed9\u6211\u60ca\u559c","\u5404\u79cd\u6df7\u642d"],"zht":["\u7d66\u6211\u9a5a\u559c","\u5404\u7a2e\u6df7\u642d"], "bg":["Изненадай ме","По малко от всичко"], pl: ["Zaskocz mnie","Trochę wszystkiego"], ro: ["Surprinde-mă","Câte puțin din toate"]}},
 ];
 const DP_STEP_TITLE = {"es":["\u00bfQu\u00e9 le apetece hacer?","Elija uno o varios"],"en":["What do you feel like?","Pick one or more"],"fr":["Envie de quoi ?","Choisissez-en un ou plusieurs"],"de":["Worauf haben Sie Lust?","W\u00e4hlen Sie eins oder mehrere"],"it":["Cosa vuole fare?","Ne scelga uno o pi\u00f9"],"nl":["Waar hebt u zin in?","Kies er een of meer"],"zh":["\u60f3\u505a\u70b9\u4ec0\u4e48\uff1f","\u53ef\u591a\u9009"],"zht":["\u60f3\u505a\u9ede\u4ec0\u9ebc\uff1f","\u53ef\u591a\u9078"], "bg":["Какво искате да правите?","Изберете едно или няколко"], pl: ["Na co ochota?","Do wyboru: jedno lub kilka"], ro: ["Ce doriți să faceți?","Alegeți una sau mai multe variante"]};
 
@@ -34998,17 +35027,14 @@ function dpRemoveStop(idx) {
 }
 
 // ── VOLAR AL LUGAR EN EL MAPA ─────────────────────────────────
+/* «📍 Ver mapa» de una parada. Cerraba el planificador de antes (closeDayPlanner), que ya no abre nada, y dejaba
+   abierto el panel de Rutas, donde vive el de ahora: en el movil el mapa se movia por debajo y no se veia el lugar
+   (7 de diciembre de 2026). Ahora hace lo mismo que ℹ️ de «Ruta del día»: cierra el panel si tapa el mapa y abre el
+   globo del lugar, tambien si esta en un grupo o escondido por un filtro. */
 function dpFlyToPlace(placeId) {
   const place = (typeof places !== 'undefined' ? places : []).find(p => p.id === placeId);
   if (!place) return;
-  closeDayPlanner();
-  if (typeof map !== 'undefined' && map) {
-    map.flyTo([place.lat, place.lng], 15, { duration: 1.2 });
-    setTimeout(() => {
-      const marker = typeof markerMap !== 'undefined' ? markerMap[placeId] : null;
-      if (marker) marker.openPopup();
-    }, 1300);
-  }
+  openDayTripStop(placeId);
 }
 
 // ── COMPARTIR ─────────────────────────────────────────────────
@@ -35064,6 +35090,12 @@ let dpiTransport = 'coche'; // por defecto
 let dpiZona = 'igual';
 let dpiAviso = false;
 
+/* Una tarjeta de tipo, elegida o no: lo que se ve (.selected) y lo que dice el lector de pantalla (aria-pressed), a la
+   vez (7 de diciembre de 2026: el lector no sabia cuales estaban elegidas). */
+function dpiMarcar(card, si) {
+  card.classList.toggle('selected', !!si);
+  card.setAttribute('aria-pressed', si ? 'true' : 'false');
+}
 function dpiToggleZone(card) {
   const z = card.dataset.zone;
   const idx = dpiSelectedZones.indexOf(z);
@@ -35071,18 +35103,19 @@ function dpiToggleZone(card) {
   if (z === 'mix') {
     dpiSelectedZones = idx >= 0 ? [] : ['mix'];
     document.querySelectorAll('#dpi-zone-grid .dp-zone-card').forEach(c => {
-      c.classList.toggle('selected', c.dataset.zone === 'mix' && dpiSelectedZones.length > 0);
+      dpiMarcar(c, c.dataset.zone === 'mix' && dpiSelectedZones.length > 0);
     });
   } else {
     // Deseleccionar "mix" si existía
     dpiSelectedZones = dpiSelectedZones.filter(s => s !== 'mix');
-    document.querySelector('[data-zone="mix"]')?.classList.remove('selected');
+    const mix = document.querySelector('#dpi-zone-grid [data-zone="mix"]');
+    if (mix) dpiMarcar(mix, false);
     if (idx >= 0) {
       dpiSelectedZones.splice(idx, 1);
-      card.classList.remove('selected');
+      dpiMarcar(card, false);
     } else {
       dpiSelectedZones.push(z);
-      card.classList.add('selected');
+      dpiMarcar(card, true);
     }
   }
   // Mostrar/ocultar botón confirmar
@@ -35111,10 +35144,14 @@ function dpRenderOptionGrid(gridId, data, onPick) {
     var card = document.createElement('div');
     card.className = 'dp-time-card';
     card.dataset.opt = o.id;
+    // un boton para el teclado y el lector de pantalla (7 de diciembre de 2026): Intro y Espacio, mas abajo
+    card.setAttribute('role', 'button');
+    card.tabIndex = 0;
     card.onclick = (function(id, el){ return function(){ onPick(id, el); }; })(o.id, card);
 
     var ic = document.createElement('div');
     ic.className = 'dp-time-icon'; ic.textContent = o.icon;
+    ic.setAttribute('aria-hidden', 'true');
     var info = document.createElement('div');
     info.className = 'dp-time-info';
     var lb = document.createElement('div');
@@ -35124,6 +35161,7 @@ function dpRenderOptionGrid(gridId, data, onPick) {
     info.appendChild(lb); info.appendChild(sb);
     var ar = document.createElement('div');
     ar.className = 'dp-time-arrow'; ar.textContent = '\u203A';
+    ar.setAttribute('aria-hidden', 'true');
 
     card.appendChild(ic); card.appendChild(info); card.appendChild(ar);
     grid.appendChild(card);
@@ -35147,8 +35185,11 @@ function dpApplyUiTexts() {
   var back2 = document.querySelector('#dpi-step-3 button[onclick*="dpiGoBack(\'zona\')"]');
   if (back2) back2.textContent = pick('backZona');
   set('dpi-zona-title', pick('zonaTitle'));
+  /* con dos o mas tipos elegidos, «Crear itinerario con 2 tipos →», como al elegirlos: al cambiar de idioma se
+     quedaba en «Crear itinerario →» (7 de diciembre de 2026) */
   var mk = document.getElementById('dpi-confirm-btn');
-  if (mk) mk.textContent = pick('createBtn');
+  if (mk) mk.textContent = (typeof dpiSelectedZones !== 'undefined' && dpiSelectedZones.length > 1)
+    ? tx('dpiCrearVarios', { n: dpiSelectedZones.length }) : pick('createBtn');
 }
 
 function dpiRenderCards() {
@@ -35162,11 +35203,15 @@ function dpiRenderCards() {
     var card = document.createElement('div');
     card.className = 'dp-zone-card';
     card.dataset.zone = c.id;
-    if (dpiSelectedZones.indexOf(c.id) >= 0) card.classList.add('selected');
+    // un boton que se queda pulsado: el lector de pantalla dice si esta elegido (dpiMarcar)
+    card.setAttribute('role', 'button');
+    card.tabIndex = 0;
+    dpiMarcar(card, dpiSelectedZones.indexOf(c.id) >= 0);
     card.onclick = (function(el){ return function(){ dpiToggleZone(el); }; })(card);
 
     var ic = document.createElement('div');
     ic.className = 'dp-zone-icon'; ic.textContent = c.icon;
+    ic.setAttribute('aria-hidden', 'true');
     var lb = document.createElement('div');
     lb.className = 'dp-zone-label'; lb.textContent = tx[0];
     var sb = document.createElement('div');
@@ -35546,10 +35591,10 @@ function dpiRenderResult(stops) {
           <div class="dp-stop-meta"><span>⏱ ~${dur} ${escapeHtml(tx('routeMin'))}</span>${isLunch ? '<span>'+escapeHtml(dpT('pausaComida'))+'</span>' : ''}${place.reserva ? '<span class="dp-stop-reserva">'+escapeHtml(dpT('reservaNecesaria'))+'</span>' : ''}</div>
           <div class="dp-stop-desc">${desc}</div>
           <div class="dp-stop-actions">
-            <span class="dp-stop-tag" onclick="dpFlyToPlace('${escapeAttr(place.id)}')">${escapeHtml(dpT('verMapa'))}</span>
-            <span class="dp-nav-btn" onclick="dpiNavigateTo(dpCurrentStops[${i}])">${escapeHtml(tx('comoLlegarNav'))}</span>
-            <span class="dp-swap-btn" onclick="dpiSwapOne(${i})" title="${escapeAttr(dpT('cambiarEste'))}">${escapeHtml(dpT('otroLugar'))}</span>
-            <span class="dp-remove-btn" onclick="dpiRemove(${i})">✕</span>
+            <span class="dp-stop-tag" role="button" tabindex="0" onclick="dpFlyToPlace('${escapeAttr(place.id)}')">${escapeHtml(dpT('verMapa'))}</span>
+            <span class="dp-nav-btn" role="button" tabindex="0" onclick="dpiNavigateTo(dpCurrentStops[${i}])">${escapeHtml(tx('comoLlegarNav'))}</span>
+            <span class="dp-swap-btn" role="button" tabindex="0" onclick="dpiSwapOne(${i})" title="${escapeAttr(dpT('cambiarEste'))}">${escapeHtml(dpT('otroLugar'))}</span>
+            <span class="dp-remove-btn" role="button" tabindex="0" onclick="dpiRemove(${i})" title="${escapeAttr(dpT('quitarDeRuta'))}" aria-label="${escapeAttr(dpT('quitarDeRuta'))}">✕</span>
           </div>
         </div>
       </div>${transit}`;
@@ -35652,6 +35697,7 @@ function dpiComidaMin() {
 function dpiSwapOne(idx) {
   const current = dpCurrentStops[idx];
   if (!current) return;
+  const conFoco = dpiFocoEn('#dpi-stop-' + idx);
   const comida = dpEsComida(current);
   const cats = comida ? [current.category] : dpiCategorias().concat([current.category]);
   const tope = DP_TOPE_MIN[dpiTime] || DP_TOPE_MIN.fullday, comidaMin = dpiComidaMin();
@@ -35666,7 +35712,17 @@ function dpiSwapOne(idx) {
     .sort((a, b) => a.d - b.d);
   const sameCat = candidates.filter(x => x.p.category === current.category);
   const cerca = (sameCat.length ? sameCat : candidates).slice(0, 5);
-  if (!cerca.length) { return; }
+  /* Sin otro lugar no hacia nada, y parecia que el boton no iba (7 de diciembre de 2026): dice «😅 Sin más
+     opciones» un momento, como el planificador de antes, y vuelve a «🔄 Otro». */
+  if (!cerca.length) {
+    const b = document.querySelector('#dpi-stop-' + idx + ' .dp-swap-btn');
+    if (b) {
+      b.textContent = tx('sinMasOpciones');
+      clearTimeout(b._sinMas);
+      b._sinMas = setTimeout(() => { if (b.isConnected) b.textContent = dpT('otroLugar'); }, 1800);
+    }
+    return;
+  }
   let pick = null, menor = Infinity;
   for (const x of cerca.slice().sort(() => Math.random() - 0.5)) {
     const prueba = dpCurrentStops.slice();
@@ -35679,13 +35735,27 @@ function dpiSwapOne(idx) {
   dpUsedIds.add(pick.id);
   dpCurrentStops[idx] = pick;
   dpiRenderResult(dpCurrentStops);
+  if (conFoco) dpiEnfocar('#dpi-stop-' + idx + ' .dp-swap-btn');
 }
 
 function dpiRemove(idx) {
   if (dpCurrentStops.length <= 1) return;
+  const conFoco = dpiFocoEn('#dpi-itinerary');
   dpUsedIds.delete(dpCurrentStops[idx].id);
   dpCurrentStops.splice(idx, 1);
   dpiRenderResult(dpCurrentStops);
+  if (conFoco) dpiEnfocar('#dpi-stop-' + Math.min(idx, dpCurrentStops.length - 1) + ' .dp-remove-btn');
+}
+
+/* El itinerario se pinta entero de nuevo (innerHTML) al cambiar o quitar una parada, y el foco se iba al principio de
+   la pagina: quien usa el teclado o un lector de pantalla perdia su sitio (7 de diciembre de 2026). */
+function dpiFocoEn(sel) {
+  const a = document.activeElement, c = document.querySelector(sel);
+  return !!(a && c && c.contains(a));
+}
+function dpiEnfocar(sel) {
+  const e = document.querySelector(sel);
+  if (e) try { e.focus({ preventScroll: true }); } catch (_) { e.focus(); }
 }
 
 function dpiRegenerate() {
@@ -36267,16 +36337,24 @@ function dpiSaveToRoute() {
 }
 
 // ── GUARDAR ITINERARIO EN FAVORITOS ───────────────────────────────
+/* Era el unico sitio de la app que anade favoritos sin pasar por toggleFavorite, y es toggleFavorite quien los sube a
+   la cuenta (el modulo de la cuenta la envuelve): los del itinerario se quedaban en el movil hasta la siguiente vez que
+   se abria la app con la sesion iniciada (7 de diciembre de 2026). No se llama a toggleFavorite una vez por parada:
+   abre el globo de cada una. Se avisa a la cuenta con «favoritos:anadidos», y sube los nuevos de una vez. */
 function dpiSaveToFavs() {
   if (!dpCurrentStops || !dpCurrentStops.length) return;
   let added = 0;
+  const nuevos = [];
   dpCurrentStops.forEach(place => {
     if (!favorites.has(place.id)) {
       favorites.add(place.id);
+      nuevos.push(place.id);
       added++;
     }
   });
   if (typeof saveFavorites === 'function') saveFavorites();
+  if (typeof updateFavBadge === 'function') updateFavBadge();
+  if (nuevos.length) { try { window.dispatchEvent(new CustomEvent('favoritos:anadidos', { detail: { ids: nuevos } })); } catch (_) {} }
   if (typeof updateMarkers === 'function') updateMarkers();
   // Feedback
   const btn = document.querySelector('.dpi-footer .dp-btn-secondary[onclick="dpiSaveToFavs()"]');
@@ -36293,7 +36371,7 @@ function dpiGoBack(toStep) {
   document.getElementById('dpi-step-' + toStep).classList.add('active');
   if (toStep === 1) {
     dpiTime = null; dpiZone = null; dpiTransport = 'coche'; dpiSelectedZones = []; dpiZona = 'igual';
-    document.querySelectorAll('#dpi-zone-grid .dp-zone-card').forEach(c => c.classList.remove('selected'));
+    document.querySelectorAll('#dpi-zone-grid .dp-zone-card').forEach(c => dpiMarcar(c, false));
     const btn = document.getElementById('dpi-confirm-btn');
     if (btn) btn.style.display = 'none';
   }
@@ -36304,6 +36382,18 @@ function dpiGoBack(toStep) {
 // Generacion inicial: este script esta al final del documento, asi que
 // aqui ya existen tanto los datos (DP_CARDS/DP_TIMES) como el HTML.
 try { dpiRenderCards(); } catch (e) {}
+
+/* Con el teclado (7 de diciembre de 2026). Las tarjetas de los cuatro pasos y las acciones de cada parada son div y
+   span con role="button" y tabindex="0": un boton de verdad se activa con Intro y con Espacio, y estos tambien. */
+try {
+  document.getElementById('tab-content-planner').addEventListener('keydown', function (e) {
+    if (e.key !== 'Enter' && e.key !== ' ' && e.key !== 'Spacebar') return;
+    const b = e.target && e.target.closest && e.target.closest('[role="button"]');
+    if (!b || b.tagName === 'BUTTON' || !this.contains(b)) return;
+    e.preventDefault();
+    b.click();
+  });
+} catch (e) {}
 
 /* Con un itinerario a la vista, cambiar de idioma lo dejaba en el anterior:
    el titulo, las acciones de cada parada, los tramos y las descripciones se
@@ -36318,7 +36408,7 @@ try {
 
 function dpiReset() {
   dpiTime = null; dpiZone = null; dpiTransport = 'coche'; dpiSelectedZones = []; dpiZona = 'igual';
-  document.querySelectorAll('#dpi-zone-grid .dp-zone-card').forEach(c => c.classList.remove('selected'));
+  document.querySelectorAll('#dpi-zone-grid .dp-zone-card').forEach(c => dpiMarcar(c, false));
   const btn = document.getElementById('dpi-confirm-btn');
   if (btn) btn.style.display = 'none';
   document.querySelectorAll('.dpi-step').forEach(s => s.classList.remove('active'));
