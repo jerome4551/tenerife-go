@@ -13106,6 +13106,306 @@ app, los avisos vacíos al esconderse y las dos pruebas mirando con red y sin re
 elementos del 6 de diciembre (arriba): un paso de madrugada después de las 7, que la app ya no enseña en «Esta noche».
 Si se arregla la prueba o la app, lo decide Jérôme.
 
+## El resto del bloque 6i: Tecnisur, Los Príncipes, el Club Miramar con su tenis y La Roquita (nota 110)
+
+**De dónde sale.** El 6i (nota 107) se preparó dos veces el 5 de diciembre: la versión 1, con ocho clubes, y la
+versión 2, con lo que Jérôme dio esa noche (sus marcadores de La Roquita, de Tecnisur y de Los Príncipes, y el «2 no»
+al Parque Toscal). Aquí se subió la versión 1 el 6 de diciembre a las 05:25 UTC, llevada a 1115 lugares, y su entrada
+dejó en «Lo que queda» el Parque Toscal, Los Príncipes y Tecnisur. Lo que la versión 2 añadía llegó en la nota 110,
+sobre el `main` de esa mañana; con las notas 105, 111 y 112 ya en `main`, su primer parche no entraba (la cifra de
+«Idiomas» de este fichero), y la nota 113 (el bloque 6j) lo trae rehecho con su script sobre el `main` de las 16:01
+UTC, delante del 6j.
+
+**Lo que entra.** En «Pádel, tenis y squash», Tecnisur (La Laguna, 6 pistas de pádel cubiertas) y el Club de Pádel Los
+Príncipes (Los Realejos, 3 pistas iluminadas para jugar de noche), los dos con el marcador de Jérôme del 5 de
+diciembre y su página de reservas de segunda fuente; el Club Miramar, con sus 3 pistas de tenis además de las 3 de
+pádel de cristal (su texto, su fuente y la etiqueta «Tenis»); y en «Escalada», La Roquita (La Laguna), con el marcador
+de Jérôme y canariasclimb.com: el rocódromo que esperaba su punto desde el 6f (nota 100). De 1115 a 1118 lugares, en
+los once idiomas, con su zona (los tres, en el norte), las cifras de las tiendas, del README y de este fichero (6.456
+filas de idioma) y `REVISION-LUGARES.md` al día. Ficha a ficha es la versión 2 de la nota 107.
+
+**Puesto y comprobado aquí.** Los dos parches de la nota 113 (su 0037, rehecho, y su 0038; los mismos, byte a byte, en
+el zip de la nota 116), con `git am`, con las sumas y el `patch-id` que da la nota; el 0038 tiene el mismo `patch-id`
+que el de la nota 110, y los dos árboles de la nota salen igual sobre su `main`. Antes de que llegara la nota 113 se
+había puesto aquí el 0037 de la nota 110 con un script que resolvía el choque de «Idiomas»: el rehecho da el mismo
+árbol salvo un salto de línea de un párrafo de este fichero, y entra el suyo, con su mensaje. Las auditorías enteras
+de esta tanda, al final de su última entrada («Las pruebas, sin la base de datos de verdad»).
+
+**Lo que queda.** Del 6i, nada: el Parque Toscal se queda fuera (Jérôme: «2 no»), y Los Príncipes y Tecnisur entran
+aquí. El 6j (nota 113: diez clubes del sur y del noroeste, de 1118 a 1128) va en esta misma tanda, en su entrada, más
+abajo.
+
+## El botón de capas, al día cuando la app cambia de capa sola (nota 114)
+
+**De dónde sale.** De la versión 2 de la nota 111 y de lo que su entrada dejó en «Lo que queda»:
+`auditar_arranque.js`, sin red, no se ponía en rojo por ruido, sino por un fallo de la app. Jérôme, al leer la nota
+111: «Seguras pero si tenemos un problema se ve ? Que es importante no esconder los problemas»; y aquí, al leer la
+entrada: «Arréglalo». La nota 114 trae el arreglo y las dos pruebas, y va en lugar del arreglo que se había empezado
+aquí: el mismo cambio en la app, y además las pruebas.
+
+**Lo que entra.** En la app (`index.html`), tres sitios. `setStyle()`, el único que cambia la capa (`currentLayer`),
+pone el nombre del botón de capas (`#layers-active-label`) en el idioma de la app, con `etiquetasCapas()`, en cada
+cambio de capa: también cuando la app pasa sola a la isla sin red (`irAIslaSinRed()`) o vuelve a las calles
+(`volverDeIsla()`). Hasta ahora, con el mapa ya en la isla, el botón seguía diciendo «Calles» (o «Isla offline» con el
+mapa ya en las calles) hasta que se tocaba o se cambiaba de idioma; se veía en pantallas de más de 500 px. Y los dos
+avisos de las capas (`#layer-toast` y `#layer-msg`) se vacían al esconderse, como ya hacía `avisoApp`: escondidos, se
+quedaban en la página con su texto en el idioma de antes. `tools/probar_sin_teselas.js` pasa de 4 controles a 11 (el
+botón al pasar sola a la isla, en castellano y en inglés; con las teselas; los avisos, sin texto al esconderse; la red
+que se cae y la que vuelve). Y `tools/auditar_arranque.js` y `tools/auditar_sin_traducir.js` miran siempre de las dos
+maneras, con las teselas de las calles respondidas por la propia prueba («con red») y cortadas («sin red»), y en cada
+carga comprueban que la app está en la capa que toca: lo que dicen ya no depende de la red de la máquina.
+
+**Lo que explica.** Los rojos del aviso «Sin red» de las notas 106, 107, 110 y 113 (`auditar_arranque.js` y
+`auditar_sin_traducir.js`), que se daban por cosa de la red de las máquinas de prueba: con la red cortada salía el
+fallo de verdad del botón y el aviso escondido con su texto. La nota lo comprobó con la app de `main` y con la
+arreglada, y con tres fallos metidos a propósito: cada uno lo ven al menos dos de las tres pruebas.
+
+**Puesto y comprobado aquí.** Los dos parches, con `git am`, con sus sumas y su `patch-id`, detrás de la nota 110; con
+la 110 y la 109 en la misma tanda, el cambio de cada nota queda igual, fichero a fichero, que sobre su propia base.
+Las auditorías enteras, al final de la última entrada de esta tanda.
+
+## Seguridad y limpieza: el bloque 4 de la auditoría del 4 de diciembre (nota 109)
+
+**De dónde sale.** De las tablas B (refuerzos de seguridad) y D (limpieza) de la auditoría completa del 4 de diciembre
+(otra conversación): su bloque 4, de B1 a B5, D1, D2 y D6. Jérôme, el 6 de diciembre: «Justo terminamos el bloque de
+la página de inicio. Es tiempo pasar el próximo bloque». B6 (las rutas dependen del servidor de demostración de OSRM)
+sigue esperando su decisión. Tres hallazgos no eran del todo como decía la auditoría, y la nota lo midió: las tablas
+con permisos de más eran siete y no tres (B5), «Parking cercano» fallaba en silencio en 48 de 48 fichas, una por
+categoría (D1), y el README tenía otro pendiente atrasado, además de la cabecera de `supabase/push-servicios.sql`
+(D2).
+
+**Lo que entra.** Cinco parches, y a la vista nada cambia. B1: los dos robots que mandan avisos instalan `web-push` en
+un paso sin secretos, con `npm ci --ignore-scripts` y un `package-lock.json`; los secretos solo llegan al paso que
+envía, que solo ejecuta `node`. B2: al tocar una notificación, el service worker solo abre una dirección de la app
+(`destinoDeLaApp()`, dentro del alcance de su registro). B3 y B4: la CSP de la app nombra su proyecto de Supabase en
+vez de `*.supabase.co`, y `404.html`, `borrar-cuenta.html` y `privacidad.html` llevan la suya, con `default-src
+'none'` y la huella sha256 de su estilo y de su script. D1: fuera el código muerto de «Parking cercano», que lanzaba
+`ReferenceError: PARKINGS is not defined` al abrir cada ficha, sin que se viera; D2: el README y la cabecera de
+`push-servicios.sql`, al día; D6: el manifiesto, con `id` («/index.html») y `scope` («./»). Y un quinto que no es de
+la auditoría: `auditar_sw.js` se ponía en rojo de vez en cuando por una carrera suya (una petición de `sw.js` de más
+llegaba cuando la prueba ya daba el arranque por acabado); ahora espera de verdad a la pregunta del arranque.
+`tools/auditar.sh` pasa cuatro controles nuevos: `auditar_flujos.py`, `probar_csp.js`, `auditar_manifiesto.js` y
+`probar_errores_callados.js`.
+
+**Puesto y comprobado aquí.** Los cinco parches, con `git am`, con sus sumas, su `patch-id` y sus árboles, y las 22
+sumas finales de la nota. Los 17 paquetes del `package-lock.json` tienen la misma huella (sha512) que el registro
+oficial de npm, y ninguno ejecuta nada al instalarse. Leído el código: el paso con secretos solo ejecuta `node`; al
+tocar una notificación solo se abre una dirección de la app; en la CSP solo cambia Supabase; las huellas de las tres
+páginas fijas, calculadas aquí, cuadran con las de su CSP; y «Parking cercano» era código muerto.
+
+**B5, en la base de datos.** No va en los parches: toca la base viva. La nota lo dejó preparado
+(`permisos_minimos.sql`, una sola orden que se aplica entera o no se aplica, probada en un PostgreSQL local) y, con el
+sí de Jérôme del 7 de diciembre («B5 si»), se aplicó aquí con el conector de Supabase a las 11:42 UTC (migración
+`permisos_minimos`). Antes, leído solo el catálogo: las 15 filas por arreglar (siete tablas con todos los permisos
+para `anon` y `authenticated`, y la secuencia de `push_subs`), 32 políticas, y ninguna política ni función que lea
+`admins` sin pasar por `es_admin()`. Después: `comprobar_permisos.sql`, 24 de 24 «bien»; la API con la clave pública y
+sin sesión: la tienda se lee, y `admins`, `anuncios_privado`, `push_sends`, `push_subs` y `favorites` dan «permission
+denied»; y los avisos de seguridad de Supabase, los mismos de antes. Ese mismo día, con su sí («2 si»), se aplicó
+también `supabase/tienda-i18n.sql` (11:35 UTC): la app ya pedía la columna `i18n` y, sin ella, la lectura de la tienda
+fallaba. El registro de las dos, en `supabase/`, lo trae la nota 117, en esta misma tanda (la entrada siguiente).
+
+Las auditorías enteras de esta tanda van al final de su última entrada («Las pruebas, sin la base de datos de
+verdad»).
+
+**Lo que queda.** Para Jérôme: mirar en su iPhone `privacidad.html`, `borrar-cuenta.html` y una dirección que no
+exista (fondo oscuro, un solo idioma a la vista, y el idioma cambia al tocar su nombre); y, si quiere, borrar o cerrar
+desde el panel el cubo de Storage «Tenerife Go», vacío y sin uso (la app no usa Storage). El paso «Instalar web-push»
+de los robots se mira en su siguiente ejecución automática, sin lanzarlos a mano. Y B6, por decidir.
+
+## El registro en `supabase/` de los permisos mínimos (B5) y de la columna de la tienda (nota 117)
+
+**De dónde sale.** De la nota 117 (otra conversación, el 7 de diciembre): al retomar el bloque 4, B5 y la columna
+`i18n` de la tienda ya estaban aplicados (se aplicaron aquí, con el sí de Jérôme: la entrada anterior), y faltaba su
+registro en `supabase/`. La nota lo trae, con lo que comprobó en la base de 14:12 a 14:25 UTC, solo leyendo.
+
+**Lo que entra.** Dos parches que no traen nada que se ejecute. `supabase/permisos_minimos.sql`, nuevo: el registro de
+la migración, con cuándo y cómo se aplicó, qué arregla, cómo queda cada tabla y lo comprobado después, y debajo el
+«do» que se ejecutó, letra por letra (md5 `ce4d69eb1ba924dd8995d341dd7eea68`, el mismo que guarda la base). En la
+sección «Supabase» del README, un párrafo, «Y en los permisos de tabla»: una tabla nueva empieza por `revoke all …
+from anon, authenticated`, porque los permisos por defecto de Supabase siguen dando todo a los dos. Y siete líneas en
+la cabecera de `supabase/tienda-i18n.sql`: aplicado el 7 de diciembre a las 11:35:44 UTC, y desde entonces las tres
+lecturas de la tienda van en 200.
+
+**Puesto y comprobado aquí.** Los dos parches, con `git am`, con sus sumas y su `patch-id`; sobre su `main`
+(`37b64d4`) dan sus cuatro árboles, también con los cinco de la nota 109; y sobre esta tanda, el mismo cambio (el
+párrafo del README, una línea más abajo). El «do» del registro es el de la nota 109, con el mismo md5. La nota dice
+que las dos migraciones se aplicaron «desde el chat»: se aplicaron desde esta sesión de Claude Code, y un commit de
+aquí lo corrige en las dos cabeceras. `auditar_seguridad.py` (lo de `supabase/`) y `auditar_readme.js`, en verde; y la
+auditoría entera de la tanda, con ellos dentro (al final de la última entrada).
+
+**Lo que queda.** Para Jérôme, lo que pide la nota: mirar la app con su cuenta (añadir y quitar un favorito, su perfil
+y el panel de administración, con sus listas y los ingresos), porque, según los registros que leyó la nota, desde la
+migración no había llegado a la base ninguna petición desde `tenerifego.app`. La tienda está oculta en la app desde el
+16 de octubre (`TIENDA_ACTIVA = false`): sus dos fichas de prueba del 31 de julio, una excursión y un souvenir, no las
+ve nadie, y antes de abrirla hay que quitarlas o reescribirlas. La nota propone lanzar a mano la notificación diaria
+para ver el `npm ci` del robot; aquí no se lanza sin el sí de Jérôme, porque podría mandar el aviso a todo el mundo:
+se mira en su siguiente ejecución automática.
+
+## El mapa, bloque 6j: el pádel, el tenis y el squash del sur y del noroeste (nota 113)
+
+**De dónde sale.** Del bloque 6j del plan de «Su deporte» (otra conversación): la capa «Pádel, tenis y squash» del 6i,
+en los trece municipios del noroeste, el oeste y el sur, con las reglas del 6i: clubes donde se reserva pista por
+horas sin ser socio, hasta tres por municipio, elegidos por lo que dicen quienes juegan en ellos (sin publicar reseñas
+ni guardar nada de Google), cada uno con el punto de OpenStreetMap, del fichero de centros deportivos del Cabildo o
+del marcador de Jérôme, y una segunda fuente. Jérôme decidió el 6 de diciembre el tercero de Adeje (Top Pádel Adeje),
+el de Arona (Happy Days Tennis Club), los dos de San Miguel de Abona con su marcador (Indoor Chafiras y Camel Padel
+Indoor), North Padel Club con una sola fuente, y lo que se quedaba fuera (el Abama Tennis Academy, Top Padel
+Granadilla y el Santa Barbara Tennis Club); sus tres marcadores llegaron esa tarde.
+
+**Lo que entra.** Diez clubes: en Adeje, el Centro Deportivo Tenisur (tenis, pádel y squash), el Club de Tenis
+Miraverde y Top Pádel Adeje (en el Tenerife Top Training); en Arona, Green Padel, el Club de Pádel La Florida y el
+Happy Days Tennis Club; en San Miguel de Abona, el Club de Pádel San Miguel, Indoor Chafiras y Camel Padel Indoor; y
+en Icod de los Vinos, North Padel Club. Cada ficha dice solo lo que da su fuente (cuántas pistas y de qué, si la da su
+página de reservas o su web; el Club de Tenis Miraverde y North Padel Club, sin cifra) y el consejo de las del 6i, en
+los once idiomas. Y la etiqueta «Squash», nueva, en los diez idiomas de `idiomas/etiquetas/`. De 1118 a 1128 lugares
+(99 con alias; las 50 categorías no cambian), con su zona (nueve en el sur y North Padel Club en el norte), las cifras
+de las tiendas, del README y de este fichero (6.476 filas de idioma), y `REVISION-LUGARES.md` al día. «Club de tenis»
+se escribe igual en rumano que en castellano, y va declarado en `IGUAL_OK.ro` de `auditar_idioma.js`.
+
+**Puesto y comprobado aquí.** Los dos parches (el 0039, y el 0040 en su versión 2, la del zip de la nota 116, con el
+mensaje del commit rellenado: entrada siguiente), con `git am`, detrás de los del 6i de la nota 110 y del resto de la
+tanda, con las sumas y el `patch-id` que da la nota; sobre el `main` de la nota, sus cuatro árboles y sus 34 sumas
+finales salen igual, y sobre esta tanda el cambio es el mismo (en `index.html`, solo los números de línea). Leídas las
+diez fichas en los once idiomas: dicen lo mismo que el castellano, de usted (en polaco, «Proszę…»; en rumano,
+«Rezervați…»), con los pueblos como en el resto del mapa («ad Adeje» en italiano, «w Aronie» en polaco, los nombres
+chinos del mapa) y, en búlgaro, «със 7». De dónde sale cada punto y cada cifra, y lo que no entra con su motivo, en
+`VERIFICACION-6J.md` del zip de la nota.
+
+**Lo que queda.** Del plan, el 6k y siguientes: el resto de interior, por familias. Y lo que la nota vio de paso: el
+buscador con «pádel» enseña los ocho primeros por el orden de `places[]` y deja los del sur detrás de «+10 más» (el
+asistente sí ordena por distancia); es del buscador, aparte, si Jérôme lo quiere.
+
+## El mapa, bloque 6k: el yoga y el pilates del área metropolitana y del norte (nota 116)
+
+**De dónde sale.** Del bloque 6k del plan de «Su deporte» (otra conversación): la segunda familia del resto de
+interior, la que eligió Jérôme el 7 de diciembre por la mañana («Yoga y pilates»). La regla, la del 6j llevada a esta
+familia: estudios donde quien está de paso puede pagar una clase suelta o de prueba sin hacerse socio, y que lo
+publica la web del propio estudio; dos fuentes; hasta tres por municipio; lo de Google, solo para elegir y para ver
+que siguen abiertos; y el punto, de OpenStreetMap o del marcador de Jérôme. Esta vez, los dieciocho municipios del
+área metropolitana, del norte y del este; el sur, el oeste y el noroeste, en el 6l. Jérôme mandó sus marcadores esa
+mañana y dejó fuera Ashtanga Yoga Tenerife («Fuera»), por ahora la sede de Santa Cruz de Yogasastra (en duda si sigue
+abierta y en qué esquina está) y Pilates & Yoga Para Todos (sin marcador).
+
+**Lo que entra.** Una categoría nueva en la pestaña «Deporte», 🧘 «Yoga y Pilates», detrás de «Pádel, tenis y squash»,
+con el nombre de la ficha de «Su deporte» en los once idiomas, en todos sus sitios (las categorías de cada idioma, el
+filtro, las palabras del asistente y los 60 minutos del planificador; fuera de «Organiza tu día»). Y en ella, cinco
+estudios: en Santa Cruz, Tenerife Ashtanga Shala y VitalZen Pilates; en La Laguna, Acrosense Yoga Studio; en Puerto de
+la Cruz, Tushala Yoga Studio y Yogasastra; cuatro con el marcador de Jérôme y uno con el punto de OpenStreetMap, cada
+uno con su web y una segunda fuente. Cada ficha dice qué se hace allí (el estilo de yoga, las máquinas Reformer, si
+atienden también en inglés) y el consejo de reservar la clase y preguntar por la suelta o la de prueba, en los once
+idiomas. Las etiquetas «Yoga» y «Pilates», nuevas, en los diez idiomas. «pilates» (y «пилатес» en búlgaro) va en
+`idiomas/castellano-aceptado.json`, para todos los idiomas: es el nombre del método de Joseph Pilates, y
+`castellano_suelto.js` lo tomaba por castellano sin traducir. De 1128 a 1133 lugares y de 50 a 51 categorías (99 con
+alias, como antes), con su zona (los cinco, en el norte), las cifras de las tiendas, del README y de este fichero
+(6.487 filas de idioma) y `REVISION-LUGARES.md` al día.
+
+**Puesto y comprobado aquí.** La nota 116 trae los seis parches del 6i, el 6j y el 6k, y su zip sustituye al de la
+nota 113: el `0040` de aquel llevaba el mensaje del commit sin rellenar (las cifras, con las marcas del borrador), y
+aquí no se vio al leer la nota 113; en esta tanda va su versión 2, con el mismo árbol y el mensaje rellenado. Los
+seis, con las sumas y el `patch-id` de la nota; sus seis árboles y sus 38 sumas finales salen igual sobre su `main`, y
+sobre el `main` de hoy el árbol que da la nota; sobre esta tanda, el cambio del 6k es el mismo (en `index.html` y el
+README, solo los números de línea). Leídas las cinco fichas en los once idiomas: dicen lo mismo que el castellano, de
+usted (en polaco, «Proszę…»; en rumano, «Rezervați…»; en búlgaro, «Запазете…»; en italiano, «Prenoti…»), con los
+pueblos como en el resto del mapa. De dónde sale cada punto y cada frase, y lo que no entra con su motivo, en
+`VERIFICACION-6K.md` del zip de la nota.
+
+**Lo que queda.** El 6l (el yoga y el pilates del sur, del oeste y del noroeste) y el resto de interior, por familias.
+Y lo que la nota vio de paso: el asistente, con «yoga en la laguna», contesta primero con la ficha de La Laguna y da
+la capa sin ordenar por distancia (como con el pádel y el rocódromo); es del asistente, aparte, si Jérôme lo quiere.
+
+## El cielo: «Esta noche» dura hasta que acaba la noche, no hasta las 7 en punto
+
+**De dónde sale.** De los dos rojos de `auditar_cielo.js` (parte 11) con los elementos de los satélites del 6 de
+diciembre, apuntados en la entrada de la nota 111: el primer paso de la lista era uno de la Estación Espacial a las
+7:08 del 8 de diciembre, y a esa hora la app ya enseñaba en «Esta noche» la noche siguiente. Jérôme, al leerlo: «La
+app si es un problema de app».
+
+**Lo que cambia.** `nocheDeHoy()` (`modulos/cielo.js`) daba por acabada la noche a las 7 en punto. Ahora acaba cuando
+acaba su ventana, la misma de los pasos de los satélites (`ventanaNoche()`: el Sol, de vuelta a −6° por la mañana):
+hasta entonces «Esta noche» es la que empezó ayer, y después, la que viene. En Izaña eso pasa entre las 6:37 y las
+7:48, hora local, según el día (calculado con el motor de la app para 2026), y en 241 noches de 365 después de las 7:
+con el corte de antes, de octubre a marzo, un paso de madrugada de después de las 7 no salía en «Esta noche» ni en la
+lista de pasos mientras cruzaba el cielo (el del 8 de diciembre, de la noche del 7, que acaba a las 7:20). Sin el
+motor (la primera vez que se abre el panel, mientras carga) vale la regla de las 7, y al cargarlo el panel lo vuelve a
+mirar (`seguirReloj()`); una noche pedida con `TG_CIELO.ver(p, fecha)` se respeta mientras carga, y con el motor, si
+es la de hoy, vuelve a seguir al reloj. No cambia ningún texto.
+
+**La prueba.** `tools/auditar_cielo.js`: el control del fuente mira la regla nueva; el recálculo aparte de los pasos
+cuenta las noches con ella; y la parte 11 mira el corte un minuto antes y un minuto después del final de la noche del
+7 de diciembre de 2026 (las 7:20, después de las 7) y de la del 21 de junio (las 6:42, antes): con la regla de antes,
+dos de los cuatro salen mal. Y la primera vez que se abre el panel, sin el motor, a las 7:15 del 8 de diciembre: la
+regla de las 7 hasta cargarlo y, al cargarlo, la noche del 7.
+
+**Puesto y comprobado aquí.** Un commit, en `modulos/cielo.js` y en `tools/auditar_cielo.js`; nada más cambia. Con la
+prueba nueva, sobre la tanda entera y sin las fuentes del catálogo (sin los seis controles que las piden),
+`auditar_cielo.js` da 308 de 308. Con el `cielo.js` de antes y todo lo demás igual, 4 de 308 en rojo: el paso de la
+ISS de las 07:08 del 8 de diciembre, en la carta y en el .ics (la app enseñaba primero el Hubble de esa tarde); el
+corte (dos de los cuatro: un minuto antes de las 07:20:03 del 8 de diciembre, ya la noche del 8, y un minuto después
+de las 06:42:56 del 22 de junio, todavía la del 21); y la primera vez (al cargar el motor, la noche del 8; y, con
+`ver()`, la del 7 como noche elegida y la del 8 como la de hoy). La prueba ve el fallo. La auditoría entera de la
+tanda, al final de la última entrada.
+
+**Lo que queda.** Del cielo, nada: los dos rojos de la nota 111 eran este fallo de la app.
+
+## Las pruebas, sin la base de datos de verdad; y la duración de las excursiones, también traducida
+
+**De dónde sale.** De la auditoría de las notas 110, 114 y 109, el 7 de diciembre. Ese día se creó en la base la
+columna `i18n` de la tienda (`supabase/tienda-i18n.sql`, con el sí de Jérôme): la app la pedía y, sin ella, la lectura
+de la tienda fallaba. Con la lectura ya funcionando, tres pruebas que llamaban a la base de verdad vieron las dos
+fichas de prueba de la tienda (una excursión y un souvenir del 31 de julio, sin traducir) y salieron en rojo:
+`auditar_web.js` las contó como nodos de tarjeta sin `data-tx` («huérfanos 2»), `auditar_sin_traducir.js` vio seis
+textos iguales en castellano y en búlgaro, y `barrido_pantallas.js`, «Barbacoa entre amigos», «Coge tu móvil y escribe
+a tu gente…», «⏱ El tiempo necesario» y «📍 Tenerife» en los otros diez idiomas. La tienda está oculta en la app desde
+el 16 de octubre (`TIENDA_ACTIVA = false`): nadie ve esas fichas; las pruebas leen todo lo que hay en la página.
+
+**Lo que cambia.** Las tres pruebas cortan lo que vaya a `*.supabase.co` (la app lo lleva igual que un corte de red:
+`sbLeer` devuelve `null` y se queda con lo que tiene): miran la app del repositorio, igual en cada pasada, como ya
+hacían con OSRM y Nominatim, y como ya daba por hecho `auditar_web.js` («No hay Supabase aquí»), que prueba la tienda
+con filas puestas a mano. Lo que haya publicado en la tienda es contenido de la base, y se mira aparte, en la web
+publicada: `tools/tienda_i18n.js sacar` dice qué falta por traducir.
+
+**Y la duración.** La app traduce sola la duración de una excursión cuando es cifra y unidad («4 horas», «90 min», «2
+días»); lo que no encaja, como «El tiempo necesario», sale tal cual y se traduce por `i18n`, como el nombre y la
+descripción. Pero el aviso del administrador solo pedía esas dos, y `tools/tienda_i18n.js sacar` tampoco la pedía: con
+el nombre y la descripción traducidos, una excursión salía «traducida» con la duración en castellano en todos los
+idiomas. Ahora el aviso y la herramienta la piden cuando es texto libre (`tiendaDuracionLibre()`, con los patrones de
+la app; la herramienta los lee de `index.html`), y `auditar_web.js` lo comprueba («la tienda, en el idioma de quien
+mira»).
+
+**Puesto y comprobado aquí.** Tres commits de aquí: `auditar_web.js`; `barrido_pantallas.js` y
+`auditar_sin_traducir.js`; y la duración (`index.html`, `tools/tienda_i18n.js` y su comprobación en `auditar_web.js`).
+Pasadas solas sobre la tanda entera, en verde: `auditar_web.js`, con los 214 nodos de `data-tx` y ningún huérfano, y
+`auditar_sin_traducir.js`, sin ningún texto sin traducir en la interfaz, con red y sin red; `barrido_pantallas.js`, en
+la auditoría entera. La tienda de la base de verdad se mira después de publicar, con `tools/tienda_i18n.js sacar`, que
+solo lee.
+
+**Las auditorías enteras de esta tanda.** La primera (t3), sobre las notas 110, 114 y 109 (el árbol `5f2fe2f3`), de
+11:13 a 15:42 UTC: en verde salvo cuatro controles, y el árbol, sin cambios al acabar: los tres de las fichas de
+prueba de la tienda (arriba) y el del cielo, 2 de 311 (el paso de la ISS de las 07:08 del 8 de diciembre, en la carta
+y en el .ics: la entrada anterior). Con lo que los arregla, la tanda entera (t4: las ocho entradas, encima del `main`
+de las 15:46 UTC, el árbol `d8423cd2`), de 15:56 a 20:26 UTC: **todo en verde**, y el árbol, sin cambios. 1133
+lugares, 99 con alias; preguntados al asistente en los once idiomas, los 1133 por su nombre entero y las 51 categorías
+por su rótulo; 199 pantallas y fichas por idioma, y ningún texto sin traducir, con red y sin red; 1.139 etiquetas
+distintas; 161.718 textos leídos en el registro; 2.348 nombres propios en cirílico y ninguna variante sospechosa; los
+idiomas, 61 tablas y 4.026 filas, y el barrido, 6.487 filas completas en búlgaro, polaco y rumano (con lo que dice
+`AUDITORIA-FINAL.md`); el cielo, 315 de 315 (los 311 de antes, los tres nuevos de la noche y uno que solo sale con el
+Sol ya bajo); lo nuevo de la nota 109: los flujos con secretos (75), la CSP de la app y de sus tres páginas fijas
+(80), el manifiesto (18), los errores que se callan (5) y el service worker (149; antes, 111); el arranque sin
+teselas, 11 (nota 114); las notificaciones, cada móvil en su idioma; «He olvidado mi contraseña», 122 de 122, y la
+página de la cuenta, 239 de 239; las emergencias, 305 y 42; la dirección de «A→B», 155 de 155; el globo, 83; el aviso
+de instalar, 79 de 79; el estado de los lugares, 29 de 29; «Organice su día», 686 de 686; el «Pase de viaje», 475 de
+475; el perfil, 155; «Su cuerpo», 879; el entrenador, 89; la isla en 3D, 57; «Antes de salir» y «Mi coche», 250; los
+avisos de AEMET, 32 de 32 y 200 de 200; lo que pide Google Play, 270 de 270; los tours de Jérôme, en los once idiomas
+y en cuatro tamaños; y `app/www/`, 259 ficheros. Después, encima del `main` de las 20:18 UTC (seis commits de los
+robots, entre ellos los elementos nuevos de los satélites, de época 7 de diciembre a las 04:52 UTC), los controles de
+los ficheros de los robots y de la app, en verde, con el cielo entero: 314 de 314 (a esa hora ya está Saturno arriba,
+y el de «con el Sol bajo» no sale).
+
+**Lo que queda.** Antes de abrir la tienda, quitar o reescribir sus dos fichas de prueba del 31 de julio. Y otras
+pruebas que abren la app (`auditar_arranque.js`, `auditar_xss.js`, `probar_movil.js`, `probar_avisos.js` y más) no
+cortan Supabase: la app lee la tienda al arrancar, con tres lecturas a la base de verdad cada vez que se abre (las
+peticiones que contó la nota 117). No las ponen en rojo; se pueden cortar igual, aparte.
+
 ## La política de privacidad · lo que decía y lo que la app hace
 
 Decía dos cosas que no eran ciertas, en los diez idiomas:
