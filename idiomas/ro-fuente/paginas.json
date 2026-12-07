@@ -62,8 +62,8 @@
      "ro": "Favorite:"
     },
     "ppDatosFavTxt": {
-     "es": "los identificadores de los lugares que guarda. Con cuenta se sincronizan; sin cuenta se quedan en su dispositivo.",
-     "ro": "identificatorii locurilor pe care le salvați. Cu un cont, se sincronizează; fără cont, rămân pe dispozitivul dumneavoastră."
+     "es": "los identificadores de los lugares que guarda. Con cuenta se sincronizan; sin cuenta se quedan en su dispositivo. Los lugares que añade a «Ruta del día» se guardan solo en su dispositivo.",
+     "ro": "identificatorii locurilor pe care le salvați. Cu un cont, se sincronizează; fără cont, rămân pe dispozitivul dumneavoastră. Locurile pe care le adăugați la «Traseul zilei» rămân doar pe dispozitivul dumneavoastră."
     },
     "ppDatosPerfil": {
      "es": "Perfil (opcional):",

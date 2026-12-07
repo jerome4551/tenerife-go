@@ -13,7 +13,7 @@
 "ppDatosCuentaTxt":"adresa de e-mail și parola. Sunt gestionate de",
 "ppDatosRls":", care păstrează parola criptată; noi nu o vedem.",
 "ppDatosFav":"Favorite:",
-"ppDatosFavTxt":"identificatorii locurilor pe care le salvați. Cu un cont, se sincronizează; fără cont, rămân pe dispozitivul dumneavoastră.",
+"ppDatosFavTxt":"identificatorii locurilor pe care le salvați. Cu un cont, se sincronizează; fără cont, rămân pe dispozitivul dumneavoastră. Locurile pe care le adăugați la «Traseul zilei» rămân doar pe dispozitivul dumneavoastră.",
 "ppDatosCoche":"Mașina mea și locația mea (opțional):",
 "ppDatosCocheTxt":"dacă atingeți «Am parcat aici», poziția mașinii, precizia ei, ora și nota pe care o scrieți (nivel, loc…). Acestea rămân doar pe dispozitivul dumneavoastră, pentru a marca mașina pe hartă și a vă spune la ce distanță se află, și se șterg cu «Ștergeți». Dacă atingeți «Înapoi pe jos», această poziție se deschide în aplicația de hărți a telefonului (Hărți de la Apple sau Google Maps) pentru traseu. «Trimiteți locația mea» caută locația dumneavoastră doar când atingeți butonul și o trimite numai persoanei pe care o alegeți din telefon (meniul de partajare, WhatsApp, SMS sau copiere). Aplicația nu trimite nimic din toate acestea către vreun server.",
 "ppDatosPerfil":"Profil (opțional):",

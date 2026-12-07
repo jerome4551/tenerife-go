@@ -13,7 +13,7 @@
 "ppDatosCuentaTxt":"indirizzo e-mail e password. Sono gestiti da",
 "ppDatosRls":", che conserva la password cifrata; noi non la vediamo mai.",
 "ppDatosFav":"Preferiti:",
-"ppDatosFavTxt":"gli identificativi dei luoghi che salva. Con un account si sincronizzano; senza, restano sul Suo dispositivo.",
+"ppDatosFavTxt":"gli identificativi dei luoghi che salva. Con un account si sincronizzano; senza, restano sul Suo dispositivo. I luoghi che aggiunge a «Itinerario del giorno» restano solo sul Suo dispositivo.",
 "ppDatosCoche":"La mia auto e la mia posizione (facoltativo):",
 "ppDatosCocheTxt":"se tocca «Ho parcheggiato qui», la posizione dell’auto, la sua precisione, l’ora e la nota che scrive (piano, posto…). Restano solo sul suo dispositivo, per segnare l’auto sulla mappa e dirle a che distanza si trova, e si cancellano con «Cancellare». Se tocca «Tornare a piedi», quella posizione si apre nell’app di mappe del telefono (Mappe di Apple o Google Maps) per il percorso. «Inviare la mia posizione» cerca la sua posizione solo quando lo tocca e la invia unicamente a chi sceglie lei dal telefono (il menu di condivisione, WhatsApp, SMS o copiare). L’app non invia niente di tutto questo a nessun server.",
 "ppDatosPerfil":"Profilo (facoltativo):",

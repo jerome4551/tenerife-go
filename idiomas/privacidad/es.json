@@ -15,7 +15,7 @@
 "ppDatosCuentaTxt":"correo electrónico y contraseña. Los gestiona",
 "ppDatosRls":", que guarda la contraseña cifrada; nosotros no la vemos.",
 "ppDatosFav":"Favoritos:",
-"ppDatosFavTxt":"los identificadores de los lugares que guarda. Con cuenta se sincronizan; sin cuenta se quedan en su dispositivo.",
+"ppDatosFavTxt":"los identificadores de los lugares que guarda. Con cuenta se sincronizan; sin cuenta se quedan en su dispositivo. Los lugares que añade a «Ruta del día» se guardan solo en su dispositivo.",
 "ppDatosCoche":"Mi coche y mi posición (opcional):",
 "ppDatosCocheTxt":"si toca «Aparqué aquí», la posición del coche, su precisión, la hora y la nota que escriba (planta, plaza…). Se guardan solo en su dispositivo, para marcar el coche en el mapa y decirle a qué distancia está, y se borran con «Borrar». Si toca «Volver a pie», esa posición se abre en la app de mapas del móvil (Mapas de Apple o Google Maps) para la ruta. «Enviar mi posición» busca su ubicación solo cuando lo toca y la manda únicamente a quien usted elija desde el móvil (la hoja de compartir, WhatsApp, SMS o copiar). La app no envía nada de esto a ningún servidor.",
 "ppDatosPerfil":"Perfil (opcional):",

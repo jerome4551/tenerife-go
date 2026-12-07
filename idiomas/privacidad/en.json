@@ -13,7 +13,7 @@
 "ppDatosCuentaTxt":"email address and password. They are handled by",
 "ppDatosRls":", which stores the password encrypted; we never see it.",
 "ppDatosFav":"Favourites:",
-"ppDatosFavTxt":"the identifiers of the places you save. With an account they sync; without one they stay on your device.",
+"ppDatosFavTxt":"the identifiers of the places you save. With an account they sync; without one they stay on your device. The places you add to “Day Route” are kept only on your device.",
 "ppDatosCoche":"My car and my location (optional):",
 "ppDatosCocheTxt":"if you tap «I parked here», the car’s position, its accuracy, the time and any note you write (level, space…). They stay only on your device, to mark the car on the map and tell you how far away it is, and «Delete» removes them. If you tap «Walk back», that position opens in your phone’s maps app (Apple Maps or Google Maps) for the route. «Send my location» looks up your location only when you tap it and sends it only to whoever you choose from your phone (the share sheet, WhatsApp, text message or copy). The app sends none of this to any server.",
 "ppDatosPerfil":"Profile (optional):",

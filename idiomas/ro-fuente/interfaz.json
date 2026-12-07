@@ -5203,12 +5203,12 @@
    "clave": "tx",
    "forma": "lista",
    "es": [
-    "Con perro",
-    "Sitios pet friendly"
+    "Con mascotas",
+    "Playas, parques y paseos"
    ],
    "ro": [
-    "Cu câinele",
-    "Locuri pet friendly"
+    "Cu animale de companie",
+    "Plaje, parcuri și promenade"
    ]
   },
   {
@@ -5256,11 +5256,11 @@
    "forma": "lista",
    "es": [
     "Mañana",
-    "2–3 h · 2 paradas"
+    "2–3 h · hasta 2 paradas"
    ],
    "ro": [
     "Dimineața",
-    "2–3 h · 2 opriri"
+    "2–3 h · până la 2 opriri"
    ]
   },
   {
@@ -5269,11 +5269,11 @@
    "forma": "lista",
    "es": [
     "Tarde",
-    "3–4 h · 2–3 paradas"
+    "3–4 h · hasta 3 paradas"
    ],
    "ro": [
     "După-amiaza",
-    "3–4 h · 2–3 opriri"
+    "3–4 h · până la 3 opriri"
    ]
   },
   {
@@ -5282,11 +5282,11 @@
    "forma": "lista",
    "es": [
     "Medio día",
-    "4–5 h · 3–4 paradas"
+    "4–5 h · hasta 4 paradas"
    ],
    "ro": [
     "Jumătate de zi",
-    "4–5 h · 3–4 opriri"
+    "4–5 h · până la 4 opriri"
    ]
   },
   {
@@ -5295,11 +5295,11 @@
    "forma": "lista",
    "es": [
     "Día completo",
-    "7–8 h · 5–6 paradas"
+    "7–8 h · hasta 6 paradas"
    ],
    "ro": [
     "Zi întreagă",
-    "7–8 h · 5–6 opriri"
+    "7–8 h · până la 6 opriri"
    ]
   },
   {
@@ -5518,13 +5518,6 @@
    "forma": "texto",
    "es": "(reserva necesaria)",
    "ro": "(rezervare necesară)"
-  },
-  {
-   "tabla": "DP_UI",
-   "clave": "pausa",
-   "forma": "texto",
-   "es": "🍽️ Pausa",
-   "ro": "🍽️ Pauză"
   },
   {
    "tabla": "DP_UI",

@@ -69,7 +69,8 @@
  * seguidos lo que no es realmente interesante después de comer, comer otra
  * vez»):
  *   · los topes del codigo son los de las tarjetas, en los once idiomas
- *     (DP_TOPE_MIN, DP_MIN_PARADAS y DP_STOPS contra «7–8 h · 5–6 paradas»);
+ *     (DP_TOPE_MIN y DP_STOPS contra «7–8 h · hasta 6 paradas»; hasta el 7 de
+ *     diciembre de 2026 decian tambien el minimo, DP_MIN_PARADAS: «5–6»);
  *   · donde se come, con una lista propia de tipos de ficha: cada lugar de
  *     gastronomia es de comer o una visita, ninguno sin clasificar, y la app
  *     dice lo mismo de todos los lugares;
@@ -684,7 +685,7 @@ const RECORRER = async () => {
       caso(`[es] y lo que su ficha da por obligatorio (reserva o permiso obligatorio, imprescindible, necesita autorizacion, solo con cita) lleva reserva`, p.obligaSinReserva.length === 0, p.obligaSinReserva.join(', '));
       caso(`[es] en guagua, ${m.aPie} tramos a pie y ${m.conLinea} con linea: a pie el paseo y lo que se anda antes, con linea nunca un paseo, y sin guagua solo lo que no se anda`,
         m.mal.guagua.length === 0 && m.aPie > 0 && m.conLinea > 0, ej(m.mal.guagua));
-      console.log(`  info  ${m.conMinimo} de ${m.n} con las paradas que promete su tarjeta; los demas, menos, para caber en su tiempo`);
+      console.log(`  info  ${m.conMinimo} de ${m.n} con el minimo de paradas de su tiempo (DP_MIN_PARADAS); los demas, menos, para caber en su tiempo (la tarjeta dice «hasta N»)`);
       caso(`[es] «Otro» con «Sorpréndeme»: la comida por otro sitio de comer, una visita por otra visita, nada cerrado`, p.otro.length === 0, ej(p.otro));
       {
         const r = p.rutas48;
@@ -714,8 +715,9 @@ const RECORRER = async () => {
     }
     {
       const malT = d.topes.filter(x => {
+        // «7–8 h · hasta 6 paradas»: las horas, el tope en minutos; y una cifra de paradas, el maximo (nota 120)
         const m = x.sub.match(/(\d+)–(\d+)\D+?(\d+)(?:–(\d+))?/);
-        return !m || +m[2] * 60 !== x.tope || +m[3] !== x.min || +(m[4] || m[3]) !== x.max;
+        return !m || +m[2] * 60 !== x.tope || m[4] !== undefined || +m[3] !== x.max;
       });
       caso(`[${L}] los topes del itinerario son los de sus tarjetas (${d.topes.map(x => x.sub).join(' / ')})`, d.topes.length === 4 && malT.length === 0, JSON.stringify(malT));
     }

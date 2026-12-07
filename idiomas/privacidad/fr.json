@@ -13,7 +13,7 @@
 "ppDatosCuentaTxt":"adresse e-mail et mot de passe. Ils sont gérés par",
 "ppDatosRls":", qui conserve le mot de passe chiffré ; nous ne le voyons jamais.",
 "ppDatosFav":"Favoris :",
-"ppDatosFavTxt":"les identifiants des lieux que vous enregistrez. Avec un compte ils se synchronisent ; sans compte ils restent sur votre appareil.",
+"ppDatosFavTxt":"les identifiants des lieux que vous enregistrez. Avec un compte ils se synchronisent ; sans compte ils restent sur votre appareil. Les lieux que vous ajoutez à « Itinéraire du jour » restent uniquement sur votre appareil.",
 "ppDatosCoche":"Ma voiture et ma position (facultatif) :",
 "ppDatosCocheTxt":"si vous touchez «Ma voiture est ici», la position de la voiture, sa précision, l’heure et la note que vous écrivez (niveau, place…). Elles restent uniquement sur votre appareil, pour marquer la voiture sur la carte et vous dire à quelle distance elle se trouve, et s’effacent avec «Effacer». Si vous touchez «Revenir à pied», cette position s’ouvre dans l’app de cartes du téléphone (Plans d’Apple ou Google Maps) pour l’itinéraire. «Envoyer ma position» cherche votre position seulement quand vous le touchez et l’envoie uniquement à la personne que vous choisissez depuis votre téléphone (la feuille de partage, WhatsApp, SMS ou copier). L’app n’envoie rien de tout cela à aucun serveur.",
 "ppDatosPerfil":"Profil (facultatif) :",

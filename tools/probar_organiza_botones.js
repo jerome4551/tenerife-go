@@ -35,6 +35,25 @@
  *      accion de una parada es un boton, la ✕ se llama «Quitar del itinerario» en su idioma; «🔄 Otro» y «✕» con el
  *      teclado dejan el foco en la parada.
  *   7. El italiano de «Sorpréndeme»: «Un po’ di tutto».
+ *
+ * Y lo que decidio Jerome de la nota 119 (7 de diciembre de 2026, nota 120: «1 arréglalo 2 arréglalo 3 arréglalo
+ * 4 únelo 5 arréglalo»):
+ *   8. Medio día y día completo sin parada para comer: en un barrido (las catorce tarjetas, los cuatro tiempos, los
+ *      cuatro transportes, las tres zonas, un azar) la linea «🍽️ Este itinerario no lleva parada para comer…» sale
+ *      justo en esos, y en ninguno mas; en los once idiomas, con su fila; y con el dedo, al quitar la comida con su ✕.
+ *   9. Las tarjetas de tiempo dicen «hasta N paradas», con N el tope del codigo (DP_STOPS), en los once idiomas; y en el
+ *      mismo barrido ningun itinerario pasa de N visitas.
+ *  10. «Ruta del día» se guarda en el movil (tenerife.rutaDia): «🗓️+», la ✕ de la lista y el «+» de las sugerencias la
+ *      guardan; al volver a abrir la app sigue igual, en su orden, con su numero en el boton de Rutas; lo guardado que
+ *      no es un lugar del mapa, repetido o roto no entra; y con el almacenamiento lleno la app sigue sin error.
+ *  11. La tarjeta de las mascotas se llama como la categoria (🐾 y su nombre, en los once idiomas), y el titulo del
+ *      itinerario tambien.
+ *  12. Los avisos de AEMET de hoy que tocan las paradas (con los ficheros de prueba de tools/avisos_prueba.js, servidos
+ *      en lugar de datos/avisos-aemet.json): con un costero naranja en el sur, un itinerario de playas del sur lo dice
+ *      igual que el panel del tiempo (sus lineas y su pie), en los once idiomas, y uno en Las Cañadas no; tocar el
+ *      aviso o «Antes de salir ›» abre esa pantalla en «Hoy»; uno sin contorno cuenta para todas las paradas; los de
+ *      mañana y los caducados no salen; con el fichero viejo lo dice, y sin fichero tambien; y si el fichero llega
+ *      despues del itinerario, sale al llegar.
  *   Y ningun error de pagina.
  *
  *     node tools/probar_organiza_botones.js PUERTO      (con la app servida en ese puerto, como en tools/auditar.sh) */
@@ -44,6 +63,7 @@ const PUERTO = process.argv[2] || '8766';
 const ORIGEN = 'http://127.0.0.1:' + PUERTO;
 const APP = ORIGEN + '/index.html';
 const IDIOMAS = ['es', 'en', 'fr', 'de', 'it', 'nl', 'zh', 'zht', 'bg', 'pl', 'ro'];
+const AVISOS = require('./avisos_prueba.js');
 
 let bien = 0, malos = 0;
 const errores = [];
@@ -66,8 +86,10 @@ const sesion = () => ({ access_token: ACCESO, token_type: 'bearer', expires_in: 
 const CORS = { 'access-control-allow-origin': '*', 'access-control-allow-headers': '*', 'access-control-allow-methods': '*' };
 
 let navegador;
-/* Una pagina: op.ancho, op.alto, op.dentro (con la sesion iniciada), op.raton (un escritorio: raton y sin dedo).
-   Lo de fuera no sale; Supabase se contesta aqui y se apunta lo que se le manda a favorites. */
+/* Una pagina: op.ancho, op.alto, op.dentro (con la sesion iniciada), op.raton (un escritorio: raton y sin dedo),
+   op.avisos (una funcion que da el fichero de avisos de AEMET que se sirve, o 404; puede esperar), op.rutaDia (lo que
+   hay guardado de «Ruta del día» al abrir, solo la primera vez). Lo de fuera no sale; Supabase se contesta aqui y se
+   apunta lo que se le manda a favorites. */
 async function abrir(op) {
   op = op || {};
   const ctx = await navegador.newContext({ viewport: { width: op.ancho || 390, height: op.alto || 844 }, isMobile: !op.raton,
@@ -95,6 +117,11 @@ async function abrir(op) {
     if (camino === 'logout') return r.fulfill({ status: 204, headers: CORS });
     return json(400, { code: 400, error_code: 'validation_failed', msg: 'no esperado por el control' });
   });
+  if (op.avisos) await p.route('**/datos/avisos-aemet.json', async r => {
+    const f = await op.avisos();
+    return f === 404 ? r.fulfill({ status: 404, contentType: 'text/plain', body: 'no' })
+      : r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(f) });
+  });
   await p.addInitScript(s => {
     try {
       localStorage.setItem('tenerife.tour.seen', '99'); localStorage.setItem('tenerife.welcome.seen', '1'); localStorage.setItem('tg_lang', 'es');
@@ -102,6 +129,10 @@ async function abrir(op) {
       if (s) localStorage.setItem('tenerife-go-auth', s);
     } catch (e) {}
   }, op.dentro ? JSON.stringify(sesion()) : null);
+  // lo guardado de «Ruta del día», solo al abrir: al recargar se queda lo que la app guardo
+  if (op.rutaDia !== undefined) await p.addInitScript(v => {
+    try { if (!sessionStorage.getItem('prueba.rutaDia')) { localStorage.setItem('tenerife.rutaDia', v); sessionStorage.setItem('prueba.rutaDia', '1'); } } catch (e) {}
+  }, op.rutaDia);
   await p.goto(APP, { waitUntil: 'load' });
   await p.waitForFunction(() => window.AppAuth && typeof window.setLang === 'function' && typeof window.dpiGenerate === 'function' &&
     (window.AppAuth.isReady() || !window.supabase), null, { timeout: 20000 });
@@ -398,6 +429,280 @@ async function seccion(titulo, f) {
     const it = await p.evaluate(() => DP_CARDS.find(c => c.id === 'mix').tx.it[1]);
     ok(it === 'Un po’ di tutto', '«Un po’ di tutto», con el apostrofo de «po’»', it);
     await ctx.close();
+  });
+
+  /* ── Lo que decidio Jerome de la nota 119 (nota 120) ───────────────────────────────────────────────────────────── */
+
+  /* un barrido corto, como el de la nota 119 con un azar: las catorce tarjetas, los cuatro tiempos, los cuatro
+     transportes y las tres zonas (672 itinerarios), llamando a las funciones */
+  const barrido = p => p.evaluate(() => {
+    if (!routePanelOpen) toggleRoutePanel(); switchRouteTab('planner');
+    const r = { n: 0, sin: 0, con: 0, mal: [], pasan: [], primero: null, maxVisitas: {} };
+    for (const c of DP_CARDS) for (const tiempo of ['morning', 'afternoon', 'halfday', 'fullday'])
+    for (const modo of ['coche', 'guagua', 'pie', 'bici']) for (const zona of ['norte', 'sur', 'igual']) {
+      window.__sem.v = 5001;
+      dpiReset(); dpiTime = tiempo; dpiSelectedZones = [c.id]; dpiZone = c.id; dpiZona = zona; dpiTransport = modo;
+      dpiGenerate(); r.n++;
+      const st = dpCurrentStops, l = document.getElementById('dpi-sin-comida'), nombre = [c.id, tiempo, modo, zona].join('/');
+      const conComida = tiempo === 'halfday' || tiempo === 'fullday';
+      const debe = conComida && st.length > 0 && !st.some(dpEsComida);
+      if (debe) { r.sin++; if (!r.primero) r.primero = nombre; } else if (conComida && st.length) r.con++;
+      const sale = !l.hidden && !!l.textContent && l.textContent === dpT('sinParadaComida');
+      if (sale !== debe || (!debe && (!l.hidden || l.textContent))) r.mal.push(nombre + (debe ? ': sin la linea' : ': con la linea'));
+      const visitas = st.length - (conComida ? st.filter(dpEsComida).length : 0);
+      r.maxVisitas[tiempo] = Math.max(r.maxVisitas[tiempo] || 0, visitas);
+      if (visitas > DP_STOPS[tiempo]) r.pasan.push(nombre + ': ' + visitas + ' de ' + DP_STOPS[tiempo]);
+    }
+    return r;
+  });
+
+  await seccion('8. Medio día y día completo sin parada para comer: lo dice', async () => {
+    const { ctx, p } = await abrir({ nombre: 'sin comida' });
+    const b = await barrido(p);
+    ok(b.n === 672 && b.sin > 0 && b.con > 0 && b.mal.length === 0,
+      `en ${b.n} itinerarios, la linea en los ${b.sin} de medio día o día completo sin sitio de comer, y en ninguno mas (${b.con} con comida, ni en los de mañana o tarde)`, b.mal.slice(0, 6));
+    const idiomas = await p.evaluate(async ([L, caso]) => {
+      const [tipo, tiempo, modo, zona] = caso.split('/');
+      window.__sem.v = 5001;
+      dpiReset(); dpiTime = tiempo; dpiSelectedZones = [tipo]; dpiZone = tipo; dpiZona = zona; dpiTransport = modo; dpiGenerate();
+      const mal = [];
+      for (const l of L) {
+        setLang(l); await new Promise(r => setTimeout(r, 60));
+        const e = document.getElementById('dpi-sin-comida'), fila = DP_UI.sinParadaComida && DP_UI.sinParadaComida[l];
+        if (!fila || e.hidden || e.textContent !== fila) mal.push(l + ': ' + (e.hidden ? '(no sale)' : e.textContent));
+      }
+      setLang('es');
+      return mal;
+    }, [IDIOMAS, b.primero]);
+    ok(idiomas.length === 0, `la linea, con su fila, en los once idiomas (${b.primero})`, idiomas);
+    // con el dedo: uno con su comida, y se quita la comida con su ✕
+    const conComida = await p.evaluate(() => {
+      for (let k = 1; k <= 40; k++) {
+        window.__sem.v = 7000 + k;
+        dpiReset(); dpiTime = 'fullday'; dpiSelectedZones = ['cultura']; dpiZone = 'cultura'; dpiZona = 'norte'; dpiTransport = 'coche'; dpiGenerate();
+        const i = dpCurrentStops.findIndex(dpEsComida);
+        if (i >= 0) {
+          // a la vista, como cuando se llega con el dedo (dpiSelectTransport): el paso del itinerario
+          document.querySelectorAll('.dpi-step').forEach(s => s.classList.remove('active'));
+          document.getElementById('dpi-step-4').classList.add('active');
+          document.getElementById('dpi-loading').style.display = 'none';
+          return { i, id: dpCurrentStops[i].id, sale: !document.getElementById('dpi-sin-comida').hidden };
+        }
+      }
+      return null;
+    });
+    ok(!!conComida && !conComida.sale, 'con su comida, la linea no sale', conComida);
+    if (conComida) {
+      await toca(p, `#dpi-stop-${conComida.i} .dp-remove-btn`);
+      await espera(300);
+      const quitada = await p.evaluate(() => { const e = document.getElementById('dpi-sin-comida');
+        return { sale: !e.hidden, txt: e.textContent, fila: dpT('sinParadaComida'), comida: dpCurrentStops.some(dpEsComida) }; });
+      ok(!quitada.comida && quitada.sale && quitada.txt === quitada.fila, `al quitar la comida (${conComida.id}) con su ✕, la linea sale`, quitada);
+    }
+    await ctx.close();
+  });
+
+  await seccion('9. Las tarjetas de tiempo: «hasta N paradas», con el tope del codigo', async () => {
+    const { ctx, p } = await abrir({ nombre: 'hasta' });
+    const r = await p.evaluate(async L => {
+      if (!routePanelOpen) toggleRoutePanel(); switchRouteTab('planner'); dpiReset();
+      const mal = [], vistos = [];
+      for (const l of L) {
+        setLang(l); await new Promise(r => setTimeout(r, 60));
+        for (const o of DP_TIMES) {
+          const c = document.querySelector('#dpi-time-grid [data-opt="' + o.id + '"] .dp-time-sub');
+          const sub = c ? c.textContent : '', paradas = sub.split(' · ')[1] || '';
+          const cifras = paradas.match(/\d+/g) || [];
+          if (sub !== o.tx[l][1] || cifras.length !== 1 || +cifras[0] !== DP_STOPS[o.id]) mal.push(l + ' ' + o.id + ': ' + sub);
+          if (l === 'es') vistos.push(sub);
+        }
+      }
+      setLang('es');
+      return { mal, vistos };
+    }, IDIOMAS);
+    ok(r.mal.length === 0, `en los once idiomas, una cifra de paradas, la de DP_STOPS (${r.vistos.join(' / ')})`, r.mal);
+    const b = await barrido(p);
+    ok(b.n === 672 && b.pasan.length === 0, `en ${b.n} itinerarios, ninguno con mas visitas que su tarjeta (como mucho: ${JSON.stringify(b.maxVisitas)})`, b.pasan.slice(0, 6));
+    await ctx.close();
+  });
+
+  await seccion('10. «Ruta del día» se guarda en el movil', async () => {
+    const guardada = p => p.evaluate(() => ({ app: dayTripStops.slice(), movil: JSON.parse(localStorage.getItem('tenerife.rutaDia') || 'null') }));
+    const reabrir = async p => {
+      await p.reload({ waitUntil: 'load' });
+      await p.waitForFunction(() => typeof window.dpiGenerate === 'function' && typeof window.setLang === 'function', null, { timeout: 20000 });
+      // la bienvenida sale al abrir, como en abrir()
+      await p.evaluate(() => { const c = document.getElementById('v19-welcome-start'); if (c && c.offsetParent) c.click(); });
+      await espera(700);
+      return p.evaluate(() => ({ ids: dayTripStops.slice(), boton: (document.getElementById('route-badge') || {}).textContent,
+        lista: [...document.querySelectorAll('#daytrip-myroute-list .myroute-item .myroute-item-name')].map(x => x.textContent),
+        nombres: dayTripStops.map(id => nombreLugar(places.find(x => x.id === id))), cuenta: document.getElementById('daytrip-count-pill').textContent }));
+    };
+    const { ctx, p } = await abrir({ nombre: 'ruta guardada' });
+    const ids = await planear(p, 'morning', ['cultura'], 'norte', 'coche');
+    await toca(p, '.dpi-footer [onclick="dpiSaveToRoute()"]');
+    await espera(500);
+    const g1 = await guardada(p);
+    ok(g1.app.join() === ids.join() && JSON.stringify(g1.movil) === JSON.stringify(ids), '«🗓️+»: la ruta, en el movil (tenerife.rutaDia), en su orden', g1);
+    const t1 = await reabrir(p);
+    ok(t1.ids.join() === ids.join() && t1.boton === String(ids.length) && t1.cuenta === String(ids.length) && t1.lista.join() === t1.nombres.join(),
+      `al volver a abrir la app, la ruta sigue: las ${ids.length} paradas, en su orden, en la lista y con su numero en el boton de Rutas`, t1);
+    // la ✕ de la lista, con el dedo
+    if (!(await p.evaluate(() => routePanelOpen))) { await toca(p, '#v19-nav-routes'); await espera(400); }
+    await p.evaluate(() => switchRouteTab('day')); await espera(300);
+    await toca(p, '#daytrip-myroute-list .myroute-item:nth-child(1) .myroute-item-btn.remove');
+    await espera(300);
+    const g2 = await guardada(p);
+    ok(g2.app.join() === ids.slice(1).join() && JSON.stringify(g2.movil) === JSON.stringify(ids.slice(1)), 'la ✕ de la lista la quita tambien del movil', g2);
+    const t2 = await reabrir(p);
+    ok(t2.ids.join() === ids.slice(1).join() && t2.boton === String(ids.length - 1), 'y al volver a abrir, sigue sin ella', t2);
+    // el «+» de las sugerencias de «Ruta del día»
+    if (!(await p.evaluate(() => routePanelOpen))) { await toca(p, '#v19-nav-routes'); await espera(400); }
+    await p.evaluate(() => switchRouteTab('day')); await espera(300);
+    await toca(p, '.daytrip-zone[data-zone="north"]'); await espera(300);
+    const nuevo = await p.evaluate(() => [...document.querySelectorAll('#daytrip-catalog-list .catalog-item-add')]
+      .map(x => (x.getAttribute('onclick').match(/'([^']+)'/) || [])[1]).find(id => id && !dayTripStops.includes(id)) || null);
+    if (nuevo) await toca(p, `#daytrip-catalog-list .catalog-item-add[onclick="toggleDayTripStop('${nuevo}')"]`);
+    await espera(300);
+    const g3 = await guardada(p);
+    ok(!!nuevo && g3.app.includes(nuevo) && JSON.stringify(g3.movil) === JSON.stringify(g3.app), `el «+» de las sugerencias (${nuevo}) la guarda tambien`, g3);
+    // con el almacenamiento lleno: la ruta cambia en la app, sin error
+    const lleno = await p.evaluate(() => {
+      const orig = Storage.prototype.setItem;
+      Storage.prototype.setItem = function (k, v) { if (k === 'tenerife.rutaDia') throw new DOMException('lleno', 'QuotaExceededError'); return orig.call(this, k, v); };
+      const antes = dayTripStops.length;
+      try { removeDayTripStop(dayTripStops[0]); } finally { Storage.prototype.setItem = orig; }
+      return { antes, despues: dayTripStops.length, lista: document.querySelectorAll('#daytrip-myroute-list .myroute-item').length };
+    });
+    ok(lleno.despues === lleno.antes - 1 && lleno.lista === lleno.despues, 'con el almacenamiento lleno, la ruta cambia en la app, sin error', lleno);
+    await ctx.close();
+    // lo guardado que no vale: lugares que no estan, repetidos, cosas que no son un nombre, y un fichero roto
+    for (const [que, guardado, espera_] of [
+      ['un lugar que ya no esta, uno repetido y cosas que no son un nombre', JSON.stringify(['no-existe', 'teide', 'teide', 5, null, 'masca']), ['teide', 'masca']],
+      ['un texto roto', '{"teide"', []],
+      ['algo que no es una lista', JSON.stringify({ teide: 1 }), []],
+    ]) {
+      const a = await abrir({ nombre: 'guardado ' + que, rutaDia: guardado });
+      const r = await a.p.evaluate(() => ({ ids: dayTripStops.slice(), boton: (document.getElementById('route-badge') || {}).textContent, lista: document.querySelectorAll('#daytrip-myroute-list .myroute-item').length }));
+      ok(r.ids.join() === espera_.join() && r.lista === espera_.length, `guardado ${que}: ${espera_.length ? 'entran ' + espera_.join(', ') : 'no entra nada'}, sin error`, r);
+      await a.ctx.close();
+    }
+  });
+
+  await seccion('11. La tarjeta de las mascotas se llama como la categoria', async () => {
+    const { ctx, p } = await abrir({ nombre: 'mascotas' });
+    const r = await p.evaluate(async L => {
+      if (!routePanelOpen) toggleRoutePanel(); switchRouteTab('planner'); dpiReset();
+      const mal = [], vistos = [];
+      for (const l of L) {
+        setLang(l); await new Promise(r => setTimeout(r, 60));
+        const c = document.querySelector('#dpi-zone-grid [data-zone="petfriendly"]');
+        const icono = c ? c.querySelector('.dp-zone-icon').textContent : '', nombre = c ? c.querySelector('.dp-zone-label').textContent : '';
+        const cat = String((t().categories || {}).petfriendly || '');
+        if (!c || icono !== categoriesBase.petfriendly.icon || cat !== nombre + ' ' + icono) mal.push(l + ': ' + icono + ' ' + nombre + ' | la categoria: ' + cat);
+        vistos.push(nombre);
+      }
+      setLang('es');
+      return { mal, vistos };
+    }, IDIOMAS);
+    ok(r.mal.length === 0, `${'🐾'} y el nombre de la categoria, en los once idiomas (${r.vistos.join(' · ')})`, r.mal);
+    await planear(p, 'morning', ['petfriendly'], 'igual', 'coche');
+    const titulo = await p.evaluate(() => ({ t: document.getElementById('dpi-result-title').textContent.trim(), cat: t().categories.petfriendly }));
+    ok(titulo.t === '🐾 ' + titulo.cat.replace(/ 🐾$/, ''), 'y el titulo del itinerario: «' + titulo.t + '»', titulo);
+    await ctx.close();
+  });
+
+  await seccion('12. Los avisos de AEMET de hoy que tocan las paradas', async () => {
+    const F = AVISOS.ficheros();
+    const con = avisos => Object.assign({}, F.sinAvisos, { avisos });
+    let servir = con([F.naranjaCosta]);
+    const { ctx, p } = await abrir({ nombre: 'aemet', avisos: () => servir });
+    const leer = () => p.evaluate(() => {
+      const c = document.getElementById('dpi-aemet'), mc = document.getElementById('mc-avisos');
+      return { sale: !c.hidden, txt: c.textContent, lineas: [...c.querySelectorAll('.wx-linea-btn')].map(x => x.className + ' | ' + x.textContent),
+        ir: (c.querySelector('.dpi-aemet-ir') || {}).textContent || null, panel: mc ? mc.textContent : null, antes: tx('antesTitulo') + ' ›', estado: wxEstado };
+    });
+    const traer = async f => { servir = f; await p.evaluate(() => fetchWxAlerts()); await espera(150); };
+    await traer(con([F.naranjaCosta]));
+    const playas = await planear(p, 'halfday', ['playa'], 'sur', 'coche');
+    const sur = await leer();
+    ok(sur.sale && sur.lineas.length === 1 && /wx-naranja/.test(sur.lineas[0]) && sur.ir === sur.antes && sur.txt === sur.panel + sur.antes,
+      'un costero naranja en el sur y playas del sur: el aviso, igual que en el panel del tiempo (linea y pie), y «' + sur.antes + '»', sur);
+    const idiomas = await p.evaluate(async L => {
+      const mal = [];
+      for (const l of L) {
+        setLang(l); await new Promise(r => setTimeout(r, 80));
+        const c = document.getElementById('dpi-aemet'), mc = document.getElementById('mc-avisos'), antes = tx('antesTitulo') + ' ›';
+        if (c.hidden || !c.querySelector('.wx-linea-btn') || c.textContent !== mc.textContent + antes) mal.push(l + ': ' + c.textContent + ' | ' + mc.textContent);
+      }
+      setLang('es');
+      return mal;
+    }, IDIOMAS);
+    ok(idiomas.length === 0, 'en los once idiomas, lo mismo que el panel', idiomas);
+    // tocar el aviso, y «Antes de salir ›»: esa pantalla, en «Hoy»
+    for (const [que, sel] of [['el aviso', '#dpi-aemet .wx-linea-btn'], ['«Antes de salir ›»', '#dpi-aemet .dpi-aemet-ir']]) {
+      await toca(p, sel);
+      await p.waitForFunction(() => { const a = document.getElementById('antes-panel'), h = document.getElementById('antes-pest-hoy');
+        return a && !a.hidden && h && h.getAttribute('aria-selected') === 'true'; }, null, { timeout: 8000 }).catch(() => {});
+      const a = await p.evaluate(() => { const a = document.getElementById('antes-panel'), h = document.getElementById('antes-pest-hoy');
+        return { abierta: !!a && !a.hidden, hoy: !!h && h.getAttribute('aria-selected') === 'true' }; });
+      ok(a.abierta && a.hoy, 'tocar ' + que + ' abre «Antes de salir», en «Hoy»', a);
+      await p.evaluate(() => { if (window.TG_ANTES) window.TG_ANTES.cerrar(); });
+      await espera(300);
+    }
+    // un itinerario en Las Cañadas, lejos de esa costa: no sale
+    const canadas = ['roques-garcia', 'mirador-la-ruleta', 'llano-ucanca'];
+    const lejos = await p.evaluate(ids => {
+      dpiRenderResult(ids.map(id => places.find(x => x.id === id)));
+      const a = wxVigentes()[0], cs = a.zonas[0].poligonos.map(wxLeerContorno);
+      return { km: dpCurrentStops.map(x => Math.round(Math.min(...cs.map(c => wxKmAlBorde(c, x.lat, x.lng))) * 10) / 10), sale: !document.getElementById('dpi-aemet').hidden };
+    }, canadas);
+    ok(lejos.km.length === 3 && lejos.km.every(k => k > 2) && !lejos.sale, `en Las Cañadas (a ${lejos.km.join(', ')} km de esa costa): no sale`, lejos);
+    // uno que llega sin contorno cuenta para todas las paradas, como en el panel del mar
+    await traer(con([F.amarillo]));
+    const sinContorno = await leer();
+    ok(sinContorno.sale && sinContorno.lineas.length === 1 && /wx-amarillo/.test(sinContorno.lineas[0]), 'uno sin contorno (lluvias, amarillo) cuenta tambien en Las Cañadas', sinContorno);
+    /* mañana, caducado, ninguno: nada. Con las playas del sur, que el costero toca: con las de Las Cañadas no saldria
+       por la zona, no por el dia (asi lo hacia la primera version de esta prueba, y no veia que se quitara «hoy»). */
+    for (const [que, f] of [['el costero, de mañana', F.deManana], ['uno caducado', F.caducado], ['ninguno', F.sinAvisos]]) {
+      await traer(f);
+      const r = Object.assign(await p.evaluate(ids => {
+        dpiRenderResult(ids.map(id => places.find(x => x.id === id)));
+        return { toca: wxVigentes().some(a => dpCurrentStops.some(q => wxAvisoEn(a, q.lat, q.lng))) };
+      }, playas), await leer());
+      ok(!r.sale && !r.txt && r.estado === 'ok' && (que !== 'el costero, de mañana' || r.toca),
+        'con ' + que + ': no sale nada' + (que === 'el costero, de mañana' ? ' (toca las playas del itinerario: no sale por ser de mañana)' : ''), r);
+    }
+    // el costero de mañana sale en el panel con su hora, y aqui no: comprobado arriba; ahora el fichero viejo
+    await traer(F.viejo);
+    const viejo = await leer();
+    const dice = await p.evaluate(() => tx('wxSinComprobar', { h: wxDesdeCuando(wxDatos.consultado) }) + ' ' + tx('wxVerAemet'));
+    ok(viejo.sale && viejo.estado === 'viejo' && viejo.txt === dice && !viejo.ir, 'con el fichero de hace siete horas: «' + dice + '», sin mas', viejo);
+    await ctx.close();
+    // sin fichero
+    const s = await abrir({ nombre: 'aemet sin fichero', avisos: () => 404 });
+    await s.p.waitForFunction(() => wxEstado !== 'cargando', null, { timeout: 15000 }).catch(() => {});
+    await planear(s.p, 'morning', ['cultura'], 'norte', 'coche');
+    const sin = await s.p.evaluate(() => { const c = document.getElementById('dpi-aemet');
+      return { sale: !c.hidden, txt: c.textContent, estado: wxEstado, dice: '⚠️ ' + tx('wxNoDisponible') + ' ' + tx('wxVerAemet'), enlace: (c.querySelector('a') || {}).href || null }; });
+    ok(sin.sale && sin.estado === 'error' && sin.txt === sin.dice && /^https:\/\/www\.aemet\.es\//.test(sin.enlace || ''), 'sin el fichero: «' + sin.dice + '», con el enlace a aemet.es', sin);
+    await s.ctx.close();
+    // el fichero llega despues del itinerario
+    let soltar;
+    const llega = new Promise(r => { soltar = r; });
+    const t = await abrir({ nombre: 'aemet tarde', avisos: async () => { await llega; return con([F.naranjaCosta]); } });
+    const antesDe = await t.p.evaluate(() => {
+      if (!routePanelOpen) toggleRoutePanel(); switchRouteTab('planner');
+      window.__sem.v = 42; dpiReset(); dpiTime = 'halfday'; dpiSelectedZones = ['playa']; dpiZone = 'playa'; dpiZona = 'sur'; dpiTransport = 'coche'; dpiGenerate();
+      return { estado: wxEstado, sale: !document.getElementById('dpi-aemet').hidden, n: dpCurrentStops.length };
+    });
+    soltar();
+    await t.p.waitForFunction(() => wxEstado !== 'cargando', null, { timeout: 15000 }).catch(() => {});
+    await espera(200);
+    const despues = await t.p.evaluate(() => ({ estado: wxEstado, sale: !document.getElementById('dpi-aemet').hidden, lineas: document.querySelectorAll('#dpi-aemet .wx-linea-btn').length }));
+    ok(antesDe.estado === 'cargando' && !antesDe.sale && antesDe.n > 0 && despues.estado === 'ok' && despues.sale && despues.lineas === 1,
+      'si el fichero llega despues del itinerario, el aviso sale al llegar', { antesDe, despues });
+    await t.ctx.close();
   });
 
   ok(errores.length === 0, 'ningun error de pagina', errores);
