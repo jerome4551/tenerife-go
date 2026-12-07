@@ -2691,20 +2691,6 @@
   },
   {
    "tabla": "(anonima)",
-   "clave": "dpCompartir",
-   "forma": "texto",
-   "es": "📤 Compartir",
-   "ro": "📤 Distribuiți"
-  },
-  {
-   "tabla": "(anonima)",
-   "clave": "dpSub",
-   "forma": "texto",
-   "es": "Tenerife GO · Planificador",
-   "ro": "Tenerife GO · Planificator"
-  },
-  {
-   "tabla": "(anonima)",
    "clave": "dpTitulo",
    "forma": "texto",
    "es": "Organice su día",
@@ -4900,12 +4886,12 @@
      [
       "🚌",
       "Pagar el bus",
-      "Pague al conductor en efectivo (importes pequeños) o valide su Ten+ al subir y al bajar. Las guaguas conectan toda la isla."
+      "Pague al conductor en efectivo (importes pequeños) o con tarjeta bancaria o móvil sin contacto, o valide su Ten+ al subir y al bajar. Las guaguas conectan toda la isla."
      ],
      [
       "🚕",
       "Taxis",
-      "Blancos con taxímetro oficial y paradas señalizadas. Uber y Cabify tienen disponibilidad muy limitada en la isla."
+      "Blancos con taxímetro oficial y paradas señalizadas. Uber tiene disponibilidad muy limitada en la isla."
      ],
      [
       "🚗",
@@ -4915,7 +4901,7 @@
      [
       "🆘",
       "Teléfonos útiles",
-      "Emergencias: 112 · Policía Turística: 922 239 942"
+      "Emergencias: 112 · Policía Nacional: 091 · Guardia Civil: 062"
      ]
     ]
    },
@@ -4930,12 +4916,12 @@
      [
       "🚌",
       "Plata autobuzului",
-      "Plătiți șoferului în numerar (sume mici) sau validați cardul Ten+ la urcare și la coborâre. Autobuzele leagă toată insula."
+      "Plătiți șoferului în numerar (sume mici) sau contactless, cu cardul bancar ori telefonul, sau validați cardul Ten+ la urcare și la coborâre. Autobuzele leagă toată insula."
      ],
      [
       "🚕",
       "Taxiuri",
-      "Albe, cu taximetru oficial și stații semnalizate. Uber și Cabify au o disponibilitate foarte limitată pe insulă."
+      "Albe, cu taximetru oficial și stații semnalizate. Uber are o disponibilitate foarte limitată pe insulă."
      ],
      [
       "🚗",
@@ -4945,7 +4931,7 @@
      [
       "🆘",
       "Telefoane utile",
-      "Urgențe: 112 · Poliția Turistică: 922 239 942"
+      "Urgențe: 112 · Poliția Națională: 091 · Garda Civilă: 062"
      ]
     ]
    }

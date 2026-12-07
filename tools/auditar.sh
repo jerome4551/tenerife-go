@@ -280,6 +280,13 @@ echo; echo "════════ la direccion de «A→B»: sugiere la app, 
 # pausa al escribir, y su politica de uso lo prohibe. Con un Nominatim de mentira: ni una peticion mientras se
 # escribe, una por busqueda pedida, 1 s entre dos, nada dos veces, el interruptor, sin conexion y los once idiomas.
 control probar_direcciones.js node tools/probar_direcciones.js "$PUERTO"
+echo; echo "════════ las guaguas: cada línea en su sentido, dónde subir y bajar, los globos, el teclado y «Cómo moverse» ════════"
+# Desde el 7 de diciembre de 2026 (nota 121, la lectura de las guaguas). El planificador iba hacia atrás en las
+# circulares; la tarjeta de A→B no decía dónde subir ni dónde bajar, y al cambiar de idioma se quedaba en «Calculando…»;
+# los globos cerrados, en el idioma de antes; sin teclado; sin datos/titsa.js, «no hay paradas»; una parada del
+# buscador sin marcador; «Paradas cerca» de las secuencias, con paradas y líneas de menos; y en «Cómo moverse», un
+# teléfono que no sale en ninguna fuente.
+control probar_guaguas.js node tools/probar_guaguas.js "$PUERTO"
 echo; echo "════════ «He olvidado mi contraseña»: pedir el enlace, volver del correo y poner la nueva ════════"
 # Desde el 4 de diciembre de 2026 (nota 105; auditoria del 4-12, A4). Quien olvidaba la contraseña perdia la
 # cuenta. Con un Supabase de mentira: lo que se le pide y con que direccion de vuelta, lo que se dice despues,

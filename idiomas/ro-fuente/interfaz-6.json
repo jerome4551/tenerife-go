@@ -1,0 +1,20 @@
+{
+ "_": "Rumano (ro) de las filas de la interfaz de index.html que llegaron con la nota 121 (7-12-2026, la lectura de las guaguas): dónde subir y dónde bajar en la tarjeta de la guagua de A→B, y que no se han podido cargar las guaguas. Entran en UI_TX en el sitio de «dpSub» y «dpCompartir», que se quitaron (ya no las usaba nada desde la nota 119). Lo mete tools/poner_traduccion.js, que localiza cada fila por tabla + clave + castellano. No se edita a mano.",
+ "idioma": "ro",
+ "filas": [
+  {
+   "tabla": "(anonima)",
+   "clave": "busSubaBaje",
+   "forma": "texto",
+   "es": "🚏 Suba en «{a}» y baje en «{b}».",
+   "ro": "🚏 Urcați la stația «{a}» și coborâți la «{b}»."
+  },
+  {
+   "tabla": "(anonima)",
+   "clave": "busSinDatos",
+   "forma": "texto",
+   "es": "No se han podido cargar las líneas de guagua. Compruebe la conexión y vuelva a abrir la app.",
+   "ro": "Liniile de autobuz nu au putut fi încărcate. Verificați conexiunea și redeschideți aplicația."
+  }
+ ]
+}

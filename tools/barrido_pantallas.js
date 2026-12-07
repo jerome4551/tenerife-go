@@ -440,6 +440,9 @@ async function recorrer(b, L) {
     const s = new Set();
     places.forEach(x => { if (x.name) s.add(x.name); if (x.address) s.add(x.address); });
     try { TITSA_LINES.forEach(l => { s.add(l.nombre); s.add(l.numero); (l.paradas || []).forEach(q => s.add(q.nombre)); }); } catch (e) {}
+    /* y las del catalogo: «Paradas cerca» las enseña todas desde la nota 121, y hay paradas que no estan en el
+       recorrido de ninguna linea («Paseo la Concordia», en Santa Cruz, salia como texto sin traducir) */
+    try { Object.values(TITSA_PARADAS).forEach(q => s.add(q.n)); } catch (e) {}
     return [...s].filter(x => x && String(x).length > 2);
   });
   await ctx.close();

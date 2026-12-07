@@ -2948,6 +2948,7 @@ window.onunhandledrejection = function(e) {
   .route-mode-detail .leg { display: inline-block; margin: 1px 4px 1px 0; }
   .route-mode-detail .leg-icon { opacity: 0.7; margin-right: 2px; }
   .route-mode-detail .leg-sep { color: var(--muted); margin: 0 2px; opacity: 0.6; }
+  .route-mode-detail .leg-paradas { display: block; margin-top: 2px; color: var(--muted); }
   .route-mode-detail .line-badge {
     display: inline-block;
     padding: 1px 6px;
@@ -9698,8 +9699,8 @@ Object.assign(UI_TX, {
   "detFavorito": {"es":"Favorito","en":"Favourite","fr":"Favori","de":"Favorit","it":"Preferito","nl":"Favoriet","zh":"收藏","zht":"收藏","bg":"Любимо", pl: "Ulubione", ro: "Favorit"},
   "detComoLlegarBus": {"es":"Cómo llegar en bus","en":"Get there by bus","fr":"Y aller en bus","de":"Mit dem Bus dorthin","it":"Come arrivare in autobus","nl":"Met de bus ernaartoe","zh":"乘公交前往","zht":"搭公車前往","bg":"Как да стигна с автобус", pl: "Jak dojechać autobusem", ro: "Cum ajungeți cu autobuzul"},
   "detCompartir": {"es":"Compartir","en":"Share","fr":"Partager","de":"Teilen","it":"Condividi","nl":"Delen","zh":"分享","zht":"分享","bg":"Сподели", pl: "Udostępnij", ro: "Distribuiți"},
-  "dpCompartir": {"es":"📤 Compartir","en":"📤 Share","fr":"📤 Partager","de":"📤 Teilen","it":"📤 Condividi","nl":"📤 Delen","zh":"📤 分享","zht":"📤 分享","bg":"📤 Сподели", pl: "📤 Udostępnij", ro: "📤 Distribuiți"},
-  "dpSub": {"es":"Tenerife GO · Planificador","en":"Tenerife GO · Planner","fr":"Tenerife GO · Planificateur","de":"Tenerife GO · Planer","it":"Tenerife GO · Pianificatore","nl":"Tenerife GO · Planner","zh":"Tenerife GO · 行程规划","zht":"Tenerife GO · 行程規劃","bg":"Tenerife GO · Планер", pl: "Tenerife GO · Planer", ro: "Tenerife GO · Planificator"},
+  "busSinDatos": {"es":"No se han podido cargar las líneas de guagua. Compruebe la conexión y vuelva a abrir la app.","en":"The bus lines could not be loaded. Check your connection and open the app again.","fr":"Impossible de charger les lignes de bus. Vérifiez la connexion et rouvrez l’app.","de":"Die Buslinien konnten nicht geladen werden. Prüfen Sie die Verbindung und öffnen Sie die App erneut.","it":"Non è stato possibile caricare le linee degli autobus. Controlli la connessione e riapra l’app.","nl":"De buslijnen konden niet worden geladen. Controleer de verbinding en open de app opnieuw.","zh":"无法加载公交线路。请检查网络连接后重新打开应用。","zht":"無法載入公車路線。請檢查網路連線後重新開啟應用程式。","bg":"Автобусните линии не можаха да се заредят. Проверете връзката и отворете приложението отново.", pl: "Nie udało się wczytać linii autobusowych. Warto sprawdzić połączenie i ponownie otworzyć aplikację.", ro: "Liniile de autobuz nu au putut fi încărcate. Verificați conexiunea și redeschideți aplicația."},
+  "busSubaBaje": {"es":"🚏 Suba en «{a}» y baje en «{b}».","en":"🚏 Get on at “{a}” and get off at “{b}”.","fr":"🚏 Montez à « {a} » et descendez à « {b} ».","de":"🚏 Steigen Sie an der Haltestelle „{a}“ ein und an „{b}“ aus.","it":"🚏 Salga alla fermata «{a}» e scenda a «{b}».","nl":"🚏 Stap in bij ‘{a}’ en stap uit bij ‘{b}’.","zh":"🚏 在“{a}”上车，在“{b}”下车。","zht":"🚏 在「{a}」上車，在「{b}」下車。","bg":"🚏 Качете се на спирка „{a}“ и слезте на „{b}“.", pl: "🚏 Wsiadka na przystanku „{a}”, wysiadka na „{b}”.", ro: "🚏 Urcați la stația «{a}» și coborâți la «{b}»."},
   "dpTitulo": {"es":"Organice su día","en":"Plan your day","fr":"Organisez votre journée","de":"Tag planen","it":"Organizzi la Sua giornata","nl":"Plan uw dag","zh":"规划您的一天","zht":"規劃您的一天","bg":"Подредете деня си", pl: "Planowanie dnia", ro: "Organizați-vă ziua"},
   "dpiResultado": {"es":"Su itinerario","en":"Your itinerary","fr":"Votre itinéraire","de":"Ihre Route","it":"Il Suo itinerario","nl":"Uw route","zh":"您的行程","zht":"您的行程","bg":"Вашият маршрут", pl: "Proponowany plan", ro: "Itinerarul dumneavoastră"},
   "gpsBuscando": {"es":"Buscando su posición…","en":"Finding your position…","fr":"Recherche de votre position…","de":"Standort wird gesucht…","it":"Ricerca della Sua posizione…","nl":"Uw positie zoeken…","zh":"正在定位…","zht":"正在定位…","bg":"Определяне на позицията…", pl: "Ustalam pozycję…", ro: "Se caută poziția dumneavoastră…"},
@@ -21096,6 +21097,7 @@ async function calculateRoute() {
 
     // Mostrar info COCHE
     document.getElementById('route-car-dist').textContent = kmRuta(distKmNum);
+    cocheUltimoKm = distKmNum;
     document.getElementById('route-car-time').textContent = timeMin;
     document.getElementById('route-modes').classList.add('visible');
     document.getElementById('route-hint').style.display = 'none';
@@ -21172,6 +21174,7 @@ function drawFallbackRoute() {
   const est = estimacionCoche(distKm);
   // la distancia estimada por carretera, mas util que la linea recta
   document.getElementById('route-car-dist').textContent = kmRuta(est.km);
+  cocheUltimoKm = est.km;
   // estimada: «~50», como el tiempo en guagua (antes «50~»)
   document.getElementById('route-car-time').textContent = '~' + est.min;
   document.getElementById('route-modes').classList.add('visible');
@@ -21621,6 +21624,48 @@ function lineaDisponibleAhora(line) {
   return (a <= b) ? (ahora >= a && ahora <= b) : (ahora >= a || ahora <= b);
 }
 
+/* EL SENTIDO DE CADA LINEA (nota 121, la lectura de las guaguas). Cada linea guarda UN recorrido (datos/titsa.js), y
+   hasta el 7 de diciembre de 2026 el planificador lo recorria en los dos sentidos sin mirar, y de la parada de bajar
+   contaba solo la ultima vez que la linea pasa por ella:
+     · en las 28 circulares (empiezan y acaban en la misma parada) proponia ir hacia atras, que es dar la vuelta
+       entera: en 175 de 401 planes con una circular directa, medidos; y de la 051 (sentido horario) y la 057
+       (antihorario) elegia la que va al reves;
+     · en las que pasan dos veces por una parada, ir hacia atras aunque hacia delante se llegara antes.
+   Ahora, de la parada de subir:
+     · hacia delante, hasta la primera vez que la linea pasa por la de bajar;
+     · en una circular, si no pasa delante, dando la vuelta: hasta el final, que es el principio, y de ahi a la
+       parada;
+     · en las demas, si no pasa delante, hacia atras, hasta la mas cercana: es la vuelta de la linea, que va por las
+       mismas calles (con la parada enfrente), como hasta ahora. */
+function busEsCircular(line) {
+  const ps = line && line.paradas;
+  if (!Array.isArray(ps) || ps.length < 4) return false;
+  const a = ps[0], b = ps[ps.length - 1];
+  return a.stopId ? a.stopId === b.stopId : (a.lat === b.lat && a.lng === b.lng);
+}
+/* De la parada idx de la linea a la parada que esta en idxs (las veces que la linea pasa por ella, de menor a
+   mayor): {idx, min}, el tramo que se puede hacer, o null. */
+function busTramoHasta(line, idx, idxs, circular) {
+  for (const j of idxs) if (j > idx) return { idx: j, min: busTimeBetween(line, idx, j) };
+  if (circular) {
+    if (!idxs.length || idxs[0] >= idx) return null;
+    return { idx: idxs[0], min: busTimeBetween(line, idx, line.paradas.length - 1) + busTimeBetween(line, 0, idxs[0]) };
+  }
+  for (let k = idxs.length - 1; k >= 0; k--) if (idxs[k] < idx) return { idx: idxs[k], min: busTimeBetween(line, idxs[k], idx) };
+  return null;
+}
+/* Al reves: de la parada que esta en idxs a la parada idx de la linea (el segundo tramo de un transbordo). */
+function busTramoDesde(line, idxs, idx, circular) {
+  for (let k = idxs.length - 1; k >= 0; k--) if (idxs[k] < idx) return { idx: idxs[k], min: busTimeBetween(line, idxs[k], idx) };
+  if (circular) {
+    const j = idxs[idxs.length - 1];
+    if (j === undefined || j <= idx) return null;
+    return { idx: j, min: busTimeBetween(line, j, line.paradas.length - 1) + busTimeBetween(line, 0, idx) };
+  }
+  for (const j of idxs) if (j > idx) return { idx: j, min: busTimeBetween(line, idx, j) };
+  return null;
+}
+
 // Busca el mejor plan: rutas directas + 1 transbordo
 /* opciones.cualquierHora: sin mirar la ventana de servicio de cada linea. Lo
    usa el itinerario de «Organiza tu día», que no tiene hora: dice que linea
@@ -21636,27 +21681,34 @@ function findBestBusPlan(originStops, destStops, opciones) {
   const fueraDeHorario = new Map();
   const fueraDirectas = new Map();
 
+  // de cada linea, cada parada con las veces que pasa por ella (de menor a mayor), y cuales son circulares
   const lineStopsByLineId = new Map();
+  const circulares = new Set();
   for (const line of TITSA_LINES) {
     const map = new Map();
     line.paradas.forEach((p, i) => {
-      map.set(`${p.lat.toFixed(4)},${p.lng.toFixed(4)}`, i);
+      const k = `${p.lat.toFixed(4)},${p.lng.toFixed(4)}`;
+      if (!map.has(k)) map.set(k, []);
+      map.get(k).push(i);
     });
     lineStopsByLineId.set(line.id, map);
+    if (busEsCircular(line)) circulares.add(line.id);
   }
 
   // 1) DIRECTAS
   for (const oStop of originStops) {
+    const oKey = `${oStop.stop.lat.toFixed(4)},${oStop.stop.lng.toFixed(4)}`;
     for (const oLine of oStop.lines) {
       const disponible = disponibleLinea(oLine.line);
       const lineStopMap = lineStopsByLineId.get(oLine.line.id);
+      const circular = circulares.has(oLine.line.id);
       for (const dStop of destStops) {
         const dKey = `${dStop.stop.lat.toFixed(4)},${dStop.stop.lng.toFixed(4)}`;
-        if (lineStopMap.has(dKey)) {
-          const dIdx = lineStopMap.get(dKey);
-          if (dIdx === oLine.stopIndex) continue;
+        if (dKey !== oKey && lineStopMap.has(dKey)) {
+          const tramo = busTramoHasta(oLine.line, oLine.stopIndex, lineStopMap.get(dKey), circular);
+          if (!tramo || tramo.idx === oLine.stopIndex) continue;
           if (!disponible) { fueraDeHorario.set(oLine.line.id, oLine.line); fueraDirectas.set(oLine.line.id, oLine.line); continue; }
-          const busMin = busTimeBetween(oLine.line, oLine.stopIndex, dIdx);
+          const busMin = tramo.min;
           const walkAMin = (oStop.walkKm / BUS_PLAN.WALK_SPEED_KMH) * 60;
           const walkBMin = (dStop.walkKm / BUS_PLAN.WALK_SPEED_KMH) * 60;
           const waitMin  = parseFrequencyMinutes(oLine.line.frecuencia);
@@ -21677,26 +21729,31 @@ function findBestBusPlan(originStops, destStops, opciones) {
 
   // 2) UN TRANSBORDO
   for (const oStop of originStops) {
+    const oKey = `${oStop.stop.lat.toFixed(4)},${oStop.stop.lng.toFixed(4)}`;
     for (const oLine of oStop.lines) {
       const dispO = disponibleLinea(oLine.line);
       const oLineMap = lineStopsByLineId.get(oLine.line.id);
+      const circO = circulares.has(oLine.line.id);
       for (const dStop of destStops) {
+        const dKey = `${dStop.stop.lat.toFixed(4)},${dStop.stop.lng.toFixed(4)}`;
         for (const dLine of dStop.lines) {
           if (dLine.line.id === oLine.line.id) continue;
           const dispD = disponibleLinea(dLine.line);
           const dLineMap = lineStopsByLineId.get(dLine.line.id);
+          const circD = circulares.has(dLine.line.id);
           let bestTransfer = null;
-          for (const [k, idxInOrigin] of oLineMap.entries()) {
-            if (!dLineMap.has(k)) continue;
-            if (idxInOrigin === oLine.stopIndex) continue;
-            const idxInDest = dLineMap.get(k);
-            if (idxInDest === dLine.stopIndex) continue;
-            const busMin1 = busTimeBetween(oLine.line, oLine.stopIndex, idxInOrigin);
-            const busMin2 = busTimeBetween(dLine.line, idxInDest, dLine.stopIndex);
-            const total = busMin1 + busMin2;
+          for (const [k, idxsO] of oLineMap.entries()) {
+            // el cambio, en otra parada que la de subir y la de bajar
+            if (k === oKey || k === dKey) continue;
+            const idxsD = dLineMap.get(k);
+            if (!idxsD) continue;
+            const t1 = busTramoHasta(oLine.line, oLine.stopIndex, idxsO, circO);
+            if (!t1 || t1.idx === oLine.stopIndex) continue;
+            const t2 = busTramoDesde(dLine.line, idxsD, dLine.stopIndex, circD);
+            if (!t2 || t2.idx === dLine.stopIndex) continue;
+            const total = t1.min + t2.min;
             if (!bestTransfer || total < bestTransfer.total) {
-              const transferStop = oLine.line.paradas[idxInOrigin];
-              bestTransfer = { total, busMin1, busMin2, transferStop };
+              bestTransfer = { total, busMin1: t1.min, busMin2: t2.min, transferStop: oLine.line.paradas[t1.idx] };
             }
           }
           if (bestTransfer && !(dispO && dispD)) {
@@ -21753,15 +21810,26 @@ async function calculateBusPlan() {
   warn.style.display = 'none';
   warn.textContent = '';
 
+  /* Sin datos/titsa.js (sin red y sin copia guardada) no hay lineas ni paradas, y la tarjeta decia «No hay ninguna
+     parada de guagua a menos de 2,6 km del origen», que no es verdad: no se pudieron cargar (nota 121). */
+  if (typeof TITSA_SIN_DATOS !== 'undefined' && TITSA_SIN_DATOS) {
+    busUltimo = () => showBusUnavailable(tx('busSinDatos'));
+    busUltimo();
+    return;
+  }
   const originStops = paradasPorLinea(routeOrigin.lat, routeOrigin.lng);
   const destStops   = paradasPorLinea(routeDest.lat,   routeDest.lng);
 
   if (originStops.length === 0 || destStops.length === 0) {
     /* Iba escrito en castellano para los diez idiomas, y con «2 km» a mano:
        el tope es BUS_PLAN.MAX_WALK_KM, a pie. */
-    const sepDec = (['en','zh','zht'].indexOf(currentLang) >= 0) ? '.' : ',';
-    const km = String(BUS_PLAN.MAX_WALK_KM).replace('.', sepDec);
-    showBusUnavailable(tx(originStops.length === 0 ? 'busSinParadaOrigen' : 'busSinParadaDestino', { km }));
+    const clave = originStops.length === 0 ? 'busSinParadaOrigen' : 'busSinParadaDestino';
+    busUltimo = () => {
+      const sepDec = (['en','zh','zht'].indexOf(currentLang) >= 0) ? '.' : ',';
+      const km = String(BUS_PLAN.MAX_WALK_KM).replace('.', sepDec);
+      showBusUnavailable(tx(clave, { km }));
+    };
+    busUltimo();
     return;
   }
 
@@ -21770,9 +21838,11 @@ async function calculateBusPlan() {
     plan = findBestBusPlan(originStops, destStops);
   } catch (e) {
     console.error('Error calculando plan bus:', e);
+    busUltimo = showBusError;
     showBusError();
     return;
   }
+  busUltimo = () => renderBusPlan(plan);
   renderBusPlan(plan);
 }
 
@@ -21815,7 +21885,20 @@ function showBusError() {
   detail.textContent = tx('busErrorCalculo') || 'No se pudo calcular el trayecto en bus.';
 }
 
+/* Lo que hay pintado en las tarjetas de A→B, para volver a pintarlo en otro idioma (nota 121). Al cambiar de idioma,
+   el barrido general (applyUiTx) pone en la tarjeta de la guagua «Calculando opciones de bus…» y la dejaba asi,
+   debajo de su «~73 min»; y los km del coche se quedaban con la coma del idioma de antes («35,2» en ingles). */
+let busUltimo = null, cocheUltimoKm = null;
+try {
+  TG_IDIOMA.registrar('A→B: las tarjetas de la guagua y del coche', function () {
+    if (typeof busUltimo === 'function') busUltimo();
+    const el = document.getElementById('route-car-dist');
+    if (el && typeof cocheUltimoKm === 'number') el.textContent = kmRuta(cocheUltimoKm);
+  });
+} catch (e) {}
+
 function resetBusPlanUI() {
+  busUltimo = null;
   const card    = document.getElementById('route-bus-card');
   const summary = document.getElementById('route-bus-summary');
   const detail  = document.getElementById('route-bus-detail');
@@ -21894,6 +21977,12 @@ function renderBusPlan(plan) {
       `<span class="leg-sep">→</span>` +
       `<span class="leg">🚶 ${Math.ceil(p.walkBMin)} ${MIN}</span>`;
   }
+  /* Donde subir y donde bajar (nota 121). findBestBusPlan los sabe (boardStop y alightStop) y la tarjeta no los
+     decia: solo el transbordo llevaba nombre, y quien no conoce la isla no sabe en que parada esperar. */
+  if (best.boardStop && best.alightStop && best.boardStop.nombre && best.alightStop.nombre) {
+    detail.insertAdjacentHTML('beforeend', '<span class="leg-paradas">' +
+      escapeHtml(tx('busSubaBaje', { a: best.boardStop.nombre, b: best.alightStop.nombre })) + '</span>');
+  }
 
   // Avisos
   const warnings = [];
@@ -21950,6 +22039,7 @@ function clearRouteLine() {
 
   document.getElementById('route-modes').classList.remove('visible');
   document.getElementById('route-hint').style.display = '';
+  cocheUltimoKm = null;
   // Reset estado bus
   resetBusPlanUI();
 }
@@ -22869,6 +22959,15 @@ function buildBusPanel() {
   const L_ = t();
   list.innerHTML = '';
 
+  // Sin datos/titsa.js, el panel lo dice (nota 121): antes salia vacio, con el aviso del pago y ninguna linea
+  if (typeof TITSA_SIN_DATOS !== 'undefined' && TITSA_SIN_DATOS) {
+    const sinDatos = document.createElement('div');
+    sinDatos.className = 'bus-pago';
+    sinDatos.textContent = '⚠️ ' + tx('busSinDatos');
+    list.appendChild(sinDatos);
+    return;
+  }
+
   // Si hay búsqueda activa, mostrar resultados de paradas
   if (busSearchQuery.length >= 2) {
     renderBusSearchResults(list);
@@ -22919,6 +23018,7 @@ function buildBusPanel() {
       const item = document.createElement('div');
       item.className = 'bus-line-item' + (isActive ? ' active' : '');
       item.id = 'bus-item-' + line.id;
+      busBoton(item, isActive);
       item.onclick = () => toggleBusLine(line.id);
       const freqLabel = L_.busFreqLabel || 'Frec.';
       const priceLabel = L_.busPriceLabel || 'Precio';
@@ -22940,6 +23040,16 @@ function buildBusPanel() {
 
   // Actualizar estado visual de botones accesos rápidos
   updateAirportQuickButtons();
+}
+
+/* Con el teclado y con un lector de pantalla (nota 121). Las lineas, las paradas del buscador y las de «Paradas
+   cerca» eran div con onclick: sin rol ni foco, no se podian usar sin el dedo. Ahora son botones para los dos (rol y
+   foco), las lineas dicen si estan puestas (aria-pressed), e Intro y Espacio las tocan (busTeclas, abajo). Lo mismo
+   que las tarjetas del planificador (nota 119). */
+function busBoton(el, pulsado) {
+  el.setAttribute('role', 'button');
+  el.tabIndex = 0;
+  if (pulsado !== undefined) el.setAttribute('aria-pressed', pulsado ? 'true' : 'false');
 }
 
 // ── RESULTADOS DE BÚSQUEDA ────────────────────────────────
@@ -22984,6 +23094,8 @@ function renderBusSearchResults(list) {
       const isActive = busActiveLines.has(line.id);
       const item = document.createElement('div');
       item.className = 'bus-line-item' + (isActive ? ' active' : '');
+      item.id = 'bus-item-' + line.id;
+      busBoton(item, isActive);
       item.onclick = () => toggleBusLine(line.id);
       item.innerHTML = `
         <div class="bus-line-badge" style="background:${escapeAttr(line.color)}">${escapeHtml(line.numero)}</div>
@@ -23019,6 +23131,7 @@ function renderBusSearchResults(list) {
     matchedStops.slice(0, TOPE).forEach(({stop, lines}) => {
       const row = document.createElement('div');
       row.className = 'bus-stop-result';
+      busBoton(row);
       row.onclick = () => goToBusStop(stop, lines);
       const linesBadges = lines.slice(0, 5).map(l =>
         `<span class="bus-stop-result-line-badge" style="background:${escapeAttr(l.color)}40;color:${escapeAttr(l.color)}">${escapeHtml(l.numero)}</span>`
@@ -23037,23 +23150,46 @@ function renderBusSearchResults(list) {
 }
 
 // ── IR A UNA PARADA (búsqueda) ────────────────────────────
+/* La parada del buscador sale del catalogo de TITSA, y cada linea guarda UN recorrido: en 407 de las 2.539 paradas
+   del catalogo, la primera de sus lineas no la lleva en ese recorrido (es la del otro lado de la calle, o de otro
+   ramal). Se encendia esa linea, el mapa iba alli y no habia marcador ni globo (nota 121). Ahora se enciende la primera
+   linea que la lleva; si ninguna la lleva (las que no estan en ningun recorrido), la parada se pinta sola, con su globo,
+   hasta que se busque otra o se quiten las lineas. */
+function busLaLleva(line, stop) {
+  return Array.isArray(line.paradas) && line.paradas.some(q => (stop.stopId && q.stopId === stop.stopId) ||
+    (Math.abs(q.lat - stop.lat) < 0.0001 && Math.abs(q.lng - stop.lng) < 0.0001));
+}
 function goToBusStop(stop, lines) {
-  // Activar la primera línea de la parada (si no está activa)
-  if (lines.length > 0 && !busActiveLines.has(lines[0].id)) {
-    busActiveLines.add(lines[0].id);
-    drawBusLine(lines[0].id);
+  const linea = lines.find(l => busLaLleva(l, stop));
+  if (linea && !busActiveLines.has(linea.id)) {
+    busActiveLines.add(linea.id);
+    drawBusLine(linea.id);
     saveBusActiveLines();
+  }
+  removeBusLineFromMap('parada-suelta');
+  if (!linea && lines.length) {
+    initBusLayer();
+    const color = (typeof lines[0].color === 'string' && /^#[0-9a-f]{3,8}$/i.test(lines[0].color)) ? lines[0].color : '#3b82f6';
+    const suelta = L.marker([stop.lat, stop.lng], { zIndexOffset: 300, icon: L.divIcon({ className: '',
+      html: `<div class="bus-stop-marker" style="width:15px;height:15px;background:${escapeAttr(color)}"></div>`,
+      iconSize: [15, 15], iconAnchor: [7.5, 7.5], popupAnchor: [0, -12] }) });
+    suelta._stopRef = stop;
+    suelta._busLineId = 'parada-suelta';
+    suelta.bindPopup(() => buildBusStopPopup(stop, lines), { maxWidth: 240, className: 'custom-bus-popup' });
+    busLayerGroup.addLayer(suelta);
   }
   // Centrar el mapa en la parada y abrir el popup
   map.flyTo([stop.lat, stop.lng], 15, { duration: 1.0 });
   setTimeout(() => {
-    // Buscar el marcador de la parada en el busLayerGroup
+    // Buscar el marcador de la parada en el busLayerGroup (uno: si dos lineas la pintan, se abre el primero)
     if (busLayerGroup) {
+      let abierto = false;
       busLayerGroup.eachLayer(layer => {
-        if (layer.getLatLng &&
+        if (!abierto && layer.getLatLng &&
             Math.abs(layer.getLatLng().lat - stop.lat) < 0.0001 &&
             Math.abs(layer.getLatLng().lng - stop.lng) < 0.0001) {
           layer.openPopup();
+          abierto = true;
         }
       });
     }
@@ -23211,6 +23347,7 @@ function toggleBusLine(lineId) {
 // ── QUITAR TODAS LAS LÍNEAS ───────────────────────────────
 function clearAllBusLines() {
   busActiveLines.forEach(lineId => removeBusLineFromMap(lineId));
+  removeBusLineFromMap('parada-suelta');
   busActiveLines.clear();
   saveBusActiveLines();
   buildBusPanel();
@@ -23321,7 +23458,9 @@ function drawBusLine(lineId) {
     // Calcular qué líneas pasan por esta parada (mismas coordenadas)
     const passingLines = stopLineMap[`${stop.lat.toFixed(4)},${stop.lng.toFixed(4)}`] || [];
 
-    marker.bindPopup(buildBusStopPopup(stop, passingLines), {
+    /* El globo se hace al abrirlo, en el idioma de ese momento (nota 121). Hecho al dibujar la linea, uno cerrado se
+       quedaba en el idioma de entonces: el gancho de setLang de abajo solo repinta los abiertos. */
+    marker.bindPopup(() => buildBusStopPopup(stop, passingLines), {
       maxWidth: 240,
       className: 'custom-bus-popup'
     });
@@ -23615,8 +23754,9 @@ function openBusLinesFromHash() {
   const ids = decodeURIComponent(match[1]).split(',').filter(Boolean);
   if (ids.length === 0) return;
 
-  // Limpiar líneas actuales solo si el usuario aún no tenía nada cargado
-  // (para que un enlace compartido tenga efecto claro)
+  // Un enlace compartido manda: si el usuario ya tenia lineas encendidas, se
+  // quitan, y se ven solo las del enlace (el comentario decia lo contrario
+  // de lo que hace el codigo hasta la nota 121)
   if (busActiveLines.size > 0) {
     clearAllBusLines();
   }
@@ -23680,21 +23820,20 @@ function walkMinutes(m) {
 }
 
 // Buscar paradas únicas a < maxDistMeters de [lat, lng]
+/* De todo el catalogo de TITSA, como el buscador (nota 121). Salian de las secuencias de las lineas
+   (TITSA_LINES[].paradas), que guardan UN recorrido por linea: medido con los 1.064 lugares del mapa que tienen
+   parada a menos de 1,5 km, en 419 cambia la lista (669 paradas que no salian entre las ocho mas cercanas), y en las
+   que salian faltaban lineas de las que pasan (en el Matadero de Icod, la 360). */
 function findNearbyBusStops(lat, lng, maxDistMeters = 1500, limit = 8) {
   const stopsByKey = {};
-  TITSA_LINES.forEach(line => {
-    line.paradas.forEach(stop => {
-      const key = `${stop.lat.toFixed(4)},${stop.lng.toFixed(4)}`;
-      const d = haversineMeters(lat, lng, stop.lat, stop.lng);
-      if (d <= maxDistMeters) {
-        if (!stopsByKey[key]) {
-          stopsByKey[key] = { stop, dist: d, lines: [] };
-        }
-        if (!stopsByKey[key].lines.find(l => l.id === line.id)) {
-          stopsByKey[key].lines.push(line);
-        }
-      }
-    });
+  busTodasLasParadas().forEach(({ stop, lines }) => {
+    const d = haversineMeters(lat, lng, stop.lat, stop.lng);
+    if (d > maxDistMeters) return;
+    const key = `${stop.lat.toFixed(4)},${stop.lng.toFixed(4)}`;
+    // dos paradas del catalogo en el mismo punto (hoy, una vez: La Romantica y Geranios, en Los Realejos, con la 381):
+    // una fila, con la primera y las lineas de las dos, como en el buscador
+    if (!stopsByKey[key]) stopsByKey[key] = { stop, dist: d, lines: [] };
+    lines.forEach(l => { if (!stopsByKey[key].lines.find(x => x.id === l.id)) stopsByKey[key].lines.push(l); });
   });
   return Object.values(stopsByKey)
     .sort((a, b) => a.dist - b.dist)
@@ -23729,27 +23868,11 @@ function showNearbyStops(lat, lng, originName) {
     nearby.forEach(({stop, dist, lines}) => {
       const row = document.createElement('div');
       row.className = 'nearby-stop';
+      busBoton(row);
+      // como el buscador: una linea que la lleve en su recorrido, o la parada sola, con su globo (nota 121)
       row.onclick = () => {
         closeNearbyStops();
-        // Activar la primera línea si no está activa
-        if (lines.length > 0 && !busActiveLines.has(lines[0].id)) {
-          busActiveLines.add(lines[0].id);
-          drawBusLine(lines[0].id);
-          saveBusActiveLines();
-        }
-        // Volar al stop y abrir popup
-        map.flyTo([stop.lat, stop.lng], 15, { duration: 1.0 });
-        setTimeout(() => {
-          if (busLayerGroup) {
-            busLayerGroup.eachLayer(layer => {
-              if (layer.getLatLng &&
-                  Math.abs(layer.getLatLng().lat - stop.lat) < 0.0001 &&
-                  Math.abs(layer.getLatLng().lng - stop.lng) < 0.0001) {
-                layer.openPopup();
-              }
-            });
-          }
-        }, 1100);
+        goToBusStop(stop, lines);
       };
 
       const linesBadges = lines.slice(0, 4).map(l =>
@@ -23791,6 +23914,19 @@ if (_busSearchInput) {
   _busSearchInput.addEventListener('click', e => e.stopPropagation());
 }
 
+// Intro y Espacio en las lineas y en las paradas de los dos paneles (busBoton): como un toque
+function busTeclas(e) {
+  if (e.key !== 'Enter' && e.key !== ' ') return;
+  const el = e.target;
+  if (!el || el.getAttribute('role') !== 'button' || el.tagName === 'BUTTON') return;
+  e.preventDefault();
+  el.click();
+}
+['bus-lines-list', 'nearby-stops-list'].forEach(id => {
+  const el = document.getElementById(id);
+  if (el) el.addEventListener('keydown', busTeclas);
+});
+
 // Cargar líneas que estaban activas en la sesión anterior
 loadBusActiveLines();
 
@@ -23814,33 +23950,15 @@ window.addEventListener('hashchange', () => {
       if (typeof refreshBusPanelTexts === 'function') refreshBusPanelTexts();
       if (typeof buildBusPanel === 'function') buildBusPanel();
     }
+    /* El globo abierto, otra vez, en el idioma nuevo. Su contenido es la funcion que lo hace (drawBusLine): update()
+       la vuelve a llamar. Los cerrados se hacen al abrirlos (nota 121); hasta entonces se repintaba solo el abierto, y
+       con setPopupContent, que dejaba el texto fijo: al cambiar otra vez de idioma con el cerrado, se quedaba. */
     if (typeof busLayerGroup !== 'undefined' && busLayerGroup) {
       try {
-        const stopLineMap = typeof buildStopLineMap === 'function' ? buildStopLineMap() : null;
-        if (stopLineMap) {
-          busLayerGroup.eachLayer(layer => {
-            if (layer.getLatLng && layer.getPopup) {
-              const ll = layer.getLatLng();
-              const key = ll.lat.toFixed(4) + ',' + ll.lng.toFixed(4);
-              /* Tres fallos que el try/catch de abajo se tragaba en silencio,
-                 asi que al cambiar de idioma con una parada abierta el popup
-                 se quedaba en el idioma anterior:
-                   · buildStopLineMap() devuelve un objeto plano, no un Map:
-                     .has() y .get() no existen.
-                   · su valor es el array de lineas, no {stop, lines}.
-                   · buildBusStopPopupHtml no existe; la funcion es
-                     buildBusStopPopup. */
-              const lineasParada = Object.prototype.hasOwnProperty.call(stopLineMap, key)
-                ? stopLineMap[key] : null;
-              if (lineasParada) {
-                const popup = layer.getPopup();
-                if (popup && popup.isOpen && popup.isOpen() && layer._stopRef) {
-                  layer.setPopupContent(buildBusStopPopup(layer._stopRef, lineasParada));
-                }
-              }
-            }
-          });
-        }
+        busLayerGroup.eachLayer(layer => {
+          const popup = layer.getPopup && layer.getPopup();
+          if (popup && popup.isOpen && popup.isOpen()) popup.update();
+        });
       } catch(_) {}
     }
     try { if (typeof applyTranslations === 'function') applyTranslations(); } catch(_) {}
@@ -33757,61 +33875,61 @@ else { document.addEventListener('DOMContentLoaded', function () { pushInit(); p
   var HM_T = {
     es: { label:'Cómo moverse', items:[
       ['💳','Tarjeta Ten+','Tarjeta recargable de TITSA y Tranvía con tarifa reducida frente al billete sencillo. Se compra en estaciones, kioscos y estancos; también existe la app ten+móvil.'],
-      ['🚌','Pagar el bus','Pague al conductor en efectivo (importes pequeños) o valide su Ten+ al subir y al bajar. Las guaguas conectan toda la isla.'],
-      ['🚕','Taxis','Blancos con taxímetro oficial y paradas señalizadas. Uber y Cabify tienen disponibilidad muy limitada en la isla.'],
+      ['🚌','Pagar el bus','Pague al conductor en efectivo (importes pequeños) o con tarjeta bancaria o móvil sin contacto, o valide su Ten+ al subir y al bajar. Las guaguas conectan toda la isla.'],
+      ['🚕','Taxis','Blancos con taxímetro oficial y paradas señalizadas. Uber tiene disponibilidad muy limitada en la isla.'],
       ['🚗','Coche de alquiler','La opción más flexible para Teide, Anaga o Masca. Carreteras de montaña con muchas curvas: revise frenos y reposte antes de subir.'],
-      ['🆘','Teléfonos útiles','Emergencias: 112 · Policía Turística: 922 239 942']
+      ['🆘','Teléfonos útiles','Emergencias: 112 · Policía Nacional: 091 · Guardia Civil: 062']
     ]},
     en: { label:'Getting around', items:[
       ['💳','Ten+ card','Rechargeable TITSA & tram card with reduced fares vs single tickets. Buy it at stations, kiosks and tobacco shops; the ten+móvil app also works.'],
-      ['🚌','Paying the bus','Pay the driver in cash (small amounts) or tap your Ten+ when boarding and leaving. Buses connect the whole island.'],
-      ['🚕','Taxis','White cars with official meters and marked ranks. Uber and Cabify availability is very limited on the island.'],
+      ['🚌','Paying the bus','Pay the driver in cash (small amounts) or by contactless bank card or phone, or tap your Ten+ when boarding and leaving. Buses connect the whole island.'],
+      ['🚕','Taxis','White cars with official meters and marked ranks. Uber availability is very limited on the island.'],
       ['🚗','Rental car','The most flexible option for Teide, Anaga or Masca. Mountain roads have many bends: check brakes and refuel before climbing.'],
-      ['🆘','Useful numbers','Emergencies: 112 · Tourist Police: 922 239 942']
+      ['🆘','Useful numbers','Emergencies: 112 · National Police: 091 · Civil Guard: 062']
     ]},
     fr: { label:'Se déplacer', items:[
       ['💳','Carte Ten+','Carte rechargeable TITSA et tramway, tarif réduit par rapport au billet simple. En vente en gares, kiosques et bureaux de tabac ; l\'app ten+móvil existe aussi.'],
-      ['🚌','Payer le bus','Payez le chauffeur en espèces (petits montants) ou validez votre Ten+ en montant et en descendant. Les bus relient toute l\'île.'],
-      ['🚕','Taxis','Voitures blanches avec compteur officiel et stations signalées. Uber et Cabify sont très peu disponibles sur l\'île.'],
+      ['🚌','Payer le bus','Payez le chauffeur en espèces (petits montants) ou par carte bancaire ou téléphone sans contact, ou validez votre Ten+ en montant et en descendant. Les bus relient toute l\'île.'],
+      ['🚕','Taxis','Voitures blanches avec compteur officiel et stations signalées. Uber est très peu disponible sur l\'île.'],
       ['🚗','Voiture de location','L\'option la plus flexible pour le Teide, Anaga ou Masca. Routes de montagne sinueuses : vérifiez les freins et faites le plein avant de monter.'],
-      ['🆘','Numéros utiles','Urgences : 112 · Police Touristique : 922 239 942']
+      ['🆘','Numéros utiles','Urgences : 112 · Police nationale : 091 · Garde civile : 062']
     ]},
     de: { label:'Fortbewegung', items:[
       ['💳','Ten+ Karte','Aufladbare Karte für TITSA und Straßenbahn mit ermäßigtem Tarif gegenüber Einzeltickets. Erhältlich an Bahnhöfen, Kiosken und Tabakläden; auch als App ten+móvil.'],
-      ['🚌','Im Bus bezahlen','Beim Fahrer bar zahlen (kleine Beträge) oder die Ten+ beim Ein- und Aussteigen validieren. Die Busse verbinden die ganze Insel.'],
-      ['🚕','Taxis','Weiße Wagen mit offiziellem Taxameter und ausgewiesenen Ständen. Uber und Cabify sind auf der Insel kaum verfügbar.'],
+      ['🚌','Im Bus bezahlen','Beim Fahrer bar (kleine Beträge) oder kontaktlos mit Bankkarte oder Handy zahlen oder die Ten+ beim Ein- und Aussteigen validieren. Die Busse verbinden die ganze Insel.'],
+      ['🚕','Taxis','Weiße Wagen mit offiziellem Taxameter und ausgewiesenen Ständen. Uber ist auf der Insel kaum verfügbar.'],
       ['🚗','Mietwagen','Die flexibelste Option für Teide, Anaga oder Masca. Kurvige Bergstraßen: Bremsen prüfen und vorher volltanken.'],
-      ['🆘','Wichtige Nummern','Notruf: 112 · Touristenpolizei: 922 239 942']
+      ['🆘','Wichtige Nummern','Notruf: 112 · Nationalpolizei: 091 · Guardia Civil: 062']
     ]},
     it: { label:'Come muoversi', items:[
       ['💳','Tessera Ten+','Tessera ricaricabile TITSA e tram con tariffa ridotta rispetto al biglietto singolo. In vendita in stazioni, edicole e tabaccherie; esiste anche l\'app ten+móvil.'],
-      ['🚌','Pagare il bus','Paghi all\'autista in contanti (piccoli importi) o validi la Ten+ salendo e scendendo. Gli autobus collegano tutta l\'isola.'],
-      ['🚕','Taxi','Auto bianche con tassametro ufficiale e fermate segnalate. Uber e Cabify hanno disponibilità molto limitata sull\'isola.'],
+      ['🚌','Pagare il bus','Paghi all\'autista in contanti (piccoli importi) o con carta bancaria o telefono contactless, oppure validi la Ten+ salendo e scendendo. Gli autobus collegano tutta l\'isola.'],
+      ['🚕','Taxi','Auto bianche con tassametro ufficiale e fermate segnalate. Uber ha disponibilità molto limitata sull\'isola.'],
       ['🚗','Auto a noleggio','L\'opzione più flessibile per Teide, Anaga o Masca. Strade di montagna con molte curve: controlli i freni e faccia il pieno prima di salire.'],
-      ['🆘','Numeri utili','Emergenze: 112 · Polizia Turistica: 922 239 942']
+      ['🆘','Numeri utili','Emergenze: 112 · Polizia Nazionale: 091 · Guardia Civil: 062']
     ]},
     nl: { label:'Vervoer', items:[
       ['💳','Ten+ kaart','Oplaadbare kaart voor TITSA en tram met korting t.o.v. losse kaartjes. Te koop bij stations, kiosken en tabakswinkels; de ten+móvil-app bestaat ook.'],
-      ['🚌','Betalen in de bus','Betaal de chauffeur contant (kleine bedragen) of scan uw Ten+ bij in- en uitstappen. De bussen verbinden het hele eiland.'],
-      ['🚕','Taxi\'s','Witte auto\'s met officiële meter en aangegeven standplaatsen. Uber en Cabify zijn nauwelijks beschikbaar op het eiland.'],
+      ['🚌','Betalen in de bus','Betaal de chauffeur contant (kleine bedragen) of contactloos met bankpas of telefoon, of scan uw Ten+ bij in- en uitstappen. De bussen verbinden het hele eiland.'],
+      ['🚕','Taxi\'s','Witte auto\'s met officiële meter en aangegeven standplaatsen. Uber is nauwelijks beschikbaar op het eiland.'],
       ['🚗','Huurauto','De meest flexibele optie voor Teide, Anaga of Masca. Bergwegen met veel bochten: controleer de remmen en tank vooraf.'],
-      ['🆘','Handige nummers','Noodgevallen: 112 · Toeristenpolitie: 922 239 942']
+      ['🆘','Handige nummers','Noodgevallen: 112 · Nationale Politie: 091 · Guardia Civil: 062']
     ]},
     zh: { label:'出行指南', items:[
       ['💳','Ten+交通卡','TITSA巴士和有轨电车的充值卡，比单程票更优惠。可在车站、报亭和烟草店购买；也有ten+móvil应用。'],
-      ['🚌','巴士付款','可向司机支付现金（小额）或上下车时刷Ten+卡。巴士网络覆盖全岛。'],
-      ['🚕','出租车','白色车身，使用官方计价器，有指定候车点。Uber和Cabify在岛上可用性非常有限。'],
+      ['🚌','巴士付款','可向司机支付现金（小额）、用银行卡或手机非接触支付，或上下车时刷Ten+卡。巴士网络覆盖全岛。'],
+      ['🚕','出租车','白色车身，使用官方计价器，有指定候车点。Uber在岛上可用性非常有限。'],
       ['🚗','租车','前往泰德峰、阿纳加或马斯卡最灵活的方式。山路弯多：上山前检查刹车并加满油。'],
-      ['🆘','实用电话','紧急情况：112 · 旅游警察：922 239 942']
+      ['🆘','实用电话','紧急情况：112 · 国家警察：091 · 国民警卫队：062']
     ]},
     zht: { label:'出行指南', items:[
       ['💳','Ten+ 交通卡','TITSA 巴士與有軌電車的儲值卡，比單程票更優惠。可在車站、報亭與菸草店購買；也有 ten+móvil 應用程式。'],
-      ['🚌','巴士付款','可向司機支付現金（小額）或上下車時刷 Ten+ 卡。巴士路網覆蓋全島。'],
-      ['🚕','計程車','白色車身，使用官方計費表，有指定候車點。Uber 與 Cabify 在島上可用性非常有限。'],
+      ['🚌','巴士付款','可向司機支付現金（小額）、用銀行卡或手機感應支付，或上下車時刷 Ten+ 卡。巴士路網覆蓋全島。'],
+      ['🚕','計程車','白色車身，使用官方計費表，有指定候車點。Uber 在島上可用性非常有限。'],
       ['🚗','租車','前往泰德峰、阿納加或馬斯卡最靈活的方式。山路彎多：上山前檢查剎車並加滿油。'],
-      ['🆘','實用電話','緊急情況：112 · 旅遊警察：922 239 942']
+      ['🆘','實用電話','緊急情況：112 · 國家警察：091 · 國民警衛隊：062']
     ]},
-    bg: {label:'Как да се придвижвам',items:[['💳','Карта Ten+','Презареждаема карта за TITSA и трамвая с намалена тарифа спрямо единичния билет. Купува се на гари, будки и тютюневи магазини; има и приложение ten+móvil.'],['🚌','Плащане в автобуса','Платете на шофьора в брой (малки суми) или валидирайте картата Ten+ при качване и при слизане. Автобусите свързват целия остров.'],['🚕','Таксита','Бели, с официален таксиметров апарат и обозначени стоянки. Uber и Cabify имат много ограничено покритие на острова.'],['🚗','Кола под наем','Най-гъвкавият вариант за Тейде, Анага или Маска. Планински пътища с много завои: проверете спирачките и заредете гориво, преди да тръгнете нагоре.'],['🆘','Полезни телефони','Спешни случаи: 112 · Туристическа полиция: 922 239 942']]}, pl: {"label":"Jak się poruszać","items":[["💳","Karta Ten+","Doładowywana karta TITSA i tramwaju z taryfą niższą niż bilet jednorazowy. Można ją kupić na dworcach, w kioskach i w salonikach prasowych; jest też aplikacja ten+móvil."],["🚌","Płacenie za autobus","Płaci się kierowcy gotówką (drobne kwoty) albo przykłada kartę Ten+ przy wejściu i przy wyjściu. Autobusy łączą całą wyspę."],["🚕","Taksówki","Białe, z oficjalnym taksometrem i oznaczonymi postojami. Uber i Cabify mają na wyspie bardzo ograniczoną dostępność."],["🚗","Samochód z wypożyczalni","Najbardziej elastyczna opcja na Teide, Anagę czy Maskę. Drogi górskie pełne zakrętów: przed wjazdem warto sprawdzić hamulce i zatankować."],["🆘","Przydatne telefony","Alarmowy: 112 · Policja turystyczna: 922 239 942"]]}, ro: {"label":"Cum circulați","items":[["💳","Cardul Ten+","Card reîncărcabil pentru TITSA și tramvai, cu tarif redus față de biletul simplu. Se cumpără din stații, chioșcuri și tutungerii; există și aplicația ten+móvil."],["🚌","Plata autobuzului","Plătiți șoferului în numerar (sume mici) sau validați cardul Ten+ la urcare și la coborâre. Autobuzele leagă toată insula."],["🚕","Taxiuri","Albe, cu taximetru oficial și stații semnalizate. Uber și Cabify au o disponibilitate foarte limitată pe insulă."],["🚗","Mașină închiriată","Cea mai flexibilă variantă pentru Teide, Anaga sau Masca. Drumuri de munte cu multe curbe: verificați frânele și alimentați înainte de urcare."],["🆘","Telefoane utile","Urgențe: 112 · Poliția Turistică: 922 239 942"]]}
+    bg: {label:'Как да се придвижвам',items:[['💳','Карта Ten+','Презареждаема карта за TITSA и трамвая с намалена тарифа спрямо единичния билет. Купува се на гари, будки и тютюневи магазини; има и приложение ten+móvil.'],['🚌','Плащане в автобуса','Платете на шофьора в брой (малки суми) или безконтактно с банкова карта или телефон, или валидирайте картата Ten+ при качване и при слизане. Автобусите свързват целия остров.'],['🚕','Таксита','Бели, с официален таксиметров апарат и обозначени стоянки. Uber има много ограничено покритие на острова.'],['🚗','Кола под наем','Най-гъвкавият вариант за Тейде, Анага или Маска. Планински пътища с много завои: проверете спирачките и заредете гориво, преди да тръгнете нагоре.'],['🆘','Полезни телефони','Спешни случаи: 112 · Национална полиция: 091 · Гражданска гвардия: 062']]}, pl: {"label":"Jak się poruszać","items":[["💳","Karta Ten+","Doładowywana karta TITSA i tramwaju z taryfą niższą niż bilet jednorazowy. Można ją kupić na dworcach, w kioskach i w salonikach prasowych; jest też aplikacja ten+móvil."],["🚌","Płacenie za autobus","Płaci się kierowcy gotówką (drobne kwoty), zbliżeniowo kartą płatniczą lub telefonem albo przykłada kartę Ten+ przy wejściu i przy wyjściu. Autobusy łączą całą wyspę."],["🚕","Taksówki","Białe, z oficjalnym taksometrem i oznaczonymi postojami. Uber ma na wyspie bardzo ograniczoną dostępność."],["🚗","Samochód z wypożyczalni","Najbardziej elastyczna opcja na Teide, Anagę czy Maskę. Drogi górskie pełne zakrętów: przed wjazdem warto sprawdzić hamulce i zatankować."],["🆘","Przydatne telefony","Alarmowy: 112 · Policja Narodowa: 091 · Gwardia Cywilna: 062"]]}, ro: {"label":"Cum circulați","items":[["💳","Cardul Ten+","Card reîncărcabil pentru TITSA și tramvai, cu tarif redus față de biletul simplu. Se cumpără din stații, chioșcuri și tutungerii; există și aplicația ten+móvil."],["🚌","Plata autobuzului","Plătiți șoferului în numerar (sume mici) sau contactless, cu cardul bancar ori telefonul, sau validați cardul Ten+ la urcare și la coborâre. Autobuzele leagă toată insula."],["🚕","Taxiuri","Albe, cu taximetru oficial și stații semnalizate. Uber are o disponibilitate foarte limitată pe insulă."],["🚗","Mașină închiriată","Cea mai flexibilă variantă pentru Teide, Anaga sau Masca. Drumuri de munte cu multe curbe: verificați frânele și alimentați înainte de urcare."],["🆘","Telefoane utile","Urgențe: 112 · Poliția Națională: 091 · Garda Civilă: 062"]]}
   };
 
   function hmLang() {
