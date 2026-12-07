@@ -54,6 +54,10 @@ const TESELAS = (() => {
    red o no se ha respondido ni cortado ninguna tesela, una mas. */
 async function mirar(b, red) {
   const ctx = await b.newContext({ viewport: { width: 390, height: 844 } });
+  /* sin la base de datos de verdad: lo que se mira es el fuente. Desde el 7-12-2026 la tienda lee la base (ese dia se
+     creo la columna i18n que pedia la app) y aqui salian las fichas que haya escrito el administrador, en castellano
+     si no las ha traducido: contenido de la base, que se mira aparte, en la web publicada (tienda_i18n.js sacar) */
+  await ctx.route(/^https:\/\/[a-z0-9-]+\.supabase\.co\//, r => r.abort());
   let teselas = 0;
   await ctx.route(TESELAS, r => {
     teselas++;

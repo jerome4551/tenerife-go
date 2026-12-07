@@ -379,6 +379,11 @@ async function recorrer(b, L) {
   // sin red de fuera: la ruta en coche sale con la estimacion de respaldo, igual en cada pasada
   await p.route('**/router.project-osrm.org/**', r => r.abort());
   await p.route('**/nominatim.openstreetmap.org/**', r => r.abort());
+  /* y sin la base de datos de verdad: lo que mira es la app del fuente, igual en cada pasada. Desde el 7-12-2026 la
+     tienda lee la base (ese dia se creo la columna i18n que pedia la app), y aqui salian las fichas que haya escrito
+     el administrador, en castellano si no las ha traducido. Eso es contenido de la base, no del fuente: se mira aparte,
+     en la web publicada (tools/tienda_i18n.js sacar dice lo que falta). */
+  await p.route(/^https:\/\/[a-z0-9-]+\.supabase\.co\//, r => r.abort());
   await p.goto('http://127.0.0.1:' + PUERTO + '/index.html', { waitUntil: 'networkidle' });
   await p.waitForTimeout(600);
   await p.click('.v19-w-lang[data-lang="' + L + '"]'); await p.waitForTimeout(300);
