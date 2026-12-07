@@ -35,8 +35,21 @@ const fs = require('fs');
 const TABLAS = {
   anuncios:    { campos: ['name', 'tagline'],        col: { name: 'name', tagline: 'tagline' } },
   souvenirs:   { campos: ['name', 'desc', 'info'],   col: { name: 'name', desc: 'descripcion', info: 'info' } },
-  excursiones: { campos: ['name', 'desc'],           col: { name: 'name', desc: 'descripcion' } }
+  /* la duracion, solo si es texto libre («El tiempo necesario»): «4 horas», «90 min» o «2 días» los traduce la app
+     sola (TIENDA_UNIDAD de index.html, ver duracionLibre). Hasta el 7-12-2026 no se pedia nunca. */
+  excursiones: { campos: ['name', 'desc', 'duration'], col: { name: 'name', desc: 'descripcion', duration: 'duration' } }
 };
+
+/* Los patrones de la duracion que la app traduce sola, leidos de index.html (TIENDA_UNIDAD), para no tener dos
+   listas que se separen. Si no estan los tres, para: pediria de mas o de menos sin decir nada. */
+function unidades() {
+  const src = fs.readFileSync(require('path').join(__dirname, '..', 'index.html'), 'utf8');
+  const b = src.match(/var TIENDA_UNIDAD = \[([\s\S]*?)\n\];/);
+  const rx = b ? [...b[1].matchAll(/\[\/(.+?)\/([a-z]*),\s*'shop\w+'\]/g)].map(m => new RegExp(m[1], m[2])) : [];
+  if (rx.length !== 3) { console.error('no encuentro los tres patrones de TIENDA_UNIDAD en index.html (' + rx.length + ')'); process.exit(1); }
+  return rx;
+}
+function duracionLibre(v, rx) { v = String(v || '').trim(); return !!v && !rx.some(r => r.test(v)); }
 
 /* La lista de idiomas sale del fuente, no escrita aqui: a mano se queda
    vieja el dia que entre uno nuevo y esta herramienta pediria menos
@@ -86,14 +99,14 @@ async function pedir(ruta, opciones) {
 }
 
 async function sacar() {
-  const IDI = idiomas();
+  const IDI = idiomas(), RX = unidades();
   const salida = { v: 1, idiomas: IDI, generado: new Date().toISOString().slice(0, 10), filas: [] };
   for (const [tabla, def] of Object.entries(TABLAS)) {
     const cols = ['id', 'i18n'].concat(def.campos.map(c => def.col[c]));
     const filas = await pedir(tabla + '?select=' + cols.join(','));
     for (const f of filas) {
       const orig = {};
-      for (const c of def.campos) if (f[def.col[c]]) orig[c] = f[def.col[c]];
+      for (const c of def.campos) if (f[def.col[c]] && (c !== 'duration' || duracionLibre(f[def.col[c]], RX))) orig[c] = f[def.col[c]];
       if (!Object.keys(orig).length) continue;      // fila sin nada que traducir
       const yaHay = (f.i18n && typeof f.i18n === 'object') ? f.i18n : {};
       const faltan = IDI.filter(l => {

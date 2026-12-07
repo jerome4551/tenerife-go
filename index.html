@@ -28123,7 +28123,7 @@ function renderExcursionList() {
         <div class="admin-item-name">${escapeHtml(ex.name)}</div>
         <div class="admin-item-sub">${escapeHtml(ex.duration||'')} ${ex.location?'· '+escapeHtml(ex.location):''} ${ex.diff?'· '+escapeHtml(ex.diff):''}</div>
         <div class="admin-item-price">${escapeHtml(Number(ex.price).toFixed(2))}€/persona</div>
-        ${tiendaAvisoIdiomas(ex, ['name','desc'])}
+        ${tiendaAvisoIdiomas(ex, ['name','desc'].concat(tiendaDuracionLibre(ex) ? ['duration'] : []))}
       </div>
       <button class="admin-item-toggle ${ex.visible?'on':''}"
         data-admin-idx="${i}" data-admin-act="toggle">${ex.visible ? (tx('admVisible')||'Visible') : (tx('admOculto')||'Oculto')}</button>
@@ -28681,6 +28681,16 @@ function tiendaDuracion(fila) {
     if (m) return tx(TIENDA_UNIDAD[i][1], { n: m[1] }) || v;
   }
   return v;
+}
+/* Una duracion que no es cifra + unidad («El tiempo necesario») no se traduce sola: la traduce el administrador por
+   i18n, como el nombre y la descripcion, y su aviso tiene que pedirla. Hasta el 7-12-2026 el aviso solo pedia esas
+   dos, y una excursion con las dos traducidas habria salido completa con la duracion en castellano en todos los
+   idiomas (la que hay publicada lleva «El tiempo necesario»). tools/tienda_i18n.js lee estos mismos patrones. */
+function tiendaDuracionLibre(fila) {
+  var v = String((fila && fila.duration) || '').trim();
+  if (!v) return false;
+  for (var i = 0; i < TIENDA_UNIDAD.length; i++) if (TIENDA_UNIDAD[i][0].test(v)) return false;
+  return true;
 }
 
 /* La linea que ve el administrador en su lista. Decirlo aqui es la

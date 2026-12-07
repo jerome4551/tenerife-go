@@ -696,6 +696,17 @@ function revisar(tablas, o) {
     f = leer();
     if (!/Grill|Barbacoa/.test(f[0].t)) o.mal.push('sin polaco deberia caer al castellano: ' + f[0].t);
     if (!/Wysoka/.test(f[0].m)) o.mal.push('la dificultad no se traduce al polaco: ' + f[0].m);
+    /* la duracion de texto libre (7-12-2026): la app no la traduce sola, asi que el aviso del administrador la pide;
+       la de cifra + unidad la traduce la app y no se pide. Antes, con el nombre y la descripcion traducidos, el aviso
+       daba por completa una excursion que salia con «El tiempo necesario» en castellano en todos los idiomas */
+    const libre = ['El tiempo necesario', 'Todo el día', '4 horas', '90 min', '2 días', ''].map(d => tiendaDuracionLibre({ duration: d }));
+    if (libre.join() !== 'true,true,false,false,false,false') o.mal.push('la duracion de texto libre no se reconoce: ' + libre.join());
+    const filaL = { name: 'Barbacoa', desc: 'Con amigos', duration: 'El tiempo necesario', i18n: {} };
+    SUPPORTED_LANGS.forEach(l => { if (l !== 'es') filaL.i18n[l] = { name: 'x', desc: 'y' }; });
+    const camposL = ['name', 'desc'].concat(tiendaDuracionLibre(filaL) ? ['duration'] : []);
+    if (tiendaFaltan(filaL, camposL).length !== SUPPORTED_LANGS.length - 1) o.mal.push('el aviso no pide la duracion de texto libre: faltan ' + tiendaFaltan(filaL, camposL).length);
+    SUPPORTED_LANGS.forEach(l => { if (l !== 'es') filaL.i18n[l].duration = 'z'; });
+    if (tiendaFaltan(filaL, camposL).length) o.mal.push('con la duracion traducida, el aviso sigue pidiendo algo');
     const c = document.getElementById('shop-tab-content-excursions');
     o.img = c.querySelectorAll('img').length;
     o.svg = c.querySelectorAll('svg').length;
@@ -705,7 +716,7 @@ function revisar(tablas, o) {
   }).catch(e => ({ mal: ['(no se pudo probar: ' + String(e).slice(0, 90) + ')'], img: 0, svg: 0, scr: 0 }));
   console.log('\n=== la tienda, en el idioma de quien mira ===');
   const okTI = tiendaI18n.mal.length === 0;
-  console.log('  ' + (okTI ? 'OK ' : 'MAL') + ' traduce lo traducido, cae al castellano lo que no, y la duracion y la dificultad salen solas');
+  console.log('  ' + (okTI ? 'OK ' : 'MAL') + ' traduce lo traducido, cae al castellano lo que no, y la duracion y la dificultad salen solas; la duracion de texto libre, el aviso del administrador la pide');
   tiendaI18n.mal.forEach(m => console.log('      <--  ' + m));
   const okXI = !tiendaI18n.img && !tiendaI18n.svg && !tiendaI18n.scr;
   console.log('  ' + (okXI ? 'OK ' : 'MAL') + ' el camino nuevo no se salta el escapado   (img ' +
