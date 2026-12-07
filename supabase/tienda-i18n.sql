@@ -4,6 +4,13 @@
 --  Ejecutar DESPUES de anuncios.sql y tienda.sql. Se puede volver a
 --  ejecutar entero sin romper nada.
 --
+--  7 de diciembre de 2026, a las 11:35:44 UTC: YA ESTÁ APLICADO en la
+--  base de datos, con el «sí» de Jerome, desde el chat con el conector de
+--  Supabase (migración 20261207113544 «tienda_i18n», con estas mismas
+--  órdenes). Hasta entonces la app pedía esta columna y la base de datos
+--  no la tenía: las tres lecturas públicas de la tienda fallaban todas
+--  (400). Desde entonces, todas en 200 (nota 117).
+--
 --  EL PROBLEMA QUE RESUELVE. El nombre, la descripcion y el eslogan de
 --  un anuncio, una excursion o un souvenir los escribe el
 --  administrador UNA vez, en castellano, y hasta ahora se pintaban tal
