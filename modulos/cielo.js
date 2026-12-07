@@ -1498,12 +1498,29 @@
     return new Date(base - desfaseMin(d) * 60000);
   }
   function sumarDias(fecha, n) { var a = fecha.split('-').map(Number); return new Date(Date.UTC(a[0], a[1] - 1, a[2] + n, 12)).toISOString().slice(0, 10); }
-  /* «Esta noche» a las dos de la madrugada es la que empezo ayer; a las
-     nueve de la manana, en cambio, ya es la que viene (hasta el 21 de
-     octubre el corte estaba a mediodia y en el desayuno salia la noche
-     pasada). El Sol sale en Izaña entre las 7:01 y las 8:12, hora local,
-     segun el dia del ano (calculado con el motor para 2026). */
-  function nocheDeHoy() { var ahora = new Date(); return partes(ahora).hour < 7 ? sumarDias(fechaLocal(ahora), -1) : fechaLocal(ahora); }
+  /* «Esta noche» es la que no ha acabado: a las dos de la madrugada, la que
+     empezo ayer; a las nueve de la manana, ya la que viene. Acaba cuando acaba
+     su ventana, la de los pasos de los satelites (ventanaNoche: el Sol vuelve
+     a −6° por la manana). En Izaña eso pasa entre las 6:37 y las 7:48, hora
+     local, segun el dia del ano (calculado con el motor para 2026), y en 241
+     noches de 365 despues de las 7. Hasta el 7 de diciembre de 2026 el corte
+     estaba a las 7 en punto (y hasta el 21 de octubre, a mediodia): un paso de
+     madrugada de despues de las 7, el de la Estacion Espacial del 8 de
+     diciembre a las 7:08, ya no salia en «Esta noche» ni en la lista de pasos
+     mientras cruzaba el cielo. Sin el motor (antes de cargarlo la primera vez)
+     vale la regla de las 7, y al cargarlo abrir() lo vuelve a mirar
+     (seguirReloj). */
+  var _finNoche = {};
+  function finNoche(fecha) {
+    if (!window.Astronomy) return null;
+    if (!Object.prototype.hasOwnProperty.call(_finNoche, fecha)) { var v = ventanaNoche(fecha); _finNoche[fecha] = v ? v[1] : null; }
+    return _finNoche[fecha];
+  }
+  function nocheDeHoy() {
+    var ahora = new Date(), hoy = fechaLocal(ahora), ayer = sumarDias(hoy, -1), fin = finNoche(ayer);
+    if (fin === null) return partes(ahora).hour < 7 ? ayer : hoy;
+    return ahora.getTime() < fin ? ayer : hoy;
+  }
   var _fmt = {};
   function fmt(d, o) {
     var k = loc() + '|' + JSON.stringify(o);
@@ -6324,24 +6341,29 @@
     var b = document.getElementById('cielo-rojo'); if (b) b.setAttribute('aria-pressed', S.rojo ? 'true' : 'false');
     temaRojo(S.rojo && S.abierto); pintarBrillo();
   }
-  function abrir() {
-    var p = document.getElementById('cielo-panel');
-    if (!p) return;
-    ['fi-panel', 'mc-panel', 'wx-panel', 'mar-panel'].forEach(function (id) { var x = document.getElementById(id); if (x) x.style.display = 'none'; });
-    p.style.display = 'flex';
-    S.abierto = true;
-    /* «Esta noche» sigue al reloj: quien deja la app abierta y vuelve otro dia ve la noche de ese dia, no la de
-       ayer, y la carta vuelve a su hora de siempre. La noche que eligio el (‹ ›, 📅) se respeta. */
+  /* «Esta noche» sigue al reloj: quien deja la app abierta y vuelve otro dia ve la noche de ese dia, no la de
+     ayer, y la carta vuelve a su hora de siempre. La noche que eligio el (‹ ›, 📅) se respeta. */
+  function seguirReloj() {
     var hoyN = nocheDeHoy();
     if (!S.fecha) S.fecha = hoyN;
     else if (!S.fechaElegida && S.fecha !== hoyN) {
       S.fecha = hoyN;
       var M0 = S.mapa; M0.t = null; M0.porDefecto = false; M0.desfase = 0; M0.ahora = false; M0.corre = false;
     }
+  }
+  function abrir() {
+    var p = document.getElementById('cielo-panel');
+    if (!p) return;
+    ['fi-panel', 'mc-panel', 'wx-panel', 'mar-panel'].forEach(function (id) { var x = document.getElementById(id); if (x) x.style.display = 'none'; });
+    p.style.display = 'flex';
+    S.abierto = true;
+    seguirReloj();
     document.documentElement.classList.toggle('cielo-rojo', S.rojo);
     temaRojo(S.rojo); pintarBrillo();
     pintar();
-    cargar().then(function () { pedirNubes(); pintar(); pistaRoja(); cargarSatelites().then(function () { if (S.abierto) pintar(); }, function () {}); }, function () { pintar(); });
+    /* con el motor ya cargado se vuelve a mirar: la primera vez que se abre el panel, nocheDeHoy() aun no sabia
+       cuando acaba la noche de ayer y ha usado la regla de las 7 */
+    cargar().then(function () { seguirReloj(); pedirNubes(); pintar(); pistaRoja(); cargarSatelites().then(function () { if (S.abierto) pintar(); }, function () {}); }, function () { pintar(); });
     cargarCurCon();
   }
   function cerrar() {
@@ -6388,7 +6410,8 @@
     abrir: abrir, cerrar: cerrar, estado: S, cargar: cargar,
     /* las curiosidades de las 88 en un idioma (el de ahora si no se dice) */
     curiosidades: function (l) { return cargarCurCon(l); },
-    ver: function (p, fecha) { S.pestana = p || 'noche'; if (fecha) { S.fecha = fecha; S.fechaElegida = fecha !== nocheDeHoy(); } abrir(); return cargar().then(function () { pintar(); }); },
+    /* una noche concreta se respeta mientras carga el motor; con el, si es la de hoy (nocheDeHoy), vuelve a seguir al reloj */
+    ver: function (p, fecha) { S.pestana = p || 'noche'; if (fecha) { S.fecha = fecha; S.fechaElegida = true; } abrir(); return cargar().then(function () { if (fecha) S.fechaElegida = fecha !== nocheDeHoy(); pintar(); }); },
     eventos: function (fecha) { return eventos(fecha); },
     noche: function (f) { return calcularNoche(f); },
     planetas: function (f) { return planetasNoche(calcularNoche(f)); },

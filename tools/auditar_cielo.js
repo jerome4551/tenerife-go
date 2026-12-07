@@ -525,8 +525,12 @@ titulo('4. la carga perezosa y lo que pide el navegador');
   ok(!sinIcs.length, 'y de los avisos, los .ics y la captura 📸, en los ' + IDI.length + ' idiomas', sinIcs.join(', '));
   ok(/lunaLuz = luna\.alt > -2 \? \(1 \+ Math\.cos\(luna\.fase \* RAD\)\) \/ 2/.test(modulo),
      'la luz de la Luna en la carta es (1 + cos fase) / 2: 0 con Luna nueva y 1 con llena (el 20 de octubre iba al reves)');
-  ok(/function nocheDeHoy\(\) \{ var ahora = new Date\(\); return partes\(ahora\)\.hour < 7/.test(modulo),
-     '«esta noche» cambia a la noche que viene a las 7 de la manana, no a mediodia');
+  /* hasta el 7-12-2026 el corte era a las 7 en punto; ahora acaba con la ventana de la noche (la de los pasos), y
+     en el navegador lo mira la parte 11 («Esta noche» acaba cuando acaba su ventana) */
+  ok(/function finNoche\(fecha\) \{[^}]*var v = ventanaNoche\(fecha\); _finNoche\[fecha\] = v \? v\[1\] : null;/.test(modulo) &&
+     /fin = finNoche\(ayer\);\s*if \(fin === null\) return partes\(ahora\)\.hour < 7 \? ayer : hoy;\s*return ahora\.getTime\(\) < fin \? ayer : hoy;/.test(modulo) &&
+     /cargar\(\)\.then\(function \(\) \{ seguirReloj\(\);/.test(modulo),
+     '«esta noche» cambia a la noche que viene cuando acaba su ventana (el Sol a −6° por la manana, la de los pasos), no a las 7 ni a mediodia; sin el motor, a las 7, y al cargarlo se vuelve a mirar');
   ok(/t0 = A\.MakeTime\(instanteLocal\(n\.fecha, 12, 0\)\)/.test(modulo) && /SearchAltitude\(S_, o, -1, t0, 1, 6\)/.test(modulo) && /SearchAltitude\(S_, o, -1, t0, 1, -4\)/.test(modulo),
      'las horas para fotos buscan el Sol a 6° y a −4° con el motor (hora dorada y azul, definicion de PhotoPills)');
 }
@@ -2462,8 +2466,52 @@ async function satelites(b) {
   sig.d = await p.evaluate(async () => { await TG_CIELO.ver('noche'); return TG_CIELO.estado.fecha; });
   ok(sig.a === fl(diaA(0, 20)) && sig.b === fl(diaA(1, 20)) && sig.eligio === true && sig.c === elegida && sig.hoy === false && sig.d === fl(diaA(3, 20)),
      '«Esta noche» sigue al reloj: el panel vuelto a abrir al dia siguiente enseña la noche de ese dia; una noche elegida con ‹ › o 📅 se respeta, y «Hoy» la deja otra vez siguiendo al reloj', JSON.stringify(sig));
+  /* «Esta noche» acaba cuando acaba su ventana (7-12-2026): es la de ayer mientras el Sol no ha vuelto a −6° por la
+     manana, y despues, la que viene. Hasta entonces el corte era a las 7 en punto, y el paso de la Estacion Espacial
+     del 8 de diciembre a las 7:08 (de la noche del 7, que acaba a las 7:20) ya no salia ni en «Esta noche» ni en la
+     lista de pasos. Los finales, con el motor de la app, aqui en Node: la noche del 7 de diciembre de 2026 acaba
+     despues de las 7 y la del 21 de junio, antes. Un minuto antes y uno despues de cada final, con las dos reglas
+     solo da bien la nueva. Y la primera vez que se abre el panel, sin el motor: la regla de las 7 hasta cargarlo, y
+     al cargarlo, la buena; una noche pedida con ver() se respeta, y si es la de hoy, vuelve a seguir al reloj. */
+  const AN = require(path.join(RAIZ, 'vendor', 'astronomy.browser.min.js')), oN = new AN.Observer(D.obs.lat, D.obs.lon, D.obs.h);
+  const finDe = f => { const t = AN.SearchAltitude(AN.Body.Sun, oN, -1, AN.MakeTime(new Date(f + 'T12:00:00Z')), 1, -6), m = t && AN.SearchAltitude(AN.Body.Sun, oN, +1, t, 1, -6); return m ? m.date.getTime() : null; };
+  const horaC = ms => new Intl.DateTimeFormat('es-ES', { timeZone: 'Atlantic/Canary', day: 'numeric', month: 'numeric', hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23' }).format(new Date(ms));
+  const corte = {};
+  for (const f of ['2026-12-07', '2026-06-21']) {
+    const fin = finDe(f), luego = fl(new Date(Date.parse(f + 'T12:00:00Z') + 864e5));
+    corte[f] = { fin: fin && horaC(fin) };
+    if (!fin) continue;
+    for (const [k, t, debe] of [['antes', fin - 60000, f], ['despues', fin + 60000, luego]]) {
+      await p.clock.setFixedTime(new Date(t));
+      const v = await p.evaluate(async () => { const S = TG_CIELO.estado; TG_CIELO.cerrar(); S.fecha = null; S.fechaElegida = false; await TG_CIELO.ver('noche'); return S.fecha; });
+      corte[f][k] = { hora: horaC(t), fecha: v, debe };
+    }
+  }
+  const malCorte = Object.keys(corte).filter(f => !corte[f].fin || ['antes', 'despues'].some(k => !corte[f][k] || corte[f][k].fecha !== corte[f][k].debe));
+  ok(!malCorte.length, '«Esta noche» acaba cuando acaba su ventana (el Sol a −6° por la manana): la del 7 de diciembre de 2026 a las ' + (corte['2026-12-07'].fin || '?') +
+     ' y la del 21 de junio a las ' + (corte['2026-06-21'].fin || '?') + ', un minuto antes todavia es esa noche y un minuto despues ya la siguiente', JSON.stringify(corte));
   ok(!err.filter(e => !/Failed to fetch|NetworkError|ERR_/i.test(e)).length, 'sin errores de pagina', err.slice(0, 3).join(' · '));
   await ctx.close();
+  /* la primera vez, sin el motor, a las 7:15 del 8 de diciembre (despues de las 7 y antes del final, las 7:20) */
+  const finDic = finDe('2026-12-07');
+  const { ctx: c2, p: p2, err: e2 } = await abrirApp(b, 390, 844, null, false);
+  await p2.clock.setFixedTime(new Date(finDic - 5 * 60000));
+  const pr = await p2.evaluate(async () => {
+    await window.TG_CIELO_CARGAR();
+    const sinMotor = !window.Astronomy;
+    TG_CIELO.abrir(); const antes = TG_CIELO.estado.fecha;
+    await TG_CIELO.cargar(); await new Promise(r => setTimeout(r, 200));
+    const despues = TG_CIELO.estado.fecha, S = TG_CIELO.estado;
+    TG_CIELO.cerrar(); await TG_CIELO.ver('noche', '2026-12-07'); const hoyElegida = S.fechaElegida, hoyFecha = S.fecha;
+    TG_CIELO.cerrar(); await TG_CIELO.ver('noche', '2026-12-08'); const otraElegida = S.fechaElegida, otraFecha = S.fecha;
+    TG_CIELO.cerrar();
+    return { sinMotor, antes, despues, hoyElegida, hoyFecha, otraElegida, otraFecha };
+  });
+  ok(pr.sinMotor && pr.antes === '2026-12-08' && pr.despues === '2026-12-07' && pr.hoyElegida === false && pr.hoyFecha === '2026-12-07' && pr.otraElegida === true && pr.otraFecha === '2026-12-08',
+     'la primera vez que se abre el panel, a las ' + horaC(finDic - 5 * 60000) + ': sin el motor, la regla de las 7 (' + pr.antes + '); al cargarlo, la noche que no ha acabado (' + pr.despues +
+     '); y una noche pedida con ver() se respeta (la del 8) y, si es la de hoy (la del 7), vuelve a seguir al reloj', JSON.stringify(pr));
+  ok(!e2.filter(e => !/Failed to fetch|NetworkError|ERR_/i.test(e)).length, 'sin errores de pagina', e2.slice(0, 3).join(' · '));
+  await c2.close();
 }
 
 /* Los pasos recalculados aparte, en Node. Devuelve los fallos del cruce con
@@ -2505,9 +2553,14 @@ function pasosAparte(T0, pasos) {
     const eq = A.Equator(A.Body.Sun, t, obs, true, false), solAlt = A.Horizon(t, obs, eq.ra, eq.dec, '').altitude;
     return { alt, az, sol: !umbra, solAlt };
   };
-  /* las siete noches desde la de T0 (hora canaria), cada una de Sol a −6° a Sol a −6° */
-  const partes = new Intl.DateTimeFormat('en-GB', { timeZone: 'Atlantic/Canary', hour: 'numeric', hourCycle: 'h23', year: 'numeric', month: '2-digit', day: '2-digit' }).formatToParts(T0).reduce((o, x) => (o[x.type] = x.value, o), {});
-  let dia0 = Date.UTC(+partes.year, +partes.month - 1, +partes.day, 12); if (+partes.hour < 7) dia0 -= 864e5;
+  /* las siete noches desde la de T0 (hora canaria), cada una de Sol a −6° a Sol a −6°. La de T0 es la de ayer
+     mientras la de ayer no ha acabado (el Sol aun no ha vuelto a −6° por la manana), como nocheDeHoy() */
+  const partes = new Intl.DateTimeFormat('en-GB', { timeZone: 'Atlantic/Canary', year: 'numeric', month: '2-digit', day: '2-digit' }).formatToParts(T0).reduce((o, x) => (o[x.type] = x.value, o), {});
+  let dia0 = Date.UTC(+partes.year, +partes.month - 1, +partes.day, 12);
+  {
+    const tAyer = A.SearchAltitude(A.Body.Sun, obs, -1, A.MakeTime(new Date(dia0 - 864e5)), 1, -6), fAyer = tAyer && A.SearchAltitude(A.Body.Sun, obs, +1, tAyer, 1, -6);
+    if (fAyer && T0.getTime() < fAyer.date.getTime()) dia0 -= 864e5;
+  }
   const noches = [];
   for (let i = 0; i < 7; i++) {
     const t0 = A.MakeTime(new Date(dia0 + i * 864e5)), tarde = A.SearchAltitude(A.Body.Sun, obs, -1, t0, 1, -6), manana = tarde && A.SearchAltitude(A.Body.Sun, obs, +1, tarde, 1, -6);
