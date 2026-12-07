@@ -264,8 +264,11 @@ console.log('\n=== lugares ===');
    Abona y uno en Icod de los Vinos), tres con el marcador de Jerome; y la etiqueta «Squash».
    1128 -> 1133 el 7 de diciembre de 2026: el bloque 6k (nota 116), yoga y pilates del área metropolitana y
    del norte: la categoría «Yoga y Pilates» y cinco estudios (dos en Santa Cruz, uno en La Laguna y dos en
-   Puerto de la Cruz), cuatro con el marcador de Jerome; y las etiquetas «Yoga» y «Pilates». */
-debe('lugares', PLACES.length, PLACES.length === 1133);
+   Puerto de la Cruz), cuatro con el marcador de Jerome; y las etiquetas «Yoga» y «Pilates».
+   1133 -> 1136 el 7 de diciembre de 2026: el bloque 6l (nota 118), yoga y pilates del sur: tres estudios en
+   «Yoga y Pilates» (dos en Arona y uno en Granadilla de Abona), dos con el marcador de Jerome y uno con el
+   punto del fichero del Cabildo. */
+debe('lugares', PLACES.length, PLACES.length === 1136);
 /* Y el resumen de arriba de AUDITORIA-FINAL.md («# 1 · Qué hay»): decia 787
    con 980 en el mapa (17 de octubre de 2026). Ahora se coteja aqui. */
 {

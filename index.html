@@ -198,7 +198,7 @@ window.onunhandledrejection = function(e) {
       "name": "Tenerife Go",
       "alternateName": "Tenerife GO — Mapa Interactivo de Tenerife",
       "url": "https://tenerifego.app/",
-      "description": "Guía turística gratuita de Tenerife con mapa interactivo: 1133 lugares, playas, senderos, miradores, gastronomía canaria, guachinches, transporte TITSA, rutas, planificador de día y avisos meteorológicos de AEMET. Disponible en 11 idiomas. Somos parte de ti.",
+      "description": "Guía turística gratuita de Tenerife con mapa interactivo: 1136 lugares, playas, senderos, miradores, gastronomía canaria, guachinches, transporte TITSA, rutas, planificador de día y avisos meteorológicos de AEMET. Disponible en 11 idiomas. Somos parte de ti.",
       "applicationCategory": "TravelApplication",
       "operatingSystem": "Web, Android, iOS",
       "browserRequirements": "Requires JavaScript",
@@ -207,7 +207,7 @@ window.onunhandledrejection = function(e) {
       "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" },
       "author": { "@type": "Person", "name": "Jérôme B" },
       "image": "https://tenerifego.app/og-image.jpg",
-      "featureList": "Mapa interactivo offline, 1133 puntos de interés, rutas A-B, planificador de día, favoritos sincronizados, avisos meteorológicos de AEMET, asistente virtual, transporte público TITSA, guachinches auténticos"
+      "featureList": "Mapa interactivo offline, 1136 puntos de interés, rutas A-B, planificador de día, favoritos sincronizados, avisos meteorológicos de AEMET, asistente virtual, transporte público TITSA, guachinches auténticos"
     },
     {
       "@type": "TouristDestination",
@@ -16849,6 +16849,22 @@ const places = [
     desc:{ es:"Estudio de yoga Iyengar en Puerto de la Cruz, con clases de iniciación, de nivel intermedio y de yoga terapéutico. Reserve la clase antes de ir y pregunte por la clase suelta o de prueba." },
     cat:{ es:"Estudio de yoga · Puerto de la Cruz" },
     tags:["Yoga","Puerto de la Cruz"] },
+  /* ── Yoga y Pilates del sur (bloque 6l, nota 118): los estudios de Arona y Granadilla de Abona donde quien está
+     de paso puede pagar una clase suelta sin hacerse socio (lo publica la web de cada uno), hasta tres por
+     municipio; cada uno con el punto del fichero del Cabildo o el marcador de Jerome, y una segunda fuente. De
+     dónde sale cada punto, en datos/verificado.json ── */
+  { id:"yoga-abora-arona", category:"yoga", name:"Abora Yoga Asociación", emoji:"🧘", color:"#7e57c2", lat:28.053236, lng:-16.717445,
+    desc:{ es:"Asociación de yoga en Arona, con clases de kundalini yoga, vinyasa yoga, pilates y chi kung. Algunas clases se dan también en inglés y en italiano. Reserve la clase antes de ir y pregunte por la clase suelta o de prueba." },
+    cat:{ es:"Estudio de yoga · Arona" },
+    tags:["Yoga","Pilates","Arona"] },
+  { id:"yoga-almazen-arona", category:"yoga", name:"Alma Zen", emoji:"🧘", color:"#7e57c2", lat:28.055157, lng:-16.723373,
+    desc:{ es:"Asociación cultural en Arona, con clases de yoga y de artes marciales (aikido, kung fu y taichí). Reserve la clase antes de ir y pregunte por la clase suelta o de prueba." },
+    cat:{ es:"Estudio de yoga · Arona" },
+    tags:["Yoga","Arona"] },
+  { id:"yoga-salanativa-medano", category:"yoga", name:"Sala Nativa", emoji:"🧘", color:"#7e57c2", lat:28.045901, lng:-16.538309,
+    desc:{ es:"Sala de yoga en Granadilla de Abona, con clases de vinyasa, yin yoga y hatha vinyasa en grupos pequeños. En la sala hay esterillas y accesorios. Reserve la clase antes de ir y pregunte por la clase suelta o de prueba." },
+    cat:{ es:"Estudio de yoga · Granadilla de Abona" },
+    tags:["Yoga","Granadilla de Abona"] },
 ];
 
 /* Ya hay donde pegar. Si el fichero del idioma llego mientras se analizaba
@@ -34663,7 +34679,8 @@ const DP_ZONA_LUGAR = {
     'turismo-candelaria turismo-guimar turismo-los-cristianos turismo-medano',
     'turismo-santiago-teide vet-masvet-chafiras vet-patas-colas wc-duque wc-gigantes',
     'wc-las-vistas wc-los-cristianos wc-medano wc-san-juan wc-troya whale-watching',
-    'windsurf-el-medano windsurf-el-poris windsurf-la-tejita zona-mariscos-los-abrigos'
+    'windsurf-el-medano windsurf-el-poris windsurf-la-tejita yoga-abora-arona yoga-almazen-arona',
+    'yoga-salanativa-medano zona-mariscos-los-abrigos'
   ].join(' ')
 };
 /* <<< zonas de los lugares */

@@ -1,0 +1,49 @@
+{
+ "_": "Rumano (ro) del yoga y el pilates del sur (bloque 6l de «Su deporte», nota 118): los estudios de Arona y Granadilla de Abona, en la categoría «Yoga y Pilates» del 6k, al final de places[]. Cada texto lleva el castellano que traduce. Lo monta tools/lugares_traduccion.js en idiomas/ro.json cuando todos los trozos casen con index.html.",
+ "idioma": "ro",
+ "fichero": "idiomas/ro.json",
+ "filas": [
+  {
+   "tabla": "places",
+   "clave": "yoga-abora-arona.desc",
+   "es": "Asociación de yoga en Arona, con clases de kundalini yoga, vinyasa yoga, pilates y chi kung. Algunas clases se dan también en inglés y en italiano. Reserve la clase antes de ir y pregunte por la clase suelta o de prueba.",
+   "forma": "texto",
+   "ro": "Asociație de yoga în Arona, cu clase de kundalini yoga, vinyasa yoga, pilates și qigong. Unele clase se țin și în engleză și în italiană. Rezervați clasa înainte de a merge și întrebați dacă există o clasă unică sau de probă."
+  },
+  {
+   "tabla": "places",
+   "clave": "yoga-abora-arona.cat",
+   "es": "Estudio de yoga · Arona",
+   "forma": "texto",
+   "ro": "Studio de yoga · Arona"
+  },
+  {
+   "tabla": "places",
+   "clave": "yoga-almazen-arona.desc",
+   "es": "Asociación cultural en Arona, con clases de yoga y de artes marciales (aikido, kung fu y taichí). Reserve la clase antes de ir y pregunte por la clase suelta o de prueba.",
+   "forma": "texto",
+   "ro": "Asociație culturală în Arona, cu clase de yoga și de arte marțiale (aikido, kung fu și tai chi). Rezervați clasa înainte de a merge și întrebați dacă există o clasă unică sau de probă."
+  },
+  {
+   "tabla": "places",
+   "clave": "yoga-almazen-arona.cat",
+   "es": "Estudio de yoga · Arona",
+   "forma": "texto",
+   "ro": "Studio de yoga · Arona"
+  },
+  {
+   "tabla": "places",
+   "clave": "yoga-salanativa-medano.desc",
+   "es": "Sala de yoga en Granadilla de Abona, con clases de vinyasa, yin yoga y hatha vinyasa en grupos pequeños. En la sala hay esterillas y accesorios. Reserve la clase antes de ir y pregunte por la clase suelta o de prueba.",
+   "forma": "texto",
+   "ro": "Sală de yoga în Granadilla de Abona, cu clase de vinyasa, yin yoga și hatha vinyasa în grupe mici. În sală sunt saltele și accesorii. Rezervați clasa înainte de a merge și întrebați dacă există o clasă unică sau de probă."
+  },
+  {
+   "tabla": "places",
+   "clave": "yoga-salanativa-medano.cat",
+   "es": "Estudio de yoga · Granadilla de Abona",
+   "forma": "texto",
+   "ro": "Studio de yoga · Granadilla de Abona"
+  }
+ ]
+}
