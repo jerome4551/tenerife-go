@@ -5,8 +5,8 @@
 --  ejecutar entero sin romper nada.
 --
 --  7 de diciembre de 2026, a las 11:35:44 UTC: YA ESTÁ APLICADO en la
---  base de datos, con el «sí» de Jerome, desde el chat con el conector de
---  Supabase (migración 20261207113544 «tienda_i18n», con estas mismas
+--  base de datos, con el «sí» de Jerome, desde Claude Code con el conector
+--  de Supabase (migración 20261207113544 «tienda_i18n», con estas mismas
 --  órdenes). Hasta entonces la app pedía esta columna y la base de datos
 --  no la tenía: las tres lecturas públicas de la tienda fallaban todas
 --  (400). Desde entonces, todas en 200 (nota 117).

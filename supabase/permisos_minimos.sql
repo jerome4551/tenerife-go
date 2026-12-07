@@ -2,8 +2,8 @@
 --  TENERIFE GO · Migración permisos_minimos
 --  ───────────────────────────────────────────────────────────────────
 --  7 de diciembre de 2026, a las 11:42:38 UTC. YA ESTÁ APLICADA en la
---  base de datos, con el «sí» de Jerome, desde el chat con el conector de
---  Supabase (migración 20261207114238): este fichero es su registro. Lo
+--  base de datos, con el «sí» de Jerome, desde Claude Code con el conector
+--  de Supabase (migración 20261207114238): este fichero es su registro. Lo
 --  que se ejecutó es el «do» de abajo, letra por letra (sin el salto de
 --  línea del final, md5 ce4d69eb1ba924dd8995d341dd7eea68), con cuatro
 --  líneas de comentario delante. Se puede volver a ejecutar sin errores,
