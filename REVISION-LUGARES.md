@@ -1,7 +1,7 @@
-# Revisión de los 1133 lugares
+# Revisión de los 1136 lugares
 
 **7 de diciembre de 2026.** Generado con `node tools/informe_lugares.js`.
-Barre los 1133, no una muestra. Lo que no se puede comprobar desde aquí sale
+Barre los 1136, no una muestra. Lo que no se puede comprobar desde aquí sale
 contado y listado, no callado.
 
 ## 0 · El estado de cada área, de un vistazo
@@ -21,7 +21,7 @@ el «deducida» es el resultado honesto, no una tarea pendiente.
 | `idiomas` | **cerrado** | Diez idiomas. auditar_idioma.js da 0 hallazgos en los diez sobre 1.705 textos de lugar y 544 de interfaz cada uno. 0 etiquetas sin |
 | `asistente` | **cerrado** | 122 respuestas x 10 idiomas = 1220, todas alcanzables desde el buscador; ninguna en un solo idioma (CHAT_KB fuera, 12/10/2026). La |
 | `mapa_sin_conexion` | **cerrado** | 76 controles en verde, 99,77 % de pixeles pintados con el estilo de la app, 12 teselas sin red. |
-| `coordenadas` | abierto | 336 verificadas con su fuente · 797 sin mirar · 20 puestas a ojo · 15 redondas a proposito |
+| `coordenadas` | abierto | 339 verificadas con su fuente · 797 sin mirar · 20 puestas a ojo · 15 redondas a proposito |
 | `municipio_de_cada_ficha` | **cerrado** | Aqui NO se escriben las cifras: las cuenta `node tools/auditar_municipio.js` al ejecutarse, porque un numero escrito a mano se que |
 | `lugares_en_el_mar` | **cerrado** | 0 fichas fuera de tierra que no sean puertos, marinas o charcos. |
 | `avisos_aemet` | **cerrado** | tools/probar_avisos_aemet.py 24 de 24 con copias reales de AEMET (tools/pruebas/aemet/); tools/probar_avisos.js 75 de 75 en un nav |
@@ -98,7 +98,7 @@ parecía que todo fallaba siempre.
 
 | | fichas |
 |---|---|
-| **Coordenada verificada**, con su fuente apuntada en `datos/verificado.json` | **336** |
+| **Coordenada verificada**, con su fuente apuntada en `datos/verificado.json` | **339** |
 | Coordenada nunca comprobada por nadie | **797** |
 
 **Lo que no está verificado no es que esté mal: es que nadie lo ha mirado
@@ -439,8 +439,11 @@ De dónde viene cada una:
 | `wc-troya` | 2026-09-06 | Censo Nacional de Zonas de Aguas de Bano 2025 · Bandera Azul 2026 · Google Places (listas de playas y charcos, «ninguna coordenada estimada»)  [listasplayascharcos.md] |
 | `windsurf-el-poris` | 2026-09-20 | Turismo de Tenerife, ficha Playa Grande (Arico), DMS y UTM 28N; empujada 8 m a tierra sobre el segmento de costa |
 | `windsurf-la-tejita` | 2026-09-06 | Censo Nacional de Zonas de Aguas de Bano 2025 · Bandera Azul 2026 · Google Places (listas de playas y charcos, «ninguna coordenada estimada»)  [listasplayascharcos.md] |
+| `yoga-abora-arona` | 2026-12-07 | Marcador de Jerome en Google Maps, captura del 07-12-2026 (28.0532364, -16.7174454; el «Cerca de…» nombra un negocio y no se copia; «Dirección cercana: C. Barranquillo, 38650 Los Cristianos, Santa Cruz de Tenerife»); no está en OpenStreetMap ni en el fichero del Cabildo; en las teselas de OpenStreetMap de la app (mapa/tenerife-osm.pmtiles), dentro de un edificio, a 11 m de la calle Barranquillo. Fuentes: su web (aborayoga.com: «C/Barranquillo, 22, Los Cristianos, Arona»; una asociación sin ánimo de lucro con clases de kundalini yoga, vinyasa yoga, pilates y chi kung, todas en español y algunas también en inglés y en italiano; y la clase suelta, a 10 €) y el directorio de yogaes.com (Abora Yoga Asociación, «C/ Barranquillo nº 22, Los Cristianos Arona»); leídas el 07-12-2026 |
 | `yoga-acrosense-laguna` | 2026-12-07 | Marcador de Jerome en Google Maps, captura del 07-12-2026 (28.4857444, -16.3179186; el «Frente a…» nombra un negocio y no se copia; la «Dirección cercana» nombra otro negocio y solo se copia su calle: «C. San Juan, 53, 38203 La Laguna»); no está en OpenStreetMap ni en el fichero del Cabildo; en las teselas de OpenStreetMap de la app (mapa/tenerife-osm.pmtiles), dentro de un edificio, a 9 m de la calle San Juan. Fuentes: su web (acrosense.yoga: calle San Juan 53, sus clases de vinyasa, hatha y acroyoga, y una clase a 15 € entre sus bonos) y wellna2020.com («Acrosense Yoga Studio», C/ San Juan, 53, con vinyasa, hatha y acroyoga); leídas el 07-12-2026 |
+| `yoga-almazen-arona` | 2026-12-07 | el fichero «Centros deportivos y de ocio en Tenerife» de los datos abiertos del Cabildo (CC BY; datos/cabildo/centros-deportivos-y-de-ocio-en-tenerife.csv): «Gimnasio El Almazen», Calle Noruega, 66, Los Cristianos, Ed. Primavera (28.05515739, -16.72337293; dado de alta el 09-05-2016 y actualizado el 09-07-2018); no está en OpenStreetMap; en las teselas de OpenStreetMap de la app (mapa/tenerife-osm.pmtiles), a 7 m de la calle Noruega y a 1 m del borde de un edificio. Su web y las otras fuentes dan el 68 de la misma calle; Jerome, el 07-12-2026, eligió el punto del fichero. Segunda fuente: su web (almazen.info: «¿Estás de paso en Tenerife, de vacaciones o solo quieres participar en una clase? Puedes asistir también en clases sueltas.», la clase suelta a 12 €, y los talleres de yoga o de iniciación a las artes marciales) y yogafinder.com (Alma Zen, C/Noruega 68, Los Cristianos: una asociación cultural sin ánimo de lucro con yoga, aikido y artes marciales chinas, kung fu y taijiquan; «People in holidays are welcome and can get a single class or an 8 class voucher»); leídas el 07-12-2026 |
 | `yoga-ashtangashala-santacruz` | 2026-12-07 | Marcador de Jerome en Google Maps, captura del 07-12-2026 (28.4663932, -16.2508858; «Cerca de Consulado de la República Argentina En Tenerife, En Zona Centro, Santa Cruz de Tenerife»; «Dirección cercana: Tenerife Ashtanga Shala, C. Imeldo Serís, 52, 38003 Santa Cruz de Tenerife»); no está en OpenStreetMap ni en el fichero del Cabildo; en las teselas de OpenStreetMap de la app (mapa/tenerife-osm.pmtiles), dentro de un edificio, a 10 m de la calle de Imeldo Serís. Fuentes: su web (tenerifeashtangashala.com: «C/ Imeldo Serís, 52», el estilo Mysore, y en sus horarios y tarifas, la clase suelta y las clases ilimitadas de una semana) y el directorio de yogaes.com («Ashtanga Yoga Santa Cruz de Tenerife», C/ Imeldo Serís 52: «Clases diarias estilo mysore»); leídas el 07-12-2026 |
+| `yoga-salanativa-medano` | 2026-12-07 | Marcador de Jerome en Google Maps, captura del 07-12-2026 (28.0459006, -16.5383087; el «Junto a…» nombra un negocio y no se copia; la «Dirección cercana» nombra otro negocio y solo se copia su calle: «C. Viera y Clavijo, 4, 38612 El Médano»); no está en OpenStreetMap ni en el fichero del Cabildo; en las teselas de OpenStreetMap de la app (mapa/tenerife-osm.pmtiles), a 3 m de la calle Viera y Clavijo y a 2 m del borde de un edificio. Fuentes: su web (esencianativa.es/sala-nativa: «Calle Viera y Clavijo 4, 38612, El Medano»; clases de vinyasa, yin yoga y hatha vinyasa, pequeñas, con esterillas y accesorios en la sala; y la clase suelta, de 60 minutos, a 20 €; es la dirección de la tienda Esencia Nativa, y en la web la sala va en una sección propia, junto a la tienda: Jerome, el 07-12-2026, la mete), elmedanolive.com («Sala Nativa Yoga», C. Viera y Clavijo, 4, El Médano) y la web de Magma Yoga (magmayoga.com: su clase de vinyasa en la Sala Nativa, en la calle Viera y Clavijo); leídas el 07-12-2026 |
 | `yoga-tushala-puerto` | 2026-12-07 | Marcador de Jerome en Google Maps, captura del 07-12-2026 (28.3990092, -16.5498351; el «Cerca de…» nombra un negocio y no se copia; la «Dirección cercana» nombra otro negocio y solo se copia su calle: «Carretera las arenas, 120, 38409 Puerto de la Cruz»); no está en OpenStreetMap ni en el fichero del Cabildo; en las teselas de OpenStreetMap de la app (mapa/tenerife-osm.pmtiles), dentro de un edificio, a 47 m de la carretera general Puerto Cruz-Las Arenas y a 23 m de la calle de José Artesano. Fuentes: su web (tushala.com: «Crta. General Puerto Cruz-Las Arenas 124, local 6», sus estilos, la clase suelta y que en el centro del Puerto atienden en español, inglés y polaco), la de su programa de ashtanga (ashtangayogatenerifenorte.com: el Studio TuShala, en la misma dirección, con su clase suelta) y wellna2020.com (sus estilos, y que enseñan en inglés cuando hace falta); leídas el 07-12-2026 |
 | `yoga-vitalzen-santacruz` | 2026-12-07 | Marcador de Jerome en Google Maps, captura del 07-12-2026 (28.4694726, -16.2518317; el «Cerca de…» nombra un negocio y no se copia; «Dirección cercana: VitalZen Pilates, C. el Pilar, 20, 38002 Santa Cruz de Tenerife»); no está en OpenStreetMap ni en el fichero del Cabildo; en las teselas de OpenStreetMap de la app (mapa/tenerife-osm.pmtiles), a 7 m de la calle de El Pilar. Fuentes: su web (vitalzenpilates.es: el centro, en la calle El Pilar, 20, con máquinas Reformer, grupos de siete como mucho, la primera clase gratis y bonos de cuatro sesiones) y la de su centro hermano (vitalzenfitness.com: «Studio Calle El Pilar, 20 · Santa Cruz»); leídas el 07-12-2026 |
 | `yoga-yogasastra-puerto` | 2026-12-07 | OpenStreetMap, el extracto de Geofabrik con datos del 26-09-2026 (datos/osm-geofabrik/osm/osm_pois_tenerife.json; ODbL): «Yogasastra», node/5792895382, fitness_centre (28.412549, -16.530245); en las teselas de OpenStreetMap de la app (mapa/tenerife-osm.pmtiles), dentro de un edificio, a 13 m de la calle Doctor Celestino González Padrón; el marcador de Jerome (captura del 07-12-2026: 28.4125909, -16.5302252; «Frente a Iglesia de Nuestra Señora de la Paz, Puerto de la Cruz»; la «Dirección cercana» nombra otro negocio y solo se copia su calle: «Calle Dr. Celestino Gonzàlez Padrón, 10, 38400 Puerto de la Cruz») cae a 5 m. Segunda fuente: su web (yogasastra.com: la sede del Puerto, C/ Dr. Celestino González Padrón, local 4, Residencial Costa de la Paz; profesores de yoga Iyengar; clases de iniciación, intermedias y de terapéutico; y la clase suelta) y el directorio de yogaes.com (Yogasastra: «Disciplina: Yoga Iyengar»); leídas el 07-12-2026 |
@@ -503,7 +506,7 @@ cuáles, así que desde aquí no se pueden separar.
 ## 1 · Con cuánta precisión está escrita cada coordenada
 
 Decimales **significativos** —los ceros de la derecha no cuentan— del eje
-menos preciso de cada ficha. Es la cuenta entera de los 1133, no un umbral:
+menos preciso de cada ficha. Es la cuenta entera de los 1136, no un umbral:
 
 | decimales | cuadrícula | fichas |
 |---|---|---|
@@ -512,7 +515,7 @@ menos preciso de cada ficha. Es la cuenta entera de los 1133, no un umbral:
 | 3 | ~110 m | **131** |
 | 4 | ~11 m | **542** |
 | 5 | ~1 m | **60** |
-| 6 | ~10 cm | **340** |
+| 6 | ~10 cm | **343** |
 | 7 | ~1 cm | **28** |
 | 15 |  | **1** |
 
@@ -690,9 +693,9 @@ Salida de `node tools/auditar_municipio.js`:
 
 ```
 === el municipio que dice la ficha, contra donde cae el punto ===
-  lugares....................................... 1133
-    que nombran un municipio.................... 667
-    de esos, comprobados contra el POLIGONO del Cabildo 657
+  lugares....................................... 1136
+    que nombran un municipio.................... 670
+    de esos, comprobados contra el POLIGONO del Cabildo 660
     y con el punto en el agua: no cae en ningun municipio 10
   solo nombran una zona de varios municipios.... 15
   no declaran municipio......................... 451
@@ -744,14 +747,14 @@ tenerife.es, webtenerife.com, eldia.es y los dos endpoints de Overpass dan
 `000` o `403`. Todo lo de arriba sale de cruzar datos que ya estaban dentro
 del repositorio.
 
-## 6 · Lo que sí queda comprobado sobre los 1133
+## 6 · Lo que sí queda comprobado sobre los 1136
 
 | comprobación | resultado |
 |---|---|
-| Caen dentro de la caja de Tenerife | **1133 de 1133** |
-| Caen en tierra (capa `earth` de OSM) | **1124** de 1133; 9 en el agua a propósito, exentas con su motivo, y **0** que tendrían que estar en tierra (`auditar_en_el_mar.py`) |
-| Ids únicos y con el formato `[a-z0-9-]` | **1133** de 1133 |
-| Tienen `desc` y `cat` en los once idiomas | **1133** de 1133 |
+| Caen dentro de la caja de Tenerife | **1136 de 1136** |
+| Caen en tierra (capa `earth` de OSM) | **1127** de 1136; 9 en el agua a propósito, exentas con su motivo, y **0** que tendrían que estar en tierra (`auditar_en_el_mar.py`) |
+| Ids únicos y con el formato `[a-z0-9-]` | **1136** de 1136 |
+| Tienen `desc` y `cat` en los once idiomas | **1136** de 1136 |
 | Referencias huérfanas desde el planificador | **0** de 161 |
 | Zonas de baño sin orientación | **0** de 99 |
 | `lifeguard` con un valor que no sea true/false/null | **0** |
