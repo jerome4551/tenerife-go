@@ -45,7 +45,6 @@ const PANELES = [
   ['los avisos del tiempo', p => p.evaluate(() => toggleWxPanel()), () => document.getElementById('wx-panel').style.display === 'block'],
   ['los logros', p => p.tap('.tg-trophy-fab'), () => !!document.querySelector('.tg-badges-overlay.open')],
   ['la gasolinera mas barata', p => p.tap('#gas-top-btn'), () => document.getElementById('gas-cerca-panel').classList.contains('open')],
-  ['«Organice su dia»', p => p.evaluate(() => openDayPlanner()), () => document.getElementById('dp-overlay').classList.contains('open')],
   ['entrar / crear cuenta', p => p.evaluate(() => openAuthModal()), () => document.getElementById('auth-modal-backdrop').classList.contains('show')],
   ['la privacidad', p => p.evaluate(() => openPrivacyPanel()), () => document.getElementById('privacy-panel').classList.contains('open')],
   ['el cielo de Tenerife', async p => { await p.tap('#cielo-btn'); await p.waitForFunction(() => window.TG_CIELO && TG_CIELO.estado.abierto, null, { timeout: 20000 }); }, () => { const c = document.getElementById('cielo-panel'); return !!c.style.display && c.style.display !== 'none'; }],

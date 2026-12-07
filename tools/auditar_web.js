@@ -793,7 +793,8 @@ function revisar(tablas, o) {
       .replace(/[\p{Emoji_Presentation}\p{Extended_Pictographic}\d\s~·:.,()\/\u2192\u2026\u2715-]/gu, ''));
     const o = { mal: [] };
     setLang('bg'); await esperar(900);
-    // los dos renders: el de «Organiza tu dia» y el de «Ruta del dia»
+    // el itinerario de «Organice su día» (el planificador de antes, con su propio render, se quito el 7 de diciembre
+    // de 2026: nada lo abria; aqui se miraba su render como «ruta del dia»)
     dpiTime = '4h'; dpiZone = 'mix'; dpiSelectedZones = ['mix']; dpiTransport = 'bici';
     dpiGenerate(); await esperar(1600);
     const mira = (donde, titId, listId) => {
@@ -812,22 +813,26 @@ function revisar(tablas, o) {
       if (sep && LATIN(sep.textContent)) o.mal.push(donde + ' transito: ' + sep.textContent.trim());
     };
     mira('organice su dia', 'dpi-result-title', 'dpi-itinerary');
-    dpZone = 'mix';
-    renderItinerary(places.filter(x => x.desc && x.name).slice(0, 4));
-    await esperar(400);
-    mira('ruta del dia', 'dp-result-title', 'dp-itinerary');
     /* Y el corte: se hacia DESPUES de escapar, asi que un corte a los 100
-       caracteres podia caer dentro de un «&quot;» y dejar «&qu» a la vista. */
-    const trampa = { id: 'x', name: 'x', emoji: '\u2600',
-      desc: { es: '"' + 'a'.repeat(96) + '" y & mas', bg: '"' + '\u0431'.repeat(96) + '" \u0438 & \u043e\u0449\u0435' },
-      category: 'mirador' };
-    renderItinerary([trampa, trampa]);
+       caracteres podia caer dentro de un «&quot;» y dejar «&qu» a la vista.
+       La trampa empieza con 40 comillas: escapadas, son 240 caracteres de «&quot;», y un corte hecho despues de
+       escapar parte una, corte donde corte (salvo justo entre dos). Lo que se ve tiene que ser el principio del texto,
+       tal cual. La de antes llevaba una comilla al principio y otra detras de 96 letras: escapada, el corte a 100 (el de
+       ahora) o a 110 (el del planificador de antes) no partia ninguna, y no se veia (7 de diciembre de 2026). */
+    const trampaBg = '"'.repeat(40) + '\u0431'.repeat(60) + '" \u0438 & \u043e\u0449\u0435';
+    const trampa = { id: 'x', name: 'x', emoji: '\u2600', lat: 28.4682, lng: -16.2546,
+      desc: { es: '"'.repeat(40) + 'a'.repeat(60) + '" y & mas', bg: trampaBg }, category: 'mirador' };
+    dpiRenderResult([trampa, trampa]);
     await esperar(300);
-    const rec = document.querySelector('#dp-itinerary .dp-stop-desc');
-    if (rec && /&(?:[a-z]{1,6}|#\d{1,5});?$/i.test(rec.textContent.replace(/\u2026$/, '')))
+    const rec = document.querySelector('#dpi-itinerary .dp-stop-desc');
+    const visto = rec ? rec.textContent.replace(/\u2026$/, '') : '';
+    if (!rec) o.mal.push('la trampa no sale (#dpi-itinerary .dp-stop-desc): ni el corte ni el escapado se miran');
+    if (rec && /&(?:[a-z]{1,6}|#\d{1,5});?$/i.test(visto))
       o.mal.push('el corte parte una entidad HTML: ' + rec.textContent.slice(-14));
     if (rec && /&(amp|quot|lt|gt|#39);/.test(rec.textContent))
       o.mal.push('se escapa dos veces: ' + rec.textContent.slice(0, 30));
+    if (rec && !trampaBg.startsWith(visto))
+      o.mal.push('lo que se ve no es el principio del texto: \u2026' + visto.slice(-14));
     setLang('es');
     return o;
   }).catch(e => ({ mal: ['(no se pudo generar: ' + String(e).slice(0, 90) + ')'] }));

@@ -20803,26 +20803,6 @@ function carIcon() {
 let activeRouteTab = 'planner'; // 'ab' | 'day'
 
 function switchRouteTab(tab) {
-  // Montar contenido planificador la primera vez
-  if (tab === 'planner') {
-    const c = document.getElementById('dp-inline-container');
-    if (c && !c.dataset.mounted) {
-      c.dataset.mounted = '1';
-      c.innerHTML = `
-        <div style="padding:28px 16px 20px;display:flex;flex-direction:column;gap:14px;align-items:center;">
-          <div style="font-size:2.8rem">🗓️</div>
-          <div style="font-family:'Cormorant Garamond',serif;font-size:1.2rem;color:#c9a84c;font-weight:700;text-align:center;line-height:1.3">
-            Organiza tu día en Tenerife
-          </div>
-          <div style="font-size:0.8rem;color:rgba(255,255,255,0.45);text-align:center;line-height:1.6;max-width:280px">
-            Elige cuánto tiempo tienes y qué tipo de experiencia buscas. Te proponemos un itinerario personalizado que puedes editar parada por parada.
-          </div>
-          <button onclick="openDayPlanner()" style="background:linear-gradient(135deg,#c9a84c,#a07830);border:none;color:#000;font-weight:700;font-size:0.9rem;padding:13px 0;border-radius:12px;cursor:pointer;width:100%;margin-top:4px;letter-spacing:0.03em;">
-            ✨ Crear mi itinerario
-          </button>
-        </div>`;
-    }
-  }
   if (tab === 'ab') { cancelPicking(); }
   // Las tarjetas del planificador se generan aqui, no en el arranque: su
   // codigo esta mas abajo en el documento y al iniciar aun no existe.
@@ -22731,9 +22711,8 @@ function refreshDayTripTexts() {
   if (mr) mr.textContent = L.daytripMyRoute;
   renderMyRoute();
   renderDayTripCatalog();
-  // Tarjetas de los dos planificadores: se regeneran en el idioma activo
+  // Tarjetas del planificador: se regeneran en el idioma activo
   if (typeof dpiRenderCards === 'function') dpiRenderCards();
-  if (typeof dpRenderZoneCards === 'function') dpRenderZoneCards();
 }
 
 // Reaccionar también si el hash cambia mientras la app está abierta
@@ -22766,7 +22745,6 @@ openPlaceFromHash();
          repite: la app ya se construyo en el idioma bueno. */
       if (typeof pintarRotulosIdioma === 'function') pintarRotulosIdioma();
       if (typeof dpiRenderCards === 'function') dpiRenderCards();
-      if (typeof dpRenderZoneCards === 'function') dpRenderZoneCards();
       if (typeof repintarModulosIdioma === 'function') repintarModulosIdioma();
       try {
         document.documentElement.lang = (currentLang === 'zht') ? 'zh-Hant'
@@ -22784,7 +22762,6 @@ openPlaceFromHash();
 refreshDayTripTexts();
 updateDayTripBadge();
 if (typeof dpiRenderCards === 'function') dpiRenderCards();
-if (typeof dpRenderZoneCards === 'function') dpRenderZoneCards();
 
 // ══════════════════════════════════════════════════════════
 //  SISTEMA BUS TITSA
@@ -34006,9 +33983,9 @@ else { document.addEventListener('DOMContentLoaded', function () { pushInit(); p
 
 
 <!-- ══════════════════════════════════════════════════════════════════
-     PLANIFICADOR DE DÍA — TENERIFE GO
-     Botón flotante discreto (izquierda) → panel tipo asistente
-     Genera itinerario basado en tiempo disponible + ubicación actual
+     PLANIFICADOR DE DÍA — TENERIFE GO («Organice su día», en el panel de Rutas)
+     Los estilos y el código de sus cuatro pasos y de su itinerario. El de antes, con su propio
+     panel (#dp-overlay), se quitó el 7 de diciembre de 2026: nada lo abría desde octubre.
 ════════════════════════════════════════════════════════════════════ -->
 <style>
 
@@ -34016,58 +33993,6 @@ else { document.addEventListener('DOMContentLoaded', function () { pushInit(); p
 .dpi-step.active { display:block; }
 .dpi-step-title { font-size:0.72rem; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:rgba(255,255,255,0.35); margin-bottom:12px; }
 .dpi-footer { display:flex; gap:8px; padding:10px 14px 14px; border-top:1px solid rgba(255,255,255,0.07); margin-top:8px; }
-
-/* ── OVERLAY ────────────────────────────────────────────────── */
-#dp-overlay {
-  display:none; position:fixed; inset:0; z-index:9600;
-  background:rgba(0,0,0,0.6); backdrop-filter:blur(4px);
-  align-items:flex-end; justify-content:center;
-}
-#dp-overlay.open { display:flex; }
-
-/* ── PANEL ──────────────────────────────────────────────────── */
-.dp-sheet {
-  width:100%; max-width:540px;
-  background:linear-gradient(180deg,#0f0f1a 0%,#0a0a14 100%);
-  border-radius:22px 22px 0 0;
-  border-top:1px solid rgba(201,168,76,0.2);
-  display:flex; flex-direction:column;
-  max-height:92vh; overflow:hidden;
-  box-shadow:0 -8px 40px rgba(0,0,0,0.7);
-  animation:dpslide .3s cubic-bezier(.22,.68,0,1.2) both;
-}
-@keyframes dpslide { from{transform:translateY(100%)} to{transform:translateY(0)} }
-
-.dp-header {
-  display:flex; align-items:center; gap:12px;
-  padding:16px 18px 12px;
-  border-bottom:1px solid rgba(255,255,255,0.07); flex-shrink:0;
-}
-.dp-header-icon { font-size:1.5rem; }
-.dp-header-info { flex:1; }
-.dp-header-title {
-  font-family:'Cormorant Garamond',serif;
-  font-size:1.1rem; color:#c9a84c; font-weight:700;
-}
-.dp-header-sub { font-size:0.72rem; color:rgba(255,255,255,0.4); margin-top:1px; }
-.dp-close {
-  background:none; border:none; color:rgba(255,255,255,0.35);
-  font-size:1.2rem; cursor:pointer; padding:4px 8px;
-}
-
-/* ── STEPS ──────────────────────────────────────────────────── */
-.dp-body { flex:1; overflow-y:auto; padding:16px; }
-.dp-body::-webkit-scrollbar { width:3px; }
-.dp-body::-webkit-scrollbar-thumb { background:rgba(201,168,76,0.3); border-radius:3px; }
-
-.dp-step { display:none; }
-.dp-step.active { display:block; }
-
-.dp-step-title {
-  font-size:0.75rem; font-weight:700; letter-spacing:0.08em;
-  text-transform:uppercase; color:rgba(255,255,255,0.35);
-  margin-bottom:14px;
-}
 
 /* ── OPCIONES DE TIEMPO ─────────────────────────────────────── */
 .dp-time-grid { display:flex; flex-direction:column; gap:8px; }
@@ -34176,10 +34101,6 @@ else { document.addEventListener('DOMContentLoaded', function () { pushInit(); p
 .dpi-zona-aviso[hidden] { display:none; }
 
 /* ── FOOTER ACCIONES ────────────────────────────────────────── */
-.dp-footer {
-  padding:12px 16px 20px; border-top:1px solid rgba(255,255,255,0.07);
-  display:flex; gap:8px; flex-shrink:0;
-}
 .dp-btn-primary {
   flex:1; background:linear-gradient(135deg,#c9a84c,#a07830);
   border:none; color:#000; font-weight:700; font-size:0.88rem;
@@ -34208,59 +34129,6 @@ else { document.addEventListener('DOMContentLoaded', function () { pushInit(); p
 @keyframes dpbounce { 0%,60%,100%{transform:translateY(0)} 30%{transform:translateY(-8px)} }
 </style>
 
-<!-- planificador en tab Rutas -->
-
-<!-- OVERLAY + PANEL -->
-<div id="dp-overlay">
-  <div class="dp-sheet">
-
-    <div class="dp-header">
-      <div class="dp-header-icon">🗓️</div>
-      <div class="dp-header-info">
-        <div class="dp-header-title" data-tx="dpTitulo">Organice su día</div>
-        <div class="dp-header-sub" id="dp-header-sub" data-tx="dpSub">Tenerife GO · Planificador</div>
-      </div>
-      <button class="dp-close" onclick="closeDayPlanner()" data-tx-aria="ariaCerrarPlanificador" aria-label="Cerrar planificador">✕</button>
-    </div>
-
-    <div class="dp-body">
-
-      <!-- PASO 1: Tiempo disponible -->
-      <div class="dp-step active" id="dp-step-1">
-        <div class="dp-step-title" id="dp-time-title">¿Cuánto tiempo tiene?</div>
-        <div class="dp-time-grid" id="dp-time-grid"></div>
-      </div>
-
-      <!-- PASO 2: Tipo de experiencia -->
-      <div class="dp-step" id="dp-step-2">
-        <div class="dp-step-title" id="dp-step2-title">¿Qué tipo de día busca?</div>
-        <!-- Tarjetas generadas desde DP_CARDS (ver dpRenderZoneCards) -->
-        <div class="dp-zone-grid" id="dp-zone-grid"></div>
-      </div>
-
-      <!-- PASO 3: Itinerario generado -->
-      <div class="dp-step" id="dp-step-3">
-        <div class="dp-loading" id="dp-loading">
-          <div style="font-size:2rem;margin-bottom:12px">🗓️</div>
-          <div style="margin-bottom:12px" data-tx="dpiPreparando">Preparando su itinerario…</div>
-          <div class="dp-loading-dots"><span></span><span></span><span></span></div>
-        </div>
-        <div id="dp-result" style="display:none">
-          <div class="dp-step-title" id="dp-result-title" data-tx="dpiResultado">Su itinerario</div>
-          <div class="dp-itinerary" id="dp-itinerary"></div>
-        </div>
-      </div>
-
-    </div><!-- /dp-body -->
-
-    <div class="dp-footer" id="dp-footer" style="display:none">
-      <button class="dp-btn-secondary" onclick="dpRegenerate()" data-tx-title="tGenerarNuevo" title="Generar itinerario nuevo">🔀</button>
-      <button class="dp-btn-secondary" onclick="dpReset()" data-tx-aria="ariaReiniciarPlan" aria-label="Reiniciar planificador">↩</button>
-      <button class="dp-btn-primary" onclick="dpShare()" data-tx="dpCompartir">📤 Compartir</button>
-    </div>
-
-  </div><!-- /dp-sheet -->
-</div><!-- /dp-overlay -->
 
 <script>
 // ══════════════════════════════════════════════════════════════════
@@ -34748,170 +34616,9 @@ function dpRutaCabe(p, tope, comidaMin) {
   return !!r && r[0] + (comidaMin || 0) <= tope;
 }
 
-// Emojis de transición
-/* Llevan CLAVE, no texto: escritos a pelo salian en castellano en los diez
-   idiomas. Las duraciones son orientativas y estan en el propio rotulo, no
-   se calculan: quien las cambie, que cambie las once traducciones. */
-const DP_TRANSIT = [
-  { icon:'🚗', k:'tr15coche' },
-  { icon:'🚌', k:'tr20titsa' },
-  { icon:'🚶', k:'tr10pie' },
-  { icon:'🚗', k:'tr20coche' },
-  { icon:'🚌', k:'tr30guagua' },
-];
-
-// ── ESTADO ────────────────────────────────────────────────────
-let dpTime = null, dpZone = null;
-
-// ── ABRIR / CERRAR ────────────────────────────────────────────
-function openDayPlanner() {
-  document.getElementById('dp-overlay').classList.add('open');
-  // Se generan aqui (y no solo al arrancar) porque este panel esta mas
-  // abajo en el documento que el codigo de inicio: al arrancar todavia
-  // no existe el contenedor. Ademas asi siempre salen en el idioma actual.
-  dpRenderZoneCards();
-  dpReset();
-}
-function closeDayPlanner() {
-  document.getElementById('dp-overlay').classList.remove('open');
-}
-document.getElementById('dp-overlay').addEventListener('click', function(e) {
-  if (e.target === this) closeDayPlanner();
-});
-
-// ── PASO 1: seleccionar tiempo ────────────────────────────────
-function dpSelectTime(t) {
-  dpTime = t;
-  document.getElementById('dp-step-1').classList.remove('active');
-  document.getElementById('dp-step-2').classList.add('active');
-  /* la cabecera salia de DP_TIME_LABELS, en castellano en los diez idiomas
-     («Mañana (2–3h)»): ahora, de la fila de DP_TIMES del idioma */
-  const o = DP_TIMES.find(x => x.id === t);
-  const v = o ? (o.tx[currentLang] || o.tx.es) : null;
-  document.getElementById('dp-header-sub').textContent = v ? v[0] + ' · ' + v[1] : tx('dpSub');
-}
-
-// ── PASO 2: seleccionar zona/tipo ────────────────────────────
-// Tarjetas de "Ruta del día". Comparten fuente con "Organice su día"
-// (DP_CARDS): mismos tipos, mismas traducciones, mismo mapeo de categorías.
-// Aquí la selección es simple: al tocar una tarjeta se genera el itinerario.
-function dpRenderZoneCards() {
-  var grid = document.getElementById('dp-zone-grid');
-  if (!grid || typeof DP_CARDS === 'undefined') return;
-  var lang = (typeof currentLang !== 'undefined' && currentLang) ? currentLang : 'es';
-  grid.innerHTML = '';
-  for (var i = 0; i < DP_CARDS.length; i++) {
-    var c  = DP_CARDS[i];
-    var tx = c.tx[lang] || c.tx.es;
-    var card = document.createElement('div');
-    card.className = 'dp-zone-card';
-    card.onclick = (function(id){ return function(){ dpSelectZone(id); }; })(c.id);
-    var ic = document.createElement('div');
-    ic.className = 'dp-zone-icon'; ic.textContent = c.icon;
-    var lb = document.createElement('div');
-    lb.className = 'dp-zone-label'; lb.textContent = tx[0];
-    var sb = document.createElement('div');
-    sb.className = 'dp-zone-sub'; sb.textContent = tx[1];
-    card.appendChild(ic); card.appendChild(lb); card.appendChild(sb);
-    grid.appendChild(card);
-  }
-  dpRenderOptionGrid('dp-time-grid', DP_TIMES, function(id){ dpSelectTime(id); });
-  dpApplyUiTexts();
-}
-
-function dpSelectZone(z) {
-  dpZone = z;
-  document.getElementById('dp-step-2').classList.remove('active');
-  document.getElementById('dp-step-3').classList.add('active');
-  document.getElementById('dp-loading').style.display = 'block';
-  document.getElementById('dp-result').style.display  = 'none';
-  document.getElementById('dp-footer').style.display  = 'none';
-
-  setTimeout(() => generateItinerary(), 900);
-}
-
-// ── GENERAR ITINERARIO ────────────────────────────────────────
-function generateItinerary() {
-  const nStops = DP_STOPS[dpTime] || 3;
-  const cats   = DP_ZONES[dpZone] || DP_ZONES.mix;
-
-  // Filtrar places válidos
-  const pool = (typeof places !== 'undefined' ? places : []).filter(p => {
-    if (!cats.includes(p.category)) return false;
-    // Solo lugares con nombre y coordenadas
-    if (!p.name || !p.lat || !p.lng) return false;
-    return true;
-  });
-
-  // Mezclar aleatoriamente y garantizar variedad de categorías
-  const shuffled = pool.sort(() => Math.random() - 0.5);
-
-  const selected = [];
-  const usedCats = new Set();
-
-  // Primera pasada: una de cada categoría
-  for (const p of shuffled) {
-    if (selected.length >= nStops) break;
-    if (!usedCats.has(p.category)) {
-      selected.push(p);
-      usedCats.add(p.category);
-    }
-  }
-
-  // Segunda pasada: rellenar si faltan
-  for (const p of shuffled) {
-    if (selected.length >= nStops) break;
-    if (!selected.find(s => s.id === p.id)) {
-      selected.push(p);
-    }
-  }
-
-  // Si no hay suficientes, coger cualquiera
-  if (selected.length === 0) {
-    const fallback = (typeof places !== 'undefined' ? places : [])
-      .sort(() => Math.random() - 0.5).slice(0, nStops);
-    selected.push(...fallback);
-  }
-
-  // ── AÑADIR parada de comida si es día completo o medio día ──
-  const addLunch = (dpTime === 'fullday' || dpTime === 'halfday');
-  if (addLunch) {
-    const gastro = (typeof places !== 'undefined' ? places : [])
-      .filter(p => p.category === 'gastronomia')
-      .sort(() => Math.random() - 0.5)[0];
-    if (gastro && !selected.find(s => s.id === gastro.id)) {
-      // Insertar en el medio
-      const mid = Math.floor(selected.length / 2);
-      selected.splice(mid, 0, gastro);
-    }
-  }
-
-  renderItinerary(selected.slice(0, nStops + (addLunch ? 1 : 0)));
-}
-
 // ── ITINERARIO ACTUAL (array mutable) ────────────────────────
 let dpCurrentStops = [];
 let dpUsedIds = new Set();
-
-// ── RENDERIZAR ────────────────────────────────────────────────
-function renderItinerary(stops) {
-  dpCurrentStops = [...stops];
-  dpUsedIds = new Set(stops.map(p => p.id));
-
-  const container = document.getElementById('dp-itinerary');
-  const titleEl   = document.getElementById('dp-result-title');
-
-  const zoneLabels = { naturaleza:dpT('zNaturaleza'), cultura:dpT('zCultura'),
-    playa:dpT('zPlaya'), gastronomia:dpT('zGastronomia'),
-    familia:dpT('zFamilia'), mix:dpT('zMix') };
-  titleEl.textContent = zoneLabels[dpZone] || dpT('tuItinerario');
-
-  renderStops();
-
-  document.getElementById('dp-loading').style.display = 'none';
-  document.getElementById('dp-result').style.display  = 'block';
-  document.getElementById('dp-footer').style.display  = 'flex';
-}
 
 /* Los textos del planificador. DP_UI ya existe y ya lleva los once
    idiomas; esto es solo leerla con el respaldo de siempre. */
@@ -34932,98 +34639,6 @@ function dpT(k) {
 function dpDesc(place, n) {
   var t = localized(place && place.desc) || '';
   return escapeHtml(t.length > n ? t.slice(0, n) : t) + (t.length > n ? '…' : '');
-}
-
-function renderStops() {
-  const container = document.getElementById('dp-itinerary');
-
-  container.innerHTML = dpCurrentStops.map((place, i) => {
-    const name  = escapeHtml(nombreLugar(place));
-    const desc  = dpDesc(place, 110);
-    const dur   = DP_DURATION[place.category] || 30;
-    const emoji = escapeHtml(place.emoji || '📍');
-    const isLunch = place.category === 'gastronomia';
-
-    const transit = i < dpCurrentStops.length - 1
-      ? `<div class="dp-separator">
-          <span class="dp-sep-icon">${DP_TRANSIT[i % DP_TRANSIT.length].icon}</span>
-          <span class="dp-sep-text">${escapeHtml(dpT(DP_TRANSIT[i % DP_TRANSIT.length].k))}</span>
-         </div>` : '';
-
-    return `
-      <div class="dp-stop" id="dp-stop-${i}">
-        <div class="dp-stop-left">
-          <div class="dp-stop-num">${isLunch ? '🍽️' : i + 1}</div>
-          <div class="dp-stop-line"></div>
-        </div>
-        <div class="dp-stop-body">
-          <div class="dp-stop-name">${emoji} ${name}</div>
-          <div class="dp-stop-meta">
-            <span>⏱ ~${dur} ${escapeHtml(tx('routeMin'))}</span>
-            ${isLunch ? '<span>'+escapeHtml(dpT('pausa'))+'</span>' : ''}
-          </div>
-          <div class="dp-stop-desc">${desc}</div>
-          <div class="dp-stop-actions">
-            <span class="dp-stop-tag" onclick="dpFlyToPlace('${escapeAttr(place.id)}')">${escapeHtml(dpT('verMapa'))}</span>
-            <span class="dp-swap-btn" onclick="dpSwapOne(${i})" title="${escapeAttr(dpT('cambiarEste'))}">${escapeHtml(dpT('otroLugar'))}</span>
-            <span class="dp-remove-btn" onclick="dpRemoveStop(${i})" title="${escapeAttr(dpT('quitarDeRuta'))}">✕</span>
-          </div>
-        </div>
-      </div>
-      ${transit}`;
-  }).join('');
-}
-
-// ── CAMBIAR UN LUGAR ──────────────────────────────────────────
-function dpSwapOne(idx) {
-  const current = dpCurrentStops[idx];
-  const cats = DP_ZONES[dpZone] || DP_ZONES.mix;
-
-  // Candidatos: misma categoría, no usados ya
-  const candidates = (typeof places !== 'undefined' ? places : []).filter(p =>
-    cats.includes(p.category) &&
-    !dpUsedIds.has(p.id) &&
-    p.name && p.lat && p.lng
-  ).sort(() => Math.random() - 0.5);
-
-  // Priorizar misma categoría, si no cualquiera del pool
-  const sameCat = candidates.filter(p => p.category === current.category);
-  const pick = (sameCat.length ? sameCat : candidates)[0];
-
-  if (!pick) {
-    // Animar el botón para indicar que no hay más
-    const btn = document.querySelector(`#dp-stop-${idx} .dp-swap-btn`);
-    if (btn) {
-      btn.textContent = tx('sinMasOpciones');
-      setTimeout(() => { btn.textContent = dpT('otroLugar'); }, 1800);
-    }
-    return;
-  }
-
-  // Actualizar estado
-  dpUsedIds.delete(current.id);
-  dpUsedIds.add(pick.id);
-  dpCurrentStops[idx] = pick;
-
-  // Animar el bloque que cambia
-  const stopEl = document.getElementById(`dp-stop-${idx}`);
-  if (stopEl) {
-    stopEl.style.transition = 'opacity .2s';
-    stopEl.style.opacity = '0';
-    setTimeout(() => {
-      renderStops();
-    }, 200);
-  } else {
-    renderStops();
-  }
-}
-
-// ── QUITAR UNA PARADA ─────────────────────────────────────────
-function dpRemoveStop(idx) {
-  if (dpCurrentStops.length <= 1) return; // mínimo 1
-  dpUsedIds.delete(dpCurrentStops[idx].id);
-  dpCurrentStops.splice(idx, 1);
-  renderStops();
 }
 
 // ── VOLAR AL LUGAR EN EL MAPA ─────────────────────────────────
@@ -35048,7 +34663,7 @@ function dpShare() {
   // como en pantalla: las visitas numeradas seguidas, y la comida con 🍽️
   let n = 0;
   const list = stops.map(p => dpEsComida(p) ? `🍽️ ${nombreLugar(p)}` : `${++n}. ${p.emoji || '📍'} ${nombreLugar(p)}`).join('\n');
-  const t0 = DP_TIMES.find(o => o.id === (dpiTime || dpTime));
+  const t0 = DP_TIMES.find(o => o.id === dpiTime);
   const dur = t0 ? (t0.tx[currentLang] || t0.tx.es)[0] : '';
   const titulo = tx('dpCompartirTitulo');
   const text = `🗓️ ${titulo}${dur ? ' — ' + dur : ''}\n\n${list}\n\n📍 ${tx('dpCompartirPie')}`;
@@ -35057,17 +34672,6 @@ function dpShare() {
   } else {
     navigator.clipboard.writeText(text).then(() => avisoApp(tx('copiadoPapeles')));
   }
-}
-
-// ── REGENERAR TODO ────────────────────────────────────────────
-function dpRegenerate() {
-  if (!dpTime || !dpZone) return;
-  document.getElementById('dp-loading').style.display = 'block';
-  document.getElementById('dp-result').style.display  = 'none';
-  document.getElementById('dp-footer').style.display  = 'none';
-  dpUsedIds = new Set();
-  dpCurrentStops = [];
-  setTimeout(() => generateItinerary(), 600);
 }
 
 // ══════════════════════════════════════════════════════════════
@@ -35131,8 +34735,8 @@ function dpiToggleZone(card) {
   }
 }
 
-// Genera una rejilla de tarjetas (tiempo o transporte) en el idioma activo.
-// Se usa en los dos planificadores; 'onPick' recibe el id de la opción.
+// Genera una rejilla de tarjetas (tiempo, zona o transporte) en el idioma activo.
+// 'onPick' recibe el id de la opción.
 function dpRenderOptionGrid(gridId, data, onPick) {
   var grid = document.getElementById(gridId);
   if (!grid || typeof data === 'undefined') return;
@@ -35168,7 +34772,7 @@ function dpRenderOptionGrid(gridId, data, onPick) {
   }
 }
 
-// Textos de interfaz de los planificadores en el idioma activo
+// Textos de interfaz del planificador en el idioma activo
 function dpApplyUiTexts() {
   if (typeof DP_UI === 'undefined') return;
   var lang = (typeof currentLang !== 'undefined' && currentLang) ? currentLang : 'es';
@@ -35176,8 +34780,6 @@ function dpApplyUiTexts() {
   var set = function(id, txt){ var el = document.getElementById(id); if (el && txt) el.textContent = txt; };
   set('dpi-time-title',      pick('timeTitle'));
   set('dpi-transport-title', pick('transportTitle'));
-  set('dp-time-title',       pick('timeTitle'));
-  set('dp-step2-title',      pick('dayTypeTitle'));
   var back1 = document.querySelector('#dpi-step-2 button[onclick*="dpiGoBack(1)"]');
   if (back1) back1.textContent = pick('backTime');
   var backZ = document.querySelector('#dpi-step-zona button[onclick*="dpiGoBack(2)"]');
@@ -36417,17 +36019,6 @@ function dpiReset() {
   document.getElementById('dpi-result').style.display  = 'none';
 }
 
-// ── RESET ─────────────────────────────────────────────────────
-function dpReset() {
-  dpTime = null; dpZone = null;
-  document.querySelectorAll('.dp-step').forEach(s => s.classList.remove('active'));
-  document.getElementById('dp-step-1').classList.add('active');
-  document.getElementById('dp-header-sub').textContent = tx('dpSub');
-  document.getElementById('dp-footer').style.display = 'none';
-  document.getElementById('dp-loading').style.display = 'block';
-  document.getElementById('dp-result').style.display  = 'none';
-}
-
 // ── POLÍTICA DE PRIVACIDAD ────────────────────────────────────
 function openPrivacyPanel() {
   document.getElementById('privacy-panel').classList.add('open');
@@ -36486,7 +36077,6 @@ function closePrivacyPanel() {
     ['microclimas', 'mc-panel', function () { return visible('mc-panel'); }, function () { ocultar('mc-panel'); }],
     ['fiestas', 'fi-panel', function () { return visible('fi-panel'); }, function () { ocultar('fi-panel'); }],
     ['gasolineras', 'gas-cerca-panel', function () { return clase('gas-cerca-panel', 'open'); }, function () { cerrarGasCerca(); }],
-    ['organizador', 'dp-overlay', function () { return clase('dp-overlay', 'open'); }, function () { closeDayPlanner(); }],
     ['tienda', 'shop-panel', function () { return clase('shop-panel', 'open'); }, function () { closeShopPanel(); }],
     ['cesta', 'cart-panel', function () { return clase('cart-panel', 'open'); }, function () { closeCartPanel(); }],
     ['cielo', 'cielo-panel', function () { return visible('cielo-panel'); }, function () {
