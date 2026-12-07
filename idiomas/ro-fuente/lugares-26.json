@@ -1,0 +1,77 @@
+{
+ "_": "Rumano (ro) del yoga y el pilates del área metropolitana y del norte (bloque 6k de «Su deporte», nota 116): los estudios de Santa Cruz, La Laguna y Puerto de la Cruz, en la categoría nueva «Yoga y Pilates», al final de places[]. Cada texto lleva el castellano que traduce. Lo monta tools/lugares_traduccion.js en idiomas/ro.json cuando todos los trozos casen con index.html.",
+ "idioma": "ro",
+ "fichero": "idiomas/ro.json",
+ "filas": [
+  {
+   "tabla": "places",
+   "clave": "yoga-ashtangashala-santacruz.desc",
+   "es": "Estudio de ashtanga yoga en Santa Cruz, al estilo Mysore: en grupo, con guía individual. Reserve la clase antes de ir y pregunte por la clase suelta o de prueba.",
+   "forma": "texto",
+   "ro": "Studio de ashtanga yoga în Santa Cruz, în stil Mysore: în grup, cu îndrumare individuală. Rezervați clasa înainte de a merge și întrebați dacă există o clasă unică sau de probă."
+  },
+  {
+   "tabla": "places",
+   "clave": "yoga-ashtangashala-santacruz.cat",
+   "es": "Estudio de yoga · Santa Cruz",
+   "forma": "texto",
+   "ro": "Studio de yoga · Santa Cruz"
+  },
+  {
+   "tabla": "places",
+   "clave": "yoga-vitalzen-santacruz.desc",
+   "es": "Estudio de pilates en Santa Cruz, con máquinas Reformer y grupos reducidos. Reserve la clase antes de ir y pregunte por la clase suelta o de prueba.",
+   "forma": "texto",
+   "ro": "Studio de pilates în Santa Cruz, cu aparate Reformer și grupe mici. Rezervați clasa înainte de a merge și întrebați dacă există o clasă unică sau de probă."
+  },
+  {
+   "tabla": "places",
+   "clave": "yoga-vitalzen-santacruz.cat",
+   "es": "Estudio de pilates · Santa Cruz",
+   "forma": "texto",
+   "ro": "Studio de pilates · Santa Cruz"
+  },
+  {
+   "tabla": "places",
+   "clave": "yoga-acrosense-laguna.desc",
+   "es": "Estudio de yoga en La Laguna, con clases de vinyasa, hatha y acroyoga. Reserve la clase antes de ir y pregunte por la clase suelta o de prueba.",
+   "forma": "texto",
+   "ro": "Studio de yoga în La Laguna, cu clase de vinyasa, hatha și acroyoga. Rezervați clasa înainte de a merge și întrebați dacă există o clasă unică sau de probă."
+  },
+  {
+   "tabla": "places",
+   "clave": "yoga-acrosense-laguna.cat",
+   "es": "Estudio de yoga · La Laguna",
+   "forma": "texto",
+   "ro": "Studio de yoga · La Laguna"
+  },
+  {
+   "tabla": "places",
+   "clave": "yoga-tushala-puerto.desc",
+   "es": "Estudio de yoga en Puerto de la Cruz, con ashtanga, vinyasa, hatha, yin y yoga aéreo. Atienden también en inglés. Reserve la clase antes de ir y pregunte por la clase suelta o de prueba.",
+   "forma": "texto",
+   "ro": "Studio de yoga în Puerto de la Cruz, cu ashtanga, vinyasa, hatha, yin și yoga aeriană. Se vorbește și engleză. Rezervați clasa înainte de a merge și întrebați dacă există o clasă unică sau de probă."
+  },
+  {
+   "tabla": "places",
+   "clave": "yoga-tushala-puerto.cat",
+   "es": "Estudio de yoga · Puerto de la Cruz",
+   "forma": "texto",
+   "ro": "Studio de yoga · Puerto de la Cruz"
+  },
+  {
+   "tabla": "places",
+   "clave": "yoga-yogasastra-puerto.desc",
+   "es": "Estudio de yoga Iyengar en Puerto de la Cruz, con clases de iniciación, de nivel intermedio y de yoga terapéutico. Reserve la clase antes de ir y pregunte por la clase suelta o de prueba.",
+   "forma": "texto",
+   "ro": "Studio de yoga Iyengar în Puerto de la Cruz, cu clase pentru începători, de nivel intermediar și de yoga terapeutică. Rezervați clasa înainte de a merge și întrebați dacă există o clasă unică sau de probă."
+  },
+  {
+   "tabla": "places",
+   "clave": "yoga-yogasastra-puerto.cat",
+   "es": "Estudio de yoga · Puerto de la Cruz",
+   "forma": "texto",
+   "ro": "Studio de yoga · Puerto de la Cruz"
+  }
+ ]
+}

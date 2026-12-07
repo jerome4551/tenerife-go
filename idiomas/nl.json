@@ -1126,5 +1126,10 @@
  "raqueta-sanmiguel-sanmiguel": {"desc": "Padelclub in San Miguel de Abona, met 7 glazen buitenbanen. Reserveer de baan op tijd en vraag of u materiaal kunt huren.", "cat": "Padelclub · San Miguel de Abona"},
  "raqueta-chafiras-sanmiguel": {"desc": "Padelclub in San Miguel de Abona, met 3 overdekte panoramische banen. Reserveer de baan op tijd en vraag of u materiaal kunt huren.", "cat": "Padelclub · San Miguel de Abona"},
  "raqueta-camel-sanmiguel": {"desc": "Padelclub in San Miguel de Abona, met 5 overdekte banen. Reserveer de baan op tijd en vraag of u materiaal kunt huren.", "cat": "Padelclub · San Miguel de Abona"},
- "raqueta-northpadel-icod": {"desc": "Padelclub in Icod de los Vinos. Reserveer de baan op tijd en vraag of u materiaal kunt huren.", "cat": "Padelclub · Icod de los Vinos"}
+ "raqueta-northpadel-icod": {"desc": "Padelclub in Icod de los Vinos. Reserveer de baan op tijd en vraag of u materiaal kunt huren.", "cat": "Padelclub · Icod de los Vinos"},
+ "yoga-ashtangashala-santacruz": {"desc": "Ashtanga-yogastudio in Santa Cruz, in Mysore-stijl: in een groep, met individuele begeleiding. Reserveer de les vooraf en vraag naar een losse les of een proefles.", "cat": "Yogastudio · Santa Cruz"},
+ "yoga-vitalzen-santacruz": {"desc": "Pilatesstudio in Santa Cruz, met Reformer-toestellen en kleine groepen. Reserveer de les vooraf en vraag naar een losse les of een proefles.", "cat": "Pilatesstudio · Santa Cruz"},
+ "yoga-acrosense-laguna": {"desc": "Yogastudio in La Laguna, met lessen vinyasa, hatha en acroyoga. Reserveer de les vooraf en vraag naar een losse les of een proefles.", "cat": "Yogastudio · La Laguna"},
+ "yoga-tushala-puerto": {"desc": "Yogastudio in Puerto de la Cruz, met ashtanga, vinyasa, hatha, yin en aerial yoga. Er wordt ook Engels gesproken. Reserveer de les vooraf en vraag naar een losse les of een proefles.", "cat": "Yogastudio · Puerto de la Cruz"},
+ "yoga-yogasastra-puerto": {"desc": "Iyengar-yogastudio in Puerto de la Cruz, met lessen voor beginners, op middenniveau en therapeutische yoga. Reserveer de les vooraf en vraag naar een losse les of een proefles.", "cat": "Yogastudio · Puerto de la Cruz"}
 }

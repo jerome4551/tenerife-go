@@ -1370,6 +1370,26 @@
   "raqueta-northpadel-icod": {
    "fecha": "2026-12-06",
    "fuente": "OpenStreetMap, el extracto de Geofabrik con datos del 26-09-2026 (datos/osm-geofabrik/osm/osm_pois_tenerife.json; ODbL): «North Padel Club», node/13947773501, sports_centre (28.368117, -16.702758). Sin segunda fuente: no está en el fichero del Cabildo ni en Playtomic (la página «north-padel-club» de Playtomic es de un club de Toronto). Entra con una sola fuente porque lo decidió Jerome (06-12-2026, 13:47, «North Padel Club»); leído el 06-12-2026"
+  },
+  "yoga-ashtangashala-santacruz": {
+   "fecha": "2026-12-07",
+   "fuente": "Marcador de Jerome en Google Maps, captura del 07-12-2026 (28.4663932, -16.2508858; «Cerca de Consulado de la República Argentina En Tenerife, En Zona Centro, Santa Cruz de Tenerife»; «Dirección cercana: Tenerife Ashtanga Shala, C. Imeldo Serís, 52, 38003 Santa Cruz de Tenerife»); no está en OpenStreetMap ni en el fichero del Cabildo; en las teselas de OpenStreetMap de la app (mapa/tenerife-osm.pmtiles), dentro de un edificio, a 10 m de la calle de Imeldo Serís. Fuentes: su web (tenerifeashtangashala.com: «C/ Imeldo Serís, 52», el estilo Mysore, y en sus horarios y tarifas, la clase suelta y las clases ilimitadas de una semana) y el directorio de yogaes.com («Ashtanga Yoga Santa Cruz de Tenerife», C/ Imeldo Serís 52: «Clases diarias estilo mysore»); leídas el 07-12-2026"
+  },
+  "yoga-vitalzen-santacruz": {
+   "fecha": "2026-12-07",
+   "fuente": "Marcador de Jerome en Google Maps, captura del 07-12-2026 (28.4694726, -16.2518317; el «Cerca de…» nombra un negocio y no se copia; «Dirección cercana: VitalZen Pilates, C. el Pilar, 20, 38002 Santa Cruz de Tenerife»); no está en OpenStreetMap ni en el fichero del Cabildo; en las teselas de OpenStreetMap de la app (mapa/tenerife-osm.pmtiles), a 7 m de la calle de El Pilar. Fuentes: su web (vitalzenpilates.es: el centro, en la calle El Pilar, 20, con máquinas Reformer, grupos de siete como mucho, la primera clase gratis y bonos de cuatro sesiones) y la de su centro hermano (vitalzenfitness.com: «Studio Calle El Pilar, 20 · Santa Cruz»); leídas el 07-12-2026"
+  },
+  "yoga-acrosense-laguna": {
+   "fecha": "2026-12-07",
+   "fuente": "Marcador de Jerome en Google Maps, captura del 07-12-2026 (28.4857444, -16.3179186; el «Frente a…» nombra un negocio y no se copia; la «Dirección cercana» nombra otro negocio y solo se copia su calle: «C. San Juan, 53, 38203 La Laguna»); no está en OpenStreetMap ni en el fichero del Cabildo; en las teselas de OpenStreetMap de la app (mapa/tenerife-osm.pmtiles), dentro de un edificio, a 9 m de la calle San Juan. Fuentes: su web (acrosense.yoga: calle San Juan 53, sus clases de vinyasa, hatha y acroyoga, y una clase a 15 € entre sus bonos) y wellna2020.com («Acrosense Yoga Studio», C/ San Juan, 53, con vinyasa, hatha y acroyoga); leídas el 07-12-2026"
+  },
+  "yoga-tushala-puerto": {
+   "fecha": "2026-12-07",
+   "fuente": "Marcador de Jerome en Google Maps, captura del 07-12-2026 (28.3990092, -16.5498351; el «Cerca de…» nombra un negocio y no se copia; la «Dirección cercana» nombra otro negocio y solo se copia su calle: «Carretera las arenas, 120, 38409 Puerto de la Cruz»); no está en OpenStreetMap ni en el fichero del Cabildo; en las teselas de OpenStreetMap de la app (mapa/tenerife-osm.pmtiles), dentro de un edificio, a 47 m de la carretera general Puerto Cruz-Las Arenas y a 23 m de la calle de José Artesano. Fuentes: su web (tushala.com: «Crta. General Puerto Cruz-Las Arenas 124, local 6», sus estilos, la clase suelta y que en el centro del Puerto atienden en español, inglés y polaco), la de su programa de ashtanga (ashtangayogatenerifenorte.com: el Studio TuShala, en la misma dirección, con su clase suelta) y wellna2020.com (sus estilos, y que enseñan en inglés cuando hace falta); leídas el 07-12-2026"
+  },
+  "yoga-yogasastra-puerto": {
+   "fecha": "2026-12-07",
+   "fuente": "OpenStreetMap, el extracto de Geofabrik con datos del 26-09-2026 (datos/osm-geofabrik/osm/osm_pois_tenerife.json; ODbL): «Yogasastra», node/5792895382, fitness_centre (28.412549, -16.530245); en las teselas de OpenStreetMap de la app (mapa/tenerife-osm.pmtiles), dentro de un edificio, a 13 m de la calle Doctor Celestino González Padrón; el marcador de Jerome (captura del 07-12-2026: 28.4125909, -16.5302252; «Frente a Iglesia de Nuestra Señora de la Paz, Puerto de la Cruz»; la «Dirección cercana» nombra otro negocio y solo se copia su calle: «Calle Dr. Celestino Gonzàlez Padrón, 10, 38400 Puerto de la Cruz») cae a 5 m. Segunda fuente: su web (yogasastra.com: la sede del Puerto, C/ Dr. Celestino González Padrón, local 4, Residencial Costa de la Paz; profesores de yoga Iyengar; clases de iniciación, intermedias y de terapéutico; y la clase suelta) y el directorio de yogaes.com (Yogasastra: «Disciplina: Yoga Iyengar»); leídas el 07-12-2026"
   }
  },
  "areas": {

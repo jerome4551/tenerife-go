@@ -1126,5 +1126,10 @@
  "raqueta-sanmiguel-sanmiguel": {"desc": "Padel club in San Miguel de Abona, with 7 outdoor glass-walled courts. Book a court in advance and ask whether equipment can be hired.", "cat": "Padel club · San Miguel de Abona"},
  "raqueta-chafiras-sanmiguel": {"desc": "Padel club in San Miguel de Abona, with 3 indoor panoramic courts. Book a court in advance and ask whether equipment can be hired.", "cat": "Padel club · San Miguel de Abona"},
  "raqueta-camel-sanmiguel": {"desc": "Padel club in San Miguel de Abona, with 5 indoor courts. Book a court in advance and ask whether equipment can be hired.", "cat": "Padel club · San Miguel de Abona"},
- "raqueta-northpadel-icod": {"desc": "Padel club in Icod de los Vinos. Book a court in advance and ask whether equipment can be hired.", "cat": "Padel club · Icod de los Vinos"}
+ "raqueta-northpadel-icod": {"desc": "Padel club in Icod de los Vinos. Book a court in advance and ask whether equipment can be hired.", "cat": "Padel club · Icod de los Vinos"},
+ "yoga-ashtangashala-santacruz": {"desc": "Ashtanga yoga studio in Santa Cruz, Mysore style: in a group, with individual guidance. Book your class before you go and ask about a single or trial class.", "cat": "Yoga studio · Santa Cruz"},
+ "yoga-vitalzen-santacruz": {"desc": "Pilates studio in Santa Cruz, with Reformer machines and small groups. Book your class before you go and ask about a single or trial class.", "cat": "Pilates studio · Santa Cruz"},
+ "yoga-acrosense-laguna": {"desc": "Yoga studio in La Laguna, with vinyasa, hatha and acroyoga classes. Book your class before you go and ask about a single or trial class.", "cat": "Yoga studio · La Laguna"},
+ "yoga-tushala-puerto": {"desc": "Yoga studio in Puerto de la Cruz, with ashtanga, vinyasa, hatha, yin and aerial yoga. They also speak English. Book your class before you go and ask about a single or trial class.", "cat": "Yoga studio · Puerto de la Cruz"},
+ "yoga-yogasastra-puerto": {"desc": "Iyengar yoga studio in Puerto de la Cruz, with beginner, intermediate and therapeutic yoga classes. Book your class before you go and ask about a single or trial class.", "cat": "Yoga studio · Puerto de la Cruz"}
 }

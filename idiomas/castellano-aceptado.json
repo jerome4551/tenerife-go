@@ -161,6 +161,9 @@
   },
   "nota 92 · nombre de sitio: la Vega Lagunera, la vega de La Laguna (el aleman escribe con mayuscula todos los sustantivos y por eso no se le reconoce como nombre)": {
    "de": ["Lagunera@lugar mirador-punta-homem.desc"]
+  },
+  "nota 116 · «pilates» es el nombre del método de Joseph Pilates y se escribe igual en los idiomas de alfabeto latino (en búlgaro, «пилатес», como en la ficha «Yoga y Pilates» de «Su deporte»): la etiqueta «Pilates» y el estudio de pilates del bloque 6k (VitalZen Pilates)": {
+   "todos": ["pilates", "пилатес"]
   }
  },
  "frases": {

@@ -1126,5 +1126,10 @@
  "raqueta-sanmiguel-sanmiguel": {"desc": "Club di padel a San Miguel de Abona, con 7 campi in vetro all'aperto. Prenoti il campo in anticipo e chieda se noleggiano l'attrezzatura.", "cat": "Club di padel · San Miguel de Abona"},
  "raqueta-chafiras-sanmiguel": {"desc": "Club di padel a San Miguel de Abona, con 3 campi panoramici al coperto. Prenoti il campo in anticipo e chieda se noleggiano l'attrezzatura.", "cat": "Club di padel · San Miguel de Abona"},
  "raqueta-camel-sanmiguel": {"desc": "Club di padel a San Miguel de Abona, con 5 campi al coperto. Prenoti il campo in anticipo e chieda se noleggiano l'attrezzatura.", "cat": "Club di padel · San Miguel de Abona"},
- "raqueta-northpadel-icod": {"desc": "Club di padel a Icod de los Vinos. Prenoti il campo in anticipo e chieda se noleggiano l'attrezzatura.", "cat": "Club di padel · Icod de los Vinos"}
+ "raqueta-northpadel-icod": {"desc": "Club di padel a Icod de los Vinos. Prenoti il campo in anticipo e chieda se noleggiano l'attrezzatura.", "cat": "Club di padel · Icod de los Vinos"},
+ "yoga-ashtangashala-santacruz": {"desc": "Studio di ashtanga yoga a Santa Cruz, in stile Mysore: in gruppo, con una guida individuale. Prenoti la lezione prima di andare e chieda della lezione singola o di prova.", "cat": "Studio di yoga · Santa Cruz"},
+ "yoga-vitalzen-santacruz": {"desc": "Studio di pilates a Santa Cruz, con macchine Reformer e piccoli gruppi. Prenoti la lezione prima di andare e chieda della lezione singola o di prova.", "cat": "Studio di pilates · Santa Cruz"},
+ "yoga-acrosense-laguna": {"desc": "Studio di yoga a La Laguna, con lezioni di vinyasa, hatha e acroyoga. Prenoti la lezione prima di andare e chieda della lezione singola o di prova.", "cat": "Studio di yoga · La Laguna"},
+ "yoga-tushala-puerto": {"desc": "Studio di yoga a Puerto de la Cruz, con ashtanga, vinyasa, hatha, yin e yoga aereo. Si parla anche inglese. Prenoti la lezione prima di andare e chieda della lezione singola o di prova.", "cat": "Studio di yoga · Puerto de la Cruz"},
+ "yoga-yogasastra-puerto": {"desc": "Studio di yoga Iyengar a Puerto de la Cruz, con lezioni per principianti, di livello intermedio e di yoga terapeutico. Prenoti la lezione prima di andare e chieda della lezione singola o di prova.", "cat": "Studio di yoga · Puerto de la Cruz"}
 }
