@@ -108,6 +108,12 @@ function revisar(tablas, o) {
 (async () => {
   const b = await chromium.launch({ executablePath: CHROME, args: ['--no-proxy-server', '--no-sandbox'] });
   const ctx = await b.newContext({ serviceWorkers: 'block', viewport: { width: 1200, height: 900 } });
+  /* Sin la base de datos de verdad: lo que se mira aqui es el fuente, y lo de la tienda se prueba con filas puestas
+     a mano («lo que escribe el administrador», abajo). Hasta el 7-12-2026 la lectura de la tienda fallaba (la app
+     pedia la columna i18n y la base no la tenia); ese dia se creo, y las dos fichas publicadas de la tienda salieron
+     aqui y se contaron como nodos sin data-tx. Con esto, como si no hubiera red hacia Supabase: la app lo lleva igual
+     que un corte (sbLeer devuelve null y se queda con lo que tiene). */
+  await ctx.route(/^https:\/\/[a-z0-9-]+\.supabase\.co\//, r => r.abort());
   const page = await ctx.newPage();
   /* Lo que el navegador pide de verdad. Hace falta para comprobar que el
      arranque no sale a buscar fuentes a Google: eso no se ve mirando la
@@ -935,6 +941,7 @@ function revisar(tablas, o) {
      dice en vez de contar cero y dar verde. */
   const rehechos = async lang => {
     const c2 = await b.newContext({ serviceWorkers: 'block', viewport: { width: 390, height: 844 } });
+    await c2.route(/^https:\/\/[a-z0-9-]+\.supabase\.co\//, r => r.abort());    // sin la base de verdad, como arriba
     const p2 = await c2.newPage();
     const MARCA = 'function _updateMarkersImpl() {';
     if (!src.includes(MARCA)) { await c2.close(); return null; }
