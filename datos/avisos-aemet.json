@@ -3,9 +3,9 @@
  "canal": "https://www.aemet.es/documentos_d/eltiempo/prediccion/avisos/rss/CAP_AFAP6596_RSS.xml",
  "web": "https://www.aemet.es/es/eltiempo/prediccion/avisos?p=6596",
  "aemet": {
-  "fichero": "Z_CAP_C_LEMM_20261206225001_AFAP6596.tar.gz",
-  "publicado": "2026-12-06T22:50:01+00:00",
-  "titulo": "Estado completo de avisos para Tenerife. No hay avisos para Tenerife",
+  "fichero": "Z_CAP_C_LEMM_20261207102214_AFAP6596.tar.gz",
+  "publicado": "2026-12-07T10:22:14+00:00",
+  "titulo": "Estado completo de avisos para Tenerife",
   "alcance": "2026-12-09T23:59:59+00:00",
   "zonas_isla": [
    "659601",
@@ -16,6 +16,67 @@
    "659603C"
   ]
  },
- "consultado": "2026-12-07T08:56:05Z",
- "avisos": []
+ "consultado": "2026-12-07T10:31:11Z",
+ "avisos": [
+  {
+   "id": "2.49.0.0.724.0.ES.20261207102214.659601COCO10001796638934",
+   "nivel": "amarillo",
+   "fenomeno": "CO",
+   "fenomeno_es": "Costeros",
+   "parametro": "CO",
+   "parametro_es": "Costeros",
+   "valor": "",
+   "probabilidad": "40%-70%",
+   "zonas": [
+    {
+     "codigo": "659601C",
+     "nombre_es": "Costa - Norte de Tenerife",
+     "poligonos": [
+      "28.54,-17.21 28.6,-17.15 28.66,-17.06 28.68,-17.0 28.69,-16.94 28.73,-16.68 28.75,-16.65 28.68,-16.6 28.49,-16.43 28.44,-16.47 28.42,-16.52 28.42,-16.55 28.39,-16.6 28.4,-16.67 28.38,-16.7 28.37,-16.75 28.38,-16.81 28.39,-16.83 28.37,-16.86 28.36,-16.92 28.34,-16.92 28.31,-16.88 28.27,-16.85 28.210689655172416,-17.008160919540231 28.21,-17.01 28.25,-17.03 28.36,-17.12 28.42,-17.16 28.54,-17.21"
+     ]
+    }
+   ],
+   "inicio": "2026-12-09T18:00:00+00:00",
+   "fin": "2026-12-09T23:59:59+00:00",
+   "emitido": "2026-12-07T10:22:14Z",
+   "es": {
+    "descripcion": "Viento del Este o Noreste de 50 a 61 km/h (fuerza 7).",
+    "instruccion": "Esté atento. Manténgase informado de la predicción meteorológica más actualizada. Se pueden producir daños moderados a personas y bienes, especialmente a aquellos vulnerables o en zonas expuestas al fenómeno."
+   },
+   "en": {
+    "descripcion": "Viento del Este o Noreste de 50 a 61 km/h (fuerza 7).",
+    "instruccion": "Be aware, keep up to date with the latest weather forecast. Moderate damages to people and properties may occur, especially to those vulnerable or in exposed areas."
+   }
+  },
+  {
+   "id": "2.49.0.0.724.0.ES.20261207102214.659603COCO10001796638934",
+   "nivel": "amarillo",
+   "fenomeno": "CO",
+   "fenomeno_es": "Costeros",
+   "parametro": "CO",
+   "parametro_es": "Costeros",
+   "valor": "",
+   "probabilidad": "40%-70%",
+   "zonas": [
+    {
+     "codigo": "659603C",
+     "nombre_es": "Costa - Este, sur y oeste de Tenerife",
+     "poligonos": [
+      "28.21,-17.01 28.210689655172416,-17.008160919540231 28.27,-16.85 28.21,-16.84 28.11,-16.77 28.09,-16.74 28.05,-16.74 28.05,-16.71 28.01,-16.71 28.0,-16.68 28.0,-16.64 28.03,-16.6 28.03,-16.55 28.08,-16.49 28.14,-16.44 28.2,-16.42 28.31,-16.36 28.34,-16.36 28.23,-16.11 28.21,-16.05 28.02,-16.15 27.9,-16.18 27.81,-16.27 27.77,-16.31 27.74,-16.37 27.71,-16.43 27.7,-16.49 27.68,-16.65 27.68,-16.72 27.69,-16.79 27.71,-16.86 27.74,-16.92 27.78,-16.97 27.88,-16.94 28.0,-16.94 28.1,-16.95 28.16,-16.98 28.21,-17.01"
+     ]
+    }
+   ],
+   "inicio": "2026-12-09T18:00:00+00:00",
+   "fin": "2026-12-09T23:59:59+00:00",
+   "emitido": "2026-12-07T10:22:14Z",
+   "es": {
+    "descripcion": "Viento del Este o Noreste de 50 a 61 km/h (fuerza 7).",
+    "instruccion": "Esté atento. Manténgase informado de la predicción meteorológica más actualizada. Se pueden producir daños moderados a personas y bienes, especialmente a aquellos vulnerables o en zonas expuestas al fenómeno."
+   },
+   "en": {
+    "descripcion": "Viento del Este o Noreste de 50 a 61 km/h (fuerza 7).",
+    "instruccion": "Be aware, keep up to date with the latest weather forecast. Moderate damages to people and properties may occur, especially to those vulnerable or in exposed areas."
+   }
+  }
+ ]
 }
