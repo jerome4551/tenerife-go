@@ -153,6 +153,10 @@ control auditar_mapa.js node tools/auditar_mapa.js "$PUERTO"
 # escritorio, Benijo o el faro de Anaga chocaban con maxBounds hasta «Maximum call stack size exceeded». Los tres
 # lugares mas cerca de cada lado del limite, en escritorio y en el movil: su globo, sin errores y el mapa quieto.
 control probar_globo_borde.js node tools/probar_globo_borde.js "$PUERTO"
+# El globo abierto antes de que lleguen los textos de su idioma (8 de diciembre de 2026): visto en la web publicada,
+# un enlace #lugar= en chino tradicional salia en castellano y se quedaba asi. En los diez idiomas, con el fichero de
+# textos de lugares retrasado: al llegar, el globo abierto se pone en su idioma.
+control probar_globo_idioma.js node tools/probar_globo_idioma.js "$PUERTO"
 echo; echo "════════ idiomas, arranque y rendimiento ════════"
 control auditar_web.js node tools/auditar_web.js "$PUERTO"
 echo; echo "════════ filas de idioma en todo el fuente ════════"

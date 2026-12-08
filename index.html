@@ -9292,6 +9292,11 @@ const TG_LUGARES_I18N = (function () {
     try { if (typeof rebuildCategoryList === 'function') rebuildCategoryList(); } catch (e) {}
     try { if (typeof updateFilterStatus === 'function') updateFilterStatus(); } catch (e) {}
     try { repintarHojaAbierta(); } catch (e) {}
+    /* Y el globo que ya estuviera abierto (8 de diciembre de 2026): se fabrica al abrirlo, asi que uno abierto antes
+       de que llegaran los textos (un enlace #lugar= en otro idioma, en un aparato que aun no los tenia guardados y
+       con la red lenta) se quedaba en castellano hasta volver a abrirlo. Visto en la web publicada, en chino
+       tradicional. Ver repintarGloboAbierto(). */
+    try { repintarGloboAbierto(); } catch (e) {}
   }
 
   function aplicar(lang, puerta) {
@@ -18845,6 +18850,17 @@ function closeDetailSheet() {
 function repintarHojaAbierta() {
   const hoja = document.getElementById('detail-sheet');
   if (_detailPlaceId && hoja && hoja.classList.contains('open')) openDetailSheet(_detailPlaceId);
+}
+/* El globo de un lugar que este abierto, otra vez, con los textos de ahora (8 de diciembre de 2026). Su contenido lo
+   hace htmlGlobo() al abrirlo, y lo que se rellena despues -la foto, el mar- lo rellenan sus «popupopen»: por eso se
+   cierra y se vuelve a abrir, en vez de rehacer solo el texto, que dejaria la foto y el mar vacios. */
+function repintarGloboAbierto() {
+  const ids = Object.keys(markerMap);
+  for (let i = 0; i < ids.length; i++) {
+    const m = markerMap[ids[i]];
+    if (m && typeof m.isPopupOpen === 'function' && m.isPopupOpen()) { m.closePopup(); m.openPopup(); return true; }
+  }
+  return false;
 }
 
 /* ═══ LAS GASOLINERAS MAS BARATAS DE CADA MUNICIPIO (sesion 92) ═══
