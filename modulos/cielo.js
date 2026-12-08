@@ -5501,6 +5501,14 @@
       if (hr.alt >= 10) out.push({ clave: 'lluvia', sel: { v: vr, nombre: nom(CIELO_LLU, ll.id) }, ico: '🌠', nombre: nom(CIELO_LLU, ll.id), des: ll.id,
                                    sub: cr ? T('EnCon', { c: nombreCon(cr) }) : '', que: T('GuiaLluvia', { n: nom(CIELO_LLU, ll.id), c: cr ? nombreCon(cr) : '' }), h: hr, t: tr || undefined });
     }
+    /* Ocho paradas como mucho. Hasta el 8 de diciembre de 2026 se cortaba por el final de la lista, y lo que se quedaba
+       fuera era lo de esa noche: la noche de las Geminidas de 2026 (13 de diciembre), con la Luna, Saturno, tres
+       estrellas, dos objetos y un paso del Hubble, salia sin la lluvia. Si sobran, se quitan antes las paradas de lo
+       que esta todas las noches: los objetos (el ultimo primero) y despues las estrellas; el paso de satelite y la
+       lluvia, que son de esa noche, se quedan. */
+    ['objeto', 'estrella'].forEach(function (clave) {
+      for (var i = out.length - 1; i >= 0 && out.length > 8; i--) if (out[i].clave === clave) out.splice(i, 1);
+    });
     return out.slice(0, 8);
   }
   /* la carta en una parada: lo que irAlMapa sabe abrir */
