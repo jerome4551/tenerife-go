@@ -15436,7 +15436,7 @@ entradas del bloque del Teide.
 `idiomas/`, ni en el menú. Las respuestas están; la app todavía no sabe
 enseñarlas.
 
-## Idiomas · 61 tablas, 4026 filas (y 6.493 filas, dentro y fuera del fuente)
+## Idiomas · 61 tablas, 4027 filas (y 6.494 filas, dentro y fuera del fuente)
 
 *(Cifras del 12 de octubre: 34 filas nuevas de `UI_TX` para los avisos de
 AEMET, 3 del asistente para «socorro», 6 para ordenar los favoritos y 2 para
@@ -15863,8 +15863,11 @@ Y el 7 de diciembre, de 1128 a 1133 lugares: el bloque 6k (nota 116), la categor
 del área metropolitana y del norte (diez filas más de `places[]` en cada idioma de `idiomas/*.json`: 2.590), «Yoga y
 Pilates» en las categorías de `LANGS`, y las etiquetas «Yoga» y «Pilates», en los diez idiomas de
 `idiomas/etiquetas/`: 61 tablas, 4.026 filas y 6.487.
-Y ese mismo día, de 1133 a 1136 lugares: el bloque 6l (nota 118), tres estudios de «Yoga y Pilates» del sur (seis
-filas más de `places[]` en cada idioma de `idiomas/*.json`: 2.596): 61 tablas, 4.026 filas y 6.493.
+Y el 8 de diciembre, de 1133 a 1136 lugares: el bloque 6l (nota 118), tres estudios de «Yoga y Pilates» del sur
+(seis filas más de `places[]` en cada idioma de `idiomas/*.json`: 2.596): 61 tablas, 4.026 filas y 6.493.
+Y ese mismo día, una fila más de `UI_TX`, la de Resend en «Terceros que reciben datos» de la política: los correos
+de la cuenta salen desde el 6 de diciembre por el SMTP propio de Supabase, que es Resend (nota 115): 61 tablas,
+4.027 filas y 6.494.
 
 Lo que aparece y **viene de TITSA tal cual**: las paradas 5279 «La Romántica» y
 5280 «Geranios» comparten coordenada exacta en `stops.txt`, y 73 paradas no
