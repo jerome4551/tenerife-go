@@ -6,9 +6,9 @@
   "La app no ensena estos precios si «fecha» tiene mas de 2 dias."
  ],
  "fuente": "Ministerio para la Transicion Ecologica y el Reto Demografico, Geoportal de Gasolineras",
- "fecha": "2026-12-08T07:09:01Z",
- "fecha_ministerio": "08/12/2026 8:09:01",
- "franja": "2026-12-08 07:00",
+ "fecha": "2026-12-08T15:42:20Z",
+ "fecha_ministerio": "08/12/2026 16:42:20",
+ "franja": "2026-12-08 15:00",
  "municipios": {
   "Adeje": {
    "gasolineras": 14,
@@ -453,12 +453,12 @@
     {
      "id": "gas-15913-san-miguel-de-abona",
      "ideess": "15913",
-     "precio": 1.545
+     "precio": 1.549
     },
     {
      "id": "gas-16520-san-miguel-de-abona",
      "ideess": "16520",
-     "precio": 1.545
+     "precio": 1.549
     }
    ]
   },
@@ -607,8 +607,8 @@
    "diesel": 1.679
   },
   "gas-10633-san-miguel-de-abona": {
-   "g95": 1.489,
-   "diesel": 1.695
+   "g95": 1.499,
+   "diesel": 1.685
   },
   "gas-10635-arafo": {
    "g95": 1.459,
@@ -619,8 +619,8 @@
    "diesel": 1.662
   },
   "gas-10842-santa-cruz-de-tenerife": {
-   "g95": 1.419,
-   "diesel": 1.659
+   "g95": 1.399,
+   "diesel": 1.649
   },
   "gas-10905-san-cristobal-de-la-laguna": {
    "g95": 1.508,
@@ -651,7 +651,7 @@
    "diesel": 1.719
   },
   "gas-11394-santa-cruz-de-tenerife": {
-   "g95": 1.535,
+   "g95": 1.545,
    "diesel": 1.709
   },
   "gas-11525-adeje": {
@@ -698,7 +698,7 @@
    "diesel": 1.649
   },
   "gas-12630-arafo": {
-   "g95": 1.449,
+   "g95": 1.459,
    "diesel": 1.649
   },
   "gas-12776-adeje": {
@@ -807,7 +807,7 @@
   },
   "gas-15913-san-miguel-de-abona": {
    "g95": 1.359,
-   "diesel": 1.545
+   "diesel": 1.549
   },
   "gas-16015-adeje": {
    "g95": 1.359,
@@ -835,15 +835,15 @@
   },
   "gas-16520-san-miguel-de-abona": {
    "g95": 1.359,
-   "diesel": 1.545
+   "diesel": 1.549
   },
   "gas-7616-granadilla-de-abona": {
    "g95": 1.499,
    "diesel": 1.669
   },
   "gas-7621-guimar": {
-   "g95": 1.479,
-   "diesel": 1.679
+   "g95": 1.459,
+   "diesel": 1.649
   },
   "gas-7624-puerto-de-la-cruz": {
    "g95": 1.429,
@@ -1379,7 +1379,7 @@
   },
   "gas-tf5-lalaguna": {
    "g95": 1.409,
-   "diesel": 1.665
+   "diesel": 1.655
   },
   "gas-tf5-los-realejos": {
    "g95": 1.488,
