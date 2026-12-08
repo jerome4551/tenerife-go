@@ -99,7 +99,10 @@ const DATOS = ['titsa.js', 'cielo.json', 'satelites.json', 'precios-gasolineras.
      nota 102). datos/servicios.json NO viaja, a proposito: es el interruptor de la busqueda de
      direcciones y la app de las tiendas lo lee solo de la web viva (una copia de dentro seguiria
      diciendo «activo» aunque en la web ya se hubiera apagado) */
-  'localidades.json'];
+  'localidades.json',
+  /* y las salidas de verdad de las guaguas de pocas salidas (8 de diciembre de 2026, nota 122): las rehace un robot los
+     lunes y los jueves; la app las pide a la web viva y, sin conexion, usa estas */
+  'titsa-horarios.json'];
 const CARPETAS = [
   ['idiomas', f => IDIOMAS.includes(f.replace(/\.json$/, '')) && /\.json$/.test(f)],
   ['idiomas/etiquetas', f => /\.json$/.test(f)],
@@ -372,7 +375,7 @@ function comprobar(montado) {
   ok(/if \(window\.TGO_NATIVO\) return fetch\(DETALLE_URL\)/.test(index) && /if \(window\.TGO_NATIVO\) return Promise\.resolve\(null\);/.test(index),
      'el mapa detallado: con la marca viaja dentro (nada que descargar ni borrar)');
   ok(/emailRedirectTo: window\.TGO_NATIVO \? TGO_BASE_VIVA :/.test(index), 'el correo de confirmacion de la cuenta vuelve a la web viva, no a capacitor://');
-  for (const ruta of ['datos/precios-gasolineras.json', 'datos/gasolineras-municipio.json']) {
+  for (const ruta of ['datos/precios-gasolineras.json', 'datos/gasolineras-municipio.json', 'datos/titsa-horarios.json']) {
     ok(new RegExp("tgoFetchDatos\\('" + ruta.replace(/[./]/g, '\\$&') + "'").test(index), ruta + ' se pide con tgoFetchDatos');
   }
   ok(/await tgoFetchDatos\(WX_URL, op\)/.test(index), 'los avisos de AEMET se piden con tgoFetchDatos');

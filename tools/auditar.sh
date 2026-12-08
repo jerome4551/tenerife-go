@@ -454,6 +454,10 @@ control vigia_sos.py python3 tools/vigia_sos.py --probar
 # una incidencia si no puede leerlo, si caduca, si cambia la licencia o si la red ya no es la de la app. Sus controles,
 # sin red: cada forma de no llegar a los datos es una alarma, nunca un silencio; y el flujo, que avisa aunque se caiga.
 control vigia_titsa.py python3 tools/vigia_titsa.py --probar
+# Los horarios de las guaguas de pocas salidas (nota 122, 8 de diciembre de 2026): el robot de los lunes y los jueves
+# rehace datos/titsa-horarios.json con el GTFS de TITSA. Sus controles, sin red: con un GTFS pequeño de prueba, cada
+# viaje en su sentido, los niveles (aviso, alarma), que con alarma no escribe, y su flujo.
+control gtfs_horarios.py python3 tools/gtfs_horarios.py --probar
 echo; echo "════════ «Antes de salir» y «Mi coche y mi posición»: en los once idiomas, lo que se toca y sin conexion ════════"
 # Desde el 20 de noviembre de 2026. Los dos se cargan al abrirlos (modulos/antes.js y
 # modulos/micoche.js); el del coche, tambien tras arrancar si hay un coche guardado.

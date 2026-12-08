@@ -2949,6 +2949,7 @@ window.onunhandledrejection = function(e) {
   .route-mode-detail .leg-icon { opacity: 0.7; margin-right: 2px; }
   .route-mode-detail .leg-sep { color: var(--muted); margin: 0 2px; opacity: 0.6; }
   .route-mode-detail .leg-paradas { display: block; margin-top: 2px; color: var(--muted); }
+  .route-mode-detail .leg-horario { display: block; margin-top: 2px; }
   .route-mode-detail .line-badge {
     display: inline-block;
     padding: 1px 6px;
@@ -9621,7 +9622,7 @@ Object.assign(UI_TX, {
   "ariaComoLlegar": {"es":"Cómo llegar","en":"How to get there","fr":"Comment y aller","de":"Anfahrt","it":"Come arrivare","nl":"Route hierheen","zh":"如何前往","zht":"如何前往","bg":"Как да стигна", pl: "Jak dojechać", ro: "Cum ajungeți"},
   "ariaCompartirLugar": {"es":"Compartir lugar","en":"Share place","fr":"Partager le lieu","de":"Ort teilen","it":"Condividi il luogo","nl":"Plek delen","zh":"分享地点","zht":"分享地點","bg":"Сподели мястото", pl: "Udostępnij miejsce", ro: "Distribuiți locul"},
   "ariaCompartirItinerario": {"es":"Compartir itinerario","en":"Share itinerary","fr":"Partager l'itinéraire","de":"Route teilen","it":"Condividi l'itinerario","nl":"Route delen","zh":"分享行程","zht":"分享行程","bg":"Сподели маршрута", pl: "Udostępnij plan", ro: "Distribuiți itinerarul"},
-  "ariaReiniciarPlan": {"es":"Reiniciar planificador","en":"Reset planner","fr":"Réinitialiser le planificateur","de":"Planer zurücksetzen","it":"Reimposta il pianificatore","nl":"Planner resetten","zh":"重置行程规划","zht":"重置行程規劃","bg":"Нулирай планера", pl: "Zresetuj planer", ro: "Resetați planificatorul"},
+  "busHorarioTitsa": {"es":"🕐 Según el horario de TITSA, la {l} pasa por «{a}» a las {h}: esté en la parada unos minutos antes.","en":"🕐 According to the TITSA timetable, line {l} stops at “{a}” at {h}: be at the stop a few minutes early.","fr":"🕐 D’après les horaires de TITSA, la ligne {l} passe à « {a} » à {h} : soyez à l’arrêt quelques minutes avant.","de":"🕐 Laut Fahrplan von TITSA hält die Linie {l} um {h} an der Haltestelle „{a}“: Seien Sie ein paar Minuten früher dort.","it":"🕐 Secondo l’orario di TITSA, la linea {l} passa da «{a}» alle {h}: arrivi alla fermata qualche minuto prima.","nl":"🕐 Volgens de dienstregeling van TITSA stopt lijn {l} om {h} bij ‘{a}’: wees een paar minuten eerder bij de halte.","zh":"🕐 根据TITSA时刻表，{l}路于{h}经过“{a}”：请提前几分钟到站。","zht":"🕐 根據TITSA時刻表，{l}路於{h}經過「{a}」：請提前幾分鐘到站。","bg":"🕐 По разписанието на TITSA линия {l} минава през спирка „{a}“ в {h}: бъдете на спирката няколко минути по-рано.", pl: "🕐 Według rozkładu TITSA linia {l} przejeżdża przez „{a}” o {h}: proszę być na przystanku kilka minut wcześniej.", ro: "🕐 Conform orarului TITSA, linia {l} trece prin «{a}» la ora {h}: fiți în stație cu câteva minute mai devreme."},
   "ariaCerrarPlanificador": {"es":"Cerrar planificador","en":"Close planner","fr":"Fermer le planificateur","de":"Planer schließen","it":"Chiudi il pianificatore","nl":"Planner sluiten","zh":"关闭行程规划","zht":"關閉行程規劃","bg":"Затвори планера", pl: "Zamknij planer", ro: "Închideți planificatorul"},
   "ariaFiestasPanel": {"es":"Fiestas y tradiciones de Tenerife","en":"Tenerife fiestas and traditions","fr":"Fêtes et traditions de Tenerife","de":"Feste und Traditionen auf Teneriffa","it":"Feste e tradizioni di Tenerife","nl":"Feesten en tradities van Tenerife","zh":"特内里费节庆与传统","zht":"特內里費節慶與傳統","bg":"Празници и традиции на Тенерифе", pl: "Święta i tradycje Teneryfy", ro: "Sărbători și tradiții din Tenerife"},
   "ariaCambiarIdioma": {"es":"Cambiar idioma","en":"Change language","fr":"Changer de langue","de":"Sprache wechseln","it":"Cambia lingua","nl":"Taal wijzigen","zh":"切换语言","zht":"切換語言","bg":"Смени езика", pl: "Zmień język", ro: "Schimbați limba"},
@@ -9659,7 +9660,7 @@ Object.assign(UI_TX, {
   "tRegenerar": {"es":"Regenerar","en":"Regenerate","fr":"Régénérer","de":"Neu erzeugen","it":"Rigenera","nl":"Opnieuw genereren","zh":"重新生成","zht":"重新生成","bg":"Генерирай отново", pl: "Wygeneruj ponownie", ro: "Regenerați"},
   "tGuardarRutaDia": {"es":"Guardar en Ruta del día","en":"Save to day route","fr":"Ajouter à l'itinéraire du jour","de":"Zur Tagesroute hinzufügen","it":"Salva nel percorso del giorno","nl":"Opslaan in dagroute","zh":"加入当日行程","zht":"加入當日行程","bg":"Запази в маршрута за деня", pl: "Zapisz w Trasie dnia", ro: "Salvați în Traseul zilei"},
   "tGuardarFavoritos": {"es":"Guardar en Favoritos","en":"Save to favourites","fr":"Ajouter aux favoris","de":"Zu Favoriten hinzufügen","it":"Salva nei preferiti","nl":"Opslaan in favorieten","zh":"加入收藏","zht":"加入收藏","bg":"Запази в любими", pl: "Zapisz w Ulubionych", ro: "Salvați la favorite"},
-  "tGenerarNuevo": {"es":"Generar itinerario nuevo","en":"Generate a new itinerary","fr":"Générer un nouvel itinéraire","de":"Neue Route erzeugen","it":"Genera un nuovo itinerario","nl":"Nieuwe route genereren","zh":"生成新行程","zht":"生成新行程","bg":"Създай нов маршрут", pl: "Wygeneruj nowy plan", ro: "Generați un itinerar nou"},
+  "busSubaCambieBaje": {"es":"🚏 Suba en «{a}», cambie en «{c}» y baje en «{b}».","en":"🚏 Get on at “{a}”, change at “{c}” and get off at “{b}”.","fr":"🚏 Montez à « {a} », changez à « {c} » et descendez à « {b} ».","de":"🚏 Steigen Sie an der Haltestelle „{a}“ ein, an „{c}“ um und an „{b}“ aus.","it":"🚏 Salga alla fermata «{a}», cambi a «{c}» e scenda a «{b}».","nl":"🚏 Stap in bij ‘{a}’, stap over bij ‘{c}’ en stap uit bij ‘{b}’.","zh":"🚏 在“{a}”上车，在“{c}”换乘，在“{b}”下车。","zht":"🚏 在「{a}」上車，在「{c}」轉乘，在「{b}」下車。","bg":"🚏 Качете се на спирка „{a}“, прекачете се на „{c}“ и слезте на „{b}“.", pl: "🚏 Wsiadka na przystanku „{a}”, przesiadka na „{c}”, wysiadka na „{b}”.", ro: "🚏 Urcați la stația «{a}», schimbați la «{c}» și coborâți la «{b}»."},
   "tFavoritos": {"es":"Favoritos","en":"Favourites","fr":"Favoris","de":"Favoriten","it":"Preferiti","nl":"Favorieten","zh":"收藏","zht":"收藏","bg":"Любими", pl: "Ulubione", ro: "Favorite"},
   "tFiestas": {"es":"Fiestas y tradiciones","en":"Fiestas and traditions","fr":"Fêtes et traditions","de":"Feste und Traditionen","it":"Feste e tradizioni","nl":"Feesten en tradities","zh":"节庆与传统","zht":"節慶與傳統","bg":"Празници и традиции", pl: "Święta i tradycje", ro: "Sărbători și tradiții"},
   "tMiUbicacion": {"es":"Mi ubicación","en":"My location","fr":"Ma position","de":"Mein Standort","it":"La mia posizione","nl":"Mijn locatie","zh":"我的位置","zht":"我的位置","bg":"Моето местоположение", pl: "Moja lokalizacja", ro: "Locația mea"},
@@ -21248,6 +21249,14 @@ const BUS_PLAN = Object.freeze({
   BUS_SPEED_KMH:      28,    // Velocidad media bus (incluye paradas) en carretera
   TRAM_SPEED_KMH:     22,    // Tranvía urbano (más lento por paradas frecuentes)
   CANDIDATE_STOPS:    8,     // Cuántas paradas cercanas a A y a B considerar
+  /* Con el horario de TITSA (nota 122): una linea de pocas salidas se ofrece si su proxima salida de la parada de
+     subir llega antes de esto; si no, la tarjeta la da «fuera de horario» y dice sus salidas. Cuatro horas cubren
+     lo que hacian las dos del Teide con su ventana (desde las 06:00 para la salida de las 09:25 y la de las 09:30). */
+  ESPERA_MAX_MIN:     240,
+  /* En un transbordo, el segundo tramo con horario sale por lo menos esto despues de llegar al cambio. */
+  CAMBIO_MIN:         2,
+  /* De cada linea con horario se miran su parada mas cercana y estas otras a pie (paradasConHorario). */
+  PARADAS_HORARIO:    3,
 });
 
 // Sanitiza texto antes de meterlo en el DOM (defensa en profundidad).
@@ -21657,6 +21666,212 @@ function lineaDisponibleAhora(line) {
   return (a <= b) ? (ahora >= a && ahora <= b) : (ahora >= a || ahora <= b);
 }
 
+/* LAS SALIDAS DE VERDAD (nota 122). Jerome, el 8 de diciembre de 2026, sobre las lineas de horario fijo: «verifica
+   los horarios exacto para estar preciso». Las 45 lineas de pocas salidas (las que en datos/titsa.js no tienen una
+   frecuencia: «09:30 · vuelta 16:00», «6 salidas/día», «Madrugada»…) llevan en datos/titsa-horarios.json cada viaje
+   del GTFS oficial de TITSA, con la hora a la que pasa por cada parada de su recorrido. Lo escribe
+   tools/gtfs_horarios.py, y el robot de .github/workflows/horarios-titsa.yml lo rehace los lunes y los jueves: TITSA
+   solo publica el horario completo de unas dos semanas por delante.
+   Con el horario de hoy, en A→B una de esas lineas:
+     · se ofrece si un viaje de verdad pasa por la parada de subir y despues por la de bajar y sale dentro de
+       BUS_PLAN.ESPERA_MAX_MIN: la espera es hasta esa salida, y la tarjeta dice a que hora pasa;
+     · si sale mas tarde, o hoy ya no sale, esta «fuera de horario», y la tarjeta dice sus salidas de esa parada;
+     · si ningun viaje del fichero hace ese tramo (la linea va por otro sitio, o no vuelve por ahi), no une esas dos
+       paradas y no se ofrece.
+   Sin el horario de hoy (sin conexion la primera vez, o un dia fuera de las fechas del fichero), todo sigue como antes.
+   Las horas son las del GTFS, parada por parada: en las paradas de paso la web de TITSA da a veces otras (la 342 de
+   vuelta por el Parador: 15:43 en el GTFS, 16:00 en la web), y por eso la tarjeta pide estar unos minutos antes. */
+let TITSA_HORARIOS = null, _horariosPide = null;
+const _horariosViajes = new Map();
+function horariosValidos(h) {
+  const f = /^\d{4}-\d{2}-\d{2}$/;
+  return !!h && typeof h === 'object' && f.test(h.desde) && f.test(h.hasta) && h.desde <= h.hasta
+    && !!h.servicios && typeof h.servicios === 'object' && !!h.lineas && typeof h.lineas === 'object';
+}
+/* Se pide una vez; si no llega (sin red, o mal), la siguiente vez se vuelve a pedir. Con tgoFetchDatos, como los
+   demas datos que rehace un robot: en la app de las tiendas, el de la web viva (la copia de dentro caduca a las dos
+   semanas) y, sin conexion, la de dentro; en la web, el de siempre (el service worker lo da «red primero»). */
+function horariosCargar() {
+  if (TITSA_HORARIOS) return Promise.resolve(TITSA_HORARIOS);
+  if (!_horariosPide) {
+    _horariosPide = tgoFetchDatos('datos/titsa-horarios.json', { cache: 'no-cache' })
+      .then(r => (r && r.ok) ? r.json() : null)
+      .catch(() => null)
+      .then(h => {
+        if (horariosValidos(h)) { TITSA_HORARIOS = h; _horariosViajes.clear(); }
+        else _horariosPide = null;
+        return TITSA_HORARIOS;
+      });
+  }
+  return _horariosPide;
+}
+/* Los viajes de una linea, leidos una vez: [{s: sentido, v: servicio, i0: primer indice, t: [minutos o null],
+   fin: la ultima hora}], y por cada sentido e indice del recorrido, los viajes que paran ahi (para no recorrerlos
+   todos: la 014 lleva 1.430). */
+function horariosViajes(lineId) {
+  if (!TITSA_HORARIOS) return null;
+  if (_horariosViajes.has(lineId)) return _horariosViajes.get(lineId);
+  const crudos = TITSA_HORARIOS.lineas[lineId];
+  let out = null;
+  if (Array.isArray(crudos)) {
+    out = { viajes: [], paran: { '1': new Map(), '-1': new Map() } };
+    for (const v of crudos) {
+      if (!Array.isArray(v) || v.length < 4 || (v[0] !== 1 && v[0] !== -1) || !Number.isInteger(v[2]) || typeof v[3] !== 'string') continue;
+      const t = [];
+      let prev = null, ok = true;
+      for (const x of v[3].split(',')) {
+        if (x === '') { t.push(null); continue; }
+        const n = Number(x);
+        if (!Number.isFinite(n)) { ok = false; break; }
+        prev = prev === null ? n : prev + n;
+        t.push(prev);
+      }
+      if (!ok || prev === null) continue;
+      const viaje = { s: v[0], v: String(v[1]), i0: v[2], t, fin: prev };
+      out.viajes.push(viaje);
+      t.forEach((m, k) => {
+        if (m === null) return;
+        const idx = viaje.i0 + k * viaje.s, p = out.paran[String(viaje.s)];
+        if (!p.has(idx)) p.set(idx, []);
+        p.get(idx).push(viaje);
+      });
+    }
+    if (!out.viajes.length) out = null;
+  }
+  _horariosViajes.set(lineId, out);
+  return out;
+}
+function horaDelViaje(viaje, idx) {
+  const k = (idx - viaje.i0) * viaje.s;
+  return (k >= 0 && k < viaje.t.length) ? viaje.t[k] : null;
+}
+/* Lo que hace falta de hoy para mirar horarios, una vez por calculo: null si el fichero no ha llegado o hoy cae
+   fuera de sus fechas. k0, la posicion de hoy en las mascaras de «servicios»; n, la ultima; ahora, en minutos. */
+function horariosHoy() {
+  const h = TITSA_HORARIOS;
+  if (!h) return null;
+  const k0 = socDiasEntre(h.desde, fechaCanaria().iso), n = socDiasEntre(h.desde, h.hasta);
+  if (!Number.isFinite(k0) || !Number.isFinite(n) || k0 < 0 || k0 > n) return null;
+  return { k0, n, ahora: horaCanaria(), cubre: new Map() };
+}
+function horariosVa(viaje, k) {
+  const m = TITSA_HORARIOS.servicios[viaje.v];
+  return typeof m === 'string' && m.charAt(k) === '1';
+}
+/* El tramo de la parada iA a la iB de una linea, con su horario: null si la linea no lleva horario (se sigue como
+   antes); si no, los viajes que lo hacen (en una circular que da la vuelta por la cabecera, los que pasan por iA y
+   llegan a la cabecera, y los que pasan despues por iB). */
+function busTramoHorario(line, iA, iB, circular, hoy) {
+  const h = hoy ? horariosViajes(line.id) : null;
+  if (!h) return null;
+  const clave = line.id + '|' + iA + '|' + iB;
+  if (hoy.cubre.has(clave)) return hoy.cubre.get(clave);
+  const vuelta = !!circular && iB < iA;
+  const ultimo = line.paradas.length - 1;
+  const deA = h.paran[vuelta || iB > iA ? '1' : '-1'].get(iA) || [];
+  const r = vuelta
+    ? { vuelta, desdeA: deA.filter(v => horaDelViaje(v, ultimo) !== null), aB: h.paran['1'].get(iB) || [] }
+    : { vuelta, desdeA: deA.filter(v => horaDelViaje(v, iB) !== null), aB: null };
+  r.cubre = r.desdeA.length > 0 && (!vuelta || r.aB.length > 0);
+  hoy.cubre.set(clave, r);
+  return r;
+}
+/* La primera salida de verdad de ese tramo desde tListo (minutos desde las 00:00 de hoy, que pasan de 1440 despues
+   de medianoche): null si la linea no lleva horario; {cubre: false} si ningun viaje del fichero hace el tramo;
+   {cubre: true, sale, llega}, con sale = null si no sale ninguno entre los viajes de ayer que pasan de medianoche
+   y los de mañana. */
+function busSalida(line, iA, iB, circular, tListo, hoy) {
+  const tr = busTramoHorario(line, iA, iB, circular, hoy);
+  if (!tr) return null;
+  if (!tr.cubre) return { cubre: false };
+  const ultimo = line.paradas.length - 1;
+  let mejor = null;
+  for (let d = -1; d <= 1; d++) {
+    const k = hoy.k0 + d;
+    if (k < 0 || k > hoy.n) continue;
+    for (const v of tr.desdeA) {
+      if (!horariosVa(v, k)) continue;
+      const sale = horaDelViaje(v, iA) + 1440 * d;
+      if (sale < tListo || (mejor && sale >= mejor.sale)) continue;
+      let llega = null;
+      if (!tr.vuelta) llega = horaDelViaje(v, iB) + 1440 * d;
+      else {
+        // da la vuelta: llega a la cabecera y sigue en el primer viaje que pasa despues por iB
+        const fin = horaDelViaje(v, ultimo) + 1440 * d;
+        for (let d2 = d; d2 <= d + 1; d2++) {
+          const k2 = hoy.k0 + d2;
+          if (k2 < 0 || k2 > hoy.n) continue;
+          for (const w of tr.aB) {
+            if (!horariosVa(w, k2)) continue;
+            const b = horaDelViaje(w, iB) + 1440 * d2;
+            if (b >= fin && (llega === null || b < llega)) llega = b;
+          }
+        }
+        if (llega === null) continue;
+      }
+      mejor = { sale, llega };
+    }
+  }
+  return { cubre: true, sale: mejor ? mejor.sale : null, llega: mejor ? mejor.llega : null };
+}
+/* Las salidas de la parada iA de ese tramo, para decirlas cuando la linea esta fuera de horario: las que quedan hoy
+   (dia: 0), o las del primer dia siguiente que tenga dentro de una semana (dia: 1, 2…), o null. En minutos desde las
+   00:00 de hoy (las de hoy) o de ese dia. */
+function busSalidasParada(line, iA, iB, circular, hoy) {
+  const tr = busTramoHorario(line, iA, iB, circular, hoy);
+  if (!tr || !tr.cubre) return null;
+  const delDia = (d, desde) => {
+    const k = hoy.k0 + d;
+    if (k < 0 || k > hoy.n) return [];
+    return tr.desdeA.filter(v => horariosVa(v, k)).map(v => horaDelViaje(v, iA) + 1440 * d).filter(t => t >= desde);
+  };
+  const orden = xs => [...new Set(xs)].sort((a, b) => a - b);
+  const hoyM = orden(delDia(-1, hoy.ahora).concat(delDia(0, hoy.ahora)));
+  if (hoyM.length) return { dia: 0, horas: hoyM };
+  for (let d = 1; d <= 7 && hoy.k0 + d <= hoy.n; d++) {
+    const hs = orden(delDia(d, -Infinity).map(t => t - 1440 * d));
+    if (hs.length) return { dia: d, horas: hs };
+  }
+  return null;
+}
+/* De cada linea con horario, no solo su parada mas cercana (paradasPorLinea): tambien las BUS_PLAN.PARADAS_HORARIO
+   siguientes que se alcanzan a pie. Una linea puede llevar en su recorrido paradas por las que pasan pocos de sus
+   viajes: el miercoles 9 de diciembre de 2026, por Casetas Azules 3 de los 256 de la 014, y 128 por Miraflores, a
+   unos 300 m; por San Antonio, en La Laguna, 1 de los 11 de la 104 de madrugada, y 6 por Coromoto. Con solo la mas
+   cercana, la tarjeta la daba fuera de horario o con una espera de horas; con estas, gana la que antes se coge
+   contando lo que se anda. Medido el 8 de diciembre de 2026 en todos los lugares de la app: en 25 de los 3.615 casos
+   de lugar y linea con horario, su parada mas cercana llevaba menos de la cuarta parte de los viajes de la linea, y otra
+   a menos de 500 m a pie, mas de la mitad. */
+function paradasConHorario(lat, lng, entradas, hoy) {
+  if (!hoy) return entradas;
+  const vistas = new Set();
+  for (const e of entradas) for (const l of e.lines) vistas.add(l.line.id + '|' + l.stopIndex);
+  const cuantas = new Map(), extra = [];
+  for (const e of findNearestStops(lat, lng, Infinity)) {
+    const lines = e.lines.filter(l => {
+      if (vistas.has(l.line.id + '|' + l.stopIndex) || !horariosViajes(l.line.id)) return false;
+      const n = cuantas.get(l.line.id) || 0;
+      if (n >= BUS_PLAN.PARADAS_HORARIO) return false;
+      cuantas.set(l.line.id, n + 1);
+      return true;
+    });
+    if (lines.length) extra.push({ stop: e.stop, lines, walkKm: e.walkKm, rectaKm: e.rectaKm });
+  }
+  return extra.length ? entradas.concat(extra) : entradas;
+}
+// minutos (pueden pasar de 1440) a «09:30»
+function busHora(m) {
+  const x = ((Math.round(m) % 1440) + 1440) % 1440;
+  return String(Math.floor(x / 60)).padStart(2, '0') + ':' + String(x % 60).padStart(2, '0');
+}
+// el nombre del dia de dentro de «d» dias, en el idioma de la app
+function busDiaSemana(d) {
+  try {
+    const t = Date.parse(fechaCanaria().iso + 'T12:00:00Z') + d * 86400000;
+    return new Intl.DateTimeFormat(PRECIOS_GAS_LOCALE[currentLang] || 'es-ES', { weekday: 'long', timeZone: 'UTC' }).format(new Date(t));
+  } catch (e) { return ''; }
+}
+
 /* EL SENTIDO DE CADA LINEA (nota 121, la lectura de las guaguas). Cada linea guarda UN recorrido (datos/titsa.js), y
    hasta el 7 de diciembre de 2026 el planificador lo recorria en los dos sentidos sin mirar, y de la parada de bajar
    contaba solo la ultima vez que la linea pasa por ella:
@@ -21705,6 +21920,16 @@ function busTramoDesde(line, idxs, idx, circular) {
    une dos paradas y cuanto se tarda, no si pasa ahora. */
 function findBestBusPlan(originStops, destStops, opciones) {
   const disponibleLinea = l => (opciones && opciones.cualquierHora) ? true : lineaDisponibleAhora(l);
+  // el horario de TITSA de hoy (nota 122); sin hora («Organice su día»), no se mira
+  const hoy = (opciones && opciones.cualquierHora) ? null : horariosHoy();
+  // de cada linea fuera de horario con horario de TITSA, el tramo, para decir sus salidas de esa parada
+  const fueraTramos = {};
+  /* De una linea con horario se miran varias paradas (paradasConHorario), y de dos que llevan a lo mismo (el mismo
+     viaje, cogido mas adelante) gana la que menos se anda, salvo que la otra ahorre mas de 5 minutos: si no, la
+     tarjeta mandaba a andar 26 minutos para coger en «La Paz», a las 09:36, la 348 que sale a las 09:30 de la
+     estacion del Puerto de la Cruz, donde se esta. Por linea (o por par de lineas en un transbordo), al final. */
+  const conHorario = new Map();
+  const conHorarioPor = (k, o) => { if (!conHorario.has(k)) conHorario.set(k, []); conHorario.get(k).push(o); };
   const directOptions = [];
   const transferOptions = [];
   /* Lineas que SI conectan estos dos puntos pero que ya han salido hoy.
@@ -21740,12 +21965,27 @@ function findBestBusPlan(originStops, destStops, opciones) {
         if (dKey !== oKey && lineStopMap.has(dKey)) {
           const tramo = busTramoHasta(oLine.line, oLine.stopIndex, lineStopMap.get(dKey), circular);
           if (!tramo || tramo.idx === oLine.stopIndex) continue;
-          if (!disponible) { fueraDeHorario.set(oLine.line.id, oLine.line); fueraDirectas.set(oLine.line.id, oLine.line); continue; }
-          const busMin = tramo.min;
           const walkAMin = (oStop.walkKm / BUS_PLAN.WALK_SPEED_KMH) * 60;
           const walkBMin = (dStop.walkKm / BUS_PLAN.WALK_SPEED_KMH) * 60;
-          const waitMin  = parseFrequencyMinutes(oLine.line.frecuencia);
-          directOptions.push({
+          let busMin = tramo.min, waitMin, salida = null;
+          // con el horario de TITSA de hoy (nota 122): la salida de verdad, o fuera de horario, o no une estas paradas
+          const ex = busSalida(oLine.line, oLine.stopIndex, tramo.idx, circular, hoy ? hoy.ahora + walkAMin : 0, hoy);
+          if (ex) {
+            if (!ex.cubre) continue;
+            const espera = ex.sale === null ? Infinity : ex.sale - (hoy.ahora + walkAMin);
+            if (espera > BUS_PLAN.ESPERA_MAX_MIN) {
+              fueraDeHorario.set(oLine.line.id, oLine.line); fueraDirectas.set(oLine.line.id, oLine.line);
+              if (!fueraTramos[oLine.line.id]) fueraTramos[oLine.line.id] = { iA: oLine.stopIndex, iB: tramo.idx, circular };
+              continue;
+            }
+            waitMin = espera;
+            busMin = ex.llega - ex.sale;
+            salida = { line: oLine.line, parada: oStop.stop, sale: ex.sale };
+          } else {
+            if (!disponible) { fueraDeHorario.set(oLine.line.id, oLine.line); fueraDirectas.set(oLine.line.id, oLine.line); continue; }
+            waitMin = parseFrequencyMinutes(oLine.line.frecuencia);
+          }
+          const opcion = {
             type: 'direct',
             line: oLine.line,
             boardStop: oStop.stop,
@@ -21754,7 +21994,9 @@ function findBestBusPlan(originStops, destStops, opciones) {
             totalMin: walkAMin + waitMin + busMin + walkBMin,
             walkAKm: oStop.walkKm,
             walkBKm: dStop.walkKm,
-          });
+            salida,
+          };
+          if (salida) conHorarioPor(oLine.line.id, opcion); else directOptions.push(opcion);
         }
       }
     }
@@ -21774,7 +22016,8 @@ function findBestBusPlan(originStops, destStops, opciones) {
           const dispD = disponibleLinea(dLine.line);
           const dLineMap = lineStopsByLineId.get(dLine.line.id);
           const circD = circulares.has(dLine.line.id);
-          let bestTransfer = null;
+          // los cambios posibles, del mas corto en guagua al mas largo (a igualdad, el primero que se encuentra)
+          const cambios = [];
           for (const [k, idxsO] of oLineMap.entries()) {
             // el cambio, en otra parada que la de subir y la de bajar
             if (k === oKey || k === dKey) continue;
@@ -21784,48 +22027,90 @@ function findBestBusPlan(originStops, destStops, opciones) {
             if (!t1 || t1.idx === oLine.stopIndex) continue;
             const t2 = busTramoDesde(dLine.line, idxsD, dLine.stopIndex, circD);
             if (!t2 || t2.idx === dLine.stopIndex) continue;
-            const total = t1.min + t2.min;
-            if (!bestTransfer || total < bestTransfer.total) {
-              bestTransfer = { total, busMin1: t1.min, busMin2: t2.min, transferStop: oLine.line.paradas[t1.idx] };
-            }
+            cambios.push({ total: t1.min + t2.min, t1, t2 });
           }
-          if (bestTransfer && !(dispO && dispD)) {
-            if (!dispO) fueraDeHorario.set(oLine.line.id, oLine.line);
-            if (!dispD) fueraDeHorario.set(dLine.line.id, dLine.line);
+          if (!cambios.length) continue;
+          cambios.sort((a, b) => a.total - b.total);
+          /* Con el horario de TITSA de hoy en uno de los dos tramos o en los dos (nota 122): solo los cambios que hacen
+             los viajes de verdad, y con sus horas; el segundo tramo sale por lo menos BUS_PLAN.CAMBIO_MIN despues de
+             llegar al cambio. Sin horario en ninguno de los dos, como antes. */
+          const exO = !!(hoy && horariosViajes(oLine.line.id)), exD = !!(hoy && horariosViajes(dLine.line.id));
+          const reales = (exO || exD) ? cambios.filter(c => {
+            const r1 = exO ? busTramoHorario(oLine.line, oLine.stopIndex, c.t1.idx, circO, hoy) : null;
+            const r2 = exD ? busTramoHorario(dLine.line, c.t2.idx, dLine.stopIndex, circD, hoy) : null;
+            return (!r1 || r1.cubre) && (!r2 || r2.cubre);
+          }) : cambios;
+          if (!reales.length) continue;
+          if ((!exO && !dispO) || (!exD && !dispD)) {
+            if (!exO && !dispO) fueraDeHorario.set(oLine.line.id, oLine.line);
+            if (!exD && !dispD) fueraDeHorario.set(dLine.line.id, dLine.line);
             continue;
           }
-          if (bestTransfer) {
-            const walkAMin = (oStop.walkKm / BUS_PLAN.WALK_SPEED_KMH) * 60;
-            const walkBMin = (dStop.walkKm / BUS_PLAN.WALK_SPEED_KMH) * 60;
-            const waitMin1 = parseFrequencyMinutes(oLine.line.frecuencia);
-            const waitMin2 = parseFrequencyMinutes(dLine.line.frecuencia);
-            transferOptions.push({
-              type: 'transfer',
-              line1: oLine.line,
-              line2: dLine.line,
-              boardStop: oStop.stop,
-              transferStop: bestTransfer.transferStop,
-              alightStop: dStop.stop,
-              walkAMin, walkBMin,
-              busMin1: bestTransfer.busMin1, busMin2: bestTransfer.busMin2,
-              waitMin1, waitMin2,
-              totalMin: walkAMin + waitMin1 + bestTransfer.busMin1 + waitMin2 + bestTransfer.busMin2 + walkBMin,
-              walkAKm: oStop.walkKm,
-              walkBKm: dStop.walkKm,
-            });
+          const walkAMin = (oStop.walkKm / BUS_PLAN.WALK_SPEED_KMH) * 60;
+          const walkBMin = (dStop.walkKm / BUS_PLAN.WALK_SPEED_KMH) * 60;
+          let elegido = null, fueraO = null, fueraD = null;
+          for (const c of reales) {
+            const tA = hoy ? hoy.ahora + walkAMin : 0;
+            let waitMin1 = parseFrequencyMinutes(oLine.line.frecuencia), busMin1 = c.t1.min, salida1 = null;
+            if (exO) {
+              const e1 = busSalida(oLine.line, oLine.stopIndex, c.t1.idx, circO, tA, hoy);
+              const espera = e1.sale === null ? Infinity : e1.sale - tA;
+              if (espera > BUS_PLAN.ESPERA_MAX_MIN) { fueraO = fueraO || { iA: oLine.stopIndex, iB: c.t1.idx, circular: circO }; continue; }
+              waitMin1 = espera; busMin1 = e1.llega - e1.sale;
+              salida1 = { line: oLine.line, parada: oStop.stop, sale: e1.sale };
+            }
+            const llegaCambio = tA + waitMin1 + busMin1;
+            let waitMin2 = parseFrequencyMinutes(dLine.line.frecuencia), busMin2 = c.t2.min, salida2 = null;
+            if (exD) {
+              const e2 = busSalida(dLine.line, c.t2.idx, dLine.stopIndex, circD, llegaCambio + BUS_PLAN.CAMBIO_MIN, hoy);
+              const espera = e2.sale === null ? Infinity : e2.sale - llegaCambio;
+              if (espera > BUS_PLAN.ESPERA_MAX_MIN) { fueraD = fueraD || { iA: c.t2.idx, iB: dLine.stopIndex, circular: circD }; continue; }
+              waitMin2 = espera; busMin2 = e2.llega - e2.sale;
+              salida2 = { line: dLine.line, parada: oLine.line.paradas[c.t1.idx], sale: e2.sale };
+            }
+            elegido = { c, waitMin1, busMin1, salida1, waitMin2, busMin2, salida2 };
+            break;
           }
+          if (!elegido) {
+            if (fueraO) { fueraDeHorario.set(oLine.line.id, oLine.line); if (!fueraTramos[oLine.line.id]) fueraTramos[oLine.line.id] = fueraO; }
+            if (fueraD) { fueraDeHorario.set(dLine.line.id, dLine.line); if (!fueraTramos[dLine.line.id]) fueraTramos[dLine.line.id] = fueraD; }
+            continue;
+          }
+          const e = elegido;
+          (e.salida1 || e.salida2 ? o => conHorarioPor(oLine.line.id + '+' + dLine.line.id, o) : o => transferOptions.push(o))({
+            type: 'transfer',
+            line1: oLine.line,
+            line2: dLine.line,
+            boardStop: oStop.stop,
+            transferStop: oLine.line.paradas[e.c.t1.idx],
+            alightStop: dStop.stop,
+            walkAMin, walkBMin,
+            busMin1: e.busMin1, busMin2: e.busMin2,
+            waitMin1: e.waitMin1, waitMin2: e.waitMin2,
+            totalMin: walkAMin + e.waitMin1 + e.busMin1 + e.waitMin2 + e.busMin2 + walkBMin,
+            walkAKm: oStop.walkKm,
+            walkBKm: dStop.walkKm,
+            salida1: e.salida1, salida2: e.salida2,
+          });
         }
       }
     }
   }
 
+  for (const ops of conHorario.values()) {
+    ops.sort((a, b) => (a.walkAMin + a.walkBMin) - (b.walkAMin + b.walkBMin));
+    let mejor = ops[0];
+    for (const o of ops) if (o.totalMin < mejor.totalMin - 5) mejor = o;
+    (mejor.type === 'transfer' ? transferOptions : directOptions).push(mejor);
+  }
   directOptions.sort((a, b) => a.totalMin - b.totalMin);
   transferOptions.sort((a, b) => a.totalMin - b.totalMin);
   return {
     direct: directOptions[0] || null,
     transfer: transferOptions[0] || null,
     fueraDeHorario: [...fueraDeHorario.values()],
-    fueraDirectas: [...fueraDirectas.values()]
+    fueraDirectas: [...fueraDirectas.values()],
+    fueraTramos
   };
 }
 
@@ -21850,8 +22135,19 @@ async function calculateBusPlan() {
     busUltimo();
     return;
   }
-  const originStops = paradasPorLinea(routeOrigin.lat, routeOrigin.lng);
-  const destStops   = paradasPorLinea(routeDest.lat,   routeDest.lng);
+  /* El horario de TITSA (nota 122): se espera a que llegue, como mucho 2,5 s, y si llega despues se vuelve a
+     calcular. Sin el, la tarjeta sale como antes. */
+  if (!TITSA_HORARIOS) {
+    const o = routeOrigin, d = routeDest;
+    const pide = horariosCargar();
+    await Promise.race([pide, new Promise(r => setTimeout(r, 2500))]);
+    if (routeOrigin !== o || routeDest !== d) return;
+    if (!TITSA_HORARIOS) pide.then(h => { if (h && routeOrigin === o && routeDest === d) calculateBusPlan(); });
+  }
+  // y de las lineas con horario, tambien otras paradas suyas a pie (paradasConHorario)
+  const hoyH = horariosHoy();
+  const originStops = paradasConHorario(routeOrigin.lat, routeOrigin.lng, paradasPorLinea(routeOrigin.lat, routeOrigin.lng), hoyH);
+  const destStops   = paradasConHorario(routeDest.lat,   routeDest.lng,   paradasPorLinea(routeDest.lat,   routeDest.lng),   hoyH);
 
   if (originStops.length === 0 || destStops.length === 0) {
     /* Iba escrito en castellano para los diez idiomas, y con «2 km» a mano:
@@ -21883,7 +22179,16 @@ async function calculateBusPlan() {
    una vez al dia o pocas (la del Teide: «09:30 · vuelta 16:00») dicen sus
    horas, con «vuelta» traducida: el texto de la frecuencia esta en
    castellano y no puede salir tal cual en otro idioma. */
-function horarioDeLinea(l) {
+function horarioDeLinea(l, tramo) {
+  /* Con el horario de TITSA de hoy (nota 122): las salidas de la parada de subir que quedan hoy o, si hoy ya no
+     sale, las del primer dia que tenga, con su nombre: «342 (16:00)», «490 (lunes 07:15, 09:30)». */
+  const hoy = tramo ? horariosHoy() : null;
+  const sp = hoy ? busSalidasParada(l, tramo.iA, tramo.iB, tramo.circular, hoy) : null;
+  if (sp && sp.horas.length) {
+    const horas = sp.horas.slice(0, 4).map(busHora).join(', ') + (sp.horas.length > 4 ? ', …' : '');
+    const dia = sp.dia ? busDiaSemana(sp.dia) : '';
+    return l.numero + ' (' + (dia ? dia + ' ' : '') + horas + ')';
+  }
   const f = String(l.frecuencia || '');
   const horas = f.match(/\b\d{1,2}:\d{2}\b/g);
   if (horas && /^\s*\d{1,2}:\d{2}/.test(f)) {
@@ -21963,7 +22268,7 @@ function renderBusPlan(plan) {
     const tarde = (plan.fueraDirectas && plan.fueraDirectas.length) ? plan.fueraDirectas
                 : (Array.isArray(plan.fueraDeHorario) ? plan.fueraDeHorario : []);
     if (tarde.length) {
-      const lineas = tarde.slice(0, 4).map(horarioDeLinea).join(' · ');
+      const lineas = tarde.slice(0, 4).map(l => horarioDeLinea(l, plan.fueraTramos && plan.fueraTramos[l.id])).join(' · ');
       showBusUnavailable(tx('busFueraHorario', { lineas }));
     } else {
       showBusUnavailable(tx('busSinConexion'));
@@ -22016,6 +22321,11 @@ function renderBusPlan(plan) {
     detail.insertAdjacentHTML('beforeend', '<span class="leg-paradas">' +
       escapeHtml(tx('busSubaBaje', { a: best.boardStop.nombre, b: best.alightStop.nombre })) + '</span>');
   }
+  /* A que hora pasa, con el horario de TITSA (nota 122): un renglon por tramo con horario. */
+  for (const sal of (best.type === 'transfer' ? [best.salida1, best.salida2] : [best.salida])) {
+    if (sal && sal.parada && sal.parada.nombre) detail.insertAdjacentHTML('beforeend', '<span class="leg-horario">' +
+      escapeHtml(tx('busHorarioTitsa', { l: sal.line.numero, a: sal.parada.nombre, h: busHora(sal.sale) })) + '</span>');
+  }
 
   // Avisos
   const warnings = [];
@@ -22026,7 +22336,9 @@ function renderBusPlan(plan) {
     const maxKm = Math.max(best.walkAKm, best.walkBKm).toFixed(1).replace('.', sepDec);
     warnings.push(tx('busCaminataLarga', { km: maxKm }) || `Caminata larga hasta la parada (${maxKm} km).`);
   }
-  if (plan.direct && plan.transfer && best === plan.direct && plan.transfer.totalMin < plan.direct.totalMin) {
+  /* Con el horario de TITSA (nota 122), un transbordo que coge el mismo viaje mas adelante llega a la vez: la tarjeta
+     decia «~186 min» y «Alternativa con transbordo: 102+348, ~186 min». Solo si llega por lo menos un minuto antes. */
+  if (plan.direct && plan.transfer && best === plan.direct && Math.round(plan.transfer.totalMin) < Math.round(plan.direct.totalMin)) {
     warnings.push(tx('busAltTransbordo', { l1: plan.transfer.line1.numero, l2: plan.transfer.line2.numero, min: Math.round(plan.transfer.totalMin) }) ||
       `Alternativa con transbordo: ${plan.transfer.line1.numero}+${plan.transfer.line2.numero}, ~${Math.round(plan.transfer.totalMin)} min.`);
   } else if (plan.direct && plan.transfer && best === plan.transfer) {
@@ -23165,7 +23477,8 @@ function renderBusSearchResults(list) {
       const row = document.createElement('div');
       row.className = 'bus-stop-result';
       busBoton(row);
-      row.onclick = () => goToBusStop(stop, lines);
+      // para verla en el mapa: el panel se cierra (antes se cerraba sin querer, como al tocar una linea; nota 122)
+      row.onclick = () => { closeBusPanel(); goToBusStop(stop, lines); };
       const linesBadges = lines.slice(0, 5).map(l =>
         `<span class="bus-stop-result-line-badge" style="background:${escapeAttr(l.color)}40;color:${escapeAttr(l.color)}">${escapeHtml(l.numero)}</span>`
       ).join('');
@@ -23364,6 +23677,8 @@ function refreshBusPanelTexts() {
 
 // ── ACTIVAR / DESACTIVAR UNA LÍNEA ────────────────────────
 function toggleBusLine(lineId) {
+  /* el panel se vuelve a pintar entero: con el teclado, el foco vuelve a la linea (nota 122) */
+  const conFoco = !!document.activeElement && document.activeElement.id === 'bus-item-' + lineId;
   if (busActiveLines.has(lineId)) {
     busActiveLines.delete(lineId);
     removeBusLineFromMap(lineId);
@@ -23373,6 +23688,7 @@ function toggleBusLine(lineId) {
   }
   saveBusActiveLines();
   buildBusPanel();
+  if (conFoco) { const item = document.getElementById('bus-item-' + lineId); if (item) item.focus({ preventScroll: true }); }
   // Si el filtro bus está activo, recalcular qué lugares se muestran
   if (showOnlyBusAccessible) updateMarkers();
 }
@@ -23572,7 +23888,7 @@ function buildStopLineMap() {
    Si aparece una frecuencia nueva que no este aqui, se pinta tal cual en
    castellano y tools/auditar_sin_traducir.js la saca: no se pierde. */
 const FREQ_I18N = {
-  '09:25 · vuelta 15:40': { en: '09:25 · return 15:40', fr: '09:25 · retour 15:40', de: '09:25 · zurück 15:40', it: '09:25 · ritorno 15:40', nl: '09:25 · terug 15:40', zh: '09:25 · 返程 15:40', zht: '09:25 · 返程 15:40', bg: '09:25 · връщане 15:40', pl: '09:25 · powrót 15:40', ro: '09:25 · întoarcere 15:40' },
+  '09:25 · vuelta 15:15': { en: '09:25 · return 15:15', fr: '09:25 · retour 15:15', de: '09:25 · zurück 15:15', it: '09:25 · ritorno 15:15', nl: '09:25 · terug 15:15', zh: '09:25 · 返程 15:15', zht: '09:25 · 返程 15:15', bg: '09:25 · връщане 15:15', pl: '09:25 · powrót 15:15', ro: '09:25 · întoarcere 15:15' },
   '09:30 · vuelta 16:00': { en: '09:30 · return 16:00', fr: '09:30 · retour 16:00', de: '09:30 · zurück 16:00', it: '09:30 · ritorno 16:00', nl: '09:30 · terug 16:00', zh: '09:30 · 返程 16:00', zht: '09:30 · 返程 16:00', bg: '09:30 · връщане 16:00', pl: '09:30 · powrót 16:00', ro: '09:30 · întoarcere 16:00' },
   '10-15 min': { en: '10-15 min', fr: '10-15 min', de: '10-15 Min.', it: '10-15 min', nl: '10-15 min', zh: '10-15分钟', zht: '10-15分鐘', bg: '10-15 мин', pl: '10-15 min', ro: '10-15 min' },
   '10-20 min': { en: '10-20 min', fr: '10-20 min', de: '10-20 Min.', it: '10-20 min', nl: '10-20 min', zh: '10-20分钟', zht: '10-20分鐘', bg: '10-20 мин', pl: '10-20 min', ro: '10-20 min' },
@@ -23584,7 +23900,7 @@ const FREQ_I18N = {
   '20-25 min': { en: '20-25 min', fr: '20-25 min', de: '20-25 Min.', it: '20-25 min', nl: '20-25 min', zh: '20-25分钟', zht: '20-25分鐘', bg: '20-25 мин', pl: '20-25 min', ro: '20-25 min' },
   '20-30 min': { en: '20-30 min', fr: '20-30 min', de: '20-30 Min.', it: '20-30 min', nl: '20-30 min', zh: '20-30分钟', zht: '20-30分鐘', bg: '20-30 мин', pl: '20-30 min', ro: '20-30 min' },
   '20-40 min': { en: '20-40 min', fr: '20-40 min', de: '20-40 Min.', it: '20-40 min', nl: '20-40 min', zh: '20-40分钟', zht: '20-40分鐘', bg: '20-40 мин', pl: '20-40 min', ro: '20-40 min' },
-  '23:30 · 01:30 · 03:05': { en: '23:30 · 01:30 · 03:05', fr: '23:30 · 01:30 · 03:05', de: '23:30 · 01:30 · 03:05', it: '23:30 · 01:30 · 03:05', nl: '23:30 · 01:30 · 03:05', zh: '23:30 · 01:30 · 03:05', zht: '23:30 · 01:30 · 03:05', bg: '23:30 · 01:30 · 03:05', pl: '23:30 · 01:30 · 03:05', ro: '23:30 · 01:30 · 03:05' },
+  '23:30 · 01:05 · 03:05': { en: '23:30 · 01:05 · 03:05', fr: '23:30 · 01:05 · 03:05', de: '23:30 · 01:05 · 03:05', it: '23:30 · 01:05 · 03:05', nl: '23:30 · 01:05 · 03:05', zh: '23:30 · 01:05 · 03:05', zht: '23:30 · 01:05 · 03:05', bg: '23:30 · 01:05 · 03:05', pl: '23:30 · 01:05 · 03:05', ro: '23:30 · 01:05 · 03:05' },
   '25 min': { en: '25 min', fr: '25 min', de: '25 Min.', it: '25 min', nl: '25 min', zh: '25分钟', zht: '25分鐘', bg: '25 мин', pl: '25 min', ro: '25 min' },
   '25-35 min': { en: '25-35 min', fr: '25-35 min', de: '25-35 Min.', it: '25-35 min', nl: '25-35 min', zh: '25-35分钟', zht: '25-35分鐘', bg: '25-35 мин', pl: '25-35 min', ro: '25-35 min' },
   '3 salidas/día': { en: '3 departures/day', fr: '3 départs/jour', de: '3 Fahrten/Tag', it: '3 corse/giorno', nl: '3 ritten/dag', zh: '3班/天', zht: '3班/天', bg: '3 курса/ден', pl: '3 kursy/dzień', ro: '3 plecări/zi' },
@@ -23699,13 +24015,18 @@ function removeBusLineFromMap(lineId) {
   toRemove.forEach(l => busLayerGroup.removeLayer(l));
 }
 
-// Cerrar panel bus al hacer clic fuera
+/* Cerrar el panel de guaguas al tocar fuera. Se mira el camino del toque tal como era al tocar (composedPath): tocar
+   una linea vuelve a pintar el panel entero, y cuando el toque llegaba aqui la linea tocada ya no estaba en el, asi que
+   con panel.contains(e.target) la app creia que se habia tocado fuera y cerraba el panel (nota 122; Jerome, el 8 de
+   diciembre de 2026: que se quede abierto, para poner varias lineas seguidas). */
 document.addEventListener('click', (e) => {
   const panel = document.getElementById('bus-panel');
   const btn   = document.getElementById('bus-quick-btn');
-  if (busPanelOpen && panel && !panel.contains(e.target) && e.target !== btn && !btn.contains(e.target)) {
-    closeBusPanel();
-  }
+  if (!busPanelOpen || !panel) return;
+  const camino = typeof e.composedPath === 'function' ? e.composedPath() : [];
+  const dentro = camino.indexOf(panel) >= 0 || panel.contains(e.target);
+  const enBoton = !!btn && (camino.indexOf(btn) >= 0 || btn.contains(e.target));
+  if (!dentro && !enBoton) closeBusPanel();
 });
 
 // ══════════════════════════════════════════════════════════
@@ -34298,6 +34619,8 @@ else { document.addEventListener('DOMContentLoaded', function () { pushInit(); p
 /* el tramo entre paradas: antes un rotulo fijo, casi transparente; desde el
    13 de octubre de 2026 dice el tiempo y los km calculados, y se tiene que leer */
 .dp-sep-text { font-size:0.72rem; color:rgba(255,255,255,0.62); }
+/* donde subir y bajar, debajo del tiempo y las lineas (nota 122) */
+.dp-sep-paradas { display:block; margin-top:2px; }
 /* «En esta zona no hay más lugares con lo que has elegido» (Norte o Sur) */
 .dpi-zona-aviso { font-size:0.78rem; line-height:1.35; color:rgba(255,255,255,0.8); background:rgba(201,168,76,0.12); border:1px solid rgba(201,168,76,0.35); border-radius:8px; padding:8px 10px; margin:-4px 0 12px; }
 .dpi-zona-aviso[hidden] { display:none; }
@@ -35509,7 +35832,10 @@ function dpTramo(a, b, modo) {
         // la misma eleccion que A→B: el transbordo solo si ahorra mas de 5 minutos
         let best = plan.direct;
         if (plan.transfer && (!plan.direct || plan.transfer.totalMin < plan.direct.totalMin - 5)) best = plan.transfer;
-        if (best) r = { min: Math.round(best.totalMin), lineas: best.type === 'transfer' ? [best.line1, best.line2] : [best.line] };
+        if (best) r = { min: Math.round(best.totalMin), lineas: best.type === 'transfer' ? [best.line1, best.line2] : [best.line],
+          // donde subir, cambiar y bajar (nota 122): los nombres de TITSA, como en la tarjeta de A→B
+          subir: best.boardStop && best.boardStop.nombre, bajar: best.alightStop && best.alightStop.nombre,
+          cambio: best.type === 'transfer' && best.transferStop ? best.transferStop.nombre : null };
       } catch (e) {}
       if (km <= BUS_PLAN.MAX_WALK_KM && (r.sinGuagua || aPie.min <= r.min)) r = aPie;
     }
@@ -35521,11 +35847,20 @@ function dpTramo(a, b, modo) {
   _dpTramos.set(k, r);
   return r;
 }
+/* Donde subir y donde bajar en cada tramo en guagua (nota 122; Jerome, el 8 de diciembre de 2026: «si», como en la
+   tarjeta de A→B). Hasta entonces el tramo decia «~45 min · 100» y quien no conoce la isla no sabia en que parada
+   esperar ni en cual bajarse; con transbordo, tampoco donde cambiar. */
+function dpTramoParadasHtml(t) {
+  if (!t || !t.subir || !t.bajar) return '';
+  const texto = t.cambio ? tx('busSubaCambieBaje', { a: t.subir, c: t.cambio, b: t.bajar })
+                         : tx('busSubaBaje', { a: t.subir, b: t.bajar });
+  return '<span class="dp-sep-paradas">' + escapeHtml(texto) + '</span>';
+}
 function dpTramoHtml(a, b, modo) {
   const t = dpTramo(a, b, modo);
   const MIN = escapeHtml(tx('routeMin')), KM = escapeHtml(tx('unidadKm'));
   if (t.sinGuagua) return escapeHtml(tx('dpSinGuagua'));
-  if (t.lineas) return '~' + t.min + ' ' + MIN + ' · ' + t.lineas.map(renderLineBadge).join(' + ');
+  if (t.lineas) return '~' + t.min + ' ' + MIN + ' · ' + t.lineas.map(renderLineBadge).join(' + ') + dpTramoParadasHtml(t);
   if (t.min == null) return escapeHtml(kmRuta(t.km)) + ' ' + KM;
   return '~' + t.min + ' ' + MIN + ' · ' + escapeHtml(kmRuta(t.km)) + ' ' + KM;
 }

@@ -1,0 +1,112 @@
+
+# Los horarios de las guaguas de pocas salidas (nota 122, 8 de diciembre de 2026). Jerome, sobre las lineas de
+# horario fijo: «verifica los horarios exacto para estar preciso». La app espera hasta la salida de verdad y dice a que
+# hora pasa la guagua por la parada, con datos/titsa-horarios.json, que sale del GTFS oficial de TITSA. Pero TITSA solo
+# trae el horario completo de unas dos semanas por delante (en el fichero del 8 de diciembre, hasta el 21; despues, un
+# relleno): sin este robot, a las dos semanas la app volveria a su estimacion. Todo lo que hace y por que esta en
+# tools/gtfs_horarios.py.
+#
+# NO SE QUEDA MUDO, como el vigia: el programa siempre deja su informe y su nivel; si se cae sin dejarlos, este flujo lo
+# cuenta como alarma. Con alarma o aviso abre una incidencia (o comenta la abierta); con alarma, ademas, sale en rojo.
+# Aviso: el horario completo se acaba en menos de una semana, o una linea se queda sin horario. Alarma: no se pudo bajar
+# o leer el GTFS, el horario completo ya se acabo, o el fichero nuevo perderia lineas o la mitad de los viajes; con
+# alarma no se escribe nada y la app sigue con el fichero de antes.
+#
+# LUNES Y JUEVES, a las 05:47 UTC (TITSA rehace su fichero hacia las 04:00 de Canarias). Sube solo
+# datos/titsa-horarios.json, y solo si cambia. Uso a mano: pestana Actions -> "Horarios TITSA" -> Run workflow.
+
+name: Horarios TITSA
+
+on:
+  schedule:
+    - cron: '47 5 * * 1,4'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: horarios-titsa
+  cancel-in-progress: false
+
+jobs:
+  horarios:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Bajar el GTFS de TITSA y rehacer los horarios
+        id: rehacer
+        env:
+          PYTHONIOENCODING: utf-8
+        run: python3 tools/gtfs_horarios.py --bajar --emitir --informe "$RUNNER_TEMP/horarios.md" --nivel "$RUNNER_TEMP/horarios.nivel"
+
+      # Aunque el paso de antes salga en rojo (alarma, o el programa caido): si no dejo su informe o su nivel, se
+      # cuenta como alarma y se avisa igual.
+      - name: Avisar con una incidencia si hay alarma o aviso
+        id: avisar
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          INFORME="$RUNNER_TEMP/horarios.md"
+          NIVEL=$(cat "$RUNNER_TEMP/horarios.nivel" 2>/dev/null || true)
+          if [ ! -s "$INFORME" ] || [ -z "$NIVEL" ]; then
+            NIVEL=alarma
+            {
+              echo "# TITSA: revisar los horarios de las guaguas (alarma)"
+              echo
+              echo "El programa de los horarios se ha caído sin dejar su informe: esta vez no se han rehecho."
+              echo "El registro de esta vuelta: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+            } > "$INFORME"
+          fi
+          cat "$INFORME" >> "$GITHUB_STEP_SUMMARY"
+          echo "nivel=$NIVEL" >> "$GITHUB_OUTPUT"
+          if [ "$NIVEL" = "en-orden" ]; then
+            echo "Todo en orden: sin incidencia"
+            exit 0
+          fi
+          TITULO="TITSA: revisar los horarios de las guaguas"
+          N=$(gh issue list --state open --search "in:title \"$TITULO\"" --json number --jq '.[0].number // empty' || true)
+          if [ -n "$N" ]; then
+            gh issue comment "$N" --body-file "$INFORME"
+          else
+            gh issue create --title "$TITULO" --body-file "$INFORME"
+          fi
+
+      # Despues del aviso, y solo si el programa salio bien (sin alarma): si el aviso falla, el flujo sale en rojo y no
+      # se sube nada, asi que la siguiente vuelta vuelve a avisar.
+      - name: Guardar los horarios en el repo
+        if: always() && steps.avisar.outcome == 'success' && steps.rehacer.outcome == 'success'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add datos/titsa-horarios.json
+          if git diff --cached --quiet; then
+            echo "Sin cambios que guardar"
+            exit 0
+          fi
+          FECHAS=$(python3 -c "import json; d = json.load(open('datos/titsa-horarios.json', encoding='utf-8')); print('del %s al %s' % (d['desde'], d['hasta']))")
+          git commit -m "Horarios TITSA: $FECHAS"
+          for i in 1 2 3 4; do
+            if git pull --rebase origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}"; then
+              exit 0
+            fi
+            sleep $((i * 10))
+          done
+          echo "::error::No se pudieron guardar los horarios"
+          exit 1
+
+      - name: En rojo si hay alarma
+        if: always()
+        env:
+          NIVEL: ${{ steps.avisar.outputs.nivel }}
+          REHACER: ${{ steps.rehacer.outcome }}
+        run: |
+          if [ "$REHACER" != "success" ] || [ -z "$NIVEL" ] || [ "$NIVEL" = "alarma" ]; then
+            echo "::error::Horarios TITSA: alarma. Mira la incidencia «TITSA: revisar los horarios de las guaguas»."
+            exit 1
+          fi
+          echo "Vuelta hecha: $NIVEL"

@@ -20,9 +20,9 @@
   {
    "tabla": "TITSA_LINES",
    "clave": "nota",
-   "es": "Un solo viaje al día, todos los días. Sale a las 09:25 de la Estación de Costa Adeje y llega al Parador sobre las 11:40. El regreso sale del Parador a las 15:40. Si la pierde no hay otra: arriba no queda transporte público. Esta línea está excluida de la tarjeta ten+.",
+   "es": "Un solo viaje al día, todos los días. Sale a las 09:25 de la Estación de Costa Adeje y pasa por el Parador hacia las 11:00. El regreso sale de El Portillo a las 15:15 y pasa por el Teleférico a las 15:33 y por el Parador a las 15:43, según los datos de TITSA (su web dice 15:40 y 16:00): esté en la parada antes. Si la pierde no hay otra: arriba no queda transporte público. Esta línea está excluida de la tarjeta ten+.",
    "forma": "texto",
-   "ro": "O singură cursă pe zi, în fiecare zi. Pleacă la ora 09:25 din autogara din Costa Adeje și ajunge la Parador în jurul orei 11:40. Cursa de întoarcere pleacă de la Parador la ora 15:40. Dacă o pierdeți, nu există alta: sus nu mai rămâne transport public. Cardul ten+ nu este valabil pe această linie."
+   "ro": "O singură cursă pe zi, în fiecare zi. Pleacă la ora 09:25 din autogara din Costa Adeje și trece pe la Parador în jurul orei 11:00. Cursa de întoarcere pleacă din El Portillo la ora 15:15 și, după datele TITSA, trece pe la telecabină la ora 15:33 și pe la Parador la ora 15:43 (site-ul TITSA indică 15:40 și 16:00): fiți în stație mai devreme. Dacă o pierdeți, nu există alta: sus nu mai rămâne transport public. Cardul ten+ nu este valabil pe această linie."
   },
   {
    "tabla": "TITSA_LINES",

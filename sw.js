@@ -52,6 +52,9 @@ const CORE = [
      y la app la carga al arrancar, antes de su codigo. Sin ella aqui, quien
      abriera la app sin conexion se quedaria sin guaguas. */
   './datos/titsa.js',
+  /* Las salidas de verdad de las lineas de pocas salidas (8 de diciembre de 2026, nota 122): sin conexion tambien,
+     que es cuando mas falta saber a que hora pasa la guagua. «Red primero» abajo: lo rehace un robot. */
+  './datos/titsa-horarios.json',
   /* El panel «Cielo de Tenerife» (17 de octubre de 2026): su modulo, el motor
      de calculo y el catalogo no se piden al arrancar, pero tienen que estar
      sin conexion, porque donde se usan es en el Teide. */
@@ -390,7 +393,10 @@ self.addEventListener('fetch', e => {
          ficha, y con `cached || fetch` se quedaria el primero. */
       /* La red de guaguas (datos/titsa.js) tambien: es un trozo de index.html
          que vive aparte, y con `cached || fetch` una red nueva no llegaria
-         nunca a quien ya tuviera la vieja. */
+         nunca a quien ya tuviera la vieja. Y sus horarios
+         (datos/titsa-horarios.json, nota 122), que rehace un robot los lunes
+         y los jueves: con `cached || fetch` se quedarian los primeros, y a
+         las dos semanas ya no servirian. */
       /* Y los avisos de AEMET (12 de octubre de 2026): el fichero se rehace
          cada hora; con `cached || fetch` el primero que entrase se quedaria
          para siempre, que es justo lo que no puede pasar con un aviso. Sin
@@ -424,6 +430,7 @@ self.addEventListener('fetch', e => {
           url.pathname.endsWith('/borrar-cuenta.html') ||
           url.pathname.endsWith('/privacidad.html') ||
           url.pathname.endsWith('/datos/titsa.js') ||
+          url.pathname.endsWith('/datos/titsa-horarios.json') ||
           url.pathname.endsWith('/modulos/cielo.js') ||
           url.pathname.endsWith('/modulos/avatares.js') ||
           url.pathname.endsWith('/modulos/perfil.js') ||

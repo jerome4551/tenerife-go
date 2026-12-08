@@ -54,6 +54,9 @@ const caso = (nombre, ok, detalle) => {
   // sin red de fuera: la ruta en coche sale con la estimacion de respaldo
   await pg.route('**/router.project-osrm.org/**', r => r.abort());
   await pg.route('**/nominatim.openstreetmap.org/**', r => r.abort());
+  // sin el horario de TITSA (nota 122): esta prueba mira lo de antes, la estimacion y la frase de fuera de horario con
+  // su «vuelta»; con el horario, lo mira tools/probar_guaguas.js (seccion 12)
+  await pg.route('**/datos/titsa-horarios.json', r => r.abort());
   await pg.addInitScript(() => { try { localStorage.setItem('tenerife.tour.seen', '99'); localStorage.setItem('tenerife.welcome.seen', '1'); localStorage.setItem('tgo_consent', JSON.stringify({ v: 'denied', t: Date.now() })); } catch (e) {} });
   await pg.goto(BASE, { waitUntil: 'networkidle' });
   await pg.waitForFunction(() => typeof findBestBusPlan === 'function' && typeof TITSA_LINES !== 'undefined' && TITSA_LINES.length > 0, null, { timeout: 30000 });

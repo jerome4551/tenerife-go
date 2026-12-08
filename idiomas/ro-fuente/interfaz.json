@@ -2138,13 +2138,6 @@
   },
   {
    "tabla": "(anonima)",
-   "clave": "ariaReiniciarPlan",
-   "forma": "texto",
-   "es": "Reiniciar planificador",
-   "ro": "Resetați planificatorul"
-  },
-  {
-   "tabla": "(anonima)",
    "clave": "ariaCerrarPlanificador",
    "forma": "texto",
    "es": "Cerrar planificador",
@@ -2394,13 +2387,6 @@
    "forma": "texto",
    "es": "Guardar en Favoritos",
    "ro": "Salvați la favorite"
-  },
-  {
-   "tabla": "(anonima)",
-   "clave": "tGenerarNuevo",
-   "forma": "texto",
-   "es": "Generar itinerario nuevo",
-   "ro": "Generați un itinerar nou"
   },
   {
    "tabla": "(anonima)",
@@ -5724,7 +5710,7 @@
  ],
  "especiales": {
   "FREQ_I18N": {
-   "09:25 · vuelta 15:40": "09:25 · întoarcere 15:40",
+   "09:25 · vuelta 15:15": "09:25 · întoarcere 15:15",
    "09:30 · vuelta 16:00": "09:30 · întoarcere 16:00",
    "10-15 min": "10-15 min",
    "10-20 min": "10-20 min",
@@ -5736,7 +5722,7 @@
    "20-25 min": "20-25 min",
    "20-30 min": "20-30 min",
    "20-40 min": "20-40 min",
-   "23:30 · 01:30 · 03:05": "23:30 · 01:30 · 03:05",
+   "23:30 · 01:05 · 03:05": "23:30 · 01:05 · 03:05",
    "25 min": "25 min",
    "25-35 min": "25-35 min",
    "3 salidas/día": "3 plecări/zi",

@@ -1,0 +1,20 @@
+{
+ "_": "Rumano (ro) de las filas de la interfaz de index.html que llegaron con la nota 122 (8-12-2026, lo que decidió Jerome de la lectura de las guaguas): dónde subir, cambiar y bajar en un tramo con transbordo de «Organice su día», en el sitio de «tGenerarNuevo», y a qué hora pasa la guagua según el horario de TITSA, en la tarjeta de A→B, en el sitio de «ariaReiniciarPlan» (ninguna de las dos la usaba nada desde la nota 119). Lo mete tools/poner_traduccion.js, que localiza cada fila por tabla + clave + castellano. No se edita a mano.",
+ "idioma": "ro",
+ "filas": [
+  {
+   "tabla": "(anonima)",
+   "clave": "busSubaCambieBaje",
+   "forma": "texto",
+   "es": "🚏 Suba en «{a}», cambie en «{c}» y baje en «{b}».",
+   "ro": "🚏 Urcați la stația «{a}», schimbați la «{c}» și coborâți la «{b}»."
+  },
+  {
+   "tabla": "(anonima)",
+   "clave": "busHorarioTitsa",
+   "forma": "texto",
+   "es": "🕐 Según el horario de TITSA, la {l} pasa por «{a}» a las {h}: esté en la parada unos minutos antes.",
+   "ro": "🕐 Conform orarului TITSA, linia {l} trece prin «{a}» la ora {h}: fiți în stație cu câteva minute mai devreme."
+  }
+ ]
+}
