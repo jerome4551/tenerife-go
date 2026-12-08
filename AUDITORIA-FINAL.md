@@ -13406,6 +13406,195 @@ pruebas que abren la app (`auditar_arranque.js`, `auditar_xss.js`, `probar_movil
 cortan Supabase: la app lee la tienda al arrancar, con tres lecturas a la base de verdad cada vez que se abre (las
 peticiones que contó la nota 117). No las ponen en rojo; se pueden cortar igual, aparte.
 
+## «Organice su día», leído línea por línea: sus botones, el teclado y el planificador de antes, fuera (nota 119)
+
+**De dónde sale.** De la lectura línea por línea de los módulos (la tanda L2 del plan de la auditoría del 4 de
+diciembre, otra conversación), empezando por el de más riesgo: el planificador. Jérôme, el 7 de diciembre por la
+tarde, con el bloque 5 (la pantalla principal) en maqueta: «Déjalo para fable que él es mejor para dibujarlo. Mira
+otro bloque que no cambiaría que hace tu». Lo que ya miraba `probar_organiza.js` (los itinerarios, los tramos, la
+comida, las zonas, lo cerrado, los once idiomas) estaba bien: lo que salió era de los botones, que esa prueba no toca
+(llama a las funciones).
+
+**Lo que entra.** Dos parches. El primero arregla «Organice su día» y dos botones de «Ruta del día». «📍 Ver mapa» de
+una parada no enseñaba nada en el móvil: cerraba el planificador de antes, que ya no abría nada, y dejaba el panel de
+Rutas encima del mapa; y con un filtro de categorías que escondía el lugar, no abría nada en ningún ancho. Ahora hace
+lo de ℹ️ de «Ruta del día» (el globo, también si el lugar está en un grupo o lo esconde un filtro), y antes cierra el
+panel si tapa el mapa (`rutasTapanElMapa()`: en el móvil, sí; en una pantalla ancha va a un lado y se queda); 📍 e ℹ️
+de «Ruta del día», lo mismo. «⭐+» (el itinerario a Favoritos) no los subía a la cuenta, porque era el único sitio que
+añadía favoritos sin `toggleFavorite`: ahora avisa con `favoritos:anadidos`, el módulo de la cuenta los sube en una
+petición (el mismo `upsert` por usuario y lugar de la fusión del arranque) y el contador se pone al día. «🔄 Otro» sin
+otro lugar no decía nada: dice «😅 Sin más opciones» un momento. Con dos o más tipos elegidos, al cambiar de idioma el
+botón «Crear…» perdía el número. Con el teclado o con un lector de pantalla no se podía usar: las tarjetas y las
+acciones de cada parada son botones (rol y foco, Intro y Espacio), los tipos dicen si están elegidos (`aria-pressed`),
+la ✕ se llama «Quitar del itinerario» en su idioma, y al cambiar o quitar una parada el foco se queda en el
+itinerario. Y en italiano, «Un po’ di tutto». Con su prueba, `tools/probar_organiza_botones.js`, en `auditar.sh`. El
+segundo quita el planificador de antes (`#dp-overlay`), que nada abría desde octubre: su marcado, sus estilos sin otro
+uso, su código (418 líneas menos de `index.html`), su entrada en el «atrás» del móvil (`probar_atras.js`, de 26
+paneles a 25) y el bloque que se montaba en `#dp-inline-container`, que no existía. La frase de la entrada del 13 de
+octubre («Queda en el código un planificador anterior…») ya no vale. Y `auditar_web.js` mira el corte y el escapado de
+las descripciones en el itinerario de ahora, con una trampa que empieza con 40 comillas: la de antes no partía ninguna
+«&quot;» y no podía ver el fallo que busca. Las filas de texto que solo usaba el de antes se quedan en sus tablas, sin
+uso, como las doce «parking…» (las notas 120 y 121 reutilizan tres).
+
+**Puesto y comprobado aquí.** Los dos parches, con `git am`, con sus sumas y su `patch-id`, delante de los de las
+notas 120 y 121; sobre `8f3cd75`, la base de las tres notas, sus árboles salen como los de las notas, y sobre el
+`main` de hoy el cambio es el mismo, byte a byte. Leídos enteros: el globo de «Ver mapa» es el de ℹ️
+(`openDayTripStop`); los favoritos suben por el mismo `upsert` que ya usaba la app, solo con la sesión iniciada y solo
+los nuevos; las teclas, solo sobre lo que tiene rol de botón y no es un `<button>`; y lo que quita el segundo no lo
+nombra nada fuera de las dos pruebas que cambia. Pasadas solas sobre la tanda: `probar_organiza_botones.js`,
+`probar_organiza.js`, 686 de 686, `probar_atras.js`, 25 de 25, y `auditar_web.js`, con 209 nodos de `data-tx` (los 214
+de antes, sin los cinco del planificador que se va) y ningún huérfano. La auditoría entera, al final de la última
+entrada.
+
+**Lo que queda.** Sus cinco preguntas, contestadas por Jérôme: la entrada siguiente.
+
+## «Organice su día»: lo que decidió Jérôme de la nota 119 (nota 120)
+
+**De dónde sale.** De las cinco preguntas de la nota 119. Jérôme, el 7 de diciembre: «1 arréglalo 2 arréglalo 3
+arréglalo 4 únelo 5 arréglalo Y sigue» («Y sigue» es la lectura de las guaguas, la entrada siguiente).
+
+**Lo que entra.** Un parche. 1: medio día y día completo sin parada para comer (206 de 1.008 itinerarios en el barrido
+de la nota 119) lo dicen: «🍽️ Este itinerario no lleva parada para comer: lleve algo de comer.», también si se quita
+la comida a mano, y nunca por la mañana o por la tarde, ni con comida. 2: las tarjetas de tiempo dicen el tope de
+paradas del código (`DP_STOPS`): «2–3 h · hasta 2 paradas», «hasta 3», «hasta 4» y «7–8 h · hasta 6 paradas»; decían
+«5–6» y uno de cada cuatro itinerarios salía con menos, para caber en su tiempo. 3: «Ruta del día» se guarda en el
+móvil (`tenerife.rutaDia`, los identificadores en su orden) y vuelve al abrir la app, con los lugares que sigan en el
+mapa, una vez cada uno; no va a la cuenta. 4: la tarjeta «Con perro · Sitios pet friendly» se llama como la categoría,
+con su 🐾 («Con mascotas · Playas, parques y paseos»: los 22 lugares de la categoría son playas, parques y el paseo
+marítimo de Costa Adeje). 5: encima de las paradas, los avisos de AEMET de hoy que tocan alguna (el contorno oficial
+de su zona con su margen, como el panel del mar y «Su cuerpo»), como en los paneles del tiempo y del mar, con su pie,
+y «Antes de salir ›»; con el fichero viejo o sin él, lo dice; los paneles y el itinerario pintan cada aviso con la
+misma función (`wxLinea`). Una fila nueva (`sinParadaComida`, once idiomas), en el sitio de «pausa», que ya no usaba
+nada: las cifras de «Idiomas» no cambian. Y la política de privacidad, una frase más en la de los favoritos, en los
+once idiomas: «Los lugares que añade a «Ruta del día» se guardan solo en su dispositivo.» (`privacidad.html`, con
+`generar_privacidad.py`). `probar_organiza_botones.js` pasa de 47 comprobaciones a 76, y `probar_organiza.js` mira los
+topes de las tarjetas contra «hasta N».
+
+**Puesto y comprobado aquí.** Con `git am`, detrás de los dos de la 119, con su suma y su `patch-id`; sobre `8f3cd75`,
+su árbol sale como el de la nota, y sobre el `main` de hoy el cambio es el mismo. Mirado aquí, en la app servida: la
+tarjeta de las mascotas se llama, en los once idiomas, como la categoría («Pet-friendly», «Animaux acceptés»,
+«Haustiere willkommen», «宠物友好区»…), y la frase de la política nombra «Ruta del día» como su pestaña en cada idioma
+(«Day Route», «Itinéraire du jour», «Tagesroute», 「今日路線」, «do „Trasy dnia”» en polaco…). Pasadas solas sobre la tanda:
+`probar_organiza_botones.js`, 76 de 76; `probar_organiza.js`, 686 de 686; `probar_avisos.js`, 200 de 200; y
+`generar_privacidad.py --comprobar`, al día. La frase de la política, con el sí de Jérôme del 8 de diciembre («Sí,
+publícala»).
+
+**Lo que queda.** Nada de las cinco preguntas.
+
+## Las guaguas, leídas línea por línea (nota 121)
+
+**De dónde sale.** De la lectura línea por línea (la tanda L2), después del planificador: Jérôme, al contestar las
+cinco preguntas de la nota 119, «Y sigue». La nota 121 (otra conversación, del 7 al 8 de diciembre) leyó entero el
+código de las guaguas de `index.html` (el planificador de A→B, el panel de líneas, el buscador, los globos, «Paradas
+cerca» y «Cómo moverse») y comprobó en Chromium, antes de tocarla, cada cosa que no cuadraba.
+
+**Lo que entra.** Un parche, con nueve arreglos. 1: cada línea guarda un recorrido, y el planificador lo recorría en
+los dos sentidos sin mirar; en las 28 circulares proponía ir hacia atrás, que es dar la vuelta entera (en 175 de 401
+planes con una circular directa), y de la parada de bajar contaba la última vez que la línea pasa por ella. Ahora va
+hacia delante hasta la primera vez que pasa; en una circular, si no pasa delante, dando la vuelta; en las demás, como
+antes, hacia atrás (la vuelta de la línea, por las mismas calles). 2: los globos de las paradas se hacen al abrirlos,
+en el idioma de ese momento (uno cerrado se quedaba en el de entonces). 3: las líneas del panel, las paradas del
+buscador y las de «Paradas cerca» son botones para el teclado y el lector de pantalla (rol, foco, `aria-pressed` en
+las líneas; Intro y Espacio). 4: la tarjeta de la guagua de A→B dice dónde subir y dónde bajar, con los nombres de
+TITSA («🚏 Suba en «…» y baje en «…».», fila `busSubaBaje`). 5: al cambiar de idioma con A→B calculado, las dos
+tarjetas se vuelven a pintar (la de la guagua se quedaba en «Calculando opciones de bus…» y los km del coche con la
+coma del idioma de antes). 6: sin `datos/titsa.js`, la tarjeta y el panel dicen que no se han podido cargar las líneas
+(fila `busSinDatos`), y no «no hay paradas». 7: una parada del buscador que su primera línea no lleva en su recorrido
+(407 de las 2.539 del catálogo) enciende una línea que sí la lleve, o se pinta sola, con su globo. 8: «Paradas cerca»
+sale del catálogo entero, con todas las líneas de cada parada (en 419 de los lugares con parada cerca cambiaban las
+ocho más cercanas). 9: «Cómo moverse»: «Emergencias: 112 · Policía Nacional: 091 · Guardia Civil: 062», la lista de
+emergencias del Cabildo, en lugar de un teléfono de «Policía Turística» que no sale en ninguna fuente; Uber, sin
+Cabify, «con disponibilidad muy limitada»; y el pago de la guagua, también con tarjeta bancaria o móvil sin contacto,
+como ya dice el panel de guaguas. En los once idiomas, con sus fuentes del rumano y del polaco. Las dos filas nuevas
+van en el sitio de dos que el planificador de antes dejó sin uso (`dpSub` y `dpCompartir`): las cifras de «Idiomas» no
+cambian. Con su prueba, `tools/probar_guaguas.js` (20 comprobaciones), en `auditar.sh`; y `tools/barrido_pantallas.js`
+conoce también los nombres de las paradas del catálogo.
+
+**Puesto y comprobado aquí.** Con `git am`, detrás de los tres de las notas 119 y 120, con su suma y su `patch-id`;
+sobre `8f3cd75`, su árbol sale como el de la nota, y sobre el `main` de hoy el cambio es el mismo. Leído: los nombres
+de las paradas entran en la tarjeta escapados (`escapeHtml`), y el color de la parada suelta, solo si es un color
+(`#rrggbb`); «Emergencias: 112» sigue en los once idiomas. Pasadas solas sobre la tanda: `probar_guaguas.js`, 20 de
+20; `probar_rutas.js`, 107 de 107; y `probar_direcciones.js`, 155 de 155. En la auditoría entera, `auditar_datos.js`
+salió en rojo por un comentario del parche en el código de «Paradas cerca» («…medido con los 1.064 lugares del
+mapa…»): ese control lee todo `index.html`, también los comentarios, y quiere que toda cifra exacta de lugares sea la
+de hoy. Un commit de aquí escribe esa frase sin la cifra pegada a «lugares»; la app no cambia.
+
+**Lo que queda.** Las tres preguntas de la nota, para Jérôme: al tocar una línea en el panel de guaguas, el panel se
+cierra (¿se queda abierto, para poner varias seguidas?); las líneas de horario fijo (la 342 y la 348 al Teide, la 975
+de madrugada) cuentan media hora de espera y no dicen a qué hora salen; y el itinerario de «Organice su día» en guagua
+no dice dónde subir y bajar.
+
+## El cielo: la noche guiada no deja fuera la lluvia de estrellas ni el paso de satélite
+
+**De dónde sale.** De la auditoría entera de esta tanda (t5, el 8 de diciembre): `auditar_cielo.js` salió en rojo en
+una comprobación, «la de las Geminidas (13-12-2026): la lluvia esta». La noche guiada junta sus paradas en este orden:
+la Luna, los planetas, tres estrellas, dos objetos, la Vía Láctea, el primer paso de satélite y la lluvia activa, y se
+quedaba con las ocho primeras. Con los elementos de los satélites que el robot puso esa mañana (época 7 de diciembre,
+23:37 UTC), la noche del 13 de diciembre, la del máximo de las Gemínidas, tiene la Luna, Saturno, tres estrellas, las
+Pléyades, Andrómeda y un paso del Hubble a las 20:36: la lluvia era la novena, y la guía no la nombraba. El día antes,
+con los elementos de antes, no había ese paso y la lluvia entraba octava (la auditoría t4, en verde). Pasada la misma
+prueba sobre el `main` de ese día, sin nada de esta tanda: el mismo rojo. No era de las notas de esta tanda: ninguna
+toca el cielo.
+
+**Lo que cambia.** `paradasGuia()` (`modulos/cielo.js`): si sobran, se quitan antes las paradas de lo que está todas
+las noches, los objetos (el último primero) y después las estrellas; el paso de satélite y la lluvia, que son de esa
+noche, se quedan. Con ocho paradas o menos, nada cambia. La noche de las Gemínidas queda con la Luna, Saturno, tres
+estrellas, las Pléyades, el paso del Hubble y la lluvia. No cambia ningún texto.
+
+**Puesto y comprobado aquí.** Un commit, en `modulos/cielo.js`. Sobre la tanda con el arreglo, `auditar_cielo.js`
+entero, 314 de 314, con la lluvia en la noche de las Gemínidas; y los tours de Jérôme (el de la app, el del cielo y el
+de «Su cuerpo»), en los once idiomas y en cuatro tamaños, en verde. La auditoría entera, al final de la última
+entrada.
+
+**Lo que queda.** Nada.
+
+## El globo de un lugar, en su idioma aunque sus textos lleguen después de abrirlo
+
+**De dónde sale.** De la comprobación en la web publicada de la tanda del 7 de diciembre (las notas 109 a 117), con
+una prueba nueva aquí: 163 de 164. El que salió mal: el globo de Acrosense Yoga Studio, abierto con su enlace
+(`index.html#lugar=yoga-acrosense-laguna`) en chino tradicional, en castellano (su descripción y su categoría), con
+las traducciones en `idiomas/zht.json`. Los textos de los lugares en los otros diez idiomas llegan en
+`idiomas/<idioma>.json`, que la app pide sin parar el arranque y pega al llegar (`TG_LUGARES_I18N`); el globo se
+fabrica al abrirlo (`htmlGlobo`) y nada rehacía uno ya abierto. Repetido en la web: con la red normal, bien (el
+fichero llegó antes de abrirse el globo, cuatro de cuatro); con los textos guardados en el aparato, bien; con el
+fichero retrasado 2,5 s, el globo, abierto a 1,1 s, se quedaba en castellano. Le pasaba a quien abre el enlace de un
+lugar en otro idioma, en un aparato que aún no tiene esos textos, con la red lenta. No era de esa tanda: ese código no
+lo tocaba.
+
+**Lo que cambia.** Al llegar los textos con la app ya pintada (la puerta «repintando»), `repintarGloboAbierto()`
+cierra el globo abierto y lo vuelve a abrir: lo rehace `htmlGlobo`, y la foto y el mar, que se rellenan al abrirlo, se
+rellenan otra vez. No cambia ningún texto.
+
+**La prueba.** `tools/probar_globo_idioma.js`, en `auditar.sh`, detrás de `probar_globo_borde.js`: en un móvil, en los
+diez idiomas, con el fichero de textos de lugares retrasado 4 s y nada guardado en el aparato, el globo del enlace se
+abre antes de que lleguen (si no, la prueba no ve el caso, y lo dice); al llegar, el mismo globo, abierto, dice la
+descripción y la categoría de ese idioma, y ya no la de castellano; y ningún error de página. Con el arreglo, 30 de
+30; con la misma tanda sin él, 10 en rojo, uno por idioma: el globo, en castellano.
+
+**Puesto y comprobado aquí.** Un commit, con su prueba.
+
+**La auditoría entera de esta tanda** (t5: las notas 119, 120 y 121 y este arreglo, encima del `main` de las 08:15 UTC
+del 8 de diciembre, el árbol `e7663374`), de 08:58 a 13:15 UTC: todo en verde salvo dos controles, y el árbol, sin
+cambios al acabar. Los dos rojos, `auditar_datos.js`, por el comentario del parche de la nota 121 (su entrada), y
+`auditar_cielo.js`, 1 de 314, la noche de las Gemínidas sin la lluvia (la entrada anterior), están arreglados en esta
+tanda, y lo que miran se pasó otra vez sobre el árbol final: `auditar_datos.js`, `app_preparar.js`, `auditar_cielo.js`
+entero (314 de 314) y los tours de Jérôme, en verde. Lo demás: 1133 lugares, 99 con alias; preguntados al asistente en
+los once idiomas, los 1133 por su nombre entero y las 51 categorías por su rótulo; 199 pantallas y fichas por idioma,
+y ningún texto sin traducir; 1.139 etiquetas distintas; 161.718 textos leídos en el registro; 2.349 nombres propios en
+cirílico y ninguna variante sospechosa; los idiomas, 61 tablas y 4.026 filas, con 209 nodos de `data-tx` y ningún
+huérfano, y el barrido, 6.487 filas completas en búlgaro, polaco y rumano (con lo que dice `AUDITORIA-FINAL.md`); las
+tres pruebas nuevas, los botones del planificador (76 de 76), las guaguas (20 de 20) y el globo en su idioma (30 de
+30); «Organice su día», 686 de 686; el «atrás» del móvil, 25 (sin el planificador de antes); las rutas, 107 de 107; la
+dirección de «A→B», 155 de 155; los avisos de AEMET, 32 de 32 y 200 de 200; las emergencias, 305 y 42; «He olvidado mi
+contraseña», 122 de 122, y la página de la cuenta, 239 de 239; el service worker, 149; el globo del borde, 83; el
+aviso de instalar, 79 de 79; el estado de los lugares, 29 de 29; el «Pase de viaje», 475 de 475; el perfil, 155; «Su
+cuerpo», 879; el entrenador, 89; la isla en 3D, 57; «Antes de salir» y «Mi coche», 250; lo que pide Google Play, 270
+de 270; los tours de Jérôme, en los once idiomas y en cuatro tamaños; y `app/www/`, 259 ficheros. Después, encima del
+`main` de las 12:25 UTC (cuatro commits de los robots: las alertas, los avisos de AEMET y los terremotos), los
+controles de los ficheros de los robots y de la app, en verde, con el cielo entero: 314 de 314.
+
+**Lo que queda.** Nada.
+
 ## La política de privacidad · lo que decía y lo que la app hace
 
 Decía dos cosas que no eran ciertas, en los diez idiomas:
