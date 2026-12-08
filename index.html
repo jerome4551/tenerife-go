@@ -23837,9 +23837,9 @@ function walkMinutes(m) {
 
 // Buscar paradas únicas a < maxDistMeters de [lat, lng]
 /* De todo el catalogo de TITSA, como el buscador (nota 121). Salian de las secuencias de las lineas
-   (TITSA_LINES[].paradas), que guardan UN recorrido por linea: medido con los 1.064 lugares del mapa que tienen
-   parada a menos de 1,5 km, en 419 cambia la lista (669 paradas que no salian entre las ocho mas cercanas), y en las
-   que salian faltaban lineas de las que pasan (en el Matadero de Icod, la 360). */
+   (TITSA_LINES[].paradas), que guardan UN recorrido por linea: medido con los lugares del mapa que tienen parada a
+   menos de 1,5 km (son 1.064), en 419 cambia la lista (669 paradas que no salian entre las ocho mas cercanas), y en
+   las que salian faltaban lineas de las que pasan (en el Matadero de Icod, la 360). */
 function findNearbyBusStops(lat, lng, maxDistMeters = 1500, limit = 8) {
   const stopsByKey = {};
   busTodasLasParadas().forEach(({ stop, lines }) => {
