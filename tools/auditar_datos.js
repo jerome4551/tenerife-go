@@ -267,8 +267,12 @@ console.log('\n=== lugares ===');
    Puerto de la Cruz), cuatro con el marcador de Jerome; y las etiquetas «Yoga» y «Pilates».
    1133 -> 1136 el 7 de diciembre de 2026: el bloque 6l (nota 118), yoga y pilates del sur: tres estudios en
    «Yoga y Pilates» (dos en Arona y uno en Granadilla de Abona), dos con el marcador de Jerome y uno con el
-   punto del fichero del Cabildo. */
-debe('lugares', PLACES.length, PLACES.length === 1136);
+   punto del fichero del Cabildo.
+   1136 -> 1144 el 9 de diciembre de 2026: el bloque 6m (nota 123), entrenamiento funcional del área
+   metropolitana y del norte: la categoría «Entrenamiento funcional» y ocho boxes (tres en Santa Cruz, dos
+   en La Laguna, uno en Los Realejos, uno en Santa Úrsula y uno en La Orotava), seis con el marcador de
+   Jerome, uno con el punto de OpenStreetMap y uno con el del fichero del Cabildo. */
+debe('lugares', PLACES.length, PLACES.length === 1144);
 /* Y el resumen de arriba de AUDITORIA-FINAL.md («# 1 · Qué hay»): decia 787
    con 980 en el mapa (17 de octubre de 2026). Ahora se coteja aqui. */
 {

@@ -1,0 +1,119 @@
+{
+ "_": "Rumano (ro) del entrenamiento funcional del área metropolitana y del norte (bloque 6m de «Su deporte», nota 123): los boxes de Santa Cruz, La Laguna, Los Realejos, Santa Úrsula y La Orotava, en la categoría nueva «Entrenamiento funcional», al final de places[]. Cada texto lleva el castellano que traduce. Lo monta tools/lugares_traduccion.js en idiomas/ro.json cuando todos los trozos casen con index.html.",
+ "idioma": "ro",
+ "fichero": "idiomas/ro.json",
+ "filas": [
+  {
+   "tabla": "places",
+   "clave": "funcional-tnfbox-santacruz.desc",
+   "es": "Box de crosstraining en Santa Cruz, abierto desde 2012, con clases de crosstraining, halterofilia, gimnásticos y movilidad, y open box (entrenamiento libre). Reserve la clase antes de ir y pregunte por la clase suelta (drop-in).",
+   "forma": "texto",
+   "ro": "Box de cross training în Santa Cruz, deschis din 2012, cu clase de cross training, haltere, gimnastică și mobilitate, și open box (antrenament liber). Rezervați clasa înainte de a merge și întrebați dacă există o clasă unică (drop-in)."
+  },
+  {
+   "tabla": "places",
+   "clave": "funcional-tnfbox-santacruz.cat",
+   "es": "Box de entrenamiento funcional · Santa Cruz",
+   "forma": "texto",
+   "ro": "Box de antrenament funcțional · Santa Cruz"
+  },
+  {
+   "tabla": "places",
+   "clave": "funcional-coliseum-santacruz.desc",
+   "es": "Box de crosstraining en Santa Cruz, con clases de crosstraining, halterofilia, gimnásticos, Hyrox, kickboxing y yoga. Reserve la clase antes de ir y pregunte por la clase suelta (drop-in).",
+   "forma": "texto",
+   "ro": "Box de cross training în Santa Cruz, cu clase de cross training, haltere, gimnastică, Hyrox, kickboxing și yoga. Rezervați clasa înainte de a merge și întrebați dacă există o clasă unică (drop-in)."
+  },
+  {
+   "tabla": "places",
+   "clave": "funcional-coliseum-santacruz.cat",
+   "es": "Box de entrenamiento funcional · Santa Cruz",
+   "forma": "texto",
+   "ro": "Box de antrenament funcțional · Santa Cruz"
+  },
+  {
+   "tabla": "places",
+   "clave": "funcional-snybox-santacruz.desc",
+   "es": "Box de crosstraining en Santa Cruz, con clases de crosstraining, de iniciación y de entrenamiento híbrido, y open box (entrenamiento libre). Reserve la clase antes de ir y pregunte por la clase suelta (drop-in).",
+   "forma": "texto",
+   "ro": "Box de cross training în Santa Cruz, cu clase de cross training, pentru începători și de antrenament hibrid, și open box (antrenament liber). Rezervați clasa înainte de a merge și întrebați dacă există o clasă unică (drop-in)."
+  },
+  {
+   "tabla": "places",
+   "clave": "funcional-snybox-santacruz.cat",
+   "es": "Box de entrenamiento funcional · Santa Cruz",
+   "forma": "texto",
+   "ro": "Box de antrenament funcțional · Santa Cruz"
+  },
+  {
+   "tabla": "places",
+   "clave": "funcional-omicron-laguna.desc",
+   "es": "Box de CrossFit en La Laguna, con clases de CrossFit y de resistencia (endurance), y servicio de fisioterapia. Reserve la clase antes de ir y pregunte por la clase suelta (drop-in).",
+   "forma": "texto",
+   "ro": "Box de CrossFit în La Laguna, cu clase de CrossFit și de anduranță, și servicii de fizioterapie. Rezervați clasa înainte de a merge și întrebați dacă există o clasă unică (drop-in)."
+  },
+  {
+   "tabla": "places",
+   "clave": "funcional-omicron-laguna.cat",
+   "es": "Box de entrenamiento funcional · La Laguna",
+   "forma": "texto",
+   "ro": "Box de antrenament funcțional · La Laguna"
+  },
+  {
+   "tabla": "places",
+   "clave": "funcional-snybox-laguna.desc",
+   "es": "Box de crosstraining en La Laguna, con clases de crosstraining, funcional, halterofilia, gimnásticos y entrenamiento híbrido, y open box (entrenamiento libre). Reserve la clase antes de ir y pregunte por la clase suelta (drop-in).",
+   "forma": "texto",
+   "ro": "Box de cross training în La Laguna, cu clase de cross training, antrenament funcțional, haltere, gimnastică și antrenament hibrid, și open box (antrenament liber). Rezervați clasa înainte de a merge și întrebați dacă există o clasă unică (drop-in)."
+  },
+  {
+   "tabla": "places",
+   "clave": "funcional-snybox-laguna.cat",
+   "es": "Box de entrenamiento funcional · La Laguna",
+   "forma": "texto",
+   "ro": "Box de antrenament funcțional · La Laguna"
+  },
+  {
+   "tabla": "places",
+   "clave": "funcional-fbox-realejos.desc",
+   "es": "Box de crosstraining en Los Realejos, con clases de crosstraining, funcional, de iniciación y de entrenamiento híbrido, y open box (entrenamiento libre). Reserve la clase antes de ir y pregunte por la clase suelta (drop-in).",
+   "forma": "texto",
+   "ro": "Box de cross training în Los Realejos, cu clase de cross training, antrenament funcțional, pentru începători și de antrenament hibrid, și open box (antrenament liber). Rezervați clasa înainte de a merge și întrebați dacă există o clasă unică (drop-in)."
+  },
+  {
+   "tabla": "places",
+   "clave": "funcional-fbox-realejos.cat",
+   "es": "Box de entrenamiento funcional · Los Realejos",
+   "forma": "texto",
+   "ro": "Box de antrenament funcțional · Los Realejos"
+  },
+  {
+   "tabla": "places",
+   "clave": "funcional-crossfit-santaursula.desc",
+   "es": "Box de CrossFit en Santa Úrsula, con clases de CrossFit, halterofilia y gimnásticos, y open box (entrenamiento libre). Reserve la clase antes de ir y pregunte por la clase suelta (drop-in).",
+   "forma": "texto",
+   "ro": "Box de CrossFit în Santa Úrsula, cu clase de CrossFit, haltere și gimnastică, și open box (antrenament liber). Rezervați clasa înainte de a merge și întrebați dacă există o clasă unică (drop-in)."
+  },
+  {
+   "tabla": "places",
+   "clave": "funcional-crossfit-santaursula.cat",
+   "es": "Box de entrenamiento funcional · Santa Úrsula",
+   "forma": "texto",
+   "ro": "Box de antrenament funcțional · Santa Úrsula"
+  },
+  {
+   "tabla": "places",
+   "clave": "funcional-vbox-orotava.desc",
+   "es": "Box de crosstraining en La Orotava, también conocido como CrossFit V173. Reserve la clase antes de ir y pregunte por la clase suelta (drop-in).",
+   "forma": "texto",
+   "ro": "Box de cross training în La Orotava, cunoscut și ca CrossFit V173. Rezervați clasa înainte de a merge și întrebați dacă există o clasă unică (drop-in)."
+  },
+  {
+   "tabla": "places",
+   "clave": "funcional-vbox-orotava.cat",
+   "es": "Box de entrenamiento funcional · La Orotava",
+   "forma": "texto",
+   "ro": "Box de antrenament funcțional · La Orotava"
+  }
+ ]
+}
