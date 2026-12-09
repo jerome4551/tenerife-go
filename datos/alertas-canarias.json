@@ -2,8 +2,13 @@
  "fuente": "Gobierno de Canarias. Portal de Noticias, categoría «Alertas» (canal RSS).",
  "canal": "https://www3.gobiernodecanarias.org/noticias/category/alertas/feed/",
  "web": "https://www3.gobiernodecanarias.org/noticias/category/alertas/",
- "consultado": "2026-12-09T12:04:21Z",
+ "consultado": "2026-12-09T15:34:23Z",
  "alertas": [
+  {
+   "t": "2026-12-09T15:01:38Z",
+   "titulo": "El Gobierno de Canarias declara prealerta por fenómenos costeros en las islas occidentales y Gran Canaria",
+   "enlace": "https://www3.gobiernodecanarias.org/noticias/el-gobierno-de-canarias-declara-prealerta-por-fenomenos-costeros-en-las-islas-occidentales-y-gran-canaria/"
+  },
   {
    "t": "2026-12-08T11:57:48Z",
    "titulo": "El Gobierno de Canarias declara la situación de prealerta por calima en el archipiélago",
@@ -58,11 +63,6 @@
    "t": "2026-11-12T19:01:03Z",
    "titulo": "El Gobierno de Canarias finaliza la situación de alerta por fenómenos costeros en todas las islas",
    "enlace": "https://www3.gobiernodecanarias.org/noticias/el-gobierno-de-canarias-finaliza-la-situacion-de-alerta-por-fenomenos-costeros-en-todas-las-islas/"
-  },
-  {
-   "t": "2026-11-12T08:16:11Z",
-   "titulo": "El Gobierno de Canarias finaliza la alerta por lluvia en La Palma",
-   "enlace": "https://www3.gobiernodecanarias.org/noticias/el-gobierno-de-canarias-finaliza-la-alerta-por-lluvia-en-la-palma/"
   }
  ],
  "descartados": 0
