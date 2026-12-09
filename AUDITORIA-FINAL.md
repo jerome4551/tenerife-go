@@ -13693,6 +13693,76 @@ boletín de INVOLCAN), los controles de los ficheros de los robots y de la app, 
 Supabase. Y lo que la nota vio de paso: la política no tiene un apartado de transferencias fuera de la UE (con Resend
 se dice en su fila); y si el correo no sale, crear la cuenta da el error genérico.
 
+## Las guaguas: lo que decidió Jérôme de la nota 121 (nota 122)
+
+**De dónde sale.** De las tres preguntas de la nota 121. Jérôme, el 8 de diciembre a las 08:32 (hora canaria): «1 si /
+2 verifica los horarios exacto para estar preciso / 3 si». Para el punto 2 hacía falta la hora de cada salida, y en
+`datos/titsa.js` solo hay frecuencias: Jérôme adjuntó el GTFS oficial de TITSA del 8 de diciembre (desde las sesiones,
+titsa.com no responde).
+
+**Lo que entra.** Un parche. 1: al tocar una línea en el panel de guaguas, el panel se queda abierto, con el dedo y
+con el teclado (y el foco en la línea), para poner varias seguidas; lo cierran su ✕, tocar el mapa y una parada del
+buscador. 2: las 45 líneas de pocas salidas (las que en `datos/titsa.js` no tienen una frecuencia) esperan hasta la
+salida de verdad, y la tarjeta de A→B dice a qué hora pasa la guagua por la parada («🕐 Según el horario de TITSA, la
+348 pasa por «…» a las 09:30: esté en la parada unos minutos antes.»); fuera de horario, dice sus salidas de esa
+parada. Las horas, parada por parada, del GTFS oficial de TITSA, en un fichero nuevo, `datos/titsa-horarios.json` (89
+kB, del 8 al 21 de diciembre), que escribe `tools/gtfs_horarios.py` y rehace un robot nuevo,
+`.github/workflows/horarios-titsa.yml`, los lunes y los jueves: TITSA solo publica el horario completo de unas dos
+semanas. Sin el fichero, o fuera de sus fechas, todo sigue como antes. El service worker lo da «red primero», y la app
+de las tiendas lo lleva dentro para sin conexión y lo pide a la web viva. Dos horas mal de `datos/titsa.js`, con el
+GTFS y la web de TITSA: la 975 sale a las 01:05 (decía 01:30) y la vuelta de la 342 sale de El Portillo a las 15:15
+(decía 15:40), con su nota en los once idiomas. 3: cada tramo en guagua de «Organice su día» dice dónde subir y bajar,
+y en un transbordo dónde cambiar. Dos filas de texto nuevas, en los once idiomas, en el sitio de dos que ya no usaba
+nada (`ariaReiniciarPlan` y `tGenerarNuevo`): las cifras de «Idiomas» no cambian. `tools/probar_guaguas.js` pasa de 20
+comprobaciones a 35, y `python3 tools/gtfs_horarios.py --probar` (29 comprobaciones, sin red) entra en `auditar.sh`.
+
+**El robot, revisado aquí.** Sale los lunes y los jueves a las 05:47 UTC, y a mano. Sus permisos, escribir en el
+repositorio y abrir incidencias; ningún secreto, solo el token de la propia vuelta. Baja el GTFS como el vigía de
+TITSA: con la verificación TLS entera (más el certificado intermedio de TITSA guardado, mirado por su huella), mirando
+su `robots.txt` y con un tope de 80 MB. Lo que sale del GTFS no se ejecuta nunca: el informe va a la incidencia como
+fichero, y el nivel y las fechas pasan como variables, entre comillas. Sube solo `datos/titsa-horarios.json`, y solo
+si cambia; con alarma no escribe nada, abre una incidencia y sale en rojo. `auditar_flujos.py`, 78 de 78, y
+`auditar_seguridad.py`, en verde.
+
+**Puesto y comprobado aquí.** Encima del `main` de hoy (`da05f88`, con las notas 118 y 115): el parche, con su suma,
+chocaba en el README en una línea de contexto (la de los lugares, que cambió el 6l), y entró con la mezcla a tres
+bandas de `git am`; comparado con el cambio de la nota sobre `41d2456`, todas las líneas que añade y quita son las
+mismas. Leídas las dos frases nuevas y la nota de la 342 en los once idiomas: dicen lo mismo que el castellano, de
+usted (en polaco, «proszę być…»; en rumano, «fiți…»; en búlgaro, «бъдете…»; en italiano, «arrivi…»). Lo que se pinta
+como HTML pasa por `escapeHtml`, y el fichero se mira antes de usarlo (sus fechas, sus tipos y sus horas). Pasadas
+solas sobre el parche: `probar_guaguas.js`, 35 de 35; `gtfs_horarios.py --probar`, en verde; las rutas, 107 de 107;
+«Organice su día», 686 de 686, y sus botones, 76 de 76; `app_preparar.js --comprobar` y la app de las tiendas en un
+navegador, en verde; el service worker, 149; el «atrás» del móvil, 25; los idiomas, 61 tablas y 4.027 filas, y el
+barrido, 6.494 filas completas en búlgaro, polaco y rumano; el trato de usted, en verde; y el vigía de TITSA y la red
+de guaguas, en verde.
+
+**Lo que no se ha podido comprobar aquí.** El fichero de los horarios contra el GTFS: el ZIP de TITSA no viene con la
+nota y titsa.com no responde desde aquí. La nota lo comprobó con el ZIP de Jérôme («IGUAL»), y lo rehace el robot con
+cada GTFS nuevo.
+
+**La auditoría entera** (la nota 122 encima del `main` de las 07:45 UTC del 9 de diciembre, el árbol `35ceee26`), de
+09:54 a 14:33 UTC, en dos partes: la máquina se reinició hacia las 12:06, en la sección de los tours, y lo que
+faltaba, de esa sección al final, se pasó entero otra vez sobre el mismo árbol, de 12:07 a 14:33. Todo en verde, sin
+un rojo, y el árbol, sin cambios al acabar. Lo que mira: 1136 lugares, 99 con alias; preguntados al asistente en los
+once idiomas, los 1136 por su nombre entero y las 51 categorías por su rótulo; 199 pantallas y fichas por idioma, y
+ningún texto sin traducir; 1.139 etiquetas distintas; 161.817 textos leídos en el registro; 2.350 nombres propios en
+cirílico y ninguna variante sospechosa; los idiomas, 61 tablas y 4.027 filas, y el barrido, 6.494 filas completas en
+búlgaro, polaco y rumano (con lo que dice este fichero); la seguridad y la codificación, 78 comprobaciones, y la CSP,
+80; las guaguas, 35 de 35, y el robot de los horarios, en verde; las rutas, 107 de 107; la dirección de «A→B», 155 de
+155; «Organice su día», 686 de 686, y sus botones, 76 de 76; los avisos de AEMET, 32 de 32 y 200 de 200; el service
+worker, 149; el globo del borde, 83, y el globo en su idioma, 30 de 30; «He olvidado mi contraseña», 122 de 122; la
+página de la cuenta, 239 de 239; lo que pide Google Play, 270 de 270; el aviso de instalar, 79 de 79; el estado de los
+lugares, 29 de 29; el cielo, 314 de 314; el perfil, 155; «Su cuerpo», 879; el entrenador, 89; la isla en 3D, 57; las
+emergencias, 305 y 42; «Antes de salir» y «Mi coche», 250; el «Pase de viaje», 475 de 475; los tours de Jérôme, en los
+once idiomas y en cuatro tamaños; y `app/www/`, 260 ficheros (uno más: el de los horarios). Después, encima del `main`
+de las 12:04 UTC (tres commits de los robots: las alertas, los avisos de AEMET y los terremotos), los controles de los
+ficheros de los robots y de la app, en verde, con el cielo entero: 314 de 314.
+
+**Lo que queda.** Tres preguntas para Jérôme, cada una con su recomendación en la nota: las frecuencias del panel de
+36 de las 45 líneas no son las de TITSA; dónde no recoge o no deja la guagua, que dice la web de TITSA y el GTFS no
+trae (la 348 no recoge en Aguamansa hacia el Puerto de la Cruz, y la tarjeta ofrecería subir ahí); y 32 líneas con
+frecuencia en el panel que salen 16 veces o menos al día.
+
 ## La política de privacidad · lo que decía y lo que la app hace
 
 Decía dos cosas que no eran ciertas, en los diez idiomas:
