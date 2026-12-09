@@ -13595,6 +13595,104 @@ controles de los ficheros de los robots y de la app, en verde, con el cielo ente
 
 **Lo que queda.** Nada.
 
+## El mapa, bloque 6l: el yoga y el pilates del sur (nota 118)
+
+**De dónde sale.** Del bloque 6l del plan de «Su deporte» (otra conversación): la familia del 6k, «Yoga y pilates», en
+los trece municipios del sur, del oeste y del noroeste, con su regla: estudios donde quien está de paso puede pagar
+una clase suelta o de prueba sin hacerse socio, y que lo publica la web del propio estudio; dos fuentes; hasta tres
+por municipio; lo de Google, solo para elegir y para ver que siguen abiertos; y el punto, de OpenStreetMap, del
+fichero de centros deportivos del Cabildo o del marcador de Jérôme. Jérôme, el 7 de diciembre (hora canaria): hacia
+las 15:40, los cuatro que cumplían la regla, y Alma Zen con el punto del fichero del Cabildo; a las 19:37, sus
+marcadores de Abora Yoga y de Sala Nativa; y a las 23:23, de Pilates Tenerife (dentro del Tenerife Top Training, en
+Adeje), «No sale»: sin un punto suyo, fuera. En los otros once municipios no entra ninguno; por qué, estudio a
+estudio, en `VERIFICACION-6L.md` del zip de la nota.
+
+**Lo que entra.** Tres estudios en la capa 🧘 «Yoga y Pilates» del 6k, sin tocarla: en Arona (Los Cristianos), Abora
+Yoga Asociación y Alma Zen; en Granadilla de Abona (El Médano), Sala Nativa. Dos con el marcador de Jérôme y Alma Zen
+con el punto del fichero del Cabildo («Gimnasio El Almazen», en el 66 de la calle Noruega; su web da el 68: lo eligió
+Jérôme), cada uno con su web y una segunda fuente (yogaes.com, yogafinder.com, elmedanolive.com). Cada ficha dice qué
+se hace allí (los estilos de yoga, el pilates, el chi kung, las artes marciales de Alma Zen, las clases en inglés y en
+italiano de Abora, las esterillas de Sala Nativa) y el consejo del 6k, en los once idiomas. Sin precios ni horarios en
+las fichas: las tarifas que dicen que hay clase suelta están en `datos/verificado.json`, como fuente. De 1133 a 1136
+lugares (51 categorías y 99 con alias, como antes), con su zona (los tres, en el sur), las cifras de las tiendas, del
+README y de este fichero (6.493 filas de idioma con el 6l) y `REVISION-LUGARES.md` al día.
+
+**Puesto y comprobado aquí.** Los dos parches, con las sumas y el `patch-id` de la nota, con `git am`, tal cual,
+encima del `main` de hoy (el de la nota, `4440a245`, más las notas 119 a 121 y los commits de los robots). De los 21
+ficheros que tocan, 19 quedan byte a byte como dice la nota; los otros dos, `index.html` y este fichero, llevan además
+lo de las notas 119 a 121, y el cambio del 6l es el mismo (el mismo `patch-id`). Leídas las tres fichas en los once
+idiomas: dicen lo mismo que el castellano, de usted (en polaco, «Proszę zarezerwować…»; en rumano, «Rezervați…»; en
+búlgaro, «Запазете…»; en italiano, «Prenoti…»), con los pueblos como en el resto del mapa. Con las librerías de
+verdad: `informe_lugares.js --comprobar`, `REVISION-LUGARES.md` al día con 1136; `auditar_en_el_mar.py` y
+`auditar_ubicacion.py`, en verde.
+
+**Lo que queda.** Nada del 6l. Lo que sigue del plan, el 6m (el resto de interior, por familias), lo elige Jérôme.
+
+## La política de privacidad: Resend, que manda los correos de la cuenta (nota 115)
+
+**De dónde sale.** Desde el 6 de diciembre, los correos de la cuenta (el de confirmarla al crearla y el de poner una
+contraseña nueva) salen por el SMTP propio de Supabase, que es Resend, desde `no-reply@auth.tenerifego.app`, y la
+política no lo nombraba. Jérôme pidió el bloque ese día («Si prepáralo»), y el 8 de diciembre mandó el zip para
+ponerlo.
+
+**Lo que entra.** Una fila en «Terceros que reciben datos», detrás de la de Supabase, en los once idiomas, con el
+enlace a la política de Resend: qué correos manda; que no recibe la dirección IP de nadie (se los pasa Supabase, no la
+app: la frase de entrada dice que todos los servicios la reciben, y la fila dice que este no); y que guarda una copia
+de cada correo 30 días en Estados Unidos, con las garantías del Marco de Privacidad de Datos UE-EE. UU. y de las
+cláusulas contractuales tipo, con el nombre oficial de cada idioma de la UE (en chino, la forma corriente). Pasa por
+`tools/generar_privacidad.py` (`index.html` y `privacidad.html`), con su fuente del rumano, y con una fila en
+«Servicios externos» del README: para qué es, dónde está la clave, sus límites y qué pasa si falla. Las cifras de
+«Idiomas» de este fichero, rehechas aquí: el segundo parche de la nota ya no entraba, porque `main` trae las filas de
+las notas 113, 116 y 118 (61 tablas, 4.027 filas y 6.494).
+
+**Lo que dice la fila, mirado en la fuente.** En las páginas de Resend, leídas el 8 de diciembre: los correos y sus
+registros se guardan 30 días en los planes Free, Pro y Scale («email and log data is retained for 30 days»); los datos
+se guardan en Estados Unidos («Resend stores customer data in the United States»), y la región que se elige al añadir
+el dominio (aquí, Irlanda) es desde dónde salen los correos, no dónde se guardan; Resend es encargado del tratamiento
+(«processor») de esos datos; las transferencias fuera del EEE van con las cláusulas contractuales tipo, dentro de su
+acuerdo de encargo, y no dependen de la certificación del Marco, en la que Resend se declara certificada. Y en la app:
+quien manda los correos es Supabase; la app no habla con Resend.
+
+**Puesto y comprobado aquí.** El primer parche, con su suma y su `patch-id`, con `git am`, encima del 6l; leída la
+fila en los once idiomas: dice lo mismo que el castellano, con el trato de la política de cada idioma (de usted; en
+polaco, impersonal, «adres IP urządzenia»; en rumano, «dumneavoastră», con «ș» y «ț» de coma). Pasadas solas sobre la
+tanda: `generar_privacidad.py --comprobar`, al día (62 claves en once idiomas); `generar_borrar_cuenta.py` y
+`generar_404.py`, al día; `auditar_fuente_ro.py`, el rumano casa con su fuente; `auditar_web.js`, 61 tablas y 4.027
+filas, con 210 nodos de `data-tx` (uno más, el de la fila) y ningún huérfano; el barrido de idiomas, 6.494 filas
+completas en búlgaro, polaco y rumano; `auditar_registro.js`, en verde; y lo que pide Google Play, 270 de 270, «He
+olvidado mi contraseña», 122 de 122, la contraseña, 21 de 21, y la página de la cuenta, 239 de 239.
+
+**Visto de paso: el correo de «He olvidado mi contraseña», en Spam.** El del 7 de diciembre a las 23:32 UTC llegó a la
+carpeta de Spam de Gmail: Jérôme lo encontró allí el 8 (ahora está en Recibidos). Sus cabeceras dicen que la
+autenticación está bien: DKIM «pass» (con la firma de `auth.tenerifego.app`), SPF «pass» y DMARC «pass». Lo que la
+guía de Supabase («Send emails with custom SMTP») propone además, y está por hacer: un dominio propio para Supabase,
+porque el enlace del correo lleva a `supabase.co`, que comparten todos los proyectos, y eso hace más probable que se
+tome por spam por la mala reputación de otro proyecto; y plantillas cortas, con la marca y sin publicidad. Las dos son
+del panel de Supabase.
+
+**La auditoría entera de esta tanda** (las notas 118 y 115 y las cifras de «Idiomas», encima del `main` de las 19:36
+UTC del 8 de diciembre, el árbol `7846efeb`), de 20:28 a 00:49 UTC, en dos partes: la máquina se reinició a las 00:29,
+en la sección de la isla en 3D, y lo que faltaba, de esa sección al final, se pasó entero otra vez sobre el mismo
+árbol, de 00:30 a 00:49. Todo en verde, sin un rojo, y el árbol, sin cambios al acabar. Lo que mira: 1136 lugares, 99
+con alias; preguntados al asistente en los once idiomas, los 1136 por su nombre entero y las 51 categorías por su
+rótulo; 199 pantallas y fichas por idioma, y ningún texto sin traducir; 1.139 etiquetas distintas; 161.817 textos
+leídos en el registro; 2.351 nombres propios en cirílico y ninguna variante sospechosa; los idiomas, 61 tablas y 4.027
+filas, y el barrido, 6.494 filas completas en búlgaro, polaco y rumano (con lo que dice este fichero); la seguridad y
+la codificación, 75 comprobaciones, y la CSP, 80; «He olvidado mi contraseña», 122 de 122; la página de la cuenta, 239
+de 239; la contraseña al crear la cuenta, 21; lo que pide Google Play, 270 de 270; el service worker, 149; el globo
+del borde, 83, y el globo en su idioma, 30 de 30; «Organice su día», 686 de 686, y sus botones, 76 de 76; las guaguas,
+20 de 20; las rutas, 107 de 107; la dirección de «A→B», 155 de 155; los avisos de AEMET, 32 de 32 y 200 de 200; el
+aviso de instalar, 79 de 79; el estado de los lugares, 29 de 29; el cielo, 314 de 314; el perfil, 155; «Su cuerpo»,
+879; el entrenador, 89; la isla en 3D, 57; las emergencias, 305 y 42; «Antes de salir» y «Mi coche», 250; el «Pase de
+viaje», 475 de 475; los tours de Jérôme, en los once idiomas y en cuatro tamaños; y `app/www/`, 259 ficheros. Después,
+encima del `main` de las 23:44 UTC (cinco commits de los robots: los avisos de AEMET, las alertas, los terremotos y el
+boletín de INVOLCAN), los controles de los ficheros de los robots y de la app, en verde, con el cielo entero: 314 de
+314.
+
+**Lo que queda.** Si Jérôme quiere: las plantillas de los correos (en el idioma que se elija) y el dominio propio de
+Supabase. Y lo que la nota vio de paso: la política no tiene un apartado de transferencias fuera de la UE (con Resend
+se dice en su fila); y si el correo no sale, crear la cuenta da el error genérico.
+
 ## La política de privacidad · lo que decía y lo que la app hace
 
 Decía dos cosas que no eran ciertas, en los diez idiomas:
