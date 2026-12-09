@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-/* Los 7 controles de la seccion 6 del documento de reconstruccion.
+/* Los 7 controles de la seccion 6 del documento de reconstruccion (y el 8, y el 9 de la nota 124).
  * Se lanza tras cada fase. Sale con codigo 1 si falla alguno.
  *
  *     node tools/verificar_red.js
@@ -267,6 +267,32 @@ const juntos = q => {
 
 ok('8 · ids de parada unicos', dupId.length === 0,
    dupId.length ? dupId.slice(0, 4).join(' | ') : todas.length + ' paradas, 0 repetidos');
+
+/* 9 · restricciones (nota 124, 9 de diciembre de 2026): donde la guagua no recoge o no deja, de la web de TITSA (el
+   GTFS no lo trae). Cada tramo: sentido 1 o -1, «subir» o «bajar», desde y hasta dentro del recorrido y en su
+   sentido, y que sean las paradas de sus claves (si el recorrido cambia, los indices ya no valen); y su cita, de la
+   web de esa linea. Lo usa el planificador (busNoPara, en index.html). */
+const malR = [];
+let tramosR = 0;
+const conR = LINES.filter(l => l.restricciones !== undefined);
+for (const l of conR) {
+  if (!Array.isArray(l.restricciones) || !l.restricciones.length) { malR.push(l.id + ': restricciones vacias o no es una lista'); continue; }
+  const claves = (l.paradas || []).map(p => (typeof p === 'string' ? p : p.stopId));
+  for (const x of l.restricciones) {
+    tramosR++;
+    const n = claves.length;
+    const bien = (x.sentido === 1 || x.sentido === -1) && (x.no === 'subir' || x.no === 'bajar')
+      && Number.isInteger(x.desde) && Number.isInteger(x.hasta) && x.desde >= 0 && x.hasta >= 0 && x.desde < n && x.hasta < n
+      && (x.hasta - x.desde) * x.sentido >= 0;
+    if (!bien) { malR.push(l.id + ': ' + JSON.stringify(x).slice(0, 120)); continue; }
+    if (!Array.isArray(x.claves) || claves[x.desde] !== x.claves[0] || claves[x.hasta] !== x.claves[1])
+      malR.push(l.id + ': ' + x.desde + '-' + x.hasta + ' son ' + claves[x.desde] + '-' + claves[x.hasta] + ', y dice ' + JSON.stringify(x.claves));
+    if (typeof x.fuente !== 'string' || x.fuente.indexOf('titsa.com, línea ' + l.numero + ' (') !== 0 || !/«[^»]{20,}»/.test(x.fuente))
+      malR.push(l.id + ': sin su cita de la web de TITSA');
+  }
+}
+ok('9 · donde no recoge o no deja', malR.length === 0,
+   malR.length ? malR.slice(0, 4).join(' | ') : conR.length + ' lineas, ' + tramosR + ' tramos: en su recorrido, en su sentido y con su cita');
 
 // resumen
 console.log('\n  lineas %d · paradas %d%s',

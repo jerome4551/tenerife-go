@@ -8,7 +8,8 @@
 #
 # NO SE QUEDA MUDO, como el vigia: el programa siempre deja su informe y su nivel; si se cae sin dejarlos, este flujo lo
 # cuenta como alarma. Con alarma o aviso abre una incidencia (o comenta la abierta); con alarma, ademas, sale en rojo.
-# Aviso: el horario completo se acaba en menos de una semana, o una linea se queda sin horario. Alarma: no se pudo bajar
+# Aviso: el horario completo se acaba en menos de una semana, una linea se queda sin horario, o lo que dice la
+# frecuencia de una linea en el panel ya no es lo del horario nuevo (nota 124). Alarma: no se pudo bajar
 # o leer el GTFS, el horario completo ya se acabo, o el fichero nuevo perderia lineas o la mitad de los viajes; con
 # alarma no se escribe nada y la app sigue con el fichero de antes.
 #

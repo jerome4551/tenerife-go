@@ -34,9 +34,9 @@
   {
    "tabla": "TITSA_LINES",
    "clave": "nota",
-   "es": "De lunes a viernes circula de 06:10 a 19:50, con una expedición extra a las 21:00 solo en días lectivos. Sábados, domingos y festivos hay una única salida, a las 08:15. Va por la carretera vieja, no por la autopista.",
+   "es": "Pocas salidas al día, y menos los sábados, domingos y festivos (según el horario de TITSA). Va por la carretera vieja, no por la autopista.",
    "forma": "texto",
-   "ro": "De luni până vineri circulă între 06:10 și 19:50, cu o cursă suplimentară la ora 21:00 doar în zilele de școală. Sâmbăta, duminica și în zilele de sărbătoare există o singură plecare, la ora 08:15. Merge pe drumul vechi, nu pe autostradă."
+   "ro": "Puține plecări pe zi, și mai puține sâmbăta, duminica și în zilele de sărbătoare (conform orarului TITSA). Merge pe drumul vechi, nu pe autostradă."
   }
  ]
 }

@@ -37,8 +37,10 @@ Uso:
   python3 tools/gtfs_horarios.py --probar             sus controles, sin red
 
 El nivel: «en-orden»; «aviso» si el horario completo se acaba en menos de 7 dias, si una linea de pocas salidas se
-queda sin horario o si una hora que dice la frecuencia de una linea en datos/titsa.js («09:30 · vuelta 16:00») ya no es
-la salida de ningun viaje suyo (esa frase no la cambia el robot: hay que cambiarla a mano); «alarma» si no se pudo bajar o leer el GTFS, si el horario completo ya se acabo, o si el fichero nuevo
+queda sin horario, si una hora que dice la frecuencia de una linea en datos/titsa.js («09:30 · vuelta 16:00») ya no es
+la salida de ningun viaje suyo, o si una frecuencia de salidas al dia («L-S, 3-11 salidas/día», nota 124) ya no es la
+que da el horario nuevo: otros dias, o un numero que no se toca con el de ahora (esas frases no las cambia el robot:
+hay que cambiarlas a mano, en los once idiomas); «alarma» si no se pudo bajar o leer el GTFS, si el horario completo ya se acabo, o si el fichero nuevo
 perderia mas de 2 lineas o la mitad de los viajes del de ahora. Con alarma no se escribe nada (salvo con --forzar) y
 sale 1; ABORTADO (el ZIP sin sus ficheros, datos/titsa.js que no se lee entero, ninguna linea) es alarma y sale 2.
 """
@@ -384,7 +386,8 @@ def calcular(datos):
         'sin_horario': sin,
     }
     texto = json.dumps(salida, ensure_ascii=False, separators=(',', ':'), sort_keys=True) + '\n'
-    return {'salida': salida, 'texto': texto, 'g': g, 'informe': informe, 'hc': hc}
+    return {'salida': salida, 'texto': texto, 'g': g, 'informe': informe, 'hc': hc,
+            'festivos': festivos(g['viajes_dia'], desde, hasta)}
 
 
 def informe_lineas(r):
@@ -440,9 +443,74 @@ def horas_sin_salida(salida, fijas):
     return out
 
 
-def juzgar(salida, viejo, hoy, fijas=None):
+# La frecuencia de las lineas de pocas salidas en el panel (nota 124, 9 de diciembre de 2026; Jerome: «Si a los 3»):
+# «[dias, ]N salidas/día», «A-B salidas/día» o «1 salida/día». Por cada dia del horario completo y cada sentido en que
+# sale, sus salidas: de la que menos a la que mas. Los dias, delante: «L-V, » si no sale sabados ni domingos ni
+# festivos, «L-S, » si no sale domingos ni festivos, «S-D y festivos, » si no sale de lunes a viernes, nada si sale
+# todos. Un festivo es un dia de lunes a viernes con menos de tres cuartos de los viajes de toda la red de la mediana
+# de los laborables (el 8 de diciembre de 2026, 4.322; la mediana, 6.204): cuenta como domingo.
+FRASE_SALIDAS = re.compile(r'(L-V, |L-S, |S-D y festivos, )?(\d+)(?:-(\d+))? salidas?/día')
+DIAS_DE = {'LSD': '', 'L': 'L-V, ', 'LS': 'L-S, ', 'SD': 'S-D y festivos, '}
+
+
+def festivos(viajes_dia, desde, hasta):
+    """Los dias de lunes a viernes de desde a hasta con menos de 3/4 de los viajes de la mediana de los laborables."""
+    dias = [desde + dt.timedelta(days=k) for k in range((hasta - desde).days + 1)]
+    lab = sorted(viajes_dia.get(d, 0) for d in dias if d.weekday() < 5)
+    if not lab:
+        return set()
+    med = lab[len(lab) // 2]
+    return {d for d in dias if d.weekday() < 5 and viajes_dia.get(d, 0) < 0.75 * med}
+
+
+def regla_salidas(salida, lid, fest):
+    """La frecuencia de la linea con la regla de la nota 124: (dias, la que menos, la que mas). dias es «L», «LS», «SD»,
+    «LSD» u otra combinacion; None si la linea no tiene viajes en el fichero."""
+    desde = dt.date.fromisoformat(salida['desde'])
+    n = (dt.date.fromisoformat(salida['hasta']) - desde).days + 1
+    cuenta = defaultdict(int)
+    for s, sid, i0, cad in salida['lineas'].get(lid, []):
+        m = salida['servicios'][sid]
+        for k in range(n):
+            if m[k] == '1':
+                cuenta[(k, s)] += 1
+    if not cuenta:
+        return None
+    def cat(k):
+        d = desde + dt.timedelta(days=k)
+        return 'D' if d.weekday() == 6 or d in fest else ('S' if d.weekday() == 5 else 'L')
+    vistos = {cat(k) for k, s in cuenta}
+    return ''.join(x for x in 'LSD' if x in vistos), min(cuenta.values()), max(cuenta.values())
+
+
+def frase_salidas(dias, a, b):
+    """La frase de la regla: «L-S, 3-11 salidas/día»; con unos dias que no tienen frase, se dicen («(dias L, D) …»)."""
+    n = '1 salida/día' if a == b == 1 else ('%d salidas/día' % a if a == b else '%d-%d salidas/día' % (a, b))
+    return DIAS_DE[dias] + n if dias in DIAS_DE else '(días %s) %s' % (', '.join(dias), n)
+
+
+def salidas_que_no_casan(salida, fijas, fest):
+    """Las lineas de pocas salidas cuya frecuencia de datos/titsa.js es de salidas al dia y no casa con el horario nuevo:
+    otros dias, o un numero que no se toca con el de ahora («6 salidas/día» y ahora 2-3; «6» y ahora 5-7 si casa).
+    [(linea, la frase de ahora)]."""
+    out = []
+    for l in fijas or []:
+        m = FRASE_SALIDAS.fullmatch(l.get('frecuencia') or '')
+        r = regla_salidas(salida, l['id'], fest) if m else None
+        if not r:
+            continue
+        dias, a, b = r
+        a_t = int(m.group(2))
+        b_t = int(m.group(3) or a_t)
+        if DIAS_DE.get(dias) != (m.group(1) or '') or b < a_t or a > b_t:
+            out.append((l, frase_salidas(dias, a, b)))
+    return out
+
+
+def juzgar(salida, viejo, hoy, fijas=None, fest=None):
     """(nivel, motivos): lo que el robot tiene que decir de este fichero. Con las lineas de pocas salidas de
-    datos/titsa.js (fijas), mira tambien las horas que dicen sus frecuencias."""
+    datos/titsa.js (fijas), mira tambien lo que dicen sus frecuencias: las horas, y las salidas al dia (con fest, los
+    festivos del horario, que cuentan como domingo)."""
     alarma, aviso = [], []
     hasta = dt.date.fromisoformat(salida['hasta'])
     quedan = (hasta - hoy).days
@@ -456,6 +524,10 @@ def juzgar(salida, viejo, hoy, fijas=None):
         aviso.append('La frecuencia de la %s en datos/titsa.js dice «%s», y en el horario nuevo de TITSA %s ya no %s la salida '
                      'de ningún viaje suyo: hay que cambiarla a mano (la enseña el panel de guaguas, y la app fuera de las '
                      'fechas del fichero).' % (l['numero'], l['frecuencia'], ', '.join(malas), 'es' if len(malas) == 1 else 'son'))
+    for l, ahora in salidas_que_no_casan(salida, fijas, fest or set()):
+        aviso.append('La frecuencia de la %s en datos/titsa.js dice «%s», y el horario nuevo de TITSA (del %s al %s) da «%s»: '
+                     'hay que cambiarla a mano, con su fila de FREQ_I18N en los once idiomas si es una frase nueva (la enseña '
+                     'el panel de guaguas).' % (l['numero'], l['frecuencia'], salida['desde'], salida['hasta'], ahora))
     if viejo:
         lv, ln = len(viejo.get('lineas') or {}), len(salida['lineas'])
         vv, vn = n_viajes(viejo), n_viajes(salida)
@@ -505,12 +577,14 @@ def ejecutar(a, bajar_fn=bajar_gtfs, hoy=None, salida_ruta=SALIDA):
         for x in informe_lineas(r):
             print(x)
         viejo = leer_actual(salida_ruta)
-        nivel, motivos = juzgar(r['salida'], viejo, hoy, r['g']['fijas'])
+        print('festivos (cuentan como domingo): ' + (', '.join(d.isoformat() for d in sorted(r['festivos'])) or 'ninguno'))
+        nivel, motivos = juzgar(r['salida'], viejo, hoy, r['g']['fijas'], r['festivos'])
         s = r['salida']
         md = ['# %s (%s)' % (TITULO_INCIDENCIA, nivel), '',
               '- GTFS de TITSA: sha256 `%s`, %d bytes, ficheros del %s.' % (s['fuente']['sha256'], s['fuente']['bytes'], s['fuente']['fecha_del_zip']),
               '- Horario completo: del %s al %s (hoy es %s).' % (s['desde'], s['hasta'], hoy),
-              '- Líneas de pocas salidas: %d; con horario, %d; viajes, %d.' % (len(r['g']['fijas']), len(s['lineas']), n_viajes(s))]
+              '- Líneas de pocas salidas: %d; con horario, %d; viajes, %d.' % (len(r['g']['fijas']), len(s['lineas']), n_viajes(s)),
+              '- Festivos (cuentan como domingo): %s.' % (', '.join(d.isoformat() for d in sorted(r['festivos'])) or 'ninguno')]
         if motivos:
             md += ['', 'Lo que hay que mirar:', ''] + ['- ' + m for m in motivos]
         md += ['', 'Lo hace tools/gtfs_horarios.py (nota 122).']
@@ -620,6 +694,41 @@ def probar():
     n, m = juzgar(s2, None, dt.date(2099, 1, 5), [dict(L['bus-348'], frecuencia='09:45 · vuelta 16:00')])
     ok(n == 'aviso' and any('348' in x and '09:45' in x and '16:00' not in x.split('TITSA')[-1] for x in m),
        'una frecuencia con una hora que ya no es una salida («09:45 · vuelta 16:00»): aviso, con la línea y esa hora')
+    # las frecuencias de salidas al dia (nota 124): del 5 (lunes) al 18 de enero de 2099, con el miercoles 7 festivo
+    lun = dt.date(2099, 1, 5)
+    vd = {lun + dt.timedelta(days=k): (4000 if (lun + dt.timedelta(days=k)).weekday() >= 5 else 6000) for k in range(14)}
+    ok(festivos(vd, lun, lun + dt.timedelta(days=13)) == set(), 'sin un laborable con pocos viajes, ningún festivo')
+    vd[lun + dt.timedelta(days=2)] = 4300
+    vd[lun + dt.timedelta(days=3)] = 4800
+    fest = festivos(vd, lun, lun + dt.timedelta(days=13))
+    ok(fest == {lun + dt.timedelta(days=2)}, 'el miércoles con 4.300 viajes es festivo (menos de 3/4 de 6.000); el jueves con 4.800, no')
+    mascara = lambda f: ''.join('1' if f(lun + dt.timedelta(days=k)) else '0' for k in range(14))
+    serv = {'lv': mascara(lambda d: d.weekday() < 5 and d not in fest), 'ls': mascara(lambda d: d.weekday() < 6 and d not in fest),
+            'sd': mascara(lambda d: d.weekday() >= 5 or d in fest), 'to': mascara(lambda d: True), 'sa': mascara(lambda d: d.weekday() == 5)}
+    def sal(*viajes):   # viajes: (sentido, servicio, cuantos)
+        return {'desde': lun.isoformat(), 'hasta': (lun + dt.timedelta(days=13)).isoformat(), 'servicios': serv,
+                'sin_horario': {}, 'lineas': {'bus-X': [[s, sid, 0, '600'] for s, sid, c in viajes for _ in range(c)]}}
+    def linea(f):
+        return [{'id': 'bus-X', 'numero': 'X', 'frecuencia': f}]
+    def aviso_de(f, *viajes):
+        return salidas_que_no_casan(sal(*viajes), linea(f), fest)
+    ok(regla_salidas(sal((1, 'lv', 3), (-1, 'lv', 3)), 'bus-X', fest) == ('L', 3, 3) and not aviso_de('L-V, 3 salidas/día', (1, 'lv', 3), (-1, 'lv', 3)),
+       '«L-V, 3 salidas/día» y sale 3 veces cada laborable en cada sentido: sin aviso')
+    x = aviso_de('L-V, 3 salidas/día', (1, 'ls', 3))
+    ok(len(x) == 1 and x[0][1] == 'L-S, 3 salidas/día', '… y si ahora sale también los sábados: aviso, con la frase de ahora (%s)' % (x and x[0][1]))
+    ok(not aviso_de('6 salidas/día', (1, 'to', 5), (-1, 'to', 7)), '«6 salidas/día» y ahora de 5 a 7: se tocan, sin aviso')
+    x = aviso_de('6 salidas/día', (1, 'to', 2), (-1, 'to', 3))
+    ok(len(x) == 1 and x[0][1] == '2-3 salidas/día', '«6 salidas/día» y ahora de 2 a 3: aviso (%s)' % (x and x[0][1]))
+    ok(not aviso_de('S-D y festivos, 5 salidas/día', (1, 'sd', 5)), '«S-D y festivos»: sale sábados, domingos y el festivo, sin aviso')
+    x = aviso_de('S-D y festivos, 5 salidas/día', (1, 'sa', 5))
+    ok(len(x) == 1 and x[0][1] == '(días S) 5 salidas/día', 'y si ahora solo sale los sábados: aviso, con los días (%s)' % (x and x[0][1]))
+    x = aviso_de('L-V, 1 salida/día', (1, 'lv', 1), (1, 'sd', 1))
+    ok(len(x) == 1 and x[0][1] == '1 salida/día', '«L-V, 1 salida/día» y ahora sale todos los días: aviso, «1 salida/día»')
+    ok(not aviso_de('09:30 · vuelta 16:00', (1, 'to', 1)) and not aviso_de('Madrugada', (1, 'to', 1)) and not aviso_de('L-V, 3 salidas/día'),
+       'una frecuencia que no es de salidas al día, o una línea sin viajes: no la mira')
+    n, m = juzgar(sal((1, 'to', 2)), None, lun, linea('6 salidas/día'), fest)
+    ok(n == 'aviso' and any('«6 salidas/día»' in y and '«2 salidas/día»' in y and 'FREQ_I18N' in y for y in m),
+       'juzgar: aviso con la línea, la frase de antes y la de ahora')
     viejo = {'lineas': {'bus-%d' % k: [[1, '0', 0, '600']] * 10 for k in range(45)}}
     n, m = juzgar(s2, viejo, dt.date(2099, 1, 5))
     ok(n == 'alarma' and any('No se escribe' in x for x in m), 'un fichero nuevo que pierde líneas y viajes: alarma')

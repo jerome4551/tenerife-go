@@ -531,6 +531,41 @@ debe('idiomas declarados', sop.length + ' · a medias ' + incompl.length + ' · 
        Object.keys(filas).length > 0 && sinFila.length === 0);
   debe('filas de FREQ_I18N sin algun idioma de la app', faltan.length ? faltan.length + ': ' + faltan.slice(0, 3).join(', ') + '…' : 0,
        Object.keys(filas).length > 0 && faltan.length === 0);
+  /* Nota 124: las filas de salidas al dia («[dias, ]N salidas/día», «A-B salidas/día», «1 salida/día») van con una
+     forma en cada idioma; se rehace cada una y se compara. El polaco, «kurs» con 1, «kursy» si la ultima cifra acaba
+     en 2, 3 o 4 (no 12-14), y si no «kursów»; el rumano, con «de» desde el 20 (no 101-119…), como en «limbi». */
+  {
+    const PRE = { '': {}, 'L-V, ': { en: 'Mon-Fri, ', fr: 'Lun-Ven, ', de: 'Mo-Fr, ', it: 'Lun-Ven, ', nl: 'Ma-Vr, ', zh: '周一至周五，', zht: '週一至週五，', bg: 'Пон-Пет, ', pl: 'Pn-Pt, ', ro: 'L-V, ' },
+      'L-S, ': { en: 'Mon-Sat, ', fr: 'Lun-Sam, ', de: 'Mo-Sa, ', it: 'Lun-Sab, ', nl: 'Ma-Za, ', zh: '周一至周六，', zht: '週一至週六，', bg: 'Пон-Съб, ', pl: 'Pn-Sb, ', ro: 'L-S, ' },
+      'S-D y festivos, ': { en: 'Sat-Sun & holidays, ', fr: 'Sam-Dim et jours fériés, ', de: 'Sa-So und Feiertage, ', it: 'Sab-Dom e festivi, ', nl: 'Za-Zo en feestdagen, ',
+        zh: '周六、周日及节假日，', zht: '週六、週日及節假日，', bg: 'Съб-Нед и празници, ', pl: 'Sb-Nd i święta, ', ro: 'S-D și sărbători legale, ' } };
+    const forma = (pre, a, b) => {
+      const x = a + (b ? '-' + b : ''), n = Number(b || a), uno = n === 1 && !b;
+      const pl = uno ? 'kurs' : (n % 10 >= 2 && n % 10 <= 4 && !(n % 100 >= 12 && n % 100 <= 14) ? 'kursy' : 'kursów');
+      const ro = uno ? '1 plecare/zi' : x + (n >= 20 && !(n % 100 >= 1 && n % 100 <= 19) ? ' de' : '') + ' plecări/zi';
+      const c = { en: x + (uno ? ' departure/day' : ' departures/day'), fr: x + (uno ? ' départ/jour' : ' départs/jour'), de: x + (uno ? ' Fahrt/Tag' : ' Fahrten/Tag'),
+        it: x + (uno ? ' corsa/giorno' : ' corse/giorno'), nl: x + (uno ? ' rit/dag' : ' ritten/dag'), zh: x + '班/天', zht: x + '班/天',
+        bg: x + (uno ? ' курс/ден' : ' курса/ден'), pl: x + ' ' + pl + '/dzień', ro };
+      const o = {}; for (const l of Object.keys(c)) o[l] = (PRE[pre][l] || '') + c[l];
+      return o;
+    };
+    const textos = {};
+    for (const m of html.slice(ini, fin).matchAll(/^\s*'([^'\n]+)'\s*:\s*\{(.*)\},?\s*$/gm)) {
+      textos[m[1]] = {};
+      for (const y of m[2].matchAll(/(?:^|[{,])\s*([a-z]{2,3})\s*:\s*'((?:[^'\\]|\\.)*)'/g)) textos[m[1]][y[1]] = y[2];
+    }
+    let vistas = 0;
+    const malas = [];
+    for (const [es, tr] of Object.entries(textos)) {
+      const m = es.match(/^(L-V, |L-S, |S-D y festivos, )?(\d+)(?:-(\d+))? salidas?\/día$/);
+      if (!m) continue;
+      vistas++;
+      const bien = forma(m[1] || '', m[2], m[3]);
+      for (const l of Object.keys(bien)) if (tr[l] !== bien[l]) malas.push(l + ' «' + es + '»: «' + tr[l] + '», y es «' + bien[l] + '»');
+    }
+    debe('filas de salidas al día con su forma en cada idioma', malas.length ? malas.length + ': ' + malas.slice(0, 2).join(' | ') : vistas + ' filas',
+         vistas > 0 && malas.length === 0);
+  }
 }
 /* la cifra va pegada a la palabra "idioma/lengua" en los nueve idiomas, y en
    rumano, «limbi», con su «de» desde el 20 («11 limbi», «20 de limbi»; el

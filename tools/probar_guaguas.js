@@ -18,6 +18,10 @@
  *   · un tramo en guagua de «Organice su día» no decía dónde subir, cambiar ni bajar (sección 11);
  *   · las 45 líneas de pocas salidas esperaban «la media» (hasta 60 min) y no la salida de verdad, y no decían a qué
  *     hora pasaban (sección 12, con datos/titsa-horarios.json, del GTFS de TITSA; las demás secciones, sin él).
+ * Y lo que decidió Jerome de la 122 (nota 124, 9 de diciembre de 2026):
+ *   · 30 líneas más con salidas de verdad: las de frecuencia que salen pocas veces (sección 12, ahora 75);
+ *   · A→B ofrecía subir en Aguamansa a la 348 que baja al Puerto, y no para: donde no recoge o no deja (sección 13);
+ *   · la tarjeta sin guagua decía «Sin conexión», que se lee como sin internet: «Sin guagua» (sección 13).
  *
  * QUE MIRA: eso, sección a sección, en los once idiomas donde hay texto, y que no haya errores de página.
  *
@@ -477,7 +481,7 @@ async function seccion(t, fn) {
 
 
   /* Nota 122 (lo que decidió Jerome de la 121), 2: «verifica los horarios exacto para estar preciso». Las 45 líneas de
-     pocas salidas, con las salidas de verdad de datos/titsa-horarios.json (del GTFS de TITSA). En su propia página, con
+     pocas salidas (75 desde la nota 124), con las salidas de verdad de datos/titsa-horarios.json (del GTFS de TITSA). En su propia página, con
      el fichero; las otras secciones van sin él, como sin conexión, que es lo de antes. El día, un miércoles de dentro de
      las fechas del fichero (lo rehace un robot: las cuentas salen del fichero, no van escritas aquí), y la hora, la de
      cada caso. */
@@ -571,7 +575,7 @@ async function seccion(t, fn) {
         }
         return best;
       };
-      // d) las 45, en tramos de verdad (de la primera a la última parada de un viaje de cada sentido, y uno de en medio),
+      // d) las 75, en tramos de verdad (de la primera a la última parada de un viaje de cada sentido, y uno de en medio),
       //    a nueve horas del día, contra la referencia
       let comparados = 0;
       const malos = [];
@@ -604,6 +608,35 @@ async function seccion(t, fn) {
       const nada = unSentido ? busSalida(unSentido, unSentido.paradas.length - 1, 0, false, 600, horariosHoy()) : null;
       out.casos.unSentido = unSentido && unSentido.id;
       if (!nada || nada.cubre !== false) mal('lineas', 'una línea que solo va en un sentido, al revés: ningún viaje (cubre false)', { linea: unSentido && unSentido.id, nada });
+      // d2) las vueltas de las circulares con horario (nota 124): no se sube en la última parada, que es la primera (era
+      //     subir a la guagua que acaba allí su recorrido), y la vuelta sigue como mucho BUS_PLAN.ESPERA_MAX_MIN después de
+      //     llegar a la cabecera. Con la 122, el miércoles 9 a las 18:00, la 021 subía en Tacoronte a la que llega a las
+      //     20:38, para seguir al día siguiente.
+      const vueltasMal = [];
+      let vueltas = 0;
+      for (const lineId of conHorario) {
+        const line = TITSA_LINES.find(l => l.id === lineId);
+        if (!busEsCircular(line)) continue;
+        const ult = line.paradas.length - 1;
+        if (busTramoHasta(line, ult, [1], true) !== null || busTramoDesde(line, [ult], 1, true) !== null) vueltasMal.push(lineId + ': sube en la última parada');
+        for (let iA = 2; iA < ult; iA++) for (const iB of new Set([1, Math.floor(iA / 2)])) {
+          if (iB >= iA) continue;
+          for (const t of [360, 600, 900, 1080, 1290]) {
+            window.horaCanaria = () => t;
+            const hoy = horariosHoy(), e = busSalida(line, iA, iB, true, t, hoy);
+            if (!e || !e.cubre || e.sale === null) continue;
+            vueltas++;
+            const tr = busTramoHorario(line, iA, iB, true, hoy);
+            let fin = null;
+            for (let d = -1; d <= 1; d++) for (const v of tr.desdeA) {
+              if (horariosVa(v, hoy.k0 + d) && horaDelViaje(v, iA) + 1440 * d === e.sale) { const f = horaDelViaje(v, ult) + 1440 * d; if (fin === null || f < fin) fin = f; }
+            }
+            if (fin === null || e.llega - fin > BUS_PLAN.ESPERA_MAX_MIN) vueltasMal.push({ lineId, iA, iB, t, sale: e.sale, fin, llega: e.llega });
+          }
+        }
+      }
+      out.casos.vueltas = vueltas;
+      if (vueltasMal.length || vueltas < 100) mal('vueltas', 'las vueltas de las circulares', vueltasMal.slice(0, 5));
 
       // e) el planificador, en los casos de la nota (los del Teide y uno de madrugada), a horas sacadas del fichero
       const punto = st => ({ lat: st.lat, lng: st.lng });
@@ -630,6 +663,11 @@ async function seccion(t, fn) {
       const c = plan(P[ultimo], P[0], HC), wc = ref('bus-348', ultimo, 0, HC);
       if (!wc || wc.sale - HC <= BUS_PLAN.ESPERA_MAX_MIN || c.direct || c.fueraDirectas[0] !== L348)
         mal('planificador', 'cuatro horas y media antes, la 348 fuera de horario', { direct: !!c.direct, fuera: c.fueraDirectas.map(l => l.id), ref: wc });
+      // … y si hay otro viaje (desde la nota 124, con la 343 con horario: por el sur y la 342), llega antes que la 348
+      const otroC = mejor(c);
+      out.casos.cuatroHorasAntes = { otro: otroC && { tipo: otroC.type, lineas: otroC.type === 'transfer' ? [otroC.line1.numero, otroC.line2.numero] : [otroC.line.numero],
+        llega: Math.round(HC + otroC.totalMin) }, la348: wc && { sale: wc.sale, llega: wc.llega } };
+      if (otroC && (!wc || HC + otroC.totalMin > wc.llega + 1e-9)) mal('planificador', 'cuatro horas y media antes, otro viaje que llega después que la 348', out.casos.cuatroHorasAntes);
       // del Parador al Puerto una hora antes de su vuelta (antes, con la ventana de 06:00 a 09:25, «fuera de horario»)
       const TD = ref('bus-348', 0, ultimo, 0), HD = TD ? TD.sale - 60 : 0;
       const d = TD && mejor(plan(P[0], P[ultimo], HD)), wd = TD && ref('bus-348', 0, ultimo, HD);
@@ -711,7 +749,9 @@ async function seccion(t, fn) {
         }
         det = await tarjeta(P[ultimo], P[0], HC);
         const linC = listado('bus-348', '348', ultimo, 0, HC, l);
-        if (!linC || det.textContent.indexOf(linC) < 0) malIdioma.push({ l, antes: det.textContent, lin: linC });
+        // con otro viaje que llega antes (nota 124), ese viaje; si no, la 348 fuera de horario con su salida de hoy
+        if (otroC ? (!det.querySelector('.leg') || (linC && det.textContent.indexOf(linC) >= 0)) : (!linC || det.textContent.indexOf(linC) < 0))
+          malIdioma.push({ l, antes: det.textContent, lin: linC, otro: out.casos.cuatroHorasAntes });
       }
       setLang('es');
       if (malIdioma.length) mal('tarjeta', 'la tarjeta en algún idioma', malIdioma.slice(0, 3));
@@ -787,16 +827,119 @@ async function seccion(t, fn) {
     const de = (...k) => r.mal.filter(x => k.some(c => x.startsWith(c + ': ')));
     ok(de('frecuencias').length === 0 && (r.casos.frecuenciasConHora || []).length >= 3,
       'las horas de las frecuencias del panel (' + (r.casos.frecuenciasConHora || []).join(' · ') + ') son salidas de cabecera del fichero', de('frecuencias'));
-    ok(de('lineas').length === 0 && r.casos.lineas && r.casos.lineas.fijas === 45 && r.casos.comparados > 400,
-      'las 45 líneas de pocas salidas, con sus salidas de verdad: la primera salida de cada tramo es la del fichero (' + (r.casos.comparados || 0) + ' casos), de madrugada también', de('lineas').length ? de('lineas') : r.casos.lineas);
+    ok(de('lineas').length === 0 && r.casos.lineas && r.casos.lineas.fijas === 75 && r.casos.comparados > 400,
+      'las 75 líneas de pocas salidas, con sus salidas de verdad: la primera salida de cada tramo es la del fichero (' + (r.casos.comparados || 0) + ' casos), de madrugada también', de('lineas').length ? de('lineas') : r.casos.lineas);
+    ok(de('vueltas').length === 0 && r.casos.vueltas >= 100,
+      'las vueltas de las circulares con horario (' + (r.casos.vueltas || 0) + '): no se sube en la última parada, y la vuelta sigue como mucho 4 horas después de llegar a la cabecera', de('vueltas'));
     ok(de('planificador').length === 0 && !!r.casos.puertoParadorAntes && !!r.casos.santaCruzParador0700,
-      'el planificador, a horas sacadas del fichero: la 348 del Puerto (espera hasta su salida), fuera de horario después y cuatro horas y media antes, su vuelta, la 342 por el Parador, la 975 pasada la medianoche y un transbordo con una línea con horario', de('planificador').length ? de('planificador') : r.casos);
+      'el planificador, a horas sacadas del fichero: la 348 del Puerto (espera hasta su salida), fuera de horario después y, cuatro horas y media antes, fuera de horario o un viaje que llega antes que ella, su vuelta, la 342 por el Parador, la 975 pasada la medianoche y un transbordo con una línea con horario', de('planificador').length ? de('planificador') : r.casos);
     ok(de('tarjeta').length === 0 && !!r.casos.tarjetaEs,
       'la tarjeta, en los once idiomas: «Según el horario de TITSA…» y, fuera de horario, las salidas con el nombre del día; sin «alternativa» que llega a la vez', de('tarjeta').length ? de('tarjeta') : r.casos.tarjetaEs);
     ok(de('otras').length === 0 && !!r.casos.otrasParadas,
       'de una línea con horario, también otras paradas suyas a pie: donde la más cercana lleva pocos viajes, se sube en otra, antes', de('otras').length ? de('otras') : r.casos.otrasParadas);
     ok(de('fechas', 'organiza').length === 0 && !!r.casos.organiza,
       'fuera de las fechas del fichero, lo de antes; y «Organice su día», igual con el fichero y sin él', de('fechas', 'organiza').length ? de('fechas', 'organiza') : { fuera: r.casos.fueraDeFechas, organiza: r.casos.organiza });
+  });
+
+  /* Nota 124 (lo que decidió Jerome de la 122, el 9 de diciembre de 2026: «Si a los 3 y cambia la frase sin conexión
+     recuerda en los 11 idiomas»). a) Donde la guagua no recoge o no deja, de la web de TITSA (el GTFS no lo trae):
+     line.restricciones, bien puestas, y el planificador no ofrece subir ni bajar ahí, en A→B ni en «Organice su día»
+     (todos los pares de paradas de esas líneas, contra una cuenta hecha aquí con sus datos). Sin ellas, A→B ofrecía
+     subir en Aguamansa a la 348 que baja al Puerto, que no para. b) La tarjeta sin guagua dice «Sin guagua», en los
+     once idiomas: decía «Sin conexión» (en inglés, «No connection»), que se lee como «sin internet». */
+  await seccion('13. Donde la guagua no recoge o no deja, y la tarjeta «Sin guagua»', async () => {
+    const r = await p.evaluate(async L => {
+      const out = { mal: [], casos: {} };
+      const mal = (clave, que, det) => out.mal.push(clave + ': ' + que + (det !== undefined ? ' — ' + JSON.stringify(det).slice(0, 400) : ''));
+      const LINEAS = ['bus-106', 'bus-325', 'bus-343', 'bus-348', 'bus-364', 'bus-611', 'bus-947'];
+      const conR = TITSA_LINES.filter(l => Array.isArray(l.restricciones));
+      out.casos.lineas = conR.map(l => l.numero + ' (' + l.restricciones.length + ')').sort();
+      if (JSON.stringify(conR.map(l => l.id).sort()) !== JSON.stringify(LINEAS)) mal('datos', 'las siete líneas con notas de TITSA', out.casos.lineas);
+      // a1) cada tramo: su sentido, «subir» o «bajar», índices del recorrido con sus claves, en su sentido, y su cita
+      for (const l of conR) for (const x of l.restricciones) {
+        const P = l.paradas, n = P.length;
+        const bien = (x.sentido === 1 || x.sentido === -1) && (x.no === 'subir' || x.no === 'bajar')
+          && Number.isInteger(x.desde) && Number.isInteger(x.hasta) && x.desde >= 0 && x.hasta >= 0 && x.desde < n && x.hasta < n
+          && (x.hasta - x.desde) * x.sentido >= 0 && Array.isArray(x.claves) && x.claves.length === 2
+          && P[x.desde].stopId === x.claves[0] && P[x.hasta].stopId === x.claves[1]
+          && typeof x.fuente === 'string' && x.fuente.indexOf('titsa.com, línea ' + l.numero + ' (') === 0 && /«[^»]{20,}»/.test(x.fuente);
+        if (!bien) mal('datos', l.id + ': un tramo mal puesto', x);
+      }
+      // a2) todos los pares de paradas de esas líneas: el tramo se puede hacer si y solo si ninguna restricción lo impide
+      //     (la cuenta de aquí, con los datos; la de la app, busTramoHasta y busTramoDesde)
+      const dentro = (x, k) => k >= Math.min(x.desde, x.hasta) && k <= Math.max(x.desde, x.hasta);
+      const impide = (l, i, j) => l.restricciones.some(x => x.sentido === (j > i ? 1 : -1) && ((x.no === 'subir' && dentro(x, i)) || (x.no === 'bajar' && dentro(x, j))));
+      let pares = 0, quitados = 0;
+      const malos = [];
+      for (const l of conR) {
+        if (busEsCircular(l)) { mal('datos', l.id + ' es circular: esta cuenta no vale para ella', l.id); continue; }
+        const n = l.paradas.length;
+        for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) {
+          if (i === j) continue;
+          pares++;
+          const no = impide(l, i, j);
+          if (no) quitados++;
+          const h = busTramoHasta(l, i, [j], false), d = busTramoDesde(l, [i], j, false);
+          if (!!h === no || !!d === no || (h && h.idx !== j) || (d && d.idx !== i)) malos.push({ l: l.id, i, j, no, h, d });
+        }
+      }
+      out.casos.pares = { pares, quitados };
+      if (malos.length || !quitados) mal('tramos', 'los tramos que se pueden hacer', malos.slice(0, 5));
+      // a3) de Aguamansa al Puerto de la Cruz, en A→B y en «Organice su día» (lo de la pregunta 2 de la nota 122: «Hoy la
+      //     tarjeta ofrecería subir en Aguamansa a la 348 de las 16:52 hacia el Puerto, y no paran»): sin sus
+      //     restricciones se sube a la 348 de Aguamansa para abajo; con ellas, no
+      const L348 = TITSA_LINES.find(l => l.id === 'bus-348'), P = L348.paradas;
+      const iAgu = P.findIndex(x => x.stopId === '4252'), iPto = P.length - 1;
+      const enP = st => P.findIndex(x => x.lat === st.lat && x.lng === st.lng);
+      const sube348 = pl => {   // los índices donde el plan sube a la 348, si la coge
+        const o = [];
+        for (const b of [pl.direct, pl.transfer]) {
+          if (!b) continue;
+          const tramos = b.type === 'transfer' ? [[b.line1, b.boardStop], [b.line2, b.transferStop]] : [[b.line, b.boardStop]];
+          for (const [ln, st] of tramos) if (ln === L348) o.push(enP(st));
+        }
+        return o;
+      };
+      const plan = () => findBestBusPlan(paradasPorLinea(P[iAgu].lat, P[iAgu].lng), paradasPorLinea(P[iPto].lat, P[iPto].lng), { cualquierHora: true });
+      const A = { id: 'p124-aguamansa', lat: P[iAgu].lat, lng: P[iAgu].lng }, B = { id: 'p124-puerto', lat: P[iPto].lat, lng: P[iPto].lng };
+      const bajada = new Set(P.slice(iAgu, iPto).map(x => x.nombre)), subida = new Set(P.slice(0, iAgu).map(x => x.nombre));
+      const dpSube = t => !!(t && t.lineas && t.lineas[0] === L348 && bajada.has(t.subir) && !subida.has(t.subir));
+      const guardadas = L348.restricciones;
+      L348.restricciones = undefined;
+      _dpTramos.clear();
+      const sinR = sube348(plan()), dpSin = dpTramo(A, B, 'guagua');
+      L348.restricciones = guardadas;
+      _dpTramos.clear();
+      const conRes = sube348(plan()), dpCon = dpTramo(A, B, 'guagua');
+      _dpTramos.clear();
+      const ver = t => t && { lineas: (t.lineas || []).map(x => x.numero), subir: t.subir, bajar: t.bajar, aPie: !!t.aPie, sinGuagua: !!t.sinGuagua };
+      out.casos.aguamansa = { iAgu, sinR, conR: conRes, dpSin: ver(dpSin), dpCon: ver(dpCon) };
+      if (iAgu < 0 || !sinR.some(i => i >= iAgu && i < iPto)) mal('aguamansa', 'sin sus restricciones, A→B subía a la 348 de Aguamansa para abajo', out.casos.aguamansa);
+      if (conRes.some(i => i >= iAgu && i < iPto)) mal('aguamansa', 'con ellas, A→B no sube a la 348 de Aguamansa para abajo', out.casos.aguamansa);
+      if (!dpSube(dpSin)) mal('aguamansa', 'sin sus restricciones, «Organice su día» subía a la 348 en Aguamansa', out.casos.aguamansa);
+      if (dpSube(dpCon)) mal('aguamansa', 'con ellas, «Organice su día» no sube a la 348 de Aguamansa para abajo', out.casos.aguamansa);
+      // b) la tarjeta sin guagua: «Sin guagua», en los once idiomas, con el origen en el mar (ninguna parada cerca)
+      const TITULO = { es: 'Sin guagua', en: 'No bus', fr: 'Pas de bus', de: 'Kein Bus', it: 'Nessun autobus', nl: 'Geen bus',
+        zh: '没有公交', zht: '沒有公車', bg: 'Няма автобус', pl: 'Brak autobusu', ro: 'Fără autobuz' };
+      out.casos.titulos = {};
+      for (const l of L) {
+        setLang(l);
+        routeOrigin = { lat: 28.05, lng: -16.95 }; routeDest = { lat: P[iPto].lat, lng: P[iPto].lng };   // a 22 km de Los Cristianos, en el mar
+        await calculateBusPlan();
+        const s = document.getElementById('route-bus-summary').textContent;
+        out.casos.titulos[l] = s;
+        if (s !== TITULO[l] || tx('busNoDisponible') !== TITULO[l]) mal('titulo', l, { pinta: s, tx: tx('busNoDisponible'), esperado: TITULO[l] });
+      }
+      setLang('es');
+      if (L.length !== 11 || Object.keys(TITULO).some(l => L.indexOf(l) < 0)) mal('titulo', 'los once idiomas de la app', L);
+      return out;
+    }, IDIOMAS);
+    const de = (...k) => r.mal.filter(x => k.some(c => x.startsWith(c + ': ')));
+    ok(de('datos').length === 0, 'las líneas con notas de TITSA (' + (r.casos.lineas || []).join(', ') + '): cada tramo, con su sentido, sus paradas y su cita', de('datos'));
+    ok(de('tramos').length === 0 && !!r.casos.pares && r.casos.pares.quitados > 0,
+      'todos los pares de paradas de esas líneas (' + (r.casos.pares ? r.casos.pares.pares + ', ' + r.casos.pares.quitados + ' quitados' : '-') + '): no se sube ni se baja donde TITSA dice que no, y lo demás se puede', de('tramos'));
+    ok(de('aguamansa').length === 0, 'de Aguamansa al Puerto de la Cruz: sin las restricciones, A→B y «Organice su día» subían a la 348 en Aguamansa; con ellas, no', de('aguamansa').length ? de('aguamansa') : r.casos.aguamansa);
+    ok(de('titulo').length === 0, 'la tarjeta sin guagua dice «Sin guagua» en los once idiomas (' + Object.values(r.casos.titulos || {}).join(' · ') + ')', de('titulo'));
   });
 
   ok(erroresPagina.length === 0, 'ningún error de página', erroresPagina);

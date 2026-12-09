@@ -3021,11 +3021,22 @@ const TITSA_LINES = [
   // ═══════════ AEROPUERTO ═══════════
   {
     id:"bus-343", numero:"343", nombre:"Puerto de la Cruz — Costa Adeje (vía TFN+TFS)",
-    color:"#00695C", tipo:"aeropuerto", frecuencia:"~1 h", precio:"1,45 €", precioDesde:true, minutos:100,
+    color:"#00695C", tipo:"aeropuerto", frecuencia:"4 salidas/día", precio:"1,45 €", precioDesde:true, minutos:100,
     servicio:{ desde:"06:00", hasta:"19:20" },
     nota:{"es":"El billete de 14,60 € es el recorrido completo, Puerto de la Cruz a Costa Adeje. Si solo va de Puerto de la Cruz al Aeropuerto Norte son 4,75 €, y del Aeropuerto Sur a Costa Adeje, 3,70 €.", "en":"The €14.60 fare is for the full route, Puerto de la Cruz to Costa Adeje. Puerto de la Cruz to North Airport alone is €4.75, and South Airport to Costa Adeje is €3.70.", "fr":"Le billet à 14,60 € correspond au trajet complet, Puerto de la Cruz — Costa Adeje. De Puerto de la Cruz à l'aéroport Nord seulement, 4,75 €, et de l'aéroport Sud à Costa Adeje, 3,70 €.", "de":"Die 14,60 € gelten für die ganze Strecke, Puerto de la Cruz bis Costa Adeje. Nur Puerto de la Cruz bis Flughafen Nord kostet 4,75 €, Flughafen Süd bis Costa Adeje 3,70 €.", "it":"Il biglietto da 14,60 € è per il percorso completo, Puerto de la Cruz — Costa Adeje. Solo da Puerto de la Cruz all'aeroporto Nord sono 4,75 €, e dall'aeroporto Sud a Costa Adeje 3,70 €.", "nl":"Het kaartje van € 14,60 geldt voor de hele route, Puerto de la Cruz — Costa Adeje. Alleen Puerto de la Cruz naar luchthaven Noord kost € 4,75, en luchthaven Zuid naar Costa Adeje € 3,70.", "zh":"14,60 € 是全程票价（克鲁斯港至科斯塔阿德赫）。只从克鲁斯港到北机场为 4,75 €，从南机场到科斯塔阿德赫为 3,70 €。", "zht":"14,60 € 是全程票價（克魯斯港至科斯塔阿德赫）。只從克魯斯港到北機場為 4,75 €，從南機場到科斯塔阿德赫為 3,70 €。", "bg":"Билетът за 14,60 € е за целия маршрут, от Пуерто де ла Крус до Коста Адехе. Само от Пуерто де ла Крус до Северното летище е 4,75 €, а от Южното летище до Коста Адехе — 3,70 €.", pl: "Bilet za 14,60 € obejmuje całą trasę, z Puerto de la Cruz do Costa Adeje. Sam przejazd z Puerto de la Cruz na lotnisko północne kosztuje 4,75 €, a z lotniska południowego do Costa Adeje 3,70 €.", ro: "Biletul de 14,60 € este pentru traseul complet, de la Puerto de la Cruz la Costa Adeje. Dacă mergeți doar de la Puerto de la Cruz la Aeroportul Nord, costă 4,75 €, iar de la Aeroportul Sud la Costa Adeje, 3,70 €."},
     paradas:["5090","4042","4043","4044","4045","4046","4048","4537","8326","7571","8184","7944","7142"],
     terminales:["5090","7142"],
+    /* Nota 124: donde no recoge o no deja, de la web de TITSA (el GTFS no lo trae). sentido: 1, el del recorrido;
+       -1, al reves. desde y hasta: indices de «paradas», en el orden en que pasa, los dos incluidos; claves:
+       las de esas dos paradas, para ver que siguen ahi. Lo usa busNoPara, en index.html. */
+    restricciones:[
+      { sentido:-1, no:"subir", desde:6, hasta:1, claves:["4048","4042"],
+        fuente:"titsa.com, línea 343 (la copia guardada del 25-10-2026: la de hoy no se pudo leer): «En la Carretera del Botánico en sentido Puerto de la Cruz no recogerá pasajeros.»",
+        lectura:"las seis paradas entre la estación del Puerto y la autopista, de «El Canario» a «El Risco»" },
+      { sentido:1, no:"bajar", desde:1, hasta:6, claves:["4042","4048"],
+        fuente:"titsa.com, línea 343 (la copia guardada del 25-10-2026: la de hoy no se pudo leer), sentido Aeropuerto TFN: «no para para dejar pasajeros/as salvo que se haga parada para recoger.»",
+        lectura:"el tramo no se lee en la copia: el mismo de la Carretera del Botánico, de «El Risco» a «El Canario»" },
+    ],
     /* Trazado real de la carretera. Fuente: shapes.txt del GTFS oficial de
        TITSA (13-ago-2026), shape 276. Simplificado con Douglas-Peucker a
        12 m: 327 puntos de 1513, 115.7 km. La distancia media de sus paradas a
@@ -3116,6 +3127,14 @@ const TITSA_LINES = [
     nota:{ es:"Un solo viaje al día, todos los días. Sale a las 09:30 de la Estación de Guaguas del Puerto de la Cruz y llega al Parador a las 11:10. El regreso sale del Parador a las 16:00. Si la pierde no hay otra: arriba no queda transporte público. Esta línea está excluida de la tarjeta ten+.", en:"One trip a day, every day. It leaves Puerto de la Cruz bus station at 09:30 and reaches the Parador at 11:10. The return leaves the Parador at 16:00. If you miss it there is no other: there is no public transport left up there. This line is excluded from the ten+ card.", fr:"Un seul trajet par jour, tous les jours. Départ de la gare routière de Puerto de la Cruz à 9h30, arrivée au Parador à 11h10. Le retour part du Parador à 16h00. Si vous le manquez il n'y en a pas d'autre : plus aucun transport public là-haut. Cette ligne est exclue de la carte ten+.", de:"Nur eine Fahrt am Tag, täglich. Abfahrt am Busbahnhof Puerto de la Cruz um 09:30 Uhr, Ankunft am Parador um 11:10 Uhr. Die Rückfahrt startet um 16:00 Uhr am Parador. Wer sie verpasst, hat keine zweite: dort oben fährt sonst nichts mehr. Diese Linie ist von der ten+-Karte ausgeschlossen.", it:"Una sola corsa al giorno, tutti i giorni. Parte dalla stazione di Puerto de la Cruz alle 09:30 e arriva al Parador alle 11:10. Il ritorno parte dal Parador alle 16:00. Se la perde, non ce n'è un'altra: lassù non resta nessun trasporto pubblico. Questa linea è esclusa dalla carta ten+.", nl:"Eén rit per dag, elke dag. Vertrekt om 09:30 vanaf het busstation van Puerto de la Cruz en komt om 11:10 aan bij de Parador. De terugrit vertrekt om 16:00 bij de Parador. Mist u hem, dan is er geen andere: daarboven rijdt verder niets. Deze lijn is uitgesloten van de ten+-kaart.", zh:"每天仅一班往返。09:30从克鲁斯港汽车站发车，11:10抵达帕拉多。返程16:00从帕拉多发车。错过就没有第二班了：山上没有其他公共交通。本线路不适用 ten+ 卡。", zht:"每天僅一班往返。09:30從克魯斯港汽車站發車，11:10抵達帕拉多。返程16:00從帕拉多發車。錯過就沒有第二班了：山上沒有其他大眾運輸。本路線不適用 ten+ 卡。", bg:"Едно пътуване на ден, всеки ден. Тръгва в 09:30 от автогарата на Пуерто де ла Крус и стига до Парадора в 11:10. Обратният курс тръгва от Парадора в 16:00. Ако го изпуснете, няма друг: горе не остава обществен транспорт. Тази линия не важи с картата ten+.", pl: "Jeden kurs dziennie, codziennie. Odjazd o 09:30 z dworca autobusowego w Puerto de la Cruz, przyjazd do Paradoru o 11:10. Powrót spod Paradoru o 16:00. Jeśli się go przegapi, nie ma następnego: na górze nie zostaje żaden transport publiczny. Ta linia jest wyłączona z karty ten+.", ro: "O singură cursă pe zi, în fiecare zi. Pleacă la ora 09:30 din autogara din Puerto de la Cruz și ajunge la Parador la ora 11:10. Cursa de întoarcere pleacă de la Parador la ora 16:00. Dacă o pierdeți, nu există alta: sus nu mai rămâne transport public. Cardul ten+ nu este valabil pe această linie." },
     paradas:["7684","7685","7686","5244","7688","5242","7690","4941","4943","4939","4938","4945","4252","4251","4256","4249","4248","4247","5211","4246","4245","4244","4243","4242","4241","4240","4239","4238","4237","4236","4235","4234","4233","4232","4231","4230","4935","4229","4228","4278","4227","4226","4225","4053","5169","4009","4974","4051","4146","4048","4046","4150","4151","4044","4043","4042","5090"],
     terminales:["7684","5090"],
+    /* Nota 124: donde no recoge o no deja, de la web de TITSA (el GTFS no lo trae). sentido: 1, el del recorrido;
+       -1, al reves. desde y hasta: indices de «paradas», en el orden en que pasa, los dos incluidos; claves:
+       las de esas dos paradas, para ver que siguen ahi. Lo usa busNoPara, en index.html. */
+    restricciones:[
+      { sentido:1, no:"subir", desde:12, hasta:56, claves:["4252","5090"],
+        fuente:"titsa.com, línea 348 (leída el 9-12-2026), sentido Puerto de la Cruz: «A partir de la parada 4254 AGUAMANSA en sentido Puerto de la Cruz, NO REALIZA PARADAS PARA RECOGER» … «salvo que se pare a dejar.»",
+        lectura:"4254 es la de Aguamansa hacia el Puerto, pareja de la 4252 del recorrido" },
+    ],
     /* Trazado real de la carretera. Fuente: shapes.txt del GTFS oficial de
        TITSA (13-ago-2026), shape 314. Simplificado con Douglas-Peucker a
        12 m: 364 puntos de 2112, 51.5 km. La distancia media de sus paradas a
@@ -3418,15 +3437,26 @@ const TITSA_LINES = [
        Trazado real de la carretera, Douglas-Peucker a 12 m: 539 puntos, 64.1 km.
        Su parada mas alejada de esta polilinea queda a 13 m. */
     id:"bus-325", numero:"325", nombre:"Puerto de la Cruz — Icod — Santiago del Teide — Los Gigantes",
-    color:"#283593", tipo:"norte", frecuencia:"5 salidas/día", precio:"1,45 €", precioDesde:true, minutos:105,
+    color:"#283593", tipo:"norte", frecuencia:"3-5 salidas/día", precio:"1,45 €", precioDesde:true, minutos:105,
     servicio:{ desde:"05:45", hasta:"20:45" },
     paradas:["5090","4097","4096","4101","4094","4093","4092","4091","4089","4088","4196","4197","4198","4163","4162","4331","4639","4332","4333","4334","4335","4336","4337","4338","4341","4342","4345","4346","4347","4348","4349","4350","4432","4358","4432","4643","4644","4645","4646","4647","4648","4649","4650","4651","4652","4653","4654","4655","4656","4657","4658","4659","4660","4661","4662","4663","4664","4665","4666","4667","4668","4669","4670","4671","4672","4673","4674","4675","4677","4678","4679","4680","4681","4682","7583","7584","7585","7586","7587","7588","7589","7590","7227","7228","7226","7225","8156","7223","7222","8145","8146"],
     terminales:["5090","8146"],
+    /* Nota 124: donde no recoge o no deja, de la web de TITSA (el GTFS no lo trae). sentido: 1, el del recorrido;
+       -1, al reves. desde y hasta: indices de «paradas», en el orden en que pasa, los dos incluidos; claves:
+       las de esas dos paradas, para ver que siguen ahi. Lo usa busNoPara, en index.html. */
+    restricciones:[
+      { sentido:-1, no:"subir", desde:22, hasta:0, claves:["4337","5090"],
+        fuente:"titsa.com, línea 325 (leída el 9-12-2026): «En sentido Puerto Cruz, después de San Juan de la Rambla no se realizan paradas para recoger, salvo que se pare para dejar»",
+        lectura:"desde la parada que sigue a «San Juan de la Rambla» (4338) hacia el Puerto" },
+      { sentido:1, no:"bajar", desde:7, hasta:14, claves:["4091","4162"],
+        fuente:"titsa.com, línea 325 (leída el 9-12-2026): «En la carretera de Las Arenas hasta el enlace de Los Realejos en sentido Icod, no para para dejar» …",
+        lectura:"de «Las Arenas» a «Empalme los Realejos», las dos incluidas" },
+    ],
     via:[[28.4134,-16.55479],[28.41331,-16.55448],[28.41443,-16.55245],[28.41494,-16.55257],[28.41364,-16.55594],[28.41349,-16.55598],[28.41232,-16.55405],[28.41257,-16.55267],[28.41226,-16.55126],[28.41064,-16.55172],[28.4089,-16.55323],[28.4079,-16.55334],[28.40761,-16.55201],[28.40724,-16.55129],[28.40762,-16.54963],[28.40728,-16.54851],[28.40672,-16.54744],[28.40581,-16.54752],[28.40543,-16.54844],[28.4017,-16.54988],[28.39992,-16.5516],[28.39971,-16.55133],[28.39919,-16.54864],[28.39812,-16.5472],[28.39787,-16.54713],[28.3972,-16.54928],[28.39613,-16.55097],[28.39567,-16.55222],[28.39544,-16.55491],[28.39617,-16.55756],[28.39707,-16.56295],[28.39672,-16.56587],[28.3961,-16.56926],[28.3953,-16.57107],[28.39527,-16.57174],[28.39482,-16.57212],[28.39383,-16.57405],[28.39242,-16.57556],[28.39186,-16.57653],[28.39191,-16.57704],[28.39249,-16.57744],[28.39278,-16.57826],[28.39222,-16.57881],[28.39101,-16.57913],[28.39119,-16.57882],[28.39151,-16.57893],[28.39214,-16.57875],[28.39236,-16.57822],[28.3919,-16.57806],[28.39171,-16.57857],[28.39236,-16.58286],[28.39288,-16.58418],[28.39405,-16.58583],[28.39426,-16.58654],[28.39417,-16.58722],[28.39388,-16.58774],[28.39224,-16.58907],[28.39205,-16.59017],[28.3934,-16.59232],[28.39484,-16.59353],[28.39517,-16.59431],[28.39508,-16.59503],[28.39394,-16.59709],[28.39322,-16.5992],[28.39223,-16.60304],[28.39238,-16.60468],[28.39165,-16.6063],[28.39169,-16.60683],[28.39244,-16.60784],[28.39279,-16.6094],[28.39244,-16.6117],[28.39297,-16.61336],[28.39302,-16.61753],[28.39233,-16.62094],[28.39213,-16.62349],[28.39176,-16.62446],[28.3915,-16.62593],[28.39166,-16.62648],[28.39285,-16.62831],[28.39306,-16.6299],[28.39375,-16.63083],[28.39407,-16.63183],[28.39401,-16.63349],[28.39336,-16.63501],[28.39283,-16.63803],[28.39295,-16.63897],[28.39407,-16.64202],[28.39418,-16.64362],[28.39403,-16.64485],[28.39293,-16.64809],[28.39281,-16.64926],[28.39359,-16.65213],[28.39463,-16.65428],[28.39547,-16.6574],[28.39552,-16.65811],[28.39526,-16.65876],[28.39482,-16.65914],[28.39153,-16.66013],[28.3909,-16.66071],[28.39056,-16.66138],[28.39002,-16.66404],[28.38893,-16.66619],[28.38838,-16.66938],[28.38837,-16.67001],[28.38921,-16.67366],[28.38895,-16.67487],[28.38845,-16.67539],[28.38483,-16.67748],[28.38276,-16.67727],[28.38096,-16.67827],[28.38048,-16.67887],[28.38042,-16.67952],[28.38099,-16.68175],[28.38074,-16.68672],[28.38018,-16.69233],[28.37986,-16.69341],[28.3793,-16.69442],[28.37876,-16.69667],[28.37878,-16.69753],[28.37931,-16.69914],[28.37936,-16.69985],[28.37831,-16.70381],[28.37853,-16.70468],[28.37984,-16.70586],[28.37999,-16.70666],[28.37809,-16.71138],[28.37763,-16.7121],[28.37361,-16.7154],[28.3729,-16.71626],[28.37248,-16.71788],[28.3725,-16.71851],[28.37291,-16.71998],[28.37289,-16.72079],[28.37171,-16.72288],[28.3715,-16.72391],[28.37116,-16.72386],[28.37035,-16.72299],[28.37043,-16.72201],[28.369,-16.72016],[28.36942,-16.71947],[28.36936,-16.71983],[28.36956,-16.71957],[28.36962,-16.71974],[28.36922,-16.72043],[28.37043,-16.72192],[28.37047,-16.72265],[28.37066,-16.72296],[28.36972,-16.7235],[28.3685,-16.72354],[28.36786,-16.72408],[28.36778,-16.72475],[28.36863,-16.72571],[28.36869,-16.72612],[28.36827,-16.72616],[28.36726,-16.72491],[28.36663,-16.72442],[28.36612,-16.72322],[28.36578,-16.72329],[28.3661,-16.72446],[28.36658,-16.7249],[28.36648,-16.72531],[28.36696,-16.72564],[28.36717,-16.72609],[28.36672,-16.72639],[28.36666,-16.72681],[28.3665,-16.72687],[28.36626,-16.72602],[28.36582,-16.72583],[28.36547,-16.7252],[28.36525,-16.72514],[28.36578,-16.72742],[28.36708,-16.72857],[28.36774,-16.72876],[28.3682,-16.72943],[28.36838,-16.73023],[28.36816,-16.7307],[28.36716,-16.73115],[28.36723,-16.73167],[28.36698,-16.73231],[28.36807,-16.73386],[28.36814,-16.73424],[28.36781,-16.73515],[28.36795,-16.73564],[28.36774,-16.73602],[28.36776,-16.73642],[28.36745,-16.73704],[28.36713,-16.73722],[28.36725,-16.73833],[28.36675,-16.74003],[28.36708,-16.74071],[28.36658,-16.74129],[28.36704,-16.74241],[28.36677,-16.74379],[28.36685,-16.74412],[28.3664,-16.74446],[28.36645,-16.74514],[28.36626,-16.74554],[28.36566,-16.74569],[28.36494,-16.74664],[28.36542,-16.74744],[28.36545,-16.74778],[28.36493,-16.74853],[28.36417,-16.74919],[28.36399,-16.74962],[28.36403,-16.75022],[28.36344,-16.7513],[28.36332,-16.75266],[28.36303,-16.75341],[28.36378,-16.75406],[28.36402,-16.75493],[28.36354,-16.75595],[28.36332,-16.75939],[28.36263,-16.76029],[28.36309,-16.76102],[28.36245,-16.76141],[28.36191,-16.76202],[28.36207,-16.76305],[28.36128,-16.76448],[28.36101,-16.76651],[28.35952,-16.76882],[28.35933,-16.76968],[28.35876,-16.7708],[28.35813,-16.77137],[28.35789,-16.7729],[28.358,-16.77318],[28.35779,-16.77388],[28.35796,-16.77446],[28.35768,-16.77525],[28.35707,-16.77582],[28.35694,-16.77652],[28.35576,-16.77873],[28.35678,-16.78033],[28.35643,-16.78086],[28.35619,-16.78194],[28.3556,-16.78221],[28.35545,-16.78247],[28.3557,-16.78424],[28.35554,-16.78479],[28.35522,-16.78496],[28.35444,-16.78436],[28.35426,-16.78398],[28.35429,-16.78324],[28.35403,-16.78298],[28.35351,-16.78287],[28.35342,-16.78231],[28.35301,-16.78224],[28.35254,-16.78183],[28.35246,-16.78138],[28.35275,-16.78085],[28.35249,-16.78064],[28.35164,-16.7815],[28.35144,-16.78251],[28.35164,-16.78324],[28.35101,-16.78398],[28.3511,-16.78492],[28.35055,-16.78573],[28.35062,-16.78661],[28.35027,-16.78763],[28.34934,-16.78783],[28.34825,-16.78911],[28.34864,-16.79092],[28.34825,-16.79089],[28.34808,-16.7901],[28.34762,-16.78983],[28.34702,-16.78864],[28.34724,-16.78718],[28.34705,-16.78687],[28.3467,-16.78685],[28.34617,-16.78759],[28.34492,-16.78813],[28.34436,-16.78883],[28.34369,-16.78929],[28.34382,-16.79053],[28.34354,-16.79123],[28.34346,-16.79267],[28.34314,-16.79279],[28.343,-16.79248],[28.34315,-16.79168],[28.34303,-16.79076],[28.34234,-16.78936],[28.34244,-16.78845],[28.34292,-16.78768],[28.34284,-16.78731],[28.34251,-16.78728],[28.34185,-16.78819],[28.34096,-16.78856],[28.3408,-16.78937],[28.34023,-16.79019],[28.33994,-16.79122],[28.33889,-16.79208],[28.33824,-16.79304],[28.33747,-16.79313],[28.33674,-16.79427],[28.33595,-16.79458],[28.33591,-16.79496],[28.33641,-16.7954],[28.33629,-16.79605],[28.33614,-16.79623],[28.33532,-16.79638],[28.33525,-16.79727],[28.33411,-16.79804],[28.33434,-16.79877],[28.33431,-16.79931],[28.33331,-16.80017],[28.33264,-16.79971],[28.33237,-16.79974],[28.33245,-16.80064],[28.33177,-16.80069],[28.33057,-16.80201],[28.32994,-16.80199],[28.32876,-16.80281],[28.32818,-16.80293],[28.32785,-16.80474],[28.32685,-16.80596],[28.32653,-16.80663],[28.32568,-16.80706],[28.32549,-16.80794],[28.32485,-16.80804],[28.32406,-16.80756],[28.32331,-16.80779],[28.32172,-16.80714],[28.31892,-16.80716],[28.31865,-16.8068],[28.31867,-16.80616],[28.318,-16.8064],[28.31761,-16.80602],[28.31769,-16.80435],[28.31724,-16.80409],[28.31645,-16.80465],[28.31627,-16.80384],[28.31603,-16.80363],[28.3156,-16.80408],[28.315,-16.8041],[28.31515,-16.80512],[28.31402,-16.80512],[28.31325,-16.80595],[28.31301,-16.80669],[28.31244,-16.80704],[28.31162,-16.80693],[28.31151,-16.80729],[28.31114,-16.8075],[28.31113,-16.80815],[28.3106,-16.80888],[28.30939,-16.80872],[28.30932,-16.80895],[28.30963,-16.80974],[28.30954,-16.81],[28.30717,-16.81028],[28.30702,-16.81064],[28.30714,-16.81092],[28.30813,-16.81117],[28.30796,-16.8122],[28.3085,-16.81261],[28.30797,-16.81319],[28.30778,-16.8138],[28.30615,-16.81339],[28.30504,-16.81284],[28.30403,-16.81282],[28.30417,-16.81502],[28.30292,-16.8164],[28.30253,-16.8163],[28.30048,-16.81478],[28.29798,-16.8163],[28.29542,-16.81512],[28.29459,-16.81516],[28.29367,-16.81564],[28.29329,-16.81555],[28.29224,-16.81437],[28.29124,-16.81393],[28.28834,-16.8137],[28.28721,-16.81257],[28.28626,-16.81199],[28.28614,-16.8116],[28.28626,-16.81086],[28.28596,-16.81041],[28.28481,-16.8107],[28.28352,-16.81132],[28.28158,-16.8109],[28.28077,-16.81055],[28.28013,-16.80994],[28.27993,-16.81025],[28.28094,-16.81248],[28.28108,-16.81249],[28.281,-16.81261],[28.28145,-16.81361],[28.28203,-16.81414],[28.2821,-16.81452],[28.28163,-16.81498],[28.28008,-16.81465],[28.27978,-16.8144],[28.27969,-16.81374],[28.27873,-16.81353],[28.27816,-16.8128],[28.27787,-16.81293],[28.27788,-16.81328],[28.27834,-16.81389],[28.27817,-16.8147],[28.27933,-16.81677],[28.27941,-16.81853],[28.2792,-16.81891],[28.27885,-16.81872],[28.27854,-16.81768],[28.27761,-16.81715],[28.27692,-16.81582],[28.27627,-16.81544],[28.27518,-16.81408],[28.2736,-16.81378],[28.27331,-16.81425],[28.27373,-16.81525],[28.27371,-16.81599],[28.27402,-16.81644],[28.27381,-16.81807],[28.27472,-16.81941],[28.27474,-16.82045],[28.27459,-16.82072],[28.2742,-16.82054],[28.27395,-16.81964],[28.27251,-16.81858],[28.27115,-16.81838],[28.27091,-16.8174],[28.27066,-16.81727],[28.27041,-16.81744],[28.26995,-16.81917],[28.26974,-16.8193],[28.26787,-16.81866],[28.26648,-16.82092],[28.26572,-16.82042],[28.26507,-16.82065],[28.26323,-16.82058],[28.26288,-16.82095],[28.26287,-16.82175],[28.26259,-16.82191],[28.26221,-16.82148],[28.26194,-16.82045],[28.26167,-16.8204],[28.26147,-16.82174],[28.26107,-16.82296],[28.26119,-16.82336],[28.26172,-16.82373],[28.26177,-16.82416],[28.26135,-16.82468],[28.26106,-16.82404],[28.26075,-16.82407],[28.26068,-16.82439],[28.26085,-16.82476],[28.26027,-16.82565],[28.26005,-16.82555],[28.25984,-16.82466],[28.25944,-16.82444],[28.25849,-16.82445],[28.258,-16.82535],[28.25755,-16.8255],[28.25694,-16.82444],[28.25715,-16.82379],[28.25689,-16.82358],[28.25659,-16.82384],[28.2566,-16.82492],[28.25563,-16.82561],[28.25536,-16.82618],[28.25506,-16.82606],[28.25508,-16.82534],[28.2547,-16.82494],[28.25451,-16.82512],[28.25443,-16.82607],[28.25305,-16.82662],[28.2512,-16.82597],[28.25093,-16.82622],[28.25035,-16.82774],[28.2499,-16.82795],[28.24955,-16.82774],[28.2496,-16.82722],[28.24943,-16.82676],[28.24723,-16.82538],[28.24646,-16.82587],[28.24629,-16.82701],[28.24536,-16.82773],[28.24488,-16.82884],[28.24456,-16.82873],[28.24322,-16.8269],[28.2428,-16.82685],[28.24231,-16.82822],[28.24238,-16.83035],[28.24132,-16.83213],[28.24025,-16.83288],[28.24004,-16.83408],[28.23972,-16.83465],[28.24015,-16.83547],[28.23962,-16.83659],[28.24022,-16.83678],[28.24029,-16.83705],[28.23979,-16.83709],[28.2388,-16.83663],[28.23866,-16.83684],[28.23946,-16.8374],[28.24038,-16.83768],[28.24166,-16.83742],[28.2431,-16.83812],[28.2445,-16.8385],[28.24465,-16.83875],[28.24454,-16.8389],[28.24334,-16.83906],[28.24276,-16.83952],[28.24167,-16.83857],[28.2413,-16.83882],[28.24103,-16.83946],[28.24058,-16.83944],[28.23962,-16.83896],[28.23931,-16.83908],[28.23929,-16.83983],[28.23981,-16.84141],[28.23959,-16.84166],[28.23876,-16.84192],[28.23822,-16.84247],[28.23706,-16.84217],[28.23669,-16.84233],[28.23623,-16.84219],[28.23598,-16.84251],[28.2356,-16.84232],[28.23556,-16.84172],[28.23337,-16.84112],[28.23227,-16.84143],[28.23141,-16.84141],[28.2306,-16.84065],[28.22959,-16.84047],[28.2288,-16.84082],[28.22843,-16.84075],[28.22737,-16.84016],[28.22596,-16.8386],[28.22435,-16.8373],[28.22391,-16.83623],[28.22404,-16.83592],[28.22501,-16.8359],[28.226,-16.83471],[28.22644,-16.83449],[28.22804,-16.83463],[28.2307,-16.83381],[28.2321,-16.83382],[28.23381,-16.83452],[28.23485,-16.8345]]
   },
   {
     id:"bus-461", numero:"461", nombre:"El Cercado — Arguayo — Tamaimo — Los Gigantes (vecinal)",
-    color:"#795548", tipo:"municipal", frecuencia:"L-V, 3 salidas/día", precio:"1,45 €", precioDesde:true, minutos:35,
+    color:"#795548", tipo:"municipal", frecuencia:"L-V, 2-4 salidas/día", precio:"1,45 €", precioDesde:true, minutos:35,
     servicio:{ desde:"07:00", hasta:"17:10" },
     paradas:["7574","7575","7576","7577","8147","4675","4674","4673","4674","4675","4677","4678","4679","4680","4681","4682","7583","7584","7585","7586","7587","7588","7589","7590","8143","8144","7222","7223","8156","7225","7226","7227","7228"],
     terminales:["7574","7228"],
@@ -3438,7 +3468,7 @@ const TITSA_LINES = [
   },
   {
     id:"bus-462", numero:"462", nombre:"Guía de Isora — Chío — Santiago del Teide — Los Gigantes (medianías)",
-    color:"#8D6E63", tipo:"municipal", frecuencia:"L-V, pocas salidas/día", precio:"1,45 €", precioDesde:true, minutos:50,
+    color:"#8D6E63", tipo:"municipal", frecuencia:"L-S, 2-13 salidas/día", precio:"1,45 €", precioDesde:true, minutos:50,
     servicio:{ desde:"07:00", hasta:"15:30" },
     paradas:["7494","7477","7478","7479","7480","7481","7482","7483","7572","7573","7574","7575","7576","7577","8147","4675","4674","4673","4693","7580","7582","7580","4672","4673","4674","4675","4677","4678","4679","4680","4681","4682","7583","7584","7585","7586","7587","7588","7589","7590","8143","8144","7222","7223","8156","7225","7226","7227","7228"],
     terminales:["7494","7228"],
@@ -3496,7 +3526,7 @@ const TITSA_LINES = [
     id:"bus-355", numero:"355", nombre:"Buenavista — Masca — Santiago del Teide 🏔️",
     /* Franja muy corta: al caserio de Masca solo se sube entre las once
        y las siete y media. Fuera de ahi no se ofrece. */
-    color:"#BF360C", tipo:"municipal", frecuencia:"3-4/día", precio:"1,45 €", precioDesde:true, minutos:55,
+    color:"#BF360C", tipo:"municipal", frecuencia:"11-31 salidas/día", precio:"1,45 €", precioDesde:true, minutos:55,
     servicio:{ desde:"09:30", hasta:"18:00" },
     paradas:["4461","4538","4539","4540","4541","4542","4543","2760","4544","4545","4546","4547","2758","2752","4548","2756","4549","4550","4551","2754","4552","4553","4554","4555","4673"],
     terminales:["4461","4673"],
@@ -3616,7 +3646,7 @@ const TITSA_LINES = [
   },
   {
     id:"bus-052", numero:"052", nombre:"La Laguna — Tegueste (por El Socorro)",
-    color:"#689F38", tipo:"norte", frecuencia:"30 min", precio:"1,45 €", precioDesde:true, minutos:25,
+    color:"#689F38", tipo:"norte", frecuencia:"4-8 salidas/día", precio:"1,45 €", precioDesde:true, minutos:25,
     servicio:{ desde:"06:20", hasta:"21:20" },
     paradas:["1302","1759","1761","1762","2784","2722","2823","1766","1768","1771","1776","1777","1778","1779","1780","1781","1783","1785","2818","1786","1788","1790","1188","1187","2586","1186","2169","1184","1290","2409","2582","2692","2625"],
     terminales:["1302","2625"],
@@ -3662,7 +3692,7 @@ const TITSA_LINES = [
        tenemos tres vertices y los tramos se cortan en recta. El tiempo es
        el oficial y es lo que se muestra, asi que el error queda en la
        distancia dibujada, no en los minutos. */
-    color:"#455A64", tipo:"municipal", frecuencia:"30 min", precio:"1,45 €", minutos:15,
+    color:"#455A64", tipo:"municipal", frecuencia:"L-S, 2-8 salidas/día", precio:"1,45 €", minutos:15,
     servicio:{ desde:"07:05", hasta:"20:30" },
     paradas:["2625","1700","2535","1702","2455","2456","2457","2458","2459","2460","2804","2461","2804","2460","2459","2458","2465","2466","2467","2468","2716","2702","2703","2704","2705","1293","2706","2708","2714","2707","2715","2709","2491","1363","2039","2040","2041","2346","1697","1698","2613","1370","2026","2625"],
     terminales:["2625","2625"],
@@ -3693,7 +3723,7 @@ const TITSA_LINES = [
   },
   {
     id:"bus-224", numero:"224", nombre:"La Laguna — Valle de Guerra — Tejina",
-    color:"#607D8B", tipo:"municipal", frecuencia:"30 min", precio:"1,45 €", minutos:40,
+    color:"#607D8B", tipo:"municipal", frecuencia:"3-6 salidas/día", precio:"1,45 €", minutos:40,
     servicio:{ desde:"05:25", hasta:"21:55" },
     paradas:["2625","2549","1723","1183","1184","1185","1186","2585","1187","1188","1189","1190","1191","1680","2569","2764","2765","2766","2571","1915","1937","1916","1917","2307","2308","2309","2310","2311","2312","2313","2314","2315","2316","2661","2573","2566","2567","2789","2563","2790","2564","2649","2650","2653","2654","2655","2650","2649","1342","1926","1925","1924","2567","2789","2563","2790","2564","1313","1314","1315","1316","1317","1318","1319","2808","1321","1322","1323","1324","1325","1326","1327"],
     terminales:["2625","1327"],
@@ -3719,7 +3749,7 @@ const TITSA_LINES = [
   },
   {
     id:"bus-273", numero:"273", nombre:"La Laguna — Cruz del Carmen (Anaga)",
-    color:"#33691E", tipo:"municipal", frecuencia:"60 min", precio:"1,45 €", minutos:25,
+    color:"#33691E", tipo:"municipal", frecuencia:"S-D y festivos, 5 salidas/día", precio:"1,45 €", minutos:25,
     servicio:{ desde:"07:30", hasta:"18:30" },
     paradas:["2830","1370","2026","2549","1723","1290","1291","1292","1293","1294","2395","2396","2078","2079","2080","2081","2082","2083","2084","2085","2086","2207","2209","2210","2232","2235","2233"],
     terminales:["2830","2233"],
@@ -3995,7 +4025,7 @@ const TITSA_LINES = [
      estan ya modeladas asi. */
   {
     id:"bus-941", numero:"941", nombre:"Intercambiador — Añaza — Acorán — Boca Cangrejo",
-    color:"#9575CD", tipo:"municipal", frecuencia:"15-20 min", precio:"1,45 €", minutos:20,
+    color:"#9575CD", tipo:"municipal", frecuencia:"L-V, 3 salidas/día", precio:"1,45 €", minutos:20,
     servicio:{ desde:"07:05", hasta:"19:45" },
     paradas:["1107","1106","1105","1104","2606","2678","1103","1102","1101","1100","1769","1770","1772","1773","1774","1775","1782","1784","9413","9450"],
     terminales:["1107","9450"],
@@ -4007,7 +4037,7 @@ const TITSA_LINES = [
   },
   {
     id:"bus-944", numero:"944", nombre:"El Tablero — La Gallega — Tíncer — Taco",
-    color:"#B39DDB", tipo:"municipal", frecuencia:"15-20 min", precio:"1,45 €", minutos:25,
+    color:"#B39DDB", tipo:"municipal", frecuencia:"L-V, 7-8 salidas/día", precio:"1,45 €", minutos:25,
     servicio:{ desde:"06:30", hasta:"20:45" },
     paradas:["2414","1538","1536","2828","1529","1527","1526","1525","2171","2173","2494","2509","2495","2496","2497","2498","2499","2500","2501","1808","1806","1805","1804","1420","1422","2588","1509","1903","1280","2521","9413","9450"],
     terminales:["2414","9450"],
@@ -4031,7 +4061,7 @@ const TITSA_LINES = [
   },
   {
     id:"bus-946", numero:"946", nombre:"Intercambiador — San Andrés — Taganana — Almáciga (Anaga)",
-    color:"#00796B", tipo:"municipal", frecuencia:"60 min", precio:"1,45 €", minutos:55,
+    color:"#00796B", tipo:"municipal", frecuencia:"6-8 salidas/día", precio:"1,45 €", minutos:55,
     servicio:{ desde:"06:30", hasta:"20:30" },
     paradas:["1541","1540","1539","1537","1535","1533","1549","1531","1553","1528","2665","1522","1482","1481","1480","1572","1478","1579","1477","1476","1588","1589","1473","9333","9182","9321","9320","9319","9337","9167","9346","9347","9210","9450"],
     terminales:["1541","9450"],
@@ -4043,10 +4073,18 @@ const TITSA_LINES = [
   },
   {
     id:"bus-947", numero:"947", nombre:"Intercambiador — San Andrés — El Bailadero — Chamorga",
-    color:"#00897B", tipo:"municipal", frecuencia:"2-3 salidas/día", precio:"1,45 €", minutos:75,
+    color:"#00897B", tipo:"municipal", frecuencia:"3-4 salidas/día", precio:"1,45 €", minutos:75,
     servicio:{ desde:"06:30", hasta:"19:00" },
     paradas:["9181","9314","9316","9317","9167","9318","9319","9320","9321","9179","9180","9484","9461","9485","9180","1473","1589","1475","1476","1477","1579","1478","1479","1480","1481","1482","9465","1483","1484","1485","1487","1491","1492","1494","1496"],
     terminales:["9181","1496"],
+    /* Nota 124: donde no recoge o no deja, de la web de TITSA (el GTFS no lo trae). sentido: 1, el del recorrido;
+       -1, al reves. desde y hasta: indices de «paradas», en el orden en que pasa, los dos incluidos; claves:
+       las de esas dos paradas, para ver que siguen ahi. Lo usa busNoPara, en index.html. */
+    restricciones:[
+      { sentido:-1, no:"subir", desde:5, hasta:0, claves:["9318","9181"],
+        fuente:"titsa.com, línea 947 (la copia guardada del 25-10-2026: la de hoy no se pudo leer): «En sentido Intercambiador, desde la parada 9337 Nautica-ULL solo hace paradas para bajar.»",
+        lectura:"9337 es la «Nautica ULL Capitania Maritima» del otro sentido, a unos 90 m de la 9318 del recorrido" },
+    ],
     /* Trazado real de la carretera. Fuente: shapes.txt del GTFS oficial de
        TITSA (13-ago-2026), shape 734. Simplificado con Douglas-Peucker a
        12 m: 371 puntos de 3551, 37.1 km. La distancia media de sus paradas a
@@ -4095,7 +4133,7 @@ const TITSA_LINES = [
   },
   {
     id:"bus-018", numero:"018", nombre:"La Laguna — Añaza (por centros comerciales)",
-    color:"#6D4C41", tipo:"municipal", frecuencia:"30 min", precio:"1,45 €", precioDesde:true, minutos:45,
+    color:"#6D4C41", tipo:"municipal", frecuencia:"L-S, 3-11 salidas/día", precio:"1,45 €", precioDesde:true, minutos:45,
     servicio:{ desde:"06:00", hasta:"21:40" },
     paradas:["2830","1370","2454","1974","2608","1972","1977","1978","1751","1752","1764","1767","1769","1770","1772","1773","1774","1775","1970","1971","1972","1973","2608","2033","2609","2027","2406","1283","2026","2830"],
     terminales:["2830","2830"],
@@ -4138,7 +4176,7 @@ const TITSA_LINES = [
   },
   {
     id:"bus-201", numero:"201", nombre:"La Laguna — Los Menceyes — La Verdellada — Cruz de Piedra (circular)",
-    color:"#E65100", tipo:"municipal", frecuencia:"30 min", precio:"1,45 €", minutos:12,
+    color:"#E65100", tipo:"municipal", frecuencia:"L-V, 4 salidas/día", precio:"1,45 €", minutos:12,
     servicio:{ desde:"06:30", hasta:"21:15" },
     paradas:["2625","1391","1390","1389","1737","1739","2329","2636","1695","1696","1697","1698","2613","2625"],
     terminales:["2625","2625"],
@@ -4307,7 +4345,7 @@ const TITSA_LINES = [
   },
   {
     id:"bus-274", numero:"274", nombre:"La Laguna — Las Mercedes — El Batán",
-    color:"#388E3C", tipo:"municipal", frecuencia:"60 min", precio:"1,45 €", minutos:35,
+    color:"#388E3C", tipo:"municipal", frecuencia:"5-6 salidas/día", precio:"1,45 €", minutos:35,
     servicio:{ desde:"06:15", hasta:"19:25" },
     paradas:["2625","2549","1723","1290","1291","1292","1293","1294","2395","2396","2078","2079","2080","2081","2082","2083","2084","2085","2086","2207","2209","2210","2211","2215","2769","2219"],
     terminales:["2625","2219"],
@@ -4331,7 +4369,7 @@ const TITSA_LINES = [
   },
   {
     id:"bus-076", numero:"076", nombre:"La Laguna — Cruz del Carmen — Afur",
-    color:"#1B5E20", tipo:"municipal", frecuencia:"60 min", precio:"1,45 €", precioDesde:true, minutos:50,
+    color:"#1B5E20", tipo:"municipal", frecuencia:"3-5 salidas/día", precio:"1,45 €", precioDesde:true, minutos:50,
     servicio:{ desde:"06:20", hasta:"18:30" },
     paradas:["2296","2295","2294","2293","2292","2291","2290","2283","2284","2285","2286","2285","2284","2283","2282","2279","2235","2232","2210","2209","2207","2086","2085","2084","2083","2082","2081","2080","2079","2078","2396","2395","1294","1293","1292","1291","1290","2409","2582","2692","2625"],
     terminales:["2296","2625"],
@@ -4343,7 +4381,7 @@ const TITSA_LINES = [
   },
   {
     id:"bus-077", numero:"077", nombre:"La Laguna — Las Mercedes — El Bailadero",
-    color:"#33691E", tipo:"municipal", frecuencia:"60 min", precio:"1,45 €", precioDesde:true, minutos:45,
+    color:"#33691E", tipo:"municipal", frecuencia:"1-2 salidas/día", precio:"1,45 €", precioDesde:true, minutos:45,
     servicio:{ desde:"06:20", hasta:"17:35" },
     paradas:["1484","2286","2285","2284","2283","2290","2291","2292","2293","2294","2295","2296","2295","2294","2293","2292","2291","2290","2283","2282","2279","2235","2232","2210","2209","2207","2086","2085","2084","2083","2082","2081","2080","2079","2078","2396","2395","1294","1293","1292","1291","1290","2409","2582","2692","2625"],
     terminales:["1484","2625"],
@@ -4389,9 +4427,9 @@ const TITSA_LINES = [
        El Cruce de Arico se mantiene aunque no salga en el listado oficial
        de siete nombres. Ese listado son los hitos de una linea de 154
        paradas: dice quien esta, no dice quien no esta. */
-    color:"#5D4037", tipo:"sur", frecuencia:"60 min", precio:"1,45 €", precioDesde:true, minutos:95,
+    color:"#5D4037", tipo:"sur", frecuencia:"1-6 salidas/día", precio:"1,45 €", precioDesde:true, minutos:95,
     servicio:{ desde:"06:10", hasta:"19:50" },
-    nota:{ es:"De lunes a viernes circula de 06:10 a 19:50, con una expedición extra a las 21:00 solo en días lectivos. Sábados, domingos y festivos hay una única salida, a las 08:15. Va por la carretera vieja, no por la autopista.", en:"Monday to Friday it runs from 06:10 to 19:50, with an extra run at 21:00 on school days only. On Saturdays, Sundays and holidays there is a single departure, at 08:15. It takes the old road, not the motorway.", fr:"Du lundi au vendredi de 6h10 à 19h50, avec un départ supplémentaire à 21h00 uniquement les jours d'école. Samedi, dimanche et jours fériés, un seul départ, à 8h15. Il emprunte l'ancienne route, pas l'autoroute.", de:"Montag bis Freitag von 06:10 bis 19:50 Uhr, mit einer zusätzlichen Fahrt um 21:00 Uhr nur an Schultagen. Samstags, sonntags und feiertags gibt es nur eine Abfahrt, um 08:15 Uhr. Er fährt über die alte Landstraße, nicht über die Autobahn.", it:"Dal lunedì al venerdì dalle 06:10 alle 19:50, con una corsa in più alle 21:00 solo nei giorni di scuola. Sabato, domenica e festivi c'è una sola partenza, alle 08:15. Passa per la strada vecchia, non per l'autostrada.", nl:"Maandag tot vrijdag van 06:10 tot 19:50, met een extra rit om 21:00 alleen op schooldagen. Op zaterdag, zondag en feestdagen is er één vertrek, om 08:15. Hij rijdt over de oude weg, niet over de snelweg.", zh:"周一至周五06:10至19:50运行，仅上课日21:00加开一班。周六、周日及节假日每天仅08:15一班。走老公路，不走高速。", zht:"週一至週五06:10至19:50運行，僅上課日21:00加開一班。週六、週日及假日每天僅08:15一班。走老公路，不走高速。", bg:"От понеделник до петък се движи от 06:10 до 19:50, с допълнителен курс в 21:00 само в учебни дни. В събота, неделя и на празници има едно-единствено тръгване, в 08:15. Минава по стария път, не по магистралата.", pl: "Od poniedziałku do piątku kursuje od 06:10 do 19:50, z dodatkowym kursem o 21:00 tylko w dni nauki szkolnej. W soboty, niedziele i święta jest jeden odjazd, o 08:15. Jedzie starą drogą, nie autostradą.", ro: "De luni până vineri circulă între 06:10 și 19:50, cu o cursă suplimentară la ora 21:00 doar în zilele de școală. Sâmbăta, duminica și în zilele de sărbătoare există o singură plecare, la ora 08:15. Merge pe drumul vechi, nu pe autostradă." },
+    nota:{ es:"Pocas salidas al día, y menos los sábados, domingos y festivos (según el horario de TITSA). Va por la carretera vieja, no por la autopista.", en:"Few departures a day, and fewer on Saturdays, Sundays and holidays (according to TITSA's timetable). It takes the old road, not the motorway.", fr:"Peu de départs par jour, et moins le samedi, le dimanche et les jours fériés (selon les horaires de TITSA). Il emprunte l'ancienne route, pas l'autoroute.", de:"Wenige Fahrten am Tag, samstags, sonntags und feiertags noch weniger (laut Fahrplan von TITSA). Er fährt über die alte Landstraße, nicht über die Autobahn.", it:"Poche corse al giorno, e meno il sabato, la domenica e i festivi (secondo l'orario di TITSA). Passa per la strada vecchia, non per l'autostrada.", nl:"Weinig ritten per dag, en minder op zaterdag, zondag en feestdagen (volgens de dienstregeling van TITSA). Hij rijdt over de oude weg, niet over de snelweg.", zh:"每天班次很少，周六、周日及节假日更少（据TITSA时刻表）。走老公路，不走高速。", zht:"每天班次很少，週六、週日及假日更少（據TITSA時刻表）。走老公路，不走高速。", bg:"Малко курсове на ден, а в събота, неделя и на празници още по-малко (според разписанието на TITSA). Минава по стария път, не по магистралата.", pl: "Mało kursów dziennie, a w soboty, niedziele i święta jeszcze mniej (według rozkładu TITSA). Jedzie starą drogą, nie autostradą.", ro: "Puține plecări pe zi, și mai puține sâmbăta, duminica și în zilele de sărbătoare (conform orarului TITSA). Merge pe drumul vechi, nu pe autostradă." },
     paradas:["7255","8373","7386","8373","7832","7831","7830","7829","7828","7827","7795","7796","7797","7798","7799","7800","7801","7802","7803","7804","7805","7806","7807","7808","7809","7810","7839","7840","7841","7842","7843","7844","7845","7846","7847","7890","7889","7888","7887","7886","7885","7884","7883","7882","8339","7881","7880","7726","7727","7729","7730","7731","7732","7733","7734","7735","7736","7737","7564","7739","7740","7741","7742","7743","7744","7745","7746","7747","7748","7749","7750","7751","7752","7753","7754","7755","8337","7756","7757","2247"],
     terminales:["7255","2247"],
     /* Trazado real de la carretera. Fuente: shapes.txt del GTFS oficial de
@@ -4620,7 +4658,7 @@ const TITSA_LINES = [
   },
   {
     id:"bus-365", numero:"365", nombre:"Buenavista del Norte — Masca",
-    color:"#1B5E20", tipo:"norte", frecuencia:"4-6 salidas/día", precio:"1,45 €", precioDesde:true, minutos:40,
+    color:"#1B5E20", tipo:"norte", frecuencia:"1 salida/día", precio:"1,45 €", precioDesde:true, minutos:40,
     servicio:{ desde:"05:55", hasta:"18:15" },
     paradas:["4461","4538","4539","4540","4541","4542","4543","2760","4544","4545","4546","4547","2758","2752","4548","2756","4549","4550","4551","2754","4552","4553","4554"],
     terminales:["4461","4554"],
@@ -4676,7 +4714,7 @@ const TITSA_LINES = [
        NO lleva precio porque no aparece en ninguna de las dos fuentes: hay que
        confirmarlo antes de ponerlo, y el panel ya se lo salta si falta. */
     id:"bus-449", numero:"449", nombre:"Adeje (El Cerco) \u2014 Taucho \u2014 Tijoco Alto \u2014 Tijoco Bajo",
-    color:"#F57C00", tipo:"sur", frecuencia:"6 salidas \u00b7 solo laborables", precio:"1,45 €", precioDesde:true, minutos:105,
+    color:"#F57C00", tipo:"sur", frecuencia:"L-V, 6 salidas/día", precio:"1,45 €", precioDesde:true, minutos:105,
     servicio:{ desde:"06:30", hasta:"20:20" },
     nota:"Circular. Salidas desde Adeje (El Cerco): 6:30, 8:30, 11:30, 14:00, 16:00 y 19:00. Solo dias laborables.",
     paradas:["7454","7455","7516","7463","7464","7465","8410","8411","8412","8413","8414","8413","8412","8411","8410","7466","7467","8419","8420","8423","8430","8421","8420","8419","7468","7469","8424","8425","8427","8428","8429","7467","7466","7465","8323","7506","7507","7453","7454"],
@@ -4706,7 +4744,7 @@ const TITSA_LINES = [
        2 km en recta, pero la vuelta se los da por las medianias. Sus dos
        cabeceras si son las que modelamos, que es la condicion para aplicar
        el tiempo oficial, asi que los 20 minutos valen. */
-    color:"#6D4C41", tipo:"sur", frecuencia:"3-5 salidas/día", precio:"1,45 €", precioDesde:true, minutos:20,
+    color:"#6D4C41", tipo:"sur", frecuencia:"L-V, 3 salidas/día", precio:"1,45 €", precioDesde:true, minutos:20,
     servicio:{ desde:"07:15", hasta:"18:40" },
     paradas:["8084","7481","7480","7479","8155","7954","7477","7494"],
     terminales:["8084","7494"],
@@ -4718,7 +4756,7 @@ const TITSA_LINES = [
   },
   {
     id:"bus-493", numero:"493", nombre:"Guía de Isora — Playa San Juan — Alcalá — Los Gigantes (por TF-463)",
-    color:"#8D6E63", tipo:"sur", frecuencia:"60-90 min", precio:"1,45 €", precioDesde:true, minutos:55,
+    color:"#8D6E63", tipo:"sur", frecuencia:"3 salidas/día", precio:"1,45 €", precioDesde:true, minutos:55,
     servicio:{ desde:"06:30", hasta:"20:45" },
     paradas:["7494","7477","7478","8155","7955","8140","7956","7957","7958","7959","7960","7961","7962","7963","7964","7965","7966","8026","8024","7240","7217","7219","8318","7220","7221","7222","7223","8156","7225","7226","7227","7228"],
     terminales:["7494","7228"],
@@ -4730,7 +4768,7 @@ const TITSA_LINES = [
   },
   {
     id:"bus-494", numero:"494", nombre:"Guía de Isora — Playa San Juan — Alcalá — Los Gigantes (por Piedra Hincada)",
-    color:"#A1887F", tipo:"sur", frecuencia:"4 salidas/día", precio:"1,45 €", precioDesde:true, minutos:45,
+    color:"#A1887F", tipo:"sur", frecuencia:"5-7 salidas/día", precio:"1,45 €", precioDesde:true, minutos:45,
     servicio:{ desde:"07:35", hasta:"17:15" },
     paradas:["7698","7954","7477","7494","7475","7474","7473","7997","8365","7996","8363","7995","8351","7994","8371","8369","7214","7215","8026","8024","7240","7217","7219","8318","7220","7221","7222","7223","8156","7225","7226","7227","7228"],
     terminales:["7698","7228"],
@@ -4807,7 +4845,7 @@ const TITSA_LINES = [
 
        En verano refuerzan con salidas extra, pero sin horario concreto no
        se puede escribir en la ficha. */
-    color:"#7CB342", tipo:"norte", frecuencia:"60 min", precio:"1,45 €", precioDesde:true, minutos:20,
+    color:"#7CB342", tipo:"norte", frecuencia:"6 salidas/día", precio:"1,45 €", precioDesde:true, minutos:20,
     servicio:{ desde:"06:50", hasta:"21:10" },
     paradas:["1950","1951","1952","1205","1204","1203","1202","1907","1908","1957","1958","1959","1960","1961","1962","2726","2727","1960","1965","1958","1957","1908","1907","1906","1948","1949","1249","1950"],
     terminales:["1950","1950"],
@@ -4821,7 +4859,7 @@ const TITSA_LINES = [
     id:"bus-023", numero:"023", nombre:"Tacoronte — El Calvario — El Pris",
     /* El Calvario va en el nombre y no como parada, igual que en la 011,
        que tambien lo nombra: no hay coordenada suya. */
-    color:"#9CCC65", tipo:"norte", frecuencia:"90 min", precio:"1,45 €", precioDesde:true, minutos:20,
+    color:"#9CCC65", tipo:"norte", frecuencia:"7 salidas/día", precio:"1,45 €", precioDesde:true, minutos:20,
     servicio:{ desde:"07:05", hasta:"20:30" },
     paradas:["1950","1951","1952","1205","1204","1203","1979","1980","2750","1981","1982","1983","1965","1985","1986","1987","2644","1993","1994","1995","1996","1994","1993","1988","1989","1990","1989","1988","2644","1987","1986","1985","1965","1983","1982","1981","2750","1980","1979","1203","1202","1906","1948","1949","1249","1950"],
     terminales:["1950","1950"],
@@ -4874,10 +4912,22 @@ const TITSA_LINES = [
        Su parada mas alejada de esta polilinea queda a 42 m.
        Titulo corregido: el anterior no sirve La Guancha. */
     id:"bus-106", numero:"106", nombre:"Santa Cruz — Hospital Universitario — Icod (directa)",
-    color:"#00695C", tipo:"norte", frecuencia:"60-90 min", precio:"1,45 €", precioDesde:true, minutos:70,
+    color:"#00695C", tipo:"norte", frecuencia:"L-V, 3-6 salidas/día", precio:"1,45 €", precioDesde:true, minutos:70,
     servicio:{ desde:"07:00", hasta:"20:45" },
     paradas:["4358","4348","4342","4374","4969","4338","4162","5093","2582","2393","1373","1374","1280","9413","9181"],
     terminales:["4358","9181"],
+    /* Nota 124: donde no recoge o no deja, de la web de TITSA (el GTFS no lo trae). sentido: 1, el del recorrido;
+       -1, al reves. desde y hasta: indices de «paradas», en el orden en que pasa, los dos incluidos; claves:
+       las de esas dos paradas, para ver que siguen ahi. Lo usa busNoPara, en index.html. */
+    restricciones:[
+      { sentido:1, no:"subir", desde:8, hasta:14, claves:["2582","9181"],
+        fuente:"titsa.com, línea 106 (leída el 9-12-2026): «En sentido Santa Cruz, desde El Coromoto y el Intercambiador de Santa Curz, NO realiza las paradas para recoger»" },
+      { sentido:1, no:"bajar", desde:0, hasta:5, claves:["4358","4338"],
+        fuente:"titsa.com, línea 106 (leída el 9-12-2026): «En sentido Santa Cruz, entre la estación de Icod de Los Vinos y San Juan de La Rambla NO para para dejar»",
+        lectura:"las dos incluidas" },
+      { sentido:-1, no:"bajar", desde:14, hasta:9, claves:["9181","2393"],
+        fuente:"titsa.com, línea 106 (leída el 9-12-2026): «En sentido Icod, entre Intercambiador SC y Campus Guajara (Incluida) no para para dejar»" },
+    ],
     via:[[28.36936,-16.71983],[28.36953,-16.71953],[28.3696,-16.71974],[28.36922,-16.72043],[28.37042,-16.72195],[28.37045,-16.72267],[28.37065,-16.72311],[28.37088,-16.72331],[28.37122,-16.72323],[28.37241,-16.72176],[28.37285,-16.72084],[28.37288,-16.71991],[28.37248,-16.71793],[28.37287,-16.71635],[28.37362,-16.71538],[28.37489,-16.71449],[28.37784,-16.71183],[28.37996,-16.70683],[28.37995,-16.70614],[28.37975,-16.7057],[28.37865,-16.70484],[28.3783,-16.70388],[28.37936,-16.69986],[28.37872,-16.69688],[28.37927,-16.69453],[28.37995,-16.69301],[28.38024,-16.69185],[28.38099,-16.68172],[28.38036,-16.67944],[28.38043,-16.67882],[28.38074,-16.67837],[28.38172,-16.67771],[28.38195,-16.67685],[28.3827,-16.67722],[28.38488,-16.6774],[28.38805,-16.6756],[28.38897,-16.67473],[28.38919,-16.6738],[28.38837,-16.67003],[28.38847,-16.6686],[28.38887,-16.6664],[28.38989,-16.66422],[28.39061,-16.66108],[28.39107,-16.66044],[28.39174,-16.65999],[28.39489,-16.65906],[28.39529,-16.65865],[28.39548,-16.65812],[28.39548,-16.65753],[28.39456,-16.65418],[28.39378,-16.65292],[28.39279,-16.64925],[28.39292,-16.64804],[28.39399,-16.64479],[28.39411,-16.64378],[28.39399,-16.64198],[28.39292,-16.63895],[28.3928,-16.63809],[28.39337,-16.63488],[28.39397,-16.63348],[28.39403,-16.63181],[28.39378,-16.63105],[28.393,-16.62979],[28.39279,-16.62827],[28.39145,-16.62598],[28.39209,-16.62334],[28.39226,-16.62105],[28.39295,-16.61754],[28.39291,-16.61343],[28.39239,-16.61163],[28.39271,-16.60927],[28.39243,-16.60802],[28.39167,-16.60693],[28.39161,-16.6062],[28.39229,-16.6048],[28.39222,-16.60284],[28.39346,-16.59806],[28.39505,-16.59498],[28.39515,-16.59434],[28.39489,-16.59364],[28.39333,-16.59229],[28.39198,-16.59003],[28.39211,-16.58918],[28.39395,-16.58755],[28.39421,-16.58656],[28.39407,-16.58598],[28.39295,-16.58438],[28.39237,-16.58314],[28.39154,-16.57938],[28.39101,-16.57913],[28.39137,-16.5785],[28.39143,-16.57593],[28.39319,-16.56471],[28.39425,-16.562],[28.39446,-16.56103],[28.39445,-16.55929],[28.39389,-16.5558],[28.39391,-16.55382],[28.39457,-16.55195],[28.39676,-16.54915],[28.39728,-16.54775],[28.39751,-16.54651],[28.39765,-16.54463],[28.39754,-16.54296],[28.39658,-16.53829],[28.39678,-16.53671],[28.39762,-16.53443],[28.39782,-16.53342],[28.39786,-16.52913],[28.3977,-16.5259],[28.3981,-16.52255],[28.3983,-16.52218],[28.39822,-16.52231],[28.40053,-16.52003],[28.40388,-16.514],[28.40605,-16.51159],[28.4086,-16.51008],[28.41216,-16.50922],[28.41549,-16.50702],[28.41778,-16.50526],[28.42514,-16.49855],[28.42584,-16.49746],[28.42632,-16.49627],[28.42712,-16.49168],[28.42808,-16.48913],[28.42942,-16.48718],[28.43205,-16.48437],[28.43288,-16.48315],[28.4406,-16.46896],[28.44228,-16.46719],[28.45341,-16.45846],[28.45466,-16.45725],[28.45587,-16.45548],[28.46431,-16.44002],[28.46616,-16.43496],[28.46723,-16.43398],[28.4695,-16.4335],[28.47027,-16.4331],[28.47214,-16.4306],[28.47256,-16.42973],[28.47274,-16.42871],[28.47222,-16.42452],[28.47227,-16.42274],[28.47273,-16.42113],[28.47574,-16.41341],[28.47604,-16.40632],[28.47633,-16.40468],[28.47682,-16.40351],[28.48279,-16.39354],[28.48756,-16.38321],[28.48972,-16.37897],[28.49054,-16.37671],[28.49105,-16.37465],[28.49136,-16.37252],[28.49149,-16.37008],[28.4909,-16.35885],[28.49062,-16.35639],[28.48952,-16.35181],[28.48914,-16.34888],[28.48962,-16.3349],[28.48925,-16.33308],[28.48693,-16.32508],[28.48623,-16.324],[28.48132,-16.3189],[28.45451,-16.2919],[28.45364,-16.29133],[28.45293,-16.29113],[28.44944,-16.29145],[28.44833,-16.29132],[28.4473,-16.29077],[28.44654,-16.28986],[28.44632,-16.28869],[28.44638,-16.2877],[28.44786,-16.28305],[28.44953,-16.27949],[28.4528,-16.27351],[28.45355,-16.27144],[28.45512,-16.26945],[28.45667,-16.2664],[28.45715,-16.26459],[28.45711,-16.26093],[28.45904,-16.25313]]
   },
   {
@@ -4911,7 +4961,7 @@ const TITSA_LINES = [
   },
   {
     id:"bus-126", numero:"126", nombre:"Santa Cruz — Hospital Candelaria — Campus Guajara — Caletillas — Candelaria",
-    color:"#BF360C", tipo:"sur", frecuencia:"60 min", precio:"1,45 €", precioDesde:true, minutos:40,
+    color:"#BF360C", tipo:"sur", frecuencia:"L-V, 2 salidas/día", precio:"1,45 €", precioDesde:true, minutos:40,
     servicio:{ desde:"06:55", hasta:"21:40" },
     paradas:["9181","9385","9386","9387","9110","9114","1505","1506","1507","1282","2406","1283","2454","1974","1972","1977","1151","2610","1115","7116","7117","7118","7018","7019","7020","7021","7023","7024","7025","7026","8053","8128","8129","8028","8031","8028","7710","7058","7059","2244","7060","7061","7062","7063","2788","7067","8176","8177","8052","7064","7065","7066","7067","7068","7069","7070","7071","7072","7073","7074","2247"],
     terminales:["9181","2247"],
@@ -4985,7 +5035,7 @@ const TITSA_LINES = [
     /* Solo laborables y dias lectivos. Su cabecera es El Roque, y de El Roque
        no hay coordenada: se usa el Cruce de San Miguel, que es lo mas cerca
        que tenemos y esta en el mismo municipio. */
-    color:"#FF8A65", tipo:"sur", frecuencia:"4 salidas/día", precio:"1,45 €", precioDesde:true, minutos:35,
+    color:"#FF8A65", tipo:"sur", frecuencia:"1 salida/día", precio:"1,45 €", precioDesde:true, minutos:35,
     servicio:{ desde:"06:50", hasta:"15:30" },
     paradas:["7272","7271","7270","7269","7268","7267","7134","8188","7134","7352","7265","7264","7263","7262","7261","7260","7259","7258","7257","7256","7255","8373","7386","7387","7388","7389","7391","7392","7393","7394","7395","7396","7397","7398"],
     terminales:["7272","7398"],
@@ -4997,7 +5047,7 @@ const TITSA_LINES = [
   },
   {
     id:"bus-411", numero:"411", nombre:"Granadilla — San Isidro — El Médano (Montaña Pelada)",
-    color:"#FFAB91", tipo:"sur", frecuencia:"6 salidas/día", precio:"1,45 €", precioDesde:true, minutos:35,
+    color:"#FFAB91", tipo:"sur", frecuencia:"L-V, 6-7 salidas/día", precio:"1,45 €", precioDesde:true, minutos:35,
     servicio:{ desde:"07:10", hasta:"19:30" },
     paradas:["8194","8193","8197","7271","7272","7271","7270","7269","7268","7267","7134","8188","7134","7352","7265","7264","7263","7262","7261","7260","7259","7258","7257","7256","7255"],
     terminales:["8194","7255"],
@@ -5050,7 +5100,7 @@ const TITSA_LINES = [
     /* Falta Chayofa: el GTFS solo trae «Chayofa Sport», y el recorrido
        oficial de esta linea pasa a 1,2 km de esa parada. */
     id:"bus-482", numero:"482", nombre:"Vilaflor — La Escalona — Arona — Los Cristianos",
-    color:"#8D6E63", tipo:"sur", frecuencia:"4 salidas/día", precio:"1,45 €", precioDesde:true, minutos:50,
+    color:"#8D6E63", tipo:"sur", frecuencia:"3-8 salidas/día", precio:"1,45 €", precioDesde:true, minutos:50,
     servicio:{ desde:"07:15", hasta:"18:15" },
     paradas:["7140","8162","8158","8160","7417","7415","7414","7413","7412","7411","7410","7409","7408","7407","7648","7649","7650","7651","7652","7653","7654","7655","7656","7624","7625","7626","7627","7628","7629","7630","7631","7632","7633","7637","7634","7672","8362"],
     terminales:["7140","8362"],
@@ -5088,7 +5138,7 @@ const TITSA_LINES = [
        Gavias queda a 230 m de La Verdellada, que comparten la 201, la
        206 y la 026. Son dos paradas distintas y a 230 m se anda en
        cuatro minutos, asi que no se junta ningun nodo a la fuerza. */
-    color:"#37474F", tipo:"municipal", frecuencia:"6 salidas/día", precio:"1,45 €", minutos:20,
+    color:"#37474F", tipo:"municipal", frecuencia:"L-V, 6 salidas/día", precio:"1,45 €", minutos:20,
     servicio:{ desde:"08:00", hasta:"19:55" },
     paradas:["2625","2549","1288","2481","2480","2479","2478","2477","2476","2475","1183","2483","2484","2485","2486","2510","2511","2512","2700","2701","1290","1710","2431","1732","2632","2646","2625"],
     terminales:["2625","2625"],
@@ -5112,7 +5162,7 @@ const TITSA_LINES = [
   },
   {
     id:"bus-270", numero:"270", nombre:"La Laguna — Las Canteras — Las Mercedes",
-    color:"#607D8B", tipo:"municipal", frecuencia:"30-60 min", precio:"1,45 €", minutos:20,
+    color:"#607D8B", tipo:"municipal", frecuencia:"L-V, 3 salidas/día", precio:"1,45 €", minutos:20,
     servicio:{ desde:"06:05", hasta:"21:55" },
     paradas:["2830","1370","2026","2549","1723","1290","1291","1292","1293","1294","2395","2396","2078","2079","2080","2081","2082","2083","2084","2085","2086"],
     terminales:["2830","2086"],
@@ -5140,7 +5190,7 @@ const TITSA_LINES = [
   },
   {
     id:"bus-347", numero:"347", nombre:"La Orotava — Benijos — Palo Blanco — Los Realejos",
-    color:"#388E3C", tipo:"norte", frecuencia:"6 salidas/día", precio:"1,45 €", precioDesde:true, minutos:40,
+    color:"#388E3C", tipo:"norte", frecuencia:"8-9 salidas/día", precio:"1,45 €", precioDesde:true, minutos:40,
     servicio:{ desde:"07:15", hasta:"18:30" },
     paradas:["4009","4052","4053","4225","4226","4227","4278","4228","4229","4935","4230","4231","4232","4233","4234","4235","4236","4237","4238","4239","4240","4241","5235","4282","4283","4284","4285","4286","4287","5238","4288","4289","4290","4947","4948","4947","4290","4291","4292","4293","4294","4295","4296","4297","4298","4299","4300","4301","4302","5214","2737","5174","5027","4076","4119"],
     terminales:["4009","4119"],
@@ -5165,10 +5215,18 @@ const TITSA_LINES = [
   },
   {
     id:"bus-364", numero:"364", nombre:"Icod — La Guancha — San Juan de la Rambla",
-    color:"#558B2F", tipo:"norte", frecuencia:"6 salidas/día", precio:"1,45 €", precioDesde:true, minutos:35,
+    color:"#558B2F", tipo:"norte", frecuencia:"L-V, 3-5 salidas/día", precio:"1,45 €", precioDesde:true, minutos:35,
     servicio:{ desde:"07:15", hasta:"19:15" },
     paradas:["4358","4357","4356","4355","4354","4353","4352","4351","4366","4349","4348","5163","4348","4347","4370","4344","4372","4342","5207","4507","4508","4414","4413","4730","4729","4728","4727","5225","4726","4725","4724","4723","4976","4340"],
     terminales:["4358","4340"],
+    /* Nota 124: donde no recoge o no deja, de la web de TITSA (el GTFS no lo trae). sentido: 1, el del recorrido;
+       -1, al reves. desde y hasta: indices de «paradas», en el orden en que pasa, los dos incluidos; claves:
+       las de esas dos paradas, para ver que siguen ahi. Lo usa busNoPara, en index.html. */
+    restricciones:[
+      { sentido:-1, no:"subir", desde:11, hasta:11, claves:["5163","5163"],
+        fuente:"titsa.com, línea 364 (leída el 9-12-2026), sentido Icod de los Vinos: «Sólo pasa por el Hospital del Norte si lleva pasaje para el Hospital»",
+        lectura:"se baja si se va al Hospital; subir allí, no se puede contar con ello" },
+    ],
     /* Trazado real de la carretera. Fuente: shapes.txt del GTFS oficial de
        TITSA (13-ago-2026), shape 389. Simplificado con Douglas-Peucker a
        12 m: 160 puntos de 1071, 19.3 km. La distancia media de sus paradas a
@@ -5198,7 +5256,7 @@ const TITSA_LINES = [
   {
     id:"bus-410", numero:"410", nombre:"IES Granadilla — San Isidro — Los Abrigos",
     /* Refuerzo escolar y laboral: cierra a las 15:10. */
-    color:"#FF7043", tipo:"sur", frecuencia:"60 min", precio:"1,45 €", precioDesde:true, minutos:40,
+    color:"#FF7043", tipo:"sur", frecuencia:"L-V, 1-2 salidas/día", precio:"1,45 €", precioDesde:true, minutos:40,
     servicio:{ desde:"06:45", hasta:"15:10" },
     paradas:["7279","7278","7277","7276","7275","7274","7270","7271","7272","7271","7270","7269","7268","7267","7134","8188","7134","7352","7265","7264","7263","7262","7261","7260","7259","7258","7257","7256","7255","8373","7386"],
     terminales:["7279","7386"],
@@ -5216,7 +5274,7 @@ const TITSA_LINES = [
        Su parada mas alejada de esta polilinea queda a 19 m.
        Titulo corregido: el anterior no sirve Los Abrigos. */
     id:"bus-412", numero:"412", nombre:"Granadilla — San Isidro",
-    color:"#FF8A65", tipo:"sur", frecuencia:"4 salidas/día", precio:"1,45 €", precioDesde:true, minutos:40,
+    color:"#FF8A65", tipo:"sur", frecuencia:"L-V, 1 salida/día", precio:"1,45 €", precioDesde:true, minutos:40,
     servicio:{ desde:"06:55", hasta:"14:45" },
     paradas:["7134","7352","7265","7264","7263","7262","7261","7701","7702","7703","7705","7703","7702","7701","7261","7260","7259","7258","8203","8205","8206","8202","8201","7445","7387","7386","8373","7255"],
     terminales:["7134","7255"],
@@ -5224,7 +5282,7 @@ const TITSA_LINES = [
   },
   {
     id:"bus-419", numero:"419", nombre:"IES Granadilla — Vilaflor — La Escalona",
-    color:"#E64A19", tipo:"sur", frecuencia:"3 salidas/día", precio:"1,45 €", precioDesde:true, minutos:50,
+    color:"#E64A19", tipo:"sur", frecuencia:"L-V, 1-2 salidas/día", precio:"1,45 €", precioDesde:true, minutos:50,
     servicio:{ desde:"06:40", hasta:"15:05" },
     paradas:["8362","7672","7634","7637","7633","7632","7631","7630","8199","8130","8345","8347","7397","7396","7395","7394","7393","7392","8131","7391","7389","7445","7387","7386","8373","7255"],
     terminales:["8362","7255"],
@@ -5238,7 +5296,7 @@ const TITSA_LINES = [
     /* Falta Los Blanquitos: existe en el GTFS pero el recorrido oficial
        pasa a 418 m sin parar. El Desierto ya entra. */
     id:"bus-463", numero:"463", nombre:"Chimiche — IES Granadilla",
-    color:"#D84315", tipo:"sur", frecuencia:"3 salidas/día", precio:"1,45 €", precioDesde:true, minutos:30,
+    color:"#D84315", tipo:"sur", frecuencia:"L-V, 1 salida/día", precio:"1,45 €", precioDesde:true, minutos:30,
     servicio:{ desde:"06:55", hasta:"14:40" },
     paradas:["7255","8373","7386","7387","7388","8201","8202","8203","7258","7259","7260","7261","7701","7702","7703","7704","7791","7792","7793","7794","8217","7795","7796","7797","7798","7799","7800"],
     terminales:["7255","7800"],
@@ -5349,7 +5407,7 @@ const TITSA_LINES = [
        Su parada mas alejada de esta polilinea queda a 26 m.
        Titulo corregido: el anterior no sirve Mayorazgo. */
     id:"bus-372", numero:"372", nombre:"Circular Las Dehesas — San Antonio — La Piedad",
-    color:"#66BB6A", tipo:"norte", frecuencia:"30-60 min", precio:"1,45 €", precioDesde:true, minutos:20,
+    color:"#66BB6A", tipo:"norte", frecuencia:"2-12 salidas/día", precio:"1,45 €", precioDesde:true, minutos:20,
     servicio:{ desde:"06:45", hasta:"20:30" },
     paradas:["4845","5183","5177","4846","4223","4847","4848","5059","5060","5061","5062","4056","5187","4057","4058","5178","4841","4842","4058","4056","4141","5188","5051","5052","5053","5064","5065","4850","4142","4053","5169","4009","4847","4223","4845"],
     terminales:["4845","4845"],
@@ -5357,7 +5415,7 @@ const TITSA_LINES = [
   },
   {
     id:"bus-376", numero:"376", nombre:"La Orotava — Las Dehesas — El Rincón",
-    color:"#81C784", tipo:"norte", frecuencia:"6 salidas/día", precio:"1,45 €", precioDesde:true, minutos:25,
+    color:"#81C784", tipo:"norte", frecuencia:"5-6 salidas/día", precio:"1,45 €", precioDesde:true, minutos:25,
     servicio:{ desde:"07:10", hasta:"19:00" },
     paradas:["4835","4834","4833","4832","4831","4820","5220","4223","4847","4009","4847","4223","4845"],
     terminales:["4835","4845"],
@@ -5369,7 +5427,7 @@ const TITSA_LINES = [
   },
   {
     id:"bus-421", numero:"421", nombre:"Valle San Lorenzo — IES Las Galletas",
-    color:"#FFA726", tipo:"sur", frecuencia:"4 salidas/día", precio:"1,45 €", precioDesde:true, minutos:35,
+    color:"#FFA726", tipo:"sur", frecuencia:"L-V, 2 salidas/día", precio:"1,45 €", precioDesde:true, minutos:35,
     servicio:{ desde:"07:05", hasta:"14:55" },
     paradas:["8200","7298","7297","7296","7295","7294","7293","7292","7335","8404","7290","8314","8106","8107","8393","7417","7415","7414","7413","7412","7411","7410","7409","7408","7407","7406","7405","7404","7430"],
     terminales:["8200","7430"],
@@ -5382,7 +5440,7 @@ const TITSA_LINES = [
   {
     id:"bus-486", numero:"486", nombre:"IES San Miguel — Las Chafiras — Guargacho — El Fraile",
     /* Refuerzo comarcal: solo lectivos. */
-    color:"#FFB74D", tipo:"sur", frecuencia:"3 salidas/día", precio:"1,45 €", precioDesde:true, minutos:30,
+    color:"#FFB74D", tipo:"sur", frecuencia:"L-V, 1-2 salidas/día", precio:"1,45 €", precioDesde:true, minutos:30,
     servicio:{ desde:"07:00", hasta:"14:45" },
     paradas:["8316","7370","7371","8082","8081","7374","8189","7287","7288","8404","7291","7292","7293","7294","7295","7296","7297","7298","7302","7303","7304","7321","7322"],
     terminales:["8316","7322"],
@@ -5423,7 +5481,7 @@ const TITSA_LINES = [
        El orden es el del nombre de la linea y no el que saldria de mirar
        la recta desde Santa Cruz. Cuesta 730 m mas de recorrido, pero el
        orden de las paradas lo pone quien opera la linea. */
-    color:"#0097A7", tipo:"sur", frecuencia:"30-45 min", precio:"1,45 €", precioDesde:true, minutos:30,
+    color:"#0097A7", tipo:"sur", frecuencia:"5-12 salidas/día", precio:"1,45 €", precioDesde:true, minutos:30,
     servicio:{ desde:"06:30", hasta:"21:40" },
     paradas:["9181","1747","1748","2358","1764","1767","1100","1101","1102","1103","2678","1104","1160","1161","1162","1128","1168","1167","1166","1165","1164","1163","1128","1169","1170","1176","1178","1179","1178","7199","1152","1153","1154","2420","2590","2589","1155","1154","1153","1158","1159","1104","2606","2678","1103","1102","1101","1100","1769","1770","1772","1773","1774","1775","1782","1784","9413","9181"],
     terminales:["9181","9181"],
@@ -5435,7 +5493,7 @@ const TITSA_LINES = [
   },
   {
     id:"bus-139", numero:"139", nombre:"Santa Cruz — Radazul Bajo — Tabaiba Baja",
-    color:"#00ACC1", tipo:"sur", frecuencia:"60 min", precio:"1,45 €", precioDesde:true, minutos:30,
+    color:"#00ACC1", tipo:"sur", frecuencia:"5-12 salidas/día", precio:"1,45 €", precioDesde:true, minutos:30,
     servicio:{ desde:"06:10", hasta:"21:10" },
     paradas:["9181","1747","1748","2358","1764","1767","1100","1101","1102","1103","2678","1104","1152","1153","1154","2420","2590","2589","1155","1154","1153","1158","1159","1115","7116","1178","1179","1178","1176","1170","1169","1168","1167","1166","1165","1164","1163","1162","1161","1160","1159","1104","2606","2678","1103","1102","1101","1100","1769","1770","1772","1773","1774","1775","1782","1784","9413","9181"],
     terminales:["9181","9181"],
@@ -5470,7 +5528,7 @@ const TITSA_LINES = [
        0,50 km, que para una urbanizacion en una franja estrecha bajo Montaña
        Guaza es lo que una malla de un kilometro puede fallar. Si en el mapa
        apareciera en el agua, le faltarian unos 300 m al este. */
-    color:"#EF5350", tipo:"sur", frecuencia:"60 min", precio:"1,45 €", precioDesde:true, minutos:45,
+    color:"#EF5350", tipo:"sur", frecuencia:"L-V, 1-11 salidas/día", precio:"1,45 €", precioDesde:true, minutos:45,
     servicio:{ desde:"06:30", hasta:"20:45" },
     paradas:["8106","8107","8393","7312","7311","7310","7309","7308","7307","7306","7322","7324","7304","7303","7302","7299","8248","7713","7293","7294","7295","8105","8376","8097","8098","8101","8165","8100","8099","8101","8098","8103","8376","7310","7311","7312","8393","8107","8187"],
     terminales:["8106","8187"],
@@ -5496,7 +5554,7 @@ const TITSA_LINES = [
      ha llegado nunca frecuencia, precio, horario ni tiempo. */
   {
     id:"bus-032", numero:"032", nombre:"Güímar — El Socorro — Las Eras — La Sombrera",
-    color:"#6D4C41", tipo:"sur", frecuencia:"4 salidas/día", precio:"1,45 €", precioDesde:true, minutos:45,
+    color:"#6D4C41", tipo:"sur", frecuencia:"1-5 salidas/día", precio:"1,45 €", precioDesde:true, minutos:45,
     servicio:{ desde:"06:35", hasta:"18:50" },
     paradas:["7539","7538","7537","8349","7536","7535","7534","7533","7531","7731","7730","7729","7727","7726","7555","7554","7553","7552","7551","7189","7190","7191","7123","7083","7084","8007","7084","7083","7082","7384","7080","7093","7076","7075","7756","7757","2247"],
     terminales:["7539","2247"],
@@ -5520,7 +5578,7 @@ const TITSA_LINES = [
   },
   {
     id:"bus-142", numero:"142", nombre:"Santa Cruz — Añaza — Santa María del Mar — Barranco Hondo",
-    color:"#F4511E", tipo:"sur", frecuencia:"30-45 min", precio:"1,45 €", precioDesde:true, minutos:25,
+    color:"#F4511E", tipo:"sur", frecuencia:"L-V, 3 salidas/día", precio:"1,45 €", precioDesde:true, minutos:25,
     servicio:{ desde:"06:05", hasta:"21:20" },
     paradas:["1139","1138","1137","1136","1135","1134","1133","1132","2200","1121","2575","2576","2577","2578","2579","7199","1125","1104","2606","2678","1103","1102","1101","1100","1769","1770","1772","1773","1774","1775","1782","1784","9413","9181"],
     terminales:["1139","9181"],
@@ -5545,7 +5603,7 @@ const TITSA_LINES = [
   },
   {
     id:"bus-357", numero:"357", nombre:"Icod — Hospital del Norte",
-    color:"#388E3C", tipo:"norte", frecuencia:"30-40 min", precio:"1,45 €", precioDesde:true, minutos:15,
+    color:"#388E3C", tipo:"norte", frecuencia:"8-13 salidas/día", precio:"1,45 €", precioDesde:true, minutos:15,
     servicio:{ desde:"06:30", hasta:"21:45" },
     paradas:["4358","4357","4356","4355","4354","4353","4352","4351","4366","4349","4348","4347","4348","5163","4349","4350","4351","4352","4353","4354","4355","4356","4357","4358"],
     terminales:["4358","4358"],
@@ -5571,7 +5629,7 @@ const TITSA_LINES = [
   },
   {
     id:"bus-360", numero:"360", nombre:"Icod — La Montañeta — San José de los Llanos — Erjos",
-    color:"#558B2F", tipo:"norte", frecuencia:"5 salidas/día", precio:"1,45 €", precioDesde:true, minutos:45,
+    color:"#558B2F", tipo:"norte", frecuencia:"8-11 salidas/día", precio:"1,45 €", precioDesde:true, minutos:45,
     servicio:{ desde:"06:50", hasta:"18:40" },
     paradas:["4668","4669","4670","4603","4602","4601","4600","4599","4598","4597","4596","4595","4594","4593","4592","4591","4590","4589","4588","4587","4586","4584","4585","4583","4625","4582","4581","4580","4579","4578","4577","4576","4575","4574","4740","4762","4356","4357","4358"],
     terminales:["4668","4358"],
@@ -5599,7 +5657,7 @@ const TITSA_LINES = [
   },
   {
     id:"bus-366", numero:"366", nombre:"Buenavista — El Palmar — Las Portelas",
-    color:"#1B5E20", tipo:"norte", frecuencia:"5 salidas/día", precio:"1,45 €", precioDesde:true, minutos:25,
+    color:"#1B5E20", tipo:"norte", frecuencia:"2-3 salidas/día", precio:"1,45 €", precioDesde:true, minutos:25,
     servicio:{ desde:"06:40", hasta:"18:50" },
     paradas:["4550","4549","2756","4548","2752","2758","4547","4546","4545","4567","2760","4543","4542","4541","4540","4539","4538","4461"],
     terminales:["4550","4461"],
@@ -5641,7 +5699,7 @@ const TITSA_LINES = [
   },
   {
     id:"bus-392", numero:"392", nombre:"Icod — El Tanque — Ruigómez — Erjos",
-    color:"#0097A7", tipo:"norte", frecuencia:"60-90 min", precio:"1,45 €", precioDesde:true, minutos:35,
+    color:"#0097A7", tipo:"norte", frecuencia:"L-V, 2 salidas/día", precio:"1,45 €", precioDesde:true, minutos:35,
     servicio:{ desde:"06:15", hasta:"20:25" },
     paradas:["4668","4667","4666","4665","4664","4663","4662","4704","4660","4659","4658","4657","4656","4655","4654","4712","5050","4652","4651","4650","4649","4648","4647","4646","4645","4644","4643","4432","4358"],
     terminales:["4668","4358"],
@@ -5671,7 +5729,7 @@ const TITSA_LINES = [
        Su parada mas alejada de esta polilinea queda a 23 m.
        Titulo corregido: el anterior no sirve Villa de Arico, Arico Viejo ni Las Maretas. */
     id:"bus-430", numero:"430", nombre:"Granadilla — Arico — El Porís — La Mareta",
-    color:"#8D6E63", tipo:"sur", frecuencia:"4 salidas/día", precio:"1,45 €", precioDesde:true, minutos:60,
+    color:"#8D6E63", tipo:"sur", frecuencia:"L-V, 2 salidas/día", precio:"1,45 €", precioDesde:true, minutos:60,
     servicio:{ desde:"06:45", hasta:"18:30" },
     paradas:["8119","8327","8115","8117","8116","8117","8118","8115","8114","8113","8114","8168","8112","8108","8109","8110","8111","8112","7187","7856","7857","8166","7858","8166","7857","7856","7187","7855","7854","7853","7852","7851","7850","7849","8341","8343","7848","7847","7846","7845","7844","7843","7842","7841","8317","7840","7839","7810","7809","7808","7807","7806","7805","7804","7803","7802","7801","7800","7799","7798","7797","7796","7795","8217","7794","7793","7792","7791","7933","7789","7263","7262","7261","7260","7259","7258","7257","7256","7255"],
     terminales:["8119","7255"],
@@ -5679,7 +5737,7 @@ const TITSA_LINES = [
   },
   {
     id:"bus-490", numero:"490", nombre:"Guía de Isora — Tejina de Guía — Vera de Erques",
-    color:"#A1887F", tipo:"sur", frecuencia:"4 salidas/día", precio:"1,45 €", precioDesde:true, minutos:20,
+    color:"#A1887F", tipo:"sur", frecuencia:"L-V, 4 salidas/día", precio:"1,45 €", precioDesde:true, minutos:20,
     servicio:{ desde:"07:15", hasta:"16:30" },
     paradas:["8061","8060","8379","8059","8062","8057","8056","8054","7471","7472","7473","7474","7475","7494","7477","7478","7479"],
     terminales:["8061","7479"],
@@ -5703,7 +5761,7 @@ const TITSA_LINES = [
   },
   {
     id:"bus-917", numero:"917", nombre:"Intercambiador — Valleseco — La Quebrada",
-    color:"#039BE5", tipo:"municipal", frecuencia:"6 salidas/día", precio:"1,45 €", minutos:25,
+    color:"#039BE5", tipo:"municipal", frecuencia:"7-11 salidas/día", precio:"1,45 €", minutos:25,
     servicio:{ desde:"06:45", hasta:"19:50" },
     paradas:["9366","9365","9364","9363","9362","9472","9473","9361","9319","9337","9167","9346","9347","9210","9450"],
     terminales:["9366","9450"],
@@ -5753,7 +5811,7 @@ const TITSA_LINES = [
        Su parada mas alejada de esta polilinea queda a 15 m.
        Horario medido el 20270106 (Wed): 14 salidas. */
     id:"bus-033", numero:"033", nombre:"Güímar — Fasnia — Las Eras",
-    color:"#BF360C", tipo:"sur", frecuencia:"50 min", precio:"1,45 €", precioDesde:true, minutos:42,
+    color:"#BF360C", tipo:"sur", frecuencia:"4-7 salidas/día", precio:"1,45 €", precioDesde:true, minutos:42,
     servicio:{ desde:"05:50", hasta:"20:20" },
     paradas:["7551","7189","7190","8171","8172","8171","7527","7528","7529","7530","7731","7732","7733","7734","7735","7736","7737","7564","7739","7740","7741","7742","7743","7744","7745","7746","7747","7748","7749","7750","7751","7752","7753","7754","7755","7756","7757","2247"],
     terminales:["7551","2247"],
@@ -5766,7 +5824,7 @@ const TITSA_LINES = [
        Su parada mas alejada de esta polilinea queda a 15 m.
        Horario medido el 20270106 (Wed): 4 salidas. */
     id:"bus-034", numero:"034", nombre:"El Tablado — Granadilla (por Fasnia y Arico)",
-    color:"#F4511E", tipo:"sur", frecuencia:"4 salidas/día", precio:"1,45 €", precioDesde:true, minutos:85,
+    color:"#F4511E", tipo:"sur", frecuencia:"1-2 salidas/día", precio:"1,45 €", precioDesde:true, minutos:85,
     servicio:{ desde:"19:00", hasta:"20:45" },
     paradas:["7560","7561","7562","7563","7564","7739","7740","7739","7564","7737","7736","7735","7734","7733","7732","7731","7730","7729","7727","7726","7880","7881","7882","7883","7884","7885","7886","7887","7888","7889","7890","7847","7846","7845","7844","7843","7842","7841","7840","7839","7810","7809","7808","7807","7806","7805","7804","7803","7802","7801","7800","7799","7798","7797","7796","7795","7827","7828","7829","7830","7831","7832","7255"],
     terminales:["7560","7255"],
@@ -5779,7 +5837,7 @@ const TITSA_LINES = [
        Su parada mas alejada de esta polilinea queda a 25 m.
        Horario medido el 20270106 (Wed): 3 salidas. */
     id:"bus-036", numero:"036", nombre:"Güímar — Granadilla (por la TF-1 y Los Roques)",
-    color:"#A1887F", tipo:"sur", frecuencia:"3 salidas/día", precio:"1,45 €", precioDesde:true, minutos:88,
+    color:"#A1887F", tipo:"sur", frecuencia:"1-2 salidas/día", precio:"1,45 €", precioDesde:true, minutos:88,
     servicio:{ desde:"10:30", hasta:"16:45" },
     paradas:["2247","7757","7760","7075","7076","7077","7078","7080","7384","7082","7123","7124","7527","7528","7529","7530","7731","7730","7729","7727","7726","7880","7881","7882","7883","7884","7885","7886","7887","7888","7889","7890","7847","7846","7845","7844","7843","7842","7841","7840","7839","7810","7809","7808","7807","7806","7805","7804","7803","7802","7801","7800","7799","7798","7797","7796","7795","7827","7828","7829","7830","7831","7832","7255"],
     terminales:["2247","7255"],
@@ -5792,7 +5850,7 @@ const TITSA_LINES = [
        Su parada mas alejada de esta polilinea queda a 19 m.
        Horario medido el 20260908 (Tue): 4 salidas. */
     id:"bus-039", numero:"039", nombre:"Güímar — Granadilla (por la TF-1 y El Tablado)",
-    color:"#5D4037", tipo:"sur", frecuencia:"4 salidas/día", precio:"1,45 €", precioDesde:true, minutos:107,
+    color:"#5D4037", tipo:"sur", frecuencia:"1-3 salidas/día", precio:"1,45 €", precioDesde:true, minutos:107,
     servicio:{ desde:"08:30", hasta:"12:35" },
     paradas:["2247","7757","7760","7075","7076","7077","7078","7384","7082","7123","7124","7560","7561","7562","7563","7564","7739","7740","7739","7564","7737","7736","7735","7734","7733","7732","7731","7730","7729","7727","7726","7880","7881","7882","7883","7884","7885","7886","7887","7888","7889","7890","7847","7846","7845","7844","7843","7842","7841","7840","7839","7810","7809","7808","7807","7806","7805","7804","7803","7802","7801","7800","7799","7798","7797","7796","7795","7827","7828","7829","7830","7831","7832","7255"],
     terminales:["2247","7255"],
@@ -5844,7 +5902,7 @@ const TITSA_LINES = [
        Su parada mas alejada de esta polilinea queda a 23 m.
        Horario medido el 20260908 (Tue): 16 salidas. */
     id:"bus-228", numero:"228", nombre:"Circular Intercambiador — La Cuesta — Los Campitos",
-    color:"#5E35B1", tipo:"municipal", frecuencia:"55 min", precio:"1,45 €", precioDesde:true, minutos:41,
+    color:"#5E35B1", tipo:"municipal", frecuencia:"5-16 salidas/día", precio:"1,45 €", precioDesde:true, minutos:41,
     servicio:{ desde:"06:00", hasta:"21:20" },
     paradas:["9181","9419","9420","9187","9188","9189","9261","9262","9263","9267","9264","9265","9240","9241","9242","9243","1863","1862","1866","1860","1859","1858","1857","2558","2559","2767","1394","2561","1394","2559","2557","1856","1855","1854","1874","1383","1410","2442","1381","9281","9280","9279","9278","2357","9294","9295","9296","9213","9450"],
     terminales:["9181","9450"],
@@ -5857,7 +5915,7 @@ const TITSA_LINES = [
        Su parada mas alejada de esta polilinea queda a 10 m.
        Horario medido el 20261108 (Sun): 6 salidas. */
     id:"bus-341", numero:"341", nombre:"Parador — Teleférico — El Portillo 🌋",
-    color:"#AB47BC", tipo:"teide", frecuencia:"6 salidas/día", precio:"1,45 €", precioDesde:true, minutos:27,
+    color:"#AB47BC", tipo:"teide", frecuencia:"2-3 salidas/día", precio:"1,45 €", precioDesde:true, minutos:27,
     servicio:{ desde:"12:00", hasta:"14:40" },
     paradas:["7684","7685","7686","5244","7688","5242","7690"],
     terminales:["7684","7690"],
@@ -5896,7 +5954,7 @@ const TITSA_LINES = [
        Su parada mas alejada de esta polilinea queda a 5 m.
        Horario medido el 20261209 (Wed): 5 salidas. */
     id:"bus-475", numero:"475", nombre:"Circular Granadilla — Cruz de Tea",
-    color:"#1E88E5", tipo:"municipal", frecuencia:"5 salidas/día", precio:"1,45 €", precioDesde:true, minutos:16,
+    color:"#1E88E5", tipo:"municipal", frecuencia:"L-V, 5 salidas/día", precio:"1,45 €", precioDesde:true, minutos:16,
     servicio:{ desde:"07:15", hasta:"19:30" },
     paradas:["7255","7979","7980","7982","7981","7979","7255"],
     terminales:["7255","7255"],
@@ -5922,7 +5980,7 @@ const TITSA_LINES = [
        Su parada mas alejada de esta polilinea queda a 9 m.
        Horario medido el 20261209 (Wed): 2 salidas. */
     id:"bus-605", numero:"605", nombre:"Lanzadera ULL · La Orotava — Campus de Guajara",
-    color:"#009688", tipo:"lanzadera", frecuencia:"2 salidas/día", precio:"1,45 €", precioDesde:true, minutos:57,
+    color:"#009688", tipo:"lanzadera", frecuencia:"L-V, 1 salida/día", precio:"1,45 €", precioDesde:true, minutos:57,
     servicio:{ desde:"07:10", hasta:"14:40" },
     paradas:["1280","1282","2527","2779","2406","1283","2625","2549","4051","4974","4009"],
     terminales:["1280","4009"],
@@ -5935,7 +5993,7 @@ const TITSA_LINES = [
        Su parada mas alejada de esta polilinea queda a 8 m.
        Horario medido el 20261209 (Wed): 2 salidas. */
     id:"bus-606", numero:"606", nombre:"Lanzadera ULL · Icod — Campus de Guajara",
-    color:"#00796B", tipo:"lanzadera", frecuencia:"2 salidas/día", precio:"1,45 €", precioDesde:true, minutos:109,
+    color:"#00796B", tipo:"lanzadera", frecuencia:"L-V, 1 salida/día", precio:"1,45 €", precioDesde:true, minutos:109,
     servicio:{ desde:"06:30", hasta:"14:35" },
     paradas:["1280","1282","2527","2779","2406","1283","2625","2549","5093","5217","4162","4338","4341","4342","4346","4348","4358"],
     terminales:["1280","4358"],
@@ -5948,7 +6006,7 @@ const TITSA_LINES = [
        Su parada mas alejada de esta polilinea queda a 16 m.
        Horario medido el 20261209 (Wed): 2 salidas. */
     id:"bus-608", numero:"608", nombre:"Lanzadera ULL · Los Realejos — Campus de Guajara",
-    color:"#00695C", tipo:"lanzadera", frecuencia:"2 salidas/día", precio:"1,45 €", precioDesde:true, minutos:50,
+    color:"#00695C", tipo:"lanzadera", frecuencia:"L-V, 1 salida/día", precio:"1,45 €", precioDesde:true, minutos:50,
     servicio:{ desde:"06:50", hasta:"14:45" },
     paradas:["2527","2779","2406","1283","2625","2549","5093","5217","4162","4161","4160"],
     terminales:["2527","4160"],
@@ -5961,10 +6019,18 @@ const TITSA_LINES = [
        Su parada mas alejada de esta polilinea queda a 28 m.
        Horario medido el 20261209 (Wed): 4 salidas. */
     id:"bus-611", numero:"611", nombre:"Lanzadera ULL · Costa Adeje — Campus de Guajara",
-    color:"#8D6E63", tipo:"lanzadera", frecuencia:"4 salidas/día", precio:"1,45 €", precioDesde:true, minutos:188,
+    color:"#8D6E63", tipo:"lanzadera", frecuencia:"L-V, 2 salidas/día", precio:"1,45 €", precioDesde:true, minutos:188,
     servicio:{ desde:"06:35", hasta:"21:00" },
     paradas:["7142","8184","7134","7187","7122","7196","2393","1283","2625","2527","2779","1416"],
     terminales:["7142","1416"],
+    /* Nota 124: donde no recoge o no deja, de la web de TITSA (el GTFS no lo trae). sentido: 1, el del recorrido;
+       -1, al reves. desde y hasta: indices de «paradas», en el orden en que pasa, los dos incluidos; claves:
+       las de esas dos paradas, para ver que siguen ahi. Lo usa busNoPara, en index.html. */
+    restricciones:[
+      { sentido:1, no:"bajar", desde:1, hasta:1, claves:["8184","8184"],
+        fuente:"titsa.com, línea 611 (leída el 9-12-2026): «Entre Costa Adeje y Los Criistianos, no para para dejar a pasajeros/as salvo que se haga parada para recoger.»",
+        lectura:"la web no dice sentido: hacia La Laguna, entre las dos solo está Los Cristianos; hacia Costa Adeje, la estación, que es el final del viaje" },
+    ],
     via:[[28.07165,-16.72811],[28.07229,-16.72812],[28.07252,-16.72831],[28.07232,-16.72852],[28.06842,-16.72738],[28.06733,-16.72584],[28.06536,-16.72211],[28.06535,-16.72078],[28.06568,-16.71844],[28.0653,-16.71627],[28.06483,-16.71396],[28.06432,-16.71346],[28.06349,-16.71149],[28.0626,-16.71113],[28.06102,-16.71125],[28.05941,-16.71102],[28.05623,-16.7119],[28.0557,-16.71239],[28.05544,-16.71239],[28.05521,-16.71202],[28.05543,-16.71148],[28.05457,-16.70826],[28.05476,-16.70822],[28.05562,-16.7116],[28.05593,-16.71179],[28.05937,-16.71084],[28.0611,-16.71106],[28.06314,-16.71078],[28.0636,-16.71044],[28.0637,-16.71015],[28.06324,-16.70781],[28.06122,-16.70307],[28.06062,-16.70117],[28.05938,-16.69102],[28.05879,-16.68867],[28.05813,-16.68722],[28.05359,-16.67966],[28.05254,-16.67674],[28.05179,-16.67316],[28.05161,-16.66836],[28.05323,-16.6459],[28.05325,-16.64304],[28.05292,-16.64067],[28.0524,-16.63857],[28.04974,-16.63129],[28.04941,-16.62836],[28.05112,-16.61709],[28.05226,-16.60111],[28.05313,-16.59724],[28.05891,-16.58007],[28.06069,-16.5768],[28.06507,-16.57001],[28.06601,-16.56813],[28.06812,-16.56192],[28.06844,-16.56006],[28.06998,-16.55471],[28.07045,-16.55463],[28.07154,-16.55524],[28.07137,-16.55561],[28.07106,-16.55571],[28.07012,-16.55533],[28.06998,-16.55495],[28.07009,-16.55469],[28.07059,-16.55447],[28.07116,-16.55299],[28.07216,-16.54921],[28.07238,-16.54731],[28.07288,-16.53486],[28.07321,-16.53283],[28.07374,-16.53138],[28.07446,-16.53014],[28.07543,-16.52901],[28.07932,-16.52598],[28.08084,-16.52405],[28.08588,-16.51229],[28.08688,-16.51062],[28.0887,-16.50902],[28.09257,-16.50716],[28.09425,-16.50551],[28.09523,-16.50375],[28.09727,-16.49863],[28.09835,-16.49691],[28.10017,-16.49528],[28.10598,-16.49179],[28.10694,-16.49098],[28.108,-16.48966],[28.11594,-16.47731],[28.11736,-16.47555],[28.12069,-16.47241],[28.12692,-16.46691],[28.14113,-16.45693],[28.14307,-16.45499],[28.14902,-16.44719],[28.15176,-16.44428],[28.1576,-16.43944],[28.15962,-16.43798],[28.16311,-16.43577],[28.16633,-16.43411],[28.17245,-16.43205],[28.19527,-16.4265],[28.19788,-16.42617],[28.20444,-16.42609],[28.207,-16.42566],[28.20975,-16.42474],[28.21208,-16.42349],[28.21374,-16.42231],[28.22818,-16.41042],[28.22981,-16.40965],[28.23537,-16.40802],[28.23679,-16.40724],[28.24205,-16.40334],[28.24583,-16.4024],[28.24709,-16.40188],[28.25244,-16.39744],[28.25896,-16.39489],[28.25993,-16.39406],[28.26255,-16.39085],[28.26419,-16.38962],[28.272,-16.38601],[28.27617,-16.3851],[28.28542,-16.38457],[28.29293,-16.38324],[28.29596,-16.38289],[28.29914,-16.3828],[28.30506,-16.38322],[28.30791,-16.38317],[28.30986,-16.38291],[28.31201,-16.38233],[28.32857,-16.37574],[28.33205,-16.3746],[28.33435,-16.37422],[28.35486,-16.37306],[28.35738,-16.37252],[28.35813,-16.37224],[28.35831,-16.37171],[28.35872,-16.37203],[28.361,-16.37123],[28.38289,-16.36251],[28.38352,-16.36194],[28.38423,-16.36059],[28.38435,-16.35926],[28.38417,-16.35638],[28.38447,-16.35504],[28.38521,-16.35313],[28.38602,-16.35158],[28.38868,-16.34788],[28.38936,-16.34719],[28.39245,-16.34561],[28.39598,-16.34262],[28.39681,-16.34229],[28.39877,-16.34197],[28.40014,-16.34122],[28.40476,-16.33483],[28.40533,-16.33347],[28.40545,-16.33201],[28.40528,-16.33101],[28.40416,-16.32825],[28.40409,-16.32704],[28.40427,-16.32628],[28.40707,-16.32082],[28.40876,-16.31811],[28.41032,-16.31619],[28.41168,-16.31498],[28.41304,-16.31395],[28.41497,-16.31283],[28.41616,-16.31178],[28.41684,-16.31098],[28.41817,-16.30858],[28.4195,-16.30699],[28.42121,-16.30574],[28.4264,-16.30341],[28.42682,-16.30263],[28.42739,-16.30221],[28.42802,-16.30216],[28.42834,-16.30232],[28.42939,-16.30354],[28.42993,-16.30391],[28.43189,-16.30431],[28.43287,-16.30383],[28.43375,-16.3023],[28.4344,-16.3018],[28.43608,-16.30104],[28.43888,-16.30084],[28.43917,-16.30096],[28.43988,-16.30185],[28.44002,-16.30278],[28.43998,-16.30449],[28.44031,-16.30521],[28.44099,-16.30553],[28.443,-16.30588],[28.44424,-16.30764],[28.44526,-16.30831],[28.44664,-16.30832],[28.44864,-16.30782],[28.44932,-16.30805],[28.45127,-16.3093],[28.45223,-16.30957],[28.45295,-16.30948],[28.45685,-16.3072],[28.46115,-16.30529],[28.46392,-16.30474],[28.4652,-16.30413],[28.46631,-16.30395],[28.4667,-16.30332],[28.46666,-16.3028],[28.46643,-16.30256],[28.46594,-16.3027],[28.46606,-16.30312],[28.47379,-16.31086],[28.47422,-16.31103],[28.47577,-16.31301],[28.4783,-16.31561],[28.48077,-16.31775],[28.48071,-16.31689],[28.48044,-16.31689],[28.4807,-16.3168],[28.48059,-16.31521],[28.48038,-16.31346],[28.48013,-16.31282],[28.47769,-16.311],[28.47518,-16.30797],[28.47475,-16.3063],[28.4744,-16.3058],[28.4721,-16.30545],[28.47124,-16.30484],[28.46862,-16.30216],[28.46818,-16.30191],[28.46788,-16.30139],[28.46172,-16.29515],[28.4613,-16.2949],[28.46118,-16.29336],[28.4609,-16.29299],[28.45994,-16.29309],[28.4581,-16.29273]]
   },
   {
