@@ -1,7 +1,7 @@
-# Revisión de los 1136 lugares
+# Revisión de los 1144 lugares
 
-**7 de diciembre de 2026.** Generado con `node tools/informe_lugares.js`.
-Barre los 1136, no una muestra. Lo que no se puede comprobar desde aquí sale
+**9 de diciembre de 2026.** Generado con `node tools/informe_lugares.js`.
+Barre los 1144, no una muestra. Lo que no se puede comprobar desde aquí sale
 contado y listado, no callado.
 
 ## 0 · El estado de cada área, de un vistazo
@@ -21,7 +21,7 @@ el «deducida» es el resultado honesto, no una tarea pendiente.
 | `idiomas` | **cerrado** | Diez idiomas. auditar_idioma.js da 0 hallazgos en los diez sobre 1.705 textos de lugar y 544 de interfaz cada uno. 0 etiquetas sin |
 | `asistente` | **cerrado** | 122 respuestas x 10 idiomas = 1220, todas alcanzables desde el buscador; ninguna en un solo idioma (CHAT_KB fuera, 12/10/2026). La |
 | `mapa_sin_conexion` | **cerrado** | 76 controles en verde, 99,77 % de pixeles pintados con el estilo de la app, 12 teselas sin red. |
-| `coordenadas` | abierto | 339 verificadas con su fuente · 797 sin mirar · 20 puestas a ojo · 15 redondas a proposito |
+| `coordenadas` | abierto | 347 verificadas con su fuente · 797 sin mirar · 20 puestas a ojo · 15 redondas a proposito |
 | `municipio_de_cada_ficha` | **cerrado** | Aqui NO se escriben las cifras: las cuenta `node tools/auditar_municipio.js` al ejecutarse, porque un numero escrito a mano se que |
 | `lugares_en_el_mar` | **cerrado** | 0 fichas fuera de tierra que no sean puertos, marinas o charcos. |
 | `avisos_aemet` | **cerrado** | tools/probar_avisos_aemet.py 24 de 24 con copias reales de AEMET (tools/pruebas/aemet/); tools/probar_avisos.js 75 de 75 en un nav |
@@ -98,7 +98,7 @@ parecía que todo fallaba siempre.
 
 | | fichas |
 |---|---|
-| **Coordenada verificada**, con su fuente apuntada en `datos/verificado.json` | **339** |
+| **Coordenada verificada**, con su fuente apuntada en `datos/verificado.json` | **347** |
 | Coordenada nunca comprobada por nadie | **797** |
 
 **Lo que no está verificado no es que esté mal: es que nadie lo ha mirado
@@ -207,6 +207,14 @@ De dónde viene cada una:
 | `escal-guaria` | 2026-09-28 | theCrag.com, escuela «Guaria»: ubicacion central de las paredes, dentro del Monumento Natural de la Montana de Tejina. Aportada por Jerome el 28 de septiembre de 2026 junto con el aparcamiento de Acojeja (28.196091,-16.763203) y el inicio del sendero (28.197601,-16.760102). |
 | `fanabe` | 2026-09-06 | Censo Nacional de Zonas de Aguas de Bano 2025 · Bandera Azul 2026 · Google Places (listas de playas y charcos, «ninguna coordenada estimada»)  [listasplayascharcos.md] |
 | `faro-santa-cruz-puerto` | 2026-09-26 | Wikidata Q5966669 (La Farola del Mar): 28.469439,-16.245831 = 28°28′09.98″N 16°14′44.99″O. La misma ficha da el elemento de OSM: way 193798986. Esa coordenada cae en el AGUA contra la capa earth a z14 -7,6 m del borde-, asi que se aplico la regla del dueño: empujar hasta 5 m tierra adentro sin moverse mas de 15. Dentro de esos 15 m el mejor margen alcanzable es 4,78 m, y se alcanza justo en el tope: 15,00 m de empuje. El resultado esta en tierra con 4,78 m de margen, a 15 m de la coordenada de Wikidata y a 4,7 m del pin anterior (que salia de la lista de Wikipedia). Las tres referencias -Wikidata, Wikipedia y la foto de Commons- difieren hasta 30 m entre si, asi que el empuje cae dentro de la incertidumbre del propio dato. CUANDO HAYA OVERPASS: leer el way 193798986 y usar su geometria. |
+| `funcional-coliseum-santacruz` | 2026-12-09 | OpenStreetMap, el extracto de Geofabrik con datos del 26-09-2026 (datos/osm-geofabrik/osm/osm_pois_tenerife.json; ODbL): «Coliseumbox», node/13580028182, fitness_centre (28.467209, -16.259604); no está en el fichero del Cabildo; en las teselas de OpenStreetMap de la app (mapa/tenerife-osm.pmtiles), a 2 m de la calle Porlier y a menos de 1 m del borde de un edificio. Segunda fuente: su página de reservas (coliseumbox.wodbuster.com: sus actividades, crosstraining, halterofilia, musculación, GAP, kickboxing, gimnásticos, yoga y Hyrox; y entre sus bonos, «1 sesión: 10,00 €»), su web (coliseumbox.com: los mismos tres planes y «Primera clase GRATIS») y fresha.com (Coliseumbox, C. Porlier, 42, 38003 Santa Cruz de Tenerife); leídas el 08-12-2026 |
+| `funcional-crossfit-santaursula` | 2026-12-09 | Marcador de Jerome en Google Maps, captura del 09-12-2026 (28.4227774, -16.4995947; el «Cerca de…» nombra un negocio y no se copia; «Dirección cercana: CrossFit Santa Ursula, C. las Folías, 6, Local 2, 38390 Sta Úrsula, Santa Cruz de Tenerife»); no está en OpenStreetMap ni en el fichero del Cabildo; en las teselas de OpenStreetMap de la app (mapa/tenerife-osm.pmtiles), a 3 m del borde de un edificio, a 5 m del camino Antiguo Calvario y a 53 m de la calle las Folías, la de su dirección. Fuentes: su página de reservas (santaursula.wodbuster.com: sus clases de CrossFit, halterofilia y gimnásticos, y el open box; y entre sus bonos, «Clase suelta: 15,00 €» y «Open suelto : 10,00 €»), el directorio oficial de CrossFit (crossfit.com/gym/22544: CrossFit Santa Ursula, Santa Úrsula), solodeboxeo.com (CrossFit Santa Ursula, C. las Folías, 6, Local 2, 38390 Sta Úrsula; web, santaursula.wodbuster.com) y badgie.es (CrossFit Santa Ursula, entre las escuelas de CrossFit de Santa Úrsula); leídas el 08-12-2026 |
+| `funcional-fbox-realejos` | 2026-12-09 | el fichero «Centros deportivos y de ocio en Tenerife» de los datos abiertos del Cabildo (CC BY; datos/cabildo/centros-deportivos-y-de-ocio-en-tenerife.csv): «FBox Crosstraining», Calle Los Herreros, 6, PI La Gañania (28.38271036, -16.5758389; dado de alta y actualizado el 18-10-2023); no está en OpenStreetMap; en las teselas de OpenStreetMap de la app (mapa/tenerife-osm.pmtiles), a 19 m de la calle Los Herreros y a 14 m del borde de un edificio. Segunda fuente: su página de reservas (fboxcrosstraining.wodbuster.com: sus actividades, cross training, funcional, open box, endurance, iniciación al crosstraining, entrenamiento híbrido y beach wod; y entre sus bonos, «Drop in: 10,00 €»); leída el 08-12-2026 |
+| `funcional-omicron-laguna` | 2026-12-09 | Marcador de Jerome en Google Maps, captura del 09-12-2026 (28.4577897, -16.3007401; el «Cerca de…» nombra un negocio y no se copia; «Dirección cercana: CrossFit Omicron, Pol. Ind, Calle Tijarafe, Av. de los Majuelos, 18, 38108 La Laguna, Santa Cruz de Tenerife»); no está en OpenStreetMap ni en el fichero del Cabildo; en las teselas de OpenStreetMap de la app (mapa/tenerife-osm.pmtiles), dentro de un edificio, a 8 m de la calle Tijarafe. Fuentes: su web (crossfit-omicron.com: sus servicios, CrossFit, endurance, programación personalizada y fisioterapia; y en sus tarifas, «Drop In 10€») y el directorio oficial de CrossFit (crossfit.com/gym/22726: CrossFit Omicron, San Cristóbal de La Laguna; la dirección, calle Tijarafe 18, en el polígono de Los Majuelos); leídas el 08-12-2026 |
+| `funcional-snybox-laguna` | 2026-12-09 | Marcador de Jerome en Google Maps, captura del 09-12-2026 (28.4525631, -16.2952623; «Cerca de Oficina de Correos, La Laguna»; «Dirección cercana: 38108 La Laguna, Santa Cruz de Tenerife»); no está en OpenStreetMap ni en el fichero del Cabildo; en las teselas de OpenStreetMap de la app (mapa/tenerife-osm.pmtiles), a 1 m del borde de un edificio y a 25 m de la calle Los Pescadores. Fuentes: su página de reservas (sny.wodbuster.com: las clases de La Laguna, crosstraining, iniciación (fundamentals), funcional, open box, halterofilia, gimnásticos y entrenamiento híbrido; y en el resumen del buscador, «Clase suelta: 9,00 €»: la página no se deja leer desde el chat), badgie.es (Sny box La laguna, «C. los Pescadores, 9, 38108 La Laguna») y hycoach.ai (SNY BOX LA LAGUNA, afiliado HYROX: crosstraining, halterofilia y clases funcionales; «Calle los pescadores n9 NAVE 1»); en el fichero del Cabildo, el número 9 de esa calle es el de 360 Padel Indoor (nave 1A); leídas el 08-12-2026 |
+| `funcional-snybox-santacruz` | 2026-12-09 | Marcador de Jerome en Google Maps, captura del 09-12-2026 (28.4437474, -16.2867067; el «Cerca de…» nombra primero un negocio, que no se copia, y luego «Cerca de Mayorazgo, Santa Cruz de Tenerife»; la «Dirección cercana» nombra otro negocio y se copia su calle: «El Mayorazgo, Calle Ing. Cervera, 18, 38108 Santa Cruz de Tenerife»); no está en OpenStreetMap ni en el fichero del Cabildo; en las teselas de OpenStreetMap de la app (mapa/tenerife-osm.pmtiles), dentro de un edificio, a 13 m de la calle Ingeniero Cervera. Fuentes: su web (snybox.com: «C/ Ingeniero Cervera, 16. Polígono Industrial El Mayorazgo S/C Tenerife»; sus clases de iniciación (fundamentals), crosstraining y open box; y «Clase / Open Box suelto», «9€/Por clase», «realizado de forma individual y esporádica»), su página de reservas (sny.wodbuster.com: las clases de Santa Cruz, con el entrenamiento híbrido) y vidacrossfit.com (Sny Box Santa Cruz, Poligono industrial El Mayorazgo, Calle Ing. Cervera, 16, 38110 Santa Cruz de Tenerife); leídas el 08-12-2026 |
+| `funcional-tnfbox-santacruz` | 2026-12-09 | Marcador de Jerome en Google Maps, captura del 09-12-2026 (28.4593387, -16.2580913; el «Cerca de…» nombra un hotel y no se copia, y sí «En La Salle, Santa Cruz de Tenerife»; la «Dirección cercana» nombra otro negocio y se copia su calle: «C. Lepanto, 3, 38005 Santa Cruz de Tenerife»); no está en OpenStreetMap ni en el fichero del Cabildo; en las teselas de OpenStreetMap de la app (mapa/tenerife-osm.pmtiles), dentro de un edificio, a 19 m de la calle Lepanto. Fuentes: su web (tnfbox.com: «TNF Box · C/ Lepanto 3 · 38005 Santa Cruz de Tenerife», «Box de CrossTraining en Santa Cruz de Tenerife desde 2012», sus clases de crosstraining, halterofilia, gimnásticos y movilidad, el open box y, para quien está de visita, «Aceptamos drop-ins a 10€ la sesión»; su sociedad, CROSSFIT TNF, S.L.), norepok.com (Tnf Box, Calle Lepanto, 3, 38005 Santa Cruz de Tenerife: «ACTIVO») y wodconnect.com (Tnf Box, c/ Lepanto 3); leídas el 08-12-2026 |
+| `funcional-vbox-orotava` | 2026-12-09 | Marcador de Jerome en Google Maps, captura del 09-12-2026 (28.3946377, -16.5417131; «Frente a V box, San Jeronimo»; «Dirección cercana: Cl I, 17, 38312 San Jeronimo, Santa Cruz de Tenerife»); no está en OpenStreetMap ni en el fichero del Cabildo; en las teselas de OpenStreetMap de la app (mapa/tenerife-osm.pmtiles), en la calle Albañilería (a 2 m de su eje), delante del box: a 10 m del borde de un edificio. Fuentes: norepok.com (Crossfit v 173, C/ Albañilería, 20, La Orotava 38312: «ACTIVO»), badgie.es (V box, «C. Albañileria, 20, 38312 La Orotava»: centro de entrenamiento funcional) y cylex.es (V box, C. Albañileria 20, 38312 La Orotava); su web (crossfitv173.com) no abría el 08-12-2026 y no hay precio publicado de su clase suelta: lo mete Jerome (08-12-2026); leídas el 08-12-2026 |
 | `gas-tf82-guia-isora` | 2026-10-03 | Registro del MITECO, IDEESS 9176 (Shell · Avenida Isora). Regla del LEEME de gasolineras: misma marca a 150-300 m -> coordenada del registro. Antes 28.2137, -16.7829, a 166 m. |
 | `golf-amarilla` | 2026-09-27 | OSM del repositorio: «Amarilla Golf» (golf_course), el UNICO con ese nombre en toda la isla, y cae en San Miguel de Abona, que es lo que dice la ficha (tools/municipio_raya.py: 13 de 14 paradas sin raya en medio, todas de San Miguel). El pin redondo estaba a 1.919 m. |
 | `golf-del-sur` | 2026-09-19 | OpenStreetMap, golf_course «Golf del Sur» |
@@ -506,7 +514,7 @@ cuáles, así que desde aquí no se pueden separar.
 ## 1 · Con cuánta precisión está escrita cada coordenada
 
 Decimales **significativos** —los ceros de la derecha no cuentan— del eje
-menos preciso de cada ficha. Es la cuenta entera de los 1136, no un umbral:
+menos preciso de cada ficha. Es la cuenta entera de los 1144, no un umbral:
 
 | decimales | cuadrícula | fichas |
 |---|---|---|
@@ -514,8 +522,8 @@ menos preciso de cada ficha. Es la cuenta entera de los 1136, no un umbral:
 | 2 | ~1,1 km | **29** |
 | 3 | ~110 m | **131** |
 | 4 | ~11 m | **542** |
-| 5 | ~1 m | **60** |
-| 6 | ~10 cm | **343** |
+| 5 | ~1 m | **62** |
+| 6 | ~10 cm | **349** |
 | 7 | ~1 cm | **28** |
 | 15 |  | **1** |
 
@@ -693,9 +701,9 @@ Salida de `node tools/auditar_municipio.js`:
 
 ```
 === el municipio que dice la ficha, contra donde cae el punto ===
-  lugares....................................... 1136
-    que nombran un municipio.................... 670
-    de esos, comprobados contra el POLIGONO del Cabildo 660
+  lugares....................................... 1144
+    que nombran un municipio.................... 678
+    de esos, comprobados contra el POLIGONO del Cabildo 668
     y con el punto en el agua: no cae en ningun municipio 10
   solo nombran una zona de varios municipios.... 15
   no declaran municipio......................... 451
@@ -747,14 +755,14 @@ tenerife.es, webtenerife.com, eldia.es y los dos endpoints de Overpass dan
 `000` o `403`. Todo lo de arriba sale de cruzar datos que ya estaban dentro
 del repositorio.
 
-## 6 · Lo que sí queda comprobado sobre los 1136
+## 6 · Lo que sí queda comprobado sobre los 1144
 
 | comprobación | resultado |
 |---|---|
-| Caen dentro de la caja de Tenerife | **1136 de 1136** |
-| Caen en tierra (capa `earth` de OSM) | **1127** de 1136; 9 en el agua a propósito, exentas con su motivo, y **0** que tendrían que estar en tierra (`auditar_en_el_mar.py`) |
-| Ids únicos y con el formato `[a-z0-9-]` | **1136** de 1136 |
-| Tienen `desc` y `cat` en los once idiomas | **1136** de 1136 |
+| Caen dentro de la caja de Tenerife | **1144 de 1144** |
+| Caen en tierra (capa `earth` de OSM) | **1135** de 1144; 9 en el agua a propósito, exentas con su motivo, y **0** que tendrían que estar en tierra (`auditar_en_el_mar.py`) |
+| Ids únicos y con el formato `[a-z0-9-]` | **1144** de 1144 |
+| Tienen `desc` y `cat` en los once idiomas | **1144** de 1144 |
 | Referencias huérfanas desde el planificador | **0** de 161 |
 | Zonas de baño sin orientación | **0** de 99 |
 | `lifeguard` con un valor que no sea true/false/null | **0** |
