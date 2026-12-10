@@ -3,10 +3,10 @@
  "canal": "https://www.aemet.es/documentos_d/eltiempo/prediccion/avisos/rss/CAP_AFAP6596_RSS.xml",
  "web": "https://www.aemet.es/es/eltiempo/prediccion/avisos?p=6596",
  "aemet": {
-  "fichero": "Z_CAP_C_LEMM_20261210103838_AFAP6596.tar.gz",
-  "publicado": "2026-12-10T10:38:38+00:00",
+  "fichero": "Z_CAP_C_LEMM_20261210225001_AFAP6596.tar.gz",
+  "publicado": "2026-12-10T22:50:01+00:00",
   "titulo": "Estado completo de avisos para Tenerife",
-  "alcance": "2026-12-12T23:59:59+00:00",
+  "alcance": "2026-12-13T23:59:59+00:00",
   "zonas_isla": [
    "659601",
    "659601C",
@@ -16,7 +16,7 @@
    "659603C"
   ]
  },
- "consultado": "2026-12-10T18:56:05Z",
+ "consultado": "2026-12-10T23:32:22Z",
  "avisos": [
   {
    "id": "2.49.0.0.724.0.ES.20261209102800.659601COCO11001796812080",
