@@ -3,8 +3,8 @@
  "canal": "https://www.aemet.es/documentos_d/eltiempo/prediccion/avisos/rss/CAP_AFAP6596_RSS.xml",
  "web": "https://www.aemet.es/es/eltiempo/prediccion/avisos?p=6596",
  "aemet": {
-  "fichero": "Z_CAP_C_LEMM_20261209225001_AFAP6596.tar.gz",
-  "publicado": "2026-12-09T22:50:01+00:00",
+  "fichero": "Z_CAP_C_LEMM_20261210103838_AFAP6596.tar.gz",
+  "publicado": "2026-12-10T10:38:38+00:00",
   "titulo": "Estado completo de avisos para Tenerife",
   "alcance": "2026-12-12T23:59:59+00:00",
   "zonas_isla": [
@@ -16,7 +16,7 @@
    "659603C"
   ]
  },
- "consultado": "2026-12-10T07:06:59Z",
+ "consultado": "2026-12-10T10:46:55Z",
  "avisos": [
   {
    "id": "2.49.0.0.724.0.ES.20261209102800.659601COCO11001796812080",
@@ -79,7 +79,7 @@
    }
   },
   {
-   "id": "2.49.0.0.724.0.ES.20261209102800.659601VSVI11001796812080",
+   "id": "2.49.0.0.724.0.ES.20261210102048.659601VSVI12001796898048",
    "nivel": "amarillo",
    "fenomeno": "VS",
    "fenomeno_es": "Polvo en suspensión",
@@ -96,20 +96,20 @@
      ]
     }
    ],
-   "inicio": "2026-12-10T00:00:00+00:00",
-   "fin": "2026-12-10T23:59:59+00:00",
-   "emitido": "2026-12-09T10:28:00Z",
+   "inicio": "2026-12-10T10:00:00+00:00",
+   "fin": "2026-12-11T23:59:59+00:00",
+   "emitido": "2026-12-10T10:20:48Z",
    "es": {
-    "descripcion": "Visibilidad: 3000 m. Afectando principalmente a medianías y cumbres, por encima de los 600-700 metros.",
+    "descripcion": "Visibilidad: 3000 m. Concentraciones más significativas por encima de los 300 - 400 metros.",
     "instruccion": "Esté atento. Manténgase informado de la predicción meteorológica más actualizada. Se pueden producir daños moderados a personas y bienes, especialmente a aquellos vulnerables o en zonas expuestas al fenómeno."
    },
    "en": {
-    "descripcion": "Visibility: 3000 m. Afectando principalmente a medianías y cumbres, por encima de los 600-700 metros.",
+    "descripcion": "Visibility: 3000 m. Concentraciones más significativas por encima de los 300 - 400 metros.",
     "instruccion": "Be aware, keep up to date with the latest weather forecast. Moderate damages to people and properties may occur, especially to those vulnerable or in exposed areas."
    }
   },
   {
-   "id": "2.49.0.0.724.0.ES.20261209102800.659602VSVI11001796812080",
+   "id": "2.49.0.0.724.0.ES.20261210102048.659602VSVI12001796898048",
    "nivel": "amarillo",
    "fenomeno": "VS",
    "fenomeno_es": "Polvo en suspensión",
@@ -126,20 +126,20 @@
      ]
     }
    ],
-   "inicio": "2026-12-10T00:00:00+00:00",
-   "fin": "2026-12-10T23:59:59+00:00",
-   "emitido": "2026-12-09T10:28:00Z",
+   "inicio": "2026-12-10T10:00:00+00:00",
+   "fin": "2026-12-11T23:59:59+00:00",
+   "emitido": "2026-12-10T10:20:48Z",
    "es": {
-    "descripcion": "Visibilidad: 3000 m. Afectando principalmente a medianías y cumbres, por encima de los 600-700 metros.",
+    "descripcion": "Visibilidad: 3000 m. Concentraciones más significativas por encima de los 300 - 400 metros.",
     "instruccion": "Esté atento. Manténgase informado de la predicción meteorológica más actualizada. Se pueden producir daños moderados a personas y bienes, especialmente a aquellos vulnerables o en zonas expuestas al fenómeno."
    },
    "en": {
-    "descripcion": "Visibility: 3000 m. Afectando principalmente a medianías y cumbres, por encima de los 600-700 metros.",
+    "descripcion": "Visibility: 3000 m. Concentraciones más significativas por encima de los 300 - 400 metros.",
     "instruccion": "Be aware, keep up to date with the latest weather forecast. Moderate damages to people and properties may occur, especially to those vulnerable or in exposed areas."
    }
   },
   {
-   "id": "2.49.0.0.724.0.ES.20261209102800.659603VSVI11001796812080",
+   "id": "2.49.0.0.724.0.ES.20261210102048.659603VSVI12001796898048",
    "nivel": "amarillo",
    "fenomeno": "VS",
    "fenomeno_es": "Polvo en suspensión",
@@ -156,20 +156,20 @@
      ]
     }
    ],
-   "inicio": "2026-12-10T00:00:00+00:00",
-   "fin": "2026-12-10T23:59:59+00:00",
-   "emitido": "2026-12-09T10:28:00Z",
+   "inicio": "2026-12-10T10:00:00+00:00",
+   "fin": "2026-12-11T23:59:59+00:00",
+   "emitido": "2026-12-10T10:20:48Z",
    "es": {
-    "descripcion": "Visibilidad: 3000 m. Afectando principalmente a medianías y cumbres, por encima de los 600-700 metros.",
+    "descripcion": "Visibilidad: 3000 m. Concentraciones más significativas por encima de los 300 - 400 metros.",
     "instruccion": "Esté atento. Manténgase informado de la predicción meteorológica más actualizada. Se pueden producir daños moderados a personas y bienes, especialmente a aquellos vulnerables o en zonas expuestas al fenómeno."
    },
    "en": {
-    "descripcion": "Visibility: 3000 m. Afectando principalmente a medianías y cumbres, por encima de los 600-700 metros.",
+    "descripcion": "Visibility: 3000 m. Concentraciones más significativas por encima de los 300 - 400 metros.",
     "instruccion": "Be aware, keep up to date with the latest weather forecast. Moderate damages to people and properties may occur, especially to those vulnerable or in exposed areas."
    }
   },
   {
-   "id": "2.49.0.0.724.0.ES.20261209180132.659601VSVI12001796839292",
+   "id": "2.49.0.0.724.0.ES.20261210103838.659601VSVI13001796899118",
    "nivel": "amarillo",
    "fenomeno": "VS",
    "fenomeno_es": "Polvo en suspensión",
@@ -186,9 +186,9 @@
      ]
     }
    ],
-   "inicio": "2026-12-11T00:00:00+00:00",
-   "fin": "2026-12-11T23:59:59+00:00",
-   "emitido": "2026-12-09T18:01:32Z",
+   "inicio": "2026-12-12T00:00:00+00:00",
+   "fin": "2026-12-12T23:59:59+00:00",
+   "emitido": "2026-12-10T10:38:38Z",
    "es": {
     "descripcion": "Visibilidad: 3000 m. Concentraciones más significativas por encima de los 300 - 400 metros.",
     "instruccion": "Esté atento. Manténgase informado de la predicción meteorológica más actualizada. Se pueden producir daños moderados a personas y bienes, especialmente a aquellos vulnerables o en zonas expuestas al fenómeno."
@@ -199,7 +199,7 @@
    }
   },
   {
-   "id": "2.49.0.0.724.0.ES.20261209180132.659602VSVI12001796839292",
+   "id": "2.49.0.0.724.0.ES.20261210103838.659602VSVI13001796899118",
    "nivel": "amarillo",
    "fenomeno": "VS",
    "fenomeno_es": "Polvo en suspensión",
@@ -216,9 +216,9 @@
      ]
     }
    ],
-   "inicio": "2026-12-11T00:00:00+00:00",
-   "fin": "2026-12-11T23:59:59+00:00",
-   "emitido": "2026-12-09T18:01:32Z",
+   "inicio": "2026-12-12T00:00:00+00:00",
+   "fin": "2026-12-12T23:59:59+00:00",
+   "emitido": "2026-12-10T10:38:38Z",
    "es": {
     "descripcion": "Visibilidad: 3000 m. Concentraciones más significativas por encima de los 300 - 400 metros.",
     "instruccion": "Esté atento. Manténgase informado de la predicción meteorológica más actualizada. Se pueden producir daños moderados a personas y bienes, especialmente a aquellos vulnerables o en zonas expuestas al fenómeno."
@@ -229,7 +229,7 @@
    }
   },
   {
-   "id": "2.49.0.0.724.0.ES.20261209180132.659603VSVI12001796839292",
+   "id": "2.49.0.0.724.0.ES.20261210103838.659603VSVI13001796899118",
    "nivel": "amarillo",
    "fenomeno": "VS",
    "fenomeno_es": "Polvo en suspensión",
@@ -246,9 +246,9 @@
      ]
     }
    ],
-   "inicio": "2026-12-11T00:00:00+00:00",
-   "fin": "2026-12-11T23:59:59+00:00",
-   "emitido": "2026-12-09T18:01:32Z",
+   "inicio": "2026-12-12T00:00:00+00:00",
+   "fin": "2026-12-12T23:59:59+00:00",
+   "emitido": "2026-12-10T10:38:38Z",
    "es": {
     "descripcion": "Visibilidad: 3000 m. Concentraciones más significativas por encima de los 300 - 400 metros.",
     "instruccion": "Esté atento. Manténgase informado de la predicción meteorológica más actualizada. Se pueden producir daños moderados a personas y bienes, especialmente a aquellos vulnerables o en zonas expuestas al fenómeno."
