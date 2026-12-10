@@ -13763,6 +13763,127 @@ ficheros de los robots y de la app, en verde, con el cielo entero: 314 de 314.
 trae (la 348 no recoge en Aguamansa hacia el Puerto de la Cruz, y la tarjeta ofrecería subir ahí); y 32 líneas con
 frecuencia en el panel que salen 16 veces o menos al día.
 
+## Las guaguas: lo que decidió Jérôme de la nota 122 (nota 124)
+
+**De dónde sale.** De las tres preguntas de la nota 122. Jérôme, el 9 de diciembre a las 09:28 (hora canaria): «Si a
+los 3 y cambia la frase sin conexión recuerda en los 11 idiomas». Las horas salen del GTFS oficial de TITSA que
+adjuntó el 8 de diciembre, con su horario completo del 8 al 21.
+
+**Lo que entra.** Un parche, con 13 ficheros y ninguno nuevo. 1: las frecuencias del panel de guaguas de las líneas de
+pocas salidas son las de TITSA, contadas en su horario completo: por cada día y cada sentido, sus salidas, de la que
+menos a la que más, y delante «L-V», «L-S» o «S-D y festivos» si no sale todos los días (la 365, que sale una vez al
+día, decía «4-6 salidas/día» y ahora «1 salida/día»). Cambian 66 líneas; `FREQ_I18N` lleva 38 filas nuevas en los diez
+idiomas y quita 8 que ya no usaba ninguna línea (de 48 a 78). 2: con esas frecuencias, 30 líneas que decían una
+frecuencia («30 min», «~1 h»…) y salen pocas veces llevan también sus salidas de verdad: `datos/titsa-horarios.json`
+pasa de 45 líneas a 75. El robot de los horarios avisa además si una de esas frecuencias deja de ser la del horario
+nuevo; la frase la cambia una persona, en los once idiomas. 3: donde la guagua no recoge o no deja, según la web de
+TITSA (el GTFS no lo trae): 11 tramos en 7 líneas (106, 325, 343, 348, 364, 611 y 947), en `datos/titsa.js` con su
+cita; A→B y «Organice su día» ya no ofrecen subir ni bajar ahí (antes ofrecían subir en Aguamansa a la 348 que baja al
+Puerto de la Cruz, y ahí no recoge). 4: la tarjeta de A→B sin guagua se titulaba «Sin conexión», que se lee como «sin
+internet»: ahora «Sin guagua», en los once idiomas. 5: la nota de la 035 decía horas que no son las de TITSA: ahora
+dice lo que no cambia con cada horario, en los once idiomas. 6: A→B mandaba a subir a una circular con horario en su
+última parada, para seguir en la vuelta siguiente aunque fuera al día siguiente; ya no, y la vuelta sigue como mucho 4
+horas después de llegar a la cabecera. `tools/probar_guaguas.js` pasa de 35 comprobaciones a 40, y `python3
+tools/gtfs_horarios.py --probar`, de 29 a 40.
+
+**Puesto y comprobado aquí.** Encima del `main` de las 19:29 UTC del 9 de diciembre (`2005818`, con la 122 y los
+commits de los robots): de los 13 ficheros, 12 entraron limpios y chocó uno, `datos/titsa-horarios.json`, que el robot
+de los horarios había rehecho ese día con el GTFS del 9 de diciembre (45 líneas). Se tomó el de la nota (el de su
+carpeta `repo/`, con la suma que dice la nota, el mismo que deja el parche). Comparado día a día con el del robot, del
+9 al 21 de diciembre, las 45 líneas que ya tenían horario traen los mismos viajes (6.673 viajes-día, ninguno
+distinto); el de la nota añade las otras 30. Los 13 ficheros quedan byte a byte como dice la nota; y en los 12 que
+entraron limpios, lo que se añade y se quita es lo mismo que en el parche. El robot, revisado: lo nuevo son cálculos
+sobre el fichero, sin red nueva ni nada nuevo que escriba, y el texto del aviso se hace con datos de la propia app (el
+número de la línea, su frase de `datos/titsa.js`, las fechas y la frase calculada). En `index.html`, el título nuevo
+va con `textContent`; las citas de TITSA de `restricciones` no se enseñan en la app (las leen las pruebas); y los 11
+tramos caen en las paradas de sus claves. Leídas las filas nuevas de `FREQ_I18N` en los diez idiomas (en polaco,
+«kursy» o «kursów»; en rumano, «de» desde el 20; en búlgaro, «курс» o «курса»), y «Sin guagua» y la nota de la 035 en
+los once. Pasadas solas sobre el parche: `probar_guaguas.js`, 40 de 40; `gtfs_horarios.py --probar`, 40
+comprobaciones, en verde; la red de guaguas (`verificar_red.js`, con su control nuevo: 7 líneas y 11 tramos), en
+verde; las rutas, 107 de 107; «Organice su día», 686 de 686, y sus botones, 76 de 76; `auditar_datos.js`, en verde,
+con la forma de las 44 frecuencias de salidas al día en cada idioma; los flujos de GitHub, 78 de 78, y la seguridad,
+en verde; el vigía de TITSA, en verde; `app_preparar.js --comprobar` y la app de las tiendas en un navegador, en
+verde; el service worker, 149; el «atrás» del móvil, 25; los idiomas, 61 tablas y 4.027 filas, y el barrido, 6.494
+filas completas en búlgaro, polaco y rumano; y el rumano con su fuente, el castellano suelto, el README, la política
+de privacidad y el registro, en verde.
+
+**Lo que no se ha podido comprobar aquí.** El fichero de los horarios contra el GTFS: el ZIP de TITSA no viene con la
+nota y titsa.com no responde desde aquí. La nota lo comprobó con el ZIP de Jérôme («IGUAL»), y lo rehace el robot con
+cada GTFS nuevo. Tampoco la web de TITSA de los 11 tramos: van con la cita y la fecha de la lectura que trae la nota.
+
+**La auditoría entera**, con el bloque 6m (nota 123) encima: en la entrada que sigue.
+
+**Lo que queda.** Tres preguntas para Jérôme, cada una con la recomendación de la nota: que la frase de las
+frecuencias salga sola del fichero del robot (12 de las 66 cambian de una semana a otra); leer en la web de TITSA las
+otras 106 líneas, entre ellas cinco de las seis de aeropuerto; y, a las 05:00, del Puerto de la Cruz al Parador del
+Teide, decir también la directa (la 348) cuando se queda fuera solo por la espera y llega menos de una hora después.
+
+## El mapa, bloque 6m: el entrenamiento funcional del área metropolitana y del norte (nota 123)
+
+**De dónde sale.** Del bloque 6m del plan de «Su deporte» (otra conversación). Jérôme, el 8 de diciembre a las 20:04
+(hora canaria): «Sigue con el que quiere igual vamos a hacer todos», y la familia fue «Entrenamiento funcional», la de
+la ficha de «Su deporte» (boxes de CrossFit y de crosstraining, y centros de entrenamiento funcional con clases en
+grupo), en los dieciocho municipios del área metropolitana, del norte y del este. La regla, la de las notas 113, 116 y
+118 llevada a esta familia: boxes donde quien está de paso puede pagar una clase suelta (drop-in) sin hacerse socio, y
+que lo publica la web o la página de reservas del propio box; dos fuentes; hasta tres por municipio; lo de Google,
+solo para elegir, para ver que siguen abiertos y para ver en qué municipio caen; y el punto, de OpenStreetMap, del
+fichero de centros deportivos del Cabildo o del marcador de Jérôme. Jérôme aceptó el 8 por la tarde los nueve de la
+lista (también V Box, que no publica el precio de su clase suelta) y el icono, 🦾; el 9, a las 09:41 (hora canaria),
+mandó sus seis marcadores, y de Soul Fit Training Box (La Laguna), que vio cerrado: fuera. En el este, ninguno.
+
+**Lo que entra.** Una categoría nueva en la pestaña «Deporte», 🦾 «Entrenamiento funcional», con el nombre de la ficha
+de «Su deporte» en los once idiomas, entre «Parques de calistenia» y «Natación», y ocho boxes: en Santa Cruz, TNF Box,
+Coliseum Box y SNY Box Santa Cruz; en La Laguna, CrossFit Omicron y SNY Box La Laguna; en Los Realejos, FBOX
+Crosstraining; en Santa Úrsula, CrossFit Santa Úrsula; y en La Orotava, V Box. Seis con el marcador de Jérôme,
+Coliseum con el punto de OpenStreetMap y FBOX con el del fichero del Cabildo, cada uno con una segunda fuente. Cada
+ficha dice qué clases da y el consejo «Reserve la clase antes de ir y pregunte por la clase suelta (drop-in).», en los
+once idiomas; sin precios ni horarios. Las palabras del asistente («crossfit», «hyrox», «entrenamiento funcional»…),
+60 minutos en el planificador (fuera de la «Ruta del día») y la zona de los ocho (el norte). De 1136 a 1144 lugares,
+de 51 a 52 categorías y de 99 a 102 con alias, con las cifras de las tiendas, del README y de este fichero (6.511
+filas de idioma) y `REVISION-LUGARES.md` al día.
+
+**Puesto y comprobado aquí.** Los dos parches, con las sumas y el `patch-id` de la nota, encima de la nota 124. El
+0045 chocaba en el README en una línea de contexto (la fila de `datos/titsa-horarios.json`, que ponen la 122 y la 124,
+al lado de la de `index.html`, que cambia el 6m), como avisaba la nota 124, y entró con la mezcla a tres bandas de
+`git am`; el 0046, tal cual. De los 22 ficheros, 17 quedan byte a byte como dice la nota; los otros cinco (este
+fichero, el README, `index.html`, `idiomas/ro-fuente/interfaz.json` y `tools/auditar_datos.js`) llevan además lo de la
+122, su entrada y la 124, y lo que añade y quita el 6m son las mismas 438 líneas que en el parche. Leídas las ocho
+fichas en los once idiomas: dicen lo mismo que el castellano, de usted (en alemán, «Reservieren Sie…»; en italiano,
+«Prenoti… e chieda…»; en polaco, «Proszę zarezerwować…»; en rumano, «Rezervați…»; en búlgaro, «Запазете…»). Pasadas
+solas sobre las dos notas: con las librerías de verdad, `informe_lugares.js --comprobar`, `REVISION-LUGARES.md` al día
+con 1144 lugares; `auditar_en_el_mar.py`, 1144 medidos y 0 fuera de tierra; `auditar_ubicacion.py`, en verde; el
+municipio de cada ficha, contra el polígono, y su zona, en verde; `auditar_datos.js`, 1144 lugares, 102 con alias y
+ninguno sin categoría; las etiquetas, ninguna en castellano y ningún chip repetido; 347 coordenadas con su fuente; los
+nombres chinos del mapa, al día; el cirílico, sin variantes sospechosas; el rumano con su fuente, el castellano suelto
+y los once idiomas uno por uno (2.612 textos de lugar en cada uno, 0 hallazgos); el barrido, 6.511 filas completas en
+búlgaro, polaco y rumano; los idiomas, 61 tablas y 4.027 filas; lo que pide Google Play, 270 de 270; el estado de los
+lugares, 29 de 29; el mapa, 137; «Organice su día», 686 de 686; las rutas, 107 de 107; las guaguas, 40 de 40 (las de
+la 124, con el 6m encima); y las fichas de las tiendas, `app/www/` (260 ficheros) y el registro, en verde.
+
+**Lo que queda.** Nada del 6m. Lo que sigue del plan es el 6n: el entrenamiento funcional del sur, del oeste y del
+noroeste.
+
+**La auditoría entera de esta tanda** (la nota 124 y el bloque 6m encima del `main` de las 19:29 UTC del 9 de
+diciembre, el árbol `6955bbab`), de las 22:03 UTC del 9 a las 02:56 UTC del 10, en tres partes: la máquina se reinició
+dos veces, hacia las 23:22, en la sección de lo que se ve en pantalla en los once idiomas, y hacia las 00:18, en la de
+los tours. Lo que faltaba se pasó otra vez sobre el mismo árbol: esa sección, de 23:23 a 00:18, y lo que quedaba
+después, sección a sección y cada una con su registro, de 00:19 a 02:56, para que otro reinicio no obligara a
+repetirlo todo. Todo en verde, sin un rojo, y el árbol, sin cambios al acabar. Lo que mira: 1144 lugares, 102 con
+alias; preguntados al asistente en los once idiomas, los 1144 por su nombre entero y las 52 categorías por su rótulo;
+200 pantallas y fichas por idioma, y ningún texto sin traducir; 1.139 etiquetas distintas; 162.314 textos leídos en el
+registro; 2.349 nombres propios en cirílico y ninguna variante sospechosa; los idiomas, 61 tablas y 4.027 filas, y el
+barrido, 6.511 filas completas en búlgaro, polaco y rumano (con lo que dice este fichero); la seguridad y la
+codificación, 78 comprobaciones, y la CSP, 80; las guaguas, 40 de 40, y el robot de los horarios, en verde; las rutas,
+107 de 107; la dirección de «A→B», 155 de 155; «Organice su día», 686 de 686, y sus botones, 76 de 76; los avisos de
+AEMET, 32 de 32 y 200 de 200; el service worker, 149; el mapa, 137, el globo del borde, 83, y el globo en su idioma,
+30 de 30; «He olvidado mi contraseña», 122 de 122; la página de la cuenta, 239 de 239; lo que pide Google Play, 270 de
+270; el aviso de instalar, 79 de 79; el estado de los lugares, 29 de 29; el cielo, 314; el perfil, 155; «Su cuerpo»,
+879; el entrenador, 89; la isla en 3D, 57; las emergencias, 305 y 42; «Antes de salir» y «Mi coche», 250; el «Pase de
+viaje», 475 de 475; las cifras rectas, 14; los tours de Jérôme, en los once idiomas y en cuatro tamaños; y `app/www/`,
+260 ficheros. Después, encima del `main` de las 01:47 UTC del 10 de diciembre (seis commits de los robots: las
+alertas, los avisos de AEMET y los terremotos), los controles de los ficheros de los robots y de la app, en verde, con
+el cielo entero: 314 de 314; y los de este fichero, en verde.
+
 ## La política de privacidad · lo que decía y lo que la app hace
 
 Decía dos cosas que no eran ciertas, en los diez idiomas:
