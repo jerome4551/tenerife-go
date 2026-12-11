@@ -13884,6 +13884,120 @@ viaje», 475 de 475; las cifras rectas, 14; los tours de Jérôme, en los once i
 alertas, los avisos de AEMET y los terremotos), los controles de los ficheros de los robots y de la app, en verde, con
 el cielo entero: 314 de 314; y los de este fichero, en verde.
 
+## El mapa, bloque 6n: el entrenamiento funcional del sur (nota 126)
+
+**De dónde sale.** Del bloque 6n de `claude/PLAN-SU-DEPORTE.md`, con las reglas del 6m: boxes donde quien está de paso
+puede pagar una clase suelta sin hacerse socio, y que lo publica su propia web o su página de reservas; dos fuentes;
+hasta tres por municipio. Jérôme, el 11 de diciembre hacia las 12:15 (hora canaria), eligió BlackBOX Tenerife,
+CrossFit 27 y Future Training Club, y no CF La Jaula; a las 12:30 mandó sus tres marcadores y dijo que el box del
+Tenerife Top Training está cerrado: queda fuera. De CrossFit 27, que se entra por la entrada del garaje: va en su
+ficha.
+
+**Lo que entra.** Dos parches. El 0047, con 20 ficheros (dos nuevos): tres boxes en la capa 🦾 «Entrenamiento
+funcional», sin tocarla: CrossFit 27 (Adeje), BlackBOX Tenerife (San Miguel de Abona, con el alias «BlackBOX CF») y
+Future Training Club (Granadilla de Abona), los tres con el marcador de Jérôme y de dónde sale cada punto en
+`datos/verificado.json`; sus textos en los once idiomas (el polaco y el rumano, montados con sus herramientas); y las
+cifras: de 1144 a 1147 lugares, de 102 a 103 con alias, las mismas 52 categorías y, en «Idiomas», 6.517 filas. El
+0048, `REVISION-LUGARES.md` al día con los 1147. Con el 6m, la capa queda en toda la isla: once boxes en ocho
+municipios.
+
+**Puesto y comprobado aquí.** Las sumas de los dos parches y de todo el zip, las de la nota. Encima del `main` de las
+12:22 UTC del 11 de diciembre (`17c9c05`), los dos entran con `git am` y dan los árboles y las huellas (`git
+patch-id`) que dice la nota, y los 21 ficheros quedan byte a byte como su lista y su carpeta `repo/`. Encima del
+`main` de las 15:21 UTC (`d84e99f`, con un commit más del robot de los terremotos, que no toca ninguno de los 21),
+entran igual. Con las librerías de verdad: `informe_lugares.js --comprobar`, `REVISION-LUGARES.md` al día con 1147
+lugares; `auditar_en_el_mar.py`, 1147 medidos y 0 fuera de tierra; `auditar_ubicacion.py` y `auditar_datos.js`, en
+verde. Leídas las tres fichas en los once idiomas: dicen lo mismo que el castellano, de usted donde el idioma lo tiene
+(en alemán, «Reservieren Sie…»; en italiano, «Prenoti… e chieda…»; en polaco, «Proszę zarezerwować…»; en rumano,
+«Rezervați…»; en búlgaro, «Запазете…»), con los municipios como en las otras fichas de cada idioma.
+
+**Lo que queda.** Nada del 6n. Visto de paso por la nota, y aparte si Jérôme lo quiere: el asistente, preguntado por
+«… en las chafiras», toma de referencia una gasolinera que lleva Las Chafiras en el nombre (no hay ficha de Las
+Chafiras); contesta bien, con BlackBOX el primero, a 0,8 km.
+
+## Las guaguas: lo que decidió Jérôme de la nota 124 (nota 125)
+
+**De dónde sale.** De las tres preguntas de la nota 124. Jérôme, el 11 de diciembre a las 11:35 (hora canaria): «Las 3
+preguntas: sí a las tres».
+
+**Lo que entra.** Un parche, con 6 ficheros y ninguno nuevo (`index.html`, `datos/titsa.js`, `tools/gtfs_horarios.py`,
+`tools/probar_guaguas.js`, `tools/auditar_datos.js` y el README), y ningún texto nuevo en los once idiomas. 1: la
+frecuencia del panel de guaguas de las líneas de pocas salidas la escribe el robot de los horarios, con la regla de la
+124, en `frecuencias` de `datos/titsa-horarios.json` (solo con un horario completo de 7 días o más, y solo las frases
+que el panel sabe decir), y el panel enseña esa dentro de las fechas del fichero; fuera de ellas, o sin el fichero, la
+de `datos/titsa.js`, como antes. Una frase sin fila en `FREQ_I18N` se dice en cada idioma con su forma
+(`busFrecuenciaGenerada`: en polaco, «kurs», «kursy» o «kursów»; en rumano, «de» desde el 20), la misma que ya
+comprobaba `tools/auditar_datos.js`, que ahora la corre. El robot ya no avisa de las que escribe: solo de las que no
+puede escribir y de un horario de menos de 7 días. `datos/titsa-horarios.json` no cambia en el parche: el robot le
+pone `frecuencias` la primera vez que pase; con el GTFS del 8 de diciembre escribe las 66 y son las mismas de
+`datos/titsa.js`, así que hoy el panel no cambia. 2: las otras 106 líneas, leídas en la web de TITSA (74 en vivo y 30
+en la copia guardada del lector de la nota; la 546 y la 948 no cargan): catorce tienen una nota de dónde no recoge, no
+deja o no para, y diez tocan su recorrido en la app: 21 tramos más, en `datos/titsa.js` con su cita (010, 020, 030,
+040, 100, 102, 103, 108, 111 y 460). Con los de la 124, 32 tramos en 17 líneas, que A→B y «Organice su día» ya no
+ofrecen. 3: si el plan de A→B es un transbordo y una directa con horario se queda fuera solo porque su salida pasa de
+las 4 horas de espera y llega menos de una hora después, la tarjeta la dice debajo, con su hora, con el texto de
+siempre: a las 05:00, del Puerto de la Cruz al Parador, «Alternativa directa: 348 (09:30), ~366 min.».
+`tools/probar_guaguas.js` pasa de 40 comprobaciones a 47, y `python3 tools/gtfs_horarios.py --probar`, de 40 a 50.
+
+**Puesto y comprobado aquí.** La suma del parche, la de la nota. Encima del bloque 6n (nota 126) y de los dos commits
+de las pruebas, con `git am -3`: en el README, la fila de `datos/titsa-horarios.json` está dos filas debajo de la de
+`index.html`, que cambia el 6n, y entró con la mezcla a tres bandas, como decía la nota. El árbol que queda es el
+mismo que el de juntar las dos cosas a mano: el parche encima de `727d0c8` (da el árbol `8e1343b6` que dice la nota)
+mezclado a tres bandas con esta rama. Leído lo que cambia: el robot no pide nada nuevo a la red ni ejecuta nada, y lo
+que escribe son frases hechas con números y con los días de siempre; el panel solo enseña una frase del fichero si
+tiene la forma de «N salidas/día» (con sus días), y la pinta escapada; la alternativa va con `textContent`; y pedir el
+fichero, si falla, deja el panel como estaba. Pasadas solas sobre el parche, sin navegador: el robot de los horarios,
+50 comprobaciones, en verde; la red de guaguas (`verificar_red.js`), en verde, con 17 líneas y 32 tramos en su
+recorrido, en su sentido y con su cita; y `auditar_datos.js`, en verde.
+
+**Lo que no se ha podido comprobar aquí.** Las citas de la web de TITSA: titsa.com no responde desde aquí; van con la
+cita y la fecha de la lectura que trae la nota. Tampoco el robot en GitHub con las frecuencias: se ve la primera vez
+que pase.
+
+**Lo que queda.** Tres preguntas para Jérôme, cada una con la recomendación de la nota: si las siete notas de TITSA
+que valen solo los laborables se quitan solo esos días (hoy se quitan todos); si se miran con el GTFS los recorridos
+de vuelta de las líneas de frecuencia, que la app da por las mismas paradas que la ida (la 100, la 102 y la 108 salen
+de Santa Cruz por Chamberí y no por Meridiano; la 120 va por la autopista entre Caletillas y Güímar); y si la directa
+que llega antes que el transbordo, aunque espere más de 4 horas, se da como plan (en 21 de 107 tarjetas medidas por la
+nota llega antes, hasta 157 minutos).
+
+## Las pruebas: otro Playwright y otro Chromium, y las gasolineras sin depender del Ministerio (11 de diciembre)
+
+**Lo que entra.** Dos commits de las pruebas; la app no cambia. 1: las 52 herramientas de `tools/` que abren el
+navegador pedían Playwright y Chromium en las rutas fijas de esta máquina; ahora las toman de `TGO_PLAYWRIGHT` y
+`TGO_CHROMIUM` si están puestas (la primera ya la usaban cinco herramientas en GitHub), y si no, de las rutas de
+siempre: en las 108 líneas que cambian, lo único que se añade es «process.env.TGO_… ||» delante de la ruta, cotejado
+línea a línea. Así la auditoría puede pasar también en el Mac de Jérôme, con su propio Node, Playwright y Chromium. 2:
+el servicio de precios de carburantes del Ministerio no responde desde el 9 de diciembre, el robot «Precios
+gasolineras» no ha vuelto a escribir `datos/precios-gasolineras.json`, y la app, con precios de más de 48 horas,
+enseña su aviso y no abre «la gasolinera más barata». Dos pruebas salían en rojo por eso y no por lo que miran:
+`probar_atras.js` y `probar_cifras_rectas.js`. Ahora sirven el fichero del repositorio con su fecha puesta a la de ese
+momento, como ya hacía `auditar_gas_cerca.js`; probadas solas sobre la rama, 25 de 25 y 14 de 14.
+
+**La auditoría entera de esta tanda** (el bloque 6n, los dos commits de las pruebas y la nota 125, encima del `main`
+de las 15:21 UTC del 11 de diciembre, el árbol `71db9435`), de las 15:59 a las 20:30 UTC, sección a sección en once
+tramos, cada uno con su registro, para que un reinicio de la máquina no obligara a repetirla entera. Diez tramos, en
+verde. En el otro, un rojo, que no es de esta tanda: `auditar_cielo.js`, en «Comprobar la brújula». La prueba pasó por
+ahí hacia las 18:25 UTC, con el Sol 3° bajo el horizonte: a esa hora la app pide poner Saturno en el círculo (magnitud
+0,6, a 52° de altura), pero con el cielo aún claro la carta no lo pinta, y el círculo no lo nombra. El cielo de la app
+y sus datos son los mismos que en `main`, y la prueba solo cambia en la ruta de Playwright y de Chromium; pasada otra
+vez, sola, a las 20:39 UTC, de noche, 314 de 314. Queda para arreglar en la app, aparte: que en el crepúsculo pida
+algo que la carta enseña. Lo demás: 1147 lugares, 103 con alias; preguntados al asistente en los once idiomas, los
+1147 por su nombre entero y las 52 categorías por su rótulo; 200 pantallas y fichas por idioma, y ningún texto sin
+traducir; 1.139 etiquetas distintas; 162.410 textos leídos en el registro; 2.348 nombres propios en cirílico y ninguna
+variante sospechosa; los idiomas, 61 tablas y 4.027 filas, y el barrido, 6.517 filas completas en búlgaro, polaco y
+rumano; la seguridad y la codificación, 78 comprobaciones, y la CSP, 80; las guaguas, 47 de 47, y el robot de los
+horarios, en verde; las rutas, 107 de 107; la dirección de «A→B», 155 de 155; «Organice su día», 686 de 686, y sus
+botones, 76 de 76; los avisos de AEMET, 32 de 32 y 200 de 200; el «atrás» del móvil, 25 de 25, y las cifras rectas,
+14, con las gasolineras; el service worker, 149; el mapa, 137, y el globo del borde, 83; «He olvidado mi contraseña»,
+122 de 122; la página de la cuenta, 239 de 239; lo que pide Google Play, 270 de 270; el aviso de instalar, 79 de 79;
+el estado de los lugares, 29 de 29; el perfil, 155; «Su cuerpo», 879; el entrenador, 89; las emergencias, 305 y 42;
+«Antes de salir» y «Mi coche», 250; los tours de Jérôme, en los once idiomas y en cuatro tamaños; y `app/www/`, 260
+ficheros. Y el árbol, sin cambios al acabar. Después, encima del `main` de las 20:13 UTC del 11 de diciembre (cinco
+commits de los robots: las alertas, los avisos de AEMET y los terremotos, ninguno en un fichero de esta tanda; los
+seis commits, con la misma huella), los controles de los ficheros de los robots y de la app, en verde, con el cielo
+entero: 314 de 314; y los de este fichero, en verde.
+
 ## La política de privacidad · lo que decía y lo que la app hace
 
 Decía dos cosas que no eran ciertas, en los diez idiomas:
