@@ -1545,6 +1545,27 @@
   },
   {
    "tabla": "CUERPO_UI",
+   "clave": "cuerpoSendEst_cerrado",
+   "es": "Cerrado",
+   "forma": "texto",
+   "ro": "Închis"
+  },
+  {
+   "tabla": "CUERPO_UI",
+   "clave": "cuerpoSendEst_restringido",
+   "es": "Acceso restringido",
+   "forma": "texto",
+   "ro": "Acces restricționat"
+  },
+  {
+   "tabla": "CUERPO_UI",
+   "clave": "cuerpoSendEst_solo_reserva",
+   "es": "Solo con reserva",
+   "forma": "texto",
+   "ro": "Doar cu rezervare"
+  },
+  {
+   "tabla": "CUERPO_UI",
    "clave": "cuerpoCifrasMapa",
    "es": "El fondo del mapa lo pinta la app con datos que ya lleva: el relieve, del modelo digital del terreno MDT05 del Instituto Geográfico Nacional (el mismo del mapa en 3D), y el suelo (bosque, matorral, roca, cultivos y pueblos), de OpenStreetMap (© colaboradores de OpenStreetMap, ODbL). Las líneas del mar son dibujo, no profundidades. Del relieve, la nota que pide su licencia:",
    "forma": "texto",
