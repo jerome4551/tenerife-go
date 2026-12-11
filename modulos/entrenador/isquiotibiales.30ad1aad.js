@@ -175,7 +175,7 @@
       var KD = ['td'], KI = ['ti'];
       return {
         vista: [[-64, 12], [-114, 14]], rastro: 'pel', esfuerzo: [], clavos: T2, clavosEn: { c: KD, b: KD, b2: KI },
-        /* (nota 81) «si lo necesita, agárrese a un apoyo estable»: una silla, a su izquierda y con el respaldo a mano (al otro lado de la cámara). No la toca */
+        /* (nota 81) «si lo necesita, agárrese a una silla firme o a un apoyo estable» (así desde la nota 84; decía «a un apoyo estable»): una silla, a su izquierda y con el respaldo a mano (al otro lado de la cámara). No la toca */
         material: [['silla', { en: [60, 24], rumbo: 90 }]],
         posturas: P, inicio: 'a', encuadra: ['a', 'b', 'b2'],
         pasos: ['a', { sec: [['m', 0.6, 'entra'], ['c', 1.3, 'sale']], desde: 'a' }, { sec: [['b', 1.8, 'suave', KD]], desde: 'c' },
@@ -291,7 +291,7 @@
       var una = function (r, K) { return [['m' + r, 0.35, 'entra', K], ['b' + r, 0.95, 'sale', K], ['b' + r, 1.0, null, K], ['m' + r, 1.2, 'entra', K], ['a', 0.4, 'sale', K], ['a', 0.25, null, T2]]; };
       return {
         vista: [[72, 12], [118, 12]], rastro: 'ti', esfuerzo: [1, 2, 7, 8], clavos: T2, clavosEn: { b: KD, b2: KI },
-        /* (nota 81) «agárrese a un apoyo si lo necesita»: una silla, a su derecha y con el respaldo a mano (al otro lado de la cámara). No la toca */
+        /* (nota 81) «agárrese a una silla firme o a un apoyo estable si lo necesita» (así desde la nota 84; decía «a un apoyo»): una silla, a su derecha y con el respaldo a mano (al otro lado de la cámara). No la toca */
         material: [['silla', { en: [-62, 24], rumbo: -90 }]],
         posturas: { a: a, m: m, b: b, m2: refleja(m), b2: refleja(b) }, inicio: 'a', encuadra: ['b'],
         rep: una('', KD).concat(una('2', KI)),
@@ -565,6 +565,6 @@
       };
     })();
   })();
-    return {"peso-muerto-rumano-polea": "e7290c9eee7d", "buenos-dias-barra": "7e15c0637bb4", "buenos-dias-piernas-abiertas": "852c2d9ab85f", "peso-muerto-piernas-rigidas": "f2f26dbbc56c", "peso-muerto-rumano-escalonado": "7f24e7261faa", "peso-muerto-una-pierna": "3dfc9c5857d1", "peso-muerto-una-pierna-kettlebell": "d5b535f7a860", "peso-muerto-una-pierna-mancuerna": "869f24f47081", "peso-muerto-una-pierna-polea": "85c68206040c", "peso-muerto-una-pierna-salto": "ebbcb6f4d9f4", "curl-femoral-de-pie-sin-peso": "0ed64f49e30d", "curl-femoral-de-pie-polea": "89e1ca5a13a9", "curl-isquios-toalla": "b73b53d69d1d", "curl-nordico": "15c86fc6aae6", "patadas-alternas-banco": "aff921462584", "hiperextension-inversa-banco": "f29e72cba645", "balanceo-pierna": "b992a0cb70f1", "estiramiento-isquios-escalon": "15f58676ac64", "estiramiento-isquios-sentado": "f1bb98d0d73c", "estiramiento-isquios-silla": "210e81eb53f4", "estiramiento-isquios-tumbado": "9f970d4c68ea", "isometrico-isquios-sentado": "53847639d18a"};
+    return {"peso-muerto-rumano-polea": "e7290c9eee7d", "buenos-dias-barra": "7e15c0637bb4", "buenos-dias-piernas-abiertas": "852c2d9ab85f", "peso-muerto-piernas-rigidas": "f2f26dbbc56c", "peso-muerto-rumano-escalonado": "7f24e7261faa", "peso-muerto-una-pierna": "609470dc1603", "peso-muerto-una-pierna-kettlebell": "d5b535f7a860", "peso-muerto-una-pierna-mancuerna": "869f24f47081", "peso-muerto-una-pierna-polea": "85c68206040c", "peso-muerto-una-pierna-salto": "ebbcb6f4d9f4", "curl-femoral-de-pie-sin-peso": "c7eec75c6e69", "curl-femoral-de-pie-polea": "89e1ca5a13a9", "curl-isquios-toalla": "b73b53d69d1d", "curl-nordico": "15c86fc6aae6", "patadas-alternas-banco": "aff921462584", "hiperextension-inversa-banco": "f29e72cba645", "balanceo-pierna": "b992a0cb70f1", "estiramiento-isquios-escalon": "15f58676ac64", "estiramiento-isquios-sentado": "f1bb98d0d73c", "estiramiento-isquios-silla": "210e81eb53f4", "estiramiento-isquios-tumbado": "9f970d4c68ea", "isometrico-isquios-sentado": "53847639d18a"};
   });
 })();
