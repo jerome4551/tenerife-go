@@ -127,7 +127,20 @@ const BASE = 'http://127.0.0.1:' + PUERTO;
   const b = await chromium.launch();
   const ctx = await b.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 1, serviceWorkers: 'block', locale: 'es-ES',
     geolocation: { latitude: 28.4682, longitude: -16.2546, accuracy: 20 }, permissions: ['geolocation'] });
-  await ctx.route('**/*', r => r.request().url().startsWith(BASE + '/') ? r.continue() : r.abort());
+  /* Los precios de las gasolineras, con la fecha de hoy (como en tools/probar_atras.js): «Gasolineras más baratas
+     cerca de usted» solo sale con precios de menos de 48 horas, y esta prueba mira la forma de las cifras, no si el
+     robot de los precios está al día. El 11-12-2026 el Ministerio llevaba dos días sin responder, el fichero del repo
+     se quedó viejo y la prueba salía en rojo. */
+  const PRECIOS_HOY = (() => {
+    const d = JSON.parse(fs.readFileSync(path.join(RAIZ, 'datos', 'precios-gasolineras.json'), 'utf8'));
+    d.fecha = new Date().toISOString().replace(/\.\d+Z$/, 'Z');
+    return JSON.stringify(d);
+  })();
+  await ctx.route('**/*', r => {
+    const u = r.request().url();
+    if (u.split('?')[0] === BASE + '/datos/precios-gasolineras.json') return r.fulfill({ status: 200, contentType: 'application/json; charset=utf-8', body: PRECIOS_HOY });
+    return u.startsWith(BASE + '/') ? r.continue() : r.abort();
+  });
   await ctx.addInitScript(() => { try { localStorage.setItem('tenerife.tour.seen', '99'); localStorage.setItem('tgo_consent', JSON.stringify({ v: 'denied', t: Date.now() })); } catch (e) {} });
   const p = await ctx.newPage(), err = [];
   p.on('pageerror', e => err.push(e.message));

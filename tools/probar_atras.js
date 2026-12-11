@@ -19,8 +19,19 @@
  *
  *     node tools/probar_atras.js PUERTO      (con la app servida en ese puerto, como en tools/auditar.sh) */
 'use strict';
+const fs = require('fs');
+const path = require('path');
 const { chromium } = require(process.env.TGO_PLAYWRIGHT || '/opt/node22/lib/node_modules/playwright');
 const PUERTO = process.argv[2] || '8766';
+/* Los precios de las gasolineras, con la fecha de hoy. El panel de «la gasolinera mas barata» solo se abre con
+   precios de menos de 48 horas (preciosGasFrescos), y esta prueba mira el «atras», no si el robot de los precios
+   esta al dia: el 11 de diciembre de 2026 el Ministerio llevaba dos dias sin responder, el fichero del repo se quedo
+   viejo y la prueba salia en rojo. Como en tools/auditar_gas_cerca.js, el fichero del repo con la fecha puesta a hoy. */
+const PRECIOS_HOY = (() => {
+  const d = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'datos', 'precios-gasolineras.json'), 'utf8'));
+  d.fecha = new Date().toISOString().replace(/\.\d+Z$/, 'Z');
+  return JSON.stringify(d);
+})();
 const APP = 'http://127.0.0.1:' + PUERTO + '/index.html';
 const ANTES = 'http://antes.prueba/';
 const AVISOS = require('./avisos_prueba').ficheros().conAvisos;
@@ -58,6 +69,7 @@ const PANELES = [
     serviceWorkers: 'block', geolocation: { latitude: 28.4682, longitude: -16.2546, accuracy: 20 }, permissions: ['geolocation'] });
   await ctx.route('**/*', r => {
     const u = r.request().url();
+    if (u.split('?')[0] === 'http://127.0.0.1:' + PUERTO + '/datos/precios-gasolineras.json') return r.fulfill({ status: 200, contentType: 'application/json; charset=utf-8', body: PRECIOS_HOY });
     if (u.startsWith('http://127.0.0.1:' + PUERTO + '/')) return r.continue();
     if (u.startsWith(ANTES)) return r.fulfill({ status: 200, contentType: 'text/html; charset=utf-8', body: '<!doctype html><title>Antes</title><p>la web de antes</p>' });
     return r.abort();
