@@ -454,6 +454,11 @@ control vigia_sos.py python3 tools/vigia_sos.py --probar
 # una incidencia si no puede leerlo, si caduca, si cambia la licencia o si la red ya no es la de la app. Sus controles,
 # sin red: cada forma de no llegar a los datos es una alarma, nunca un silencio; y el flujo, que avisa aunque se caiga.
 control vigia_titsa.py python3 tools/vigia_titsa.py --probar
+# El vigia de los estados (11 de diciembre de 2026, notas 97 y 99 rehechas): los lunes mira las fuentes de los lugares
+# con estado (cerrado, restringido, solo con reserva o abierto con aviso) y avisa con una incidencia si cambian, si no
+# se pueden leer o si llevan demasiado sin comprobarse. Sus controles, sin red: cada forma de no llegar es un aviso o
+# una alarma, nunca un silencio, y lo que no es un aviso de la ficha (menus, noticias) no salta.
+control vigia_estados.py python3 tools/vigia_estados.py --probar
 # Los horarios de las guaguas de pocas salidas (nota 122, 8 de diciembre de 2026): el robot de los lunes y los jueves
 # rehace datos/titsa-horarios.json con el GTFS de TITSA. Sus controles, sin red: con un GTFS pequeño de prueba, cada
 # viaje en su sentido, los niveles (aviso, alarma), que con alarma no escribe, y su flujo.
