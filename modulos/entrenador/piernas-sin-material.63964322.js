@@ -13,9 +13,9 @@
         MATERIAL = N.MATERIAL, PIE = N.PIE, PIES_PUNTA = N.PIES_PUNTA, RAD = N.RAD, SUELTA = N.SUELTA, V = N.V, aLosLados = N.aLosLados,
         aUnBrazo = N.aUnBrazo, abre = N.abre, activo = N.activo, aplicar = N.aplicar, apoyada = N.apoyada, arco = N.arco, bajaSube = N.bajaSube,
         busca = N.busca, colgando = N.colgando, conAgarre = N.conAgarre, cruz = N.cruz, curva = N.curva, deTalon = N.deTalon, el = N.el,
-        enSusMuslos = N.enSusMuslos, entre = N.entre, estirado = N.estirado, flexion = N.flexion, inclinado = N.inclinado, largo = N.largo,
-        lejos = N.lejos, manoHacia = N.manoHacia, mas = N.mas, menos = N.menos, mezcla = N.mezcla, plano = N.plano, pon = N.pon, por = N.por,
-        punto = N.punto, quieto = N.quieto, refleja = N.refleja, reflejo = N.reflejo, resolver = N.resolver, sobre = N.sobre,
+        enSusMuslos = N.enSusMuslos, entre = N.entre, estirado = N.estirado, flexion = N.flexion, idaYVuelta = N.idaYVuelta, inclinado = N.inclinado,
+        largo = N.largo, lejos = N.lejos, manoHacia = N.manoHacia, mas = N.mas, menos = N.menos, mezcla = N.mezcla, plano = N.plano, pon = N.pon,
+        por = N.por, punto = N.punto, quieto = N.quieto, refleja = N.refleja, reflejo = N.reflejo, resolver = N.resolver, sobre = N.sobre,
         tablaAlta = N.tablaAlta, une = N.une, unidad = N.unidad;
   /* ───────────────────────── las coreografías: SIN MATERIAL, CUÁDRICEPS E ISQUIOTIBIALES (bloque 18) ─────────────────────────
      Las fichas de casa y de fuera que trabajan las piernas sin pedir nada (o un escalón, o una escalera): las carreras y sus
@@ -677,18 +677,22 @@
 
     /* la carrera de espaldas: de pie, con los pies al ancho de los hombros, corre en el sitio con pasos rápidos; se deja caer ligeramente
        hacia atrás y corre de espaldas un tramo corto, alargando hacia atrás el pie en cada paso, con un gesto de carrera completo; y, sin
-       detenerse, da media vuelta y sigue corriendo hacia delante (hacia donde iba). Para repetir, frena y se vuelve otra vez en el sitio */
+       detenerse, da media vuelta y sigue corriendo hacia delante (hacia donde iba). Para repetir, frena y se vuelve otra vez en el sitio.
+       (Nota 84; Jerome: «Sí, cambia la cámara».) Las dos medias vueltas, hacia su derecha y de cara a la cámara, que está a ese lado: la
+       primera, de 0 a −180 por −90; la segunda la deshace, de −180 a 0 (hasta la nota 83 giraba hacia su izquierda, de 0 a 360, y se le
+       veía la espalda en las dos). Y mientras corre mirando a −Z la cámara está del otro lado (idaYVuelta, por el rumbo de cada postura) */
     COREO['carrera-de-espaldas'] = (function () {
       var al = alRumbo;
-      var W = vuelta([[0, EN_SITIO], [6.4, EN_SITIO], [7.0, ATRAS], [16.9, ATRAS], [17.7, al(TROTE, 180, { v: -250 })], [21.2, al(TROTE, 180, { v: -250 })], [21.8, al(FRENA, 180, { v: -120 })], [22.2, al(EN_SITIO, 180)], [23.2, al(EN_SITIO, 360)], [23.6, al(EN_SITIO, 360)]], {
+      var W = vuelta([[0, EN_SITIO], [6.4, EN_SITIO], [7.0, ATRAS], [16.9, ATRAS], [17.7, al(TROTE, -180, { v: -250 })], [21.2, al(TROTE, -180, { v: -250 })], [21.8, al(FRENA, -180, { v: -120 })], [22.2, al(EN_SITIO, -180)], [23.2, al(EN_SITIO, 0)], [23.6, al(EN_SITIO, 0)]], {
         dt: 0.055,
-        /* en la media vuelta, cada pie cae hacia donde va (que primero es atrás, luego su izquierda y al final delante) */
+        /* en la media vuelta, cada pie cae hacia donde va (que primero es atrás, luego su derecha y al final delante) */
         retoca: function (q, e) { var g = e.rum * RAD, sg = q.lado === 'i' ? 1 : -1; if (q.t > 16.8 && q.t < 17.8) { q.a = -20 * Math.cos(g); q.x = sg * 7 + 12 * Math.sin(g); } }
       });
-      return {
+      var deVuelta_ = Object.keys(W.P).filter(function (k) { var g = W.P[k].giro; return g && Math.abs(Math.abs(g[0]) - 180) < 3; })[0];
+      return idaYVuelta({
         vista: [[-78, 9], [-30, 12]], clavos: [], zoom: 0.8, sinDemora: true, posturas: W.P, inicio: W.ini, rep: W.sec, material: [W.pista()],
         pasos: [{ rep: 0 }, { rep: 6.4 }, { rep: 16.8 }]
-      };
+      }, [W.ini, deVuelta_], null, { porRumbo: true });
     })();
 
     /* ── ida y vuelta ── Al llegar a la raya frena, se pone de lado (hacia −X: de cara a la cámara), planta el pie de ese lado junto a ella
@@ -1508,7 +1512,10 @@
     })();
 
     /* ── ir y volver por la arena (bloque 19) ── La misma postura, dada la vuelta (180°) alrededor de la vertical que pasa por [0, cz]; y
-       la media vuelta en el sitio (los pies, a «r» del centro; giran con el cuerpo), de mirar a «de» grados a mirar a «de» + 180 */
+       la media vuelta en el sitio (los pies, a «r» del centro; giran con el cuerpo), de mirar a «de» grados a mirar a «de» + 180.
+       (Nota 84) sentido −1: la da por el otro lado, de «de» a «de» − 180. Estos van y vuelven con la cámara a su derecha (−X): la primera
+       media vuelta, de 0 a −180 pasando por −90, de cara a ella; la segunda, de 180 a 360 por 270, que es otra vez de cara a −X. Y a la
+       vuelta la cámara cambia de lado (idaYVuelta, 70-coreografias.js) */
     function dadaLaVuelta(Q, cz) {
       var R = {}, k, pt = function (a) { return [-a[0], a[1], 2 * cz - a[2]]; }, vec = function (v) { return [-v[0], v[1], -v[2]]; };
       for (k in Q) R[k] = Q[k];
@@ -1525,8 +1532,9 @@
       ['ti', 'td'].forEach(function (q) { var a = Q[q]; if (a && a.punta) R[q] = { punta: vec(a.punta), arriba: vec(a.arriba), flex: a.flex }; });
       return R;
     }
-    function vueltaEn(P, pre, cz, r, de, extra, llega, seg) {
+    function vueltaEn(P, pre, cz, r, de, extra, llega, seg, sentido) {
       [60, 120].forEach(function (g, i) {
+        g *= sentido === -1 ? -1 : 1;
         var t = (de + g) * RAD, c = Math.cos(t), sn = Math.sin(t);
         P[pre + (i + 1)] = sobre({ pel: [0, PIE - 1, cz], giro: [de + g, 0, 0], pi: { suelo: [r * c, cz - r * sn], abre: 6 }, pd: { suelo: [-r * c, cz + r * sn], abre: 6 } }, extra || {});
       });
@@ -1572,13 +1580,13 @@
       var ida = [].concat(sec[1], sec[2], sec[3], para), n, nombres = Object.keys(P);
       nombres.forEach(function (q) { P[q + 'r'] = dadaLaVuelta(P[q], ZT / 2); });
       var gira = function (l) { return l.map(function (q) { return [q[0] + 'r', q[1], q[2], q[3]]; }); };
-      var rep = ida.concat(vueltaEn(P, 'u', ZT, X0, 0, brazos, 'ar', 0.75), gira([['a', 0.25, null, T2]].concat(sec[0], ida)), vueltaEn(P, 'w', 0, X0, 180, brazos, 'a', 0.75), [['a', 0.25, null, T2]], sec[0]);
-      return {
+      var rep = ida.concat(vueltaEn(P, 'u', ZT, X0, 0, brazos, 'ar', 0.75, -1), gira([['a', 0.25, null, T2]].concat(sec[0], ida)), vueltaEn(P, 'w', 0, X0, 180, brazos, 'a', 0.75), [['a', 0.25, null, T2]], sec[0]);
+      return idaYVuelta({
         vista: [[-38, 17], [-84, 9]], rastro: 'pel', zoom: 0.94, clavos: T2, sinCuenta: true, material: [piedras(-30, ZT + 30)],
         posturas: P, inicio: 'h1', encuadra: ['de', 'a', 'b', 'l2', 'l3', 'v2', 'u1'],
         rep: rep,
         pasos: [{ sec: [['de', 0.7, null, T2], ['a', 1.1, 'suave', T2], ['a', 0.5, null, T2]].concat(sec[0]), desde: 'de' }, { rep: 0 }, 'rep']
-      };
+      }, ['b', 'ar'], ['br', 'a']);
     })();
 
     /* el skipping de potencia: con un pie adelantado, la cabeza alta y las rodillas algo flexionadas, da un paso y salta con fuerza hacia
@@ -1625,14 +1633,14 @@
       var ida = [['em', 0.3, 'entra', T2], ['e', 0.3, 'sale', T2], ['e', 0.25, null, T2]].concat(s1, s2, s3, para), nombres = Object.keys(P);
       nombres.forEach(function (q) { P[q + 'r'] = dadaLaVuelta(P[q], ZB / 2); });
       var gira = function (l) { return l.map(function (q) { return [q[0] + 'r', q[1], q[2], q[3]]; }); };
-      var rep = ida.concat(vueltaEn(P, 'u', ZB, X, 0, brazos, 's0r', 0.7), gira(ida), vueltaEn(P, 'w', 0, X, 180, brazos, 's0', 0.7));
+      var rep = ida.concat(vueltaEn(P, 'u', ZB, X, 0, brazos, 's0r', 0.7, -1), gira(ida), vueltaEn(P, 'w', 0, X, 180, brazos, 's0', 0.7));
       var t1 = 0.85; s1.forEach(function (q) { t1 += q[1]; });
-      return {
+      return idaYVuelta({
         vista: [[-66, 11], [-24, 13]], rastro: 'pel', zoom: 0.9, clavos: T2, sinCuenta: true, material: [piedras(-30, ZB + 30)],
         posturas: P, inicio: 's0', encuadra: ['s0', 'b', 'v1', 'v2', 'v3', 'u1'],
         rep: rep,
         pasos: [{ sec: [['s0', 0.7, null, T2], ['em', 0.4, 'entra', T2], ['e', 0.45, 'sale', T2], ['e', 0.8, null, T2]].concat(s1), desde: 's0' }, { rep: t1 }, 'rep']
-      };
+      }, ['b', 's0r'], ['br', 's0']);
     })();
 
     /* ══════════════════════════════ EL BLOQUE 20: PASEOS, SALTITOS Y SKIPPING DE PANTORRILLA ══════════════════════════════

@@ -10,7 +10,9 @@
      misma vista, unas se ven de frente (menos de 80°) y otras de espaldas (más de 115°): los que se dan la vuelta a media película y la
      cámara no los sigue. No es un control (sale con 0): hay quien va y vuelve por un camino, y ejercicios en los que el pecho cambia de lado
      en cada repetición.
-   · «video»: por vista, lo más de espaldas que se le ve y dónde, los segundos que pasa a más de 100° y por dónde anda la cámara. */
+   · «video»: por vista, lo más de espaldas que se le ve y dónde, los segundos que pasa a más de 100° y por dónde anda la cámara. Y
+     (nota 84) lo mismo en una vuelta entera de la repetición, si la tiene: quien va y vuelve por un camino dentro de la repetición
+     (las zancadas caminando, los de la arena) puede no llegar a dar la vuelta en lo que dura el vídeo en castellano, y sí en otro idioma. */
 'use strict';
 const fs = require('fs'), path = require('path');
 const C = require('./contactos.js'), T = C.carga(), RAD = Math.PI / 180, RAIZ = path.resolve(__dirname, '../../..');
@@ -68,7 +70,18 @@ function video(ids) {
           const ang = dif(Math.atan2(f[0], f[2]) / RAD, r); if (ang > peor) { peor = ang; donde = 'paso ' + (i + 1) + ', ' + (q * DT).toFixed(2) + ' s'; } if (ang > 100) seg += DT;
         }
       }
-      res.push('vista ' + (v + 1) + ': lo más, ' + peor.toFixed(0) + '° (' + donde + ') · a más de 100°, ' + seg.toFixed(1) + ' s · la cámara, de ' + rmin.toFixed(0) + '° a ' + rmax.toFixed(0) + '°');
+      let vue = '';
+      if (co.rep && co.rep.length) {       /* una vuelta entera de la repetición, desde su principio */
+        let Tr = 0, p2 = 0, s2 = 0; co.rep.forEach(q => { Tr += q[1]; });
+        const d2 = C.director(T, co); d2.vista = v; d2.salto = true; d2.aPostura(d2.inicio, 0); d2.cuadro(0.001, true); d2.aRep(0);
+        for (let q = 0, N = Math.round(Tr / DT); q < N; q++) {
+          d2.cuadro(DT, false);
+          const f = frente(d2.E), h = Math.hypot(f[0], f[2]); if (h < 0.5) continue;
+          const ang = dif(Math.atan2(f[0], f[2]) / RAD, d2.esc.cam.rumbo); if (ang > p2) p2 = ang; if (ang > 100) s2 += DT;
+        }
+        vue = ' · la repetición entera (' + Tr.toFixed(1) + ' s): lo más, ' + p2.toFixed(0) + '°; a más de 100°, ' + s2.toFixed(1) + ' s';
+      }
+      res.push('vista ' + (v + 1) + ': lo más, ' + peor.toFixed(0) + '° (' + donde + ') · a más de 100°, ' + seg.toFixed(1) + ' s · la cámara, de ' + rmin.toFixed(0) + '° a ' + rmax.toFixed(0) + '°' + vue);
     }
     console.log(id.padEnd(44) + res.join(' · '));
   }

@@ -304,16 +304,19 @@
     })();
 
     /* con un pie adelantado: sentado en una silla firme apoyada contra la pared, con los brazos cruzados y un pie por delante del otro; se
-       levanta hasta quedar de pie; y vuelve a sentarse despacio y con control. La silla: el asiento, de 38 cm, y el respaldo, de 46 */
+       levanta hasta quedar de pie; y vuelve a sentarse despacio y con control.
+       (Nota 84; Jerome, 30-11-2026: «si dice silla ponle silla».) La silla es la de casa (50-material.js: el asiento, de 40 × 40 cm y a 45
+       de alto; el respaldo sube hasta 88, 3 cm por detrás del asiento), con el borde de atrás del asiento en ZH y lo alto del respaldo
+       tocando la pared. Hasta la nota 83 era un banco con respaldo (su asiento, de 38 cm): Jérôme se sienta donde se sentaba */
     COREO['sentarse-levantarse-pie-adelantado'] = (function () {
-      var LR = 46, ZH = -11, ZS = ZH + 10.6, atras = { suelo: [-10, ZS + 33], abre: 4, polo: [-0.1, 0.6, 1] }, delante = { suelo: [10, ZS + 47], abre: 4, polo: [0.1, 0.6, 1] };
+      var ZH = -11, ZS = ZH + 10.6, atras = { suelo: [-10, ZS + 33], abre: 4, polo: [-0.1, 0.6, 1] }, delante = { suelo: [10, ZS + 47], abre: 4, polo: [0.1, 0.6, 1] };
       var base = { pi: delante, pd: atras };
       var s = cruzadosEnPecho(sobre(base, { pel: [0, 55, ZS], giro: [0, -1, 0], cab: [1, 0, 0] }));
       var l = cruzadosEnPecho(sobre(base, { pel: [0, 58.5, ZS + 9], giro: [0, 38, 0], col: [3, 0, 0], cab: [-31, 0, 0] }));
       var a = cruzadosEnPecho(sobre(base, { pel: [0, altoCon(8.5), ZS + 39] }));
       return {
         vista: [66, 24], rastro: 'pel', clavos: T2,
-        material: [['banco', { en: [0, ZH - (38 + LR) / 2 + 38], rumbo: 180, largo: 38 + LR, respaldo: 85 }], ['pared', { z: ZH - LR * Math.cos(85 * RAD) - 4.2, normal: [0, 0, 1], ancho: 150 }]],
+        material: [['silla', { en: [0, ZH + 20], sesgo: -20 }], ['pared', { z: ZH - 3 - 1.9 - 0.1, normal: [0, 0, 1], ancho: 150 }]],
         posturas: { s: s, l: l, a: a }, inicio: 's', encuadra: ['a'],
         pasos: ['s', { sec: [['l', 0.8, 'suave'], ['a', 1.7, 'empuje']], desde: 's' }, { sec: [['a', 0.35], ['l', 2.0, 'freno'], ['s', 1.2, 'suave']], desde: 'a' }]
       };
@@ -694,7 +697,9 @@
     /* el salto horizontal: con los pies a la anchura de la cadera, la cadera atrás y las rodillas dobladas, con los brazos estirados hacia
        atrás; se impulsa hacia delante y arriba con los pies uno al lado del otro, balanceando los brazos por encima de la cabeza; mira al punto
        de llegada y cae suave, primero sobre la parte delantera de los pies y luego sobre el talón, doblando cadera y rodillas. Para repetirlo
-       se da la vuelta donde ha caído y salta de regreso (las mismas posturas, giradas) */
+       se da la vuelta donde ha caído y salta de regreso (las mismas posturas, giradas).
+       (Nota 84; Jerome: «Sí, cambia la cámara».) Al saltar de regreso la cámara cambia de lado y lo ve como a la ida (idaYVuelta). Las dos
+       medias vueltas, de cara a +X, donde está la cámara: la segunda deshace la primera (de 180 a 0 por 90; antes seguía girando, por 270) */
     COREO['salto-horizontal'] = (function () {
       var L = 112, P = {}, pies = function (z, t) { return { suelo: [10, z], abre: 4, talon: t || 0, polo: [0.12, 0.1, 1] }; }, q = deTalon(48), q2 = deTalon(26);
       P.a = { pel: [0, PIE, 0], p: pies(0), b: aLosLados(12), m: SUELTA };
@@ -717,22 +722,22 @@
       };
       ['a', 'b', 'm', 'd', 'v', 'w', 'c', 'l', 'e'].forEach(function (n) { P[n + 'r'] = vuelta(P[n]); });
       /* la media vuelta, en tres giros de 60° con los pies planos (de «de» grados a «de» + 180, alrededor de z = zc) */
-      var gira = function (pre, de, zc) {
+      var gira = function (pre, de, zc, sentido) {
         [60, 120].forEach(function (g, i) {
-          var t = (de + g) * RAD, c = Math.cos(t), sn = Math.sin(t);
-          P[pre + (i + 1)] = { pel: [0, PIE - 0.5, zc], giro: [de + g, 0, 0], pi: { suelo: [10 * c, zc - 10 * sn], abre: 4 }, pd: { suelo: [-10 * c, zc + 10 * sn], abre: 4 }, b: aLosLados(12), m: SUELTA };
+          var t = (de + sentido * g) * RAD, c = Math.cos(t), sn = Math.sin(t);
+          P[pre + (i + 1)] = { pel: [0, PIE - 0.5, zc], giro: [de + sentido * g, 0, 0], pi: { suelo: [10 * c, zc - 10 * sn], abre: 4 }, pd: { suelo: [-10 * c, zc + 10 * sn], abre: 4 }, b: aLosLados(12), m: SUELTA };
         });
       };
-      gira('g', 0, L); gira('h', 180, 0);
+      gira('g', 0, L, 1); gira('h', 180, 0, -1);
       P.a360 = sobre(P.a, { giro: [360, 0, 0] });
       var salto = function (r) { return [['b' + r, 0.7, 'suave', T2], ['b' + r, 0.1, null, T2], ['m' + r, 0.16, 'entra', T2], ['d' + r, 0.1, 'lineal', T2], ['v' + r, 0.24, 'sale', NADA], ['w' + r, 0.2, 'lineal', NADA], ['c' + r, 0.13, 'entra', NADA], ['l' + r, 0.3, 'sale', T2], ['e' + r, 0.8, 'suave', T2], ['e' + r, 0.35, null, T2]]; };
       var media = function (pre, llega) { return [[pre + '1', 0.5, 'entra', T2], [pre + '2', 0.3, 'lineal', T2], [llega, 0.5, 'sale', T2], [llega, 0.3, null, T2]]; };
-      return {
+      return idaYVuelta({
         vista: [[84, 10], [118, 14]], rastro: 'pel', esfuerzo: [2, 15], zoom: 0.96,
         posturas: P, inicio: 'a', encuadra: ['a', 'e', 'v'],
         rep: salto('').concat(media('g', 'ar'), salto('r'), media('h', 'a')),
         pasos: [{ sec: [['a', 0.6, null, T2], ['b', 1.0, 'suave', T2]], desde: 'a' }, { rep: 0.7 }, 'rep']
-      };
+      }, ['e', 'ar'], ['er', 'a']);
     })();
 
     /* el salto al cajón (bajo: 30 cm), a unos 10 cm de él y con los pies a la anchura de la cadera: la cadera va atrás, baja hasta que los

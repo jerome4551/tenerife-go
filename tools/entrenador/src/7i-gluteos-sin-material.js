@@ -489,9 +489,13 @@
     }
     /* la media vuelta en el sitio, deprisa: de mirar a +Z a mirar a −Z (o al revés: «de» = 180), girando hacia su izquierda sobre la
        parte delantera de los pies, alrededor de x = cx; los pies, a «w» del centro. Añade a P las dos posturas de en medio (pre1, pre2;
-       «base(g)» da el cuerpo con ese rumbo) y devuelve los tramos hasta «llega» */
-    function mediaGiro(P, pre, cx, w, de, base, llega, seg) {
+       «base(g)» da el cuerpo con ese rumbo) y devuelve los tramos hasta «llega».
+       (Nota 84) sentido −1: hacia su derecha (de «de» a «de» − 180). Los que van y vuelven de lado tienen la cámara delante y a su
+       derecha: al darse la vuelta pasa al otro lado por −90 (idaYVuelta, 70-coreografias.js), así que la primera media vuelta va de 0 a
+       −180 por −90, de cara a ella, y la segunda, de 180 a 360 por 270, que es otra vez de cara a −X */
+    function mediaGiro(P, pre, cx, w, de, base, llega, seg, sentido) {
       [60, 120].forEach(function (g, i) {
+        g *= sentido === -1 ? -1 : 1;
         var t = (de + g) * RAD, c = Math.cos(t), sn = Math.sin(t), Q = base(de + g);
         P[pre + (i + 1)] = sobre(Q, { pel: [cx, Q.pel[1] + 1.2, 0], pi: { suelo: [cx + w * c, -w * sn], abre: 2, rumbo: de + g, talon: 16 }, pd: { suelo: [cx - w * c, w * sn], abre: 2, rumbo: de + g, talon: 16 } });
       });
@@ -668,13 +672,14 @@
       for (n in W.P) P[n + 'r'] = girada(W.P[n], DX / 2);
       var base = function (g) { return { pel: [0, PIE - 6.5, 0], giro: [g, 8, 0], col: [2, 0, 0], cab: [-4, 0, 0], b: { e: 30, z: 84, g: 84, c: 34 }, m: SUELTA }; };
       vuelta = ida.map(function (q) { return [q[0] + 'r', q[1], q[2], q[3]]; });
-      var rep = ida.concat(mediaGiro(P, 'u', DX, A / 2, 0, base, 'ar', 0.6), [['ar', 0.2, null, T2]], vuelta, mediaGiro(P, 'v', 0, A / 2, 180, base, 'a', 0.6), [['a', 0.2, null, T2]]);
-      return {
+      var rep = ida.concat(mediaGiro(P, 'u', DX, A / 2, 0, base, 'ar', 0.6, -1), [['ar', 0.2, null, T2]], vuelta, mediaGiro(P, 'v', 0, A / 2, 180, base, 'a', 0.6), [['a', 0.2, null, T2]]);
+      /* (nota 84) a la vuelta mira a −Z: la cámara cambia de lado con él y lo ve de frente, como a la ida */
+      return idaYVuelta({
         vista: [[-38, 13], [-8, 12]], rastro: 'rodillas', clavos: T2, sinCuenta: true, zoom: 0.94, material: [arena(-50, DX + 60)],
         posturas: P, inicio: 'a', encuadra: ['a', fin, 'u1', 'q3m'],
         rep: rep,
         pasos: [{ rep: 0 }, 'rep', 'rep']
-      };
+      }, [fin, 'ar'], [fin + 'r', 'a']);
     })();
 
     /* las rodillas altas en desplazamiento lateral: se desplaza de lado subiendo las rodillas, con la rodilla arriba y la punta del pie
@@ -747,13 +752,14 @@
       var base = function (g) { return sobre(guardia0, { giro: [g, 18, 0] }); };
       var fin1 = s1[s1.length - 1][0], fin2 = s2[s2.length - 1][0], fin3 = s3[s3.length - 1][0];
       s4[s4.length - 1][0] = 'i0a';
-      var rep = s1.concat(mediaGiro(P, 'u', M, ANCHO, 0, base, 'd0b', 0.56), s2, [[fin2, 0.3, null, T2]], s3, mediaGiro(P, 'v', M, ANCHO, 180, base, 'd0e', 0.56), s4, [['i0a', 0.3, null, T2]]);
-      return {
+      var rep = s1.concat(mediaGiro(P, 'u', M, ANCHO, 0, base, 'd0b', 0.56, -1), s2, [[fin2, 0.3, null, T2]], s3, mediaGiro(P, 'v', M, ANCHO, 180, base, 'd0e', 0.56), s4, [['i0a', 0.3, null, T2]]);
+      /* (nota 84) tras cada media vuelta la cámara cambia de lado con él: lo que hace mirando a −Z (s2 y s3) se ve de frente, como lo demás */
+      return idaYVuelta({
         vista: [[-36, 13], [-8, 12]], rastro: 'pel', clavos: T2, sinCuenta: true, zoom: 0.94, material: [arena(-50, 2 * M + 60)],
         posturas: P, inicio: 'i0a', encuadra: ['i0a', fin1, fin2, 'u1'],
         rep: rep,
         pasos: [{ rep: 0 }, 'rep']
-      };
+      }, [fin1, 'd0b'], [fin3, 'd0e']);
     })();
 
     /* ══════════════════════════════ EL GIRO Y LA ZANCADA ══════════════════════════════ */

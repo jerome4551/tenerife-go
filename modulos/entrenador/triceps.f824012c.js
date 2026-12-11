@@ -130,7 +130,11 @@
     /* ══════════ por encima de la cabeza, de pie o sentado ══════════
        Jérôme tiene la cabeza grande y el codo, con el brazo en alto, le queda a la altura de las orejas: con las dos manos juntas arriba,
        los brazos estirados no caben a los lados de la cabeza. Así que sube los hombros, mete un poco la barbilla y lleva los brazos
-       algo hacia atrás («tilt» grados): pasan justo por detrás de la cabeza, con los codos pegados a ella, que es lo que piden las fichas */
+       algo hacia atrás («tilt» grados): pasan justo por detrás de la cabeza, con los codos pegados a ella, que es lo que piden las fichas.
+       (Nota 84; Jerome, 30-11-2026: «Extensiones de tríceps dale la vuelta».) Entran por la vista de delante y de lado (58° o 60°: se le
+       ve la cara, y el peso se ve igual bajar por detrás de la cabeza); la de detrás, en diagonal (112° o 118°), que era la de entrada, queda
+       de segunda. Son las seis de antes del bloque 22: las cuatro de aquí, la de la polea baja a un brazo y la de la banda (7c-banda.js).
+       Las tres con botella ya entraban así */
     var ARRIBA = { hom: [4, 0], cab: [10, 0, 0] };
     function alto(P, tilt, G, hacia) {
       var t = tilt * RAD, A = alzado(P, [0, Math.cos(t), -Math.sin(t)], hacia || ATRAS, 12, G);
@@ -151,7 +155,7 @@
       var rodea = function (Q, gi, pi, gd, pd) { return conAgarre(conAgarre(Q, enTorax(Q, gi), pi, 'bi'), enTorax(Q, gd), pd, 'bd'); };
       var baja = o.baja || 1.8;
       return {
-        vista: o.vista || [112, 58], rastro: 'manos', esfuerzo: [2], clavos: ['ti', 'td'], material: (o.material || []).concat([DOS_MANOS]),
+        vista: o.vista || [58, 112], rastro: 'manos', esfuerzo: [2], clavos: ['ti', 'td'], material: (o.material || []).concat([DOS_MANOS]),
         posturas: {
           p: o.p || conAgarre(P0, enTorax(P0, o.previa[0]), o.previa[1]),
           m1: rodea(P1, [22, 55, 3], [1, -0.5, 0.2], [-15, 40, 13], [-0.6, -1, 0.1]),
@@ -193,7 +197,7 @@
       var hacia = [-0.62, 0, -0.78], A = alzado(P, [0, 1, -0.06], hacia, 12), h = A.h;
       var abajo = function (g) { return sobre(P, { bi: { a: mas(A.C, por(unidad(menos(g, A.C)), D.antebrazo)), polo: menos(A.C, h) } }); };
       return {
-        vista: [118, 60], rastro: 'mi', esfuerzo: [0], clavos: ['ti', 'td'], material: [['mancuernas', { lado: 'i' }]],
+        vista: [60, 118], rastro: 'mi', esfuerzo: [0], clavos: ['ti', 'td'], material: [['mancuernas', { lado: 'i' }]],
         posturas: { a: sobre(P, { bi: flexion(P, A.C, 12, hacia) }), b: abajo([0, 146, -26]) },
         inicio: 'b', encuadra: ['a'],
         rep: [['a', 1.3, 'empuje'], ['a', 0.35], ['b', 1.8, 'freno'], ['b', 0.4]],
@@ -204,7 +208,7 @@
     COREO['extension-triceps-sobre-cabeza-barra'] = (function () {
       var G = 10, P = sobre(DE_PIE, sobre(ARRIBA, { m: PRO_BARRA })), A = alto(P, 9, G);
       return {
-        vista: [112, 58], rastro: 'manos', esfuerzo: [0], clavos: ['ti', 'td'], material: [['barra', { largo: 150, discos: 13 }]],
+        vista: [58, 112], rastro: 'manos', esfuerzo: [0], clavos: ['ti', 'td'], material: [['barra', { largo: 150, discos: 13 }]],
         posturas: { a: A.en(12), b: A.en(114) },
         inicio: 'b', encuadra: ['a'],
         rep: [['a', 1.3, 'empuje'], ['a', 0.35], ['b', 1.8, 'freno'], ['b', 0.4]],
@@ -374,14 +378,15 @@
     })();
     /* sobre la cabeza, a una mano (la izquierda; el cambio de lado no se hace), con la polea baja a la espalda: coge el asa por detrás del
        cuerpo, sube el brazo por el costado hasta dejar el codo arriba, junto a la cabeza, y lo sujeta con la otra mano (que llega por
-       detrás de la cabeza); estira el brazo hacia el techo y lo baja despacio por detrás de la cabeza */
+       detrás de la cabeza); estira el brazo hacia el techo y lo baja despacio por detrás de la cabeza.
+       (Nota 84) Entra por la vista de delante (60°), como las demás extensiones por encima de la cabeza; la de detrás (118°), de segunda */
     COREO['extension-triceps-polea-baja-un-brazo'] = (function () {
       var P0 = sobre(DE_PIE, { mi: NEU, md: SUELTA }), P = sobre(P0, { hom: { i: [4, 0], d: [3, 0] }, cab: [12, 0, 0] });
       var hacia = [-0.34, 0, -0.94], A = alzado(P, [0, 1, -0.03], hacia, 12);
       var sujeta = function (Q) { return conAgarre(sobre(Q, { md: { tipo: 'suelta', palma: [1, 0, 0.3] } }), [A.C[0] - 2, A.C[1] + 2, A.C[2] - 8.5], [-0.25, 0.25, -1], 'bd'); };
       var con = function (Q, g, polo) { return conAgarre(Q, g, polo, 'bi'); };
       return {
-        vista: [118, 60], rastro: 'mi', esfuerzo: [0], clavos: ['ti', 'td'],
+        vista: [60, 118], rastro: 'mi', esfuerzo: [0], clavos: ['ti', 'td'],
         material: [['polea', { en: [17, -64], rumbo: 180, alto: 22, a: 'i', agarre: 'asa' }]],
         posturas: {
           s: con(P0, [23, 78, -17], [1, 0.1, -0.5]),

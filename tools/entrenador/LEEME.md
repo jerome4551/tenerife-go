@@ -201,6 +201,16 @@ posturas del segundo lado que tienen que caber en su juego, como `encuadra` en e
 `isometrico` cuando el paso entero es mantener; hace falta para el segundo lado, que se mantiene dentro de una secuencia.
 `auditar_entrenador.js` comprueba las cuatro claves.
 
+**Los que van y vuelven por un camino** (nota 84; Jerome: «Sí, cambia la cámara»). Quien recorre un tramo, da media vuelta, vuelve
+y da otra media vuelta para repetir lleva ese mismo segundo juego de vistas, y se lo pone `idaYVuelta(co, [de1, a1], [de2, a2], o)`
+(`70-coreografias.js`): de `de1` a `a1` es la primera media vuelta (la cámara pasa al segundo juego repartida por el tiempo de esos
+tramos), de `a1` a `de2` la vuelta, y de `de2` a `a2` la segunda media vuelta (la cámara deshace el camino). Las busca en la repetición
+y en cada secuencia; sin la segunda pareja, el vídeo acaba donde volvió. Para quien gira poco a poco, con muchas posturas (las
+carreras que salen de un estilo), `o.porRumbo`: cada postura es del segundo lado en la medida en que su pecho ha girado. **Las dos
+medias vueltas se dan de cara al lado por el que pasa la cámara**: la cámara va de una vista a su reflejo por el camino corto y
+vuelve por el mismo, así que la segunda media vuelta **deshace** la primera (si él siguiera girando hacia el mismo lado, en la
+segunda se le vería la espalda). `pruebas/camara.js video <ids>` lo mide, en el vídeo y en una vuelta entera de la repetición.
+
 Los clavos: `'ti'` (el tobillo, donde esté), `'mi@0:28'` (la mano al agarre del material 0, a 28 cm
 del centro), `'mi=x,y,z'` (a un punto).
 
@@ -1032,15 +1042,59 @@ Sin vídeos nuevos (siguen 738): lo que Jerome decidió al ver la nota 80.
   y 60°) se le ve la cara, la botella se ve igual bajar por detrás de la cabeza, la mano que sujeta el brazo se ve (a una mano)
   y el respaldo del banco no le tapa la espalda (sentado). La de detrás queda de segunda, como en las patadas (el brazo se
   estira hacia atrás) y en el talón al glúteo (el talón sube por detrás). **En los 30, la vista de entrada es de frente o de
-  lado** (lo más, 80° del frente: `auditoria/la-camara-y-la-espalda.txt` de la nota 82).
+  lado** (lo más, 80° del frente: `auditoria/la-camara-y-la-espalda.txt` de la nota 83).
 - **La auditoría ve las botellas**: `contactos.js` espía `Torneado.pon` como espía `Cilindro.pon` (cada tramo, un cilindro con
   su radio mayor), así que «la cabeza y las barras» las mide. Y el tablero de la mesa y el asiento del banco del parque son
   tapas donde una mano de plano puede apoyarse.
-- **Lo que no mide la auditoría y se midió aparte** (herramientas de la nota 82, fuera del repositorio): cada botella, lata o
+- **Lo que no mide la auditoría y se midió aparte** (herramientas de la nota 83, fuera del repositorio): cada botella, lata o
   garrafa contra cada pieza del cuerpo, contra la otra, contra el suelo y contra los muebles, en el vídeo cuadro a cuadro
   (bolas inscritas a lo largo de su eje y los aros de sus cantos); si salta de una mano a otra; y lo que el antebrazo se hunde
   en el tablero donde descansa. Así salió que el peso volvía de golpe a la primera mano en dos tramos de paso (faltaban en
   `cambia`).
+
+### Lo que salió en la nota 84 (11 de diciembre de 2026)
+
+Sin vídeos nuevos (siguen 768): lo que Jerome decidió el 30-11 al ver las notas 81 y 83.
+
+- **Los que van y vuelven por un camino** (Jerome: «Sí, cambia la cámara»). A la vuelta se les veía de espaldas, o de perfil pasado.
+  Son doce: los tres paseos del granjero con mancuernas (`paseo-granjero`, `-toalla` y `paseo-mancuerna-por-extremo`), las dos
+  zancadas caminando, `salto-horizontal`, `salto-lateral-un-pie` y los cinco de la arena y la pista (`patinador-adelante-arena`,
+  `skipping-potencia`, `carioca-elevacion-rodilla`, `desplazamiento-lateral-con-giro` y `carrera-de-espaldas`). Llevan el segundo
+  juego de vistas de la nota 81, puesto por `idaYVuelta` (`70-coreografias.js`: arriba, en «Una coreografía»): a la vuelta la cámara
+  está del otro lado y lo ve como a la ida. Once van y vuelven **dentro de la repetición** (dos medias vueltas por vuelta): `dosLados`
+  no los cogía, y el Director no ha hecho falta tocarlo (la cámara sale de las dos posturas entre las que está, sin memoria).
+- **Las dos medias vueltas, de cara a la cámara.** Hasta ahora seguían girando hacia el mismo lado (de 0 a 180 y de 180 a 360), y
+  en una de las dos se le veía la espalda. La cámara va de una vista a su reflejo por el camino corto y vuelve por el mismo: la
+  segunda media vuelta **deshace** la primera. Con la cámara a su izquierda (las zancadas y el salto horizontal) la primera no
+  cambia y la segunda va de 180 a 0 por 90; con la cámara a su derecha (el salto lateral, los de la arena, la carrera de espaldas)
+  es la primera la que cambia: de 0 a −180 por −90. Los paseos con mancuernas dan la primera hacia su derecha (`vuelta(base, pre, derecha)`: la misma,
+  en un espejo) y la segunda hacia su izquierda. Cada uno de los doce cambia así **una** de sus dos medias vueltas; lo demás
+  (los pasos, los saltos, los tiempos) es lo que era.
+- **`paseo-granjero` ya no da la segunda media vuelta**: acaba donde empezó, mirando hacia donde vuelve, como dice su ficha
+  («regrese al punto de partida») y como su gemelo con garrafas del bloque 22.
+- **Quien gira poco a poco** (`carrera-de-espaldas` sale de un estilo: más de cuatrocientas posturas): `idaYVuelta(…, { porRumbo:
+  true })` da a cada postura lo que su pecho ha girado, entre 15° y 165° (lo que el tronco se mece al correr no mueve la cámara).
+- **`pruebas/camara.js` sin argumentos no veía el paseo del granjero**: mira las posturas principales, y ese iba y volvía dentro
+  de una secuencia que acababa mirando hacia donde empezó. Por eso las notas 81 y 83 contaban once y son doce. `camara.js video`
+  mide ahora también **una vuelta entera de la repetición** (en castellano hay vídeos que no llegan a dar la vuelta en lo que
+  duran, y en un idioma de textos más largos sí).
+- **Las dos vistas, del mismo lado.** `salto-lateral-un-pie` tenía la de entrada a su izquierda (18°) y la de «Girar» a su
+  derecha (−64°): cada una pasa al otro lado por el suyo, y girase hacia donde girase, en una de las dos se le veía la espalda
+  medio segundo en cada media vuelta. La de entrada pasa a −18° (de frente igual, un poco desde su derecha, que es hacia donde
+  salta). En los paseos la segunda vista es la de detrás, adrede, a la ida y a la vuelta.
+- **En `desplazamiento-lateral-con-giro` y `carrera-de-espaldas` la media vuelta es parte del ejercicio**, no solo la manera de
+  volver. La cámara va con él igual (es lo que se mandó): se le ve girar de frente, y el fondo es lo que dice que se ha dado la
+  vuelta.
+- **Tres fichas dicen «una silla firme o un apoyo estable»** (Jerome), que es lo que su vídeo enseña desde la nota 81:
+  `curl-femoral-de-pie-sin-peso` (paso 1), `peso-muerto-una-pierna` (paso 3) y `extension-rodilla-pie-banda` (paso 4), en los once
+  idiomas y en `idiomas/ro-fuente/`. Cambian sus huellas (`src/90-huellas.js`, solas al construir) y lo que duran esos pasos
+  (el texto es más largo).
+- **`sentarse-levantarse-pie-adelantado`: la silla** (Jerome: «si dice silla ponle silla»). La ficha dice «una silla firme apoyada
+  contra la pared» y el vídeo enseñaba un banco con respaldo: ahora es la silla de casa (`silla`), con lo alto del respaldo tocando
+  la pared. Jérôme se sienta donde se sentaba.
+- **Las seis extensiones de tríceps por encima de la cabeza de antes del bloque 22 entran por la vista de delante** (Jerome:
+  «Extensiones de tríceps dale la vuelta»): 58° o 60°, y la de detrás (112° o 118°), de segunda. Las tres con mancuerna, la de la
+  barra, la de la polea baja a un brazo y la de la banda. El cuerpo hace lo mismo cuadro a cuadro.
 
 ## El material (`50-material.js`)
 

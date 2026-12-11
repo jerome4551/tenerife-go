@@ -14,10 +14,10 @@
         abre = N.abre, aplicar = N.aplicar, apoyada = N.apoyada, bajaSube = N.bajaSube, bajoZapa = N.bajoZapa, barraD = N.barraD, busca = N.busca,
         colgando = N.colgando, conAgarre = N.conAgarre, cruz = N.cruz, cuelga = N.cuelga, curva = N.curva, deTalon = N.deTalon,
         dosLados = N.dosLados, el = N.el, enPunta = N.enPunta, enSuMuslo = N.enSuMuslo, enSusMuslos = N.enSusMuslos, entre = N.entre,
-        estirado = N.estirado, flexion = N.flexion, girar = N.girar, giroY = N.giroY, inclinado = N.inclinado, largo = N.largo,
-        manoHacia = N.manoHacia, mas = N.mas, menos = N.menos, mezcla = N.mezcla, n2 = N.n2, plano = N.plano, por = N.por, porArco = N.porArco,
-        punto = N.punto, puntoEnMuslo = N.puntoEnMuslo, quieto = N.quieto, refleja = N.refleja, reflejo = N.reflejo, resolver = N.resolver,
-        rotada = N.rotada, sinParte = N.sinParte, sobre = N.sobre, tabla = N.tabla, une = N.une, unidad = N.unidad;
+        estirado = N.estirado, flexion = N.flexion, girar = N.girar, giroY = N.giroY, idaYVuelta = N.idaYVuelta, inclinado = N.inclinado,
+        largo = N.largo, manoHacia = N.manoHacia, mas = N.mas, menos = N.menos, mezcla = N.mezcla, n2 = N.n2, plano = N.plano, por = N.por,
+        porArco = N.porArco, punto = N.punto, puntoEnMuslo = N.puntoEnMuslo, quieto = N.quieto, refleja = N.refleja, reflejo = N.reflejo,
+        resolver = N.resolver, rotada = N.rotada, sinParte = N.sinParte, sobre = N.sobre, tabla = N.tabla, une = N.une, unidad = N.unidad;
   /* ───────────────────────── las coreografías: ANTEBRAZO Y PANTORRILLA (bloque 8) ─────────────────────────
      Las mismas reglas que en 70-coreografias.js: cada una sale de los pasos verificados de su ficha y no añade técnica
      que la ficha no diga. Van por familias. El antebrazo: los curls de muñeca (sentado con barra, de rodillas ante un banco
@@ -205,25 +205,32 @@
       return { P: P, sec: sec, largo: z[N_PASOS] };
     }
     /* la media vuelta, sobre el sitio y hacia su izquierda, en tres apoyos: el pie izquierdo se abre hacia atrás, el derecho lo rodea por
-       delante (pasando por el aire) y el izquierdo se le junta. Sale de pie, mirando a +Z, con los tobillos en z = 0; acaba mirando a −Z, con los tobillos en z = 1 */
-    function vuelta(base, pre) {
-      var P = {}, izq = { suelo: [2, -12], rumbo: 96, abre: 0 };
-      P[pre + '1'] = sobre(base, { pel: [1, PIE - 1.2, -2], giro: [48, 0, 0], pi: izq, pd: { suelo: [-SEP, 0], rumbo: 0, abre: 5 } });
-      /* el pie derecho, a medio camino: en el aire y mirando ya de lado (así gira por el plano del suelo y no por debajo de él) */
-      P[pre + 'm'] = sobre(base, { pel: [1.5, PIE - 1, -2.5], giro: [92, 0, 0], pi: izq, pd: { a: [-2, 15.5, 9], polo: [1, 0.1, 0.1] }, td: { punta: [0.99, -0.14, 0], arriba: [0.14, 0.99, 0] } });
-      P[pre + '2'] = sobre(base, { pel: [2, PIE - 1.2, -3], giro: [136, 0, 0], pi: izq, pd: { suelo: [SEP, 1], rumbo: 180, abre: 5 } });
-      return { P: P, sec: [[pre + '1', 0.32, 'suave', ['td']], [pre + 'm', 0.19, 'entra', ['ti']], [pre + '2', 0.19, 'sale', ['ti']]] };
+       delante (pasando por el aire) y el izquierdo se le junta. Sale de pie, mirando a +Z, con los tobillos en z = 0; acaba mirando a −Z, con los tobillos en z = 1.
+       (Nota 84) derecha: la misma, hacia su derecha (en un espejo: se abre el pie derecho y lo rodea el izquierdo). «junta»: el pie que
+       sigue plantado mientras el otro se le junta, en el tramo que llega a la primera postura de lo que venga después */
+    function vuelta(base, pre, derecha) {
+      var s = derecha ? -1 : 1, A = derecha ? 'd' : 'i', B = derecha ? 'i' : 'd', P = {}, abre = { suelo: [2 * s, -12], rumbo: 96 * s, abre: 0 }, c1, cm, c2;
+      c1 = { pel: [1 * s, PIE - 1.2, -2], giro: [48 * s, 0, 0] }; c1['p' + A] = abre; c1['p' + B] = { suelo: [-SEP * s, 0], rumbo: 0, abre: 5 };
+      /* el otro pie, a medio camino: en el aire y mirando ya de lado (así gira por el plano del suelo y no por debajo de él) */
+      cm = { pel: [1.5 * s, PIE - 1, -2.5], giro: [92 * s, 0, 0] }; cm['p' + A] = abre; cm['p' + B] = { a: [-2 * s, 15.5, 9], polo: [1 * s, 0.1, 0.1] }; cm['t' + B] = { punta: [0.99 * s, -0.14, 0], arriba: [0.14 * s, 0.99, 0] };
+      c2 = { pel: [2 * s, PIE - 1.2, -3], giro: [136 * s, 0, 0] }; c2['p' + A] = abre; c2['p' + B] = { suelo: [SEP * s, 1], rumbo: 180 * s, abre: 5 };
+      P[pre + '1'] = sobre(base, c1); P[pre + 'm'] = sobre(base, cm); P[pre + '2'] = sobre(base, c2);
+      return { P: P, sec: [[pre + '1', 0.32, 'suave', ['t' + B]], [pre + 'm', 0.19, 'entra', ['t' + A]], [pre + '2', 0.19, 'sale', ['t' + A]]], junta: ['t' + B] };
     }
     /* todo el paseo: ida (a…), media vuelta (g…), vuelta (v…) y otra media vuelta (h…), que lo deja como empezó. Devuelve las posturas,
-       ya en el mundo, y los cuatro trozos de la secuencia */
-    function paseo(base) {
-      var A = tramo(base, 'a'), V = tramo(base, 'v'), G = vuelta(base, 'g'), H = vuelta(base, 'h'), P = {}, n, L = A.largo;
+       ya en el mundo, y los cuatro trozos de la secuencia.
+       (Nota 84; Jerome: «Sí, cambia la cámara».) alaDerecha: las dos medias vueltas se dan de cara a −X, que es donde tienen la cámara
+       los paseos con mancuernas: la primera, hacia su derecha; la segunda (ya mira a −Z), hacia su izquierda, deshaciendo la primera. Sin
+       eso, las dos son hacia su izquierda y la segunda sigue el giro de la primera (el paseo con garrafas, que tiene la cámara a su
+       izquierda, solo da la primera) */
+    function paseo(base, alaDerecha) {
+      var A = tramo(base, 'a'), V = tramo(base, 'v'), G = vuelta(base, 'g', alaDerecha), H = vuelta(base, 'h'), P = {}, n, L = A.largo;
       for (n in A.P) P[n] = enMarco(A.P[n], 0, 0);
       for (n in G.P) P[n] = enMarco(G.P[n], 0, L);
       for (n in V.P) P[n] = enMarco(V.P[n], 180, L + 1);
       for (n in H.P) P[n] = enMarco(H.P[n], 180, 1);
       /* al acabar cada media vuelta está en la primera postura del tramo siguiente */
-      return { P: P, ida: A.sec, giro1: G.sec.concat([['v0', 0.32, 'suave', ['td']]]), regreso: V.sec, giro2: H.sec.concat([['a0', 0.32, 'suave', ['td']]]), largo: L };
+      return { P: P, ida: A.sec, giro1: G.sec.concat([['v0', 0.32, 'suave', G.junta]]), regreso: V.sec, giro2: H.sec.concat([['a0', 0.32, 'suave', H.junta]]), largo: L };
     }
     /* cómo se agacha a coger lo que espera en el suelo, a cada lado: la cadera baja y va hacia atrás, y el tronco se inclina, lo justo (se
        busca) para que el hombro quede a un brazo del agarre g */
@@ -240,53 +247,61 @@
     var CARGA = { b: aLosLados(5), m: NEUTRA };       /* los brazos colgando a los lados, con una mancuerna en cada mano */
 
     /* el paseo del granjero: coge una mancuerna en cada mano (esperan en el suelo, a los lados) y deja los brazos colgando, con las pesas
-       junto a la cadera; con la espalda recta, anda el tramo; y al llegar da la vuelta y regresa al punto de partida sin soltarlas */
+       junto a la cadera; con la espalda recta, anda el tramo; y al llegar da la vuelta y regresa al punto de partida sin soltarlas.
+       (Nota 84; Jerome: «Sí, cambia la cámara».) Da la media vuelta hacia su derecha, de cara a la cámara, y a la vuelta la cámara cambia
+       de lado y lo ve venir, como a la ida (idaYVuelta). Acaba donde empezó, como dice la ficha («regrese al punto de partida»): ya no da
+       la segunda media vuelta, que no enseñaba nada (como el paseo con garrafas del bloque 22) */
     COREO['paseo-granjero'] = (function () {
-      var W = paseo(CARGA), R = [26, 6.6, 6], P = W.P;
+      var W = paseo(CARGA, true), R = [26, 6.6, 6], P = W.P;
+      delete P.h1; delete P.hm; delete P.h2;
       P.s = { pel: [0, PIE, 3], p: { suelo: [SEP, 0], abre: 5 }, b: aLosLados(8), m: SUELTA };
       P.g = aCoger({ m: AL_CUERPO }, R); P.g0 = aCoger({ m: AL_CUERPO }, R, null, 0.4);
-      return {
+      return idaYVuelta({
         vista: [[-38, 14], [142, 12]], reposo: ['s', 'g0'],
         material: [['mancuernas', { reposo: { i: R, d: [-R[0], R[1], R[2]] } }]],
-        posturas: P, inicio: 's', encuadra: ['s', 'g', 'a0', 'af', 'v0', 'vf'],
+        posturas: P, inicio: 's', encuadra: ['s', 'g', 'a0', 'af'],
         pasos: [{ sec: [['s', 0.6], ['g0', 0.6, 'entra', T2], ['g', 0.85, 'sale', T2], ['g', 0.3, null, T2], ['a0', 1.4, 'suave', T2]], desde: 's' },
                 { sec: W.ida, desde: 'a0' },
-                { sec: W.giro1.concat(W.regreso, W.giro2), desde: 'af' }]
-      };
+                { sec: W.giro1.concat(W.regreso), desde: 'af' }]
+      }, ['af', 'v0']);
     })();
     /* con toalla: enrolla una toalla en el asa de cada mancuerna (esperan en el suelo con la toalla caída encima: al cerrar la mano sobre
        ella se enrolla), para que el agarre sea más grueso; las coge por la toalla y deja los brazos colgando; y anda con la espalda recta */
     COREO['paseo-granjero-toalla'] = (function () {
-      var W = paseo(CARGA), R = [33, 6.6, 9], P = W.P;
+      var W = paseo(CARGA, true), R = [33, 6.6, 9], P = W.P;
       P.s = { pel: [0, PIE, 3], p: { suelo: [SEP, 0], abre: 5 }, b: aLosLados(8), m: SUELTA };
       P.k1 = aCoger({ m: { tipo: 'abierta', palma: [-1, 0, 0] } }, [R[0], R[1] + 5.4, R[2]]);
       P.k0 = aCoger({ m: { tipo: 'abierta', palma: [-1, 0, 0] } }, [R[0], R[1] + 5.4, R[2]], null, 0.4);
       P.k2 = aCoger({ m: AL_CUERPO }, R);
-      return {
+      /* (nota 84) va y vuelve en la repetición: a la vuelta la cámara cambia de lado, y las dos medias vueltas son de cara a ella (paseo) */
+      return idaYVuelta({
         vista: [[-38, 14], [142, 12]], reposo: ['s', 'k0', 'k1'],
         material: [['mancuernas', { toalla: true, reposo: { i: R, d: [-R[0], R[1], R[2]] } }]],
         posturas: P, inicio: 'a0', encuadra: ['s', 'k1'],
         rep: W.ida.concat(W.giro1, W.regreso, W.giro2),
         pasos: [{ sec: [['s', 0.8], ['k0', 0.7, 'entra', T2], ['k1', 1.0, 'sale', T2], ['k1', 0.3, null, T2], ['k2', 1.6, 'suave', T2]], desde: 's' },
                 { sec: [['k2', 0.4, null, T2], ['a0', 1.5, 'suave', T2]], desde: 'k2' }, 'rep']
-      };
+      }, ['af', 'v0'], ['vf', 'a0']);
     })();
     /* agarrando la mancuerna por un extremo: las dos esperan de pie en el suelo, a los lados; las coge por el disco de arriba, con la mano
        en garra, y las deja colgando junto al cuerpo; y anda con la espalda recta, sin dejar que se le escurran */
     COREO['paseo-mancuerna-por-extremo'] = (function () {
       var GARRA = { tipo: 'yemas', prono: 0 }, base = { b: { e: 13, z: 90, g: 90, c: 4 }, m: GARRA };
-      var W = paseo(base), R = [31, 13.2, 6], P = W.P;
+      var W = paseo(base, true), R = [31, 13.2, 6], P = W.P;
       P.s = { pel: [0, PIE, 3], p: { suelo: [SEP, 0], abre: 5 }, b: aLosLados(8), m: SUELTA };
       /* la mano, sobre el disco de arriba (su centro, a 10,5 de la mitad de la mancuerna): el centro del agarre queda 5 cm por encima de él y
          1 hacia fuera (el disco va adonde llegan las yemas: a 13 de la muñeca) */
       P.g = aCoger({ m: { tipo: 'yemas', palma: [-1, 0, 0] } }, [R[0] + 1, R[1] + 10.5 + 5, R[2]]); P.g0 = aCoger({ m: { tipo: 'yemas', palma: [-1, 0, 0] } }, [R[0] + 1, R[1] + 10.5 + 5, R[2]], null, 0.4);
-      return {
-        vista: [[-38, 14], [142, 12]], reposo: ['s', 'g0'],
+      /* (nota 84) va y vuelve en la repetición: a la vuelta la cámara cambia de lado, y las dos medias vueltas son de cara a ella (paseo).
+         zoom: mientras la cámara pasa de un lado al otro ve el tramo de través, entero, y él está en una punta: con los brazos algo
+         abiertos (lleva las mancuernas por un extremo) le quedaban 4,9 px hasta el borde en la segunda vista (el límite son 4) */
+      return idaYVuelta({
+        vista: [[-38, 14], [142, 12]], reposo: ['s', 'g0'], zoom: 0.95,
         material: [['mancuernas', { extremo: true, radio: 5.6, reposo: { i: R, d: [-R[0], R[1], R[2]] }, ejeReposo: [0, 1, 0] }]],
         posturas: P, inicio: 'a0', encuadra: ['s', 'g'],
         rep: W.ida.concat(W.giro1, W.regreso, W.giro2),
         pasos: [{ sec: [['s', 0.6], ['g0', 0.6, 'entra', T2], ['g', 0.85, 'sale', T2], ['g', 0.3, null, T2], ['a0', 1.5, 'suave', T2]], desde: 's' }, 'rep']
-      };
+      }, ['af', 'v0'], ['vf', 'a0']);
     })();
 
     /* ══════════ la dominada con toallas ══════════

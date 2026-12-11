@@ -222,6 +222,76 @@
     R.vistaB = vistaB; R.ladoB = ladoB; R.encuadraB = (co.encuadraB || []).concat(enB.filter(function (n) { return (co.encuadraB || []).indexOf(n) < 0; }));
     return R;
   }
+  /* ── los que van y vuelven por un camino ── (nota 84; Jerome, 30-11-2026: «Sí, cambia la cámara».) Quien recorre un tramo, da media
+     vuelta, vuelve y da otra media vuelta para empezar otra vez (los paseos, las zancadas caminando, los saltos que se repiten de
+     regreso, los de la arena) se veía de espaldas a la vuelta. Es dosLados con las dos medias vueltas, y también dentro de la repetición:
+       idaYVuelta(co, [de1, a1], [de2, a2], o)
+     de1 → a1: la primera media vuelta (de la última postura de la ida a la primera de la vuelta); de2 → a2: la segunda (de la última de la
+     vuelta a la primera de la ida). Se buscan, en ese orden, en la repetición y en cada secuencia de «pasos». Lo que hay entre de1 y a1 es
+     la media vuelta: la cámara pasa del primer juego de vistas al segundo repartida por el tiempo de esos tramos; de a1 a de2, la vuelta
+     (del segundo lado); y entre de2 y a2 la cámara deshace el camino. El segundo juego es el primero en el espejo que lleva el frente del
+     pecho de «de1» al de «a1» (como en dosLados; o.por y o.espejo, lo mismo).
+     o.porRumbo: para quien se da la vuelta poco a poco, con muchas posturas (las carreras que salen de un estilo): no se buscan las medias
+     vueltas; cada postura es del segundo lado en la medida en que su pecho ha girado del frente de «de1» al de «a1» (entre 15° y 165°: lo
+     que el tronco se mece al correr no mueve la cámara).
+     LO QUE TIENE QUE CUMPLIR LA COREOGRAFÍA: las dos medias vueltas se dan de cara al lado por el que pasa la cámara. La cámara va de una
+     vista a su reflejo por el camino corto, y vuelve por el mismo: la segunda media vuelta deshace la primera (si él siguiera girando
+     hacia el mismo lado, en la segunda se le vería la espalda). Lo mide pruebas/camara.js video */
+  function idaYVuelta(co, ida, vuelta, o) {
+    o = o || {};
+    var P = co.posturas, V = co.vista || [35, 90], RD = RAD, mira = function (n) { var f = aplicar(resolver(P[n]).Bt, [0, 0, 1]); return Math.atan2(f[0], f[2]) / RD; };
+    var corto = function (x) { return ((x % 360) + 540) % 360 - 180; };
+    var fa = mira(o.espejo ? o.espejo[0] : ida[0]), fb = mira(o.espejo ? o.espejo[1] : ida[1]), m = Math.round((fa + corto(fb - fa) / 2) * 2) / 2, ladoB = {}, cero = {}, n = 0, k;
+    var vistaB = V.map(function (v) {
+      var r = typeof v === 'number' ? v : v[0], rb = r + corto(2 * m - 2 * r);
+      if (o.por != null) { var s1 = corto(o.por - r) >= 0 ? 1 : -1; rb = r + s1 * (((s1 * (2 * m - 2 * r)) % 360 + 360) % 360); }
+      rb = Math.round(rb * 100) / 100;
+      return typeof v === 'number' ? rb : [rb, v[1]];
+    });
+    var pon = function (nom, w) {
+      w = Math.round(w * 1000) / 1000;
+      if (w <= 0) { if (ladoB[nom] > 0) throw new Error('idaYVuelta: «' + nom + '» es de la ida y de la vuelta'); cero[nom] = 1; return; }
+      if (cero[nom] || (ladoB[nom] != null && Math.abs(ladoB[nom] - w) > 0.0011)) throw new Error('idaYVuelta: «' + nom + '» sale con dos pesos');
+      ladoB[nom] = w;
+    };
+    /* una lista de tramos (la repetición o una secuencia), con la postura de la que sale */
+    var mirar = function (desde, tramos) {
+      var nom = [desde].concat(tramos.map(function (q) { return q[0]; })), ia1 = -1, id1 = -1, ia2 = -1, id2 = -1, j, t, T;
+      for (j = 1; j < nom.length; j++) if (nom[j] === ida[1]) { ia1 = j; break; }
+      if (ia1 < 0) return;
+      for (j = ia1 - 1; j >= 0; j--) if (nom[j] === ida[0]) { id1 = j; break; }
+      if (id1 < 0) throw new Error('idaYVuelta: «' + ida[0] + '» no va antes de «' + ida[1] + '»');
+      if (vuelta) {
+        for (j = ia1 + 1; j < nom.length; j++) if (nom[j] === vuelta[1]) { ia2 = j; break; }
+        if (ia2 < 0) throw new Error('idaYVuelta: tras «' + ida[1] + '» no viene «' + vuelta[1] + '»');
+        for (j = ia2 - 1; j >= ia1; j--) if (nom[j] === vuelta[0]) { id2 = j; break; }
+        if (id2 < 0) throw new Error('idaYVuelta: «' + vuelta[0] + '» no va antes de «' + vuelta[1] + '»');
+      }
+      for (j = 0; j <= id1; j++) pon(nom[j], 0);
+      for (T = 0, j = id1 + 1; j <= ia1; j++) T += tramos[j - 1][1];
+      for (t = 0, j = id1 + 1; j < ia1; j++) { t += tramos[j - 1][1]; pon(nom[j], t / T); }
+      for (j = ia1; j <= (vuelta ? id2 : nom.length - 1); j++) pon(nom[j], 1);
+      if (vuelta) {
+        for (T = 0, j = id2 + 1; j <= ia2; j++) T += tramos[j - 1][1];
+        for (t = 0, j = id2 + 1; j < ia2; j++) { t += tramos[j - 1][1]; pon(nom[j], 1 - t / T); }
+        for (j = ia2; j < nom.length; j++) pon(nom[j], 0);
+      }
+      n++;
+    };
+    if (o.porRumbo) {
+      for (k in P) { var g = Math.abs(corto(mira(k) - fa)), w = Math.min(1, Math.max(0, (g - 15) / 150)); if (w > 0) ladoB[k] = Math.round(w * 1000) / 1000; }
+      n = 1;
+    } else {
+      if (co.rep) mirar(co.inicio, co.rep);
+      (co.pasos || []).forEach(function (p) { if (p && p.sec) mirar(p.desde || co.inicio, p.sec); });
+    }
+    if (!n) throw new Error('idaYVuelta: de «' + ida[0] + '» a «' + ida[1] + '» no se va en la repetición ni en ninguna secuencia');
+    var R = {}, enB = [];
+    for (k in co) R[k] = co[k];
+    for (k in ladoB) if (ladoB[k] >= 1) enB.push(k);
+    R.vistaB = vistaB; R.ladoB = ladoB; R.encuadraB = (co.encuadraB || []).concat(enB.filter(function (q) { return (co.encuadraB || []).indexOf(q) < 0; }));
+    return R;
+  }
   /* ── sentado en un banco (nacieron en el bloque 5, con los hombros) ── */
   var Z_BIS = 24;                                   /* la bisagra del banco con respaldo (largo 124, asiento 38) */
   function silla5(ang) { return ['banco', { rumbo: 180, largo: 124, respaldo: ang }]; }

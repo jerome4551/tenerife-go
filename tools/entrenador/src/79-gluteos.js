@@ -814,7 +814,10 @@
     /* ── ANDANDO ── Anda de verdad (como los paseos del bloque 8): dos zancadas hacia delante, se pone de pie, da media vuelta y vuelve con
        otras dos. La vuelta son las mismas posturas, giradas 180° alrededor del centro del tramo (enMarco); cada media vuelta, tres giros
        de 60° con los pies planos. juntando: entre zancada y zancada se pone de pie con los pies juntos; si no, la pierna de atrás pasa
-       derecha hacia delante sin pararse */
+       derecha hacia delante sin pararse.
+       (Nota 84; Jerome: «Sí, cambia la cámara».) A la vuelta la cámara cambia de lado y lo ve como a la ida (idaYVuelta, 70-coreografias.js).
+       Las dos medias vueltas se dan de cara a +X, que es donde está la cámara: la primera, de 0 a 180 pasando por 90; la segunda la
+       deshace, de 180 a 0 pasando otra vez por 90 (hasta la nota 83 seguía girando, por 270, y en esa se le veía la espalda) */
     function enMarco(P, r) {
       var B = giroY(r), R = {}, k;
       var pto = function (a) { var q = aplicar(B, [a[0], 0, a[2]]); return [q[0], a[1], q[2]]; }, vec = function (a) { return aplicar(B, a); };
@@ -840,10 +843,10 @@
       I.t2 = refleja(Z.talon(L)); I.f2 = refleja(Z.alta(L)); I.b2 = refleja(Z.baja(L)); I.u2 = refleja(Z.alza(L)); I.e2 = Z.pie(L);
       for (n in I) { P[n] = carga(I[n]); P[n + 'r'] = carga(enMarco(I[n], 180)); }
       var ye = I.e0.pel[1] - 0.3;
-      [['g', 0, L], ['h', 180, -L]].forEach(function (q) {
+      [['g', 0, L, 1], ['h', 180, -L, -1]].forEach(function (q) {
         [60, 120].forEach(function (g, i) {
-          var t = (q[1] + g) * RAD, c = Math.cos(t), sn = Math.sin(t);
-          P[q[0] + (i + 1)] = carga({ pel: [0, ye, q[2]], giro: [q[1] + g, 0, 0], pi: { suelo: [x * c, q[2] - x * sn], abre: 2 }, pd: { suelo: [-x * c, q[2] + x * sn], abre: 2 } });
+          var t = (q[1] + q[3] * g) * RAD, c = Math.cos(t), sn = Math.sin(t);
+          P[q[0] + (i + 1)] = carga({ pel: [0, ye, q[2]], giro: [q[1] + q[3] * g, 0, 0], pi: { suelo: [x * c, q[2] - x * sn], abre: 2 }, pd: { suelo: [-x * c, q[2] + x * sn], abre: 2 } });
         });
       });
       var T = function (m, sg, c) { return [m, sg, c, T2]; };
@@ -866,14 +869,14 @@
        baja en la siguiente zancada y sigue alternando las piernas sin parar */
     COREO['zancada-caminando'] = (function () {
       var W = andando(17, SUELTOS, false);
-      return {
+      return idaYVuelta({
         vista: [[76, 12], [118, 14]], rastro: 'pel', clavos: T2,
         posturas: W.P, inicio: 'e0', encuadra: ['e0', 'e2', 'b1', 'b2'],
         rep: W.rep,
         pasos: [{ sec: [['e0', 0.5, null, T2]].concat(W.ida.slice(0, 4)), desde: 'e0' },
                 { sec: [['b1', 0.7, null, T2]].concat(W.ida.slice(5, 9)), desde: 'b1' },
                 { rep: W.hasta('f2') }]
-      };
+      }, ['e2', 'e0r'], ['e2r', 'e0']);
     })();
 
     /* ── caminando, con la rodilla arriba antes de cada zancada (bloque 19) ── De pie en z = −L, sube la rodilla izquierda como al marchar
@@ -942,12 +945,12 @@
        el pie de atrás al de delante) y sigue con la otra pierna */
     COREO['zancada-caminando-mancuernas'] = (function () {
       var W = andando(17, conMancuernas, true);
-      return {
+      return idaYVuelta({
         vista: [[76, 12], [118, 14]], rastro: 'pel', clavos: T2, material: [['mancuernas']],
         posturas: W.P, inicio: 'e0', encuadra: ['e0', 'e2', 'b1', 'b2'],
         rep: W.rep,
         pasos: ['e0', { sec: W.ida.slice(0, 4), desde: 'e0' }, { rep: W.hasta('b1') }]
-      };
+      }, ['e2', 'e0r'], ['e2r', 'e0']);
     })();
 
     /* la zancada cruzada: de pie, con los pies bien separados; cruza una pierna por detrás de la otra (el pie viaja por el aire y se posa
@@ -1128,7 +1131,11 @@
 
     /* el salto lateral con aterrizaje a un pie: de pie, con los pies juntos; salta hacia la derecha balanceando los brazos hacia delante y
        aterriza sobre el pie derecho; junta el pie izquierdo al derecho y repite el salto. Para repetirlo sin salirse, da media vuelta donde
-       ha caído y salta otra vez hacia su derecha (las mismas posturas, giradas) */
+       ha caído y salta otra vez hacia su derecha (las mismas posturas, giradas).
+       (Nota 84) Al saltar de regreso mira a −Z: la cámara cambia de lado con él y lo ve de frente, como a la ida (idaYVuelta). Las dos
+       medias vueltas, de cara a −X, que es por donde pasan las dos vistas: la primera, de 0 a −180 por −90 (antes iba por 90), y la
+       segunda, de 180 a 360 por 270, como estaba. La vista de entrada pasa de 18° a −18° (de frente igual, un poco desde su derecha, que
+       es hacia donde salta): con una vista a cada lado, en la de «Girar» se le veía la espalda medio segundo en cada media vuelta */
     COREO['salto-lateral-un-pie'] = (function () {
       var XS = 33, S = 6, I = {}, P = {}, n, ya = altoCon(D.caderaX - S) - 0.2;
       var izq = function (t) { return { suelo: [XS + S, 0], abre: 3, talon: t || 0, polo: [0.15, 0.1, 1] }; }, der = function (x, t) { return { suelo: [x - S, 0], abre: 3, talon: t || 0, polo: [-0.15, 0.1, 1] }; };
@@ -1147,10 +1154,10 @@
       I.j = SUELTOS({ pel: [-XS, ya, 0], pi: { suelo: [-XS + S, 0], abre: 3 }, pd: der(-XS) });
       for (n in I) { P[n] = I[n]; P[n + 'r'] = enMarco(I[n], 180); }
       /* las dos medias vueltas, en tres giros de 60° con los pies planos: donde cae (de 0 a 180) y donde empezó (de 180 a 360) */
-      [['g', 0, -XS], ['h', 180, XS]].forEach(function (q) {
+      [['g', 0, -XS, -1], ['h', 180, XS, 1]].forEach(function (q) {
         [60, 120].forEach(function (g, i) {
-          var t = (q[1] + g) * RAD, c = Math.cos(t), sn = Math.sin(t);
-          P[q[0] + (i + 1)] = SUELTOS({ pel: [q[2], ya - 0.3, 0], giro: [q[1] + g, 0, 0], pi: { suelo: [q[2] + S * c, -S * sn], abre: 3 }, pd: { suelo: [q[2] - S * c, S * sn], abre: 3 } });
+          var t = (q[1] + q[3] * g) * RAD, c = Math.cos(t), sn = Math.sin(t);
+          P[q[0] + (i + 1)] = SUELTOS({ pel: [q[2], ya - 0.3, 0], giro: [q[1] + q[3] * g, 0, 0], pi: { suelo: [q[2] + S * c, -S * sn], abre: 3 }, pd: { suelo: [q[2] - S * c, S * sn], abre: 3 } });
         });
       });
       var salto = function (r, ki, kd) {
@@ -1158,12 +1165,12 @@
                 ['j' + r, 0.6, 'suave', T2], ['j' + r, 0.3, null, T2]];
       };
       var media = function (pre, llega) { return [[pre + '1', 0.5, 'entra', T2], [pre + '2', 0.3, 'lineal', T2], [llega, 0.5, 'sale', T2], [llega, 0.25, null, T2]]; };
-      return {
-        vista: [[18, 14], [-64, 12]], rastro: 'pel', esfuerzo: [2, 3, 15, 16], zoom: 0.96,
+      return idaYVuelta({
+        vista: [[-18, 14], [-64, 12]], rastro: 'pel', esfuerzo: [2, 3, 15, 16], zoom: 0.96,
         posturas: P, inicio: 'a', encuadra: ['a', 'j', 'v'],
         rep: salto('', ['ti'], ['td']).concat(media('g', 'ar'), salto('r', ['ti'], ['td']), media('h', 'a')),
         pasos: ['a', 'rep', { rep: 1.48 }]
-      };
+      }, ['j', 'ar'], ['jr', 'a']);
     })();
 
     /* ══════════════════════════════ LA BÚLGARA ══════════════════════════════

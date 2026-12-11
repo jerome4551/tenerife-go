@@ -705,7 +705,8 @@
     /* la extensión de tríceps: de pie, con la banda sujeta con una mano detrás de la cintura (la derecha) y con la otra detrás de la
        nuca, algo tensa; sin mover la mano de abajo, estira el brazo de arriba por encima de la cabeza moviendo solo el codo; baja
        despacio y cambia de brazo (las manos pasan por los lados, con la banda siempre por detrás del cuerpo). El brazo de arriba,
-       el de la extensión de tríceps a un brazo con mancuerna del bloque 7 */
+       el de la extensión de tríceps a un brazo con mancuerna del bloque 7.
+       (Nota 84; Jerome: «Extensiones de tríceps dale la vuelta».) Entra por la vista de delante (60°); la de detrás (118°), de segunda */
     COREO['extension-triceps-banda'] = (function () {
       var pies = { suelo: [11, 0], abre: 7 }, ARR = [1.91, 26.92, 0.78];
       var abajo = { a: [-5, 103, -13.5], polo: [-1, -0.2, -0.5] };
@@ -713,7 +714,7 @@
       var a = con([7.31, 151.04, -16.63]), b = con([19.48, 184.16, -2.44]);
       var x = { p: pies, m: NEU, bi: { a: [32, 90, -18], polo: [0.3, 0.2, -1] }, bd: { a: [-32, 90, -18], polo: [-0.3, 0.2, -1] } };
       return {
-        vista: [[118, 8], [60, 8]], rastro: 'mi', esfuerzo: [0], clavos: T2,
+        vista: [[60, 8], [118, 8]], rastro: 'mi', esfuerzo: [0], clavos: T2,
         material: [['banda', { tiras: [{ de: 'mano-i', a: 'mano-d', largo0: 46 }] }]],
         posturas: { a: a, b: b, x: x, a2: refleja(a), b2: refleja(b) }, inicio: 'a', encuadra: ['a', 'b', 'x'],
         rep: [['b', 1.3, 'empuje'], ['b', 0.35], ['a', 1.8, 'freno'], ['a', 0.4]],
