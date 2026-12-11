@@ -15,7 +15,7 @@
  * fallo: en el Android de 360 px, sin apartar los botones (TG_GLOBO.aparta = false), vuelven a quedar encima.
  *     node tools/probar_superposiciones.js PUERTO      (con la app servida en ese puerto, como en tools/auditar.sh) */
 'use strict';
-const { chromium } = require('/opt/node22/lib/node_modules/playwright');
+const { chromium } = require(process.env.TGO_PLAYWRIGHT || '/opt/node22/lib/node_modules/playwright');
 const PUERTO = process.argv[2] || '8766';
 const APP = 'http://127.0.0.1:' + PUERTO + '/index.html';
 let bien = 0, malos = 0;
@@ -47,7 +47,7 @@ const FLOTANTES = ['.map-legend-toggle', '.tg-trophy-fab', '.pwa-fab', '.pp-pie 
   '#category-btn', '#search-input-wrap', '.leaflet-control-attribution', '#mar-btn', '#mc-btn', '#fi-btn', '#gas-top-btn', '#bus-quick-btn'];
 
 (async () => {
-  const b = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium' });
+  const b = await chromium.launch({ executablePath: process.env.TGO_CHROMIUM || '/opt/pw-browsers/chromium' });
   const errores = [];
   for (const [movil, viewport, seguras] of MOVILES) {
     console.log('\n── ' + movil + ' ──');

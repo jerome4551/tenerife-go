@@ -31,7 +31,7 @@
  *     node tools/probar_direcciones.js [puerto]
  */
 'use strict';
-const { chromium } = require('/opt/node22/lib/node_modules/playwright');
+const { chromium } = require(process.env.TGO_PLAYWRIGHT || '/opt/node22/lib/node_modules/playwright');
 const fs = require('fs'), path = require('path');
 const PUERTO = process.argv[2] || '8766';
 const ORIGEN = 'http://127.0.0.1:' + PUERTO;
@@ -79,7 +79,7 @@ const RESPUESTA = [
   caso('index.html: la dirección de Nominatim está escrita una sola vez', usos === 1, usos);
   if (serv && serv.direcciones && serv.direcciones.activo === false) console.log('  --   el interruptor del repositorio está APAGADO: lo que sigue se prueba con uno de mentira, encendido');
 
-  const nav = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium' });
+  const nav = await chromium.launch({ executablePath: process.env.TGO_CHROMIUM || '/opt/pw-browsers/chromium' });
   const errores = [];
   /* el Nominatim de mentira y el interruptor, de verdad o de mentira */
   let pedidas = [], leidas = [];

@@ -29,7 +29,7 @@
  *     node tools/probar_estado.js [puerto]
  */
 'use strict';
-const { chromium } = require('/opt/node22/lib/node_modules/playwright');
+const { chromium } = require(process.env.TGO_PLAYWRIGHT || '/opt/node22/lib/node_modules/playwright');
 const fs = require('fs'), path = require('path');
 const PUERTO = process.argv[2] || '8766';
 const BASE = 'http://127.0.0.1:' + PUERTO + '/index.html';
@@ -147,7 +147,7 @@ const EN_LA_PAGINA = async () => {
 };
 
 (async () => {
-  const nav = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium' });
+  const nav = await chromium.launch({ executablePath: process.env.TGO_CHROMIUM || '/opt/pw-browsers/chromium' });
   const ctx = await nav.newContext({ viewport: { width: 390, height: 844 }, serviceWorkers: 'block' });
   const pg = await ctx.newPage();
   const errores = [];

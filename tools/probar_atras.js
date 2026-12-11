@@ -19,7 +19,7 @@
  *
  *     node tools/probar_atras.js PUERTO      (con la app servida en ese puerto, como en tools/auditar.sh) */
 'use strict';
-const { chromium } = require('/opt/node22/lib/node_modules/playwright');
+const { chromium } = require(process.env.TGO_PLAYWRIGHT || '/opt/node22/lib/node_modules/playwright');
 const PUERTO = process.argv[2] || '8766';
 const APP = 'http://127.0.0.1:' + PUERTO + '/index.html';
 const ANTES = 'http://antes.prueba/';
@@ -53,7 +53,7 @@ const PANELES = [
 ];
 
 (async () => {
-  const b = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium' });
+  const b = await chromium.launch({ executablePath: process.env.TGO_CHROMIUM || '/opt/pw-browsers/chromium' });
   const ctx = await b.newContext({ viewport: { width: 360, height: 780 }, deviceScaleFactor: 1, isMobile: true, hasTouch: true, locale: 'es-ES',
     serviceWorkers: 'block', geolocation: { latitude: 28.4682, longitude: -16.2546, accuracy: 20 }, permissions: ['geolocation'] });
   await ctx.route('**/*', r => {

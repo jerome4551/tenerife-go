@@ -90,7 +90,7 @@
  *     320 px (47).
  * Sin red de fuera, sin service worker, a 390 x 844.
  */
-const { chromium } = require('/opt/node22/lib/node_modules/playwright');
+const { chromium } = require(process.env.TGO_PLAYWRIGHT || '/opt/node22/lib/node_modules/playwright');
 const PUERTO = process.argv[2] || '8800';
 const BASE = 'http://127.0.0.1:' + PUERTO;
 let ok = 0, mal = 0;
@@ -174,7 +174,7 @@ async function ejemplo(pg, mas) {
 }
 
 (async () => {
-  const b = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium' });
+  const b = await chromium.launch({ executablePath: process.env.TGO_CHROMIUM || '/opt/pw-browsers/chromium' });
   const ctx = await contexto(b);
   const pg = await ctx.newPage();
   const errores = [];

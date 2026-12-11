@@ -29,8 +29,8 @@ const RAIZ = path.dirname(__dirname);
    y la instalacion normal. Asi el mismo fichero vale aqui y en el runner de
    GitHub Actions, que es donde se genera el mapa de verdad porque tiene la
    salida a red que aqui falta. */
-const AQUI = '/opt/node22/lib/node_modules/playwright';
-const CHROME_AQUI = '/opt/pw-browsers/chromium';
+const AQUI = process.env.TGO_PLAYWRIGHT || '/opt/node22/lib/node_modules/playwright';
+const CHROME_AQUI = process.env.TGO_CHROMIUM || '/opt/pw-browsers/chromium';
 let chromium;
 try { chromium = require(AQUI).chromium; }
 catch (e) { chromium = require('playwright').chromium; }

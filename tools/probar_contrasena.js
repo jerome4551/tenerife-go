@@ -71,7 +71,7 @@ function supabaseFalso(cfg) {
 }
 
 (async () => {
-  const nav = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium' });
+  const nav = await chromium.launch({ executablePath: process.env.TGO_CHROMIUM || '/opt/pw-browsers/chromium' });
   /* modo: 'filtrada', 'limpia', 'relleno' (la huella viene, con la cuenta 0) o 'cae' (el servicio no contesta) */
   const abrir = async (lang) => {
     const ctx = await nav.newContext({ viewport: { width: 390, height: 844 }, serviceWorkers: 'block' });

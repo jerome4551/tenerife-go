@@ -6,11 +6,11 @@
  * Con la raíz del repositorio servida en ese puerto (python3 -m http.server PUERTO). Escribe en la
  * salida los errores de la página, si los hay, y sale con 1 si el banco no llegó a «listo». */
 'use strict';
-const { chromium } = require('/opt/node22/lib/node_modules/playwright');
+const { chromium } = require(process.env.TGO_PLAYWRIGHT || '/opt/node22/lib/node_modules/playwright');
 const [, , puerto, salida, consulta = '', ancho = '600', alto = '1000', escala = '1'] = process.argv;
 if (!puerto || !salida) { console.error('uso: foto.js PUERTO salida.png "parametros" [ancho alto] [escala]'); process.exit(2); }
 (async () => {
-  const b = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium' });
+  const b = await chromium.launch({ executablePath: process.env.TGO_CHROMIUM || '/opt/pw-browsers/chromium' });
   const pg = await b.newPage({ viewport: { width: +ancho, height: +alto }, deviceScaleFactor: +escala });
   const errores = [];
   pg.on('pageerror', e => errores.push('error: ' + e.message));

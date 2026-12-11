@@ -13,7 +13,7 @@ const fs = require('fs');
 const path = require('path');
 const RAIZ = path.dirname(__dirname);
 const PUERTO = process.argv[2] || 8766;
-const { chromium } = require('/opt/node22/lib/node_modules/playwright');
+const { chromium } = require(process.env.TGO_PLAYWRIGHT || '/opt/node22/lib/node_modules/playwright');
 
 /* El estilo de los mapas de la isla tal como esta en index.html: los colores compartidos y
    las funciones que arman las reglas. Lo usan el bloque 1 (que capas pide) y el bloque 8 (el
@@ -71,7 +71,7 @@ function ok(cond, txt, detalle) {
   }
 
   const browser = await chromium.launch({
-    executablePath: '/opt/pw-browsers/chromium',
+    executablePath: process.env.TGO_CHROMIUM || '/opt/pw-browsers/chromium',
     args: ['--no-proxy-server', '--no-sandbox']
   });
   try {
@@ -179,7 +179,7 @@ function ok(cond, txt, detalle) {
        bloques + ' bloques, ' + conHora + ' con hora');
 
     const browser2 = await chromium.launch({
-      executablePath: '/opt/pw-browsers/chromium',
+      executablePath: process.env.TGO_CHROMIUM || '/opt/pw-browsers/chromium',
       args: ['--no-proxy-server', '--no-sandbox']
     });
     try {
@@ -251,7 +251,7 @@ function ok(cond, txt, detalle) {
   console.log('\n════════ mapa sin conexion · bloque 3, la capa en la app ════════\n');
   {
     const browser3 = await chromium.launch({
-      executablePath: '/opt/pw-browsers/chromium',
+      executablePath: process.env.TGO_CHROMIUM || '/opt/pw-browsers/chromium',
       args: ['--no-proxy-server', '--no-sandbox']
     });
     try {
@@ -396,7 +396,7 @@ function ok(cond, txt, detalle) {
   console.log('\n════════ mapa sin conexion · la prueba de verdad ════════\n');
   {
     const browser4 = await chromium.launch({
-      executablePath: '/opt/pw-browsers/chromium',
+      executablePath: process.env.TGO_CHROMIUM || '/opt/pw-browsers/chromium',
       args: ['--no-proxy-server', '--no-sandbox']
     });
     try {
@@ -474,7 +474,7 @@ function ok(cond, txt, detalle) {
     ok(fs.existsSync(FIXTURE), 'existe el banco de pruebas tools/datos/prueba-osm.pmtiles');
 
     const browser5 = await chromium.launch({
-      executablePath: '/opt/pw-browsers/chromium',
+      executablePath: process.env.TGO_CHROMIUM || '/opt/pw-browsers/chromium',
       args: ['--no-proxy-server', '--no-sandbox']
     });
     try {
@@ -676,7 +676,7 @@ function ok(cond, txt, detalle) {
        'se pone cuando el arranque termina, y se vuelve a mirar al primer zoom');
 
     const PNG = fs.readFileSync(path.join(RAIZ, 'icon-192.png'));   // una imagen cualquiera hace de tesela
-    const browser6 = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium', args: ['--no-proxy-server', '--no-sandbox'] });
+    const browser6 = await chromium.launch({ executablePath: process.env.TGO_CHROMIUM || '/opt/pw-browsers/chromium', args: ['--no-proxy-server', '--no-sandbox'] });
     try {
       const ctx = await browser6.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 3, isMobile: true, hasTouch: true, serviceWorkers: 'block' });
       const page = await ctx.newPage();
@@ -776,7 +776,7 @@ function ok(cond, txt, detalle) {
        'las tres capas de teselas (calles, satelite y relieve) no piden nada a mitad del gesto');
 
     const PNG = fs.readFileSync(path.join(RAIZ, 'icon-192.png'));
-    const browser7 = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium', args: ['--no-proxy-server', '--no-sandbox'] });
+    const browser7 = await chromium.launch({ executablePath: process.env.TGO_CHROMIUM || '/opt/pw-browsers/chromium', args: ['--no-proxy-server', '--no-sandbox'] });
     try {
       const ctx = await browser7.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 3, isMobile: true, hasTouch: true, serviceWorkers: 'block' });
       const page = await ctx.newPage();
@@ -874,7 +874,7 @@ function ok(cond, txt, detalle) {
 
     const REAL = fs.existsSync(path.join(RAIZ, 'mapa/tenerife-osm.pmtiles'));
     const FICH = REAL ? 'mapa/tenerife-osm.pmtiles' : 'tools/datos/prueba-osm.pmtiles';
-    const browser8 = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium', args: ['--no-proxy-server', '--no-sandbox'] });
+    const browser8 = await chromium.launch({ executablePath: process.env.TGO_CHROMIUM || '/opt/pw-browsers/chromium', args: ['--no-proxy-server', '--no-sandbox'] });
     try {
       const page = await browser8.newPage({ viewport: { width: 512, height: 512 }, deviceScaleFactor: 1 });
       const errores = []; page.on('pageerror', e => errores.push(e.message));
@@ -1159,7 +1159,7 @@ function ok(cond, txt, detalle) {
        'y pone los gestos en cuanto crea el mapa');
 
     const PNG = fs.readFileSync(path.join(RAIZ, 'icon-192.png'));
-    const browser9 = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium', args: ['--no-proxy-server', '--no-sandbox'] });
+    const browser9 = await chromium.launch({ executablePath: process.env.TGO_CHROMIUM || '/opt/pw-browsers/chromium', args: ['--no-proxy-server', '--no-sandbox'] });
     try {
       const probar = async (ctx, page) => {
         const cdp = await ctx.newCDPSession(page);

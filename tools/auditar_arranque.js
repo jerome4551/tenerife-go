@@ -35,7 +35,7 @@
  *     node tools/auditar_arranque.js [puerto] [--lista]
  */
 'use strict';
-const { chromium } = require('/opt/node22/lib/node_modules/playwright');
+const { chromium } = require(process.env.TGO_PLAYWRIGHT || '/opt/node22/lib/node_modules/playwright');
 const PUERTO = process.argv[2] && process.argv[2][0] !== '-' ? process.argv[2] : '8777';
 const LISTA = process.argv.indexOf('--lista') !== -1;
 const PNG = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==', 'base64');
@@ -74,7 +74,7 @@ const FOTO = () => {
 };
 
 (async () => {
-  const b = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium' });
+  const b = await chromium.launch({ executablePath: process.env.TGO_CHROMIUM || '/opt/pw-browsers/chromium' });
   const url = 'http://127.0.0.1:' + PUERTO + '/index.html';
 
   /* Los idiomas salen del fuente, no de una lista aqui: el dia que entre uno

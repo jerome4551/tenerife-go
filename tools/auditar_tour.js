@@ -99,7 +99,7 @@
 'use strict';
 const fs = require('fs');
 const path = require('path');
-const { chromium } = require('/opt/node22/lib/node_modules/playwright');
+const { chromium } = require(process.env.TGO_PLAYWRIGHT || '/opt/node22/lib/node_modules/playwright');
 
 const PUERTO = process.argv[2] || '8766';
 const RAIZ = path.join(__dirname, '..');
@@ -1165,7 +1165,7 @@ async function tourSamsung(b) {
 
 async function samsung(b) {
   const fallos = [], caras = {};
-  const navs = [['samsung', b], ['otro', b], ['forzado', await chromium.launch({ executablePath: '/opt/pw-browsers/chromium', args: ['--blink-settings=forceDarkModeEnabled=true'] })]];
+  const navs = [['samsung', b], ['otro', b], ['forzado', await chromium.launch({ executablePath: process.env.TGO_CHROMIUM || '/opt/pw-browsers/chromium', args: ['--blink-settings=forceDarkModeEnabled=true'] })]];
   try {
     for (const [modo, nav] of navs) {
       const ctx = await nav.newContext(Object.assign({ viewport: { width: 360, height: 780 }, deviceScaleFactor: 2, serviceWorkers: 'block', locale: 'es-ES', timezoneId: 'Atlantic/Canary' },
@@ -1217,7 +1217,7 @@ async function samsung(b) {
 }
 
 (async () => {
-  const b = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium' });
+  const b = await chromium.launch({ executablePath: process.env.TGO_CHROMIUM || '/opt/pw-browsers/chromium' });
   const P = (k, v) => console.log('  ' + String(k).padEnd(52, '.') + ' ' + v);
   console.log('=== los tours con Jérôme, en los ' + IDIOMAS.length + ' idiomas ===');
   const res = {};

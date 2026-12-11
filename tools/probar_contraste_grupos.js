@@ -17,7 +17,7 @@
  *     node tools/probar_contraste_grupos.js PUERTO      (con la app servida en ese puerto, como en tools/auditar.sh)
  */
 'use strict';
-const { chromium } = require('/opt/node22/lib/node_modules/playwright');
+const { chromium } = require(process.env.TGO_PLAYWRIGHT || '/opt/node22/lib/node_modules/playwright');
 const PUERTO = process.argv[2] || '8766';
 const APP = 'http://127.0.0.1:' + PUERTO + '/index.html';
 let bien = 0, mal = 0;
@@ -35,7 +35,7 @@ function color(s) {
 const f = x => x.toFixed(2).replace('.', ',');
 
 (async () => {
-  const b = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium' });
+  const b = await chromium.launch({ executablePath: process.env.TGO_CHROMIUM || '/opt/pw-browsers/chromium' });
   const ctx = await b.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 1, isMobile: true, hasTouch: true,
     locale: 'es-ES', serviceWorkers: 'block' });
   await ctx.route('**/*', r => r.request().url().startsWith('http://127.0.0.1:' + PUERTO + '/') ? r.continue() : r.abort());

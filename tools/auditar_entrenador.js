@@ -461,7 +461,7 @@ const huella = pasos => crypto.createHash('sha256').update(pasos.join('\n'), 'ut
 
   let chromium;
   try { chromium = require('playwright').chromium; } catch (e) {
-    try { chromium = require('/opt/node22/lib/node_modules/playwright').chromium; } catch (e2) { chromium = require('/opt/npm-tools/node_modules/playwright').chromium; }
+    try { chromium = require(process.env.TGO_PLAYWRIGHT || '/opt/node22/lib/node_modules/playwright').chromium; } catch (e2) { chromium = require('/opt/npm-tools/node_modules/playwright').chromium; }
   }
   const opc = { args: ['--no-sandbox', '--disable-gpu'] };
   if (fs.existsSync('/usr/bin/google-chrome')) opc.executablePath = '/usr/bin/google-chrome';

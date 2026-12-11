@@ -65,7 +65,7 @@
  * Las peticiones que no son a 127.0.0.1 se cortan: nada sale de aqui.
  */
 'use strict';
-const { chromium } = require('/opt/node22/lib/node_modules/playwright');
+const { chromium } = require(process.env.TGO_PLAYWRIGHT || '/opt/node22/lib/node_modules/playwright');
 const fs = require('fs');
 const path = require('path');
 
@@ -1308,7 +1308,7 @@ async function barridoOro(b) {
 }
 
 (async () => {
-  const b = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium', args: ['--no-proxy-server'] });
+  const b = await chromium.launch({ executablePath: process.env.TGO_CHROMIUM || '/opt/pw-browsers/chromium', args: ['--no-proxy-server'] });
   try {
     await regresiones(b);
     await selector(b);

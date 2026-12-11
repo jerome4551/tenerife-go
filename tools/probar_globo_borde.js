@@ -130,7 +130,7 @@ console.log('  ' + LUG.length + ' lugares; junto al límite: ' + elegidos.map(x 
 
 if (!PUERTO) { console.log('\n' + bien + ' bien, ' + malos + ' mal (sin navegador)'); process.exit(malos ? 1 : 0); }
 
-const { chromium } = require('/opt/node22/lib/node_modules/playwright');
+const { chromium } = require(process.env.TGO_PLAYWRIGHT || '/opt/node22/lib/node_modules/playwright');
 const BASE = 'http://127.0.0.1:' + PUERTO + '/index.html';
 const VISTAS = [{ nombre: 'escritorio', width: 1280, height: 900, movil: false }, { nombre: 'móvil', width: 390, height: 844, movil: true }];
 

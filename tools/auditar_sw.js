@@ -699,9 +699,9 @@ function opaca() {
     await new Promise(r => srv.listen(OTRO, '127.0.0.1', r));
     let browser;
     try {
-      const { chromium } = require('/opt/node22/lib/node_modules/playwright');
+      const { chromium } = require(process.env.TGO_PLAYWRIGHT || '/opt/node22/lib/node_modules/playwright');
       browser = await chromium.launch({
-        executablePath: '/opt/pw-browsers/chromium',
+        executablePath: process.env.TGO_CHROMIUM || '/opt/pw-browsers/chromium',
         args: ['--no-proxy-server', '--no-sandbox']
       });
       const page = await browser.newPage();
@@ -770,8 +770,8 @@ function opaca() {
     await new Promise(r => srv.listen(P3, '127.0.0.1', r));
     let browser;
     try {
-      const { chromium } = require('/opt/node22/lib/node_modules/playwright');
-      browser = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium', args: ['--no-proxy-server', '--no-sandbox'] });
+      const { chromium } = require(process.env.TGO_PLAYWRIGHT || '/opt/node22/lib/node_modules/playwright');
+      browser = await chromium.launch({ executablePath: process.env.TGO_CHROMIUM || '/opt/pw-browsers/chromium', args: ['--no-proxy-server', '--no-sandbox'] });
       const ctx = await browser.newContext({ serviceWorkers: 'allow', locale: 'es-ES' });
       await ctx.route('**/*', r => r.request().url().startsWith('http://127.0.0.1:' + P3 + '/') ? r.continue() : r.abort());
       await ctx.addInitScript(() => { try { localStorage.setItem('tenerife.tour.seen', '99'); localStorage.setItem('tgo_consent', JSON.stringify({ v: 'denied', t: Date.now() })); } catch (e) {} });
@@ -886,8 +886,8 @@ function opaca() {
     await new Promise(r => srv.listen(P4, '127.0.0.1', r));
     let browser;
     try {
-      const { chromium } = require('/opt/node22/lib/node_modules/playwright');
-      browser = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium', args: ['--no-proxy-server', '--no-sandbox'] });
+      const { chromium } = require(process.env.TGO_PLAYWRIGHT || '/opt/node22/lib/node_modules/playwright');
+      browser = await chromium.launch({ executablePath: process.env.TGO_CHROMIUM || '/opt/pw-browsers/chromium', args: ['--no-proxy-server', '--no-sandbox'] });
       const ctx = await browser.newContext({ serviceWorkers: 'allow', locale: 'es-ES' });
       await ctx.route('**/*', r => r.request().url().startsWith('http://127.0.0.1:' + P4 + '/') ? r.continue() : r.abort());
       await ctx.addInitScript(() => { try { localStorage.setItem('tenerife.tour.seen', '99'); localStorage.setItem('tgo_consent', JSON.stringify({ v: 'denied', t: Date.now() })); } catch (e) {} });

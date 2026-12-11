@@ -134,7 +134,7 @@ module.exports = { trazar, cotejar, FICHERO };
 if (require.main === module) {
   (async () => {
     let chromium;
-    try { chromium = require('playwright').chromium; } catch (e) { chromium = require('/opt/node22/lib/node_modules/playwright').chromium; }
+    try { chromium = require('playwright').chromium; } catch (e) { chromium = require(process.env.TGO_PLAYWRIGHT || '/opt/node22/lib/node_modules/playwright').chromium; }
     const PUERTO = process.argv[2] || '8766', ESCRIBIR = process.argv.includes('--escribir');
     const b = await chromium.launch({ args: ['--no-proxy-server'] });
     const ctx = await b.newContext({ serviceWorkers: 'block' });

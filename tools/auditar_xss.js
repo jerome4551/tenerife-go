@@ -3,10 +3,10 @@
  *   python3 -m http.server 8766 & node tools/auditar_xss.js [puerto]  */
 'use strict';
 const PUERTO = process.argv[2] || 8766;
-const { chromium } = require('/opt/node22/lib/node_modules/playwright');
+const { chromium } = require(process.env.TGO_PLAYWRIGHT || '/opt/node22/lib/node_modules/playwright');
 const PAY = '<img src=x onerror="window.PWNED=1">';
 (async () => {
-  const b = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium',
+  const b = await chromium.launch({ executablePath: process.env.TGO_CHROMIUM || '/opt/pw-browsers/chromium',
                                     args: ['--no-proxy-server', '--no-sandbox'] });
   const p = await (await b.newContext({ serviceWorkers: 'block' })).newPage();
   const errs = []; p.on('pageerror', e => errs.push(e.message));

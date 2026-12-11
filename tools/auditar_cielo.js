@@ -1102,9 +1102,9 @@ function fin() {
 
 /* ════════ 6, 7 y 8: en el navegador ════════ */
 async function navegador() {
-  const { chromium } = require('/opt/node22/lib/node_modules/playwright');
+  const { chromium } = require(process.env.TGO_PLAYWRIGHT || '/opt/node22/lib/node_modules/playwright');
   /* la camara falsa de Chromium: un video de prueba, sin pedir permiso, para la parte 9 */
-  const b = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium',
+  const b = await chromium.launch({ executablePath: process.env.TGO_CHROMIUM || '/opt/pw-browsers/chromium',
     args: ['--no-proxy-server', '--no-sandbox', '--use-fake-ui-for-media-stream', '--use-fake-device-for-media-stream'] });
   try {
     if (toca(6)) await calculos(b);

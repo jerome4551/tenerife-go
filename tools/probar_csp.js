@@ -129,10 +129,10 @@ for (const pag of PAGINAS) {
 
 async function conNavegador() {
   let chromium;
-  try { chromium = require('playwright').chromium; } catch (e) { chromium = require('/opt/node22/lib/node_modules/playwright').chromium; }
+  try { chromium = require('playwright').chromium; } catch (e) { chromium = require(process.env.TGO_PLAYWRIGHT || '/opt/node22/lib/node_modules/playwright').chromium; }
   /* Ningún nombre de fuera resuelve: lo que la política deja pasar falla en la red sin salir de la máquina, y lo
      que para, lo dice el navegador con su aviso (securitypolicyviolation), que es lo que se cuenta. */
-  const nav = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium', args: ['--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1'] });
+  const nav = await chromium.launch({ executablePath: process.env.TGO_CHROMIUM || '/opt/pw-browsers/chromium', args: ['--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1'] });
   const VIGIA = () => {
     window.__csp = [];
     document.addEventListener('securitypolicyviolation', e => window.__csp.push({ d: e.effectiveDirective, u: e.blockedURI }));

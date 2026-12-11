@@ -20,8 +20,8 @@ const path = require('path');
 const fs = require('fs');
 const RAIZ = path.dirname(__dirname);
 const PUERTO = process.argv[2] || 8766;
-const CHROME = '/opt/pw-browsers/chromium';
-const { chromium } = require('/opt/node22/lib/node_modules/playwright');
+const CHROME = process.env.TGO_CHROMIUM || '/opt/pw-browsers/chromium';
+const { chromium } = require(process.env.TGO_PLAYWRIGHT || '/opt/node22/lib/node_modules/playwright');
 
 /* El fuente entero, no solo index.html: los modulos de carga perezosa
    (modulos/cielo.js, 17 de octubre de 2026) traen sus tablas y sus filas, y

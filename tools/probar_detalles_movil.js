@@ -14,7 +14,7 @@
 'use strict';
 const fs = require('fs');
 const path = require('path');
-const { chromium } = require('/opt/node22/lib/node_modules/playwright');
+const { chromium } = require(process.env.TGO_PLAYWRIGHT || '/opt/node22/lib/node_modules/playwright');
 const RAIZ = path.dirname(__dirname);
 const PUERTO = process.argv[2] || '8766';
 const APP = 'http://127.0.0.1:' + PUERTO + '/index.html';
@@ -48,7 +48,7 @@ function alertsEnCodigo(texto) {
   for (const f of modulos) for (const x of alertsEnCodigo(fs.readFileSync(path.join(RAIZ, 'modulos', f), 'utf8'))) enModulos.push(f + ':' + x);
   ok(enModulos.length === 0, 'ni los ' + modulos.length + ' modulos (' + enModulos.length + ')', enModulos.slice(0, 4).join(' | '));
 
-  const b = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium' });
+  const b = await chromium.launch({ executablePath: process.env.TGO_CHROMIUM || '/opt/pw-browsers/chromium' });
   const errores = [];
   async function abrir(viewport, seguras) {
     const ctx = await b.newContext({ viewport, deviceScaleFactor: 1, isMobile: true, hasTouch: true, locale: 'es-ES', serviceWorkers: 'block' });

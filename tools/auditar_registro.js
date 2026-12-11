@@ -41,7 +41,7 @@
 const fs = require('fs');
 const path = require('path');
 const vm = require('vm');
-const { chromium } = require('/opt/node22/lib/node_modules/playwright');
+const { chromium } = require(process.env.TGO_PLAYWRIGHT || '/opt/node22/lib/node_modules/playwright');
 
 const RAIZ = path.join(__dirname, '..');
 const PUERTO = Number(process.argv[2] || 8766);
@@ -566,7 +566,7 @@ const json = f => JSON.parse(lee(f));
 async function textos() {
   const out = [];
   const mete = (o, k, l, t) => { if (typeof t === 'string' && t.trim()) out.push({ o, k: String(k), l, t }); };
-  const nav = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium', args: ['--no-proxy-server'] });
+  const nav = await chromium.launch({ executablePath: process.env.TGO_CHROMIUM || '/opt/pw-browsers/chromium', args: ['--no-proxy-server'] });
   try {
     const p = await (await nav.newContext({ serviceWorkers: 'block' })).newPage();
     await p.route(/^https?:\/\/(?!127\.0\.0\.1)/, r => r.abort());

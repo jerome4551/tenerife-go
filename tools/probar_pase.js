@@ -55,7 +55,7 @@
  */
 'use strict';
 let chromium;
-try { chromium = require('playwright').chromium; } catch (e) { chromium = require('/opt/node22/lib/node_modules/playwright').chromium; }
+try { chromium = require('playwright').chromium; } catch (e) { chromium = require(process.env.TGO_PLAYWRIGHT || '/opt/node22/lib/node_modules/playwright').chromium; }
 const fs = require('fs');
 const path = require('path');
 const PUERTO = process.argv[2] || '8766';

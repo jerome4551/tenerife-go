@@ -40,13 +40,13 @@
 'use strict';
 const fs = require('fs');
 const path = require('path');
-const { chromium } = require('/opt/node22/lib/node_modules/playwright');
+const { chromium } = require(process.env.TGO_PLAYWRIGHT || '/opt/node22/lib/node_modules/playwright');
 const PUERTO = process.argv[2] || '8777';
 const BASE = 'http://127.0.0.1:' + PUERTO + '/index.html';
 const IDIOMAS = ['es', 'en', 'fr', 'de', 'it', 'nl', 'zh', 'zht', 'bg', 'pl', 'ro'];
 
 (async () => {
-  const nav = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium' });
+  const nav = await chromium.launch({ executablePath: process.env.TGO_CHROMIUM || '/opt/pw-browsers/chromium' });
   const pg = await (await nav.newContext({ serviceWorkers: 'block' })).newPage();
   await pg.route('**/vendor/supabase.js', r => r.abort());
   await pg.addInitScript(() => {

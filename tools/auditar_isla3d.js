@@ -56,7 +56,7 @@
 const fs = require('fs'), path = require('path'), cp = require('child_process');
 let chromium;
 try { chromium = require('playwright').chromium; } catch (e) {
-  try { chromium = require('/opt/node22/lib/node_modules/playwright').chromium; } catch (e2) { chromium = require('/opt/npm-tools/node_modules/playwright').chromium; }
+  try { chromium = require(process.env.TGO_PLAYWRIGHT || '/opt/node22/lib/node_modules/playwright').chromium; } catch (e2) { chromium = require('/opt/npm-tools/node_modules/playwright').chromium; }
 }
 const RAIZ = path.join(__dirname, '..');
 const PUERTO = process.argv[2] || '8766';

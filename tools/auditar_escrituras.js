@@ -32,7 +32,7 @@
  */
 'use strict';
 const fs = require('fs'), path = require('path');
-const { chromium } = require('/opt/node22/lib/node_modules/playwright');
+const { chromium } = require(process.env.TGO_PLAYWRIGHT || '/opt/node22/lib/node_modules/playwright');
 const PUERTO = process.argv[2] && process.argv[2][0] !== '-' ? process.argv[2] : '8777';
 const RAIZ = path.join(__dirname, '..');
 // las tablas: cada «const|let|var NOMBRE =» y «window.NOMBRE =» de index.html con nombre en mayúsculas (UI_TX se hace
@@ -88,7 +88,7 @@ if (process.argv.includes('--sin-navegador')) {
 
 (async () => {
   let fallos = sinNavegador();
-  const b = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium' });
+  const b = await chromium.launch({ executablePath: process.env.TGO_CHROMIUM || '/opt/pw-browsers/chromium' });
   try {
     const ctx = await b.newContext({ serviceWorkers: 'block' });
     await ctx.route('**/*', q => { const u = q.request().url(); return /^http:\/\/127\.0\.0\.1:\d+\//.test(u) || /^(data|blob):/.test(u) ? q.continue() : q.abort(); });

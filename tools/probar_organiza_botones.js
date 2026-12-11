@@ -58,7 +58,7 @@
  *
  *     node tools/probar_organiza_botones.js PUERTO      (con la app servida en ese puerto, como en tools/auditar.sh) */
 'use strict';
-const { chromium } = require('/opt/node22/lib/node_modules/playwright');
+const { chromium } = require(process.env.TGO_PLAYWRIGHT || '/opt/node22/lib/node_modules/playwright');
 const PUERTO = process.argv[2] || '8766';
 const ORIGEN = 'http://127.0.0.1:' + PUERTO;
 const APP = ORIGEN + '/index.html';
@@ -190,7 +190,7 @@ async function seccion(titulo, f) {
 }
 
 (async () => {
-  navegador = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium' });
+  navegador = await chromium.launch({ executablePath: process.env.TGO_CHROMIUM || '/opt/pw-browsers/chromium' });
 
   await seccion('1. «📍 Ver mapa» de una parada', async () => {
   for (const [ancho, alto, raton, tapa] of [[390, 844, false, true], [1280, 800, true, false]]) {

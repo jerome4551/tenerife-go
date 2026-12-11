@@ -28,7 +28,7 @@
  *     node tools/probar_guaguas.js [puerto]
  */
 'use strict';
-const { chromium } = require('/opt/node22/lib/node_modules/playwright');
+const { chromium } = require(process.env.TGO_PLAYWRIGHT || '/opt/node22/lib/node_modules/playwright');
 const fs = require('fs'), path = require('path');
 const PUERTO = process.argv[2] || '8766';
 const ORIGEN = 'http://127.0.0.1:' + PUERTO;
@@ -48,7 +48,7 @@ async function seccion(t, fn) {
 }
 
 (async () => {
-  const b = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium' });
+  const b = await chromium.launch({ executablePath: process.env.TGO_CHROMIUM || '/opt/pw-browsers/chromium' });
   async function abrir(op) {
     op = op || {};
     const ctx = await b.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, locale: 'es-ES',

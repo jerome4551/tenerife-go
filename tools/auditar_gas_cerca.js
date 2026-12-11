@@ -47,7 +47,7 @@
 
   Sale con 1 si algo falla.
 */
-const { chromium } = require('/opt/node22/lib/node_modules/playwright');
+const { chromium } = require(process.env.TGO_PLAYWRIGHT || '/opt/node22/lib/node_modules/playwright');
 const fs = require('fs');
 const os = require('os'), path = require('path'), { execFileSync } = require('child_process');
 const RAIZ = path.join(__dirname, '..');
@@ -118,7 +118,7 @@ function esperado(datos, places, pos, radio, comb) {
   return c.filter(x => x.precio <= c[2].precio).map(x => x.id);
 }
 (async () => {
-  const b = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium' });
+  const b = await chromium.launch({ executablePath: process.env.TGO_CHROMIUM || '/opt/pw-browsers/chromium' });
   const datos = JSON.parse(fs.readFileSync(S + '/pc_frescos.json'));
   let fallos = 0;
   const mal = t => { fallos++; console.log('  FALLO', t); };

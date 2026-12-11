@@ -17,7 +17,7 @@
  *     5 s, y el normal tambien cuando lo quita un error (antes se quedaba escondido en la pagina, en su idioma).
  *     node tools/probar_sin_teselas.js PUERTO      (con la app servida en ese puerto, como en tools/auditar.sh) */
 'use strict';
-const { chromium } = require('/opt/node22/lib/node_modules/playwright');
+const { chromium } = require(process.env.TGO_PLAYWRIGHT || '/opt/node22/lib/node_modules/playwright');
 const PUERTO = process.argv[2] || '8766';
 const APP = 'http://127.0.0.1:' + PUERTO + '/index.html';
 const PNG = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==', 'base64');
@@ -28,7 +28,7 @@ const ok = (c, txt, det) => {
 };
 
 (async () => {
-  const b = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium' });
+  const b = await chromium.launch({ executablePath: process.env.TGO_CHROMIUM || '/opt/pw-browsers/chromium' });
   const errores = [];
   /* modo: 'nada' (no llega ninguna), 'todas' (llegan), 'una-de-tres' (falla una de cada tres) */
   async function abrir(modo, lang) {

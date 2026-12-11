@@ -22,7 +22,7 @@
  *   3. y ningún error de página.
  * Lo de fuera del propio servidor no sale: se corta, como sin red. */
 'use strict';
-const { chromium } = require('/opt/node22/lib/node_modules/playwright');
+const { chromium } = require(process.env.TGO_PLAYWRIGHT || '/opt/node22/lib/node_modules/playwright');
 const PUERTO = process.argv[2];
 if (!PUERTO) { console.error('uso: node tools/probar_globo_idioma.js PUERTO'); process.exit(2); }
 const ORIGEN = 'http://127.0.0.1:' + PUERTO;

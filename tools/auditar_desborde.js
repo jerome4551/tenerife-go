@@ -26,7 +26,7 @@
  *     node tools/auditar_desborde.js [puerto]
  */
 'use strict';
-const { chromium, devices } = require('/opt/node22/lib/node_modules/playwright');
+const { chromium, devices } = require(process.env.TGO_PLAYWRIGHT || '/opt/node22/lib/node_modules/playwright');
 const fs = require('fs');
 const path = require('path');
 const IDIOMAS = ['es', 'en', 'fr', 'de', 'it', 'nl', 'zh', 'zht', 'bg', 'pl', 'ro'];
@@ -35,7 +35,7 @@ const MARGEN = 2;                        // px de tolerancia por redondeo
 
 (async () => {
   const puerto = process.argv[2] || '8777';
-  const b = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium' });
+  const b = await chromium.launch({ executablePath: process.env.TGO_CHROMIUM || '/opt/pw-browsers/chromium' });
   const p = await b.newPage({ viewport: { width: ANCHO, height: ALTO } });
   const errores = [];
   p.on('pageerror', e => errores.push(e.message));

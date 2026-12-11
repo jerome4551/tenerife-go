@@ -28,7 +28,7 @@
  *     node tools/auditar_sin_traducir.js [puerto] [--lista]
  */
 'use strict';
-const { chromium } = require('/opt/node22/lib/node_modules/playwright');
+const { chromium } = require(process.env.TGO_PLAYWRIGHT || '/opt/node22/lib/node_modules/playwright');
 const PUERTO = process.argv[2] && process.argv[2][0] !== '-' ? process.argv[2] : '8777';
 const LISTA = process.argv.indexOf('--lista') !== -1;
 
@@ -41,7 +41,7 @@ const TESELAS = (() => {
 })();
 
 (async () => {
-  const b = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium' });
+  const b = await chromium.launch({ executablePath: process.env.TGO_CHROMIUM || '/opt/pw-browsers/chromium' });
   if (!TESELAS) { console.log('no se encontro en index.html el servidor de las teselas de las calles (layers.streets)'); process.exitCode = 1; await b.close(); return; }
   let malos = 0;
   for (const red of ['con', 'sin']) malos += await mirar(b, red);
