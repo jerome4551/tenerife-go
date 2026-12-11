@@ -55,8 +55,9 @@ misma imagen (1458, 1468, 1722 y 2084). Tampoco van las del Taoro que `B3` cita 
 
 ## 2 · La Biblioteca Nacional
 
-- Cada registro, en `http://bdh-rd.bne.es/viewer.vm?id=<registro>&page=1`. Mirar que su ficha no diga otra licencia que
-  la de su aviso legal (`../fotos-autorizaciones/README.md`, 1.3).
+- Cada registro, en BNE Digital: la BDH se integró allí (los enlaces nuevos, en `../fotos-autorizaciones/README.md`,
+  1.3; el `http://bdh-rd.bne.es/viewer.vm?id=<registro>&page=1` de antes redirige). Mirar que su ficha no diga otra
+  licencia que la de su aviso legal (`../fotos-autorizaciones/README.md`, 1.3).
 - Bajar cada postal a la mayor resolución que dé el visor. En los dos juegos de postales, una fila por postal, y en cada
   una, que no lleve el nombre de un fotógrafo.
 - La 0000164552 no se baja: no pasa la regla.

@@ -107,18 +107,35 @@ preguntan quien dejó autorización por usarlas.»
 - **Quién**: su aviso legal autoriza a usar sus imágenes en dominio público, también con fines comerciales, con licencia
   CC BY 4.0 o equivalente, salvo que se diga expresamente otra cosa. Leído el 1-12-2026 y otra vez el 4-12-2026. Prueba:
   [`pruebas/BNE_licencia.md`](pruebas/BNE_licencia.md).
+- **Lo confirmó la BNE por correo** (Área de Colecciones Digitales, `bibliotecadigital@bne.es`), el 9-12-2026 a las
+  10:16 y el 11-12-2026 a las 13:40 (hora de Canarias). Prueba:
+  [`pruebas/2026-12-11_BNE_correos.md`](pruebas/2026-12-11_BNE_correos.md).
+  - **La Biblioteca Digital Hispánica ya no existe**: se integró en **BNE Digital** (`bnedigital.bne.es`), con
+    identificadores y enlaces nuevos (9-12). Las imágenes se bajan desde el visor de BNE Digital, en su pestaña de
+    descarga.
+  - **Las condiciones** (11-12, citando las suyas): las imágenes de dominio público de BNE Digital van con licencia CC
+    BY 4.0 o equivalente; «El uso de dichas imágenes es gratuito y no requiere autorización previa (independientemente
+    de si es uso público no comercial, comercial o académico)», citando la procedencia como «Imágenes procedentes de los
+    fondos de la Biblioteca Nacional de España».
+  - **El «Prohibida la reproducción»** impreso en las postales de 1905: «Es una leyenda impresa en el documento. Priman
+    las condiciones de uso generales de las imágenes de BNE Digital» (11-12).
+  - **La marca «© Biblioteca Nacional de España»** que pone el visor: puede quedar fuera del recorte, porque la licencia
+    permite «remezclar, transformar y construir a partir del material»; el requisito es citar la procedencia (11-12).
 - **El crédito**: «Imágenes procedentes de los fondos de la Biblioteca Nacional de España».
-- **Qué se baja**, de la Biblioteca Digital Hispánica (no de Europeana, que muestra otra licencia):
+- **Qué se baja**, de BNE Digital (antes, la Biblioteca Digital Hispánica; no de Europeana, que muestra otra licencia).
+  Los enlaces nuevos son los que dio la BNE el 9-12; los registros, los de la BDH:
 
   | Registro | Título | Fecha | Autor o editor | ¿Pasa la regla? |
   |---|---|---|---|---|
-  | [0000160606](http://bdh-rd.bne.es/viewer.vm?id=0000160606&page=1) | La Laguna (Tenerife): Paseo Alonso del Castillo | 1905 | sin autor; editor: Librería de Sucesor M. Curbelo | sí (postal sin autor) |
-  | [0000160551](http://bdh-rd.bne.es/viewer.vm?id=0000160551&page=1) | [Tenerife] | 1905 | sin autor; editor: Nobrega's English Bazar (juego de postales) | sí, si ninguna postal lleva otro autor |
-  | [0000160559](http://bdh-rd.bne.es/viewer.vm?id=0000160559&page=1) | [Vistas Santa Cruz de Tenerife y La Laguna] | 1905 | sin autor; editor: Centro de Propaganda y Fomento del Turismo (juego de postales) | sí, si ninguna postal lleva otro autor |
-  | [0000160557](http://bdh-rd.bne.es/viewer.vm?id=0000160557&page=1) | La Laguna de Tenerife | 1905 | «Fot. Rivero»: José González Rivero (1886–1933) | sí |
+  | [0000160606](https://bnedigital.bne.es/bd/card?id=375e0dab-6198-4ce2-936b-d692d78b343b) | La Laguna (Tenerife): Paseo Alonso del Castillo | 1905 | sin autor; editor: Librería de Sucesor M. Curbelo | sí (postal sin autor) |
+  | [0000160551](https://bnedigital.bne.es/bd/card?id=9fbade94-67a9-416b-9534-b84f4a19264d) | [Tenerife] | 1905 | sin autor; editor: Nobrega's English Bazar (juego de postales) | sí: ninguna de las 46 postales lleva otro autor (miradas una a una el 11-12-2026) |
+  | [0000160559](https://bnedigital.bne.es/bd/card?id=3954a20e-81ad-4a38-9d61-b32aa7b50f94) | [Vistas Santa Cruz de Tenerife y La Laguna] | 1905 | sin autor; editor: Centro de Propaganda y Fomento del Turismo (juego de postales) | sí: ninguna de las 8 postales lleva otro autor (miradas una a una el 11-12-2026) |
+  | [0000160557](https://bnedigital.bne.es/bd/card?id=3b96b2af-0aab-43ca-91bb-020c51321979) | La Laguna de Tenerife | 1905 | «Fot. Rivero»: José González Rivero (1886–1933) | sí |
   | [0000164552](http://bdh-rd.bne.es/viewer.vm?id=0000164552&page=1) | [Vistas de Santa Cruz de Tenerife] | 1920–1945 | Patronato Nacional del Turismo; dentro, «Foto Baena» y «JG» | **no**: no se baja |
 
-  Al bajar cada una, se mira que su ficha en la BDH no diga otra licencia.
+  Al bajar cada una, se mira que su ficha en BNE Digital no diga otra licencia. En las cuatro, su apartado «Derechos»
+  dice: «Obra en dominio público. CC BY 4.0 o equivalente. Atribución a la Biblioteca Nacional de España.» (leído el
+  11-12-2026).
 
 ## 2 · Pedidas, sin autorización todavía: no se baja nada
 
@@ -158,6 +175,7 @@ mapa de Tenerife»).
 | [`pruebas/2026-12-03_CNIG_credito-MTN25-historico.png`](pruebas/2026-12-03_CNIG_credito-MTN25-historico.png) | El crédito del MTN25 histórico | Adjunto del correo de las 13:12 |
 | [`pruebas/BVPB_licencia.md`](pruebas/BVPB_licencia.md) | La licencia de las copias de la BVPB | Sus fichas, leídas el 1-12-2026 |
 | [`pruebas/BNE_licencia.md`](pruebas/BNE_licencia.md) | La licencia de la Biblioteca Nacional | Su aviso legal, leído el 1-12-2026 y el 4-12-2026 |
+| [`pruebas/2026-12-11_BNE_correos.md`](pruebas/2026-12-11_BNE_correos.md) | La BNE: BNE Digital en lugar de la BDH y sus enlaces nuevos; uso gratis y sin autorización previa citando la procedencia; el «Prohibida la reproducción» de 1905; la marca del visor fuera del recorte | El hilo del 4-12 al 11-12-2026, en `tenerife.go.app@gmail.com` |
 
 ## 5 · Registro
 
@@ -165,3 +183,6 @@ mapa de Tenerife»).
   `fotos-autorizaciones`; a `main` va cuando Jerome diga «sube».
 - **4-12-2026, tarde**: el trabajo por bloques del puzzle «Antes y ahora», que baja y prepara las fotos de estas fuentes,
   en [`../antes-y-ahora/README.md`](../antes-y-ahora/README.md).
+- **11-12-2026**: la BNE, con la prueba de sus correos del 9-12 y del 11-12 (1.3): BNE Digital en lugar de la Biblioteca
+  Digital Hispánica, con los enlaces nuevos; lo que dijo del «Prohibida la reproducción» y de su marca. Ese día se
+  bajaron y prepararon las 57 postales de sus cuatro registros (`../antes-y-ahora/entregas/B0/`).
