@@ -289,10 +289,53 @@ for (const l of conR) {
       malR.push(l.id + ': ' + x.desde + '-' + x.hasta + ' son ' + claves[x.desde] + '-' + claves[x.hasta] + ', y dice ' + JSON.stringify(x.claves));
     if (typeof x.fuente !== 'string' || x.fuente.indexOf('titsa.com, línea ' + l.numero + ' (') !== 0 || !/«[^»]{20,}»/.test(x.fuente))
       malR.push(l.id + ': sin su cita de la web de TITSA');
+    /* Nota 127: una nota que en la web es solo de los laborables lleva dias:"laborables" (y la app la aplica solo esos
+       dias); no hay otro valor, y su cita tiene que ser de las notas de los laborables y de ninguna otra tabla (la de
+       «notas de laborables y de sábados, domingos y festivos» vale todos los dias). */
+    const seccion = typeof x.fuente === 'string' ? (x.fuente.match(/\), ([^:«]*):/) || [, ''])[1] : '';
+    if (x.dias !== undefined && (x.dias !== 'laborables' || !/ de laborables$/.test(seccion) || /sábados|domingos|festivos/.test(seccion)))
+      malR.push(l.id + ': dias ' + JSON.stringify(x.dias) + ' sin su cita de las notas de los laborables (' + seccion + ')');
   }
 }
 ok('9 · donde no recoge o no deja', malR.length === 0,
-   malR.length ? malR.slice(0, 4).join(' | ') : conR.length + ' lineas, ' + tramosR + ' tramos: en su recorrido, en su sentido y con su cita');
+   malR.length ? malR.slice(0, 4).join(' | ') : conR.length + ' lineas, ' + tramosR + ' tramos: en su recorrido, en su sentido y con su cita'
+   + ' (' + LINES.reduce((n, l) => n + (l.restricciones || []).filter(x => x.dias === 'laborables').length, 0) + ' solo los laborables)');
+
+/* 10 · las paradas por las que no pasa (nota 127, 11 de diciembre de 2026): de las lineas de frecuencia, por sentido,
+   los tramos de su recorrido por los que no pasa ni la mitad de sus guaguas, del GTFS de TITSA (tools/gtfs_horarios.py,
+   --rehacer-no-pasa). Cada tramo: sentido 1 o -1 (en una circular, solo 1), desde y hasta dentro del recorrido y en
+   su sentido, las paradas de sus claves, y sin pisarse con otro del mismo sentido. Solo en las de frecuencia: las de
+   pocas salidas llevan su horario. Y con la forma que lee el robot (un tramo por linea, como lo escribe). */
+const esFrecuencia = f => /(\d+(?:[.,]\d+)?)\s*h\b/i.test(f || '') || /\d+\s*min/i.test(f || '');
+const malNP = [];
+let tramosNP = 0, lineasNP = 0;
+for (const l of LINES) {
+  if (l.noPasa === undefined) continue;
+  lineasNP++;
+  if (!Array.isArray(l.noPasa) || !l.noPasa.length) { malNP.push(l.id + ': noPasa vacio o no es una lista'); continue; }
+  if (!esFrecuencia(l.frecuencia)) malNP.push(l.id + ': noPasa en una linea que no es de frecuencia («' + l.frecuencia + '»)');
+  const claves = (l.paradas || []).map(p => (typeof p === 'string' ? p : p.stopId));
+  const n = claves.length, circular = n >= 4 && claves[0] === claves[n - 1];
+  const usados = { '1': new Set(), '-1': new Set() };
+  for (const x of l.noPasa) {
+    tramosNP++;
+    const bien = (x.sentido === 1 || (x.sentido === -1 && !circular)) && Number.isInteger(x.desde) && Number.isInteger(x.hasta)
+      && x.desde >= 0 && x.hasta >= 0 && x.desde < n && x.hasta < n && (x.hasta - x.desde) * x.sentido >= 0
+      && Object.keys(x).sort().join(',') === 'claves,desde,hasta,sentido';
+    if (!bien) { malNP.push(l.id + ': ' + JSON.stringify(x).slice(0, 120)); continue; }
+    if (!Array.isArray(x.claves) || claves[x.desde] !== x.claves[0] || claves[x.hasta] !== x.claves[1])
+      malNP.push(l.id + ': ' + x.desde + '-' + x.hasta + ' son ' + claves[x.desde] + '-' + claves[x.hasta] + ', y dice ' + JSON.stringify(x.claves));
+    for (let i = Math.min(x.desde, x.hasta); i <= Math.max(x.desde, x.hasta); i++) {
+      if (usados[String(x.sentido)].has(i)) malNP.push(l.id + ': la parada ' + i + ' esta en dos tramos del sentido ' + x.sentido);
+      usados[String(x.sentido)].add(i);
+    }
+  }
+}
+// la forma que lee el robot: «noPasa:[», un tramo por linea con sus cuatro campos en este orden, y «],»
+const formaNP = (src.match(/\bnoPasa:\[\n(?: {6}\{ sentido:-?1, desde:\d+, hasta:\d+, claves:\["[^"]+","[^"]+"\] \},\n)+ {4}\],/g) || []).length;
+if (formaNP !== lineasNP) malNP.push('con la forma que lee el robot, ' + formaNP + ' de ' + lineasNP + ' noPasa');
+ok('10 · donde no pasa', malNP.length === 0,
+   malNP.length ? malNP.slice(0, 4).join(' | ') : lineasNP + ' lineas de frecuencia, ' + tramosNP + ' tramos: en su recorrido, en su sentido y sin pisarse');
 
 // resumen
 console.log('\n  lineas %d · paradas %d%s',

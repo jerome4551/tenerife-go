@@ -26,6 +26,11 @@
  *   · las frecuencias del panel, del horario de TITSA que rehace el robot (sección 14);
  *   · las otras 106 líneas, leídas en la web de TITSA: donde no recogen o no dejan, 17 líneas (sección 13);
  *   · la directa que se queda fuera solo por la espera y llega poco después: «Alternativa directa» (sección 14).
+ * Y lo que decidió Jerome de la 125 (nota 127, 11 de diciembre de 2026: «Si a las 3 arréglalo»):
+ *   · las notas de TITSA que son solo de los laborables, solo los laborables (secciones 13 y 15);
+ *   · las paradas por las que una línea de frecuencia no pasa en un sentido (noPasa, del GTFS): ni subir ni bajar
+ *     allí, y la parada de al lado que sí (secciones 13 y 15);
+ *   · la directa que se queda fuera por la espera y llega antes que el transbordo, como plan (sección 15).
  *
  * QUE MIRA: eso, sección a sección, en los once idiomas donde hay texto, y que no haya errores de página.
  *
@@ -63,12 +68,13 @@ async function seccion(t, fn) {
     if (op.sinTitsa) await p.route('**/datos/titsa.js', r => r.abort());
     // el horario de TITSA (nota 122): solo en la sección 12; las demás, sin él, como sin conexión (lo de antes)
     if (!op.conHorarios) await p.route('**/datos/titsa-horarios.json', r => r.abort());
-    else if (op.horariosTarde || op.horariosMas) await p.route('**/datos/titsa-horarios.json', async r => {
+    else if (op.horariosTarde || op.horariosMas || op.horariosSin) await p.route('**/datos/titsa-horarios.json', async r => {
       if (op.horariosTarde) await new Promise(x => setTimeout(x, op.horariosTarde));
-      if (!op.horariosMas) return r.continue();
-      // nota 125: el fichero de verdad con algo mas («frecuencias»)
+      if (!op.horariosMas && !op.horariosSin) return r.continue();
+      // nota 125: el fichero de verdad con algo mas («frecuencias»); nota 127: o con algo menos («no_pasa»)
       const resp = await r.fetch(), h = JSON.parse(await resp.text());
-      Object.assign(h, op.horariosMas);
+      Object.assign(h, op.horariosMas || {});
+      for (const k of op.horariosSin || []) delete h[k];
       await r.fulfill({ response: resp, body: JSON.stringify(h) });
     });
     await p.addInitScript(() => { try { localStorage.setItem('tenerife.tour.seen', '99'); localStorage.setItem('tenerife.welcome.seen', '1');
@@ -221,7 +227,9 @@ async function seccion(t, fn) {
   await seccion('4. A→B en guagua: dónde subir y dónde bajar', async () => {
     const r = await p.evaluate(async L => {
       const mal = [], casos = [];
-      const pares = [['ciudad-puerto-cruz', 'ciudad-laguna']];
+      /* el directo: del Puerto de la Cruz a La Orotava (la 363). Hasta la nota 127 era del Puerto a La Laguna, con la
+         100, que en el GTFS de TITSA no para en La Laguna en 9 de cada 10 viajes: ahora no se ofrece alli (noPasa) */
+      const pares = [['ciudad-puerto-cruz', 'ciudad-orotava']];
       const ciudades = places.filter(q => /^ciudad-/.test(q.id));
       fuera: for (const A of ciudades) for (const B of ciudades) {
         if (A === B || haversineKm(A.lat, A.lng, B.lat, B.lng) < 10) continue;
@@ -879,25 +887,40 @@ async function seccion(t, fn) {
         if (!bien) mal('datos', l.id + ': un tramo mal puesto', x);
       }
       // a2) todos los pares de paradas de esas líneas: el tramo se puede hacer si y solo si ninguna restricción lo impide
-      //     (la cuenta de aquí, con los datos; la de la app, busTramoHasta y busTramoDesde)
+      //     (la cuenta de aquí, con los datos; la de la app, busTramoHasta y busTramoDesde). Nota 127: ni las paradas
+      //     por las que no pasa (noPasa, del GTFS: esta página va sin el fichero), y las notas de los laborables, solo
+      //     los laborables: un miércoles y un sábado, con el día puesto a mano
       const dentro = (x, k) => k >= Math.min(x.desde, x.hasta) && k <= Math.max(x.desde, x.hasta);
-      const impide = (l, i, j) => l.restricciones.some(x => x.sentido === (j > i ? 1 : -1) && ((x.no === 'subir' && dentro(x, i)) || (x.no === 'bajar' && dentro(x, j))));
-      let pares = 0, quitados = 0;
+      const noPasa = (l, k, s) => (l.noPasa || []).some(x => x.sentido === s && dentro(x, k));
+      const impide = (l, i, j, lab) => {
+        const s = j > i ? 1 : -1;
+        return noPasa(l, i, s) || noPasa(l, j, s)
+          || l.restricciones.some(x => x.sentido === s && (lab || x.dias !== 'laborables') && ((x.no === 'subir' && dentro(x, i)) || (x.no === 'bajar' && dentro(x, j))));
+      };
+      const fc = window.fechaCanaria;
+      out.casos.pares = {};
       const malos = [];
-      for (const l of conR) {
-        if (busEsCircular(l)) { mal('datos', l.id + ' es circular: esta cuenta no vale para ella', l.id); continue; }
-        const n = l.paradas.length;
-        for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) {
-          if (i === j) continue;
-          pares++;
-          const no = impide(l, i, j);
-          if (no) quitados++;
-          const h = busTramoHasta(l, i, [j], false), d = busTramoDesde(l, [i], j, false);
-          if (!!h === no || !!d === no || (h && h.idx !== j) || (d && d.idx !== i)) malos.push({ l: l.id, i, j, no, h, d });
+      for (const [nombre, dia, lab] of [['miércoles', { iso: '2026-12-16', dia: 3 }, true], ['sábado', { iso: '2026-12-19', dia: 6 }, false]]) {
+        window.fechaCanaria = () => dia;
+        _busSinDia = false;
+        let pares = 0, quitados = 0;
+        for (const l of conR) {
+          if (busEsCircular(l)) { mal('datos', l.id + ' es circular: esta cuenta no vale para ella', l.id); continue; }
+          const n = l.paradas.length;
+          for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) {
+            if (i === j) continue;
+            pares++;
+            const no = impide(l, i, j, lab);
+            if (no) quitados++;
+            const h = busTramoHasta(l, i, [j], false), d = busTramoDesde(l, [i], j, false);
+            if (!!h === no || !!d === no || (h && h.idx !== j) || (d && d.idx !== i)) malos.push({ dia: nombre, l: l.id, i, j, no, h, d });
+          }
         }
+        out.casos.pares[nombre] = { pares, quitados };
       }
-      out.casos.pares = { pares, quitados };
-      if (malos.length || !quitados) mal('tramos', 'los tramos que se pueden hacer', malos.slice(0, 5));
+      window.fechaCanaria = fc;
+      const pm = out.casos.pares;
+      if (malos.length || !pm['miércoles'].quitados || !(pm['sábado'].quitados < pm['miércoles'].quitados)) mal('tramos', 'los tramos que se pueden hacer', malos.slice(0, 5));
       // a3) de Aguamansa al Puerto de la Cruz, en A→B y en «Organice su día» (lo de la pregunta 2 de la nota 122: «Hoy la
       //     tarjeta ofrecería subir en Aguamansa a la 348 de las 16:52 hacia el Puerto, y no paran»): sin sus
       //     restricciones se sube a la 348 de Aguamansa para abajo; con ellas, no
@@ -949,8 +972,10 @@ async function seccion(t, fn) {
     }, IDIOMAS);
     const de = (...k) => r.mal.filter(x => k.some(c => x.startsWith(c + ': ')));
     ok(de('datos').length === 0, 'las líneas con notas de TITSA (' + (r.casos.lineas || []).join(', ') + '): cada tramo, con su sentido, sus paradas y su cita', de('datos'));
-    ok(de('tramos').length === 0 && !!r.casos.pares && r.casos.pares.quitados > 0,
-      'todos los pares de paradas de esas líneas (' + (r.casos.pares ? r.casos.pares.pares + ', ' + r.casos.pares.quitados + ' quitados' : '-') + '): no se sube ni se baja donde TITSA dice que no, y lo demás se puede', de('tramos'));
+    const pm = r.casos.pares || {}, cuenta = d => pm[d] ? pm[d].pares + ', ' + pm[d].quitados + ' quitados el ' + d : '-';
+    ok(de('tramos').length === 0 && !!pm['miércoles'] && pm['miércoles'].quitados > 0,
+      'todos los pares de paradas de esas líneas (' + cuenta('miércoles') + '; ' + cuenta('sábado') + '): no se sube ni se baja donde TITSA dice que no, '
+      + 'las notas de los laborables solo los laborables, ni donde la línea no pasa (noPasa); y lo demás se puede', de('tramos'));
     ok(de('aguamansa').length === 0, 'de Aguamansa al Puerto de la Cruz: sin las restricciones, A→B y «Organice su día» subían a la 348 en Aguamansa; con ellas, no', de('aguamansa').length ? de('aguamansa') : r.casos.aguamansa);
     ok(de('titulo').length === 0, 'la tarjeta sin guagua dice «Sin guagua» en los once idiomas (' + Object.values(r.casos.titulos || {}).join(' · ') + ')', de('titulo'));
   });
@@ -1130,6 +1155,246 @@ async function seccion(t, fn) {
       return o;
     });
     ok(!sinF.cargado && sinF.f === '🕐 ' + sinF.suya, 'sin el fichero, la de datos/titsa.js', sinF);
+  });
+
+  /* Nota 127 (lo que decidió Jerome de la 125, el 11 de diciembre de 2026: «Si a las 3 arréglalo»). a) Las notas de
+     TITSA de los laborables, solo los laborables (busDiaLaborable; los festivos, del fichero, en sus fechas): la 108,
+     que los laborables no recoge del Intercambiador de La Laguna al de Santa Cruz, un miércoles no, un sábado sí, un
+     festivo del fichero sí, y en «Organice su día» (sin día) no. b) Las paradas por las que una línea de frecuencia no
+     pasa (noPasa, del GTFS de TITSA): la 102 y la 108 hacia el Puerto y hacia Icod no pasan por Meridiano, y la 103 no
+     llega a Santa Cruz; en las fechas del fichero, su «no_pasa»; y paradasPorLinea da también la parada de al lado
+     que sí. c) La directa que se queda fuera por la espera y llega antes que el transbordo: el plan es ella, y el
+     transbordo va debajo, en los once idiomas. */
+  await seccion('15. Los laborables, las paradas por las que no pasa y la directa que llega antes', async () => {
+    const H = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'datos', 'titsa-horarios.json'), 'utf8'));
+    const enFechas = dow => {   // el primer dia de la semana dow (0, domingo) dentro de las fechas del fichero, sin el primero
+      const n = Math.round((Date.parse(H.hasta) - Date.parse(H.desde)) / 864e5);
+      for (let k = 1; k <= n; k++) {
+        const d = new Date(Date.parse(H.desde + 'T12:00:00Z') + k * 864e5);
+        if (d.getUTCDay() === dow) return d.toISOString().slice(0, 10);
+      }
+      return null;
+    };
+    const MIE = enFechas(3), SAB = enFechas(6), LUN = enFechas(1);
+    const ANTES = new Date(Date.parse(H.desde + 'T12:00:00Z') - 864e5);
+    const ANT = { iso: ANTES.toISOString().slice(0, 10), dia: ANTES.getUTCDay() };
+    ok(!!(MIE && SAB && LUN), 'un miércoles, un sábado y un lunes en las fechas de datos/titsa-horarios.json: ' + [MIE, SAB, LUN].join(', '), [H.desde, H.hasta]);
+    if (!(MIE && SAB && LUN)) return;
+    // a) y b) en la página sin el fichero (las notas de datos/titsa.js y el noPasa de datos/titsa.js)
+    const r = await p.evaluate(async ([MIE, SAB]) => {
+      const out = { mal: [], casos: {} };
+      const mal = (clave, que, det) => out.mal.push(clave + ': ' + que + (det !== undefined ? ' — ' + JSON.stringify(det).slice(0, 400) : ''));
+      const lin = id => TITSA_LINES.find(l => l.id === id);
+      const fc = window.fechaCanaria;
+      // a0) las siete notas de los laborables
+      const lab = [];
+      for (const l of TITSA_LINES) for (const x of (l.restricciones || [])) if (x.dias !== undefined) lab.push({ l: l.numero, s: x.sentido, no: x.no, t: x.desde + '-' + x.hasta, cita: / de laborables[ :]/.test(x.fuente), dias: x.dias });
+      out.casos.laborables = lab.map(x => x.l + ' ' + x.s + ' ' + x.no + ' ' + x.t).sort();
+      if (lab.length !== 7 || lab.some(x => x.dias !== 'laborables' || !x.cita)
+          || JSON.stringify(lab.map(x => x.l).sort()) !== JSON.stringify(['100', '100', '100', '102', '102', '103', '108']))
+        mal('laborables', 'las siete notas de los laborables (la 100, tres; la 102, dos; la 103 y la 108)', lab);
+      // a1) busDiaLaborable, sin el fichero: de lunes a viernes, si
+      const dias = { mie: { iso: MIE, dia: 3 }, sab: { iso: SAB, dia: 6 }, dom: { iso: '2026-12-20', dia: 0 }, lun: { iso: '2026-12-14', dia: 1 } };
+      const vale = {};
+      for (const [k, d] of Object.entries(dias)) { window.fechaCanaria = () => d; vale[k] = busDiaLaborable(); }
+      out.casos.vale = vale;
+      if (!vale.mie || vale.sab || vale.dom || !vale.lun) mal('laborables', 'busDiaLaborable: de lunes a viernes, sí; sábado y domingo, no', vale);
+      // a2) la 108, del Intercambiador de La Laguna (25) al de Santa Cruz (34): la (6) de los laborables no la deja subir
+      const L108 = lin('bus-108'), P = L108.paradas;
+      const sola = i => [{ stop: P[i], lines: [{ line: L108, stopIndex: i }], walkKm: 0, rectaKm: 0 }];
+      const plan108 = (d, op) => { window.fechaCanaria = () => d; const pl = findBestBusPlan(sola(25), sola(34), op); return !!(pl.direct && pl.direct.line === L108); };
+      const c108 = { mie: plan108(dias.mie), sab: plan108(dias.sab), dom: plan108(dias.dom), sabSinDia: plan108(dias.sab, { cualquierHora: true }) };
+      window.fechaCanaria = () => dias.sab; _busSinDia = false;
+      c108.tramoSab = !!busTramoHasta(L108, 25, [34], false);
+      window.fechaCanaria = () => dias.mie;
+      c108.tramoMie = !!busTramoHasta(L108, 25, [34], false);
+      out.casos.l108 = c108;
+      if (P[25].stopId !== '2625' || P[34].stopId !== '2418' || c108.mie || !c108.sab || !c108.dom || c108.sabSinDia || !c108.tramoSab || c108.tramoMie)
+        mal('laborables', 'la 108 de La Laguna a Santa Cruz: el miércoles no; el sábado y el domingo, sí; en «Organice su día», no', c108);
+      window.fechaCanaria = () => dias.mie;
+      // b1) noPasa, de datos/titsa.js (sin el fichero): la 102 al Puerto (-1) no pasa por Meridiano (30); a Santa Cruz, sí
+      const L102 = lin('bus-102'), L103 = lin('bus-103');
+      const b1 = { m102vuelta: busNoPasa(L102, 30, -1), m102ida: busNoPasa(L102, 30, 1), m108vuelta: busNoPasa(L108, 33, -1), m108ida: busNoPasa(L108, 33, 1),
+        sc103: [4, 5, 6].map(i => busNoPasa(L103, i, 1) && busNoPasa(L103, i, -1)), puerto103: [0, 1, 2, 3].map(i => busNoPasa(L103, i, 1) || busNoPasa(L103, i, -1)) };
+      out.casos.noPasa = b1;
+      if (L102.paradas[30].stopId !== '9413' || L108.paradas[33].stopId !== '9413' || !b1.m102vuelta || b1.m102ida || !b1.m108vuelta || b1.m108ida
+          || b1.sc103.some(x => !x) || b1.puerto103.some(x => x))
+        mal('noPasa', 'la 102 y la 108 no pasan por Meridiano hacia el Puerto o Icod, y sí hacia Santa Cruz; la 103, ni por Fray Luis, ni por Meridiano ni por el Intercambiador de Santa Cruz', b1);
+      // b2) paradasPorLinea en Meridiano: la 102, con su parada mas cercana (Meridiano) y la de al lado por la que si pasa hacia el Puerto
+      const M = L102.paradas[30];
+      const en = paradasPorLinea(M.lat, M.lng);
+      const de102 = en.flatMap(e => e.lines.filter(x => x.line === L102).map(x => ({ i: x.stopIndex, km: Math.round(e.walkKm * 1000) })));
+      // una línea sale más de una vez solo si su parada más cercana es de las que no pasa en algún sentido
+      const vistasL = new Map();
+      en.forEach((e, k) => new Set(e.lines.map(x => x.line)).forEach(l => { if (!vistasL.has(l)) vistasL.set(l, []); vistasL.get(l).push(k); }));
+      const repetidas = [...vistasL.entries()].filter(([l, ks]) => ks.length > 1 && !(busEsCircular(l) ? [1] : [1, -1])
+        .some(s => en[ks[0]].lines.filter(x => x.line === l).every(x => busNoPasa(l, x.stopIndex, s)))).map(([l]) => l.numero);
+      out.casos.meridiano = { de102, repetidas, masDeUna: [...vistasL.values()].filter(ks => ks.length > 1).length };
+      if (de102.length !== 2 || de102[0].i !== 30 || busNoPasa(L102, de102[1].i, -1) || repetidas.length)
+        mal('noPasa', 'paradasPorLinea en Meridiano: la 102 en Meridiano y en la más cercana por la que sí pasa hacia el Puerto; las líneas sin paradas que no pasan, una vez', out.casos.meridiano);
+      // b3) de Meridiano al Puerto de la Cruz, y del Puerto al Intercambiador de Santa Cruz, en «Organice su día»: sin el
+      //     noPasa, la 103, que sube en Meridiano y llega a Santa Cruz; con él, ni la 102, ni la 108 ni la 103 suben en
+      //     Meridiano, y la 103 no llega a Santa Cruz
+      const Pto = L102.paradas[0], ISC = L103.paradas[6];
+      const subeEn = (pl, ids) => [pl.direct, pl.transfer].filter(Boolean).flatMap(b => b.type === 'transfer'
+        ? [[b.line1, b.boardStop], [b.line2, b.transferStop]] : [[b.line, b.boardStop]]).filter(([l]) => ids.includes(l.id)).map(([l, st]) => l.numero + '@' + st.stopId);
+      const usa = (pl, id) => [pl.direct, pl.transfer].filter(Boolean).some(b => b.line === lin(id) || b.line1 === lin(id) || b.line2 === lin(id));
+      const planes = () => ({
+        meridiano: subeEn(findBestBusPlan(paradasPorLinea(M.lat, M.lng), paradasPorLinea(Pto.lat, Pto.lng), { cualquierHora: true }), ['bus-102', 'bus-108', 'bus-103']),
+        sc103: usa(findBestBusPlan(paradasPorLinea(Pto.lat, Pto.lng), paradasPorLinea(ISC.lat, ISC.lng), { cualquierHora: true }), 'bus-103') });
+      const con = planes();
+      const guardadas = ['bus-102', 'bus-108', 'bus-103'].map(id => [lin(id), lin(id).noPasa]);
+      guardadas.forEach(([l]) => { l.noPasa = undefined; });
+      const sin = planes();
+      guardadas.forEach(([l, np]) => { l.noPasa = np; });
+      out.casos.planes = { con, sin };
+      if (con.meridiano.some(x => x.endsWith('@9413')) || con.sc103 || !sin.meridiano.includes('103@9413') || !sin.sc103)
+        mal('noPasa', 'de Meridiano al Puerto, y del Puerto al Intercambiador de Santa Cruz: sin el noPasa, la 103 en Meridiano y hasta Santa Cruz; con él, no', out.casos.planes);
+      window.fechaCanaria = fc;
+      return out;
+    }, [MIE, SAB]);
+    const de = (...k) => r.mal.filter(x => k.some(c => x.startsWith(c + ': ')));
+    ok(de('laborables').length === 0, 'las siete notas de los laborables (' + (r.casos.laborables || []).join(', ') + '), solo los laborables: la 108 de La Laguna a Santa Cruz, el miércoles no y el sábado y el domingo sí; sin día («Organice su día»), no',
+      de('laborables').length ? de('laborables') : r.casos.l108);
+    ok(de('noPasa').length === 0, 'donde no pasa (noPasa de datos/titsa.js, sin el fichero): Meridiano hacia el Puerto y hacia Icod, la 103 en Santa Cruz; la parada de al lado; y los planes, con y sin él',
+      de('noPasa').length ? de('noPasa') : r.casos.planes);
+
+    // a) y b) con el fichero: sus festivos y su «no_pasa», en sus fechas; fuera de ellas, lo de datos/titsa.js
+    const { ctx: c7, p: q } = await abrir({ nombre: 'laborables-y-no-pasa', conHorarios: true,
+      horariosMas: { festivos: [LUN], no_pasa: { 'bus-102': { '-1': [[29, 29]] } } } });
+    const f = await q.evaluate(async ([MIE, LUN, ANT]) => {
+      const out = {};
+      const lin = id => TITSA_LINES.find(l => l.id === id);
+      await horariosCargar();
+      const L102 = lin('bus-102'), L103 = lin('bus-103');
+      const ver = () => ({ lab: busDiaLaborable(), m30: busNoPasa(L102, 30, -1), m29: busNoPasa(L102, 29, -1), sc103: busNoPasa(L103, 5, 1) });
+      window.fechaCanaria = () => ({ iso: MIE, dia: 3 }); out.mie = ver();
+      window.fechaCanaria = () => ({ iso: LUN, dia: 1 }); out.lun = ver();
+      window.fechaCanaria = () => ANT; out.antes = ver();
+      out.festivos = TITSA_HORARIOS.festivos;
+      return out;
+    }, [MIE, LUN, ANT]);
+    await c7.close();
+    const laborableAntes = f.antes && ANT.dia >= 1 && ANT.dia <= 5;
+    ok(f.mie && f.mie.lab === true && f.lun.lab === false && f.antes.lab === laborableAntes,
+      'con el fichero: el lunes ' + LUN + ', en sus «festivos», no es laborable; el miércoles, sí; antes de sus fechas, su «festivos» no cuenta', f);
+    ok(f.mie && f.mie.m30 === false && f.mie.m29 === true && f.mie.sc103 === false && f.antes.m30 === true && f.antes.m29 === false && f.antes.sc103 === true,
+      'con el fichero, en sus fechas, su «no_pasa» (la 102, solo en la 29; la 103, en ninguna); fuera de ellas, el noPasa de datos/titsa.js', f);
+    const { ctx: c8, p: q8 } = await abrir({ nombre: 'sin-no-pasa', conHorarios: true, horariosSin: ['no_pasa'] });
+    const g = await q8.evaluate(async MIE => {
+      await horariosCargar();
+      window.fechaCanaria = () => ({ iso: MIE, dia: 3 });
+      return { tiene: 'no_pasa' in TITSA_HORARIOS, m30: busNoPasa(TITSA_LINES.find(l => l.id === 'bus-102'), 30, -1) };
+    }, MIE);
+    await c8.close();
+    ok(g.tiene === false && g.m30 === true, 'con un fichero sin «no_pasa» (como el de antes del robot), en sus fechas: el noPasa de datos/titsa.js', g);
+
+    // c) la directa que llega antes que el transbordo, con el horario de TITSA (como la medida de la nota 125)
+    const { ctx: c9, p: q9 } = await abrir({ nombre: 'directa-antes', conHorarios: true });
+    const d = await q9.evaluate(async ([MIE, L]) => {
+      const out = { mal: [], casos: [] };
+      const mal = (clave, que, det) => out.mal.push(clave + ': ' + que + (det !== undefined ? ' — ' + JSON.stringify(det).slice(0, 500) : ''));
+      const espera = ms => new Promise(r => setTimeout(r, ms));
+      await horariosCargar();
+      window.fechaCanaria = () => ({ iso: MIE, dia: 3 });
+      const lin = id => TITSA_LINES.find(l => l.id === id);
+      const paradas = st => paradasConHorario(st.lat, st.lng, paradasPorLinea(st.lat, st.lng), horariosHoy());
+      /* los casos de la nota 125 en que la directa de fuera llegaba antes que el transbordo (9 de sus 21, con el fichero de
+         entonces); y si con el de hoy ninguno, se buscan como en su medida (medir_alternativa.js): de la primera parada a
+         la ultima de un viaje de cada sentido de cada linea con horario, 245 y 300 minutos antes de cada salida que sale
+         mas de 250 minutos despues de la anterior, hasta el primero (y como mucho 800) */
+      const CASOS = [['bus-364', 0, 33, 115], ['bus-364', 1, 32, 116], ['bus-608', 10, 0, 110], ['bus-608', 9, 6, 111], ['bus-274', 0, 25, 60],
+        ['bus-274', 0, 25, 40], ['bus-341', 1, 5, 420], ['bus-348', 55, 1, 240], ['bus-348', 55, 1, 272]];
+      const h = TITSA_HORARIOS, k0 = socDiasEntre(h.desde, MIE), nd = socDiasEntre(h.desde, h.hasta);
+      const dec = cad => { const t = []; let q = null; for (const x of cad.split(',')) { if (x === '') { t.push(null); continue; } q = q === null ? +x : q + (+x); t.push(q); } return t; };
+      const salidas = (lineId, iA, iB) => {
+        const o = [];
+        for (const [s, sid, i0, cad] of h.lineas[lineId]) {
+          if (s !== (iB > iA ? 1 : -1)) continue;
+          const tt = dec(cad), en = i => { const k = (i - i0) * s; return k >= 0 && k < tt.length ? tt[k] : null; };
+          if (en(iA) === null || en(iB) === null) continue;
+          for (let d = -1; d <= 1; d++) if (k0 + d >= 0 && k0 + d <= nd && h.servicios[sid][k0 + d] === '1') o.push(en(iA) + 1440 * d);
+        }
+        return o.sort((a, c) => a - c);
+      };
+      function* todos() {
+        yield* CASOS;
+        for (const lineId of Object.keys(h.lineas).sort()) {
+          const line = lin(lineId);
+          if (!line || busEsCircular(line)) continue;
+          for (const s of [1, -1]) {
+            const v = h.lineas[lineId].find(x => x[0] === s);
+            if (!v) continue;
+            const idx = dec(v[3]).map((m, k) => m === null ? null : v[2] + k * s).filter(x => x !== null);
+            if (idx.length < 2) continue;
+            const iA = idx[0], iB = idx[idx.length - 1];
+            const S = salidas(lineId, iA, iB).filter(x => x >= 0 && x < 1440);
+            for (let k = 0; k < S.length; k++) {
+              const antes = k > 0 ? S[k - 1] : -Infinity;
+              if (S[k] - antes <= 250) continue;
+              for (const m of [245, 300]) if (S[k] - m > antes) yield [lineId, iA, iB, S[k] - m];
+            }
+          }
+        }
+      }
+      let tarde = null, mirados = 0;
+      for (const [id, iA, iB, t] of todos()) {
+        if (tarde && mirados >= CASOS.length) break;
+        if (++mirados > 800) break;
+        const P = lin(id).paradas;
+        window.horaCanaria = () => t;
+        const pl = findBestBusPlan(paradas(P[iA]), paradas(P[iB]));
+        const c = { id, iA, iB, t, direct: pl.direct && { l: pl.direct.line.numero, tarde: !!pl.direct.tarde, total: Math.round(pl.direct.totalMin) },
+          transfer: pl.transfer && { l: pl.transfer.line1.numero + '+' + pl.transfer.line2.numero, total: Math.round(pl.transfer.totalMin) },
+          dt: pl.directaTarde && { l: pl.directaTarde.line.numero, sale: pl.directaTarde.sale, total: Math.round(pl.directaTarde.totalMin) } };
+        out.casos.push(c);
+        // lo que tiene que pasar siempre: la directa de fuera es el plan si y solo si llega antes que el transbordo
+        if (pl.direct && pl.direct.tarde) {
+          const dt = pl.directaTarde;
+          if (!dt || !pl.transfer || pl.direct.totalMin !== dt.totalMin || !(dt.totalMin < pl.transfer.totalMin) || pl.direct.line !== dt.line
+              || !pl.direct.salida || pl.direct.salida.sale !== dt.sale || pl.direct.boardStop !== dt.boardStop || pl.direct.alightStop !== dt.alightStop)
+            mal('plan', 'la directa de fuera como plan, con su salida', c);
+          if (!tarde) tarde = { id, iA, iB, t, pl };
+        } else if (!pl.direct && pl.transfer && pl.directaTarde && pl.directaTarde.totalMin < pl.transfer.totalMin) {
+          mal('plan', 'una directa de fuera que llega antes y no es el plan', c);
+        }
+      }
+      out.mirados = mirados;
+      if (!tarde) { mal('plan', 'ningún caso (' + mirados + ' mirados) da una directa de fuera que llegue antes', out.casos.slice(0, 12)); return out; }
+      // la tarjeta: la directa, con su salida, y debajo el transbordo con el texto de siempre, en los once idiomas
+      const P = lin(tarde.id).paradas;
+      window.horaCanaria = () => tarde.t;
+      const malTarjeta = [];
+      for (const l of L) {
+        setLang(l); await espera(30);
+        routeOrigin = { lat: P[tarde.iA].lat, lng: P[tarde.iA].lng }; routeDest = { lat: P[tarde.iB].lat, lng: P[tarde.iB].lng };
+        await calculateBusPlan();
+        const det = document.getElementById('route-bus-detail').textContent, w = document.getElementById('route-bus-warn');
+        const aviso = w.style.display === 'none' ? '' : w.textContent;
+        const pl = tarde.pl, dl = pl.direct.line.numero;
+        const alt = tx('busAltTransbordo', { l1: pl.transfer.line1.numero, l2: pl.transfer.line2.numero, min: Math.round(pl.transfer.totalMin) });
+        const hora = tx('busHorarioTitsa', { l: dl, a: pl.direct.salida.parada.nombre, h: busHora(pl.direct.salida.sale) });
+        if (aviso.indexOf(alt) < 0 || det.indexOf(hora) < 0 || /\{[a-z0-9]+\}/.test(alt + hora)) malTarjeta.push({ l, aviso, alt, det: det.slice(0, 200), hora });
+      }
+      setLang('es');
+      out.tarjeta = document.getElementById('route-bus-warn').textContent;
+      out.caso = { id: tarde.id, iA: tarde.iA, iB: tarde.iB, t: tarde.t };
+      if (malTarjeta.length) mal('tarjeta', 'la directa con su salida y, debajo, «Alternativa con transbordo»', malTarjeta.slice(0, 3));
+      // y con la directa de fuera que llega despues (o a la vez), como en la nota 125: el plan es el transbordo
+      const pl = tarde.pl;
+      const despues = Object.assign({}, pl, { direct: null, directaTarde: Object.assign({}, pl.directaTarde, { totalMin: pl.transfer.totalMin + 10 }) });
+      renderBusPlan(despues);
+      const w2 = document.getElementById('route-bus-warn');
+      out.despues = w2.style.display === 'none' ? '' : w2.textContent;
+      if (out.despues.indexOf('Alternativa directa') < 0) mal('tarjeta', 'con la de fuera llegando 10 minutos después, el transbordo y debajo la directa (nota 125)', out.despues);
+      return out;
+    }, [MIE, IDIOMAS]);
+    await c9.close();
+    const dd = (...k) => d.mal.filter(x => k.some(c => x.startsWith(c + ': ')));
+    ok(dd('plan').length === 0, 'la directa que se queda fuera por la espera es el plan si y solo si llega antes que el transbordo (en ' + (d.casos || []).length + ' casos)',
+      dd('plan').length ? dd('plan') : d.casos);
+    ok(dd('tarjeta').length === 0, 'la tarjeta (' + (d.caso ? d.caso.id + ' ' + d.caso.iA + '→' + d.caso.iB : '-') + '): la directa con su hora y, debajo, «' + (d.tarjeta || '').replace(/^⚠️ /, '') + '», en los once idiomas; y si llega después, como en la nota 125',
+      dd('tarjeta'));
   });
 
   ok(erroresPagina.length === 0, 'ningún error de página', erroresPagina);

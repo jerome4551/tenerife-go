@@ -21441,11 +21441,26 @@ function getBusPlanIndex() {
    entraba nunca, y a las diez de la noche la app decia que no habia guagua
    (12 de octubre de 2026). */
 function paradasPorLinea(lat, lng) {
-  const vistas = new Set(), out = [];
+  /* Nota 127: si la parada mas cercana de una linea es de las que no pasa en un sentido (busNoPasa), tambien la mas
+     cercana de esa linea por la que si pasa en ese sentido. Si no, la linea se perdia entera en ese sentido: la 102
+     hacia el Puerto no pasa por Meridiano, y quien esta al lado no tenia la 102. */
+  const vistas = new Set(), faltan = new Map(), out = [];
+  const sinPasar = (l, ss) => ss.filter(s => busNoPasa(l.line, l.stopIndex, s));
   for (const e of findNearestStops(lat, lng, Infinity)) {   // de la mas cercana a la mas lejana
-    const lines = e.lines.filter(l => !vistas.has(l.line.id));
+    const lines = e.lines.filter(l => {
+      if (!vistas.has(l.line.id)) return true;
+      const f = faltan.get(l.line.id);
+      return !!f && f.length > 0 && sinPasar(l, f).length < f.length;
+    });
     if (!lines.length) continue;
-    lines.forEach(l => vistas.add(l.line.id));
+    for (const l of lines) {
+      if (!vistas.has(l.line.id)) {
+        vistas.add(l.line.id);
+        faltan.set(l.line.id, sinPasar(l, busEsCircular(l.line) ? [1] : [1, -1]));
+      } else {
+        faltan.set(l.line.id, sinPasar(l, faltan.get(l.line.id)));
+      }
+    }
     out.push({ stop: e.stop, lines, walkKm: e.walkKm, rectaKm: e.rectaKm });
   }
   return out;
@@ -21953,7 +21968,8 @@ function busDiaSemana(d) {
      · en una circular, si no pasa delante, dando la vuelta: hasta el final, que es el principio, y de ahi a la
        parada;
      · en las demas, si no pasa delante, hacia atras, hasta la mas cercana: es la vuelta de la linea, que va por las
-       mismas calles (con la parada enfrente), como hasta ahora. */
+       mismas calles (con la parada enfrente), como hasta ahora. Desde la nota 127, sin las paradas por las que la
+       vuelta no pasa: muchas vuelven por otras calles (busNoPasa). */
 function busEsCircular(line) {
   const ps = line && line.paradas;
   if (!Array.isArray(ps) || ps.length < 4) return false;
@@ -21965,14 +21981,76 @@ function busEsCircular(line) {
    NO REALIZA PARADAS PARA RECOGER». Va en line.restricciones (datos/titsa.js): sentido (1, el del recorrido; -1, al
    reves), «subir» o «bajar», y el tramo (desde y hasta, indices del recorrido, los dos incluidos). Antes, A→B ofrecia
    subir en Aguamansa a la 348 que baja al Puerto, que no para. Ahora un tramo que sube o baja donde no se puede no se
-   ofrece: ni en A→B ni en «Organice su día». */
+   ofrece: ni en A→B ni en «Organice su día».
+   Nota 127 (11 de diciembre de 2026; Jerome, a las preguntas 1 y 2 de la nota 125: «Si a las 3 arréglalo»):
+     · las notas que en la web de TITSA son solo de los laborables (dias:"laborables": la 100, la 102, la 103 y la 108)
+       valen solo los dias laborables de TITSA (busDiaLaborable); hasta ahora, todos los dias. En «Organice su día»,
+       que no tiene dia, como si lo fuera: se quita de mas;
+     · y una linea de frecuencia no para, en un sentido, en las paradas por las que no pasa ni la mitad de sus guaguas
+       (busNoPasa): ni para subir ni para bajar. */
 function busNoPara(line, i, sentido, que) {
+  if (busNoPasa(line, i, sentido)) return true;
   const rs = line && line.restricciones;
   if (!Array.isArray(rs)) return false;
   for (const r of rs) {
     if (r.no !== que || r.sentido !== sentido) continue;
+    if (r.dias === 'laborables' && !_busSinDia && !busDiaLaborable()) continue;
     if (i >= Math.min(r.desde, r.hasta) && i <= Math.max(r.desde, r.hasta)) return true;
   }
+  return false;
+}
+/* Nota 127: sin dia (el itinerario de «Organice su día», findBestBusPlan con cualquierHora), las notas de los
+   laborables se aplican siempre. Lo pone findBestBusPlan al empezar cada calculo. */
+let _busSinDia = false;
+/* Nota 127: si hoy es laborable para TITSA. Las tablas de su web son «DIAS LABORABLES» (la 103 y la 108, «LABORABLES»)
+   y «SÁBADOS, DOMINGOS Y FESTIVOS» (la 108, «SÁBADOS» y «DOMINGOS Y FESTIVOS» aparte; leidas el 11 de diciembre de
+   2026): laborable es de lunes a viernes, si no es festivo.
+   Los festivos, del fichero del robot (datos/titsa-horarios.json, «festivos»: los dias de lunes a viernes de su horario
+   completo con menos de tres cuartos de los viajes de un laborable), en sus fechas; fuera de ellas, o sin el fichero,
+   cada dia de lunes a viernes cuenta como laborable y las notas de los laborables se aplican (se quita de mas). Se
+   mira una vez por minuto (y otra si cambian el fichero o fechaCanaria): busNoPara se llama miles de veces. */
+let _busLaborable = null;
+function busDiaLaborable() {
+  const h = TITSA_HORARIOS, fn = fechaCanaria, t = Math.floor(Date.now() / 60000), c = _busLaborable;
+  if (c && c.h === h && c.fn === fn && c.t === t) return c.v;
+  const f = fechaCanaria();
+  let v = f.dia >= 1 && f.dia <= 5;
+  if (v && h && Array.isArray(h.festivos) && f.iso >= h.desde && f.iso <= h.hasta && h.festivos.indexOf(f.iso) !== -1) v = false;
+  _busLaborable = { h, fn, t, v };
+  return v;
+}
+/* Nota 127: las paradas por las que una linea de frecuencia no pasa en un sentido. La app guarda un recorrido por
+   linea, y en las de frecuencia ofrecia la vuelta por las mismas paradas; pero muchas vuelven por otras calles (la 102
+   y la 108, hacia el Puerto o Icod, no pasan por Meridiano, y en el GTFS de TITSA del 8 de diciembre de 2026 la 103 no
+   llega a Santa Cruz), y la app mandaba a esperar a una parada por la que su guagua no pasa. Son las paradas del
+   recorrido por las que no pasa ni la mitad de sus guaguas de ese sentido en el horario completo de TITSA (la suya,
+   la de enfrente, la que esta a menos de 120 m o la que se llama igual a menos de 300 m): lo cuenta el robot de los
+   horarios (tools/gtfs_horarios.py, no_pasa). Dentro de las fechas del fichero, las de su «no_pasa» ({id: {'1': [[a,
+   b], ...], '-1': ...}}, de menor a mayor, los dos incluidos); fuera, o sin el, las de line.noPasa (datos/titsa.js: del
+   GTFS del 8 de diciembre de 2026). Las de pocas salidas no llevan: su horario ya dice por donde pasa cada viaje. */
+let _busNoPasa = null;
+function busNoPasaDelFichero() {
+  const h = TITSA_HORARIOS, fn = fechaCanaria, t = Math.floor(Date.now() / 60000), c = _busNoPasa;
+  if (c && c.h === h && c.fn === fn && c.t === t) return c.v;
+  let v = null;
+  if (h && h.no_pasa && typeof h.no_pasa === 'object' && !Array.isArray(h.no_pasa)) {
+    const iso = fechaCanaria().iso;
+    if (iso >= h.desde && iso <= h.hasta) v = h.no_pasa;
+  }
+  _busNoPasa = { h, fn, t, v };
+  return v;
+}
+function busNoPasa(line, i, sentido) {
+  if (!line) return false;
+  const f = busNoPasaDelFichero();
+  if (f) {
+    const m = f[line.id], ts = m && m[String(sentido)];
+    if (Array.isArray(ts)) for (const t of ts) if (Array.isArray(t) && i >= t[0] && i <= t[1]) return true;
+    return false;
+  }
+  const np = line.noPasa;
+  if (!Array.isArray(np)) return false;
+  for (const t of np) if (t.sentido === sentido && i >= Math.min(t.desde, t.hasta) && i <= Math.max(t.desde, t.hasta)) return true;
   return false;
 }
 // subir en la parada i y bajar en la j, en ese sentido
@@ -22018,6 +22096,8 @@ function busTramoDesde(line, idxs, idx, circular) {
    usa el itinerario de «Organiza tu día», que no tiene hora: dice que linea
    une dos paradas y cuanto se tarda, no si pasa ahora. */
 function findBestBusPlan(originStops, destStops, opciones) {
+  // nota 127: sin hora («Organice su día»), las notas de TITSA de los laborables se aplican siempre (busNoPara)
+  _busSinDia = !!(opciones && opciones.cualquierHora);
   const disponibleLinea = l => (opciones && opciones.cualquierHora) ? true : lineaDisponibleAhora(l);
   // el horario de TITSA de hoy (nota 122); sin hora («Organice su día»), no se mira
   const hoy = (opciones && opciones.cualquierHora) ? null : horariosHoy();
@@ -22084,7 +22164,8 @@ function findBestBusPlan(originStops, destStops, opciones) {
               if (ex.sale !== null && ex.llega !== null) {
                 const total = walkAMin + espera + (ex.llega - ex.sale) + walkBMin;
                 if (!directaTarde || total < directaTarde.totalMin)
-                  directaTarde = { line: oLine.line, sale: ex.sale, llega: ex.llega, totalMin: total, boardStop: oStop.stop, alightStop: dStop.stop };
+                  directaTarde = { line: oLine.line, sale: ex.sale, llega: ex.llega, totalMin: total, boardStop: oStop.stop, alightStop: dStop.stop,
+                                   walkAMin, walkBMin, espera, walkAKm: oStop.walkKm, walkBKm: dStop.walkKm };
               }
               continue;
             }
@@ -22215,9 +22296,26 @@ function findBestBusPlan(originStops, destStops, opciones) {
   }
   directOptions.sort((a, b) => a.totalMin - b.totalMin);
   transferOptions.sort((a, b) => a.totalMin - b.totalMin);
+  let direct = directOptions[0] || null;
+  const transfer = transferOptions[0] || null;
+  /* Nota 127 (Jerome, a la pregunta 3 de la nota 125: «Si a las 3 arréglalo»): si no hay directa dentro de las 4 horas
+     y la que se queda fuera por la espera llega antes que el transbordo, el plan es ella, aunque espere mas
+     (renderBusPlan dice el transbordo debajo). En la 125, en 21 de 107 tarjetas medidas llegaba antes, hasta 157
+     minutos: a las 01:56, entre dos paradas de la 364, el plan era la 360 y la 325, ~467 min, y la 606 de las 06:30
+     llega en ~310. La regla de las 4 horas sigue para lo demas. */
+  if (!direct && transfer && directaTarde && directaTarde.totalMin < transfer.totalMin) {
+    const d = directaTarde;
+    direct = {
+      type: 'direct', line: d.line, boardStop: d.boardStop, alightStop: d.alightStop,
+      walkAMin: d.walkAMin, walkBMin: d.walkBMin, busMin: d.llega - d.sale, waitMin: d.espera,
+      totalMin: d.totalMin, walkAKm: d.walkAKm, walkBKm: d.walkBKm,
+      salida: { line: d.line, parada: d.boardStop, sale: d.sale },
+      tarde: true,
+    };
+  }
   return {
-    direct: directOptions[0] || null,
-    transfer: transferOptions[0] || null,
+    direct,
+    transfer,
     fueraDeHorario: [...fueraDeHorario.values()],
     fueraDirectas: [...fueraDirectas.values()],
     fueraTramos,
@@ -22450,6 +22548,11 @@ function renderBusPlan(plan) {
   /* Con el horario de TITSA (nota 122), un transbordo que coge el mismo viaje mas adelante llega a la vez: la tarjeta
      decia «~186 min» y «Alternativa con transbordo: 102+348, ~186 min». Solo si llega por lo menos un minuto antes. */
   if (plan.direct && plan.transfer && best === plan.direct && Math.round(plan.transfer.totalMin) < Math.round(plan.direct.totalMin)) {
+    warnings.push(tx('busAltTransbordo', { l1: plan.transfer.line1.numero, l2: plan.transfer.line2.numero, min: Math.round(plan.transfer.totalMin) }) ||
+      `Alternativa con transbordo: ${plan.transfer.line1.numero}+${plan.transfer.line2.numero}, ~${Math.round(plan.transfer.totalMin)} min.`);
+  } else if (plan.direct && plan.direct.tarde && plan.transfer && best === plan.direct) {
+    /* Nota 127: el plan es la directa que espera mas de 4 horas, porque llega antes (findBestBusPlan); el transbordo,
+       que sale antes, va debajo, con el texto de siempre. */
     warnings.push(tx('busAltTransbordo', { l1: plan.transfer.line1.numero, l2: plan.transfer.line2.numero, min: Math.round(plan.transfer.totalMin) }) ||
       `Alternativa con transbordo: ${plan.transfer.line1.numero}+${plan.transfer.line2.numero}, ~${Math.round(plan.transfer.totalMin)} min.`);
   } else if (plan.direct && plan.transfer && best === plan.transfer) {

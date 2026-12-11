@@ -22,6 +22,18 @@
    lineas. Las herramientas que barren el fuente lo miran aqui tambien
    (tools/fuente.js); las que meten un idioma nuevo en index.html no lo
    escriben, asi que si entra otro idioma, esas notas van a mano.
+
+   LAS PARADAS POR LAS QUE NO PASA (noPasa; nota 127, 11 de diciembre de
+   2026): de las lineas de frecuencia, por sentido (1, el del recorrido;
+   -1, al reves), los tramos de su recorrido por los que no pasa ni la
+   mitad de sus guaguas: muchas vuelven por otras calles. desde y hasta:
+   indices de «paradas», en el orden en que pasa, los dos incluidos;
+   claves: las de esas dos paradas. Lo cuenta tools/gtfs_horarios.py
+   (no_pasa) con el GTFS de TITSA: el de ahora, con el del 8 de
+   diciembre de 2026 (horario completo del 8 al 21). Ese mismo programa
+   lo rehace en datos/titsa-horarios.json con cada GTFS nuevo, y la app
+   usa el del fichero en sus fechas, y este fuera de ellas o sin el. Se
+   rehace con: python3 tools/gtfs_horarios.py ZIP --rehacer-no-pasa.
    ══════════════════════════════════════════════════════════════════════ */
 /* ── DATOS DE LÍNEAS ───────────────────────────────────────
 
@@ -2876,6 +2888,11 @@ const TITSA_LINES = [
     servicio:{ desde:"06:00", hasta:"23:00" },
     paradas:["4009","4847","4223","5177","4011","4012","4013","4014","4015","4016","4017","4018","4019","4020","4021","4022","4023","4024","4025","4026","4027","4028","4029","4030","4031","4002","4008","1253","1252","1251","1250","1249","1248","1247","1271","1272","1273","1233","1195","1194","1193","1192","1191","1190","1189","1188","1187","2586","1186","2169","1184","1290","2409","2582","2692","2625"],
     terminales:["4009","2625"],
+    /* Nota 127: donde no pasa, del GTFS de TITSA (lo explica la cabecera de este fichero). */
+    noPasa:[
+      { sentido:1, desde:37, hasta:52, claves:["1233","2409"] },
+      { sentido:-1, desde:54, hasta:36, claves:["2692","1273"] },
+    ],
     /* Trazado real de la carretera. Fuente: shapes.txt del GTFS oficial de
        TITSA (13-ago-2026), shape 1988. Simplificado con Douglas-Peucker a
        12 m: 168 puntos de 1147, 28.7 km. La distancia media de sus paradas a
@@ -2893,17 +2910,26 @@ const TITSA_LINES = [
     servicio:{ desde:"05:35", hasta:"23:40" },
     paradas:["5090","4097","4096","4101","4094","4093","4092","4091","4157","4158","4051","4974","4009","4974","4051","4004","5039","4002","4008","4039","2582","2692","2625","1370","2393","1372","1373","1374","1280","2521","9413","9181"],
     terminales:["5090","9181"],
+    /* Nota 127: donde no pasa, del GTFS de TITSA (lo explica la cabecera de este fichero). */
+    noPasa:[
+      { sentido:1, desde:11, hasta:13, claves:["4974","4974"] },
+      { sentido:-1, desde:30, hasta:30, claves:["9413","9413"] },
+      { sentido:-1, desde:25, hasta:25, claves:["1372","1372"] },
+      { sentido:-1, desde:23, hasta:23, claves:["1370","1370"] },
+      { sentido:-1, desde:21, hasta:20, claves:["2692","2582"] },
+      { sentido:-1, desde:13, hasta:11, claves:["4974","4974"] },
+    ],
     /* Nota 124: donde no recoge o no deja, de la web de TITSA (el GTFS no lo trae). sentido: 1, el del recorrido;
        -1, al reves. desde y hasta: indices de «paradas», en el orden en que pasa, los dos incluidos; claves:
        las de esas dos paradas, para ver que siguen ahi. Lo usa busNoPara, en index.html. Nota 125: las de las
        106 lineas que faltaban por leer. */
     restricciones:[
-      { sentido:-1, no:"subir", desde:8, hasta:7, claves:["4157","4091"],
+      { sentido:-1, no:"subir", desde:8, hasta:7, claves:["4157","4091"], dias:"laborables",
         fuente:"titsa.com, línea 102 (leída el 11-12-2026), notas de laborables: «En la bajada de Las Arenas desde San Nicolás en sentido Puerto Cruz, la línea no para para recoger a pasajeros/as salvo que haga parada para dejar a viajeros/as.»",
-        lectura:"San Nicolás y Las Arenas, las dos; la web lo dice de los laborables, y la app, todos los días (se quita de más)" },
-      { sentido:1, no:"bajar", desde:7, hasta:8, claves:["4091","4157"],
+        lectura:"San Nicolás y Las Arenas, las dos; solo los laborables, como la web (nota 127)" },
+      { sentido:1, no:"bajar", desde:7, hasta:8, claves:["4091","4157"], dias:"laborables",
         fuente:"titsa.com, línea 102 (leída el 11-12-2026), notas de laborables: «En la subida de Las Arenas hasta Sn Nicolás, en sentido Santa Cruz, no para para dejar a pasajeros/as salvo que se haga parada para recoger.»",
-        lectura:"Las Arenas y San Nicolás, las dos; la web lo dice de los laborables, y la app, todos los días (se quita de más)" },
+        lectura:"Las Arenas y San Nicolás, las dos; solo los laborables, como la web (nota 127)" },
     ],
     via:[[28.4134,-16.55479],[28.41347,-16.55411],[28.41447,-16.5524],[28.41497,-16.55257],[28.4137,-16.55588],[28.41348,-16.55597],[28.41229,-16.554],[28.41254,-16.55262],[28.41228,-16.55127],[28.41067,-16.55174],[28.40899,-16.55319],[28.40812,-16.55343],[28.4079,-16.55333],[28.40762,-16.55205],[28.40724,-16.55129],[28.40761,-16.54954],[28.40694,-16.54768],[28.40671,-16.54743],[28.4058,-16.54753],[28.40539,-16.54846],[28.40166,-16.54988],[28.40008,-16.55156],[28.39975,-16.55145],[28.39925,-16.54877],[28.39813,-16.54721],[28.3977,-16.547],[28.39791,-16.54435],[28.39743,-16.54035],[28.3977,-16.53937],[28.39734,-16.53925],[28.39682,-16.5398],[28.39622,-16.5397],[28.39556,-16.54045],[28.39532,-16.54037],[28.39623,-16.53957],[28.39613,-16.53918],[28.39639,-16.53863],[28.39666,-16.53669],[28.39772,-16.53384],[28.39777,-16.52877],[28.39744,-16.5288],[28.39686,-16.52953],[28.39663,-16.52935],[28.39727,-16.52872],[28.3976,-16.52777],[28.3981,-16.52248],[28.39792,-16.52153],[28.39788,-16.51851],[28.39771,-16.51824],[28.39745,-16.51825],[28.39659,-16.51921],[28.39581,-16.51975],[28.39533,-16.51973],[28.39466,-16.52009],[28.3938,-16.52017],[28.39354,-16.52003],[28.39357,-16.51982],[28.39389,-16.51938],[28.39444,-16.51915],[28.39541,-16.51955],[28.39606,-16.51947],[28.39691,-16.5188],[28.39749,-16.51799],[28.39776,-16.5179],[28.39793,-16.51816],[28.39807,-16.52114],[28.39836,-16.52192],[28.39866,-16.52196],[28.40057,-16.51996],[28.40387,-16.514],[28.40573,-16.51183],[28.40717,-16.51075],[28.40865,-16.51002],[28.4114,-16.50944],[28.41264,-16.50893],[28.41677,-16.50609],[28.42467,-16.49909],[28.42574,-16.49763],[28.42628,-16.4964],[28.42711,-16.49156],[28.42812,-16.48906],[28.42923,-16.48736],[28.43174,-16.48475],[28.43263,-16.48355],[28.43726,-16.475],[28.43797,-16.47344],[28.4383,-16.47216],[28.43868,-16.47195],[28.43893,-16.47094],[28.43953,-16.47063],[28.44089,-16.46857],[28.44189,-16.46753],[28.45313,-16.45871],[28.45453,-16.45741],[28.45538,-16.4563],[28.45846,-16.45074],[28.45913,-16.44914],[28.45993,-16.44798],[28.46354,-16.44143],[28.4644,-16.4395],[28.46432,-16.4386],[28.46497,-16.43791],[28.46604,-16.43509],[28.46715,-16.434],[28.46962,-16.43347],[28.47025,-16.4331],[28.47098,-16.43235],[28.4724,-16.43011],[28.47274,-16.42866],[28.47219,-16.42419],[28.47227,-16.42282],[28.47253,-16.42169],[28.47474,-16.41623],[28.47572,-16.41317],[28.47603,-16.40642],[28.47635,-16.40465],[28.47694,-16.40331],[28.48264,-16.39386],[28.48792,-16.38246],[28.48987,-16.37861],[28.49061,-16.37642],[28.49121,-16.37372],[28.49147,-16.36921],[28.49081,-16.3577],[28.48937,-16.35103],[28.48914,-16.34885],[28.48962,-16.33489],[28.48793,-16.32832],[28.48672,-16.3247],[28.48357,-16.32127],[28.4812,-16.31893],[28.48047,-16.31851],[28.48045,-16.31816],[28.48082,-16.31787],[28.48073,-16.31695],[28.4805,-16.31676],[28.47995,-16.31697],[28.48025,-16.31727],[28.48044,-16.31689],[28.48025,-16.31743],[28.48062,-16.3179],[28.48084,-16.31788],[28.48028,-16.31316],[28.47722,-16.31299],[28.47694,-16.3134],[28.47646,-16.31341],[28.47592,-16.3141],[28.47596,-16.31441],[28.47645,-16.31503],[28.4768,-16.31486],[28.47673,-16.31446],[28.47403,-16.31193],[28.47359,-16.31185],[28.47342,-16.31134],[28.4715,-16.30918],[28.45473,-16.29211],[28.45304,-16.29118],[28.44945,-16.29146],[28.44817,-16.2913],[28.44719,-16.2907],[28.44655,-16.28987],[28.44634,-16.28868],[28.44638,-16.28765],[28.44812,-16.28239],[28.44925,-16.27983],[28.45207,-16.2745],[28.45276,-16.27275],[28.45328,-16.27258],[28.45356,-16.27151],[28.45512,-16.26947],[28.45671,-16.26629],[28.45718,-16.26426],[28.45712,-16.26084],[28.45904,-16.25313]]
   },
@@ -2926,6 +2952,16 @@ const TITSA_LINES = [
     servicio:{ desde:"05:30", hasta:"20:55" },
     paradas:["7142","7944","7140","7177","7178","7136","8185","7571","7134","7133","7132","7184","7130","7129","7187","7127","7189","7190","7191","7123","7122","7121","7195","7196","7118","7117","7199","1125","1104","2356","1782","1784","9413","9181"],
     terminales:["7142","9181"],
+    /* Nota 127: donde no pasa, del GTFS de TITSA (lo explica la cabecera de este fichero). */
+    noPasa:[
+      { sentido:1, desde:2, hasta:2, claves:["7140","7140"] },
+      { sentido:1, desde:7, hasta:7, claves:["7571","7571"] },
+      { sentido:-1, desde:32, hasta:31, claves:["9413","1784"] },
+      { sentido:-1, desde:23, hasta:23, claves:["7196","7196"] },
+      { sentido:-1, desde:7, hasta:6, claves:["7571","8185"] },
+      { sentido:-1, desde:4, hasta:4, claves:["7178","7178"] },
+      { sentido:-1, desde:2, hasta:2, claves:["7140","7140"] },
+    ],
     /* Nota 124: donde no recoge o no deja, de la web de TITSA (el GTFS no lo trae). sentido: 1, el del recorrido;
        -1, al reves. desde y hasta: indices de «paradas», en el orden en que pasa, los dos incluidos; claves:
        las de esas dos paradas, para ver que siguen ahi. Lo usa busNoPara, en index.html. Nota 125: las de las
@@ -2963,14 +2999,19 @@ const TITSA_LINES = [
     servicio:{ desde:"06:25", hasta:"21:40" },
     paradas:["5090","4042","4043","4044","2521","9413","9181"],
     terminales:["5090","9181"],
+    /* Nota 127: donde no pasa, del GTFS de TITSA (lo explica la cabecera de este fichero). */
+    noPasa:[
+      { sentido:1, desde:4, hasta:6, claves:["2521","9181"] },
+      { sentido:-1, desde:6, hasta:4, claves:["9181","2521"] },
+    ],
     /* Nota 124: donde no recoge o no deja, de la web de TITSA (el GTFS no lo trae). sentido: 1, el del recorrido;
        -1, al reves. desde y hasta: indices de «paradas», en el orden en que pasa, los dos incluidos; claves:
        las de esas dos paradas, para ver que siguen ahi. Lo usa busNoPara, en index.html. Nota 125: las de las
        106 lineas que faltaban por leer. */
     restricciones:[
-      { sentido:-1, no:"subir", desde:3, hasta:1, claves:["4044","4042"],
+      { sentido:-1, no:"subir", desde:3, hasta:1, claves:["4044","4042"], dias:"laborables",
         fuente:"titsa.com, línea 103 (leída el 11-12-2026), notas de laborables: «En la bajada de El Botánico sentido Puerto Cruz, la línea no para para recoger a pasajeros/as salvo que haga parada para dejar a viajeros/as.»",
-        lectura:"las tres paradas del Botánico del recorrido (La Paz, Tucán y El Risco); la web lo dice de los laborables, y la app, todos los días (se quita de más)" },
+        lectura:"las tres paradas del Botánico del recorrido (La Paz, Tucán y El Risco); solo los laborables, como la web (nota 127)" },
       { sentido:1, no:"bajar", desde:1, hasta:3, claves:["4042","4044"],
         fuente:"titsa.com, línea 103 (leída el 11-12-2026), notas de laborables y de sábados, domingos y festivos: «En la subida del Botánico, en sentido Santa Cruz / La Laguna no para para dejar a pasajeros/as salvo que se haga parada para recoger.»",
         lectura:"las tres paradas del Botánico del recorrido (El Risco, Tucán y La Paz)" },
@@ -2987,14 +3028,24 @@ const TITSA_LINES = [
     servicio:{ desde:"05:40", hasta:"22:10" },
     paradas:["4358","4357","4356","4355","4354","4353","4352","4351","4366","4348","4342","4374","4969","4338","4162","5026","4157","4158","4051","4974","4009","4974","4051","2582","2692","2625","1370","2393","1372","1373","1374","1280","2521","9413","2418"],
     terminales:["4358","2418"],
+    /* Nota 127: donde no pasa, del GTFS de TITSA (lo explica la cabecera de este fichero). */
+    noPasa:[
+      { sentido:1, desde:1, hasta:8, claves:["4357","4366"] },
+      { sentido:-1, desde:33, hasta:33, claves:["9413","9413"] },
+      { sentido:-1, desde:28, hasta:28, claves:["1372","1372"] },
+      { sentido:-1, desde:26, hasta:26, claves:["1370","1370"] },
+      { sentido:-1, desde:24, hasta:23, claves:["2692","2582"] },
+      { sentido:-1, desde:12, hasta:12, claves:["4969","4969"] },
+      { sentido:-1, desde:8, hasta:1, claves:["4366","4357"] },
+    ],
     /* Nota 124: donde no recoge o no deja, de la web de TITSA (el GTFS no lo trae). sentido: 1, el del recorrido;
        -1, al reves. desde y hasta: indices de «paradas», en el orden en que pasa, los dos incluidos; claves:
        las de esas dos paradas, para ver que siguen ahi. Lo usa busNoPara, en index.html. Nota 125: las de las
        106 lineas que faltaban por leer. */
     restricciones:[
-      { sentido:1, no:"subir", desde:25, hasta:34, claves:["2625","2418"],
+      { sentido:1, no:"subir", desde:25, hasta:34, claves:["2625","2418"], dias:"laborables",
         fuente:"titsa.com, línea 108 (la copia guardada del 26-10-2026: la de hoy no se pudo leer), nota (6) de laborables: «Los días LABORABLES, a partir del Intercambiador de La Laguna no se realizan las paradas para recoger, salvo que algún viajero solicite bajar.»",
-        lectura:"la (6) va en las salidas de Icod y de Enlace Realejos, y en los pasos por la estación de La Orotava: las que van a Santa Cruz; del Intercambiador de La Laguna al de Santa Cruz, los dos; la web lo dice de los laborables, y la app, todos los días (se quita de más)" },
+        lectura:"la (6) va en las salidas de Icod y de Enlace Realejos, y en los pasos por la estación de La Orotava: las que van a Santa Cruz; del Intercambiador de La Laguna al de Santa Cruz, los dos; solo los laborables, como la web (nota 127)" },
     ],
     /* Trazado real de la carretera. Fuente: shapes.txt del GTFS oficial de
        TITSA (13-ago-2026), shape 2994. Simplificado con Douglas-Peucker a
@@ -3048,6 +3099,11 @@ const TITSA_LINES = [
     servicio:{ desde:"05:20", hasta:"23:15" },
     paradas:["7142","7944","7140","7134","9413","9181"],
     terminales:["7142","9181"],
+    /* Nota 127: donde no pasa, del GTFS de TITSA (lo explica la cabecera de este fichero). */
+    noPasa:[
+      { sentido:1, desde:2, hasta:3, claves:["7140","7134"] },
+      { sentido:-1, desde:4, hasta:2, claves:["9413","7140"] },
+    ],
     via:[[28.07165,-16.72811],[28.07225,-16.72824],[28.07192,-16.72839],[28.06849,-16.72741],[28.06736,-16.72582],[28.06542,-16.7222],[28.06529,-16.72164],[28.06553,-16.71832],[28.06477,-16.71447],[28.06383,-16.71194],[28.06348,-16.71141],[28.06264,-16.71112],[28.0611,-16.71122],[28.05946,-16.71099],[28.05597,-16.71197],[28.05576,-16.71229],[28.05546,-16.71235],[28.05525,-16.712],[28.05543,-16.71137],[28.0547,-16.70849],[28.05453,-16.70835],[28.05407,-16.70862],[28.05297,-16.71015],[28.05321,-16.71178],[28.05353,-16.71247],[28.0543,-16.71224],[28.0543,-16.71209],[28.05518,-16.71196],[28.05557,-16.71167],[28.05602,-16.71182],[28.0593,-16.71087],[28.06109,-16.71109],[28.06261,-16.71093],[28.06354,-16.71055],[28.06375,-16.7098],[28.06314,-16.70741],[28.06121,-16.70292],[28.06058,-16.70083],[28.05954,-16.69181],[28.05898,-16.68909],[28.05841,-16.68769],[28.05383,-16.68002],[28.05306,-16.67821],[28.05213,-16.67502],[28.05168,-16.67166],[28.05163,-16.66823],[28.0533,-16.64526],[28.05325,-16.64287],[28.05283,-16.64005],[28.05216,-16.63772],[28.0497,-16.63105],[28.04945,-16.6279],[28.05112,-16.61735],[28.05219,-16.60235],[28.05282,-16.59845],[28.05859,-16.58087],[28.06018,-16.57766],[28.06485,-16.57044],[28.06614,-16.56792],[28.06741,-16.56415],[28.06762,-16.5622],[28.06787,-16.56191],[28.06865,-16.55952],[28.06996,-16.55535],[28.06996,-16.55479],[28.07038,-16.55463],[28.07154,-16.55524],[28.07105,-16.55568],[28.07011,-16.55526],[28.07,-16.55493],[28.07057,-16.55453],[28.07124,-16.55288],[28.07229,-16.54869],[28.07291,-16.53498],[28.07333,-16.53256],[28.07416,-16.53068],[28.07525,-16.52925],[28.07916,-16.52617],[28.08071,-16.52433],[28.08584,-16.51244],[28.08695,-16.51058],[28.08818,-16.50939],[28.09221,-16.50744],[28.09377,-16.50614],[28.09491,-16.5045],[28.09719,-16.49884],[28.09814,-16.49721],[28.09984,-16.49553],[28.10594,-16.49185],[28.10722,-16.49074],[28.11561,-16.4778],[28.11714,-16.47583],[28.11838,-16.47457],[28.1267,-16.46713],[28.13963,-16.45812],[28.14156,-16.45661],[28.14367,-16.4543],[28.14908,-16.44716],[28.15197,-16.44415],[28.15896,-16.43849],[28.16222,-16.43636],[28.16588,-16.43444],[28.16984,-16.43292],[28.17326,-16.43189],[28.19504,-16.4266],[28.19753,-16.42624],[28.20213,-16.42625],[28.20531,-16.42603],[28.20713,-16.42566],[28.20985,-16.42473],[28.21165,-16.4238],[28.21354,-16.4225],[28.22813,-16.41051],[28.22992,-16.40964],[28.23564,-16.40793],[28.23668,-16.40736],[28.24198,-16.40344],[28.24596,-16.40241],[28.24706,-16.40195],[28.25236,-16.39754],[28.25912,-16.39483],[28.25998,-16.39406],[28.2624,-16.39106],[28.26384,-16.38985],[28.27194,-16.38612],[28.27549,-16.38521],[28.28543,-16.38459],[28.29506,-16.38299],[28.29968,-16.38285],[28.30595,-16.38326],[28.30773,-16.38322],[28.31022,-16.38286],[28.31234,-16.38223],[28.33003,-16.37524],[28.33209,-16.37462],[28.33583,-16.37416],[28.35394,-16.37317],[28.35751,-16.37261],[28.38292,-16.36253],[28.38393,-16.36139],[28.38436,-16.3602],[28.38417,-16.35627],[28.38474,-16.35437],[28.38593,-16.35178],[28.38869,-16.34791],[28.3898,-16.34702],[28.39246,-16.34563],[28.3961,-16.34259],[28.39876,-16.34202],[28.40007,-16.34134],[28.40081,-16.34055],[28.40477,-16.3349],[28.40542,-16.33334],[28.4055,-16.3319],[28.40505,-16.33021],[28.40425,-16.32825],[28.40415,-16.32736],[28.40429,-16.32645],[28.40702,-16.32101],[28.40872,-16.31824],[28.41149,-16.31519],[28.41293,-16.31409],[28.41498,-16.3129],[28.41617,-16.31188],[28.41711,-16.31062],[28.41848,-16.30827],[28.41989,-16.30674],[28.42252,-16.30521],[28.4283,-16.30297],[28.42932,-16.30226],[28.42994,-16.30159],[28.43051,-16.30062],[28.43093,-16.29915],[28.4321,-16.29044],[28.43294,-16.28665],[28.4335,-16.28493],[28.43436,-16.28353],[28.43904,-16.27927],[28.44003,-16.27877],[28.44252,-16.27814],[28.44374,-16.27763],[28.44974,-16.27254],[28.45139,-16.27173],[28.45388,-16.27103],[28.45492,-16.26985],[28.45622,-16.26747],[28.45702,-16.26525],[28.45718,-16.2641],[28.45716,-16.26058],[28.45904,-16.25313]]
   },
   /* Aqui estaba la 711, "Santa Cruz - Costa Adeje (Express Sur)". El
@@ -3097,6 +3153,13 @@ const TITSA_LINES = [
     servicio:{ desde:"05:30", hasta:"21:40" },
     paradas:["7142","7944","8033","7147","7146","7145","7175","8184","7177","7178","7136","8185","8326","7571"],
     terminales:["7142","7571"],
+    /* Nota 127: donde no pasa, del GTFS de TITSA (lo explica la cabecera de este fichero). */
+    noPasa:[
+      { sentido:-1, desde:12, hasta:11, claves:["8326","8185"] },
+      { sentido:-1, desde:9, hasta:9, claves:["7178","7178"] },
+      { sentido:-1, desde:6, hasta:6, claves:["7175","7175"] },
+      { sentido:-1, desde:2, hasta:2, claves:["8033","8033"] },
+    ],
     /* Nota 124: donde no recoge o no deja, de la web de TITSA (el GTFS no lo trae). sentido: 1, el del recorrido;
        -1, al reves. desde y hasta: indices de «paradas», en el orden en que pasa, los dos incluidos; claves:
        las de esas dos paradas, para ver que siguen ahi. Lo usa busNoPara, en index.html. Nota 125: las de las
@@ -3147,6 +3210,12 @@ const TITSA_LINES = [
     servicio:{ desde:"06:05", hasta:"22:00" },
     paradas:["7134","8188","8185","8326","7571","8189","7281","7282","7283","7284","8359","7285","7340","7375","7374","8404","7291","7292","7293","7294","7295","7296","7297","7298","7302","7303","7304","7321","7322"],
     terminales:["7134","7322"],
+    /* Nota 127: donde no pasa, del GTFS de TITSA (lo explica la cabecera de este fichero). */
+    noPasa:[
+      { sentido:1, desde:13, hasta:14, claves:["7375","7374"] },
+      { sentido:-1, desde:14, hasta:13, claves:["7374","7375"] },
+      { sentido:-1, desde:1, hasta:1, claves:["8188","8188"] },
+    ],
     /* Trazado real de la carretera. Fuente: shapes.txt del GTFS oficial de
        TITSA (13-ago-2026), shape 3044. Simplificado con Douglas-Peucker a
        12 m: 127 puntos de 680, 29.0 km. La distancia media de sus paradas a
@@ -3166,6 +3235,13 @@ const TITSA_LINES = [
     servicio:{ desde:"06:10", hasta:"20:50" },
     paradas:["8197","7271","7272","7271","7270","7274","7275","7276","7277","7278","7279","8331","8359","7285","7281","7282","7283","7284","8359","7285","8189","7287","7288","8404","7291","7292","7293","7294","7295","7296","7297","7298","7302","7303","7304","7305","7306","7307","7308","7309","7310","7311","7312","8161","8158","7140"],
     terminales:["8197","7140"],
+    /* Nota 127: donde no pasa, del GTFS de TITSA (lo explica la cabecera de este fichero). */
+    noPasa:[
+      { sentido:1, desde:0, hasta:0, claves:["8197","8197"] },
+      { sentido:-1, desde:19, hasta:18, claves:["7285","8359"] },
+      { sentido:-1, desde:13, hasta:12, claves:["7285","8359"] },
+      { sentido:-1, desde:0, hasta:0, claves:["8197","8197"] },
+    ],
     /* Trazado real de la carretera. Fuente: shapes.txt del GTFS oficial de
        TITSA (13-ago-2026), shape 2376. Simplificado con Douglas-Peucker a
        12 m: 179 puntos de 1427, 37.8 km. La distancia media de sus paradas a
@@ -3269,6 +3345,18 @@ const TITSA_LINES = [
     nota:{ es:"Última expedición sobre la 01:25, por el mismo recorrido. No hay una 473 nocturna a Las Galletas: eso lo cubren la 467 y la 470.", en:"Last run around 01:25, along the same route. There is no night 473 to Las Galletas: that is covered by the 467 and the 470.", fr:"Dernier départ vers 01h25, sur le même itinéraire. Il n'existe pas de 473 de nuit vers Las Galletas : ce sont les 467 et 470.", de:"Letzte Fahrt gegen 01:25 Uhr, auf derselben Strecke. Eine Nacht-473 nach Las Galletas gibt es nicht: das fahren die 467 und die 470.", it:"Ultima corsa verso l'01:25, sullo stesso percorso. Non esiste una 473 notturna per Las Galletas: la fanno la 467 e la 470.", nl:"Laatste rit rond 01:25, over dezelfde route. Er is geen nacht-473 naar Las Galletas: dat rijden de 467 en de 470.", zh:"末班车约01:25发出，路线不变。没有开往拉斯加列塔斯的473路夜班车：那一段由467路和470路负责。", zht:"末班車約01:25發出，路線不變。沒有開往拉斯加列塔斯的473路夜班車：那一段由467路和470路負責。", bg:"Последен курс около 01:25, по същия маршрут. Няма нощна 473 до Лас Гайетас: това се покрива от 467 и 470.", pl: "Ostatni kurs około 01:25, tą samą trasą. Nie ma nocnej 473 do Las Galletas: to obsługują 467 i 470.", ro: "Ultima cursă pleacă în jurul orei 01:25, pe același traseu. Nu există o linie 473 de noapte spre Las Galletas: acel traseu îl acoperă liniile 467 și 470." },
     paradas:["7228","7226","7225","8156","7223","7222","7221","7220","8319","7237","7217","8026","8024","7240","7215","7214","7213","7211","7210","7209","7208","7249","7206","7251","8135","8149","7616","7615","8126","8134","7252","7203","7607","7608","7609","8333","7610","7714","7716","7715","7610","8333","7609","7608","7607","7202","8335","8336","7453","7454","7455","7513","7514","7722","7449","8174","7151","7142","7944","8033","7147","7146","7145","7175","7140"],
     terminales:["7228","7140"],
+    /* Nota 127: donde no pasa, del GTFS de TITSA (lo explica la cabecera de este fichero). */
+    noPasa:[
+      { sentido:1, desde:25, hasta:29, claves:["8149","8134"] },
+      { sentido:1, desde:32, hasta:44, claves:["7607","7607"] },
+      { sentido:-1, desde:63, hasta:63, claves:["7175","7175"] },
+      { sentido:-1, desde:59, hasta:59, claves:["8033","8033"] },
+      { sentido:-1, desde:52, hasta:52, claves:["7514","7514"] },
+      { sentido:-1, desde:47, hasta:46, claves:["8336","8335"] },
+      { sentido:-1, desde:44, hasta:32, claves:["7607","7607"] },
+      { sentido:-1, desde:29, hasta:25, claves:["8134","8149"] },
+      { sentido:-1, desde:1, hasta:1, claves:["7226","7226"] },
+    ],
     /* Trazado real de la carretera. Fuente: shapes.txt del GTFS oficial de
        TITSA (13-ago-2026), shape 2562. Simplificado con Douglas-Peucker a
        12 m: 289 puntos de 1934, 48.2 km. La distancia media de sus paradas a
@@ -3281,6 +3369,13 @@ const TITSA_LINES = [
     servicio:{ desde:"05:30", hasta:"20:40" },
     paradas:["7228","7226","7225","8156","7223","7222","7221","7220","8319","7237","7217","8026","8024","7240","7217","7507","7513","7514","7722","7449","8174","7151","7142","7944","8033","7147","7146","7145","7175","7140"],
     terminales:["7228","7140"],
+    /* Nota 127: donde no pasa, del GTFS de TITSA (lo explica la cabecera de este fichero). */
+    noPasa:[
+      { sentido:1, desde:23, hasta:29, claves:["7944","7140"] },
+      { sentido:-1, desde:29, hasta:23, claves:["7140","7944"] },
+      { sentido:-1, desde:17, hasta:17, claves:["7514","7514"] },
+      { sentido:-1, desde:1, hasta:1, claves:["7226","7226"] },
+    ],
     /* Trazado real de la carretera. Fuente: shapes.txt del GTFS oficial de
        TITSA (13-ago-2026), shape 2275. Simplificado con Douglas-Peucker a
        12 m: 176 puntos de 1275, 35.7 km. La distancia media de sus paradas a
@@ -3350,6 +3445,13 @@ const TITSA_LINES = [
     servicio:{ desde:"05:00", hasta:"00:15" },
     paradas:["7290","8404","7291","7292","7293","7294","7295","7296","7297","7298","7299","8180","8181","8182","8183","7300","7301","7302","7303","7304","7305","7306","7307","7308","7309","7310","7311","7312","8161","8158","7140","7145","7146","7147","8032","7944","7142","7151","8175","7449","7722","7154","7155","7156","7157","7158","7159","7160"],
     terminales:["7290","7160"],
+    /* Nota 127: donde no pasa, del GTFS de TITSA (lo explica la cabecera de este fichero). */
+    noPasa:[
+      { sentido:1, desde:0, hasta:10, claves:["7290","7299"] },
+      { sentido:-1, desde:34, hasta:34, claves:["8032","8032"] },
+      { sentido:-1, desde:16, hasta:15, claves:["7301","7300"] },
+      { sentido:-1, desde:9, hasta:0, claves:["7298","7290"] },
+    ],
     via:[[28.04784,-16.62898],[28.04713,-16.62864],[28.04667,-16.6288],[28.04626,-16.62851],[28.04477,-16.62898],[28.04323,-16.62907],[28.04216,-16.62946],[28.03841,-16.63169],[28.03727,-16.63289],[28.03705,-16.63438],[28.03663,-16.63492],[28.03331,-16.63701],[28.03311,-16.63793],[28.03321,-16.63902],[28.03334,-16.63905],[28.03321,-16.6391],[28.03398,-16.64772],[28.03381,-16.64868],[28.03329,-16.64985],[28.03216,-16.65066],[28.02225,-16.65206],[28.01717,-16.65218],[28.01265,-16.65297],[28.0118,-16.64753],[28.00958,-16.64783],[28.00591,-16.64562],[28.00669,-16.64342],[28.00755,-16.64183],[28.01114,-16.64125],[28.01105,-16.64166],[28.01125,-16.64221],[28.01266,-16.65286],[28.00909,-16.65374],[28.00858,-16.65637],[28.00916,-16.65732],[28.00827,-16.65825],[28.00867,-16.65909],[28.00943,-16.66215],[28.01042,-16.66296],[28.01236,-16.66339],[28.01348,-16.6645],[28.0161,-16.66809],[28.01704,-16.67073],[28.02113,-16.67764],[28.02441,-16.68099],[28.02591,-16.68184],[28.03076,-16.68288],[28.03138,-16.68286],[28.03198,-16.68259],[28.03253,-16.6819],[28.03308,-16.68167],[28.03481,-16.6802],[28.03587,-16.6797],[28.03713,-16.67958],[28.04015,-16.6803],[28.04174,-16.68024],[28.04508,-16.67942],[28.05214,-16.67713],[28.05219,-16.67801],[28.05276,-16.67857],[28.05276,-16.67909],[28.05343,-16.67966],[28.05788,-16.6871],[28.058,-16.68766],[28.05793,-16.69037],[28.05817,-16.69093],[28.0589,-16.69173],[28.05902,-16.69215],[28.05866,-16.69531],[28.05879,-16.70011],[28.05822,-16.70025],[28.05769,-16.70067],[28.05611,-16.70313],[28.05537,-16.70522],[28.05433,-16.70665],[28.05178,-16.70789],[28.05135,-16.70854],[28.05291,-16.71018],[28.05344,-16.71245],[28.05432,-16.71223],[28.0543,-16.71209],[28.05435,-16.71222],[28.05513,-16.71201],[28.05549,-16.71166],[28.05585,-16.71186],[28.05579,-16.71246],[28.0581,-16.7224],[28.0575,-16.72296],[28.05626,-16.72547],[28.05717,-16.72958],[28.06147,-16.72833],[28.06154,-16.72797],[28.06123,-16.72685],[28.06133,-16.72671],[28.06296,-16.72655],[28.06426,-16.72717],[28.06453,-16.72713],[28.0651,-16.7277],[28.06572,-16.72779],[28.066,-16.72755],[28.06631,-16.72622],[28.06718,-16.72591],[28.06752,-16.72548],[28.06778,-16.72612],[28.0688,-16.72741],[28.07048,-16.72792],[28.07142,-16.72758],[28.07222,-16.7281],[28.07215,-16.72839],[28.07164,-16.72806],[28.07218,-16.72814],[28.07223,-16.72841],[28.0711,-16.72812],[28.07108,-16.72768],[28.0715,-16.72758],[28.07396,-16.72924],[28.07482,-16.73125],[28.07775,-16.73223],[28.07824,-16.73213],[28.0807,-16.73023],[28.08096,-16.72986],[28.08115,-16.72903],[28.08613,-16.72848],[28.0863,-16.73079],[28.08601,-16.73134],[28.08516,-16.73201],[28.0852,-16.73235],[28.08609,-16.7326],[28.08782,-16.73211],[28.08929,-16.73506],[28.08959,-16.73516],[28.09023,-16.73481],[28.09142,-16.73479],[28.09164,-16.7356],[28.09468,-16.73831],[28.09505,-16.73936],[28.09478,-16.74047],[28.09487,-16.74088],[28.0945,-16.74102],[28.09334,-16.74333],[28.09328,-16.74412],[28.09376,-16.74453],[28.09518,-16.74443],[28.09592,-16.7448],[28.09717,-16.74705],[28.09952,-16.74944],[28.10002,-16.75049],[28.09996,-16.75113],[28.10016,-16.75155],[28.10222,-16.75336]]
   },
   {
@@ -3358,6 +3460,20 @@ const TITSA_LINES = [
     servicio:{ desde:"06:15", hasta:"22:35" },
     paradas:["7616","7615","8126","8134","7252","7203","7607","7608","7609","8333","7610","7714","7716","7715","7610","8333","7609","7608","7607","7202","8335","8336","7513","7514","7722","7449","8174","7151","7142","7944","8033","7147","7146","7145","7175","7140"],
     terminales:["7616","7140"],
+    /* Nota 127: donde no pasa, del GTFS de TITSA (lo explica la cabecera de este fichero). */
+    noPasa:[
+      { sentido:1, desde:0, hasta:0, claves:["7616","7616"] },
+      { sentido:1, desde:3, hasta:7, claves:["8134","7608"] },
+      { sentido:1, desde:13, hasta:13, claves:["7715","7715"] },
+      { sentido:1, desde:17, hasta:18, claves:["7608","7607"] },
+      { sentido:-1, desde:34, hasta:34, claves:["7175","7175"] },
+      { sentido:-1, desde:30, hasta:30, claves:["8033","8033"] },
+      { sentido:-1, desde:23, hasta:23, claves:["7514","7514"] },
+      { sentido:-1, desde:21, hasta:20, claves:["8336","8335"] },
+      { sentido:-1, desde:18, hasta:17, claves:["7607","7608"] },
+      { sentido:-1, desde:11, hasta:11, claves:["7714","7714"] },
+      { sentido:-1, desde:7, hasta:4, claves:["7608","7252"] },
+    ],
     /* Trazado real de la carretera. Fuente: shapes.txt del GTFS oficial de
        TITSA (13-ago-2026), shape 564. Simplificado con Douglas-Peucker a
        12 m: 161 puntos de 1398, 26.3 km. La distancia media de sus paradas a
@@ -3381,6 +3497,10 @@ const TITSA_LINES = [
     servicio:{ desde:"05:10", hasta:"23:30" },
     paradas:["9181","9314","9316","9317","9167","9318","9319","9320","9321","9179","9180","9322","9323","9325","9326","9327","9326"],
     terminales:["9181","9326"],
+    /* Nota 127: donde no pasa, del GTFS de TITSA (lo explica la cabecera de este fichero). */
+    noPasa:[
+      { sentido:-1, desde:2, hasta:1, claves:["9316","9314"] },
+    ],
     /* Trazado real de la carretera. Fuente: shapes.txt del GTFS oficial de
        TITSA (13-ago-2026), shape 672. Simplificado con Douglas-Peucker a
        12 m: 62 puntos de 318, 10.9 km. La distancia media de sus paradas a
@@ -3544,6 +3664,13 @@ const TITSA_LINES = [
     servicio:{ desde:"05:55", hasta:"22:35" },
     paradas:["4358","4357","4356","4355","4354","4353","4352","4351","4431","4492","4429","4428","4427","4426","4425","5233","4498","4423","4422","4421","4420","4419","4418","4417","4416","5207","5204","5201","4725","4726","5225","4727","4728","4729","4730","4412","4411","4410","4409","4408","5230","4406","4405","4404","4402","4403","4401","4400","4399","4398","4397","4396","4395","4394","4393","4392","5161","4391","4390","4389","4388","4535","4536","4119","4159","5259","4160","4161","4162","4163","4199","4197","4196","4088","4089","4091","4092","4093","4094","4095","4096","4097","5090"],
     terminales:["4358","5090"],
+    /* Nota 127: donde no pasa, del GTFS de TITSA (lo explica la cabecera de este fichero). */
+    noPasa:[
+      { sentido:1, desde:25, hasta:33, claves:["5207","4729"] },
+      { sentido:-1, desde:65, hasta:65, claves:["5259","5259"] },
+      { sentido:-1, desde:62, hasta:61, claves:["4536","4535"] },
+      { sentido:-1, desde:33, hasta:25, claves:["4729","5207"] },
+    ],
     /* Trazado real de la carretera. Fuente: shapes.txt del GTFS oficial de
        TITSA (13-ago-2026), shape 2714. Simplificado con Douglas-Peucker a
        12 m: 273 puntos de 1998, 32.8 km. La distancia media de sus paradas a
@@ -3570,6 +3697,15 @@ const TITSA_LINES = [
     servicio:{ desde:"05:15", hasta:"22:30" },
     paradas:["5090","4042","4043","4044","4045","4046","4048","5093","4193","4194","4089","4088","4196","4197","4198","4163","4162","4331","4639","4332","4333","4334","4335","4336","4337","4338","4340","4341","4342","4343","4344","4345","4346","4347","4348","4349","4350","4351","4352","4353","4354","4355","4356","4357","4358","4432","4434","4435","4436","4437","4438","4439","4440","4441","4442","4443","4444","4445","4446","4447","4448","4449","4450","4451","4453","4454","4455","4456","4457","4458","4460","4461"],
     terminales:["5090","4461"],
+    /* Nota 127: donde no pasa, del GTFS de TITSA (lo explica la cabecera de este fichero). */
+    noPasa:[
+      { sentido:1, desde:11, hasta:15, claves:["4088","4163"] },
+      { sentido:-1, desde:66, hasta:66, claves:["4455","4455"] },
+      { sentido:-1, desde:31, hasta:31, claves:["4345","4345"] },
+      { sentido:-1, desde:29, hasta:29, claves:["4343","4343"] },
+      { sentido:-1, desde:26, hasta:26, claves:["4340","4340"] },
+      { sentido:-1, desde:15, hasta:10, claves:["4163","4089"] },
+    ],
     /* Trazado real de la carretera. Fuente: shapes.txt del GTFS oficial de
        TITSA (13-ago-2026), shape 2917. Simplificado con Douglas-Peucker a
        12 m: 275 puntos de 1763, 45.0 km. La distancia media de sus paradas a
@@ -3632,6 +3768,10 @@ const TITSA_LINES = [
     servicio:{ desde:"05:00", hasta:"23:00" },
     paradas:["9181","9385","9386","9387","2670","1279","1280","1281","1282","2393","2625"],
     terminales:["9181","2625"],
+    /* Nota 127: donde no pasa, del GTFS de TITSA (lo explica la cabecera de este fichero). */
+    noPasa:[
+      { sentido:-1, desde:4, hasta:1, claves:["2670","9385"] },
+    ],
     via:[[28.459,-16.25272],[28.45871,-16.25261],[28.45868,-16.25276],[28.45907,-16.25291],[28.45908,-16.25331],[28.45984,-16.25338],[28.46001,-16.25371],[28.45977,-16.25396],[28.45779,-16.26234],[28.45789,-16.26279],[28.4577,-16.26306],[28.45737,-16.26476],[28.45635,-16.26752],[28.44893,-16.28111],[28.44676,-16.28722],[28.44658,-16.2882],[28.44673,-16.28932],[28.44733,-16.29038],[28.44846,-16.29108],[28.44995,-16.29115],[28.45281,-16.29087],[28.4536,-16.29103],[28.45455,-16.29158],[28.45902,-16.29559],[28.46062,-16.29729],[28.46128,-16.2983],[28.47937,-16.3167],[28.48011,-16.3173],[28.48027,-16.3173],[28.48044,-16.31689]]
   },
   {
@@ -3680,6 +3820,11 @@ const TITSA_LINES = [
     servicio:{ desde:"06:00", hasta:"22:00" },
     paradas:["4537","2625","1370","2393","1372","1373","1374","1280","2521","9413","2418"],
     terminales:["4537","2418"],
+    /* Nota 127: donde no pasa, del GTFS de TITSA (lo explica la cabecera de este fichero). */
+    noPasa:[
+      { sentido:1, desde:2, hasta:8, claves:["1370","2521"] },
+      { sentido:-1, desde:9, hasta:2, claves:["9413","1370"] },
+    ],
     /* Nota 124: donde no recoge o no deja, de la web de TITSA (el GTFS no lo trae). sentido: 1, el del recorrido;
        -1, al reves. desde y hasta: indices de «paradas», en el orden en que pasa, los dos incluidos; claves:
        las de esas dos paradas, para ver que siguen ahi. Lo usa busNoPara, en index.html. Nota 125: las de las
@@ -3701,6 +3846,13 @@ const TITSA_LINES = [
     servicio:{ desde:"05:40", hasta:"00:00" },
     paradas:["1327","1326","1325","1324","2724","2394","2537","1323","1322","1321","1320","1319","1318","1317","1316","1315","1314","1313","1342","1926","1925","1924","1923","1922","1921","1920","1919","1920","1921","1922","1923","1924","1925","1343","1311","1310","1309","1347","1307","1306","1305","1304","1303","1302","1354","1355","1299","1357","2396","2395","1294","1293","1292","1291","1290","2409","2582","2692","2625"],
     terminales:["1327","2625"],
+    /* Nota 127: donde no pasa, del GTFS de TITSA (lo explica la cabecera de este fichero). */
+    noPasa:[
+      { sentido:1, desde:19, hasta:32, claves:["1926","1925"] },
+      { sentido:-1, desde:57, hasta:55, claves:["2692","2409"] },
+      { sentido:-1, desde:33, hasta:19, claves:["1343","1926"] },
+      { sentido:-1, desde:6, hasta:4, claves:["2537","2724"] },
+    ],
     /* Trazado real de la carretera. Fuente: shapes.txt del GTFS oficial de
        TITSA (13-ago-2026), shape 2435. Simplificado con Douglas-Peucker a
        12 m: 173 puntos de 1155, 27.5 km. La distancia media de sus paradas a
@@ -3737,6 +3889,11 @@ const TITSA_LINES = [
     servicio:{ desde:"05:50", hasta:"21:40" },
     paradas:["2625","2549","1723","1183","1184","1185","1186","2368","2369","2370","1599","1600","1601","1602","1603","1604","1605","1606","1607","1608","1609","1610","1611","1612","1613","2796","1614","1615","1616","1617","1634","1635","2616","1619","1620","1621","1622","2795","1623","1624","1625","1624","1623","1640","1639","1638","1637","1645","1636","2800","1635","2616","1632","2799","1617","1650","1615","1614","2796","1613","1612","1611","1610","1609","1608","1607","2798","1606","1605","1604","1603","1602","1665","1600","1599","2370","2378","2368","1186","2169","1184","1290","2409","2582","2692","2625"],
     terminales:["2625","2625"],
+    /* Nota 127: donde no pasa, del GTFS de TITSA (lo explica la cabecera de este fichero). */
+    noPasa:[
+      { sentido:1, desde:32, hasta:32, claves:["2616","2616"] },
+      { sentido:1, desde:51, hasta:51, claves:["2616","2616"] },
+    ],
     /* Trazado real de la carretera. Fuente: shapes.txt del GTFS oficial de
        TITSA (13-ago-2026), shape 2041. Simplificado con Douglas-Peucker a
        12 m: 153 puntos de 1434, 31.9 km. La distancia media de sus paradas a
@@ -3820,6 +3977,13 @@ const TITSA_LINES = [
     servicio:{ desde:"06:30", hasta:"20:45" },
     paradas:["2625","2444","2096","2097","2098","2099","2100","2101","2102","2121","2120","2103","2104","2105","2106","2107","1842","1841","2728","2729","2730","2122"],
     terminales:["2625","2122"],
+    /* Nota 127: donde no pasa, del GTFS de TITSA (lo explica la cabecera de este fichero). */
+    noPasa:[
+      { sentido:1, desde:16, hasta:16, claves:["1842","1842"] },
+      { sentido:1, desde:18, hasta:21, claves:["2728","2122"] },
+      { sentido:-1, desde:21, hasta:18, claves:["2122","2728"] },
+      { sentido:-1, desde:16, hasta:16, claves:["1842","1842"] },
+    ],
     via:[[28.48044,-16.31689],[28.48028,-16.31739],[28.48131,-16.31849],[28.48103,-16.31902],[28.4814,-16.32298],[28.48049,-16.32297],[28.47924,-16.32342],[28.4772,-16.32303],[28.47595,-16.32357],[28.47323,-16.32387],[28.47121,-16.32465],[28.47019,-16.32569],[28.46853,-16.32666],[28.46741,-16.32675],[28.46628,-16.32734],[28.46184,-16.32772],[28.45734,-16.32926],[28.45554,-16.3305],[28.45404,-16.32642],[28.4535,-16.32681],[28.45264,-16.32571],[28.45323,-16.32512],[28.45396,-16.32603],[28.45498,-16.32861],[28.45545,-16.3305],[28.45276,-16.3307],[28.44946,-16.3304],[28.44746,-16.33064],[28.4456,-16.33238],[28.44278,-16.33426],[28.44187,-16.33454],[28.44084,-16.33516],[28.43938,-16.33632],[28.43899,-16.33693],[28.43871,-16.33798],[28.43798,-16.33837],[28.43748,-16.33895],[28.43475,-16.34062],[28.43295,-16.34148],[28.4322,-16.34209],[28.43098,-16.34273],[28.42987,-16.3418],[28.4293,-16.34076],[28.42857,-16.34115],[28.4284,-16.34173],[28.42845,-16.34124]]
   },
   {
@@ -3892,6 +4056,13 @@ const TITSA_LINES = [
     servicio:{ desde:"06:00", hasta:"21:45" },
     paradas:["9181","9414","9419","9420","9486","9423","9424","9425","9192","9193","9402","9194","9195","9196","9197","9198","9453","9200"],
     terminales:["9181","9200"],
+    /* Nota 127: donde no pasa, del GTFS de TITSA (lo explica la cabecera de este fichero). */
+    noPasa:[
+      { sentido:-1, desde:16, hasta:15, claves:["9453","9198"] },
+      { sentido:-1, desde:12, hasta:12, claves:["9195","9195"] },
+      { sentido:-1, desde:8, hasta:8, claves:["9192","9192"] },
+      { sentido:-1, desde:6, hasta:1, claves:["9424","9414"] },
+    ],
     /* Trazado real de la carretera. Fuente: shapes.txt del GTFS oficial de
        TITSA (13-ago-2026), shape 641. Simplificado con Douglas-Peucker a
        12 m: 51 puntos de 331, 6.5 km. La distancia media de sus paradas a
@@ -3910,6 +4081,12 @@ const TITSA_LINES = [
     servicio:{ desde:"06:20", hasta:"21:00" },
     paradas:["9229","9187","9188","9189","9277","9401","9194","9195","9222","9224","9225","9396","9198","9453","9200"],
     terminales:["9229","9200"],
+    /* Nota 127: donde no pasa, del GTFS de TITSA (lo explica la cabecera de este fichero). */
+    noPasa:[
+      { sentido:-1, desde:13, hasta:9, claves:["9453","9224"] },
+      { sentido:-1, desde:7, hasta:7, claves:["9195","9195"] },
+      { sentido:-1, desde:5, hasta:1, claves:["9401","9187"] },
+    ],
     via:[[28.46747,-16.25537],[28.46744,-16.25668],[28.46784,-16.2611],[28.46798,-16.26137],[28.46788,-16.26162],[28.46813,-16.26437],[28.47003,-16.27079],[28.47114,-16.27212],[28.473,-16.27125],[28.47413,-16.27241],[28.47463,-16.27348],[28.47447,-16.27397],[28.47372,-16.2745],[28.47352,-16.27491],[28.47417,-16.27485],[28.47467,-16.27599],[28.47453,-16.27653],[28.47293,-16.27591],[28.47265,-16.27595],[28.47235,-16.27631],[28.47174,-16.27901],[28.47014,-16.27898],[28.46943,-16.27997],[28.46852,-16.28019],[28.46818,-16.27989],[28.46817,-16.27929]]
   },
   {
@@ -3918,6 +4095,12 @@ const TITSA_LINES = [
     servicio:{ desde:"06:00", hasta:"22:00" },
     paradas:["9181","9414","9213","9214","9143","9215","9216","9217","9218","2357","9220","9221","9193","9402","9194","9195","9222","9224","9225","9396","9198","9453","9200"],
     terminales:["9181","9200"],
+    /* Nota 127: donde no pasa, del GTFS de TITSA (lo explica la cabecera de este fichero). */
+    noPasa:[
+      { sentido:-1, desde:21, hasta:17, claves:["9453","9224"] },
+      { sentido:-1, desde:15, hasta:15, claves:["9195","9195"] },
+      { sentido:-1, desde:6, hasta:1, claves:["9216","9414"] },
+    ],
     /* Trazado real de la carretera. Fuente: shapes.txt del GTFS oficial de
        TITSA (13-ago-2026), shape 660. Simplificado con Douglas-Peucker a
        12 m: 51 puntos de 356, 7.5 km. La distancia media de sus paradas a
@@ -3930,6 +4113,10 @@ const TITSA_LINES = [
     servicio:{ desde:"06:00", hasta:"21:30" },
     paradas:["9181","9414","9213","9214","9143","9215","9137","9136","9132","9140","9142","9134","9119","9110","9114","9123","9282","9117","9125","9286","9403","9404","9405","9406","9407","9408","9111","9109","9107","9108","9117","9123","9114","9113","9119","9134","9138","9140","9132","9139","9146","9149","9296","9213","9450"],
     terminales:["9181","9450"],
+    /* Nota 127: donde no pasa, del GTFS de TITSA (lo explica la cabecera de este fichero). */
+    noPasa:[
+      { sentido:-1, desde:44, hasta:0, claves:["9450","9181"] },
+    ],
     /* Trazado real de la carretera. Fuente: shapes.txt del GTFS oficial de
        TITSA (13-ago-2026), shape 662. Simplificado con Douglas-Peucker a
        12 m: 102 puntos de 612, 16.3 km. La distancia media de sus paradas a
@@ -3942,6 +4129,16 @@ const TITSA_LINES = [
     servicio:{ desde:"05:30", hasta:"22:45" },
     paradas:["9284","9285","9131","9116","9474","9109","9107","9108","9117","9282","9284","9288","2442","1381","9281","9280","9279","9394","9395","9201","9202","9203","9204","9205","9206","9207","9208","9209","9294","9295","9152","9154","9158","9160","9163","9165","9167","9170","9171","9173","9174","9176","9462"],
     terminales:["9284","9462"],
+    /* Nota 127: donde no pasa, del GTFS de TITSA (lo explica la cabecera de este fichero). */
+    noPasa:[
+      { sentido:1, desde:1, hasta:3, claves:["9285","9116"] },
+      { sentido:-1, desde:41, hasta:40, claves:["9176","9174"] },
+      { sentido:-1, desde:30, hasta:30, claves:["9152","9152"] },
+      { sentido:-1, desde:27, hasta:27, claves:["9209","9209"] },
+      { sentido:-1, desde:23, hasta:20, claves:["9205","9202"] },
+      { sentido:-1, desde:13, hasta:11, claves:["1381","9288"] },
+      { sentido:-1, desde:9, hasta:5, claves:["9282","9109"] },
+    ],
     /* Trazado real de la carretera. Fuente: shapes.txt del GTFS oficial de
        TITSA (13-ago-2026), shape 1710. Simplificado con Douglas-Peucker a
        12 m: 83 puntos de 505, 13.3 km. La distancia media de sus paradas a
@@ -3960,6 +4157,12 @@ const TITSA_LINES = [
     servicio:{ desde:"06:45", hasta:"21:00" },
     paradas:["2418","9385","9145","9147","9153","9230","9231","9232","9233","9234","9235","9479","9236","9237","9238","9239","9265","9240","9241","9242","9243","1863"],
     terminales:["2418","1863"],
+    /* Nota 127: donde no pasa, del GTFS de TITSA (lo explica la cabecera de este fichero). */
+    noPasa:[
+      { sentido:-1, desde:11, hasta:11, claves:["9479","9479"] },
+      { sentido:-1, desde:4, hasta:4, claves:["9153","9153"] },
+      { sentido:-1, desde:2, hasta:2, claves:["9145","9145"] },
+    ],
     via:[[28.45917,-16.25128],[28.45847,-16.25161],[28.45818,-16.25288],[28.45825,-16.25305],[28.45999,-16.25355],[28.45996,-16.25383],[28.45978,-16.25389],[28.45919,-16.25647],[28.4595,-16.25697],[28.46802,-16.25599],[28.46956,-16.25463],[28.47038,-16.25557],[28.47078,-16.25571],[28.47587,-16.25515],[28.47596,-16.25705],[28.47622,-16.25731],[28.47746,-16.25609],[28.47761,-16.25637],[28.47722,-16.25688],[28.47725,-16.2571],[28.4779,-16.25681],[28.47881,-16.25674],[28.47989,-16.25712],[28.48004,-16.25698],[28.48,-16.25644],[28.48076,-16.25623],[28.48148,-16.25561],[28.48161,-16.25583],[28.4815,-16.25634],[28.48101,-16.25725],[28.48234,-16.25686],[28.48223,-16.25737],[28.48166,-16.25812],[28.48212,-16.25812],[28.48272,-16.25772],[28.4829,-16.25783],[28.48207,-16.25921],[28.48267,-16.26049],[28.48267,-16.26118],[28.48233,-16.26149],[28.48237,-16.26173],[28.48263,-16.26168],[28.4829,-16.26006],[28.48314,-16.2599],[28.4838,-16.26045],[28.48437,-16.26135],[28.48545,-16.26207],[28.48655,-16.26244],[28.48664,-16.26304],[28.48617,-16.2637],[28.48632,-16.26423],[28.48626,-16.26506],[28.48656,-16.26596],[28.48763,-16.26753],[28.48811,-16.26875],[28.4897,-16.26999],[28.49095,-16.27053],[28.49237,-16.27147],[28.49267,-16.27189]]
   },
   {
@@ -3968,6 +4171,11 @@ const TITSA_LINES = [
     servicio:{ desde:"07:00", hasta:"20:30" },
     paradas:["2418","9385","9145","9147","9153","9157","9161","9165","9490","9491","9167","9166","9355","9493","9494","9359","9360","9352","9347","9210","2418"],
     terminales:["2418","2418"],
+    /* Nota 127: donde no pasa, del GTFS de TITSA (lo explica la cabecera de este fichero). */
+    noPasa:[
+      { sentido:1, desde:6, hasta:14, claves:["9161","9494"] },
+      { sentido:1, desde:18, hasta:18, claves:["9347","9347"] },
+    ],
     /* Trazado real de la carretera. Fuente: shapes.txt del GTFS oficial de
        TITSA (13-ago-2026), shape 3196. Simplificado con Douglas-Peucker a
        12 m: 34 puntos de 203, 7.6 km. La distancia media de sus paradas a
@@ -3980,6 +4188,12 @@ const TITSA_LINES = [
     servicio:{ desde:"06:30", hasta:"20:45" },
     paradas:["9181","9393","9444","9459","9439","9435","9436","9402","9194","9195","9196","9197","9198","9453","9200"],
     terminales:["9181","9200"],
+    /* Nota 127: donde no pasa, del GTFS de TITSA (lo explica la cabecera de este fichero). */
+    noPasa:[
+      { sentido:-1, desde:13, hasta:12, claves:["9453","9198"] },
+      { sentido:-1, desde:9, hasta:9, claves:["9195","9195"] },
+      { sentido:-1, desde:1, hasta:1, claves:["9393","9393"] },
+    ],
     /* Trazado real de la carretera. Fuente: shapes.txt del GTFS oficial de
        TITSA (13-ago-2026), shape 1711. Simplificado con Douglas-Peucker a
        12 m: 41 puntos de 307, 5.9 km. La distancia media de sus paradas a
@@ -4006,6 +4220,13 @@ const TITSA_LINES = [
     servicio:{ desde:"06:00", hasta:"21:30" },
     paradas:["9181","1279","1280","1509","1424","1419","1420","1515","1518","1519","1520","1521","2354","1566","1524","1525","1526","1527","1529","2828","1536","1538","2414"],
     terminales:["9181","2414"],
+    /* Nota 127: donde no pasa, del GTFS de TITSA (lo explica la cabecera de este fichero). */
+    noPasa:[
+      { sentido:1, desde:0, hasta:3, claves:["9181","1509"] },
+      { sentido:-1, desde:12, hasta:12, claves:["2354","2354"] },
+      { sentido:-1, desde:5, hasta:5, claves:["1419","1419"] },
+      { sentido:-1, desde:2, hasta:0, claves:["1280","9181"] },
+    ],
     /* Trazado real de la carretera. Fuente: shapes.txt del GTFS oficial de
        TITSA (13-ago-2026), shape 3106. Simplificado con Douglas-Peucker a
        12 m: 65 puntos de 467, 13.0 km. La distancia media de sus paradas a
@@ -4023,6 +4244,16 @@ const TITSA_LINES = [
     servicio:{ desde:"05:30", hasta:"22:30" },
     paradas:["9181","1747","1748","2358","1764","1767","1769","1770","1772","1773","1774","2587","2664","1764","1760","1763","1749","2363","2583","2354","1521","1520","1519","1573","1515","1420","1422","2588","1509","1580","1507","1506","1505","9114","9113","9119","9134","9138","9140","9132","9122","1378","9130","9145","9147","9213","9450"],
     terminales:["9181","9450"],
+    /* Nota 127: donde no pasa, del GTFS de TITSA (lo explica la cabecera de este fichero). */
+    noPasa:[
+      { sentido:1, desde:17, hasta:44, claves:["2363","9147"] },
+      { sentido:-1, desde:44, hasta:40, claves:["9147","9122"] },
+      { sentido:-1, desde:27, hasta:26, claves:["2588","1422"] },
+      { sentido:-1, desde:14, hasta:14, claves:["1760","1760"] },
+      { sentido:-1, desde:12, hasta:11, claves:["2664","2587"] },
+      { sentido:-1, desde:3, hasta:3, claves:["2358","2358"] },
+      { sentido:-1, desde:1, hasta:1, claves:["1747","1747"] },
+    ],
     via:[[28.459,-16.25272],[28.45922,-16.252],[28.45871,-16.25184],[28.45825,-16.25316],[28.45754,-16.25305],[28.45602,-16.2535],[28.45048,-16.26352],[28.44987,-16.2664],[28.44901,-16.26779],[28.44841,-16.26928],[28.44408,-16.27417],[28.4428,-16.27652],[28.44281,-16.27693],[28.44256,-16.27713],[28.44192,-16.27864],[28.44139,-16.27901],[28.44061,-16.2789],[28.43989,-16.27909],[28.43881,-16.27979],[28.4342,-16.28407],[28.43352,-16.28537],[28.43282,-16.28792],[28.4318,-16.29477],[28.4317,-16.29672],[28.43184,-16.29746],[28.43205,-16.29751],[28.43211,-16.29775],[28.43201,-16.29799],[28.43178,-16.29801],[28.4316,-16.29768],[28.43082,-16.29752],[28.43062,-16.29778],[28.43038,-16.29773],[28.4302,-16.29804],[28.43036,-16.29915],[28.42978,-16.30064],[28.42866,-16.30145],[28.42507,-16.30292],[28.4249,-16.30342],[28.42471,-16.30346],[28.42266,-16.3027],[28.42233,-16.30277],[28.42217,-16.30254],[28.42105,-16.30207],[28.42193,-16.29885],[28.4232,-16.29812],[28.42281,-16.29665],[28.42432,-16.29599],[28.42461,-16.29602],[28.42667,-16.29729],[28.42718,-16.29825],[28.42336,-16.30009],[28.42259,-16.3022],[28.42268,-16.30262],[28.42411,-16.30312],[28.42484,-16.30301],[28.42506,-16.30332],[28.42608,-16.30316],[28.4265,-16.30408],[28.42688,-16.30422],[28.42687,-16.30466],[28.4285,-16.30501],[28.42837,-16.30585],[28.42709,-16.30567],[28.42444,-16.3059],[28.42394,-16.30645],[28.42289,-16.30707],[28.42305,-16.30735],[28.42371,-16.30723],[28.42514,-16.3076],[28.4257,-16.30803],[28.42638,-16.30893],[28.42684,-16.30919],[28.42674,-16.30949],[28.42562,-16.30952],[28.42452,-16.31142],[28.42454,-16.31177],[28.42529,-16.31199],[28.42616,-16.3129],[28.42696,-16.31256],[28.42817,-16.31275],[28.43023,-16.31163],[28.43119,-16.312],[28.4318,-16.31193],[28.43333,-16.31094],[28.43519,-16.30818],[28.44001,-16.30343],[28.44033,-16.30292],[28.44083,-16.30277],[28.44387,-16.30073],[28.44528,-16.30015],[28.44649,-16.2994],[28.44666,-16.29896],[28.44646,-16.29328],[28.44677,-16.29169],[28.44661,-16.29122],[28.44813,-16.28748],[28.44813,-16.28707],[28.44843,-16.28678],[28.44901,-16.28541],[28.45191,-16.28131],[28.4528,-16.28024],[28.45455,-16.27903],[28.45482,-16.27864],[28.45458,-16.27818],[28.4528,-16.27799],[28.45151,-16.27749],[28.45128,-16.27715],[28.45181,-16.27649],[28.45397,-16.27504],[28.45534,-16.27384],[28.45686,-16.27312],[28.45826,-16.27287],[28.46014,-16.27052],[28.46005,-16.27003],[28.45766,-16.2683],[28.45733,-16.26779],[28.45596,-16.2671],[28.45549,-16.26629],[28.45637,-16.26527],[28.45692,-16.26429],[28.45698,-16.26382],[28.45699,-16.26126],[28.45588,-16.25831],[28.45597,-16.25809],[28.45801,-16.25715],[28.46352,-16.25655],[28.46366,-16.25371],[28.46276,-16.25271],[28.45969,-16.25386],[28.45954,-16.25364],[28.45979,-16.25292],[28.45983,-16.25232],[28.45969,-16.25222]]
   },
   {
@@ -4031,6 +4262,11 @@ const TITSA_LINES = [
     servicio:{ desde:"06:00", hasta:"21:45" },
     paradas:["9181","1747","1748","2358","1749","1750","2452","2448","2449","2450","2451","1751","1752","1760","1763","1764","1767","1100","1101","1102","1103","2678","2606","2678","1103","1102","1101","1100","1769","1770","1772","1773","1774","1775","1782","1784","1378","9130","9145","9147","9213","9450"],
     terminales:["9181","9450"],
+    /* Nota 127: donde no pasa, del GTFS de TITSA (lo explica la cabecera de este fichero). */
+    noPasa:[
+      { sentido:1, desde:17, hasta:27, claves:["1100","1100"] },
+      { sentido:-1, desde:41, hasta:0, claves:["9450","9181"] },
+    ],
     /* Trazado real de la carretera. Fuente: shapes.txt del GTFS oficial de
        TITSA (13-ago-2026), shape 2431. Simplificado con Douglas-Peucker a
        12 m: 143 puntos de 1052, 25.8 km. La distancia media de sus paradas a
@@ -4043,6 +4279,10 @@ const TITSA_LINES = [
     servicio:{ desde:"05:30", hasta:"22:30" },
     paradas:["9181","1747","1748","2358","1764","1767","1769","1770","1772","1773","1774","2587","2664","1764","1760","1763","1749","2363","2583","2354","1521","1520","1519","1573","1515","1420","1422","2588","1509","1580","1507","1506","1505","9114","9113","9119","9134","9138","9409","9410","9295","9296","9213","9450"],
     terminales:["9181","9450"],
+    /* Nota 127: donde no pasa, del GTFS de TITSA (lo explica la cabecera de este fichero). */
+    noPasa:[
+      { sentido:-1, desde:43, hasta:0, claves:["9450","9181"] },
+    ],
     /* Trazado real de la carretera. Fuente: shapes.txt del GTFS oficial de
        TITSA (13-ago-2026), shape 1518. Simplificado con Douglas-Peucker a
        12 m: 135 puntos de 571, 21.9 km. La distancia media de sus paradas a
@@ -4055,6 +4295,11 @@ const TITSA_LINES = [
     servicio:{ desde:"06:15", hasta:"21:15" },
     paradas:["9456","9457","1818","2780","1817","1816","1824","1825","1812","1811","2501","1808","1806","1805","1804","1420","1422","2588","1509","1580","1507","1506","1505","9114","1376","9144","9146","9149","9296","9213","9450"],
     terminales:["9456","9450"],
+    /* Nota 127: donde no pasa, del GTFS de TITSA (lo explica la cabecera de este fichero). */
+    noPasa:[
+      { sentido:-1, desde:29, hasta:24, claves:["9213","1376"] },
+      { sentido:-1, desde:17, hasta:16, claves:["2588","1422"] },
+    ],
     /* Trazado real de la carretera. Fuente: shapes.txt del GTFS oficial de
        TITSA (13-ago-2026), shape 708. Simplificado con Douglas-Peucker a
        12 m: 60 puntos de 399, 10.6 km. La distancia media de sus paradas a
@@ -4067,6 +4312,14 @@ const TITSA_LINES = [
     servicio:{ desde:"06:10", hasta:"20:30" },
     paradas:["9181","1279","1280","1509","1510","1419","1420","1515","1518","1519","1831","1832","1833","1834","1835","1836","1837","1838","1839","1840","1841","2728","2729","2730","2122"],
     terminales:["9181","2122"],
+    /* Nota 127: donde no pasa, del GTFS de TITSA (lo explica la cabecera de este fichero). */
+    noPasa:[
+      { sentido:1, desde:0, hasta:3, claves:["9181","1509"] },
+      { sentido:1, desde:21, hasta:24, claves:["2728","2122"] },
+      { sentido:-1, desde:24, hasta:21, claves:["2122","2728"] },
+      { sentido:-1, desde:5, hasta:5, claves:["1419","1419"] },
+      { sentido:-1, desde:2, hasta:0, claves:["1280","9181"] },
+    ],
     /* Trazado real de la carretera. Fuente: shapes.txt del GTFS oficial de
        TITSA (13-ago-2026), shape 2772. Simplificado con Douglas-Peucker a
        12 m: 93 puntos de 629, 14.4 km. La distancia media de sus paradas a
@@ -4128,6 +4381,10 @@ const TITSA_LINES = [
     servicio:{ desde:"06:10", hasta:"21:15" },
     paradas:["9181","9314","9316","9317","9167","9318","9319","9320","9321","9179","9180","9322","9323","9325","9326","1705","1709","1711","1720","1722","1724","1725","2806","1726"],
     terminales:["9181","1726"],
+    /* Nota 127: donde no pasa, del GTFS de TITSA (lo explica la cabecera de este fichero). */
+    noPasa:[
+      { sentido:-1, desde:2, hasta:1, claves:["9316","9314"] },
+    ],
     /* Trazado real de la carretera. Fuente: shapes.txt del GTFS oficial de
        TITSA (13-ago-2026), shape 728. Simplificado con Douglas-Peucker a
        12 m: 135 puntos de 945, 17.4 km. La distancia media de sus paradas a
@@ -4178,6 +4435,12 @@ const TITSA_LINES = [
     servicio:{ desde:"06:10", hasta:"21:30" },
     paradas:["9181","9385","9386","9387","1279","1280","1281","1282","2605","2612","2016","1442","1443","1444","1445","2614","1446","1447","1448","1449","1450","2591","2593","2596","2597","2509","2555"],
     terminales:["9181","2555"],
+    /* Nota 127: donde no pasa, del GTFS de TITSA (lo explica la cabecera de este fichero). */
+    noPasa:[
+      { sentido:-1, desde:23, hasta:23, claves:["2596","2596"] },
+      { sentido:-1, desde:11, hasta:11, claves:["1442","1442"] },
+      { sentido:-1, desde:3, hasta:1, claves:["9387","9385"] },
+    ],
     via:[[28.459,-16.25272],[28.45907,-16.25331],[28.45984,-16.25343],[28.45998,-16.25369],[28.45978,-16.25396],[28.4578,-16.26231],[28.45789,-16.26279],[28.45672,-16.26669],[28.45469,-16.27066],[28.44967,-16.27954],[28.44779,-16.28402],[28.44671,-16.28739],[28.44659,-16.28833],[28.44699,-16.28986],[28.44749,-16.29051],[28.44828,-16.29102],[28.44929,-16.29118],[28.45279,-16.29086],[28.45372,-16.29107],[28.45453,-16.29155],[28.45899,-16.29556],[28.4596,-16.29622],[28.45959,-16.29649],[28.45913,-16.29689],[28.45788,-16.29586],[28.45571,-16.29592],[28.45503,-16.29612],[28.45423,-16.29687],[28.45339,-16.29827],[28.45315,-16.29932],[28.45136,-16.30182],[28.4502,-16.30409],[28.44753,-16.30688],[28.44665,-16.3081],[28.44658,-16.30888],[28.4459,-16.3089],[28.444,-16.31073],[28.44176,-16.31443],[28.43852,-16.31839],[28.43729,-16.31924],[28.43559,-16.31982],[28.43706,-16.32209],[28.43701,-16.32236],[28.4313,-16.32391],[28.4312,-16.32378],[28.43163,-16.32295],[28.43175,-16.32227],[28.43157,-16.32113],[28.43123,-16.32096],[28.42899,-16.32209],[28.4278,-16.32321],[28.42763,-16.32361],[28.42736,-16.32346],[28.42748,-16.32312]]
   },
     {
@@ -4192,6 +4455,12 @@ const TITSA_LINES = [
     servicio:{ desde:"05:40", hasta:"22:15" },
     paradas:["2555","2509","1451","1450","1449","1448","1447","1446","2614","1445","1444","1443","1441","1463","1438","1419","1422","2588","1509","1580","1507","1506","1505","9114","9113","9119","9134","9138","9140","9132","9122","1378","9130","9145","9147","9213","9450"],
     terminales:["2555","9450"],
+    /* Nota 127: donde no pasa, del GTFS de TITSA (lo explica la cabecera de este fichero). */
+    noPasa:[
+      { sentido:1, desde:28, hasta:34, claves:["9140","9147"] },
+      { sentido:-1, desde:35, hasta:30, claves:["9213","9122"] },
+      { sentido:-1, desde:17, hasta:15, claves:["2588","1419"] },
+    ],
     via:[[28.42748,-16.32312],[28.42941,-16.32156],[28.43145,-16.32059],[28.43173,-16.32064],[28.43684,-16.31922],[28.43825,-16.31834],[28.44156,-16.31438],[28.44404,-16.31037],[28.4458,-16.30875],[28.44601,-16.30814],[28.44648,-16.30801],[28.4477,-16.30636],[28.45002,-16.30403],[28.45122,-16.30169],[28.45284,-16.29946],[28.45029,-16.29707],[28.44907,-16.29663],[28.44767,-16.29851],[28.44686,-16.29938],[28.44664,-16.29939],[28.44646,-16.29314],[28.44676,-16.29176],[28.44662,-16.29117],[28.44814,-16.28746],[28.44814,-16.2871],[28.44842,-16.28684],[28.44914,-16.28523],[28.45276,-16.2803],[28.45449,-16.27912],[28.45482,-16.27867],[28.45479,-16.27836],[28.45457,-16.27819],[28.45282,-16.27799],[28.45136,-16.27735],[28.45134,-16.27707],[28.45178,-16.27654],[28.4541,-16.27493],[28.45534,-16.27384],[28.45682,-16.27315],[28.45831,-16.27285],[28.46019,-16.27047],[28.46009,-16.27006],[28.45777,-16.2684],[28.45733,-16.26776],[28.45597,-16.26712],[28.45547,-16.26622],[28.45615,-16.26558],[28.45683,-16.26452],[28.45697,-16.26394],[28.45697,-16.26137],[28.45591,-16.25839],[28.45595,-16.25817],[28.45802,-16.25719],[28.46357,-16.25646],[28.46367,-16.25372],[28.46283,-16.25276],[28.45974,-16.2539],[28.45954,-16.25365],[28.45978,-16.25293],[28.45983,-16.25234],[28.45969,-16.25222]]
   },
   {
@@ -4200,6 +4469,13 @@ const TITSA_LINES = [
     servicio:{ desde:"06:15", hasta:"21:20" },
     paradas:["2617","2618","2562","2404","2403","2027","2743","2744","1899","2736","2029","2016","1442","1441","1463","1438","1419","1422","2588","1509","1903","1280","2521","9413","9181"],
     terminales:["2617","9181"],
+    /* Nota 127: donde no pasa, del GTFS de TITSA (lo explica la cabecera de este fichero). */
+    noPasa:[
+      { sentido:-1, desde:23, hasta:23, claves:["9413","9413"] },
+      { sentido:-1, desde:20, hasta:20, claves:["1903","1903"] },
+      { sentido:-1, desde:18, hasta:16, claves:["2588","1419"] },
+      { sentido:-1, desde:12, hasta:10, claves:["1442","2029"] },
+    ],
     /* Trazado real de la carretera. Fuente: shapes.txt del GTFS oficial de
        TITSA (13-ago-2026), shape 241. Simplificado con Douglas-Peucker a
        12 m: 52 puntos de 454, 10.3 km. La distancia media de sus paradas a
@@ -4243,6 +4519,10 @@ const TITSA_LINES = [
     servicio:{ desde:"06:20", hasta:"21:20" },
     paradas:["9181","9385","9386","9387","9136","9132","9140","9142","9297","9298","9299","9300","9301","9302","9117","9109","9107","9108","9117","9431","9305","9306","9299","9298","9297","9140","9132","9139","9228","9387","9386","9385","9450"],
     terminales:["9181","9450"],
+    /* Nota 127: donde no pasa, del GTFS de TITSA (lo explica la cabecera de este fichero). */
+    noPasa:[
+      { sentido:-1, desde:32, hasta:0, claves:["9450","9181"] },
+    ],
     /* Trazado real de la carretera. Fuente: shapes.txt del GTFS oficial de
        TITSA (13-ago-2026), shape 2980. Simplificado con Douglas-Peucker a
        12 m: 55 puntos de 427, 10.2 km. La distancia media de sus paradas a
@@ -4282,6 +4562,10 @@ const TITSA_LINES = [
     servicio:{ desde:"06:10", hasta:"21:05" },
     paradas:["2625","1391","1390","1389","1737","1739","2329","2636","1695","1696","1697","1698","2613","1700","2535","1702","2541","2492","2493","2409","2415","1713","1714","1715","1716","2648","1717","1718","2482","1723","1290","1710","2431","1732","2632","2646","2625","1391","1390","1389","1737","1739","2329","2636","1695","1696","1697"],
     terminales:["2625","1697"],
+    /* Nota 127: donde no pasa, del GTFS de TITSA (lo explica la cabecera de este fichero). */
+    noPasa:[
+      { sentido:-1, desde:46, hasta:0, claves:["1697","2625"] },
+    ],
     /* Trazado real de la carretera. Fuente: shapes.txt del GTFS oficial de
        TITSA (13-ago-2026), shape 1557. Simplificado con Douglas-Peucker a
        12 m: 93 puntos de 828, 15.7 km. La distancia media de sus paradas a
@@ -4312,6 +4596,13 @@ const TITSA_LINES = [
     servicio:{ desde:"06:30", hasta:"20:30" },
     paradas:["2625","2549","1723","1183","1184","1185","1186","2585","1187","1188","1189","1190","1191","1692","1693","1694","1190","1191","1680","1681","1682","1683","1684","1685"],
     terminales:["2625","1685"],
+    /* Nota 127: donde no pasa, del GTFS de TITSA (lo explica la cabecera de este fichero). */
+    noPasa:[
+      { sentido:-1, desde:17, hasta:16, claves:["1191","1190"] },
+      { sentido:-1, desde:12, hasta:11, claves:["1191","1190"] },
+      { sentido:-1, desde:5, hasta:5, claves:["1185","1185"] },
+      { sentido:-1, desde:3, hasta:1, claves:["1183","2549"] },
+    ],
     via:[[28.48044,-16.31689],[28.48026,-16.3174],[28.48064,-16.3179],[28.4811,-16.31815],[28.48733,-16.32499],[28.49012,-16.3277],[28.49007,-16.33341],[28.48981,-16.33708],[28.49013,-16.33818],[28.48972,-16.33901],[28.48946,-16.34626],[28.48956,-16.34711],[28.49022,-16.34897],[28.48968,-16.35002],[28.48966,-16.3515],[28.49076,-16.35543],[28.49109,-16.35814],[28.49139,-16.3634],[28.49234,-16.36686],[28.49231,-16.37035],[28.49176,-16.37172],[28.49226,-16.37318],[28.49207,-16.37397],[28.49135,-16.3748],[28.49288,-16.37569],[28.49549,-16.37673],[28.49443,-16.37235],[28.4931,-16.36831],[28.49229,-16.36662],[28.49228,-16.37035],[28.49172,-16.37171],[28.49223,-16.37318],[28.49201,-16.37403],[28.49131,-16.37478],[28.49247,-16.37554],[28.49554,-16.37687],[28.496,-16.37795],[28.4963,-16.38108],[28.49666,-16.38212],[28.49923,-16.38495],[28.50073,-16.38813],[28.50168,-16.38877]]
   },
 
@@ -4388,6 +4679,13 @@ const TITSA_LINES = [
     servicio:{ desde:"06:15", hasta:"21:30" },
     paradas:["9181","9414","9419","9420","9153","9230","9259","9260","9274","9275","9276","9262","9263","9267","9264","9426","9265","9240"],
     terminales:["9181","9240"],
+    /* Nota 127: donde no pasa, del GTFS de TITSA (lo explica la cabecera de este fichero). */
+    noPasa:[
+      { sentido:1, desde:15, hasta:17, claves:["9426","9240"] },
+      { sentido:-1, desde:17, hasta:15, claves:["9240","9426"] },
+      { sentido:-1, desde:9, hasta:9, claves:["9275","9275"] },
+      { sentido:-1, desde:4, hasta:1, claves:["9153","9414"] },
+    ],
     /* Trazado real de la carretera. Fuente: shapes.txt del GTFS oficial de
        TITSA (13-ago-2026), shape 2960. Simplificado con Douglas-Peucker a
        12 m: 79 puntos de 499, 8.2 km. La distancia media de sus paradas a
@@ -4400,6 +4698,11 @@ const TITSA_LINES = [
     servicio:{ desde:"06:45", hasta:"20:15" },
     paradas:["2606","2678","1103","1102","1101","1100","1769","1770","1772","1773","1774","1775","1782","1784","9413","9450"],
     terminales:["2606","9450"],
+    /* Nota 127: donde no pasa, del GTFS de TITSA (lo explica la cabecera de este fichero). */
+    noPasa:[
+      { sentido:-1, desde:14, hasta:13, claves:["9413","1784"] },
+      { sentido:-1, desde:11, hasta:6, claves:["1775","1769"] },
+    ],
     /* Trazado real de la carretera. Fuente: shapes.txt del GTFS oficial de
        TITSA (13-ago-2026), shape 718. Simplificado con Douglas-Peucker a
        12 m: 53 puntos de 188, 10.3 km. La distancia media de sus paradas a
@@ -4412,6 +4715,12 @@ const TITSA_LINES = [
     servicio:{ desde:"06:00", hasta:"21:30" },
     paradas:["2086","2085","2084","2083","2082","2050","2049","2048","2047","2046","2063","2064","2065","2066","2067","2068","2069","2070","2069","2068","2067","2066","2065","2064","2063","2045","2044","2043","2042","2346","1697","1698","2613","1370","2026","2830"],
     terminales:["2086","2830"],
+    /* Nota 127: donde no pasa, del GTFS de TITSA (lo explica la cabecera de este fichero). */
+    noPasa:[
+      { sentido:1, desde:29, hasta:34, claves:["2346","2026"] },
+      { sentido:-1, desde:34, hasta:29, claves:["2026","2346"] },
+      { sentido:-1, desde:24, hasta:10, claves:["2063","2063"] },
+    ],
     /* Trazado real de la carretera. Fuente: shapes.txt del GTFS oficial de
        TITSA (13-ago-2026), shape 3154. Simplificado con Douglas-Peucker a
        12 m: 88 puntos de 721, 12.6 km. La distancia media de sus paradas a
@@ -4436,6 +4745,12 @@ const TITSA_LINES = [
     servicio:{ desde:"06:15", hasta:"19:15" },
     paradas:["2241","2240","2275","2239","2277","2237","2279","2235","2232","2210","2209","2207","2086","2085","2084","2083","2082","2081","2080","2079","2078","2396","2395","1294","1293","1292","1291","1290","1710","2409","2582","2692","2625"],
     terminales:["2241","2625"],
+    /* Nota 127: donde no pasa, del GTFS de TITSA (lo explica la cabecera de este fichero). */
+    noPasa:[
+      { sentido:-1, desde:31, hasta:28, claves:["2692","1710"] },
+      { sentido:-1, desde:6, hasta:6, claves:["2279","2279"] },
+      { sentido:-1, desde:2, hasta:2, claves:["2275","2275"] },
+    ],
     /* Trazado real de la carretera. Fuente: shapes.txt del GTFS oficial de
        TITSA (13-ago-2026), shape 262. Simplificado con Douglas-Peucker a
        12 m: 223 puntos de 1713, 23.7 km. La distancia media de sus paradas a
@@ -4519,6 +4834,15 @@ const TITSA_LINES = [
     servicio:{ desde:"05:35", hasta:"22:45" },
     paradas:["1327","1326","1325","1324","2724","2394","2537","1323","1322","1321","1320","1319","1318","1317","1316","1315","1314","1313","1342","1343","1311","1310","1309","1347","1307","1306","1305","1304","1303","1302","1354","1355","1299","1357","2396","2395","1294","1293","1292","1291","1290","2409","2582","2692","2625","2393","1372","1373","1374","1280","2521","9413","9181"],
     terminales:["1327","9181"],
+    /* Nota 127: donde no pasa, del GTFS de TITSA (lo explica la cabecera de este fichero). */
+    noPasa:[
+      { sentido:1, desde:36, hasta:44, claves:["1294","2625"] },
+      { sentido:-1, desde:51, hasta:51, claves:["9413","9413"] },
+      { sentido:-1, desde:46, hasta:46, claves:["1372","1372"] },
+      { sentido:-1, desde:44, hasta:36, claves:["2625","1294"] },
+      { sentido:-1, desde:19, hasta:19, claves:["1343","1343"] },
+      { sentido:-1, desde:6, hasta:4, claves:["2537","2724"] },
+    ],
     /* Trazado real de la carretera. Fuente: shapes.txt del GTFS oficial de
        TITSA (13-ago-2026), shape 115. Simplificado con Douglas-Peucker a
        12 m: 160 puntos de 1089, 30.9 km. La distancia media de sus paradas a
@@ -4555,6 +4879,15 @@ const TITSA_LINES = [
     servicio:{ desde:"22:00", hasta:"05:00" },
     paradas:["2418","1747","1748","1151","2610","1115","7116","7117","7118","7018","7019","7020","7021","7023","7024","7025","7026","8053","8128","8129","7710","7120","7121","7122","7123","7124","7125","7126","7127","7128","7129","7130","7131","7132","7133","7134","8188","8185","8326","7571","7136","7137","7138","7140","7145","7146","7147","8032","7944","7142"],
     terminales:["2418","7142"],
+    /* Nota 127: donde no pasa, del GTFS de TITSA (lo explica la cabecera de este fichero). */
+    noPasa:[
+      { sentido:1, desde:9, hasta:19, claves:["7018","8129"] },
+      { sentido:-1, desde:47, hasta:47, claves:["8032","8032"] },
+      { sentido:-1, desde:41, hasta:41, claves:["7137","7137"] },
+      { sentido:-1, desde:36, hasta:36, claves:["8188","8188"] },
+      { sentido:-1, desde:20, hasta:9, claves:["7710","7018"] },
+      { sentido:-1, desde:1, hasta:1, claves:["1747","1747"] },
+    ],
     via:[[28.45917,-16.25128],[28.45847,-16.2516],[28.4581,-16.25316],[28.45735,-16.25308],[28.4566,-16.25345],[28.45607,-16.25347],[28.45308,-16.25894],[28.45312,-16.25951],[28.45271,-16.25968],[28.45056,-16.26332],[28.44987,-16.26638],[28.44892,-16.26794],[28.4483,-16.26946],[28.44411,-16.27414],[28.44297,-16.27612],[28.4427,-16.27672],[28.44281,-16.27693],[28.44262,-16.27693],[28.44184,-16.27869],[28.44142,-16.27896],[28.44027,-16.27889],[28.43921,-16.27943],[28.43479,-16.28335],[28.43393,-16.28445],[28.43319,-16.2863],[28.43254,-16.28892],[28.43198,-16.29231],[28.43215,-16.29244],[28.43196,-16.29247],[28.43099,-16.29965],[28.43072,-16.30053],[28.43008,-16.30162],[28.4285,-16.30303],[28.42237,-16.30546],[28.42015,-16.30675],[28.41876,-16.30817],[28.4163,-16.31199],[28.41496,-16.31311],[28.41211,-16.31488],[28.40972,-16.31727],[28.40615,-16.32299],[28.40435,-16.32659],[28.40432,-16.32821],[28.40567,-16.33132],[28.40562,-16.33317],[28.40512,-16.33469],[28.40093,-16.34064],[28.40019,-16.34146],[28.39907,-16.34212],[28.39658,-16.34261],[28.39553,-16.34326],[28.39264,-16.34574],[28.38994,-16.3471],[28.38903,-16.34781],[28.38609,-16.35186],[28.38457,-16.35544],[28.38433,-16.35665],[28.3846,-16.35966],[28.38426,-16.36127],[28.38383,-16.36198],[28.38276,-16.36301],[28.38125,-16.36363],[28.3812,-16.36396],[28.38148,-16.36405],[28.38169,-16.36368],[28.38146,-16.36277],[28.38209,-16.3623],[28.3819,-16.36198],[28.38054,-16.36199],[28.37972,-16.36233],[28.37827,-16.36179],[28.37615,-16.36214],[28.37534,-16.36259],[28.37479,-16.36346],[28.37322,-16.36368],[28.37259,-16.364],[28.37189,-16.36342],[28.37163,-16.36372],[28.3698,-16.36429],[28.36287,-16.36802],[28.36115,-16.36837],[28.3605,-16.36768],[28.36015,-16.36769],[28.35824,-16.36892],[28.35932,-16.36921],[28.3599,-16.36966],[28.35988,-16.36986],[28.35961,-16.37001],[28.36039,-16.37107],[28.36022,-16.37126],[28.35997,-16.371],[28.35958,-16.37098],[28.35846,-16.37161],[28.35853,-16.37178],[28.35883,-16.37175],[28.35953,-16.3713],[28.35981,-16.37144],[28.36006,-16.37238],[28.35942,-16.37311],[28.35904,-16.37268],[28.35866,-16.37256],[28.35541,-16.3732],[28.33403,-16.37445],[28.33323,-16.37469],[28.33172,-16.37565],[28.33152,-16.37595],[28.33091,-16.37551],[28.33026,-16.37577],[28.32871,-16.37588],[28.3128,-16.38218],[28.30899,-16.3832],[28.30563,-16.38348],[28.29924,-16.38294],[28.29596,-16.38302],[28.29329,-16.38333],[28.28567,-16.38472],[28.2763,-16.38524],[28.27326,-16.38583],[28.27229,-16.38652],[28.27126,-16.38662],[28.27052,-16.3869],[28.26381,-16.39002],[28.2624,-16.39124],[28.26031,-16.39387],[28.25915,-16.39495],[28.2527,-16.3975],[28.25145,-16.39833],[28.24708,-16.40207],[28.24375,-16.40313],[28.24294,-16.4037],[28.24207,-16.40371],[28.24126,-16.40405],[28.23581,-16.40798],[28.22985,-16.40979],[28.22821,-16.41058],[28.22504,-16.41311],[28.22412,-16.41422],[28.22278,-16.41499],[28.21645,-16.42022],[28.21539,-16.42172],[28.21417,-16.4223],[28.21291,-16.42358],[28.21238,-16.42347],[28.21047,-16.42458],[28.20859,-16.4254],[28.20603,-16.42604],[28.20191,-16.42645],[28.19771,-16.42634],[28.19445,-16.42687],[28.17077,-16.43273],[28.16503,-16.435],[28.1624,-16.4364],[28.15866,-16.43885],[28.1519,-16.44436],[28.14887,-16.44766],[28.14349,-16.45477],[28.14167,-16.4567],[28.12616,-16.46773],[28.11785,-16.47527],[28.11621,-16.47717],[28.10746,-16.49061],[28.10661,-16.49148],[28.10361,-16.49356],[28.10309,-16.4937],[28.09964,-16.49582],[28.09815,-16.49739],[28.0971,-16.49932],[28.095,-16.50499],[28.09275,-16.50721],[28.0887,-16.5092],[28.08705,-16.51062],[28.08605,-16.51226],[28.08074,-16.52449],[28.07947,-16.52605],[28.07516,-16.52951],[28.07417,-16.53088],[28.07348,-16.53239],[28.07304,-16.53466],[28.07238,-16.54865],[28.07095,-16.55475],[28.0714,-16.5553],[28.07154,-16.55524],[28.07124,-16.55563],[28.0707,-16.55579],[28.06853,-16.56257],[28.06819,-16.56279],[28.06559,-16.56939],[28.05982,-16.57871],[28.05958,-16.57937],[28.05983,-16.58012],[28.05975,-16.58059],[28.0595,-16.58086],[28.05903,-16.58091],[28.0515,-16.57779],[28.05007,-16.57814],[28.0489,-16.5804],[28.04859,-16.58063],[28.04816,-16.58059],[28.04787,-16.5803],[28.04785,-16.57961],[28.04816,-16.57878],[28.04783,-16.57899],[28.04825,-16.57849],[28.04863,-16.57671],[28.04851,-16.5768],[28.04932,-16.57454],[28.04979,-16.57421],[28.05081,-16.57497],[28.05088,-16.57581],[28.05051,-16.57681],[28.05074,-16.57741],[28.056,-16.57937],[28.05911,-16.58088],[28.05964,-16.58067],[28.05978,-16.58014],[28.0596,-16.5798],[28.05926,-16.57983],[28.0585,-16.58148],[28.05326,-16.59725],[28.05272,-16.59931],[28.05239,-16.60135],[28.0517,-16.61317],[28.05117,-16.61767],[28.04966,-16.62696],[28.04954,-16.62901],[28.04999,-16.63173],[28.05264,-16.63892],[28.05318,-16.6413],[28.05338,-16.64315],[28.05342,-16.64487],[28.05173,-16.66837],[28.05174,-16.67104],[28.05214,-16.67444],[28.05284,-16.67727],[28.05385,-16.67936],[28.05417,-16.68043],[28.05822,-16.68714],[28.05906,-16.689],[28.0596,-16.6914],[28.06082,-16.70141],[28.06133,-16.70296],[28.06381,-16.70848],[28.06464,-16.71167],[28.06494,-16.71182],[28.06513,-16.71159],[28.06484,-16.71108],[28.06419,-16.71085],[28.06359,-16.71128],[28.06108,-16.71122],[28.05951,-16.71097],[28.05596,-16.71198],[28.05553,-16.71237],[28.05526,-16.71213],[28.05549,-16.7116],[28.05455,-16.70835],[28.054,-16.70873],[28.05298,-16.71012],[28.05296,-16.71036],[28.05345,-16.71242],[28.05518,-16.71196],[28.05551,-16.71164],[28.05587,-16.71197],[28.05581,-16.7125],[28.0579,-16.72194],[28.05632,-16.72563],[28.05713,-16.72959],[28.06146,-16.72828],[28.06127,-16.72685],[28.06213,-16.72653],[28.06303,-16.72652],[28.06501,-16.72762],[28.06585,-16.72773],[28.06624,-16.72631],[28.06657,-16.72602],[28.06721,-16.72589],[28.06744,-16.72548],[28.06764,-16.72555],[28.06777,-16.72611],[28.0689,-16.72747],[28.07048,-16.72792],[28.07141,-16.72755],[28.07221,-16.72804],[28.07225,-16.72833],[28.07165,-16.72811]]
   },
   {
@@ -4701,6 +5034,13 @@ const TITSA_LINES = [
     servicio:{ desde:"06:00", hasta:"21:30" },
     paradas:["4253","4252","4251","4256","4249","4248","4247","5211","4246","4245","4244","4243","4242","4241","4240","4239","4238","4237","4236","4235","5209","5210","5206","4234","4233","4232","4231","4230","4935","4229","4228","4278","4227","4226","4225","4053","5169","4009","4974","4051","4146","4048","4046","4150","4151","4044","4043","4042","5090"],
     terminales:["4253","5090"],
+    /* Nota 127: donde no pasa, del GTFS de TITSA (lo explica la cabecera de este fichero). */
+    noPasa:[
+      { sentido:1, desde:20, hasta:22, claves:["5209","5206"] },
+      { sentido:-1, desde:44, hasta:44, claves:["4151","4151"] },
+      { sentido:-1, desde:36, hasta:36, claves:["5169","5169"] },
+      { sentido:-1, desde:22, hasta:20, claves:["5206","5209"] },
+    ],
     /* Trazado real de la carretera. Fuente: shapes.txt del GTFS oficial de
        TITSA (13-ago-2026), shape 301. Simplificado con Douglas-Peucker a
        12 m: 197 puntos de 1513, 24.5 km. La distancia media de sus paradas a
@@ -4749,6 +5089,15 @@ const TITSA_LINES = [
     servicio:{ desde:"06:15", hasta:"20:15" },
     paradas:["7142","7151","8175","7449","7722","7450","7451","7453","7454","7455","7452","7456","8089","7459","7460","7461","7463","7464","7465","7466","7467","7468","7469","7470","8357","7471","7472","7473","7474","7475","7494","7477","7478","7479","7480","7481","7482","7483","7484","7485","4682","4681","4680","4679","4678","4677","4675","4674","4673","4693","4694","4670","4669","4668","4667","4666","4665","4664","4663","4662","4704","4660","4659","4658","4657","4656","4655","4654","4712","4652","4651","4650","4649","4648","4647","4646","4645","4644","4643","4432","4358"],
     terminales:["7142","4358"],
+    /* Nota 127: donde no pasa, del GTFS de TITSA (lo explica la cabecera de este fichero). */
+    noPasa:[
+      { sentido:1, desde:3, hasta:4, claves:["7449","7722"] },
+      { sentido:1, desde:7, hasta:15, claves:["7453","7461"] },
+      { sentido:1, desde:17, hasta:23, claves:["7464","7470"] },
+      { sentido:-1, desde:23, hasta:17, claves:["7470","7464"] },
+      { sentido:-1, desde:15, hasta:7, claves:["7461","7453"] },
+      { sentido:-1, desde:5, hasta:3, claves:["7450","7449"] },
+    ],
     /* Nota 124: donde no recoge o no deja, de la web de TITSA (el GTFS no lo trae). sentido: 1, el del recorrido;
        -1, al reves. desde y hasta: indices de «paradas», en el orden en que pasa, los dos incluidos; claves:
        las de esas dos paradas, para ver que siguen ahi. Lo usa busNoPara, en index.html. Nota 125: las de las
@@ -4770,6 +5119,15 @@ const TITSA_LINES = [
     servicio:{ desde:"05:40", hasta:"22:25" },
     paradas:["8190","7508","7461","7510","7524","8030","7457","7459","8030","8040","7452","7453","7454","7455","7513","7514","7722","7449","8174","7151","7142","7944","8033","7147","7146","7145","7175","7140"],
     terminales:["8190","7140"],
+    /* Nota 127: donde no pasa, del GTFS de TITSA (lo explica la cabecera de este fichero). */
+    noPasa:[
+      { sentido:-1, desde:26, hasta:26, claves:["7175","7175"] },
+      { sentido:-1, desde:22, hasta:22, claves:["8033","8033"] },
+      { sentido:-1, desde:15, hasta:15, claves:["7514","7514"] },
+      { sentido:-1, desde:9, hasta:8, claves:["8040","8030"] },
+      { sentido:-1, desde:5, hasta:4, claves:["8030","7524"] },
+      { sentido:-1, desde:1, hasta:1, claves:["7508","7508"] },
+    ],
     /* Trazado real de la carretera. Fuente: shapes.txt del GTFS oficial de
        TITSA (13-ago-2026), shape 1369. Simplificado con Douglas-Peucker a
        12 m: 118 puntos de 954, 17.5 km. La distancia media de sus paradas a
@@ -4782,6 +5140,12 @@ const TITSA_LINES = [
     servicio:{ desde:"06:40", hasta:"21:30" },
     paradas:["7454","7455","7452","7456","8089","7459","7460","8431","7516","8014","8426","8013","8018","8214","8213","7160","7159","8433","8434"],
     terminales:["7454","8434"],
+    /* Nota 127: donde no pasa, del GTFS de TITSA (lo explica la cabecera de este fichero). */
+    noPasa:[
+      { sentido:-1, desde:17, hasta:15, claves:["8433","7160"] },
+      { sentido:-1, desde:4, hasta:3, claves:["8089","7456"] },
+      { sentido:-1, desde:1, hasta:1, claves:["7455","7455"] },
+    ],
     /* Trazado real de la carretera. Fuente: shapes.txt del GTFS oficial de
        TITSA (13-ago-2026), shape 3252. Simplificado con Douglas-Peucker a
        12 m: 65 puntos de 385, 8.3 km. La distancia media de sus paradas a
@@ -4815,6 +5179,16 @@ const TITSA_LINES = [
     servicio:{ desde:"05:35", hasta:"21:55" },
     paradas:["7255","7256","7257","7258","7259","7260","7261","7262","7263","7789","7790","7789","7264","7265","7134","8188","7135","7136","7137","7138","7140","7145","7146","7147","8032","7944","7142","7151","8175","7449","7722","7154"],
     terminales:["7255","7154"],
+    /* Nota 127: donde no pasa, del GTFS de TITSA (lo explica la cabecera de este fichero). */
+    noPasa:[
+      { sentido:1, desde:0, hasta:8, claves:["7255","7263"] },
+      { sentido:1, desde:27, hasta:31, claves:["7151","7154"] },
+      { sentido:-1, desde:31, hasta:27, claves:["7154","7151"] },
+      { sentido:-1, desde:24, hasta:24, claves:["8032","8032"] },
+      { sentido:-1, desde:18, hasta:18, claves:["7137","7137"] },
+      { sentido:-1, desde:15, hasta:15, claves:["8188","8188"] },
+      { sentido:-1, desde:8, hasta:0, claves:["7263","7255"] },
+    ],
     /* Trazado real de la carretera. Fuente: shapes.txt del GTFS oficial de
        TITSA (13-ago-2026), shape 2734. Simplificado con Douglas-Peucker a
        12 m: 150 puntos de 1064, 35.9 km. La distancia media de sus paradas a
@@ -4876,6 +5250,10 @@ const TITSA_LINES = [
     servicio:{ desde:"05:10", hasta:"23:05" },
     paradas:["9181","7118","7134","8185","8326","7571"],
     terminales:["9181","7571"],
+    /* Nota 127: donde no pasa, del GTFS de TITSA (lo explica la cabecera de este fichero). */
+    noPasa:[
+      { sentido:-1, desde:4, hasta:3, claves:["8326","8185"] },
+    ],
     /* Nota 124: donde no recoge o no deja, de la web de TITSA (el GTFS no lo trae). sentido: 1, el del recorrido;
        -1, al reves. desde y hasta: indices de «paradas», en el orden en que pasa, los dos incluidos; claves:
        las de esas dos paradas, para ver que siguen ahi. Lo usa busNoPara, en index.html. Nota 125: las de las
@@ -4910,6 +5288,13 @@ const TITSA_LINES = [
     servicio:{ desde:"06:30", hasta:"20:15" },
     paradas:["2625","2549","1723","1183","1184","1185","1186","2585","1187","1188","1189","1190","1191","1192","1193","1194","1195","1196","1197","2421","2422","2423","1199","1200","1201","1202","1203","1204","1205","1206","1207","1208","1209","2401","1211","1212","1213","1214","1215","2676","5046","5045"],
     terminales:["2625","5045"],
+    /* Nota 127: donde no pasa, del GTFS de TITSA (lo explica la cabecera de este fichero). */
+    noPasa:[
+      { sentido:-1, desde:36, hasta:36, claves:["1213","1213"] },
+      { sentido:-1, desde:21, hasta:19, claves:["2423","2421"] },
+      { sentido:-1, desde:5, hasta:5, claves:["1185","1185"] },
+      { sentido:-1, desde:3, hasta:1, claves:["1183","2549"] },
+    ],
     /* Trazado real de la carretera. Fuente: shapes.txt del GTFS oficial de
        TITSA (13-ago-2026), shape 1. Simplificado con Douglas-Peucker a
        12 m: 94 puntos de 759, 16.7 km. La distancia media de sus paradas a
@@ -4922,6 +5307,14 @@ const TITSA_LINES = [
     servicio:{ desde:"06:15", hasta:"20:45" },
     paradas:["1215","1214","1212","1211","1219","1258","1257","1256","1255","1254","1253","1252","1251","1250","1249","1248","1247","1271","1272","1273","1233","1195","1194","1193","1192","2373","2372","2370","2378","2368","4537","1184","1290","2409","2582","2692","2625"],
     terminales:["1215","2625"],
+    /* Nota 127: donde no pasa, del GTFS de TITSA (lo explica la cabecera de este fichero). */
+    noPasa:[
+      { sentido:1, desde:30, hasta:30, claves:["4537","4537"] },
+      { sentido:-1, desde:35, hasta:32, claves:["2692","1290"] },
+      { sentido:-1, desde:30, hasta:30, claves:["4537","4537"] },
+      { sentido:-1, desde:28, hasta:28, claves:["2378","2378"] },
+      { sentido:-1, desde:26, hasta:25, claves:["2372","2373"] },
+    ],
     /* Trazado real de la carretera. Fuente: shapes.txt del GTFS oficial de
        TITSA (13-ago-2026), shape 12. Simplificado con Douglas-Peucker a
        12 m: 128 puntos de 1033, 20.2 km. La distancia media de sus paradas a
@@ -4975,6 +5368,15 @@ const TITSA_LINES = [
     servicio:{ desde:"06:00", hasta:"21:50" },
     paradas:["9181","9419","9420","9486","9423","9424","9425","2357","2385","9394","9395","9201","9396","2400","1875","1876","2671","1877","2339","1854","1855","2340","2333","2332","2738","2331","2330","2638","2345","1740","1698","2613","1700","2535","1369","1370","2830"],
     terminales:["9181","2830"],
+    /* Nota 127: donde no pasa, del GTFS de TITSA (lo explica la cabecera de este fichero). */
+    noPasa:[
+      { sentido:-1, desde:35, hasta:34, claves:["1370","1369"] },
+      { sentido:-1, desde:31, hasta:30, claves:["2613","1698"] },
+      { sentido:-1, desde:18, hasta:17, claves:["2339","1877"] },
+      { sentido:-1, desde:15, hasta:14, claves:["1876","1875"] },
+      { sentido:-1, desde:12, hasta:11, claves:["9396","9201"] },
+      { sentido:-1, desde:5, hasta:1, claves:["9424","9419"] },
+    ],
     /* Trazado real de la carretera. Fuente: shapes.txt del GTFS oficial de
        TITSA (13-ago-2026), shape 3137. Simplificado con Douglas-Peucker a
        12 m: 95 puntos de 599, 13.5 km. La distancia media de sus paradas a
@@ -5037,6 +5439,15 @@ const TITSA_LINES = [
     servicio:{ desde:"05:40", hasta:"22:15" },
     paradas:["9181","1151","2610","1115","7116","7117","7118","7710","8028","8031","7029","7030","7031","7032","8356","8355","7114","7036","8094","8387","7057","7120","7121","7082","7083","7084","7086","8007","7084","7083","7082","7384","7080","7093","7076","7075","7756","7757","2247"],
     terminales:["9181","2247"],
+    /* Nota 127: donde no pasa, del GTFS de TITSA (lo explica la cabecera de este fichero). */
+    noPasa:[
+      { sentido:1, desde:1, hasta:5, claves:["1151","7117"] },
+      { sentido:1, desde:11, hasta:20, claves:["7030","7057"] },
+      { sentido:-1, desde:32, hasta:32, claves:["7080","7080"] },
+      { sentido:-1, desde:20, hasta:11, claves:["7057","7030"] },
+      { sentido:-1, desde:7, hasta:7, claves:["7710","7710"] },
+      { sentido:-1, desde:5, hasta:1, claves:["7117","1151"] },
+    ],
     /* Trazado real de la carretera. Fuente: shapes.txt del GTFS oficial de
        TITSA (13-ago-2026), shape 2530. Simplificado con Douglas-Peucker a
        12 m: 161 puntos de 989, 35.8 km. La distancia media de sus paradas a
@@ -5053,6 +5464,13 @@ const TITSA_LINES = [
     servicio:{ desde:"06:00", hasta:"21:30" },
     paradas:["9181","1747","1748","1151","2610","1115","7116","7117","7118","7018","7019","7020","7021","7023","7024","7025","7026","8053","8128","8129","8028","8031","7029","7030","7031","7032","7054","7114","7036","8094","8387","7057","7058","7059","2244","2245","2244","7060","7061","7062","2821","7063","2788","7067","8176","8177","8052","7064","7065","7066","7067","7068","7069","7070","7071","7072","7073","7074","2247"],
     terminales:["9181","2247"],
+    /* Nota 127: donde no pasa, del GTFS de TITSA (lo explica la cabecera de este fichero). */
+    noPasa:[
+      { sentido:1, desde:0, hasta:21, claves:["9181","8031"] },
+      { sentido:-1, desde:50, hasta:50, claves:["7067","7067"] },
+      { sentido:-1, desde:43, hasta:42, claves:["7067","2788"] },
+      { sentido:-1, desde:21, hasta:0, claves:["8031","9181"] },
+    ],
     /* Trazado real de la carretera. Fuente: shapes.txt del GTFS oficial de
        TITSA (13-ago-2026), shape 2506. Simplificado con Douglas-Peucker a
        12 m: 199 puntos de 1372, 35.9 km. La distancia media de sus paradas a
@@ -5079,6 +5497,12 @@ const TITSA_LINES = [
     servicio:{ desde:"06:25", hasta:"21:10" },
     paradas:["9181","1279","1280","1509","1510","1424","1419","1420","1515","1518","1519","1520","1521","2354","1566","1524","1525","1526","1126","1128","1129","1130","1131","1132","1133","1134","1135","1136","1137","1138","1139","1138","1137","1136","1135","1134","1133","1132","2200","1121","2575","2576","2577","2578","2579","7118","7710","8028","8031","7029","8028","7710","2217","2218","2220","2221","2222","2223","2224","2226","2227","2242","2243","2772","2244","2245","2246","2247"],
     terminales:["9181","2247"],
+    /* Nota 127: donde no pasa, del GTFS de TITSA (lo explica la cabecera de este fichero). */
+    noPasa:[
+      { sentido:1, desde:0, hasta:45, claves:["9181","7118"] },
+      { sentido:1, desde:48, hasta:48, claves:["8031","8031"] },
+      { sentido:-1, desde:45, hasta:0, claves:["7118","9181"] },
+    ],
     /* Trazado real de la carretera. Fuente: shapes.txt del GTFS oficial de
        TITSA (13-ago-2026), shape 195. Simplificado con Douglas-Peucker a
        12 m: 255 puntos de 1720, 37.6 km. La distancia media de sus paradas a
@@ -5105,6 +5529,14 @@ const TITSA_LINES = [
     servicio:{ desde:"06:15", hasta:"21:30" },
     paradas:["9181","9385","9386","9387","1279","1280","1281","1282","2393","2625","2549","4048","4046","4150","4151","4044","4043","4042","5090"],
     terminales:["9181","5090"],
+    /* Nota 127: donde no pasa, del GTFS de TITSA (lo explica la cabecera de este fichero). */
+    noPasa:[
+      { sentido:1, desde:1, hasta:3, claves:["9385","9387"] },
+      { sentido:1, desde:9, hasta:10, claves:["2625","2549"] },
+      { sentido:-1, desde:14, hasta:14, claves:["4151","4151"] },
+      { sentido:-1, desde:10, hasta:9, claves:["2549","2625"] },
+      { sentido:-1, desde:3, hasta:1, claves:["9387","9385"] },
+    ],
     /* Nota 124: donde no recoge o no deja, de la web de TITSA (el GTFS no lo trae). sentido: 1, el del recorrido;
        -1, al reves. desde y hasta: indices de «paradas», en el orden en que pasa, los dos incluidos; claves:
        las de esas dos paradas, para ver que siguen ahi. Lo usa busNoPara, en index.html. Nota 125: las de las
@@ -5113,18 +5545,18 @@ const TITSA_LINES = [
       { sentido:1, no:"bajar", desde:0, hasta:9, claves:["9181","2625"],
         fuente:"titsa.com, línea 100 (la copia guardada del 08-10-2026: la de hoy no se pudo leer), notas generales: «Sentido Puerto Cruz, entre Intercambiador de Santa Cruz e Intercambiador de La Laguna, solo realiza paradas para recoger.»",
         lectura:"del Intercambiador de Santa Cruz al de La Laguna, los dos" },
-      { sentido:1, no:"subir", desde:11, hasta:17, claves:["4048","4042"],
+      { sentido:1, no:"subir", desde:11, hasta:17, claves:["4048","4042"], dias:"laborables",
         fuente:"titsa.com, línea 100 (la copia guardada del 08-10-2026: la de hoy no se pudo leer), notas de laborables: «En la bajada de El Botánico sentido Puerto Cruz, la línea no para para recoger a pasajeros/as salvo que haga parada para dejar a viajeros/as.»",
-        lectura:"de El Canario a El Risco; la web lo dice de los laborables, y la app, todos los días (se quita de más)" },
-      { sentido:-1, no:"subir", desde:9, hasta:0, claves:["2625","9181"],
+        lectura:"de El Canario a El Risco; solo los laborables, como la web (nota 127)" },
+      { sentido:-1, no:"subir", desde:9, hasta:0, claves:["2625","9181"], dias:"laborables",
         fuente:"titsa.com, línea 100 (la copia guardada del 08-10-2026: la de hoy no se pudo leer), notas de laborables: «En los viajes que pasan por Intercambiador de La Laguna en sentido Santa Cruz, no parará para recoger a pasajeros/as salvo que se haga parada para dejar viajeros/as.» … «En sentido Santa Cruz, entre las paradas de Campus de Guajara e Intercambiador SC no para para recoger, salvo que se haga parada para dejar viajeros.»",
-        lectura:"del Intercambiador de La Laguna al de Santa Cruz, los dos; la web lo dice de los laborables, y la app, todos los días (se quita de más)" },
+        lectura:"del Intercambiador de La Laguna al de Santa Cruz, los dos; solo los laborables, como la web (nota 127)" },
       { sentido:-1, no:"bajar", desde:17, hasta:11, claves:["4042","4048"],
         fuente:"titsa.com, línea 100 (la copia guardada del 08-10-2026: la de hoy no se pudo leer), notas de laborables y de sábados, domingos y festivos: «En la subida del Botánico, en sentido Santa Cruz, no para para dejar a pasajeros/as salvo que se haga parada para recoger.»",
         lectura:"de El Risco a El Canario" },
-      { sentido:-1, no:"bajar", desde:3, hasta:1, claves:["9387","9385"],
+      { sentido:-1, no:"bajar", desde:3, hasta:1, claves:["9387","9385"], dias:"laborables",
         fuente:"titsa.com, línea 100 (la copia guardada del 08-10-2026: la de hoy no se pudo leer), notas de laborables: «En la franja en la que circula por la Avenida Tres de Mayo solo realizará paradas para recoger a pasajeros/as.» … «Por favor no uses esta línea si quieres bajarte en Tres de Mayo.»",
-        lectura:"la web no dice el sentido; hacia Santa Cruz la guagua no pasa por Tres de Mayo (en el GTFS va por Fray Luis de Granada y Meridiano): las tres paradas de esa avenida en el recorrido; la web lo dice de los laborables, y la app, todos los días (se quita de más)" },
+        lectura:"la web no dice el sentido; hacia Santa Cruz la guagua no pasa por Tres de Mayo (en el GTFS va por Fray Luis de Granada y Meridiano): las tres paradas de esa avenida en el recorrido; solo los laborables, como la web (nota 127); y todos los días lo dice su noPasa: en el GTFS, hacia Santa Cruz no pasa ninguna" },
     ],
     /* Trazado real de la carretera. Fuente: shapes.txt del GTFS oficial de
        TITSA (13-ago-2026), shape 3093. Simplificado con Douglas-Peucker a
@@ -5145,6 +5577,12 @@ const TITSA_LINES = [
     servicio:{ desde:"06:00", hasta:"21:50" },
     paradas:["7279","7278","7277","7276","7275","7274","7270","7271","7272","7271","7270","7269","7268","7267","7134","8188","7134","7352","7265","7264","7263","7262","7261","7260","7259","7258","7257","7256","7255"],
     terminales:["7279","7255"],
+    /* Nota 127: donde no pasa, del GTFS de TITSA (lo explica la cabecera de este fichero). */
+    noPasa:[
+      { sentido:1, desde:0, hasta:5, claves:["7279","7274"] },
+      { sentido:-1, desde:17, hasta:17, claves:["7352","7352"] },
+      { sentido:-1, desde:5, hasta:0, claves:["7274","7279"] },
+    ],
     /* Trazado real de la carretera. Fuente: shapes.txt del GTFS oficial de
        TITSA (13-ago-2026), shape 1403. Simplificado con Douglas-Peucker a
        12 m: 88 puntos de 612, 20.6 km. La distancia media de sus paradas a
@@ -5184,6 +5622,10 @@ const TITSA_LINES = [
     servicio:{ desde:"05:45", hasta:"21:15" },
     paradas:["7140","8162","8158","8160","7417","7415","7414","7413","7412","7411","7410","7409","7408","7407","7406","7405","7404","7430","7402","7401","7433","7399","7398","7397","7396","7395","7394","7393","7392","7391","7389","7445","7387","7386","8373","7255"],
     terminales:["7140","7255"],
+    /* Nota 127: donde no pasa, del GTFS de TITSA (lo explica la cabecera de este fichero). */
+    noPasa:[
+      { sentido:-1, desde:1, hasta:1, claves:["8162","8162"] },
+    ],
     /* Trazado real de la carretera. Fuente: shapes.txt del GTFS oficial de
        TITSA (13-ago-2026), shape 462. Simplificado con Douglas-Peucker a
        12 m: 164 puntos de 1297, 25.9 km. La distancia media de sus paradas a
@@ -5198,6 +5640,12 @@ const TITSA_LINES = [
     servicio:{ desde:"06:10", hasta:"21:20" },
     paradas:["7698","7954","7477","7494","7475","7474","7473","7472","7471","8357","7470","7469","7468","7467","7466","7465","8323","7506","7507","7453","7454","7455","7513","7514","7722","7449","8174","7151","7142","7944","8033","7147","7146","7145","7175","7140"],
     terminales:["7698","7140"],
+    /* Nota 127: donde no pasa, del GTFS de TITSA (lo explica la cabecera de este fichero). */
+    noPasa:[
+      { sentido:1, desde:29, hasta:35, claves:["7944","7140"] },
+      { sentido:-1, desde:35, hasta:29, claves:["7140","7944"] },
+      { sentido:-1, desde:23, hasta:23, claves:["7514","7514"] },
+    ],
     /* Trazado real de la carretera. Fuente: shapes.txt del GTFS oficial de
        TITSA (13-ago-2026), shape 1409. Simplificado con Douglas-Peucker a
        12 m: 149 puntos de 1086, 28.2 km. La distancia media de sus paradas a
@@ -5211,6 +5659,11 @@ const TITSA_LINES = [
     servicio:{ desde:"06:30", hasta:"20:50" },
     paradas:["7625","7624","7656","7655","7654","7653","7652","7651","7650","7649","7648","7407","7621","7620","7617","8211","8320","7144","7175","7140"],
     terminales:["7625","7140"],
+    /* Nota 127: donde no pasa, del GTFS de TITSA (lo explica la cabecera de este fichero). */
+    noPasa:[
+      { sentido:1, desde:17, hasta:18, claves:["7144","7175"] },
+      { sentido:-1, desde:18, hasta:17, claves:["7175","7144"] },
+    ],
     /* Trazado real de la carretera. Fuente: shapes.txt del GTFS oficial de
        TITSA (13-ago-2026), shape 2570. Simplificado con Douglas-Peucker a
        12 m: 82 puntos de 747, 13.3 km. La distancia media de sus paradas a
@@ -5237,6 +5690,11 @@ const TITSA_LINES = [
     servicio:{ desde:"06:20", hasta:"20:10" },
     paradas:["7255","8373","7386","7387","7388","7389","7391","7392","7393","7394","7363","7364","7365","7366","7367","7368","7369","8316","7370","7371","8082","8081","7374","8189","7287","7288"],
     terminales:["7255","7288"],
+    /* Nota 127: donde no pasa, del GTFS de TITSA (lo explica la cabecera de este fichero). */
+    noPasa:[
+      { sentido:1, desde:17, hasta:17, claves:["8316","8316"] },
+      { sentido:-1, desde:17, hasta:17, claves:["8316","8316"] },
+    ],
     /* Trazado real de la carretera. Fuente: shapes.txt del GTFS oficial de
        TITSA (13-ago-2026), shape 2068. Simplificado con Douglas-Peucker a
        12 m: 129 puntos de 943, 17.9 km. La distancia media de sus paradas a
@@ -5275,6 +5733,11 @@ const TITSA_LINES = [
     servicio:{ desde:"06:40", hasta:"21:30" },
     paradas:["9181","9385","9386","9387","2670","9110","9114","1505","1506","1507","1508","1509","1885","1886","1887","1888","1889","1890","1891","1892","1893","1894","1895","1422","2588","1509","1580","1507","1506","1505","9114","1376","9144","9146","9149","9296","9213","9450"],
     terminales:["9181","9450"],
+    /* Nota 127: donde no pasa, del GTFS de TITSA (lo explica la cabecera de este fichero). */
+    noPasa:[
+      { sentido:1, desde:31, hasta:37, claves:["1376","9450"] },
+      { sentido:-1, desde:37, hasta:0, claves:["9450","9181"] },
+    ],
     /* Trazado real de la carretera. Fuente: shapes.txt del GTFS oficial de
        TITSA (13-ago-2026), shape 3025. Simplificado con Douglas-Peucker a
        12 m: 84 puntos de 539, 15.2 km. La distancia media de sus paradas a
@@ -5303,6 +5766,12 @@ const TITSA_LINES = [
     servicio:{ desde:"06:10", hasta:"20:50" },
     paradas:["4251","4256","4249","4248","4247","5211","4246","4245","4244","4243","4242","4241","4240","4239","4238","4237","4236","4235","5209","5210","5206","4234","4233","4232","4231","4230","4935","4229","4228","4278","4227","4226","4225","4053","5169","4009"],
     terminales:["4251","4009"],
+    /* Nota 127: donde no pasa, del GTFS de TITSA (lo explica la cabecera de este fichero). */
+    noPasa:[
+      { sentido:1, desde:18, hasta:20, claves:["5209","5206"] },
+      { sentido:-1, desde:34, hasta:34, claves:["5169","5169"] },
+      { sentido:-1, desde:20, hasta:18, claves:["5206","5209"] },
+    ],
     /* Trazado real de la carretera. Fuente: shapes.txt del GTFS oficial de
        TITSA (13-ago-2026), shape 2858. Simplificado con Douglas-Peucker a
        12 m: 117 puntos de 1054, 14.1 km. La distancia media de sus paradas a
@@ -5363,6 +5832,10 @@ const TITSA_LINES = [
     servicio:{ desde:"06:30", hasta:"21:15" },
     paradas:["5260","5261","4330","4329","4328","4160","4161","4162","4163","4199","4197","4196","4794","4795","4796","4797","4796","4795","4794","4088","4089","4091","4092","4093","4094","4095","4096","4097","5090"],
     terminales:["5260","5090"],
+    /* Nota 127: donde no pasa, del GTFS de TITSA (lo explica la cabecera de este fichero). */
+    noPasa:[
+      { sentido:-1, desde:2, hasta:1, claves:["4330","5261"] },
+    ],
     /* Trazado real de la carretera. Fuente: shapes.txt del GTFS oficial de
        TITSA (13-ago-2026), shape 2930. Simplificado con Douglas-Peucker a
        12 m: 101 puntos de 779, 13.6 km. La distancia media de sus paradas a
@@ -5445,6 +5918,13 @@ const TITSA_LINES = [
     servicio:{ desde:"06:15", hasta:"21:35" },
     paradas:["7272","7271","7270","7274","7275","7276","7277","7278","7279","8331","7285","7281","7282","7283","7284","7285","8189","7287","7288","7290","8314","8106","8107","8393","8161","8158","7140"],
     terminales:["7272","7140"],
+    /* Nota 127: donde no pasa, del GTFS de TITSA (lo explica la cabecera de este fichero). */
+    noPasa:[
+      { sentido:1, desde:0, hasta:6, claves:["7272","7277"] },
+      { sentido:-1, desde:15, hasta:15, claves:["7285","7285"] },
+      { sentido:-1, desde:10, hasta:10, claves:["7285","7285"] },
+      { sentido:-1, desde:6, hasta:0, claves:["7277","7272"] },
+    ],
     /* Trazado real de la carretera. Fuente: shapes.txt del GTFS oficial de
        TITSA (13-ago-2026), shape 1775. Simplificado con Douglas-Peucker a
        12 m: 139 puntos de 927, 28.7 km. La distancia media de sus paradas a
@@ -5457,6 +5937,14 @@ const TITSA_LINES = [
     servicio:{ desde:"06:00", hasta:"21:55" },
     paradas:["7403","7404","7405","7670","7668","7666","7695","7696","7695","7413","7412","7411","7410","7409","7408","7407","7621","7620","7617","8211","8320","7140","7144","7145","7146","7147","8032","7944","7142"],
     terminales:["7403","7142"],
+    /* Nota 127: donde no pasa, del GTFS de TITSA (lo explica la cabecera de este fichero). */
+    noPasa:[
+      { sentido:1, desde:6, hasta:8, claves:["7695","7695"] },
+      { sentido:1, desde:22, hasta:22, claves:["7144","7144"] },
+      { sentido:-1, desde:26, hasta:26, claves:["8032","8032"] },
+      { sentido:-1, desde:22, hasta:22, claves:["7144","7144"] },
+      { sentido:-1, desde:8, hasta:6, claves:["7695","7695"] },
+    ],
     /* Trazado real de la carretera. Fuente: shapes.txt del GTFS oficial de
        TITSA (13-ago-2026), shape 1415. Simplificado con Douglas-Peucker a
        12 m: 148 puntos de 1075, 21.2 km. La distancia media de sus paradas a
@@ -5472,6 +5960,12 @@ const TITSA_LINES = [
     servicio:{ desde:"07:00", hasta:"21:00" },
     paradas:["4973","4904","4905","4906","4907","4908","4909","4097","4096","4910","4911","4912","4913","4914"],
     terminales:["4973","4914"],
+    /* Nota 127: donde no pasa, del GTFS de TITSA (lo explica la cabecera de este fichero). */
+    noPasa:[
+      { sentido:-1, desde:7, hasta:7, claves:["4097","4097"] },
+      { sentido:-1, desde:5, hasta:5, claves:["4908","4908"] },
+      { sentido:-1, desde:3, hasta:2, claves:["4906","4905"] },
+    ],
     /* Trazado real de la carretera. Fuente: shapes.txt del GTFS oficial de
        TITSA (13-ago-2026), shape 444. Simplificado con Douglas-Peucker a
        12 m: 30 puntos de 244, 4.7 km. La distancia media de sus paradas a
@@ -5485,6 +5979,14 @@ const TITSA_LINES = [
     servicio:{ desde:"05:45", hasta:"22:30" },
     paradas:["9117","9125","9131","9116","9474","9109","9107","9108","9117","9123","9114","9113","9119","9134","9138","9140","9132","9122","1378","9130","9145","9147","9153","9157","9161","9165","9167","9170","9171","9173","9174","9176","9462"],
     terminales:["9117","9462"],
+    /* Nota 127: donde no pasa, del GTFS de TITSA (lo explica la cabecera de este fichero). */
+    noPasa:[
+      { sentido:1, desde:1, hasta:3, claves:["9125","9116"] },
+      { sentido:-1, desde:31, hasta:30, claves:["9176","9174"] },
+      { sentido:-1, desde:24, hasta:22, claves:["9161","9153"] },
+      { sentido:-1, desde:20, hasta:17, claves:["9145","9122"] },
+      { sentido:-1, desde:7, hasta:5, claves:["9108","9109"] },
+    ],
     /* Trazado real de la carretera. Fuente: shapes.txt del GTFS oficial de
        TITSA (13-ago-2026), shape 659. Simplificado con Douglas-Peucker a
        12 m: 48 puntos de 395, 11.1 km. La distancia media de sus paradas a
@@ -5508,6 +6010,11 @@ const TITSA_LINES = [
     servicio:{ desde:"12:10", hasta:"18:50" },
     paradas:["9478","9476","1540","1539","1537","1535","1533","1549","1531","1553"],
     terminales:["9478","1553"],
+    /* Nota 127: donde no pasa, del GTFS de TITSA (lo explica la cabecera de este fichero). */
+    noPasa:[
+      { sentido:1, desde:0, hasta:9, claves:["9478","1553"] },
+      { sentido:-1, desde:9, hasta:0, claves:["1553","9478"] },
+    ],
     /* Trazado real de la carretera. Fuente: shapes.txt del GTFS oficial de
        TITSA (13-ago-2026), shape 2322. Simplificado con Douglas-Peucker a
        12 m: 42 puntos de 381, 4.9 km. La distancia media de sus paradas a
@@ -5580,6 +6087,12 @@ const TITSA_LINES = [
     servicio:{ desde:"06:10", hasta:"21:15" },
     paradas:["9445","9104","9100","9102","9105","9113","9119","9134","9138","9140","9132","9139","9146","9149","9152","9154","9158","9160","9163","9165","9167","9170","9171","9173","9174","9176","9462"],
     terminales:["9445","9462"],
+    /* Nota 127: donde no pasa, del GTFS de TITSA (lo explica la cabecera de este fichero). */
+    noPasa:[
+      { sentido:1, desde:0, hasta:0, claves:["9445","9445"] },
+      { sentido:-1, desde:25, hasta:24, claves:["9176","9174"] },
+      { sentido:-1, desde:14, hasta:14, claves:["9152","9152"] },
+    ],
     /* Trazado real de la carretera. Fuente: shapes.txt del GTFS oficial de
        TITSA (13-ago-2026), shape 653. Simplificado con Douglas-Peucker a
        12 m: 46 puntos de 295, 9.8 km. La distancia media de sus paradas a
@@ -5636,6 +6149,12 @@ const TITSA_LINES = [
     servicio:{ desde:"06:45", hasta:"21:15" },
     paradas:["4973","4904","4905","4924","4907","4909","4919","4927","4928","4929","4166","4165","4164","4930"],
     terminales:["4973","4930"],
+    /* Nota 127: donde no pasa, del GTFS de TITSA (lo explica la cabecera de este fichero). */
+    noPasa:[
+      { sentido:1, desde:5, hasta:6, claves:["4909","4919"] },
+      { sentido:-1, desde:6, hasta:5, claves:["4919","4909"] },
+      { sentido:-1, desde:3, hasta:2, claves:["4924","4905"] },
+    ],
     /* Trazado real de la carretera. Fuente: shapes.txt del GTFS oficial de
        TITSA (13-ago-2026), shape 435. Simplificado con Douglas-Peucker a
        12 m: 41 puntos de 306, 6.8 km. La distancia media de sus paradas a
@@ -5691,6 +6210,15 @@ const TITSA_LINES = [
     servicio:{ desde:"06:20", hasta:"00:05" },
     paradas:["9181","1747","1748","1151","2610","1115","7116","7117","7118","7018","7019","7020","7021","7023","7024","7025","7026","8053","8128","8129","8028","8031","7029","7030","7031","7032","7054","7114","7036","8094"],
     terminales:["9181","8094"],
+    /* Nota 127: donde no pasa, del GTFS de TITSA (lo explica la cabecera de este fichero). */
+    noPasa:[
+      { sentido:1, desde:23, hasta:29, claves:["7030","8094"] },
+      { sentido:-1, desde:29, hasta:23, claves:["8094","7030"] },
+      { sentido:-1, desde:21, hasta:18, claves:["8031","8128"] },
+      { sentido:-1, desde:14, hasta:14, claves:["7024","7024"] },
+      { sentido:-1, desde:8, hasta:8, claves:["7118","7118"] },
+      { sentido:-1, desde:1, hasta:1, claves:["1747","1747"] },
+    ],
     /* Trazado real de la carretera. Fuente: shapes.txt del GTFS oficial de
        TITSA (13-ago-2026), shape 176. Simplificado con Douglas-Peucker a
        12 m: 115 puntos de 606, 24.0 km. La distancia media de sus paradas a
@@ -5716,6 +6244,10 @@ const TITSA_LINES = [
     servicio:{ desde:"06:00", hasta:"21:05" },
     paradas:["5068","4159","5259","4160","4190","4901","4800","4801","4802","4967","4968","4967","4802","4801","5255","5256","5257","5031","5030","4329","4328","4160","4190","4191","5213","5068","5085","4118","5027","5174","5258","5174","5069","2737","5214","4302","4301","4300","4299","5241","4298","4297","4296","4295","4294","4293","4292","4291","5239","4290","4947","4948","5071","5072","5073","5074","5075","5076","4299","4300","4301","4302","5214","2737","5069","5227","5228","4129","4068","4069","5174","5258","5027","4076","4119","4159","5213","5068"],
     terminales:["5068","5068"],
+    /* Nota 127: donde no pasa, del GTFS de TITSA (lo explica la cabecera de este fichero). */
+    noPasa:[
+      { sentido:1, desde:6, hasta:16, claves:["4800","5257"] },
+    ],
     /* Trazado real de la carretera. Fuente: shapes.txt del GTFS oficial de
        TITSA (13-ago-2026), shape 2864. Simplificado con Douglas-Peucker a
        12 m: 236 puntos de 1826, 29.7 km. La distancia media de sus paradas a
@@ -5770,6 +6302,10 @@ const TITSA_LINES = [
     servicio:{ desde:"07:00", hasta:"20:30" },
     paradas:["4358","4432","4763","4764","4765","4766","4767","4768","4769"],
     terminales:["4358","4769"],
+    /* Nota 127: donde no pasa, del GTFS de TITSA (lo explica la cabecera de este fichero). */
+    noPasa:[
+      { sentido:-1, desde:2, hasta:2, claves:["4763","4763"] },
+    ],
     /* Trazado real de la carretera. Fuente: shapes.txt del GTFS oficial de
        TITSA (13-ago-2026), shape 378. Simplificado con Douglas-Peucker a
        12 m: 36 puntos de 201, 3.0 km. La distancia media de sus paradas a
@@ -5812,6 +6348,16 @@ const TITSA_LINES = [
     servicio:{ desde:"06:15", hasta:"21:20" },
     paradas:["4871","4829","5043","5041","5040","5041","5043","4828","4827","4826","5223","4825","4824","4015","4823","4822","4821","4820","5220","4223","4847","4009","4974","5056","5057","5172","4883","4902","4885","4886","4819","4818","5167","4817","4816","4815","4814","4813","4812","4811","4810","4809","4808","4807","4806","5264","4162","4161","4160","4190","4901","4800","4801","4802","4967","4968"],
     terminales:["4871","4968"],
+    /* Nota 127: donde no pasa, del GTFS de TITSA (lo explica la cabecera de este fichero). */
+    noPasa:[
+      { sentido:1, desde:50, hasta:55, claves:["4901","4968"] },
+      { sentido:-1, desde:55, hasta:49, claves:["4968","4190"] },
+      { sentido:-1, desde:46, hasta:46, claves:["4162","4162"] },
+      { sentido:-1, desde:29, hasta:29, claves:["4886","4886"] },
+      { sentido:-1, desde:25, hasta:24, claves:["5172","5057"] },
+      { sentido:-1, desde:19, hasta:19, claves:["4223","4223"] },
+      { sentido:-1, desde:6, hasta:2, claves:["5043","5043"] },
+    ],
     /* Trazado real de la carretera. Fuente: shapes.txt del GTFS oficial de
        TITSA (13-ago-2026), shape 429. Simplificado con Douglas-Peucker a
        12 m: 146 puntos de 1154, 21.1 km. La distancia media de sus paradas a
@@ -5836,6 +6382,12 @@ const TITSA_LINES = [
     servicio:{ desde:"07:00", hasta:"21:30" },
     paradas:["8232","7165","7154","7722","8233","8234","8229","8228","8227","8226","8225","8224","8241","8222","8221","8244","8220","8219","7944","8033","7147","7146","7145","7175","7140"],
     terminales:["8232","7140"],
+    /* Nota 127: donde no pasa, del GTFS de TITSA (lo explica la cabecera de este fichero). */
+    noPasa:[
+      { sentido:-1, desde:23, hasta:23, claves:["7175","7175"] },
+      { sentido:-1, desde:19, hasta:19, claves:["8033","8033"] },
+      { sentido:-1, desde:4, hasta:4, claves:["8233","8233"] },
+    ],
     /* Trazado real de la carretera. Fuente: shapes.txt del GTFS oficial de
        TITSA (13-ago-2026), shape 1753. Simplificado con Douglas-Peucker a
        12 m: 90 puntos de 671, 11.3 km. La distancia media de sus paradas a
@@ -5874,6 +6426,12 @@ const TITSA_LINES = [
     servicio:{ desde:"06:20", hasta:"21:00" },
     paradas:["9181","9314","9316","9317","9167","9318","9319","9320","9321","9179","9180","9333","9484","9461","9485","9182","9384","9383","9427","2763","9375","9376","9377","9378"],
     terminales:["9181","9378"],
+    /* Nota 127: donde no pasa, del GTFS de TITSA (lo explica la cabecera de este fichero). */
+    noPasa:[
+      { sentido:1, desde:8, hasta:15, claves:["9321","9182"] },
+      { sentido:-1, desde:16, hasta:9, claves:["9384","9179"] },
+      { sentido:-1, desde:2, hasta:1, claves:["9316","9314"] },
+    ],
     /* Trazado real de la carretera. Fuente: shapes.txt del GTFS oficial de
        TITSA (13-ago-2026), shape 2586. Simplificado con Douglas-Peucker a
        12 m: 112 puntos de 651, 14.6 km. La distancia media de sus paradas a
@@ -5911,6 +6469,14 @@ const TITSA_LINES = [
     servicio:{ desde:"06:30", hasta:"21:10" },
     paradas:["9445","9104","9100","9102","9105","2518","2517","2520","2521","2515","2524","2525","9132","9139","9146","9149","9152","9154","9158","9160","9163","9165","9167","9170","9171","9173","9174","9176","9462"],
     terminales:["9445","9462"],
+    /* Nota 127: donde no pasa, del GTFS de TITSA (lo explica la cabecera de este fichero). */
+    noPasa:[
+      { sentido:1, desde:0, hasta:0, claves:["9445","9445"] },
+      { sentido:-1, desde:27, hasta:26, claves:["9176","9174"] },
+      { sentido:-1, desde:16, hasta:16, claves:["9152","9152"] },
+      { sentido:-1, desde:11, hasta:10, claves:["2525","2524"] },
+      { sentido:-1, desde:8, hasta:5, claves:["2521","2518"] },
+    ],
     /* Trazado real de la carretera. Fuente: shapes.txt del GTFS oficial de
        TITSA (13-ago-2026), shape 689. Simplificado con Douglas-Peucker a
        12 m: 56 puntos de 379, 9.7 km. La distancia media de sus paradas a
@@ -5988,6 +6554,10 @@ const TITSA_LINES = [
     servicio:{ desde:"06:00", hasta:"21:40" },
     paradas:["7140","9413","9181"],
     terminales:["7140","9181"],
+    /* Nota 127: donde no pasa, del GTFS de TITSA (lo explica la cabecera de este fichero). */
+    noPasa:[
+      { sentido:-1, desde:1, hasta:1, claves:["9413","9413"] },
+    ],
     via:[[28.0543,-16.71209],[28.05437,-16.71222],[28.05521,-16.71198],[28.05555,-16.71167],[28.05595,-16.71185],[28.0593,-16.71089],[28.0611,-16.7111],[28.06273,-16.71093],[28.06349,-16.7106],[28.06375,-16.70983],[28.06331,-16.70794],[28.06124,-16.70301],[28.06071,-16.70136],[28.05947,-16.69122],[28.05907,-16.68938],[28.05814,-16.68721],[28.05463,-16.68151],[28.05322,-16.67866],[28.05234,-16.67593],[28.05176,-16.6726],[28.05163,-16.66831],[28.05327,-16.64568],[28.05327,-16.64319],[28.05302,-16.64108],[28.05252,-16.63889],[28.04981,-16.63146],[28.04943,-16.62838],[28.05125,-16.6163],[28.05222,-16.60208],[28.05258,-16.59948],[28.05369,-16.59565],[28.05872,-16.58061],[28.06002,-16.57795],[28.06447,-16.5711],[28.06571,-16.56887],[28.06651,-16.56698],[28.07116,-16.55346],[28.07193,-16.55065],[28.07236,-16.54808],[28.07297,-16.53429],[28.07369,-16.53162],[28.07454,-16.5301],[28.07533,-16.52918],[28.07924,-16.52612],[28.08074,-16.52431],[28.08582,-16.51251],[28.08708,-16.51042],[28.08853,-16.50918],[28.09245,-16.50728],[28.09427,-16.50554],[28.09511,-16.50411],[28.09742,-16.49837],[28.09869,-16.49655],[28.10037,-16.49518],[28.10583,-16.49191],[28.10733,-16.49059],[28.11568,-16.47773],[28.11704,-16.47595],[28.11877,-16.4742],[28.12693,-16.46696],[28.14142,-16.45675],[28.14322,-16.4549],[28.14973,-16.4464],[28.15237,-16.44383],[28.1597,-16.43798],[28.16295,-16.43594],[28.16599,-16.43437],[28.16923,-16.43312],[28.17333,-16.43187],[28.19511,-16.42659],[28.19758,-16.42624],[28.20256,-16.42623],[28.20515,-16.42603],[28.20763,-16.42552],[28.21028,-16.42452],[28.2133,-16.42264],[28.22788,-16.41064],[28.22953,-16.40978],[28.23588,-16.40782],[28.24225,-16.40329],[28.2457,-16.40249],[28.24699,-16.40199],[28.25231,-16.39759],[28.25379,-16.39686],[28.25912,-16.39484],[28.25999,-16.39405],[28.26253,-16.39093],[28.26379,-16.38989],[28.27231,-16.38598],[28.27547,-16.38522],[28.28552,-16.38459],[28.29604,-16.38291],[28.2998,-16.38286],[28.30591,-16.38327],[28.30996,-16.38292],[28.31249,-16.38217],[28.32957,-16.3754],[28.33265,-16.37451],[28.33533,-16.37421],[28.35445,-16.37313],[28.35751,-16.3726],[28.37063,-16.36753],[28.38307,-16.36245],[28.38376,-16.36175],[28.38432,-16.36051],[28.38443,-16.35972],[28.38419,-16.35648],[28.38475,-16.35444],[28.38581,-16.35199],[28.38837,-16.34832],[28.38958,-16.34715],[28.39251,-16.34563],[28.39597,-16.34267],[28.39669,-16.34238],[28.39894,-16.34201],[28.40025,-16.34126],[28.40486,-16.33471],[28.40536,-16.33341],[28.40556,-16.33188],[28.40526,-16.33062],[28.40421,-16.32816],[28.40424,-16.3266],[28.40745,-16.32026],[28.40912,-16.31778],[28.41184,-16.31487],[28.41507,-16.31285],[28.41612,-16.31195],[28.41683,-16.31107],[28.41845,-16.30834],[28.42007,-16.30662],[28.42251,-16.30522],[28.4286,-16.30281],[28.43003,-16.30146],[28.4309,-16.29942],[28.43199,-16.29129],[28.43268,-16.28765],[28.43338,-16.28517],[28.4343,-16.28363],[28.43911,-16.27925],[28.43999,-16.27879],[28.44236,-16.2782],[28.44372,-16.27764],[28.44966,-16.27258],[28.45158,-16.27167],[28.45362,-16.27108],[28.45418,-16.27071],[28.45464,-16.27009],[28.4562,-16.26743],[28.45675,-16.26596],[28.45706,-16.26431],[28.45716,-16.26059],[28.45904,-16.25313]]
   },
   {
@@ -6001,6 +6571,11 @@ const TITSA_LINES = [
     servicio:{ desde:"05:35", hasta:"21:40" },
     paradas:["9181","7123","7124","7125","7126","7127","7128","7129","7130","7131","7132","7133","7134","8185","8326","7571"],
     terminales:["9181","7571"],
+    /* Nota 127: donde no pasa, del GTFS de TITSA (lo explica la cabecera de este fichero). */
+    noPasa:[
+      { sentido:1, desde:13, hasta:15, claves:["8185","7571"] },
+      { sentido:-1, desde:15, hasta:13, claves:["7571","8185"] },
+    ],
     via:[[28.459,-16.25272],[28.45908,-16.25311],[28.45893,-16.25342],[28.45754,-16.25308],[28.45656,-16.25354],[28.45608,-16.25353],[28.45049,-16.26365],[28.44993,-16.26638],[28.44906,-16.26781],[28.4484,-16.26939],[28.44393,-16.2745],[28.44181,-16.27879],[28.44142,-16.27902],[28.44018,-16.27903],[28.43941,-16.27942],[28.43521,-16.28308],[28.4339,-16.28468],[28.43285,-16.28773],[28.43242,-16.28987],[28.43104,-16.29959],[28.43067,-16.30071],[28.42992,-16.30191],[28.42831,-16.30317],[28.42292,-16.30525],[28.42019,-16.30684],[28.41842,-16.30874],[28.41717,-16.31092],[28.41628,-16.3121],[28.41476,-16.31335],[28.41269,-16.31452],[28.41137,-16.31562],[28.40956,-16.31754],[28.40825,-16.3193],[28.40492,-16.32552],[28.40444,-16.32677],[28.40448,-16.3282],[28.40544,-16.33066],[28.40574,-16.33205],[28.40563,-16.33347],[28.40511,-16.33484],[28.4014,-16.34011],[28.40012,-16.34158],[28.3989,-16.34223],[28.39626,-16.34276],[28.39539,-16.34332],[28.39282,-16.3457],[28.38962,-16.34739],[28.38883,-16.34813],[28.38609,-16.352],[28.38481,-16.355],[28.3844,-16.35657],[28.38462,-16.36028],[28.38428,-16.36138],[28.38328,-16.36266],[28.36369,-16.37058],[28.35772,-16.37277],[28.35545,-16.37325],[28.33383,-16.37445],[28.33231,-16.37472],[28.3305,-16.37521],[28.31224,-16.38242],[28.30986,-16.38309],[28.30581,-16.3834],[28.2999,-16.383],[28.29571,-16.38308],[28.28524,-16.38481],[28.2759,-16.38531],[28.27311,-16.38593],[28.27224,-16.38655],[28.271,-16.3867],[28.26375,-16.39011],[28.26268,-16.39099],[28.26019,-16.39409],[28.25926,-16.39493],[28.25802,-16.39556],[28.25278,-16.3975],[28.25121,-16.39859],[28.24711,-16.40211],[28.24378,-16.40314],[28.24286,-16.40375],[28.24226,-16.40368],[28.24148,-16.40397],[28.23717,-16.40719],[28.2355,-16.40817],[28.2298,-16.40986],[28.22823,-16.41063],[28.22542,-16.41284],[28.2242,-16.41418],[28.22302,-16.41486],[28.21725,-16.4196],[28.2162,-16.42058],[28.21543,-16.42175],[28.21503,-16.42182],[28.21383,-16.42261],[28.21292,-16.42362],[28.21254,-16.42346],[28.20945,-16.42509],[28.20648,-16.42601],[28.20284,-16.42641],[28.19786,-16.42639],[28.19558,-16.42666],[28.17216,-16.43236],[28.16677,-16.43423],[28.16456,-16.43525],[28.16026,-16.43778],[28.15713,-16.44007],[28.15143,-16.44486],[28.1501,-16.44621],[28.14346,-16.45483],[28.14176,-16.45664],[28.13977,-16.45822],[28.12611,-16.46782],[28.11848,-16.4747],[28.1161,-16.47739],[28.1074,-16.49072],[28.10623,-16.49179],[28.10369,-16.49352],[28.09998,-16.49562],[28.09819,-16.49736],[28.09708,-16.49947],[28.095,-16.50498],[28.09288,-16.50716],[28.08834,-16.50949],[28.08677,-16.51108],[28.08601,-16.51247],[28.08084,-16.52445],[28.07942,-16.52617],[28.07539,-16.52934],[28.07433,-16.5307],[28.07361,-16.53217],[28.07305,-16.53462],[28.0725,-16.54842],[28.07207,-16.55085],[28.07096,-16.5547],[28.07154,-16.55524],[28.07125,-16.55565],[28.07072,-16.55585],[28.06582,-16.56898],[28.05968,-16.57904],[28.05958,-16.57945],[28.05985,-16.58029],[28.05966,-16.58072],[28.05909,-16.58093],[28.05511,-16.57917],[28.05129,-16.57779],[28.05002,-16.57821],[28.04952,-16.57901],[28.04895,-16.58051],[28.04798,-16.58147],[28.0475,-16.58272],[28.04693,-16.5828],[28.04667,-16.58263],[28.0467,-16.58223],[28.04863,-16.57708],[28.04863,-16.57671]]
   },
   {
@@ -6014,6 +6589,13 @@ const TITSA_LINES = [
     servicio:{ desde:"05:35", hasta:"21:35" },
     paradas:["9181","1747","1748","1151","2610","1115","7116","7117","7118","7119","7058","7059","2244","7060","7061","7062","2821","7063","2788","7067","8176","8177","8052","7064","7065","7066","2788","7067","7068","7069","7070","7071","7072","7073","7074","2247"],
     terminales:["9181","2247"],
+    /* Nota 127: donde no pasa, del GTFS de TITSA (lo explica la cabecera de este fichero). */
+    noPasa:[
+      { sentido:-1, desde:27, hasta:26, claves:["7067","2788"] },
+      { sentido:-1, desde:19, hasta:18, claves:["7067","2788"] },
+      { sentido:-1, desde:9, hasta:9, claves:["7119","7119"] },
+      { sentido:-1, desde:1, hasta:1, claves:["1747","1747"] },
+    ],
     via:[[28.459,-16.25272],[28.4591,-16.25307],[28.45886,-16.25341],[28.4575,-16.25309],[28.45654,-16.25352],[28.4561,-16.2535],[28.45057,-16.26345],[28.44988,-16.26649],[28.44902,-16.26788],[28.44835,-16.26949],[28.44412,-16.27421],[28.4418,-16.27882],[28.44145,-16.279],[28.44016,-16.27903],[28.43912,-16.27963],[28.43482,-16.28344],[28.43409,-16.28435],[28.43351,-16.28558],[28.43292,-16.28778],[28.43211,-16.29248],[28.43125,-16.29918],[28.43091,-16.30048],[28.43034,-16.30158],[28.42954,-16.30248],[28.42846,-16.30324],[28.42274,-16.3054],[28.42025,-16.30683],[28.41822,-16.30919],[28.41619,-16.31266],[28.41512,-16.3135],[28.41214,-16.31508],[28.41052,-16.31658],[28.40931,-16.31801],[28.40813,-16.31965],[28.40679,-16.32197],[28.40448,-16.32661],[28.40446,-16.32811],[28.40567,-16.33132],[28.40572,-16.33191],[28.40565,-16.33325],[28.40504,-16.33497],[28.40029,-16.34145],[28.39917,-16.34214],[28.39711,-16.34254],[28.39595,-16.34308],[28.3927,-16.34579],[28.38979,-16.34728],[28.3887,-16.34829],[28.38619,-16.35184],[28.3847,-16.35528],[28.38442,-16.35653],[28.38466,-16.35938],[28.38457,-16.36055],[28.38413,-16.36166],[28.38342,-16.36255],[28.382,-16.36342],[28.35952,-16.37226],[28.35923,-16.37251],[28.35954,-16.37288],[28.35941,-16.37315],[28.35912,-16.37275],[28.35864,-16.37257],[28.35505,-16.37328],[28.33397,-16.3745],[28.33307,-16.3748],[28.33169,-16.37568],[28.33156,-16.37598],[28.32954,-16.37628],[28.32833,-16.37728],[28.32775,-16.37881],[28.32773,-16.38214],[28.32797,-16.3833],[28.32964,-16.3877],[28.32991,-16.39133],[28.33014,-16.39207],[28.33081,-16.39291],[28.33144,-16.39325],[28.33472,-16.39392],[28.33474,-16.39416],[28.33398,-16.39521],[28.33424,-16.39583],[28.33469,-16.39574],[28.33491,-16.39503],[28.33522,-16.3948],[28.33593,-16.39499],[28.33665,-16.39585],[28.3374,-16.39896],[28.33789,-16.39986],[28.33889,-16.40283],[28.33965,-16.4043],[28.34012,-16.4046],[28.34029,-16.40496],[28.34026,-16.40603],[28.34002,-16.40688],[28.34003,-16.40823],[28.33959,-16.40882],[28.33894,-16.40921],[28.33867,-16.40971],[28.33849,-16.41092],[28.33893,-16.41272],[28.33831,-16.41322],[28.33787,-16.41292],[28.33759,-16.4135],[28.33813,-16.41483],[28.33883,-16.41418],[28.34014,-16.41438],[28.3406,-16.41505],[28.339,-16.41521],[28.33626,-16.41588],[28.33665,-16.418],[28.33589,-16.4186],[28.33542,-16.41964],[28.33548,-16.42117],[28.33714,-16.41964],[28.33987,-16.41924],[28.33995,-16.41896],[28.34136,-16.41922],[28.34139,-16.41547],[28.34128,-16.41534],[28.34061,-16.41512],[28.33901,-16.41524],[28.33515,-16.41607],[28.33413,-16.4149],[28.33272,-16.41518],[28.33214,-16.41501],[28.33054,-16.41305],[28.32909,-16.41276],[28.32837,-16.41189],[28.32462,-16.41077],[28.3221,-16.41098],[28.31919,-16.40774],[28.31871,-16.40825],[28.31895,-16.40864]]
   },
   {
@@ -6066,6 +6648,13 @@ const TITSA_LINES = [
     servicio:{ desde:"05:50", hasta:"23:30" },
     paradas:["7160","7159","7158","7157","7164","7165","7154","7722","7449","8174","7151","7142","7944","7177","7178","7136","7180","7134","7352","7265","7264","7789","7790","7789","7263","7262","7261","7260","7259","7258","7257","7256","7255"],
     terminales:["7160","7255"],
+    /* Nota 127: donde no pasa, del GTFS de TITSA (lo explica la cabecera de este fichero). */
+    noPasa:[
+      { sentido:1, desde:24, hasta:32, claves:["7263","7255"] },
+      { sentido:-1, desde:32, hasta:24, claves:["7255","7263"] },
+      { sentido:-1, desde:18, hasta:18, claves:["7352","7352"] },
+      { sentido:-1, desde:14, hasta:14, claves:["7178","7178"] },
+    ],
     via:[[28.10163,-16.75321],[28.09999,-16.75167],[28.0993,-16.74945],[28.09727,-16.74731],[28.09584,-16.745],[28.09478,-16.74461],[28.09364,-16.74468],[28.09317,-16.74427],[28.09312,-16.74345],[28.09481,-16.73995],[28.09486,-16.73924],[28.09454,-16.73843],[28.09069,-16.73503],[28.09031,-16.73498],[28.08926,-16.73546],[28.08762,-16.73248],[28.08727,-16.73244],[28.08627,-16.73287],[28.08488,-16.73245],[28.08499,-16.73213],[28.08595,-16.73135],[28.08625,-16.73085],[28.08621,-16.72978],[28.08575,-16.72955],[28.08559,-16.72917],[28.0818,-16.72956],[28.0781,-16.73249],[28.07524,-16.73164],[28.07454,-16.73109],[28.07414,-16.72976],[28.07382,-16.72928],[28.07316,-16.72877],[28.07122,-16.72817],[28.07106,-16.72798],[28.07121,-16.7276],[28.07163,-16.72772],[28.07251,-16.72837],[28.07165,-16.72811],[28.07251,-16.72839],[28.07211,-16.72847],[28.06839,-16.72734],[28.06732,-16.72582],[28.06534,-16.7221],[28.06534,-16.72073],[28.06569,-16.71843],[28.06427,-16.71083],[28.06361,-16.70848],[28.06079,-16.70185],[28.06043,-16.70012],[28.05944,-16.69138],[28.05912,-16.68972],[28.05836,-16.68766],[28.05476,-16.68185],[28.05353,-16.67944],[28.05252,-16.67666],[28.05194,-16.67417],[28.05158,-16.66987],[28.05228,-16.65866],[28.05197,-16.65739],[28.05244,-16.65624],[28.05328,-16.6437],[28.05304,-16.64135],[28.0524,-16.63857],[28.04971,-16.63118],[28.04942,-16.62904],[28.04949,-16.62712],[28.05119,-16.61635],[28.05219,-16.6018],[28.05285,-16.59815],[28.05874,-16.58031],[28.05958,-16.57854],[28.06486,-16.57037],[28.06642,-16.5671],[28.06737,-16.56416],[28.06765,-16.56267],[28.06759,-16.5622],[28.06781,-16.56194],[28.06848,-16.55994],[28.07002,-16.55466],[28.07038,-16.5546],[28.07144,-16.5551],[28.07154,-16.55524],[28.07139,-16.5557],[28.07154,-16.55585],[28.07511,-16.55733],[28.07791,-16.55772],[28.07982,-16.55836],[28.08131,-16.55979],[28.08321,-16.56298],[28.08703,-16.55588],[28.08708,-16.55542],[28.08738,-16.5553],[28.0874,-16.55565],[28.08709,-16.55591],[28.08339,-16.56303],[28.08462,-16.56491],[28.08437,-16.56635],[28.08447,-16.56672],[28.08507,-16.56713],[28.08996,-16.56749],[28.09062,-16.56794],[28.09172,-16.56957],[28.0943,-16.56956],[28.0976,-16.57086],[28.09792,-16.57124],[28.09803,-16.57182],[28.09697,-16.57561],[28.09716,-16.57612],[28.09749,-16.57641],[28.09977,-16.57714],[28.10177,-16.57726],[28.10439,-16.57873],[28.10627,-16.57907],[28.10876,-16.5782],[28.11046,-16.57873],[28.11418,-16.57786],[28.11458,-16.57769],[28.11552,-16.57655],[28.11818,-16.57642],[28.11835,-16.57649],[28.11851,-16.57715],[28.11882,-16.57729]]
   },
   {
@@ -6092,6 +6681,11 @@ const TITSA_LINES = [
     servicio:{ desde:"10:00", hasta:"20:45" },
     paradas:["4121","4535","4536","4119","4159","5259","4160","4190","4799","4901","5031","5030","4330","5067"],
     terminales:["4121","5067"],
+    /* Nota 127: donde no pasa, del GTFS de TITSA (lo explica la cabecera de este fichero). */
+    noPasa:[
+      { sentido:1, desde:0, hasta:13, claves:["4121","5067"] },
+      { sentido:-1, desde:13, hasta:0, claves:["5067","4121"] },
+    ],
     via:[[28.37711,-16.58527],[28.37809,-16.58459],[28.37962,-16.58452],[28.38245,-16.58398],[28.3847,-16.58408],[28.38599,-16.5838],[28.38646,-16.584],[28.38712,-16.58467],[28.38797,-16.58464],[28.38919,-16.5834],[28.38871,-16.58277],[28.38874,-16.58238],[28.38981,-16.58229],[28.38877,-16.58255],[28.38929,-16.58344],[28.38812,-16.58478],[28.3889,-16.5854],[28.38846,-16.58561],[28.38849,-16.58624],[28.38711,-16.58661],[28.38661,-16.58639],[28.3861,-16.58678],[28.38613,-16.58779],[28.38629,-16.5884],[28.38877,-16.58909],[28.39025,-16.58991],[28.39242,-16.59064],[28.39399,-16.59156],[28.39452,-16.59164],[28.39435,-16.59186],[28.39351,-16.59194],[28.39337,-16.59214],[28.39498,-16.59358],[28.39524,-16.59465],[28.39372,-16.59782],[28.39392,-16.59788],[28.39399,-16.59739],[28.39438,-16.59731],[28.39446,-16.59756],[28.39421,-16.59818],[28.39518,-16.59981],[28.39447,-16.60139],[28.39381,-16.60233],[28.39362,-16.60359],[28.39396,-16.60244],[28.39534,-16.60078],[28.3943,-16.60211]]
   },
   {
@@ -6165,6 +6759,12 @@ const TITSA_LINES = [
     servicio:{ desde:"06:15", hasta:"21:15" },
     paradas:["9181","9393","9351","9352","9353","9354","9167","9170","9171","9338","9339","9340","9341"],
     terminales:["9181","9341"],
+    /* Nota 127: donde no pasa, del GTFS de TITSA (lo explica la cabecera de este fichero). */
+    noPasa:[
+      { sentido:-1, desde:11, hasta:11, claves:["9340","9340"] },
+      { sentido:-1, desde:5, hasta:4, claves:["9354","9353"] },
+      { sentido:-1, desde:2, hasta:1, claves:["9351","9393"] },
+    ],
     via:[[28.459,-16.25272],[28.45917,-16.25226],[28.45864,-16.25186],[28.45831,-16.2531],[28.45983,-16.25341],[28.46012,-16.2537],[28.46308,-16.2525],[28.46371,-16.25161],[28.46314,-16.249],[28.46653,-16.24717],[28.46661,-16.24769],[28.46841,-16.24788],[28.47262,-16.24746],[28.47331,-16.24768],[28.47342,-16.24746],[28.47438,-16.24724],[28.4748,-16.24695],[28.47487,-16.24667],[28.47546,-16.24648],[28.47676,-16.2456],[28.47925,-16.24261],[28.48096,-16.24324],[28.48178,-16.24403],[28.48227,-16.24357],[28.4825,-16.24364],[28.4834,-16.24446],[28.48432,-16.24569],[28.4844,-16.24543],[28.48413,-16.24436],[28.48382,-16.24394]]
   }
 ];
