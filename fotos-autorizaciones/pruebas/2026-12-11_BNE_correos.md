@@ -1,7 +1,7 @@
-# Prueba: los correos de la Biblioteca Nacional (4-12 a 11-12-2026)
+# Prueba: los correos de la Biblioteca Nacional de España (4-12 a 11-12-2026)
 
-El hilo completo entre Tenerife Go y el Área de Colecciones Digitales de la Biblioteca Nacional de España (BNE), copiado
-el 11-12-2026 del buzón `tenerife.go.app@gmail.com`, donde está el original.
+El hilo completo entre Tenerife Go y el Área de Colecciones Digitales de la Biblioteca Nacional de España (BNE),
+copiado el 11-12-2026 del buzón `tenerife.go.app@gmail.com`, donde está el original.
 
 - **Asunto**: «Solicitud de imágenes de 4 registros de la Biblioteca Digital Hispánica (Tenerife, 1905) – Tenerife Go»
 - **Mensajes**: 5, del 4-12-2026 a las 21:49 al 11-12-2026 a las 14:15 (hora de Canarias, que en diciembre es la UTC).
@@ -9,16 +9,12 @@ el 11-12-2026 del buzón `tenerife.go.app@gmail.com`, donde está el original.
 
 **Qué se ha tocado en esta copia, y nada más:**
 
-- los enlaces van con su dirección de destino, sin el redireccionamiento que Gmail les añade al leerlos;
-- en cada mensaje no se repite el texto citado de los anteriores (está aquí mismo, más arriba);
-- en la firma de la BNE no va su teléfono (está en el original); los correos de la BNE no llevan el nombre de ninguna
-  persona, solo el del Área.
-
-**Lo que prueba**: que la Biblioteca Digital Hispánica pasó a BNE Digital, con enlaces nuevos para los cuatro registros
-(9-12); que las imágenes de dominio público de BNE Digital se usan gratis y sin autorización previa, también con fines
-comerciales, citando «Imágenes procedentes de los fondos de la Biblioteca Nacional de España» (11-12); que el «Prohibida
-la reproducción» impreso en las postales de 1905 no cambia eso (11-12); y que la marca «© Biblioteca Nacional de España»
-que pone el visor puede quedar fuera del recorte, porque la licencia CC BY 4.0 permite transformar la imagen (11-12).
+- los enlaces van con su dirección de destino, sin el redireccionamiento que les añaden Gmail y el filtro de correo de
+  la BNE;
+- en cada respuesta no se repite el texto citado de los correos anteriores (está aquí mismo, más arriba);
+- de las firmas de la BNE queda el nombre del área y su correo; no se copian la dirección postal, el teléfono ni el
+  aviso de confidencialidad del final;
+- los correos de la BNE no llevan el nombre de ninguna persona.
 
 ---
 
@@ -58,7 +54,7 @@ Tenerife Go · https://tenerifego.app
 tenerife.go.app@gmail.com
 ```
 
-## 2 · BNE → Tenerife Go · 9-12-2026, 10:16
+## 2 · BNE → Tenerife Go · 9-12-2026, 10:16 (los enlaces nuevos, en BNE Digital)
 
 - De: Biblioteca Digital `<bibliotecadigital@bne.es>`
 - Para: `tenerife.go.app@gmail.com`
@@ -67,7 +63,7 @@ tenerife.go.app@gmail.com
 ```text
 Estimado Jérôme:
 
-Queremos agradecer, antes de nada, su interés, el uso de nuestras colecciones digitales y sobre todo su consulta. El problema con esos enlaces es que usan los identificadores y las rutas a nuestro antiguo portal, Biblioteca Digital Hispánica (BDH). Al quedar extinguida el año pasado e integrarse en BNE Digital<https://bnedigital.bne.es/bd/es/about>, (la nueva plataforma de acceso al patrimonio digital de la Biblioteca Nacional de España) aquellos identificadores y los enlaces cambiaron. No obstante, si pincha en esos enlaces que aporta el proceso de redireccionamiento sin mayor problema les llevará correctamente a las imágenes en el nuevo portal. En cualquier caso le facilitamos a continuación los nuevos enlaces directos (en BNE Digital) a los documentos que le interesan:
+Queremos agradecer, antes de nada, su interés, el uso de nuestras colecciones digitales y sobre todo su consulta. El problema con esos enlaces es que usan los identificadores y las rutas a nuestro antiguo portal, Biblioteca Digital Hispánica (BDH). Al quedar extinguida el año pasado e integrarse en BNE Digital (https://bnedigital.bne.es/bd/es/about), (la nueva plataforma de acceso al patrimonio digital de la Biblioteca Nacional de España) aquellos identificadores y los enlaces cambiaron. No obstante, si pincha en esos enlaces que aporta el proceso de redireccionamiento sin mayor problema les llevará correctamente a las imágenes en el nuevo portal. En cualquier caso le facilitamos a continuación los nuevos enlaces directos (en BNE Digital) a los documentos que le interesan:
 
   * La Laguna (Tenerife): Paseo Alonso del Castillo,1905: https://bnedigital.bne.es/bd/card?id=375e0dab-6198-4ce2-936b-d692d78b343b;
   * La Laguna de Tenerife, 1905: https://bnedigital.bne.es/bd/card?id=3b96b2af-0aab-43ca-91bb-020c51321979;
@@ -84,12 +80,10 @@ Gracias de nuevo por su confianza, y un cordial saludo.
 
 Área de Colecciones Digitales
 Biblioteca Nacional de España
-Paseo de Recoletos 20
-28071 Madrid
 bibliotecadigital@bne.es
 ```
 
-## 3 · Tenerife Go → BNE · 11-12-2026, 13:08
+## 3 · Tenerife Go → BNE · 11-12-2026, 13:08 (dos dudas antes de usarlas)
 
 - De: Jérôme Bourgeois `<tenerife.go.app@gmail.com>`
 - Para: `bibliotecadigital@bne.es`
@@ -113,7 +107,7 @@ Jérôme Bourgeois
 Tenerife Go · https://tenerifego.app
 ```
 
-## 4 · BNE → Tenerife Go · 11-12-2026, 13:40
+## 4 · BNE → Tenerife Go · 11-12-2026, 13:40 (la confirmación)
 
 - De: Biblioteca Digital `<bibliotecadigital@bne.es>`
 - Para: `tenerife.go.app@gmail.com`
@@ -137,12 +131,10 @@ Gracias de nuevo por su confianza, y un cordial saludo.
 
 Área de Colecciones Digitales
 Biblioteca Nacional de España
-Paseo de Recoletos 20
-28071 Madrid
 bibliotecadigital@bne.es
 ```
 
-## 5 · Tenerife Go → BNE · 11-12-2026, 14:15
+## 5 · Tenerife Go → BNE · 11-12-2026, 14:15 (gracias)
 
 - De: Jérôme Bourgeois `<tenerife.go.app@gmail.com>`
 - Para: `bibliotecadigital@bne.es`
@@ -158,3 +150,15 @@ Un cordial saludo,
 Jérôme Bourgeois
 Tenerife Go · https://tenerifego.app
 ```
+
+---
+
+**Lo que queda probado** (11-12-2026, mensaje 4):
+
+- las imágenes de dominio público de BNE Digital se usan gratis y **sin autorización previa, también con fines
+  comerciales**, con la licencia CC BY 4.0 o equivalente;
+- el crédito obligatorio: «Imágenes procedentes de los fondos de la Biblioteca Nacional de España»;
+- la leyenda impresa que prohíbe la reproducción, en las postales del juego [Vistas Santa Cruz de Tenerife y La
+  Laguna], no cambia nada: priman esas condiciones de uso;
+- la imagen se puede recortar y transformar (la marca «© Biblioteca Nacional de España» puede quedar fuera del recorte),
+  siempre con el crédito.

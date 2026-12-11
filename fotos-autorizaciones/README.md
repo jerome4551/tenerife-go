@@ -97,6 +97,8 @@ preguntan quien dejó autorización por usarlas.»
 - **Cómo se encuentra cada una**: el número de la FEDAC es la signatura de la BVPB, y el registro de la ficha es la
   signatura más un desfase que cambia por lotes (`JUEGOS-FOTOS-INVENTARIO.md`, apartado 4). Se abre la ficha prevista,
   se mira que la signatura y el título son los de la foto, se baja su PDF y se saca la imagen sin recomprimirla.
+- **Las copias pedidas a la BVPB**: para pedirle imágenes hay que rellenar su formulario, con el enlace permanente de
+  cada una (su correo del 10-12-2026). Enviado el 11-12-2026 a las 12:48, con 93 imágenes; esperando su respuesta.
 - **Nunca de la web de la FEDAC** (`fotosantiguascanarias.org`): allí dice «Todos los derechos reservados».
 - **El crédito**: la licencia CC BY 4.0 pide reconocer la autoría (el autor, si se sabe) y la fuente, enlazar la
   licencia y decir si se ha modificado (el puzle la recorta y la corta en piezas). El texto exacto de cada foto lo fija el
@@ -104,59 +106,54 @@ preguntan quien dejó autorización por usarlas.»
 
 ### 1.3 · Biblioteca Nacional de España: sus imágenes de dominio público
 
-- **Quién**: su aviso legal autoriza a usar sus imágenes en dominio público, también con fines comerciales, con licencia
-  CC BY 4.0 o equivalente, salvo que se diga expresamente otra cosa. Leído el 1-12-2026 y otra vez el 4-12-2026. Prueba:
-  [`pruebas/BNE_licencia.md`](pruebas/BNE_licencia.md).
-- **Lo confirmó la BNE por correo** (Área de Colecciones Digitales, `bibliotecadigital@bne.es`), el 9-12-2026 a las
-  10:16 y el 11-12-2026 a las 13:40 (hora de Canarias). Prueba:
+- **Quién y cuándo**: su aviso legal autoriza a usar sus imágenes en dominio público, también con fines comerciales, con
+  licencia CC BY 4.0 o equivalente, salvo que se diga expresamente otra cosa (leído el 1-12-2026 y otra vez el
+  4-12-2026). **Y lo confirmó por correo** su Área de Colecciones Digitales (`bibliotecadigital@bne.es`) el 11-12-2026 a
+  las 13:40: el uso es gratuito y no requiere autorización previa, sea comercial o no. Pruebas:
+  [`pruebas/BNE_licencia.md`](pruebas/BNE_licencia.md) y
   [`pruebas/2026-12-11_BNE_correos.md`](pruebas/2026-12-11_BNE_correos.md).
-  - **La Biblioteca Digital Hispánica ya no existe**: se integró en **BNE Digital** (`bnedigital.bne.es`), con
-    identificadores y enlaces nuevos (9-12). Las imágenes se bajan desde el visor de BNE Digital, en su pestaña de
-    descarga.
-  - **Las condiciones** (11-12, citando las suyas): las imágenes de dominio público de BNE Digital van con licencia CC
-    BY 4.0 o equivalente; «El uso de dichas imágenes es gratuito y no requiere autorización previa (independientemente
-    de si es uso público no comercial, comercial o académico)», citando la procedencia como «Imágenes procedentes de los
-    fondos de la Biblioteca Nacional de España».
-  - **El «Prohibida la reproducción»** impreso en las postales de 1905: «Es una leyenda impresa en el documento. Priman
-    las condiciones de uso generales de las imágenes de BNE Digital» (11-12).
-  - **La marca «© Biblioteca Nacional de España»** que pone el visor: puede quedar fuera del recorte, porque la licencia
-    permite «remezclar, transformar y construir a partir del material»; el requisito es citar la procedencia (11-12).
 - **El crédito**: «Imágenes procedentes de los fondos de la Biblioteca Nacional de España».
-- **Qué se baja**, de BNE Digital (antes, la Biblioteca Digital Hispánica; no de Europeana, que muestra otra licencia).
-  Los enlaces nuevos son los que dio la BNE el 9-12; los registros, los de la BDH:
+- **Lo que aclaró el 11-12-2026**, a nuestra pregunta:
+  - la leyenda impresa que prohíbe la reproducción, en las postales de la 0000160559, no cambia nada: priman sus
+    condiciones de uso;
+  - la imagen se puede recortar y transformar, como permite la CC BY 4.0: la marca «© Biblioteca Nacional de España»
+    puede quedar fuera del recorte, siempre con el crédito.
+- **De dónde**: la Biblioteca Digital Hispánica (BDH) se cerró y pasó a **BNE Digital**, con enlaces nuevos (correo de la
+  BNE del 9-12-2026). Se baja desde el visor de BNE Digital, en su pestaña de descarga; no de Europeana, que muestra otra
+  licencia. Si hiciera falta más resolución, por su servicio de reproducción de documentos.
+- **Qué se baja**:
 
   | Registro | Título | Fecha | Autor o editor | ¿Pasa la regla? |
   |---|---|---|---|---|
-  | [0000160606](https://bnedigital.bne.es/bd/card?id=375e0dab-6198-4ce2-936b-d692d78b343b) | La Laguna (Tenerife): Paseo Alonso del Castillo | 1905 | sin autor; editor: Librería de Sucesor M. Curbelo | sí (postal sin autor) |
-  | [0000160551](https://bnedigital.bne.es/bd/card?id=9fbade94-67a9-416b-9534-b84f4a19264d) | [Tenerife] | 1905 | sin autor; editor: Nobrega's English Bazar (juego de postales) | sí: ninguna de las 46 postales lleva otro autor (miradas una a una el 11-12-2026) |
-  | [0000160559](https://bnedigital.bne.es/bd/card?id=3954a20e-81ad-4a38-9d61-b32aa7b50f94) | [Vistas Santa Cruz de Tenerife y La Laguna] | 1905 | sin autor; editor: Centro de Propaganda y Fomento del Turismo (juego de postales) | sí: ninguna de las 8 postales lleva otro autor (miradas una a una el 11-12-2026) |
-  | [0000160557](https://bnedigital.bne.es/bd/card?id=3b96b2af-0aab-43ca-91bb-020c51321979) | La Laguna de Tenerife | 1905 | «Fot. Rivero»: José González Rivero (1886–1933) | sí |
-  | [0000164552](http://bdh-rd.bne.es/viewer.vm?id=0000164552&page=1) | [Vistas de Santa Cruz de Tenerife] | 1920–1945 | Patronato Nacional del Turismo; dentro, «Foto Baena» y «JG» | **no**: no se baja |
+  | 0000160606 ([BNE Digital](https://bnedigital.bne.es/bd/card?id=375e0dab-6198-4ce2-936b-d692d78b343b)) | La Laguna (Tenerife): Paseo Alonso del Castillo | 1905 | sin autor; editor: Librería de Sucesor M. Curbelo | sí (postal sin autor) |
+  | 0000160551 ([BNE Digital](https://bnedigital.bne.es/bd/card?id=9fbade94-67a9-416b-9534-b84f4a19264d)) | [Tenerife] | 1905 | sin autor; editor: Nobrega's English Bazar (juego de postales) | sí: ninguna de las 46 postales lleva otro autor (miradas una a una el 11-12-2026) |
+  | 0000160559 ([BNE Digital](https://bnedigital.bne.es/bd/card?id=3954a20e-81ad-4a38-9d61-b32aa7b50f94)) | [Vistas Santa Cruz de Tenerife y La Laguna] | 1905 | sin autor; editor: Centro de Propaganda y Fomento del Turismo (juego de postales) | sí: ninguna de las 8 postales lleva otro autor (miradas una a una el 11-12-2026); la leyenda impresa no cuenta (BNE, 11-12) |
+  | 0000160557 ([BNE Digital](https://bnedigital.bne.es/bd/card?id=3b96b2af-0aab-43ca-91bb-020c51321979)) | La Laguna de Tenerife | 1905 | «Fot. Rivero»: José González Rivero (1886–1933) | sí |
+  | [0000164552](http://bdh-rd.bne.es/viewer.vm?id=0000164552&page=1) (enlace antiguo, de la BDH) | [Vistas de Santa Cruz de Tenerife] | 1920–1945 | Patronato Nacional del Turismo; dentro, «Foto Baena» y «JG» | **no**: no se baja |
 
   Al bajar cada una, se mira que su ficha en BNE Digital no diga otra licencia. En las cuatro, su apartado «Derechos»
   dice: «Obra en dominio público. CC BY 4.0 o equivalente. Atribución a la Biblioteca Nacional de España.» (leído el
-  11-12-2026).
+  11-12-2026, al bajarlas).
 
 ## 2 · Pedidas, sin autorización todavía: no se baja nada
 
-Estado del 4-12-2026, a las 14:40. El detalle de cada petición, en `JUEGOS-FOTOS-PERMISOS.md` (proyecto «Aplication
-mapa de Tenerife»).
+Estado del 11-12-2026, a las 14:30. El detalle de cada petición, en `JUEGOS-FOTOS-PERMISOS.md` (proyecto «Aplication
+mapa de Tenerife»); los correos, en el buzón. El 11-12, a las 13:07, se mandó un recordatorio a todas las que no habían
+contestado, por el cauce que se dice en cada fila.
 
 | Entidad | Qué tiene | Cómo va | Lo siguiente |
 |---|---|---|---|
-| Autoridad Portuaria de Santa Cruz de Tenerife | Fotos antiguas del puerto de Los Cristianos | Instancia firmada, enviada el 3-12 y registrada (justificante, 4-12, 07:46) | Esperar su respuesta |
-| CECAF (Centro Cartográfico y Fotográfico del Ejército del Aire) | Vuelos sobre Tenerife anteriores a 1982 | Es de pago. Su formulario, enviado el 4-12 a las 12:58 | Su presupuesto: decide Jerome antes de pagar nada |
-| Catastro (Dirección General del Catastro) | Fotos aéreas de 1956, en su cartografía histórica (gratis, en su Sede Electrónica) | Las condiciones de uso no se han podido leer todavía | Leerlas al bajar la hoja de Arona: hasta entonces, no se usa |
-| Archivo Histórico Provincial de Santa Cruz de Tenerife | Fotos en otros fondos, menos descritas | Contestó el 4-12: intentará localizar alguna de Los Cristianos (y para las aéreas de 1956, remite al Catastro) | Esperar |
-| GRAFCAN (Cartográfica de Canarias) | Su Fototeca (IDECanarias) | Se ve gratis en su visor, pero la licencia de uso no está publicada; incidencia abierta el 3-12 | Esperar |
-| Ayuntamiento de Arona | Fotos antiguas de Arona y Los Cristianos | Patrimonio Histórico, sin respuesta; la oficina de turismo de Las Vistas lo pasó a la Concejalía de Turismo | Esperar |
-| FEDAC (directamente) | Lo que no está en la BVPB | Sin respuesta | Esperar |
-| Centro de Fotografía Isla de Tenerife (TEA) | Fotos antiguas | Sin respuesta | Esperar |
-| Diario de Avisos y El Día | Sus archivos fotográficos | Sin respuesta (a El Día, reenviado a otra dirección) | Esperar |
-| Real Sociedad Económica de Amigos del País de Tenerife | Fotos antiguas | Sin respuesta | Esperar |
-| Museo de Historia y Antropología (Museos de Tenerife) | Fotos antiguas | Sin respuesta | Esperar |
-| Turismo de Tenerife y Turismo de Islas Canarias | Sus bancos de imágenes | Sin respuesta | Esperar |
-| Cofradía de Pescadores de Las Mercedes (Los Cristianos) | El muelle, los barcos, la playa; fotos de las familias | Sin respuesta | Esperar |
+| Autoridad Portuaria de Santa Cruz de Tenerife | Fotos antiguas del puerto de Los Cristianos | Instancia firmada, registrada el 4-12 (E-GEN-2026/009510, a la Secretaría General). El 11-12, la Secretaría: la tramita el archivo general | Su respuesta: dijeron que el lunes 14-12 |
+| CECAF (Centro Cartográfico y Fotográfico del Ejército del Aire) | Vuelos sobre Tenerife anteriores a 1982 | Es de pago. Su formulario, enviado el 4-12. El 11-12: antes de pagar nada mandan un presupuesto, que tardará más de lo habitual; para difundir las imágenes no hay modelo de autorización desde 2020, pero es obligatorio citar «España. Ministerio de Defensa. Archivo … (signatura correspondiente)» ([prueba](pruebas/2026-12-11_CECAF_difusion.md)) | Su presupuesto: decide Jerome antes de pagar nada. Preguntado el 11-12 el nombre exacto del archivo para el crédito |
+| Catastro (Dirección General del Catastro) | Fotos aéreas de 1956, en su cartografía histórica (gratis, en su Sede Electrónica, con certificado o Cl@ve) | Su ayuda remite a la Resolución de 23-3-2011, que no cubre el uso público de la información original sin transformar. Consulta a la Gerencia Territorial de Santa Cruz de Tenerife (`gerencia.tenerife@catastro.hacienda.gob.es`), 11-12 | Esperar: hasta su respuesta, no se usa |
+| Archivo Histórico Provincial de Santa Cruz de Tenerife | Fotos en otros fondos, menos descritas | Contestó el 4-12: intentará localizar alguna de Los Cristianos (y para las aéreas de 1956, remite al Catastro). El 11-12, preguntado el trámite y la tasa, y si el permiso de las aéreas de 1956 lo da el Archivo o el Catastro | Esperar |
+| Ayuntamiento de Arona | Fotos antiguas de Arona y Los Cristianos | Patrimonio Histórico, sin respuesta: recordatorio el 11-12 (con copia a `portalweb@arona.org`), ofreciendo presentar instancia si la piden. La oficina de turismo de Las Vistas lo pasó el 3-12 a la Concejalía de Turismo: el 11-12, pedida la dirección de la Concejalía | Esperar. Si piden instancia, la presenta Jerome (registro o sede electrónica) |
+| FEDAC (directamente) | Lo que no está en la BVPB | Sin respuesta. Recordatorio el 11-12, también a la dirección de su archivo en `fotosantiguascanarias.info` (`fondosaudiovisuales@fedac.org`) | Esperar |
+| Diario de Avisos y El Día | Sus archivos fotográficos | Sin respuesta (a El Día, reenviado a otra dirección el 3-12). Recordatorio el 11-12 | Esperar |
+| Real Sociedad Económica de Amigos del País de Tenerife | Su fondo fotográfico | Sin respuesta. Recordatorio el 11-12, con copia a `secretaria@rseapt.com` | Esperar |
+| Museos de Tenerife (Museo de Historia y Antropología, CEDOCAM) | Fotos antiguas | Sin respuesta: el 3-12 fue a una dirección de reservas. El 11-12, al CEDOCAM (`cedocam@museosdetenerife.org`). Su formulario «Solicitud de copias y reproducciones» pide DNI, dirección y firma, y las referencias de cada foto; el uso comercial necesita una autorización aparte del Organismo Autónomo de Museos y Centros | Que digan qué fotos tienen y adónde se manda; entonces, el formulario, firmado por Jerome |
+| Turismo de Tenerife y Turismo de Islas Canarias | Sus bancos de imágenes | Sin respuesta. Recordatorio el 11-12; a Islas Canarias, preguntado si su Canary Islands Brand Centre es el cauce y si sus licencias cubren este uso | Esperar |
+| Cofradía de Pescadores de Las Mercedes (Los Cristianos) | El muelle, los barcos, la playa; fotos de las familias | Sin respuesta. Recordatorio el 11-12, ofreciendo pasar a fotografiarlas o escanearlas allí mismo | Esperar |
 
 ## 3 · No se bajan para la app
 
@@ -164,6 +161,15 @@ mapa de Tenerife»).
 - **Europeana**: sirve para buscar; las copias se bajan de quien las publica (la BVPB, la BNE).
 - **Wikimedia Commons**, para las fotos de hoy: no (`PLAN-JUEGOS.md`, apartado 1).
 - **Las 3 fotos antiguas sacadas de internet el 2-12-2026**: solo para el prototipo privado.
+- **GRAFCAN (la Fototeca y las ortofotos de IDECanarias)**: solo para usos no comerciales, citando a Grafcan e
+  IDECanarias; «No existiendo la opción de reutilización con fines comerciales» (11-12-2026, incidencia 204569). Prueba:
+  [`pruebas/2026-12-11_GRAFCAN_respuesta.md`](pruebas/2026-12-11_GRAFCAN_respuesta.md). Las fotos aéreas, del CNIG
+  (1.1).
+- **El Centro de Fotografía Isla de Tenerife (TEA)**: para un fin lucrativo no cede sus archivos, ni deja reutilizar sus
+  imágenes para otros fines (11-12-2026). Prueba:
+  [`pruebas/2026-12-11_CFIT_respuesta.md`](pruebas/2026-12-11_CFIT_respuesta.md).
+- A los dos se les pidió el uso comercial, porque la app sirve también para dar a conocer otras aplicaciones. Si un día
+  Jerome decidiera otra cosa, se les vuelve a preguntar antes de usar nada.
 
 ## 4 · Las pruebas
 
@@ -175,7 +181,10 @@ mapa de Tenerife»).
 | [`pruebas/2026-12-03_CNIG_credito-MTN25-historico.png`](pruebas/2026-12-03_CNIG_credito-MTN25-historico.png) | El crédito del MTN25 histórico | Adjunto del correo de las 13:12 |
 | [`pruebas/BVPB_licencia.md`](pruebas/BVPB_licencia.md) | La licencia de las copias de la BVPB | Sus fichas, leídas el 1-12-2026 |
 | [`pruebas/BNE_licencia.md`](pruebas/BNE_licencia.md) | La licencia de la Biblioteca Nacional | Su aviso legal, leído el 1-12-2026 y el 4-12-2026 |
-| [`pruebas/2026-12-11_BNE_correos.md`](pruebas/2026-12-11_BNE_correos.md) | La BNE: BNE Digital en lugar de la BDH y sus enlaces nuevos; uso gratis y sin autorización previa citando la procedencia; el «Prohibida la reproducción» de 1905; la marca del visor fuera del recorte | El hilo del 4-12 al 11-12-2026, en `tenerife.go.app@gmail.com` |
+| [`pruebas/2026-12-11_BNE_correos.md`](pruebas/2026-12-11_BNE_correos.md) | La Biblioteca Nacional, por correo: los enlaces de BNE Digital (9-12); el uso sin autorización previa, también comercial; el recorte; la leyenda impresa (11-12) | El hilo del 4-12 al 11-12-2026, en `tenerife.go.app@gmail.com` |
+| [`pruebas/2026-12-11_CECAF_difusion.md`](pruebas/2026-12-11_CECAF_difusion.md) | El CECAF: presupuesto antes de pagar; para difundir, sin modelo de autorización desde 2020 y con cita obligatoria | El hilo del 3-12 al 11-12-2026 y su adjunto (sha256 en la prueba), en el buzón |
+| [`pruebas/2026-12-11_GRAFCAN_respuesta.md`](pruebas/2026-12-11_GRAFCAN_respuesta.md) | GRAFCAN: solo usos no comerciales (apartado 3) | La incidencia 204569, en el buzón |
+| [`pruebas/2026-12-11_CFIT_respuesta.md`](pruebas/2026-12-11_CFIT_respuesta.md) | El Centro de Fotografía Isla de Tenerife: no, para un fin lucrativo (apartado 3) | El hilo del 3-12 al 11-12-2026, en el buzón |
 
 ## 5 · Registro
 
@@ -183,6 +192,13 @@ mapa de Tenerife»).
   `fotos-autorizaciones`; a `main` va cuando Jerome diga «sube».
 - **4-12-2026, tarde**: el trabajo por bloques del puzzle «Antes y ahora», que baja y prepara las fotos de estas fuentes,
   en [`../antes-y-ahora/README.md`](../antes-y-ahora/README.md).
-- **11-12-2026**: la BNE, con la prueba de sus correos del 9-12 y del 11-12 (1.3): BNE Digital en lugar de la Biblioteca
-  Digital Hispánica, con los enlaces nuevos; lo que dijo del «Prohibida la reproducción» y de su marca. Ese día se
-  bajaron y prepararon las 57 postales de sus cuatro registros (`../antes-y-ahora/entregas/B0/`).
+- **9-12-2026**: la BNE da los enlaces nuevos de sus cuatro registros: la BDH pasó a BNE Digital (1.3).
+- **11-12-2026, 12:48**: a la BVPB, su formulario de copias, con 93 imágenes (1.2).
+- **11-12-2026, 13:07**: recordatorio a todas las entidades del apartado 2 que no habían contestado, por el cauce de cada
+  una, y consulta nueva al Catastro.
+- **11-12-2026, 14:30**: la BNE lo confirma por correo (1.3); GRAFCAN y el Centro de Fotografía, no para uso comercial
+  (al apartado 3); el CECAF manda el oficio de 2020 (sin modelo de autorización, con cita obligatoria) y el presupuesto
+  tardará; la Autoridad Portuaria contestará el lunes 14-12. Lo apunta el chat.
+- **11-12-2026, tarde**: bajadas y preparadas las 57 postales de los cuatro registros de la BNE
+  (`../antes-y-ahora/entregas/B0/`). La prueba de los correos de la BNE la copiaron a la vez el chat y Code: se queda
+  la del chat, con los mismos cinco correos (cotejados con el original).
