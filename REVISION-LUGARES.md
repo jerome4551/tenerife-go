@@ -1,6 +1,6 @@
 # Revisión de los 1147 lugares
 
-**11 de diciembre de 2026.** Generado con `node tools/informe_lugares.js`.
+**12 de diciembre de 2026.** Generado con `node tools/informe_lugares.js`.
 Barre los 1147, no una muestra. Lo que no se puede comprobar desde aquí sale
 contado y listado, no callado.
 
@@ -546,7 +546,7 @@ una a una con su motivo en `coordenada_de_zona`, y no se vuelven a pedir:
 - `kayak-punta-teno` — Tramo de costa, no un embarcadero concreto.
 - `lajiales-fasnia` — Malpais: una extension.
 - `nucleo-torviscas` — Barrio: la coordenada es su centro aproximado, como en los demas nucleos.
-- `prtf-6-chamorga-roque-bermejo` — Sendero circular: el punto es la chincheta del recorrido.
+- `prtf-6-chamorga-roque-bermejo` — Sendero lineal, de El Draguillo por Chamorga al Faro de Anaga (Tenerife ON, nota 97): el punto es la chincheta del recorrido.
 - `riscos-chio` — Paisaje volcanico: una extension, no un punto.
 - `sendero-la-orotava` — Un sendero es un recorrido.
 

@@ -9120,7 +9120,12 @@ const IDIOMAS_INCOMPLETOS = [];
                             птица" en el cielo (modulos/cielo.js): "del paraiso",
                             no es "Раска", la Punta y el Malpais de Rasca de
                             las fichas, que pasaron de dos a cinco el 15 de
-                            noviembre de 2026 al corregir la del faro */
+                            noviembre de 2026 al corregir la del faro
+   CIRILICO-OK: Лоро        "Лоро Парке", el Loro Parque (loro, el papagayo);
+                            no es "Ломо" (lomo), el de Lomo de Las Bodegas,
+                            Lomo Centeno y Lomo Los Dragos, que con los
+                            senderos de Anaga (nota 97) paso de una vez a
+                            cuatro y se hizo frecuente */
 
 /* REGISTRO DE REPINTADO POR IDIOMA.
    Medido, no supuesto: con el navegador en aleman y pidiendo espanol, el
@@ -10743,10 +10748,10 @@ const places = [
     cat:{ es:"Sendero Histórico · Norte–Teide" },
     tags:["Senderismo","Histórico","Guanches","Pinar","Exigente"] },
 
-  { id:"ruta-anaga-taganana", category:"senderismo", name:"Ruta Anaga · Taganana–Almáciga", emoji:"🌿", color:"#1b5e20", lat:28.5711, lng:-16.2036,
-    desc:{ es:"El sendero más espectacular de Anaga uniendo Taganana con Almáciga por las crestas. Bosque de laurisilva, vistas al Atlántico y pueblos de película. Moderado, 3 horas ida y vuelta." },
-    cat:{ es:"Senderismo · Anaga" },
-    tags:["Anaga","Laurisilva","Cresta","Fotografía","Moderado"] },
+  { id:"ruta-anaga-taganana", category:"senderismo", name:"PR-TF 4.1 · Mirador de Amogoje — Almáciga", emoji:"🌿", color:"#1b5e20", lat:28.5711, lng:-16.2036,
+    desc:{ es:"Variante del PR-TF 4 (El Bailadero – Taganana) que baja a la costa norte de Anaga. Sale del Mirador de Amogoje, junto al roque del mismo nombre, en la carretera de Taganana (TF-134, km 2), baja con fuerte pendiente hacia El Campanario, pasa por el caserío de Roque Placeres y sigue, ya más suave, hasta Almáciga, sobre su playa. Son 2,67 km y 1 h 40 min, con unos 465 m de bajada y dificultad media, según Tenerife ON. Termina en la playa del Roque de las Bodegas, donde está el punto del mapa; en el mirador no hay aparcamiento." },
+    cat:{ es:"PR-TF 4.1 · Anaga (Medio · 2,7 km · 1h 40min)" },
+    tags:["PR-TF 4.1","Senderismo","Anaga","Taganana","Almáciga","Medio","Norte"] },
 
   { id:"ruta-masca-playa", category:"senderismo", cats:["senderismo","naturaleza"], name:"Ruta Masca — Playa (Barranco)", emoji:"🏊", color:"#0277bd", lat:28.2947, lng:-16.851,
     reserva:true,
@@ -10775,9 +10780,9 @@ const places = [
     tags:["Senderismo","Anaga","Laurisilva","Permiso","Reserva","Medio","Norte"] },
 
   { id:"sendero-afur-taganana", warn:"sendero", category:"senderismo", name:"Sendero Afur — Taganana — Afur · PR-TF 8 (circular)", emoji:"⛰️", color:"#33691e", lat:28.5554, lng:-16.2481,
-    desc:{ es:"Ruta circular exigente de 14 km, 5-6 horas. Parte del pueblo de Afur (menos de 100 habitantes), atraviesa el Barranco del Tamadiste hasta la costa, sube hacia Taganana y regresa por monteverde. Combina barrancos, laurisilva, acantilados costeros y pueblos pintorescos. Para senderistas experimentados. Llevar agua y comida." },
-    cat:{ es:"PR-TF 8 · Anaga (Exigente · 14 km · 5-6h)" },
-    tags:["Senderismo","Anaga","Circular","Barranco","Costa","Difícil","Norte","PR-TF 8"] },
+    desc:{ es:"Sendero exigente, con tramos muy empinados, que sale de Afur, pasa por Taganana y vuelve a Afur. Desde Afur baja por el barranco hasta la playa de Tamadite, sube por la cuesta más dura del recorrido hasta el caserío de El Chorro y llega a Taganana; la vuelta va por el Monte de Las Vueltas y el camino de Inchirés. Son 14,31 km y unas 8 h 30 min, con unos 1.600 m de subida y otros tantos de bajada; dificultad media, según Tenerife ON. También se puede empezar en Taganana, junto a la iglesia de Nuestra Señora de las Nieves. Lleve agua y comida." },
+    cat:{ es:"PR-TF 8 · Anaga (Medio · 14,3 km · 8h 30min)" },
+    tags:["Senderismo","Anaga","Circular","Barranco","Costa","Exigente","Norte","PR-TF 8"] },
 
   { id:"sendero-guajara", warn:"altura", category:"senderismo", name:"Ascenso a Montaña Guajara", emoji:"🏔️", color:"#5d4037", lat:28.2169, lng:-16.6117,
     desc:{ es:"La cumbre más alta de las Cañadas (2.718 m) excluyendo el Teide. 11 km ida y vuelta, 5 horas. Inicio en el Parador de Las Cañadas. Sendero 5 hasta la Degollada de Guajara, luego ascenso final exigente con vistas espectaculares al Teide y a la Caldera completa. Sin permiso. Llevar mucha agua (no hay fuentes), protección solar, chaqueta (frío en cima)." },
@@ -10813,44 +10818,46 @@ const places = [
 
   // ─── ANAGA (8 nuevos) ───────────────────────────────────────
   { id:"prtf-1-mercedes-cruz-carmen", category:"senderismo", name:"PR-TF 1 · Las Mercedes — Cruz del Carmen", emoji:"🌳", color:"#2e7d32", lat:28.5194, lng:-16.2956,
-    desc:{ es:"Ascenso histórico desde el pueblo de Las Mercedes (La Laguna) hasta el centro de visitantes de Cruz del Carmen, por antiguo camino real entre laurisilva. 4 km solo ida, 2,5 horas, desnivel +500 m. Dificultad media por el desnivel constante. Conecta con la red de senderos de Anaga. Buses TITSA hasta Las Mercedes." },
-    cat:{ es:"PR-TF 1 · Anaga (Medio · 4 km · 2,5h)" },
-    tags:["PR-TF 1","Senderismo","Anaga","Laurisilva","Camino real","Norte","Bus"] },
+    desc:{ es:"Sube de Las Mercedes a la Cruz del Carmen por el monteverde. Sale de la plaza junto a la iglesia de Las Mercedes y va paralelo a la carretera TF-12 hasta cruzar el barranco; luego cruza la carretera, entra en el monteverde y llega al Llano de los Viejos, con su área recreativa. De allí sube al mirador del Llano de los Loros, con vistas del macizo de Anaga, y cruza otra vez la TF-12. Termina por un tramo del Sendero de los Sentidos, en el aparcamiento de la Cruz del Carmen." },
+    cat:{ es:"PR-TF 1 · Anaga (Monteverde)" },
+    tags:["PR-TF 1","Senderismo","Anaga","Monteverde","Cruz del Carmen","Norte"] },
 
   { id:"prtf-2-taborno-pico-ingles", category:"senderismo", name:"PR-TF 2 · Taborno — Pico del Inglés — Valle Seco", emoji:"⛰️", color:"#33691e", lat:28.557, lng:-16.2645,
-    desc:{ es:"Ruta de cresta espectacular entre Taborno y el Mirador del Pico del Inglés (980 m), bajando luego a Valle Seco. 11 km, 5 horas, desnivel exigente. Vistas excepcionales del macizo de Anaga, costa norte y sur en días claros. Para senderistas con experiencia. Conexión con PR-TF 2.1 (Derivación del Frontón)." },
-    cat:{ es:"PR-TF 2 · Anaga (Difícil · 11 km · 5h)" },
-    tags:["PR-TF 2","Senderismo","Anaga","Cresta","Pico del Inglés","Difícil","Vistas","Norte"] },
+    desc:{ es:"⚠️ En la página de este sendero, Tenerife ON marca el Pico del Inglés como cerrado por obras (diciembre de 2026): antes de ir, mire allí si se puede pasar. Sale de la plaza de Taborno, caserío típico de Anaga, y sube por un camino frente a la parada de guagua, fácil y bien señalizado pero resbaladizo con humedad. Al llegar a la carretera la sigue un poco, la cruza en el desvío de Las Carboneras y Taborno y sube por escalones de piedra hasta el Pico del Inglés y su mirador. De allí un camino baja directo a Valleseco, en Santa Cruz. Son 10,05 km y 4 h 40 min, con unos 675 m de subida y 1.200 m de bajada; dificultad media, según Tenerife ON. Enlaza con el PR-TF 2.1, que por El Frontón lleva al PR-TF 9." },
+    cat:{ es:"PR-TF 2 · Anaga (Medio · 10 km · 4h 40min)" },
+    tags:["PR-TF 2","Senderismo","Anaga","Taborno","Pico del Inglés","Medio","Vistas","Norte"] },
 
   { id:"prtf-4-bailadero-taganana", category:"senderismo", name:"PR-TF 4 · El Bailadero — Taganana", emoji:"🌿", color:"#1b5e20", lat:28.5501, lng:-16.205,
-    desc:{ es:"Descenso desde El Bailadero (cresta de Anaga) hacia Taganana, pueblo costero del s.XV. 5 km, 2 horas, desnivel pronunciado en bajada. Atraviesa bosque de laurisilva y termina con vistas a los Roques de Anaga. Posibilidad de tomar la guagua de regreso desde Taganana. Sendero histórico que servía para que los pescadores subieran a los mercados de la cumbre." },
-    cat:{ es:"PR-TF 4 · Anaga (Medio · 5 km · 2h)" },
-    tags:["PR-TF 4","Senderismo","Anaga","Taganana","Laurisilva","Histórico","Norte"] },
+    desc:{ es:"Baja de El Bailadero a Taganana. Sale de El Bailadero hacia la gran mole del Roque del Valle, lo rodea y cruza la carretera TF-134 junto al Roque de Amogoje, con vistas de Taganana y El Campanario; la vuelve a cruzar dos veces hasta el barrio de Azanos y entra por el camino de Azanos en el centro de Taganana, junto a la iglesia de Nuestra Señora de las Nieves. Son 3,05 km y 1 h 40 min, con unos 630 m de bajada; dificultad media, según Tenerife ON. La iglesia y la ermita de Santa Catalina son Bien de Interés Cultural. Junto al Roque de Amogoje sale la variante PR-TF 4.1, que baja a Almáciga." },
+    cat:{ es:"PR-TF 4 · Anaga (Medio · 3 km · 1h 40min)" },
+    tags:["PR-TF 4","Senderismo","Anaga","Taganana","Bailadero","Medio","Norte"] },
 
   { id:"prtf-5-chamorga-igueste", warn:"sendero", category:"senderismo", name:"PR-TF 5 · Chamorga — Igueste de San Andrés", emoji:"🏝️", color:"#558b2f", lat:28.5688, lng:-16.1592,
-    desc:{ es:"Sendero del extremo este de Anaga, una de las zonas más vírgenes de Tenerife. 9 km, 4 horas. Parte del aislado caserío de Chamorga (uno de los pueblos más remotos de la isla) y baja hasta Igueste de San Andrés por la costa norte de Anaga. Cabras salvajes, palmerales, acantilados. Para senderistas experimentados." },
-    cat:{ es:"PR-TF 5 · Anaga (Difícil · 9 km · 4h)" },
-    tags:["PR-TF 5","Senderismo","Anaga","Chamorga","Remoto","Costa","Norte"] },
+    desc:{ es:"Cruza Anaga de la cumbre a la costa entre caseríos y laurisilva. Sale de Chamorga, el pueblo más oriental de la isla (carretera TF-123, km 12), sube por la laurisilva hasta los caseríos de La Cumbrilla y Lomo de Las Bodegas y sigue el antiguo camino que unía el noreste del macizo con Igueste de San Andrés, por La Atalaya y el caserío abandonado de Las Casillas. Ese tramo es una bajada muy empinada: extreme la precaución. Termina en Igueste de San Andrés, pueblo pesquero de la vertiente sur, a unos 16 km del centro de Santa Cruz. Son 9,88 km y 4 h 55 min, con unos 690 m de subida y 1.150 m de bajada; dificultad media, según Tenerife ON." },
+    cat:{ es:"PR-TF 5 · Anaga (Medio · 9,9 km · 4h 55min)" },
+    tags:["PR-TF 5","Senderismo","Anaga","Chamorga","Igueste","Laurisilva","Costa","Norte"] },
 
   { id:"prtf-6-3-benijo-draguillo", category:"senderismo", name:"PR-TF 6.3 · Benijo — Cruz del Draguillo", emoji:"🌅", color:"#bf360c", lat:28.5735, lng:-16.1871,
     desc:{ es:"Sube de Benijo a la Cruz de El Draguillo (482 m) por el Camino del Paso del Hediondo: 2,19 km y 1 h 50 min, con más de 500 m de desnivel de subida y dificultad media, según Tenerife ON. Sale del final de la carretera de Almáciga (TF-134) y pasa entre numerosos dragos y manchas de laurisilva, con vistas de todo el valle. A la Cruz de El Draguillo solo se llega a pie." },
     cat:{ es:"PR-TF 6.3 · Anaga (Medio · 2,2 km · 1h 50min)" },
     tags:["PR-TF 6.3","Senderismo","Anaga","Benijo","Costa","Popular","Norte"] },
 
-  { id:"prtf-10-cruz-carmen-chinamada", category:"senderismo", name:"PR-TF 10 · Cruz del Carmen — Chinamada", emoji:"🏠", color:"#5d4037", lat:28.5396, lng:-16.2988,
-    desc:{ es:"Sendero clásico desde Cruz del Carmen al caserío troglodita de Chinamada (casas-cueva habitadas), una de las joyas etnográficas de Anaga. 8,5 km solo ida, 3,5 horas. Atraviesa laurisilva profunda y miradores espectaculares. Posible continuar hasta Punta del Hidalgo (variante PR-TF 11). Buses 76, 77, 273 a Cruz del Carmen." },
-    cat:{ es:"PR-TF 10 · Anaga (Medio · 8,5 km · 3,5h)" },
-    tags:["PR-TF 10","Senderismo","Anaga","Chinamada","Troglodita","Laurisilva","Norte"] },
+  { id:"prtf-10-cruz-carmen-chinamada", category:"senderismo", name:"PR-TF 10 · Cruz del Carmen — Chinamada — Punta del Hidalgo", emoji:"🏠", color:"#5d4037", lat:28.5396, lng:-16.2988,
+    desc:{ es:"Baja de la cumbre a la costa por todos los pisos de vegetación del Parque Rural de Anaga. Sale del Centro de Visitantes de la Cruz del Carmen (carretera TF-12, km 22,5) y va hacia el norte por la laurisilva hasta Chinamada, caserío de casas cueva tradicionales habitadas desde la época guanche hasta hoy. De allí sigue hacia Punta del Hidalgo por un camino tallado en la roca, con vistas de la costa norte de Anaga. El último tramo es una bajada muy empinada: extreme la precaución. Son 9,88 km y 4 h 30 min, con unos 1.500 m de bajada; dificultad media, según Tenerife ON. Los dos extremos tienen parada de guagua." },
+    cat:{ es:"PR-TF 10 · Anaga (Medio · 9,9 km · 4h 30min)" },
+    tags:["PR-TF 10","Senderismo","Anaga","Chinamada","Casas Cueva","Laurisilva","Punta del Hidalgo","Norte"] },
 
   { id:"sendero-bosque-enigmas", category:"senderismo", name:"Sendero del Bosque de los Enigmas", emoji:"🌲", color:"#33691e", lat:28.53115, lng:-16.27984,
     desc:{ es:"Circular muy popular en Anaga, ~5 km, 2 horas, fácil. Parte del Mirador de Zapata o de Cruz del Carmen y atraviesa bosques de laurisilva 'mágicos' con árboles centenarios, niebla y musgos. Apta para familias con niños mayores. Buen acceso por TF-12. Llevar chaqueta — Anaga es húmedo y fresco incluso en verano." },
     cat:{ es:"Sendero · Anaga (Fácil · 5 km · 2h)" },
     tags:["Senderismo","Anaga","Bosque Enigmas","Laurisilva","Fácil","Familia","Norte"] },
 
-  { id:"sendero-roque-bodegas", category:"senderismo", name:"Almáciga — Roque de las Bodegas", emoji:"🌊", color:"#0277bd", lat:28.569, lng:-16.2051,
-    desc:{ es:"Paseo costero corto y fácil entre los pueblos de Almáciga y Roque de las Bodegas, al final de la TF-134 en la costa norte de Anaga. ~2 km ida y vuelta, 1 hora. Vistas al icónico Roque de las Bodegas y a las playas salvajes. Restaurantes de pescado fresco en ambos extremos. Ideal para combinar con visita a la Playa de Benijo." },
-    cat:{ es:"Paseo Costero · Anaga (Muy Fácil · 2 km · 1h)" },
-    tags:["Senderismo","Anaga","Costa","Almáciga","Muy Fácil","Familia","Norte"] },
+  { id:"sendero-roque-bodegas", category:"senderismo", name:"PR-TF 6.2 · Roque de las Bodegas — Almáciga — Benijo — El Draguillo", emoji:"🌊", color:"#0277bd", lat:28.569, lng:-16.2051,
+    estado:"abierto", verificado:"2026-12-11",
+    fuente:"https://www.tenerifeon.es/en/routes/hiking/pr-tf-06-2-roque-de-las-bodegas-beach-el-draguillo",
+    desc:{ es:"⚠️ Tenerife ON, la web de senderos del Cabildo, da este sendero con un aviso de precaución por desprendimientos (diciembre de 2026). La playa de Benijo, junto al sendero, sigue cerrada desde julio de 2024: por el riesgo de desprendimientos del talud, el Ayuntamiento de Santa Cruz prohíbe bajar a ella hasta que se hagan las obras, y quien baje puede ser multado. Es el PR-TF 6.2, que sale del caserío de Roque de las Bodegas, sobre su playa, y va hacia el este entre fincas hasta la playa de Almáciga, Benijo y El Draguillo. Son 4,44 km y 1 h 40 min, de dificultad baja." },
+    cat:{ es:"PR-TF 6.2 · Anaga (Fácil · 4,4 km · 1h 40min)" },
+    tags:["PR-TF 6.2","Senderismo","Anaga","Costa","Almáciga","Benijo","Norte"] },
 
   // ══════════════════════════════════════════════════════════
   //  SENDERISMO — TERCERA TANDA (completando hasta ~34 rutas)
@@ -10860,25 +10867,25 @@ const places = [
   // ══════════════════════════════════════════════════════════
 
   // ─── ANAGA — completando los PR-TF más populares ───────────
-  { id:"prtf-6-chamorga-roque-bermejo", warn:"sendero", category:"senderismo", name:"PR-TF 6 · Chamorga — Roque Bermejo — Draguillo (circular)", emoji:"🌿", color:"#1b5e20", lat:28.5740, lng:-16.1370,
-    desc:{ es:"Ruta circular emblemática del extremo noreste de Anaga. 13,5 km, 5-6 horas. Parte del último pueblo accesible en coche (Chamorga, asfaltado en 1975) y desciende al remoto Roque Bermejo (caserío pesquero casi abandonado), continúa por El Draguillo y regresa. Combina costa, barrancos, palmeral y laurisilva. Acceso en bus línea 947 desde Santa Cruz (días limitados). ⚠️ Tramos resbaladizos cerca de los acantilados." },
-    cat:{ es:"PR-TF 6 · Anaga (Medio · 13,5 km · 5-6h)" },
-    tags:["PR-TF 6","Senderismo","Anaga","Chamorga","Roque Bermejo","Circular","Costa","Norte"] },
+  { id:"prtf-6-chamorga-roque-bermejo", warn:"sendero", category:"senderismo", name:"PR-TF 6 · El Draguillo — Chamorga — Faro de Anaga", emoji:"🌿", color:"#1b5e20", lat:28.5740, lng:-16.1370,
+    desc:{ es:"Sendero de fuertes pendientes que une El Draguillo, en la costa norte, con el Faro de Anaga, el más oriental de la isla, pasando por Chamorga. Son 6,8 km y 4 h 40 min, con unos 840 m de subida y 750 m de bajada; dificultad alta, según Tenerife ON. A El Draguillo y al faro solo se llega a pie; Chamorga, a mitad de camino, tiene carretera (TF-123) y aparcamiento. Cerca del final está el barranco de Roque Bermejo, último tramo del barranco de Chamorga, que acaba en la costa." },
+    cat:{ es:"PR-TF 6 · Anaga (Difícil · 6,8 km · 4h 40min)" },
+    tags:["PR-TF 6","Senderismo","Anaga","Chamorga","Roque Bermejo","Faro de Anaga","Difícil","Costa","Norte"] },
 
   { id:"prtf-6-1-chamorga-faro-anaga", warn:"sendero", category:"senderismo", name:"PR-TF 6.1 · Chamorga — Casas Tafada — Faro de Anaga", emoji:"🔦", color:"#283593", lat:28.5748, lng:-16.1378,
-    desc:{ es:"Sendero variante hacia el Faro de Anaga (1864, el más antiguo de la isla). 3,2 km solo ida, 1h 40min. Inicio en Chamorga junto al Bar Casa Álvaro. Asciende por las Casas de Tafada con sendero autoguiado de 7 puntos QR. Vistas al Roque Pilón y al Atlántico abierto. Combinable con PR-TF 6 para circular. Apto para senderistas iniciados." },
-    cat:{ es:"PR-TF 6.1 · Anaga (Medio · 3,2 km · 1h 40min)" },
-    tags:["PR-TF 6.1","Senderismo","Anaga","Chamorga","Faro de Anaga","QR","Norte"] },
+    desc:{ es:"El sendero del Faro de Anaga, el más oriental de la isla. Sale de Chamorga (carretera TF-123, km 12), sube a El Pilón, cruza el Paso de la Burra y sube por escalones de piedra hasta las ruinas del caserío de Tafada, dos casas de piedra donde vivían los trabajadores de las fincas cercanas. Desde allí baja al faro, con vistas de los Roques de Anaga y de la costa este del macizo. Son 2,78 km solo ida y 1 h 40 min, con unos 210 m de subida y 410 m de bajada; dificultad media, según Tenerife ON. Al faro solo se llega a pie, y se vuelve por el mismo camino o por el PR-TF 6, que también llega a él. Casi no hay sombra: lleve agua y protección solar. El tramo de Chamorga a Tafada es también un sendero autoguiado de la Reserva de la Biosfera de Anaga." },
+    cat:{ es:"PR-TF 6.1 · Anaga (Medio · 2,8 km · 1h 40min)" },
+    tags:["PR-TF 6.1","Senderismo","Anaga","Chamorga","Faro de Anaga","Norte"] },
 
   { id:"prtf-9-afur-carboneras", category:"senderismo", name:"PR-TF 9 · Afur — Las Carboneras", emoji:"🌲", color:"#33691e", lat:28.5554, lng:-16.2481,
-    desc:{ es:"Sendero corto y bonito entre dos pueblos de menos de 100 habitantes en el corazón de Anaga. 4 km solo ida, 1h 30min, dificultad moderada. Atraviesa el Barranco de Las Carboneras, monteverde y laurisilva. Las Carboneras conserva casas-cueva troglodíticas. Conexión natural con PR-TF 8 (Afur-Taganana) y PR-TF 10.1." },
-    cat:{ es:"PR-TF 9 · Anaga (Medio · 4 km · 1h 30min)" },
-    tags:["PR-TF 9","Senderismo","Anaga","Afur","Carboneras","Casas-cueva","Norte"] },
+    desc:{ es:"Une Afur con Las Carboneras por el corazón de Anaga. Sale de la plaza de Afur, sigue el barranco en dirección a Taborno y toma el camino de Lomo Centeno, junto al que hay una pequeña ermita con una cruz de madera. Unos escalones bajan a cruzar el barranco y enseguida se ve Las Carboneras, en una loma al pie de los roques de Tenejía y de Feles. El último tramo va por laurisilva hasta el caserío, con vistas de todo el macizo. Son 5,66 km y 3 h 30 min, con unos 840 m de subida; dificultad media, según Tenerife ON." },
+    cat:{ es:"PR-TF 9 · Anaga (Medio · 5,7 km · 3h 30min)" },
+    tags:["PR-TF 9","Senderismo","Anaga","Afur","Carboneras","Laurisilva","Medio","Norte"] },
 
   { id:"prtf-11-cruz-carmen-batan", warn:"sendero", category:"senderismo", name:"PR-TF 11 · Cruz del Carmen — El Batán — Punta del Hidalgo", emoji:"⛰️", color:"#33691e", lat:28.5382, lng:-16.2972,
-    desc:{ es:"La gran travesía norte-sur de Anaga, alternativa al PR-TF 10. 14 km solo ida, 5-6 horas. Desde Cruz del Carmen baja al caserío de El Batán (cuevas habitadas) y continúa hasta la costa de Punta del Hidalgo. Vistas espectaculares al Roque de Dos Hermanos. Dificultad alta por desnivel. Bus de regreso desde Punta del Hidalgo. Comer en Las Bodegas de El Batán." },
-    cat:{ es:"PR-TF 11 · Anaga (Difícil · 14 km · 5-6h)" },
-    tags:["PR-TF 11","Senderismo","Anaga","Batán","Punta del Hidalgo","Difícil","Travesía","Norte"] },
+    desc:{ es:"Otra bajada de la Cruz del Carmen a Punta del Hidalgo, esta por El Batán. Sale del Centro de Visitantes de la Cruz del Carmen por un camino junto al restaurante, al otro lado de la carretera, y un desvío señalizado a la derecha baja cruzando la pista de Las Hiedras y la del Lomo Los Dragos. Sigue por el cauce del barranco y sube por el Batán de Abajo hasta el caserío de Bejía, con escaleras, abrevaderos y lavaderos tallados en la roca. Desde Bejía sube al volcán de El Morro y baja por el barranco hasta El Homicián y Punta del Hidalgo." },
+    cat:{ es:"PR-TF 11 · Anaga (Por El Batán)" },
+    tags:["PR-TF 11","Senderismo","Anaga","Batán","Cruz del Carmen","Punta del Hidalgo","Travesía","Norte"] },
 
   // ─── TEIDE / CAÑADAS / CUMBRE (3 nuevos) ───────────────────
   { id:"sendero-samara", category:"senderismo", name:"Sendero del Mirador de Samara", emoji:"🌋", color:"#bf360c", lat:28.2667, lng:-16.726,
@@ -10932,10 +10939,10 @@ const places = [
     cat:{ es:"PR-TF 58 · Teno (Difícil · 10,5 km · 4,5-5h)" },
     tags:["PR-TF 58","Senderismo","Teno","Camino del Risco","Buenavista","Difícil","Acantilados","Oeste"] },
 
-  { id:"pr-tf-3-chinamada", category:"senderismo", name:"PR-TF 3 · Chinamada (Casas Cueva)", emoji:"🏔️", color:"#33691e", lat:28.5619, lng:-16.2908,
-    desc:{ es:"Sendero que conduce al caserío de Chinamada en el Parque Rural de Anaga, uno de los asentamientos habitados más singulares de Canarias: unas 30 casas-cueva excavadas en la roca que siguen siendo habitadas hoy en día. El acceso más habitual es desde Punta del Hidalgo (PR-TF 10 sección Chinamada) o desde Las Carboneras. Chinamada tiene una pequeña ermita y vistas espectaculares a los barrancos de Anaga. El Mirador de Aguaide (400 m del caserío) es imprescindible. Dificultad: Media-Alta. Solo para senderistas con experiencia. Llevar agua." },
-    cat:{ es:"Senderismo · Chinamada · Casas Cueva · Anaga" },
-    tags:["Senderismo","PR-TF 3","Chinamada","Casas Cueva","Anaga","Único","Media-Alta","Aguaide","Norte","Etnografía"] },
+  { id:"pr-tf-3-chinamada", category:"senderismo", name:"PR-TF 10.1 · Las Escaleras — Las Carboneras — Chinamada", emoji:"🏔️", color:"#33691e", lat:28.5619, lng:-16.2908,
+    desc:{ es:"Sendero corto hasta Chinamada, caserío de casas cueva del Parque Rural de Anaga. Sale de Las Escaleras (carretera de Las Carboneras, TF-145, km 2,5), donde no hay aparcamiento, con vistas del Roque de Taborno, y llega a Las Carboneras. Sigue por la carretera y por unos escalones paralelos a ella, al pie del Roque de Tenejía, y vuelve a la carretera hasta Chinamada, donde termina, en la plaza de San Ramón. Son 3,14 km y 1 h 20 min; dificultad media, según Tenerife ON. En el caserío están la ermita de San Ramón Nonato y el Mirador de Aguaide, y por él pasa el PR-TF 10 camino de Punta del Hidalgo. El punto del mapa marca Chinamada, el final del sendero." },
+    cat:{ es:"PR-TF 10.1 · Anaga (Medio · 3,1 km · 1h 20min)" },
+    tags:["Senderismo","PR-TF 10.1","Chinamada","Casas Cueva","Anaga","Carboneras","Medio","Aguaide","Norte","Etnografía"] },
 
   { id:"gr131-tramo2-portillo-guajara", warn:"altura", category:"senderismo", name:"GR-131 · Tramo 3: El Portillo — Degollada de Guajara", emoji:"⛰️", color:"#4e342e", lat:28.3045, lng:-16.5666,
     desc:{ es:"Tramo 3 del GR-131 Anaga-Chasna. Desde el Centro de Visitantes de El Portillo (TF-21 km 32) recorre el antiguo Camino Real de Chasna por Las Siete Cañadas hasta la Degollada de Guajara. 13,1 km, 4 h, entre 2.058 y 2.389 m de altitud: sube 494 m y baja 140 m. Dificultad media. Zona protegida Parque Nacional del Teide: no se puede acampar ni salirse del sendero." },

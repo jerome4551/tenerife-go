@@ -594,16 +594,16 @@
   {
    "tabla": "places",
    "clave": "ruta-anaga-taganana.desc",
-   "es": "El sendero más espectacular de Anaga uniendo Taganana con Almáciga por las crestas. Bosque de laurisilva, vistas al Atlántico y pueblos de película. Moderado, 3 horas ida y vuelta.",
+   "es": "Variante del PR-TF 4 (El Bailadero – Taganana) que baja a la costa norte de Anaga. Sale del Mirador de Amogoje, junto al roque del mismo nombre, en la carretera de Taganana (TF-134, km 2), baja con fuerte pendiente hacia El Campanario, pasa por el caserío de Roque Placeres y sigue, ya más suave, hasta Almáciga, sobre su playa. Son 2,67 km y 1 h 40 min, con unos 465 m de bajada y dificultad media, según Tenerife ON. Termina en la playa del Roque de las Bodegas, donde está el punto del mapa; en el mirador no hay aparcamiento.",
    "forma": "texto",
-   "ro": "Cel mai spectaculos traseu din Anaga, care leagă Taganana de Almáciga pe creste. Pădure de laur, priveliști spre Atlantic și sate de film. Dificultate moderată, 3 ore dus-întors."
+   "ro": "Variantă a traseului PR-TF 4 (El Bailadero – Taganana) care coboară spre coasta de nord a masivului Anaga. Pornește de la punctul de belvedere Amogoje, lângă stânca cu același nume, pe drumul spre Taganana (TF-134, km 2), coboară abrupt spre El Campanario, trece prin cătunul Roque Placeres și continuă, mai lin, până la Almáciga, deasupra plajei sale. Are 2,67 km și durează 1 h 40 min, cu aproximativ 465 m de coborâre și dificultate medie, potrivit Tenerife ON. Se termină la plaja Roque de las Bodegas, unde se află punctul de pe hartă; la belvedere nu există parcare."
   },
   {
    "tabla": "places",
    "clave": "ruta-anaga-taganana.cat",
-   "es": "Senderismo · Anaga",
+   "es": "PR-TF 4.1 · Anaga (Medio · 2,7 km · 1h 40min)",
    "forma": "texto",
-   "ro": "Drumeții · Anaga"
+   "ro": "PR-TF 4.1 · Anaga (Mediu · 2,7 km · 1h 40min)"
   },
   {
    "tabla": "places",
@@ -650,16 +650,16 @@
   {
    "tabla": "places",
    "clave": "sendero-afur-taganana.desc",
-   "es": "Ruta circular exigente de 14 km, 5-6 horas. Parte del pueblo de Afur (menos de 100 habitantes), atraviesa el Barranco del Tamadiste hasta la costa, sube hacia Taganana y regresa por monteverde. Combina barrancos, laurisilva, acantilados costeros y pueblos pintorescos. Para senderistas experimentados. Llevar agua y comida.",
+   "es": "Sendero exigente, con tramos muy empinados, que sale de Afur, pasa por Taganana y vuelve a Afur. Desde Afur baja por el barranco hasta la playa de Tamadite, sube por la cuesta más dura del recorrido hasta el caserío de El Chorro y llega a Taganana; la vuelta va por el Monte de Las Vueltas y el camino de Inchirés. Son 14,31 km y unas 8 h 30 min, con unos 1.600 m de subida y otros tantos de bajada; dificultad media, según Tenerife ON. También se puede empezar en Taganana, junto a la iglesia de Nuestra Señora de las Nieves. Lleve agua y comida.",
    "forma": "texto",
-   "ro": "Traseu circular solicitant de 14 km, 5-6 ore. Pornește din satul Afur (sub 100 de locuitori), traversează Barranco del Tamadiste până la coastă, urcă spre Taganana și se întoarce prin pădurea veșnic verde. Combină defilee, pădure de laur, faleze de coastă și sate pitorești. Pentru drumeți cu experiență. Luați apă și mâncare."
+   "ro": "Traseu solicitant, cu porțiuni foarte abrupte, care pleacă din Afur, trece prin Taganana și se întoarce la Afur. Din Afur coboară pe râpă până la plaja Tamadite, urcă cea mai grea pantă a traseului până la cătunul El Chorro și ajunge la Taganana; întoarcerea trece prin pădurea Monte de Las Vueltas și pe poteca Inchirés. Are 14,31 km și durează aproximativ 8 h 30 min, cu circa 1.600 m de urcare și tot atâta coborâre; dificultate medie, potrivit Tenerife ON. Se poate porni și din Taganana, de lângă biserica Nuestra Señora de las Nieves. Luați apă și mâncare."
   },
   {
    "tabla": "places",
    "clave": "sendero-afur-taganana.cat",
-   "es": "PR-TF 8 · Anaga (Exigente · 14 km · 5-6h)",
+   "es": "PR-TF 8 · Anaga (Medio · 14,3 km · 8h 30min)",
    "forma": "texto",
-   "ro": "PR-TF 8 · Anaga (Solicitant · 14 km · 5-6h)"
+   "ro": "PR-TF 8 · Anaga (Mediu · 14,3 km · 8h 30min)"
   },
   {
    "tabla": "places",
@@ -720,58 +720,58 @@
   {
    "tabla": "places",
    "clave": "prtf-1-mercedes-cruz-carmen.desc",
-   "es": "Ascenso histórico desde el pueblo de Las Mercedes (La Laguna) hasta el centro de visitantes de Cruz del Carmen, por antiguo camino real entre laurisilva. 4 km solo ida, 2,5 horas, desnivel +500 m. Dificultad media por el desnivel constante. Conecta con la red de senderos de Anaga. Buses TITSA hasta Las Mercedes.",
+   "es": "Sube de Las Mercedes a la Cruz del Carmen por el monteverde. Sale de la plaza junto a la iglesia de Las Mercedes y va paralelo a la carretera TF-12 hasta cruzar el barranco; luego cruza la carretera, entra en el monteverde y llega al Llano de los Viejos, con su área recreativa. De allí sube al mirador del Llano de los Loros, con vistas del macizo de Anaga, y cruza otra vez la TF-12. Termina por un tramo del Sendero de los Sentidos, en el aparcamiento de la Cruz del Carmen.",
    "forma": "texto",
-   "ro": "Urcare istorică din satul Las Mercedes (La Laguna) până la centrul de vizitatori Cruz del Carmen, pe un vechi drum regal, prin pădure de laur. 4 km doar dus, 2,5 ore, diferență de nivel +500 m. Dificultate medie, din cauza urcușului constant. Se leagă de rețeaua de trasee din Anaga. Autobuze TITSA până la Las Mercedes."
+   "ro": "Urcă de la Las Mercedes la Cruz del Carmen prin pădurea de laur. Pornește din piața de lângă biserica din Las Mercedes și merge paralel cu șoseaua TF-12 până traversează râpa; apoi traversează șoseaua, intră în pădure și ajunge la Llano de los Viejos, cu zona sa de agrement. De acolo urcă la punctul de belvedere Llano de los Loros, cu priveliște spre masivul Anaga, și traversează din nou TF-12. Se termină pe o porțiune a Sendero de los Sentidos, la parcarea de la Cruz del Carmen."
   },
   {
    "tabla": "places",
    "clave": "prtf-1-mercedes-cruz-carmen.cat",
-   "es": "PR-TF 1 · Anaga (Medio · 4 km · 2,5h)",
+   "es": "PR-TF 1 · Anaga (Monteverde)",
    "forma": "texto",
-   "ro": "PR-TF 1 · Anaga (Mediu · 4 km · 2,5h)"
+   "ro": "PR-TF 1 · Anaga (Pădure de laur)"
   },
   {
    "tabla": "places",
    "clave": "prtf-2-taborno-pico-ingles.desc",
-   "es": "Ruta de cresta espectacular entre Taborno y el Mirador del Pico del Inglés (980 m), bajando luego a Valle Seco. 11 km, 5 horas, desnivel exigente. Vistas excepcionales del macizo de Anaga, costa norte y sur en días claros. Para senderistas con experiencia. Conexión con PR-TF 2.1 (Derivación del Frontón).",
+   "es": "⚠️ En la página de este sendero, Tenerife ON marca el Pico del Inglés como cerrado por obras (diciembre de 2026): antes de ir, mire allí si se puede pasar. Sale de la plaza de Taborno, caserío típico de Anaga, y sube por un camino frente a la parada de guagua, fácil y bien señalizado pero resbaladizo con humedad. Al llegar a la carretera la sigue un poco, la cruza en el desvío de Las Carboneras y Taborno y sube por escalones de piedra hasta el Pico del Inglés y su mirador. De allí un camino baja directo a Valleseco, en Santa Cruz. Son 10,05 km y 4 h 40 min, con unos 675 m de subida y 1.200 m de bajada; dificultad media, según Tenerife ON. Enlaza con el PR-TF 2.1, que por El Frontón lleva al PR-TF 9.",
    "forma": "texto",
-   "ro": "Traseu spectaculos pe creastă, între Taborno și punctul de belvedere Pico del Inglés (980 m), cu coborâre apoi spre Valle Seco. 11 km, 5 ore, diferență de nivel solicitantă. Priveliști excepționale asupra masivului Anaga și, în zilele senine, asupra coastelor de nord și de sud. Pentru drumeți cu experiență. Legătură cu PR-TF 2.1 (Derivación del Frontón)."
+   "ro": "⚠️ Pe pagina acestui traseu, Tenerife ON marchează Pico del Inglés ca închis pentru lucrări (decembrie 2026): înainte de a merge, verificați acolo dacă se poate trece. Pornește din piața din Taborno, cătun tipic din Anaga, și urcă pe o potecă din fața stației de autobuz, ușoară și bine marcată, dar alunecoasă pe umezeală. Ajuns la șosea, o urmează puțin, o traversează la bifurcația spre Las Carboneras și Taborno și urcă pe trepte de piatră până la Pico del Inglés și punctul său de belvedere. De acolo o potecă coboară direct la Valleseco, în Santa Cruz. Are 10,05 km și durează 4 h 40 min, cu aproximativ 675 m de urcare și 1.200 m de coborâre; dificultate medie, potrivit Tenerife ON. Se leagă de PR-TF 2.1, care prin El Frontón duce la PR-TF 9."
   },
   {
    "tabla": "places",
    "clave": "prtf-2-taborno-pico-ingles.cat",
-   "es": "PR-TF 2 · Anaga (Difícil · 11 km · 5h)",
+   "es": "PR-TF 2 · Anaga (Medio · 10 km · 4h 40min)",
    "forma": "texto",
-   "ro": "PR-TF 2 · Anaga (Dificil · 11 km · 5h)"
+   "ro": "PR-TF 2 · Anaga (Mediu · 10 km · 4h 40min)"
   },
   {
    "tabla": "places",
    "clave": "prtf-4-bailadero-taganana.desc",
-   "es": "Descenso desde El Bailadero (cresta de Anaga) hacia Taganana, pueblo costero del s.XV. 5 km, 2 horas, desnivel pronunciado en bajada. Atraviesa bosque de laurisilva y termina con vistas a los Roques de Anaga. Posibilidad de tomar la guagua de regreso desde Taganana. Sendero histórico que servía para que los pescadores subieran a los mercados de la cumbre.",
+   "es": "Baja de El Bailadero a Taganana. Sale de El Bailadero hacia la gran mole del Roque del Valle, lo rodea y cruza la carretera TF-134 junto al Roque de Amogoje, con vistas de Taganana y El Campanario; la vuelve a cruzar dos veces hasta el barrio de Azanos y entra por el camino de Azanos en el centro de Taganana, junto a la iglesia de Nuestra Señora de las Nieves. Son 3,05 km y 1 h 40 min, con unos 630 m de bajada; dificultad media, según Tenerife ON. La iglesia y la ermita de Santa Catalina son Bien de Interés Cultural. Junto al Roque de Amogoje sale la variante PR-TF 4.1, que baja a Almáciga.",
    "forma": "texto",
-   "ro": "Coborâre de la El Bailadero (pe creasta masivului Anaga) spre Taganana, sat de pe coastă din secolul al XV-lea. 5 km, 2 ore, pantă abruptă la coborâre. Traversează pădurea de laur și se termină cu priveliști spre Roques de Anaga. Vă puteți întoarce cu autobuzul din Taganana. Traseu istoric pe care urcau pescarii spre piețele din zona înaltă."
+   "ro": "Coboară de la El Bailadero la Taganana. Pleacă de la El Bailadero spre masivul stâncos Roque del Valle, îl ocolește și traversează șoseaua TF-134 lângă Roque de Amogoje, cu priveliște spre Taganana și El Campanario; o mai traversează de două ori până la cartierul Azanos și intră pe poteca din Azanos în centrul localității Taganana, lângă biserica Nuestra Señora de las Nieves. Are 3,05 km și durează 1 h 40 min, cu aproximativ 630 m de coborâre; dificultate medie, potrivit Tenerife ON. Biserica și schitul Santa Catalina sunt Bien de Interés Cultural (patrimoniu cultural protejat). Lângă Roque de Amogoje pornește varianta PR-TF 4.1, care coboară la Almáciga."
   },
   {
    "tabla": "places",
    "clave": "prtf-4-bailadero-taganana.cat",
-   "es": "PR-TF 4 · Anaga (Medio · 5 km · 2h)",
+   "es": "PR-TF 4 · Anaga (Medio · 3 km · 1h 40min)",
    "forma": "texto",
-   "ro": "PR-TF 4 · Anaga (Mediu · 5 km · 2h)"
+   "ro": "PR-TF 4 · Anaga (Mediu · 3 km · 1h 40min)"
   },
   {
    "tabla": "places",
    "clave": "prtf-5-chamorga-igueste.desc",
-   "es": "Sendero del extremo este de Anaga, una de las zonas más vírgenes de Tenerife. 9 km, 4 horas. Parte del aislado caserío de Chamorga (uno de los pueblos más remotos de la isla) y baja hasta Igueste de San Andrés por la costa norte de Anaga. Cabras salvajes, palmerales, acantilados. Para senderistas experimentados.",
+   "es": "Cruza Anaga de la cumbre a la costa entre caseríos y laurisilva. Sale de Chamorga, el pueblo más oriental de la isla (carretera TF-123, km 12), sube por la laurisilva hasta los caseríos de La Cumbrilla y Lomo de Las Bodegas y sigue el antiguo camino que unía el noreste del macizo con Igueste de San Andrés, por La Atalaya y el caserío abandonado de Las Casillas. Ese tramo es una bajada muy empinada: extreme la precaución. Termina en Igueste de San Andrés, pueblo pesquero de la vertiente sur, a unos 16 km del centro de Santa Cruz. Son 9,88 km y 4 h 55 min, con unos 690 m de subida y 1.150 m de bajada; dificultad media, según Tenerife ON.",
    "forma": "texto",
-   "ro": "Traseu în extremitatea estică a masivului Anaga, una dintre zonele cele mai neatinse din Tenerife. 9 km, 4 ore. Pornește din cătunul izolat Chamorga (unul dintre cele mai îndepărtate sate ale insulei) și coboară până la Igueste de San Andrés pe coasta de nord a masivului Anaga. Capre sălbatice, pâlcuri de palmieri, faleze. Pentru drumeți cu experiență."
+   "ro": "Traversează masivul Anaga de la culme la coastă, printre cătune și pădure de laur. Pornește din Chamorga, satul cel mai estic al insulei (șoseaua TF-123, km 12), urcă prin pădurea de laur până la cătunele La Cumbrilla și Lomo de Las Bodegas și urmează vechiul drum care lega cândva nord-estul masivului de Igueste de San Andrés, prin La Atalaya și cătunul părăsit Las Casillas. Acea porțiune este o coborâre foarte abruptă: fiți foarte atenți. Se termină în Igueste de San Andrés, sat de pescari de pe versantul sudic, la aproximativ 16 km de centrul orașului Santa Cruz. Are 9,88 km și durează 4 h 55 min, cu aproximativ 690 m de urcare și 1.150 m de coborâre; dificultate medie, potrivit Tenerife ON."
   },
   {
    "tabla": "places",
    "clave": "prtf-5-chamorga-igueste.cat",
-   "es": "PR-TF 5 · Anaga (Difícil · 9 km · 4h)",
+   "es": "PR-TF 5 · Anaga (Medio · 9,9 km · 4h 55min)",
    "forma": "texto",
-   "ro": "PR-TF 5 · Anaga (Dificil · 9 km · 4h)"
+   "ro": "PR-TF 5 · Anaga (Mediu · 9,9 km · 4h 55min)"
   },
   {
    "tabla": "places",
@@ -790,16 +790,16 @@
   {
    "tabla": "places",
    "clave": "prtf-10-cruz-carmen-chinamada.desc",
-   "es": "Sendero clásico desde Cruz del Carmen al caserío troglodita de Chinamada (casas-cueva habitadas), una de las joyas etnográficas de Anaga. 8,5 km solo ida, 3,5 horas. Atraviesa laurisilva profunda y miradores espectaculares. Posible continuar hasta Punta del Hidalgo (variante PR-TF 11). Buses 76, 77, 273 a Cruz del Carmen.",
+   "es": "Baja de la cumbre a la costa por todos los pisos de vegetación del Parque Rural de Anaga. Sale del Centro de Visitantes de la Cruz del Carmen (carretera TF-12, km 22,5) y va hacia el norte por la laurisilva hasta Chinamada, caserío de casas cueva tradicionales habitadas desde la época guanche hasta hoy. De allí sigue hacia Punta del Hidalgo por un camino tallado en la roca, con vistas de la costa norte de Anaga. El último tramo es una bajada muy empinada: extreme la precaución. Son 9,88 km y 4 h 30 min, con unos 1.500 m de bajada; dificultad media, según Tenerife ON. Los dos extremos tienen parada de guagua.",
    "forma": "texto",
-   "ro": "Traseu clasic de la Cruz del Carmen până la cătunul troglodit Chinamada (case-peșteră locuite), una dintre bijuteriile etnografice ale masivului Anaga. 8,5 km doar dus, 3,5 ore. Traversează o pădure de laur deasă și puncte de belvedere spectaculoase. Se poate continua până la Punta del Hidalgo (varianta PR-TF 11). Autobuzele 76, 77, 273 până la Cruz del Carmen."
+   "ro": "Coboară de la culme la coastă prin toate etajele de vegetație ale Parcului Rural Anaga. Pornește de la Centrul de vizitatori Cruz del Carmen (șoseaua TF-12, km 22,5) și merge spre nord prin pădurea de laur până la Chinamada, cătun de case-peșteră tradiționale locuite din vremea guanșilor până azi. De acolo continuă spre Punta del Hidalgo pe o potecă tăiată în stâncă, cu priveliști spre coasta de nord a masivului Anaga. Ultima porțiune este o coborâre foarte abruptă: fiți foarte atenți. Are 9,88 km și durează 4 h 30 min, cu aproximativ 1.500 m de coborâre; dificultate medie, potrivit Tenerife ON. La ambele capete există stații de autobuz."
   },
   {
    "tabla": "places",
    "clave": "prtf-10-cruz-carmen-chinamada.cat",
-   "es": "PR-TF 10 · Anaga (Medio · 8,5 km · 3,5h)",
+   "es": "PR-TF 10 · Anaga (Medio · 9,9 km · 4h 30min)",
    "forma": "texto",
-   "ro": "PR-TF 10 · Anaga (Mediu · 8,5 km · 3,5h)"
+   "ro": "PR-TF 10 · Anaga (Mediu · 9,9 km · 4h 30min)"
   },
   {
    "tabla": "places",
@@ -818,72 +818,72 @@
   {
    "tabla": "places",
    "clave": "sendero-roque-bodegas.desc",
-   "es": "Paseo costero corto y fácil entre los pueblos de Almáciga y Roque de las Bodegas, al final de la TF-134 en la costa norte de Anaga. ~2 km ida y vuelta, 1 hora. Vistas al icónico Roque de las Bodegas y a las playas salvajes. Restaurantes de pescado fresco en ambos extremos. Ideal para combinar con visita a la Playa de Benijo.",
+   "es": "⚠️ Tenerife ON, la web de senderos del Cabildo, da este sendero con un aviso de precaución por desprendimientos (diciembre de 2026). La playa de Benijo, junto al sendero, sigue cerrada desde julio de 2024: por el riesgo de desprendimientos del talud, el Ayuntamiento de Santa Cruz prohíbe bajar a ella hasta que se hagan las obras, y quien baje puede ser multado. Es el PR-TF 6.2, que sale del caserío de Roque de las Bodegas, sobre su playa, y va hacia el este entre fincas hasta la playa de Almáciga, Benijo y El Draguillo. Son 4,44 km y 1 h 40 min, de dificultad baja.",
    "forma": "texto",
-   "ro": "Plimbare scurtă și ușoară pe coastă, între satele Almáciga și Roque de las Bodegas, la capătul drumului TF-134, pe coasta de nord a masivului Anaga. ~2 km dus-întors, 1 oră. Priveliști spre emblematicul Roque de las Bodegas și spre plajele sălbatice. Restaurante cu pește proaspăt la ambele capete. Ideală de combinat cu o vizită la Playa de Benijo."
+   "ro": "⚠️ Tenerife ON, site-ul de trasee al Cabildo, afișează pentru acest traseu un avertisment de prudență din cauza căderilor de pietre (decembrie 2026). Plaja Benijo, de lângă traseu, este închisă din iulie 2024: din cauza riscului de prăbușiri de pe taluz, Primăria din Santa Cruz interzice coborârea pe ea până la efectuarea lucrărilor, iar cine coboară poate fi amendat. Este PR-TF 6.2, care pornește din cătunul Roque de las Bodegas, deasupra plajei sale, și merge spre est printre ogoare până la plaja Almáciga, la Benijo și la El Draguillo. Are 4,44 km și durează 1 h 40 min, cu dificultate scăzută."
   },
   {
    "tabla": "places",
    "clave": "sendero-roque-bodegas.cat",
-   "es": "Paseo Costero · Anaga (Muy Fácil · 2 km · 1h)",
+   "es": "PR-TF 6.2 · Anaga (Fácil · 4,4 km · 1h 40min)",
    "forma": "texto",
-   "ro": "Plimbare pe coastă · Anaga (Foarte ușor · 2 km · 1h)"
+   "ro": "PR-TF 6.2 · Anaga (Ușor · 4,4 km · 1h 40min)"
   },
   {
    "tabla": "places",
    "clave": "prtf-6-chamorga-roque-bermejo.desc",
-   "es": "Ruta circular emblemática del extremo noreste de Anaga. 13,5 km, 5-6 horas. Parte del último pueblo accesible en coche (Chamorga, asfaltado en 1975) y desciende al remoto Roque Bermejo (caserío pesquero casi abandonado), continúa por El Draguillo y regresa. Combina costa, barrancos, palmeral y laurisilva. Acceso en bus línea 947 desde Santa Cruz (días limitados). ⚠️ Tramos resbaladizos cerca de los acantilados.",
+   "es": "Sendero de fuertes pendientes que une El Draguillo, en la costa norte, con el Faro de Anaga, el más oriental de la isla, pasando por Chamorga. Son 6,8 km y 4 h 40 min, con unos 840 m de subida y 750 m de bajada; dificultad alta, según Tenerife ON. A El Draguillo y al faro solo se llega a pie; Chamorga, a mitad de camino, tiene carretera (TF-123) y aparcamiento. Cerca del final está el barranco de Roque Bermejo, último tramo del barranco de Chamorga, que acaba en la costa.",
    "forma": "texto",
-   "ro": "Traseu circular emblematic în extremitatea de nord-est a masivului Anaga. 13,5 km, 5-6 ore. Pornește din ultimul sat accesibil cu mașina (Chamorga, asfaltat în 1975) și coboară la izolatul Roque Bermejo (cătun de pescari aproape abandonat), continuă prin El Draguillo și se întoarce. Combină coasta, defilee, pâlcuri de palmieri și pădure de laur. Acces cu autobuzul, linia 947 din Santa Cruz (doar în anumite zile). ⚠️ Porțiuni alunecoase lângă faleze."
+   "ro": "Traseu cu pante abrupte care leagă El Draguillo, pe coasta de nord, de farul Anaga, cel mai estic al insulei, trecând prin Chamorga. Are 6,8 km și durează 4 h 40 min, cu aproximativ 840 m de urcare și 750 m de coborâre; dificultate ridicată, potrivit Tenerife ON. La El Draguillo și la far se ajunge doar pe jos; Chamorga, la jumătatea drumului, are șosea (TF-123) și parcare. Spre final se află râpa Roque Bermejo, ultima porțiune a râpei Chamorga, care se termină la coastă."
   },
   {
    "tabla": "places",
    "clave": "prtf-6-chamorga-roque-bermejo.cat",
-   "es": "PR-TF 6 · Anaga (Medio · 13,5 km · 5-6h)",
+   "es": "PR-TF 6 · Anaga (Difícil · 6,8 km · 4h 40min)",
    "forma": "texto",
-   "ro": "PR-TF 6 · Anaga (Mediu · 13,5 km · 5-6h)"
+   "ro": "PR-TF 6 · Anaga (Dificil · 6,8 km · 4h 40min)"
   },
   {
    "tabla": "places",
    "clave": "prtf-6-1-chamorga-faro-anaga.desc",
-   "es": "Sendero variante hacia el Faro de Anaga (1864, el más antiguo de la isla). 3,2 km solo ida, 1h 40min. Inicio en Chamorga junto al Bar Casa Álvaro. Asciende por las Casas de Tafada con sendero autoguiado de 7 puntos QR. Vistas al Roque Pilón y al Atlántico abierto. Combinable con PR-TF 6 para circular. Apto para senderistas iniciados.",
+   "es": "El sendero del Faro de Anaga, el más oriental de la isla. Sale de Chamorga (carretera TF-123, km 12), sube a El Pilón, cruza el Paso de la Burra y sube por escalones de piedra hasta las ruinas del caserío de Tafada, dos casas de piedra donde vivían los trabajadores de las fincas cercanas. Desde allí baja al faro, con vistas de los Roques de Anaga y de la costa este del macizo. Son 2,78 km solo ida y 1 h 40 min, con unos 210 m de subida y 410 m de bajada; dificultad media, según Tenerife ON. Al faro solo se llega a pie, y se vuelve por el mismo camino o por el PR-TF 6, que también llega a él. Casi no hay sombra: lleve agua y protección solar. El tramo de Chamorga a Tafada es también un sendero autoguiado de la Reserva de la Biosfera de Anaga.",
    "forma": "texto",
-   "ro": "Variantă de traseu spre Faro de Anaga (1864, cel mai vechi far al insulei). 3,2 km doar dus, 1h 40min. Pornire din Chamorga, lângă Bar Casa Álvaro. Urcă pe lângă Casas de Tafada, pe un traseu autoghidat cu 7 puncte QR. Priveliști spre Roque Pilón și spre Atlanticul deschis. Se poate combina cu PR-TF 6 pentru un circuit. Potrivit pentru drumeți cu puțină experiență."
+   "ro": "Traseul spre farul Anaga, cel mai estic al insulei. Pornește din Chamorga (șoseaua TF-123, km 12), urcă la El Pilón, trece prin Paso de la Burra și urcă pe trepte de piatră până la ruinele cătunului Tafada, două case de piatră în care locuiau muncitorii de la fermele din jur. De acolo coboară la far, cu priveliști spre Roques de Anaga și spre coasta de est a masivului. Are 2,78 km doar dus și durează 1 h 40 min, cu aproximativ 210 m de urcare și 410 m de coborâre; dificultate medie, potrivit Tenerife ON. La far se ajunge doar pe jos, iar întoarcerea se face pe același drum sau pe PR-TF 6, care ajunge și el acolo. Aproape că nu există umbră: luați apă și protecție solară. Porțiunea de la Chamorga la Tafada este și traseu autoghidat al Rezervației Biosferei Anaga."
   },
   {
    "tabla": "places",
    "clave": "prtf-6-1-chamorga-faro-anaga.cat",
-   "es": "PR-TF 6.1 · Anaga (Medio · 3,2 km · 1h 40min)",
+   "es": "PR-TF 6.1 · Anaga (Medio · 2,8 km · 1h 40min)",
    "forma": "texto",
-   "ro": "PR-TF 6.1 · Anaga (Mediu · 3,2 km · 1h 40min)"
+   "ro": "PR-TF 6.1 · Anaga (Mediu · 2,8 km · 1h 40min)"
   },
   {
    "tabla": "places",
    "clave": "prtf-9-afur-carboneras.desc",
-   "es": "Sendero corto y bonito entre dos pueblos de menos de 100 habitantes en el corazón de Anaga. 4 km solo ida, 1h 30min, dificultad moderada. Atraviesa el Barranco de Las Carboneras, monteverde y laurisilva. Las Carboneras conserva casas-cueva troglodíticas. Conexión natural con PR-TF 8 (Afur-Taganana) y PR-TF 10.1.",
+   "es": "Une Afur con Las Carboneras por el corazón de Anaga. Sale de la plaza de Afur, sigue el barranco en dirección a Taborno y toma el camino de Lomo Centeno, junto al que hay una pequeña ermita con una cruz de madera. Unos escalones bajan a cruzar el barranco y enseguida se ve Las Carboneras, en una loma al pie de los roques de Tenejía y de Feles. El último tramo va por laurisilva hasta el caserío, con vistas de todo el macizo. Son 5,66 km y 3 h 30 min, con unos 840 m de subida; dificultad media, según Tenerife ON.",
    "forma": "texto",
-   "ro": "Traseu scurt și frumos între două sate cu sub 100 de locuitori, în inima masivului Anaga. 4 km doar dus, 1h 30min, dificultate moderată. Traversează Barranco de Las Carboneras, pădure veșnic verde și pădure de laur. Las Carboneras păstrează case-peșteră troglodite. Legătură naturală cu PR-TF 8 (Afur-Taganana) și PR-TF 10.1."
+   "ro": "Leagă Afur de Las Carboneras prin inima masivului Anaga. Pornește din piața din Afur, urmează râpa spre Taborno și ia poteca Lomo Centeno, lângă care se află o mică capelă cu o cruce de lemn. Niște trepte coboară pentru a traversa râpa și curând se vede Las Carboneras, pe o creastă la poalele stâncilor Tenejía și Feles. Ultima porțiune trece prin pădure de laur până la cătun, cu priveliști spre tot masivul. Are 5,66 km și durează 3 h 30 min, cu aproximativ 840 m de urcare; dificultate medie, potrivit Tenerife ON."
   },
   {
    "tabla": "places",
    "clave": "prtf-9-afur-carboneras.cat",
-   "es": "PR-TF 9 · Anaga (Medio · 4 km · 1h 30min)",
+   "es": "PR-TF 9 · Anaga (Medio · 5,7 km · 3h 30min)",
    "forma": "texto",
-   "ro": "PR-TF 9 · Anaga (Mediu · 4 km · 1h 30min)"
+   "ro": "PR-TF 9 · Anaga (Mediu · 5,7 km · 3h 30min)"
   },
   {
    "tabla": "places",
    "clave": "prtf-11-cruz-carmen-batan.desc",
-   "es": "La gran travesía norte-sur de Anaga, alternativa al PR-TF 10. 14 km solo ida, 5-6 horas. Desde Cruz del Carmen baja al caserío de El Batán (cuevas habitadas) y continúa hasta la costa de Punta del Hidalgo. Vistas espectaculares al Roque de Dos Hermanos. Dificultad alta por desnivel. Bus de regreso desde Punta del Hidalgo. Comer en Las Bodegas de El Batán.",
+   "es": "Otra bajada de la Cruz del Carmen a Punta del Hidalgo, esta por El Batán. Sale del Centro de Visitantes de la Cruz del Carmen por un camino junto al restaurante, al otro lado de la carretera, y un desvío señalizado a la derecha baja cruzando la pista de Las Hiedras y la del Lomo Los Dragos. Sigue por el cauce del barranco y sube por el Batán de Abajo hasta el caserío de Bejía, con escaleras, abrevaderos y lavaderos tallados en la roca. Desde Bejía sube al volcán de El Morro y baja por el barranco hasta El Homicián y Punta del Hidalgo.",
    "forma": "texto",
-   "ro": "Marea traversare nord-sud a masivului Anaga, alternativă la PR-TF 10. 14 km doar dus, 5-6 ore. De la Cruz del Carmen coboară la cătunul El Batán (peșteri locuite) și continuă până pe coasta de la Punta del Hidalgo. Priveliști spectaculoase spre Roque de Dos Hermanos. Dificultate ridicată din cauza diferenței de nivel. Autobuz de întoarcere din Punta del Hidalgo. Puteți mânca la Las Bodegas de El Batán."
+   "ro": "O altă coborâre de la Cruz del Carmen la Punta del Hidalgo, de data aceasta prin El Batán. Pornește de la Centrul de vizitatori Cruz del Carmen pe o potecă de lângă restaurant, de cealaltă parte a șoselei, iar o ramificație marcată spre dreapta coboară, traversând drumul forestier Las Hiedras și apoi pe cel de la Lomo Los Dragos. Poteca urmează albia râpei și urcă prin Batán de Abajo până la cătunul Bejía, cu scări, adăpători și spălătorii tăiate în stâncă. Din Bejía urcă pe vulcanul El Morro și coboară pe râpă până la El Homicián și Punta del Hidalgo."
   },
   {
    "tabla": "places",
    "clave": "prtf-11-cruz-carmen-batan.cat",
-   "es": "PR-TF 11 · Anaga (Difícil · 14 km · 5-6h)",
+   "es": "PR-TF 11 · Anaga (Por El Batán)",
    "forma": "texto",
-   "ro": "PR-TF 11 · Anaga (Dificil · 14 km · 5-6h)"
+   "ro": "PR-TF 11 · Anaga (Prin El Batán)"
   },
   {
    "tabla": "places",
@@ -1014,16 +1014,16 @@
   {
    "tabla": "places",
    "clave": "pr-tf-3-chinamada.desc",
-   "es": "Sendero que conduce al caserío de Chinamada en el Parque Rural de Anaga, uno de los asentamientos habitados más singulares de Canarias: unas 30 casas-cueva excavadas en la roca que siguen siendo habitadas hoy en día. El acceso más habitual es desde Punta del Hidalgo (PR-TF 10 sección Chinamada) o desde Las Carboneras. Chinamada tiene una pequeña ermita y vistas espectaculares a los barrancos de Anaga. El Mirador de Aguaide (400 m del caserío) es imprescindible. Dificultad: Media-Alta. Solo para senderistas con experiencia. Llevar agua.",
+   "es": "Sendero corto hasta Chinamada, caserío de casas cueva del Parque Rural de Anaga. Sale de Las Escaleras (carretera de Las Carboneras, TF-145, km 2,5), donde no hay aparcamiento, con vistas del Roque de Taborno, y llega a Las Carboneras. Sigue por la carretera y por unos escalones paralelos a ella, al pie del Roque de Tenejía, y vuelve a la carretera hasta Chinamada, donde termina, en la plaza de San Ramón. Son 3,14 km y 1 h 20 min; dificultad media, según Tenerife ON. En el caserío están la ermita de San Ramón Nonato y el Mirador de Aguaide, y por él pasa el PR-TF 10 camino de Punta del Hidalgo. El punto del mapa marca Chinamada, el final del sendero.",
    "forma": "texto",
-   "ro": "Traseu care duce la cătunul Chinamada din Parcul Rural Anaga, una dintre cele mai neobișnuite așezări locuite din Insulele Canare: circa 30 de case-peșteră săpate în stâncă, locuite și astăzi. Accesul cel mai obișnuit este din Punta del Hidalgo (PR-TF 10, secțiunea Chinamada) sau din Las Carboneras. Chinamada are o mică capelă și priveliști spectaculoase spre defileele masivului Anaga. Punctul de belvedere Aguaide (la 400 m de cătun) este de neratat. Dificultate: medie spre ridicată. Doar pentru drumeți cu experiență. Luați apă."
+   "ro": "Traseu scurt până la Chinamada, cătun cu case-peșteră din Parcul Rural Anaga. Pornește din Las Escaleras (drumul spre Las Carboneras, TF-145, km 2,5), unde nu există parcare, cu priveliște spre Roque de Taborno, și ajunge la Las Carboneras. Continuă pe șosea și pe niște trepte paralele cu ea, la poalele stâncii Roque de Tenejía, și revine pe șosea până la Chinamada, unde se termină, în piața San Ramón. Are 3,14 km și durează 1 h 20 min; dificultate medie, potrivit Tenerife ON. În cătun se află schitul San Ramón Nonato și punctul de belvedere Aguaide, iar PR-TF 10 trece prin el spre Punta del Hidalgo. Punctul de pe hartă marchează Chinamada, capătul traseului."
   },
   {
    "tabla": "places",
    "clave": "pr-tf-3-chinamada.cat",
-   "es": "Senderismo · Chinamada · Casas Cueva · Anaga",
+   "es": "PR-TF 10.1 · Anaga (Medio · 3,1 km · 1h 20min)",
    "forma": "texto",
-   "ro": "Drumeții · Chinamada · Case-peșteră · Anaga"
+   "ro": "PR-TF 10.1 · Anaga (Mediu · 3,1 km · 1h 20min)"
   },
   {
    "tabla": "places",
