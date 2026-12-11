@@ -271,8 +271,11 @@ console.log('\n=== lugares ===');
    1136 -> 1144 el 9 de diciembre de 2026: el bloque 6m (nota 123), entrenamiento funcional del área
    metropolitana y del norte: la categoría «Entrenamiento funcional» y ocho boxes (tres en Santa Cruz, dos
    en La Laguna, uno en Los Realejos, uno en Santa Úrsula y uno en La Orotava), seis con el marcador de
-   Jerome, uno con el punto de OpenStreetMap y uno con el del fichero del Cabildo. */
-debe('lugares', PLACES.length, PLACES.length === 1144);
+   Jerome, uno con el punto de OpenStreetMap y uno con el del fichero del Cabildo.
+   1144 -> 1147 el 11 de diciembre de 2026: el bloque 6n (nota 126), entrenamiento funcional del sur: tres
+   boxes en «Entrenamiento funcional» (uno en Adeje, uno en San Miguel de Abona y uno en Granadilla de
+   Abona), los tres con el marcador de Jerome. */
+debe('lugares', PLACES.length, PLACES.length === 1147);
 /* Y el resumen de arriba de AUDITORIA-FINAL.md («# 1 · Qué hay»): decia 787
    con 980 en el mapa (17 de octubre de 2026). Ahora se coteja aqui. */
 {

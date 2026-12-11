@@ -1,0 +1,49 @@
+{
+ "_": "Rumano (ro) del entrenamiento funcional del sur (bloque 6n de «Su deporte», nota 126): los boxes de Adeje, San Miguel de Abona y Granadilla de Abona, en la categoría «Entrenamiento funcional» del 6m, al final de places[]. Cada texto lleva el castellano que traduce. Lo monta tools/lugares_traduccion.js en idiomas/ro.json cuando todos los trozos casen con index.html.",
+ "idioma": "ro",
+ "fichero": "idiomas/ro.json",
+ "filas": [
+  {
+   "tabla": "places",
+   "clave": "funcional-crossfit27-adeje.desc",
+   "es": "Box de CrossFit en Adeje, con clases de CrossFit y open box (entrenamiento libre). Está en el centro comercial Cosmos y se accede por la entrada del garaje. Reserve la clase antes de ir y pregunte por la clase suelta (drop-in).",
+   "forma": "texto",
+   "ro": "Box de CrossFit în Adeje, cu clase de CrossFit și open box (antrenament liber). Se află în centrul comercial Cosmos, iar intrarea este prin garaj. Rezervați clasa înainte de a merge și întrebați dacă există o clasă unică (drop-in)."
+  },
+  {
+   "tabla": "places",
+   "clave": "funcional-crossfit27-adeje.cat",
+   "es": "Box de entrenamiento funcional · Adeje",
+   "forma": "texto",
+   "ro": "Box de antrenament funcțional · Adeje"
+  },
+  {
+   "tabla": "places",
+   "clave": "funcional-blackbox-sanmiguel.desc",
+   "es": "Box de crosstraining en San Miguel de Abona, con clases de entrenamiento funcional, crosstraining, Hyrox, halterofilia, gimnasia y para adolescentes. Reserve la clase antes de ir y pregunte por la clase suelta (drop-in).",
+   "forma": "texto",
+   "ro": "Box de cross training în San Miguel de Abona, cu clase de antrenament funcțional, cross training, Hyrox, haltere, gimnastică și pentru adolescenți. Rezervați clasa înainte de a merge și întrebați dacă există o clasă unică (drop-in)."
+  },
+  {
+   "tabla": "places",
+   "clave": "funcional-blackbox-sanmiguel.cat",
+   "es": "Box de entrenamiento funcional · San Miguel de Abona",
+   "forma": "texto",
+   "ro": "Box de antrenament funcțional · San Miguel de Abona"
+  },
+  {
+   "tabla": "places",
+   "clave": "funcional-ftc-medano.desc",
+   "es": "Centro de entrenamiento funcional en Granadilla de Abona, con sesiones guiadas, entrenamiento libre, sesiones privadas, fisioterapia y nutrición. Reserve la clase antes de ir y pregunte por la clase suelta (drop-in).",
+   "forma": "texto",
+   "ro": "Centru de antrenament funcțional în Granadilla de Abona, cu sesiuni ghidate, antrenament liber, sesiuni private, fizioterapie și nutriție. Rezervați clasa înainte de a merge și întrebați dacă există o clasă unică (drop-in)."
+  },
+  {
+   "tabla": "places",
+   "clave": "funcional-ftc-medano.cat",
+   "es": "Box de entrenamiento funcional · Granadilla de Abona",
+   "forma": "texto",
+   "ro": "Box de antrenament funcțional · Granadilla de Abona"
+  }
+ ]
+}

@@ -198,7 +198,7 @@ window.onunhandledrejection = function(e) {
       "name": "Tenerife Go",
       "alternateName": "Tenerife GO — Mapa Interactivo de Tenerife",
       "url": "https://tenerifego.app/",
-      "description": "Guía turística gratuita de Tenerife con mapa interactivo: 1144 lugares, playas, senderos, miradores, gastronomía canaria, guachinches, transporte TITSA, rutas, planificador de día y avisos meteorológicos de AEMET. Disponible en 11 idiomas. Somos parte de ti.",
+      "description": "Guía turística gratuita de Tenerife con mapa interactivo: 1147 lugares, playas, senderos, miradores, gastronomía canaria, guachinches, transporte TITSA, rutas, planificador de día y avisos meteorológicos de AEMET. Disponible en 11 idiomas. Somos parte de ti.",
       "applicationCategory": "TravelApplication",
       "operatingSystem": "Web, Android, iOS",
       "browserRequirements": "Requires JavaScript",
@@ -207,7 +207,7 @@ window.onunhandledrejection = function(e) {
       "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" },
       "author": { "@type": "Person", "name": "Jérôme B" },
       "image": "https://tenerifego.app/og-image.jpg",
-      "featureList": "Mapa interactivo offline, 1144 puntos de interés, rutas A-B, planificador de día, favoritos sincronizados, avisos meteorológicos de AEMET, asistente virtual, transporte público TITSA, guachinches auténticos"
+      "featureList": "Mapa interactivo offline, 1147 puntos de interés, rutas A-B, planificador de día, favoritos sincronizados, avisos meteorológicos de AEMET, asistente virtual, transporte público TITSA, guachinches auténticos"
     },
     {
       "@type": "TouristDestination",
@@ -16916,6 +16916,22 @@ const places = [
     desc:{ es:"Box de crosstraining en La Orotava, también conocido como CrossFit V173. Reserve la clase antes de ir y pregunte por la clase suelta (drop-in)." },
     cat:{ es:"Box de entrenamiento funcional · La Orotava" },
     tags:["Fitness","La Orotava"] },
+  /* ── Entrenamiento funcional del sur (bloque 6n, nota 126): los boxes de Adeje, San Miguel de Abona y Granadilla
+     de Abona donde quien está de paso puede pagar una clase suelta sin hacerse socio (lo publica la web de cada
+     uno), hasta tres por municipio; cada uno con el marcador de Jerome y una segunda fuente. De dónde sale cada
+     punto, en datos/verificado.json ── */
+  { id:"funcional-crossfit27-adeje", category:"funcional", name:"CrossFit 27", emoji:"🦾", color:"#ef6c00", lat:28.087336, lng:-16.725837,
+    desc:{ es:"Box de CrossFit en Adeje, con clases de CrossFit y open box (entrenamiento libre). Está en el centro comercial Cosmos y se accede por la entrada del garaje. Reserve la clase antes de ir y pregunte por la clase suelta (drop-in)." },
+    cat:{ es:"Box de entrenamiento funcional · Adeje" },
+    tags:["Fitness","Adeje"] },
+  { id:"funcional-blackbox-sanmiguel", category:"funcional", name:"BlackBOX Tenerife", alias:"BlackBOX CF", emoji:"🦾", color:"#ef6c00", lat:28.046580, lng:-16.619464,
+    desc:{ es:"Box de crosstraining en San Miguel de Abona, con clases de entrenamiento funcional, crosstraining, Hyrox, halterofilia, gimnasia y para adolescentes. Reserve la clase antes de ir y pregunte por la clase suelta (drop-in)." },
+    cat:{ es:"Box de entrenamiento funcional · San Miguel de Abona" },
+    tags:["Fitness","San Miguel de Abona"] },
+  { id:"funcional-ftc-medano", category:"funcional", name:"Future Training Club", emoji:"🦾", color:"#ef6c00", lat:28.051148, lng:-16.531161,
+    desc:{ es:"Centro de entrenamiento funcional en Granadilla de Abona, con sesiones guiadas, entrenamiento libre, sesiones privadas, fisioterapia y nutrición. Reserve la clase antes de ir y pregunte por la clase suelta (drop-in)." },
+    cat:{ es:"Box de entrenamiento funcional · Granadilla de Abona" },
+    tags:["Fitness","Granadilla de Abona"] },
 ];
 
 /* Ya hay donde pegar. Si el fichero del idioma llego mientras se analizaba
@@ -35035,7 +35051,8 @@ const DP_ZONA_LUGAR = {
     'deporte-guia-isora-skate deporte-medano-playa deporte-palm-mar-fitness',
     'deporte-san-isidro-zona deporte-valle-san-lorenzo-kenguru el-duque el-medano escal-arico',
     'escal-guaria fanabe farm-adeje-austria farm-americas-arona farm-blesa farm-galletas',
-    'farm-pharmadeje faro-abona faro-abona-viejo faro-los-cristianos faro-rasca gas-10127-arona',
+    'farm-pharmadeje faro-abona faro-abona-viejo faro-los-cristianos faro-rasca',
+    'funcional-blackbox-sanmiguel funcional-crossfit27-adeje funcional-ftc-medano gas-10127-arona',
     'gas-10206-guia-de-isora gas-10307-granadilla-de-abona gas-10345-guia-de-isora',
     'gas-10543-arona gas-10633-san-miguel-de-abona gas-10635-arafo gas-10779-santiago-del-teide',
     'gas-10950-fasnia gas-10951-arona gas-11525-adeje gas-11690-granadilla-de-abona',
