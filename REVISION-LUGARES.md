@@ -21,7 +21,7 @@ el «deducida» es el resultado honesto, no una tarea pendiente.
 | `idiomas` | **cerrado** | Diez idiomas. auditar_idioma.js da 0 hallazgos en los diez sobre 1.705 textos de lugar y 544 de interfaz cada uno. 0 etiquetas sin |
 | `asistente` | **cerrado** | 122 respuestas x 10 idiomas = 1220, todas alcanzables desde el buscador; ninguna en un solo idioma (CHAT_KB fuera, 12/10/2026). La |
 | `mapa_sin_conexion` | **cerrado** | 76 controles en verde, 99,77 % de pixeles pintados con el estilo de la app, 12 teselas sin red. |
-| `coordenadas` | abierto | 350 verificadas con su fuente · 797 sin mirar · 20 puestas a ojo · 15 redondas a proposito |
+| `coordenadas` | abierto | 351 verificadas con su fuente · 796 sin mirar · 20 puestas a ojo · 14 redondas a proposito |
 | `municipio_de_cada_ficha` | **cerrado** | Aqui NO se escriben las cifras: las cuenta `node tools/auditar_municipio.js` al ejecutarse, porque un numero escrito a mano se que |
 | `lugares_en_el_mar` | **cerrado** | 0 fichas fuera de tierra que no sean puertos, marinas o charcos. |
 | `avisos_aemet` | **cerrado** | tools/probar_avisos_aemet.py 24 de 24 con copias reales de AEMET (tools/pruebas/aemet/); tools/probar_avisos.js 75 de 75 en un nav |
@@ -98,8 +98,8 @@ parecía que todo fallaba siempre.
 
 | | fichas |
 |---|---|
-| **Coordenada verificada**, con su fuente apuntada en `datos/verificado.json` | **350** |
-| Coordenada nunca comprobada por nadie | **797** |
+| **Coordenada verificada**, con su fuente apuntada en `datos/verificado.json` | **351** |
+| Coordenada nunca comprobada por nadie | **796** |
 
 **Lo que no está verificado no es que esté mal: es que nadie lo ha mirado
 todavía.** Son dos cosas distintas y este informe no las mezcla.
@@ -413,6 +413,7 @@ De dónde viene cada una:
 | `ruta-anaga-taganana` | 2026-09-06 | Censo Nacional de Zonas de Aguas de Bano 2025 · Bandera Azul 2026 · Google Places (listas de playas y charcos, «ninguna coordenada estimada»)  [listasplayascharcos.md] |
 | `san-juan` | 2026-09-06 | Censo Nacional de Zonas de Aguas de Bano 2025 · Bandera Azul 2026 · Google Places (listas de playas y charcos, «ninguna coordenada estimada»)  [listasplayascharcos.md] |
 | `san-marcos` | 2026-09-06 | Censo Nacional de Zonas de Aguas de Bano 2025 · Bandera Azul 2026 · Google Places (listas de playas y charcos, «ninguna coordenada estimada»)  [listasplayascharcos.md] |
+| `sendero-la-orotava` | 2026-12-03 | La ruta Salitre, Almagre y Azufre del Ayuntamiento de La Orotava (laorotava.es, turismo) sale de la playa de El Bollullo, su etapa 1: el mismo punto de la ficha bollullo (Censo Nacional de Zonas de Aguas de Bano 2025 · Bandera Azul 2026 · Google Places, verificado el 6-9-2026). Nota 99 |
 | `sendero-roque-bodegas` | 2026-09-06 | Censo Nacional de Zonas de Aguas de Bano 2025 · Bandera Azul 2026 · Google Places (listas de playas y charcos, «ninguna coordenada estimada»)  [listasplayascharcos.md] |
 | `sendero-roque-conde` | 2026-09-28 | Ayuntamiento de Adeje, costa-adeje.es/es/naturaleza/roque-del-conde: «Inicio: Calle Vento (Arona)». Coordenada publicada por el propio ayuntamiento. |
 | `super-mercadona-tacoronte` | 2026-09-28 | Jerome, 28 de septiembre de 2026: captura de Google Street View (junio de 2026) con el rotulo de MERCADONA y la entrada a la vista, coordenada del propio visor 28 28 43.0 N 16 24 47.7 W. Coincide a 1,2 m con el nodo de OSM node/903016696. |
@@ -522,15 +523,15 @@ menos preciso de cada ficha. Es la cuenta entera de los 1147, no un umbral:
 | decimales | cuadrícula | fichas |
 |---|---|---|
 | 1 | ~11 km | **2** |
-| 2 | ~1,1 km | **29** |
+| 2 | ~1,1 km | **28** |
 | 3 | ~110 m | **131** |
-| 4 | ~11 m | **542** |
+| 4 | ~11 m | **543** |
 | 5 | ~1 m | **63** |
 | 6 | ~10 cm | **351** |
 | 7 | ~1 cm | **28** |
 | 15 |  | **1** |
 
-**14 son redondas a propósito**: su coordenada es un rótulo, no una
+**13 son redondas a propósito**: su coordenada es un rótulo, no una
 posición. El Parque Rural de Anaga son 14.419 hectáreas y la Caldera de Las
 Cañadas tiene 16 km de diámetro; un sendero es un recorrido. Están declaradas
 una a una con su motivo en `coordenada_de_zona`, y no se vuelven a pedir:
@@ -548,7 +549,6 @@ una a una con su motivo en `coordenada_de_zona`, y no se vuelven a pedir:
 - `nucleo-torviscas` — Barrio: la coordenada es su centro aproximado, como en los demas nucleos.
 - `prtf-6-chamorga-roque-bermejo` — Sendero lineal, de El Draguillo por Chamorga al Faro de Anaga (Tenerife ON, nota 97): el punto es la chincheta del recorrido.
 - `riscos-chio` — Paisaje volcanico: una extension, no un punto.
-- `sendero-la-orotava` — Un sendero es un recorrido.
 
 **20 fichas tienen los dos ejes con 3 decimales o menos**: eso no es una
 coordenada sacada de una fuente, es un marcador puesto a ojo. Que los dos
@@ -586,11 +586,11 @@ caigan a la vez por casualidad es una entre un millón.
 
 ## 2 · Fichas que comparten coordenada exacta
 
-**62 grupos, 135 fichas.** La mayoría es a propósito: una playa y su
+**62 grupos, 136 fichas.** La mayoría es a propósito: una playa y su
 webcam, una playa y su ficha de accesibilidad, un área recreativa y su
 zona de acampada, un puerto y los tres negocios que salen de él.
 
-### 42 grupos que se explican solos
+### 41 grupos que se explican solos
 
 Son pares o tríos donde las acompañantes llevan prefijo conocido (`wc-`,
 `acc-`, `camping-`, `surf-`, `deporte-`, `bici-`, `kayak-`, `buceo-`,
@@ -601,7 +601,6 @@ Son pares o tríos donde las acompañantes llevan prefijo conocido (`wc-`,
 - `el-duque` = `acc-playa-duque` = `wc-duque`
 - `benijo` = `surf-benijo` = `wc-benijo`
 - `el-medano` = `wc-medano`
-- `bollullo` = `surf-bollullo`
 - `las-vistas` = `acc-playa-las-vistas` = `wc-las-vistas`
 - `playa-socorro` = `surf-playa-socorro`
 - `tejita` = `windsurf-la-tejita`
@@ -639,13 +638,14 @@ Son pares o tríos donde las acompañantes llevan prefijo conocido (`wc-`,
 - `ciudad-orotava` = `wc-orotava`
 - `nucleo-los-gigantes` = `wc-gigantes`
 
-### 20 grupos que conviene mirar
+### 21 grupos que conviene mirar
 
 Aquí dos fichas distintas comparten punto sin que el prefijo lo explique.
 Puede ser correcto —dos cosas en el mismo sitio— o una coordenada copiada.
 
 - `bosque-esperanza` = `ar-las-raices` = `camping-las-raices`  ·  `28.4198,-16.3784`
 - `mirador-la-ruleta` = `mirador-ruleta-canadas`  ·  `28.2231,-16.6313`
+- `bollullo` = `sendero-la-orotava` = `surf-bollullo`  ·  `28.4175,-16.5201`
 - `san-juan` = `nucleo-playa-san-juan` = `wc-san-juan`  ·  `28.1816,-16.8171`
 - `sendero-sentidos` = `sendero-bosque-enigmas` = `bici-anaga-cruz-carmen` = `turismo-cv-cruz-carmen`  ·  `28.53115,-16.27984`
 - `sendero-afur-taganana` = `prtf-9-afur-carboneras`  ·  `28.5554,-16.2481`
@@ -705,11 +705,11 @@ Salida de `node tools/auditar_municipio.js`:
 ```
 === el municipio que dice la ficha, contra donde cae el punto ===
   lugares....................................... 1147
-    que nombran un municipio.................... 681
-    de esos, comprobados contra el POLIGONO del Cabildo 671
+    que nombran un municipio.................... 682
+    de esos, comprobados contra el POLIGONO del Cabildo 672
     y con el punto en el agua: no cae en ningun municipio 10
   solo nombran una zona de varios municipios.... 15
-  no declaran municipio......................... 451
+  no declaran municipio......................... 450
 
   nombran una ZONA, que no es un municipio: no hay nada que comprobar
       bici-alquiler-sur             dice «Las Américas»  ·  el poligono dice «Adeje»
@@ -749,7 +749,7 @@ que cada semana saliera una lista nueva.
 | **Que el sitio exista** | pasó con `charco-infierno-arafo` y con `montana-colorada`, que se dieron de baja. No hay forma de saberlo sin una fuente de fuera |
 | **Horarios, precios y teléfonos** | cambian y no hay contra qué contrastarlos |
 | **Lo que dice cada descripción** | que un pueblo sea «famoso por sus aguacates» no se puede verificar con lo que hay dentro del repositorio |
-| **El municipio de 451 fichas** | no declaran ninguno en el `cat` ni en el nombre, así que no hay nada que contrastar |
+| **El municipio de 450 fichas** | no declaran ninguno en el `cat` ni en el nombre, así que no hay nada que contrastar |
 | **El de 15 más** | solo nombran una zona que abarca varios municipios, no un municipio |
 | **El de 10 que sí lo nombran** | el punto cae en el agua, fuera de todos los polígonos: no hay con qué compararlo |
 

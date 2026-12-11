@@ -687,6 +687,10 @@
    "fecha": "2026-09-06",
    "fuente": "Censo Nacional de Zonas de Aguas de Bano 2025 · Bandera Azul 2026 · Google Places (listas de playas y charcos, «ninguna coordenada estimada»)  [listasplayascharcos.md]"
   },
+  "sendero-la-orotava": {
+   "fecha": "2026-12-03",
+   "fuente": "La ruta Salitre, Almagre y Azufre del Ayuntamiento de La Orotava (laorotava.es, turismo) sale de la playa de El Bollullo, su etapa 1: el mismo punto de la ficha bollullo (Censo Nacional de Zonas de Aguas de Bano 2025 · Bandera Azul 2026 · Google Places, verificado el 6-9-2026). Nota 99"
+  },
   "sendero-roque-bodegas": {
    "fecha": "2026-09-06",
    "fuente": "Censo Nacional de Zonas de Aguas de Bano 2025 · Bandera Azul 2026 · Google Places (listas de playas y charcos, «ninguna coordenada estimada»)  [listasplayascharcos.md]"
@@ -1571,9 +1575,6 @@
   },
   "lajiales-fasnia": {
    "motivo": "Malpais: una extension."
-  },
-  "sendero-la-orotava": {
-   "motivo": "Un sendero es un recorrido."
   },
   "prtf-6-chamorga-roque-bermejo": {
    "motivo": "Sendero lineal, de El Draguillo por Chamorga al Faro de Anaga (Tenerife ON, nota 97): el punto es la chincheta del recorrido."

@@ -9125,7 +9125,11 @@ const IDIOMAS_INCOMPLETOS = [];
                             no es "Ломо" (lomo), el de Lomo de Las Bodegas,
                             Lomo Centeno y Lomo Los Dragos, que con los
                             senderos de Anaga (nota 97) paso de una vez a
-                            cuatro y se hizo frecuente */
+                            cuatro y se hizo frecuente
+   CIRILICO-OK: Франкис     "Лос Партидос де Франкис", Los Partidos de
+                            Franquis (Santiago del Teide), de donde sale el
+                            PR-TF 43.2 al Chinyero (nota 99); no es
+                            "Франсис" (Francis) */
 
 /* REGISTRO DE REPINTADO POR IDIOMA.
    Medido, no supuesto: con el navegador en aleman y pidiendo espanol, el
@@ -10743,10 +10747,12 @@ const places = [
     cat:{ es:"Cráter · Parque Nacional" },
     tags:["Cráter","Teide","Senderismo","Fotografía","Parque Nacional"] },
 
-  { id:"sendero-la-orotava", category:"senderismo", name:"Sendero Teide — La Orotava (TF-7)", emoji:"🥾", color:"#2e7d32", lat:28.3650, lng:-16.5900,
-    desc:{ es:"Histórico camino real que une La Orotava con el Teide. 18 km de ascenso continuo entre pinar y cañadas. El mismo camino que usaban los guanches para llegar a la cima sagrada. Requiere buen estado físico." },
-    cat:{ es:"Sendero Histórico · Norte–Teide" },
-    tags:["Senderismo","Histórico","Guanches","Pinar","Exigente"] },
+  { id:"sendero-la-orotava", category:"senderismo", name:"Ruta Salitre, Almagre y Azufre (La Orotava)", emoji:"🥾", color:"#2e7d32", lat:28.4175, lng:-16.5201,
+    estado:"restringido", verificado:"2026-12-11",
+    fuente:"https://www.tenerifeon.es/en/routes/hiking/gr-131-anaga-chasna",
+    desc:{ es:"⚠️ Antes de salir, mire el estado en Tenerife ON, la web de senderos del Cabildo: la segunda etapa va por el GR-131, que hoy tiene tramos cerrados, por el incendio forestal del verano de 2023 y por el riesgo de desprendimientos y de caídas, y cortes intermitentes por obras de conservación (diciembre de 2026), y la tercera sube por senderos del Teide que piden autorización previa en Tenerife ON, como el PNT 07 y el PNT 10, que llega a la cumbre: sin ella puede haber sanción, y con hielo o nieve el Cabildo restringe el paso. Ruta oficial del Ayuntamiento de La Orotava, del mar a la cumbre del municipio, en tres etapas pensadas para tres días, sin dormir por el camino. La primera sale de la playa de El Bollullo, cruza el casco de la Villa y acaba en el Camino de Chasna (TF-21, km 11,5): 8,2 km, unas 3 h 45 min y dificultad alta, con rampas de más del 27 %. La segunda sube por la Cruz del Dornajito y por el GR-131, sobre el antiguo Camino Real de Chasna, hasta el Centro de Visitantes de El Portillo: 10,3 km, unas 5 h 20 min y dificultad alta. La tercera va de El Portillo a la cumbre del Teide por senderos del Parque Nacional, pasando por el Refugio de Altavista: 13,2 km, unas 7 h 15 min y dificultad muy alta. Para senderistas con experiencia y buena forma física. Las etapas se enlazan en guagua, taxi o teleférico." },
+    cat:{ es:"Del mar al Teide · La Orotava · 3 etapas" },
+    tags:["Senderismo","La Orotava","Teide","GR-131","Camino de Chasna","Parque Nacional","Exigente","Norte"] },
 
   { id:"ruta-anaga-taganana", category:"senderismo", name:"PR-TF 4.1 · Mirador de Amogoje — Almáciga", emoji:"🌿", color:"#1b5e20", lat:28.5711, lng:-16.2036,
     desc:{ es:"Variante del PR-TF 4 (El Bailadero – Taganana) que baja a la costa norte de Anaga. Sale del Mirador de Amogoje, junto al roque del mismo nombre, en la carretera de Taganana (TF-134, km 2), baja con fuerte pendiente hacia El Campanario, pasa por el caserío de Roque Placeres y sigue, ya más suave, hasta Almáciga, sobre su playa. Son 2,67 km y 1 h 40 min, con unos 465 m de bajada y dificultad media, según Tenerife ON. Termina en la playa del Roque de las Bodegas, donde está el punto del mapa; en el mirador no hay aparcamiento." },
@@ -10784,10 +10790,10 @@ const places = [
     cat:{ es:"PR-TF 8 · Anaga (Medio · 14,3 km · 8h 30min)" },
     tags:["Senderismo","Anaga","Circular","Barranco","Costa","Exigente","Norte","PR-TF 8"] },
 
-  { id:"sendero-guajara", warn:"altura", category:"senderismo", name:"Ascenso a Montaña Guajara", emoji:"🏔️", color:"#5d4037", lat:28.2169, lng:-16.6117,
-    desc:{ es:"La cumbre más alta de las Cañadas (2.718 m) excluyendo el Teide. 11 km ida y vuelta, 5 horas. Inicio en el Parador de Las Cañadas. Sendero 5 hasta la Degollada de Guajara, luego ascenso final exigente con vistas espectaculares al Teide y a la Caldera completa. Sin permiso. Llevar mucha agua (no hay fuentes), protección solar, chaqueta (frío en cima)." },
-    cat:{ es:"Cumbre · Cañadas (Difícil · 11 km · 5h)" },
-    tags:["Senderismo","Cañadas","Cumbre","Teide","Difícil","2718m","Vistas"] },
+  { id:"sendero-guajara", warn:"altura", category:"senderismo", name:"Alto de Guajara (PNT 15)", emoji:"🏔️", color:"#5d4037", lat:28.2169, lng:-16.6117,
+    desc:{ es:"Sendero oficial del Parque Nacional del Teide que sube de la Degollada de Guajara al Alto de Guajara, a 2.715 m: el punto más alto de la pared de la Caldera de Las Cañadas. Desde la cima se ven el Teide, Pico Viejo, Montaña Blanca y la Caldera entera, y quedan restos de la cabaña del astrónomo francés Jean Mascart, que estudió desde aquí el cometa Halley en 1910. En la subida se ve la vertiente sur de la isla y, en días claros, otras islas. Después baja a la Degollada de Ucanca. Son 3,38 km y 2 h 45 min, de dificultad alta, según Tenerife ON. A las dos degolladas solo se llega a pie: a la de Guajara, por ejemplo, por el sendero PNT 05 desde el de Siete Cañadas (PNT 04), o por el GR-131; a la de Ucanca, por el PNT 31. Acceso libre, sin reserva. Lleve agua, abrigo y protección solar. Antes de ir, mire en Tenerife ON si está cerrado por el control del muflón." },
+    cat:{ es:"Senderismo · Teide · PNT 15 (Alta · 3,4 km · 2 h 45 min)" },
+    tags:["Senderismo","PNT 15","Guajara","Cañadas","Cumbre","Teide","Parque Nacional","Vistas"] },
 
   /* 24 de octubre de 2026. Esta ficha contaba un «Sendero del Sanatorio a Pico Viejo» de 20 km y
      7-8 h que no sale en ninguna fuente oficial. El del Sanatorio es el PNT 16 de Tenerife ON, de la
@@ -10803,10 +10809,10 @@ const places = [
     cat:{ es:"Sendero Circular · Teno (Medio · 10 km · 4h)" },
     tags:["Senderismo","Teno","Circular","Cabras","Quesería","Medio","Noroeste"] },
 
-  { id:"sendero-chinyero", category:"senderismo", name:"Sendero Volcán Chinyero (circular)", emoji:"🌋", color:"#bf360c", lat:28.2846, lng:-16.7624,
-    desc:{ es:"Ruta circular fácil y única alrededor del volcán Chinyero, la última erupción de Tenerife (1909). 6 km, 2-3 horas, casi sin desnivel. Inicio en el aparcamiento Arenas Negras (Santiago del Teide). Pasa por coladas de lava negra todavía visibles, pinares y vistas al Teide. Apto para familias. Algunas zonas con sombra. Ideal para todo el año excepto días de viento fuerte." },
-    cat:{ es:"Volcán · Santiago Teide (Fácil · 6 km · 2-3h)" },
-    tags:["Senderismo","Chinyero","Volcán","Circular","Fácil","Familia","Oeste","1909"] },
+  { id:"sendero-chinyero", category:"senderismo", name:"Circular del Chinyero (PR-TF 43)", emoji:"🌋", color:"#bf360c", lat:28.2846, lng:-16.7624,
+    desc:{ es:"El volcán Chinyero, en la Reserva Natural Especial del mismo nombre, hizo en 1909 la última erupción de Tenerife. Está en la dorsal de Abeque, una de las tres dorsales volcánicas de la isla y hoy la más activa, donde también entró en erupción el volcán de Garachico, en 1706. Lo rodea la circular del Chinyero, el final del sendero PR-TF 43 Garachico–Chinyero: pasa por coladas de lava y pinos antiguos como el pino de Cha Lorenza, con la cara sur del volcán a la vista, y en días claros se ven el Teide y Pico Viejo. Solo se llega a pie, por senderos oficiales: el PR-TF 43.3 desde la plaza de Santiago del Teide (7,48 km, 2 h 40 min, dificultad media, según Tenerife ON), el PR-TF 43.2 desde Los Partidos de Franquis (4,7 km, dificultad baja) o el PR-TF 43.1 desde San José de los Llanos (El Tanque); el PR-TF 43 completo sube desde Garachico (17,7 km, 7 h, dificultad alta). Por el control del muflón, el Cabildo cierra estos senderos de 7:00 a 16:00 en días sueltos de primavera y otoño que publica cada año (en 2026, entre abril y diciembre): mire las fechas en Tenerife ON antes de ir." },
+    cat:{ es:"PR-TF 43 · Volcán Chinyero" },
+    tags:["Senderismo","PR-TF 43","Chinyero","Volcán","Circular","Oeste","1909"] },
 
   // ══════════════════════════════════════════════════════════
   //  SENDERISMO — AMPLIACIÓN MAYOR (26 senderos)
@@ -10888,43 +10894,47 @@ const places = [
     tags:["PR-TF 11","Senderismo","Anaga","Batán","Cruz del Carmen","Punta del Hidalgo","Travesía","Norte"] },
 
   // ─── TEIDE / CAÑADAS / CUMBRE (3 nuevos) ───────────────────
-  { id:"sendero-samara", category:"senderismo", name:"Sendero del Mirador de Samara", emoji:"🌋", color:"#bf360c", lat:28.2667, lng:-16.726,
-    desc:{ es:"Ruta circular fácil con paisajes lunares espectaculares. 5 km, 2 horas. Inicio en el aparcamiento del Mirador de Samara (TF-38). Rodea la Montaña de Samara, un cono volcánico de arenas rojizas y negras. Vistas al Teide, al Pico Viejo y a las coladas de la última erupción del Teide (1798). Sin sombra: llevar agua y protección solar. Perfecto al atardecer." },
-    cat:{ es:"Sendero · Teide (Fácil · 5 km · 2h)" },
-    tags:["Senderismo","Teide","Samara","Volcán","Fácil","Paisaje lunar","Atardecer"] },
+  { id:"sendero-samara", category:"senderismo", name:"Sendero de Sámara (PNT 13)", emoji:"🌋", color:"#bf360c", lat:28.2667, lng:-16.726,
+    desc:{ es:"Sendero oficial del Parque Nacional del Teide, circular: sale y vuelve al km 7,5 de la TF-38, junto al mirador de Sámara. Son 4,6 km y 2 h 45 min, de dificultad media, con un tramo de fuerte pendiente y 130 m de desnivel máximo, según la guía del Parque. Va sobre piroclastos oscuros, lapilli y escorias, entre pinos canarios, que colonizan bien estos terrenos volcánicos recientes, retamas, codesos y rosalillos de cumbre, con vistas de varios conos volcánicos, del Teide y de Pico Viejo. Es fácil ver cernícalos y lagartos tizón. Al principio, un ramal de 360 m sube a la cumbre del volcán de Sámara. Lleve agua y protección solar. Antes de ir, mire en Tenerife ON si está cerrado por el control del muflón." },
+    cat:{ es:"Senderismo · Teide · PNT 13 (Media · 4,6 km · 2 h 45 min)" },
+    tags:["Senderismo","PNT 13","Teide","Samara","Volcán","Pinar","Parque Nacional"] },
 
   { id:"gr131-tramo1-esperanza-caldera", category:"senderismo", name:"GR-131 Anaga-Chasna · Tramo 1: La Esperanza — Área Rec. La Caldera", emoji:"🥾", color:"#d32f2f", lat:28.4530, lng:-16.4080,
-    desc:{ es:"Primer tramo del Gran Recorrido GR-131 que atraviesa toda la isla. 29,8 km, 14 h 20 min, entre 915 y 1.819 m de altitud: sube 1.853 m y baja 1.568 m. Sale del pueblo de La Esperanza (cumbre dorsal) y avanza por el pinar protegido hasta el área recreativa de La Caldera (Aguamansa). Pinares de pino canario, niebla mística característica. Sendero blanco y rojo, en trámites de homologación. Dificultad muy alta. Etapas de un día. Bus: línea 41 de Transportes La Esperanza, del intercambiador de La Laguna a Las Rosas, en La Esperanza, todos los días." },
+    estado:"restringido", verificado:"2026-12-11",
+    fuente:"https://www.tenerifeon.es/en/routes/hiking/gr-131-anaga-chasna",
+    desc:{ es:"⚠️ Tenerife ON, la web de senderos del Cabildo, da el GR-131 con tramos cerrados, por el incendio forestal del verano de 2023 (que lo cerró de La Esperanza a El Portillo) y por el riesgo de desprendimientos y de caídas, y con cortes intermitentes por obras de conservación (diciembre de 2026): antes de salir, mire allí qué partes están abiertas. Primer tramo del Gran Recorrido GR-131 Anaga-Chasna, que cruza Tenerife de nordeste a suroeste, de El Rosario a Arona. Sale de la plaza del Adelantado, junto al Ayuntamiento de El Rosario, en La Esperanza, cruza el bosque del Adelantado y, entre pistas y senderos, llega a Cruz de Fune y a la zona de descanso de Siete Fuentes, donde empieza una subida fuerte. Arriba bordea barrancos a la sombra del pinar, sigue por pista hasta el Portillo del Topo y acaba por el PR-TF 35 en el área recreativa de La Caldera (Aguamansa). Son 29,8 km y 14 h 20 min, entre 915 y 1.819 m de altitud: sube 1.853 m y baja 1.568 m. Dificultad muy alta, según Turismo de Tenerife. Cruza el Paisaje Protegido de Las Lagunetas y el Parque Natural de la Corona Forestal. Señales blancas y rojas; en trámites de homologación. A La Esperanza llega la guagua de Transportes La Esperanza, un servicio privado desde La Laguna." },
     cat:{ es:"GR-131 Tramo 1 · Cumbre Dorsal (Muy alta · 29,8 km · 14 h 20 min)" },
     tags:["GR-131","Senderismo","Cumbre Dorsal","La Esperanza","Pinar","Gran Recorrido","Norte"] },
 
   { id:"gr131-etapa2-caldera-portillo", warn:"sendero", category:"senderismo", name:"GR-131 · Tramo 2: Área Rec. La Caldera — El Portillo", emoji:"🥾", color:"#d32f2f", lat:28.3579, lng:-16.5023,
-    desc:{ es:"Tramo 2 del GR-131 Anaga-Chasna. Sale del aparcamiento del área recreativa de La Caldera (Aguamansa) por una senda, cruza el SL-TF 81 Camino de La Orilla del Monte bajo el pinar y pasa por la Cruz del Dornajito. Entre sendas y tramos de pista, sube de forma constante por el antiguo Camino Real de Chasna hasta el cruce de El Portillo, junto al Centro de Visitantes, ya en el Parque Nacional del Teide. 13,1 km, 5 h 40 min, hasta 2.033 m de altitud: sube 1.188 m y baja 347 m. Sendero en trámites de homologación. Dificultad media." },
+    estado:"restringido", verificado:"2026-12-11",
+    fuente:"https://www.tenerifeon.es/en/routes/hiking/gr-131-anaga-chasna",
+    desc:{ es:"⚠️ Tenerife ON, la web de senderos del Cabildo, da el GR-131 con tramos cerrados, por el incendio forestal del verano de 2023 (que lo cerró de La Esperanza a El Portillo) y por el riesgo de desprendimientos y de caídas, y con cortes intermitentes por obras de conservación (diciembre de 2026): antes de salir, mire allí qué partes están abiertas. Tramo 2 del GR-131 Anaga-Chasna. Sale del aparcamiento del área recreativa de La Caldera (Aguamansa) por una senda, cruza el SL-TF 81 Camino de La Orilla del Monte bajo el pinar y pasa por la Cruz del Dornajito. Entre sendas y tramos de pista, sube de forma constante por el antiguo Camino Real de Chasna hasta el cruce de El Portillo, junto al Centro de Visitantes, ya en el Parque Nacional del Teide. 13,1 km, 5 h 40 min, hasta 2.033 m de altitud: sube 1.188 m y baja 347 m. Sendero en trámites de homologación. Dificultad media." },
     cat:{ es:"GR-131 Tramo 2 · La Orotava (Media · 13,1 km · 5 h 40 min)" },
     tags:["GR-131","Senderismo","La Orotava","Pinar","El Portillo","Teide","Parque Nacional","Gran Recorrido"] },
 
 
   { id:"gr131-tramo5-vilaflor-arona", category:"senderismo", name:"GR-131 · Tramo 5: Vilaflor — Arona (final)", emoji:"🥾", color:"#d32f2f", lat:28.1567, lng:-16.6356,
-    desc:{ es:"Etapa final del GR-131 en Tenerife, llegada al sur turístico. 17,7 km, 7 h 20 min, entre 627 y 1.610 m de altitud: sube 597 m y baja 1.394 m. Sale de la iglesia de San Pedro, en Vilaflor, pasa por la ermita de San Roque y el caserío de Ifonche y llega a la plaza de La Salud, en el casco histórico de Arona. Pinar canario al inicio, después monte bajo de tabaibas y euforbias. Vistas a La Gomera. Cierre del recorrido isleño que comenzó en La Esperanza. Dificultad alta. Bus 482/480 de regreso desde Arona." },
+    desc:{ es:"Etapa final del GR-131 en Tenerife, que termina en Arona. Son 17,7 km y 7 h 20 min, entre 627 y 1.610 m de altitud: sube 597 m y baja 1.394 m. Sale de la iglesia de San Pedro, en Vilaflor, sube por la calle Los Molinos a la ermita de San Roque, con amplias vistas, pasa cerca de las antiguas eras de trilla del caserío de Ifonche y sigue por el Camino de Suárez hasta el barrio de Vento, en Arona, para acabar en la plaza de La Salud, en el casco histórico. Cruza el Parque Natural de la Corona Forestal, el Paisaje Protegido de Ifonche y la Reserva Natural Especial del Barranco del Infierno. Cierra el recorrido por la isla que empezó en La Esperanza. Dificultad alta, según Turismo de Tenerife. Para volver, en Arona paran las guaguas 342 y 482 de TITSA, en la parada González de Yerro. Antes de salir, mire en Tenerife ON qué partes están abiertas: hoy da el GR-131 con algunos tramos cerrados, sin decir cuáles (diciembre de 2026), y el Cabildo cierra este tramo algunos días por el control del muflón." },
     cat:{ es:"GR-131 Tramo 5 · Sur (Alta · 17,7 km · 7 h 20 min)" },
     tags:["GR-131","Senderismo","Vilaflor","Arona","Final","Descenso","Sur"] },
 
   // ─── SUR (3 nuevos) ─────────────────────────────────────────
   { id:"sendero-barranco-infierno", category:"senderismo", cats:["senderismo","naturaleza"], name:"Barranco del Infierno (Adeje)", emoji:"💧", color:"#0277bd", lat:28.1263, lng:-16.7237,
     reserva:true,
-    desc:{ es:"⚠️ RESERVA OBLIGATORIA en barrancodelinfierno.es (20 personas cada 30 minutos). La entrada cuesta 16 € por adulto no residente y 6 € para residentes en Canarias (barrancodelinfierno.es, noviembre de 2026). Ruta más visitada del sur. 6,5 km ida y vuelta, unas 3 horas. Entrada en el casco de Adeje. Recorre la 'Garganta del Infierno' hasta la cascada más alta de Tenerife (80 m). Casco obligatorio (proporcionado). No apta menores de 5 años. Cuevas guanches a lo largo del recorrido. Si hay que cerrarlo por el tiempo o por seguridad, avisan por correo a las 8:30 del mismo día. Llevar agua y calzado de senderismo." },
+    desc:{ es:"⚠️ RESERVA OBLIGATORIA en barrancodelinfierno.es: el paso está limitado a 20 personas cada 30 minutos, por la mañana. La entrada cuesta 16 € por adulto no residente y 6 € para residentes en Canarias, con el casco incluido, que se lleva puesto todo el camino. Se entra de 8:30 a 11:30 del 16 de septiembre al 31 de mayo, y de 8:00 a 10:30 en verano; el parque cierra a las 14:30, y en verano a las 13:30 (barrancodelinfierno.es, diciembre de 2026). Son 6,5 km ida y vuelta, unas 3 horas y unos 250 m de desnivel; sale del casco de Adeje, a 350 m de altitud. Recorre la Reserva Natural Especial del Barranco del Infierno, entre cardones y tabaibas abajo y pinar más arriba, hasta una cascada de 200 m de altura, según Tenerife ON. El agua del barranco, que no falta en todo el año, favoreció los primeros asentamientos humanos de la isla: por eso Adeje está justo aquí. No se admiten menores de 5 años ni animales, y los menores de 16 van con un adulto. Calzado cerrado obligatorio: con sandalias no se entra. Lleve al menos entre 1 y 1,5 litros de agua por persona, y su documento de identidad o el justificante de residencia. No está permitido bañarse en la cascada ni salirse del camino. Si hay que cerrarlo por el tiempo o por seguridad, avisan por correo a las 8:30 del mismo día." },
     cat:{ es:"Barranco · Adeje (Media-baja · 6,5 km · 3h · Reserva)" },
-    tags:["Senderismo","Adeje","Barranco","Cascada","Reserva","Guanches","Sur","Naturaleza"] },
+    tags:["Senderismo","Adeje","Barranco","Cascada","Reserva","Sur","Naturaleza"] },
 
   { id:"sendero-prtf-72-paisaje-lunar", warn:"sendero", category:"senderismo", name:"PR-TF 72 · Vilaflor — Paisaje Lunar", emoji:"🌗", color:"#827717", lat:28.156, lng:-16.6348,
-    desc:{ es:"Sendero al icónico Paisaje Lunar, formaciones únicas de pumitas blancas erosionadas. 13,4 km circular, 4 horas, desnivel +600 m. Inicio en Vilaflor. Atraviesa pinar canario y cruza el cauce del barranco hasta llegar al espectacular paisaje. ⚠️ CIERRES ESTACIONALES por campaña control muflones (abril-junio y oct-nov, 7-16h). Consultar tenerifeon.es antes de ir. Imprescindible." },
-    cat:{ es:"PR-TF 72 · Vilaflor (Medio · 13,4 km · 4h)" },
-    tags:["PR-TF 72","Senderismo","Vilaflor","Paisaje Lunar","Pumita","Circular","Sur","Cierres"] },
+    desc:{ es:"Sendero circular homologado que sale de Vilaflor, de la plaza Obispo Pérez Cáceres, por el Camino del Atajo, parte del antiguo Camino Real de Chasna. Ya en el pinar pasa junto a Casa Galindo, cruza el barranco de Las Mesas y sigue subiendo por el Camino de Chasna, con vistas de la cumbre; luego baja al mirador de Los Escurriales, el Paisaje Lunar, con sus chimeneas de hadas, formas que la erosión ha tallado en el suelo volcánico. Vuelve por la Casa de Los Llanitos hasta el camino de subida. Son 12,9 km y 4 h, de dificultad media, entre 1.381 y 1.967 m de altitud: sube y baja 778 m, según Turismo de Tenerife. Va por el Parque Natural de la Corona Forestal. Por la presión de visitantes, el Cabildo pide no pisar el Paisaje Lunar. ⚠️ Por el control del muflón, el Cabildo cierra este sendero de 7:00 a 16:00 en días sueltos de primavera y otoño que publica cada año (en 2026, entre abril y diciembre): mire las fechas en Tenerife ON antes de ir." },
+    cat:{ es:"PR-TF 72 · Vilaflor (Medio · 12,9 km · 4h)" },
+    tags:["PR-TF 72","Senderismo","Vilaflor","Paisaje Lunar","Los Escurriales","Circular","Sur","Cierres"] },
 
   { id:"sendero-roque-conde", warn:"sendero", category:"senderismo", name:"Ascenso al Roque del Conde (Arona)", emoji:"🏔️", color:"#5d4037", lat:28.100997, lng:-16.687583,
-    desc:{ es:"Mesa volcánica icónica del sur, símbolo de Arona. Sendero lineal de 3,7 km hasta la cima, unas 2 horas, dificultad media; se vuelve por el mismo camino. Entre los 596 y los 999 m de altitud, con +484 m de desnivel de subida. Empieza en la Calle Vento (Arona). La cima está en Adeje: el sendero cruza el Barranco del Rey, que es el límite entre los dos municipios. Cima plana donde habitaban los guanches (yacimientos arqueológicos). Vistas espectaculares al océano y a los pueblos turísticos. Sendero seco — llevar mucha agua. Mejor en invierno por el sol." },
+    desc:{ es:"Sendero lineal que sale de la Calle Vento, en Arona, y sube a la cima del Roque del Conde, ya en Adeje: 3,7 km, unas 2 horas y dificultad media, entre 596 y 999 m de altitud, con 484 m de subida acumulada; se vuelve por el mismo camino. Sube por un camino empedrado por la ladera este y pasa por los antiguos bancales de cultivo de El Tablero, entre cardones y tabaibas. Arriba, una meseta dentro de la Reserva Natural Especial del Barranco del Infierno, con vistas a las costas de Adeje, Arona, San Miguel y Granadilla de Abona, a parte de Guía de Isora y de Santiago del Teide, y a La Gomera. También se le llama Roque de Ichasagua, por el mencey alzado Ichasagua, que siguió resistiendo varios años después de la conquista oficial de la isla, en 1496, según el Ayuntamiento de Adeje. No tiene sombra: cuidado los días de mucho calor, y mire antes el pronóstico." },
     cat:{ es:"Cumbre · Arona (Medio · 3,7 km · 2h)" },
-    tags:["Senderismo","Arona","Cumbre","Roque del Conde","Guanches","Medio","Sur"] },
+    tags:["Senderismo","Arona","Adeje","Cumbre","Roque del Conde","Guanches","Medio","Sur"] },
 
   // ─── TENO (2 nuevos) ────────────────────────────────────────
   { id:"sendero-prtf-51-punta-teno", category:"senderismo", name:"PR-TF 51 · San José de Los Llanos — Punta de Teno", emoji:"🔦", color:"#0288d1", lat:28.3277, lng:-16.7876,
@@ -10945,14 +10955,14 @@ const places = [
     tags:["Senderismo","PR-TF 10.1","Chinamada","Casas Cueva","Anaga","Carboneras","Medio","Aguaide","Norte","Etnografía"] },
 
   { id:"gr131-tramo2-portillo-guajara", warn:"altura", category:"senderismo", name:"GR-131 · Tramo 3: El Portillo — Degollada de Guajara", emoji:"⛰️", color:"#4e342e", lat:28.3045, lng:-16.5666,
-    desc:{ es:"Tramo 3 del GR-131 Anaga-Chasna. Desde el Centro de Visitantes de El Portillo (TF-21 km 32) recorre el antiguo Camino Real de Chasna por Las Siete Cañadas hasta la Degollada de Guajara. 13,1 km, 4 h, entre 2.058 y 2.389 m de altitud: sube 494 m y baja 140 m. Dificultad media. Zona protegida Parque Nacional del Teide: no se puede acampar ni salirse del sendero." },
+    desc:{ es:"Tramo 3 del GR-131 Anaga-Chasna. Desde el Centro de Visitantes de El Portillo (TF-21 km 32) recorre el antiguo Camino Real de Chasna por Las Siete Cañadas hasta la Degollada de Guajara. 13,1 km, 4 h, entre 2.058 y 2.389 m de altitud: sube 494 m y baja 140 m. Dificultad media. Dentro del Parque Nacional del Teide, acampar por libre es una infracción, según sus normas de visita. Antes de salir, mire en Tenerife ON qué partes están abiertas: hoy da el GR-131 con algunos tramos cerrados, sin decir cuáles (diciembre de 2026), y el Cabildo cierra este tramo algunos días por el control del muflón." },
     cat:{ es:"GR-131 · Tramo 3 · Siete Cañadas · Teide · Media" },
     tags:["GR-131","Senderismo","El Portillo","Guajara","Siete Cañadas","Teide","Alto","Parque Nacional"] },
 
   { id:"gr131-tramo3-guajara-vilaflor", warn:"altura", category:"senderismo", name:"GR-131 · Tramo 4: Degollada de Guajara — Vilaflor", emoji:"🌲", color:"#2e7d32", lat:28.2206, lng:-16.6219,
-    desc:{ es:"Tramo 4 del GR-131. Desde la Degollada de Guajara cruza zonas de toba volcánica sobre el trazado del antiguo Camino Real de Chasna, entra en el pinar y baja hasta la pista Madre del Agua y el barranco de Las Mesas, y de allí a Vilaflor. 11,3 km, 5 h, entre 1.390 y 2.425 m de altitud: sube 182 m y baja 1.141 m. En el pinar, un desvío por el PR-TF 72 (Vilaflor – Paisaje Lunar – Vilaflor) lleva al mirador de Los Escurriales. Vilaflor es la localidad habitada más alta de Tenerife. Dificultad media." },
+    desc:{ es:"Tramo 4 del GR-131. Desde la Degollada de Guajara cruza zonas de toba volcánica sobre el trazado del antiguo Camino Real de Chasna, entra en el pinar y baja hasta la pista Madre del Agua y el barranco de Las Mesas, y de allí a Vilaflor. 11,3 km, 5 h, entre 1.390 y 2.425 m de altitud: sube 182 m y baja 1.141 m. En el pinar, un desvío por el PR-TF 72 (Vilaflor – Paisaje Lunar – Vilaflor) lleva al mirador de Los Escurriales. Dificultad media. Por el control del muflón, el Cabildo cierra este tramo de 7:00 a 16:00 en días sueltos de primavera y otoño que publica cada año (en 2026, entre abril y diciembre): mire las fechas en Tenerife ON antes de ir. Tenerife ON da hoy el GR-131 con algunos tramos cerrados, sin decir cuáles (diciembre de 2026): antes de salir, mire allí qué partes están abiertas." },
     cat:{ es:"GR-131 · Tramo 4 · Guajara → Vilaflor · Media" },
-    tags:["GR-131","Senderismo","Guajara","Vilaflor","Paisaje Lunar","Pinar","1141m","Alto"] },
+    tags:["GR-131","Senderismo","Guajara","Vilaflor","Paisaje Lunar","Pinar","Alto"] },
 
   { id:"pr-tf-52-monte-agua", category:"senderismo", name:"PR-TF-52 · Monte del Agua (Erjos — Las Portelas)", emoji:"🌿", color:"#1b5e20", lat:28.3192, lng:-16.809,
     desc:{ es:"El PR-TF-52 Monte del Agua es uno de los senderos de laurisilva más espectaculares y menos concurridos de Tenerife, en el Parque Rural de Teno. Comienza en el caserío de Erjos (municipio de Los Silos) y discurre por el denso bosque de laurisilva del Monte del Agua hasta Las Portelas, con opción de continuar a El Palmar. Distancia: 10,5 km. Dificultad: Baja (suave pendiente casi todo el recorrido). Altitud máxima: ~1.100 m. Laurisilva primaria con paloma turqué (endémica) y rabiche, follao, viñátigo, tilo, acebiño y grandes brezos. Espectacular mirador en Mesita del Hurto sobre el bosque. Vistas al Teide desde las zonas altas. Muy poca afluencia comparado con los senderos de Anaga." },
@@ -11050,7 +11060,7 @@ const places = [
     tags:["Pinos","Senderismo","Teide","Naturaleza"] },
 
   { id:"paisaje-lunar", category:"naturaleza", name:"Paisaje Lunar", emoji:"🌑", color:"#78909c", lat:28.1900, lng:-16.6031,
-    desc:{ es:"Los Escurriales: delicadas columnas y torreones de pumita blanca esculpidos por la erosión sobre el pinar de Vilaflor, junto al histórico Camino de Chasna. Un rincón que evoca la superficie de la Luna, único en Tenerife. Sin acceso rodado: solo a pie por el PR-TF 72 (circular de 13,4 km desde Vilaflor). Zona protegida: se contempla desde sus miradores, sin pisar las formaciones. Solana sin sombra: lleve agua y protección solar." },
+    desc:{ es:"Los Escurriales: delicadas columnas y torreones de pumita blanca esculpidos por la erosión sobre el pinar de Vilaflor, junto al histórico Camino de Chasna. Un rincón que evoca la superficie de la Luna, único en Tenerife. Sin acceso rodado: solo a pie por el PR-TF 72 (circular de 12,9 km desde Vilaflor). Zona protegida: se contempla desde sus miradores, sin pisar las formaciones. Solana sin sombra: lleve agua y protección solar." },
     cat:{ es:"Formación Volcánica" },
     tags:["Volcánico","Fotogénico","Senderismo","Único","Los Escurriales","Vilaflor","PR-TF 72"] },
 
