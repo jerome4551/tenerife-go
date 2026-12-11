@@ -92,3 +92,17 @@ las 100 entradas de [`B0-fotos.csv`](../../B0-fotos.csv).
 - **Ese mismo día se mandó a la BVPB su formulario de petición de imágenes**, con 93 de ellas, desde el buzón del
   proyecto. **Se espera su respuesta**: lo que manden se trata igual que lo de la BNE (el sha256 del original, la
   mirada, el recorte, la copia sin metadatos, la miniatura y su fila en el índice).
+
+## 6 · `revision/`: para la mirada del chat (se quita después)
+
+Lo pidió el chat el 11-12-2026 («PARA-CLAUDE-CODE.md», 2), para mirar todo lo bajado, también los reversos:
+
+- **`revision/bne/<registro>-<nnn>.jpg`**: una copia de cada página de los cuatro registros (114: anversos y
+  reversos; `nnn`, su orden en el visor), hecha de la imagen de mayor resolución de esa página. JPEG de calidad 75, lado
+  largo 1200 px o el suyo si es menor (no se agranda: solo la 0000160606 pasa de 1200), sin metadatos (comprobado).
+- **`revision/indice.csv`**: una fila por fichero bajado (los 239), con las columnas que pidió el chat
+  (`fuente,registro,ficha,orden,original,bytes,sha256,ancho,alto,revision`). Cada página está bajada dos veces (del zip
+  y del PDF): las dos filas llevan la misma copia. Los 11 PDF y zips no llevan copia.
+- Va aparte del `indice.csv` de arriba porque cuentan cosas distintas: aquel, una fila por postal (la que pide
+  `B0-DESCARGA.md`, 3); este, una por fichero bajado.
+- Cuando el chat acabe de mirar, se quita la carpeta entera.
