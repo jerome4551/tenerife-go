@@ -572,6 +572,31 @@ debe('idiomas declarados', sop.length + ' · a medias ' + incompl.length + ' · 
     }
     debe('filas de salidas al día con su forma en cada idioma', malas.length ? malas.length + ': ' + malas.slice(0, 2).join(' | ') : vistas + ' filas',
          vistas > 0 && malas.length === 0);
+    /* Nota 125: el panel dice la frecuencia del horario de TITSA (la que escribe el robot en datos/titsa-horarios.json),
+       y una frase sin fila la dice con busFrecuenciaGenerada de index.html. Esa funcion, sacada de index.html y
+       corrida aqui, tiene que dar lo mismo que las filas y que la forma de arriba: en las filas, y en todas las frases de
+       1 a 130 salidas, sola y de A a B, con los cuatro dias. */
+    const ini2 = html.indexOf('const BUS_FRASE_SALIDAS = ');
+    const fin2 = ini2 < 0 ? -1 : html.indexOf('\n}\n', html.indexOf('function busFrecuenciaGenerada(', ini2));
+    let gen = null;
+    try {
+      if (ini2 >= 0 && fin2 > ini2) gen = require('vm').runInNewContext(html.slice(ini2, fin2 + 2) + '\nbusFrecuenciaGenerada;', {});
+    } catch (e) { gen = null; }
+    const malGen = [];
+    let probadas = 0;
+    if (gen) {
+      for (const [es, tr] of Object.entries(textos)) {
+        if (!/^(L-V, |L-S, |S-D y festivos, )?(\d+)(?:-(\d+))? salidas?\/día$/.test(es)) continue;
+        for (const l of Object.keys(forma('', '1'))) { probadas++; if (gen(es, l) !== tr[l]) malGen.push(l + ' «' + es + '»: ' + gen(es, l)); }
+      }
+      for (const pre of Object.keys(PRE)) for (let a = 1; a <= 130; a++) for (const b of [null, a + 1, a + 10]) {
+        const es = pre + a + (b ? '-' + b : '') + (a === 1 && !b ? ' salida/día' : ' salidas/día'), bien = forma(pre, String(a), b ? String(b) : undefined);
+        for (const l of Object.keys(bien)) { probadas++; if (gen(es, l) !== bien[l]) malGen.push(l + ' «' + es + '»: ' + gen(es, l) + ', y es ' + bien[l]); }
+      }
+      if (gen('09:30 · vuelta 16:00', 'en') !== null || gen('4 salidas/día', 'es') !== null) malGen.push('da algo de lo que no es una frase o de un idioma que no tiene');
+    }
+    debe('la forma de busFrecuenciaGenerada (index.html), contra las filas y la de arriba', gen ? (malGen.length ? malGen.length + ': ' + malGen.slice(0, 2).join(' | ') : probadas + ' frases') : 'no se encuentra',
+         !!gen && probadas > 0 && malGen.length === 0);
   }
 }
 /* la cifra va pegada a la palabra "idioma/lengua" en los nueve idiomas, y en

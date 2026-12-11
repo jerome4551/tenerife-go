@@ -22,6 +22,10 @@
  *   · 30 líneas más con salidas de verdad: las de frecuencia que salen pocas veces (sección 12, ahora 75);
  *   · A→B ofrecía subir en Aguamansa a la 348 que baja al Puerto, y no para: donde no recoge o no deja (sección 13);
  *   · la tarjeta sin guagua decía «Sin conexión», que se lee como sin internet: «Sin guagua» (sección 13).
+ * Y lo que decidió Jerome de la 124 (nota 125, 11 de diciembre de 2026):
+ *   · las frecuencias del panel, del horario de TITSA que rehace el robot (sección 14);
+ *   · las otras 106 líneas, leídas en la web de TITSA: donde no recogen o no dejan, 17 líneas (sección 13);
+ *   · la directa que se queda fuera solo por la espera y llega poco después: «Alternativa directa» (sección 14).
  *
  * QUE MIRA: eso, sección a sección, en los once idiomas donde hay texto, y que no haya errores de página.
  *
@@ -59,7 +63,14 @@ async function seccion(t, fn) {
     if (op.sinTitsa) await p.route('**/datos/titsa.js', r => r.abort());
     // el horario de TITSA (nota 122): solo en la sección 12; las demás, sin él, como sin conexión (lo de antes)
     if (!op.conHorarios) await p.route('**/datos/titsa-horarios.json', r => r.abort());
-    else if (op.horariosTarde) await p.route('**/datos/titsa-horarios.json', async r => { await new Promise(x => setTimeout(x, op.horariosTarde)); await r.continue(); });
+    else if (op.horariosTarde || op.horariosMas) await p.route('**/datos/titsa-horarios.json', async r => {
+      if (op.horariosTarde) await new Promise(x => setTimeout(x, op.horariosTarde));
+      if (!op.horariosMas) return r.continue();
+      // nota 125: el fichero de verdad con algo mas («frecuencias»)
+      const resp = await r.fetch(), h = JSON.parse(await resp.text());
+      Object.assign(h, op.horariosMas);
+      await r.fulfill({ response: resp, body: JSON.stringify(h) });
+    });
     await p.addInitScript(() => { try { localStorage.setItem('tenerife.tour.seen', '99'); localStorage.setItem('tenerife.welcome.seen', '1');
       localStorage.setItem('tg_lang', 'es'); localStorage.setItem('tgo_consent', JSON.stringify({ v: 'denied', t: Date.now() })); } catch (e) {} });
     await p.goto(ORIGEN + '/index.html', { waitUntil: 'load' });
@@ -851,10 +862,12 @@ async function seccion(t, fn) {
     const r = await p.evaluate(async L => {
       const out = { mal: [], casos: {} };
       const mal = (clave, que, det) => out.mal.push(clave + ': ' + que + (det !== undefined ? ' — ' + JSON.stringify(det).slice(0, 400) : ''));
-      const LINEAS = ['bus-106', 'bus-325', 'bus-343', 'bus-348', 'bus-364', 'bus-611', 'bus-947'];
+      // las siete de la nota 124 y las diez de la 125 (de las 106 que faltaban por leer)
+      const LINEAS = ['bus-106', 'bus-325', 'bus-343', 'bus-348', 'bus-364', 'bus-611', 'bus-947',
+        'bus-010', 'bus-020', 'bus-030', 'bus-040', 'bus-100', 'bus-102', 'bus-103', 'bus-108', 'bus-111', 'bus-460'].sort();
       const conR = TITSA_LINES.filter(l => Array.isArray(l.restricciones));
       out.casos.lineas = conR.map(l => l.numero + ' (' + l.restricciones.length + ')').sort();
-      if (JSON.stringify(conR.map(l => l.id).sort()) !== JSON.stringify(LINEAS)) mal('datos', 'las siete líneas con notas de TITSA', out.casos.lineas);
+      if (JSON.stringify(conR.map(l => l.id).sort()) !== JSON.stringify(LINEAS)) mal('datos', 'las diecisiete líneas con notas de TITSA', out.casos.lineas);
       // a1) cada tramo: su sentido, «subir» o «bajar», índices del recorrido con sus claves, en su sentido, y su cita
       for (const l of conR) for (const x of l.restricciones) {
         const P = l.paradas, n = P.length;
@@ -940,6 +953,183 @@ async function seccion(t, fn) {
       'todos los pares de paradas de esas líneas (' + (r.casos.pares ? r.casos.pares.pares + ', ' + r.casos.pares.quitados + ' quitados' : '-') + '): no se sube ni se baja donde TITSA dice que no, y lo demás se puede', de('tramos'));
     ok(de('aguamansa').length === 0, 'de Aguamansa al Puerto de la Cruz: sin las restricciones, A→B y «Organice su día» subían a la 348 en Aguamansa; con ellas, no', de('aguamansa').length ? de('aguamansa') : r.casos.aguamansa);
     ok(de('titulo').length === 0, 'la tarjeta sin guagua dice «Sin guagua» en los once idiomas (' + Object.values(r.casos.titulos || {}).join(' · ') + ')', de('titulo'));
+  });
+
+  /* Nota 125 (lo que decidió Jerome de la 124, el 11 de diciembre de 2026: «sí a las tres»). a) Las frecuencias del
+     panel, del horario de TITSA: el robot escribe la frase de cada línea de salidas al día en «frecuencias» de
+     datos/titsa-horarios.json, y el panel enseña esa en las fechas del fichero, en los once idiomas (una frase sin fila
+     en FREQ_I18N, con la forma de cada idioma, la que mira tools/auditar_datos.js en las filas); fuera de ellas, o sin
+     el fichero, la de datos/titsa.js; y si el fichero llega con el panel abierto, se repinta. b) «Alternativa
+     directa»: la directa con horario que se queda fuera solo por la espera y llega menos de BUS_PLAN.DIRECTA_TARDE_MIN
+     después del plan, debajo de él y con su hora; a las 05:00, del Puerto de la Cruz al Parador, la 348. */
+  await seccion('14. Las frecuencias del horario de TITSA en el panel, y la «Alternativa directa»', async () => {
+    const H = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'datos', 'titsa-horarios.json'), 'utf8'));
+    const nDias = Math.round((Date.parse(H.hasta) - Date.parse(H.desde)) / 864e5);
+    let DIA = null;
+    for (let k = 1; k + 1 <= nDias && !DIA; k++) {
+      const d = new Date(Date.parse(H.desde + 'T12:00:00Z') + k * 864e5);
+      if (d.getUTCDay() === 3) DIA = d.toISOString().slice(0, 10);
+    }
+    const ANTES = new Date(Date.parse(H.desde + 'T12:00:00Z') - 864e5).toISOString().slice(0, 10);
+    ok(!!DIA, 'un miércoles en las fechas de datos/titsa-horarios.json: ' + DIA, [H.desde, H.hasta]);
+    if (!DIA) return;
+    /* a) lo que trae el fichero en esta prueba: dos frases sin fila en FREQ_I18N (la forma de cada idioma, escrita aquí
+       a mano), una con fila, una que no es una frase y una para una línea que no es de salidas al día (la 348) */
+    const INY = { 'bus-343': 'L-S, 2-14 salidas/día', 'bus-052': '22 salidas/día', 'bus-941': 'L-V, 1 salida/día', 'bus-947': 'cada rato',
+      'bus-348': '7 salidas/día' };
+    const ESP = {
+      'bus-343': { es: 'L-S, 2-14 salidas/día', en: 'Mon-Sat, 2-14 departures/day', fr: 'Lun-Sam, 2-14 départs/jour', de: 'Mo-Sa, 2-14 Fahrten/Tag',
+        it: 'Lun-Sab, 2-14 corse/giorno', nl: 'Ma-Za, 2-14 ritten/dag', zh: '周一至周六，2-14班/天', zht: '週一至週六，2-14班/天',
+        bg: 'Пон-Съб, 2-14 курса/ден', pl: 'Pn-Sb, 2-14 kursów/dzień', ro: 'L-S, 2-14 plecări/zi' },
+      'bus-052': { es: '22 salidas/día', en: '22 departures/day', fr: '22 départs/jour', de: '22 Fahrten/Tag', it: '22 corse/giorno',
+        nl: '22 ritten/dag', zh: '22班/天', zht: '22班/天', bg: '22 курса/ден', pl: '22 kursy/dzień', ro: '22 de plecări/zi' } };
+    const { ctx: c5, p: q } = await abrir({ nombre: 'frecuencias', conHorarios: true, horariosMas: { frecuencias: INY } });
+    const r = await q.evaluate(async ([DIA, ANTES, L, INY, ESP]) => {
+      const out = { mal: [], casos: {} };
+      const mal = (clave, que, det) => out.mal.push(clave + ': ' + que + (det !== undefined ? ' — ' + JSON.stringify(det).slice(0, 400) : ''));
+      const espera = ms => new Promise(r => setTimeout(r, ms));
+      const frec = id => { const e = document.querySelector('#bus-item-' + CSS.escape(id) + ' .bus-line-meta span'); return e ? e.textContent : null; };
+      const lin = id => TITSA_LINES.find(l => l.id === id);
+      const filaDe = f => Object.prototype.hasOwnProperty.call(FREQ_I18N, f);
+      // a0) la forma de cada idioma rehace las filas de salidas al día de FREQ_I18N, en los diez idiomas que no son el castellano
+      const formas = [];
+      let filas = 0;
+      for (const [es, fila] of Object.entries(FREQ_I18N)) {
+        if (!BUS_FRASE_SALIDAS.test(es)) continue;
+        filas++;
+        for (const l of L) if (l !== 'es' && busFrecuenciaGenerada(es, l) !== fila[l]) formas.push({ es, l, app: busFrecuenciaGenerada(es, l), fila: fila[l] });
+      }
+      out.casos.filas = filas;
+      if (formas.length || filas < 40) mal('forma', 'la forma de cada idioma, contra las filas de FREQ_I18N', formas.slice(0, 4));
+      if (filaDe(INY['bus-343']) || filaDe(INY['bus-052']) || !filaDe(INY['bus-941'])) mal('forma', 'las frases de la prueba: dos sin fila y una con ella', INY);
+      if (busFrecuenciaGenerada('09:30 · vuelta 16:00', 'en') !== null || busFrecuenciaGenerada('Madrugada', 'de') !== null) mal('forma', 'lo que no es de salidas al día no se genera');
+      // a1) en las fechas del fichero: el panel, en los once idiomas, y el buscador del panel
+      window.fechaCanaria = () => ({ iso: DIA, dia: 3 });
+      const h = await horariosCargar();
+      out.casos.fichero = h && { desde: h.desde, hasta: h.hasta, frecuencias: h.frecuencias && Object.keys(h.frecuencias).length };
+      if (!h || !h.frecuencias || h.frecuencias['bus-343'] !== INY['bus-343']) mal('fichero', 'el fichero de la prueba, con sus frecuencias', out.casos.fichero);
+      closeBusPanel(); clearBusSearch();
+      toggleBusPanel(); await espera(150);
+      const ver = {};
+      for (const l of L) {
+        setLang(l); await espera(40);
+        ver[l] = {};
+        for (const id of Object.keys(INY)) ver[l][id] = frec(id);
+        for (const id of ['bus-343', 'bus-052']) if (ver[l][id] !== '🕐 ' + ESP[id][l]) mal('panel', id + ' en ' + l, { pinta: ver[l][id], esperado: ESP[id][l] });
+        const conFila = l === 'es' ? INY['bus-941'] : FREQ_I18N[INY['bus-941']][l];
+        if (ver[l]['bus-941'] !== '🕐 ' + conFila) mal('panel', 'bus-941 en ' + l + ' (frase con fila)', { pinta: ver[l]['bus-941'], esperado: conFila });
+        for (const id of ['bus-947', 'bus-348']) if (ver[l][id] !== '🕐 ' + busFrecuenciaTexto(lin(id).frecuencia)) mal('panel', id + ' en ' + l + ': la de datos/titsa.js', { pinta: ver[l][id], suya: lin(id).frecuencia });
+      }
+      setLang('es'); await espera(40);
+      out.casos.panel = ver.es;
+      document.getElementById('bus-search-input').value = '343'; onBusSearchInput(); await espera(80);
+      const enBusqueda = frec('bus-343');
+      if (enBusqueda !== '🕐 ' + INY['bus-343']) mal('panel', 'en el buscador del panel', enBusqueda);
+      clearBusSearch(); await espera(50);
+      // a2) fuera de las fechas del fichero, la de datos/titsa.js
+      window.fechaCanaria = () => ({ iso: ANTES, dia: 2 });
+      buildBusPanel(); await espera(50);
+      out.casos.fuera = frec('bus-343');
+      if (out.casos.fuera !== '🕐 ' + lin('bus-343').frecuencia) mal('fuera', 'fuera de las fechas del fichero, la de datos/titsa.js', out.casos.fuera);
+      window.fechaCanaria = () => ({ iso: DIA, dia: 3 });
+      closeBusPanel();
+      // b) «Alternativa directa»: del Puerto de la Cruz al Parador cuatro horas y media antes de la primera 348 del día
+      const L348 = lin('bus-348'), P = L348.paradas, ultimo = P.length - 1;
+      const k0 = socDiasEntre(h.desde, DIA), n = socDiasEntre(h.desde, h.hasta);
+      const dec = cad => { const t = []; let p = null; for (const x of cad.split(',')) { if (x === '') { t.push(null); continue; } p = p === null ? +x : p + (+x); t.push(p); } return t; };
+      const ref = (lineId, iA, iB, t) => {
+        let best = null;
+        for (const [s, sid, i0, cad] of h.lineas[lineId]) {
+          if (s !== (iB > iA ? 1 : -1)) continue;
+          const tt = dec(cad), en = i => { const k = (i - i0) * s; return k >= 0 && k < tt.length ? tt[k] : null; };
+          if (en(iA) === null || en(iB) === null) continue;
+          for (let d = -1; d <= 1; d++) {
+            if (k0 + d < 0 || k0 + d > n || h.servicios[sid][k0 + d] !== '1') continue;
+            const sale = en(iA) + 1440 * d;
+            if (sale >= t && (!best || sale < best.sale)) best = { sale, llega: en(iB) + 1440 * d };
+          }
+        }
+        return best;
+      };
+      const T = ref('bus-348', ultimo, 0, 0);
+      if (!T) { mal('alternativa', 'la 348 no sale ese día del Puerto de la Cruz'); return out; }
+      const HC = T.sale - 270;
+      const punto = st => ({ lat: st.lat, lng: st.lng });
+      window.horaCanaria = () => HC;
+      // como calculateBusPlan: de las líneas con horario, también otras paradas suyas a pie
+      const paradas = st => paradasConHorario(st.lat, st.lng, paradasPorLinea(st.lat, st.lng), horariosHoy());
+      const pl = findBestBusPlan(paradas(P[ultimo]), paradas(P[0]));
+      const dt = pl.directaTarde, wc = ref('bus-348', ultimo, 0, HC);
+      out.casos.cincoDeLaManana = { hora: HC, direct: !!pl.direct, transfer: pl.transfer && [pl.transfer.line1.numero, pl.transfer.line2.numero, Math.round(HC + pl.transfer.totalMin)],
+        directaTarde: dt && { l: dt.line.numero, sale: dt.sale, llega: dt.llega, total: Math.round(dt.totalMin) }, ref: wc };
+      if (pl.direct || !pl.transfer || !dt || dt.line !== L348 || !wc || dt.sale !== wc.sale || dt.llega !== wc.llega || !(dt.totalMin - pl.transfer.totalMin < BUS_PLAN.DIRECTA_TARDE_MIN))
+        mal('alternativa', 'a esa hora: un transbordo, y la 348 fuera solo por la espera, con su salida y su llegada del fichero, menos de una hora después', out.casos.cincoDeLaManana);
+      if (!dt || !pl.transfer) return out;   // sin las dos, lo de abajo no se puede mirar
+      // la tarjeta, en los once idiomas: debajo del transbordo, la 348 con su hora
+      const malTarjeta = [];
+      for (const l of L) {
+        setLang(l); await espera(30);
+        routeOrigin = punto(P[ultimo]); routeDest = punto(P[0]);
+        await calculateBusPlan();
+        const w = document.getElementById('route-bus-warn'), txt = w && w.style.display !== 'none' ? w.textContent : '';
+        const esperado = dt ? tx('busAltDirecta', { l: '348 (' + busHora(dt.sale) + ')', min: Math.round(dt.totalMin) }) : '?';
+        if (txt.indexOf(esperado) < 0 || /\{[lm]/.test(esperado)) malTarjeta.push({ l, txt, esperado });
+      }
+      setLang('es');
+      out.casos.tarjeta = document.getElementById('route-bus-warn').textContent;
+      if (malTarjeta.length) mal('alternativa', 'la tarjeta, con la 348 debajo del transbordo', malTarjeta.slice(0, 3));
+      // el límite: con la directa a 59,5 minutos del plan se dice; a 60,5, no; y con una directa en el plan, la de siempre
+      // lo que se ve: sin avisos, la tarjeta esconde la fila y no la vacía
+      const aviso = () => { const w = document.getElementById('route-bus-warn'); return w.style.display === 'none' ? '' : w.textContent; };
+      const alt = extra => { renderBusPlan(Object.assign({}, pl, { directaTarde: Object.assign({}, dt, { totalMin: pl.transfer.totalMin + extra }) }));
+        return aviso(); };
+      const a595 = alt(59.5), a605 = alt(60.5);
+      const conDirecta = Object.assign({}, pl, { direct: Object.assign({}, pl.transfer, { type: 'direct', line: lin('bus-343'), totalMin: pl.transfer.totalMin + 30 }) });
+      renderBusPlan(conDirecta);
+      const aDir = aviso();
+      out.casos.limite = { a595, a605, aDir };
+      if (a595.indexOf('348 (') < 0 || a605.indexOf('Alternativa directa') >= 0 || aDir.indexOf('Alternativa directa: 343,') < 0 || aDir.indexOf('348 (') >= 0)
+        mal('alternativa', 'el límite de BUS_PLAN.DIRECTA_TARDE_MIN, y la directa del plan antes que la de fuera', out.casos.limite);
+      // «Organice su día» (sin hora) no la mira
+      const sinHora = findBestBusPlan(paradasPorLinea(P[ultimo].lat, P[ultimo].lng), paradasPorLinea(P[0].lat, P[0].lng), { cualquierHora: true });
+      if (sinHora.directaTarde !== null) mal('alternativa', '«Organice su día», sin hora: ninguna', sinHora.directaTarde);
+      return out;
+    }, [DIA, ANTES, IDIOMAS, INY, ESP]);
+    await c5.close();
+    const de = (...k) => r.mal.filter(x => k.some(c => x.startsWith(c + ': ')));
+    ok(de('forma').length === 0, 'la forma de cada idioma rehace las ' + r.casos.filas + ' filas de salidas al día de FREQ_I18N, en los diez idiomas', de('forma'));
+    ok(de('fichero', 'panel').length === 0, 'en las fechas del fichero, el panel dice la frecuencia del horario en los once idiomas (sin fila: con la forma de cada idioma), también en su buscador; no una que no es una frase, ni la de una línea que no es de salidas al día', de('fichero', 'panel').length ? de('fichero', 'panel') : r.casos.panel);
+    ok(de('fuera').length === 0, 'fuera de las fechas del fichero, la de datos/titsa.js (' + r.casos.fuera + ')', de('fuera'));
+    ok(de('alternativa').length === 0, 'a las 05:00, del Puerto de la Cruz al Parador: el transbordo y, debajo, «' + (r.casos.tarjeta || '').replace(/^⚠️ /, '') + '» en los once idiomas; el límite de una hora; y nada sin hora', de('alternativa').length ? de('alternativa') : r.casos.cincoDeLaManana);
+
+    // c) el fichero llega con el panel abierto: se pinta con la de datos/titsa.js y, cuando llega, con la del horario, donde estaba la lista
+    const { ctx: c6, p: q6 } = await abrir({ nombre: 'frecuencias-tarde', conHorarios: true, horariosTarde: 1500, horariosMas: { frecuencias: INY } });
+    const tarde = await q6.evaluate(async DIA => {
+      const espera = ms => new Promise(r => setTimeout(r, ms));
+      const frec = id => { const e = document.querySelector('#bus-item-' + CSS.escape(id) + ' .bus-line-meta span'); return e ? e.textContent : null; };
+      window.fechaCanaria = () => ({ iso: DIA, dia: 3 });
+      const antes = { cargado: !!TITSA_HORARIOS };
+      toggleBusPanel(); await espera(100);
+      antes.f = frec('bus-343');
+      const list = document.getElementById('bus-lines-list');
+      list.scrollTop = 400;
+      antes.y = list.scrollTop;
+      await espera(2600);
+      return { suya: TITSA_LINES.find(l => l.id === 'bus-343').frecuencia, antes, despues: { cargado: !!TITSA_HORARIOS, f: frec('bus-343'), y: list.scrollTop } };
+    }, DIA);
+    await c6.close();
+    ok(!tarde.antes.cargado && tarde.antes.f === '🕐 ' + tarde.suya && tarde.despues.cargado && tarde.despues.f === '🕐 ' + INY['bus-343'] && tarde.antes.y > 0 && Math.abs(tarde.despues.y - tarde.antes.y) <= 1,
+      'el fichero llega con el panel abierto: primero la de datos/titsa.js y, cuando llega, la del horario, sin mover la lista', tarde);
+    // d) sin el fichero (sin conexión): la de datos/titsa.js, como antes, y sin errores
+    const sinF = await p.evaluate(async () => {
+      const espera = ms => new Promise(r => setTimeout(r, ms));
+      closeBusPanel(); toggleBusPanel(); await espera(400);
+      const e = document.querySelector('#bus-item-bus-343 .bus-line-meta span');
+      const o = { cargado: !!TITSA_HORARIOS, f: e ? e.textContent : null, suya: TITSA_LINES.find(l => l.id === 'bus-343').frecuencia };
+      closeBusPanel();
+      return o;
+    });
+    ok(!sinF.cargado && sinF.f === '🕐 ' + sinF.suya, 'sin el fichero, la de datos/titsa.js', sinF);
   });
 
   ok(erroresPagina.length === 0, 'ningún error de página', erroresPagina);

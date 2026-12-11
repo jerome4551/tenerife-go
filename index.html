@@ -21318,6 +21318,9 @@ const BUS_PLAN = Object.freeze({
      subir llega antes de esto; si no, la tarjeta la da «fuera de horario» y dice sus salidas. Cuatro horas cubren
      lo que hacian las dos del Teide con su ventana (desde las 06:00 para la salida de las 09:25 y la de las 09:30). */
   ESPERA_MAX_MIN:     240,
+  /* Nota 125: una directa con horario que se queda fuera solo por esa espera se dice debajo del plan («Alternativa
+     directa: 348 (09:30), ~366 min») si llega menos de esto despues que el. */
+  DIRECTA_TARDE_MIN:  60,
   /* En un transbordo, el segundo tramo con horario sale por lo menos esto despues de llegar al cambio. */
   CAMBIO_MIN:         2,
   /* De cada linea con horario se miran su parada mas cercana y estas otras a pie (paradasConHorario). */
@@ -22034,6 +22037,12 @@ function findBestBusPlan(originStops, destStops, opciones) {
      a salir. */
   const fueraDeHorario = new Map();
   const fueraDirectas = new Map();
+  /* Nota 125 (Jerome, a la pregunta 3 de la nota 124: «sí»): de las directas con horario que se quedan fuera solo
+     porque su salida pasa de BUS_PLAN.ESPERA_MAX_MIN (salen, y llegan), la que antes llega: si el plan es un
+     transbordo y ella llega menos de BUS_PLAN.DIRECTA_TARDE_MIN despues, la tarjeta la dice. A las 05:00, del Puerto
+     de la Cruz al Parador, el plan es la 343 de las 06:00 y la 342 de las 09:26, que llega a las 10:57; la 348 de las
+     09:30, directa, llega a las 11:06, y no se decia. */
+  let directaTarde = null;
 
   // de cada linea, cada parada con las veces que pasa por ella (de menor a mayor), y cuales son circulares
   const lineStopsByLineId = new Map();
@@ -22072,6 +22081,11 @@ function findBestBusPlan(originStops, destStops, opciones) {
             if (espera > BUS_PLAN.ESPERA_MAX_MIN) {
               fueraDeHorario.set(oLine.line.id, oLine.line); fueraDirectas.set(oLine.line.id, oLine.line);
               if (!fueraTramos[oLine.line.id]) fueraTramos[oLine.line.id] = { iA: oLine.stopIndex, iB: tramo.idx, circular };
+              if (ex.sale !== null && ex.llega !== null) {
+                const total = walkAMin + espera + (ex.llega - ex.sale) + walkBMin;
+                if (!directaTarde || total < directaTarde.totalMin)
+                  directaTarde = { line: oLine.line, sale: ex.sale, llega: ex.llega, totalMin: total, boardStop: oStop.stop, alightStop: dStop.stop };
+              }
               continue;
             }
             waitMin = espera;
@@ -22206,7 +22220,8 @@ function findBestBusPlan(originStops, destStops, opciones) {
     transfer: transferOptions[0] || null,
     fueraDeHorario: [...fueraDeHorario.values()],
     fueraDirectas: [...fueraDirectas.values()],
-    fueraTramos
+    fueraTramos,
+    directaTarde
   };
 }
 
@@ -22440,6 +22455,12 @@ function renderBusPlan(plan) {
   } else if (plan.direct && plan.transfer && best === plan.transfer) {
     warnings.push(tx('busAltDirecta', { l: plan.direct.line.numero, min: Math.round(plan.direct.totalMin) }) ||
       `Alternativa directa: ${plan.direct.line.numero}, ~${Math.round(plan.direct.totalMin)} min.`);
+  } else if (!plan.direct && plan.directaTarde && best === plan.transfer
+             && plan.directaTarde.totalMin - best.totalMin < BUS_PLAN.DIRECTA_TARDE_MIN) {
+    /* Nota 125: la directa que se queda fuera solo por la espera y llega poco despues (findBestBusPlan), con la hora a
+       la que sale, como en «fuera de horario»: «Alternativa directa: 348 (09:30), ~366 min». */
+    const d = plan.directaTarde, l = d.line.numero + ' (' + busHora(d.sale) + ')';
+    warnings.push(tx('busAltDirecta', { l, min: Math.round(d.totalMin) }) || `Alternativa directa: ${l}, ~${Math.round(d.totalMin)} min.`);
   }
   if (warnings.length > 0) {
     warn.textContent = '⚠️ ' + warnings.join(' · ');
@@ -23468,7 +23489,7 @@ function buildBusPanel() {
         <div class="bus-line-info">
           <div class="bus-line-name">${escapeHtml(line.nombre)}</div>
           <div class="bus-line-meta">
-            ${line.frecuencia ? `<span>🕐 ${escapeHtml(busFrecuenciaTexto(line.frecuencia))}</span>` : ''}
+            ${line.frecuencia ? `<span>🕐 ${escapeHtml(busFrecuenciaTexto(busFrecuenciaDe(line)))}</span>` : ''}
             ${line.precio ? `<span>💶 ${escapeHtml(busPrecioTexto(line, L_))}${busLineaUrl(line) ? ` <a href="${escapeAttr(busLineaUrl(line))}" target="_blank" rel="noopener noreferrer" class="bus-line-tarifa" onclick="event.stopPropagation()">🔗</a>` : ''}</span>` : ''}
           </div>
           ${line.nota ? `<div class="bus-line-nota">📅 ${escapeHtml(localized(line.nota))}</div>` : ''}
@@ -23543,7 +23564,7 @@ function renderBusSearchResults(list) {
         <div class="bus-line-info">
           <div class="bus-line-name">${escapeHtml(line.nombre)}</div>
           <div class="bus-line-meta">
-            ${line.frecuencia ? `<span>🕐 ${escapeHtml(busFrecuenciaTexto(line.frecuencia))}</span>` : ''}
+            ${line.frecuencia ? `<span>🕐 ${escapeHtml(busFrecuenciaTexto(busFrecuenciaDe(line)))}</span>` : ''}
             ${line.precio ? `<span>💶 ${escapeHtml(busPrecioTexto(line, L_))}${busLineaUrl(line) ? ` <a href="${escapeAttr(busLineaUrl(line))}" target="_blank" rel="noopener noreferrer" class="bus-line-tarifa" onclick="event.stopPropagation()">🔗</a>` : ''}</span>` : ''}
           </div>
           ${line.nota ? `<div class="bus-line-nota">📅 ${escapeHtml(localized(line.nota))}</div>` : ''}
@@ -23735,6 +23756,7 @@ function toggleBusPanel(e) {
   if (busPanelOpen) {
     refreshBusPanelTexts();
     buildBusPanel();
+    busPanelConHorario();   // las frecuencias del horario de TITSA (nota 125)
   }
 }
 function closeBusPanel() {
@@ -24071,8 +24093,64 @@ function busFrecuenciaTexto(f) {
      castellano se leia "4 departures/day". */
   if (l === 'es') return f;
   const fila = FREQ_I18N[f];
-  if (!fila) return f;
+  if (!fila) return busFrecuenciaGenerada(f, l) || f;
   return fila[l] || fila.en || f;
+}
+/* LAS FRECUENCIAS DEL HORARIO DE TITSA (nota 125, 11 de diciembre de 2026; Jerome, a la pregunta 1 de la nota 124:
+   «sí»). De las lineas de pocas salidas cuya frecuencia en datos/titsa.js es de salidas al dia («L-S, 3-11
+   salidas/día»), el robot de los horarios (tools/gtfs_horarios.py, los lunes y los jueves) escribe la frase de su
+   horario, con la regla de la nota 124, en «frecuencias» de datos/titsa-horarios.json, y el panel de guaguas ensena
+   esa dentro de las fechas del fichero: dice lo de TITSA sin tocar datos/titsa.js. Fuera de esas fechas, o sin el
+   fichero, la de datos/titsa.js, como antes. Una frase sin fila en FREQ_I18N se dice en cada idioma con la forma de
+   cada uno, la misma que comprueba tools/auditar_datos.js en las filas que hay (el polaco, «kurs», «kursy» si la
+   ultima cifra es 2, 3 o 4 y no 12-14, y si no «kursów»; el rumano, con «de» desde el 20, menos 101-119…). */
+const BUS_FRASE_SALIDAS = /^(L-V, |L-S, |S-D y festivos, )?(\d+)(?:-(\d+))? salidas?\/día$/;
+const BUS_FRASE_DIAS = {
+  'L-V, ': { en: 'Mon-Fri, ', fr: 'Lun-Ven, ', de: 'Mo-Fr, ', it: 'Lun-Ven, ', nl: 'Ma-Vr, ', zh: '周一至周五，', zht: '週一至週五，', bg: 'Пон-Пет, ', pl: 'Pn-Pt, ', ro: 'L-V, ' },
+  'L-S, ': { en: 'Mon-Sat, ', fr: 'Lun-Sam, ', de: 'Mo-Sa, ', it: 'Lun-Sab, ', nl: 'Ma-Za, ', zh: '周一至周六，', zht: '週一至週六，', bg: 'Пон-Съб, ', pl: 'Pn-Sb, ', ro: 'L-S, ' },
+  'S-D y festivos, ': { en: 'Sat-Sun & holidays, ', fr: 'Sam-Dim et jours fériés, ', de: 'Sa-So und Feiertage, ', it: 'Sab-Dom e festivi, ', nl: 'Za-Zo en feestdagen, ',
+    zh: '周六、周日及节假日，', zht: '週六、週日及節假日，', bg: 'Съб-Нед и празници, ', pl: 'Sb-Nd i święta, ', ro: 'S-D și sărbători legale, ' }
+};
+// «L-S, 3-11 salidas/día» en el idioma l, o null si no es una frase de salidas al dia o el idioma no la tiene
+function busFrecuenciaGenerada(f, l) {
+  const m = BUS_FRASE_SALIDAS.exec(String(f || ''));
+  if (!m) return null;
+  const x = m[2] + (m[3] ? '-' + m[3] : ''), n = Number(m[3] || m[2]), uno = n === 1 && !m[3];
+  const pl = uno ? 'kurs' : (n % 10 >= 2 && n % 10 <= 4 && !(n % 100 >= 12 && n % 100 <= 14) ? 'kursy' : 'kursów');
+  const c = {
+    en: x + (uno ? ' departure/day' : ' departures/day'), fr: x + (uno ? ' départ/jour' : ' départs/jour'),
+    de: x + (uno ? ' Fahrt/Tag' : ' Fahrten/Tag'), it: x + (uno ? ' corsa/giorno' : ' corse/giorno'),
+    nl: x + (uno ? ' rit/dag' : ' ritten/dag'), zh: x + '班/天', zht: x + '班/天',
+    bg: x + (uno ? ' курс/ден' : ' курса/ден'), pl: x + ' ' + pl + '/dzień',
+    ro: uno ? '1 plecare/zi' : x + (n >= 20 && !(n % 100 >= 1 && n % 100 <= 19) ? ' de' : '') + ' plecări/zi'
+  };
+  if (!c[l]) return null;
+  return ((m[1] && BUS_FRASE_DIAS[m[1]][l]) || '') + c[l];
+}
+/* La frecuencia que ensena el panel: la del horario de TITSA, si el fichero ha llegado, hoy esta en sus fechas y
+   trae la frase de esa linea; si no, la de datos/titsa.js. */
+function busFrecuenciaDe(line) {
+  const f = line && line.frecuencia;
+  const h = TITSA_HORARIOS;
+  if (!h || !f || !BUS_FRASE_SALIDAS.test(f) || !h.frecuencias || typeof h.frecuencias !== 'object') return f;
+  const x = h.frecuencias[line.id];
+  if (typeof x !== 'string' || !BUS_FRASE_SALIDAS.test(x) || !horariosHoy()) return f;
+  return x;
+}
+/* El panel se pinta con lo que hay; si el fichero aun no ha llegado, se pide al abrirlo y, cuando llega, se vuelve a
+   pintar si alguna frecuencia cambia (con el desplazamiento de la lista donde estaba). Sin el, el panel sigue igual. */
+let _busPanelHorario = false;
+function busPanelConHorario() {
+  if (TITSA_HORARIOS || _busPanelHorario) return;
+  _busPanelHorario = true;
+  horariosCargar().then(h => {
+    _busPanelHorario = false;
+    if (!h || !busPanelOpen || !TITSA_LINES.some(l => busFrecuenciaDe(l) !== l.frecuencia)) return;
+    const list = document.getElementById('bus-lines-list');
+    const y = list ? list.scrollTop : 0;
+    buildBusPanel();
+    if (list) list.scrollTop = y;
+  });
 }
 
 function busPrecioTexto(line, L_) {

@@ -2893,6 +2893,18 @@ const TITSA_LINES = [
     servicio:{ desde:"05:35", hasta:"23:40" },
     paradas:["5090","4097","4096","4101","4094","4093","4092","4091","4157","4158","4051","4974","4009","4974","4051","4004","5039","4002","4008","4039","2582","2692","2625","1370","2393","1372","1373","1374","1280","2521","9413","9181"],
     terminales:["5090","9181"],
+    /* Nota 124: donde no recoge o no deja, de la web de TITSA (el GTFS no lo trae). sentido: 1, el del recorrido;
+       -1, al reves. desde y hasta: indices de «paradas», en el orden en que pasa, los dos incluidos; claves:
+       las de esas dos paradas, para ver que siguen ahi. Lo usa busNoPara, en index.html. Nota 125: las de las
+       106 lineas que faltaban por leer. */
+    restricciones:[
+      { sentido:-1, no:"subir", desde:8, hasta:7, claves:["4157","4091"],
+        fuente:"titsa.com, línea 102 (leída el 11-12-2026), notas de laborables: «En la bajada de Las Arenas desde San Nicolás en sentido Puerto Cruz, la línea no para para recoger a pasajeros/as salvo que haga parada para dejar a viajeros/as.»",
+        lectura:"San Nicolás y Las Arenas, las dos; la web lo dice de los laborables, y la app, todos los días (se quita de más)" },
+      { sentido:1, no:"bajar", desde:7, hasta:8, claves:["4091","4157"],
+        fuente:"titsa.com, línea 102 (leída el 11-12-2026), notas de laborables: «En la subida de Las Arenas hasta Sn Nicolás, en sentido Santa Cruz, no para para dejar a pasajeros/as salvo que se haga parada para recoger.»",
+        lectura:"Las Arenas y San Nicolás, las dos; la web lo dice de los laborables, y la app, todos los días (se quita de más)" },
+    ],
     via:[[28.4134,-16.55479],[28.41347,-16.55411],[28.41447,-16.5524],[28.41497,-16.55257],[28.4137,-16.55588],[28.41348,-16.55597],[28.41229,-16.554],[28.41254,-16.55262],[28.41228,-16.55127],[28.41067,-16.55174],[28.40899,-16.55319],[28.40812,-16.55343],[28.4079,-16.55333],[28.40762,-16.55205],[28.40724,-16.55129],[28.40761,-16.54954],[28.40694,-16.54768],[28.40671,-16.54743],[28.4058,-16.54753],[28.40539,-16.54846],[28.40166,-16.54988],[28.40008,-16.55156],[28.39975,-16.55145],[28.39925,-16.54877],[28.39813,-16.54721],[28.3977,-16.547],[28.39791,-16.54435],[28.39743,-16.54035],[28.3977,-16.53937],[28.39734,-16.53925],[28.39682,-16.5398],[28.39622,-16.5397],[28.39556,-16.54045],[28.39532,-16.54037],[28.39623,-16.53957],[28.39613,-16.53918],[28.39639,-16.53863],[28.39666,-16.53669],[28.39772,-16.53384],[28.39777,-16.52877],[28.39744,-16.5288],[28.39686,-16.52953],[28.39663,-16.52935],[28.39727,-16.52872],[28.3976,-16.52777],[28.3981,-16.52248],[28.39792,-16.52153],[28.39788,-16.51851],[28.39771,-16.51824],[28.39745,-16.51825],[28.39659,-16.51921],[28.39581,-16.51975],[28.39533,-16.51973],[28.39466,-16.52009],[28.3938,-16.52017],[28.39354,-16.52003],[28.39357,-16.51982],[28.39389,-16.51938],[28.39444,-16.51915],[28.39541,-16.51955],[28.39606,-16.51947],[28.39691,-16.5188],[28.39749,-16.51799],[28.39776,-16.5179],[28.39793,-16.51816],[28.39807,-16.52114],[28.39836,-16.52192],[28.39866,-16.52196],[28.40057,-16.51996],[28.40387,-16.514],[28.40573,-16.51183],[28.40717,-16.51075],[28.40865,-16.51002],[28.4114,-16.50944],[28.41264,-16.50893],[28.41677,-16.50609],[28.42467,-16.49909],[28.42574,-16.49763],[28.42628,-16.4964],[28.42711,-16.49156],[28.42812,-16.48906],[28.42923,-16.48736],[28.43174,-16.48475],[28.43263,-16.48355],[28.43726,-16.475],[28.43797,-16.47344],[28.4383,-16.47216],[28.43868,-16.47195],[28.43893,-16.47094],[28.43953,-16.47063],[28.44089,-16.46857],[28.44189,-16.46753],[28.45313,-16.45871],[28.45453,-16.45741],[28.45538,-16.4563],[28.45846,-16.45074],[28.45913,-16.44914],[28.45993,-16.44798],[28.46354,-16.44143],[28.4644,-16.4395],[28.46432,-16.4386],[28.46497,-16.43791],[28.46604,-16.43509],[28.46715,-16.434],[28.46962,-16.43347],[28.47025,-16.4331],[28.47098,-16.43235],[28.4724,-16.43011],[28.47274,-16.42866],[28.47219,-16.42419],[28.47227,-16.42282],[28.47253,-16.42169],[28.47474,-16.41623],[28.47572,-16.41317],[28.47603,-16.40642],[28.47635,-16.40465],[28.47694,-16.40331],[28.48264,-16.39386],[28.48792,-16.38246],[28.48987,-16.37861],[28.49061,-16.37642],[28.49121,-16.37372],[28.49147,-16.36921],[28.49081,-16.3577],[28.48937,-16.35103],[28.48914,-16.34885],[28.48962,-16.33489],[28.48793,-16.32832],[28.48672,-16.3247],[28.48357,-16.32127],[28.4812,-16.31893],[28.48047,-16.31851],[28.48045,-16.31816],[28.48082,-16.31787],[28.48073,-16.31695],[28.4805,-16.31676],[28.47995,-16.31697],[28.48025,-16.31727],[28.48044,-16.31689],[28.48025,-16.31743],[28.48062,-16.3179],[28.48084,-16.31788],[28.48028,-16.31316],[28.47722,-16.31299],[28.47694,-16.3134],[28.47646,-16.31341],[28.47592,-16.3141],[28.47596,-16.31441],[28.47645,-16.31503],[28.4768,-16.31486],[28.47673,-16.31446],[28.47403,-16.31193],[28.47359,-16.31185],[28.47342,-16.31134],[28.4715,-16.30918],[28.45473,-16.29211],[28.45304,-16.29118],[28.44945,-16.29146],[28.44817,-16.2913],[28.44719,-16.2907],[28.44655,-16.28987],[28.44634,-16.28868],[28.44638,-16.28765],[28.44812,-16.28239],[28.44925,-16.27983],[28.45207,-16.2745],[28.45276,-16.27275],[28.45328,-16.27258],[28.45356,-16.27151],[28.45512,-16.26947],[28.45671,-16.26629],[28.45718,-16.26426],[28.45712,-16.26084],[28.45904,-16.25313]]
   },
   /* La 107 estaba aqui: Puerto de la Cruz — Los Gigantes, por Los
@@ -2914,6 +2926,18 @@ const TITSA_LINES = [
     servicio:{ desde:"05:30", hasta:"20:55" },
     paradas:["7142","7944","7140","7177","7178","7136","8185","7571","7134","7133","7132","7184","7130","7129","7187","7127","7189","7190","7191","7123","7122","7121","7195","7196","7118","7117","7199","1125","1104","2356","1782","1784","9413","9181"],
     terminales:["7142","9181"],
+    /* Nota 124: donde no recoge o no deja, de la web de TITSA (el GTFS no lo trae). sentido: 1, el del recorrido;
+       -1, al reves. desde y hasta: indices de «paradas», en el orden en que pasa, los dos incluidos; claves:
+       las de esas dos paradas, para ver que siguen ahi. Lo usa busNoPara, en index.html. Nota 125: las de las
+       106 lineas que faltaban por leer. */
+    restricciones:[
+      { sentido:1, no:"subir", desde:24, hasta:33, claves:["7118","9181"],
+        fuente:"titsa.com, línea 111 (leída el 11-12-2026): «En sentido Santa Cruz: en las paradas entre Caletillas y el Intercambiador NO recogerá viajeros/as salvo que pare para dejar a alguien.»",
+        lectura:"de Caletillas al Intercambiador, los dos" },
+      { sentido:-1, no:"bajar", desde:33, hasta:24, claves:["9181","7118"],
+        fuente:"titsa.com, línea 111 (leída el 11-12-2026): «En sentido sur: desde El Intercambiador de Santa Cruz hasta la parada de Las Caletillas (incluida), NO dejará a pasajeros/as salvo que se haga parada para recoger (excepto en el viaje de las 05.25 horas).»",
+        lectura:"el viaje de las 05:25 tampoco (la app no sabe de viajes en las líneas de frecuencia: se quita de más)" },
+    ],
     /* Trazado real de la carretera. Fuente: shapes.txt del GTFS oficial de
        TITSA (13-ago-2026), shape 135. Simplificado con Douglas-Peucker a
        12 m: 229 puntos de 1210, 83.0 km. La distancia media de sus paradas a
@@ -2939,6 +2963,18 @@ const TITSA_LINES = [
     servicio:{ desde:"06:25", hasta:"21:40" },
     paradas:["5090","4042","4043","4044","2521","9413","9181"],
     terminales:["5090","9181"],
+    /* Nota 124: donde no recoge o no deja, de la web de TITSA (el GTFS no lo trae). sentido: 1, el del recorrido;
+       -1, al reves. desde y hasta: indices de «paradas», en el orden en que pasa, los dos incluidos; claves:
+       las de esas dos paradas, para ver que siguen ahi. Lo usa busNoPara, en index.html. Nota 125: las de las
+       106 lineas que faltaban por leer. */
+    restricciones:[
+      { sentido:-1, no:"subir", desde:3, hasta:1, claves:["4044","4042"],
+        fuente:"titsa.com, línea 103 (leída el 11-12-2026), notas de laborables: «En la bajada de El Botánico sentido Puerto Cruz, la línea no para para recoger a pasajeros/as salvo que haga parada para dejar a viajeros/as.»",
+        lectura:"las tres paradas del Botánico del recorrido (La Paz, Tucán y El Risco); la web lo dice de los laborables, y la app, todos los días (se quita de más)" },
+      { sentido:1, no:"bajar", desde:1, hasta:3, claves:["4042","4044"],
+        fuente:"titsa.com, línea 103 (leída el 11-12-2026), notas de laborables y de sábados, domingos y festivos: «En la subida del Botánico, en sentido Santa Cruz / La Laguna no para para dejar a pasajeros/as salvo que se haga parada para recoger.»",
+        lectura:"las tres paradas del Botánico del recorrido (El Risco, Tucán y La Paz)" },
+    ],
     /* Trazado real de la carretera. Fuente: shapes.txt del GTFS oficial de
        TITSA (13-ago-2026), shape 110. Simplificado con Douglas-Peucker a
        12 m: 104 puntos de 535, 38.1 km. La distancia media de sus paradas a
@@ -2951,6 +2987,15 @@ const TITSA_LINES = [
     servicio:{ desde:"05:40", hasta:"22:10" },
     paradas:["4358","4357","4356","4355","4354","4353","4352","4351","4366","4348","4342","4374","4969","4338","4162","5026","4157","4158","4051","4974","4009","4974","4051","2582","2692","2625","1370","2393","1372","1373","1374","1280","2521","9413","2418"],
     terminales:["4358","2418"],
+    /* Nota 124: donde no recoge o no deja, de la web de TITSA (el GTFS no lo trae). sentido: 1, el del recorrido;
+       -1, al reves. desde y hasta: indices de «paradas», en el orden en que pasa, los dos incluidos; claves:
+       las de esas dos paradas, para ver que siguen ahi. Lo usa busNoPara, en index.html. Nota 125: las de las
+       106 lineas que faltaban por leer. */
+    restricciones:[
+      { sentido:1, no:"subir", desde:25, hasta:34, claves:["2625","2418"],
+        fuente:"titsa.com, línea 108 (la copia guardada del 26-10-2026: la de hoy no se pudo leer), nota (6) de laborables: «Los días LABORABLES, a partir del Intercambiador de La Laguna no se realizan las paradas para recoger, salvo que algún viajero solicite bajar.»",
+        lectura:"la (6) va en las salidas de Icod y de Enlace Realejos, y en los pasos por la estación de La Orotava: las que van a Santa Cruz; del Intercambiador de La Laguna al de Santa Cruz, los dos; la web lo dice de los laborables, y la app, todos los días (se quita de más)" },
+    ],
     /* Trazado real de la carretera. Fuente: shapes.txt del GTFS oficial de
        TITSA (13-ago-2026), shape 2994. Simplificado con Douglas-Peucker a
        12 m: 243 puntos de 1307, 59.4 km. La distancia media de sus paradas a
@@ -3052,6 +3097,15 @@ const TITSA_LINES = [
     servicio:{ desde:"05:30", hasta:"21:40" },
     paradas:["7142","7944","8033","7147","7146","7145","7175","8184","7177","7178","7136","8185","8326","7571"],
     terminales:["7142","7571"],
+    /* Nota 124: donde no recoge o no deja, de la web de TITSA (el GTFS no lo trae). sentido: 1, el del recorrido;
+       -1, al reves. desde y hasta: indices de «paradas», en el orden en que pasa, los dos incluidos; claves:
+       las de esas dos paradas, para ver que siguen ahi. Lo usa busNoPara, en index.html. Nota 125: las de las
+       106 lineas que faltaban por leer. */
+    restricciones:[
+      { sentido:-1, no:"subir", desde:12, hasta:1, claves:["8326","7944"],
+        fuente:"titsa.com, línea 040 (leída el 11-12-2026): «Sentido Costa Adeje, no hace las paradas intermedias para recoger,salvo en el caso de bajarse pasajeros»",
+        lectura:"las del recorrido entre el aeropuerto y la estación de Costa Adeje, de «Aeropuerto Sur Salidas» a «Magma»" },
+    ],
     /* Trazado real de la carretera. Fuente: shapes.txt del GTFS oficial de
        TITSA (13-ago-2026), shape 1933. Simplificado con Douglas-Peucker a
        12 m: 72 puntos de 461, 21.3 km. La distancia media de sus paradas a
@@ -3598,6 +3652,18 @@ const TITSA_LINES = [
     servicio:{ desde:"06:30", hasta:"21:45" },
     paradas:["5090","4042","4043","4044","4045","4046","4048","5093","4004","5039","4002","4008","4039","4537"],
     terminales:["5090","4537"],
+    /* Nota 124: donde no recoge o no deja, de la web de TITSA (el GTFS no lo trae). sentido: 1, el del recorrido;
+       -1, al reves. desde y hasta: indices de «paradas», en el orden en que pasa, los dos incluidos; claves:
+       las de esas dos paradas, para ver que siguen ahi. Lo usa busNoPara, en index.html. Nota 125: las de las
+       106 lineas que faltaban por leer. */
+    restricciones:[
+      { sentido:1, no:"bajar", desde:0, hasta:7, claves:["5090","5093"],
+        fuente:"titsa.com, línea 030 (la copia guardada del 26-10-2026: la de hoy no se pudo leer): «Entre la ESTACIÓN PUERTO CRUZ y el ENLACE OROTAVA (parada 5093), no parará para dejar , salvo que se haga parada para recoger.»",
+        lectura:"la web no dice el sentido: el de la frase, hacia el aeropuerto (como la 343); la estación y el enlace, los dos" },
+      { sentido:-1, no:"subir", desde:7, hasta:0, claves:["5093","5090"],
+        fuente:"titsa.com, línea 030 (la copia guardada del 26-10-2026: la de hoy no se pudo leer): «Entre el ENLACE OROTAVA (parada 5093) y la ESTACIÓN PUERTO CRUZ , no parará para recoger , salvo que se haga parada para dejar.»",
+        lectura:"la web no dice el sentido: el de la frase, hacia el Puerto (como la 343); el enlace y la estación, los dos" },
+    ],
     /* Trazado real de la carretera. Fuente: shapes.txt del GTFS oficial de
        TITSA (13-ago-2026), shape 1931. Simplificado con Douglas-Peucker a
        12 m: 110 puntos de 857, 30.0 km. La distancia media de sus paradas a
@@ -3614,6 +3680,15 @@ const TITSA_LINES = [
     servicio:{ desde:"06:00", hasta:"22:00" },
     paradas:["4537","2625","1370","2393","1372","1373","1374","1280","2521","9413","2418"],
     terminales:["4537","2418"],
+    /* Nota 124: donde no recoge o no deja, de la web de TITSA (el GTFS no lo trae). sentido: 1, el del recorrido;
+       -1, al reves. desde y hasta: indices de «paradas», en el orden en que pasa, los dos incluidos; claves:
+       las de esas dos paradas, para ver que siguen ahi. Lo usa busNoPara, en index.html. Nota 125: las de las
+       106 lineas que faltaban por leer. */
+    restricciones:[
+      { sentido:1, no:"subir", desde:1, hasta:1, claves:["2625","2625"],
+        fuente:"titsa.com, línea 020 (la copia guardada del 26-10-2026: la de hoy no se pudo leer), fila «Vuelta» del recorrido: «Aeropuerto Norte - Intercambiador La Laguna (sólo para dejar parada exterior)»",
+        lectura:"la vuelta es del aeropuerto a Santa Cruz: en La Laguna solo deja" },
+    ],
     /* Trazado real de la carretera. Fuente: shapes.txt del GTFS oficial de
        TITSA (13-ago-2026), shape 1948. Simplificado con Douglas-Peucker a
        12 m: 57 puntos de 356, 13.3 km. La distancia media de sus paradas a
@@ -4674,6 +4749,15 @@ const TITSA_LINES = [
     servicio:{ desde:"06:15", hasta:"20:15" },
     paradas:["7142","7151","8175","7449","7722","7450","7451","7453","7454","7455","7452","7456","8089","7459","7460","7461","7463","7464","7465","7466","7467","7468","7469","7470","8357","7471","7472","7473","7474","7475","7494","7477","7478","7479","7480","7481","7482","7483","7484","7485","4682","4681","4680","4679","4678","4677","4675","4674","4673","4693","4694","4670","4669","4668","4667","4666","4665","4664","4663","4662","4704","4660","4659","4658","4657","4656","4655","4654","4712","4652","4651","4650","4649","4648","4647","4646","4645","4644","4643","4432","4358"],
     terminales:["7142","4358"],
+    /* Nota 124: donde no recoge o no deja, de la web de TITSA (el GTFS no lo trae). sentido: 1, el del recorrido;
+       -1, al reves. desde y hasta: indices de «paradas», en el orden en que pasa, los dos incluidos; claves:
+       las de esas dos paradas, para ver que siguen ahi. Lo usa busNoPara, en index.html. Nota 125: las de las
+       106 lineas que faltaban por leer. */
+    restricciones:[
+      { sentido:-1, no:"subir", desde:6, hasta:0, claves:["7451","7142"],
+        fuente:"titsa.com, línea 460 (la copia guardada del 26-10-2026: la de hoy no se pudo leer): «NOTA: Sentido Costa Adeje a partir de la parada 7513 (Fañabé -Policía de Adeje) no realiza parada para recoger, salvo que algún viajero solicite bajar»",
+        lectura:"7513 es la «Fañabe - Policía Adeje» del otro sentido, a unos 100 m de la 7451 del recorrido" },
+    ],
     /* Trazado real de la carretera. Fuente: shapes.txt del GTFS oficial de
        TITSA (13-ago-2026), shape 1419. Simplificado con Douglas-Peucker a
        12 m: 469 puntos de 3385, 61.7 km. La distancia media de sus paradas a
@@ -4792,6 +4876,22 @@ const TITSA_LINES = [
     servicio:{ desde:"05:10", hasta:"23:05" },
     paradas:["9181","7118","7134","8185","8326","7571"],
     terminales:["9181","7571"],
+    /* Nota 124: donde no recoge o no deja, de la web de TITSA (el GTFS no lo trae). sentido: 1, el del recorrido;
+       -1, al reves. desde y hasta: indices de «paradas», en el orden en que pasa, los dos incluidos; claves:
+       las de esas dos paradas, para ver que siguen ahi. Lo usa busNoPara, en index.html. Nota 125: las de las
+       106 lineas que faltaban por leer. */
+    restricciones:[
+      { sentido:1, no:"bajar", desde:1, hasta:1, claves:["7118","7118"],
+        fuente:"titsa.com, línea 010 (leída el 11-12-2026): «En sentido sur: solo se para en Caletillas para recoger a pasajeros/as. Por favor no uses esta línea si quieres bajarte en esa parada.»" },
+      { sentido:-1, no:"subir", desde:1, hasta:1, claves:["7118","7118"],
+        fuente:"titsa.com, línea 010 (leída el 11-12-2026): «En sentido Santa Cruz: solo se para en Caletillas para dejar a pasajeros/as y solo en ese caso, puede recoger. Por favor no uses esta línea si quieres subirte en esta parada.»" },
+      { sentido:1, no:"bajar", desde:5, hasta:5, claves:["7571","7571"],
+        fuente:"titsa.com, línea 010 (leída el 11-12-2026): «Realiza ambas paradas en Aeropuerto Sur.» … «Parada Nº7571 – AEROPUERTO TENERIFE SUR para recoger.»",
+        lectura:"hacia el aeropuerto se baja en la 8326 (Salidas)" },
+      { sentido:-1, no:"subir", desde:4, hasta:4, claves:["8326","8326"],
+        fuente:"titsa.com, línea 010 (leída el 11-12-2026): «Parada Nº8326 – AEROPUERTO SUR SALIDAS para dejar pasajeros»",
+        lectura:"hacia Santa Cruz se sube en la 7571 (en el GTFS, los viajes hacia Santa Cruz no pasan por la 8326)" },
+    ],
     /* Trazado real de la carretera. Fuente: shapes.txt del GTFS oficial de
        TITSA (13-ago-2026), shape 2641. Simplificado con Douglas-Peucker a
        12 m: 113 puntos de 237, 61.6 km. La distancia media de sus paradas a
@@ -5005,6 +5105,27 @@ const TITSA_LINES = [
     servicio:{ desde:"06:15", hasta:"21:30" },
     paradas:["9181","9385","9386","9387","1279","1280","1281","1282","2393","2625","2549","4048","4046","4150","4151","4044","4043","4042","5090"],
     terminales:["9181","5090"],
+    /* Nota 124: donde no recoge o no deja, de la web de TITSA (el GTFS no lo trae). sentido: 1, el del recorrido;
+       -1, al reves. desde y hasta: indices de «paradas», en el orden en que pasa, los dos incluidos; claves:
+       las de esas dos paradas, para ver que siguen ahi. Lo usa busNoPara, en index.html. Nota 125: las de las
+       106 lineas que faltaban por leer. */
+    restricciones:[
+      { sentido:1, no:"bajar", desde:0, hasta:9, claves:["9181","2625"],
+        fuente:"titsa.com, línea 100 (la copia guardada del 08-10-2026: la de hoy no se pudo leer), notas generales: «Sentido Puerto Cruz, entre Intercambiador de Santa Cruz e Intercambiador de La Laguna, solo realiza paradas para recoger.»",
+        lectura:"del Intercambiador de Santa Cruz al de La Laguna, los dos" },
+      { sentido:1, no:"subir", desde:11, hasta:17, claves:["4048","4042"],
+        fuente:"titsa.com, línea 100 (la copia guardada del 08-10-2026: la de hoy no se pudo leer), notas de laborables: «En la bajada de El Botánico sentido Puerto Cruz, la línea no para para recoger a pasajeros/as salvo que haga parada para dejar a viajeros/as.»",
+        lectura:"de El Canario a El Risco; la web lo dice de los laborables, y la app, todos los días (se quita de más)" },
+      { sentido:-1, no:"subir", desde:9, hasta:0, claves:["2625","9181"],
+        fuente:"titsa.com, línea 100 (la copia guardada del 08-10-2026: la de hoy no se pudo leer), notas de laborables: «En los viajes que pasan por Intercambiador de La Laguna en sentido Santa Cruz, no parará para recoger a pasajeros/as salvo que se haga parada para dejar viajeros/as.» … «En sentido Santa Cruz, entre las paradas de Campus de Guajara e Intercambiador SC no para para recoger, salvo que se haga parada para dejar viajeros.»",
+        lectura:"del Intercambiador de La Laguna al de Santa Cruz, los dos; la web lo dice de los laborables, y la app, todos los días (se quita de más)" },
+      { sentido:-1, no:"bajar", desde:17, hasta:11, claves:["4042","4048"],
+        fuente:"titsa.com, línea 100 (la copia guardada del 08-10-2026: la de hoy no se pudo leer), notas de laborables y de sábados, domingos y festivos: «En la subida del Botánico, en sentido Santa Cruz, no para para dejar a pasajeros/as salvo que se haga parada para recoger.»",
+        lectura:"de El Risco a El Canario" },
+      { sentido:-1, no:"bajar", desde:3, hasta:1, claves:["9387","9385"],
+        fuente:"titsa.com, línea 100 (la copia guardada del 08-10-2026: la de hoy no se pudo leer), notas de laborables: «En la franja en la que circula por la Avenida Tres de Mayo solo realizará paradas para recoger a pasajeros/as.» … «Por favor no uses esta línea si quieres bajarte en Tres de Mayo.»",
+        lectura:"la web no dice el sentido; hacia Santa Cruz la guagua no pasa por Tres de Mayo (en el GTFS va por Fray Luis de Granada y Meridiano): las tres paradas de esa avenida en el recorrido; la web lo dice de los laborables, y la app, todos los días (se quita de más)" },
+    ],
     /* Trazado real de la carretera. Fuente: shapes.txt del GTFS oficial de
        TITSA (13-ago-2026), shape 3093. Simplificado con Douglas-Peucker a
        12 m: 105 puntos de 450, 37.6 km. La distancia media de sus paradas a
