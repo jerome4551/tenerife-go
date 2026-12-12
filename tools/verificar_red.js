@@ -1,5 +1,6 @@
 #!/usr/bin/env node
-/* Los 7 controles de la seccion 6 del documento de reconstruccion (y el 8; el 9, de la nota 124; el 10, de la 127; y el 11, de la 128).
+/* Los 7 controles de la seccion 6 del documento de reconstruccion (y el 8; el 9, de la nota 124; el 10, de la 127; el 11, de la 128;
+ * y el 12 y el 13, de la 131).
  * Se lanza tras cada fase. Sale con codigo 1 si falla alguno.
  *
  *     node tools/verificar_red.js
@@ -380,6 +381,92 @@ for (const l of LINES) {
 }
 ok('11 · los dos sentidos', malV.length === 0,
    malV.length ? malV.slice(0, 4).join(' | ') : conVV + ' lineas con viaVuelta (' + tramosVV + ' tramos), ' + conMV + ' con minutosVuelta y ' + conTiempos + ' listas de tiempos, bien formados');
+
+/* 12 · los nombres de las lineas (nota 131, 12 de diciembre de 2026; Jerome, a la pregunta 1 de la nota 128: «si», y a
+   la de las cinco mas: «Sí, las 5»): las quince cuyo nombre decia sitios por los que no pasan llevan el del GTFS de TITSA
+   (route_long_name), con las tildes del castellano, los sitios separados por « — » y lo que no es un sitio entre
+   parentesis, como lo escribe la web de TITSA; las circulares del Intercambiador, «Circular Intercambiador — …», como la
+   228 y la 920. Y ninguna linea sin nombre ni dos con el mismo: la 110 y la 111 tienen el mismo en el GTFS. */
+const NOMBRES_131 = {
+  '032': 'Güímar — Las Eras — La Sombrera',
+  '103': 'La Laguna — Puerto de la Cruz (directa por El Botánico)',
+  '111': 'Santa Cruz — Costa Adeje',
+  '114': 'Santa Cruz — Enlace Güímar — San Isidro',
+  '121': 'Güímar — Arafo — Polígono de Güímar — Candelaria',
+  '127': 'Güímar — Candelaria (por TF-28)',
+  '233': 'Intercambiador Santa Cruz — El Cardonal — Finca España',
+  '903': 'Muelle Norte — Ramblas — García Escámez — Moraditas (parte baja)',
+  '911': 'Muelle Norte — Ramblas — Barrio de La Salud — Juan XXIII',
+  '914': 'Circular Intercambiador — Plaza Weyler — Calle El Pilar — Plaza de España',
+  '916': 'Intercambiador — María Jiménez — Los Valles',
+  '921': 'Circular Intercambiador — Avenida Reyes Católicos',
+  '923': 'Muelle Norte — Ramblas — Moraditas (parte baja)',
+  '933': 'Taco — Barranco Grande — Cruce Santa María — El Tablero',
+  '939': 'Taco — El Sobradillo — Llano del Moro',
+};
+const malN = [];
+for (const [num, nombre] of Object.entries(NOMBRES_131)) {
+  const ls = LINES.filter(l => l.numero === num);
+  if (ls.length !== 1) malN.push('la ' + num + ' sale ' + ls.length + ' veces');
+  else if (ls[0].nombre !== nombre) malN.push('la ' + num + ' se llama «' + ls[0].nombre + '»');
+}
+const sinNombre = LINES.filter(l => typeof l.nombre !== 'string' || !l.nombre.trim());
+if (sinNombre.length) malN.push('sin nombre: ' + sinNombre.map(l => l.id).join(', '));
+const porNombre = {};
+for (const l of LINES) (porNombre[l.nombre] = porNombre[l.nombre] || []).push(l.numero);
+for (const [n, nums] of Object.entries(porNombre)) if (nums.length > 1) malN.push('«' + n + '» es el nombre de ' + nums.join(' y '));
+ok('12 · los nombres de las lineas', malN.length === 0,
+   malN.length ? malN.slice(0, 4).join(' | ') : Object.keys(NOMBRES_131).length + ' con el nombre del GTFS de TITSA; las ' + LINES.length + ', con nombre y sin repetirlo');
+
+/* 13 · las guaguas de la ficha del Parque Maritimo César Manrique (nota 131): en los once idiomas, las lineas que dice
+   son las de la 102, la 103 y la 110 que pasan, en la app, a menos de 600 m de la ficha (la parada mas cercana de las
+   tres que pasan por aqui es Meridiano, a 503 m). La 103 va de La Laguna al Puerto de la Cruz en el horario completo
+   del GTFS del 8-12-2026 (del 8 al 21) y la plantilla de despues la lleva a Santa Cruz: si un horario completo la
+   vuelve a traer, al rehacer su recorrido este control pide que la ficha la diga otra vez. */
+const malF = [];
+let detF = '';
+{
+  const ID = 'parque-cesar-manrique', CERCA_M = 600, CANDIDATAS = ['102', '103', '110'];
+  const FRASE = { es: ['Bus líneas ', '.'], en: ['Bus lines ', '.'], fr: ['Bus ', '.'], de: ['Bus ', '.'], it: ['Autobus linee ', '.'],
+                  nl: ['Buslijnen ', '.'], pl: ['Autobusy ', '.'], ro: ['Autobuzele ', '.'], bg: ['Автобуси ', '.'],
+                  zh: ['巴士', '路。'], zht: ['巴士', '路。'] };
+  const m = html.match(new RegExp('\\{ id:"' + ID + '"[^\\n]*?lat:(-?[\\d.]+), lng:(-?[\\d.]+)[^\\n]*\\n\\s*desc:\\{ es:"((?:[^"\\\\]|\\\\.)*)"'));
+  if (!m) malF.push('index.html: la ficha ' + ID + ' no esta como se espera');
+  else {
+    const punto = [+m[1], +m[2]];
+    const cerca = {};
+    for (const num of CANDIDATAS) {
+      const l = LINES.find(x => x.numero === num);
+      let d = Infinity;
+      for (const p of (l && l.paradas) || []) {
+        const c = typeof p === 'string' ? CAT && CAT[p] : p;
+        const q = c && (c.la != null ? [c.la, c.lo] : [c.lat, c.lng]);
+        if (q && Number.isFinite(q[0])) d = Math.min(d, metros(punto, q));
+      }
+      cerca[num] = d;
+    }
+    const deben = CANDIDATAS.filter(n => cerca[n] <= CERCA_M);
+    detF = deben.map(n => 'la ' + n + ' a ' + Math.round(cerca[n]) + ' m').join(', ') + '; '
+      + CANDIDATAS.filter(n => cerca[n] > CERCA_M).map(n => 'la ' + n + ' a ' + (Number.isFinite(cerca[n]) ? Math.round(cerca[n]) + ' m' : 'ninguna parada')).join(', ');
+    const esc = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    for (const [L, [pre, fin]] of Object.entries(FRASE)) {
+      let texto = null;
+      if (L === 'es') { try { texto = JSON.parse('"' + m[3] + '"'); } catch (e) { texto = m[3]; } }
+      else {
+        try { texto = (JSON.parse(fs.readFileSync(path.join(RAIZ, 'idiomas', L + '.json'), 'utf8'))[ID] || {}).desc; } catch (e) { texto = null; }
+      }
+      if (typeof texto !== 'string') { malF.push(L + ': sin la ficha'); continue; }
+      const re = new RegExp(esc(pre) + '(\\d+(?:(?:, |、| [^\\s\\d.,]+ )\\d+)*)' + esc(fin), 'g');
+      const hay = [...texto.matchAll(re)];
+      if (hay.length !== 1) { malF.push(L + ': la frase de las guaguas sale ' + hay.length + ' veces'); continue; }
+      const dice = hay[0][1].match(/\d+/g);
+      const igual = dice.length === deben.length && deben.every(n => dice.includes(n)) && new Set(dice).size === dice.length;
+      if (!igual) malF.push(L + ': dice ' + dice.join(', ') + ' y pasan cerca ' + (deben.join(', ') || 'ninguna'));
+    }
+  }
+}
+ok('13 · las guaguas de la ficha del Parque Maritimo', malF.length === 0,
+   malF.length ? malF.slice(0, 4).join(' | ') : 'en los once idiomas: ' + detF);
 
 // resumen
 console.log('\n  lineas %d · paradas %d%s',

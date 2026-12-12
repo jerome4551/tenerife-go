@@ -186,6 +186,16 @@ TITSA más L1 y L2 del tranvía. Ese número **no se escribe en ninguna parte**:
 subtítulo del panel lleva `{n}` en los once idiomas y el render lo sustituye por
 `TITSA_LINES.length`.
 
+Cada línea lleva su `nombre`: los sitios por los que pasa, separados por « — ».
+Desde el 12 de diciembre de 2026 (nota 131), quince que decían sitios por los que
+no pasan (la 111, «Santa Cruz — Los Cristianos (Autopista)», acaba en Costa Adeje;
+la 103 va de La Laguna, no de Santa Cruz, al Puerto de la Cruz) llevan el del GTFS
+de TITSA (`route_long_name`), con las tildes del castellano y como lo escribe la
+web de TITSA. `tools/verificar_red.js` comprueba esos quince, que ninguna línea se
+quede sin nombre ni dos tengan el mismo (control 12), y que la ficha del Parque
+Marítimo César Manrique diga, en los once idiomas, las guaguas que pasan a menos
+de 600 m (control 13).
+
 **Las paradas no se guardan en la línea.** `TITSA_PARADAS` es un catálogo de
 2.516 marquesinas físicas, con los `stop_id` del GTFS agrupados por par
 ida/vuelta en el campo `s`. Cada línea guarda `paradas` como lista de claves y
