@@ -346,7 +346,9 @@ brújula» pone la Luna, el Sol, un planeta o la estrella más brillante en el
 círculo y, al tocar «Ya», mide cuánto se desvía y la corrige; en iOS el chip
 de los sensores lleva además la precisión que da el sistema (±N°). Si aun
 así no cuadra se arrastra el cielo hasta que encaje. Nada de la cámara ni de
-los sensores sale del móvil (política de privacidad, 2).
+los sensores sale del móvil (política de privacidad, 2). La comprobación
+elige solo entre lo que la carta pinta en ese momento: en el crepúsculo, lo
+que ya se ve.
 
 **Tu noche guiada.** Arriba de «Esta noche», las paradas de la noche
 calculadas de lo que está en el cielo a esa hora (ahora, si ya es de noche;
@@ -355,7 +357,10 @@ planetas más brillantes, tres estrellas con nombre, lo mejor a simple
 vista, la Vía Láctea si no hay Luna, el primer paso de satélite y la lluvia
 de estrellas activa; cada una con dónde está, qué es y «Llévame», que abre
 «Apunta al cielo» con la flecha puesta en ella. Es la respuesta a «los
-principiantes no saben dónde mirar», la queja que las reseñas repiten.
+principiantes no saben dónde mirar», la queja que las reseñas repiten. Los
+planetas, las estrellas, lo mejor a simple vista y la Vía Láctea salen solo si
+la carta los pinta a esa hora: en el crepúsculo, ni el cielo profundo ni lo que
+aún no se ve.
 
 **Y en voz alta.** «Leer en voz alta» lee la noche guiada parada a parada
 con las voces del propio móvil, las mismas de la audioguía de los lugares
@@ -515,9 +520,12 @@ en `index.html`. Lo que dicen
 de leyes, certificaciones y sitios lleva encima su fuente.
 `tools/auditar_cielo.js` comprueba los textos contra el código y el catálogo,
 abre las cinco pestañas en los once idiomas, coteja los cálculos con el IMCCE,
-la IMO y otros, y abre el panel con el servidor apagado. Como el módulo no
-tiene etiqueta, se declara con un comentario `CARGA-PEREZOSA:` para que
-`tools/fuente.js` lo pegue al fuente y las herramientas de idiomas lo vean.
+la IMO y otros, y abre el panel con el servidor apagado; y, desde la nota 130
+(partes 17a y 17), que en el crepúsculo la brújula (minuto a minuto) y la noche
+guiada pidan solo lo que la carta pinta, y el teclado en las listas del panel.
+Como el módulo no tiene etiqueta, se declara con un comentario
+`CARGA-PEREZOSA:` para que `tools/fuente.js` lo pegue al fuente y las
+herramientas de idiomas lo vean.
 
 ### Los tours, con Jérôme de presentador
 

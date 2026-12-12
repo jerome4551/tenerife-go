@@ -1449,6 +1449,18 @@
     return e;
   }
   function fila(a, b) { var f = el('div', 'cielo-fila'); f.appendChild(el('span', null, a)); f.appendChild(el('span', null, b)); return f; }
+  /* Lo que se toca y no es un boton (una fila de una lista): tambien con el
+     teclado y para el lector de pantalla, como un boton: Tab llega, e Intro y
+     Espacio hacen lo mismo que el dedo. Hasta el 12-12-2026 no se llegaba
+     (nota 130; las notas 119 y 121 lo hicieron con el planificador y las
+     guaguas). Lo que se pulse en un boton de dentro es de ese boton. */
+  function pulsable(e, fn) {
+    e.tabIndex = 0; e.setAttribute('role', 'button');
+    e.addEventListener('keydown', function (ev) {
+      if (ev.target !== e || ev.altKey || ev.ctrlKey || ev.metaKey) return;
+      if (ev.key === 'Enter' || ev.key === ' ' || ev.key === 'Spacebar') { ev.preventDefault(); fn(ev); }
+    });
+  }
   function tarjeta(titulo) { var t = el('div', 'cielo-tarjeta'); if (titulo) t.appendChild(el('h3', null, titulo)); return t; }
   /* Designaciones (M42, NGC 1976, α CMa) y nombres latinos: no se traducen,
      y se dice asi en el marcado para tools/auditar_sin_traducir.js. */
@@ -1516,11 +1528,14 @@
     if (!Object.prototype.hasOwnProperty.call(_finNoche, fecha)) { var v = ventanaNoche(fecha); _finNoche[fecha] = v ? v[1] : null; }
     return _finNoche[fecha];
   }
-  function nocheDeHoy() {
-    var ahora = new Date(), hoy = fechaLocal(ahora), ayer = sumarDias(hoy, -1), fin = finNoche(ayer);
+  /* la noche (AAAA-MM-DD) que contiene un instante con la misma regla: la de
+     hoy, nocheDeHoy(); la de otro instante, para su ficha (nota 130) */
+  function nocheDe(ahora) {
+    var hoy = fechaLocal(ahora), ayer = sumarDias(hoy, -1), fin = finNoche(ayer);
     if (fin === null) return partes(ahora).hour < 7 ? ayer : hoy;
     return ahora.getTime() < fin ? ayer : hoy;
   }
+  function nocheDeHoy() { return nocheDe(new Date()); }
   var _fmt = {};
   function fmt(d, o) {
     var k = loc() + '|' + JSON.stringify(o);
@@ -2278,7 +2293,8 @@
       tx_.appendChild(el('div', 'cielo-item-sub', T('MagEn', { m: mag(p.mag), c: nombreCon(p.con) })));
       it.appendChild(tx_);
       var der = el('div', 'cielo-item-der'); der.appendChild(nivelChip(p.niv)); it.appendChild(der);
-      it.addEventListener('click', function () { irAlMapa({ planeta: p.p, t: p.mejor.t.date }); });
+      var alMapa = function () { irAlMapa({ planeta: p.p, t: p.mejor.t.date }); };
+      it.addEventListener('click', alMapa); pulsable(it, alMapa);
       t3.appendChild(it);
     });
     c.appendChild(t3);
@@ -2312,7 +2328,8 @@
         tt.appendChild(el('div', 'cielo-item-sub', (esDob ? T('TipoDoble') : nom(CIELO_TIPO, o.t)) + ' · ' + nombreCon(o.c)));
         tt.appendChild(el('div', 'cielo-item-sub', T('MejorA', { h: hora(Astronomy.MakeTime(x.x.u).date), alt: numero(x.x.alt, 0), dir: hacia(x.x.az) })));
         it.appendChild(tt);
-        it.addEventListener('click', function () { irAlMapa({ v: o.v, nombre: nomTxt, des: desTxt, t: Astronomy.MakeTime(x.x.u).date }); });
+        var alMapa = function () { irAlMapa({ v: o.v, nombre: nomTxt, des: desTxt, t: Astronomy.MakeTime(x.x.u).date }); };
+        it.addEventListener('click', alMapa); pulsable(it, alMapa);
         t5.appendChild(it);
       });
     });
@@ -2330,8 +2347,10 @@
       c.appendChild(t6);
     }
   }
-  function proximasFases() {
-    var A = Astronomy, q = A.SearchMoonQuarter(instanteLocal(S.fecha, 12, 0)), out = [];
+  /* las dos lunas nueva y llena que vienen: desde el mediodia de la noche que
+     se mira o, en la ficha, desde su instante */
+  function proximasFases(desde) {
+    var A = Astronomy, q = A.SearchMoonQuarter(desde || instanteLocal(S.fecha, 12, 0)), out = [];
     while (q && out.length < 2) { if (q.quarter === 0 || q.quarter === 2) out.push(q); q = A.NextMoonQuarter(q); }
     return out;
   }
@@ -2642,7 +2661,10 @@
     var der = el('div', 'cielo-item-der'); der.appendChild(nivelChip(x.niv));
     if (x.alt !== null && x.alt < 10) { der.appendChild(el('br')); der.appendChild(el('span', null, T('Rasante'))); }
     it.appendChild(der);
-    it.addEventListener('click', function () { it.classList.toggle('abierto'); });
+    /* se abre y se cierra: con el dedo, la fila entera; con el teclado, su nombre (dentro de la fila abierta hay botones) */
+    var alternar_ = function () { nm.setAttribute('aria-expanded', it.classList.toggle('abierto') ? 'true' : 'false'); };
+    it.addEventListener('click', alternar_);
+    pulsable(nm, alternar_); nm.setAttribute('aria-expanded', 'false');
     return it;
   }
   function detalleCatalogo(x) {
@@ -3036,6 +3058,48 @@
      profundo, planetas y Luna, el suelo con la bruma del horizonte, el
      horizonte nitido, los nombres y lo que se esta buscando. */
   var _tmp = [0, 0, 0], _p = [0, 0, 0], _q = [0, 0, 0];
+  /* la luz de la Luna: su fraccion iluminada (el angulo de fase del motor
+     es 0 con Luna llena y 180 con nueva: (1 + cos) / 2, no (1 − cos) / 2,
+     que la dejaba a oscuras en luna llena; corregido el 21-10-2026) */
+  function luzLunaCarta(luna) {
+    var lunaLuz = luna.alt > -2 ? (1 + Math.cos(luna.fase * RAD)) / 2 * suave(-2, 15, luna.alt) : 0;
+    return lunaLuz;
+  }
+  /* Hasta que magnitud pinta la carta: la que deja el cielo -noche,
+     crepusculo, Luna- y un poco mas al acercarse. Es la misma regla para la
+     carta y para lo que la app pide o propone buscar en ella (la brujula, la
+     noche guiada): hasta el 12-12-2026 «Comprobar la brujula» pedia en el
+     crepusculo Saturno, que la carta aun no pintaba (nota 130). */
+  function magLimite(V, I) {
+    var oscuridad = suave(-2, -16, I.cu.Sun.alt);
+    var lim = -1 + 6.5 * oscuridad - 1.3 * luzLunaCarta(I.cu.Moon) + limitar(Math.log(110 / V.fov) * 0.9, -0.4, 1.2);
+    if (V.camara) lim = Math.min(lim, 4.6);
+    return Math.min(lim, 5.5);
+  }
+  /* lo que pasa del limite y aun se pinta: un planeta, media magnitud; una
+     estrella, tres decimas (y se va apagando hasta ahi) */
+  var MAS_PLANETA = 0.5, MAS_ESTRELLA = 0.3;
+  /* la magnitud a esa altura: con la extincion, que apaga lo que esta bajo */
+  function magEfectiva(m, alt) { return m + (alt < 40 ? K_EXT * (masaAire(alt) - 1) : 0); }
+  /* el cielo profundo, solo con el Sol bajo -10 grados; la Via Lactea, su niebla */
+  function profundoVisible(V, I) { return !!V.profundo && I.cu.Sun.alt < -10; }
+  function brilloViaLactea(V, I) { return suave(-11, -17, I.cu.Sun.alt) * (1 - 0.85 * luzLunaCarta(I.cu.Moon)) * (V.camara ? 0.5 : 1); }
+  /* Si la carta pinta algo (y el circulo puede nombrarlo), con la regla de
+     pintarCielo: un planeta, si su magnitud cabe; una estrella o un sistema,
+     con la extincion; el cielo profundo, con el Sol bajo -10 grados; la Via
+     Lactea, si se ve su niebla. Lo demas (la Luna, el Sol, un satelite, el
+     radiante de una lluvia) no depende del limite. */
+  function laPintaLaCarta(x, I, V, lim) {
+    if (x.planeta) return x.planeta === 'Sun' || x.planeta === 'Moon' || I.cu[x.planeta].mag <= lim + MAS_PLANETA;
+    if (x.est) { var e = refractar(aEnu(I.rot, x.est.v, [0, 0, 0])); return magEfectiva(x.est[2], Math.asin(limitar(e[2], -1, 1)) / RAD) <= lim + MAS_ESTRELLA; }
+    if (x.k === 'est' || x.k === 'dob') {
+      var m = x.k === 'dob' ? x.rec.m1 : x.rec.m, e2 = refractar(aEnu(I.rot, x.rec.v, [0, 0, 0]));
+      return m !== null && m !== undefined && magEfectiva(m, Math.asin(limitar(e2[2], -1, 1)) / RAD) <= lim + MAS_ESTRELLA;
+    }
+    if (x.k === 'obj') return profundoVisible(V, I);
+    if (x.via) return brilloViaLactea(V, I) > 0.02;
+    return true;
+  }
   function pintarCielo(V, fecha, reloj) {
     var cv = V.cv, D = S.datos;
     if (!cv || !D) return;
@@ -3043,16 +3107,7 @@
     var W = V.W = cv.width, H = V.H = cv.height, dpr = V.dpr;
     var I = instante(fecha), rot = I.rot, sol = I.cu.Sun, luna = I.cu.Moon;
     var B = baseVista(V), esc = escalaVista(V), P = proyector(V, B, esc);
-    /* la luz de la Luna: su fraccion iluminada (el angulo de fase del motor
-       es 0 con Luna llena y 180 con nueva: (1 + cos) / 2, no (1 − cos) / 2,
-       que la dejaba a oscuras en luna llena; corregido el 21-10-2026) */
-    var lunaLuz = luna.alt > -2 ? (1 + Math.cos(luna.fase * RAD)) / 2 * suave(-2, 15, luna.alt) : 0;
-    /* hasta que magnitud: la que deja el cielo -noche, crepusculo, Luna- y
-       un poco mas al acercarse */
-    var oscuridad = suave(-2, -16, sol.alt);
-    var lim = -1 + 6.5 * oscuridad - 1.3 * lunaLuz + limitar(Math.log(110 / V.fov) * 0.9, -0.4, 1.2);
-    if (V.camara) lim = Math.min(lim, 4.6);
-    lim = Math.min(lim, 5.5);
+    var lunaLuz = luzLunaCarta(luna), lim = magLimite(V, I);
     var dianas = [], rotulos = [], fuera = 40 * dpr;
     function rotulo(txt, x, y, tam, color, prio, centro, peso, des) { rotulos.push({ txt: txt, x: x, y: y, tam: tam, color: color, prio: prio, centro: centro, peso: peso || '', des: des }); }
     ctx.setTransform(1, 0, 0, 1, 0, 0);
@@ -3096,7 +3151,7 @@
     /* 2. la Via Lactea: los contornos de d3-celestial, en baja resolucion y
        aclarando, que es como se ve: una niebla. Mas calida hacia el centro
        de la galaxia. Brillo de dibujo, con la oscuridad y la Luna. */
-    var brilloVia = suave(-11, -17, sol.alt) * (1 - 0.85 * lunaLuz) * (V.camara ? 0.5 : 1);
+    var brilloVia = brilloViaLactea(V, I);
     if (brilloVia > 0.02) {
       var mw = V._mw, mf = 5;
       if (!mw || mw.width !== Math.ceil(W / mf) || mw.height !== Math.ceil(H / mf)) { mw = V._mw = document.createElement('canvas'); mw.width = Math.ceil(W / mf); mw.height = Math.ceil(H / mf); }
@@ -3137,15 +3192,15 @@
     var ocultas = V.camara || V.suelo > 0.5 ? -0.004 : -1;
     for (var s = 0; s < D.est.length; s++) {
       var st = D.est[s], m = st[2];
-      if (m > lim + 0.3) break;
+      if (m > lim + MAS_ESTRELLA) break;
       aEnu(rot, st.v, _p); refractar(_p);
       if (_p[2] < ocultas) continue;
       if (!P(_p, _q) || _q[0] < -fuera || _q[1] < -fuera || _q[0] > W + fuera || _q[1] > H + fuera) continue;
       var altS = Math.asin(limitar(_p[2], -1, 1)) / RAD;
-      var mEf = m + (altS < 40 ? K_EXT * (masaAire(altS) - 1) : 0);
-      if (mEf > lim + 0.3) continue;
+      var mEf = magEfectiva(m, altS);
+      if (mEf > lim + MAS_ESTRELLA) continue;
       var rad = 2.1 * Math.exp(-0.21 * (mEf - 2)) * zoomTam * dpr;
-      var a = limitar(1.15 - 0.16 * mEf + 0.16 * (lim - 5), 0.18, 1) * limitar((lim + 0.3 - mEf) / 0.8, 0, 1);
+      var a = limitar(1.15 - 0.16 * mEf + 0.16 * (lim - 5), 0.18, 1) * limitar((lim + MAS_ESTRELLA - mEf) / 0.8, 0, 1);
       if (twk && mEf < 3.6) {
         var amp = 0.06 + 0.32 * Math.pow(1 - Math.max(_p[2], 0), 3), ph = st[4] % 97;
         a *= 1 - amp * (0.5 + 0.5 * Math.sin(twk * (2.3 + (st[4] % 7) * 0.55) + ph));
@@ -3161,7 +3216,7 @@
        prismaticos; al acercar, el resto. Una niebla de su tamano de verdad
        y un trazo que dice que es (elipse galaxia, cuadro nebulosa, circulo
        cumulo), como en las cartas. */
-    if (V.profundo && sol.alt < -10) {
+    if (profundoVisible(V, I)) {
       D.objetos.forEach(function (o) {
         if (!o.niv) return;
         if (V.fov > 70 && (o.niv === 3 || (o.niv === 2 && !o.M))) return;
@@ -3199,9 +3254,9 @@
     var COLOR = { Mercury: '#e6dccf', Venus: '#fff6dc', Mars: '#ff9a6a', Jupiter: '#ffe6c2', Saturn: '#f6dc96', Uranus: '#c4f2f6', Neptune: '#9ec4ff' };
     ['Neptune', 'Uranus', 'Saturn', 'Jupiter', 'Mars', 'Mercury', 'Venus'].forEach(function (p) {
       var x = I.cu[p];
-      if (x.e[2] < ocultas || x.mag > lim + 0.5) return;
+      if (x.e[2] < ocultas || x.mag > lim + MAS_PLANETA) return;
       if (!P(x.e, _q) || _q[0] < -fuera || _q[1] < -fuera || _q[0] > W + fuera || _q[1] > H + fuera) return;
-      var mEf = x.mag + (x.alt < 40 ? K_EXT * (masaAire(x.alt) - 1) : 0);
+      var mEf = magEfectiva(x.mag, x.alt);
       var rad = (2.4 * Math.exp(-0.21 * (mEf - 2)) * zoomTam + 0.6) * dpr;
       var gg = ctx.createRadialGradient(_q[0], _q[1], 0, _q[0], _q[1], rad * 3);
       gg.addColorStop(0, '#ffffff'); gg.addColorStop(0.22, COLOR[p]); gg.addColorStop(0.5, COLOR[p] + '55'); gg.addColorStop(1, COLOR[p] + '00');
@@ -3556,6 +3611,12 @@
     }
     M.anim = requestAnimationFrame(paso);
   }
+  /* Con la pagina oculta (otra app, la pantalla bloqueada) la animacion se para
+     sola; al volver sigue: el centelleo y, si corria, «▶». Hasta el 12-12-2026 no
+     seguia: el boton se quedaba en «❚❚» con la noche quieta (nota 130). */
+  function alVolverMapa() {
+    if (!document.hidden && S.abierto && S.pestana === 'mapa' && !VI) animarMapa();
+  }
   function zoomMapa(f) {
     var M = S.mapa;
     if (M.cenital) { if (f < 1) { M.cenital = false; M.fov = 120; pintar(); } return; }
@@ -3802,10 +3863,20 @@
     if (v.historia && !sinHistoria) { try { atrasPendiente = true; history.back(); } catch (e) { atrasPendiente = false; } }
     if (S.abierto && S.pestana === 'mapa') { requestAnimationFrame(function () { animarMapa(); }); }
   }
+  /* La pantalla encendida mientras se apunta (Wake Lock). El navegador lo suelta
+     al ocultarse la pagina, y al volver hay que pedir otro: hasta el 12-12-2026
+     VI.lock seguia apuntando al soltado y no se pedia (nota 130). */
   function despierto(si) {
     try {
-      if (si && VI && !VI.lock && navigator.wakeLock && navigator.wakeLock.request) {
-        navigator.wakeLock.request('screen').then(function (l) { if (VI) VI.lock = l; else l.release(); }).catch(function () {});
+      if (si && VI && !VI.pideLock && (!VI.lock || VI.lock.released) && navigator.wakeLock && navigator.wakeLock.request) {
+        var v = VI;
+        v.lock = null; v.pideLock = true;
+        navigator.wakeLock.request('screen').then(function (l) {
+          v.pideLock = false;
+          if (VI !== v) { l.release(); return; }             // la vista se cerro (o es otra) mientras se pedia
+          v.lock = l;
+          try { l.addEventListener('release', function () { if (v.lock === l) v.lock = null; }); } catch (e) {}
+        }, function () { v.pideLock = false; });
       }
       if (!si && VI && VI.lock) { VI.lock.release().catch(function () {}); VI.lock = null; }
     } catch (e) {}
@@ -4011,7 +4082,7 @@
     if (V.objetivo) {
       var o = V.objetivo;
       if (!!o.sombra !== VI.sombraObjetivo) { VI.sombraObjetivo = !!o.sombra; pintarObjetivo(!!o.cerca); }
-      else if (o.cerca && !VI.vibro) { VI.vibro = true; try { navigator.vibrate && navigator.vibrate(40); } catch (x) {} pintarObjetivo(true); }
+      else if (o.cerca && !VI.vibro) { VI.vibro = true; try { navigator.vibrate && navigator.vibrate(40); } catch (x) {} pintarObjetivo(true); if (o.planeta === 'Sun') solSinMirar(9000); }
       else if (!o.cerca && VI.vibro) { VI.vibro = false; pintarObjetivo(false); }
       else if (!o.cerca && Math.round(o.grados || 0) !== VI.gradosObjetivo) { VI.gradosObjetivo = Math.round(o.grados || 0); pintarObjetivo(false); }
     }
@@ -4123,8 +4194,12 @@
     var I = instante(new Date(Date.now() + VI.desfase * 60000)), e = vectorSel(sel, I);
     if (e && !VI.V.sensores) { var h = altAzDe(e); VI.V.az = h.az; VI.V.alt = limitar(h.alt, -30, 85); }
     if (e && altAzDe(e).alt < 0) avisar(T('ObjetivoBajo', { c: cosaDe(sel).nombre }), 7000);
+    else if (sel.planeta === 'Sun') solSinMirar(12000);
     pintarObjetivo(false);
   }
+  /* La flecha lleva al Sol (🔍 «Sol», «Guiame»): el aviso de no mirarlo, como en su ficha y en la comprobacion
+     de la brujula, y otra vez al centrarlo. La ayuda de los sensores no lo tapa (nota 130). */
+  function solSinMirar(ms) { if (!VI) return; VI.ayudaDada = true; avisar(T('AvisoSol'), ms); }
   function pintarObjetivo(cerca) {
     var o = VI.obj, s = VI.V.objetivo;
     o.textContent = '';
@@ -4382,8 +4457,12 @@
       L.unshift(T('AvisoSol'));
       var ds = A.GeoVector(b, t, true), d = Math.sqrt(ds.x * ds.x + ds.y * ds.y + ds.z * ds.z) * KM;
       L.push(T('FichaDistSol', { d: numero(d / 1e6, 1), t: minSeg(d / C) }));
-      var n = noche();
-      L.push(T('PuestaSol') + ': ' + hora(aFecha(n.ocaso)) + ' · ' + T('SalidaSol') + ': ' + hora(aFecha(n.orto)));
+      /* la puesta y la salida de la noche del instante de la ficha, no de la que este elegida en el panel: en
+         «Apunte al cielo», que es ahora, salian las de esa otra noche (nota 130) */
+      var nf = nocheDe(fecha), n = nf === S.fecha ? noche() : null, ocaso, orto;
+      if (n) { ocaso = n.ocaso; orto = n.orto; }
+      else { ocaso = A.SearchRiseSet(b, obs(), -1, A.MakeTime(instanteLocal(nf, 12, 0)), 1); orto = ocaso && A.SearchRiseSet(b, obs(), +1, ocaso, 1); }
+      L.push(T('PuestaSol') + ': ' + hora(aFecha(ocaso)) + ' · ' + T('SalidaSol') + ': ' + hora(aFecha(orto)));
       return;
     }
     var il = A.Illumination(b, t), g = A.GeoVector(b, t, true), dk = Math.sqrt(g.x * g.x + g.y * g.y + g.z * g.z) * KM;
@@ -4395,7 +4474,7 @@
       while (nueva && (sig = A.SearchMoonPhase(0, nueva.AddDays(1), 30)) && sig.ut <= t.ut) nueva = sig;
       if (nueva && nueva.ut <= t.ut) L.push(T('FichaEdadLuna', { d: numero(t.ut - nueva.ut, 1) }));
       L.push(T('FichaDistLuna', { d: numero(Math.round(dk / 100) * 100, 0), s: numero(dk / C, 2) }));
-      proximasFases().forEach(function (q) { L.push(T(q.quarter === 0 ? 'ProxNueva' : 'ProxLlena', { f: dia(q.time.date) })); });
+      proximasFases(fecha).forEach(function (q) { L.push(T(q.quarter === 0 ? 'ProxNueva' : 'ProxLlena', { f: dia(q.time.date) })); });   // desde el instante de la ficha (nota 130)
       lunaApsides(L, fecha);                           // perigeo y apogeo que vienen (codigo11)
       return;
     }
@@ -5058,26 +5137,29 @@
   }
   /* con que se comprueba: el Sol si esta alto (sin mirarlo: la app lo
      dice), la Luna si se ve, el planeta mas brillante, la estrella mas
-     brillante que este a mas de 15 grados */
-  function referenciaBrujula(I) {
-    var cu = I.cu;
+     brillante que este a mas de 15 grados. Y solo lo que la carta pinta en
+     la vista (magLimite): en el crepusculo, con el Sol a −3 grados, pedia
+     Saturno, que la carta no pintaba hasta los −5, y el circulo no lo
+     nombraba (lo vio Code el 11-12-2026; nota 130) */
+  function referenciaBrujula(I, V) {
+    var cu = I.cu, lim = magLimite(V, I);
     if (cu.Sun.alt > 8) return { planeta: 'Sun' };
     if (cu.Moon.alt > 8 && (1 + Math.cos(cu.Moon.fase * RAD)) / 2 > 0.1) return { planeta: 'Moon' };
-    var pl = ['Venus', 'Jupiter', 'Mars', 'Saturn', 'Mercury'].filter(function (p) { return cu[p].alt > 10 && cu[p].mag < 1.5 && cu.Sun.alt < -3; });
+    var pl = ['Venus', 'Jupiter', 'Mars', 'Saturn', 'Mercury'].filter(function (p) { return cu[p].alt > 10 && cu[p].mag < 1.5 && cu.Sun.alt < -3 && laPintaLaCarta({ planeta: p }, I, V, lim); });
     pl.sort(function (a, b) { return cu[a].mag - cu[b].mag; });
     if (pl.length) return { planeta: pl[0] };
     if (cu.Sun.alt >= -3) return null;
     var D = S.datos, mejor = null, e = [0, 0, 0];
     for (var i = 0; i < D.est.length && i < 60; i++) {
       var st = D.est[i]; aEnu(I.rot, st.v, e);
-      if (e[2] > Math.sin(15 * RAD) && (!mejor || st[2] < mejor[2])) mejor = st;
+      if (e[2] > Math.sin(15 * RAD) && (!mejor || st[2] < mejor[2]) && laPintaLaCarta({ est: st }, I, V, lim)) mejor = st;
     }
     return mejor ? { est: mejor } : null;
   }
   function inconfundible(ref) { return !!ref && (ref.planeta === 'Sun' || ref.planeta === 'Moon'); }
   function comprobarBrujula() {
     if (!VI || !VI.V.sensores) return;
-    var fecha = new Date(Date.now() + VI.desfase * 60000), I = instante(fecha), ref = referenciaBrujula(I);
+    var fecha = new Date(Date.now() + VI.desfase * 60000), I = instante(fecha), ref = referenciaBrujula(I, VI.V);
     if (!ref) { avisar(T('ComprobarAbajo'), 7000); return; }
     VI.comprobando = ref;
     /* Con el Sol o la Luna no hay flecha: apuntaria a donde la app cree que
@@ -5434,6 +5516,12 @@
   function paradasGuia(n) {
     var A = Astronomy, D = S.datos, tg = instanteGuia(n), t = A.MakeTime(tg), I = instante(tg), out = [];
     var donde = function (sel) { var e = vectorSel(sel, I); return e ? altAzDe(e) : null; };
+    /* Solo lo que la carta pinta a esa hora, en la vista que abren «Llevame» (70 grados) y «Ver en el mapa» (80): la
+       de 80, que es la que menos ensena. Hasta el 12-12-2026, en el crepusculo (la guia usa «ahora» desde que el Sol
+       baja de −6 grados), proponia el cielo profundo, que la carta pinta con el Sol bajo −10, y alguna estrella que
+       aun no pintaba: «Llevame» llevaba a un sitio vacio y el circulo no lo nombraba (nota 130). */
+    var VG = { fov: 80, camara: false, profundo: true }, lim = magLimite(VG, I);
+    var pinta = function (x) { return laPintaLaCarta(x, I, VG, lim); };
     /* la Luna, si esta arriba y da algo de luz */
     var hl = donde({ planeta: 'Moon' }), ilum = A.Illumination(A.Body.Moon, t).phase_fraction;
     if (hl && hl.alt > 5 && ilum > 0.05) {
@@ -5444,7 +5532,7 @@
     var pl = [];
     PLANETAS.forEach(function (p) {
       var h = donde({ planeta: p }); if (!h || h.alt < 10) return;
-      var m = A.Illumination(A.Body[p], t).mag; if (m > 2) return;
+      var m = A.Illumination(A.Body[p], t).mag; if (m > 2 || !pinta({ planeta: p })) return;
       pl.push({ p: p, m: m, h: h });
     });
     pl.sort(function (a, b) { return a.m - b.m; });
@@ -5456,7 +5544,7 @@
     });
     /* tres estrellas con nombre, las mas brillantes que esten altas */
     var es = [];
-    D.estrellas.forEach(function (e) { var h = donde({ k: 'est', rec: e }); if (h && h.alt >= 15) es.push({ e: e, h: h }); });
+    D.estrellas.forEach(function (e) { var h = donde({ k: 'est', rec: e }); if (h && h.alt >= 15 && pinta({ k: 'est', rec: e })) es.push({ e: e, h: h }); });
     es.sort(function (a, b) { return a.e.m - b.e.m; });
     es.slice(0, 3).forEach(function (x) {
       var e = x.e, luz = e.al ? (e.al < 100 ? T('FichaLuzAnio', { n: distancia(e.al), y: String(Math.round(anioLocal(tg) - e.al)) }) : T('FichaLuzUnos', { n: distancia(e.al) })) : '';
@@ -5467,7 +5555,7 @@
     var mj = mejoresNoche(n)[1] || [], no = 0;
     mj.forEach(function (x) {
       if (no >= 2) return;
-      var h = donde({ k: x.k, rec: x.o }); if (!h || h.alt < 20) return;
+      var h = donde({ k: x.k, rec: x.o }); if (!h || h.alt < 20 || !pinta({ k: x.k, rec: x.o })) return;
       var esDob = x.k === 'dob', o = x.o, nomTxt = esDob ? nombreDoble(o) : nombreObjeto(o), desTxt = esDob ? o.b : designacionObjeto(o);
       var desc = nom(CIELO_DESC, esDob ? 'd-' + o.id : o.id);
       out.push({ clave: 'objeto', sel: { k: x.k, rec: o }, ico: esDob ? '⚪' : (ICONO[o.t] || '✨'), nombre: nomTxt || desTxt, des: nomTxt ? desTxt : '',
@@ -5478,7 +5566,7 @@
     var vl = viaLacteaNoche(n);
     if (vl.mejor) {
       var hv = aHorizonte(I.rot, CENTRO_GALAXIA), conLuna = hl && hl.alt > 0 && ilum > 0.25;
-      if (hv.alt >= 10 && !conLuna) out.push({ clave: 'via', sel: { con: 'Sgr' }, ico: '🌌', nombre: T('ViaLactea'), sub: T('EnCon', { c: nombreCon('Sgr') }), que: T('GuiaVia', { dir: hacia(hv.az) }), h: hv });
+      if (hv.alt >= 10 && !conLuna && pinta({ via: true })) out.push({ clave: 'via', sel: { con: 'Sgr' }, ico: '🌌', nombre: T('ViaLactea'), sub: T('EnCon', { c: nombreCon('Sgr') }), que: T('GuiaVia', { dir: hacia(hv.az) }), h: hv });
     }
     /* el primer paso de satelite que quede por venir esa noche */
     if (S.sat.datos) {
@@ -6393,6 +6481,7 @@
     if (r) { r.hidden = false; r.addEventListener('click', function () { rojo(!S.rojo); }); }
     try { S.rojo = localStorage.getItem('tgo_cielo_rojo') === '1'; } catch (e) {}
     montarBrillo(); pintarBrillo(); escucharRed();
+    document.addEventListener('visibilitychange', alVolverMapa);
     document.addEventListener('keydown', function (e) { if (e.key !== 'Escape') return; if (VI) cerrarVista(); else if (S.abierto) cerrar(); });
     window.addEventListener('popstate', alAtras);
     try {

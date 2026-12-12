@@ -169,6 +169,19 @@
  *      letra del panel a 11 px como minimo y el trato de usted en las tarjetas
  *      de «Donde ir». Sin navegador (16a) y en la pantalla, en los once
  *      idiomas (16).
+ *  17. la lectura linea por linea (12 de diciembre de 2026, nota 130): sin
+ *      navegador (17a), que hasta donde pinta la carta es una regla
+ *      (magLimite) y la usan la carta, la comprobacion de la brujula y la
+ *      noche guiada. En el navegador: «Comprobar la brujula» en el crepusculo
+ *      del 11-12-2026, minuto a minuto y con la camara, solo pide lo que la
+ *      carta pinta y el circulo nombra (pedia Saturno, que no pintaba: el rojo
+ *      de la entrada de Code de la 125); la noche guiada en el crepusculo, lo
+ *      mismo con cada parada que el circulo puede nombrar (no la Via Lactea,
+ *      la lluvia ni el paso de satelite); el teclado en las filas de «Esta
+ *      noche» y del catalogo; la carta con «▶» al volver a la app; la pantalla
+ *      encendida en «Apunte al cielo» al volver; el aviso del Sol como
+ *      objetivo; y la ficha de la Luna y la del Sol con otra noche elegida en
+ *      el panel.
  *
  * Sale con 1 si algo falla.
  */
@@ -1088,8 +1101,28 @@ titulo('16a. «Donde ir» contra sus fuentes, las normas del Parque Nacional, la
   ok(DONDE.length >= 40 && !tuD.length, 'las ' + DONDE.filter(k => !BOTON.test(k)).length + ' filas de «Donde ir» (con la Luna de las lluvias), de usted en los once idiomas; los botones de la ficha, «Ver en el mapa del cielo» y el recorrido, en imperativo como los demas rotulos (auditar_registro.js)', tuD.slice(0, 6).join(' · '));
 }
 
+titulo('17a. la lectura linea por linea (nota 130): una sola regla para lo que pinta la carta');
+{
+  /* Hasta la nota 130 la carta decidia hasta que magnitud pintaba y la brujula y la guia elegian por su cuenta: en el
+     crepusculo pedian lo que la carta no pintaba. La formula, una vez y con nombre; y quien pide o propone, con ella. */
+  const cuerpo = nombre => { const i = modulo.indexOf('function ' + nombre + '('); return i < 0 ? '' : modulo.slice(i, modulo.indexOf('\n  }\n', i)); };
+  ok((modulo.match(/6\.5 \* oscuridad/g) || []).length === 1 && /function magLimite\(V, I\) \{/.test(modulo),
+     'el limite de la carta (−1 + 6,5 × oscuridad − 1,3 × luz de la Luna + el campo) esta una sola vez, en magLimite', (modulo.match(/6\.5 \* oscuridad/g) || []).length);
+  ok(/lim = magLimite\(V, I\)/.test(cuerpo('pintarCielo')) && /profundoVisible\(V, I\)/.test(cuerpo('pintarCielo')) && /brilloViaLactea\(V, I\)/.test(cuerpo('pintarCielo')) &&
+     /lim \+ MAS_ESTRELLA/.test(cuerpo('pintarCielo')) && /lim \+ MAS_PLANETA/.test(cuerpo('pintarCielo')) && !/lim \+ 0\.[35]/.test(modulo),
+     'la carta la usa: el limite, los margenes de planetas y estrellas, el cielo profundo y la Via Lactea, con nombre');
+  ok(/lim = magLimite\(V, I\)/.test(cuerpo('referenciaBrujula')) && /laPintaLaCarta\(\{ planeta: p \}, I, V, lim\)/.test(cuerpo('referenciaBrujula')) && /laPintaLaCarta\(\{ est: st \}, I, V, lim\)/.test(cuerpo('referenciaBrujula')) &&
+     /referenciaBrujula\(I, VI\.V\)/.test(cuerpo('comprobarBrujula')),
+     '«Comprobar la brujula» elige solo entre lo que la carta pinta en la vista abierta');
+  ok(/lim = magLimite\(VG, I\)/.test(cuerpo('paradasGuia')) && (cuerpo('paradasGuia').match(/pinta\(\{/g) || []).length === 4,
+     'la noche guiada, igual, con planetas, estrellas, objetos y la Via Lactea');
+  ok(/document\.addEventListener\('visibilitychange', alVolverMapa\)/.test(modulo) && /\(!VI\.lock \|\| VI\.lock\.released\)/.test(cuerpo('despierto')) &&
+     /proximasFases\(fecha\)/.test(cuerpo('datosCuerpo')) && /nocheDe\(fecha\)/.test(cuerpo('datosCuerpo')),
+     'la carta vuelve a correr al volver a la app, la vista pide otra vez la pantalla encendida, y la ficha de la Luna y la del Sol van con su instante');
+}
+
 if (!PUERTO) {
-  nota('sin puerto: se salta todo lo que va en el navegador (6 a 16)');
+  nota('sin puerto: se salta todo lo que va en el navegador (6 a 17)');
   fin();
 } else {
   navegador().then(fin, e => { fallos++; console.log('  MAL el navegador no termino   -> ' + (e && e.stack || e)); fin(); });
@@ -1118,6 +1151,7 @@ async function navegador() {
     if (toca(14)) await sextoBloque(b);
     if (toca(15)) await vozAlta(b);
     if (toca(16)) await octavoBloque(b);
+    if (toca(17)) await lecturaL2(b);
   } finally { await b.close(); }
 }
 
@@ -3393,6 +3427,227 @@ async function vozAlta(b) {
   }
   ok(!malI.length, 'en los once idiomas: su voz (' + IDI.map(l => LOCALE[l]).join(', ') + '), la intro con las paradas y la hora, las dos primeras paradas con lo que pone su tarjeta, sin texto roto (en chino, con «。»)', malI.slice(0, 4).join(' · '));
   nota(resumen.slice(0, 4).join(' · '));
+  ok(!err.length, 'sin errores de pagina', err.slice(0, 3).join(' · '));
+  await ctx.close();
+}
+
+/* ── 17. la lectura linea por linea (12 de diciembre de 2026, nota 130) ─────
+   Lo que salio de leer modulos/cielo.js entero, cada cosa con su caso:
+     · «Comprobar la brujula» en el crepusculo. El 11-12-2026, de 18:15 a 18:45
+       UTC, minuto a minuto, con los sensores simulados: lo que pide, la carta
+       lo pinta (esta entre sus dianas) y, apuntando a ello, el circulo lo
+       nombra. Hasta la nota 130 pedia Saturno de 18:25 a 18:35, con el Sol de
+       −3 a −5 grados, y la carta no lo pintaba: el rojo que vio Code en la
+       parte 10 a las 18:25 (su entrada de la 125). Y con la camara puesta.
+     · La noche guiada en el crepusculo (la tarde del 11 y el amanecer del 12):
+       cada parada a la que «Llevame» lleva a un punto, apuntando a ella, el
+       circulo la nombra (proponia el cielo profundo con el Sol por encima de
+       −10 grados, que la carta no pinta, y alguna estrella).
+     · El teclado: las filas de planetas y de «Lo mejor de la noche» y el
+       nombre de cada fila del catalogo se alcanzan con Tab y responden a Intro
+       y a Espacio como el dedo; Intro en un boton de dentro es de ese boton.
+     · La carta con «▶»: la pagina se oculta y vuelve, y la noche sigue.
+     · «Apunte al cielo»: al volver, otra vez la pantalla encendida (con un Wake
+       Lock de mentira, que se suelta al ocultarse, como hace el navegador).
+     · El Sol como objetivo (🔍 «Sol» y la vista con el Sol): el aviso.
+     · La ficha de la Luna y la del Sol con otra noche elegida en el panel: las
+       lunas que vienen, y la puesta y la salida, del instante de la ficha. */
+async function lecturaL2(b) {
+  titulo('17. la lectura linea por linea (nota 130): la brujula y la guia en el crepusculo, el teclado, la vuelta a la app, el Sol y las fichas');
+  /* un Wake Lock de mentira: el navegador de las pruebas no da el de verdad */
+  const candado = () => {
+    const lista = []; window.__candados = lista;
+    try {
+      Object.defineProperty(navigator, 'wakeLock', { configurable: true, value: { request: function (tipo) {
+        const s = new EventTarget(); s.type = tipo; s.released = false;
+        s.release = function () { if (!s.released) { s.released = true; s.dispatchEvent(new Event('release')); } return Promise.resolve(); };
+        lista.push(s); return Promise.resolve(s);
+      } } });
+    } catch (e) {}
+  };
+  const { ctx, p, err } = await abrirApp(b, 390, 844, null, false, { permissions: ['camera', 'accelerometer', 'gyroscope', 'magnetometer'], isMobile: true, hasTouch: true }, candado);
+  await p.evaluate(async () => { try { localStorage.setItem('tgo_cielo_guia', '1'); localStorage.removeItem('tgo_cielo_ajuste'); localStorage.setItem('tgo_cielo_rojo_pista', '1'); } catch (e) {} await window.TG_CIELO_CARGAR(); await TG_CIELO.cargar(); setLang('es'); TG_CIELO.estado.fecha = null; TG_CIELO.abrir(); });
+  /* lo que hace falta en cada prueba de la vista: abrirla, esperar a que escuche y apuntar el movil a algo */
+  const VISTA = `
+    window.__espera = ms => new Promise(r => setTimeout(r, ms));
+    window.__abrir = async (opc) => { TG_CIELO.cerrarVista(); const VI = TG_CIELO.vista(Object.assign({ sinGuia: true }, opc || {})); await __espera(120); for (let i = 0; i < 60 && !VI.tipoEv && !VI.sinSensor; i++) await __espera(20); return VI; };
+    window.__apuntar = (az, alt, ms) => { const dec = TG_CIELO.declinacion(new Date(ms)); const ev = new Event('deviceorientationabsolute'); Object.assign(ev, { alpha: (360 - ((az - dec + 360) % 360)) % 360, beta: 90 + alt, gamma: 0, absolute: true }); window.dispatchEvent(ev); };
+    window.__circulo = () => ((document.querySelector('#cielo-vista .cv-nombre') || {}).innerText || '').split('\\n')[0];
+  `;
+  await p.evaluate(VISTA);
+  /* 1. «Comprobar la brujula» en el crepusculo, sin y con la camara */
+  const brujula = await p.evaluate(async () => {
+    const A = Astronomy, D = TG_CIELO.estado.datos, o = new A.Observer(D.obs.lat, D.obs.lon, D.obs.h), ahoraDeVerdad = Date.now, out = { filas: [] };
+    const hor = (ref, t) => { if (ref.planeta) { const eq = A.Equator(A.Body[ref.planeta], t, o, true, true); const x = A.Horizon(t, o, eq.ra, eq.dec, 'normal'); return { alt: x.altitude, az: x.azimuth }; } const x = A.Horizon(t, o, ref.est[0] / 15, ref.est[1], 'normal'); return { alt: x.altitude, az: x.azimuth }; };
+    try {
+      for (const camara of [false, true]) {
+        for (let ms = Date.parse('2026-12-11T18:15:00Z'); ms <= Date.parse('2026-12-11T18:45:00Z'); ms += 60000) {
+          Date.now = () => ms;
+          const VI = await __abrir();
+          __apuntar(200, 40, ms); await __espera(200);
+          if (camara && !VI.V.camara) { document.querySelectorAll('#cielo-vista .cv-btn')[1].click(); await __espera(900); }
+          const t = A.MakeTime(new Date(ms)), ref = TG_CIELO.comprobar(); await __espera(80);
+          const sol = A.Horizon(t, o, A.Equator(A.Body.Sun, t, o, true, true).ra, A.Equator(A.Body.Sun, t, o, true, true).dec, 'normal').altitude;
+          const fila = { t: new Date(ms).toISOString().slice(11, 16), camara: !!VI.V.camara, sol: +sol.toFixed(1), ref: null };
+          if (ref) {
+            const c = TG_CIELO.cosa(ref), h = hor(ref, t);
+            __apuntar(h.az, h.alt, ms); await __espera(380);
+            fila.ref = c.nombre;
+            fila.pinta = (VI.V.dianas || []).some(d => d.sel && (ref.planeta ? d.sel.planeta === ref.planeta : d.sel.est === ref.est));
+            fila.nombra = __circulo().includes(c.nombre);
+          }
+          out.filas.push(fila);
+        }
+      }
+    } finally { Date.now = ahoraDeVerdad; TG_CIELO.cerrarVista(); }
+    return out;
+  });
+  const sinCam = brujula.filas.filter(f => !f.camara), conCam = brujula.filas.filter(f => f.camara), malB = brujula.filas.filter(f => f.ref && !(f.pinta && f.nombra));
+  const pideSaturno = sinCam.filter(f => f.ref === 'Saturno'), primero = pideSaturno.length ? pideSaturno[0] : null;
+  ok(sinCam.length === 31 && conCam.length === 31 && conCam.every(f => f.camara) && !malB.length && sinCam.some(f => !f.ref) && sinCam.some(f => f.ref) && primero && primero.sol <= -4.5,
+     '«Comprobar la brujula» el 11-12-2026 de 18:15 a 18:45 UTC, minuto a minuto, sin camara y con ella: pide solo lo que la carta pinta y el circulo nombra (' +
+     sinCam.filter(f => f.ref).length + ' y ' + conCam.filter(f => f.ref).length + ' veces); antes, «no hay nada brillante»; Saturno, desde las ' + (primero ? primero.t + ' (Sol a ' + primero.sol + '°)' : '—') +
+     ' (hasta la nota 130, desde las 18:25, con el Sol a −3° y sin pintarlo)', malB.slice(0, 3).map(f => f.t + (f.camara ? ' camara' : '') + ' ' + f.ref + (f.pinta ? '' : ' sin pintar') + (f.nombra ? '' : ' sin nombrar')).join(' · '));
+  /* 2. la noche guiada en el crepusculo */
+  const guia = await p.evaluate(async () => {
+    const A = Astronomy, D = TG_CIELO.estado.datos, o = new A.Observer(D.obs.lat, D.obs.lon, D.obs.h), ahoraDeVerdad = Date.now, out = [];
+    try {
+      for (const [desde, hasta] of [['2026-12-11T18:38:00Z', '2026-12-11T19:08:00Z'], ['2026-12-12T06:50:00Z', '2026-12-12T07:20:00Z']]) {
+        for (let ms = Date.parse(desde); ms <= Date.parse(hasta); ms += 6 * 60000) {
+          Date.now = () => ms;
+          /* la noche de ese instante, la del 11-12 en los dos tramos, puesta a mano: el panel la saca de la hora de verdad
+             (new Date(), que este Date.now no mueve), y asi la prueba solo salia bien pasada en esa misma noche */
+          const tg = TG_CIELO.instanteGuia('2026-12-11'), P = TG_CIELO.guia('2026-12-11');
+          const t = A.MakeTime(new Date(ms)), eq = A.Equator(A.Body.Sun, t, o, true, true), sol = A.Horizon(t, o, eq.ra, eq.dec, 'normal').altitude;
+          const fila = { t: new Date(ms).toISOString().slice(5, 16), sol: +sol.toFixed(1), ahora: Math.abs(tg.getTime() - ms) <= 60000, paradas: [] };
+          for (const x of P) {
+            if (x.clave === 'via' || x.clave === 'lluvia' || x.clave === 'paso') { fila.paradas.push({ clave: x.clave, nombre: x.nombre }); continue; }
+            await __abrir({ objetivo: x.sel });
+            __apuntar(x.h.az, x.h.alt, ms); await __espera(380);
+            const circulo = __circulo();
+            fila.paradas.push({ clave: x.clave, nombre: x.nombre, circulo, nombra: [x.nombre, x.des].filter(Boolean).some(n => circulo.includes(n)) });
+          }
+          TG_CIELO.cerrarVista();
+          out.push(fila);
+        }
+      }
+    } finally { Date.now = ahoraDeVerdad; TG_CIELO.cerrarVista(); const S = TG_CIELO.estado; S.fecha = null; S.fechaElegida = false; TG_CIELO.cerrar(); TG_CIELO.abrir(); }
+    return out;
+  });
+  const conAhora = guia.filter(f => f.ahora), malG = [];
+  conAhora.forEach(f => f.paradas.filter(x => x.nombra === false).forEach(x => malG.push(f.t + ' (Sol ' + f.sol + '°) ' + x.clave + ' ' + x.nombre + ' → «' + x.circulo + '»')));
+  const objetos = conAhora.reduce((n, f) => n + f.paradas.filter(x => x.clave === 'objeto').length, 0);
+  ok(conAhora.length >= 8 && !malG.length && conAhora.some(f => f.sol > -10 && f.paradas.length) && guia.some(f => f.sol < -10 && f.paradas.some(x => x.clave === 'objeto')),
+     'la noche guiada en el crepusculo (11-12 de 18:38 a 19:08 y 12-12 de 06:50 a 07:20 UTC, cada 6 min; ' + conAhora.length + ' con «ahora»): cada parada de la Luna, un planeta, una estrella o lo mejor a simple vista, el circulo la nombra al apuntarla con «Llevame» (' +
+     conAhora.reduce((n, f) => n + f.paradas.filter(x => x.nombra).length, 0) + '); el cielo profundo, solo con el Sol bajo −10° (' + objetos + ' paradas)', malG.slice(0, 3).join(' · '));
+  /* 3. el teclado */
+  await p.clock.setFixedTime(new Date('2026-12-12T21:00:00Z'));
+  const teclado = await p.evaluate(async () => {
+    const S = TG_CIELO.estado; S.fecha = null; S.fechaElegida = false; TG_CIELO.cerrar(); TG_CIELO.abrir(); await TG_CIELO.ver('noche'); await __espera(500);
+    const tarj = h => [...document.querySelectorAll('#cielo-panel .cielo-tarjeta')].find(t => t.querySelector('h3') && t.querySelector('h3').textContent.trim() === h);
+    const pl = [...document.querySelectorAll('#cielo-panel .cielo-tarjeta[data-guia="planetas"] .cielo-item')];
+    const mj = [...((tarj(tx('cieloMejores')) || document.createElement('div')).querySelectorAll('.cielo-item'))];
+    const out = { pl: pl.map(x => x.tabIndex + '/' + (x.getAttribute('role') || '')), mj: mj.map(x => x.tabIndex + '/' + (x.getAttribute('role') || '')) };
+    const pulsa = (e, key) => e.dispatchEvent(new KeyboardEvent('keydown', { key, code: key === ' ' ? 'Space' : key, bubbles: true, cancelable: true }));
+    if (pl[0]) { pl[0].focus(); out.foco = document.activeElement === pl[0]; pulsa(pl[0], 'Enter'); await __espera(400); out.intro = { pestana: S.pestana, sel: JSON.stringify(S.mapa.sel || null) }; }
+    await TG_CIELO.ver('noche'); await __espera(300);
+    const mj2 = [...((tarj(tx('cieloMejores')) || document.createElement('div')).querySelectorAll('.cielo-item'))];
+    if (mj2[0]) { pulsa(mj2[0], ' '); await __espera(400); out.espacio = { pestana: S.pestana, sel: !!S.mapa.sel }; }
+    await TG_CIELO.ver('catalogo'); await __espera(400);
+    const fila = document.querySelector('#cielo-panel .cielo-item'), nm = fila && fila.querySelector('.cielo-item-nom');
+    out.cat = { tab: nm && nm.tabIndex, role: nm && nm.getAttribute('role'), exp0: nm && nm.getAttribute('aria-expanded') };
+    if (nm) {
+      pulsa(nm, 'Enter'); await __espera(120); out.cat.intro = fila.classList.contains('abierto') && nm.getAttribute('aria-expanded') === 'true';
+      const bm = fila.querySelector('.cielo-item-mas button'); out.cat.boton = !!bm;
+      if (bm) { pulsa(bm, 'Enter'); await __espera(120); out.cat.botonNoCierra = fila.classList.contains('abierto'); }
+      pulsa(nm, ' '); await __espera(120); out.cat.espacio = !fila.classList.contains('abierto') && nm.getAttribute('aria-expanded') === 'false';
+      fila.click(); await __espera(120); out.cat.dedo = fila.classList.contains('abierto') && nm.getAttribute('aria-expanded') === 'true';
+    }
+    await TG_CIELO.ver('noche'); await __espera(300);
+    return out;
+  });
+  /* y con Tab de verdad, desde el principio del panel hasta la primera fila de planetas */
+  const tab = await (async () => {
+    await p.evaluate(() => { const c = document.getElementById('cielo-cuerpo'); c.setAttribute('tabindex', '-1'); c.focus(); });
+    for (let i = 0; i < 160; i++) {
+      await p.keyboard.press('Tab');
+      const r = await p.evaluate(() => { const a = document.activeElement, x = document.querySelector('#cielo-panel .cielo-tarjeta[data-guia="planetas"] .cielo-item'); return { es: !!x && a === x, fuera: !a || !a.closest || !a.closest('#cielo-panel') }; });
+      if (r.es) return i + 1;
+      if (r.fuera && i > 5) return null;
+    }
+    return null;
+  })();
+  ok(teclado.pl.length && teclado.pl.every(x => x === '0/button') && teclado.mj.length && teclado.mj.every(x => x === '0/button') && tab && teclado.foco &&
+     teclado.intro && teclado.intro.pestana === 'mapa' && /"planeta"/.test(teclado.intro.sel) && teclado.espacio && teclado.espacio.pestana === 'mapa' && teclado.espacio.sel,
+     'el teclado en «Esta noche»: las ' + teclado.pl.length + ' filas de planetas y las ' + teclado.mj.length + ' de «Lo mejor de la noche», con Tab (la primera, a ' + tab + ' pulsaciones) e Intro o Espacio, abren la carta como el dedo', JSON.stringify(teclado).slice(0, 220));
+  ok(teclado.cat.tab === 0 && teclado.cat.role === 'button' && teclado.cat.exp0 === 'false' && teclado.cat.intro && teclado.cat.espacio && teclado.cat.dedo && (!teclado.cat.boton || teclado.cat.botonNoCierra),
+     'y en el catalogo: el nombre de la fila, con Intro y Espacio, la abre y la cierra (aria-expanded), como el dedo en la fila; Intro en «Ver en el mapa» no la cierra', JSON.stringify(teclado.cat));
+  /* 4. la carta con «▶» al volver a la app, 5. la pantalla encendida en la vista al volver */
+  const vuelta = await p.evaluate(async () => {
+    const oculta = si => { Object.defineProperty(document, 'hidden', { configurable: true, get: () => si }); Object.defineProperty(document, 'visibilityState', { configurable: true, get: () => si ? 'hidden' : 'visible' }); document.dispatchEvent(new Event('visibilitychange')); };
+    const out = {}, M = TG_CIELO.estado.mapa;
+    try {
+      await TG_CIELO.ver('mapa'); await __espera(500);
+      M.botonPlay.click(); await __espera(600);
+      oculta(true); await __espera(400); const d0 = M.desfase;
+      oculta(false); await __espera(700); const d1 = M.desfase; await __espera(600);
+      out.mapa = { parada: d1 - d0 < 15, d1, d2: M.desfase, boton: M.botonPlay.textContent, corre: M.corre };
+      M.corre = false; await TG_CIELO.ver('noche'); await __espera(200);
+      const vivos = () => window.__candados.filter(s => !s.released).length, antes = window.__candados.length;   // las vistas de arriba ya pidieron las suyas
+      out.vista = { antes: vivos() };
+      await __abrir(); await __espera(300);
+      out.vista.abierta = vivos();
+      oculta(true); window.__candados.forEach(s => s.release()); await __espera(300);
+      out.vista.oculta = vivos();
+      oculta(false); await __espera(500);
+      out.vista.vuelve = vivos(); out.vista.pedidos = window.__candados.length - antes;
+      TG_CIELO.cerrarVista(); await __espera(200);
+      out.vista.cerrada = vivos();
+    } finally { delete document.hidden; delete document.visibilityState; }
+    return out;
+  });
+  ok(vuelta.mapa.d2 > vuelta.mapa.d1 && vuelta.mapa.corre && vuelta.mapa.boton === '❚❚',
+     'la carta con «▶»: la pagina se oculta y vuelve, y la noche sigue corriendo (de ' + Math.round(vuelta.mapa.d1) + ' a ' + Math.round(vuelta.mapa.d2) + ' min); hasta la nota 130 se quedaba quieta con «❚❚»', JSON.stringify(vuelta.mapa));
+  ok(vuelta.vista.antes === 0 && vuelta.vista.abierta === 1 && vuelta.vista.oculta === 0 && vuelta.vista.vuelve === 1 && vuelta.vista.pedidos === 2 && vuelta.vista.cerrada === 0,
+     '«Apunte al cielo»: la pantalla encendida al abrir; el navegador la suelta al ocultarse y al volver se pide otra; al cerrar, ninguna (con un Wake Lock de mentira)', JSON.stringify(vuelta.vista));
+  /* 6. el Sol como objetivo */
+  await p.clock.setFixedTime(new Date('2026-12-12T13:00:00Z'));
+  const sol = await p.evaluate(async () => {
+    const aviso = () => (document.querySelector('#cielo-vista .cv-aviso') || {}).textContent || '', out = {};
+    await __abrir(); __apuntar(200, 40, Date.now()); await __espera(300);          // un movil con sensores: la ayuda sale al primer dato
+    document.querySelectorAll('#cielo-vista .cv-btn')[2].click(); await __espera(250);
+    const inp = document.querySelector('#cielo-vista .cv-busqueda input'); inp.value = TG_CIELO.cosa({ planeta: 'Sun' }).nombre; inp.dispatchEvent(new Event('input')); await __espera(150);
+    const item = [...document.querySelectorAll('#cielo-vista .cv-busqueda-item')].find(x => x.textContent.includes(TG_CIELO.cosa({ planeta: 'Sun' }).nombre));
+    if (item) { item.click(); await __espera(250); }
+    out.busqueda = aviso();
+    await __abrir({ objetivo: { planeta: 'Sun' } }); await __espera(200);
+    __apuntar(200, 40, Date.now()); await __espera(400);
+    out.objetivo = aviso();
+    TG_CIELO.cerrarVista();
+    return out;
+  });
+  const avisoSol = String((CIELO_UI.cieloAvisoSol || {}).es || '\u0000');
+  ok(sol.busqueda === avisoSol && sol.objetivo === avisoSol,
+     'el Sol como objetivo, de dia: con 🔍 y abriendo la vista con el, el aviso «' + avisoSol.slice(0, 40) + '…», y la ayuda de los sensores no lo tapa', JSON.stringify(sol).slice(0, 200));
+  /* 7. las fichas de la Luna y del Sol con otra noche elegida */
+  await p.clock.setFixedTime(new Date('2026-12-12T22:00:00Z'));
+  const fichas = await p.evaluate(async () => {
+    const A = Astronomy, D = TG_CIELO.estado.datos, o = new A.Observer(D.obs.lat, D.obs.lon, D.obs.h), out = {};
+    const dia = d => new Intl.DateTimeFormat('es-ES', { timeZone: 'Atlantic/Canary', weekday: 'short', day: 'numeric', month: 'short' }).format(d);
+    const hm = d => new Intl.DateTimeFormat('es-ES', { timeZone: 'Atlantic/Canary', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).format(d);
+    let q = A.SearchMoonQuarter(new Date()); const fases = [];
+    while (q && fases.length < 2) { if (q.quarter === 0 || q.quarter === 2) fases.push(dia(q.time.date)); q = A.NextMoonQuarter(q); }
+    const ocaso = A.SearchRiseSet(A.Body.Sun, o, -1, A.MakeTime(new Date('2026-12-12T12:00:00Z')), 1), orto = A.SearchRiseSet(A.Body.Sun, o, +1, ocaso, 1);
+    out.esperado = { fases, sol: [hm(ocaso.date), hm(orto.date)] };
+    TG_CIELO.cambiarFecha('2026-12-28'); await __espera(200);
+    const li = el => [...el.querySelectorAll('.cielo-ficha-datos li')].map(x => x.textContent);
+    out.luna = li(TG_CIELO.ficha({ planeta: 'Moon' }, new Date())).filter(x => /^Luna (nueva|llena):/.test(x));
+    out.sol = li(TG_CIELO.ficha({ planeta: 'Sun' }, new Date())).filter(x => /Puesta de sol/.test(x));
+    TG_CIELO.estado.fecha = null; TG_CIELO.estado.fechaElegida = false; TG_CIELO.cerrar(); TG_CIELO.abrir();
+    return out;
+  });
+  ok(fichas.luna.length === 2 && fichas.esperado.fases.every((f, i) => fichas.luna[i].endsWith(f)) && fichas.sol.length === 1 && fichas.esperado.sol.every(h => fichas.sol[0].includes(h)),
+     'con el 28-12 elegido en el panel, la ficha de ahora (12-12, 22:00 UTC): la Luna, ' + fichas.luna.join(' y ') + ', y el Sol, ' + (fichas.sol[0] || '—') + ', los de su instante (hasta la nota 130, los del 28)', JSON.stringify(fichas));
   ok(!err.length, 'sin errores de pagina', err.slice(0, 3).join(' · '));
   await ctx.close();
 }
