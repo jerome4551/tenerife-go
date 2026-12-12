@@ -463,6 +463,10 @@ control vigia_estados.py python3 tools/vigia_estados.py --probar
 # rehace datos/titsa-horarios.json con el GTFS de TITSA. Sus controles, sin red: con un GTFS pequeño de prueba, cada
 # viaje en su sentido, los niveles (aviso, alarma), que con alarma no escribe, y su flujo.
 control gtfs_horarios.py python3 tools/gtfs_horarios.py --probar
+# Los recorridos de las lineas de frecuencia con sus dos sentidos (nota 128, 12 de diciembre de 2026): los rehace con el
+# GTFS de TITSA tools/gtfs_recorridos.py, que no corre solo. Sus controles, sin red: con un GTFS pequeño de prueba sobre
+# una copia de datos/titsa.js, cada sentido y su lista, sus tiempos, las restricciones, el catalogo, y otra vez lo mismo.
+control gtfs_recorridos.py python3 tools/gtfs_recorridos.py --probar
 echo; echo "════════ «Antes de salir» y «Mi coche y mi posición»: en los once idiomas, lo que se toca y sin conexion ════════"
 # Desde el 20 de noviembre de 2026. Los dos se cargan al abrirlos (modulos/antes.js y
 # modulos/micoche.js); el del coche, tambien tras arrancar si hay un coche guardado.

@@ -12,7 +12,9 @@ const debe = (t, v, ok) => { P(t, v); if (!ok) { fallos++; console.log('      <-
 
 console.log('=== catalogo ===');
 const cat = Object.entries(CAT);
-debe('paradas', cat.length, cat.length === 2514);
+/* 2514 -> 2516 el 12 de diciembre de 2026 (nota 128): la 8436 «Príncipe Pelinor» (la 448) y la 8439 «Ingeniero Manuel
+   González» (la 120), que el GTFS de TITSA del 8 de diciembre trae y el catalogo no tenia. */
+debe('paradas', cat.length, cat.length === 2516);
 debe('sin municipio', cat.filter(([, p]) => !p.m).length, cat.every(([, p]) => p.m));
 debe('sin nombre', cat.filter(([, p]) => !(p.n || '').trim()).length, cat.every(([, p]) => (p.n || '').trim()));
 debe('claves no numericas', cat.filter(([k]) => !/^\d+$/.test(k)).length, cat.every(([k]) => /^\d+$/.test(k)));
@@ -25,8 +27,14 @@ P('coordenada duplicada exacta', Object.values(coord).filter(a => a.length > 1).
 
 /* El indice parada -> lineas. No se puede deducir de las secuencias: cada
    linea guarda un recorrido y TITSA publica varios patrones por linea. */
+/* Desde la nota 128 (12 de diciembre de 2026) el indice es del GTFS de TITSA del 8 de diciembre, y una parada por la que
+   ya no pasa ninguna linea se queda sin el (siete de la 224 en La Laguna y una de la 470): no sale en el buscador. Lo que no
+   puede es estar en el recorrido de una linea. */
 const conL = cat.filter(([, p]) => Array.isArray(p.l) && p.l.length);
-debe('con indice de lineas (campo l)', conL.length, conL.length === cat.length);
+const enAlguna = new Set(LINES.flatMap(l => (l.paradas || []).map(s => s.stopId).filter(Boolean)));
+const sinLenRecorrido = cat.filter(([k, p]) => !(Array.isArray(p.l) && p.l.length) && enAlguna.has(k));
+debe('con indice de lineas (campo l)', conL.length + ' de ' + cat.length + '; sin el y en un recorrido: ' + sinLenRecorrido.length,
+     sinLenRecorrido.length === 0 && conL.length >= cat.length - 8);
 const numsApp = new Set(LINES.map(l => String(l.numero)));
 const huerfanas = cat.flatMap(([k, p]) => (p.l || []).filter(n => !numsApp.has(n)).map(n => k + '→' + n));
 debe('numeros del indice sin linea en la app', huerfanas.length, huerfanas.length === 0);
@@ -55,16 +63,21 @@ P('por tipo', JSON.stringify(tipos));
 
 console.log('\n=== paradas y trazado ===');
 const tot = LINES.reduce((a, l) => a + l.paradas.length, 0);
-debe('referencias de parada', tot, tot === 6263);
+/* 6263 -> 6506 el 12 de diciembre de 2026 (nota 128): los recorridos de las lineas de frecuencia, de nuevo con el GTFS de
+   TITSA y con sus dos sentidos en la misma lista. */
+debe('referencias de parada', tot, tot === 6506);
 const pid = LINES.flatMap(l => l.paradas.map(p => p.id));
 debe('ids de parada repetidos', pid.length - new Set(pid).size, pid.length === new Set(pid).size);
 debe('referencias huerfanas', LINES.flatMap(l => l.paradas).filter(p => p.stopId && !CAT[p.stopId]).length, true);
 debe('paradas sin municipio', LINES.flatMap(l => l.paradas).filter(p => !p.municipio).length, true);
 let rep = 0; LINES.forEach(l => { for (let i = 1; i < l.paradas.length; i++) if (l.paradas[i].stopId && l.paradas[i].stopId === l.paradas[i-1].stopId) rep++; });
 debe('parada repetida consecutiva', rep, rep === 0);
-const pts = LINES.reduce((a, l) => a + (l.via ? l.via.length : 0), 0);
+/* los tramos del trazado de la vuelta que van por otras calles (viaVuelta, nota 128: una lista de tramos) cuentan como
+   el de la ida */
+const trazados = l => [l.via, ...(Array.isArray(l.viaVuelta) ? l.viaVuelta : [])].filter(v => Array.isArray(v) && v.length > 1);
+const pts = LINES.reduce((a, l) => a + trazados(l).reduce((b, v) => b + v.length, 0), 0);
 let malos = 0, fueraV = 0;
-LINES.forEach(l => (l.via || []).forEach(v => {
+LINES.forEach(l => trazados(l).flat().forEach(v => {
   if (!Array.isArray(v) || v.length !== 2 || !isFinite(v[0]) || !isFinite(v[1])) malos++;
   else if (v[0] < 27.95 || v[0] > 28.62 || v[1] < -16.98 || v[1] > -16.05) fueraV++;
 }));
@@ -74,7 +87,7 @@ const lejos = [];
 LINES.forEach(l => {
   if (!Array.isArray(l.via) || l.via.length < 2) return;
   l.paradas.forEach(p => {
-    const m = distanciaAVia([p.lat, p.lng], l.via);   // al SEGMENTO, nunca al vertice
+    const m = Math.min(...trazados(l).map(v => distanciaAVia([p.lat, p.lng], v)));   // al SEGMENTO, nunca al vertice
     if (m > 200) lejos.push([l.numero, p.nombre, Math.round(m)]);
   });
 });
@@ -771,7 +784,7 @@ console.log('\n=== la tabla «Integridad de datos» de AUDITORIA-FINAL.md ===');
     'Paradas o lugares fuera de Tenerife':
       String(PLACES.filter(p => !caja(p.lat, p.lng)).length + Object.values(CAT).filter(p => !caja(p.la, p.lo)).length),
     'Parada repetida consecutiva en una línea': String(rep),
-    '`via` con punto mal formado': malos + ' de ' + n(pts),
+    '`via` y `viaVuelta` con punto mal formado': malos + ' de ' + n(pts),
     'Lugares completos (id, nombre, categoría, coordenada, color, emoji)':
       String(PLACES.filter(p => COMPLETO.every(c => p[c] !== undefined && p[c] !== null && p[c] !== '')).length),
     'Ids de lugar que cumplen `[a-z0-9-]`': String(PLACES.filter(p => /^[a-z0-9-]+$/.test(p.id)).length),

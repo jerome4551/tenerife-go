@@ -31,6 +31,11 @@
  *   · las paradas por las que una línea de frecuencia no pasa en un sentido (noPasa, del GTFS): ni subir ni bajar
  *     allí, y la parada de al lado que sí (secciones 13 y 15);
  *   · la directa que se queda fuera por la espera y llega antes que el transbordo, como plan (sección 15).
+ * Y lo que decidió Jerome de la 127 (nota 128, 12 de diciembre de 2026: «Si a las dos preguntas»):
+ *   · los recorridos de las líneas de frecuencia, del GTFS de TITSA y con sus dos sentidos: la vuelta por sus calles
+ *     (la 102 hacia el Puerto, por Chamberí), lo que tarda la guagua tramo a tramo y lo que se dibuja (sección 16);
+ *   · los botones del aeropuerto, con las líneas que paran allí, como A→B (sección 16);
+ *   · y el fichero de los horarios, con la huella del recorrido con el que se hizo (secciones 15 y 16).
  *
  * QUE MIRA: eso, sección a sección, en los once idiomas donde hay texto, y que no haya errores de página.
  *
@@ -39,6 +44,19 @@
 'use strict';
 const { chromium } = require(process.env.TGO_PLAYWRIGHT || '/opt/node22/lib/node_modules/playwright');
 const fs = require('fs'), path = require('path');
+/* nota 128: los recorridos de datos/titsa.js, sin hidratar (las claves de cada línea), y su huella: FNV-1a de 32 bits de
+   las claves separadas por comas, en hexadecimal, como la escriben el robot de los horarios (tools/gtfs_horarios.py,
+   huella) y la app (busHuella) */
+const RED = (() => {
+  const t = fs.readFileSync(path.join(__dirname, '..', 'datos', 'titsa.js'), 'utf8'), o = {};
+  for (const m of t.matchAll(/id:"(bus-[^"]+)",[\s\S]*?\bparadas:\[([^\]]*)\]/g)) o[m[1]] = [...m[2].matchAll(/"([^"]+)"/g)].map(x => x[1]);
+  return o;
+})();
+const huella = claves => {
+  let h = 0x811c9dc5;
+  for (const c of claves.join(',')) { h ^= c.charCodeAt(0); h = Math.imul(h, 0x01000193) >>> 0; }
+  return ('0000000' + h.toString(16)).slice(-8);
+};
 const PUERTO = process.argv[2] || '8766';
 const ORIGEN = 'http://127.0.0.1:' + PUERTO;
 const html = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
@@ -92,7 +110,8 @@ async function seccion(t, fn) {
     const r = await p.evaluate(() => {
       const clave = q => q.lat.toFixed(4) + ',' + q.lng.toFixed(4);
       const pos = (l, q) => l.paradas.map((x, i) => clave(x) === clave(q) ? i : -1).filter(i => i >= 0);
-      const T = (l, a, c) => busTimeBetween(l, a, c);
+      // nota 128: el tiempo, por las paradas del sentido 1 (el de las circulares, y el de ir de la primera hacia delante)
+      const T = (l, a, c) => busTimeBetween(l, a, c, 1);
       const circ = TITSA_LINES.filter(l => busEsCircular(l));
       const out = { circulares: circ.length, casos: 0, conCircular: 0, malCircular: [], repetidas: 0, malRepetidas: [] };
       // las circulares: el tiempo de guagua del plan es el de ir hacia delante (dando la vuelta si hace falta)
@@ -121,23 +140,27 @@ async function seccion(t, fn) {
         }
       }
       // las que pasan dos veces por una parada (sin ser circulares): desde la primera parada de la linea, hasta la
-      // primera vez que pasa por la de bajar (hasta la nota 121, la ultima)
+      // primera vez que pasa por la de bajar (hasta la nota 121, la ultima). Nota 128: las veces que pasa en el sentido 1
+      // (el recorrido de una de frecuencia lleva los dos sentidos, y una parada puede estar una vez por sentido: esa no
+      // es pasar dos veces), desde la primera parada por la que pasa en ese sentido
       const soloEsta = (arr, l, q) => arr.filter(x => clave(x.stop) === clave(q))
         .map(x => Object.assign({}, x, { lines: x.lines.filter(y => y.line.id === l.id) })).filter(x => x.lines.length);
       for (const l of TITSA_LINES) {
         if (busEsCircular(l)) continue;
+        const i0 = l.paradas.findIndex((q, i) => !busNoPasa(l, i, 1));
+        if (i0 < 0) continue;
         const vistos = {};
-        l.paradas.forEach((q, i) => { (vistos[clave(q)] = vistos[clave(q)] || []).push(i); });
-        const v = Object.values(vistos).find(x => x.length > 1 && x[0] > 0);
+        l.paradas.forEach((q, i) => { if (!busNoPasa(l, i, 1)) (vistos[clave(q)] = vistos[clave(q)] || []).push(i); });
+        const v = Object.values(vistos).find(x => x.length > 1 && x[0] > i0);
         if (!v) continue;
-        const o = l.paradas[0], d = l.paradas[v[0]];
+        const o = l.paradas[i0], d = l.paradas[v[0]];
         if (vistos[clave(o)].length > 1 || haversineKm(o.lat, o.lng, d.lat, d.lng) < 1.2) continue;
         const oS = soloEsta(paradasPorLinea(o.lat, o.lng), l, o), dS = soloEsta(paradasPorLinea(d.lat, d.lng), l, d);
         if (!oS.length || !dS.length) continue;
         const plan = findBestBusPlan(oS, dS, { cualquierHora: true });
         if (!plan.direct) continue;
         out.repetidas++;
-        const primera = T(l, 0, v[0]), ultima = T(l, 0, v[v.length - 1]);
+        const primera = T(l, i0, v[0]), ultima = T(l, i0, v[v.length - 1]);
         if (Math.abs(plan.direct.busMin - primera) > 0.01) {
           out.malRepetidas.push({ linea: l.numero, a: d.nombre, veces: v, min: Math.round(plan.direct.busMin), primera: Math.round(primera), ultima: Math.round(ultima) });
         }
@@ -309,7 +332,9 @@ async function seccion(t, fn) {
       out.sueltasTrasQuitar = quedan;
       return out;
     });
-    ok(r.otraLinea > 50 && r.ninguna > 50 && r.mal.length === 0,
+    // nota 128: desde que los recorridos de las de frecuencia llevan sus paradas de verdad (y el globo solo dice una de
+    // frecuencia si para alli), quedan menos sin ninguna linea que la lleve: 43 con el GTFS del 8 de diciembre de 2026
+    ok(r.otraLinea > 50 && r.ninguna > 20 && r.mal.length === 0,
       `de las ${r.primeraNoLaLleva} paradas del catálogo que su primera línea no lleva: con otra línea que la lleva (${r.otraLinea}), esa línea; con ninguna (${r.ninguna}), la parada sola; y su marcador y su globo (seis de cada)`, r);
     ok(r.sueltasTrasQuitar === 0, '«Quitar todas» quita también la parada que se pintó sola', r);
   });
@@ -923,7 +948,10 @@ async function seccion(t, fn) {
       if (malos.length || !pm['miércoles'].quitados || !(pm['sábado'].quitados < pm['miércoles'].quitados)) mal('tramos', 'los tramos que se pueden hacer', malos.slice(0, 5));
       // a3) de Aguamansa al Puerto de la Cruz, en A→B y en «Organice su día» (lo de la pregunta 2 de la nota 122: «Hoy la
       //     tarjeta ofrecería subir en Aguamansa a la 348 de las 16:52 hacia el Puerto, y no paran»): sin sus
-      //     restricciones se sube a la 348 de Aguamansa para abajo; con ellas, no
+      //     restricciones, el tramo de la 348 de Aguamansa para abajo se puede hacer; con ellas, no, y ni A→B ni
+      //     «Organice su día» suben a ella allí. Nota 128: desde que la 345 tiene sus dos sentidos y sus minutos del GTFS
+      //     (Aguamansa está en los dos), los planes van en la 345 aun sin las restricciones: se mira el tramo, y que con
+      //     ellas hay plan en guagua
       const L348 = TITSA_LINES.find(l => l.id === 'bus-348'), P = L348.paradas;
       const iAgu = P.findIndex(x => x.stopId === '4252'), iPto = P.length - 1;
       const enP = st => P.findIndex(x => x.lat === st.lat && x.lng === st.lng);
@@ -943,17 +971,19 @@ async function seccion(t, fn) {
       const guardadas = L348.restricciones;
       L348.restricciones = undefined;
       _dpTramos.clear();
-      const sinR = sube348(plan()), dpSin = dpTramo(A, B, 'guagua');
+      const tramoSin = !!busTramoHasta(L348, iAgu, [iPto], false), sinR = sube348(plan()), dpSin = dpTramo(A, B, 'guagua');
       L348.restricciones = guardadas;
       _dpTramos.clear();
-      const conRes = sube348(plan()), dpCon = dpTramo(A, B, 'guagua');
+      const tramoCon = !!busTramoHasta(L348, iAgu, [iPto], false), plCon = plan(), conRes = sube348(plCon), dpCon = dpTramo(A, B, 'guagua');
       _dpTramos.clear();
       const ver = t => t && { lineas: (t.lineas || []).map(x => x.numero), subir: t.subir, bajar: t.bajar, aPie: !!t.aPie, sinGuagua: !!t.sinGuagua };
-      out.casos.aguamansa = { iAgu, sinR, conR: conRes, dpSin: ver(dpSin), dpCon: ver(dpCon) };
-      if (iAgu < 0 || !sinR.some(i => i >= iAgu && i < iPto)) mal('aguamansa', 'sin sus restricciones, A→B subía a la 348 de Aguamansa para abajo', out.casos.aguamansa);
+      out.casos.aguamansa = { iAgu, tramoSin, tramoCon, sinR, conR: conRes, dpSin: ver(dpSin), dpCon: ver(dpCon),
+                              conPlan: plCon.direct ? plCon.direct.line.numero : (plCon.transfer ? plCon.transfer.line1.numero + '+' + plCon.transfer.line2.numero : null) };
+      if (iAgu < 0 || !tramoSin) mal('aguamansa', 'sin sus restricciones, el tramo de la 348 de Aguamansa al Puerto se podía hacer', out.casos.aguamansa);
+      if (tramoCon) mal('aguamansa', 'con ellas, el tramo de la 348 de Aguamansa al Puerto no se puede hacer', out.casos.aguamansa);
       if (conRes.some(i => i >= iAgu && i < iPto)) mal('aguamansa', 'con ellas, A→B no sube a la 348 de Aguamansa para abajo', out.casos.aguamansa);
-      if (!dpSube(dpSin)) mal('aguamansa', 'sin sus restricciones, «Organice su día» subía a la 348 en Aguamansa', out.casos.aguamansa);
       if (dpSube(dpCon)) mal('aguamansa', 'con ellas, «Organice su día» no sube a la 348 de Aguamansa para abajo', out.casos.aguamansa);
+      if (!out.casos.aguamansa.conPlan || !dpCon || dpCon.aPie || dpCon.sinGuagua) mal('aguamansa', 'con ellas, hay plan en guagua de Aguamansa al Puerto', out.casos.aguamansa);
       // b) la tarjeta sin guagua: «Sin guagua», en los once idiomas, con el origen en el mar (ninguna parada cerca)
       const TITULO = { es: 'Sin guagua', en: 'No bus', fr: 'Pas de bus', de: 'Kein Bus', it: 'Nessun autobus', nl: 'Geen bus',
         zh: '没有公交', zht: '沒有公車', bg: 'Няма автобус', pl: 'Brak autobusu', ro: 'Fără autobuz' };
@@ -976,7 +1006,8 @@ async function seccion(t, fn) {
     ok(de('tramos').length === 0 && !!pm['miércoles'] && pm['miércoles'].quitados > 0,
       'todos los pares de paradas de esas líneas (' + cuenta('miércoles') + '; ' + cuenta('sábado') + '): no se sube ni se baja donde TITSA dice que no, '
       + 'las notas de los laborables solo los laborables, ni donde la línea no pasa (noPasa); y lo demás se puede', de('tramos'));
-    ok(de('aguamansa').length === 0, 'de Aguamansa al Puerto de la Cruz: sin las restricciones, A→B y «Organice su día» subían a la 348 en Aguamansa; con ellas, no', de('aguamansa').length ? de('aguamansa') : r.casos.aguamansa);
+    ok(de('aguamansa').length === 0, 'de Aguamansa al Puerto de la Cruz: el tramo de la 348, sin las restricciones sí y con ellas no; y con ellas, ni A→B ni «Organice su día» suben a la 348 allí, y van en guagua ('
+      + ((r.casos.aguamansa || {}).conPlan || '-') + ')', de('aguamansa').length ? de('aguamansa') : r.casos.aguamansa);
     ok(de('titulo').length === 0, 'la tarjeta sin guagua dice «Sin guagua» en los once idiomas (' + Object.values(r.casos.titulos || {}).join(' · ') + ')', de('titulo'));
   });
 
@@ -1186,108 +1217,143 @@ async function seccion(t, fn) {
       const mal = (clave, que, det) => out.mal.push(clave + ': ' + que + (det !== undefined ? ' — ' + JSON.stringify(det).slice(0, 400) : ''));
       const lin = id => TITSA_LINES.find(l => l.id === id);
       const fc = window.fechaCanaria;
-      // a0) las siete notas de los laborables
+      // a0) las seis notas de los laborables (eran siete: desde la nota 128 la 100 ya no pasa por la avenida Tres de Mayo, y
+      //     la suya se queda fuera)
       const lab = [];
       for (const l of TITSA_LINES) for (const x of (l.restricciones || [])) if (x.dias !== undefined) lab.push({ l: l.numero, s: x.sentido, no: x.no, t: x.desde + '-' + x.hasta, cita: / de laborables[ :]/.test(x.fuente), dias: x.dias });
       out.casos.laborables = lab.map(x => x.l + ' ' + x.s + ' ' + x.no + ' ' + x.t).sort();
-      if (lab.length !== 7 || lab.some(x => x.dias !== 'laborables' || !x.cita)
-          || JSON.stringify(lab.map(x => x.l).sort()) !== JSON.stringify(['100', '100', '100', '102', '102', '103', '108']))
-        mal('laborables', 'las siete notas de los laborables (la 100, tres; la 102, dos; la 103 y la 108)', lab);
+      if (lab.length !== 6 || lab.some(x => x.dias !== 'laborables' || !x.cita)
+          || JSON.stringify(lab.map(x => x.l).sort()) !== JSON.stringify(['100', '100', '102', '102', '103', '108']))
+        mal('laborables', 'las seis notas de los laborables (la 100 y la 102, dos; la 103 y la 108, una)', lab);
       // a1) busDiaLaborable, sin el fichero: de lunes a viernes, si
       const dias = { mie: { iso: MIE, dia: 3 }, sab: { iso: SAB, dia: 6 }, dom: { iso: '2026-12-20', dia: 0 }, lun: { iso: '2026-12-14', dia: 1 } };
       const vale = {};
       for (const [k, d] of Object.entries(dias)) { window.fechaCanaria = () => d; vale[k] = busDiaLaborable(); }
       out.casos.vale = vale;
       if (!vale.mie || vale.sab || vale.dom || !vale.lun) mal('laborables', 'busDiaLaborable: de lunes a viernes, sí; sábado y domingo, no', vale);
-      // a2) la 108, del Intercambiador de La Laguna (25) al de Santa Cruz (34): la (6) de los laborables no la deja subir
+      // a2) la 108, del Intercambiador de La Laguna al de Santa Cruz (las puntas de su nota de los laborables, que no la
+      //     deja subir)
       const L108 = lin('bus-108'), P = L108.paradas;
+      const r108 = (L108.restricciones || []).find(x => x.dias === 'laborables' && x.sentido === 1 && x.no === 'subir') || {};
+      const iA = r108.desde, iB = r108.hasta;
       const sola = i => [{ stop: P[i], lines: [{ line: L108, stopIndex: i }], walkKm: 0, rectaKm: 0 }];
-      const plan108 = (d, op) => { window.fechaCanaria = () => d; const pl = findBestBusPlan(sola(25), sola(34), op); return !!(pl.direct && pl.direct.line === L108); };
-      const c108 = { mie: plan108(dias.mie), sab: plan108(dias.sab), dom: plan108(dias.dom), sabSinDia: plan108(dias.sab, { cualquierHora: true }) };
+      const plan108 = (d, op) => { window.fechaCanaria = () => d; const pl = findBestBusPlan(sola(iA), sola(iB), op); return !!(pl.direct && pl.direct.line === L108); };
+      const c108 = { iA, iB, mie: plan108(dias.mie), sab: plan108(dias.sab), dom: plan108(dias.dom), sabSinDia: plan108(dias.sab, { cualquierHora: true }) };
       window.fechaCanaria = () => dias.sab; _busSinDia = false;
-      c108.tramoSab = !!busTramoHasta(L108, 25, [34], false);
+      c108.tramoSab = !!busTramoHasta(L108, iA, [iB], false);
       window.fechaCanaria = () => dias.mie;
-      c108.tramoMie = !!busTramoHasta(L108, 25, [34], false);
+      c108.tramoMie = !!busTramoHasta(L108, iA, [iB], false);
       out.casos.l108 = c108;
-      if (P[25].stopId !== '2625' || P[34].stopId !== '2418' || c108.mie || !c108.sab || !c108.dom || c108.sabSinDia || !c108.tramoSab || c108.tramoMie)
+      if (!P[iA] || !P[iB] || P[iA].stopId !== '2625' || P[iB].stopId !== '9181' || c108.mie || !c108.sab || !c108.dom || c108.sabSinDia || !c108.tramoSab || c108.tramoMie)
         mal('laborables', 'la 108 de La Laguna a Santa Cruz: el miércoles no; el sábado y el domingo, sí; en «Organice su día», no', c108);
       window.fechaCanaria = () => dias.mie;
-      // b1) noPasa, de datos/titsa.js (sin el fichero): la 102 al Puerto (-1) no pasa por Meridiano (30); a Santa Cruz, sí
+      // b1) noPasa, de datos/titsa.js (sin el fichero). Nota 128: el recorrido lleva los dos sentidos, cada uno con sus
+      //     paradas. La 102 y la 108: hacia Santa Cruz (1) por Meridiano (9413), y al Puerto o a Icod (-1) por Chamberí
+      //     (1279). La 103 ya no lleva Santa Cruz en su recorrido (del 8 al 21 de diciembre va de La Laguna al Puerto), y
+      //     sus paradas del Puerto, en los dos sentidos
       const L102 = lin('bus-102'), L103 = lin('bus-103');
-      const b1 = { m102vuelta: busNoPasa(L102, 30, -1), m102ida: busNoPasa(L102, 30, 1), m108vuelta: busNoPasa(L108, 33, -1), m108ida: busNoPasa(L108, 33, 1),
-        sc103: [4, 5, 6].map(i => busNoPasa(L103, i, 1) && busNoPasa(L103, i, -1)), puerto103: [0, 1, 2, 3].map(i => busNoPasa(L103, i, 1) || busNoPasa(L103, i, -1)) };
+      const en = (l, k) => l.paradas.findIndex(q => q.stopId === k);
+      const iM102 = en(L102, '9413'), iC102 = en(L102, '1279'), iM108 = en(L108, '9413'), iC108 = en(L108, '1279');
+      const b1 = { iM102, iC102, iM108, iC108,
+        m102vuelta: busNoPasa(L102, iM102, -1), m102ida: busNoPasa(L102, iM102, 1), c102vuelta: busNoPasa(L102, iC102, -1), c102ida: busNoPasa(L102, iC102, 1),
+        m108vuelta: busNoPasa(L108, iM108, -1), m108ida: busNoPasa(L108, iM108, 1), c108vuelta: busNoPasa(L108, iC108, -1), c108ida: busNoPasa(L108, iC108, 1),
+        sc103: ['2521', '9413', '9181'].map(k => en(L103, k)),
+        puerto103: ['5090', '4042', '4043', '4044'].map(k => { const i = en(L103, k); return i < 0 || busNoPasa(L103, i, 1) || busNoPasa(L103, i, -1); }) };
       out.casos.noPasa = b1;
-      if (L102.paradas[30].stopId !== '9413' || L108.paradas[33].stopId !== '9413' || !b1.m102vuelta || b1.m102ida || !b1.m108vuelta || b1.m108ida
-          || b1.sc103.some(x => !x) || b1.puerto103.some(x => x))
-        mal('noPasa', 'la 102 y la 108 no pasan por Meridiano hacia el Puerto o Icod, y sí hacia Santa Cruz; la 103, ni por Fray Luis, ni por Meridiano ni por el Intercambiador de Santa Cruz', b1);
+      if ([iM102, iC102, iM108, iC108].some(i => i < 0) || !b1.m102vuelta || b1.m102ida || b1.c102vuelta || !b1.c102ida
+          || !b1.m108vuelta || b1.m108ida || b1.c108vuelta || !b1.c108ida || b1.sc103.some(i => i >= 0) || b1.puerto103.some(x => x))
+        mal('noPasa', 'la 102 y la 108, hacia Santa Cruz por Meridiano y al Puerto o a Icod por Chamberí; la 103, sin Santa Cruz y con el Puerto en los dos sentidos', b1);
       // b2) paradasPorLinea en Meridiano: la 102, con su parada mas cercana (Meridiano) y la de al lado por la que si pasa hacia el Puerto
-      const M = L102.paradas[30];
-      const en = paradasPorLinea(M.lat, M.lng);
-      const de102 = en.flatMap(e => e.lines.filter(x => x.line === L102).map(x => ({ i: x.stopIndex, km: Math.round(e.walkKm * 1000) })));
+      const M = L102.paradas[iM102];
+      const enM = paradasPorLinea(M.lat, M.lng);
+      const de102 = enM.flatMap(e => e.lines.filter(x => x.line === L102).map(x => ({ i: x.stopIndex, km: Math.round(e.walkKm * 1000) })));
       // una línea sale más de una vez solo si su parada más cercana es de las que no pasa en algún sentido
       const vistasL = new Map();
-      en.forEach((e, k) => new Set(e.lines.map(x => x.line)).forEach(l => { if (!vistasL.has(l)) vistasL.set(l, []); vistasL.get(l).push(k); }));
+      enM.forEach((e, k) => new Set(e.lines.map(x => x.line)).forEach(l => { if (!vistasL.has(l)) vistasL.set(l, []); vistasL.get(l).push(k); }));
       const repetidas = [...vistasL.entries()].filter(([l, ks]) => ks.length > 1 && !(busEsCircular(l) ? [1] : [1, -1])
-        .some(s => en[ks[0]].lines.filter(x => x.line === l).every(x => busNoPasa(l, x.stopIndex, s)))).map(([l]) => l.numero);
+        .some(s => enM[ks[0]].lines.filter(x => x.line === l).every(x => busNoPasa(l, x.stopIndex, s)))).map(([l]) => l.numero);
       out.casos.meridiano = { de102, repetidas, masDeUna: [...vistasL.values()].filter(ks => ks.length > 1).length };
-      if (de102.length !== 2 || de102[0].i !== 30 || busNoPasa(L102, de102[1].i, -1) || repetidas.length)
+      if (de102.length !== 2 || de102[0].i !== iM102 || busNoPasa(L102, de102[1].i, -1) || repetidas.length)
         mal('noPasa', 'paradasPorLinea en Meridiano: la 102 en Meridiano y en la más cercana por la que sí pasa hacia el Puerto; las líneas sin paradas que no pasan, una vez', out.casos.meridiano);
-      // b3) de Meridiano al Puerto de la Cruz, y del Puerto al Intercambiador de Santa Cruz, en «Organice su día»: sin el
-      //     noPasa, la 103, que sube en Meridiano y llega a Santa Cruz; con él, ni la 102, ni la 108 ni la 103 suben en
-      //     Meridiano, y la 103 no llega a Santa Cruz
-      const Pto = L102.paradas[0], ISC = L103.paradas[6];
-      const subeEn = (pl, ids) => [pl.direct, pl.transfer].filter(Boolean).flatMap(b => b.type === 'transfer'
-        ? [[b.line1, b.boardStop], [b.line2, b.transferStop]] : [[b.line, b.boardStop]]).filter(([l]) => ids.includes(l.id)).map(([l, st]) => l.numero + '@' + st.stopId);
-      const usa = (pl, id) => [pl.direct, pl.transfer].filter(Boolean).some(b => b.line === lin(id) || b.line1 === lin(id) || b.line2 === lin(id));
+      // b3) de Meridiano al Puerto de la Cruz, y del Puerto a Chamberí: con el noPasa, ningún plan de «Organice su día» sube
+      //     en Meridiano a la 102 o a la 108 hacia el Puerto, ni baja de la 102 en Chamberí viniendo del Puerto; y el tramo
+      //     de la 102 de Meridiano al Puerto, y del Puerto a Chamberí, no se puede hacer; sin el noPasa, sí
+      const Pto = L102.paradas[0], Cha = L102.paradas[iC102];
+      const tramos = pl => [pl.direct, pl.transfer].filter(Boolean).flatMap(b => b.type === 'transfer'
+        ? [[b.line1, b.boardStop, b.transferStop], [b.line2, b.transferStop, b.alightStop]] : [[b.line, b.boardStop, b.alightStop]]);
+      const subeEn = (pl, ids) => tramos(pl).filter(([l]) => ids.includes(l.id)).map(([l, a]) => l.numero + '@' + a.stopId);
+      const bajaEn = (pl, ids) => tramos(pl).filter(([l]) => ids.includes(l.id)).map(([l, a, b]) => l.numero + '@' + b.stopId);
+      const iP102 = en(L102, '5090');
       const planes = () => ({
         meridiano: subeEn(findBestBusPlan(paradasPorLinea(M.lat, M.lng), paradasPorLinea(Pto.lat, Pto.lng), { cualquierHora: true }), ['bus-102', 'bus-108', 'bus-103']),
-        sc103: usa(findBestBusPlan(paradasPorLinea(Pto.lat, Pto.lng), paradasPorLinea(ISC.lat, ISC.lng), { cualquierHora: true }), 'bus-103') });
+        chamberi: bajaEn(findBestBusPlan(paradasPorLinea(Pto.lat, Pto.lng), paradasPorLinea(Cha.lat, Cha.lng), { cualquierHora: true }), ['bus-102']),
+        tramoM: !!busTramoHasta(L102, iM102, [iP102], false), tramoC: !!busTramoHasta(L102, iP102, [iC102], false) });
       const con = planes();
       const guardadas = ['bus-102', 'bus-108', 'bus-103'].map(id => [lin(id), lin(id).noPasa]);
       guardadas.forEach(([l]) => { l.noPasa = undefined; });
       const sin = planes();
       guardadas.forEach(([l, np]) => { l.noPasa = np; });
       out.casos.planes = { con, sin };
-      if (con.meridiano.some(x => x.endsWith('@9413')) || con.sc103 || !sin.meridiano.includes('103@9413') || !sin.sc103)
-        mal('noPasa', 'de Meridiano al Puerto, y del Puerto al Intercambiador de Santa Cruz: sin el noPasa, la 103 en Meridiano y hasta Santa Cruz; con él, no', out.casos.planes);
+      if (con.meridiano.some(x => x.endsWith('@9413')) || con.chamberi.includes('102@1279') || con.tramoM || con.tramoC || !sin.tramoM || !sin.tramoC)
+        mal('noPasa', 'de Meridiano al Puerto, y del Puerto a Chamberí: con el noPasa, ni los planes ni el tramo de la 102; sin él, el tramo sí', out.casos.planes);
       window.fechaCanaria = fc;
       return out;
     }, [MIE, SAB]);
     const de = (...k) => r.mal.filter(x => k.some(c => x.startsWith(c + ': ')));
-    ok(de('laborables').length === 0, 'las siete notas de los laborables (' + (r.casos.laborables || []).join(', ') + '), solo los laborables: la 108 de La Laguna a Santa Cruz, el miércoles no y el sábado y el domingo sí; sin día («Organice su día»), no',
+    ok(de('laborables').length === 0, 'las seis notas de los laborables (' + (r.casos.laborables || []).join(', ') + '), solo los laborables: la 108 de La Laguna a Santa Cruz, el miércoles no y el sábado y el domingo sí; sin día («Organice su día»), no',
       de('laborables').length ? de('laborables') : r.casos.l108);
-    ok(de('noPasa').length === 0, 'donde no pasa (noPasa de datos/titsa.js, sin el fichero): Meridiano hacia el Puerto y hacia Icod, la 103 en Santa Cruz; la parada de al lado; y los planes, con y sin él',
+    ok(de('noPasa').length === 0, 'donde no pasa (noPasa de datos/titsa.js, sin el fichero): Meridiano y Chamberí, en su sentido; la 103 sin Santa Cruz; la parada de al lado; y los planes, con y sin él',
       de('noPasa').length ? de('noPasa') : r.casos.planes);
 
-    // a) y b) con el fichero: sus festivos y su «no_pasa», en sus fechas; fuera de ellas, lo de datos/titsa.js
-    const { ctx: c7, p: q } = await abrir({ nombre: 'laborables-y-no-pasa', conHorarios: true,
-      horariosMas: { festivos: [LUN], no_pasa: { 'bus-102': { '-1': [[29, 29]] } } } });
-    const f = await q.evaluate(async ([MIE, LUN, ANT]) => {
+    // a) y b) con el fichero: sus festivos y su «no_pasa», en sus fechas; fuera de ellas, lo de datos/titsa.js. Nota 128:
+    //    su «no_pasa» solo vale con la huella del recorrido de cada línea («red»); sin ella (un fichero de antes de la nota
+    //    128) o con otra, el de datos/titsa.js
+    const idx = (id, k) => RED[id].indexOf(k);
+    const i102M = idx('bus-102', '9413'), i102C = idx('bus-102', '1279');
+    const i103B = RED['bus-103'].findIndex((k, i) => k === '4045');   // Puente del Botánico, solo hacia La Laguna
+    const conRed = { 'bus-102': huella(RED['bus-102']), 'bus-103': huella(RED['bus-103']) };
+    const ver = async (q, MIE, LUN, ANT) => q.evaluate(async ([MIE, LUN, ANT, i102M, i102C, i103B]) => {
       const out = {};
       const lin = id => TITSA_LINES.find(l => l.id === id);
       await horariosCargar();
       const L102 = lin('bus-102'), L103 = lin('bus-103');
-      const ver = () => ({ lab: busDiaLaborable(), m30: busNoPasa(L102, 30, -1), m29: busNoPasa(L102, 29, -1), sc103: busNoPasa(L103, 5, 1) });
+      const ver = () => ({ lab: busDiaLaborable(), mM: busNoPasa(L102, i102M, -1), mC: busNoPasa(L102, i102C, -1), b103: busNoPasa(L103, i103B, -1),
+                           vale102: busRedVale('bus-102') });
       window.fechaCanaria = () => ({ iso: MIE, dia: 3 }); out.mie = ver();
       window.fechaCanaria = () => ({ iso: LUN, dia: 1 }); out.lun = ver();
       window.fechaCanaria = () => ANT; out.antes = ver();
       out.festivos = TITSA_HORARIOS.festivos;
       return out;
-    }, [MIE, LUN, ANT]);
+    }, [MIE, LUN, ANT, i102M, i102C, i103B]);
+    const { ctx: c7, p: q } = await abrir({ nombre: 'laborables-y-no-pasa', conHorarios: true,
+      horariosMas: { festivos: [LUN], no_pasa: { 'bus-102': { '-1': [[i102C, i102C]] } }, red: conRed } });
+    const f = await ver(q, MIE, LUN, ANT);
     await c7.close();
     const laborableAntes = f.antes && ANT.dia >= 1 && ANT.dia <= 5;
     ok(f.mie && f.mie.lab === true && f.lun.lab === false && f.antes.lab === laborableAntes,
       'con el fichero: el lunes ' + LUN + ', en sus «festivos», no es laborable; el miércoles, sí; antes de sus fechas, su «festivos» no cuenta', f);
-    ok(f.mie && f.mie.m30 === false && f.mie.m29 === true && f.mie.sc103 === false && f.antes.m30 === true && f.antes.m29 === false && f.antes.sc103 === true,
-      'con el fichero, en sus fechas, su «no_pasa» (la 102, solo en la 29; la 103, en ninguna); fuera de ellas, el noPasa de datos/titsa.js', f);
+    ok(f.mie && f.mie.vale102 === true && f.mie.mM === false && f.mie.mC === true && f.mie.b103 === false
+       && f.antes.mM === true && f.antes.mC === false && f.antes.b103 === true,
+      'con el fichero y la huella de cada recorrido, en sus fechas, su «no_pasa» (la 102, solo en Chamberí; la 103, en ninguna); fuera de ellas, el noPasa de datos/titsa.js', f);
+    const { ctx: c7b, p: qb } = await abrir({ nombre: 'no-pasa-sin-huella', conHorarios: true,
+      horariosMas: { no_pasa: { 'bus-102': { '-1': [[i102C, i102C]] } } }, horariosSin: ['red'] });
+    const fb = await ver(qb, MIE, LUN, ANT);
+    await c7b.close();
+    const { ctx: c7c, p: qc } = await abrir({ nombre: 'no-pasa-otra-huella', conHorarios: true,
+      horariosMas: { no_pasa: { 'bus-102': { '-1': [[i102C, i102C]] } }, red: { 'bus-102': '00000000', 'bus-103': conRed['bus-103'] } } });
+    const fc2 = await ver(qc, MIE, LUN, ANT);
+    await c7c.close();
+    ok(fb.mie && fb.mie.vale102 === null && fb.mie.mM === true && fb.mie.mC === false
+       && fc2.mie && fc2.mie.vale102 === false && fc2.mie.mM === true && fc2.mie.mC === false,
+      'nota 128: un «no_pasa» sin la huella del recorrido (un fichero de antes de la nota 128), o con la de otro recorrido, no cuenta: el noPasa de datos/titsa.js', { sinHuella: fb.mie, otraHuella: fc2.mie });
     const { ctx: c8, p: q8 } = await abrir({ nombre: 'sin-no-pasa', conHorarios: true, horariosSin: ['no_pasa'] });
-    const g = await q8.evaluate(async MIE => {
+    const g = await q8.evaluate(async ([MIE, i102M]) => {
       await horariosCargar();
       window.fechaCanaria = () => ({ iso: MIE, dia: 3 });
-      return { tiene: 'no_pasa' in TITSA_HORARIOS, m30: busNoPasa(TITSA_LINES.find(l => l.id === 'bus-102'), 30, -1) };
-    }, MIE);
+      return { tiene: 'no_pasa' in TITSA_HORARIOS, mM: busNoPasa(TITSA_LINES.find(l => l.id === 'bus-102'), i102M, -1) };
+    }, [MIE, i102M]);
     await c8.close();
-    ok(g.tiene === false && g.m30 === true, 'con un fichero sin «no_pasa» (como el de antes del robot), en sus fechas: el noPasa de datos/titsa.js', g);
+    ok(g.tiene === false && g.mM === true, 'con un fichero sin «no_pasa» (como el de antes del robot), en sus fechas: el noPasa de datos/titsa.js', g);
 
     // c) la directa que llega antes que el transbordo, con el horario de TITSA (como la medida de la nota 125)
     const { ctx: c9, p: q9 } = await abrir({ nombre: 'directa-antes', conHorarios: true });
@@ -1395,6 +1461,131 @@ async function seccion(t, fn) {
       dd('plan').length ? dd('plan') : d.casos);
     ok(dd('tarjeta').length === 0, 'la tarjeta (' + (d.caso ? d.caso.id + ' ' + d.caso.iA + '→' + d.caso.iB : '-') + '): la directa con su hora y, debajo, «' + (d.tarjeta || '').replace(/^⚠️ /, '') + '», en los once idiomas; y si llega después, como en la nota 125',
       dd('tarjeta'));
+  });
+
+  await seccion('16. Los recorridos de los dos sentidos, los botones del aeropuerto y la huella del recorrido', async () => {
+    // nota 128 (Jerome, a las dos preguntas de la nota 127: «Si a las dos preguntas»), en la página sin el fichero de
+    // horarios: el noPasa de datos/titsa.js
+    const r = await p.evaluate(() => {
+      const out = { mal: [], casos: {} };
+      const mal = (clave, que, det) => out.mal.push(clave + ': ' + que + (det !== undefined ? ' — ' + JSON.stringify(det).slice(0, 500) : ''));
+      const lin = id => TITSA_LINES.find(l => l.id === id);
+      const en = (l, k) => l.paradas.findIndex(q => q.stopId === k);
+      const pasa = (l, k, s) => l.paradas.some((q, i) => q.stopId === k && !busNoPasa(l, i, s));
+      const hacia = (l, s) => { const i = s === 1 ? [...l.paradas.keys()].reverse().find(i => !busNoPasa(l, i, 1)) : l.paradas.findIndex((q, i) => !busNoPasa(l, i, -1)); return i >= 0 ? l.paradas[i].stopId : null; };
+      // a) los recorridos: la 111 hacia Costa Adeje para en Radazul y en Candelaria, y no entra en el aeropuerto del sur;
+      //    la 127 ya no va a Santa Cruz; la 934, solo en el sentido de casi todos sus viajes
+      const L111 = lin('bus-111'), L127 = lin('bus-127'), L934 = lin('bus-934');
+      const sur = [1, -1].find(s => hacia(L111, s) === '7142');
+      const a = { sur, radazul: sur && pasa(L111, '1115', sur), candelaria: sur && pasa(L111, '7119', sur), tfs111: en(L111, '7571'),
+                  sc127: en(L127, '9181'), l934: [1, -1].map(s => L934.paradas.every((q, i) => busNoPasa(L934, i, s))) };
+      out.casos.recorridos = a;
+      if (!a.sur || !a.radazul || !a.candelaria || a.tfs111 !== -1 || a.sc127 !== -1 || a.l934.filter(Boolean).length !== 1)
+        mal('recorridos', 'la 111 hacia Costa Adeje por Radazul y Candelaria, sin el aeropuerto; la 127 sin Santa Cruz; la 934, en un solo sentido', a);
+      // b) A→B con la vuelta: de Chamberí (la 102 hacia el Puerto pasa por ella) al Puerto de la Cruz
+      const L102 = lin('bus-102'), iC = en(L102, '1279'), iP = en(L102, '5090');
+      const t102 = busTramoHasta(L102, iC, [iP], false);
+      const C = L102.paradas[iC], Pto = L102.paradas[iP];
+      const pl = findBestBusPlan(paradasPorLinea(C.lat, C.lng), paradasPorLinea(Pto.lat, Pto.lng), { cualquierHora: true });
+      const alPuerto = ['bus-100', 'bus-102', 'bus-108'].map(lin);
+      const usa102 = [pl.direct, pl.transfer].filter(Boolean).some(b => alPuerto.includes(b.line || b.line1) && b.boardStop.stopId === '1279');
+      out.casos.chamberi = { iC, iP, tramo: t102 && { idx: t102.idx, min: Math.round(t102.min) }, usa102, plan: pl.direct ? pl.direct.line.numero + '@' + pl.direct.boardStop.stopId : (pl.transfer ? pl.transfer.line1.numero + '+' + pl.transfer.line2.numero : '-') };
+      if (iC < 0 || !t102 || t102.idx !== iP || !usa102) mal('vuelta', 'de Chamberí al Puerto de la Cruz: el tramo de la 102, que pasa por Chamberí hacia el Puerto, y el plan, subiendo en Chamberí (la 100, la 102 o la 108)', out.casos.chamberi);
+      // c) el tiempo en guagua (nota 128). Con lo que tarda hasta cada parada («tiempos» el 1, «tiemposVuelta» el -1, del
+      //    GTFS): la diferencia entre las dos; la 100 hacia Santa Cruz, del Puerto a El Canario, 32 minutos (por los km
+      //    salían 7). Sin ellos (una línea que no los trae), sus minutos por los km de las paradas de su sentido: del
+      //    Intercambiador de La Laguna al de Santa Cruz, hacia el Puerto (-1), por Chamberí, y no por la lista entera
+      //    (con las de la ida en medio); y cada sentido entero, sus minutos («minutos» el 1, «minutosVuelta» el -1)
+      const L100 = lin('bus-100'), iP100 = en(L100, '5090'), iC100 = en(L100, '4048');
+      const t100 = { gtfs: Math.abs(L100.tiemposVuelta[iC100] - L100.tiemposVuelta[iP100]), app: busTimeBetween(L100, iC100, iP100, -1) };
+      const iL = en(L102, '2625'), iS = en(L102, '9181');
+      const sinT = Object.assign({}, L102, { tiempos: undefined, tiemposVuelta: undefined });
+      const km = s => { let k = 0, prev = iL; for (let i = iL + 1; i <= iS; i++) { if (i < iS && busNoPasa(L102, i, s)) continue; const a = L102.paradas[prev], b = L102.paradas[i]; k += haversineKm(a.lat, a.lng, b.lat, b.lng); prev = i; } return k; };
+      const total = s => { let k = 0, prev = -1; L102.paradas.forEach((q, i) => { if (busNoPasa(L102, i, s)) return; if (prev >= 0) { const a = L102.paradas[prev]; k += haversineKm(a.lat, a.lng, q.lat, q.lng); } prev = i; }); return k; };
+      let kmTodas = 0;
+      for (let i = iL; i < iS; i++) { const a = L102.paradas[i], b = L102.paradas[i + 1]; kmTodas += haversineKm(a.lat, a.lng, b.lat, b.lng); }
+      const c = { conTiempos: busTimeBetween(L102, iL, iS, -1), deTiempos: Math.abs(L102.tiemposVuelta[iS] - L102.tiemposVuelta[iL]),
+                  sinTiempos: busTimeBetween(sinT, iL, iS, -1), aMano: L102.minutosVuelta * km(-1) / total(-1), kmSentido: km(-1), kmTodas };
+      const punta = (l, s) => { const sv = l.paradas.map((q, i) => i).filter(i => !busNoPasa(l, i, s)); return busTimeBetween(l, sv[0], sv[sv.length - 1], s); };
+      const enteros = ['bus-102', 'bus-127', 'bus-100'].map(id => { const l = lin(id); return [id, l.minutos, l.minutosVuelta, punta(l, 1), punta(l, -1)]; });
+      out.casos.tiempo = Object.fromEntries(Object.entries(c).map(([k, v]) => [k, Math.round(v * 10) / 10]));
+      out.casos.tiempo.la100 = t100;
+      out.casos.tiempo.enteros = enteros.map(x => x.map(v => typeof v === 'number' ? Math.round(v * 10) / 10 : v));
+      if (!(Math.abs(t100.app - 32) < 0.01) || !(Math.abs(t100.app - t100.gtfs) < 1e-9) || !(Math.abs(c.conTiempos - c.deTiempos) < 1e-9)
+          || !(Math.abs(c.sinTiempos - c.aMano) < 0.01) || !(c.kmSentido < c.kmTodas)
+          || !enteros.every(([id, m1, m2, t1, t2]) => Number.isInteger(m1) && Number.isInteger(m2) && Math.abs(t1 - m1) <= 0.5 && Math.abs(t2 - m2) <= 0.5)
+          || lin('bus-127').minutos > 30)
+        mal('tiempo', 'el tiempo: con «tiempos», la diferencia (la 100, del Puerto a El Canario, 32 minutos); sin ellos, sus minutos por las paradas de su sentido; cada sentido entero, sus minutos', out.casos.tiempo);
+      // d) los botones del aeropuerto: las líneas que paran (busParaAlli); hoy, sin la 111, la 114 ni la 012
+      const num = w => airportLines(w).map(l => l.numero).sort();
+      const d = { sur: num('south'), norte: num('north') };
+      const regla = ['south', 'north'].every(w => TITSA_LINES.every(l => {
+        const a = AEROPUERTO_STOPS[w];
+        const idx = l.paradas.map((q, i) => (q.stopId && a.ids.includes(q.stopId)) ? i : -1).filter(i => i >= 0);
+        return lineServesAirport(l, w) === idx.some(i => busParaAlli(l, i));
+      }));
+      // y una línea con su parada del aeropuerto en la lista pero sin ningún sentido que pare allí (la 040 con un noPasa de
+      // más en las dos, como lo dejaría el «no_pasa» del robot): no la enciende. Con los recorridos de hoy no hay ninguna
+      // así (las que no paran ya no llevan la parada), y sin esto la regla no se probaba
+      const L040 = lin('bus-040'), i040 = L040.paradas.map((q, i) => AEROPUERTO_STOPS.south.ids.includes(q.stopId) ? i : -1).filter(i => i >= 0);
+      const sin040 = Object.assign({}, L040, { noPasa: (L040.noPasa || []).concat(...i040.map(i => [{ sentido: 1, desde: i, hasta: i }, { sentido: -1, desde: i, hasta: i }])) });
+      const enmascarada = { i040, con: lineServesAirport(L040, 'south'), sin: lineServesAirport(sin040, 'south') };
+      out.casos.aeropuerto = Object.assign({ regla, enmascarada }, d);
+      if (!regla || JSON.stringify(d.sur) !== JSON.stringify(['010', '040', '343', '415', '711']) || JSON.stringify(d.norte) !== JSON.stringify(['020', '030', '104', '343'])
+          || !i040.length || enmascarada.con !== true || enmascarada.sin !== false)
+        mal('aeropuerto', 'los botones: el sur, la 010, la 040, la 343, la 415 y la 711; el norte, la 020, la 030, la 104 de madrugada y la 343; y la 040 sin ningún sentido que pare en el aeropuerto, no', out.casos.aeropuerto);
+      // e) los globos, el buscador y «Paradas cerca»: de las de frecuencia, solo las que paran allí
+      const todas = busTodasLasParadas();
+      const malas = [];
+      for (const e of todas) for (const l of e.lines) if (e.stop.stopId && busEsDeFrecuencia(l) && !busParaEnClave(l, e.stop.stopId)) malas.push(l.numero + '@' + e.stop.stopId);
+      const tfs = todas.find(e => e.stop.stopId === '7571');
+      const e = { malas: malas.slice(0, 5), nMalas: malas.length, tfs: tfs ? tfs.lines.map(l => l.numero).sort() : null };
+      out.casos.globos = e;
+      if (malas.length || !tfs || tfs.lines.some(l => ['111', '114'].includes(l.numero)) || !tfs.lines.some(l => l.numero === '010'))
+        mal('globos', 'en las líneas de cada parada, ninguna de frecuencia que no pare allí (el aeropuerto del sur, sin la 111 ni la 114)', e);
+      // f) en el mapa: los marcadores de la 127, solo donde para; y la 102, con los tramos de su vuelta en su polilínea
+      clearAllBusLines();
+      drawBusLine('bus-127');
+      let marc = 0, enSC = 0;
+      busLayerGroup.eachLayer(x => { if (x._busLineId === 'bus-127' && x._stopRef) { marc++; if (x._stopRef.stopId === '9181') enSC++; } });
+      const quiere127 = L127.paradas.filter((q, i) => busParaAlli(L127, i)).length;
+      clearAllBusLines();
+      drawBusLine('bus-948');
+      let marc948 = 0;
+      busLayerGroup.eachLayer(x => { if (x._busLineId === 'bus-948' && x._stopRef) marc948++; });
+      clearAllBusLines();
+      drawBusLine('bus-102');
+      let anillos = null;
+      busLayerGroup.eachLayer(x => { if (x._busLineId === 'bus-102' && x.getLatLngs && !x._stopRef) { const ll = x.getLatLngs(); anillos = Array.isArray(ll[0]) ? ll.length : 1; } });
+      clearAllBusLines();
+      const f = { marc, quiere127, enSC, marc948, paradas948: lin('bus-948').paradas.length, anillos, vuelta102: (L102.viaVuelta || []).length };
+      out.casos.mapa = f;
+      if (marc !== quiere127 || enSC || marc948 !== 0 || !f.paradas948 || !f.vuelta102 || anillos !== 1 + f.vuelta102)
+        mal('mapa', 'la 127, un marcador en cada parada en la que para; la 948, sin viajes, ninguno; la 102, su ida y los tramos de su vuelta en una polilínea', f);
+      return out;
+    });
+    const de = (...k) => r.mal.filter(x => k.some(c => x.startsWith(c + ': ')));
+    ok(de('recorridos', 'vuelta', 'tiempo').length === 0, 'los dos sentidos: la 111 hacia Costa Adeje por Radazul y Candelaria; la 102 al Puerto desde Chamberí; el tiempo, el del GTFS (la 100, del Puerto a El Canario, 32 minutos) y, sin él, por las paradas del sentido',
+      de('recorridos', 'vuelta', 'tiempo').length ? de('recorridos', 'vuelta', 'tiempo') : [r.casos.recorridos, r.casos.chamberi, r.casos.tiempo]);
+    ok(de('aeropuerto').length === 0, 'los botones del aeropuerto, con la regla de A→B: sur ' + ((r.casos.aeropuerto || {}).sur || []).join(' ') + '; norte ' + ((r.casos.aeropuerto || {}).norte || []).join(' ')
+       + '; y la 040, si ningún sentido para en el aeropuerto, no',
+      de('aeropuerto').length ? de('aeropuerto') : r.casos.aeropuerto);
+    ok(de('globos', 'mapa').length === 0, 'los globos, el buscador y el mapa: de las líneas de frecuencia, solo donde paran; la vuelta de la 102, dibujada',
+      de('globos', 'mapa').length ? de('globos', 'mapa') : [r.casos.globos, r.casos.mapa]);
+    // g) la huella: la de la app es la del robot, y los viajes de una línea con la huella de otro recorrido no se usan
+    const h348 = huella(RED['bus-348']);
+    const mira = async red => {
+      const { ctx: cx, p: qx } = await abrir({ nombre: 'huella', conHorarios: true, horariosMas: { red } });
+      const v = await qx.evaluate(async () => { await horariosCargar(); const L = TITSA_LINES.find(l => l.id === 'bus-348');
+        return { app: busHuella(L), viajes: !!horariosViajes('bus-348'), vale: busRedVale('bus-348') }; });
+      await cx.close();
+      return v;
+    };
+    const buena = await mira({ 'bus-348': h348 }), otra = await mira({ 'bus-348': 'ffffffff' });
+    const kat = huella(['a']) === 'e40c292c' && huella(['foobar']) === 'bf9cf968' && huella([]) === '811c9dc5';
+    ok(kat && buena.app === h348 && buena.viajes === true && buena.vale === true && otra.viajes === false && otra.vale === false,
+      'la huella del recorrido: FNV-1a de 32 bits (los valores de «a» y «foobar», como el robot); la de la app es la de sus claves (' + h348
+      + '); los viajes de la 348 con la de otro recorrido no se usan', { kat, buena, otra });
   });
 
   ok(erroresPagina.length === 0, 'ningún error de página', erroresPagina);

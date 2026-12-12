@@ -21509,21 +21509,38 @@ function findNearestStops(lat, lng, n = BUS_PLAN.CANDIDATE_STOPS) {
 //
 // Sin "minutos" se sigue usando la velocidad media, que para una linea
 // que va parando por pueblos es razonable.
-function busTimeBetween(line, idxA, idxB) {
+//
+// Nota 128 (12 de diciembre de 2026): el recorrido de una linea de frecuencia lleva sus dos sentidos en la misma lista
+// (datos/titsa.js), y cada sentido salta las paradas del otro (busNoPasa). Con el sentido (1, de menor a mayor indice;
+// -1, al reves), lo que tarda de verdad: si la linea trae lo que tarda hasta cada parada en ese sentido («tiempos» el 1
+// y «tiemposVuelta» el -1, del GTFS de TITSA, tools/gtfs_recorridos.py), la diferencia entre las dos; si no, sus
+// minutos («minutos» el 1 y, si la trae, «minutosVuelta» el -1) repartidos por los km de las paradas de ese sentido. Sin
+// el sentido, como antes: todas, con «minutos». La 100, directa por la TF-5, tarda en el Puerto lo que no tarda en la
+// autopista: por los km, del Puerto a El Canario salian 7 minutos y en el GTFS son 32.
+function busTimeBetween(line, idxA, idxB, sentido) {
   const paradas = line.paradas;
   if (!paradas || idxA === idxB) return 0;
+  const T = sentido === 1 ? line.tiempos : (sentido === -1 ? line.tiemposVuelta : null);
+  if (Array.isArray(T) && typeof T[idxA] === 'number' && typeof T[idxB] === 'number') return Math.abs(T[idxB] - T[idxA]);
   const from = Math.min(idxA, idxB);
   const to   = Math.max(idxA, idxB);
+  const pasa = i => !sentido || !busNoPasa(line, i, sentido);
+  const tramo = (a, b) => haversineKm(paradas[a].lat, paradas[a].lng, paradas[b].lat, paradas[b].lng);
   let km = 0;
-  for (let i = from; i < to; i++) {
-    km += haversineKm(paradas[i].lat, paradas[i].lng, paradas[i+1].lat, paradas[i+1].lng);
+  for (let i = from + 1, prev = from; i <= to; i++) {
+    if (i < to && !pasa(i)) continue;
+    km += tramo(prev, i);
+    prev = i;
   }
-  if (typeof line.minutos === 'number' && line.minutos > 0) {
+  const minutos = (sentido === -1 && typeof line.minutosVuelta === 'number' && line.minutosVuelta > 0) ? line.minutosVuelta : line.minutos;
+  if (typeof minutos === 'number' && minutos > 0) {
     let total = 0;
-    for (let i = 0; i < paradas.length - 1; i++) {
-      total += haversineKm(paradas[i].lat, paradas[i].lng, paradas[i+1].lat, paradas[i+1].lng);
+    for (let i = 0, prev = -1; i < paradas.length; i++) {
+      if (!pasa(i)) continue;
+      if (prev >= 0) total += tramo(prev, i);
+      prev = i;
     }
-    if (total > 0) return line.minutos * (km / total);
+    if (total > 0) return minutos * Math.min(1, km / total);
   }
   km *= 1.25; // factor recorrido real vs línea recta
   const speed = line.tipo === 'tranvia' ? BUS_PLAN.TRAM_SPEED_KMH : BUS_PLAN.BUS_SPEED_KMH;
@@ -21805,12 +21822,41 @@ function horariosCargar() {
   }
   return _horariosPide;
 }
+/* Nota 128 (12 de diciembre de 2026): la huella del recorrido de una linea (FNV-1a de 32 bits de sus claves separadas
+   por comas, en hexadecimal), la misma que escribe el robot de los horarios en «red» (tools/gtfs_horarios.py, huella).
+   Lo del fichero que va por indices del recorrido (los viajes de cada linea y su no_pasa) solo vale con el recorrido con
+   el que se hizo: la nota 128 rehace los recorridos de las lineas de frecuencia, y un fichero hecho antes señalaria otras
+   paradas. busRedVale(id): true si el fichero lleva «red» y es la de esa linea; false si la lleva y no lo es, o no la
+   trae para esa linea; null si el fichero no trae «red» (es de antes de la nota 128). */
+const _busHuellas = new Map();
+let _busLineasPorId = null, _busRed = { h: null, m: new Map() };
+function busHuella(line) {
+  if (_busHuellas.has(line.id)) return _busHuellas.get(line.id);
+  const t = (line.paradas || []).map(p => (p && p.stopId) || '').join(',');
+  let h = 0x811c9dc5;
+  for (let i = 0; i < t.length; i++) { h ^= t.charCodeAt(i); h = Math.imul(h, 0x01000193) >>> 0; }
+  const v = ('0000000' + h.toString(16)).slice(-8);
+  _busHuellas.set(line.id, v);
+  return v;
+}
+function busRedVale(lineId) {
+  const h = TITSA_HORARIOS;
+  if (!h || !h.red || typeof h.red !== 'object' || Array.isArray(h.red)) return null;
+  if (_busRed.h !== h) _busRed = { h, m: new Map() };
+  if (_busRed.m.has(lineId)) return _busRed.m.get(lineId);
+  if (!_busLineasPorId) { _busLineasPorId = new Map(); (TITSA_LINES || []).forEach(l => _busLineasPorId.set(l.id, l)); }
+  const line = _busLineasPorId.get(lineId);
+  const v = !!line && typeof h.red[lineId] === 'string' && h.red[lineId] === busHuella(line);
+  _busRed.m.set(lineId, v);
+  return v;
+}
 /* Los viajes de una linea, leidos una vez: [{s: sentido, v: servicio, i0: primer indice, t: [minutos o null],
    fin: la ultima hora}], y por cada sentido e indice del recorrido, los viajes que paran ahi (para no recorrerlos
-   todos: la 014 lleva 1.430). */
+   todos: la 014 lleva 1.430). Nota 128: no, si el fichero se hizo con otro recorrido de la linea (busRedVale). */
 function horariosViajes(lineId) {
   if (!TITSA_HORARIOS) return null;
   if (_horariosViajes.has(lineId)) return _horariosViajes.get(lineId);
+  if (busRedVale(lineId) === false) { _horariosViajes.set(lineId, null); return null; }
   const crudos = TITSA_HORARIOS.lineas[lineId];
   let out = null;
   if (Array.isArray(crudos)) {
@@ -22059,8 +22105,10 @@ function busNoPasaDelFichero() {
 }
 function busNoPasa(line, i, sentido) {
   if (!line) return false;
+  // nota 128: el del fichero solo si se hizo con este recorrido (su huella); si no, o si el fichero es de antes de la
+  // nota 128 (sin «red»), el de datos/titsa.js, que es el de este recorrido
   const f = busNoPasaDelFichero();
-  if (f) {
+  if (f && busRedVale(line.id) === true) {
     const m = f[line.id], ts = m && m[String(sentido)];
     if (Array.isArray(ts)) for (const t of ts) if (Array.isArray(t) && i >= t[0] && i <= t[1]) return true;
     return false;
@@ -22070,6 +22118,32 @@ function busNoPasa(line, i, sentido) {
   for (const t of np) if (t.sentido === sentido && i >= Math.min(t.desde, t.hasta) && i <= Math.max(t.desde, t.hasta)) return true;
   return false;
 }
+/* Nota 128: si la linea para ahora en la parada i de su recorrido, en algun sentido (busNoPasa; una circular, solo en
+   el 1). Lo usan los botones del aeropuerto, los marcadores de la linea en el mapa y las lineas de cada parada (el globo,
+   el buscador y «Paradas cerca»), para que digan lo mismo que A→B. */
+function busParaAlli(line, i) {
+  return !busNoPasa(line, i, 1) || (!busEsCircular(line) && !busNoPasa(line, i, -1));
+}
+/* Nota 128: una linea de frecuencia (su «frecuencia» en minutos u horas), la misma regla que el robot de los horarios
+   (tools/gtfs_horarios.py, es_frecuencia): las que tienen recorrido de dos sentidos y noPasa. */
+function busEsDeFrecuencia(line) {
+  const t = String((line && line.frecuencia) || '').toLowerCase();
+  return /(\d+(?:[.,]\d+)?)\s*h\b/.test(t) || /\d+\s*min/.test(t);
+}
+/* Nota 128: las claves del catalogo en las que para ahora una linea de frecuencia (busParaAlli), por linea, una vez por
+   fichero de horarios y dia (lo que cambia lo que dice busNoPasa). */
+let _busParan = { h: undefined, iso: null, m: new Map() };
+function busParaEnClave(line, ref) {
+  const h = TITSA_HORARIOS, iso = fechaCanaria().iso;
+  if (_busParan.h !== h || _busParan.iso !== iso) _busParan = { h, iso, m: new Map() };
+  let set = _busParan.m.get(line.id);
+  if (!set) {
+    set = new Set();
+    (line.paradas || []).forEach((p, i) => { if (p && p.stopId && busParaAlli(line, i)) set.add(p.stopId); });
+    _busParan.m.set(line.id, set);
+  }
+  return set.has(ref);
+}
 // subir en la parada i y bajar en la j, en ese sentido
 function busSubeYBaja(line, i, j, sentido) {
   return !busNoPara(line, i, sentido, 'subir') && !busNoPara(line, j, sentido, 'bajar');
@@ -22077,7 +22151,7 @@ function busSubeYBaja(line, i, j, sentido) {
 /* De la parada idx de la linea a la parada que esta en idxs (las veces que la linea pasa por ella, de menor a
    mayor): {idx, min}, el tramo que se puede hacer, o null. */
 function busTramoHasta(line, idx, idxs, circular) {
-  for (const j of idxs) if (j > idx && busSubeYBaja(line, idx, j, 1)) return { idx: j, min: busTimeBetween(line, idx, j) };
+  for (const j of idxs) if (j > idx && busSubeYBaja(line, idx, j, 1)) return { idx: j, min: busTimeBetween(line, idx, j, 1) };
   if (circular) {
     /* Nota 124: la ultima parada de una circular es la primera (la misma marquesina): subir alli es subir al empezar
        la vuelta, y eso ya lo mira su indice 0. Dar la vuelta desde la ultima era subir a la guagua que acaba alli su
@@ -22085,26 +22159,26 @@ function busTramoHasta(line, idx, idxs, circular) {
     if (idx === line.paradas.length - 1) return null;
     for (const j of idxs) {
       if (j >= idx) break;
-      if (busSubeYBaja(line, idx, j, 1)) return { idx: j, min: busTimeBetween(line, idx, line.paradas.length - 1) + busTimeBetween(line, 0, j) };
+      if (busSubeYBaja(line, idx, j, 1)) return { idx: j, min: busTimeBetween(line, idx, line.paradas.length - 1, 1) + busTimeBetween(line, 0, j, 1) };
     }
     return null;
   }
-  for (let k = idxs.length - 1; k >= 0; k--) if (idxs[k] < idx && busSubeYBaja(line, idx, idxs[k], -1)) return { idx: idxs[k], min: busTimeBetween(line, idxs[k], idx) };
+  for (let k = idxs.length - 1; k >= 0; k--) if (idxs[k] < idx && busSubeYBaja(line, idx, idxs[k], -1)) return { idx: idxs[k], min: busTimeBetween(line, idxs[k], idx, -1) };
   return null;
 }
 /* Al reves: de la parada que esta en idxs a la parada idx de la linea (el segundo tramo de un transbordo). */
 function busTramoDesde(line, idxs, idx, circular) {
-  for (let k = idxs.length - 1; k >= 0; k--) if (idxs[k] < idx && busSubeYBaja(line, idxs[k], idx, 1)) return { idx: idxs[k], min: busTimeBetween(line, idxs[k], idx) };
+  for (let k = idxs.length - 1; k >= 0; k--) if (idxs[k] < idx && busSubeYBaja(line, idxs[k], idx, 1)) return { idx: idxs[k], min: busTimeBetween(line, idxs[k], idx, 1) };
   if (circular) {
     for (let k = idxs.length - 1; k >= 0; k--) {
       const j = idxs[k];
       if (j <= idx) break;
       if (j === line.paradas.length - 1) continue;   // la ultima es la primera (nota 124)
-      if (busSubeYBaja(line, j, idx, 1)) return { idx: j, min: busTimeBetween(line, j, line.paradas.length - 1) + busTimeBetween(line, 0, idx) };
+      if (busSubeYBaja(line, j, idx, 1)) return { idx: j, min: busTimeBetween(line, j, line.paradas.length - 1, 1) + busTimeBetween(line, 0, idx, 1) };
     }
     return null;
   }
-  for (const j of idxs) if (j > idx && busSubeYBaja(line, j, idx, -1)) return { idx: j, min: busTimeBetween(line, idx, j) };
+  for (const j of idxs) if (j > idx && busSubeYBaja(line, j, idx, -1)) return { idx: j, min: busTimeBetween(line, idx, j, -1) };
   return null;
 }
 
@@ -23805,11 +23879,17 @@ const AEROPUERTO_STOPS = {
   south: { ids: ['7571', '8326'], lat: 28.0445, lng: -16.5722 },   // Reina Sofía
   north: { ids: ['4537'],         lat: 28.4827, lng: -16.3414 },   // Los Rodeos
 };
+/* Nota 128 (Jerome, a la pregunta 2 de la nota 127: «Si»): una linea sirve al aeropuerto si para en su parada en algun
+   sentido, con la misma regla que A→B (busParaAlli: el noPasa de cada sentido). Encendian el boton la 111 y la 012, que
+   en el GTFS de TITSA del 8 de diciembre de 2026 no paran en ninguno de sus viajes (la 111, en el «Cruce Aeropuerto» de
+   la autopista; la 012, en paradas de fuera, a 400 m o mas de la de la terminal), y la 114, que entra en 2 viajes al
+   dia: como es de frecuencia, la app no sabe cuales. La 104 de madrugada sigue: para en 2 viajes, y su horario dice
+   cuales. Si TITSA cambia, el boton cambia con el no_pasa del robot de los horarios. */
 function lineServesAirport(line, which) {
   const a = AEROPUERTO_STOPS[which];
   if (!a || !line || !Array.isArray(line.paradas)) return false;
-  return line.paradas.some(function (p) {
-    return (p.stopId && a.ids.indexOf(p.stopId) !== -1) || (p.lat === a.lat && p.lng === a.lng);
+  return line.paradas.some(function (p, i) {
+    return ((p.stopId && a.ids.indexOf(p.stopId) !== -1) || (p.lat === a.lat && p.lng === a.lng)) && busParaAlli(line, i);
   });
 }
 function airportLines(which) {
@@ -23982,7 +24062,9 @@ function drawBusLine(lineId) {
      dos paradas lejanas no es el recorrido real y hay que dibujarlo
      discontinuo en vez de afirmar una recta que la guagua no hace. */
   if (Array.isArray(line.via) && line.via.length > 1) {
-    const poly = L.polyline(latlngs, {
+    /* Nota 128: y los tramos de la vuelta que van por otras calles (viaVuelta), en la misma polilinea (una sola capa) */
+    const vuelta = Array.isArray(line.viaVuelta) ? line.viaVuelta.filter(t => Array.isArray(t) && t.length > 1) : [];
+    const poly = L.polyline(vuelta.length ? [latlngs, ...vuelta] : latlngs, {
       color: line.color,
       weight: isTram ? 6 : 4,
       opacity: isTram ? 0.9 : 0.82,
@@ -24022,8 +24104,10 @@ function drawBusLine(lineId) {
     busLayerGroup.addLayer(innerPoly);
   }
 
-  // 2. Marcadores de parada
-  line.paradas.forEach(stop => {
+  // 2. Marcadores de parada. Nota 128: solo donde la linea para ahora en algun sentido (busParaAlli): el recorrido de
+  //    una linea de frecuencia lleva las paradas de sus dos sentidos, y su noPasa dice por cuales no pasa.
+  line.paradas.forEach((stop, i) => {
+    if (!busParaAlli(line, i)) return;
     const size = stop.esTerminal ? 18 : 13;
     const stopIcon = isTram ? 'T' : (stop.esTerminal ? '■' : '');
     const icon = L.divIcon({
@@ -24073,8 +24157,13 @@ function drawBusLine(lineId) {
 
    El tranvia no esta en el catalogo: sus 27 paradas se anaden aparte. */
 let _busParadasCache = null;
+/* Nota 128: de las lineas de frecuencia, solo las que paran ahora en esa parada (busParaEnClave: su recorrido la lleva
+   y su noPasa no la marca en los dos sentidos), como A→B; el campo «l» es del GTFS, con todos sus patrones, y la 114,
+   que entra en el aeropuerto del sur en 2 viajes al dia, salia en su globo. Se rehace si cambia el fichero de horarios
+   o el dia. */
 function busTodasLasParadas() {
-  if (_busParadasCache) return _busParadasCache;
+  const h = TITSA_HORARIOS, iso = fechaCanaria().iso;
+  if (_busParadasCache && _busParadasCache.h === h && _busParadasCache.iso === iso) return _busParadasCache.v;
   const porNumero = {};
   TITSA_LINES.forEach(l => { porNumero[l.numero] = l; });
   const terminales = new Set();
@@ -24083,7 +24172,7 @@ function busTodasLasParadas() {
   if (typeof TITSA_PARADAS !== 'undefined') {
     for (const ref in TITSA_PARADAS) {
       const p = TITSA_PARADAS[ref];
-      const lines = (p.l || []).map(n => porNumero[n]).filter(Boolean);
+      const lines = (p.l || []).map(n => porNumero[n]).filter(l => l && (!busEsDeFrecuencia(l) || busParaEnClave(l, ref)));
       if (!lines.length) continue;
       out.push({ lines, stop: { id: 'cat-' + ref, stopId: ref, nombre: p.n,
                                 lat: p.la, lng: p.lo, municipio: p.m,
@@ -24099,7 +24188,7 @@ function busTodasLasParadas() {
       if (!vistos[k].lines.find(x => x.id === l.id)) vistos[k].lines.push(l);
     });
   });
-  _busParadasCache = out;
+  _busParadasCache = { h, iso, v: out };
   return out;
 }
 

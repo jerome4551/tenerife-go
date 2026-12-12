@@ -29,7 +29,7 @@ faq/         10 ficheros · 122 respuestas del asistente en cada idioma
 |---|---|
 | Lugares | **1147**, con descripción y categoría en 11 idiomas (lo coteja `auditar_datos.js`) |
 | Líneas | **183** — las 181 del GTFS de TITSA + L1 y L2 del tranvía |
-| Paradas | **6.263** referencias sobre un catálogo de **2.514** marquesinas |
+| Paradas | **6.506** referencias sobre un catálogo de **2.516** marquesinas |
 | Idiomas | es · en · fr · de · it · nl · zh · zht · bg · **pl** — los diez terminados |
 | Ficheros | **427** versionados el 17 de octubre: 112 en `tools/`, 111 en `idiomas/`, 65 en `datos/`, 47 en `faq/`, 41 en la raíz, 36 en `vendor/` —con las 21 tipografías—, 5 en `supabase/`, 5 en `.github/`, 3 en `mapa/`, 1 en `modulos/` y 1 en `registro/` |
 | Descarga | **1.084 kB** en castellano · **1.199 kB** en el peor caso (búlgaro) · 1.184 kB en polaco, el 3 de noviembre por la tarde, con la hora de las series en la política de «Su cuerpo», que suma 132 bytes de `index.html` comprimido y por redondeo solo se nota en búlgaro. Antes, 1.084, 1.198 y 1.184, con «Su cuerpo» de la segunda fase («Comida», el asistente y «Su deporte»), que suma 2,1 kB de `index.html` comprimido: su punto de la política de privacidad, más largo, en los diez idiomas (2,0 kB), y el cargador con la ruta de sus datos (164 bytes); el módulo y sus datos se piden al abrir la pestaña. Sin ella, 1.082, 1.196 y 1.182, con «Su cuerpo» dentro de la pestaña Cuerpo del perfil, que suma 220 bytes de `index.html` comprimido (su cargador, que ahora abre el perfil en esa pestaña, y su comentario) y por redondeo solo se nota en castellano, inglés, alemán y chino tradicional; con la cumbre del Teide en el mapa plano, que suma 1.105 bytes de `index.html` comprimido (`ponerCimas`, su regla y sus comentarios), con el mapa base recortado del detallado, que suma 114 bytes de `index.html` comprimido (los comentarios del estilo y del fondo de la isla, menos el estilo propio del base y dos filas de la tabla china) y por redondeo no se nota (el mapa base no cuenta: no se pide al arrancar), con la isla en 3D, «Su cuerpo», los bloques quinto a undécimo, el trato de usted, el perfil con los de oro, el botón SOS con sus avisos, el Carnaval de 2027 y lo que entró del 24 al 31 de octubre. La isla en 3D suma 2 kB (3 en polaco, por redondeo): el botón «3D», su estilo, su cargador con la huella del relieve y sus tres filas en los diez idiomas; el motor (`modulos/isla3d.js`) y el relieve se piden al tocarlo. Sin ella, con «Su cuerpo», 1.078, 1.193 y 1.178. «Su cuerpo» suma 2 kB en castellano y en polaco, y 3 en búlgaro: su cargador y su apartado de la política, en los diez idiomas, van en `index.html`; la pantalla y sus ejercicios se piden al abrirla. Sin él, con el perfil de las tres pestañas, 1.076, 1.190 y 1.176, como antes. El undécimo bloque, el dibujo del mapa y los gestos de zoom, suma 8 kB en los tres; la altitud de los picos y el chino del mismo día, 159 bytes de `index.html` comprimido, que por redondeo solo se notan en polaco; y los nombres de las fichas en el mapa en chino, 2,6 kB (3 en castellano, 2 en búlgaro y en polaco), porque su tabla va dentro de `index.html`. Sin ellos, el `main` del 31 da 1.065, 1.180 y 1.165, y el del 24 por la noche daba 1.060, 1.174 y 1.160. El noveno y el décimo bloque y el Carnaval suman 4 kB, también en búlgaro y en polaco: el fondo de la isla para el pellizco y el ajuste al soltarlo, con sus comentarios, las fichas del Teide, más largas en los diez idiomas, y la fecha del Carnaval de 2027 en el botón de fiestas (353 bytes). Los avisos suman 1 kB: la tarjeta del permiso de las notificaciones, que ahora dice también el consejo de los domingos y el aviso del semáforo, en los diez idiomas, y lo que abre su guía con la app ya abierta; y en el asistente, la respuesta que lo dice igual. Los de oro, 249 bytes de `index.html` comprimido (los nueve textos de la política del bloque 5, algo más largos, el botón búlgaro y los comentarios de los dos cargadores), que por redondeo solo se notan en castellano, francés y chino tradicional; su pantalla y sus dibujos se piden al tocar «Cuenta». El botón SOS suma 4 kB (5 en búlgaro y en polaco): el botón, el armazón del panel con la barra del 112 y su cargador, y sus ocho filas; las guías (`modulos/emergencias.js`) se piden al abrir el panel. El perfil suma 9 kB (8 en búlgaro): el cargador, las visitas comprobadas y los textos nuevos de la política y del asistente; la pantalla (`modulos/perfil.js`) se pide al tocar «Cuenta», y los avatares (`modulos/avatares.js`), al abrirla o si hay uno elegido. El octavo bloque suma 2 kB (3 en búlgaro): las fichas del Teide corregidas, más largas, la letra del panel a 11 px y sus comentarios. El panel del cielo suma 11 kB, con «Apunta al cielo», la ficha, lo que piden las reseñas, los satélites y la noche guiada, también en voz alta; el modo nativo de la App Store, 1 kB; lo demás, con las curiosidades de las constelaciones, lo pide al abrirlo. Sale de `python3 tools/peso_descarga.py`, no de la memoria |
@@ -16293,12 +16293,12 @@ no la secundaria**.
 | control | resultado |
 |---|---|
 | Ids de línea repetidos · números compartidos | **0 · 0** |
-| Ids de parada repetidos | **0** de 6.263 |
+| Ids de parada repetidos | **0** de 6.506 |
 | Referencias huérfanas al catálogo (paradas) | **0** |
 | Referencias huérfanas en `suggestionIds` (planificador de día) | **0** de 161 |
 | Paradas o lugares fuera de Tenerife | **0** |
 | Parada repetida consecutiva en una línea | **0** |
-| `via` con punto mal formado | **0** de 26.593 |
+| `via` y `viaVuelta` con punto mal formado | **0** de 27.940 |
 | Lugares completos (id, nombre, categoría, coordenada, color, emoji) | **1147** |
 | Ids de lugar que cumplen `[a-z0-9-]` | **1147** |
 | Con calidad de agua, y su año | **46** · 46 |
@@ -16437,12 +16437,17 @@ boxes del área metropolitana y del norte (dieciséis filas más de `places[]` e
 y «Entrenamiento funcional» en las categorías de `LANGS`: 61 tablas, 4.027 filas y 6.511.
 Y el 11 de diciembre, de 1144 a 1147 lugares: el bloque 6n (nota 126), tres boxes de «Entrenamiento funcional» del sur
 (seis filas más de `places[]` en cada idioma de `idiomas/*.json`: 2.618): 61 tablas, 4.027 filas y 6.517.
+Y el 12 de diciembre (nota 128), los recorridos de las 104 líneas de frecuencia con viajes en el horario completo, de
+nuevo con el GTFS de TITSA y con sus dos sentidos (`tools/gtfs_recorridos.py`): las paradas de las líneas, de 6.263 a
+6.506, sobre un catálogo de 2.516 marquesinas (dos nuevas, la 8436 de la 448 y la 8439 de la 120); los puntos del
+trazado, de 26.593 a 27.940, con los 2.663 de `viaVuelta`, la vuelta por donde no va la ida; y las líneas que marcan
+más de 2 paradas como terminal, de 7 a 4.
 
 Lo que aparece y **viene de TITSA tal cual**: las paradas 5279 «La Romántica» y
 5280 «Geranios» comparten coordenada exacta en `stops.txt`, y 73 paradas no
 traen municipio.
 
-Y una consecuencia del diseño: **7 líneas marcan más de 2 paradas como
+Y una consecuencia del diseño: **4 líneas marcan más de 2 paradas como
 terminal**, porque `esTerminal` va por `stop_id` y esas líneas pasan por su
 propia cabecera a mitad de recorrido. El 🏁 sale donde toca.
 

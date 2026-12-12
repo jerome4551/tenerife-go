@@ -84,6 +84,8 @@ MISMO_NOMBRE = 300        # metros (nota 127): para las paradas por las que no p
                           # de la app que no es del recorrido cuenta tambien como la del recorrido que se llama igual,
                           # si esta a menos de esto: la de enfrente en la autopista o en una avenida ancha, u otra
                           # darsena del mismo intercambiador
+MINORITARIO = 0.10        # nota 128: un sentido de una linea de frecuencia con menos de esto de sus viajes-dia no es de
+                          # frecuencia en ese sentido: no pasa por ninguna parada (la 934: 13 de 792, al reves)
 UMBRAL_NO_PASA = 0.5      # nota 127: una parada del recorrido de una linea de frecuencia por la que, en un sentido, no
                           # pasa ni la mitad de sus guaguas, no se ofrece en ese sentido
 NOCHE = (22 * 60, 7 * 60)  # de las 22:00 a las 06:59: viajes de la linea de madrugada, si hay dos con el numero
@@ -422,6 +424,43 @@ def cadena_mas_larga(claves, pos, sentido):
     return len(colas)
 
 
+def cadena_indices(claves, pos, sentido):
+    """Nota 128: la cadena mas larga de cadena_mas_larga, con sus indices del recorrido (en el orden en que pasa la
+    guagua). Asi, de una parada que esta dos veces en el recorrido (los dos sentidos en la misma lista desde la nota 128,
+    o una vuelta), se sabe por cual de las dos pasa el viaje."""
+    import bisect
+    colas, ult, prev, vals = [], [], [], []
+    for k in claves:
+        if k is None or k not in pos:
+            continue
+        for v in sorted((i * sentido for i in pos[k]), reverse=True):
+            j = bisect.bisect_left(colas, v)
+            vals.append(v)
+            prev.append(ult[j - 1] if j > 0 else -1)
+            if j == len(colas):
+                colas.append(v)
+                ult.append(len(vals) - 1)
+            else:
+                colas[j] = v
+                ult[j] = len(vals) - 1
+    out, e = [], (ult[-1] if ult else -1)
+    while e >= 0:
+        out.append(vals[e] * sentido)
+        e = prev[e]
+    return out[::-1]
+
+
+def huella(claves):
+    """Nota 128: la huella de un recorrido (FNV-1a de 32 bits de sus claves separadas por comas, en hexadecimal), la misma
+    que calcula la app (busHuella, en index.html). El fichero la lleva de cada linea («red»), y la app no usa lo de una
+    linea cuyo recorrido ya no es el de esa huella: sus indices serian de otro recorrido."""
+    h = 0x811c9dc5
+    for c in ','.join(claves):
+        h ^= ord(c)
+        h = (h * 0x01000193) & 0xffffffff
+    return '%08x' % h
+
+
 def tramos_de(indices):
     """[3, 4, 5, 9] -> [[3, 5], [9, 9]]."""
     out = []
@@ -449,10 +488,19 @@ def no_pasa(g, desde, hasta):
     otras al reves, y pasa igual por sus paradas. Una parada no pasa en un sentido si la tocan menos de UMBRAL_NO_PASA
     (la mitad) de sus viajes-dia; un sentido sin ningun viaje (la linea no sale, o solo va en el otro), por ninguna.
 
-    Devuelve (marcas, conteo): marcas = {id: {'1': [[a, b], ...], '-1': [...]}}, los tramos de indices seguidos, de menor
-    a mayor, solo de las lineas y sentidos que tienen alguno; conteo = {id: {'1': (viajes-dia, {clave: viajes-dia que
-    pasan por ella}), ...}}, para el informe."""
-    marcas, conteo = {}, {}
+    Nota 128 (12 de diciembre de 2026): el recorrido de una linea de frecuencia lleva sus dos sentidos en la misma lista
+    (tools/gtfs_recorridos.py), y una parada puede estar dos veces (una por sentido, o una vuelta). Se cuenta por indice:
+    de una clave que esta dos veces, el viaje pasa por la de su cadena (cadena_indices); si ninguna esta en ella (pasa
+    fuera de orden), por las dos. Un sentido con menos de MINORITARIO de los viajes-dia de la linea no pasa por ninguna
+    (no es de frecuencia en ese sentido). Y se cuentan las paradas de cada viaje que no son de su recorrido (ni a menos de
+    CERCA metros de una suya, ni con una suya del mismo nombre a menos de MISMO_NOMBRE): si por una pasa al menos
+    UMBRAL_NO_PASA de los viajes-dia del sentido, el recorrido de la app ya no es el de la guagua (faltan).
+
+    Devuelve (marcas, conteo, faltan): marcas = {id: {'1': [[a, b], ...], '-1': [...]}}, los tramos de indices seguidos,
+    de menor a mayor, solo de las lineas y sentidos que tienen alguno; conteo = {id: {'1': (viajes-dia, {clave: viajes-dia
+    que pasan por ella}), ...}}, para el informe; faltan = {id: {'1': [clave o «stop_id:…», ...], ...}}, solo los que
+    tienen alguna."""
+    marcas, conteo, faltan = {}, {}, {}
     por_ruta = defaultdict(list)
     for tid, t in g['trips'].items():
         por_ruta[t['route_id']].append((tid, t))
@@ -483,7 +531,9 @@ def no_pasa(g, desde, hasta):
         hermanas = [x for x in g['por_numero'][num_linea(l['numero'])] if x['id'] != l['id']]
         noche = l['id'].endswith('N') or 'madrugada' in l['frecuencia'].lower()
         total = {s: 0 for s in sentidos}
-        pasan = {s: defaultdict(int) for s in sentidos}
+        pasan = {s: defaultdict(int) for s in sentidos}      # por clave, para el informe
+        pasan_i = {s: defaultdict(int) for s in sentidos}    # por indice (nota 128)
+        fuera = {s: defaultdict(int) for s in sentidos}      # las del viaje que no son del recorrido (nota 128)
         for rid in g['rutas'].get(num_linea(l['numero']), []):
             for tid, t in por_ruta.get(rid, []):
                 filas = sorted(g['st'][tid])
@@ -503,17 +553,40 @@ def no_pasa(g, desde, hasta):
                     ka = g['alias'].get(sid)
                     if ka is not None and ka not in en_rec and ka in g['coords']:
                         toca.update(del_mismo_nombre(ka))
+                cad = set(cadena_indices(claves, pos, sentido))
                 for k in toca:
                     pasan[sentido][k] += dias
-        m = {}
+                    idx = pos[k]
+                    if len(idx) > 1:
+                        idx = [i for i in idx if i in cad] or idx
+                    for i in idx:
+                        pasan_i[sentido][i] += dias
+                fuera_viaje = set()       # una vez por viaje, aunque pase dos veces (la vuelta de Ravelo de la 054)
+                for (_, sid, _), k in zip(filas, claves):
+                    if k is None:
+                        ka = g['alias'].get(sid)
+                        if ka is None:
+                            fuera_viaje.add('stop_id:' + sid)
+                        elif not (ka in g['coords'] and del_mismo_nombre(ka)):
+                            fuera_viaje.add(ka)
+                for k in fuera_viaje:
+                    fuera[sentido][k] += dias
+        m, f = {}, {}
+        todos = sum(total.values())
         for s in sentidos:
-            malos = [i for i, k in enumerate(rec) if not total[s] or pasan[s][k] < UMBRAL_NO_PASA * total[s]]
+            menor = len(sentidos) > 1 and total[s] < MINORITARIO * todos
+            malos = [i for i in range(len(rec)) if menor or not total[s] or pasan_i[s][i] < UMBRAL_NO_PASA * total[s]]
             if malos:
                 m[str(s)] = tramos_de(malos)
+            ff = sorted({k for k, v in fuera[s].items() if not menor and total[s] and v >= UMBRAL_NO_PASA * total[s]})
+            if ff:
+                f[str(s)] = ff
         if m:
             marcas[l['id']] = m
+        if f:
+            faltan[l['id']] = f
         conteo[l['id']] = {str(s): (total[s], dict(pasan[s])) for s in sentidos}
-    return marcas, conteo
+    return marcas, conteo, faltan
 
 
 def no_pasa_del_respaldo(l):
@@ -636,7 +709,8 @@ def calcular(datos):
               'laborables. «no_pasa» (nota 127): de cada linea de frecuencia, por sentido, los tramos de indices de su '
               'recorrido (de menor a mayor, los dos incluidos) por los que no pasa ni la mitad de sus guaguas del horario '
               'completo; la app no ofrece subir ni bajar alli en ese sentido, en esas fechas (fuera de ellas, el noPasa '
-              'de datos/titsa.js).'),
+              'de datos/titsa.js). «red» (nota 128): la huella del recorrido de cada linea en datos/titsa.js con el que se '
+              'ha hecho este fichero; la app no usa los viajes ni el no_pasa de una linea cuyo recorrido ya no es ese.'),
         'fuente': {'sha256': sha, 'bytes': len(datos), 'fecha_del_zip': '%04d-%02d-%02d %02d:%02d' % fecha_zip[:5]},
         'desde': desde.isoformat(), 'hasta': hasta.isoformat(),
         'servicios': servicios,
@@ -645,11 +719,13 @@ def calcular(datos):
     }
     salida['frecuencias'] = frases_del_horario(salida, g['fijas'], fest)
     salida['festivos'] = sorted(d.isoformat() for d in fest)
-    marcas, conteo = no_pasa(g, desde, hasta)
+    marcas, conteo, faltan = no_pasa(g, desde, hasta)
     salida['no_pasa'] = marcas
+    # nota 128: la huella del recorrido de cada linea con el que se ha hecho todo esto
+    salida['red'] = {l['id']: huella(l['paradas']) for l in g['fijas'] + g['frecuentes'] if l['paradas']}
     texto = json.dumps(salida, ensure_ascii=False, separators=(',', ':'), sort_keys=True) + '\n'
     return {'salida': salida, 'texto': texto, 'g': g, 'informe': informe, 'hc': hc, 'festivos': fest,
-            'no_pasa_conteo': conteo, 'no_pasa_distinto': comparar_no_pasa(marcas, g['frecuentes'])}
+            'no_pasa_conteo': conteo, 'no_pasa_distinto': comparar_no_pasa(marcas, g['frecuentes']), 'faltan': faltan}
 
 
 def hacia(l, sentido, nombres):
@@ -678,6 +754,24 @@ def avisos_no_pasa(r):
     return out
 
 
+def avisos_recorridos(r):
+    """Nota 128: una linea de frecuencia que en un sentido pasa por paradas que no estan en su recorrido de la app (la app
+    no las ofrece): hay que rehacer los recorridos con el GTFS."""
+    out, s, nombres = [], r['salida'], r['g'].get('nombres') or {}
+    por_id = {l['id']: l for l in r['g']['frecuentes']}
+    for lid, f in sorted(r.get('faltan', {}).items()):
+        l = por_id[lid]
+        for sentido, ks in sorted(f.items(), reverse=True):
+            ej = ', '.join(('%s %s' % (k, nombres.get(k, '')) if not k.startswith('stop_id:') else k).strip() for k in ks[:4])
+            out.append('La %s, hacia %s, pasa por %d parada%s que no está%s en su recorrido de la app (%s%s) en el horario nuevo '
+                       'de TITSA (del %s al %s): la app no la%s ofrece. Hay que rehacer los recorridos con el GTFS (python3 '
+                       'tools/gtfs_recorridos.py ZIP --escribir, y después python3 tools/gtfs_horarios.py ZIP --rehacer-no-pasa).'
+                       % (l['numero'], hacia(l, int(sentido), nombres), len(ks), '' if len(ks) == 1 else 's',
+                          '' if len(ks) == 1 else 'n', ej, '…' if len(ks) > 4 else '', s['desde'], s['hasta'],
+                          '' if len(ks) == 1 else 's'))
+    return out
+
+
 def informe_no_pasa(r):
     """Lo que dice el GTFS de las paradas por las que no pasan las lineas de frecuencia (nota 127), para la consola."""
     m, nombres = r['salida']['no_pasa'], r['g'].get('nombres') or {}
@@ -687,6 +781,12 @@ def informe_no_pasa(r):
     for l, sentido, solo_g, solo_r, todas_g, todas_r in r['no_pasa_distinto']:
         out.append('  %-9s hacia %-28s el GTFS dice ademas %s; ya no %s' % (
             l['id'], hacia(l, sentido, nombres)[:28], tramos_de(solo_g) or '-', tramos_de(solo_r) or '-'))
+    f = r.get('faltan', {})
+    out.append('paradas por las que pasan y no estan en su recorrido (nota 128): %d sentidos de %d lineas' % (
+        sum(len(x) for x in f.values()), len(f)))
+    for lid, x in sorted(f.items()):
+        for sentido, ks in sorted(x.items(), reverse=True):
+            out.append('  %-9s %+d: %s' % (lid, int(sentido), ', '.join(ks)))
     return out
 
 
@@ -920,7 +1020,7 @@ def ejecutar(a, bajar_fn=bajar_gtfs, hoy=None, salida_ruta=SALIDA):
             print(x)
         viejo = leer_actual(salida_ruta)
         print('festivos (cuentan como domingo): ' + (', '.join(d.isoformat() for d in sorted(r['festivos'])) or 'ninguno'))
-        nivel, motivos = juzgar(r['salida'], viejo, hoy, r['g']['fijas'], r['festivos'], avisos_no_pasa(r))
+        nivel, motivos = juzgar(r['salida'], viejo, hoy, r['g']['fijas'], r['festivos'], avisos_no_pasa(r) + avisos_recorridos(r))
         s = r['salida']
         de_salidas = sum(1 for l in r['g']['fijas'] if FRASE_SALIDAS.fullmatch(l.get('frecuencia') or ''))
         print('frecuencias del panel (nota 125): %d de las %d lineas de salidas al dia' % (len(s['frecuencias']), de_salidas))
@@ -933,7 +1033,8 @@ def ejecutar(a, bajar_fn=bajar_gtfs, hoy=None, salida_ruta=SALIDA):
               '- Frecuencias del panel, del horario (nota 125): %d de las %d líneas de salidas al día.' % (len(s['frecuencias']), de_salidas),
               '- Paradas por las que no pasan las líneas de frecuencia (nota 127): %d tramos en %d sentidos de %d líneas; distinto '
               'del noPasa de datos/titsa.js en %d sentidos.' % (sum(len(t) for x in npm.values() for t in x.values()),
-                                                                 sum(len(x) for x in npm.values()), len(npm), len(r['no_pasa_distinto']))]
+                                                                 sum(len(x) for x in npm.values()), len(npm), len(r['no_pasa_distinto'])),
+              '- Sentidos que pasan por paradas que no están en su recorrido de la app (nota 128): %d.' % sum(len(x) for x in r['faltan'].values())]
         if motivos:
             md += ['', 'Lo que hay que mirar:', ''] + ['- ' + m for m in motivos]
         md += ['', 'Lo hace tools/gtfs_horarios.py (nota 122).']
@@ -1146,9 +1247,41 @@ def probar():
     extra = [('348', 'E%d' % k, [(rec[0], hhmm(700 + k)), (rec[1], hhmm(701 + k))]) for k in range(8)]
     sfe = calcular(zip_de_prueba([('348', 'T1', ida)] + extra, solo_dias={'E%d' % k: [x for x in range(14) if x != 2] for k in range(8)}))['salida']
     ok(sfe['festivos'] == ['2099-01-07'], 'el miércoles 7, con 1 viaje y los demás laborables con 9, es festivo, y va en «festivos»: %s' % sfe['festivos'])
-    # nota 127: las paradas por las que no pasa una linea de frecuencia (no_pasa), con la 103 de verdad
-    r103 = L['bus-103']['paradas']                      # 5090 4042 4043 4044 2521 9413 9181
-    ok(es_frecuencia(L['bus-103']['frecuencia']) and len(r103) == 7, 'la 103 es de frecuencia y tiene 7 paradas')
+    # nota 127: las paradas por las que no pasa una linea de frecuencia (no_pasa), con la 103. Nota 128: desde que
+    # tools/gtfs_recorridos.py rehace los recorridos con el GTFS, los de la 103 y la 100 de datos/titsa.js son otros;
+    # estas pruebas siguen con los de la nota 127, fijos aqui (con_recorridos), para no depender de los datos
+    de_verdad = leer_red_app
+    R103 = ['5090', '4042', '4043', '4044', '2521', '9413', '9181']
+    R100 = ['9181', '9385', '9386', '9387', '1279', '1280', '1281', '1282', '2393', '2625', '2549', '4048', '4046', '4150',
+            '4151', '4044', '4043', '4042', '5090']
+
+    def con_recorridos(cambios):
+        def leer(nombres=None):
+            lineas, alias, coords = de_verdad(nombres)
+            for l in lineas:
+                if l['id'] in cambios:
+                    l['paradas'], l['no_pasa'] = list(cambios[l['id']][0]), cambios[l['id']][1]
+            return lineas, alias, coords
+        globals()['leer_red_app'] = leer
+    con_recorridos({'bus-103': (R103, [(1, 4, 6), (-1, 6, 4)]), 'bus-100': (R100, None)})
+    try:
+        probar_no_pasa(ok, L, coords, hhmm, R103, R100, con_recorridos)
+    finally:
+        globals()['leer_red_app'] = de_verdad
+    probar_128(ok, s, rec, de_verdad)
+    # lo que se compara con el noPasa de datos/titsa.js, y los avisos
+    lin = lambda np: {'id': 'bus-T', 'numero': 'T', 'frecuencia': '30 min', 'paradas': ['a', 'b', 'c', 'd', 'e'], 'no_pasa': np}
+    probar_comparar(ok, lin, s2, de_verdad)
+    # el flujo
+    probar_flujo(ok)
+    print('RESULTADO: ' + ('EN VERDE' if not fallos else '%d fallo(s)' % len(fallos)))
+    return 1 if fallos else 0
+
+
+def probar_no_pasa(ok, L, coords, hhmm, R103, R100, con_recorridos):
+    """Las pruebas del no_pasa de la nota 127, con los recorridos de antes de la 103 y la 100 (los de R103 y R100)."""
+    r103 = R103                                         # 5090 4042 4043 4044 2521 9413 9181
+    ok(es_frecuencia(L['bus-103']['frecuencia']) and len(r103) == 7, 'la 103 es de frecuencia y, en la prueba, tiene sus 7 paradas de la nota 127')
     la2, lo2 = coords[r103[2]]
     la4, lo4 = coords[r103[4]]
     raras = {'X60': (la2 + 60 / 110540, lo2), 'Y150': (la4 + 150 / 110540, lo4)}
@@ -1175,8 +1308,39 @@ def probar():
     ok(c103['1'][1].get(r103[4]) == 28, 'la parada a 150 m de la 2521, sin su nombre, no cuenta como ella (28 de 42)')
     ok(rn['salida']['no_pasa'].get('bus-100') == {'1': [[0, 18]], '-1': [[0, 18]]},
        'una línea de frecuencia sin ningún viaje (la 100, en el GTFS de prueba) no pasa por ninguna parada, en los dos sentidos')
+    # nota 128: un sentido con menos de MINORITARIO de los viajes-dia de la linea no pasa por ninguna; con eso justo, si
+    v10 = [ida103('M%d' % k, r103) for k in range(10)] + [ida103('V', vuelta)]
+    v9 = [ida103('M%d' % k, r103) for k in range(9)] + [ida103('V', vuelta)]
+    m10 = calcular(zip_de_prueba(v10))['salida']['no_pasa'].get('bus-103')
+    m9 = calcular(zip_de_prueba(v9))['salida']['no_pasa'].get('bus-103')
+    ok(m10 == {'-1': [[0, 6]]} and not m9,
+       'nota 128: al revés, 1 viaje de 11 (9 %%, menos del 10 %%): no pasa por ninguna; 1 de 10 (el 10 %%), pasa por todas (%s; %s)' % (m10, m9))
+    # nota 128: una parada dos veces en el recorrido (los dos sentidos en una lista: A B C B D), cada sentido pasa por la
+    # de su cadena; contando por clave, las dos B pasaban en los dos sentidos
+    A_, B_, C_, D_ = '5090', '4042', '2521', '9181'
+    con_recorridos({'bus-103': ([A_, B_, C_, B_, D_], None), 'bus-100': (R100, None)})
+    vd2 = [ida103('I%d' % k, [A_, B_, C_, D_]) for k in range(2)] + [ida103('V%d' % k, [D_, B_, C_, A_]) for k in range(2)]
+    r2 = calcular(zip_de_prueba(vd2))
+    ok(r2['salida']['no_pasa'].get('bus-103') == {'1': [[3, 3]], '-1': [[1, 1]]},
+       'nota 128: A B C B D, la ida A B C D no pasa por la segunda B; la vuelta D B C A, por la primera (%s)' % r2['salida']['no_pasa'].get('bus-103'))
+    # nota 128: una parada por la que pasa la mitad de los viajes de un sentido y no esta en el recorrido (faltan): aviso
+    con_recorridos({'bus-103': (R103, None), 'bus-100': (R100, None)})
+    con_tfs = [r103[0], r103[1], '7571'] + r103[2:]
+    vf = [ida103('F%d' % k, con_tfs) for k in range(3)] + [ida103('F3', r103)]
+    rf = calcular(zip_de_prueba(vf))
+    av = avisos_recorridos(rf)
+    ok(rf['faltan'] == {'bus-103': {'1': ['7571']}} and len(av) == 1 and av[0].startswith('La 103, hacia ')
+       and 'pasa por 1 parada que no está en su recorrido de la app (7571 ' in av[0] and 'gtfs_recorridos.py ZIP --escribir' in av[0]
+       and '--rehacer-no-pasa' in av[0],
+       'nota 128: 3 de 4 viajes por la 7571, que no está en el recorrido: «faltan», y el aviso de rehacer los recorridos (%s)' % rf['faltan'])
+    s0 = dict(rf['salida'], sin_horario={})
+    ok(juzgar(s0, None, dt.date(2099, 1, 5), extra=av)[0] == 'aviso', 'nota 128: con ese aviso, el nivel es aviso')
+    inf = informe_no_pasa(rf)
+    ok(any(x.endswith('(nota 128): 1 sentidos de 1 lineas') for x in inf) and any('bus-103' in x and '+1: 7571' in x for x in inf),
+       'nota 128: y el informe lo dice')
+    con_recorridos({'bus-103': (R103, [(1, 4, 6), (-1, 6, 4)]), 'bus-100': (R100, None)})
     # el sentido de un viaje que sale de la primera parada y va al revés (como la 934): por la cadena más larga
-    r100 = L['bus-100']['paradas']
+    r100 = R100
     vd = [('100', 'C1', [(p, hhmm(600 + n)) for n, p in enumerate(r100)]),
           ('100', 'C2', [(r100[0], hhmm(700))] + [(r100[k], hhmm(701 + n)) for n, k in enumerate(range(18, 9, -1))])]
     m100 = calcular(zip_de_prueba(vd))['salida']['no_pasa'].get('bus-100')
@@ -1190,8 +1354,10 @@ def probar():
        'el sentido, por la cadena más larga: A E D C B va al revés (4 contra 2), y casar, parada a parada, se queda en 1')
     ok(cadena_mas_larga(['A', 'B', 'C', 'A'], {'A': [0, 3], 'B': [1], 'C': [2]}, 1) == 4, 'una parada que está dos veces en el recorrido cuenta en las dos')
     ok(tramos_de([9, 3, 4, 5]) == [[3, 5], [9, 9]], 'tramos_de: los índices seguidos, juntos')
-    # lo que se compara con el noPasa de datos/titsa.js, y los avisos
-    lin = lambda np: {'id': 'bus-T', 'numero': 'T', 'frecuencia': '30 min', 'paradas': ['a', 'b', 'c', 'd', 'e'], 'no_pasa': np}
+
+
+def probar_comparar(ok, lin, s2, de_verdad):
+    """Lo que se compara con el noPasa de datos/titsa.js, los avisos, el noPasa escrito y leido."""
     ok(comparar_no_pasa({'bus-T': {'-1': [[1, 2]]}}, [lin([(-1, 2, 1)])]) == [], 'igual que el respaldo: nada')
     dif = comparar_no_pasa({'bus-T': {'1': [[0, 4]], '-1': [[1, 2]]}}, [lin([(-1, 2, 1), (-1, 4, 4)])])
     ok(len(dif) == 2 and dif[0][1:] == (1, [0, 1, 2, 3, 4], [], True, False) and dif[1][1:] == (-1, [], [4], False, False),
@@ -1206,7 +1372,9 @@ def probar():
     av2 = avisos_no_pasa(rr2)
     ok(len(av2) == 1 and 'vuelve a pasar' in av2[0] and 'la ofrece en ese sentido' in av2[0] and 'con 14 viajes-día' in av2[0], 'aviso: vuelve a pasar')
     ok(juzgar(s2, None, dt.date(2099, 1, 5), extra=av)[0] == 'aviso', 'con esos avisos, el nivel es aviso')
-    ok(any('distinto del noPasa' in x for x in informe_no_pasa(rr)) and len(informe_no_pasa(rr)) == 3, 'el informe dice las dos diferencias')
+    inr = informe_no_pasa(rr)
+    ok(any('distinto del noPasa' in x for x in inr) and len(inr) == 4 and inr[3].endswith('(nota 128): 0 sentidos de 0 lineas'),
+       'el informe dice las dos diferencias (y ninguna parada que falte)')
     # escribir el noPasa en datos/titsa.js (--rehacer-no-pasa), sobre un texto de prueba
     js = ('  {\n    id:"bus-T", numero:"T", nombre:"x",\n    paradas:["a","b","c","d","e"],\n    terminales:["a","e"],\n'
           '    via:[[1,2]],\n  },\n  {\n    id:"bus-U", numero:"U", nombre:"y",\n    paradas:["a","b"],\n    terminales:["a","b"],\n  },\n')
@@ -1230,8 +1398,27 @@ def probar():
         ok(False, 'no_pasa_de: un tramo que no se lee, ABORTADO')
     except Abortado:
         ok(True, 'no_pasa_de: un tramo que no se lee, ABORTADO')
-    ok(L['bus-103']['no_pasa'] == [(1, 4, 6), (-1, 6, 4)], 'leer_red_app lee el noPasa de datos/titsa.js (la 103: %s)' % L['bus-103']['no_pasa'])
-    # el flujo
+    # leer_red_app lee el noPasa de datos/titsa.js: de cada linea, tantos tramos como lleva, y las claves de cada tramo son
+    # las de su recorrido en sus dos indices (sin datos fijos: los recorridos y su noPasa cambian con cada GTFS)
+    lr, _, _ = de_verdad()
+    txt = io.open(os.path.join(RAIZ, 'datos', 'titsa.js'), encoding='utf-8').read()
+    j0 = txt.index('const TITSA_LINES = [')
+    malos, n = [], 0
+    for l in lr:
+        if not l['no_pasa']:
+            continue
+        n += 1
+        m = re.search(r'\bid:"%s",' % re.escape(l['id']), txt[j0:])
+        tr = bloque(txt, txt.rindex('{', 0, j0 + m.start()))
+        bl = bloque(tr, tr.index('[', tr.index('noPasa:[')))
+        cl = re.findall(r'claves:\["([^"]+)","([^"]+)"\]', bl)
+        if len(cl) != len(l['no_pasa']) or any((l['paradas'][a], l['paradas'][b]) != c for (_, a, b), c in zip(l['no_pasa'], cl)):
+            malos.append(l['id'])
+    ok(n > 0 and not malos, 'leer_red_app lee el noPasa de datos/titsa.js: %d líneas, cada tramo con las claves de su recorrido (mal: %s)' % (n, malos or 'ninguna'))
+
+
+def probar_flujo(ok):
+    """El flujo de GitHub que corre el robot."""
     if os.path.exists(FLUJO):
         y = open(FLUJO, encoding='utf-8').read()
         ok(re.search(r"cron:\s*'47 5 \* \* 1,4'", y) is not None and 'workflow_dispatch:' in y, 'el flujo: lunes y jueves a las 05:47 UTC, y a mano')
@@ -1246,8 +1433,19 @@ def probar():
            'el flujo corre este programa y sube solo datos/titsa-horarios.json')
     else:
         ok(False, 'el flujo .github/workflows/horarios-titsa.yml existe')
-    print('RESULTADO: ' + ('EN VERDE' if not fallos else '%d fallo(s)' % len(fallos)))
-    return 1 if fallos else 0
+
+
+def probar_128(ok, s, rec, de_verdad):
+    """Nota 128: la cadena con sus indices, la huella (FNV-1a de 32 bits, la misma que la de la app) y «red»."""
+    ok(cadena_indices(['A', 'B', 'C', 'A'], {'A': [0, 3], 'B': [1], 'C': [2]}, 1) == [0, 1, 2, 3]
+       and cadena_indices(['A', 'E', 'D', 'C', 'B'], {k: [i] for i, k in enumerate('ABCDE')}, -1) == [4, 3, 2, 1],
+       'cadena_indices: A B C A por los dos A; A E D C B, al revés, por E D C B')
+    ok(huella([]) == '811c9dc5' and huella(['a']) == 'e40c292c' and huella(['foobar']) == 'bf9cf968' and huella(['foo', 'bar']) == huella(['foo,bar']),
+       'huella: los valores de FNV-1a de 32 bits de «», «a» y «foobar» (811c9dc5, e40c292c, bf9cf968), con las claves separadas por comas')
+    lr, _, _ = de_verdad()
+    ids = {l['id'] for l in lr if l['paradas']}
+    ok(s['red'].get('bus-348') == huella(rec) and set(s['red']) == ids,
+       '«red»: la huella de cada línea de guagua con recorrido (%d), la de la 348 la de su recorrido' % len(ids))
 
 
 def main():

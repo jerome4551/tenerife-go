@@ -123,6 +123,12 @@ ver('marquesinas del catálogo', m && cifra(m[1]), Object.keys(CAT).length);
 m = frase(/Son ([\d.]+) puntos entre\s+las ([\d.]+)/);
 ver('puntos del trazado (via)', m && cifra(m[1]), LINES.reduce((a, l) => a + (l.via || []).length, 0));
 ver('líneas con trazado', m && cifra(m[2]), LINES.filter(l => (l.via || []).length).length);
+/* nota 128: los tramos de la vuelta que van por otra calle (viaVuelta) */
+m = frase(/tramos de la vuelta que van por otra calle que la ida: ([\d.]+) líneas, ([\d.]+) tramos y\s+([\d.]+) puntos/);
+const conVV = LINES.filter(l => Array.isArray(l.viaVuelta));
+ver('líneas con viaVuelta', m && cifra(m[1]), conVV.length);
+ver('tramos de viaVuelta', m && cifra(m[2]), conVV.reduce((a, l) => a + l.viaVuelta.length, 0));
+ver('puntos de viaVuelta', m && cifra(m[3]), conVV.reduce((a, l) => a + l.viaVuelta.reduce((b, t) => b + t.length, 0), 0));
 m = frase(/\*\*Todas las líneas llevan `precio`\.\*\*/);
 ver('líneas sin precio', m ? 0 : null, LINES.filter(l => !l.precio).length);
 m = frase(/en las ([\d.]+) que llevan\s+`precioDesde`/);

@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-/* Los 7 controles de la seccion 6 del documento de reconstruccion (y el 8, y el 9 de la nota 124).
+/* Los 7 controles de la seccion 6 del documento de reconstruccion (y el 8; el 9, de la nota 124; el 10, de la 127; y el 11, de la 128).
  * Se lanza tras cada fase. Sale con codigo 1 si falla alguno.
  *
  *     node tools/verificar_red.js
@@ -336,6 +336,50 @@ const formaNP = (src.match(/\bnoPasa:\[\n(?: {6}\{ sentido:-?1, desde:\d+, hasta
 if (formaNP !== lineasNP) malNP.push('con la forma que lee el robot, ' + formaNP + ' de ' + lineasNP + ' noPasa');
 ok('10 · donde no pasa', malNP.length === 0,
    malNP.length ? malNP.slice(0, 4).join(' | ') : lineasNP + ' lineas de frecuencia, ' + tramosNP + ' tramos: en su recorrido, en su sentido y sin pisarse');
+
+/* 11 · los dos sentidos (nota 128, 12 de diciembre de 2026): las lineas de frecuencia que rehace tools/gtfs_recorridos.py
+   con el GTFS de TITSA llevan el trazado de la vuelta donde va por otro sitio que la ida (viaVuelta: una lista de
+   tramos, cada uno de dos puntos o mas, [lat, lng] dentro de la isla), lo que tarda la vuelta (minutosVuelta: minutos
+   enteros, como «minutos») y lo que tarda hasta cada parada (tiempos, el sentido 1, y tiemposVuelta, el -1: una lista
+   como «paradas», con minutos desde la primera parada del sentido, que va subiendo en su orden, y null donde no para:
+   nada donde el noPasa dice que no pasa; y su ultima, «minutos» o «minutosVuelta», redondeados). Solo en las que no
+   son circulares (tiemposVuelta y lo de la vuelta), y con su «via» y sus «minutos». */
+const enIsla = q => Array.isArray(q) && q.length === 2 && q.every(Number.isFinite) && q[0] > 27.9 && q[0] < 28.7 && q[1] > -17 && q[1] < -16;
+const malV = [];
+let conVV = 0, tramosVV = 0, conMV = 0, conTiempos = 0;
+for (const l of LINES) {
+  const claves = (l.paradas || []).map(p => (typeof p === 'string' ? p : p.stopId));
+  const circular = claves.length >= 4 && claves[0] === claves[claves.length - 1];
+  if (l.viaVuelta !== undefined) {
+    conVV++;
+    if (circular || !Array.isArray(l.via) || !l.via.length) malV.push(l.id + ': viaVuelta en una circular o sin via');
+    if (!Array.isArray(l.viaVuelta) || !l.viaVuelta.length) { malV.push(l.id + ': viaVuelta vacio o no es una lista'); continue; }
+    for (const t of l.viaVuelta) {
+      tramosVV++;
+      if (!Array.isArray(t) || t.length < 2 || !t.every(enIsla)) malV.push(l.id + ': un tramo de viaVuelta mal formado: ' + JSON.stringify(t).slice(0, 80));
+    }
+  }
+  const marcado = (i, s) => (l.noPasa || []).some(t => t.sentido === s && i >= Math.min(t.desde, t.hasta) && i <= Math.max(t.desde, t.hasta));
+  for (const [campo, s, min] of [['tiempos', 1, l.minutos], ['tiemposVuelta', -1, l.minutosVuelta]]) {
+    const T = l[campo];
+    if (T === undefined) continue;
+    conTiempos++;
+    if (!Array.isArray(T) || T.length !== claves.length || (s === -1 && circular)) { malV.push(l.id + ': ' + campo + ' no es una lista como «paradas»' + (circular ? ' (circular)' : '')); continue; }
+    const orden = T.map((x, i) => i).filter(i => T[i] !== null);
+    if (s === -1) orden.reverse();
+    if (T.some(x => x !== null && !(typeof x === 'number' && Number.isFinite(x) && x >= 0))) malV.push(l.id + ': ' + campo + ' con un valor que no es un número o null');
+    else if (orden.some(i => marcado(i, s))) malV.push(l.id + ': ' + campo + ' en una parada por la que no pasa (' + orden.filter(i => marcado(i, s)).join(', ') + ')');
+    else if (!orden.length || T[orden[0]] !== 0 || orden.some((i, k) => k && T[i] < T[orden[k - 1]])) malV.push(l.id + ': ' + campo + ' no empieza en 0 o baja en su orden');
+    else if (!Number.isInteger(min) || Math.abs(min - T[orden[orden.length - 1]]) > 0.5) malV.push(l.id + ': ' + campo + ' acaba en ' + T[orden[orden.length - 1]] + ' y sus minutos son ' + min);
+  }
+  if (l.minutosVuelta !== undefined) {
+    conMV++;
+    if (circular || !Number.isInteger(l.minutosVuelta) || l.minutosVuelta < 1 || !Number.isInteger(l.minutos) || l.minutos < 1)
+      malV.push(l.id + ': minutosVuelta ' + JSON.stringify(l.minutosVuelta) + ' (minutos ' + JSON.stringify(l.minutos) + (circular ? ', circular' : '') + ')');
+  }
+}
+ok('11 · los dos sentidos', malV.length === 0,
+   malV.length ? malV.slice(0, 4).join(' | ') : conVV + ' lineas con viaVuelta (' + tramosVV + ' tramos), ' + conMV + ' con minutosVuelta y ' + conTiempos + ' listas de tiempos, bien formados');
 
 // resumen
 console.log('\n  lineas %d · paradas %d%s',
