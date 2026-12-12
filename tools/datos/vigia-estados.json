@@ -16,7 +16,7 @@
    ]
   },
   "https://www.tenerifeon.es/en/routes/hiking/gr-131-anaga-chasna": {
-   "error": "su robots.txt no deja leerla",
+   "error": "el sitio no deja entrar a los robots: hasta su robots.txt contesta 401 o 403",
    "ids": [
     "sendero-la-orotava",
     "gr131-tramo1-esperanza-caldera",
@@ -24,13 +24,13 @@
    ]
   },
   "https://www.tenerifeon.es/en/routes/hiking/pr-tf-06-2-roque-de-las-bodegas-beach-el-draguillo": {
-   "error": "su robots.txt no deja leerla",
+   "error": "el sitio no deja entrar a los robots: hasta su robots.txt contesta 401 o 403",
    "ids": [
     "sendero-roque-bodegas"
    ]
   },
   "https://www.tenerifeon.es/en/updates-and-news/restricted-access-to-the-trails-of-the-teide-stratovolcano-due-to-ice-and-snow": {
-   "error": "su robots.txt no deja leerla",
+   "error": "el sitio no deja entrar a los robots: hasta su robots.txt contesta 401 o 403",
    "ids": [
     "montana-blanca",
     "ruta-pico-viejo",
@@ -38,12 +38,12 @@
    ]
   },
   "https://www.tenerifeon.es/equipamientos/zona-de-acampada/las-hayas": {
-   "error": "su robots.txt no deja leerla",
+   "error": "el sitio no deja entrar a los robots: hasta su robots.txt contesta 401 o 403",
    "ids": [
     "ar-las-hayas",
     "camping-las-hayas"
    ]
   }
  },
- "vuelta": "2026-12-12T06:28:37Z"
+ "vuelta": "2026-12-12T19:56:51Z"
 }
