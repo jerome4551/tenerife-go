@@ -14159,6 +14159,135 @@ boletín de INVOLCAN, ninguno en un fichero de esta tanda; los doce commits, con
 juntarlos a tres bandas), los controles de los ficheros de los robots y de la app, en verde, con el cielo entero: 314
 de 314; y los de este fichero, en verde.
 
+## Las guaguas: lo que decidió Jérôme de la nota 127 (nota 128)
+
+**De dónde sale.** De las dos preguntas de la nota 127. Jérôme, el 12 de diciembre a las 00:43 (hora canaria): «Si a
+las dos preguntas . Pero verifica tus recomendaciones solo para que sean segura . Y sigue con lo que queda abierto».
+El zip, `guaguas-l2g-nota-128.zip`, lo pasó aquí el 12 de diciembre.
+
+**Lo que entra.** Un parche, con 11 ficheros y uno nuevo (`tools/gtfs_recorridos.py`), y ningún texto nuevo en los
+once idiomas; `datos/titsa-horarios.json` no cambia. 1: los recorridos de las 104 líneas de frecuencia con viajes en
+el horario completo del GTFS de TITSA (del 8 al 21 de diciembre), con sus dos sentidos en una lista, cada uno con su
+`noPasa`. De las 5.186 paradas-sentido por las que pasa al menos la mitad de sus viajes, antes faltaban 298, en 75
+líneas (la 102 hacia el Puerto, en Chamberí), y ahora ninguna, y ninguna de más; entre las 30 ciudades de la app, los
+planes con algún tramo por donde la guagua no pasa, de 91 a 0 en A→B y de 106 a 0 en «Organice su día». El `noPasa`,
+de 89 líneas, 143 sentidos y 321 tramos a 90, 169 y 631. La 948 y la 546, sin viajes en el horario completo, como
+estaban. Dos paradas nuevas en el catálogo, con el nombre del GTFS: la 8436 «Príncipe Pelinor» (Adeje) y la 8439
+«Ingeniero Manuel González» (Güímar). De las notas de la web de TITSA, 19 siguen y 2 se quitan, porque su sentido ya
+no pasa por allí (la 010 hacia Santa Cruz en la 8326, y la de los laborables de la 100 en Tres de Mayo): de 32 tramos
+en 17 líneas (7 solo los laborables) a 30 (6). 2: lo que tarda la guagua, tramo a tramo y en cada sentido, del GTFS
+(`tiempos` y `tiemposVuelta`): contra sus viajes, el error mediano, de 2,5 minutos a 0, y el de uno de cada diez, de
+10,1 a 1. 3: los botones del aeropuerto, solo con las líneas que paran allí, con la regla de A→B: en el sur, la 010,
+la 040, la 343, la 415 y la 711 (sin la 111 ni la 114); en el norte, la 020, la 030, la 104 de madrugada y la 343 (sin
+la 012). 4: la huella de cada recorrido (`red`) en el fichero de los horarios, que escribe el robot: la app no usa el
+`no_pasa` ni los viajes de un recorrido que ya no es el suyo, y el robot avisa si un horario completo pasa por paradas
+que no están en el recorrido («faltan»). `tools/probar_guaguas.js` pasa de 55 comprobaciones a 60, y `python3
+tools/gtfs_horarios.py --probar`, de 79 a 87; `python3 tools/gtfs_recorridos.py --probar`, 45, entra en
+`tools/auditar.sh`.
+
+**Puesto y comprobado aquí.** Las sumas del zip (sus 325 huellas, bien), la del parche y su huella (`git patch-id`),
+las de la nota. Sobre el `main` de las 09:40 UTC del 12 de diciembre (`e8ba3fb`), con la nota 130, en los dos órdenes,
+el árbol que dicen las dos notas (`ef455eef`). De los 11 ficheros, 7 son los de la copia de la nota (`repo/`), byte a
+byte; los otros 4 (`index.html`, el README, `AUDITORIA-FINAL.md` y `tools/auditar.sh`) se diferencian de ella
+exactamente en lo que `main` cambió después de la 127 (las notas 84, 97 y 99). Con el GTFS de Jérôme (el del 8 de
+diciembre), `tools/gtfs_recorridos.py`, sin `--escribir`, da los mismos recorridos (104 líneas, 3.790 paradas antes y
+ahora, el catálogo igual), y `tools/gtfs_horarios.py ZIP --rehacer-no-pasa`, «sin cambios» (90 líneas, 169 sentidos y
+631 tramos). Leído lo que cambia: en la app, ninguna petición nueva, ni `innerHTML`, ni `eval`; `datos/titsa.js` trae
+solo datos (183 líneas y 2.516 paradas, ninguna función y ningún texto con `<` o `>`); la herramienta nueva solo
+escribe `datos/titsa.js`, y solo con `--escribir` (en `--probar`, en una carpeta temporal); y el aviso nuevo del robot
+dice las claves y los nombres del catálogo de la app. Pasadas solas: el robot de los horarios, 87, y la herramienta,
+45, en verde; `verificar_red.js`, `auditar_datos.js` y el README, en verde; y con el navegador, las guaguas, 60 de 60,
+las rutas, 107 de 107, y «Organice su día», 686 de 686.
+
+**Lo que no se ha podido comprobar aquí.** El robot de los horarios con la huella, hasta que pase en GitHub (se lanza
+a mano después de subir); y en un móvil de verdad.
+
+**Lo que queda.** Tres preguntas para Jérôme, cada una con la recomendación de la nota (que sí, en otra nota): si se
+cambian por los del GTFS los nombres de las líneas que ya no dicen su recorrido (la 103, la 114, la 121, la 127, la
+933 y la 939; y, de antes, la 111, la 903, la 911 y la 923), y la ficha del Parque Marítimo, que dice la 103; si se
+mira también el día en las líneas de frecuencia (la 448 y la 915 no tienen viajes del 15 al 21 de diciembre y se
+siguen ofreciendo); y si se hace una nota cada vez que el robot avise de que TITSA cambia los recorridos (la plantilla
+del GTFS del 22 de diciembre en adelante trae otros).
+
+## El cielo, línea por línea: la brújula y la noche guiada piden solo lo que la carta pinta (nota 130)
+
+**De dónde sale.** De la lectura línea por línea de la auditoría del 4 de diciembre (la L2), que después del
+planificador y de las guaguas leyó entero el código de `modulos/cielo.js`; y del rojo que dejó para la app la entrada
+de la nota 125 en este fichero: en el crepúsculo, «Comprobar la brújula» pedía Saturno cuando la carta aún no lo
+pintaba. Jérôme, el 12 de diciembre a las 00:43 (hora canaria): «Y sigue con lo que queda abierto». El zip,
+`cielo-l2h-nota-130.zip`, lo pasó aquí el 12 de diciembre.
+
+**Lo que entra.** Un parche, con 3 ficheros (`modulos/cielo.js`, `tools/auditar_cielo.js`, con sus partes 17a y 17, y
+tres frases del README), ningún texto nuevo en los once idiomas, y el service worker igual. Siete cosas. 1: «Comprobar
+la brújula» elige solo entre lo que la carta pinta en la vista abierta, con la misma regla que la carta (`magLimite`):
+el 11 de diciembre, de 18:25 a 18:30 UTC dice que no hay nada brillante, de 18:31 a 18:35 pide Vega y desde las 18:36,
+Saturno. 2: con el teclado se llega a las filas de los planetas y de «Lo mejor de la noche» de «Esta noche», y a las
+del catálogo, por su nombre. 3: la carta con «▶» sigue corriendo al volver a la app. 4: «Apunte al cielo» vuelve a
+pedir la pantalla encendida al volver a la app. 5: cuando la flecha lleva al Sol, sale el aviso de no mirarlo, el de
+su ficha. 6: la noche guiada, en el crepúsculo, propone solo lo que la carta pinta a esa hora (proponía 16 paradas que
+el círculo no nombra; ahora, ninguna). 7: en «Apunte al cielo», las fichas de la Luna y del Sol van con su instante, y
+no con la noche elegida en el panel.
+
+**Puesto y comprobado aquí.** Las sumas del zip (sus 146 huellas, bien), la del parche y su huella (`git patch-id`),
+las de la nota. Sobre el `main` de las 09:40 UTC del 12 de diciembre (`e8ba3fb`), el árbol que dice la nota
+(`559ee851`), y con la 128, en los dos órdenes, `ef455eef`. `modulos/cielo.js` y `tools/auditar_cielo.js`, byte a byte
+los de la copia de la nota; el README se diferencia de ella exactamente en lo que `main` cambió después. Leído lo que
+cambia: ninguna petición nueva, ni `innerHTML`, ni `eval`; el almacenamiento del navegador, solo en la prueba.
+`auditar_cielo.js` entero, pasado solo: 322 de 322, con las partes 17a y 17. Con esto queda arreglado lo que la
+entrada de la nota 125 dejaba para la app.
+
+**Lo que no se ha podido comprobar aquí.** En un móvil de verdad, con su brújula, su cámara y su pantalla encendida:
+solo el Chromium de aquí.
+
+**Lo que queda.** Una pregunta para Jérôme, con la recomendación de la nota (que sí, en otra nota): si se escribe un
+aviso propio para cuando la flecha lleva al Sol, en los once idiomas («No mire el Sol directamente: la flecha es para
+encontrarlo, no para mirarlo»); el de ahora es el de su ficha, que habla de prismáticos y telescopio.
+
+## El vigía de los estados: «el sitio no deja entrar a los robots» (12 de diciembre)
+
+**De dónde sale.** La primera vuelta del vigía de los estados, lanzada aquí a mano el 12 de diciembre después de subir
+las notas 97 y 99, abrió la incidencia «Estados: revisar los cierres de los lugares» y dijo «su robots.txt no deja
+leerla» de las cinco páginas de Tenerife ON. No era eso: su `robots.txt` contesta 403 con la página de comprobación de
+Cloudflare («Just a moment...»), y `urllib.robotparser`, con un 401 o un 403, da el sitio entero por prohibido.
+Jérôme, el mismo día: «Sí, corrige el mensaje del vigía y publica si sale verde».
+
+**Lo que entra.** Un commit, en `tools/vigia_estados.py` y una frase del README. `robots()` devuelve también el
+porqué: «el sitio no deja entrar a los robots: hasta su robots.txt contesta 401 o 403», o «su robots.txt no deja
+leerla», y el informe de la incidencia y lo guardado en `tools/datos/vigia-estados.json` dicen el que es. Lo que se
+lee y lo que no, igual que antes. `--probar` pasa de 27 controles a 31: los dos porqués en el informe y en lo
+guardado, y `robots()` sin red con un 403, un 404, sin red, «Disallow: /» y Crawl-delay.
+
+**Puesto y comprobado aquí.** `--probar`, 31 de 31. Y `robots()`, solo, contra los dos sitios de verdad (solo su
+`robots.txt`): Tenerife ON, «el sitio no deja entrar a los robots»; el camino del barranco de Masca, se lee, con 10
+segundos entre página y página.
+
+**Lo que queda.** Los 12 estados que la incidencia da sin comprobar desde hace más de 14 días se miran con su fuente
+oficial; ninguno se cambia sin ella. Y Tenerife ON, que es la fuente de la mayoría, no deja entrar al vigía: sus
+páginas se miran a mano.
+
+**La auditoría entera de esta tanda** (las notas 128 y 130 y este arreglo del vigía, encima del `main` de las 09:57
+UTC del 12 de diciembre, el árbol `0587fefc`), de las 13:05 a las 17:17 UTC, sección a sección en once tramos, cada
+uno con su registro. Los once, en verde, y ningún rojo. Lo que dice: 1147 lugares, 103 con alias; preguntados al
+asistente en los once idiomas, los 1147 por su nombre entero y las 52 categorías por su rótulo; 200 pantallas y fichas
+por idioma, y ningún texto sin traducir; 1.135 etiquetas distintas; 162.349 textos leídos en el registro; 2.378
+nombres propios en cirílico y ninguna variante sospechosa; los idiomas, 61 tablas y 4.030 filas, y el barrido, 6.520
+filas completas en búlgaro, polaco y rumano; la seguridad y la codificación, 81 comprobaciones, y la CSP, 80; la red
+de guaguas, con los dos sentidos: el `noPasa` de 90 líneas en 631 tramos, 80 líneas con `viaVuelta` y 89 con
+`minutosVuelta`; las guaguas, 60 de 60; el robot de los horarios, 87, la herramienta de los recorridos, 45, y el vigía
+de los estados, 31; las rutas, 107 de 107; la dirección de «A→B», 155 de 155; «Organice su día», 686 de 686, y sus
+botones, 76 de 76; los avisos de AEMET, 32 de 32 y 200 de 200; el «atrás» del móvil, 25 de 25, y las cifras rectas,
+14; el service worker, 149; el mapa, 137, y el globo del borde, 83; «He olvidado mi contraseña», 122 de 122; la página
+de la cuenta, 239 de 239; lo que pide Google Play, 270 de 270; el aviso de instalar, 79 de 79; el estado de los
+lugares, 29 de 29; el perfil, 155; «Su cuerpo», 879; el entrenador, 89; la isla en 3D, 57; las emergencias, 305 y 42;
+«Antes de salir» y «Mi coche», 250; el «Pase de viaje», 475 de 475; el cielo, 328 de 328 (las 322 de la entrada de la
+nota 130 y 6 que necesitan las fuentes descargadas: el catálogo y los nombres de Stellarium rehechos, el campo
+magnético contra la NOAA y en Izaña, y las librerías de los astros y de los satélites, byte a byte); los tours de
+Jérôme, en los once idiomas y en cuatro tamaños; y `app/www/`, 260 ficheros. Y el árbol, sin cambios al acabar.
+Después, encima del `main` de las 15:07 UTC del 12 de diciembre (tres commits de los robots: los terremotos, los
+avisos de AEMET y las alertas, ninguno en un fichero de esta tanda; los cuatro commits, con la misma huella, y el
+árbol que da juntarlos a tres bandas), los controles de los ficheros de los robots y de la app, en verde, con el cielo
+entero: 328 de 328; y los de este fichero, en verde.
+
 ## La política de privacidad · lo que decía y lo que la app hace
 
 Decía dos cosas que no eran ciertas, en los diez idiomas:
