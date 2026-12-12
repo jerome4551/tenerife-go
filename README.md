@@ -196,6 +196,14 @@ quede sin nombre ni dos tengan el mismo (control 12), y que la ficha del Parque
 Marítimo César Manrique diga, en los once idiomas, las guaguas que pasan a menos
 de 600 m (control 13).
 
+Tres fichas más dicen sus guaguas con la parada y la distancia (nota 133): Playa
+del Duque, Playa Amarilla y el Parque Natural El Montillo. El control 14 mira que
+cada una lo diga en los once idiomas y que esas paradas estén en el recorrido de
+la app de sus líneas, a esa distancia como mucho; el 15, que el asistente
+(`faq/`) no diga de la 111 lo que depende del horario de TITSA: del 8 al 21 de
+diciembre de 2026 casi ninguno de sus viajes pasa por Los Cristianos ni entra en
+el Aeropuerto Sur, y en la plantilla del 22 en adelante, todos.
+
 **Las paradas no se guardan en la línea.** `TITSA_PARADAS` es un catálogo de
 2.516 marquesinas físicas, con los `stop_id` del GTFS agrupados por par
 ida/vuelta en el campo `s`. Cada línea guarda `paradas` como lista de claves y

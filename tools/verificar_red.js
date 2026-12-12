@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /* Los 7 controles de la seccion 6 del documento de reconstruccion (y el 8; el 9, de la nota 124; el 10, de la 127; el 11, de la 128;
- * y el 12 y el 13, de la 131).
+ * el 12 y el 13, de la 131; y el 14 y el 15, de la 133).
  * Se lanza tras cada fase. Sale con codigo 1 si falla alguno.
  *
  *     node tools/verificar_red.js
@@ -467,6 +467,172 @@ let detF = '';
 }
 ok('13 · las guaguas de la ficha del Parque Maritimo', malF.length === 0,
    malF.length ? malF.slice(0, 4).join(' | ') : 'en los once idiomas: ' + detF);
+
+/* 14 · las guaguas de las fichas de Playa del Duque, Playa Amarilla y el Parque Natural El Montillo (nota 133): en los
+   once idiomas, cada ficha dice su frase de las guaguas una vez (FRASES_133), y cada parada que nombra esta en la app,
+   con ese nombre, a esa distancia de la ficha como mucho, y cada linea que dice para alli en los dos sentidos (en una
+   de las paradas con ese nombre: la de un lado y la de enfrente), con la regla de la app (busParaAlli: el noPasa de
+   datos/titsa.js y, si se hizo con este recorrido, el no_pasa de datos/titsa-horarios.json; con los dos). La 471 y la
+   473 no pasaban por El Duque; Minerva no es la 7306; la 102 y la 30 paran a 1,7 km de El Montillo, en la autopista.
+   Si TITSA cambia un recorrido y la linea deja de parar ahi, este control se pone en rojo hasta que la ficha diga la
+   de ahora. */
+const FICHAS_133 = {
+  'el-duque': [{ parada: 'Bahia del Duque', lineas: ['467', '452'], m: 350 }, { parada: 'Plaza el Duque', lineas: ['424'], m: 550 }],
+  'playa-amarilla': [{ parada: 'Minerva', ref: '8182', lineas: ['467'], m: 400 }, { parada: 'Ten Bel', lineas: ['470', '415'], m: 1600 }],
+  'park-montillo': [{ parada: 'La Matanza', lineas: ['101'], m: 500 }],
+};
+const FRASES_133 = {
+    "el-duque": {
+      "es": "Guaguas 467 y 452, parada Bahía del Duque, a unos 300 m; la 424, en la Plaza El Duque, a unos 500 m.",
+      "en": "Buses 467 and 452, Bahía del Duque stop, about 300 m away; the 424 at Plaza El Duque, about 500 m away.",
+      "fr": "Bus 467 et 452, arrêt Bahía del Duque, à environ 300 m ; le 424, à la Plaza El Duque, à environ 500 m.",
+      "de": "Busse 467 und 452, Haltestelle Bahía del Duque, rund 300 m entfernt; die 424 an der Plaza El Duque, rund 500 m entfernt.",
+      "it": "Autobus 467 e 452, fermata Bahía del Duque, a circa 300 m; il 424 alla Plaza El Duque, a circa 500 m.",
+      "nl": "Bussen 467 en 452, halte Bahía del Duque, op ongeveer 300 m; de 424 bij de Plaza El Duque, op ongeveer 500 m.",
+      "pl": "Autobusy 467 i 452, przystanek Bahía del Duque, około 300 m dalej; 424 zatrzymuje się na Plaza El Duque, około 500 m dalej.",
+      "ro": "Autobuzele 467 și 452, stația Bahía del Duque, la circa 300 m; linia 424, la Plaza El Duque, la circa 500 m.",
+      "bg": "Автобуси 467 и 452, спирка Баия дел Дуке, на около 300 м; 424 спира на Пласа Ел Дуке, на около 500 м.",
+      "zh": "可搭467、452路公交，在 Bahía del Duque 站下车，约300米；424路在 Plaza El Duque 站，约500米。",
+      "zht": "可搭467、452路公車，在 Bahía del Duque 站下車，約300公尺；424路在 Plaza El Duque 站，約500公尺。"
+    },
+    "playa-amarilla": {
+      "es": "Parada de guagua Minerva (8182) a unos 350 m: línea 467 (Costa del Silencio — Los Cristianos — La Caleta). La 470 (Los Cristianos — El Médano) y la 415 (Aeropuerto Sur) paran en Ten-Bel, a 1,5 km.",
+      "en": "Bus stop Minerva (8182) about 350 m away: line 467 (Costa del Silencio — Los Cristianos — La Caleta). The 470 (Los Cristianos — El Médano) and the 415 (South Airport) stop at Ten-Bel, 1.5 km away.",
+      "fr": "Arrêt de bus Minerva (8182) à environ 350 m : ligne 467 (Costa del Silencio — Los Cristianos — La Caleta). Le 470 (Los Cristianos — El Médano) et le 415 (Aéroport Sud) s’arrêtent à Ten-Bel, à 1,5 km.",
+      "de": "Bushaltestelle Minerva (8182) rund 350 m entfernt: Linie 467 (Costa del Silencio — Los Cristianos — La Caleta). Die 470 (Los Cristianos — El Médano) und die 415 (Südflughafen) halten in Ten-Bel, 1,5 km entfernt.",
+      "it": "Fermata dell'autobus Minerva (8182) a circa 350 m: linea 467 (Costa del Silencio — Los Cristianos — La Caleta). Il 470 (Los Cristianos — El Médano) e il 415 (Aeroporto Sud) fermano a Ten-Bel, a 1,5 km.",
+      "nl": "Bushalte Minerva (8182) op ongeveer 350 m: lijn 467 (Costa del Silencio — Los Cristianos — La Caleta). De 470 (Los Cristianos — El Médano) en de 415 (Zuid-luchthaven) stoppen in Ten-Bel, op 1,5 km.",
+      "pl": "Przystanek autobusowy Minerva (8182) około 350 m dalej: linia 467 (Costa del Silencio — Los Cristianos — La Caleta). Linie 470 (Los Cristianos — El Médano) i 415 (lotnisko południowe) zatrzymują się w Ten-Bel, 1,5 km dalej.",
+      "ro": "Stația de autobuz Minerva (8182) e la circa 350 m: linia 467 (Costa del Silencio — Los Cristianos — La Caleta). Liniile 470 (Los Cristianos — El Médano) și 415 (Aeroportul Sud) opresc la Ten-Bel, la 1,5 km.",
+      "bg": "Автобусна спирка Минерва (8182) на около 350 м: линия 467 (Коста дел Силенсио — Лос Кристианос — Ла Калета). 470 (Лос Кристианос — Ел Медано) и 415 (Южно летище) спират в Тен-Бел, на 1,5 км.",
+      "zh": "米内尔瓦公交站（编号8182）距此约350米：467路（寂静海岸—洛斯克里斯蒂亚诺斯—拉卡莱塔）。470路（洛斯克里斯蒂亚诺斯—埃尔梅达诺）和415路（南部机场）停在Ten-Bel站，距此1.5公里。",
+      "zht": "米內爾瓦公車站（編號8182）距此約350公尺：467路（寂靜海岸—洛斯克里斯蒂亞諾斯—拉卡萊塔）。470路（洛斯克里斯蒂亞諾斯—埃爾梅達諾）和415路（南部機場）停在Ten-Bel站，距此1.5公里。"
+    },
+    "park-montillo": {
+      "es": "Guagua 101 (La Laguna — La Orotava), parada La Matanza, a unos 450 m.",
+      "en": "Bus 101 (La Laguna — La Orotava), La Matanza stop, about 450 m away.",
+      "fr": "Bus 101 (La Laguna — La Orotava), arrêt La Matanza, à environ 450 m.",
+      "de": "Bus 101 (La Laguna — La Orotava), Haltestelle La Matanza, rund 450 m entfernt.",
+      "it": "Autobus 101 (La Laguna — La Orotava), fermata La Matanza, a circa 450 m.",
+      "nl": "Bus 101 (La Laguna — La Orotava), halte La Matanza, op ongeveer 450 m.",
+      "pl": "Autobus 101 (La Laguna — La Orotava), przystanek La Matanza, około 450 m dalej.",
+      "ro": "Autobuzul 101 (La Laguna — La Orotava), stația La Matanza, la circa 450 m.",
+      "bg": "Автобус 101 (Ла Лагуна — Ла Оротава), спирка Ла Матанса, на около 450 м.",
+      "zh": "可搭101路公交（拉拉古纳—拉奥罗塔瓦），在La Matanza站下车，约450米。",
+      "zht": "可搭101路公車（拉拉古納—拉奧羅塔瓦），在La Matanza站下車，約450公尺。"
+    }
+  };
+const mal14 = [];
+const det14 = [];
+/* La regla de la app para saber si una linea para en la parada i de su recorrido, en un sentido (busNoPasa y
+   busParaAlli de index.html): el no_pasa del fichero de los horarios si se hizo con este recorrido (su huella,
+   busHuella), y si no, el noPasa de datos/titsa.js. Aqui se miran los dos: la app usa uno u otro segun el dia. */
+const HOR_133 = (() => { try { return JSON.parse(fs.readFileSync(path.join(RAIZ, 'datos', 'titsa-horarios.json'), 'utf8')); } catch (e) { return null; } })();
+const huella133 = l => {
+  const t = (l.paradas || []).map(p => typeof p === 'string' ? p : (p && p.stopId) || '').join(',');
+  let h = 0x811c9dc5;
+  for (let i = 0; i < t.length; i++) { h ^= t.charCodeAt(i); h = Math.imul(h, 0x01000193) >>> 0; }
+  return ('0000000' + h.toString(16)).slice(-8);
+};
+const regimenes133 = l => {
+  const r = [(i, s) => (l.noPasa || []).some(t => t.sentido === s && i >= Math.min(t.desde, t.hasta) && i <= Math.max(t.desde, t.hasta))];
+  if (HOR_133 && HOR_133.red && HOR_133.no_pasa && typeof HOR_133.red[l.id] === 'string' && HOR_133.red[l.id] === huella133(l)) {
+    const m = HOR_133.no_pasa[l.id] || {};
+    r.push((i, s) => { const ts = m[String(s)]; return Array.isArray(ts) && ts.some(x => Array.isArray(x) && i >= x[0] && i <= x[1]); });
+  }
+  return r;
+};
+const circular133 = l => { const ps = l.paradas || []; return ps.length >= 4 && ps[0] === ps[ps.length - 1]; };
+{
+  const sinTilde = s => String(s).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
+  const esc = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const textos = {};
+  for (const L of Object.keys(FRASES_133['el-duque'])) {
+    if (L === 'es') continue;
+    const f = path.join(RAIZ, 'idiomas', L + '.json');
+    try { textos[L] = JSON.parse(fs.readFileSync(f, 'utf8')); } catch (e) { textos[L] = null; }
+  }
+  for (const [id, frases] of Object.entries(FRASES_133)) {
+    const m = html.match(new RegExp('\\{ id:"' + esc(id) + '"[^\\n]*?lat:(-?[\\d.]+), lng:(-?[\\d.]+)[^\\n]*\\n(?:[^\\n]*\\n){0,3}?\\s*desc:\\{ es:"((?:[^"\\\\]|\\\\.)*)"'));
+    if (!m) { mal14.push('index.html: la ficha ' + id + ' no esta como se espera'); continue; }
+    const punto = [+m[1], +m[2]];
+    for (const [L, frase] of Object.entries(frases)) {
+      let texto = null;
+      if (L === 'es') { try { texto = JSON.parse('"' + m[3] + '"'); } catch (e) { texto = m[3]; } }
+      else texto = textos[L] && textos[L][id] && textos[L][id].desc;
+      if (typeof texto !== 'string') { mal14.push(id + ', ' + L + ': sin la ficha'); continue; }
+      const n = texto.split(frase).length - 1;
+      if (n !== 1) mal14.push(id + ', ' + L + ': su frase de las guaguas sale ' + n + ' veces');
+    }
+    for (const q of FICHAS_133[id]) {
+      const paradas = Object.entries(CAT || {}).filter(([ref, p]) => sinTilde(p.n) === sinTilde(q.parada) && (!q.ref || ref === q.ref)
+        && metros(punto, [p.la, p.lo]) <= q.m);
+      if (!paradas.length) { mal14.push(id + ': ninguna parada «' + q.parada + '»' + (q.ref ? ' (' + q.ref + ')' : '') + ' a menos de ' + q.m + ' m'); continue; }
+      const refs = new Set(paradas.map(([ref]) => ref));
+      for (const num of q.lineas) {
+        const l = LINES.find(x => x.numero === num);
+        const idx = l ? (l.paradas || []).map((p, i) => [typeof p === 'string' ? p : p && p.stopId, i]).filter(([ref]) => refs.has(ref)).map(([, i]) => i) : [];
+        if (!idx.length) { mal14.push(id + ': la ' + num + ' no tiene «' + q.parada + '» en su recorrido de la app'); continue; }
+        const sentidos = circular133(l) ? [1] : [1, -1];
+        const falta = [];
+        regimenes133(l).forEach((noPasa, k) => sentidos.forEach(s => {
+          if (!idx.some(i => !noPasa(i, s))) falta.push('sentido ' + s + (k ? ', con el fichero de los horarios' : ''));
+        }));
+        if (falta.length) mal14.push(id + ': la ' + num + ' no para en «' + q.parada + '» en la app (' + falta.join('; ') + ')');
+        else det14.push(id + ' ' + num + ' en ' + q.parada + ' a ' + Math.round(Math.min(...paradas.filter(([ref]) => idx.some(i => (l.paradas[i] === ref || (l.paradas[i] && l.paradas[i].stopId === ref)))).map(([, p]) => metros(punto, [p.la, p.lo])))) + ' m');
+      }
+    }
+  }
+}
+ok('14 · las guaguas de las fichas de El Duque, Playa Amarilla y El Montillo', mal14.length === 0,
+   mal14.length ? mal14.slice(0, 4).join(' | ') : 'en los once idiomas: ' + det14.join(', '));
+
+/* 15 · la 111 en el asistente (nota 133): «¿Cómo salgo del aeropuerto Sur?» (mov-01) solo nombra lineas que en la app
+   paran en la terminal del Aeropuerto Sur (a menos de 300 m de la 7571; del 8 al 21 de diciembre la 111 para en el
+   enlace de la autopista, a 1,2 km), y «¿Por dónde va la guagua 111?» (pla-12) dice que parar en Los Cristianos y en
+   el aeropuerto depende del horario de TITSA (del 8 al 21, 42 de sus 906 viajes-dia pasan por Los Cristianos; en la
+   plantilla del 22 en adelante, todos), en los once idiomas de faq/. Que una linea para en la terminal, con la regla
+   de la app (busParaAlli, en algun sentido), con el noPasa de datos/titsa.js y con el del fichero de los horarios. */
+const P12_133 = {
+    "es": "🚌 La 111 une el Intercambiador de Santa Cruz con la Estación de Costa Adeje por la autopista del sur. Si para en Los Cristianos y en el Aeropuerto Sur depende del horario de TITSA: con unos lo hacen todos sus viajes, y con otros, casi ninguno.",
+    "en": "🚌 The 111 links the Santa Cruz Intercambiador with the Costa Adeje bus station along the southern motorway. Whether it stops in Los Cristianos and at the South airport depends on TITSA’s timetable: with some, all its trips do; with others, almost none.",
+    "fr": "🚌 La 111 relie l’Intercambiador de Santa Cruz à la gare routière de Costa Adeje par l’autoroute du sud. Qu’elle s’arrête à Los Cristianos et à l’aéroport Sud dépend de l’horaire de TITSA : avec certains, tous ses trajets le font ; avec d’autres, presque aucun.",
+    "de": "🚌 Die 111 verbindet den Intercambiador von Santa Cruz über die Südautobahn mit dem Busbahnhof Costa Adeje. Ob sie in Los Cristianos und am Südflughafen hält, hängt vom Fahrplan von TITSA ab: bei manchen tun es alle ihre Fahrten, bei anderen fast keine.",
+    "it": "🚌 La 111 collega l’Intercambiador di Santa Cruz con la stazione di Costa Adeje lungo l’autostrada del sud. Se ferma a Los Cristianos e all’aeroporto Sud dipende dall’orario di TITSA: con alcuni lo fanno tutte le sue corse, con altri quasi nessuna.",
+    "nl": "🚌 De 111 verbindt het Intercambiador van Santa Cruz via de zuidelijke snelweg met het busstation van Costa Adeje. Of hij in Los Cristianos en op de zuidelijke luchthaven stopt, hangt af van de dienstregeling van TITSA: bij sommige doen al zijn ritten dat, bij andere bijna geen.",
+    "pl": "🚌 Linia 111 łączy Intercambiador w Santa Cruz z dworcem autobusowym Costa Adeje autostradą południową. To, czy zatrzymuje się w Los Cristianos i na lotnisku Teneryfa Południe, zależy od rozkładu TITSA: w jednych robią to wszystkie jej kursy, w innych prawie żaden.",
+    "ro": "🚌 Linia 111 leagă autogara din Santa Cruz (Intercambiador) de autogara din Costa Adeje pe autostrada de sud. Faptul că oprește sau nu în Los Cristianos și la Aeroportul Sud depinde de orarul TITSA: în unele orare o fac toate cursele ei, în altele aproape niciuna.",
+    "bg": "🚌 Линия 111 свързва Intercambiador в Санта Крус с автогарата на Коста Адехе по южната магистрала. Дали спира в Лос Кристианос и на летище Юг, зависи от разписанието на TITSA: при някои го правят всичките ѝ курсове, при други почти никой.",
+    "zh": "🚌 111 路经南部高速公路连接圣克鲁斯的 Intercambiador 换乘站和 Costa Adeje 汽车站。它是否停靠 Los Cristianos 和南部机场，取决于 TITSA 的时刻表：有的时刻表下所有班次都停，有的几乎都不停。",
+    "zht": "🚌 111 路經南部高速公路連接聖克魯斯的 Intercambiador 轉乘站和 Costa Adeje 客運站。它是否停靠 Los Cristianos 和南部機場，取決於 TITSA 的時刻表：有的時刻表下所有班次都停，有的幾乎都不停。"
+  };
+const mal15 = [];
+let det15 = '';
+{
+  const TFS_P = [28.0486, -16.5767];
+  const enTFS = new Set(LINES.filter(l => {
+    const idx = (l.paradas || []).map((p, i) => [p, i]).filter(([p]) => {
+      const c = typeof p === 'string' ? CAT && CAT[p] : p;
+      const q = c && (c.la != null ? [c.la, c.lo] : [c.lat, c.lng]);
+      return q && Number.isFinite(q[0]) && metros(TFS_P, q) <= 300;
+    }).map(([, i]) => i);
+    return idx.length > 0 && regimenes133(l).every(noPasa => idx.some(i => !noPasa(i, 1) || (!circular133(l) && !noPasa(i, -1))));
+  }).map(l => parseInt(l.numero, 10)));
+  for (const L of Object.keys(P12_133)) {
+    let faq = null;
+    try { faq = JSON.parse(fs.readFileSync(path.join(RAIZ, 'faq', L + '.json'), 'utf8')); } catch (e) { faq = null; }
+    const e = id => faq && (faq.e || []).find(x => x.id === id);
+    const m01 = e('mov-01'), p12 = e('pla-12');
+    if (!m01 || !p12) { mal15.push(L + ': sin mov-01 o pla-12'); continue; }
+    const nums = (m01.a.match(/(?<!\d)(?<!\d[.,])\d{2,3}(?!\d)(?![.,]\d)/g) || []).map(n => parseInt(n, 10));
+    const fuera = nums.filter(n => !enTFS.has(n));
+    if (fuera.length) mal15.push(L + ': mov-01 nombra ' + fuera.join(', ') + ', que en la app no para en la terminal');
+    if (p12.a.split(P12_133[L]).length - 1 !== 1) mal15.push(L + ': pla-12 no dice lo de la nota 133');
+    if (L === 'es') det15 = 'mov-01 nombra ' + nums.join(', ');
+  }
+}
+ok('15 · la 111 en el asistente', mal15.length === 0,
+   mal15.length ? mal15.slice(0, 4).join(' | ') : 'en los once idiomas: ' + det15 + ' (todas paran en la terminal); pla-12, lo de la nota 133');
 
 // resumen
 console.log('\n  lineas %d · paradas %d%s',

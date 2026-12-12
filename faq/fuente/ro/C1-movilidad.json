@@ -3,7 +3,7 @@
  "mov-01": {
   "es": {
    "l": "¿Cómo salgo del aeropuerto Sur?",
-   "a": "✈️ Del Aeropuerto Tenerife Sur (TFS) salen guaguas directas: la 10 a Santa Cruz, la 40 exprés a Los Cristianos y Costa Adeje, y la 343 hacia Puerto de la Cruz y el Aeropuerto Norte. La 111 también para allí, por la autopista, entre Santa Cruz y Los Cristianos, y de noche pasa la 711. También hay taxis en la puerta y traslados privados. Se paga al conductor en efectivo o con tarjeta bancaria; mire el horario del día en titsa.com."
+   "a": "✈️ Del Aeropuerto Tenerife Sur (TFS) salen guaguas directas: la 10 a Santa Cruz, la 40 exprés a Los Cristianos y Costa Adeje, y la 343 hacia Puerto de la Cruz y el Aeropuerto Norte. De noche pasa la 711. También hay taxis en la puerta y traslados privados. Se paga al conductor en efectivo o con tarjeta bancaria; mire el horario del día en titsa.com."
   },
   "l": "Cum ajung de la aeroportul Sud?",
   "k": [
@@ -15,7 +15,7 @@
    "plec de la aeroport",
    "transfer aeroport"
   ],
-  "a": "✈️ De la Aeroportul Tenerife Sud (TFS) pleacă autobuze directe: linia 10, spre Santa Cruz; linia expres 40, spre Los Cristianos și Costa Adeje; și linia 343, spre Puerto de la Cruz și Aeroportul Nord. Linia 111 oprește și ea acolo, pe autostradă, între Santa Cruz și Los Cristianos, iar noaptea circulă linia 711. În fața terminalului găsiți și taxiuri, precum și transferuri private. Se plătește la șofer, în numerar sau cu cardul bancar; verificați orarul zilei pe titsa.com."
+  "a": "✈️ De la Aeroportul Tenerife Sud (TFS) pleacă autobuze directe: linia 10, spre Santa Cruz; linia expres 40, spre Los Cristianos și Costa Adeje; și linia 343, spre Puerto de la Cruz și Aeroportul Nord. Noaptea circulă linia 711. În fața terminalului găsiți și taxiuri, precum și transferuri private. Se plătește la șofer, în numerar sau cu cardul bancar; verificați orarul zilei pe titsa.com."
  },
  "mov-02": {
   "es": {
