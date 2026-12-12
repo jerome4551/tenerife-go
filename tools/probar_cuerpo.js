@@ -3787,11 +3787,14 @@ async function ejemplo(pg, mas) {
     /* (nota 52, 17-11-2026) y dos más: «curl-isquios-toalla» lleva la toalla en su material (su paso 1 la pide) y «pino-pared», una
        fuente más (Trainwell: su paso 2 acaba ahora en «o hasta donde le resulte cómodo»): las tres huellas son las de después de
        ese cambio. Antes eran 35db9560…289d, 27b55398…61f2 y 25010d76…ff6f */
-    const H533 = '571c00e163da9bc51eae88e11354fc13562ddb170babd53edc5ab5c481b7413a';
+    /* (nota 129, 12-12-2026) y una más: «sentarse-levantarse-pie-adelantado» lleva la silla en su material, y no el banco (su paso 1
+       dice «Siéntese en una silla firme apoyada contra la pared» y su vídeo enseña una silla desde la nota 84; Jerome: «Cámbialo a
+       silla»): las tres huellas son las de después de ese cambio. Antes eran 571c00e1…413a, 1e019100…0086 y 7fc9f990…62ff */
+    const H533 = '8dbc533d6af2326427380ae881a308f07f2091d9453650515a922904214e5002';
     /* (nota 37) y la de las 950 publicadas el 13-11-2026 con el bloque 35: la 951, la búlgara en una silla, va detrás */
-    const H950 = '1e01910049859234d1d4851ffd179bc63a5df9250d78595a664f7792e09b0086';
+    const H950 = '8bef62bb6c6931f89464dcbfafe443c994fa5709d2407c5f4cfc8bc544bf2b8a';
     /* (nota 43) y la de las 951 de la nota 37: detrás van 7 de las 13 fichas del bloque 35 que se quedaron fuera, ya comprobadas */
-    const H951 = '7fc9f990a57023dbac31080aa601d2a004a139c141808ec033111928e9f762ff', N43 = ['press-pecho-de-pie-biosaludable', 'remo-inclinado-una-pierna-botellas', 'curl-biceps-biosaludable', 'abdominal-silla-biosaludable', 'abdominal-silla-mantenido-biosaludable', 'cangrejo-bajando-escaleras', 'salto-desde-primer-escalon'];
+    const H951 = '44b85c65eb49860249bbbc36d6eebf2b1d70273199dc6dc3822b87df78ebe4a7', N43 = ['press-pecho-de-pie-biosaludable', 'remo-inclinado-una-pierna-botellas', 'curl-biceps-biosaludable', 'abdominal-silla-biosaludable', 'abdominal-silla-mantenido-biosaludable', 'cangrejo-bajando-escaleras', 'salto-desde-primer-escalon'];
     const ENT = ['gimnasio', 'fuera', 'calistenia', 'casa'], NUEVOS = ['botella', 'silla', 'toalla', 'mochila', 'mesa', 'cubo'];
     prueba('36: 958 fichas: las 533 de antes, iguales y delante (su huella), las 417 del bloque 35 detrás (las 950, con su huella), la búlgara en una silla (nota 37; las 951, con su huella) y 7 de las 13 que se quedaron fuera (nota 43); ningún id repetido',
       D36.length === 958 && crypto.createHash('sha256').update(JSON.stringify(D36.slice(0, 533))).digest('hex') === H533 &&
