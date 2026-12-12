@@ -609,10 +609,18 @@
       var idaW = ida.map(function (q) { var n = q[0] + 'w'; if (!P[n]) { P[n] = conManos(P[q[0]], DM); ladoB[n] = 1; enB.push(n); } return [n, q[1], q[2], (q[3] || T2).concat(M2)]; });
       P.q2w = conManos(P.q2, DM); ladoB.q2w = 1;
       var ultima = ida[ida.length - 1][0];
+      /* (nota 129) la cámara se va detrás de él, y vuelve, repartida también por el tramo de al lado: al poner las manos en la pared
+         llega al 70 % del camino (la pared, que solo se pinta de cara, ya se ve) y acaba en el primer paso; y empieza a volver en el
+         último, antes de quitarlas. En el segundo que tarda en ponerlas (y en los 0,9 de quitarlas) barría 128° de golpe, a 131 y 146°/s */
+      ladoB.q2w = 0.7; ladoB[idaW[0][0]] = 0.85; ladoB[idaW[idaW.length - 3][0]] = 0.85; ladoB[ultima + 'w'] = 0.7;
+      /* y en las vistas de ese lado tiene que seguir cabiendo el recorrido entero, de la primera postura con las manos en la pared a la
+         última. Esas dos son ahora de paso (la cámara aún va, o ya vuelve) y encuadraB solo admite las que son del segundo lado del
+         todo: van con otro nombre («e»), que no sale en ningún tramo. Son las mismas posturas: el encuadre no cambia */
+      P.q2e = P.q2w; P[ultima + 'e'] = P[ultima + 'w']; ladoB.q2e = 1; ladoB[ultima + 'e'] = 1;
       return {
         vista: [[-18, 12], [-64, 12]], vistaB: [[-150, 14], [-116, 12]], ladoB: ladoB, rastro: 'pel', clavos: T2, sinCuenta: true, zoom: 0.9,
         material: [arena(-40, AV * N + 50), ['pared', { x: AV * N / 2, z: ZW, normal: [0, 0, -1], ancho: 340, soloDeCara: true }]],
-        posturas: P, inicio: 'a', encuadra: ['a', 'q' + (2 * N)], encuadraB: ['q2w', ultima + 'w'],
+        posturas: P, inicio: 'a', encuadra: ['a', 'q' + (2 * N)], encuadraB: ['q2e', ultima + 'e'],
         rep: c1[0].concat(c1[1], ida, vuelta),
         pasos: [{ sec: [['a', 0.7]].concat(c1[0]), desde: 'a' }, { sec: c1[1], desde: 'q1' },
                 { sec: [['q2w', 1.0, 'suave', T2]].concat(idaW, [[ultima, 0.9, 'suave', T2]]), desde: 'q2', dura: Math.ceil((1.9 + duraDe(ida)) * 10) / 10 + 0.3 },
@@ -669,17 +677,26 @@
       var ciclo = function () { var q = { tm: 0.3, tl: 0.3 }; return juntar([W.cruza(1, -1, q), W.sale(1, q), W.cruza(1, 1, rodilla(W.S.i[0])), W.sale(1, q)]); };
       W.quieto('a');
       var ida = ciclo().concat(ciclo(), W.iguala(1, { tm: 0.2, tl: 0.2, pausa: 0.2 })), fin = ida[ida.length - 1][0], DX = W.S.i[0] - A / 2, P = W.P, n, vuelta;
+      /* (nota 129) las tres pausas de junto a las medias vueltas (antes de cada una y después de la primera), con otro nombre: son la
+         misma postura que la que las precede (él no se mueve), pero la cámara, que cambia de lado repartida por los pasos de antes y de
+         después, sigue moviéndose mientras él espera; con un solo nombre no puede llevar dos pesos y se paraba con él */
+      P[fin + 'p'] = P[fin]; ida[ida.length - 1][0] = fin + 'p';
       for (n in W.P) P[n + 'r'] = girada(W.P[n], DX / 2);
+      P.arp = P.ar; P.ap = P.a;
       var base = function (g) { return { pel: [0, PIE - 6.5, 0], giro: [g, 8, 0], col: [2, 0, 0], cab: [-4, 0, 0], b: { e: 30, z: 84, g: 84, c: 34 }, m: SUELTA }; };
       vuelta = ida.map(function (q) { return [q[0] + 'r', q[1], q[2], q[3]]; });
-      var rep = ida.concat(mediaGiro(P, 'u', DX, A / 2, 0, base, 'ar', 0.6, -1), [['ar', 0.2, null, T2]], vuelta, mediaGiro(P, 'v', 0, A / 2, 180, base, 'a', 0.6), [['a', 0.2, null, T2]]);
-      /* (nota 84) a la vuelta mira a −Z: la cámara cambia de lado con él y lo ve de frente, como a la ida */
+      var rep = ida.concat(mediaGiro(P, 'u', DX, A / 2, 0, base, 'ar', 0.6, -1), [['arp', 0.2, null, T2]], vuelta, mediaGiro(P, 'v', 0, A / 2, 180, base, 'ap', 0.6), [['a', 0.2, null, T2]]);
+      /* (nota 84) a la vuelta mira a −Z: la cámara cambia de lado con él y lo ve de frente, como a la ida.
+         (Nota 129) Y lo cambia repartido: en la primera media vuelta, desde el último paso lateral (cuatro tramos antes) hasta el primer
+         medio paso de la vuelta (dos después); en la segunda, desde que iguala los pies (tres antes) hasta la pausa con la que acaba la
+         repetición (uno después: lo que viene detrás es el primer paso de la ida, que es también el del principio del vídeo, cuando la
+         cámara aún no se ha movido). En los 0,6 s de cada media vuelta barría 102° (162° con «Girar») */
       return idaYVuelta({
         vista: [[-38, 13], [-8, 12]], rastro: 'rodillas', clavos: T2, sinCuenta: true, zoom: 0.94, material: [arena(-50, DX + 60)],
         posturas: P, inicio: 'a', encuadra: ['a', fin, 'u1', 'q3m'],
         rep: rep,
         pasos: [{ rep: 0 }, 'rep', 'rep']
-      }, [fin, 'ar'], [fin + 'r', 'a']);
+      }, [fin + 'p', 'ar'], [fin + 'pr', 'ap'], { reparte: [[4, 2], [3, 1]] });
     })();
 
     /* las rodillas altas en desplazamiento lateral: se desplaza de lado subiendo las rodillas, con la rodilla arriba y la punta del pie
@@ -753,13 +770,17 @@
       var fin1 = s1[s1.length - 1][0], fin2 = s2[s2.length - 1][0], fin3 = s3[s3.length - 1][0];
       s4[s4.length - 1][0] = 'i0a';
       var rep = s1.concat(mediaGiro(P, 'u', M, ANCHO, 0, base, 'd0b', 0.56, -1), s2, [[fin2, 0.3, null, T2]], s3, mediaGiro(P, 'v', M, ANCHO, 180, base, 'd0e', 0.56), s4, [['i0a', 0.3, null, T2]]);
-      /* (nota 84) tras cada media vuelta la cámara cambia de lado con él: lo que hace mirando a −Z (s2 y s3) se ve de frente, como lo demás */
+      /* (nota 84) tras cada media vuelta la cámara cambia de lado con él: lo que hace mirando a −Z (s2 y s3) se ve de frente, como lo demás.
+         (Nota 129) Y lo cambia repartido: desde el último paso lateral de antes de la media vuelta (cuatro tramos: el pie que guía y el
+         que le sigue) hasta el primer pie del paso siguiente (dos tramos). Más antes que después porque la cámara va un poco por detrás
+         de donde se le manda: así se le ve igual de ladeado al empezar a girar que al acabar. En el medio segundo de la media vuelta
+         barría 105° (162° con «Girar») */
       return idaYVuelta({
         vista: [[-36, 13], [-8, 12]], rastro: 'pel', clavos: T2, sinCuenta: true, zoom: 0.94, material: [arena(-50, 2 * M + 60)],
         posturas: P, inicio: 'i0a', encuadra: ['i0a', fin1, fin2, 'u1'],
         rep: rep,
         pasos: [{ rep: 0 }, 'rep']
-      }, [fin1, 'd0b'], [fin3, 'd0e']);
+      }, [fin1, 'd0b'], [fin3, 'd0e'], { reparte: [4, 2] });
     })();
 
     /* ══════════════════════════════ EL GIRO Y LA ZANCADA ══════════════════════════════ */

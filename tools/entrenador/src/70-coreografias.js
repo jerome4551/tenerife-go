@@ -181,17 +181,22 @@
      juego de vistas al otro a la vez, repartida por el tiempo de esos tramos; lo que viene después de «a», en esa secuencia y en los
      pasos siguientes, es del segundo lado. El segundo juego de vistas es el primero en un espejo: el plano que lleva el frente del
      pecho en «de» al de «a» (el plano Z = cte si mira a +Z y después a −Z). De una vista a su reflejo la cámara va por el camino corto;
-     o.por (un rumbo) dice por dónde pasar cuando los dos caminos miden lo mismo o conviene el largo; o.espejo: [postura, postura], las dos
-     de las que sale el espejo cuando «de» y «a» no sirven (a cuatro patas o en plancha el pecho mira al suelo) */
+     o.por (un rumbo) dice por dónde pasar cuando los dos caminos miden lo mismo o conviene el largo (o uno para cada vista: [por, por];
+     nota 129: en un remo con una mano, la vista de entrada, de perfil, cambia de costado por delante de él, y «Girar», que lo ve por
+     detrás, por detrás, que es su camino corto: 90° en vez de 270); o.espejo: [postura, postura], las dos de las que sale el espejo
+     cuando «de» y «a» no sirven (a cuatro patas o en plancha el pecho mira al suelo).
+     (Nota 129) La cámara cambia de lado A PASO CONSTANTE: el peso de cada postura va por el tiempo de los tramos, y dentro de cada
+     tramo también (60-director.js; antes iba por la curva de cada uno, y la cámara arrancaba y frenaba con cada giro del cuerpo:
+     barría lo mismo en el mismo tiempo, pero a tirones, con puntas de hasta el doble de su paso medio) */
   function dosLados(co, de, a, o) {
     o = o || {};
     var P = co.posturas, V = co.vista || [35, 90], RD = RAD, mira = function (n) { var f = aplicar(resolver(P[n]).Bt, [0, 0, 1]); return Math.atan2(f[0], f[2]) / RD; };
     var corto = function (x) { return ((x % 360) + 540) % 360 - 180; };
     var fa = mira(o.espejo ? o.espejo[0] : de), fb = mira(o.espejo ? o.espejo[1] : a), m = fa + corto(fb - fa) / 2, i, j, k, ladoB = {}, hecho = false;
     m = Math.round(m * 2) / 2;
-    var vistaB = V.map(function (v) {
-      var r = typeof v === 'number' ? v : v[0], rb = r + corto(2 * m - 2 * r);
-      if (o.por != null) { var s1 = corto(o.por - r) >= 0 ? 1 : -1; rb = r + s1 * (((s1 * (2 * m - 2 * r)) % 360 + 360) % 360); }      /* hacia donde quede «por», lo que haga falta */
+    var vistaB = V.map(function (v, n) {
+      var r = typeof v === 'number' ? v : v[0], rb = r + corto(2 * m - 2 * r), por = o.por != null && typeof o.por !== 'number' ? o.por[n] : o.por;
+      if (por != null) { var s1 = corto(por - r) >= 0 ? 1 : -1; rb = r + s1 * (((s1 * (2 * m - 2 * r)) % 360 + 360) % 360); }      /* hacia donde quede «por», lo que haga falta */
       rb = Math.round(rb * 100) / 100;
       return typeof v === 'number' ? rb : [rb, v[1]];
     });
@@ -203,8 +208,11 @@
       if (ia < 0) continue;
       for (j = ia - 1; j >= 0; j--) if (nom[j] === de) { id = j; break; }
       if (id < 0) throw new Error('dosLados: «' + de + '» no va antes de «' + a + '»');
-      for (j = id + 1; j <= ia; j++) T += sec[j - 1][1];
-      for (j = id + 1; j <= ia; j++) { t += sec[j - 1][1]; if (ladoB[nom[j]] == null) ladoB[nom[j]] = Math.round(t / T * 1000) / 1000; }
+      /* (nota 129) el tiempo que cuenta es el de los tramos en que se mueve: en una pausa (un tramo de una postura a ella misma: las manos
+         juntas, al pasarse la botella) la cámara no puede avanzar, porque esa postura lleva un solo peso; contada, lo que no avanzaba en
+         la pausa lo corría en el tramo siguiente (hasta 151°/s, con el resto del cambio a 60) */
+      for (j = id + 1; j <= ia; j++) if (nom[j] !== nom[j - 1]) T += sec[j - 1][1];
+      for (j = id + 1; j <= ia; j++) { if (nom[j] !== nom[j - 1]) t += sec[j - 1][1]; if (ladoB[nom[j]] == null) ladoB[nom[j]] = Math.round(t / T * 1000) / 1000; }
       for (j = ia; j < nom.length; j++) ladoB[nom[j]] = 1;
       for (k = i + 1; k < co.pasos.length; k++) {
         var p = co.pasos[k];
@@ -233,12 +241,21 @@
      pecho de «de1» al de «a1» (como en dosLados; o.por y o.espejo, lo mismo).
      o.porRumbo: para quien se da la vuelta poco a poco, con muchas posturas (las carreras que salen de un estilo): no se buscan las medias
      vueltas; cada postura es del segundo lado en la medida en que su pecho ha girado del frente de «de1» al de «a1» (entre 15° y 165°: lo
-     que el tronco se mece al correr no mueve la cámara).
+     que el tronco se mece al correr no mueve la cámara). Con o.reparte (aquí, en segundos), la cámara empieza eso antes y acaba eso después.
      LO QUE TIENE QUE CUMPLIR LA COREOGRAFÍA: las dos medias vueltas se dan de cara al lado por el que pasa la cámara. La cámara va de una
      vista a su reflejo por el camino corto, y vuelve por el mismo: la segunda media vuelta deshace la primera (si él siguiera girando
-     hacia el mismo lado, en la segunda se le vería la espalda). Lo mide pruebas/camara.js video */
+     hacia el mismo lado, en la segunda se le vería la espalda). Lo mide pruebas/camara.js video.
+     o.reparte (nota 129; Jerome, 12-12-2026, de lo deprisa que barría la cámara en las medias vueltas rápidas: «Verifícalo y arreglarlo»):
+     cuando la media vuelta dura medio segundo, la cámara, que cambiaba de lado en ese medio segundo, barría más de 100° de golpe (hasta
+     343°/s) y, como giraba con él, casi no se le veía girar. Con [antes, después] (o [[antes, después], [antes, después]], una pareja
+     por media vuelta) el cambio de lado se reparte también por los «antes» tramos que llevan a «de» y los «después» que salen de «a»: la
+     cámara empieza a moverse antes de que él gire y acaba después, a paso constante (los pesos van por el tiempo de todos esos tramos).
+     Lo que hay que mirar al repartir: que al empezar la media vuelta la cámara no haya pasado de la mitad del camino, y que al acabarla
+     no le falte más de la mitad (si no, se le ve la espalda: pruebas/camara.js video); y que entre esos tramos no haya una pausa (un
+     tramo de una postura a ella misma no puede llevar dos pesos: se parte en dos posturas iguales con dos nombres, y lo dice al construir) */
   function idaYVuelta(co, ida, vuelta, o) {
     o = o || {};
+    var RP = !o.reparte ? [[0, 0], [0, 0]] : typeof o.reparte[0] === 'number' ? [o.reparte, o.reparte] : o.reparte;
     var P = co.posturas, V = co.vista || [35, 90], RD = RAD, mira = function (n) { var f = aplicar(resolver(P[n]).Bt, [0, 0, 1]); return Math.atan2(f[0], f[2]) / RD; };
     var corto = function (x) { return ((x % 360) + 540) % 360 - 180; };
     var fa = mira(o.espejo ? o.espejo[0] : ida[0]), fb = mira(o.espejo ? o.espejo[1] : ida[1]), m = Math.round((fa + corto(fb - fa) / 2) * 2) / 2, ladoB = {}, cero = {}, n = 0, k;
@@ -267,19 +284,43 @@
         for (j = ia2 - 1; j >= ia1; j--) if (nom[j] === vuelta[0]) { id2 = j; break; }
         if (id2 < 0) throw new Error('idaYVuelta: «' + vuelta[0] + '» no va antes de «' + vuelta[1] + '»');
       }
-      for (j = 0; j <= id1; j++) pon(nom[j], 0);
-      for (T = 0, j = id1 + 1; j <= ia1; j++) T += tramos[j - 1][1];
-      for (t = 0, j = id1 + 1; j < ia1; j++) { t += tramos[j - 1][1]; pon(nom[j], t / T); }
-      for (j = ia1; j <= (vuelta ? id2 : nom.length - 1); j++) pon(nom[j], 1);
+      /* (nota 129) de dónde a dónde va cada cambio de lado: de «de» a «a» y, con o.reparte, unos tramos antes y unos después */
+      var s1 = id1 - RP[0][0], e1 = ia1 + RP[0][1], s2 = vuelta ? id2 - RP[1][0] : nom.length - 1, e2 = vuelta ? ia2 + RP[1][1] : 0;
+      if (s1 < 0 || e1 > s2 || (vuelta && e2 > nom.length - 1)) throw new Error('idaYVuelta: o.reparte pide más tramos de los que hay antes o después de la media vuelta');
+      for (j = 0; j <= s1; j++) pon(nom[j], 0);
+      for (T = 0, j = s1 + 1; j <= e1; j++) T += tramos[j - 1][1];
+      for (t = 0, j = s1 + 1; j < e1; j++) { t += tramos[j - 1][1]; pon(nom[j], t / T); }
+      for (j = e1; j <= s2; j++) pon(nom[j], 1);
       if (vuelta) {
-        for (T = 0, j = id2 + 1; j <= ia2; j++) T += tramos[j - 1][1];
-        for (t = 0, j = id2 + 1; j < ia2; j++) { t += tramos[j - 1][1]; pon(nom[j], 1 - t / T); }
-        for (j = ia2; j < nom.length; j++) pon(nom[j], 0);
+        for (T = 0, j = s2 + 1; j <= e2; j++) T += tramos[j - 1][1];
+        for (t = 0, j = s2 + 1; j < e2; j++) { t += tramos[j - 1][1]; pon(nom[j], 1 - t / T); }
+        for (j = e2; j < nom.length; j++) pon(nom[j], 0);
       }
       n++;
     };
     if (o.porRumbo) {
       for (k in P) { var g = Math.abs(corto(mira(k) - fa)), w = Math.min(1, Math.max(0, (g - 15) / 150)); if (w > 0) ladoB[k] = Math.round(w * 1000) / 1000; }
+      /* (nota 129) o.reparte, aquí en segundos: cada cambio de lado empieza eso antes y acaba eso después. El peso de cada postura de la
+         repetición pasa a ser la media de los pesos de las de su alrededor, de «reparte» segundos antes a «reparte» después (el peso,
+         a lo largo del tiempo, va en línea recta de una postura a la siguiente) */
+      if (o.reparte && co.rep) {
+        var S_ = +o.reparte, nm = [co.inicio].concat(co.rep.map(function (q) { return q[0]; })), ts = [0], tt = 0, crudo, en, j2, suave = {};
+        co.rep.forEach(function (q) { tt += q[1]; ts.push(tt); });
+        crudo = nm.map(function (q) { return ladoB[q] || 0; });
+        en = function (t) {                                        /* el peso sin repartir en el instante t */
+          if (t <= 0) return crudo[0]; if (t >= tt) return crudo[crudo.length - 1];
+          var a_ = 0, b_ = ts.length - 1, m_; while (b_ - a_ > 1) { m_ = (a_ + b_) >> 1; if (ts[m_] <= t) a_ = m_; else b_ = m_; }
+          return crudo[a_] + (crudo[b_] - crudo[a_]) * (ts[b_] > ts[a_] ? (t - ts[a_]) / (ts[b_] - ts[a_]) : 0);
+        };
+        nm.forEach(function (q, i) {
+          var suma = 0, N_ = 40;
+          for (j2 = 0; j2 <= N_; j2++) suma += en(ts[i] - S_ + 2 * S_ * j2 / N_) * (j2 === 0 || j2 === N_ ? 0.5 : 1);
+          var v = Math.round(suma / N_ * 1000) / 1000;
+          if (suave[q] != null && Math.abs(suave[q] - v) > 0.0011) throw new Error('idaYVuelta: «' + q + '» sale con dos pesos');
+          suave[q] = v;
+        });
+        for (k in suave) { if (suave[k] > 0) ladoB[k] = suave[k]; else delete ladoB[k]; }
+      }
       n = 1;
     } else {
       if (co.rep) mirar(co.inicio, co.rep);

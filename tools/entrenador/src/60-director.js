@@ -609,7 +609,12 @@
        sale de las dos posturas entre las que está, así que saltar a un paso con los mandos la deja en su sitio */
     if (this.vistasB) {
       var LB = this.co.ladoB || {}, pb = function (n) { return LB[n] || 0; }, VB = this.vistasB[this.vista];
-      var wB = this.modo === 'postura' ? pb(this.meta) : tr ? pb(tr.de) + (pb(tr.a) - pb(tr.de)) * e : 0;
+      /* (nota 129) de una postura a otra el peso va por el tiempo del tramo y no por su curva: la cámara cambia de lado A PASO
+         CONSTANTE. Con la curva de cada tramo iba a tirones, al compás del cuerpo (arrancaba y frenaba con cada giro, con cada paso):
+         barría lo mismo en el mismo tiempo, con puntas de hasta el doble de su paso medio. En los cambios de tramo vale lo mismo que
+         antes (el peso de cada postura no cambia); arrancar y frenar lo redondea el seguimiento de la cámara (kk, arriba) */
+      var uB = !tr ? e : this.modo === 'rep' ? this.tramoU : this.modo === 'sec' ? this.secU : e;
+      var wB = this.modo === 'postura' ? pb(this.meta) : tr ? pb(tr.de) + (pb(tr.a) - pb(tr.de)) * uB : 0;
       this.wB = wB;
       if (wB >= 1) V = VB;
       else if (wB > 0) V = { rumbo: V.rumbo + (VB.rumbo - V.rumbo) * wB, picado: V.picado + (VB.picado - V.picado) * wB, esc: V.esc + (VB.esc - V.esc) * wB, mira: mezcla(V.mira, VB.mira, wB), ox: V.ox + (VB.ox - V.ox) * wB, oy: V.oy + (VB.oy - V.oy) * wB };
@@ -672,7 +677,12 @@
   };
   /* la estela del punto que se sigue */
   Director.prototype.pintarRastro = function (E, dt, v) {
-    var f = this.rastroDe && PUNTOS[this.rastroDe], cam = this.esc.cam, yo = this;
+    /* (nota 129) co.rastroB: el punto que se sigue en el segundo lado, cuando la cámara ya está más cerca de sus vistas que de las del
+       primero (lo que se hace de un brazo y después del otro: la estela pasa a la mano que trabaja; con «rastro» solo, se quedaba en la
+       que ya no se mueve). Al cambiar de punto, la estela empieza de nuevo */
+    var cual = this.co && this.co.rastroB && this.vistasB && (this.wB || 0) >= 0.5 ? this.co.rastroB : this.rastroDe;
+    if (cual !== this.rastroAhora) { this.rastroAhora = cual; this.rastro = []; }
+    var f = cual && PUNTOS[cual], cam = this.esc.cam, yo = this;
     var ve = f && (this.modo === 'rep' || this.modo === 'sec') && !this.busto && this.rastroVisible !== false;
     if (!ve) { if (this.gRastro._v !== 0) { this.gRastro._v = 0; this.gRastro.setAttribute('opacity', 0); } this.rastro = this.modo === 'rep' ? this.rastro : []; if (!f || this.busto) return; }
     else if (this.gRastro._v !== 1) { this.gRastro._v = 1; this.gRastro.setAttribute('opacity', 1); }

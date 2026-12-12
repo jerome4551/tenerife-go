@@ -692,7 +692,7 @@
       return idaYVuelta({
         vista: [[-78, 9], [-30, 12]], clavos: [], zoom: 0.8, sinDemora: true, posturas: W.P, inicio: W.ini, rep: W.sec, material: [W.pista()],
         pasos: [{ rep: 0 }, { rep: 6.4 }, { rep: 16.8 }]
-      }, [W.ini, deVuelta_], null, { porRumbo: true });
+      }, [W.ini, deVuelta_], null, { porRumbo: true, reparte: 0.45 });       /* (nota 129) con «Girar» barría 112° en un segundo (186°/s) */
     })();
 
     /* ── ida y vuelta ── Al llegar a la raya frena, se pone de lado (hacia −X: de cara a la cámara), planta el pie de ese lado junto a ella
@@ -1577,16 +1577,21 @@
       P.j = sobreUna('d', [-X, 4 * DZ], { y: 82, dx: 5, dz: 10, lean: 8, talon: 20, libre: [X0, 15, 4 * DZ + 16], cae: 0.1, f: 0.2 });
       P.b = sobre({ pel: [0, PIE - 1, ZT], pi: { suelo: [X0, ZT], abre: 6 }, pd: { suelo: [-X0, ZT], abre: 6 } }, brazos);
       var para = [['j', 0.36, 'entra', ['td']], ['b', 0.4, 'sale', T2]];
+      /* (nota 129) la pausa de después de cada media vuelta, con otro nombre (ap: la misma postura que «a»): él espera y la cámara,
+         que cambia de lado repartida desde que para hasta que acaba esa pausa, sigue moviéndose (una postura no lleva dos pesos) */
+      P.ap = P.a;
       var ida = [].concat(sec[1], sec[2], sec[3], para), n, nombres = Object.keys(P);
       nombres.forEach(function (q) { P[q + 'r'] = dadaLaVuelta(P[q], ZT / 2); });
       var gira = function (l) { return l.map(function (q) { return [q[0] + 'r', q[1], q[2], q[3]]; }); };
-      var rep = ida.concat(vueltaEn(P, 'u', ZT, X0, 0, brazos, 'ar', 0.75, -1), gira([['a', 0.25, null, T2]].concat(sec[0], ida)), vueltaEn(P, 'w', 0, X0, 180, brazos, 'a', 0.75), [['a', 0.25, null, T2]], sec[0]);
+      var rep = ida.concat(vueltaEn(P, 'u', ZT, X0, 0, brazos, 'ar', 0.75, -1), gira([['ap', 0.25, null, T2]].concat(sec[0], ida)), vueltaEn(P, 'w', 0, X0, 180, brazos, 'ap', 0.75), [['a', 0.25, null, T2]], sec[0]);
+      /* (nota 129) el cambio de lado, repartido: desde que para (los dos tramos de antes de la media vuelta) hasta la pausa de después
+         (uno). En los 0,75 s de la media vuelta barría 102° de golpe (177°/s) */
       return idaYVuelta({
         vista: [[-38, 17], [-84, 9]], rastro: 'pel', zoom: 0.94, clavos: T2, sinCuenta: true, material: [piedras(-30, ZT + 30)],
         posturas: P, inicio: 'h1', encuadra: ['de', 'a', 'b', 'l2', 'l3', 'v2', 'u1'],
         rep: rep,
         pasos: [{ sec: [['de', 0.7, null, T2], ['a', 1.1, 'suave', T2], ['a', 0.5, null, T2]].concat(sec[0]), desde: 'de' }, { rep: 0 }, 'rep']
-      }, ['b', 'ar'], ['br', 'a']);
+      }, ['b', 'ar'], ['br', 'ap'], { reparte: [2, 1] });
     })();
 
     /* el skipping de potencia: con un pie adelantado, la cabeza alta y las rodillas algo flexionadas, da un paso y salta con fuerza hacia
@@ -1629,18 +1634,24 @@
       var s3 = salto(3, 'i', z, 19); z += AV;
       /* para: el pie de atrás viene junto al otro */
       P.b = sobre({ pel: [0, PIE - 0.6, z], pi: { suelo: [X, z], abre: 5 }, pd: { suelo: [-X, z], abre: 5 } }, brazos);
-      var ZB = z, para = [['b', 0.5, 'sale', ['ti']], ['b', 0.15, null, T2]];
+      /* (nota 129) la pausa de antes de cada media vuelta, con otro nombre (bp: la misma postura que «b»): él espera y la cámara, que
+         cambia de lado repartida desde que para, sigue moviéndose (una postura no lleva dos pesos) */
+      P.bp = P.b;
+      var ZB = z, para = [['b', 0.5, 'sale', ['ti']], ['bp', 0.15, null, T2]];
       var ida = [['em', 0.3, 'entra', T2], ['e', 0.3, 'sale', T2], ['e', 0.25, null, T2]].concat(s1, s2, s3, para), nombres = Object.keys(P);
       nombres.forEach(function (q) { P[q + 'r'] = dadaLaVuelta(P[q], ZB / 2); });
       var gira = function (l) { return l.map(function (q) { return [q[0] + 'r', q[1], q[2], q[3]]; }); };
       var rep = ida.concat(vueltaEn(P, 'u', ZB, X, 0, brazos, 's0r', 0.7, -1), gira(ida), vueltaEn(P, 'w', 0, X, 180, brazos, 's0', 0.7));
       var t1 = 0.85; s1.forEach(function (q) { t1 += q[1]; });
+      /* (nota 129) el cambio de lado, repartido: desde que para (los dos tramos de antes de cada media vuelta) y, en la primera, hasta
+         que adelanta el pie para volver (uno después; tras la segunda viene el primer paso de la repetición, que es también el del
+         principio del vídeo, cuando la cámara aún no se ha movido). Con «Girar», en los 0,7 s de la media vuelta barría 130° (236°/s) */
       return idaYVuelta({
         vista: [[-66, 11], [-24, 13]], rastro: 'pel', zoom: 0.9, clavos: T2, sinCuenta: true, material: [piedras(-30, ZB + 30)],
         posturas: P, inicio: 's0', encuadra: ['s0', 'b', 'v1', 'v2', 'v3', 'u1'],
         rep: rep,
         pasos: [{ sec: [['s0', 0.7, null, T2], ['em', 0.4, 'entra', T2], ['e', 0.45, 'sale', T2], ['e', 0.8, null, T2]].concat(s1), desde: 's0' }, { rep: t1 }, 'rep']
-      }, ['b', 's0r'], ['br', 's0']);
+      }, ['bp', 's0r'], ['bpr', 's0'], { reparte: [[2, 1], [2, 0]] });
     })();
 
     /* ══════════════════════════════ EL BLOQUE 20: PASEOS, SALTITOS Y SKIPPING DE PANTORRILLA ══════════════════════════════

@@ -225,6 +225,8 @@ const huella = pasos => crypto.createHash('sha256').update(pasos.join('\n'), 'ut
     clavos.forEach(c => { const m = CLAVO.exec(c); if (!m) peros.push('clavo ' + c); else if (m[2] != null && !(co.material || [])[Number(m[2])]) peros.push('clavo ' + c + ': no hay ese material'); });
     (co.esfuerzo || []).forEach(i => { if (!(i >= 0 && i < (co.rep || []).length)) peros.push('esfuerzo ' + i); });
     if (co.rastro && !T.PUNTOS[co.rastro]) peros.push('rastro ' + co.rastro);
+    /* (nota 129) rastroB: el punto que se sigue en el segundo lado; solo con un segundo juego de vistas */
+    if (co.rastroB != null && (!T.PUNTOS[co.rastroB] || co.vistaB == null || !co.rastro)) peros.push('rastroB ' + co.rastroB);
     (co.material || []).forEach(m => { if (!T.MATERIAL[m[0]]) peros.push('material ' + m[0]); });
     /* una vista es un rumbo, o [rumbo, picado] si esa se mira desde otra altura */
     const num = v => typeof v === 'number' && isFinite(v);

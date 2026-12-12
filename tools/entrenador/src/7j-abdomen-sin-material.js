@@ -668,8 +668,12 @@
       var idaB = ida.map(function (n, i) { return i === ida.length - 1 ? 'bB' : n + 'B'; }), vueltaB = vuelta.map(function (n) { return n + 'B'; });
       /* el otro lado: cada postura, de vuelta; y la media vuelta, por −X (de cara a la cámara), en tres giros de 60° con los tobillos
          clavados a su camino, como la del motor (mediaVuelta), que va por +X */
-      var clavosEn = { d0: T2s, dm: T2s, v1: T2s, v2: T2s, d0B: T2s, dmB: T2s }, ladoB = { v1: 0.12, v2: 0.55 };
+      /* (nota 129) la cámara cambia de lado repartida por los tres giros de la media vuelta y por el tramo siguiente, en el que sube el
+         brazo hacia la pared (2,1 s; cada peso, por el tiempo: 0,5, 0,4, 0,5 y 0,7 s): con v1 a 0,12, v2 a 0,55 y todo lo demás ya del
+         otro lado barría 153° en 1,6 s, con puntas de 199°/s. Sigue yendo por detrás de su giro, para que se le vea girar */
+      var clavosEn = { d0: T2s, dm: T2s, v1: T2s, v2: T2s, d0B: T2s, dmB: T2s }, ladoB = { v1: 0.238, v2: 0.429 };
       Object.keys(P).forEach(function (n) { P[n + 'B'] = deVuelta(P[n]); ladoB[n + 'B'] = 1; if (!clavosEn[n + 'B']) clavosEn[n + 'B'] = KB; });
+      ladoB.d0B = 0.667;
       P.v1 = rotada(P.d0, -60); P.v2 = rotada(P.d0, -120);
       return {
         vista: [[-12, 10], [-52, 12]], vistaB: [[-168, 10], [-128, 12]], ladoB: ladoB,

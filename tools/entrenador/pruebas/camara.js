@@ -6,7 +6,8 @@
    Se mide el ángulo entre hacia dónde da el pecho (el frente del tórax, si tiene 0,5 o más de horizontal: tumbado boca arriba o boca abajo
    no se mide) y hacia dónde queda la cámara: 0°, de frente; 90°, de perfil; 180°, de espaldas.
    · Sin argumentos: de cada vídeo, las posturas principales (las de la repetición, las que un paso mantiene, la última de cada secuencia y la
-     de inicio), con la vista de su lado (vista, o vistaB para las que ladoB da por del segundo lado). Lista los vídeos en los que, en una
+     de inicio), con la vista de su lado (vista; vistaB para las que ladoB da por del segundo lado; y, desde la nota 129, las de paso,
+     entre las dos, tanto como diga su ladoB: desde donde la cámara las ve al llegar a ellas). Lista los vídeos en los que, en una
      misma vista, unas se ven de frente (menos de 80°) y otras de espaldas (más de 115°): los que se dan la vuelta a media película y la
      cámara no los sigue. No es un control (sale con 0): hay quien va y vuelve por un camino, y ejercicios en los que el pecho cambia de lado
      en cada repetición.
@@ -33,8 +34,12 @@ function posturas() {
     for (const nom of Object.keys(pr)) {
       let E; try { E = T.resolver(co.posturas[nom]); } catch (e) { continue; }
       const f = frente(E), h = Math.hypot(f[0], f[2]); if (h < 0.5) continue;
-      const mira = Math.atan2(f[0], f[2]) / RAD, juego = VB && (LB[nom] || 0) >= 1 ? VB : V;
-      filas.push([nom].concat(juego.map(v => Math.round(dif(mira, rum(v))))));
+      /* (nota 129) las posturas de paso (ladoB entre 0 y 1) se miden desde donde la cámara las ve al llegar a ellas: entre un juego de
+         vistas y el otro, tanto como diga su peso, que es como la lleva el Director. Antes se medían desde la vista del primer lado; con
+         el cambio de lado repartido por los tramos de junto a la media vuelta (idaYVuelta, reparte), las posturas de al lado son de paso,
+         y contadas así salían como vistos de espaldas cuatro vídeos a los que la cámara no ve de espaldas en ningún cuadro */
+      const mira = Math.atan2(f[0], f[2]) / RAD, w = VB ? Math.max(0, Math.min(1, LB[nom] || 0)) : 0;
+      filas.push([nom].concat(V.map((v, i) => Math.round(dif(mira, w ? rum(v) + (rum(VB[i]) - rum(v)) * w : rum(v))))));
     }
     if (!filas.length) continue;
     const por = V.map((v, i) => { const a = filas.map(f => f[1 + i]); return { min: Math.min(...a), max: Math.max(...a), frente: filas.filter(f => f[1 + i] < 80).length, esp: filas.filter(f => f[1 + i] > 115).map(f => f[0]) }; });
