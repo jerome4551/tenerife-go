@@ -1,0 +1,49 @@
+{
+ "incidencias": {},
+ "paginas": {
+  "https://www.caminobarrancodemasca.com/en/masca-today/": {
+   "cambiado": "2026-12-12",
+   "clase": "frases",
+   "fallos": 0,
+   "huella": "921bdad2c3c396bf",
+   "ids": [
+    "ruta-masca-playa"
+   ],
+   "señal": [
+    "Los Pedregales Visitors' Centre Closed",
+    "Is the gorge trail closed at the time of your booking?",
+    "Legal notice"
+   ]
+  },
+  "https://www.tenerifeon.es/en/routes/hiking/gr-131-anaga-chasna": {
+   "error": "su robots.txt no deja leerla",
+   "ids": [
+    "sendero-la-orotava",
+    "gr131-tramo1-esperanza-caldera",
+    "gr131-etapa2-caldera-portillo"
+   ]
+  },
+  "https://www.tenerifeon.es/en/routes/hiking/pr-tf-06-2-roque-de-las-bodegas-beach-el-draguillo": {
+   "error": "su robots.txt no deja leerla",
+   "ids": [
+    "sendero-roque-bodegas"
+   ]
+  },
+  "https://www.tenerifeon.es/en/updates-and-news/restricted-access-to-the-trails-of-the-teide-stratovolcano-due-to-ice-and-snow": {
+   "error": "su robots.txt no deja leerla",
+   "ids": [
+    "montana-blanca",
+    "ruta-pico-viejo",
+    "pico-teide-cumbre"
+   ]
+  },
+  "https://www.tenerifeon.es/equipamientos/zona-de-acampada/las-hayas": {
+   "error": "su robots.txt no deja leerla",
+   "ids": [
+    "ar-las-hayas",
+    "camping-las-hayas"
+   ]
+  }
+ },
+ "vuelta": "2026-12-12T06:28:37Z"
+}
