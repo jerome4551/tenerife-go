@@ -441,7 +441,7 @@
      dos: true (una sola, entre las dos manos: a lo largo de los pulgares; o de ejeDos, dicho en el marco del tórax), sube (cuánto se
      corre a lo largo de su eje), cambia: { i: [posturas] } (con lado: 'd': en los tramos que salen de esas posturas la lleva la otra mano),
      alReves: true (el tapón, del lado del meñique), tumbada: true (con dos: la garrafa, tumbada sobre las dos palmas, con el tapón hacia
-     su izquierda), entrePalmas: true (con dos: la botella, atravesada, con una palma en su fondo y la otra en su tapón), bolsa: true (va
+     su izquierda), entreManos: true (con dos: la garrafa, de pie entre las dos palmas, que la sujetan por los costados), entrePalmas: true (con dos: la botella, atravesada, con una palma en su fondo y la otra en su tapón), bolsa: true (va
      dentro de una bolsa, que cuelga del puño), reposo: { i: [x, y, z], d: […] } (dónde espera su base, de pie, en las posturas que la coreografía diga en «reposo») }
      La botella y la lata van en el puño como una mancuerna: a lo largo de su eje, con el tapón del lado del pulgar. La garrafa cuelga de
      su asa (cuelgaDe) */
@@ -460,7 +460,7 @@
     var o = this.o, yo = this, f = this.f;
     return this.lados.map(function (k) {
       var L = E[yo.lleva || k], c = L.agarre, e = L.mano.eje;
-      if (yo.suelta && o.reposo && o.reposo[k]) return f.asa ? { k: k, c: mas(o.reposo[k], [0, f.alto + f.asa, 0]), abajo: [0, -1, 0], e: [0, 0, 1], garrafa: true } : { k: k, base: o.reposo[k], e: [0, 1, 0] };
+      if (yo.suelta && o.reposo && o.reposo[k]) return f.asa ? { k: k, c: mas(o.reposo[k], [0, f.alto + f.asa, 0]), abajo: [0, -1, 0], e: [0, 0, 1], garrafa: true } : { k: k, base: o.reposo[k], e: o.ejeReposo ? unidad(o.ejeReposo) : [0, 1, 0] };
       if (o.cambia) { var sc = entre((largo(menos(E.i.agarre, E.d.agarre)) - 11) / 16, 0, 1); c = mezcla(mezcla(E.i.agarre, E.d.agarre, 0.5), L.agarre, sc * sc * (3 - 2 * sc)); }
       /* la de las dos manos: entre las palmas, que se miran, a lo largo de los pulgares (o de ejeDos, si se dice) */
       if (o.dos) { c = mezcla(E.i.agarre, E.d.agarre, 0.5); e = o.ejeDos ? aplicar(E.Bt, o.ejeDos) : unidad(mas(E.i.mano.eje, E.d.mano.eje), [0, 1, 0]); }
@@ -473,6 +473,9 @@
         e = unidad(menos(E.i.agarre, E.d.agarre), [1, 0, 0]);
         return { k: k, base: mas(mas(c, por(unidad(sinParte(mas(E.i.mano.palma, E.d.mano.palma), e), [0, 1, 0]), f.r + 1.3)), por(e, -f.alto * 0.42)), e: e, tumbada: true };
       }
+      /* (bloque 23) entreManos (con dos): la garrafa, de pie entre las dos palmas, que la sujetan por los costados: su mitad queda entre las
+         dos manos (su asa, arriba, suelta) */
+      if (f.asa && o.dos && o.entreManos) return { k: k, c: [c[0], c[1] + f.alto / 2 + f.asa, c[2]], abajo: [0, -1, 0], e: unidad(menos(E.i.agarre, E.d.agarre), [1, 0, 0]), garrafa: true };
       if (f.asa) return { k: k, c: c, abajo: o.dos ? [0, -1, 0] : cuelgaDe(L, f), e: o.dos ? unidad(menos(E.i.agarre, E.d.agarre), [1, 0, 0]) : L.mano.eje, garrafa: true };
       return { k: k, base: mas(c, por(e, (o.sube || 0) - f.coge)), e: e };
     });
@@ -1369,7 +1372,35 @@
     this.b = trazo('', 'rgba(255,255,255,.6)');
     [this.k, this.a].concat(this.f, [this.b]).forEach(function (e) { this.g.appendChild(e); }, this);
   };
-  MATERIAL.toalla.prototype.colocar = function () {};
+  /* (bloque 23) sigue: { <postura>: 'mi' | 'md' | 'ci' | 'cd' | 'ei' | 'ed' }: en los tramos que salen de esa postura (y mientras se mantiene), la
+     toalla doblada va en esa mano ('mi', 'md': tendida, colgando un poco por debajo del puño: así se coge del suelo y se deja sobre algo),
+     sobre ese costado ('ci', 'cd': entre el codo y las costillas, que es donde la ficha la pide: «ponga una toalla entre el codo y el
+     costado») o en esa mano cogida por su canto de delante ('ei', 'ed': como va en el costado, de canto contra las costillas, con el puño
+     «cogeCanto» cm por delante de ese canto (3,5): así se saca de un costado y se pone en el otro sin que cambie de postura ni dé un
+     salto); en las demás, en su sitio (en). En el costado va con el tronco: a «alto» cm de la cadera a lo largo de él (16,9: donde cae
+     el codo con el brazo pegado) y a «fuera» de su eje (14,7), de canto contra las costillas. sitio(E) dice dónde está y cómo: su centro,
+     sus ejes, sus medidas y lo que se adelanta al pintarla */
+  MATERIAL.toalla.prototype.colocar = function (E, ctx) { var q = this.o.sigue; this.donde = (q && ctx && ctx.de != null && q[ctx.de]) || null; };
+  MATERIAL.toalla.prototype.sitio = function (E) {
+    var o = this.o, en = o.en, med = o.med || [26, 3, 14], B = componer(giroY(o.rumbo || 0), giroX(o.cabeceo || 0)), sg = o.sesgo == null ? -13 : o.sesgo;
+    if (o.bajo === 'talones') en = [(E.i.tob[0] + E.d.tob[0]) / 2, med[1] / 2, (E.i.tob[2] + E.d.tob[2]) / 2 + (o.dz || 0)];
+    if (this.donde) {
+      var L = E[this.donde.charAt(1)], que = this.donde.charAt(0);
+      if (que === 'm') { en = [L.agarre[0], L.agarre[1] - 3 - med[1] / 2, L.agarre[2]]; sg = o.sesgoMano == null ? 1.5 : o.sesgoMano; }
+      else {
+        var eje = unidad(menos(mezcla(E.i.hom, E.d.hom, 0.5), E.pel), [0, 1, 0]), lado = unidad(sinParte(menos(L.hom, E.pel), eje), [1, 0, 0]);
+        if (que === 'e') {
+          var izq = unidad(sinParte(menos(E.i.hom, E.d.hom), eje), [1, 0, 0]), frente = cruz(izq, eje);
+          en = menos(L.agarre, por(frente, med[0] / 2 + (o.cogeCanto == null ? 3.5 : o.cogeCanto)));
+          B = [frente, izq, eje]; sg = o.sesgoMano == null ? 1.5 : o.sesgoMano;
+        } else {
+          en = mas(mas(E.pel, por(eje, o.alto == null ? 16.9 : o.alto)), por(lado, (o.fuera == null ? 14.7 : o.fuera) + med[1] / 2));
+          B = [cruz(lado, eje), lado, eje]; sg = o.sesgoCostado == null ? 0.6 : o.sesgoCostado;
+        }
+      }
+    }
+    return { en: en, B: B, med: med, sg: sg };
+  };
   MATERIAL.toalla.prototype.pintar = function (E, cam, lista) {
     var o = this.o;
     if (this.g) {
@@ -1384,8 +1415,7 @@
       lista.push({ z: (p[2] + q[2]) / 2 + (o.sesgo == null ? -13 : o.sesgo), el: this.g });
       return;
     }
-    var en = o.en, med = o.med || [26, 3, 14], B = componer(giroY(o.rumbo || 0), giroX(o.cabeceo || 0)), sg = o.sesgo == null ? -13 : o.sesgo;
-    if (o.bajo === 'talones') en = [(E.i.tob[0] + E.d.tob[0]) / 2, med[1] / 2, (E.i.tob[2] + E.d.tob[2]) / 2 + (o.dz || 0)];
+    var S = this.sitio(E), en = S.en, med = S.med, B = S.B, sg = S.sg;
     this.c.pon(cam, en, B, med, lista, sg, 'fondo');
     if (this.fr) this.fr.forEach(function (f, i) { f.pon(cam, mas(en, aplicar(B, [0, 0.1, (i ? 1 : -1) * (med[2] / 2 - 4.5)])), B, [med[0] + 0.2, med[1] + 0.1, 3.2], lista, sg + 0.05, 'fondo'); });
   };

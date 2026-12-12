@@ -1,4 +1,4 @@
-/* modulos/entrenador/espalda-alta.<huella>.js — Jérôme, el entrenador: las coreografías de «espalda-alta» (39 ejercicios).
+/* modulos/entrenador/espalda-alta.<huella>.js — Jérôme, el entrenador: las coreografías de «espalda-alta» (45 ejercicios).
    Lo pide modulos/entrenador.js al abrir la ficha de uno de ellos (TG_ENTRENADOR.pedir); solo, no hace nada.
    <huella> son los 8 primeros caracteres del sha256 de este fichero: si cambia una coma, cambia el nombre, y cada
    motor pide los suyos. Recibe del motor lo que usa de él (N) y le devuelve las huellas de los pasos de sus fichas.
@@ -15,7 +15,7 @@
         clavosB = N.clavosB, colgando = N.colgando, conAgarre = N.conAgarre, cruz = N.cruz, cuelga = N.cuelga, el = N.el, entre = N.entre,
         estirado = N.estirado, flexion = N.flexion, girar = N.girar, inclinado = N.inclinado, largo = N.largo, lejos = N.lejos, mas = N.mas,
         menos = N.menos, miraBarra = N.miraBarra, plano = N.plano, por = N.por, punto = N.punto, refleja = N.refleja, resolver = N.resolver,
-        sobre = N.sobre, une = N.une, unidad = N.unidad;
+        sentadoAlBorde = N.sentadoAlBorde, sobre = N.sobre, une = N.une, unidad = N.unidad;
   /* ───────────────────────── las coreografías: ESPALDA ALTA (bloque 4) ─────────────────────────
      Las mismas reglas que en 70-coreografias.js: cada una sale de los pasos verificados de su ficha y no añade técnica
      que la ficha no diga. Van por familias: los encogimientos, los remos sentado en polea, los remos libres, los
@@ -592,7 +592,82 @@
         pasos: ['a', { sec: [['b', 1.8, 'suave'], ['b', 0.5], ['c', 1.9, 'suave']], desde: 'a' }, { sec: [['c', 1.2], ['a', 1.8, 'suave']], desde: 'c' }]
       };
     })();
+    /* ══════════ (bloque 23) con botellas, latas o garrafas: el peso que hay en casa ══════════
+       Lo que cada ficha dice, con lo que lleva en la mano (50-material.js, botellas). Donde no dice hacia dónde miran las palmas, van
+       hacia dentro: la botella queda de delante atrás, junto al muslo */
+    var T2C = ['ti', 'td'], CADERA_B = { p: { suelo: [10.5, 0], abre: 7 } };                 /* «con los pies a la anchura de la cadera» */
+    var CARA_B = { tipo: 'puno', barra: [0, 0, 1], palma: [-1, 0, 0] }, A_LOS_LADOS_B = { e: 6, z: 90, g: 90, c: 3 };       /* los brazos a los lados, algo abiertos: la botella no roza el muslo (ni el asiento) */
+    var SILLA_SIN_APOYO = ['silla', { en: [0, -2], sesgo: -20 }];                            /* la silla de casa: sentado en su mitad de delante, sin tocar el respaldo */
+    /* las dos manos, juntas ante el vientre, una frente a otra (a 9 cm): la botella pasa de una a otra */
+    function manosJuntas(Q, baja, ade) { var q = resolver(Q).i.hom; return conAgarre(conAgarre(Q, [4.5, q[1] - baja, q[2] + ade], [0.9, -1, 0], 'bi'), [-4.5, q[1] - baja, q[2] + ade], [-0.9, -1, 0], 'bd'); }
+
+    /* en el plano de la escápula: de pie, con los pies a la anchura de la cadera, los brazos estirados y las botellas apoyadas en los
+       muslos (por delante: las palmas, hacia ellos, y la botella, atravesada, con el fondo hacia dentro); empuja el suelo con los pies, la
+       cadera recta y la espalda erguida (no se mueve nada); y sube los dos brazos hasta la altura de los hombros, abiertos unos 45 grados
+       por delante del cuerpo, y los baja despacio. La ficha no pide girar las manos: suben como están, con las palmas hacia abajo */
+    COREO['elevacion-plano-escapular-botellas'] = (function () {
+      var ATRAS = { tipo: 'puno', barra: [1, 0, 0], palma: [0, 0, -1] }, ABAJO_45 = { tipo: 'puno', barra: [0.707, 0, -0.707], palma: [0, -1, 0] };
+      var P = sobre(CADERA_B, { m: ATRAS }), h = resolver(P).i.hom;
+      return {
+        vista: [30, -54], rastro: 'mi', esfuerzo: [0], clavos: T2C, material: [['botellas', { alReves: true }]],
+        posturas: { a: estirado(P, [13.5, h[1] - 57.5, h[2] + 12.5], 'b', 0.3, [1, 0.2, -0.6]), b: sobre(CADERA_B, { b: { e: 88, z: 45, g: 0, c: 3 }, m: ABAJO_45 }) },
+        rep: [['b', 2.0, 'suave'], ['b', 0.4], ['a', 2.3, 'freno'], ['a', 0.5]],
+        pasos: ['a', 'a', 'rep']
+      };
+    })();
+    /* los encogimientos: erguido, con una botella en cada mano, junta los omóplatos; sube los hombros hacia arriba y hacia atrás; aguanta
+       un momento arriba y los baja despacio. De pie, y sentado en una silla sin brazos (los brazos cuelgan por fuera del asiento) */
+    function encogimientosBotellas(base, material, vista) {
+      var a = sobre(base, { b: A_LOS_LADOS_B, m: CARA_B });
+      return {
+        vista: vista, rastro: 'hi', esfuerzo: [0, 1], clavos: T2C, material: material,
+        posturas: { a: a, a2: sobre(a, { hom: [0, -2.5] }), b: sobre(a, { hom: [5.6, -3.4] }) },
+        inicio: 'a2',
+        rep: [['b', 1.0, 'empuje'], ['b', 0.8], ['a2', 1.8, 'freno'], ['a2', 0.4]],
+        pasos: [{ sec: [['a2', 0.9, 'suave']], desde: 'a' }, 'rep', { rep: 1.0 }]
+      };
+    }
+    COREO['encogimientos-botellas'] = encogimientosBotellas({ p: { suelo: [12, 0], abre: 7 } }, [['botellas']], [0, 62]);
+    COREO['encogimientos-sentado-silla-botellas'] = encogimientosBotellas(sentadoAlBorde(0), [SILLA_SIN_APOYO, ['botellas']], [-10, 58]);
+    /* el remo al mentón: con los brazos a los lados y una botella (o una lata) en cada mano, dobla los codos hacia los lados (hacia arriba y
+       hacia fuera) y sube las manos; y vuelve a bajarlas junto al cuerpo. Arriba las palmas miran hacia él: la botella queda atravesada
+       ante el pecho, con el fondo hacia dentro (alReves) para que los tapones no se junten. Sube por delante de la cadera (m), no a
+       través de ella, y la palma gira repartida por el camino (dicha en el mundo en las tres posturas: sin dudas ni giros de golpe).
+       o: { x, baja, ade: dónde acaba el puño (a «x» del centro, «baja» cm por debajo del hombro y «ade» por delante); medio: lo mismo, a
+       media subida; vista, material } */
+    function remoMenton(base, o) {
+      var DENTRO_B = { tipo: 'puno', palma: [-1, 0, 0] }, MEDIO_B = { tipo: 'puno', palma: [-0.78, -0.2, -0.6] }, HACIA_EL_B = { tipo: 'puno', palma: [-0.25, -0.4, -0.88] };
+      var h = resolver(base).i.hom, q = o.medio;
+      return {
+        vista: o.vista, rastro: 'mi', esfuerzo: [0, 1], clavos: T2C, material: o.material,
+        posturas: {
+          a: sobre(base, { b: A_LOS_LADOS_B, m: DENTRO_B }),
+          m: conAgarre(sobre(base, { m: MEDIO_B }), [q[0], h[1] - q[1], h[2] + q[2]], [1, 0.05, -0.45]),
+          b: conAgarre(sobre(base, { m: HACIA_EL_B }), [o.x, h[1] - o.baja, h[2] + o.ade], [1, 0.3, -0.15])
+        },
+        rep: [['m', 0.65, 'entra'], ['b', 0.8, 'sale'], ['b', 0.35], ['m', 0.85, 'entra'], ['a', 1.0, 'sale'], ['a', 0.45]],
+        pasos: ['a', 'rep', { rep: 1.8 }]
+      };
+    }
+    /* de pie, con los pies a la anchura de la cadera: las botellas, hasta la altura del pecho */
+    COREO['remo-menton-pie-botellas'] = remoMenton(CADERA_B, { x: 17, baja: 14, ade: 12, medio: [23.5, 37, 10], vista: [24, 78], material: [['botellas', { alReves: true }]] });
+    /* sentado en una silla, sin apoyarse en el respaldo, con una lata en cada mano: las manos, justo por debajo de los hombros */
+    COREO['remo-menton-sentado-silla-latas'] = remoMenton(sentadoAlBorde(0), { x: 19, baja: 12, ade: 7, medio: [24.5, 36, 6], vista: [-26, 60], material: [SILLA_SIN_APOYO, ['botellas', { forma: 'lata' }]] });
+    /* el estiramiento lateral del cuello: de pie, con una botella en una mano (el brazo, colgando: su peso baja ese hombro); lleva la
+       cabeza hacia el hombro contrario; mantiene, y cambia de lado: se pasa la botella a la otra mano por delante (t) e inclina la cabeza
+       hacia el otro hombro. De frente, como su gemelo sin botella: los dos lados se ven igual sin mover la cámara */
+    COREO['estiramiento-cuello-botella'] = (function () {
+      var DENTRO = { tipo: 'puno', palma: [-1, 0, 0] }, P = sobre(CADERA_B, { m: DENTRO });
+      var a = sobre(P, { b: A_LOS_LADOS_B, md: SUELTA }), b = sobre(a, { cab: [0, 0, -30], hom: { i: [-1.6, 0], d: [0, 0] } });
+      return {
+        vista: [8, -40], isometrico: 'b', aguanta: ['b', 'b2'], clavos: T2C, material: [['botellas', { lado: 'i', cambia: { d: ['t', 'a2', 'b2'] } }]],
+        posturas: { a: a, b: b, t: manosJuntas(P, 24, 25), a2: refleja(a), b2: refleja(b) },
+        inicio: 'a',
+        pasos: ['a', { sec: [['b', 2.0, 'suave']], desde: 'a' },
+                { sec: [['b', 2.4], ['a', 0.9, 'suave'], ['t', 1.0, 'suave'], ['t', 0.3], ['a2', 1.0, 'suave'], ['b2', 1.6, 'suave'], ['b2', 2.6]], desde: 'b', dura: 10.2 }]
+      };
+    })();
   })();
-    return {"encogimientos-barra": "be290b78deb6", "encogimientos-polea": "43e385970f55", "encogimientos-entre-poleas": "7bc2d0890b90", "encogimiento-silverback": "07f0cc6635b5", "encogimientos-sin-peso": "543f5bbdb174", "remo-sentado-polea": "3bdc2494463f", "remo-sentado-polea-agarre-ancho": "15c6497f7bdf", "remo-sentado-polea-supino": "fa5024f5c76b", "remo-alto-polea-sentado": "e00b0aedaa88", "remo-alto-inclinado-mancuernas": "c4b2c4dfdc9d", "remo-landmine-perpendicular": "882699bc5f93", "remo-pecho-apoyado-mancuernas": "6dcad43afddd", "elevacion-plano-escapular": "971bebdc8317", "protraccion-escapular-tumbado": "3aa69164c552", "empaquetado-escapular": "6c8238044d76", "elevacion-trap-3": "c604c8a2e0f8", "angeles-en-pared": "2448cfe79b5e", "flexion-escapular-pared": "3af1450075ed", "flexion-escapular-cuadrupedia": "aa3549977bfd", "dominadas-escapulares": "7962fd8825f9", "elevacion-prona-y": "aa4e674c6926", "elevacion-prona-t": "8af59f9017df", "elevacion-prona-i": "ed2b2c676b66", "elevacion-prona-w": "9d42b45b32e6", "angel-de-nieve-inverso": "0a335f1239ca", "superman-mariposa": "4188fee8571b", "estiramiento-trapecio-superior": "e3834978700e", "estiramiento-elevador-escapula": "a81e533b1ae3", "estiramiento-nuca": "5b06d38b57b6", "circulos-hombros": "f4bf4a834c4c", "elevacion-prona-l": "347c0ddb31c9", "nadador": "7e0b9be08d91", "elevacion-brazo-pierna-prono": "8ba0929cf5f7", "remo-prono": "554c9fce97be", "remo-prono-de-pie": "75ac4642b1df", "retraccion-escapular-codos-altos": "eb2123b51671", "t-isometrica-inclinado": "8340ae4cabf8", "retraccion-cervical": "580594da1343", "retraccion-cervical-cuatro-patas": "f5637dd8a593"};
+    return {"encogimientos-barra": "be290b78deb6", "encogimientos-polea": "43e385970f55", "encogimientos-entre-poleas": "7bc2d0890b90", "encogimiento-silverback": "07f0cc6635b5", "encogimientos-sin-peso": "543f5bbdb174", "remo-sentado-polea": "3bdc2494463f", "remo-sentado-polea-agarre-ancho": "15c6497f7bdf", "remo-sentado-polea-supino": "fa5024f5c76b", "remo-alto-polea-sentado": "e00b0aedaa88", "remo-alto-inclinado-mancuernas": "c4b2c4dfdc9d", "remo-landmine-perpendicular": "882699bc5f93", "remo-pecho-apoyado-mancuernas": "6dcad43afddd", "elevacion-plano-escapular": "971bebdc8317", "protraccion-escapular-tumbado": "3aa69164c552", "empaquetado-escapular": "6c8238044d76", "elevacion-trap-3": "c604c8a2e0f8", "angeles-en-pared": "2448cfe79b5e", "flexion-escapular-pared": "3af1450075ed", "flexion-escapular-cuadrupedia": "aa3549977bfd", "dominadas-escapulares": "7962fd8825f9", "elevacion-prona-y": "aa4e674c6926", "elevacion-prona-t": "8af59f9017df", "elevacion-prona-i": "ed2b2c676b66", "elevacion-prona-w": "9d42b45b32e6", "angel-de-nieve-inverso": "0a335f1239ca", "superman-mariposa": "4188fee8571b", "estiramiento-trapecio-superior": "e3834978700e", "estiramiento-elevador-escapula": "a81e533b1ae3", "estiramiento-nuca": "5b06d38b57b6", "circulos-hombros": "f4bf4a834c4c", "elevacion-prona-l": "347c0ddb31c9", "nadador": "7e0b9be08d91", "elevacion-brazo-pierna-prono": "8ba0929cf5f7", "remo-prono": "554c9fce97be", "remo-prono-de-pie": "75ac4642b1df", "retraccion-escapular-codos-altos": "eb2123b51671", "t-isometrica-inclinado": "8340ae4cabf8", "retraccion-cervical": "580594da1343", "retraccion-cervical-cuatro-patas": "f5637dd8a593", "elevacion-plano-escapular-botellas": "2c4781a8b8d4", "encogimientos-botellas": "3ecb34a97fef", "encogimientos-sentado-silla-botellas": "df2d22708ea7", "remo-menton-pie-botellas": "15567cc77956", "remo-menton-sentado-silla-latas": "9fc1f0f22ca4", "estiramiento-cuello-botella": "036930dc16df"};
   });
 })();

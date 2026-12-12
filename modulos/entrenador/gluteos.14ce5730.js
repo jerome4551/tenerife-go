@@ -139,7 +139,7 @@
       P.a02 = refleja(a0); P.a2 = refleja(a); P.m2 = refleja(P.m); P.b2 = refleja(P.b);
       var vuelta = darLaVuelta(P, 'v', 'a0');
       return {
-        vista: [[-52, 22], [-88, 14]], rastro: 'ri', esfuerzo: [0, 1],
+        vista: [[-52, 22], [-88, 14]], rastro: 'ri', rastroB: 'rd', esfuerzo: [0, 1],
         posturas: P, inicio: 'a', encuadra: ['a0', 'a', 'b', 'a02', 'vs'],
         rep: [['m', 0.9, 'entra', KI], ['b', 0.9, 'sale', KI], ['b', 0.5], ['m', 1.0, 'entra', KI], ['a', 1.0, 'sale', KI], ['a', 0.4]],
         pasos: [{ sec: [['a0', 1.0], ['a', 1.4, 'suave']], desde: 'a0' }, 'rep',
@@ -171,7 +171,7 @@
       P.a2 = refleja(a);
       var vuelta = darLaVuelta(P, 'v', 'a', true);
       return {
-        vista: [[-40, 18], [-78, 16]], rastro: 'ri', esfuerzo: [0, 1], clavos: ['ti', 'td'],
+        vista: [[-40, 18], [-78, 16]], rastro: 'ri', rastroB: 'rd', esfuerzo: [0, 1], clavos: ['ti', 'td'],
         posturas: P, encuadra: ['a', 'b', 'a2', 'vs'],
         rep: [['b', 1.3, 'suave'], ['b', 0.5], ['a', 1.7, 'freno'], ['a', 0.4]],
         pasos: ['a', 'rep', { sec: [['a', 1.3, 'freno', T2]].concat(vuelta.map(function (t) { return t.concat([NADA]); })), desde: 'b' }]

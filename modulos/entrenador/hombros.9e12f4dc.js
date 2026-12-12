@@ -1,4 +1,4 @@
-/* modulos/entrenador/hombros.<huella>.js — Jérôme, el entrenador: las coreografías de «hombros» (38 ejercicios).
+/* modulos/entrenador/hombros.<huella>.js — Jérôme, el entrenador: las coreografías de «hombros» (53 ejercicios).
    Lo pide modulos/entrenador.js al abrir la ficha de uno de ellos (TG_ENTRENADOR.pedir); solo, no hace nada.
    <huella> son los 8 primeros caracteres del sha256 de este fichero: si cambia una coma, cambia el nombre, y cada
    motor pide los suyos. Recibe del motor lo que usa de él (N) y le devuelve las huellas de los pasos de sus fichas.
@@ -9,15 +9,17 @@
   var T = window.TG_ENTRENADOR;
   if (!T || typeof T._trozo !== 'function') return;
   T._trozo('hombros', function (N) {
-    var ALTO = N.ALTO, ALTO_CANTO = N.ALTO_CANTO, ALTO_MUN = N.ALTO_MUN, BANCO_DETRAS = N.BANCO_DETRAS, BRAZO = N.BRAZO, COREO = N.COREO, D = N.D,
-        DE_PIE = N.DE_PIE, Director = N.Director, EN_SUELO = N.EN_SUELO, HOMBRO = N.HOMBRO, PIE = N.PIE, PIES_PUNTA = N.PIES_PUNTA, RAD = N.RAD,
-        SUELTA = N.SUELTA, TOB_PUNTA = N.TOB_PUNTA, V = N.V, aDosBrazos = N.aDosBrazos, aLosLados = N.aLosLados, aUnBrazo = N.aUnBrazo,
-        abre = N.abre, anteTronco = N.anteTronco, aplicar = N.aplicar, apoyada = N.apoyada, arco = N.arco, bajaSube = N.bajaSube, busca = N.busca,
-        cabezaAPlano = N.cabezaAPlano, colgando = N.colgando, conAgarre = N.conAgarre, cruz = N.cruz, cuelga = N.cuelga, el = N.el, entre = N.entre,
-        estirado = N.estirado, flexion = N.flexion, girar = N.girar, inclinado = N.inclinado, largo = N.largo, lejos = N.lejos, mas = N.mas,
-        menos = N.menos, miembroAPlano = N.miembroAPlano, pieSobreSuelo = N.pieSobreSuelo, por = N.por, punto = N.punto, quieto = N.quieto,
-        refleja = N.refleja, reflejo = N.reflejo, resolver = N.resolver, sentadoAlBorde = N.sentadoAlBorde, sentadoEnRespaldo = N.sentadoEnRespaldo,
-        silla5 = N.silla5, sobre = N.sobre, tabla = N.tabla, troncoAPlano = N.troncoAPlano, une = N.une, unidad = N.unidad, zapaAPlano = N.zapaAPlano;
+    var ALTO = N.ALTO, ALTO_CANTO = N.ALTO_CANTO, ALTO_MUN = N.ALTO_MUN, BANCO_DETRAS = N.BANCO_DETRAS, BRAZO = N.BRAZO, C = N.C, COREO = N.COREO,
+        D = N.D, DE_PIE = N.DE_PIE, Director = N.Director, EN_SUELO = N.EN_SUELO, HOMBRO = N.HOMBRO, PIE = N.PIE, PIES_PUNTA = N.PIES_PUNTA,
+        RAD = N.RAD, SUELTA = N.SUELTA, TOB_PUNTA = N.TOB_PUNTA, V = N.V, aDosBrazos = N.aDosBrazos, aLosLados = N.aLosLados, aUnBrazo = N.aUnBrazo,
+        abre = N.abre, anteTronco = N.anteTronco, aplicar = N.aplicar, apoyada = N.apoyada, arco = N.arco, bajaSube = N.bajaSube,
+        bancoParque = N.bancoParque, busca = N.busca, cabezaAPlano = N.cabezaAPlano, colgando = N.colgando, conAgarre = N.conAgarre, cruz = N.cruz,
+        cuelga = N.cuelga, deVuelta = N.deVuelta, dosLados = N.dosLados, el = N.el, entre = N.entre, estirado = N.estirado, flexion = N.flexion,
+        girar = N.girar, inclinado = N.inclinado, largo = N.largo, lejos = N.lejos, mas = N.mas, menos = N.menos, mezcla = N.mezcla,
+        miembroAPlano = N.miembroAPlano, pieSobreSuelo = N.pieSobreSuelo, plano = N.plano, por = N.por, punto = N.punto, quieto = N.quieto,
+        refleja = N.refleja, reflejo = N.reflejo, resolver = N.resolver, rotada = N.rotada, sentadoAlBorde = N.sentadoAlBorde,
+        sentadoEnParque = N.sentadoEnParque, sentadoEnRespaldo = N.sentadoEnRespaldo, silla5 = N.silla5, sinParte = N.sinParte, sobre = N.sobre,
+        tabla = N.tabla, troncoAPlano = N.troncoAPlano, une = N.une, unidad = N.unidad, zapaAPlano = N.zapaAPlano;
   /* ───────────────────────── las coreografías: HOMBROS (bloque 5) ─────────────────────────
      Las mismas reglas que en 70-coreografias.js: cada una sale de los pasos verificados de su ficha y no añade técnica
      que la ficha no diga. Van por familias: los press, las elevaciones, el deltoides posterior (los pájaros, las aperturas
@@ -996,7 +998,369 @@
         pasos: [{ sec: [['s', 0.7], ['a', 1.6, 'suave']], desde: 's' }, { sec: [['b', 1.6, 'empuje']], desde: 'a' }, { sec: [['b', 2.8], ['a', 1.3, 'suave']], desde: 'b' }]        /* 4,1 s: el paso más corto (en inglés) dura 4,51 */
       };
     })();
+    /* ══════════ (bloque 23) con botellas, latas o garrafas: el peso que hay en casa ══════════
+       Lo que cada ficha dice, con lo que lleva en la mano (50-material.js, botellas). La botella va en el puño como una mancuerna de un
+       solo lado, con el tapón del lado del pulgar: con las palmas hacia atrás, hacia abajo o hacia delante junto a la cabeza, el tapón
+       apuntaría al muslo, a la otra botella o a la cabeza, y va al revés (alReves: el fondo, del lado del pulgar) */
+    var T2B = ['ti', 'td'], CADERA_B = { p: { suelo: [10.5, 0], abre: 7 } }, HOMBROS_B = { p: { suelo: [17, 0], abre: 8 } };      /* los pies, a la anchura de la cadera y a la de los hombros */
+    var A_LOS_LADOS_B = { e: 6, z: 90, g: 90, c: 3 };                  /* los brazos a los lados, algo abiertos: la botella no roza el muslo (ni el asiento) */
+    var SILLA_SIN_APOYO = ['silla', { en: [0, -2], sesgo: -20 }];       /* la silla de casa: sentado en su mitad de delante, sin tocar el respaldo */
+    var SILLA_APOYADO = ['silla', { en: [0, 10], sesgo: -20 }];         /* y con la espalda pegada a su respaldo (a 11,5 cm del eje del tronco) */
+    var PALMA_DENTRO = { tipo: 'puno', palma: [-1, 0, 0] };
+    /* el brazo (los dos), dicho desde el hombro de la postura y en el mundo: dx hacia fuera, dy hacia arriba, dz hacia delante */
+    function desdeSuHombro(Q, d, polo) { var q = resolver(Q).i.hom; return sobre(Q, { b: { a: [q[0] + d[0], q[1] + d[1], q[2] + d[2]], polo: polo } }); }
+    /* las dos manos, juntas ante el pecho, una frente a otra (a 9 cm): la botella pasa de una a otra */
+    function manosJuntas(Q, baja, ade) { var q = resolver(Q).i.hom; return conAgarre(conAgarre(Q, [4.5, q[1] - baja, q[2] + ade], [0.9, -1, 0.1], 'bi'), [-4.5, q[1] - baja, q[2] + ade], [-0.9, -1, 0.1], 'bd'); }
+    /* (nota 129) la misma postura, con las dos manos dichas en el mundo tal como salen (su palma y el eje de su agarre). De una postura en que
+       la mano dice su barra a otra que solo decía la palma, la mezcla se quedaba con la barra todo el tramo y, al llegar, la mano giraba de
+       golpe (hasta 91° en un cuadro, que el freno repartía en cuatro o cinco); dichas las dos, va de una a otra. «solo»: 'mi' o 'md',
+       si es una sola mano la que hay que decir así */
+    function manosDichas(P, solo) {
+      var E = resolver(P), R = {}, k;
+      for (k in P) if (k !== 'm') R[k] = P[k];
+      [['mi', 'i'], ['md', 'd']].forEach(function (q) {
+        var m = P[q[0]] || P.m || {};
+        R[q[0]] = solo && solo !== q[0] ? m : { tipo: m.tipo || 'suelta', barra: E[q[1]].mano.eje, palma: E[q[1]].mano.palma };
+      });
+      return R;
+    }
+
+    /* ── el deltoides posterior ── */
+    /* los pájaros, de pie: con una botella en cada mano, dobla las rodillas, lleva la cadera atrás e inclina el tronco, con los brazos
+       colgando hacia el suelo (las manos, juntas: la ficha lo dice al volver); sube los brazos hacia los lados; y los baja despacio hasta
+       juntar de nuevo las manos */
+    COREO['pajaros-de-pie-botellas'] = (function () {
+      var base = inclinado(62), h = resolver(base).i.hom;
+      return {
+        vista: [36, 140], picado: 8, rastro: 'mi', esfuerzo: [0], clavos: T2B, material: [['botellas']],
+        posturas: {
+          de: sobre(DE_PIE, { b: A_LOS_LADOS_B, m: NEUTRA }),
+          a: estirado(sobre(base, { m: NEUTRA }), [5.2, h[1] - 100, h[2] + 1], 'b', CODO_PAJARO, [1, 0.2, -0.6]),
+          b: enCruz(sobre(base, { hom: [-0.5, -2.5] }), 2)
+        },
+        inicio: 'a', encuadra: ['de'],
+        rep: [['b', 1.4, 'empuje'], ['b', 0.3], ['a', 2.1, 'freno'], ['a', 0.4]],
+        pasos: [{ sec: [['a', 1.8, 'suave']], desde: 'de' }, 'rep', { rep: 1.7 }]
+      };
+    })();
+    /* sentado en el borde de un banco del parque, con los pies en el suelo y una botella en cada mano; se inclina hacia delante, con el
+       pecho sobre los muslos, y deja los brazos estirados por debajo de las piernas; con la espalda plana y los codos un poco doblados,
+       sube despacio los brazos por los lados hasta que los codos llegan a la altura de los hombros; y los baja despacio */
+    COREO['pajaros-sentado-banco-parque-botellas'] = (function () {
+      var sentado = sentadoAlBorde(0, { p: { suelo: [11.5, 44], abre: 5 } }), hs = resolver(sentado).i.hom;
+      var base = sentadoAlBorde(66, { cab: [-38, 0, 0], p: { suelo: [11.5, 44], abre: 5 } });
+      return {
+        /* (la segunda vista, de lado: por detrás lo taparía el respaldo del banco) */
+        vista: [30, 100], picado: 10, rastro: 'mi', esfuerzo: [0], clavos: T2B, material: [bancoParque(false, { en: [0, -12] }), ['botellas']],
+        posturas: {
+          s: estirado(sobre(sentado, { m: NEUTRA }), [38, hs[1] - 100, hs[2] + 24], 'b', 0.4, [1, 0.2, -0.6]),
+          /* (los brazos cuelgan por fuera de las piernas, a un palmo del suelo y algo abiertos: ni sentado, ni al inclinarse, ni abajo roza la
+             botella el muslo o la espinilla) */
+          a: estirado(sobre(base, { m: NEUTRA }), [34, resolver(base).i.hom[1] - 100, resolver(base).i.hom[2] - 2], 'b', CODO_PAJARO, [1, 0.2, -0.6]),
+          b: enCruz(sobre(base, { hom: [-0.5, -2.5] }), 1.5)
+        },
+        inicio: 'a', encuadra: ['s'],
+        rep: [['b', 1.6, 'empuje'], ['b', 0.3], ['a', 2.1, 'freno'], ['a', 0.4]],
+        pasos: ['s', { sec: [['a', 1.8, 'suave']], desde: 's' }, 'rep', { rep: 1.9 }]
+      };
+    })();
+
+    /* ── las elevaciones ── */
+    /* frontal: de pie, con los pies a la anchura de los hombros, los brazos estirados a los lados y las palmas hacia atrás; con los brazos
+       estirados los sube por delante hasta la altura de los hombros; los mantiene un momento y los baja despacio. El último paso: «también
+       puede subir los brazos de uno en uno, alternando»: uno y después el otro */
+    COREO['elevacion-frontal-botellas'] = (function () {
+      var abajo = { e: 10, z: 90, g: 90, c: 3 }, arriba = { e: 90, z: 0, g: 0, c: 3 };
+      var a = sobre(HOMBROS_B, { b: abajo, m: HACIA_EL }), b = sobre(HOMBROS_B, { b: arriba, m: ABAJO });
+      var i = sobre(a, { bi: arriba, mi: ABAJO });
+      return {
+        vista: [52, 4], rastro: 'mi', esfuerzo: [0, 1], clavos: T2B, material: [['botellas', { alReves: true }]],
+        posturas: { a: a, b: b, i: i, d: refleja(i) },
+        rep: [['b', 1.5, 'empuje'], ['b', 0.6], ['a', 2.0, 'freno'], ['a', 0.4]],
+        pasos: ['a', 'rep', { rep: 1.5 },
+                { sec: [['a', 0.6, 'suave'], ['i', 1.3, 'empuje'], ['i', 0.4], ['a', 1.6, 'freno'], ['d', 1.3, 'empuje'], ['d', 0.4], ['a', 1.6, 'freno']], desde: 'a', dura: 7.6 }]
+      };
+    })();
+    /* frontal, sentado y girando las palmas: en una silla sin brazos, con la espalda pegada al respaldo y una botella en cada mano a los
+       lados del cuerpo, con las palmas hacia dentro; levanta despacio los brazos estirados hacia el frente, girando las palmas hacia
+       arriba, hasta que quedan paralelos al suelo; y vuelve a bajarlos a los lados. El giro, repartido por la subida (m: a medio camino,
+       la palma mira hacia dentro y hacia arriba) */
+    COREO['elevacion-frontal-sentado-botellas'] = (function () {
+      var base = sentadoAlBorde(0);
+      var P = function (b, palma) { return sobre(base, { b: b, m: { tipo: 'puno', palma: palma } }); };
+      return {
+        vista: [-44, 8], rastro: 'mi', esfuerzo: [0, 1], clavos: T2B, material: [SILLA_APOYADO, ['botellas']],
+        posturas: { a: P(A_LOS_LADOS_B, [-1, 0, 0]), m: P({ e: 46, z: 22, g: 30, c: 3 }, [-0.72, 0.6, -0.35]), b: P({ e: 90, z: 0, g: 0, c: 3 }, [0, 1, 0]) },
+        rep: [['m', 1.0, 'entra'], ['b', 1.0, 'sale'], ['b', 0.4], ['m', 1.1, 'entra'], ['a', 1.1, 'sale'], ['a', 0.45]],
+        pasos: ['a', 'rep', { rep: 2.4 }]
+      };
+    })();
+    /* lateral, con los codos doblados: de pie, con los pies a la anchura de los hombros y las rodillas algo flexionadas, los codos en
+       ángulo recto a la altura de la cadera, una botella en cada mano y las palmas hacia dentro (la botella, de pie, con el tapón hacia
+       arriba); sube despacio los brazos por los lados hasta la altura de los hombros, sin estirar los codos (los antebrazos siguen
+       apuntando al frente: la palma, que miraba hacia dentro, acaba mirando al suelo); y baja despacio */
+    COREO['elevacion-lateral-codos-doblados-botellas'] = (function () {
+      var FLEX_B = { pel: [0, PIE - 2.5, -1.5], giro: [0, 1, 0], p: { suelo: [17, 0], abre: 8 } }, h = resolver(FLEX_B).i.hom;
+      var en = function (dir, m) { var C = mas(h, por(unidad(dir), D.brazo)); return sobre(FLEX_B, { b: { a: [C[0], C[1], C[2] + D.antebrazo], polo: menos(C, h) }, m: m }); };
+      return {
+        vista: [24, 82], rastro: 'mi', esfuerzo: [0], clavos: T2B, material: [['botellas']],
+        /* (la palma, dicha en el mundo en las dos: de mirar hacia dentro a mirar al suelo gira un cuarto de vuelta, repartido por la subida) */
+        posturas: { a: en([0.16, -1, 0.03], PALMA_DENTRO), b: en([1, -0.07, 0.02], { tipo: 'puno', palma: [0, -1, 0] }) },
+        rep: [['b', 1.7, 'empuje'], ['b', 0.35], ['a', 2.1, 'freno'], ['a', 0.4]],
+        pasos: ['a', 'rep', { rep: 2.05 }]
+      };
+    })();
+    /* laterales: con una botella en cada mano y los brazos a los lados, sube los brazos por los lados hasta la altura de los hombros y
+       los baja despacio. o: { base, material, vista, sube: [dx, dy, dz] (la muñeca, arriba, desde el hombro), polo, pausa, abajo (la postura
+       de abajo, si no es con los brazos colgando), pasos } */
+    function lateralesBotellas(o) {
+      var P = sobre(o.base, { m: NEUTRA });
+      return {
+        vista: o.vista, rastro: 'mi', esfuerzo: [0], clavos: T2B, material: o.material,
+        posturas: { a: o.abajo ? o.abajo(P) : sobre(P, { b: A_LOS_LADOS_B }), b: sobre(desdeSuHombro(o.base, o.sube, o.polo || [0.3, -0.35, -1]), { m: ABAJO_Z }) },
+        rep: [['b', 1.6, 'empuje'], ['b', o.pausa || 0.3], ['a', 2.1, 'freno'], ['a', 0.4]],
+        pasos: o.pasos || ['a', 'rep', { rep: 1.6 }]
+      };
+    }
+    /* de pie y erguido: con los codos estirados, hasta que las muñecas llegan a la altura de los hombros */
+    COREO['elevaciones-laterales-botellas'] = lateralesBotellas({ base: { p: { suelo: [12, 0], abre: 7 } }, material: [['botellas']], vista: [0, 44], sube: [50.4, 0, 2], polo: [0, -0.4, -1], pasos: ['a', 'rep', { rep: 1.9 }] });
+    /* sentado en una silla sin brazos, con la espalda derecha: hasta que quedan paralelos al suelo; los mantiene un momento arriba */
+    COREO['elevacion-lateral-sentado-silla-botellas'] = lateralesBotellas({ base: sentadoAlBorde(0), material: [SILLA_SIN_APOYO, ['botellas']], vista: [-10, 52], sube: [50, 0.5, 3], pausa: 0.7 });
+    /* en un banco del parque, con la espalda recta, los pies en el suelo y las rodillas en ángulo recto: el banco es ancho y los brazos no
+       cuelgan por debajo del asiento; las botellas quedan a los lados de la cadera, justo por encima de él, con las palmas mirando al
+       cuerpo. Sube despacio hasta que los brazos quedan a la altura de los hombros y las baja con suavidad */
+    COREO['elevaciones-laterales-sentado-banco-parque'] = (function () {
+      var base = sentadoEnParque(false, 0), h = resolver(base).i.hom;
+      return lateralesBotellas({ base: base, material: [bancoParque(false), ['botellas']], vista: [-12, 50], sube: [50, 0.5, 3],
+        abajo: function (P) { return conAgarre(P, [27, 49.8, h[2] + 4], [1, 0.1, -0.8]); }, pasos: ['a', 'a', 'rep'] });
+    })();
+
+    /* ── los press ── */
+    /* de pie (la ficha: «de pie o sentado en una silla»), con los pies a la anchura de los hombros y una botella en cada mano; sube las
+       manos con las palmas y los antebrazos mirando al frente hasta que las botellas quedan a la altura de los hombros; las empuja despacio
+       por encima de la cabeza hasta estirar los brazos, sin bloquear los codos; hace una pausa y las baja despacio, con los codos cerca
+       de los costados */
+    COREO['press-hombros-botellas'] = (function () {
+      /* (las palmas, dichas en el mundo: hacia dentro con los brazos a los lados y hacia el frente desde que sube las manos) */
+      var P = sobre(HOMBROS_B, { m: { tipo: 'puno', palma: [0, 0, 1] } }), h = resolver(P).i.hom;
+      return {
+        vista: [26, 84], rastro: 'manos', esfuerzo: [0], clavos: T2B, material: [['botellas', { alReves: true }]],
+        posturas: {
+          s: sobre(HOMBROS_B, { b: A_LOS_LADOS_B, m: PALMA_DENTRO }),
+          b: conAgarre(P, [h[0] + 9, h[1] + 3, h[2] + 9], [0.55, -1, 0.5]),
+          u: conAgarre(P, [20.5, h[1] + 56.4, h[2] + 3], [1, -0.2, 0.5])
+        },
+        inicio: 'b', encuadra: ['s'],
+        rep: [['u', 1.7, 'suave'], ['u', 0.7], ['b', 2.0, 'freno'], ['b', 0.4]],
+        pasos: ['s', { sec: [['b', 1.5, 'suave']], desde: 's' }, 'rep', { rep: 1.7 }]
+      };
+    })();
+    /* sentado en un banco del parque, con la espalda apoyada en el respaldo y una botella en cada mano, a los lados de la cabeza y con
+       las palmas hacia delante; empuja a la vez las dos por encima de la cabeza hasta estirar los codos; y las baja despacio */
+    COREO['press-hombros-sentado-banco-parque-botellas'] = (function () {
+      var P = sentadoEnParque(true, 0, { m: PRESS }), h = resolver(P).i.hom;
+      return {
+        vista: [30, 84], rastro: 'manos', esfuerzo: [0], clavos: T2B, material: [bancoParque(true), ['botellas', { alReves: true }]],
+        posturas: { b: conAgarre(P, [h[0] + 13, h[1] + 17, h[2] + 5], [1, -0.75, 0.25]), u: conAgarre(P, [20.5, h[1] + 57.4, h[2] + 4], [1, -0.2, 0.5]) },
+        inicio: 'b',
+        rep: [['u', 1.3, 'empuje'], ['u', 0.3], ['b', 2.0, 'freno'], ['b', 0.4]],
+        pasos: ['b', 'rep', { rep: 1.6 }]
+      };
+    })();
+    /* con rotación del tronco: de pie, con los pies a la anchura de la cadera y las botellas delante de los hombros, con las palmas
+       enfrentadas; gira el tronco hacia la derecha y, al terminar el giro, empuja la botella derecha hacia arriba; la baja llevando el
+       codo abajo, gira hacia la izquierda y empuja la izquierda. El último paso es un consejo: lo dice de cerca.
+       Como su gemelo con mancuernas, pero empieza por la derecha, que es lo que dice su ficha. La botella gira con el tronco (su agarre
+       va de delante atrás de él) y va con el fondo hacia el pecho (alReves): el tapón, hacia delante */
+    COREO['press-hombros-rotacion-botellas'] = (function () {
+      var ante = desdeHombro([-4, -3.5, 21], [0.45, -1, 0.15]), arriba_ = desdeHombro([0.5, 50.2, 2], [1, -0.2, 0.5]);
+      var mano = function (g) { var s = Math.sin(g * RAD), c = Math.cos(g * RAD); return { tipo: 'puno', barra: [s, 0, c], palma: [-c, 0, s] }; };
+      var girado = function (g, sube) {
+        return sobre(CADERA_B, { giro: [g * 0.28, 0, 0], col: [0, 0, g * 0.72], cab: [0, -g * 0.25, 0], bi: sube ? arriba_ : ante, bd: reflejo(ante), mi: mano(g), md: reflejo(mano(-g)) });
+      };
+      var gi = girado(50), pi_ = girado(50, true);
+      return {
+        vista: [6, 64], rastro: 'manos', clavos: T2B, material: [['botellas', { alReves: true }]],
+        posturas: { a: girado(0), gi: gi, pi: pi_, gd: refleja(gi), pd: refleja(pi_) },
+        pasos: ['a', { sec: [['gd', 1.0, 'suave'], ['pd', 1.1, 'empuje'], ['pd', 0.5]], desde: 'a' },
+                /* (de un lado al otro pasa por el centro, «a»: de un tirón la botella gira 100° y la mezcla, que toma la barra por el lado
+                   corto, le daba media vuelta de golpe a mitad de camino) */
+                { sec: [['gd', 1.2, 'freno'], ['a', 0.65, 'entra'], ['gi', 0.65, 'sale'], ['pi', 1.1, 'empuje'], ['pi', 0.6]], desde: 'pd' }, 'nota']
+      };
+    })();
+    /* a una mano, de un brazo y después del otro: de pie, con la botella a la altura del hombro y el codo doblado; sube el brazo por
+       encima de la cabeza; lo baja de nuevo hasta el hombro; y «trabaje un brazo cada vez»: se pasa la botella a la otra mano ante el
+       pecho (t) y hace lo mismo con el otro, que la cámara pasa a ver como veía el primero */
+    COREO['press-hombro-una-mano-botella'] = (function () {
+      var base = sobre(HOMBROS_B, { bd: aLosLados(10), md: SUELTA }), h = resolver(base).i.hom;
+      var b = conAgarre(sobre(base, { mi: PRESS }), [h[0] + 9, h[1] + 3.5, h[2] + 8], [0.75, -1, 0.35], 'bi');
+      var u = conAgarre(sobre(base, { mi: PRESS }), [h[0] + 1, h[1] + 58.2, h[2] + 2], [1, -0.2, 0.5], 'bi');
+      var t = manosDichas(manosJuntas(sobre(HOMBROS_B, { m: PALMA_DENTRO }), 16, 24));
+      return dosLados({
+        vista: [22, 84], rastro: 'mi', rastroB: 'md', esfuerzo: [0], clavos: T2B, material: [['botellas', { lado: 'i', alReves: true, cambia: { d: ['t', 'b2', 'u2'] } }]],
+        posturas: { b: b, u: u, t: t, b2: refleja(b), u2: refleja(u) },
+        inicio: 'b',
+        rep: [['u', 1.3, 'empuje'], ['u', 0.3], ['b', 1.8, 'freno'], ['b', 0.45]],
+        pasos: ['b', 'rep',
+                { sec: [['b', 0.8, 'suave'], ['t', 1.1, 'suave'], ['t', 0.3], ['b2', 1.1, 'suave'], ['b2', 0.25], ['u2', 1.3, 'empuje'], ['u2', 0.3], ['b2', 1.8, 'freno']], desde: 'b', dura: 7.4 }]
+      }, 'b', 'b2', { por: 0 });
+    })();
+    /* con una garrafa a dos manos: de pie, con los pies a la anchura de la cadera, sujeta contra el pecho con las dos manos una garrafa
+       pequeña; mete un poco la pelvis; empuja el peso hacia el techo estirando los codos; y los dobla para volver a bajarlo hasta el pecho.
+       La garrafa va de pie entre las dos palmas, que la sujetan por los costados (entreManos): sube por delante de la cara (m) y queda
+       sobre la cabeza, algo adelantada (su fondo, por encima del tupé) */
+    COREO['press-dos-manos-bolsa-garrafa'] = (function () {
+      var PALMAS = { tipo: 'suelta', palma: [-1, 0, 0] }, METIDA = sobre(CADERA_B, { giro: [0, -6, 0], col: [6, 0, 0] }), GX = 7.4;      /* cada palma, a 7,4 cm del eje de la garrafa (mide 6 de radio) */
+      var en = function (Q, d, polo, cab) { var R = sobre(Q, { m: PALMAS }), q = resolver(R).i.hom; return sobre(conAgarre(R, [GX, q[1] + d[0], q[2] + d[1]], polo), cab ? { cab: cab } : {}); };
+      var CODO = [0.6, -1, -0.1];
+      return {
+        vista: [34, 86], rastro: 'manos', esfuerzo: [0, 1], clavos: T2B, material: [['botellas', { forma: 'garrafita', dos: true, entreManos: true }]],
+        posturas: { p: en(CADERA_B, [-13, 17.5], CODO), p2: en(METIDA, [-13, 17.5], CODO), m: en(METIDA, [27, 27], [1, -0.6, 0.2], [-8, 0, 0]), u: en(METIDA, [55.5, 18], [1, -0.2, 0.5], [-5, 0, 0]) },
+        inicio: 'p2',
+        rep: [['m', 0.75, 'entra'], ['u', 0.85, 'sale'], ['u', 0.35], ['m', 0.95, 'entra'], ['p2', 0.95, 'sale'], ['p2', 0.45]],
+        pasos: ['p', { sec: [['p2', 1.2, 'suave']], desde: 'p' }, 'rep', { rep: 1.95 }]
+      };
+    })();
+    /* los ochos con el brazo estirado hacia el techo: tumbado boca arriba (las rodillas dobladas: la ficha no lo dice), eleva un brazo en
+       vertical; dibuja con la mano en el aire ochos tumbados, cada vez más grandes (tres: de 7, 11 y 15 cm de medio ancho); y lo hace con
+       un brazo y luego con el otro: baja el primero, coge con la otra mano la botella pequeña que esperaba en el suelo junto a la cadera
+       («cuando le resulte fácil, sujete una botella pequeña de agua») y dibuja dos ochos con ese brazo. La cámara pasa al otro costado
+       por detrás de la cabeza (vistaB) y la estela, a la otra mano (rastroB).
+       El ocho, tumbado como lo ve él: ancho de lado a lado (x) y estrecho de la cabeza a los pies (z); el brazo, estirado siempre */
+    COREO['ochos-brazo-tumbado'] = (function () {
+      var pies = { suelo: [12, 62], abre: 5, polo: [0.1, 1, 0.2] }, suelo = { pel: [0, 11.5, 20], giro: [0, -90, 0], p: pies }, h = resolver(suelo).i.hom;
+      var L = D.brazo + D.antebrazo - 0.6, N = 12, P = {}, ladoB = {}, enB = [], k;
+      /* el brazo que descansa, tendido junto al cuerpo, con la mano de plano en el suelo */
+      var TENDIDO = { a: [h[0] + 6.5, ALTO_MUN, h[2] + 49], polo: [1, 0.1, 0.35] }, ABIERTA = { tipo: 'suelta', palma: [-1, 0, 0] };
+      var CODO_O = [1, 0.1, 0.35];                    /* el codo, hacia fuera: el mismo lado tendido, a medio camino y arriba (si no, al bajar el brazo daba un bandazo) */
+      var alto = function (dx, dz) { return { a: [h[0] + dx, h[1] + Math.sqrt(L * L - dx * dx - dz * dz), h[2] + dz], polo: CODO_O }; };
+      var MEDIO = { a: [h[0] + 4, h[1] + 34, h[2] + 37], polo: CODO_O };
+      /* el brazo izquierdo en «bi» con la mano «mi»; el derecho, tendido junto al cuerpo. Y lo mismo, del otro lado */
+      var izq = function (bi, mi) { return sobre(suelo, { bi: bi, mi: mi, bd: reflejo(TENDIDO), md: reflejo(EN_SUELO) }); };
+      /* el otro brazo, con la botella: de pie en el suelo, algo más allá de la mano derecha; el puño la coge por donde se coge (a 6,2 cm del suelo) */
+      var BOT = [-(h[0] + 13), 0, h[2] + 50];
+      var ocho = function (pre, A, mano, otro, n) {
+        var tr = [], i;
+        for (i = 1; i <= N; i++) {
+          var t = i * 2 * Math.PI / N, nom = i === N ? n : pre + A + '_' + i, Q = izq(alto(A * Math.sin(t), A * 0.5 * Math.sin(2 * t)), mano);
+          if (i < N) P[nom] = otro ? refleja(Q) : Q;
+          tr.push([nom, 0.22, 'lineal']);
+        }
+        return tr;
+      };
+      P.s = izq(TENDIDO, EN_SUELO); P.u = izq(alto(0, 0), ABIERTA); P.sv = P.s; P.sm = izq(MEDIO, ABIERTA); P.smv = P.sm;
+      var ochos1 = ocho('o', 7, ABIERTA, false, 'u').concat(ocho('o', 11, ABIERTA, false, 'u'), ocho('o', 15, ABIERTA, false, 'u'));
+      P.g = refleja(conAgarre(izq(TENDIDO, PALMA_DENTRO), [-BOT[0], 6.24, BOT[2]], CODO_O, 'bi')); P.gp = P.g;
+      /* antes de cogerla, la mano se levanta del suelo y se pone de canto, a un palmo de ella (gh): de plano a cerrada sin pasar por hundir los dedos */
+      P.gh = refleja(conAgarre(izq(TENDIDO, ABIERTA), [-BOT[0] - 1, 11, BOT[2] - 9], CODO_O, 'bi'));
+      P.u2 = refleja(izq(alto(0, 0), PALMA_DENTRO)); P.sm2 = refleja(izq(MEDIO, PALMA_DENTRO));
+      var ochos2 = ocho('p', 11, PALMA_DENTRO, true, 'u2').concat(ocho('p', 15, PALMA_DENTRO, true, 'u2'));
+      for (k in P) if (k === 'u2' || k.charAt(0) === 'p') { ladoB[k] = 1; enB.push(k); }
+      /* la cámara cambia de costado mientras baja un brazo, coge la botella y sube el otro: cada postura, por el tiempo en que se mueve (3,3 s) */
+      ladoB.smv = 0.182; ladoB.sv = 0.364; ladoB.gh = 0.485; ladoB.g = 0.606; ladoB.gp = 0.606; ladoB.sm2 = 0.803;
+      return {
+        vista: [[104, 32], [152, 36]], vistaB: [[256, 32], [208, 36]], ladoB: ladoB, encuadraB: ['u2', 'p15_3', 'p15_9'],
+        rastro: 'mi', rastroB: 'md', clavos: T2B,
+        material: [['botellas', { forma: 'pequena', lado: 'd', reposo: { d: BOT }, reposoEn: Object.keys(P).filter(function (n) { return n !== 'gp' && n !== 'u2' && n !== 'sm2' && n.charAt(0) !== 'p'; }) }]],
+        posturas: P, inicio: 'u', encuadra: ['s', 'u', 'o15_3', 'o15_9'],
+        pasos: [{ sec: [['sm', 0.8, 'entra'], ['u', 0.8, 'sale']], desde: 's' }, { sec: ochos1, desde: 'u', dura: 8.3 },
+                { sec: [['smv', 0.6, 'entra'], ['sv', 0.6, 'sale'], ['gh', 0.4, 'suave'], ['g', 0.4, 'suave'], ['gp', 0.15], ['sm2', 0.65, 'entra'], ['u2', 0.65, 'sale']].concat(ochos2), desde: 'u', dura: 9.1 }]
+      };
+    })();
+    /* ── los rotadores ── */
+    /* la rotación externa, tumbado de lado, con botella y toalla: de lado (sobre el derecho, de cara a la cámara), con el codo de arriba
+       doblado en ángulo recto y pegado al costado; pone una toalla entre el codo y el costado (la coge del suelo, la deja sobre el costado,
+       que al estar de lado mira hacia arriba, y apoya el codo encima) y coge en esa mano una botella pequeña, que esperaba tumbada en el
+       suelo; gira el brazo hacia arriba y hacia fuera sin despegar el codo, aguanta un momento arriba y baja despacio.
+       Y después, del otro lado (Jerome: «de un lado y después del otro», lo diga o no la ficha): se incorpora empujando con la mano de
+       abajo y se sienta, de cara a la cámara; con la mano libre pasa la toalla al otro costado; se pasa la botella por delante (t); y se
+       tumba sobre el otro lado, con la cabeza hacia donde tenía los pies: sigue de cara a la cámara, que no cambia de sitio en la vista de
+       entrada (el espejo es el plano de su cadera). Los brazos van dichos en el tórax: valen igual tumbado que sentado */
+    COREO['rotacion-externa-botella-toalla'] = (function () {
+      var HACIA0 = unidad([2, -27, 2]), HACIA1 = unidad([4.5, -27, 2]);                      /* del hombro al codo: pegado al costado, y sobre la toalla */
+      var ALMOHADA = { bd: { a: [-(D.hombroX - 1), D.hombroY + 42, 9], en: 'torax', polo: [-0.2, -0.3, 1] }, md: { tipo: 'abierta', prono: 90 } };
+      var TUMBADO = pieSobreSuelo(sobre({ pel: [0, 21.5, 0], giro: [-90, 0, -84], cab: [0, 0, -14], p: { e: 30, z: 0, c: 44 }, t: { tob: 8 } }, ALMOHADA), 'd');
+      /* sentado en el suelo, con las piernas tendidas delante (las rodillas, apenas dobladas; los talones, en el suelo): con las rodillas en
+         alto, los muslos quedarían donde van el antebrazo y la botella. Se escribe mirando a +Z, como todo, y se gira de cara a la cámara
+         (deCara): así lo que va dicho una vez para los dos lados queda igual a un lado que al otro */
+      var XS = 6, SENTADO = { pel: [0, 11.5, 0], giro: [0, 4, 0], p: { a: [10, 9.6, 77.6], polo: [0, 1, 0.2] }, t: { punta: [0, 0.966, 0.26], arriba: [0, 0.26, -0.966] } };
+      var deCara = function (Q) { return rotada(Q, -90, null, [XS, 0]); };
+      /* el brazo izquierdo con el codo en su sitio y el antebrazo a «g» grados (0, al frente; +, hacia fuera: hacia arriba, si está de lado);
+         con «sube», la muñeca esos centímetros por encima del codo */
+      var brazo = function (hacia, g, lado, sube) {
+        var c = mas([D.hombroX, D.hombroY, 0], por(hacia, D.brazo)), sn = Math.sin(g * RAD), cs = Math.cos(g * RAD), r = { a: [c[0] + D.antebrazo * sn, c[1] + (sube || 0), c[2] + D.antebrazo * cs], en: 'torax', polo: hacia };
+        return lado === 'd' ? reflejo(r) : r;
+      };
+      /* la mano que lleva la botella: a lo largo del tronco (el tapón, hacia la cabeza) y la palma girando con el antebrazo */
+      var mano = function (Q, g, lado) {
+        var Bt = resolver(Q).Bt, sn = Math.sin(g * RAD), cs = Math.cos(g * RAD), sg = lado === 'd' ? -1 : 1;
+        return { tipo: 'puno', barra: aplicar(Bt, [0, 1, 0]), palma: aplicar(Bt, [-cs * sg, 0, sn]) };
+      };
+      var con = function (Q, hacia, g, mi) { return sobre(Q, { bi: brazo(hacia, g), mi: mi || mano(Q, g) }); };
+      /* dónde esperan la toalla y la botella, delante de él: la toalla, ante el vientre; la botella, tumbada en el suelo ante el pecho, a lo
+         largo de él y con el tapón hacia la cabeza, que es como la va a llevar (BOT: el centro de su fondo; mide 3,1 cm de radio). De pie
+         no podía cogerla sin que diera un cuarto de vuelta de golpe al despegar del suelo: tumbado de lado, el antebrazo le llega desde arriba */
+      var SUELO_T = [-25, 1.75, -22], BOT = [-26, 3.1, -35], EJE_BOT = [0, 0, -1], COGE_BOT = 6.24, MED = [11, 3.5, 15];
+      /* la toalla en un costado (k: 'i' | 'd') de la postura Q, como la pone el material (a ALTO_T cm de la cadera a lo largo del tronco y a
+         FUERA_T de su eje): su centro (en) y dónde va el puño que la coge por su canto de delante (canto). Las manos van a ella: ni al
+         cogerla ni al dejarla da un salto */
+      var ALTO_T = 16.9, FUERA_T = 14.7, COGE_T = 3.5;
+      var costado = function (Q, k) {
+        var E = resolver(Q), eje = unidad(menos(mezcla(E.i.hom, E.d.hom, 0.5), E.pel)), izq = unidad(sinParte(menos(E.i.hom, E.d.hom), eje));
+        var en = mas(mas(E.pel, por(eje, ALTO_T)), por(izq, (k === 'i' ? 1 : -1) * (FUERA_T + MED[1] / 2)));
+        return { en: en, canto: mas(en, por(cruz(izq, eje), MED[0] / 2 + COGE_T)) };
+      };
+      /* (de a0 a gb la mano izquierda va dicha en el mundo en todas las posturas, con su palma y el eje de su agarre: dicha en unas por el
+         giro del antebrazo y en otras por la palma, la mezcla se quedaba con lo dicho todo el tramo y la mano daba hasta media vuelta de
+         golpe (164° en un cuadro). Al coger la toalla, con el antebrazo a plomo, la palma mira hacia él: hacia abajo no puede) */
+      var a0 = manosDichas(con(TUMBADO, HACIA0, -34, SUELTA), 'mi');
+      var gt = manosDichas(conAgarre(sobre(TUMBADO, { mi: { tipo: 'puno', palma: [1, 0, 0] } }), [SUELO_T[0], 6.5, SUELO_T[2]], [0.3, 1, -0.4], 'bi'), 'mi');
+      var kt = conAgarre(sobre(TUMBADO, { mi: { tipo: 'puno', barra: [0, 0, -1], palma: [0, -1, 0] } }), mas(costado(TUMBADO, 'i').en, [0, 3 + MED[1] / 2, 0]), [1, 0.45, -0.46], 'bi');
+      var e1 = manosDichas(con(TUMBADO, HACIA1, -34, SUELTA), 'mi');
+      /* la coge desde arriba, con el codo por delante del pecho y a la altura de ella (el antebrazo, casi a plomo y atravesado a ella) y la
+         muñeca recta: el eje del puño, el de la botella, y la palma, la que le toca con ese antebrazo. El puño llega 2 cm por encima de su eje (rodeándola, sus nudillos quedarían
+         bajo el suelo): al cerrarlo, la botella sube a la mano */
+      var EN_BOT = mas(mas(BOT, por(EJE_BOT, COGE_BOT)), [0, 2, 0]), POLO_GB = [-0.5, 0.8, 0];
+      var puno = function (Q) { return { tipo: 'puno', barra: EJE_BOT, palma: unidad(cruz(resolver(Q).i.lw, EJE_BOT)) }; };
+      var gb = conAgarre(sobre(TUMBADO, { mi: mano(TUMBADO, -62) }), EN_BOT, POLO_GB, 'bi');
+      gb = conAgarre(sobre(TUMBADO, { mi: puno(gb) }), EN_BOT, POLO_GB, 'bi');
+      var a = con(TUMBADO, HACIA1, -34), b = con(TUMBADO, HACIA1, 56);
+      /* sentado: la toalla pasa de un costado al otro en la mano derecha, cogida por su canto de delante (s1: la coge; s2: la deja) */
+      /* (sentado, el brazo libre queda como el otro, con el codo junto al costado y el antebrazo al frente, algo abierto: de ahí va a por la
+         toalla sin cruzarse con nada. Y el antebrazo de la botella, algo abierto: por fuera del muslo) */
+      var LIBRE_D = { bd: brazo(HACIA0, 25, 'd'), md: SUELTA };
+      var m1 = deCara(sobre(con(SENTADO, HACIA1, 10), LIBRE_D));
+      /* (s1: el codo de la toalla se abre un palmo del costado para soltarla, mientras la otra mano llega a cogerla por delante) */
+      var HACIA_ABRE = unidad([13, -25, 2]);
+      var S1 = deCara(sobre(con(SENTADO, HACIA_ABRE, 28), { md: { tipo: 'puno', prono: 20 } })), s1 = conAgarre(S1, costado(S1, 'i').canto, [-0.4, -0.7, -0.6], 'bd');
+      var S2 = deCara(sobre(con(SENTADO, HACIA1, 10), { md: { tipo: 'puno', prono: 90 } })), s2 = conAgarre(S2, costado(S2, 'd').canto, [1, 0.5, -0.4], 'bd');
+      /* (de un costado al otro la mano rodea el vientre: derecha de un sitio al otro, la muñeca lo atravesaba 4 cm. A medio camino, el puño
+         va 16 cm por delante de él, y la toalla, que cuelga hacia el cuerpo, no lo toca) */
+      var SM = deCara(sobre(con(SENTADO, HACIA1, 10), { md: { tipo: 'puno', prono: 55 } })), cS = costado(SM, 'd').canto;
+      var sm = conAgarre(SM, [cS[0] - 16, cS[1], 0], [0.3, -0.3, -1], 'bd');
+      /* (las manos se juntan por delante del vientre algo levantadas: al ir y al volver, la botella pasa por encima del muslo) */
+      var t = deCara(sobre(SENTADO, { bi: brazo(HACIA1, -34, null, 7), mi: mano(SENTADO, -34), bd: brazo(HACIA1, -34, 'd', 7), md: reflejo(mano(SENTADO, -34)) }));
+      /* a medio incorporarse (y a medio tumbarse, su reflejo): el tronco, a 45°, y la mano de abajo, que hacía de almohada, apoyada en el suelo
+         casi donde estaba (hacia donde tenía la cabeza): es la que empuja. Las piernas, a medio barrer el suelo hacia delante, poco dobladas
+         y bajas (con las rodillas en alto se encontraban con la botella); el antebrazo de la botella, abierto hacia arriba, lejos de ellas */
+      var H0 = { pel: [3, 16.6, 0], giro: [-90, 2, -45], cab: [0, 0, -7], pi: { a: [-50, 16, 54], polo: [-0.4, 0.8, -0.45] }, pd: { a: [-50, 9, 44], polo: [-0.5, 0.7, -0.5] }, t: { tob: 8 } };
+      var h = sobre(H0, { bi: brazo(HACIA1, 35), mi: mano(H0, 35), bd: { a: [-12, ALTO_MUN, -75], polo: [-1, -0.1, 0] }, md: apoyada([-0.5, 0, -0.85]) });
+      /* (al incorporarse y al tumbarse, los tobillos y la mano que empuja van derechos de un sitio al otro: sueltos, bajaban de paso por debajo del suelo) */
+      var SUBE = ['ti', 'td', 'md'], BAJA = ['ti', 'td', 'mi'];
+      return dosLados({
+        vista: [[-90, 10], [-58, 34]], rastro: 'mi', rastroB: 'md', esfuerzo: [], aguanta: ['b', 'b2'],
+        material: [['toalla', { en: SUELO_T, med: MED, alto: ALTO_T, fuera: FUERA_T, cogeCanto: COGE_T, sigue: { gt: 'mi', kt: 'ci', e1: 'ci', gb: 'ci', gbp: 'ci', a: 'ci', b: 'ci', h: 'ci', m1: 'ci', s1: 'ed', sm: 'ed', s2: 'cd', t: 'cd', m2: 'cd', h2: 'cd', a2: 'cd', b2: 'cd' } }],
+                   ['botellas', { forma: 'pequena', lado: 'i', reposo: { i: BOT }, ejeReposo: EJE_BOT, reposoEn: ['a0', 'gt', 'kt', 'e1', 'gb'], cambia: { d: ['t', 'm2', 'h2', 'a2', 'b2'] } }]],
+        posturas: { a0: a0, gt: gt, kt: kt, e1: e1, gb: gb, gbp: gb, a: a, b: b, h: h, m1: m1, s1: s1, sm: sm, s2: s2, t: t, m2: deVuelta(m1), h2: deVuelta(h), a2: deVuelta(a), b2: deVuelta(b) },
+        inicio: 'a', encuadra: ['a0', 'b', 'gb', 'm1'],
+        pasos: ['a0',
+                { sec: [['gt', 0.9, 'suave'], ['gt', 0.15], ['kt', 0.9, 'suave'], ['kt', 0.15], ['e1', 0.7, 'suave'], ['gb', 0.8, 'suave'], ['gbp', 0.15], ['a', 0.8, 'suave']], desde: 'a0' },
+                { sec: [['b', 1.4, 'suave'], ['b', 0.6], ['a', 2.0, 'freno'], ['a', 0.3],
+                        ['h', 0.8, 'entra', SUBE], ['m1', 0.8, 'sale', SUBE], ['s1', 0.8, 'suave'], ['s1', 0.15], ['sm', 0.45, 'entra'], ['s2', 0.45, 'sale'], ['s2', 0.15], ['t', 0.8, 'suave'], ['t', 0.3], ['m2', 0.7, 'suave'], ['h2', 0.8, 'entra', BAJA], ['a2', 0.8, 'sale', BAJA], ['a2', 0.2],
+                        ['b2', 1.4, 'suave'], ['b2', 0.6], ['a2', 2.0, 'freno']], desde: 'a', dura: 15.9 }]
+      }, 'a', 'a2');
+    })();
   })();
-    return {"press-hombros-barra-sentado": "d66b94946187", "press-hombros-mancuernas": "38003bb6c4eb", "press-hombro-mancuerna-un-brazo": "2775529078f5", "press-arnold": "30a9a896a67a", "press-hombros-inclinado-mancuernas": "5a2942f116c9", "press-hombros-rotacion": "1fe650641685", "push-press": "9c23439d230d", "elevaciones-laterales-sentado": "a522e4675689", "elevacion-frontal-barra": "d13a016dcf7a", "elevacion-lateral-polea": "d9768e4b90df", "apertura-inversa-polea-un-brazo": "7c1dd69f0b58", "rotacion-externa-polea": "82e2462542b8", "pajaro-polea-inclinado": "80de90e40db8", "elevacion-frontal-polea": "b01ed4163239", "pajaros-mancuernas": "377c97f4ed0b", "pajaros-tumbado-banco": "2e8a120c3539", "pajaro-tumbado-un-brazo": "5e522017d6c4", "remo-deltoides-posterior-mancuernas": "512a375699fa", "remo-deltoides-posterior-barra": "92d511ee56d3", "aperturas-inversas-polea": "94ad20265333", "pajaros-polea-sentado": "11ad0428e77f", "rotacion-externa-mancuerna-tumbado": "9e58747504ca", "rotacion-interna-polea": "502383813ddb", "empuje-isometrico-hombro-pared": "2114f9da73fd", "flexion-pica": "d338d144be1b", "flexion-pica-pies-elevados": "89c2229d768a", "flexion-pseudoplancha": "f94d2cd5cdcd", "flexion-hindu": "2941e2517f2f", "pino-libre": "ceb6859fcff7", "flexion-pino-pared": "b189f45c00e7", "pino-pared": "bc5d3a16d718", "circulos-brazos": "4feceeff49aa", "estiramiento-hombro-cruzado": "5fcc791d96b7", "estiramiento-durmiente": "cd8c68cb3d9d", "apoyo-escapular-mano-adelantada": "747aa81ee095", "apoyo-escapular-plancha-hombro-abajo": "fac4b39e08dc", "deslizamiento-antebrazos-pared": "55741f7c0fb8", "extension-isometrica-hombro-pared": "4f5b2ccfeeba"};
+    return {"press-hombros-barra-sentado": "d66b94946187", "press-hombros-mancuernas": "38003bb6c4eb", "press-hombro-mancuerna-un-brazo": "2775529078f5", "press-arnold": "30a9a896a67a", "press-hombros-inclinado-mancuernas": "5a2942f116c9", "press-hombros-rotacion": "1fe650641685", "push-press": "9c23439d230d", "elevaciones-laterales-sentado": "a522e4675689", "elevacion-frontal-barra": "d13a016dcf7a", "elevacion-lateral-polea": "d9768e4b90df", "apertura-inversa-polea-un-brazo": "7c1dd69f0b58", "rotacion-externa-polea": "82e2462542b8", "pajaro-polea-inclinado": "80de90e40db8", "elevacion-frontal-polea": "b01ed4163239", "pajaros-mancuernas": "377c97f4ed0b", "pajaros-tumbado-banco": "2e8a120c3539", "pajaro-tumbado-un-brazo": "5e522017d6c4", "remo-deltoides-posterior-mancuernas": "512a375699fa", "remo-deltoides-posterior-barra": "92d511ee56d3", "aperturas-inversas-polea": "94ad20265333", "pajaros-polea-sentado": "11ad0428e77f", "rotacion-externa-mancuerna-tumbado": "9e58747504ca", "rotacion-interna-polea": "502383813ddb", "empuje-isometrico-hombro-pared": "2114f9da73fd", "flexion-pica": "d338d144be1b", "flexion-pica-pies-elevados": "89c2229d768a", "flexion-pseudoplancha": "f94d2cd5cdcd", "flexion-hindu": "2941e2517f2f", "pino-libre": "ceb6859fcff7", "flexion-pino-pared": "b189f45c00e7", "pino-pared": "bc5d3a16d718", "circulos-brazos": "4feceeff49aa", "estiramiento-hombro-cruzado": "5fcc791d96b7", "estiramiento-durmiente": "cd8c68cb3d9d", "apoyo-escapular-mano-adelantada": "747aa81ee095", "apoyo-escapular-plancha-hombro-abajo": "fac4b39e08dc", "deslizamiento-antebrazos-pared": "55741f7c0fb8", "extension-isometrica-hombro-pared": "4f5b2ccfeeba", "pajaros-de-pie-botellas": "6986e3a625f9", "pajaros-sentado-banco-parque-botellas": "0fc476a1ace0", "elevacion-frontal-botellas": "0cffaae8575d", "elevacion-frontal-sentado-botellas": "529fde087a0c", "elevacion-lateral-codos-doblados-botellas": "bd6d42f321dd", "elevaciones-laterales-botellas": "94a3fa970ec0", "elevacion-lateral-sentado-silla-botellas": "3f110adf7ad2", "elevaciones-laterales-sentado-banco-parque": "729a82a673dd", "press-hombros-botellas": "d27fc29106b6", "press-hombros-sentado-banco-parque-botellas": "ebfb9c3c79af", "press-hombros-rotacion-botellas": "e91b037581df", "press-hombro-una-mano-botella": "4b368870d98d", "press-dos-manos-bolsa-garrafa": "7f47163bbfdc", "ochos-brazo-tumbado": "a0de4e731e3c", "rotacion-externa-botella-toalla": "9d88a1a972f6"};
   });
 })();

@@ -507,7 +507,7 @@
         bi: { a: [3, 5, 16.5], en: 'torax', polo: [0.25, -1, 0.4] }, bd: { a: [-10, 3, 16], en: 'torax', polo: [-0.5, -1, 0.3] }, p: { e: 54, z: 0, c: 96 } };
       var vs = { pel: [0, 11.5, 0], giro: [0, -90, 0], p: { suelo: [11, 45], abre: 4, polo: [0.1, 1, 0.2] }, t: T8, b: { a: [8, 5, 14.5], en: 'torax', polo: [0.8, -0.7, -0.5] }, m: { tipo: 'plana', prono: 70 } };
       return {
-        vista: [[-40, 18], [-78, 16]], rastro: 'ri', esfuerzo: [0, 1], clavos: T2,
+        vista: [[-40, 18], [-78, 16]], rastro: 'ri', rastroB: 'rd', esfuerzo: [0, 1], clavos: T2,
         material: [['banda', { lazos: [{ en: 'muslos' }] }]],
         posturas: { a: a, b: b, a2: refleja(a), b2: refleja(b), vq: vq, vas: vas, vsa: vsa, vs: vs, vq2: refleja(vq) }, inicio: 'a', encuadra: ['a', 'b', 'a2', 'vs'],
         rep: [['b', 1.3, 'suave'], ['b', 0.5], ['a', 1.7, 'freno'], ['a', 0.4]],

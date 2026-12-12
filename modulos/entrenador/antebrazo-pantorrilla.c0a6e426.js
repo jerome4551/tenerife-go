@@ -1206,7 +1206,7 @@
        taburete se aleja de la mesa, o sea que gira hacia la cámara y se le ve siempre de frente. Desde el lado de la mesa (como estuvo al
        principio), la media vuelta se veía de espaldas y con la mesa por delante: «de espaldas no se verá correctamente» (Jerome) */
     function enMesa(J, pasos, extra) {
-      return dosLados(une({ vista: [[-52, 20], [-18, 34]], rastro: 'mi', clavos: T2, material: J.material, posturas: J.P, inicio: 's', encuadra: ['s', 'n'], pasos: pasos }, extra || {}), 't', 't2', { por: -90 });
+      return dosLados(une({ vista: [[-52, 20], [-18, 34]], rastro: 'mi', rastroB: 'md', clavos: T2, material: J.material, posturas: J.P, inicio: 's', encuadra: ['s', 'n'], pasos: pasos }, extra || {}), 't', 't2', { por: -90 });
     }
     /* el curl de muñeca: la palma hacia arriba y una botella pequeña en la mano; deja bajar la mano despacio hacia el suelo; y dobla la
        muñeca para subirla de nuevo, con el antebrazo quieto sobre la mesa */

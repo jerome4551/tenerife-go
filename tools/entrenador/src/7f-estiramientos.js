@@ -736,7 +736,7 @@
       /* el último paso enseña el cambio de lado: vuelve al centro, cambia de pierna y gira hacia el otro lado. (Como repetición no se
          vería: el paso dura lo que se tarda en leerlo, 4,4 s, y el cambio llegaría después) */
       return {
-        vista: [[60, 12], [-64, 16]], rastro: 'mi', clavos: K4,
+        vista: [[60, 12], [-64, 16]], rastro: 'mi', rastroB: 'md', clavos: K4,
         posturas: P, inicio: 'a', encuadra: ['a', 'u', 'u2', 'pl'],
         pasos: ['a', { sec: [['m', 0.4, 'entra', KDm], ['u', 1.3, 'sale', KDm]], desde: 'a' },
                 { sec: [['u', 0.5, null, KDm], ['m', 0.9, 'entra', KDm], ['a', 0.4, 'sale', KDm], ['s00', 0.2, 'entra', K4], ['s0', 0.16, 'lineal', K4], ['s1', 0.32, 'lineal', K4], ['s2', 0.34, 'lineal', K4], ['pl', 0.34, 'sale', K4],

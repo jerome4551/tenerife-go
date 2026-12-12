@@ -719,7 +719,7 @@
       var e30 = 30 * RAD, f75 = 75 * RAD;
       var d1 = estirado(D0, [hd[0] + 57 * Math.cos(e30) * Math.sin(f75), hd[1] + 57 * Math.sin(e30), hd[2] + 57 * Math.cos(e30) * Math.cos(f75)], 'bi', 2.5, [0.3, -1, 0.2]);
       return dosLados({
-        vista: [60, 118], rastro: 'mi', esfuerzo: [2], clavos: T2, material: [['botellas', { lado: 'i', cambia: { d: ['t', 'd2', 'a2', 'b2'] } }]],
+        vista: [60, 118], rastro: 'mi', rastroB: 'md', esfuerzo: [2], clavos: T2, material: [['botellas', { lado: 'i', cambia: { d: ['t', 'd2', 'a2', 'b2'] } }]],
         posturas: { e: colgando(E0, 25.5, 2), a0: a0, a: a, b: b, d1: d1, t: t, d2: refleja(d1), a2: refleja(a), b2: refleja(b) },
         inicio: 'a', encuadra: ['a0', 'e'],
         rep: [['b', 2.0, 'freno'], ['b', 0.4], ['a', 1.4, 'empuje'], ['a', 0.4]],
@@ -746,7 +746,7 @@
       var M = { pel: [0, PIE - 2, 6], pd: pies.pd, pi: { a: [10.5, 13, -8], polo: [0.1, 0, 1] }, ti: PLANO, m: AL_CUERPO }, hm = resolver(M).i.hom;
       var em = conAgarre(conAgarre(M, [17, hm[1] - 40, hm[2] + 24], [1, -0.6, -0.3], 'bi'), [-17, hm[1] - 40, hm[2] + 24], [-1, -0.6, -0.3], 'bd');
       return dosLados({
-        vista: [78, 118], rastro: 'mi', clavos: T2, aguanta: ['b', 'b2'], material: [['botellas', { lado: 'i', cambia: { d: ['t', 'em2', 'e2', 's2', 'a2', 'b2'] } }]],
+        vista: [78, 118], rastro: 'mi', rastroB: 'md', clavos: T2, aguanta: ['b', 'b2'], material: [['botellas', { lado: 'i', cambia: { d: ['t', 'em2', 'e2', 's2', 'a2', 'b2'] } }]],
         posturas: { e: e, s: estirado(P, [22, h[1] - 60, h[2] + 2], 'bi', 0.3, [1, 0.2, -0.6]), a: K.a, b: K.b, em: em, t: t,
                     em2: refleja(em), e2: refleja(e), s2: refleja(estirado(P, [22, h[1] - 60, h[2] + 2], 'bi', 0.3, [1, 0.2, -0.6])), a2: refleja(K.a), b2: refleja(K.b) },
         inicio: 'a', encuadra: ['e', 'b'],

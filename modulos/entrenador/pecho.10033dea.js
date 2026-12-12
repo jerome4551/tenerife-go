@@ -1,4 +1,4 @@
-/* modulos/entrenador/pecho.<huella>.js — Jérôme, el entrenador: las coreografías de «pecho» (38 ejercicios).
+/* modulos/entrenador/pecho.<huella>.js — Jérôme, el entrenador: las coreografías de «pecho» (41 ejercicios).
    Lo pide modulos/entrenador.js al abrir la ficha de uno de ellos (TG_ENTRENADOR.pedir); solo, no hace nada.
    <huella> son los 8 primeros caracteres del sha256 de este fichero: si cambia una coma, cambia el nombre, y cada
    motor pide los suyos. Recibe del motor lo que usa de él (N) y le devuelve las huellas de los pasos de sus fichas.
@@ -97,6 +97,7 @@
         pasos: ['b', { sec: [['a', 1.3, 'empuje']], desde: 'b' }, 'rep']
       };
     })();
+    var Y_CODO_SUELO = 4.8;                 /* tumbado en el suelo, a esa altura queda el codo cuando la parte de atrás del brazo lo toca */
     /* en el suelo: se sienta, se tumba, y los brazos bajan hasta que su parte de atrás toca el suelo */
     COREO['press-suelo-mancuernas'] = (function () {
       var pies = { suelo: [12, 62], abre: 5, polo: [0.1, 1, 0.2] }, suelo = { pel: [0, 11.5, 20], giro: [0, -90, 0], p: pies };
@@ -110,6 +111,26 @@
         inicio: 'b', encuadra: ['s'],
         rep: [['a', 1.2, 'empuje'], ['a', 0.3], ['b', 1.7, 'freno'], ['b', 0.45]],
         pasos: [{ sec: [['s', 0.9], ['b', 2.0, 'suave']], desde: 's' }, 'b', 'rep']
+      };
+    })();
+    /* (bloque 23) lo mismo con botellas: se tumba boca arriba con una en cada mano (las rodillas dobladas, como en su gemelo: su ficha
+       no lo dice); «con los codos justo por debajo de los hombros, sin abrirlos hacia los lados»: los brazos, pegados al cuerpo, con el
+       codo en el suelo junto al costado y el antebrazo a plomo; empuja hacia arriba y vuelve a bajar. Con los codos así las palmas se
+       miran: la botella va a lo largo del cuerpo, con el tapón hacia la cabeza */
+    COREO['press-suelo-botellas'] = (function () {
+      var pies = { suelo: [12, 62], abre: 5, polo: [0.1, 1, 0.2] }, CARA = { tipo: 'puno', barra: [0, 0, 1], palma: [-1, 0, 0] };
+      var suelo = { pel: [0, 11.5, 20], giro: [0, -90, 0], p: pies, m: CARA }, h = resolver(suelo).i.hom;
+      var C = [h[0] + 6, Y_CODO_SUELO, h[2] + Math.sqrt(D.brazo * D.brazo - 36 - (h[1] - Y_CODO_SUELO) * (h[1] - Y_CODO_SUELO))];
+      return {
+        vista: [[78, 26], [140, 32]], rastro: 'manos', esfuerzo: [0], clavos: ['ti', 'td'], material: [['botellas']],
+        posturas: {
+          s: { pel: [0, 11.5, 20], giro: [0, -6, 0], p: pies, b: { a: [19, 6, 13], en: 'pelvis', polo: [1, 0.2, -0.6] }, m: CARA },
+          b: sobre(suelo, { b: { a: [C[0], C[1] + D.antebrazo, C[2]], polo: menos(C, h) } }),
+          a: sobre(suelo, { b: { a: [h[0] + 2, h[1] + 49.8, h[2] + 4], polo: [0.3, -0.5, 1] } })
+        },
+        inicio: 'b', encuadra: ['s'],
+        rep: [['a', 1.2, 'empuje'], ['a', 0.3], ['b', 1.7, 'freno'], ['b', 0.45]],
+        pasos: [{ sec: [['s', 0.9], ['b', 2.0, 'suave']], desde: 's' }, 'rep', { rep: 1.5 }]
       };
     })();
 
@@ -150,6 +171,44 @@
     COREO['aperturas-mancuernas'] = aperturas(0);
     COREO['aperturas-inclinadas-mancuernas'] = aperturas(45, { vista: [52, 15], picado: 14 });
     COREO['aperturas-declinadas-mancuernas'] = aperturas(-15, { vista: [140, [100, 14]], picado: 20, base: { p: { suelo: [22, 52], abre: 10, polo: [0.4, 1, 0.3] } } });
+
+    /* ── (bloque 23) en el banco del parque, con botellas ── «Túmbese boca arriba a lo largo de un banco del parque plano, sin respaldo,
+       con los pies bien apoyados en el suelo»: el banco (150 de largo, 40 de fondo y 44 de alto), de delante atrás; él, tumbado como en
+       el de gimnasio, con las piernas colgando de su extremo (acaba 13 cm antes de los pies) */
+    var BANCO_PARQUE_LARGO = ['banco_parque', { en: [0, -20], rumbo: 90 }], H_BAJOS = { hom: [-1.5, -2] };       /* «los hombros hacia abajo y atrás» */
+    /* el brazo, dicho desde el hombro de la postura (dx hacia fuera, dy hacia arriba, dz hacia los pies): baja con él cuando lo baja */
+    function desdeSuHombro(Q, d, polo) { var q = resolver(Q).i.hom; return sobre(Q, { b: { a: [q[0] + d[0], q[1] + d[1], q[2] + d[2]], polo: polo || [1, -1, 0.2] } }); }
+    /* las aperturas: tumbado, con las botellas junto al pecho; lleva los hombros hacia abajo y atrás y las sube con los brazos estirados,
+       separadas a la anchura de los hombros; dobla un poco los codos y las baja despacio y a la vez en un arco amplio, hasta la altura de
+       los hombros; y las sube despacio por el mismo arco. Las palmas, enfrentadas (la ficha no lo dice: como en su gemelo) */
+    COREO['aperturas-banco-parque-botellas'] = (function () {
+      var arriba = function (c) { return { e: 90, z: 0, g: 90, c: c }; }, abierto = { e: 90, z: 86, g: 90, c: 16 };
+      var junto = { b: brazo(0, [8, 5, 9], [0.6, -1, 0.3]), m: NEUTRO };
+      return {
+        vista: [30, 0], picado: 32, rastro: 'manos', esfuerzo: [2], clavos: ['ti', 'td'], material: [BANCO_PARQUE_LARGO, ['botellas']],
+        posturas: {
+          r: tumbado(0, junto), r2: tumbado(0, sobre(junto, H_BAJOS)),
+          a: tumbado(0, sobre(H_BAJOS, { b: arriba(3), m: NEUTRO })), a2: tumbado(0, sobre(H_BAJOS, { b: arriba(16), m: NEUTRO })),
+          b: tumbado(0, sobre(H_BAJOS, { b: abierto, m: NEUTRO }))
+        },
+        inicio: 'a2', encuadra: ['r'],
+        rep: bajaSube('b', 'a2', [1.9, 0.3, 1.5, 0.45]),
+        pasos: ['r', { sec: [['r2', 0.7, 'suave'], ['a', 1.4, 'suave']], desde: 'r' }, { sec: [['a2', 0.7, 'suave'], ['b', 1.9, 'freno']], desde: 'a' }, { rep: 2.2 }]
+      };
+    })();
+    /* el press: tumbado, con las botellas arriba (el paso 3 empieza bajándolas); lleva los hombros hacia abajo y atrás; las baja despacio
+       y a la vez hacia la mitad del pecho y las empuja con suavidad hasta estirar los codos. Las palmas, hacia los pies, como en su
+       gemelo: la botella queda atravesada, con el fondo hacia dentro (alReves), para que los tapones no se toquen arriba */
+    COREO['press-banca-banco-parque-botellas'] = (function () {
+      var P0 = tumbado(0, { m: HACIA_PIES }), P = sobre(P0, H_BAJOS), ARRIBA_P = [1.5, 50.4, 3];
+      return {
+        vista: [30, 0], picado: 32, rastro: 'manos', esfuerzo: [2], clavos: ['ti', 'td'], material: [BANCO_PARQUE_LARGO, ['botellas', { alReves: true }]],
+        posturas: { a: desdeSuHombro(P0, ARRIBA_P), a2: desdeSuHombro(P, ARRIBA_P), b: desdeSuHombro(P, [10, 6, 9]) },
+        inicio: 'a2',
+        rep: [['b', 1.9, 'freno'], ['b', 0.3], ['a2', 1.4, 'suave'], ['a2', 0.45]],
+        pasos: ['a', { sec: [['a2', 1.0, 'suave']], desde: 'a' }, 'rep']
+      };
+    })();
     /* a una mano: la libre se sujeta al banco; empieza abierto y sube en arco al centro del pecho */
     COREO['apertura-mancuerna-un-brazo'] = (function () {
       var sujeta = { a: [-17.5, 43, 16], polo: [-1, -0.4, -0.6] }, mano = { tipo: 'puno', prono: 0 };
@@ -545,6 +604,6 @@
     [['estiramiento-pecho-pared', 'v0', 'v3']].forEach(function (q) { COREO[q[0]] = dosLados(COREO[q[0]], q[1], q[2], q[3]); });
 
   })();
-    return {"press-banca-mancuernas": "ea7e2428539f", "press-inclinado-mancuernas": "ec72ffef0e80", "press-inclinado-mancuernas-agarre-neutro": "60d10b66214b", "press-declinado-mancuernas": "45c9428d0f5a", "press-mancuerna-un-brazo": "66bd8ec609e1", "press-mancuernas-juntas": "f091713b4a71", "press-suelo-mancuernas": "6dfbda271d6b", "press-inclinado-barra": "55155a5da1b0", "press-declinado-barra": "f979c8c00d1e", "aperturas-mancuernas": "280ac673880f", "aperturas-inclinadas-mancuernas": "424fe64cf9dd", "aperturas-declinadas-mancuernas": "61480bf7b82e", "apertura-mancuerna-un-brazo": "07aab169f9f8", "pullover-mancuerna": "f95f5139fb5b", "pullover-barra-brazos-flexionados": "438b948a4041", "cruce-poleas": "bf3634bd668f", "cruce-poleas-bajo-alto": "b5881a421586", "cruce-poleas-alto-bajo": "31e1daaddc42", "press-pecho-polea-un-brazo": "f98b97747751", "aperturas-polea-banco-plano": "9b499a8c4931", "aperturas-polea-banco-inclinado": "90b53f929484", "aperturas-polea-sentado": "f38143f27693", "flexion-pared": "4fc6b2c075b4", "flexion-inclinada": "0d583fcb2245", "flexion-declinada": "9b633bee29db", "flexion-rodillas": "e04101fe4fe8", "flexion-abierta": "5ef35ab79883", "flexion-manos-escalonadas": "3d73f42d667e", "flexion-arquero": "552ca8b5da70", "flexion-explosiva": "dacd796e5eec", "flexion-deficit": "c09f9f22c1f2", "fondos-paralelas": "f581ec3ed8d1", "estiramiento-pecho-sentado": "9036a173b2a4", "estiramiento-pecho-marco-puerta": "608bc0ca7dd6", "estiramiento-pecho-pared": "1e80b89c616c", "flexion-despegue-manos": "a58981776f33", "flexion-una-pierna": "1a0aa82d92ee", "flexion-en-t-ocho-tiempos": "bdc4d6f46f09"};
+    return {"press-banca-mancuernas": "ea7e2428539f", "press-inclinado-mancuernas": "ec72ffef0e80", "press-inclinado-mancuernas-agarre-neutro": "60d10b66214b", "press-declinado-mancuernas": "45c9428d0f5a", "press-mancuerna-un-brazo": "66bd8ec609e1", "press-mancuernas-juntas": "f091713b4a71", "press-suelo-mancuernas": "6dfbda271d6b", "press-suelo-botellas": "a5f843f97f83", "press-inclinado-barra": "55155a5da1b0", "press-declinado-barra": "f979c8c00d1e", "aperturas-mancuernas": "280ac673880f", "aperturas-inclinadas-mancuernas": "424fe64cf9dd", "aperturas-declinadas-mancuernas": "61480bf7b82e", "aperturas-banco-parque-botellas": "f54cf64a27c1", "press-banca-banco-parque-botellas": "31f3399b9518", "apertura-mancuerna-un-brazo": "07aab169f9f8", "pullover-mancuerna": "f95f5139fb5b", "pullover-barra-brazos-flexionados": "438b948a4041", "cruce-poleas": "bf3634bd668f", "cruce-poleas-bajo-alto": "b5881a421586", "cruce-poleas-alto-bajo": "31e1daaddc42", "press-pecho-polea-un-brazo": "f98b97747751", "aperturas-polea-banco-plano": "9b499a8c4931", "aperturas-polea-banco-inclinado": "90b53f929484", "aperturas-polea-sentado": "f38143f27693", "flexion-pared": "4fc6b2c075b4", "flexion-inclinada": "0d583fcb2245", "flexion-declinada": "9b633bee29db", "flexion-rodillas": "e04101fe4fe8", "flexion-abierta": "5ef35ab79883", "flexion-manos-escalonadas": "3d73f42d667e", "flexion-arquero": "552ca8b5da70", "flexion-explosiva": "dacd796e5eec", "flexion-deficit": "c09f9f22c1f2", "fondos-paralelas": "f581ec3ed8d1", "estiramiento-pecho-sentado": "9036a173b2a4", "estiramiento-pecho-marco-puerta": "608bc0ca7dd6", "estiramiento-pecho-pared": "1e80b89c616c", "flexion-despegue-manos": "a58981776f33", "flexion-una-pierna": "1a0aa82d92ee", "flexion-en-t-ocho-tiempos": "bdc4d6f46f09"};
   });
 })();

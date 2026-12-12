@@ -849,7 +849,7 @@
       var T0 = S(inc, { m: AL_CENTRO }), yT = Math.max(o.cuelga ? 34 : 30, hP[1] - 54), zT = hP[2] + 6, K4 = ['mi', 'md', 'ti', 'td'];
       var t = conAgarre(conAgarre(T0, [4.5, yT, zT], [1, 0.1, -0.5], 'bi'), [-4.5, yT, zT], [-1, 0.1, -0.5], 'bd');
       return dosLados({
-        vista: o.vista || [-28, 44], rastro: 'mi', esfuerzo: [0], aguanta: ['b2'], clavos: ['ti', 'td'],
+        vista: o.vista || [-28, 44], rastro: 'mi', rastroB: 'md', esfuerzo: [0], aguanta: ['b2'], clavos: ['ti', 'td'],
         material: [o.asiento, ['botellas', { forma: o.forma, lado: 'i', alReves: !o.cuelga, cambia: { d: ['t', 'a2', 'b2'] } }]],
         posturas: { s: con(estirado(P0, [3, h0[1] - 100, h0[2] + 34], 'bi', 0.5, [1, 0.2, -0.4])), a: a, b: b, t: t, a2: refleja(a), b2: refleja(b) },
         inicio: 'a', encuadra: ['s'],

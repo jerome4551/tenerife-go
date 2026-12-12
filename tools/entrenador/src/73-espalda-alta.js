@@ -574,4 +574,79 @@
         pasos: ['a', { sec: [['b', 1.8, 'suave'], ['b', 0.5], ['c', 1.9, 'suave']], desde: 'a' }, { sec: [['c', 1.2], ['a', 1.8, 'suave']], desde: 'c' }]
       };
     })();
+    /* ══════════ (bloque 23) con botellas, latas o garrafas: el peso que hay en casa ══════════
+       Lo que cada ficha dice, con lo que lleva en la mano (50-material.js, botellas). Donde no dice hacia dónde miran las palmas, van
+       hacia dentro: la botella queda de delante atrás, junto al muslo */
+    var T2C = ['ti', 'td'], CADERA_B = { p: { suelo: [10.5, 0], abre: 7 } };                 /* «con los pies a la anchura de la cadera» */
+    var CARA_B = { tipo: 'puno', barra: [0, 0, 1], palma: [-1, 0, 0] }, A_LOS_LADOS_B = { e: 6, z: 90, g: 90, c: 3 };       /* los brazos a los lados, algo abiertos: la botella no roza el muslo (ni el asiento) */
+    var SILLA_SIN_APOYO = ['silla', { en: [0, -2], sesgo: -20 }];                            /* la silla de casa: sentado en su mitad de delante, sin tocar el respaldo */
+    /* las dos manos, juntas ante el vientre, una frente a otra (a 9 cm): la botella pasa de una a otra */
+    function manosJuntas(Q, baja, ade) { var q = resolver(Q).i.hom; return conAgarre(conAgarre(Q, [4.5, q[1] - baja, q[2] + ade], [0.9, -1, 0], 'bi'), [-4.5, q[1] - baja, q[2] + ade], [-0.9, -1, 0], 'bd'); }
+
+    /* en el plano de la escápula: de pie, con los pies a la anchura de la cadera, los brazos estirados y las botellas apoyadas en los
+       muslos (por delante: las palmas, hacia ellos, y la botella, atravesada, con el fondo hacia dentro); empuja el suelo con los pies, la
+       cadera recta y la espalda erguida (no se mueve nada); y sube los dos brazos hasta la altura de los hombros, abiertos unos 45 grados
+       por delante del cuerpo, y los baja despacio. La ficha no pide girar las manos: suben como están, con las palmas hacia abajo */
+    COREO['elevacion-plano-escapular-botellas'] = (function () {
+      var ATRAS = { tipo: 'puno', barra: [1, 0, 0], palma: [0, 0, -1] }, ABAJO_45 = { tipo: 'puno', barra: [0.707, 0, -0.707], palma: [0, -1, 0] };
+      var P = sobre(CADERA_B, { m: ATRAS }), h = resolver(P).i.hom;
+      return {
+        vista: [30, -54], rastro: 'mi', esfuerzo: [0], clavos: T2C, material: [['botellas', { alReves: true }]],
+        posturas: { a: estirado(P, [13.5, h[1] - 57.5, h[2] + 12.5], 'b', 0.3, [1, 0.2, -0.6]), b: sobre(CADERA_B, { b: { e: 88, z: 45, g: 0, c: 3 }, m: ABAJO_45 }) },
+        rep: [['b', 2.0, 'suave'], ['b', 0.4], ['a', 2.3, 'freno'], ['a', 0.5]],
+        pasos: ['a', 'a', 'rep']
+      };
+    })();
+    /* los encogimientos: erguido, con una botella en cada mano, junta los omóplatos; sube los hombros hacia arriba y hacia atrás; aguanta
+       un momento arriba y los baja despacio. De pie, y sentado en una silla sin brazos (los brazos cuelgan por fuera del asiento) */
+    function encogimientosBotellas(base, material, vista) {
+      var a = sobre(base, { b: A_LOS_LADOS_B, m: CARA_B });
+      return {
+        vista: vista, rastro: 'hi', esfuerzo: [0, 1], clavos: T2C, material: material,
+        posturas: { a: a, a2: sobre(a, { hom: [0, -2.5] }), b: sobre(a, { hom: [5.6, -3.4] }) },
+        inicio: 'a2',
+        rep: [['b', 1.0, 'empuje'], ['b', 0.8], ['a2', 1.8, 'freno'], ['a2', 0.4]],
+        pasos: [{ sec: [['a2', 0.9, 'suave']], desde: 'a' }, 'rep', { rep: 1.0 }]
+      };
+    }
+    COREO['encogimientos-botellas'] = encogimientosBotellas({ p: { suelo: [12, 0], abre: 7 } }, [['botellas']], [0, 62]);
+    COREO['encogimientos-sentado-silla-botellas'] = encogimientosBotellas(sentadoAlBorde(0), [SILLA_SIN_APOYO, ['botellas']], [-10, 58]);
+    /* el remo al mentón: con los brazos a los lados y una botella (o una lata) en cada mano, dobla los codos hacia los lados (hacia arriba y
+       hacia fuera) y sube las manos; y vuelve a bajarlas junto al cuerpo. Arriba las palmas miran hacia él: la botella queda atravesada
+       ante el pecho, con el fondo hacia dentro (alReves) para que los tapones no se junten. Sube por delante de la cadera (m), no a
+       través de ella, y la palma gira repartida por el camino (dicha en el mundo en las tres posturas: sin dudas ni giros de golpe).
+       o: { x, baja, ade: dónde acaba el puño (a «x» del centro, «baja» cm por debajo del hombro y «ade» por delante); medio: lo mismo, a
+       media subida; vista, material } */
+    function remoMenton(base, o) {
+      var DENTRO_B = { tipo: 'puno', palma: [-1, 0, 0] }, MEDIO_B = { tipo: 'puno', palma: [-0.78, -0.2, -0.6] }, HACIA_EL_B = { tipo: 'puno', palma: [-0.25, -0.4, -0.88] };
+      var h = resolver(base).i.hom, q = o.medio;
+      return {
+        vista: o.vista, rastro: 'mi', esfuerzo: [0, 1], clavos: T2C, material: o.material,
+        posturas: {
+          a: sobre(base, { b: A_LOS_LADOS_B, m: DENTRO_B }),
+          m: conAgarre(sobre(base, { m: MEDIO_B }), [q[0], h[1] - q[1], h[2] + q[2]], [1, 0.05, -0.45]),
+          b: conAgarre(sobre(base, { m: HACIA_EL_B }), [o.x, h[1] - o.baja, h[2] + o.ade], [1, 0.3, -0.15])
+        },
+        rep: [['m', 0.65, 'entra'], ['b', 0.8, 'sale'], ['b', 0.35], ['m', 0.85, 'entra'], ['a', 1.0, 'sale'], ['a', 0.45]],
+        pasos: ['a', 'rep', { rep: 1.8 }]
+      };
+    }
+    /* de pie, con los pies a la anchura de la cadera: las botellas, hasta la altura del pecho */
+    COREO['remo-menton-pie-botellas'] = remoMenton(CADERA_B, { x: 17, baja: 14, ade: 12, medio: [23.5, 37, 10], vista: [24, 78], material: [['botellas', { alReves: true }]] });
+    /* sentado en una silla, sin apoyarse en el respaldo, con una lata en cada mano: las manos, justo por debajo de los hombros */
+    COREO['remo-menton-sentado-silla-latas'] = remoMenton(sentadoAlBorde(0), { x: 19, baja: 12, ade: 7, medio: [24.5, 36, 6], vista: [-26, 60], material: [SILLA_SIN_APOYO, ['botellas', { forma: 'lata' }]] });
+    /* el estiramiento lateral del cuello: de pie, con una botella en una mano (el brazo, colgando: su peso baja ese hombro); lleva la
+       cabeza hacia el hombro contrario; mantiene, y cambia de lado: se pasa la botella a la otra mano por delante (t) e inclina la cabeza
+       hacia el otro hombro. De frente, como su gemelo sin botella: los dos lados se ven igual sin mover la cámara */
+    COREO['estiramiento-cuello-botella'] = (function () {
+      var DENTRO = { tipo: 'puno', palma: [-1, 0, 0] }, P = sobre(CADERA_B, { m: DENTRO });
+      var a = sobre(P, { b: A_LOS_LADOS_B, md: SUELTA }), b = sobre(a, { cab: [0, 0, -30], hom: { i: [-1.6, 0], d: [0, 0] } });
+      return {
+        vista: [8, -40], isometrico: 'b', aguanta: ['b', 'b2'], clavos: T2C, material: [['botellas', { lado: 'i', cambia: { d: ['t', 'a2', 'b2'] } }]],
+        posturas: { a: a, b: b, t: manosJuntas(P, 24, 25), a2: refleja(a), b2: refleja(b) },
+        inicio: 'a',
+        pasos: ['a', { sec: [['b', 2.0, 'suave']], desde: 'a' },
+                { sec: [['b', 2.4], ['a', 0.9, 'suave'], ['t', 1.0, 'suave'], ['t', 0.3], ['a2', 1.0, 'suave'], ['b2', 1.6, 'suave'], ['b2', 2.6]], desde: 'b', dura: 10.2 }]
+      };
+    })();
   })();

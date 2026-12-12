@@ -199,14 +199,22 @@ posturas del segundo lado que tienen que caber en su juego, como `encuadra` en e
 «seguidos» de los de `vista` (de −12 a −168 se va por −90, no por +90: por donde él da la cara mientras gira). Y `aguanta:
 ['bB']`: las posturas que una secuencia mantiene (un tramo de esa postura a ella misma) enseñando el esfuerzo, como la
 `isometrico` cuando el paso entero es mantener; hace falta para el segundo lado, que se mantiene dentro de una secuencia.
-`auditar_entrenador.js` comprueba las cuatro claves.
+`auditar_entrenador.js` comprueba las cuatro claves. Y `rastroB: 'md'` (nota 129): el punto que deja estela en el segundo lado,
+cuando el que trabaja ya no es el de `rastro` (lo que se hace con un brazo y después con el otro); la estela pasa a él cuando la
+cámara está ya más cerca del segundo juego de vistas que del primero, y empieza de nuevo. **La cámara cambia de lado a paso
+constante** (nota 129): el peso de cada postura va por el tiempo de los tramos en que algo se mueve (las pausas no cuentan) y,
+dentro de cada tramo, por su tiempo y no por su curva. En `dosLados`, `o.por` puede ser uno por vista (`por: [0, 180]`: la de
+entrada, de perfil, pasa por delante de él; la de «Girar», que lo ve por detrás, por detrás, que es su camino corto).
 
 **Los que van y vuelven por un camino** (nota 84; Jerome: «Sí, cambia la cámara»). Quien recorre un tramo, da media vuelta, vuelve
 y da otra media vuelta para repetir lleva ese mismo segundo juego de vistas, y se lo pone `idaYVuelta(co, [de1, a1], [de2, a2], o)`
 (`70-coreografias.js`): de `de1` a `a1` es la primera media vuelta (la cámara pasa al segundo juego repartida por el tiempo de esos
 tramos), de `a1` a `de2` la vuelta, y de `de2` a `a2` la segunda media vuelta (la cámara deshace el camino). Las busca en la repetición
 y en cada secuencia; sin la segunda pareja, el vídeo acaba donde volvió. Para quien gira poco a poco, con muchas posturas (las
-carreras que salen de un estilo), `o.porRumbo`: cada postura es del segundo lado en la medida en que su pecho ha girado. **Las dos
+carreras que salen de un estilo), `o.porRumbo`: cada postura es del segundo lado en la medida en que su pecho ha girado. Y
+`o.reparte` (nota 129), para quien da la media vuelta en menos de un segundo: la cámara empieza a cambiar de lado unos tramos antes
+y acaba unos tramos después (`reparte: [4, 2]`, o un par por media vuelta: `[[4, 2], [3, 1]]`; con `porRumbo`, en segundos:
+`reparte: 0.45`). Los tramos de espera que coja tienen que llegar a una postura con otro nombre (un alias de la misma). **Las dos
 medias vueltas se dan de cara al lado por el que pasa la cámara**: la cámara va de una vista a su reflejo por el camino corto y
 vuelve por el mismo, así que la segunda media vuelta **deshace** la primera (si él siguiera girando hacia el mismo lado, en la
 segunda se le vería la espalda). `pruebas/camara.js video <ids>` lo mide, en el vídeo y en una vuelta entera de la repetición.
@@ -1096,6 +1104,94 @@ Sin vídeos nuevos (siguen 768): lo que Jerome decidió el 30-11 al ver las nota
   «Extensiones de tríceps dale la vuelta»): 58° o 60°, y la de detrás (112° o 118°), de segunda. Las tres con mancuerna, la de la
   barra, la de la polea baja a un brazo y la de la banda. El cuerpo hace lo mismo cuadro a cuadro.
 
+### Lo que salió en la nota 129 (12 de diciembre de 2026)
+
+**La cámara giraba deprisa** (Jerome, sobre el desplazamiento lateral con media vuelta y la carioca: «Verifícalo y arreglarlo»).
+
+- **Medido en el reproductor de verdad**, cuadro a cuadro (`camara_en_el_reproductor.py`, herramientas de la nota), en los 44 vídeos
+  que tenían entonces un segundo juego de vistas: catorce barrían a más de 125° por segundo. Lo peor, con «Girar»: el desplazamiento
+  lateral, 343°/s; la carioca, 327; el skipping de potencia, 236. Ahora, ninguno pasa de 120.
+- **La cámara arrancaba y frenaba con cada giro del cuerpo**: el peso de cada postura iba por la curva de su tramo. Va por el
+  tiempo (`60-director.js`), siempre: barre lo mismo en el mismo tiempo, a paso constante, y las puntas (hasta el doble del paso
+  medio) desaparecen. En `dosLados`, además, las pausas de dentro del cambio (las manos juntas, al pasarse la botella) ya no
+  cuentan: la cámara no puede avanzar en ellas, y lo que no avanzaba lo corría en el tramo siguiente (hasta 151°/s).
+- **Quien da la media vuelta en medio segundo** (el desplazamiento, la carioca, el patinador, el skipping): 180° de cámara no caben
+  ahí despacio. `idaYVuelta(…, { reparte: [4, 2] })` empieza el cambio unos tramos antes y lo acaba unos después: la cámara sale
+  cuando él aún va de lado y llega cuando ya vuelve. En la carrera de espaldas, que gira poco a poco, `reparte: 0.45` (segundos).
+  Los dos de `ladoB` escrito a mano (`paso-cruzado-lateral` y `plancha-lateral-pared`), repartidos igual; en el primero, la pared
+  (que solo se pinta desde su cara) ya se ve cuando las manos la tocan.
+  Sus dos posturas de `encuadraB` (los extremos del recorrido con las manos en la pared), que con el reparto son de paso, van
+  además con otro nombre y del segundo lado del todo (`q2e` y `q9e`): `encuadraB` solo admite esas, y el encuadre no cambia.
+- **El cuerpo hace lo mismo**: en los 768 vídeos de antes el esqueleto sale idéntico cuadro a cuadro (`videos_iguales.js`).
+  `pruebas/camara.js video`: en la vista de entrada, los segundos a más de 100° del frente bajan de 10,1 a 9,6 entre todos;
+  `press-pallof-banda-rodillas` pasa de 0,6 a 0,7 s (la cámara tarda una décima más en llegar).
+- **`pruebas/camara.js` sin argumentos** (la cuenta rápida, por posturas) mide ya las posturas de paso desde donde la cámara las
+  ve al llegar a ellas: entre los dos juegos de vistas, tanto como diga su `ladoB`. Las medía desde el primer lado, y con el cambio
+  de lado repartido daba por vistos de espaldas a los cuatro del reparto (22 vídeos donde eran 18). Con la cuenta nueva, 17 en
+  `main` y 17 ahora, los mismos: tampoco sale ya la carrera de espaldas, a la que la cámara no ve de espaldas en ningún cuadro
+  (`camara.js video`, que es la medida buena: el vídeo entero, con el Director de verdad).
+- **El encuadre** es el mismo, número a número, en 39 de los 44; en los cinco del reparto (el desplazamiento, la carioca, el
+  patinador, el skipping y la carrera de espaldas) Jérôme sale algo más pequeño: lo más, un 5 % en el desplazamiento lateral con
+  «Girar»; en los otros, menos de un 3 %. Las posturas de junto a la media vuelta, que ahora son de paso, se encuadran con el primer
+  lado (`encuadrar`, en `60-director.js`, solo da al segundo las que lo son del todo). `herramientas/vistas.js` lo compara.
+- **La estela, en la mano que trabaja** (`rastroB`): en lo que se hace con un brazo o una pierna y después con el otro, la estela
+  se quedaba en el primero, que en el segundo lado ya no se mueve. La llevan los siete de un brazo del bloque 23 y doce de antes
+  (los dos curl concentrados, la extensión de tríceps a una mano, la patada, los cuatro de muñeca en la mesa, la recogida de
+  pierna tumbado de lado, las dos almejas y la zancada del corredor con rotación). Los que en el segundo lado solo se dan la
+  vuelta (la abducción y la aducción tumbado de lado, el libro abierto) no la necesitan.
+
+**El bloque 23** (31 vídeos: hombros, espalda y pecho «con botellas o garrafas»; 799 de 958). Cada uno va junto a su gemelo:
+3 en `71`, 7 en `72`, 6 en `73` y 15 en `74`.
+
+- **Los cuatro remos a una mano, apoyado en algo** (la pared, la mesa, el banco del parque, la silla), **de un brazo y después del
+  otro** (Jerome): tira de un lado; se endereza y se pasa la botella por delante, a la vista; cambia el apoyo y tira del otro,
+  que es el primero en un espejo. La vista de entrada, de perfil, cambia de costado por delante de él; «Girar»,
+  que le ve la espalda (es un remo), por detrás (`por: [0, 180]`: 90° en vez de 270). La mano que va a la pared lleva una postura
+  de paso tendida hacia ella y va clavada a su camino (suelta, la atravesaba 2,5 cm); la cámara llega al otro costado antes que
+  la mano: cuando toca la pared, la pared ya se ve. En la silla, la rodilla sube al asiento por encima de su canto (una postura
+  con la rodilla en alto) y su pie no se hunde al despegar del suelo (la punta hacia abajo y el tobillo clavado a su camino).
+- **En el banco del parque, una garrafa pequeña**: con la mano en el asiento (44 cm) y el cuerpo en diagonal, la de cinco litros
+  colgando no cabe entre el puño y el suelo. La ficha dice «una garrafa de plástico con asa», sin tamaño. Espera en el suelo
+  (`reposo`) hasta que la coge, en el paso 2; al cambiar de lado se la pasa por delante, como en los otros tres.
+- **En el press de suelo los codos no se hunden**: con el brazo en el suelo el codo va a 4,8 cm (`Y_CODO_SUELO`); y van
+  pegados al cuerpo («sin abrirlos hacia los lados», dice la ficha), los antebrazos a plomo y
+  las palmas enfrentadas.
+- **El press sobre la cabeza con la garrafa a dos manos**: la garrafa, de pie entre las dos palmas (`entreManos`), sube por
+  delante de la cara y queda sobre la cabeza sin tocar el tupé. Con las manos escritas como apoyadas (`palma` y `dedos`) la
+  auditoría las medía contra el suelo: van sueltas, con la palma dicha en el mundo.
+- **Una mano no puede cambiar de manera de decirse entre dos posturas** (de `barra` a `prono`, de decir la palma a no decirla):
+  la mezcla se queda con lo dicho y elige de qué lado queda la palma cuadro a cuadro, y en algún cuadro cambia de lado: la mano
+  giraba de golpe (hasta 176° en un cuadro, que el freno reparte en ocho). Al hacerlos salió en los dos remos al mentón y en la
+  elevación con los codos doblados (158°): van con la palma dicha en el mundo en todas las posturas, y con una postura de paso
+  donde la botella pasaba por la cadera. Y con `herramientas/freno.js`, al auditar, en ocho más. Arreglados los cinco de 90° o
+  más: en el remo con la rodilla en la silla, en el press a una mano y en la rotación externa, las manos de las posturas de
+  paso dichas en el mundo tal como salen (`manosDichas`, en `72` y `74`: su palma y el eje de su agarre); en el remo de la
+  pared, la mano que cuelga dice ya su palma; y **en el press con rotación, de un lado al otro pasa por el centro**:
+  de un tirón la botella gira 100°, y la mezcla, que toma la barra por el lado corto (vale para una mancuerna, que es igual por
+  sus dos puntas), le daba media vuelta. Quedan cuatro con un cuadro de 22° a 43° (el press de suelo y los remos de la pared, la
+  mesa y el banco, al soltar y al coger el apoyo): es lo que la auditoría deja pasar dentro de una repetición (45°).
+- **La mano va siempre en la línea del antebrazo**: `barra` y `palma` solo dicen cuánto gira sobre él. Una botella de pie en el
+  suelo no se puede coger tumbado de lado sin que dé un cuarto de vuelta al despegar (el antebrazo le llega desde arriba): en
+  la rotación externa espera **tumbada** (`ejeReposo`), a lo largo del cuerpo y con el tapón hacia la cabeza, como la va a llevar;
+  el puño llega 2 cm por encima de su eje (rodeándola, los nudillos quedarían bajo el suelo) y, al cerrarlo, la botella sube a
+  la mano. `herramientas/botella_salto.js` mide lo que se mueve y lo que gira cada botella de un cuadro al siguiente.
+- **La rotación externa tumbado de lado, con la toalla**: la coge del suelo, la deja sobre el costado (que mira hacia arriba) y
+  apoya el codo encima; coge la botella, que esperaba tumbada ante el pecho. Para el otro lado se incorpora empujando con la mano de abajo, se
+  sienta de cara a la cámara, saca la toalla de un costado y la pone en el otro cogida por su canto, se pasa la botella y se
+  tumba sobre el otro lado con la cabeza hacia donde tenía los pies (el espejo es el plano de su cadera: sigue de cara a la
+  cámara). Al incorporarse y al tumbarse, los tobillos y la mano que empuja van clavados a su camino: sueltos, bajaban de paso
+  por debajo del suelo. La toalla (`sigue`) no da saltos: las manos van a donde está (`sitio(E)`); de un costado al otro, la mano
+  rodea el vientre (derecha, la muñeca lo atravesaba 4 cm: lo vio `herramientas/brazo_tronco.js`, que no es un control).
+- **Los ochos con el brazo, tumbado**: las posturas salen de una lemniscata en tres tamaños; el segundo brazo los hace con una
+  botella pequeña que esperaba en el suelo. Las manos que descansan en el suelo van de plano (sueltas, quedaban 6 cm por debajo).
+- **Sentado, las botellas no caben por dentro**: en los pájaros en el banco del parque los brazos cuelgan por fuera de las piernas,
+  algo abiertos, y las rodillas van a la anchura de la cadera; en las elevaciones laterales en el banco, a los lados de la
+  cadera, por encima del asiento.
+- **Lo que no mide la auditoría y se midió aparte** (herramientas de la nota, fuera del repositorio): cada botella contra cada
+  pieza del cuerpo, contra la otra y contra el suelo, cuadro a cuadro (`botella_cuerpo.js`: los 61 vídeos con botellas); si una
+  botella o la toalla dan saltos (`botella_salto.js`, `toalla_salto.js`); si un brazo se mete en el tronco (`brazo_tronco.js`);
+  qué miembro trabaja en cada lado (`rastro_lado.js`); y la cámara, en el reproductor.
+
 ## El material (`50-material.js`)
 
 `barra` (con discos; `z: true`, la barra Z; `una: 'i'`, la lleva una mano por el centro; `almohadilla: true`, con un rulo de goma
@@ -1110,8 +1206,10 @@ espera, monta abierta sobre el asa, y se enrolla cuando la mano que llega a ella
 a plomo de su asa: en un curl), `banco`, `predicador` (el banco Scott), `soporte` (el de la barra), `barra_dominadas`,
 `paralelas`, `escalon` (con `madera: true`, un cajón), `esterilla`, `pared`, `polea`, `landmine` (la barra T), `toalla` (algo blando: doblada o,
 con `rollo: [largo, radio]`, enrollada: un rulo tumbado, con su contorno y una franja de color cerca de cada punta, porque sobre la arena
-una toalla clara apenas se ve; doblada, con `franjas: true` lleva dos franjas de color, una cerca de cada canto, y con `bajo: 'talones'`
-va con los pies, deslizándose por el suelo: el curl de isquios deslizando los talones), `toallas` (una toalla cogida a lo largo, que hace de correa), `banda` (la banda elástica: tiras y lazos), `poste` (un poste de hierro clavado en la arena: donde se ata la banda) y `maquina` (cualquier máquina, y el multipower: se dice por piezas).
+una toalla clara apenas se ve; doblada, con `franjas: true` lleva dos franjas de color, una cerca de cada canto, con `bajo: 'talones'`
+va con los pies, deslizándose por el suelo: el curl de isquios deslizando los talones; y con `sigue: { postura: 'mi' | 'md' | 'ci' | 'cd' | 'ei' | 'ed' }`
+(bloque 23) va, en los tramos que salen de esa postura, en una mano (tendida bajo el puño), sobre un costado (entre el codo y las costillas) o en una mano cogida
+por su canto de delante: `sitio(E)` dice dónde está), `toallas` (una toalla cogida a lo largo, que hace de correa), `banda` (la banda elástica: tiras y lazos), `poste` (un poste de hierro clavado en la arena: donde se ata la banda) y `maquina` (cualquier máquina, y el multipower: se dice por piezas).
 
 - `esterilla`: `en: [x, z]`, `rumbo` y `med: [ancho, grueso, largo]` (62 × 1,6 × 180 si no se dice). Descansa en el suelo sea
   cual sea su grueso: **un cojín** es una esterilla de 48 × 5 × 30 bajo la rodilla.
@@ -1252,8 +1350,10 @@ El material del bloque 18:
   `mancuernas`: **en la lista tienen que estar todas las posturas de las que sale un tramo con la otra mano, también las de
   paso**; si falta una, en ese tramo vuelve a la primera mano de golpe); `dos: true`, una sola entre las dos manos (a lo largo
   de los pulgares, o de `ejeDos`); con `entrePalmas: true`, atravesada, con una palma en su fondo y otra en su tapón; con
-  `tumbada: true`, la garrafa tumbada sobre las dos palmas; `bolsa: true`, dentro de una bolsa que cuelga del puño (la bolsa mira
-  siempre a la cámara); `reposo: { i: [x, y, z], d }`, dónde espera su base, de pie.
+  `tumbada: true`, la garrafa tumbada sobre las dos palmas; con `entreManos: true` (bloque 23), la garrafa de pie entre las dos
+  palmas, una a cada lado de su cuerpo (el press sobre la cabeza a dos manos); `bolsa: true`, dentro de una bolsa que cuelga del puño (la bolsa mira
+  siempre a la cámara); `reposo: { i: [x, y, z], d }`, dónde espera su base, de pie (o tumbada a lo largo de `ejeReposo`, bloque 23:
+  el punto es entonces el centro de su fondo, a su radio del suelo).
 - `mesa` (bloque 22): una mesa de casa, de madera. `{ en: [x, z] (el centro del tablero), rumbo, alto (73), ancho (90, a lo largo
   de x), fondo (46) }`. El tablero lleva su fondo en lo más lejano de él (lo que descansa encima se pinta después) y **las patas
   y el faldón van siempre antes que él** (la cámara mira desde arriba: si no, el faldón se veía a través del tablero).
