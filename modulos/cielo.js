@@ -689,6 +689,7 @@
     "cieloMapaCrepusculo": {"es": "Crepúsculo: solo se ven las estrellas más brillantes y los planetas.", "en": "Twilight: only the brightest stars and planets show.", "fr": "Crépuscule : seules les étoiles les plus brillantes et les planètes sont visibles.", "de": "Dämmerung: Nur die hellsten Sterne und die Planeten sind zu sehen.", "it": "Crepuscolo: si vedono solo le stelle più luminose e i pianeti.", "nl": "Schemering: alleen de helderste sterren en de planeten zijn te zien.", "zh": "暮光时分：只能看到最亮的恒星和行星。", "zht": "暮光時分：只能看到最亮的恆星和行星。", "bg": "Здрач: виждат се само най-ярките звезди и планетите.", "pl": "Zmierzch: widać tylko najjaśniejsze gwiazdy i planety.", "ro": "Crepuscul: se văd doar cele mai strălucitoare stele și planetele."},
     "cieloBajoHorizonte": {"es": "Bajo el horizonte en este momento", "en": "Below the horizon right now", "fr": "Sous l’horizon en ce moment", "de": "Gerade unter dem Horizont", "it": "Sotto l’orizzonte in questo momento", "nl": "Op dit moment onder de horizon", "zh": "此刻在地平线以下", "zht": "此刻在地平線以下", "bg": "В момента е под хоризонта", "pl": "W tej chwili pod horyzontem", "ro": "Sub orizont în acest moment"},
     "cieloAvisoSol": {"es": "Nunca mire el Sol con prismáticos ni telescopio sin un filtro solar homologado: daña la vista al instante.", "en": "Never look at the Sun through binoculars or a telescope without a certified solar filter: it damages your eyes instantly.", "fr": "Ne regardez jamais le Soleil avec des jumelles ou un télescope sans filtre solaire certifié : il abîme les yeux instantanément.", "de": "Schauen Sie nie ohne zertifizierten Sonnenfilter mit Fernglas oder Teleskop in die Sonne: Das schädigt die Augen sofort.", "it": "Non guardi mai il Sole con binocolo o telescopio senza un filtro solare certificato: danneggia la vista all’istante.", "nl": "Kijk nooit door een verrekijker of telescoop naar de zon zonder gecertificeerd zonnefilter: dat beschadigt uw ogen meteen.", "zh": "切勿在没有合格太阳滤镜的情况下用双筒或天文望远镜看太阳：会立刻伤害眼睛。", "zht": "切勿在沒有合格太陽濾鏡的情況下用雙筒或天文望遠鏡看太陽：會立刻傷害眼睛。", "bg": "Никога не гледайте Слънцето с бинокъл или телескоп без сертифициран слънчев филтър: уврежда очите мигновено.", "pl": "Nigdy nie patrzeć na Słońce przez lornetkę ani teleskop bez certyfikowanego filtra słonecznego: natychmiast uszkadza wzrok.", "ro": "Nu priviți niciodată Soarele prin binoclu sau telescop fără un filtru solar omologat: vă afectează vederea pe loc."},
+    "cieloAvisoSolFlecha": {"es": "No mire el Sol directamente: la flecha es para encontrarlo, no para mirarlo.", "en": "Don’t look straight at the Sun: the arrow is for finding it, not for looking at it.", "fr": "Ne regardez pas le Soleil en face : la flèche sert à le trouver, pas à le regarder.", "de": "Schauen Sie nicht direkt in die Sonne: Der Pfeil ist zum Finden da, nicht zum Hineinschauen.", "it": "Non guardi il Sole direttamente: la freccia serve a trovarlo, non a guardarlo.", "nl": "Kijk niet recht in de zon: de pijl is om de zon te vinden, niet om erin te kijken.", "zh": "请勿直视太阳：箭头是用来找到它的，不是用来看它的。", "zht": "請勿直視太陽：箭頭是用來找到它的，不是用來看它的。", "bg": "Не гледайте директно към Слънцето: стрелката е, за да го намерите, а не за да го гледате.", "pl": "Nie patrzeć bezpośrednio na Słońce: strzałka służy do jego odnalezienia, a nie do patrzenia na nie.", "ro": "Nu priviți direct Soarele: săgeata vă ajută să-l găsiți, nu să vă uitați la el."},
     /* «Donde observar»: por que, sitios, consejos, equipo, fuentes y creditos.
        Fuentes de cada dato:
          · IAC, folleto del Observatorio del Teide: 2.390 m; los alisios dan un
@@ -4197,9 +4198,11 @@
     else if (sel.planeta === 'Sun') solSinMirar(12000);
     pintarObjetivo(false);
   }
-  /* La flecha lleva al Sol (🔍 «Sol», «Guiame»): el aviso de no mirarlo, como en su ficha y en la comprobacion
-     de la brujula, y otra vez al centrarlo. La ayuda de los sensores no lo tapa (nota 130). */
-  function solSinMirar(ms) { if (!VI) return; VI.ayudaDada = true; avisar(T('AvisoSol'), ms); }
+  /* La flecha lleva al Sol (🔍 «Sol», «Guiame»): el aviso de no mirarlo, al ponerlo y otra vez al centrarlo. La
+     ayuda de los sensores no lo tapa (nota 130). Es el suyo (nota 135): con la flecha se mira a simple vista, y el de
+     su ficha (AvisoSol), que siguen llevando la ficha, los consejos y la comprobacion de la brujula, habla de
+     prismaticos y telescopio. */
+  function solSinMirar(ms) { if (!VI) return; VI.ayudaDada = true; avisar(T('AvisoSolFlecha'), ms); }
   function pintarObjetivo(cerca) {
     var o = VI.obj, s = VI.V.objetivo;
     o.textContent = '';

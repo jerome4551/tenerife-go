@@ -180,8 +180,8 @@
  *      la lluvia ni el paso de satelite); el teclado en las filas de «Esta
  *      noche» y del catalogo; la carta con «▶» al volver a la app; la pantalla
  *      encendida en «Apunte al cielo» al volver; el aviso del Sol como
- *      objetivo; y la ficha de la Luna y la del Sol con otra noche elegida en
- *      el panel.
+ *      objetivo (el de la flecha, nota 135); y la ficha de la Luna y la del Sol
+ *      con otra noche elegida en el panel.
  *
  * Sale con 1 si algo falla.
  */
@@ -1119,6 +1119,14 @@ titulo('17a. la lectura linea por linea (nota 130): una sola regla para lo que p
   ok(/document\.addEventListener\('visibilitychange', alVolverMapa\)/.test(modulo) && /\(!VI\.lock \|\| VI\.lock\.released\)/.test(cuerpo('despierto')) &&
      /proximasFases\(fecha\)/.test(cuerpo('datosCuerpo')) && /nocheDe\(fecha\)/.test(cuerpo('datosCuerpo')),
      'la carta vuelve a correr al volver a la app, la vista pide otra vez la pantalla encendida, y la ficha de la Luna y la del Sol van con su instante');
+  /* nota 135: el aviso del Sol de la flecha es el suyo, en los once idiomas, y distinto del de la ficha; lo usa la
+     flecha (solSinMirar) y solo ella, y la ficha, los consejos y la comprobacion de la brujula siguen con AvisoSol */
+  const avF = CIELO_UI.cieloAvisoSolFlecha || {}, avS = CIELO_UI.cieloAvisoSol || {};
+  const malAv = IDI.filter(l => typeof avF[l] !== 'string' || avF[l].trim().length < 20 || avF[l] === avS[l]);
+  ok(!malAv.length && /avisar\(T\('AvisoSolFlecha'\), ms\)/.test(cuerpo('solSinMirar')) && (modulo.match(/T\('AvisoSolFlecha'\)/g) || []).length === 1 &&
+     (modulo.match(/T\('AvisoSol'\)/g) || []).length === 3,
+     'el aviso del Sol de la flecha, el suyo (AvisoSolFlecha), en los ' + IDI.length + ' idiomas y distinto del de la ficha; lo pone solo la flecha, y la ficha, los consejos y la comprobacion de la brujula, el de antes',
+     malAv.join(', ') || ((modulo.match(/T\('AvisoSol'\)/g) || []).length + ' veces AvisoSol'));
 }
 
 if (!PUERTO) {
@@ -3449,7 +3457,8 @@ async function vozAlta(b) {
      · La carta con «▶»: la pagina se oculta y vuelve, y la noche sigue.
      · «Apunte al cielo»: al volver, otra vez la pantalla encendida (con un Wake
        Lock de mentira, que se suelta al ocultarse, como hace el navegador).
-     · El Sol como objetivo (🔍 «Sol» y la vista con el Sol): el aviso.
+     · El Sol como objetivo (🔍 «Sol» y la vista con el Sol): el aviso, el de la flecha (nota 135), y la ficha del
+       Sol con el suyo.
      · La ficha de la Luna y la del Sol con otra noche elegida en el panel: las
        lunas que vienen, y la puesta y la salida, del instante de la ficha. */
 async function lecturaL2(b) {
@@ -3624,11 +3633,13 @@ async function lecturaL2(b) {
     __apuntar(200, 40, Date.now()); await __espera(400);
     out.objetivo = aviso();
     TG_CIELO.cerrarVista();
+    out.ficha = (TG_CIELO.ficha({ planeta: 'Sun' }, new Date()).querySelector('.cielo-ficha-datos li') || {}).textContent || '';
     return out;
   });
-  const avisoSol = String((CIELO_UI.cieloAvisoSol || {}).es || '\u0000');
-  ok(sol.busqueda === avisoSol && sol.objetivo === avisoSol,
-     'el Sol como objetivo, de dia: con 🔍 y abriendo la vista con el, el aviso «' + avisoSol.slice(0, 40) + '…», y la ayuda de los sensores no lo tapa', JSON.stringify(sol).slice(0, 200));
+  /* nota 135: la flecha, con su aviso (AvisoSolFlecha: a simple vista); la ficha del Sol, con el suyo (AvisoSol) */
+  const avisoSol = String((CIELO_UI.cieloAvisoSolFlecha || {}).es || '\u0000'), avisoFicha = String((CIELO_UI.cieloAvisoSol || {}).es || '\u0000');
+  ok(sol.busqueda === avisoSol && sol.objetivo === avisoSol && sol.ficha === avisoFicha,
+     'el Sol como objetivo, de dia: con 🔍 y abriendo la vista con el, el aviso de la flecha «' + avisoSol.slice(0, 40) + '…», y la ayuda de los sensores no lo tapa; la ficha del Sol, el suyo («' + avisoFicha.slice(0, 30) + '…»)', JSON.stringify(sol).slice(0, 300));
   /* 7. las fichas de la Luna y del Sol con otra noche elegida */
   await p.clock.setFixedTime(new Date('2026-12-12T22:00:00Z'));
   const fichas = await p.evaluate(async () => {
