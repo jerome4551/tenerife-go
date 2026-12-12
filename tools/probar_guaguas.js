@@ -36,6 +36,10 @@
  *     (la 102 hacia el Puerto, por Chamberí), lo que tarda la guagua tramo a tramo y lo que se dibuja (sección 16);
  *   · los botones del aeropuerto, con las líneas que paran allí, como A→B (sección 16);
  *   · y el fichero de los horarios, con la huella del recorrido con el que se hizo (secciones 15 y 16).
+ * Y lo que decidió Jerome de la 128 (nota 132, 12 de diciembre de 2026: «3 preguntas (recomiendo sí a las tres, cada
+ * una en otra nota) si»):
+ *   · una línea de frecuencia no se ofrece el día que, en el horario de TITSA, no sale ninguna de sus guaguas, y la
+ *     tarjeta dice el primer día que sale (sección 17).
  *
  * QUE MIRA: eso, sección a sección, en los once idiomas donde hay texto, y que no haya errores de página.
  *
@@ -1586,6 +1590,110 @@ async function seccion(t, fn) {
     ok(kat && buena.app === h348 && buena.viajes === true && buena.vale === true && otra.viajes === false && otra.vale === false,
       'la huella del recorrido: FNV-1a de 32 bits (los valores de «a» y «foobar», como el robot); la de la app es la de sus claves (' + h348
       + '); los viajes de la 348 con la de otro recorrido no se usan', { kat, buena, otra });
+  });
+
+  /* Nota 132 (lo que decidió Jerome de la 128, la pregunta 2: «si»): el día, en las líneas de frecuencia. El robot de los
+     horarios escribe en «sin_viajes» los días de su horario completo en que una línea de frecuencia no sale; ese día no
+     se ofrece en A→B, y la tarjeta dice el primer día que sale. Con el fichero de verdad y un «sin_viajes» de la prueba
+     (el de main aún no lo trae: lo escribe el robot en su próxima vuelta), en días de dentro de sus fechas. */
+  await seccion('17. El día, en las líneas de frecuencia', async () => {
+    const H = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'datos', 'titsa-horarios.json'), 'utf8'));
+    const nDias = Math.round((Date.parse(H.hasta) - Date.parse(H.desde)) / 864e5);
+    const fecha = k => new Date(Date.parse(H.desde + 'T12:00:00Z') + k * 864e5).toISOString().slice(0, 10);
+    ok(nDias >= 3, 'datos/titsa-horarios.json cubre al menos cuatro días (del ' + H.desde + ' al ' + H.hasta + ')', nDias);
+    if (nDias < 3) return;
+    const D0 = fecha(1), D1 = fecha(2), FUERA = fecha(nDias + 1);
+    // las líneas de frecuencia, con la regla de la app (busEsDeFrecuencia) y del robot (es_frecuencia)
+    const titsa = fs.readFileSync(path.join(__dirname, '..', 'datos', 'titsa.js'), 'utf8');
+    const deFrecuencia = [...titsa.matchAll(/id:"(bus-[^"]+)"[\s\S]*?\bfrecuencia:"([^"]*)"/g)]
+      .filter(m => /(\d+(?:[.,]\d+)?)\s*h\b/i.test(m[2]) || /\d+\s*min/i.test(m[2])).map(m => m[1]);
+    // a) la 448 no sale D0 (ni FUERA, que cae fuera de las fechas del fichero: ahí no cuenta); la 473 (pasa de la medianoche:
+    //    hasta la 01:25) tampoco D0; la 105, ningún día de D0 al final
+    const desdeD0 = []; for (let k = 1; k <= nDias; k++) desdeD0.push(fecha(k));
+    const SIN = { 'bus-448': [D0, FUERA], 'bus-473': [D0], 'bus-105': desdeD0 };
+    const { ctx: cd, p: pd } = await abrir({ nombre: 'dia', conHorarios: true, horariosMas: { sin_viajes: SIN } });
+    const r = await pd.evaluate(async ([D0, D1, FUERA, H0]) => {
+      await horariosCargar();
+      const L = id => TITSA_LINES.find(l => l.id === id);
+      const en = (iso, min) => { window.fechaCanaria = () => ({ iso, dia: new Date(iso + 'T12:00:00Z').getUTCDay() }); window.horaCanaria = () => min; };
+      // sin la nota no hay busNoSaleHoy ni busProximoDiaQueSale: lo que se mira es lo que hace la app (lineaDisponibleAhora, la tarjeta)
+      const no = l => typeof busNoSaleHoy === 'function' ? busNoSaleHoy(l) : false;
+      const ver = (id, iso, min) => { en(iso, min); const l = L(id); return { no: no(l), disp: lineaDisponibleAhora(l), txt: horarioDeLinea(l) }; };
+      return {
+        l448d0: ver('bus-448', D0, 660), l448d1: ver('bus-448', D1, 660), l448fuera: ver('bus-448', FUERA, 660), l448primero: ver('bus-448', H0, 660),
+        dia1: (en(D0, 660), busDiaSemana(1)),
+        l473d1madrugada: ver('bus-473', D1, 30), l473d1tarde: ver('bus-473', D1, 120), l473d1manana: ver('bus-473', D1, 660),
+        l473d0madrugada: ver('bus-473', D0, 30), l473d0manana: ver('bus-473', D0, 660),
+        l105d0: ver('bus-105', D0, 660), l105prox: (en(D0, 660), typeof busProximoDiaQueSale === 'function' ? busProximoDiaQueSale(L('bus-105')) : undefined),
+        l102d0: ver('bus-102', D0, 660),
+      };
+    }, [D0, D1, FUERA, H.desde]);
+    const m = [];
+    if (!(r.l448d0.no && !r.l448d0.disp)) m.push('la 448, D0: no sale y no está disponible');
+    if (r.l448d0.txt !== '448 (' + r.dia1 + ' 06:40–21:30)') m.push('la 448, D0: la tarjeta dice «448 (' + r.dia1 + ' 06:40–21:30)» y dice «' + r.l448d0.txt + '»');
+    if (r.l448d1.no || !r.l448d1.disp || r.l448d1.txt !== '448 (06:40–21:30)') m.push('la 448, D1: sale, disponible, con su servicio');
+    if (r.l448fuera.no || !r.l448fuera.disp) m.push('la 448, fuera de las fechas del fichero: como antes');
+    if (r.l448primero.no || !r.l448primero.disp) m.push('la 448, el primer día del fichero (no está en sin_viajes): disponible');
+    if (!(r.l473d1madrugada.no && !r.l473d1madrugada.disp)) m.push('la 473, D1 a las 00:30: su día de servicio es D0, y ese no sale');
+    if (r.l473d1tarde.no || r.l473d1manana.no || !r.l473d1manana.disp) m.push('la 473, D1 a las 02:00 y a las 11:00: su día es D1, y sale');
+    if (r.l473d0madrugada.no || !r.l473d0madrugada.disp) m.push('la 473, D0 a las 00:30: su día de servicio es el de antes, y sale');
+    if (!(r.l473d0manana.no && !r.l473d0manana.disp)) m.push('la 473, D0 a las 11:00: no sale');
+    if (!(r.l105d0.no && r.l105prox === null && r.l105d0.txt === '105')) m.push('la 105, sin ningún día después en las fechas: solo el número');
+    if (r.l102d0.no || !r.l102d0.disp) m.push('la 102, que no está en sin_viajes: como antes');
+    ok(m.length === 0, 'una línea de frecuencia no sale el día de «sin_viajes»: la 448 el ' + D0 + ' («' + r.l448d0.txt + '»), y al día siguiente sí; '
+       + 'la 473 de madrugada, con el día de su servicio; fuera de las fechas del fichero, como antes', m.length ? m : r);
+    // b) A→B, con todas las de frecuencia sin salir el D0: de una punta a otra de la 448, ninguna de frecuencia; la
+    //    tarjeta dice la 448 con el primer día que sale, en los once idiomas; el D1, se ofrecen; «Organice su día», siempre
+    const TODAS = {}; for (const id of deFrecuencia) TODAS[id] = [D0];
+    const { ctx: ct, p: pt } = await abrir({ nombre: 'dia-todas', conHorarios: true, horariosMas: { sin_viajes: TODAS } });
+    const t = await pt.evaluate(async ([D0, D1, IDIOMAS]) => {
+      const espera = ms => new Promise(x => setTimeout(x, ms));
+      await horariosCargar();
+      const en = iso => { window.fechaCanaria = () => ({ iso, dia: new Date(iso + 'T12:00:00Z').getUTCDay() }); window.horaCanaria = () => 660; };
+      const frec = l => busEsDeFrecuencia(l);
+      const P = TITSA_LINES.find(l => l.id === 'bus-448').paradas, A = P[0], B = P[P.length - 1];
+      const usa = pl => [pl.direct && pl.direct.line, pl.transfer && pl.transfer.line1, pl.transfer && pl.transfer.line2].filter(Boolean);
+      en(D0);
+      const p0 = findBestBusPlan(paradasPorLinea(A.lat, A.lng), paradasPorLinea(B.lat, B.lng));
+      const o0 = findBestBusPlan(paradasPorLinea(A.lat, A.lng), paradasPorLinea(B.lat, B.lng), { cualquierHora: true });
+      const out = { d0: usa(p0).map(l => l.numero), fuera: (p0.fueraDeHorario || []).map(l => l.numero), organice: usa(o0).map(l => l.numero),
+                    organiceFrec: usa(o0).some(frec), d0Frec: usa(p0).some(frec), tarjetas: [] };
+      const dia1 = {};
+      for (const lg of IDIOMAS) {
+        setLang(lg); await espera(30);
+        routeOrigin = { lat: A.lat, lng: A.lng }; routeDest = { lat: B.lat, lng: B.lng };
+        await calculateBusPlan();
+        const txt = document.getElementById('route-bus-detail').textContent;
+        dia1[lg] = busDiaSemana(1);
+        out.tarjetas.push({ lg, txt, esperado: '448 (' + dia1[lg] + ' 06:40–21:30)', base: tx('busFueraHorario', { lineas: '' }).slice(0, 12) });
+      }
+      setLang('es');
+      en(D1);
+      const p1 = findBestBusPlan(paradasPorLinea(A.lat, A.lng), paradasPorLinea(B.lat, B.lng));
+      out.d1 = usa(p1).map(l => l.numero); out.d1Frec = usa(p1).some(frec);
+      return out;
+    }, [D0, D1, IDIOMAS]);
+    const malT = t.tarjetas.filter(x => x.txt.indexOf(x.esperado) < 0 || x.txt.indexOf(x.base) !== 0 || /\{[a-z]+\}/.test(x.txt));
+    ok(!t.d0Frec && t.d0.length === 0 && t.fuera.indexOf('448') >= 0 && malT.length === 0,
+      'A→B, con todas las de frecuencia sin salir el ' + D0 + ': de una punta a otra de la 448, ninguna; la tarjeta dice «'
+      + (t.tarjetas[0] || {}).esperado + '» en los once idiomas', malT.length ? malT.slice(0, 3) : t);
+    ok(t.d1Frec && t.organiceFrec, 'el día siguiente se ofrecen (' + t.d1.join('+') + '); y «Organice su día», que no tiene día, siempre (' + t.organice.join('+') + ')', t);
+    await ct.close();
+    await cd.close();
+    // c) sin «sin_viajes» (el fichero de main de hoy) o mal escrito: como antes, sin errores
+    const mira = async mas => {
+      const { ctx: cx, p: qx } = await abrir({ nombre: 'dia-sin', conHorarios: true, horariosMas: mas, horariosSin: mas ? [] : ['sin_viajes'] });
+      const v = await qx.evaluate(async D0 => {
+        await horariosCargar();
+        window.fechaCanaria = () => ({ iso: D0, dia: new Date(D0 + 'T12:00:00Z').getUTCDay() });
+        return TITSA_LINES.filter(l => typeof busNoSaleHoy === 'function' && busNoSaleHoy(l)).map(l => l.id);
+      }, D0);
+      await cx.close();
+      return v;
+    };
+    const sinCampo = await mira(null), lista = await mira({ sin_viajes: [['bus-448', D0]] }), malValor = await mira({ sin_viajes: { 'bus-448': D0 } });
+    ok(sinCampo.length === 0 && lista.length === 0 && malValor.length === 0,
+      'sin «sin_viajes», o mal escrito (una lista, o un texto en lugar de la lista de días): ninguna línea deja de ofrecerse', { sinCampo, lista, malValor });
   });
 
   ok(erroresPagina.length === 0, 'ningún error de página', erroresPagina);

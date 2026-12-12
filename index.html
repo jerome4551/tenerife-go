@@ -21769,8 +21769,13 @@ function horaCanaria() {
 
    Lo que se ve siempre es el horario, en la nota traducida de cada
    linea, y si una se descarta por hora la tarjeta lo dice. Ocultar sin
-   explicar seria peor que no filtrar. */
+   explicar seria peor que no filtrar.
+
+   Nota 132: y el dia. Una linea que hoy no sale (busNoSaleHoy, abajo) no
+   esta disponible a ninguna hora, y la tarjeta dice el primer dia que
+   sale. */
 function lineaDisponibleAhora(line) {
+  if (busNoSaleHoy(line)) return false;
   const v = line && line.servicio;
   if (!v || !v.desde || !v.hasta) return true;
   const min = function(t){
@@ -21781,6 +21786,53 @@ function lineaDisponibleAhora(line) {
   if (a === null || b === null) return true;
   const ahora = horaCanaria();
   return (a <= b) ? (ahora >= a && ahora <= b) : (ahora >= a || ahora <= b);
+}
+
+/* EL DIA, EN LAS LINEAS DE FRECUENCIA (nota 132, 12 de diciembre de 2026; Jerome, a la pregunta 2 de la nota 128: «si»).
+   La app miraba la hora de una linea de frecuencia (su servicio, arriba) y no el dia, y la ofrecia en A→B los dias que no
+   sale. En el GTFS de TITSA del 8 de diciembre de 2026 (horario completo del 8 al 21), once: la 448 y la 915, del 14 al
+   21; la 105, la 127, la 128, la 385, la 923 y la 940, los sabados, los domingos y el 8 (festivo); la 253, los domingos
+   y el 8; la 901, el 19 y el 20; y la 546, ningun dia. El robot de los horarios (tools/gtfs_horarios.py, sin_viajes)
+   escribe en datos/titsa-horarios.json, de cada linea de frecuencia, los dias de su horario completo en que no sale
+   ninguna de sus guaguas ({id: ['AAAA-MM-DD', ...]}): dentro de las fechas del fichero, ese dia no se ofrece; fuera de
+   ellas, o sin el fichero, como antes. Las de pocas salidas no van ahi: su horario ya dice que dias sale cada viaje.
+   El dia es el de servicio: en una linea que pasa de la medianoche (su servicio acaba antes de empezar: la 473 hasta
+   la 01:25, la 711N de las 22:00 a las 05:00), de madrugada y hasta que acaba, el de ayer, que es el de esas guaguas
+   en el horario de TITSA. «Organice su día», que no tiene dia, no lo mira (como las notas de los laborables, nota
+   127). */
+function busDiaDeServicio(line) {
+  const v = line && line.servicio;
+  const min = t => { const m = /^(\d{1,2}):(\d{2})$/.exec(String(t || '')); return m ? parseInt(m[1], 10) * 60 + parseInt(m[2], 10) : null; };
+  const a = v ? min(v.desde) : null, b = v ? min(v.hasta) : null;
+  return (a !== null && b !== null && a > b && horaCanaria() <= b) ? -1 : 0;
+}
+// la fecha (AAAA-MM-DD) de dentro de k dias, en Canarias (k = -1: ayer)
+function busFechaDentro(k) {
+  return new Date(Date.parse(fechaCanaria().iso + 'T12:00:00Z') + k * 86400000).toISOString().slice(0, 10);
+}
+function busSinViajesDe(line) {
+  const h = TITSA_HORARIOS, sv = h && h.sin_viajes;
+  if (!line || !sv || typeof sv !== 'object' || Array.isArray(sv)) return null;
+  const d = sv[line.id];
+  return Array.isArray(d) && d.length ? d : null;
+}
+function busNoSaleHoy(line) {
+  const d = busSinViajesDe(line);
+  if (!d) return false;
+  const iso = busFechaDentro(busDiaDeServicio(line));
+  return iso >= TITSA_HORARIOS.desde && iso <= TITSA_HORARIOS.hasta && d.indexOf(iso) !== -1;
+}
+/* De una linea que hoy no sale, el primer dia de despues, dentro de las fechas del fichero, en que sale: en dias desde
+   hoy (lo que pide busDiaSemana), o null si en esas fechas no sale ninguno. */
+function busProximoDiaQueSale(line) {
+  const d = busSinViajesDe(line);
+  if (!d) return null;
+  for (let k = busDiaDeServicio(line) + 1; k <= 62; k++) {
+    const iso = busFechaDentro(k);
+    if (iso > TITSA_HORARIOS.hasta) return null;
+    if (iso >= TITSA_HORARIOS.desde && d.indexOf(iso) === -1) return k;
+  }
+  return null;
 }
 
 /* LAS SALIDAS DE VERDAD (nota 122). Jerome, el 8 de diciembre de 2026, sobre las lineas de horario fijo: «verifica
@@ -22488,6 +22540,13 @@ function horarioDeLinea(l, tramo) {
     const horas = sp.horas.slice(0, 4).map(busHora).join(', ') + (sp.horas.length > 4 ? ', …' : '');
     const dia = sp.dia ? busDiaSemana(sp.dia) : '';
     return l.numero + ' (' + (dia ? dia + ' ' : '') + horas + ')';
+  }
+  /* Nota 132: una linea de frecuencia que hoy no sale: el primer dia que sale, con su nombre, y su servicio («448 (lunes
+     06:40–21:30)»); si en las fechas del fichero no sale ningun otro dia, solo el numero. */
+  if (busNoSaleHoy(l)) {
+    const k = busProximoDiaQueSale(l), v = l.servicio || {};
+    const que = k === null ? '' : [busDiaSemana(k), (v.desde && v.hasta) ? v.desde + '–' + v.hasta : ''].filter(Boolean).join(' ');
+    return que ? l.numero + ' (' + que + ')' : String(l.numero);
   }
   const f = String(l.frecuencia || '');
   const horas = f.match(/\b\d{1,2}:\d{2}\b/g);

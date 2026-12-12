@@ -243,6 +243,20 @@ ZIP --rehacer-no-pasa`. El planificador no ofrece subir ni bajar ahí en ese
 sentido, y de una línea cuya parada más cercana es de esas, mira también la más
 cercana por la que sí pasa (`paradasPorLinea`).
 
+Y el día (nota 132, 12 de diciembre de 2026). De una línea de frecuencia la app
+solo miraba la hora (`lineaDisponibleAhora`, con su `servicio`), y la ofrecía los
+días que no sale. El robot de los horarios escribe en `sin_viajes` de
+`datos/titsa-horarios.json`, de cada línea de frecuencia, los días de su horario
+completo en que no sale ninguna de sus guaguas: con el GTFS del 8 de diciembre de
+2026, once líneas (la 448 y la 915, del 14 al 21; la 105, la 127, la 128, la 385,
+la 923 y la 940, los sábados, los domingos y el festivo del 8; la 253, los
+domingos y el 8; la 901, el 19 y el 20; y la 546, ningún día). Dentro de las
+fechas del fichero, ese día la línea no se ofrece en A→B (`busNoSaleHoy`), y la
+tarjeta sin guagua dice el primer día que sale («448 (lunes 06:40–21:30)»); fuera
+de ellas, o sin el fichero, como antes. En las que pasan de la medianoche, de
+madrugada cuenta el día de antes, que es el de sus guaguas. «Organice su día», que
+no tiene día, no lo mira.
+
 Desde el 12 de diciembre de 2026 (nota 128), los recorridos de las 104 líneas de
 frecuencia con viajes en el horario completo son los del GTFS de TITSA, con sus
 dos sentidos: `tools/gtfs_recorridos.py ZIP --escribir` pone en una sola lista
