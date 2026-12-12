@@ -263,7 +263,10 @@ fechas del fichero, ese día la línea no se ofrece en A→B (`busNoSaleHoy`), y
 tarjeta sin guagua dice el primer día que sale («448 (lunes 06:40–21:30)»); fuera
 de ellas, o sin el fichero, como antes. En las que pasan de la medianoche, de
 madrugada cuenta el día de antes, que es el de sus guaguas. «Organice su día», que
-no tiene día, no lo mira.
+no tiene día, no lo mira. Y fuera de A→B lo dice (nota 134): en el panel de las
+guaguas, la línea sigue con su frecuencia y lleva debajo «Hoy no sale»; en el globo
+de cada parada y en «Paradas cerca», debajo de las líneas, «Hoy no sale: 448», en
+los once idiomas (`busHoyNoSale` y `busHoyNoSaleLineas`).
 
 Desde el 12 de diciembre de 2026 (nota 128), los recorridos de las 104 líneas de
 frecuencia con viajes en el horario completo son los del GTFS de TITSA, con sus

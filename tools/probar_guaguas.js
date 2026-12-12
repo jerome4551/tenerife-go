@@ -40,6 +40,9 @@
  * una en otra nota) si»):
  *   · una línea de frecuencia no se ofrece el día que, en el horario de TITSA, no sale ninguna de sus guaguas, y la
  *     tarjeta dice el primer día que sale (sección 17).
+ * Y lo que decidió Jerome de la 132 (nota 134, 12 de diciembre de 2026: «Si a las 3 pregunta !»):
+ *   · fuera de A→B, «Hoy no sale» de esa línea en el panel de las guaguas, en el globo de cada parada y en
+ *     «Paradas cerca» (sección 18).
  *
  * QUE MIRA: eso, sección a sección, en los once idiomas donde hay texto, y que no haya errores de página.
  *
@@ -1694,6 +1697,123 @@ async function seccion(t, fn) {
     const sinCampo = await mira(null), lista = await mira({ sin_viajes: [['bus-448', D0]] }), malValor = await mira({ sin_viajes: { 'bus-448': D0 } });
     ok(sinCampo.length === 0 && lista.length === 0 && malValor.length === 0,
       'sin «sin_viajes», o mal escrito (una lista, o un texto en lugar de la lista de días): ninguna línea deja de ofrecerse', { sinCampo, lista, malValor });
+  });
+
+  /* Nota 134 (lo que decidió Jerome de la 132, su pregunta: «si»): «Hoy no sale» fuera de A→B. Una línea de frecuencia
+     que hoy no sale (busNoSaleHoy, de la 132) lo dice en el panel de las guaguas (la lista y lo que sale al buscar), en
+     el globo de cada parada y en «Paradas cerca», en los once idiomas; el día siguiente, fuera de las fechas del fichero
+     y sin «sin_viajes», no; y si el fichero llega con el panel abierto, al llegar. Con el fichero de verdad y un
+     «sin_viajes» de la prueba, como la sección 17. */
+  await seccion('18. «Hoy no sale», fuera de A→B', async () => {
+    const H = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'datos', 'titsa-horarios.json'), 'utf8'));
+    const nDias = Math.round((Date.parse(H.hasta) - Date.parse(H.desde)) / 864e5);
+    const fecha = k => new Date(Date.parse(H.desde + 'T12:00:00Z') + k * 864e5).toISOString().slice(0, 10);
+    ok(nDias >= 3, 'datos/titsa-horarios.json cubre al menos cuatro días (del ' + H.desde + ' al ' + H.hasta + ')', nDias);
+    if (nDias < 3) return;
+    const D0 = fecha(1), D1 = fecha(2), FUERA = fecha(nDias + 1);
+    const HOY_NO = 'Hoy no sale', HOY_NO_448 = 'Hoy no sale: 448';
+    const mira = async (mas, sin) => {
+      const { ctx: cx, p: px } = await abrir({ nombre: 'hoy-no', conHorarios: true, horariosMas: mas, horariosSin: sin });
+      const r = await px.evaluate(async ([D0, D1, FUERA, IDIOMAS]) => {
+        const espera = ms => new Promise(x => setTimeout(x, ms));
+        await horariosCargar();
+        const en = iso => { window.fechaCanaria = () => ({ iso, dia: new Date(iso + 'T12:00:00Z').getUTCDay() }); window.horaCanaria = () => 660; };
+        const txt = el => el ? el.textContent.replace(/\s+/g, ' ').trim() : '';
+        const panel = () => {
+          if (!busPanelOpen) toggleBusPanel(); else buildBusPanel();
+          return { l448: txt(document.getElementById('bus-item-bus-448')), l102: txt(document.getElementById('bus-item-bus-102')) };
+        };
+        const busca = q => {
+          const i = document.getElementById('bus-search-input'); i.value = q; onBusSearchInput();
+          const r = txt(document.getElementById('bus-item-bus-448')); i.value = ''; onBusSearchInput(); return r;
+        };
+        // una parada en la que la app pone la 448 y alguna otra (las líneas de busTodasLasParadas, las del globo)
+        const parada = () => {
+          const todas = busTodasLasParadas();
+          return todas.find(x => x.lines.some(l => l.id === 'bus-448') && x.lines.length > 1) || todas.find(x => x.lines.some(l => l.id === 'bus-448'));
+        };
+        const globo = () => {
+          const e = parada(); if (!e) return { txt: '', lineas: [] };
+          const div = document.createElement('div'); div.innerHTML = buildBusStopPopup(e.stop, e.lines);
+          return { txt: txt(div), lineas: e.lines.map(l => l.numero), parada: e.stop.stopId || e.stop.nombre };
+        };
+        const cerca = () => {
+          const e = parada(); if (!e) return '';
+          showNearbyStops(e.stop.lat, e.stop.lng, 'prueba');
+          const filas = [...document.querySelectorAll('#nearby-stops-list .nearby-stop')];
+          return filas.length ? txt(filas[0]) : '';
+        };
+        const out = { dias: {} };
+        for (const [n, iso] of [['D0', D0], ['D1', D1], ['FUERA', FUERA]]) {
+          en(iso);
+          out.dias[n] = { panel: panel(), busca: busca('448'), globo: globo(), cerca: cerca(),
+                          no448: typeof busNoSaleHoy === 'function' && busNoSaleHoy(TITSA_LINES.find(l => l.id === 'bus-448')) };
+        }
+        en(D0); out.idiomas = [];
+        for (const lg of IDIOMAS) {
+          setLang(lg); await espera(30);
+          out.idiomas.push({ lg, uno: tx('busHoyNoSale'), lineas: tx('busHoyNoSaleLineas', { n: 1, l: '448' }), dos: tx('busHoyNoSaleLineas', { n: 2, l: '448, 915' }),
+                             panel: panel().l448, globo: globo().txt, cerca: cerca(),
+                             juntas: typeof busHoyNoSaleTexto === 'function' ? busHoyNoSaleTexto(['bus-448', 'bus-915'].map(id => TITSA_LINES.find(l => l.id === id))) : '' });
+        }
+        setLang('es');
+        document.getElementById('nearby-stops-panel').classList.remove('open');
+        if (busPanelOpen) toggleBusPanel();
+        return out;
+      }, [D0, D1, FUERA, IDIOMAS]);
+      await cx.close();
+      return r;
+    };
+    // a) la 448 y la 915 no salen el D0 (ni FUERA, fuera de las fechas del fichero: ahí no cuenta)
+    const r = await mira({ sin_viajes: { 'bus-448': [D0, FUERA], 'bus-915': [D0] } });
+    const d = r.dias, m = [];
+    if (!(d.D0.no448 && d.D0.panel.l448.includes(HOY_NO) && !d.D0.panel.l102.includes(HOY_NO))) m.push('el panel, D0: la 448 dice «Hoy no sale» y la 102 no');
+    if (!d.D0.busca.includes(HOY_NO)) m.push('buscando «448», D0: «Hoy no sale»');
+    if (!d.D0.globo.txt.includes(HOY_NO_448)) m.push('el globo de la parada ' + d.D0.globo.parada + ' (' + d.D0.globo.lineas.join(', ') + '), D0: «' + HOY_NO_448 + '»');
+    if (!d.D0.cerca.includes(HOY_NO_448)) m.push('«Paradas cerca», D0: «' + HOY_NO_448 + '»');
+    for (const n of ['D1', 'FUERA']) {
+      const x = d[n];
+      if (x.no448 || [x.panel.l448, x.busca, x.globo.txt, x.cerca].some(s => s.includes(HOY_NO))) m.push(n + ': nada dice «Hoy no sale»');
+      if (!x.panel.l448 || !x.globo.txt || !x.cerca) m.push(n + ': la 448 sigue en el panel, el globo y «Paradas cerca»');
+    }
+    ok(m.length === 0, 'el ' + D0 + ', que la 448 no sale: «Hoy no sale» en el panel y al buscarla, y «' + HOY_NO_448 + '» en el globo de la parada '
+       + d.D0.globo.parada + ' (con la ' + d.D0.globo.lineas.filter(x => x !== '448').join(', la ') + ') y en «Paradas cerca»; el día siguiente y fuera de las fechas del fichero, nada', m.length ? m : d);
+    // b) en los once idiomas: los dos textos, cada uno el suyo, sin {l} ni {n}, y donde tienen que salir; con dos líneas, la forma de varias
+    const vistos = new Set(), malI = [];
+    for (const x of r.idiomas) {
+      if (!x.uno || !x.lineas || vistos.has(x.uno)) malI.push(x.lg + ': sin texto, o el de otro idioma');
+      vistos.add(x.uno);
+      if (/[{}]/.test(x.uno + x.lineas + x.dos) || x.lineas.indexOf('448') < 0) malI.push(x.lg + ': {l} o {n} sin cambiar');
+      if (!x.panel.includes(x.uno) || !x.globo.includes(x.lineas) || !x.cerca.includes(x.lineas)) malI.push(x.lg + ': no sale en el panel, el globo o «Paradas cerca»');
+    }
+    const es = r.idiomas.find(x => x.lg === 'es') || {}, pl = r.idiomas.find(x => x.lg === 'pl') || {}, zh = r.idiomas.find(x => x.lg === 'zh') || {};
+    if (es.uno !== HOY_NO || es.lineas !== HOY_NO_448 || es.dos !== 'Hoy no salen: 448, 915' || es.juntas !== 'Hoy no salen: 448, 915') malI.push('es: «Hoy no sale: 448» y «Hoy no salen: 448, 915»');
+    if (!/kursują/.test(pl.dos || '') || !/kursuje/.test(pl.lineas || '')) malI.push('pl: «kursuje» con una y «kursują» con dos');
+    if (!/448、915/.test(zh.juntas || '')) malI.push('zh: las líneas con «、»');
+    ok(malI.length === 0 && r.idiomas.length === IDIOMAS.length, 'en los ' + IDIOMAS.length + ' idiomas: «' + r.idiomas.map(x => x.uno).join('» · «') + '»; con dos líneas, «'
+       + es.dos + '» (en polaco, «' + (pl.dos || '') + '»; en chino, «' + (zh.juntas || '') + '»)', malI);
+    // c) sin «sin_viajes» (el fichero de main de hoy): nada dice «Hoy no sale»
+    const s = await mira(null, ['sin_viajes']);
+    const ds = s.dias.D0;
+    ok(!ds.no448 && ![ds.panel.l448, ds.busca, ds.globo.txt, ds.cerca].some(x => x.includes(HOY_NO)), 'sin «sin_viajes»: nada dice «Hoy no sale»', ds);
+    // d) el fichero llega con el panel abierto, sin frecuencias que cambien (si no, ya se volvía a pintar por ellas): cuando
+    //    llega, se vuelve a pintar y la 448 lo dice
+    const { ctx: c7, p: q7 } = await abrir({ nombre: 'hoy-no-tarde', conHorarios: true, horariosTarde: 1500, horariosMas: { sin_viajes: { 'bus-448': [D0] }, frecuencias: {} } });
+    const tarde = await q7.evaluate(async D0 => {
+      const espera = ms => new Promise(x => setTimeout(x, ms));
+      const t448 = () => { const e = document.getElementById('bus-item-bus-448'); return e ? e.textContent.replace(/\s+/g, ' ').trim() : ''; };
+      window.fechaCanaria = () => ({ iso: D0, dia: new Date(D0 + 'T12:00:00Z').getUTCDay() });
+      const antes = { cargado: !!TITSA_HORARIOS };
+      toggleBusPanel(); await espera(100);
+      antes.t = t448();
+      await espera(2600);
+      const r = { antes, despues: { cargado: !!TITSA_HORARIOS, t: t448(), cambia: TITSA_LINES.some(l => busFrecuenciaDe(l) !== l.frecuencia) } };
+      if (busPanelOpen) toggleBusPanel();
+      return r;
+    }, D0);
+    await c7.close();
+    ok(!tarde.antes.cargado && tarde.antes.t && !tarde.antes.t.includes(HOY_NO) && tarde.despues.cargado && !tarde.despues.cambia && tarde.despues.t.includes(HOY_NO),
+      'el fichero llega con el panel abierto: la 448, primero sin nada y, cuando llega, «Hoy no sale» (ninguna frecuencia cambia: se vuelve a pintar por eso)', tarde);
   });
 
   ok(erroresPagina.length === 0, 'ningún error de página', erroresPagina);
