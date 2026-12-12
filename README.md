@@ -161,7 +161,9 @@ Tenerife ON, solo sus avisos de incidencia («Route temporarily closed», «Rout
 de la lista de incidencias de Tenerife ON, los senderos de la app que entran o salen de ella; y de
 cada estado, su fecha: pasados los días de «Antes de salir» (`VIEJO_DIAS`), pide comprobarlo. No
 toca la app. Un cambio, una página que no responde o un estado viejo es un aviso; un estado sin
-fuente o sin fecha, una alarma. Avisa con una incidencia en GitHub, deja cada vuelta en
+fuente o sin fecha, una alarma. Lo que no se puede leer va con su porqué: que su robots.txt no lo
+deja o que el sitio no deja entrar a los robots (hasta su robots.txt contesta 401 o 403, como
+Tenerife ON el 12 de diciembre de 2026). Avisa con una incidencia en GitHub, deja cada vuelta en
 `tools/datos/vigia-estados.json` y vuelve a leer lo que ha guardado. Jerome, 11-12-2026: «B que
 después se abren y no lo sabemos. Necesitamos que se verifica y si entera cuando se abren».
 

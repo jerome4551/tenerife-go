@@ -48,7 +48,8 @@ en orden, y su nivel (--nivel): «en-orden», «aviso» o «alarma».
     fuente o sin fecha, o el vigia no cuadra consigo mismo. Sale con 1: el
     flujo abre una incidencia y se pone en rojo.
   · aviso: una señal que ha cambiado, una pagina que no responde (o que su
-    robots.txt no deja leer), un sendero de la app que entra o sale de la
+    robots.txt no deja leer, o de un sitio que no deja entrar a los robots),
+    un sendero de la app que entra o sale de la
     lista de incidencias, o un estado que lleva mas de VIEJO_DIAS dias sin
     comprobar. El flujo abre (o comenta) una incidencia.
   · Nunca se queda callado: cada vuelta guarda su fecha y lo que ha visto en
@@ -56,7 +57,13 @@ en orden, y su nivel (--nivel): «en-orden», «aviso» o «alarma».
     cae sin dejar su informe, el flujo lo cuenta como alarma.
   · La primera vez solo apunta las señales: no hay con que compararlas. La
     fecha de los estados y las paginas que no responden si las dice ya.
-  · Respeta el robots.txt de cada sitio y su Crawl-delay.
+  · Respeta el robots.txt de cada sitio y su Crawl-delay. Si el robots.txt
+    contesta 401 o 403, urllib.robotparser da el sitio entero por prohibido:
+    no se lee, y se dice que el sitio no deja entrar a los robots, no que su
+    robots.txt lo prohiba. Asi Tenerife ON el 12 de diciembre de 2026: su
+    robots.txt contestaba 403 con la pagina de comprobacion de Cloudflare
+    («Just a moment...»), y la primera vuelta decia «su robots.txt no deja
+    leerla» de sus cinco paginas.
 
 EL FLUJO (.github/workflows/vigia-estados.yml): los lunes; con alarma o aviso
 abre una incidencia en GitHub (o comenta la abierta), con alarma se pone en
@@ -93,6 +100,8 @@ PAGINAS_DE_ESTADO = ('www.tenerifeon.es', 'tenerifeon.es', 'www.caminobarrancode
 SEÑAL_MAX = 60          # frases de una señal (lo demas se corta)
 FRASE_MAX = 400         # largo de una frase de la señal
 PAUSA_MIN = 2           # segundos entre dos paginas del mismo sitio, si su robots.txt no pide mas
+NO_ROBOTS = 'su robots.txt no deja leerla'
+NO_ENTRAR = 'el sitio no deja entrar a los robots: hasta su robots.txt contesta 401 o 403'
 
 # Los avisos de incidencia de Tenerife ON, en ingles, castellano y aleman (sus fichas salen en los tres)
 RE_AVISO = re.compile(
@@ -226,7 +235,9 @@ _ROBOTS = {}
 
 
 def robots(url):
-    """(se puede leer, segundos de espera) segun el robots.txt del sitio. Si no se puede leer el robots.txt, se lee."""
+    """(se puede leer, segundos de espera, por que no) segun el robots.txt del sitio. Si no se puede leer el robots.txt
+    (sin red, un 404...), se lee. Si contesta 401 o 403, urllib.robotparser pone disallow_all: nada se lee, y el por
+    que es NO_ENTRAR (el sitio no deja entrar a los robots), no NO_ROBOTS (su robots.txt lo prohibe)."""
     p = urllib.parse.urlsplit(url)
     if p.netloc not in _ROBOTS:
         rp = urllib.robotparser.RobotFileParser('%s://%s/robots.txt' % (p.scheme, p.netloc))
@@ -237,9 +248,12 @@ def robots(url):
         _ROBOTS[p.netloc] = rp
     rp = _ROBOTS[p.netloc]
     if rp is None:
-        return True, PAUSA_MIN
+        return True, PAUSA_MIN, ''
+    if getattr(rp, 'disallow_all', False):
+        return False, PAUSA_MIN, NO_ENTRAR
     d = rp.crawl_delay(UA)
-    return rp.can_fetch(UA, url), max(PAUSA_MIN, int(d) if d else 0)
+    puede = rp.can_fetch(UA, url)
+    return puede, max(PAUSA_MIN, int(d) if d else 0), '' if puede else NO_ROBOTS
 
 
 def bajar(url):
@@ -307,10 +321,10 @@ def vigilar(index, antes_js, guardado, ahora, bajar_fn=bajar, robots_fn=robots, 
     for url in sorted(por_url):
         ids = por_url[url]
         previo = antes_p.get(url) or {}
-        ok, pausa = robots_fn(url)
+        ok, pausa, porque = robots_fn(url)
         if not ok:
-            H['cerradas_robots'].append((url, ids))
-            nuevo_p[url] = dict(previo, ids=ids, error='su robots.txt no deja leerla')
+            H['cerradas_robots'].append((url, ids, porque or NO_ROBOTS))
+            nuevo_p[url] = dict(previo, ids=ids, error=porque or NO_ROBOTS)
             continue
         host = urllib.parse.urlsplit(url).netloc
         if host in ultimo_host:
@@ -335,9 +349,9 @@ def vigilar(index, antes_js, guardado, ahora, bajar_fn=bajar, robots_fn=robots, 
     # 3. la lista de incidencias de Tenerife ON: los codigos de sendero que salen en ella
     previo = guardado.get('incidencias') or {}
     inc = dict(previo)
-    ok, pausa = robots_fn(INCIDENCIAS)
+    ok, pausa, porque = robots_fn(INCIDENCIAS)
     if not ok:
-        H['cerradas_robots'].append((INCIDENCIAS, []))
+        H['cerradas_robots'].append((INCIDENCIAS, [], porque or NO_ROBOTS))
     else:
         if urllib.parse.urlsplit(INCIDENCIAS).netloc in ultimo_host:
             dormir(pausa)
@@ -415,8 +429,8 @@ def informe(H, ahora):
         for url, ids, e, veces in H['fallos']:
             l.append('- %s%s: %s (%d %s seguida%s)' % (url, ' (%s)' % ', '.join(ids) if ids else '', e, veces,
                                                      'vez' if veces == 1 else 'veces', '' if veces == 1 else 's'))
-        for url, ids in H['cerradas_robots']:
-            l.append('- %s%s: su robots.txt no deja leerla' % (url, ' (%s)' % ', '.join(ids) if ids else ''))
+        for url, ids, porque in H['cerradas_robots']:
+            l.append('- %s%s: %s' % (url, ' (%s)' % ', '.join(ids) if ids else '', porque))
         l.append('')
     if H['viejos']:
         l += ['## Sin comprobar desde hace más de %d días' % H.get('viejo_dias', 14), '',
@@ -496,7 +510,7 @@ def probar():
             return contenidos[url], 'text/html; charset=utf-8'
         return f
 
-    deja = lambda u: (True, 2)
+    deja = lambda u: (True, 2, '')
     sin_pausa = lambda s: None
 
     ok(codigos_de('Sendero PR TF 06.2 Roque') == ['PR-TF 6.2'] and codigos_de('GR 131 y PR-TF 10.1') == ['GR-131', 'PR-TF 10.1']
@@ -541,8 +555,47 @@ def probar():
     e7, h7 = vigilar(idx, antes_js, e6, '2099-02-16T06:31:00Z', red(dict(sin, **{INCIDENCIAS: lista2})), deja, sin_pausa)
     ok(not h7['cambios'] and e7['paginas']['https://www.tenerifeon.es/en/routes/hiking/a']['fallos'] == 0,
        'cuando vuelve igual, no hay cambio')
-    e8, h8 = vigilar(idx, antes_js, e7, '2099-02-23T06:31:00Z', red(dict(sin, **{INCIDENCIAS: lista2})), lambda u: (False, 2), sin_pausa)
-    ok(len(h8['cerradas_robots']) == 2 and nivel(h8) == 'aviso', 'lo que su robots.txt no deja leer no se lee, y se dice')
+    e8, h8 = vigilar(idx, antes_js, e7, '2099-02-23T06:31:00Z', red(dict(sin, **{INCIDENCIAS: lista2})), lambda u: (False, 2, NO_ROBOTS), sin_pausa)
+    inf8 = informe(h8, '2099-02-23')
+    ok(len(h8['cerradas_robots']) == 2 and nivel(h8) == 'aviso' and inf8.count(': ' + NO_ROBOTS) == 2 and NO_ENTRAR not in inf8,
+       'lo que su robots.txt no deja leer no se lee, y se dice: «%s»' % NO_ROBOTS)
+    e8b, h8b = vigilar(idx, antes_js, e7, '2099-02-23T06:31:00Z', red(dict(sin, **{INCIDENCIAS: lista2})), lambda u: (False, 2, NO_ENTRAR), sin_pausa)
+    inf8b = informe(h8b, '2099-02-23')
+    ok(len(h8b['cerradas_robots']) == 2 and nivel(h8b) == 'aviso' and inf8b.count(': ' + NO_ENTRAR) == 2 and NO_ROBOTS not in inf8b
+       and e8b['paginas']['https://www.tenerifeon.es/en/routes/hiking/a']['error'] == NO_ENTRAR,
+       'un sitio que no deja entrar a los robots no se lee, y se dice así (en el informe y en lo guardado), no que lo prohíba su robots.txt')
+    # robots(), sin red: lo que dice urllib.robotparser con un 403, con «Disallow: /» y con Crawl-delay
+    import io, urllib.error
+    guardados = dict(_ROBOTS)
+    abrir = urllib.request.urlopen
+    try:
+        def con_403(u, *a, **k):
+            raise urllib.error.HTTPError(getattr(u, 'full_url', u), 403, 'Forbidden', {}, io.BytesIO(b'Just a moment...'))
+        urllib.request.urlopen = con_403
+        _ROBOTS.clear()
+        r403 = robots('https://bloqueado.example/a')
+        def con_404(u, *a, **k):
+            raise urllib.error.HTTPError(getattr(u, 'full_url', u), 404, 'Not Found', {}, io.BytesIO(b''))
+        urllib.request.urlopen = con_404
+        r404 = robots('https://sin-robots.example/a')
+        def sin_red(u, *a, **k):
+            raise urllib.error.URLError('sin red')
+        urllib.request.urlopen = sin_red
+        rsin = robots('https://caido.example/a')
+        urllib.request.urlopen = abrir
+        for host, txt in (('prohibe.example', 'User-agent: *\nDisallow: /\n'), ('espera.example', 'User-agent: *\nCrawl-delay: 10\nDisallow: /privado\n')):
+            rp = urllib.robotparser.RobotFileParser('https://%s/robots.txt' % host)
+            rp.parse(txt.splitlines())
+            _ROBOTS[host] = rp
+        rpro, resp, rpriv = robots('https://prohibe.example/a'), robots('https://espera.example/a'), robots('https://espera.example/privado/x')
+    finally:
+        urllib.request.urlopen = abrir
+        _ROBOTS.clear()
+        _ROBOTS.update(guardados)
+    ok(r403 == (False, PAUSA_MIN, NO_ENTRAR), 'un robots.txt que contesta 403: nada se lee, «%s» %s' % (NO_ENTRAR, r403))
+    ok(r404 == (True, PAUSA_MIN, '') and rsin == (True, PAUSA_MIN, ''), 'sin robots.txt (404) o sin red, se lee: %s %s' % (r404, rsin))
+    ok(rpro == (False, PAUSA_MIN, NO_ROBOTS) and resp == (True, 10, '') and rpriv == (False, 10, NO_ROBOTS),
+       '«Disallow: /» no deja leer («%s»), y se espera su Crawl-delay: %s %s %s' % (NO_ROBOTS, rpro, resp, rpriv))
     mal = idx.replace('fuente:"https://prensa.example/b"', 'fuente:""')
     e9, h9 = vigilar(mal, antes_js, e7, '2099-03-02T06:31:00Z', red(dict(sin, **{INCIDENCIAS: lista2})), deja, sin_pausa)
     ok(nivel(h9) == 'alarma' and 'sin fuente' in informe(h9, '2099-03-02'), 'un estado sin fuente es una alarma')
@@ -553,7 +606,7 @@ def probar():
     pausas = []
     idx2 = idx.replace('fuente:"https://prensa.example/b"', 'fuente:"https://www.tenerifeon.es/en/routes/hiking/b"')
     vigilar(idx2, antes_js, e7, '2099-03-09T06:31:00Z', red(dict(sin, **{INCIDENCIAS: lista2, 'https://www.tenerifeon.es/en/routes/hiking/b': aviso})),
-            lambda u: (True, 10), pausas.append)
+            lambda u: (True, 10, ''), pausas.append)
     ok(pausas == [10, 10], 'entre dos páginas del mismo sitio espera lo que pide su robots.txt (Crawl-delay): %s' % pausas)
     e12, h12 = vigilar(idx, antes_js, e7, '2099-01-10T06:31:00Z', red(dict(sin, **{INCIDENCIAS: lista2})), deja, sin_pausa)
     inf12 = informe(dict(h12, viejos=[]), '2099-01-10')
