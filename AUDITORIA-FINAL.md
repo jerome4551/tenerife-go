@@ -13998,6 +13998,167 @@ commits de los robots: las alertas, los avisos de AEMET y los terremotos, ningun
 seis commits, con la misma huella), los controles de los ficheros de los robots y de la app, en verde, con el cielo
 entero: 314 de 314; y los de este fichero, en verde.
 
+## Las guaguas: lo que decidió Jérôme de la nota 125 (nota 127)
+
+**De dónde sale.** De las tres preguntas de la nota 125. Jérôme, el 11 de diciembre a las 15:43 (hora canaria): «Si a
+las 3 arréglalo»; y aquí, el 12, pasada la medianoche: «Si a los 3 y lanza el robot», con el GTFS de TITSA adjunto
+(`Google_transit.zip`, del 8 de diciembre al 6 de junio).
+
+**Lo que entra.** Un parche, con 6 ficheros y ninguno nuevo (`index.html`, `datos/titsa.js`, `tools/gtfs_horarios.py`,
+`tools/probar_guaguas.js`, `tools/verificar_red.js` y el README), y ningún texto nuevo en los once idiomas. 1: las
+siete notas de TITSA que su web da solo para los laborables (la 100, tres; la 102, dos; la 103 y la 108) llevan
+`dias:"laborables"` y valen solo esos días: de lunes a viernes, si no es festivo. La web separa sus horarios y sus
+notas en una tabla de los laborables y otra de «sábados, domingos y festivos». Los festivos, del fichero del robot de
+los horarios, en sus fechas; sin él, de lunes a viernes cuenta como laborable. «Organice su día», que no tiene día,
+las aplica siempre. 2: las paradas por las que no pasa cada línea de frecuencia en cada sentido, del GTFS: una parada
+por la que no pasa ni la mitad de sus guaguas de ese sentido (pasar es parar en ella, en la de enfrente, a menos de
+120 m o en una que se llama igual a menos de 300 m). En `datos/titsa.js`, `noPasa`: 89 líneas, 143 sentidos, 321
+tramos. El robot de los horarios las vuelve a contar con cada horario, en `no_pasa` de `datos/titsa-horarios.json`,
+que manda en sus fechas, y avisa si una línea deja de pasar, o vuelve a pasar, por todo un sentido. A→B y «Organice su
+día» no mandan a subir ni a bajar ahí, y `paradasPorLinea` da también la parada de al lado por la que sí pasa (si no,
+la 102 se perdía en Meridiano). 3: si la directa que se queda fuera por la espera llega antes que el transbordo, es el
+plan, y el transbordo va debajo con el texto de siempre. `tools/probar_guaguas.js` pasa de 47 comprobaciones a 55, y
+`python3 tools/gtfs_horarios.py --probar`, de 50 a 79.
+
+**Puesto y comprobado aquí.** La suma del parche y su huella (`git patch-id`), las de la nota. La 125, aquí, ya estaba
+en `main`; encima de `d84e99f`, la 125 y esta dan el árbol que dice la nota (`e768399f`). Sobre el `main` de las 00:22
+UTC del 12 de diciembre (`485f705`, con el bloque 6n y el robot de los horarios de esa noche) entró con `git am -3`:
+en el README, la fila de `datos/titsa-horarios.json` está cerca de la de `index.html`, que cambió el 6n, como decía la
+nota; y el árbol que queda es el de juntar a tres bandas lo que cambia esta nota encima de la 125 con ese `main`. Con
+el mismo GTFS de Jérôme, `python3 tools/gtfs_horarios.py ZIP --rehacer-no-pasa` da el `noPasa` de `datos/titsa.js` sin
+cambios: 89 líneas, 143 sentidos y 321 tramos. Leído lo que cambia: lo que la app lee del fichero del robot
+(`festivos` y `no_pasa`) se mira antes de usarlo (que sea una lista o un objeto, con sus fechas) y no se pinta en
+ninguna parte; la tarjeta usa el texto de siempre, con `textContent`. Pasadas solas sobre el parche: el robot de los
+horarios, 79 comprobaciones, en verde; la red de guaguas (`verificar_red.js`), en verde, con 17 líneas y 32 tramos (7
+solo los laborables) y 89 líneas de frecuencia y 321 tramos donde no pasa; `auditar_datos.js` y el README, en verde; y
+con el navegador, las guaguas, 55 de 55, las rutas, 107 de 107, y «Organice su día», 686 de 686.
+
+**Lo que no se ha podido comprobar aquí.** La web de TITSA de esas tablas: titsa.com no responde desde aquí; van con
+la lectura que trae la nota. Y el robot con las paradas y los festivos, hasta que pase en GitHub.
+
+**Lo que queda.** Dos preguntas para Jérôme, cada una con la recomendación de la nota: si se rehacen con el GTFS los
+recorridos que ya no son los de la guagua (la 103, que del 8 al 21 de diciembre va de La Laguna al Puerto; la 127, la
+121, la 452, la 934, la 948 y la 546) y los de vuelta de todas las de frecuencia, un recorrido por sentido; y si se
+quitan de los botones del aeropuerto la 111, la 114 y la 012, que según el GTFS no paran allí. Un trabajo mío con las
+mismas tres respuestas, hecho antes de que llegara esta nota, queda sin subir: esta es más completa (los festivos del
+robot, la parada de al lado y su contraprueba).
+
+## Jérôme, notas 81, 83 y 84: el bloque 22 (768 con vídeo), la cámara que cambia de lado y la silla (12 de diciembre)
+
+**De dónde sale.** El zip de la sesión del entrenador, `jerome-entrenador-nota-84.zip` (sus 97 huellas, bien), que
+Jérôme pasó aquí el 12 de diciembre, pasada la medianoche. Trae cinco parches, del `0034` al `0038`. Los tres primeros
+son los de las notas 81 y 83, que no estaban en `main` (los mismos ficheros de entonces): la cámara que pasa al otro
+lado cuando Jérôme cambia de lado (23 vídeos), el gateo de ida y vuelta, la pared, la barandilla y la silla que nombra
+la ficha, el equilibrio de puntillas y talones «junto a una silla firme», y el bloque 22, con botellas, latas y
+garrafas (bíceps, tríceps y antebrazo: 30 vídeos más, 768 de 958). Los dos últimos son los arreglos que Jérôme decidió
+el 30 de noviembre («1 Si cambia la camera / 2 una silla firme o un apoyo estable / 3 si dice silla ponle silla […] /
+Extensiones de tríceps dale la vuelta»). El `0037`: en los 12 vídeos que van y vuelven por un camino (la nota 81
+contaba 11; el paseo del granjero se le había escapado), Jérôme da las dos medias vueltas de cara a la cámara y la
+cámara pasa al otro lado con él, así que ya no se le ve de espaldas a la vuelta; la silla de casa en sentarse y
+levantarse con un pie adelantado, como dice su ficha (era un banco); y las seis extensiones de tríceps por encima de
+la cabeza entran por la vista de delante. El `0038`: tres fichas que decían «un apoyo» y cuyo vídeo enseña una silla
+dicen «una silla firme o un apoyo estable», en los once idiomas. Sin vídeos nuevos en la 84.
+
+**Puesto y comprobado aquí.** Las cinco sumas son las de la nota. Encima de `0cca60b`, los cinco dan el árbol que dice
+la nota (`da5a3aef`), y los intermedios también. Encima de la nota 127 entran con `git am` a secas: el árbol que queda
+es el de juntar a tres bandas los cinco con la 127, y la huella de cada parche (`git patch-id`) es la misma.
+`construir.py --comprobar` (el motor, los 19 trozos y `con-video.json` salen de sus fuentes) y `app_preparar.js
+--comprobar`, en verde. En las fichas de los once idiomas cambian cuatro pasos y ninguno más: el del equilibrio (nota
+81) y los tres de la 84; leídas las traducciones, que son de esa sesión y no las ha visto un nativo. En las 1.629
+líneas nuevas de las fuentes, las pruebas y la auditoría del entrenador no hay red, ni `eval`, ni `innerHTML`, ni
+almacenamiento, ni escrituras de ficheros. Las cuentas sin navegador dan lo que dice la nota: `contactos.js`, los 768
+dentro de los límites; `movimiento.js`, ninguno fuera, lo clavado 0,000 cm, el cuerpo 10,8 cm por cuadro y una mano o
+un pie 34,4; `espejos.js`, 30.552 parejas y los dos de siempre; `rotada.js`, todas las articulaciones casan; y
+`camara.js`, 44 vídeos con segundo juego de vistas, y cuadro a cuadro las mismas líneas que la nota en los doce (0,0 s
+de espaldas en la vista de entrada). Y la página de muestra (no va en la app) dice ya que los bloques 1 a 22 y estos
+arreglos están en la app.
+
+**Para decidir (Jérôme), lo que deja la nota 84.** Mirarlo en el móvil, sobre todo con ↻: lo deprisa que la cámara
+pasa al otro lado en el desplazamiento lateral con media vuelta y en la carioca (hasta 343° por segundo; ninguna
+cuenta mide si marea); si en los tres en que la media vuelta es parte del ejercicio (esos dos y la carrera de
+espaldas) la cámara va con él, como ahora, o se queda quieta; la etiqueta «Banco» del catálogo en sentarse y
+levantarse con un pie adelantado, cuyo vídeo y ficha ya dicen silla; los 16 vídeos que en el censo de la cámara quedan
+de espaldas un rato y no van y vuelven (el que peor se ve, `giro-y-zancada`); y los ocho que entran de espaldas a
+propósito. Siguen pendientes de la nota 81 el gateo («debe evitar el ejercicio») y la plancha en V invertida.
+
+**Lo que no está comprobado**, como dice la nota: nada en un teléfono de verdad ni en movimiento (se han mirado
+cuadros sueltos); las traducciones de las tres frases, sin nativo; y hacia qué lado se da cada media vuelta es una
+decisión de esa sesión, sin fisioterapeuta ni entrenador.
+
+## Fichas sin falsas informaciones: los senderos de Anaga, del Teide y del sur, su estado y su vigía (notas 97 y 99)
+
+**De dónde sale.** El zip `notas-97-y-99-rehechas.zip` (sus 135 huellas, bien), que Jérôme pasó aquí el 12 de
+diciembre, pasada la medianoche. Sustituye a los `0046` y `0047` del 3 de diciembre, que no se subieron: los paró
+`nombres_chinos_mapa.py --comprobar`, y aquí se pidió entonces que la categoría del PR-TF 1 no acabara en
+«Monteverde», el km en chino de cinco senderos y otra mirada al cierre del PR-TF 6.2. La sesión de las fichas lo
+rehízo el 11 sobre el `main` de ese día, con las fuentes leídas otra vez, y añadió lo que Jérôme contestó a la
+pregunta de la nota 99 sobre «Senderos de la isla»: «B que después se abren y no lo sabemos. Necesitamos que se
+verifica y si entera cuando se abren».
+
+**Lo que entra.** Cuatro parches. El `0097-1`: los trece senderos PR-TF de Anaga contra su página de Tenerife ON, en
+los once idiomas, con las categorías «PR-TF n · Anaga (…)» y el km en chino que se pidieron. El PR-TF 6.2 ya no va
+«cerrado»: su página da hoy un aviso de precaución por desprendimientos (desde el 29 de mayo de 2026) y la noticia del
+cierre es de julio de 2024; la ficha va «abierta», con ese aviso y con la playa de Benijo, que sigue cerrada. El PR-TF
+2 avisa de que Tenerife ON marca el Pico del Inglés cerrado por obras. El `0099-1`: los senderos del Teide, la dorsal
+y el sur; el aviso del GR-131 dice lo que Tenerife ON da hoy (tramos cerrados por el incendio de 2023 y por
+desprendimientos, y cortes por obras, sin decir cuáles) en vez de los cortes de lunes a viernes, que ya no da, y los
+tramos por los que pasa el control del muflón lo dicen. El `0099-2`: en «Senderos de la isla» todos siguen en la lista
+y cuentan para el 100 %, y el que tiene estado lleva una pastilla con las palabras de «Antes de salir» («Cerrado»,
+«Acceso restringido», «Solo con reserva»), tres filas nuevas en los once idiomas; según la nota, hoy la llevan 6 de
+los 37. El `0099-3`: el vigía de los estados (`tools/vigia_estados.py` y `.github/workflows/vigia-estados.yml`, los
+lunes a las 06:31 UTC), que lee las fuentes de los lugares con estado y la lista de incidencias de Tenerife ON y abre
+o comenta una incidencia en GitHub si algo cambia, no se puede leer o lleva más de 14 días sin comprobar; no toca la
+app, y `--probar` (27 controles sin red) va en `tools/auditar.sh`.
+
+**Puesto y comprobado aquí.** Las sumas, las de la nota. Encima de `0cca60b`, los cuatro dan, uno a uno, los árboles y
+las huellas (`git patch-id`) de la tabla de la nota. Encima de la nota 84 entran con `git am -3`, y chocan donde la
+nota decía: `REVISION-LUGARES.md`, en el `0097-1` y en el `0099-1`, rehecho las dos veces con `node
+tools/informe_lugares.js` (con `mapa/tenerife-osm.pmtiles`): lo que cambia es la fecha y exactamente lo que cambiaba
+el parche, sobre los 1147 lugares (351 coordenadas con su fuente y 796 sin mirar); y la cifra de «Idiomas» de este
+fichero en el `0099-2`, que con el bloque 6n ya puesto queda en 4030 filas y 6.520 dentro y fuera del fuente, lo que
+preveía la nota. Todo lo demás es lo que da juntar a tres bandas los cuatro parches con la nota 84, fichero a fichero.
+Leído el vigía: solo pide páginas `https` de dos sitios, Tenerife ON y el camino del barranco de Masca (las fuentes de
+las fichas que son páginas de estado y la lista de incidencias), respeta el `robots.txt` y su `Crawl-delay`, se
+presenta con el nombre de la app, corta las respuestas grandes y espera un tiempo máximo; lo que copia de una página
+lo pone en la incidencia como código, sin menciones ni enlaces de GitHub; solo escribe
+`tools/datos/vigia-estados.json`; y su flujo es el del vigía de TITSA, con el nombre cambiado. La pastilla se escribe
+con `textContent` y solo con los tres estados que conoce.
+
+**Lo que no se ha podido comprobar aquí.** Las páginas de Tenerife ON: van con la lectura que trae la nota (sus citas
+y enlaces, en el zip); el vigía las leerá desde GitHub, salvo que Tenerife ON no deje entrar a sus máquinas, y
+entonces lo dirá cada lunes en la incidencia.
+
+**Lo que queda.** Lanzar el vigía una vez a mano después de subirlo, para ver qué dice desde GitHub (según la nota,
+avisará de 12 estados sin comprobar desde hace más de 14 días, que no son de estas notas). Y lo que la nota deja visto
+y sin tocar: el mirador del Pico del Inglés y la subida en bici, sin fuente sobre las obras ni la altitud; Benijo
+entre las playas de la ficha de Taganana; los puntos del mapa de los PR-TF 10, 11, 6 y 6.1 y de cuatro senderos del
+sur; `paisaje-lunar` («pumita blanca», «único en Tenerife»); la dificultad del Sanatorio, distinta en sus dos fuentes;
+el planificador sin la mayoría de estos senderos; los de Teno y el oeste y los tres de Anaga que no son PR-TF; y 98
+fichas de la lista de superlativos.
+
+**La auditoría entera de esta tanda** (la nota 127, los cinco parches de la nota 84 con el párrafo de la página de
+muestra, y los cuatro de las notas 97 y 99, encima del `main` de las 00:22 UTC del 12 de diciembre, el árbol
+`2da4dc7d`), de las 01:32 a las 05:55 UTC, sección a sección en once tramos, cada uno con su registro. A las 01:43 la
+máquina se reinició sola en mitad del tercero, sin ningún fallo hasta ahí; se volvió a lanzar a las 01:46 y siguió
+desde ese tramo, con los dos primeros ya en verde. Los once, en verde, y ningún rojo. Lo que dice: 1147 lugares, 103
+con alias; preguntados al asistente en los once idiomas, los 1147 por su nombre entero y las 52 categorías por su
+rótulo; 200 pantallas y fichas por idioma, y ningún texto sin traducir; 1.135 etiquetas distintas (eran 1.139: las
+fichas de los senderos de estas notas cambian sus etiquetas, y todas están traducidas o declaradas); 162.349 textos
+leídos en el registro; 2.378 nombres propios en cirílico y ninguna variante sospechosa; los idiomas, 61 tablas y 4.030
+filas, y el barrido, 6.520 filas completas en búlgaro, polaco y rumano; la seguridad y la codificación, 81
+comprobaciones, y la CSP, 80; las guaguas, 55 de 55, y el robot de los horarios, 79 de 79; el vigía de los estados, 27
+de 27; las rutas, 107 de 107; la dirección de «A→B», 155 de 155; «Organice su día», 686 de 686, y sus botones, 76 de
+76; los avisos de AEMET, 32 de 32 y 200 de 200; el «atrás» del móvil, 25 de 25, y las cifras rectas, 14; el service
+worker, 149; el mapa, 137, y el globo del borde, 83; «He olvidado mi contraseña», 122 de 122; la página de la cuenta,
+239 de 239; lo que pide Google Play, 270 de 270; el aviso de instalar, 79 de 79; el estado de los lugares, 29 de 29;
+el perfil, 155; «Su cuerpo», 879; el entrenador, 89; la isla en 3D, 57; las emergencias, 305 y 42; «Antes de salir» y
+«Mi coche», 250; el «Pase de viaje», 475 de 475; el cielo, 314 de 314; los tours de Jérôme, en los once idiomas y en
+cuatro tamaños; y `app/www/`, 260 ficheros. Y el árbol, sin cambios al acabar. Después, encima del `main` de las 05:51
+UTC del 12 de diciembre (cinco commits de los robots: los terremotos, dos veces, los avisos de AEMET, las alertas y el
+boletín de INVOLCAN, ninguno en un fichero de esta tanda; los doce commits, con la misma huella, y el árbol que da
+juntarlos a tres bandas), los controles de los ficheros de los robots y de la app, en verde, con el cielo entero: 314
+de 314; y los de este fichero, en verde.
+
 ## La política de privacidad · lo que decía y lo que la app hace
 
 Decía dos cosas que no eran ciertas, en los diez idiomas:
