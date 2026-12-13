@@ -14288,6 +14288,97 @@ avisos de AEMET y las alertas, ninguno en un fichero de esta tanda; los cuatro c
 árbol que da juntarlos a tres bandas), los controles de los ficheros de los robots y de la app, en verde, con el cielo
 entero: 328 de 328; y los de este fichero, en verde.
 
+## Los nombres de las líneas y la ficha del Parque Marítimo: los del GTFS de TITSA (nota 131)
+
+**De dónde sale.** De la pregunta 1 de la nota 128: seis líneas decían en su nombre sitios por los que su recorrido ya
+no pasa, cuatro más ya no casaban de antes, y la ficha del Parque Marítimo César Manrique decía la 103, que del 8 al
+21 de diciembre no llega a Santa Cruz. Jérôme, el 12 de diciembre a las 12:44 (hora canaria): «3 preguntas (recomiendo
+sí a las tres, cada una en otra nota) si»; y a las cinco líneas más que salieron al mirar las 181, «Sí, las 5». El
+zip, `guaguas-l2i-nota-131.zip`, lo pasó aquí el 12 de diciembre.
+
+**Lo que entra.** Un parche, con 16 ficheros, y ningún texto nuevo en los once idiomas; el service worker, igual.
+Quince líneas con el nombre del GTFS de TITSA (`route_long_name`), escrito como los demás de la app, con sus tildes y
+« — » entre los sitios: la 103, la 111, la 114, la 121, la 127, la 903, la 911, la 923, la 933, la 939, la 916, la
+233, la 914, la 921 y la 032; donde el GTFS se equivoca («MARÍA JIMÉMEZ», en la 916), lo que dice la web de TITSA.
+Cada una lleva un comentario con el nombre del GTFS. Y la ficha del Parque Marítimo, «Bus líneas 110 y 102.», en los
+once idiomas: el polaco montado con `tools/lugares_idioma.js montar pl` y el rumano con `tools/lugares_traduccion.js
+ro`. `tools/verificar_red.js` lleva dos controles nuevos: el 12, los nombres, y el 13, las guaguas de la ficha.
+
+**Puesto y comprobado aquí.** Las sumas del zip (sus 177 huellas, bien), la del parche y su huella (`git patch-id`),
+las de la nota. Sobre el `main` de las 17:38 UTC del 12 de diciembre (`282a2d0`), el árbol que dice la nota con la 131
+sola (`1f8e0374`) y, con la 132, en los dos órdenes, `51f5b5d5`. De los 16 ficheros, 15 son los de la copia de la nota
+(`repo/`), byte a byte; el README se diferencia de ella exactamente en la frase del vigía de los estados, que ya
+estaba en `main`. Los quince nombres, uno a uno, contra el `routes.txt` del GTFS que pasó Jérôme (el del 8 de
+diciembre): todos son el suyo (la 032 va allí como «32»). La ficha, contra el mismo GTFS: en Meridiano, la parada a
+503 m, paran la 102 y la 110 del 8 al 21 de diciembre, y la 103 no (solo desde el 22, en la plantilla). El polaco y el
+rumano, rehechos con sus herramientas: los mismos ficheros. La frase, leída en los once idiomas. Leído lo que cambia:
+solo datos y textos; ninguna petición nueva, ni `innerHTML`, ni `eval`. `tools/verificar_red.js`, con el 12 y el 13,
+en verde; `auditar_datos.js` y el README, en verde; y, con el navegador y con la 132, las guaguas, 65 de 65.
+
+**Lo que no se ha podido comprobar aquí.** En un móvil de verdad: solo el Chromium de aquí. Y la web de TITSA de hoy:
+los nombres de la 111 y de la 911 van con la lectura que trae la nota (de una copia guardada).
+
+**Lo que queda.** Una pregunta para Jérôme, con la recomendación de la nota (que sí, en otra nota, la 133): dos fichas
+y una respuesta del asistente dicen guaguas que no son (El Duque, Playa Amarilla y «¿Por dónde va la guagua 111?»). Y,
+visto aquí, en el mismo GTFS del 8 de diciembre: la 102 no tiene ningún viaje del 22 de diciembre en adelante, y la
+103 vuelve a pasar por Meridiano; cuando un horario completo lo traiga, lo dirá el robot de los horarios.
+
+## El día, en las líneas de frecuencia: no se ofrecen el día que no sale ninguna de sus guaguas (nota 132)
+
+**De dónde sale.** De la pregunta 2 de la nota 128: de una línea de frecuencia la app miraba la hora y no el día, y la
+448 y la 915 se ofrecían en A→B los días que no tienen ningún viaje. Jérôme, el 12 de diciembre a las 12:44 (hora
+canaria), «si». El zip, `guaguas-l2j-nota-132.zip`, lo pasó aquí el 12 de diciembre.
+
+**Lo que entra.** Un parche, con 4 ficheros, y ningún texto nuevo en los once idiomas; el service worker, igual. El
+robot de los horarios (`tools/gtfs_horarios.py`) escribe en `datos/titsa-horarios.json`, en `sin_viajes`, de cada
+línea de frecuencia, los días de su horario completo en que no sale ninguna de sus guaguas. La app (`busNoSaleHoy`,
+desde `lineaDisponibleAhora`) no la ofrece esos días, ni directa ni en un transbordo, con el día de servicio en las
+que pasan de la medianoche; fuera de las fechas del fichero, o sin `sin_viajes`, como antes. La tarjeta sin guagua
+dice el primer día que sale («448 (lunes 06:40–21:30)»), o solo el número si en esas fechas no sale ningún otro.
+«Organice su día», que no tiene día, no lo mira. `python3 tools/gtfs_horarios.py --probar` pasa de 87 comprobaciones a
+101, y `tools/probar_guaguas.js` lleva la sección 17.
+
+**Puesto y comprobado aquí.** Las sumas del zip (sus 158 huellas, bien), la del parche y su huella, las de la nota;
+los árboles, los de la entrada de la 131. Los cuatro ficheros, los de la copia de la nota, salvo el README, por la
+misma frase del vigía. Con el GTFS de Jérôme (el del 8 de diciembre), el informe del robot, sin escribir nada, da las
+once líneas de la nota con sus días: la 448 y la 915, del 14 al 21; la 105, la 127, la 128, la 385, la 923 y la 940,
+los sábados, los domingos y el 8; la 253, los domingos y el 8; la 901, el 19 y el 20; y la 546, todos. Y
+`tools/gtfs_recorridos.py`, sin `--escribir`, deja los recorridos como están: 3.790 paradas antes y ahora, y ningún
+cambio en el catálogo. Leído lo que cambia: la app solo lee el fichero de los horarios, que ya pedía; ninguna petición
+nueva, ni `innerHTML`, ni `eval`; la tarjeta sin guagua se escribe con `textContent`, como antes. El robot, 101 de
+101; la herramienta de los recorridos, 45; el vigía, 31; y con el navegador, las guaguas, 65 de 65, con la sección 17.
+
+**Lo que no se ha podido comprobar aquí.** El robot en GitHub, hasta que pase (se lanza a mano después de subir); un
+día de verdad sin una línea; y en un móvil de verdad.
+
+**Lo que queda.** Lanzar el robot de los horarios una vez a mano después de subir, para que escriba `sin_viajes` con
+el horario de hoy. Y una pregunta para Jérôme, con la recomendación de la nota (que sí, en otra nota): decir también
+«Hoy no sale», en los once idiomas, en el panel de guaguas, en los globos de las paradas y en «Paradas cerca», donde
+la línea sigue saliendo igual el día que no sale.
+
+**La auditoría entera de esta tanda** (las notas 131 y 132, encima del `main` de las 19:56 UTC del 12 de diciembre, el
+árbol `b46cd913`), de las 20:06 UTC del 12 de diciembre a las 00:13 UTC del 13, sección a sección en once tramos, cada
+uno con su registro. Los once, en verde, y ningún rojo. Lo que dice: 1147 lugares, 103 con alias; preguntados al
+asistente en los once idiomas, los 1147 por su nombre entero y las 52 categorías por su rótulo; 200 pantallas y fichas
+por idioma, y ningún texto sin traducir; 1.135 etiquetas distintas; 162.349 textos leídos en el registro; 2.378
+nombres propios en cirílico y ninguna variante sospechosa; los idiomas, 61 tablas y 4.030 filas, y el barrido, 6.520
+filas completas en búlgaro, polaco y rumano; la seguridad y la codificación, 81 comprobaciones, y la CSP, 80; la red
+de guaguas, con sus 13 controles: el `noPasa` de 90 líneas en 631 tramos, 80 líneas con `viaVuelta` y 89 con
+`minutosVuelta`, los 15 nombres del GTFS de TITSA (las 183 líneas, con nombre y sin repetirlo) y la ficha del Parque
+Marítimo, en los once idiomas, con la 102 y la 110 a 503 m; las guaguas, 65 de 65; el robot de los horarios, 101, la
+herramienta de los recorridos, 45, y el vigía de los estados, 31; las rutas, 107 de 107; la dirección de «A→B», 155 de
+155; «Organice su día», 686 de 686, y sus botones, 76 de 76; los avisos de AEMET, 32 de 32 y 200 de 200; el «atrás»
+del móvil, 25 de 25, y las cifras rectas, 14; el service worker, 149; el mapa, 137, y el globo del borde, 83; «He
+olvidado mi contraseña», 122 de 122; la página de la cuenta, 239 de 239; lo que pide Google Play, 270 de 270; el aviso
+de instalar, 79 de 79; el estado de los lugares, 29 de 29; el perfil, 155; «Su cuerpo», 879; el entrenador, 89; la
+isla en 3D, 57; las emergencias, 305 y 42; «Antes de salir» y «Mi coche», 250; el «Pase de viaje», 475 de 475; el
+cielo, 328 de 328; los tours de Jérôme, en los once idiomas y en cuatro tamaños; y `app/www/`, 260 ficheros. Y el
+árbol, sin cambios al acabar. Después, encima del `main` de las 23:22 UTC del 12 de diciembre (seis commits de los
+robots: el boletín de INVOLCAN, los satélites, los terremotos, los avisos de AEMET, dos veces, y las alertas, ninguno
+en un fichero de esta tanda; los tres commits, con la misma huella, y el árbol que da juntarlos a tres bandas), los
+controles de los ficheros de los robots y de la app, en verde, con el cielo entero: 328 de 328; y los de este fichero,
+en verde.
+
 ## La política de privacidad · lo que decía y lo que la app hace
 
 Decía dos cosas que no eran ciertas, en los diez idiomas:
