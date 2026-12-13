@@ -1379,10 +1379,15 @@
      «cogeCanto» cm por delante de ese canto (3,5): así se saca de un costado y se pone en el otro sin que cambie de postura ni dé un
      salto); en las demás, en su sitio (en). En el costado va con el tronco: a «alto» cm de la cadera a lo largo de él (16,9: donde cae
      el codo con el brazo pegado) y a «fuera» de su eje (14,7), de canto contra las costillas. sitio(E) dice dónde está y cómo: su centro,
-     sus ejes, sus medidas y lo que se adelanta al pintarla */
+     sus ejes, sus medidas y lo que se adelanta al pintarla.
+     (nota 138) El rulo (rollo) sigue igual, con las mismas claves: sus medidas son su grueso, su grueso y su largo, y su eje es el largo.
+     En su sitio va tumbado a lo largo (el eje Z, con «rumbo» 0); en la mano, colgando bajo el puño, con ese mismo eje; en el costado,
+     a lo largo del tronco, entre el codo y las costillas; y cogido por delante, igual, con el puño «cogeCanto» cm por delante de él.
+     Sin «sigue», el rulo es el de siempre: tumbado a lo ancho en su sitio. franja: [margen, ancho] dice dónde va cada franja de color,
+     contando desde donde acaba lo recto del rulo, y lo que mide (1,2 y 3,4 cm: en un rulo corto se juntarían en el medio) */
   MATERIAL.toalla.prototype.colocar = function (E, ctx) { var q = this.o.sigue; this.donde = (q && ctx && ctx.de != null && q[ctx.de]) || null; };
   MATERIAL.toalla.prototype.sitio = function (E) {
-    var o = this.o, en = o.en, med = o.med || [26, 3, 14], B = componer(giroY(o.rumbo || 0), giroX(o.cabeceo || 0)), sg = o.sesgo == null ? -13 : o.sesgo;
+    var o = this.o, en = o.en, med = o.med || (o.rollo ? [2 * o.rollo[1], 2 * o.rollo[1], o.rollo[0]] : [26, 3, 14]), B = componer(giroY(o.rumbo || 0), giroX(o.cabeceo || 0)), sg = o.sesgo == null ? -13 : o.sesgo;
     if (o.bajo === 'talones') en = [(E.i.tob[0] + E.d.tob[0]) / 2, med[1] / 2, (E.i.tob[2] + E.d.tob[2]) / 2 + (o.dz || 0)];
     if (this.donde) {
       var L = E[this.donde.charAt(1)], que = this.donde.charAt(0);
@@ -1404,15 +1409,18 @@
   MATERIAL.toalla.prototype.pintar = function (E, cam, lista) {
     var o = this.o;
     if (this.g) {
-      var R = o.rollo[1], L = o.rollo[0] / 2 - R, e = aplicar(giroY(o.rumbo || 0), [1, 0, 0]), en = function (x) { return cam.p(mas(o.en, por(e, x))); };
+      /* (nota 138) el rulo que sigue a quien lo lleva: su centro y su eje (el largo) los dice sitio(E), como a la doblada */
+      var St = o.sigue ? this.sitio(E) : null, cen = St ? St.en : o.en, sgz = St ? St.sg : (o.sesgo == null ? -13 : o.sesgo);
+      var R = o.rollo[1], L = o.rollo[0] / 2 - R, e = St ? aplicar(St.B, [0, 0, 1]) : aplicar(giroY(o.rumbo || 0), [1, 0, 0]), en = function (x) { return cam.p(mas(cen, por(e, x))); };
       var p = en(-L), q = en(L), w = 2 * R * cam.esc;
       ponLinea(this.k, p, q, w + 1.8); ponLinea(this.a, p, q, w);
-      this.f.forEach(function (f, i) { var sg = i ? 1 : -1; ponLinea(f, en(sg * (L - 1.2)), en(sg * (L - 4.6)), w); });
+      var fj = o.franja, f0 = fj ? fj[0] : 1.2, f1 = fj ? fj[0] + fj[1] : 4.6;
+      this.f.forEach(function (f, i) { var sg = i ? 1 : -1; ponLinea(f, en(sg * (L - f0)), en(sg * (L - f1)), w); });
       /* el brillo, corrido hacia arriba */
       var dx = q[0] - p[0], dy = q[1] - p[1], l = Math.sqrt(dx * dx + dy * dy) || 1, nx = -dy / l, ny = dx / l;
       if (ny > 0) { nx = -nx; ny = -ny; }
       ponLinea(this.b, [p[0] + nx * w * 0.22, p[1] + ny * w * 0.22], [q[0] + nx * w * 0.22, q[1] + ny * w * 0.22], Math.max(0.6, w * 0.2));
-      lista.push({ z: (p[2] + q[2]) / 2 + (o.sesgo == null ? -13 : o.sesgo), el: this.g });
+      lista.push({ z: (p[2] + q[2]) / 2 + sgz, el: this.g });
       return;
     }
     var S = this.sitio(E), en = S.en, med = S.med, B = S.B, sg = S.sg;

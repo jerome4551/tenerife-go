@@ -1192,6 +1192,32 @@ Sin vídeos nuevos (siguen 768): lo que Jerome decidió el 30-11 al ver las nota
   botella o la toalla dan saltos (`botella_salto.js`, `toalla_salto.js`); si un brazo se mete en el tronco (`brazo_tronco.js`);
   qué miembro trabaja en cada lado (`rastro_lado.js`); y la cámara, en el reproductor.
 
+### Lo que salió en la nota 138 (13 de diciembre de 2026)
+
+**La toalla, enrollada** (Jerome, sobre la rotación externa tumbado de lado: «enrollada, que se ve más»).
+
+- **El rulo sigue a quien lo lleva** (`50-material.js`): `rollo: [largo, radio]` admite ya `sigue`, `alto`, `fuera` y `cogeCanto`,
+  como la doblada. En su sitio va tumbado a lo largo (el eje Z); en la mano, colgando bajo el puño con ese mismo eje; en el
+  costado, a lo largo del tronco, entre el codo y las costillas; cogido por delante, igual, con el puño `cogeCanto` cm por delante
+  de él. `sitio(E)` dice su centro y su eje. `franja: [margen, ancho]` dice dónde va cada franja de color (en un rulo corto, las
+  de siempre se juntarían en el medio). Sin `sigue`, el rulo es el de siempre (el del isométrico de cuádriceps): el mismo dibujo.
+- **El rulo de la rotación externa** mide 16 cm de largo y 7 de grueso (la doblada medía 3,5): con el codo encima, el brazo se
+  abre 17° y el codo queda 26,9 cm fuera del eje del tronco. Va 2 cm más abajo de donde cae el codo, que descansa en su tercio
+  de arriba: más arriba, el brazo, que se acerca al tronco camino del hombro, se hundía en él.
+- **El rulo rodea el cuerpo; la doblada pasaba rozándolo.** Tumbado, del suelo al costado, sube por delante del vientre y entra
+  por encima del costado (`kp`): derecho de un sitio al otro, pasaba por la cadera de arriba (4,8 cm dentro). Sentado, de un
+  costado al otro, sale hacia delante y algo hacia arriba, cruza por delante del vientre y entra en el otro costado (`sa`, `sb`),
+  con la muñeca clavada a su camino: por el camino corto cortaba la esquina del vientre (4 cm) y rozaba los muslos (1,3). Al
+  dejarlo en su costado, el codo de esa mano va hacia fuera: hacia atrás, el antebrazo quedaba metido en el rulo recién dejado
+  (4,3 cm) y lo barría al bajar a su sitio.
+- **Las manos se juntan más cerradas** al pasarse la botella: con los codos sobre el rulo, más abiertos, quedaban a un palmo y
+  la botella saltaba 9 cm de una a otra. Los antebrazos cierran 43° (antes, 34) y la botella va con el eje perpendicular a los
+  dos antebrazos, el mismo en una mano que en la otra (dicha a lo largo del tronco, giraba 23° en un cuadro al cambiar de mano).
+- **Lo que no mide la auditoría y se midió aparte** (herramientas de la nota, fuera del repositorio): el rulo contra el suelo,
+  el tronco, la cabeza, los muslos, las piernas, los brazos, los antebrazos y la botella, cuadro a cuadro y tramo a tramo
+  (`toalla_cuerpo.js`); y que el dibujo de los otros tres vídeos con toalla no cambia en ninguna parada, en sus dos vistas, en
+  el reproductor de verdad (`dibujo_igual.py`).
+
 ## El material (`50-material.js`)
 
 `barra` (con discos; `z: true`, la barra Z; `una: 'i'`, la lleva una mano por el centro; `almohadilla: true`, con un rulo de goma
@@ -1209,7 +1235,7 @@ con `rollo: [largo, radio]`, enrollada: un rulo tumbado, con su contorno y una f
 una toalla clara apenas se ve; doblada, con `franjas: true` lleva dos franjas de color, una cerca de cada canto, con `bajo: 'talones'`
 va con los pies, deslizándose por el suelo: el curl de isquios deslizando los talones; y con `sigue: { postura: 'mi' | 'md' | 'ci' | 'cd' | 'ei' | 'ed' }`
 (bloque 23) va, en los tramos que salen de esa postura, en una mano (tendida bajo el puño), sobre un costado (entre el codo y las costillas) o en una mano cogida
-por su canto de delante: `sitio(E)` dice dónde está), `toallas` (una toalla cogida a lo largo, que hace de correa), `banda` (la banda elástica: tiras y lazos), `poste` (un poste de hierro clavado en la arena: donde se ata la banda) y `maquina` (cualquier máquina, y el multipower: se dice por piezas).
+por su canto de delante: `sitio(E)` dice dónde está; el rulo sigue igual desde la nota 138, a lo largo del tronco en el costado, y con `franja: [margen, ancho]` se dice dónde van sus franjas), `toallas` (una toalla cogida a lo largo, que hace de correa), `banda` (la banda elástica: tiras y lazos), `poste` (un poste de hierro clavado en la arena: donde se ata la banda) y `maquina` (cualquier máquina, y el multipower: se dice por piezas).
 
 - `esterilla`: `en: [x, z]`, `rumbo` y `med: [ancho, grueso, largo]` (62 × 1,6 × 180 si no se dice). Descansa en el suelo sea
   cual sea su grueso: **un cojín** es una esterilla de 48 × 5 × 30 bajo la rodilla.

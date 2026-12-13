@@ -1247,15 +1247,19 @@
     })();
     /* ── los rotadores ── */
     /* la rotación externa, tumbado de lado, con botella y toalla: de lado (sobre el derecho, de cara a la cámara), con el codo de arriba
-       doblado en ángulo recto y pegado al costado; pone una toalla entre el codo y el costado (la coge del suelo, la deja sobre el costado,
-       que al estar de lado mira hacia arriba, y apoya el codo encima) y coge en esa mano una botella pequeña, que esperaba tumbada en el
-       suelo; gira el brazo hacia arriba y hacia fuera sin despegar el codo, aguanta un momento arriba y baja despacio.
+       doblado en ángulo recto y pegado al costado; pone una toalla entre el codo y el costado (enrollada, que se ve más: Jerome, el 13-12,
+       nota 138; la coge del suelo, la deja sobre el costado, que al estar de lado mira hacia arriba, y apoya el codo encima) y coge en
+       esa mano una botella pequeña, que esperaba tumbada en el suelo; gira el brazo hacia arriba y hacia fuera sin despegar el codo,
+       aguanta un momento arriba y baja despacio.
        Y después, del otro lado (Jerome: «de un lado y después del otro», lo diga o no la ficha): se incorpora empujando con la mano de
-       abajo y se sienta, de cara a la cámara; con la mano libre pasa la toalla al otro costado; se pasa la botella por delante (t); y se
-       tumba sobre el otro lado, con la cabeza hacia donde tenía los pies: sigue de cara a la cámara, que no cambia de sitio en la vista de
-       entrada (el espejo es el plano de su cadera). Los brazos van dichos en el tórax: valen igual tumbado que sentado */
+       abajo y se sienta, de cara a la cámara; con la mano libre pasa la toalla al otro costado, por delante del vientre; se pasa la
+       botella por delante (t); y se tumba sobre el otro lado, con la cabeza hacia donde tenía los pies: sigue de cara a la cámara, que
+       no cambia de sitio en la vista de entrada (el espejo es el plano de su cadera). Los brazos van dichos en el tórax: valen igual
+       tumbado que sentado */
     COREO['rotacion-externa-botella-toalla'] = (function () {
-      var HACIA0 = unidad([2, -27, 2]), HACIA1 = unidad([4.5, -27, 2]);                      /* del hombro al codo: pegado al costado, y sobre la toalla */
+      /* del hombro al codo: pegado al costado, y sobre la toalla (un rulo de 7 cm de grueso: el codo queda 26,9 cm fuera del eje del tronco,
+         5,2 por encima del rulo, como quedaba sobre la toalla doblada; el brazo se abre 17°) */
+      var HACIA0 = unidad([2, -27, 2]), HACIA1 = unidad([8.3, -27, 2]);
       var ALMOHADA = { bd: { a: [-(D.hombroX - 1), D.hombroY + 42, 9], en: 'torax', polo: [-0.2, -0.3, 1] }, md: { tipo: 'abierta', prono: 90 } };
       var TUMBADO = pieSobreSuelo(sobre({ pel: [0, 21.5, 0], giro: [-90, 0, -84], cab: [0, 0, -14], p: { e: 30, z: 0, c: 44 }, t: { tob: 8 } }, ALMOHADA), 'd');
       /* sentado en el suelo, con las piernas tendidas delante (las rodillas, apenas dobladas; los talones, en el suelo): con las rodillas en
@@ -1275,25 +1279,38 @@
         return { tipo: 'puno', barra: aplicar(Bt, [0, 1, 0]), palma: aplicar(Bt, [-cs * sg, 0, sn]) };
       };
       var con = function (Q, hacia, g, mi) { return sobre(Q, { bi: brazo(hacia, g), mi: mi || mano(Q, g) }); };
-      /* dónde esperan la toalla y la botella, delante de él: la toalla, ante el vientre; la botella, tumbada en el suelo ante el pecho, a lo
-         largo de él y con el tapón hacia la cabeza, que es como la va a llevar (BOT: el centro de su fondo; mide 3,1 cm de radio). De pie
-         no podía cogerla sin que diera un cuarto de vuelta de golpe al despegar del suelo: tumbado de lado, el antebrazo le llega desde arriba */
-      var SUELO_T = [-25, 1.75, -22], BOT = [-26, 3.1, -35], EJE_BOT = [0, 0, -1], COGE_BOT = 6.24, MED = [11, 3.5, 15];
+      /* dónde esperan la toalla y la botella, delante de él: la toalla (el rulo: 16 cm de largo y 3,5 de radio, tumbado a lo largo de él),
+         ante el vientre; la botella, tumbada en el suelo ante el pecho, a lo largo de él y con el tapón hacia la cabeza, que es como la
+         va a llevar (BOT: el centro de su fondo; mide 3,1 cm de radio). De pie no podía cogerla sin que diera un cuarto de vuelta de
+         golpe al despegar del suelo: tumbado de lado, el antebrazo le llega desde arriba */
+      var ROLLO = [16, 3.5], SUELO_T = [-25, ROLLO[1], -21], BOT = [-26, 3.1, -35], EJE_BOT = [0, 0, -1], COGE_BOT = 6.24, MED = [2 * ROLLO[1], 2 * ROLLO[1], ROLLO[0]];
       /* la toalla en un costado (k: 'i' | 'd') de la postura Q, como la pone el material (a ALTO_T cm de la cadera a lo largo del tronco y a
-         FUERA_T de su eje): su centro (en) y dónde va el puño que la coge por su canto de delante (canto). Las manos van a ella: ni al
-         cogerla ni al dejarla da un salto */
-      var ALTO_T = 16.9, FUERA_T = 14.7, COGE_T = 3.5;
+         FUERA_T de su eje, a lo largo de él): su centro (en) y dónde va el puño que la coge por delante (canto: COGE_T cm por delante del
+         rulo). Las manos van a ella: ni al cogerla ni al dejarla da un salto. El codo cae a 17,7 cm de la cadera: el rulo va 2 cm más abajo, y
+         el codo descansa en su tercio de arriba (más arriba, el brazo, que se acerca al tronco camino del hombro, se hundiría en él) */
+      var ALTO_T = 15.7, FUERA_T = 14.7, COGE_T = 2.5;
       var costado = function (Q, k) {
         var E = resolver(Q), eje = unidad(menos(mezcla(E.i.hom, E.d.hom, 0.5), E.pel)), izq = unidad(sinParte(menos(E.i.hom, E.d.hom), eje));
-        var en = mas(mas(E.pel, por(eje, ALTO_T)), por(izq, (k === 'i' ? 1 : -1) * (FUERA_T + MED[1] / 2)));
-        return { en: en, canto: mas(en, por(cruz(izq, eje), MED[0] / 2 + COGE_T)) };
+        var en = mas(mas(E.pel, por(eje, ALTO_T)), por(izq, (k === 'i' ? 1 : -1) * (FUERA_T + MED[1] / 2))), fr = cruz(izq, eje);
+        return { en: en, canto: mas(en, por(fr, MED[0] / 2 + COGE_T)), frente: fr };
       };
+      /* (nota 138) el rulo, que mide 7 cm de grueso, rodea el cuerpo; la toalla doblada, de 3,5, pasaba rozándolo:
+         · tumbado, del suelo al costado: sube por delante del vientre (kp: el puño, DELANTE_K cm por delante de donde lo deja) y entra
+           derecho, por encima del costado. Derecho del suelo a su sitio, pasaba por la cadera de arriba (4,8 cm dentro)
+         · sentado, de un costado al otro: sale hacia delante (sa: DELANTE cm) y algo hacia arriba (SUBE_T: por encima de los muslos, que
+           a la altura del costado los rozaba 1,3 cm), cruza por delante del vientre (sb) y entra en el otro costado. Por el camino
+           corto, el rulo cortaba la esquina del vientre (4 cm dentro)
+         (y el puño que lo lleva colgando lo trae medio centímetro por encima de su sitio: lo posa al soltarlo; colgando va a lo largo
+         del suelo, y el costado, 6° ladeado: a ras, una punta se hundía 0,6 cm) */
+      var DELANTE = 15, SUBE_T = 3, DELANTE_K = 17, POSA = 0.5;
+      var esquina = function (Q, k) { var c = costado(Q, k), E = resolver(Q), eje = unidad(menos(mezcla(E.i.hom, E.d.hom, 0.5), E.pel)); return mas(mas(c.canto, por(c.frente, DELANTE)), por(eje, SUBE_T)); };
       /* (de a0 a gb la mano izquierda va dicha en el mundo en todas las posturas, con su palma y el eje de su agarre: dicha en unas por el
          giro del antebrazo y en otras por la palma, la mezcla se quedaba con lo dicho todo el tramo y la mano daba hasta media vuelta de
          golpe (164° en un cuadro). Al coger la toalla, con el antebrazo a plomo, la palma mira hacia él: hacia abajo no puede) */
       var a0 = manosDichas(con(TUMBADO, HACIA0, -34, SUELTA), 'mi');
-      var gt = manosDichas(conAgarre(sobre(TUMBADO, { mi: { tipo: 'puno', palma: [1, 0, 0] } }), [SUELO_T[0], 6.5, SUELO_T[2]], [0.3, 1, -0.4], 'bi'), 'mi');
-      var kt = conAgarre(sobre(TUMBADO, { mi: { tipo: 'puno', barra: [0, 0, -1], palma: [0, -1, 0] } }), mas(costado(TUMBADO, 'i').en, [0, 3 + MED[1] / 2, 0]), [1, 0.45, -0.46], 'bi');
+      var gt = manosDichas(conAgarre(sobre(TUMBADO, { mi: { tipo: 'puno', palma: [1, 0, 0] } }), [SUELO_T[0], SUELO_T[1] + 3 + MED[1] / 2, SUELO_T[2]], [0.3, 1, -0.4], 'bi'), 'mi');
+      var kt = conAgarre(sobre(TUMBADO, { mi: { tipo: 'puno', barra: [0, 0, -1], palma: [0, -1, 0] } }), mas(costado(TUMBADO, 'i').en, [0, 3 + MED[1] / 2 + POSA, 0]), [1, 0.45, -0.46], 'bi');
+      var kp = manosDichas(conAgarre(sobre(TUMBADO, { mi: { tipo: 'puno', barra: [0, 0, -1], palma: [0, -1, 0] } }), mas(costado(TUMBADO, 'i').en, [-DELANTE_K, 3 + MED[1] / 2 + POSA + 0.6, 0]), [0.6, 0.8, -0.3], 'bi'), 'mi');
       var e1 = manosDichas(con(TUMBADO, HACIA1, -34, SUELTA), 'mi');
       /* la coge desde arriba, con el codo por delante del pecho y a la altura de ella (el antebrazo, casi a plomo y atravesado a ella) y la
          muñeca recta: el eje del puño, el de la botella, y la palma, la que le toca con ese antebrazo. El puño llega 2 cm por encima de su eje (rodeándola, sus nudillos quedarían
@@ -1308,16 +1325,29 @@
          toalla sin cruzarse con nada. Y el antebrazo de la botella, algo abierto: por fuera del muslo) */
       var LIBRE_D = { bd: brazo(HACIA0, 25, 'd'), md: SUELTA };
       var m1 = deCara(sobre(con(SENTADO, HACIA1, 10), LIBRE_D));
-      /* (s1: el codo de la toalla se abre un palmo del costado para soltarla, mientras la otra mano llega a cogerla por delante) */
+      /* (s1: el codo de la toalla se abre un palmo del costado para soltarla, mientras la otra mano llega a cogerla por delante, con el
+         codo por delante del pecho: con el codo abajo, junto al costado, el antebrazo atravesaba el vientre 0,8 cm) */
       var HACIA_ABRE = unidad([13, -25, 2]);
-      var S1 = deCara(sobre(con(SENTADO, HACIA_ABRE, 28), { md: { tipo: 'puno', prono: 20 } })), s1 = conAgarre(S1, costado(S1, 'i').canto, [-0.4, -0.7, -0.6], 'bd');
-      var S2 = deCara(sobre(con(SENTADO, HACIA1, 10), { md: { tipo: 'puno', prono: 90 } })), s2 = conAgarre(S2, costado(S2, 'd').canto, [1, 0.5, -0.4], 'bd');
-      /* (de un costado al otro la mano rodea el vientre: derecha de un sitio al otro, la muñeca lo atravesaba 4 cm. A medio camino, el puño
-         va 16 cm por delante de él, y la toalla, que cuelga hacia el cuerpo, no lo toca) */
-      var SM = deCara(sobre(con(SENTADO, HACIA1, 10), { md: { tipo: 'puno', prono: 55 } })), cS = costado(SM, 'd').canto;
-      var sm = conAgarre(SM, [cS[0] - 16, cS[1], 0], [0.3, -0.3, -1], 'bd');
-      /* (las manos se juntan por delante del vientre algo levantadas: al ir y al volver, la botella pasa por encima del muslo) */
-      var t = deCara(sobre(SENTADO, { bi: brazo(HACIA1, -34, null, 7), mi: mano(SENTADO, -34), bd: brazo(HACIA1, -34, 'd', 7), md: reflejo(mano(SENTADO, -34)) }));
+      var S1 = deCara(sobre(con(SENTADO, HACIA_ABRE, 28), { md: { tipo: 'puno', prono: 20 } })), s1 = conAgarre(S1, costado(S1, 'i').canto, [-1, -0.5, -0.3], 'bd');
+      /* (s2: al dejarla en su costado, el codo de esa mano va hacia fuera. Hacia atrás, el antebrazo quedaba metido 4,3 cm en el rulo
+         que acababa de dejar, y al bajar el codo a su sitio lo barría) */
+      var S2 = deCara(sobre(con(SENTADO, HACIA1, 10), { md: { tipo: 'puno', prono: 90 } })), s2 = conAgarre(S2, costado(S2, 'd').canto, [0, 0.3, -1], 'bd');
+      /* (de un costado al otro la mano rodea el vientre: derecha de un sitio al otro, la muñeca lo atravesaba 4 cm. Con el rulo va por las
+         dos esquinas de delante (sa y sb), con la muñeca derecha de un sitio al siguiente (clavada: ['md']): el rulo, que va 6 cm por
+         detrás del puño, no toca el vientre ni los muslos) */
+      var sa = conAgarre(S1, esquina(S1, 'i'), [-1, -0.5, -0.3], 'bd');
+      var SB = deCara(sobre(con(SENTADO, HACIA1, 10), { md: { tipo: 'puno', prono: 70 } })), sb = conAgarre(SB, esquina(SB, 'd'), [-0.3, -0.5, -1], 'bd');
+      /* (y al ir a por ella, lo mismo: de su costado al otro, el antebrazo atravesaba el vientre 0,8 cm. El puño pasa antes por delante
+         del vientre (sp: en el medio, 16 cm por delante de donde va el canto), todavía abierto a medias) */
+      var SP = deCara(sobre(con(SENTADO, HACIA1, 10), { md: { tipo: 'puno', prono: 55 } })), cS = costado(SP, 'd').canto, sp = conAgarre(SP, [cS[0] - 16, cS[1], 0], [0.3, -0.3, -1], 'bd');
+      /* (las manos se juntan por delante del vientre algo levantadas: al ir y al volver, la botella pasa por encima del muslo. Con los codos
+         sobre el rulo, más abiertos, los antebrazos cierran 43° y no 34: si no, las manos quedan a un palmo y la botella salta de una a otra) */
+      var G_T = -43, T0 = sobre(SENTADO, { bi: brazo(HACIA1, G_T, null, 7), mi: mano(SENTADO, G_T), bd: brazo(HACIA1, G_T, 'd', 7), md: reflejo(mano(SENTADO, G_T)) });
+      /* (y la botella, con el eje perpendicular a los dos antebrazos, que es como la lleva una muñeca recta: el mismo en una mano que en la
+         otra. Dicha a lo largo del tronco, cada mano la dejaba a su manera y al cambiar de mano giraba 23° en un cuadro) */
+      var ET = resolver(T0), EJE_T = unidad(cruz(ET.d.lw, ET.i.lw)); if (EJE_T[1] < 0) EJE_T = por(EJE_T, -1);
+      var puT = function (k) { var pa = unidad(cruz(ET[k].lw, EJE_T)); if ((k === 'i' ? 1 : -1) * pa[0] > 0) pa = por(pa, -1); return { tipo: 'puno', barra: EJE_T, palma: pa }; };
+      var t = deCara(sobre(T0, { mi: puT('i'), md: puT('d') }));
       /* a medio incorporarse (y a medio tumbarse, su reflejo): el tronco, a 45°, y la mano de abajo, que hacía de almohada, apoyada en el suelo
          casi donde estaba (hacia donde tenía la cabeza): es la que empuja. Las piernas, a medio barrer el suelo hacia delante, poco dobladas
          y bajas (con las rodillas en alto se encontraban con la botella); el antebrazo de la botella, abierto hacia arriba, lejos de ellas */
@@ -1327,14 +1357,14 @@
       var SUBE = ['ti', 'td', 'md'], BAJA = ['ti', 'td', 'mi'];
       return dosLados({
         vista: [[-90, 10], [-58, 34]], rastro: 'mi', rastroB: 'md', esfuerzo: [], aguanta: ['b', 'b2'],
-        material: [['toalla', { en: SUELO_T, med: MED, alto: ALTO_T, fuera: FUERA_T, cogeCanto: COGE_T, sigue: { gt: 'mi', kt: 'ci', e1: 'ci', gb: 'ci', gbp: 'ci', a: 'ci', b: 'ci', h: 'ci', m1: 'ci', s1: 'ed', sm: 'ed', s2: 'cd', t: 'cd', m2: 'cd', h2: 'cd', a2: 'cd', b2: 'cd' } }],
-                   ['botellas', { forma: 'pequena', lado: 'i', reposo: { i: BOT }, ejeReposo: EJE_BOT, reposoEn: ['a0', 'gt', 'kt', 'e1', 'gb'], cambia: { d: ['t', 'm2', 'h2', 'a2', 'b2'] } }]],
-        posturas: { a0: a0, gt: gt, kt: kt, e1: e1, gb: gb, gbp: gb, a: a, b: b, h: h, m1: m1, s1: s1, sm: sm, s2: s2, t: t, m2: deVuelta(m1), h2: deVuelta(h), a2: deVuelta(a), b2: deVuelta(b) },
+        material: [['toalla', { en: SUELO_T, rollo: ROLLO, franja: [1, 2], alto: ALTO_T, fuera: FUERA_T, cogeCanto: COGE_T, sigue: { gt: 'mi', kp: 'mi', kt: 'ci', e1: 'ci', gb: 'ci', gbp: 'ci', a: 'ci', b: 'ci', h: 'ci', m1: 'ci', sp: 'ci', s1: 'ed', sa: 'ed', sb: 'ed', s2: 'cd', t: 'cd', m2: 'cd', h2: 'cd', a2: 'cd', b2: 'cd' } }],
+                   ['botellas', { forma: 'pequena', lado: 'i', reposo: { i: BOT }, ejeReposo: EJE_BOT, reposoEn: ['a0', 'gt', 'kp', 'kt', 'e1', 'gb'], cambia: { d: ['t', 'm2', 'h2', 'a2', 'b2'] } }]],
+        posturas: { a0: a0, gt: gt, kp: kp, kt: kt, e1: e1, gb: gb, gbp: gb, a: a, b: b, h: h, m1: m1, sp: sp, s1: s1, sa: sa, sb: sb, s2: s2, t: t, m2: deVuelta(m1), h2: deVuelta(h), a2: deVuelta(a), b2: deVuelta(b) },
         inicio: 'a', encuadra: ['a0', 'b', 'gb', 'm1'],
         pasos: ['a0',
-                { sec: [['gt', 0.9, 'suave'], ['gt', 0.15], ['kt', 0.9, 'suave'], ['kt', 0.15], ['e1', 0.7, 'suave'], ['gb', 0.8, 'suave'], ['gbp', 0.15], ['a', 0.8, 'suave']], desde: 'a0' },
+                { sec: [['gt', 0.9, 'suave'], ['gt', 0.15], ['kp', 0.75, 'entra', ['mi']], ['kt', 0.35, 'sale', ['mi']], ['kt', 0.15], ['e1', 0.7, 'suave'], ['gb', 0.8, 'suave'], ['gbp', 0.15], ['a', 0.8, 'suave']], desde: 'a0' },
                 { sec: [['b', 1.4, 'suave'], ['b', 0.6], ['a', 2.0, 'freno'], ['a', 0.3],
-                        ['h', 0.8, 'entra', SUBE], ['m1', 0.8, 'sale', SUBE], ['s1', 0.8, 'suave'], ['s1', 0.15], ['sm', 0.45, 'entra'], ['s2', 0.45, 'sale'], ['s2', 0.15], ['t', 0.8, 'suave'], ['t', 0.3], ['m2', 0.7, 'suave'], ['h2', 0.8, 'entra', BAJA], ['a2', 0.8, 'sale', BAJA], ['a2', 0.2],
+                        ['h', 0.8, 'entra', SUBE], ['m1', 0.8, 'sale', SUBE], ['sp', 0.45, 'entra'], ['s1', 0.4, 'sale'], ['s1', 0.15], ['sa', 0.3, 'entra', ['md']], ['sb', 0.36, 'lineal', ['md']], ['s2', 0.3, 'sale', ['md']], ['s2', 0.15], ['t', 0.8, 'suave'], ['t', 0.3], ['m2', 0.7, 'suave'], ['h2', 0.8, 'entra', BAJA], ['a2', 0.8, 'sale', BAJA], ['a2', 0.2],
                         ['b2', 1.4, 'suave'], ['b2', 0.6], ['a2', 2.0, 'freno']], desde: 'a', dura: 15.9 }]
       }, 'a', 'a2');
     })();
