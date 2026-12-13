@@ -14379,6 +14379,132 @@ en un fichero de esta tanda; los tres commits, con la misma huella, y el árbol 
 controles de los ficheros de los robots y de la app, en verde, con el cielo entero: 328 de 328; y los de este fichero,
 en verde.
 
+## Las guaguas de tres fichas y la 111 en el asistente: las que paran de verdad, en los once idiomas (nota 133)
+
+**De dónde sale.** De la pregunta de la nota 131: las fichas de Playa del Duque y de Playa Amarilla decían guaguas que
+no paran allí, y «¿Por dónde va la guagua 111?» decía de la 111 lo que no siempre hace. Al mirarlo salieron dos más
+del mismo tipo: la ficha del Parque Natural El Montillo y, en «¿Cómo salgo del aeropuerto Sur?», la frase de la 111.
+Jérôme, el 12 de diciembre a las 19:56 (hora canaria): «Si a las 3 pregunta !», y a las dos de más, «Sí, las dos»; y
+aquí, el 13, «Si a los 2». El zip, `guaguas-l2k-nota-133.zip`, lo pasó aquí el 13 de diciembre.
+
+**Lo que entra.** Un parche, con 35 ficheros, y ningún texto nuevo de la interfaz; el service worker, igual. Tres
+fichas, en los once idiomas, con las líneas que paran, su parada y la distancia: El Duque, «Guaguas 467 y 452, parada
+Bahía del Duque, a unos 300 m; la 424, en la Plaza El Duque, a unos 500 m.»; Playa Amarilla, la parada Minerva (8182)
+a unos 350 m con la 467, y la 470 y la 415 en Ten-Bel, a 1,5 km; y El Montillo, «Guagua 101 (La Laguna — La Orotava),
+parada La Matanza, a unos 450 m.». El polaco y el rumano, montados con sus herramientas. Dos respuestas del asistente,
+en los once idiomas: la de la 111 dice que une Santa Cruz con Costa Adeje por la autopista del sur, y que parar en Los
+Cristianos y en el Aeropuerto Sur depende del horario de TITSA; la del aeropuerto Sur ya no nombra la 111. Los once
+`faq/<idioma>.json`, rehechos con `tools/generar_faq.py`. Y `tools/verificar_red.js` lleva los controles 14 (las
+guaguas de las tres fichas, con la regla de la app) y 15 (la 111 en el asistente).
+
+**Puesto y comprobado aquí.** Las sumas del zip (sus 233 huellas, bien), la del parche y su huella, las de la nota.
+Sobre el `main` de las 23:22 UTC del 12 de diciembre con la 131 y la 132, las tres notas de esta tanda dan el árbol
+que dice la nota 134 (`f0006b71`), y cada fichero es el de su copia (`repo/`), byte a byte: los 35 de esta, los 3 de
+la 135 y los 4 de la 134. Lo que dicen las fichas y las respuestas, contado aquí parada a parada con el GTFS que pasó
+Jérôme (el del 8 de diciembre): en Bahía del Duque (7156 y 7164), a 228 y 320 m, paran la 452 y la 467; en la Plaza El
+Duque (8232), a 520 m, la 424; la parada más cercana de la 471 y de la 473 está a 1.226 m (Fañabé Plaza). Minerva es
+la 8182, a 338 m, y solo para la 467; la 7306 es Estrella, a 3.439 m; la 470 y la 415 paran en Ten Bel (7327 y 7302),
+a 1.462 y 1.473 m. En La Matanza (4205 y 4028), a 447 y 451 m, paran la 101 y la 104; la 102 y la 30, en el Cruce La
+Matanza, a 1.666 y 1.678 m. De los 906 viajes-día de la 111 del 8 al 21 de diciembre, 42 pasan por Los Cristianos y
+ninguno por la terminal del Aeropuerto Sur (7571); en la plantilla del 22 en adelante, sus 11.022, por los dos. En la
+terminal paran, del 8 al 21, la 10, la 40, la 343 y la 711. Las frases, leídas en los once idiomas. El asistente, el
+polaco y el rumano, rehechos con sus herramientas: los mismos ficheros. Leído lo que cambia: solo datos y textos; las
+herramientas de prueba no piden nada a la red ni escriben. `tools/verificar_red.js`, con el 14 y el 15, en verde con
+el fichero de los horarios de `main` (el del robot del 13 de diciembre); el asistente (`auditar_faq.js` y
+`probar_faq.js`, 353 de 353), `castellano_suelto.js`, `auditar_datos.js` y el README, en verde.
+
+**Lo que no se ha podido comprobar aquí.** En un móvil de verdad: solo el Chromium de aquí. La web de TITSA de hoy: lo
+de la 467 y la 111 va con la lectura que trae la nota (copias guardadas de octubre). Y la lectura de un nativo de las
+frases nuevas.
+
+**Lo que queda.** Dos preguntas para Jérôme, con la recomendación de la nota: los comentarios de la 415 y la 470 en
+`datos/titsa.js` repiten lo de antes de Playa Amarilla (que sí, en la 136, que ya toca ese fichero); y la 468, que
+para a 371 m de Playa Amarilla solo de lunes a viernes, ¿se pone en su ficha? Y, visto aquí: en la plantilla del GTFS
+del 8 de diciembre, del 22 en adelante, 42 líneas no tienen ningún viaje, entre ellas la 10, la 40, la 101, la 102, la
+30, la 452 y la 468; es un relleno, no el horario completo, y lo dirá el robot de los horarios cuando llegue el de
+esas fechas.
+
+## El aviso del Sol de la flecha: el suyo, en los once idiomas (nota 135)
+
+**De dónde sale.** De la pregunta de la nota 130: con el Sol de objetivo, la flecha de «Apunte al cielo» avisaba con
+el aviso de su ficha, que habla de prismáticos y telescopio, y con la flecha se mira con el móvil, a simple vista.
+Jérôme, el 12 de diciembre a las 19:56 (hora canaria): «Si a las 3 pregunta !». El zip, `cielo-l2m-nota-135.zip`, lo
+pasó aquí el 13 de diciembre.
+
+**Lo que entra.** Un parche, con 3 ficheros, y un texto nuevo en los once idiomas, `cieloAvisoSolFlecha`: «No mire el
+Sol directamente: la flecha es para encontrarlo, no para mirarlo.». Lo saca la flecha (`solSinMirar`), al poner el Sol
+y al centrarlo; la ficha del Sol, los consejos de «Dónde ir» y la comprobación de la brújula siguen con el de antes.
+El service worker, igual. `tools/auditar_cielo.js` lo mira en sus partes 17 y 17a, y el título de «Idiomas» de este
+fichero cuenta la fila nueva.
+
+**Puesto y comprobado aquí.** Las sumas del zip (sus 109 huellas, bien), la del parche y su huella, las de la nota;
+sus 3 ficheros, los de su copia, byte a byte. El texto, leído en los once idiomas: dice lo mismo en todos, de usted
+(en polaco, con el infinitivo de los avisos del módulo), y en todos es más corto que el de la ficha (en castellano, 76
+caracteres frente a 106; en polaco, 99 frente a 123), así que la caja del aviso no crece. Leído lo que cambia: el
+aviso se escribe con `textContent`, como antes; ninguna petición nueva. `tools/auditar_cielo.js` con la app servida,
+323 de 323, con las dos comprobaciones del aviso; y el barrido de los idiomas, en verde con el título nuevo.
+
+**Lo que no se ha podido comprobar aquí.** En un móvil de verdad, con el Sol de verdad: solo el Chromium de aquí, con
+los sensores simulados. Y la lectura de un nativo del aviso en los diez idiomas.
+
+**Lo que queda.** Una pregunta para Jérôme, con la recomendación de la nota (que sí, en otra nota): la comprobación de
+la brújula con el Sol («Ponga el Sol dentro del círculo») lleva el aviso de la ficha, y ahí también se apunta con el
+móvil a simple vista; ¿lleva uno propio, en los once idiomas?
+
+## «Hoy no sale», fuera de A→B: en el panel de las guaguas, en los globos y en «Paradas cerca» (nota 134)
+
+**De dónde sale.** De la pregunta de la nota 132: A→B ya no ofrecía una línea de frecuencia el día que no sale ninguna
+de sus guaguas, pero el panel de las guaguas, los globos de las paradas y «Paradas cerca» la seguían dando igual.
+Jérôme, el 12 de diciembre a las 19:56 (hora canaria): «Si a las 3 pregunta !»; y aquí, el 13, «Si a los 2». El zip,
+`guaguas-l2l-nota-134.zip`, lo pasó aquí el 13 de diciembre.
+
+**Lo que entra.** Un parche, con 4 ficheros, y dos textos nuevos en los once idiomas: `busHoyNoSale` («Hoy no sale») y
+`busHoyNoSaleLineas` («Hoy no sale: 448», con su forma de varias, «Hoy no salen: 448, 915»; en chino, los números con
+«、»). En el panel de las guaguas, la línea sigue en su sitio, con su frecuencia, y debajo dice «⛔ Hoy no sale»; en el
+globo de cada parada y en «Paradas cerca», debajo de las líneas, las que hoy no salen. Es la misma regla de la nota
+132 (`busNoSaleHoy`), con los días de `sin_viajes` del fichero de los horarios. Con el panel abierto, al llegar ese
+fichero se vuelve a pintar también si hoy alguna no sale. El service worker, igual. `tools/probar_guaguas.js` lleva la
+sección 18, y el título de «Idiomas» de este fichero cuenta las dos filas nuevas.
+
+**Puesto y comprobado aquí.** Las sumas del zip (sus 163 huellas, bien), la del parche y su huella, las de la nota;
+sus 4 ficheros, los de su copia, byte a byte. Los dos textos, leídos en los once idiomas, con sus formas de una y de
+varias; en polaco, «kursują» para dos o más, con la regla de los plurales de la app. Leído lo que cambia: los textos
+pasan por `escapeHtml` antes de ir a la página; ninguna petición nueva. `tools/probar_guaguas.js`, 70 de 70, con la
+sección 18 (el día que la 448 no sale, en el panel, al buscarla, en el globo y en «Paradas cerca»; en los once
+idiomas; sin `sin_viajes`, nada; y el fichero que llega con el panel abierto); y el barrido de los idiomas, en
+búlgaro, polaco y rumano, 6.523 filas completas, lo mismo que dice el título.
+
+**Lo que no se ha podido comprobar aquí.** En un móvil de verdad: solo el Chromium de aquí. La lectura de un nativo de
+los dos textos. Y lo que la nota vio en sus capturas: mientras el mapa vuela a una parada, el Chromium sin pantalla la
+pinta en blanco un momento, también sin la nota; en un iPhone no se ha visto.
+
+**Lo que queda.** Una pregunta para Jérôme, con la recomendación de la nota (que sí, en otra nota): las 75 líneas de
+pocas salidas no llevan `sin_viajes`, y 33 de ellas tienen algún día del 12 al 21 de diciembre sin ningún viaje (la
+468 los sábados y domingos); ¿dicen también «Hoy no sale»?
+
+**La auditoría entera de esta tanda** (las notas 133, 135 y 134, encima del `main` de las 10:06 UTC del 13 de
+diciembre, el árbol `46e1576c`), de las 12:10 a las 17:00 UTC del 13 de diciembre, sección a sección en once tramos,
+cada uno con su registro. Los once, en verde, y ningún rojo. Lo que dice: 1147 lugares, 103 con alias; preguntados al
+asistente en los once idiomas, los 1147 por su nombre entero y las 52 categorías por su rótulo; 200 pantallas y fichas
+por idioma, y ningún texto sin traducir; 1.135 etiquetas distintas; 162.404 textos leídos en el registro; 2.378
+nombres propios en cirílico y ninguna variante sospechosa; los idiomas, 61 tablas y 4.033 filas, y el barrido, 6.523
+filas completas en búlgaro, polaco y rumano; la seguridad y la codificación, 81 comprobaciones, y la CSP, 80; la red
+de guaguas, con sus 15 controles: el `noPasa` de 90 líneas en 631 tramos, 80 líneas con `viaVuelta` y 89 con
+`minutosVuelta`, los 15 nombres del GTFS de TITSA (las 183 líneas, con nombre y sin repetirlo), la ficha del Parque
+Marítimo, con la 102 y la 110 a 503 m, las de El Duque, Playa Amarilla y El Montillo, y la 111 del asistente, las
+cuatro en los once idiomas; las guaguas, 70 de 70; el robot de los horarios, 101, la herramienta de los recorridos,
+45, y el vigía de los estados, 31; las rutas, 107 de 107; la dirección de «A→B», 155 de 155; «Organice su día», 686 de
+686, y sus botones, 76 de 76; los avisos de AEMET, 32 de 32 y 200 de 200; el «atrás» del móvil, 25 de 25, y las cifras
+rectas, 14; el service worker, 149; el mapa, 137, y el globo del borde, 83; «He olvidado mi contraseña», 122 de 122;
+la página de la cuenta, 239 de 239; lo que pide Google Play, 270 de 270; el aviso de instalar, 79 de 79; el estado de
+los lugares, 29 de 29; el perfil, 155; «Su cuerpo», 879; el entrenador, 89; la isla en 3D, 57; las emergencias, 305 y
+42; «Antes de salir» y «Mi coche», 250; el «Pase de viaje», 475 de 475; el cielo, 329 de 329; los tours de Jérôme, en
+los once idiomas y en cuatro tamaños; y `app/www/`, 260 ficheros. Y el árbol, sin cambios al acabar. Después, encima
+del `main` de las 13:56 UTC del 13 de diciembre (tres commits de los robots: los terremotos, los avisos de AEMET y las
+alertas, ninguno en un fichero de esta tanda; los cuatro commits, con la misma huella, y el árbol que da juntarlos a
+tres bandas), los controles de los ficheros de los robots y de la app, en verde, con el cielo entero: 329 de 329; y
+los de este fichero, en verde.
+
 ## La política de privacidad · lo que decía y lo que la app hace
 
 Decía dos cosas que no eran ciertas, en los diez idiomas:
