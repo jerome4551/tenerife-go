@@ -1413,6 +1413,11 @@ async function pantallas(b) {
 
 /* la luz roja, la carta del cielo y el cambio de idioma con el panel abierto */
 async function extras(p) {
+  /* «de dia se va a la noche cerrada» pide que sea de dia: el reloj de la pagina,
+     a las 13:00 UTC del 13 de diciembre (el Sol a 38°). Con el reloj de verdad, la
+     noche del 13-12 la carta se abria, como debe, en «Ahora», y esta prueba salia
+     roja por la hora a la que pasaba (auditoria de la nota 129, 13-12 por la noche). */
+  await p.clock.setFixedTime(new Date('2026-12-13T13:00:00Z'));
   const r = await p.evaluate(async () => {
     const out = {};
     setLang('es');
@@ -1461,6 +1466,7 @@ async function extras(p) {
     TG_CIELO.cerrar();
     return out;
   });
+  await p.clock.setSystemTime(new Date());        // el reloj, de vuelta a hoy
   ok(r.titulo === r.esperado[0] && r.pestana.includes(r.esperado[1]), 'con el panel abierto, al pasar al aleman se repinta en aleman', JSON.stringify([r.titulo, r.pestana]));
   ok(r.rojoVisible && r.rojoPuesto && !r.rojoAlCerrar && r.rojoAlAbrir && r.rojoGuardado === '1' && r.rojoQuitado,
      'la luz roja: se pone, se quita al cerrar el panel, vuelve al abrirlo y se recuerda', JSON.stringify(r));
