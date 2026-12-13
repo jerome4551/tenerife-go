@@ -34,6 +34,8 @@ Uso:
   python3 tools/gtfs_horarios.py --bajar --emitir --informe F.md --nivel F
                                                       lo del robot: baja el GTFS como el vigia (su certificado
                                                       intermedio y su robots.txt) y deja su informe y su nivel
+          ... --guardar G.zip --estado E.json         y, para tools/robot_recorridos.py (nota 136), guarda el ZIP
+                                                      que ha bajado y deja su estado: si hay recorridos que rehacer
   python3 tools/gtfs_horarios.py ZIP --rehacer-no-pasa
                                                       rehace el noPasa de las lineas de frecuencia en datos/titsa.js
                                                       con ese ZIP (nota 127): solo eso
@@ -1057,15 +1059,19 @@ def ejecutar(a, bajar_fn=bajar_gtfs, hoy=None, salida_ruta=SALIDA):
     def valor(op):
         return a[a.index(op) + 1] if op in a and a.index(op) + 1 < len(a) else None
     informe_f, nivel_f = valor('--informe'), valor('--nivel')
-    valores = {informe_f, nivel_f}
+    guardar_f, estado_f = valor('--guardar'), valor('--estado')   # nota 136
+    valores = {informe_f, nivel_f, guardar_f, estado_f}
     zip_ruta = next((x for x in a if not x.startswith('-') and x not in valores), None)
     emitir, comprobar, bajar, forzar = ('--emitir' in a), ('--comprobar' in a), ('--bajar' in a), ('--forzar' in a)
     rehacer = '--rehacer-no-pasa' in a
     md = []
     codigo = 0
+    estado = {'nivel': 'alarma', 'escrito': False, 'faltan': {}, 'no_pasa_entero': []}   # nota 136
     try:
         if bajar:
             datos = bajar_fn()
+            if guardar_f:
+                open(guardar_f, 'wb').write(datos)
         elif zip_ruta:
             datos = open(zip_ruta, 'rb').read()
         else:
@@ -1139,12 +1145,21 @@ def ejecutar(a, bajar_fn=bajar_gtfs, hoy=None, salida_ruta=SALIDA):
             else:
                 io.open(salida_ruta, 'w', encoding='utf-8', newline='\n').write(r['texto'])
                 print('escrito ' + os.path.relpath(salida_ruta, RAIZ))
+                estado['escrito'] = True
         if nivel == 'alarma' and (emitir or bajar):
             codigo = max(codigo, 1)
+        # nota 136: lo que tools/robot_recorridos.py mira para saber si hay recorridos que rehacer: las paradas por las
+        # que pasa una linea de frecuencia y no estan en su recorrido (nota 128), y los sentidos que dejan de pasar, o
+        # vuelven a pasar, por todas sus paradas (nota 127)
+        estado.update(nivel=nivel, faltan=r['faltan'], desde=s['desde'], hasta=s['hasta'], sha256=s['fuente']['sha256'],
+                      no_pasa_entero=[[l['id'], sentido, bool(todas_g)] for l, sentido, solo_g, solo_r, todas_g, todas_r
+                                      in r['no_pasa_distinto'] if todas_g != todas_r])
     if informe_f:
         io.open(informe_f, 'w', encoding='utf-8').write('\n'.join(md) + '\n')
     if nivel_f:
         io.open(nivel_f, 'w', encoding='utf-8').write(nivel + '\n')
+    if estado_f:
+        io.open(estado_f, 'w', encoding='utf-8').write(json.dumps(estado, ensure_ascii=False, sort_keys=True) + '\n')
     return codigo, nivel, '\n'.join(md)
 
 
@@ -1328,6 +1343,25 @@ def probar():
         open(roto, 'wb').write(b'<html>no es un zip</html>')
         c, n, md = ejecutar([roto, '--emitir', '--nivel', niv], hoy=dt.date(2099, 1, 5), salida_ruta=dest)
         ok(c == 2 and n == 'alarma' and 'ABORTADO' in md, 'un ZIP que no es un ZIP: ABORTADO, alarma, sale 2')
+        # nota 136: --guardar deja el ZIP que ha bajado, y --estado, lo que mira tools/robot_recorridos.py
+        gz, est = os.path.join(d, 'bajado.zip'), os.path.join(d, 'estado.json')
+        c, n, md = ejecutar(['--bajar', '--emitir', '--informe', inf, '--nivel', niv, '--guardar', gz, '--estado', est],
+                            bajar_fn=lambda: datos, hoy=dt.date(2099, 1, 5), salida_ruta=dest)
+        e = json.load(io.open(est, encoding='utf-8')) if os.path.exists(est) else {}
+        r_ = calcular(datos)
+        npe = [[l['id'], sentido, bool(tg)] for l, sentido, sg, sr, tg, tr in r_['no_pasa_distinto'] if tg != tr]
+        ok(os.path.exists(gz) and open(gz, 'rb').read() == datos and e.get('nivel') == n and e.get('escrito') is True
+           and e.get('faltan') == r_['faltan'] and e.get('no_pasa_entero') == npe and len(npe) > 10 and all(x[2] is True for x in npe)
+           and e.get('desde') == s['desde'] and e.get('hasta') == s['hasta'] and e.get('sha256') == s['fuente']['sha256'],
+           'nota 136: con --guardar, el ZIP bajado, tal cual; con --estado, el nivel, que se escribió, las fechas, y lo que '
+           'hay que rehacer (en el GTFS de prueba las lineas de frecuencia de verdad no tienen viajes: %d sentidos que «ya no '
+           'pasan»)' % len(npe))
+        if os.path.exists(gz):
+            os.remove(gz)
+        c, n, md = ejecutar(['--bajar', '--emitir', '--guardar', gz, '--estado', est], bajar_fn=caida, hoy=dt.date(2099, 1, 5), salida_ruta=dest)
+        e = json.load(io.open(est, encoding='utf-8')) if os.path.exists(est) else {}
+        ok(not os.path.exists(gz) and e == {'nivel': 'alarma', 'escrito': False, 'faltan': {}, 'no_pasa_entero': []},
+           'nota 136: sin poder bajarlo, ni ZIP ni nada que rehacer, y el estado dice alarma y que no se escribió')
     # nota 127: los festivos en el fichero
     ok(s['festivos'] == [], 'nota 127: «festivos» va en el fichero (en el GTFS de prueba, todos los días igual: ninguno)')
     extra = [('348', 'E%d' % k, [(rec[0], hhmm(700 + k)), (rec[1], hhmm(701 + k))]) for k in range(8)]
@@ -1620,8 +1654,25 @@ def probar_flujo(ok):
         ok('NIVEL=alarma' in y and 'exit 1' in y, 'el flujo: sin informe o sin nivel, alarma; con alarma, en rojo')
         ok(re.search(r'permissions:\s*\n\s*contents: write\s*\n\s*issues: write\s*\n', y) is not None, 'el flujo: solo los permisos que necesita')
         ok('${{ github.event' not in y, 'el flujo no mete en sus órdenes nada que venga del evento')
-        ok('python3 tools/gtfs_horarios.py --bajar --emitir --informe' in y and 'git add datos/titsa-horarios.json' in y,
-           'el flujo corre este programa y sube solo datos/titsa-horarios.json')
+        ok('python3 tools/gtfs_horarios.py --bajar --emitir --informe' in y and 'git add datos/titsa-horarios.json datos/titsa.js' in y,
+           'el flujo corre este programa y sube datos/titsa-horarios.json y, si los rehace el robot de los recorridos, datos/titsa.js')
+        # nota 136: el robot de los recorridos, con el mismo ZIP y el estado de este programa
+        ok('--guardar "$RUNNER_TEMP/gtfs.zip" --estado "$RUNNER_TEMP/horarios-estado.json"' in y
+           and 'python3 tools/robot_recorridos.py "$RUNNER_TEMP/gtfs.zip" --estado "$RUNNER_TEMP/horarios-estado.json" --informe "$RUNNER_TEMP/horarios.md" --nivel "$RUNNER_TEMP/horarios.nivel"' in y
+           and re.search(r"id: recorridos\s*\n\s*if: steps\.rehacer\.outcome == 'success'", y) is not None,
+           'nota 136: el flujo guarda el ZIP y el estado, y rehace los recorridos solo si los horarios salieron bien, con ese ZIP')
+        ok('cp "$RUNNER_TEMP/titsa.js.antes" datos/titsa.js' in y and 'cp "$RUNNER_TEMP/titsa-horarios.json.antes" datos/titsa-horarios.json' in y,
+           'nota 136: si el robot de los recorridos se cae, el flujo deja los dos ficheros como estaban y lo dice en el informe')
+        orden = [y.find(x) for x in ('id: recorridos', 'id: avisar', 'id: guardar', 'gh issue close')]
+        ok(-1 not in orden and orden == sorted(orden)
+           and "if: always() && steps.guardar.outcome == 'success' && steps.avisar.outputs.nivel == 'en-orden'" in y,
+           'nota 136: los recorridos, antes del aviso; y la incidencia se cierra sola solo con todo en orden y lo de esta vuelta ya subido')
+        ok('uses: actions/setup-node@v4' in y, 'nota 136: el flujo tiene node, para tools/verificar_red.js')
+        i, j = y.find('id: guardar'), y.find('name: Cerrar la incidencia')
+        g = y[i:j] if 0 <= i < j else ''
+        orden = [g.find(x) for x in ('git pull --rebase', 'node tools/verificar_red.js', 'git push')]
+        ok('RECORRIDOS=si' in g and -1 not in orden and orden == sorted(orden) and '[ -n "$RECORRIDOS" ] && ! node tools/verificar_red.js' in g,
+           'nota 136: con los recorridos del robot, la red se comprueba otra vez después del pull y antes de subir')
     else:
         ok(False, 'el flujo .github/workflows/horarios-titsa.yml existe')
 

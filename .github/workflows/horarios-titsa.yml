@@ -13,8 +13,16 @@
 # o leer el GTFS, el horario completo ya se acabo, o el fichero nuevo perderia lineas o la mitad de los viajes; con
 # alarma no se escribe nada y la app sigue con el fichero de antes.
 #
-# LUNES Y JUEVES, a las 05:47 UTC (TITSA rehace su fichero hacia las 04:00 de Canarias). Sube solo
-# datos/titsa-horarios.json, y solo si cambia. Uso a mano: pestana Actions -> "Horarios TITSA" -> Run workflow.
+# LOS RECORRIDOS (nota 136, 13 de diciembre de 2026; Jerome: «tener un bot que actualiza las informaciones! Que si no
+# siempre tendré que hacer las verificaciones», y «Sí, que los rehaga»). Si con el GTFS de esta vuelta una linea de
+# frecuencia pasa por paradas que no estan en su recorrido de la app, o deja de pasar por todo un sentido, el robot los
+# rehace el solo, como una nota (tools/robot_recorridos.py), y los sube con los horarios solo si pasan sus
+# comprobaciones (tools/verificar_red.js, el mismo GTFS otra vez sin cambios, los horarios con --comprobar, y que no es
+# un cambio grande). Si no, deja todo como estaba y lo dice en la incidencia: entonces si hace falta una nota.
+#
+# LUNES Y JUEVES, a las 05:47 UTC (TITSA rehace su fichero hacia las 04:00 de Canarias). Sube
+# datos/titsa-horarios.json y, si los ha rehecho, datos/titsa.js, y solo si cambian. Con todo en orden, cierra la
+# incidencia que siguiera abierta. Uso a mano: pestana Actions -> "Horarios TITSA" -> Run workflow.
 
 name: Horarios TITSA
 
@@ -38,11 +46,39 @@ jobs:
     steps:
       - uses: actions/checkout@v5
 
+      # para tools/verificar_red.js, que comprueba los recorridos que rehace el robot (nota 136)
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
       - name: Bajar el GTFS de TITSA y rehacer los horarios
         id: rehacer
         env:
           PYTHONIOENCODING: utf-8
-        run: python3 tools/gtfs_horarios.py --bajar --emitir --informe "$RUNNER_TEMP/horarios.md" --nivel "$RUNNER_TEMP/horarios.nivel"
+        run: python3 tools/gtfs_horarios.py --bajar --emitir --informe "$RUNNER_TEMP/horarios.md" --nivel "$RUNNER_TEMP/horarios.nivel" --guardar "$RUNNER_TEMP/gtfs.zip" --estado "$RUNNER_TEMP/horarios-estado.json"
+
+      # Nota 136: solo si los horarios salieron bien. El programa no sale en rojo: lo que pase va a su informe y a su
+      # nivel. Si aun asi se cayera, se deja todo como estaba y se avisa igual.
+      - name: Rehacer los recorridos si TITSA los ha cambiado
+        id: recorridos
+        if: steps.rehacer.outcome == 'success'
+        env:
+          PYTHONIOENCODING: utf-8
+        run: |
+          cp datos/titsa.js "$RUNNER_TEMP/titsa.js.antes"
+          cp datos/titsa-horarios.json "$RUNNER_TEMP/titsa-horarios.json.antes"
+          if ! python3 tools/robot_recorridos.py "$RUNNER_TEMP/gtfs.zip" --estado "$RUNNER_TEMP/horarios-estado.json" --informe "$RUNNER_TEMP/horarios.md" --nivel "$RUNNER_TEMP/horarios.nivel" --lineas "$RUNNER_TEMP/recorridos.txt"; then
+            cp "$RUNNER_TEMP/titsa.js.antes" datos/titsa.js
+            cp "$RUNNER_TEMP/titsa-horarios.json.antes" datos/titsa-horarios.json
+            : > "$RUNNER_TEMP/recorridos.txt"
+            if [ "$(cat "$RUNNER_TEMP/horarios.nivel" 2>/dev/null)" = "en-orden" ]; then echo aviso > "$RUNNER_TEMP/horarios.nivel"; fi
+            {
+              echo
+              echo "## Los recorridos no se han podido rehacer solos (nota 136)"
+              echo
+              echo "El programa de los recorridos se ha caído: se ha dejado todo como estaba. El registro de esta vuelta: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+            } >> "$RUNNER_TEMP/horarios.md"
+          fi
 
       # Aunque el paso de antes salga en rojo (alarma, o el programa caido): si no dejo su informe o su nivel, se
       # cuenta como alarma y se avisa igual.
@@ -80,25 +116,63 @@ jobs:
       # Despues del aviso, y solo si el programa salio bien (sin alarma): si el aviso falla, el flujo sale en rojo y no
       # se sube nada, asi que la siguiente vuelta vuelve a avisar.
       - name: Guardar los horarios en el repo
+        id: guardar
         if: always() && steps.avisar.outcome == 'success' && steps.rehacer.outcome == 'success'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add datos/titsa-horarios.json
+          git add datos/titsa-horarios.json datos/titsa.js
           if git diff --cached --quiet; then
             echo "Sin cambios que guardar"
             exit 0
           fi
           FECHAS=$(python3 -c "import json; d = json.load(open('datos/titsa-horarios.json', encoding='utf-8')); print('del %s al %s' % (d['desde'], d['hasta']))")
-          git commit -m "Horarios TITSA: $FECHAS"
+          RECORRIDOS=
+          if git diff --cached --quiet -- datos/titsa.js; then
+            git commit -m "Horarios TITSA: $FECHAS"
+          else
+            RECORRIDOS=si
+            LINEAS=$(cat "$RUNNER_TEMP/recorridos.txt" 2>/dev/null || true)
+            git commit -m "Horarios y recorridos TITSA: $FECHAS; recorridos rehechos por el robot (nota 136)${LINEAS:+: $LINEAS}"
+          fi
           for i in 1 2 3 4; do
-            if git pull --rebase origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}"; then
-              exit 0
+            if git pull --rebase origin "${GITHUB_REF_NAME}"; then
+              # Nota 136: con los recorridos del robot y lo que se haya subido mientras tanto, la red se comprueba otra vez;
+              # si no pasa, no se sube nada (y si choca con lo subido, el pull de arriba falla: tampoco)
+              if [ -n "$RECORRIDOS" ] && ! node tools/verificar_red.js > "$RUNNER_TEMP/red-al-subir.txt" 2>&1; then
+                tail -n 20 "$RUNNER_TEMP/red-al-subir.txt"
+                echo "::error::Con lo que se ha subido mientras tanto, la red no pasa tools/verificar_red.js: no se sube nada (nota 136)"
+                exit 1
+              fi
+              if git push origin "HEAD:${GITHUB_REF_NAME}"; then
+                exit 0
+              fi
             fi
             sleep $((i * 10))
           done
           echo "::error::No se pudieron guardar los horarios"
           exit 1
+
+      # Nota 136: con todo en orden en esta vuelta (y lo de esta vuelta ya subido), la incidencia que siguiera abierta se
+      # cierra sola, con el informe de esta vuelta: no queda nada que mirar.
+      - name: Cerrar la incidencia si todo esta en orden
+        if: always() && steps.guardar.outcome == 'success' && steps.avisar.outputs.nivel == 'en-orden'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TITULO="TITSA: revisar los horarios de las guaguas"
+          N=$(gh issue list --state open --search "in:title \"$TITULO\"" --json number --jq '.[0].number // empty' || true)
+          if [ -z "$N" ]; then
+            echo "Sin incidencia abierta"
+            exit 0
+          fi
+          {
+            echo "Todo en orden en esta vuelta: se cierra sola (nota 136)."
+            echo
+            cat "$RUNNER_TEMP/horarios.md"
+          } > "$RUNNER_TEMP/cierre.md"
+          gh issue comment "$N" --body-file "$RUNNER_TEMP/cierre.md"
+          gh issue close "$N" --reason completed
 
       - name: En rojo si hay alarma
         if: always()
