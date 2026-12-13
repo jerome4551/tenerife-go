@@ -14505,6 +14505,98 @@ alertas, ninguno en un fichero de esta tanda; los cuatro commits, con la misma h
 tres bandas), los controles de los ficheros de los robots y de la app, en verde, con el cielo entero: 329 de 329; y
 los de este fichero, en verde.
 
+## Jérôme, nota 129: el bloque 23 (799 con vídeo), la cámara que cambia de lado sin prisa y la silla (13 de diciembre)
+
+**De dónde sale.** El zip de la sesión del entrenador, `jerome-entrenador-nota-129.zip` (sus 139 huellas, bien), que
+Jérôme pasó aquí el 13 de diciembre a las 17:11 UTC. Es lo que Jérôme pidió el 12 al abrir aquella conversación
+(«arranca con el bloque 23») y lo que contestó a dos de las cosas que la nota 84 dejaba para decidir: la cámara que
+pasaba deprisa al otro lado («Verifícalo y arreglarlo») y la etiqueta «Banco» del vídeo de la silla («Cámbialo a
+silla»). Trae tres parches, del `0039` al `0041`, hechos y auditados por esa sesión encima del `main` del 12 de
+diciembre a las 15:07 UTC.
+
+**Lo que entra.** El `0039`: «Sentarse y levantarse con un pie adelantado» lleva la silla en su material, y no el
+banco, en el catálogo y en la copia de las rutinas. Así, la pastilla de la ficha y las etiquetas del vídeo dicen
+«Silla», con el texto que ya estaba en los once idiomas, y las huellas del catálogo de `tools/probar_cuerpo.js`
+cambian con ella. En el catálogo quedan 129 fichas con banco y 51 con silla. El `0040`: la cámara cambia de lado sin
+prisa. La sesión del entrenador la midió en el reproductor, cuadro a cuadro, en los 44 vídeos con dos juegos de
+vistas: catorce pasaban de 125° por segundo (lo más, 343°, en el desplazamiento lateral con media vuelta y con ↻), y
+ahora ninguno pasa de 120. La cámara va a paso constante en cada cambio; en cinco vídeos el cambio empieza unos tramos
+antes de la media vuelta y acaba unos después; y las pausas de dentro del cambio ya no cuentan. En los 768 vídeos de
+antes el cuerpo hace lo mismo, cuadro a cuadro. Lo que se paga, según la nota: en 17 de los 44 se le ve un momento más
+de perfil mientras la cámara cambia de lado, y en los cinco del reparto Jérôme sale algo más pequeño (hasta un 5,3 %).
+El `0041`: el bloque 23, con botellas y garrafas: hombros, espalda y pecho (31 vídeos más, 799 de 958). Los nueve que
+trabajan un lado lo hacen de un lado y después del otro, y en ocho la cámara cambia de lado con él. En lo que se hace
+con un brazo o una pierna y después con el otro, la estela pasa al que trabaja: los siete de un brazo de este bloque y
+doce de antes. Y el material nuevo: la garrafa de pie entre las dos palmas, la botella que espera tumbada y la toalla
+doblada. Trece trozos del entrenador cambian de nombre (tres con el `0040` y diez con el `0041`). `sw.js`,
+`index.html`, `modulos/cuerpo.js` y las fichas de los once idiomas no cambian: lo que se lee en los vídeos es el texto
+de las fichas, que ya estaba.
+
+**Puesto y comprobado aquí.** Las sumas de los tres parches, las de la nota. Encima del `main` de las 17:24 UTC del 13
+de diciembre (el de las notas 133, 135 y 134), los tres entran con `git am` a secas, en el orden de la nota. Los 39
+ficheros que tocan quedan, byte a byte, como los de `repo/` del zip, y son los mismos de la lista de la nota.
+`construir.py --comprobar` (el motor, los 19 trozos y `con-video.json` salen de sus fuentes) y `app_preparar.js
+--comprobar` (los trozos viajan en el paquete), en verde. En las líneas nuevas no hay red, ni `eval`, ni `innerHTML`,
+ni enlaces `http`. Los JSON se leen y `con-video.json` lleva los 799. La ficha de la silla dice `["silla"]` en su
+material y «fuera» en su sitio. Las cuentas sin navegador dan lo que dice la nota: `contactos.js`, los 799 dentro de
+los límites; `movimiento.js`, ninguno fuera, lo clavado 0,000 cm, el cuerpo 10,8 cm por cuadro y una mano o un pie
+34,4; `espejos.js`, 30.732 parejas y los dos de siempre; `rotada.js`, todas las articulaciones casan; y `camara.js`,
+52 vídeos con segundo juego de vistas, 17 que se dan la vuelta y quedan de espaldas en alguna vista y 8 que entran de
+espaldas adrede. Y la página de muestra (no va en la app), como pide la nota, dice ya que los bloques 1 a 23, la
+cámara que cambia de lado sin prisa y la estela en la mano que trabaja están en la app: es un commit aparte.
+
+**Lo que no se ha podido comprobar aquí.** Como dice la nota, nada en un teléfono de verdad: la cámara se ha visto en
+movimiento en los tres clips del zip, y el bloque 23, en cuadros sueltos. Aquí no se han mirado los vídeos en
+movimiento. Y dónde va el pie, qué mano se apoya o cómo se incorpora de estar tumbado de lado son decisiones de esa
+sesión donde la ficha no lo dice, sin fisioterapeuta ni entrenador.
+
+**Para decidir (Jérôme), lo que deja la nota 129.** Si la cámara, vista en movimiento en los tres clips, va bien así o
+más despacio todavía (lo más deprisa que queda, 120° por segundo, es la carrera de espaldas con ↻; la nota propone
+dejarla así). Si con ↻, en los cinco remos, la cámara sigue viéndole la espalda y pasando por detrás de él al cambiar
+de lado (la nota propone que sí). La garrafa pequeña, de dos litros, en el remo con una mano apoyada en el banco del
+parque: la de cinco litros no cabe entre la mano y el suelo, y la ficha no dice el tamaño (la nota propone dejarla).
+La toalla doblada de la rotación externa, o enrollada para que se vea más. Cuatro vídeos con un giro de muñeca de 22°
+a 43° en un cuadro (el press en el suelo y los remos de la pared, la mesa y el banco): la nota propone dejarlos para
+el repaso de la mano, con los de antes. Y tres de antes que en el segundo lado solo se dan la vuelta (la abducción y
+la aducción tumbado de lado y el libro abierto), que van con «los de un solo lado», ya en el orden de Jérôme. Siguen
+pendientes los de la nota 84 (los tres en que la media vuelta es parte del ejercicio, los 16 del censo de la cámara y
+los ocho que entran de espaldas adrede) y los de la 81 (el gateo y la plancha en V invertida).
+
+**Lo que queda.** 159 fichas sin vídeo, los bloques 24 a 28. Lo siguiente, según la nota: el repaso de la mano que
+quiere girar de golpe, empezando por los 39 vídeos de más de 90°; el bloque 24, con botellas o garrafas, piernas y
+abdomen (27); y los de un solo lado, en tandas de 30.
+
+**La auditoría entera** (la nota 129, encima del `main` de las 17:24 UTC del 13 de diciembre, el árbol `79404af2`), de
+las 17:46 a las 22:42 UTC del 13 de diciembre, sección a sección en once tramos, cada uno con su registro. Diez, y la
+app, en verde; el 10, en rojo por una sola prueba del cielo, de 329: «la carta del cielo se abre en plena noche y
+pinta estrellas». La prueba abre la carta del 13 de diciembre y espera que la app, abierta de día, salte a la noche
+cerrada. Pasó entre las 19:04 y las 20:24 UTC de ese mismo 13, con el Sol a más de 11° bajo el horizonte, y la app
+abrió la carta, como debe, en «Ahora», con las estrellas pintadas (673 píxeles claros, más de los 200 que pide). No es
+de la nota 129, que no toca ningún fichero del cielo; la auditoría de las notas 133 a 135, esa misma tarde y de día,
+pasó esta prueba en verde. Se arregla la prueba, no la app: para esa parte pone el reloj de la página a las 13:00 UTC
+del 13 de diciembre (el Sol a 38°) y luego lo devuelve a hoy, como ya hace la parte de los avisos (un commit aparte,
+en `tools/auditar_cielo.js`). Con ese arreglo, el cielo otra vez entero, de las 22:50 a las 22:57 UTC, de noche y con
+las mismas fuentes que la auditoría: 329 de 329, en verde, y esa prueba también (646 píxeles claros). Lo que dice el
+resto: 1147 lugares, 103 con alias; preguntados al asistente en los once idiomas, los 1147 por su nombre entero y las
+52 categorías por su rótulo; 200 pantallas y fichas por idioma, y ningún texto sin traducir; 1.135 etiquetas
+distintas; 162.404 textos leídos en el registro; 2.378 nombres propios en cirílico y ninguna variante sospechosa; los
+idiomas, 61 tablas y 4.033 filas, y el barrido, 6.523 filas completas en búlgaro, polaco y rumano; la seguridad y la
+codificación, 81 comprobaciones, y la CSP, 80; las guaguas, 70 de 70; el robot de los horarios, 101, la herramienta de
+los recorridos, 45, y el vigía de los estados, 31; las rutas, 107 de 107; la dirección de «A→B», 155 de 155; «Organice
+su día», 686 de 686, y sus botones, 76 de 76; los avisos de AEMET, 32 de 32 y 200 de 200; el «atrás» del móvil, 25 de
+25, y las cifras rectas, 14; el service worker, 149; el mapa, 137, y el globo del borde, 83; «He olvidado mi
+contraseña», 122 de 122; la página de la cuenta, 239 de 239; lo que pide Google Play, 270 de 270; el aviso de
+instalar, 79 de 79; el estado de los lugares, 29 de 29; el perfil, 155; «Su cuerpo», 879; el entrenador, 89; la isla
+en 3D, 57; las emergencias, 305 y 42; «Antes de salir» y «Mi coche», 250; el «Pase de viaje», 475 de 475; los tours de
+Jérôme, en los once idiomas y en cuatro tamaños; y `app/www/`, 260 ficheros. Y el árbol, sin cambios al acabar.
+Después, encima del `main` de las 23:07 UTC del 13 de diciembre, los mismos controles pasaron la medianoche, y otra
+prueba del cielo salió en rojo por la misma razón: la captura de la carta de esa noche, abierta en «Ahora», llevaba ya
+la fecha del 14, y la prueba esperaba la del 13; la app, bien. De día, encima del `main` de las 08:45 UTC del 14 de
+diciembre (diecinueve commits de los robots: los avisos de AEMET, seis veces, los terremotos y las alertas, cinco cada
+uno, los elementos de los satélites, dos, y el boletín del INVOLCAN; ninguno en un fichero de esta nota; los seis
+commits, con la misma huella, y el árbol que da juntarlos a tres bandas), los controles de los ficheros de los robots
+y de la app, en verde, con el cielo entero: 329 de 329; y los de este fichero, en verde.
+
 ## La política de privacidad · lo que decía y lo que la app hace
 
 Decía dos cosas que no eran ciertas, en los diez idiomas:
