@@ -9554,6 +9554,10 @@ Object.assign(UI_TX, {"busNoDisponible": {"es": "Sin guagua", "en": "No bus", "f
 /* Nota 134: «Hoy no sale», de una linea de frecuencia que hoy no sale (busNoSaleHoy), en el panel de las guaguas; y
    con las lineas, en el globo de la parada y en «Paradas cerca» ({l}; {n}, cuantas: una o varias). */
 Object.assign(UI_TX, {"busHoyNoSale": {"es": "Hoy no sale", "en": "Not running today", "fr": "Ne circule pas aujourd’hui", "de": "Fährt heute nicht", "it": "Oggi non circola", "nl": "Rijdt vandaag niet", "zh": "今天不发车", "zht": "今天不發車", "bg": "Днес не се движи", "pl": "Dziś nie kursuje", "ro": "Astăzi nu circulă"}, "busHoyNoSaleLineas": {"es": "Hoy no sale: {l}|Hoy no salen: {l}", "en": "Not running today: {l}", "fr": "Ne circule pas aujourd’hui : {l}|Ne circulent pas aujourd’hui : {l}", "de": "Fährt heute nicht: {l}|Fahren heute nicht: {l}", "it": "Oggi non circola: {l}|Oggi non circolano: {l}", "nl": "Rijdt vandaag niet: {l}|Rijden vandaag niet: {l}", "zh": "今天不发车：{l}", "zht": "今天不發車：{l}", "bg": "Днес не се движи: {l}|Днес не се движат: {l}", "pl": "Dziś nie kursuje: {l}|Dziś nie kursują: {l}", "ro": "Astăzi nu circulă: {l}"}});
+/* Nota 137: cuando vuelve a salir una linea que hoy no sale, corto ({w}, el dia de la semana; {n}, el del mes; {h}, la
+   hora de su primera salida): en el panel de las guaguas, detras de «Hoy no sale» (busVuelve, {c}); en el globo de la
+   parada y en «Paradas cerca», entre parentesis detras del numero de la linea. */
+Object.assign(UI_TX, {"busVuelve": {"es": "vuelve a salir: {c}", "en": "runs again: {c}", "fr": "reprend : {c}", "de": "fährt wieder: {c}", "it": "riprende: {c}", "nl": "rijdt weer: {c}", "zh": "恢复发车：{c}", "zht": "恢復發車：{c}", "bg": "тръгва отново: {c}", "pl": "ponownie: {c}", "ro": "circulă din nou: {c}"}, "busCuandoDiaHora": {"es": "{w} {n}, {h}", "en": "{w} {n}, {h}", "fr": "{w} {n}, {h}", "de": "{w}, {n}., {h}", "it": "{w} {n}, {h}", "nl": "{w} {n}, {h}", "zh": "{n}日{w} {h}", "zht": "{n}日{w} {h}", "bg": "{w}, {n}, {h}", "pl": "{w}, {n}, {h}", "ro": "{w}, {n}, {h}"}, "busCuandoDia": {"es": "{w} {n}", "en": "{w} {n}", "fr": "{w} {n}", "de": "{w}, {n}.", "it": "{w} {n}", "nl": "{w} {n}", "zh": "{n}日{w}", "zht": "{n}日{w}", "bg": "{w}, {n}", "pl": "{w}, {n}", "ro": "{w}, {n}"}, "busCuandoMananaHora": {"es": "mañana, {h}", "en": "tomorrow, {h}", "fr": "demain, {h}", "de": "morgen, {h}", "it": "domani, {h}", "nl": "morgen, {h}", "zh": "明天 {h}", "zht": "明天 {h}", "bg": "утре, {h}", "pl": "jutro, {h}", "ro": "mâine, {h}"}, "busCuandoManana": {"es": "mañana", "en": "tomorrow", "fr": "demain", "de": "morgen", "it": "domani", "nl": "morgen", "zh": "明天", "zht": "明天", "bg": "утре", "pl": "jutro", "ro": "mâine"}});
 Object.assign(UI_TX, {"photoLoading": {"es": "Cargando", "en": "Loading", "fr": "Chargement", "de": "Lädt", "it": "Caricamento", "nl": "Laden", "zh": "加载中", "zht": "載入中", "bg": "Зареждане", pl: "Wczytywanie", ro: "Se încarcă"}});
 Object.assign(UI_TX, {"gasPrecioG95": {"es": "Gasolina 95", "en": "Petrol 95", "fr": "Essence 95", "de": "Benzin 95", "it": "Benzina 95", "nl": "Benzine 95", "zh": "95号汽油", "zht": "95號汽油", "bg": "Бензин 95", "pl": "Benzyna 95", "ro": "Benzină 95"}, "gasPrecioDiesel": {"es": "Diésel", "en": "Diesel", "fr": "Gazole", "de": "Diesel", "it": "Gasolio", "nl": "Diesel", "zh": "柴油", "zht": "柴油", "bg": "Дизел", "pl": "Olej napędowy", "ro": "Motorină"}, "gasBarataUna": {"es": "la más barata de {m}", "en": "the cheapest in {m}", "fr": "la moins chère de {m}", "de": "die günstigste in {m}", "it": "la più economica di {m}", "nl": "de goedkoopste in {m}", "zh": "{m}最便宜", "zht": "{m}最便宜", "bg": "най-евтината в {m}", "pl": "najtańsza w {m}", "ro": "cea mai ieftină din {m}"}, "gasBarataVarias": {"es": "entre las {n} más baratas de {m}", "en": "one of the {n} cheapest in {m}", "fr": "parmi les {n} moins chères de {m}", "de": "unter den {n} günstigsten in {m}", "it": "tra le {n} più economiche di {m}", "nl": "bij de {n} goedkoopste in {m}", "zh": "{m}最便宜的{n}家之一", "zht": "{m}最便宜的{n}家之一", "bg": "сред {n}-те най-евтини в {m}", "pl": "wśród {n} najtańszych w {m}", "ro": "printre cele {n} mai ieftine din {m}"}, "gasPrecioFecha": {"es": "Precio oficial del Ministerio · {f}", "en": "Official price (Spanish Ministry) · {f}", "fr": "Prix officiel du ministère · {f}", "de": "Amtlicher Preis des Ministeriums · {f}", "it": "Prezzo ufficiale del Ministero · {f}", "nl": "Officiële prijs van het ministerie · {f}", "zh": "西班牙政府官方价格 · {f}", "zht": "西班牙政府官方價格 · {f}", "bg": "Официална цена на министерството · {f}", "pl": "Oficjalna cena ministerstwa · {f}", "ro": "Preț oficial (Ministerul spaniol) · {f}"}, "gasPreciosViejos": {"es": "No hay precios de hoy: los últimos son del {f}.", "en": "No current prices: the latest are from {f}.", "fr": "Pas de prix à jour : les derniers datent du {f}.", "de": "Keine aktuellen Preise: die letzten sind vom {f}.", "it": "Nessun prezzo aggiornato: gli ultimi sono del {f}.", "nl": "Geen actuele prijzen: de laatste zijn van {f}.", "zh": "暂无最新价格：最近一次为{f}。", "zht": "暫無最新價格：最近一次為{f}。", "bg": "Няма актуални цени: последните са от {f}.", "pl": "Brak aktualnych cen: ostatnie są z {f}.", "ro": "Nu există prețuri de azi: ultimele sunt din {f}."}, "gasPreciosNo": {"es": "Los precios no están disponibles ahora.", "en": "Prices are not available right now.", "fr": "Les prix ne sont pas disponibles pour le moment.", "de": "Die Preise sind gerade nicht verfügbar.", "it": "I prezzi non sono disponibili al momento.", "nl": "De prijzen zijn nu niet beschikbaar.", "zh": "目前无法获取价格。", "zht": "目前無法取得價格。", "bg": "В момента цените не са достъпни.", "pl": "Ceny są teraz niedostępne.", "ro": "Prețurile nu sunt disponibile acum."}});
 Object.assign(UI_TX, {"gasCercaBoton": {"es": "La gasolinera más barata cerca de mí", "en": "Cheapest petrol station near me", "fr": "La station la moins chère près de moi", "de": "Günstigste Tankstelle in meiner Nähe", "it": "Il distributore più economico vicino a me", "nl": "Goedkoopste tankstation bij mij in de buurt", "zh": "我附近最便宜的加油站", "zht": "我附近最便宜的加油站", "bg": "Най-евтината бензиностанция близо до мен", "pl": "Najtańsza stacja paliw w pobliżu", "ro": "Cea mai ieftină benzinărie de lângă mine"}, "gasCercaSub": {"es": "Gasolina 95 y diésel · precio oficial del Ministerio", "en": "Petrol 95 and diesel · official price (Spanish Ministry)", "fr": "Essence 95 et gazole · prix officiel du ministère", "de": "Benzin 95 und Diesel · amtlicher Preis des Ministeriums", "it": "Benzina 95 e gasolio · prezzo ufficiale del Ministero", "nl": "Benzine 95 en diesel · officiële prijs van het ministerie", "zh": "95号汽油和柴油 · 西班牙政府官方价格", "zht": "95號汽油和柴油 · 西班牙政府官方價格", "bg": "Бензин 95 и дизел · официална цена на министерството", "pl": "Benzyna 95 i olej napędowy · oficjalna cena ministerstwa", "ro": "Benzină 95 și motorină · preț oficial (Ministerul spaniol)"}, "gasCercaTitulo": {"es": "Gasolineras más baratas cerca de usted", "en": "Cheapest petrol stations near you", "fr": "Stations les moins chères près de vous", "de": "Günstigste Tankstellen in Ihrer Nähe", "it": "Distributori più economici vicino a Lei", "nl": "Goedkoopste tankstations bij u in de buurt", "zh": "您附近最便宜的加油站", "zht": "您附近最便宜的加油站", "bg": "Най-евтини бензиностанции близо до вас", "pl": "Najtańsze stacje paliw w pobliżu", "ro": "Cele mai ieftine benzinării din apropierea dumneavoastră"}, "gasCercaRadio": {"es": "En línea recta, a menos de:", "en": "Straight-line distance, within:", "fr": "À vol d’oiseau, à moins de :", "de": "Luftlinie, im Umkreis von:", "it": "In linea d’aria, entro:", "nl": "Hemelsbreed, binnen:", "zh": "直线距离，不超过：", "zht": "直線距離，不超過：", "bg": "По права линия, до:", "pl": "W linii prostej, do:", "ro": "În linie dreaptă, la mai puțin de:"}, "gasCercaNinguna": {"es": "Ninguna gasolinera con precio a menos de {d}.", "en": "No petrol station with a price within {d}.", "fr": "Aucune station avec un prix à moins de {d}.", "de": "Keine Tankstelle mit Preis im Umkreis von {d}.", "it": "Nessun distributore con prezzo entro {d}.", "nl": "Geen tankstation met een prijs binnen {d}.", "zh": "{d}以内没有带价格的加油站。", "zht": "{d}以內沒有帶價格的加油站。", "bg": "Няма бензиностанция с цена в рамките на {d}.", "pl": "Brak stacji z ceną w promieniu {d}.", "ro": "Nicio benzinărie cu preț la mai puțin de {d}."}});
@@ -21842,6 +21846,74 @@ function busProximoDiaQueSale(line) {
   }
   return null;
 }
+/* «HOY NO SALE», DE TODAS LAS LINEAS, Y CUANDO VUELVE A SALIR (nota 137, 13 de diciembre de 2026; Jerome, a la pregunta de
+   la nota 134: «Si pero tiene que verificar cuando empieza a salir y tener un bot que actualiza las informaciones! Que si
+   no siempre tendré que hacer las verificaciones»). La nota 134 decia «Hoy no sale» solo de las lineas de frecuencia, y
+   sin el dia que vuelve. Ahora, de todas las que llevan su horario en el fichero del robot de los horarios, con el dia y
+   la hora de su primera salida, de ese fichero (lo rehace el robot los lunes y los jueves con el GTFS de TITSA):
+     · las de frecuencia: hoy no sale si hoy esta en su «sin_viajes» (busNoSaleHoy, nota 132); vuelve el primer dia de
+       despues que no esta (busProximoDiaQueSale), a la hora de su «primeras» de ese dia (la escribe el robot desde esta
+       nota; sin ella, solo el dia). Su servicio de datos/titsa.js no vale para esto: en el GTFS del 8 de diciembre de
+       2026, la 448 sale a las 07:20 y no a las 06:40, y la 127 a las 09:10 y no a las 06:25;
+     · las de pocas salidas (las 75 con sus viajes en el fichero): hoy no sale si ninguno de sus viajes va hoy (su dia de
+       servicio, como las de frecuencia); vuelve el primer dia de despues con algun viaje, a la hora de la primera salida
+       de ese dia (la de la primera parada del viaje que antes sale). El sabado 12 de diciembre de 2026, 29 de ellas.
+   Solo dentro de las fechas del fichero: fuera de ellas, o sin el fichero, o con un recorrido que ya no es el del
+   fichero (busRedVale), nada, como antes. La hora es la de la salida de la linea, no la de cada parada. A→B sigue como en
+   la nota 132. Devuelve null si hoy sale o no se sabe; si no, {k, min}: k, en cuantos dias desde hoy vuelve a salir (null
+   si no sale ningun otro dia de las fechas del fichero); min, la hora de su primera salida ese dia (minutos desde las
+   00:00; null si no se sabe). */
+function busHoyNoSaleInfo(line) {
+  const h = TITSA_HORARIOS;
+  if (!line || !h) return null;
+  if (busSinViajesDe(line)) {
+    if (!busNoSaleHoy(line)) return null;
+    const k = busProximoDiaQueSale(line);
+    const p = (k !== null && h.primeras && typeof h.primeras === 'object' && !Array.isArray(h.primeras)) ? h.primeras[line.id] : null;
+    const m = Array.isArray(p) ? p[socDiasEntre(h.desde, busFechaDentro(k))] : null;
+    return { k, min: Number.isFinite(m) ? m : null };
+  }
+  const hv = horariosViajes(line.id);
+  if (!hv) return null;
+  const k0 = socDiasEntre(h.desde, fechaCanaria().iso), n = socDiasEntre(h.desde, h.hasta);
+  const kHoy = k0 + busDiaDeServicio(line);
+  if (!Number.isFinite(kHoy) || !Number.isFinite(n) || kHoy < 0 || kHoy > n) return null;
+  const primera = k => {
+    let m = null;
+    for (const v of hv.viajes) {
+      if (!horariosVa(v, k)) continue;
+      const s = v.t.find(x => x !== null);
+      if (Number.isFinite(s) && (m === null || s < m)) m = s;
+    }
+    return m;
+  };
+  if (primera(kHoy) !== null) return null;
+  for (let j = kHoy + 1; j <= n; j++) {
+    const m = primera(j);
+    if (m !== null) return { k: j - k0, min: m };
+  }
+  return { k: null, min: null };
+}
+/* Cuando vuelve a salir, corto, en el idioma de la app: «lunes 14, 07:25», «mañana, 06:15», o sin la hora; '' si no
+   vuelve en las fechas del fichero. Mañana, con su palabra; los demas dias, el de la semana y el del mes (hasta dos
+   semanas por delante: el dia de la semana solo no bastaria). */
+function busCuando(info) {
+  if (!info || info.k === null || !Number.isFinite(info.k)) return '';
+  const h = Number.isFinite(info.min) ? busHora(info.min) : null;
+  if (info.k === 1) return h ? tx('busCuandoMananaHora', { h }) : tx('busCuandoManana');
+  const w = busDiaSemana(info.k);
+  if (!w) return '';
+  const n = String(Number(busFechaDentro(info.k).slice(8, 10)));
+  return h ? tx('busCuandoDiaHora', { w, n, h }) : tx('busCuandoDia', { w, n });
+}
+/* En el panel de las guaguas: «Hoy no sale · vuelve a salir: lunes 14, 07:25» (la 461, el sabado 12 de diciembre de
+   2026); '' si hoy sale o no se sabe. */
+function busHoyNoSalePanel(line) {
+  const info = busHoyNoSaleInfo(line);
+  if (!info) return '';
+  const c = busCuando(info);
+  return tx('busHoyNoSale') + (c ? ' · ' + tx('busVuelve', { c }) : '');
+}
 
 /* LAS SALIDAS DE VERDAD (nota 122). Jerome, el 8 de diciembre de 2026, sobre las lineas de horario fijo: «verifica
    los horarios exacto para estar preciso». Las 45 lineas de pocas salidas (las que en datos/titsa.js no tienen una
@@ -23745,6 +23817,7 @@ function buildBusPanel() {
       item.onclick = () => toggleBusLine(line.id);
       const freqLabel = L_.busFreqLabel || 'Frec.';
       const priceLabel = L_.busPriceLabel || 'Precio';
+      const hoyNo = busHoyNoSalePanel(line);   // nota 137
       item.innerHTML = `
         <div class="bus-line-badge" style="background:${escapeAttr(line.color)}">${escapeHtml(line.numero)}</div>
         <div class="bus-line-info">
@@ -23754,7 +23827,7 @@ function buildBusPanel() {
             ${line.precio ? `<span>💶 ${escapeHtml(busPrecioTexto(line, L_))}${busLineaUrl(line) ? ` <a href="${escapeAttr(busLineaUrl(line))}" target="_blank" rel="noopener noreferrer" class="bus-line-tarifa" onclick="event.stopPropagation()">🔗</a>` : ''}</span>` : ''}
           </div>
           ${line.nota ? `<div class="bus-line-nota">📅 ${escapeHtml(localized(line.nota))}</div>` : ''}
-          ${busNoSaleHoy(line) ? `<div class="bus-line-hoy-no">⛔ ${escapeHtml(tx('busHoyNoSale'))}</div>` : ''}
+          ${hoyNo ? `<div class="bus-line-hoy-no">⛔ ${escapeHtml(hoyNo)}</div>` : ''}
         </div>
         <div class="bus-line-toggle"></div>
       `;
@@ -23821,6 +23894,7 @@ function renderBusSearchResults(list) {
       item.id = 'bus-item-' + line.id;
       busBoton(item, isActive);
       item.onclick = () => toggleBusLine(line.id);
+      const hoyNo = busHoyNoSalePanel(line);   // nota 137
       item.innerHTML = `
         <div class="bus-line-badge" style="background:${escapeAttr(line.color)}">${escapeHtml(line.numero)}</div>
         <div class="bus-line-info">
@@ -23830,7 +23904,7 @@ function renderBusSearchResults(list) {
             ${line.precio ? `<span>💶 ${escapeHtml(busPrecioTexto(line, L_))}${busLineaUrl(line) ? ` <a href="${escapeAttr(busLineaUrl(line))}" target="_blank" rel="noopener noreferrer" class="bus-line-tarifa" onclick="event.stopPropagation()">🔗</a>` : ''}</span>` : ''}
           </div>
           ${line.nota ? `<div class="bus-line-nota">📅 ${escapeHtml(localized(line.nota))}</div>` : ''}
-          ${busNoSaleHoy(line) ? `<div class="bus-line-hoy-no">⛔ ${escapeHtml(tx('busHoyNoSale'))}</div>` : ''}
+          ${hoyNo ? `<div class="bus-line-hoy-no">⛔ ${escapeHtml(hoyNo)}</div>` : ''}
         </div>
         <div class="bus-line-toggle"></div>
       `;
@@ -24423,7 +24497,7 @@ function busPanelConHorario() {
   _busPanelHorario = true;
   horariosCargar().then(h => {
     _busPanelHorario = false;
-    if (!h || !busPanelOpen || !TITSA_LINES.some(l => busFrecuenciaDe(l) !== l.frecuencia || busNoSaleHoy(l))) return;   // nota 134
+    if (!h || !busPanelOpen || !TITSA_LINES.some(l => busFrecuenciaDe(l) !== l.frecuencia || busHoyNoSaleInfo(l))) return;   // notas 134 y 137
     const list = document.getElementById('bus-lines-list');
     const y = list ? list.scrollTop : 0;
     buildBusPanel();
@@ -24449,11 +24523,20 @@ function busLineaUrl(line) {
 }
 
 /* Nota 134: las lineas de frecuencia que hoy no salen (busNoSaleHoy), dichas debajo de las que paran, con sus
-   numeros: «Hoy no sale: 448». Las mismas para el globo y para «Paradas cerca». */
+   numeros: «Hoy no sale: 448». Las mismas para el globo y para «Paradas cerca». Nota 137: todas las que hoy no salen
+   (busHoyNoSaleInfo), cada una con cuando vuelve a salir: «Hoy no salen: 105 (lunes 14, 06:15), 106 (lunes 14, 08:45)»
+   (la parada 1281, el sabado 12 de diciembre de 2026, con el fichero del robot hecho con el GTFS del 8). */
 function busHoyNoSaleTexto(lines) {
-  const no = (lines || []).filter(l => busNoSaleHoy(l));
+  const zh = /^zh/.test(currentLang || '');
+  const no = [];
+  for (const l of lines || []) {
+    const info = busHoyNoSaleInfo(l);
+    if (!info) continue;
+    const c = busCuando(info);
+    no.push(c ? (zh ? l.numero + '（' + c + '）' : l.numero + ' (' + c + ')') : String(l.numero));
+  }
   if (!no.length) return '';
-  return tx('busHoyNoSaleLineas', { n: no.length, l: no.map(l => l.numero).join(/^zh/.test(currentLang || '') ? '、' : ', ') });
+  return tx('busHoyNoSaleLineas', { n: no.length, l: no.join(zh ? '、' : ', ') });
 }
 
 function buildBusStopPopup(stop, lines) {

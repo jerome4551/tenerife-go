@@ -589,24 +589,20 @@ def no_pasa(g, desde, hasta):
     return marcas, conteo, faltan
 
 
-def sin_viajes(g, desde, hasta):
-    """Nota 132 (12 de diciembre de 2026; Jerome, a la pregunta 2 de la nota 128: «si»): de cada linea de frecuencia, los
-    dias del horario completo (de desde a hasta, los dos incluidos) en que no sale ninguna de sus guaguas. La app solo
-    miraba la hora de una linea de frecuencia (lineaDisponibleAhora, con su servicio), no el dia, y las ofrecia los dias
-    que no salen. En el GTFS del 8 de diciembre de 2026 (horario completo del 8 al 21), once: la 448 y la 915, del 14 al
-    21; la 105, la 127, la 128, la 385, la 923 y la 940, los sabados, los domingos y el 8 (festivo); la 253, los domingos
-    y el 8; la 901, el 19 y el 20; y la 546, ningun dia (sale desde el 22).
+def salidas_por_dia(g, desde, hasta):
+    """De cada linea de frecuencia con ruta en el GTFS, la hora de su primera salida de cada dia de servicio del horario
+    completo (de desde a hasta, los dos incluidos) en que sale alguna de sus guaguas: {id: {fecha: minutos desde las
+    00:00 de ese dia de servicio (pasan de 1440 despues de medianoche)}}; los dias sin ninguna, no van. Lo usan
+    sin_viajes (nota 132) y primeras (nota 137).
 
     Las guaguas de una linea, como en no_pasa: las de sus rutas del GTFS (por su numero) y, si otra linea de la app
     lleva el mismo numero, solo las de su noche o las de su dia (es_noche de su primera salida). Cuenta cualquier viaje
     de la linea ese dia de servicio (su servicio en calendar_dates), pase por donde pase: si va por otras paradas lo dice
-    no_pasa. Una linea de frecuencia sin ninguna ruta en el GTFS (la 948) no va: de ella no se sabe.
-
-    Devuelve {id: ['AAAA-MM-DD', ...]}, los dias de menor a mayor, solo de las lineas que tienen alguno."""
+    no_pasa; su salida, la de su primera parada. Una linea de frecuencia sin ninguna ruta en el GTFS (la 948) no va: de
+    ella no se sabe."""
     por_ruta = defaultdict(list)
     for tid, t in g['trips'].items():
         por_ruta[t['route_id']].append((tid, t))
-    dias = [desde + dt.timedelta(days=k) for k in range((hasta - desde).days + 1)]
     out = {}
     for l in g['frecuentes']:
         rids = g['rutas'].get(num_linea(l['numero']), [])
@@ -614,16 +610,54 @@ def sin_viajes(g, desde, hasta):
             continue
         hermanas = [x for x in g['por_numero'][num_linea(l['numero'])] if x['id'] != l['id']]
         noche = l['id'].endswith('N') or 'madrugada' in l['frecuencia'].lower()
-        con = set()
+        primera = {}
         for rid in rids:
             for tid, t in por_ruta.get(rid, []):
                 filas = sorted(g['st'][tid])
                 if not filas or (hermanas and es_noche(filas[0][2]) != noche):
                     continue
-                con.update(d for d in g['fechas'][t['service_id']] if desde <= d <= hasta)
-        sin = [d.isoformat() for d in dias if d not in con]
+                for d in g['fechas'][t['service_id']]:
+                    if desde <= d <= hasta and (d not in primera or filas[0][2] < primera[d]):
+                        primera[d] = filas[0][2]
+        out[l['id']] = primera
+    return out
+
+
+def sin_viajes(g, desde, hasta, spd=None):
+    """Nota 132 (12 de diciembre de 2026; Jerome, a la pregunta 2 de la nota 128: «si»): de cada linea de frecuencia, los
+    dias del horario completo (de desde a hasta, los dos incluidos) en que no sale ninguna de sus guaguas. La app solo
+    miraba la hora de una linea de frecuencia (lineaDisponibleAhora, con su servicio), no el dia, y las ofrecia los dias
+    que no salen. En el GTFS del 8 de diciembre de 2026 (horario completo del 8 al 21), once: la 448 y la 915, del 14 al
+    21; la 105, la 127, la 128, la 385, la 923 y la 940, los sabados, los domingos y el 8 (festivo); la 253, los domingos
+    y el 8; la 901, el 19 y el 20; y la 546, ningun dia (sale desde el 22).
+
+    Las guaguas de cada linea y sus dias, los de salidas_por_dia (spd, si ya se tienen).
+
+    Devuelve {id: ['AAAA-MM-DD', ...]}, los dias de menor a mayor, solo de las lineas que tienen alguno."""
+    spd = salidas_por_dia(g, desde, hasta) if spd is None else spd
+    dias = [desde + dt.timedelta(days=k) for k in range((hasta - desde).days + 1)]
+    out = {}
+    for lid, primera in spd.items():
+        sin = [d.isoformat() for d in dias if d not in primera]
         if sin:
-            out[l['id']] = sin
+            out[lid] = sin
+    return out
+
+
+def primeras(sv, spd, desde, hasta):
+    """Nota 137 (13 de diciembre de 2026; Jerome, a la pregunta de la nota 134: «Si pero tiene que verificar cuando empieza
+    a salir y tener un bot que actualiza las informaciones!»): de cada linea de frecuencia con dias sin viajes (sv, los de
+    sin_viajes), la hora de su primera salida de cada dia del horario completo, para que la app diga cuando vuelve a
+    salir: [minutos desde las 00:00 del dia de servicio, o None si ese dia no sale], un valor por dia desde «desde».
+    Las que no salen ningun dia (la 546 en el GTFS del 8 de diciembre de 2026) no van: no hay nada que decir de ellas.
+    Las de pocas salidas no van: la app lo saca de sus viajes."""
+    dias = [desde + dt.timedelta(days=k) for k in range((hasta - desde).days + 1)]
+    out = {}
+    for lid in sorted(sv):
+        p = spd.get(lid) or {}
+        v = [p.get(d) for d in dias]
+        if any(x is not None for x in v):
+            out[lid] = v
     return out
 
 
@@ -750,7 +784,9 @@ def calcular(datos):
               'de datos/titsa.js). «red» (nota 128): la huella del recorrido de cada linea en datos/titsa.js con el que se '
               'ha hecho este fichero; la app no usa los viajes ni el no_pasa de una linea cuyo recorrido ya no es ese. '
               '«sin_viajes» (nota 132): de cada linea de frecuencia, los dias del horario completo en que no sale ninguna '
-              'de sus guaguas; la app no la ofrece esos dias en A→B.'),
+              'de sus guaguas; la app no la ofrece esos dias en A→B. «primeras» (nota 137): de las lineas de «sin_viajes», '
+              'la hora de la primera salida de cada dia del horario completo (minutos desde las 00:00 del dia de servicio; '
+              'null si ese dia no sale); la app dice con ella cuando vuelve a salir.'),
         'fuente': {'sha256': sha, 'bytes': len(datos), 'fecha_del_zip': '%04d-%02d-%02d %02d:%02d' % fecha_zip[:5]},
         'desde': desde.isoformat(), 'hasta': hasta.isoformat(),
         'servicios': servicios,
@@ -763,8 +799,10 @@ def calcular(datos):
     salida['no_pasa'] = marcas
     # nota 128: la huella del recorrido de cada linea con el que se ha hecho todo esto
     salida['red'] = {l['id']: huella(l['paradas']) for l in g['fijas'] + g['frecuentes'] if l['paradas']}
-    # nota 132: los dias sin ningun viaje de cada linea de frecuencia
-    salida['sin_viajes'] = sin_viajes(g, desde, hasta)
+    # nota 132: los dias sin ningun viaje de cada linea de frecuencia; y nota 137: de esas, la primera salida de cada dia
+    spd = salidas_por_dia(g, desde, hasta)
+    salida['sin_viajes'] = sin_viajes(g, desde, hasta, spd)
+    salida['primeras'] = primeras(salida['sin_viajes'], spd, desde, hasta)
     texto = json.dumps(salida, ensure_ascii=False, separators=(',', ':'), sort_keys=True) + '\n'
     return {'salida': salida, 'texto': texto, 'g': g, 'informe': informe, 'hc': hc, 'festivos': fest,
             'no_pasa_conteo': conteo, 'no_pasa_distinto': comparar_no_pasa(marcas, g['frecuentes']), 'faltan': faltan}
@@ -1322,6 +1360,7 @@ def probar():
     probar_comparar(ok, lin, s2, de_verdad)
     # nota 132: los dias sin ningun viaje de las lineas de frecuencia
     probar_132(ok, de_verdad)
+    probar_137(ok, de_verdad)
     # el flujo
     probar_flujo(ok)
     print('RESULTADO: ' + ('EN VERDE' if not fallos else '%d fallo(s)' % len(fallos)))
@@ -1524,6 +1563,49 @@ def probar_132(ok, de_verdad):
     c, md, h = escribe(sv)
     ok(h is not None and h.get('sin_viajes') == sv and 'nota 132' in md and 'bus-105 (' + ', '.join(finde) + ')' in md,
        'ejecutar lo escribe en el fichero y lo dice en el informe' + ('' if h and 'nota 132' in md else ': ' + md[-300:]))
+
+
+def probar_137(ok, de_verdad):
+    """Nota 137: «primeras», la hora de la primera salida de cada dia de las lineas de frecuencia con dias sin viajes."""
+    lineas, alias, coords = de_verdad()
+    L = {l['id']: l for l in lineas}
+    hhmm = lambda m: '%02d:%02d:00' % (m // 60, m % 60)
+    viaje = lambda num, tid, ps, m0: (num, tid, [(p, hhmm(m0 + n)) for n, p in enumerate(ps)])
+    f1, f2, fija = L['bus-105'], L['bus-103'], L['bus-348']
+    inicio = dt.date(2099, 1, 5)
+    laborables = [k for k in range(14) if (inicio + dt.timedelta(days=k)).weekday() < 5]
+    martes = [k for k in laborables if (inicio + dt.timedelta(days=k)).weekday() == 1]
+    # la 105, de lunes a viernes a las 10:00, y los martes tambien a las 07:00; la 103, todos los dias; la 546, ninguno
+    vs = [viaje('105', 'A1', f1['paradas'][:4], 600), viaje('105', 'A2', f1['paradas'][:4], 420), viaje('103', 'B1', f2['paradas'][:4], 600),
+          viaje('348', 'C1', fija['paradas'], 960)]
+    r = calcular(zip_de_prueba(vs, solo_dias={'A1': laborables, 'A2': martes}, rutas_sin_viajes=('546',)))
+    s = r['salida']
+    pr, sv = s.get('primeras'), s['sin_viajes']
+    espera = [(420 if k in martes else 600) if k in laborables else None for k in range(14)]
+    ok(pr is not None and pr.get('bus-105') == espera,
+       'nota 137: la 105, de lunes a viernes: su primera salida de cada día, a las 10:00 y los martes a las 07:00, y null los sábados y los domingos (%s)'
+       % (pr or {}).get('bus-105'))
+    ok(set(pr or {}) == {'bus-105'}, 'solo las de «sin_viajes» que salen algún día: ni la 103 (sale todos los días), ni la 546 (ninguno), ni la 348 (de pocas salidas): %s' % sorted(pr or {}))
+    ok(all([d for d, x in zip([(inicio + dt.timedelta(days=k)).isoformat() for k in range(14)], v) if x is None] == sv.get(lid) for lid, v in (pr or {}).items()),
+       'los días sin primera salida son los de «sin_viajes»')
+    ok(json.loads(r['texto']).get('primeras') == pr and '"primeras":{"bus-105":[600,420,600,600,600,null,null,600,420,' in r['texto'],
+       'y en el texto del fichero, «primeras» como la calcula, con null los días que no sale')
+    ok('«primeras» (nota 137)' in s['_'], 'el «_» del fichero dice qué es «primeras»')
+    # con una 105N de noche (todos los dias a la 01:30): la 105 sigue con sus salidas de dia, y la 105N no va (sale todos los dias)
+    def con_hermana(nombres=None):
+        ls, a, c = de_verdad(nombres)
+        ls.append({'id': 'bus-105N', 'numero': '105', 'frecuencia': '60 min', 'paradas': list(f1['paradas'][:4]), 'no_pasa': None})
+        return ls, a, c
+    globals()['leer_red_app'] = con_hermana
+    try:
+        r2 = calcular(zip_de_prueba(vs + [viaje('105', 'N1', f1['paradas'][:4], 90)], solo_dias={'A1': laborables, 'A2': martes}))['salida']['primeras']
+    finally:
+        globals()['leer_red_app'] = de_verdad
+    ok(r2.get('bus-105') == espera and 'bus-105N' not in r2, 'con una 105N de noche a la 01:30: la 105, con sus salidas de día (no la de la 01:30), y la 105N no va')
+    # salidas_por_dia, a mano: la primera de cada dia es la mas temprana de las del dia, pase por donde pase
+    spd = salidas_por_dia(r['g'], inicio, inicio + dt.timedelta(days=13))
+    ok(spd.get('bus-105', {}).get(inicio + dt.timedelta(days=martes[0])) == 420 and spd.get('bus-546') == {} and 'bus-348' not in spd,
+       'salidas_por_dia: la 105 el primer martes, a las 07:00; la 546, con su ruta y sin viajes, ningún día; la 348, de pocas salidas, no va')
 
 
 def probar_flujo(ok):

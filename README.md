@@ -266,7 +266,17 @@ madrugada cuenta el día de antes, que es el de sus guaguas. «Organice su día�
 no tiene día, no lo mira. Y fuera de A→B lo dice (nota 134): en el panel de las
 guaguas, la línea sigue con su frecuencia y lleva debajo «Hoy no sale»; en el globo
 de cada parada y en «Paradas cerca», debajo de las líneas, «Hoy no sale: 448», en
-los once idiomas (`busHoyNoSale` y `busHoyNoSaleLineas`).
+los once idiomas (`busHoyNoSale` y `busHoyNoSaleLineas`). Desde la nota 137 (13 de
+diciembre de 2026), de todas las líneas con su horario en el fichero, también las 75
+de pocas salidas (ninguno de sus viajes va hoy), y con cuándo vuelve a salir: el día
+y la hora de su primera salida (`busHoyNoSaleInfo`). El sábado 12 de diciembre de
+2026, en el panel, «Hoy no sale · vuelve a salir: lunes 14, 07:25» (la 461), y en el
+globo de la parada 1281 (Nuevo Obrero) y en «Paradas cerca», «Hoy no salen: 105
+(lunes 14, 06:15), 106 (lunes 14, 08:45)» (con el GTFS del 8 de diciembre). La hora
+de las de frecuencia la escribe el robot en `primeras` (la primera salida de cada
+día de las de `sin_viajes`; su `servicio` de `datos/titsa.js` no sirve: con el GTFS
+del 8 de diciembre de 2026, la 448 sale a las 07:20 y no a las 06:40); la de las de
+pocas salidas sale de sus viajes. A→B sigue con lo de la nota 132.
 
 Desde el 12 de diciembre de 2026 (nota 128), los recorridos de las 104 líneas de
 frecuencia con viajes en el horario completo son los del GTFS de TITSA, con sus
