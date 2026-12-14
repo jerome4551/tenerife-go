@@ -137,9 +137,11 @@ preguntan quien dejó autorización por usarlas.»
 
 ## 2 · Pedidas, sin autorización todavía: no se baja nada
 
-Estado del 11-12-2026, a las 14:30. El detalle de cada petición, en `JUEGOS-FOTOS-PERMISOS.md` (proyecto «Aplication
-mapa de Tenerife»); los correos, en el buzón. El 11-12, a las 13:07, se mandó un recordatorio a todas las que no habían
-contestado, por el cauce que se dice en cada fila.
+Estado del 14-12-2026, a las 10:20: cotejado con el buzón, entidad por entidad, el 13-12 y otra vez el 14-12. Desde el
+11-12 han contestado la Real Sociedad Económica (12-12) y Turismo de Tenerife (14-12): ninguna de las dos es todavía
+una autorización. El detalle de cada petición, en `JUEGOS-FOTOS-PERMISOS.md` (proyecto «Aplication mapa de Tenerife»);
+los correos, en el buzón. El 11-12, a las 13:07, se mandó un recordatorio a todas las que no habían contestado, por el
+cauce que se dice en cada fila.
 
 | Entidad | Qué tiene | Cómo va | Lo siguiente |
 |---|---|---|---|
@@ -150,9 +152,9 @@ contestado, por el cauce que se dice en cada fila.
 | Ayuntamiento de Arona | Fotos antiguas de Arona y Los Cristianos | Patrimonio Histórico, sin respuesta: recordatorio el 11-12 (con copia a `portalweb@arona.org`), ofreciendo presentar instancia si la piden. La oficina de turismo de Las Vistas lo pasó el 3-12 a la Concejalía de Turismo: el 11-12, pedida la dirección de la Concejalía | Esperar. Si piden instancia, la presenta Jerome (registro o sede electrónica) |
 | FEDAC (directamente) | Lo que no está en la BVPB | Sin respuesta. Recordatorio el 11-12, también a la dirección de su archivo en `fotosantiguascanarias.info` (`fondosaudiovisuales@fedac.org`) | Esperar |
 | Diario de Avisos y El Día | Sus archivos fotográficos | Sin respuesta (a El Día, reenviado a otra dirección el 3-12). Recordatorio el 11-12 | Esperar |
-| Real Sociedad Económica de Amigos del País de Tenerife | Su fondo fotográfico | Sin respuesta. Recordatorio el 11-12, con copia a `secretaria@rseapt.com` | Esperar |
+| Real Sociedad Económica de Amigos del País de Tenerife | Su fondo fotográfico | Recordatorio el 11-12, con copia a `secretaria@rseapt.com`. **Contestó el 12-12**, desde su archivo y biblioteca: es una petición distinta de las que suelen recibir (copias para un uso particular o para una publicación puntual), está consultando la parte legal y, con ese asesoramiento, la llevará a su director y a su junta directiva para mandarnos las condiciones. Contestado el 13-12: gracias, sin prisa, y el resumen de lo pedido (el juego, por qué se pide el uso comercial, y que pueden ser pocas fotos, de Los Cristianos y Arona). No se ha aceptado nada | Sus condiciones: las decide Jerome antes de aceptar nada. Sin más recordatorios |
 | Museos de Tenerife (Museo de Historia y Antropología, CEDOCAM) | Fotos antiguas | Sin respuesta: el 3-12 fue a una dirección de reservas. El 11-12, al CEDOCAM (`cedocam@museosdetenerife.org`). Su formulario «Solicitud de copias y reproducciones» pide DNI, dirección y firma, y las referencias de cada foto; el uso comercial necesita una autorización aparte del Organismo Autónomo de Museos y Centros | Que digan qué fotos tienen y adónde se manda; entonces, el formulario, firmado por Jerome |
-| Turismo de Tenerife y Turismo de Islas Canarias | Sus bancos de imágenes | Sin respuesta. Recordatorio el 11-12; a Islas Canarias, preguntado si su Canary Islands Brand Centre es el cauce y si sus licencias cubren este uso | Esperar |
+| Turismo de Tenerife y Turismo de Islas Canarias | Sus bancos de imágenes | Recordatorio a los dos el 11-12; a Islas Canarias, preguntado si su Canary Islands Brand Centre es el cauce y si sus licencias cubren este uso. **Turismo de Tenerife contestó el 14-12**, desde su departamento de Marketing y Comunicación: antes de mandar el enlace con las fotos pide, para dejar constancia de las condiciones de cesión, el nombre de la empresa que solicita el material, el medio o soporte en el que se publicarán, la finalidad del uso y su duración prevista. Todavía no ha dicho ni sus condiciones ni el crédito. Turismo de Islas Canarias, sin respuesta | Contestar a Turismo de Tenerife: los cuatro datos los decide Jerome. No se baja nada hasta tener sus condiciones y el sí de Jerome. Islas Canarias: esperar |
 | Cofradía de Pescadores de Las Mercedes (Los Cristianos) | El muelle, los barcos, la playa; fotos de las familias | Sin respuesta. Recordatorio el 11-12, ofreciendo pasar a fotografiarlas o escanearlas allí mismo | Esperar |
 
 ## 3 · No se bajan para la app
@@ -202,3 +204,11 @@ contestado, por el cauce que se dice en cada fila.
 - **11-12-2026, tarde**: bajadas y preparadas las 57 postales de los cuatro registros de la BNE
   (`../antes-y-ahora/entregas/B0/`). La prueba de los correos de la BNE la copiaron a la vez el chat y Code: se queda
   la del chat, con los mismos cinco correos (cotejados con el original).
+- **12-12-2026, 10:58**: contesta la Real Sociedad Económica de Amigos del País de Tenerife, desde su archivo y
+  biblioteca: está consultando la parte legal y mandará sus condiciones (apartado 2). No es una autorización: no se baja
+  nada, y todavía no lleva prueba.
+- **13-12-2026, 16:05**: contestado a la Real Sociedad Económica (gracias y el resumen de lo pedido). A las 17:45, el
+  archivo entero, cotejado con el buzón, entidad por entidad: nadie más había contestado desde el 11-12.
+- **14-12-2026, 08:28**: contesta Turismo de Tenerife (Marketing y Comunicación): antes de mandar el enlace con las
+  fotos pide cuatro datos, para dejar constancia de las condiciones de cesión (apartado 2). No es una autorización
+  todavía. A las 10:20, el buzón, mirado otra vez: nadie más ha escrito. Lo apunta el chat (Jerome, 10:13: «súbelo»).
