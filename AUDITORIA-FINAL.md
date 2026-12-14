@@ -14597,6 +14597,113 @@ uno, los elementos de los satélites, dos, y el boletín del INVOLCAN; ninguno e
 commits, con la misma huella, y el árbol que da juntarlos a tres bandas), los controles de los ficheros de los robots
 y de la app, en verde, con el cielo entero: 329 de 329; y los de este fichero, en verde.
 
+## Jérôme, nota 138: la toalla, enrollada, en la rotación externa tumbado de lado (14 de diciembre)
+
+**De dónde sale.** El zip de la sesión del entrenador, `jerome-entrenador-nota-138.zip` (sus 105 huellas, bien), que
+Jérôme pasó aquí el 14 de diciembre. Es lo que Jérôme contestó el 13 de diciembre a las seis cosas que la nota 129
+dejaba para decidir: «1 así 2 así 3 dejarla 4 enrollada que se ve más 5 si 6 si». Solo la cuarta cambia la app: la
+toalla de la rotación externa, enrollada y no doblada. La cámara (la 1 y la 2) y la garrafa pequeña (la 3) se quedan
+como en la 129; los cuatro vídeos con un giro de muñeca de 22° a 43° (la 5) van al repaso de la mano, y los tres que
+en el segundo lado solo se dan la vuelta (la 6), con «los de un solo lado». Trae un parche, el `0042`, hecho y
+auditado por esa sesión encima del `main` del 13 de diciembre a las 17:58 UTC con los tres de la nota 129.
+
+**Lo que entra.** El `0042`. En «Rotación externa de hombro tumbado de lado con botella», la toalla va enrollada: un
+rulo de 16 cm de largo y 7 de grueso (la doblada medía 3,5), blanco, con una franja de color cerca de cada punta.
+Jérôme lo coge del suelo, lo sube por delante del vientre, lo deja en el costado y apoya el codo encima; para el otro
+lado se sienta y lo pasa por delante del vientre, por encima de los muslos, al otro costado. Los pasos de la ficha no
+cambian: dice «Ponga una toalla o una prenda entre el codo y el costado», y no cómo va. El material del entrenador
+(`50-material.js`) lleva ya el rulo como la toalla doblada: en la mano, en el costado y cogido por delante. Siguen
+siendo 799 vídeos de 958: cambia ese, y según la nota los otros 798 no cambian en ningún cuadro (552.346 cuadros,
+comparados uno a uno). El trozo de hombros del entrenador cambia de nombre (`hombros.9e12f4dc.js` pasa a
+`hombros.87f48cd7.js`). `sw.js`, `index.html`, `modulos/cuerpo.js`, las fichas de los once idiomas y `con-video.json`
+no cambian.
+
+**Puesto y comprobado aquí.** Las sumas del zip y la del parche, las de la nota. Encima del `main` de la nota 129, del
+14 de diciembre, el `0042` entra con `git am` a secas; sus seis ficheros quedan como los de `repo/` del zip, menos la
+página de muestra, que aquí lleva además la línea que se le puso con la nota 129. `construir.py --comprobar` (el
+motor, los 19 trozos y `con-video.json` salen de sus fuentes) y `app_preparar.js --comprobar` (los trozos viajan en el
+paquete), en verde. En las líneas nuevas no hay red, ni `eval`, ni `innerHTML`, ni enlaces `http`. El rojo del cielo
+que vio esa sesión la noche del 13 («la carta del cielo se abre en plena noche y pinta estrellas») es el que se
+arregló aquí en la prueba con la nota 129. Y la página de muestra (no va en la app) dice ya que la toalla enrollada
+está en la app: es un commit aparte.
+
+**Lo que no se ha podido comprobar aquí.** Como dice la nota, nada en un teléfono de verdad, y los vídeos no se han
+mirado aquí en movimiento: la nota trae dos clips, antes y ahora, y la página de muestra con los 799. En las cuentas
+de la nota, el tronco es una elipse y las manos no se miden contra el rulo: eso está mirado en las tiras de
+fotogramas, no contado. Y lo que la nota deja para que conste: al ir a por el rulo, la mano libre pasa a ras del muslo
+al paso más vivo que el motor permite (90 cm por segundo; el control para en 95), como en otros seis vídeos ya
+subidos; con una postura de paso 3 cm más arriba no haría falta, y puede ir en la próxima entrega del entrenador.
+
+**Lo que queda.** 159 fichas sin vídeo, los bloques 24 a 28. Lo siguiente, en el orden de Jérôme: el repaso de la mano
+que quiere girar de golpe (los 39 vídeos de más de 90° en un cuadro y los cuatro del bloque 23, de 22° a 43°), en la
+misma conversación del entrenador si Jérôme lo confirma; después, el bloque 24 (27 vídeos, con botellas o garrafas:
+piernas y abdomen) y los de un solo lado, en tandas de 30.
+
+## «Hoy no sale» de todas las líneas, y cuándo vuelve a salir (nota 137)
+
+**De dónde sale.** De la pregunta de la nota 134: «Hoy no sale» se decía solo de las líneas de frecuencia, y sin el
+día en que vuelven a salir; ¿también de las 75 de pocas salidas? Jérôme, el 13 de diciembre a las 11:48 (hora
+canaria): «Si pero tiene que verificar cuando empieza a salir y tener un bot que actualiza las informaciones! Que si
+no siempre tendré que hacer las verificaciones». El zip, `guaguas-l2o-nota-137.zip` (sus 230 huellas, bien), lo pasó
+aquí el 13 de diciembre.
+
+**Lo que entra.** Un parche, con 5 ficheros, y cinco textos nuevos en los once idiomas: `busVuelve` («vuelve a salir:
+…») y `busCuandoDiaHora`, `busCuandoDia`, `busCuandoMananaHora` y `busCuandoManana` (el día y la hora). «Hoy no sale»
+se dice ya de todas las líneas que llevan su horario en el fichero del robot de los horarios
+(`datos/titsa-horarios.json`): de las de frecuencia, con su `sin_viajes` (nota 132), y de las 75 de pocas salidas,
+cuando ninguno de sus viajes va hoy, en su día de servicio. Y dice cuándo vuelve a salir: el primer día de después,
+dentro de las fechas del fichero, a la hora de su primera salida (la de la primera parada; en una parada del medio, la
+guagua pasa más tarde). Mañana, con su palabra; los demás días, el de la semana y el del mes. En el panel de las
+guaguas, debajo de la línea: «⛔ Hoy no sale · vuelve a salir: lunes 14, 07:25» (la 461, el sábado 12 de diciembre); en
+el globo de cada parada y en «Paradas cerca», cada una con lo suyo, entre paréntesis detrás del número. La hora de las
+de frecuencia la escribe desde esta nota el robot de los horarios, en `primeras` (`tools/gtfs_horarios.py`): hasta su
+primera vuelta con la nota, de ellas solo el día. Fuera de las fechas del fichero, sin él, o con un recorrido que ya
+no es el del fichero, nada, como antes. A→B y «Organice su día» no cambian. El service worker, igual.
+`tools/probar_guaguas.js` lleva la sección 19, y la 18 al día; el `README.md`, el párrafo del día; y el título de
+«Idiomas» de este fichero cuenta las cinco filas nuevas.
+
+**Puesto y comprobado aquí.** Las sumas del zip, la del parche y su huella, las de la nota. Encima de la nota 138,
+entra con `git am` a secas. Los cinco textos, leídos en los once idiomas: en alemán, el día del mes con su punto
+(«Montag, 14.»); en chino, «14日星期一», y los paréntesis y la coma de su alfabeto («（…）» y «、»); en francés, con el
+espacio antes de los dos puntos, como el resto de la app. Leído lo que cambia: los textos pasan por `escapeHtml` antes
+de ir a la página; ninguna petición nueva, ni en la app ni en el robot. Los ejemplos, contra el fichero de los
+horarios de `main` (del 12 al 21 de diciembre): la 461 y la 039 no salen el sábado 12 ni el domingo 13, y el lunes 14
+salen a las 07:25 y a las 08:30; la 018 no sale el domingo 13, y el lunes, a las 07:05; ese sábado no salen 29 de las
+75, y ese domingo, 32. `tools/probar_guaguas.js`, 76 de 76, con la sección 19 (las de pocas salidas, en el panel, en
+el globo y en «Paradas cerca», en los once idiomas; las de frecuencia, con `primeras` y sin ellas; el día de servicio
+que pasa de la medianoche; y el fichero que llega con el panel abierto); y `python3 tools/gtfs_horarios.py --probar`
+pasa de 101 comprobaciones a 108, todas en verde, sin red.
+
+**Lo que no se ha podido comprobar aquí.** En un móvil de verdad: solo el Chromium de aquí. La lectura de un nativo de
+los cinco textos. Y `primeras` con el GTFS de hoy: la escribe el robot en su primera vuelta después de subirla (los
+lunes y los jueves).
+
+**Lo que queda.** La pregunta de la nota, para Jérôme, con su recomendación (que sí, en otra nota): A→B mira el
+`servicio` de `datos/titsa.js` para saber si una línea de frecuencia sale a esa hora, y no es el de TITSA; con el GTFS
+del 8 de diciembre, el miércoles 16, de las 102 de frecuencia que salen, 74 tienen su primera salida a 10 minutos o
+más de la de su `servicio` (la 127, a las 09:10 y no a las 06:25). ¿Que el robot escriba también la primera y la
+última salida de cada día de todas las de frecuencia, y que A→B las use?
+
+**La auditoría entera de esta tanda** (las notas 138 y 137, encima del `main` de la nota 129, del 14 de diciembre, el
+árbol `00d24faf`), de las 10:18 a las 15:22 UTC del 14 de diciembre, sección a sección en once tramos, cada uno con su
+registro: los once, y la app, en verde. Lo que dice: 1147 lugares, 103 con alias; preguntados al asistente en los once
+idiomas, los 1147 por su nombre entero y las 52 categorías por su rótulo; 200 pantallas y fichas por idioma, y ningún
+texto sin traducir; 1.135 etiquetas distintas; 162.514 textos leídos en el registro; 2.378 nombres propios en cirílico
+y ninguna variante sospechosa; los idiomas, 61 tablas y 4.038 filas, y el barrido, 6.528 filas completas en búlgaro,
+polaco y rumano; la seguridad y la codificación, 81 comprobaciones, y la CSP, 80; las guaguas, 76 de 76; el robot de
+los horarios, 108, la herramienta de los recorridos, 45, y el vigía de los estados, 31; las rutas, 107 de 107; la
+dirección de «A→B», 155 de 155; «Organice su día», 686 de 686, y sus botones, 76 de 76; los avisos de AEMET, 32 de 32
+y 200 de 200; el «atrás» del móvil, 25 de 25, y las cifras rectas, 14; el service worker, 149; el mapa, 137, y el
+globo del borde, 83; «He olvidado mi contraseña», 122 de 122; la página de la cuenta, 239 de 239; lo que pide Google
+Play, 270 de 270; el aviso de instalar, 79 de 79; el estado de los lugares, 29 de 29; el perfil, 155; «Su cuerpo»,
+879; el entrenador, 89; la isla en 3D, 57; las emergencias, 305 y 42; «Antes de salir» y «Mi coche», 250; el «Pase de
+viaje», 475 de 475; el cielo, de día, 329 de 329; los tours de Jérôme, en los once idiomas y en cuatro tamaños; y
+`app/www/`, 260 ficheros. Y el árbol, sin cambios al acabar. Después, encima del `main` de las 14:57 UTC del 14 de
+diciembre (tres commits de los robots: los terremotos, los avisos de AEMET y las alertas, uno cada uno; ninguno en un
+fichero de esta tanda; los cuatro commits, con la misma huella, y el árbol que da juntarlos a tres bandas), los
+controles de los ficheros de los robots y de la app, en verde, con el cielo entero: 329 de 329; y los de este fichero,
+en verde.
+
 ## La política de privacidad · lo que decía y lo que la app hace
 
 Decía dos cosas que no eran ciertas, en los diez idiomas:
