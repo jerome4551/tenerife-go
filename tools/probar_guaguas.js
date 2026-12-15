@@ -47,6 +47,10 @@
  * salir y tener un bot que actualiza las informaciones!»):
  *   · «Hoy no sale» también de las líneas de pocas salidas, y de todas, cuándo vuelve a salir: el día y la hora de su
  *     primera salida, del fichero del robot de los horarios (sección 19).
+ * Y lo que decidió Jerome de la 137 (nota 139, 14 de diciembre de 2026: «Sí, que lo haga»):
+ *   · en A→B, una línea de frecuencia solo en sus horas de TITSA: las ventanas de servicio que escribe el robot de los
+ *     horarios, en el sentido del viaje y a la hora de subir; la tarjeta sin guagua dice las que le quedan (sección 20;
+ *     la 17, sin ellas).
  *
  * QUE MIRA: eso, sección a sección, en los once idiomas donde hay texto, y que no haya errores de página.
  *
@@ -1618,7 +1622,8 @@ async function seccion(t, fn) {
     //    hasta la 01:25) tampoco D0; la 105, ningún día de D0 al final
     const desdeD0 = []; for (let k = 1; k <= nDias; k++) desdeD0.push(fecha(k));
     const SIN = { 'bus-448': [D0, FUERA], 'bus-473': [D0], 'bus-105': desdeD0 };
-    const { ctx: cd, p: pd } = await abrir({ nombre: 'dia', conHorarios: true, horariosMas: { sin_viajes: SIN } });
+    // nota 139: sin «ventanas», lo de la 132 (con ellas, A→B y la tarjeta van con las suyas: la sección 20)
+    const { ctx: cd, p: pd } = await abrir({ nombre: 'dia', conHorarios: true, horariosMas: { sin_viajes: SIN }, horariosSin: ['ventanas'] });
     const r = await pd.evaluate(async ([D0, D1, FUERA, H0]) => {
       await horariosCargar();
       const L = id => TITSA_LINES.find(l => l.id === id);
@@ -1652,7 +1657,7 @@ async function seccion(t, fn) {
     // b) A→B, con todas las de frecuencia sin salir el D0: de una punta a otra de la 448, ninguna de frecuencia; la
     //    tarjeta dice la 448 con el primer día que sale, en los once idiomas; el D1, se ofrecen; «Organice su día», siempre
     const TODAS = {}; for (const id of deFrecuencia) TODAS[id] = [D0];
-    const { ctx: ct, p: pt } = await abrir({ nombre: 'dia-todas', conHorarios: true, horariosMas: { sin_viajes: TODAS } });
+    const { ctx: ct, p: pt } = await abrir({ nombre: 'dia-todas', conHorarios: true, horariosMas: { sin_viajes: TODAS }, horariosSin: ['ventanas'] });
     const t = await pt.evaluate(async ([D0, D1, IDIOMAS]) => {
       const espera = ms => new Promise(x => setTimeout(x, ms));
       await horariosCargar();
@@ -1689,7 +1694,7 @@ async function seccion(t, fn) {
     await cd.close();
     // c) sin «sin_viajes» (el fichero de main de hoy) o mal escrito: como antes, sin errores
     const mira = async mas => {
-      const { ctx: cx, p: qx } = await abrir({ nombre: 'dia-sin', conHorarios: true, horariosMas: mas, horariosSin: mas ? [] : ['sin_viajes'] });
+      const { ctx: cx, p: qx } = await abrir({ nombre: 'dia-sin', conHorarios: true, horariosMas: mas, horariosSin: (mas ? [] : ['sin_viajes']).concat('ventanas') });
       const v = await qx.evaluate(async D0 => {
         await horariosCargar();
         window.fechaCanaria = () => ({ iso: D0, dia: new Date(D0 + 'T12:00:00Z').getUTCDay() });
@@ -1987,6 +1992,199 @@ async function seccion(t, fn) {
     await c8.close();
     ok(!tarde.antes.cargado && !tarde.antes.t && tarde.despues.cargado && tarde.despues.t === esp1,
       'el fichero llega con el panel abierto: la ' + linea(C1.id) + ', primero sin nada y, cuando llega, «' + esp1 + '» (sin frecuencias que cambien ni «sin_viajes»)', tarde);
+  });
+
+  /* Nota 139 (lo que decidió Jerome de la 137, su pregunta: «Sí, que lo haga»): las horas de A→B, las de TITSA. Con las
+     «ventanas» del robot de los horarios, una línea de frecuencia se ofrece si está en servicio en el sentido del viaje
+     a la hora de subir (al llegar a la parada; en un transbordo, la segunda al llegar al cambio), la tarjeta sin guagua
+     dice las que le quedan hoy o las del primer día que tenga, y de madrugada cuenta la de ayer mientras siga. Con el
+     fichero de verdad y unas «ventanas» de la prueba (lo que se espera sale de ellas); sin ellas, fuera de sus fechas,
+     con otro recorrido o mal escritas, como antes. */
+  await seccion('20. Las horas de A→B, las de TITSA', async () => {
+    const H = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'datos', 'titsa-horarios.json'), 'utf8'));
+    const n = Math.round((Date.parse(H.hasta) - Date.parse(H.desde)) / 864e5);
+    const fecha = k => new Date(Date.parse(H.desde + 'T12:00:00Z') + k * 864e5).toISOString().slice(0, 10);
+    ok(n >= 3, 'datos/titsa-horarios.json cubre al menos cuatro días (del ' + H.desde + ' al ' + H.hasta + ')', n);
+    if (n < 3) return;
+    const D = fecha(1), D1 = fecha(2), FUERA = fecha(n + 1);
+    const LOC = Object.fromEntries([...((html.match(/PRECIOS_GAS_LOCALE\s*=\s*\{([^}]*)\}/) || [, ''])[1]).matchAll(/(\w+)\s*:\s*'([^']+)'/g)].map(m => [m[1], m[2]]));
+    const dia = (lg, iso) => new Intl.DateTimeFormat(LOC[lg] || 'es-ES', { weekday: 'long', timeZone: 'UTC' }).format(new Date(iso + 'T12:00:00Z'));
+    const titsa = fs.readFileSync(path.join(__dirname, '..', 'datos', 'titsa.js'), 'utf8');
+    const deFrecuencia = [...titsa.matchAll(/id:"(bus-[^"]+)"[\s\S]*?\bfrecuencia:"([^"]*)"/g)]
+      .filter(m => /(\d+(?:[.,]\d+)?)\s*h\b/i.test(m[2]) || /\d+\s*min/i.test(m[2])).map(m => m[1]);
+    // las ventanas de la prueba: ninguna de ninguna línea de frecuencia ningún día; la 127, hacia un lado de las 10:00 a
+    // las 13:00 y de las 16:00 a las 22:25, y hacia el otro de las 09:00 a las 20:00; la 015, hacia los dos, de las 05:20
+    // a la 01:40 del día siguiente (la 01:10, hacia el otro); y la 448, solo el día D1, de las 07:20 a las 21:45. Cada
+    // lista, con dos días de más al final, fuera de las fechas del fichero: la app no los tiene que mirar (el día
+    // FUERA, el siguiente al último, como antes)
+    const vacio = () => Array.from({ length: n + 3 }, () => []);
+    const cada = w => Array.from({ length: n + 3 }, () => w.map(x => x.slice()));
+    const V = {};
+    for (const id of deFrecuencia) V[id] = { '1': vacio(), '-1': vacio() };
+    V['bus-127'] = { '1': cada([[600, 780], [960, 1345]]), '-1': cada([[540, 1200]]) };
+    V['bus-015'] = { '1': cada([[320, 1540]]), '-1': cada([[320, 1510]]) };
+    V['bus-448'] = { '1': vacio(), '-1': vacio() };
+    V['bus-448']['1'][2] = [[440, 1305]]; V['bus-448']['-1'][2] = [[440, 1305]];
+    // y la 102, hacia un lado, cuatro: de las 09:00 a las 10:00, de las 11:40 a las 12:40, una sola salida a las 16:40 y
+    // de las 18:20 a las 19:20 (la tarjeta dice tres, y «…»)
+    V['bus-102'] = { '1': cada([[540, 600], [700, 760], [1000, 1000], [1100, 1160]]), '-1': vacio() };
+    // la 711N (su servicio, de 22:00 a 05:00), hacia un lado, de las 22:00 a las 02:00 del día siguiente: a las 03:00 ya
+    // no es la de ayer (con su servicio sí lo sería); y la 110, hacia un lado, de las 00:05 a la 01:00: subiendo a las
+    // 00:10 de mañana, la de mañana
+    V['bus-711N'] = { '1': cada([[1320, 1560]]), '-1': vacio() };
+    V['bus-110'] = { '1': cada([[5, 60]]), '-1': vacio() };
+    const ver = async (op, casos) => {
+      const { ctx: cx, p: px } = await abrir(Object.assign({ nombre: 'ventanas-139', conHorarios: true }, op));
+      const r = await px.evaluate(async casos => {
+        await horariosCargar();
+        const L = id => TITSA_LINES.find(l => l.id === id);
+        const en = (iso, min) => { window.fechaCanaria = () => ({ iso, dia: new Date(iso + 'T12:00:00Z').getUTCDay() }); window.horaCanaria = () => min; };
+        const out = {};
+        for (const c of casos) {
+          try {
+            en(c.iso, c.min);
+            const l = L(c.id), ult = l.paradas.length - 1, circ = busEsCircular(l);
+            const tramo = c.s === -1 ? { iA: ult, iB: 0, circular: circ } : { iA: 0, iB: ult, circular: circ };
+            const s = typeof busSentidoTramo === 'function' ? busSentidoTramo(tramo.iA, tramo.iB, tramo.circular) : c.s;
+            out[c.k] = { disp: c.sinSentido ? lineaDisponibleAhora(l) : lineaDisponibleAhora(l, s, c.t), txt: horarioDeLinea(l, tramo),
+                         dia: busDiaDeServicio(l), no: busNoSaleHoy(l) };
+          } catch (e) { out[c.k] = { error: String(e && e.message || e) }; }   // que un caso que se cae lo diga, sin parar los demás
+        }
+        return out;
+      }, casos);
+      await cx.close();
+      return r;
+    };
+    // a) la 127 y la 015 con sus ventanas: dentro, sí; fuera, no, y la tarjeta dice las que quedan; de madrugada, la de
+    //    ayer; la hora de subir (t); y sin el sentido, su servicio, como antes
+    const casos = [
+      { k: 'a0700', id: 'bus-127', iso: D, min: 420 }, { k: 'a1100', id: 'bus-127', iso: D, min: 660 },
+      { k: 'a1400', id: 'bus-127', iso: D, min: 840 }, { k: 'v1400', id: 'bus-127', iso: D, min: 840, s: -1 },
+      { k: 'a2300', id: 'bus-127', iso: D, min: 1380 }, { k: 'a1255', id: 'bus-127', iso: D, min: 750, t: 775 },
+      { k: 'a1310', id: 'bus-127', iso: D, min: 750, t: 790 }, { k: 'sin', id: 'bus-127', iso: D, min: 420, sinSentido: true },
+      { k: 'b0100', id: 'bus-015', iso: D1, min: 60 }, { k: 'b0300', id: 'bus-015', iso: D1, min: 180 },
+      { k: 'c1100', id: 'bus-105', iso: D, min: 660 }, { k: 'fuera', id: 'bus-127', iso: FUERA, min: 420 },
+      { k: 'cuatro', id: 'bus-102', iso: D, min: 420 }, { k: 'n0300', id: 'bus-711N', iso: D1, min: 180 },
+      { k: 'm2350', id: 'bus-110', iso: D, min: 1430, t: 1450 },
+    ];
+    // sin «sin_viajes» (los días que no sale ninguna guagua cambian con cada fichero: lo que se mira aquí son las ventanas)
+    const r = await ver({ horariosMas: { ventanas: V, sin_viajes: {} } }, casos);
+    const m = [], d1 = dia('es', D1);
+    const esp = { a0700: [false, '127 (10:00–13:00, 16:00–22:25)'], a1100: [true], a1400: [false, '127 (16:00–22:25)'], v1400: [true],
+                  a2300: [false, '127 (' + d1 + ' 10:00–13:00, 16:00–22:25)'], a1255: [true], a1310: [false],
+                  b0100: [true, null, -1], b0300: [false, '015 (05:20–01:40)', 0], c1100: [false, '105'], sin: [true], fuera: [true, '127 (06:25–21:10)'],
+                  cuatro: [false, '102 (09:00–10:00, 11:40–12:40, 16:40, …)'], n0300: [false, '711 (22:00–02:00)', 0], m2350: [true] };
+    for (const [k, [disp, txt, d]] of Object.entries(esp)) {
+      const x = r[k];
+      if (!x || x.disp !== disp || (txt && x.txt !== txt) || (d !== undefined && x.dia !== d))
+        m.push(k + ': ' + JSON.stringify(x) + ' (se espera ' + JSON.stringify({ disp, txt, dia: d }) + ')');
+    }
+    ok(m.length === 0, 'con sus ventanas: la 127 a las 07:00, no («' + (r.a0700 || {}).txt + '»); a las 11:00, sí; a las 14:00, no («'
+       + (r.a1400 || {}).txt + '»), y al revés, sí; a las 23:00, «' + (r.a2300 || {}).txt + '»; al llegar a la parada a las 12:55, sí, y a las 13:10, no; '
+       + 'la 015 a la 01:00, con la de ayer (su día de servicio, el de ayer), y a las 03:00, no («' + (r.b0300 || {}).txt + '»); la 105, sin ninguna, '
+       + 'no («105»); la 102, con cuatro, «' + (r.cuatro || {}).txt + '»; la 711N a las 03:00, ya no la de ayer («' + (r.n0300 || {}).txt + '», su día de servicio, hoy); '
+       + 'la 110 al subir a las 00:10 de mañana, sí; sin el sentido, o fuera de las fechas del fichero, su servicio («' + (r.fuera || {}).txt + '»)', m);
+    // b) sin «ventanas», con otro recorrido de la 127 que el del fichero, o mal escritas: su servicio, como antes, sin errores
+    const antes = [{ k: 'a0700', id: 'bus-127', iso: D, min: 420 }, { k: 'b0300', id: 'bus-015', iso: D1, min: 180 }];
+    const sinV = await ver({ horariosMas: { sin_viajes: {} }, horariosSin: ['ventanas'] }, antes);
+    const otraRed = await ver({ horariosMas: { ventanas: V, sin_viajes: {}, red: Object.assign({}, H.red, { 'bus-127': 'ffffffff', 'bus-015': 'ffffffff' }) } }, antes);
+    const malas = [];
+    for (const vv of [[V['bus-127']], { 'bus-127': 'x', 'bus-015': { '1': 'x' } }, { 'bus-127': { '1': cada([['a', 900]]), '-1': cada([[1300, 1200]]) } }])
+      malas.push(await ver({ horariosMas: { ventanas: vv, sin_viajes: {} } }, antes));
+    const comoAntes = x => x.a0700.disp === true && x.a0700.txt === '127 (06:25–21:10)' && x.b0300.disp === false;
+    ok([sinV, otraRed].concat(malas).every(comoAntes), 'sin «ventanas», con otro recorrido que el del fichero, o mal escritas (una lista, un texto, '
+       + 'una ventana con una hora que no es un número o al revés): su servicio, como antes (la 127 a las 07:00, disponible: «127 (06:25–21:10)»)',
+       [sinV, otraRed].concat(malas).map(x => [x.a0700, x.b0300]));
+    // c) con «sin_viajes» la 015 los días E1 y E2 (el segundo y el tercero del fichero): el E1 a la 01:00 aún es el día
+    //    E0, el primero (con la de ayer abierta), y sale; a las 03:00, no sale, y la tarjeta dice el día E3, el primero
+    //    en que sale, con sus ventanas (no las del E2, el de mañana, que tampoco sale)
+    const E0 = fecha(0), E1 = fecha(1), E2 = fecha(2), E3 = fecha(3);
+    const sv = await ver({ horariosMas: { ventanas: V, sin_viajes: { 'bus-015': [E1, E2] } } }, [{ k: 'b0100', id: 'bus-015', iso: E1, min: 60 },
+                                                                                 { k: 'b0300', id: 'bus-015', iso: E1, min: 180 }]);
+    const e3 = '015 (' + dia('es', E3) + ' 05:20–01:40)';
+    ok(sv.b0100.disp && !sv.b0100.no && sv.b0100.dia === -1 && !sv.b0300.disp && sv.b0300.no && sv.b0300.txt === e3,
+      'con «sin_viajes» de la 015 el ' + E1 + ' y el ' + E2 + ': el ' + E1 + ' a la 01:00, su día es el ' + E0 + ' y sale; a las 03:00, «Hoy no sale», '
+      + 'y la tarjeta dice «' + e3 + '», el primer día en que sale', sv);
+    // d) A→B: de una punta a otra de la 448 el día D a las 11:00, ninguna de frecuencia, y la tarjeta dice las ventanas
+    //    de la 448 del día D1, con el nombre del día, en los once idiomas; el día D1, se ofrece. Y al llegar a la parada:
+    //    con 1,5 km a pie (20 minutos), la 127 que deja de estar en servicio a las 13:00 ya no se ofrece a las 12:50
+    const { ctx: ct, p: pt } = await abrir({ nombre: 'ventanas-139-ab', conHorarios: true, horariosMas: { ventanas: V, sin_viajes: {} } });
+    const t = await pt.evaluate(async ([D, D1, IDIOMAS]) => {
+      const espera = ms => new Promise(x => setTimeout(x, ms));
+      await horariosCargar();
+      const en = (iso, min) => { window.fechaCanaria = () => ({ iso, dia: new Date(iso + 'T12:00:00Z').getUTCDay() }); window.horaCanaria = () => min; };
+      const L = id => TITSA_LINES.find(l => l.id === id);
+      const P = L('bus-448').paradas, A = P[0], B = P[P.length - 1];
+      const usa = pl => [pl.direct && pl.direct.line, pl.transfer && pl.transfer.line1, pl.transfer && pl.transfer.line2].filter(Boolean);
+      en(D, 660);
+      const p0 = findBestBusPlan(paradasPorLinea(A.lat, A.lng), paradasPorLinea(B.lat, B.lng));
+      const out = { d0: usa(p0).map(l => l.numero), d0Frec: usa(p0).some(busEsDeFrecuencia), fuera: (p0.fueraDeHorario || []).map(l => l.numero), tarjetas: [] };
+      for (const lg of IDIOMAS) {
+        setLang(lg); await espera(30);
+        routeOrigin = { lat: A.lat, lng: A.lng }; routeDest = { lat: B.lat, lng: B.lng };
+        await calculateBusPlan();
+        out.tarjetas.push({ lg, txt: document.getElementById('route-bus-detail').textContent, dia1: busDiaSemana(1), base: tx('busFueraHorario', { lineas: '' }).slice(0, 12) });
+      }
+      setLang('es'); await espera(30);
+      en(D1, 660);
+      const p1 = findBestBusPlan(paradasPorLinea(A.lat, A.lng), paradasPorLinea(B.lat, B.lng));
+      out.d1 = usa(p1).map(l => l.numero); out.d1Frec = usa(p1).some(busEsDeFrecuencia);
+      // la 127 de punta a punta, sola, con la parada de subir a 1,5 km a pie (20 minutos) y la de bajar al lado
+      const l127 = L('bus-127'), u = l127.paradas.length - 1;
+      const sola = (i, km) => [{ stop: l127.paradas[i], lines: [{ line: l127, stopIndex: i }], walkKm: km, rectaKm: km / 1.3 }];
+      en(D, 770);
+      const lejos = findBestBusPlan(sola(0, 1.5), sola(u, 0)), cerca = findBestBusPlan(sola(0, 0), sola(u, 0));
+      out.lejos = { directa: lejos.direct ? lejos.direct.line.numero : null, fuera: (lejos.fueraDeHorario || []).map(l => l.numero), txt: lejos.fueraTramos && lejos.fueraTramos['bus-127'] ? horarioDeLinea(l127, lejos.fueraTramos['bus-127']) : null };
+      out.cerca = { directa: cerca.direct ? cerca.direct.line.numero : null };
+      return out;
+    }, [D, D1, IDIOMAS]);
+    await ct.close();
+    const malT = t.tarjetas.filter(x => x.txt.indexOf('448 (' + x.dia1 + ' 07:20–21:45)') < 0 || x.txt.indexOf(x.base) !== 0 || /\{[a-z]+\}/.test(x.txt));
+    ok(!t.d0Frec && t.d0.length === 0 && t.fuera.indexOf('448') >= 0 && malT.length === 0 && t.d1Frec,
+      'A→B, con ninguna de frecuencia en servicio el ' + D + ': de una punta a otra de la 448, ninguna, y la tarjeta dice «448 ('
+      + dia('es', D1) + ' 07:20–21:45)» en los ' + IDIOMAS.length + ' idiomas; el ' + D1 + ' se ofrece (' + t.d1.join('+') + ')', malT.length ? malT.slice(0, 3) : t);
+    ok(t.cerca.directa === '127' && t.lejos.directa === null && t.lejos.fuera.indexOf('127') >= 0 && t.lejos.txt === '127 (16:00–22:25)',
+      'al llegar a la parada: a las 12:50, la 127 que sale hasta las 13:00, al lado, sí; con 20 minutos a pie, no, y la tarjeta dice «'
+      + t.lejos.txt + '»', { cerca: t.cerca, lejos: t.lejos });
+    // e) un transbordo: la segunda línea, al llegar al cambio. La 127 de su primera parada a una que comparte con otra de
+    //    frecuencia, y esa otra tres paradas más allá: con las dos en servicio todo el día, el transbordo; si la segunda
+    //    deja de estar en servicio 5 minutos después de ahora (antes de llegar al cambio), no, y es «fuera de horario»
+    const todoElDia = cada([[0, 1439]]);
+    const tr = async () => {
+      const { ctx: cx, p: px } = await abrir({ nombre: 'ventanas-139-tr', conHorarios: true, horariosMas: { ventanas: V, sin_viajes: {} } });
+      const x = await px.evaluate(async ([D, todoElDia]) => {
+        await horariosCargar();
+        window.fechaCanaria = () => ({ iso: D, dia: new Date(D + 'T12:00:00Z').getUTCDay() }); window.horaCanaria = () => 600;
+        const clave = p => p.lat.toFixed(4) + ',' + p.lng.toFixed(4);
+        const l1 = TITSA_LINES.find(l => l.id === 'bus-127');
+        TITSA_HORARIOS.ventanas['bus-127'] = { '1': todoElDia, '-1': todoElDia };
+        for (const l2 of TITSA_LINES.filter(l => l.id !== l1.id && busEsDeFrecuencia(l) && !busEsCircular(l))) {
+          for (let i1 = 1; i1 < l1.paradas.length; i1++) {
+            const i2 = l2.paradas.findIndex(p => clave(p) === clave(l1.paradas[i1]));
+            if (i2 < 0 || i2 + 3 >= l2.paradas.length || l1.paradas.some(p => clave(p) === clave(l2.paradas[i2 + 3]))) continue;
+            const O = [{ stop: l1.paradas[0], lines: [{ line: l1, stopIndex: 0 }], walkKm: 0, rectaKm: 0 }];
+            const Z = [{ stop: l2.paradas[i2 + 3], lines: [{ line: l2, stopIndex: i2 + 3 }], walkKm: 0, rectaKm: 0 }];
+            TITSA_HORARIOS.ventanas[l2.id] = { '1': todoElDia, '-1': todoElDia };
+            const p = findBestBusPlan(O, Z);
+            if (!(p.transfer && p.transfer.line1 === l1 && p.transfer.line2 === l2)) continue;
+            const hasta = todoElDia.map(() => [[0, 605]]);
+            TITSA_HORARIOS.ventanas[l2.id] = { '1': hasta, '-1': hasta };
+            const q = findBestBusPlan(O, Z);
+            return { l2: l2.numero, i1, i2, ida: p.transfer.line1.numero + '+' + p.transfer.line2.numero,
+                     corta: q.transfer ? q.transfer.line1.numero + '+' + q.transfer.line2.numero : null, fuera: (q.fueraDeHorario || []).map(l => l.numero),
+                     llega: Math.round(600 + p.transfer.waitMin1 + p.transfer.busMin1) };
+          }
+        }
+        return null;
+      }, [D, todoElDia]);
+      await cx.close();
+      return x;
+    };
+    const x = await tr();
+    ok(!!x && x.ida === '127+' + x.l2 && x.corta === null && x.fuera.indexOf(x.l2) >= 0 && x.llega > 605,
+      'un transbordo: la 127 y la ' + (x ? x.l2 : '?') + ' (en la parada ' + (x ? x.i1 : '?') + ' de la 127), las dos en servicio todo el día: «'
+      + (x ? x.ida : '?') + '»; si la ' + (x ? x.l2 : '?') + ' deja de estar en servicio a las 10:05 y al cambio se llega a las ' + (x ? Math.floor(x.llega / 60) + ':' + String(x.llega % 60).padStart(2, '0') : '?')
+      + ', ninguno, y está «fuera de horario»', x);
   });
 
   ok(erroresPagina.length === 0, 'ningún error de página', erroresPagina);

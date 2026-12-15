@@ -21785,9 +21785,17 @@ function horaCanaria() {
 
    Nota 132: y el dia. Una linea que hoy no sale (busNoSaleHoy, abajo) no
    esta disponible a ninguna hora, y la tarjeta dice el primer dia que
-   sale. */
-function lineaDisponibleAhora(line) {
+   sale.
+
+   Nota 139: y las horas de TITSA. Con las «ventanas» del robot de los
+   horarios (busEnServicio, abajo), una linea de frecuencia esta disponible
+   si esta en servicio en el sentido del viaje (sentido: 1 o -1) a la hora
+   de subir (t, en minutos desde las 00:00 de hoy; sin t, ahora). Sin
+   ellas, o sin el sentido, su servicio, como antes. */
+function lineaDisponibleAhora(line, sentido, t) {
   if (busNoSaleHoy(line)) return false;
+  const e = busEnServicio(line, sentido, Number.isFinite(t) ? t : horaCanaria());
+  if (e !== null) return e;
   const v = line && line.servicio;
   if (!v || !v.desde || !v.hasta) return true;
   const min = function(t){
@@ -21811,12 +21819,21 @@ function lineaDisponibleAhora(line) {
    El dia es el de servicio: en una linea que pasa de la medianoche (su servicio acaba antes de empezar: la 473 hasta
    la 01:25, la 711N de las 22:00 a las 05:00), de madrugada y hasta que acaba, el de ayer, que es el de esas guaguas
    en el horario de TITSA. «Organice su día», que no tiene dia, no lo mira (como las notas de los laborables, nota
-   127). */
+   127). Nota 139: con las ventanas del robot (busVentanas), el de ayer mientras siga abierta, en cualquiera de sus
+   sentidos, una de las que empezaron ayer; sin ellas, con su servicio, como antes. */
 function busDiaDeServicio(line) {
+  const ahora = horaCanaria();
+  let sabe = false;
+  for (const s of [1, -1]) {
+    if (busVentanas(line, s, 0) === null) continue;
+    sabe = true;
+    if ((busVentanas(line, s, -1) || []).some(p => ahora + 1440 >= p[0] && ahora + 1440 <= p[1])) return -1;
+  }
+  if (sabe) return 0;
   const v = line && line.servicio;
   const min = t => { const m = /^(\d{1,2}):(\d{2})$/.exec(String(t || '')); return m ? parseInt(m[1], 10) * 60 + parseInt(m[2], 10) : null; };
   const a = v ? min(v.desde) : null, b = v ? min(v.hasta) : null;
-  return (a !== null && b !== null && a > b && horaCanaria() <= b) ? -1 : 0;
+  return (a !== null && b !== null && a > b && ahora <= b) ? -1 : 0;
 }
 // la fecha (AAAA-MM-DD) de dentro de k dias, en Canarias (k = -1: ayer)
 function busFechaDentro(k) {
@@ -21913,6 +21930,79 @@ function busHoyNoSalePanel(line) {
   if (!info) return '';
   const c = busCuando(info);
   return tx('busHoyNoSale') + (c ? ' · ' + tx('busVuelve', { c }) : '');
+}
+
+/* LAS HORAS DE A→B, LAS DE TITSA (nota 139, 14 de diciembre de 2026; Jerome, a la pregunta de la nota 137: «Sí, que lo
+   haga»). A→B ofrecia una linea de frecuencia dentro de su «servicio» de datos/titsa.js, puesto a mano, y no es el de
+   TITSA: con el GTFS del 8 de diciembre de 2026, el miercoles 16, de las 102 que salen, 74 tienen su primera salida a
+   10 minutos o mas de la de su servicio (la 127, a las 09:10 y no a las 06:25). El robot de los horarios escribe en
+   «ventanas», de cada linea de frecuencia y sentido, cuando esta en servicio cada dia de su horario completo:
+   [primera salida, ultima salida] de cada tramo sin huecos de mas de dos horas, en minutos desde las 00:00 del dia en
+   que empieza (pasan de 1440 si acaba al dia siguiente). Con ellas, en A→B:
+     · una de frecuencia se ofrece si esta en servicio en el sentido del viaje cuando se llega a la parada, y en un
+       transbordo, la segunda cuando se llega al cambio (ese miercoles, la 105 hacia Punta del Hidalgo sale hasta las
+       19:10, y hacia Santa Cruz hasta las 20:15; la 127 hacia Güímar no sale de las 13:05 a las 16:05);
+     · fuera de ellas, la tarjeta sin guagua dice las que le quedan hoy en ese sentido o, si hoy ya no, las del primer
+       dia que tenga, con su nombre (busVentanasTexto);
+     · de madrugada cuenta la de ayer mientras siga (la 015, la noche del miercoles 16 al jueves 17, hasta la 01:40).
+   Las horas son las de su salida de la cabecera, como las de la nota 137: en una parada del medio, la guagua pasa mas
+   tarde. Fuera de las fechas del fichero, sin el, con otro recorrido que el del fichero (busRedVale) o sin el sentido,
+   su servicio, como antes. «Organice su día», que no tiene hora, no lo mira. */
+// el sentido de un tramo de la parada iA a la iB: 1, el del recorrido (y en una circular, siempre); -1, al reves
+function busSentidoTramo(iA, iB, circular) {
+  return (circular || iB > iA) ? 1 : -1;
+}
+// las ventanas de un sentido de una linea el dia k (en dias desde hoy; -1, ayer): [[primera, ultima], …], en minutos
+// desde las 00:00 de ese dia; o null si no se saben (sin el fichero o sin «ventanas», sin esa linea o ese sentido, con
+// otro recorrido que el del fichero, un dia fuera de sus fechas, o mal escritas: como antes)
+function busVentanas(line, sentido, k) {
+  const h = TITSA_HORARIOS, v = h && h.ventanas;
+  if (!line || (sentido !== 1 && sentido !== -1) || !v || typeof v !== 'object' || Array.isArray(v)) return null;
+  const x = v[line.id], dias = (x && typeof x === 'object') ? x[String(sentido)] : null;
+  if (!Array.isArray(dias) || busRedVale(line.id) === false) return null;
+  const iso = busFechaDentro(k);
+  if (iso < h.desde || iso > h.hasta) return null;
+  const w = dias[socDiasEntre(h.desde, iso)];
+  const bien = p => Array.isArray(p) && p.length === 2 && Number.isFinite(p[0]) && Number.isFinite(p[1]) && p[0] <= p[1];
+  return (Array.isArray(w) && w.every(bien)) ? w : null;
+}
+// ¿esta en servicio ese sentido de la linea a la hora t (minutos desde las 00:00 de hoy; pasan de 1440 si es mañana)?
+// true o false, de las ventanas de ese dia y de las de los dos de antes que sigan abiertas; null si no se saben
+function busEnServicio(line, sentido, t) {
+  if (!Number.isFinite(t)) return null;
+  const k = Math.floor(t / 1440), hoy = busVentanas(line, sentido, k);
+  if (hoy === null) return null;
+  for (let d = 0; d >= -2; d--) {
+    const m = t - 1440 * (k + d), w = d === 0 ? hoy : (busVentanas(line, sentido, k + d) || []);
+    if (w.some(p => m >= p[0] && m <= p[1])) return true;
+  }
+  return false;
+}
+/* Lo que dice la tarjeta sin guagua de una linea de frecuencia con sus ventanas, en el sentido del tramo: las que le
+   quedan hoy o, si hoy ya no sale, las del primer dia que tenga, con su nombre (con el GTFS del 8 de diciembre de
+   2026, la 127 hacia Güímar el miercoles 16: a las 14:00, «127 (16:05–22:25)», y a las 23:00, «127 (jueves
+   09:35–13:05, 16:05–22:25)»); una ventana de una sola salida, su hora; tres como mucho, y «…» si hay mas; solo el
+   numero si en las fechas del fichero no sale ningun otro dia; null sin ventanas (entonces, lo de antes). */
+function busVentanasTexto(l, tramo) {
+  const s = tramo ? busSentidoTramo(tramo.iA, tramo.iB, tramo.circular) : null;
+  if (s === null || busVentanas(l, s, 0) === null) return null;
+  const fmt = ws => ws.slice(0, 3).map(p => p[0] === p[1] ? busHora(p[0]) : busHora(p[0]) + '–' + busHora(p[1])).join(', ')
+    + (ws.length > 3 ? ', …' : '');
+  let k0 = 1;
+  if (busNoSaleHoy(l)) {
+    const k = busProximoDiaQueSale(l);
+    if (k === null) return String(l.numero);
+    k0 = k;
+  } else {
+    const ahora = horaCanaria(), quedan = busVentanas(l, s, 0).filter(p => p[0] > ahora);
+    if (quedan.length) return l.numero + ' (' + fmt(quedan) + ')';
+  }
+  for (let k = k0; k <= 62; k++) {
+    const ws = busVentanas(l, s, k);
+    if (ws === null) break;
+    if (ws.length) return l.numero + ' (' + (k ? busDiaSemana(k) + ' ' : '') + fmt(ws) + ')';
+  }
+  return String(l.numero);
 }
 
 /* LAS SALIDAS DE VERDAD (nota 122). Jerome, el 8 de diciembre de 2026, sobre las lineas de horario fijo: «verifica
@@ -22321,7 +22411,8 @@ function busTramoDesde(line, idxs, idx, circular) {
 function findBestBusPlan(originStops, destStops, opciones) {
   // nota 127: sin hora («Organice su día»), las notas de TITSA de los laborables se aplican siempre (busNoPara)
   _busSinDia = !!(opciones && opciones.cualquierHora);
-  const disponibleLinea = l => (opciones && opciones.cualquierHora) ? true : lineaDisponibleAhora(l);
+  /* nota 139: en el sentido del tramo (busSentidoTramo) y a la hora de subir (t, en minutos desde las 00:00 de hoy) */
+  const disponibleLinea = (l, sentido, t) => (opciones && opciones.cualquierHora) ? true : lineaDisponibleAhora(l, sentido, t);
   // el horario de TITSA de hoy (nota 122); sin hora («Organice su día»), no se mira
   const hoy = (opciones && opciones.cualquierHora) ? null : horariosHoy();
   // de cada linea fuera de horario con horario de TITSA, el tramo, para decir sus salidas de esa parada
@@ -22365,7 +22456,6 @@ function findBestBusPlan(originStops, destStops, opciones) {
   for (const oStop of originStops) {
     const oKey = `${oStop.stop.lat.toFixed(4)},${oStop.stop.lng.toFixed(4)}`;
     for (const oLine of oStop.lines) {
-      const disponible = disponibleLinea(oLine.line);
       const lineStopMap = lineStopsByLineId.get(oLine.line.id);
       const circular = circulares.has(oLine.line.id);
       for (const dStop of destStops) {
@@ -22396,7 +22486,12 @@ function findBestBusPlan(originStops, destStops, opciones) {
             busMin = ex.llega - ex.sale;
             salida = { line: oLine.line, parada: oStop.stop, sale: ex.sale };
           } else {
-            if (!disponible) { fueraDeHorario.set(oLine.line.id, oLine.line); fueraDirectas.set(oLine.line.id, oLine.line); continue; }
+            // nota 139: en el sentido del tramo y al llegar a la parada; si no, su tramo, para que la tarjeta diga sus ventanas
+            if (!disponibleLinea(oLine.line, busSentidoTramo(oLine.stopIndex, tramo.idx, circular), horaCanaria() + walkAMin)) {
+              fueraDeHorario.set(oLine.line.id, oLine.line); fueraDirectas.set(oLine.line.id, oLine.line);
+              if (!fueraTramos[oLine.line.id]) fueraTramos[oLine.line.id] = { iA: oLine.stopIndex, iB: tramo.idx, circular };
+              continue;
+            }
             waitMin = parseFrequencyMinutes(oLine.line.frecuencia);
           }
           const opcion = {
@@ -22420,14 +22515,12 @@ function findBestBusPlan(originStops, destStops, opciones) {
   for (const oStop of originStops) {
     const oKey = `${oStop.stop.lat.toFixed(4)},${oStop.stop.lng.toFixed(4)}`;
     for (const oLine of oStop.lines) {
-      const dispO = disponibleLinea(oLine.line);
       const oLineMap = lineStopsByLineId.get(oLine.line.id);
       const circO = circulares.has(oLine.line.id);
       for (const dStop of destStops) {
         const dKey = `${dStop.stop.lat.toFixed(4)},${dStop.stop.lng.toFixed(4)}`;
         for (const dLine of dStop.lines) {
           if (dLine.line.id === oLine.line.id) continue;
-          const dispD = disponibleLinea(dLine.line);
           const dLineMap = lineStopsByLineId.get(dLine.line.id);
           const circD = circulares.has(dLine.line.id);
           // los cambios posibles, del mas corto en guagua al mas largo (a igualdad, el primero que se encuentra)
@@ -22455,16 +22548,16 @@ function findBestBusPlan(originStops, destStops, opciones) {
             return (!r1 || r1.cubre) && (!r2 || r2.cubre);
           }) : cambios;
           if (!reales.length) continue;
-          if ((!exO && !dispO) || (!exD && !dispD)) {
-            if (!exO && !dispO) fueraDeHorario.set(oLine.line.id, oLine.line);
-            if (!exD && !dispD) fueraDeHorario.set(dLine.line.id, dLine.line);
-            continue;
-          }
           const walkAMin = (oStop.walkKm / BUS_PLAN.WALK_SPEED_KMH) * 60;
           const walkBMin = (dStop.walkKm / BUS_PLAN.WALK_SPEED_KMH) * 60;
           let elegido = null, fueraO = null, fueraD = null;
           for (const c of reales) {
             const tA = hoy ? hoy.ahora + walkAMin : 0;
+            /* nota 139: una de frecuencia, en el sentido de su tramo y a la hora de subir: la primera al llegar a la
+               parada, y la segunda al llegar al cambio; si no, su tramo, para que la tarjeta diga sus ventanas */
+            const ahoraA = horaCanaria() + walkAMin;
+            const noO = !exO && !disponibleLinea(oLine.line, busSentidoTramo(oLine.stopIndex, c.t1.idx, circO), ahoraA);
+            if (noO) fueraO = fueraO || { iA: oLine.stopIndex, iB: c.t1.idx, circular: circO };
             let waitMin1 = parseFrequencyMinutes(oLine.line.frecuencia), busMin1 = c.t1.min, salida1 = null;
             if (exO) {
               const e1 = busSalida(oLine.line, oLine.stopIndex, c.t1.idx, circO, tA, hoy);
@@ -22474,6 +22567,9 @@ function findBestBusPlan(originStops, destStops, opciones) {
               salida1 = { line: oLine.line, parada: oStop.stop, sale: e1.sale };
             }
             const llegaCambio = tA + waitMin1 + busMin1;
+            const noD = !exD && !disponibleLinea(dLine.line, busSentidoTramo(c.t2.idx, dLine.stopIndex, circD), ahoraA + waitMin1 + busMin1);
+            if (noD) fueraD = fueraD || { iA: c.t2.idx, iB: dLine.stopIndex, circular: circD };
+            if (noO || noD) continue;
             let waitMin2 = parseFrequencyMinutes(dLine.line.frecuencia), busMin2 = c.t2.min, salida2 = null;
             if (exD) {
               const e2 = busSalida(dLine.line, c.t2.idx, dLine.stopIndex, circD, llegaCambio + BUS_PLAN.CAMBIO_MIN, hoy);
@@ -22621,6 +22717,10 @@ function horarioDeLinea(l, tramo) {
     const dia = sp.dia ? busDiaSemana(sp.dia) : '';
     return l.numero + ' (' + (dia ? dia + ' ' : '') + horas + ')';
   }
+  /* Nota 139: una de frecuencia con las ventanas del robot, en el sentido del tramo: las que le quedan hoy o las del
+     primer dia que tenga («127 (16:05–22:25)»; busVentanasTexto). */
+  const vv = busVentanasTexto(l, tramo);
+  if (vv !== null) return vv;
   /* Nota 132: una linea de frecuencia que hoy no sale: el primer dia que sale, con su nombre, y su servicio («448 (lunes
      06:40–21:30)»); si en las fechas del fichero no sale ningun otro dia, solo el numero. */
   if (busNoSaleHoy(l)) {
