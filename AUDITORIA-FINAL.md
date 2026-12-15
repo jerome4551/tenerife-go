@@ -14704,6 +14704,166 @@ fichero de esta tanda; los cuatro commits, con la misma huella, y el árbol que 
 controles de los ficheros de los robots y de la app, en verde, con el cielo entero: 329 de 329; y los de este fichero,
 en verde.
 
+## El robot de los horarios rehace él solo los recorridos (nota 136)
+
+**De dónde sale.** Del primer aviso del robot de los horarios (la incidencia #5, con el GTFS del 12 de diciembre: la
+385, la 904 y la 914 pasan por paradas que no están en su recorrido de la app). Hasta ahora, cada aviso así era una
+nota. Jérôme, el 13 de diciembre a las 11:48 (hora canaria): «tener un bot que actualiza las informaciones! Que si no
+siempre tendré que hacer las verificaciones», y, a si el robot rehace también los recorridos, «Sí, que los rehaga». El
+zip, `guaguas-l2n-nota-136.zip` (sus 168 huellas, bien), lo pasó aquí el 15 de diciembre, con los de las notas 139 y
+140.
+
+**Lo que entra.** Un parche, con 4 ficheros: `tools/robot_recorridos.py` (nuevo), `tools/gtfs_horarios.py`
+(`--guardar`, que deja el GTFS bajado, y `--estado`), el flujo `.github/workflows/horarios-titsa.yml` y el
+`README.md`. Cuando el robot de los horarios ve que hay que rehacer los recorridos de las líneas de frecuencia
+(«faltan», nota 128, o un sentido que deja de pasar, o vuelve a pasar, por todas sus paradas, nota 127), los rehace él
+solo con el mismo GTFS de la vuelta, como una nota (`gtfs_recorridos.py --escribir`, `gtfs_horarios.py
+--rehacer-no-pasa` y los horarios otra vez), y sube `datos/titsa.js` con los horarios solo si pasan sus
+comprobaciones: `tools/verificar_red.js`; el mismo GTFS otra vez no cambia nada; los horarios, con `--comprobar`; con
+los recorridos nuevos, nada que rehacer; y que no es un cambio grande (ninguna línea sin recorrido o con menos de la
+mitad de sus paradas, ni más de una de cada cinco paradas distintas entre todas). Si no pasan, deja los dos ficheros
+como estaban, sube solo los horarios y lo dice en la incidencia: entonces sí, una nota. Con todo en orden, cierra la
+incidencia que siguiera abierta. Las 75 líneas de pocas salidas, como antes. La app no cambia: ni `index.html`, ni los
+idiomas, ni el service worker.
+
+**Puesto y comprobado aquí.** Las sumas del zip, la del parche (`d920455f…`) y su huella (`e55dbb1ee405`), las de la
+nota. Sobre el `main` en que se hizo (`1c77b400`), el árbol que dice la nota (`e4db6314`), y sus 4 ficheros, los de
+`repo/` del zip, byte a byte. Sobre el `main` del 15 de diciembre (`755249b`), con la 139 y la 140 detrás, los tres
+entran con `git am` a secas. `tools/robot_recorridos.py --probar`, 28 de 28; `tools/gtfs_horarios.py --probar`, 126,
+con la 139; `tools/gtfs_recorridos.py --probar`, 45; `tools/verificar_red.js`, en verde; `tools/auditar_flujos.py`, 81
+comprobaciones, 0 mal. Leído lo que cambia: el robot llama a sus herramientas con su lista de argumentos, sin pasar
+por una consola; el flujo no mete en sus órdenes nada que venga del evento; sus permisos, los de antes (escribir en el
+repositorio y en las incidencias); y sube solo `datos/titsa-horarios.json` y `datos/titsa.js`. **El ensayo con el GTFS
+de hoy**: el de TITSA del 15 de diciembre (ficheros de las 04:05, 17.674.147 bytes, `07a3161f…`), bajado aquí (su
+`robots.txt` lo deja), con las dos herramientas en su modo de informe, que no escriben nada: la 385, la 904 y la 914,
+las mismas tres de la #5 (1, 2 y 9 paradas); con los recorridos rehechos cambia el número de paradas de 7 líneas (la
+354, de 86 a 84; la 904, de 27 a 28; la 914, de 14 a 21; la 275, de 36 a 37; la 012, de 54 a 50; la 121, de 49 a 47; y
+la 385, de 21 a 22), de 3.790 paradas a 3.792, con una parada nueva en el catálogo (la 5278, Rector Benito, en el
+Puerto de la Cruz, para la 385). El robot no se ha corrido aquí: eso lo hace él en GitHub.
+
+**Lo que no se ha podido comprobar aquí.** El robot en GitHub de verdad, con sus comprobaciones sobre los recorridos
+rehechos (la red, las fichas de los controles 13 a 15): se verá en su primera vuelta con esta nota. Si alguna no pasa,
+deja todo como estaba y lo dice en la #5.
+
+**Lo que queda.** La primera vuelta del robot con la nota: la lanzo a mano justo después de subirla (Jérôme, el 15 de
+diciembre: «si siempre que hace falta lo puedes lanzar tú sin problema»), y desde entonces sale solo todos los días
+(la entrada de abajo). Entonces, o un commit «Horarios y recorridos TITSA: …; recorridos rehechos por el robot (nota
+136): …» y la #5 cerrada, o la #5 con «Los recorridos no se han podido rehacer solos (nota 136)» y por qué.
+
+## Las horas de A→B, las de TITSA (nota 139)
+
+**De dónde sale.** De la pregunta de la nota 137: A→B ofrecía una línea de frecuencia dentro de su `servicio` de
+`datos/titsa.js`, puesto a mano, y no es el de TITSA; con el GTFS del 8 de diciembre, el miércoles 16, de las 102
+líneas de frecuencia que salen, 74 tienen su primera salida a 10 minutos o más de la de su `servicio` (la 127, a las
+09:10 y no a las 06:25). Jérôme, el 14 de diciembre a las 10:15 (hora canaria): «Sí, que lo haga». El zip,
+`guaguas-l2p-nota-139.zip` (sus 141 huellas, bien), lo pasó aquí el 15 de diciembre.
+
+**Lo que entra.** Un parche, con 4 ficheros: `tools/gtfs_horarios.py`, `index.html`, `tools/probar_guaguas.js` y el
+`README.md`. El robot de los horarios escribe en `datos/titsa-horarios.json`, de cada línea de frecuencia, por sentido
+y por día del horario completo, sus ventanas de servicio (`ventanas`): de la primera salida a la última, partidas
+donde no sale ninguna en más de dos horas. Con ellas, A→B ofrece una línea de frecuencia solo si está en servicio en
+el sentido del viaje al llegar a la parada (en un transbordo, la segunda, al llegar al cambio); de madrugada cuenta la
+de ayer mientras siga abierta; y la tarjeta sin guagua dice las ventanas que le quedan hoy en ese sentido, «127
+(16:05–22:25)», o las del primer día que tenga, con su nombre, «127 (jueves 09:35–13:05, 16:05–22:25)». Sin el
+fichero, fuera de sus fechas, con otro recorrido que el del fichero o sin el sentido, su `servicio`, como antes;
+«Organice su día», que no tiene hora, no lo mira. Sin textos nuevos: la tarjeta dice las horas con las palabras que ya
+tenía, y el día de la semana en el idioma de cada uno. El service worker, igual. Hasta que el robot escriba con esta
+nota, A→B sigue como antes: el fichero de hoy no trae `ventanas`.
+
+**Puesto y comprobado aquí.** Las sumas del zip, la del parche (`5afd368d…`) y su huella (`486601a693d2`), las de la
+nota. Sobre el `main` en que se hizo (`c9e5c835`), el árbol que dice la nota (`3b11700d`), y sus 4 ficheros, los de
+`repo/` del zip, byte a byte. Encima de la 136, entra con `git am` a secas. `tools/gtfs_horarios.py --probar` pasa de
+108 comprobaciones a 126 (7 de la 136 y 11 de esta); `tools/probar_guaguas.js`, 83 de 83, con la sección 20, nueva.
+Leído lo que cambia: lo que dice la tarjeta va a la página con `textContent`; ninguna petición nueva, ni en la app ni
+en el robot. Con el GTFS de TITSA de hoy (el del ensayo de la 136), el informe del robot da ventanas de 105 líneas, y
+33 con algún día de dos o más en un sentido.
+
+**Lo que no se ha podido comprobar aquí.** En un móvil de verdad: solo el Chromium de aquí. Y A→B con las ventanas de
+TITSA de verdad en la web: llegan con la primera vuelta del robot con esta nota, que lanzo a mano justo después de
+subirla.
+
+**Lo que queda.** Nada para decidir. Lo que la nota deja dicho que no hace: las horas son las de la cabecera (en una
+parada del medio, la guagua pasa más tarde); dentro de una ventana puede haber huecos de hasta dos horas; y el primer
+día del fichero, de madrugada, no se sabe la ventana de la noche anterior.
+
+## El aviso del Sol de la brújula y la 468 en Playa Amarilla (nota 140)
+
+**De dónde sale.** De tres preguntas que Jérôme contestó el 14 de diciembre a las 10:15 (hora canaria): la de la nota
+135 (¿lleva la comprobación de la brújula con el Sol un aviso propio?), «Sí, ponlo»; y las dos de la 133 (los
+comentarios de la 415 y la 470 de `datos/titsa.js`, que dicen «Minerva 7306», y la 7306 es Estrella; y la 468 en la
+ficha de Playa Amarilla), «Sí, corrígelos» y «Sí, con "de lunes a viernes"». El zip, `cielo-guaguas-l2q-nota-140.zip`
+(sus 95 huellas, bien), lo pasó aquí el 15 de diciembre.
+
+**Lo que entra.** Un parche, con 18 ficheros. «Comprobar la brújula» con el Sol lleva su aviso, «No mire el Sol
+directamente: apunte con el móvil, sin mirarlo.» (`cieloAvisoSolBrujula`, en `modulos/cielo.js`, en los once idiomas),
+y no el de la ficha, que habla de prismáticos y telescopio; la ficha y los consejos siguen con el suyo, y la flecha,
+con el de la nota 135. La ficha de Playa Amarilla, detrás de la frase de la 467: «La 468 (Guaza — Costa del Silencio —
+Palm-Mar) para en José Antonio Tavío (8248), a unos 350 m, de lunes a viernes laborables.», en `index.html` y en los
+ficheros de los idiomas (el polaco y el rumano, con sus fuentes). Los comentarios de la 415 y la 470 de
+`datos/titsa.js`, sin «Minerva 7306» (la app no los enseña). Y sus controles: `tools/auditar_cielo.js` (el aviso de la
+brújula, en los once idiomas, de día con el Sol y de noche sin él) y el control 14 de `tools/verificar_red.js`, con la
+468. El título de «Idiomas» de este fichero cuenta la fila nueva. El service worker, igual.
+
+**Puesto y comprobado aquí.** Las sumas del zip, la del parche (`57f51d43…`) y su huella (`a4694c2c8e02`), las de la
+nota. Sobre el `main` en que se hizo (`c9e5c835`), el árbol que dice la nota (`60982567`). Encima de la 136 y de la
+139, entra con `git am` a secas. Los dos textos, leídos en los once idiomas: el aviso, con el trato de usted de la app
+y como los otros dos avisos del Sol (en polaco y en neerlandés, de la misma manera que el de la flecha); la frase de
+la 468, con los nombres de la Costa del Silencio y de Palm-Mar como ya los dice la app en cada idioma (en búlgaro,
+«Коста дел Силенсио» y «Палм-Мар»; en chino, «寂静海岸» y «帕尔马尔»). La 468, contra los datos: en el fichero del robot de
+los horarios de `main` (GTFS del 14 de diciembre), 12 viajes cada día de lunes a viernes y ninguno el sábado ni el
+domingo; la parada 8248, «Jose Antonio Tavio», de la 468, a 371 m del punto de la ficha. `tools/auditar_cielo.js` sin
+navegador, 140 de 140; `tools/verificar_red.js`, en verde; el barrido de los idiomas, 6.529 filas completas en
+búlgaro, polaco y rumano, lo mismo que dice el título. Leído lo que cambia: el aviso va a la página como texto
+(`el(…)`); ninguna petición nueva.
+
+**Lo que no se ha podido comprobar aquí.** En un móvil de verdad, con la brújula de verdad: solo el Chromium de aquí.
+La lectura de un nativo de los dos textos.
+
+**Lo que queda.** Nada para decidir.
+
+**La auditoría entera de esta tanda** (las notas 136, 139 y 140, encima del `main` de las 10:22 UTC del 15 de
+diciembre, `755249b`, el árbol `60420a3`), de las 11:03 a las 16:05 UTC del 15 de diciembre, sección a sección en once
+tramos, cada uno con su registro: los once, y la app, en verde. Lo que dice: 1147 lugares, 103 con alias; preguntados
+al asistente en los once idiomas, los 1147 por su nombre entero y las 52 categorías por su rótulo; 200 pantallas y
+fichas por idioma, y ningún texto sin traducir; 1.135 etiquetas distintas; 162.525 textos leídos en el registro; 2.380
+nombres propios en cirílico y ninguna variante sospechosa; los idiomas, 61 tablas y 4.039 filas, y el barrido, 6.529
+filas completas en búlgaro, polaco y rumano; la seguridad y la codificación, 81 comprobaciones, y la CSP, 80; las
+guaguas, 83 de 83; el robot de los horarios, 126, la herramienta de los recorridos, 45, y el vigía de los estados, 31;
+las rutas, 107 de 107; la dirección de «A→B», 155 de 155; «Organice su día», 686 de 686, y sus botones, 76 de 76; los
+avisos de AEMET, 32 de 32 y 200 de 200; el «atrás» del móvil, 25 de 25, y las cifras rectas, 14; el service worker,
+149; el mapa, 137, y el globo del borde, 83; «He olvidado mi contraseña», 122 de 122; la página de la cuenta, 239 de
+239; lo que pide Google Play, 270 de 270; el aviso de instalar, 79 de 79; el estado de los lugares, 29 de 29; el
+perfil, 155; «Su cuerpo», 879; el entrenador, 89; la isla en 3D, 57; las emergencias, 305 y 42; «Antes de salir» y «Mi
+coche», 250; el «Pase de viaje», 475 de 475; el cielo, de día, 332 de 332 (las tres nuevas de esta nota, dentro); los
+tours de Jérôme, en los once idiomas y en cuatro tamaños; y `app/www/`, 260 ficheros. Y el árbol, sin cambios al
+acabar. Después, encima del `main` de las 15:27 UTC del 15 de diciembre (siete commits de los robots: los avisos de
+AEMET y los terremotos, dos cada uno, y las alertas, los elementos de los satélites y el boletín del INVOLCAN, uno
+cada uno; ninguno en un fichero de esta tanda; los cinco commits (los de las tres notas, el del reloj, que va abajo, y
+el de estas entradas), con la misma huella, y el árbol que da juntarlos a tres bandas), los controles de los ficheros
+de los robots y de la app, en verde, con el cielo entero: 332 de 332; y los de este fichero, en verde.
+
+## El robot de los horarios de TITSA, todos los días (15 de diciembre)
+
+**De dónde sale.** El flujo `horarios-titsa.yml` salía los lunes y los jueves a las 05:47 UTC, y el reloj de GitHub lo
+lanzó 15,7 horas tarde el jueves 10 de diciembre (a las 21:26 UTC) y 17,8 el lunes 14 (a las 23:33). Jérôme, el 14 de
+diciembre: «Porque el robot de titsa lo hace tu ? No puedes automatizarlo y solo verificarlo ?». Se le dieron tres
+opciones (A, como estaba; B, todos los días, sabiendo que con aviso el robot comenta la incidencia cada vez; C,
+también al subir su código, lo que pide aflojar la regla de la nota 109 de que los flujos solo salen por horario o a
+mano), y contestó el 15 de diciembre: «1 B». Y que el robot lo puedo lanzar a mano «siempre que hace falta».
+
+**Lo que entra.** Un commit: la línea del reloj del flujo (`'47 5 * * *'`, todos los días a las 05:47 UTC) y su
+cabecera; la comprobación del flujo de `tools/gtfs_horarios.py --probar`; el `README.md`; y cinco comentarios (tres de
+`index.html`, uno de `tools/app_preparar.js` y la cabecera de `tools/gtfs_horarios.py`) que decían «los lunes y los
+jueves». Nada más cambia: ni lo que hace el robot ni la app.
+
+**Puesto y comprobado aquí.** Encima de la 140, después de la auditoría entera. `tools/gtfs_horarios.py --probar`, 126
+de 126, con la del reloj; `tools/robot_recorridos.py --probar`, 28; `tools/auditar_flujos.py`, 81 comprobaciones, 0
+mal (los flujos siguen saliendo solo por horario o a mano); `tools/auditar_seguridad.py`, `tools/auditar_readme.js` y
+`tools/auditar_datos.js`, en verde. Los tres cambios de `index.html` son de comentarios: lo que hace la app no cambia.
+
+**Lo que queda.** Ver cómo sale el reloj de GitHub con una vuelta cada día; y, con aviso, cuántos comentarios deja en
+la incidencia.
+
 ## La política de privacidad · lo que decía y lo que la app hace
 
 Decía dos cosas que no eran ciertas, en los diez idiomas:
