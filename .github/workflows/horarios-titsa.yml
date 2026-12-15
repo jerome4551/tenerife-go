@@ -20,7 +20,8 @@
 # comprobaciones (tools/verificar_red.js, el mismo GTFS otra vez sin cambios, los horarios con --comprobar, y que no es
 # un cambio grande). Si no, deja todo como estaba y lo dice en la incidencia: entonces si hace falta una nota.
 #
-# LUNES Y JUEVES, a las 05:47 UTC (TITSA rehace su fichero hacia las 04:00 de Canarias). Sube
+# TODOS LOS DIAS, a las 05:47 UTC (TITSA rehace su fichero hacia las 04:00 de Canarias; hasta el 15 de diciembre de
+# 2026, los lunes y los jueves, y el reloj de GitHub llegaba a salir 18 horas tarde; Jerome: todos los dias). Sube
 # datos/titsa-horarios.json y, si los ha rehecho, datos/titsa.js, y solo si cambian. Con todo en orden, cierra la
 # incidencia que siguiera abierta. Uso a mano: pestana Actions -> "Horarios TITSA" -> Run workflow.
 
@@ -28,7 +29,7 @@ name: Horarios TITSA
 
 on:
   schedule:
-    - cron: '47 5 * * 1,4'
+    - cron: '47 5 * * *'
   workflow_dispatch:
 
 permissions:

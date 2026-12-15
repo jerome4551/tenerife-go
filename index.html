@@ -21867,7 +21867,7 @@ function busProximoDiaQueSale(line) {
    la nota 134: «Si pero tiene que verificar cuando empieza a salir y tener un bot que actualiza las informaciones! Que si
    no siempre tendré que hacer las verificaciones»). La nota 134 decia «Hoy no sale» solo de las lineas de frecuencia, y
    sin el dia que vuelve. Ahora, de todas las que llevan su horario en el fichero del robot de los horarios, con el dia y
-   la hora de su primera salida, de ese fichero (lo rehace el robot los lunes y los jueves con el GTFS de TITSA):
+   la hora de su primera salida, de ese fichero (lo rehace el robot todos los dias con el GTFS de TITSA):
      · las de frecuencia: hoy no sale si hoy esta en su «sin_viajes» (busNoSaleHoy, nota 132); vuelve el primer dia de
        despues que no esta (busProximoDiaQueSale), a la hora de su «primeras» de ese dia (la escribe el robot desde esta
        nota; sin ella, solo el dia). Su servicio de datos/titsa.js no vale para esto: en el GTFS del 8 de diciembre de
@@ -22009,7 +22009,7 @@ function busVentanasTexto(l, tramo) {
    los horarios exacto para estar preciso». Las 45 lineas de pocas salidas (las que en datos/titsa.js no tienen una
    frecuencia: «09:30 · vuelta 16:00», «6 salidas/día», «Madrugada»…) llevan en datos/titsa-horarios.json cada viaje
    del GTFS oficial de TITSA, con la hora a la que pasa por cada parada de su recorrido. Lo escribe
-   tools/gtfs_horarios.py, y el robot de .github/workflows/horarios-titsa.yml lo rehace los lunes y los jueves: TITSA
+   tools/gtfs_horarios.py, y el robot de .github/workflows/horarios-titsa.yml lo rehace todos los dias: TITSA
    solo publica el horario completo de unas dos semanas por delante.
    Con el horario de hoy, en A→B una de esas lineas:
      · se ofrece si un viaje de verdad pasa por la parada de subir y despues por la de bajar y sale dentro de
@@ -24550,7 +24550,7 @@ function busFrecuenciaTexto(f) {
 }
 /* LAS FRECUENCIAS DEL HORARIO DE TITSA (nota 125, 11 de diciembre de 2026; Jerome, a la pregunta 1 de la nota 124:
    «sí»). De las lineas de pocas salidas cuya frecuencia en datos/titsa.js es de salidas al dia («L-S, 3-11
-   salidas/día»), el robot de los horarios (tools/gtfs_horarios.py, los lunes y los jueves) escribe la frase de su
+   salidas/día»), el robot de los horarios (tools/gtfs_horarios.py, todos los dias) escribe la frase de su
    horario, con la regla de la nota 124, en «frecuencias» de datos/titsa-horarios.json, y el panel de guaguas ensena
    esa dentro de las fechas del fichero: dice lo de TITSA sin tocar datos/titsa.js. Fuera de esas fechas, o sin el
    fichero, la de datos/titsa.js, como antes. Una frase sin fila en FREQ_I18N se dice en cada idioma con la forma de

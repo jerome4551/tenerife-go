@@ -13,7 +13,7 @@ Solo las fechas del horario completo, con la regla de tools/vigia_titsa.py: el G
 pero a partir de un dia los laborables bajan de golpe (en el del 8 de diciembre de 2026, del 22 de diciembre en
 adelante: 4.022 viajes cada laborable, el dia de Navidad tambien, y las madrugadas desaparecen), y lo que viene despues
 no esta entero. Por eso el fichero hay que rehacerlo con cada GTFS nuevo: lo hace el robot de
-.github/workflows/horarios-titsa.yml, los lunes y los jueves.
+.github/workflows/horarios-titsa.yml, todos los dias (hasta el 15 de diciembre de 2026, los lunes y los jueves).
 
 Como casa cada viaje con su linea: por el numero (route_short_name, sin ceros delante) y por sus paradas. Cada stop_id
 del viaje pasa a su clave de TITSA_PARADAS (la clave o una de las de su campo «s», la parada de enfrente) o, si esa no
@@ -1832,7 +1832,7 @@ def probar_flujo(ok):
     """El flujo de GitHub que corre el robot."""
     if os.path.exists(FLUJO):
         y = open(FLUJO, encoding='utf-8').read()
-        ok(re.search(r"cron:\s*'47 5 \* \* 1,4'", y) is not None and 'workflow_dispatch:' in y, 'el flujo: lunes y jueves a las 05:47 UTC, y a mano')
+        ok(re.search(r"cron:\s*'47 5 \* \* \*'", y) is not None and 'workflow_dispatch:' in y, 'el flujo: todos los días a las 05:47 UTC, y a mano')
         ok(TITULO_INCIDENCIA in y, 'el flujo abre la incidencia con el mismo título que el informe')
         ok(re.search(r'id: avisar\s*\n\s*if: always\(\)', y) is not None and re.search(r'name: En rojo si hay alarma\s*\n\s*if: always\(\)', y) is not None
            and "if: always() && steps.avisar.outcome == 'success' && steps.rehacer.outcome == 'success'" in y,

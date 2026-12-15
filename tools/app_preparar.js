@@ -100,8 +100,8 @@ const DATOS = ['titsa.js', 'cielo.json', 'satelites.json', 'precios-gasolineras.
      direcciones y la app de las tiendas lo lee solo de la web viva (una copia de dentro seguiria
      diciendo «activo» aunque en la web ya se hubiera apagado) */
   'localidades.json',
-  /* y las salidas de verdad de las guaguas de pocas salidas (8 de diciembre de 2026, nota 122): las rehace un robot los
-     lunes y los jueves; la app las pide a la web viva y, sin conexion, usa estas */
+  /* y las salidas de verdad de las guaguas de pocas salidas (8 de diciembre de 2026, nota 122): las rehace un robot
+     todos los dias; la app las pide a la web viva y, sin conexion, usa estas */
   'titsa-horarios.json'];
 const CARPETAS = [
   ['idiomas', f => IDIOMAS.includes(f.replace(/\.json$/, '')) && /\.json$/.test(f)],
