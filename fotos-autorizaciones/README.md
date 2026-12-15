@@ -98,7 +98,8 @@ preguntan quien dejó autorización por usarlas.»
   signatura más un desfase que cambia por lotes (`JUEGOS-FOTOS-INVENTARIO.md`, apartado 4). Se abre la ficha prevista,
   se mira que la signatura y el título son los de la foto, se baja su PDF y se saca la imagen sin recomprimirla.
 - **Las copias pedidas a la BVPB**: para pedirle imágenes hay que rellenar su formulario, con el enlace permanente de
-  cada una (su correo del 10-12-2026). Enviado el 11-12-2026 a las 12:48, con 93 imágenes; esperando su respuesta.
+  cada una (su correo del 10-12-2026). Enviado el 11-12-2026 a las 12:48, con 93 imágenes. El 14-12-2026 contestó que
+  toma nota de la solicitud y que las hará llegar en cuanto pueda: esperando las copias.
 - **Nunca de la web de la FEDAC** (`fotosantiguascanarias.org`): allí dice «Todos los derechos reservados».
 - **El crédito**: la licencia CC BY 4.0 pide reconocer la autoría (el autor, si se sabe) y la fuente, enlazar la
   licencia y decir si se ha modificado (el puzle la recorta y la corta en piezas). El texto exacto de cada foto lo fija el
@@ -137,15 +138,15 @@ preguntan quien dejó autorización por usarlas.»
 
 ## 2 · Pedidas, sin autorización todavía: no se baja nada
 
-Estado del 14-12-2026, a las 10:20: cotejado con el buzón, entidad por entidad, el 13-12 y otra vez el 14-12. Desde el
-11-12 han contestado la Real Sociedad Económica (12-12) y Turismo de Tenerife (14-12): ninguna de las dos es todavía
-una autorización. El detalle de cada petición, en `JUEGOS-FOTOS-PERMISOS.md` (proyecto «Aplication mapa de Tenerife»);
-los correos, en el buzón. El 11-12, a las 13:07, se mandó un recordatorio a todas las que no habían contestado, por el
-cauce que se dice en cada fila.
+Estado del 15-12-2026, a las 00:52: cotejado con el buzón el 13-12, el 14-12 (dos veces) y el 15-12. Desde el 11-12 han
+contestado la Real Sociedad Económica (12-12), Turismo de Tenerife (14-12) y la Autoridad Portuaria (14-12): ninguna de
+las tres es todavía una autorización. El detalle de cada petición, en `JUEGOS-FOTOS-PERMISOS.md` (proyecto «Aplication
+mapa de Tenerife»); los correos, en el buzón. El 11-12, a las 13:07, se mandó un recordatorio a todas las que no habían
+contestado, por el cauce que se dice en cada fila.
 
 | Entidad | Qué tiene | Cómo va | Lo siguiente |
 |---|---|---|---|
-| Autoridad Portuaria de Santa Cruz de Tenerife | Fotos antiguas del puerto de Los Cristianos | Instancia firmada, registrada el 4-12 (E-GEN-2026/009510, a la Secretaría General). El 11-12, la Secretaría: la tramita el archivo general | Su respuesta: dijeron que el lunes 14-12 |
+| Autoridad Portuaria de Santa Cruz de Tenerife | Fotos antiguas del puerto de Los Cristianos | Instancia firmada, registrada el 4-12 (E-GEN-2026/009510, a la Secretaría General). El 11-12, la Secretaría: la tramita el archivo general. **El 14-12 escribió su Sección Archivo**: tiene unas cuatrocientas imágenes antiguas digitalizadas del puerto de Los Cristianos, pero lo está gestionando con sus responsables, por la publicación en una app y el uso con fines comerciales, y seguirá informando. Contestado el 15-12: gracias, y que no hacen falta las cuatrocientas, bastan unas pocas (la construcción del puerto, el temporal de 1979, los primeros ferris). No es una autorización todavía | Su decisión y sus condiciones: las decide Jerome antes de aceptar nada. No se baja nada hasta entonces |
 | CECAF (Centro Cartográfico y Fotográfico del Ejército del Aire) | Vuelos sobre Tenerife anteriores a 1982 | Es de pago. Su formulario, enviado el 4-12. El 11-12: antes de pagar nada mandan un presupuesto, que tardará más de lo habitual; para difundir las imágenes no hay modelo de autorización desde 2020, pero es obligatorio citar «España. Ministerio de Defensa. Archivo … (signatura correspondiente)» ([prueba](pruebas/2026-12-11_CECAF_difusion.md)) | Su presupuesto: decide Jerome antes de pagar nada. Preguntado el 11-12 el nombre exacto del archivo para el crédito |
 | Catastro (Dirección General del Catastro) | Fotos aéreas de 1956, en su cartografía histórica (gratis, en su Sede Electrónica, con certificado o Cl@ve) | Su ayuda remite a la Resolución de 23-3-2011, que no cubre el uso público de la información original sin transformar. Consulta a la Gerencia Territorial de Santa Cruz de Tenerife (`gerencia.tenerife@catastro.hacienda.gob.es`), 11-12 | Esperar: hasta su respuesta, no se usa |
 | Archivo Histórico Provincial de Santa Cruz de Tenerife | Fotos en otros fondos, menos descritas | Contestó el 4-12: intentará localizar alguna de Los Cristianos (y para las aéreas de 1956, remite al Catastro). El 11-12, preguntado el trámite y la tasa, y si el permiso de las aéreas de 1956 lo da el Archivo o el Catastro | Esperar |
@@ -154,7 +155,7 @@ cauce que se dice en cada fila.
 | Diario de Avisos y El Día | Sus archivos fotográficos | Sin respuesta (a El Día, reenviado a otra dirección el 3-12). Recordatorio el 11-12 | Esperar |
 | Real Sociedad Económica de Amigos del País de Tenerife | Su fondo fotográfico | Recordatorio el 11-12, con copia a `secretaria@rseapt.com`. **Contestó el 12-12**, desde su archivo y biblioteca: es una petición distinta de las que suelen recibir (copias para un uso particular o para una publicación puntual), está consultando la parte legal y, con ese asesoramiento, la llevará a su director y a su junta directiva para mandarnos las condiciones. Contestado el 13-12: gracias, sin prisa, y el resumen de lo pedido (el juego, por qué se pide el uso comercial, y que pueden ser pocas fotos, de Los Cristianos y Arona). No se ha aceptado nada | Sus condiciones: las decide Jerome antes de aceptar nada. Sin más recordatorios |
 | Museos de Tenerife (Museo de Historia y Antropología, CEDOCAM) | Fotos antiguas | Sin respuesta: el 3-12 fue a una dirección de reservas. El 11-12, al CEDOCAM (`cedocam@museosdetenerife.org`). Su formulario «Solicitud de copias y reproducciones» pide DNI, dirección y firma, y las referencias de cada foto; el uso comercial necesita una autorización aparte del Organismo Autónomo de Museos y Centros | Que digan qué fotos tienen y adónde se manda; entonces, el formulario, firmado por Jerome |
-| Turismo de Tenerife y Turismo de Islas Canarias | Sus bancos de imágenes | Recordatorio a los dos el 11-12; a Islas Canarias, preguntado si su Canary Islands Brand Centre es el cauce y si sus licencias cubren este uso. **Turismo de Tenerife contestó el 14-12**, desde su departamento de Marketing y Comunicación: antes de mandar el enlace con las fotos pide, para dejar constancia de las condiciones de cesión, el nombre de la empresa que solicita el material, el medio o soporte en el que se publicarán, la finalidad del uso y su duración prevista. Todavía no ha dicho ni sus condiciones ni el crédito. Turismo de Islas Canarias, sin respuesta | Contestar a Turismo de Tenerife: los cuatro datos los decide Jerome. No se baja nada hasta tener sus condiciones y el sí de Jerome. Islas Canarias: esperar |
+| Turismo de Tenerife y Turismo de Islas Canarias | Sus bancos de imágenes | Recordatorio a los dos el 11-12; a Islas Canarias, preguntado si su Canary Islands Brand Centre es el cauce y si sus licencias cubren este uso. **Turismo de Tenerife contestó el 14-12**, desde su departamento de Marketing y Comunicación: antes de mandar el enlace con las fotos pide, para dejar constancia de las condiciones de cesión, el nombre de la empresa que solicita el material, el medio o soporte en el que se publicarán, la finalidad del uso y su duración prevista. **Contestado el 15-12**, con el sí de Jerome: lo solicita el responsable de la app, a título personal y sin empresa; el medio, la app Tenerife Go, en la web y en los móviles; la finalidad, el juego «Antes y ahora» (la app es gratuita, pero sirve también para dar a conocer otras aplicaciones nuestras); la duración, sin fecha de fin, mientras el juego esté publicado. Turismo de Tenerife todavía no ha dicho ni sus condiciones ni el crédito. Turismo de Islas Canarias, sin respuesta | Turismo de Tenerife: esperar su enlace y sus condiciones; no se baja nada hasta leerlas y tener el sí de Jerome. Islas Canarias: esperar |
 | Cofradía de Pescadores de Las Mercedes (Los Cristianos) | El muelle, los barcos, la playa; fotos de las familias | Sin respuesta. Recordatorio el 11-12, ofreciendo pasar a fotografiarlas o escanearlas allí mismo | Esperar |
 
 ## 3 · No se bajan para la app
@@ -212,3 +213,8 @@ cauce que se dice en cada fila.
 - **14-12-2026, 08:28**: contesta Turismo de Tenerife (Marketing y Comunicación): antes de mandar el enlace con las
   fotos pide cuatro datos, para dejar constancia de las condiciones de cesión (apartado 2). No es una autorización
   todavía. A las 10:20, el buzón, mirado otra vez: nadie más ha escrito. Lo apunta el chat (Jerome, 10:13: «súbelo»).
+- **14-12-2026, 11:10 y 14:15**: la BVPB toma nota de la solicitud de las 93 imágenes y las hará llegar en cuanto pueda
+  (11:10). La Sección Archivo de la Autoridad Portuaria (14:15): tiene unas cuatrocientas imágenes antiguas del puerto
+  de Los Cristianos y lo está viendo con sus responsables (apartado 2). Ninguna de las dos es una autorización nueva.
+- **15-12-2026, 00:51**: contestados Turismo de Tenerife (los cuatro datos que pedía) y la Autoridad Portuaria (gracias;
+  bastan unas pocas fotos). Jerome, a las 00:49: «sí, envía las respuestas». Lo apunta el chat.
