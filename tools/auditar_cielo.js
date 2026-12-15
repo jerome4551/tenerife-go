@@ -1120,13 +1120,19 @@ titulo('17a. la lectura linea por linea (nota 130): una sola regla para lo que p
      /proximasFases\(fecha\)/.test(cuerpo('datosCuerpo')) && /nocheDe\(fecha\)/.test(cuerpo('datosCuerpo')),
      'la carta vuelve a correr al volver a la app, la vista pide otra vez la pantalla encendida, y la ficha de la Luna y la del Sol van con su instante');
   /* nota 135: el aviso del Sol de la flecha es el suyo, en los once idiomas, y distinto del de la ficha; lo usa la
-     flecha (solSinMirar) y solo ella, y la ficha, los consejos y la comprobacion de la brujula siguen con AvisoSol */
-  const avF = CIELO_UI.cieloAvisoSolFlecha || {}, avS = CIELO_UI.cieloAvisoSol || {};
+     flecha (solSinMirar) y solo ella. Nota 140: la comprobacion de la brujula con el Sol, tambien el suyo
+     (AvisoSolBrujula, en pintarComprobar), distinto de los otros dos; la ficha y los consejos siguen con AvisoSol */
+  const avF = CIELO_UI.cieloAvisoSolFlecha || {}, avS = CIELO_UI.cieloAvisoSol || {}, avB = CIELO_UI.cieloAvisoSolBrujula || {};
   const malAv = IDI.filter(l => typeof avF[l] !== 'string' || avF[l].trim().length < 20 || avF[l] === avS[l]);
-  ok(!malAv.length && /avisar\(T\('AvisoSolFlecha'\), ms\)/.test(cuerpo('solSinMirar')) && (modulo.match(/T\('AvisoSolFlecha'\)/g) || []).length === 1 &&
-     (modulo.match(/T\('AvisoSol'\)/g) || []).length === 3,
-     'el aviso del Sol de la flecha, el suyo (AvisoSolFlecha), en los ' + IDI.length + ' idiomas y distinto del de la ficha; lo pone solo la flecha, y la ficha, los consejos y la comprobacion de la brujula, el de antes',
-     malAv.join(', ') || ((modulo.match(/T\('AvisoSol'\)/g) || []).length + ' veces AvisoSol'));
+  ok(!malAv.length && /avisar\(T\('AvisoSolFlecha'\), ms\)/.test(cuerpo('solSinMirar')) && (modulo.match(/T\('AvisoSolFlecha'\)/g) || []).length === 1,
+     'el aviso del Sol de la flecha, el suyo (AvisoSolFlecha), en los ' + IDI.length + ' idiomas y distinto del de la ficha; lo pone solo la flecha',
+     malAv.join(', ') || 'AvisoSolFlecha, ' + (modulo.match(/T\('AvisoSolFlecha'\)/g) || []).length + ' veces');
+  // (en chino, una frase entera cabe en 19 caracteres: «请勿直视太阳：用手机对准它，不要看它。»)
+  const malAvB = IDI.filter(l => typeof avB[l] !== 'string' || avB[l].trim().length < (/^zh/.test(l) ? 8 : 20) || avB[l] === avS[l] || avB[l] === avF[l]);
+  ok(!malAvB.length && /'cv-comprobar-sol', T\('AvisoSolBrujula'\)/.test(cuerpo('pintarComprobar')) && (modulo.match(/T\('AvisoSolBrujula'\)/g) || []).length === 1 &&
+     (modulo.match(/T\('AvisoSol'\)/g) || []).length === 2 && /T\('AvisoSol'\)/.test(cuerpo('datosCuerpo')),
+     'nota 140: el aviso del Sol de la comprobacion de la brujula, el suyo (AvisoSolBrujula), en los ' + IDI.length + ' idiomas y distinto de los otros dos; lo pone solo ella, y la ficha y los consejos, el de antes (AvisoSol)',
+     malAvB.join(', ') || ((modulo.match(/T\('AvisoSol'\)/g) || []).length + ' veces AvisoSol, ' + (modulo.match(/T\('AvisoSolBrujula'\)/g) || []).length + ' AvisoSolBrujula'));
 }
 
 if (!PUERTO) {
@@ -3640,14 +3646,35 @@ async function lecturaL2(b) {
     out.objetivo = aviso();
     TG_CIELO.cerrarVista();
     out.ficha = (TG_CIELO.ficha({ planeta: 'Sun' }, new Date()).querySelector('.cielo-ficha-datos li') || {}).textContent || '';
+    /* nota 140: «Comprobar la brujula» de dia, con el Sol alto: el aviso suyo, debajo de «Ponga el Sol dentro del circulo» */
+    await __abrir(); __apuntar(200, 40, Date.now()); await __espera(300);
+    const ref = TG_CIELO.comprobar(); await __espera(200);
+    const k = document.querySelector('#cielo-vista .cv-comprobar');
+    out.comprobar = { ref: ref && ref.planeta, visible: !!k && !k.hidden, banner: k ? k.innerText : '', sol: ((k && k.querySelector('.cv-comprobar-sol')) || {}).textContent || '' };
+    TG_CIELO.cerrarVista();
     return out;
   });
   /* nota 135: la flecha, con su aviso (AvisoSolFlecha: a simple vista); la ficha del Sol, con el suyo (AvisoSol) */
   const avisoSol = String((CIELO_UI.cieloAvisoSolFlecha || {}).es || '\u0000'), avisoFicha = String((CIELO_UI.cieloAvisoSol || {}).es || '\u0000');
   ok(sol.busqueda === avisoSol && sol.objetivo === avisoSol && sol.ficha === avisoFicha,
      'el Sol como objetivo, de dia: con 🔍 y abriendo la vista con el, el aviso de la flecha «' + avisoSol.slice(0, 40) + '…», y la ayuda de los sensores no lo tapa; la ficha del Sol, el suyo («' + avisoFicha.slice(0, 30) + '…»)', JSON.stringify(sol).slice(0, 300));
+  const avisoBrujula = String((CIELO_UI.cieloAvisoSolBrujula || {}).es || '\u0000');
+  ok(sol.comprobar.ref === 'Sun' && sol.comprobar.visible && sol.comprobar.sol === avisoBrujula && sol.comprobar.banner.includes(avisoBrujula) && !sol.comprobar.banner.includes(avisoFicha),
+     'nota 140: «Comprobar la brujula» de dia, con el Sol: «' + (sol.comprobar.banner.split('\n')[0] || '') + '» y su aviso, «' + avisoBrujula + '», no el de la ficha', JSON.stringify(sol.comprobar).slice(0, 300));
   /* 7. las fichas de la Luna y del Sol con otra noche elegida */
   await p.clock.setFixedTime(new Date('2026-12-12T22:00:00Z'));
+  /* nota 140: y «Comprobar la brujula» de noche, con otra referencia: sin el aviso del Sol */
+  const noche140 = await p.evaluate(async () => {
+    await __abrir(); __apuntar(200, 40, Date.now()); await __espera(300);
+    const ref = TG_CIELO.comprobar(); await __espera(200);
+    const k = document.querySelector('#cielo-vista .cv-comprobar');
+    const out = { ref: ref ? TG_CIELO.cosa(ref).nombre : null, sol: !!ref && ref.planeta === 'Sun', visible: !!k && !k.hidden,
+                  banner: k ? k.innerText : '', aviso: !!(k && k.querySelector('.cv-comprobar-sol')) };
+    TG_CIELO.cerrarVista();
+    return out;
+  });
+  ok(!!noche140.ref && !noche140.sol && noche140.visible && !noche140.aviso && !noche140.banner.includes(avisoBrujula),
+     'nota 140: y de noche (12-12, 22:00 UTC), con ' + noche140.ref + ': «' + (noche140.banner.split('\n')[0] || '') + '», sin el aviso del Sol', JSON.stringify(noche140).slice(0, 300));
   const fichas = await p.evaluate(async () => {
     const A = Astronomy, D = TG_CIELO.estado.datos, o = new A.Observer(D.obs.lat, D.obs.lon, D.obs.h), out = {};
     const dia = d => new Intl.DateTimeFormat('es-ES', { timeZone: 'Atlantic/Canary', weekday: 'short', day: 'numeric', month: 'short' }).format(d);

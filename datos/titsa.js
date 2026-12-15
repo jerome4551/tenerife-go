@@ -3272,10 +3272,12 @@ const TITSA_LINES = [
   },
   /* Linea 415 · San Isidro - Aeropuerto Sur - El Fraile.
 
-     Es la que llega a Playa Amarilla: para en Costa del Silencio,
-     parada Minerva 7306, a 700 m de la playa por el sendero. Se pedia
-     desde que se verifico esa playa y no se podia poner porque faltaban
-     las cabeceras.
+     Se puso para llegar a Playa Amarilla, con la parada «Minerva 7306», a
+     700 m de la playa por el sendero, y no era asi (nota 133): la 7306 es
+     Estrella, a 3,4 km de la playa, y Minerva es la 8182, a unos 350 m, por
+     la que solo pasa la 467. La 415 para en Ten-Bel, a 1,5 km (nota 140).
+     Se pedia desde que se verifico esa playa y no se podia poner porque
+     faltaban las cabeceras.
 
      Van solo las cuatro paradas cuyo nodo ya existe en la tabla, para
      que compartan punto con las lineas que ya paran ahi y se pueda
@@ -3297,8 +3299,9 @@ const TITSA_LINES = [
      Silencio, aunque Costa del Silencio quede mas al este. La carretera
      baja a Las Galletas y luego entra en la urbanizacion.
 
-     Frecuencia de la ficha de la parada Minerva. Precio pendiente: la
-     tarifa por tramos que se dio cubre otras seis lineas, no esta. */
+     Frecuencia de la ficha de TITSA de la parada 7306, que se tomo por
+     Minerva y es Estrella (nota 140). Precio pendiente: la tarifa por
+     tramos que se dio cubre otras seis lineas, no esta. */
   {
     id:"bus-415", numero:"415", nombre:"San Isidro — Aeropuerto Sur — Costa del Silencio — El Fraile",
     color:"#5D4037", tipo:"sur", frecuencia:"60 min", precio:"1,45 €", precioDesde:true, minutos:33, minutosVuelta:32,
@@ -3328,10 +3331,10 @@ const TITSA_LINES = [
     viaVuelta:[[[28.01288,-16.6685],[28.01257,-16.66966],[28.0113,-16.66935],[28.01214,-16.66363]],[[28.04477,-16.62895],[28.0466,-16.62835],[28.04771,-16.62609],[28.04768,-16.62552],[28.04915,-16.61738]],[[28.05052,-16.61167],[28.0512,-16.61177],[28.05162,-16.61006],[28.0522,-16.60176],[28.05256,-16.59935],[28.0581,-16.58176],[28.05779,-16.58097],[28.05781,-16.58035]],[[28.0581,-16.58028],[28.0587,-16.58013],[28.06487,-16.57044]],[[28.06731,-16.56449],[28.06766,-16.56281],[28.06762,-16.5622],[28.06785,-16.56195],[28.06854,-16.55986],[28.07004,-16.55477],[28.07042,-16.55468],[28.07154,-16.55524]]]
   },
   {
-    /* La frecuencia era "~1 h". La ficha de la parada Minerva (7306), en
-       Costa del Silencio, da 30-40 min de dia. Las paradas no se tocan:
-       la 470 ya tiene la de Costa del Silencio, y que sea o no la misma
-       parada fisica que Minerva no se puede comprobar desde aqui. */
+    /* La frecuencia era "~1 h". La ficha de TITSA de la parada 7306, en
+       Costa del Silencio, da 30-40 min de dia; esa parada es Estrella, no
+       Minerva (nota 133). Minerva es la 8182, y por ella no pasa la 470:
+       la 470 para en Ten-Bel, a 1,5 km de Playa Amarilla (nota 140). */
     /* Termina en El Medano, no en el aeropuerto: la ficha la da como
        Los Cristianos - El Medano, 70 minutos. El aeropuerto lo cubren
        la 111, la 343, la 040 y la 415, asi que no se pierde nada. */

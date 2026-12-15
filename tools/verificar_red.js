@@ -474,11 +474,14 @@ ok('13 · las guaguas de la ficha del Parque Maritimo', malF.length === 0,
    de las paradas con ese nombre: la de un lado y la de enfrente), con la regla de la app (busParaAlli: el noPasa de
    datos/titsa.js y, si se hizo con este recorrido, el no_pasa de datos/titsa-horarios.json; con los dos). La 471 y la
    473 no pasaban por El Duque; Minerva no es la 7306; la 102 y la 30 paran a 1,7 km de El Montillo, en la autopista.
+   Nota 140 (Jerome, el 14-12-2026, a la segunda pregunta de la nota 133: «Sí, con “de lunes a viernes”»): Playa
+   Amarilla nombra tambien la 468, en José Antonio Tavío (8248), a 371 m, que sale los laborables de lunes a viernes.
    Si TITSA cambia un recorrido y la linea deja de parar ahi, este control se pone en rojo hasta que la ficha diga la
    de ahora. */
 const FICHAS_133 = {
   'el-duque': [{ parada: 'Bahia del Duque', lineas: ['467', '452'], m: 350 }, { parada: 'Plaza el Duque', lineas: ['424'], m: 550 }],
-  'playa-amarilla': [{ parada: 'Minerva', ref: '8182', lineas: ['467'], m: 400 }, { parada: 'Ten Bel', lineas: ['470', '415'], m: 1600 }],
+  'playa-amarilla': [{ parada: 'Minerva', ref: '8182', lineas: ['467'], m: 400 }, { parada: 'Jose Antonio Tavio', ref: '8248', lineas: ['468'], m: 400 },
+                     { parada: 'Ten Bel', lineas: ['470', '415'], m: 1600 }],
   'park-montillo': [{ parada: 'La Matanza', lineas: ['101'], m: 500 }],
 };
 const FRASES_133 = {
@@ -496,17 +499,17 @@ const FRASES_133 = {
       "zht": "可搭467、452路公車，在 Bahía del Duque 站下車，約300公尺；424路在 Plaza El Duque 站，約500公尺。"
     },
     "playa-amarilla": {
-      "es": "Parada de guagua Minerva (8182) a unos 350 m: línea 467 (Costa del Silencio — Los Cristianos — La Caleta). La 470 (Los Cristianos — El Médano) y la 415 (Aeropuerto Sur) paran en Ten-Bel, a 1,5 km.",
-      "en": "Bus stop Minerva (8182) about 350 m away: line 467 (Costa del Silencio — Los Cristianos — La Caleta). The 470 (Los Cristianos — El Médano) and the 415 (South Airport) stop at Ten-Bel, 1.5 km away.",
-      "fr": "Arrêt de bus Minerva (8182) à environ 350 m : ligne 467 (Costa del Silencio — Los Cristianos — La Caleta). Le 470 (Los Cristianos — El Médano) et le 415 (Aéroport Sud) s’arrêtent à Ten-Bel, à 1,5 km.",
-      "de": "Bushaltestelle Minerva (8182) rund 350 m entfernt: Linie 467 (Costa del Silencio — Los Cristianos — La Caleta). Die 470 (Los Cristianos — El Médano) und die 415 (Südflughafen) halten in Ten-Bel, 1,5 km entfernt.",
-      "it": "Fermata dell'autobus Minerva (8182) a circa 350 m: linea 467 (Costa del Silencio — Los Cristianos — La Caleta). Il 470 (Los Cristianos — El Médano) e il 415 (Aeroporto Sud) fermano a Ten-Bel, a 1,5 km.",
-      "nl": "Bushalte Minerva (8182) op ongeveer 350 m: lijn 467 (Costa del Silencio — Los Cristianos — La Caleta). De 470 (Los Cristianos — El Médano) en de 415 (Zuid-luchthaven) stoppen in Ten-Bel, op 1,5 km.",
-      "pl": "Przystanek autobusowy Minerva (8182) około 350 m dalej: linia 467 (Costa del Silencio — Los Cristianos — La Caleta). Linie 470 (Los Cristianos — El Médano) i 415 (lotnisko południowe) zatrzymują się w Ten-Bel, 1,5 km dalej.",
-      "ro": "Stația de autobuz Minerva (8182) e la circa 350 m: linia 467 (Costa del Silencio — Los Cristianos — La Caleta). Liniile 470 (Los Cristianos — El Médano) și 415 (Aeroportul Sud) opresc la Ten-Bel, la 1,5 km.",
-      "bg": "Автобусна спирка Минерва (8182) на около 350 м: линия 467 (Коста дел Силенсио — Лос Кристианос — Ла Калета). 470 (Лос Кристианос — Ел Медано) и 415 (Южно летище) спират в Тен-Бел, на 1,5 км.",
-      "zh": "米内尔瓦公交站（编号8182）距此约350米：467路（寂静海岸—洛斯克里斯蒂亚诺斯—拉卡莱塔）。470路（洛斯克里斯蒂亚诺斯—埃尔梅达诺）和415路（南部机场）停在Ten-Bel站，距此1.5公里。",
-      "zht": "米內爾瓦公車站（編號8182）距此約350公尺：467路（寂靜海岸—洛斯克里斯蒂亞諾斯—拉卡萊塔）。470路（洛斯克里斯蒂亞諾斯—埃爾梅達諾）和415路（南部機場）停在Ten-Bel站，距此1.5公里。"
+      "es": "Parada de guagua Minerva (8182) a unos 350 m: línea 467 (Costa del Silencio — Los Cristianos — La Caleta). La 468 (Guaza — Costa del Silencio — Palm-Mar) para en José Antonio Tavío (8248), a unos 350 m, de lunes a viernes laborables. La 470 (Los Cristianos — El Médano) y la 415 (Aeropuerto Sur) paran en Ten-Bel, a 1,5 km.",
+      "en": "Bus stop Minerva (8182) about 350 m away: line 467 (Costa del Silencio — Los Cristianos — La Caleta). The 468 (Guaza — Costa del Silencio — Palm-Mar) stops at José Antonio Tavío (8248), about 350 m away, Monday to Friday except holidays. The 470 (Los Cristianos — El Médano) and the 415 (South Airport) stop at Ten-Bel, 1.5 km away.",
+      "fr": "Arrêt de bus Minerva (8182) à environ 350 m : ligne 467 (Costa del Silencio — Los Cristianos — La Caleta). Le 468 (Guaza — Costa del Silencio — Palm-Mar) s’arrête à José Antonio Tavío (8248), à environ 350 m, du lundi au vendredi, sauf jours fériés. Le 470 (Los Cristianos — El Médano) et le 415 (Aéroport Sud) s’arrêtent à Ten-Bel, à 1,5 km.",
+      "de": "Bushaltestelle Minerva (8182) rund 350 m entfernt: Linie 467 (Costa del Silencio — Los Cristianos — La Caleta). Die 468 (Guaza — Costa del Silencio — Palm-Mar) hält in José Antonio Tavío (8248), rund 350 m entfernt, montags bis freitags außer an Feiertagen. Die 470 (Los Cristianos — El Médano) und die 415 (Südflughafen) halten in Ten-Bel, 1,5 km entfernt.",
+      "it": "Fermata dell'autobus Minerva (8182) a circa 350 m: linea 467 (Costa del Silencio — Los Cristianos — La Caleta). Il 468 (Guaza — Costa del Silencio — Palm-Mar) ferma a José Antonio Tavío (8248), a circa 350 m, dal lunedì al venerdì, festivi esclusi. Il 470 (Los Cristianos — El Médano) e il 415 (Aeroporto Sud) fermano a Ten-Bel, a 1,5 km.",
+      "nl": "Bushalte Minerva (8182) op ongeveer 350 m: lijn 467 (Costa del Silencio — Los Cristianos — La Caleta). De 468 (Guaza — Costa del Silencio — Palm-Mar) stopt in José Antonio Tavío (8248), op ongeveer 350 m, van maandag tot en met vrijdag, behalve op feestdagen. De 470 (Los Cristianos — El Médano) en de 415 (Zuid-luchthaven) stoppen in Ten-Bel, op 1,5 km.",
+      "pl": "Przystanek autobusowy Minerva (8182) około 350 m dalej: linia 467 (Costa del Silencio — Los Cristianos — La Caleta). Linia 468 (Guaza — Costa del Silencio — Palm-Mar) zatrzymuje się na przystanku José Antonio Tavío (8248), około 350 m dalej, od poniedziałku do piątku, z wyjątkiem świąt. Linie 470 (Los Cristianos — El Médano) i 415 (lotnisko południowe) zatrzymują się w Ten-Bel, 1,5 km dalej.",
+      "ro": "Stația de autobuz Minerva (8182) e la circa 350 m: linia 467 (Costa del Silencio — Los Cristianos — La Caleta). Linia 468 (Guaza — Costa del Silencio — Palm-Mar) oprește la José Antonio Tavío (8248), la circa 350 m, de luni până vineri, cu excepția sărbătorilor legale. Liniile 470 (Los Cristianos — El Médano) și 415 (Aeroportul Sud) opresc la Ten-Bel, la 1,5 km.",
+      "bg": "Автобусна спирка Минерва (8182) на около 350 м: линия 467 (Коста дел Силенсио — Лос Кристианос — Ла Калета). 468 (Гуаса — Коста дел Силенсио — Палм-Мар) спира на спирка Хосе Антонио Тавио (8248), на около 350 м, от понеделник до петък, без празниците. 470 (Лос Кристианос — Ел Медано) и 415 (Южно летище) спират в Тен-Бел, на 1,5 км.",
+      "zh": "米内尔瓦公交站（编号8182）距此约350米：467路（寂静海岸—洛斯克里斯蒂亚诺斯—拉卡莱塔）。468路（Guaza—寂静海岸—帕尔马尔）停在 José Antonio Tavío 站（编号8248），距此约350米，周一至周五（节假日除外）。470路（洛斯克里斯蒂亚诺斯—埃尔梅达诺）和415路（南部机场）停在Ten-Bel站，距此1.5公里。",
+      "zht": "米內爾瓦公車站（編號8182）距此約350公尺：467路（寂靜海岸—洛斯克里斯蒂亞諾斯—拉卡萊塔）。468路（Guaza—寂靜海岸—帕爾馬爾）停在 José Antonio Tavío 站（編號8248），距此約350公尺，週一至週五（節假日除外）。470路（洛斯克里斯蒂亞諾斯—埃爾梅達諾）和415路（南部機場）停在Ten-Bel站，距此1.5公里。"
     },
     "park-montillo": {
       "es": "Guagua 101 (La Laguna — La Orotava), parada La Matanza, a unos 450 m.",
