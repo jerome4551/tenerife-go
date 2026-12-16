@@ -1784,6 +1784,7 @@ const TITSA_PARADAS = {
   "5275": { n:"Calle Bélgica", la:28.41100, lo:-16.54510, m:"Puerto de la Cruz", l:["385"] },
   "5276": { n:"Hospiten Bellevue", la:28.40730, lo:-16.54450, m:"Puerto de la Cruz", l:["385"] },
   "5277": { n:"Calle de Suiza", la:28.40920, lo:-16.54590, m:"Puerto de la Cruz", l:["385"] },
+  "5278": { n:"Rector Benito", la:28.41110, lo:-16.54170, m:"Puerto de la Cruz", l:["385"] },
   "5279": { n:"La Romántica", la:28.40300, lo:-16.57850, m:"Los Realejos", l:["381"] },
   "5280": { n:"Geranios", la:28.40300, lo:-16.57850, m:"Los Realejos", l:["381"] },
   "5281": { n:"La Barca", la:28.39940, lo:-16.57720, m:"Los Realejos", l:["381"] },
@@ -2904,9 +2905,9 @@ const TITSA_LINES = [
     id:"bus-101", numero:"101", nombre:"La Laguna — La Orotava (Carretera General)",
     color:"#1565C0", tipo:"norte", frecuencia:"20-30 min", precio:"1,45 €", precioDesde:true, minutos:51, minutosVuelta:50,
     servicio:{ desde:"06:00", hasta:"23:00" },
-    /* Nota 128: recorrido, terminales, minutos, tiempos y trazado del GTFS de TITSA (horario completo del 08-12-2026
+    /* Nota 128: recorrido, terminales, minutos, tiempos y trazado del GTFS de TITSA (horario completo del 16-12-2026
        al 21-12-2026; tools/gtfs_recorridos.py), no los del comentario de arriba: el 1, hacia Intercambiador Laguna, 40
-       paradas (474 de 558 viajes-dia); el -1, hacia Estación la Orotava, 39 paradas (512 de 549 viajes-dia). */
+       paradas (206 de 242 viajes-dia); el -1, hacia Estación la Orotava, 39 paradas (222 de 238 viajes-dia). */
     paradas:["4009","4847","4223","5177","4011","4012","4221","4013","4014","4015","4016","4217","4017","4018","4215","4019","4020","4021","4022","4023","4024","4025","4026","4207","4027","4028","4029","4030","4031","4002","4008","4001","1253","1252","1251","1250","1249","1949","1248","1247","1271","1272","1273","2582","2692","1246","1245","2549","2625"],
     tiempos:[0,1,1,2,2,3,null,5,6,7,8,null,9,10,null,11,11,13,13,14,15,16,17,null,19,19,20,21,22,23,25,null,27,28,29,30,31,null,32,32,33,34,35,48,49,null,null,null,51],
     tiemposVuelta:[50,49,48,48,47,null,46,45,44,43,null,41,41,null,40,39,38,37,37,36,35,33,null,32,31,30,30,29,28,27,null,25,23,22,21,20,19,19,18,17,null,null,null,null,null,17,16,1,0],
@@ -2942,9 +2943,9 @@ const TITSA_LINES = [
     id:"bus-102", numero:"102", nombre:"Santa Cruz — Puerto de la Cruz (por Las Arenas)",
     color:"#0288D1", tipo:"norte", frecuencia:"~1 h", precio:"1,45 €", precioDesde:true, minutos:52, minutosVuelta:51,
     servicio:{ desde:"05:35", hasta:"23:40" },
-    /* Nota 128: recorrido, terminales, minutos, tiempos y trazado del GTFS de TITSA (horario completo del 08-12-2026
+    /* Nota 128: recorrido, terminales, minutos, tiempos y trazado del GTFS de TITSA (horario completo del 16-12-2026
        al 21-12-2026; tools/gtfs_recorridos.py), no los del comentario de arriba: el 1, hacia Intercambiador Santa
-       Cruz, 28 paradas (354 de 373 viajes-dia); el -1, hacia Puerto de la Cruz, 24 paradas (304 de 418 viajes-dia). */
+       Cruz, 28 paradas (152 de 160 viajes-dia); el -1, hacia Puerto de la Cruz, 24 paradas (130 de 180 viajes-dia). */
     paradas:["5090","4097","4096","4101","4095","4094","4093","4092","4091","4157","4158","4194","4193","5093","4004","5039","4003","4002","4008","4039","2582","2692","4001","1950","2549","2625","1370","2393","1372","1373","1374","1282","1281","1280","2521","9413","1279","9181"],
     tiempos:[0,2,3,4,null,5,6,7,8,11,13,null,null,14,17,20,null,24,26,29,36,37,null,null,null,38,40,43,44,45,46,null,null,47,48,51,null,52],
     tiemposVuelta:[51,49,48,null,47,46,45,44,43,null,null,41,40,39,34,null,32,29,null,null,null,null,28,25,18,15,null,13,null,null,null,10,8,7,null,null,5,0],
@@ -3001,9 +3002,9 @@ const TITSA_LINES = [
     /* Nota 131: el nombre del GTFS de TITSA, «SANTA CRUZ COSTA ADEJE». */
     color:"#C62828", tipo:"sur", frecuencia:"20-25 min", precio:"1,45 €", precioDesde:true, minutos:84, minutosVuelta:68,
     servicio:{ desde:"05:30", hasta:"20:55" },
-    /* Nota 128: recorrido, terminales, minutos, tiempos y trazado del GTFS de TITSA (horario completo del 08-12-2026
+    /* Nota 128: recorrido, terminales, minutos, tiempos y trazado del GTFS de TITSA (horario completo del 16-12-2026
        al 21-12-2026; tools/gtfs_recorridos.py), no los del comentario de arriba: el 1, hacia Intercambiador Santa
-       Cruz, 32 paradas (414 de 442 viajes-dia); el -1, hacia Estación Costa Adeje, 32 paradas (450 de 464 viajes-dia). */
+       Cruz, 32 paradas (175 de 187 viajes-dia); el -1, hacia Estación Costa Adeje, 32 paradas (193 de 199 viajes-dia). */
     paradas:["7142","7944","7177","7178","7138","7137","7136","7180","7135","8188","7134","7133","7132","7184","7131","7130","7129","7187","7128","7127","7189","7190","7191","7126","7125","7124","7123","7122","7121","7195","7196","7120","7119","7118","7117","7199","1125","1104","2356","1782","1784","9413","7116","1115","2610","1151","1748","1747","9181"],
     tiempos:[0,1,5,7,null,null,12,16,null,null,20,27,28,31,null,33,36,39,null,43,45,46,49,null,null,null,53,57,59,61,64,null,null,68,70,72,73,74,77,79,81,84,null,null,null,null,null,null,84],
     tiemposVuelta:[68,67,null,null,63,61,57,null,54,52,51,46,45,null,43,41,39,null,36,33,null,null,null,31,30,28,25,21,20,null,null,19,16,13,11,null,null,null,null,null,null,null,10,9,8,6,5,3,0],
@@ -3061,9 +3062,9 @@ const TITSA_LINES = [
     /* Nota 131: el nombre del GTFS de TITSA, «LA LAGUNA PUERTO DE LA CRUZ DIRECTA POR EL BOTÁNICO». */
     color:"#1565C0", tipo:"norte", frecuencia:"15-30 min", precio:"1,45 €", precioDesde:true, minutos:38, minutosVuelta:21,
     servicio:{ desde:"06:25", hasta:"21:40" },
-    /* Nota 128: recorrido, terminales, minutos, tiempos y trazado del GTFS de TITSA (horario completo del 08-12-2026
+    /* Nota 128: recorrido, terminales, minutos, tiempos y trazado del GTFS de TITSA (horario completo del 16-12-2026
        al 21-12-2026; tools/gtfs_recorridos.py), no los del comentario de arriba: el 1, hacia Intercambiador Laguna, 11
-       paradas (228 de 228 viajes-dia); el -1, hacia Puerto de la Cruz, 10 paradas (260 de 260 viajes-dia). */
+       paradas (98 de 98 viajes-dia); el -1, hacia Puerto de la Cruz, 10 paradas (112 de 112 viajes-dia). */
     paradas:["5090","4042","4043","4044","4045","4151","4150","4046","4048","2582","2692","2026","2549","2625"],
     tiempos:[0,9,11,12,14,null,null,15,16,33,34,37,null,38],
     tiemposVuelta:[21,19,18,18,null,18,17,16,16,null,null,null,0,0],
@@ -3095,14 +3096,14 @@ const TITSA_LINES = [
   },
   {
     id:"bus-108", numero:"108", nombre:"Santa Cruz — Los Realejos — Icod de los Vinos",
-    color:"#0277BD", tipo:"norte", frecuencia:"60 min", precio:"1,45 €", precioDesde:true, minutos:96, minutosVuelta:73,
+    color:"#0277BD", tipo:"norte", frecuencia:"60 min", precio:"1,45 €", precioDesde:true, minutos:96, minutosVuelta:72,
     servicio:{ desde:"05:40", hasta:"22:10" },
-    /* Nota 128: recorrido, terminales, minutos, tiempos y trazado del GTFS de TITSA (horario completo del 08-12-2026
+    /* Nota 128: recorrido, terminales, minutos, tiempos y trazado del GTFS de TITSA (horario completo del 16-12-2026
        al 21-12-2026; tools/gtfs_recorridos.py), no los del comentario de arriba: el 1, hacia Intercambiador Santa
-       Cruz, 27 paradas (379 de 542 viajes-dia); el -1, hacia Estación Icod, 22 paradas (339 de 560 viajes-dia). */
+       Cruz, 27 paradas (167 de 234 viajes-dia); el -1, hacia Estación Icod, 22 paradas (150 de 245 viajes-dia). */
     paradas:["4358","4348","4342","4374","4969","4341","4338","4162","5026","4157","4158","4051","5217","4194","4193","5093","4974","4009","4974","4051","2582","2692","2549","2625","1370","2393","1372","1373","1374","1282","1281","1280","2521","9413","1279","9181"],
     tiempos:[0,7,12,13,14,null,15,26,31,33,35,36,null,null,null,null,37,38,38,39,76,77,null,78,80,86,88,89,90,null,null,91,93,96,null,96],
-    tiemposVuelta:[73,66,63,null,null,62,60,51,null,null,null,null,47,45,44,43,42,39,38,37,null,null,20,16,null,13,null,null,null,10,8,7,null,null,5,0],
+    tiemposVuelta:[72,66,63,null,null,62,60,51,null,null,null,null,47,45,44,43,42,39,38,37,null,null,20,16,null,13,null,null,null,10,8,7,null,null,5,0],
     terminales:["4358","9181"],
     /* Nota 127: donde no pasa, del GTFS de TITSA (lo explica la cabecera de este fichero). */
     noPasa:[
@@ -3177,9 +3178,9 @@ const TITSA_LINES = [
     id:"bus-110", numero:"110", nombre:"Santa Cruz — Costa Adeje (Express Autopista)",
     color:"#E53935", tipo:"sur", frecuencia:"30 min", precio:"1,45 €", precioDesde:true, minutos:53, minutosVuelta:53,
     servicio:{ desde:"05:20", hasta:"23:15" },
-    /* Nota 128: recorrido, terminales, minutos, tiempos y trazado del GTFS de TITSA (horario completo del 08-12-2026
+    /* Nota 128: recorrido, terminales, minutos, tiempos y trazado del GTFS de TITSA (horario completo del 16-12-2026
        al 21-12-2026; tools/gtfs_recorridos.py), no los del comentario de arriba: el 1, hacia Intercambiador Santa
-       Cruz, 4 paradas (496 de 580 viajes-dia); el -1, hacia Estación Costa Adeje, 3 paradas (487 de 580 viajes-dia). */
+       Cruz, 4 paradas (213 de 249 viajes-dia); el -1, hacia Estación Costa Adeje, 3 paradas (207 de 247 viajes-dia). */
     paradas:["7142","7944","9413","9181"],
     tiempos:[0,1,51,53],
     tiemposVuelta:[53,51,null,0],
@@ -3239,9 +3240,9 @@ const TITSA_LINES = [
        el folleto es de 2019 y sus horas ya no valen. Sale antes -05:30- y
        aguanta hasta las 21:40. */
     servicio:{ desde:"05:30", hasta:"21:40" },
-    /* Nota 128: recorrido, terminales, minutos, tiempos y trazado del GTFS de TITSA (horario completo del 08-12-2026
+    /* Nota 128: recorrido, terminales, minutos, tiempos y trazado del GTFS de TITSA (horario completo del 16-12-2026
        al 21-12-2026; tools/gtfs_recorridos.py), no los del comentario de arriba: el 1, hacia Aeropuerto Tenerife Sur,
-       14 paradas (434 de 434 viajes-dia); el -1, hacia Estación Costa Adeje, 11 paradas (434 de 434 viajes-dia). */
+       14 paradas (186 de 186 viajes-dia); el -1, hacia Estación Costa Adeje, 11 paradas (186 de 186 viajes-dia). */
     paradas:["7142","7944","8033","8032","7147","7146","7145","7175","8184","7177","7178","7138","7137","7136","8185","8326","7571"],
     tiempos:[0,1,2,null,3,3,4,5,6,12,14,null,null,20,24,26,27],
     tiemposVuelta:[40,39,null,38,35,33,31,null,28,null,null,23,22,19,null,null,0],
@@ -3306,9 +3307,9 @@ const TITSA_LINES = [
     id:"bus-415", numero:"415", nombre:"San Isidro — Aeropuerto Sur — Costa del Silencio — El Fraile",
     color:"#5D4037", tipo:"sur", frecuencia:"60 min", precio:"1,45 €", precioDesde:true, minutos:33, minutosVuelta:32,
     servicio:{ desde:"06:05", hasta:"22:00" },
-    /* Nota 128: recorrido, terminales, minutos, tiempos y trazado del GTFS de TITSA (horario completo del 08-12-2026
+    /* Nota 128: recorrido, terminales, minutos, tiempos y trazado del GTFS de TITSA (horario completo del 16-12-2026
        al 21-12-2026; tools/gtfs_recorridos.py), no los del comentario de arriba: el 1, hacia Colegio el Fraile, 29
-       paradas (134 de 213 viajes-dia); el -1, hacia San Isidro, 29 paradas (124 de 203 viajes-dia). */
+       paradas (76 de 92 viajes-dia); el -1, hacia San Isidro, 29 paradas (71 de 88 viajes-dia). */
     paradas:["7134","8188","8185","8326","7571","8326","8185","7340","7281","7282","7283","7284","8359","7285","8359","7284","7283","7282","7281","8189","7287","7288","8404","7291","7335","7292","7293","7294","7295","7296","7297","7298","7302","7303","7304","7321","7324","7323","7322"],
     tiempos:[0,1,4,6,6,null,null,13,15,16,17,17,19,19,null,null,null,null,null,22,22,23,24,26,null,26,26,27,28,28,29,30,31,31,31,32,null,null,33],
     tiemposVuelta:[32,null,null,null,27,26,24,20,null,null,null,null,null,18,17,16,15,15,14,11,11,10,10,null,8,8,7,6,6,5,4,3,3,2,2,null,1,1,0],
@@ -3341,9 +3342,9 @@ const TITSA_LINES = [
     id:"bus-470", numero:"470", nombre:"Los Cristianos — Costa del Silencio — El Médano",
     color:"#558B2F", tipo:"aeropuerto", frecuencia:"30-40 min", precio:"1,45 €", precioDesde:true, minutos:43, minutosVuelta:42,
     servicio:{ desde:"06:10", hasta:"20:50" },
-    /* Nota 128: recorrido, terminales, minutos, tiempos y trazado del GTFS de TITSA (horario completo del 08-12-2026
+    /* Nota 128: recorrido, terminales, minutos, tiempos y trazado del GTFS de TITSA (horario completo del 16-12-2026
        al 21-12-2026; tools/gtfs_recorridos.py), no los del comentario de arriba: el 1, hacia Los Cristianos, 44
-       paradas (223 de 235 viajes-dia); el -1, hacia El Médano, 41 paradas (212 de 230 viajes-dia). */
+       paradas (94 de 101 viajes-dia); el -1, hacia El Médano, 41 paradas (91 de 99 viajes-dia). */
     paradas:["7272","7271","7270","7274","7275","7276","7277","7278","7279","8331","8359","7285","7281","7282","7283","7284","8359","7285","7283","7282","7281","8189","7287","7288","8404","7291","7335","7292","7293","7294","7295","7296","7297","7298","7302","7303","7304","7305","7306","7307","7308","7309","7310","7311","7312","8161","8160","8158","8162","7140"],
     tiempos:[0,1,1,2,5,6,7,9,9,11,13,14,15,15,16,17,18,19,null,null,null,21,22,22,24,25,null,25,26,27,27,28,29,30,30,31,31,32,33,34,34,35,37,38,38,42,null,42,null,43],
     tiemposVuelta:[42,41,41,40,37,36,35,33,33,30,null,null,null,null,null,26,null,null,25,25,24,22,21,20,20,null,18,18,17,17,16,15,15,14,13,13,12,11,10,10,9,8,6,5,5,null,1,1,1,0],
@@ -3457,14 +3458,14 @@ const TITSA_LINES = [
      fuente. */
   {
     id:"bus-473", numero:"473", nombre:"Los Cristianos — Costa Adeje — Callao Salvaje — Los Gigantes",
-    color:"#EF6C00", tipo:"sur", frecuencia:"30-60 min", precio:"1,45 €", precioDesde:true, minutos:80, minutosVuelta:42,
+    color:"#EF6C00", tipo:"sur", frecuencia:"30-60 min", precio:"1,45 €", precioDesde:true, minutos:81, minutosVuelta:42,
     servicio:{ desde:"05:30", hasta:"01:25" },
     nota:{ es:"Última expedición sobre la 01:25, por el mismo recorrido. No hay una 473 nocturna a Las Galletas: eso lo cubren la 467 y la 470.", en:"Last run around 01:25, along the same route. There is no night 473 to Las Galletas: that is covered by the 467 and the 470.", fr:"Dernier départ vers 01h25, sur le même itinéraire. Il n'existe pas de 473 de nuit vers Las Galletas : ce sont les 467 et 470.", de:"Letzte Fahrt gegen 01:25 Uhr, auf derselben Strecke. Eine Nacht-473 nach Las Galletas gibt es nicht: das fahren die 467 und die 470.", it:"Ultima corsa verso l'01:25, sullo stesso percorso. Non esiste una 473 notturna per Las Galletas: la fanno la 467 e la 470.", nl:"Laatste rit rond 01:25, over dezelfde route. Er is geen nacht-473 naar Las Galletas: dat rijden de 467 en de 470.", zh:"末班车约01:25发出，路线不变。没有开往拉斯加列塔斯的473路夜班车：那一段由467路和470路负责。", zht:"末班車約01:25發出，路線不變。沒有開往拉斯加列塔斯的473路夜班車：那一段由467路和470路負責。", bg:"Последен курс около 01:25, по същия маршрут. Няма нощна 473 до Лас Гайетас: това се покрива от 467 и 470.", pl: "Ostatni kurs około 01:25, tą samą trasą. Nie ma nocnej 473 do Las Galletas: to obsługują 467 i 470.", ro: "Ultima cursă pleacă în jurul orei 01:25, pe același traseu. Nu există o linie 473 de noapte spre Las Galletas: acel traseu îl acoperă liniile 467 și 470." },
-    /* Nota 128: recorrido, terminales, minutos, tiempos y trazado del GTFS de TITSA (horario completo del 08-12-2026
+    /* Nota 128: recorrido, terminales, minutos, tiempos y trazado del GTFS de TITSA (horario completo del 16-12-2026
        al 21-12-2026; tools/gtfs_recorridos.py), no los del comentario de arriba: el 1, hacia Los Cristianos, 47
-       paradas (434 de 462 viajes-dia); el -1, hacia Los Gigantes, 47 paradas (444 de 480 viajes-dia). */
+       paradas (187 de 200 viajes-dia); el -1, hacia Los Gigantes, 47 paradas (192 de 208 viajes-dia). */
     paradas:["7228","7226","7227","8156","7225","8156","7223","7222","7221","7220","8319","7237","8318","7219","7217","8026","8024","7240","8024","8026","7215","7214","7213","7211","7210","7209","7208","7249","7207","7206","7251","7205","8135","7252","7204","7203","7202","8335","8336","7453","7454","7201","7516","7455","7513","7514","7454","7453","7451","7450","7722","7449","8174","8175","7151","7142","7944","8033","8032","7147","7146","7145","7175","7140"],
-    tiempos:[0,1,null,null,4,5,6,7,9,10,10,12,null,null,15,16,18,19,null,null,20,22,24,25,26,27,28,29,null,30,31,null,32,33,null,34,36,39,41,45,46,null,null,47,52,55,null,null,null,null,57,59,61,null,63,65,68,70,null,72,73,75,77,80],
+    tiempos:[0,1,null,null,4,5,7,8,10,11,11,13,null,null,16,17,19,20,null,null,21,23,25,26,27,28,29,30,null,31,32,null,33,34,null,35,37,40,42,46,47,null,null,48,53,56,null,null,null,null,58,60,62,null,64,66,69,71,null,73,74,76,78,81],
     tiemposVuelta:[42,null,41,41,41,41,40,40,38,37,null,null,37,36,35,null,null,33,32,32,31,30,29,28,27,26,26,null,25,24,null,23,22,null,22,21,19,null,null,null,null,18,17,14,null,null,14,14,11,10,9,8,null,7,6,5,4,null,4,3,2,2,null,0],
     terminales:["7228","7140"],
     /* Nota 127: donde no pasa, del GTFS de TITSA (lo explica la cabecera de este fichero). */
@@ -3501,9 +3502,9 @@ const TITSA_LINES = [
     id:"bus-477", numero:"477", nombre:"Costa Adeje — Los Gigantes (Directo)",
     color:"#F57C00", tipo:"sur", frecuencia:"40-50 min", precio:"1,45 €", precioDesde:true, minutos:50, minutosVuelta:49,
     servicio:{ desde:"05:30", hasta:"20:40" },
-    /* Nota 128: recorrido, terminales, minutos, tiempos y trazado del GTFS de TITSA (horario completo del 08-12-2026
+    /* Nota 128: recorrido, terminales, minutos, tiempos y trazado del GTFS de TITSA (horario completo del 16-12-2026
        al 21-12-2026; tools/gtfs_recorridos.py), no los del comentario de arriba: el 1, hacia Estación Costa Adeje, 23
-       paradas (294 de 312 viajes-dia); el -1, hacia Los Gigantes, 25 paradas (294 de 294 viajes-dia). */
+       paradas (128 de 136 viajes-dia); el -1, hacia Los Gigantes, 25 paradas (128 de 128 viajes-dia). */
     paradas:["7228","7226","7227","8156","7225","8156","7223","7222","7221","7220","8319","7237","8318","7219","7217","8026","8024","7240","8024","8026","7217","7507","7513","7514","7463","7516","7451","7450","7722","7449","8174","8175","7151","7142"],
     tiempos:[0,1,null,null,4,5,7,8,10,10,11,13,null,null,15,17,19,20,null,null,24,33,37,40,null,null,null,null,42,44,46,null,48,50],
     tiemposVuelta:[49,null,48,48,48,48,47,46,44,43,null,null,42,41,39,null,null,37,36,35,34,null,null,null,13,12,9,7,5,4,null,3,2,0],
@@ -3588,9 +3589,9 @@ const TITSA_LINES = [
     id:"bus-467", numero:"467", nombre:"Costa del Silencio — Los Cristianos — Costa Adeje — La Caleta",
     color:"#00897B", tipo:"sur", frecuencia:"15-20 min", precio:"1,45 €", precioDesde:true, minutos:65, minutosVuelta:61,
     servicio:{ desde:"05:00", hasta:"00:15" },
-    /* Nota 128: recorrido, terminales, minutos, tiempos y trazado del GTFS de TITSA (horario completo del 08-12-2026
+    /* Nota 128: recorrido, terminales, minutos, tiempos y trazado del GTFS de TITSA (horario completo del 16-12-2026
        al 21-12-2026; tools/gtfs_recorridos.py), no los del comentario de arriba: el 1, hacia La Caleta de Adeje, 39
-       paradas (552 de 755 viajes-dia); el -1, hacia Costa del Silencio, 38 paradas (559 de 709 viajes-dia). */
+       paradas (238 de 324 viajes-dia); el -1, hacia Costa del Silencio, 38 paradas (240 de 304 viajes-dia). */
     paradas:["8183","7300","8180","8181","8182","8183","7300","7301","8181","8180","7299","7302","7303","7304","7305","7306","7307","7308","7309","7310","7311","7312","8161","8160","8158","7140","8162","8184","7175","7145","7146","7147","8032","8033","7944","7142","7151","8175","8174","7449","7722","7154","7155","7156","7165","7164","7157","7158","7159","7160"],
     tiempos:[0,1,3,4,5,6,7,8,null,null,null,10,11,13,15,18,19,19,20,22,23,25,30,null,32,35,null,null,null,40,42,44,47,null,49,50,53,54,null,56,57,58,59,61,null,null,62,63,64,65],
     tiemposVuelta:[61,null,null,null,60,null,null,null,59,58,56,54,52,51,49,47,47,47,46,45,43,42,null,38,36,null,35,32,29,26,24,22,null,20,18,15,13,null,11,9,7,6,null,null,4,3,2,1,0,0],
@@ -3621,9 +3622,9 @@ const TITSA_LINES = [
     id:"bus-471", numero:"471", nombre:"Los Cristianos — Costa Adeje — Callao Salvaje",
     color:"#26A69A", tipo:"sur", frecuencia:"50 min", precio:"1,45 €", precioDesde:true, minutos:52, minutosVuelta:33,
     servicio:{ desde:"06:15", hasta:"22:35" },
-    /* Nota 128: recorrido, terminales, minutos, tiempos y trazado del GTFS de TITSA (horario completo del 08-12-2026
+    /* Nota 128: recorrido, terminales, minutos, tiempos y trazado del GTFS de TITSA (horario completo del 16-12-2026
        al 21-12-2026; tools/gtfs_recorridos.py), no los del comentario de arriba: el 1, hacia Los Cristianos, 24
-       paradas (374 de 392 viajes-dia); el -1, hacia Callao Salvaje, 25 paradas (374 de 401 viajes-dia). */
+       paradas (162 de 170 viajes-dia); el -1, hacia Callao Salvaje, 25 paradas (162 de 174 viajes-dia). */
     paradas:["7615","7616","8134","8126","7609","8333","7610","7714","7715","7716","7202","8335","8336","7513","7514","7201","7516","7451","7450","7722","7449","8174","8175","7151","7142","7944","8033","8032","7147","7146","7145","7175","7140"],
     tiempos:[0,null,null,1,3,5,6,9,null,12,16,19,21,25,28,null,null,null,null,30,32,34,null,36,38,40,42,null,44,45,47,49,52],
     tiemposVuelta:[33,32,32,32,30,29,28,null,27,25,22,null,null,null,null,20,19,16,14,12,11,null,10,9,7,6,null,5,4,3,2,null,0],
@@ -3662,9 +3663,9 @@ const TITSA_LINES = [
     id:"bus-910", numero:"910", nombre:"Santa Cruz — San Andrés — Playa de Las Teresitas",
     color:"#0288D1", tipo:"municipal", frecuencia:"10-15 min", precio:"1,25-2 €", minutos:21, minutosVuelta:26,
     servicio:{ desde:"05:10", hasta:"23:30" },
-    /* Nota 128: recorrido, terminales, minutos, tiempos y trazado del GTFS de TITSA (horario completo del 08-12-2026
+    /* Nota 128: recorrido, terminales, minutos, tiempos y trazado del GTFS de TITSA (horario completo del 16-12-2026
        al 21-12-2026; tools/gtfs_recorridos.py), no los del comentario de arriba: el 1, hacia Las Teresitas, 16 paradas
-       (979 de 1176 viajes-dia); el -1, hacia Intercambiador Santa Cruz, 16 paradas (979 de 1190 viajes-dia). */
+       (420 de 504 viajes-dia); el -1, hacia Intercambiador Santa Cruz, 16 paradas (420 de 510 viajes-dia). */
     paradas:["9181","9314","9316","9317","9450","9210","9347","9346","9167","9318","9337","9319","9320","9321","9179","9180","9182","9333","9322","9323","9325","9326","9327"],
     tiempos:[0,3,5,6,null,null,null,null,8,9,null,10,12,13,14,15,null,null,16,17,18,19,21],
     tiemposVuelta:[null,null,null,null,26,22,20,18,16,null,14,12,11,9,null,null,8,7,6,5,4,1,0],
@@ -3837,30 +3838,29 @@ const TITSA_LINES = [
     /* Cada dos horas fijas: el tramo de Icod Alto es escarpado y la
        vuelta es larga. Es la frecuencia mas espaciada de las lineas
        regulares de la tabla. */
-    color:"#0097A7", tipo:"norte", frecuencia:"~2 h", precio:"1,45 €", precioDesde:true, minutos:65, minutosVuelta:69,
+    color:"#0097A7", tipo:"norte", frecuencia:"~2 h", precio:"1,45 €", precioDesde:true, minutos:68, minutosVuelta:68,
     servicio:{ desde:"05:55", hasta:"22:35" },
-    /* Nota 128: recorrido, terminales, minutos, tiempos y trazado del GTFS de TITSA (horario completo del 08-12-2026
-       al 21-12-2026; tools/gtfs_recorridos.py), no los del comentario de arriba: el 1, hacia Puerto de la Cruz, 77
-       paradas (150 de 266 viajes-dia); el -1, hacia Estación Icod, 76 paradas (144 de 257 viajes-dia). */
-    paradas:["4358","4357","4356","4355","4354","4353","4352","4351","4431","4492","4430","4429","4428","5232","4427","4426","4425","5233","4498","4424","4423","4422","4421","4420","4419","4418","4417","4416","4507","4508","4415","4414","4413","4412","4411","4410","4409","4408","5230","4406","4405","4404","4402","4403","4401","4400","4399","4398","4397","4396","4395","4394","4393","4392","5161","4391","4390","4389","4388","4535","4536","4120","4119","4159","5259","4191","4190","4160","4161","4162","4163","4199","4198","4197","4196","4088","4089","4091","4092","4093","4094","4095","4101","4096","4097","5090"],
-    tiempos:[0,1,1,3,4,5,6,7,7,8,null,8,9,null,10,10,11,12,12,null,13,13,14,15,16,16,17,18,19,20,null,21,22,23,23,24,25,25,26,26,28,28,29,29,30,31,32,33,34,35,36,37,38,39,39,40,41,41,42,43,44,null,45,46,47,null,null,48,49,50,51,52,null,53,54,55,56,58,59,60,61,62,null,63,64,65],
-    tiemposVuelta:[69,68,67,66,65,64,63,62,61,null,60,59,58,58,57,56,56,55,null,55,54,54,53,52,51,50,50,49,null,null,48,47,47,46,46,45,45,45,44,43,41,41,40,40,39,38,37,37,36,35,34,32,31,30,29,28,27,26,24,null,null,23,22,null,null,21,20,18,17,15,14,null,13,12,12,10,9,8,7,6,6,null,4,3,2,0],
+    /* Nota 128: recorrido, terminales, minutos, tiempos y trazado del GTFS de TITSA (horario completo del 16-12-2026
+       al 21-12-2026; tools/gtfs_recorridos.py), no los del comentario de arriba: el 1, hacia Puerto de la Cruz, 73
+       paradas (55 de 116 viajes-dia); el -1, hacia Estación Icod, 76 paradas (52 de 112 viajes-dia). */
+    paradas:["4358","4357","4356","4355","4354","4353","4352","4351","4431","4492","4430","4429","4428","5232","4427","4426","4425","5233","4498","4424","4423","4422","4421","4420","4419","4418","4417","4416","4415","4414","4413","4412","4411","4410","4409","4408","5230","4406","4405","4404","4402","4403","4401","4400","4399","4398","4397","4396","4395","4394","4393","4392","5161","4391","4390","4389","4388","4535","4536","4120","4119","4159","5259","4191","4190","4160","4161","4162","4163","4199","4198","4197","4196","4088","4089","4091","4092","4093","4094","4095","4101","4096","4097","5090"],
+    tiempos:[0,1,1,2,2,3,4,5,5,6,null,7,8,null,9,9,10,11,11,null,12,13,14,15,16,17,18,19,null,null,null,23,24,25,26,26,27,28,30,30,31,31,32,33,34,35,36,37,38,39,40,41,42,43,44,44,45,46,47,null,48,49,50,null,null,51,52,53,54,55,null,56,57,58,59,61,62,63,64,65,null,66,67,68],
+    tiemposVuelta:[68,67,66,65,64,63,62,61,60,null,59,58,57,57,57,56,56,55,null,55,54,54,53,52,51,50,50,49,48,47,47,46,46,45,45,45,44,43,41,41,40,40,39,38,37,37,36,35,34,32,31,30,29,28,27,26,24,null,null,23,22,null,null,21,20,18,17,15,14,null,13,12,12,10,9,8,7,6,6,null,4,3,2,0],
     terminales:["4358","5090"],
     /* Nota 127: donde no pasa, del GTFS de TITSA (lo explica la cabecera de este fichero). */
     noPasa:[
       { sentido:1, desde:10, hasta:10, claves:["4430","4430"] },
       { sentido:1, desde:13, hasta:13, claves:["5232","5232"] },
       { sentido:1, desde:19, hasta:19, claves:["4424","4424"] },
-      { sentido:1, desde:30, hasta:30, claves:["4415","4415"] },
-      { sentido:1, desde:61, hasta:61, claves:["4120","4120"] },
-      { sentido:1, desde:65, hasta:66, claves:["4191","4190"] },
-      { sentido:1, desde:72, hasta:72, claves:["4198","4198"] },
-      { sentido:1, desde:82, hasta:82, claves:["4101","4101"] },
-      { sentido:-1, desde:81, hasta:81, claves:["4095","4095"] },
-      { sentido:-1, desde:71, hasta:71, claves:["4199","4199"] },
-      { sentido:-1, desde:64, hasta:63, claves:["5259","4159"] },
-      { sentido:-1, desde:60, hasta:59, claves:["4536","4535"] },
-      { sentido:-1, desde:29, hasta:28, claves:["4508","4507"] },
+      { sentido:1, desde:28, hasta:29, claves:["4415","4414"] },
+      { sentido:1, desde:59, hasta:59, claves:["4120","4120"] },
+      { sentido:1, desde:63, hasta:64, claves:["4191","4190"] },
+      { sentido:1, desde:70, hasta:70, claves:["4198","4198"] },
+      { sentido:1, desde:80, hasta:80, claves:["4101","4101"] },
+      { sentido:-1, desde:79, hasta:79, claves:["4095","4095"] },
+      { sentido:-1, desde:69, hasta:69, claves:["4199","4199"] },
+      { sentido:-1, desde:62, hasta:61, claves:["5259","4159"] },
+      { sentido:-1, desde:58, hasta:57, claves:["4536","4535"] },
       { sentido:-1, desde:18, hasta:18, claves:["4498","4498"] },
       { sentido:-1, desde:9, hasta:9, claves:["4492","4492"] },
     ],
@@ -3888,9 +3888,9 @@ const TITSA_LINES = [
     id:"bus-363", numero:"363", nombre:"Puerto de la Cruz — Icod — Garachico — Buenavista",
     color:"#00838F", tipo:"norte", frecuencia:"30 min · 60 min fines de semana", precio:"1,45 €", precioDesde:true, minutos:83, minutosVuelta:82,
     servicio:{ desde:"05:15", hasta:"22:30" },
-    /* Nota 128: recorrido, terminales, minutos, tiempos y trazado del GTFS de TITSA (horario completo del 08-12-2026
+    /* Nota 128: recorrido, terminales, minutos, tiempos y trazado del GTFS de TITSA (horario completo del 16-12-2026
        al 21-12-2026; tools/gtfs_recorridos.py), no los del comentario de arriba: el 1, hacia Buenavista del Norte, 67
-       paradas (325 de 585 viajes-dia); el -1, hacia Puerto de la Cruz, 66 paradas (395 de 502 viajes-dia). */
+       paradas (140 de 252 viajes-dia); el -1, hacia Puerto de la Cruz, 66 paradas (170 de 216 viajes-dia). */
     paradas:["5090","4042","4043","4044","4045","4151","4150","4046","4048","5093","4193","4194","5217","4158","4157","5026","4162","4331","4384","4639","4332","4333","4334","4335","4336","4380","4379","4337","4338","4340","4341","4969","4374","4342","4343","4372","4344","4345","4346","4370","4347","4348","4349","4350","4366","4351","4352","4353","4354","4355","4356","4357","4358","4432","4434","4435","4487","4436","4437","4438","4439","4440","4441","4442","4443","4444","4445","4446","4447","4448","4449","4450","4451","4453","4454","4455","4456","4468","4466","4457","4458","4460","4461"],
     tiempos:[0,3,4,5,6,null,null,6,7,9,10,12,14,null,null,null,17,21,null,34,36,36,37,38,38,null,null,39,41,41,44,null,null,45,46,null,46,47,48,null,49,50,51,51,null,52,53,53,54,54,55,56,57,57,61,62,null,62,63,65,66,67,67,68,70,72,73,73,74,75,75,76,77,78,78,79,80,null,null,81,81,83,83],
     tiemposVuelta:[82,81,80,80,null,79,78,77,77,76,null,null,null,74,72,70,66,null,55,53,51,50,47,null,null,47,47,46,43,null,null,43,41,40,null,38,37,null,null,36,35,33,32,null,32,31,30,29,29,28,27,27,26,25,22,null,22,21,21,18,18,17,16,15,14,12,11,10,9,9,8,7,6,5,null,null,null,5,4,3,2,1,0],
@@ -3978,9 +3978,9 @@ const TITSA_LINES = [
     id:"bus-015", numero:"015", nombre:"Santa Cruz — La Laguna (Directa)",
     color:"#00695C", tipo:"norte", frecuencia:"10-15 min", precio:"1,45 €", precioDesde:true, minutos:18, minutosVuelta:15,
     servicio:{ desde:"05:00", hasta:"23:00" },
-    /* Nota 128: recorrido, terminales, minutos, tiempos y trazado del GTFS de TITSA (horario completo del 08-12-2026
+    /* Nota 128: recorrido, terminales, minutos, tiempos y trazado del GTFS de TITSA (horario completo del 16-12-2026
        al 21-12-2026; tools/gtfs_recorridos.py), no los del comentario de arriba: el 1, hacia Intercambiador Laguna, 11
-       paradas (1431 de 1473 viajes-dia); el -1, hacia Intercambiador Santa Cruz, 10 paradas (1438 de 1462 viajes-dia). */
+       paradas (629 de 641 viajes-dia); el -1, hacia Intercambiador Santa Cruz, 10 paradas (625 de 631 viajes-dia). */
     paradas:["9181","9385","9386","9387","2670","1279","9413","2521","1280","1281","1282","1374","1373","1372","2393","1370","2625"],
     tiempos:[0,0,2,3,6,7,null,null,9,10,12,null,null,null,15,null,18],
     tiemposVuelta:[15,null,null,null,null,null,14,11,9,null,null,8,7,6,4,1,0],
@@ -4015,9 +4015,9 @@ const TITSA_LINES = [
        solo en cuanto haya el dato. */
     color:"#0097A7", tipo:"aeropuerto", frecuencia:"30 min", precio:"1,45 €", precioDesde:true, minutos:32, minutosVuelta:32,
     servicio:{ desde:"06:30", hasta:"21:45" },
-    /* Nota 128: recorrido, terminales, minutos, tiempos y trazado del GTFS de TITSA (horario completo del 08-12-2026
+    /* Nota 128: recorrido, terminales, minutos, tiempos y trazado del GTFS de TITSA (horario completo del 16-12-2026
        al 21-12-2026; tools/gtfs_recorridos.py), no los del comentario de arriba: el 1, hacia Aeropuerto Norte, 14
-       paradas (229 de 229 viajes-dia); el -1, hacia Puerto de la Cruz, 15 paradas (247 de 247 viajes-dia). */
+       paradas (100 de 100 viajes-dia); el -1, hacia Puerto de la Cruz, 15 paradas (108 de 108 viajes-dia). */
     paradas:["5090","4042","4043","4044","4045","4151","4150","4046","4048","5093","4004","5039","4003","4002","4008","4039","4001","1950","4537"],
     tiempos:[0,2,3,4,6,null,null,7,8,10,14,16,null,19,20,23,null,null,32],
     tiemposVuelta:[32,30,29,28,null,27,26,25,24,22,17,null,15,12,null,null,11,8,0],
@@ -4057,9 +4057,9 @@ const TITSA_LINES = [
     id:"bus-020", numero:"020", nombre:"Aeroexpress · Santa Cruz — La Laguna — Aeropuerto Norte (TFN)",
     color:"#00897B", tipo:"aeropuerto", frecuencia:"30 min", precio:"1,45 €", precioDesde:true, minutos:18, minutosVuelta:24,
     servicio:{ desde:"06:00", hasta:"22:00" },
-    /* Nota 128: recorrido, terminales, minutos, tiempos y trazado del GTFS de TITSA (horario completo del 08-12-2026
+    /* Nota 128: recorrido, terminales, minutos, tiempos y trazado del GTFS de TITSA (horario completo del 16-12-2026
        al 21-12-2026; tools/gtfs_recorridos.py), no los del comentario de arriba: el 1, hacia Intercambiador Santa
-       Cruz, 4 paradas (541 de 611 viajes-dia); el -1, hacia Aeropuerto Norte, 3 paradas (569 de 611 viajes-dia). */
+       Cruz, 4 paradas (232 de 262 viajes-dia); el -1, hacia Aeropuerto Norte, 3 paradas (244 de 262 viajes-dia). */
     paradas:["4537","2625","9413","2418"],
     tiempos:[0,5,16,18],
     tiemposVuelta:[24,15,null,0],
@@ -4087,9 +4087,9 @@ const TITSA_LINES = [
     id:"bus-050", numero:"050", nombre:"La Laguna — Tegueste — Bajamar — Punta del Hidalgo",
     color:"#33691E", tipo:"norte", frecuencia:"30 min", precio:"1,45 €", precioDesde:true, minutos:42, minutosVuelta:35,
     servicio:{ desde:"05:40", hasta:"00:00" },
-    /* Nota 128: recorrido, terminales, minutos, tiempos y trazado del GTFS de TITSA (horario completo del 08-12-2026
+    /* Nota 128: recorrido, terminales, minutos, tiempos y trazado del GTFS de TITSA (horario completo del 16-12-2026
        al 21-12-2026; tools/gtfs_recorridos.py), no los del comentario de arriba: el 1, hacia Intercambiador Laguna, 45
-       paradas (486 de 509 viajes-dia); el -1, hacia Punta del Hidalgo, 40 paradas (509 de 509 viajes-dia). */
+       paradas (209 de 219 viajes-dia); el -1, hacia Punta del Hidalgo, 40 paradas (219 de 219 viajes-dia). */
     paradas:["1327","1326","1325","1324","2724","2394","2537","1323","1322","1321","1320","1319","1318","1317","1316","1315","1314","1313","1342","1343","1312","1311","1310","1309","1347","1308","1307","1306","1305","1304","1303","1302","1354","1355","1301","1300","1299","1357","1298","2396","2395","1294","1293","1292","1291","1290","2409","2582","2692","1723","2549","2625"],
     tiempos:[0,0,1,1,2,2,4,5,6,7,8,9,10,12,13,13,14,15,16,17,null,18,19,20,21,null,21,21,22,23,24,26,26,27,null,null,28,29,null,30,31,32,33,34,35,37,39,40,41,null,null,42],
     tiemposVuelta:[35,35,34,34,null,null,null,33,32,31,30,29,28,27,26,26,25,24,null,null,22,21,21,20,null,20,19,18,17,16,15,14,null,null,14,13,12,null,11,10,9,8,7,6,5,2,null,null,null,1,1,0],
@@ -4118,9 +4118,9 @@ const TITSA_LINES = [
     id:"bus-051", numero:"051", nombre:"La Laguna — Tejina — Tacoronte (circular, sentido horario)",
     color:"#558B2F", tipo:"norte", frecuencia:"60 min", precio:"1,45 €", precioDesde:true, minutos:70,
     servicio:{ desde:"05:00", hasta:"23:05" },
-    /* Nota 128: recorrido, terminales, minutos, tiempos y trazado del GTFS de TITSA (horario completo del 08-12-2026
+    /* Nota 128: recorrido, terminales, minutos, tiempos y trazado del GTFS de TITSA (horario completo del 16-12-2026
        al 21-12-2026; tools/gtfs_recorridos.py), no los del comentario de arriba: circular, hacia Intercambiador
-       Laguna, 79 paradas (382 de 391 viajes-dia). */
+       Laguna, 79 paradas (166 de 170 viajes-dia). */
     paradas:["2625","2549","1723","1290","1291","1292","1293","1294","2395","2396","1298","2154","2155","2156","2157","2158","2159","2160","1301","1302","1303","1304","1305","1306","1307","1308","1309","1310","1311","1312","1926","1925","1924","1923","1922","1921","1920","1919","1918","1917","1916","1937","1915","1914","1913","1912","1911","1910","1909","1908","1907","1906","1948","1949","1249","1248","1247","1271","1272","1273","1233","1195","1194","1193","1192","1191","1190","1189","1188","1187","2586","1186","2169","1184","1290","2409","2582","2692","2625"],
     tiempos:[0,1,1,2,5,6,8,9,10,11,12,13,14,14,14,15,16,17,18,18,19,21,22,23,24,25,25,26,27,28,29,30,31,32,33,33,34,34,36,37,38,39,39,39,40,41,42,43,43,44,45,46,47,48,49,51,52,52,53,54,54,55,55,56,57,58,59,60,61,62,62,62,63,64,65,67,68,69,70],
     terminales:["2625","2625"],
@@ -4142,13 +4142,13 @@ const TITSA_LINES = [
   },
   {
     id:"bus-054", numero:"054", nombre:"La Laguna — Altos del Sauzal — Ravelo",
-    color:"#7CB342", tipo:"norte", frecuencia:"60 min", precio:"1,45 €", precioDesde:true, minutos:68,
+    color:"#7CB342", tipo:"norte", frecuencia:"60 min", precio:"1,45 €", precioDesde:true, minutos:66,
     servicio:{ desde:"05:50", hasta:"21:40" },
-    /* Nota 128: recorrido, terminales, minutos, tiempos y trazado del GTFS de TITSA (horario completo del 08-12-2026
+    /* Nota 128: recorrido, terminales, minutos, tiempos y trazado del GTFS de TITSA (horario completo del 16-12-2026
        al 21-12-2026; tools/gtfs_recorridos.py), no los del comentario de arriba: circular, hacia Intercambiador
-       Laguna, 83 paradas (224 de 377 viajes-dia). */
+       Laguna, 83 paradas (96 de 164 viajes-dia). */
     paradas:["2625","2549","1723","1183","1184","1185","1186","2368","2369","2370","1599","1600","1601","1602","1603","1604","1605","1606","1607","1608","1609","1610","1611","1612","1613","2796","1614","1615","1616","1617","1634","1635","2800","1636","1645","1637","1638","1639","1640","1623","1624","1625","1624","1623","2795","1622","1621","1620","1619","1632","2799","1617","1650","1615","1614","2796","1613","1612","1611","1610","1609","1608","1607","2798","1606","1605","1604","1603","1602","1665","1600","1599","2370","2378","2368","1186","2169","1184","1290","2409","2582","2692","2625"],
-    tiempos:[0,1,2,3,4,5,7,8,8,9,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,24,25,25,26,27,28,28,29,29,30,30,30,30,30,31,32,34,35,35,35,35,35,36,36,37,38,39,40,41,42,43,44,45,46,47,48,48,49,49,50,51,52,53,54,55,55,56,57,57,58,60,61,62,64,66,67,68],
+    tiempos:[0,1,2,3,4,5,7,8,8,9,9,10,11,12,12,13,14,15,16,17,18,19,20,21,22,23,23,24,24,25,26,27,27,28,28,29,29,29,29,29,30,31,33,34,34,34,34,34,35,35,36,37,38,39,40,41,42,43,44,45,46,47,47,48,48,48,49,50,51,52,53,53,54,55,55,56,58,59,60,62,64,65,66],
     terminales:["2625","2625"],
     /* Trazado real de la carretera (nota 128): la forma 2042 del GTFS de TITSA, con Douglas-Peucker a 12 m: 141 puntos
        de 1450, 30.5 km; las paradas, a 5 m de media. */
@@ -4158,9 +4158,9 @@ const TITSA_LINES = [
     id:"bus-057", numero:"057", nombre:"La Laguna — Tacoronte — Tejina (circular, sentido antihorario)",
     color:"#827717", tipo:"norte", frecuencia:"60 min", precio:"1,45 €", precioDesde:true, minutos:75,
     servicio:{ desde:"05:05", hasta:"21:45" },
-    /* Nota 128: recorrido, terminales, minutos, tiempos y trazado del GTFS de TITSA (horario completo del 08-12-2026
+    /* Nota 128: recorrido, terminales, minutos, tiempos y trazado del GTFS de TITSA (horario completo del 16-12-2026
        al 21-12-2026; tools/gtfs_recorridos.py), no los del comentario de arriba: circular, hacia Intercambiador
-       Laguna, 78 paradas (363 de 381 viajes-dia). */
+       Laguna, 78 paradas (158 de 166 viajes-dia). */
     paradas:["2625","2549","1723","1183","1184","1185","1186","2585","1187","1188","1189","1190","1191","1192","1193","1194","1195","1233","1244","1245","1246","1247","1248","1949","1249","1905","1906","1907","1908","1909","1910","1911","1912","1913","1914","1915","1937","1916","1917","1918","1919","1920","1921","1922","1923","1924","1925","1343","1311","1310","1309","1347","1307","1306","1305","1304","1303","1302","1354","2160","2159","2158","2157","2156","2155","2154","2168","2396","2395","1294","1293","1292","1291","1290","2409","2582","2692","2625"],
     tiempos:[0,1,1,3,4,5,6,7,7,7,8,9,10,11,12,13,14,14,15,16,17,18,19,20,21,24,25,26,27,28,29,29,30,31,31,32,32,33,34,35,37,38,39,40,41,42,43,44,46,47,48,49,49,50,51,52,53,55,55,56,57,58,59,60,60,61,61,62,63,64,65,66,67,69,71,73,74,75],
     terminales:["2625","2625"],
@@ -4201,9 +4201,9 @@ const TITSA_LINES = [
        un problema de esta linea. */
     color:"#546E7A", tipo:"municipal", frecuencia:"30 min", precio:"1,45 €", minutos:59,
     servicio:{ desde:"06:05", hasta:"21:40" },
-    /* Nota 128: recorrido, terminales, minutos, tiempos y trazado del GTFS de TITSA (horario completo del 08-12-2026
+    /* Nota 128: recorrido, terminales, minutos, tiempos y trazado del GTFS de TITSA (horario completo del 16-12-2026
        al 21-12-2026; tools/gtfs_recorridos.py), no los del comentario de arriba: circular, hacia Intercambiador
-       Laguna, 44 paradas (330 de 330 viajes-dia). */
+       Laguna, 44 paradas (144 de 144 viajes-dia). */
     paradas:["2830","1370","2454","2742","2027","2743","2744","1899","2736","2029","2016","1442","1441","1463","1438","1419","2719","1895","1887","1888","1889","1890","1891","1892","1893","1894","1895","1422","2588","1509","1510","1438","1440","2016","2029","2032","1899","2033","2609","2027","2406","1283","2026","2830"],
     tiempos:[0,3,9,10,11,13,14,15,16,17,18,19,20,21,22,22,24,25,26,27,28,29,29,30,31,32,33,35,35,36,38,40,41,42,44,45,45,46,48,48,50,52,57,59],
     terminales:["2830","2830"],
@@ -4233,9 +4233,9 @@ const TITSA_LINES = [
     id:"bus-260", numero:"260", nombre:"La Laguna — Los Baldíos — Llano del Moro",
     color:"#78909C", tipo:"municipal", frecuencia:"30 min", precio:"1,45 €", minutos:16, minutosVuelta:15,
     servicio:{ desde:"06:30", hasta:"20:45" },
-    /* Nota 128: recorrido, terminales, minutos, tiempos y trazado del GTFS de TITSA (horario completo del 08-12-2026
+    /* Nota 128: recorrido, terminales, minutos, tiempos y trazado del GTFS de TITSA (horario completo del 16-12-2026
        al 21-12-2026; tools/gtfs_recorridos.py), no los del comentario de arriba: el 1, hacia Iglesia Llano del Moro,
-       17 paradas (106 de 161 viajes-dia); el -1, hacia Intercambiador Laguna, 17 paradas (106 de 161 viajes-dia). */
+       17 paradas (46 de 70 viajes-dia); el -1, hacia Intercambiador Laguna, 17 paradas (46 de 70 viajes-dia). */
     paradas:["2625","2444","2096","2097","2098","2099","2100","2101","2102","2121","2120","2121","2103","2104","2105","2106","2107","1841"],
     tiempos:[0,1,2,4,5,5,6,7,8,10,11,null,12,12,12,13,14,16],
     tiemposVuelta:[15,14,13,11,10,9,9,8,7,null,5,4,3,2,2,1,1,0],
@@ -4319,9 +4319,9 @@ const TITSA_LINES = [
     id:"bus-901", numero:"901", nombre:"Intercambiador — Cuesta Piedra — Barrio de la Salud",
     color:"#00838F", tipo:"municipal", frecuencia:"15-20 min", precio:"1,45 €", minutos:29, minutosVuelta:19,
     servicio:{ desde:"06:00", hasta:"21:45" },
-    /* Nota 128: recorrido, terminales, minutos, tiempos y trazado del GTFS de TITSA (horario completo del 08-12-2026
+    /* Nota 128: recorrido, terminales, minutos, tiempos y trazado del GTFS de TITSA (horario completo del 16-12-2026
        al 21-12-2026; tools/gtfs_recorridos.py), no los del comentario de arriba: el 1, hacia Cuesta Piedra, 18 paradas
-       (291 de 291 viajes-dia); el -1, hacia Intercambiador Santa Cruz, 15 paradas (324 de 324 viajes-dia). */
+       (130 de 130 viajes-dia); el -1, hacia Intercambiador Santa Cruz, 15 paradas (144 de 144 viajes-dia). */
     paradas:["9181","9414","9419","9420","9486","9423","9424","9425","9192","9193","9402","9194","9195","9196","9197","9198","9453","9450","9213","9296","9295","9294","9209","9208","9207","9206","9205","9204","9203","9202","9201","9200"],
     tiempos:[0,5,6,7,10,11,14,15,19,21,23,24,25,26,27,28,29,null,null,null,null,null,null,null,null,null,null,null,null,null,null,29],
     tiemposVuelta:[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,19,17,15,12,10,9,8,6,5,4,2,2,1,0,0],
@@ -4345,33 +4345,33 @@ const TITSA_LINES = [
        Su parada mas alejada de esta polilinea queda a 45 m.
        Titulo corregido: el anterior no sirve Intercambiador, Barrio de la Salud ni Finca Espana. */
     id:"bus-904", numero:"904", nombre:"Plaza Weyler — Cuesta Piedra",
-    color:"#0097A7", tipo:"municipal", frecuencia:"15-20 min", precio:"1,45 €", minutos:15, minutosVuelta:17,
+    color:"#0097A7", tipo:"municipal", frecuencia:"15-20 min", precio:"1,45 €", minutos:15, minutosVuelta:19,
     servicio:{ desde:"06:20", hasta:"21:00" },
-    /* Nota 128: recorrido, terminales, minutos, tiempos y trazado del GTFS de TITSA (horario completo del 08-12-2026
+    /* Nota 128: recorrido, terminales, minutos, tiempos y trazado del GTFS de TITSA (horario completo del 16-12-2026
        al 21-12-2026; tools/gtfs_recorridos.py), no los del comentario de arriba: el 1, hacia Cuesta Piedra, 15 paradas
-       (413 de 458 viajes-dia); el -1, hacia Plaza Weyler, 14 paradas (332 de 452 viajes-dia). */
-    paradas:["9229","9187","9188","9189","9277","9401","9194","9195","9222","9224","9225","9396","9198","9453","9296","9295","9294","9209","9208","9207","9206","9205","9204","9203","9202","9201","9200"],
-    tiempos:[0,0,1,4,5,6,7,8,9,10,11,12,13,14,null,null,null,null,null,null,null,null,null,null,null,null,15],
-    tiemposVuelta:[17,null,null,null,null,null,null,null,null,null,null,null,null,null,13,10,9,8,7,6,5,4,3,2,1,0,0],
+       (180 de 201 viajes-dia); el -1, hacia Plaza Weyler, 15 paradas (119 de 200 viajes-dia). */
+    paradas:["9229","9187","9188","9189","9277","9401","9194","9195","9222","9224","9225","9396","9198","9453","9489","9423","9295","9294","9209","9208","9207","9206","9205","9204","9203","9202","9201","9200"],
+    tiempos:[0,0,1,4,5,6,7,8,9,10,11,12,13,14,null,null,null,null,null,null,null,null,null,null,null,null,null,15],
+    tiemposVuelta:[19,null,null,null,null,null,null,null,null,null,null,null,null,null,14,12,9,8,8,7,6,5,4,3,2,1,1,0],
     terminales:["9229","9200"],
     /* Nota 127: donde no pasa, del GTFS de TITSA (lo explica la cabecera de este fichero). */
     noPasa:[
-      { sentido:1, desde:14, hasta:25, claves:["9296","9201"] },
+      { sentido:1, desde:14, hasta:26, claves:["9489","9201"] },
       { sentido:-1, desde:13, hasta:1, claves:["9453","9187"] },
     ],
     /* Trazado real de la carretera (nota 128): la forma 1707 del GTFS de TITSA y, donde la vuelta va por otro sitio,
-       la 1708 (viaVuelta: 2 tramos, 27 puntos), con Douglas-Peucker a 12 m: 26 puntos de 153, 3.7 km; las paradas, a 9
+       la 3198 (viaVuelta: 2 tramos, 26 puntos), con Douglas-Peucker a 12 m: 26 puntos de 153, 3.7 km; las paradas, a 9
        m y 4 m de media. */
     via:[[28.46747,-16.25537],[28.46744,-16.25668],[28.46784,-16.2611],[28.46798,-16.26137],[28.46788,-16.26162],[28.46813,-16.26437],[28.47003,-16.27079],[28.47114,-16.27212],[28.473,-16.27125],[28.47413,-16.27241],[28.47463,-16.27348],[28.47447,-16.27397],[28.47372,-16.2745],[28.47352,-16.27491],[28.47417,-16.27485],[28.47467,-16.27599],[28.47453,-16.27653],[28.47293,-16.27591],[28.47265,-16.27595],[28.47235,-16.27631],[28.47174,-16.27901],[28.47014,-16.27898],[28.46943,-16.27997],[28.46852,-16.28019],[28.46818,-16.27989],[28.46817,-16.27929]],
-    viaVuelta:[[[28.46817,-16.27929],[28.46816,-16.27889],[28.46859,-16.2785],[28.46894,-16.27869],[28.4699,-16.27848],[28.4702,-16.27762],[28.47018,-16.27633],[28.47066,-16.27563],[28.47257,-16.27457],[28.47366,-16.27444]],[[28.47402,-16.2727],[28.47228,-16.27342],[28.47174,-16.27267],[28.46805,-16.27111],[28.46786,-16.27119],[28.46769,-16.27095],[28.46506,-16.26973],[28.46537,-16.26883],[28.46434,-16.26284],[28.46416,-16.26262],[28.46427,-16.2623],[28.46365,-16.25966],[28.46347,-16.25809],[28.46352,-16.25656],[28.46801,-16.25607],[28.46798,-16.25531],[28.46747,-16.25537]]]
+    viaVuelta:[[[28.46817,-16.27929],[28.46816,-16.27889],[28.46859,-16.2785],[28.46894,-16.27869],[28.4699,-16.27848],[28.4702,-16.27762],[28.47018,-16.27633],[28.47066,-16.27563],[28.47257,-16.27457],[28.47366,-16.27444]],[[28.47402,-16.2727],[28.47228,-16.27342],[28.47174,-16.27267],[28.46805,-16.27111],[28.46786,-16.27119],[28.46769,-16.27095],[28.46506,-16.26973],[28.46537,-16.26883],[28.46435,-16.26287],[28.46415,-16.26246],[28.46646,-16.26172],[28.46604,-16.25642],[28.46619,-16.25622],[28.46804,-16.25595],[28.46797,-16.25537],[28.46747,-16.25537]]]
   },
   {
     id:"bus-906", numero:"906", nombre:"Intercambiador — Barrio la Salud (por Plaza de Toros)",
     color:"#00ACC1", tipo:"municipal", frecuencia:"15-20 min", precio:"1,45 €", minutos:31, minutosVuelta:27,
     servicio:{ desde:"06:00", hasta:"22:00" },
-    /* Nota 128: recorrido, terminales, minutos, tiempos y trazado del GTFS de TITSA (horario completo del 08-12-2026
+    /* Nota 128: recorrido, terminales, minutos, tiempos y trazado del GTFS de TITSA (horario completo del 16-12-2026
        al 21-12-2026; tools/gtfs_recorridos.py), no los del comentario de arriba: el 1, hacia Cuesta Piedra, 23 paradas
-       (452 de 526 viajes-dia); el -1, hacia Intercambiador Santa Cruz, 19 paradas (536 de 536 viajes-dia). */
+       (200 de 230 viajes-dia); el -1, hacia Intercambiador Santa Cruz, 19 paradas (234 de 234 viajes-dia). */
     paradas:["9181","9414","9213","9214","9143","9215","9216","9450","9385","9386","9387","9228","9217","9218","2357","9220","9221","9193","9402","9194","9195","9222","9224","9225","9396","9198","9453","9432","9441","9207","9206","9205","9204","9203","9202","9201","9200"],
     tiempos:[0,3,5,7,8,9,10,null,null,null,null,null,13,15,17,19,20,21,23,24,25,26,27,28,29,30,31,null,null,null,null,null,null,null,null,null,31],
     tiemposVuelta:[null,null,null,null,null,null,null,27,25,24,20,19,17,15,14,11,null,null,null,null,null,null,null,null,null,null,null,11,9,8,6,5,4,3,1,0,0],
@@ -4393,9 +4393,9 @@ const TITSA_LINES = [
     id:"bus-908", numero:"908", nombre:"Intercambiador — Ofra — Las Retamas",
     color:"#26C6DA", tipo:"municipal", frecuencia:"15-20 min", precio:"1,45 €", minutos:57, minutosVuelta:57,
     servicio:{ desde:"06:00", hasta:"21:30" },
-    /* Nota 128: recorrido, terminales, minutos, tiempos y trazado del GTFS de TITSA (horario completo del 08-12-2026
+    /* Nota 128: recorrido, terminales, minutos, tiempos y trazado del GTFS de TITSA (horario completo del 16-12-2026
        al 21-12-2026; tools/gtfs_recorridos.py), no los del comentario de arriba: el 1, hacia Intercambiador Santa
-       Cruz, 45 paradas (1060 de 1144 viajes-dia); el -1 no se pone (0 de 1144 viajes-dia). */
+       Cruz, 45 paradas (484 de 501 viajes-dia); el -1 no se pone (0 de 501 viajes-dia). */
     paradas:["9181","9414","9213","9214","9143","9215","9137","9136","9132","9140","9142","9134","9119","9110","9114","9123","9282","9117","9125","9286","9403","9404","9405","9406","9407","9408","9111","9109","9107","9108","9117","9123","9114","9113","9119","9134","9138","9140","9132","9139","9146","9149","9296","9213","9450"],
     tiempos:[0,2,4,6,7,8,9,11,12,13,14,15,16,17,18,19,22,24,25,26,27,28,29,30,31,32,33,34,36,37,38,40,42,43,44,45,45,46,47,48,50,51,53,55,57],
     terminales:["9181","9450"],
@@ -4410,14 +4410,14 @@ const TITSA_LINES = [
   {
     id:"bus-911", numero:"911", nombre:"Muelle Norte — Ramblas — Barrio de La Salud — Juan XXIII",
     /* Nota 131: el nombre del GTFS de TITSA, «MUELLE NORTE RAMBLAS BARRIO DE LA SALUD JUAN XXIII». */
-    color:"#0288D1", tipo:"municipal", frecuencia:"15-20 min", precio:"1,45 €", minutos:43, minutosVuelta:35,
+    color:"#0288D1", tipo:"municipal", frecuencia:"15-20 min", precio:"1,45 €", minutos:43, minutosVuelta:36,
     servicio:{ desde:"05:30", hasta:"22:45" },
-    /* Nota 128: recorrido, terminales, minutos, tiempos y trazado del GTFS de TITSA (horario completo del 08-12-2026
+    /* Nota 128: recorrido, terminales, minutos, tiempos y trazado del GTFS de TITSA (horario completo del 16-12-2026
        al 21-12-2026; tools/gtfs_recorridos.py), no los del comentario de arriba: el 1, hacia Muelle Norte, 39 paradas
-       (465 de 498 viajes-dia); el -1, hacia González Campos, 32 paradas (451 de 486 viajes-dia). */
+       (202 de 220 viajes-dia); el -1, hacia González Campos, 32 paradas (202 de 214 viajes-dia). */
     paradas:["9474","9109","9107","9108","9117","9282","9116","9131","9285","9284","9288","2442","1381","9281","9280","9279","9394","9395","9201","9202","9203","9204","9205","9206","9207","9208","9209","9294","9295","9152","9198","9396","9225","9224","9222","9195","9194","9402","9193","9192","9425","9424","9154","9158","9160","9163","9165","9164","9166","9167","9170","9171","9173","9174","9176","9169","9172","9462"],
     tiempos:[0,0,2,3,4,6,null,null,null,7,8,9,10,10,11,12,13,14,15,16,17,18,20,21,22,24,25,26,28,30,null,null,null,null,null,null,null,null,null,null,null,null,32,33,35,36,37,null,null,39,40,40,40,41,42,null,null,43],
-    tiemposVuelta:[35,null,null,null,null,null,34,34,33,32,null,null,null,31,31,30,29,28,27,null,null,null,null,null,null,null,null,null,null,null,26,25,24,23,22,21,20,19,17,16,13,11,8,7,5,null,null,4,3,2,null,null,null,null,null,1,1,0],
+    tiemposVuelta:[36,null,null,null,null,null,35,35,34,33,null,null,null,32,32,31,30,29,28,null,null,null,null,null,null,null,null,null,null,null,27,26,25,24,23,22,21,19,17,16,13,11,8,7,5,null,null,4,3,2,null,null,null,null,null,1,1,0],
     terminales:["9474","9462"],
     /* Nota 127: donde no pasa, del GTFS de TITSA (lo explica la cabecera de este fichero). */
     noPasa:[
@@ -4445,13 +4445,13 @@ const TITSA_LINES = [
        Su parada mas alejada de esta polilinea queda a 70 m.
        Titulo corregido: el anterior no sirve San Andres. */
     id:"bus-912", numero:"912", nombre:"Intercambiador — Ifara — Los Campitos",
-    color:"#039BE5", tipo:"municipal", frecuencia:"15-20 min", precio:"1,45 €", minutos:26, minutosVuelta:21,
+    color:"#039BE5", tipo:"municipal", frecuencia:"15-20 min", precio:"1,45 €", minutos:25, minutosVuelta:21,
     servicio:{ desde:"06:45", hasta:"21:00" },
-    /* Nota 128: recorrido, terminales, minutos, tiempos y trazado del GTFS de TITSA (horario completo del 08-12-2026
+    /* Nota 128: recorrido, terminales, minutos, tiempos y trazado del GTFS de TITSA (horario completo del 16-12-2026
        al 21-12-2026; tools/gtfs_recorridos.py), no los del comentario de arriba: el 1, hacia Lomo las Casillas, 22
-       paradas (333 de 333 viajes-dia); el -1, hacia Intercambiador Santa Cruz, 21 paradas (333 de 333 viajes-dia). */
+       paradas (144 de 144 viajes-dia); el -1, hacia Intercambiador Santa Cruz, 21 paradas (144 de 144 viajes-dia). */
     paradas:["2418","9385","9145","9386","9147","9153","9230","9151","9156","9231","9232","9233","9234","9235","9479","9236","9237","9238","9239","9265","9448","9266","9240","9241","9242","9243","1863"],
-    tiempos:[0,2,4,null,5,8,10,null,null,13,14,15,16,16,17,18,19,20,20,21,null,null,22,23,24,25,26],
+    tiempos:[0,2,4,null,5,8,9,null,null,12,13,14,15,15,16,17,18,19,19,20,null,null,21,22,23,24,25],
     tiemposVuelta:[21,19,null,17,15,null,null,13,11,9,8,8,8,7,null,6,5,5,null,null,5,4,3,2,1,0,0],
     terminales:["2418","1863"],
     /* Nota 127: donde no pasa, del GTFS de TITSA (lo explica la cabecera de este fichero). */
@@ -4474,25 +4474,25 @@ const TITSA_LINES = [
     id:"bus-914", numero:"914", nombre:"Circular Intercambiador — Plaza Weyler — Calle El Pilar — Plaza de España",
     /* Nota 131: el nombre del GTFS de TITSA,
        «INTERCAMBIADOR PLAZA WEYLER CALLE EL PILAR PLAZA DE ESPAÑA INTERCAMBIADOR». */
-    color:"#4FC3F7", tipo:"municipal", frecuencia:"10-20 min", precio:"1,45 €", minutos:19,
+    color:"#4FC3F7", tipo:"municipal", frecuencia:"10-20 min", precio:"1,45 €", minutos:17,
     servicio:{ desde:"07:00", hasta:"20:30" },
-    /* Nota 128: recorrido, terminales, minutos, tiempos y trazado del GTFS de TITSA (horario completo del 08-12-2026
+    /* Nota 128: recorrido, terminales, minutos, tiempos y trazado del GTFS de TITSA (horario completo del 16-12-2026
        al 21-12-2026; tools/gtfs_recorridos.py), no los del comentario de arriba: circular, hacia Intercambiador Santa
-       Cruz, 14 paradas (376 de 550 viajes-dia). */
-    paradas:["2418","9385","9145","9147","9153","9358","9359","9360","9352","9353","9354","9346","9210","2418"],
-    tiempos:[0,1,3,4,6,7,8,9,10,11,12,13,16,19],
+       Cruz, 21 paradas (154 de 208 viajes-dia). */
+    paradas:["2418","9385","9145","9147","9153","9157","9161","9165","9490","9491","9167","9166","9355","9493","9494","9359","9360","9352","9347","9210","2418"],
+    tiempos:[0,1,3,4,6,7,7,7,8,9,10,10,10,10,10,10,11,12,13,13,17],
     terminales:["2418","2418"],
-    /* Trazado real de la carretera (nota 128): la forma 678 del GTFS de TITSA, con Douglas-Peucker a 12 m: 24 puntos
-       de 167, 5.4 km; las paradas, a 4 m de media. */
-    via:[[28.45917,-16.25128],[28.45974,-16.25432],[28.45918,-16.25656],[28.45948,-16.25696],[28.46806,-16.25598],[28.47112,-16.2531],[28.468,-16.25091],[28.46771,-16.24884],[28.46776,-16.24793],[28.4726,-16.24747],[28.47323,-16.24771],[28.47331,-16.2475],[28.47421,-16.24734],[28.47484,-16.24686],[28.47014,-16.24733],[28.46765,-16.24644],[28.46653,-16.24635],[28.46523,-16.24695],[28.4629,-16.24851],[28.46083,-16.24935],[28.46075,-16.24955],[28.46096,-16.25001],[28.46085,-16.25028],[28.45917,-16.25128]]
+    /* Trazado real de la carretera (nota 128): la forma 3196 del GTFS de TITSA, con Douglas-Peucker a 12 m: 34 puntos
+       de 203, 7.4 km; las paradas, a 6 m de media. */
+    via:[[28.45917,-16.25128],[28.45974,-16.25432],[28.45918,-16.25656],[28.45948,-16.25696],[28.46811,-16.25597],[28.47554,-16.24905],[28.47663,-16.24622],[28.47725,-16.2462],[28.47881,-16.24497],[28.48064,-16.24492],[28.48098,-16.24517],[28.48081,-16.24559],[28.47884,-16.24609],[28.47894,-16.24426],[28.47843,-16.24369],[28.47723,-16.24521],[28.47577,-16.24915],[28.47561,-16.24915],[28.47471,-16.24764],[28.46937,-16.25057],[28.46879,-16.2514],[28.46795,-16.25084],[28.46775,-16.248],[28.46922,-16.24774],[28.46926,-16.2476],[28.46865,-16.2475],[28.4673,-16.24663],[28.46665,-16.24656],[28.4629,-16.24851],[28.46083,-16.24935],[28.46075,-16.24955],[28.46096,-16.25001],[28.46085,-16.25028],[28.45917,-16.25128]]
   },
   {
     id:"bus-919", numero:"919", nombre:"Intercambiador — Barrio de la Salud (por Barranco de Santos)",
     color:"#29B6F6", tipo:"municipal", frecuencia:"15-20 min", precio:"1,45 €", minutos:15, minutosVuelta:21,
     servicio:{ desde:"06:30", hasta:"20:45" },
-    /* Nota 128: recorrido, terminales, minutos, tiempos y trazado del GTFS de TITSA (horario completo del 08-12-2026
+    /* Nota 128: recorrido, terminales, minutos, tiempos y trazado del GTFS de TITSA (horario completo del 16-12-2026
        al 21-12-2026; tools/gtfs_recorridos.py), no los del comentario de arriba: el 1, hacia Cuesta Piedra, 15 paradas
-       (416 de 416 viajes-dia); el -1, hacia Intercambiador Santa Cruz, 15 paradas (439 de 439 viajes-dia). */
+       (184 de 184 viajes-dia); el -1, hacia Intercambiador Santa Cruz, 15 paradas (194 de 194 viajes-dia). */
     paradas:["9181","9393","9444","9459","9450","9213","9434","9483","9439","9435","9436","9402","9194","9195","9196","9197","9198","9453","9207","9206","9205","9204","9203","9202","9201","9200"],
     tiempos:[0,3,4,5,null,null,null,null,6,7,8,9,10,11,12,13,14,15,null,null,null,null,null,null,null,15],
     tiemposVuelta:[null,null,null,null,21,20,20,19,18,16,11,null,null,null,null,null,null,null,7,6,5,3,3,2,1,0],
@@ -4520,9 +4520,9 @@ const TITSA_LINES = [
     id:"bus-920", numero:"920", nombre:"Circular Intercambiador — La Marina — Rambla Reyes Católicos — Tres de Mayo",
     color:"#1E88E5", tipo:"municipal", frecuencia:"15-20 min", precio:"1,45 €", minutos:27,
     servicio:{ desde:"06:00", hasta:"21:30" },
-    /* Nota 128: recorrido, terminales, minutos, tiempos y trazado del GTFS de TITSA (horario completo del 08-12-2026
+    /* Nota 128: recorrido, terminales, minutos, tiempos y trazado del GTFS de TITSA (horario completo del 16-12-2026
        al 21-12-2026; tools/gtfs_recorridos.py), no los del comentario de arriba: circular, hacia Intercambiador Santa
-       Cruz, 19 paradas (660 de 660 viajes-dia). */
+       Cruz, 19 paradas (288 de 288 viajes-dia). */
     paradas:["2418","9414","9393","9351","9352","9353","9354","9355","9164","9160","9158","9154","9150","9144","9228","9387","9386","9385","2418"],
     tiempos:[0,2,3,5,6,7,8,9,10,12,14,15,18,19,21,22,23,25,27],
     terminales:["2418","2418"],
@@ -4535,9 +4535,9 @@ const TITSA_LINES = [
     /* Nota 131: el nombre del GTFS de TITSA, «TACO BARRANCO GRANDE CRUCE SANTA MARIA EL TABLERO». */
     color:"#3949AB", tipo:"municipal", frecuencia:"15-20 min", precio:"1,45 €", minutos:15, minutosVuelta:20,
     servicio:{ desde:"06:00", hasta:"21:30" },
-    /* Nota 128: recorrido, terminales, minutos, tiempos y trazado del GTFS de TITSA (horario completo del 08-12-2026
+    /* Nota 128: recorrido, terminales, minutos, tiempos y trazado del GTFS de TITSA (horario completo del 16-12-2026
        al 21-12-2026; tools/gtfs_recorridos.py), no los del comentario de arriba: el 1, hacia El Tablero, 19 paradas
-       (235 de 364 viajes-dia); el -1, hacia El Polvorín, 20 paradas (230 de 364 viajes-dia). */
+       (102 de 158 viajes-dia); el -1, hacia El Polvorín, 20 paradas (100 de 158 viajes-dia). */
     paradas:["1424","1419","1509","2588","1422","1420","1515","1518","1573","1519","1520","1521","2354","1566","1524","1525","1526","1527","1529","2828","1536","1538","2414"],
     tiempos:[0,0,null,null,null,1,1,2,null,3,4,5,6,7,8,9,9,11,12,13,14,14,15],
     tiemposVuelta:[20,null,18,18,17,16,16,null,15,14,13,13,null,10,9,9,9,7,4,3,2,1,0],
@@ -4565,9 +4565,9 @@ const TITSA_LINES = [
     id:"bus-934", numero:"934", nombre:"Intercambiador — Taco — Añaza — Santa María del Mar (circular)",
     color:"#5C6BC0", tipo:"municipal", frecuencia:"15-20 min", precio:"1,45 €", minutos:65, minutosVuelta:65,
     servicio:{ desde:"05:30", hasta:"22:30" },
-    /* Nota 128: recorrido, terminales, minutos, tiempos y trazado del GTFS de TITSA (horario completo del 08-12-2026
-       al 21-12-2026; tools/gtfs_recorridos.py), no los del comentario de arriba: el 1 no se pone (13 de 792
-       viajes-dia); el -1, hacia Intercambiador Santa Cruz, 46 paradas (723 de 779 viajes-dia). */
+    /* Nota 128: recorrido, terminales, minutos, tiempos y trazado del GTFS de TITSA (horario completo del 16-12-2026
+       al 21-12-2026; tools/gtfs_recorridos.py), no los del comentario de arriba: el 1 no se pone (6 de 342
+       viajes-dia); el -1, hacia Intercambiador Santa Cruz, 46 paradas (312 de 336 viajes-dia). */
     paradas:["9450","9213","9296","9149","9146","9144","1784","1782","1775","1774","1773","1772","1770","1769","1767","1764","1763","1749","2363","2583","2354","1521","1520","1519","1518","1515","1420","1419","1510","1509","1508","1507","1506","1505","9114","9110","9119","9134","9142","9140","9132","9136","9387","9386","9385","9181"],
     tiemposVuelta:[65,63,61,59,59,58,55,54,51,50,49,48,47,46,45,44,41,38,37,36,35,34,32,31,30,29,27,26,25,24,23,21,20,19,17,16,14,13,12,10,9,8,6,4,2,0],
     terminales:["9450","9181"],
@@ -4583,9 +4583,9 @@ const TITSA_LINES = [
     id:"bus-935", numero:"935", nombre:"Intercambiador — Añaza — Alisios — Santa María del Mar",
     color:"#7986CB", tipo:"municipal", frecuencia:"15-20 min", precio:"1,45 €", minutos:43, minutosVuelta:43,
     servicio:{ desde:"06:00", hasta:"21:45" },
-    /* Nota 128: recorrido, terminales, minutos, tiempos y trazado del GTFS de TITSA (horario completo del 08-12-2026
+    /* Nota 128: recorrido, terminales, minutos, tiempos y trazado del GTFS de TITSA (horario completo del 16-12-2026
        al 21-12-2026; tools/gtfs_recorridos.py), no los del comentario de arriba: el 1, hacia Intercambiador Santa
-       Cruz, 31 paradas (395 de 416 viajes-dia); el -1 no se pone (0 de 416 viajes-dia). */
+       Cruz, 31 paradas (180 de 190 viajes-dia); el -1 no se pone (0 de 190 viajes-dia). */
     paradas:["9181","1747","1748","2358","1749","1750","2452","2448","2449","2450","2451","1751","1752","1760","1763","1764","1767","1769","1770","1772","1773","1774","1775","1782","1784","1378","9130","9145","9147","9213","9450"],
     tiempos:[0,4,6,8,10,11,12,13,14,15,16,17,18,19,20,23,24,25,26,27,28,28,29,31,33,35,36,38,39,41,43],
     terminales:["9181","9450"],
@@ -4601,9 +4601,9 @@ const TITSA_LINES = [
     id:"bus-936", numero:"936", nombre:"Intercambiador — Añaza — Alisios — Taco",
     color:"#9FA8DA", tipo:"municipal", frecuencia:"15-20 min", precio:"1,45 €", minutos:60, minutosVuelta:60,
     servicio:{ desde:"05:30", hasta:"22:30" },
-    /* Nota 128: recorrido, terminales, minutos, tiempos y trazado del GTFS de TITSA (horario completo del 08-12-2026
+    /* Nota 128: recorrido, terminales, minutos, tiempos y trazado del GTFS de TITSA (horario completo del 16-12-2026
        al 21-12-2026; tools/gtfs_recorridos.py), no los del comentario de arriba: el 1, hacia Intercambiador Santa
-       Cruz, 44 paradas (745 de 745 viajes-dia); el -1 no se pone (0 de 745 viajes-dia). */
+       Cruz, 44 paradas (322 de 322 viajes-dia); el -1 no se pone (0 de 322 viajes-dia). */
     paradas:["9181","1747","1748","2358","1764","1767","1769","1770","1772","1773","1774","2587","2664","1764","1760","1763","1749","2363","2583","2354","1521","1520","1519","1573","1515","1420","1422","2588","1509","1580","1507","1506","1505","9114","9113","9119","9134","9138","9409","9410","9295","9296","9213","9450"],
     tiempos:[0,4,6,8,9,10,11,12,13,14,15,16,17,18,21,22,25,26,27,27,28,29,31,33,34,35,36,37,39,40,42,43,44,45,46,47,48,48,50,52,53,56,58,60],
     terminales:["9181","9450"],
@@ -4619,9 +4619,9 @@ const TITSA_LINES = [
     id:"bus-937", numero:"937", nombre:"Intercambiador — Taco — Tíncer — Cruce El Sobradillo",
     color:"#5E35B1", tipo:"municipal", frecuencia:"15-20 min", precio:"1,45 €", minutos:30, minutosVuelta:34,
     servicio:{ desde:"06:15", hasta:"21:15" },
-    /* Nota 128: recorrido, terminales, minutos, tiempos y trazado del GTFS de TITSA (horario completo del 08-12-2026
+    /* Nota 128: recorrido, terminales, minutos, tiempos y trazado del GTFS de TITSA (horario completo del 16-12-2026
        al 21-12-2026; tools/gtfs_recorridos.py), no los del comentario de arriba: el 1, hacia Intercambiador Santa
-       Cruz, 31 paradas (289 de 289 viajes-dia); el -1, hacia Cruce del Sobradillo, 29 paradas (257 de 257 viajes-dia). */
+       Cruz, 31 paradas (126 de 126 viajes-dia); el -1, hacia Cruce del Sobradillo, 29 paradas (112 de 112 viajes-dia). */
     paradas:["9456","9457","1819","1818","2780","1817","1816","1824","1825","1815","2782","1812","1811","2501","1808","1806","1805","1804","1420","1422","2588","1419","1510","1509","1580","1508","1507","1506","1505","9114","1376","9144","9146","9149","9296","9213","9450","9110","9387","9386","9385","9181"],
     tiempos:[0,1,null,2,3,3,4,5,5,null,null,6,6,7,8,8,9,10,12,13,14,null,null,15,16,null,17,18,19,20,21,24,25,25,27,29,30,null,null,null,null,null],
     tiemposVuelta:[34,null,33,33,32,31,30,null,null,29,28,27,26,26,25,24,23,22,20,null,null,19,18,17,null,16,14,13,12,10,null,null,null,null,null,null,null,9,5,4,2,0],
@@ -4650,9 +4650,9 @@ const TITSA_LINES = [
     /* Nota 131: el nombre del GTFS de TITSA, «TACO EL SOBRADILLO LLANO DEL MORO». */
     color:"#7E57C2", tipo:"municipal", frecuencia:"15-20 min", precio:"1,45 €", minutos:11, minutosVuelta:18,
     servicio:{ desde:"06:10", hasta:"20:30" },
-    /* Nota 128: recorrido, terminales, minutos, tiempos y trazado del GTFS de TITSA (horario completo del 08-12-2026
+    /* Nota 128: recorrido, terminales, minutos, tiempos y trazado del GTFS de TITSA (horario completo del 16-12-2026
        al 21-12-2026; tools/gtfs_recorridos.py), no los del comentario de arriba: el 1, hacia Iglesia Llano del Moro,
-       17 paradas (87 de 183 viajes-dia); el -1, hacia El Polvorín, 19 paradas (214 de 327 viajes-dia). */
+       17 paradas (74 de 123 viajes-dia); el -1, hacia El Polvorín, 19 paradas (92 de 142 viajes-dia). */
     paradas:["1424","1419","1509","2588","1422","1420","1515","1518","1573","1519","1831","1832","1833","1834","1835","1836","1837","1838","1839","1840","1841"],
     tiempos:[0,0,null,null,null,1,1,2,null,3,4,4,5,6,6,7,8,10,10,11,11],
     tiemposVuelta:[18,null,16,15,14,13,12,null,11,9,8,7,7,6,6,5,3,2,1,0,0],
@@ -4721,14 +4721,14 @@ const TITSA_LINES = [
   },
   {
     id:"bus-945", numero:"945", nombre:"Intercambiador — San Andrés — Igueste de San Andrés",
-    color:"#00695C", tipo:"municipal", frecuencia:"15-20 min", precio:"1,45 €", minutos:35, minutosVuelta:36,
+    color:"#00695C", tipo:"municipal", frecuencia:"15-20 min", precio:"1,45 €", minutos:35, minutosVuelta:35,
     servicio:{ desde:"06:10", hasta:"21:15" },
-    /* Nota 128: recorrido, terminales, minutos, tiempos y trazado del GTFS de TITSA (horario completo del 08-12-2026
+    /* Nota 128: recorrido, terminales, minutos, tiempos y trazado del GTFS de TITSA (horario completo del 16-12-2026
        al 21-12-2026; tools/gtfs_recorridos.py), no los del comentario de arriba: el 1, hacia Igueste de San Andres, 24
-       paradas (112 de 121 viajes-dia); el -1, hacia Intercambiador Santa Cruz, 24 paradas (112 de 121 viajes-dia). */
+       paradas (48 de 52 viajes-dia); el -1, hacia Intercambiador Santa Cruz, 24 paradas (48 de 52 viajes-dia). */
     paradas:["9181","9314","9316","9317","9450","9210","9347","9346","9167","9318","9337","9319","9320","9321","9179","9180","9182","9333","9322","9323","9325","9326","1705","1709","1711","1720","1722","1724","1725","2806","1726"],
     tiempos:[0,3,5,6,null,null,null,null,8,9,null,10,11,12,13,13,null,null,14,15,16,18,21,24,26,30,32,33,34,35,35],
-    tiemposVuelta:[null,null,null,null,36,32,31,29,27,null,26,25,24,23,null,null,22,22,21,21,20,18,14,11,9,5,3,2,1,0,0],
+    tiemposVuelta:[null,null,null,null,35,31,30,28,26,null,25,24,23,22,null,null,21,21,20,20,19,17,14,11,9,5,3,2,1,0,0],
     terminales:["9181","1726"],
     /* Nota 127: donde no pasa, del GTFS de TITSA (lo explica la cabecera de este fichero). */
     noPasa:[
@@ -4787,9 +4787,9 @@ const TITSA_LINES = [
     id:"bus-231", numero:"231", nombre:"Intercambiador Santa Cruz — Altos del Pilar (directo)",
     color:"#FF9800", tipo:"municipal", frecuencia:"30 min", precio:"1,45 €", precioDesde:true, minutos:31, minutosVuelta:27,
     servicio:{ desde:"06:10", hasta:"21:30" },
-    /* Nota 128: recorrido, terminales, minutos, tiempos y trazado del GTFS de TITSA (horario completo del 08-12-2026
+    /* Nota 128: recorrido, terminales, minutos, tiempos y trazado del GTFS de TITSA (horario completo del 16-12-2026
        al 21-12-2026; tools/gtfs_recorridos.py), no los del comentario de arriba: el 1, hacia Altos del Pilar, 27
-       paradas (442 de 442 viajes-dia); el -1, hacia Intercambiador Santa Cruz, 23 paradas (442 de 442 viajes-dia). */
+       paradas (196 de 196 viajes-dia); el -1, hacia Intercambiador Santa Cruz, 23 paradas (196 de 196 viajes-dia). */
     paradas:["9181","9385","9386","9387","1279","9413","2521","1280","1281","1282","2605","1374","1373","1372","2612","2016","1442","1443","1444","1445","2614","1446","1447","1448","1449","1450","2591","2593","2596","2597","2509","2555"],
     tiempos:[0,0,2,3,6,null,null,8,9,11,12,null,null,null,13,15,16,17,18,19,20,21,23,24,25,26,27,28,29,30,30,31],
     tiemposVuelta:[27,null,null,null,null,26,23,21,null,null,null,20,19,18,17,15,null,14,13,12,11,10,8,7,6,5,4,3,null,2,1,0],
@@ -4819,9 +4819,9 @@ const TITSA_LINES = [
     id:"bus-232", numero:"232", nombre:"Intercambiador Santa Cruz — Taco — Altos del Pilar",
     color:"#FFA726", tipo:"municipal", frecuencia:"30 min", precio:"1,45 €", precioDesde:true, minutos:41, minutosVuelta:36,
     servicio:{ desde:"05:40", hasta:"22:15" },
-    /* Nota 128: recorrido, terminales, minutos, tiempos y trazado del GTFS de TITSA (horario completo del 08-12-2026
+    /* Nota 128: recorrido, terminales, minutos, tiempos y trazado del GTFS de TITSA (horario completo del 16-12-2026
        al 21-12-2026; tools/gtfs_recorridos.py), no los del comentario de arriba: el 1, hacia Intercambiador Santa
-       Cruz, 34 paradas (652 de 675 viajes-dia); el -1, hacia Altos del Pilar, 34 paradas (643 de 643 viajes-dia). */
+       Cruz, 34 paradas (282 de 292 viajes-dia); el -1, hacia Altos del Pilar, 34 paradas (278 de 278 viajes-dia). */
     paradas:["2555","2509","1451","1450","1449","1448","1447","1446","2614","1445","1444","1443","1442","1441","1463","1440","1438","1419","1422","2588","1510","1509","1580","1508","1507","1506","1505","9114","9113","9110","9119","9134","9138","9409","9410","9295","9296","9213","9450","9142","9140","9132","9136","9387","9386","9385","9181"],
     tiempos:[0,1,2,3,4,5,6,8,9,9,10,11,null,12,13,null,14,15,17,18,null,19,20,null,22,23,24,25,26,null,27,28,29,31,33,34,37,39,41,null,null,null,null,null,null,null,null],
     tiemposVuelta:[36,35,34,33,32,31,29,28,27,26,25,24,23,23,null,22,21,null,null,null,20,19,null,18,16,15,14,12,null,11,10,9,null,null,null,null,null,null,null,8,7,6,5,3,2,0,0],
@@ -4851,9 +4851,9 @@ const TITSA_LINES = [
     /* Nota 131: el nombre del GTFS de TITSA, «INTERCAMBIADOR SANTA CRUZ EL CARDONAL FINCA ESPAÑA». */
     color:"#FFB74D", tipo:"municipal", frecuencia:"30 min", precio:"1,45 €", precioDesde:true, minutos:31, minutosVuelta:28,
     servicio:{ desde:"06:15", hasta:"21:20" },
-    /* Nota 128: recorrido, terminales, minutos, tiempos y trazado del GTFS de TITSA (horario completo del 08-12-2026
+    /* Nota 128: recorrido, terminales, minutos, tiempos y trazado del GTFS de TITSA (horario completo del 16-12-2026
        al 21-12-2026; tools/gtfs_recorridos.py), no los del comentario de arriba: el 1, hacia Intercambiador Santa
-       Cruz, 25 paradas (432 de 432 viajes-dia); el -1, hacia Finca España, 23 paradas (425 de 425 viajes-dia). */
+       Cruz, 25 paradas (194 de 194 viajes-dia); el -1, hacia Finca España, 23 paradas (190 de 190 viajes-dia). */
     paradas:["2617","2618","2741","2562","2404","2403","2027","2743","2744","2609","2033","1899","2736","2029","2016","1442","1898","1897","1896","1441","1463","1440","1438","1419","1422","2588","1510","1509","1903","1280","2521","9413","1279","9387","9386","9385","9181"],
     tiempos:[0,1,null,2,4,5,8,9,10,null,null,11,12,13,14,15,null,null,null,16,17,null,18,19,21,22,null,24,24,25,27,30,null,null,null,null,31],
     tiemposVuelta:[28,null,27,26,24,23,21,null,null,20,19,18,null,null,null,null,17,16,16,15,null,14,13,null,null,null,12,11,null,9,null,null,7,4,2,0,0],
@@ -4915,9 +4915,9 @@ const TITSA_LINES = [
        Faltan Camino del Hierro y Tio Pino, que son las de en medio. */
     color:"#0277BD", tipo:"municipal", frecuencia:"60 min", precio:"1,45 €", minutos:27, minutosVuelta:27,
     servicio:{ desde:"06:20", hasta:"21:20" },
-    /* Nota 128: recorrido, terminales, minutos, tiempos y trazado del GTFS de TITSA (horario completo del 08-12-2026
+    /* Nota 128: recorrido, terminales, minutos, tiempos y trazado del GTFS de TITSA (horario completo del 16-12-2026
        al 21-12-2026; tools/gtfs_recorridos.py), no los del comentario de arriba: el 1, hacia Intercambiador Santa
-       Cruz, 33 paradas (66 de 66 viajes-dia); el -1 no se pone (0 de 66 viajes-dia). */
+       Cruz, 33 paradas (62 de 62 viajes-dia); el -1 no se pone (0 de 62 viajes-dia). */
     paradas:["9181","9385","9386","9387","9136","9132","9140","9142","9297","9298","9299","9300","9301","9302","9117","9109","9107","9108","9117","9431","9305","9306","9299","9298","9297","9140","9132","9139","9228","9387","9386","9385","9450"],
     tiempos:[0,1,2,3,4,5,5,6,6,7,8,8,9,9,11,12,14,15,16,17,18,18,19,20,20,21,22,22,24,24,25,26,27],
     terminales:["9181","9450"],
@@ -4960,9 +4960,9 @@ const TITSA_LINES = [
     id:"bus-206", numero:"206", nombre:"La Laguna — La Verdellada — Plaza del Cristo — San Benito",
     color:"#F4511E", tipo:"municipal", frecuencia:"30 min", precio:"1,45 €", minutos:37, minutosVuelta:37,
     servicio:{ desde:"06:10", hasta:"21:05" },
-    /* Nota 128: recorrido, terminales, minutos, tiempos y trazado del GTFS de TITSA (horario completo del 08-12-2026
+    /* Nota 128: recorrido, terminales, minutos, tiempos y trazado del GTFS de TITSA (horario completo del 16-12-2026
        al 21-12-2026; tools/gtfs_recorridos.py), no los del comentario de arriba: el 1, hacia Intercambiador Laguna, 37
-       paradas (255 de 375 viajes-dia); el -1 no se pone (0 de 375 viajes-dia). */
+       paradas (110 de 162 viajes-dia); el -1 no se pone (0 de 162 viajes-dia). */
     paradas:["2625","1391","1390","1389","1737","1739","2329","2636","1695","1696","1697","1698","2613","1700","2535","1702","2541","2492","2493","2409","2415","1713","1714","1715","1716","2648","1717","1718","2482","1723","1290","1710","2431","1732","2632","2646","2734"],
     tiempos:[0,1,2,3,4,5,5,6,7,9,10,12,13,14,14,16,18,20,21,23,25,26,26,26,27,27,27,28,28,30,30,32,33,34,35,36,37],
     terminales:["2625","2734"],
@@ -4978,9 +4978,9 @@ const TITSA_LINES = [
     id:"bus-217", numero:"217", nombre:"La Laguna — Los Andenes — El Cardonal — Hospital Universitario",
     color:"#E64A19", tipo:"municipal", frecuencia:"30 min", precio:"1,45 €", minutos:61,
     servicio:{ desde:"06:15", hasta:"21:15" },
-    /* Nota 128: recorrido, terminales, minutos, tiempos y trazado del GTFS de TITSA (horario completo del 08-12-2026
+    /* Nota 128: recorrido, terminales, minutos, tiempos y trazado del GTFS de TITSA (horario completo del 16-12-2026
        al 21-12-2026; tools/gtfs_recorridos.py), no los del comentario de arriba: circular, hacia Intercambiador
-       Laguna, 56 paradas (257 de 280 viajes-dia). */
+       Laguna, 56 paradas (112 de 122 viajes-dia). */
     paradas:["2830","1370","2008","2009","2776","2010","2663","2011","2012","2013","2014","2712","2713","2711","2775","2652","2783","2651","1824","1825","1812","1811","2501","1808","1806","1808","2501","1811","1812","1444","1443","2016","2612","2698","2710","2699","1416","1417","2581","2016","1442","1443","1444","1445","2019","2020","2824","2012","2011","2663","2010","2776","2009","2008","2026","2830"],
     tiempos:[0,4,7,8,9,10,11,12,12,13,16,17,18,19,20,21,21,22,23,24,24,25,25,26,27,27,28,28,29,30,31,32,34,34,35,36,37,38,39,41,42,42,43,44,45,46,47,51,52,53,54,55,56,57,59,61],
     terminales:["2830","2830"],
@@ -4998,9 +4998,9 @@ const TITSA_LINES = [
     id:"bus-253", numero:"253", nombre:"La Laguna — Guamasa — Garimba",
     color:"#D84315", tipo:"municipal", frecuencia:"30-60 min", precio:"1,45 €", minutos:22, minutosVuelta:18,
     servicio:{ desde:"06:30", hasta:"20:30" },
-    /* Nota 128: recorrido, terminales, minutos, tiempos y trazado del GTFS de TITSA (horario completo del 08-12-2026
-       al 21-12-2026; tools/gtfs_recorridos.py), no los del comentario de arriba: el 1, hacia Garimba, 24 paradas (111
-       de 120 viajes-dia); el -1, hacia Intercambiador Laguna, 21 paradas (120 de 120 viajes-dia). */
+    /* Nota 128: recorrido, terminales, minutos, tiempos y trazado del GTFS de TITSA (horario completo del 16-12-2026
+       al 21-12-2026; tools/gtfs_recorridos.py), no los del comentario de arriba: el 1, hacia Garimba, 24 paradas (50
+       de 54 viajes-dia); el -1, hacia Intercambiador Laguna, 21 paradas (54 de 54 viajes-dia). */
     paradas:["2625","2549","1723","1183","2692","2582","2409","1290","1184","1185","2169","1186","2585","2586","1187","1188","1189","1190","1191","1692","1693","1694","1190","1191","1693","1692","1680","1681","1682","1683","1684","1685"],
     tiempos:[0,1,2,3,null,null,null,null,4,5,null,6,7,null,7,7,8,9,10,12,13,14,14,15,null,null,17,18,19,20,21,22],
     tiemposVuelta:[18,null,null,null,17,16,15,13,12,null,11,10,null,10,10,9,8,null,null,null,null,7,null,null,6,5,4,3,2,1,0,0],
@@ -5095,9 +5095,9 @@ const TITSA_LINES = [
     id:"bus-902", numero:"902", nombre:"Intercambiador — Plaza del Príncipe — Barrio Nuevo",
     color:"#00ACC1", tipo:"municipal", frecuencia:"15-20 min", precio:"1,45 €", minutos:19, minutosVuelta:17,
     servicio:{ desde:"06:15", hasta:"21:30" },
-    /* Nota 128: recorrido, terminales, minutos, tiempos y trazado del GTFS de TITSA (horario completo del 08-12-2026
+    /* Nota 128: recorrido, terminales, minutos, tiempos y trazado del GTFS de TITSA (horario completo del 16-12-2026
        al 21-12-2026; tools/gtfs_recorridos.py), no los del comentario de arriba: el 1, hacia Barrio Nuevo, 15 paradas
-       (184 de 445 viajes-dia); el -1, hacia Intercambiador Santa Cruz, 14 paradas (184 de 454 viajes-dia). */
+       (80 de 192 viajes-dia); el -1, hacia Intercambiador Santa Cruz, 14 paradas (80 de 196 viajes-dia). */
     paradas:["9181","9414","9419","9420","9153","9450","9213","9296","9151","9230","9259","9260","9274","9275","9276","9154","9273","9272","9271","9261","9262","9263","9267","9264"],
     tiempos:[0,3,4,5,9,null,null,null,null,10,12,13,14,15,16,null,null,null,null,null,17,17,19,19],
     tiemposVuelta:[null,null,null,null,null,17,16,13,11,9,null,null,null,null,null,8,6,5,4,3,2,1,0,0],
@@ -5119,9 +5119,9 @@ const TITSA_LINES = [
     id:"bus-940", numero:"940", nombre:"Intercambiador — Urbanización Acorán — Costanera",
     color:"#7CB342", tipo:"municipal", frecuencia:"30 min", precio:"1,45 €", minutos:15, minutosVuelta:16,
     servicio:{ desde:"06:45", hasta:"20:15" },
-    /* Nota 128: recorrido, terminales, minutos, tiempos y trazado del GTFS de TITSA (horario completo del 08-12-2026
+    /* Nota 128: recorrido, terminales, minutos, tiempos y trazado del GTFS de TITSA (horario completo del 16-12-2026
        al 21-12-2026; tools/gtfs_recorridos.py), no los del comentario de arriba: el 1, hacia Intercambiador Santa
-       Cruz, 16 paradas (99 de 99 viajes-dia); el -1, hacia Costanera, 12 paradas (99 de 99 viajes-dia). */
+       Cruz, 16 paradas (44 de 44 viajes-dia); el -1, hacia Costanera, 12 paradas (44 de 44 viajes-dia). */
     paradas:["2606","2678","1103","1102","1101","1100","1769","1770","1772","1773","1774","1775","1782","1784","9413","9450","1767","1764","2358","1748","1747","9181"],
     tiempos:[0,1,2,3,3,3,4,5,5,5,5,6,9,12,15,15,null,null,null,null,null,null],
     tiemposVuelta:[16,15,14,13,12,11,null,null,null,null,null,null,null,null,null,null,10,9,8,6,4,0],
@@ -5139,13 +5139,13 @@ const TITSA_LINES = [
   },
   {
     id:"bus-271", numero:"271", nombre:"La Laguna — Cruz de los Álamos — Las Mercedes",
-    color:"#2E7D32", tipo:"municipal", frecuencia:"30 min", precio:"1,45 €", minutos:46, minutosVuelta:32,
+    color:"#2E7D32", tipo:"municipal", frecuencia:"30 min", precio:"1,45 €", minutos:47, minutosVuelta:32,
     servicio:{ desde:"06:00", hasta:"21:30" },
-    /* Nota 128: recorrido, terminales, minutos, tiempos y trazado del GTFS de TITSA (horario completo del 08-12-2026
+    /* Nota 128: recorrido, terminales, minutos, tiempos y trazado del GTFS de TITSA (horario completo del 16-12-2026
        al 21-12-2026; tools/gtfs_recorridos.py), no los del comentario de arriba: el 1, hacia Intercambiador Laguna, 38
-       paradas (108 de 232 viajes-dia); el -1, hacia Madre del Agua, 23 paradas (144 de 223 viajes-dia). */
+       paradas (53 de 100 viajes-dia); el -1, hacia Madre del Agua, 23 paradas (67 de 96 viajes-dia). */
     paradas:["2086","2085","2084","2083","2082","2050","2049","2048","2047","2046","2063","2064","2065","2066","2067","2068","2069","2070","2069","2068","2067","2066","2065","2064","2063","2045","2044","2043","2042","2041","2040","2039","1364","1365","1366","2632","2646","1363","2541","1702","2535","1700","2830"],
-    tiempos:[0,1,2,3,4,5,6,7,8,9,12,13,14,16,16,17,18,18,19,20,21,21,23,24,25,27,29,30,31,33,34,35,38,39,40,42,42,null,null,null,null,null,46],
+    tiempos:[0,1,3,4,5,6,7,8,9,10,13,14,15,17,17,18,19,19,20,21,22,22,24,25,26,28,30,32,32,34,35,36,39,40,41,43,43,null,null,null,null,null,47],
     tiemposVuelta:[32,31,29,28,28,27,26,25,23,22,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,21,20,19,18,17,15,14,null,null,null,null,null,12,10,7,4,4,0],
     terminales:["2086","2830"],
     /* Nota 127: donde no pasa, del GTFS de TITSA (lo explica la cabecera de este fichero). */
@@ -5176,24 +5176,24 @@ const TITSA_LINES = [
     id:"bus-275", numero:"275", nombre:"La Laguna — Las Carboneras — Taborno",
     color:"#43A047", tipo:"municipal", frecuencia:"60 min", precio:"1,45 €", minutos:90, minutosVuelta:49,
     servicio:{ desde:"06:15", hasta:"19:15" },
-    /* Nota 128: recorrido, terminales, minutos, tiempos y trazado del GTFS de TITSA (horario completo del 08-12-2026
+    /* Nota 128: recorrido, terminales, minutos, tiempos y trazado del GTFS de TITSA (horario completo del 16-12-2026
        al 21-12-2026; tools/gtfs_recorridos.py), no los del comentario de arriba: el 1, hacia Intercambiador Laguna, 33
-       paradas (56 de 111 viajes-dia); el -1, hacia Las Carboneras, 29 paradas (56 de 111 viajes-dia). */
-    paradas:["2241","2240","2275","2239","2277","2238","2237","2279","2235","2232","2210","2209","2207","2086","2085","2084","2083","2082","2081","2080","2079","2078","2396","2395","1294","1293","1292","1291","1290","1710","2409","2582","2692","1723","2549","2625"],
-    tiempos:[0,3,10,26,28,null,31,37,42,46,49,56,58,61,62,63,64,65,66,68,69,70,71,73,75,77,80,82,84,85,86,88,89,null,null,90],
-    tiemposVuelta:[49,42,null,40,null,38,35,null,25,24,22,19,18,16,16,15,15,14,14,13,12,11,11,10,9,8,6,5,3,null,null,null,null,2,1,0],
-    terminales:["2241","2625"],
+       paradas (24 de 48 viajes-dia); el -1, hacia Taborno, 30 paradas (24 de 48 viajes-dia). */
+    paradas:["2275","2241","2240","2275","2239","2277","2238","2237","2279","2235","2232","2210","2209","2207","2086","2085","2084","2083","2082","2081","2080","2079","2078","2396","2395","1294","1293","1292","1291","1290","1710","2409","2582","2692","1723","2549","2625"],
+    tiempos:[null,0,3,10,26,28,null,31,37,42,46,49,56,58,61,62,63,64,65,66,68,69,70,71,73,75,77,80,82,84,85,86,88,89,null,null,90],
+    tiemposVuelta:[48.7,45,38,null,36,null,34,31,null,25,24,22,19,18,16,16,15,15,14,14,13,12,11,11,10,9,8,6,5,3,null,null,null,null,2,1,0],
+    terminales:["2275","2625"],
     /* Nota 127: donde no pasa, del GTFS de TITSA (lo explica la cabecera de este fichero). */
     noPasa:[
-      { sentido:1, desde:5, hasta:5, claves:["2238","2238"] },
-      { sentido:1, desde:33, hasta:34, claves:["1723","2549"] },
-      { sentido:-1, desde:32, hasta:29, claves:["2692","1710"] },
-      { sentido:-1, desde:7, hasta:7, claves:["2279","2279"] },
-      { sentido:-1, desde:4, hasta:4, claves:["2277","2277"] },
-      { sentido:-1, desde:2, hasta:2, claves:["2275","2275"] },
+      { sentido:1, desde:6, hasta:6, claves:["2238","2238"] },
+      { sentido:1, desde:34, hasta:35, claves:["1723","2549"] },
+      { sentido:-1, desde:33, hasta:30, claves:["2692","1710"] },
+      { sentido:-1, desde:8, hasta:8, claves:["2279","2279"] },
+      { sentido:-1, desde:5, hasta:5, claves:["2277","2277"] },
+      { sentido:-1, desde:3, hasta:3, claves:["2275","2275"] },
     ],
     /* Trazado real de la carretera (nota 128): la forma 264 del GTFS de TITSA y, donde la vuelta va por otro sitio, la
-       263 (viaVuelta: 1 tramo, 8 puntos), con Douglas-Peucker a 12 m: 241 puntos de 2012, 24.3 km; las paradas, a 7 m
+       261 (viaVuelta: 1 tramo, 8 puntos), con Douglas-Peucker a 12 m: 241 puntos de 2012, 24.3 km; las paradas, a 7 m
        y 7 m de media. */
     via:[[28.5539,-16.27695],[28.55284,-16.27761],[28.55212,-16.27841],[28.55116,-16.27781],[28.55113,-16.27676],[28.55022,-16.27609],[28.54996,-16.27662],[28.54938,-16.27681],[28.54892,-16.27661],[28.54876,-16.27772],[28.54749,-16.27838],[28.54709,-16.27727],[28.54653,-16.27712],[28.54603,-16.27641],[28.54593,-16.27512],[28.54567,-16.27498],[28.54467,-16.27524],[28.5445,-16.27505],[28.54468,-16.27419],[28.54428,-16.27376],[28.54521,-16.27281],[28.54496,-16.27206],[28.54396,-16.27219],[28.54361,-16.27174],[28.5429,-16.27166],[28.54296,-16.2711],[28.54267,-16.27071],[28.54369,-16.27005],[28.5436,-16.26966],[28.54378,-16.26914],[28.54359,-16.26772],[28.54315,-16.2673],[28.54338,-16.26702],[28.54443,-16.26693],[28.54517,-16.26734],[28.54544,-16.26728],[28.54576,-16.26683],[28.54675,-16.26735],[28.54751,-16.26524],[28.54781,-16.26501],[28.54867,-16.26521],[28.5486,-16.26585],[28.54926,-16.26677],[28.54978,-16.26623],[28.55048,-16.26586],[28.55091,-16.26685],[28.55118,-16.26698],[28.55167,-16.26631],[28.55201,-16.26631],[28.55245,-16.26664],[28.55281,-16.26655],[28.55323,-16.26632],[28.55334,-16.2658],[28.55411,-16.26545],[28.55443,-16.26489],[28.55519,-16.26482],[28.55443,-16.26492],[28.55415,-16.26549],[28.55341,-16.2658],[28.55329,-16.2663],[28.55283,-16.26658],[28.55241,-16.26667],[28.552,-16.26634],[28.55168,-16.26634],[28.55117,-16.26702],[28.5509,-16.26688],[28.55044,-16.2659],[28.54925,-16.2668],[28.54856,-16.26581],[28.54863,-16.26524],[28.54786,-16.26504],[28.54749,-16.26534],[28.54674,-16.26739],[28.5462,-16.26695],[28.54576,-16.26685],[28.54532,-16.26735],[28.54392,-16.26692],[28.54321,-16.2672],[28.54323,-16.26744],[28.54363,-16.26777],[28.5438,-16.26925],[28.54363,-16.26965],[28.54371,-16.2701],[28.54271,-16.27069],[28.54299,-16.27109],[28.54286,-16.27154],[28.54366,-16.27172],[28.54391,-16.27215],[28.54498,-16.27204],[28.54525,-16.27279],[28.5443,-16.27372],[28.54471,-16.27417],[28.54436,-16.27517],[28.54549,-16.27547],[28.54537,-16.277],[28.5465,-16.27804],[28.54693,-16.27905],[28.54657,-16.27988],[28.54607,-16.27996],[28.54536,-16.28064],[28.54444,-16.28034],[28.54381,-16.28077],[28.54297,-16.27973],[28.54336,-16.27892],[28.54259,-16.27876],[28.54248,-16.2779],[28.54196,-16.27693],[28.54111,-16.27652],[28.54006,-16.27647],[28.53963,-16.27613],[28.53971,-16.27597],[28.5406,-16.27593],[28.54111,-16.27564],[28.54268,-16.27574],[28.54199,-16.27443],[28.54182,-16.27344],[28.54125,-16.27298],[28.54119,-16.27229],[28.54063,-16.27101],[28.54065,-16.27062],[28.54034,-16.27032],[28.53963,-16.27016],[28.53921,-16.26961],[28.53886,-16.26954],[28.53886,-16.26896],[28.53854,-16.26835],[28.53854,-16.2696],[28.53968,-16.27079],[28.53973,-16.27119],[28.53931,-16.27181],[28.53856,-16.2721],[28.53704,-16.27112],[28.53671,-16.27142],[28.53665,-16.27242],[28.53556,-16.2722],[28.53513,-16.2725],[28.53469,-16.27453],[28.53305,-16.27738],[28.53282,-16.27901],[28.53142,-16.28001],[28.53135,-16.281],[28.53149,-16.28165],[28.53135,-16.28221],[28.53048,-16.28307],[28.53073,-16.28368],[28.53066,-16.2839],[28.52975,-16.28468],[28.53002,-16.28666],[28.52983,-16.28669],[28.52962,-16.28628],[28.52934,-16.28469],[28.52967,-16.28411],[28.52937,-16.28375],[28.52916,-16.28301],[28.52921,-16.28268],[28.52953,-16.28236],[28.52949,-16.2821],[28.52865,-16.28202],[28.52822,-16.28229],[28.52718,-16.28199],[28.52671,-16.28209],[28.52648,-16.28185],[28.52628,-16.28195],[28.52622,-16.28231],[28.52643,-16.28273],[28.52556,-16.28459],[28.52561,-16.28586],[28.52492,-16.28666],[28.52462,-16.28764],[28.52403,-16.28793],[28.52474,-16.28775],[28.5251,-16.287],[28.52559,-16.28682],[28.52603,-16.28611],[28.52623,-16.28525],[28.52658,-16.28525],[28.52624,-16.28582],[28.52586,-16.28725],[28.52554,-16.28755],[28.52536,-16.28808],[28.52536,-16.28833],[28.5256,-16.2884],[28.52569,-16.28782],[28.52617,-16.28749],[28.52623,-16.28694],[28.52667,-16.28701],[28.52678,-16.28772],[28.52634,-16.28824],[28.52635,-16.2895],[28.52593,-16.28996],[28.52582,-16.29106],[28.52505,-16.29162],[28.52492,-16.29201],[28.52447,-16.29234],[28.52428,-16.29288],[28.52288,-16.29379],[28.52185,-16.29394],[28.52117,-16.2951],[28.5213,-16.29502],[28.52087,-16.29547],[28.52013,-16.29571],[28.51979,-16.29618],[28.51875,-16.29675],[28.51485,-16.30227],[28.51425,-16.30431],[28.51336,-16.30591],[28.51299,-16.30619],[28.51214,-16.30615],[28.51155,-16.30657],[28.50821,-16.31005],[28.50588,-16.31171],[28.50538,-16.31172],[28.49995,-16.31346],[28.49781,-16.31763],[28.49744,-16.31905],[28.49603,-16.31862],[28.49375,-16.32187],[28.49238,-16.32211],[28.49183,-16.32336],[28.49124,-16.32404],[28.49017,-16.32684],[28.48992,-16.32663],[28.49016,-16.32533],[28.4888,-16.32265],[28.48783,-16.32365],[28.48725,-16.32392],[28.48699,-16.32445],[28.48647,-16.32492],[28.48653,-16.32533],[28.48685,-16.3253],[28.48687,-16.32499],[28.48597,-16.32373],[28.48125,-16.31898],[28.4805,-16.31853],[28.48046,-16.31814],[28.48084,-16.31784],[28.48073,-16.31689],[28.48036,-16.31676],[28.47993,-16.31695],[28.48026,-16.31726],[28.48044,-16.31689]],
     viaVuelta:[[[28.48063,-16.31789],[28.48114,-16.3182],[28.48717,-16.32482],[28.48969,-16.3274],[28.48989,-16.32742],[28.48992,-16.32663],[28.49072,-16.32288],[28.49186,-16.32312]]]
@@ -5226,9 +5226,9 @@ const TITSA_LINES = [
     id:"bus-056", numero:"056", nombre:"La Laguna — Llano del Moro — Barranco Grande",
     color:"#558B2F", tipo:"municipal", frecuencia:"30 min", precio:"1,45 €", precioDesde:true, minutos:21, minutosVuelta:19,
     servicio:{ desde:"06:00", hasta:"21:10" },
-    /* Nota 128: recorrido, terminales, minutos, tiempos y trazado del GTFS de TITSA (horario completo del 08-12-2026
+    /* Nota 128: recorrido, terminales, minutos, tiempos y trazado del GTFS de TITSA (horario completo del 16-12-2026
        al 21-12-2026; tools/gtfs_recorridos.py), no los del comentario de arriba: el 1, hacia Intercambiador Laguna, 26
-       paradas (193 de 193 viajes-dia); el -1, hacia Barranco Grande, 27 paradas (193 de 193 viajes-dia). */
+       paradas (83 de 83 viajes-dia); el -1, hacia Barranco Grande, 27 paradas (83 de 83 viajes-dia). */
     paradas:["2384","2362","1831","1832","1833","1834","1835","1836","1837","1838","1839","1840","2424","1842","2107","2106","2105","2104","2103","2102","2101","2100","2099","2098","2097","2096","2444","2625"],
     tiempos:[0,null,1,1,2,3,3,4,6,7,7,8,9,null,10,11,11,12,13,14,15,16,16,16,17,19,20,21],
     tiemposVuelta:[19,18,18,18,18,17,17,16,14,13,13,12,null,11,10,10,10,9,8,7,6,5,4,4,3,1,1,0],
@@ -5284,9 +5284,9 @@ const TITSA_LINES = [
     id:"bus-105", numero:"105", nombre:"Santa Cruz — La Laguna — Punta del Hidalgo",
     color:"#00796B", tipo:"norte", frecuencia:"30-45 min", precio:"1,45 €", precioDesde:true, minutos:54, minutosVuelta:53,
     servicio:{ desde:"05:35", hasta:"22:45" },
-    /* Nota 128: recorrido, terminales, minutos, tiempos y trazado del GTFS de TITSA (horario completo del 08-12-2026
+    /* Nota 128: recorrido, terminales, minutos, tiempos y trazado del GTFS de TITSA (horario completo del 16-12-2026
        al 21-12-2026; tools/gtfs_recorridos.py), no los del comentario de arriba: el 1, hacia Intercambiador Santa
-       Cruz, 45 paradas (153 de 153 viajes-dia); el -1, hacia Punta del Hidalgo, 42 paradas (126 de 126 viajes-dia). */
+       Cruz, 45 paradas (73 de 73 viajes-dia); el -1, hacia Punta del Hidalgo, 42 paradas (61 de 61 viajes-dia). */
     paradas:["1327","1326","1325","1324","2724","2394","2537","1323","1322","1321","1320","1319","1318","1317","1316","1315","1314","1313","1342","1343","1312","1311","1310","1309","1347","1308","1307","1306","1305","1304","1303","1302","1354","1355","1301","1300","1299","1357","1298","2396","2395","2346","2393","1372","1373","1374","1282","1281","1280","2521","9413","1279","9387","9386","9385","9181"],
     tiempos:[0,0,1,1,2,3,5,6,7,8,9,10,11,13,14,15,16,17,18,19,null,21,22,23,24,null,25,25,26,27,28,30,30,31,null,null,32,33,null,34,35,39,44,46,47,48,null,null,49,50,53,null,null,null,null,54],
     tiemposVuelta:[53,53,52,52,null,null,null,51,50,49,48,47,46,45,44,43,42,41,null,null,39,38,38,37,null,36,35,34,33,32,30,29,null,null,29,28,27,null,26,25,24,19,14,null,null,null,11,10,9,null,null,7,4,2,0,0],
@@ -5341,9 +5341,9 @@ const TITSA_LINES = [
     id:"bus-711N", numero:"711", nombre:"🦉 Santa Cruz — Aeropuerto Sur — Los Cristianos — Costa Adeje (Nocturna)",
     color:"#7c3aed", tipo:"nocturna", frecuencia:"30 min", precio:"1,45 €", precioDesde:true, minutos:78, minutosVuelta:79,
     servicio:{ desde:"22:00", hasta:"05:00" },
-    /* Nota 128: recorrido, terminales, minutos, tiempos y trazado del GTFS de TITSA (horario completo del 08-12-2026
+    /* Nota 128: recorrido, terminales, minutos, tiempos y trazado del GTFS de TITSA (horario completo del 16-12-2026
        al 21-12-2026; tools/gtfs_recorridos.py), no los del comentario de arriba: el 1, hacia Estación Costa Adeje, 39
-       paradas (84 de 126 viajes-dia); el -1, hacia Intercambiador Santa Cruz, 40 paradas (112 de 154 viajes-dia). */
+       paradas (36 de 54 viajes-dia); el -1, hacia Intercambiador Santa Cruz, 40 paradas (48 de 66 viajes-dia). */
     paradas:["2418","1747","1748","1151","2610","1115","7116","9413","1784","1782","2356","1104","1125","7199","7117","7118","7119","7120","7196","7195","7121","7122","7123","7124","7125","7126","7191","7190","7189","7127","7128","7187","7129","7130","7131","7184","7132","7133","7134","8188","8185","8326","7571","8326","8185","7136","7137","7138","7178","7177","7140","7175","7145","7146","7147","8032","8033","7944","7142"],
     tiempos:[0,3,5,6,9,9,10,null,null,null,null,null,null,null,11,13,16,19,null,null,21,22,25,28,29,30,null,null,null,31,33,null,35,37,38,null,39,41,45,47,49,52,53,null,null,59,63,64,null,null,70,null,73,74,74,76,null,77,78],
     tiemposVuelta:[79,null,null,null,null,null,null,78,75,74,72,70,70,69,68,66,null,null,64,61,59,59,55,null,null,null,52,51,50,49,null,47,45,43,null,42,40,40,34,null,null,null,28,27,24,22,null,null,18,16,10,8,7,5,4,null,2,1,0],
@@ -5425,9 +5425,9 @@ const TITSA_LINES = [
        mientras no haya el dato real. Un "desde" flojo es mejor que una
        cifra concreta y equivocada. */
     servicio:{ desde:"06:20", hasta:"21:20" },
-    /* Nota 128: recorrido, terminales, minutos, tiempos y trazado del GTFS de TITSA (horario completo del 08-12-2026
+    /* Nota 128: recorrido, terminales, minutos, tiempos y trazado del GTFS de TITSA (horario completo del 16-12-2026
        al 21-12-2026; tools/gtfs_recorridos.py), no los del comentario de arriba: circular, hacia Puerto de la Cruz, 42
-       paradas (348 de 357 viajes-dia). */
+       paradas (150 de 154 viajes-dia). */
     paradas:["5090","4097","4096","4101","4094","4093","4092","4091","4089","4088","4087","4086","4110","4084","4083","4113","4081","4080","4079","4078","4118","4119","4078","4079","4080","4081","4082","4083","4084","4085","4086","4087","4088","4089","4091","4092","4093","4094","4095","4096","4097","5090"],
     tiempos:[0,2,3,4,5,6,7,8,10,11,13,14,15,16,18,20,21,22,22,22,23,25,27,27,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,45],
     terminales:["5090","5090"],
@@ -5516,13 +5516,13 @@ const TITSA_LINES = [
      en el mapa. Es el pueblo, no el anden exacto de la terminal. */
   {
     id:"bus-345", numero:"345", nombre:"Puerto de la Cruz — La Orotava — Aguamansa",
-    color:"#2E7D32", tipo:"norte", frecuencia:"50-60 min", precio:"1,45 €", precioDesde:true, minutos:43, minutosVuelta:45,
+    color:"#2E7D32", tipo:"norte", frecuencia:"50-60 min", precio:"1,45 €", precioDesde:true, minutos:42, minutosVuelta:45,
     servicio:{ desde:"06:00", hasta:"21:30" },
-    /* Nota 128: recorrido, terminales, minutos, tiempos y trazado del GTFS de TITSA (horario completo del 08-12-2026
+    /* Nota 128: recorrido, terminales, minutos, tiempos y trazado del GTFS de TITSA (horario completo del 16-12-2026
        al 21-12-2026; tools/gtfs_recorridos.py), no los del comentario de arriba: el 1, hacia Puerto de la Cruz, 46
-       paradas (138 de 242 viajes-dia); el -1, hacia La Caldera, 45 paradas (132 de 233 viajes-dia). */
+       paradas (56 de 104 viajes-dia); el -1, hacia La Caldera, 45 paradas (55 de 100 viajes-dia). */
     paradas:["4253","4252","4251","4256","4250","4249","4248","4247","5211","4246","4245","4244","4243","4242","4241","4240","4239","4238","4237","4236","4235","4234","4233","4232","4231","4230","4935","4229","4228","4278","4227","4226","4225","4053","5169","4052","4009","4974","4051","4146","4048","4046","4150","4151","4045","4044","4043","4042","5090"],
-    tiempos:[0,2,3,4,null,4,4,4,4,5,5,6,7,8,8,9,10,11,12,13,13,14,15,16,17,18,19,19,20,20,21,22,23,24,25,null,27,31,32,34,35,36,37,38,null,39,40,41,43],
+    tiempos:[0,2,3,4,null,4,4,4,4,5,5,6,7,8,8,9,10,11,12,13,13,14,15,16,17,18,18,18,19,19,20,21,22,23,24,null,26,30,31,33,34,35,36,37,null,38,39,40,42],
     tiemposVuelta:[45,42,41,null,41,40,40,40,40,39,38,37,36,36,35,35,34,33,32,32,31,30,29,28,27,26,25,24,23,22,21,21,20,19,null,18,14,13,12,10,9,8,null,null,7,5,4,2,0],
     terminales:["4253","5090"],
     /* Nota 127: donde no pasa, del GTFS de TITSA (lo explica la cabecera de este fichero). */
@@ -5544,9 +5544,9 @@ const TITSA_LINES = [
     id:"bus-351", numero:"351", nombre:"Puerto de la Cruz — La Orotava (directo)",
     color:"#388E3C", tipo:"norte", frecuencia:"30 min", precio:"1,45 €", precioDesde:true, minutos:13, minutosVuelta:13,
     servicio:{ desde:"06:15", hasta:"21:45" },
-    /* Nota 128: recorrido, terminales, minutos, tiempos y trazado del GTFS de TITSA (horario completo del 08-12-2026
+    /* Nota 128: recorrido, terminales, minutos, tiempos y trazado del GTFS de TITSA (horario completo del 16-12-2026
        al 21-12-2026; tools/gtfs_recorridos.py), no los del comentario de arriba: el 1, hacia Estación la Orotava, 11
-       paradas (344 de 344 viajes-dia); el -1, hacia Puerto de la Cruz, 12 paradas (344 de 344 viajes-dia). */
+       paradas (150 de 150 viajes-dia); el -1, hacia Puerto de la Cruz, 12 paradas (150 de 150 viajes-dia). */
     paradas:["5090","4042","4043","4044","4045","4151","4150","4046","4048","4146","4051","4974","4009"],
     tiempos:[0,2,3,4,6,null,null,7,8,9,11,12,13],
     tiemposVuelta:[13,10,9,8,null,7,6,5,4,3,1,1,0],
@@ -5566,9 +5566,9 @@ const TITSA_LINES = [
     id:"bus-353", numero:"353", nombre:"Puerto de la Cruz — Los Realejos — La Orotava (circuito del valle)",
     color:"#43A047", tipo:"norte", frecuencia:"25-35 min", precio:"1,45 €", precioDesde:true, minutos:60,
     servicio:{ desde:"05:40", hasta:"21:40" },
-    /* Nota 128: recorrido, terminales, minutos, tiempos y trazado del GTFS de TITSA (horario completo del 08-12-2026
+    /* Nota 128: recorrido, terminales, minutos, tiempos y trazado del GTFS de TITSA (horario completo del 16-12-2026
        al 21-12-2026; tools/gtfs_recorridos.py), no los del comentario de arriba: circular, hacia Puerto de la Cruz, 65
-       paradas (605 de 617 viajes-dia). */
+       paradas (268 de 278 viajes-dia). */
     paradas:["5090","4097","4177","4172","4171","4170","4169","4168","4167","4166","4165","4164","4163","4162","4161","4160","4190","4191","4119","4120","4121","5248","4122","4074","4073","4072","2737","5069","5227","4128","4129","4066","4131","4132","4133","4134","4136","4060","4059","4138","4057","4056","4141","5188","4142","4053","5169","4009","4974","5056","5057","5172","4884","4194","5024","5022","5026","4091","4092","4093","4094","4095","4096","4097","5090"],
     tiempos:[0,3,4,5,6,6,7,7,8,9,10,11,11,12,13,14,15,16,17,18,19,20,21,21,22,23,23,24,24,25,26,27,28,29,30,30,31,32,33,34,34,35,36,36,37,38,39,40,41,43,44,44,45,47,48,49,50,51,51,52,53,54,55,55,60],
     terminales:["5090","5090"],
@@ -5592,9 +5592,9 @@ const TITSA_LINES = [
     id:"bus-460", numero:"460", nombre:"Icod de los Vinos — Santiago del Teide — Guía de Isora — Costa Adeje",
     color:"#00695C", tipo:"norte", frecuencia:"90-120 min", precio:"1,45 €", precioDesde:true, minutos:108, minutosVuelta:94,
     servicio:{ desde:"06:15", hasta:"20:15" },
-    /* Nota 128: recorrido, terminales, minutos, tiempos y trazado del GTFS de TITSA (horario completo del 08-12-2026
+    /* Nota 128: recorrido, terminales, minutos, tiempos y trazado del GTFS de TITSA (horario completo del 16-12-2026
        al 21-12-2026; tools/gtfs_recorridos.py), no los del comentario de arriba: el 1, hacia Estación Icod, 64 paradas
-       (115 de 118 viajes-dia); el -1, hacia Estación Costa Adeje, 63 paradas (112 de 112 viajes-dia). */
+       (50 de 53 viajes-dia); el -1, hacia Estación Costa Adeje, 63 paradas (48 de 48 viajes-dia). */
     paradas:["7142","7151","8175","7450","7451","7516","7463","8174","7514","7513","7507","8357","7471","7472","7473","7474","7475","7494","7477","7478","7954","7479","7480","7481","7482","7483","7484","7485","4682","4681","4680","4679","4678","4677","4675","4674","4673","4693","4694","4672","4671","4670","4669","4668","4667","4666","4665","4664","4663","4662","4704","4661","4660","4659","4658","4657","4656","4655","4654","4712","4653","4652","4651","4650","4649","4648","4647","4646","4645","4644","4643","4432","4358"],
     tiempos:[0,1,2,6,8,12,13,null,null,null,null,25,27,28,29,30,32,33,33,34,null,34,37,37,39,40,41,47,49,51,55,60,61,64,65,65,66,66,71,null,null,73,75,77,78,81,82,83,85,86,87,null,87,89,89,90,91,93,94,95,null,96,97,98,100,101,102,102,103,104,106,108,108],
     tiemposVuelta:[94,92,null,null,null,null,null,92,89,86,81,71,68,67,66,65,63,61,61,null,60,60,58,57,54,53,52,46,45,45,43,40,39,37,36,35,34,null,null,34,29,27,26,25,25,22,21,21,20,19,null,17,17,15,14,14,14,13,12,null,11,10,10,9,8,7,6,5,5,4,2,0,0],
@@ -5631,9 +5631,9 @@ const TITSA_LINES = [
     id:"bus-447", numero:"447", nombre:"Los Cristianos — Costa Adeje — Adeje (Las Torres)",
     color:"#EF6C00", tipo:"sur", frecuencia:"20-40 min", precio:"1,45 €", precioDesde:true, minutos:49, minutosVuelta:44,
     servicio:{ desde:"05:40", hasta:"22:25" },
-    /* Nota 128: recorrido, terminales, minutos, tiempos y trazado del GTFS de TITSA (horario completo del 08-12-2026
+    /* Nota 128: recorrido, terminales, minutos, tiempos y trazado del GTFS de TITSA (horario completo del 16-12-2026
        al 21-12-2026; tools/gtfs_recorridos.py), no los del comentario de arriba: el 1, hacia Los Cristianos, 28
-       paradas (378 de 378 viajes-dia); el -1, hacia Adeje (las Torres), 24 paradas (383 de 406 viajes-dia). */
+       paradas (164 de 164 viajes-dia); el -1, hacia Adeje (las Torres), 24 paradas (166 de 176 viajes-dia). */
     paradas:["8190","7508","7461","7510","7524","8030","7457","7460","7459","8030","8040","7457","8089","7456","7452","7453","7454","7455","7513","7514","7454","7453","7451","7450","7722","7449","8174","8175","7151","7142","7944","8033","8032","7147","7146","7145","7175","7140"],
     tiempos:[0,1,2,4,5,5,7,null,10,10,13,null,null,null,14,15,16,17,22,25,null,null,null,null,27,29,31,null,33,35,38,39,null,41,42,44,46,49],
     tiemposVuelta:[44,null,41,null,null,null,null,40,39,null,null,36,34,32,31,null,null,30,null,null,29,28,25,23,20,18,null,16,14,11,10,null,9,6,4,2,null,0],
@@ -5664,9 +5664,9 @@ const TITSA_LINES = [
     id:"bus-448", numero:"448", nombre:"Adeje (Las Torres) — La Caleta",
     color:"#F57C00", tipo:"sur", frecuencia:"45-60 min", precio:"1,45 €", precioDesde:true, minutos:15, minutosVuelta:15,
     servicio:{ desde:"06:40", hasta:"21:30" },
-    /* Nota 128: recorrido, terminales, minutos, tiempos y trazado del GTFS de TITSA (horario completo del 08-12-2026
+    /* Nota 128: recorrido, terminales, minutos, tiempos y trazado del GTFS de TITSA (horario completo del 16-12-2026
        al 21-12-2026; tools/gtfs_recorridos.py), no los del comentario de arriba: el 1, hacia Los Acantilados, 19
-       paradas (84 de 84 viajes-dia); el -1, hacia Adeje - City Center, 17 paradas (84 de 84 viajes-dia). */
+       paradas (70 de 70 viajes-dia); el -1, hacia Adeje - City Center, 17 paradas (70 de 70 viajes-dia). */
     paradas:["7454","7455","7453","7452","7456","8089","7459","7460","8040","8436","8030","7524","7510","8431","7516","8014","8426","8013","8018","8012","8214","8213","7160","7159","8433","8434"],
     tiempos:[0,0,null,1,1,2,3,3,null,null,null,null,null,4,5,6,8,9,10,null,11,12,13,14,14,15],
     tiemposVuelta:[15,null,14,14,null,null,null,null,14,13,12,12,12,10,9,8,7,6,null,5,3,2,null,null,null,0],
@@ -5712,9 +5712,9 @@ const TITSA_LINES = [
     id:"bus-450", numero:"450", nombre:"Costa Adeje — Los Cristianos — San Isidro",
     color:"#FB8C00", tipo:"sur", frecuencia:"60 min", precio:"1,45 €", precioDesde:true, minutos:46, minutosVuelta:45,
     servicio:{ desde:"05:35", hasta:"21:55" },
-    /* Nota 128: recorrido, terminales, minutos, tiempos y trazado del GTFS de TITSA (horario completo del 08-12-2026
+    /* Nota 128: recorrido, terminales, minutos, tiempos y trazado del GTFS de TITSA (horario completo del 16-12-2026
        al 21-12-2026; tools/gtfs_recorridos.py), no los del comentario de arriba: el 1, hacia Estación Costa Adeje, 17
-       paradas (439 de 536 viajes-dia); el -1, hacia El Risco, 18 paradas (578 de 578 viajes-dia). */
+       paradas (189 de 231 viajes-dia); el -1, hacia El Risco, 18 paradas (251 de 251 viajes-dia). */
     paradas:["7790","7789","7264","7265","7352","7134","8188","7135","7180","7136","7137","7138","7178","7177","7140","7175","7145","7146","7147","8032","8033","7944","7142"],
     tiempos:[0,1,4,7,null,11,14,16,null,19,23,25,null,null,33,null,37,39,41,44,null,45,46],
     tiemposVuelta:[45,44,41,39,37,35,null,null,32,30,null,null,25,22,14,11,9,6,5,null,3,1,0],
@@ -5789,9 +5789,9 @@ const TITSA_LINES = [
     id:"bus-010", numero:"010", nombre:"Santa Cruz — Caletillas — San Isidro — Aeropuerto Sur",
     color:"#006064", tipo:"aeropuerto", frecuencia:"30-45 min", precio:"1,45 €", precioDesde:true, minutos:54, minutosVuelta:51,
     servicio:{ desde:"05:10", hasta:"23:05" },
-    /* Nota 128: recorrido, terminales, minutos, tiempos y trazado del GTFS de TITSA (horario completo del 08-12-2026
+    /* Nota 128: recorrido, terminales, minutos, tiempos y trazado del GTFS de TITSA (horario completo del 16-12-2026
        al 21-12-2026; tools/gtfs_recorridos.py), no los del comentario de arriba: el 1, hacia Aeropuerto Tenerife Sur,
-       6 paradas (393 de 393 viajes-dia); el -1, hacia Intercambiador Santa Cruz, 5 paradas (374 de 388 viajes-dia). */
+       6 paradas (171 de 171 viajes-dia); el -1, hacia Intercambiador Santa Cruz, 5 paradas (163 de 169 viajes-dia). */
     paradas:["9181","9413","7118","7134","8185","8326","7571"],
     tiempos:[0,null,13,49,52,53,54],
     tiemposVuelta:[51,49,37,6,null,null,0],
@@ -5823,13 +5823,13 @@ const TITSA_LINES = [
   {
     id:"bus-011", numero:"011", nombre:"La Laguna — Guamasa — Tacoronte (El Calvario) — El Sauzal",
     /* La linea sigue hasta La Matanza, pero de La Matanza no hay coordenada. */
-    color:"#558B2F", tipo:"norte", frecuencia:"60-90 min", precio:"1,45 €", precioDesde:true, minutos:36, minutosVuelta:37,
+    color:"#558B2F", tipo:"norte", frecuencia:"60-90 min", precio:"1,45 €", precioDesde:true, minutos:35, minutosVuelta:37,
     servicio:{ desde:"06:30", hasta:"20:15" },
-    /* Nota 128: recorrido, terminales, minutos, tiempos y trazado del GTFS de TITSA (horario completo del 08-12-2026
+    /* Nota 128: recorrido, terminales, minutos, tiempos y trazado del GTFS de TITSA (horario completo del 16-12-2026
        al 21-12-2026; tools/gtfs_recorridos.py), no los del comentario de arriba: el 1, hacia La Matanza, 42 paradas
-       (90 de 130 viajes-dia); el -1, hacia Intercambiador Laguna, 40 paradas (99 de 139 viajes-dia). */
+       (40 de 56 viajes-dia); el -1, hacia Intercambiador Laguna, 40 paradas (44 de 60 viajes-dia). */
     paradas:["2625","2549","1723","1183","2692","2582","2409","1290","1184","1185","2169","1186","2585","2586","1187","1188","1189","1190","1191","1192","1193","1194","1195","1196","1197","2421","2422","2423","1199","1233","1232","1231","1230","1200","1201","1202","1203","1204","1205","1206","1207","1208","1209","2401","1219","1211","1212","1213","1214","1215","2676","5046","5045"],
-    tiempos:[0,1,1,3,null,null,null,null,4,5,null,6,7,null,7,8,9,10,11,12,13,14,14,15,16,17,18,19,20,null,null,null,null,20,21,22,22,23,23,24,25,26,27,28,null,29,30,31,32,33,34,35,36],
+    tiempos:[0,1,1,3,null,null,null,null,4,5,null,6,7,null,7,8,9,10,11,12,13,14,14,15,16,17,18,19,20,null,null,null,null,20,21,22,22,23,23,24,25,26,27,28,null,29,30,31,31,32,33,34,35],
     tiemposVuelta:[37,null,null,null,36,35,33,31,30,null,29,28,null,28,28,28,27,26,25,24,23,22,21,null,null,null,null,null,null,20,19,18,17,16,15,14,14,13,12,10,9,8,7,null,6,5,3,null,2,2,1,0,0],
     terminales:["2625","5045"],
     /* Nota 127: donde no pasa, del GTFS de TITSA (lo explica la cabecera de este fichero). */
@@ -5854,14 +5854,14 @@ const TITSA_LINES = [
   },
   {
     id:"bus-012", numero:"012", nombre:"La Laguna — Los Rodeos — Tacoronte — El Sauzal",
-    color:"#689F38", tipo:"norte", frecuencia:"60-90 min", precio:"1,45 €", precioDesde:true, minutos:35, minutosVuelta:30,
+    color:"#689F38", tipo:"norte", frecuencia:"60-90 min", precio:"1,45 €", precioDesde:true, minutos:37, minutosVuelta:30,
     servicio:{ desde:"06:15", hasta:"20:45" },
-    /* Nota 128: recorrido, terminales, minutos, tiempos y trazado del GTFS de TITSA (horario completo del 08-12-2026
-       al 21-12-2026; tools/gtfs_recorridos.py), no los del comentario de arriba: el 1, hacia Intercambiador Laguna, 38
-       paradas (112 de 220 viajes-dia); el -1, hacia Los Perales, 40 paradas (117 de 229 viajes-dia). */
-    paradas:["1215","1214","1213","1212","1211","1219","2401","1258","1257","1256","1255","1254","1253","1252","1251","1250","1249","1949","1248","1247","1271","1272","1273","1246","1245","1244","1233","1195","1194","1193","1192","2373","2372","2370","2378","2368","1191","1190","1189","1188","1187","2585","1186","2169","1185","1184","1290","2409","2582","2692","1183","1723","2549","2625"],
-    tiempos:[0,0,null,1,3,4,null,5,6,7,7,8,9,10,10,11,13,null,15,15,16,17,18,null,null,null,18,19,20,21,22,24,24,25,26,26,null,null,null,null,null,null,27,28,null,29,30,32,33,34,null,null,null,35],
-    tiemposVuelta:[30,30,29,29,28,null,27,26,25,25,25,24,24,23,23,22,20,19,18,17,null,null,null,16,16,15,14,14,13,12,11,null,null,null,null,null,10,9,8,7,7,7,6,null,5,4,null,null,null,null,3,1,1,0],
+    /* Nota 128: recorrido, terminales, minutos, tiempos y trazado del GTFS de TITSA (horario completo del 16-12-2026
+       al 21-12-2026; tools/gtfs_recorridos.py), no los del comentario de arriba: el 1, hacia Intercambiador Laguna, 44
+       paradas (48 de 96 viajes-dia); el -1, hacia Los Perales, 40 paradas (52 de 100 viajes-dia). */
+    paradas:["1215","1214","1213","1212","1211","1219","2401","1258","1257","1256","1255","1254","1253","1252","1251","1250","1249","1949","1248","1247","1271","1272","1273","1246","1245","1244","1233","1195","1194","1193","1192","2373","2372","2370","2378","2368","1191","1190","1189","1188","1187","2586","2585","1186","2169","1185","1184","1290","2409","2582","2692","1183","1723","2549","2625"],
+    tiempos:[0,0,null,1,3,4,null,5,6,7,7,8,9,10,10,11,13,null,15,15,16,17,18,null,null,null,18,19,20,21,22,24,24,25,26,26,26.4,27.4,28.4,29.4,29.4,29.4,null,29.4,30.4,null,31.4,32.4,34.4,35.4,36.4,null,null,null,37.4],
+    tiemposVuelta:[30,30,29,29,28,null,27,26,25,25,25,24,24,23,23,22,20,19,18,17,null,null,null,16,16,15,14,14,13,12,11,null,null,null,null,null,10,9,8,7,7,null,7,6,null,5,4,null,null,null,null,3,1,1,0],
     terminales:["1215","2625"],
     /* Nota 127: donde no pasa, del GTFS de TITSA (lo explica la cabecera de este fichero). */
     noPasa:[
@@ -5869,20 +5869,21 @@ const TITSA_LINES = [
       { sentido:1, desde:6, hasta:6, claves:["2401","2401"] },
       { sentido:1, desde:17, hasta:17, claves:["1949","1949"] },
       { sentido:1, desde:23, hasta:25, claves:["1246","1244"] },
-      { sentido:1, desde:36, hasta:41, claves:["1191","2585"] },
-      { sentido:1, desde:44, hasta:44, claves:["1185","1185"] },
-      { sentido:1, desde:50, hasta:52, claves:["1183","2549"] },
-      { sentido:-1, desde:49, hasta:46, claves:["2692","1290"] },
-      { sentido:-1, desde:43, hasta:43, claves:["2169","2169"] },
+      { sentido:1, desde:42, hasta:42, claves:["2585","2585"] },
+      { sentido:1, desde:45, hasta:45, claves:["1185","1185"] },
+      { sentido:1, desde:51, hasta:53, claves:["1183","2549"] },
+      { sentido:-1, desde:50, hasta:47, claves:["2692","1290"] },
+      { sentido:-1, desde:44, hasta:44, claves:["2169","2169"] },
+      { sentido:-1, desde:41, hasta:41, claves:["2586","2586"] },
       { sentido:-1, desde:35, hasta:31, claves:["2368","2373"] },
       { sentido:-1, desde:22, hasta:20, claves:["1273","1271"] },
       { sentido:-1, desde:5, hasta:5, claves:["1219","1219"] },
     ],
-    /* Trazado real de la carretera (nota 128): la forma 8 del GTFS de TITSA y, donde la vuelta va por otro sitio, la 5
-       (viaVuelta: 5 tramos, 29 puntos), con Douglas-Peucker a 12 m: 111 puntos de 930, 17.7 km; las paradas, a 9 m y 8
-       m de media. */
-    via:[[28.46795,-16.44343],[28.46981,-16.44186],[28.47,-16.44099],[28.47109,-16.44042],[28.47149,-16.44091],[28.4716,-16.44032],[28.47205,-16.44009],[28.47275,-16.43908],[28.47349,-16.43871],[28.47404,-16.4381],[28.47674,-16.43859],[28.47787,-16.43855],[28.4784,-16.43822],[28.47928,-16.43705],[28.4799,-16.43479],[28.47962,-16.43269],[28.48028,-16.43189],[28.48016,-16.43159],[28.4789,-16.43189],[28.47709,-16.43345],[28.47666,-16.43453],[28.47517,-16.43495],[28.47481,-16.43527],[28.47468,-16.43502],[28.47569,-16.43385],[28.47565,-16.43355],[28.47461,-16.43372],[28.47356,-16.4333],[28.47284,-16.43326],[28.47129,-16.43327],[28.47055,-16.4336],[28.47041,-16.43342],[28.47081,-16.43307],[28.47155,-16.43286],[28.47343,-16.43012],[28.47331,-16.42919],[28.4739,-16.42656],[28.47342,-16.42551],[28.47285,-16.4227],[28.47488,-16.41917],[28.47484,-16.41874],[28.47512,-16.41872],[28.47535,-16.41831],[28.47636,-16.4156],[28.47707,-16.4148],[28.47736,-16.41296],[28.4773,-16.41128],[28.47814,-16.41049],[28.47829,-16.41012],[28.47799,-16.40884],[28.47831,-16.40794],[28.4782,-16.40667],[28.47845,-16.40563],[28.47835,-16.40481],[28.47868,-16.40366],[28.48,-16.40252],[28.48234,-16.39637],[28.48433,-16.39339],[28.48514,-16.39175],[28.48691,-16.38938],[28.48726,-16.38725],[28.48782,-16.38574],[28.48772,-16.38468],[28.48823,-16.38249],[28.48907,-16.38122],[28.4893,-16.3803],[28.49074,-16.37721],[28.49127,-16.37479],[28.49205,-16.37383],[28.49191,-16.37355],[28.49157,-16.37347],[28.49006,-16.37334],[28.49015,-16.37259],[28.49056,-16.37174],[28.4902,-16.36821],[28.49076,-16.36232],[28.48971,-16.35361],[28.48948,-16.35295],[28.48956,-16.35247],[28.48906,-16.34969],[28.4886,-16.34882],[28.4887,-16.34865],[28.48987,-16.3484],[28.49003,-16.34845],[28.49008,-16.34877],[28.48952,-16.34697],[28.48946,-16.34608],[28.48972,-16.33888],[28.49009,-16.33812],[28.48978,-16.33734],[28.49011,-16.33145],[28.48992,-16.32663],[28.49017,-16.32538],[28.48875,-16.32263],[28.48828,-16.32328],[28.48728,-16.32389],[28.487,-16.32441],[28.48661,-16.32471],[28.48642,-16.32504],[28.48654,-16.32536],[28.48677,-16.32536],[28.48692,-16.32512],[28.48643,-16.3242],[28.48125,-16.31898],[28.48052,-16.31856],[28.48049,-16.31808],[28.48084,-16.31783],[28.48073,-16.31689],[28.47997,-16.31697],[28.48022,-16.31722],[28.48044,-16.31689]],
-    viaVuelta:[[[28.48044,-16.31689],[28.48027,-16.31755],[28.48112,-16.31816],[28.4902,-16.32792]],[[28.49014,-16.34882],[28.48962,-16.35027],[28.48968,-16.35113],[28.48961,-16.35066],[28.48961,-16.35086],[28.48971,-16.3517],[28.49076,-16.35543],[28.4911,-16.35821],[28.49139,-16.36333],[28.49234,-16.36686],[28.49229,-16.37042],[28.49174,-16.37172],[28.49224,-16.37326],[28.49205,-16.374]],[[28.47934,-16.40302],[28.47888,-16.40405],[28.47838,-16.40467]],[[28.47735,-16.41228],[28.47836,-16.41287],[28.4774,-16.41508],[28.47714,-16.41536],[28.47678,-16.41528]],[[28.4802,-16.43223],[28.4806,-16.43287],[28.4794,-16.43681]]]
+    /* Trazado real de la carretera (nota 128): la forma 6 del GTFS de TITSA y, donde la vuelta va por otro sitio, la 5
+       (viaVuelta: 4 tramos, 15 puntos), con Douglas-Peucker a 12 m: 109 puntos de 911, 17.3 km; las paradas, a 20 m y
+       9 m de media. */
+    via:[[28.46795,-16.44343],[28.46981,-16.44186],[28.47,-16.44099],[28.47109,-16.44042],[28.47149,-16.44091],[28.4716,-16.44032],[28.47205,-16.44009],[28.47275,-16.43908],[28.47349,-16.43871],[28.47404,-16.4381],[28.47674,-16.43859],[28.47787,-16.43855],[28.4784,-16.43822],[28.47928,-16.43705],[28.4799,-16.43479],[28.47962,-16.43269],[28.48028,-16.43189],[28.48016,-16.43159],[28.4789,-16.43189],[28.47709,-16.43345],[28.47666,-16.43453],[28.47517,-16.43495],[28.47481,-16.43527],[28.47468,-16.43502],[28.47569,-16.43385],[28.47565,-16.43355],[28.47461,-16.43372],[28.47356,-16.4333],[28.47284,-16.43326],[28.47129,-16.43327],[28.47055,-16.4336],[28.47041,-16.43342],[28.47081,-16.43307],[28.47155,-16.43286],[28.47343,-16.43012],[28.47331,-16.42919],[28.4739,-16.42656],[28.47342,-16.42551],[28.47285,-16.4227],[28.47488,-16.41917],[28.47484,-16.41874],[28.47512,-16.41872],[28.47535,-16.41831],[28.47636,-16.4156],[28.47707,-16.4148],[28.47736,-16.41296],[28.4773,-16.41128],[28.47814,-16.41049],[28.47829,-16.41012],[28.47799,-16.40884],[28.47831,-16.40794],[28.4782,-16.40667],[28.47845,-16.40563],[28.47835,-16.40481],[28.47868,-16.40366],[28.48,-16.40252],[28.48234,-16.39637],[28.48433,-16.39339],[28.48514,-16.39175],[28.48693,-16.38932],[28.48726,-16.38725],[28.48782,-16.38574],[28.48772,-16.38468],[28.48819,-16.38264],[28.4891,-16.38114],[28.4893,-16.3803],[28.49074,-16.37721],[28.49125,-16.37485],[28.49196,-16.3741],[28.49195,-16.37349],[28.49216,-16.37313],[28.49174,-16.37154],[28.49226,-16.37055],[28.49226,-16.37019],[28.492,-16.36985],[28.49229,-16.3694],[28.49231,-16.36723],[28.4914,-16.36346],[28.49109,-16.35821],[28.49078,-16.35594],[28.48989,-16.35257],[28.48953,-16.35029],[28.49,-16.34863],[28.48952,-16.34697],[28.48946,-16.34608],[28.48972,-16.33888],[28.49009,-16.33812],[28.48978,-16.33734],[28.49011,-16.33145],[28.48992,-16.32663],[28.49017,-16.32538],[28.48875,-16.32263],[28.48828,-16.32328],[28.48728,-16.32389],[28.487,-16.32441],[28.48661,-16.32471],[28.48642,-16.32504],[28.48654,-16.32536],[28.48677,-16.32536],[28.48692,-16.32512],[28.48643,-16.3242],[28.48125,-16.31898],[28.48052,-16.31856],[28.48049,-16.31808],[28.48084,-16.31783],[28.48073,-16.31689],[28.47997,-16.31697],[28.48022,-16.31722],[28.48044,-16.31689]],
+    viaVuelta:[[[28.48044,-16.31689],[28.48027,-16.31755],[28.48112,-16.31816],[28.4902,-16.32792]],[[28.47934,-16.40302],[28.47888,-16.40405],[28.47838,-16.40467]],[[28.47735,-16.41228],[28.47836,-16.41287],[28.4774,-16.41508],[28.47714,-16.41536],[28.47678,-16.41528]],[[28.4802,-16.43223],[28.4806,-16.43287],[28.4794,-16.43681]]]
   },
   {
     id:"bus-021", numero:"021", nombre:"Tacoronte — Santa Catalina — Mesa del Mar",
@@ -5929,9 +5930,9 @@ const TITSA_LINES = [
     id:"bus-026", numero:"026", nombre:"Santa Cruz — Barrio La Salud — Finca España — La Verdellada — La Laguna",
     color:"#00838F", tipo:"norte", frecuencia:"20-30 min", precio:"1,45 €", precioDesde:true, minutos:55, minutosVuelta:41,
     servicio:{ desde:"06:00", hasta:"21:50" },
-    /* Nota 128: recorrido, terminales, minutos, tiempos y trazado del GTFS de TITSA (horario completo del 08-12-2026
+    /* Nota 128: recorrido, terminales, minutos, tiempos y trazado del GTFS de TITSA (horario completo del 16-12-2026
        al 21-12-2026; tools/gtfs_recorridos.py), no los del comentario de arriba: el 1, hacia Intercambiador Laguna, 37
-       paradas (471 de 471 viajes-dia); el -1, hacia Intercambiador Santa Cruz, 33 paradas (477 de 477 viajes-dia). */
+       paradas (204 de 204 viajes-dia); el -1, hacia Intercambiador Santa Cruz, 33 paradas (207 de 207 viajes-dia). */
     paradas:["9181","9419","9420","9486","9423","9424","9425","9450","9213","9296","9295","9294","2357","2385","9394","9395","9201","9396","2400","1875","1876","2671","1877","2339","1854","9198","1884","1883","2337","1882","1881","1880","1879","2335","1855","2340","2334","2333","2332","2738","2721","2331","2330","2638","2345","2329","1740","1698","2613","1700","1697","2327","2535","1369","1370","1700","2830"],
     tiempos:[0,3,4,7,9,10,12,null,null,null,null,null,14,15,17,18,18,20,21,21,23,24,24,26,27,null,null,null,null,null,null,null,null,null,28,29,null,31,32,34,null,36,36,37,39,null,40,41,41,43,null,null,44,50,53,null,55],
     tiemposVuelta:[null,null,null,null,null,null,null,41,39,36,34,33,32,30,30,27,null,null,null,null,null,null,null,null,null,26,25,24,23,22,22,21,21,20,19,null,17,16,15,null,14,13,12,11,null,9,8,null,null,null,7,4,3,null,null,2,0],
@@ -5967,13 +5968,13 @@ const TITSA_LINES = [
        Su parada mas alejada de esta polilinea queda a 14 m.
        Titulo corregido: el anterior no sirve Los Majuelos. */
     id:"bus-055", numero:"055", nombre:"La Laguna — Geneto — El Sobradillo — Barranco Grande (circular)",
-    color:"#546E7A", tipo:"municipal", frecuencia:"20-30 min", precio:"1,45 €", precioDesde:true, minutos:41,
+    color:"#546E7A", tipo:"municipal", frecuencia:"20-30 min", precio:"1,45 €", precioDesde:true, minutos:40,
     servicio:{ desde:"05:40", hasta:"21:10" },
-    /* Nota 128: recorrido, terminales, minutos, tiempos y trazado del GTFS de TITSA (horario completo del 08-12-2026
+    /* Nota 128: recorrido, terminales, minutos, tiempos y trazado del GTFS de TITSA (horario completo del 16-12-2026
        al 21-12-2026; tools/gtfs_recorridos.py), no los del comentario de arriba: circular, hacia Intercambiador
-       Laguna, 55 paradas (471 de 480 viajes-dia). */
+       Laguna, 55 paradas (204 de 208 viajes-dia). */
     paradas:["2625","2123","2124","2125","2126","2127","2128","2129","2130","2131","2132","2133","2134","2135","2136","2137","1836","1448","1449","1450","1451","2509","2555","2509","2495","2496","2497","2498","1833","1832","1831","2362","2384","1831","1832","1833","1834","1835","1836","2137","2136","2135","2134","2133","2132","2144","2130","2129","2147","2127","2126","2125","2124","2123","2625"],
-    tiempos:[0,1,1,1,2,2,3,4,5,5,6,7,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,22,22,22,22,23,27,27,28,29,29,30,31,32,33,34,34,34,35,36,37,38,39,40,40,40,40,41],
+    tiempos:[0,1,1,1,2,2,3,4,5,5,6,7,7,8,9,9,10,11,12,13,14,15,16,17,18,19,20,21,21,21,21,21,22,26,26,27,28,28,29,30,31,32,33,33,33,34,35,36,37,38,39,39,39,39,40],
     terminales:["2625","2625"],
     /* Trazado real de la carretera (nota 128): la forma 2099 del GTFS de TITSA, con Douglas-Peucker a 12 m: 116 puntos
        de 775, 17.0 km; las paradas, a 4 m de media. */
@@ -6019,9 +6020,9 @@ const TITSA_LINES = [
     /* El recorrido pasa por el Puertito de Güímar, que no tiene coordenada. */
     color:"#EF6C00", tipo:"sur", frecuencia:"30-45 min", precio:"1,45 €", precioDesde:true, minutos:54, minutosVuelta:51,
     servicio:{ desde:"05:40", hasta:"22:15" },
-    /* Nota 128: recorrido, terminales, minutos, tiempos y trazado del GTFS de TITSA (horario completo del 08-12-2026
-       al 21-12-2026; tools/gtfs_recorridos.py), no los del comentario de arriba: el 1, hacia Güímar, 27 paradas (394
-       de 467 viajes-dia); el -1, hacia Intercambiador Santa Cruz, 26 paradas (431 de 485 viajes-dia). */
+    /* Nota 128: recorrido, terminales, minutos, tiempos y trazado del GTFS de TITSA (horario completo del 16-12-2026
+       al 21-12-2026; tools/gtfs_recorridos.py), no los del comentario de arriba: el 1, hacia Güímar, 27 paradas (170
+       de 202 viajes-dia); el -1, hacia Intercambiador Santa Cruz, 26 paradas (186 de 210 viajes-dia). */
     paradas:["9181","9413","7118","7710","8028","8031","7029","8031","8028","7710","7120","7196","7195","7121","7082","7083","7084","8439","7086","8007","7086","8439","7084","7083","7082","7384","7080","7093","7078","7077","7076","7075","7756","7760","7757","2247"],
     tiempos:[0,null,23,27,28,28,29,null,29,30,35,null,null,38,41,42,43,44,45,46,null,null,46,47,48,49,49,51,null,null,52,52,53,null,53,54],
     tiemposVuelta:[51,50,28,null,23,null,23,22,22,null,null,22,17,15,null,12,11,null,null,10,10,9,7,7,5,5,null,null,3,3,3,2,null,1,1,0],
@@ -6055,29 +6056,29 @@ const TITSA_LINES = [
        la 124 va directa por la TF-1 en 35 minutos y esta sube a Arafo, que
        se sale 2,2 km de la recta Candelaria-Guimar, y tarda 55. Ese rodeo
        es justo lo que las distingue. */
-    color:"#F4511E", tipo:"sur", frecuencia:"60 min", precio:"1,45 €", precioDesde:true, minutos:52, minutosVuelta:29,
+    color:"#F4511E", tipo:"sur", frecuencia:"60 min", precio:"1,45 €", precioDesde:true, minutos:40, minutosVuelta:31,
     servicio:{ desde:"06:00", hasta:"21:30" },
-    /* Nota 128: recorrido, terminales, minutos, tiempos y trazado del GTFS de TITSA (horario completo del 08-12-2026
-       al 21-12-2026; tools/gtfs_recorridos.py), no los del comentario de arriba: el 1, hacia Güímar, 37 paradas (111
-       de 198 viajes-dia); el -1, hacia Candelaria, 37 paradas (120 de 198 viajes-dia). */
-    paradas:["7029","7030","7031","7032","7054","8092","7041","7040","8356","8355","7114","7036","8094","8387","7057","7058","8383","7111","7059","2244","2245","2244","7060","7061","7062","2821","7063","2788","7067","8176","8177","8052","7064","7065","7066","7067","7065","7064","8052","8177","8176","7068","7069","7070","7071","7072","7073","7074","2247"],
-    tiempos:[0,2,5,7,8,null,null,null,null,null,10,11,12,13,14,17,null,null,19,23,25,26,29,31,32,34,35,36,37,39,39,41,41,42,43,44,null,null,null,null,null,45,46,47,48,49,50,50,52],
-    tiemposVuelta:[29,28,null,null,null,26,26,25,25,24,23,23,22,21,20,null,20,19,17,15,14,13,12,11,10,9,8,null,null,null,null,null,null,null,8,null,7,7,6,5,5,4,4,3,2,2,1,1,0],
+    /* Nota 128: recorrido, terminales, minutos, tiempos y trazado del GTFS de TITSA (horario completo del 16-12-2026
+       al 21-12-2026; tools/gtfs_recorridos.py), no los del comentario de arriba: el 1, hacia Güímar, 35 paradas (40 de
+       86 viajes-dia); el -1, hacia Candelaria, 35 paradas (45 de 86 viajes-dia). */
+    paradas:["7029","7030","7031","7032","7054","8092","7041","7040","8356","8355","7114","7036","8094","8387","7057","7058","8383","7111","7059","2244","7060","7061","7062","2821","7063","2788","7067","8176","8177","8052","7064","7065","7066","7067","7065","7064","8052","8177","8176","7068","7069","7070","7071","7072","7073","7074","2247"],
+    tiempos:[0,2,4,5,6,null,null,null,null,null,7,8,9,10,11,14,null,null,16,20,22,23,24,24,25,26,26,27,28,30,31,32,33,34,null,null,null,null,null,35,36,36,37,37,38,38,40],
+    tiemposVuelta:[31,30,null,null,null,28,28,28,27,26,25,25,24,23,22,null,22,21,19,17,16,15,14,13,12,null,null,null,null,null,null,null,12,null,11,10,9,8,7,6,5,4,3,2,1,1,0],
     terminales:["7029","2247"],
     /* Nota 127: donde no pasa, del GTFS de TITSA (lo explica la cabecera de este fichero). */
     noPasa:[
       { sentido:1, desde:5, hasta:9, claves:["8092","8355"] },
       { sentido:1, desde:16, hasta:17, claves:["8383","7111"] },
-      { sentido:1, desde:36, hasta:40, claves:["7065","8176"] },
-      { sentido:-1, desde:35, hasta:35, claves:["7067","7067"] },
-      { sentido:-1, desde:33, hasta:27, claves:["7065","2788"] },
+      { sentido:1, desde:34, hasta:38, claves:["7065","8176"] },
+      { sentido:-1, desde:33, hasta:33, claves:["7067","7067"] },
+      { sentido:-1, desde:31, hasta:25, claves:["7065","2788"] },
       { sentido:-1, desde:15, hasta:15, claves:["7058","7058"] },
       { sentido:-1, desde:4, hasta:2, claves:["7054","7031"] },
     ],
-    /* Trazado real de la carretera (nota 128): la forma 3131 del GTFS de TITSA y, donde la vuelta va por otro sitio,
-       la 3132 (viaVuelta: 3 tramos, 20 puntos), con Douglas-Peucker a 12 m: 99 puntos de 783, 17.1 km; las paradas, a
+    /* Trazado real de la carretera (nota 128): la forma 2466 del GTFS de TITSA y, donde la vuelta va por otro sitio,
+       la 2469 (viaVuelta: 3 tramos, 20 puntos), con Douglas-Peucker a 12 m: 98 puntos de 757, 16.0 km; las paradas, a
        6 m y 5 m de media. */
-    via:[[28.35532,-16.37116],[28.35533,-16.37095],[28.35588,-16.37086],[28.35569,-16.3717],[28.35615,-16.37236],[28.35607,-16.37263],[28.35515,-16.37286],[28.35071,-16.37314],[28.34815,-16.37271],[28.33898,-16.37312],[28.33878,-16.37242],[28.33852,-16.36667],[28.33821,-16.36603],[28.33771,-16.36585],[28.33183,-16.36617],[28.33073,-16.36626],[28.33021,-16.36653],[28.32997,-16.36635],[28.3299,-16.36514],[28.32886,-16.3652],[28.32895,-16.36624],[28.32975,-16.36618],[28.33023,-16.36588],[28.33056,-16.36614],[28.3304,-16.3668],[28.33047,-16.36853],[28.33069,-16.36916],[28.33053,-16.36967],[28.33059,-16.37126],[28.33079,-16.3718],[28.33065,-16.37242],[28.33164,-16.37579],[28.33121,-16.37605],[28.32943,-16.37634],[28.32871,-16.37685],[28.32817,-16.37756],[28.32774,-16.37884],[28.32781,-16.38279],[28.32965,-16.38773],[28.32991,-16.39131],[28.33031,-16.39235],[28.33123,-16.39317],[28.33477,-16.39401],[28.33075,-16.39928],[28.33048,-16.39921],[28.33128,-16.39846],[28.33378,-16.39526],[28.3342,-16.39581],[28.33449,-16.39585],[28.3348,-16.3956],[28.33506,-16.39486],[28.33587,-16.39497],[28.3367,-16.39597],[28.33736,-16.39887],[28.33782,-16.39974],[28.3389,-16.40293],[28.33965,-16.40434],[28.34011,-16.40462],[28.34025,-16.40491],[28.33999,-16.40826],[28.33958,-16.40879],[28.33891,-16.40919],[28.33865,-16.40969],[28.33846,-16.41093],[28.33888,-16.41277],[28.33829,-16.4132],[28.33784,-16.41289],[28.33757,-16.41352],[28.33811,-16.41486],[28.33836,-16.41482],[28.33883,-16.41421],[28.34017,-16.41443],[28.3406,-16.41507],[28.3363,-16.41584],[28.33667,-16.418],[28.33588,-16.41859],[28.3354,-16.41961],[28.33544,-16.42112],[28.3356,-16.4212],[28.33711,-16.41969],[28.33986,-16.41928],[28.34002,-16.41899],[28.34138,-16.41926],[28.34143,-16.41551],[28.34132,-16.4153],[28.34069,-16.4151],[28.33926,-16.41513],[28.33511,-16.41602],[28.33418,-16.41489],[28.33272,-16.41518],[28.33218,-16.41499],[28.33057,-16.41304],[28.32919,-16.41279],[28.32835,-16.41185],[28.32478,-16.41077],[28.32214,-16.41096],[28.31922,-16.40774],[28.3187,-16.40825],[28.31895,-16.40864]],
+    via:[[28.35532,-16.37116],[28.35533,-16.37095],[28.35588,-16.37086],[28.35569,-16.3717],[28.35615,-16.37236],[28.35607,-16.37263],[28.35515,-16.37286],[28.35071,-16.37314],[28.34815,-16.37271],[28.33898,-16.37312],[28.33878,-16.37242],[28.33852,-16.36667],[28.33821,-16.36603],[28.33771,-16.36585],[28.33183,-16.36617],[28.33073,-16.36626],[28.33021,-16.36653],[28.32997,-16.36635],[28.3299,-16.36514],[28.32886,-16.3652],[28.32895,-16.36624],[28.32975,-16.36618],[28.33023,-16.36588],[28.33056,-16.36614],[28.3304,-16.3668],[28.33047,-16.36853],[28.33069,-16.36916],[28.33053,-16.36967],[28.33059,-16.37126],[28.33079,-16.3718],[28.33065,-16.37242],[28.33164,-16.37573],[28.33151,-16.37596],[28.32998,-16.37615],[28.32905,-16.37656],[28.32817,-16.37756],[28.32774,-16.37884],[28.32781,-16.38279],[28.32965,-16.38773],[28.32997,-16.39161],[28.33039,-16.39247],[28.33123,-16.39317],[28.33477,-16.39395],[28.33396,-16.39515],[28.33397,-16.39555],[28.33419,-16.39584],[28.33476,-16.39571],[28.33497,-16.39499],[28.33519,-16.39484],[28.33595,-16.39505],[28.3366,-16.39583],[28.33734,-16.39886],[28.33792,-16.4],[28.3389,-16.40293],[28.33965,-16.40434],[28.34011,-16.40462],[28.34025,-16.40491],[28.33999,-16.40826],[28.33958,-16.40879],[28.33891,-16.40919],[28.33865,-16.40969],[28.33846,-16.41093],[28.33888,-16.41277],[28.33829,-16.4132],[28.33784,-16.41289],[28.33757,-16.41352],[28.33811,-16.41486],[28.33836,-16.41482],[28.33883,-16.41421],[28.34017,-16.41443],[28.3406,-16.41507],[28.33895,-16.41524],[28.33626,-16.41588],[28.33667,-16.41801],[28.33588,-16.41859],[28.3354,-16.41961],[28.33544,-16.42112],[28.3356,-16.4212],[28.33711,-16.41969],[28.33986,-16.41928],[28.34002,-16.41899],[28.34138,-16.41926],[28.34143,-16.41551],[28.34132,-16.4153],[28.34069,-16.4151],[28.33926,-16.41513],[28.33511,-16.41602],[28.33418,-16.41489],[28.33272,-16.41518],[28.33218,-16.41499],[28.33057,-16.41304],[28.32919,-16.41279],[28.32835,-16.41185],[28.32478,-16.41077],[28.32214,-16.41096],[28.31922,-16.40774],[28.3187,-16.40825],[28.31895,-16.40864]],
     viaVuelta:[[[28.33112,-16.37598],[28.33125,-16.3756],[28.33057,-16.37359],[28.33022,-16.37185],[28.33038,-16.3711],[28.33031,-16.36968],[28.33011,-16.36919],[28.33026,-16.36862]],[[28.32879,-16.36505],[28.33042,-16.36487],[28.33056,-16.36604]],[[28.33864,-16.36668],[28.33977,-16.36752],[28.33999,-16.36794],[28.33999,-16.36941],[28.33878,-16.36973],[28.33887,-16.37118],[28.34323,-16.37106],[28.34352,-16.37136],[28.3437,-16.37282]]]
   },
   {
@@ -6099,9 +6100,9 @@ const TITSA_LINES = [
        tranvia, que son dos sitios distintos. */
     color:"#8D6E63", tipo:"sur", frecuencia:"60-90 min", precio:"1,45 €", precioDesde:true, minutos:22, minutosVuelta:18,
     servicio:{ desde:"06:25", hasta:"21:10" },
-    /* Nota 128: recorrido, terminales, minutos, tiempos y trazado del GTFS de TITSA (horario completo del 08-12-2026
-       al 21-12-2026; tools/gtfs_recorridos.py), no los del comentario de arriba: el 1, hacia Güímar, 19 paradas (81 de
-       81 viajes-dia); el -1, hacia Candelaria, 21 paradas (81 de 81 viajes-dia). */
+    /* Nota 128: recorrido, terminales, minutos, tiempos y trazado del GTFS de TITSA (horario completo del 16-12-2026
+       al 21-12-2026; tools/gtfs_recorridos.py), no los del comentario de arriba: el 1, hacia Güímar, 19 paradas (36 de
+       36 viajes-dia); el -1, hacia Candelaria, 21 paradas (36 de 36 viajes-dia). */
     paradas:["7029","8031","8028","7710","2217","2218","2220","2221","2258","2222","2223","2224","2226","2254","2227","2242","2243","2772","2244","2245","2249","2246","2247"],
     tiempos:[0,null,1,2,3,4,5,6,null,7,8,9,10,null,11,12,13,15,16,17,null,19,22],
     tiemposVuelta:[18,18,18,17,16,15,15,null,14,13,12,12,null,11,10,9,8,7,6,6,5,3,0],
@@ -6139,9 +6140,9 @@ const TITSA_LINES = [
     id:"bus-100", numero:"100", nombre:"Santa Cruz — Puerto de la Cruz (express por la TF-5)",
     color:"#00838F", tipo:"norte", frecuencia:"30-45 min", precio:"1,45 €", precioDesde:true, minutos:61, minutosVuelta:65,
     servicio:{ desde:"06:15", hasta:"21:30" },
-    /* Nota 128: recorrido, terminales, minutos, tiempos y trazado del GTFS de TITSA (horario completo del 08-12-2026
+    /* Nota 128: recorrido, terminales, minutos, tiempos y trazado del GTFS de TITSA (horario completo del 16-12-2026
        al 21-12-2026; tools/gtfs_recorridos.py), no los del comentario de arriba: el 1, hacia Puerto de la Cruz, 14
-       paradas (340 de 447 viajes-dia); el -1, hacia Intercambiador Santa Cruz, 15 paradas (369 de 405 viajes-dia). */
+       paradas (146 de 192 viajes-dia); el -1, hacia Intercambiador Santa Cruz, 15 paradas (159 de 174 viajes-dia). */
     paradas:["9181","1279","9413","2521","1280","1281","1282","1374","1373","1372","2393","4048","4046","4150","4151","4045","4044","4043","4042","5090"],
     tiempos:[0,22,null,null,24,24,26,null,null,null,31,49,50,51,53,null,55,56,58,61],
     tiemposVuelta:[65,null,64,61,60,null,null,58,56,54,54,32,31,null,null,26,24,24,22,0],
@@ -6190,9 +6191,9 @@ const TITSA_LINES = [
     id:"bus-408", numero:"408", nombre:"Granadilla — San Isidro — El Médano",
     color:"#FF7043", tipo:"sur", frecuencia:"30-45 min", precio:"1,45 €", precioDesde:true, minutos:34, minutosVuelta:25,
     servicio:{ desde:"06:00", hasta:"21:50" },
-    /* Nota 128: recorrido, terminales, minutos, tiempos y trazado del GTFS de TITSA (horario completo del 08-12-2026
+    /* Nota 128: recorrido, terminales, minutos, tiempos y trazado del GTFS de TITSA (horario completo del 16-12-2026
        al 21-12-2026; tools/gtfs_recorridos.py), no los del comentario de arriba: el 1, hacia Granadilla, 21 paradas
-       (544 de 553 viajes-dia); el -1, hacia El Médano, 19 paradas (530 de 539 viajes-dia). */
+       (232 de 236 viajes-dia); el -1, hacia El Médano, 19 paradas (226 de 230 viajes-dia). */
     paradas:["7272","7271","7270","7269","7268","7267","7134","8188","7134","7352","7265","7264","7263","7262","7261","7260","7259","7258","7257","7256","7255"],
     tiempos:[0,2,6,7,9,10,11,14,16,18,20,22,24,26,27,28,29,30,32,33,34],
     tiemposVuelta:[25,24,23,22,21,20,null,18,16,null,12,10,8,7,6,5,4,3,2,0,0],
@@ -6235,31 +6236,31 @@ const TITSA_LINES = [
   },
   {
     id:"bus-416", numero:"416", nombre:"Granadilla — San Miguel — Los Cristianos",
-    color:"#E64A19", tipo:"sur", frecuencia:"60 min", precio:"1,45 €", precioDesde:true, minutos:47, minutosVuelta:48,
+    color:"#E64A19", tipo:"sur", frecuencia:"60 min", precio:"1,45 €", precioDesde:true, minutos:30, minutosVuelta:42,
     servicio:{ desde:"05:45", hasta:"21:15" },
-    /* Nota 128: recorrido, terminales, minutos, tiempos y trazado del GTFS de TITSA (horario completo del 08-12-2026
-       al 21-12-2026; tools/gtfs_recorridos.py), no los del comentario de arriba: el 1, hacia Granadilla, 36 paradas
-       (287 de 287 viajes-dia); el -1, hacia Los Cristianos, 35 paradas (301 de 328 viajes-dia). */
-    paradas:["7140","8162","8158","8160","7417","8161","7416","7415","7414","7413","7412","7411","7410","7409","7408","7407","7406","7405","7404","7430","7403","7402","7401","7433","7400","7399","7398","7397","7396","7395","7394","7393","7392","7391","7389","7445","7388","7387","7386","8373","7255"],
-    tiempos:[0,1,1,2,6,null,null,9,11,12,13,14,15,16,17,18,21,22,23,25,null,26,27,29,null,31,32,34,35,36,37,38,38,39,42,43,null,44,45,46,47],
-    tiemposVuelta:[48,null,46,null,null,45,41,39,37,36,35,34,32,31,30,28,26,25,24,null,22,21,20,null,18,16,15,13,12,11,10,9,9,8,5,null,4,4,3,2,0],
+    /* Nota 128: recorrido, terminales, minutos, tiempos y trazado del GTFS de TITSA (horario completo del 16-12-2026
+       al 21-12-2026; tools/gtfs_recorridos.py), no los del comentario de arriba: el 1, hacia Granadilla, 35 paradas
+       (124 de 124 viajes-dia); el -1, hacia Los Cristianos, 34 paradas (130 de 142 viajes-dia). */
+    paradas:["7140","8162","8158","8160","7417","8161","7416","7415","7414","7413","7412","7411","7410","7409","7408","7407","7406","7405","7404","7430","7403","7402","7433","7400","7399","7398","7397","7396","7395","7394","7393","7392","7391","7389","7445","7388","7387","7386","8373","7255"],
+    tiempos:[0,1,1,2,5,null,null,7,8,8,9,9,10,10,10,11,13,14,14,15,null,15,18,null,20,21,22,22,23,23,24,24,25,27,27,null,28,28,29,30],
+    tiemposVuelta:[42,null,40,null,null,39,35,32,31,30,30,29,28,28,27,26,23,22,22,null,21,20,null,17,14,13,12,11,10,9,8,8,7,4,null,4,3,3,1,0],
     terminales:["7140","7255"],
     /* Nota 127: donde no pasa, del GTFS de TITSA (lo explica la cabecera de este fichero). */
     noPasa:[
       { sentido:1, desde:5, hasta:6, claves:["8161","7416"] },
       { sentido:1, desde:20, hasta:20, claves:["7403","7403"] },
-      { sentido:1, desde:24, hasta:24, claves:["7400","7400"] },
-      { sentido:1, desde:36, hasta:36, claves:["7388","7388"] },
-      { sentido:-1, desde:35, hasta:35, claves:["7445","7445"] },
-      { sentido:-1, desde:23, hasta:23, claves:["7433","7433"] },
+      { sentido:1, desde:23, hasta:23, claves:["7400","7400"] },
+      { sentido:1, desde:35, hasta:35, claves:["7388","7388"] },
+      { sentido:-1, desde:34, hasta:34, claves:["7445","7445"] },
+      { sentido:-1, desde:22, hasta:22, claves:["7433","7433"] },
       { sentido:-1, desde:19, hasta:19, claves:["7430","7430"] },
       { sentido:-1, desde:4, hasta:3, claves:["7417","8160"] },
       { sentido:-1, desde:1, hasta:1, claves:["8162","8162"] },
     ],
     /* Trazado real de la carretera (nota 128): la forma 1405 del GTFS de TITSA y, donde la vuelta va por otro sitio,
-       la 462 (viaVuelta: 4 tramos, 20 puntos), con Douglas-Peucker a 12 m: 153 puntos de 1165, 24.9 km; las paradas, a
-       7 m y 7 m de media. */
-    via:[[28.0543,-16.71209],[28.05515,-16.712],[28.05545,-16.7115],[28.05416,-16.70641],[28.05524,-16.70535],[28.05602,-16.70319],[28.05716,-16.70128],[28.05709,-16.70152],[28.05781,-16.70049],[28.05868,-16.70005],[28.05878,-16.69982],[28.05866,-16.69511],[28.05902,-16.69218],[28.05889,-16.69171],[28.05794,-16.69045],[28.058,-16.68772],[28.05779,-16.68692],[28.05346,-16.67971],[28.05233,-16.67898],[28.05224,-16.67859],[28.05379,-16.67786],[28.05769,-16.67313],[28.0582,-16.67195],[28.05851,-16.66924],[28.05921,-16.66803],[28.06092,-16.6668],[28.06381,-16.66559],[28.06615,-16.66316],[28.06971,-16.66075],[28.06986,-16.66095],[28.06958,-16.6629],[28.06985,-16.66396],[28.06964,-16.66671],[28.07002,-16.66777],[28.0715,-16.66853],[28.07302,-16.67023],[28.07394,-16.67258],[28.0747,-16.67394],[28.07489,-16.67468],[28.07621,-16.67455],[28.07788,-16.67473],[28.07891,-16.67552],[28.07969,-16.67564],[28.08016,-16.67627],[28.08036,-16.67722],[28.07883,-16.67995],[28.07806,-16.68042],[28.07804,-16.68102],[28.07836,-16.68108],[28.07922,-16.6797],[28.08034,-16.67835],[28.08145,-16.67823],[28.08209,-16.67792],[28.08272,-16.67651],[28.08354,-16.67618],[28.0839,-16.67266],[28.0855,-16.66946],[28.08686,-16.66371],[28.08861,-16.66311],[28.08969,-16.66081],[28.09143,-16.65864],[28.09154,-16.65782],[28.09091,-16.65664],[28.09132,-16.65262],[28.09214,-16.65078],[28.09218,-16.65026],[28.09182,-16.64971],[28.09013,-16.64974],[28.08968,-16.64959],[28.08757,-16.64652],[28.08654,-16.64583],[28.08557,-16.6458],[28.08538,-16.64439],[28.08493,-16.64364],[28.08347,-16.64341],[28.08314,-16.64256],[28.08232,-16.64168],[28.08166,-16.64149],[28.08065,-16.64153],[28.07928,-16.64024],[28.07931,-16.63986],[28.07959,-16.63964],[28.08156,-16.63949],[28.08339,-16.6413],[28.08466,-16.64171],[28.0861,-16.64112],[28.08806,-16.63981],[28.08847,-16.63991],[28.08897,-16.64055],[28.0905,-16.6399],[28.09062,-16.63954],[28.08996,-16.63745],[28.09091,-16.63341],[28.09382,-16.63193],[28.09417,-16.63069],[28.09328,-16.6297],[28.09327,-16.62925],[28.09358,-16.6289],[28.09437,-16.6288],[28.09531,-16.62782],[28.09598,-16.62605],[28.09765,-16.62493],[28.09767,-16.623],[28.09693,-16.62211],[28.09685,-16.62174],[28.09764,-16.62096],[28.09802,-16.61995],[28.09923,-16.61808],[28.0998,-16.61543],[28.10067,-16.61561],[28.10135,-16.61515],[28.10393,-16.61091],[28.10563,-16.61027],[28.10596,-16.60995],[28.10605,-16.60943],[28.1072,-16.60903],[28.10732,-16.60872],[28.10703,-16.6077],[28.10736,-16.60746],[28.10822,-16.60756],[28.10853,-16.60706],[28.10853,-16.60681],[28.10788,-16.60597],[28.10814,-16.60496],[28.10814,-16.60341],[28.10861,-16.60239],[28.10989,-16.60162],[28.10948,-16.60099],[28.1099,-16.60056],[28.1099,-16.6003],[28.10916,-16.60011],[28.1088,-16.59947],[28.10958,-16.59858],[28.10956,-16.5968],[28.11144,-16.59388],[28.11161,-16.59318],[28.11151,-16.59219],[28.11191,-16.5906],[28.11182,-16.58937],[28.1123,-16.58867],[28.11211,-16.58753],[28.11343,-16.58334],[28.11396,-16.58298],[28.11422,-16.58179],[28.11454,-16.58122],[28.11513,-16.58089],[28.11477,-16.58033],[28.11493,-16.57988],[28.11626,-16.57924],[28.11673,-16.57878],[28.11909,-16.57779],[28.11862,-16.57731],[28.11882,-16.57729]],
+       la 462 (viaVuelta: 4 tramos, 20 puntos), con Douglas-Peucker a 12 m: 152 puntos de 1166, 24.9 km; las paradas, a
+       7 m y 8 m de media. */
+    via:[[28.0543,-16.71209],[28.05515,-16.712],[28.05545,-16.7115],[28.05416,-16.70641],[28.05524,-16.70535],[28.05602,-16.70319],[28.05716,-16.70128],[28.05709,-16.70152],[28.05781,-16.70049],[28.05868,-16.70005],[28.05878,-16.69982],[28.05866,-16.69511],[28.05902,-16.69218],[28.05889,-16.69171],[28.05794,-16.69045],[28.058,-16.68772],[28.05779,-16.68692],[28.05346,-16.67971],[28.05233,-16.67898],[28.05224,-16.67859],[28.05379,-16.67786],[28.05769,-16.67313],[28.0582,-16.67195],[28.05851,-16.66924],[28.05921,-16.66803],[28.06092,-16.6668],[28.06381,-16.66559],[28.06615,-16.66316],[28.06971,-16.66075],[28.06986,-16.66095],[28.06958,-16.6629],[28.06985,-16.66396],[28.06964,-16.66671],[28.07002,-16.66777],[28.0715,-16.66853],[28.07302,-16.67023],[28.07394,-16.67258],[28.0747,-16.67394],[28.07489,-16.67468],[28.07621,-16.67455],[28.07788,-16.67473],[28.07891,-16.67552],[28.07969,-16.67564],[28.08016,-16.67627],[28.08036,-16.67722],[28.07883,-16.67995],[28.07806,-16.68042],[28.07804,-16.68102],[28.07836,-16.68108],[28.07922,-16.6797],[28.08034,-16.67835],[28.08145,-16.67823],[28.08209,-16.67792],[28.08272,-16.67651],[28.08354,-16.67618],[28.0839,-16.67266],[28.0855,-16.66946],[28.08686,-16.66371],[28.08861,-16.66311],[28.08969,-16.66081],[28.09143,-16.65864],[28.09154,-16.65782],[28.09091,-16.65664],[28.09133,-16.65248],[28.09217,-16.65048],[28.09187,-16.64976],[28.09015,-16.64978],[28.08966,-16.64962],[28.08743,-16.64645],[28.08653,-16.64587],[28.08556,-16.64584],[28.08538,-16.64448],[28.08493,-16.64369],[28.08339,-16.64339],[28.08308,-16.64253],[28.08231,-16.64172],[28.08163,-16.64152],[28.08074,-16.64162],[28.07928,-16.64024],[28.07931,-16.63986],[28.07959,-16.63964],[28.08156,-16.63949],[28.08339,-16.6413],[28.08466,-16.64171],[28.0861,-16.64112],[28.08806,-16.63981],[28.08847,-16.63991],[28.08897,-16.64055],[28.0905,-16.6399],[28.09062,-16.63954],[28.08996,-16.63745],[28.09091,-16.63341],[28.09382,-16.63193],[28.09417,-16.63069],[28.09328,-16.6297],[28.09327,-16.62925],[28.09358,-16.6289],[28.09437,-16.6288],[28.09531,-16.62782],[28.09598,-16.62605],[28.09765,-16.62493],[28.09767,-16.623],[28.09693,-16.62211],[28.09685,-16.62174],[28.09764,-16.62096],[28.09802,-16.61995],[28.09923,-16.61808],[28.0998,-16.61543],[28.10067,-16.61561],[28.10135,-16.61515],[28.10393,-16.61091],[28.10563,-16.61027],[28.10596,-16.60995],[28.10605,-16.60943],[28.1072,-16.60903],[28.10732,-16.60872],[28.10703,-16.6077],[28.10736,-16.60746],[28.10822,-16.60756],[28.10853,-16.60706],[28.10853,-16.60681],[28.10788,-16.60597],[28.10814,-16.60496],[28.10814,-16.60341],[28.10861,-16.60239],[28.10989,-16.60162],[28.10948,-16.60099],[28.1099,-16.60056],[28.1099,-16.6003],[28.10916,-16.60011],[28.1088,-16.59947],[28.10958,-16.59858],[28.10956,-16.5968],[28.11144,-16.59388],[28.11161,-16.59318],[28.11151,-16.59219],[28.11191,-16.5906],[28.11182,-16.58937],[28.1123,-16.58867],[28.11211,-16.58753],[28.11343,-16.58334],[28.11396,-16.58298],[28.11422,-16.58179],[28.11454,-16.58122],[28.11513,-16.58089],[28.11477,-16.58033],[28.11493,-16.57988],[28.11626,-16.57924],[28.11673,-16.57878],[28.11909,-16.57779],[28.11862,-16.57731],[28.11882,-16.57729]],
     viaVuelta:[[[28.11882,-16.57729],[28.11837,-16.57689],[28.11841,-16.5765],[28.11999,-16.57687],[28.12007,-16.57703],[28.11933,-16.57774]],[[28.07833,-16.68136],[28.07815,-16.68137],[28.07803,-16.68048]],[[28.05382,-16.67807],[28.05279,-16.67875],[28.05277,-16.67912]],[[28.05434,-16.70664],[28.0518,-16.70787],[28.05136,-16.7084],[28.0514,-16.70868],[28.05291,-16.71019],[28.05338,-16.71237],[28.05362,-16.71244],[28.05431,-16.71223]]]
   },
   {
@@ -6268,9 +6269,9 @@ const TITSA_LINES = [
     id:"bus-417", numero:"417", nombre:"Costa Adeje — Guía de Isora",
     color:"#BF360C", tipo:"sur", frecuencia:"60-90 min", precio:"1,45 €", precioDesde:true, minutos:18, minutosVuelta:40,
     servicio:{ desde:"06:10", hasta:"21:20" },
-    /* Nota 128: recorrido, terminales, minutos, tiempos y trazado del GTFS de TITSA (horario completo del 08-12-2026
+    /* Nota 128: recorrido, terminales, minutos, tiempos y trazado del GTFS de TITSA (horario completo del 16-12-2026
        al 21-12-2026; tools/gtfs_recorridos.py), no los del comentario de arriba: el 1, hacia Estación Costa Adeje, 29
-       paradas (299 de 319 viajes-dia); el -1, hacia Calle Campo-guía Isora, 29 paradas (308 de 337 viajes-dia). */
+       paradas (131 de 138 viajes-dia); el -1, hacia Calle Campo-guía Isora, 29 paradas (135 de 146 viajes-dia). */
     paradas:["7698","7954","7478","7477","7494","7475","7474","7473","7472","7471","8357","7470","7469","7468","7467","7466","7465","8323","7506","7507","7453","7454","7464","7463","7516","7455","7513","7514","7454","7453","7451","7450","7722","7449","8174","8175","7151","7142"],
     tiempos:[0,0,null,1,1,1,2,3,3,4,4,5,6,6,7,7,8,8,8,9,12,12,null,null,null,12,14,15,null,null,null,null,16,16,17,null,17,18],
     tiemposVuelta:[40,null,39,38,36,36,35,34,33,32,31,30,29,28,27,26,25,null,null,null,null,null,24,22,20,16,null,null,15,14,11,9,6,5,null,3,1,0],
@@ -6297,9 +6298,9 @@ const TITSA_LINES = [
     /* Sigue faltando La Camella. */
     color:"#795548", tipo:"sur", frecuencia:"60-90 min", precio:"1,45 €", precioDesde:true, minutos:24, minutosVuelta:19,
     servicio:{ desde:"06:30", hasta:"20:50" },
-    /* Nota 128: recorrido, terminales, minutos, tiempos y trazado del GTFS de TITSA (horario completo del 08-12-2026
+    /* Nota 128: recorrido, terminales, minutos, tiempos y trazado del GTFS de TITSA (horario completo del 16-12-2026
        al 21-12-2026; tools/gtfs_recorridos.py), no los del comentario de arriba: el 1, hacia Los Cristianos, 18
-       paradas (167 de 176 viajes-dia); el -1, hacia Arona, 18 paradas (158 de 167 viajes-dia). */
+       paradas (72 de 76 viajes-dia); el -1, hacia Arona, 18 paradas (68 de 72 viajes-dia). */
     paradas:["7625","7624","7656","7655","7654","7653","7652","7651","7650","7649","7648","7407","7621","7620","7617","8211","8320","8211","7617","7140"],
     tiempos:[0,1,2,3,4,4,5,6,6,7,8,9,12,13,15,16,17,null,null,24],
     tiemposVuelta:[19,18,17,16,16,15,14,14,14,13,12,10,8,7,null,null,6,5,4,0],
@@ -6331,13 +6332,13 @@ const TITSA_LINES = [
   },
   {
     id:"bus-484", numero:"484", nombre:"Granadilla — San Miguel — Las Chafiras",
-    color:"#A1887F", tipo:"sur", frecuencia:"60-90 min", precio:"1,45 €", precioDesde:true, minutos:35, minutosVuelta:32,
+    color:"#A1887F", tipo:"sur", frecuencia:"60-90 min", precio:"1,45 €", precioDesde:true, minutos:34, minutosVuelta:32,
     servicio:{ desde:"06:20", hasta:"20:10" },
-    /* Nota 128: recorrido, terminales, minutos, tiempos y trazado del GTFS de TITSA (horario completo del 08-12-2026
+    /* Nota 128: recorrido, terminales, minutos, tiempos y trazado del GTFS de TITSA (horario completo del 16-12-2026
        al 21-12-2026; tools/gtfs_recorridos.py), no los del comentario de arriba: el 1, hacia Hermanos Franciscanos, 25
-       paradas (121 de 139 viajes-dia); el -1, hacia Granadilla, 25 paradas (139 de 139 viajes-dia). */
+       paradas (52 de 60 viajes-dia); el -1, hacia Granadilla, 25 paradas (60 de 60 viajes-dia). */
     paradas:["7255","8373","7386","7387","7388","7445","7389","7391","7392","7393","7394","7363","7364","7365","7366","7367","7368","7369","7370","7371","8082","8080","8081","7374","7375","8189","7287","7288"],
-    tiempos:[0,2,3,3,4,null,5,8,9,10,11,13,14,15,16,18,19,20,22,23,26,null,28,30,null,32,33,35],
+    tiempos:[0,2,3,3,4,null,5,8,9,10,11,12,13,14,15,17,18,19,21,22,25,null,27,29,null,31,32,34],
     tiemposVuelta:[32,31,30,29,null,28,28,25,24,23,22,21,20,19,19,18,16,15,13,12,null,8,7,null,5,2,1,0],
     terminales:["7255","7288"],
     /* Nota 127: donde no pasa, del GTFS de TITSA (lo explica la cabecera de este fichero). */
@@ -6385,9 +6386,9 @@ const TITSA_LINES = [
     id:"bus-238", numero:"238", nombre:"Santa Cruz — Chamberí — San Matías",
     color:"#455A64", tipo:"municipal", frecuencia:"40-50 min", precio:"1,45 €", precioDesde:true, minutos:42,
     servicio:{ desde:"06:40", hasta:"21:30" },
-    /* Nota 128: recorrido, terminales, minutos, tiempos y trazado del GTFS de TITSA (horario completo del 08-12-2026
+    /* Nota 128: recorrido, terminales, minutos, tiempos y trazado del GTFS de TITSA (horario completo del 16-12-2026
        al 21-12-2026; tools/gtfs_recorridos.py), no los del comentario de arriba: circular, hacia Intercambiador Santa
-       Cruz, 34 paradas (147 de 220 viajes-dia). */
+       Cruz, 34 paradas (64 de 96 viajes-dia). */
     paradas:["9181","9385","9386","9387","2670","9110","9114","1505","1506","1507","1508","1509","1885","1886","1887","1888","1889","1890","1891","1892","1893","1894","1895","1422","2588","1509","1580","1507","1506","1505","9114","2521","9413","9181"],
     tiempos:[0,1,2,3,5,7,9,10,11,12,14,15,16,18,18,19,20,21,21,22,23,24,25,26,27,28,29,31,32,33,34,36,41,42],
     terminales:["9181","9181"],
@@ -6413,14 +6414,14 @@ const TITSA_LINES = [
        pero la carretera a Aguamansa sube en revueltas por el monte, y ademas
        falta el Camino de Chasna. Las dos cabeceras si son las que modelamos,
        que es la condicion para aplicar el tiempo oficial. */
-    color:"#2E7D32", tipo:"norte", frecuencia:"60-90 min", precio:"1,45 €", precioDesde:true, minutos:22, minutosVuelta:25,
+    color:"#2E7D32", tipo:"norte", frecuencia:"60-90 min", precio:"1,45 €", precioDesde:true, minutos:22, minutosVuelta:24,
     servicio:{ desde:"06:10", hasta:"20:50" },
-    /* Nota 128: recorrido, terminales, minutos, tiempos y trazado del GTFS de TITSA (horario completo del 08-12-2026
+    /* Nota 128: recorrido, terminales, minutos, tiempos y trazado del GTFS de TITSA (horario completo del 16-12-2026
        al 21-12-2026; tools/gtfs_recorridos.py), no los del comentario de arriba: el 1, hacia Estación la Orotava, 33
-       paradas (80 de 104 viajes-dia); el -1, hacia El Velo, 33 paradas (74 de 113 viajes-dia). */
+       paradas (37 de 46 viajes-dia); el -1, hacia El Velo, 33 paradas (31 de 50 viajes-dia). */
     paradas:["4251","4256","4250","4249","4248","4247","5211","4246","4245","4244","4243","4242","4241","4240","4239","4238","4237","4236","4235","4234","4233","4232","4231","4230","4935","4229","4228","4278","4227","4226","4225","4053","5169","4052","4009"],
     tiempos:[0,0,null,1,2,2,2,3,3,4,5,6,6,6,7,8,9,9,9,10,11,12,13,14,15,15,16,16,17,17,18,19,20,null,22],
-    tiemposVuelta:[25,null,25,24,24,24,24,23,22,21,20,19,18,17,16,15,14,14,13,12,12,11,10,9,9,8,7,6,6,5,4,3,null,2,0],
+    tiemposVuelta:[24,null,24,23,23,23,23,22,21,20,19,18,17,16,15,14,13,13,12,11,11,10,9,8,8,7,6,5,5,5,4,3,null,2,0],
     terminales:["4251","4009"],
     /* Nota 127: donde no pasa, del GTFS de TITSA (lo explica la cabecera de este fichero). */
     noPasa:[
@@ -6452,9 +6453,9 @@ const TITSA_LINES = [
     /* Bucle: vuelve al Puerto. Falta Las Dehesas. */
     color:"#43A047", tipo:"norte", frecuencia:"30-45 min", precio:"1,45 €", precioDesde:true, minutos:77,
     servicio:{ desde:"05:45", hasta:"21:45" },
-    /* Nota 128: recorrido, terminales, minutos, tiempos y trazado del GTFS de TITSA (horario completo del 08-12-2026
+    /* Nota 128: recorrido, terminales, minutos, tiempos y trazado del GTFS de TITSA (horario completo del 16-12-2026
        al 21-12-2026; tools/gtfs_recorridos.py), no los del comentario de arriba: circular, hacia Puerto de la Cruz, 67
-       paradas (611 de 614 viajes-dia). */
+       paradas (272 de 275 viajes-dia). */
     paradas:["5090","4097","4096","4101","4094","4093","4092","4091","5021","5022","5023","4157","4158","4051","4974","4009","4974","4051","5056","5057","5172","4885","4886","5186","5055","2749","4056","4057","4058","4059","4060","4061","4062","4063","4064","4065","4131","4066","4068","4069","5069","2737","4072","4073","4074","4075","5254","4076","4119","4159","5259","4160","4161","4162","5218","4164","4165","4166","4167","4168","4169","4170","4171","4172","5087","5088","5090"],
     tiempos:[0,2,3,5,6,7,8,9,10,11,11,12,15,17,18,20,21,24,26,27,28,28,29,31,32,34,35,37,37,38,39,41,41,43,43,44,46,46,48,48,49,50,51,52,52,54,55,55,56,57,58,59,60,60,61,63,65,66,68,69,71,71,72,73,73,75,77],
     terminales:["5090","5090"],
@@ -6489,9 +6490,9 @@ const TITSA_LINES = [
        largo que la recta entre sus tres puntos. Cabeceras correctas. */
     color:"#689F38", tipo:"norte", frecuencia:"30 min", precio:"1,45 €", precioDesde:true, minutos:30, minutosVuelta:28,
     servicio:{ desde:"06:30", hasta:"21:15" },
-    /* Nota 128: recorrido, terminales, minutos, tiempos y trazado del GTFS de TITSA (horario completo del 08-12-2026
+    /* Nota 128: recorrido, terminales, minutos, tiempos y trazado del GTFS de TITSA (horario completo del 16-12-2026
        al 21-12-2026; tools/gtfs_recorridos.py), no los del comentario de arriba: el 1, hacia Puerto de la Cruz, 29
-       paradas (224 de 252 viajes-dia); el -1, hacia La Tropicana, 29 paradas (252 de 252 viajes-dia). */
+       paradas (96 de 108 viajes-dia); el -1, hacia La Tropicana, 29 paradas (108 de 108 viajes-dia). */
     paradas:["5260","5261","4330","4329","4328","4160","4161","4162","4163","4199","4198","4197","4196","4794","4795","4796","4797","4796","4795","4794","4088","4089","4091","4092","4093","4094","4095","4101","4096","4097","4907","4924","5090"],
     tiempos:[0,2,4,4,6,7,8,9,9,11,null,11,12,13,14,15,16,16,17,18,19,20,22,22,23,24,25,null,27,28,null,null,30],
     tiemposVuelta:[28,null,null,27,26,25,24,24,23,null,22,21,21,19,19,18,17,16,15,15,14,13,11,11,9,8,null,7,6,5,3,2,0],
@@ -6573,9 +6574,9 @@ const TITSA_LINES = [
     id:"bus-373", numero:"373", nombre:"Las Dehesas — La Orotava",
     color:"#2E7D32", tipo:"norte", frecuencia:"60 min", precio:"1,45 €", precioDesde:true, minutos:26, minutosVuelta:26,
     servicio:{ desde:"06:40", hasta:"20:20" },
-    /* Nota 128: recorrido, terminales, minutos, tiempos y trazado del GTFS de TITSA (horario completo del 08-12-2026
+    /* Nota 128: recorrido, terminales, minutos, tiempos y trazado del GTFS de TITSA (horario completo del 16-12-2026
        al 21-12-2026; tools/gtfs_recorridos.py), no los del comentario de arriba: el 1, hacia Estación la Orotava, 28
-       paradas (69 de 202 viajes-dia); el -1 no se pone (0 de 202 viajes-dia). */
+       paradas (29 de 88 viajes-dia); el -1 no se pone (0 de 88 viajes-dia). */
     paradas:["4845","4846","4223","4847","4848","4052","4053","4225","4226","4227","4278","4855","4856","4857","4859","4860","4861","4856","4855","4864","4853","4852","4851","4868","4142","4053","5169","4009"],
     tiempos:[0,1,2,2,3,5,6,7,8,8,8,8,9,9,10,12,13,14,15,16,17,18,19,20,21,23,23,26],
     terminales:["4845","4009"],
@@ -6591,9 +6592,9 @@ const TITSA_LINES = [
     id:"bus-483", numero:"483", nombre:"Los Cristianos — Las Chafiras — Los Abrigos",
     color:"#8D6E63", tipo:"sur", frecuencia:"45-60 min", precio:"1,45 €", precioDesde:true, minutos:23, minutosVuelta:27,
     servicio:{ desde:"06:15", hasta:"21:35" },
-    /* Nota 128: recorrido, terminales, minutos, tiempos y trazado del GTFS de TITSA (horario completo del 08-12-2026
+    /* Nota 128: recorrido, terminales, minutos, tiempos y trazado del GTFS de TITSA (horario completo del 16-12-2026
        al 21-12-2026; tools/gtfs_recorridos.py), no los del comentario de arriba: el 1, hacia Los Cristianos, 22
-       paradas (176 de 208 viajes-dia); el -1, hacia Los Abrigos, 19 paradas (171 de 208 viajes-dia). */
+       paradas (76 de 90 viajes-dia); el -1, hacia Los Abrigos, 19 paradas (74 de 90 viajes-dia). */
     paradas:["7278","7279","8331","8359","7285","7281","7282","7283","7284","8359","7285","7283","7282","7281","8189","7287","7288","7290","8314","8106","8315","8187","8107","8393","8161","8160","8158","8162","7140"],
     tiempos:[0,0,2,5,5,5,6,6,7,8,8,null,null,null,11,11,12,13,15,16,null,null,17,18,21,null,22,null,23],
     tiemposVuelta:[27,26,23,null,null,null,null,null,21,null,null,20,20,19,16,15,15,13,null,null,10,9,8,6,null,2,1,1,0],
@@ -6619,9 +6620,9 @@ const TITSA_LINES = [
     id:"bus-418", numero:"418", nombre:"Costa Adeje — Los Cristianos — Valle San Lorenzo",
     color:"#BF360C", tipo:"sur", frecuencia:"30-45 min", precio:"1,45 €", precioDesde:true, minutos:43, minutosVuelta:43,
     servicio:{ desde:"06:00", hasta:"21:55" },
-    /* Nota 128: recorrido, terminales, minutos, tiempos y trazado del GTFS de TITSA (horario completo del 08-12-2026
+    /* Nota 128: recorrido, terminales, minutos, tiempos y trazado del GTFS de TITSA (horario completo del 16-12-2026
        al 21-12-2026; tools/gtfs_recorridos.py), no los del comentario de arriba: el 1, hacia Estación Costa Adeje, 25
-       paradas (224 de 411 viajes-dia); el -1, hacia Valle San Lorenzo, 26 paradas (228 de 472 viajes-dia). */
+       paradas (96 de 178 viajes-dia); el -1, hacia Valle San Lorenzo, 26 paradas (98 de 203 viajes-dia). */
     paradas:["7403","7430","7404","7405","7670","7668","7666","7413","7412","7411","7410","7409","7408","7407","7621","7620","7617","8211","8320","8211","7617","7140","7175","7145","7146","7147","8032","8033","7944","7142"],
     tiempos:[0,null,1,2,4,5,6,7,8,9,9,11,12,15,18,19,21,22,23,null,null,30,null,35,37,38,41,null,42,43],
     tiemposVuelta:[null,43,41,40,38,37,36,34,33,32,31,30,29,27,23,22,null,null,21,20,19,12,9,7,5,4,null,2,1,0],
@@ -6649,9 +6650,9 @@ const TITSA_LINES = [
        correctas, que es la condicion. Mismo caso que la 383 y la 492. */
     color:"#43A047", tipo:"norte", frecuencia:"30-45 min", precio:"1,45 €", precioDesde:true, minutos:18, minutosVuelta:12,
     servicio:{ desde:"07:00", hasta:"21:00" },
-    /* Nota 128: recorrido, terminales, minutos, tiempos y trazado del GTFS de TITSA (horario completo del 08-12-2026
+    /* Nota 128: recorrido, terminales, minutos, tiempos y trazado del GTFS de TITSA (horario completo del 16-12-2026
        al 21-12-2026; tools/gtfs_recorridos.py), no los del comentario de arriba: el 1, hacia Calle Nueva, 14 paradas
-       (137 de 217 viajes-dia); el -1, hacia Plaza Reyes Catolicos, 13 paradas (146 de 203 viajes-dia). */
+       (61 de 94 viajes-dia); el -1, hacia Plaza Reyes Catolicos, 13 paradas (65 de 88 viajes-dia). */
     paradas:["4973","4904","4905","4906","4907","4908","4923","4922","5090","4920","4919","4909","4097","4096","4910","4911","4912","4913","4914"],
     tiempos:[0,2,5,7,9,11,null,null,null,null,null,12,13,14,15,16,17,18,18],
     tiemposVuelta:[12,null,null,null,null,null,10,9,7,6,5,5,null,4,3,2,1,0,0],
@@ -6671,13 +6672,13 @@ const TITSA_LINES = [
   {
     /* Falta Suarez Guerra: ese nombre no existe en el GTFS 2026-08. */
     id:"bus-905", numero:"905", nombre:"Muelle Norte — Ramblas — Plaza Weyler — Ofra",
-    color:"#00838F", tipo:"municipal", frecuencia:"10-15 min", precio:"1,45 €", minutos:33, minutosVuelta:36,
+    color:"#00838F", tipo:"municipal", frecuencia:"10-15 min", precio:"1,45 €", minutos:34, minutosVuelta:36,
     servicio:{ desde:"05:45", hasta:"22:30" },
-    /* Nota 128: recorrido, terminales, minutos, tiempos y trazado del GTFS de TITSA (horario completo del 08-12-2026
+    /* Nota 128: recorrido, terminales, minutos, tiempos y trazado del GTFS de TITSA (horario completo del 16-12-2026
        al 21-12-2026; tools/gtfs_recorridos.py), no los del comentario de arriba: el 1, hacia Muelle Norte, 29 paradas
-       (1129 de 1264 viajes-dia); el -1, hacia González Campos, 27 paradas (1171 de 1255 viajes-dia). */
+       (498 de 556 viajes-dia); el -1, hacia González Campos, 27 paradas (510 de 552 viajes-dia). */
     paradas:["9474","9109","9107","9108","9116","9131","9125","9117","9123","9114","9113","9110","9119","9134","9138","9142","9140","9132","9122","1378","9130","9145","9136","9137","9215","9143","9147","9153","9157","9161","9165","9151","9156","9160","9164","9166","9167","9170","9171","9173","9174","9176","9169","9172","9462"],
-    tiempos:[0,0,1,3,null,null,null,4,6,7,9,null,10,11,11,null,12,13,14,15,16,18,null,null,null,null,19,21,23,24,26,null,null,null,null,null,28,30,30,30,31,32,null,null,33],
+    tiempos:[0,0,2,4,null,null,null,5,7,8,10,null,11,12,12,null,13,14,15,16,17,19,null,null,null,null,20,22,24,25,27,null,null,null,null,null,29,31,31,31,32,33,null,null,34],
     tiemposVuelta:[36,null,null,null,35,34,34,32,30,29,null,28,27,26,null,25,24,23,null,null,null,null,22,19,17,16,15,null,null,null,null,13,10,7,5,4,3,null,null,null,null,null,1,1,0],
     terminales:["9474","9462"],
     /* Nota 127: donde no pasa, del GTFS de TITSA (lo explica la cabecera de este fichero). */
@@ -6794,9 +6795,9 @@ const TITSA_LINES = [
        el final; Barrio de la Alegria, que va en medio, sigue sin ella. */
     color:"#039BE5", tipo:"municipal", frecuencia:"20-30 min", precio:"1,45 €", minutos:30, minutosVuelta:30,
     servicio:{ desde:"06:10", hasta:"21:15" },
-    /* Nota 128: recorrido, terminales, minutos, tiempos y trazado del GTFS de TITSA (horario completo del 08-12-2026
+    /* Nota 128: recorrido, terminales, minutos, tiempos y trazado del GTFS de TITSA (horario completo del 16-12-2026
        al 21-12-2026; tools/gtfs_recorridos.py), no los del comentario de arriba: el 1, hacia Muelle Norte, 26 paradas
-       (190 de 195 viajes-dia); el -1, hacia Las Moraditas de Taco, 24 paradas (204 de 204 viajes-dia). */
+       (82 de 84 viajes-dia); el -1, hacia Las Moraditas de Taco, 24 paradas (88 de 88 viajes-dia). */
     paradas:["9104","9445","9433","9100","9102","9105","9113","9110","9119","9134","9138","9142","9140","9132","9139","9146","9149","9152","9136","9144","9150","9154","9158","9160","9163","9165","9164","9166","9167","9170","9171","9173","9174","9176","9169","9172","9462"],
     tiempos:[0,null,null,1,2,4,5,null,7,8,8,null,9,10,11,14,15,17,null,null,null,19,20,22,23,24,null,null,26,27,27,27,28,29,null,null,30],
     tiemposVuelta:[30,29,27,26,25,24,null,22,20,19,null,18,17,16,null,null,null,null,15,13,11,8,7,5,null,null,4,3,2,null,null,null,null,null,1,1,0],
@@ -6867,13 +6868,13 @@ const TITSA_LINES = [
         /* Sale a 7,9 km/h. Es un circuito urbano del Puerto: 2,6 km en recta
        entre tres puntos que por la calle dan bastante mas vuelta. Cabeceras
        correctas, que es la condicion. */
-    color:"#26A69A", tipo:"norte", frecuencia:"30 min", precio:"1,45 €", precioDesde:true, minutos:21, minutosVuelta:16,
+    color:"#26A69A", tipo:"norte", frecuencia:"30 min", precio:"1,45 €", precioDesde:true, minutos:20, minutosVuelta:16,
     servicio:{ desde:"06:45", hasta:"21:15" },
-    /* Nota 128: recorrido, terminales, minutos, tiempos y trazado del GTFS de TITSA (horario completo del 08-12-2026
+    /* Nota 128: recorrido, terminales, minutos, tiempos y trazado del GTFS de TITSA (horario completo del 16-12-2026
        al 21-12-2026; tools/gtfs_recorridos.py), no los del comentario de arriba: el 1, hacia Bahia Park, 12 paradas
-       (49 de 184 viajes-dia); el -1, hacia Plaza Reyes Catolicos, 12 paradas (69 de 182 viajes-dia). */
+       (22 de 79 viajes-dia); el -1, hacia Plaza Reyes Catolicos, 12 paradas (31 de 78 viajes-dia). */
     paradas:["4973","4904","4905","4924","4926","4923","4922","5090","4920","4927","4928","4929","4166","4165","4164","4930"],
-    tiempos:[0,2,5,8,10,null,null,null,null,11,13,15,17,19,20,21],
+    tiempos:[0,2,4,7,9,null,null,null,null,10,12,14,16,18,19,20],
     tiemposVuelta:[16,null,null,null,null,15,14,12,11,10,8,6,4,2,1,0],
     terminales:["4973","4930"],
     /* Nota 127: donde no pasa, del GTFS de TITSA (lo explica la cabecera de este fichero). */
@@ -6934,14 +6935,14 @@ const TITSA_LINES = [
   },
   {
     id:"bus-122", numero:"122", nombre:"Santa Cruz — Caletillas — Candelaria — Polígono de Güímar",
-    color:"#EF6C00", tipo:"sur", frecuencia:"30 min", precio:"1,45 €", precioDesde:true, minutos:31, minutosVuelta:31,
+    color:"#EF6C00", tipo:"sur", frecuencia:"30 min", precio:"1,45 €", precioDesde:true, minutos:31, minutosVuelta:32,
     servicio:{ desde:"06:20", hasta:"00:05" },
-    /* Nota 128: recorrido, terminales, minutos, tiempos y trazado del GTFS de TITSA (horario completo del 08-12-2026
+    /* Nota 128: recorrido, terminales, minutos, tiempos y trazado del GTFS de TITSA (horario completo del 16-12-2026
        al 21-12-2026; tools/gtfs_recorridos.py), no los del comentario de arriba: el 1, hacia Candelaria, 23 paradas
-       (706 de 724 viajes-dia); el -1, hacia Intercambiador Santa Cruz, 19 paradas (724 de 742 viajes-dia). */
+       (303 de 311 viajes-dia); el -1, hacia Intercambiador Santa Cruz, 19 paradas (311 de 319 viajes-dia). */
     paradas:["9181","1747","1748","1151","2610","1115","7116","9413","1784","1782","2356","1104","1125","7199","7117","7118","7018","7052","7019","7020","7050","7021","7023","7024","7025","7026","8053","8128","8129","8028","8031","7045","7044","7043","7029"],
     tiempos:[0,4,6,8,11,11,12,null,null,null,null,null,null,null,14,16,17,null,18,20,null,21,23,24,25,26,28,28,29,30,30,null,null,null,31],
-    tiemposVuelta:[31,null,null,null,null,null,null,30,27,26,24,21,20,19,17,null,null,14,12,null,10,8,6,null,4,null,null,null,null,null,null,2,2,1,0],
+    tiemposVuelta:[32,null,null,null,null,null,null,31,28,26,24,21,20,19,17,null,null,14,12,null,10,8,6,null,4,null,null,null,null,null,null,2,2,1,0],
     terminales:["9181","7029"],
     /* Nota 127: donde no pasa, del GTFS de TITSA (lo explica la cabecera de este fichero). */
     noPasa:[
@@ -6978,9 +6979,9 @@ const TITSA_LINES = [
     /* Bucle: vuelve a Los Realejos. */
     color:"#2E7D32", tipo:"norte", frecuencia:"60-90 min", precio:"1,45 €", precioDesde:true, minutos:75,
     servicio:{ desde:"06:00", hasta:"21:05" },
-    /* Nota 128: recorrido, terminales, minutos, tiempos y trazado del GTFS de TITSA (horario completo del 08-12-2026
+    /* Nota 128: recorrido, terminales, minutos, tiempos y trazado del GTFS de TITSA (horario completo del 16-12-2026
        al 21-12-2026; tools/gtfs_recorridos.py), no los del comentario de arriba: circular, hacia El Mercado Centro de
-       Salud, 66 paradas (72 de 239 viajes-dia). */
+       Salud, 66 paradas (29 de 104 viajes-dia). */
     paradas:["5068","4159","5259","4160","5253","4190","4901","5031","5030","4329","4328","4160","4190","4191","5213","5068","5085","4118","5027","5174","5069","2737","5214","4302","4301","4300","4299","5241","4298","4297","4296","4295","4294","4293","4292","4291","5239","4290","4947","4948","5071","5072","5073","5074","5075","5076","4299","4300","4301","4302","5214","2737","5069","5227","5228","4129","4068","4069","5174","5258","5027","4076","4119","4159","5213","5068"],
     tiempos:[0,0,1,2,3,5,6,7,8,10,13,14,15,16,17,17,17,18,20,22,23,24,26,27,28,29,31,32,33,34,35,36,37,38,39,39,40,41,44,45,45,47,48,49,50,51,54,55,56,58,58,60,61,62,62,63,65,66,69,69.1,69.7,70.7,72.7,73.7,73.7,74.7],
     terminales:["5068","5068"],
@@ -7008,13 +7009,13 @@ const TITSA_LINES = [
        Su parada mas alejada de esta polilinea queda a 18 m.
        Titulo corregido: el anterior no sirve El Amparo. */
     id:"bus-358", numero:"358", nombre:"Icod — Santa Bárbara",
-    color:"#43A047", tipo:"norte", frecuencia:"60-90 min", precio:"1,45 €", precioDesde:true, minutos:10, minutosVuelta:10,
+    color:"#43A047", tipo:"norte", frecuencia:"60-90 min", precio:"1,45 €", precioDesde:true, minutos:9, minutosVuelta:10,
     servicio:{ desde:"06:45", hasta:"19:45" },
-    /* Nota 128: recorrido, terminales, minutos, tiempos y trazado del GTFS de TITSA (horario completo del 08-12-2026
+    /* Nota 128: recorrido, terminales, minutos, tiempos y trazado del GTFS de TITSA (horario completo del 16-12-2026
        al 21-12-2026; tools/gtfs_recorridos.py), no los del comentario de arriba: el 1, hacia Estación Icod, 15 paradas
-       (126 de 135 viajes-dia); el -1, hacia Santa Barbara, 15 paradas (126 de 144 viajes-dia). */
+       (54 de 58 viajes-dia); el -1, hacia Santa Barbara, 15 paradas (54 de 62 viajes-dia). */
     paradas:["4751","4750","4749","4748","4747","4746","4745","4744","4743","4742","4740","4762","4356","4741","4739","4357","4358"],
-    tiempos:[0,0,1,2,2,3,4,5,6,6,7,7,8,null,null,9,10],
+    tiempos:[0,0,1,2,2,3,4,4,5,5,6,6,7,null,null,8,9],
     tiemposVuelta:[10,9,9,8,7,6,6,5,4,3,2,null,null,2,1,0,0],
     terminales:["4751","4358"],
     /* Nota 127: donde no pasa, del GTFS de TITSA (lo explica la cabecera de este fichero). */
@@ -7048,9 +7049,9 @@ const TITSA_LINES = [
        Aqui el planificador preferira andar, y hace bien. */
     color:"#689F38", tipo:"norte", frecuencia:"45-60 min", precio:"1,45 €", precioDesde:true, minutos:6, minutosVuelta:6,
     servicio:{ desde:"07:00", hasta:"20:30" },
-    /* Nota 128: recorrido, terminales, minutos, tiempos y trazado del GTFS de TITSA (horario completo del 08-12-2026
+    /* Nota 128: recorrido, terminales, minutos, tiempos y trazado del GTFS de TITSA (horario completo del 16-12-2026
        al 21-12-2026; tools/gtfs_recorridos.py), no los del comentario de arriba: el 1, hacia Playa San Marcos, 9
-       paradas (213 de 213 viajes-dia); el -1, hacia Estación Icod, 9 paradas (211 de 211 viajes-dia). */
+       paradas (91 de 91 viajes-dia); el -1, hacia Estación Icod, 9 paradas (91 de 91 viajes-dia). */
     paradas:["4358","4432","4763","4775","4764","4765","4766","4767","4768","4769"],
     tiempos:[0,0,1,null,2,3,4,4,5,6],
     tiemposVuelta:[6,5,null,4,4,3,2,2,1,0],
@@ -7085,9 +7086,9 @@ const TITSA_LINES = [
        en el mapa, cae a 100 m de este punto. Es un cabo estrecho. */
     color:"#00695C", tipo:"norte", frecuencia:"60 min", precio:"1,45 €", precioDesde:true, minutos:16, minutosVuelta:20,
     servicio:{ desde:"09:00", hasta:"19:40" },
-    /* Nota 128: recorrido, terminales, minutos, tiempos y trazado del GTFS de TITSA (horario completo del 08-12-2026
+    /* Nota 128: recorrido, terminales, minutos, tiempos y trazado del GTFS de TITSA (horario completo del 16-12-2026
        al 21-12-2026; tools/gtfs_recorridos.py), no los del comentario de arriba: el 1, hacia Buenavista del Norte, 8
-       paradas (126 de 126 viajes-dia); el -1, hacia Punta de Teno, 8 paradas (126 de 126 viajes-dia). */
+       paradas (64 de 64 viajes-dia); el -1, hacia Punta de Teno, 8 paradas (64 de 64 viajes-dia). */
     paradas:["5195","5194","5246","5249","5251","5191","5190","4461"],
     tiempos:[0,3,12,13,14,15,16,16],
     tiemposVuelta:[20,16,7,4,3,2,1,0],
@@ -7101,14 +7102,14 @@ const TITSA_LINES = [
     /* La coordenada de La Corujera que llego era la de Mayorazgo, a diez
        kilometros. Se usa la del guachinche de La Corujera, que ya estaba en
        el mapa. */
-    color:"#00838F", tipo:"norte", frecuencia:"30-45 min", precio:"1,45 €", precioDesde:true, minutos:45, minutosVuelta:48,
+    color:"#00838F", tipo:"norte", frecuencia:"30-45 min", precio:"1,45 €", precioDesde:true, minutos:45, minutosVuelta:47,
     servicio:{ desde:"06:15", hasta:"21:20" },
-    /* Nota 128: recorrido, terminales, minutos, tiempos y trazado del GTFS de TITSA (horario completo del 08-12-2026
+    /* Nota 128: recorrido, terminales, minutos, tiempos y trazado del GTFS de TITSA (horario completo del 16-12-2026
        al 21-12-2026; tools/gtfs_recorridos.py), no los del comentario de arriba: el 1, hacia Plaza San Agustin, 48
-       paradas (45 de 250 viajes-dia); el -1, hacia La Corujera, 43 paradas (51 de 139 viajes-dia). */
+       paradas (20 de 107 viajes-dia); el -1, hacia La Corujera, 43 paradas (22 de 60 viajes-dia). */
     paradas:["4871","4829","5043","5041","5040","4828","4827","4826","5223","5222","4825","4824","4015","4823","4822","4821","4820","5220","4223","4846","4847","4009","4974","5056","5057","5172","4883","4051","4884","4902","4885","4886","4883","2774","5186","4819","4818","5167","4817","4816","4815","4814","4813","4812","4811","4810","4809","4808","4807","4806","5264","4162","4161","5173","4160","4190","5259"],
     tiempos:[0,1,3,4,5,5.4,6.4,7.4,8.4,null,8.4,10.4,11.4,13.4,14.4,14.4,16.4,17.4,18.4,null,19.4,20.4,21.4,24.4,25.4,26.4,27.4,null,null,27.4,28.4,28.4,null,null,null,29.4,30.4,31.4,31.4,32.4,33.4,33.4,34.4,35.4,36.4,36.4,37.4,38.4,38.4,40.4,41.4,42.4,43.4,null,44.4,45.4,null],
-    tiemposVuelta:[48,48,null,null,null,47,46,45,null,43,42,41,39,38,36,35,33,32,null,31,30,29,28,null,null,null,null,26,23,22,null,null,22,21,20,19,18,18,17,16,16,15,13,12,11,9,8,7,6,4,4,null,null,2,1,null,0],
+    tiemposVuelta:[47,47,null,null,null,46,46,45,null,43,42,41,39,38,36,35,33,32,null,31,30,29,28,null,null,null,null,26,23,22,null,null,22,21,20,19,18,18,17,16,16,15,13,12,11,9,8,7,6,4,4,null,null,2,1,null,0],
     terminales:["4871","5259"],
     /* Nota 127: donde no pasa, del GTFS de TITSA (lo explica la cabecera de este fichero). */
     noPasa:[
@@ -7148,9 +7149,9 @@ const TITSA_LINES = [
     id:"bus-424", numero:"424", nombre:"Los Cristianos — Torviscas Alta — CC El Duque",
     color:"#FF7043", tipo:"sur", frecuencia:"30-40 min", precio:"1,45 €", precioDesde:true, minutos:13, minutosVuelta:31,
     servicio:{ desde:"07:00", hasta:"21:30" },
-    /* Nota 128: recorrido, terminales, minutos, tiempos y trazado del GTFS de TITSA (horario completo del 08-12-2026
+    /* Nota 128: recorrido, terminales, minutos, tiempos y trazado del GTFS de TITSA (horario completo del 16-12-2026
        al 21-12-2026; tools/gtfs_recorridos.py), no los del comentario de arriba: el 1, hacia Los Cristianos, 25
-       paradas (223 de 223 viajes-dia); el -1, hacia Plaza el Duque, 26 paradas (209 de 209 viajes-dia). */
+       paradas (96 de 96 viajes-dia); el -1, hacia Plaza el Duque, 26 paradas (90 de 90 viajes-dia). */
     paradas:["8232","7165","7155","7154","7722","8233","8234","7449","8247","8230","8229","8228","8227","8226","8225","8224","8241","8223","8222","8221","8244","8085","8220","8219","7944","8033","8032","7147","7146","7145","7175","7144","7140"],
     tiempos:[0,0,null,1,1,2,2,null,null,null,3,3,3,4,4,4,5,null,5,6,6,null,7,8,8,9,null,10,10,11,12,null,13],
     tiemposVuelta:[31,null,30,29,28,null,null,27,26,25,24,23,22,21,20,20,null,19,18,17,null,16,15,13,12,null,10,7,5,3,null,1,0],
@@ -7208,9 +7209,9 @@ const TITSA_LINES = [
        TITSA). */
     color:"#0288D1", tipo:"municipal", frecuencia:"45-60 min", precio:"1,45 €", minutos:24, minutosVuelta:27,
     servicio:{ desde:"06:20", hasta:"21:00" },
-    /* Nota 128: recorrido, terminales, minutos, tiempos y trazado del GTFS de TITSA (horario completo del 08-12-2026
+    /* Nota 128: recorrido, terminales, minutos, tiempos y trazado del GTFS de TITSA (horario completo del 16-12-2026
        al 21-12-2026; tools/gtfs_recorridos.py), no los del comentario de arriba: el 1, hacia Los Vallitos, 17 paradas
-       (105 de 134 viajes-dia); el -1, hacia Intercambiador Santa Cruz, 18 paradas (134 de 134 viajes-dia). */
+       (46 de 58 viajes-dia); el -1, hacia Intercambiador Santa Cruz, 18 paradas (58 de 58 viajes-dia). */
     paradas:["9181","9314","9316","9317","9450","9210","9347","9346","9167","9318","9337","9319","9320","9384","9383","2762","9427","9321","9373","9430","9382","9429","2763","9375","9376","9377","9378"],
     tiempos:[0,3,5,6,null,null,null,null,8,9,null,10,12,13,13,14,15,null,null,null,null,null,16,19,20,22,24],
     tiemposVuelta:[null,null,null,null,27,23,22,20,18,null,17,16,13,null,null,null,null,11,10,10,8,7,7,5,4,2,0],
@@ -7248,9 +7249,9 @@ const TITSA_LINES = [
     /* Bucle cerrado: sale y vuelve al Intercambiador. */
     color:"#03A9F4", tipo:"municipal", frecuencia:"15-20 min", precio:"1,45 €", minutos:28,
     servicio:{ desde:"07:00", hasta:"20:30" },
-    /* Nota 128: recorrido, terminales, minutos, tiempos y trazado del GTFS de TITSA (horario completo del 08-12-2026
+    /* Nota 128: recorrido, terminales, minutos, tiempos y trazado del GTFS de TITSA (horario completo del 16-12-2026
        al 21-12-2026; tools/gtfs_recorridos.py), no los del comentario de arriba: circular, hacia Intercambiador Santa
-       Cruz, 18 paradas (660 de 660 viajes-dia). */
+       Cruz, 18 paradas (288 de 288 viajes-dia). */
     paradas:["2418","9385","9386","9387","9144","9146","9149","9152","9154","9158","9160","9163","9165","9346","9347","9210","9213","2418"],
     tiempos:[0,2,4,5,7,8,9,11,13,14,16,17,18,19,21,23,26,28],
     terminales:["2418","2418"],
@@ -7263,9 +7264,9 @@ const TITSA_LINES = [
     /* Nota 131: el nombre del GTFS de TITSA, «MUELLE NORTE RAMBLAS MORADITAS PARTE BAJA». */
     color:"#29B6F6", tipo:"municipal", frecuencia:"40-50 min", precio:"1,45 €", minutos:29, minutosVuelta:29,
     servicio:{ desde:"06:30", hasta:"21:10" },
-    /* Nota 128: recorrido, terminales, minutos, tiempos y trazado del GTFS de TITSA (horario completo del 08-12-2026
+    /* Nota 128: recorrido, terminales, minutos, tiempos y trazado del GTFS de TITSA (horario completo del 16-12-2026
        al 21-12-2026; tools/gtfs_recorridos.py), no los del comentario de arriba: el 1, hacia Muelle Norte, 28 paradas
-       (135 de 144 viajes-dia); el -1, hacia Las Moraditas de Taco, 24 paradas (135 de 135 viajes-dia). */
+       (60 de 64 viajes-dia); el -1, hacia Las Moraditas de Taco, 24 paradas (60 de 60 viajes-dia). */
     paradas:["9104","9445","9433","9100","9102","9105","2518","2517","2520","2521","2519","2515","2524","2525","2514","2513","2526","9132","9139","9146","9149","9152","9136","9144","9150","9154","9158","9160","9163","9165","9164","9166","9167","9170","9171","9173","9174","9176","9169","9172","9462"],
     tiempos:[0,null,null,1,2,4,4,5,6,7,null,8,9,9,null,null,null,10,12,14,15,17,null,null,null,19,20,22,23,24,null,null,26,27,27,27,27,28,null,null,29],
     tiemposVuelta:[29,28,27,26,25,24,null,null,null,null,22,20,null,null,19,18,17,16,null,null,null,null,15,14,12,8,7,5,null,null,4,3,2,null,null,null,null,null,1,1,0],
@@ -7359,9 +7360,9 @@ const TITSA_LINES = [
     id:"bus-112", numero:"112", nombre:"Santa Cruz — Los Cristianos (Directa)",
     color:"#FF5722", tipo:"sur", frecuencia:"15 min", precio:"1,45 €", precioDesde:true, minutos:50, minutosVuelta:57,
     servicio:{ desde:"06:00", hasta:"21:40" },
-    /* Nota 128: recorrido, terminales, minutos, tiempos y trazado del GTFS de TITSA (horario completo del 08-12-2026
+    /* Nota 128: recorrido, terminales, minutos, tiempos y trazado del GTFS de TITSA (horario completo del 16-12-2026
        al 21-12-2026; tools/gtfs_recorridos.py), no los del comentario de arriba: el 1, hacia Intercambiador Santa
-       Cruz, 3 paradas (424 de 424 viajes-dia); el -1, hacia Los Cristianos, 2 paradas (425 de 425 viajes-dia). */
+       Cruz, 3 paradas (184 de 184 viajes-dia); el -1, hacia Los Cristianos, 2 paradas (184 de 184 viajes-dia). */
     paradas:["7140","9413","9181"],
     tiempos:[0,49,50],
     tiemposVuelta:[57,null,0],
@@ -7386,9 +7387,9 @@ const TITSA_LINES = [
     /* Nota 131: el nombre del GTFS de TITSA, «SANTA CRUZ ENLACE GÜÍMAR SAN ISIDRO». */
     color:"#D84315", tipo:"sur", frecuencia:"25 min", precio:"1,45 €", precioDesde:true, minutos:52, minutosVuelta:65,
     servicio:{ desde:"05:35", hasta:"21:40" },
-    /* Nota 128: recorrido, terminales, minutos, tiempos y trazado del GTFS de TITSA (horario completo del 08-12-2026
+    /* Nota 128: recorrido, terminales, minutos, tiempos y trazado del GTFS de TITSA (horario completo del 16-12-2026
        al 21-12-2026; tools/gtfs_recorridos.py), no los del comentario de arriba: el 1, hacia San Isidro, 13 paradas
-       (322 de 336 viajes-dia); el -1, hacia Intercambiador Santa Cruz, 14 paradas (322 de 336 viajes-dia). */
+       (138 de 144 viajes-dia); el -1, hacia Intercambiador Santa Cruz, 14 paradas (138 de 144 viajes-dia). */
     paradas:["9181","9413","7123","7124","7125","7126","7191","7190","7189","7127","7128","7187","7129","7130","7131","7184","7132","7133","7134"],
     tiempos:[0,null,25,28,30,31,null,null,null,33,36,null,39,41,43,null,45,46,52],
     tiemposVuelta:[65,65,34,null,null,null,29,27,25,24,null,19,16,14,null,12,9,7,0],
@@ -7418,9 +7419,9 @@ const TITSA_LINES = [
     id:"bus-128", numero:"128", nombre:"Santa Cruz — Arafo — Güímar",
     color:"#6D4C41", tipo:"sur", frecuencia:"65 min", precio:"1,45 €", precioDesde:true, minutos:41, minutosVuelta:43,
     servicio:{ desde:"05:35", hasta:"21:35" },
-    /* Nota 128: recorrido, terminales, minutos, tiempos y trazado del GTFS de TITSA (horario completo del 08-12-2026
-       al 21-12-2026; tools/gtfs_recorridos.py), no los del comentario de arriba: el 1, hacia Güímar, 36 paradas (90 de
-       90 viajes-dia); el -1, hacia Intercambiador Santa Cruz, 34 paradas (81 de 90 viajes-dia). */
+    /* Nota 128: recorrido, terminales, minutos, tiempos y trazado del GTFS de TITSA (horario completo del 16-12-2026
+       al 21-12-2026; tools/gtfs_recorridos.py), no los del comentario de arriba: el 1, hacia Güímar, 36 paradas (40 de
+       40 viajes-dia); el -1, hacia Intercambiador Santa Cruz, 34 paradas (36 de 40 viajes-dia). */
     paradas:["9181","1747","1748","1151","2610","1115","7116","9413","1784","1782","2356","1104","1125","7199","7117","7118","7119","7058","7196","7195","7111","7059","2244","7060","7061","7062","2821","7063","2788","7067","8176","8177","8052","7064","7065","7066","2788","7067","7065","7064","8052","8177","8176","7068","7069","7070","7071","7072","7073","7074","2247"],
     tiempos:[0,4,6,7,10,10,11,null,null,null,null,null,null,null,13,15,17,20,null,null,null,22,24,26,27,28,28,29,30,30,31,32,33,34,35,36,36,36,null,null,null,null,null,36,37,37,38,38,39,40,41],
     tiemposVuelta:[43,null,null,null,null,null,null,42,39,37,35,32,31,30,28,26,null,null,24,21,20,19,17,16,15,14,14,13,null,null,null,null,null,null,null,12,null,null,11,10,9,8,7,6,5,5,4,3,2,1,0],
@@ -7474,17 +7475,17 @@ const TITSA_LINES = [
        Su parada mas alejada de esta polilinea queda a 8 m.
        Horario medido el 20260908 (Tue): 18 salidas. */
     id:"bus-385", numero:"385", nombre:"Circular Puerto de la Cruz — El Durazno — Jardín Botánico",
-    color:"#0097A7", tipo:"municipal", frecuencia:"45 min", precio:"1,45 €", precioDesde:true, minutos:21,
+    color:"#0097A7", tipo:"municipal", frecuencia:"45 min", precio:"1,45 €", precioDesde:true, minutos:17,
     servicio:{ desde:"07:15", hasta:"21:05" },
-    /* Nota 128: recorrido, terminales, minutos, tiempos y trazado del GTFS de TITSA (horario completo del 08-12-2026
-       al 21-12-2026; tools/gtfs_recorridos.py), no los del comentario de arriba: circular, hacia Puerto de la Cruz, 21
-       paradas (162 de 162 viajes-dia). */
-    paradas:["5090","4922","4042","5266","5267","5268","5269","5270","5271","5272","5273","5274","4043","5275","5276","5277","4095","4096","4177","5088","5090"],
-    tiempos:[0,2,3,4,5,6,7,9,10,11,12,13,13,15,15,16,17,18,19,20,21],
+    /* Nota 128: recorrido, terminales, minutos, tiempos y trazado del GTFS de TITSA (horario completo del 16-12-2026
+       al 21-12-2026; tools/gtfs_recorridos.py), no los del comentario de arriba: circular, hacia Puerto de la Cruz, 22
+       paradas (48 de 66 viajes-dia). */
+    paradas:["5090","4922","4042","5266","5278","5267","5268","5269","5270","5271","5272","5273","5274","4043","5275","5276","5277","4095","4096","4177","5088","5090"],
+    tiempos:[0,2,3,4,5,5,6,7,9,10,11,12,13,13,14,14,14,14,14,15,17,17],
     terminales:["5090","5090"],
-    /* Trazado real de la carretera (nota 128): la forma 3166 del GTFS de TITSA, con Douglas-Peucker a 12 m: 72 puntos
-       de 469, 9.4 km; las paradas, a 3 m de media. */
-    via:[[28.4134,-16.55479],[28.4131,-16.55447],[28.41454,-16.55211],[28.41496,-16.54845],[28.41479,-16.54817],[28.4142,-16.54819],[28.41424,-16.54653],[28.41381,-16.54614],[28.41267,-16.54396],[28.41281,-16.54303],[28.4137,-16.54123],[28.41185,-16.54031],[28.41076,-16.5393],[28.40996,-16.53896],[28.40848,-16.53769],[28.40684,-16.53662],[28.40649,-16.53656],[28.40634,-16.53625],[28.40519,-16.53534],[28.405,-16.53538],[28.40345,-16.53766],[28.4038,-16.53805],[28.40482,-16.53855],[28.4066,-16.53623],[28.40876,-16.53789],[28.41003,-16.53861],[28.41199,-16.53531],[28.41229,-16.53325],[28.41215,-16.53293],[28.41234,-16.53274],[28.41252,-16.53299],[28.41235,-16.53323],[28.41216,-16.53509],[28.4102,-16.53862],[28.41032,-16.53891],[28.41199,-16.5403],[28.41374,-16.54116],[28.41374,-16.54149],[28.41274,-16.54345],[28.41276,-16.54428],[28.41109,-16.54516],[28.41062,-16.545],[28.40948,-16.54535],[28.40824,-16.54532],[28.40765,-16.54515],[28.40716,-16.54416],[28.4072,-16.54373],[28.40791,-16.54407],[28.40817,-16.54499],[28.40909,-16.54535],[28.4092,-16.54625],[28.40914,-16.54653],[28.4081,-16.54779],[28.40742,-16.54754],[28.40696,-16.5476],[28.40766,-16.54963],[28.40745,-16.55099],[28.40789,-16.55321],[28.40838,-16.55343],[28.40847,-16.55376],[28.40817,-16.55482],[28.4082,-16.55532],[28.40786,-16.55608],[28.40832,-16.55688],[28.40857,-16.55831],[28.40892,-16.55895],[28.40926,-16.55911],[28.41034,-16.5591],[28.41078,-16.55741],[28.41157,-16.55685],[28.41306,-16.55451],[28.4134,-16.55479]]
+    /* Trazado real de la carretera (nota 128): la forma 3087 del GTFS de TITSA, con Douglas-Peucker a 12 m: 72 puntos
+       de 477, 9.6 km; las paradas, a 3 m de media. */
+    via:[[28.4134,-16.55479],[28.41496,-16.54845],[28.41479,-16.54817],[28.4142,-16.54819],[28.41424,-16.54653],[28.41381,-16.54614],[28.41267,-16.54396],[28.41281,-16.54303],[28.4137,-16.54123],[28.41334,-16.54106],[28.41162,-16.54201],[28.41068,-16.5415],[28.40987,-16.54155],[28.40973,-16.53984],[28.40985,-16.53873],[28.40684,-16.53662],[28.40649,-16.53656],[28.40634,-16.53625],[28.40519,-16.53534],[28.405,-16.53538],[28.40345,-16.53766],[28.4038,-16.53805],[28.40482,-16.53855],[28.4066,-16.53623],[28.40876,-16.53789],[28.41003,-16.53861],[28.41199,-16.53531],[28.41229,-16.53325],[28.41215,-16.53293],[28.41234,-16.53274],[28.41252,-16.53299],[28.41235,-16.53323],[28.41216,-16.53509],[28.4102,-16.53862],[28.41032,-16.53891],[28.41199,-16.5403],[28.41374,-16.54116],[28.41374,-16.54149],[28.41274,-16.54345],[28.41276,-16.54428],[28.41109,-16.54516],[28.41062,-16.545],[28.40948,-16.54535],[28.40824,-16.54532],[28.40765,-16.54515],[28.40716,-16.54416],[28.4072,-16.54373],[28.40791,-16.54407],[28.40817,-16.54499],[28.40909,-16.54535],[28.4092,-16.54625],[28.40914,-16.54653],[28.4081,-16.54779],[28.40742,-16.54754],[28.40696,-16.5476],[28.40766,-16.54963],[28.40745,-16.55099],[28.40789,-16.55321],[28.40838,-16.55343],[28.40847,-16.55376],[28.40817,-16.55482],[28.4082,-16.55532],[28.40786,-16.55608],[28.40832,-16.55688],[28.40857,-16.55831],[28.40892,-16.55895],[28.40926,-16.55911],[28.41034,-16.5591],[28.41078,-16.55741],[28.41157,-16.55685],[28.41306,-16.55451],[28.4134,-16.55479]]
   },
   {
     /* Del GTFS oficial de TITSA (13-ago-2026). Ruta "SAN ISIDRO COSTA ADEJE LA CALETA".
@@ -7495,9 +7496,9 @@ const TITSA_LINES = [
     id:"bus-452", numero:"452", nombre:"San Isidro — Costa Adeje — La Caleta",
     color:"#E64A19", tipo:"sur", frecuencia:"40 min", precio:"1,45 €", precioDesde:true, minutos:46, minutosVuelta:50,
     servicio:{ desde:"05:50", hasta:"23:30" },
-    /* Nota 128: recorrido, terminales, minutos, tiempos y trazado del GTFS de TITSA (horario completo del 08-12-2026
-       al 21-12-2026; tools/gtfs_recorridos.py), no los del comentario de arriba: el 1, hacia El Risco, 23 paradas (138
-       de 163 viajes-dia); el -1, hacia La Caleta de Adeje, 23 paradas (161 de 175 viajes-dia). */
+    /* Nota 128: recorrido, terminales, minutos, tiempos y trazado del GTFS de TITSA (horario completo del 16-12-2026
+       al 21-12-2026; tools/gtfs_recorridos.py), no los del comentario de arriba: el 1, hacia El Risco, 23 paradas (65
+       de 76 viajes-dia); el -1, hacia La Caleta de Adeje, 23 paradas (73 de 79 viajes-dia). */
     paradas:["7160","7159","7158","7157","7164","7165","7156","7155","7154","7722","7449","8174","8175","7151","7142","7944","7177","7178","7138","7137","7136","7180","7135","8188","7134","7352","7265","7264","7789","7790"],
     tiempos:[0,0,1,2,3,4,null,null,6,7,9,11,null,13,15,18,24,27,null,null,32,34,null,null,37,39,40,42,45,46],
     tiemposVuelta:[50,49,48,47,null,null,46,44,43,42,41,null,39,37,34,33,null,null,27,25,20,null,17,15,11,null,7,4,1,0],
@@ -7620,9 +7621,9 @@ const TITSA_LINES = [
     id:"bus-909", numero:"909", nombre:"Intercambiador — Barrio de la Alegría",
     color:"#3949AB", tipo:"municipal", frecuencia:"30 min", precio:"1,45 €", minutos:16, minutosVuelta:15,
     servicio:{ desde:"06:15", hasta:"21:15" },
-    /* Nota 128: recorrido, terminales, minutos, tiempos y trazado del GTFS de TITSA (horario completo del 08-12-2026
+    /* Nota 128: recorrido, terminales, minutos, tiempos y trazado del GTFS de TITSA (horario completo del 16-12-2026
        al 21-12-2026; tools/gtfs_recorridos.py), no los del comentario de arriba: el 1, hacia Barrio de la Alegría, 13
-       paradas (183 de 183 viajes-dia); el -1, hacia Intercambiador Santa Cruz, 12 paradas (183 de 183 viajes-dia). */
+       paradas (80 de 80 viajes-dia); el -1, hacia Intercambiador Santa Cruz, 12 paradas (80 de 80 viajes-dia). */
     paradas:["9181","9393","9351","9352","9353","9354","9450","9213","9210","9347","9346","9167","9170","9171","9338","9169","9172","9344","9343","9339","9340","9341"],
     tiempos:[0,4,7,8,9,10,null,null,null,null,null,13,14,14,15,null,null,null,null,15,16,16],
     tiemposVuelta:[null,null,null,null,null,null,15,13,10,8,6,4,null,null,null,3,2,2,1,0,null,0],
