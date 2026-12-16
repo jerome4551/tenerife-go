@@ -14864,6 +14864,77 @@ mal (los flujos siguen saliendo solo por horario o a mano); `tools/auditar_segur
 **Lo que queda.** Ver cómo sale el reloj de GitHub con una vuelta cada día; y, con aviso, cuántos comentarios deja en
 la incidencia.
 
+## acorn dentro del repositorio, para el robot de los horarios (15 y 16 de diciembre)
+
+**De dónde sale.** Con la nota 136, el robot de los horarios rehace los recorridos cuando TITSA los cambia, pero solo
+si antes pasa `node tools/verificar_red.js`. El 15 de diciembre, lanzado a mano a las 16:37 UTC, dejó todo como estaba
+y lo dijo en la incidencia #5: «la red (node tools/verificar_red.js): salió con 1 (… Cannot find module 'acorn'…)».
+`verificar_red.js` analiza `datos/titsa.js` con acorn, que esta máquina tiene en `/opt` y el ordenador de GitHub no; y
+los flujos no pueden instalar nada (`tools/auditar_flujos.py`). Jérôme: «si hazlo».
+
+**Lo que entra.** Un commit. `tools/vendor/acorn.js`: el `dist/acorn.js` de acorn 8.18.0, del paquete de npm (su suma
+sha512 cuadra con la que publica el registro), idéntico byte a byte al que ya usaba esta máquina; sha256
+fc3ed7b81e58464715d0291402892f22c3d86ea75302645a330390f85d8015c9, 245.232 bytes; sin `require`, sin `eval` y sin red.
+Su licencia, `tools/vendor/LICENSE-acorn.txt` (MIT). `tools/acorn_local.js` lo busca ahí primero y, si no, donde
+antes; así lo usan los nueve controles que lo cargan. Y una frase en la fila de `tools/` del `README.md`. La app no lo
+carga: `tools/` nunca entra en `app/www/` (`tools/app_preparar.js`) y ni `index.html` ni `sw.js` lo nombran.
+
+**Puesto y comprobado aquí.** `node tools/verificar_red.js` carga la copia de `tools/vendor/` y dice «los controles
+pasan» (rc 0). La auditoría entera de acorn solo salió en verde en los tramos 1 a 9; en el 10, el rojo del cielo del
+apartado siguiente, que no viene de acorn (se paró a mano en el 11). La de acorn con ese arreglo encima, entera y en
+verde, va en el apartado siguiente; en ella, `verificar_red.js`, el control de la red, ya con la copia de
+`tools/vendor/`. Aparte, con ella: `tools/gtfs_horarios.py --probar`, 126; `tools/robot_recorridos.py --probar`, 28
+(las 106 líneas de frecuencia con recorrido, la 385, la 904 y la 914 entre ellas); `tools/gtfs_recorridos.py
+--probar`, 45; y `tools/vigia_estados.py --probar`, 31. Todos en verde.
+
+**Y un comentario.** El commit del reloj diario (15 de diciembre) cambió cinco comentarios que decían «los lunes y los
+jueves» y se dejó uno, el de la sección del robot en `tools/auditar.sh`. Va en un commit aparte, después de la
+auditoría: solo esa línea de comentario (el fichero sigue con 491 líneas y la auditoría hace lo mismo).
+
+**Lo que queda.** Lanzar a mano el robot de los horarios después de publicar y ver si rehace los recorridos de la 385,
+la 904 y la 914, las tres de la incidencia #5.
+
+## Cielo: los avisos pasadas 36 horas (16 de diciembre)
+
+**De dónde sale.** La auditoría entera del apartado anterior salió en rojo en el tramo 10, el 16 de diciembre a las
+02:26 UTC: `tools/auditar_cielo.js`, 2 mal de 332. El aviso de las Gemínidas no se quedaba guardado y la víspera no lo
+enseñaba. La prueba usaba las Gemínidas de 2026 con el reloj de hoy: el aviso se guarda con la hora de su máximo
+(`lluvia|GEM|2026-12-14T13`, el 14 de diciembre a las 13 y pico UTC), y desde la 01:00 UTC del 16 ya habían pasado 36
+horas. La app borra un aviso 36 horas después de su evento, pero el calendario enseña dos días de lo pasado: entre las
+36 y las 48 horas, la fila seguía ofreciendo «Recordármelo en la app», que al pulsarlo decía «Guardado», pasaba a
+«Quitar» y se borraba en el acto. Un fallo de la app que la prueba vio por la fecha.
+
+**Lo que entra.** Un commit. `modulos/cielo.js`: un solo plazo para los dos sitios (`AVISO_VIVO`, 36 horas); pasado
+ese plazo, la fila ya no ofrece «Recordármelo en la app» y sigue ofreciendo «Añadir a mi calendario». Ningún texto
+nuevo: nada que traducir. `tools/auditar_cielo.js`: el aviso se pone con el reloj de la página en el 10 de diciembre
+de 2026 (la víspera ya lo ponía en el 12), y un control nuevo mira el 16 de diciembre a las 06:00 UTC: las Gemínidas
+de 2026, sin «Recordármelo»; las de 2027, con él.
+
+**Puesto y comprobado aquí.** Encima de acorn. `tools/auditar_cielo.js` solo: 333 de 333 (uno más, el nuevo), a las
+02:38 UTC del 16.
+
+**La auditoría entera de los dos apartados** (acorn y este, encima del `main` de las 20:54 UTC del 15 de diciembre,
+`6f3e512`, el árbol `8887e48`), de las 02:38 a las 07:17 UTC del 16 de diciembre, sección a sección en once tramos,
+cada uno con su registro: los once, y la app, en verde. Lo que dice: 1147 lugares, 103 con alias; preguntados al
+asistente en los once idiomas, los 1147 por su nombre entero y las 52 categorías por su rótulo; 200 pantallas y fichas
+por idioma, y ningún texto sin traducir; 1.135 etiquetas distintas; 162.525 textos leídos en el registro; 2.380
+nombres propios en cirílico y ninguna variante sospechosa; los idiomas, 61 tablas y 4.039 filas, y el barrido, 6.529
+filas completas en búlgaro, polaco y rumano; la seguridad y la codificación, 81 comprobaciones, y la CSP, 80; las
+guaguas, 83 de 83; las rutas, 107 de 107; la dirección de «A→B», 155 de 155; «Organice su día», 686 de 686, y sus
+botones, 76 de 76; los avisos de AEMET, 32 de 32 y 200 de 200; el «atrás» del móvil, 25 de 25, y las cifras rectas,
+14; el service worker, 149; el mapa, 137, y el globo del borde, 83; «He olvidado mi contraseña», 122 de 122; la página
+de la cuenta, 239 de 239; lo que pide Google Play, 270 de 270; el aviso de instalar, 79 de 79; el estado de los
+lugares, 29 de 29; el perfil, 155; «Su cuerpo», 879; el entrenador, 89; la isla en 3D, 57; las emergencias, 305 y 42;
+«Antes de salir» y «Mi coche», 250; el «Pase de viaje», 475 de 475; el cielo, 333 de 333 (con el control nuevo); los
+tours de Jérôme, en los once idiomas y en cuatro tamaños; y `app/www/`, 260 ficheros. Y el árbol, sin cambios al
+acabar. Después, encima del `main` de las 08:10 UTC del 16 de diciembre (doce commits de los robots: las alertas, los
+avisos de AEMET y los terremotos, tres cada uno, los elementos de los satélites, dos, y el boletín del INVOLCAN, uno;
+ninguno en un fichero de estos apartados; los cuatro commits (acorn, el cielo, el comentario y el de estas entradas),
+con la misma huella, y el árbol que da juntarlos a tres bandas), los controles de los ficheros de los robots y de la
+app, en verde, con el cielo entero: 333 de 333; y los de este fichero, en verde.
+
+**Lo que queda.** Nada.
+
 ## La política de privacidad · lo que decía y lo que la app hace
 
 Decía dos cosas que no eran ciertas, en los diez idiomas:
