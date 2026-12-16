@@ -73,7 +73,7 @@ from collections import defaultdict
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import vigia_titsa                          # noqa: E402
-from vigia_titsa import horario_completo, SinAcceso   # la misma regla del horario completo que el vigia  # noqa: E402
+from vigia_titsa import horario_completo, SinAcceso, UMBRAL_COMPLETO   # la misma regla del horario completo que el vigia  # noqa: E402
 
 SALIDA = os.path.join(RAIZ, 'datos', 'titsa-horarios.json')
 CASA_MIN = 2              # paradas de un viaje que tienen que estar en el recorrido de la app, en su orden, para que
@@ -870,8 +870,11 @@ def calcular(datos):
               'de frecuencia, por sentido (1 y -1, como en «lineas»), cuando esta en servicio cada dia del horario '
               'completo: [primera salida, ultima salida] de cada tramo de salidas sin huecos de mas de dos horas, en el '
               'dia en que empieza (minutos desde las 00:00 de ese dia; pasan de 1440 si acaba al dia siguiente); la app '
-              'ofrece la linea en A→B solo dentro de ellas, en el sentido del viaje.'),
-        'fuente': {'sha256': sha, 'bytes': len(datos), 'fecha_del_zip': '%04d-%02d-%02d %02d:%02d' % fecha_zip[:5]},
+              'ofrece la linea en A→B solo dentro de ellas, en el sentido del viaje. «fuente»: el GTFS (su huella, sus '
+              'bytes y la fecha de sus ficheros) y «viajes_laborable», los viajes de un laborable del horario completo '
+              '(la referencia de su regla); el robot no escribe un fichero nuevo con menos del 80 % de esos viajes.'),
+        'fuente': {'sha256': sha, 'bytes': len(datos), 'fecha_del_zip': '%04d-%02d-%02d %02d:%02d' % fecha_zip[:5],
+                   'viajes_laborable': hc['referencia'] if hc else None},
         'desde': desde.isoformat(), 'hasta': hasta.isoformat(),
         'servicios': servicios,
         'lineas': viajes,
@@ -1126,6 +1129,16 @@ def juzgar(salida, viejo, hoy, fijas=None, fest=None, extra=None):
         if ln < lv - PIERDE_LINEAS or vn < PIERDE_VIAJES * vv:
             alarma.append('El fichero nuevo tendría %d líneas y %d viajes; el de ahora tiene %d y %d. No se escribe: hay que mirar '
                           'el GTFS de TITSA antes.' % (ln, vn, lv, vv))
+        # la memoria (16 de diciembre de 2026): los viajes de un laborable del horario completo, contra los del fichero de
+        # ahora. Cuando el GTFS ya no trae entero lo que viene y el corte llega a hoy, su propia referencia es la de despues
+        # del corte, y la regla del horario completo no lo puede ver: el fichero de ahora, si.
+        antes, ahora = (viejo.get('fuente') or {}).get('viajes_laborable'), (salida.get('fuente') or {}).get('viajes_laborable')
+        if antes and ahora and ahora < UMBRAL_COMPLETO * antes:
+            alarma.append('El horario completo de TITSA baja de %d a %d viajes cada laborable (menos del %d %% de los del fichero '
+                          'de ahora): es lo que pasa cuando su GTFS ya no trae entero lo que viene (el del 16-12-2026, 37 líneas '
+                          'sin ningún viaje desde el 22-12). No se escribe: la app sigue con el fichero de ahora, hasta el %s, y '
+                          'después con su estimación. Si es un horario nuevo de TITSA de verdad, se mira en una nota.'
+                          % (antes, ahora, round(UMBRAL_COMPLETO * 100), viejo.get('hasta')))
     return ('alarma' if alarma else 'aviso' if aviso else 'en-orden'), alarma + aviso
 
 
@@ -1330,6 +1343,16 @@ def probar():
     ok(juzgar(s2, None, dt.date(2099, 1, 5))[0] == 'en-orden', 'todo con horario y 13 días por delante: en orden')
     ok(juzgar(s2, None, dt.date(2099, 1, 14))[0] == 'aviso', 'el horario completo se acaba en 4 días: aviso')
     ok(juzgar(s2, None, dt.date(2099, 1, 19))[0] == 'alarma', 'el horario completo ya se acabó: alarma')
+    # la memoria (16-12-2026): los viajes de un laborable, contra los del fichero de ahora
+    ok(isinstance(s['fuente'].get('viajes_laborable'), int) and s['fuente']['viajes_laborable'] > 0,
+       'el fichero lleva los viajes de un laborable de su horario completo (%s)' % s['fuente'].get('viajes_laborable'))
+    con = lambda h, v: dict(h, fuente=dict(h['fuente'], viajes_laborable=v))
+    n, m = juzgar(con(s2, 4022), con(s2, 6420), dt.date(2099, 1, 5))
+    ok(n == 'alarma' and any('de 6420 a 4022' in x and 'No se escribe' in x and 'hasta el 2099-01-18' in x for x in m),
+       'con menos del 80 % de los viajes de un laborable del fichero de ahora (6420 → 4022, como el 22-12-2026): alarma, no se escribe')
+    ok(juzgar(con(s2, 6166), con(s2, 6420), dt.date(2099, 1, 5))[0] == 'en-orden', 'con el 96 % (6420 → 6166): en orden')
+    viejo_sin = dict(s2, fuente={k: v for k, v in s2['fuente'].items() if k != 'viajes_laborable'})
+    ok(juzgar(con(s2, 4022), viejo_sin, dt.date(2099, 1, 5))[0] == 'en-orden', 'un fichero de antes sin la cifra: no se compara')
     # las horas de las frecuencias de datos/titsa.js: la de la 348 de verdad («09:30 · vuelta 16:00»), con sus dos salidas
     # en el GTFS de prueba, en orden; con otra hora, aviso con la línea y la hora
     f348 = [L['bus-348']]

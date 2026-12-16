@@ -101,7 +101,7 @@ NECESARIOS = ('agency.txt', 'routes.txt', 'stops.txt', 'trips.txt', 'stop_times.
 AVISO_FIN_DIAS = 60
 AVISO_HORARIO_DIAS = 14
 UMBRAL_COMPLETO = 0.8          # un laborable con menos del 80 % de los viajes de referencia no es el horario completo
-LABORABLES_REF = 10            # los diez primeros laborables desde hoy dan la referencia
+LABORABLES_REF = 10            # la referencia: de los diez primeros laborables desde hoy, los de antes del corte
 MAX_DIAS_CALENDARIO = 800      # una fila de calendar.txt no se recorre mas alla
 EJEMPLOS = 12
 DIAS = ('monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday', 'sunday')
@@ -334,21 +334,25 @@ def leer_gtfs(datos):
 
 def horario_completo(viajes, hoy):
     """Hasta que dia llega el horario completo de los laborables (DEDUCIDO).
-    Referencia: la mediana de los LABORABLES_REF primeros laborables desde hoy.
     El horario completo acaba el dia antes del primer laborable a partir del
     cual TODOS los laborables bajan del UMBRAL_COMPLETO de la referencia (un
-    festivo suelto en medio no lo corta)."""
+    festivo suelto en medio no lo corta). Referencia: la mediana de los
+    laborables de ANTES de ese corte (de los LABORABLES_REF primeros desde hoy,
+    como mucho). Hasta el 16-12-2026 era la de los LABORABLES_REF primeros,
+    tambien los de despues del corte: con el corte a menos de cinco laborables,
+    la mediana ya era la de despues, nada bajaba de ella y el horario
+    «completo» llegaba hasta el final del GTFS (con el del 16-12-2026, hasta el
+    14-06-2027, y 37 lineas sin ningun viaje desde el 22-12)."""
     lab = [(d, viajes[d]) for d in sorted(viajes) if d >= hoy and d.weekday() < 5]
     if len(lab) < LABORABLES_REF:
         return None
-    ref = int(round(mediana([n for _, n in lab[:LABORABLES_REF]])))
-    k = len(lab)
-    while k > 0 and lab[k - 1][1] < UMBRAL_COMPLETO * ref:
-        k -= 1
-    if k == len(lab):
-        return {'hasta': max(viajes), 'referencia': ref, 'despues': None, 'hasta_el_final': True}
-    return {'hasta': lab[k][0] - dt.timedelta(days=1), 'referencia': ref,
-            'despues': int(round(mediana([n for _, n in lab[k:]]))), 'hasta_el_final': False}
+    n = [x for _, x in lab]
+    for k in range(1, len(lab)):
+        ref = int(round(mediana(n[:min(k, LABORABLES_REF)])))
+        if all(x < UMBRAL_COMPLETO * ref for x in n[k:]):
+            return {'hasta': lab[k][0] - dt.timedelta(days=1), 'referencia': ref,
+                    'despues': int(round(mediana(n[k:]))), 'hasta_el_final': False}
+    return {'hasta': max(viajes), 'referencia': int(round(mediana(n[:LABORABLES_REF]))), 'despues': None, 'hasta_el_final': True}
 
 
 def leer_red_app(texto):
@@ -816,6 +820,11 @@ def probar():
         reg, txt, niv, _ = una(tmp, 'horario', bajar_fn=red(_gtfs_prueba(hoy, completo=8)))
         ok(niv == 'aviso' and 'horario completo de los laborables acaba pronto' in txt and reg['gtfs']['horario_completo_hasta'] == '2099-01-12',
            'el horario completo que acaba en menos de %d días: aviso (%s)' % (AVISO_HORARIO_DIAS, reg['gtfs']['horario_completo_hasta']))
+        reg, txt, niv, _ = una(tmp, 'corte-cerca', bajar_fn=red(_gtfs_prueba(hoy, completo=3)))
+        ok(reg['gtfs']['horario_completo_hasta'] == '2099-01-07' and reg['gtfs']['viajes_laborable_referencia'] == 10
+           and reg['gtfs']['viajes_laborable_despues'] == 4 and niv == 'aviso',
+           'con el corte a tres laborables, la referencia es la de antes del corte (10, no 4): hasta el %s (como el GTFS del '
+           '16-12-2026, que con la de los diez primeros llegaba «completo» hasta junio)' % reg['gtfs']['horario_completo_hasta'])
         reg, txt, niv, _ = una(tmp, 'hueco', bajar_fn=red(_gtfs_prueba(hoy, sin_dia=3)))
         ok(niv == 'aviso' and '1 días sin ningún servicio' in txt and '2099-01-08' in txt, 'un día sin ningún servicio: aviso con su fecha')
 
