@@ -4990,6 +4990,10 @@
      y, los dos dias de antes, sale arriba del todo al abrir el panel: una
      web sin servidor no puede despertar a nadie, y se dice. */
   var AVISOS_CLAVE = 'tgo_cielo_avisos_v1';
+  /* un aviso vive hasta 36 horas despues de su evento (eventosAvisados lo
+     quita luego). El calendario ensena dos dias de lo pasado: pasado ese
+     plazo, no ofrece «Recordarmelo en la app» (se guardaria y se borraria). */
+  var AVISO_VIVO = 36 * 3600000;
   function idEvento(e) {
     var que = e.s ? e.s.clave : e.l ? e.l.id : (e.p || e.k || (e.a ? e.a + '-' + e.b : '') || (e.q !== undefined ? 'q' + e.q : '') || (e.global || e.kind || ''));
     return e.tipo + '|' + que + (e.tipo !== 'paso' && e.ini !== undefined ? (e.ini ? '|ini' : '|fin') : '') + '|' + e.t.toISOString().slice(0, 13);
@@ -5007,7 +5011,7 @@
   function quitarAvisos() { guardarAvisos([]); }
   /* los eventos avisados que siguen en el calendario (los pasados, fuera) */
   function eventosAvisados() {
-    var l = avisos(), ahora = Date.now(), vivos = l.filter(function (a) { return a.t > ahora - 36 * 3600000; });
+    var l = avisos(), ahora = Date.now(), vivos = l.filter(function (a) { return a.t > ahora - AVISO_VIVO; });
     if (vivos.length !== l.length) guardarAvisos(vivos);
     if (!vivos.length) return [];
     var ids = {}; vivos.forEach(function (a) { ids[a.id] = true; });
@@ -5027,7 +5031,8 @@
       var c = S.avisosCaja; if (c) pintarMisAvisos(c, S.avisosOpc);
     });
     pintarB2();
-    caja.appendChild(b1); caja.appendChild(b2);
+    caja.appendChild(b1);
+    if (e.t.getTime() > Date.now() - AVISO_VIVO) caja.appendChild(b2);
     return caja;
   }
   function alCalendario(e, boton) {

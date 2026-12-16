@@ -2021,6 +2021,9 @@ async function quejas(b) {
   /* los avisos: ponerlo, verlo arriba en «esta noche» la vispera (con el
      reloj de la pagina puesto en el 12 de diciembre), quitarlos todos */
   await p.exposeFunction('__vispera', async () => { await p.clock.setFixedTime(new Date('2026-12-12T20:00:00Z')); });
+  /* el aviso se pone con el reloj de la pagina en el 10 de diciembre de 2026, antes de las Geminidas: con el de hoy, a
+     partir del 16-12-2026 la fila de 2026 ya no admite aviso (mas de 36 horas despues: lo mira el control de abajo) */
+  await p.clock.setFixedTime(new Date('2026-12-10T20:00:00Z'));
   const av = await p.evaluate(async () => {
     const espera = ms => new Promise(r => setTimeout(r, ms));
     TG_CIELO.quitarAvisos();
@@ -2056,6 +2059,21 @@ async function quejas(b) {
      '«Añadir a mi calendario» en las Geminidas: la nota dice que el calendario avisa el dia antes, que es su alarma (−1 dia)', av.notaCal);
   ok(/Mis avisos/.test(av.vispera) && /Gemínidas/.test(av.vispera) && /Quitar/.test(av.quitarTxt || ''), 'la vispera sale arriba del todo en «Esta noche», con su «Quitar»', av.vispera.slice(0, 200));
   ok(av.trasQuitar === 0 && av.clave === null && !av.misAvisosTras, '«Quitar todos los avisos» los quita de verdad (localStorage vacio y la tarjeta fuera)', JSON.stringify({ n: av.trasQuitar, clave: av.clave }));
+  /* pasadas 36 horas un aviso se borra solo; el calendario aun ensena dos dias de lo pasado. El 16-12-2026 a las
+     06:00 UTC (unas 41 horas despues del maximo) las Geminidas de 2026 siguen en la lista, sin «Recordármelo en la
+     app» (se guardaria y se borraria) y con «Añadir a mi calendario»; las de 2027, con los dos */
+  await p.clock.setFixedTime(new Date('2026-12-16T06:00:00Z'));
+  const pas = await p.evaluate(async () => {
+    TG_CIELO.quitarAvisos();
+    await TG_CIELO.ver('calendario'); await new Promise(r => setTimeout(r, 200));
+    const filas = [...document.querySelectorAll('#cielo-cuerpo .cielo-item')].filter(x => /Gemínidas/.test(x.textContent));
+    const gem = TG_CIELO.eventos().filter(e => e.tipo === 'lluvia' && e.l.id === 'GEM').map(e => e.t.toISOString());
+    return { gem, botones: filas.map(f => [...f.querySelectorAll('.cielo-aviso-btns button')].map(b => b.textContent)) };
+  });
+  ok(pas.gem.length === 2 && /^2026-12-14/.test(pas.gem[0]) && /^2027-12-1[34]/.test(pas.gem[1]) && pas.botones.length === 2
+     && pas.botones[0].length === 1 && /Añadir a mi calendario/.test(pas.botones[0][0])
+     && pas.botones[1].length === 2 && /Recordármelo/.test(pas.botones[1][1]),
+     'pasadas 36 horas (16-12-2026): las Geminidas de 2026, sin «Recordármelo en la app»; las de 2027, con él', JSON.stringify(pas));
   await p.clock.setSystemTime(new Date());        // el reloj, de vuelta a hoy
   /* la fecha libre en la carta, y el recorrido */
   const fecha = await p.evaluate(async () => {
