@@ -51,6 +51,13 @@
  *   · en A→B, una línea de frecuencia solo en sus horas de TITSA: las ventanas de servicio que escribe el robot de los
  *     horarios, en el sentido del viaje y a la hora de subir; la tarjeta sin guagua dice las que le quedan (sección 20;
  *     la 17, sin ellas).
+ * Y desde el 16 de diciembre de 2026 (Jerome: «Solución correcta no un parche temporal»): las secciones con el horario
+ * de TITSA (12 y 14 a 20) usan el horario y los recorridos guardados en tools/pruebas/guaguas/, los de main del 15 de
+ * diciembre de 2026 (014230c: el GTFS de TITSA de ese día, con el que esta prueba daba 83 de 83). El fichero de cada
+ * día no siempre trae los días que esas secciones necesitan: el 16 de diciembre, TITSA solo daba completo del
+ * miércoles 16 al lunes 21, sin un miércoles que no fuera el primer día, y tres secciones no podían mirar nada. El
+ * fichero del día lo miran sus propias herramientas en cada vuelta del robot, y aquí, la sección 21 (que la app lo
+ * carga y que está hecho con los recorridos de datos/titsa.js).
  *
  * QUE MIRA: eso, sección a sección, en los once idiomas donde hay texto, y que no haya errores de página.
  *
@@ -59,11 +66,16 @@
 'use strict';
 const { chromium } = require(process.env.TGO_PLAYWRIGHT || '/opt/node22/lib/node_modules/playwright');
 const fs = require('fs'), path = require('path');
-/* nota 128: los recorridos de datos/titsa.js, sin hidratar (las claves de cada línea), y su huella: FNV-1a de 32 bits de
+/* el horario y los recorridos guardados para las secciones con el horario de TITSA (12 y 14 a 20): los de main del
+   15-12-2026 (014230c), idénticos byte a byte a los de entonces */
+const GUARDADO = path.join(__dirname, 'pruebas', 'guaguas');
+const H_GUARDADO = fs.readFileSync(path.join(GUARDADO, 'titsa-horarios-2026-12-15.json'), 'utf8');
+const T_GUARDADO = fs.readFileSync(path.join(GUARDADO, 'titsa-2026-12-15.js'), 'utf8');
+/* nota 128: los recorridos (los guardados, con los que se hizo el horario guardado), sin hidratar (las claves de cada línea), y su huella: FNV-1a de 32 bits de
    las claves separadas por comas, en hexadecimal, como la escriben el robot de los horarios (tools/gtfs_horarios.py,
    huella) y la app (busHuella) */
 const RED = (() => {
-  const t = fs.readFileSync(path.join(__dirname, '..', 'datos', 'titsa.js'), 'utf8'), o = {};
+  const t = T_GUARDADO, o = {};
   for (const m of t.matchAll(/id:"(bus-[^"]+)",[\s\S]*?\bparadas:\[([^\]]*)\]/g)) o[m[1]] = [...m[2].matchAll(/"([^"]+)"/g)].map(x => x[1]);
   return o;
 })();
@@ -99,16 +111,21 @@ async function seccion(t, fn) {
     p.on('pageerror', e => erroresPagina.push((op.nombre || '') + ': ' + e.message));
     await p.route(u => new URL(u).origin !== ORIGEN, r => r.abort());
     if (op.sinTitsa) await p.route('**/datos/titsa.js', r => r.abort());
-    // el horario de TITSA (nota 122): solo en la sección 12; las demás, sin él, como sin conexión (lo de antes)
+    // con el horario guardado, sus recorridos (16-12-2026): el par con el que se hizo
+    else if (op.conHorarios && !op.delDia) await p.route('**/datos/titsa.js', r => r.fulfill({ status: 200, contentType: 'application/javascript; charset=utf-8', body: T_GUARDADO }));
+    // el horario de TITSA (nota 122): solo en las secciones del horario; las demás, sin él, como sin conexión (lo de antes)
     if (!op.conHorarios) await p.route('**/datos/titsa-horarios.json', r => r.abort());
-    else if (op.horariosTarde || op.horariosMas || op.horariosSin) await p.route('**/datos/titsa-horarios.json', async r => {
+    else if (!op.delDia) await p.route('**/datos/titsa-horarios.json', async r => {
       if (op.horariosTarde) await new Promise(x => setTimeout(x, op.horariosTarde));
-      if (!op.horariosMas && !op.horariosSin) return r.continue();
-      // nota 125: el fichero de verdad con algo mas («frecuencias»); nota 127: o con algo menos («no_pasa»)
-      const resp = await r.fetch(), h = JSON.parse(await resp.text());
-      Object.assign(h, op.horariosMas || {});
-      for (const k of op.horariosSin || []) delete h[k];
-      await r.fulfill({ response: resp, body: JSON.stringify(h) });
+      let body = H_GUARDADO;
+      if (op.horariosMas || op.horariosSin) {
+        // nota 125: el fichero de verdad con algo mas («frecuencias»); nota 127: o con algo menos («no_pasa»)
+        const h = JSON.parse(H_GUARDADO);
+        Object.assign(h, op.horariosMas || {});
+        for (const k of op.horariosSin || []) delete h[k];
+        body = JSON.stringify(h);
+      }
+      await r.fulfill({ status: 200, contentType: 'application/json; charset=utf-8', body });
     });
     await p.addInitScript(() => { try { localStorage.setItem('tenerife.tour.seen', '99'); localStorage.setItem('tenerife.welcome.seen', '1');
       localStorage.setItem('tg_lang', 'es'); localStorage.setItem('tgo_consent', JSON.stringify({ v: 'denied', t: Date.now() })); } catch (e) {} });
@@ -546,14 +563,14 @@ async function seccion(t, fn) {
      cada caso. */
   await seccion('12. Las salidas de verdad: el horario de TITSA', async () => {
     // un miércoles de dentro de las fechas del fichero, con su martes y su jueves dentro también
-    const H = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'datos', 'titsa-horarios.json'), 'utf8'));
+    const H = JSON.parse(H_GUARDADO);
     const nDias = Math.round((Date.parse(H.hasta) - Date.parse(H.desde)) / 864e5);
     let DIA = null;
     for (let k = 1; k + 1 <= nDias && !DIA; k++) {
       const d = new Date(Date.parse(H.desde + 'T12:00:00Z') + k * 864e5);
       if (d.getUTCDay() === 3) DIA = d.toISOString().slice(0, 10);
     }
-    ok(!!DIA, 'un miércoles con su martes y su jueves en las fechas de datos/titsa-horarios.json: ' + DIA, [H.desde, H.hasta]);
+    ok(!!DIA, 'un miércoles con su martes y su jueves en las fechas del horario guardado: ' + DIA, [H.desde, H.hasta]);
     if (!DIA) return;
     // las horas de los casos salen del fichero (lo rehace el robot): la primera salida de la 348 del Puerto de la Cruz ese
     // día (los viajes al revés de su recorrido empiezan en la última parada, la estación del Puerto)
@@ -1034,7 +1051,7 @@ async function seccion(t, fn) {
      directa»: la directa con horario que se queda fuera solo por la espera y llega menos de BUS_PLAN.DIRECTA_TARDE_MIN
      después del plan, debajo de él y con su hora; a las 05:00, del Puerto de la Cruz al Parador, la 348. */
   await seccion('14. Las frecuencias del horario de TITSA en el panel, y la «Alternativa directa»', async () => {
-    const H = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'datos', 'titsa-horarios.json'), 'utf8'));
+    const H = JSON.parse(H_GUARDADO);
     const nDias = Math.round((Date.parse(H.hasta) - Date.parse(H.desde)) / 864e5);
     let DIA = null;
     for (let k = 1; k + 1 <= nDias && !DIA; k++) {
@@ -1042,7 +1059,7 @@ async function seccion(t, fn) {
       if (d.getUTCDay() === 3) DIA = d.toISOString().slice(0, 10);
     }
     const ANTES = new Date(Date.parse(H.desde + 'T12:00:00Z') - 864e5).toISOString().slice(0, 10);
-    ok(!!DIA, 'un miércoles en las fechas de datos/titsa-horarios.json: ' + DIA, [H.desde, H.hasta]);
+    ok(!!DIA, 'un miércoles en las fechas del horario guardado: ' + DIA, [H.desde, H.hasta]);
     if (!DIA) return;
     /* a) lo que trae el fichero en esta prueba: dos frases sin fila en FREQ_I18N (la forma de cada idioma, escrita aquí
        a mano), una con fila, una que no es una frase y una para una línea que no es de salidas al día (la 348) */
@@ -1212,7 +1229,7 @@ async function seccion(t, fn) {
      que sí. c) La directa que se queda fuera por la espera y llega antes que el transbordo: el plan es ella, y el
      transbordo va debajo, en los once idiomas. */
   await seccion('15. Los laborables, las paradas por las que no pasa y la directa que llega antes', async () => {
-    const H = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'datos', 'titsa-horarios.json'), 'utf8'));
+    const H = JSON.parse(H_GUARDADO);
     const enFechas = dow => {   // el primer dia de la semana dow (0, domingo) dentro de las fechas del fichero, sin el primero
       const n = Math.round((Date.parse(H.hasta) - Date.parse(H.desde)) / 864e5);
       for (let k = 1; k <= n; k++) {
@@ -1224,7 +1241,7 @@ async function seccion(t, fn) {
     const MIE = enFechas(3), SAB = enFechas(6), LUN = enFechas(1);
     const ANTES = new Date(Date.parse(H.desde + 'T12:00:00Z') - 864e5);
     const ANT = { iso: ANTES.toISOString().slice(0, 10), dia: ANTES.getUTCDay() };
-    ok(!!(MIE && SAB && LUN), 'un miércoles, un sábado y un lunes en las fechas de datos/titsa-horarios.json: ' + [MIE, SAB, LUN].join(', '), [H.desde, H.hasta]);
+    ok(!!(MIE && SAB && LUN), 'un miércoles, un sábado y un lunes en las fechas del horario guardado: ' + [MIE, SAB, LUN].join(', '), [H.desde, H.hasta]);
     if (!(MIE && SAB && LUN)) return;
     // a) y b) en la página sin el fichero (las notas de datos/titsa.js y el noPasa de datos/titsa.js)
     const r = await p.evaluate(async ([MIE, SAB]) => {
@@ -1608,14 +1625,14 @@ async function seccion(t, fn) {
      se ofrece en A→B, y la tarjeta dice el primer día que sale. Con el fichero de verdad y un «sin_viajes» de la prueba
      (el de main aún no lo trae: lo escribe el robot en su próxima vuelta), en días de dentro de sus fechas. */
   await seccion('17. El día, en las líneas de frecuencia', async () => {
-    const H = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'datos', 'titsa-horarios.json'), 'utf8'));
+    const H = JSON.parse(H_GUARDADO);
     const nDias = Math.round((Date.parse(H.hasta) - Date.parse(H.desde)) / 864e5);
     const fecha = k => new Date(Date.parse(H.desde + 'T12:00:00Z') + k * 864e5).toISOString().slice(0, 10);
-    ok(nDias >= 3, 'datos/titsa-horarios.json cubre al menos cuatro días (del ' + H.desde + ' al ' + H.hasta + ')', nDias);
+    ok(nDias >= 3, 'el horario guardado cubre al menos cuatro días (del ' + H.desde + ' al ' + H.hasta + ')', nDias);
     if (nDias < 3) return;
     const D0 = fecha(1), D1 = fecha(2), FUERA = fecha(nDias + 1);
     // las líneas de frecuencia, con la regla de la app (busEsDeFrecuencia) y del robot (es_frecuencia)
-    const titsa = fs.readFileSync(path.join(__dirname, '..', 'datos', 'titsa.js'), 'utf8');
+    const titsa = T_GUARDADO;
     const deFrecuencia = [...titsa.matchAll(/id:"(bus-[^"]+)"[\s\S]*?\bfrecuencia:"([^"]*)"/g)]
       .filter(m => /(\d+(?:[.,]\d+)?)\s*h\b/i.test(m[2]) || /\d+\s*min/i.test(m[2])).map(m => m[1]);
     // a) la 448 no sale D0 (ni FUERA, que cae fuera de las fechas del fichero: ahí no cuenta); la 473 (pasa de la medianoche:
@@ -1714,10 +1731,10 @@ async function seccion(t, fn) {
      y sin «sin_viajes», no; y si el fichero llega con el panel abierto, al llegar. Con el fichero de verdad y un
      «sin_viajes» de la prueba, como la sección 17. */
   await seccion('18. «Hoy no sale», fuera de A→B', async () => {
-    const H = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'datos', 'titsa-horarios.json'), 'utf8'));
+    const H = JSON.parse(H_GUARDADO);
     const nDias = Math.round((Date.parse(H.hasta) - Date.parse(H.desde)) / 864e5);
     const fecha = k => new Date(Date.parse(H.desde + 'T12:00:00Z') + k * 864e5).toISOString().slice(0, 10);
-    ok(nDias >= 3, 'datos/titsa-horarios.json cubre al menos cuatro días (del ' + H.desde + ' al ' + H.hasta + ')', nDias);
+    ok(nDias >= 3, 'el horario guardado cubre al menos cuatro días (del ' + H.desde + ' al ' + H.hasta + ')', nDias);
     if (nDias < 3) return;
     const D0 = fecha(1), D1 = fecha(2), FUERA = fecha(nDias + 1);
     const HOY_NO = 'Hoy no sale', HOY_NO_448 = 'Hoy no sale: 448';
@@ -1833,13 +1850,13 @@ async function seccion(t, fn) {
     /* nota 137: con el fichero de verdad (lo que se espera sale de él: lo rehace el robot) y, para las de frecuencia, un
        «sin_viajes» y unas «primeras» de la prueba. Solo las líneas de pocas salidas cuyo recorrido es el del fichero
        (su huella en «red»): de las demás la app no sabe nada. */
-    const H = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'datos', 'titsa-horarios.json'), 'utf8'));
+    const H = JSON.parse(H_GUARDADO);
     const n = Math.round((Date.parse(H.hasta) - Date.parse(H.desde)) / 864e5);
     const fecha = k => new Date(Date.parse(H.desde + 'T12:00:00Z') + k * 864e5).toISOString().slice(0, 10);
     const LOC = Object.fromEntries([...((html.match(/PRECIOS_GAS_LOCALE\s*=\s*\{([^}]*)\}/) || [, ''])[1]).matchAll(/(\w+)\s*:\s*'([^']+)'/g)].map(m => [m[1], m[2]]));
     const dia = (lg, iso) => new Intl.DateTimeFormat(LOC[lg] || 'es-ES', { weekday: 'long', timeZone: 'UTC' }).format(new Date(iso + 'T12:00:00Z'));
     const hhmm = m => String(Math.floor((m % 1440) / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0');
-    const TJS = fs.readFileSync(path.join(__dirname, '..', 'datos', 'titsa.js'), 'utf8');
+    const TJS = T_GUARDADO;
     const servicio = id => { const i = TJS.indexOf('id:"' + id + '"'); if (i < 0) return null; const j = TJS.indexOf('id:"bus-', i + 5);
       const m = /servicio:\s*\{\s*desde:"(\d\d:\d\d)",\s*hasta:"(\d\d:\d\d)"/.exec(TJS.slice(i, j < 0 ? undefined : j)); return m ? [m[1], m[2]] : null; };
     const fijas = Object.keys(H.lineas || {}).filter(id => RED[id] && H.red && H.red[id] === huella(RED[id])).sort();
@@ -2001,15 +2018,15 @@ async function seccion(t, fn) {
      fichero de verdad y unas «ventanas» de la prueba (lo que se espera sale de ellas); sin ellas, fuera de sus fechas,
      con otro recorrido o mal escritas, como antes. */
   await seccion('20. Las horas de A→B, las de TITSA', async () => {
-    const H = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'datos', 'titsa-horarios.json'), 'utf8'));
+    const H = JSON.parse(H_GUARDADO);
     const n = Math.round((Date.parse(H.hasta) - Date.parse(H.desde)) / 864e5);
     const fecha = k => new Date(Date.parse(H.desde + 'T12:00:00Z') + k * 864e5).toISOString().slice(0, 10);
-    ok(n >= 3, 'datos/titsa-horarios.json cubre al menos cuatro días (del ' + H.desde + ' al ' + H.hasta + ')', n);
+    ok(n >= 3, 'el horario guardado cubre al menos cuatro días (del ' + H.desde + ' al ' + H.hasta + ')', n);
     if (n < 3) return;
     const D = fecha(1), D1 = fecha(2), FUERA = fecha(n + 1);
     const LOC = Object.fromEntries([...((html.match(/PRECIOS_GAS_LOCALE\s*=\s*\{([^}]*)\}/) || [, ''])[1]).matchAll(/(\w+)\s*:\s*'([^']+)'/g)].map(m => [m[1], m[2]]));
     const dia = (lg, iso) => new Intl.DateTimeFormat(LOC[lg] || 'es-ES', { weekday: 'long', timeZone: 'UTC' }).format(new Date(iso + 'T12:00:00Z'));
-    const titsa = fs.readFileSync(path.join(__dirname, '..', 'datos', 'titsa.js'), 'utf8');
+    const titsa = T_GUARDADO;
     const deFrecuencia = [...titsa.matchAll(/id:"(bus-[^"]+)"[\s\S]*?\bfrecuencia:"([^"]*)"/g)]
       .filter(m => /(\d+(?:[.,]\d+)?)\s*h\b/i.test(m[2]) || /\d+\s*min/i.test(m[2])).map(m => m[1]);
     // las ventanas de la prueba: ninguna de ninguna línea de frecuencia ningún día; la 127, hacia un lado de las 10:00 a
@@ -2185,6 +2202,28 @@ async function seccion(t, fn) {
       'un transbordo: la 127 y la ' + (x ? x.l2 : '?') + ' (en la parada ' + (x ? x.i1 : '?') + ' de la 127), las dos en servicio todo el día: «'
       + (x ? x.ida : '?') + '»; si la ' + (x ? x.l2 : '?') + ' deja de estar en servicio a las 10:05 y al cambio se llega a las ' + (x ? Math.floor(x.llega / 60) + ':' + String(x.llega % 60).padStart(2, '0') : '?')
       + ', ninguno, y está «fuera de horario»', x);
+  });
+
+  /* 21. El fichero del día (16-12-2026): el datos/titsa-horarios.json de main, el que rehace el robot. Las secciones 12
+     y 14 a 20 usan el guardado; aquí, que está hecho con los recorridos de datos/titsa.js de main (su «red», la huella de
+     cada recorrido, como la escriben el robot y la app) y que la app lo carga, con sus fechas y sus líneas. */
+  await seccion('21. El fichero del día, el del robot', async () => {
+    const H = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'datos', 'titsa-horarios.json'), 'utf8'));
+    const T = fs.readFileSync(path.join(__dirname, '..', 'datos', 'titsa.js'), 'utf8'), R = {};
+    for (const m of T.matchAll(/id:"(bus-[^"]+)",[\s\S]*?\bparadas:\[([^\]]*)\]/g)) R[m[1]] = [...m[2].matchAll(/"([^"]+)"/g)].map(x => x[1]);
+    const red = H.red || {}, ids = Object.keys(red), malRed = ids.filter(id => !R[id] || red[id] !== huella(R[id]));
+    ok(ids.length > 100 && malRed.length === 0, 'el fichero del día está hecho con los recorridos de datos/titsa.js: la huella de sus '
+      + ids.length + ' líneas', malRed.slice(0, 10));
+    const { ctx: cx, p: px } = await abrir({ nombre: 'fichero-del-dia', conHorarios: true, delDia: true });
+    const r = await px.evaluate(async () => {
+      await horariosCargar();
+      const h = typeof TITSA_HORARIOS !== 'undefined' ? TITSA_HORARIOS : null;
+      return { desde: h && h.desde, hasta: h && h.hasta, lineas: h ? Object.keys(h.lineas || {}).length : 0 };
+    });
+    await cx.close();
+    const n = Object.keys(H.lineas || {}).length;
+    ok(r.desde === H.desde && r.hasta === H.hasta && r.lineas === n && n > 0,
+      'la app lo carga, con sus fechas (del ' + H.desde + ' al ' + H.hasta + ') y sus ' + n + ' líneas de pocas salidas', r);
   });
 
   ok(erroresPagina.length === 0, 'ningún error de página', erroresPagina);
