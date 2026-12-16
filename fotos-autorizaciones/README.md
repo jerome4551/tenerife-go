@@ -22,6 +22,10 @@ preguntan quien dejó autorización por usarlas.»
   1. la prueba, en `pruebas/`, con la fecha y la entidad en el nombre: el correo o el documento copiado sin datos
      personales de nadie (nombres de personas, DNI o NIE, direcciones, teléfonos o firmas particulares), y sus adjuntos
      (condiciones, capturas) tal cual llegaron, con su sha256;
+     **si la prueba lleva información privada** (un correo marcado como restringido o confidencial, el enlace a una
+     carpeta de otro), va entera a la carpeta privada «Tenerife Go — cerebro › permisos-fotos» del Google Drive de
+     `tenerife.go.app@gmail.com`, donde la leen las otras sesiones, y aquí solo lo que se puede publicar y dónde está
+     (Jerome, 16-12-2026: «si usa información privada, tiene que ser privado la carpeta, sí o sí»);
   2. la fuente, al apartado 1: quién lo dijo y cuándo, qué cubre y qué no, el crédito exacto y qué se baja;
   3. fuera del apartado 2;
   4. una línea en el registro (apartado 5).
@@ -100,7 +104,8 @@ preguntan quien dejó autorización por usarlas.»
 - **Las copias pedidas a la BVPB**: para pedirle imágenes hay que rellenar su formulario, con el enlace permanente de
   cada una (su correo del 10-12-2026). Enviado el 11-12-2026 a las 12:48, con 93 imágenes. El 14-12-2026 contestó que
   toma nota de la solicitud y que las hará llegar en cuanto pueda: esperando las copias.
-- **Nunca de la web de la FEDAC** (`fotosantiguascanarias.org`): allí dice «Todos los derechos reservados».
+- **La web de la FEDAC** (`fotosantiguascanarias.org`) dice «Todos los derechos reservados»; desde el 16-12-2026 la
+  FEDAC autoriza a usar sus imágenes citando su origen: apartado 1.5.
 - **El crédito**: la licencia CC BY 4.0 pide reconocer la autoría (el autor, si se sabe) y la fuente, enlazar la
   licencia y decir si se ha modificado (el puzle la recorta y la corta en piezas). El texto exacto de cada foto lo fija el
   chat al revisarla, y va en su JSON.
@@ -136,13 +141,55 @@ preguntan quien dejó autorización por usarlas.»
   dice: «Obra en dominio público. CC BY 4.0 o equivalente. Atribución a la Biblioteca Nacional de España.» (leído el
   11-12-2026, al bajarlas).
 
+### 1.4 · Turismo de Tenerife: una selección de sus fotos de hoy
+
+- **Quién y cuándo**: su departamento de Marketing y Comunicación, por correo, el 15-12-2026 a las 10:00 (hora de
+  Canarias), después de recibir los cuatro datos que pidió el 14-12 para dejar constancia de las condiciones de la
+  cesión. **Su prueba no se copia aquí**: sus correos van marcados «Documento Restringido» y este repositorio es
+  público. Está en el buzón (hilo de Gmail `1a23bc4ac9690b45`; la cesión, `1a27925be8ced74e`) y, copiada, en la
+  carpeta privada «Tenerife Go — cerebro › permisos-fotos» del Google Drive de `tenerife.go.app@gmail.com`
+  (`2026-12-15_TurismoTenerife_cesion.md`).
+- **Qué cede**: una selección de fotos de hoy, de distintos puntos de la isla y sin personas (su carpeta «Fotos
+  genéricas sin personas»). Fotos antiguas no tiene.
+- **Para qué** (los cuatro datos que se le dieron el 15-12 son las condiciones de la cesión): la app Tenerife Go, en la
+  web y en los móviles; el juego «Antes y ahora»; sin fecha de fin, mientras el juego esté publicado. Se le dijo que la
+  app es gratuita pero sirve también para dar a conocer otras aplicaciones nuestras: su respuesta no menciona
+  expresamente el uso comercial, ni lo excluye. Para usarlas fuera de «Antes y ahora», se le pregunta antes.
+- **El crédito**: «Imagen cedida por Turismo de Tenerife» (es lo que pidió que se mencionara).
+- **De dónde**: solo de esa carpeta, cuyo enlace está en su correo de la cesión. Se abre con un navegador: el 16-12, en
+  el Chrome de Jerome, se abrió sin pedir cuenta, con doce carpetas por temas (su inventario,
+  `2026-12-16_TurismoTenerife_carpeta_inventario.md`, en la misma carpeta privada de Google Drive). Las fotos originales
+  se guardan en privado, en ese Google Drive, no en este repositorio: a la app va solo la copia que se use, con su
+  crédito. Al bajar cada foto, en su JSON: el nombre del fichero en la carpeta, el día, el crédito y su sha256.
+
+### 1.5 · FEDAC (Archivo de Fotografía Histórica de Canarias): las imágenes de su archivo
+
+- **Quién y cuándo**: el técnico de fondos audiovisuales de la FEDAC (Cabildo de Gran Canaria), por correo, el
+  16-12-2026 a las 10:54 (hora de Canarias), a nuestra petición del 3-12 y al recordatorio del 11-12. **Su prueba no se
+  copia aquí**: su correo lleva un aviso legal de confidencialidad. Está en el buzón (hilo de Gmail `1a23bae4f7a96780`;
+  la autorización, `1a27e7d5b3dabeee`) y, copiada, en la carpeta privada «Tenerife Go — cerebro › permisos-fotos» del
+  Google Drive de `tenerife.go.app@gmail.com` (`2026-12-16_FEDAC_autorizacion.md`).
+- **Qué autoriza**: usar sus imágenes, citando su origen. Se le habían pedido las 17 fotografías de Arona de su archivo
+  (entre ellas la 784, «Arona», 1890-1895) y otras de Tenerife, para el juego «Antes y ahora», también con fines
+  comerciales (la app es gratuita, pero sirve también para dar a conocer otras aplicaciones nuestras): su respuesta no
+  pone más condición que la cita, y no menciona expresamente el uso comercial.
+- **El crédito**: «Archivo de Fotografía Histórica de Canarias. Cabildo de Gran Canaria. FEDAC», con el enlace a la
+  ficha de cada foto (así se le dijo el 16-12, al darle las gracias).
+- **Lo que no contestó**: la tasa, las copias en buena resolución y las fotos de particulares o de fotógrafos. El 16-12
+  se le preguntó cómo pedir más resolución. Si la ficha de una foto da un fotógrafo o un particular, se mira antes de
+  usarla.
+- **De dónde**: de las fichas de su archivo (`fotosantiguascanarias.org`); las de la colección José A. Pérez Cruz que
+  publica la BVPB, por la BVPB (1.2), con su licencia. Al bajar cada foto, en su JSON: el número de la FEDAC, la ficha,
+  el día, el crédito y su sha256.
+
 ## 2 · Pedidas, sin autorización todavía: no se baja nada
 
-Estado del 15-12-2026, a las 00:52: cotejado con el buzón el 13-12, el 14-12 (dos veces) y el 15-12. Desde el 11-12 han
-contestado la Real Sociedad Económica (12-12), Turismo de Tenerife (14-12) y la Autoridad Portuaria (14-12): ninguna de
-las tres es todavía una autorización. El detalle de cada petición, en `JUEGOS-FOTOS-PERMISOS.md` (proyecto «Aplication
-mapa de Tenerife»); los correos, en el buzón. El 11-12, a las 13:07, se mandó un recordatorio a todas las que no habían
-contestado, por el cauce que se dice en cada fila.
+Estado del 16-12-2026, a las 14:31: cotejado con el buzón el 13-12, el 14-12 (dos veces), el 15-12 y el 16-12 (dos
+veces). Desde el 11-12 han contestado la Real Sociedad Económica (12-12) y la Autoridad Portuaria (14-12), que lo están
+consultando; Turismo de Tenerife, que el 15-12 cedió una selección de sus fotos de hoy (pasa al apartado 1.4); y la
+FEDAC, que el 16-12 autorizó a usar sus imágenes (pasa al 1.5). El detalle de cada petición, en
+`JUEGOS-FOTOS-PERMISOS.md` (proyecto «Aplication mapa de Tenerife»); los correos, en el buzón. El 11-12, a las 13:07, se
+mandó un recordatorio a todas las que no habían contestado, por el cauce que se dice en cada fila.
 
 | Entidad | Qué tiene | Cómo va | Lo siguiente |
 |---|---|---|---|
@@ -151,16 +198,14 @@ contestado, por el cauce que se dice en cada fila.
 | Catastro (Dirección General del Catastro) | Fotos aéreas de 1956, en su cartografía histórica (gratis, en su Sede Electrónica, con certificado o Cl@ve) | Su ayuda remite a la Resolución de 23-3-2011, que no cubre el uso público de la información original sin transformar. Consulta a la Gerencia Territorial de Santa Cruz de Tenerife (`gerencia.tenerife@catastro.hacienda.gob.es`), 11-12 | Esperar: hasta su respuesta, no se usa |
 | Archivo Histórico Provincial de Santa Cruz de Tenerife | Fotos en otros fondos, menos descritas | Contestó el 4-12: intentará localizar alguna de Los Cristianos (y para las aéreas de 1956, remite al Catastro). El 11-12, preguntado el trámite y la tasa, y si el permiso de las aéreas de 1956 lo da el Archivo o el Catastro | Esperar |
 | Ayuntamiento de Arona | Fotos antiguas de Arona y Los Cristianos | Patrimonio Histórico, sin respuesta: recordatorio el 11-12 (con copia a `portalweb@arona.org`), ofreciendo presentar instancia si la piden. La oficina de turismo de Las Vistas lo pasó el 3-12 a la Concejalía de Turismo: el 11-12, pedida la dirección de la Concejalía | Esperar. Si piden instancia, la presenta Jerome (registro o sede electrónica) |
-| FEDAC (directamente) | Lo que no está en la BVPB | Sin respuesta. Recordatorio el 11-12, también a la dirección de su archivo en `fotosantiguascanarias.info` (`fondosaudiovisuales@fedac.org`) | Esperar |
 | Diario de Avisos y El Día | Sus archivos fotográficos | Sin respuesta (a El Día, reenviado a otra dirección el 3-12). Recordatorio el 11-12 | Esperar |
 | Real Sociedad Económica de Amigos del País de Tenerife | Su fondo fotográfico | Recordatorio el 11-12, con copia a `secretaria@rseapt.com`. **Contestó el 12-12**, desde su archivo y biblioteca: es una petición distinta de las que suelen recibir (copias para un uso particular o para una publicación puntual), está consultando la parte legal y, con ese asesoramiento, la llevará a su director y a su junta directiva para mandarnos las condiciones. Contestado el 13-12: gracias, sin prisa, y el resumen de lo pedido (el juego, por qué se pide el uso comercial, y que pueden ser pocas fotos, de Los Cristianos y Arona). No se ha aceptado nada | Sus condiciones: las decide Jerome antes de aceptar nada. Sin más recordatorios |
 | Museos de Tenerife (Museo de Historia y Antropología, CEDOCAM) | Fotos antiguas | Sin respuesta: el 3-12 fue a una dirección de reservas. El 11-12, al CEDOCAM (`cedocam@museosdetenerife.org`). Su formulario «Solicitud de copias y reproducciones» pide DNI, dirección y firma, y las referencias de cada foto; el uso comercial necesita una autorización aparte del Organismo Autónomo de Museos y Centros | Que digan qué fotos tienen y adónde se manda; entonces, el formulario, firmado por Jerome |
-| Turismo de Tenerife y Turismo de Islas Canarias | Sus bancos de imágenes | Recordatorio a los dos el 11-12; a Islas Canarias, preguntado si su Canary Islands Brand Centre es el cauce y si sus licencias cubren este uso. **Turismo de Tenerife contestó el 14-12**, desde su departamento de Marketing y Comunicación: antes de mandar el enlace con las fotos pide, para dejar constancia de las condiciones de cesión, el nombre de la empresa que solicita el material, el medio o soporte en el que se publicarán, la finalidad del uso y su duración prevista. **Contestado el 15-12**, con el sí de Jerome: lo solicita el responsable de la app, a título personal y sin empresa; el medio, la app Tenerife Go, en la web y en los móviles; la finalidad, el juego «Antes y ahora» (la app es gratuita, pero sirve también para dar a conocer otras aplicaciones nuestras); la duración, sin fecha de fin, mientras el juego esté publicado. Turismo de Tenerife todavía no ha dicho ni sus condiciones ni el crédito. Turismo de Islas Canarias, sin respuesta | Turismo de Tenerife: esperar su enlace y sus condiciones; no se baja nada hasta leerlas y tener el sí de Jerome. Islas Canarias: esperar |
+| Turismo de Islas Canarias | Su banco de imágenes | Recordatorio el 11-12: preguntado si su Canary Islands Brand Centre es el cauce y si sus licencias cubren este uso. Sin respuesta. (A Turismo de Tenerife se le escribió a la vez: el 15-12 cedió una selección de sus fotos de hoy, apartado 1.4) | Esperar |
 | Cofradía de Pescadores de Las Mercedes (Los Cristianos) | El muelle, los barcos, la playa; fotos de las familias | Sin respuesta. Recordatorio el 11-12, ofreciendo pasar a fotografiarlas o escanearlas allí mismo | Esperar |
 
 ## 3 · No se bajan para la app
 
-- **La web de la FEDAC** (`fotosantiguascanarias.org`): «Todos los derechos reservados». Sus fotos, solo por la BVPB (1.2).
 - **Europeana**: sirve para buscar; las copias se bajan de quien las publica (la BVPB, la BNE).
 - **Wikimedia Commons**, para las fotos de hoy: no (`PLAN-JUEGOS.md`, apartado 1).
 - **Las 3 fotos antiguas sacadas de internet el 2-12-2026**: solo para el prototipo privado.
@@ -188,6 +233,8 @@ contestado, por el cauce que se dice en cada fila.
 | [`pruebas/2026-12-11_CECAF_difusion.md`](pruebas/2026-12-11_CECAF_difusion.md) | El CECAF: presupuesto antes de pagar; para difundir, sin modelo de autorización desde 2020 y con cita obligatoria | El hilo del 3-12 al 11-12-2026 y su adjunto (sha256 en la prueba), en el buzón |
 | [`pruebas/2026-12-11_GRAFCAN_respuesta.md`](pruebas/2026-12-11_GRAFCAN_respuesta.md) | GRAFCAN: solo usos no comerciales (apartado 3) | La incidencia 204569, en el buzón |
 | [`pruebas/2026-12-11_CFIT_respuesta.md`](pruebas/2026-12-11_CFIT_respuesta.md) | El Centro de Fotografía Isla de Tenerife: no, para un fin lucrativo (apartado 3) | El hilo del 3-12 al 11-12-2026, en el buzón |
+| No se copia aquí: sus correos van marcados «Documento Restringido» | Turismo de Tenerife: los cuatro datos que pidió para la cesión (14-12) y la cesión de su selección de fotos de hoy, con su crédito (15-12) | El hilo del 3-12 al 15-12-2026, en `tenerife.go.app@gmail.com`; una copia, en la carpeta privada «Tenerife Go — cerebro › permisos-fotos» del Google Drive de `tenerife.go.app@gmail.com` (`2026-12-15_TurismoTenerife_cesion.md`) |
+| No se copia aquí: su correo lleva un aviso legal de confidencialidad | La FEDAC: autoriza a usar sus imágenes citando su origen, y su crédito (16-12) | El hilo del 3-12 al 16-12-2026, en `tenerife.go.app@gmail.com`; una copia, en la carpeta privada «Tenerife Go — cerebro › permisos-fotos» del Google Drive de `tenerife.go.app@gmail.com` (`2026-12-16_FEDAC_autorizacion.md`) |
 
 ## 5 · Registro
 
@@ -218,3 +265,13 @@ contestado, por el cauce que se dice en cada fila.
   de Los Cristianos y lo está viendo con sus responsables (apartado 2). Ninguna de las dos es una autorización nueva.
 - **15-12-2026, 00:51**: contestados Turismo de Tenerife (los cuatro datos que pedía) y la Autoridad Portuaria (gracias;
   bastan unas pocas fotos). Jerome, a las 00:49: «sí, envía las respuestas». Lo apunta el chat.
+- **15-12-2026, 10:00**: Turismo de Tenerife cede una selección de sus fotos de hoy, de distintos puntos de la isla y
+  sin personas, con el crédito «Imagen cedida por Turismo de Tenerife»; antiguas no tiene. Pasa al apartado 1 (1.4). Su
+  prueba no se copia aquí, porque sus correos van marcados «Documento Restringido»: está en el buzón y en la carpeta
+  privada de Google Drive. Lo apunta el chat el 16-12, por la regla de Jerome del 4-12 y su sí del 16-12.
+- **16-12-2026, 09:24**: regla nueva de Jerome para las pruebas con información privada: enteras, en la carpeta privada
+  de Google Drive; aquí, solo lo que se puede publicar (apartado 0).
+- **16-12-2026, 10:54**: la FEDAC autoriza a usar sus imágenes citando su origen, con el crédito «Archivo de Fotografía
+  Histórica de Canarias. Cabildo de Gran Canaria. FEDAC». Pasa al apartado 1 (1.5), y su web sale del apartado 3. Su
+  prueba no se copia aquí (su correo lleva un aviso legal de confidencialidad): está en el buzón y en la carpeta privada
+  de Google Drive. A las 14:29, contestado (gracias, el crédito y cómo pedir más resolución). Lo apunta el chat.
