@@ -14,9 +14,9 @@
         SUELTA = N.SUELTA, SUPINO = N.SUPINO, SUPINO_SUELO = N.SUPINO_SUELO, TOB_PUNTA = N.TOB_PUNTA, V = N.V, aLocal = N.aLocal,
         aUnBrazo = N.aUnBrazo, abre = N.abre, aplicar = N.aplicar, apoyada = N.apoyada, arco = N.arco, bajaSube = N.bajaSube, busca = N.busca,
         cabezaAPlano = N.cabezaAPlano, colgando = N.colgando, conAgarre = N.conAgarre, cruzadosEnPecho = N.cruzadosEnPecho, cuelga = N.cuelga,
-        deTalon = N.deTalon, el = N.el, entre = N.entre, estirado = N.estirado, flexion = N.flexion, flexionG = N.flexionG,
-        huecoPelota = N.huecoPelota, inclinado = N.inclinado, largo = N.largo, manoHacia = N.manoHacia, mas = N.mas, menos = N.menos,
-        miraBarra = N.miraBarra, pelotaContra = N.pelotaContra, plano = N.plano, por = N.por, punto = N.punto, quieto = N.quieto,
+        cuelloEnLinea = N.cuelloEnLinea, deTalon = N.deTalon, el = N.el, entre = N.entre, estirado = N.estirado, flexion = N.flexion,
+        flexionG = N.flexionG, huecoPelota = N.huecoPelota, inclinado = N.inclinado, largo = N.largo, manoHacia = N.manoHacia, mas = N.mas,
+        menos = N.menos, miraBarra = N.miraBarra, pelotaContra = N.pelotaContra, plano = N.plano, por = N.por, punto = N.punto, quieto = N.quieto,
         reflejo = N.reflejo, resolver = N.resolver, sobre = N.sobre, tabla = N.tabla, tablaAlta = N.tablaAlta, troncoAPlano = N.troncoAPlano,
         une = N.une, unidad = N.unidad, zapaAPlano = N.zapaAPlano;
   /* ───────────────────────── las coreografías: CON CINTA DE SUSPENSIÓN, FITBALL, DISCO, BALÓN MEDICINAL, ANILLAS Y RUEDA (bloque 15) ─────────────────────────
@@ -921,6 +921,10 @@
         pasos: ['a', 'a', 'rep', 'nota']
       };
     })();
+
+    /* ── (nota 141) el cuello, en línea con la espalda ── En tabla boca abajo la cabeza no se levanta (cuelloEnLinea, en 70-coreografias.js) */
+    ['flexion-manos-fitball', 'flexion-pies-fitball', 'flexion-balon-medicinal', 'flexion-lastrada', 'rueda-abdominal', 'rollout-barra-rodillas', 'rollout-barra-de-pie', 'flexion-cinta-suspension'].forEach(function (id) { cuelloEnLinea(COREO[id]); });
+
   })();
     return {"sentadilla-con-disco": "3a0918fa678f", "elevacion-frontal-disco": "71d9629f6a7a", "curl-invertido-disco": "4cef73480401", "pinza-discos": "9ef829a3ae0b", "sentadilla-sissy-disco": "5d807001bc6c", "lanzamiento-balon-pared": "443533984c2d", "lanzamiento-balon-medicinal-suelo": "964183d25f49", "rotacion-tronco-balon-sentado": "32e366ef9b9f", "puente-gluteos-fitball": "d6c862568dc6", "curl-femoral-fitball": "94368655adce", "curl-femoral-fitball-una-pierna": "4e33c2399ff6", "crunch-fitball": "3502aa275ae7", "extension-lumbar-fitball": "f9adce575efa", "encogimiento-rodillas-fitball": "40301f618161", "pica-fitball": "443815a37c5c", "flexion-manos-fitball": "53a57946ccee", "flexion-pies-fitball": "75208fb19742", "curl-fitball": "38c5929e81f4", "flexion-balon-medicinal": "7f403956c456", "flexion-lastrada": "87fce5f85788", "dominadas-lastradas": "3b65d4bf39d7", "rueda-abdominal": "f96b88eaeecf", "rollout-barra-rodillas": "b80cdf6b974e", "rollout-barra-de-pie": "6b2a00cfc21a", "fondos-anillas": "05416a6610cd", "soporte-anillas": "c0658513f13b", "remo-suspension": "6ec3f0b492b5", "remo-alto-suspension": "6d69dd16ea6e", "curl-suspension": "e363f1507fe3", "curl-suspension-agarre-prono": "430167e874cb", "curl-martillo-suspension": "7446d1eb4c91", "curl-suspension-una-mano": "7d3f8e3bc142", "sentadilla-asistida-cinta": "28ea3c74141f", "press-pecho-cinta-suspension": "21fb69a221fb", "extension-triceps-cinta-suspension": "dc476b6c6d8b", "fondos-cinta-suspension": "24f8dde2b55a", "flexion-cinta-suspension": "f94b5b90f4f2"};
   });

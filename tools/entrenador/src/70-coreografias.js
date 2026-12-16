@@ -42,6 +42,33 @@
   }
   /* la tabla con los brazos estirados sobre las muñecas w (apoyadas): se busca el ángulo que deja el hombro a un brazo justo */
   function tablaAlta(w, polo, extra) { return aUnBrazo(function (x) { return tabla(x, sobre({ b: { a: w, polo: polo } }, extra || {})); }, w, 6, 36); }
+  /* (nota 141) EL CUELLO, EN LÍNEA CON LA ESPALDA. Boca abajo y sin apoyar el tronco (en tabla sobre las manos o los antebrazos, a
+     cuatro patas, en una flexión inclinada o declinada) la cabeza no se levanta: sigue la línea de la espalda. Es lo que piden las
+     fichas («el cuerpo recto de la cabeza a los talones», «espalda y cuello en línea», «la cabeza alineada con la espalda») y, donde
+     la ficha calla, lo que menos dice. `tabla` la deja 16° levantada, y cada postura de abajo la subía entre 20° y 30°.
+     cuelloEnLinea(co) repasa las posturas de una coreografía. En las que van en tabla pone la cabeza recta, o levantada lo justo
+     para que lo más bajo de ella (el tupé cuenta: cabezaAPlano) quede a MARGEN_CABEZA del suelo. «En tabla» es: el pecho hacia el
+     suelo y los hombros entre 35° por debajo de la cadera (una flexión declinada, media pica) y 55° por encima (una inclinada). De ahí
+     a la pica entera (65° por debajo) o a casi de pie (80° por encima) el cambio se va apagando, para que la cabeza no dé un salto
+     de una postura a la siguiente; y con el pecho de lado (una plancha lateral) o el tronco apoyado en el suelo (tumbado boca abajo:
+     ahí la cabeza se levanta para no dar en él), la postura se queda como estaba. El giro y la inclinación de lado de la cabeza, si
+     los llevaba, se quedan.
+     A quién se le aplica lo dice cada fuente, en su última línea: las flexiones, las planchas, los apoyos a cuatro patas y las ruedas.
+     Quedan fuera, adrede, los estiramientos y las posturas de yoga (la cabeza es parte de la postura), los gateos (se mira por dónde
+     se va) y aquello en que la ficha dice otra cosa («con la mirada al frente»). */
+  var MARGEN_CABEZA = 2;
+  function cuelloEnLinea(co) {
+    Object.keys(co.posturas).forEach(function (n) {
+      var P = co.posturas[n], E = resolver(P), c = P.cab || [0, 0, 0], x = 0;
+      var hom = mezcla(E.i.hom, E.d.hom, 0.5), cad = mezcla(E.i.cad, E.d.cad, 0.5), eje = unidad(menos(hom, cad)), fr = cruz(unidad(menos(E.i.hom, E.d.hom)), eje);
+      var sube = Math.asin(entre(eje[1], -1, 1)) / RAD, Q = function (k) { return sobre(P, { cab: [k].concat(c.slice(1)) }); };
+      var w = CURVA.suave(entre((-fr[1] - 0.1) / 0.4, 0, 1)) * (sube < -35 ? 1 - CURVA.suave(entre((-35 - sube) / 30, 0, 1)) : sube > 55 ? 1 - CURVA.suave(entre((sube - 55) / 25, 0, 1)) : 1);
+      if (w <= 0 || troncoAPlano(E, [0, 0, 0], [0, 1, 0]) < 0.5) return;      /* abajo en una flexión al tronco le queda 1 cm o más; tumbado, se apoya */
+      while (x > -40 && cabezaAPlano(resolver(Q(x)), [0, 0, 0], [0, 1, 0]) < MARGEN_CABEZA) x -= 1;
+      co.posturas[n] = Q(Math.round(((1 - w) * (c[0] || 0) + w * x) * 100) / 100);
+    });
+    return co;
+  }
   /* lo mismo con las dos manos en sitios distintos (wi, wd): manda el brazo que más pide; el otro queda algo doblado */
   function aDosBrazos(P, wi, wd, lo, hi) {
     var L = D.brazo + D.antebrazo - 0.35;
@@ -782,7 +809,10 @@
     };
     /* la flexión diamante: las manos juntas, bajo el pecho, giradas 35° hacia dentro: las puntas de los índices se tocan delante y las de
        los pulgares, detrás (el triángulo de la ficha) */
-    var juntas = { a: [14.3, ALTO_MUN, 4], polo: [1, 0.25, -0.5] }, EN_DIAMANTE = apoyada([-Math.sin(35 * RAD), 0, Math.cos(35 * RAD)]);
+    /* (nota 141) los codos, hacia atrás y cerca del cuerpo: el polo era [1, 0.25, -0.5] y el brazo se abría 38° (más que en la flexión
+       normal, 25°). Con este se abre 18°: entre la de codos pegados (5°) y la normal. No se pegan del todo: con las manos juntas el codo
+       tiende a abrirse (Contreras y otros, Strength and Conditioning Journal, 2012) */
+    var juntas = { a: [14.3, ALTO_MUN, 4], polo: [0.6, 0.5, -1] }, EN_DIAMANTE = apoyada([-Math.sin(35 * RAD), 0, Math.cos(35 * RAD)]);
     COREO['flexion-diamante'] = {
       vista: [78, [32, 34]], picado: 16, rastro: 'pecho', esfuerzo: [2], clavos: ['mi', 'md', 'ti', 'td'],
       posturas: { a: tablaAlta(juntas.a, juntas.polo, { m: EN_DIAMANTE }), b: tabla(3.2, { b: juntas, m: EN_DIAMANTE, cab: [-22, 0, 0] }) },
@@ -1001,3 +1031,6 @@
     inicio: 'a', encuadra: ['f'],
     pasos: ['a', 'a', { sec: [['m', 0.7, 'suave'], ['m', 1.3], ['l', 0.36, 'entra', []], ['f', 0.9, 'suave', ['ti', 'td']]], desde: 'a' }]
   };
+
+  /* ── (nota 141) el cuello, en línea con la espalda ── En tabla boca abajo la cabeza no se levanta (cuelloEnLinea, en 70-coreografias.js) */
+  ['flexion-diamante', 'flexion', 'plancha-antebrazos'].forEach(function (id) { cuelloEnLinea(COREO[id]); });

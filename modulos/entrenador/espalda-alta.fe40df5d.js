@@ -12,10 +12,10 @@
     var ALTO_CANTO = N.ALTO_CANTO, ALTO_MUN = N.ALTO_MUN, BRAZO = N.BRAZO, COREO = N.COREO, D = N.D, DE_PIE = N.DE_PIE, EN_SUELO = N.EN_SUELO,
         PIE = N.PIE, PLANA_PARED = N.PLANA_PARED, RAD = N.RAD, SUELTA = N.SUELTA, aLosLados = N.aLosLados, aUnBrazo = N.aUnBrazo, abre = N.abre,
         activo = N.activo, anteTronco = N.anteTronco, aplicar = N.aplicar, apoyada = N.apoyada, arco = N.arco, barraD = N.barraD, busca = N.busca,
-        clavosB = N.clavosB, colgando = N.colgando, conAgarre = N.conAgarre, cruz = N.cruz, cuelga = N.cuelga, el = N.el, entre = N.entre,
-        estirado = N.estirado, flexion = N.flexion, girar = N.girar, inclinado = N.inclinado, largo = N.largo, lejos = N.lejos, mas = N.mas,
-        menos = N.menos, miraBarra = N.miraBarra, plano = N.plano, por = N.por, punto = N.punto, refleja = N.refleja, resolver = N.resolver,
-        sentadoAlBorde = N.sentadoAlBorde, sobre = N.sobre, une = N.une, unidad = N.unidad;
+        clavosB = N.clavosB, colgando = N.colgando, conAgarre = N.conAgarre, cruz = N.cruz, cuelga = N.cuelga, cuelloEnLinea = N.cuelloEnLinea,
+        el = N.el, entre = N.entre, estirado = N.estirado, flexion = N.flexion, girar = N.girar, inclinado = N.inclinado, largo = N.largo,
+        lejos = N.lejos, mas = N.mas, menos = N.menos, miraBarra = N.miraBarra, plano = N.plano, por = N.por, punto = N.punto, refleja = N.refleja,
+        resolver = N.resolver, sentadoAlBorde = N.sentadoAlBorde, sobre = N.sobre, tabla = N.tabla, une = N.une, unidad = N.unidad;
   /* ───────────────────────── las coreografías: ESPALDA ALTA (bloque 4) ─────────────────────────
      Las mismas reglas que en 70-coreografias.js: cada una sale de los pasos verificados de su ficha y no añade técnica
      que la ficha no diga. Van por familias: los encogimientos, los remos sentado en polea, los remos libres, los
@@ -667,6 +667,10 @@
                 { sec: [['b', 2.4], ['a', 0.9, 'suave'], ['t', 1.0, 'suave'], ['t', 0.3], ['a2', 1.0, 'suave'], ['b2', 1.6, 'suave'], ['b2', 2.6]], desde: 'b', dura: 10.2 }]
       };
     })();
+
+    /* ── (nota 141) el cuello, en línea con la espalda ── En tabla boca abajo la cabeza no se levanta (cuelloEnLinea, en 70-coreografias.js) */
+    ['flexion-escapular-cuadrupedia'].forEach(function (id) { cuelloEnLinea(COREO[id]); });
+
   })();
     return {"encogimientos-barra": "be290b78deb6", "encogimientos-polea": "43e385970f55", "encogimientos-entre-poleas": "7bc2d0890b90", "encogimiento-silverback": "07f0cc6635b5", "encogimientos-sin-peso": "543f5bbdb174", "remo-sentado-polea": "3bdc2494463f", "remo-sentado-polea-agarre-ancho": "15c6497f7bdf", "remo-sentado-polea-supino": "fa5024f5c76b", "remo-alto-polea-sentado": "e00b0aedaa88", "remo-alto-inclinado-mancuernas": "c4b2c4dfdc9d", "remo-landmine-perpendicular": "882699bc5f93", "remo-pecho-apoyado-mancuernas": "6dcad43afddd", "elevacion-plano-escapular": "971bebdc8317", "protraccion-escapular-tumbado": "3aa69164c552", "empaquetado-escapular": "6c8238044d76", "elevacion-trap-3": "c604c8a2e0f8", "angeles-en-pared": "2448cfe79b5e", "flexion-escapular-pared": "3af1450075ed", "flexion-escapular-cuadrupedia": "aa3549977bfd", "dominadas-escapulares": "7962fd8825f9", "elevacion-prona-y": "aa4e674c6926", "elevacion-prona-t": "8af59f9017df", "elevacion-prona-i": "ed2b2c676b66", "elevacion-prona-w": "9d42b45b32e6", "angel-de-nieve-inverso": "0a335f1239ca", "superman-mariposa": "4188fee8571b", "estiramiento-trapecio-superior": "e3834978700e", "estiramiento-elevador-escapula": "a81e533b1ae3", "estiramiento-nuca": "5b06d38b57b6", "circulos-hombros": "f4bf4a834c4c", "elevacion-prona-l": "347c0ddb31c9", "nadador": "7e0b9be08d91", "elevacion-brazo-pierna-prono": "8ba0929cf5f7", "remo-prono": "554c9fce97be", "remo-prono-de-pie": "75ac4642b1df", "retraccion-escapular-codos-altos": "eb2123b51671", "t-isometrica-inclinado": "8340ae4cabf8", "retraccion-cervical": "580594da1343", "retraccion-cervical-cuatro-patas": "f5637dd8a593", "elevacion-plano-escapular-botellas": "2c4781a8b8d4", "encogimientos-botellas": "3ecb34a97fef", "encogimientos-sentado-silla-botellas": "df2d22708ea7", "remo-menton-pie-botellas": "15567cc77956", "remo-menton-sentado-silla-latas": "9fc1f0f22ca4", "estiramiento-cuello-botella": "036930dc16df"};
   });

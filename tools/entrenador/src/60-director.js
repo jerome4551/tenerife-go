@@ -171,6 +171,21 @@
     this.vistas = [{ rumbo: 35 }]; this.vista = 0; this.busto = false; this.tBusto = 0;
     this.vida = new Vida(); this.gestoDe = null; this.gestoN = ''; this.tGesto = 0; this.metas = []; this.cortes = 0;
   }
+  /* (nota 141) las paradas de una lista de tramos (la repetición, que da la vuelta, o una secuencia). Un tramo que mueve EMPIEZA con
+     parada si el anterior es de espera (de una postura a ella misma), si no hay anterior (una secuencia sale de una postura quieta)
+     o si vuelve por donde vino (de A a B y de B a A: en B la velocidad pasa por cero); y ACABA con parada por lo mismo, mirando el
+     siguiente. Con parada, su curva arranca o llega a velocidad cero (curvaConParadas, en 00-nucleo.js). Solo mira «lineal», «freno»
+     y «empuje», y solo en los tramos de la repetición y de las secuencias: los gestos del presentador van como iban. */
+  function paradasDe(L, vuelta) {
+    var n = L.length, i, s, ant, sig, nombre;
+    for (i = 0; i < n; i++) {
+      s = L[i]; if (s.de === s.a) continue;
+      nombre = (s.src && s.src[2]) || 'suave';
+      if (nombre !== 'lineal' && nombre !== 'freno' && nombre !== 'empuje') continue;
+      ant = i > 0 ? L[i - 1] : (vuelta && n > 1 ? L[n - 1] : null); sig = i < n - 1 ? L[i + 1] : (vuelta && n > 1 ? L[0] : null);
+      s.curva = curvaConParadas(nombre, s.curva, !ant || ant.de === ant.a || ant.de === s.a, !sig || sig.de === sig.a || sig.a === s.de);
+    }
+  }
   /* carga una coreografía */
   Director.prototype.cargar = function (co) {
     var yo = this, n;
@@ -187,6 +202,7 @@
       var r = { de: desde, a: s[0], t0: t0, dur: s[1], curva: CURVA[s[2] || (s[0] === desde ? 'lineal' : 'suave')] || CURVA.suave, esf: (co.esfuerzo || []).indexOf(i) >= 0, clavos: s[3], src: s };
       desde = s[0]; t0 += s[1]; return r;
     });
+    paradasDe(this.rep, true);
     this.T = t0 || 1;
     this.inicio = co.inicio || 'a';
     this.clavos = (co.clavos || []).map(clavo);
@@ -355,7 +371,7 @@
      de él se cambia por otro que lo rodea: de donde entraba a donde salía, girando alrededor del muslo y a la distancia de su eje
      que traía y que lleva (todo en el marco del muslo, que también se mueve). Lo que aún roce, lo quita despejar.
      s, el tramo ({ de, a, … }); guarda en él lo que encuentra (s.rodeo: null, o por mano { m, e1, e2, c1, c2, df }) */
-  var RODEO_N = 24, RODEO_M = 12, RODEO_CERCA = 5, RODEO_REP = 16;
+  var RODEO_N = 24, RODEO_M = 12, RODEO_CERCA = 5, RODEO_REP = 16, RODEO_ENTRA = 1 / RODEO_M;
   Director.prototype.rodeoDe = function (s, A, B, clavos) {
     if (s.rodeo !== undefined) return s.rodeo;
     /* ya mirado en esta coreografía (otra vez el mismo paso, o el vídeo montado de nuevo): se guarda en el tramo tal como viene escrito */
@@ -407,6 +423,14 @@
         }
         if (!hubo) break;
       }
+      /* (nota 141) y por dónde iba la muñeca SIN rodeo en el primer y en el último doceavo (cuatro puntos de cada uno), vista desde
+         el muslo (munEnMuslo). Lo usa rodear para entrar y salir sin salto */
+      q.d0 = []; q.d1 = [];
+      for (n = 0; n <= 3; n++) {
+        u = q.e1 + (q.e2 - q.e1) * RODEO_ENTRA * n / 3; q.d0.push(munEnMuslo(yo.clavar(mezclar(A, B, u), A, B, u, clavos), k, m));
+        u = q.e2 - (q.e2 - q.e1) * RODEO_ENTRA * (3 - n) / 3; q.d1.push(munEnMuslo(yo.clavar(mezclar(A, B, u), A, B, u, clavos), k, m));
+      }
+      if (q.d0.indexOf(null) >= 0 || q.d1.indexOf(null) >= 0) q.d0 = q.d1 = null;
       (R = R || {})[k] = q;
     });
     this.metas = metas;
@@ -429,14 +453,42 @@
     var x = u * RODEO_M, n = Math.min(RODEO_M - 1, Math.floor(x)), f = x - n;
     return [q.c1[0] + (q.c2[0] - q.c1[0]) * u, q.c1[1] + (q.c2[1] - q.c1[1]) * u + q.mas[n] + (q.mas[n + 1] - q.mas[n]) * f, q.c1[2] + q.df * u];
   }
+  /* (nota 141) EL RODEO ENTRA Y SALE SIN SALTO. El rodeo dice dónde va la muñeca respecto al MUSLO; fuera de él, la muñeca va
+     donde la lleva el brazo. Sin la vida las dos cosas coinciden en las dos puntas del rodeo. Con ella (respira, el tronco llega
+     un instante tarde) se separan, de unos milímetros a un centímetro, y en el cuadro en que el rodeo empieza o acaba la muñeca
+     saltaba de una a otra. A la muñeca se le nota poco; al codo, mucho: con el brazo casi estirado, acortarlo 3 mm le mueve el
+     codo 2 o 3 cm de lado. En el curl cruzado con banda el codo daba un salto de 2,3 cm en un cuadro cada vez que el brazo acababa
+     de bajar.
+     Ahora, en el primer y en el último doceavo del rodeo, a lo que dice el rodeo se le suma lo que la vida aparta la muñeca de
+     donde iría sin ella (comparado con lo apuntado en q.d0 y q.d1: rodeoDe), entero en la punta y nada al acabar el doceavo: en
+     la punta la muñeca está donde la trae el brazo, y de ahí pasa a su rodeo con suavidad. Sin la vida no cambia nada: el camino
+     es el de antes (una décima de milímetro).
+     Solo en las puntas LIMPIAS: donde el rodeo no ha tenido que abrirse en ese doceavo (q.mas vale 0 también en el punto de al
+     lado de la punta). Donde sí (la mano sale de encima del muslo, o llega a él: el estiramiento de cuádriceps tumbado), la mano
+     va tan justa que un milímetro de más o de menos cambia lo que después la aparta `despejar`, y ahí no se toca nada.
+     Eso se mide visto desde el muslo, pero no con el marco del dibujo (marcoMuslo), que con la rodilla casi recta gira deprisa
+     (su frente pasa del del cuerpo al de la rodilla: 23° mientras la rodilla se dobla de 14° a 21°): con el eje del muslo y el
+     costado de la pelvis, que no dan saltos. Solo deja de valer con el muslo abierto del todo hacia un lado (el eje, sobre el
+     costado): ahí la corrección se apaga sola. */
+  function marcoRodeo(E, m) {
+    var e = E[m].qu, s = sinParte(E.Bp[0], e), l = largo(s);
+    return l < 0.05 ? null : { e: e, s: por(s, 1 / l), f: cruz(e, por(s, 1 / l)), l: l };
+  }
+  function munEnMuslo(E, k, m) { var M = marcoRodeo(E, m), v = menos(E[k].mun, E[m].cad); return M ? [punto(v, M.e), punto(v, M.s), punto(v, M.f)] : null; }
   Director.prototype.rodear = function (E, s, A, B, e, clavos) {
-    var r = this.rodeoDe(s, A, B, clavos), R = null, i, k, q, u;
+    var r = this.rodeoDe(s, A, B, clavos), R = null, i, k, q, u, w, meta, D0, x, n, M, v;
     if (!r) return E;
     for (i = 0; i < 2; i++) {
       k = LADOS[i]; q = r[k]; if (!q || e <= q.e1 || e >= q.e2) continue;
-      u = (e - q.e1) / (q.e2 - q.e1);
+      u = (e - q.e1) / (q.e2 - q.e1); w = CURVA.suave(entre(Math.min(u, 1 - u) / RODEO_ENTRA, 0, 1));
+      meta = deCilMuslo(E, q.m, cilRodeo(q, u));
+      if (w < 1 && q.d0 && !(u < 0.5 ? q.mas[1] : q.mas[RODEO_M - 1]) && (M = marcoRodeo(E, q.m))) {
+        D0 = u < 0.5 ? q.d0 : q.d1; x = (u < 0.5 ? u : u - (1 - RODEO_ENTRA)) / RODEO_ENTRA * 3; n = Math.min(2, Math.floor(x));
+        v = menos(munEnMuslo(E, k, q.m), mezcla(D0[n], D0[n + 1], x - n));
+        meta = mas(meta, por(mas(por(M.e, v[0]), mas(por(M.s, v[1]), por(M.f, v[2]))), (1 - w) * entre((M.l - 0.2) / 0.3, 0, 1)));
+      }
       if (!R) R = { p: E.S.p, B: E.S.B, col: E.S.col, cab: E.S.cab, hom: E.S.hom, b: { i: E.S.b.i, d: E.S.b.d }, q: E.S.q, m: E.S.m, t: E.S.t };
-      clavar({ S: R, Bt: E.Bt, Bp: E.Bp, i: E.i, d: E.d }, 'm' + k, deCilMuslo(E, q.m, cilRodeo(q, u)));
+      clavar({ S: R, Bt: E.Bt, Bp: E.Bp, i: E.i, d: E.d }, 'm' + k, meta);
     }
     return R ? armar(R) : E;
   };
@@ -529,6 +581,7 @@
   Director.prototype.aSecuencia = function (lista, desde) {
     var de = desde || this.meta || this.inicio, t0 = 0;
     this.sec = lista.map(function (s) { var r = { de: de, a: s[0], t0: t0, dur: s[1], curva: CURVA[s[2] || 'suave'] || CURVA.suave, clavos: s[3], src: s }; de = s[0]; t0 += s[1]; return r; });
+    paradasDe(this.sec, false);
     this.rodeos(this.sec);
     this.secT = t0; this.tau = 0; this.modo = 'sec'; this.Eprev = this.E; this.w = this.E ? 0 : 1; this.durW = 0.45; this.rastro = [];
     this.metaPrev = this.meta;

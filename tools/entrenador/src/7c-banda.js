@@ -782,4 +782,8 @@
     [['almeja-banda', 'a', 'a2'],
      ['press-pallof-banda-rodillas', 'a', 'a2']].forEach(function (q) { COREO[q[0]] = dosLados(COREO[q[0]], q[1], q[2], q[3]); });
 
+
+    /* ── (nota 141) el cuello, en línea con la espalda ── En tabla boca abajo la cabeza no se levanta (cuelloEnLinea, en 70-coreografias.js) */
+    ['patada-gluteo-banda'].forEach(function (id) { cuelloEnLinea(COREO[id]); });
+
   })();

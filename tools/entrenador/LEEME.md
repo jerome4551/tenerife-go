@@ -1218,6 +1218,48 @@ Sin vídeos nuevos (siguen 768): lo que Jerome decidió el 30-11 al ver las nota
   (`toalla_cuerpo.js`); y que el dibujo de los otros tres vídeos con toalla no cambia en ninguna parada, en sus dos vistas, en
   el reproductor de verdad (`dibujo_igual.py`).
 
+### Lo que salió en la nota 141 (16 de diciembre de 2026)
+
+**Arrancar y frenar como un cuerpo, y el cuello en línea** (Jerome: «busca cómo hacerlo lo mejor posible, sin fallo»). Sin
+vídeos y sin compras: con lo que está medido y publicado sobre cómo se mueve una persona. Las posturas de las coreografías no
+se tocan (salvo el cuello de 48 y los codos de una); cambia cómo se va de una a otra.
+
+- **De parado no se arranca lanzado, ni se llega lanzado a quedarse quieto** (`00-nucleo.js`: `curvaConParadas`;
+  `60-director.js`: `paradasDe`). «empuje» arrancaba a 2,4 veces la velocidad media del tramo, «freno» a 0,55 y «lineal» a 1:
+  en el primer cuadro, de cero a eso. Al cargar una coreografía (y cada secuencia), el Director mira cada tramo de esas tres
+  curvas: si antes (o después) hay una postura mantenida, no hay nada, o el tramo de al lado es la vuelta exacta por el mismo
+  camino (A→B y B→A), ahí hay una PARADA y la curva sale de (o llega a) velocidad cero. Donde el movimiento pasa de largo por
+  una postura, nada cambia: los empalmes de «entra», «lineal» y «sale» de `porPosturas` quedan como estaban.
+  - `lineal` con una sola parada enlaza por la otra punta EXACTAMENTE a la velocidad de antes (sube a 1,2 y vuelve a 1): si
+    no, al tramo de al lado se le añadía un escalón del 11 %.
+  - `empuje` de parado es `1 − (1 − t²)^3,38`: punta de 1,79 veces la media al 42 % del tiempo. Ajustada a cinco subidas de
+    sentadilla de personas (capturas libres de CMU, sujetos 13, 14 y 86: la altura de la cadera, de parado a parado). La de
+    antes se apartaba de ellas un 17 % del recorrido; «suave», un 8 %; esta, un 2,7 %.
+  - «sale», «entra», «rebote», «suave» y «muySuave» no se tocan.
+- **El rodeo del muslo entra y sale sin salto** (`rodear`, `rodeoDe`: `q.d0`, `q.d1`, `marcoRodeo`). Con la vida, donde el
+  rodeo empieza o acaba la muñeca saltaba de «donde la trae el brazo» a «donde dice el rodeo» (de milímetros a 1 cm), y con el
+  brazo casi estirado eso le mueve el codo 2 o 3 cm (el curl cruzado con banda: 2,3 cm en un cuadro). Estaba ya; con las
+  paradas redondeadas, `pico` lo ve (antes lo tapaba el movimiento de alrededor). Sin la vida el camino no cambia. Solo en
+  las puntas limpias (donde el rodeo no ha tenido que abrirse): donde la mano sale de encima del muslo o llega a él, un
+  milímetro cambia lo que después aparta `despejar` (el estiramiento de cuádriceps tumbado: el codo cambiaba de lado), y ahí
+  no se toca.
+- **El cuello, en línea con la espalda** (`cuelloEnLinea`, en `70-coreografias.js`; la lista de cada trozo, en su última
+  línea). En 48 flexiones, planchas, apoyos a cuatro patas y ruedas la cabeza iba 16° levantada arriba y de 20° a 30° abajo.
+  Ahora va recta, o levantada lo justo para que el tupé quede a 2 cm del suelo. Quedan fuera, adrede: estiramientos y yoga,
+  gateos, las picas (la cabeza va entre los brazos) y lo que su ficha dice de otra manera («con la mirada al frente»).
+- **La flexión diamante, con los codos más cerca** (`polo` de `juntas`): el brazo se abría 38° respecto al cuerpo; ahora, 18°
+  (entre los 5° de la de codos pegados y los 25° de la normal).
+- **El crunch en polea, con margen**: los ramales de la cuerda pasaban la prueba `cabeza-barra-vida` según pillara la
+  respiración (en 57 repeticiones seguidas, 19 pasaban de 1,5 cm). El puño, 1,5 cm más arriba y 1 cm más atrás: ninguna.
+- **Lo que no mide la auditoría y se midió aparte** (herramientas de la nota, fuera del repositorio): el mayor cambio de
+  velocidad de un cuadro al siguiente, como vector, de pelvis, cabeza, muñecas, tobillos, codos y rodillas, en la repetición
+  y en las secuencias de las 799 (`tirones3.js`); cada postura, antes y después (`posturas_volcado.js`); el cable contra la
+  cabeza en muchas repeticiones (`cable_largo.js`).
+- **Lo que queda** (no es de esta nota): `despejar` entra de golpe (hasta 1,9 cm en un cuadro en el peso muerto con barra,
+  donde las manos rozan los muslos); el rodeo se une al camino del brazo en esquina cuando acaba a media carrera; y el marco
+  del muslo (`frenteMuslo`) gira deprisa con la rodilla casi recta (la extensión de rodilla sentado: de 14° a 21° de rodilla el
+  frente gira 23°, y la mano que rodea ese muslo se mueve 5 cm en el primer 2 % del tramo).
+
 ## El material (`50-material.js`)
 
 `barra` (con discos; `z: true`, la barra Z; `una: 'i'`, la lleva una mano por el centro; `almohadilla: true`, con un rulo de goma
@@ -1518,6 +1560,8 @@ Una mano no se mete en un muslo. Lo cuida el Director, no cada coreografía:
   la lleva el brazo, y ese camino a veces atraviesa un muslo. De cada tramo se mira una vez; si se mete hondo, el trozo que
   pasa cerca del muslo se cambia por otro que gira alrededor de él, abierto lo justo para que pase la mano entera.
 - **Lo apartado no da tirones** (`suave`): de un cuadro al siguiente cambia como mucho 90 cm/s.
+- **El rodeo entra y sale sin salto** (nota 141): en su primer y su último doceavo se le suma lo que la vida aparta la muñeca
+  de donde iría sin ella, entero en la punta y nada al acabar el doceavo.
 
 Lo que sí toca a la coreografía: las manos «en la cadera» van **en la cintura** (`{ a: [16, 13, 6], en: 'pelvis', polo:
 [1, 0, -0.3] }`), por encima del pliegue de la cadera, porque más abajo el muslo se les echa encima en cuanto se dobla la

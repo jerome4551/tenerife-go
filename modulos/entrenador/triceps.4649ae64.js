@@ -13,11 +13,12 @@
         EN_BARRA_SUP = N.EN_BARRA_SUP, EN_SUELO = N.EN_SUELO, PIE = N.PIE, RAD = N.RAD, SUELTA = N.SUELTA, SUPINO_SUELO = N.SUPINO_SUELO, V = N.V,
         aUnBrazo = N.aUnBrazo, abre = N.abre, aplicar = N.aplicar, apoyada = N.apoyada, arco = N.arco, arcoRodillas = N.arcoRodillas,
         bancoDe = N.bancoDe, bancoParque = N.bancoParque, busca = N.busca, colgando = N.colgando, conAgarre = N.conAgarre, cuelga = N.cuelga,
-        dosLados = N.dosLados, el = N.el, entre = N.entre, estirado = N.estirado, flexion = N.flexion, flexionG = N.flexionG, girar = N.girar,
-        inclinado = N.inclinado, largo = N.largo, manoEnMuslo = N.manoEnMuslo, mas = N.mas, menos = N.menos, mezcla = N.mezcla, plano = N.plano,
-        por = N.por, porArco = N.porArco, punto = N.punto, quieto = N.quieto, refleja = N.refleja, reflejo = N.reflejo, resolver = N.resolver,
-        sentadoAlBorde = N.sentadoAlBorde, sentadoEnParque = N.sentadoEnParque, sentadoEnRespaldo = N.sentadoEnRespaldo, sinParte = N.sinParte,
-        sobre = N.sobre, tabla = N.tabla, tablaAlta = N.tablaAlta, tumbadoEn = N.tumbadoEn, une = N.une, unidad = N.unidad;
+        cuelloEnLinea = N.cuelloEnLinea, dosLados = N.dosLados, el = N.el, entre = N.entre, estirado = N.estirado, flexion = N.flexion,
+        flexionG = N.flexionG, girar = N.girar, inclinado = N.inclinado, largo = N.largo, manoEnMuslo = N.manoEnMuslo, mas = N.mas, menos = N.menos,
+        mezcla = N.mezcla, plano = N.plano, por = N.por, porArco = N.porArco, punto = N.punto, quieto = N.quieto, refleja = N.refleja,
+        reflejo = N.reflejo, resolver = N.resolver, sentadoAlBorde = N.sentadoAlBorde, sentadoEnParque = N.sentadoEnParque,
+        sentadoEnRespaldo = N.sentadoEnRespaldo, sinParte = N.sinParte, sobre = N.sobre, tabla = N.tabla, tablaAlta = N.tablaAlta,
+        tumbadoEn = N.tumbadoEn, une = N.une, unidad = N.unidad;
   /* ───────────────────────── las coreografías: TRÍCEPS (bloque 7) ─────────────────────────
      Las mismas reglas que en 70-coreografias.js: cada una sale de los pasos verificados de su ficha y no añade técnica
      que la ficha no diga. Van por familias: tumbado (el press francés y sus variantes), por encima de la cabeza (de pie y
@@ -798,6 +799,10 @@
         pasos: [{ sec: [['a0', 1.5, 'suave']], desde: 'e' }, { sec: [['a1', 1.1, 'suave'], ['a1', 0.25], ['a', 1.1, 'suave']], desde: 'a0' }, 'a']
       };
     })();
+
+    /* ── (nota 141) el cuello, en línea con la espalda ── En tabla boca abajo la cabeza no se levanta (cuelloEnLinea, en 70-coreografias.js) */
+    ['flexion-codos-pegados'].forEach(function (id) { cuelloEnLinea(COREO[id]); });
+
   })();
     return {"press-frances-barra-z": "b20130094743", "press-frances-barra": "9eb841b20383", "press-frances-mancuernas": "b59b592c7fe4", "extension-triceps-tumbado-una-mancuerna": "7fb71b2c4945", "extension-triceps-tumbado-un-brazo": "bdd1bc02d02e", "press-frances-inclinado-mancuernas": "2ddf4120251e", "press-frances-declinado-barra-z": "cd7ff5c85568", "press-frances-declinado-mancuernas": "3659844ed836", "press-frances-suelo": "9b3a389c0ba6", "extension-triceps-sobre-cabeza-mancuerna": "b908a9e2b537", "extension-triceps-sentado-mancuerna": "67dec4bd5871", "extension-triceps-un-brazo-mancuerna": "e3a3b9b1cc30", "extension-triceps-sobre-cabeza-barra": "51e7cbafc38c", "patada-triceps-mancuerna": "b6f63b0ba787", "patada-triceps-dos-mancuernas": "a30122c4b427", "patada-triceps-polea": "fa88b3cd73c9", "patada-triceps-banco-inclinado": "2e7472455072", "extension-triceps-polea-barra": "45eb2995ee38", "extension-triceps-polea-barra-v": "78229c79286b", "extension-triceps-polea-agarre-inverso": "6ff3aa1b3c58", "extension-triceps-polea-un-brazo": "25e0b379d4c4", "extension-triceps-polea-sobre-cabeza": "d2fa0a4a1d48", "extension-triceps-polea-baja-un-brazo": "8765bbc5395a", "extension-triceps-polea-tumbado": "fbf8907bc601", "press-banca-agarre-cerrado": "1f4d639c9894", "press-banca-agarre-inverso": "c99bf7210a7c", "press-jm": "293deb7bd38b", "press-mancuernas-codos-pegados": "4a549c7ccdfd", "press-tate": "5da45cdb961a", "fondos-entre-bancos": "cade6ab8aa0b", "fondos-banco-con-rotacion": "f42c711933d7", "fondos-suelo": "f6498a1e076d", "fondos-paralelas-triceps": "a87543f05ec9", "soporte-paralelas": "86d01ecdce17", "flexion-codos-pegados": "4d0d5acff632", "flexion-triceps-rodillas-postura-nino": "40cad99c1148", "extension-triceps-dos-manos-botella": "1c090012aa1a", "extension-triceps-sentado-banco-parque-botella": "9902781ff8a4", "patada-triceps-sentado-silla-botellas": "a5ad077bfdc5", "patada-triceps-dos-botellas": "a71a848e9253", "talon-gluteo-extension-brazos-botellas": "dc6a4312bbe8", "extension-triceps-botella-una-mano": "6c4cedcddbfd", "patada-triceps-botella": "f889dacaa91d", "estiramiento-triceps": "23749630bc7a"};
   });

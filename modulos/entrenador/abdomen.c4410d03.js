@@ -13,11 +13,12 @@
         EN_SUELO = N.EN_SUELO, PIE = N.PIE, PIES_PUNTA = N.PIES_PUNTA, RAD = N.RAD, SUELTA = N.SUELTA, SUPINO_SUELO = N.SUPINO_SUELO,
         TOB_PUNTA = N.TOB_PUNTA, V = N.V, aLocal = N.aLocal, aLosLados = N.aLosLados, aUnBrazo = N.aUnBrazo, abre = N.abre, aplicar = N.aplicar,
         apoyada = N.apoyada, arco = N.arco, bajoZapa = N.bajoZapa, baseDe = N.baseDe, baseEjes = N.baseEjes, busca = N.busca,
-        cabezaAPlano = N.cabezaAPlano, colgando = N.colgando, conAgarre = N.conAgarre, cruzadosEnPecho = N.cruzadosEnPecho, curva = N.curva,
-        dosLados = N.dosLados, el = N.el, entre = N.entre, estirado = N.estirado, flexion = N.flexion, girar = N.girar, giroX = N.giroX,
-        giroY = N.giroY, inclinado = N.inclinado, largo = N.largo, lejos = N.lejos, linea = N.linea, mas = N.mas, menos = N.menos, mezcla = N.mezcla,
-        plano = N.plano, por = N.por, punto = N.punto, refleja = N.refleja, reflejo = N.reflejo, resolver = N.resolver, signo = N.signo,
-        sinParte = N.sinParte, sobre = N.sobre, tabla = N.tabla, tablaAlta = N.tablaAlta, troncoAPlano = N.troncoAPlano, unidad = N.unidad;
+        cabezaAPlano = N.cabezaAPlano, colgando = N.colgando, conAgarre = N.conAgarre, cruzadosEnPecho = N.cruzadosEnPecho,
+        cuelloEnLinea = N.cuelloEnLinea, curva = N.curva, dosLados = N.dosLados, el = N.el, entre = N.entre, estirado = N.estirado,
+        flexion = N.flexion, girar = N.girar, giroX = N.giroX, giroY = N.giroY, inclinado = N.inclinado, largo = N.largo, lejos = N.lejos,
+        linea = N.linea, mas = N.mas, menos = N.menos, mezcla = N.mezcla, plano = N.plano, por = N.por, punto = N.punto, refleja = N.refleja,
+        reflejo = N.reflejo, resolver = N.resolver, signo = N.signo, sinParte = N.sinParte, sobre = N.sobre, tabla = N.tabla,
+        tablaAlta = N.tablaAlta, troncoAPlano = N.troncoAPlano, unidad = N.unidad;
   /* ───────────────────────── las coreografías: ABDOMEN Y LUMBARES (bloque 12) ─────────────────────────
      Las mismas reglas que en 70-coreografias.js: cada una sale de los pasos verificados de su ficha y no añade técnica
      que la ficha no diga. Van por familias: las planchas sobre las manos (alta, con toque de hombro, arriba y abajo y con
@@ -973,9 +974,13 @@
        de la cara: los puños quedaban dentro de la mandíbula, y los ramales de la cuerda, que van del nudo a cada puño, le cruzaban
        la cabeza (13 cm: lo mide la auditoría, «la cabeza y las barras»). Ahora cada puño va a un lado de la cabeza (SIEN, dicho en
        la cabeza: a 17,8 cm de su eje, pegado al pelo, y a la altura de la sien) y la sigue cuando la cabeza gira; los ramales la
-       rodean por fuera. La columna, 12 cm más lejos: el cable baja más tendido y, enrollado, la cabeza no se le echa encima */
+       rodean por fuera. La columna, 12 cm más lejos: el cable baja más tendido y, enrollado, la cabeza no se le echa encima.
+       (nota 141) El puño, 1,5 cm más arriba y 1 cm más atrás (SIEN era [17.8, 23, 0]): sigue junto a la sien y pegado al pelo. Los
+       ramales pasaban tan justos que dependía de cómo pillara la respiración: en 240 s de vídeo (57 repeticiones) se metían en la
+       cabeza más de lo que el control deja (1,5 cm) en 19, hasta 1,65 cm; el control, que mira dos repeticiones, daba 1,4 y pasaba
+       de suerte. Así, en ninguna: 1,17 cm en la peor y 0,86 de mediana */
     COREO['crunch-polea'] = (function () {
-      var SIEN = [17.8, 23, 0], POLO = [0.25, -0.5, 1];
+      var SIEN = [17.8, 24.5, -1], POLO = [0.25, -0.5, 1];
       var de = function (g, col, cab) {
         var P = { pel: [0, 47, -3], giro: [0, g, 0], col: [col, 0, 0], cab: [cab, 0, 0], p: { a: [10, 7, -38], polo: [0, -1, 1] }, t: { punta: [0, -0.1, -1], arriba: [0, -1, 0.1] }, m: NEUTRA };
         /* el puño, en el marco del tórax (la cabeza gira «cab» grados sobre su base, que está a D.cabeza de él); y la muñeca, donde haga
@@ -1029,6 +1034,10 @@
      ['plancha-lateral-dinamica', 'a', 'a2'],
      ['plancha-lateral-rodillas', 'a', 'a2'],
      ['press-pallof-polea', 'a', 'a2']].forEach(function (q) { COREO[q[0]] = dosLados(COREO[q[0]], q[1], q[2], q[3]); });
+
+
+    /* ── (nota 141) el cuello, en línea con la espalda ── En tabla boca abajo la cabeza no se levanta (cuelloEnLinea, en 70-coreografias.js) */
+    ['plancha-alta', 'plancha-toque-hombro', 'plancha-arriba-abajo', 'plancha-alta-rotacion', 'perro-pajaro'].forEach(function (id) { cuelloEnLinea(COREO[id]); });
 
   })();
     return {"plancha-alta": "25537df06abb", "plancha-toque-hombro": "9165943058fd", "plancha-arriba-abajo": "2fe3d09737a0", "plancha-alta-rotacion": "01b47a84d85f", "gateo-oso": "c7a31b444b05", "perro-pajaro": "b173d208b6db", "gato-vaca": "cb27002b7782", "postura-del-nino": "f2b78a3cf392", "plancha-lateral": "189b0947ddba", "plancha-lateral-dinamica": "19731e8f8614", "plancha-lateral-rodillas": "b0c3f3566970", "superman": "60189a4edea3", "estiramiento-cobra": "f14883ee377d", "toques-talon-laterales": "62ebe1cbee53", "toques-talon-tumbado": "28666789155c", "abdominal-completo": "ee9f5da78322", "crunch-bicicleta": "807bbee01c7c", "crunch-inverso": "1fbb4ca7d376", "patadas-alternas": "bea883c0b0c8", "rodillas-al-pecho": "d2254e7bbbbb", "rotacion-rodillas-tumbado": "bcf3534d699b", "retraccion-abdominal": "37cd3348cc69", "posicion-hueca": "7c9f6061b1e1", "elevacion-piernas-banco": "7343c9869454", "giro-ruso": "63fb58d6e280", "l-sit": "f18d392f3fc1", "l-sit-pies-apoyados": "b517d63cca44", "l-sit-encogido": "c8dda84742ad", "elevacion-piernas-colgado": "78072b85c30e", "pies-a-la-barra": "685c198b1ab6", "limpiaparabrisas-colgado": "04a8433ec8c6", "crunch-declinado": "0c29abfa3338", "hiperextension-lumbar": "eab788ab6de0", "crunch-lateral-de-pie": "329f745adc84", "flexion-lateral-mancuerna": "69a7743085e7", "paseo-maleta": "517aafb2a2b0", "press-pallof-polea": "b16c49dafe4c", "lenador-polea": "169e11e44404", "crunch-polea": "3914ac819c67", "rotacion-landmine": "661e8e02e705"};

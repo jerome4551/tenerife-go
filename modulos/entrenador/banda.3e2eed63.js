@@ -12,10 +12,11 @@
     var ALTO_MUN = N.ALTO_MUN, COLGADO = N.COLGADO, COREO = N.COREO, D = N.D, EN_SUELO = N.EN_SUELO, HOMBRO = N.HOMBRO, PIE = N.PIE, PRONO = N.PRONO,
         PUNO = N.PUNO, RAD = N.RAD, SUELTA = N.SUELTA, V = N.V, aLosLados = N.aLosLados, abre = N.abre, aplicar = N.aplicar, arco = N.arco,
         aro = N.aro, bajaSube = N.bajaSube, busca = N.busca, colgando = N.colgando, conAgarre = N.conAgarre, cuelga = N.cuelga,
-        dosLados = N.dosLados, el = N.el, entre = N.entre, estirado = N.estirado, flexion = N.flexion, giroY = N.giroY, inclinado = N.inclinado,
-        largo = N.largo, lejos = N.lejos, mas = N.mas, menos = N.menos, miraBarra = N.miraBarra, n1 = N.n1, n2 = N.n2, plano = N.plano, por = N.por,
-        punto = N.punto, quieto = N.quieto, refleja = N.refleja, resolver = N.resolver, signo = N.signo, sobre = N.sobre, subeBaja = N.subeBaja,
-        troncoAPlano = N.troncoAPlano, une = N.une, unidad = N.unidad, zapaAPlano = N.zapaAPlano;
+        cuelloEnLinea = N.cuelloEnLinea, dosLados = N.dosLados, el = N.el, entre = N.entre, estirado = N.estirado, flexion = N.flexion,
+        giroY = N.giroY, inclinado = N.inclinado, largo = N.largo, lejos = N.lejos, mas = N.mas, menos = N.menos, miraBarra = N.miraBarra, n1 = N.n1,
+        n2 = N.n2, plano = N.plano, por = N.por, punto = N.punto, quieto = N.quieto, refleja = N.refleja, resolver = N.resolver, signo = N.signo,
+        sobre = N.sobre, subeBaja = N.subeBaja, tabla = N.tabla, troncoAPlano = N.troncoAPlano, une = N.une, unidad = N.unidad,
+        zapaAPlano = N.zapaAPlano;
   /* ───────────────────────── las coreografías: CON BANDA ELÁSTICA (bloque 13) ─────────────────────────
      Las mismas reglas que en 70-coreografias.js: cada una sale de los pasos verificados de su ficha y no añade técnica
      que la ficha no diga. Son de todos los grupos, y lo que tienen en común es la banda (50-material.js, «banda»): pisada,
@@ -799,6 +800,10 @@
        de espaldas. [el ejercicio, la última postura del primer lado, la primera del segundo] (dosLados, en 70-coreografias.js) */
     [['almeja-banda', 'a', 'a2'],
      ['press-pallof-banda-rodillas', 'a', 'a2']].forEach(function (q) { COREO[q[0]] = dosLados(COREO[q[0]], q[1], q[2], q[3]); });
+
+
+    /* ── (nota 141) el cuello, en línea con la espalda ── En tabla boca abajo la cabeza no se levanta (cuelloEnLinea, en 70-coreografias.js) */
+    ['patada-gluteo-banda'].forEach(function (id) { cuelloEnLinea(COREO[id]); });
 
   })();
     return {"sentadilla-con-banda": "39b1aaf9f678", "elevacion-talones-banda": "c67ba2fc1656", "curl-banda": "9f1da325e0ca", "curl-banda-alterno": "ed2688c7f39f", "curl-banda-cruzado": "4bb8d7cd8a05", "curl-banda-una-mano": "5b38825e7a5c", "elevacion-lateral-banda": "f8d8ae230850", "aperturas-banda-bajo-alto": "f78b5a997488", "curl-femoral-de-pie-banda": "ea9b6b82719f", "aperturas-banda": "a8452d74b589", "press-pecho-banda": "5db1e0d89b07", "face-pull-banda": "19044571508e", "remo-banda-anclada": "305e6279fd4b", "pajaros-banda": "a2a6d80e8b33", "rotacion-externa-banda": "e06eac696325", "retraccion-escapular-banda": "11a53ffee1e9", "peso-muerto-una-pierna-banda": "518f8f69e430", "extension-rodilla-pie-banda": "97914011e817", "lenador-inverso-banda": "37b05d130db1", "press-pallof-banda-rodillas": "1f0b3e9a1e0b", "apertura-inversa-rodillas": "2ee2d7481902", "abduccion-sentado-banda": "b123f210c398", "puente-gluteos-banda": "6e65d1be0a69", "almeja-banda": "48204c4b9f40", "patada-gluteo-banda": "3ff7bf8950c0", "paso-lateral-banda": "a01b730e78c8", "paso-monstruo-banda": "9375757dbe70", "remo-sentado-banda": "deb909ada498", "flexion-dorsal-banda": "3d264f7b6693", "flexion-plantar-banda": "9479c91c98a3", "dominadas-asistidas-banda": "791bbc3ce3dc", "separacion-banda": "268cf34a6ad3", "rotacion-externa-hombro-bufanda": "da1f4d624718", "extension-triceps-banda": "fd9f1e44b9cf", "extension-muneca-banda": "0248e8e50a09", "flexion-muneca-banda": "5df8a1e189ca", "desviacion-radial-cubital-banda": "644bc027d49f", "pronacion-supinacion-banda": "19deb0b43264"};

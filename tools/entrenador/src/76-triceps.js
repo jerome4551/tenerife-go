@@ -778,4 +778,8 @@
         pasos: [{ sec: [['a0', 1.5, 'suave']], desde: 'e' }, { sec: [['a1', 1.1, 'suave'], ['a1', 0.25], ['a', 1.1, 'suave']], desde: 'a0' }, 'a']
       };
     })();
+
+    /* ── (nota 141) el cuello, en línea con la espalda ── En tabla boca abajo la cabeza no se levanta (cuelloEnLinea, en 70-coreografias.js) */
+    ['flexion-codos-pegados'].forEach(function (id) { cuelloEnLinea(COREO[id]); });
+
   })();

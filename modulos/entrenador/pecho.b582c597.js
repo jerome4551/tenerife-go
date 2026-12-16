@@ -12,10 +12,10 @@
     var ALTO_MUN = N.ALTO_MUN, C = N.C, COREO = N.COREO, D = N.D, EN_BARRA = N.EN_BARRA, EN_SUELO = N.EN_SUELO, PIE = N.PIE,
         PLANA_PARED = N.PLANA_PARED, PRONO = N.PRONO, RAD = N.RAD, SUELTA = N.SUELTA, Z_BIS = N.Z_BIS, aDosBrazos = N.aDosBrazos,
         aLosLados = N.aLosLados, aUnBrazo = N.aUnBrazo, abre = N.abre, apoyada = N.apoyada, arco = N.arco, bajaSube = N.bajaSube, busca = N.busca,
-        colgando = N.colgando, cruz = N.cruz, dosLados = N.dosLados, el = N.el, entre = N.entre, estirado = N.estirado, flexion = N.flexion,
-        girar = N.girar, inclinado = N.inclinado, largo = N.largo, lejos = N.lejos, linea = N.linea, mas = N.mas, mediaVuelta = N.mediaVuelta,
-        menos = N.menos, plano = N.plano, por = N.por, punto = N.punto, refleja = N.refleja, resolver = N.resolver, sobre = N.sobre, tabla = N.tabla,
-        tablaAlta = N.tablaAlta, une = N.une, unidad = N.unidad;
+        colgando = N.colgando, cruz = N.cruz, cuelloEnLinea = N.cuelloEnLinea, dosLados = N.dosLados, el = N.el, entre = N.entre,
+        estirado = N.estirado, flexion = N.flexion, girar = N.girar, inclinado = N.inclinado, largo = N.largo, lejos = N.lejos, linea = N.linea,
+        mas = N.mas, mediaVuelta = N.mediaVuelta, menos = N.menos, plano = N.plano, por = N.por, punto = N.punto, refleja = N.refleja,
+        resolver = N.resolver, sobre = N.sobre, tabla = N.tabla, tablaAlta = N.tablaAlta, une = N.une, unidad = N.unidad;
   /* ───────────────────────── las coreografías: PECHO (bloque 2) ─────────────────────────
      Las mismas reglas que en 70-coreografias.js: cada una sale de los pasos verificados de su ficha y no añade técnica
      que la ficha no diga. Aquí van por familias (tumbado en un banco, las poleas, las flexiones…), con sus ayudas. */
@@ -602,6 +602,10 @@
     /* ── (nota 81) cuando cambia de lado, cambia la cámara ── Los que hacen un lado y después el otro dándose la vuelta: el segundo se veía
        de espaldas. [el ejercicio, la última postura del primer lado, la primera del segundo] (dosLados, en 70-coreografias.js) */
     [['estiramiento-pecho-pared', 'v0', 'v3']].forEach(function (q) { COREO[q[0]] = dosLados(COREO[q[0]], q[1], q[2], q[3]); });
+
+
+    /* ── (nota 141) el cuello, en línea con la espalda ── En tabla boca abajo la cabeza no se levanta (cuelloEnLinea, en 70-coreografias.js) */
+    ['flexion-inclinada', 'flexion-declinada', 'flexion-rodillas', 'flexion-abierta', 'flexion-manos-escalonadas', 'flexion-arquero', 'flexion-explosiva', 'flexion-deficit', 'flexion-despegue-manos', 'flexion-una-pierna', 'flexion-en-t-ocho-tiempos'].forEach(function (id) { cuelloEnLinea(COREO[id]); });
 
   })();
     return {"press-banca-mancuernas": "ea7e2428539f", "press-inclinado-mancuernas": "ec72ffef0e80", "press-inclinado-mancuernas-agarre-neutro": "60d10b66214b", "press-declinado-mancuernas": "45c9428d0f5a", "press-mancuerna-un-brazo": "66bd8ec609e1", "press-mancuernas-juntas": "f091713b4a71", "press-suelo-mancuernas": "6dfbda271d6b", "press-suelo-botellas": "a5f843f97f83", "press-inclinado-barra": "55155a5da1b0", "press-declinado-barra": "f979c8c00d1e", "aperturas-mancuernas": "280ac673880f", "aperturas-inclinadas-mancuernas": "424fe64cf9dd", "aperturas-declinadas-mancuernas": "61480bf7b82e", "aperturas-banco-parque-botellas": "f54cf64a27c1", "press-banca-banco-parque-botellas": "31f3399b9518", "apertura-mancuerna-un-brazo": "07aab169f9f8", "pullover-mancuerna": "f95f5139fb5b", "pullover-barra-brazos-flexionados": "438b948a4041", "cruce-poleas": "bf3634bd668f", "cruce-poleas-bajo-alto": "b5881a421586", "cruce-poleas-alto-bajo": "31e1daaddc42", "press-pecho-polea-un-brazo": "f98b97747751", "aperturas-polea-banco-plano": "9b499a8c4931", "aperturas-polea-banco-inclinado": "90b53f929484", "aperturas-polea-sentado": "f38143f27693", "flexion-pared": "4fc6b2c075b4", "flexion-inclinada": "0d583fcb2245", "flexion-declinada": "9b633bee29db", "flexion-rodillas": "e04101fe4fe8", "flexion-abierta": "5ef35ab79883", "flexion-manos-escalonadas": "3d73f42d667e", "flexion-arquero": "552ca8b5da70", "flexion-explosiva": "dacd796e5eec", "flexion-deficit": "c09f9f22c1f2", "fondos-paralelas": "f581ec3ed8d1", "estiramiento-pecho-sentado": "9036a173b2a4", "estiramiento-pecho-marco-puerta": "608bc0ca7dd6", "estiramiento-pecho-pared": "1e80b89c616c", "flexion-despegue-manos": "a58981776f33", "flexion-una-pierna": "1a0aa82d92ee", "flexion-en-t-ocho-tiempos": "bdc4d6f46f09"};

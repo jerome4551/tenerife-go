@@ -13,13 +13,13 @@
         PIE = N.PIE, PIES_PUNTA = N.PIES_PUNTA, RAD = N.RAD, SUELTA = N.SUELTA, SUPINO_SUELO = N.SUPINO_SUELO, TOB_PUNTA = N.TOB_PUNTA, V = N.V,
         aDosBrazos = N.aDosBrazos, aLosLados = N.aLosLados, aUnBrazo = N.aUnBrazo, abre = N.abre, aplicar = N.aplicar, apoyada = N.apoyada,
         arco = N.arco, bajoZapa = N.bajoZapa, baseDe = N.baseDe, baseEjes = N.baseEjes, busca = N.busca, colgando = N.colgando, cruz = N.cruz,
-        cruzadosEnPecho = N.cruzadosEnPecho, cruzandoEnPecho = N.cruzandoEnPecho, cuelga = N.cuelga, curva = N.curva, deTalon = N.deTalon,
-        deVuelta = N.deVuelta, dosLados = N.dosLados, el = N.el, enSusMuslos = N.enSusMuslos, entre = N.entre, estirado = N.estirado,
-        girar = N.girar, inclinado = N.inclinado, largo = N.largo, lejos = N.lejos, linea = N.linea, manoHacia = N.manoHacia, mas = N.mas,
-        mediaVuelta = N.mediaVuelta, menos = N.menos, mezcla = N.mezcla, miembroAPlano = N.miembroAPlano, movida = N.movida, plano = N.plano,
-        pon = N.pon, por = N.por, punto = N.punto, refleja = N.refleja, reflejo = N.reflejo, resolver = N.resolver, rotada = N.rotada,
-        signo = N.signo, sinParte = N.sinParte, sobre = N.sobre, tabla = N.tabla, tablaAlta = N.tablaAlta, troncoAPlano = N.troncoAPlano,
-        unidad = N.unidad, zapaAPlano = N.zapaAPlano;
+        cruzadosEnPecho = N.cruzadosEnPecho, cruzandoEnPecho = N.cruzandoEnPecho, cuelga = N.cuelga, cuelloEnLinea = N.cuelloEnLinea,
+        curva = N.curva, deTalon = N.deTalon, deVuelta = N.deVuelta, dosLados = N.dosLados, el = N.el, enSusMuslos = N.enSusMuslos, entre = N.entre,
+        estirado = N.estirado, girar = N.girar, inclinado = N.inclinado, largo = N.largo, lejos = N.lejos, linea = N.linea, manoHacia = N.manoHacia,
+        mas = N.mas, mediaVuelta = N.mediaVuelta, menos = N.menos, mezcla = N.mezcla, miembroAPlano = N.miembroAPlano, movida = N.movida,
+        plano = N.plano, pon = N.pon, por = N.por, punto = N.punto, refleja = N.refleja, reflejo = N.reflejo, resolver = N.resolver,
+        rotada = N.rotada, signo = N.signo, sinParte = N.sinParte, sobre = N.sobre, tabla = N.tabla, tablaAlta = N.tablaAlta,
+        troncoAPlano = N.troncoAPlano, unidad = N.unidad, zapaAPlano = N.zapaAPlano;
   /* ───────────────────────── las coreografías: SIN MATERIAL, ABDOMEN Y LUMBARES (bloque 21) ─────────────────────────
      Las fichas de casa y de fuera que trabajan el abdomen y las lumbares sin pedir nada (o una pared, o un banco del parque): las planchas
      sobre las manos y sobre los antebrazos, las de rodillas, las laterales, lo de boca arriba, lo de sentado sobre las manos y lo de pie.
@@ -1039,6 +1039,10 @@
     /* ── (nota 81) cuando cambia de lado, cambia la cámara ── Los que hacen un lado y después el otro dándose la vuelta: el segundo se veía
        de espaldas. [el ejercicio, la última postura del primer lado, la primera del segundo] (dosLados, en 70-coreografias.js) */
     [['plancha-lateral-mano-brazo-arriba', 'a', 'a2']].forEach(function (q) { COREO[q[0]] = dosLados(COREO[q[0]], q[1], q[2], q[3]); });
+
+
+    /* ── (nota 141) el cuello, en línea con la espalda ── En tabla boca abajo la cabeza no se levanta (cuelloEnLinea, en 70-coreografias.js) */
+    ['plancha-subida-cadera-rapida', 'plancha-subida-cadera-una-pierna', 'plancha-subida-cadera-pierna-abierta', 'escalador', 'plancha-rodilla-codo-contrario', 'gusano', 'plancha-arcoiris', 'plancha-cadera-arriba-v-invertida', 'plancha-rodillas-presion', 'plancha-rodillas-brazo-pierna'].forEach(function (id) { cuelloEnLinea(COREO[id]); });
 
   })();
     return {"plancha-subida-cadera-rapida": "01e9d7214309", "plancha-subida-cadera-una-pierna": "e1797ba6dcb7", "plancha-subida-cadera-pierna-abierta": "406e7da2d175", "escalador": "ecca4b6981a0", "plancha-rodilla-codo-contrario": "0aa5e9b57834", "gusano": "4ba7b2a4a9fe", "gateo-spiderman-arena": "0659483de7a7", "plancha-arcoiris": "85c58495c7fb", "plancha-cadera-arriba-v-invertida": "6aa6c2b7e6e5", "plancha-rodillas-presion": "45f3b91ee1c4", "plancha-rodillas-brazo-pierna": "49a336f986fe", "plancha-lateral-mano-brazo-arriba": "8da6892f75f1", "plancha-lateral-pared": "2ee868b6d042", "giro-piernas-flexionadas-tumbado": "878a17d305e3", "v-up-rodillas-flexionadas": "0cd3a945515b", "v-up": "c06718c03a64", "remero-tumbado": "a2b3542c9cc4", "crunch-isometrico-pies-pared": "eced9475f8ba", "prensa-abdominal-una-pierna": "cd6ff97576be", "prensa-abdominal-rodilla-hacia-fuera": "91172108e9b2", "prensa-abdominal-cruzada": "d9fbb09b2575", "prensa-abdominal-dos-piernas": "93786c872a90", "recogida-piernas-con-giro": "e0ac596f1fa4", "recogida-piernas-giro-pies-apoyados": "d734d96233fa", "elevacion-rodilla-de-pie": "2bb97f2a0742", "lenador-sin-peso": "d93e6351041e", "encogimiento-rodillas-borde-banco": "aae2857f3cd3"};

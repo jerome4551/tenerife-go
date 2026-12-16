@@ -1018,4 +1018,8 @@
        de espaldas. [el ejercicio, la última postura del primer lado, la primera del segundo] (dosLados, en 70-coreografias.js) */
     [['plancha-lateral-mano-brazo-arriba', 'a', 'a2']].forEach(function (q) { COREO[q[0]] = dosLados(COREO[q[0]], q[1], q[2], q[3]); });
 
+
+    /* ── (nota 141) el cuello, en línea con la espalda ── En tabla boca abajo la cabeza no se levanta (cuelloEnLinea, en 70-coreografias.js) */
+    ['plancha-subida-cadera-rapida', 'plancha-subida-cadera-una-pierna', 'plancha-subida-cadera-pierna-abierta', 'escalador', 'plancha-rodilla-codo-contrario', 'gusano', 'plancha-arcoiris', 'plancha-cadera-arriba-v-invertida', 'plancha-rodillas-presion', 'plancha-rodillas-brazo-pierna'].forEach(function (id) { cuelloEnLinea(COREO[id]); });
+
   })();

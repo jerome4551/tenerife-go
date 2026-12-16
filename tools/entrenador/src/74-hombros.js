@@ -1368,4 +1368,8 @@
                         ['b2', 1.4, 'suave'], ['b2', 0.6], ['a2', 2.0, 'freno']], desde: 'a', dura: 15.9 }]
       }, 'a', 'a2');
     })();
+
+    /* ── (nota 141) el cuello, en línea con la espalda ── En tabla boca abajo la cabeza no se levanta (cuelloEnLinea, en 70-coreografias.js) */
+    ['flexion-pica-pies-elevados', 'flexion-pseudoplancha', 'apoyo-escapular-mano-adelantada', 'apoyo-escapular-plancha-hombro-abajo'].forEach(function (id) { cuelloEnLinea(COREO[id]); });
+
   })();

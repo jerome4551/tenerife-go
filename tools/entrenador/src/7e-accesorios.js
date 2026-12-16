@@ -900,4 +900,8 @@
         pasos: ['a', 'a', 'rep', 'nota']
       };
     })();
+
+    /* ── (nota 141) el cuello, en línea con la espalda ── En tabla boca abajo la cabeza no se levanta (cuelloEnLinea, en 70-coreografias.js) */
+    ['flexion-manos-fitball', 'flexion-pies-fitball', 'flexion-balon-medicinal', 'flexion-lastrada', 'rueda-abdominal', 'rollout-barra-rodillas', 'rollout-barra-de-pie', 'flexion-cinta-suspension'].forEach(function (id) { cuelloEnLinea(COREO[id]); });
+
   })();

@@ -953,9 +953,13 @@
        de la cara: los puños quedaban dentro de la mandíbula, y los ramales de la cuerda, que van del nudo a cada puño, le cruzaban
        la cabeza (13 cm: lo mide la auditoría, «la cabeza y las barras»). Ahora cada puño va a un lado de la cabeza (SIEN, dicho en
        la cabeza: a 17,8 cm de su eje, pegado al pelo, y a la altura de la sien) y la sigue cuando la cabeza gira; los ramales la
-       rodean por fuera. La columna, 12 cm más lejos: el cable baja más tendido y, enrollado, la cabeza no se le echa encima */
+       rodean por fuera. La columna, 12 cm más lejos: el cable baja más tendido y, enrollado, la cabeza no se le echa encima.
+       (nota 141) El puño, 1,5 cm más arriba y 1 cm más atrás (SIEN era [17.8, 23, 0]): sigue junto a la sien y pegado al pelo. Los
+       ramales pasaban tan justos que dependía de cómo pillara la respiración: en 240 s de vídeo (57 repeticiones) se metían en la
+       cabeza más de lo que el control deja (1,5 cm) en 19, hasta 1,65 cm; el control, que mira dos repeticiones, daba 1,4 y pasaba
+       de suerte. Así, en ninguna: 1,17 cm en la peor y 0,86 de mediana */
     COREO['crunch-polea'] = (function () {
-      var SIEN = [17.8, 23, 0], POLO = [0.25, -0.5, 1];
+      var SIEN = [17.8, 24.5, -1], POLO = [0.25, -0.5, 1];
       var de = function (g, col, cab) {
         var P = { pel: [0, 47, -3], giro: [0, g, 0], col: [col, 0, 0], cab: [cab, 0, 0], p: { a: [10, 7, -38], polo: [0, -1, 1] }, t: { punta: [0, -0.1, -1], arriba: [0, -1, 0.1] }, m: NEUTRA };
         /* el puño, en el marco del tórax (la cabeza gira «cab» grados sobre su base, que está a D.cabeza de él); y la muñeca, donde haga
@@ -1009,5 +1013,9 @@
      ['plancha-lateral-dinamica', 'a', 'a2'],
      ['plancha-lateral-rodillas', 'a', 'a2'],
      ['press-pallof-polea', 'a', 'a2']].forEach(function (q) { COREO[q[0]] = dosLados(COREO[q[0]], q[1], q[2], q[3]); });
+
+
+    /* ── (nota 141) el cuello, en línea con la espalda ── En tabla boca abajo la cabeza no se levanta (cuelloEnLinea, en 70-coreografias.js) */
+    ['plancha-alta', 'plancha-toque-hombro', 'plancha-arriba-abajo', 'plancha-alta-rotacion', 'perro-pajaro'].forEach(function (id) { cuelloEnLinea(COREO[id]); });
 
   })();

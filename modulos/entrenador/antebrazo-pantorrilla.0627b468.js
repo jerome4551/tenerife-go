@@ -12,12 +12,13 @@
     var ALTO_MUN = N.ALTO_MUN, BANCO_DETRAS = N.BANCO_DETRAS, BRAZO = N.BRAZO, C = N.C, COREO = N.COREO, D = N.D, PIE = N.PIE,
         PLANA_PARED = N.PLANA_PARED, PRONO = N.PRONO, RAD = N.RAD, SUELTA = N.SUELTA, V = N.V, aLosLados = N.aLosLados, aUnBrazo = N.aUnBrazo,
         abre = N.abre, aplicar = N.aplicar, apoyada = N.apoyada, bajaSube = N.bajaSube, bajoZapa = N.bajoZapa, barraD = N.barraD, busca = N.busca,
-        colgando = N.colgando, conAgarre = N.conAgarre, cruz = N.cruz, cuelga = N.cuelga, curva = N.curva, deTalon = N.deTalon,
-        dosLados = N.dosLados, el = N.el, enPunta = N.enPunta, enSuMuslo = N.enSuMuslo, enSusMuslos = N.enSusMuslos, entre = N.entre,
-        estirado = N.estirado, flexion = N.flexion, girar = N.girar, giroY = N.giroY, idaYVuelta = N.idaYVuelta, inclinado = N.inclinado,
-        largo = N.largo, manoHacia = N.manoHacia, mas = N.mas, menos = N.menos, mezcla = N.mezcla, n2 = N.n2, plano = N.plano, por = N.por,
-        porArco = N.porArco, punto = N.punto, puntoEnMuslo = N.puntoEnMuslo, quieto = N.quieto, refleja = N.refleja, reflejo = N.reflejo,
-        resolver = N.resolver, rotada = N.rotada, sinParte = N.sinParte, sobre = N.sobre, tabla = N.tabla, une = N.une, unidad = N.unidad;
+        colgando = N.colgando, conAgarre = N.conAgarre, cruz = N.cruz, cuelga = N.cuelga, cuelloEnLinea = N.cuelloEnLinea, curva = N.curva,
+        deTalon = N.deTalon, dosLados = N.dosLados, el = N.el, enPunta = N.enPunta, enSuMuslo = N.enSuMuslo, enSusMuslos = N.enSusMuslos,
+        entre = N.entre, estirado = N.estirado, flexion = N.flexion, girar = N.girar, giroY = N.giroY, idaYVuelta = N.idaYVuelta,
+        inclinado = N.inclinado, largo = N.largo, manoHacia = N.manoHacia, mas = N.mas, menos = N.menos, mezcla = N.mezcla, n2 = N.n2,
+        plano = N.plano, por = N.por, porArco = N.porArco, punto = N.punto, puntoEnMuslo = N.puntoEnMuslo, quieto = N.quieto, refleja = N.refleja,
+        reflejo = N.reflejo, resolver = N.resolver, rotada = N.rotada, sinParte = N.sinParte, sobre = N.sobre, tabla = N.tabla, une = N.une,
+        unidad = N.unidad;
   /* ───────────────────────── las coreografías: ANTEBRAZO Y PANTORRILLA (bloque 8) ─────────────────────────
      Las mismas reglas que en 70-coreografias.js: cada una sale de los pasos verificados de su ficha y no añade técnica
      que la ficha no diga. Van por familias. El antebrazo: los curls de muñeca (sentado con barra, de rodillas ante un banco
@@ -1257,6 +1258,10 @@
                 { sec: W.giro1.concat(W.regreso), desde: 'af' }]
       }, 'af', 'v0');
     })();
+
+    /* ── (nota 141) el cuello, en línea con la espalda ── En tabla boca abajo la cabeza no se levanta (cuelloEnLinea, en 70-coreografias.js) */
+    ['flexiones-yemas-dedos'].forEach(function (id) { cuelloEnLinea(COREO[id]); });
+
   })();
     return {"curl-muneca-barra": "4266eb432a67", "curl-muneca-inverso-barra": "1fd63d360b95", "curl-muneca-mancuernas": "7aa0fc37af51", "curl-muneca-inverso-mancuernas": "d0445519b44b", "desviacion-radial-cubital-peso": "83ea64be8000", "curl-muneca-polea": "018ea2199778", "flexoextension-muneca-de-pie": "79bcff36bf27", "pronacion-supinacion-mancuerna": "e089843c5818", "paseo-granjero": "4f3f01c25ab8", "paseo-granjero-toalla": "000ab7b0d711", "paseo-mancuerna-por-extremo": "78c12ff57d0e", "dominada-con-toallas": "c4ac5564db96", "flexiones-yemas-dedos": "e44fd2e78a14", "estiramiento-flexores-muneca": "06005f8d2c7e", "estiramiento-extensores-muneca": "c07b3c3e48c4", "estiramiento-oracion": "b2bcc0aff59b", "elevacion-talon-una-pierna": "523e85ee24f5", "elevacion-talones-bajada-una-pierna": "d24b81b2acdc", "elevacion-talon-una-pierna-escalon": "c7735180efe2", "elevacion-talones-escalon-mancuerna": "76908d2c4260", "elevacion-talones-barra": "008a1f756a34", "elevacion-talones-sentado-barra": "17d31911ca5b", "elevacion-talones-sentado-mancuernas": "1414ec21b015", "elevacion-talon-sentado-una-pierna": "cbc69b5a115b", "elevacion-talones-sentado": "d16c9e155f78", "elevacion-tibial-de-pie": "4d6423829fc2", "toques-puntas-sentado": "4d727ce9db67", "saltos-pogo-altos": "a11de34fcb70", "saltos-pogo-laterales": "0f9b5ac44cd7", "saltos-laterales-una-pierna": "6347536b32d7", "estiramiento-soleo-pared": "fc149250bd1f", "estiramiento-soleo-escalon": "a2991f81025c", "estiramiento-pantorrilla-toalla": "adef27d88a3c", "estiramiento-tibial-rodillas": "a5082796d817", "estiramiento-tobillo-sentado": "29969aaebf7c", "abrir-cerrar-manos": "9f07a9909db7", "tiron-dedos-enganchados": "53e1d5a77fef", "equilibrio-puntillas-talones": "e10c2ad1e104", "saltador-alto-sin-salto": "024e4328e0f4", "medio-salto-tijera": "f1a64eecc70f", "salto-con-giro-alterno": "c66e6d2469b3", "saltos-cruzando-pies": "c0a93d6e55ac", "saltos-pata-coja-en-el-sitio": "e3e2b872a64d", "salto-cuarto-de-giro-alterno": "ccdb4e60fce3", "rodilla-al-pecho-saltando-de-lado": "b9a60f9d0638", "flexoextension-muneca-botellas": "3144ecc5e3af", "curl-muneca-botellas-banco-parque": "19406359e990", "curl-muneca-inverso-botellas-banco-parque": "ab331deb078b", "pronacion-supinacion-botellas-banco-parque": "663cddb15c30", "curl-muneca-botella-mesa": "247e89da642d", "curl-muneca-inverso-lata-mesa": "20e1ac46bc9f", "desviacion-radial-cubital-botella-mesa": "43b216c13efe", "pronacion-supinacion-botella-mesa": "dedc57447c25", "paseo-granjero-garrafas": "61ea96a6d608"};
   });

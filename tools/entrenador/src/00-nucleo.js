@@ -91,6 +91,43 @@
     freno: function (t) { var s = t * t * (3 - 2 * t); return 0.55 * t + 0.45 * s; },
     rebote: function (t) { var c = 1.70158; return 1 + (c + 1) * Math.pow(t - 1, 3) + c * Math.pow(t - 1, 2); }
   };
+  /* (nota 141) De parado no se arranca lanzado, ni se llega lanzado a quedarse quieto: un cuerpo no cambia de velocidad de golpe.
+     «empuje» arrancaba a 2,4 veces la velocidad media del tramo, «freno» a 0,55 y «lineal» a 1: en el primer cuadro, de cero a eso
+     (en la flexión diamante, los hombros pasaban de 0 a 43 cm/s de un cuadro al siguiente). curvaConParadas(nombre, curva, p0, p1)
+     da la misma curva con la velocidad a cero en el extremo en que hay una parada (p0: al empezar; p1: al acabar). Quién dice que
+     hay parada: el Director (paradasDe, en 60-director.js). Donde el movimiento pasa de largo por una postura, nada cambia.
+     · lineal: velocidad constante, con la entrada o la salida redondeadas en el primer o el último 20 % del tramo. Si para en
+       las dos puntas, lo de en medio va a 1,25 veces la media. Si solo para en una, por la otra enlaza con otro tramo y ahí va
+       EXACTAMENTE a la velocidad de antes (la media): lo que pierde al arrancar lo recupera poco a poco (sube a 1,2 y vuelve a
+       1), para que el enlace con el tramo de al lado quede como estaba y no se le añada un escalón;
+     · freno: lo que era (0,55 de lineal y 0,45 de suave), con esa lineal: sigue siendo «casi constante»;
+     · empuje, de parado: 1 − (1 − t²)^3,38. Arranca sin golpe (la velocidad sube desde cero con una aceleración que no es
+       infinita), llega a su punta, 1,79 veces la media, al 42 % del tiempo, y frena largo. Ajustada a cinco subidas de sentadilla
+       de personas (capturas libres de la base de CMU, sujetos 13, 14 y 86; la altura de la cadera, de parado a parado): la de
+       antes se apartaba de esas subidas un 17 % del recorrido; «suave», un 8 %; esta, un 2,7 % (un 2,9 % en la subida que no
+       entra en el ajuste, quitándolas de una en una).
+     «sale», «entra» y «rebote» no se tocan: son los saltos y los rebotes, donde el golpe es lo que se quiere enseñar. */
+  var REDONDEO_PARADA = 0.2;
+  function integralSuave(x) { return x * x * x - x * x * x * x / 2; }
+  function linealConParadas(p0, p1) {
+    var r = REDONDEO_PARADA;
+    /* para en las dos puntas: sube, va a paso constante y baja */
+    if (p0 && p1) return function (t) {
+      var s = t < r ? r * integralSuave(t / r) : t - r / 2;
+      if (t > 1 - r) s -= (t - 1 + r) - r / 2 + r * integralSuave((1 - t) / r);
+      return s / (1 - r);
+    };
+    /* para solo al empezar: sube hasta 1 + r y de ahí baja despacio hasta 1, que es a lo que enlaza. Solo al acabar: lo mismo, al revés */
+    var una = function (t) { return t < r ? (1 + r) * r * integralSuave(t / r) : (1 + r) * r / 2 + (t - r) + r * (1 - r) / 2 - r * (1 - t) * (1 - t) / (2 * (1 - r)); };
+    return p0 ? una : function (t) { return 1 - una(1 - t); };
+  }
+  function curvaConParadas(nombre, curva, p0, p1) {
+    if (!p0 && !p1) return curva;
+    if (nombre === 'lineal') return linealConParadas(p0, p1);
+    if (nombre === 'freno') { var L = linealConParadas(p0, p1); return function (t) { return 0.55 * L(t) + 0.45 * t * t * (3 - 2 * t); }; }
+    if (nombre === 'empuje' && p0) return function (t) { return 1 - Math.pow(Math.max(0, 1 - t * t), 3.38); };
+    return curva;
+  }
   function quieto() { try { return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); } catch (e) { return false; } }
   var NS = 'http://www.w3.org/2000/svg';
   function n2(v) { return (Math.round(v * 100) / 100).toString(); }

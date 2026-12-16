@@ -649,4 +649,8 @@
                 { sec: [['b', 2.4], ['a', 0.9, 'suave'], ['t', 1.0, 'suave'], ['t', 0.3], ['a2', 1.0, 'suave'], ['b2', 1.6, 'suave'], ['b2', 2.6]], desde: 'b', dura: 10.2 }]
       };
     })();
+
+    /* ── (nota 141) el cuello, en línea con la espalda ── En tabla boca abajo la cabeza no se levanta (cuelloEnLinea, en 70-coreografias.js) */
+    ['flexion-escapular-cuadrupedia'].forEach(function (id) { cuelloEnLinea(COREO[id]); });
+
   })();

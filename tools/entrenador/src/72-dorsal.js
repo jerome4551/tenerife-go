@@ -893,4 +893,8 @@
         pasos: ['k', { sec: [['c', 1.9, 'suave']], desde: 'k' }, { sec: [['e', 2.2, 'suave']], desde: 'c' }, 'e']
       };
     })();
+
+    /* ── (nota 141) el cuello, en línea con la espalda ── En tabla boca abajo la cabeza no se levanta (cuelloEnLinea, en 70-coreografias.js) */
+    ['remo-renegado'].forEach(function (id) { cuelloEnLinea(COREO[id]); });
+
   })();

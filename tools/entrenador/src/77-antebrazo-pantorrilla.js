@@ -1237,4 +1237,8 @@
                 { sec: W.giro1.concat(W.regreso), desde: 'af' }]
       }, 'af', 'v0');
     })();
+
+    /* ── (nota 141) el cuello, en línea con la espalda ── En tabla boca abajo la cabeza no se levanta (cuelloEnLinea, en 70-coreografias.js) */
+    ['flexiones-yemas-dedos'].forEach(function (id) { cuelloEnLinea(COREO[id]); });
+
   })();

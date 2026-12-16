@@ -14,12 +14,13 @@
         RAD = N.RAD, SUELTA = N.SUELTA, TOB_PUNTA = N.TOB_PUNTA, V = N.V, aDosBrazos = N.aDosBrazos, aLosLados = N.aLosLados, aUnBrazo = N.aUnBrazo,
         abre = N.abre, anteTronco = N.anteTronco, aplicar = N.aplicar, apoyada = N.apoyada, arco = N.arco, bajaSube = N.bajaSube,
         bancoParque = N.bancoParque, busca = N.busca, cabezaAPlano = N.cabezaAPlano, colgando = N.colgando, conAgarre = N.conAgarre, cruz = N.cruz,
-        cuelga = N.cuelga, deVuelta = N.deVuelta, dosLados = N.dosLados, el = N.el, entre = N.entre, estirado = N.estirado, flexion = N.flexion,
-        girar = N.girar, inclinado = N.inclinado, largo = N.largo, lejos = N.lejos, mas = N.mas, menos = N.menos, mezcla = N.mezcla,
-        miembroAPlano = N.miembroAPlano, pieSobreSuelo = N.pieSobreSuelo, plano = N.plano, por = N.por, punto = N.punto, quieto = N.quieto,
-        refleja = N.refleja, reflejo = N.reflejo, resolver = N.resolver, rotada = N.rotada, sentadoAlBorde = N.sentadoAlBorde,
-        sentadoEnParque = N.sentadoEnParque, sentadoEnRespaldo = N.sentadoEnRespaldo, silla5 = N.silla5, sinParte = N.sinParte, sobre = N.sobre,
-        tabla = N.tabla, troncoAPlano = N.troncoAPlano, une = N.une, unidad = N.unidad, zapaAPlano = N.zapaAPlano;
+        cuelga = N.cuelga, cuelloEnLinea = N.cuelloEnLinea, deVuelta = N.deVuelta, dosLados = N.dosLados, el = N.el, entre = N.entre,
+        estirado = N.estirado, flexion = N.flexion, girar = N.girar, inclinado = N.inclinado, largo = N.largo, lejos = N.lejos, mas = N.mas,
+        menos = N.menos, mezcla = N.mezcla, miembroAPlano = N.miembroAPlano, pieSobreSuelo = N.pieSobreSuelo, plano = N.plano, por = N.por,
+        punto = N.punto, quieto = N.quieto, refleja = N.refleja, reflejo = N.reflejo, resolver = N.resolver, rotada = N.rotada,
+        sentadoAlBorde = N.sentadoAlBorde, sentadoEnParque = N.sentadoEnParque, sentadoEnRespaldo = N.sentadoEnRespaldo, silla5 = N.silla5,
+        sinParte = N.sinParte, sobre = N.sobre, tabla = N.tabla, troncoAPlano = N.troncoAPlano, une = N.une, unidad = N.unidad,
+        zapaAPlano = N.zapaAPlano;
   /* ───────────────────────── las coreografías: HOMBROS (bloque 5) ─────────────────────────
      Las mismas reglas que en 70-coreografias.js: cada una sale de los pasos verificados de su ficha y no añade técnica
      que la ficha no diga. Van por familias: los press, las elevaciones, el deltoides posterior (los pájaros, las aperturas
@@ -1390,6 +1391,10 @@
                         ['b2', 1.4, 'suave'], ['b2', 0.6], ['a2', 2.0, 'freno']], desde: 'a', dura: 15.9 }]
       }, 'a', 'a2');
     })();
+
+    /* ── (nota 141) el cuello, en línea con la espalda ── En tabla boca abajo la cabeza no se levanta (cuelloEnLinea, en 70-coreografias.js) */
+    ['flexion-pica-pies-elevados', 'flexion-pseudoplancha', 'apoyo-escapular-mano-adelantada', 'apoyo-escapular-plancha-hombro-abajo'].forEach(function (id) { cuelloEnLinea(COREO[id]); });
+
   })();
     return {"press-hombros-barra-sentado": "d66b94946187", "press-hombros-mancuernas": "38003bb6c4eb", "press-hombro-mancuerna-un-brazo": "2775529078f5", "press-arnold": "30a9a896a67a", "press-hombros-inclinado-mancuernas": "5a2942f116c9", "press-hombros-rotacion": "1fe650641685", "push-press": "9c23439d230d", "elevaciones-laterales-sentado": "a522e4675689", "elevacion-frontal-barra": "d13a016dcf7a", "elevacion-lateral-polea": "d9768e4b90df", "apertura-inversa-polea-un-brazo": "7c1dd69f0b58", "rotacion-externa-polea": "82e2462542b8", "pajaro-polea-inclinado": "80de90e40db8", "elevacion-frontal-polea": "b01ed4163239", "pajaros-mancuernas": "377c97f4ed0b", "pajaros-tumbado-banco": "2e8a120c3539", "pajaro-tumbado-un-brazo": "5e522017d6c4", "remo-deltoides-posterior-mancuernas": "512a375699fa", "remo-deltoides-posterior-barra": "92d511ee56d3", "aperturas-inversas-polea": "94ad20265333", "pajaros-polea-sentado": "11ad0428e77f", "rotacion-externa-mancuerna-tumbado": "9e58747504ca", "rotacion-interna-polea": "502383813ddb", "empuje-isometrico-hombro-pared": "2114f9da73fd", "flexion-pica": "d338d144be1b", "flexion-pica-pies-elevados": "89c2229d768a", "flexion-pseudoplancha": "f94d2cd5cdcd", "flexion-hindu": "2941e2517f2f", "pino-libre": "ceb6859fcff7", "flexion-pino-pared": "b189f45c00e7", "pino-pared": "bc5d3a16d718", "circulos-brazos": "4feceeff49aa", "estiramiento-hombro-cruzado": "5fcc791d96b7", "estiramiento-durmiente": "cd8c68cb3d9d", "apoyo-escapular-mano-adelantada": "747aa81ee095", "apoyo-escapular-plancha-hombro-abajo": "fac4b39e08dc", "deslizamiento-antebrazos-pared": "55741f7c0fb8", "extension-isometrica-hombro-pared": "4f5b2ccfeeba", "pajaros-de-pie-botellas": "6986e3a625f9", "pajaros-sentado-banco-parque-botellas": "0fc476a1ace0", "elevacion-frontal-botellas": "0cffaae8575d", "elevacion-frontal-sentado-botellas": "529fde087a0c", "elevacion-lateral-codos-doblados-botellas": "bd6d42f321dd", "elevaciones-laterales-botellas": "94a3fa970ec0", "elevacion-lateral-sentado-silla-botellas": "3f110adf7ad2", "elevaciones-laterales-sentado-banco-parque": "729a82a673dd", "press-hombros-botellas": "d27fc29106b6", "press-hombros-sentado-banco-parque-botellas": "ebfb9c3c79af", "press-hombros-rotacion-botellas": "e91b037581df", "press-hombro-una-mano-botella": "4b368870d98d", "press-dos-manos-bolsa-garrafa": "7f47163bbfdc", "ochos-brazo-tumbado": "a0de4e731e3c", "rotacion-externa-botella-toalla": "9d88a1a972f6"};
   });

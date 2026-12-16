@@ -14,10 +14,10 @@
         EN_SUELO = N.EN_SUELO, PIE = N.PIE, PLANA_PARED = N.PLANA_PARED, RAD = N.RAD, SUELTA = N.SUELTA, V = N.V, aLocal = N.aLocal,
         aLosLados = N.aLosLados, abre = N.abre, activo = N.activo, agarreDe = N.agarreDe, anteTronco = N.anteTronco, aplicar = N.aplicar,
         apoyada = N.apoyada, arco = N.arco, bancoParque = N.bancoParque, barraD = N.barraD, clavar = N.clavar, clavosB = N.clavosB,
-        colgando = N.colgando, conAgarre = N.conAgarre, cuelga = N.cuelga, dosLados = N.dosLados, el = N.el, entre = N.entre, estirado = N.estirado,
-        girar = N.girar, giroY = N.giroY, inclinado = N.inclinado, largo = N.largo, lejos = N.lejos, mas = N.mas, menos = N.menos, mezcla = N.mezcla,
-        miraBarra = N.miraBarra, plano = N.plano, por = N.por, refleja = N.refleja, reflejo = N.reflejo, resolver = N.resolver, sobre = N.sobre,
-        tabla = N.tabla, une = N.une, unidad = N.unidad, yColgado = N.yColgado;
+        colgando = N.colgando, conAgarre = N.conAgarre, cuelga = N.cuelga, cuelloEnLinea = N.cuelloEnLinea, dosLados = N.dosLados, el = N.el,
+        entre = N.entre, estirado = N.estirado, girar = N.girar, giroY = N.giroY, inclinado = N.inclinado, largo = N.largo, lejos = N.lejos,
+        mas = N.mas, menos = N.menos, mezcla = N.mezcla, miraBarra = N.miraBarra, plano = N.plano, por = N.por, refleja = N.refleja,
+        reflejo = N.reflejo, resolver = N.resolver, sobre = N.sobre, tabla = N.tabla, une = N.une, unidad = N.unidad, yColgado = N.yColgado;
   /* ───────────────────────── las coreografías: DORSAL (bloque 3) ─────────────────────────
      Las mismas reglas que en 70-coreografias.js: cada una sale de los pasos verificados de su ficha y no añade técnica
      que la ficha no diga. Van por familias: colgado de la barra, el front lever, los jalones, los remos, la polea a una
@@ -913,6 +913,10 @@
         pasos: ['k', { sec: [['c', 1.9, 'suave']], desde: 'k' }, { sec: [['e', 2.2, 'suave']], desde: 'c' }, 'e']
       };
     })();
+
+    /* ── (nota 141) el cuello, en línea con la espalda ── En tabla boca abajo la cabeza no se levanta (cuelloEnLinea, en 70-coreografias.js) */
+    ['remo-renegado'].forEach(function (id) { cuelloEnLinea(COREO[id]); });
+
   })();
     return {"dominadas-agarre-ancho": "fba4da55be73", "dominadas-agarre-neutro": "d0e12bbbec58", "dominadas-agarre-estrecho": "85eb11091c5f", "dominadas-negativas": "709903d33f83", "dominada-isometrica": "18851cccd5c8", "dominadas-parciales": "587f42fd5661", "dominadas-arquero": "1581c086412c", "dominadas-maquina-de-escribir": "5b93a8131f7d", "dominadas-comando": "4a0f3cf52fdf", "front-lever": "132e6e529225", "front-lever-agrupado": "e52f4ee659b0", "dominada-front-lever": "9f25c8deed07", "ice-cream-maker": "4a67bfa775af", "jalon-al-pecho": "08895809932c", "jalon-agarre-estrecho": "cc6c54922d1d", "jalon-supino": "7d6ca62d30ec", "jalon-agarre-neutro": "95db1b1ad675", "jalon-unilateral-cruzado": "a9cf4006112b", "jalon-unilateral-rodilla": "d2abe390e093", "jalon-brazos-rectos": "961d7de9fd7a", "jalon-brazos-rectos-cuerda": "7dd10194f44b", "remo-inclinado-mancuernas": "bf7b2a0d1e3b", "remo-inclinado-barra": "4bb81adce53a", "remo-inclinado-barra-supino": "0adea53ee006", "remo-inclinado-garrafas": "40bbdcdb3180", "remo-inclinado-supino-botellas": "0f5ffa32c4e6", "remo-inclinado-una-pierna-botellas": "6f6e600a59dc", "remo-botella-apoyo-pared": "8eb22a0c2c10", "remo-una-mano-de-pie-apoyado-mesa": "aa04442cdc73", "remo-una-mano-garrafa-banco-parque-de-pie": "4b18536491f2", "remo-botella-rodilla-en-silla": "448a98ccfae9", "remo-pendlay": "94a18296bc46", "remo-barra-t": "8d3a930c2ccd", "remo-barra-t-agarre-ancho": "17e82c4bc999", "remo-helms": "4cad677e2c09", "remo-renegado": "81ee483467fa", "remo-meadows": "b04ab17e43a0", "remo-polea-de-pie-una-mano": "23738fda0132", "remo-polea-alta-una-mano": "1a41ee852675", "remo-polea-baja-una-mano": "43db63b4f1b3", "estiramiento-dorsal-rodillas-banco": "94ce817076df", "estiramiento-dorsal-codos-banco": "ece271a71996"};
   });
