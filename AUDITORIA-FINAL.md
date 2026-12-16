@@ -14935,6 +14935,123 @@ app, en verde, con el cielo entero: 333 de 333; y los de este fichero, en verde.
 
 **Lo que queda.** Nada.
 
+## Robot de los horarios: el horario completo, con la referencia de antes del corte (16 de diciembre)
+
+**De dónde sale.** Publicado acorn, el robot de los horarios lanzado a mano a las 08:53 UTC del 16 de diciembre subió
+`datos/titsa-horarios.json` «del 2026-12-16 al 2027-06-14». El GTFS de TITSA de ese día (sha256 c223ef6c…, 16.768.802
+bytes, ficheros de las 04:00 a las 04:06) trae 6.420 viajes cada laborable hasta el 21 de diciembre y 4.022 desde el
+22, con 37 líneas sin ningún viaje desde ese día (entre ellas la 101, la 102 y las del aeropuerto, 20, 30 y 40). No se
+ha encontrado ninguna noticia de una red nueva de TITSA el 22 de diciembre (solo que 9 líneas cambian por Navidad
+hasta el 3 de enero), y con el GTFS del 8 de diciembre ya se vio el mismo corte, con los mismos 4.022 viajes: «lo que
+viene después no está entero» (la cabecera de `tools/gtfs_horarios.py`). La regla del horario completo
+(`horario_completo`, en `tools/vigia_titsa.py`) tomaba de referencia la mediana de los diez primeros laborables desde
+hoy: con el corte a cuatro laborables, seis de los diez ya eran de después, la mediana era 4.022 y ningún laborable
+bajaba de su 80 %. En la app: las frases de salidas al día de 30 de las 66 líneas de salidas al día, con días que no
+están enteros (la 018, «L-S, 3-24 salidas/día», y no «3-11»), y desde el 22 de diciembre no habría ofrecido 42 líneas
+de frecuencia. Jérôme: «Arregla el robot».
+
+**Lo que entra.** Tres commits. El primero, la regla. `tools/vigia_titsa.py`: la referencia es la mediana de los
+laborables de antes del corte, de los diez primeros como mucho; con el corte más allá del décimo laborable, la regla
+da lo mismo que antes. `tools/gtfs_horarios.py`: el fichero lleva en «fuente» los viajes de un laborable de su horario
+completo («viajes_laborable», la referencia de la regla), y el robot no escribe uno nuevo con menos del 80 % de los
+del fichero de ahora: avisa con una alarma y la app sigue con el fichero de ahora y, cuando se acaba, con su
+estimación. Es lo que hará falta el 22 de diciembre si el GTFS sigue sin esas líneas: ese día la propia referencia ya
+es la de después del corte y la regla no lo puede ver; el fichero de ahora, sí. Si es un horario nuevo de TITSA de
+verdad, se mira en una nota. La app no cambia: no lee «fuente». El segundo, `datos/titsa-horarios.json` rehecho con su
+herramienta ya arreglada y el mismo GTFS del robot (`python3 tools/gtfs_horarios.py ZIP --emitir`, y `--comprobar`:
+«IGUAL: datos/titsa-horarios.json es el que sale de este ZIP»): del 16 al 21 de diciembre, 75 líneas de pocas salidas
+y 1.525 viajes, con 6.420 viajes por laborable en «fuente»; con menos de siete días, sin frases de salidas al día (el
+panel enseña las de `datos/titsa.js`, como está pensado). El tercero, `tools/probar_guaguas.js` (abajo).
+
+**Puesto y comprobado aquí.** Sus controles: `tools/gtfs_horarios.py --probar`, 130 (cuatro nuevos: el fichero lleva
+la cifra; de 6.420 a 4.022, alarma y no se escribe; de 6.420 a 6.166, en orden; un fichero de antes sin la cifra no se
+compara); `tools/vigia_titsa.py --probar`, 59 (uno nuevo: con el corte a tres laborables, la referencia es la de
+antes, 10 y no 4). Ese control nuevo, con la regla de antes, sale mal: se probó en una copia.
+`tools/robot_recorridos.py --probar`, 28; `tools/gtfs_recorridos.py --probar`, 45; y `tools/vigia_estados.py
+--probar`, 31. Con el GTFS de TITSA del 16 de diciembre, en modo de informe (sin escribir nada): «horario completo
+hasta 2026-12-21; después, los laborables bajan de 6420 a 4022 viajes», con dos avisos (se acaba en cinco días, y con
+menos de siete el panel de guaguas enseña las frases de `datos/titsa.js`).
+
+**La prueba de las guaguas, de dónde salía el rojo.** La auditoría entera de la regla sola salió en rojo en el tramo
+8: `tools/probar_guaguas.js`, 80 bien y 3 mal (la 975 pasada la medianoche; «Organice su día», distinto en 19 de 132
+tramos; el transbordo de las 05:00 del Puerto al Parador). Jérôme: «primero demonstrar de dónde viene, después
+arreglarlo antes de publicar. Solución correcta no un parche temporal». La misma prueba, sola: sobre el `main` de
+entonces sin el arreglo (`a43f236`, con el fichero hasta junio), los mismos 3 mal; sobre el de antes del robot
+(`a87c5df`, con el fichero del 15 de diciembre), 83 de 83; entre los dos solo cambia el fichero. Con el fichero
+rehecho, otros 3 mal: las secciones 12, 14 y 15 necesitan un miércoles que no sea el primer día del fichero, y TITSA
+solo da completo del miércoles 16 al lunes 21 (56 bien, y 24 controles que no podían mirar nada). La prueba dependía
+de los días que TITSA da cada día. Ahora las secciones con el horario (12 y 14 a 20) usan el horario y los recorridos
+de `main` del 15 de diciembre (`014230c`), guardados en `tools/pruebas/guaguas/` (los mismos objetos de git): la app
+los recibe en lugar de los de `main`, y la prueba lee los mismos. Ningún control se quita ni se cambia. Y una sección
+21, nueva: el fichero del día está hecho con los recorridos de `datos/titsa.js` (la huella de sus 181 líneas) y la app
+lo carga, con sus fechas y sus líneas. Con el fichero rehecho: 85 bien, 0 mal. Lo que esta prueba ya no ve: si el
+fichero del día da por completo un tramo que no lo está; eso lo miran la regla arreglada, su prueba nueva y la memoria
+del robot.
+
+**La auditoría entera de los dos apartados** (este y la nota 141, encima del `main` de las 08:55 UTC del 16 de
+diciembre, `a43f236`, el del fichero hasta junio; el árbol `c6ba508`), de las 14:55 a las 19:48 UTC del 16 de
+diciembre, sección a sección en once tramos, cada uno con su registro: los once, y la app, en verde. Lo que dice: 1147
+lugares, 103 con alias; preguntados al asistente en los once idiomas, los 1147 por su nombre entero y las 52
+categorías por su rótulo; 200 pantallas y fichas por idioma, y ningún texto sin traducir; 1.135 etiquetas distintas;
+162.525 textos leídos en el registro; 2.380 nombres propios en cirílico y ninguna variante sospechosa; los idiomas, 61
+tablas y 4.039 filas, y el barrido, 6.529 filas completas en búlgaro, polaco y rumano; la seguridad y la codificación,
+81 comprobaciones, y la CSP, 80; las guaguas, 85 de 85 (los 83 de siempre, con el horario guardado, y los 2 de la
+sección 21, con el fichero rehecho); las rutas, 107 de 107; la dirección de «A→B», 155 de 155; «Organice su día», 686
+de 686, y sus botones, 76 de 76; los avisos de AEMET, 32 de 32 y 200 de 200; el «atrás» del móvil, 25 de 25, y las
+cifras rectas, 14; el service worker, 149; el mapa, 137, y el globo del borde, 83; «He olvidado mi contraseña», 122 de
+122; la página de la cuenta, 239 de 239; lo que pide Google Play, 270 de 270; el aviso de instalar, 79 de 79; el
+estado de los lugares, 29 de 29; el perfil, 155; «Su cuerpo», 879; el entrenador, 89 (los 799 vídeos, con lo de la
+nota 141); la isla en 3D, 57; las emergencias, 305 y 42; «Antes de salir» y «Mi coche», 250; el «Pase de viaje», 475
+de 475; el cielo, 333 de 333; los tours de Jérôme, en los once idiomas y en cuatro tamaños; y `app/www/`, 260
+ficheros. Y el árbol, sin cambios al acabar. Después, encima del `main` de las 17:38 UTC del 16 de diciembre (diez
+commits de los robots: las alertas, los avisos de AEMET y los terremotos, tres cada uno, y los elementos de los
+satélites, uno; ninguno en un fichero de estos apartados; los cinco commits (la regla, el fichero, la prueba, la nota
+141 y el de estas entradas), con la misma huella, y el árbol que da juntarlos a tres bandas), los controles de los
+ficheros de los robots y de la app, en verde, con el cielo entero: 333 de 333; la prueba de las guaguas, 85 de 85; y
+los de este fichero, en verde.
+
+**Lo que queda.** Jérôme: «verifica que se actualiza correctamente cuando sale». Después de publicar, el robot a mano:
+con el mismo GTFS tiene que dejar el fichero como está (es el que sale de él), y con uno nuevo de TITSA, rehacerlo con
+la regla arreglada. Los recorridos: el robot no los rehízo el 16 de diciembre, y lo que dijo está en su comentario de
+la incidencia #5; con el horario completo hasta el 21, lo que mira cambia.
+
+## Nota 141: Jérôme, el entrenador, arranca y frena como un cuerpo, y el cuello en línea (16 de diciembre)
+
+**De dónde sale.** Jerome, el 15 de diciembre a las 23:53, en el chat del entrenador: «búscalo, hazlo… lo mejor
+posible, sin fallo»; y antes, sin compras ni vídeos suyos. La nota no trae movimiento grabado: trae lo que está medido
+y publicado sobre cómo se mueve una persona (CDC, Winter y Dempster, Flash y Hogan, Contreras y otros, ACSM, y cinco
+subidas de sentadilla de la base libre de CMU, solo para medir), aplicado al motor que hay. Llegó en `nota-141.zip` el
+16 de diciembre (sha256 2a12f791…), con su parche, los 15 ficheros enteros, las huellas de lo que sale al construir,
+sus pruebas y sus resultados. Jérôme: «si las 141 sale en verde publica».
+
+**Lo que entra.** Un commit: el parche de la nota (15 fuentes de `tools/entrenador/`, +222 −7) y lo que sale de
+`python3 tools/entrenador/construir.py`: `modulos/entrenador.js` y 11 trozos que cambian de nombre (`pecho`, `dorsal`,
+`espalda-alta`, `hombros`, `triceps`, `antebrazo-pantorrilla`, `gluteos`, `abdomen`, `banda`, `accesorios` y
+`abdomen-sin-material`); los otros 8, los mismos. «empuje», «freno» y «lineal» salen de (y llegan a) velocidad cero
+donde hay una parada, y «empuje» de parado es `1 − (1 − t²)^3,38`; el rodeo del muslo entra y sale sin salto, solo en
+sus puntas limpias; el cuello en línea con la espalda en 48 flexiones, planchas, apoyos a cuatro patas y ruedas; la
+flexión diamante, con los codos de 37,7° a 17,9° (una elección, entre los 5° de la de codos pegados y los 25° de la
+normal; las fuentes no dan una cifra); y el crunch en polea, con margen en la cabeza. Y en
+`tools/entrenador/LEEME.md`, «Lo que salió en la nota 141». Siguen 799 coreografías (2.275.146 bytes); las posturas de
+las otras 750, sin cambiar ni un decimal.
+
+**Puesto y comprobado aquí.** Las 45 huellas del zip, bien. El entrenador de `main` es el mismo que el de `238588a`,
+la base de la nota; el parche entra limpio, las 15 fuentes quedan idénticas a las del zip, y lo construido, 20 de 20
+ficheros idénticos a `HUELLAS-CONSTRUIDO.sha256`, con `construir.py --comprobar` en verde. Nada fuera del entrenador
+nombra los trozos viejos. Las pruebas de `pruebas/` de la nota no se han ejecutado aquí (son del chat; sus resultados
+van en el zip). La auditoría entera, con el apartado anterior: va en él.
+
+**Lo que no se ha podido comprobar.** No está visto en un iPhone dentro de la app (tampoco en el chat). «empuje» está
+ajustada a cinco subidas de sentadilla de tres personas: para un press o un remo es una suposición razonable, no una
+medida. Con el tirón de muñecas, tobillos, pelvis y cabeza (la tabla de la nota), empeoran 4 repeticiones de 581 y 6
+secuencias de 617: un salto que ya estaba y que ahora cae en otro instante o es un poco mayor (la peor,
+`peso-muerto-barra`, de 89,7 a 114,2 cm/s); y la velocidad punta sube más de un 10 % en tres. La lista, en
+`resultados/tirones.txt` del zip.
+
+**Lo que queda.** La cola del revisor de la nota: el equilibrio de `marcha-en-el-sitio`, `saltador-alto-sin-salto` y
+`remo-pendlay`; el codo de `dominadas-agarre-neutro`; `despejar`, que entra de golpe; y `frenteMuslo`, que gira
+deprisa con la rodilla casi recta.
+
 ## La política de privacidad · lo que decía y lo que la app hace
 
 Decía dos cosas que no eran ciertas, en los diez idiomas:
