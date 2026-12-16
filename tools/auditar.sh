@@ -459,7 +459,7 @@ control vigia_titsa.py python3 tools/vigia_titsa.py --probar
 # se pueden leer o si llevan demasiado sin comprobarse. Sus controles, sin red: cada forma de no llegar es un aviso o
 # una alarma, nunca un silencio, y lo que no es un aviso de la ficha (menus, noticias) no salta.
 control vigia_estados.py python3 tools/vigia_estados.py --probar
-# Los horarios de las guaguas de pocas salidas (nota 122, 8 de diciembre de 2026): el robot de los lunes y los jueves
+# Los horarios de las guaguas de pocas salidas (nota 122, 8 de diciembre de 2026): el robot de todos los dias
 # rehace datos/titsa-horarios.json con el GTFS de TITSA. Sus controles, sin red: con un GTFS pequeño de prueba, cada
 # viaje en su sentido, los niveles (aviso, alarma), que con alarma no escribe, y su flujo.
 control gtfs_horarios.py python3 tools/gtfs_horarios.py --probar
