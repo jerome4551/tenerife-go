@@ -17188,6 +17188,7 @@ no la secundaria**.
 | Ids de línea repetidos · números compartidos | **0 · 0** |
 | Ids de parada repetidos | **0** de 6.506 |
 | Referencias huérfanas al catálogo (paradas) | **0** |
+| Marquesinas del catálogo sin ninguna línea (no salen en el buscador) | **8** |
 | Referencias huérfanas en `suggestionIds` (planificador de día) | **0** de 161 |
 | Paradas o lugares fuera de Tenerife | **0** |
 | Parada repetida consecutiva en una línea | **0** |

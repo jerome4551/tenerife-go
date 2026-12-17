@@ -68,6 +68,10 @@ if reventado "$salida"; then printf '%s\n' "$salida" | tail -5; roto verificar_r
 else [ "$rc" = 0 ] || falla verificar_red.js; fi
 echo; echo "════════ datos ════════"
 control auditar_datos.js node tools/auditar_datos.js
+# Las cifras de la red que dice la documentacion (README.md y AUDITORIA-FINAL.md), al dia con datos/titsa.js: las pone el
+# robot de los horarios cuando rehace los recorridos (17 de diciembre de 2026). Sus controles, con copias, y las de hoy.
+control cifras_red.js-probar node tools/cifras_red.js --probar
+control cifras_red.js node tools/cifras_red.js --comprobar
 # Las fichas que se juntaron con otra o se quitaron (17 de noviembre de 2026): ninguna sigue siendo ficha, y
 # sus favoritos se descartan al leerlos, sin quedar a medias en los idiomas, lo verificado o las tablas.
 control probar_retirados.js node tools/probar_retirados.js
@@ -467,6 +471,9 @@ control gtfs_horarios.py python3 tools/gtfs_horarios.py --probar
 # GTFS de TITSA tools/gtfs_recorridos.py, que no corre solo. Sus controles, sin red: con un GTFS pequeño de prueba sobre
 # una copia de datos/titsa.js, cada sentido y su lista, sus tiempos, las restricciones, el catalogo, y otra vez lo mismo.
 control gtfs_recorridos.py python3 tools/gtfs_recorridos.py --probar
+# Y el robot que rehace los recorridos con ellas (nota 136), que no estaba aqui: sus controles, con pasos de mentira en
+# una carpeta aparte (17 de diciembre de 2026: con las cifras de la documentacion, que pone al dia y deja como estaban).
+control robot_recorridos.py python3 tools/robot_recorridos.py --probar
 echo; echo "════════ «Antes de salir» y «Mi coche y mi posición»: en los once idiomas, lo que se toca y sin conexion ════════"
 # Desde el 20 de noviembre de 2026. Los dos se cargan al abrirlos (modulos/antes.js y
 # modulos/micoche.js); el del coche, tambien tras arrancar si hay un coche guardado.

@@ -19,10 +19,14 @@
 # rehace el solo, como una nota (tools/robot_recorridos.py), y los sube con los horarios solo si pasan sus
 # comprobaciones (tools/verificar_red.js, el mismo GTFS otra vez sin cambios, los horarios con --comprobar, y que no es
 # un cambio grande). Si no, deja todo como estaba y lo dice en la incidencia: entonces si hace falta una nota.
+# Con ellos, las cifras de la red que dice la documentacion (README.md y AUDITORIA-FINAL.md: las marquesinas, las
+# paradas de los recorridos, los puntos del trazado...), puestas al dia por tools/cifras_red.js en el mismo commit (17
+# de diciembre de 2026; Jerome: «A pero verifica que el robot sea correcto»: con los primeros recorridos rehechos, el
+# 16, se quedaron viejas y la auditoria salio en rojo).
 #
 # TODOS LOS DIAS, a las 05:47 UTC (TITSA rehace su fichero hacia las 04:00 de Canarias; hasta el 15 de diciembre de
 # 2026, los lunes y los jueves, y el reloj de GitHub llegaba a salir 18 horas tarde; Jerome: todos los dias). Sube
-# datos/titsa-horarios.json y, si los ha rehecho, datos/titsa.js, y solo si cambian. Con todo en orden, cierra la
+# datos/titsa-horarios.json y, si los ha rehecho, datos/titsa.js con README.md y AUDITORIA-FINAL.md, y solo si cambian. Con todo en orden, cierra la
 # incidencia que siguiera abierta. Uso a mano: pestana Actions -> "Horarios TITSA" -> Run workflow.
 
 name: Horarios TITSA
@@ -68,9 +72,13 @@ jobs:
         run: |
           cp datos/titsa.js "$RUNNER_TEMP/titsa.js.antes"
           cp datos/titsa-horarios.json "$RUNNER_TEMP/titsa-horarios.json.antes"
+          cp README.md "$RUNNER_TEMP/README.md.antes"
+          cp AUDITORIA-FINAL.md "$RUNNER_TEMP/AUDITORIA-FINAL.md.antes"
           if ! python3 tools/robot_recorridos.py "$RUNNER_TEMP/gtfs.zip" --estado "$RUNNER_TEMP/horarios-estado.json" --informe "$RUNNER_TEMP/horarios.md" --nivel "$RUNNER_TEMP/horarios.nivel" --lineas "$RUNNER_TEMP/recorridos.txt"; then
             cp "$RUNNER_TEMP/titsa.js.antes" datos/titsa.js
             cp "$RUNNER_TEMP/titsa-horarios.json.antes" datos/titsa-horarios.json
+            cp "$RUNNER_TEMP/README.md.antes" README.md
+            cp "$RUNNER_TEMP/AUDITORIA-FINAL.md.antes" AUDITORIA-FINAL.md
             : > "$RUNNER_TEMP/recorridos.txt"
             if [ "$(cat "$RUNNER_TEMP/horarios.nivel" 2>/dev/null)" = "en-orden" ]; then echo aviso > "$RUNNER_TEMP/horarios.nivel"; fi
             {
@@ -122,7 +130,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add datos/titsa-horarios.json datos/titsa.js
+          git add datos/titsa-horarios.json datos/titsa.js README.md AUDITORIA-FINAL.md
           if git diff --cached --quiet; then
             echo "Sin cambios que guardar"
             exit 0
@@ -143,6 +151,12 @@ jobs:
               if [ -n "$RECORRIDOS" ] && ! node tools/verificar_red.js > "$RUNNER_TEMP/red-al-subir.txt" 2>&1; then
                 tail -n 20 "$RUNNER_TEMP/red-al-subir.txt"
                 echo "::error::Con lo que se ha subido mientras tanto, la red no pasa tools/verificar_red.js: no se sube nada (nota 136)"
+                exit 1
+              fi
+              # y la documentacion sigue diciendo las cifras de esa red (tools/cifras_red.js, 17 de diciembre de 2026)
+              if [ -n "$RECORRIDOS" ] && ! node tools/cifras_red.js --comprobar > "$RUNNER_TEMP/cifras-al-subir.txt" 2>&1; then
+                tail -n 20 "$RUNNER_TEMP/cifras-al-subir.txt"
+                echo "::error::Con lo que se ha subido mientras tanto, la documentacion no dice las cifras de la red (tools/cifras_red.js): no se sube nada"
                 exit 1
               fi
               if git push origin "HEAD:${GITHUB_REF_NAME}"; then

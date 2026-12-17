@@ -36,10 +36,17 @@ Y despues lo comprueba, como una nota antes de entregarse:
     sus paradas, y entre todas no cambian mas de una de cada cinco. Un cambio asi (una red nueva de TITSA) se mira en
     una nota.
 
+Y con todo eso en orden, pone al dia las cifras de la red que dice la documentacion (las marquesinas, las paradas de
+los recorridos, los puntos del trazado...: node tools/cifras_red.js --escribir, en README.md y AUDITORIA-FINAL.md), que
+suben en el mismo commit (17 de diciembre de 2026; Jerome: «A pero verifica que el robot sea correcto»: el 16, con los
+primeros recorridos rehechos, se quedaron viejas y la auditoria salio en rojo). Si no puede (una de sus frases no esta
+una sola vez, o las lineas no cuadran), es un fallo como los de arriba.
+
 Si todo sale bien, el robot sube los recorridos con los horarios, y su informe dice que lineas ha rehecho (y la
 incidencia, si no queda nada mas, se cierra sola). Si algo falla, deja datos/titsa.js y datos/titsa-horarios.json como
 los habia dejado tools/gtfs_horarios.py (los horarios de esta vuelta, con los recorridos de antes), y su informe dice
-que no se ha podido y por que: entonces si hace falta una nota, como antes.
+que no se ha podido y por que: entonces si hace falta una nota, como antes. README.md y AUDITORIA-FINAL.md, tambien
+como estaban.
 
 Lo que no rehace: las lineas de pocas salidas (sus horas van por los indices de su recorrido; tools/gtfs_recorridos.py
 no las toca), los nombres de las lineas, las fichas y los textos de la app. Si un recorrido nuevo deja mal una ficha
@@ -128,6 +135,8 @@ def comandos_de_verdad(zipf, tmp):
         ],
         'comprobar': ('los horarios, los que salen de ese GTFS (tools/gtfs_horarios.py --comprobar)',
                       [py, '-I', os.path.join(t, 'gtfs_horarios.py'), zipf, '--comprobar']),
+        'cifras': ('las cifras de la red en la documentación (node tools/cifras_red.js --escribir)',
+                   ['node', os.path.join(t, 'cifras_red.js'), '--escribir']),
         'informe': os.path.join(tmp, 'informe.md'), 'nivel': os.path.join(tmp, 'nivel'), 'estado': os.path.join(tmp, 'estado.json'),
     }
 
@@ -216,7 +225,9 @@ def ejecutar(av, comandos=None):
         return 0
     print('hay que rehacer los recorridos: ' + '; '.join(motivos))
     titsa, horarios = os.path.join(RAIZ, 'datos', 'titsa.js'), os.path.join(RAIZ, 'datos', 'titsa-horarios.json')
+    docs = [os.path.join(RAIZ, 'README.md'), os.path.join(RAIZ, 'AUDITORIA-FINAL.md')]
     copia = {titsa: lee(titsa), horarios: lee(horarios)}
+    copia.update({f: lee(f) for f in docs})
     informe0, nivel0 = lee(informe_f) or '', (lee(nivel_f) or '').strip()
     fallos, cambian = [], []
     with tempfile.TemporaryDirectory() as tmp:
@@ -249,6 +260,8 @@ def ejecutar(av, comandos=None):
                 antes = lineas_de(copia[titsa] or '')
                 grande, cambian = juzgar_cambio(antes, lineas_de(lee(titsa) or ''), frecuentes_de(antes))
                 fallos += grande
+                if not fallos:
+                    correr(*c['cifras'], fallos)
         except Exception as e:   # noqa: BLE001 — que nada se quede a medias
             fallos.append('el robot de los recorridos se cayó: %s: %s' % (type(e).__name__, e))
         if fallos:
@@ -273,7 +286,8 @@ def ejecutar(av, comandos=None):
         md += 'Lo que había que rehacer:\n\n' + ''.join('- %s.\n' % m for m in motivos)
         md += ('\nRehechos con este GTFS, como en una nota (tools/gtfs_recorridos.py y tools/gtfs_horarios.py), y comprobados '
                '(tools/verificar_red.js, el mismo GTFS otra vez sin cambios, los horarios con --comprobar, y que no es un cambio '
-               'grande). Líneas con paradas distintas en su recorrido: %s. Se suben con los horarios.\n'
+               'grande). Líneas con paradas distintas en su recorrido: %s. Se suben con los horarios, y con las cifras de la red '
+               'que dice la documentación, puestas al día (tools/cifras_red.js, en README.md y AUDITORIA-FINAL.md).\n'
                % (', '.join(cambian) if cambian else 'ninguna (solo por dónde no pasa cada sentido, o lo que tarda)'))
         escribe(informe_f, md + '\n')
         escribe(nivel_f, nivel + '\n')
@@ -309,6 +323,8 @@ def probar():
     red_sin = red0.replace('    paradas:["7","8","9","10"],\n', '    paradas:[],\n')         # la 902 sin recorrido
     hor0 = '{"desde": "2099-01-05"}\n'
     hor1 = '{"desde": "2099-01-05", "rehecho": 1}\n'
+    doc0 = ('# README\n\n2.516 marquesinas\n', '# AUDITORIA\n\n| Paradas | **6.506** |\n')
+    doc1 = ('# README\n\n2.517 marquesinas\n', '# AUDITORIA\n\n| Paradas | **6.505** |\n')
 
     def pon(ruta, texto):
         return [py, '-c', 'import io,sys; io.open(sys.argv[1], "w", encoding="utf-8", newline="\\n").write(sys.argv[2])', ruta, texto]
@@ -316,6 +332,10 @@ def probar():
     def comandos(red_nueva=red1, falla=None, otra_vez_cambia=False, nivel2='en-orden', estado2=None):
         def c(zipf, tmp):
             t, h = os.path.join(RAIZ, 'datos', 'titsa.js'), os.path.join(RAIZ, 'datos', 'titsa-horarios.json')
+            rd, au = os.path.join(RAIZ, 'README.md'), os.path.join(RAIZ, 'AUDITORIA-FINAL.md')
+            # las cifras: escribe las dos; la que sale mal escribe una y se cae (lo escrito tiene que volver a como estaba)
+            cifras = [py, '-c', 'import io,sys\nfor r,x in zip(sys.argv[1:3], sys.argv[3:5]): io.open(r,"w",encoding="utf-8").write(x)\n'
+                                'sys.exit(1 if sys.argv[5] == "mal" else 0)', rd, au, doc1[0], doc1[1], 'mal' if falla == 'cifras' else 'bien']
             mal = [py, '-c', 'import sys; print("mal"); sys.exit(1)']
             e2 = json.dumps(estado2 if estado2 is not None else {'nivel': nivel2, 'escrito': True, 'faltan': {}, 'no_pasa_entero': []})
             return {
@@ -328,6 +348,7 @@ def probar():
                 'otra_vez': [('otra vez', pon(t, red_nueva + '// otra\n') if otra_vez_cambia else [py, '-c', 'pass']),
                              ('no pasa otra vez', [py, '-c', 'pass'])],
                 'comprobar': ('comprobar', mal if falla == 'comprobar' else [py, '-c', 'pass']),
+                'cifras': ('cifras', cifras),
                 'informe': os.path.join(tmp, 'informe.md'), 'nivel': os.path.join(tmp, 'nivel'), 'estado': os.path.join(tmp, 'estado.json'),
             }
         return c
@@ -359,12 +380,18 @@ def probar():
              comandos(red_nueva=red_sin), 'mal'),
             ('un paso que no se puede correr', {'nivel': 'aviso', 'escrito': True, 'faltan': {'bus-901': {'1': ['66']}}},
              lambda z, tmp: dict(comandos()(z, tmp), pasos=[('no existe', ['/no/existe/programa'])]), 'mal'),
+            ('las cifras de la documentación salen mal (escriben una y se caen)', {'nivel': 'aviso', 'escrito': True, 'faltan': {'bus-901': {'1': ['66']}}},
+             comandos(falla='cifras'), 'mal'),
+            ('sin el paso de las cifras', {'nivel': 'aviso', 'escrito': True, 'faltan': {'bus-901': {'1': ['66']}}},
+             lambda z, tmp: {k: v for k, v in comandos()(z, tmp).items() if k != 'cifras'}, 'mal'),
         ]:
             with tempfile.TemporaryDirectory() as d:
                 os.makedirs(os.path.join(d, 'datos'))
                 RAIZ = d
                 escribe(os.path.join(d, 'datos', 'titsa.js'), red0)
                 escribe(os.path.join(d, 'datos', 'titsa-horarios.json'), hor0)
+                escribe(os.path.join(d, 'README.md'), doc0[0])
+                escribe(os.path.join(d, 'AUDITORIA-FINAL.md'), doc0[1])
                 inf, niv, est, lin = (os.path.join(d, x) for x in ('informe.md', 'nivel', 'estado.json', 'lineas.txt'))
                 escribe(inf, '# %s (%s)\n\n- lo de esta vuelta\n' % (TITULO, estado['nivel']))
                 escribe(niv, estado['nivel'] + '\n')
@@ -372,12 +399,14 @@ def probar():
                 rc = ejecutar(['g.zip', '--estado', est, '--informe', inf, '--nivel', niv, '--lineas', lin], comandos=cmd)
                 t, h, md, n, ls = (lee(os.path.join(d, 'datos', 'titsa.js')), lee(os.path.join(d, 'datos', 'titsa-horarios.json')),
                                    lee(inf), (lee(niv) or '').strip(), lee(lin))
+                dc = (lee(os.path.join(d, 'README.md')), lee(os.path.join(d, 'AUDITORIA-FINAL.md')))
                 if espera == 'nada':
-                    ok(rc == 0 and t == red0 and h == hor0 and md.endswith('- lo de esta vuelta\n') and n == estado['nivel'] and ls == '',
-                       caso + ': los dos ficheros, el informe y el nivel, como estaban')
+                    ok(rc == 0 and t == red0 and h == hor0 and dc == doc0 and md.endswith('- lo de esta vuelta\n') and n == estado['nivel'] and ls == '',
+                       caso + ': los dos ficheros, la documentación, el informe y el nivel, como estaban')
                 elif espera == 'bien':
-                    ok(rc == 0 and t != red0 and h == hor1 and '## Recorridos rehechos por el robot (nota 136)' in md and '- nuevo' in md
-                       and n == 'en-orden' and md.startswith('# %s (en-orden)' % TITULO), caso + ': escritos, con su informe y el nivel nuevo')
+                    ok(rc == 0 and t != red0 and h == hor1 and dc == doc1 and '## Recorridos rehechos por el robot (nota 136)' in md and '- nuevo' in md
+                       and 'tools/cifras_red.js' in md and n == 'en-orden' and md.startswith('# %s (en-orden)' % TITULO),
+                       caso + ': escritos, con las cifras de la documentación al día, su informe y el nivel nuevo')
                     if 'parada nueva' in caso:
                         ok(ls == '901' and 'Líneas con paradas distintas en su recorrido: 901.' in md and 'la 901, en el sentido 1, pasa por 1 parada que no está en su recorrido (66)' in md,
                            caso + ': dice que la 901 tiene paradas distintas, y por qué se rehizo')
@@ -385,9 +414,9 @@ def probar():
                         ok(ls == '' and 'ninguna (solo por dónde no pasa cada sentido, o lo que tarda)' in md and 'la 902, en el sentido -1, ya no pasa por todas sus paradas' in md,
                            caso + ': ninguna linea con paradas distintas, y por qué se rehizo')
                 else:
-                    ok(rc == 0 and t == red0 and h == hor0 and '## Los recorridos no se han podido rehacer solos (nota 136)' in md
+                    ok(rc == 0 and t == red0 and h == hor0 and dc == doc0 and '## Los recorridos no se han podido rehacer solos (nota 136)' in md
                        and md.startswith('# %s (aviso)' % TITULO) and '- lo de esta vuelta' in md and n == 'aviso' and ls == '',
-                       caso + ': los dos ficheros como estaban, letra por letra, y un aviso que dice por qué')
+                       caso + ': los dos ficheros y la documentación como estaban, letra por letra, y un aviso que dice por qué')
         # el nivel de antes, si era peor que aviso, se queda (no hay otro peor sin ser alarma, pero que no lo baje)
         ok(motivos_de({'faltan': {'bus-904': {'1': ['a', 'b'], '-1': ['c']}}, 'no_pasa_entero': [['bus-385', 1, False]]}) ==
            ['la 904, en el sentido 1, pasa por 2 paradas que no están en su recorrido (a, b)',

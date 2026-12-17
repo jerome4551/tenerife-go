@@ -13,8 +13,16 @@ const debe = (t, v, ok) => { P(t, v); if (!ok) { fallos++; console.log('      <-
 console.log('=== catalogo ===');
 const cat = Object.entries(CAT);
 /* 2514 -> 2516 el 12 de diciembre de 2026 (nota 128): la 8436 «Príncipe Pelinor» (la 448) y la 8439 «Ingeniero Manuel
-   González» (la 120), que el GTFS de TITSA del 8 de diciembre trae y el catalogo no tenia. */
-debe('paradas', cat.length, cat.length === 2516);
+   González» (la 120), que el GTFS de TITSA del 8 de diciembre trae y el catalogo no tenia. Desde el 17 de diciembre de
+   2026 (Jerome: «A pero verifica que el robot sea correcto»), sin numeros fijos: el robot de los horarios rehace los
+   recorridos cuando TITSA los cambia (nota 136) y con ellos estas cifras, y las pone al dia en la documentacion en el
+   mismo commit (tools/cifras_red.js). Aqui se cotejan con lo que dice el resumen de arriba de AUDITORIA-FINAL.md
+   («| Paradas | **R** referencias sobre un catalogo de **M** marquesinas |»): una cifra que cambia sin que lo diga la
+   documentacion, en rojo. */
+const RESUMEN = /\| Paradas \| \*\*([\d.]+)\*\* referencias sobre un catálogo de \*\*([\d.]+)\*\* marquesinas \|/.exec(
+  require('fs').readFileSync(require('path').join(__dirname, '..', 'AUDITORIA-FINAL.md'), 'utf8'));
+const DOC_REF = RESUMEN ? Number(RESUMEN[1].replace(/\./g, '')) : null, DOC_MARQ = RESUMEN ? Number(RESUMEN[2].replace(/\./g, '')) : null;
+debe('paradas', cat.length + '   la documentación: ' + (DOC_MARQ === null ? '(no está la fila «Paradas»)' : DOC_MARQ), cat.length === DOC_MARQ);
 debe('sin municipio', cat.filter(([, p]) => !p.m).length, cat.every(([, p]) => p.m));
 debe('sin nombre', cat.filter(([, p]) => !(p.n || '').trim()).length, cat.every(([, p]) => (p.n || '').trim()));
 debe('claves no numericas', cat.filter(([k]) => !/^\d+$/.test(k)).length, cat.every(([k]) => /^\d+$/.test(k)));
@@ -33,8 +41,11 @@ P('coordenada duplicada exacta', Object.values(coord).filter(a => a.length > 1).
 const conL = cat.filter(([, p]) => Array.isArray(p.l) && p.l.length);
 const enAlguna = new Set(LINES.flatMap(l => (l.paradas || []).map(s => s.stopId).filter(Boolean)));
 const sinLenRecorrido = cat.filter(([k, p]) => !(Array.isArray(p.l) && p.l.length) && enAlguna.has(k));
+/* Cuantas se quedan sin el ya no es un numero fijo (dejaba 8): el 17 de diciembre de 2026 TITSA quito de su GTFS la 7400
+   y la 7433 «Mirador de la Centinela» y la 7401 «Roque de Jama» (de la 416), y fueron 11. Esa cifra va en la tabla
+   «Integridad de datos» de AUDITORIA-FINAL.md, que se coteja abajo; aqui, lo que no puede ser. */
 debe('con indice de lineas (campo l)', conL.length + ' de ' + cat.length + '; sin el y en un recorrido: ' + sinLenRecorrido.length,
-     sinLenRecorrido.length === 0 && conL.length >= cat.length - 8);
+     sinLenRecorrido.length === 0);
 const numsApp = new Set(LINES.map(l => String(l.numero)));
 const huerfanas = cat.flatMap(([k, p]) => (p.l || []).filter(n => !numsApp.has(n)).map(n => k + '→' + n));
 debe('numeros del indice sin linea en la app', huerfanas.length, huerfanas.length === 0);
@@ -64,8 +75,9 @@ P('por tipo', JSON.stringify(tipos));
 console.log('\n=== paradas y trazado ===');
 const tot = LINES.reduce((a, l) => a + l.paradas.length, 0);
 /* 6263 -> 6506 el 12 de diciembre de 2026 (nota 128): los recorridos de las lineas de frecuencia, de nuevo con el GTFS de
-   TITSA y con sus dos sentidos en la misma lista. */
-debe('referencias de parada', tot, tot === 6506);
+   TITSA y con sus dos sentidos en la misma lista. Desde el 17 de diciembre de 2026, la del resumen de AUDITORIA-FINAL.md
+   (arriba, en el catalogo): la pone al dia el robot cuando rehace los recorridos. */
+debe('referencias de parada', tot + '   la documentación: ' + (DOC_REF === null ? '(no está la fila «Paradas»)' : DOC_REF), tot === DOC_REF);
 const pid = LINES.flatMap(l => l.paradas.map(p => p.id));
 debe('ids de parada repetidos', pid.length - new Set(pid).size, pid.length === new Set(pid).size);
 debe('referencias huerfanas', LINES.flatMap(l => l.paradas).filter(p => p.stopId && !CAT[p.stopId]).length, true);
@@ -779,6 +791,7 @@ console.log('\n=== la tabla «Integridad de datos» de AUDITORIA-FINAL.md ===');
     'Ids de parada repetidos': (pid.length - new Set(pid).size) + ' de ' + n(pid.length),
     'Referencias huérfanas al catálogo (paradas)':
       String(LINES.flatMap(l => l.paradas).filter(p => p.stopId && !CAT[p.stopId]).length),
+    'Marquesinas del catálogo sin ninguna línea (no salen en el buscador)': n(cat.length - conL.length),
     'Referencias huérfanas en `suggestionIds` (planificador de día)':
       sug.filter(i => !vivos.has(i)).length + ' de ' + n(sug.length),
     'Paradas o lugares fuera de Tenerife':
@@ -804,7 +817,7 @@ console.log('\n=== la tabla «Integridad de datos» de AUDITORIA-FINAL.md ===');
   const filtros = /que los (\d+) filtros leen/.exec(sec);
   debe('filtros del buscador que leen el alias', (filtros ? filtros[1] : '(no esta)') + '   contado: ' + leenAlias,
        !!filtros && Number(filtros[1]) === leenAlias);
-  const term = /\*\*(\d+) líneas marcan más de 2 paradas como\s+terminal\*\*/.exec(sec);
+  const term = /\*\*(\d+) (?:líneas marcan|línea marca) más de 2 paradas como\s+terminal\*\*/.exec(sec);
   const nTerm = LINES.filter(l => l.paradas.filter(p => p.esTerminal).length > 2).length;
   debe('lineas con mas de 2 paradas terminales', (term ? term[1] : '(no esta)') + '   contado: ' + nTerm,
        !!term && Number(term[1]) === nTerm);
