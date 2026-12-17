@@ -21879,13 +21879,31 @@ function busProximoDiaQueSale(line) {
    fichero (busRedVale), nada, como antes. La hora es la de la salida de la linea, no la de cada parada. A→B sigue como en
    la nota 132. Devuelve null si hoy sale o no se sabe; si no, {k, min}: k, en cuantos dias desde hoy vuelve a salir (null
    si no sale ningun otro dia de las fechas del fichero); min, la hora de su primera salida ese dia (minutos desde las
-   00:00; null si no se sabe). */
-function busHoyNoSaleInfo(line) {
+   00:00; null si no se sabe).
+   LA HORA DE LA PARADA (17 de diciembre de 2026; Jerome: «Si hazlo»). En el globo de una parada y en «Paradas cerca»,
+   la hora de la salida de la linea no era la de esa parada: la 273, el jueves 17 de diciembre de 2026, decia en Los
+   Batanes «273 (sabado 19, 08:25)», y por alli pasa a las 09:07. Con «stop» (la parada de ese globo o de esa fila): de
+   las de pocas salidas, el primer dia de despues en que algun viaje para EN ESA PARADA y la primera hora a la que para
+   (la de sus viajes del fichero, en su recorrido: busIndicesDeParada); si su recorrido no la lleva (una parada del otro
+   lado de la calle, de las del catalogo), el dia en que vuelve a salir la linea, sin hora. De las de frecuencia, el
+   fichero solo trae la hora de su primera salida, la de su cabecera: solo el dia. Sin «stop» (el panel de las guaguas,
+   que habla de la linea), como antes. */
+function busIndicesDeParada(line, stop) {
+  const out = [];
+  if (!line || !stop || !Array.isArray(line.paradas)) return out;
+  line.paradas.forEach((q, i) => {
+    if (q && ((stop.stopId && q.stopId === stop.stopId) ||
+        (Math.abs(q.lat - stop.lat) < 0.0001 && Math.abs(q.lng - stop.lng) < 0.0001))) out.push(i);
+  });
+  return out;
+}
+function busHoyNoSaleInfo(line, stop) {
   const h = TITSA_HORARIOS;
   if (!line || !h) return null;
   if (busSinViajesDe(line)) {
     if (!busNoSaleHoy(line)) return null;
     const k = busProximoDiaQueSale(line);
+    if (stop) return { k, min: null };
     const p = (k !== null && h.primeras && typeof h.primeras === 'object' && !Array.isArray(h.primeras)) ? h.primeras[line.id] : null;
     const m = Array.isArray(p) ? p[socDiasEntre(h.desde, busFechaDentro(k))] : null;
     return { k, min: Number.isFinite(m) ? m : null };
@@ -21905,9 +21923,30 @@ function busHoyNoSaleInfo(line) {
     return m;
   };
   if (primera(kHoy) !== null) return null;
+  const idx = stop ? busIndicesDeParada(line, stop) : null;
+  const enParada = k => {
+    let m = null;
+    for (const i of idx) {
+      for (const s of ['1', '-1']) {
+        for (const v of (hv.paran[s].get(i) || [])) {
+          if (!horariosVa(v, k)) continue;
+          const x = horaDelViaje(v, i);
+          if (Number.isFinite(x) && (m === null || x < m)) m = x;
+        }
+      }
+    }
+    return m;
+  };
   for (let j = kHoy + 1; j <= n; j++) {
     const m = primera(j);
-    if (m !== null) return { k: j - k0, min: m };
+    if (m === null) continue;
+    if (!idx) return { k: j - k0, min: m };
+    if (!idx.length) return { k: j - k0, min: null };
+    for (let q = j; q <= n; q++) {
+      const mp = enParada(q);
+      if (mp !== null) return { k: q - k0, min: mp };
+    }
+    return { k: null, min: null };
   }
   return { k: null, min: null };
 }
@@ -24625,12 +24664,13 @@ function busLineaUrl(line) {
 /* Nota 134: las lineas de frecuencia que hoy no salen (busNoSaleHoy), dichas debajo de las que paran, con sus
    numeros: «Hoy no sale: 448». Las mismas para el globo y para «Paradas cerca». Nota 137: todas las que hoy no salen
    (busHoyNoSaleInfo), cada una con cuando vuelve a salir: «Hoy no salen: 105 (lunes 14, 06:15), 106 (lunes 14, 08:45)»
-   (la parada 1281, el sabado 12 de diciembre de 2026, con el fichero del robot hecho con el GTFS del 8). */
-function busHoyNoSaleTexto(lines) {
+   (la parada 1281, el sabado 12 de diciembre de 2026, con el fichero del robot hecho con el GTFS del 8). Con la parada
+   («stop»), la hora es la de esa parada (busHoyNoSaleInfo, 17 de diciembre de 2026). */
+function busHoyNoSaleTexto(lines, stop) {
   const zh = /^zh/.test(currentLang || '');
   const no = [];
   for (const l of lines || []) {
-    const info = busHoyNoSaleInfo(l);
+    const info = busHoyNoSaleInfo(l, stop);
     if (!info) continue;
     const c = busCuando(info);
     no.push(c ? (zh ? l.numero + '（' + c + '）' : l.numero + ' (' + c + ')') : String(l.numero));
@@ -24641,7 +24681,7 @@ function busHoyNoSaleTexto(lines) {
 
 function buildBusStopPopup(stop, lines) {
   const L_ = t();
-  const hoyNo = busHoyNoSaleTexto(lines);
+  const hoyNo = busHoyNoSaleTexto(lines, stop);
   const terminalBadge = stop.esTerminal
     ? `<div class="bus-popup-terminal-badge">${L_.busTerminal || '🏁 Terminal / Intercambiador'}</div>`
     : '';
@@ -24908,6 +24948,7 @@ function showNearbyStops(lat, lng, originName) {
         `<span class="nearby-stop-line-pill" style="background:${escapeAttr(l.color)}">${escapeHtml(l.numero)}</span>`
       ).join('');
       const extra = lines.length > 4 ? `<span class="nearby-stop-line-pill" style="background:#444">+${lines.length-4}</span>` : '';
+      const hoyNo = busHoyNoSaleTexto(lines, stop);
 
       row.innerHTML = `
         <div class="nearby-stop-walk">
@@ -24917,7 +24958,7 @@ function showNearbyStops(lat, lng, originName) {
         <div class="nearby-stop-info">
           <div class="nearby-stop-name">${stop.esTerminal ? '🏁 ' : ''}${escapeHtml(stop.nombre)}</div>
           <div class="nearby-stop-lines">${linesBadges}${extra}</div>
-          ${busHoyNoSaleTexto(lines) ? `<div class="nearby-stop-hoy-no">⛔ ${escapeHtml(busHoyNoSaleTexto(lines))}</div>` : ''}
+          ${hoyNo ? `<div class="nearby-stop-hoy-no">⛔ ${escapeHtml(hoyNo)}</div>` : ''}
         </div>
       `;
       listEl.appendChild(row);

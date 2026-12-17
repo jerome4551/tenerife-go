@@ -47,6 +47,11 @@
  * salir y tener un bot que actualiza las informaciones!»):
  *   · «Hoy no sale» también de las líneas de pocas salidas, y de todas, cuándo vuelve a salir: el día y la hora de su
  *     primera salida, del fichero del robot de los horarios (sección 19).
+ * Y lo que decidió Jerome el 17 de diciembre de 2026 («Si hazlo»): en el globo de una parada y en «Paradas cerca», la
+ *   hora es la de ESA parada (la de las de pocas salidas, de sus viajes del fichero; esta prueba la saca aparte, del
+ *   fichero guardado), no la de la salida de la línea; sin hora si su recorrido no lleva esa parada, y en las de
+ *   frecuencia, que solo traen la de su cabecera, solo el día. El panel de las guaguas sigue con la de la salida
+ *   (sección 19).
  * Y lo que decidió Jerome de la 137 (nota 139, 14 de diciembre de 2026: «Sí, que lo haga»):
  *   · en A→B, una línea de frecuencia solo en sus horas de TITSA: las ventanas de servicio que escribe el robot de los
  *     horarios, en el sentido del viaje y a la hora de subir; la tarjeta sin guagua dice las que le quedan (sección 20;
@@ -1901,9 +1906,23 @@ async function seccion(t, fn) {
             const panel = {};
             for (const id of c.ids) panel[id] = txt(document.querySelector('#bus-item-' + id + ' .bus-line-hoy-no'));
             const todas = document.querySelectorAll('#bus-lines-list .bus-line-hoy-no').length;
-            let globo = '', cerca = '';
+            let globo = '', cerca = '', calle = null, idxs = null;
             if (c.parada) {
-              const e = busTodasLasParadas().find(x => x.lines.some(l => l.id === c.parada));
+              /* con «idx»: la parada de ese índice del recorrido de la línea (la de su globo en el mapa), con las líneas
+                 que paran en ese punto; y una del catálogo con esa línea que su recorrido no lleva (otra calle) */
+              const ln = TITSA_LINES.find(l => l.id === c.parada), st = (c.idx !== undefined && ln) ? ln.paradas[c.idx] : null;
+              const junto = st ? busTodasLasParadas().find(x => Math.abs(x.stop.lat - st.lat) < 0.0001 && Math.abs(x.stop.lng - st.lng) < 0.0001
+                                   && x.lines.some(l => l.id === c.parada)) : null;
+              const e = st ? { stop: st, lines: junto ? junto.lines : [ln] } : busTodasLasParadas().find(x => x.lines.some(l => l.id === c.parada));
+              if (st) {
+                // la misma parada puede salir más de una vez en el recorrido: todas sus posiciones
+                idxs = [];
+                ln.paradas.forEach((q, j) => { if (q && Math.abs(q.lat - st.lat) < 0.0001 && Math.abs(q.lng - st.lng) < 0.0001) idxs.push(j); });
+              }
+              if (c.idx !== undefined && ln) {
+                const o = busTodasLasParadas().find(x => x.lines.some(l => l.id === c.parada) && !busLaLleva(ln, x.stop));
+                if (o) { const d2 = document.createElement('div'); d2.innerHTML = buildBusStopPopup(o.stop, o.lines); calle = txt(d2.querySelector('.bus-popup-hoy-no')); }
+              }
               if (e) {
                 const div = document.createElement('div'); div.innerHTML = buildBusStopPopup(e.stop, e.lines);
                 globo = txt(div.querySelector('.bus-popup-hoy-no'));
@@ -1913,7 +1932,7 @@ async function seccion(t, fn) {
                 document.getElementById('nearby-stops-panel').classList.remove('open');
               }
             }
-            r.idiomas[lg] = { panel, todas, globo, cerca, uno: tx('busHoyNoSale') };
+            r.idiomas[lg] = { panel, todas, globo, cerca, calle, idxs, uno: tx('busHoyNoSale') };
           }
           if (currentLang !== 'es') { setLang('es'); await espera(30); }
           out.push(r);
@@ -1924,23 +1943,52 @@ async function seccion(t, fn) {
       await cx.close();
       return r;
     };
+    /* la parada de la prueba: la del recorrido de la línea (i) por la que, el día que vuelve, su primera guagua pasa más
+       tarde que su primera salida; su hora, de los viajes del fichero guardado (cada viaje: sentido, servicio, índice de
+       su primera parada en el recorrido, y sus horas: la primera y lo que pasa de una parada a la siguiente) */
+    const enParadas = (id, k) => {
+      const out = new Map();
+      for (const v of H.lineas[id]) {
+        const s = H.servicios[String(v[1])];
+        if (typeof s !== 'string' || s.charAt(k) !== '1') continue;
+        let prev = null;
+        String(v[3]).split(',').forEach((x, j) => {
+          if (x === '') return;
+          prev = prev === null ? Number(x) : prev + Number(x);
+          const i = v[2] + j * v[0];
+          if (!out.has(i) || prev < out.get(i)) out.set(i, prev);
+        });
+      }
+      return out;
+    };
+    const EP1 = enParadas(C1.id, C1.k + 1);
+    const P1 = [...EP1].sort((a, b) => (b[1] - a[1]) || (a[0] - b[0]))[0] || [undefined, C1.m];
     const esp1 = 'Hoy no sale · vuelve a salir: mañana, ' + hhmm(C1.m);
     const esp2 = 'Hoy no sale · vuelve a salir: ' + dia('es', fecha(C2.kv)) + ' ' + Number(fecha(C2.kv).slice(8)) + ', ' + hhmm(C2.m);
     // a) las de pocas salidas, el día de (i), en los once idiomas; y el de (ii) y el de (iii)
-    const casos = [{ iso: fecha(C1.k), ids: [C1.id, sale], parada: C1.id, idiomas: true }, { iso: fecha(C2.k), ids: [C2.id], idiomas: true }];
+    const casos = [{ iso: fecha(C1.k), ids: [C1.id, sale], parada: C1.id, idx: P1[0], idiomas: true }, { iso: fecha(C2.k), ids: [C2.id], idiomas: true }];
     if (C3) casos.push({ iso: fecha(C3.k), ids: [C3.id] });
     casos.push({ iso: fecha(n + 1), ids: [C1.id, C2.id] });
     const r = await mira({}, casos);
     const [a1, a2] = r, a3 = C3 ? r[2] : null, fuera = r[r.length - 1];
+    // la hora de esa parada: la primera de sus posiciones en el recorrido (P1 y, si sale más veces, las otras)
+    const ix = (a1.idiomas.es.idxs || [P1[0]]).filter(i => EP1.has(i));
+    const mp = ix.length ? Math.min(...ix.map(i => EP1.get(i))) : P1[1];
+    ok(mp > C1.m && ix.includes(P1[0]), 'la parada de la prueba: la del índice ' + P1[0] + ' del recorrido de la ' + linea(C1.id)
+       + (ix.length > 1 ? ' (sale también en ' + ix.filter(i => i !== P1[0]).join(', ') + ')' : '') + ', por la que, el ' + fecha(C1.k + 1)
+       + ', su primera guagua pasa a las ' + hhmm(mp) + ' (la primera salida de la línea, a las ' + hhmm(C1.m) + ')', { P1, ix, mp, m: C1.m });
     const m = [];
     if (a1.idiomas.es.panel[C1.id] !== esp1) m.push('la ' + linea(C1.id) + ' el ' + fecha(C1.k) + ': «' + esp1 + '» (dice «' + a1.idiomas.es.panel[C1.id] + '»)');
     if (a1.idiomas.es.panel[sale]) m.push('la ' + linea(sale) + ', que ese día sale: nada (dice «' + a1.idiomas.es.panel[sale] + '»)');
     if (a2.idiomas.es.panel[C2.id] !== esp2) m.push('la ' + linea(C2.id) + ' el ' + fecha(C2.k) + ': «' + esp2 + '» (dice «' + a2.idiomas.es.panel[C2.id] + '»)');
     if (a3 && a3.idiomas.es.panel[C3.id] !== 'Hoy no sale') m.push('la ' + linea(C3.id) + ', que no vuelve en las fechas del fichero: «Hoy no sale», sin más (dice «' + a3.idiomas.es.panel[C3.id] + '»)');
     if (fuera.idiomas.es.todas !== 0) m.push('fuera de las fechas del fichero (' + fecha(n + 1) + '): ninguna (hay ' + fuera.idiomas.es.todas + ')');
-    const item1 = linea(C1.id) + ' (mañana, ' + hhmm(C1.m) + ')';
-    if (!a1.idiomas.es.globo.includes(item1) || !a1.idiomas.es.cerca.includes(item1)) m.push('el globo y «Paradas cerca» de una parada de la ' + linea(C1.id) + ': «' + item1 + '» (dicen «' + a1.idiomas.es.globo + '» y «' + a1.idiomas.es.cerca + '»)');
-    ok(m.length === 0, 'las de pocas salidas: el ' + fecha(C1.k) + ', «' + esp1 + '» (la ' + linea(C1.id) + ') y, en el globo de su parada y en «Paradas cerca», «… ' + item1 + '»; el '
+    const item1 = linea(C1.id) + ' (mañana, ' + hhmm(mp) + ')', cab1 = linea(C1.id) + ' (mañana, ' + hhmm(C1.m) + ')', calle1 = linea(C1.id) + ' (mañana)';
+    if (!a1.idiomas.es.globo.includes(item1) || !a1.idiomas.es.cerca.includes(item1)) m.push('el globo y «Paradas cerca» de esa parada de la ' + linea(C1.id) + ': «' + item1 + '», la hora de la parada (dicen «' + a1.idiomas.es.globo + '» y «' + a1.idiomas.es.cerca + '»)');
+    if (a1.idiomas.es.globo.includes(cab1) || a1.idiomas.es.cerca.includes(cab1)) m.push('el globo o «Paradas cerca» con la hora de la salida de la línea, «' + cab1 + '»');
+    if (a1.idiomas.es.calle !== null && !a1.idiomas.es.calle.includes(calle1 + ',') && !a1.idiomas.es.calle.endsWith(calle1)) m.push('una parada del catálogo con la ' + linea(C1.id) + ' que su recorrido no lleva: «' + calle1 + '», sin hora (dice «' + a1.idiomas.es.calle + '»)');
+    ok(m.length === 0, 'las de pocas salidas: el ' + fecha(C1.k) + ', «' + esp1 + '» en el panel (la ' + linea(C1.id) + ', la hora de su salida) y, en el globo de su parada del índice ' + P1[0] + ' y en «Paradas cerca», «… ' + item1 + '» (la de esa parada, no «' + cab1 + '»)'
+       + (a1.idiomas.es.calle !== null ? '; en una parada del catálogo que su recorrido no lleva, «… ' + calle1 + '», sin hora' : '') + '; el '
        + fecha(C2.k) + ', «' + esp2 + '» (la ' + linea(C2.id) + ')' + (a3 ? '; sin vuelta en las fechas del fichero, «Hoy no sale» (la ' + linea(C3.id) + ')' : '') + '; la que sale, nada; y fuera de las fechas, ninguna', m);
     // b) en los once idiomas: el día de la semana de Intl (el de busDiaSemana), el del mes y la hora, sin {…}; en cinco, el texto entero
     const malI = [], vistos = new Set();
@@ -1958,7 +2006,7 @@ async function seccion(t, fn) {
       if (!p2.startsWith(x2.uno + ' · ') || !p2.includes(dia(lg, fecha(C2.kv))) || !p2.includes(String(Number(fecha(C2.kv).slice(8)))) || !p2.endsWith(hhmm(C2.m))) malI.push(lg + ': (ii) «' + p2 + '»');
       if (ESP[lg] && (p1 !== ESP[lg][0] + hhmm(C1.m) || p2 !== ESP[lg][1] + hhmm(C2.m))) malI.push(lg + ': «' + p1 + '» y «' + p2 + '»');
       const it = /^zh/.test(lg) ? linea(C1.id) + '（' : linea(C1.id) + ' (';
-      if (!x1.globo.includes(it) || !x1.globo.includes(hhmm(C1.m)) || !x1.cerca.includes(it)) malI.push(lg + ': el globo o «Paradas cerca» sin «' + it + '…»');
+      if (!x1.globo.includes(it) || !x1.globo.includes(hhmm(mp)) || !x1.cerca.includes(it) || !x1.cerca.includes(hhmm(mp))) malI.push(lg + ': el globo o «Paradas cerca» sin «' + it + '…' + hhmm(mp) + '»');
     }
     ok(malI.length === 0 && Object.keys(a1.idiomas).length === IDIOMAS.length, 'en los ' + IDIOMAS.length + ' idiomas, cada uno con lo suyo: «' + IDIOMAS.map(lg => a2.idiomas[lg] ? a2.idiomas[lg].panel[C2.id] : '?').join('» · «') + '»', malI);
     // c) las de frecuencia: con «primeras», el día y la hora; sin ellas, solo el día; y una línea con otro recorrido que el del fichero, nada
@@ -1971,11 +2019,11 @@ async function seccion(t, fn) {
     const k3 = C1.k + 3 <= n ? dia('es', fecha(C1.k + 3)) + ' ' + Number(fecha(C1.k + 3).slice(8)) : null;
     if (x1.panel['bus-448'] !== 'Hoy no sale · vuelve a salir: mañana, 07:20') mf.push('la 448 con «primeras»: «Hoy no sale · vuelve a salir: mañana, 07:20» (dice «' + x1.panel['bus-448'] + '»)');
     if (k3 && x1.panel['bus-915'] !== 'Hoy no sale · vuelve a salir: ' + k3 + ', 21:40') mf.push('la 915 con «primeras»: «… ' + k3 + ', 21:40» (dice «' + x1.panel['bus-915'] + '»)');
-    if (!x1.globo.includes('448 (mañana, 07:20)')) mf.push('el globo de una parada de la 448: «448 (mañana, 07:20)» (dice «' + x1.globo + '»)');
+    if (!x1.globo.includes('448 (mañana)') || x1.globo.includes('07:20')) mf.push('el globo de una parada de la 448: «448 (mañana)», sin la hora de su cabecera (dice «' + x1.globo + '»)');
     if (x2.panel['bus-448'] !== 'Hoy no sale · vuelve a salir: mañana') mf.push('la 448 sin «primeras»: «Hoy no sale · vuelve a salir: mañana» (dice «' + x2.panel['bus-448'] + '»)');
     if (x2.panel[C1.id]) mf.push('la ' + linea(C1.id) + ' con otra huella en «red»: nada (dice «' + x2.panel[C1.id] + '»)');
     ok(mf.length === 0, 'las de frecuencia: con «primeras», «Hoy no sale · vuelve a salir: mañana, 07:20» (la 448)' + (k3 ? ' y «… ' + k3 + ', 21:40» (la 915)' : '')
-       + ', y «448 (mañana, 07:20)» en el globo; sin ellas, «… mañana», sin la hora; y una de pocas salidas cuyo recorrido no es el del fichero, nada', mf);
+       + ', y en el globo «448 (mañana)», sin esa hora, que es la de su cabecera; sin ellas, «… mañana», sin la hora; y una de pocas salidas cuyo recorrido no es el del fichero, nada', mf);
     // d) el día de servicio: una de pocas salidas que pasa de la medianoche (su servicio acaba antes de empezar), con sus viajes
     //    solo el día K-1 y el K+1 (un servicio de la prueba): el día K a las 00:30 es aún el K-1, que sale, y nada; a las
     //    11:00, «Hoy no sale» y que vuelve mañana, a la hora de su primera salida
