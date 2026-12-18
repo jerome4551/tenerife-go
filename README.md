@@ -181,7 +181,7 @@ comprobar que cuadra. `www.titsa.com` no manda su certificado intermedio: va en
 `tools/certificados/`, comprobado por su huella, sin quitar ninguna
 verificación.
 
-`TITSA_LINES` tiene **183 líneas y 6.505 paradas**: las 181 del GTFS oficial de
+`TITSA_LINES` tiene **183 líneas y 6.512 paradas**: las 181 del GTFS oficial de
 TITSA más L1 y L2 del tranvía. Ese número **no se escribe en ninguna parte**: el
 subtítulo del panel lleva `{n}` en los once idiomas y el render lo sustituye por
 `TITSA_LINES.length`.
@@ -214,12 +214,12 @@ hidratada. Y para barrer el fuente buscando textos o idiomas, `tools/fuente.js`
 (o `.py`): `index.html` solo ya no es todo el fuente.
 
 Cada línea lleva además `via`: el trazado real de la carretera, sacado de
-`shapes.txt` y simplificado con Douglas-Peucker a 12 m. Son 25.284 puntos entre
+`shapes.txt` y simplificado con Douglas-Peucker a 12 m. Son 25.307 puntos entre
 las 183. Se dibuja como **una sola polilínea**; trocearla subía el botón de
 aeropuerto de 31 a 467 ms. Desde el 12 de diciembre de 2026 (nota 128), las de
 frecuencia que rehace `tools/gtfs_recorridos.py` llevan también `viaVuelta`, los
 tramos de la vuelta que van por otra calle que la ida: 80 líneas, 403 tramos y
-2.649 puntos, en la misma polilínea.
+2.648 puntos, en la misma polilínea.
 
 Algunas llevan también `restricciones` (nota 124, 9 de diciembre de 2026; y la
 nota 125, el 11, con las 106 líneas que quedaban por leer: 17 líneas, 32 tramos): los
