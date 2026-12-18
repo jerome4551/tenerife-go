@@ -15052,6 +15052,111 @@ secuencias de 617: un salto que ya estaba y que ahora cae en otro instante o es 
 `remo-pendlay`; el codo de `dominadas-agarre-neutro`; `despejar`, que entra de golpe; y `frenteMuslo`, que gira
 deprisa con la rodilla casi recta.
 
+## Guaguas: en el globo de la parada, la hora de esa parada (17 de diciembre)
+
+**De dónde sale.** Una sesión de Jérôme, mirando el fichero de los horarios en la web, avisó el 17 de diciembre de que
+las primeras salidas que da la app «son desde la cabecera de la línea, no desde la parada elegida». Es verdad, y solo
+en un sitio: cuando una línea hoy no sale (notas 134 y 137), el globo de una parada y «Paradas cerca» dicen, detrás
+del número de la línea, cuándo vuelve a salir, y la hora era la de la primera salida de la línea (`busHoyNoSaleInfo`,
+en `index.html`, la primera hora de sus viajes de ese día), no la de esa parada. Con el fichero del robot del 17 de
+diciembre, la 273 no sale el jueves 17: el globo de Los Batanes (parada 2210) decía «273 (sábado 19, 08:25)», y por
+esa parada su primera guagua pasa a las 09:07. La hora que se enseñaba nunca era más tarde que la de la parada (es la
+más temprana de la línea): nadie perdía la guagua por ella, pero esperaba de más. El panel de las guaguas («Hoy no
+sale · vuelve a salir: …») habla de la línea, y ahí la hora de su salida es la que toca. Jérôme: «Si hazlo».
+
+**Lo que entra.** Un commit. `index.html`: `busHoyNoSaleInfo(line, stop)` y `busHoyNoSaleTexto(lines, stop)`, con la
+parada del globo o de la fila de «Paradas cerca». De las líneas de pocas salidas, el primer día en que algún viaje
+para en esa parada y la primera hora a la que para, de sus viajes del fichero de los horarios (en todas las posiciones
+de su recorrido en las que está esa parada: `busIndicesDeParada`, la misma regla que `busLaLleva`). Si su recorrido no
+lleva esa parada (una parada del catálogo del otro lado de la calle, por ejemplo), el día en que vuelve a salir la
+línea, sin hora. De las de frecuencia, el fichero solo trae la hora de su primera salida, la de su cabecera: solo el
+día. Sin parada (el panel de las guaguas), como antes. No hay textos nuevos: los de las once lenguas («mañana, 07:38»,
+«sábado 19», sin la hora) ya estaban.
+
+**Puesto y comprobado aquí.** `tools/probar_guaguas.js`, sección 19, con el horario y los recorridos guardados: la
+prueba saca aparte, de los viajes del fichero guardado, la parada del recorrido de la 018 por la que su primera guagua
+de la vuelta pasa más tarde que su primera salida (la del índice 28: a las 07:38, y la línea sale a las 07:05); el
+globo de esa parada y «Paradas cerca» dicen «018 (mañana, 07:38)», y no «018 (mañana, 07:05)»; una parada del catálogo
+con la 018 que su recorrido no lleva dice «018 (mañana)», sin hora; en los once idiomas, con la hora de la parada; y
+el globo de una parada de la 448, de frecuencia, «448 (mañana)», sin la hora de su cabecera, mientras su panel sigue
+con «mañana, 07:20». Con el arreglo, 86 bien y 0 mal; la misma prueba con la app de antes, 83 bien y 3 mal, los tres
+de esto: el globo decía «018 (mañana, 07:05)», la parada del otro lado de la calle también, y la 448 «(mañana,
+07:20)». Y un barrido de toda la red con el fichero del robot del 17 al 21 de diciembre: cada día, cada línea de pocas
+salidas que ese día no sale y cada parada de su recorrido, 1.889 casos, lo que dice la app contra lo que sale aparte
+de los viajes del fichero: los 1.889 iguales; en 1.622 de ellos la hora de la parada no es la de la salida de la
+línea. Ningún error de página.
+
+**La auditoría entera**, sobre `8fff0c3` (este apartado y el siguiente, con sus tres commits; sin esta documentación),
+que en `main` es `5c8ce60`: allí va encima de los robots del 17 y el 18 de diciembre (alertas, AEMET, sismos, INVOLCAN
+y satélites, hasta `bb5b2b6`), que solo cambian sus cinco ficheros de `datos/`. En doce partes (los once tramos de
+`tools/auditar.sh` y la app), el 17 de diciembre de 11:02 a 16:12 UTC: **12 en verde, 0 en rojo**. Una pasada
+anterior, sobre la hora de la parada sola (`6912f15`), salió en rojo en su primer tramo, en cinco controles de
+`tools/auditar_datos.js` que no eran de este cambio (el apartado siguiente cuenta de dónde venían y su arreglo), y se
+paró antes de acabar.
+
+**Lo que queda.** Nada de esto: la hora sale del fichero que rehace el robot cada día con el GTFS de TITSA. El horario
+completo de TITSA llega, de momento, hasta el 21 de diciembre (la incidencia #5).
+
+## Robot de los horarios: las cifras de la red de la documentación, al día con los recorridos (17 de diciembre)
+
+**De dónde sale.** La auditoría entera de la hora de la parada (el apartado de antes) salió en rojo en su primer
+tramo: `tools/auditar_datos.js`, cinco controles. No era de la hora de la parada: con el `main` de antes del robot
+(`6afe7c1`, publicado el 16 de diciembre a las 20:18 UTC) esa prueba sale en verde; con el commit del robot de esa
+noche (`00b7baf`, 20:24 UTC), en rojo, y con los de después (`9946041` y `2ae8171`) y con la hora de la parada encima,
+los mismos. Desde la nota 136 el robot de los horarios rehace él solo los recorridos de las líneas de frecuencia
+cuando TITSA los cambia, y esa noche fue la primera vez (la 012, la 121, la 275, la 354, la 385, la 416, la 904 y la
+914). Con ellos cambiaron cifras de la red que estaban escritas a mano en `README.md`, en `AUDITORIA-FINAL.md` y en la
+propia prueba, y que nadie ponía al día: el catálogo pasó de 2.516 a 2.517 marquesinas (la 5278 «Rector Benito», de la
+385), las referencias de parada de los recorridos de 6.506 a 6.512 y los puntos del trazado de 27.940 a 27.931. Con el
+GTFS de TITSA del 17 de diciembre, que ya no trae la 7400 y la 7433 «Mirador de la Centinela» ni la 7401 «Roque de
+Jama» (el 16, de la 416; comprobado en los dos GTFS: el 16, 159, 157 y 2 viajes paran en ellas; el 17 no están ni en
+`stops.txt`), las marquesinas sin ninguna línea pasaron de 8 a 11, y la prueba dejaba 8. `tools/auditar_readme.js`,
+por lo mismo, también en rojo: seis cifras del README. Jérôme: «A pero verifica que el robot sea correcto».
+
+**Lo que entra.** Dos commits. El primero, la herramienta y el robot. `tools/cifras_red.js`, nueva: cuenta en
+`datos/titsa.js` (con `tools/cargar.js`, como la auditoría) las líneas, las marquesinas, las referencias de parada,
+los puntos del trazado (de `via` y de `viaVuelta`, con sus líneas y sus tramos), las líneas con más de dos paradas
+terminales y las marquesinas sin ninguna línea, y las coteja con lo que dicen diez sitios de la documentación (cinco
+frases del README y cinco de `AUDITORIA-FINAL.md`, la de las terminales con su verbo); con `--escribir` las pone al
+día cambiando solo esos dígitos, y no escribe nada si alguno de esos sitios no está una sola vez o si las líneas no
+cuadran (eso no lo cambia el robot: se mira en una nota). `tools/robot_recorridos.py`: con todas sus comprobaciones en
+orden, pone al día esas cifras en el mismo commit que los recorridos; si no puede, es un fallo como los demás: deja
+los datos y la documentación como estaban y lo dice en la incidencia. `.github/workflows/horarios-titsa.yml`: sube
+también `README.md` y `AUDITORIA-FINAL.md`, los deja como estaban si el robot se cae y, antes de subir, comprueba otra
+vez las cifras. `tools/auditar_datos.js`, sin números fijos: las marquesinas y las referencias de parada se cotejan
+con el resumen de arriba de este fichero, y las marquesinas sin línea, con su fila nueva de «Integridad de datos»; lo
+que no puede ser (una marquesina sin línea en el recorrido de una) sigue igual. Y `tools/auditar.sh`, con
+`cifras_red.js` y con las pruebas del robot de los recorridos, que no estaban en la auditoría. El segundo, las cifras
+de hoy, puestas por la herramienta (`node tools/cifras_red.js --escribir`): solo once cifras, sus dígitos.
+
+**Puesto y comprobado aquí.** `tools/robot_recorridos.py --probar`, 30 controles (dos nuevos: las cifras se ponen al
+día con los recorridos; y si su paso escribe una y se cae, o si falta, todo como estaba, la documentación también,
+letra por letra); sin el paso de las cifras, 4 en rojo, y sin dejar la documentación como estaba, 1.
+`tools/cifras_red.js --probar`, 13: en su sitio y con punto de miles, «1 línea marca» con una sola, solo cambian los
+dígitos y la historia no, y no escribe nada con un sitio que falta, que está dos veces o con otras líneas. Con las
+cifras de hoy, `tools/auditar_datos.js`, `tools/auditar_readme.js` y `cifras_red.js --comprobar`, en verde; y
+`tools/verificar_red.js` y las pruebas de `gtfs_horarios.py`, `gtfs_recorridos.py` y `vigia_titsa.py`, también.
+
+**El robot, comprobado aparte.** Con el GTFS de TITSA del 17 de diciembre (sha256 9f9c1e77…, 16.769.306 bytes, bajado
+aquí: el mismo que el del robot) y un programa propio que no usa las herramientas del repositorio: de las 104 líneas
+de frecuencia con recorrido del GTFS, 171 sentidos descritos en sus comentarios. 162 son exactamente el patrón de
+paradas que más viajes-día hace en ese sentido; 6 son las paradas por las que pasa al menos la mitad de sus viajes, en
+el orden de su patrón mayor, más las que pone el juez, la regla de la nota 128; y los 3 que no casan con esa cuenta
+casan con la regla escrita: la 121 tiene dos patrones empatados a 27 viajes-día y el recorrido es el que pasa por la
+2245, que hacen más de la mitad; la 381 hacia el Puerto pasa por la estación (5090) porque la 4907 «Melchor Luz
+Pabellón», a 68 m, cuenta como ella (la regla de los 120 m de la nota 127); y en la 380 el programa propio reparte los
+viajes entre los dos sentidos de otra manera que el robot. Las 1.748 paradas de esos recorridos están en el GTFS, y
+ningún viaje de esas líneas para en una que no esté en el catálogo. Cuatro comentarios dicen una cifra de más o de
+menos (una parada que sale dos veces, la del juez, el reparto de los sentidos): son comentarios del código, la app no
+los lee. Y, aparte, cuatro marquesinas del catálogo (2357 «Cruz del Señor», 8018 «Jardín», 8431 «Jardín Botánico» y
+8433 «La Caleta») tienen su coordenada a entre 25 y 155 m de la que da hoy TITSA: son así desde el 9 de octubre de
+2026, no las ha tocado el robot; se dice, no se cambia aquí.
+
+**La auditoría entera**: la del apartado anterior, sobre `8fff0c3`, que lleva los dos commits de este: 12 en verde, 0
+en rojo. En ella, `tools/auditar_datos.js` (primer tramo) y `tools/auditar_readme.js` (tercero) salen en verde, y
+corren los tres controles nuevos de `tools/auditar.sh`: `cifras_red.js --probar` y `--comprobar` en el primero y
+`robot_recorridos.py --probar` en el último.
+
 ## La política de privacidad · lo que decía y lo que la app hace
 
 Decía dos cosas que no eran ciertas, en los diez idiomas:
