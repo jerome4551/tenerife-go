@@ -1249,6 +1249,11 @@ async function octavoBloque(b) {
    fuera, la tarjeta no sale, que es lo que tiene que pasar. */
 async function abrirApp(b, ancho, alto, puerto, sw, opc, init) {
   const ctx = await b.newContext(Object.assign({ viewport: { width: ancho, height: alto }, serviceWorkers: sw ? 'allow' : 'block' }, opc || {}));
+  /* Sin «Compartir» del sistema (navigator.share y navigator.canShare), como en el Chromium sin cabeza de Linux, que
+     no lo tiene: de ahi parte la prueba de las capturas («sin hoja de compartir, se descarga con su nombre»). El
+     Chrome sin cabeza del Mac si lo tiene, y su hoja no contesta nunca: la prueba se quedaba colgada (18 de diciembre
+     de 2026; Jerome: «Si hazlo»). Solo en la prueba: la app no cambia. En Linux no cambia nada. */
+  await ctx.addInitScript(() => { try { delete Navigator.prototype.share; delete Navigator.prototype.canShare; } catch (e) {} });
   const p = await ctx.newPage();
   const err = [];
   p.on('pageerror', e => err.push(e.message));
@@ -2122,7 +2127,7 @@ async function quejas(b) {
   });
   await p.waitForTimeout(600);
   ok(cap.png && cap.type === 'image/png' && cap.size > 20000, 'captura de la carta: un PNG de verdad (' + Math.round(cap.size / 1024) + ' kB)', JSON.stringify(cap));
-  ok(descargas.some(n => /^tenerife-go-cielo-2026-12-13\.png$/.test(n)), 'sin hoja de compartir (navigator.share ' + cap.share + '), se descarga con su nombre: ' + descargas.join(', '));
+  ok(cap.share === 'undefined' && descargas.some(n => /^tenerife-go-cielo-2026-12-13\.png$/.test(n)), 'sin hoja de compartir (navigator.share ' + cap.share + '), se descarga con su nombre: ' + descargas.join(', '));
   const capN = await p.evaluate(async () => { const c = TG_CIELO.imagenNoche('2026-12-13'); return { w: c.width, h: c.height }; });
   ok(capN.w === 1080 && capN.h === 1350, 'la imagen del indice para compartir mide 1080 × 1350', JSON.stringify(capN));
   /* la vista: guia, precision de iOS, comprobacion con la brujula 10 grados desviada, captura con la camara */
