@@ -1594,7 +1594,16 @@ async function ejemplo(pg, mas) {
     await p22.waitForFunction(() => TG_CUERPO.tresD().motor.estado.asp.pelo === 'trenzas', null, { timeout: 20000 }).catch(() => {});
     await p22.waitForTimeout(300);
     const as2 = await t3(), nuevos = pedidas.slice(antes).filter(u => /pelo-trenzas/.test(u));
-    prueba('las trenzas: se piden sus dos ficheros (el común y el de la variante a1) y después se ponen', as2.asp.pelo === 'trenzas' && nuevos.length === 2 && nuevos.some(u => /pelo-trenzas\.[0-9a-f]{8}\.bin$/.test(u)) && nuevos.some(u => /pelo-trenzas-a1\./.test(u)), JSON.stringify(nuevos));
+    /* (18 de diciembre de 2026) Al entrar en «Aspecto», la app baja en segundo plano, uno tras otro, todos los ficheros
+       del personaje (cargador.todo, a proposito: cambiar de peinado es entonces al instante). En una maquina lenta las
+       trenzas se piden al tocarlas; en una rapida (el Mac) ya han llegado antes del toque, y antes esto salia en rojo
+       con «[]» aunque el personaje se las ponia. Los dos caminos son buenos y se mira lo mismo en los dos: los dos
+       ficheros (el común y el de la variante a1), pedidos UNA sola vez cada uno, y el personaje con las trenzas. Si
+       se piden al tocar, como antes: solo esos dos. Y se dice por cual de los dos caminos llegaron. */
+    const comun = pedidas.filter(u => /pelo-trenzas\.[0-9a-f]{8}\.bin$/.test(u)), a1 = pedidas.filter(u => /pelo-trenzas-a1\.[0-9a-f]{8}\.bin$/.test(u));
+    const alTocar = nuevos.length > 0;
+    prueba('las trenzas: sus dos ficheros (el común y el de la variante a1), pedidos una sola vez cada uno (' + (alTocar ? 'al tocar' : 'antes del toque, con la carga de fondo de «Aspecto»') + '), y después se ponen',
+      as2.asp.pelo === 'trenzas' && comun.length === 1 && a1.length === 1 && (!alTocar || (nuevos.length === 2 && nuevos.includes(comun[0]) && nuevos.includes(a1[0]))), JSON.stringify({ nuevos, comun, a1 }));
     await p22.evaluate(() => { document.getElementById('tgc-pelo-rizado').click(); document.getElementById('tgc-calzado-botas').click(); });
     await p22.waitForFunction(() => TG_CUERPO.tresD().motor.estado.asp.pelo === 'afro', null, { timeout: 20000 }).catch(() => {});
     await p22.waitForTimeout(200);
@@ -2304,7 +2313,13 @@ async function ejemplo(pg, mas) {
     const esperarPostal = (p) => p.waitForFunction(() => { const im = document.querySelector('#tgc-fiesta img.tgc-postal-img'); return !document.getElementById('tgc-fiesta').hidden && im && im.complete && im.naturalWidth > 0; }, null, { timeout: 20000 });
     const claro = c => c.every(v => v > 200), oscuro = c => c.every(v => v < 80);
 
-    const c25 = await contexto(b, { fiesta: true, blob: true, contexto: { acceptDownloads: true } }), p25 = await c25.newPage(), e25 = []; vigilar(p25, e25);
+    const c25 = await contexto(b, { fiesta: true, blob: true, contexto: { acceptDownloads: true } });
+    /* Sin «Compartir» del sistema (navigator.share y navigator.canShare), como en el Chromium sin cabeza de Linux, que no lo
+       tiene: asi cualquier maquina prueba «Guardar la imagen» y la descarga (18 de diciembre de 2026). El Chrome sin cabeza
+       del Mac si lo tiene y su hoja no contesta nunca: la prueba no veia la descarga. El camino del iPhone, con
+       «Compartir», se prueba mas abajo con uno de prueba. Solo en la prueba: la app no cambia. */
+    await c25.addInitScript(() => { try { delete Navigator.prototype.share; delete Navigator.prototype.canShare; } catch (e) {} });
+    const p25 = await c25.newPage(), e25 = []; vigilar(p25, e25);
     await abrirApp(p25); await abrirPerfilCuerpo(p25); await suCuerpo(p25);
     await vacio(p25); await p25.waitForTimeout(200);
     const v25 = await leer25(p25);
@@ -2405,6 +2420,32 @@ async function ejemplo(pg, mas) {
     await p25.click('#tgc-fiesta-botones button:last-child'); await p25.waitForTimeout(500);
     const pc = await leer25(p25);
     prueba('«Cerrar» cierra la tarjeta de la postal: nada inerte y el foco de vuelta en «Crear mi postal»', !pc.fiesta && !pc.inerte && pc.foco === '#tgc-postal-btn', JSON.stringify([pc.fiesta, pc.inerte, pc.foco]));
+    /* con «Compartir» del sistema (18 de diciembre de 2026): el iPhone lo tiene (Web Share con ficheros) y el Chromium de
+       Linux de las pruebas no, asi que ese camino no lo probaba nadie. Se pone uno de prueba que apunta lo que recibe y
+       contesta como el del sistema: compartido, cancelado (AbortError: no se descarga nada) o con otro error (entonces
+       se descarga). El boton dice «Compartir», manda un fichero, la postal (PNG, de mas de 100 kB) con su nombre y el
+       lema, y la tarjeta sigue abierta. */
+    await p25.evaluate(() => {
+      window.__comp = []; window.__compResp = 'bien';
+      Object.defineProperty(navigator, 'canShare', { configurable: true, value: d => !!(d && Array.isArray(d.files) && d.files.length && d.files.every(f => f instanceof File)) });
+      Object.defineProperty(navigator, 'share', { configurable: true, value: d => {
+        const f = d.files[0]; window.__comp.push({ n: d.files.length, nombre: f.name, tipo: f.type, bytes: f.size, titulo: d.title });
+        return window.__compResp === 'bien' ? Promise.resolve() : Promise.reject(new DOMException('prueba', window.__compResp)); } });
+    });
+    const lema25 = await p25.evaluate(() => UI_TX.cuerpoPostalLema.es), comp25 = [];
+    for (const resp of ['bien', 'AbortError', 'NotAllowedError']) {
+      await p25.evaluate(r => { window.__compResp = r; }, resp);
+      await p25.click('#tgc-postal-btn'); await esperarPostal(p25); await p25.waitForTimeout(300);
+      const ps = await postal25(p25);
+      const [d] = await Promise.all([p25.waitForEvent('download', { timeout: resp === 'NotAllowedError' ? 15000 : 2500 }).catch(() => null), p25.click('#tgc-fiesta-botones button:first-child')]);
+      await p25.waitForTimeout(300);
+      comp25.push({ resp, botones: ps && ps.botones, share: ps && ps.share, comp: await p25.evaluate(() => window.__comp.slice(-1)[0] || null), descarga: d && d.suggestedFilename(), fiesta: (await leer25(p25)).fiesta, n: await p25.evaluate(() => window.__comp.length) });
+      await p25.click('#tgc-fiesta-botones button:last-child'); await p25.waitForTimeout(400);
+    }
+    prueba('con «Compartir» del sistema (el del iPhone; aquí, uno de prueba): el botón dice «Compartir» y manda un fichero, tenerife-go-mi-semana.png (image/png, más de 100 kB), con el lema de la postal; compartida o cancelada, no se descarga nada; con otro error, se descarga; y la tarjeta sigue abierta',
+      comp25.length === 3 && comp25.every((x, i) => x.share && x.botones && x.botones[0] === 'Compartir' && x.fiesta && x.n === i + 1 && x.comp && x.comp.n === 1 && x.comp.nombre === 'tenerife-go-mi-semana.png' && x.comp.tipo === 'image/png' && x.comp.bytes > 100000 && x.comp.titulo === lema25)
+      && comp25[0].descarga === null && comp25[1].descarga === null && comp25[2].descarga === 'tenerife-go-mi-semana.png', JSON.stringify(comp25));
+    await p25.evaluate(() => { delete navigator.share; delete navigator.canShare; });
     /* de noche: la vista previa se vuelve a pintar y la postal lleva la banda oscura */
     await p25.click('#tgc-tema'); await p25.waitForTimeout(500);
     const pn0 = await leer25(p25);

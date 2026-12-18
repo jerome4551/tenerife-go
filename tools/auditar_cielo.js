@@ -2128,6 +2128,29 @@ async function quejas(b) {
   await p.waitForTimeout(600);
   ok(cap.png && cap.type === 'image/png' && cap.size > 20000, 'captura de la carta: un PNG de verdad (' + Math.round(cap.size / 1024) + ' kB)', JSON.stringify(cap));
   ok(cap.share === 'undefined' && descargas.some(n => /^tenerife-go-cielo-2026-12-13\.png$/.test(n)), 'sin hoja de compartir (navigator.share ' + cap.share + '), se descarga con su nombre: ' + descargas.join(', '));
+  /* con «Compartir» del sistema (18 de diciembre de 2026): el iPhone lo tiene y el Chromium de Linux no, asi que ese camino
+     no lo probaba nadie. Uno de prueba, que apunta lo que recibe y contesta como el del sistema: compartido, cancelado
+     (AbortError: no se descarga) o con otro error (entonces se descarga). Despues se quita otra vez. */
+  const nDesc = descargas.length;
+  const comp = await p.evaluate(async () => {
+    const r = [];
+    Object.defineProperty(navigator, 'canShare', { configurable: true, value: d => !!(d && Array.isArray(d.files) && d.files.length && d.files.every(f => f instanceof File)) });
+    for (const resp of ['bien', 'AbortError', 'NotAllowedError']) {
+      let rec = null;
+      Object.defineProperty(navigator, 'share', { configurable: true, value: d => { const f = d.files[0]; rec = { n: d.files.length, nombre: f.name, tipo: f.type, bytes: f.size };
+        return resp === 'bien' ? Promise.resolve() : Promise.reject(new DOMException('prueba', resp)); } });
+      const b = await TG_CIELO.capturarMapa();
+      await new Promise(ok => setTimeout(ok, 600));
+      r.push({ resp, png: !!(b && b.type === 'image/png'), rec });
+    }
+    delete navigator.share; delete navigator.canShare;
+    return { r, share: typeof navigator.share };
+  });
+  await p.waitForTimeout(600);
+  const descNuevas = descargas.slice(nDesc);
+  ok(comp.r.length === 3 && comp.r.every(x => x.png && x.rec && x.rec.n === 1 && x.rec.nombre === 'tenerife-go-cielo-2026-12-13.png' && x.rec.tipo === 'image/png' && x.rec.bytes > 20000)
+     && descNuevas.length === 1 && descNuevas[0] === 'tenerife-go-cielo-2026-12-13.png' && comp.share === 'undefined',
+     'con «Compartir» del sistema (el del iPhone; aqui, uno de prueba): la captura va en un fichero con su nombre; compartida o cancelada, no se descarga; con otro error, se descarga una vez', JSON.stringify({ comp, descNuevas }));
   const capN = await p.evaluate(async () => { const c = TG_CIELO.imagenNoche('2026-12-13'); return { w: c.width, h: c.height }; });
   ok(capN.w === 1080 && capN.h === 1350, 'la imagen del indice para compartir mide 1080 × 1350', JSON.stringify(capN));
   /* la vista: guia, precision de iOS, comprobacion con la brujula 10 grados desviada, captura con la camara */

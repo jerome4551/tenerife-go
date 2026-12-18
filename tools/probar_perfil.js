@@ -388,15 +388,23 @@ async function selector(b) {
   const c2 = await contexto(b, { viewport: { width: 360, height: 800 } }), p2 = await c2.newPage(), e2 = errores(p2);
   await abrirApp(p2, 'es');
   await abrirPerfilYa(p2);
+  /* cada palabra, medida en la pagina (18 de diciembre de 2026): un trozo de texto sin saltos, invisible, dentro del
+     mismo elemento (la misma letra, el mismo tamaño, las mayusculas y el interletrado que tenga), contra el ancho de
+     verdad de su caja, con decimales. Antes se media con un lienzo (canvas) contra clientWidth, que redondea: en el
+     Mac, «Слънце» medía 42,69 px en el lienzo y 42,22 en la pagina, lo mismo que su caja (42,22, que clientWidth
+     da como 42): medio pixel entre dos formas de medir, no una palabra cortada. Asi se mide lo que se pinta. */
   const MIDE = sel => p2.evaluate(sel => {
-    const cv = document.createElement('canvas').getContext('2d'), out = [];
+    const out = [];
     document.querySelectorAll(sel).forEach(e => {
-      const cs = getComputedStyle(e); cv.font = cs.fontWeight + ' ' + cs.fontSize + ' ' + cs.fontFamily;
-      const ancho = e.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
-      e.textContent.trim().split(/\s+/).flatMap(w => w.split(/(?<=-)/)).forEach(w => {
-        const m = /[　-鿿]/.test(w) ? 0 : cv.measureText(w).width;
-        if (m > ancho + 0.5) out.push(w + ' ' + m.toFixed(0) + '>' + ancho.toFixed(0));
+      const cs = getComputedStyle(e), palabras = e.textContent.trim().split(/\s+/).flatMap(w => w.split(/(?<=-)/));
+      const ancho = e.getBoundingClientRect().width - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight) - parseFloat(cs.borderLeftWidth) - parseFloat(cs.borderRightWidth);
+      const sp = document.createElement('span'); sp.style.cssText = 'position:absolute;left:0;top:0;visibility:hidden;white-space:nowrap'; e.appendChild(sp);
+      palabras.forEach(w => {
+        if (/[　-鿿]/.test(w)) return;
+        sp.textContent = w; const m = sp.getBoundingClientRect().width;
+        if (m > ancho + 0.5) out.push(w + ' ' + m.toFixed(1) + '>' + ancho.toFixed(1));
       });
+      sp.remove();
       if (e.classList.contains('name') && e.closest('.tgp-av')) {
         const r = document.createRange(); r.selectNodeContents(e);
         const filas = new Set([...r.getClientRects()].map(x => Math.round(x.top)));
@@ -1137,7 +1145,7 @@ async function pantalla(b) {
     await abrirPerfilYa(p2);
     /* con «Todos los paises» abierto: sus 47 nombres, en cada idioma, tambien se miran */
     await p2.click('#tgp-paises-btn'); await p2.waitForTimeout(200);
-    let es = null; const partidas = [], fuera = [], vacios = [], castellano = [], casillas = [], fecha = [];
+    let es = null; const partidas = [], conGuion = [], fuera = [], vacios = [], castellano = [], casillas = [], fecha = [];
     for (const L of LENG) {
       await p2.evaluate(l => setLang(l), L); await p2.waitForTimeout(450);
       /* las tres pestañas (31 de octubre de 2026): lo que no se ve no se mide, asi que se
@@ -1145,7 +1153,7 @@ async function pantalla(b) {
       for (const P of ['viaje', 'cuerpo', 'cuenta']) {
       await p2.evaluate(p => TG_PERFIL.pestana(p), P); await p2.waitForTimeout(120);
       const r = await p2.evaluate(([sel, l]) => {
-        const panel = document.getElementById('perfil-panel'), out = { partidas: [], fuera: [], vacios: [], textos: [] };
+        const panel = document.getElementById('perfil-panel'), out = { partidas: [], conGuion: [], fuera: [], vacios: [], textos: [] };
         /* una palabra de un rotulo que acaba en dos lineas. Cortar en el guion de un
            compuesto es correcto («Teneriffa-/Legende»): se mira cada trozo entre
            espacios y guiones; lo que no puede pasar es un corte sin guion. En chino
@@ -1158,7 +1166,19 @@ async function pantalla(b) {
             while ((m = re.exec(n.data))) {
               const rg = document.createRange(); rg.setStart(n, m.index); rg.setEnd(n, m.index + m[0].length);
               const tops = new Set([...rg.getClientRects()].filter(q => q.width > 0).map(q => Math.round(q.top)));
-              if (tops.size > 1) out.partidas.push(m[0]);
+              if (tops.size > 1) {
+                /* (18 de diciembre de 2026) ¿la partio el navegador con su guion automatico (hyphens: auto)? El Chrome
+                   del Mac, Safari y Android traen diccionarios para partir palabras y pintan el guion al final de la
+                   linea («insu-» / «lei», en rumano); el Chromium de Linux de las pruebas no los trae y no parte. Ese
+                   guion no esta en el texto, asi que se mira de otra forma: con el guion automatico apagado un momento
+                   en el elemento. Si asi la palabra ya no se parte, el corte era del guion automatico, que se ve, y vale
+                   (y se dice); si se sigue partiendo, es un corte sin guion, el que no puede pasar. */
+                const pe = n.parentElement, antes = pe.style.cssText;
+                pe.style.setProperty('hyphens', 'manual'); pe.style.setProperty('-webkit-hyphens', 'manual');
+                const tops2 = new Set([...rg.getClientRects()].filter(q => q.width > 0).map(q => Math.round(q.top)));
+                pe.style.cssText = antes;
+                (tops2.size > 1 ? out.partidas : out.conGuion).push(m[0]);
+              }
             }
           }
         });
@@ -1173,7 +1193,7 @@ async function pantalla(b) {
         while ((t = w2.nextNode())) { const s = t.data.trim(); if (s && t.parentElement && !t.parentElement.closest('[hidden]') && getComputedStyle(t.parentElement).display !== 'none') out.textos.push(s); }
         return out;
       }, [ROTULOS, L]);
-      r.partidas.forEach(x => partidas.push(L + ':' + x)); r.fuera.forEach(x => fuera.push(L + ':' + x)); r.vacios.forEach(x => vacios.push(L + ':' + x));
+      r.partidas.forEach(x => partidas.push(L + ':' + x)); r.conGuion.forEach(x => conGuion.push(L + ':' + x)); r.fuera.forEach(x => fuera.push(L + ':' + x)); r.vacios.forEach(x => vacios.push(L + ':' + x));
       if (L === 'es') { es = es || new Set(); r.textos.forEach(x => es.add(x)); }
       else r.textos.forEach(x => { if (es.has(x) && /[áéíóúñ¿¡]/i.test(x)) castellano.push(L + ':' + x); });
       /* «Sus datos» y la fecha de «Su evolución» (3 de noviembre de 2026, con dos capturas del
@@ -1213,7 +1233,8 @@ async function pantalla(b) {
       }
       await p2.evaluate(() => TG_PERFIL.pestana('viaje'));
     }
-    ok(!partidas.length, 'p5 a ' + ancho + ' px, en los once idiomas: ningun rotulo con una palabra partida en dos lineas (sin guion)', [...new Set(partidas)].slice(0, 12));
+    ok(!partidas.length, 'p5 a ' + ancho + ' px, en los once idiomas: ningun rotulo con una palabra partida en dos lineas (sin guion)'
+      + (conGuion.length ? '; partidas con el guion automatico del navegador, que se ve: ' + [...new Set(conGuion)].join(', ') : ''), [...new Set(partidas)].slice(0, 12));
     ok(!fuera.length, 'p6 a ' + ancho + ' px: nada se sale de la pantalla', [...new Set(fuera)].slice(0, 12));
     ok(!vacios.length, 'p7 a ' + ancho + ' px: ningun texto vacio', vacios.slice(0, 12));
     ok(!castellano.length, 'p8 a ' + ancho + ' px: nada en castellano fuera del castellano', [...new Set(castellano)].slice(0, 12));
@@ -1240,13 +1261,15 @@ const JS_ORO = () => {
     textos.push(t);
   }
   raiz.querySelectorAll('[aria-label], [placeholder]').forEach(e => ['aria-label', 'placeholder'].forEach(a => { const v = e.getAttribute(a); if (v) textos.push('@' + a + ':' + v); }));
-  const cv = document.createElement('canvas').getContext('2d');
+  /* cada palabra, medida en la pagina y no con un lienzo (18 de diciembre de 2026; lo mismo que en el 36b): el trozo de
+     texto sin saltos lleva la letra, las mayusculas y el interletrado del elemento, y se compara con su caja de verdad */
   raiz.querySelectorAll('.tgp-tile .k, .tgp-av .name, .tgp-oro-hoy, .tgp-oro-fecha, .tgp-stamp .nm, .tgp-stamp .th, .tgp-set span, .tgp-chip span, .tgp-btn, .tgp-seg button, .tgp-ranges button, label, .tgp-imc .cat, .tgp-nube .lbl, .tgp-nube .sub, .tgp-lock-why, .tgp-lock-note, .tgp-confirm p').forEach(e => {
     if (!e.offsetParent) return;
-    const cs = getComputedStyle(e); cv.font = cs.fontWeight + ' ' + cs.fontSize + ' ' + cs.fontFamily;
-    const ls = parseFloat(cs.letterSpacing) || 0, ancho = e.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
-    let txt = e.textContent.trim(); if (cs.textTransform === 'uppercase') txt = txt.toUpperCase();
-    txt.split(/\s+/).flatMap(x => x.split(/(?<=-)/)).filter(x => !/[　-鿿]/.test(x)).forEach(x => { const m = cv.measureText(x).width + ls * x.length; if (m > ancho + 0.5) cortes.push(e.className + ' «' + x + '» ' + m.toFixed(0) + '>' + ancho.toFixed(0)); });
+    const cs = getComputedStyle(e), palabras = e.textContent.trim().split(/\s+/).flatMap(x => x.split(/(?<=-)/)).filter(x => !/[　-鿿]/.test(x));
+    const ancho = e.getBoundingClientRect().width - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight) - parseFloat(cs.borderLeftWidth) - parseFloat(cs.borderRightWidth);
+    const sp = document.createElement('span'); sp.style.cssText = 'position:absolute;left:0;top:0;visibility:hidden;white-space:nowrap'; e.appendChild(sp);
+    palabras.forEach(x => { sp.textContent = x; const m = sp.getBoundingClientRect().width; if (m > ancho + 0.5) cortes.push(e.className + ' «' + x + '» ' + m.toFixed(1) + '>' + ancho.toFixed(1)); });
+    sp.remove();
   });
   raiz.querySelectorAll('*').forEach(e => {
     if (e.closest('.tgp-strip') || e.closest('.tgp-sets') || e.closest('.tgp-log') || e.tagName === 'svg' || e.closest('svg')) return;
