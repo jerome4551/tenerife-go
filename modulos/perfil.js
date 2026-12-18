@@ -1201,7 +1201,48 @@
     $('tgp-lock-note').textContent = nota;
     $('tgp-lock-why').hidden = !porque;
     var on = box.querySelector('.is-on'); if (on && animar) on.scrollIntoView({ block: 'nearest', inline: 'center', behavior: reducido ? 'auto' : 'smooth' });
+    ajustarNombres();
   }
+  /* Los nombres de la tira, en dos lineas como mucho (18 de diciembre de 2026). La misma letra pinta unas decimas mas
+     ancha en Apple que en el Linux de las pruebas: «Ден на Канарските острови» y «Празник на средата на есента» iban en
+     tres lineas en el Mac (y en un iPhone) y en dos en la nube. Al nombre que pase de dos lineas se le baja la letra,
+     medio pixel cada vez, hasta que quepa en dos, y nunca por debajo de 10 px: sigue entero, sin cortar ni esconder
+     nada, y los demas no cambian. Se mide al pintar la tira, cuando cambia de tamaño (al abrirse, al girar el movil) y
+     cuando llega una letra (la del cirilico se baja la primera vez que hace falta). */
+  function lineasDe(e) {
+    var r = document.createRange(), t = {}; r.selectNodeContents(e);
+    Array.prototype.forEach.call(r.getClientRects(), function (q) { if (q.width > 0) t[Math.round(q.top)] = 1; });
+    return Object.keys(t).length;
+  }
+  function ajustarNombres() {
+    var box = $('tgp-strip'); if (!box || !box.getClientRects().length) return;
+    Array.prototype.forEach.call(box.querySelectorAll('.tgp-av .name'), function (e) {
+      e.style.fontSize = '';
+      var tam = parseFloat(getComputedStyle(e).fontSize);
+      while (lineasDe(e) > 2 && tam - 0.5 >= 10) { tam -= 0.5; e.style.fontSize = tam + 'px'; }
+    });
+  }
+  /* Lo mismo con los nombres de las pestañas (18 de diciembre de 2026): cada palabra, entera en su pestaña. Con la letra
+     del cirilico de la app, «Пътуване» cabe a 320 px con la letra del movil a 1,3, pero con 2 px de margen; con la de
+     Apple se partia a mitad de palabra («Пътуван» / «е»). A la pestaña cuya palabra mas larga no quepa se le baja la
+     letra, medio pixel cada vez, hasta que quepa, nunca por debajo de 10 px. El chino se puede partir entre dos
+     caracteres cualesquiera: no se toca. */
+  function ajustarPestanas() {
+    var barra = $('tgp-tabs'); if (!barra || !barra.getClientRects().length) return;
+    Array.prototype.forEach.call(barra.querySelectorAll('.tgp-tab .txt'), function (e) {
+      e.style.fontSize = '';
+      var palabras = e.textContent.trim().split(/\s+/).filter(function (w) { return w && !/[\u3000-\u9fff\uf900-\ufaff]/.test(w); });
+      if (!palabras.length) return;
+      var t = e.parentElement, cs = getComputedStyle(t), sitio = t.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+      var sp = document.createElement('span'); sp.style.cssText = 'position:absolute;left:0;top:0;visibility:hidden;white-space:nowrap'; e.appendChild(sp);
+      var larga = function () { return Math.max.apply(null, palabras.map(function (w) { sp.textContent = w; return sp.getBoundingClientRect().width; })); };
+      var tam = parseFloat(getComputedStyle(e).fontSize);
+      while (larga() > sitio + 0.01 && tam - 0.5 >= 10) { tam -= 0.5; e.style.fontSize = tam + 'px'; }
+      sp.remove();
+    });
+  }
+  var ajustePendiente = false;
+  function ajustarLuego() { if (ajustePendiente) return; ajustePendiente = true; requestAnimationFrame(function () { ajustePendiente = false; ajustarNombres(); ajustarPestanas(); }); }
   var ORO_CONFETI = ['#F4CD52', '#FFF6C9', '#D4A020', '#FFFFFF'];
   function elegirAvatar(id) {
     var a = AV.porId(id); if (!a || !avatarLibre(a)) return;
@@ -1659,6 +1700,7 @@
       b.tabIndex = on ? 0 : -1;
       $('tgp-p-' + p).hidden = !on;
     });
+    ajustarPestanas();
     medirCabecera();
   }
   /* La barra se pega justo debajo de la cabecera, mida lo que mida: en una linea son 56 px,
@@ -1762,6 +1804,12 @@
     /* la cabecera: su alto es donde se pega la barra de pestañas (--tgp-cab) */
     if (typeof window.ResizeObserver === 'function') { try { var ro = new ResizeObserver(medirCabecera); ro.observe(panel.querySelector('.tgp-top')); } catch (e) {} }
     window.addEventListener('resize', medirCabecera);
+    /* los nombres de la tira, en dos lineas (ajustarNombres), y los de las pestañas, enteros (ajustarPestanas): en el
+       fotograma siguiente, no dentro del aviso del ResizeObserver, que cambiar el tamaño ahi mismo es un error de
+       «ResizeObserver loop» */
+    if (typeof window.ResizeObserver === 'function') { try { var ro2 = new ResizeObserver(ajustarLuego); ro2.observe($('tgp-strip')); ro2.observe($('tgp-tabs')); } catch (e) {} }
+    window.addEventListener('resize', ajustarLuego);
+    if (document.fonts && document.fonts.addEventListener) document.fonts.addEventListener('loadingdone', ajustarLuego);
     panel.addEventListener('scroll', alDesplazar, { passive: true });
     /* «Abrir» de la tarjeta «Su cuerpo»: la pantalla, encima del perfil (cuerpoAbrir) */
     $('tgp-cuerpo-abrir').addEventListener('click', cuerpoAbrir);
