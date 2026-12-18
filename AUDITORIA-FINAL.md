@@ -15157,6 +15157,33 @@ en rojo. En ella, `tools/auditar_datos.js` (primer tramo) y `tools/auditar_readm
 corren los tres controles nuevos de `tools/auditar.sh`: `cifras_red.js --probar` y `--comprobar` en el primero y
 `robot_recorridos.py --probar` en el último.
 
+## La prueba del cielo, sin «Compartir» del sistema en su navegador: así corre también en el Mac (18 de diciembre)
+
+**De dónde sale.** En el Mac de Jérôme la auditoría entera va más deprisa que en la nube (el segundo tramo, 26
+segundos en vez de 78), pero se quedaba colgada en `tools/auditar_cielo.js`. La causa: el Chrome sin cabeza del Mac
+tiene «Compartir» del sistema (`navigator.share` y `navigator.canShare`), y su hoja no contesta nunca. La prueba de
+las capturas («sin hoja de compartir, se descarga con su nombre») parte de que no está, como en el Chromium sin cabeza
+de Linux, y se quedaba esperando. Jérôme: «Si hazlo».
+
+**Lo que entra.** Un commit, solo en la prueba; la app no cambia. En `abrirApp`, antes de abrir la página, se quitan
+`navigator.share` y `navigator.canShare` del navegador de la prueba. Y la comprobación de las capturas pide además que
+`navigator.share` no esté: más estricta, no más blanda.
+
+**Probado, con y sin el cambio.** El mismo fichero en los dos sitios (huella `150dfb88…`). En el Mac, sin el cambio
+(`4598f86`), la prueba se queda parada en el paso de las capturas, justo después de «Ver su recorrido», desde las
+09:33 UTC hasta que se corta a los 20 minutos; con el cambio, 333 controles en verde en unos 6 minutos. En la nube,
+sin y con el cambio, 333 controles en verde las dos veces, los mismos y en el mismo orden, y en los dos
+«navigator.share undefined»: allí no cambia nada.
+
+**La auditoría entera**, sobre `083b3e7`, en la nube y por tramos: la app montada y los 11 tramos en verde, de 09:43 a
+14:39 UTC, con la prueba del cielo dentro (tramo 10, en verde a las 12:16).
+
+**Encima de `main`** (`132129f`, siete commits más de los robots: los avisos de AEMET, las alertas, los satélites y
+los terremotos), con el cambio (`f2e9570`): en verde los controles que leen lo de los robots y los de la app.
+Terremotos, semáforo de INVOLCAN, alertas y vigía del panel SOS; `probar_avisos_aemet.py`, 32 de 32, y el panel de los
+avisos, 200 de 200; las gasolineras; `auditar_emergencias.js`, 42, y `probar_emergencias.js`, 305; `app_preparar.js
+--comprobar`; `probar_app.js`; y `auditar_cielo.js`, 333 de 333. El árbol, sin cambios.
+
 ## La política de privacidad · lo que decía y lo que la app hace
 
 Decía dos cosas que no eran ciertas, en los diez idiomas:
