@@ -7024,8 +7024,12 @@ img.tgc-postal-img { width: 100%; height: auto; border-radius: 14px; display: bl
   position: fixed; left: 0; right: 0; bottom: 0; z-index: 11; margin: 0 auto; width: 100%; max-width: 560px; max-height: 80vh; max-height: 80svh; overflow: auto; overscroll-behavior: contain;
   border-radius: 26px 26px 0 0; background: var(--hoja); color: var(--tinta);
   padding: 10px max(18px, env(safe-area-inset-right, 0px)) calc(20px + env(safe-area-inset-bottom, 0px)) max(18px, env(safe-area-inset-left, 0px));
-  display: grid; gap: 14px; box-shadow: 0 -10px 40px rgba(0,0,0,0.25); animation: tgc-sube var(--t-slow) var(--ease-emph);
+  display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; box-shadow: 0 -10px 40px rgba(0,0,0,0.25); animation: tgc-sube var(--t-slow) var(--ease-emph);
 }
+/* (18 de diciembre de 2026) La columna de la hoja, como mucho la hoja (minmax(0, 1fr)): con la de por defecto, un boton
+   que no cabia la ensanchaba, y en un iPhone de 320 px, en bulgaro, «Записване на движение» medía 329 px y su X de cerrar
+   quedaba 9 px fuera de la pantalla. Y los botones de las filas de opciones (.tgc-seg) parten linea si no caben en
+   la fila entera (abajo). */
 @keyframes tgc-sube { from { transform: translateY(28px); opacity: .4; } to { transform: none; opacity: 1; } }
 .tgc-asa { justify-self: center; width: 44px; height: 5px; border-radius: 5px; background: var(--linea); }
 .tgc-hoja-cab { display: flex; align-items: flex-start; gap: 12px; }
@@ -7202,6 +7206,9 @@ img.tgc-postal-img { width: 100%; height: auto; border-radius: 14px; display: bl
   flex: none; min-height: 38px; padding: 0 13px; border-radius: 999px; border: 1.5px solid var(--linea); background: transparent;
   font-size: 13px; white-space: nowrap; transition: border-color var(--t-fast) var(--ease-out), background var(--t-fast) var(--ease-out), color var(--t-fast) var(--ease-out);
 }
+/* Un boton que no cabe en la fila entera («Скуош, бадминтон и тенис на маса», 18 de diciembre de 2026) parte linea
+   dentro de si mismo, en vez de salirse: los que caben siguen en una linea, como siempre. */
+.tgc-seg button { max-width: 100%; white-space: normal; overflow-wrap: anywhere; text-align: start; line-height: 1.25; padding-top: 4px; padding-bottom: 4px; }
 .tgc-seg button[aria-pressed="true"] { border-color: var(--tinta); background: var(--tinta); color: var(--fondo); font-weight: 600; }
 .tgc-buscar {
   width: 100%; min-height: 46px; padding: 0 14px 0 40px; border-radius: 14px; border: 1.5px solid var(--linea);
@@ -7346,7 +7353,10 @@ img.tgc-postal-img { width: 100%; height: auto; border-radius: 14px; display: bl
 .tgc-dep-sel select option { background: var(--tarjeta); color: var(--tinta); }
 .tgc-dep-sel select optgroup { background: var(--tarjeta); color: var(--tinta-2); font-style: normal; font-weight: 700; }
 .tgc-dep-sel svg { position: absolute; right: 13px; pointer-events: none; color: var(--tinta-2); }
-.tgc-dep-ficha { display: grid; gap: 12px; min-width: 0; }
+/* Su columna, nunca mas ancha que la tarjeta (18 de diciembre de 2026): con la columna por defecto (auto), la crecia lo
+   que no cabia dentro (una fila de ejercicio con su etiqueta), y en un iPhone de 320 px, en bulgaro, toda la ficha se
+   salia 3 px por la derecha. Y la fila de un ejercicio parte linea: la etiqueta baja debajo del nombre si no cabe. */
+.tgc-dep-ficha { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; min-width: 0; }
 .tgc-dep-cab { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 .tgc-dep-t { font-size: 15px; line-height: 1.5; font-weight: 500; }
 .tgc-cert.c-indirecta { background: transparent; color: var(--tinta); border: 1px dashed var(--tinta-2); }
@@ -7375,7 +7385,7 @@ img.tgc-postal-img { width: 100%; height: auto; border-radius: 14px; display: bl
 .tgc-dep-dosis b { color: var(--oro); font-weight: 600; }
 .tgc-dep-sec > ul.tgc-dep-ej { list-style: none; padding: 0; gap: 6px; }
 .tgc-dep-ej button {
-  width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 48px; padding: 8px 12px;
+  width: 100%; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 10px; min-height: 48px; padding: 8px 12px;
   border-radius: 12px; border: 1px solid var(--linea); background: var(--fondo); text-align: start; transition: border-color var(--t-fast) var(--ease-out);
 }
 .tgc-dep-ej button:hover { border-color: var(--tinta-2); }
