@@ -26,6 +26,13 @@ const RELIEVE_HUELLA = '68fa0d571081d04e';
    moviles que ya tienen la app. La escribe tools/mapa_base.py y la coteja su --comprobar. */
 const MAPA_BASE_HUELLA = '2bc177440a93d319';
 
+/* La huella de las fuentes (18 de diciembre de 2026): los 16 primeros caracteres del sha256 de vendor/fuentes.css y
+   de cada fichero de vendor/fuentes/. La hoja de las fuentes se sirve del precache (cache primero), y el precache solo
+   se rehace cuando cambia este fichero: sin la huella, una hoja nueva (ese dia, la que trae el cirilico del bulgaro)
+   no llegaria nunca a los moviles que ya tienen la app. La escribe tools/bajar_fuentes.sh y la coteja
+   tools/auditar_letras_fuentes.js --todo. */
+const FUENTES_HUELLA = '77704caa1905bb9d';
+
 /* El cache del mapa va aparte y a proposito.
 
    Aparte del CACHE de la app porque el manejador de 'activate' borra todo
@@ -135,18 +142,15 @@ const CORE = [
   /* Las fuentes. Antes venian de fonts.googleapis.com, asi que sin
      cobertura la app se veia con la tipografia del sistema: una app
      offline-first que perdia su cara al quedarse sin datos.
-     Van solo los rangos que usan los diez idiomas -latin, latin-ext y
-     cirilico para el bulgaro-. El vietnamita y el cyrillic-ext estan en
-     vendor/fuentes/ por si hicieran falta, pero no se precachean: serian
-     kilobytes que nadie pide. */
-  /* Las fuentes. Antes venian de fonts.googleapis.com, asi que sin
-     cobertura la app se veia con la tipografia del sistema: una app
-     offline-first que perdia su cara al quedarse sin datos.
      Van LATIN y LATIN-EXT, que son las que necesitan los nueve idiomas de
      alfabeto latino -el polaco usa latin-ext: a, c, e, l, n, s, z con
      signo-. El CIRILICO del bulgaro y el vietnamita NO se precachean: son
      63 kB que la mayoria no pide nunca, y el manejador de abajo los guarda
-     solo la primera vez que alguien los usa. */
+     solo la primera vez que alguien los usa. Desde el 18 de diciembre de
+     2026 el cirilico son dos: el de Cormorant Garamond (los titulos) y el
+     de Inter con el nombre de DM Sans (el texto, 18 kB mas), y van igual.
+     (Aqui habia otro comentario de antes, que decia que el cirilico se
+     precacheaba: no era asi, y se quito ese dia.) */
   './vendor/fuentes.css',
   './vendor/fuentes/cormorantgaramond-400-latin-ext.woff2',
   './vendor/fuentes/cormorantgaramond-400-latin.woff2',

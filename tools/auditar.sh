@@ -490,6 +490,11 @@ echo; echo "════════ las cifras, rectas en toda la app (la letra
 # Desde el 21 de noviembre de 2026 (Jérôme: «Si es un sí pues si»). Una regla de index.html; el control mira que
 # esta, que nada se la quita, que la letra tiene «lnum» y, en la app servida, que las cifras salen rectas.
 control probar_cifras_rectas.js node tools/probar_cifras_rectas.js "$PUERTO"
+echo; echo "════════ las letras de los diez idiomas, en las fuentes de la app ════════"
+# Desde el 18 de diciembre de 2026 (Jérôme: «arreglos reales»). DM Sans no tiene cirilico y nadie lo miraba: el bulgaro
+# salia con la letra de cada movil, y lo que cabia en la nube no cabia en un iPhone. Las letras de los textos de la
+# app, en las dos familias; los ficheros de vendor/fuentes.css; y su huella en sw.js, para que una hoja nueva llegue.
+control auditar_letras_fuentes.js node tools/auditar_letras_fuentes.js --todo
 echo
 # Los rotos van PRIMERO y con su propio nombre: son los que no han mirado nada.
 [ "$rotos" = 0 ] || echo "*** $rotos control(es) QUE NO SE PUDIERON EJECUTAR (pip install -r tools/requisitos.txt) ***"

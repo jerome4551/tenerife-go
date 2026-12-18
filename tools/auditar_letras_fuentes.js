@@ -13,11 +13,45 @@
  *
  *     node tools/auditar_letras_fuentes.js            el rumano: ă â î ș ț Ă Â Î Ș Ț y „ ” « » – — …
  *     node tools/auditar_letras_fuentes.js "ąęł"      otras letras
+ *     node tools/auditar_letras_fuentes.js --todo     lo de la auditoria (tools/auditar.sh), abajo
+ *
+ * --todo (18 de diciembre de 2026). DM Sans, la letra del texto, no tiene cirilico, y nadie lo miraba: el bulgaro
+ * salia con la letra de cada movil (la de Apple en el iPhone, Inter en la nube de las pruebas) y lo que cabia en la
+ * prueba no cabia en un iPhone de 320 px. Desde ese dia vendor/fuentes.css trae el cirilico de Inter con el nombre de
+ * DM Sans (tools/bajar_fuentes.sh), y esto lo vigila:
+ *   1. todas las letras latinas y cirilicas de lo que la app pinta (index.html y las paginas de la raiz, modulos/,
+ *      idiomas/, datos/ y faq/), y el alfabeto bulgaro entero, en cada familia y peso: una traduccion nueva con una
+ *      letra que las fuentes no traen sale aqui, y no en el movil de alguien;
+ *   2. que cada fichero que nombra vendor/fuentes.css existe;
+ *   3. la huella de las fuentes en sw.js (FUENTES_HUELLA), la misma cuenta que tools/bajar_fuentes.sh: sin ella, una
+ *      hoja de fuentes nueva no llega a los moviles que ya tienen la app (el service worker la sirve de su cache).
+ * El chino y las letras griegas de las estrellas (α Centauri, ζ Aquarii) se pintan con la letra del sistema a
+ * proposito (una fuente china son megas; el griego, letras sueltas): no se exigen, se cuentan y se dicen.
  */
 'use strict';
-const fs = require('fs'), path = require('path'), zlib = require('zlib');
+const fs = require('fs'), path = require('path'), zlib = require('zlib'), crypto = require('crypto');
 const RAIZ = path.dirname(__dirname);
-const LETRAS = [...(process.argv[2] || 'ăâîșțĂÂÎȘȚ„”«»–—…’')];
+const TODO = process.argv[2] === '--todo';
+const BULGARO = 'АБВГДЕЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЬЮЯабвгдежзийклмнопрстуфхцчшщъьюяѝ';
+/* los ficheros que la app pinta: los textos de la app y sus datos */
+function textosDeLaApp() {
+  const lista = [], rec = d => { for (const f of fs.readdirSync(path.join(RAIZ, d), { withFileTypes: true })) {
+    const r = d + '/' + f.name; if (f.isDirectory()) rec(r); else if (/\.json$/.test(f.name)) lista.push(r); } };
+  fs.readdirSync(RAIZ).filter(f => /\.html$/.test(f)).forEach(f => lista.push(f));
+  fs.readdirSync(path.join(RAIZ, 'modulos'), { withFileTypes: true }).forEach(f => { if (f.isFile() && /\.js$/.test(f.name)) lista.push('modulos/' + f.name); });
+  ['idiomas', 'datos', 'faq'].forEach(rec);
+  return lista;
+}
+const GRIEGO = new Set(), FICHEROS = TODO ? textosDeLaApp() : [];
+function letrasDeLaApp() {
+  const letras = new Set(BULGARO);
+  for (const f of FICHEROS) for (const ch of fs.readFileSync(path.join(RAIZ, f), 'utf8')) {
+    if (/[\p{Script=Latin}\p{Script=Cyrillic}]/u.test(ch) && /\p{L}/u.test(ch)) letras.add(ch);
+    else if (/\p{Script=Greek}/u.test(ch) && /\p{L}/u.test(ch)) GRIEGO.add(ch);
+  }
+  return [...letras].sort();
+}
+const LETRAS = TODO ? letrasDeLaApp() : [...(process.argv[2] || 'ăâîșțĂÂÎȘȚ„”«»–—…’')];
 
 const TAGS = ['cmap', 'head', 'hhea', 'hmtx', 'maxp', 'name', 'OS/2', 'post', 'cvt ', 'fpgm', 'glyf', 'loca', 'prep', 'CFF ', 'VORG', 'EBDT',
   'EBLC', 'gasp', 'hdmx', 'kern', 'LTSH', 'PCLT', 'VDMX', 'vhea', 'vmtx', 'BASE', 'GDEF', 'GPOS', 'GSUB', 'EBSC', 'JSTF', 'MATH', 'CBDT', 'CBLC',
@@ -106,5 +140,20 @@ for (const [k, cs] of grupos) {
   console.log((faltan.length ? '  MAL ' : '  OK  ') + k.padEnd(26) + (faltan.length ? 'le faltan: ' + faltan.join(', ') : 'las ' + LETRAS.length + ' letras'));
   if (faltan.length) mal++;
 }
-if (mal) { console.log('\n' + mal + ' familia(s) sin todas las letras: se pintarian con otra fuente'); process.exit(1); }
+if (TODO) {
+  console.log('  (las letras: ' + LETRAS.length + ', latinas y cirilicas, de ' + FICHEROS.length + ' ficheros de la app y el alfabeto bulgaro entero)');
+  console.log('  (griego, con la letra del sistema a proposito: ' + GRIEGO.size + ' letras sueltas del cielo, como α Centauri o ζ Aquarii; y el chino)');
+  /* cada fichero que nombra la hoja, en su sitio */
+  const faltan = [...new Set(caras.map(c => c.url))].filter(u => !fs.existsSync(path.join(RAIZ, 'vendor', u)));
+  if (faltan.length) { console.log('  MAL vendor/fuentes.css nombra ficheros que no estan: ' + faltan.join(', ')); mal++; }
+  else console.log('  OK  los ' + new Set(caras.map(c => c.url)).size + ' ficheros que nombra vendor/fuentes.css, en su sitio');
+  /* la huella en sw.js: la misma cuenta que tools/bajar_fuentes.sh */
+  const h = crypto.createHash('sha256'), dir = path.join(RAIZ, 'vendor', 'fuentes');
+  for (const rel of ['fuentes.css'].concat(fs.readdirSync(dir).sort().map(f => 'fuentes/' + f)))
+    h.update(rel + '\0' + crypto.createHash('sha256').update(fs.readFileSync(path.join(RAIZ, 'vendor', rel))).digest('hex') + '\n');
+  const huella = h.digest('hex').slice(0, 16), sw = (fs.readFileSync(path.join(RAIZ, 'sw.js'), 'utf8').match(/^const FUENTES_HUELLA = '([^']*)';$/m) || [])[1];
+  if (sw !== huella) { console.log('  MAL sw.js lleva FUENTES_HUELLA = ' + sw + ' y las fuentes de hoy dan ' + huella + ': sin una huella nueva, la hoja nueva no llega a los moviles que ya tienen la app (pase tools/bajar_fuentes.sh)'); mal++; }
+  else console.log('  OK  sw.js lleva la huella de las fuentes de hoy (FUENTES_HUELLA = ' + huella + ')');
+}
+if (mal) { console.log('\n' + mal + ' fallo(s): ' + (TODO ? 'letras que se pintarian con otra fuente, o las fuentes sin llegar a los moviles' : 'familia(s) sin todas las letras: se pintarian con otra fuente')); process.exit(1); }
 console.log('\nTodas las letras pedidas estan en las fuentes de la app.');
