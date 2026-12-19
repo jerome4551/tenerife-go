@@ -120,6 +120,13 @@ async function seccion(t, fn) {
     else if (op.conHorarios && !op.delDia) await p.route('**/datos/titsa.js', r => r.fulfill({ status: 200, contentType: 'application/javascript; charset=utf-8', body: T_GUARDADO }));
     // el horario de TITSA (nota 122): solo en las secciones del horario; las demás, sin él, como sin conexión (lo de antes)
     if (!op.conHorarios) await p.route('**/datos/titsa-horarios.json', r => r.abort());
+    // el fichero del día con algo más (sección 22: unos «festivos» de prueba)
+    else if (op.delDia && (op.horariosMas || op.horariosSin)) await p.route('**/datos/titsa-horarios.json', async r => {
+      const h = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'datos', 'titsa-horarios.json'), 'utf8'));
+      Object.assign(h, op.horariosMas || {});
+      for (const k of op.horariosSin || []) delete h[k];
+      await r.fulfill({ status: 200, contentType: 'application/json; charset=utf-8', body: JSON.stringify(h) });
+    });
     else if (!op.delDia) await p.route('**/datos/titsa-horarios.json', async r => {
       if (op.horariosTarde) await new Promise(x => setTimeout(x, op.horariosTarde));
       let body = H_GUARDADO;
@@ -2272,6 +2279,54 @@ async function seccion(t, fn) {
     const n = Object.keys(H.lineas || {}).length;
     ok(r.desde === H.desde && r.hasta === H.hasta && r.lineas === n && n > 0,
       'la app lo carga, con sus fechas (del ' + H.desde + ' al ' + H.hasta + ') y sus ' + n + ' líneas de pocas salidas', r);
+  });
+
+  await seccion('22. Los días de las de pocas salidas sin su horario de hoy', async () => {
+    /* 19-12-2026: la 402 (de lunes a viernes; TITSA no da sus horas de paso en su GTFS y va sin horario) se ofrecía en
+       A→B el sábado. Con el fichero del día: el sábado 19, no, y la tarjeta dice cuándo vuelve; el lunes 21, sí; un
+       martes que el fichero da por festivo (de prueba), no. La 464, con su horario, como siempre. Y sin el fichero (sin
+       conexión), una de lunes a viernes y una de «S-D y festivos», cada una sus días. */
+    const H = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'datos', 'titsa-horarios.json'), 'utf8'));
+    const sin402 = (H.sin_horario || {})['bus-402'];
+    ok(typeof sin402 === 'string' && /horas de paso/.test(sin402), 'la 402 va sin horario en el fichero del día (' + sin402 + ')');
+    const { ctx: cx, p: px } = await abrir({ nombre: 'dias', conHorarios: true, delDia: true, horariosMas: { festivos: ['2026-12-22'] } });
+    const r = await px.evaluate(async () => {
+      await horariosCargar();
+      const L = id => TITSA_LINES.find(l => l.id === id);
+      const en = (iso, min) => { window.fechaCanaria = () => ({ iso, dia: new Date(iso + 'T12:00:00Z').getUTCDay() }); window.horaCanaria = () => min; };
+      const l = L('bus-402');
+      const A = l.paradas.find(p => p.nombre.startsWith('La Tosquita')), B = l.paradas.find(p => p.nombre.startsWith('El Delgadillo'));
+      const ver = iso => {
+        en(iso, 600);
+        const plan = findBestBusPlan(paradasPorLinea(A.lat, A.lng), paradasPorLinea(B.lat, B.lng));
+        const ids = [plan.direct && plan.direct.line.id, plan.transfer && plan.transfer.line1.id, plan.transfer && plan.transfer.line2.id];
+        return { disp: lineaDisponibleAhora(l), txt: horarioDeLinea(l), directa: plan.direct ? plan.direct.line.numero : null,
+                 conLa402: ids.includes('bus-402') };
+      };
+      return { sab: ver('2026-12-19'), lun: ver('2026-12-21'), mar: ver('2026-12-22'),
+               l464sab: (en('2026-12-19', 600), lineaDisponibleAhora(L('bus-464'))) };
+    });
+    await cx.close();
+    ok(r.sab.disp === false && r.sab.conLa402 === false && r.sab.txt === '402 (lunes 05:10–22:20)',
+      'el sábado 19, A→B no ofrece la 402 (de lunes a viernes), y la tarjeta dice cuándo vuelve', r.sab);
+    ok(r.lun.disp === true && r.lun.directa === '402', 'el lunes 21, sí', r.lun);
+    ok(r.mar.disp === false && r.mar.conLa402 === false, 'un martes que el fichero da por festivo (el 22, de prueba), no: cuenta como domingo', r.mar);
+    ok(r.l464sab === true, 'la 464, con su horario, el sábado: lo dice su horario, no esta regla', r.l464sab);
+    const { ctx: cy, p: py } = await abrir({ nombre: 'dias-sin' });
+    const r2 = await py.evaluate(() => {
+      const en = (iso, min) => { window.fechaCanaria = () => ({ iso, dia: new Date(iso + 'T12:00:00Z').getUTCDay() }); window.horaCanaria = () => min; };
+      const a10 = l => l.servicio && l.servicio.desde <= '10:00' && l.servicio.hasta >= '10:00';
+      const fija = TITSA_LINES.find(l => /^L-V, /.test(l.frecuencia || '') && !/^bus-40[1-5]$/.test(l.id) && a10(l));
+      const finde = TITSA_LINES.find(l => /^S-D y festivos, /.test(l.frecuencia || '') && a10(l));
+      const d = (l, iso) => (en(iso, 600), l ? lineaDisponibleAhora(l) : null);
+      return { fija: fija && fija.id, finde: finde && finde.id, fijaSab: d(fija, '2027-01-09'), fijaLun: d(fija, '2027-01-11'),
+               findeSab: d(finde, '2027-01-09'), findeDom: d(finde, '2027-01-10'), findeLun: d(finde, '2027-01-11') };
+    });
+    await cy.close();
+    ok(r2.fija && r2.fijaSab === false && r2.fijaLun === true,
+      'sin el fichero de horarios, la ' + r2.fija + ' (de lunes a viernes): el sábado no, el lunes sí', r2);
+    ok(r2.finde && r2.findeSab === true && r2.findeDom === true && r2.findeLun === false,
+      'y la ' + r2.finde + ' («S-D y festivos»): el sábado y el domingo sí, el lunes no', r2);
   });
 
   ok(erroresPagina.length === 0, 'ningún error de página', erroresPagina);

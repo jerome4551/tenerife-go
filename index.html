@@ -21794,6 +21794,7 @@ function horaCanaria() {
    ellas, o sin el sentido, su servicio, como antes. */
 function lineaDisponibleAhora(line, sentido, t) {
   if (busNoSaleHoy(line)) return false;
+  if (busNoSalePorSusDias(line)) return false;
   const e = busEnServicio(line, sentido, Number.isFinite(t) ? t : horaCanaria());
   if (e !== null) return e;
   const v = line && line.servicio;
@@ -21850,6 +21851,31 @@ function busNoSaleHoy(line) {
   if (!d) return false;
   const iso = busFechaDentro(busDiaDeServicio(line));
   return iso >= TITSA_HORARIOS.desde && iso <= TITSA_HORARIOS.hasta && d.indexOf(iso) !== -1;
+}
+/* LOS DIAS DE UNA DE POCAS SALIDAS SIN SU HORARIO DE HOY (19 de diciembre de 2026; Jerome, a las lineas nuevas de TITSA:
+   «si hazlo»). Una linea de pocas salidas lleva sus dias en su horario (datos/titsa-horarios.json). Sin el de hoy (las
+   urbanas de Granadilla, 401 a 405, que van sin horario porque TITSA no da sus horas de paso en su GTFS; o cualquiera,
+   sin el fichero o un dia fuera de sus fechas), A→B la ofrecia todos los dias: el sabado 19 de diciembre de 2026, la
+   402, la 404 y la 405, que son de lunes a viernes. Sus dias salen de su frecuencia, que es de TITSA (la del horario,
+   busFrecuenciaDe, si la hay): «L-V, …», de lunes a viernes; «L-S, …», todos menos los domingos y festivos; «S-D y
+   festivos, …», los sabados, domingos y festivos. Un dia de lunes a viernes que esta en los «festivos» del fichero (si
+   cae en sus fechas) cuenta como domingo, como en el robot de los horarios. busDiasSale(line, k): si sale dentro de k
+   dias (true), si no (false), o si no se sabe asi (null: una de frecuencia, una con su horario de hoy, o una frecuencia
+   sin dias delante). */
+function busDiasSale(line, k) {
+  if (!line || busEsDeFrecuencia(line)) return null;
+  if (horariosHoy() && horariosViajes(line.id)) return null;
+  const m = BUS_FRASE_SALIDAS.exec(String(busFrecuenciaDe(line) || ''));
+  if (!m || !m[1]) return null;
+  const iso = busFechaDentro(k || 0), d = new Date(iso + 'T12:00:00Z').getUTCDay(), h = TITSA_HORARIOS;
+  const festivo = d === 0 || (d >= 1 && d <= 5 && !!h && Array.isArray(h.festivos) && iso >= h.desde && iso <= h.hasta
+    && h.festivos.indexOf(iso) !== -1);
+  if (m[1] === 'L-V, ') return !festivo && d !== 6;
+  if (m[1] === 'L-S, ') return !festivo;
+  return festivo || d === 6;
+}
+function busNoSalePorSusDias(line) {
+  return busDiasSale(line, 0) === false;
 }
 /* De una linea que hoy no sale, el primer dia de despues, dentro de las fechas del fichero, en que sale: en dias desde
    hoy (lo que pide busDiaSemana), o null si en esas fechas no sale ninguno. */
@@ -22765,6 +22791,15 @@ function horarioDeLinea(l, tramo) {
   if (busNoSaleHoy(l)) {
     const k = busProximoDiaQueSale(l), v = l.servicio || {};
     const que = k === null ? '' : [busDiaSemana(k), (v.desde && v.hasta) ? v.desde + '–' + v.hasta : ''].filter(Boolean).join(' ');
+    return que ? l.numero + ' (' + que + ')' : String(l.numero);
+  }
+  /* 19-12-2026: una de pocas salidas sin su horario de hoy que hoy no sale por sus dias (busDiasSale): el primer dia
+     que sale, con su servicio («402 (lunes 05:10–22:20)»), como las de frecuencia */
+  if (busNoSalePorSusDias(l)) {
+    let k = 1;
+    while (k <= 7 && busDiasSale(l, k) === false) k++;
+    const v = l.servicio || {};
+    const que = k > 7 ? '' : [busDiaSemana(k), (v.desde && v.hasta) ? v.desde + '–' + v.hasta : ''].filter(Boolean).join(' ');
     return que ? l.numero + ' (' + que + ')' : String(l.numero);
   }
   const f = String(l.frecuencia || '');
