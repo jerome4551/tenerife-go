@@ -181,11 +181,12 @@ comprobar que cuadra. `www.titsa.com` no manda su certificado intermedio: va en
 `tools/certificados/`, comprobado por su huella, sin quitar ninguna
 verificación.
 
-`TITSA_LINES` tiene **191 líneas y 6.737 paradas**: las 189 de guagua, del GTFS oficial de
-TITSA (la 948 ya no está en él: lo avisa cada día el robot de los horarios), más L1 y L2
-del tranvía. Ese número **no se escribe en ninguna parte**: el
+`TITSA_LINES` tiene **191 líneas y 6.737 paradas**: las 189 del GTFS oficial de
+TITSA más L1 y L2 del tranvía. Ese número **no se escribe en ninguna parte**: el
 subtítulo del panel lleva `{n}` en los once idiomas y el render lo sustituye por
-`TITSA_LINES.length`.
+`TITSA_LINES.length`. Una de las 189, la 948 (Azanos — Benijo), ya no está en el GTFS: es
+de verano, y con el fin del verano TITSA la desactivó (RTVC y Diario de Avisos, 7 de
+septiembre de 2026, sin decir el día); el robot de los horarios lo avisa cada día.
 
 Cada línea lleva su `nombre`: los sitios por los que pasa, separados por « — ».
 Desde el 12 de diciembre de 2026 (nota 131), quince que decían sitios por los que
@@ -364,9 +365,11 @@ o sin el fichero, la de `datos/titsa.js`. El robot avisa solo de la que no puede
 escribir (unos días que el panel no sabe decir, o un horario completo de menos de
 7 días): esa se cambia a mano, con su fila de `FREQ_I18N` en los once idiomas.
 
-**Todas las líneas llevan `precio`.** TITSA no cobra por línea sino por
-trayecto: en las 130 que llevan `precioDesde`, el importe es el mínimo y se
-pinta con «desde»; las otras 53 llevan el suyo. El porqué está en «El precio»,
+**Todas las líneas llevan `precio` menos 6.** TITSA no cobra por línea sino por
+trayecto: en las 132 que llevan `precioDesde`, el importe es el mínimo y se
+pinta con «desde»; las otras 53 llevan el suyo. Las 6 sin precio son las urbanas de
+Granadilla (401 a 405) y la 673: ni el GTFS ni su página de titsa.com lo dicen, y no se
+inventa (`tools/datos/lineas-nuevas.json`). El porqué está en «El precio»,
 en `AUDITORIA-FINAL.md`. Si algún día falta el campo, `busPrecioTexto()` no se
 inventa nada: devuelve vacío.
 

@@ -129,12 +129,14 @@ const conVV = LINES.filter(l => Array.isArray(l.viaVuelta));
 ver('líneas con viaVuelta', m && cifra(m[1]), conVV.length);
 ver('tramos de viaVuelta', m && cifra(m[2]), conVV.reduce((a, l) => a + l.viaVuelta.length, 0));
 ver('puntos de viaVuelta', m && cifra(m[3]), conVV.reduce((a, l) => a + l.viaVuelta.reduce((b, t) => b + t.length, 0), 0));
-m = frase(/\*\*Todas las líneas llevan `precio`\.\*\*/);
-ver('líneas sin precio', m ? 0 : null, LINES.filter(l => !l.precio).length);
+/* 19-12-2026: «Todas las líneas llevan `precio` menos N.» desde las líneas nuevas de TITSA (las urbanas de Granadilla
+   y la 673 no tienen fuente de su precio); sin «menos», 0 */
+m = frase(/\*\*Todas las líneas llevan `precio`(?: menos ([\d.]+))?\.\*\*/);
+ver('líneas sin precio', m ? (m[1] ? cifra(m[1]) : 0) : null, LINES.filter(l => !l.precio).length);
 m = frase(/en las ([\d.]+) que llevan\s+`precioDesde`/);
 ver('líneas con precio «desde»', m && cifra(m[1]), LINES.filter(l => l.precioDesde).length);
 m = frase(/las otras ([\d.]+) llevan/);
-ver('líneas con su importe', m && cifra(m[1]), LINES.filter(l => !l.precioDesde).length);
+ver('líneas con su importe', m && cifra(m[1]), LINES.filter(l => l.precio && !l.precioDesde).length);
 {
   const veces = {};
   LINES.forEach(l => veces[l.numero] = (veces[l.numero] || 0) + 1);
