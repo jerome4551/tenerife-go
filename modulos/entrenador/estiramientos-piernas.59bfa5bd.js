@@ -48,8 +48,11 @@
       return R;
     }
     /* los brazos arriba del todo, estirados hacia el techo, con las palmas enfrentadas */
-    var ARRIBA = aTorax(D.hombroX - 1.5, HY + 53.6, 1.5, [1, 0.1, 0.6]), AL_FRENTE = aTorax(D.hombroX - 1, HY - 2, 44, [1, -0.6, 0]);
-    function arriba(P, extra) { return manos(sobre(P, sobre({ b: ARRIBA, hom: [3.5, 0] }, extra || {})), [0, 1, 0], [-1, 0, 0]); }
+    /* (19-12-2026, nota 144) la mano sube lo que suban los hombros: con ellos 3,5 cm arriba queda donde estaba (HY + 53,6; el codo, a 21°),
+       y con otra subida el codo ya no se dobla más (de puntillas, con 4 cm, quedaba a 26°) */
+    function arribaCon(sube) { return aTorax(D.hombroX - 1.5, HY + 50.1 + sube, 1.5, [1, 0.1, 0.6]); }
+    var ARRIBA = arribaCon(3.5), AL_FRENTE = aTorax(D.hombroX - 1, HY - 2, 44, [1, -0.6, 0]);
+    function arriba(P, extra) { var h = extra && extra.hom ? extra.hom[0] : 3.5; return manos(sobre(P, sobre({ b: arribaCon(h), hom: [3.5, 0] }, extra || {})), [0, 1, 0], [-1, 0, 0]); }
     function alFrente(P) { return manos(sobre(P, { b: AL_FRENTE }), [0, 0, 1], [-1, 0, 0]); }
 
     /* ══════════════════════════════ DE PIE: EL TRONCO ══════════════════════════════ */

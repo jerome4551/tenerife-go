@@ -38,7 +38,9 @@
        levanta por detrás, hacia arriba y hacia atrás; mantiene y relaja */
     COREO['estiramiento-pecho-manos-entrelazadas-espalda'] = (function () {
       var a = sobre(BASE, { b: aTorax(3.5, HY - 46, -15, [1, -0.1, -0.7]), m: JUNTAS, hom: [0, -1.5] });
-      var b = sobre(BASE, { b: aTorax(3.5, HY - 36, -33, [1, 0.2, -0.6]), m: JUNTAS, hom: [0, -3], col: [-5, 0, 0], cab: [-4, 0, 0] });
+      /* (19-12-2026, nota 144) «con los brazos rectos»: la mano, a un brazo estirado del hombro de verdad, que va 3 cm atrás (hom), y en la
+         misma dirección que antes (1 cm más abajo y 0,9 más atrás). Contada desde el hombro sin mover, el codo quedaba doblado 29° */
+      var b = sobre(BASE, { b: aTorax(3.5, HY - 37.04, -33.87, [1, 0.2, -0.6]), m: JUNTAS, hom: [0, -3], col: [-5, 0, 0], cab: [-4, 0, 0] });
       return {
         vista: [[112, 10], [156, 14]], isometrico: 'b', clavos: T2,
         posturas: { de: DE, a: a, b: b }, inicio: 'de', encuadra: ['de', 'b'],
@@ -50,16 +52,25 @@
     /* los brazos arriba con las manos unidas: entrelaza las manos delante del cuerpo; estira los brazos hacia arriba, como si quisiera
        tocar el techo, hasta que las manos quedan por encima de la cabeza; mantiene y relaja */
     var DELANTE_BAJO = aTorax(3.5, HY - 38, 15, [1, -0.3, 0.1]);
-    function arriba_(x) { return aTorax(x, HY + 48.5, 1, [1, 0.1, 0.5]); }
+    /* (19-12-2026, nota 144) la mano se cuenta desde el hombro DE VERDAD: «sube» es lo que suben los hombros (hom) en esa postura, y el
+       largo, el de «los brazos arriba del todo» de los otros trozos (brazo + antebrazo − 0,86: codo a 21°). Antes iba fija a HY + 48,5:
+       con los hombros 3 cm arriba el codo quedaba doblado 39° (las fichas: estirar los brazos hacia el techo). No va más recto porque,
+       con las manos unidas sobre la cabeza, los antebrazos tapan los lados de la cara (medido a 13,5°: se meten 1,5 cm más en la cabeza
+       que antes; a 21°, 0,7) */
+    function arriba_(x, sube) { var L = D.brazo + D.antebrazo - 0.86, dx = D.hombroX - x; return aTorax(x, HY + (sube || 0) + Math.sqrt(L * L - dx * dx - 1), 1, [1, 0.1, 0.5]); }
     COREO['estiramiento-brazos-arriba-manos-entrelazadas'] = (function () {
       var a = sobre(BASE, { b: DELANTE_BAJO, m: JUNTAS });
       var m = sobre(BASE, { b: aTorax(3.5, HY + 4, 30, [1, -0.5, 0.2]), m: JUNTAS });
-      var b = sobre(BASE, { b: arriba_(3.5), m: JUNTAS, hom: [3, 0], cab: [-3, 0, 0] });
+      var b = sobre(BASE, { b: arriba_(3.5, 3), m: JUNTAS, hom: [3, 0], cab: [-3, 0, 0] });
       return {
         vista: [[24, 10], [96, 10]], isometrico: 'b', clavos: T2, zoom: 0.9,
         posturas: { de: DE, a: a, m: m, b: b }, inicio: 'de', encuadra: ['de', 'b'],
-        pasos: [{ sec: [['de', 0.6], ['a', 1.4, 'suave']], desde: 'de' }, { sec: [['m', 0.9, 'entra'], ['b', 1.1, 'sale']], desde: 'a' },
-                { sec: [['b', 2.2], ['m', 1.0, 'entra'], ['a', 0.9, 'sale']], desde: 'b' }]
+        /* (19-12-2026, nota 144) las dos mitades de la subida y de la bajada, cada una con su arranque y su frenada («suave»): las manos
+           se detienen un instante delante del pecho. Con los brazos ya estirados arriba, pasar por ahí sin parar («entra» y «sale») daba
+           en las muñecas un tirón mayor que antes de estirarlos (medido con el codo a 13,5°: 33 cm/s frente a 18,5); así, 8,6. La postura
+           de paso se queda: sin ella las manos unidas se cruzan por el camino (7,9 cm cada una al otro lado) */
+        pasos: [{ sec: [['de', 0.6], ['a', 1.4, 'suave']], desde: 'de' }, { sec: [['m', 0.9, 'suave'], ['b', 1.1, 'suave']], desde: 'a' },
+                { sec: [['b', 2.2], ['m', 1.0, 'suave'], ['a', 0.9, 'suave']], desde: 'b' }]
       };
     })();
 
@@ -67,10 +78,10 @@
        sin bajarlos, inclina el tronco hacia un lado; mantiene y repite hacia el otro */
     COREO['estiramiento-lateral-brazos-arriba'] = (function () {
       var pies = { pel: [0, PIE - 0.6, 0], p: { suelo: [15, 0], abre: 8 } };
-      var s = sobre(pies, SUELTO), a = sobre(pies, { b: arriba_(3.5), m: JUNTAS, hom: [3, 0] });
+      var s = sobre(pies, SUELTO), a = sobre(pies, { b: arriba_(3.5, 3), m: JUNTAS, hom: [3, 0] });
       var m = sobre(pies, { b: aTorax(3.5, HY + 4, 30, [1, -0.5, 0.2]), m: JUNTAS });
       /* hacia su derecha: la cadera se va un poco al otro lado; se mira hacia dónde inclina la curva de la columna */
-      var lado = function (g) { return sobre(pies, { pel: [g > 0 ? 3.5 : -3.5, PIE - 1.2, 0], col: [0, g, 0], cab: [0, 0, 0], b: arriba_(3.5), m: JUNTAS, hom: [3, 0] }); };
+      var lado = function (g) { return sobre(pies, { pel: [g > 0 ? 3.5 : -3.5, PIE - 1.2, 0], col: [0, g, 0], cab: [0, 0, 0], b: arriba_(3.5, 3), m: JUNTAS, hom: [3, 0] }); };
       var der = resolver(lado(24)).cab[0] < resolver(lado(-24)).cab[0] ? 24 : -24, l = lado(der), l2 = lado(-der);
       return {
         vista: [[14, 10], [-30, 12]], isometrico: 'l', clavos: T2, zoom: 0.9,
@@ -120,10 +131,12 @@
     /* separar y juntar los omóplatos: los brazos estirados hacia delante a la altura de los hombros, como si sujetara una caja; y, sin
        doblar los codos, separa y junta los omóplatos */
     COREO['separar-juntar-omoplatos-brazos-al-frente'] = (function () {
-      var con = function (h, z, extra) { return manos(sobre(BASE, sobre({ b: aTorax(D.hombroX - 1, HY - 1, z, [1, -0.5, 0]), hom: [0, h] }, extra || {})), [0, 0, 1], [-1, 0, 0]); };
+      /* (19-12-2026, nota 144) «sin doblar los codos»: la mano va siempre a un brazo estirado (codo a 13,5°) del hombro de verdad, que se
+         adelanta o se atrasa «h» cm: se mueve lo mismo que el hombro. Antes iba a 49, 52,6 y 46 cm: el codo, doblado 32°, 35° y 27° */
+      var con = function (h, extra) { var L = D.brazo + D.antebrazo - 0.35; return manos(sobre(BASE, sobre({ b: aTorax(D.hombroX - 1, HY - 1, h + Math.sqrt(L * L - 2), [1, -0.5, 0]), hom: [0, h] }, extra || {})), [0, 0, 1], [-1, 0, 0]); };
       return {
         vista: [[72, 12], [156, 30]], rastro: 'manos', esfuerzo: [0, 2], clavos: T2,
-        posturas: { de: DE, a: con(0, 49), p: con(4, 52.6, { col: [4, 0, 0] }), r: con(-3.6, 46) }, inicio: 'r', encuadra: ['de', 'p'],
+        posturas: { de: DE, a: con(0), p: con(4, { col: [4, 0, 0] }), r: con(-3.6) }, inicio: 'r', encuadra: ['de', 'p'],
         rep: [['p', 1.1, 'suave'], ['p', 0.45], ['r', 1.3, 'suave'], ['r', 0.45]],
         pasos: [{ sec: [['de', 0.6], ['a', 1.6, 'suave']], desde: 'de' }, 'rep']
       };

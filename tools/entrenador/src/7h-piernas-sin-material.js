@@ -810,8 +810,11 @@
       return sobre(P, { mi: manoHacia(P, 'i', dedos, palma, tipo || 'abierta'), md: manoHacia(P, 'd', [-dedos[0], dedos[1], dedos[2]], [-palma[0], palma[1], palma[2]], tipo || 'abierta') });
     }
     /* los brazos arriba del todo, estirados hacia el techo, con las palmas enfrentadas (como en 7g-estiramientos-piernas.js) */
-    var ARRIBA = aTorax(D.hombroX - 1.5, HY + 53.6, 1.5, [1, 0.1, 0.6]);
-    function arriba(P, extra) { return manos(sobre(P, sobre({ b: ARRIBA, hom: [3.5, 0] }, extra || {})), [0, 1, 0], [-1, 0, 0]); }
+    /* (19-12-2026, nota 144) la mano sube lo que suban los hombros: con ellos 3,5 cm arriba queda donde estaba (HY + 53,6; el codo, a 21°),
+       y con otra subida el codo ya no se dobla más (con 4,6 cm quedaba a 32°) */
+    function arribaCon(sube) { return aTorax(D.hombroX - 1.5, HY + 50.1 + sube, 1.5, [1, 0.1, 0.6]); }
+    var ARRIBA = arribaCon(3.5);
+    function arriba(P, extra) { var h = extra && extra.hom ? extra.hom[0] : 3.5; return manos(sobre(P, sobre({ b: arribaCon(h), hom: [3.5, 0] }, extra || {})), [0, 1, 0], [-1, 0, 0]); }
     /* un pie en el aire, mirando «g» grados hacia fuera y con la punta algo caída (el izquierdo; el derecho, con −g) */
     function alAire(g, cae) { var c = cae == null ? 0.14 : cae, k = Math.sqrt(1 - c * c), t = g * RAD; return { punta: [k * Math.sin(t), -c, k * Math.cos(t)], arriba: [c * Math.sin(t), k, c * Math.cos(t)] }; }
 
@@ -858,8 +861,12 @@
        atrás, los brazos en Y y los talones en el suelo; y sube */
     COREO['sentadilla-en-y'] = (function () {
       var pies = { suelo: [22, 0], abre: 13, polo: [0.34, 0.1, 1] }, AB = 28 * RAD;
-      /* cada brazo, estirado hacia arriba y unos 28° hacia su lado; las palmas, hacia dentro */
-      var enY = function (P) { return manos(sobre(P, { b: aTorax(D.hombroX + L_BRAZO * Math.sin(AB), HY + L_BRAZO * Math.cos(AB) - 0.4, -2.5, [1, -0.3, 0.6]), hom: [2, -2] }), [Math.sin(AB), Math.cos(AB), 0], [-Math.cos(AB), Math.sin(AB), 0]); };
+      /* cada brazo, estirado hacia arriba y unos 28° hacia su lado; las palmas, hacia dentro.
+         (19-12-2026, nota 144) La mano se cuenta desde el hombro DE VERDAD, que va 2 cm más arriba y 2 más atrás (hom). Contada desde
+         el hombro sin mover, al brazo le sobraban 2,4 cm y el codo quedaba doblado 36° (la ficha: «los brazos estirados»): ahora, 13,5°,
+         lo de un brazo estirado en este trozo (L_BRAZO) */
+      var HOM = [2, -2];
+      var enY = function (P) { return manos(sobre(P, { b: aTorax(D.hombroX + L_BRAZO * Math.sin(AB), HY + HOM[0] + L_BRAZO * Math.cos(AB), HOM[1], [1, -0.3, 0.6]), hom: HOM }), [Math.sin(AB), Math.cos(AB), 0], [-Math.cos(AB), Math.sin(AB), 0]); };
       var a = enY({ pel: [0, PIE - 1.6, 0], p: pies });
       var b = enY({ pel: [0, 40, -24], giro: [0, 32, 0], col: [-3, 0, 0], cab: [-25, 0, 0], p: pies });
       return {
@@ -936,7 +943,7 @@
       var conManos = function (P, dedos, cerca) {
         return sobre(P, { mi: manoHacia(P, 'i', dedos, [-1, 0, 0], 'abierta', cerca ? cerca.mi.prono : null), md: manoHacia(P, 'd', [-dedos[0], dedos[1], dedos[2]], [1, 0, 0], 'abierta', cerca ? cerca.md.prono : null) });
       };
-      var arribaG = function (P, hom, cerca) { return conManos(sobre(P, { b: ARRIBA, hom: [hom, 0] }), [0, 1, 0], cerca); };
+      var arribaG = function (P, hom, cerca) { return conManos(sobre(P, { b: arribaCon(hom), hom: [hom, 0] }), [0, 1, 0], cerca); };
       /* el paso: el pie derecho, por el aire, y los brazos, ya al frente y subiendo */
       var p1 = conManos({ pel: [1.5, PIE - 2, 16], giro: [0, 3, 0], pi: pies, pd: { a: [-10, 17, 44], polo: [-0.1, 0.2, 1] }, td: reflejo(alAire(4, 0.12)), b: aTorax(D.hombroX - 1, HY - 9, 46, [1, 0.1, 0.6]) }, [0, 0.2, 1]);
       var g1 = arribaG({ pel: [0, 70, 50], giro: [0, 3, 0], pi: { suelo: [10, 0], abre: 6, talon: 22 }, pd: delante }, 3.5, p1);
