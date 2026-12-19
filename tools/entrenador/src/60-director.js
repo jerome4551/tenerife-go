@@ -187,9 +187,70 @@
     }
   }
   /* carga una coreografía */
+  /* (nota 142) LOS AJUSTES FINOS, POR COREOGRAFÍA. Siete arreglos del movimiento que no valen para todas: en unas quitan un tirón y
+     en otras lo ponen. Cada uno se aplica solo en las coreografías de esta tabla, que son aquellas en las que, MEDIDO, mejora y
+     no empeora nada (ni los tirones ni ninguna medida de la batería de contactos):
+       p · el peso: lo que despejar aparta una mano no cambia de velocidad de golpe (suave, paso 2);
+       r · el rodeo liso: el rodeo de un muslo entra y sale con la pendiente del camino (cilRodeo);
+       s · la salida seguida: al salir del rodeo (y antes de entrar) la mano conserva su velocidad y la cambia poco a poco (fueraDeRodeo);
+       a · el rodeo ancho: el rodeo empieza y acaba más lejos del muslo (RODEO_ANCHO cm en vez de RODEO_CERCA);
+       t · (nota 143) el tope blando: el brazo clavado a algo fijo llega a su tope poco a poco, y el cuerpo se arrima lo justo (clavar);
+       h · (nota 143) la bisagra recordada: el brazo tendido a un punto que se vuelve a resolver (al apartarlo de un muslo) se acuerda de
+           hacia dónde se doblaba, y la mano no se da la vuelta cuando queda recto (clavar, en 10-esqueleto.js).
+       e · (nota 143) el empuje de antes: la curva de «empuje» de parado lleva el exponente de las notas 141 y 142 (3,38) en vez del
+           de ahora (2,8). Con 2,8 se llega más deprisa a la postura final, y donde esa postura deja una pierna o un brazo recto del
+           todo, la rodilla o el codo dan un tirón mayor al llegar. Solo la llevan las coreografías en las que, medido, con la curva
+           nueva alguna medida quedaba peor que en la app (00-nucleo.js, EXP_EMPUJE).
+     La tabla la escribe `node tools/entrenador/pruebas/tirones.js --elegir` (mide las 799 con cada arreglo y sin él): no se toca a
+     mano. Si cambia una coreografía, el cuerpo o este fichero, `node tools/entrenador/pruebas/tirones.js` dice si alguna ha
+     empeorado respecto a lo apuntado (pruebas/tirones-apuntados.json), y entonces se vuelve a elegir. */
+  var FINO = {
+    /*FINO*/
+    'abrir-cerrar-manos': 'p', 'angeles-en-pared': 't', 'apertura-codos-manos-nuca': 'p', 'apertura-inversa-polea-un-brazo': 'rt',
+    'aperturas-inversas-polea': 'ph', 'buenos-dias-piernas-abiertas': 'p', 'caminar-de-lado': 'p', 'circulos-codos-manos-hombros': 'p',
+    'circulos-hombros': 'p', 'circulos-munecas-dedos-entrelazados': 'p', 'contractor-pecho': 'p', 'crunch-isometrico-pies-pared': 'p',
+    'crunch-lateral-de-pie': 't', 'curl-banda-cruzado': 'ps', 'curl-barra-z-agarre-estrecho': 'ph', 'curl-concentrado-barra': 'r',
+    'curl-femoral-de-pie-maquina': 'p', 'curl-femoral-de-pie-polea': 'ph', 'curl-fitball': 'ph', 'curl-martillo-alterno-botellas': 't',
+    'curl-martillo-cruzado': 'ps', 'curl-martillo-polea-cuerda': 'rt', 'curl-muneca-polea': 'p', 'curl-nordico': 'p', 'curl-polea-baja': 'p',
+    'curl-polea-una-mano': 'ph', 'curl-predicador-mancuerna': 'r', 'curl-suspension-una-mano': 'p', 'curl-tumbado-polea': 'p',
+    'desplazamiento-lateral': 'pt', 'dominada-con-toallas': 'ph', 'dominadas': 't', 'dominadas-agarre-ancho': 't', 'dominadas-arquero': 't',
+    'dominadas-comando': 't', 'dominadas-escapulares': 't', 'dominadas-lastradas': 't', 'dominadas-parciales': 't', 'dominadas-supinas': 't',
+    'elevacion-lateral-pierna-pie': 't', 'elevacion-lateral-polea': 'pt', 'elevacion-rodilla-de-pie': 'p', 'elevacion-talones-banda': 'ph',
+    'elevacion-talones-barra': 't', 'elevacion-talones-sentado-mancuernas': 'a', 'elevacion-tibial-de-pie': 't', 'encogimientos-sin-peso': 'ph',
+    'equilibrio-puntillas-talones': 't', 'estiramiento-cuadriceps-de-pie': 'pr', 'estiramiento-cuadriceps-tumbado': 'pr',
+    'estiramiento-cuello-botella': 'sa', 'estiramiento-dorsal-rodillas-banco': 't', 'estiramiento-durmiente-de-pie-pared': 'p',
+    'estiramiento-flexor-cadera-de-pie': 'p', 'estiramiento-hombro-cruzado': 'p', 'estiramiento-isquios-sentado': 'pt',
+    'estiramiento-lateral-brazos-arriba': 'p', 'estiramiento-pecho-manos-entrelazadas-espalda': 'ph', 'estiramiento-pecho-sentado': 'r',
+    'estiramiento-rana': 't', 'estiramiento-tobillo-sentado': 'p', 'estiramiento-trapecio-superior': 'p', 'estiramiento-triceps': 'r',
+    'extension-triceps-botella-una-mano': 'p', 'extension-triceps-cinta-suspension': 't', 'extension-triceps-polea-barra-v': 'p',
+    'flexion-arquero': 't', 'flexion-codos-pegados': 'e', 'flexion-despegue-manos': 'e', 'flexion-pica': 't', 'flexion-una-pierna': 't',
+    'fondos-anillas': 'e', 'fondos-maquina': 'ps', 'fondos-paralelas': 't', 'front-lever': 't', 'front-lever-agrupado': 't', 'giro-ruso': 'pr',
+    'hip-thrust-banco': 'p', 'hip-thrust-mancuernas': 'p', 'inclinacion-lateral-de-pie': 'pt', 'lanzamiento-balon-medicinal-suelo': 't',
+    'lanzamiento-balon-pared': 'e', 'limpiaparabrisas-colgado': 't', 'marcha-con-alcance-al-pie': 'pht', 'marcha-talon-punta': 'p', 'muscle-up': 't',
+    'ochos-brazo-tumbado': 'p', 'pajaros-de-pie-botellas': 'p', 'paseo-granjero-toalla': 'pr', 'patada-triceps-banco-inclinado': 'p',
+    'patada-triceps-botella': 'p', 'patada-triceps-dos-botellas': 'pe', 'patada-triceps-dos-mancuernas': 'p', 'patada-triceps-mancuerna': 'p',
+    'patada-triceps-polea': 'p', 'peso-muerto-barra': 'pht', 'peso-muerto-una-pierna-salto': 'ph', 'pies-a-la-barra': 't', 'pinza-discos': 'pe',
+    'plancha-alta-rotacion': 't', 'plancha-antebrazos': 't', 'plancha-lateral-pared': 'rt', 'press-banca-agarre-cerrado': 'e',
+    'press-declinado-maquina': 'p', 'press-hombro-una-mano-botella': 'ph', 'press-jm': 'e', 'press-pecho-maquina': 'p', 'press-suelo-botellas': 'sa',
+    'press-suelo-mancuernas': 'p', 'pull-through-polea': 'p', 'remo-alto-inclinado-mancuernas': 'pt', 'remo-barra-t': 'a',
+    'remo-deltoides-posterior-barra': 'pt', 'remo-invertido': 't', 'remo-meadows': 's', 'remo-menton-sentado-silla-latas': 'p',
+    'remo-polea-baja-una-mano': 'p', 'remo-renegado': 'e', 'remo-sentado-banda': 'p', 'retraccion-escapular-banda': 's',
+    'retraccion-escapular-codos-altos': 'p', 'rotacion-de-pie-brazos-cruzados': 'ph', 'rotacion-de-pie-brazos-largos': 'p',
+    'rotacion-externa-polea': 'pht', 'rotacion-interna-polea': 'ps', 'rotacion-tronco-de-pie': 'p', 'salto-desde-primer-escalon': 'p',
+    'salto-horizontal': 'pt', 'salto-rodillas-pecho': 'p', 'sentadilla-con-banda': 'pt', 'sentadilla-deslizando-pared': 'pt',
+    'sentadilla-hack-barra': 'p', 'sentadilla-hack-maquina': 'p', 'sentadilla-mancuernas': 'ph', 'sentadilla-multipower': 't',
+    'sentadilla-peso-corporal': 'pt', 'sentadilla-prisionero': 'pt', 'sentadilla-salto': 'pt', 'sentarse-levantarse': 'pt',
+    'subida-lateral-escalon': 'p', 'swing-kettlebell': 'p', 'tijeras-brazos-omoplatos': 'ph', 'tiron-dedos-enganchados': 'ps',
+    'toques-talon-laterales': 'p', 'torsion-tumbado-una-rodilla': 'p', 'zancada-estatica': 'p', 'zancada-lateral-mancuernas': 'p'
+    /*FIN-FINO*/
+  };
   Director.prototype.cargar = function (co) {
     var yo = this, n;
     this.co = co; this.K = {};
+    this.conPeso = this.rodeoLiso = this.rodeoSigue = this.rodeoAncho = this.topeBlando = this.bisagra = this.empuje141 = false;
+    for (n in COREO) if (COREO[n] === co) { n = FINO[n] || ''; this.conPeso = n.indexOf('p') >= 0; this.rodeoLiso = n.indexOf('r') >= 0; this.rodeoSigue = n.indexOf('s') >= 0; this.rodeoAncho = n.indexOf('a') >= 0; this.topeBlando = n.indexOf('t') >= 0; this.bisagra = n.indexOf('h') >= 0; this.empuje141 = n.indexOf('e') >= 0; break; }
+    RECUERDA_BISAGRA = this.bisagra;
+    EXP_EMPUJE = this.empuje141 ? EXP_EMPUJE_141 : EXP_EMPUJE_NUEVO;      /* (nota 143) antes de paradasDe, que es quien hace las curvas */
     for (n in PRESENTA) this.K[n] = resolver(PRESENTA[n]);
     /* y por el otro lado */
     ['asoma', 'asoma0', 'entra'].forEach(function (q) { yo.K[q + 'D'] = resolver(refleja(PRESENTA[q])); });
@@ -239,6 +300,51 @@
     this.tramo = s; this.tramoU = u;
     return { E: s.de === s.a ? A : mezclar(A, B, e), A: A, B: B, e: e, clavos: s.clavos ? s.clavos.map(clavo) : this.clavos };
   };
+  /* (nota 143; con el tope blando: FINO, la t) LO MENOS QUE HAY QUE MOVER EL CUERPO para que cada miembro clavado quede dentro de
+     su tope: el desplazamiento más corto (c) con el que, para todos, de la raíz (el hombro o la cadera, que se mueven con el
+     cuerpo) a su meta no hay más que su tope. Cada condición es una bola y juntas un trozo convexo del espacio: el punto más
+     cercano es uno solo y cambia sin saltos cuando cambian las metas. Se resuelve con cada bola cambiada por el plano que la toca
+     (n · c ≥ b), y se repite con los planos puestos al día (los miembros miden medio metro y el cuerpo se mueve milímetros: a la
+     segunda vuelta ya no cambia). Con planos, el punto más cercano está donde aprietan uno, dos o tres a la vez: se prueban todos
+     los grupos (son cuatro miembros como mucho) y vale el más corto de los que cumplen con todos. Si ninguno cumple (cuatro
+     miembros que piden cosas que no caben juntas), lo que más falta.
+     Y nunca más de tres veces lo que le falta al que más: dos miembros que tiran casi en contra solo «caben» apartando el cuerpo
+     de lado varios centímetros por unas décimas de milímetro. Ahí se queda en eso, y lo que falte lo pone el miembro, que llega
+     hasta donde llega. */
+  function arrimar(raices, metas, topes) {
+    var n = raices.length, c = [0, 0, 0], N = [], b = [], vuelta, i, j, k, v, l, f, peor, peor0 = 0, mejor, x, g, d;
+    var prueba = function (y) {
+      for (var q = 0; q < n; q++) if (punto(N[q], y) < b[q] - 1e-7) return;
+      if (!mejor || punto(y, y) < punto(mejor, mejor)) mejor = y;
+    };
+    for (vuelta = 0; vuelta < 4; vuelta++) {
+      peor = 0;
+      for (i = 0; i < n; i++) {
+        v = menos(metas[i], mas(raices[i], c)); l = largo(v); f = l - topes[i];
+        N[i] = l > 1e-6 ? por(v, 1 / l) : [0, 1, 0]; b[i] = f + punto(N[i], c);
+        if (f > peor) peor = f;
+      }
+      if (peor <= 0.0005) break;
+      if (!vuelta) peor0 = peor;
+      mejor = null;
+      for (i = 0; i < n; i++) {
+        prueba(por(N[i], b[i]));
+        for (j = i + 1; j < n; j++) {
+          g = punto(N[i], N[j]); d = 1 - g * g;
+          if (d > 1e-9) prueba(mas(por(N[i], (b[i] - g * b[j]) / d), por(N[j], (b[j] - g * b[i]) / d)));
+          for (k = j + 1; k < n; k++) {
+            x = cruz(N[j], N[k]); d = punto(N[i], x);
+            if (Math.abs(d) > 1e-6) prueba(por(mas(mas(por(x, b[i]), por(cruz(N[k], N[i]), b[j])), por(cruz(N[i], N[j]), b[k])), 1 / d));
+          }
+        }
+      }
+      if (!mejor) { j = 0; for (i = 1; i < n; i++) if (b[i] - punto(N[i], c) > b[j] - punto(N[j], c)) j = i; mejor = mas(c, por(N[j], b[j] - punto(N[j], c))); }
+      l = largo(mejor);
+      if (l > 3 * peor0) { c = por(mejor, 3 * peor0 / l); break; }
+      c = mejor;
+    }
+    return c;
+  }
   Director.prototype.clavar = function (E, A, B, e, clavos) {
     if (!clavos || !clavos.length) return E;
     var mats = this.esc.material, i, S, lista = [];
@@ -307,8 +413,28 @@
       }
     }
     /* si la vida (el aire, el peso) deja algo un pelo fuera de alcance, es el cuerpo el que se arrima: la mano no suelta
-       la barra. Mover la cadera mueve hombros y caderas lo mismo, así que se va corrigiendo lo que más falta, unas vueltas. */
-    for (vuelta = 0; vuelta < 4; vuelta++) {
+       la barra. Mover la cadera mueve hombros y caderas lo mismo, así que se va corrigiendo lo que más falta, unas vueltas.
+       (nota 143) Con el tope blando (FINO, la t) se arrima POCO A POCO, y LO JUSTO:
+       · poco a poco: el brazo clavado a una barra fija o a un punto dicho (lo que no depende de la postura: es a lo que una postura
+         puede no llegar) se deja estirar según lo lejos que le quede su agarre (topeBlando, en 10-esqueleto.js), no hasta un tope
+         fijo. Con el tope fijo, al salir de una postura a la que no llegaba pasaba, de un cuadro al siguiente, de recto a doblarse:
+         el codo se apartaba de golpe. Las piernas, las manos apoyadas (clavadas donde las deja su postura: ya llegan) y lo que se
+         agarra a algo que va con el cuerpo (la barra que se lleva en las manos, una máquina) siguen con su tope de siempre;
+       · lo justo: el cuerpo se mueve lo MENOS que hace falta para que todo lo clavado quede dentro de su tope (arrimar, más arriba).
+         Corrigiendo «lo que más falta», con las dos manos en la barra y a las dos faltándoles casi lo mismo, se arrima del todo
+         hacia una y la otra se queda con lo que sobre (los dos brazos de una postura simétrica, distintos); y cuando la que más
+         falta pasa a ser la otra, la cadera da un saltito de lado (0,16 cm de un cuadro al siguiente en el limpiaparabrisas colgado). */
+    if (this.topeBlando) {
+      var raices = [], dest = [], topes = [];
+      for (i = 0; i < lista.length; i++) {
+        q = lista[i]; L = E[q[0].charAt(1)]; brazo = q[0].charAt(0) === 'm'; c = q[2];
+        raices[i] = brazo ? L.hom : L.cad; dest[i] = q[1];
+        topes[i] = brazo && (c.en || (c.mat != null && mats[c.mat] && mats[c.mat].agarre && mats[c.mat].agarreFijo))
+          ? topeBlando(largo(menos(dest[i], raices[i])), D.brazo + D.antebrazo)
+          : (brazo ? D.brazo + D.antebrazo : D.muslo + D.pierna) - 0.02;
+      }
+      corr = arrimar(raices, dest, topes);
+    } else for (vuelta = 0; vuelta < 4; vuelta++) {
       peor = null; falta = 0.004;
       for (i = 0; i < lista.length; i++) {
         q = lista[i]; L = E[q[0].charAt(1)]; brazo = q[0].charAt(0) === 'm'; tope = (brazo ? D.brazo + D.antebrazo : D.muslo + D.pierna) - 0.02;
@@ -373,6 +499,7 @@
      s, el tramo ({ de, a, … }); guarda en él lo que encuentra (s.rodeo: null, o por mano { m, e1, e2, c1, c2, df }) */
   var RODEO_N = 24, RODEO_M = 12, RODEO_CERCA = 5, RODEO_REP = 16, RODEO_ENTRA = 1 / RODEO_M;
   Director.prototype.rodeoDe = function (s, A, B, clavos) {
+    RECUERDA_BISAGRA = !!this.bisagra;
     if (s.rodeo !== undefined) return s.rodeo;
     /* ya mirado en esta coreografía (otra vez el mismo paso, o el vídeo montado de nuevo): se guarda en el tramo tal como viene escrito */
     var o = s.src;
@@ -388,7 +515,7 @@
          haga falta, le pasa por encima) */
       for (j = 0; j <= RODEO_N && !m; j++) { a = apartaMano(E[j], k); if (a && a.c < 0.5) m = a.m; }
       if (!m) return;
-      var cerca = function (j) { return Math.max(manoEnMuslo(E[j], k, 'i', 0, 44), manoEnMuslo(E[j], k, 'd', 0, 44)) > -RODEO_CERCA; };
+      var cerca = function (j) { return Math.max(manoEnMuslo(E[j], k, 'i', 0, 44), manoEnMuslo(E[j], k, 'd', 0, 44)) > -(yo.rodeoAncho ? RODEO_ANCHO : RODEO_CERCA); };
       while (j1 < RODEO_N && !cerca(j1)) j1++;
       while (j2 > 0 && !cerca(j2)) j2--;
       j1 = Math.max(0, j1 - 1); j2 = Math.min(RODEO_N, j2 + 1);
@@ -412,6 +539,18 @@
          muñeca) pase sin tocarlo: se prueba el camino y, donde aún se mete, se abre un poco más (unas vueltas) */
       var q = { m: m, e1: j1 / RODEO_N, e2: j2 / RODEO_N, c1: c1, c2: c2, df: df, mas: [], iba: dis, eje: romin }, n, v, u, P, S, z, hubo;
       for (n = 0; n <= RODEO_M; n++) q.mas.push(0);
+      /* (nota 142) con el rodeo liso (FINO), la punta que cae en mitad del tramo: con qué pendiente llega a ella (o sale de ella)
+         el camino sin rodeo, visto desde el muslo, menos la del rodeo recto. La usa cilRodeo. La punta que cae en el principio o
+         en el final del tramo se queda como estaba. Va antes de abrir el rodeo, para que al abrirlo ya cuente con ella */
+      var pteRodeo = function (e, lado) {
+        var h = lado * 0.25 / RODEO_N, L = (q.e2 - q.e1) / h, Pa = mezclar(A, B, e), Pb = mezclar(A, B, e + h), ca, cb, g;
+        if (clavos && clavos.length) { Pa = yo.clavar(Pa, A, B, e, clavos); Pb = yo.clavar(Pb, A, B, e + h, clavos); }
+        ca = cilMuslo(Pa, k, m); cb = cilMuslo(Pb, k, m); g = cb[2] - ca[2];
+        while (g > 180) g -= 360;
+        while (g <= -180) g += 360;
+        return [(cb[0] - ca[0]) * L - (c2[0] - c1[0]), (cb[1] - ca[1]) * L - (c2[1] - c1[1]), g * L - df];
+      };
+      if (yo.rodeoLiso) { q.t0 = j1 > 0 ? pteRodeo(q.e1, -1) : null; q.t1 = j2 < RODEO_N ? pteRodeo(q.e2, 1) : null; }
       for (v = 0; v < 5; v++) {
         hubo = false;
         for (n = 1; n < RODEO_M; n++) {
@@ -431,6 +570,25 @@
         u = q.e2 - (q.e2 - q.e1) * RODEO_ENTRA * (3 - n) / 3; q.d1.push(munEnMuslo(yo.clavar(mezclar(A, B, u), A, B, u, clavos), k, m));
       }
       if (q.d0.indexOf(null) >= 0 || q.d1.indexOf(null) >= 0) q.d0 = q.d1 = null;
+      /* (nota 142) con la salida seguida (FINO), de la punta que cae en mitad del tramo: lo que la velocidad del rodeo se aparta de
+         la del camino del brazo justo en la punta (g, vista desde el muslo y por unidad de tramo), y cuánto tramo son RODEO_SIGUE
+         segundos a ese lado de la punta (x). Lo usa fueraDeRodeo */
+      if (yo.rodeoSigue && typeof s.curva === 'function') {       /* (un tramo suelto, de los de medir sin la vida, no trae su curva: ahí, el rodeo de siempre) */
+        var vistaDesdeMuslo = function (P, pos) { var M = marcoRodeo(P, m), w = menos(pos, P[m].cad); return M ? [punto(w, M.e), punto(w, M.s), punto(w, M.f)] : null; };
+        var posturaEn = function (e) { var P = mezclar(A, B, e); return clavos && clavos.length ? yo.clavar(P, A, B, e, clavos) : P; };
+        var cuandoEs = function (e) { var a = 0, b = 1, c, i; for (i = 0; i < 28; i++) { c = (a + b) / 2; if (s.curva(c) < e) a = c; else b = c; } return (a + b) / 2; };
+        var puntaDe = function (e0, lado) {
+          var h = 0.25 / RODEO_N, Pa = posturaEn(e0), Pr = posturaEn(e0 - lado * h), Pd = posturaEn(e0 + lado * h), ur = lado > 0 ? 1 - h / (q.e2 - q.e1) : h / (q.e2 - q.e1);
+          var a0 = vistaDesdeMuslo(Pa, Pa[k].mun), r1 = vistaDesdeMuslo(Pr, deCilMuslo(Pr, m, cilRodeo(q, ur))), d1 = vistaDesdeMuslo(Pd, Pd[k].mun), t0 = cuandoEs(e0), T = RODEO_SIGUE / (s.dur || 1), x, j, g = [];
+          if (!a0 || !r1 || !d1) return null;
+          x = lado > 0 ? s.curva(Math.min(1, t0 + T)) - e0 : e0 - s.curva(Math.max(0, t0 - T));
+          if (!(x > 1e-4)) return null;
+          for (j = 0; j < 3; j++) g[j] = lado * ((a0[j] - r1[j]) - (d1[j] - a0[j])) / h;
+          return { g: g, x: x };
+        };
+        if (j1 > 0 && (v = puntaDe(q.e1, -1))) { q.g1 = v.g; q.x1 = v.x; }
+        if (j2 < RODEO_N && (v = puntaDe(q.e2, 1))) { q.g2 = v.g; q.x2 = v.x; }
+      }
       (R = R || {})[k] = q;
     });
     this.metas = metas;
@@ -449,9 +607,18 @@
     }
   };
   /* el punto u (de 0 a 1) de un rodeo, visto desde su muslo */
+  /* (nota 142) EL RODEO LISO. El rodeo va recto (visto desde el muslo: a lo largo, a qué distancia del eje y con qué ángulo) de
+     donde la mano entra a donde sale. La mano no salta de sitio, pero sí de dirección: en cada punta venía por un lado y de un
+     cuadro al siguiente tira por otro. Con el rodeo liso (q.t0 y q.t1, que apunta rodeoDe) empieza con la pendiente que traía el
+     camino sin rodeo y acaba con la que lleva después: una curva de Hermite en vez de una recta. No vale para todas: donde la
+     mano sale de dentro del muslo, entrar en la punta con su pendiente es acercarse a él, el rodeo tiene que abrirse más y sale
+     peor. Por eso va por coreografía (FINO): solo donde, medido, mejora. */
   function cilRodeo(q, u) {
-    var x = u * RODEO_M, n = Math.min(RODEO_M - 1, Math.floor(x)), f = x - n;
-    return [q.c1[0] + (q.c2[0] - q.c1[0]) * u, q.c1[1] + (q.c2[1] - q.c1[1]) * u + q.mas[n] + (q.mas[n + 1] - q.mas[n]) * f, q.c1[2] + q.df * u];
+    var x = u * RODEO_M, n = Math.min(RODEO_M - 1, Math.floor(x)), f = x - n, h;
+    var c = [q.c1[0] + (q.c2[0] - q.c1[0]) * u, q.c1[1] + (q.c2[1] - q.c1[1]) * u + q.mas[n] + (q.mas[n + 1] - q.mas[n]) * f, q.c1[2] + q.df * u];
+    if (q.t0) { h = u * (1 - u) * (1 - u); c[0] += q.t0[0] * h; c[1] += q.t0[1] * h; c[2] += q.t0[2] * h; }
+    if (q.t1) { h = u * u * (u - 1); c[0] += q.t1[0] * h; c[1] += q.t1[1] * h; c[2] += q.t1[2] * h; }
+    return c;
   }
   /* (nota 141) EL RODEO ENTRA Y SALE SIN SALTO. El rodeo dice dónde va la muñeca respecto al MUSLO; fuera de él, la muñeca va
      donde la lleva el brazo. Sin la vida las dos cosas coinciden en las dos puntas del rodeo. Con ella (respira, el tronco llega
@@ -475,11 +642,34 @@
     return l < 0.05 ? null : { e: e, s: por(s, 1 / l), f: cruz(e, por(s, 1 / l)), l: l };
   }
   function munEnMuslo(E, k, m) { var M = marcoRodeo(E, m), v = menos(E[k].mun, E[m].cad); return M ? [punto(v, M.e), punto(v, M.s), punto(v, M.f)] : null; }
+  /* (nota 142) LA SALIDA SEGUIDA. En la punta del rodeo que cae en mitad del tramo la mano está en el mismo sitio venga por el rodeo
+     o por el camino del brazo, pero no lleva la misma velocidad: de un cuadro al siguiente cambiaba de dirección. Dentro del rodeo
+     no hay sitio para arreglarlo (acercarse a la punta con la dirección del brazo es acercarse al muslo); fuera, sí. Durante
+     RODEO_SIGUE segundos después de salir (y antes de entrar) la mano va por el camino del brazo más lo que le queda de la
+     velocidad del rodeo, que se apaga sin golpes (frena a ritmo constante y vuelve a ritmo constante: lo que menos aceleración
+     pide): sale del rodeo con su misma velocidad y se une al camino del brazo sin esquina. Se aparta de él, como mucho, una
+     quinta parte de lo que recorrería esa diferencia de velocidad en ese tiempo (uno o dos centímetros) */
+  var RODEO_SIGUE = 0.16, RODEO_ANCHO = 9, SIGUE_S = Math.SQRT1_2, SIGUE_A = 1 / (2 * Math.SQRT1_2 - 1);
+  function fueraDeRodeo(E, k, q, e) {
+    var n, w, g, M;
+    if (q.g2 && e > q.e2 && e < q.e2 + q.x2) { n = q.x2; w = (e - q.e2) / n; g = q.g2; }
+    else if (q.g1 && e < q.e1 && e > q.e1 - q.x1) { n = -q.x1; w = (q.e1 - e) / q.x1; g = q.g1; }
+    else return null;
+    M = marcoRodeo(E, q.m); if (!M) return null;
+    /* lo que queda de esa velocidad, sumado: al principio crece con ella; de ahí frena, da la vuelta y llega a cero parado */
+    w = w <= SIGUE_S ? w - SIGUE_A * w * w / 2 : SIGUE_A * (1 - w) * (1 - w) / 2;
+    return mas(E[k].mun, por(mas(por(M.e, g[0]), mas(por(M.s, g[1]), por(M.f, g[2]))), n * w));
+  }
   Director.prototype.rodear = function (E, s, A, B, e, clavos) {
     var r = this.rodeoDe(s, A, B, clavos), R = null, i, k, q, u, w, meta, D0, x, n, M, v;
     if (!r) return E;
     for (i = 0; i < 2; i++) {
-      k = LADOS[i]; q = r[k]; if (!q || e <= q.e1 || e >= q.e2) continue;
+      k = LADOS[i]; q = r[k]; if (!q) continue;
+      if (e <= q.e1 || e >= q.e2) {
+        meta = fueraDeRodeo(E, k, q, e); if (!meta) continue;
+        if (!R) R = { p: E.S.p, B: E.S.B, col: E.S.col, cab: E.S.cab, hom: E.S.hom, b: { i: E.S.b.i, d: E.S.b.d }, q: E.S.q, m: E.S.m, t: E.S.t };
+        clavar({ S: R, Bt: E.Bt, Bp: E.Bp, i: E.i, d: E.d }, 'm' + k, meta); continue;
+      }
       u = (e - q.e1) / (q.e2 - q.e1); w = CURVA.suave(entre(Math.min(u, 1 - u) / RODEO_ENTRA, 0, 1));
       meta = deCilMuslo(E, q.m, cilRodeo(q, u));
       if (w < 1 && q.d0 && !(u < 0.5 ? q.mas[1] : q.mas[RODEO_M - 1]) && (M = marcoRodeo(E, q.m))) {
@@ -495,27 +685,162 @@
   /* un tramo (de la repetición o de una secuencia) en su punto e (de 0 a 1, ya con su curva): mezclado, con lo clavado en su sitio, el
      rodeo y lo apartado (sin la vida: para medir y comprobar) */
   Director.prototype.enTramo = function (s, e) {
+    RECUERDA_BISAGRA = !!this.bisagra;
     var A = this.K[s.de], B = this.K[s.a], cl = s.clavos ? s.clavos.map(clavo) : this.clavos, E = s.de === s.a ? A : mezclar(A, B, e);
     E = this.clavar(E, A, B, e, cl);
     if (s.de !== s.a) E = this.rodear(E, s, A, B, e, cl);
     return this.despejar(E, cl);
   };
-  /* lo apartado no da tirones: en lo que se ve, de un cuadro al siguiente cambia como mucho VAP cm por segundo. Cuando la mano pasa de
-     un lado del muslo al otro, o el muslo le sale al paso de golpe, se desliza a su sitio (un décimo de segundo) en vez de saltar. En una
-     postura mantenida es exacto, y también en el primer cuadro tras un corte. E0, antes de apartar; E1, apartado del todo */
-  var VAP = 90;
+  /* LO APARTADO NO DA TIRONES. A una mano libre la aparta de los muslos despejar, y a veces de golpe: la mano cruza el borde de la
+     pernera (un escalón de centímetro y medio), pasa de un lado del muslo al otro, el muslo le sale al paso, o el brazo, casi
+     estirado, se vuelve a resolver (acortarlo 3 mm le mueve el codo 2 o 3 cm de lado). E0 es el esqueleto antes de despejar; E1,
+     despejado del todo. Dos pasos:
+     1) EL TOPE DE SIEMPRE. Lo que despejar mueve la muñeca cambia como mucho VAP cm/s (1,5 cm por cuadro a 60 por segundo): con
+        más, el brazo se resuelve hacia donde llega. En una postura mantenida, exacto.
+     2) EL PESO (nota 142; solo en las coreografías que lo tienen apuntado: FINO, más arriba). Con solo el tope, un escalón de centímetro y medio cabía entero en un cuadro: en el peso muerto con
+        barra, donde las manos suben rozando los muslos, la mano saltaba cada vez que cruzaba el borde de la pernera; y el codo
+        del brazo casi estirado saltaba aunque la muñeca casi no se moviera. Ahora el brazo que se ve sigue al del paso 1, pero
+        no cambia de velocidad de golpe si el de E0 no lo hace:
+        · mientras el del paso 1 se mueva con suavidad (su velocidad cambia menos de AAP cm/s cada segundo), va con él, exacto;
+        · si cambia de velocidad de golpe y E0 no, el golpe lo ha puesto despejar: el brazo cambia de velocidad lo que cambie E0
+          y, de lo demás, solo AAP; y lo que le quede para estar donde el del paso 1 lo recorre como algo con peso (todo lo deprisa
+          que pueda sin pasarse: la velocidad desde la que aún frena a tiempo). Un escalón de 1,5 cm lo cubre en una décima de
+          segundo, arrancando y frenando;
+        · si E0 también cambia de golpe (el movimiento es así: un salto, un tramo que arranca, un rodeo que empieza o acaba), va
+          con él tal cual, y lo que le faltara por llegar espera a otro cuadro.
+        Se mide en el giro de los dos huesos del brazo respecto al tórax (no en la muñeca: no se vuelve a resolver el brazo, que
+        es lo que movía el codo), en centímetros de muñeca. AAP crece:
+        · en lo rápido, con el cuadrado de la velocidad (la del brazo sin despejar o la de las rodillas respecto al tórax, la
+          mayor, y de cada una la menor de dos cuadros: un salto no es ir deprisa; hasta VAP cm/s no crece): un muslo que sube
+          deprisa hacia la mano hay que esquivarlo deprisa, y ahí no se ve;
+        · y, si al acabar el tramo esa mano queda clavada (this.plazo: por mano, los segundos que faltan; finDe), lo que haga
+          falta para haber llegado para entonces: lo clavado es exacto, y la mano que aún venía de camino saltaría a su sitio.
+        Y NUNCA A COSTA DE METERSE EN UN MUSLO: ir más despacio que el despejado es quedarse atrás, y atrás puede ser dentro. Si
+        la mano del brazo que se ve se mete en un muslo una décima de centímetro más que la del paso 1, el brazo se le acerca lo justo.
+     En el primer cuadro tras un corte, y con la mano clavada, es exacto. */
+  var VAP = 90, AAP = 600;
+  /* el giro (un vector: su eje, por su ángulo en radianes) que lleva una dirección a otra por el camino corto; y una dirección, girada */
+  function giroDe(a, b) { var c = cruz(a, b), s = largo(c); return s < 1e-9 ? [0, 0, 0] : por(c, Math.atan2(s, punto(a, b)) / s); }
+  function conGiro(a, g) { var n = largo(g); return n < 1e-9 ? a : unidad(girar(a, por(g, 1 / n), n / RAD), a); }
+  /* los giros de los dos huesos de un brazo, en lo que mueven (cm; con f, por segundo): el brazo entero, medido en la muñeca, y el
+     antebrazo sobre él */
+  function giroBrazo(gu, gl, f) {
+    var W = (D.brazo + D.antebrazo) * f, w = D.antebrazo * f;
+    return [W * gu[0], W * gu[1], W * gu[2], w * (gl[0] - gu[0]), w * (gl[1] - gu[1]), w * (gl[2] - gu[2])];
+  }
+  function largo6(x) { return Math.sqrt(x[0] * x[0] + x[1] * x[1] + x[2] * x[2] + x[3] * x[3] + x[4] * x[4] + x[5] * x[5]); }
   Director.prototype.suave = function (E0, E1, dt, clavos) {
-    var ap = this.ap, exacto = !ap || !(dt > 0) || dt > 0.25 || (this.modo === 'postura' && this.w >= 1), tope = VAP * dt, fija = {}, R = null, i, k, c, p, d, l;
-    if (!ap) ap = this.ap = { i: [0, 0, 0], d: [0, 0, 0] };
+    var ap = this.ap, exacto = !ap || !(dt > 0) || dt > 0.25, quieto = this.modo === 'postura' && this.w >= 1, fija = {}, R = null, W = D.brazo + D.antebrazo, rod = {}, vr = 0, fin = this.plazo;
+    var i, j, k, c, a, b, p, g0u, g0l, g1u, g1l, m0, m1, fu, fl, f1, dobla, d, l, h, f, V, VB, e, x, y, z, s, su, Ex, acel, bisP, tope = VAP * dt;
+    if (!ap) ap = this.ap = { i: [0, 0, 0], d: [0, 0, 0], s: { i: null, d: null, rod: null } };
     if (clavos) for (i = 0; i < clavos.length; i++) { c = clavos[i]; if (c && c.que.charAt(0) === 'm') fija[c.que.charAt(1)] = true; }
+    /* 1) el tope de siempre: lo que despejar mueve la muñeca cambia como mucho VAP cm/s */
     for (i = 0; i < 2; i++) {
       k = LADOS[i]; p = menos(E1[k].mun, E0[k].mun); d = menos(p, ap[k]); l = largo(d);
-      if (exacto || fija[k] || l <= tope) { ap[k] = p; continue; }
+      if (exacto || quieto || fija[k] || l <= tope) { ap[k] = p; continue; }
       ap[k] = mas(ap[k], por(d, tope / l));
       if (!R) R = { p: E1.S.p, B: E1.S.B, col: E1.S.col, cab: E1.S.cab, hom: E1.S.hom, b: { i: E1.S.b.i, d: E1.S.b.d }, q: E1.S.q, m: E1.S.m, t: E1.S.t };
       clavar({ S: R, Bt: E1.Bt, Bp: E1.Bp, i: E1.i, d: E1.d }, 'm' + k, mas(E0[k].mun, ap[k]));
     }
+    if (R) { E1 = armar(R); R = null; }
+    if (!this.conPeso) return E1;
+    /* 2) el peso. Lo deprisa que van las rodillas respecto al tórax */
+    ap = ap.s;
+    for (i = 0; i < 2; i++) { k = LADOS[i]; rod[k] = aLocal(E1.Bt, menos(E1[k].rod, E1.tor)); if (ap.rod && !exacto) vr = Math.max(vr, largo(menos(rod[k], ap.rod[k])) / dt); }
+    ap.rod = rod; x = vr; vr = Math.min(vr, ap.vr || 0); ap.vr = x;      /* (la menor de dos cuadros: un salto no es ir deprisa) */
+    for (i = 0; i < 2; i++) {
+      k = LADOS[i]; a = E0.S.b[k]; b = E1.S.b[k]; c = ap[k];
+      if (exacto || fija[k] || !c) { ap[k] = { u: b.u, l: b.l, a: a, b: b, V: null, ap: mas(por(menos(b.u, a.u), D.brazo), por(menos(b.l, a.l), D.antebrazo)) }; continue; }
+      /* (nota 143; con la bisagra recordada) la bisagra del brazo del paso 1, que es según la que va a mirar la mano del que se ve */
+      bisP = null;
+      if (this.bisagra) { x = cruz(b.u, b.l); if (largo(x) < 0.05) x = cruz(b.u, b.b || b.h || aLocal(E1.Bt, [0, 0, 1])); bisP = unidad(x, [1, 0, 0]); }
+      /* lo que se han movido desde el cuadro anterior el brazo sin despejar (m0) y el despejado (m1), en cm/s */
+      g0u = giroDe(c.a.u, a.u); g0l = giroDe(c.a.l, a.l); m0 = giroBrazo(g0u, g0l, 1 / dt);
+      g1u = giroDe(c.b.u, b.u); g1l = giroDe(c.b.l, b.l); m1 = giroBrazo(g1u, g1l, 1 / dt);
+      /* el brazo que se ve, movido lo mismo que el despejado; y lo que le falta para estar donde él */
+      fu = conGiro(c.u, g1u); fl = conGiro(c.l, g1l);
+      d = giroBrazo(giroDe(fu, b.u), giroDe(fl, b.l), 1); l = largo6(d);
+      x = Math.max(vr, c.V ? Math.min(largo6(m0), largo6(c.m0)) : 0) / VAP;
+      acel = Math.max(AAP * Math.max(1, x * x), fin && fin[k] > 0 ? 4 * l / (fin[k] * fin[k]) : 0); tope = acel * dt;
+      /* la velocidad con la que iría con él y llegaría a él: la suya, más la mayor desde la que, frenando, aún no se pasa */
+      h = tope / 2; f = l > 1e-9 ? Math.min(l / dt, Math.sqrt(h * h + 2 * acel * l) - h) / l : 0;
+      V = []; for (j = 0; j < 6; j++) V[j] = m1[j] + d[j] * f;
+      VB = null;
+      if (c.V) {
+        /* lo que cambia de velocidad de más sobre lo que cambia el brazo sin despejar (e), y lo que cambia en total */
+        e = []; x = 0; y = 0;
+        for (j = 0; j < 6; j++) { e[j] = V[j] - c.V[j] - (m0[j] - c.m0[j]); x += e[j] * e[j]; y += (V[j] - c.V[j]) * (V[j] - c.V[j]); }
+        x = Math.sqrt(x); y = Math.sqrt(y);
+        if (y > tope) {
+          /* cambia de golpe. Si es más de lo que cambia el brazo sin despejar, lo pone despejar: lo que cambie aquel y, de lo demás, AAP */
+          if (x > tope) { VB = []; s = 0; for (j = 0; j < 6; j++) { VB[j] = V[j] - e[j] * (1 - tope / x); s += (VB[j] - c.V[j]) * (VB[j] - c.V[j]); } }
+          /* y si no (el golpe es del movimiento), va con el despejado tal cual: lo que le faltara por llegar espera a otro cuadro */
+          V = VB && Math.sqrt(s) < y ? VB : m1;
+        }
+      }
+      /* de ir con el despejado, lo que se desvía */
+      s = []; for (j = 0; j < 6; j++) s[j] = (V[j] - m1[j]) * dt;
+      su = [s[0] / W, s[1] / W, s[2] / W];
+      fu = conGiro(fu, su); fl = conGiro(fl, [su[0] + s[3] / D.antebrazo, su[1] + s[4] / D.antebrazo, su[2] + s[5] / D.antebrazo]);
+      if (largo6(giroBrazo(giroDe(fu, b.u), giroDe(fl, b.l), 1)) < 0.005) { fu = b.u; fl = b.l; }                 /* ya está en su sitio */
+      else {
+        /* no a costa de meterse en un muslo: si la mano entra una décima de centímetro más que la del paso 1, el brazo se le acerca lo justo
+           (se mezclan sus ángulos; unas vueltas de tanteo). Ahí puede dar un tirón: lo primero es no atravesarlo */
+        if (largo(mas(por(menos(b.u, fu), D.brazo), por(menos(b.l, fl), D.antebrazo))) > 0.1) {
+          z = Math.max(manoEnMuslo(E1, k, 'i'), manoEnMuslo(E1, k, 'd'), 0) + 0.1;
+          x = 0; y = 1; su = fu; s = fl;
+          for (j = 0; j < 5; j++) {
+            h = j ? (x + y) / 2 : 0;
+            fu = h ? arco(su, b.u, h) : su; fl = h ? arco(s, b.l, h) : s;
+            Ex = { u: fu, l: fl, b: b.b }; if (bisP) { Ex.h = b.h; Ex.bis = bisP; }        /* (nota 143) la mano, como se va a ver */
+            Ex = armar({ p: E1.S.p, B: E1.S.B, col: E1.S.col, cab: E1.S.cab, hom: E1.S.hom, b: k === 'i' ? { i: Ex, d: E1.S.b.d } : { i: E1.S.b.i, d: Ex }, q: E1.S.q, m: E1.S.m, t: E1.S.t });
+            if (Math.max(manoEnMuslo(Ex, k, 'i'), manoEnMuslo(Ex, k, 'd')) > z) x = h; else { y = h; if (!j) break; }
+          }
+          if (y > 0) { fu = y < 1 ? arco(su, b.u, y) : b.u; fl = y < 1 ? arco(s, b.l, y) : b.l; }        /* (la velocidad que llevaba no cambia por esto) */
+        }
+        /* el codo, del lado del despejado. Girando cada hueso por su cuenta, un brazo casi estirado puede quedar doblado hacia otro
+           lado que el del paso 1, y la mano, que mira según se dobla el codo, se daría la vuelta: si lo que se dobla uno y otro
+           (fb, f1: lo que el antebrazo se aparta de la línea del brazo) apuntan a más de 40° uno de otro, o el del paso 1 va recto y
+           este no, el brazo se le acerca lo justo */
+        f1 = sinParte(b.l, b.u); z = largo(f1);
+        dobla = function (u, l) { var fb = sinParte(l, u), n = largo(fb); return z > 0.04 ? (n > 0.04 && punto(fb, f1) < 0.766 * n * z) : n > 0.1; };
+        if (dobla(fu, fl)) {
+          x = 0; y = 1; su = fu; s = fl;
+          for (j = 0; j < 5; j++) { h = (x + y) / 2; if (dobla(arco(su, b.u, h), arco(s, b.l, h))) x = h; else y = h; }
+          fu = y < 1 ? arco(su, b.u, y) : b.u; fl = y < 1 ? arco(s, b.l, y) : b.l;
+        }
+      }
+      /* y, como en el paso 1, lo que la muñeca queda apartada de donde la lleva el brazo sin despejar cambia como mucho VAP cm/s: si con
+         todo lo anterior cambia más, el brazo se queda entre el del cuadro de antes (movido como el brazo sin despejar) y este */
+      p = mas(por(menos(fu, a.u), D.brazo), por(menos(fl, a.l), D.antebrazo));
+      if (c.ap) {
+        l = largo(menos(p, c.ap));
+        if (l > VAP * dt * 1.02) {
+          su = conGiro(c.u, g0u); s = conGiro(c.l, g0l); h = VAP * dt / l;
+          fu = arco(su, fu, h); fl = arco(s, fl, h); p = mas(por(menos(fu, a.u), D.brazo), por(menos(fl, a.l), D.antebrazo));
+        }
+      }
+      if (fu !== b.u) {
+        if (!R) R = { p: E1.S.p, B: E1.S.B, col: E1.S.col, cab: E1.S.cab, hom: E1.S.hom, b: { i: E1.S.b.i, d: E1.S.b.d }, q: E1.S.q, m: E1.S.m, t: E1.S.t };
+        R.b[k] = { u: fu, l: fl, b: b.b };
+        /* (nota 143; con la bisagra recordada: FINO, la h) la mano de este brazo mira según la bisagra del brazo del paso 1 (b), no
+           según la suya: girando cada hueso por su cuenta, a un brazo casi recto le queda una doblez mínima hacia cualquier lado, y
+           la mano, que mira según se dobla el codo, se da la vuelta con ella (150° en la sentadilla con mancuernas: por eso no
+           podía llevar «el peso») */
+        if (bisP) { R.b[k].h = b.h; R.b[k].bis = bisP; }
+      }
+      ap[k] = { u: fu, l: fl, a: a, b: b, V: V, m0: m0, ap: p };
+    }
     return R ? armar(R) : E1;
+  };
+  /* a cada mano que el tramo siguiente (o la postura en la que acaba la secuencia) va a clavar, los segundos de reloj que le quedan a este */
+  Director.prototype.finDe = function (tr, v) {
+    var L = this.modo === 'rep' ? this.rep : this.sec, i = L ? L.indexOf(tr) : -1, sig, cs, c, j, fin = null, queda = (tr.t0 + tr.dur - this.tau) / v;
+    if (i < 0 || !(v > 0)) return null;
+    sig = this.modo === 'rep' ? L[(i + 1) % L.length] : L[i + 1];
+    cs = sig ? (sig.clavos ? sig.clavos.map(clavo) : this.clavos) : (this.co && this.meta !== 'listo' && !this.suelto(this.meta) ? this.clavosDe(this.meta) : null);
+    if (cs) for (j = 0; j < cs.length; j++) { c = cs[j]; if (c && c.que.charAt(0) === 'm') (fin = fin || {})[c.que.charAt(1)] = queda; }
+    return fin;
   };
   /* (22-11-2026) la mano no gira de golpe. Hacia dónde mira la palma sale de la bisagra del codo, del prono y de lo que la postura
      diga en el mundo, y hay momentos en que eso cambia de un cuadro al siguiente: el brazo que llega a estirarse del todo (de ahí
@@ -545,6 +870,7 @@
      esté metida en uno, por honda que esté (en movimiento, despejar solo aparta lo que roza): hacia fuera del eje del muslo, hasta que
      no lo toque. Menos las manos que la coreografía lleva clavadas en esa postura (agarran algo fijo o apoyan en el suelo) */
   Director.prototype.clave = function (P, co, nombre) {
+    RECUERDA_BISAGRA = !!this.bisagra;
     var E = resolver(P), fijas = {}, i, k, n, r, S = null;
     var suelta = !!(co && co.sinClavos && co.sinClavos.indexOf(nombre) >= 0);
     (suelta ? [] : (co && ((co.clavosEn && co.clavosEn[nombre]) || co.clavos)) || []).forEach(function (q) { if (typeof q === 'string' && q.charAt(0) === 'm') fijas[q.charAt(1)] = true; });
@@ -581,7 +907,7 @@
   Director.prototype.aSecuencia = function (lista, desde) {
     var de = desde || this.meta || this.inicio, t0 = 0;
     this.sec = lista.map(function (s) { var r = { de: de, a: s[0], t0: t0, dur: s[1], curva: CURVA[s[2] || 'suave'] || CURVA.suave, clavos: s[3], src: s }; de = s[0]; t0 += s[1]; return r; });
-    paradasDe(this.sec, false);
+    EXP_EMPUJE = this.empuje141 ? EXP_EMPUJE_141 : EXP_EMPUJE_NUEVO; paradasDe(this.sec, false);
     this.rodeos(this.sec);
     this.secT = t0; this.tau = 0; this.modo = 'sec'; this.Eprev = this.E; this.w = this.E ? 0 : 1; this.durW = 0.45; this.rastro = [];
     this.metaPrev = this.meta;
@@ -605,6 +931,7 @@
   Director.prototype.gestoPara = function (momento, n) { var l = GESTOS_DE[momento] || []; return l.length ? l[(n >>> 0) % l.length] : null; };
   /* un cuadro: avanza el tiempo y pinta */
   Director.prototype.cuadro = function (dt, parado) {
+    RECUERDA_BISAGRA = !!this.bisagra;      /* (nota 143) la de esta coreografía: 10-esqueleto.js, clavar */
     /* la cámara lenta («½×») es para el ejercicio: de cerca, el presentador saluda y aconseja a su velocidad */
     var esc = this.esc, E, v = parado ? 0 : this.busto ? 1 : this.vel, yo = this, A, B, e = 0, clavos = null, i, tr = null;
     this.t += dt;
@@ -653,6 +980,8 @@
       this.w = Math.min(1, this.w + dt / this.durW);
       E = mezclar(this.Eprev, E, CURVA.suave(this.w));
     }
+    /* (nota 142) para el peso de suave: a qué mano la van a clavar al acabar el tramo, y cuánto le queda */
+    this.plazo = this.conPeso && tr && !this.busto ? this.finDe(tr, v) : null;
     E = this.sinGolpe(this.suave(E, this.despejar(E, clavos), dt, clavos), dt);
     this.E = E;
     this.vida.mide(E, parado ? 0 : dt);

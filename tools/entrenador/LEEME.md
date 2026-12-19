@@ -49,7 +49,7 @@ vectorial que se mueve dentro de la app. Aquí están sus fuentes; lo que la app
 | `src/90-huellas.js` | lo escribe `construir.py`: la huella de los pasos con los que se hizo cada coreografía (todas; al motor van las del bloque 1 y a cada trozo, las suyas) |
 | `src/95-trozos.js` | las coreografías, por trozos: qué fichero tiene cada ejercicio, y pedirlo cuando hace falta (`pedir`, `todo`, `_trozo`) |
 | `src/99-salida.js` | `window.TG_ENTRENADOR` |
-| `pruebas/` | hojas de contacto, un ejercicio desde varios lados (`vistas.html`), el repaso paso a paso contra la ficha (`repaso.py`), las medidas de una postura (`mide.js`), el camino de una postura a otra (`camino.js`: dónde una zapatilla baja del suelo), los contactos (`contactos.js`: el suelo, las paredes, la mano que se apoya y las manos en los muslos, de todas o de una; lo usa la auditoría), el movimiento (`movimiento.js`), la mano contra la cabeza (`manocabeza.js`), las manos de las posturas reflejadas (`espejos.js`), las posturas giradas, dadas la vuelta o corridas (`rotada.js`), desde dónde ve la cámara a Jérôme (`camara.js`: quién se da la vuelta y queda de espaldas), los gestos fotograma a fotograma, el reproductor suelto, las capturas y la grabación a MP4 |
+| `pruebas/` | hojas de contacto, un ejercicio desde varios lados (`vistas.html`), el repaso paso a paso contra la ficha (`repaso.py`), las medidas de una postura (`mide.js`), el camino de una postura a otra (`camino.js`: dónde una zapatilla baja del suelo), los contactos (`contactos.js`: el suelo, las paredes, la mano que se apoya y las manos en los muslos, de todas o de una; lo usa la auditoría), el movimiento (`movimiento.js`), la mano contra la cabeza (`manocabeza.js`), los tirones (`tirones.js`, con lo apuntado en `tirones-apuntados.json`: nota 142), la muñeca de la mano apoyada (`muneca.js`: solo mide; nota 143), las manos de las posturas reflejadas (`espejos.js`), las posturas giradas, dadas la vuelta o corridas (`rotada.js`), desde dónde ve la cámara a Jérôme (`camara.js`: quién se da la vuelta y queda de espaldas), los gestos fotograma a fotograma, el reproductor suelto, las capturas y la grabación a MP4 |
 | `muestra/` | la página de muestra (un solo fichero, para enseñarla en el móvil) |
 
 ## Por trozos (16 de noviembre de 2026)
@@ -1232,9 +1232,12 @@ se tocan (salvo el cuello de 48 y los codos de una); cambia cómo se va de una a
   una postura, nada cambia: los empalmes de «entra», «lineal» y «sale» de `porPosturas` quedan como estaban.
   - `lineal` con una sola parada enlaza por la otra punta EXACTAMENTE a la velocidad de antes (sube a 1,2 y vuelve a 1): si
     no, al tramo de al lado se le añadía un escalón del 11 %.
-  - `empuje` de parado es `1 − (1 − t²)^3,38`: punta de 1,79 veces la media al 42 % del tiempo. Ajustada a cinco subidas de
-    sentadilla de personas (capturas libres de CMU, sujetos 13, 14 y 86: la altura de la cadera, de parado a parado). La de
-    antes se apartaba de ellas un 17 % del recorrido; «suave», un 8 %; esta, un 2,7 %.
+  - `empuje` de parado era `1 − (1 − t²)^3,38` (desde la nota 143 el exponente es 2,8, y 3,38 solo en las coreografías con la
+    letra `e`: abajo): punta de 1,79 veces la media al 42 % del tiempo. Medida (nota 142) contra 22
+    subidas de 7 personas (13 de sentadilla y 9 de agacharse y levantar; capturas libres de CMU, sujetos 02, 13, 14, 23, 26,
+    74 y 86: la altura de la cadera, de parado a parado): se aparta de ellas un 7,2 % del recorrido; la de antes, un 18,7 %;
+    «suave», un 7,7 %. El mejor exponente es 3,0 (6,9 %), pero probando en la persona que no entra en el ajuste sale peor
+    (7,7 %) que 3,38: se queda. (La nota 141 decía «un 2,7 %»: eran cinco subidas de tres personas, elegidas a mano.)
   - «sale», «entra», «rebote», «suave» y «muySuave» no se tocan.
 - **El rodeo del muslo entra y sale sin salto** (`rodear`, `rodeoDe`: `q.d0`, `q.d1`, `marcoRodeo`). Con la vida, donde el
   rodeo empieza o acaba la muñeca saltaba de «donde la trae el brazo» a «donde dice el rodeo» (de milímetros a 1 cm), y con el
@@ -1248,7 +1251,7 @@ se tocan (salvo el cuello de 48 y los codos de una); cambia cómo se va de una a
   Ahora va recta, o levantada lo justo para que el tupé quede a 2 cm del suelo. Quedan fuera, adrede: estiramientos y yoga,
   gateos, las picas (la cabeza va entre los brazos) y lo que su ficha dice de otra manera («con la mirada al frente»).
 - **La flexión diamante, con los codos más cerca** (`polo` de `juntas`): el brazo se abría 38° respecto al cuerpo; ahora, 18°
-  (entre los 5° de la de codos pegados y los 25° de la normal).
+  (entre los 5° de la de codos pegados y los 25° de la normal). *(La nota 142 lo cambió: 25°, lo mismo que la normal, por regla.)*
 - **El crunch en polea, con margen**: los ramales de la cuerda pasaban la prueba `cabeza-barra-vida` según pillara la
   respiración (en 57 repeticiones seguidas, 19 pasaban de 1,5 cm). El puño, 1,5 cm más arriba y 1 cm más atrás: ninguna.
 - **Lo que no mide la auditoría y se midió aparte** (herramientas de la nota, fuera del repositorio): el mayor cambio de
@@ -1259,6 +1262,164 @@ se tocan (salvo el cuello de 48 y los codos de una); cambia cómo se va de una a
   donde las manos rozan los muslos); el rodeo se une al camino del brazo en esquina cuando acaba a media carrera; y el marco
   del muslo (`frenteMuslo`) gira deprisa con la rodilla casi recta (la extensión de rodilla sentado: de 14° a 21° de rodilla el
   frente gira 23°, y la mano que rodea ese muslo se mueve 5 cm en el primer 2 % del tramo).
+
+### Lo que salió en la nota 142 (18 de diciembre de 2026)
+
+**Lo que la nota 141 dejó sin rematar** (Jerome, al leer su lista de «lo que no sale perfecto»: «Lo que no sale perfecto debe
+salir perfecto. Ya»). Cinco cosas. Las posturas no cambian (salvo los codos de la flexión diamante y la cadera de partida de la
+elevación de piernas colgado); los tiempos y las curvas escritas, tampoco.
+
+- **Los tirones se miden bien, y ya hay prueba** (`pruebas/tirones.js`, `pruebas/tirones-apuntados.json`). La nota 141 medía el
+  mayor cambio de velocidad de un cuadro al siguiente con una sola fase y dijo «14 empeoran». Esa medida depende del instante en
+  que cae cada cuadro: una esquina del camino cae entre dos cuadros y se reparte entre ellos, y la MISMA coreografía con el MISMO
+  motor cambia un 46 % (la mediana de las 799) solo por empezar un cuarto de cuadro más tarde. Ahora todo se mide cuatro veces
+  (0, ¼, ½ y ¾ de cuadro) y de cada medida se toma la mayor; y se mide de un cuadro al siguiente y en dos cuadros. Una medida
+  está peor si pasa a la otra en más de 2 cm/s y en más de un 5 %. Así medido, de antes de la nota 141 a la nota 141 empeoraban
+  8 coreografías (no 14: el peso muerto con barra, la más citada, no empeoraba) y mejoraban 442; con esta nota no empeora
+  ninguna y mejoran 488. `tirones.js` compara lo que da el módulo con lo apuntado y sale con 1 si alguna empeora; `--apuntar` apunta.
+- **Los ajustes finos, por coreografía** (`FINO`, en `60-director.js`). Los tirones que quedaban son de cuando una mano esquiva
+  un muslo: el rodeo se une en esquina al camino del brazo, y `despejar` aparta la mano de golpe. Cuatro arreglos; ninguno vale
+  para todas (cada uno quita tirones en unas y los pone en otras: junto al muslo, un centímetro cambia lo que hace `despejar`),
+  así que cada coreografía lleva solo los que, MEDIDOS, la mejoran sin empeorarle nada, ni en tirones ni en la batería de
+  contactos:
+  - `p`, **el peso** (`suave`, paso 2): lo que `despejar` aparta una mano ya no cambia de velocidad de golpe; el brazo sigue al
+    despejado como algo con peso, sin meterse en el muslo más de una décima de centímetro que él;
+  - `r`, **el rodeo liso** (`cilRodeo`, `rodeoDe`: `q.t0`, `q.t1`): el rodeo entra y sale con la pendiente que trae el camino;
+  - `s`, **la salida seguida** (`fueraDeRodeo`, `rodeoDe`: `q.g1`, `q.g2`): al salir del rodeo (y antes de entrar) la mano
+    conserva su velocidad y la cambia a ritmo constante durante 0,16 s; se aparta del camino del brazo uno o dos centímetros;
+  - `a`, **el rodeo ancho** (`RODEO_ANCHO`): el rodeo empieza y acaba a 9 cm del muslo en vez de a 5.
+  Llevan alguno 103 coreografías (`p`: 80; `r`: 7; `ps`: 5; `pr`: 4; `a`: 3; `s`: 2; `sa`: 2). Las otras 696 se mueven
+  exactamente como con la nota 141, salvo las dos que cambian de postura (la flexión diamante y la elevación de piernas
+  colgado). La tabla la escribe `tirones.js --elegir`, con las reglas que trae en su cabecera: no se
+  toca a mano. Si cambia una coreografía, el cuerpo (`20-figura.js`) o el Director, `tirones.js` dice si algo ha empeorado; si
+  lo ha hecho, se vuelve a elegir, se construye y se apunta.
+- **La curva de «empuje», medida contra más gente** (`00-nucleo.js`). La nota 141 decía «un 2,7 %»: eran cinco subidas de
+  sentadilla de tres personas, elegidas a mano. Buscadas con un programa en las capturas libres de CMU (la cadera sube de parado
+  a parado, con los pies plantados): 22 subidas de 7 personas (13 de sentadilla y 9 de agacharse y levantar). La curva se aparta
+  de ellas un 7,2 % del recorrido; la de antes, un 18,7 %; «suave», un 7,7 %. El exponente que mejor ajusta es 3,0 (6,9 %), pero
+  ajustando con seis personas y probando en la séptima sale un 7,7 %: los datos no distinguen 3,0 de 3,38, y no se cambia.
+  Levantarse de una silla es otro movimiento (12 subidas de 4 personas: 19 %; «suave», 12,6 %). No hay en esa base un empuje de
+  brazos limpio (con las manos quietas) con el que medir los brazos. (Nota 143: sí los hay, y con ellos el exponente cambia.)
+- **Los codos de la flexión diamante, por regla** (`70-coreografias.js`: `abreCodo`, `MANOS_FLEXION`, el `polo` de `juntas`). La
+  nota 141 los cerró a 18° «entre los 5° de la de codos pegados y los 25° de la normal»: un número elegido. La ficha no dice nada
+  de los codos, y la regla de este motor es que lo que la ficha calla va donde menos diga: donde van en la flexión normal de la
+  app, cuya ficha tampoco los nombra. Ahora el polo se busca al cargar para que, abajo, el brazo se abra lo mismo que en
+  `COREO.flexion` (25,4°). Lo que piden los entrenadores para este ejercicio es no dejar que se abran (antes de la nota 141 se
+  abrían 38°, más que en la normal), y con las manos juntas tienden a abrirse (Contreras y otros, Strength and Conditioning
+  Journal 34(5), 2012).
+- **El cuello en línea: lo que dicen las fichas.** Repasadas una a una las 48 con `cuelloEnLinea`: 17 fichas lo piden con sus
+  palabras, 31 no dicen nada de la cabeza, el cuello ni la mirada (la regla: donde menos diga) y ninguna dice otra cosa. La
+  cara se ve casi igual: en la primera vista, entre la cara y la cámara había 97° de mediana (0°, de frente; 90°, de perfil) y
+  ahora hay 101°; en 47 de las 48 ya se veía de perfil.
+- **La elevación de piernas colgado, bien colgada** (`7b-abdomen.js`). Era la única con una medida de tirones peor que antes de
+  la nota 141: el codo, en la secuencia de entrada, 19 cm/s de un cuadro al siguiente donde había 15. No era cosa del Director:
+  en `COLGADO` la cadera va a 121 cm, escritos a mano, y con ella la muñeca queda pedida 0,8 cm más lejos de lo que da el brazo
+  (`dosHuesos` lo deja en su tope, recto, y la mano no llega a su sitio en la barra por esos 8 mm). Al subir las piernas el
+  hombro se acerca a la barra, el brazo deja el tope y el codo sale de recto de golpe. Ahora su postura de partida lleva la
+  cadera a la altura que deja los brazos estirados (122,1 cm), con la misma cuenta que `plegado()`: el codo queda en 5,5 (y en
+  la repetición pasa de 13,8 a 3,2). Con esto ninguna coreografía tiene ninguna medida de tirones peor que antes de la nota 141.
+  Las otras dos que parten de `COLGADO` (`pies-a-la-barra` y `limpiaparabrisas-colgado`) se quedan como están: medido, a la
+  primera no le cambia nada y a la segunda le sube una medida del cuerpo (19,4 → 22,2).
+- **Lo que queda.** Un brazo en su tope con la mano clavada (lo que se pide no se alcanza) lo hay en alguna postura de 34
+  coreografías: las dominadas, los front lever, la elevación de rodillas colgado… Al dejar esa postura el codo sale de recto de
+  golpe, igual que antes de estas notas; ninguna está peor que entonces. Arreglarlo de raíz es que `dosHuesos` llegue a su tope
+  poco a poco, y eso toca a las 799. Y lo que los ajustes no arreglan: en `sentadilla-mancuernas` y `peso-muerto-una-pierna-salto` el peso quita el tirón del codo pero la mano
+  da un giro (`mano-gira-rep`), y se quedan sin él; quedan 97 repeticiones con algún tirón de más de 100 cm/s en las puntas
+  (antes de la nota 141 eran 200): saltos, lanzamientos y rodeos largos, que no son de esta nota.
+
+### Lo que salió en la nota 143 (19 de diciembre de 2026)
+
+**Las cuatro cosas que la nota 142 dejó apuntadas como «sin ser perfectas»** (Jerome, al leerlas, el 19-12: «Arréglalo ya»). La
+nota 142 no llegó a aplicarse: esta la lleva dentro y la sustituye. Ninguna coreografía cambia de texto: ni posturas, ni tiempos,
+ni curvas escritas. Lo nuevo del Director va detrás de la tabla FINO, por coreografía y solo donde, medido, mejora y no empeora.
+
+- **El codo que salía de recto de golpe: el tope blando (`t`)** (`10-esqueleto.js`: `topeBlando`; `60-director.js`: `arrimar`,
+  `Director.prototype.clavar`). Qué pasaba: `dosHuesos` pone el codo a 5,04·√x cm de la línea hombro–muñeca, siendo x lo que
+  le falta al brazo para estar recto (6,24·√x en la pierna). Es una raíz: a 1 mm del tope el codo está todavía a 1,6 cm, y
+  cuanto más cerca, más corre. Y el tope era seco. Con una mano clavada a algo que no se mueve (una barra, el suelo), el brazo
+  llegaba al tope en una postura y al dejarla el codo salía de recto de golpe: los 34 ejercicios que apuntó la nota 142
+  (dominadas, front lever, pies a la barra…).
+  Ahora, en las coreografías que llevan `t`, al brazo clavado a algo fijo (un material con `agarreFijo` —la barra de dominadas,
+  las paralelas— o un clavo con punto propio, `en`) el largo se le acaba poco a poco: hasta 0,3 cm del tope es lo que pide; de
+  ahí en adelante se acerca al tope con una exponencial de 0,28 cm, que empalma con la misma pendiente (`topeBlando`). Lo que
+  falta lo pone el cuerpo, arrimándose, y se arrima con el desplazamiento MÁS CORTO que cumple todos los clavos a la vez
+  (`arrimar`), en vez de «el peor primero, cuatro vueltas», que con clavos enfrentados iba y venía. Solo brazos: de pie la
+  pierna está justo en su tope (la pelvis a 86 = 78 + 8), y ablandarlo cambiaba todas las posturas de pie.
+  Cambia algún cuadro en 216 coreografías; se queda en 51 (las demás, igual o peor con él).
+  De los 34 que apuntó la nota 142, 17 la llevan: el tirón del codo junto al tope baja de 37,0 a 23,1 cm/s de mediana (el
+  salto de la doblez, de 34,2 a 14,6) y ninguno sube respecto al motor de la 142. Es cosa de la `t` y no de la curva nueva:
+  con este motor y la tabla sin la `t`, las medianas son las de la 142 (37,0 y 34,2); la `t` sola baja el tirón junto al tope
+  en 16 de los 17 y lo sube en 1 (las dominadas de siempre: 11,8 → 11,9; lo que bajan desde la 142, 14,0, es de la curva).
+  Dominadas escapulares, 14,6 → 0,6; pies a la barra, 24,4 → 1,7;
+  limpiaparabrisas colgado, 27,4 → 1,6; dominadas parciales, 72,2 → 16,3; dominadas lastradas, 96,3 → 31,5; dominadas con
+  arquero, 93,1 → 33,5; remo invertido, 52,6 → 21,3. De los otros 17: en 9 el brazo no está clavado a algo fijo y el tope
+  blando no les cambia ningún cuadro; en 7 cambia menos de lo que `tirones.js` pide para poner un ajuste; en 1 (remo
+  invertido supino) empeoraba una medida. En las 799 (1 198 repeticiones y secuencias), el salto de la doblez junto al tope
+  baja en 62 y no sube en ninguna. NO está arreglado del todo: el tope de la PIERNA sigue seco (es lo que hace que la rodilla
+  llegue de golpe a recta al acabar de subir), y el del brazo que no está clavado a algo fijo, también.
+- **Las dos que no llevaban «el peso»: la bisagra recordada (`h`)** (`10-esqueleto.js`: `clavar`, `manoDe`, `armar`;
+  `60-director.js`: `suave`). La mano se orienta según la bisagra del codo (perpendicular al brazo y al antebrazo). Con el brazo
+  casi recto la bisagra no se ve (su tamaño cae por debajo de 0,05) y `manoDe` usaba otra de repuesto: de una a otra, la palma
+  giraba de golpe. En la sentadilla con mancuernas el brazo cuelga con doblez 0,22; al apartar la mano del muslo (hasta 3,7 cm)
+  el brazo se vuelve a resolver hacia un punto, queda en su tope (doblez 0,04) y la palma giraba de golpe: 44,8° en la medida
+  de la batería (`mano-gira-rep`, límite 45), y con «el peso» (`p`), 150°: por eso la nota 142 la dejó sin él. En el peso
+  muerto a una pierna con salto, con `p`, 45,2° (justo fuera).
+  Ahora, en las coreografías que llevan `h`: (1) el brazo que se vuelve a resolver hacia un punto (`clavar`, en el esqueleto) se
+  acuerda de hacia dónde se doblaba antes de moverlo (`h`, en el marco del tronco) si la postura no traía ya una referencia; (2)
+  el brazo que se ve tras «el peso» orienta la mano con la bisagra del brazo sin retrasar (`bis`), y con esa misma mano se
+  comprueba que no se mete en el muslo.
+  Cambia algún cuadro en 192 coreografías; se queda en 17. Con `ph`: en la sentadilla con mancuernas, `mano-gira-rep` 44,8° → 0
+  y `mano-gira` 20° → 9,7°, y el mayor tirón de codo o rodilla, 96,7 → 64,5 cm/s; en el peso muerto a una pierna con salto,
+  `mano-gira-rep` 8,7° (como sin «el peso»), y en su secuencia las manos pasan de 22,2 a 10,1 cm/s.
+- **La curva de «empuje», medida también en brazos, y cambiada** (`00-nucleo.js`: `EXP_EMPUJE`; la letra `e`). La nota 142 la
+  midió en 22 subidas de cadera de 7 personas y dejó dicho que no había encontrado un empuje de brazos limpio. Los hay, buscando
+  otra cosa: el brazo que se estira (distancia hombro–muñeca) con la mano FIJA y el cuerpo moviéndose sobre ella, la mano por
+  debajo del hombro. En 93 capturas libres de CMU (las 37 de antes y 56 más: levantarse del suelo, parques de barras, acrobacias,
+  empujar y tirar de cosas), 9 brazos de 5 personas: levantarse del suelo, boca abajo (sujetos 139 y 140, 5 brazos) o medio
+  tumbado boca arriba (111, 1 brazo); encaramarse a un aparato de parque, con el cuerpo echado sobre las manos y los pies
+  apoyados más abajo (01, 2 brazos); y estirar los brazos haciendo el pino (88, 1 brazo). Solo en el pino llevan los brazos todo
+  el peso: en los demás apoyan también las rodillas, los pies o la cadera. Subir una escalera de mano (2 brazos) se dejó aparte,
+  a mano: suben las piernas y el brazo acompaña; y los gestos sin carga (remar o levantar pesas de mentira, de un actor), fuera.
+  Lo que se cuente no cambia el resultado: sin el parque, sin el pino, sin el que se incorpora, solo con los del suelo boca
+  abajo o añadiendo la escalera, el exponente que menos se aparta queda entre 2,5 y 2,6 (cada persona igual) y entre 2,7 y 2,9
+  (cada subida), y 2,8 se aparta siempre menos que 3,38.
+  Lo medido: brazos y piernas hacen la misma forma (al 10, 20, 30, 50 y 70 % del tiempo llevan hecho el 5, 14, 27, 57 y 80 % del
+  recorrido los brazos y el 5, 16, 30, 58 y 82 % las piernas). Con las doce personas, contando igual a cada una, el exponente
+  que menos se aparta es 2,5 (entre 2,3 y 3,1 el 95 % de las veces, al remuestrear las personas: el 3,38 caía fuera); contando
+  cada subida, 2,8. Se pone **2,8** (se aparta un 7,1 % del recorrido donde 3,38 se apartaba un 8,6 %; mejor en 10 de las 12
+  personas): la punta, 1,68 veces la media al 47 % del tiempo.
+  Lo que cuesta: con 2,8 se llega más deprisa al final (al 90 % del tiempo, a 0,25 veces la velocidad media; con 3,38, a 0,12;
+  las personas medidas, a 0,49), y donde la postura final deja una pierna o un brazo recto del todo, la rodilla o el codo dan un
+  tirón mayor al llegar (es la misma raíz de `dosHuesos`). Por eso la letra `e`: la coreografía que la lleva se queda con 3,38.
+  `tirones.js --elegir` mide la app (todas con `e` y sin más ajustes: es, medida a medida, la nota 141) y deja `e` solo donde
+  con la curva nueva alguna medida quedaba peor que en la app o que en lo apuntado: 9 coreografías. Con `e`: flexión con
+  despegue de manos, flexión con codos pegados, press de banca con agarre cerrado, press JM, fondos en anillas, lanzamiento de
+  balón a la pared y remo renegado; con `pe`: patada de tríceps con dos botellas y pinza con discos. Las otras 790 llevan la
+  curva nueva.
+- **La muñeca apoyada, medida** (`pruebas/muneca.js`, nueva; solo mide). La nota 142 decía «en la flexión normal, 97°; en la
+  diamante, 127°; un antebrazo gira unos 80° o 90°». Esa cuenta deshacía el doblez de la muñeca «por el camino más corto» y le
+  apuntaba al antebrazo parte de lo que es ladeo de la muñeca. La prueba nueva da la extensión, el ladeo y la pronación con las
+  dos cuentas que tienen sentido (con los ejes que recomienda la Sociedad Internacional de Biomecánica, y con todo el ladeo en
+  la muñeca: lo real está entre las dos), y las compara con la pronación medida a 674 personas por los CDC (82,0° las mujeres y
+  76,9° los hombres de 20 a 44 años, de media). Lo que da
+  (`node tools/entrenador/pruebas/muneca.js`): de las 799, 84 apoyan la palma y 75 lo hacen con el codo doblado. Con la cuenta
+  más favorable, el antebrazo tendría que girar más que la media de los hombres (76,9°) en 27, más de 90° en 7 y más de 100°
+  en 4: el giro de piernas flexionadas tumbado (180°: el codo dobla al revés de como mira la palma), la plancha alta con
+  rotación (146°: la mano apoyada no gira con el cuerpo), la flexión diamante (117°) y la almeja en plancha lateral (103°).
+  La flexión normal, 86° (108° con los ejes ISB) y 29° de ladeo; la de codos pegados, 89° (93°). En la diamante no hay dónde
+  poner el codo para que baje de 113°: con la mano plana y los dedos 35° hacia dentro, el giro lo pone la mano.
+  No se ha cambiado ninguna postura por esto: lo que haría falta (girar los dedos hacia fuera, separar más las manos, o no
+  bajar tanto) es técnica que las fichas no dicen o dicen al revés («con los dedos hacia delante», «a la anchura de los
+  hombros», «que pulgares e índices formen un triángulo», «hasta que el pecho o la barbilla toquen el suelo»).
+- **`tirones.js`**: una medida más, `tt` (el tirón del codo o la rodilla JUNTO AL TOPE: el miembro clavado a menos de 0,35 cm
+  de recto); los ajustes `t` y `h` se prueban solo donde cambian algún cuadro (lo mira antes, con y sin ellos); la regla 1 ya
+  no tiene excepción (un ajuste no puede dejar ninguna medida peor que sin ajustes: con la excepción de la nota 142, el giro y
+  zancada quedó mejor que antes de la 141 y peor que la app en una medida); un ajuste de esta nota solo se añade a otro si gana
+  2 cm/s más; y la tercera parte, la de la letra `e` (arriba). Todo, en su cabecera.
+  Con todo (`tirones.js`, cuatro fases): respecto a ANTES de la 141, 0 coreografías con alguna medida peor y 496 con alguna
+  mejor (488 con la 142); respecto a la app, que ya lleva la 141, 0 peor y 172 mejor (con la 142: 1 y 103); respecto a la 142,
+  87 mejor y 1 con medidas peores: el giro y zancada pierde el ajuste de la 142, que le bajaba cinco medidas y le subía una por
+  encima de la app, y se queda como en la app. La mediana del tirón de las puntas en la repetición: 79,1 antes, 4,5 en la app, 3,8 ahora.
 
 ## El material (`50-material.js`)
 
@@ -1562,6 +1723,10 @@ Una mano no se mete en un muslo. Lo cuida el Director, no cada coreografía:
 - **Lo apartado no da tirones** (`suave`): de un cuadro al siguiente cambia como mucho 90 cm/s.
 - **El rodeo entra y sale sin salto** (nota 141): en su primer y su último doceavo se le suma lo que la vida aparta la muñeca
   de donde iría sin ella, entero en la punta y nada al acabar el doceavo.
+- **Los ajustes finos** (nota 142; `FINO`): cuatro arreglos más de cómo se aparta y cómo rodea (el peso, el rodeo liso, la
+  salida seguida y el rodeo ancho), cada uno solo en las coreografías donde, medido, mejora y no empeora nada. La tabla la
+  escribe `pruebas/tirones.js --elegir`; lo que mide y sus reglas, en su cabecera y en «Lo que salió en la nota 142». La nota
+  143 añade tres letras a la misma tabla: el tope blando (`t`), la bisagra recordada (`h`) y la curva de empuje de antes (`e`).
 
 Lo que sí toca a la coreografía: las manos «en la cadera» van **en la cintura** (`{ a: [16, 13, 6], en: 'pelvis', polo:
 [1, 0, -0.3] }`), por encima del pliegue de la cadera, porque más abajo el muslo se les echa encima en cuanto se dobla la

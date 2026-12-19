@@ -42,6 +42,13 @@
   }
   /* la tabla con los brazos estirados sobre las muñecas w (apoyadas): se busca el ángulo que deja el hombro a un brazo justo */
   function tablaAlta(w, polo, extra) { return aUnBrazo(function (x) { return tabla(x, sobre({ b: { a: w, polo: polo } }, extra || {})); }, w, 6, 36); }
+  /* (nota 142) las manos de la flexión normal (COREO.flexion); y cuánto se abre el codo izquierdo en una postura boca abajo: el brazo,
+     visto desde encima del tronco. 0° = hacia los pies, pegado al cuerpo; 90° = en cruz. Es lo que mide tecnica_flexion.js */
+  var MANOS_FLEXION = { a: [19, ALTO_MUN, 13.3], polo: [0.55, 0.25, -1] };
+  function abreCodo(P) {
+    var E = resolver(P), eje = unidad(menos(mas(E.i.hom, E.d.hom), mas(E.i.cad, E.d.cad))), lado = unidad(menos(E.i.hom, E.d.hom)), br = menos(E.i.cod, E.i.hom);
+    return Math.atan2(punto(br, lado), -punto(br, eje)) / RAD;
+  }
   /* (nota 141) EL CUELLO, EN LÍNEA CON LA ESPALDA. Boca abajo y sin apoyar el tronco (en tabla sobre las manos o los antebrazos, a
      cuatro patas, en una flexión inclinada o declinada) la cabeza no se levanta: sigue la línea de la espalda. Es lo que piden las
      fichas («el cuerpo recto de la cabeza a los talones», «espalda y cuello en línea», «la cabeza alineada con la espalda») y, donde
@@ -809,10 +816,21 @@
     };
     /* la flexión diamante: las manos juntas, bajo el pecho, giradas 35° hacia dentro: las puntas de los índices se tocan delante y las de
        los pulgares, detrás (el triángulo de la ficha) */
-    /* (nota 141) los codos, hacia atrás y cerca del cuerpo: el polo era [1, 0.25, -0.5] y el brazo se abría 38° (más que en la flexión
-       normal, 25°). Con este se abre 18°: entre la de codos pegados (5°) y la normal. No se pegan del todo: con las manos juntas el codo
-       tiende a abrirse (Contreras y otros, Strength and Conditioning Journal, 2012) */
-    var juntas = { a: [14.3, ALTO_MUN, 4], polo: [0.6, 0.5, -1] }, EN_DIAMANTE = apoyada([-Math.sin(35 * RAD), 0, Math.cos(35 * RAD)]);
+    /* (nota 142) LOS CODOS, COMO EN LA FLEXIÓN NORMAL: una regla, no un número elegido. La ficha de la diamante no dice nada de los
+       codos (solo las manos en triángulo, el cuerpo en línea y bajar hasta casi tocar), y la regla de este motor es no añadir técnica
+       que la ficha no diga: lo que la ficha calla va «donde menos diga», y aquí eso es donde van en la flexión normal de esta app,
+       cuya ficha tampoco los nombra. Así la diamante solo cambia lo que su ficha cambia: las manos. Abajo, el brazo se abre lo mismo
+       que en COREO.flexion (25°): el polo se busca, no se escribe.
+       Lo que piden los entrenadores para este ejercicio es no dejar que los codos se abran (Peloton, Nike, Well+Good: «elbows in at
+       your sides», el fallo corriente es abrirlos), y con las manos juntas tienden a abrirse (Contreras y otros, Strength and
+       Conditioning Journal 34(5), 2012, p. 43). Hasta la nota 140 se abrían 38°, más que en la flexión normal; la nota 141 los
+       cerró a 18° por elección mía, entre la de codos pegados (5°, que es otra ficha y sí lo dice) y la normal. */
+    var juntas = { a: [14.3, ALTO_MUN, 4] }, EN_DIAMANTE = apoyada([-Math.sin(35 * RAD), 0, Math.cos(35 * RAD)]);
+    juntas.polo = (function () {
+      var abierto = [1, 0.25, -0.5], cerrado = [0.6, 0.5, -1], meta = abreCodo(tabla(1.0, { b: MANOS_FLEXION })), a = 0, b = 1, x, i;
+      for (i = 0; i < 24; i++) { x = (a + b) / 2; if (abreCodo(tabla(3.2, { b: { a: juntas.a, polo: mezcla(abierto, cerrado, x) }, m: EN_DIAMANTE })) > meta) a = x; else b = x; }
+      return mezcla(abierto, cerrado, (a + b) / 2);
+    })();
     COREO['flexion-diamante'] = {
       vista: [78, [32, 34]], picado: 16, rastro: 'pecho', esfuerzo: [2], clavos: ['mi', 'md', 'ti', 'td'],
       posturas: { a: tablaAlta(juntas.a, juntas.polo, { m: EN_DIAMANTE }), b: tabla(3.2, { b: juntas, m: EN_DIAMANTE, cab: [-22, 0, 0] }) },
@@ -836,7 +854,7 @@
       rep: bajaSube('b', 'a', [1.8, 0.25, 1.1, 0.5]),
       pasos: ['sop', { sec: [['a', 1.7, 'suave']], desde: 'sop' }, 'rep', 'nota']
     };
-    var manos = { a: [19, ALTO_MUN, 13.3], polo: [0.55, 0.25, -1] };
+    var manos = MANOS_FLEXION;
     COREO.flexion = {
       vista: [78, [32, 34]], picado: 16, rastro: 'pecho', esfuerzo: [2], clavos: ['mi', 'md', 'ti', 'td'],
       posturas: { a: tablaAlta(manos.a, manos.polo), b: tabla(1.0, { b: manos, cab: [-24, 0, 0] }) },

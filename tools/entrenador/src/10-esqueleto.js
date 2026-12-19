@@ -29,6 +29,25 @@
     var medio = mas(raiz, mas(por(dir, a), por(lado, h)));
     return { medio: medio, fin: mas(medio, por(unidad(menos(mas(raiz, por(dir, c)), medio)), l2)) };
   }
+  /* (nota 143) EL TOPE BLANDO DEL BRAZO: hasta dónde se estira un brazo clavado a algo fijo (una barra de dominadas, unas
+     paralelas, un punto dicho) cuando su agarre le queda a «pide» centímetros del hombro y sus dos huesos suman «suma».
+     El tope de siempre es un escalón: todo lo que quepa hasta suma − 0,02, y de ahí ni un pelo más. Y un brazo recto que empieza a
+     doblarse aparta el codo como la RAÍZ de lo que se acorta: en el tope, por cada centímetro que se acercan el hombro y la mano
+     el codo se aparta 18, y un cuadro antes, nada. Se veía al dejar una postura a la que el brazo no llegaba (una colgada de la
+     barra con la cadera puesta medio centímetro de más): el brazo seguía recto mientras el cuerpo recorría lo que faltaba y, con
+     el cuerpo ya en marcha, el codo SALÍA DE RECTO DE GOLPE (en las dominadas lastradas, 96 cm/s de un cuadro al siguiente).
+     Con el tope blando se alcanza poco a poco: hasta suma − 0,3 no cambia nada (es lo que las coreografías ya llaman «estirado»:
+     BRAZO − 0,3); de ahí en adelante el brazo se sigue estirando cada vez menos, sin llegar nunca a suma − 0,02 (el tope de
+     siempre, al que se acerca cuanto más lejos queda el agarre: con el agarre medio centímetro más allá de lo que da el brazo,
+     se queda a 0,04 de recto). La curva y su
+     pendiente son continuas: el codo se aparta como mucho 4,6 cm por centímetro, y va cambiando sin escalón.
+     Lo que cuesta: con el agarre justo al alcance, el brazo queda 0,1 cm más corto, y el codo, 1 cm más apartado (1,7 cm en vez
+     de 0,7). Sigue dentro de «estirado» (2,8 cm).
+     Lo usa el Director (60-director.js, clavar), y solo en las coreografías que lo tienen apuntado (FINO, la t). */
+  function topeBlando(pide, suma) {
+    var x = pide - (suma - 0.3);
+    return x <= 0 ? suma - 0.3 : suma - 0.02 - 0.28 * Math.exp(-x / 0.28);
+  }
   /* la dirección de un hueso colgante (de un brazo o un muslo) en la base de su padre:
      e, cuánto se levanta (0, cuelga; 90, horizontal; 180, arriba); z, hacia dónde (0, al frente;
      90, a su lado; 180, atrás) */
@@ -161,10 +180,13 @@
     return r;
   }
   /* la base de una mano: hacia dónde va, el eje de lo que agarra y hacia dónde mira la palma */
-  function manoDe(k, uw, lw, bw, m) {
+  function manoDe(k, uw, lw, bw, m, bisDe) {
     var s = signo(k);
     var bis = cruz(uw, lw);
     if (largo(bis) < 0.05) bis = cruz(uw, bw || [0, 0, 1]);
+    /* (nota 143) bisDe: la bisagra de OTRO brazo, casi igual a este (el del paso 1 de suave, del que este es la versión con
+       «peso»: 60-director.js). La mano mira según ese y no según lo poco que se doble este */
+    if (bisDe) bis = sinParte(bisDe, lw);
     bis = unidad(bis, [1, 0, 0]);                 /* la bisagra del codo */
     var eje0 = unidad(cruz(bis, lw)), palma0 = por(bis, s);
     var pr = (m.prono || 0) * s;      /* prono > 0: la palma hacia atrás o hacia abajo; < 0: hacia delante o hacia arriba */
@@ -221,7 +243,9 @@
       /* el frente del antebrazo (su cara de dentro, la de la palma): perpendicular a él, en el plano en que se dobla el codo. Con el
          brazo estirado es el del brazo; con el codo doblado gira con el antebrazo (el del brazo, a 90°, queda a lo largo de él) */
       L.frenteAnte = unidad(sinParte(menos(por(L.frenteBrazo, punto(uw, lw)), por(uw, largo(sinParte(lw, uw)))), lw), L.frenteBrazo);
-      var M = manoDe(k, uw, lw, S.b[k].b ? aplicar(T.Bt, S.b[k].b) : null, S.m[k]);
+      /* (nota 143) la referencia de la bisagra con el brazo casi recto: la de la postura (b) o, si no la trae (el brazo tendido a un
+         punto), hacia donde se doblaba antes de que lo volvieran a resolver (h: clavar) */
+      var M = manoDe(k, uw, lw, S.b[k].b ? aplicar(T.Bt, S.b[k].b) : S.b[k].h ? aplicar(T.Bt, S.b[k].h) : null, S.m[k], S.b[k].bis ? aplicar(T.Bt, S.b[k].bis) : null);
       L.mano = M; L.agarre = mas(L.mun, por(M.dir, D.mano)); L.dedos = mas(L.mun, por(M.dir, D.dedos));
       L.cad = mas(S.p, aplicar(S.B, [s * D.caderaX, 0, 0]));
       var qu = aplicar(S.B, S.q[k].u), ql = aplicar(S.B, S.q[k].l);
@@ -288,11 +312,22 @@
   }
   /* Clava una mano o un pie en un punto del mundo: se vuelve a resolver ese miembro, doblándose
      hacia donde ya se doblaba. que: 'mi', 'md' (muñecas), 'ti', 'td' (tobillos). */
+  var RECUERDA_BISAGRA = false;
   function clavar(E, que, meta) {
     var k = que.charAt(1), L = E[k], S = E.S;
     if (que.charAt(0) === 'm') {
       var r = dosHuesos(L.hom, meta, D.brazo, D.antebrazo, L.cod);
-      S.b[k] = { u: aLocal(E.Bt, unidad(menos(r.medio, L.hom))), l: aLocal(E.Bt, unidad(menos(r.fin, r.medio))), b: S.b[k].b };
+      /* (nota 143) HACIA DÓNDE SE DOBLABA. La mano mira según la bisagra del codo, y con el brazo casi recto (menos de 3°) la
+         bisagra no se ve en los huesos: se toma de la postura (b). El brazo tendido a un punto no la trae, y entonces se toma
+         «hacia delante»: al apartar de un muslo la mano que cuelga con una mancuerna, el brazo queda recto del todo y la mano
+         da un giro de golpe, y otra vez al volver (la sentadilla con mancuernas, en cada repetición: 44,8° en la batería,
+         «mano-gira-rep», y 150° con «el peso»).
+         Con la bisagra recordada (FINO, la h: la pone el Director en RECUERDA_BISAGRA), ese brazo se acuerda de hacia dónde se
+         doblaba antes de volver a resolverlo (h), y esa es su referencia. Solo donde, medido, mejora: en otras coreografías la
+         mano de siempre es la que roza menos el muslo */
+      var h = S.b[k].h, fb;
+      if (RECUERDA_BISAGRA && !h && !S.b[k].b && L.uw && L.lw) { fb = sinParte(L.lw, L.uw); if (largo(fb) >= 0.05) h = aLocal(E.Bt, unidad(fb)); }
+      S.b[k] = { u: aLocal(E.Bt, unidad(menos(r.medio, L.hom))), l: aLocal(E.Bt, unidad(menos(r.fin, r.medio))), b: S.b[k].b, h: h };
     } else {
       /* (22-11-2026) la rodilla dobla hacia delante. «Hacia donde ya se doblaba» no dice nada con la pierna recta (la rodilla cae en
          la línea de la cadera al tobillo, y un pelo a un lado o al otro decide), y con la pierna casi recta puede decir que hacia

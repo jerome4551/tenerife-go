@@ -101,13 +101,33 @@
        EXACTAMENTE a la velocidad de antes (la media): lo que pierde al arrancar lo recupera poco a poco (sube a 1,2 y vuelve a
        1), para que el enlace con el tramo de al lado quede como estaba y no se le añada un escalón;
      · freno: lo que era (0,55 de lineal y 0,45 de suave), con esa lineal: sigue siendo «casi constante»;
-     · empuje, de parado: 1 − (1 − t²)^3,38. Arranca sin golpe (la velocidad sube desde cero con una aceleración que no es
-       infinita), llega a su punta, 1,79 veces la media, al 42 % del tiempo, y frena largo. Ajustada a cinco subidas de sentadilla
-       de personas (capturas libres de la base de CMU, sujetos 13, 14 y 86; la altura de la cadera, de parado a parado): la de
-       antes se apartaba de esas subidas un 17 % del recorrido; «suave», un 8 %; esta, un 2,7 % (un 2,9 % en la subida que no
-       entra en el ajuste, quitándolas de una en una).
+     · empuje, de parado: 1 − (1 − t²)^2,8. Arranca sin golpe (la velocidad sube desde cero con una aceleración que no es
+       infinita), llega a su punta, 1,68 veces la media, al 47 % del tiempo, y frena largo.
+       (nota 143) El exponente sale de 31 subidas reales de 12 personas, de parado a parado, en capturas libres de la base
+       de CMU. PIERNAS, las de la nota 142: 22 subidas de 7 personas (13 de sentadilla y 9 de agacharse a por algo y
+       levantarlo; sujetos 02, 13, 14, 23, 26, 74 y 86; la altura de la cadera, con los pies plantados). BRAZOS, nuevas: 9
+       brazos de 5 personas que empujan el cuerpo con la mano fija (lo que se estira el brazo, del hombro a la muñeca):
+       levantarse del suelo, boca abajo (sujetos 139 y 140, 5 brazos) o medio tumbado boca arriba (111, 1); encaramarse a
+       un aparato de parque, el cuerpo echado sobre las manos y los pies apoyados más abajo (01, 2); y estirar los brazos
+       haciendo el pino (88, 1). Solo en el pino llevan los brazos todo el peso. Quitando el parque, el pino o al que se
+       incorpora, o los tres, el exponente que sale es el mismo (de 2,5 a 2,6 contando igual a cada persona). Brazos y
+       piernas hacen la misma forma: al 10, 20, 30, 50 y 70 % del tiempo llevan hecho el 5, 14, 27, 57 y 80 % del recorrido
+       (brazos) y el 5, 16, 30, 58 y 82 % (piernas); la punta, 1,75 y 1,61 veces la media.
+       Contando igual a cada persona, el exponente que menos se aparta de ellas es 2,5 (un 6,7 % del recorrido), y al
+       remuestrear las personas queda entre 2,3 y 3,1 el 95 % de las veces: el 3,38 de las notas 141 y 142 caía fuera.
+       Contando cada subida, 2,8 (7,1 %). Se pone 2,8, que vale con las dos cuentas: se aparta un 7,1 % (piernas 7,2;
+       brazos 6,8) donde 3,38 se apartaba un 8,6 % (8,6 y 8,7), y va mejor en 10 de las 12 personas. «suave» se aparta un
+       6,4 %: con doce personas no se distingue de esta; la diferencia es que aquí la punta llega antes de la mitad, como
+       en las subidas medidas (al 41 % del tiempo en piernas y al 47 % en brazos, de media).
+       La nota 142 midió solo piernas y contó cada subida: con ellas solas 3,0 y 3,38 no se distinguían (6,9 y 7,2 %).
+       Levantarse de una silla es otro movimiento (la cadera va primero hacia delante): en 12 subidas de 4 personas la
+       curva de la nota 141 se apartaba un 19 % y «suave», un 12,6 %.
      «sale», «entra» y «rebote» no se tocan: son los saltos y los rebotes, donde el golpe es lo que se quiere enseñar. */
   var REDONDEO_PARADA = 0.2;
+  /* el exponente de «empuje» de parado. 2,8 (nota 143); el Director lo deja en 3,38, el de las notas 141 y 142, en las
+     coreografías que llevan la letra «e» en su tabla FINO: aquellas en las que, medido, llegar más deprisa a la pierna o al
+     brazo recto daba un tirón mayor que en la app (60-director.js) */
+  var EXP_EMPUJE = 2.8, EXP_EMPUJE_NUEVO = 2.8, EXP_EMPUJE_141 = 3.38;
   function integralSuave(x) { return x * x * x - x * x * x * x / 2; }
   function linealConParadas(p0, p1) {
     var r = REDONDEO_PARADA;
@@ -125,7 +145,7 @@
     if (!p0 && !p1) return curva;
     if (nombre === 'lineal') return linealConParadas(p0, p1);
     if (nombre === 'freno') { var L = linealConParadas(p0, p1); return function (t) { return 0.55 * L(t) + 0.45 * t * t * (3 - 2 * t); }; }
-    if (nombre === 'empuje' && p0) return function (t) { return 1 - Math.pow(Math.max(0, 1 - t * t), 3.38); };
+    if (nombre === 'empuje' && p0) { var eb = EXP_EMPUJE; return function (t) { return 1 - Math.pow(Math.max(0, 1 - t * t), eb); }; }
     return curva;
   }
   function quieto() { try { return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); } catch (e) { return false; } }

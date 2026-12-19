@@ -712,9 +712,16 @@
        tronco (quedan horizontales); una pausa, y las baja con control, sin balancearse */
     COREO['elevacion-piernas-colgado'] = (function () {
       var b = plegado(-9, 12, -7, 84, 6);
+      /* (18-12-2026, nota 142) colgado, con la cadera a la altura que deja los brazos estirados: la cuenta de plegado(). En COLGADO la cadera
+         va a 121 cm, escritos a mano: la muñeca queda pedida 0,8 cm más lejos de lo que da el brazo, la mano no llega a su sitio en la barra
+         por esos 8 mm y, al subir las piernas, el codo salía de recto de golpe cuando el hombro se acercaba (era la única medida de tirones
+         peor que antes de las notas 141 y 142). Las otras dos que cuelgan de COLGADO se quedan como están: medido, a «pies a la barra» no le
+         cambia nada y al «limpiaparabrisas» le sube una medida del cuerpo */
+      var recto = function (y) { return sobre(COLGADO, { pel: [0, y, -2] }); };
+      var a = recto(busca(function (y) { return largo(menos(resolver(recto(y)).i.hom, ASIDO.a)); }, D.brazo + D.antebrazo - 0.3, 100, 200));
       return {
         vista: [[62, 0], [18, 4]], rastro: 'pies', esfuerzo: [0, 1], clavos: K_BARRA, material: [BARRA_D],
-        posturas: { a: COLGADO, b: b }, inicio: 'a', encuadra: ['a', 'b'],
+        posturas: { a: a, b: b }, inicio: 'a', encuadra: ['a', 'b'],
         rep: [['b', 1.4, 'empuje'], ['b', 0.6], ['a', 2.0, 'freno'], ['a', 0.4]],
         pasos: ['a', { sec: [['b', 1.5, 'empuje']], desde: 'a' }, { rep: 1.4 }]
       };
