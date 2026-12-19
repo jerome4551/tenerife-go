@@ -28,7 +28,7 @@ faq/         10 ficheros · 122 respuestas del asistente en cada idioma
 | | |
 |---|---|
 | Lugares | **1147**, con descripción y categoría en 11 idiomas (lo coteja `auditar_datos.js`) |
-| Líneas | **183** — las 181 del GTFS de TITSA + L1 y L2 del tranvía |
+| Líneas | **191** — 189 de guagua de TITSA (la 948, de verano, ya no está en su GTFS) + L1 y L2 del tranvía |
 | Paradas | **6.737** referencias sobre un catálogo de **2.561** marquesinas |
 | Idiomas | es · en · fr · de · it · nl · zh · zht · bg · **pl** — los diez terminados |
 | Ficheros | **427** versionados el 17 de octubre: 112 en `tools/`, 111 en `idiomas/`, 65 en `datos/`, 47 en `faq/`, 41 en la raíz, 36 en `vendor/` —con las 21 tipografías—, 5 en `supabase/`, 5 en `.github/`, 3 en `mapa/`, 1 en `modulos/` y 1 en `registro/` |
