@@ -54,7 +54,14 @@ Lo que no sale del GTFS (el nombre, el tipo del panel, el color, el precio y los
 su fuente; sin fuente, o con un aviso que no esta en los once idiomas, PARA. Una linea del JSON que ya esta en la app no
 se toca (se puede volver a pasar: deja datos/titsa.js igual). Una del JSON que no esta en el GTFS, o sin viajes en el
 horario completo, PARA. Nada se inventa: cada parada, cada orden, cada minuto, cada hora y cada coordenada salen del
-GTFS. Despues: python3 tools/gtfs_horarios.py GTFS.zip --emitir, para sus horarios (el robot lo hace cada dia)."""
+GTFS. Despues: python3 tools/gtfs_horarios.py GTFS.zip --emitir, para sus horarios (el robot lo hace cada dia).
+
+LAS PARADAS QUITADAS (19 de diciembre de 2026). Una parada que el GTFS pone a una linea y TITSA, en su web, no (la 2233,
+Pico Ingles, en la 673: Jerome, «Sí, quita el Pico del Inglés») va en tools/datos/paradas-quitadas.json, con sus
+fuentes, y el lector del GTFS (tools/gtfs_horarios.py, leer_gtfs) la quita de los viajes de esa linea. Aqui, ademas: el
+trazado de cada sentido se corta en sus paradas de las puntas (la forma del GTFS sigue hasta la quitada), la linea sale
+del campo «l» de las paradas por las que ya no pasa, y su comentario lo dice. Para rehacer una linea que ya esta en la
+app: se quita su objeto de datos/titsa.js y se vuelve a pasar esta herramienta con el GTFS con el que se hizo."""
 import io, json, math, os, re, shutil, subprocess, sys
 import datetime as dt
 from collections import Counter, defaultdict
@@ -170,7 +177,7 @@ def leer(zipf, raiz):
         if lid in ids:
             para('ya hay una linea %s con otro numero' % lid)
         nuevas.append({'id': lid, 'numero': e['numero'], 'frecuencia': '', 'paradas': [], 'no_pasa': {}, 'e': e})
-    g = G.leer_gtfs(zipf, lineas + nuevas, alias)
+    g = G.leer_gtfs(zipf, lineas + nuevas, alias, G.leer_quitadas(raiz))
     cat, orden = R.leer_catalogo(texto)
     g['alias'], g['coords'], g['nombres'], g['lineas_app'] = alias, coords, nombres, lineas + nuevas
     g['cat'], g['cat_orden'] = cat, orden
@@ -292,6 +299,8 @@ def calcular(zipf, raiz=None):
     for l in nuevas:
         x = linea_nueva(g, l, alias, coords, desde, hasta)
         x['servicio'] = horas_de_servicio(g, l, desde, hasta)
+        # las paradas que el lector del GTFS le ha quitado (tools/datos/paradas-quitadas.json), con su nombre
+        x['quitadas'] = sorted(p for (num, p), n in g['quitadas'].items() if num == G.num_linea(l['numero']) and n)
         res[l['id']] = x
     # los horarios, con el robot (construir): todos los viajes, con todas sus paradas; y la frase de la frecuencia
     g2 = dict(g)
@@ -351,6 +360,16 @@ def calcular(zipf, raiz=None):
             e2 = dict(e)
             e2['l'] = nuevo
             cambia[k] = e2
+    # y una linea que se escribe no se queda en el «l» de una parada por la que ya no pasa (al rehacer la 673 sin el Pico
+    # Ingles, la 2233 la seguia llevando)
+    nums = {l['numero'] for l in nuevas}
+    for k, e in g['cat'].items():
+        e0 = cambia.get(k, e)
+        sobran = [n for n in (e0['l'] or []) if n in nums and n not in pasan.get(k, set())]
+        if sobran:
+            e2 = dict(e0)
+            e2['l'] = [n for n in e0['l'] if n not in sobran] or None
+            cambia[k] = e2
     formas = R.leer_formas(g['z'], {f for x in res.values() for f in list(x['formas'].values()) + x['todas_formas'] if f})
     # las lineas del GTFS con viajes en el horario completo que no estan ni en la app ni en el JSON (para el informe; las
     # del JSON que aun no estan ya van como de la app, sin recorrido), con la regla del robot de los horarios
@@ -362,10 +381,29 @@ def calcular(zipf, raiz=None):
 
 # ───────────────────────────────────────────── lo que se escribe
 
+def recortar(pts, a, b):
+    """La parte de la forma pts (en el sentido del viaje) entre su punto mas cercano a la parada a y su punto mas cercano a
+    la b (19-12-2026: la forma de la 673 sigue hasta el Pico Ingles, que se le ha quitado). Si b no va despues de a, PARA."""
+    d = lambda p, q: (p[0] - q[0]) ** 2 + ((p[1] - q[1]) * math.cos(math.radians(q[0]))) ** 2
+    i = min(range(len(pts)), key=lambda k: d(pts[k], a))
+    j = min(range(len(pts)), key=lambda k: d(pts[k], b))
+    if j <= i:
+        para('al cortar una forma en sus paradas, la ultima no va despues de la primera')
+    return pts[i:j + 1]
+
+
 def trazado_de(r, x):
     """(via, viaVuelta o None, comentario) de una linea nueva."""
     f1, f2 = x['formas'].get(1), x['formas'].get(-1)
     F = r['formas']
+    if x.get('quitadas'):
+        # con una parada quitada, la forma del GTFS sigue hasta ella: cada sentido, cortado en sus dos puntas
+        if f1 == f2 or [f for f in x['todas_formas'] if f not in (f1, f2)]:
+            para('una linea con paradas quitadas y la misma forma en los dos sentidos, o con ramales: no se sabe cortarla')
+        F = dict(F)
+        for s_, f in ((1, f1), (-1, f2)):
+            if f in F and x['sec'].get(s_):
+                F[f] = recortar(F[f], r['coords'][x['sec'][s_][0]], r['coords'][x['sec'][s_][-1]])
     if f1 in F:
         via = R.trazado(F[f1])
     elif f2 in F:
@@ -447,10 +485,14 @@ def comentario(r, l, x):
                    x['sin_horas'], x['viajes'],
                    ('; los minutos, de la web de TITSA' if (de_web and m1 is not None) else '; sin minutos: no se saben' if m1 is None
                     else '; los minutos, de los viajes que si las traen')))
+    quit = ''
+    if x.get('quitadas'):
+        quit = (' Sin %s: el GTFS la lleva y la web de TITSA no (tools/datos/paradas-quitadas.json, con sus fuentes); su'
+                ' trazado, cortado en las paradas de las puntas.' % ', '.join('la %s (%s)' % (k, nm(k)) for k in x['quitadas']))
     t = ('Linea nueva (tools/gtfs_lineas_nuevas.py): recorrido, terminales, minutos, horas de servicio, frecuencia y trazado'
          ' del GTFS de TITSA (horario completo del %s al %s): %s; sus %d viajes de esas fechas, todos con todas sus paradas en'
-         ' el recorrido.%s El nombre, el tipo, el color%s: tools/datos/lineas-nuevas.json, con sus fuentes.' % (
-             d.strftime('%d-%m-%Y'), h.strftime('%d-%m-%Y'), '; '.join(partes), x['viajes'], sin,
+         ' el recorrido.%s%s El nombre, el tipo, el color%s: tools/datos/lineas-nuevas.json, con sus fuentes.' % (
+             d.strftime('%d-%m-%Y'), h.strftime('%d-%m-%Y'), '; '.join(partes), x['viajes'], quit, sin,
              (', el precio' if 'precio' in l['e'] else '') + (' y el aviso' if 'nota' in l['e'] else '')))
     return R.envolver(t)
 
@@ -696,6 +738,8 @@ def probar():
         os.makedirs(os.path.join(tmp, 'datos'))
         os.makedirs(os.path.join(tmp, 'tools', 'datos'))
         ruta = os.path.join(tmp, RED)
+        quit_ruta = os.path.join(tmp, G.QUITADAS)
+        io.open(quit_ruta, 'w', encoding='utf-8').write(json.dumps({'quitar': []}))
 
         def copia():
             # la ultima linea de TITSA_LINES sin coma detras, como en main el 19-12-2026: lo nuevo se la tiene que poner
@@ -806,6 +850,43 @@ def probar():
             except Para as p:
                 ok(True, 'PARA con %s (%s)' % (desc, str(p)[:90]))
         ok(io.open(ruta, encoding='utf-8').read() == base, 'y despues de parar, el fichero sigue como estaba')
+        # 19-12-2026: una parada quitada, como la 2233 (Pico Ingles) de la 673: la 994 va de A a C por B y vuelve, y se le
+        # quita la C; la C la lleva ya en su «l», como la 2233 llevaba la 673
+        v994 = [('994', 'q%d' % k, 'IDA', 'F9', 'W', [A, B, C], 4) for k in range(3)] + \
+               [('994', 'u%d' % k, 'VUELTA', 'F10', 'W', [C, B, A], 4) for k in range(3)]
+        zip4 = R.gtfs_de_prueba(v994, gt, {'F9': tramo(A, B, C), 'F10': tramo(C, B, A)})
+        copia()
+        t = io.open(ruta, encoding='utf-8').read()
+        rg = re.search(r'\n  "%s": \{[^\n]*\}' % C, t).group(0)
+        rg2 = rg.replace('l:[', 'l:["994",') if 'l:[' in rg else rg[:-1].rstrip() + ', l:["994"] }'
+        io.open(ruta, 'w', encoding='utf-8', newline='\n').write(t.replace(rg, rg2))
+        io.open(quit_ruta, 'w', encoding='utf-8').write(json.dumps({'quitar': [
+            {'linea': '994', 'parada': C, 'nombre': 'la C', 'desde': '2099-01-01', 'fuentes': ['de prueba'], 'jerome': 'de prueba'}]}))
+        con_espec({'_': ['de prueba'], 'lineas': [{'numero': '994', 'nombre': 'Prueba — Sin su ultima parada', 'tipo': 'municipal',
+                                                   'color': '#33691E', 'empieza': A, 'fuentes': ['de prueba']}]})
+        r4 = calcular(io.BytesIO(zip4), tmp)
+        x4 = r4['res']['bus-994']
+        ok(x4['paradas'] == [A, B] and x4['quitadas'] == [C] and x4['viajes'] == 6,
+           'una parada quitada (la C de la 994, como el Pico Ingles de la 673): fuera del recorrido (%s), y los 6 viajes casan'
+           % ' '.join(x4['paradas']))
+        via4, via4v, _ = trazado_de(r4, x4)
+        dm = lambda p, k: G.metros(tuple(r4['coords'][k]), tuple(p))
+        ok(dm(via4[0], A) < 30 and dm(via4[-1], B) < 30 and R.a_polilinea_m(r4['coords'][C], via4) > dm(via4[-1], B) + 100
+           and not via4v, 'el trazado, cortado en sus puntas: de A (%d m) a B (%d m), sin llegar a la C (%d m), y sin vuelta aparte'
+           % (dm(via4[0], A), dm(via4[-1], B), R.a_polilinea_m(r4['coords'][C], via4)))
+        lC = (r4['cambia'].get(C) or r4['g']['cat'][C])['l'] or []     # el «l» que va a tener la C: el nuevo o el de antes
+        ok('994' not in lC and '994' in r4['cambia'][B]['l'],
+           'el «l»: la C ya no la lleva (la llevaba), la B si')
+        ok(escribir(r4, ruta), 'se escribe')
+        s4 = io.open(ruta, encoding='utf-8').read()
+        b994 = s4[s4.index('id:"bus-994"'):]
+        b994 = ' '.join(b994[:b994.index('\n  },')].replace('\n       ', ' ').split())
+        rc = re.search(r'\n  "%s": \{[^\n]*\}' % C, s4).group(0)
+        ok('Sin la %s (' % C in b994 and 'tools/datos/paradas-quitadas.json' in b994 and '"994"' not in rc and es_js(ruta)[0] is not False,
+           'se escribe sin la C, lo dice su comentario, el renglon de la C ya no la lleva y el fichero es JavaScript')
+        io.open(quit_ruta, 'w', encoding='utf-8').write(json.dumps({'quitar': []}))
+        r5 = calcular(io.BytesIO(zip4), tmp)
+        ok(not r5['nuevas'], 'otra vez, ya esta: no se toca')
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
     print('RESULTADO: %d fallo(s)' % len(fallos))
