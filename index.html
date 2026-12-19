@@ -9553,6 +9553,8 @@ Object.assign(UI_TX, {"dpSinGuagua": {"es": "Sin guagua directa ni con un transb
 Object.assign(UI_TX, {"busNoDisponible": {"es": "Sin guagua", "en": "No bus", "fr": "Pas de bus", "de": "Kein Bus", "it": "Nessun autobus", "nl": "Geen bus", "zh": "没有公交", "zht": "沒有公車", "bg": "Няма автобус", pl: "Brak autobusu", ro: "Fără autobuz"}, "busSinRuta": {"es": "No se encontró una ruta en guagua para este trayecto.", "en": "No bus route found for this journey.", "fr": "Aucun itinéraire en bus trouvé pour ce trajet.", "de": "Für diese Strecke wurde keine Busverbindung gefunden.", "it": "Nessun percorso in autobus trovato per questo tragitto.", "nl": "Geen busroute gevonden voor dit traject.", "zh": "没有找到这段行程的公交路线。", "zht": "沒有找到這段行程的公車路線。", "bg": "Не е намерен автобусен маршрут за това пътуване.", pl: "Nie znaleziono połączenia autobusowego na tej trasie.", ro: "Nu s-a găsit niciun traseu cu autobuzul pentru această călătorie."}});
 /* Nota 134: «Hoy no sale», de una linea de frecuencia que hoy no sale (busNoSaleHoy), en el panel de las guaguas; y
    con las lineas, en el globo de la parada y en «Paradas cerca» ({l}; {n}, cuantas: una o varias). */
+/* (19-12-2026) Las lineas fuera de servicio (fueraDeServicio, en datos/titsa.js): su tarjeta del panel de guaguas y la de A→B. */
+Object.assign(UI_TX, {"busFueraServicio": {"es": "Fuera de servicio", "en": "Out of service", "fr": "Hors service", "de": "Außer Betrieb", "it": "Fuori servizio", "nl": "Buiten dienst", "zh": "停运", "zht": "停駛", "bg": "Временно спряна", "pl": "Zawieszona", "ro": "Suspendată"}, "busFueraServicioLineas": {"es": "Fuera de servicio: {l}", "en": "Out of service: {l}", "fr": "Hors service : {l}", "de": "Außer Betrieb: {l}", "it": "Fuori servizio: {l}", "nl": "Buiten dienst: {l}", "zh": "停运：{l}", "zht": "停駛：{l}", "bg": "Временно спряна: {l}|Временно спрени: {l}", "pl": "Zawieszona: {l}|Zawieszone: {l}", "ro": "Suspendată: {l}|Suspendate: {l}"}});
 Object.assign(UI_TX, {"busHoyNoSale": {"es": "Hoy no sale", "en": "Not running today", "fr": "Ne circule pas aujourd’hui", "de": "Fährt heute nicht", "it": "Oggi non circola", "nl": "Rijdt vandaag niet", "zh": "今天不发车", "zht": "今天不發車", "bg": "Днес не се движи", "pl": "Dziś nie kursuje", "ro": "Astăzi nu circulă"}, "busHoyNoSaleLineas": {"es": "Hoy no sale: {l}|Hoy no salen: {l}", "en": "Not running today: {l}", "fr": "Ne circule pas aujourd’hui : {l}|Ne circulent pas aujourd’hui : {l}", "de": "Fährt heute nicht: {l}|Fahren heute nicht: {l}", "it": "Oggi non circola: {l}|Oggi non circolano: {l}", "nl": "Rijdt vandaag niet: {l}|Rijden vandaag niet: {l}", "zh": "今天不发车：{l}", "zht": "今天不發車：{l}", "bg": "Днес не се движи: {l}|Днес не се движат: {l}", "pl": "Dziś nie kursuje: {l}|Dziś nie kursują: {l}", "ro": "Astăzi nu circulă: {l}"}});
 /* Nota 137: cuando vuelve a salir una linea que hoy no sale, corto ({w}, el dia de la semana; {n}, el del mes; {h}, la
    hora de su primera salida): en el panel de las guaguas, detras de «Hoy no sale» (busVuelve, {c}); en el globo de la
@@ -21792,7 +21794,10 @@ function horaCanaria() {
    si esta en servicio en el sentido del viaje (sentido: 1 o -1) a la hora
    de subir (t, en minutos desde las 00:00 de hoy; sin t, ahora). Sin
    ellas, o sin el sentido, su servicio, como antes. */
+/* (19-12-2026) Una linea fuera de servicio (fueraDeServicio, en datos/titsa.js: la 369 por el corte de la TF-445, la
+   948 de verano) no se ofrece a ninguna hora; su nota dice por que. */
 function lineaDisponibleAhora(line, sentido, t) {
+  if (line && line.fueraDeServicio) return false;
   if (busNoSaleHoy(line)) return false;
   if (busNoSalePorSusDias(line)) return false;
   const e = busEnServicio(line, sentido, Number.isFinite(t) ? t : horaCanaria());
@@ -21926,6 +21931,7 @@ function busIndicesDeParada(line, stop) {
 function busHoyNoSaleInfo(line, stop) {
   const h = TITSA_HORARIOS;
   if (!line || !h) return null;
+  if (line.fueraDeServicio) return null;   // no «vuelve a salir»: esta fuera de servicio (busHoyNoSaleTexto, abajo)
   if (busSinViajesDe(line)) {
     if (!busNoSaleHoy(line)) return null;
     const k = busProximoDiaQueSale(line);
@@ -21991,6 +21997,7 @@ function busCuando(info) {
 /* En el panel de las guaguas: «Hoy no sale · vuelve a salir: lunes 14, 07:25» (la 461, el sabado 12 de diciembre de
    2026); '' si hoy sale o no se sabe. */
 function busHoyNoSalePanel(line) {
+  if (line && line.fueraDeServicio) return tx('busFueraServicio');   // 19-12-2026
   const info = busHoyNoSaleInfo(line);
   if (!info) return '';
   const c = busCuando(info);
@@ -22495,6 +22502,8 @@ function findBestBusPlan(originStops, destStops, opciones) {
      puntos" seria mentira: las hay, y manana a las nueve y media vuelven
      a salir. */
   const fueraDeHorario = new Map();
+  /* (19-12-2026) Las lineas fuera de servicio que unirian estos dos puntos: no se cogen, y la tarjeta lo dice */
+  const fueraServicio = new Map();
   const fueraDirectas = new Map();
   /* Nota 125 (Jerome, a la pregunta 3 de la nota 124: «sí»): de las directas con horario que se quedan fuera solo
      porque su salida pasa de BUS_PLAN.ESPERA_MAX_MIN (salen, y llegan), la que antes llega: si el plan es un
@@ -22528,6 +22537,7 @@ function findBestBusPlan(originStops, destStops, opciones) {
         if (dKey !== oKey && lineStopMap.has(dKey)) {
           const tramo = busTramoHasta(oLine.line, oLine.stopIndex, lineStopMap.get(dKey), circular);
           if (!tramo || tramo.idx === oLine.stopIndex) continue;
+          if (oLine.line.fueraDeServicio) { fueraServicio.set(oLine.line.id, oLine.line); continue; }
           const walkAMin = (oStop.walkKm / BUS_PLAN.WALK_SPEED_KMH) * 60;
           const walkBMin = (dStop.walkKm / BUS_PLAN.WALK_SPEED_KMH) * 60;
           let busMin = tramo.min, waitMin, salida = null;
@@ -22602,6 +22612,11 @@ function findBestBusPlan(originStops, destStops, opciones) {
             cambios.push({ total: t1.min + t2.min, t1, t2 });
           }
           if (!cambios.length) continue;
+          if (oLine.line.fueraDeServicio || dLine.line.fueraDeServicio) {
+            if (oLine.line.fueraDeServicio) fueraServicio.set(oLine.line.id, oLine.line);
+            if (dLine.line.fueraDeServicio) fueraServicio.set(dLine.line.id, dLine.line);
+            continue;
+          }
           cambios.sort((a, b) => a.total - b.total);
           /* Con el horario de TITSA de hoy en uno de los dos tramos o en los dos (nota 122): solo los cambios que hacen
              los viajes de verdad, y con sus horas; el segundo tramo sale por lo menos BUS_PLAN.CAMBIO_MIN despues de
@@ -22701,6 +22716,7 @@ function findBestBusPlan(originStops, destStops, opciones) {
     direct,
     transfer,
     fueraDeHorario: [...fueraDeHorario.values()],
+    fueraServicio: [...fueraServicio.values()],
     fueraDirectas: [...fueraDirectas.values()],
     fueraTramos,
     directaTarde
@@ -22880,11 +22896,16 @@ function renderBusPlan(plan) {
        linea, que esta en sus datos: las directas primero. */
     const tarde = (plan.fueraDirectas && plan.fueraDirectas.length) ? plan.fueraDirectas
                 : (Array.isArray(plan.fueraDeHorario) ? plan.fueraDeHorario : []);
+    /* (19-12-2026) las que unirian A y B pero estan fuera de servicio, con su nota (el porque y de donde se sabe) */
+    const fs = Array.isArray(plan.fueraServicio) ? plan.fueraServicio : [];
+    const zhF = /^zh/.test(currentLang || '');
+    const dichoFs = fs.length ? tx('busFueraServicioLineas', { n: fs.length, l: fs.map(l => String(l.numero) +
+      (l.nota ? (zhF ? '——' : ' — ') + localized(l.nota) : '')).join(fs.some(l => l.nota) ? ' · ' : (zhF ? '、' : ', ')) }) : '';
     if (tarde.length) {
       const lineas = tarde.slice(0, 4).map(l => horarioDeLinea(l, plan.fueraTramos && plan.fueraTramos[l.id])).join(' · ');
-      showBusUnavailable(tx('busFueraHorario', { lineas }));
+      showBusUnavailable((dichoFs ? dichoFs + ' · ' : '') + tx('busFueraHorario', { lineas }));
     } else {
-      showBusUnavailable(tx('busSinConexion'));
+      showBusUnavailable(dichoFs || tx('busSinConexion'));
     }
     return;
   }
@@ -23997,7 +24018,7 @@ function buildBusPanel() {
         <div class="bus-line-info">
           <div class="bus-line-name">${escapeHtml(line.nombre)}</div>
           <div class="bus-line-meta">
-            ${line.frecuencia ? `<span>🕐 ${escapeHtml(busFrecuenciaTexto(busFrecuenciaDe(line)))}</span>` : ''}
+            ${line.frecuencia && !line.fueraDeServicio ? `<span>🕐 ${escapeHtml(busFrecuenciaTexto(busFrecuenciaDe(line)))}</span>` : ''}
             ${line.precio ? `<span>💶 ${escapeHtml(busPrecioTexto(line, L_))}${busLineaUrl(line) ? ` <a href="${escapeAttr(busLineaUrl(line))}" target="_blank" rel="noopener noreferrer" class="bus-line-tarifa" onclick="event.stopPropagation()">🔗</a>` : ''}</span>` : ''}
           </div>
           ${line.nota ? `<div class="bus-line-nota">📅 ${escapeHtml(localized(line.nota))}</div>` : ''}
@@ -24074,7 +24095,7 @@ function renderBusSearchResults(list) {
         <div class="bus-line-info">
           <div class="bus-line-name">${escapeHtml(line.nombre)}</div>
           <div class="bus-line-meta">
-            ${line.frecuencia ? `<span>🕐 ${escapeHtml(busFrecuenciaTexto(busFrecuenciaDe(line)))}</span>` : ''}
+            ${line.frecuencia && !line.fueraDeServicio ? `<span>🕐 ${escapeHtml(busFrecuenciaTexto(busFrecuenciaDe(line)))}</span>` : ''}
             ${line.precio ? `<span>💶 ${escapeHtml(busPrecioTexto(line, L_))}${busLineaUrl(line) ? ` <a href="${escapeAttr(busLineaUrl(line))}" target="_blank" rel="noopener noreferrer" class="bus-line-tarifa" onclick="event.stopPropagation()">🔗</a>` : ''}</span>` : ''}
           </div>
           ${line.nota ? `<div class="bus-line-nota">📅 ${escapeHtml(localized(line.nota))}</div>` : ''}
@@ -24717,8 +24738,12 @@ function busHoyNoSaleTexto(lines, stop) {
     const c = busCuando(info);
     no.push(c ? (zh ? l.numero + '（' + c + '）' : l.numero + ' (' + c + ')') : String(l.numero));
   }
-  if (!no.length) return '';
-  return tx('busHoyNoSaleLineas', { n: no.length, l: no.join(zh ? '、' : ', ') });
+  /* (19-12-2026) y las que estan fuera de servicio, aparte: «Fuera de servicio: 369» */
+  const fuera = (lines || []).filter(l => l && l.fueraDeServicio).map(l => String(l.numero));
+  const partes = [];
+  if (no.length) partes.push(tx('busHoyNoSaleLineas', { n: no.length, l: no.join(zh ? '、' : ', ') }));
+  if (fuera.length) partes.push(tx('busFueraServicioLineas', { n: fuera.length, l: fuera.join(zh ? '、' : ', ') }));
+  return partes.join(' · ');
 }
 
 function buildBusStopPopup(stop, lines) {
