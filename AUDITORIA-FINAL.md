@@ -15184,6 +15184,101 @@ Terremotos, semáforo de INVOLCAN, alertas y vigía del panel SOS; `probar_aviso
 avisos, 200 de 200; las gasolineras; `auditar_emergencias.js`, 42, y `probar_emergencias.js`, 305; `app_preparar.js
 --comprobar`; `probar_app.js`; y `auditar_cielo.js`, 333 de 333. El árbol, sin cambios.
 
+## El búlgaro con su letra en todos los móviles, y lo que no cabía en un iPhone de 320 px (18 de diciembre)
+
+**De dónde sale.** La auditoría entera en el Mac de Jérôme dio nueve rojos en `probar_perfil.js` y `probar_cuerpo.js`
+que en la nube salían en verde. Mirados uno a uno, solo mirando (con `CSS.getPlatformFontsForNode`, medidas en la
+página y capturas), unos eran de la app (una pestaña partida a mitad de palabra, la hoja y la ficha de deportes
+saliéndose de la pantalla, nombres en tres líneas) y otros, de las pruebas, que en el Mac medían mal. Jérôme: «Sí,
+puedes ya arreglar todo eso […] no debes solo poner un parche, debes arreglarlo de verdad. Y que no sale el problema
+de nuevo […] No quiero que se esconde nada».
+
+**La causa de fondo.** DM Sans, la letra del texto, no tiene cirílico: Google la da solo en latin y latin-ext. Cada
+aparato pintaba el búlgaro con la suya: la de Apple en el iPhone y en el Mac, otra en Android, Inter en la nube de las
+pruebas. Con anchos distintos, lo que cabía en la prueba no cabía en un iPhone de 320 px (el SE de primera generación,
+o cualquiera con «Zoom de pantalla»), y la auditoría no lo podía ver. Ya estaba escrito en una auditoría anterior («el
+cuerpo (DM Sans) cae al sistema porque esa familia no existe en cirílico») y se dio por bueno; y
+`tools/bajar_fuentes.sh` decía «Los rangos incluyen cirilico, que hace falta para el bulgaro», que solo era verdad
+para Cormorant Garamond. `tools/auditar_letras_fuentes.js`, que lo habría visto, no estaba en la auditoría.
+
+**Lo que entra.**
+
+- **La letra.** `tools/bajar_fuentes.sh` trae también el trozo «cyrillic» de Inter (licencia OFL, como DM Sans; 18 540
+bytes, un solo fichero variable para los pesos 300, 400 y 500: `vendor/fuentes/inter-cyrillic.woff2`) y lo declara en
+`vendor/fuentes.css` con el nombre `'DM Sans'` y su `unicode-range`: cada letra cirílica de un texto en DM Sans sale
+de Inter, la misma en todos los aparatos y en las pruebas; las latinas siguen saliendo de DM Sans. Inter es la letra
+con la que la nube ya pintaba el búlgaro: lo que las pruebas daban por bueno es ahora lo que ve cada móvil. Al rehacer
+la hoja, Google amplía un rango latino (`U+20AD-20C0` pasa a `U+20AD-20C4`, signos de moneda nuevos); los 21 ficheros
+de siempre, idénticos.
+
+- **Que llegue a quien ya tiene la app.** El service worker sirve la hoja de las fuentes de su caché y solo la vuelve
+a pedir cuando cambia `sw.js`. `bajar_fuentes.sh` escribe ahora en `sw.js` la huella de las fuentes (`FUENTES_HUELLA`,
+como ya se hacía con el relieve y el mapa base). Y en `sw.js` se quitó un comentario viejo que decía que el cirílico
+se precacheaba; no era así.
+
+- **El vigilante.** `node tools/auditar_letras_fuentes.js --todo`, nuevo control de `tools/auditar.sh` («las letras de
+los diez idiomas, en las fuentes de la app»). Mira las 202 letras latinas y cirílicas de todo lo que la app pinta (400
+ficheros), más el alfabeto búlgaro entero, en las dos familias y sus pesos; que cada fichero que nombra la hoja
+exista; y la huella de `sw.js`. El chino y 27 letras griegas sueltas del cielo (α Centauri, ζ Aquarii) se pintan con
+la letra del sistema a propósito, y se dice.
+
+- **La hoja «Anotar movimiento» y la ficha de un deporte** (`modulos/cuerpo.js`). Su columna, como mucho la tarjeta
+(`grid-template-columns: minmax(0, 1fr)`): antes la ensanchaba lo que no cabía dentro. Medido en el Mac: en la ficha
+de la escalada, una fila de ejercicio con su etiqueta pedía 274 px donde había 254, y la ficha se salía 3 px; en la
+hoja, el botón «Скуош, бадминтон и тенис на маса» pedía 283 px donde había 256, y la X de cerrar quedaba 9 px fuera de
+la pantalla. Ahora la fila de un ejercicio parte línea (la etiqueta baja si no cabe), y un botón de las filas de
+opciones que no cabe en la fila entera parte línea dentro de sí mismo. Los que caben siguen igual.
+
+- **Los nombres de la tira de avatares y los de las pestañas** (`modulos/perfil.js`): los primeros, dos líneas como
+mucho; los segundos, cada palabra entera. La misma letra pinta unas décimas más ancha en Apple que en el Linux de las
+pruebas: con Inter, en el Mac, «Ден на Канарските острови» pedía 109 px y «Празник на средата на есента» 104, donde
+había 100, e iban en tres líneas. Y «Пътуване», en su pestaña a 320 px con la letra del móvil a 1,3, cabía con solo 2
+px de margen. Al nombre que pase de dos líneas, y a la pestaña cuya palabra más larga no quepa, se les baja la letra,
+medio píxel cada vez, hasta que quepan, nunca por debajo de 10 px: siguen enteros, y los demás no cambian. Se mide al
+pintar la tira, cuando cambia de tamaño y cuando llega una letra.
+
+- **Las pruebas, que medían mal.** En `probar_perfil.js`, cada palabra se mide en la página y no con un lienzo (en el
+Mac, «Слънце» medía 42,69 px en el lienzo y 42,22 en la página, igual que su caja). Una palabra partida con el guion
+automático del navegador, que se ve (el Chrome del Mac, Safari y Android parten «insu-lei» en rumano; el Chromium de
+Linux no trae diccionarios), vale y se dice; un corte sin guion sigue siendo rojo. En `probar_cuerpo.js`, las trenzas:
+la app las baja en segundo plano al entrar en «Aspecto», y en una máquina rápida llegan antes del toque; se miran los
+dos caminos, cada fichero pedido una sola vez, y se dice por cuál llegaron. Y la postal y la captura del cielo
+(`auditar_cielo.js`): sin «Compartir» del sistema se prueba la descarga en cualquier máquina, y con un «Compartir» de
+prueba, el camino del iPhone, que no probaba nadie: compartida o cancelada no descarga, con otro error sí.
+
+**Probado.** En el Mac (el Chrome sin cabeza, con la letra de Apple), antes: perfil, 4 de 155 en rojo; «Su cuerpo», 5
+de 879. Solo con la letra nueva: perfil, 2 (dos nombres en tres líneas, e «insulei»); «Su cuerpo», 2 (las trenzas y la
+postal). Con todo: perfil, 155 de 155; «Su cuerpo», 880 de 880; el cielo, 334 de 334. Los ficheros, los mismos en el
+Mac y en la nube (sus huellas), y `bajar_fuentes.sh` da en los dos la misma hoja y el mismo `inter-cyrillic.woff2`.
+
+**Sin trampa.** En una copia aparte, con fallos metidos a propósito (la tira sin ajustar, palabras más anchas que su
+caja, cortes sin guion en los sellos, el fichero de las trenzas a1 quitado, la postal que se descarga al cancelar),
+las pruebas cambiadas salen en rojo en cada uno. `auditar_letras_fuentes.js --todo` sale en rojo sobre las fuentes
+publicadas (a DM Sans le faltan las letras del búlgaro, y `sw.js` no tiene huella) y con la hoja cambiada a mano sin
+pasar `bajar_fuentes.sh`.
+
+**Con la letra vieja**, la de Apple, y los arreglos: «Su cuerpo», 880 de 880 (la hoja y la ficha ya no se salen con
+ninguna letra), y en el perfil las pestañas, enteras. Un nombre, «Празник на средата на есента», necesitaría menos de
+10 px con esa letra y se queda en tres líneas: la prueba lo dice. Con la letra que se publica, en dos.
+
+**En la nube** (Linux), sobre `a49515c`: `auditar_letras_fuentes.js --todo` en verde; `auditar_sw.js`, 149;
+`probar_cifras_rectas.js`; `probar_perfil.js`, 155; `probar_cuerpo.js`, 880 (aquí las trenzas llegan al tocar: los dos
+caminos, probados); `auditar_cielo.js`, 334.
+
+**Lo que no llega todavía.** La app de la App Store lleva su propia copia de la web (`app/www`): estos arreglos le
+llegan con su próxima versión, que no se sube sin la orden de Jérôme.
+
+**La auditoría entera**, sobre `a49515c`, en la nube y por tramos: la app montada y los 12 tramos en verde (ahora son
+12: las letras van en uno suyo), de 19:13 a 23:57 UTC. El perfil, 155; «Su cuerpo», 880; el cielo, 334; las letras,
+las 202 en las dos familias, los 22 ficheros y la huella de `sw.js`.
+
+**Encima de `main`** (`b34be39`, once commits más de los robots: los avisos de AEMET, las alertas, los satélites, el
+semáforo de INVOLCAN y los terremotos), con los cuatro commits (`7057acb` a `442d81b`): en verde los controles que
+leen lo de los robots y los de la app. Terremotos, semáforo de INVOLCAN, alertas y vigía del panel SOS;
+`probar_avisos_aemet.py`, 32 de 32, y el panel de los avisos, 200 de 200; las gasolineras; `auditar_emergencias.js`,
+42, y `probar_emergencias.js`, 305; `app_preparar.js --comprobar`; `probar_app.js`; y `auditar_cielo.js`, 334 de 334.
+El árbol, sin cambios.
+
 ## La política de privacidad · lo que decía y lo que la app hace
 
 Decía dos cosas que no eran ciertas, en los diez idiomas:
