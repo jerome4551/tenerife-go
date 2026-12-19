@@ -433,6 +433,9 @@ control cuerpo_isla_relieve.py python3 tools/cuerpo_isla_relieve.py --comprobar
 # de sus fuentes, cada coreografia con su ficha sin cambiar, cada video entero y cuadro a cuadro en dos idiomas y desde
 # sus dos vistas, la voz, y en la app la ficha con video y sin el
 control auditar_entrenador.js node tools/auditar_entrenador.js "$PUERTO"
+# (19-12-2026, notas 142 y 143) los tirones del entrenador: medidos en cuatro fases del cuadro y comparados con lo
+# apuntado (tools/entrenador/pruebas/tirones-apuntados.json); sale con 1 si alguna coreografia empeora en alguna medida
+control tirones.js node tools/entrenador/pruebas/tirones.js
 echo; echo "════════ la isla en 3D: el relieve, los textos y la vista de verdad en un movil emulado, sin conexion ════════"
 # Desde el 31 de octubre de 2026. El relieve (mapa/tenerife-relieve*.png y
 # .json) lo hace tools/relieve_construir.py desde el MDT05 del IGN
