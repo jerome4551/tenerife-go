@@ -15432,6 +15432,112 @@ día. Es de verano: las dos noticias del 7 de septiembre no dicen si vuelve.
 
 - La app de la App Store lleva su propia copia de la web: esto le llega con su próxima versión.
 
+## A→B: la TF-445 cortada, las líneas fuera de servicio, el resultado viejo y las estaciones (19 de diciembre)
+
+**De dónde sale.** Jérôme, la tarde del 19: una nota en los once idiomas para la 948, «línea de verano, TITSA no la da
+ahora»; y el informe de su agente sobre la web publicada, con tres fallos de A→B y dos cosas de la 673, con sus
+criterios. Cada cosa, mirada en su fuente antes de tocar nada:
+
+- **La 948.** RTVC y Diario de Avisos (7 de septiembre de 2026): TITSA la desactiva «con la finalización del periodo
+estival», sin decir el día. No está en el GTFS de TITSA ni en titsa.com (su página da 404).
+
+- **La 369.** Su página de titsa.com: «INFORMAMOS QUE LA LÍNEA PERMANECERÁ FUERA DE SERVICIO DEBIDO A
+DESPRENDIMIENTOS, HASTA QUE LA LA VÍA QUEDE HABILITADA», y «Línea con tarifa especial, 1€». El GTFS sigue trayendo sus
+viajes, 70 al día. En la lista de avisos de TITSA no hay ninguno de la 369.
+
+- **La TF-445.** Diario de Avisos (29 de octubre de 2026, actualizada el 30): cortada por un desprendimiento, sin
+fecha de reapertura. Lo mismo dice Tenerife ON («Cerrada la carretera de acceso a Punta de Teno (TF-445) por
+desprendimientos»). El Ayuntamiento de Buenavista: la guagua, suspendida hasta nuevo aviso. Nadie publica el punto
+kilométrico. En la app, el Faro de Teno, el kayak de Punta de Teno y el PR-TF 51 ya estaban «cerrado», con la fuente
+de Diario de Avisos.
+
+- **La 673.** Su página de titsa.com y el aviso de TITSA «Nueva lanzadera en Anaga» (última hora, n.º 8135): «tarifa
+ordinaria de 1,45 euros por trayecto si se abona en efectivo o con tarjeta bancaria», «o 1,15 € si se cuenta con
+tarjeta Ten+ Monedero»; «una reserva previa con una antelación de 48 horas a través de la app de Tenerife On»; «La
+realización de la reserva no supondrá un coste para el usuario o usuaria, que pagaría con su título habitual a bordo»;
+«deberá mostrar la reserva al conductor antes de subirse en la guagua». Las dos dicen Las Quinteras — Cruz del Carmen.
+El GTFS lleva sus 206 viajes hasta el Pico del Inglés y de vuelta. Eso no se toca sin Jérôme (abajo).
+
+- **A→B, reproducido en la web publicada.** De Buenavista del Norte al Faro de Teno daba 28 min y 19,3 km en coche, y
+la 355 y la 369 hasta Punta de Teno, sin decir nada. Con la ruta a Siam Park calculada, al cambiar el destino a la
+Estación Costa Adeje la tarjeta seguía con los 26 min y la guagua de Siam Park. «Estación de Costa Adeje» daba, con el
+botón «→», dos estaciones de bombeo de OpenStreetMap. «Estación de Guaguas de Costa Adeje» daba «No se encontró…».
+Solo «Estación Costa Adeje» daba la estación de guaguas.
+
+**Lo que entra**, un commit por apartado:
+
+- **Los datos** (`datos/titsa.js` y `tools/datos/lineas-nuevas.json`). La 948 y la 369 llevan `fueraDeServicio` (la
+fuente y el día que se vio) y su nota en los once idiomas. La 948: «Línea de verano: TITSA no la da ahora.». La 369:
+«Por desprendimientos, hasta que se reabra la carretera de Punta de Teno (según la web de TITSA).». La 369 pasa a 1 €
+(decía 1,45 € «desde»). La 673 lleva su precio, 1,45 €, y su aviso: que hay que reservar con 48 horas de antelación en
+la app de Tenerife ON, que la reserva no cuesta nada y que el viaje se paga a bordo, 1,45 € o 1,15 € con la Ten+
+Monedero.
+
+- **El robot de los horarios** (`tools/gtfs_horarios.py`). Decía cada día de la 948 «La app las sigue ofreciendo», y
+ya no la ofrece. Ahora lee `fueraDeServicio` entero o ABORTADO. Una línea que la app tiene fuera de servicio no cuenta
+como quitada; el robot la dice en su informe (si el GTFS trae viajes suyos o no). Pasados 14 días desde «visto», los
+del vigía de los estados, avisa para que alguien mire su fuente. El robot no la devuelve solo a la app. El fichero que
+escribe no cambia: con el GTFS del 19, el de antes y el de ahora salen iguales carácter a carácter.
+
+- **Las líneas fuera de servicio en la app.** `lineaDisponibleAhora` da falso a cualquier hora. El planificador no la
+coge, ni directa ni en un transbordo. Si era la que unía A y B, la tarjeta dice «Fuera de servicio: 369 — » y su nota,
+en vez de «no hay conexión» o de darla «fuera de horario» con sus horas. En el panel de guaguas, su tarjeta no da su
+frecuencia y dice «⛔ Fuera de servicio».
+
+- **La TF-445 cortada.** `CORTES_CARRETERA` dice qué lugares deja sin carretera un corte. Si A o B está a menos de 1,5
+km del Faro de Teno o del kayak de Punta de Teno, y alguno sigue «cerrado», la tarjeta del coche no pregunta al OSRM
+ni dibuja la carretera. Dice «⛔» y la frase de la ficha del Faro en el idioma de la app, con el enlace a la fuente del
+lugar. Esa frase es la primera de la ficha en los once idiomas, comprobado en el navegador. El día que el lugar deja
+de estar «cerrado» (lo vigila el vigía de los estados), el corte deja de contar solo. De los senderos no se infiere
+nada.
+
+- **El resultado viejo.** `calculateRoute` apunta para qué dos puntos es el resultado. `checkRouteReady`, por donde
+pasan todos los cambios de A y B (el mapa, la caja de la dirección, el GPS, «Organice su día», borrar), lo borra si ya
+no son esos. Además da por vieja la petición en curso y repone el botón. Volver a poner el mismo punto no borra nada.
+
+- **Las estaciones.** Si lo escrito nombra una estación («estación», «intercambiador», «guaguas», «bus station», «gare
+routière», «Busbahnhof», «stazione», «busstation», «dworzec», «autogară»…), salen primero las estaciones e
+intercambiadores del catálogo de TITSA. Valen las que tienen palabras que empiezan por las demás escritas, y salen sin
+preguntar a nadie. Las tres búsquedas del informe dan la de Costa Adeje, con «Estación de guaguas · Adeje» en el
+idioma de la app. «Estación de bombeo» no la da, y lo de OpenStreetMap sigue debajo.
+
+- **`tools/probar_ab.js`**, en `tools/auditar.sh`. Usa un OSRM y un Nominatim de mentira y hace 40 comprobaciones en
+los once idiomas. Metí quince fallos a propósito en `index.html`, uno por arreglo, y los quince salieron en rojo. El
+de las directas no salía la primera vez: el caso de Buenavista va con transbordo. Por eso entró el viaje directo desde
+la parada de la 369 en Buenavista, y con él, en rojo.
+
+- **Los textos**, en tres bloques de `UI_TX`, uno por apartado: cinco filas nuevas en los once idiomas, con el plural
+del búlgaro, el polaco y el rumano. Las filas de idioma pasan de 4.039 a 4.044, y de 6.530 a 6.537 contando las notas
+de la 948 y la 369.
+
+**Lo que no entra.**
+
+- **El Pico del Inglés en la 673.** TITSA (su página y su aviso) dice Las Quinteras — Cruz del Carmen, y su GTFS lleva
+todos los viajes hasta el Pico del Inglés. La app sigue el GTFS. Si se quita, hay que decírselo también a las
+herramientas, o el robot lo vuelve a poner. Es una pregunta para Jérôme.
+
+- **La caja de la dirección en búlgaro y en chino.** Solo encuentra lo escrito con letras latinas, y ya era así antes.
+«Автогара» o «公交车站» no dan la estación. «Costa Adeje bus station», sí.
+
+- **El iPhone.** Sigue sin probarse. Y la App Store lleva su propia copia de la web: estos arreglos llegan a la app de
+la tienda solo con una versión nueva, y no se ha subido nada.
+
+**Lo probado** antes de la auditoría entera. `tools/probar_ab.js`, 40 de 40. `probar_direcciones.js`, 155 de 155.
+`probar_rutas.js`, 107 de 107. `probar_estado.js`, 29 de 29. `probar_guaguas.js`, en verde. `gtfs_horarios.py
+--probar`, en verde con las diez pruebas nuevas, y seis fallos metidos en el robot, los seis en rojo.
+`verificar_red.js`, `auditar_datos.js`, `cifras_red.js --comprobar`, `auditar_readme.js`, `barrido_idiomas.js` y
+`auditar_web.js`, en verde. También `gtfs_recorridos.py`, `robot_recorridos.py`, `gtfs_lineas_nuevas.py` y
+`vigia_titsa.py --probar`. Hay capturas a 390 px en castellano, chino, alemán y búlgaro, con la tarjeta como queda:
+nada se sale de ella.
+
+**La auditoría entera** (`tools/auditar.sh`, por tramos), el 19 de diciembre de 17:02 a 21:50 UTC: los doce tramos y
+la app de las tiendas, en verde; ninguno en rojo. Dentro, `probar_ab.js` 40 de 40 (tramo 8) y `auditar_entrenador.js`
+con sus 89 controles en verde (tramo 11).
+
+Después, rebasada sobre `main` (16f4c58, que solo trae los ficheros de los robots: avisos de AEMET, satélites,
+terremotos y alertas): los nueve commits con el mismo patch-id, y fuera de esos ficheros el árbol es el auditado. Los
+controles que leen esos ficheros y los de la app (`tras_rebase.sh`), en verde.
+
 ## La política de privacidad · lo que decía y lo que la app hace
 
 Decía dos cosas que no eran ciertas, en los diez idiomas:
