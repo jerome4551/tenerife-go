@@ -111,22 +111,24 @@
    "color": "#004D40",
    "empieza": "2346",
    "nota": {
-    "es": "Hay que reservar antes de subir: la reserva es obligatoria y se hace en la app de Tenerife ON (según la web de TITSA).",
-    "en": "You must book before boarding: booking is mandatory and is done in the Tenerife ON app (according to TITSA's website).",
-    "fr": "Il faut réserver avant de monter : la réservation est obligatoire et se fait dans l'application Tenerife ON (selon le site de TITSA).",
-    "de": "Vor dem Einsteigen muss reserviert werden: Die Reservierung ist Pflicht und erfolgt in der App Tenerife ON (laut der Website von TITSA).",
-    "it": "Bisogna prenotare prima di salire: la prenotazione è obbligatoria e si fa nell'app Tenerife ON (secondo il sito di TITSA).",
-    "nl": "U moet reserveren voordat u instapt: reserveren is verplicht en gaat via de app Tenerife ON (volgens de website van TITSA).",
-    "zh": "上车前须预约：预约是必须的，在 Tenerife ON 应用中办理（据TITSA官网）。",
-    "zht": "上車前須預約：預約是必須的，在 Tenerife ON 應用程式中辦理（據TITSA官網）。",
-    "bg": "Трябва да резервирате преди качване: резервацията е задължителна и се прави в приложението Tenerife ON (според сайта на TITSA).",
-    "pl": "Przed wejściem trzeba zarezerwować: rezerwacja jest obowiązkowa i robi się ją w aplikacji Tenerife ON (według strony TITSA).",
-    "ro": "Trebuie să rezervați înainte de a urca: rezervarea este obligatorie și se face în aplicația Tenerife ON (conform site-ului TITSA)."
+    "es": "Hay que reservar con 48 horas de antelación en la app de Tenerife ON y enseñar la reserva al conductor antes de subir. La reserva no cuesta nada; el viaje se paga a bordo: 1,45 € (1,15 € con la tarjeta Ten+ Monedero), según TITSA.",
+    "en": "You must book 48 hours in advance in the Tenerife ON app and show the booking to the driver before boarding. Booking is free; the trip is paid on board: €1.45 (€1.15 with the Ten+ Monedero card), according to TITSA.",
+    "fr": "Il faut réserver 48 heures à l’avance dans l’application Tenerife ON et montrer la réservation au conducteur avant de monter. La réservation est gratuite ; le trajet se paie à bord : 1,45 € (1,15 € avec la carte Ten+ Monedero), selon TITSA.",
+    "de": "Die Fahrt muss 48 Stunden im Voraus in der App Tenerife ON reserviert und die Reservierung vor dem Einsteigen dem Fahrer gezeigt werden. Die Reservierung ist kostenlos; die Fahrt wird an Bord bezahlt: 1,45 € (1,15 € mit der Karte Ten+ Monedero), laut TITSA.",
+    "it": "Bisogna prenotare con 48 ore di anticipo nell’app Tenerife ON e mostrare la prenotazione all’autista prima di salire. La prenotazione è gratuita; il viaggio si paga a bordo: 1,45 € (1,15 € con la tessera Ten+ Monedero), secondo TITSA.",
+    "nl": "U moet 48 uur van tevoren reserveren in de app Tenerife ON en de reservering vóór het instappen aan de chauffeur laten zien. Reserveren is gratis; de rit betaalt u aan boord: € 1,45 (€ 1,15 met de Ten+ Monedero-kaart), volgens TITSA.",
+    "zh": "须提前48小时在 Tenerife ON 应用中预约，上车前向司机出示预约。预约免费；车费上车支付：1.45欧元（持 Ten+ Monedero 卡1.15欧元），据TITSA。",
+    "zht": "須提前48小時在 Tenerife ON 應用程式中預約，上車前向司機出示預約。預約免費；車資上車支付：1.45歐元（持 Ten+ Monedero 卡1.15歐元），據TITSA。",
+    "bg": "Трябва да резервирате 48 часа предварително в приложението Tenerife ON и да покажете резервацията на шофьора преди качване. Резервацията е безплатна; пътуването се плаща в автобуса: 1,45 € (1,15 € с картата Ten+ Monedero), според TITSA.",
+    "pl": "Trzeba zarezerwować z 48-godzinnym wyprzedzeniem w aplikacji Tenerife ON i przed wejściem pokazać rezerwację kierowcy. Rezerwacja jest bezpłatna; za przejazd płaci się w autobusie: 1,45 € (1,15 € z kartą Ten+ Monedero), według TITSA.",
+    "ro": "Trebuie să rezervați cu 48 de ore înainte în aplicația Tenerife ON și să arătați rezervarea șoferului înainte de a urca. Rezervarea este gratuită; călătoria se plătește la bord: 1,45 € (1,15 € cu cardul Ten+ Monedero), conform TITSA."
    },
    "fuentes": [
     "GTFS de TITSA (18-12-2026): ruta 274, «LANZADERA LA LAGUNA PARQUE RURAL ANAGA», route_color 9C523B; Las Quinteras, Cruz del Carmen y Pico del Inglés; ya estaba en el del 12-12",
-    "titsa.com, linea 673 (19-12-2026): «Línea 673 - LANZADERA LA LAGUNA - PARQUE RURAL ANAGA»; «IDA: Las Quinteras (La Laguna)- Cruz del Carmen»; «TODOS LOS DÍAS»; «OJO: Esta línea requiere reserva previa obligatoria. Para ello, descárgate la App en Tenerife On.» (la pagina no nombra el Pico del Inglés; el GTFS si: sus viajes van y vienen de él)"
-   ]
+    "titsa.com, linea 673 (19-12-2026): «Línea 673 - LANZADERA LA LAGUNA - PARQUE RURAL ANAGA»; «IDA: Las Quinteras (La Laguna)- Cruz del Carmen»; «TODOS LOS DÍAS»; «OJO: Esta línea requiere reserva previa obligatoria. Para ello, descárgate la App en Tenerife On.» (la pagina no nombra el Pico del Inglés; el GTFS si: sus viajes van y vienen de él)",
+    "titsa.com, ultima hora, notification_id=8135, «Nueva lanzadera en Anaga» (leido el 19-12-2026): «tarifa ordinaria de 1,45 euros por trayecto si se abona en efectivo o con tarjeta bancaria», «o 1,15 € si se cuenta con tarjeta Ten+ Monedero»; «reserva previa con una antelación de 48 horas a través de la app de Tenerife On»; «La realización de la reserva no supondrá un coste para el usuario o usuaria, que pagaría con su título habitual a bordo»; «deberá mostrar la reserva al conductor antes de subirse en la guagua»"
+   ],
+   "precio": "1,45 €"
   }
  ]
 }

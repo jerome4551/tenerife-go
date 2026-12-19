@@ -6760,6 +6760,12 @@ const TITSA_LINES = [
        para elegir entre ellos. */
     color:"#00796B", tipo:"municipal", frecuencia:"50-100 min", precio:"1,45 €", minutos:15,
     servicio:{ desde:"12:10", hasta:"18:50" },
+    /* Fuera de servicio (19 de diciembre de 2026): la 948 es de verano; TITSA la desactivo con el fin del verano (RTVC
+       y Diario de Avisos, 7 de septiembre de 2026, que no dicen el dia) y ya no esta en su GTFS ni en titsa.com. Jerome
+       (19-12): una nota en los once idiomas, «linea de verano, TITSA no la da ahora». La app no la ofrece en A→B y la
+       dice «fuera de servicio» (lineaDisponibleAhora, busHoyNoSaleTexto). */
+    fueraDeServicio:{ fuente:"https://rtvc.es/titsa-adapta-su-servicio-al-comienzo-de-la-actividad-lectiva-7-septiembre-2026/", visto:"2026-12-19" },
+    nota:{ es:"Línea de verano: TITSA no la da ahora.", en:"Summer line: TITSA is not running it now.", fr:"Ligne d’été : TITSA ne l’assure pas en ce moment.", de:"Sommerlinie: TITSA bietet sie derzeit nicht an.", it:"Linea estiva: al momento TITSA non la effettua.", nl:"Zomerlijn: TITSA rijdt deze lijn nu niet.", zh:"夏季线路：TITSA 目前不运营。", zht:"夏季路線：TITSA 目前不營運。", bg:"Лятна линия: в момента TITSA не я обслужва.", pl:"Linia letnia: TITSA obecnie jej nie obsługuje.", ro:"Linie de vară: momentan TITSA nu o operează." },
     paradas:["9478","9476","1540","1539","1537","1535","1533","1549","1531","1553"],
     terminales:["9478","1553"],
     /* Nota 127: donde no pasa, del GTFS de TITSA (lo explica la cabecera de este fichero). */
@@ -7127,8 +7133,15 @@ const TITSA_LINES = [
     /* Acceso regulado al espacio natural. La coordenada da 1,5 km de mar en
        el control, pero ahi el control falla: el faro de Teno, que ya estaba
        en el mapa, cae a 100 m de este punto. Es un cabo estrecho. */
-    color:"#00695C", tipo:"norte", frecuencia:"60 min", precio:"1,45 €", precioDesde:true, minutos:16, minutosVuelta:20,
+    color:"#00695C", tipo:"norte", frecuencia:"60 min", precio:"1 €", minutos:16, minutosVuelta:20,
     servicio:{ desde:"09:00", hasta:"19:40" },
+    /* Fuera de servicio (19 de diciembre de 2026): su pagina de titsa.com, «INFORMAMOS QUE LA LÍNEA PERMANECERÁ FUERA DE
+       SERVICIO DEBIDO A DESPRENDIMIENTOS, HASTA QUE LA LA VÍA QUEDE HABILITADA»; la TF-445 a Punta de Teno esta cortada
+       desde el 29 de octubre de 2026 (Diario de Avisos). Su GTFS sigue trayendo sus viajes: la app no la ofrece en A→B
+       y la dice «fuera de servicio» (lineaDisponibleAhora, busHoyNoSaleTexto). Y su tarifa, la de esa pagina: «Línea
+       con tarifa especial, 1€» (decia 1,45 € «desde», la regla de las interurbanas). */
+    fueraDeServicio:{ fuente:"https://www.titsa.com/index.php/tus-guaguas/lineas-y-horarios/linea-369", visto:"2026-12-19" },
+    nota:{ es:"Por desprendimientos, hasta que se reabra la carretera de Punta de Teno (según la web de TITSA).", en:"Due to rockfalls, until the road to Punta de Teno reopens (according to TITSA's website).", fr:"En raison d’éboulements, jusqu’à la réouverture de la route de Punta de Teno (selon le site de TITSA).", de:"Wegen Felsstürzen, bis die Straße nach Punta de Teno wieder geöffnet ist (laut der Website von TITSA).", it:"A causa di frane, fino alla riapertura della strada per Punta de Teno (secondo il sito di TITSA).", nl:"Door rotsvallen, tot de weg naar Punta de Teno weer opengaat (volgens de website van TITSA).", zh:"因落石停运，直到前往特诺角的公路重新开放（据TITSA官网）。", zht:"因落石停駛，直到前往特諾角的公路重新開放（據TITSA官網）。", bg:"Заради свличане на скали, докато пътят до Пунта де Тено не бъде отворен отново (според сайта на TITSA).", pl:"Z powodu osuwisk skalnych, do czasu ponownego otwarcia drogi do Punta de Teno (według strony TITSA).", ro:"Din cauza căderilor de pietre, până la redeschiderea drumului spre Punta de Teno (conform site-ului TITSA)." },
     /* Nota 128: recorrido, terminales, minutos, tiempos y trazado del GTFS de TITSA (horario completo del 19-12-2026
        al 24-12-2026; tools/gtfs_recorridos.py), no los del comentario de arriba: el 1, hacia Buenavista del Norte, 8
        paradas (70 de 70 viajes-dia); el -1, hacia Punta de Teno, 8 paradas (70 de 70 viajes-dia). */
@@ -7819,9 +7832,14 @@ const TITSA_LINES = [
   },
   {
     id:"bus-673", numero:"673", nombre:"Lanzadera · La Laguna — Parque Rural de Anaga",
-    color:"#004D40", tipo:"lanzadera", frecuencia:"13 salidas/día", minutos:20, minutosVuelta:20,
+    color:"#004D40", tipo:"lanzadera", frecuencia:"13 salidas/día", precio:"1,45 €", minutos:20, minutosVuelta:20,
     servicio:{ desde:"07:25", hasta:"17:35" },
-    nota:{ es:"Hay que reservar antes de subir: la reserva es obligatoria y se hace en la app de Tenerife ON (según la web de TITSA).", en:"You must book before boarding: booking is mandatory and is done in the Tenerife ON app (according to TITSA's website).", fr:"Il faut réserver avant de monter : la réservation est obligatoire et se fait dans l'application Tenerife ON (selon le site de TITSA).", de:"Vor dem Einsteigen muss reserviert werden: Die Reservierung ist Pflicht und erfolgt in der App Tenerife ON (laut der Website von TITSA).", it:"Bisogna prenotare prima di salire: la prenotazione è obbligatoria e si fa nell'app Tenerife ON (secondo il sito di TITSA).", nl:"U moet reserveren voordat u instapt: reserveren is verplicht en gaat via de app Tenerife ON (volgens de website van TITSA).", zh:"上车前须预约：预约是必须的，在 Tenerife ON 应用中办理（据TITSA官网）。", zht:"上車前須預約：預約是必須的，在 Tenerife ON 應用程式中辦理（據TITSA官網）。", bg:"Трябва да резервирате преди качване: резервацията е задължителна и се прави в приложението Tenerife ON (според сайта на TITSA).", pl:"Przed wejściem trzeba zarezerwować: rezerwacja jest obowiązkowa i robi się ją w aplikacji Tenerife ON (według strony TITSA).", ro:"Trebuie să rezervați înainte de a urca: rezervarea este obligatorie și se face în aplicația Tenerife ON (conform site-ului TITSA)." },
+    /* (19-12-2026) El precio y el aviso, del aviso de TITSA «Nueva lanzadera en Anaga» (ultima-hora, notification_id
+       8135): «tarifa ordinaria de 1,45 euros por trayecto si se abona en efectivo o con tarjeta bancaria», «o 1,15 € si
+       se cuenta con tarjeta Ten+ Monedero»; «una reserva previa con una antelación de 48 horas a través de la app de
+       Tenerife On»; «La realización de la reserva no supondrá un coste para el usuario o usuaria, que pagaría con su
+       título habitual a bordo»; «deberá mostrar la reserva al conductor antes de subirse en la guagua». */
+    nota:{ es:"Hay que reservar con 48 horas de antelación en la app de Tenerife ON y enseñar la reserva al conductor antes de subir. La reserva no cuesta nada; el viaje se paga a bordo: 1,45 € (1,15 € con la tarjeta Ten+ Monedero), según TITSA.", en:"You must book 48 hours in advance in the Tenerife ON app and show the booking to the driver before boarding. Booking is free; the trip is paid on board: €1.45 (€1.15 with the Ten+ Monedero card), according to TITSA.", fr:"Il faut réserver 48 heures à l’avance dans l’application Tenerife ON et montrer la réservation au conducteur avant de monter. La réservation est gratuite ; le trajet se paie à bord : 1,45 € (1,15 € avec la carte Ten+ Monedero), selon TITSA.", de:"Die Fahrt muss 48 Stunden im Voraus in der App Tenerife ON reserviert und die Reservierung vor dem Einsteigen dem Fahrer gezeigt werden. Die Reservierung ist kostenlos; die Fahrt wird an Bord bezahlt: 1,45 € (1,15 € mit der Karte Ten+ Monedero), laut TITSA.", it:"Bisogna prenotare con 48 ore di anticipo nell’app Tenerife ON e mostrare la prenotazione all’autista prima di salire. La prenotazione è gratuita; il viaggio si paga a bordo: 1,45 € (1,15 € con la tessera Ten+ Monedero), secondo TITSA.", nl:"U moet 48 uur van tevoren reserveren in de app Tenerife ON en de reservering vóór het instappen aan de chauffeur laten zien. Reserveren is gratis; de rit betaalt u aan boord: € 1,45 (€ 1,15 met de Ten+ Monedero-kaart), volgens TITSA.", zh:"须提前48小时在 Tenerife ON 应用中预约，上车前向司机出示预约。预约免费；车费上车支付：1.45欧元（持 Ten+ Monedero 卡1.15欧元），据TITSA。", zht:"須提前48小時在 Tenerife ON 應用程式中預約，上車前向司機出示預約。預約免費；車資上車支付：1.45歐元（持 Ten+ Monedero 卡1.15歐元），據TITSA。", bg:"Трябва да резервирате 48 часа предварително в приложението Tenerife ON и да покажете резервацията на шофьора преди качване. Резервацията е безплатна; пътуването се плаща в автобуса: 1,45 € (1,15 € с картата Ten+ Monedero), според TITSA.", pl:"Trzeba zarezerwować z 48-godzinnym wyprzedzeniem w aplikacji Tenerife ON i przed wejściem pokazać rezerwację kierowcy. Rezerwacja jest bezpłatna; za przejazd płaci się w autobusie: 1,45 € (1,15 € z kartą Ten+ Monedero), według TITSA.", ro:"Trebuie să rezervați cu 48 de ore înainte în aplicația Tenerife ON și să arătați rezervarea șoferului înainte de a urca. Rezervarea este gratuită; călătoria se plătește la bord: 1,45 € (1,15 € cu cardul Ten+ Monedero), conform TITSA." },
     /* Linea nueva (tools/gtfs_lineas_nuevas.py): recorrido, terminales, minutos, horas de servicio, frecuencia y
        trazado del GTFS de TITSA (horario completo del 18-12-2026 al 24-12-2026): el 1, hacia Pico Ingles, 3 paradas;
        el -1, hacia Quinteras, 3 paradas; sus 130 viajes de esas fechas, todos con todas sus paradas en el recorrido.
