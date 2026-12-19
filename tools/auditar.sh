@@ -474,6 +474,11 @@ control gtfs_recorridos.py python3 tools/gtfs_recorridos.py --probar
 # Y el robot que rehace los recorridos con ellas (nota 136), que no estaba aqui: sus controles, con pasos de mentira en
 # una carpeta aparte (17 de diciembre de 2026: con las cifras de la documentacion, que pone al dia y deja como estaban).
 control robot_recorridos.py python3 tools/robot_recorridos.py --probar
+# Las lineas que TITSA tiene en su GTFS y la app no (19 de diciembre de 2026: las urbanas de Granadilla, la 464, la 487
+# y la 673): las mete tools/gtfs_lineas_nuevas.py, que no corre solo. Sus controles, sin red, con un GTFS de mentira sobre
+# una copia de datos/titsa.js: todos los viajes enteros, el ramal de un solo viaje, las puntas, sin horas de paso, que lo
+# escrito es JavaScript, otra vez lo mismo, y lo que tiene que parar.
+control gtfs_lineas_nuevas.py python3 tools/gtfs_lineas_nuevas.py --probar
 echo; echo "════════ «Antes de salir» y «Mi coche y mi posición»: en los once idiomas, lo que se toca y sin conexion ════════"
 # Desde el 20 de noviembre de 2026. Los dos se cargan al abrirlos (modulos/antes.js y
 # modulos/micoche.js); el del coche, tambien tras arrancar si hay un coche guardado.

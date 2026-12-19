@@ -1,0 +1,132 @@
+{
+ "_": [
+  "Las lineas que TITSA tiene en su GTFS y la app no tenia (19 de diciembre de 2026; Jerome: «si hazlo»). Lo que sale",
+  "del GTFS (paradas, recorrido de los dos sentidos, terminales, trazado, minutos, horas de servicio y la frase de las",
+  "salidas al dia) lo pone tools/gtfs_lineas_nuevas.py. Aqui, solo lo que el GTFS no trae, cada cosa con su fuente:",
+  "el nombre (el de la lista de lineas de titsa.com, con las tildes del castellano y los sitios separados por « — »,",
+  "la regla de la nota 131), el tipo del panel, el color de la app, el precio y los avisos; y «minutos», lo que tarda,",
+  "de la web de TITSA, solo en las que el GTFS no trae sus horas de paso (todas las paradas con la hora de salida).",
+  "El precio: con la regla de la cabecera TARIFAS de datos/titsa.js y de AUDITORIA-FINAL.md («El precio: TITSA cobra",
+  "por kilometro»): la clase la da TITSA en el route_color de routes.txt; 75AD1C, interurbana, tarifa kilometrica:",
+  "«desde 1,45 €». Las de un route_color que esa regla no tiene (las urbanas de Granadilla, 3A5DAE y 3B5DAE, y la",
+  "673, 9C523B) van sin precio: no esta en el GTFS ni en la pagina de la linea, y no se inventa.",
+  "Los colores: oscuros (el numero va en blanco encima) y que no usa ninguna otra linea; las cinco de Granadilla, en",
+  "azules, como el route_color que TITSA les da."
+ ],
+ "lineas": [
+  {
+   "numero": "401",
+   "nombre": "Granadilla — Charco del Pino — El Draguito",
+   "tipo": "municipal",
+   "color": "#1A237E",
+   "empieza": "7255",
+   "minutos": 30,
+   "fuentes": [
+    "GTFS de TITSA (www.titsa.com/Google_transit.zip, 18-12-2026 04:05, sha256 f52cb98b…): ruta 268, «GRANADILLA  CHARCO DEL PINO  EL DRAGUITO», route_color 3B5DAE; no estaba en el del 12-12, si desde el del 15-12",
+    "titsa.com, linea 401 (19-12-2026): «Línea 401 - GRANADILLA - CHARCO DEL PINO - EL DRAGUITO»; «LABORABLES»; «30 MIN.»",
+    "Diario de Avisos, 11-12-2026, «Granadilla de Abona tendrá desde el lunes cinco nuevas líneas de guaguas»: empiezan el lunes 14 de diciembre, de lunes a viernes; la 401, «Estación de Granadilla-El Draguito»"
+   ]
+  },
+  {
+   "numero": "402",
+   "nombre": "Granadilla — Chimiche — El Desierto — San Isidro",
+   "tipo": "municipal",
+   "color": "#303F9F",
+   "empieza": "7255",
+   "minutos": 30,
+   "fuentes": [
+    "GTFS de TITSA (18-12-2026): ruta 269, «GRANADILLA CHIMICHE EL DESIERTO AVDA. ABONA», route_color 3A5DAE",
+    "titsa.com, linea 402 (19-12-2026): «Línea 402 - GRANADILLA - CHIMICHE - EL DESIERTO - SAN ISIDRO»; «LABORABLES»; «30 MIN.»; «(1) Sale desde la Estación de Granadilla» «(2) Llega hasta Estación de Granadilla»",
+    "Diario de Avisos, 11-12-2026: la 402, «Las Rosas-San Isidro», por El Desierto"
+   ]
+  },
+  {
+   "numero": "403",
+   "nombre": "San Isidro — Avenida Abona — Los Cardones — Atogo",
+   "tipo": "municipal",
+   "color": "#3F51B5",
+   "minutos": 30,
+   "fuentes": [
+    "GTFS de TITSA (18-12-2026): ruta 270, «SAN ISIDRO AVENIDA ABONA LOS CARDONES ATOGO», route_color 3A5DAE",
+    "titsa.com, linea 403 (19-12-2026): «Línea 403 - SAN ISIDRO - AVDA. ABONA - LOS CARDONES - ATOGO»; «LABORABLES»; «30 MIN.»",
+    "Diario de Avisos, 11-12-2026: la 403, «circular San Isidro-Casablanca», por San Isidro, Atogo y Casablanca"
+   ]
+  },
+  {
+   "numero": "404",
+   "nombre": "San Isidro — Montaña Pelada — Los Abrigos",
+   "tipo": "municipal",
+   "color": "#0D47A1",
+   "empieza": "7134",
+   "minutos": 30,
+   "fuentes": [
+    "GTFS de TITSA (18-12-2026): ruta 271, «SAN ISIDRO  MONTAÑA PELADA  LOS ABRIGOS», route_color 3A5DAE",
+    "titsa.com, linea 404 (19-12-2026): «Línea 404 - SAN ISIDRO - MONTAÑA PELADA - LOS ABRIGOS»; «LABORABLES»; «30 MIN.»; «(1) Estación Granadilla - Polígono Granadilla* - San Isidro» «(2) San Isidro - Polígono Granadilla* - San Isidro»",
+    "Diario de Avisos, 11-12-2026: la 404, «San Isidro-Los Abrigos», por Montaña Pelada; «Las guaguas de las 6.00 y de las 16.00 horas pasarán por el Polígono Industrial»"
+   ]
+  },
+  {
+   "numero": "405",
+   "nombre": "Granadilla — Cruz de Tea — Granadilla — Vicácaro",
+   "tipo": "municipal",
+   "color": "#1976D2",
+   "minutos": 30,
+   "fuentes": [
+    "GTFS de TITSA (18-12-2026): ruta 272, «GRANADILLA  CRUZ DE TEA  GRANADILLA  VICACARO», route_color 3A5DAE",
+    "titsa.com, linea 405 (19-12-2026): «Línea 405 - GRANADILLA - CRUZ DE TEA - GRANADILLA - VICÁCARO»; «LABORABLES»; «30 MIN.»",
+    "Diario de Avisos, 11-12-2026: la 405, «circular Estación de Granadilla-Cruz de Tea-Vicácaro»"
+   ]
+  },
+  {
+   "numero": "464",
+   "nombre": "Icod de los Vinos — Costa Adeje (Directo)",
+   "tipo": "norte",
+   "color": "#4E342E",
+   "empieza": "4358",
+   "precio": "1,45 €",
+   "precioDesde": true,
+   "fuentes": [
+    "GTFS de TITSA (18-12-2026): ruta 267, «ICOD DE LOS VINOS ESTACIÓN COSTA ADEJE», route_color 75AD1C (interurbana: «desde 1,45 €»); ya estaba en el del 22-11 (el vigia la dio en la incidencia n.º 2)",
+    "titsa.com, linea 464 (19-12-2026): «Línea 464 - ICOD DE LOS VINOS - COSTA ADEJE (DIRECTO)»; «TODOS LOS DÍAS»; «1 HORA 15 MIN.»; «Puede consultar también la línea 460»",
+    "el tipo, el de la 460 (Icod de los Vinos — Santiago del Teide — Guía de Isora — Costa Adeje), que hace lo mismo con mas paradas"
+   ]
+  },
+  {
+   "numero": "487",
+   "nombre": "Los Cristianos — Golf del Sur — Amarilla Golf — Los Abrigos",
+   "tipo": "sur",
+   "color": "#B71C1C",
+   "empieza": "7140",
+   "precio": "1,45 €",
+   "precioDesde": true,
+   "fuentes": [
+    "GTFS de TITSA (18-12-2026): ruta 273, «LOS CRISTIANOS AUTOPISTA CHAFIRAS GOLF DEL SUR AMARILLA LOS ABRIGOS», route_color 75AD1C (interurbana: «desde 1,45 €»); ya estaba en el del 12-12",
+    "titsa.com, linea 487 (19-12-2026): «Línea 487 - LOS CRISTIANOS - GOLF DEL SUR - AMARILLA GOLF - LOS ABRIGOS»; «TODOS LOS DÍAS»"
+   ]
+  },
+  {
+   "numero": "673",
+   "nombre": "Lanzadera · La Laguna — Parque Rural de Anaga",
+   "tipo": "lanzadera",
+   "color": "#004D40",
+   "empieza": "2346",
+   "nota": {
+    "es": "Hay que reservar antes de subir: la reserva es obligatoria y se hace en la app de Tenerife ON (según la web de TITSA).",
+    "en": "You must book before boarding: booking is mandatory and is done in the Tenerife ON app (according to TITSA's website).",
+    "fr": "Il faut réserver avant de monter : la réservation est obligatoire et se fait dans l'application Tenerife ON (selon le site de TITSA).",
+    "de": "Vor dem Einsteigen muss reserviert werden: Die Reservierung ist Pflicht und erfolgt in der App Tenerife ON (laut der Website von TITSA).",
+    "it": "Bisogna prenotare prima di salire: la prenotazione è obbligatoria e si fa nell'app Tenerife ON (secondo il sito di TITSA).",
+    "nl": "U moet reserveren voordat u instapt: reserveren is verplicht en gaat via de app Tenerife ON (volgens de website van TITSA).",
+    "zh": "上车前须预约：预约是必须的，在 Tenerife ON 应用中办理（据TITSA官网）。",
+    "zht": "上車前須預約：預約是必須的，在 Tenerife ON 應用程式中辦理（據TITSA官網）。",
+    "bg": "Трябва да резервирате преди качване: резервацията е задължителна и се прави в приложението Tenerife ON (според сайта на TITSA).",
+    "pl": "Przed wejściem trzeba zarezerwować: rezerwacja jest obowiązkowa i robi się ją w aplikacji Tenerife ON (według strony TITSA).",
+    "ro": "Trebuie să rezervați înainte de a urca: rezervarea este obligatorie și se face în aplicația Tenerife ON (conform site-ului TITSA)."
+   },
+   "fuentes": [
+    "GTFS de TITSA (18-12-2026): ruta 274, «LANZADERA LA LAGUNA PARQUE RURAL ANAGA», route_color 9C523B; Las Quinteras, Cruz del Carmen y Pico del Inglés; ya estaba en el del 12-12",
+    "titsa.com, linea 673 (19-12-2026): «Línea 673 - LANZADERA LA LAGUNA - PARQUE RURAL ANAGA»; «IDA: Las Quinteras (La Laguna)- Cruz del Carmen»; «TODOS LOS DÍAS»; «OJO: Esta línea requiere reserva previa obligatoria. Para ello, descárgate la App en Tenerife On.» (la pagina no nombra el Pico del Inglés; el GTFS si: sus viajes van y vienen de él)"
+   ]
+  }
+ ]
+}
