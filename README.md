@@ -184,9 +184,35 @@ verificación.
 `TITSA_LINES` tiene **191 líneas y 6.741 paradas**: las 189 del GTFS oficial de
 TITSA más L1 y L2 del tranvía. Ese número **no se escribe en ninguna parte**: el
 subtítulo del panel lleva `{n}` en los once idiomas y el render lo sustituye por
-`TITSA_LINES.length`. Una de las 189, la 948 (Azanos — Benijo), ya no está en el GTFS: es
-de verano, y con el fin del verano TITSA la desactivó (RTVC y Diario de Avisos, 7 de
-septiembre de 2026, sin decir el día); el robot de los horarios lo avisa cada día.
+`TITSA_LINES.length`. Una de las 189, la 948 (Azanos — Taganana — Playa de Almáciga), ya
+no está en el GTFS: es de verano, y con el fin del verano TITSA la desactivó (RTVC y
+Diario de Avisos, 7 de septiembre de 2026, sin decir el día); el robot de los horarios lo
+avisa cada día.
+
+Desde el 19 de diciembre de 2026, una línea que TITSA no da lleva `fueraDeServicio`
+(la fuente y el día que se vio) y su `nota` en los once idiomas: A→B no la ofrece
+(`lineaDisponibleAhora`), y su ficha y el panel de la parada la dicen «fuera de
+servicio» en vez de dar su frecuencia. Son dos: la 948 («Línea de verano: TITSA no la da
+ahora.») y la 369 a Punta de Teno, que su página de titsa.com da «FUERA DE SERVICIO
+DEBIDO A DESPRENDIMIENTOS» aunque su GTFS siga trayendo sus viajes. Se quita el campo
+el día que TITSA la vuelva a dar: para que nadie se olvide, el robot de los horarios
+pide volver a mirar su fuente cuando su fecha («visto») tiene más de 14 días, como el vigía
+de los estados con los lugares; y ya no cuenta como «quitada» una línea que la app tiene
+fuera de servicio.
+
+**A→B con la carretera cortada** (desde el 19 de diciembre de 2026). La TF-445 a Punta de
+Teno está cortada por un desprendimiento desde el 29 de octubre de 2026, sin fecha de
+reapertura, y A→B daba 28 min en coche de Buenavista al Faro de Teno. `CORTES_CARRETERA`
+dice qué lugares deja sin carretera un corte: si A o B está a menos de 1,5 km del Faro de
+Teno o del kayak de Punta de Teno, y alguno de los dos sigue «cerrado», la tarjeta del
+coche no pregunta al OSRM ni da tiempo: dice el corte, con la fuente del lugar. El día que
+el lugar deja de estar «cerrado» (lo vigila el vigía de los estados), el corte deja de contar
+solo. De los senderos no se infiere nada. Y al cambiar A o B, el resultado de antes
+desaparece (`checkRouteReady`): la tarjeta seguía con el tiempo y la guagua del destino
+anterior hasta volver a calcular. En la caja de la dirección, lo que nombra una estación
+(«Estación de Guaguas de Costa Adeje», «Costa Adeje bus station», «Busbahnhof…») da primero
+las estaciones e intercambiadores del catálogo de TITSA; «Estación de bombeo» no las da, y
+lo de OpenStreetMap sigue debajo. Lo comprueba `tools/probar_ab.js`, en los once idiomas.
 
 Cada línea lleva su `nombre`: los sitios por los que pasa, separados por « — ».
 Desde el 12 de diciembre de 2026 (nota 131), quince que decían sitios por los que
@@ -376,11 +402,13 @@ revés; y una línea a la que TITSA no da sus horas de paso (todas sus paradas c
 hora de salida) va sin horario parada por parada hasta que las dé. Sin su horario de
 hoy, A→B la ofrece solo los días que dice su frecuencia («L-V, …»).
 
-**Todas las líneas llevan `precio` menos 6.** TITSA no cobra por línea sino por
-trayecto: en las 132 que llevan `precioDesde`, el importe es el mínimo y se
-pinta con «desde»; las otras 53 llevan el suyo. Las 6 sin precio son las urbanas de
-Granadilla (401 a 405) y la 673: ni el GTFS ni su página de titsa.com lo dicen, y no se
-inventa (`tools/datos/lineas-nuevas.json`). El porqué está en «El precio»,
+**Todas las líneas llevan `precio` menos 5.** TITSA no cobra por línea sino por
+trayecto: en las 131 que llevan `precioDesde`, el importe es el mínimo y se
+pinta con «desde»; las otras 55 llevan el suyo. Las 5 sin precio son las urbanas de
+Granadilla (401 a 405): ni el GTFS ni su página de titsa.com lo dicen, y no se inventa
+(`tools/datos/lineas-nuevas.json`). El de la 673, 1,45 € (1,15 € con la tarjeta Ten+
+Monedero), es el del aviso de TITSA «Nueva lanzadera en Anaga»; el de la 369, 1 €, el de
+su página («Línea con tarifa especial, 1€»). El porqué está en «El precio»,
 en `AUDITORIA-FINAL.md`. Si algún día falta el campo, `busPrecioTexto()` no se
 inventa nada: devuelve vacío.
 
