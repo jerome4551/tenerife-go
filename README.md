@@ -181,7 +181,7 @@ comprobar que cuadra. `www.titsa.com` no manda su certificado intermedio: va en
 `tools/certificados/`, comprobado por su huella, sin quitar ninguna
 verificación.
 
-`TITSA_LINES` tiene **191 líneas y 6.741 paradas**: las 189 del GTFS oficial de
+`TITSA_LINES` tiene **191 líneas y 6.740 paradas**: las 189 del GTFS oficial de
 TITSA más L1 y L2 del tranvía. Ese número **no se escribe en ninguna parte**: el
 subtítulo del panel lleva `{n}` en los once idiomas y el render lo sustituye por
 `TITSA_LINES.length`. Una de las 189, la 948 (Azanos — Taganana — Playa de Almáciga), ya
@@ -242,12 +242,12 @@ hidratada. Y para barrer el fuente buscando textos o idiomas, `tools/fuente.js`
 (o `.py`): `index.html` solo ya no es todo el fuente.
 
 Cada línea lleva además `via`: el trazado real de la carretera, sacado de
-`shapes.txt` y simplificado con Douglas-Peucker a 12 m. Son 26.409 puntos entre
+`shapes.txt` y simplificado con Douglas-Peucker a 12 m. Son 26.398 puntos entre
 las 191. Se dibuja como **una sola polilínea**; trocearla subía el botón de
 aeropuerto de 31 a 467 ms. Desde el 12 de diciembre de 2026 (nota 128), las de
 frecuencia que rehace `tools/gtfs_recorridos.py` llevan también `viaVuelta`, los
-tramos de la vuelta que van por otra calle que la ida: 86 líneas, 426 tramos y
-2.885 puntos, en la misma polilínea.
+tramos de la vuelta que van por otra calle que la ida: 86 líneas, 425 tramos y
+2.882 puntos, en la misma polilínea.
 
 Algunas llevan también `restricciones` (nota 124, 9 de diciembre de 2026; y la
 nota 125, el 11, con las 106 líneas que quedaban por leer: 17 líneas, 32 tramos): los
@@ -401,6 +401,17 @@ robot de los horarios avisa cada día de las líneas que TITSA tiene y la app no
 revés; y una línea a la que TITSA no da sus horas de paso (todas sus paradas con la
 hora de salida) va sin horario parada por parada hasta que las dé. Sin su horario de
 hoy, A→B la ofrece solo los días que dice su frecuencia («L-V, …»).
+
+Una parada que el GTFS pone a una línea y TITSA, en su web, no, va en
+`tools/datos/paradas-quitadas.json`, con sus fuentes y quién lo decidió. Es la 2233 (Pico Ingles)
+en la 673: la web de TITSA y su aviso dicen Las Quinteras — Cruz del Carmen, y su GTFS lleva
+todos los viajes hasta el Pico del Inglés (Jérôme, 19 de diciembre de 2026: «Sí, quita el Pico del
+Inglés»). El lector del GTFS que comparten las herramientas quita esas filas, así que ni el robot de
+los horarios, ni el de los recorridos, ni `tools/gtfs_lineas_nuevas.py` la vuelven a poner. Si a un
+viaje le quedan así paradas a la misma hora, sigue contando como «sin horas de paso» (se mira el viaje
+entero). El robot avisa el día que una regla ya no quita nada. La 673 se rehízo con su herramienta:
+dos paradas, el trazado cortado en Cruz del Carmen y 17 minutos (los del GTFS; la web no da la
+duración).
 
 **Todas las líneas llevan `precio` menos 5.** TITSA no cobra por línea sino por
 trayecto: en las 131 que llevan `precioDesde`, el importe es el mínimo y se
