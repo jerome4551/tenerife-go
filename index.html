@@ -9557,6 +9557,8 @@ Object.assign(UI_TX, {"busNoDisponible": {"es": "Sin guagua", "en": "No bus", "f
 Object.assign(UI_TX, {"busFueraServicio": {"es": "Fuera de servicio", "en": "Out of service", "fr": "Hors service", "de": "Außer Betrieb", "it": "Fuori servizio", "nl": "Buiten dienst", "zh": "停运", "zht": "停駛", "bg": "Временно спряна", "pl": "Zawieszona", "ro": "Suspendată"}, "busFueraServicioLineas": {"es": "Fuera de servicio: {l}", "en": "Out of service: {l}", "fr": "Hors service : {l}", "de": "Außer Betrieb: {l}", "it": "Fuori servizio: {l}", "nl": "Buiten dienst: {l}", "zh": "停运：{l}", "zht": "停駛：{l}", "bg": "Временно спряна: {l}|Временно спрени: {l}", "pl": "Zawieszona: {l}|Zawieszone: {l}", "ro": "Suspendată: {l}|Suspendate: {l}"}});
 /* (19-12-2026) La carretera cortada de Punta de Teno en A→B (CORTES_CARRETERA): la frase es la de la ficha del Faro de Teno en cada idioma; y «Fuente», el enlace a la del lugar. */
 Object.assign(UI_TX, {"routeCorteFuente": {"es": "Fuente", "en": "Source", "fr": "Source", "de": "Quelle", "it": "Fonte", "nl": "Bron", "zh": "来源", "zht": "來源", "bg": "Източник", "pl": "Źródło", "ro": "Sursa"}, "corteTf445": {"es": "Sin acceso por carretera: la TF-445 a Punta de Teno está cortada por un desprendimiento desde el 29 de octubre de 2026, y aún no hay fecha de reapertura.", "en": "No road access: the TF-445 to Punta de Teno has been closed by a rockfall since 29 October 2026, and there is no reopening date yet.", "fr": "Pas d’accès par la route : la TF-445 vers Punta de Teno est coupée par un éboulement depuis le 29 octobre 2026, et il n’y a pas encore de date de réouverture.", "de": "Keine Zufahrt: Die TF-445 nach Punta de Teno ist seit dem 29. Oktober 2026 wegen eines Felssturzes gesperrt, und ein Datum für die Wiedereröffnung gibt es noch nicht.", "it": "Nessun accesso su strada: la TF-445 per Punta de Teno è chiusa per una frana dal 29 ottobre 2026, e non c’è ancora una data di riapertura.", "nl": "Niet bereikbaar over de weg: de TF-445 naar Punta de Teno is sinds 29 oktober 2026 afgesloten door een rotsval, en een datum voor de heropening is er nog niet.", "zh": "公路无法通行：前往特诺角的 TF-445 公路自 2026 年 10 月 29 日起因落石封闭，目前还没有重新开放的日期。", "zht": "公路無法通行：前往特諾角的 TF-445 公路自 2026 年 10 月 29 日起因落石封閉，目前還沒有重新開放的日期。", "bg": "Няма достъп с кола: пътят TF-445 до Пунта де Тено е затворен заради свличане на скали от 29 октомври 2026 г. и все още няма дата за отваряне.", "pl": "Brak dojazdu: droga TF-445 do Punta de Teno jest zamknięta z powodu osuwiska skalnego od 29 października 2026 r. i nie ma jeszcze daty ponownego otwarcia.", "ro": "Fără acces rutier: drumul TF-445 spre Punta de Teno este închis din cauza unei căderi de pietre din 29 octombrie 2026 și încă nu există o dată de redeschidere."}});
+/* (19-12-2026) Las estaciones de guaguas en la caja de la direccion de A→B: el rotulo de su fila. */
+Object.assign(UI_TX, {"dirEstacion": {"es": "Estación de guaguas", "en": "Bus station", "fr": "Gare routière", "de": "Busbahnhof", "it": "Stazione degli autobus", "nl": "Busstation", "zh": "公交车站", "zht": "公車站", "bg": "Автогара", "pl": "Dworzec autobusowy", "ro": "Autogară"}});
 Object.assign(UI_TX, {"busHoyNoSale": {"es": "Hoy no sale", "en": "Not running today", "fr": "Ne circule pas aujourd’hui", "de": "Fährt heute nicht", "it": "Oggi non circola", "nl": "Rijdt vandaag niet", "zh": "今天不发车", "zht": "今天不發車", "bg": "Днес не се движи", "pl": "Dziś nie kursuje", "ro": "Astăzi nu circulă"}, "busHoyNoSaleLineas": {"es": "Hoy no sale: {l}|Hoy no salen: {l}", "en": "Not running today: {l}", "fr": "Ne circule pas aujourd’hui : {l}|Ne circulent pas aujourd’hui : {l}", "de": "Fährt heute nicht: {l}|Fahren heute nicht: {l}", "it": "Oggi non circola: {l}|Oggi non circolano: {l}", "nl": "Rijdt vandaag niet: {l}|Rijden vandaag niet: {l}", "zh": "今天不发车：{l}", "zht": "今天不發車：{l}", "bg": "Днес не се движи: {l}|Днес не се движат: {l}", "pl": "Dziś nie kursuje: {l}|Dziś nie kursują: {l}", "ro": "Astăzi nu circulă: {l}"}});
 /* Nota 137: cuando vuelve a salir una linea que hoy no sale, corto ({w}, el dia de la semana; {n}, el del mes; {h}, la
    hora de su primera salida): en el panel de las guaguas, detras de «Hoy no sale» (busVuelve, {c}); en el globo de la
@@ -37009,9 +37011,48 @@ const TG_DIRECCIONES = {
     const t = q.split(' ');
     return t.length > 1 && t.every(x => con.indexOf(' ' + x) >= 0) ? 3 : -1;
   }
+  /* LAS ESTACIONES DE GUAGUAS (19 de diciembre de 2026). Un informe sobre la web publicada: «Estación de Costa Adeje»
+     daba dos estaciones de bombeo de OpenStreetMap, «Estación de Guaguas de Costa Adeje», nada, y solo «Estación Costa
+     Adeje» la estación de guaguas. Ahora, si lo escrito nombra una estación («estación», «intercambiador», «guagua»,
+     «bus», «station», «gare», «Busbahnhof», «stazione», «dworzec», «autogară»…), salen primero las estaciones e
+     intercambiadores del catálogo de TITSA (TITSA_PARADAS) cuyas palabras empiezan por las demás escritas («de», «la»…
+     no cuentan): las tres de arriba dan la de Costa Adeje. Lo que nombra otra cosa («estación de bombeo») no la da, y
+     OpenStreetMap sigue debajo, con el botón «→». Lo comprueba tools/probar_ab.js. */
+  const PAL_ESTACION = new Set(['estacion', 'estaciones', 'intercambiador', 'guagua', 'guaguas', 'autobus', 'autobuses', 'bus',
+    'buses', 'terminal', 'station', 'gare', 'routiere', 'busbahnhof', 'stazione', 'autobusstation', 'busstation', 'dworzec',
+    'autobusowy', 'autogara']);
+  const PAL_VACIAS = new Set(['de', 'del', 'la', 'las', 'el', 'los', 'of', 'the', 'du', 'des', 'di', 'dei', 'degli', 'van', 'der', 'die', 'en', 'in']);
+  let estaciones = null;
+  function listaEstaciones() {
+    if (estaciones || typeof TITSA_PARADAS === 'undefined' || !TITSA_PARADAS) return estaciones || [];
+    const porNombre = new Map();
+    Object.keys(TITSA_PARADAS).forEach(function (k) {
+      const e = TITSA_PARADAS[k];
+      if (!e || typeof e.n !== 'string' || !/^(estaci[oó]n|intercambiador)\b/i.test(e.n) || !enCaja(e.la, e.lo)) return;
+      const clave = palabras(e.n) + '|' + (e.m || '');
+      const nl = Array.isArray(e.l) ? e.l.length : 0;
+      const ya = porNombre.get(clave);   // el mismo intercambiador con varias paradas: la de más líneas
+      if (!ya || nl > ya.nl) porNombre.set(clave, { nombre: e.n, muni: e.m || '', lat: e.la, lng: e.lo, nl: nl,
+        pal: palabras(e.n).split(' ').filter(w => w && !PAL_ESTACION.has(w) && !PAL_VACIAS.has(w)) });
+    });
+    estaciones = [...porNombre.values()];
+    return estaciones;
+  }
+  function estacionesDe(texto) {
+    const q = palabras(texto).split(' ').filter(Boolean);
+    if (!q.some(w => PAL_ESTACION.has(w))) return [];
+    const resto = q.filter(w => !PAL_ESTACION.has(w) && !PAL_VACIAS.has(w));
+    return listaEstaciones()
+      .filter(e => resto.every(w => e.pal.some(x => x.indexOf(w) === 0)))
+      .sort((a, b) => b.nl - a.nl)
+      .slice(0, D.filas)
+      .map(e => ({ clase: 'estacion', emoji: '🚏', nombre: e.nombre, sub: tx('dirEstacion') + (e.muni ? ' · ' + e.muni : ''),
+                   punto: { name: e.nombre, lat: e.lat, lng: e.lng, emoji: '🚏' } }));
+  }
   function deDentro(texto) {
     const q = palabras(texto);
     if (q.length < D.minimo) return [];
+    const est = estacionesDe(texto);   // las estaciones de guaguas, primero (19-12-2026)
     const h = [];
     propios().forEach(function (p) {
       const ns = nombresDe(p);
@@ -37022,7 +37063,8 @@ const TG_DIRECCIONES = {
     (locs || []).forEach(function (l) { const r = casa(l.p, q); if (r >= 0) h.push({ r: r, o: l.orden, n: l.p, loc: l }); });
     /* lo que mejor casa; a igualdad, del pueblo al paraje; a igualdad, el nombre más corto */
     h.sort((a, b) => a.r - b.r || a.o - b.o || a.n.length - b.n.length || (a.n < b.n ? -1 : a.n > b.n ? 1 : 0));
-    const vistas = {}, filas = [];
+    const vistas = {}, filas = est.slice();
+    est.forEach(function (f) { vistas[f.nombre + '\n' + f.sub] = true; });
     for (let i = 0; i < h.length && filas.length < D.filas; i++) {
       const x = h[i];
       let f;
@@ -37264,7 +37306,10 @@ const TG_DIRECCIONES = {
       if (!vale()) return;
       if (!activo) { acabar(null, tx('dirNoDisponible')); return; }
       return preguntar(texto, vale).then(function (filas) {
-        if (filas) acabar(filas, filas.length ? '' : tx('dirSinResultados'));
+        if (!filas) return;
+        const est = estacionesDe(texto);   // las estaciones de guaguas, encima de lo de OpenStreetMap (19-12-2026)
+        const todas = est.concat(filas);
+        acabar(todas, todas.length ? '' : tx('dirSinResultados'));
       });
     }).catch(function (err) {
       acabar(null, tx(err && err.message === 'servicio' ? 'dirNoDisponible' : 'dirSinRed'));
