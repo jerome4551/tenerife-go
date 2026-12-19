@@ -15279,6 +15279,159 @@ leen lo de los robots y los de la app. Terremotos, semáforo de INVOLCAN, alerta
 42, y `probar_emergencias.js`, 305; `app_preparar.js --comprobar`; `probar_app.js`; y `auditar_cielo.js`, 334 de 334.
 El árbol, sin cambios.
 
+## Las líneas que TITSA tenía y la app no: las cinco de Granadilla, la 464, la 487 y la 673 (19 de diciembre)
+
+**De dónde sale.** El agente de Jérôme buscó en la web las cinco líneas urbanas nuevas de Granadilla (401 a 405) y las
+cinco daban «Sin resultados»; la 408, sí. Comprobado: están en el GTFS de TITSA (`www.titsa.com/Google_transit.zip`,
+el que enlaza la ficha del Cabildo) desde el del 15 de diciembre (no en el del 12), y Diario de Avisos (11-12-2026)
+dice que empezaron el lunes 14, de lunes a viernes. Y no eran cinco: `tools/gtfs_red.py`, en modo informe, da ocho
+líneas del GTFS que la app no tenía. Las 401 a 405, y además la 464 (Icod — Costa Adeje, directa), la 487 (Los
+Cristianos — Golf del Sur — Los Abrigos) y la 673 (lanzadera de La Laguna al Parque Rural de Anaga). Al revés, la 948
+de la app ya no está en el GTFS, y su página de titsa.com da 404.
+
+**Por qué no se vio.** Una línea nueva no entraba sola: el robot de los horarios rehace las salidas y los recorridos
+de las que la app ya tiene, y nada más. El vigía de TITSA (`tools/vigia_titsa.py`) solo mira la red el día 22 de cada
+mes. El 22 de noviembre dio la 464 y la 948 en la incidencia n.º 2, que seguía abierta. Las de
+Granadilla empezaron el 14 y no avisó nadie hasta el 19.
+
+**Lo que entra.**
+
+- **`tools/gtfs_lineas_nuevas.py`**, con sus pruebas en `tools/auditar.sh`. Mete en `datos/titsa.js` las líneas de
+`tools/datos/lineas-nuevas.json` que aún no están, con los mismos datos y reglas que las demás. Del GTFS salen el
+recorrido, las terminales, el trazado, los minutos, las horas de servicio y la frase de la frecuencia; del JSON, cada
+cosa con su fuente, el nombre (el de la lista de titsa.com), el tipo del panel, el color, el precio y los avisos.
+
+- **Los recorridos llevan todos los viajes.** Las ocho son de pocas salidas: su horario dice por qué paradas pasa cada
+viaje, y un viaje que no cabe entero en el recorrido perdería paradas. Cada sentido lleva todas las paradas de todos
+sus patrones, en su orden (la supersecuencia común más corta), y la herramienta comprueba que cada viaje cabe entero y
+que el robot de los horarios los casa todos. Así entran los dos viajes de la 404 que van por el Polígono de Granadilla
+(el de las 06:00 sale de la Estación de Granadilla). Si no caben, PARA.
+
+- **El sentido de cada viaje, por sus puntas.** La 487 da una vuelta por Los Cardones y Sand Club que la ida y la
+vuelta hacen en el mismo orden, y con la regla de `tools/gtfs_recorridos.py` (el orden de las paradas comunes primero)
+la ida y la vuelta salían del mismo sentido. Aquí van primero las puntas (dónde empieza y acaba cada viaje); una línea
+que no es circular y se queda con un solo sentido, PARA.
+
+- **Los ramales se dibujan.** Los de la 404, con la forma de TITSA de esos viajes, en `viaVuelta` (la app lo dibuja en
+la misma polilínea). Ninguna parada de una línea nueva queda a más de 200 m de su trazado; si no, PARA.
+
+- **Lo que no se sabe, no se pone.** TITSA no da en su GTFS las horas de paso de las 401 a 405, de la 487 y de la
+mitad de los viajes de la 673: todas sus paradas llevan la hora de salida (el viaje de las 06:00 de la 401 «pasa» a
+las 06:00 por sus 23 paradas; la web de TITSA dice que tarda 30 minutos). En las 183 que ya estaban, ninguna. Sus
+minutos no salen de esas horas. Los de las 401 a 405 son los de la web de TITSA («30 MIN.»), con la cita en el JSON;
+la 487 va sin minutos. La 673 lleva los 20 minutos del sentido que sí trae horas, y la vuelta, los del otro, la regla
+de siempre.
+
+**El robot de los horarios** (`tools/gtfs_horarios.py`, en su propio commit):
+
+- Una línea con algún viaje sin horas de paso va a «sin_horario», con el motivo, y la app sigue con su estimación. Su
+frase de frecuencia sale igual, con todos sus viajes. El día que TITSA dé esas horas, el robot le pone su horario
+solo.
+
+- Avisa cada día de las líneas del GTFS con viajes en el horario completo que la app no tiene, y de las de la app que
+el GTFS ya no tiene (hoy, la 948).
+
+**Las ocho líneas.**
+
+- 401, «Granadilla — Charco del Pino — El Draguito»; 402, «Granadilla — Chimiche — El Desierto — San Isidro»; 403,
+«San Isidro — Avenida Abona — Los Cardones — Atogo», circular; 404, «San Isidro — Montaña Pelada — Los Abrigos»; 405,
+«Granadilla — Cruz de Tea — Granadilla — Vicácaro», circular. Todas municipales, de lunes a viernes, sin precio: TITSA
+les da un route_color que la regla de las tarifas no tiene, y ni el GTFS ni su página lo dicen.
+
+- 464, «Icod de los Vinos — Costa Adeje (Directo)», todos los días, con su horario. 487, «Los Cristianos — Golf del
+Sur — Amarilla Golf — Los Abrigos», todos los días. Las dos son interurbanas: «desde 1,45 €», la regla de la cabecera
+TARIFAS.
+
+- 673, «Lanzadera · La Laguna — Parque Rural de Anaga», todos los días, sin precio. Lleva el aviso de su página de
+titsa.com, en los once idiomas: la reserva es obligatoria, en la app de Tenerife ON. Es una fila de idioma más: el
+barrido de los idiomas cuenta ahora 6.530. Su página dice que va de Las Quinteras a Cruz del Carmen; el GTFS la lleva
+hasta el Pico del Inglés, y van las paradas del GTFS.
+
+- En el catálogo, 44 paradas nuevas y 123 que cambian (su «s» o su «l»).
+
+- **A→B, los días.** El sábado 19 de diciembre, A→B ofrecía la 402, la 404 y la 405, que son de lunes a viernes. Le
+pasaba a cualquier línea de pocas salidas sin su horario de hoy, también un día fuera de las fechas del fichero. Ahora
+sus días salen de su frecuencia, que es de TITSA («L-V, …», «L-S, …», «S-D y festivos, …»), con los festivos del
+fichero, y la tarjeta dice cuándo vuelve: «402 (lunes 05:10–22:20)».
+
+- **Las frases de frecuencia nuevas** («L-V, 7 salidas/día» y seis más), en `FREQ_I18N`, hechas con
+`busFrecuenciaGenerada`, la función que ya las decía en el panel.
+
+- **Las cifras.** `tools/auditar_datos.js` espera 191 líneas. Las de la documentación las pone `tools/cifras_red.js`;
+las de las líneas van a mano, porque el robot no quita ni pone líneas.
+
+**Probado.**
+
+- `gtfs_lineas_nuevas.py --probar`: 35 en verde (un ramal de un solo viaje, una circular, una como la 487, una sin
+horas de paso, que lo escrito es JavaScript con node, otra vez lo mismo, y nueve cosas que lo paran).
+
+- `gtfs_horarios.py --probar`: 141. `gtfs_recorridos.py`: 45. `robot_recorridos.py`: 47. `vigia_titsa.py`: 59.
+`verificar_red.js`: 22. `cifras_red.js`: 16 cifras. `auditar_datos.js`, en verde.
+
+- `probar_guaguas.js`: 93 bien, 0 mal, con la sección 22 nueva (los días).
+
+- Con el fichero de TITSA del 18, la herramienta de los recorridos no cambiaría nada en el catálogo, y el fichero de
+horarios es el que sale de ese ZIP.
+
+- En la página, las ocho salen en el buscador; el aviso de la 673 y la frecuencia, en los once idiomas; la 464, «pasa
+por Estación Icod a las 11:10».
+
+**Sin trampa.** Con cada fallo metido a propósito, su prueba sale en rojo, y el fichero vuelve igual:
+
+- la regla de los días quitada de la app (4 en rojo);
+
+- el robot sin ver los viajes sin horas de paso;
+
+- el robot contando líneas fuera del horario completo;
+
+- sin la coma detrás de la última línea, sin los ramales, con el sentido por el orden y con solo el patrón principal
+(PARA, cada uno).
+
+La de la coma no la veía la primera vez: la copia de la prueba ya llevaba las líneas nuevas. Ahora deja la última sin
+coma, como en `main`.
+
+**La auditoría entera** (`tools/auditar.sh`, por tramos), el 19 de diciembre de 02:08 a 06:16 UTC: nueve tramos de
+doce en verde, y la app de las tiendas montada. Tres en rojo, los tres por cifras escritas que ya no eran las de los
+datos:
+
+- el tramo 3, `tools/auditar_readme.js`: la frase de las 191 líneas había perdido la forma que lee, y el README decía
+que todas llevan precio (las urbanas de Granadilla y la 673 no lo tienen: 6 sin precio, 132 con «desde» y 53 con el
+suyo);
+
+- el tramo 4, `tools/barrido_idiomas.js` en búlgaro, polaco y rumano: con el aviso de la 673 hay 6.530 filas de
+idioma, y este documento decía 6.529;
+
+- el tramo 9, `tools/auditar_app_store.js`: las doce descripciones de la ficha de la App Store (los once idiomas y la
+variante en-US) decían 183 líneas.
+
+Arreglado en dos commits. El README dice la frase con su forma, «Todas las líneas llevan `precio` menos 6» y cuáles
+son, y `tools/auditar_readme.js` lee «menos N» y cuenta «las otras N» solo entre las que llevan precio (cuatro fallos
+metidos a propósito, los cuatro en rojo). Las fichas de la App Store y de Google Play dicen 191 en cada idioma con su
+gramática: en polaco, «191 linii autobusowych i tramwajowych» (191 pide genitivo plural); en búlgaro, sin artículo,
+como «1147 места» delante; en rumano, «cele 191 de linii». La de Google Play, rehecha con `tools/google_play_ficha.js
+--escribir`, que antes salía en rojo. También las notas al revisor de `LANZAMIENTO-APP-STORE.md` y el resumen de
+arriba de este documento. Nada de eso va a las tiendas: son los textos de la próxima versión.
+
+La primera redacción del README decía que TITSA desactivó la 948 «el 7 de septiembre». Releídas las dos noticias, que
+son de ese día, ninguna da la fecha: RTVC dice que queda desactivada «con la finalización del periodo estival», y
+Diario de Avisos la pone bajo «Dos líneas de verano dejan de funcionar». Ahora el README dice eso.
+
+Después, otra vez los tramos que leen lo que cambió (1, 3, 4, 5 y 9), de 06:21 a 07:03 UTC: los cinco en verde. Con
+eso, los doce tramos y la app, en verde. `robot_recorridos.py --probar` y `cifras_red.js --probar`, que leen el README
+y este documento, también.
+
+Tras el rebase sobre `main` (484aaa7: solo los ficheros de los robots, las alertas, los avisos de AEMET y los
+terremotos), los controles que leen esos ficheros y los de la app, en verde.
+
+**Lo que queda.**
+
+- La 948 sigue en la app: no se toca sin Jérôme. TITSA no la tiene en su GTFS ni en titsa.com, y el robot lo dirá cada
+día. Es de verano: las dos noticias del 7 de septiembre no dicen si vuelve.
+
+- Las urbanas de Granadilla, la 487 y la 673 no tienen horario parada por parada hasta que TITSA dé sus horas de paso.
+
+- La app de la App Store lleva su propia copia de la web: esto le llega con su próxima versión.
+
 ## La política de privacidad · lo que decía y lo que la app hace
 
 Decía dos cosas que no eran ciertas, en los diez idiomas:

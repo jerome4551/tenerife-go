@@ -365,6 +365,17 @@ o sin el fichero, la de `datos/titsa.js`. El robot avisa solo de la que no puede
 escribir (unos días que el panel no sabe decir, o un horario completo de menos de
 7 días): esa se cambia a mano, con su fila de `FREQ_I18N` en los once idiomas.
 
+Las líneas nuevas de TITSA (19 de diciembre de 2026) las mete
+`tools/gtfs_lineas_nuevas.py`, enteras y del GTFS: todas las paradas de todos sus
+viajes, el trazado (con los ramales de algunos viajes en `viaVuelta`), los minutos y
+la frase de su frecuencia. Lo que el GTFS no trae (el nombre, el tipo, el color, el
+precio y los avisos) va en `tools/datos/lineas-nuevas.json`, cada cosa con su fuente.
+Así entraron la 401 a la 405 (las urbanas de Granadilla), la 464, la 487 y la 673. El
+robot de los horarios avisa cada día de las líneas que TITSA tiene y la app no, y al
+revés; y una línea a la que TITSA no da sus horas de paso (todas sus paradas con la
+hora de salida) va sin horario parada por parada hasta que las dé. Sin su horario de
+hoy, A→B la ofrece solo los días que dice su frecuencia («L-V, …»).
+
 **Todas las líneas llevan `precio` menos 6.** TITSA no cobra por línea sino por
 trayecto: en las 132 que llevan `precioDesde`, el importe es el mínimo y se
 pinta con «desde»; las otras 53 llevan el suyo. Las 6 sin precio son las urbanas de
