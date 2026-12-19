@@ -62,7 +62,8 @@ la salida de ningun viaje suyo, si el horario completo es de menos de 7 dias (no
 la frecuencia de salidas al dia de una linea no casa con el horario nuevo y su frase no se puede escribir (unos dias
 que el panel no sabe decir: el panel ensena entonces la de datos/titsa.js, que hay que cambiar a mano, en los once
 idiomas), o si una linea de frecuencia deja de pasar por todo un sentido, o vuelve a pasar, y el noPasa de
-datos/titsa.js aun no lo dice (nota 127); «alarma» si no se pudo bajar o leer el GTFS, si el horario completo ya se
+datos/titsa.js aun no lo dice (nota 127), o si el GTFS tiene una linea con viajes en el horario completo que la app no
+tiene, o la app una que el GTFS ya no tiene (lineas_del_gtfs, 19 de diciembre de 2026); «alarma» si no se pudo bajar o leer el GTFS, si el horario completo ya se
 acabo, o si el fichero nuevo perderia mas de 2 lineas o la mitad de los viajes del de ahora. Con alarma no se escribe
 nada (salvo con --forzar) y sale 1; ABORTADO (el ZIP sin sus ficheros, datos/titsa.js que no se lee entero, ninguna
 linea) es alarma y sale 2.
@@ -90,6 +91,7 @@ MINORITARIO = 0.10        # nota 128: un sentido de una linea de frecuencia con 
                           # frecuencia en ese sentido: no pasa por ninguna parada (la 934: 13 de 792, al reves)
 UMBRAL_NO_PASA = 0.5      # nota 127: una parada del recorrido de una linea de frecuencia por la que, en un sentido, no
                           # pasa ni la mitad de sus guaguas, no se ofrece en ese sentido
+SIN_HORAS_MIN = 3         # 19-12-2026: un viaje de tres paradas o mas con la misma hora en todas no trae sus horas de paso
 NOCHE = (22 * 60, 7 * 60)  # de las 22:00 a las 06:59: viajes de la linea de madrugada, si hay dos con el numero
 HUECO = 120               # nota 139: minutos; dos salidas seguidas de un sentido de una linea de frecuencia mas separadas
                           # que esto son de dos ventanas de servicio distintas: en el hueco, la linea no esta en servicio
@@ -271,15 +273,19 @@ def leer_gtfs(fuente, lineas, alias):
         por_numero[num_linea(l['numero'])].append(l)
     routes = leer_csv(z, 'routes.txt')
     rutas = defaultdict(list)
+    nombre_ruta = {}
     for r in routes:
         rutas[num_linea(r['route_short_name'])].append(r['route_id'])
+        nombre_ruta.setdefault(num_linea(r['route_short_name']), (r.get('route_long_name') or '').strip())
     # las de pocas salidas, para sus horarios; y las de frecuencia, para las paradas por las que no pasan (nota 127)
     queridas = {rid for l in lineas for rid in rutas.get(num_linea(l['numero']), [])}
     trips = leer_csv(z, 'trips.txt')
     todos_trips = len(trips)
     viajes_servicio = defaultdict(int)
+    servicios_ruta = defaultdict(set)     # las lineas nuevas y las quitadas (lineas_del_gtfs): los dias de todas las rutas
     for t in trips:
         viajes_servicio[t['service_id']] += 1
+        servicios_ruta[t['route_id']].add(t['service_id'])
     trips = {t['trip_id']: t for t in trips if t['route_id'] in queridas}
     paradas_gtfs = {r['stop_id'].strip(): (float(r['stop_lat']), float(r['stop_lon'])) for r in leer_csv(z, 'stops.txt')}
     st = defaultdict(list)
@@ -297,7 +303,8 @@ def leer_gtfs(fuente, lineas, alias):
             dias[d].discard(r['service_id'])
     viajes_dia = {d: sum(viajes_servicio[s] for s in ss) for d, ss in dias.items() if ss}
     return {'z': z, 'fijas': fijas, 'frecuentes': frecuentes, 'por_numero': por_numero, 'rutas': rutas, 'trips': trips, 'st': st,
-            'paradas_gtfs': paradas_gtfs, 'fechas': fechas, 'viajes_dia': viajes_dia, 'todos_trips': todos_trips}
+            'paradas_gtfs': paradas_gtfs, 'fechas': fechas, 'viajes_dia': viajes_dia, 'todos_trips': todos_trips,
+            'servicios_ruta': servicios_ruta, 'nombre_ruta': nombre_ruta}
 
 
 def es_noche(m):
@@ -349,7 +356,7 @@ def construir(g, desde, hasta):
         rec = l['paradas']
         en_rec = set(rec)
         inf = {'trips': 0, 'casan': 0, 'ida': 0, 'vuelta': 0, 'sin_casar': [], 'de_la_hermana': 0, 'fuera_de_fechas': 0,
-               'por_cercania': 0, 'proporciones': []}
+               'por_cercania': 0, 'proporciones': [], 'sin_horas': 0}
         viajes, crudos = [], []
         for tid, t in g['trips'].items():
             if t['route_id'] not in rids:
@@ -387,6 +394,11 @@ def construir(g, desde, hasta):
                 cadena.append(str(horas[i]) if prev is None else str(horas[i] - prev))
                 prev = horas[i]
             crudos.append((sentido, mascara, i0, ','.join(cadena)))
+            # sin horas de paso (19 de diciembre de 2026): TITSA da en el GTFS de las urbanas de Granadilla (401 a 405), la
+            # 487 y la mitad de la 673 la hora de salida en todas sus paradas (el viaje de las 06:00 de la 401 «pasa» a las
+            # 06:00 por sus 23 paradas; la web de TITSA dice que tarda 30 minutos). Esas horas no se dan: ver abajo
+            if len(filas) >= SIN_HORAS_MIN and len({m for _, _, m in filas}) == 1:
+                inf['sin_horas'] += 1
             inf['casan'] += 1
             inf['ida' if sentido > 0 else 'vuelta'] += 1
         # el mismo viaje (mismo sentido, mismo primer indice, mismas horas) de servicios distintos, uno solo con los dias
@@ -399,7 +411,16 @@ def construir(g, desde, hasta):
             viajes.append([sentido, servicios.setdefault(mascara, str(len(servicios))), i0, cad])
         inf['distintos'] = len(viajes)
         viajes.sort(key=lambda v: (v[0], int(v[3].split(',')[0]), v[1], v[2]))
-        if viajes:
+        if viajes and inf['sin_horas']:
+            # una linea con algun viaje sin horas de paso no lleva horario: con el de sus otros viajes, la app diria que la
+            # linea no hace el sentido de esos (la 673 de vuelta), y con las de TITSA, que pasa por todas a la hora de
+            # salida. Va a «sin_horario» (la app sigue con su estimacion, y el robot lo avisa cada dia) y sus viajes, a
+            # «viajes_sin_horas» del informe: con ellos, la frase de su frecuencia (calcular). Cuando TITSA de sus horas
+            # de paso, el robot le pone el horario solo.
+            sin[l['id']] = ('TITSA no da sus horas de paso: %d de sus %d viajes llevan la hora de salida en todas sus paradas'
+                            % (inf['sin_horas'], inf['casan']))
+            inf['viajes_sin_horas'] = viajes
+        elif viajes:
             lineas[l['id']] = viajes
         else:
             sin[l['id']] = 'ningun viaje casa con su recorrido entre %s y %s' % (desde, hasta)
@@ -880,7 +901,10 @@ def calcular(datos):
         'lineas': viajes,
         'sin_horario': sin,
     }
-    salida['frecuencias'] = frases_del_horario(salida, g['fijas'], fest)
+    # la frase de la frecuencia, tambien de las lineas sin horas de paso (19-12-2026): sus dias y sus salidas si son de
+    # verdad, y el panel la sigue diciendo al dia
+    con_todas = dict(salida, lineas=dict(viajes, **{lid: i['viajes_sin_horas'] for lid, i in informe.items() if i.get('viajes_sin_horas')}))
+    salida['frecuencias'] = frases_del_horario(con_todas, g['fijas'], fest)
     salida['festivos'] = sorted(d.isoformat() for d in fest)
     marcas, conteo, faltan = no_pasa(g, desde, hasta)
     salida['no_pasa'] = marcas
@@ -894,7 +918,8 @@ def calcular(datos):
     salida['ventanas'] = ventanas(g, desde, hasta)
     texto = json.dumps(salida, ensure_ascii=False, separators=(',', ':'), sort_keys=True) + '\n'
     return {'salida': salida, 'texto': texto, 'g': g, 'informe': informe, 'hc': hc, 'festivos': fest,
-            'no_pasa_conteo': conteo, 'no_pasa_distinto': comparar_no_pasa(marcas, g['frecuentes']), 'faltan': faltan}
+            'no_pasa_conteo': conteo, 'no_pasa_distinto': comparar_no_pasa(marcas, g['frecuentes']), 'faltan': faltan,
+            'lineas_del_gtfs': lineas_del_gtfs(g, desde, hasta)}
 
 
 def hacia(l, sentido, nombres):
@@ -920,6 +945,45 @@ def avisos_no_pasa(r):
                       s['desde'], s['hasta'], cuantos,
                       'no la ofrece en ese sentido' if todas_g else 'la ofrece en ese sentido',
                       'sí' if todas_g else 'no'))
+    return out
+
+
+def lineas_del_gtfs(g, desde, hasta):
+    """Las lineas nuevas y las quitadas (19 de diciembre de 2026; Jerome, sobre las cinco urbanas de Granadilla, en
+    servicio desde el 14 y que el robot no vio: «si hazlo»). Una linea nueva de TITSA no entra sola en la app (se mete con
+    tools/gtfs_lineas_nuevas.py), y el vigia (tools/vigia_titsa.py) solo mira la red el dia 22 de cada mes: el robot lo
+    dice ahora cada dia. (nuevas, quitadas): nuevas, las del GTFS con algun viaje entre desde y hasta (el horario
+    completo) cuyo numero no es el de ninguna linea de guagua de la app: [(numero, su nombre en el GTFS)]; quitadas, las
+    de guagua de la app cuyo numero ya no tiene ninguna ruta en el GTFS: [(id, numero)]. El tranvia no esta en este GTFS
+    ni cuenta."""
+    app = {num_linea(l['numero']) for l in g['fijas'] + g['frecuentes']}
+    orden = lambda x: (len(x[0]), x[0])
+    nuevas = []
+    for num, rids in g['rutas'].items():
+        if num in app:
+            continue
+        ss = set().union(*(g['servicios_ruta'].get(rid, set()) for rid in rids))
+        if any(desde <= d <= hasta for sv in ss for d in g['fechas'][sv]):
+            nuevas.append((num, g['nombre_ruta'].get(num, '')))
+    quitadas = [(l['id'], l['numero']) for l in g['fijas'] + g['frecuentes'] if not g['rutas'].get(num_linea(l['numero']))]
+    return sorted(nuevas, key=orden), sorted(quitadas, key=lambda x: (len(x[1]), x[1], x[0]))
+
+
+def avisos_lineas(r):
+    """Las lineas nuevas y las quitadas (lineas_del_gtfs), en dos avisos: con todas, si son pocas (12), y si no, las
+    primeras y cuantas mas."""
+    nuevas, quitadas = r.get('lineas_del_gtfs') or ([], [])
+    s, out = r['salida'], []
+    def lista(xs):
+        return ', '.join(xs[:12]) + (' y %d más' % (len(xs) - 12) if len(xs) > 12 else '')
+    if nuevas:
+        out.append('Líneas con viajes en el horario completo del GTFS de TITSA (del %s al %s) que no están en la app (%d): %s. '
+                   'La app no las ofrece: hay que meterlas, cada una con su entrada en tools/datos/lineas-nuevas.json (lo que '
+                   'el GTFS no trae, con su fuente) y python3 tools/gtfs_lineas_nuevas.py ZIP --escribir.'
+                   % (s['desde'], s['hasta'], len(nuevas), lista(['la %s («%s»)' % (n, nm) if nm else 'la %s' % n for n, nm in nuevas])))
+    if quitadas:
+        out.append('Líneas de la app que ya no están en el GTFS de TITSA (%d): %s. La app las sigue ofreciendo: hay que mirar '
+                   'en titsa.com si TITSA las ha quitado (no se borran solas).' % (len(quitadas), lista(['la %s' % n for _, n in quitadas])))
     return out
 
 
@@ -1203,7 +1267,7 @@ def ejecutar(a, bajar_fn=bajar_gtfs, hoy=None, salida_ruta=SALIDA):
             print(x)
         viejo = leer_actual(salida_ruta)
         print('festivos (cuentan como domingo): ' + (', '.join(d.isoformat() for d in sorted(r['festivos'])) or 'ninguno'))
-        nivel, motivos = juzgar(r['salida'], viejo, hoy, r['g']['fijas'], r['festivos'], avisos_no_pasa(r) + avisos_recorridos(r))
+        nivel, motivos = juzgar(r['salida'], viejo, hoy, r['g']['fijas'], r['festivos'], avisos_no_pasa(r) + avisos_recorridos(r) + avisos_lineas(r))
         s = r['salida']
         de_salidas = sum(1 for l in r['g']['fijas'] if FRASE_SALIDAS.fullmatch(l.get('frecuencia') or ''))
         print('frecuencias del panel (nota 125): %d de las %d lineas de salidas al dia' % (len(s['frecuencias']), de_salidas))
@@ -1228,7 +1292,9 @@ def ejecutar(a, bajar_fn=bajar_gtfs, hoy=None, salida_ruta=SALIDA):
               '- Líneas de frecuencia con días del horario completo sin ningún viaje (nota 132; la app no las ofrece esos días): %d%s.'
               % (len(sv), ''.join('%s%s (%s)' % ('; ' if i else ': ', k, ', '.join(v)) for i, (k, v) in enumerate(sorted(sv.items())))),
               '- Ventanas de servicio de las líneas de frecuencia (nota 139; A→B no las ofrece fuera de ellas): %d líneas; '
-              'con algún día con dos o más en un sentido (huecos de más de dos horas), %d.' % (len(vt), len(partidas))]
+              'con algún día con dos o más en un sentido (huecos de más de dos horas), %d.' % (len(vt), len(partidas)),
+              '- Líneas del GTFS con viajes en el horario completo que la app no tiene: %d; líneas de la app que el GTFS ya no '
+              'tiene: %d (líneas nuevas y quitadas, 19-12-2026).' % (len(r['lineas_del_gtfs'][0]), len(r['lineas_del_gtfs'][1]))]
         if motivos:
             md += ['', 'Lo que hay que mirar:', ''] + ['- ' + m for m in motivos]
         md += ['', 'Lo hace tools/gtfs_horarios.py (nota 122).']
@@ -1509,10 +1575,80 @@ def probar():
     probar_132(ok, de_verdad)
     probar_137(ok, de_verdad)
     probar_139(ok, de_verdad)
+    # las lineas nuevas y las quitadas, y los viajes sin horas de paso (19-12-2026)
+    probar_lineas(ok)
+    probar_sin_horas(ok)
     # el flujo
     probar_flujo(ok)
     print('RESULTADO: ' + ('EN VERDE' if not fallos else '%d fallo(s)' % len(fallos)))
     return 1 if fallos else 0
+
+
+def probar_lineas(ok):
+    """Las lineas nuevas y las quitadas (lineas_del_gtfs, 19 de diciembre de 2026): un GTFS de prueba con la 348 de la app,
+    la 999 (que la app no tiene) todos los dias, la 998 solo un dia despues del horario completo y la 997 sin ningun
+    viaje, y sin ninguna ruta de la 342 (que la app si tiene); y otro con una ruta de cada linea de guagua de la app y
+    ninguna mas, que no tiene que avisar de nada."""
+    lineas, alias, coords = leer_red_app()
+    rec = next(l for l in lineas if l['id'] == 'bus-348')['paradas']
+    hh = lambda m: '%02d:%02d:00' % (m // 60, m % 60)
+    inicio = dt.date(2099, 1, 5)
+    vs = [('348', 'C1', [(k, hh(960 + n)) for n, k in enumerate(rec)]),
+          ('999', 'N1', [(rec[0], hh(600)), (rec[1], hh(605))]),
+          ('998', 'N2', [(rec[0], hh(700)), (rec[1], hh(705))])]
+    # como TITSA: 14 dias de horario completo (con diez viajes mas de la 348) y despues 14 de plantilla, con menos
+    llenos = [('348', 'H%d' % k, [(rec[0], hh(800 + k)), (rec[1], hh(805 + k))]) for k in range(10)]
+    sd = dict({'H%d' % k: list(range(14)) for k in range(10)}, N2=[20])
+    r = calcular(zip_de_prueba(vs + llenos, dias=28, solo_dias=sd, rutas_sin_viajes=('997',)))
+    s = r['salida']
+    nuevas, quitadas = r['lineas_del_gtfs']
+    ok(s['hasta'] == (inicio + dt.timedelta(days=13)).isoformat(),
+       'lineas nuevas: el dia de la 998 (%s) va despues del horario completo (hasta el %s)' % (inicio + dt.timedelta(days=20), s['hasta']))
+    ok(nuevas == [('999', 'prueba')], 'la 999, con viajes en el horario completo y que la app no tiene, es nueva; la 998 (solo '
+       'despues) y la 997 (sin viajes), no; la 348 (de la app), tampoco (%s)' % nuevas)
+    ids = [x[0] for x in quitadas]
+    ok('bus-342' in ids and 'bus-348' not in ids and not any(x.startswith('tram') for x in ids),
+       'la 342 de la app, sin ruta en el GTFS: quitada; la 348, no; el tranvia no cuenta (%d quitadas)' % len(ids))
+    av = avisos_lineas(r)
+    ok(len(av) == 2 and 'la 999 («prueba»)' in av[0] and 'tools/datos/lineas-nuevas.json' in av[0] and 'gtfs_lineas_nuevas.py' in av[0]
+       and ('(%d)' % len(quitadas)) in av[1] and (' más.' in av[1]) == (len(quitadas) > 12) and 'no se borran solas' in av[1],
+       'dos avisos: la nueva, con su nombre y como meterla; las quitadas, como mucho 12 y cuantas mas')
+    n, m = juzgar(dict(s, sin_horario={}), None, inicio, extra=av)
+    ok(n == 'aviso' and any('999' in x for x in m), 'juzgar, con ellos: aviso')
+    # una ruta de cada linea de guagua de la app, con un viaje entre sus dos primeras paradas, y ninguna mas: nada que decir
+    todas = [(l['numero'], 'T%d' % k, [(l['paradas'][0], hh(600)), (l['paradas'][1], hh(610))]) for k, l in enumerate(lineas)
+             if len(l['paradas']) >= 2]
+    r2 = calcular(zip_de_prueba(todas))
+    ok(r2['lineas_del_gtfs'] == ([], []) and avisos_lineas(r2) == [],
+       'con todas las lineas de la app en el GTFS (%d rutas) y ninguna mas: ni nuevas ni quitadas, ningun aviso' % len({x[0] for x in todas}))
+
+
+def probar_sin_horas(ok):
+    """Los viajes sin horas de paso (19 de diciembre de 2026): una linea de salidas al dia de la app con dos viajes de
+    verdad lleva su horario; con un tercero que tiene la misma hora en todas sus paradas (como los de la 401 en el GTFS
+    de TITSA), no: va a «sin_horario» con el motivo, y su frase de frecuencia sale igual, con los tres. Un viaje de dos
+    paradas con la misma hora no cuenta (no se sabe)."""
+    lineas, alias, coords = leer_red_app()
+    l = next(x for x in lineas if not es_frecuencia(x['frecuencia']) and FRASE_SALIDAS.fullmatch(x['frecuencia'] or '')
+             and len(x['paradas']) >= 4 and len(set(x['paradas'])) == len(x['paradas']))
+    rec, num, lid = l['paradas'], l['numero'], l['id']
+    hh = lambda m: '%02d:%02d:00' % (m // 60, m % 60)
+    buenos = [(num, 'B1', [(k, hh(480 + 2 * n)) for n, k in enumerate(rec)]), (num, 'B2', [(k, hh(900 + 2 * n)) for n, k in enumerate(rec)])]
+    r = calcular(zip_de_prueba(buenos))
+    s = r['salida']
+    ok(lid in s['lineas'] and lid not in s['sin_horario'] and s['frecuencias'].get(lid) == '2 salidas/día',
+       'sin horas de paso: la %s con dos viajes de verdad lleva su horario y su frase (%s)' % (num, s['frecuencias'].get(lid)))
+    malo = (num, 'M1', [(k, hh(700)) for k in rec])
+    r = calcular(zip_de_prueba(buenos + [malo]))
+    s = r['salida']
+    ok(lid not in s['lineas'] and 'TITSA no da sus horas de paso: 1 de sus 3 viajes' in (s['sin_horario'].get(lid) or ''),
+       'con un tercero con la misma hora en sus %d paradas: sin horario, con el motivo (%s)' % (len(rec), s['sin_horario'].get(lid)))
+    ok(s['frecuencias'].get(lid) == '3 salidas/día', '… y su frase sale con los tres viajes, en el mismo sentido (%s)' % s['frecuencias'].get(lid))
+    n, m = juzgar(s, None, dt.date(2099, 1, 5))
+    ok(n == 'aviso' and any('TITSA no da sus horas de paso' in x for x in m), '… y el robot lo avisa')
+    corto = (num, 'C1', [(rec[0], hh(700)), (rec[1], hh(700))])
+    r = calcular(zip_de_prueba(buenos + [corto]))
+    ok(lid in r['salida']['lineas'], 'un viaje de dos paradas con la misma hora no cuenta: la linea sigue con su horario')
 
 
 def probar_no_pasa(ok, L, coords, hhmm, R103, R100, con_recorridos):
