@@ -21087,6 +21087,13 @@ function clearStop(type, e) {
 
 function checkRouteReady() {
   const ready = routeOrigin && routeDest;
+  /* (19-12-2026) otro A u otro B: el resultado de antes ya no es de estos puntos (y si se estaba calculando, se deja) */
+  if (_routeCalculadoPara !== null && routeClave() !== _routeCalculadoPara) {
+    _routeCalculadoPara = null;
+    _routeReqId++;
+    clearRouteLine();
+    botonCalcular(false);
+  }
   document.getElementById('route-btn-go').disabled = !ready;
   updateRouteBadge();
 }
@@ -21146,6 +21153,13 @@ function pintarCorte(c) {
     det.appendChild(document.createTextNode(' ')); det.appendChild(a);
   }
 }
+/* El resultado que se ve es el de estos dos puntos: con otro A o B, fuera (informe del 19-12-2026: al cambiar el destino
+   de Siam Park a la Estación Costa Adeje, la tarjeta seguía con los 26 min y la guagua de Siam Park). La clave se pone
+   al calcular, y checkRouteReady, por donde pasan todos los cambios de A y B, la mira. */
+var _routeCalculadoPara = null;
+function routeClave() {
+  return (routeOrigin && routeDest) ? [routeOrigin.lat, routeOrigin.lng, routeDest.lat, routeDest.lng].map(n => Number(n).toFixed(6)).join(',') : null;
+}
 /* Los marcadores A y B de la ruta (los mismos con carretera y sin ella: corte de carretera, 19-12-2026) */
 function marcadoresRuta() {
   const markerA = L.marker([routeOrigin.lat, routeOrigin.lng], {
@@ -21192,6 +21206,7 @@ async function calculateRoute() {
   // _routeReqId habrá cambiado y descartaremos la respuesta vieja para no
   // dibujar una ruta obsoleta encima de la nueva (race condition).
   const myReqId = ++_routeReqId;
+  _routeCalculadoPara = routeClave();
   const corte = corteDeCarretera(routeOrigin) || corteDeCarretera(routeDest);
 
   if (corte) {
