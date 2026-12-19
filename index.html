@@ -9555,6 +9555,8 @@ Object.assign(UI_TX, {"busNoDisponible": {"es": "Sin guagua", "en": "No bus", "f
    con las lineas, en el globo de la parada y en «Paradas cerca» ({l}; {n}, cuantas: una o varias). */
 /* (19-12-2026) Las lineas fuera de servicio (fueraDeServicio, en datos/titsa.js): su tarjeta del panel de guaguas y la de A→B. */
 Object.assign(UI_TX, {"busFueraServicio": {"es": "Fuera de servicio", "en": "Out of service", "fr": "Hors service", "de": "Außer Betrieb", "it": "Fuori servizio", "nl": "Buiten dienst", "zh": "停运", "zht": "停駛", "bg": "Временно спряна", "pl": "Zawieszona", "ro": "Suspendată"}, "busFueraServicioLineas": {"es": "Fuera de servicio: {l}", "en": "Out of service: {l}", "fr": "Hors service : {l}", "de": "Außer Betrieb: {l}", "it": "Fuori servizio: {l}", "nl": "Buiten dienst: {l}", "zh": "停运：{l}", "zht": "停駛：{l}", "bg": "Временно спряна: {l}|Временно спрени: {l}", "pl": "Zawieszona: {l}|Zawieszone: {l}", "ro": "Suspendată: {l}|Suspendate: {l}"}});
+/* (19-12-2026) La carretera cortada de Punta de Teno en A→B (CORTES_CARRETERA): la frase es la de la ficha del Faro de Teno en cada idioma; y «Fuente», el enlace a la del lugar. */
+Object.assign(UI_TX, {"routeCorteFuente": {"es": "Fuente", "en": "Source", "fr": "Source", "de": "Quelle", "it": "Fonte", "nl": "Bron", "zh": "来源", "zht": "來源", "bg": "Източник", "pl": "Źródło", "ro": "Sursa"}, "corteTf445": {"es": "Sin acceso por carretera: la TF-445 a Punta de Teno está cortada por un desprendimiento desde el 29 de octubre de 2026, y aún no hay fecha de reapertura.", "en": "No road access: the TF-445 to Punta de Teno has been closed by a rockfall since 29 October 2026, and there is no reopening date yet.", "fr": "Pas d’accès par la route : la TF-445 vers Punta de Teno est coupée par un éboulement depuis le 29 octobre 2026, et il n’y a pas encore de date de réouverture.", "de": "Keine Zufahrt: Die TF-445 nach Punta de Teno ist seit dem 29. Oktober 2026 wegen eines Felssturzes gesperrt, und ein Datum für die Wiedereröffnung gibt es noch nicht.", "it": "Nessun accesso su strada: la TF-445 per Punta de Teno è chiusa per una frana dal 29 ottobre 2026, e non c’è ancora una data di riapertura.", "nl": "Niet bereikbaar over de weg: de TF-445 naar Punta de Teno is sinds 29 oktober 2026 afgesloten door een rotsval, en een datum voor de heropening is er nog niet.", "zh": "公路无法通行：前往特诺角的 TF-445 公路自 2026 年 10 月 29 日起因落石封闭，目前还没有重新开放的日期。", "zht": "公路無法通行：前往特諾角的 TF-445 公路自 2026 年 10 月 29 日起因落石封閉，目前還沒有重新開放的日期。", "bg": "Няма достъп с кола: пътят TF-445 до Пунта де Тено е затворен заради свличане на скали от 29 октомври 2026 г. и все още няма дата за отваряне.", "pl": "Brak dojazdu: droga TF-445 do Punta de Teno jest zamknięta z powodu osuwiska skalnego od 29 października 2026 r. i nie ma jeszcze daty ponownego otwarcia.", "ro": "Fără acces rutier: drumul TF-445 spre Punta de Teno este închis din cauza unei căderi de pietre din 29 octombrie 2026 și încă nu există o dată de redeschidere."}});
 Object.assign(UI_TX, {"busHoyNoSale": {"es": "Hoy no sale", "en": "Not running today", "fr": "Ne circule pas aujourd’hui", "de": "Fährt heute nicht", "it": "Oggi non circola", "nl": "Rijdt vandaag niet", "zh": "今天不发车", "zht": "今天不發車", "bg": "Днес не се движи", "pl": "Dziś nie kursuje", "ro": "Astăzi nu circulă"}, "busHoyNoSaleLineas": {"es": "Hoy no sale: {l}|Hoy no salen: {l}", "en": "Not running today: {l}", "fr": "Ne circule pas aujourd’hui : {l}|Ne circulent pas aujourd’hui : {l}", "de": "Fährt heute nicht: {l}|Fahren heute nicht: {l}", "it": "Oggi non circola: {l}|Oggi non circolano: {l}", "nl": "Rijdt vandaag niet: {l}|Rijden vandaag niet: {l}", "zh": "今天不发车：{l}", "zht": "今天不發車：{l}", "bg": "Днес не се движи: {l}|Днес не се движат: {l}", "pl": "Dziś nie kursuje: {l}|Dziś nie kursują: {l}", "ro": "Astăzi nu circulă: {l}"}});
 /* Nota 137: cuando vuelve a salir una linea que hoy no sale, corto ({w}, el dia de la semana; {n}, el del mes; {h}, la
    hora de su primera salida): en el panel de las guaguas, detras de «Hoy no sale» (busVuelve, {c}); en el globo de la
@@ -21108,6 +21110,71 @@ function updateRouteBadge() {
 }
 
 // ── Cálculo de ruta con OSRM (gratuito, sin key) ────────
+/* CARRETERAS CORTADAS EN A→B (19 de diciembre de 2026). Un informe sobre la web publicada: de Buenavista del Norte al
+   Faro de Teno, A→B daba 28 min en coche por la TF-445 y la guagua 355 y la 369 hasta Punta de Teno, sin decir nada; y
+   la TF-445 está cortada por un desprendimiento desde el 29 de octubre de 2026, sin fecha de reapertura (Diario de
+   Avisos de ese día; Tenerife ON), y la 369, «fuera de servicio» hasta que la vía quede habilitada (su página de
+   titsa.com). «Antes de salir» ya lo sabía: el Faro de Teno y el kayak de Punta de Teno están «cerrado», con su fuente.
+   Ahora, si A o B están a menos de radioKm de uno de esos lugares y alguno sigue «cerrado», la tarjeta del coche no da
+   tiempo ni dibuja la carretera: dice el corte, con la fuente del lugar. La guagua sale sin la 369 (fueraDeServicio, en
+   datos/titsa.js), y si era la que unía A y B, su tarjeta lo dice. Cuando esos lugares dejen de estar «cerrado», el
+   corte deja de contar solo. Solo la carretera: de los senderos no se dice nada. Lo comprueba tools/probar_ab.js. */
+const CORTES_CARRETERA = [
+  { id: 'tf445-punta-teno', tx: 'corteTf445', lugares: ['faro-teno', 'kayak-punta-teno'], radioKm: 1.5 }
+];
+function corteLugares(c) {
+  return (typeof places === 'undefined' ? [] : c.lugares.map(id => places.find(p => p && p.id === id))).filter(Boolean);
+}
+function corteDeCarretera(punto) {
+  if (!punto || !Number.isFinite(punto.lat) || !Number.isFinite(punto.lng)) return null;
+  for (const c of CORTES_CARRETERA) {
+    const ls = corteLugares(c);
+    if (!ls.some(p => p.estado === 'cerrado')) continue;
+    if (ls.some(p => haversineKm(punto.lat, punto.lng, p.lat, p.lng) <= c.radioKm)) return c;
+  }
+  return null;
+}
+var cocheCorte = null;   // el corte que dice la tarjeta del coche ahora (para volver a decirlo al cambiar de idioma)
+function pintarCorte(c) {
+  const det = document.getElementById('route-car-detail');
+  if (!det || !c) return;
+  const lugar = corteLugares(c).find(p => p.estado === 'cerrado' && /^https:\/\//.test(p.fuente || ''));
+  det.textContent = '⛔ ' + tx(c.tx);
+  if (lugar) {
+    const a = document.createElement('a');
+    a.href = lugar.fuente; a.target = '_blank'; a.rel = 'noopener noreferrer'; a.textContent = tx('routeCorteFuente');
+    det.appendChild(document.createTextNode(' ')); det.appendChild(a);
+  }
+}
+/* Los marcadores A y B de la ruta (los mismos con carretera y sin ella: corte de carretera, 19-12-2026) */
+function marcadoresRuta() {
+  const markerA = L.marker([routeOrigin.lat, routeOrigin.lng], {
+    icon: L.divIcon({
+      className: '',
+      html: `<div style="background:#4ade80;color:#0a1a0a;font-size:0.65rem;font-weight:700;
+        width:26px;height:26px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);
+        display:flex;align-items:center;justify-content:center;border:2px solid white;
+        box-shadow:0 3px 10px rgba(0,0,0,0.5)">
+        <span style="transform:rotate(45deg)">A</span></div>`,
+      iconSize:[26,26], iconAnchor:[13,26]
+    })
+  }).addTo(map);
+  markerA._routeLayer = true;
+
+  // Marcador destino (pin ámbar B)
+  const markerB = L.marker([routeDest.lat, routeDest.lng], {
+    icon: L.divIcon({
+      className: '',
+      html: `<div style="background:#f59e0b;color:#1a0a00;font-size:0.65rem;font-weight:700;
+        width:26px;height:26px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);
+        display:flex;align-items:center;justify-content:center;border:2px solid white;
+        box-shadow:0 3px 10px rgba(0,0,0,0.5)">
+        <span style="transform:rotate(45deg)">B</span></div>`,
+      iconSize:[26,26], iconAnchor:[13,26]
+    })
+  }).addTo(map);
+  markerB._routeLayer = true;
+}
 async function calculateRoute() {
   if (!routeOrigin || !routeDest) return;
   // Validación de coordenadas: deben ser numéricas y dentro del rango de Tenerife
@@ -21125,8 +21192,19 @@ async function calculateRoute() {
   // _routeReqId habrá cambiado y descartaremos la respuesta vieja para no
   // dibujar una ruta obsoleta encima de la nueva (race condition).
   const myReqId = ++_routeReqId;
+  const corte = corteDeCarretera(routeOrigin) || corteDeCarretera(routeDest);
 
-  try {
+  if (corte) {
+    /* sin carretera: ni tiempo ni trazado; los dos puntos en el mapa y el corte, con su fuente */
+    marcadoresRuta();
+    map.fitBounds(L.latLngBounds([[routeOrigin.lat, routeOrigin.lng], [routeDest.lat, routeDest.lng]]), { padding: [50, 50] });
+    document.getElementById('route-car-dist').textContent = '—';
+    document.getElementById('route-car-time').textContent = '—';
+    cocheCorte = corte;
+    pintarCorte(corte);
+    document.getElementById('route-modes').classList.add('visible');
+    document.getElementById('route-hint').style.display = 'none';
+  } else try {
     const url = `https://router.project-osrm.org/route/v1/driving/` +
       `${routeOrigin.lng},${routeOrigin.lat};${routeDest.lng},${routeDest.lat}` +
       `?overview=full&geometries=geojson&steps=false`;
@@ -21190,32 +21268,7 @@ async function calculateRoute() {
     if (typeof updateRouteEditFloat === "function") updateRouteEditFloat();
 
     // Marcador origen (pin verde A)
-    const markerA = L.marker([routeOrigin.lat, routeOrigin.lng], {
-      icon: L.divIcon({
-        className: '',
-        html: `<div style="background:#4ade80;color:#0a1a0a;font-size:0.65rem;font-weight:700;
-          width:26px;height:26px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);
-          display:flex;align-items:center;justify-content:center;border:2px solid white;
-          box-shadow:0 3px 10px rgba(0,0,0,0.5)">
-          <span style="transform:rotate(45deg)">A</span></div>`,
-        iconSize:[26,26], iconAnchor:[13,26]
-      })
-    }).addTo(map);
-    markerA._routeLayer = true;
-
-    // Marcador destino (pin ámbar B)
-    const markerB = L.marker([routeDest.lat, routeDest.lng], {
-      icon: L.divIcon({
-        className: '',
-        html: `<div style="background:#f59e0b;color:#1a0a00;font-size:0.65rem;font-weight:700;
-          width:26px;height:26px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);
-          display:flex;align-items:center;justify-content:center;border:2px solid white;
-          box-shadow:0 3px 10px rgba(0,0,0,0.5)">
-          <span style="transform:rotate(45deg)">B</span></div>`,
-        iconSize:[26,26], iconAnchor:[13,26]
-      })
-    }).addTo(map);
-    markerB._routeLayer = true;
+    marcadoresRuta();
 
     // Coche animado en punto medio de la ruta
     const midIdx = Math.floor(coords.length / 2);
@@ -22861,6 +22914,7 @@ try {
     if (typeof busUltimo === 'function') busUltimo();
     const el = document.getElementById('route-car-dist');
     if (el && typeof cocheUltimoKm === 'number') el.textContent = kmRuta(cocheUltimoKm);
+    if (cocheCorte) pintarCorte(cocheCorte);   // el corte de carretera, en el idioma nuevo (19-12-2026)
   });
 } catch (e) {}
 
@@ -23030,6 +23084,8 @@ function clearRouteLine() {
   document.getElementById('route-modes').classList.remove('visible');
   document.getElementById('route-hint').style.display = '';
   cocheUltimoKm = null;
+  cocheCorte = null;
+  { const det = document.getElementById('route-car-detail'); if (det) det.textContent = tx('routeCarDetail'); }
   // Reset estado bus
   resetBusPlanUI();
 }
