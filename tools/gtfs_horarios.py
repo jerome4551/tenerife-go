@@ -286,8 +286,49 @@ def casar(claves, recorrido, sentido):
     return out
 
 
-def leer_gtfs(fuente, lineas, alias):
-    """fuente: la ruta del ZIP o el ZIP ya en memoria (io.BytesIO)."""
+# 19-12-2026: las paradas que el GTFS de TITSA pone a una linea y TITSA, en su web, no (la 2233, Pico Ingles, en la
+# 673: su web y su aviso dicen Las Quinteras - Cruz del Carmen; Jerome: «Sí, quita el Pico del Inglés»). leer_gtfs
+# quita esas filas de los viajes de esa linea al leer el GTFS: lo que lee de el cualquier herramienta (los horarios,
+# los recorridos y su catalogo, las lineas nuevas) ya no las tiene, y nadie las vuelve a poner. Cada regla con sus
+# fuentes; si una ya no quita nada, avisos_quitadas lo dice.
+QUITADAS = os.path.join('tools', 'datos', 'paradas-quitadas.json')
+QUITADA_CAMPOS = {'linea', 'parada', 'nombre', 'desde', 'fuentes', 'jerome'}
+
+
+def leer_quitadas(raiz=None):
+    """{(numero de linea, stop_id): regla} de tools/datos/paradas-quitadas.json. Entero o ABORTADO: sin el fichero, una
+    regla sin fuentes, con un campo de mas o de menos, o dos veces la misma, no se sigue."""
+    ruta = os.path.join(raiz or RAIZ, QUITADAS)
+    try:
+        d = json.load(io.open(ruta, encoding='utf-8'))
+    except (OSError, ValueError) as e:
+        abortar('no se puede leer %s: %s' % (QUITADAS, e))
+    out = {}
+    for q in d.get('quitar') if isinstance(d, dict) and isinstance(d.get('quitar'), list) else abortar('%s sin «quitar»' % QUITADAS):
+        if not isinstance(q, dict) or set(q) != QUITADA_CAMPOS:
+            abortar('%s: una regla con otros campos que %s' % (QUITADAS, ', '.join(sorted(QUITADA_CAMPOS))))
+        if not (isinstance(q['linea'], str) and re.fullmatch(r'\d{1,3}', q['linea'])
+                and isinstance(q['parada'], str) and re.fullmatch(r'\d+', q['parada'])):
+            abortar('%s: una regla sin linea o sin parada (%r, %r)' % (QUITADAS, q.get('linea'), q.get('parada')))
+        try:
+            dt.date.fromisoformat(q['desde'])
+        except (TypeError, ValueError):
+            abortar('%s: la regla de la %s: «desde» no es una fecha' % (QUITADAS, q['linea']))
+        if not (isinstance(q['fuentes'], list) and q['fuentes'] and all(isinstance(x, str) and x.strip() for x in q['fuentes'])
+                and isinstance(q['nombre'], str) and q['nombre'].strip() and isinstance(q['jerome'], str) and q['jerome'].strip()):
+            abortar('%s: la regla de la %s (%s): sin fuentes, sin nombre o sin quien lo decidio' % (QUITADAS, q['linea'], q['parada']))
+        clave = (num_linea(q['linea']), q['parada'])
+        if clave in out:
+            abortar('%s: la regla de la %s y la %s, dos veces' % (QUITADAS, q['linea'], q['parada']))
+        out[clave] = q
+    return out
+
+
+def leer_gtfs(fuente, lineas, alias, quitar=None):
+    """fuente: la ruta del ZIP o el ZIP ya en memoria (io.BytesIO). quitar: las paradas quitadas (leer_quitadas; si no
+    se da, las del repositorio)."""
+    if quitar is None:
+        quitar = leer_quitadas()
     try:
         z = zipfile.ZipFile(fuente)
     except zipfile.BadZipFile:
@@ -315,8 +356,21 @@ def leer_gtfs(fuente, lineas, alias):
     trips = {t['trip_id']: t for t in trips if t['route_id'] in queridas}
     paradas_gtfs = {r['stop_id'].strip(): (float(r['stop_lat']), float(r['stop_lon'])) for r in leer_csv(z, 'stops.txt')}
     st = defaultdict(list)
+    num_ruta = {r['route_id']: num_linea(r['route_short_name']) for r in routes}
+    quitadas = {k: 0 for k in quitar}
+    enteros = defaultdict(list)     # los viajes a los que se quita alguna parada: todas sus filas, tambien las quitadas
     for r in leer_csv(z, 'stop_times.txt', lambda r: r['trip_id'] in trips):
-        st[r['trip_id']].append((int(r['stop_sequence']), r['stop_id'].strip(), minutos(r['departure_time'])))
+        clave = (num_ruta.get(trips[r['trip_id']]['route_id']), r['stop_id'].strip())
+        fila = (int(r['stop_sequence']), r['stop_id'].strip(), minutos(r['departure_time']))
+        enteros[r['trip_id']].append(fila)
+        if clave in quitadas:
+            quitadas[clave] += 1
+            continue
+        st[r['trip_id']].append(fila)
+    # solo los que han perdido alguna fila: si un viaje no trae sus horas de paso en el GTFS entero (todas sus paradas
+    # con la misma hora), sigue sin traerlas aunque se le quite una (construir, SIN_HORAS_MIN): la vuelta de la 673 sin el
+    # Pico Ingles se quedaba con dos paradas a la misma hora, y el robot le daba 0 minutos de Cruz del Carmen a Quinteras
+    enteros = {tid: sorted(f) for tid, f in enteros.items() if len(f) != len(st.get(tid, ()))}
     fechas = defaultdict(set)
     dias = defaultdict(set)
     for r in leer_csv(z, 'calendar_dates.txt'):
@@ -330,7 +384,8 @@ def leer_gtfs(fuente, lineas, alias):
     viajes_dia = {d: sum(viajes_servicio[s] for s in ss) for d, ss in dias.items() if ss}
     return {'z': z, 'fijas': fijas, 'frecuentes': frecuentes, 'por_numero': por_numero, 'rutas': rutas, 'trips': trips, 'st': st,
             'paradas_gtfs': paradas_gtfs, 'fechas': fechas, 'viajes_dia': viajes_dia, 'todos_trips': todos_trips,
-            'servicios_ruta': servicios_ruta, 'nombre_ruta': nombre_ruta}
+            'servicios_ruta': servicios_ruta, 'nombre_ruta': nombre_ruta, 'quitadas': quitadas, 'reglas_quitadas': quitar,
+            'enteros': enteros}
 
 
 def es_noche(m):
@@ -423,7 +478,8 @@ def construir(g, desde, hasta):
             # sin horas de paso (19 de diciembre de 2026): TITSA da en el GTFS de las urbanas de Granadilla (401 a 405), la
             # 487 y la mitad de la 673 la hora de salida en todas sus paradas (el viaje de las 06:00 de la 401 «pasa» a las
             # 06:00 por sus 23 paradas; la web de TITSA dice que tarda 30 minutos). Esas horas no se dan: ver abajo
-            if len(filas) >= SIN_HORAS_MIN and len({m for _, _, m in filas}) == 1:
+            entero = g.get('enteros', {}).get(tid, filas)     # con sus paradas quitadas, si se le quito alguna
+            if len(entero) >= SIN_HORAS_MIN and len({m for _, _, m in entero}) == 1:
                 inf['sin_horas'] += 1
             inf['casan'] += 1
             inf['ida' if sentido > 0 else 'vuelta'] += 1
@@ -1011,6 +1067,20 @@ def fuera_de_servicio(g, desde, hasta):
     return sorted(out, key=lambda x: (len(x[1]), x[1], x[0]))
 
 
+def avisos_quitadas(r):
+    """Una regla de tools/datos/paradas-quitadas.json que ya no quita nada: el GTFS de TITSA ya no lleva esa parada en
+    ningun viaje de esa linea. Se mira (si TITSA lo ha corregido, se borra la regla); el robot no la borra."""
+    g = r['g']
+    out = []
+    for (num, parada), n in sorted(g.get('quitadas', {}).items()):
+        if n == 0:
+            q = g['reglas_quitadas'][(num, parada)]
+            out.append('La regla de %s que quita la parada %s (%s) de la %s ya no quita nada: el GTFS de TITSA ya no la lleva '
+                       'en ningún viaje de esa línea. Hay que mirar si TITSA lo ha corregido y, si es así, borrar la regla.'
+                       % (QUITADAS, parada, q['nombre'], q['linea']))
+    return out
+
+
 def avisos_fuera(r, hoy):
     """Una linea fuera de servicio cuyo «visto» tiene mas de FUERA_DIAS dias (o es de despues de hoy): que se vuelva a
     mirar su fuente. El robot no la devuelve a la app: lo hace una persona que lo ha leido."""
@@ -1328,7 +1398,7 @@ def ejecutar(a, bajar_fn=bajar_gtfs, hoy=None, salida_ruta=SALIDA):
         viejo = leer_actual(salida_ruta)
         print('festivos (cuentan como domingo): ' + (', '.join(d.isoformat() for d in sorted(r['festivos'])) or 'ninguno'))
         nivel, motivos = juzgar(r['salida'], viejo, hoy, r['g']['fijas'], r['festivos'], avisos_no_pasa(r) + avisos_recorridos(r) + avisos_lineas(r)
-                                + avisos_fuera(r, hoy))
+                                + avisos_fuera(r, hoy) + avisos_quitadas(r))
         s = r['salida']
         de_salidas = sum(1 for l in r['g']['fijas'] if FRASE_SALIDAS.fullmatch(l.get('frecuencia') or ''))
         print('frecuencias del panel (nota 125): %d de las %d lineas de salidas al dia' % (len(s['frecuencias']), de_salidas))
@@ -1359,7 +1429,12 @@ def ejecutar(a, bajar_fn=bajar_gtfs, hoy=None, salida_ruta=SALIDA):
               '- Líneas que la app tiene fuera de servicio (fueraDeServicio; A→B no las ofrece): %d%s.' % (
                   len(r['fuera_de_servicio']), ''.join('%sla %s (comprobado el %s; el GTFS %s)' % (
                       '; ' if i else ': ', num, visto, 'trae viajes suyos' if viajes else 'no trae ninguno')
-                      for i, (lid, num, visto, fuente, viajes) in enumerate(r['fuera_de_servicio'])))]
+                      for i, (lid, num, visto, fuente, viajes) in enumerate(r['fuera_de_servicio']))),
+              '- Paradas que la app no da a una línea aunque el GTFS las lleve (tools/datos/paradas-quitadas.json): %d%s.' % (
+                  len(r['g']['quitadas']), ''.join('%sla %s de la %s (%s; %d filas de viajes quitadas)' % (
+                      '; ' if i else ': ', parada, r['g']['reglas_quitadas'][(num, parada)]['linea'],
+                      r['g']['reglas_quitadas'][(num, parada)]['nombre'], n)
+                      for i, ((num, parada), n) in enumerate(sorted(r['g']['quitadas'].items()))))]
         if motivos:
             md += ['', 'Lo que hay que mirar:', ''] + ['- ' + m for m in motivos]
         md += ['', 'Lo hace tools/gtfs_horarios.py (nota 122).']
@@ -1643,6 +1718,7 @@ def probar():
     # las lineas nuevas y las quitadas, y los viajes sin horas de paso (19-12-2026)
     probar_lineas(ok)
     probar_fuera(ok)
+    probar_quitadas(ok)
     probar_sin_horas(ok)
     # el flujo
     probar_flujo(ok)
@@ -1739,6 +1815,72 @@ def probar_fuera(ok):
     ok(len(af) == 2 and all('después de hoy' in x for x in af), 'un «visto» de despues de hoy: un aviso que pide corregirlo')
     n, m = juzgar(dict(r['salida'], sin_horario={}), None, dt.date(2099, 1, 5), extra=a15)
     ok(n == 'aviso' and any('fuera de servicio' in x for x in m), 'juzgar, con ellos: aviso')
+
+
+def probar_quitadas(ok):
+    """Las paradas quitadas (tools/datos/paradas-quitadas.json, 19 de diciembre de 2026): el fichero de verdad, entero; uno
+    mal hecho, ABORTADO; leer_gtfs quita las filas de esa parada en esa linea (y no las de otra linea en esa parada); y
+    una regla que ya no quita nada, un aviso."""
+    import tempfile
+    q = leer_quitadas()
+    ok(('673', '2233') in q and all(x['fuentes'] for x in q.values()),
+       'tools/datos/paradas-quitadas.json: %d regla(s), con sus fuentes; entre ellas la 2233 (Pico Ingles) de la 673' % len(q))
+    bien = {'linea': '348', 'parada': '1', 'nombre': 'x', 'desde': '2099-01-01', 'fuentes': ['f'], 'jerome': 'j'}
+    malos = [('sin fuentes', [dict(bien, fuentes=[])]), ('un campo de mas', [dict(bien, otro=1)]),
+             ('sin quien lo decidio', [{k: v for k, v in bien.items() if k != 'jerome'}]), ('dos veces', [bien, bien]),
+             ('una fecha que no es', [dict(bien, desde='2099-13-40')]), ('una parada que no es', [dict(bien, parada='x')])]
+    for nombre, reglas in malos:
+        with tempfile.TemporaryDirectory() as d:
+            os.makedirs(os.path.join(d, 'tools', 'datos'))
+            io.open(os.path.join(d, QUITADAS), 'w', encoding='utf-8').write(json.dumps({'quitar': reglas}))
+            try:
+                leer_quitadas(d)
+                ok(False, 'leer_quitadas: %s tendria que ser ABORTADO' % nombre)
+            except Abortado:
+                ok(True, 'leer_quitadas: %s, ABORTADO' % nombre)
+    with tempfile.TemporaryDirectory() as d:
+        try:
+            leer_quitadas(d)
+            ok(False, 'leer_quitadas: sin el fichero tendria que ser ABORTADO')
+        except Abortado:
+            ok(True, 'leer_quitadas: sin el fichero, ABORTADO (sin el, el Pico Ingles volveria a la 673 sin que nadie lo viera)')
+    # un GTFS de prueba: la 348 y la 349 por las mismas paradas; se quita la segunda de la 348, y una parada que no lleva
+    lineas, alias, coords = leer_red_app()
+    rec = next(l for l in lineas if l['id'] == 'bus-348')['paradas']
+    hh = lambda m: '%02d:%02d:00' % (m // 60, m % 60)
+    datos = zip_de_prueba([('348', 'A1', [(rec[0], hh(600)), (rec[1], hh(605)), (rec[2], hh(610))]),
+                           ('342', 'B1', [(rec[0], hh(700)), (rec[1], hh(705))])])
+    regla = lambda par: dict(bien, linea='348', parada=par)
+    quitar = {('348', rec[1]): regla(rec[1]), ('348', '99999'): regla('99999')}
+    g = leer_gtfs(io.BytesIO(datos), lineas, alias, quitar)
+    st_a = [x[1] for x in sorted(g['st']['A1'])]
+    st_b = [x[1] for x in sorted(g['st']['B1'])]
+    ok(st_a == [rec[0], rec[2]] and st_b == [rec[0], rec[1]] and g['quitadas'] == {('348', rec[1]): 1, ('348', '99999'): 0},
+       'leer_gtfs: quita la parada %s de la 348 y no de la 342, que tambien para alli (%s; %s; %s)' % (rec[1], st_a, st_b, g['quitadas']))
+    av = avisos_quitadas({'g': g})
+    ok(len(av) == 1 and '99999' in av[0] and 'ya no quita nada' in av[0], 'avisos_quitadas: la regla que no quita nada, un aviso')
+    # un viaje sin horas de paso (tres paradas a la misma hora) sigue sin ellas aunque se le quite una: como la vuelta de
+    # la 673 sin el Pico Ingles. Con dos de verdad, la linea lleva horario; con el tercero, aunque le quede una parada
+    # menos, no (sin la regla de los viajes enteros, le quedaban dos a la misma hora y la linea seguia con horario)
+    l2 = next(x for x in lineas if not es_frecuencia(x['frecuencia']) and FRASE_SALIDAS.fullmatch(x['frecuencia'] or '')
+              and len(x['paradas']) >= 4 and len(set(x['paradas'])) == len(x['paradas']))
+    rec2, num2, lid2 = l2['paradas'], l2['numero'], l2['id']
+    buenos = [(num2, 'B1', [(k, hh(480 + 2 * n)) for n, k in enumerate(rec2)]), (num2, 'B2', [(k, hh(900 + 2 * n)) for n, k in enumerate(rec2)])]
+    malo = (num2, 'M1', [(rec2[0], hh(700)), (rec2[1], hh(700)), (rec2[2], hh(700))])
+    de_verdad = globals()['leer_quitadas']
+    globals()['leer_quitadas'] = lambda raiz=None: {(num2, rec2[2]): regla(rec2[2])}
+    try:
+        rq = calcular(zip_de_prueba(buenos + [malo]))
+    finally:
+        globals()['leer_quitadas'] = de_verdad
+    sq = rq['salida']
+    ok(lid2 not in sq['lineas'] and 'TITSA no da sus horas de paso: 1 de sus 3 viajes' in (sq['sin_horario'].get(lid2) or '')
+       and rq['g']['quitadas'].get((num2, rec2[2])) == 3,
+       'un viaje de tres paradas a la misma hora, con una quitada, sigue sin horas de paso: la %s, sin horario (%s)'
+       % (num2, sq['sin_horario'].get(lid2)))
+    g0 = leer_gtfs(io.BytesIO(datos), lineas, alias, {})
+    ok([x[1] for x in sorted(g0['st']['A1'])] == [rec[0], rec[1], rec[2]] and avisos_quitadas({'g': g0}) == [],
+       'sin reglas: el viaje entero y ningun aviso')
 
 
 def probar_sin_horas(ok):

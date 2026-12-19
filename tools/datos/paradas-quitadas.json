@@ -1,0 +1,24 @@
+{
+ "_": [
+  "Paradas que el GTFS de TITSA pone a una linea y TITSA, en su web, no (19 de diciembre de 2026). El lector del GTFS de",
+  "las herramientas (tools/gtfs_horarios.py, leer_gtfs; lo usan tambien tools/gtfs_recorridos.py, tools/robot_recorridos.py",
+  "y tools/gtfs_lineas_nuevas.py) quita de los viajes de esa linea las filas de esa parada: ni su recorrido, ni su trazado,",
+  "ni el campo «l» del catalogo la vuelven a poner. Cada regla, con sus fuentes y quien lo decidio. El robot de los",
+  "horarios avisa el dia que una regla ya no quita nada (el GTFS de TITSA ya no lleva esa parada en esa linea): entonces",
+  "se mira y se borra. No se edita sin fuente."
+ ],
+ "quitar": [
+  {
+   "linea": "673",
+   "parada": "2233",
+   "nombre": "Pico Ingles",
+   "desde": "2026-12-19",
+   "fuentes": [
+    "titsa.com, linea 673 (leida el 19-12-2026): «IDA: Las Quinteras (La Laguna)- Cruz del Carmen.»; «VUELTA: Cruz del Carmen- Las Quinteras (La Laguna)»; la pagina no nombra el Pico del Ingles",
+    "titsa.com, ultima hora, notification_id=8135, «Nueva lanzadera en Anaga» (leido el 19-12-2026): «Titsa inicia un nuevo servicio de lanzadera para conectar La Laguna con Cruz del Carmen»; tampoco nombra el Pico del Ingles",
+    "GTFS de TITSA (18 y 19-12-2026): sus 206 viajes van de Quinteras (2346) por Cruz del Carmen (2232) al Pico Ingles (2233), y vuelta"
+   ],
+   "jerome": "19-12-2026, a la pregunta de si se quita el Pico del Ingles de la 673: «Sí, quita el Pico del Inglés»"
+  }
+ ]
+}

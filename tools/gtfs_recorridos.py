@@ -1315,6 +1315,9 @@ def probar():
         os.makedirs(os.path.join(d, 'datos'))
         ruta = os.path.join(d, 'datos', 'titsa.js')
         io.open(ruta, 'w', encoding='utf-8', newline='\n').write(texto)
+        # las paradas quitadas (tools/datos/paradas-quitadas.json, 19-12-2026): las de verdad, como las lee el robot
+        os.makedirs(os.path.join(d, 'tools', 'datos'))
+        io.open(os.path.join(d, G.QUITADAS), 'w', encoding='utf-8').write(io.open(os.path.join(raiz_g, G.QUITADAS), encoding='utf-8').read())
         zp = os.path.join(d, 'g.zip')
         open(zp, 'wb').write(datos)
         RAIZ = G.RAIZ = d
