@@ -63,7 +63,9 @@ la frecuencia de salidas al dia de una linea no casa con el horario nuevo y su f
 que el panel no sabe decir: el panel ensena entonces la de datos/titsa.js, que hay que cambiar a mano, en los once
 idiomas), o si una linea de frecuencia deja de pasar por todo un sentido, o vuelve a pasar, y el noPasa de
 datos/titsa.js aun no lo dice (nota 127), o si el GTFS tiene una linea con viajes en el horario completo que la app no
-tiene, o la app una que el GTFS ya no tiene (lineas_del_gtfs, 19 de diciembre de 2026); «alarma» si no se pudo bajar o leer el GTFS, si el horario completo ya se
+tiene, o la app una que el GTFS ya no tiene (lineas_del_gtfs, 19 de diciembre de 2026; una que la app tiene «fuera de
+servicio», con fueraDeServicio, no cuenta: ya no la ofrece), o si una de esas lleva mas de FUERA_DIAS dias sin que nadie
+mire su fuente (avisos_fuera); «alarma» si no se pudo bajar o leer el GTFS, si el horario completo ya se
 acabo, o si el fichero nuevo perderia mas de 2 lineas o la mitad de los viajes del de ahora. Con alarma no se escribe
 nada (salvo con --forzar) y sale 1; ABORTADO (el ZIP sin sus ficheros, datos/titsa.js que no se lee entero, ninguna
 linea) es alarma y sale 2.
@@ -185,6 +187,30 @@ def no_pasa_de(trozo, lid):
     return out
 
 
+# 19-12-2026: una linea que TITSA no da (la 948, de verano; la 369, por el corte de la TF-445) lleva en datos/titsa.js
+# fueraDeServicio:{ fuente:"https://…", visto:"AAAA-MM-DD" }: la app no la ofrece en A→B. Pasados FUERA_DIAS dias desde
+# «visto», el robot pide volver a mirar su fuente (los mismos dias que el vigia de los estados, tools/vigia_estados.py,
+# da a los de los lugares): una linea que vuelve no se queda fuera de la app sin que nadie se entere
+RE_FUERA = re.compile(r'\bfueraDeServicio:\{\s*fuente:"(https://[^"\s\\]+)",\s*visto:"(\d{4}-\d{2}-\d{2})"\s*\}')
+FUERA_DIAS = 14
+
+
+def fuera_de(trozo, lid):
+    """El fueraDeServicio del texto de una linea de datos/titsa.js, {'fuente', 'visto'}, o None si no lleva; si no se
+    lee entero (dos, una fuente que no es https, un «visto» que no es una fecha), ABORTADO."""
+    n = len(re.findall(r'\bfueraDeServicio\s*:', trozo))
+    if not n:
+        return None
+    m = RE_FUERA.search(trozo)
+    if n != 1 or not m:
+        abortar('no leo entero el fueraDeServicio de %s' % lid)
+    try:
+        dt.date.fromisoformat(m.group(2))
+    except ValueError:
+        abortar('el fueraDeServicio de %s: «visto» no es una fecha (%s)' % (lid, m.group(2)))
+    return {'fuente': m.group(1), 'visto': m.group(2)}
+
+
 def leer_red_app(nombres=None):
     """(lineas, alias, coords) de datos/titsa.js; con nombres (un dict), ademas el nombre de cada parada."""
     s = io.open(os.path.join(RAIZ, 'datos', 'titsa.js'), encoding='utf-8').read()
@@ -219,7 +245,7 @@ def leer_red_app(nombres=None):
         pa = re.search(r'\bparadas:\[', trozo)
         recorrido = re.findall(r'"([^"]+)"', bloque(trozo, pa.end() - 1)) if pa else []
         lineas.append({'id': m.group(1), 'numero': m.group(2), 'frecuencia': fr.group(1) if fr else '',
-                       'paradas': recorrido, 'no_pasa': no_pasa_de(trozo, m.group(1))})
+                       'paradas': recorrido, 'no_pasa': no_pasa_de(trozo, m.group(1)), 'fuera': fuera_de(trozo, m.group(1))})
     if len(lineas) != len(re.findall(r'\bid:"bus-', lin)) or len(lineas) < 100:
         abortar('leo %d lineas de guagua de %d' % (len(lineas), len(re.findall(r'\bid:"bus-', lin))))
     return lineas, alias, coords
@@ -919,7 +945,7 @@ def calcular(datos):
     texto = json.dumps(salida, ensure_ascii=False, separators=(',', ':'), sort_keys=True) + '\n'
     return {'salida': salida, 'texto': texto, 'g': g, 'informe': informe, 'hc': hc, 'festivos': fest,
             'no_pasa_conteo': conteo, 'no_pasa_distinto': comparar_no_pasa(marcas, g['frecuentes']), 'faltan': faltan,
-            'lineas_del_gtfs': lineas_del_gtfs(g, desde, hasta)}
+            'lineas_del_gtfs': lineas_del_gtfs(g, desde, hasta), 'fuera_de_servicio': fuera_de_servicio(g, desde, hasta)}
 
 
 def hacia(l, sentido, nombres):
@@ -954,8 +980,9 @@ def lineas_del_gtfs(g, desde, hasta):
     tools/gtfs_lineas_nuevas.py), y el vigia (tools/vigia_titsa.py) solo mira la red el dia 22 de cada mes: el robot lo
     dice ahora cada dia. (nuevas, quitadas): nuevas, las del GTFS con algun viaje entre desde y hasta (el horario
     completo) cuyo numero no es el de ninguna linea de guagua de la app: [(numero, su nombre en el GTFS)]; quitadas, las
-    de guagua de la app cuyo numero ya no tiene ninguna ruta en el GTFS: [(id, numero)]. El tranvia no esta en este GTFS
-    ni cuenta."""
+    de guagua de la app cuyo numero ya no tiene ninguna ruta en el GTFS: [(id, numero)], sin las que la app tiene fuera
+    de servicio (fueraDeServicio: ya no las ofrece; de esas, fuera_de_servicio y avisos_fuera). El tranvia no esta en
+    este GTFS ni cuenta."""
     app = {num_linea(l['numero']) for l in g['fijas'] + g['frecuentes']}
     orden = lambda x: (len(x[0]), x[0])
     nuevas = []
@@ -965,8 +992,41 @@ def lineas_del_gtfs(g, desde, hasta):
         ss = set().union(*(g['servicios_ruta'].get(rid, set()) for rid in rids))
         if any(desde <= d <= hasta for sv in ss for d in g['fechas'][sv]):
             nuevas.append((num, g['nombre_ruta'].get(num, '')))
-    quitadas = [(l['id'], l['numero']) for l in g['fijas'] + g['frecuentes'] if not g['rutas'].get(num_linea(l['numero']))]
+    quitadas = [(l['id'], l['numero']) for l in g['fijas'] + g['frecuentes']
+                if not g['rutas'].get(num_linea(l['numero'])) and not l.get('fuera')]
     return sorted(nuevas, key=orden), sorted(quitadas, key=lambda x: (len(x[1]), x[1], x[0]))
+
+
+def fuera_de_servicio(g, desde, hasta):
+    """Las lineas que la app tiene fuera de servicio (fueraDeServicio, 19-12-2026): [(id, numero, visto, fuente,
+    viajes)]; viajes: si el GTFS trae alguno suyo entre desde y hasta (el horario completo). TITSA puede seguir
+    trayendolos con la linea parada (la 369 a Punta de Teno, con la carretera cortada): eso solo no la saca de aqui."""
+    out = []
+    for l in g['fijas'] + g['frecuentes']:
+        f = l.get('fuera')
+        if not f:
+            continue
+        ss = set().union(*(g['servicios_ruta'].get(rid, set()) for rid in g['rutas'].get(num_linea(l['numero']), [])))
+        out.append((l['id'], l['numero'], f['visto'], f['fuente'], any(desde <= d <= hasta for sv in ss for d in g['fechas'][sv])))
+    return sorted(out, key=lambda x: (len(x[1]), x[1], x[0]))
+
+
+def avisos_fuera(r, hoy):
+    """Una linea fuera de servicio cuyo «visto» tiene mas de FUERA_DIAS dias (o es de despues de hoy): que se vuelva a
+    mirar su fuente. El robot no la devuelve a la app: lo hace una persona que lo ha leido."""
+    out = []
+    for lid, num, visto, fuente, viajes in r.get('fuera_de_servicio') or []:
+        dias = (hoy - dt.date.fromisoformat(visto)).days
+        gtfs = 'trae viajes suyos en el horario completo' if viajes else 'no trae ningún viaje suyo en el horario completo'
+        if dias < 0:
+            out.append('La %s va «fuera de servicio» en la app con un «visto» de después de hoy (%s; hoy es %s): hay que '
+                       'corregir esa fecha en su fueraDeServicio de datos/titsa.js.' % (num, visto, hoy))
+        elif dias > FUERA_DIAS:
+            out.append('La %s va «fuera de servicio» en la app (fueraDeServicio en datos/titsa.js) y nadie lo ha '
+                       'comprobado desde el %s (hace %d días; el GTFS de TITSA %s): hay que volver a mirar su fuente, %s. '
+                       'Si TITSA la da otra vez, se le quitan fueraDeServicio y su nota; si sigue igual, se pone la fecha '
+                       'de hoy en «visto».' % (num, visto, dias, gtfs, fuente))
+    return out
 
 
 def avisos_lineas(r):
@@ -1267,7 +1327,8 @@ def ejecutar(a, bajar_fn=bajar_gtfs, hoy=None, salida_ruta=SALIDA):
             print(x)
         viejo = leer_actual(salida_ruta)
         print('festivos (cuentan como domingo): ' + (', '.join(d.isoformat() for d in sorted(r['festivos'])) or 'ninguno'))
-        nivel, motivos = juzgar(r['salida'], viejo, hoy, r['g']['fijas'], r['festivos'], avisos_no_pasa(r) + avisos_recorridos(r) + avisos_lineas(r))
+        nivel, motivos = juzgar(r['salida'], viejo, hoy, r['g']['fijas'], r['festivos'], avisos_no_pasa(r) + avisos_recorridos(r) + avisos_lineas(r)
+                                + avisos_fuera(r, hoy))
         s = r['salida']
         de_salidas = sum(1 for l in r['g']['fijas'] if FRASE_SALIDAS.fullmatch(l.get('frecuencia') or ''))
         print('frecuencias del panel (nota 125): %d de las %d lineas de salidas al dia' % (len(s['frecuencias']), de_salidas))
@@ -1294,7 +1355,11 @@ def ejecutar(a, bajar_fn=bajar_gtfs, hoy=None, salida_ruta=SALIDA):
               '- Ventanas de servicio de las líneas de frecuencia (nota 139; A→B no las ofrece fuera de ellas): %d líneas; '
               'con algún día con dos o más en un sentido (huecos de más de dos horas), %d.' % (len(vt), len(partidas)),
               '- Líneas del GTFS con viajes en el horario completo que la app no tiene: %d; líneas de la app que el GTFS ya no '
-              'tiene: %d (líneas nuevas y quitadas, 19-12-2026).' % (len(r['lineas_del_gtfs'][0]), len(r['lineas_del_gtfs'][1]))]
+              'tiene: %d (líneas nuevas y quitadas, 19-12-2026).' % (len(r['lineas_del_gtfs'][0]), len(r['lineas_del_gtfs'][1])),
+              '- Líneas que la app tiene fuera de servicio (fueraDeServicio; A→B no las ofrece): %d%s.' % (
+                  len(r['fuera_de_servicio']), ''.join('%sla %s (comprobado el %s; el GTFS %s)' % (
+                      '; ' if i else ': ', num, visto, 'trae viajes suyos' if viajes else 'no trae ninguno')
+                      for i, (lid, num, visto, fuente, viajes) in enumerate(r['fuera_de_servicio'])))]
         if motivos:
             md += ['', 'Lo que hay que mirar:', ''] + ['- ' + m for m in motivos]
         md += ['', 'Lo hace tools/gtfs_horarios.py (nota 122).']
@@ -1577,6 +1642,7 @@ def probar():
     probar_139(ok, de_verdad)
     # las lineas nuevas y las quitadas, y los viajes sin horas de paso (19-12-2026)
     probar_lineas(ok)
+    probar_fuera(ok)
     probar_sin_horas(ok)
     # el flujo
     probar_flujo(ok)
@@ -1621,6 +1687,58 @@ def probar_lineas(ok):
     r2 = calcular(zip_de_prueba(todas))
     ok(r2['lineas_del_gtfs'] == ([], []) and avisos_lineas(r2) == [],
        'con todas las lineas de la app en el GTFS (%d rutas) y ninguna mas: ni nuevas ni quitadas, ningun aviso' % len({x[0] for x in todas}))
+
+
+def probar_fuera(ok):
+    """Las lineas fuera de servicio (fueraDeServicio, 19 de diciembre de 2026): se leen enteras o ABORTADO; no son
+    «quitadas» (la app ya no las ofrece); y pasados FUERA_DIAS dias desde «visto», un aviso que pide volver a mirar su
+    fuente, diga el GTFS lo que diga."""
+    s = io.open(os.path.join(RAIZ, 'datos', 'titsa.js'), encoding='utf-8').read()
+    lineas, alias, coords = leer_red_app()
+    con = [l for l in lineas if l['fuera']]
+    ok(len(con) == len(re.findall(r'\bfueraDeServicio:', s)) and all(l['fuera']['fuente'].startswith('https://') for l in con),
+       'datos/titsa.js: %d lineas con fueraDeServicio, todas leidas, con su fuente https y su fecha (%s)'
+       % (len(con), ', '.join(l['numero'] for l in con)))
+    bien = '    fueraDeServicio:{ fuente:"https://www.titsa.com/x", visto:"2099-01-01" },\n'
+    ok(fuera_de('{ id:"bus-T", ' + bien + '}', 'bus-T') == {'fuente': 'https://www.titsa.com/x', 'visto': '2099-01-01'}
+       and fuera_de('{ id:"bus-T", frecuencia:"30 min" }', 'bus-T') is None, 'fuera_de: lee el campo; sin el, None')
+    malos = [('una fuente http', bien.replace('https', 'http')), ('un «visto» que no es una fecha', bien.replace('01-01"', '13-40"')),
+             ('sin «visto»', '    fueraDeServicio:{ fuente:"https://www.titsa.com/x" },\n'), ('dos', bien + bien)]
+    for nombre, t in malos:
+        try:
+            fuera_de('{ id:"bus-T", ' + t + '}', 'bus-T')
+            ok(False, 'fuera_de: %s tendria que ser ABORTADO' % nombre)
+        except Abortado:
+            ok(True, 'fuera_de: %s, ABORTADO' % nombre)
+    # en un GTFS de prueba sin la 342 y con la 348: las dos, fuera de servicio en la app
+    de_verdad = leer_red_app
+    def leer(nombres=None):
+        ls, a, c = de_verdad(nombres)
+        for l in ls:
+            l['fuera'] = {'fuente': 'https://www.titsa.com/%s' % l['numero'], 'visto': '2099-01-01'} if l['id'] in ('bus-342', 'bus-348') else None
+        return ls, a, c
+    rec = next(l for l in lineas if l['id'] == 'bus-348')['paradas']
+    hh = lambda m: '%02d:%02d:00' % (m // 60, m % 60)
+    globals()['leer_red_app'] = leer
+    try:
+        r = calcular(zip_de_prueba([('348', 'C1', [(k, hh(960 + n)) for n, k in enumerate(rec)])]))
+    finally:
+        globals()['leer_red_app'] = de_verdad
+    nuevas, quitadas = r['lineas_del_gtfs']
+    fs = r['fuera_de_servicio']
+    ok('bus-342' not in [x[0] for x in quitadas] and len(quitadas) > 10,
+       'la 342, sin ruta en el GTFS pero fuera de servicio en la app: no es «quitada» (la app ya no la ofrece); las demas '
+       'sin ruta, si (%d)' % len(quitadas))
+    ok(fs == [('bus-342', '342', '2099-01-01', 'https://www.titsa.com/342', False), ('bus-348', '348', '2099-01-01', 'https://www.titsa.com/348', True)],
+       'fuera_de_servicio: la 342 sin viajes en el GTFS y la 348 con ellos (%s)' % fs)
+    a14, a15 = avisos_fuera(r, dt.date(2099, 1, 15)), avisos_fuera(r, dt.date(2099, 1, 16))
+    ok(a14 == [] and len(a15) == 2 and 'La 342 ' in a15[0] and 'https://www.titsa.com/342' in a15[0] and 'no trae ningún viaje' in a15[0]
+       and 'La 348 ' in a15[1] and 'trae viajes suyos' in a15[1] and 'hace 15 días' in a15[1],
+       'avisos_fuera: a los %d dias de «visto», nada; al dia siguiente, uno por linea, con su fuente y lo que dice el GTFS' % FUERA_DIAS)
+    af = avisos_fuera(r, dt.date(2098, 12, 31))
+    ok(len(af) == 2 and all('después de hoy' in x for x in af), 'un «visto» de despues de hoy: un aviso que pide corregirlo')
+    n, m = juzgar(dict(r['salida'], sin_horario={}), None, dt.date(2099, 1, 5), extra=a15)
+    ok(n == 'aviso' and any('fuera de servicio' in x for x in m), 'juzgar, con ellos: aviso')
 
 
 def probar_sin_horas(ok):
