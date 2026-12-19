@@ -60,7 +60,9 @@ for (const k in seq) { const t = new Set((CAT[k] || {}).l || []); for (const n o
 debe('lineas que la secuencia ve y el indice no', pierden, pierden === 0);
 
 console.log('\n=== lineas ===');
-debe('lineas', LINES.length, LINES.length === 183);
+/* 191 desde el 19 de diciembre de 2026: las ocho lineas que TITSA tenia en su GTFS y la app no (401 a 405, 464, 487 y
+   673; tools/gtfs_lineas_nuevas.py). Las lineas solo cambian en una nota, no con el robot (tools/cifras_red.js). */
+debe('lineas', LINES.length, LINES.length === 191);
 const ids = LINES.map(l => l.id);
 debe('ids repetidos', ids.length - new Set(ids).size, ids.length === new Set(ids).size);
 const nums = {}; LINES.forEach(l => (nums[l.numero] = nums[l.numero] || []).push(l.id));
