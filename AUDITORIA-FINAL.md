@@ -15538,6 +15538,95 @@ Después, rebasada sobre `main` (16f4c58, que solo trae los ficheros de los robo
 terremotos y alertas): los nueve commits con el mismo patch-id, y fuera de esos ficheros el árbol es el auditado. Los
 controles que leen esos ficheros y los de la app (`tras_rebase.sh`), en verde.
 
+## Nota 143 y la 673 sin el Pico del Inglés (19 de diciembre, noche)
+
+**De dónde sale.** Dos cosas que Jérôme contestó a la vez, a las 22:35 UTC del 19: «Sí, quita el Pico del Inglés y
+sube la 143».
+
+- **La nota 143** (Jérôme, el entrenador). Jerome, el 19 a las 01:43, sobre cuatro puntos de «lo que sigue sin ser
+perfecto» de la nota 142: «Arréglalo ya». La 143 lleva dentro la 142, que no se llegó a subir; la 141 ya estaba en
+`main` (`932652e`). Llegó en `nota-143.zip` el 19 por la tarde, con su parche, los 10 ficheros enteros, las huellas de
+lo que sale al construir, sus pruebas y sus resultados.
+
+- **La 673 y el Pico del Inglés.** Era la pregunta que dejó abierta el apartado de A→B. TITSA, en su página de la 673
+(«IDA: Las Quinteras (La Laguna)- Cruz del Carmen.», «VUELTA: Cruz del Carmen- Las Quinteras (La Laguna)») y en su
+aviso n.º 8135 («Titsa inicia un nuevo servicio de lanzadera para conectar La Laguna con Cruz del Carmen»), la da de
+Las Quinteras a Cruz del Carmen; ninguna de las dos nombra el Pico. Su GTFS lleva los 206 viajes hasta el Pico del
+Inglés (la parada 2233, «Pico Ingles») y de vuelta.
+
+**Lo que entra**, un commit por apartado:
+
+- **La nota 143** (un commit: el parche de la nota y lo que sale de `python3 tools/entrenador/construir.py`). El tope
+blando (letra `t`): al brazo clavado a algo fijo el largo se le acaba poco a poco y el cuerpo se arrima lo justo; lo
+llevan 51 coreografías, y de los 34 ejercicios en que el codo salía de recto de golpe, 17. La bisagra recordada (letra
+`h`): la palma ya no gira cuando el brazo queda recto; la sentadilla con mancuernas y el peso muerto a una pierna con
+salto llevan ya «el peso». La curva de «empuje», medida también en brazos (9 brazos de 5 personas, de la base libre de
+CMU): el exponente pasa de 3,38 a 2,8, y 9 coreografías conservan el 3,38 (letra `e`). La tabla de ajustes finos
+(`FINO`), de 103 a 147 coreografías, elegidas por `tools/entrenador/pruebas/tirones.js --elegir`. Dos pruebas nuevas:
+`pruebas/tirones.js`, con `tirones-apuntados.json` (lo medido, apuntado como lo bueno), y `pruebas/muneca.js`, que
+solo mide. Y en `tools/entrenador/LEEME.md`, «Lo que salió en la nota 143». Lo que la nota dice que no queda
+arreglado, dicho en ella: en 9 de los 34 el brazo no está clavado a algo fijo y el tope blando no les hace nada; la
+pierna sigue con el tope seco; el giro del antebrazo en las flexiones queda medido, no cambiado. Siguen 799
+coreografías (2.313.876 bytes).
+
+- **Los tirones, dentro de la auditoría entera** (`tools/auditar.sh`). `pruebas/tirones.js` mide los tirones de las
+799 coreografías en cuatro fases del cuadro y los compara con lo apuntado; sale con 1 si alguna empeora en alguna
+medida. Va detrás de `auditar_entrenador.js`: un cambio del motor o de una coreografía que empeore un movimiento sale
+en rojo en la auditoría, y no solo si alguien se acuerda de pasarla. Probado que sabe ponerse en rojo: con la tabla
+`FINO` vacía, 147 coreografías peor que lo apuntado, y sale con 1.
+
+- **Las paradas quitadas** (`tools/datos/paradas-quitadas.json` y `tools/gtfs_horarios.py`). La regla va en un
+fichero, con sus fuentes y la frase de Jérôme: la línea 673 no lleva la parada 2233, desde el 19 de diciembre. La lee
+entera o ABORTADO el lector del GTFS que comparten el robot de los horarios, el de los recorridos y
+`tools/gtfs_lineas_nuevas.py` (`leer_gtfs`): quita esas filas de los viajes de esa línea, y ninguno de los tres la
+vuelve a poner. Si a un viaje le quedan así sus paradas a la misma hora, sigue «sin horas de paso»: se mira el viaje
+entero (sin eso, la vuelta de la 673 se quedaba con dos paradas a las 07:50 y el robot le daba 0 minutos). El robot
+avisa el día que una regla ya no quita nada, y su informe dice qué paradas no da la app a una línea aunque el GTFS las
+lleve.
+
+- **Las líneas nuevas con una parada quitada** (`tools/gtfs_lineas_nuevas.py`). La forma del GTFS de cada sentido se
+corta en sus paradas de las puntas (la de la 673 seguía hasta el Pico), la línea sale del campo «l» de las paradas por
+las que ya no pasa, y su comentario lo dice. Si las dos puntas fueran la misma parada, o la línea tuviera ramales,
+PARA.
+
+- **La 673, rehecha** con esa herramienta y el GTFS con el que se hizo (el del 18 de diciembre, `f52cb98b`): Las
+Quinteras ↔ Cruz del Carmen, dos paradas, el trazado cortado en Cruz del Carmen (9,9 km en vez de 11,7), 17 minutos
+(los del GTFS hasta Cruz del Carmen: la web de TITSA no da la duración), 13 salidas al día, de 07:25 a 17:35, y el
+aviso y el precio de antes. El Pico del Inglés ya no la lleva en su «l»: queda con la 273.
+`datos/titsa-horarios.json`, rehecho con `tools/gtfs_horarios.py` y el GTFS del que salió (el del robot del 19,
+`8522a1…`): cambia solo la huella del recorrido de la 673.
+
+- **La documentación.** El README explica el fichero de las paradas quitadas y la 673 rehecha; las cifras de la red,
+con `node tools/cifras_red.js --escribir` (6.740 paradas en los recorridos; los puntos del trazado y de viaVuelta).
+
+**Puesto y comprobado aquí.** La nota 143: las 46 huellas del zip, bien; el parche entra limpio; lo construido,
+idéntico a `HUELLAS-CONSTRUIDO.sha256` (21 de 21), con `construir.py --comprobar` en verde; `tirones.js`: respecto a
+antes de las notas 141 y 142, 0 peor y 496 mejor; respecto a lo apuntado, 0 peor. Después de rehacer la rama encima de
+`main`, los dos commits del entrenador, con la misma huella de parche que antes. La 673: `gtfs_horarios.py --probar`,
+164 bien (12 nuevas); `gtfs_lineas_nuevas.py --probar`, 0 fallos; `gtfs_recorridos.py --probar`, `robot_recorridos.py
+--probar` y `vigia_titsa.py --probar`, en verde; `verificar_red.js` (191 líneas, 6.740 paradas), `auditar_datos.js`,
+`cifras_red.js --comprobar` y `auditar_readme.js`, en verde; `probar_guaguas.js`, 93 bien, y `probar_ab.js`, 40 de 40.
+Seis fallos metidos a propósito en el código nuevo (el lector que no quita; el «sin horas» mirado en el viaje
+recortado; la regla que ya no quita nada y no avisa; el trazado sin cortar; el «l» sin limpiar; las quitadas leídas de
+otra raíz): los seis, en rojo. Con el GTFS del 19 y el fichero de las reglas vacío, el informe del robot de los
+recorridos da «1 con «l» distinto» (vuelve a poner la 673 en el Pico); con la regla, 0. En el navegador, la 673 da Las
+Quinteras y Cruz del Carmen, su trazado acaba en Cruz del Carmen, y 0 errores.
+
+**La auditoría entera** (`tools/auditar.sh`, por tramos), sobre el árbol de estos seis commits encima del `main` de
+las 22:36 UTC del 19 (`ef12c7c`), del 19 de diciembre a las 23:17 al 20 a las 03:59 UTC: los doce tramos y la app de
+las tiendas, en verde; ninguno en rojo; y el árbol, sin cambios al acabar. Dentro, las guaguas, 93 de 93, y
+`probar_ab.js`, 40 de 40 (tramo 8); `auditar_entrenador.js`, sus 89 controles en verde, y `tirones.js`, por primera
+vez dentro de la auditoría: respecto a antes de las notas 141 y 142, 0 peor y 496 mejor; respecto a lo apuntado, 0
+peor (tramo 11).
+
+Después, rebasada sobre `main` (`30f076c`, que solo trae los ficheros de los robots: avisos de AEMET, terremotos,
+INVOLCAN y alertas): los siete commits con el mismo patch-id, y fuera de esos ficheros el árbol es el auditado. Los
+controles que leen esos ficheros y los de la app (`tras_rebase.sh`), en verde, con el cielo entero: 334 de 334.
+
+**Lo que no entra.** **La nota 144** (los codos estirados donde la ficha los pide estirados, en 7 coreografías). Llegó
+a las 23:10 UTC del 19, mientras corría la auditoría de esta, y dice «sube solo cuando Jerome diga "sube"»: el «sube»
+de Jérôme era para la 143. Está comprobada aparte, en su rama, sin subir.
+
 ## La política de privacidad · lo que decía y lo que la app hace
 
 Decía dos cosas que no eran ciertas, en los diez idiomas:
