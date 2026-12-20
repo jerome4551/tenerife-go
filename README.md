@@ -456,7 +456,8 @@ se puso el Sol, la Vía Láctea, cada estrella con el color de su temperatura
 (B−V, Ballesteros 2012) y apagándose hacia el horizonte (extinción de las
 cumbres canarias, 0,113 mag por masa de aire), la Luna con su fase bien
 girada y sus mares (Gazetteer de la UAI), el suelo y los puntos cardinales.
-Se arrastra, se pellizca, corre la noche con ▶, se guarda o comparte con 📸
+Se arrastra, se pellizca, corre la noche con ▶ (y sigue corriendo al cambiar
+las figuras, los nombres, el rumbo o la vista), se guarda o comparte con 📸
 y, tocando cualquier astro, sale su **ficha**: dónde está ahora, cuándo sale
 y se pone, su recorrido de esa noche pintado en la carta si se pide, y lo
 que se sabe de él calculado de datos con fuente —la luz que ves salió hace N
@@ -496,6 +497,12 @@ planetas, las estrellas, lo mejor a simple vista y la Vía Láctea salen solo si
 la carta los pinta a esa hora: en el crepúsculo, ni el cielo profundo ni lo que
 aún no se ve.
 
+«Llévame», como «Encuéntrelo en el cielo» en la ficha del mapa, es siempre el
+**cielo en directo**: se apunta con el móvil, y delante está el de ahora. Con
+otra noche elegida la guía lo dice, pone delante el mapa de esa noche y el botón
+lleva «en directo»; y si se toca, «Apunte al cielo» se abre con la fecha y la
+hora de lo que se miraba y un botón a su mapa (nota 147).
+
 **Y en voz alta.** «Leer en voz alta» lee la noche guiada parada a parada
 con las voces del propio móvil, las mismas de la audioguía de los lugares
 (`speechSynthesis`): «Parada 2 de 8. Saturno. Planeta, en Ballena. Mire
@@ -520,9 +527,19 @@ posiciones reales vistas desde encima del polo norte del Sol (Astronomy
 Engine), «Hasta Marte» o «Hasta Neptuno», con la noche de la Tierra y
 Tenerife sobre ella; se toca un planeta y dice a cuánto está del Sol y de
 nosotros, cuánto tarda su luz, a cuántos grados del Sol se ve y dónde está
-ahora; el tiempo corre un mes por segundo. `tools/auditar_cielo.js` coteja
+ahora; el tiempo corre un mes por segundo, y «− 1 mes» y «+ 1 mes» son meses del
+calendario: del 31 de enero, al 28 de febrero, y de ahí al 31 de marzo.
+`tools/auditar_cielo.js` coteja
 cada posición con los elementos keplerianos de la JPL
 (`tools/elementos_planetas.json`) calculados aparte.
+
+**Con el teclado.** Todo el panel se usa con Tab, Intro y Espacio. Casi todo se
+rehace al tocar algo, y el foco sigue en su sitio: en el mismo control, o en el
+de delante si ha desaparecido («Hoy», al volver a hoy), con su aro a la vista.
+Lo lleva `conFoco()`, en `modulos/cielo.js`: **lo que rehaga o esconda un control
+pasa por ahí**, y lo que cambie en cada cuadro no se rehace, solo cambia de
+texto. `tools/auditar_cielo.js` (parte 18) activa con Intro cada control de las
+cinco pestañas, uno a uno, y mira dónde queda el foco (nota 147).
 
 **La luz roja** tiñe toda la pantalla (no solo el panel) y lleva un
 regulador de brillo, en el panel y en «Apunta al cielo»; la barra del
@@ -555,6 +572,17 @@ día antes) que abre el calendario del móvil, y «Recordármelo en la app» lo
 apunta en el móvil para enseñarlo arriba del todo los dos días de antes.
 Nada por defecto, nada en ningún servidor, y «Quitar todos los avisos» los
 quita.
+
+**Un eclipse de Luna, con lo que se ve desde Izaña.** Si la Luna sale o se
+pone a mitad, la ficha dice primero el tramo que se ve, con sus horas, y si un
+eclipse total se queda aquí en parcial; el horario global va aparte, con su
+rótulo. El `.ics` lleva solo ese tramo: el total del 31 de diciembre de 2028
+es en Izaña un final de parcial, de 18:20 a 18:36 y con la Luna a 3° como
+mucho (nota 147; hasta entonces se exportaba desde las 15:07).
+
+**El buscador**, en el catálogo y con 🔍 en «Apunte al cielo», encuentra una
+designación con espacio, con guion o sin nada: «M 42», «m42» y «Messier 42»
+son la misma ficha, y «NGC1976» y «NGC 1976», también.
 
 **«¿Sabía que…?», con su fuente.** Cada ficha lleva una curiosidad y, al
 final, de dónde sale, como enlace: la de cada planeta trae además la hoja de
@@ -656,7 +684,10 @@ de leyes, certificaciones y sitios lleva encima su fuente.
 abre las cinco pestañas en los once idiomas, coteja los cálculos con el IMCCE,
 la IMO y otros, y abre el panel con el servidor apagado; y, desde la nota 130
 (partes 17a y 17), que en el crepúsculo la brújula (minuto a minuto) y la noche
-guiada pidan solo lo que la carta pinta, y el teclado en las listas del panel.
+guiada pidan solo lo que la carta pinta, y el teclado en las listas del panel;
+y, desde la 147 (parte 18), los eclipses que corta el horizonte, la carta con ▶,
+los dos buscadores, el foco del teclado, «Llévame» en otra noche y los meses del
+sistema solar.
 Como el módulo no tiene etiqueta, se declara con un comentario
 `CARGA-PEREZOSA:` para que `tools/fuente.js` lo pegue al fuente y las
 herramientas de idiomas lo vean.

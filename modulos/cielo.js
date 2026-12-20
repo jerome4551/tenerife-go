@@ -570,6 +570,8 @@
     "cieloEvEclipseLunaTotal": {"es": "Eclipse total de Luna", "en": "Total lunar eclipse", "fr": "Éclipse totale de Lune", "de": "Totale Mondfinsternis", "it": "Eclissi totale di Luna", "nl": "Totale maansverduistering", "zh": "月全食", "zht": "月全食", "bg": "Пълно лунно затъмнение", "pl": "Całkowite zaćmienie Księżyca", "ro": "Eclipsă totală de Lună"},
     "cieloEvEclipseLunaParcial": {"es": "Eclipse parcial de Luna", "en": "Partial lunar eclipse", "fr": "Éclipse partielle de Lune", "de": "Partielle Mondfinsternis", "it": "Eclissi parziale di Luna", "nl": "Gedeeltelijke maansverduistering", "zh": "月偏食", "zht": "月偏食", "bg": "Частично лунно затъмнение", "pl": "Częściowe zaćmienie Księżyca", "ro": "Eclipsă parțială de Lună"},
     "cieloEvEclipseLunaPenumbral": {"es": "Eclipse penumbral de Luna", "en": "Penumbral lunar eclipse", "fr": "Éclipse pénombrale de Lune", "de": "Halbschatten-Mondfinsternis", "it": "Eclissi penombrale di Luna", "nl": "Bijschaduw-maansverduistering", "zh": "半影月食", "zht": "半影月食", "bg": "Полусянково лунно затъмнение", "pl": "Półcieniowe zaćmienie Księżyca", "ro": "Eclipsă penumbrală de Lună"},
+    /* el titulo en el calendario del movil cuando la totalidad no se ve desde Izaña (nota 147) */
+    "cieloEvLunaTotalVeParcial": {"es": "Eclipse total de Luna, visible como parcial desde Izaña", "en": "Total lunar eclipse, partial as seen from Izaña", "fr": "Éclipse totale de Lune, visible comme partielle depuis Izaña", "de": "Totale Mondfinsternis, von Izaña aus nur partiell zu sehen", "it": "Eclissi totale di Luna, visibile come parziale da Izaña", "nl": "Totale maansverduistering, vanaf Izaña te zien als gedeeltelijke", "zh": "月全食，在伊萨尼亚只能看到偏食", "zht": "月全食，在伊薩尼亞只能看到偏食", "bg": "Пълно лунно затъмнение, от Исаня се вижда като частично", "pl": "Całkowite zaćmienie Księżyca, z Izañi widoczne jako częściowe", "ro": "Eclipsă totală de Lună, vizibilă ca parțială din Izaña"},
     "cieloEvOposicion": {"es": "{p} en oposición", "en": "{p} at opposition", "fr": "{p} à l’opposition", "de": "{p} in Opposition", "it": "{p} in opposizione", "nl": "{p} in oppositie", "zh": "{p}冲日", "zht": "{p}衝日", "bg": "{p} в опозиция", "pl": "{p} w opozycji", "ro": "{p} la opoziție"},
     "cieloEvElongTarde": {"es": "{p}: máxima elongación de tarde", "en": "{p}: greatest evening elongation", "fr": "{p} : plus grande élongation du soir", "de": "{p}: größte Elongation am Abendhimmel", "it": "{p}: massima elongazione serale", "nl": "{p}: grootste elongatie aan de avondhemel", "zh": "{p}东大距（黄昏可见）", "zht": "{p}東大距（黃昏可見）", "bg": "{p}: най-голяма вечерна елонгация", "pl": "{p}: największa elongacja wieczorna", "ro": "{p}: elongația maximă de seară"},
     "cieloEvElongManana": {"es": "{p}: máxima elongación de madrugada", "en": "{p}: greatest morning elongation", "fr": "{p} : plus grande élongation du matin", "de": "{p}: größte Elongation am Morgenhimmel", "it": "{p}: massima elongazione mattutina", "nl": "{p}: grootste elongatie aan de ochtendhemel", "zh": "{p}西大距（黎明可见）", "zht": "{p}西大距（黎明可見）", "bg": "{p}: най-голяма сутрешна елонгация", "pl": "{p}: największa elongacja poranna", "ro": "{p}: elongația maximă de dimineață"},
@@ -604,6 +606,11 @@
     "cieloEclLunaSombra": {"es": "En la sombra: de {a} a {b}", "en": "In the umbra: {a} to {b}", "fr": "Dans l’ombre : de {a} à {b}", "de": "Im Kernschatten: {a} bis {b}", "it": "Nell’ombra: dalle {a} alle {b}", "nl": "In de kernschaduw: {a} tot {b}", "zh": "本影食：{a}至{b}", "zht": "本影食：{a}至{b}", "bg": "В сянката: от {a} до {b}", "pl": "W cieniu: od {a} do {b}", "ro": "În umbră: de la {a} la {b}"},
     "cieloEclLunaTotalidad": {"es": "Totalidad: de {a} a {b}", "en": "Totality: {a} to {b}", "fr": "Totalité : de {a} à {b}", "de": "Totalität: {a} bis {b}", "it": "Totalità: dalle {a} alle {b}", "nl": "Totaliteit: {a} tot {b}", "zh": "全食：{a}至{b}", "zht": "全食：{a}至{b}", "bg": "Пълна фаза: от {a} до {b}", "pl": "Faza całkowita: od {a} do {b}", "ro": "Faza totală: de la {a} la {b}"},
     "cieloEclLunaPenumbra": {"es": "En la penumbra: de {a} a {b}. Apenas se nota: la Luna solo se oscurece un poco.", "en": "In the penumbra: {a} to {b}. Hardly noticeable: the Moon only dims slightly.", "fr": "Dans la pénombre : de {a} à {b}. À peine visible : la Lune s’assombrit seulement un peu.", "de": "Im Halbschatten: {a} bis {b}. Kaum zu bemerken: Der Mond wird nur etwas dunkler.", "it": "Nella penombra: dalle {a} alle {b}. Si nota appena: la Luna si scurisce solo un po’.", "nl": "In de bijschaduw: {a} tot {b}. Nauwelijks te zien: de maan wordt alleen iets donkerder.", "zh": "半影食：{a}至{b}。几乎察觉不到，月亮只是略微变暗。", "zht": "半影食：{a}至{b}。幾乎察覺不到，月亮只是略微變暗。", "bg": "В полусянката: от {a} до {b}. Почти не се забелязва: Луната само леко потъмнява.", "pl": "W półcieniu: od {a} do {b}. Ledwo widoczne: Księżyc tylko trochę ciemnieje.", "ro": "În penumbră: de la {a} la {b}. Abia se observă: Luna se întunecă doar puțin."},
+    /* el eclipse que corta el horizonte: lo que se ve desde Izaña, con sus horas, y aparte el horario global (nota 147) */
+    "cieloEclLunaVe": {"es": "Visible desde Izaña: de {a} a {b}", "en": "Visible from Izaña: {a} to {b}", "fr": "Visible depuis Izaña : de {a} à {b}", "de": "Von Izaña aus zu sehen: {a} bis {b}", "it": "Visibile da Izaña: dalle {a} alle {b}", "nl": "Vanaf Izaña te zien: {a} tot {b}", "zh": "在伊萨尼亚可见：{a}至{b}", "zht": "在伊薩尼亞可見：{a}至{b}", "bg": "Вижда се от Исаня: от {a} до {b}", "pl": "Widoczne z Izañi: od {a} do {b}", "ro": "Vizibilă din Izaña: de la {a} la {b}"},
+    "cieloEclLunaVeParcial": {"es": "Visible como parcial desde Izaña: de {a} a {b}", "en": "Partial as seen from Izaña: {a} to {b}", "fr": "Visible comme éclipse partielle depuis Izaña : de {a} à {b}", "de": "Von Izaña aus nur partiell zu sehen: {a} bis {b}", "it": "Visibile come parziale da Izaña: dalle {a} alle {b}", "nl": "Vanaf Izaña te zien als gedeeltelijke verduistering: {a} tot {b}", "zh": "在伊萨尼亚只能看到偏食：{a}至{b}", "zht": "在伊薩尼亞只能看到偏食：{a}至{b}", "bg": "Вижда се като частично от Исаня: от {a} до {b}", "pl": "Widoczne z Izañi jako częściowe: od {a} do {b}", "ro": "Vizibilă ca parțială din Izaña: de la {a} la {b}"},
+    "cieloEclLunaAlt": {"es": "La Luna, a {alt}° como mucho, {dir}", "en": "The Moon, {alt}° high at most, {dir}", "fr": "La Lune, à {alt}° au plus, {dir}", "de": "Der Mond steht höchstens {alt}° hoch, {dir}", "it": "La Luna, a {alt}° al massimo, {dir}", "nl": "De maan staat hooguit {alt}° hoog, {dir}", "zh": "月亮在{dir}，高度不超过{alt}°", "zht": "月亮在{dir}，高度不超過{alt}°", "bg": "Луната е най-много на {alt}° височина, {dir}", "pl": "Księżyc najwyżej {alt}° nad horyzontem, {dir}", "ro": "Luna, la cel mult {alt}°, {dir}"},
+    "cieloEclLunaGlobal": {"es": "Horario global del eclipse (hora de Canarias):", "en": "Worldwide timing of the eclipse (Canary Islands time):", "fr": "Horaire mondial de l’éclipse (heure des Canaries) :", "de": "Gesamter Verlauf der Finsternis (kanarische Zeit):", "it": "Orario globale dell’eclissi (ora delle Canarie):", "nl": "Volledig verloop van de verduistering (Canarische tijd):", "zh": "月食全程时间（加那利时间）：", "zht": "月食全程時間（加那利時間）：", "bg": "Пълен ход на затъмнението (канарско време):", "pl": "Pełny przebieg zaćmienia (czas kanaryjski):", "ro": "Desfășurarea completă a eclipsei (ora Insulelor Canare):"},
     "cieloEclLunaEntero": {"es": "Desde Tenerife se ve entero.", "en": "Visible in full from Tenerife.", "fr": "Visible en entier depuis Tenerife.", "de": "Von Teneriffa aus vollständig sichtbar.", "it": "Visibile per intero da Tenerife.", "nl": "Vanaf Tenerife helemaal te zien.", "zh": "在特内里费可看到全过程。", "zht": "在特內里費可看到全過程。", "bg": "От Тенерифе се вижда изцяло.", "pl": "Z Teneryfy widoczne w całości.", "ro": "Din Tenerife se vede în întregime."},
     "cieloEclLunaSale": {"es": "Desde Tenerife, la Luna sale ya eclipsada: se ve el final.", "en": "From Tenerife the Moon rises already eclipsed: you see the end.", "fr": "Depuis Tenerife, la Lune se lève déjà éclipsée : on en voit la fin.", "de": "Von Teneriffa aus geht der Mond schon verfinstert auf: Man sieht das Ende.", "it": "Da Tenerife la Luna sorge già eclissata: se ne vede la fine.", "nl": "Vanaf Tenerife komt de maan al verduisterd op: u ziet het einde.", "zh": "在特内里费，月亮带食升起，可看到后半段。", "zht": "在特內里費，月亮帶食升起，可看到後半段。", "bg": "От Тенерифе Луната изгрява вече затъмнена: вижда се краят.", "pl": "Z Teneryfy Księżyc wschodzi już zaćmiony: widać koniec.", "ro": "Din Tenerife, Luna răsare deja eclipsată: se vede sfârșitul."},
     "cieloEclLunaPone": {"es": "Desde Tenerife, la Luna se pone antes del final: se ve el principio.", "en": "From Tenerife the Moon sets before the end: you see the beginning.", "fr": "Depuis Tenerife, la Lune se couche avant la fin : on en voit le début.", "de": "Von Teneriffa aus geht der Mond vor dem Ende unter: Man sieht den Anfang.", "it": "Da Tenerife la Luna tramonta prima della fine: se ne vede l’inizio.", "nl": "Vanaf Tenerife gaat de maan vóór het einde onder: u ziet het begin.", "zh": "在特内里费，月亮在食终前落下，可看到前半段。", "zht": "在特內里費，月亮在食終前落下，可看到前半段。", "bg": "От Тенерифе Луната залязва преди края: вижда се началото.", "pl": "Z Teneryfy Księżyc zachodzi przed końcem: widać początek.", "ro": "Din Tenerife, Luna apune înainte de sfârșit: se vede începutul."},
@@ -1094,6 +1101,11 @@
     "cieloGuiaNoche": {"es": "Su noche guiada", "en": "Your guided night", "fr": "Votre nuit guidée", "de": "Ihre geführte Nacht", "it": "La Sua notte guidata", "nl": "Uw begeleide nacht", "zh": "今晚导览", "zht": "今晚導覽", "bg": "Вашата нощ с водач", "pl": "Noc z przewodnikiem", "ro": "Noaptea dumneavoastră ghidată"},
     "cieloGuiaIntro": {"es": "{n} paradas para esta noche, desde las {t}, de la más fácil de ver a la más difícil. Para encontrar una, toque «Llévame» y levante el móvil hacia el cielo: una flecha le indica hacia dónde moverlo hasta que salga «¡Ahí está!».", "en": "{n} stops for tonight, from {t}, from the easiest to see to the hardest. To find one, tap “Take me there” and hold your phone up to the sky: an arrow shows you which way to move it until “There it is!” appears.", "fr": "{n} étapes pour cette nuit, à partir de {t}, de la plus facile à voir à la plus difficile. Pour en trouver une, touchez « Emmène-moi » et levez le téléphone vers le ciel : une flèche vous indique dans quel sens le bouger jusqu’à ce que « Le voilà ! » s’affiche.", "de": "{n} Stationen für heute Nacht ab {t} Uhr, von der leichtesten bis zur schwierigsten. Um eine zu finden, tippen Sie auf „Bring mich hin“ und halten Sie das Handy zum Himmel: Ein Pfeil zeigt Ihnen, wohin Sie es bewegen sollen, bis „Da ist es!“ erscheint.", "it": "{n} tappe per stanotte, dalle {t}, dalla più facile da vedere alla più difficile. Per trovarne una, tocchi «Portami» e alzi il telefono verso il cielo: una freccia Le indica dove spostarlo finché non compare «Eccolo!».", "nl": "{n} haltes voor vannacht, vanaf {t}, van de makkelijkst zichtbare tot de moeilijkste. Om er een te vinden, tikt u op ‘Breng me erheen’ en houdt u de telefoon omhoog naar de hemel: een pijl wijst u waarheen u hem moet bewegen, tot ‘Daar is het!’ verschijnt.", "zh": "今晚从{t}起的{n}站，由易到难。要找到其中一站，请点「带我去」，再把手机举向天空：箭头会告诉您往哪边移，直到出现「就是它！」。", "zht": "今晚從{t}起的{n}站，由易到難。要找到其中一站，請點「帶我去」，再把手機舉向天空：箭頭會告訴您往哪邊移，直到出現「就是它！」。", "bg": "{n} спирки за тази нощ, от {t} нататък, от най-лесната за виждане до най-трудната. За да намерите някоя от тях, докоснете „Заведи ме“ и вдигнете телефона към небето: стрелка ще ви покаже накъде да го местите, докато се появи „Ето го!“.", "pl": "{n} przystanek na tę noc, od {t}. Aby go znaleźć, wystarczy dotknąć „Zaprowadź mnie” i unieść telefon ku niebu: strzałka pokaże, w którą stronę go przesuwać, aż pojawi się „Oto on!”.|{n} przystanki na tę noc, od {t}, od najłatwiejszego do najtrudniejszego do wypatrzenia. Aby znaleźć któryś z nich, wystarczy dotknąć „Zaprowadź mnie” i unieść telefon ku niebu: strzałka pokaże, w którą stronę go przesuwać, aż pojawi się „Oto on!”.|{n} przystanków na tę noc, od {t}, od najłatwiejszego do najtrudniejszego do wypatrzenia. Aby znaleźć któryś z nich, wystarczy dotknąć „Zaprowadź mnie” i unieść telefon ku niebu: strzałka pokaże, w którą stronę go przesuwać, aż pojawi się „Oto on!”.", "ro": "Opriri pentru noaptea asta: {n}, de la ora {t}, de la cea mai ușor de văzut la cea mai greu de văzut. Pentru a găsi una, atingeți „Du-mă acolo” și ridicați telefonul spre cer: o săgeată vă arată în ce direcție să-l mișcați până apare „Acolo este!”."},
     "cieloGuiaParada": {"es": "Parada {i} de {n}", "en": "Stop {i} of {n}", "fr": "Étape {i} sur {n}", "de": "Station {i} von {n}", "it": "Tappa {i} di {n}", "nl": "Halte {i} van {n}", "zh": "第{i}站，共{n}站", "zht": "第{i}站，共{n}站", "bg": "Спирка {i} от {n}", "pl": "Przystanek {i} z {n}", "ro": "Oprirea {i} din {n}"},
+    "cieloGuiaIntroOtra": {"es": "Paradas de la noche del {f}, desde las {t}, de la más fácil de ver a la más difícil. «Ver en el mapa del cielo» abre esa noche, a esa hora. «Llévame» usa el cielo en directo, el de ahora mismo, y no el de esa noche.", "en": "Stops for the night of {f}, from {t}, from the easiest to see to the hardest. “Show on the sky map” opens that night, at that time. “Take me there” uses the live sky, as it is right now, not that night’s.", "fr": "Étapes de la nuit du {f}, à partir de {t}, de la plus facile à voir à la plus difficile. « Voir sur la carte du ciel » ouvre cette nuit-là, à cette heure-là. « Emmène-moi » utilise le ciel en direct, celui de maintenant, et non celui de cette nuit-là.", "de": "Stationen für die Nacht vom {f} ab {t} Uhr, von der leichtesten bis zur schwierigsten. „Auf der Himmelskarte zeigen“ öffnet diese Nacht zu dieser Uhrzeit. „Bring mich hin“ nutzt den Himmel live, so wie er jetzt gerade ist, nicht den jener Nacht.", "it": "Tappe della notte del {f}, dalle {t}, dalla più facile da vedere alla più difficile. «Vedi sulla mappa del cielo» apre quella notte, a quell’ora. «Portami» usa il cielo in diretta, quello di adesso, non quello di quella notte.", "nl": "Haltes voor de nacht van {f}, vanaf {t}, van de makkelijkst zichtbare tot de moeilijkste. ‘Toon op de hemelkaart’ opent die nacht, op dat tijdstip. ‘Breng me erheen’ gebruikt de hemel live, zoals die nu is, en niet die van die nacht.", "zh": "{f}夜间从{t}起的各站，由易到难。「在星图中查看」会打开那一夜的那个时刻。「带我去」用的是此刻的实时星空，不是那一夜的。", "zht": "{f}夜間從{t}起的各站，由易到難。「在星圖中查看」會打開那一夜的那個時刻。「帶我去」用的是此刻的即時星空，不是那一夜的。", "bg": "Спирки за нощта на {f}, от {t} нататък, от най-лесната за виждане до най-трудната. „Покажи на картата на небето“ отваря онази нощ, в онзи час. „Заведи ме“ показва небето на живо, каквото е в момента, а не от онази нощ.", "pl": "Przystanki na noc {f}, od {t}, od najłatwiejszego do najtrudniejszego do wypatrzenia. „Pokaż na mapie nieba” otwiera tamtą noc, o tamtej godzinie. „Zaprowadź mnie” korzysta z nieba na żywo, takiego, jakie jest teraz, a nie z tamtej nocy.", "ro": "Opriri pentru noaptea de {f}, de la ora {t}, de la cea mai ușor de văzut la cea mai greu de văzut. „Vedeți pe harta cerului” deschide noaptea aceea, la ora aceea. „Du-mă acolo” folosește cerul în direct, cel de acum, nu cel din noaptea aceea."},
+    /* «Llévame» y «Encuéntrelo en el cielo» con algo que se miraba para otro momento: en el boton y en «Apunte al cielo» (nota 147) */
+    "cieloEnDirecto": {"es": "en directo", "en": "live", "fr": "en direct", "de": "live", "it": "in diretta", "nl": "live", "zh": "实时", "zht": "即時", "bg": "на живо", "pl": "na żywo", "ro": "în direct"},
+    "cieloPlanAviso": {"es": "Este es el cielo en directo, el de ahora mismo. Lo que miraba es de otro momento: {f}, {h}.", "en": "This is the live sky, as it is right now. What you were looking at is for another time: {f}, {h}.", "fr": "C’est le ciel en direct, celui de maintenant. Ce que vous regardiez est d’un autre moment : {f}, {h}.", "de": "Das ist der Himmel live, so wie er jetzt gerade ist. Was Sie sich angesehen haben, gilt für einen anderen Zeitpunkt: {f}, {h} Uhr.", "it": "Questo è il cielo in diretta, quello di adesso. Ciò che stava guardando è di un altro momento: {f}, {h}.", "nl": "Dit is de hemel live, zoals die nu is. Wat u bekeek, is van een ander moment: {f}, {h}.", "zh": "这是此刻的实时星空。您刚才看的是另一个时刻：{f} {h}。", "zht": "這是此刻的即時星空。您剛才看的是另一個時刻：{f} {h}。", "bg": "Това е небето на живо, каквото е в момента. Това, което гледахте, е за друг момент: {f}, {h}.", "pl": "To niebo na żywo, takie, jakie jest teraz. Oglądany był inny moment: {f}, {h}.", "ro": "Acesta este cerul în direct, cel de acum. Ceea ce priveați este din alt moment: {f}, {h}."},
+    "cieloPlanMapa": {"es": "Ver ese momento en el mapa del cielo", "en": "Show that time on the sky map", "fr": "Voir ce moment sur la carte du ciel", "de": "Diesen Zeitpunkt auf der Himmelskarte zeigen", "it": "Vedi quel momento sulla mappa del cielo", "nl": "Toon dat moment op de hemelkaart", "zh": "在星图中查看那个时刻", "zht": "在星圖中查看那個時刻", "bg": "Покажи онзи момент на картата на небето", "pl": "Pokaż tamten moment na mapie nieba", "ro": "Vedeți momentul acela pe harta cerului"},
     "cieloGuiaLlevame": {"es": "Llévame", "en": "Take me there", "fr": "Emmène-moi", "de": "Bring mich hin", "it": "Portami", "nl": "Breng me erheen", "zh": "带我去", "zht": "帶我去", "bg": "Заведи ме", "pl": "Zaprowadź mnie", "ro": "Du-mă acolo"},
     "cieloGuiaLuna": {"es": "Con prismáticos se ven sus mares oscuros; los cráteres se marcan mejor junto a la línea que separa el día de la noche.", "en": "Binoculars show its dark seas; craters stand out best along the line between day and night.", "fr": "Aux jumelles on voit ses mers sombres ; les cratères ressortent le mieux le long de la ligne entre le jour et la nuit.", "de": "Im Fernglas sieht man die dunklen Meere; die Krater zeichnen sich am besten entlang der Linie zwischen Tag und Nacht ab.", "it": "Con il binocolo si vedono i suoi mari scuri; i crateri risaltano meglio lungo la linea tra il giorno e la notte.", "nl": "Met een verrekijker ziet u de donkere zeeën; kraters komen het best uit langs de lijn tussen dag en nacht.", "zh": "用双筒望远镜能看到暗色的月海；陨石坑在昼夜分界线附近最清楚。", "zht": "用雙筒望遠鏡能看到暗色的月海；隕石坑在晝夜分界線附近最清楚。", "bg": "С бинокъл се виждат тъмните ѝ морета; кратерите изпъкват най-добре по линията между деня и нощта.", "pl": "Przez lornetkę widać ciemne morza; kratery najlepiej widać wzdłuż linii między dniem a nocą.", "ro": "Cu binoclul se văd mările ei întunecate; craterele se disting cel mai bine lângă linia care desparte ziua de noapte."},
     "cieloGuiaPlanetaLuz": {"es": "Luz fija, sin el parpadeo de las estrellas.", "en": "A steady light, without the twinkle of the stars.", "fr": "Une lumière fixe, sans le scintillement des étoiles.", "de": "Ruhiges Licht, ohne das Funkeln der Sterne.", "it": "Luce fissa, senza lo scintillio delle stelle.", "nl": "Een vast licht, zonder het fonkelen van de sterren.", "zh": "光稳定，不像恒星那样闪烁。", "zht": "光穩定，不像恆星那樣閃爍。", "bg": "Равна светлина, без трептенето на звездите.", "pl": "Stałe światło, bez migotania gwiazd.", "ro": "Lumină fixă, fără sclipirea stelelor."},
@@ -1420,7 +1432,7 @@
     mapa: { desfase: 0, az: 180, alt: 40, fov: 105, cenital: false, sel: null, lineas: true, nombres: true, profundo: true, t: null, corre: false, rastro: null },
     nubes: null, nubesPidiendo: false,
     sat: { datos: null, carga: null, fallo: false, pasos: {}, porClave: null },   // la Estacion Espacial y los satelites brillantes (21-10-2026)
-    sis: { vista: 'int', t: null, base: null, corre: false, sel: null, orbitas: null, dianas: null, anim: null },   // el sistema solar hoy (21-10-2026)
+    sis: { vista: 'int', t: null, base: null, corre: false, sel: null, orbitas: null, dianas: null, anim: null, mes: null },   // el sistema solar hoy (21-10-2026)
     cacheListo: null,
     rojo: false
   };
@@ -1463,6 +1475,84 @@
       if (ev.key === 'Enter' || ev.key === ' ' || ev.key === 'Spacebar') { ev.preventDefault(); fn(ev); }
     });
   }
+  /* ── EL FOCO DEL TECLADO (nota 147) ────────────────────────────────
+     Casi todo el panel se rehace al tocar algo (otra noche, un filtro, una
+     etiqueta de la carta) y tambien solo (llegan las nubes o los satelites, se
+     va la red): se vacia la caja y se pintan sus controles otra vez. El que
+     tenia el foco desaparece, y el navegador lo manda al principio de la pagina:
+     hasta la nota 147, dos Intros en «›» pasaban una sola noche, y para seguir
+     con Tab habia que volver a recorrer la app entera.
+       · Lo que rehace o esconde controles pasa por conFoco(): apunta cual tiene
+         el foco y, si al acabar ya no esta, lo lleva al mismo de los nuevos. Si
+         ese tampoco esta («Hoy», al volver a hoy), al que iba delante; y si no
+         queda ninguno, a lo que diga `siNo`.
+       · Es el mismo control el que va en la misma fila y en la misma clase de
+         caja y dice lo mismo; los que cambian de rotulo al pulsarlos llevan
+         data-foco. Si su fila ya no esta, el que ocupa su lugar en la siguiente.
+       · El aro sale si lo ultimo fue una tecla; con el raton y con el dedo, no, y
+         nada se desplaza. En el buscador, el cursor sigue en su letra.
+     Y lo que cambia en cada cuadro (la hoja del sistema solar con «▶», los
+     grados que faltan en «Apunte al cielo») no se rehace: se le cambia el texto.
+     Un boton rehecho en cada cuadro tampoco se puede pulsar con el raton: el
+     clic pide soltarlo en el mismo en que se apreto. */
+  var conTeclado = false;
+  try { conTeclado = document.activeElement.matches(':focus-visible'); } catch (e) {}      // la tecla que abrio el panel, antes de que esto se cargara
+  document.addEventListener('keydown', function () { conTeclado = true; }, true);
+  document.addEventListener('pointerdown', function () { conTeclado = false; }, true);
+  function alaVista(e) { return !!e && e.getClientRects().length > 0; }
+  /* Dos cosas que no saben todos los navegadores: el Chrome de Android no conoce
+     preventScroll, y hasta el Safari 18.4 y el Chrome 145 no hay focusVisible (el
+     Safari le pinta el aro a todo lo que recibe el foco desde aqui, aunque se venga
+     del dedo). Por eso la altura se devuelve y, sin teclado, el aro se quita a mano
+     hasta la primera tecla. */
+  function enfocar(e) {
+    if (!e) return;
+    var c = e.closest('#cielo-cuerpo, .cv-hoja, .cv-busqueda'), y = c ? c.scrollTop : 0, aro = conTeclado || e.type === 'search';
+    try { e.focus({ preventScroll: true, focusVisible: aro }); } catch (x) {}
+    if (c && c.scrollTop !== y) c.scrollTop = y;
+    if (aro || document.activeElement !== e) return;
+    e.style.setProperty('outline', 'none', 'important');
+    ['blur', 'focus', 'keydown'].forEach(function (q) { e.addEventListener(q, function () { e.style.removeProperty('outline'); }, { once: true }); });
+  }
+  /* a los que llega el Tab, en su orden */
+  function controles(caja) {
+    return [].filter.call(caja.querySelectorAll('button, input, a[href], [tabindex]'), function (e) { return e.tabIndex >= 0 && !e.disabled && alaVista(e); });
+  }
+  /* dos señas: la de la fila en que va (la parada, el planeta; el evento, con su
+     fecha) con la suya, y la suya sola: en que clase de caja va y que dice */
+  function senasControl(e) {
+    var f = e.closest('.cielo-item, .cielo-sis-hoja'), q = f ? f.querySelectorAll('.cielo-item-nom, .cielo-item-der') : [];
+    var s = '|' + e.parentNode.className + '|' + (e.getAttribute('data-foco') || e.tagName + '|' + (e.getAttribute('aria-label') || e.textContent));
+    return [[].map.call(q, function (x) { return x.textContent; }).join(' ') + s, s];
+  }
+  /* el que tiene el foco y los que van delante de el: sus señas, y cuantos iguales habia antes de cada uno */
+  function fotoFoco(caja) {
+    var a = document.activeElement, veces = {}, foto = { senas: [], letras: null };
+    if (!a || !caja || !caja.contains(a)) return null;
+    controles(caja).some(function (e) {
+      if (e !== a && !(a.compareDocumentPosition(e) & Node.DOCUMENT_POSITION_PRECEDING)) return true;
+      foto.senas.push(senasControl(e).map(function (s) { veces[s] = (veces[s] || 0) + 1; return [s, veces[s] - 1]; }));
+      return e === a;
+    });
+    if (a.type === 'search') foto.letras = [a.selectionStart, a.selectionEnd];
+    var r = a.getBoundingClientRect(), k = caja.getBoundingClientRect();
+    foto.seVe = r.bottom > k.top && r.top < k.bottom;
+    return foto;
+  }
+  function volverFoco(foto, caja, siNo) {
+    var a = document.activeElement, nuevos = {}, x = null;
+    if (!foto || (a && a !== document.body && alaVista(a))) return null;      // no lo tenia nadie de aqui, o no se ha perdido
+    controles(caja).forEach(function (e) { senasControl(e).forEach(function (s) { (nuevos[s] = nuevos[s] || []).push(e); }); });
+    for (var i = foto.senas.length - 1; i >= 0 && !x; i--) {
+      var suya = foto.senas[i][0], igual = foto.senas[i][1], g = nuevos[igual[0]] || [];
+      x = (nuevos[suya[0]] || [])[suya[1]] || g[Math.min(igual[1], g.length - 1)] || null;
+    }
+    x = x || [].concat(siNo ? siNo() : []).filter(alaVista)[0] || null;
+    enfocar(x);
+    if (x && x.type === 'search' && foto.letras) x.setSelectionRange(foto.letras[0], foto.letras[1]);
+    return x;
+  }
+  function conFoco(caja, rehacer, siNo) { var foto = fotoFoco(caja); rehacer(); return volverFoco(foto, caja, siNo); }
   function tarjeta(titulo) { var t = el('div', 'cielo-tarjeta'); if (titulo) t.appendChild(el('h3', null, titulo)); return t; }
   /* Designaciones (M42, NGC 1976, α CMa) y nombres latinos: no se traducen,
      y se dice asi en el marcado para tools/auditar_sin_traducir.js. */
@@ -1924,28 +2014,41 @@
       e = A.NextLocalSolarEclipse(e.peak.time, o);
     }
     /* Luna: se ve si la Luna esta sobre el horizonte durante la fase que
-       importa (la sombra; en un penumbral, la penumbra). */
+       importa (la sombra; en un penumbral, la penumbra). Lo que se ve desde
+       Izaña va en `ve`, con sus horas: el calendario exporta ese tramo y la
+       ficha lo dice primero. Hasta la nota 147 (20-12-2026) daban el eclipse
+       entero: el del 31-12-2028 se exportaba desde las 15:07, y en Izaña la
+       Luna sale a las 18:20, con la totalidad acabada desde las 17:28. */
     var l = A.SearchLunarEclipse(desde);
     while (l && l.peak.date < hasta) {
       var pk = l.peak, mitad = l.kind === 'penumbral' ? l.sd_penum : l.sd_partial;
-      var a = pk.AddDays(-mitad / 1440), b = pk.AddDays(mitad / 1440), arriba = 0, total = 0, salePone = null, prevAlt = null;
-      for (var u = a.ut; u <= b.ut + 1e-9; u += 4 / 1440) {
-        var al = cuerpoHorizonte(A.Body.Moon, A.MakeTime(u)).alt;
-        total++; if (al > 0) arriba++;
-        if (prevAlt !== null && prevAlt <= 0 && al > 0) salePone = 'Sale';
-        if (prevAlt !== null && prevAlt > 0 && al <= 0) salePone = 'Pone';
-        prevAlt = al;
-      }
-      if (arriba > 0) {
+      var ve = lunaEntre(pk.AddDays(-mitad / 1440), pk.AddDays(mitad / 1440));
+      if (ve) {
         var c = function (min) { return pk.AddDays(min / 1440).date; };
-        out.push({ tipo: 'eclipseLuna', t: pk.date, kind: l.kind, obsc: l.obscuration, entero: arriba === total, salePone: salePone,
-                   p1: c(-l.sd_penum), u1: l.sd_partial ? c(-l.sd_partial) : null, u2: l.sd_total ? c(-l.sd_total) : null,
-                   u3: l.sd_total ? c(l.sd_total) : null, u4: l.sd_partial ? c(l.sd_partial) : null, p4: c(l.sd_penum),
+        var u2 = l.sd_total ? c(-l.sd_total) : null, u3 = l.sd_total ? c(l.sd_total) : null;
+        ve.total = !!u2 && ve.a < u3 && ve.b > u2;      // ¿se ve algo de la totalidad?
+        out.push({ tipo: 'eclipseLuna', t: pk.date, kind: l.kind, obsc: l.obscuration, entero: !ve.corta, salePone: ve.corta, ve: ve,
+                   p1: c(-l.sd_penum), u1: l.sd_partial ? c(-l.sd_partial) : null, u2: u2,
+                   u3: u3, u4: l.sd_partial ? c(l.sd_partial) : null, p4: c(l.sd_penum),
                    altPico: cuerpoHorizonte(A.Body.Moon, pk).alt });
       }
       l = A.NextLunarEclipse(pk);
     }
     return out;
+  }
+  /* Entre dos instantes, el tramo con la Luna sobre el horizonte de Izaña, o
+     null si no asoma: de su salida a su puesta, las mismas horas que da la
+     tarjeta de la Luna en «Esta noche». `corta` dice cual de las dos lo corta
+     (ese tramo no llega a cinco horas y la Luna, en un eclipse, esta arriba mas
+     de diez: nunca son las dos), y `alt` y `az`, donde esta la Luna en su punto
+     mas alto. Al Sol no le hace falta todavia: el primer eclipse suyo que corta
+     aqui el horizonte es el del 30-03-2052, y el calendario llega a tres años. */
+  function lunaEntre(desde, hasta) {
+    var A = Astronomy, L = A.Body.Moon, dias = hasta.ut - desde.ut;
+    var sale = A.SearchRiseSet(L, obs(), +1, desde, dias), pone = A.SearchRiseSet(L, obs(), -1, desde, dias);
+    if (!sale && !pone && cuerpoHorizonte(L, A.MakeTime((desde.ut + hasta.ut) / 2)).alt < 0) return null;
+    var a = sale || desde, b = pone || hasta, ha = cuerpoHorizonte(L, a), hb = cuerpoHorizonte(L, b), h = ha.alt > hb.alt ? ha : hb;
+    return { a: a.date, b: b.date, corta: sale ? 'Sale' : pone ? 'Pone' : null, alt: h.alt, az: h.az };
   }
 
   function eventosPlanetas(desde, hasta) {
@@ -2126,35 +2229,47 @@
 
   /* ── PINTAR ────────────────────────────────────────────────────── */
   var PESTANAS = [['noche', '🌙'], ['calendario', '📅'], ['catalogo', '✨'], ['mapa', '🗺️'], ['donde', '📍']];
+  /* se hacen una vez; despues solo cambian el idioma y cual esta elegida */
   function pintarPestanas() {
     var b = document.getElementById('cielo-pestanas');
     if (!b) return;
-    b.textContent = '';
-    PESTANAS.forEach(function (p) {
-      var x = el('button'); x.appendChild(el('span', 'cielo-pes-ico', p[1]));
-      x.appendChild(el('span', null, T('Pes' + p[0].charAt(0).toUpperCase() + p[0].slice(1))));
+    if (!b.children.length) PESTANAS.forEach(function (p) {
+      var x = el('button'); x.appendChild(el('span', 'cielo-pes-ico', p[1])); x.appendChild(el('span'));
       x.type = 'button'; x.setAttribute('role', 'tab');
-      x.setAttribute('aria-selected', S.pestana === p[0] ? 'true' : 'false');
       x.addEventListener('click', function () { S.pestana = p[0]; pintar(); });
       b.appendChild(x);
     });
+    PESTANAS.forEach(function (p, i) {
+      b.children[i].lastChild.textContent = T('Pes' + p[0].charAt(0).toUpperCase() + p[0].slice(1));
+      b.children[i].setAttribute('aria-selected', S.pestana === p[0] ? 'true' : 'false');
+    });
   }
+  function pestanaElegida() { return document.querySelector('#cielo-pestanas [aria-selected="true"]'); }
   function pintar() {
     var c = document.getElementById('cielo-cuerpo');
     if (!c) return;
     var t = document.getElementById('cielo-titulo'); if (t) t.textContent = T('Titulo');
     var r = document.getElementById('cielo-rojo'); if (r) { r.textContent = T('Rojo'); r.title = T('RojoAyuda'); r.setAttribute('aria-pressed', S.rojo ? 'true' : 'false'); }
     pintarPestanas();
+    /* la altura y el foco, como estaban, en la misma pestana; quien salta a otra
+       desde dentro (una fila que lleva al mapa) se queda en la de llegada */
+    var misma = S.pestana === S._ultimaPestana, arriba = c.scrollTop, foto = fotoFoco(c);
+    if (foto && !misma) foto.senas = [];
+    if (S.pestana !== 'mapa') pararMapa();
+    if (S.pestana !== 'noche') vozPausar();      // la noche guiada en voz alta: se sigue al volver
+    pintarCuerpo(c);
+    var x = volverFoco(foto, c, pestanaElegida);
+    c.scrollTop = misma ? arriba : 0;
+    /* con el teclado, que se siga viendo; si ya no se veia (se habia bajado a leer), no se mueve nada */
+    if (x && conTeclado && foto.seVe) x.scrollIntoView({ block: 'nearest' });
+  }
+  function pintarCuerpo(c) {
+    c.textContent = '';
     if (!S.datos) {
-      c.textContent = '';
       c.appendChild(el('div', 'cielo-estado', S.fallo ? T('ErrorCarga') : T('Cargando')));
       if (S.fallo) { var bt = el('button', 'cielo-boton', T('Reintentar')); bt.type = 'button'; bt.addEventListener('click', abrir); c.firstChild.appendChild(el('br')); c.firstChild.appendChild(bt); }
       return;
     }
-    if (S.pestana !== 'mapa') pararMapa();
-    if (S.pestana !== 'noche') vozPausar();      // la noche guiada en voz alta: se sigue al volver
-    var arriba = c.scrollTop;
-    c.textContent = '';
     try {
       ({ noche: pintarNoche, calendario: pintarCalendario, catalogo: pintarCatalogo, mapa: pintarMapa, donde: pintarDonde })[S.pestana](c);
     } catch (e) {
@@ -2162,7 +2277,6 @@
       c.textContent = '';
       c.appendChild(el('div', 'cielo-estado', T('ErrorCalculo')));
     }
-    if (S.pestana === S._ultimaPestana) c.scrollTop = arriba; else c.scrollTop = 0;
     S._ultimaPestana = S.pestana;
   }
 
@@ -2178,27 +2292,33 @@
     var M = S.mapa; M.t = null; M.porDefecto = true; M.desfase = 0; M.ahora = false; M.corre = false;
     pintar();
   }
-  function selectorFecha(c) {
+  /* La noche de la carta: la elegida o, si se llega con otra fecha («Ver en el
+     mapa» de un paso del viernes, o del sistema solar un mes mas alla), la de esa.
+     Hasta la nota 147 el selector decia «Esta noche» encima del cielo del viernes,
+     y «›» pasaba a mañana. La elegida, la de «Esta noche», no cambia por ir a ver. */
+  function nocheCarta() { var M = S.mapa; return M.t && !M.porDefecto ? nocheDe(M.t) : S.fecha; }
+  function selectorFecha(c, fecha) {
     var f = el('div', 'cielo-fecha');
     var a = el('button', null, '‹'); a.type = 'button'; a.setAttribute('aria-label', T('NocheAnterior'));
     var b = el('button', null, '›'); b.type = 'button'; b.setAttribute('aria-label', T('NocheSiguiente'));
     var hoy = nocheDeHoy();
-    var txt = S.fecha === hoy ? T('EstaNoche') : T('NocheDel', { f: dia(instanteLocal(S.fecha, 12, 0)) });
+    var txt = fecha === hoy ? T('EstaNoche') : T('NocheDel', { f: dia(instanteLocal(fecha, 12, 0)) });
     var m = el('div', 'cielo-fecha-txt', txt);
-    a.addEventListener('click', function () { cambiarFecha(sumarDias(S.fecha, -1)); });
-    b.addEventListener('click', function () { cambiarFecha(sumarDias(S.fecha, 1)); });
+    a.addEventListener('click', function () { cambiarFecha(sumarDias(fecha, -1)); });
+    b.addEventListener('click', function () { cambiarFecha(sumarDias(fecha, 1)); });
     f.appendChild(a); f.appendChild(m); f.appendChild(b);
     /* el calendario del sistema: el boton abre el selector nativo (showPicker)
        y, donde no lo haya, deja a la vista el campo de fecha */
-    var inp = el('input', 'cielo-fecha-input'); inp.type = 'date'; inp.value = S.fecha; inp.setAttribute('aria-label', T('FechaElegir'));
+    var inp = el('input', 'cielo-fecha-input'); inp.type = 'date'; inp.value = fecha; inp.setAttribute('aria-label', T('FechaElegir'));
+    inp.tabIndex = -1;                            // a 1 px no se ve donde esta el foco: el teclado va por el 📅 (nota 147)
     inp.addEventListener('change', function () { cambiarFecha(inp.value); });
     var bf = el('button', 'cielo-fecha-cal', '📅'); bf.type = 'button'; bf.setAttribute('aria-label', T('FechaElegir')); bf.title = T('FechaElegir');
     bf.addEventListener('click', function () {
       try { if (typeof inp.showPicker === 'function') { inp.showPicker(); return; } } catch (e) {}
-      inp.classList.add('visto'); try { inp.focus(); inp.click(); } catch (e2) {}
+      inp.classList.add('visto'); inp.tabIndex = 0; try { inp.focus(); inp.click(); } catch (e2) {}
     });
     f.appendChild(bf); f.appendChild(inp);
-    if (S.fecha !== hoy) { var h = el('button', 'cielo-hoy', T('Hoy')); h.type = 'button'; h.addEventListener('click', function () { cambiarFecha(hoy); }); f.appendChild(h); }
+    if (fecha !== hoy) { var h = el('button', 'cielo-hoy', T('Hoy')); h.type = 'button'; h.addEventListener('click', function () { cambiarFecha(hoy); }); f.appendChild(h); }
     c.appendChild(f);
   }
   function lineaNoche(n) {
@@ -2230,7 +2350,7 @@
   }
   function pintarNoche(c) {
     var n = noche();
-    selectorFecha(c);
+    selectorFecha(c, S.fecha);
     /* sin conexion: que sigue funcionando y que no */
     var sr = chipSinRed(); if (sr) c.appendChild(sr);
     /* los avisos que caen en los dos dias de antes, el indice de la noche y la noche guiada */
@@ -2339,7 +2459,9 @@
     /* el sistema solar hoy, visto desde arriba */
     c.appendChild(tarjetaSistema(n));
     /* Lo proximo del calendario */
-    var ev = eventos().filter(function (e) { return e.t > new Date() && (e.tipo === 'lluvia' || e.tipo === 'eclipseSol' || e.tipo === 'eclipseLuna'); })[0];
+    /* hasta que acaba lo que se ve desde aqui, no hasta el maximo: el 31-12-2028
+       el maximo es a las 16:52 y la Luna sale a las 18:20 (nota 147) */
+    var ev = eventos().filter(function (e) { return (e.tipo === 'lluvia' || e.tipo === 'eclipseSol' || e.tipo === 'eclipseLuna') && tramoEvento(e)[1] > new Date(); })[0];
     if (ev) {
       var t6 = tarjeta(T('Proximo'));
       t6.appendChild(filaEvento(ev));
@@ -2464,10 +2586,21 @@
         d.push(T('EclSolAviso'));
         break;
       case 'eclipseLuna':
+        /* si el horizonte lo corta, primero lo que se ve desde aqui, con sus
+           horas, y despues, con su rotulo, las del eclipse entero (nota 147) */
+        if (!e.entero) {
+          var hs = { a: hora(e.ve.a), b: hora(e.ve.b) };
+          d.push(e.kind === 'total' && !e.ve.total ? T('EclLunaVeParcial', hs) : T('EclLunaVe', hs));
+          if (e.ve.total) d.push(T('EclLunaTotalidad', { a: hora(e.u2 > e.ve.a ? e.u2 : e.ve.a), b: hora(e.u3 < e.ve.b ? e.u3 : e.ve.b) }));
+          d.push(T('EclLunaAlt', { alt: numero(Math.max(0, e.ve.alt), 0), dir: hacia(e.ve.az) }));
+          d.push(T(e.salePone === 'Sale' ? 'EclLunaSale' : 'EclLunaPone'));
+          d.aqui = d.length;                            // las lineas de lo que se ve: en la ficha, mas claras
+          d.push(T('EclLunaGlobal'));
+        }
         if (e.kind !== 'penumbral' && e.u1) d.push(T('EclLunaSombra', { a: hora(e.u1), b: hora(e.u4) }));
         if (e.kind === 'total') d.push(T('EclLunaTotalidad', { a: hora(e.u2), b: hora(e.u3) }));
         if (e.kind === 'penumbral') d.push(T('EclLunaPenumbra', { a: hora(e.p1), b: hora(e.p4) }));
-        d.push(T(e.entero ? 'EclLunaEntero' : (e.salePone === 'Sale' ? 'EclLunaSale' : 'EclLunaPone')));
+        if (e.entero) d.push(T('EclLunaEntero'));
         break;
       case 'oposicion': d.push(T('OposicionDet', { m: mag(e.mag), c: nombreCon(e.con) })); break;
       case 'elongacion': d.push(T('ElongDet', { g: numero(e.elong, 0), m: mag(e.mag) })); break;
@@ -2482,7 +2615,8 @@
     it.appendChild(el('div', 'cielo-item-ico', e.tipo === 'fase' ? ICONO_FASE[e.q] : (ICONO_EV[e.tipo] || '✨')));
     var tt = el('div', 'cielo-item-txt');
     tt.appendChild(el('div', 'cielo-item-nom', tituloEvento(e)));
-    detalleEvento(e).forEach(function (x) { tt.appendChild(el('div', 'cielo-item-sub', x)); });
+    var det = detalleEvento(e);
+    det.forEach(function (x, i) { tt.appendChild(el('div', 'cielo-item-sub' + (i < (det.aqui || 0) ? ' cielo-parada-que' : ''), x)); });
     if (e.tipo === 'lluvia') { var cu = bloqueCuriosidad(curiosidadLluvia(e.l), true); if (cu) tt.appendChild(cu); }
     if (opc && opc.avisos) tt.appendChild(botonesAviso(e));
     it.appendChild(tt);
@@ -2564,6 +2698,24 @@
   var TIPOS_CAT = [['todo', 'CatTodo'], ['estrellas', 'CatEstrellas'], ['sistemas', 'CatSistemas'], ['variables', 'CatVariables'],
                    ['constelaciones', 'CatConstelaciones'], ['cumulos', 'CatCumulos'], ['nebulosas', 'CatNebulosas'], ['galaxias', 'CatGalaxias']];
   function quitarTildes(s) { return String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase(); }
+  /* Los dos buscadores (el del catalogo y 🔍 en «Apunte al cielo»). Una
+     designacion, letras y un numero, se busca entre las designaciones y desde
+     su principio, con espacio, con guion o sin nada: «M 42», «m42» y «Messier
+     42» son M42, y «NGC1976», NGC 1976. Hasta la nota 147 un espacio de mas o de
+     menos no encontraba nada, y «C 14» encontraba NGC 147, que lo lleva dentro.
+     Por eso no vale con quitar los espacios de todo: «C14» encontraria las
+     NGC 14xx. Lo demas se busca como siempre, en el texto entero. */
+  var SIGLAS = { messier: 'm', caldwell: 'c', barnard: 'b', collinder: 'cr', cl: 'cr', melotte: 'mel' };
+  function claveDesignacion(s) {
+    var m = /^([a-z]+)[\s.\-]*(\d+)$/.exec(quitarTildes(s).trim());
+    return m ? (SIGLAS[m[1]] || m[1]) + m[2] : null;
+  }
+  function casaBusqueda(busca, des, texto) {
+    var q = quitarTildes(busca).trim(), k = claveDesignacion(q);
+    if (!q) return true;
+    if (k) return String(des || '').split(' · ').some(function (d) { var c = claveDesignacion(d); return !!c && c.indexOf(k) === 0; });
+    return quitarTildes(texto).indexOf(q) >= 0;
+  }
   function barraMeses(mask) {
     var b = el('div', 'cielo-meses'), mesHoy = partes(new Date()).month - 1;
     for (var i = 0; i < 12; i++) {
@@ -2603,12 +2755,11 @@
     var n = S.cat.estaNoche ? noche() : null;
     var todo = catalogo();
     function filtrar() {
-      var q = quitarTildes(S.cat.busca.trim());
       var r = todo.filter(function (x) {
         if (S.cat.tipo !== 'todo' && x.tipo !== S.cat.tipo) return false;
         if (S.cat.nivel && x.niv !== S.cat.nivel) return false;
         if (x.k === 'con' && x.vis === 'n' && S.cat.tipo !== 'constelaciones') return false;
-        if (q && quitarTildes(x.nombre + ' ' + x.des + ' ' + nombreCon(x.con) + ' ' + (x.o.n || '')).indexOf(q) < 0) return false;
+        if (!casaBusqueda(S.cat.busca, x.des, x.nombre + ' ' + x.des + ' ' + nombreCon(x.con) + ' ' + (x.o.n || ''))) return false;
         if (n) {
           if (!x.o.v) return false;
           if (!x.noche) x.noche = maxNoche(n, x.o.v);
@@ -3466,15 +3617,19 @@
     var base = S.mapa.t ? S.mapa.t.getTime() : Date.now();
     return new Date(base + S.mapa.desfase * 60000);
   }
-  function pararMapa() {
+  /* Al rehacer la carta (otras etiquetas, otro rumbo, todo el cielo, otro
+     idioma) se suelta lo de la anterior, y si la noche corria, sigue. Hasta la
+     nota 147 eso la paraba. La paran «❚❚», mover la hora, «Ahora», otra noche y
+     salir de la pestana. */
+  function soltarMapa() {
     if (S.mapa.reloj) { clearInterval(S.mapa.reloj); S.mapa.reloj = null; }
     if (S.mapa.anim) { cancelAnimationFrame(S.mapa.anim); S.mapa.anim = null; }
-    S.mapa.corre = false;
   }
+  function pararMapa() { soltarMapa(); S.mapa.corre = false; }
   function irAlMapa(o) {
     S.pestana = 'mapa';
     S.mapa.t = o.t || null; S.mapa.porDefecto = !o.t; S.mapa.ahora = false;
-    S.mapa.desfase = 0;
+    S.mapa.desfase = 0; S.mapa.corre = false;
     horaPorDefecto();
     var I = instante(instanteMapa()), sel = o.planeta ? { planeta: o.planeta } : o.sat ? { sat: o.sat } : o.con ? { con: o.con } : { v: o.v, nombre: o.nombre, des: o.des, k: o.k, rec: o.rec };
     var e = vectorSel(sel, I);
@@ -3511,7 +3666,7 @@
   function pintarMapa(c) {
     horaPorDefecto();
     var M = S.mapa;
-    selectorFecha(c);
+    selectorFecha(c, nocheCarta());
     var caja = el('div', 'cielo-mapa-caja');
     var cv = el('canvas');
     cv.setAttribute('role', 'img'); cv.setAttribute('aria-label', T('MapaAria'));
@@ -3520,7 +3675,8 @@
     var hud = el('div', 'cielo-mapa-hud');
     var lh = el('span', 'cielo-mapa-hora'); M.etiqueta = lh; hud.appendChild(lh);
     var der = el('div', 'cielo-mapa-hud-der');
-    der.appendChild(botonMapa(M.cenital ? '⌒' : '◎', null, function () { M.cenital = !M.cenital; pintar(); }, T(M.cenital ? 'MapaHorizonte' : 'MapaTodo'), 'cielo-hud-btn'));
+    var bcen = botonMapa(M.cenital ? '⌒' : '◎', null, function () { M.cenital = !M.cenital; pintar(); }, T(M.cenital ? 'MapaHorizonte' : 'MapaTodo'), 'cielo-hud-btn');
+    bcen.setAttribute('data-foco', 'cenital'); der.appendChild(bcen);
     der.appendChild(botonMapa('−', null, function () { zoomMapa(1.4); }, T('Alejar'), 'cielo-hud-btn'));
     der.appendChild(botonMapa('+', null, function () { zoomMapa(1 / 1.4); }, T('Acercar'), 'cielo-hud-btn'));
     /* 📸: la carta tal cual, con su pie, para guardarla o compartirla */
@@ -3574,8 +3730,11 @@
       zoom: function (f) { zoomMapa(f); },
       tocar: function (sel) { M.sel = sel; dibujar(); pintarSeleccionMapa(); }
     });
-    pararMapa();
-    requestAnimationFrame(function () { dibujar(); pintarSeleccionMapa(); animarMapa(); });
+    soltarMapa(); marcarPlay();
+    /* en el acto, y no en el cuadro siguiente: hasta la nota 147 la pestana media
+       un instante mucho menos, sin la carta ni la ficha, y cada etiqueta o cada
+       rumbo desplazaba lo que se estaba mirando */
+    dibujar(); pintarSeleccionMapa(); animarMapa();
     if (!M.t) M.reloj = setInterval(function () { if (S.abierto && S.pestana === 'mapa' && !M.t) { dibujar(); } }, 60000);
   }
   /* el rumbo pulsado: el mas cercano a donde se mira (a menos de 30 grados) */
@@ -3691,13 +3850,15 @@
     return mejor ? mejor.d.sel : null;
   }
   function pintarSeleccionMapa() {
-    var c = S.mapa.caja; if (!c) return;
+    var c = S.mapa.caja; if (c) conFoco(c, function () { rehacerSeleccionMapa(c); });
+  }
+  function rehacerSeleccionMapa(c) {
     c.textContent = '';
     var t = instanteMapa(), sol = cuerpoHorizonte(Astronomy.Body.Sun, Astronomy.MakeTime(t)).alt;
     if (sol > -6) c.appendChild(el('div', 'cielo-nota', T(sol > 0 ? 'MapaDeDia' : 'MapaCrepusculo')));
     if (S.mapa.rastro) c.appendChild(el('div', 'cielo-nota', T('RecorridoNota', { c: cosaDe(S.mapa.rastro, t).nombre })));
     if (!S.mapa.sel) { c.appendChild(el('div', 'cielo-nota', T('MapaToca'))); return; }
-    c.appendChild(fichaCosa(cosaDe(S.mapa.sel), t, { buscar: true, recorridoActivo: mismoSel(S.mapa.rastro, S.mapa.sel),
+    c.appendChild(fichaCosa(cosaDe(S.mapa.sel), t, { buscar: instanteMapa, recorridoActivo: mismoSel(S.mapa.rastro, S.mapa.sel),
       recorrido: function (sel) { S.mapa.rastro = sel; dibujar(); pintarSeleccionMapa(); } }));
   }
   function capturarMapa(boton) {
@@ -3763,6 +3924,7 @@
   function guardar(k, v) { try { localStorage.setItem(k, String(v)); } catch (e) {} }
 
   function montarVista(opc) {
+    var vuelta = fotoFoco(document.getElementById('cielo-cuerpo'));      // a donde vuelve el foco al cerrarla
     var d = el('div', null); d.id = 'cielo-vista';
     d.setAttribute('role', 'dialog'); d.setAttribute('aria-modal', 'true'); d.setAttribute('aria-label', T('Apunta'));
     var video = el('video', 'cv-video'); video.setAttribute('playsinline', ''); video.setAttribute('muted', ''); video.muted = true; video.autoplay = true; video.hidden = true;
@@ -3780,6 +3942,9 @@
     var obj = el('div', 'cv-objetivo'); obj.hidden = true; d.appendChild(obj);
     /* la comprobacion de la brujula: «pon la Luna en el circulo y toca Ya» */
     var comp = el('div', 'cv-comprobar'); comp.hidden = true; d.appendChild(comp);
+    /* lo que se miraba, si era de otro momento: debajo del objetivo (pintarPlan) */
+    var plan = el('div', 'cv-comprobar cv-plan'); plan.hidden = true; plan.setAttribute('role', 'status');
+    plan.style.top = 'calc(100px + env(safe-area-inset-top, 0px))'; plan.style.zIndex = 'auto'; d.appendChild(plan);
     var aviso = el('div', 'cv-aviso'); aviso.setAttribute('aria-live', 'polite'); d.appendChild(aviso);
     /* la guia de 20 segundos, la primera vez */
     var guia = el('div', 'cv-guia'); guia.hidden = true; guia.setAttribute('role', 'dialog'); guia.setAttribute('aria-label', T('GuiaTitulo')); d.appendChild(guia);
@@ -3792,7 +3957,7 @@
     var bmodo = botonMapa('', null, function () { modoSensores(!VI.V.sensores); }, T('Sensores'), 'cv-chip');
     var bcomp = botonMapa('', null, function () { comprobarBrujula(); }, T('Comprobar'), 'cv-chip');
     bcomp.hidden = true;
-    var baj = botonMapa('', null, function () { VI.ajuste = 0; guardar('tgo_cielo_ajuste', 0); VI.cal = 1; guardar('tgo_cielo_cal', 1); VI.comprobada = null; pintarChips(); }, T('AjusteQuitar'), 'cv-chip');
+    var baj = botonMapa('', null, function () { VI.ajuste = 0; guardar('tgo_cielo_ajuste', 0); VI.cal = 1; guardar('tgo_cielo_cal', 1); VI.comprobada = null; conFoco(baj, pintarChips, function () { return bmodo; }); }, T('AjusteQuitar'), 'cv-chip');
     baj.hidden = true;
     var bri = controlBrillo('cv-brillo'); bri.hidden = !S.rojo;
     [bhora, bmodo, bcomp, baj, bri].forEach(function (x) { abajo.appendChild(x); });
@@ -3811,12 +3976,13 @@
     var V = nuevaVista(cv);
     V.az = S.mapa.az; V.alt = 35; V.fov = 70; V.suelo = 0.8; V.nombres = true; V.lineas = true; V.profundo = true;
     V.quieto = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
-    VI = { d: d, V: V, video: video, cv: cv, tit: tit, bcam: bcam, nombre: nombre, aviso: aviso, obj: obj, bhora: bhora, bmodo: bmodo, baj: baj,
+    VI = { d: d, V: V, video: video, cv: cv, tit: tit, bcam: bcam, bbus: bbus, nombre: nombre, aviso: aviso, obj: obj, plan: plan, bhora: bhora, bmodo: bmodo, baj: baj, vuelta: vuelta,
            bcomp: bcomp, comp: comp, guia: guia, comprobando: null, comprobada: null, guiaAbierta: false, ayudaDada: false,
            tiempo: tiempo, rango: rg, bplay: bplay, hoja: hoja, bus: bus, desfase: 0, corre: false, centro: null, centroClave: null,
            ajuste: guardado('tgo_cielo_ajuste', 0), cal: guardado('tgo_cielo_cal', 1), anim: null, ant: performance.now(),
            historia: false, avisoT: null, vibro: false, evento: opc.evento || null, brillo: bri };
     if (opc.objetivo) ponerObjetivo(opc.objetivo);
+    if (opc.objetivo && opc.cuando && !esDeAhora(opc.objetivo, opc.cuando)) pintarPlan(opc.objetivo, opc.cuando);
     /* los satelites, por si pasan (sin bloquear nada) */
     cargarSatelites().catch(function () {});
     /* la guia, la primera vez (o si se pide); con un objetivo ya puesto, no
@@ -3839,6 +4005,13 @@
     });
     pintarChips();
     bucle();
+    /* tapa la pantalla entera: el foco entra en ella y el Tab no sale (nota 147) */
+    tit.tabIndex = -1; enfocar(tit);
+    d.addEventListener('keydown', function (ev) {
+      if (ev.key !== 'Tab' || ev.altKey || ev.ctrlKey || ev.metaKey) return;
+      var L = controles(d), a = document.activeElement, z = L.length - 1;
+      if (a === L[ev.shiftKey ? 0 : z]) { ev.preventDefault(); enfocar(L[ev.shiftKey ? z : 0]); }
+    });
   }
   /* el boton «atras» del movil, escuchado una sola vez (iniciar): el back()
      que hace cerrarVista() llega aqui tambien, y se distingue del dedo */
@@ -3852,7 +4025,7 @@
   }
   function cerrarVista(sinHistoria) {
     if (!VI) return;
-    var v = VI;
+    var v = VI, dentro = v.d.contains(document.activeElement);
     window.removeEventListener('deviceorientationabsolute', alGirar, true);
     window.removeEventListener('deviceorientation', alGirar, true);
     document.removeEventListener('visibilitychange', alVisibilidad);
@@ -3864,6 +4037,7 @@
     VI = null; SEN = { n: 0 };
     if (v.historia && !sinHistoria) { try { atrasPendiente = true; history.back(); } catch (e) { atrasPendiente = false; } }
     if (S.abierto && S.pestana === 'mapa') { requestAnimationFrame(function () { animarMapa(); }); }
+    if (dentro) volverFoco(v.vuelta, document.getElementById('cielo-cuerpo'), pestanaElegida);
   }
   /* La pantalla encendida mientras se apunta (Wake Lock). El navegador lo suelta
      al ocultarse la pagina, y al volver hay que pedir otro: hasta el 12-12-2026
@@ -4140,7 +4314,7 @@
     h.hidden = false; h.scrollTop = 0;
     VI.V.sel = sel;
   }
-  function cerrarHoja() { if (VI) { VI.hoja.hidden = true; VI.V.sel = null; } }
+  function cerrarHoja() { if (VI) { VI.V.sel = null; conFoco(VI.hoja, function () { VI.hoja.hidden = true; }, function () { return [VI.nombre, VI.tit]; }); } }
 
   /* ── BUSCAR ─────────────────────────────────────────────────────── */
   function buscables() {
@@ -4157,7 +4331,7 @@
   function buscar(si) {
     if (!VI) return;
     var b = VI.bus;
-    if (!si) { b.hidden = true; return; }
+    if (!si) { conFoco(b, function () { b.hidden = true; }, function () { return VI.bbus; }); return; }
     b.textContent = '';
     var cab = el('div', 'cv-busqueda-cab');
     /* el ejemplo, el corto del catálogo («Buscar: Orión, M42, Vega…»): el largo («¿Qué quiere encontrar? Júpiter, Vega,
@@ -4169,9 +4343,8 @@
     var lista = el('div', 'cv-busqueda-lista'); b.appendChild(lista);
     var todo = buscables();
     function filtrar() {
-      var q = quitarTildes(inp.value.trim());
       lista.textContent = '';
-      var r = todo.filter(function (x) { return !q || quitarTildes(x.nombre + ' ' + x.des).indexOf(q) >= 0; }).slice(0, q ? 40 : 16);
+      var r = todo.filter(function (x) { return casaBusqueda(inp.value, x.des, x.nombre + ' ' + x.des); }).slice(0, inp.value.trim() ? 40 : 16);
       if (!r.length) lista.appendChild(el('div', 'cielo-nota', T('SinResultados')));
       r.forEach(function (x) {
         var it = el('button', 'cv-busqueda-item'); it.type = 'button';
@@ -4191,6 +4364,7 @@
   function ponerObjetivo(sel) {
     if (!VI) return;
     if (VI.comprobando) { VI.comprobando = null; pintarComprobar(); pintarChips(); }
+    quitarPlan();
     VI.V.objetivo = sel; VI.vibro = false; VI.gradosObjetivo = null; VI.sombraObjetivo = undefined;
     cerrarHoja();
     var I = instante(new Date(Date.now() + VI.desfase * 60000)), e = vectorSel(sel, I);
@@ -4207,13 +4381,19 @@
   function solSinMirar(ms) { if (!VI) return; VI.ayudaDada = true; avisar(T('AvisoSolFlecha'), ms); }
   function pintarObjetivo(cerca) {
     var o = VI.obj, s = VI.V.objetivo;
-    o.textContent = '';
-    if (!s || VI.comprobando) { o.hidden = true; return; }       // comprobando la brujula, el chip es el de «Ya»
-    var c = cosaDe(s);
-    o.appendChild(el('span', null, '🎯 '));
-    o.appendChild(c.des && c.nombre === c.des ? desig(c.nombre) : el('b', null, c.nombre));
-    o.appendChild(el('span', null, ' · ' + (s.sombra ? T('SatEnSombra') : cerca ? T('AhiEsta') : T('AGrados', { g: numero(VI.V.objetivo.grados || 0, 0) }))));
-    o.appendChild(botonMapa('✕', null, function () { VI.V.objetivo = null; pintarObjetivo(false); }, cerrarTxt(), 'cv-btn cv-btn-mini'));
+    if (!s || VI.comprobando) { o.textContent = ''; VI.objetivoDe = null; o.hidden = true; return; }       // comprobando la brujula, el chip es el de «Ya»
+    /* el mismo objetivo: solo cambia lo que falta. Con el movil en la mano son los
+       grados de cada cuadro, y hasta la nota 147 la ✕, rehecha cada vez, no se
+       dejaba pulsar */
+    if (VI.objetivoDe !== s) {
+      var c = cosaDe(s);
+      o.textContent = ''; VI.objetivoDe = s; VI.objetivoTxt = el('span');
+      o.appendChild(el('span', null, '🎯 '));
+      o.appendChild(c.des && c.nombre === c.des ? desig(c.nombre) : el('b', null, c.nombre));
+      o.appendChild(VI.objetivoTxt);
+      o.appendChild(botonMapa('✕', null, function () { conFoco(o, function () { VI.V.objetivo = null; quitarPlan(); pintarObjetivo(false); }, function () { return VI.bbus; }); }, cerrarTxt(), 'cv-btn cv-btn-mini'));
+    }
+    VI.objetivoTxt.textContent = ' · ' + (s.sombra ? T('SatEnSombra') : cerca ? T('AhiEsta') : T('AGrados', { g: numero(s.grados || 0, 0) }));
     o.classList.toggle('cerca', !!cerca);
     o.hidden = false;
   }
@@ -4580,9 +4760,7 @@
     /* botones */
     var bt = el('div', 'cielo-ficha-botones');
     if (opc.buscar && c.tipo !== 'punto') {
-      var b1 = el('button', 'cielo-boton', '📱 ' + T('Encuentralo')); b1.type = 'button';
-      b1.addEventListener('click', function () { abrirVista({ objetivo: c.sel }); });
-      bt.appendChild(b1);
+      bt.appendChild(botonVivo('📱 ' + T('Encuentralo'), c.sel, opc.buscar));
     }
     if (opc.guiar && c.tipo !== 'punto') {
       var b2 = el('button', 'cielo-boton', '🎯 ' + T('Guiame')); b2.type = 'button';
@@ -4593,7 +4771,7 @@
        Stellarium; lo tienen Sky Tonight y SkyView) */
     if (opc.recorrido && c.tipo !== 'punto' && c.tipo !== 'constelacion' && (c.cuerpo || c.v)) {
       var b3 = el('button', 'cielo-boton', (opc.recorridoActivo ? '✕ ' : '🛤️ ') + T(opc.recorridoActivo ? 'RecorridoQuitar' : 'Recorrido')); b3.type = 'button';
-      b3.setAttribute('aria-pressed', opc.recorridoActivo ? 'true' : 'false');
+      b3.setAttribute('aria-pressed', opc.recorridoActivo ? 'true' : 'false'); b3.setAttribute('data-foco', 'recorrido');
       b3.addEventListener('click', function () { opc.recorrido(opc.recorridoActivo ? null : c.sel); });
       bt.appendChild(b3);
     }
@@ -5029,6 +5207,7 @@
       else { ponerAviso(e); notaBajo(b2, T('AvisoPuesto')); }
       pintarB2();
       var c = S.avisosCaja; if (c) pintarMisAvisos(c, S.avisosOpc);
+      if (conTeclado) b2.scrollIntoView({ block: 'nearest' });      // la tarjeta de arriba ha crecido (nota 147)
     });
     pintarB2();
     caja.appendChild(b1);
@@ -5039,7 +5218,7 @@
     var ics;
     try { ics = icsEvento(e); } catch (x) { try { console.warn('cielo ics:', x); } catch (_) {} return Promise.resolve(null); }
     var blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
-    return compartirFichero(blob, 'cielo-tenerife-' + fechaLocal(e.t) + '.ics', tituloEvento(e)).then(function (r) { if (r === 'descargado') notaBajo(boton, T(e.tipo === 'paso' ? 'IcsListoPaso' : 'IcsListo')); return ics; });
+    return compartirFichero(blob, 'cielo-tenerife-' + fechaLocal(e.t) + '.ics', tituloIcs(e)).then(function (r) { if (r === 'descargado') notaBajo(boton, T(e.tipo === 'paso' ? 'IcsListoPaso' : 'IcsListo')); return ics; });
   }
   /* RFC 5545: lineas de 75 octetos como mucho, plegadas con CRLF y un
      espacio; comas, puntos y coma y barras escapados; fechas en UTC. */
@@ -5062,13 +5241,19 @@
     var A = Astronomy, h = 3600000;
     if (e.tipo === 'lluvia') { var m = A.MakeTime(e.mejor.u).date.getTime(); return [new Date(m - h), new Date(m + h)]; }
     if (e.tipo === 'eclipseSol') return [e.ini.time.date, e.fin.time.date];
-    if (e.tipo === 'eclipseLuna') return [e.u1 || e.p1, e.u4 || e.p4];
+    if (e.tipo === 'eclipseLuna') return [e.ve.a, e.ve.b];      // lo que se ve desde Izaña (nota 147)
     if (e.tipo === 'paso') return [e.ini.t, e.fin.t];
     return [e.t, new Date(e.t.getTime() + h)];
   }
+  /* el titulo en el calendario del movil: alli se lee solo, sin la ficha, asi
+     que un eclipse total que desde Izaña es parcial lo dice (nota 147) */
+  function tituloIcs(e) { return e.tipo === 'eclipseLuna' && e.kind === 'total' && !e.ve.total ? T('EvLunaTotalVeParcial') : tituloEvento(e); }
   function icsEvento(e) {
-    var tr = tramoEvento(e), tit = tituloEvento(e);
-    var desc = detalleEvento(e).concat([T('IcsHora', { h: hora(e.t) }), 'Tenerife Go · https://tenerifego.app/']).join('\n');
+    var tr = tramoEvento(e), tit = tituloIcs(e);
+    /* la hora de Canarias, la de cuando empieza lo que se exporta: quien lo
+       abra en Berlin la coteja con la que le pone su calendario (nota 147;
+       antes, la del maximo, que puede caer con el astro bajo el horizonte) */
+    var desc = detalleEvento(e).concat([T('IcsHora', { h: hora(tr[0]) }), 'Tenerife Go · https://tenerifego.app/']).join('\n');
     var L = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Tenerife Go//Cielo de Tenerife//' + lang().toUpperCase(), 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH',
              'BEGIN:VEVENT',
              'UID:' + idEvento(e).replace(/[^A-Za-z0-9]+/g, '-') + '@tenerifego.app',
@@ -5141,7 +5326,7 @@
   }
   function cerrarGuia(vista) {
     if (!VI) return;
-    VI.guia.hidden = true; VI.guiaAbierta = false;
+    conFoco(VI.guia, function () { VI.guia.hidden = true; }, function () { return [VI.comp.querySelector('.cv-btn'), VI.tit]; }); VI.guiaAbierta = false;
     if (vista) guardar('tgo_cielo_guia', 1);
     if (VI.V.sensores && !VI.ayudaDada) { VI.ayudaDada = true; avisar(T('ApuntaAyuda'), 7000); }
   }
@@ -5178,8 +5363,11 @@
        alejado de la Luna de verdad). Se ven sin ayuda. Con un planeta o una
        estrella, si: ayuda a saber cual es. */
     VI.V.objetivo = inconfundible(ref) ? null : ref; VI.vibro = false; VI.gradosObjetivo = null; VI.sombraObjetivo = undefined;
-    cerrarHoja(); pintarComprobar(); pintarChips();
+    quitarPlan(); cerrarHoja();
+    conFoco(VI.bcomp, function () { pintarComprobar(); pintarChips(); }, function () { return VI.comp.querySelector('button'); });
   }
+  /* al acabar, con «Ya» o con la ✕: el foco, al chip «Comprobar la brujula» */
+  function cerrarComprobar() { conFoco(VI.comp, function () { pintarComprobar(); pintarChips(); }, function () { return VI.bcomp; }); }
   function pintarComprobar() {
     var k = VI.comp; k.textContent = '';
     if (!VI.comprobando) { k.hidden = true; pintarObjetivo(false); return; }
@@ -5192,7 +5380,7 @@
     var ya = el('button', 'cielo-boton cv-comprobar-ya', T('ComprobarYa')); ya.type = 'button';
     ya.addEventListener('click', comprobarYa);
     var ayuda = botonMapa('?', null, function () { mostrarGuia(); }, T('GuiaTitulo'), 'cv-btn cv-btn-mini');
-    var cerrar_ = botonMapa('✕', null, function () { VI.comprobando = null; VI.V.objetivo = null; pintarComprobar(); pintarChips(); }, cerrarTxt(), 'cv-btn cv-btn-mini');
+    var cerrar_ = botonMapa('✕', null, function () { VI.comprobando = null; VI.V.objetivo = null; cerrarComprobar(); }, cerrarTxt(), 'cv-btn cv-btn-mini');
     fila_.appendChild(ya); fila_.appendChild(ayuda); fila_.appendChild(cerrar_);
     k.appendChild(fila_);
     k.hidden = false;
@@ -5224,7 +5412,7 @@
     if (Math.abs(dAlt) > 6) avisar(T('ComprobarAltura', { g: numero(Math.round(Math.abs(dAlt)), 0) }), 9000);
     else if (Math.abs(dAz) < 2) avisar(T('ComprobarBien', { g: g }), 7000);
     else avisar(T('ComprobarHecho', { g: g }), 9000);
-    pintarComprobar(); pintarChips();
+    cerrarComprobar();
   }
   function capturarVista() {
     if (!VI) return Promise.resolve(null);
@@ -5618,6 +5806,37 @@
     var c = cosaDe(sel, t);
     irAlMapa({ v: c.v || sel.v, nombre: c.nombre, des: c.des, k: sel.k, rec: sel.rec, t: t });
   }
+  /* «Llevame» y «Encuentrelo en el cielo» abren «Apunte al cielo», que se usa con
+     el movil levantado: es el cielo de ahora, sea cual sea la noche que se mira.
+     Hasta la nota 147 no lo decian: el 20-12-2026 a las 14:05, con la noche del
+     21-06-2027 elegida, la guia daba Jupiter a las 23:09 y «Llevame» abria el cielo
+     de las 14:05. Si lo que se mira es de otro momento (otra noche, o esta vista
+     por la tarde), el boton lleva «en directo», y la vista lo dice al abrirse y
+     deja a un toque el mapa de ese momento. Una hora de margen, que la flecha lleva
+     al astro donde este; para un satelite, cinco minutos. */
+  function esDeAhora(sel, t) { return Math.abs(t.getTime() - Date.now()) <= (sel.sat ? 5 : 60) * 60000; }
+  function rotuloVivo(boton, txt, sel, t) {
+    if (!esDeAhora(sel, t)) txt += ' · ' + T('EnDirecto');
+    if (boton.textContent !== txt) boton.textContent = txt;
+  }
+  function botonVivo(txt, sel, cuando) {         // cuando(): el momento de lo que se mira
+    var b = el('button', 'cielo-boton cielo-vivo'); b.type = 'button'; b.setAttribute('data-foco', txt);
+    rotuloVivo(b, txt, sel, cuando());
+    b.addEventListener('click', function (ev) { ev.stopPropagation(); abrirVista({ objetivo: sel, cuando: cuando() }); });
+    return b;
+  }
+  function pintarPlan(sel, t) {
+    var k = VI.plan, f = el('div', 'cv-comprobar-btns');
+    var b = el('button', 'cielo-boton', '🗺️ ' + T('PlanMapa')); b.type = 'button';
+    b.addEventListener('click', function () { cerrarVista(); irAlMapaSel(sel, t); });
+    f.appendChild(b);
+    f.appendChild(botonMapa('✕', null, function () { conFoco(k, quitarPlan, function () { return VI.bbus; }); }, cerrarTxt(), 'cv-btn cv-btn-mini'));
+    k.textContent = '';
+    k.appendChild(el('span', 'cv-comprobar-txt', T('PlanAviso', { f: diaAnio(t), h: hora(t) })));
+    k.appendChild(f);
+    k.hidden = false;
+  }
+  function quitarPlan() { VI.plan.hidden = true; VI.plan.textContent = ''; }
   function tarjetaGuia(n) {
     /* mientras se lee en voz alta, la tarjeta ensena las paradas que se leen
        (las del momento en que se toco «Leer en voz alta»), no otras */
@@ -5625,7 +5844,9 @@
     var tg = vivo ? VOZ.tg : instanteGuia(n), P = vivo ? VOZ.P : paradasGuia(n);
     t.id = 'cielo-guia';
     if (!P.length) { t.appendChild(el('div', 'cielo-item-sub', T('GuiaNada'))); return t; }
-    t.appendChild(el('p', 'cielo-p', T('GuiaIntro', { n: P.length, t: hora(tg) })));
+    /* la de otra noche, con su fecha y con lo que sirve para ella delante: su mapa */
+    var otra = n.fecha !== nocheDeHoy();
+    t.appendChild(el('p', 'cielo-p', otra ? T('GuiaIntroOtra', { f: diaAnio(instanteLocal(n.fecha, 12, 0)), t: hora(tg) }) : T('GuiaIntro', { n: P.length, t: hora(tg) })));
     var cv = cajaVoz(); if (cv) t.appendChild(cv);
     P.forEach(function (p, i) {
       var it = el('div', 'cielo-item cielo-parada' + (vivo && i === VOZ.i ? ' cielo-parada-activa' : ''));
@@ -5638,11 +5859,10 @@
       tt.appendChild(el('div', 'cielo-item-sub', T('FichaArriba', { t: hora(p.t || tg), alt: numero(p.h.alt, 0), dir: hacia(p.h.az) })));
       if (p.que) tt.appendChild(el('div', 'cielo-item-sub cielo-parada-que', p.que));
       var caja = el('div', 'cielo-aviso-btns');
-      var b1 = el('button', 'cielo-boton', '🧭 ' + T('GuiaLlevame')); b1.type = 'button';
-      b1.addEventListener('click', function (ev) { ev.stopPropagation(); abrirVista({ objetivo: p.sel }); });
+      var b1 = botonVivo('🧭 ' + T('GuiaLlevame'), p.sel, function () { return p.t || instanteGuia(n); });
       var b2 = el('button', 'cielo-boton', '🗺️ ' + T('VerEnMapa')); b2.type = 'button';
       b2.addEventListener('click', function (ev) { ev.stopPropagation(); irAlMapaSel(p.sel, p.t || tg); });
-      caja.appendChild(b1); caja.appendChild(b2); tt.appendChild(caja);
+      (otra ? [b2, b1] : [b1, b2]).forEach(function (b) { caja.appendChild(b); }); tt.appendChild(caja);
       it.appendChild(tt);
       t.appendChild(it);
     });
@@ -5828,6 +6048,7 @@
     c.id = 'cielo-voz';
     var boton = function (txt, que, fn) {
       var x = el('button', 'cielo-boton', txt); x.type = 'button'; x.setAttribute('data-voz', que);
+      x.setAttribute('data-foco', que === 'siguiente' || que === 'parar' ? 'voz-' + que : 'voz');      // leer, pausa y seguir: el mismo boton
       x.addEventListener('click', function (ev) { ev.stopPropagation(); fn(); });
       b.appendChild(x);
     };
@@ -5852,7 +6073,7 @@
   function repintarVoz(desplazar) {
     var g = document.getElementById('cielo-guia'); if (!g) return;
     var vieja = document.getElementById('cielo-voz'), nueva = cajaVoz();
-    if (vieja && nueva) vieja.parentNode.replaceChild(nueva, vieja);
+    if (vieja && nueva) conFoco(g, function () { vieja.parentNode.replaceChild(nueva, vieja); });
     var activa = VOZ.estado !== 'parado' ? VOZ.i : -1;
     [].forEach.call(g.querySelectorAll('.cielo-parada'), function (it) {
       var si = Number(it.getAttribute('data-parada')) === activa;
@@ -5863,7 +6084,8 @@
   /* la tarjeta entera, con las paradas que se van a leer */
   function repintarGuia() {
     var g = document.getElementById('cielo-guia'); if (!g || !S.datos) return;
-    try { g.parentNode.replaceChild(tarjetaGuia(noche()), g); } catch (e) {}
+    var c = g.parentNode;
+    try { conFoco(c, function () { c.replaceChild(tarjetaGuia(noche()), g); }); } catch (e) {}
   }
 
   /* ── EL SISTEMA SOLAR HOY ─────────────────────────────────────────
@@ -5903,6 +6125,20 @@
   function tiempoSistema() {
     if (S.sis.base !== S.fecha || !S.sis.t) { S.sis.base = S.fecha; S.sis.t = instanteGuia(noche()).getTime(); S.sis.corre = false; }
     return new Date(S.sis.t);
+  }
+  /* «− 1 mes» y «+ 1 mes», meses del calendario. Hasta la nota 147 eran 30 dias:
+     del 31 de enero se iba al 2 de marzo, sin pasar por febrero, y del 31 de marzo
+     se «bajaba» al 1 de marzo. Si el mes no tiene ese dia, va al ultimo (31 de
+     enero, 28 de febrero), y al seguir se vuelve al de partida (31 de marzo):
+     S.sis.mes lo recuerda mientras no se cambie la fecha de otra forma, y asi «+» y
+     «−» se deshacen. A la misma hora de Canarias, tambien al cambiar la hora. */
+  function pasarMes(n) {
+    var t = tiempoSistema(), p = partes(t), M = S.sis.mes;
+    if (!M || M.t !== t.getTime()) M = { dia: p.day, h: p.hour, mi: p.minute };
+    var ultimo = new Date(Date.UTC(p.year, p.month + n, 0)).getUTCDate();
+    var f = new Date(Date.UTC(p.year, p.month - 1 + n, Math.min(M.dia, ultimo), 12)).toISOString().slice(0, 10);
+    M.t = S.sis.t = instanteLocal(f, M.h, M.mi).getTime();
+    S.sis.mes = M; S.sis.corre = false;
   }
   function pintarSistema(cv) {
     var dpr = Math.min(2, window.devicePixelRatio || 1), W = cv.clientWidth || 320;
@@ -5995,11 +6231,10 @@
     S.sis.etiquetas = puestas; S.sis.obstaculos = bolas.concat(fijos); S.sis.lado = w;
   }
   function hojaSistema(caja) {
-    caja.textContent = '';
-    var b = S.sis.sel; if (!b) { caja.hidden = true; return; }
+    var b = S.sis.sel;
+    if (!b) { caja.textContent = ''; caja.removeAttribute('data-de'); caja.hidden = true; return; }
     caja.hidden = false;
     var A = Astronomy, fecha = tiempoSistema(), t = A.MakeTime(fecha), sis = sistemaEn(fecha), p = sis.cuerpos[b];
-    caja.appendChild(el('div', 'cielo-item-nom', (b === 'Earth' ? '🌍' : ICONO_PLANETA[b]) + ' ' + nombreCuerpoSis(b)));
     var L = [T('SistemaDeSol', { d: numero(p.r, 2) })];
     if (b !== 'Earth') {
       var gv = A.GeoVector(A.Body[b], t, true), d = Math.sqrt(gv.x * gv.x + gv.y * gv.y + gv.z * gv.z);
@@ -6008,14 +6243,24 @@
       var e = vectorSel({ planeta: b }, instante(fecha));
       if (e) { var h = altAzDe(e), ahora = Math.abs(fecha.getTime() - Date.now()) < 120000; L.push(h.alt > 0 ? T('FichaArriba', { t: ahora ? T('AhoraMismo') : hora(fecha), alt: numero(h.alt, 0), dir: hacia(h.az) }) : T('FichaAbajo', { t: ahora ? T('AhoraMismo') : hora(fecha) })); }
     }
-    L.forEach(function (x) { caja.appendChild(el('div', 'cielo-item-sub', x)); });
+    /* El mismo planeta: solo cambian las cifras. Con «▶» esto va en cada cuadro, y
+       hasta la nota 147 la hoja se rehacia entera: sus botones y «¿Sabia que…?» no
+       respondian a un clic mientras corria. */
+    var hechas = caja.querySelectorAll('.cielo-sis-cifra'), lleva = '🧭 ' + T('GuiaLlevame');
+    if (caja.getAttribute('data-de') === b && hechas.length === L.length) {
+      L.forEach(function (x, i) { if (hechas[i].textContent !== x) hechas[i].textContent = x; });
+      if (b !== 'Earth') rotuloVivo(caja.querySelector('.cielo-vivo'), lleva, { planeta: b }, fecha);
+      return;
+    }
+    caja.textContent = ''; caja.setAttribute('data-de', b);
+    caja.appendChild(el('div', 'cielo-item-nom', (b === 'Earth' ? '🌍' : ICONO_PLANETA[b]) + ' ' + nombreCuerpoSis(b)));
+    L.forEach(function (x) { caja.appendChild(el('div', 'cielo-item-sub cielo-sis-cifra', x)); });
     /* ¿sabias que...? del planeta (la Tierra incluida), plegado (codigo11) */
     var cu = bloqueCuriosidad(curiosidadDe({ tipo: 'planeta', cuerpo: b }), true); if (cu) caja.appendChild(cu);
     if (b !== 'Earth') {
       var bt = el('div', 'cielo-aviso-btns');
-      var b1 = el('button', 'cielo-boton', '🗺️ ' + T('VerEnMapa')); b1.type = 'button'; b1.addEventListener('click', function () { irAlMapa({ planeta: b, t: fecha }); });
-      var b2 = el('button', 'cielo-boton', '🧭 ' + T('GuiaLlevame')); b2.type = 'button'; b2.addEventListener('click', function () { abrirVista({ objetivo: { planeta: b } }); });
-      bt.appendChild(b1); bt.appendChild(b2); caja.appendChild(bt);
+      var b1 = el('button', 'cielo-boton', '🗺️ ' + T('VerEnMapa')); b1.type = 'button'; b1.addEventListener('click', function () { irAlMapa({ planeta: b, t: tiempoSistema() }); });
+      bt.appendChild(b1); bt.appendChild(botonVivo(lleva, { planeta: b }, tiempoSistema)); caja.appendChild(bt);
     }
   }
   function tarjetaSistema(n) {
@@ -6025,14 +6270,15 @@
     var hoja = el('div', 'cielo-sis-hoja'); hoja.hidden = true;
     var chips = el('div', 'cielo-sis-chips');
     var fechaTxt = el('span', 'cielo-sis-fecha');
-    var refrescar = function () { pintarSistema(cv); fechaTxt.textContent = diaAnio(tiempoSistema()); hojaSistema(hoja); chips.querySelectorAll('[data-vista]').forEach(function (x) { x.setAttribute('aria-pressed', x.getAttribute('data-vista') === S.sis.vista ? 'true' : 'false'); }); bplay.textContent = S.sis.corre ? '⏸' : '▶'; bplay.setAttribute('aria-pressed', S.sis.corre ? 'true' : 'false'); };
+    var rotulos = function () { fechaTxt.textContent = diaAnio(tiempoSistema()); hojaSistema(hoja); chips.querySelectorAll('[data-vista]').forEach(function (x) { x.setAttribute('aria-pressed', x.getAttribute('data-vista') === S.sis.vista ? 'true' : 'false'); }); bplay.textContent = S.sis.corre ? '⏸' : '▶'; bplay.setAttribute('aria-pressed', S.sis.corre ? 'true' : 'false'); };
+    var refrescar = function () { pintarSistema(cv); rotulos(); };
     [['int', 'SistemaInterior'], ['ext', 'SistemaExterior']].forEach(function (v) {
       var b = el('button', 'cielo-chip', T(v[1])); b.type = 'button'; b.setAttribute('data-vista', v[0]);
       b.addEventListener('click', function () { S.sis.vista = v[0]; refrescar(); }); chips.appendChild(b);
     });
-    var bm = el('button', 'cielo-chip', T('SistemaMenos')); bm.type = 'button'; bm.addEventListener('click', function () { tiempoSistema(); S.sis.t -= 30 * 864e5; S.sis.corre = false; refrescar(); });
+    var bm = el('button', 'cielo-chip', T('SistemaMenos')); bm.type = 'button'; bm.addEventListener('click', function () { pasarMes(-1); refrescar(); });
     var bh = el('button', 'cielo-chip', T('Hoy')); bh.type = 'button'; bh.addEventListener('click', function () { S.sis.t = Date.now(); S.sis.base = S.fecha; S.sis.corre = false; refrescar(); });
-    var bp = el('button', 'cielo-chip', T('SistemaMas')); bp.type = 'button'; bp.addEventListener('click', function () { tiempoSistema(); S.sis.t += 30 * 864e5; S.sis.corre = false; refrescar(); });
+    var bp = el('button', 'cielo-chip', T('SistemaMas')); bp.type = 'button'; bp.addEventListener('click', function () { pasarMes(1); refrescar(); });
     var bplay = el('button', 'cielo-chip', '▶'); bplay.type = 'button'; bplay.title = T('SistemaCorre'); bplay.setAttribute('aria-label', T('SistemaCorre'));
     bplay.addEventListener('click', function () { tiempoSistema(); S.sis.corre = !S.sis.corre; refrescar(); if (S.sis.corre) correrSistema(cv, refrescar); });
     [bm, fechaTxt, bp, bh, bplay].forEach(function (x) { chips.appendChild(x); });
@@ -6045,18 +6291,21 @@
       S.sis.sel = mejor ? (mejor.b === S.sis.sel ? null : mejor.b) : null;
       refrescar();
     });
-    /* el lienzo no tiene ancho hasta estar en la pagina */
-    setTimeout(refrescar, 0);
-    if (S.sis.corre) setTimeout(function () { correrSistema(cv, refrescar); }, 0);
+    /* el lienzo no tiene ancho hasta estar en la pagina; la hoja, con sus botones, ya */
+    rotulos();
+    setTimeout(function () { pintarSistema(cv); }, 0);
+    /* si corria, sigue en la tarjeta nueva, y ya: en un setTimeout, el cuadro de la
+       vieja podia llegar antes, ver que su lienzo no estaba y pararlo (nota 147) */
+    if (S.sis.corre) correrSistema(cv, refrescar);
     return t;
   }
   /* un mes por segundo, mientras la tarjeta este a la vista */
   function correrSistema(cv, refrescar) {
     if (S.sis.anim) cancelAnimationFrame(S.sis.anim);
-    var ant = performance.now();
+    var ant = null;                               // desde el primer cuadro: su hora puede ir por detras de la de ahora
     var paso = function (ahora) {
       if (!S.sis.corre || !cv.isConnected || !S.abierto) { S.sis.anim = null; S.sis.corre = false; return; }
-      S.sis.t += (ahora - ant) * 30 * 864e5 / 1000; ant = ahora;
+      S.sis.t += (ant === null ? 0 : ahora - ant) * 30 * 864e5 / 1000; ant = ahora;
       refrescar();
       S.sis.anim = requestAnimationFrame(paso);
     };
@@ -6100,7 +6349,7 @@
     S._pistaDada = true;
     var barra = el('div', 'cielo-pista'); barra.id = 'cielo-pista'; barra.setAttribute('role', 'status');
     barra.appendChild(el('span', null, '🔴 ' + T('RojoPista')));
-    var fin = function (guardarNo) { if (guardarNo) { try { localStorage.setItem(PISTA_CLAVE, '1'); } catch (e) {} } barra.remove(); };
+    var fin = function (guardarNo) { if (guardarNo) { try { localStorage.setItem(PISTA_CLAVE, '1'); } catch (e) {} } conFoco(barra, function () { barra.remove(); }, pestanaElegida); };
     var b1 = el('button', 'cielo-boton', T('RojoActivar')); b1.type = 'button'; b1.addEventListener('click', function () { rojo(true); fin(true); });
     var b2 = el('button', 'cielo-boton', T('RojoNo')); b2.type = 'button'; b2.addEventListener('click', function () { fin(true); });
     barra.appendChild(b1); barra.appendChild(b2);
@@ -6462,12 +6711,15 @@
     var p = document.getElementById('cielo-panel');
     if (!p) return;
     ['fi-panel', 'mc-panel', 'wx-panel', 'mar-panel'].forEach(function (id) { var x = document.getElementById(id); if (x) x.style.display = 'none'; });
+    var a = document.activeElement, entra = !S.abierto && (!a || a === document.body || a.id === 'cielo-btn');      // no se le quita a otro (el recorrido guiado)
     p.style.display = 'flex';
     S.abierto = true;
     seguirReloj();
     document.documentElement.classList.toggle('cielo-rojo', S.rojo);
     temaRojo(S.rojo); pintarBrillo();
     pintar();
+    var tit = document.getElementById('cielo-titulo');
+    if (entra && tit) { tit.tabIndex = -1; enfocar(tit); }
     /* con el motor ya cargado se vuelve a mirar: la primera vez que se abre el panel, nocheDeHoy() aun no sabia
        cuando acaba la noche de ayer y ha usado la regla de las 7 */
     cargar().then(function () { seguirReloj(); pedirNubes(); pintar(); pistaRoja(); cargarSatelites().then(function () { if (S.abierto) pintar(); }, function () {}); }, function () { pintar(); });
@@ -6475,6 +6727,7 @@
   }
   function cerrar() {
     var p = document.getElementById('cielo-panel');
+    var a = document.activeElement, dentro = !!a && ((p && p.contains(a)) || (VI && VI.d.contains(a)));
     if (p) p.style.display = 'none';
     S.abierto = false;
     pararMapa();
@@ -6482,6 +6735,7 @@
     if (VI) cerrarVista();
     document.documentElement.classList.remove('cielo-rojo');
     temaRojo(false);
+    if (dentro) enfocar(document.getElementById('cielo-btn'));
   }
   function alternar() { if (S.abierto) cerrar(); else abrir(); }
 

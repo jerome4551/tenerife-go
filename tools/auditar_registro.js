@@ -365,6 +365,9 @@ const ROTULOS_IT = new Set([
   /* y dos rótulos de la página de la cuenta (5 de diciembre de 2026, nota 105): la entrada de la bienvenida, que
      junta los de sus dos pestañas («Accedi» y «Registrati»), y el del ojo de las contraseñas, como «Chiudi» */
   'Accedi o registrati', 'Mostra la password',
+  /* y el del aviso de «Apunte al cielo» que lleva al mapa de lo que se miraba (20 de diciembre de 2026, nota 147): como
+     «Vedi sulla mappa del cielo», el de las fichas del cielo */
+  'Vedi quel momento sulla mappa del cielo',
 ]);
 
 /* Los del bulgaro (22 de octubre de 2026): el boton en imperativo («Затвори»,
@@ -401,6 +404,9 @@ const ROTULOS_BG = new Set([
   /* y los de «Antes de salir» (20 de noviembre de 2026), que este control no leia, y los del «Pase de viaje» y
      «¿Qué estoy viendo?» (21 de noviembre de 2026): escuchar una parada, la voz y quitar el ajuste de la brujula */
   'Покажи списъка', 'Слушай: {x}', 'Включи гласа', 'Премахни корекцията на компаса',
+  /* y el del aviso de «Apunte al cielo» que lleva al mapa de lo que se miraba (20 de diciembre de 2026, nota 147): como
+     «Покажи на картата на небето», el de las fichas del cielo */
+  'Покажи онзи момент на картата на небето',
 ]);
 
 /* Los del polaco (22 de octubre de 2026): el boton en imperativo («Zamknij»,
@@ -468,6 +474,9 @@ const ROTULOS_PL = new Set([
   /* y dos rótulos de la página de la cuenta (5 de diciembre de 2026, nota 105): la entrada de la bienvenida, que
      junta los de sus dos pestañas («Zaloguj się» y «Załóż konto»), y el del ojo de las contraseñas, como «Zamknij» */
   'Zaloguj się lub załóż konto', 'Pokaż hasło',
+  /* y el del aviso de «Apunte al cielo» que lleva al mapa de lo que se miraba (20 de diciembre de 2026, nota 147): como
+     «Pokaż na mapie nieba», el de las fichas del cielo */
+  'Pokaż tamten moment na mapie nieba',
 ]);
 /* la voz de quien usa la app («Zaskocz mnie», «Zaprowadź mnie», «Przypomnij mi w
    aplikacji», lo que se escribe al asistente), como «Sorpréndeme» y «Llévame»
