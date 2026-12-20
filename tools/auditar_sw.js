@@ -638,6 +638,33 @@ function opaca() {
     const i = await pedirConReloj(sw404, U); await Promise.all(i.esperas.map(p => Promise.resolve(p).catch(() => {})));
     const sigue = await (await sw404.cachesFalso.open('x')).match(new Request(U));
     ok(i.texto === 'no' && sigue && await sigue.clone().text() === 'copia', 'una barra: una respuesta que no se puede guardar (un 404) se devuelve como antes y no pisa la copia', JSON.stringify({ texto: i.texto }));
+    /* 9) un fallo pasajero del servidor (nota 147, 20 de diciembre de 2026): con copia sale la copia, enseguida, sin
+       pisarla, y la vez siguiente, con el servidor ya bien, lo nuevo. Hasta entonces salia el error con la copia al
+       lado. En la portada y en cada clase de fichero «red primero» (los del Cielo, los primeros: ahi se vio) */
+    const RUTAS = ['index.html', '', 'modulos/cielo.js', 'datos/cielo.json', 'datos/satelites.json', 'idiomas/cielo/es.json', 'datos/titsa.js', 'datos/avisos-aemet.json', 'idiomas/en.json', 'faq/en.json'];
+    const SUYA = fs.readFileSync(path.join(RAIZ, 'sw.js'), 'utf8').match(/const CACHE = '([^']+)'/)[1];      // la cache de la app, la que se podria pisar
+    const contesta = (estado, txt) => async () => { const r = new Response(txt, { status: estado }); Object.defineProperty(r, 'type', { value: 'basic' }); return r; };
+    const conCopia = async (estado, ruta) => {
+      let ahora = contesta(estado, 'error ' + estado);
+      const s = cargarSW(() => ahora()), c = await s.cachesFalso.open(SUYA);
+      await c.put(new Request(SITIO + ruta), basica('copia'));
+      const una = await pedirConReloj(s, SITIO + ruta); await Promise.all(una.esperas.map(p => Promise.resolve(p).catch(() => {}))); await new Promise(r => setTimeout(r, 5));
+      const queda = await (await c.match(new Request(SITIO + ruta))).clone().text();
+      ahora = contesta(200, 'nueva');
+      const otra = await pedirConReloj(s, SITIO + ruta);
+      return { texto: una.texto, ms: una.ms, queda, luego: otra.texto };
+    };
+    const PASAJEROS = [500, 502, 503, 504, 520, 429, 408], mal9 = [];
+    for (const estado of PASAJEROS) for (const ruta of RUTAS) {
+      const x = await conCopia(estado, ruta);
+      if (!(x.texto === 'copia' && x.ms < 1000 && x.queda === 'copia' && x.luego === 'nueva')) mal9.push(estado + ' ' + (ruta || '/') + ' ' + JSON.stringify(x));
+    }
+    ok(!mal9.length, 'el servidor falla (' + PASAJEROS.join(', ') + ') y hay copia: sale la copia, enseguida y sin pisarla, en ' + RUTAS.length + ' ficheros «red primero» (la portada, los del Cielo, las guaguas, los avisos, los idiomas…); y al volver, lo nuevo', mal9.slice(0, 3).join(' · '));
+    /* lo que no es pasajero, como antes; y sin copia no hay nada mejor que dar: la respuesta del servidor */
+    const DEFINITIVOS = [404, 410, 403, 401], mal10 = [];
+    for (const estado of DEFINITIVOS) { const x = await conCopia(estado, 'modulos/cielo.js'); if (!(x.texto === 'error ' + estado && x.queda === 'copia' && x.luego === 'nueva')) mal10.push(estado + ' ' + JSON.stringify(x)); }
+    for (const estado of PASAJEROS) { const x = await pedirConReloj(cargarSW(contesta(estado, 'error ' + estado)), SITIO + 'modulos/cielo.js'); if (x.texto !== 'error ' + estado) mal10.push('sin copia, ' + estado + ' ' + x.texto); }
+    ok(!mal10.length, 'un ' + DEFINITIVOS.join(', un ') + ': la respuesta del servidor, como antes; y sin copia, tambien la de un fallo pasajero', mal10.slice(0, 3).join(' · '));
   }
 
   /* ── 9i. «A→B»: los nombres del mapa y el interruptor (4 de diciembre de 2026, nota 102) ──
@@ -847,7 +874,7 @@ function opaca() {
     const http = require('http'), zlib = require('zlib');
     const P4 = Number(PUERTO) + 3;
     let modo = {}, versionApp = 1;
-    const pendientes = new Set();
+    const pendientes = new Set(), caidas = [];      // lo que se ha pedido con el servidor caido (modo.estado)
     /* al cambiar de modo, lo que siga en camino se corta (para que una respuesta vieja no llegue tarde y pise la copia) */
     const cambia = m => { for (const r of pendientes) { try { r.destroy(); } catch (e) {} } pendientes.clear(); modo = m; };
     const TIPOS = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.json': 'application/json', '.css': 'text/css; charset=utf-8',
@@ -856,6 +883,7 @@ function opaca() {
       let p;
       try { p = decodeURIComponent(new URL(req.url, 'http://127.0.0.1').pathname); } catch (e) { res.writeHead(400); return res.end(); }
       if (p.endsWith('/')) p += 'index.html';
+      if (modo.estado) { caidas.push(p); res.writeHead(modo.estado, { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-cache' }); return res.end('<h1>' + modo.estado + '</h1>'); }
       const gz = /\bgzip\b/.test(req.headers['accept-encoding'] || '');
       if (p === '/index.html') {
         if (modo.cortar) { req.socket.destroy(); return; }
@@ -932,6 +960,21 @@ function opaca() {
       cambia({}); versionApp = 5;
       const e5 = await abre();
       ok(e5.ms !== null && e5.version === 5, 'una barra, en Chromium: al volver la red buena, la app abre con lo nuevo de la red', JSON.stringify(e5));
+      /* f) el servidor caido: contesta 503 a todo, la portada incluida (nota 147, 20 de diciembre de 2026). La app abre con
+         la copia, y enseguida, que no hay que esperar los 3 s; y el Cielo, que se carga al abrirlo, tambien: su modulo,
+         el motor, el catalogo, los satelites y las curiosidades */
+      cambia({ estado: 503 }); versionApp = 6; caidas.length = 0;
+      const f = await abre();
+      const cielo = await page.evaluate(async () => {
+        try { await window.TG_CIELO_CARGAR(); await TG_CIELO.cargar(); const s = await TG_CIELO.satelites().then(() => true, () => false); TG_CIELO.abrir(); await TG_CIELO.ver('noche');
+          return { datos: !!TG_CIELO.estado.datos, fallo: !!TG_CIELO.estado.fallo, satelites: s, tarjetas: document.querySelectorAll('#cielo-cuerpo .cielo-tarjeta').length }; } catch (e) { return { error: String(e && e.message || e) }; }
+      });
+      const pedidas = ['/index.html', '/modulos/cielo.js', '/datos/cielo.json', '/datos/satelites.json'].filter(x => caidas.includes(x));
+      ok(f.ms !== null && f.version === 5 && pedidas.length === 4 && cielo.datos && !cielo.fallo && cielo.satelites && cielo.tarjetas >= 5,
+         'el servidor caido (503 a todo), en Chromium: la app abre con la copia en ' + seg(f.ms) + ' y el Cielo tambien, con su catalogo y sus satelites (' + cielo.tarjetas + ' tarjetas en «Esta noche»)', JSON.stringify({ f, cielo, pedidas }));
+      cambia({}); versionApp = 7;
+      const g = await abre();
+      ok(g.ms !== null && g.version === 7, 'y en cuanto el servidor vuelve, la app abre con lo nuevo', JSON.stringify(g));
       ok(errores.length === 0, 'una barra, en Chromium: ningun error de pagina', errores.slice(0, 3).join(' | '));
     } catch (err) {
       fallos++; hechos++;

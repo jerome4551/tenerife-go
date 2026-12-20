@@ -37,7 +37,7 @@ Publicada en GitHub Pages, en su dominio: <https://tenerifego.app/> (desde el
 | `datos/planetas.json` | Las cifras de la NASA (NSSDCA) de los ocho planetas, la Luna y el Sol —diámetro, día, año sideral, lunas, temperatura, gravedad, anillos, masa, densidad—, con la fecha de cada tabla. El panel del cielo lleva una copia (`CIELO_PLANETAS`) para la ficha del planeta y las curiosidades. |
 | `datos/constelaciones.json` | Las 88 constelaciones de la UAI: área y puesto por tamaño, origen y estrella más brillante (las dos tablas de la UAI en Wikipedia), la página de donde sale la curiosidad de cada una (Star Tales de Ian Ridpath; Orión, Wikipedia) y lo que dice esa página, entre «» (`cita`). El panel del cielo lleva una copia sin las citas (`CIELO_CONS`). |
 | `idiomas/cielo/<idioma>.json` | Las curiosidades de las 88 constelaciones, un fichero por idioma (de 16 a 19 kB comprimido): el panel del cielo pide solo el del idioma de quien mira. |
-| `sw.js` | Service worker. Caché offline y notificaciones push. |
+| `sw.js` | Service worker. Caché offline y notificaciones push. Lo que se pide primero a la red (la app, los módulos, los datos) sale de la copia guardada si no hay red, si tarda más de 3 s o si el servidor falla (un 5xx, un 429). |
 | `manifest.webmanifest` | Manifiesto PWA: iconos, color de tema, `display: standalone`, y la identidad de la app instalada (`id`) y su ámbito (`scope`), escritos con los valores que ya tenían. Lo coteja `tools/auditar_manifiesto.js`. |
 | `enviar-notificacion.js` | Script de Node que envía la notificación diaria. Corre en GitHub Actions, nunca en el navegador. |
 | `frases.json` | Las 365 frases de la notificación diaria, una por día del año. |

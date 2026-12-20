@@ -204,6 +204,15 @@ function guardableShell(res) {
 function guardable(res) {
   return res && res.ok && (res.type === 'basic' || res.type === 'cors');
 }
+/* Un fallo del servidor que se pasa solo: un 5xx, un 429 (GitHub Pages, con
+   demasiadas visitas a la vez) o un 408. Con copia guardada vale lo mismo que
+   no tener red: sale la copia. Hasta la nota 147 (20 de diciembre de 2026)
+   salia el error: con un 503, la app ya instalada abria en blanco con su copia
+   al lado. Un 404 no entra: dice que ese fichero ya no esta, y con la copia
+   seguiria vivo para siempre. */
+function falloPasajero(res) {
+  return res.status >= 500 || res.status === 429 || res.status === 408;
+}
 
 /* El clon hay que hacerlo YA, no dentro del .then: para cuando ese
    callback corre, el navegador puede haber empezado a leer el cuerpo y
@@ -469,10 +478,12 @@ self.addEventListener('fetch', e => {
            respuesta ENTERA. Con una barra de cobertura la app ya guardada tardaba 45 s en abrir, y con la red colgada
            90 s: la copia solo salia si la red fallaba, no si iba lenta o no contestaba. Se espera al cuerpo entero y no
            a las cabeceras, porque con 100 kbit/s las cabeceras llegan enseguida y el cuerpo un minuto despues. Si no
-           llega a tiempo, sale la copia, y la red sigue por detras y la deja guardada para la vez siguiente. Lo que
+           llega a tiempo, sale la copia, y la red sigue por detras y la deja guardada para la vez siguiente. Y si el
+           servidor contesta con un fallo pasajero (falloPasajero, arriba), la copia tambien, y enseguida. Lo demas que
            no se puede guardar (un 404, una redireccion) se devuelve como antes, sin pisar la copia.
            Comprobado en tools/auditar_sw.js (9h y 12). */
         const entera = fetch(req).then(res => {
+          if (falloPasajero(res)) return cached;
           if (!guardableShell(res)) return res;
           return res.blob().then(b => {
             const nueva = new Response(b, { status: res.status, statusText: res.statusText, headers: res.headers });
