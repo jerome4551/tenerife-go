@@ -179,7 +179,11 @@
     /* las letras Y y W (el candelabro): una Y con los brazos estirados hacia arriba, los pulgares hacia atrás; después una W: los codos
        doblados y pegados al cuerpo y los antebrazos hacia arriba, también con los pulgares hacia atrás; y mantiene cada posición */
     COREO['letras-y-w-candelabro'] = (function () {
-      var y = manos(sobre(BASE, { b: aTorax(D.hombroX + 25, HY + 43.5, -1, [1, -0.3, -0.5]), hom: [2, -1.5] }), [0.5, 0.87, 0], [-0.87, 0.5, 0]);
+      /* (20-12-2026, nota 145) «una Y con los brazos estirados hacia arriba»: cada mano, a un brazo estirado (el codo, a 13,5°) del
+         hombro DE VERDAD, que va 2 cm arriba y 1,5 atrás (hom), 30° hacia su lado. Contada desde el hombro sin mover y más cerca
+         de la cuenta (a 50,2 cm), al brazo le sobraban 2,5 cm: el codo, doblado 36°. Es el fallo de la sentadilla en Y (nota 144) */
+      var LY = D.brazo + D.antebrazo - 0.35, HOM_Y = [2, -1.5];
+      var y = manos(sobre(BASE, { b: aTorax(D.hombroX + LY * 0.5, HY + HOM_Y[0] + LY * 0.866, HOM_Y[1], [1, -0.3, -0.5]), hom: HOM_Y }), [0.5, 0.87, 0], [-0.87, 0.5, 0]);
       var w = manos(sobre(BASE, { b: aTorax(D.hombroX + 11, HY - 4, 2, [0.3, -1, -0.45]), hom: [-1, -2.5] }), [0.2, 0.98, 0], [0.98, -0.2, 0]);
       return {
         vista: [[16, 12], [150, 24]], isometrico: 'y', clavos: T2, zoom: 0.9,
@@ -723,8 +727,11 @@
       var m0 = sobre(P.a, { bi: { a: [17, 11, 1], polo: CODO } });
       P.m = sobre(m0, { mi: manoHacia(m0, 'i', [0, 0, 1], [0, -1, 0], 'abierta', P.a.mi.prono) });
       var Qu = function (cab) { return sobre(P.a, { giro: [0, cab, 0], col: [26, 0, -GIRO_IZQ * 48], cab: [-12, -MIRA_DER * 52, 0], bi: aLosLados(8), mi: { tipo: 'abierta', prono: 0 } }); };
-      var u0 = Qu(busca(function (cab) { return largo(menos(resolver(Qu(cab)).d.hom, Wd)); }, L_BRAZO, 25, 88)), Eu = resolver(u0);
-      P.u = sobre(estirado(u0, mas(Eu.i.hom, por(unidad(mas(por(unidad(menos(Eu.i.hom, Eu.d.hom)), 0.3), [0, 1, 0])), 100)), 'bi', 0.3, [0, -0.3, -1]), { hom: { i: [2, -2], d: [0, 0] } });
+      /* (20-12-2026, nota 145) el brazo que sube se estira desde el hombro de verdad, que va 2 cm arriba y 2 atrás (hom): los hombros se
+         mueven primero y el brazo se estira después. Al revés (estirado y después movido el hombro), al brazo le sobraban 2,3 cm y el
+         codo quedaba doblado 34° */
+      var u0 = sobre(Qu(busca(function (cab) { return largo(menos(resolver(Qu(cab)).d.hom, Wd)); }, L_BRAZO, 25, 88)), { hom: { i: [2, -2], d: [0, 0] } }), Eu = resolver(u0);
+      P.u = estirado(u0, mas(Eu.i.hom, por(unidad(mas(por(unidad(menos(Eu.i.hom, Eu.d.hom)), 0.3), [0, 1, 0])), 100)), 'bi', 0.3, [0, -0.3, -1]);
       /* el cambio de pierna: el pie de delante va atrás (s1: a medio camino, en el aire) hasta la plancha (pl); y el otro viene adelante */
       var up = unidad([0, 53.3 - TOB_PUNTA, -2 - ZB]), PP = [0, TOB_PUNTA + 77.9 * up[1], ZB + 77.9 * up[2]];
       /* por el camino: el talón se levanta con la punta aún en el suelo (s0) y el pie va hacia atrás a ras de suelo, de puntillas, con la

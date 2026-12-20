@@ -153,9 +153,12 @@
 
     /* el equilibrio a una pierna con apoyo: de cara a una pared, con los brazos estirados y las yemas de los dedos apoyadas en ella;
        levanta un pie del suelo manteniendo la cadera nivelada y la otra rodilla ligeramente flexionada; mantiene la postura entre 5 y 10
-       segundos, apoya el pie con suavidad y cambia de pierna. La pared va donde llegan las yemas con los brazos a 1 cm de estirarse */
+       segundos, apoya el pie con suavidad y cambia de pierna. La pared va donde llegan las yemas con los brazos estirados.
+       (20-12-2026, nota 145) «de cara a una pared con los brazos estirados»: la pared, donde llegan las yemas con el brazo estirado
+       (L_BRAZO: el codo, a 13,5° con los dos pies en el suelo). Iba 1 cm más cerca: el codo, a 26°, y con el peso ya en una pierna
+       (el cuerpo se va 3,5 cm a ese lado y las manos no se mueven), a 29° y 32°; ahora, a 18° y 23°. Los tirones no cambian */
     COREO['equilibrio-una-pierna-apoyo'] = (function () {
-      var YM = HOMBRO - 4, XM = 16, P = {}, base = dePie({}), h = resolver(base).i.hom, LB = L_BRAZO - 1;
+      var YM = HOMBRO - 4, XM = 16, P = {}, base = dePie({}), h = resolver(base).i.hom, LB = L_BRAZO;
       var W = [XM, YM, h[2] + Math.sqrt(LB * LB - (YM - h[1]) * (YM - h[1]) - (XM - h[0]) * (XM - h[0]))];
       var tienda = function (Q) { return sobre(Q, { mi: manoHacia(Q, 'i', [0, 0.94, 0.34], [0, -0.34, 0.94], 'yemas', 0), md: manoHacia(Q, 'd', [0, 0.94, 0.34], [0, -0.34, 0.94], 'yemas', 0) }); };
       var enPared = function (Q, dz) { return tienda(sobre(Q, { b: { a: [W[0], W[1] - (dz ? 2 : 0), W[2] - (dz || 0)], polo: [0.5, -1, -0.3] } })); };

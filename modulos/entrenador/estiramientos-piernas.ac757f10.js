@@ -496,12 +496,16 @@
       /* de camino: el pie izquierdo pasa por delante de la punta del derecho, por el aire */
       P.xm = enPared(sobre(libre, { pel: [-4, PIE - 0.6, 0], pd: der, pi: { a: [-3, 17, 25], polo: [-0.1, 0.1, 1] }, ti: { punta: [-0.2, -0.1, 0.975], arriba: [0, 0.995, 0.1] } }), P.h.md.prono);
       P.x = enPared(cruzada(-9, 8, 0, libre), P.h.md.prono);
-      /* el brazo de fuera, estirado hacia «d» (en el mundo) con la palma al frente */
+      /* el brazo de fuera, estirado hacia «d» (en el mundo) con la palma al frente.
+         (20-12-2026, nota 145) «estire el brazo izquierdo por encima de la cabeza, alargándolo»: la muñeca, a un brazo estirado del
+         hombro (L_BRAZO: el codo, a 13,5°). Iba 1,2 cm más cerca: el codo, a 28° */
       var conBrazo = function (Q, d, polo) {
-        var h = resolver(Q).i.hom, u = unidad(d), R = enPared(sobre(Q, { bi: { a: mas(h, por(u, L_BRAZO - 1.2)), polo: polo } }), P.h.md.prono);
+        var h = resolver(Q).i.hom, u = unidad(d), R = enPared(sobre(Q, { bi: { a: mas(h, por(u, L_BRAZO)), polo: polo } }), P.h.md.prono);
         return sobre(R, { mi: manoHacia(R, 'i', u, [0.05, 0, 1], 'abierta') });
       };
-      P.e = conBrazo(cruzada(-5, 8, 24, { hom: { i: [3, 0], d: [0, 0] } }), [-0.62, 0.78, 0.05], [0.6, 0.2, -0.7]);
+      /* (20-12-2026, nota 145) el brazo, 4° más arriba que antes ([-0.62, 0.78, 0.05]): ya recto y por aquella línea, el antebrazo
+         se metía en la cabeza 1,3 cm más (manocabeza.js: de -2,9 a -4,2 cm); así queda a -1,9: 1 cm menos que con el codo doblado */
+      P.e = conBrazo(cruzada(-5, 8, 24, { hom: { i: [3, 0], d: [0, 0] } }), [-0.565, 0.821, 0.05], [0.6, 0.2, -0.7]);
       /* y sube por el costado (xe: a media inclinación, el brazo en cruz y algo arriba): de colgar a por encima de la cabeza de un
          tirón, el camino más corto pasaba por detrás de la espalda y el antebrazo cruzaba la cabeza (12 cm dentro) */
       P.xe = conBrazo(cruzada(-7, 8, 11, { hom: { i: [1.5, 0], d: [0, 0] } }), [0.86, 0.5, 0.06], [0.1, -0.5, -0.85]);

@@ -15,10 +15,10 @@
         aUnBrazo = N.aUnBrazo, abre = N.abre, aplicar = N.aplicar, apoyada = N.apoyada, arco = N.arco, bajaSube = N.bajaSube, busca = N.busca,
         cabezaAPlano = N.cabezaAPlano, colgando = N.colgando, conAgarre = N.conAgarre, cruzadosEnPecho = N.cruzadosEnPecho, cuelga = N.cuelga,
         cuelloEnLinea = N.cuelloEnLinea, deTalon = N.deTalon, el = N.el, entre = N.entre, estirado = N.estirado, flexion = N.flexion,
-        flexionG = N.flexionG, huecoPelota = N.huecoPelota, inclinado = N.inclinado, largo = N.largo, manoHacia = N.manoHacia, mas = N.mas,
-        menos = N.menos, miraBarra = N.miraBarra, pelotaContra = N.pelotaContra, plano = N.plano, por = N.por, punto = N.punto, quieto = N.quieto,
-        reflejo = N.reflejo, resolver = N.resolver, sobre = N.sobre, tabla = N.tabla, tablaAlta = N.tablaAlta, troncoAPlano = N.troncoAPlano,
-        une = N.une, unidad = N.unidad, zapaAPlano = N.zapaAPlano;
+        flexionG = N.flexionG, huecoPelota = N.huecoPelota, inclinado = N.inclinado, largo = N.largo, lejos = N.lejos, manoHacia = N.manoHacia,
+        mas = N.mas, menos = N.menos, miraBarra = N.miraBarra, pelotaContra = N.pelotaContra, plano = N.plano, por = N.por, punto = N.punto,
+        quieto = N.quieto, reflejo = N.reflejo, resolver = N.resolver, sobre = N.sobre, tabla = N.tabla, tablaAlta = N.tablaAlta,
+        troncoAPlano = N.troncoAPlano, une = N.une, unidad = N.unidad, zapaAPlano = N.zapaAPlano;
   /* ───────────────────────── las coreografías: CON CINTA DE SUSPENSIÓN, FITBALL, DISCO, BALÓN MEDICINAL, ANILLAS Y RUEDA (bloque 15) ─────────────────────────
      Las mismas reglas que en 70-coreografias.js: cada una sale de los pasos verificados de su ficha y no añade técnica
      que la ficha no diga. Son de todos los grupos, y lo que tienen en común es el material (50-material.js): el disco y
@@ -65,7 +65,8 @@
     COREO['sentadilla-con-disco'] = (function () {
       var pies = { suelo: [21, 0], abre: 14, polo: [0.32, 0.1, 1] };
       /* los brazos, estirados al frente desde el hombro, un poco por debajo de él */
-      var con = function (P) { var h = resolver(P).i.hom; return estirado(sobre(P, { m: M39 }), [RD - 1, h[1] - 4, h[2] + 58], 'b', 0.8, [1, -0.6, 0]); };
+      /* (20-12-2026, nota 145) «con los brazos estirados»: a 0,35 cm de estirarse del todo (el codo, a 13,5°); con 0,8 quedaba a 20° */
+      var con = function (P) { var h = resolver(P).i.hom; return estirado(sobre(P, { m: M39 }), [RD - 1, h[1] - 4, h[2] + 58], 'b', 0.35, [1, -0.6, 0]); };
       return {
         vista: [42, 90], rastro: 'pel', esfuerzo: [2], clavos: T2,
         material: [volante],
@@ -704,12 +705,17 @@
     /* el soporte en anillas: se sube a las anillas y queda en apoyo, con los brazos estirados junto al cuerpo; gira un poco las anillas
        hacia fuera y mantiene el cuerpo en posición hueca (la pelvis recogida y las piernas juntas, algo por delante); y aguanta sin
        doblar los codos */
+    /* (20-12-2026, nota 145) en la posición hueca los hombros bajan 2 cm (hom) y las anillas no se mueven: es el cuerpo el que sube, lo
+       justo para que el hombro de verdad quede tan lejos de la muñeca como en el apoyo (a): «sin doblar los codos». Con la cadera a la
+       altura del apoyo (132,6), al bajar los hombros al brazo le sobraban 2,1 cm y el codo quedaba doblado 33° */
+    var AN_H = (function () {
+      var H = function (y) { return { pel: [0, y, -1], giro: [0, -5, 0], col: [9, 0, 0], cab: [2, 0, 0], hom: [-2, 0], p: { e: 17, z: 0, c: 4 }, t: { tob: 34 }, b: enAnillas([0.1, 0.1, -1]), m: { tipo: 'puno', prono: -32 } }; };
+      var W = enAnillas().a, d = largo(menos(resolver(AN_A).i.hom, W));
+      return H(busca(function (y) { return largo(menos(resolver(H(y)).i.hom, W)); }, d, 130, 138));
+    })();
     COREO['soporte-anillas'] = {
       vista: [58, 20], isometrico: 'h', clavos: M_AN, material: EN_ANILLAS,
-      posturas: {
-        s: AN_S, a: AN_A,
-        h: { pel: [0, 132.6, -1], giro: [0, -5, 0], col: [9, 0, 0], cab: [2, 0, 0], hom: [-2, 0], p: { e: 17, z: 0, c: 4 }, t: { tob: 34 }, b: enAnillas([0.1, 0.1, -1]), m: { tipo: 'puno', prono: -32 } }
-      },
+      posturas: { s: AN_S, a: AN_A, h: AN_H },
       inicio: 'h', encuadra: ['s'],
       pasos: [SUBE, { sec: [['a', 0.5], ['h', 1.3, 'suave']], desde: 'a' }, 'h']
     };
@@ -738,7 +744,12 @@
     function tiron(o) {
       var cuerpo = function (x, extra) { return atras(x, o.pies, o.zf, sobre({ m: o.m }, extra || {})); };
       var b = enTorax(cuerpo(o.be, { m: o.mb || o.m, cab: [o.cab == null ? 6 : o.cab, 0, 0] }), o.q, o.polo), F = resolver(b).i.agarre;
-      var Fa = [F[0] - (o.abre || 0), F[1], F[2]], ba = alAsa(function (x) { return cuerpo(x); }, Fa, BRAZO - 0.4, o.be, 75);
+      /* (20-12-2026, nota 145) colgado de las asas los hombros se adelantan 1 cm (hom), y la inclinación se busca CON ellos adelantados
+         y con el brazo a 1 cm de estirarse del todo. Buscada con los hombros en su sitio (y a 0,4), al adelantarlos al brazo le
+         sobraban 1,2 cm: el codo, doblado 24°-25° en la postura y 20°-23° en marcha, donde las fichas dicen «con los brazos
+         estirados». Las asas no se mueven: es el cuerpo el que se echa un poco más atrás. En marcha queda a 17°-19°. Más recto
+         (a 0,9 o menos) el codo sale de recto más de golpe al empezar a tirar: tirones.js lo da por peor */
+      var Fa = [F[0] - (o.abre || 0), F[1], F[2]], ba = alAsa(function (x) { return cuerpo(x, { hom: [0, 1] }); }, Fa, BRAZO - 1.0, o.be, 75);
       return { F: Fa, be: ba,
         b: b,
         a: conAgarre(cuerpo(ba, { hom: [0, 1] }), Fa, o.poloA || [0.6, -0.6, -0.2]),
@@ -855,7 +866,9 @@
       var Q = [36, 22, 12], polo = [0.7, -1.3, -0.3], ZD = 56;
       var cuerpo = function (x, extra) { return adelante(x, 44, ZD, sobre({ m: PRONO }, extra || {})); };
       var b = enTorax(cuerpo(36), Q, polo), F = resolver(b).i.agarre;
-      var ga = alAsa(function (x) { return cuerpo(x); }, F, BRAZO - 1.2, 0, 36);
+      /* (20-12-2026, nota 145) «estire los codos para alejar el cuerpo de las manos»: el hombro queda a un brazo estirado de las asas
+         (BRAZO - 0,4: el codo, a 13,4° en la postura y a 14° en marcha). Con BRAZO - 1,2 quedaba doblado 23°. Los tirones no cambian */
+      var ga = alAsa(function (x) { return cuerpo(x); }, F, BRAZO - 0.4, 0, 36);
       /* antes de inclinarse: de pie, con los pies juntos y las asas junto al pecho; y el paso (el pie izquierdo, en el aire) */
       var s = enTorax(adelante(2, 0, null, { m: PRONO, cab: [0, 0, 0] }), Q, polo);
       var p = enTorax(adelante(14, 20, null, { m: PRONO, pi: { a: [11, 16, 30], polo: [0.1, 0.1, 1] }, ti: { punta: [0, 0.12, 0.99], arriba: [0, 0.99, -0.12] } }), Q, polo);

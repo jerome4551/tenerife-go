@@ -1057,7 +1057,9 @@
           s: estirado(sobre(sentado, { m: NEUTRA }), [38, hs[1] - 100, hs[2] + 24], 'b', 0.4, [1, 0.2, -0.6]),
           /* (los brazos cuelgan por fuera de las piernas, a un palmo del suelo y algo abiertos: ni sentado, ni al inclinarse, ni abajo roza la
              botella el muslo o la espinilla) */
-          a: estirado(sobre(base, { m: NEUTRA }), [34, resolver(base).i.hom[1] - 100, resolver(base).i.hom[2] - 2], 'b', CODO_PAJARO, [1, 0.2, -0.6]),
+          /* (20-12-2026, nota 145) «deje los brazos estirados por debajo de las piernas»: abajo, estirados (0,4, como sentado: el codo, a
+             14°); los codos se doblan un poco al subir (b), que es lo que dice el paso siguiente. Con la holgura de los pájaros quedaba a 27° */
+          a: estirado(sobre(base, { m: NEUTRA }), [34, resolver(base).i.hom[1] - 100, resolver(base).i.hom[2] - 2], 'b', 0.4, [1, 0.2, -0.6]),
           b: enCruz(sobre(base, { hom: [-0.5, -2.5] }), 1.5)
         },
         inicio: 'a', encuadra: ['s'],
@@ -1149,7 +1151,9 @@
         posturas: {
           s: sobre(HOMBROS_B, { b: A_LOS_LADOS_B, m: PALMA_DENTRO }),
           b: conAgarre(P, [h[0] + 9, h[1] + 3, h[2] + 9], [0.55, -1, 0.5]),
-          u: conAgarre(P, [20.5, h[1] + 56.4, h[2] + 3], [1, -0.2, 0.5])
+          /* (20-12-2026, nota 145) «hasta estirar los brazos, sin bloquear los codos»: en la misma línea, a 0,5 cm de estirarse del todo
+             (el codo, a 16°-17°, como en su gemelo con mancuernas). Con el puño a 56,4 del hombro quedaba doblado 34° */
+          u: estirado(P, [20.5, h[1] + 56.4, h[2] + 3], 'b', 0.5, [1, -0.2, 0.5])
         },
         inicio: 'b', encuadra: ['s'],
         rep: [['u', 1.7, 'suave'], ['u', 0.7], ['b', 2.0, 'freno'], ['b', 0.4]],
@@ -1162,7 +1166,9 @@
       var P = sentadoEnParque(true, 0, { m: PRESS }), h = resolver(P).i.hom;
       return {
         vista: [30, 84], rastro: 'manos', esfuerzo: [0], clavos: T2B, material: [bancoParque(true), ['botellas', { alReves: true }]],
-        posturas: { b: conAgarre(P, [h[0] + 13, h[1] + 17, h[2] + 5], [1, -0.75, 0.25]), u: conAgarre(P, [20.5, h[1] + 57.4, h[2] + 4], [1, -0.2, 0.5]) },
+        /* (20-12-2026, nota 145) «hasta estirar los codos»: arriba, en la misma línea, a 0,35 cm de estirarse del todo (el codo, a 13,5°).
+           Con el puño a 57,4 del hombro quedaba doblado 25° */
+        posturas: { b: conAgarre(P, [h[0] + 13, h[1] + 17, h[2] + 5], [1, -0.75, 0.25]), u: estirado(P, [20.5, h[1] + 57.4, h[2] + 4], 'b', 0.35, [1, -0.2, 0.5]) },
         inicio: 'b',
         rep: [['u', 1.3, 'empuje'], ['u', 0.3], ['b', 2.0, 'freno'], ['b', 0.4]],
         pasos: ['b', 'rep', { rep: 1.6 }]

@@ -1903,7 +1903,9 @@
        después corre el mismo tramo con los brazos libres. Los suelta a los 6,7 s */
     COREO['carrera-brazos-al-frente'] = (function () {
       var T2_ = 6.7, W = carreraEnDosTramos(T2_, 13.1);
-      var alFrente = function (sg) { return { a: [sg * 2.4, HY - 1, 46.8], polo: [sg, -0.4, -0.1] }; };
+      /* (20-12-2026, nota 145) «los brazos estirados al frente»: la muñeca, a un brazo estirado del hombro (L_BRAZO: el codo, a 13,5°); a
+         46,8 por delante quedaba doblado 26° */
+      var alFrente = function (sg) { return { a: [sg * 2.4, HY - 1, Math.sqrt(L_BRAZO * L_BRAZO - (D.hombroX - 2.4) * (D.hombroX - 2.4) - 1)], polo: [sg, -0.4, -0.1] }; };
       var juntas = function (Bt, sg) { return { tipo: 'plana', palma: aplicar(Bt, [-sg, 0, 0]) }; };
       brazosPuestos(W, W.peso, alFrente, juntas);
       var u0 = recogidaBajoLaCadera({}), Bt = resolver(u0).Bt;

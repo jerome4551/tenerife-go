@@ -149,7 +149,9 @@
       };
     }
     COREO['press-inclinado-barra'] = pressBarra(45, { sop: [11, 44, -19], arriba: [11, 48.5, 9], abajo: [11, -1.3, 14], soporte: { z: -26.5, alto: 137, ancho: 52 }, vista: [28, 72], picado: 14 });
-    COREO['press-declinado-barra'] = pressBarra(-15, { sop: [11, 45.5, -18], arriba: [11, 48.5, 4], abajo: [11, 11.3, 13.4], codo: [0.5, -1, 0.3], soporte: { z: -45.5, alto: 96.5, ancho: 52 }, vista: [[150, 30], [105, 16]], base: PIES_ARRIBA });
+    /* (20-12-2026, nota 145) declinado, arriba: «con los brazos estirados». La barra, a 48,9 por encima del hombro: en marcha el codo
+       queda a 15°, como en el press de banca y en el inclinado (15°); a 48,5 quedaba a 21° (24° en la postura) */
+    COREO['press-declinado-barra'] = pressBarra(-15, { sop: [11, 45.5, -18], arriba: [11, 48.9, 4], abajo: [11, 11.3, 13.4], codo: [0.5, -1, 0.3], soporte: { z: -45.5, alto: 96.5, ancho: 52 }, vista: [[150, 30], [105, 16]], base: PIES_ARRIBA });
 
     /* ── las aperturas con mancuernas: los brazos, por ángulos respecto al tronco, así valen en cualquier banco ──
        arriba, verticales sobre el pecho (e = 90 + la inclinación del banco); abiertos, en cruz. El codo, un poco doblado y sin cambiar */
