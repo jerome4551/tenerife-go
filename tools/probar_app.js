@@ -73,6 +73,22 @@ const IDIOMAS = ((fs.readFileSync(path.join(RAIZ, 'index.html'), 'utf8').match(/
   .split(',').map(x => x.trim().replace(/['"]/g, '')).filter(Boolean);
 
 let mal = 0;
+/* (21-12-2026) la red de nadie. Las teselas del mapa de calles (su servidor, el de index.html) se responden aqui con
+   un PNG de un pixel; el tiempo (Open-Meteo) y Supabase (los anuncios y los recuerdos que la app lee) se cortan; y lo
+   demas que no sea el servidor de la prueba se corta tambien y se apunta. Antes la app pedia todo eso de verdad, con
+   el navegador sin proxy: en la auditoria del 20-12 (tramo 10) una carga no llego a «networkidle» en 30 s y la prueba
+   no llego a mirar nada; con una sola tesela de OpenStreetMap que tarde 35 s sale el mismo corte. Al final, dos
+   controles: que las teselas se han respondido aqui (si no, la ruta no casa y esto no mira lo que dice) y que nada ha
+   salido a la red. */
+const PNG = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==', 'base64');
+const TESELAS = (() => {
+  const m = fs.readFileSync(path.join(RAIZ, 'index.html'), 'utf8').match(/streets: L\.tileLayer\('https:\/\/([^/']+)\//);
+  return m ? new RegExp('^https://' + m[1].replace(/[.*+?^$()|[\]\\]/g, '\\$&').replace('{s}', '[a-z0-9-]+') + '/') : null;
+})();
+if (!TESELAS) { console.log('no se encontro en index.html el servidor de las teselas de las calles (layers.streets)'); process.exit(1); }
+let teselas = 0;
+const aFuera = [];
+
 const ok = (c, que, detalle) => {
   if (!c) mal++;
   console.log((c ? '  OK   ' : '  MAL  ') + que + (!c && detalle !== undefined ? '\n         ' + String(detalle).slice(0, 300) : ''));
@@ -86,6 +102,10 @@ async function pagina(ctx, puerto, extra, idioma) {
   /* lo que el paquete no tiene: un 404 del servidor de app/www/ es un fichero que falta */
   const faltan = []; p.on('response', r => { if (r.status() === 404 && r.url().startsWith('http://127.0.0.1:' + puerto + '/')) faltan.push(r.url().slice(('http://127.0.0.1:' + puerto + '/').length)); });
   await p.addInitScript(() => { try { localStorage.setItem('tenerife.tour.seen', '99'); localStorage.setItem('tgo_consent', JSON.stringify({ v: 'denied', t: Date.now() })); } catch (e) {} });
+  await p.route(u => u.hostname !== '127.0.0.1', r => { aFuera.push(r.request().url()); return r.abort('internetdisconnected'); });
+  await p.route(TESELAS, r => { teselas++; return r.fulfill({ status: 200, contentType: 'image/png', body: PNG }); });
+  await p.route(u => /(^|\.)open-meteo\.com$/.test(u.hostname), r => r.abort('internetdisconnected'));
+  await p.route(u => /\.supabase\.co$/.test(u.hostname), r => r.abort('internetdisconnected'));
   await p.route('**/router.project-osrm.org/**', r => r.abort());
   await p.route('**/nominatim.openstreetmap.org/**', r => r.abort());
   if (extra) await extra(p);
@@ -328,6 +348,9 @@ async function pagina(ctx, puerto, extra, idioma) {
     ok(limpio(gw2) && google.length === 0, 'en la web, con «aceptado» guardado de antes y sus cookies: nada hacia Google, y se borran al abrir', JSON.stringify([gw2, google]));
     await w2.pg.close();
     await ctx2.close();
+    console.log('=== la red de nadie ===');
+    ok(teselas > 0, 'las teselas del mapa de calles se responden aqui (' + teselas + '): la ruta casa con el servidor de index.html');
+    ok(aFuera.length === 0, 'nada ha salido a la red: ni la web viva, ni OpenStreetMap, ni Open-Meteo, ni Supabase, ni ningun otro sitio', aFuera.slice(0, 5).join(' | '));
   } finally {
     await browser.close();
     srv.kill();
