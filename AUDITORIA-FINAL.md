@@ -15710,6 +15710,72 @@ satélites, INVOLCAN y terremotos): los cuatro commits con el mismo patch-id, y 
 auditado. Los controles que leen esos ficheros y los de la app (`tras_rebase.sh`), en verde, `probar_app.js` y el
 cielo entero (334 de 334) incluidos.
 
+## Nota 147: el Cielo, ocho fallos de la web arreglados en su causa (21 de diciembre)
+
+**De dónde sale.** Jerome, probando la web publicada el 20 de diciembre: a las 13:07, el eclipse que se exporta antes
+de verse, el mapa que se pausa y el buscador que pierde objetos por un espacio; a las 14:06, con el informe V2, el
+foco del teclado («Solo las que son nuevas. También no quiero parche temporal. Quiero solución reales!»); a las 14:18,
+«Llévame», que abandona la noche planificada sin avisar, y «+ 1 mes», que se salta febrero; a las 16:42, un paso del
+Hubble que se abre en la carta con dos fechas, y la copia guardada que no sale con un 503 del servidor. Llegó en
+`cielo-nota-147-2026-12-20.zip`, con sus tres parches, los ficheros como quedan, guiones de reserva, lo medido antes y
+después, y capturas. Jérôme, el 21: «Si arréglalo y si salen verde súbelos».
+
+**Lo que entra**, un commit por apartado (los tres parches de la nota, con `git am`; solo se han cambiado sus
+mensajes, para que quepan en 120 bytes por línea):
+
+- **El cielo** (`modulos/cielo.js`, `tools/auditar_cielo.js`, `tools/auditar_registro.js`, `README.md`). El eclipse de
+Luna que corta el horizonte: el `.ics` del 31-12-2028 empezaba a las 15:07 y en Izaña la Luna sale a las 18:20; ahora
+se exporta lo que se ve desde Izaña (`lunaEntre`, con `SearchRiseSet` del motor), la ficha lo dice primero y el
+horario global va aparte, con su rótulo. La carta con «▶» se paraba al cambiar las etiquetas, el rumbo, la vista o el
+idioma: rehacerla (`soltarMapa`) ya no es pararla (`pararMapa`). «M 42» y «NGC1976» no encontraban nada y «C 14» daba
+otro objeto: una designación se busca entre las designaciones, con espacio, con guion o sin nada (`casaBusqueda`). El
+foco del teclado se perdía en los 84 controles que rehacen el panel: lo que rehace o esconde un control pasa por
+`conFoco()`, que lo devuelve al mismo control, con su aro. «Llévame» abría el cielo de ahora con otra noche elegida,
+sin decirlo: el botón dice «Llévame · en directo», la guía lo explica y la vista ofrece el mapa de lo que se miraba.
+«+ 1 mes» eran 30 días: son meses del calendario y «− 1 mes» los deshace (`pasarMes`). El selector de la carta dice la
+noche que se ve en la carta (`nocheCarta`). Y la misma causa en otros sitios: la hoja del sistema solar y la ✕ del
+objetivo, rehechas en cada cuadro, no respondían a un clic, y «Lo próximo en el calendario» quitaba una lluvia en
+cuanto pasaba su máximo. Nueve textos nuevos, en los once idiomas. La parte 18 de `tools/auditar_cielo.js` activa con
+Intro cada control de las cinco pestañas.
+
+- **La copia guardada con el servidor caído** (`sw.js`, `tools/auditar_sw.js`, `README.md`). Con un 503, la app ya
+instalada abría en blanco con su copia al lado: `sw.js` solo tiraba de la copia si la red fallaba o tardaba 3 s.
+Ahora, con copia, un fallo pasajero del servidor (un 5xx, un 429 o un 408; `falloPasajero`) da la copia, enseguida y
+sin pisarla; la vez siguiente, lo nuevo. Un 404, un 403 o una redirección, como antes. Sin copia, la respuesta del
+servidor. Al cambiar `sw.js`, los móviles que ya tienen la app la instalan otra vez y vuelven a bajar el precache; el
+nombre de la caché no cambia.
+
+- **Las cifras de los idiomas** (`AUDITORIA-FINAL.md`): 61 tablas y 4.053 filas, y 6.546 dentro y fuera del fuente,
+las de `tools/barrido_idiomas.js`.
+
+**Decidido en la nota (Jerome puede cambiarlo).** «Llévame» sigue en las otras noches, en segundo lugar y dicho;
+también avisa esta misma noche, mirada por la tarde. Los meses vuelven al día de partida (31 de enero → 28 de febrero
+→ 31 de marzo), y «▶» sigue a 30 días por segundo. Un 404 no saca la copia: dice que ese fichero ya no está.
+
+**Puesto y comprobado aquí.** Las 127 huellas del zip, bien; los tres parches entran con `git am` en el `main` del 21
+(`7b398fa`); los seis ficheros que tocan, idénticos byte a byte a los de la nota (`repo/`), y las cinco huellas que da
+la nota, iguales. Las nueve filas nuevas, leídas en los once idiomas: con el trato de usted donde va, y lo que citan
+entre comillas («Ver en el mapa del cielo», «Llévame») es el rótulo de esos botones en cada idioma. El cambio de
+`sw.js`, leído: `falloPasajero` solo actúa con copia guardada (sin copia sale antes, como siempre), y una respuesta
+opaca no cuenta como fallo. `tools/auditar_sw.js`, 153 de 153; `tools/auditar_cielo.js --solo=18`, en verde;
+`tools/auditar_registro.js`, en verde; y `tools/barrido_idiomas.js`, 6.546, lo mismo que dice este fichero.
+
+**La auditoría entera** (`tools/auditar.sh`, por tramos), sobre los tres commits encima del `main` de las 06:30 UTC
+del 21 (`7b398fa`), de las 08:44 a las 13:22 UTC del 21: los doce tramos y la app de las tiendas, en verde; ninguno en
+rojo; y el árbol, sin cambios al acabar. Dentro, `auditar_sw.js`, 153 de 153 (tramo 1); `probar_app.js`, con la red de
+nadie, en verde (tramo 10); y `auditar_cielo.js`, 377 controles en verde, la parte 18 incluida (tramo 11).
+
+Después, rebasada sobre `main` (`0034b78`, que solo trae los ficheros de los robots: alertas, avisos de AEMET,
+INVOLCAN, terremotos, satélites, y los horarios y recorridos de TITSA, con los de la 012, la 275 y la 380 rehechos
+por el robot, y las cifras que el README y este documento dan de ellos): los cuatro commits con el mismo patch-id, y
+fuera de esos ficheros el árbol es el auditado. Los controles que leen esos ficheros y los de la app
+(`tras_rebase.sh`), en verde, con el cielo entero: 377 de 377; y, por los recorridos rehechos, los de la red de
+guaguas: `verificar_red.js`, `cifras_red.js --comprobar`, `auditar_readme.js`, `probar_guaguas.js` (93 de 93) y
+`probar_ab.js` (40 de 40).
+
+**Lo que no se ha probado, dicho en la nota.** En un iPhone o un Android de verdad, en Safari o Firefox, con un lector
+de pantalla; importar el `.ics` en el calendario de Apple o de Google; y el 503 de verdad en producción.
+
 ## La política de privacidad · lo que decía y lo que la app hace
 
 Decía dos cosas que no eran ciertas, en los diez idiomas:
