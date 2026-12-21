@@ -88,6 +88,10 @@
  *     tenis de mesa» y «Baile y Zumba» en «Su deporte», el grupo «Deportes de equipo» del desplegable y sus cuatro
  *     entradas en la hoja del movimiento: en los 11 idiomas (sin navegador) y en la pantalla, en cuatro idiomas y a
  *     320 px (47).
+ *   - y, desde el 20 de diciembre de 2026 (nota 146), los cinco fallos que salieron probando la web publicada y sus
+ *     hermanos: el estiramiento que contaba como fuerza (y lo anotado antes de su marca), los kilómetros y el desnivel
+ *     que volvían al vaciarlos, la ficha de la silla que decía «Fuera», lo que no vale en los campos de número de la
+ *     ficha y las dos confirmaciones de borrado que seguían abiertas (48).
  * Sin red de fuera, sin service worker, a 390 x 844.
  */
 const { chromium } = require(process.env.TGO_PLAYWRIGHT || '/opt/node22/lib/node_modules/playwright');
@@ -3831,20 +3835,26 @@ async function ejemplo(pg, mas) {
     /* (nota 129, 12-12-2026) y una más: «sentarse-levantarse-pie-adelantado» lleva la silla en su material, y no el banco (su paso 1
        dice «Siéntese en una silla firme apoyada contra la pared» y su vídeo enseña una silla desde la nota 84; Jerome: «Cámbialo a
        silla»): las tres huellas son las de después de ese cambio. Antes eran 571c00e1…413a, 1e019100…0086 y 7fc9f990…62ff */
-    const H533 = '8dbc533d6af2326427380ae881a308f07f2091d9453650515a922904214e5002';
+    /* (nota 146, 20-12-2026) y otra: esa misma ficha, «sentarse-levantarse-pie-adelantado», es de casa (e: ["casa"]) y ya no de
+       «Fuera»: con la silla en su material salía bien en «En casa», y su ficha y su vídeo decían «Fuera» (las otras 50 fichas que
+       piden silla ya eran de casa). Sale también de la sesión «fuera-3-e» de las rutinas, donde era una alternativa. Las tres
+       huellas son las de después de ese cambio. Antes eran 8dbc533d…5002, 8bef62bb…2b8a y 44b85c65…e4a7 */
+    const H533 = 'a6bf309f42e44be4ad17ff7620c3ed12874c21da35263b27f735449e657f8ef2';
     /* (nota 37) y la de las 950 publicadas el 13-11-2026 con el bloque 35: la 951, la búlgara en una silla, va detrás */
-    const H950 = '8bef62bb6c6931f89464dcbfafe443c994fa5709d2407c5f4cfc8bc544bf2b8a';
+    const H950 = '6bc34afd8ffb80b0e19f55b285209ac31d7d2a5ac4566d7df540182188a415fc';
     /* (nota 43) y la de las 951 de la nota 37: detrás van 7 de las 13 fichas del bloque 35 que se quedaron fuera, ya comprobadas */
-    const H951 = '44b85c65eb49860249bbbc36d6eebf2b1d70273199dc6dc3822b87df78ebe4a7', N43 = ['press-pecho-de-pie-biosaludable', 'remo-inclinado-una-pierna-botellas', 'curl-biceps-biosaludable', 'abdominal-silla-biosaludable', 'abdominal-silla-mantenido-biosaludable', 'cangrejo-bajando-escaleras', 'salto-desde-primer-escalon'];
+    const H951 = '4229e234cc8cb592ccddb4cee4e675c3fb8f0cab258cb4ffa8367c8715a78fbd', N43 = ['press-pecho-de-pie-biosaludable', 'remo-inclinado-una-pierna-botellas', 'curl-biceps-biosaludable', 'abdominal-silla-biosaludable', 'abdominal-silla-mantenido-biosaludable', 'cangrejo-bajando-escaleras', 'salto-desde-primer-escalon'];
     const ENT = ['gimnasio', 'fuera', 'calistenia', 'casa'], NUEVOS = ['botella', 'silla', 'toalla', 'mochila', 'mesa', 'cubo'];
     prueba('36: 958 fichas: las 533 de antes, iguales y delante (su huella), las 417 del bloque 35 detrás (las 950, con su huella), la búlgara en una silla (nota 37; las 951, con su huella) y 7 de las 13 que se quedaron fuera (nota 43); ningún id repetido',
       D36.length === 958 && crypto.createHash('sha256').update(JSON.stringify(D36.slice(0, 533))).digest('hex') === H533 &&
       crypto.createHash('sha256').update(JSON.stringify(D36.slice(0, 950))).digest('hex') === H950 && D36[950].id === 'sentadilla-bulgara-silla' &&
       crypto.createHash('sha256').update(JSON.stringify(D36.slice(0, 951))).digest('hex') === H951 && JSON.stringify(D36.slice(951).map(x => x.id)) === JSON.stringify(N43) &&
       new Set(D36.map(x => x.id)).size === 958, D36.length + '');
-    prueba('36: cada ficha, con su sitio (gimnasio, fuera, calistenia o casa) y de 1 a 6 fuentes en https; correr o desplazarse, solo en las nuevas',
+    /* (nota 146) de las 533 de antes, una sola es de casa: la de la silla */
+    prueba('36: cada ficha, con su sitio (gimnasio, fuera, calistenia o casa) y de 1 a 6 fuentes en https; correr o desplazarse, solo en las nuevas; de las 533 de antes, de casa solo la de la silla',
       D36.every(x => x.e.length && x.e.every(e => ENT.includes(e)) && x.f.length >= 1 && x.f.length <= 6 && x.f.every(q => /^https:\/\//.test(q[1]))) &&
-      D36.slice(0, 533).every(x => x.p !== 'locomocion' && !x.e.includes('casa')) && D36.some(x => x.p === 'locomocion'), '');
+      D36.slice(0, 533).every(x => x.p !== 'locomocion' && (!x.e.includes('casa') || x.id === 'sentarse-levantarse-pie-adelantado')) &&
+      D36.slice(0, 533).filter(x => x.e.includes('casa')).length === 1 && D36.some(x => x.p === 'locomocion'), '');
     const casa = tiene => x => x.p !== 'locomocion' && x.m.every(m => m === 'ninguno' || m === 'pared' || tiene.includes(m));
     const c36 = await contexto(b), p36 = await c36.newPage(), e36 = []; vigilar(p36, e36);
     await abrirApp(p36); await abrirPerfilCuerpo(p36); await suCuerpo(p36);
@@ -5217,6 +5227,239 @@ async function ejemplo(pg, mas) {
     prueba('47: a 320 px, en alemán y en búlgaro, ni el desplegable ni las cuatro fichas (abiertas) ni la hoja de 20 deportes se salen', !desb.length, desb.join(' | '));
     prueba('47: sin errores de página', e47.length === 0, e47.join(' | '));
     await c47.close();
+  }
+
+  /* ── 48. (nota 146, 20-12-2026) los cinco fallos que salieron probando la web publicada, y sus hermanos: el
+        estiramiento que contaba como fuerza (y lo anotado antes de su marca), los kilómetros y el desnivel que volvían
+        al vaciarlos, la ficha de la silla que decía «Fuera», lo que no vale en los campos de número de la ficha, las
+        dos confirmaciones de borrado que seguían abiertas, y «Deshacer» tras «−», que perdía repeticiones y peso ── */
+  {
+    const fs = require('fs'), path = require('path');
+    const dato = f => JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'datos', 'cuerpo', f), 'utf8'));
+    const D48 = dato('ejercicios.json').ejercicios, R48 = dato('rutinas.json'), P48 = Object.fromEntries(D48.map(x => [x.id, x]));
+    const SILLA = 'sentarse-levantarse-pie-adelantado', EST = 'estiramiento-cuadriceps-de-pie';
+    /* (fallo 3) sin navegador: el catálogo y las rutinas */
+    const sillas = D48.filter(x => x.m.includes('silla'));
+    prueba('48: la ficha de «Sentarse y levantarse con un pie adelantado» es de casa (pide una silla), como todas las que piden silla',
+      JSON.stringify(P48[SILLA].e) === '["casa"]' && JSON.stringify(P48[SILLA].m) === '["silla"]' && sillas.length >= 51 && sillas.every(x => JSON.stringify(x.e) === '["casa"]'),
+      JSON.stringify([P48[SILLA].e, P48[SILLA].m, sillas.length, sillas.filter(x => JSON.stringify(x.e) !== '["casa"]').map(x => x.id)]));
+    const usados = new Set(), sinSitio = [];
+    for (const s of R48.s) for (const e of s.e) for (const id of [e[0]].concat(e[2] || [])) { usados.add(id); if (['gimnasio', 'fuera', 'calistenia'].includes(s.si) && !(P48[id] && P48[id].e.includes(s.si))) sinSitio.push(s.id + ':' + id); }
+    prueba('48: en las rutinas, cada ejercicio y cada alternativa de una sesión de gimnasio, de fuera o de calistenia es de ese sitio (la de la silla ya no es alternativa en «Fuera»), y «x» tiene los ejercicios que se usan, ni uno más',
+      sinSitio.length === 0 && !usados.has(SILLA) && !(SILLA in R48.x) && JSON.stringify([...usados].sort()) === JSON.stringify(Object.keys(R48.x).sort()), JSON.stringify([sinSitio.slice(0, 5), usados.size, Object.keys(R48.x).length]));
+
+    /* en la pantalla */
+    const c48 = await contexto(b), p48 = await c48.newPage(), e48 = []; vigilar(p48, e48);
+    await abrirApp(p48); await abrirPerfilCuerpo(p48); await suCuerpo(p48); await vacio(p48);
+    await p48.click('#tgc-modo-m'); await p48.waitForTimeout(150);
+    const hoy48 = await p48.evaluate(() => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); });
+    const metas = () => p48.evaluate(() => ({ dias: document.getElementById('tgc-st-dias').textContent, grupos: (document.querySelector('#tgc-meta-grupos .tgc-meta-n b') || {}).textContent,
+      rayos: [...document.querySelectorAll('#tgc-cielo .tgc-rayo')].map(r => r.getAttribute('opacity') === '1' ? 1 : 0).join(''), dia: document.getElementById('tgc-dia-txt').textContent,
+      deDia: document.getElementById('tgc-dia-grupos').textContent, pista: !document.getElementById('tgc-pista').hidden, plan: document.getElementById('tgc-plan-resumen').textContent }));
+    const filas = () => p48.evaluate(() => TG_CUERPO.estado().series.map(x => { const y = Object.assign({}, x); delete y.t; return JSON.stringify(y); }));
+    const aviso = () => p48.evaluate(() => document.getElementById('tgc-toast').classList.contains('show') ? document.getElementById('tgc-toast-txt').textContent : '');
+    const visto = id => p48.evaluate(i => { const n = document.getElementById(i); return !!(n && !n.hidden && n.getClientRects().length); }, id);
+    const hojaAbierta = () => p48.evaluate(() => !document.getElementById('tgc-hoja').hidden);
+    const conLista = () => p48.waitForFunction(() => !document.getElementById('tgc-hoja').hidden && document.querySelectorAll('#tgc-ej-lista > li').length > 0, null, { timeout: 15000 });
+    const ficha = async (g, busca, id) => {
+      if (!(await hojaAbierta())) await p48.click('#tgc-grupos button[data-g="' + g + '"]');
+      await conLista();
+      await p48.click('#tgc-ej-ent [data-v="todos"]'); await p48.fill('#tgc-ej-buscar', busca); await p48.waitForTimeout(250);
+      await p48.click('#tgc-ej-lista [data-id="' + id + '"]'); await p48.waitForTimeout(350);
+    };
+    const cerrarHojas = async () => { for (let i = 0; i < 3 && await hojaAbierta(); i++) { await p48.keyboard.press('Escape'); await p48.waitForTimeout(300); } };
+    /* como lo escribe una persona: los campos de número no dejan a fill() poner «1e» */
+    const escribir = async (sel, txt) => { await p48.click(sel); await p48.keyboard.press('Control+A'); await p48.keyboard.press('Delete'); if (txt) await p48.keyboard.type(txt); };
+    const poner = async s => { await p48.evaluate(s => { localStorage.setItem('tenerife.cuerpo', JSON.stringify(s)); TG_CUERPO.abrir(); }, s); await p48.waitForTimeout(250); };
+
+    /* (fallo 1) un estiramiento, anotado desde su ficha, sin nada más */
+    const m0 = await metas();
+    await ficha('cuadriceps', 'estiramiento de cuadriceps de pie', EST);
+    const chipsEst = await p48.evaluate(() => [...document.querySelectorAll('#tgc-ej-chips li')].map(x => x.textContent).join(' · '));
+    await escribir('#tgc-ej-n', '1'); await p48.click('#tgc-ej-guardar'); await p48.waitForTimeout(450);
+    const fEst = await filas(), hEst = await p48.evaluate(() => ({ series: document.getElementById('tgc-h-series').textContent, dias: document.getElementById('tgc-h-dias').textContent,
+      menos: document.getElementById('tgc-menos').disabled, hist: [...document.querySelectorAll('#tgc-hist .tgc-hist-fila .tgc-hist-n')].map(x => x.textContent) }));
+    await cerrarHojas();
+    const m1 = await metas(), sello1 = await p48.evaluate(() => !!TG_CUERPO.estado().sellos.primer);
+    prueba('48: un estiramiento anotado desde su ficha se guarda con su marca (est: 1) y no es fuerza: «Días con fuerza» y «Grupos trabajados» siguen en 0, su grupo sigue con 0 series y 0/7 días, y «−» no tiene nada que quitar',
+      /Estiramiento/.test(chipsEst) && fEst.length === 1 && /"g":"cuadriceps","n":1,"e":"estiramiento-cuadriceps-de-pie","est":1/.test(fEst[0]) && m0.dias === '0' && m1.dias === '0' && m1.grupos === '0' && hEst.series === '0' && hEst.dias === '0/7' && hEst.menos === true,
+      JSON.stringify([chipsEst, fEst, m1.dias, m1.grupos, hEst]));
+    prueba('48: …y se ve: en «Lo último anotado», «Estiramiento: 1 serie» con su nombre; en el día, «Estiramientos» y «Estiramientos: Cuádriceps» (ya no «1 serie»); su rayo, encendido, y el primer paso, sellado',
+      hEst.hist.length === 1 && hEst.hist[0].startsWith('Estiramiento: 1 serie') && /Estiramiento de cuádriceps de pie/.test(hEst.hist[0]) && /: Estiramientos$/.test(m1.dia) && m1.deDia === 'Estiramientos: Cuádriceps' && m0.rayos === '0000000' && m1.rayos === '0000001' && sello1,
+      JSON.stringify([hEst.hist, m1.dia, m1.deDia, m0.rayos, m1.rayos, sello1]));
+    prueba('48: …y solo con un estiramiento, «¿Qué entreno hoy?» dice lo mismo que sin nada anotado, y la pista del primer paso sigue a la vista',
+      m0.plan.length > 10 && m1.plan === m0.plan && m0.pista === true && m1.pista === true, JSON.stringify([m0.plan, m1.plan, m0.pista, m1.pista]));
+    await ficha('pecho', 'flexion de brazos', 'flexion');
+    await escribir('#tgc-ej-n', '2'); await escribir('#tgc-ej-reps', ''); await p48.click('#tgc-ej-guardar'); await p48.waitForTimeout(450); await cerrarHojas();
+    const m2 = await metas();
+    prueba('48: …y la fuerza del mismo día sí cuenta: 1 día con fuerza, 1 grupo trabajado, «2 series · Estiramientos» en el día y «Pecho · Estiramientos: Cuádriceps» debajo',
+      m2.dias === '1' && m2.grupos === '1' && /: 2 series · Estiramientos$/.test(m2.dia) && m2.deDia === 'Pecho · Estiramientos: Cuádriceps', JSON.stringify(m2));
+
+    /* «−» quita fuerza, no estiramientos; y «Deshacer» devuelve la anotación entera */
+    await poner({ v: 1, estRev: 1, series: [{ d: hoy48, g: 'cuadriceps', n: 1, t: 1000, e: 'sentadilla', r: 12, kg: 40 }, { d: hoy48, g: 'cuadriceps', n: 2, t: 2000, e: EST, est: 1 }] });
+    await p48.click('#tgc-grupos button[data-g="cuadriceps"]'); await conLista(); await p48.waitForTimeout(200);
+    const antesMenos = await p48.evaluate(() => ({ series: document.getElementById('tgc-h-series').textContent, menos: document.getElementById('tgc-menos').disabled }));
+    await p48.click('#tgc-menos'); await p48.waitForTimeout(300);
+    const trasMenos = await filas();
+    await p48.click('#tgc-toast-btn'); await p48.waitForTimeout(300);
+    const trasDeshacer = await filas();
+    await cerrarHojas();
+    prueba('48: «−» quita la serie de fuerza y deja el estiramiento (aunque se anotara después), y «Deshacer» la devuelve entera, con sus repeticiones y su peso (antes volvía sin ellos)',
+      antesMenos.series === '1' && antesMenos.menos === false && trasMenos.length === 1 && /"est":1/.test(trasMenos[0]) && trasDeshacer.length === 2 &&
+      trasDeshacer.some(x => /"e":"sentadilla"/.test(x) && /"r":12/.test(x) && /"kg":40/.test(x)) && trasDeshacer.some(x => /"est":1/.test(x)), JSON.stringify([antesMenos, trasMenos, trasDeshacer]));
+
+    /* «Su fuerza»: la flexión con sus repeticiones, y no el estiramiento */
+    await p48.evaluate(s => { localStorage.setItem('tenerife.cuerpo', JSON.stringify(s)); TG_CUERPO.abrir({ modo: 'evolucion' }); },
+      { v: 1, estRev: 1, series: [{ d: hoy48, g: 'cuadriceps', n: 2, t: 1000, e: EST, est: 1, r: 30 }, { d: hoy48, g: 'pecho', n: 3, t: 2000, e: 'flexion', r: 10 }] });
+    await p48.waitForFunction(() => document.querySelectorAll('#tgc-fuerza-lista > li').length > 0, null, { timeout: 15000 }).catch(() => {});
+    await p48.waitForTimeout(300);
+    const fz = await p48.evaluate(() => ({ modo: document.getElementById('tgc-modo-e').getAttribute('aria-pressed'), l: [...document.querySelectorAll('#tgc-fuerza-lista > li')].map(x => x.textContent) }));
+    prueba('48: en «Su fuerza» sale la flexión con sus repeticiones, y no el estiramiento', fz.modo === 'true' && fz.l.length === 1 && /Flexión de brazos/.test(fz.l[0]), JSON.stringify(fz).slice(0, 300));
+    await p48.click('#tgc-modo-m'); await p48.waitForTimeout(250);
+
+    /* (fallo 2) los kilómetros y el desnivel, vaciados */
+    await vacio(p48);
+    const mov48 = () => p48.evaluate(() => ({ km: document.getElementById('tgc-mov-km').value, des: document.getElementById('tgc-mov-des').value, boton: document.getElementById('tgc-mov-guardar-txt').textContent, menos: document.getElementById('tgc-mov-km-menos').disabled }));
+    await p48.click('#tgc-mov-btn'); await p48.waitForTimeout(350);
+    await p48.click('#tgc-mov-tipos .tgc-tipo[data-tipo="caminar"]'); await p48.waitForTimeout(150);
+    await p48.fill('#tgc-mov-min', '10'); await p48.dispatchEvent('#tgc-mov-min', 'change'); await p48.waitForTimeout(80);
+    const k0 = await mov48();
+    await p48.click('#tgc-mov-km'); await p48.fill('#tgc-mov-km', ''); await p48.waitForTimeout(80);
+    const k1 = await mov48();
+    await p48.click('#tgc-mov-min'); await p48.waitForTimeout(150);
+    const k2 = await mov48();
+    await p48.click('#tgc-mov-guardar'); await p48.waitForTimeout(600);
+    const k3 = await p48.evaluate(() => ({ mov: TG_CUERPO.estado().mov.map(x => [x.tipo, x.min, x.km].join()), isla: document.getElementById('tgc-isla-km').textContent }));
+    prueba('48: «Anotar movimiento → Caminar», 10 minutos y los kilómetros vaciados: el botón dice «Anotar 10 min», el campo se queda en 0 (ya no vuelven los 2,5 km) y se guardan 10 minutos sin distancia, que no suman al GR 131',
+      k0.km === '2,5' && k0.boton === 'Anotar 10 min y 2,5 km' && k1.km === '' && k1.boton === 'Anotar 10 min' && k2.km === '0' && k2.boton === 'Anotar 10 min' && k2.menos === true && JSON.stringify(k3.mov) === '["caminar,10,0"]' && k3.isla === '0',
+      JSON.stringify([k0, k1, k2, k3]));
+    await p48.click('#tgc-mov-btn'); await p48.waitForTimeout(350);
+    await p48.click('#tgc-mov-tipos .tgc-tipo[data-tipo="nadar"]'); await p48.waitForTimeout(150);
+    await p48.fill('#tgc-mov-km', '500'); await p48.dispatchEvent('#tgc-mov-km', 'change'); await p48.waitForTimeout(80);
+    const n0 = (await mov48()).km;
+    await p48.click('#tgc-mov-km'); await p48.fill('#tgc-mov-km', ''); await p48.click('#tgc-mov-min'); await p48.waitForTimeout(150);
+    const n1 = (await mov48()).km;
+    await p48.click('#tgc-mov-tipos .tgc-tipo[data-tipo="senderismo"]'); await p48.waitForTimeout(150);
+    await p48.fill('#tgc-mov-des', '300'); await p48.dispatchEvent('#tgc-mov-des', 'change'); await p48.waitForTimeout(80);
+    const d0 = (await mov48()).des;
+    await p48.click('#tgc-mov-des'); await p48.fill('#tgc-mov-des', ''); await p48.click('#tgc-mov-min'); await p48.waitForTimeout(150);
+    const d1 = (await mov48()).des, s0 = (await mov48()).km;
+    await p48.click('#tgc-mov-km'); await p48.fill('#tgc-mov-km', 'abc'); await p48.click('#tgc-mov-min'); await p48.waitForTimeout(150);
+    const s1 = (await mov48()).km;
+    await p48.click('#tgc-mov-guardar'); await p48.waitForTimeout(600);
+    const sen = await p48.evaluate(() => { const x = TG_CUERPO.estado().mov.slice(-1)[0]; return [x.tipo, x.km, 'des' in x].join(); });
+    prueba('48: …lo mismo a nado (500 metros escritos y vaciados: 0) y con el desnivel del senderismo (300 escritos y vaciado: 0, y se guarda sin desnivel; antes volvían los 300); las letras siguen dejando lo de antes',
+      n0 === '500' && n1 === '0' && d0 === '300' && d1 === '0' && s0 !== '0' && s1 === s0 && sen === 'senderismo,' + s0.replace(',', '.') + ',false', JSON.stringify([n0, n1, d0, d1, s0, s1, sen]));
+
+    /* (fallo 4) lo que no vale en los campos de número de la ficha */
+    await vacio(p48);
+    const AV = 'Revise las repeticiones (un número entero de 1 a 200) y el peso en kilos (por ejemplo, 12,5).', reps = {};
+    for (const txt of ['1e', 'e', '', '12']) {
+      await ficha('pecho', 'flexion de brazos', 'flexion');
+      await escribir('#tgc-ej-reps', txt);
+      await p48.click('#tgc-ej-guardar'); await p48.waitForTimeout(450);
+      const f = await filas();
+      reps[txt || 'vacio'] = { n: f.length, aviso: await aviso(), mal: await p48.evaluate(() => document.getElementById('tgc-ej-reps').getAttribute('aria-invalid')), ult: f.slice(-1)[0] || '' };
+      await cerrarHojas();
+    }
+    prueba('48: en la ficha, «1e» o «e» en Repeticiones no guardan nada y lo dicen (antes se guardaban las series sin repeticiones y sin aviso); el campo vacío sigue valiendo y 12 se guarda como 3 × 12',
+      reps['1e'].n === 0 && reps['1e'].aviso === AV && reps['1e'].mal === 'true' && reps.e.n === 0 && reps.e.aviso === AV && reps.e.mal === 'true' &&
+      reps.vacio.n === 1 && !/"r":/.test(reps.vacio.ult) && reps.vacio.mal === null && reps['12'].n === 2 && /"n":3,"e":"flexion","r":12/.test(reps['12'].ult), JSON.stringify(reps));
+    await ficha('pecho', 'flexion de brazos', 'flexion');
+    const nDe = async txt => { await escribir('#tgc-ej-n', txt); await p48.click('#tgc-ej-reps'); await p48.waitForTimeout(150); return p48.evaluate(() => document.getElementById('tgc-ej-n').value); };
+    const nIni = await p48.evaluate(() => document.getElementById('tgc-ej-n').value), nLetras = await nDe('e'), nMixto = await nDe('1e'), nVacio = await nDe(''), nCinco = await nDe('5');
+    await cerrarHojas();
+    prueba('48: …y en «¿Cuántas series?», letras o el campo vacío dejan lo que había (antes saltaba a 1 y se guardaba 1 serie), y un número se toma',
+      nIni === '3' && nLetras === '3' && nMixto === '3' && nVacio === '3' && nCinco === '5', JSON.stringify([nIni, nLetras, nMixto, nVacio, nCinco]));
+
+    /* (fallo 5) las confirmaciones de borrado no sobreviven a un cambio de pestaña ni a cerrar la pantalla */
+    await vacio(p48);
+    await p48.click('#tgc-modo-c'); await p48.waitForTimeout(300);
+    await p48.click('#tgc-com-empezar'); await p48.waitForTimeout(250);
+    await p48.click('#tgc-com-dia button[data-d="1"]:not([disabled])'); await p48.waitForTimeout(200);
+    const com0 = await p48.evaluate(() => JSON.stringify(TG_CUERPO.estado().comida.d)), vueltas = [];
+    for (const l of ['m', 'a', 'e', 'p']) {
+      await p48.click('#tgc-com-borrar'); await p48.waitForTimeout(150);
+      const pedida = await visto('tgc-com-borrar-si');
+      await p48.click('#tgc-modo-' + l); await p48.waitForTimeout(300);
+      const llego = await p48.evaluate(l => document.getElementById('tgc-modo-' + l).getAttribute('aria-pressed') === 'true', l);
+      await p48.click('#tgc-modo-c'); await p48.waitForTimeout(300);
+      vueltas.push(l + (pedida && llego ? '' : '?') + ((await visto('tgc-com-borrar-si')) ? ':sigue' : '') + ((await visto('tgc-com-borrar')) ? '' : ':sin botón'));
+    }
+    await p48.click('#tgc-com-borrar'); await p48.waitForTimeout(150);
+    await p48.click('#tgc-back'); await p48.waitForFunction(() => !TG_CUERPO.abierto(), null, { timeout: 8000 }); await p48.waitForTimeout(250);
+    await suCuerpo(p48); await p48.click('#tgc-modo-c'); await p48.waitForTimeout(300);
+    const comCerrar = await visto('tgc-com-borrar-si'), com1 = await p48.evaluate(() => JSON.stringify(TG_CUERPO.estado().comida.d));
+    prueba('48: en «Comida», la confirmación de «Borrar lo anotado» se cancela al salir a otra pestaña (las cuatro) y al cerrar la pantalla: al volver hay que pedirla otra vez, y las raciones siguen',
+      vueltas.join() === 'm,a,e,p' && comCerrar === false && com0 === com1 && com0.length > 2, JSON.stringify([vueltas, comCerrar, com0, com1]));
+    await p48.click('#tgc-com-borrar'); await p48.waitForTimeout(150); await p48.click('#tgc-com-borrar-si'); await p48.waitForTimeout(300);
+    prueba('48: …y pedida y confirmada, borra lo anotado', (await p48.evaluate(() => JSON.stringify(TG_CUERPO.estado().comida.d))) === '{}' && !(await visto('tgc-com-borrar-si')), '');
+    await p48.click('#tgc-modo-m'); await p48.waitForTimeout(300);
+    await poner({ v: 1, estRev: 1, series: [{ d: hoy48, g: 'pecho', n: 2, t: 5 }] });
+    const pedirBorrar = async () => { await p48.evaluate(() => document.getElementById('tgc-borrar').scrollIntoView({ block: 'center' })); await p48.click('#tgc-borrar'); await p48.waitForTimeout(150); };
+    await pedirBorrar(); const b0 = await visto('tgc-borrar-si');
+    await p48.click('#tgc-modo-e'); await p48.waitForTimeout(300); const b1 = await visto('tgc-borrar-si'), b1b = await visto('tgc-borrar');
+    await p48.click('#tgc-modo-m'); await p48.waitForTimeout(300);
+    await pedirBorrar();
+    await p48.click('#tgc-back'); await p48.waitForFunction(() => !TG_CUERPO.abierto(), null, { timeout: 8000 }); await p48.waitForTimeout(250);
+    await suCuerpo(p48);
+    const b2 = await visto('tgc-borrar-si'), b2n = await p48.evaluate(() => TG_CUERPO.estado().series.length);
+    await pedirBorrar(); await p48.click('#tgc-borrar-si'); await p48.waitForTimeout(300);
+    const b3 = await p48.evaluate(() => TG_CUERPO.estado().series.length);
+    prueba('48: …y la de «Borrar los datos», al pie: también se cancela al cambiar de pestaña y al cerrar la pantalla (los datos siguen); pedida y confirmada, borra',
+      b0 === true && b1 === false && b1b === true && b2 === false && b2n === 1 && b3 === 0, JSON.stringify([b0, b1, b1b, b2, b2n, b3]));
+
+    /* (fallo 3) en la app: la ficha de la silla, su lista y su vídeo */
+    await poner({ v: 1, series: [], material: ['silla'], matRev: 1 });
+    await p48.click('#tgc-grupos button[data-g="cuadriceps"]'); await conLista();
+    const ids48 = () => p48.evaluate(() => [...document.querySelectorAll('#tgc-ej-lista .tgc-ej-fila')].map(x => x.dataset.id));
+    await p48.fill('#tgc-ej-buscar', ''); await p48.click('#tgc-ej-ent [data-v="fuera"]'); await p48.waitForTimeout(250);
+    const enFuera = (await ids48()).includes(SILLA);
+    await p48.click('#tgc-ej-ent [data-v="casa"]'); await p48.waitForTimeout(250);
+    const enCasa = (await ids48()).includes(SILLA);
+    await p48.click('#tgc-ej-lista [data-id="' + SILLA + '"]'); await p48.waitForTimeout(400);
+    const chipsSilla = await p48.evaluate(() => [...document.querySelectorAll('#tgc-ej-chips li')].map(x => x.textContent).join(' · '));
+    await p48.waitForFunction(() => document.querySelectorAll('#tgc-ej-video .tgv-etiquetas span').length > 0, null, { timeout: 20000 }).catch(() => {});
+    const etqVideo = await p48.evaluate(() => [...document.querySelectorAll('#tgc-ej-video .tgv-etiquetas span')].map(x => x.textContent).join(' · '));
+    await p48.keyboard.press('Escape'); await p48.waitForTimeout(350);
+    await p48.click('#tgc-ej-ent [data-v="todos"]'); await cerrarHojas();
+    prueba('48: en la app, «Sentarse y levantarse con un pie adelantado» sale en «En casa» (con la silla marcada) y no en «Fuera», y su ficha y su vídeo dicen «En casa · Intermedio · Silla»',
+      enCasa && !enFuera && chipsSilla === 'En casa · Intermedio · Silla' && etqVideo === 'En casa · Intermedio · Silla', JSON.stringify([enCasa, enFuera, chipsSilla, etqVideo]));
+    prueba('48: sin errores de página', e48.length === 0, e48.join(' | '));
+    await c48.close();
+
+    /* (fallo 1) lo anotado ANTES de la marca: se repasa una vez con el catálogo, en cuanto la pantalla se abre */
+    const c48b = await contexto(b), p48b = await c48b.newPage(), e48b = [], pedidos = []; vigilar(p48b, e48b);
+    let cortar48 = true;
+    p48b.on('request', r => { if (/\/datos\/cuerpo\/ejercicios\.json/.test(r.url())) pedidos.push(r.url()); });
+    await p48b.route('**/datos/cuerpo/ejercicios.json', r => cortar48 ? r.abort() : r.continue());
+    await abrirApp(p48b); await abrirPerfilCuerpo(p48b); await suCuerpo(p48b);
+    const mira = () => p48b.evaluate(() => { const s = TG_CUERPO.estado(), g = JSON.parse(localStorage.getItem('tenerife.cuerpo') || '{}'); return { rev: s.estRev, marcadas: s.series.filter(x => x.est).map(x => x.e).join(),
+      guardado: [g.estRev === 1 ? 1 : 0, (g.series || []).filter(x => x.est).map(x => x.e).join()].join('|'), dias: document.getElementById('tgc-st-dias').textContent,
+      grupos: (document.querySelector('#tgc-meta-grupos .tgc-meta-n b') || {}).textContent, dia: document.getElementById('tgc-dia-txt').textContent }; });
+    const viejo = { v: 1, series: [{ d: hoy48, g: 'cuadriceps', n: 2, t: 1000, e: EST }, { d: hoy48, g: 'pecho', n: 3, t: 2000, e: 'flexion', r: 10 }, { d: hoy48, g: 'dorsal', n: 1, t: 3000 }] };
+    await p48b.evaluate(s => { localStorage.setItem('tenerife.cuerpo', JSON.stringify(s)); TG_CUERPO.abrir(); }, viejo); await p48b.waitForTimeout(900);
+    const sinRed = await mira(), ped1 = pedidos.length;
+    cortar48 = false;
+    await p48b.evaluate(() => TG_CUERPO.abrir());
+    await p48b.waitForFunction(() => TG_CUERPO.estado().estRev === 1, null, { timeout: 15000 }).catch(() => {});
+    await p48b.waitForTimeout(300);
+    const conRed = await mira(), ped2 = pedidos.length;
+    await p48b.evaluate(() => TG_CUERPO.abrir()); await p48b.waitForTimeout(500);
+    const ped3 = pedidos.length;
+    prueba('48: lo anotado antes de la marca: sin red no se toca nada (y sin errores); con red se repasa con el catálogo, el estiramiento queda marcado y guardado, y la semana, bien (1 día con fuerza, 2 grupos, «4 series · Estiramientos»); y no se vuelve a pedir',
+      sinRed.rev === 0 && sinRed.marcadas === '' && sinRed.grupos === '3' && ped1 === 1 && conRed.rev === 1 && conRed.marcadas === EST && conRed.guardado === '1|' + EST && conRed.dias === '1' && conRed.grupos === '2' &&
+      /: 4 series · Estiramientos$/.test(conRed.dia) && ped2 === 2 && ped3 === 2, JSON.stringify([sinRed, ped1, conRed, ped2, ped3]));
+    await p48b.evaluate(s => { localStorage.setItem('tenerife.cuerpo', JSON.stringify(s)); TG_CUERPO.abrir(); }, { v: 1, series: [{ d: hoy48, g: 'dorsal', n: 1, t: 3000 }] }); await p48b.waitForTimeout(600);
+    const sinFicha = await mira();
+    prueba('48: …sin anotaciones de ficha, el repaso ni pide el catálogo ni lo da por hecho en lo guardado', pedidos.length === 2 && sinFicha.guardado === '0|', JSON.stringify([pedidos.length, sinFicha]));
+    await p48b.evaluate(s => { localStorage.setItem('tenerife.cuerpo', JSON.stringify(s)); TG_CUERPO.abrir(); },
+      { v: 1, estRev: 1, series: [{ d: hoy48, g: 'dorsal', n: 1, t: 1, est: 1 }, { d: hoy48, g: 'pecho', n: 1, t: 2, e: 'flexion', est: true }, { d: hoy48, g: 'core', n: 1, t: 3, e: 'plancha', est: 1 }] });
+    await p48b.waitForTimeout(300);
+    const marcas = await p48b.evaluate(() => TG_CUERPO.estado().series.map(x => x.est || 0).join());
+    prueba('48: …y al leer lo guardado, la marca solo vale con su ejercicio y con el valor 1', marcas === '0,0,1', marcas);
+    prueba('48: sin errores de página (lo anotado antes)', e48b.length === 0, e48b.join(' | '));
+    await c48b.close();
   }
 
   prueba('ningún error en toda la prueba', errores.length === 0, errores.join(' | '));

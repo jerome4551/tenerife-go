@@ -2011,7 +2011,7 @@
   function edadMax() { var a = anioNacimiento(); return a === null ? null : new Date().getFullYear() - a; }
 
   /* ── lo guardado: tenerife.cuerpo, solo en el dispositivo, validado campo a campo al leerlo ──
-     { v: 1, aspecto: {…}, series: [{ d: 'AAAA-MM-DD', g: grupo, n: 1-30, t: instante, e: ejercicio }], deporte: id,
+     { v: 1, aspecto: {…}, series: [{ d: 'AAAA-MM-DD', g: grupo, n: 1-30, t: instante, e: ejercicio, est: 1 }], deporte: id,
        mov: [{ d: 'AAAA-MM-DD', tipo: uno de MOV, min: 1-600, int: 'm' | 'v', km: 0-tope del deporte (los que piden
                distancia; a nado se escribe en metros), al metro, des: 1-4000 (m; a pie, monte y carrera), t: instante }],
        gr: ['bici', si la persona elige contarla para el GR 131],
@@ -2376,7 +2376,7 @@
      matRev: 0 mientras la persona no ha revisado la lista (las cuatro van marcadas y la lista sale abierta); 1 en cuanto
      marca o quita algo, o la cierra: desde entonces vale lo que deje marcado, también si quita alguna de las cuatro */
   var MAT_ENTRADA = ['botella', 'silla', 'toalla', 'mesa'].filter(function (m) { return MAT_CASA.indexOf(m) >= 0; });
-  function vacio() { return { v: 1, aspecto: F.normaliza(null), series: [], mov: [], gr: [], deporte: '', comida: comVacio(), sellos: {}, comp: { pie: COMP_PIE[0], bici: COMP_BICI[0] }, senderos: {}, sitio: '', material: MAT_ENTRADA.slice(), matRev: 0, nivel: 0 }; }
+  function vacio() { return { v: 1, aspecto: F.normaliza(null), series: [], mov: [], gr: [], deporte: '', comida: comVacio(), sellos: {}, comp: { pie: COMP_PIE[0], bici: COMP_BICI[0] }, senderos: {}, sitio: '', material: MAT_ENTRADA.slice(), matRev: 0, nivel: 0, estRev: 0 }; }
   function valida(s) {
     var r = vacio();
     if (!s || typeof s !== 'object') return r;
@@ -2393,6 +2393,9 @@
            solo en lo anotado desde la ficha de un ejercicio */
         if (y.e && typeof x.r === 'number' && Math.floor(x.r) === x.r && x.r >= 1 && x.r <= MAX_REPS) y.r = x.r;
         if (y.e && typeof x.kg === 'number' && isFinite(x.kg) && x.kg > 0 && x.kg <= MAX_KG && kg2(x.kg) > 0) y.kg = kg2(x.kg);
+        /* (nota 146, 20-12-2026) est: 1, la anotación de un ESTIRAMIENTO desde su ficha (solo ese valor, y solo con
+           su ejercicio): se enseña en «Lo último anotado» y en el día, y no cuenta como fuerza */
+        if (y.e && x.est === 1) y.est = 1;
         return y;
       }).slice(-MAX_ENTRADAS);
     }
@@ -2423,6 +2426,9 @@
        nota 37), las cuatro de entrada, además de lo que ya tuviera marcado */
     if (s.matRev === 1) r.matRev = 1;
     else MAT_ENTRADA.forEach(function (m) { if (r.material.indexOf(m) < 0) r.material.push(m); });
+    /* (nota 146) estRev 1 (solo ese valor): lo anotado antes de la marca de los estiramientos ya se repasó con el
+       catálogo (repasarEstiramientos) */
+    if (s.estRev === 1) r.estRev = 1;
     /* (nota 34) el nivel de las rutinas: 1 a 3, o 4 («A tope») */
     if ([1, 2, 3, 4].indexOf(s.nivel) >= 0) r.nivel = s.nivel;
     /* el diario de comidas (parte 5): comValida() lo comprueba campo a campo */
@@ -2488,6 +2494,9 @@
     GRUPOS.forEach(function (g) { r.series[g] = 0; r.dias[g] = {}; r.ultima[g] = null; });
     st.series.forEach(function (x) {
       if (x.d > h) return;
+      /* (nota 146, 20-12-2026) un estiramiento no es fuerza: su día es un día activo (su rayo), y nada más: ni series
+         del grupo, ni día con fuerza, ni grupo trabajado, ni «última vez» (la que decide qué grupo descansa) */
+      if (x.est) { if (x.d >= desde) activos[x.d] = 1; return; }
       if (!r.ultima[x.g] || x.d > r.ultima[x.g]) r.ultima[x.g] = x.d;
       if (x.d >= desde) { r.series[x.g] += x.n; r.dias[x.g][x.d] = 1; todos[x.d] = 1; activos[x.d] = 1; r.total += x.n; }
     });
@@ -2573,6 +2582,32 @@
     return { porId: porId, lista: lista };
   }
   function pedirJSON(f) { return fetch(BASE_DATOS + f).then(function (r) { if (!r.ok) throw new Error(f); return r.json(); }); }
+  /* (nota 146, 20-12-2026) lo anotado ANTES de que los estiramientos llevaran su marca (est: 1). De qué tipo es cada
+     ejercicio lo dice el catálogo: se repasa UNA vez (estRev: 1 en lo guardado), en cuanto el catálogo está. Si al
+     abrir la pantalla hay anotaciones de ficha sin repasar, se pide solo para esto (sin tocar EJ ni el aviso de
+     error de las listas); sin red, queda para la próxima vez. Sin anotaciones de ficha no se pide ni se guarda nada */
+  var estPidiendo = false;
+  function porRepasar() { return st.series.some(function (x) { return x.e && !x.est; }); }
+  function marcarEstiramientos(lista) {
+    var tipo = Object.create(null), tocadas = [], habia = porRepasar(), antes = st.estRev;
+    lista.forEach(function (x) { tipo[x.id] = x.t; });
+    st.series.forEach(function (x) { if (x.e && !x.est && tipo[x.e] === 'estiramiento') { x.est = 1; tocadas.push(x); } });
+    st.estRev = 1;
+    /* con anotaciones de ficha se guarda aunque ninguna fuera un estiramiento: el repaso no se repite */
+    if (habia && !guardar()) { tocadas.forEach(function (x) { delete x.est; }); st.estRev = antes; return false; }
+    return tocadas.length > 0;
+  }
+  function pintarRepaso() { if (!abierto) return; renderMusculos(); if (grupoAbierto) renderHoja(); if (modo === 'evolucion') renderFuerza(); }
+  function repasarEstiramientos(pintar) {
+    if (st.estRev === 1) return;
+    if (EJ) { if (marcarEstiramientos(EJ.lista) && pintar) pintarRepaso(); return; }
+    if (estPidiendo || !porRepasar()) return;
+    estPidiendo = true;
+    pedirJSON('ejercicios.json').then(function (d) {
+      estPidiendo = false;
+      if (st.estRev !== 1 && marcarEstiramientos(indexar(d).lista)) pintarRepaso();
+    }, function () { estPidiendo = false; });
+  }
   function cargarEjercicios() {
     var l = lengua();
     if (EJ && EJ_TX[l]) return Promise.resolve();
@@ -2585,7 +2620,7 @@
       (l === 'es' || EJ_TX[l]) ? null : pedirJSON('ejercicios-' + l + '.json').catch(function () { return {}; }),
       VID ? null : pedirJSON('con-video.json').catch(function () { return null; })
     ]).then(function (r) {
-      if (r[0]) EJ = indexar(r[0]);
+      if (r[0]) { EJ = indexar(r[0]); repasarEstiramientos(true); }      /* (nota 146) lo anotado antes de la marca de los estiramientos */
       if (r[1]) EJ_TX.es = (r[1] && typeof r[1] === 'object') ? r[1] : {};
       if (r[2]) EJ_TX[l] = (r[2] && typeof r[2] === 'object') ? r[2] : {};
       if (r[3]) { VID = leerVid(r[3]); guardarVideos(null); }
@@ -2652,8 +2687,11 @@
   }
   /* lo que se escribe en la ficha: vacío es null (no se guarda); lo que no vale, false */
   function leerReps() {
-    var s = String($('tgc-ej-reps').value || '').trim();
-    if (!s) return null;
+    var n = $('tgc-ej-reps'), s = String(n.value || '').trim();
+    /* (nota 146, 20-12-2026) el campo es de tipo número: con algo que no lo es («1e», «e») el navegador da '', igual
+       que vacío, y la serie se guardaba sin repeticiones y sin aviso. validity.badInput dice que hay algo escrito que
+       no vale: es false, como cualquier otro valor malo, y no se guarda nada. Vacío de verdad sigue siendo null */
+    if (!s) return (n.validity && n.validity.badInput) ? false : null;
     if (!/^\d{1,3}$/.test(s)) return false;
     var v = Number(s); return v >= 1 && v <= MAX_REPS ? v : false;
   }
@@ -3023,8 +3061,9 @@
   function metaDias() { return adulto() ? 2 : 3; }
   function metaMin() { return adulto() ? 150 : 420; }
   function progreso(R) { return (Math.min(R.diasFuerza / metaDias(), 1) + Math.min(R.min / metaMin(), 1) + Math.min(R.grupos / 12, 1)) / 3; }
-  /* un rayo por cada día activo (con series o con movimiento) en los últimos 7: del más antiguo a hoy */
-  function rayosDe() { return semana().map(function (o) { return o.n > 0 || o.min > 0; }); }
+  /* un rayo por cada día activo (con series, con movimiento o, nota 146, con estiramientos: el sello del primer paso
+     promete un rayo a la primera anotación, sea la que sea) en los últimos 7: del más antiguo a hoy */
+  function rayosDe() { return semana().map(function (o) { return o.n > 0 || o.min > 0 || o.est > 0; }); }
   /* el dibujo se monta a la medida de su caja (y se vuelve a montar si la caja, los rayos o el tema cambian) */
   function montarEscena() {
     var caja = $('tgc-cielo'), W = Math.round(caja.clientWidth), H = Math.round(caja.clientHeight);
@@ -3203,8 +3242,12 @@
   var diaSel = null;
   function semana() {
     var h = hoy(), ds = [];
-    for (var i = 6; i >= 0; i--) ds.push({ d: sumar(h, -i), n: 0, g: {}, min: 0, deps: {} });
-    st.series.forEach(function (x) { ds.forEach(function (o) { if (o.d === x.d) { o.n += x.n; o.g[x.g] = 1; } }); });
+    for (var i = 6; i >= 0; i--) ds.push({ d: sumar(h, -i), n: 0, g: {}, est: 0, ge: {}, min: 0, deps: {} });
+    /* (nota 146) los estiramientos del día van aparte (est, sus series; ge, sus grupos): ni son series ni suben la barra */
+    st.series.forEach(function (x) { ds.forEach(function (o) {
+      if (o.d !== x.d) return;
+      if (x.est) { o.est += x.n; o.ge[x.g] = 1; } else { o.n += x.n; o.g[x.g] = 1; }
+    }); });
     st.mov.forEach(function (x) { ds.forEach(function (o) {
       if (o.d !== x.d) return;
       var p = o.deps[x.tipo] || (o.deps[x.tipo] = { min: 0, km: 0 });
@@ -3218,8 +3261,15 @@
   }
   /* lo del día en una línea: «10 series · 1 h 5 min» (solo movimiento, si no hubo series; «0 series» si no hubo
      nada). (Bloque 7) los minutos de todos los deportes del día, sin sus distancias: cada deporte, con la suya, en
-     la línea de debajo */
-  function textoDia(o) { var t = []; if (o.n > 0 || !o.min) t.push(tx('cuerpoNSeries', { n: o.n })); if (o.min > 0) t.push(fmtDur(o.min)); return t.join(' · '); }
+     la línea de debajo. (Nota 146) Con estiramientos, «Estiramientos» entre las series y el movimiento (solo, si no
+     hubo más: ya no «1 serie») */
+  function textoDia(o) {
+    var t = [];
+    if (o.n > 0 || (!o.min && !o.est)) t.push(tx('cuerpoNSeries', { n: o.n }));
+    if (o.est > 0) t.push(tx('cuerpoPlanQue_estirar'));
+    if (o.min > 0) t.push(fmtDur(o.min));
+    return t.join(' · ');
+  }
   function renderSemana() {
     var ds = semana(), h = hoy(), ol = $('tgc-dias7');
     if (!diaSel || diaSel > h || diaSel < ds[0].d) diaSel = h;
@@ -3247,7 +3297,9 @@
     if (!o) return;
     $('tgc-dia-txt').textContent = dosPuntos(fmtDia(o.d, true), textoDia(o));
     var gs = GRUPOS.filter(function (g) { return o.g[g]; }).map(nombre), ts = MOV_IDS.filter(function (t) { return o.deps[t]; }).map(function (t) { return dosPuntos(nombreMov(t), sinPartir(queMov(t, o.deps[t].min, o.deps[t].km))); });
-    var trozos = []; if (gs.length) trozos.push(lista(gs)); if (ts.length) trozos.push(lista(ts));
+    /* (nota 146) los grupos estirados, con su nombre delante: «Estiramientos: Cuádriceps» */
+    var es = GRUPOS.filter(function (g) { return o.ge[g]; }).map(nombre);
+    var trozos = []; if (gs.length) trozos.push(lista(gs)); if (es.length) trozos.push(dosPuntos(tx('cuerpoPlanQue_estirar'), lista(es))); if (ts.length) trozos.push(lista(ts));
     $('tgc-dia-grupos').textContent = trozos.length ? trozos.join(' · ') : tx('cuerpoSinAnotar');
   }
   function nombreMov(id) { return tx('cuerpoMov_' + id) || id; }
@@ -3918,7 +3970,7 @@
   /* las series del grupo en el día elegido (hoy o ayer): lo que «−» puede quitar */
   function seriesDelDia(g) {
     var d = anotarDia === 'ayer' ? sumar(hoy(), -1) : hoy(), n = 0;
-    st.series.forEach(function (x) { if (x.g === g && x.d === d) n += x.n; });
+    st.series.forEach(function (x) { if (x.g === g && x.d === d && !x.est) n += x.n; });      /* (nota 146) los estiramientos, no */
     return n;
   }
   function renderHoja() {
@@ -3944,6 +3996,8 @@
       .sort(function (a, b) { return a.x.d === b.x.d ? b.x.t - a.x.t || b.i - a.i : (a.x.d < b.x.d ? 1 : -1); }).slice(0, 6);
     mias.forEach(function (o) {
       var li = el('li', 'tgc-hist-fila'), series = cargaTxt(o.x), f = fmtFecha(o.x.d);
+      /* (nota 146) un estiramiento, con su tipo delante («Estiramiento: 1 serie»): se ve que no es una serie de fuerza */
+      if (o.x.est) series = dosPuntos(tx('cuerpoTipo_estiramiento'), series);
       var txt = el('span', 'tgc-hist-n', series);
       /* si se anotó desde la ficha de un ejercicio, su nombre (cuando los ejercicios ya están cargados) */
       if (o.x.e && EJ && EJ.porId[o.x.e]) txt.appendChild(el('span', 'tgc-hist-ej', nombreEj(o.x.e)));
@@ -3981,7 +4035,8 @@
   var planAbierto = false, planUltimo = null, matTocado = false;
   function planHoy(R, prio) {
     R = R || resumen(); prio = prio || [];
-    if (!st.series.length) return { caso: 'nada', grupos: PLAN_NADA.slice(), descansan: [] };
+    /* (nota 146) solo con estiramientos anotados, como sin nada: el primer día */
+    if (!st.series.some(function (x) { return !x.est; })) return { caso: 'nada', grupos: PLAN_NADA.slice(), descansan: [] };
     var ayer = sumar(hoy(), -1);
     function descansa(g) { return !!R.ultima[g] && R.ultima[g] >= ayer; }
     function orden(a, b) {
@@ -4220,7 +4275,7 @@
      descanso necesito?»): con fuerza anotada cada uno de los 6 días anteriores y nada hoy, hoy no hay sesión */
   function seisSeguidos() {
     var h = hoy(), dias = Object.create(null);
-    st.series.forEach(function (z) { dias[z.d] = 1; });
+    st.series.forEach(function (z) { if (!z.est) dias[z.d] = 1; });      /* (nota 146) fuerza: los estiramientos, no */
     if (dias[h]) return false;
     for (var k = 1; k <= 6; k++) if (!dias[sumar(h, -k)]) return false;
     return true;
@@ -4492,7 +4547,7 @@
   function renderFuerza() {
     if (!$('tgc-fuerza')) return;
     var ids = [], vistos = {};
-    st.series.forEach(function (x) { if (x.e && (x.r || x.kg) && !vistos[x.e]) { vistos[x.e] = 1; ids.push(x.e); } });
+    st.series.forEach(function (x) { if (x.e && !x.est && (x.r || x.kg) && !vistos[x.e]) { vistos[x.e] = 1; ids.push(x.e); } });      /* (nota 146) fuerza: los estiramientos, no */
     var fs = ids.map(fuerzaDe).filter(Boolean).sort(function (a, b) {
       var ua = a.ultima, ub = b.ultima;
       return ua.d === ub.d ? ub.t - ua.t : (ua.d < ub.d ? 1 : -1);
@@ -4823,7 +4878,9 @@
     marcarMal('tgc-ej-reps', r === false); marcarMal('tgc-ej-kg', kg === false);
     if (r === false || kg === false) { toast(tx('cuerpoEjCargaMal')); try { $(r === false ? 'tgc-ej-reps' : 'tgc-ej-kg').focus(); } catch (e) {} return; }
     var d = anotarDia === 'ayer' ? sumar(hoy(), -1) : hoy(), ahora = Date.now(), antes = st.series.length;
-    x.g.forEach(function (g, k) { var y = { d: d, g: g, n: n, t: ahora + k, e: x.id }; if (r) y.r = r; if (kg) y.kg = kg; st.series.push(y); });
+    /* (nota 146, 20-12-2026) un estiramiento se anota con su marca (est: 1): se ve en «Lo último anotado» y en el día, y
+       no cuenta como fuerza (antes subía «Días con fuerza» y «Grupos trabajados») */
+    x.g.forEach(function (g, k) { var y = { d: d, g: g, n: n, t: ahora + k, e: x.id }; if (x.t === 'estiramiento') y.est = 1; if (r) y.r = r; if (kg) y.kg = kg; st.series.push(y); });
     if (st.series.length > MAX_ENTRADAS) st.series = st.series.slice(-MAX_ENTRADAS);
     if (!guardar()) { st.series.length = Math.min(st.series.length, antes); return; }
     anotarN = n;
@@ -4952,19 +5009,25 @@
     soltarSellos();
   }
   /* lo que hay escrito en el campo de la distancia: los km, con coma o con punto, al metro y hasta el tope del
-     deporte; a nado, los metros (un entero; sin puntos ni comas de miles), que se guardan en km; nada o algo que
-     no es un número, null */
+     deporte; a nado, los metros (un entero; sin puntos ni comas de miles), que se guardan en km; algo que no es un
+     número, null (se queda lo de antes). (Nota 146, 20-12-2026) El campo VACÍO es 0: la distancia es opcional y
+     vaciarla es decir que no la hay. Antes daba null: volvían los km de entrada del deporte (2,5 al caminar), se
+     guardaban y, a pie, sumaban al GR 131 */
   function leerKm() {
     if (!movSel) return null;
     var m = movDe(movSel.tipo), s = String($('tgc-mov-km').value || '').replace(/\s/g, '');
+    if (!s) return 0;
     if (m.dist === 'm') { s = s.replace(/[.,'’]/g, ''); if (!/^\d+$/.test(s)) return null; return Math.max(0, Math.min(m.max, km3(parseInt(s, 10) / 1000))); }
     s = s.replace(',', '.');
     if (!/^\d+(\.\d+)?$/.test(s)) return null;
     return Math.max(0, Math.min(m.max, km3(parseFloat(s))));
   }
-  /* el desnivel escrito: un entero de 0 a 4.000 m; algo que no es un número, null */
+  /* el desnivel escrito: un entero de 0 a 4.000 m; algo que no es un número, null; (nota 146) vacío, 0, como la
+     distancia (antes volvía el desnivel de antes) */
   function leerDes() {
-    var s = String($('tgc-mov-des').value || '').replace(/[\s.,'’]/g, '');
+    var s = String($('tgc-mov-des').value || '').replace(/\s/g, '');
+    if (!s) return 0;
+    s = s.replace(/[.,'’]/g, '');
     if (!/^\d+$/.test(s)) return null;
     return Math.min(DES_MAX, parseInt(s, 10));
   }
@@ -5100,9 +5163,11 @@
   function quitarUna() {
     var g = grupoAbierto; if (!g) return;
     var d = anotarDia === 'ayer' ? sumar(hoy(), -1) : hoy(), i = -1;
-    st.series.forEach(function (x, k) { if (x.g === g && x.d === d && (i < 0 || x.t >= st.series[i].t)) i = k; });
+    st.series.forEach(function (x, k) { if (x.g === g && x.d === d && !x.est && (i < 0 || x.t >= st.series[i].t)) i = k; });      /* (nota 146) los estiramientos, no */
     if (i < 0) return;
-    var x = st.series[i], copia = { d: x.d, g: x.g, n: x.n, t: x.t }; if (x.e) copia.e = x.e;
+    /* (nota 146) la copia para «Deshacer», entera: con sus repeticiones y su peso. Antes, al quitar con «−» la única
+       serie de una anotación de ficha y deshacer, volvía sin ellos */
+    var x = st.series[i], copia = { d: x.d, g: x.g, n: x.n, t: x.t }; if (x.e) copia.e = x.e; if (x.r) copia.r = x.r; if (x.kg) copia.kg = x.kg;
     if (x.n > 1) x.n -= 1; else st.series.splice(i, 1);
     if (!guardar()) { if (x.n > 1 || st.series[i] === x) x.n = copia.n; else st.series.splice(i, 0, x); return; }
     renderMusculos(); renderHoja();
@@ -5399,9 +5464,18 @@
     try { window.TG_PERFIL.devolver(); } catch (x) {}
   }
   function renderTodo() { aplicarTextos(); ponerTema(tema); renderModo(); renderMusculos(); renderDeporte(); renderEditor(); renderComida(); if (grupoAbierto) renderHoja(); if (modo === 'preguntar') renderAsistente(); if (movAbierto) renderMov(); }
+  /* (nota 146, 20-12-2026) las dos confirmaciones de borrado («Borrar lo anotado» de «Comida» y «Borrar los datos», al
+     pie) no sobreviven a un cambio de pestaña ni a cerrar la pantalla: al volver hay que pedir el borrado otra vez.
+     Antes «Sí, borrar» seguía a la vista sin haberlo pedido de nuevo. No toca nada de lo anotado */
+  function cerrarConfirmaciones() {
+    if (comBorrando) { comBorrando = false; renderComida(); }
+    var c = $('tgc-borrar-confirm');
+    if (c && !c.hidden) { c.hidden = true; $('tgc-borrar').hidden = false; }
+  }
   function setModo(m) {
     if (m === modo) return;
     if (m === 'evolucion' && !perfilPresta()) return;
+    cerrarConfirmaciones();
     var antes = modo;
     modo = m; renderModo(); renderFigura(); vivo3d();
     if (m === 'aspecto') traerTodo3d();
@@ -5619,7 +5693,9 @@
     $('tgc-ej-cerrar').addEventListener('click', function () { cerrarHoja(); });
     $('tgc-ej-menos').addEventListener('click', function () { anotarN = Math.max(1, anotarN - 1); pintarPaso('tgc-ej'); });
     $('tgc-ej-mas').addEventListener('click', function () { anotarN = Math.min(MAX_N, anotarN + 1); pintarPaso('tgc-ej'); });
-    $('tgc-ej-n').addEventListener('change', function () { var v = Math.round(Number($('tgc-ej-n').value)); anotarN = isFinite(v) ? Math.max(1, Math.min(MAX_N, v)) : anotarN; pintarPaso('tgc-ej'); });
+    /* (nota 146) vacío o con algo que no es un número (el campo, de tipo número, da ''): se queda lo que había, como
+       los minutos del movimiento. Antes Number('') era 0, el campo saltaba a 1 y se guardaba 1 serie */
+    $('tgc-ej-n').addEventListener('change', function () { var s = String($('tgc-ej-n').value || '').trim(), v = s ? Math.round(Number(s)) : NaN; anotarN = isFinite(v) ? Math.max(1, Math.min(MAX_N, v)) : anotarN; pintarPaso('tgc-ej'); });
     $('tgc-ej-hoy').addEventListener('click', function () { anotarDia = 'hoy'; pintarPaso('tgc-ej'); });
     $('tgc-ej-ayer').addEventListener('click', function () { anotarDia = 'ayer'; pintarPaso('tgc-ej'); });
     $('tgc-ej-guardar').addEventListener('click', anotarEj);
@@ -5665,10 +5741,13 @@
   function abrir(op) {
     montar();
     st = leer();
+    repasarEstiramientos(false);          /* (nota 146) lo anotado antes de la marca de los estiramientos: una vez */
     tema = leerTema();
+    var modoAntes = modo;
     if (op && (op.modo === 'aspecto' || op.modo === 'musculos' || op.modo === 'comida' || op.modo === 'preguntar' || op.modo === 'evolucion')) modo = op.modo;
     if (op && typeof op.pregunta === 'string') { modo = 'preguntar'; preguntaPendiente = op.pregunta; }
     if (modo === 'evolucion' && !perfilPresta()) modo = 'musculos';
+    if (!abierto || modo !== modoAntes) cerrarConfirmaciones();      /* (nota 146) también si se llega aquí con otra pestaña */
     if (!abierto) {
       diaSel = null; vista = 'frente'; movSel = null;
       /* la entrada (el sol que asoma, las barras que crecen y la rejilla que aparece): una vez, al abrir */
@@ -5704,6 +5783,7 @@
   function debajoInerte(si) { $('tgc').inert = !!si; $('tgc-modos').inert = !!si; }
   function cerrar(sinHistoria) {
     if (!abierto) return;
+    cerrarConfirmaciones();               /* (nota 146) al volver a abrir, el borrado hay que pedirlo otra vez */
     if (movAbierto) cerrarMov(true);
     if (cifrasAbiertas) cerrarCifras(true);
     if (grupoAbierto) cerrarHoja(true);
