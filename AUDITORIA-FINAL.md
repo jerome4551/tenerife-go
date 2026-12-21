@@ -15627,6 +15627,89 @@ controles que leen esos ficheros y los de la app (`tras_rebase.sh`), en verde, c
 a las 23:10 UTC del 19, mientras corría la auditoría de esta, y dice «sube solo cuando Jerome diga "sube"»: el «sube»
 de Jérôme era para la 143. Está comprobada aparte, en su rama, sin subir.
 
+## Notas 144 y 145: Jérôme, los brazos estirados donde la ficha los pide estirados (20 de diciembre)
+
+**De dónde sale.** Al medir una prueba con una captura de dominio público, la sentadilla con los brazos en Y salió con
+los codos doblados. Jerome, el 19 a las 15:47: «esta sentadilla lleva los codos doblados 36° y su ficha dice "brazos
+estirados". Arréglalo». Esa es la nota 144. Su final listaba unas 20 coreografías más con el mismo fallo, y Jerome, el
+19 a las 23:13: «Arréglalo !». Esa es la nota 145, que va encima de la 144. Llegaron en `nota-144-2026-12-19.zip` y
+`nota-145-2026-12-20-para-Claude-Code.zip`, cada una con sus parches, sus fuentes enteras, las huellas de lo que sale
+al construir, sus pruebas y sus resultados. Jérôme, el 20: «Si súbelas si salen en verde».
+
+**La causa.** La mano se contaba a un brazo estirado de largo desde el hombro sin mover, y después se subían o se
+adelantaban los hombros (`hom`): el hombro se acercaba a la mano, al brazo le sobraba largo y el codo se doblaba.
+Cerca del tope, 2,4 cm son 36° de codo. Donde las manos van clavadas a algo (unas asas, unas anillas, una barra), el
+arreglo no es mover la mano sino el cuerpo.
+
+**Lo que entra**, un commit por apartado:
+
+- **La nota 144.** Donde la ficha pide los brazos estirados y las manos van al aire, la mano se cuenta desde el hombro
+de verdad, a un brazo estirado de largo: el codo a 13,5°, y con las manos unidas sobre la cabeza o «arriba del todo»,
+a 21° (más rectos, los antebrazos tapan los lados de la cara). Cambian 7 coreografías: `sentadilla-en-y` (de 35,8° a
+13,5°), `estiramiento-brazos-arriba-manos-entrelazadas` (de 39,0° a 21,1°; la subida y la bajada, en dos tiempos, para
+que las muñecas no den un tirón), `estiramiento-lateral-brazos-arriba` (de 39,0° a 21,1°),
+`estiramiento-pecho-manos-entrelazadas-espalda` (de 29,2° a 13,5°), `separar-juntar-omoplatos-brazos-al-frente` (de
+32,1°, 35,2° y 26,8° a 13,5°), `estiramiento-puntillas-brazos-arriba` (de 26,5° a 21,1°) y `guerrero-uno` (de 31,9° a
+21,1°). Una prueba nueva, `tools/entrenador/pruebas/codos.js`, que no es un control: lista los codos doblados donde la
+ficha pide estirar.
+
+- **La nota 145.** Leídas las fichas una a una: cambian 17 coreografías (12 de la lista de la 144 y 5 que salieron al
+afinar `codos.js`); una se probó y se dejó (`tijeras-brazos-omoplatos`: su ficha no pide estirar, y estirarla le pone
+un salto en la entrada); y 9 no eran fallo (la ficha pide el codo un poco flexionado, o la postura doblada es de
+paso). Las 17: las cinco de cintas de suspensión y `press-pecho-cinta-suspension` (se mueve el cuerpo, no las asas),
+`soporte-anillas` (el cuerpo sube 2,1 cm), `press-declinado-barra`, `sentadilla-con-disco`, `press-hombros-botellas`,
+`press-hombros-sentado-banco-parque-botellas`, `pajaros-sentado-banco-parque-botellas`, `zancada-corredor-rotacion`,
+`carrera-brazos-al-frente`, `letras-y-w-candelabro`, `estiramiento-banda-iliotibial-de-pie` y
+`equilibrio-una-pierna-apoyo` (la pared, 1 cm más lejos). `codos.js` mira ahora donde se hace el ejercicio, y
+`codos.js <id>` da postura a postura.
+
+- **La prueba de la app, sin la red de nadie** (`tools/probar_app.js`). La auditoría entera de las dos notas salió con
+un rojo en el tramo 10: `probar_app.js` «no se pudo ejecutar», porque una carga de la app, en «los once idiomas, con
+la marca», no llegó a «networkidle» en 30 s. Pasada sola, tres veces, en verde. De dónde venía: ese bloque dice «sin
+red hacia fuera», pero solo cortaba la web viva; la app pedía de verdad las teselas a OpenStreetMap (12 por página) y
+el tiempo a Open-Meteo, con el navegador sin proxy. Con una sola tesela que tarde 35 s sale el mismo corte, con las
+teselas sin acabar. La prueba es la misma que en `main`: no venía de las notas. Ahora, en cada página, las teselas del
+mapa de calles (el servidor se lee de `index.html`, como en `auditar_arranque.js`) se responden aquí con un PNG de un
+píxel; el tiempo (Open-Meteo) y Supabase (los anuncios y los recuerdos que la app lee) se cortan; y lo demás que no
+sea el servidor de la prueba se corta y se apunta. Ningún control se quita ni se cambia. Dos nuevos, al final: que las
+teselas se han respondido aquí (si no, la ruta no casa) y que nada ha salido a la red; este encontró Supabase, que la
+app también pedía. 51 de 51, dos veces; y cuatro fallos metidos a propósito, los cuatro en rojo: la ruta de las
+teselas que no casa, sin la ruta del tiempo, un error de página en la app y un fichero del paquete que falta. Jérôme:
+«Si arréglalo y si salen verde súbelos».
+
+En las dos notas, lo que sale de `python3 tools/entrenador/construir.py` (`modulos/entrenador.js` y los trozos que
+cambian de nombre) y los tirones apuntados de nuevo. Ninguna ficha cambia de texto. Siguen 799 coreografías (2.321.510
+bytes).
+
+**Lo que queda distinto, dicho en las notas.** Con los brazos más rectos, en los dos estiramientos con las manos
+unidas arriba el antebrazo queda 0,7 cm más cerca de la cabeza, que es lo que pide «rozando las orejas». Algunos
+tirones suben dentro de la tolerancia de la prueba (`sentadilla-en-y`, de 3,84 a 3,91 cm/s). Las cinco de cintas se
+quedan a 21° escritos, 17°–19° en la repetición: más rectas, el codo sale de recto de golpe y `tirones.js` las da por
+peores. Lo que queda por hacer lo apuntan las notas: las cintas del todo rectas (pide trabajo en el motor), la entrada
+de las tijeras de brazos en dos tiempos, y el equilibrio a una pierna (17° y 23°).
+
+**Puesto y comprobado aquí.** La nota 144: las 38 huellas del zip, bien; los parches entran limpios; lo construido,
+igual a sus huellas (5 de 5). La nota 145: las 69 huellas del zip, bien; lo construido, igual a sus huellas (9 de 9).
+En las dos, `construir.py --comprobar` en verde. Con una comparación propia, que carga las coreografías con el motor
+de cada árbol: de las 799, cambian las 7 de la 144 y después las 17 de la 145, y en las posturas que dicen las notas.
+`codos.js`, `contactos.js` (las 799, dentro de los límites), `movimiento.js` (fuera, 0), `espejos.js`, `rotada.js` y
+`manocabeza.js`: la misma salida que en las notas, carácter a carácter. `tirones.js`: respecto a antes de las notas
+141 y 142, 0 peor y 497 mejor; respecto a lo apuntado, 0 peor. Antes de la 144, `codos.js` da la misma lista que la
+nota.
+
+**La auditoría entera** (`tools/auditar.sh`, por tramos), sobre el árbol de las dos notas encima del `main` de las
+12:55 UTC del 20 (`e9a2427`), de las 12:59 a las 17:46 UTC del 20: once tramos y la app de las tiendas, en verde, y el
+tramo 10 en rojo (arriba). Dentro, en el tramo 11, `auditar_entrenador.js` con sus 89 controles en verde y
+`tirones.js`: respecto a antes de las notas 141 y 142, 0 peor y 497 mejor; respecto a lo apuntado, 0 peor. Con el
+arreglo de la prueba, el tramo 10 entero otra vez, solo, el 21 de 02:26 a 03:38 UTC: en verde, `probar_app.js`
+incluido (51 de 51), y el árbol, sin cambios al acabar. El arreglo solo toca `tools/probar_app.js`, que solo corre en
+ese tramo.
+
+Después, rebasada sobre `main` (`0710e95`, que solo trae los ficheros de los robots: alertas, avisos de AEMET,
+satélites, INVOLCAN y terremotos): los cuatro commits con el mismo patch-id, y fuera de esos ficheros el árbol es el
+auditado. Los controles que leen esos ficheros y los de la app (`tras_rebase.sh`), en verde, `probar_app.js` y el
+cielo entero (334 de 334) incluidos.
+
 ## La política de privacidad · lo que decía y lo que la app hace
 
 Decía dos cosas que no eran ciertas, en los diez idiomas:
