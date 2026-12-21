@@ -17850,7 +17850,7 @@ no la secundaria**.
 | Referencias huérfanas en `suggestionIds` (planificador de día) | **0** de 161 |
 | Paradas o lugares fuera de Tenerife | **0** |
 | Parada repetida consecutiva en una línea | **0** |
-| `via` y `viaVuelta` con punto mal formado | **0** de 29.280 |
+| `via` y `viaVuelta` con punto mal formado | **0** de 29.265 |
 | Lugares completos (id, nombre, categoría, coordenada, color, emoji) | **1147** |
 | Ids de lugar que cumplen `[a-z0-9-]` | **1147** |
 | Con calidad de agua, y su año | **46** · 46 |
