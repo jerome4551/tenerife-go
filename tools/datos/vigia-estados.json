@@ -2,15 +2,16 @@
  "incidencias": {},
  "paginas": {
   "https://www.caminobarrancodemasca.com/en/masca-today/": {
-   "cambiado": "2026-12-12",
+   "cambiado": "2026-12-21",
    "clase": "frases",
    "fallos": 0,
-   "huella": "921bdad2c3c396bf",
+   "huella": "37847736f9441881",
    "ids": [
     "ruta-masca-playa"
    ],
    "señal": [
-    "Los Pedregales Visitors' Centre Closed",
+    "Camino del barranco de Masca y puntos de control Closed",
+    "Masca jetty Closed",
     "Is the gorge trail closed at the time of your booking?",
     "Legal notice"
    ]
@@ -45,5 +46,5 @@
    ]
   }
  },
- "vuelta": "2026-12-15T02:32:15Z"
+ "vuelta": "2026-12-21T16:01:45Z"
 }
