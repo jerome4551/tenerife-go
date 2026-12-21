@@ -15776,6 +15776,69 @@ guaguas: `verificar_red.js`, `cifras_red.js --comprobar`, `auditar_readme.js`, `
 **Lo que no se ha probado, dicho en la nota.** En un iPhone o un Android de verdad, en Safari o Firefox, con un lector
 de pantalla; importar el `.ics` en el calendario de Apple o de Google; y el 503 de verdad en producción.
 
+## Notas 146 y 148: «Su cuerpo», nueve fallos de la web y lo que dejaron por tocar (21 de diciembre)
+
+**De dónde sale.** El 20 de diciembre, a las 10:30 y a las 10:46, Jerome pasó dos avisos de quien probó la web
+publicada como invitado, en Chrome de escritorio: cinco fallos en «Su cuerpo». La nota 146 los reproduce en `main`, da
+su causa en el código y los arregla, con cuatro más de la misma familia que salieron al mirarlos (Jerome: «si
+encuentra otros es importante hacerlos ya»). Dejó dos cosas «vistas y no tocadas»; Jerome las citó el 21 a las 02:03 y
+mandó «Arréglalo»: es la nota 148, que va encima de la 146. Jérôme, el 21: «Si sale en verde publica».
+
+**Lo que entra**, un commit por nota:
+
+- **La 146** (`modulos/cuerpo.js`, `datos/cuerpo/ejercicios.json`, `datos/cuerpo/rutinas.json`,
+`tools/probar_cuerpo.js`). Un estiramiento anotado desde su ficha subía «Días con fuerza» y «Grupos trabajados»: su
+fila lleva `est: 1` y no cuenta como fuerza, aunque se sigue viendo en «Lo último anotado», en el día y en su ficha;
+lo anotado antes se repasa una vez con el catálogo (`repasarEstiramientos()`). Los kilómetros y el desnivel vaciados
+volvían: vacío es 0. «Sentarse y levantarse con un pie adelantado» salía en «En casa» con la silla y su ficha decía
+«Fuera»: ahora es de casa, y sale de la sesión `fuera-3-e` de las rutinas. «1e» en Repeticiones guardaba las series
+sin aviso: `validity.badInput` avisa y no guarda; «¿Cuántas series?» con letras o vacío se queda en lo que había. «Sí,
+borrar» de la comida y «Borrar los datos» seguían a la vista al volver a la pestaña o a la pantalla:
+`cerrarConfirmaciones()`. «−» y «Deshacer» devolvían una serie sin sus repeticiones ni su peso: la copia los lleva.
+Sin textos nuevos (claves que ya están en los once idiomas). `tools/probar_cuerpo.js`: el bloque 48 (21 controles) y
+tres huellas de la prueba 36.
+
+- **La 148** (los once `datos/cuerpo/asistente-<idioma>.json`, `idiomas/ro-fuente/asistente-2.json`,
+`datos/cuerpo/ejercicios.json`, `tools/probar_cuerpo.js`). El asistente, en «¿Qué cuenta como una serie en la app?»,
+decía que anotar desde una ficha suma series a los grupos principales; desde la 146, las de un estiramiento no: detrás
+de esa frase, en su mismo párrafo y en los once idiomas, «Las de un estiramiento se anotan aparte: no iluminan el mapa
+ni cuentan como entrenamiento de fuerza.». Tres fichas de toalla (`cuadriceps-isometrico-toalla`,
+`curl-isquios-toalla`, `estiramiento-pantorrilla-toalla`) decían solo «Fuera» y salían en «En casa»: son de casa y de
+fuera, como las otras 226 fichas de los dos sitios. `tools/probar_cuerpo.js`: el bloque 49 (6 controles), tres huellas
+y la regla de las 533.
+
+**Decidido en las notas (Jerome puede cambiarlo).** El día de solo estirar sigue encendiendo su rayo y da el sello del
+primer paso. En la hoja del grupo, el marcador es de fuerza: tras un estiramiento solo, sigue en «0 · 0/7». Las once
+frases las escribió Claude desde el chat: ningún hablante nativo las ha revisado.
+
+**Lo que queda fuera del repositorio.** Las fuentes del asistente de «Su cuerpo» (`asistente/respuestas/fuerza.json` y
+el `fuerza.json` de cada traducción) no están aquí: las lleva la sesión de «Su cuerpo», y tienen que llevar la misma
+frase o el próximo construido la quita. Si eso pasa, `tools/probar_cuerpo.js` sale en rojo: el bloque 49 mira la frase
+en los once idiomas.
+
+**Puesto y comprobado aquí.** La 146, con `git apply` de su parche; la 148, sin ejecutar sus guiones: sus textos,
+leídos con `ast` y puestos con los mismos reemplazos exactos. Las 4 huellas de la 146 y las 14 de la 148, iguales. Las
+frases nuevas, leídas en los once idiomas, con el vocabulario que cada fichero ya usaba. `python3
+tools/entrenador/construir.py --comprobar`, bien (el entrenador no cambia); `node tools/asistente_traduccion.js ro
+--comprobar`, al día; los JSON tocados, leídos.
+
+**La auditoría entera** (`tools/auditar.sh`, por tramos), sobre los dos commits encima del `main` con la 147 publicada
+(`e615eb7`), de las 14:34 a las 19:05 UTC del 21: los doce tramos y la app de las tiendas, en verde; ninguno en rojo;
+y el árbol, sin cambios al acabar. Dentro, `probar_cuerpo.js`, 907 controles en verde (los 880 de antes, 21 de la 146
+y 6 de la 148; tramo 11); `auditar_entrenador.js`, 89 en verde, y los tirones, 0 peor (el entrenador no cambia);
+`auditar_cielo.js`, 377; y `probar_app.js`, con la red de nadie, en verde (tramo 10).
+
+Después, el 24 de diciembre, rebasada sobre `main` (`08e9845`, que solo trae los ficheros de los robots: alertas,
+avisos de AEMET, INVOLCAN, terremotos, satélites, los horarios de TITSA y los registros de los vigías): los tres
+commits con el mismo patch-id, y fuera de esos ficheros y de esta página el árbol es el auditado. Sobre `59e98a0`, los
+controles que leen esos ficheros y los de la app (`tras_rebase.sh`), en verde, con el cielo entero, 377 de 377; y, por
+los horarios nuevos, `verificar_red.js`, `cifras_red.js --comprobar` y `auditar_readme.js`. Los dos commits que
+llegaron después solo cambian las alertas y los avisos de AEMET: repetidos los controles que los leen, en verde.
+
+**Lo que no se ha probado, dicho en las notas.** En un iPhone de verdad: la fluidez de los vídeos, el cambio de mano
+del remo con garrafa y las manos de la flexión diamante, que en su coreografía forman una V abierta y no el triángulo
+que pide su ficha (es del entrenador, para otra nota).
+
 ## La política de privacidad · lo que decía y lo que la app hace
 
 Decía dos cosas que no eran ciertas, en los diez idiomas:
