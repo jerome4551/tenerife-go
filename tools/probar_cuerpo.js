@@ -92,6 +92,9 @@
  *     hermanos: el estiramiento que contaba como fuerza (y lo anotado antes de su marca), los kilómetros y el desnivel
  *     que volvían al vaciarlos, la ficha de la silla que decía «Fuera», lo que no vale en los campos de número de la
  *     ficha y las dos confirmaciones de borrado que seguían abiertas (48).
+ *   - y, desde el 21 de diciembre de 2026 (nota 148), lo que esa nota dejó sin tocar: la frase del asistente sobre las series
+ *     anotadas desde una ficha (las de un estiramiento se anotan aparte), en los once idiomas, y las tres fichas de toalla
+ *     que decían solo «Fuera» y salen en «En casa» (49).
  * Sin red de fuera, sin service worker, a 390 x 844.
  */
 const { chromium } = require(process.env.TGO_PLAYWRIGHT || '/opt/node22/lib/node_modules/playwright');
@@ -3839,22 +3842,27 @@ async function ejemplo(pg, mas) {
        «Fuera»: con la silla en su material salía bien en «En casa», y su ficha y su vídeo decían «Fuera» (las otras 50 fichas que
        piden silla ya eran de casa). Sale también de la sesión «fuera-3-e» de las rutinas, donde era una alternativa. Las tres
        huellas son las de después de ese cambio. Antes eran 8dbc533d…5002, 8bef62bb…2b8a y 44b85c65…e4a7 */
-    const H533 = 'a6bf309f42e44be4ad17ff7620c3ed12874c21da35263b27f735449e657f8ef2';
+    /* (nota 148, 21-12-2026) y tres más: «cuadriceps-isometrico-toalla», «curl-isquios-toalla» y «estiramiento-pantorrilla-toalla»
+       son de casa y de fuera (e: ["casa","fuera"], como las otras 226 fichas de los dos sitios): con la toalla en su material
+       (notas 51 y 52) salían en «En casa» y su ficha decía solo «Fuera» (Jérôme: «Arréglalo»). Las tres huellas son las de
+       después de ese cambio. Antes eran a6bf309f…8ef2, 6bc34afd…15fc y 4229e234…8fbd */
+    const H533 = '13ad25a50e98ef19108a377fd00d4944a5a6bf2085e1f2e328f586e86cc9f5af';
     /* (nota 37) y la de las 950 publicadas el 13-11-2026 con el bloque 35: la 951, la búlgara en una silla, va detrás */
-    const H950 = '6bc34afd8ffb80b0e19f55b285209ac31d7d2a5ac4566d7df540182188a415fc';
+    const H950 = '8f7e6d274d2180fdce30597aa76e2f3adef1194801013234019e4d05f650e4bb';
     /* (nota 43) y la de las 951 de la nota 37: detrás van 7 de las 13 fichas del bloque 35 que se quedaron fuera, ya comprobadas */
-    const H951 = '4229e234cc8cb592ccddb4cee4e675c3fb8f0cab258cb4ffa8367c8715a78fbd', N43 = ['press-pecho-de-pie-biosaludable', 'remo-inclinado-una-pierna-botellas', 'curl-biceps-biosaludable', 'abdominal-silla-biosaludable', 'abdominal-silla-mantenido-biosaludable', 'cangrejo-bajando-escaleras', 'salto-desde-primer-escalon'];
+    const H951 = '0d033a1cf790b7079c44c8ab5016d435667e72858ac70aa9e2496bbd0e620120', N43 = ['press-pecho-de-pie-biosaludable', 'remo-inclinado-una-pierna-botellas', 'curl-biceps-biosaludable', 'abdominal-silla-biosaludable', 'abdominal-silla-mantenido-biosaludable', 'cangrejo-bajando-escaleras', 'salto-desde-primer-escalon'];
     const ENT = ['gimnasio', 'fuera', 'calistenia', 'casa'], NUEVOS = ['botella', 'silla', 'toalla', 'mochila', 'mesa', 'cubo'];
     prueba('36: 958 fichas: las 533 de antes, iguales y delante (su huella), las 417 del bloque 35 detrás (las 950, con su huella), la búlgara en una silla (nota 37; las 951, con su huella) y 7 de las 13 que se quedaron fuera (nota 43); ningún id repetido',
       D36.length === 958 && crypto.createHash('sha256').update(JSON.stringify(D36.slice(0, 533))).digest('hex') === H533 &&
       crypto.createHash('sha256').update(JSON.stringify(D36.slice(0, 950))).digest('hex') === H950 && D36[950].id === 'sentadilla-bulgara-silla' &&
       crypto.createHash('sha256').update(JSON.stringify(D36.slice(0, 951))).digest('hex') === H951 && JSON.stringify(D36.slice(951).map(x => x.id)) === JSON.stringify(N43) &&
       new Set(D36.map(x => x.id)).size === 958, D36.length + '');
-    /* (nota 146) de las 533 de antes, una sola es de casa: la de la silla */
-    prueba('36: cada ficha, con su sitio (gimnasio, fuera, calistenia o casa) y de 1 a 6 fuentes en https; correr o desplazarse, solo en las nuevas; de las 533 de antes, de casa solo la de la silla',
+    /* (nota 146) de las 533 de antes, una sola era de casa: la de la silla; (nota 148) y las tres de toalla, de casa y de fuera */
+    const CASA533 = ['sentarse-levantarse-pie-adelantado', 'cuadriceps-isometrico-toalla', 'curl-isquios-toalla', 'estiramiento-pantorrilla-toalla'];
+    prueba('36: cada ficha, con su sitio (gimnasio, fuera, calistenia o casa) y de 1 a 6 fuentes en https; correr o desplazarse, solo en las nuevas; de las 533 de antes, de casa solo la de la silla y las tres de toalla',
       D36.every(x => x.e.length && x.e.every(e => ENT.includes(e)) && x.f.length >= 1 && x.f.length <= 6 && x.f.every(q => /^https:\/\//.test(q[1]))) &&
-      D36.slice(0, 533).every(x => x.p !== 'locomocion' && (!x.e.includes('casa') || x.id === 'sentarse-levantarse-pie-adelantado')) &&
-      D36.slice(0, 533).filter(x => x.e.includes('casa')).length === 1 && D36.some(x => x.p === 'locomocion'), '');
+      D36.slice(0, 533).every(x => x.p !== 'locomocion' && (!x.e.includes('casa') || CASA533.includes(x.id))) &&
+      D36.slice(0, 533).filter(x => x.e.includes('casa')).length === CASA533.length && D36.some(x => x.p === 'locomocion'), '');
     const casa = tiene => x => x.p !== 'locomocion' && x.m.every(m => m === 'ninguno' || m === 'pared' || tiene.includes(m));
     const c36 = await contexto(b), p36 = await c36.newPage(), e36 = []; vigilar(p36, e36);
     await abrirApp(p36); await abrirPerfilCuerpo(p36); await suCuerpo(p36);
@@ -5460,6 +5468,66 @@ async function ejemplo(pg, mas) {
     prueba('48: …y al leer lo guardado, la marca solo vale con su ejercicio y con el valor 1', marcas === '0,0,1', marcas);
     prueba('48: sin errores de página (lo anotado antes)', e48b.length === 0, e48b.join(' | '));
     await c48b.close();
+  }
+
+  /* ── 49. (nota 148, 21-12-2026) lo que la nota 146 dejó «visto y no tocado» y Jérôme mandó arreglar: la frase del asistente
+        sobre las series anotadas desde una ficha (las de un estiramiento ya no suman), en los once idiomas y con su fuente
+        rumana, y las tres fichas de toalla que decían solo «Fuera» y salen en «En casa» ── */
+  {
+    const fs = require('fs'), path = require('path');
+    const json49 = f => JSON.parse(fs.readFileSync(path.join(__dirname, '..', f), 'utf8'));
+    const D49 = json49('datos/cuerpo/ejercicios.json').ejercicios, P49 = Object.fromEntries(D49.map(x => [x.id, x]));
+    const TOALLA = ['cuadriceps-isometrico-toalla', 'curl-isquios-toalla', 'estiramiento-pantorrilla-toalla'], DE_CASA = ['botella', 'silla', 'toalla', 'mochila', 'mesa', 'cubo'];
+    const soloCasa = D49.filter(x => x.m.some(m => DE_CASA.includes(m)) && x.m.every(m => DE_CASA.includes(m) || m === 'ninguno' || m === 'pared'));
+    prueba('49: las tres fichas de toalla que decían solo «Fuera» son de casa y de fuera, como las demás de los dos sitios; y ninguna ficha que solo pide cosas de casa (botella, silla, toalla, mochila, mesa o cubo) se queda sin «casa»',
+      TOALLA.every(id => JSON.stringify(P49[id].e) === '["casa","fuera"]') && soloCasa.length >= 167 && soloCasa.every(x => x.e.includes('casa')),
+      JSON.stringify([TOALLA.map(id => P49[id].e), soloCasa.length, soloCasa.filter(x => !x.e.includes('casa')).map(x => x.id)]));
+
+    /* el asistente, sin navegador: el tercer párrafo de «¿Qué cuenta como una serie en la app?», en los once idiomas */
+    const L49 = ['es', 'en', 'fr', 'de', 'it', 'nl', 'zh', 'zht', 'bg', 'pl', 'ro'], SERIE = 'que-cuenta-como-serie';
+    const EST49 = { es: /estiramiento/, en: /stretch/, fr: /étirement/, de: /Dehnübung/, it: /allungamento/, nl: /rekoefening/, zh: /拉伸/, zht: /伸展/, bg: /разтягане/, pl: /rozciągania/, ro: /întinderi/ };
+    const FUE49 = { es: /entrenamiento de fuerza/, en: /strength training/, fr: /renforcement musculaire/, de: /Krafttraining/, it: /allenamento di forza/, nl: /krachttraining/,
+      zh: /力量训练/, zht: /肌力訓練/, bg: /силова тренировка/, pl: /trening siłowy/, ro: /antrenament de forță/ };
+    const malAsis = [], p2 = {};
+    for (const l of L49) {
+      const r = json49('datos/cuerpo/asistente-' + l + '.json').respuestas.find(x => x.id === SERIE), p = (r && r.r && r.r.p) || [];
+      p2[l] = p[2] || '';
+      const frases = p2[l].split(/[.。]\s*/).filter(Boolean);       /* la frase de la ficha y, detrás, la del estiramiento */
+      if (p.length !== 4 || frases.length !== 2 || EST49[l].test(frases[0]) || !EST49[l].test(frases[1]) || !FUE49[l].test(frases[1])) malAsis.push(l + ': ' + p2[l].slice(0, 140));
+    }
+    prueba('49: el asistente, en «¿Qué cuenta como una serie en la app?», dice en los once idiomas que las series de un estiramiento se anotan aparte y no cuentan como entrenamiento de fuerza: detrás de la frase de la ficha, en su mismo párrafo y sin mover los demás',
+      !malAsis.length, malAsis.join(' | '));
+    const roF = json49('idiomas/ro-fuente/asistente-2.json').respuestas.find(x => x.id === SERIE);
+    prueba('49: la fuente rumana va anclada a ese castellano: traduce el párrafo de hoy, y su rumano es el del fichero',
+      !!roF && roF.es.r.p[2] === p2.es && roF.ro.r.p[2] === p2.ro, JSON.stringify(roF && [roF.es.r.p[2], roF.ro.r.p[2]]).slice(0, 300));
+
+    /* en la pantalla */
+    const c49 = await contexto(b), p49 = await c49.newPage(), e49 = []; vigilar(p49, e49);
+    await abrirApp(p49); await abrirPerfilCuerpo(p49); await suCuerpo(p49); await vacio(p49);
+    await p49.click('#tgc-modo-m'); await p49.waitForTimeout(150);
+    await p49.click('#tgc-grupos button[data-g="isquios"]');
+    await p49.waitForFunction(() => !document.getElementById('tgc-hoja').hidden && document.querySelectorAll('#tgc-ej-lista > li').length > 0, null, { timeout: 15000 });
+    const ids49 = () => p49.evaluate(() => [...document.querySelectorAll('#tgc-ej-lista .tgc-ej-fila')].map(x => x.dataset.id));
+    await p49.fill('#tgc-ej-buscar', ''); await p49.click('#tgc-ej-ent [data-v="fuera"]'); await p49.waitForTimeout(250);
+    const tFuera = (await ids49()).includes('curl-isquios-toalla');
+    await p49.click('#tgc-ej-ent [data-v="casa"]'); await p49.waitForTimeout(250);
+    const tCasa = (await ids49()).includes('curl-isquios-toalla');
+    await p49.click('#tgc-ej-lista [data-id="curl-isquios-toalla"]'); await p49.waitForTimeout(400);
+    const chipsT = await p49.evaluate(() => [...document.querySelectorAll('#tgc-ej-chips li')].map(x => x.textContent).join(' · '));
+    await p49.waitForFunction(() => document.querySelectorAll('#tgc-ej-video .tgv-etiquetas span').length > 0, null, { timeout: 20000 }).catch(() => {});
+    const etqT = await p49.evaluate(() => [...document.querySelectorAll('#tgc-ej-video .tgv-etiquetas span')].map(x => x.textContent).join(' · '));
+    await p49.keyboard.press('Escape'); await p49.waitForTimeout(350);
+    await p49.click('#tgc-ej-ent [data-v="todos"]');
+    for (let i = 0; i < 3 && await p49.evaluate(() => !document.getElementById('tgc-hoja').hidden); i++) { await p49.keyboard.press('Escape'); await p49.waitForTimeout(300); }
+    prueba('49: en la app, «Curl de isquios deslizando los talones» sale en «Fuera» y en «En casa» (la toalla va marcada de entrada), su ficha dice «En casa · Fuera · Intermedio · Toalla» y su vídeo, «En casa · Intermedio · Toalla»',
+      tFuera && tCasa && chipsT === 'En casa · Fuera · Intermedio · Toalla' && etqT === 'En casa · Intermedio · Toalla', JSON.stringify([tFuera, tCasa, chipsT, etqT]));
+    await p49.click('#tgc-modo-p'); await p49.waitForTimeout(300);
+    await p49.fill('#tgc-preg', '¿Qué cuenta como una serie en la app?'); await p49.click('#tgc-preg-enviar');
+    await p49.waitForFunction(() => document.querySelectorAll('#tgc-charla .tgc-turno:last-child .tgc-resp-p li').length >= 4, null, { timeout: 15000 }).catch(() => {});
+    const resp49 = await p49.evaluate(() => [...document.querySelectorAll('#tgc-charla .tgc-turno:last-child .tgc-resp-p li')].map(x => x.textContent));
+    prueba('49: y en «Preguntar», «¿Qué cuenta como una serie en la app?» lo dice en su tercer punto', resp49.length === 4 && resp49[2] === p2.es && EST49.es.test(resp49[2]), JSON.stringify(resp49).slice(0, 400));
+    prueba('49: sin errores de página', e49.length === 0, e49.join(' | '));
+    await c49.close();
   }
 
   prueba('ningún error en toda la prueba', errores.length === 0, errores.join(' | '));
