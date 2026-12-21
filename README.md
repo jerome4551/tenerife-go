@@ -126,6 +126,16 @@ senderismo (37) y gastronomía (37). Todas estas cifras las coteja
 `tools/auditar_readme.js` contra los datos: si cambian y este fichero no, la
 auditoría se pone en rojo.
 
+Los filtros del mapa (las categorías, el buscador, los favoritos y
+«Accesible en bus (500 m)») van por una sola regla, `lugarVisible()`: la
+usan las marcas del mapa y el contador del panel de categorías. Lo que
+enseña qué filtros hay puestos lo pone `pintarFiltros()` al final de cada
+repintado, y `quitarFiltrosQueEsconden()` quita los que esconden un lugar
+al que se va (el ℹ️ de «Ruta del día», un enlace, el buscador), y solo
+esos. **Un filtro nuevo va en esa regla**: si no, el mapa y el contador
+dejan de decir lo mismo, como le pasó a «Accesible en bus» hasta el 21 de
+diciembre de 2026. Lo vigila `tools/probar_filtros_mapa.js`.
+
 ### Idiomas
 
 Dos estructuras distintas, y conviene no confundirlas:

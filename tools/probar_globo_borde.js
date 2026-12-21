@@ -42,19 +42,22 @@
  *   3. los tres lugares más cerca de cada lado del límite del mapa (norte, este, sur y oeste), en escritorio
  *      (1280 x 900) y en el móvil (390 x 844): se abre de cero index.html#lugar=ID y se mira que sale su globo, que no
  *      hay ningún error de página y que, entre el segundo 3 y el 6, el mapa no se mueve solo;
- *   4. que el control sabe ver el fallo: con keepInView puesto a mano en el globo del lugar más al norte, en
- *      escritorio, vuelve el error.
+ *   4. que el control sabe ver el fallo: con keepInView puesto a mano en el globo del lugar más al norte, abierto en
+ *      escritorio mientras el mapa se mueve hacia él, vuelve el error.
  *   5. en esas mismas aperturas, el globo entero dentro del mapa: ni por arriba (debajo de la barra) ni su marcador
  *      por abajo; su ✕ a la vista; nada cortado por los lados; y, si se ha acortado, que su contenido se desliza;
  *   6. lo mismo en un portátil (1366 x 768) con los globos altos que se salían por abajo;
- *   7. que el control sabe ver el corte: sin el arreglo (TG_GLOBO.activo = false), el globo del lugar más al norte, en
- *      escritorio, vuelve a quedar cortado por arriba, y el del kayak de Punta de Teno, en el portátil, por abajo;
+ *   7. que el control sabe ver el corte: sin el arreglo (TG_GLOBO.activo = false), el globo del lugar más al norte,
+ *      abierto en escritorio mientras el mapa se mueve hacia él, vuelve a quedar cortado por arriba, y el del kayak de
+ *      Punta de Teno, en el portátil, por abajo;
+ *   7b. que con su enlace, que lo abre con el mapa quieto (abrirGlobo, nota 149), el del norte cabe aunque falte el
+ *      arreglo;
  *   8. que un globo que cabe no cambia: abierto con el arreglo y sin él, el mismo sitio, el mismo alto y el mapa en
  *      el mismo punto;
  *   9. que un globo acortado se lee entero: con la rueda, encima del globo, se llega a lo último (el botón del coche)
- *      y el mapa no se mueve.
+ *      y el mapa no se mueve (el del norte, abierto mientras el mapa se mueve, que es como se acorta en escritorio).
  *  10. que nada de lo de dentro se sale del globo por los lados, en el móvil (390 px), en una tableta (768 px) y en
- *      escritorio (1280 px), con un lugar de en medio, el del norte acortado y un anuncio de prueba (sin red: se pinta
+ *      escritorio (1280 px), con un lugar de en medio, el del norte y un anuncio de prueba (sin red: se pinta
  *      con renderAdMarkers); que el margen de la derecha no es menor que el de la izquierda (de 768 a 1199 px se
  *      quedaba en 7 px, y el de la izquierda, en 22); que lo de dentro mide lo que mide .popup-inner en ese tamaño
  *      (280 y 320 px), y que el globo está centrado en su marcador;
@@ -72,6 +75,13 @@
  *      cierra, cabe en el mapa (ni cortado por arriba ni con su marcador por debajo del borde) y su ✕ se puede tocar;
  *  13. que el control sabe ver el fallo: sin sujetar el marcador (TG_GLOBO.sujeta = false), en el iPhone SE dentro de
  *      Safari el globo vuelve a cerrarse solo.
+ *
+ * EL GLOBO, CON EL MAPA QUIETO (nota 149, 21 de diciembre de 2026). Desde abrirGlobo(), el enlace #lugar= abre el globo
+ * cuando el mapa ha terminado de moverse, y no a la vez. El corte de arriba del lugar más al norte y el bucle de
+ * keepInView salían de abrirlo con el mapa aún en marcha: con el mapa quieto, autoPan hace sitio y en escritorio el globo
+ * cabe entero, también sin el arreglo (7b). Pero un globo puede seguir abriéndose con el mapa en marcha: un toque en un
+ * marcador mientras el mapa aún se desliza. Por eso el 4, el 7 (el del norte) y el 9 lo abren así, a propósito, como lo
+ * abría antes el enlace: el arreglo y la falta de keepInView se siguen probando donde hacen falta.
  * Sale con 1 si algo falla.
  */
 'use strict';
@@ -134,7 +144,9 @@ const { chromium } = require(process.env.TGO_PLAYWRIGHT || '/opt/node22/lib/node
 const BASE = 'http://127.0.0.1:' + PUERTO + '/index.html';
 const VISTAS = [{ nombre: 'escritorio', width: 1280, height: 900, movil: false }, { nombre: 'móvil', width: 390, height: 844, movil: true }];
 
-async function abrir(b, vista, id, conKeepInView, sinArreglo) {
+/* enMovimiento: el globo, abierto mientras el mapa se mueve hacia el lugar, como un toque en su marcador con el mapa aún
+   deslizándose, o como lo abría el enlace antes de abrirGlobo() (nota 149) */
+async function abrir(b, vista, id, conKeepInView, sinArreglo, enMovimiento) {
   const ctx = await b.newContext({ viewport: { width: vista.width, height: vista.height }, isMobile: vista.movil, hasTouch: vista.movil, serviceWorkers: 'block' });
   await ctx.route('**/*', r => { let h = ''; try { h = new URL(r.request().url()).host; } catch (e) {} return h === '127.0.0.1:' + PUERTO ? r.continue() : r.abort(); });
   await ctx.addInitScript(() => { try { localStorage.setItem('tenerife.tour.seen', '99'); localStorage.setItem('tgo_consent', JSON.stringify({ v: 'denied', t: Date.now() })); localStorage.setItem('tg_lang', 'es'); } catch (e) {} });
@@ -147,17 +159,24 @@ async function abrir(b, vista, id, conKeepInView, sinArreglo) {
     await p.goto(BASE + '?v=' + Date.now(), { waitUntil: 'load', timeout: 90000 });
     await p.waitForFunction(() => typeof markerMap === 'object' && Object.keys(markerMap).length > 100, null, { timeout: 60000 });
     await p.waitForTimeout(1500);
-    await p.evaluate(([id, apagado]) => { if (typeof TG_GLOBO !== 'undefined') TG_GLOBO.activo = !apagado; location.hash = 'lugar=' + id; }, [id, sinArreglo]);
+    await p.evaluate(([id, apagado, mov]) => {
+      if (typeof TG_GLOBO !== 'undefined') TG_GLOBO.activo = !apagado;
+      if (!mov) { location.hash = 'lugar=' + id; return; }
+      const x = places.find(q => q.id === id), m = markerMap[id];
+      map.setView([x.lat, x.lng], 14, { animate: true }); clusterGroup.zoomToShowLayer(m, () => m.openPopup());
+    }, [id, sinArreglo, !!enMovimiento]);
   } else {
     /* la prueba del fallo: la app abierta sin enlace, keepInView puesto a mano en el globo y luego el enlace */
     await p.goto(BASE + '?v=' + Date.now(), { waitUntil: 'load', timeout: 90000 });
     await p.waitForFunction(() => typeof markerMap === 'object' && Object.keys(markerMap).length > 100, null, { timeout: 60000 });
     await p.waitForTimeout(1500);
-    await p.evaluate(id => {
+    await p.evaluate(([id, mov]) => {
       const ponKeep = () => { const m = markerMap[id]; if (m && m.getPopup()) m.getPopup().options.keepInView = true; };
       ponKeep(); map.on('layeradd', ponKeep);   // si el grupo de marcadores lo vuelve a crear
-      location.hash = 'lugar=' + id;
-    }, id);
+      if (!mov) { location.hash = 'lugar=' + id; return; }
+      const x = places.find(q => q.id === id), m = markerMap[id];
+      map.setView([x.lat, x.lng], 14, { animate: true }); clusterGroup.zoomToShowLayer(m, () => m.openPopup());
+    }, [id, !!enMovimiento]);
   }
   /* la bienvenida sale en cada apertura: se entra con «Comenzar», como cualquiera, para ver lo que se ve */
   await p.waitForTimeout(1200);
@@ -253,12 +272,14 @@ const cuenta = r => 'arriba ' + r.arriba + ' px, abajo ' + r.abajo + ' px' + (r.
   }
   console.log('\n=== 4. el control sabe ver el fallo ===');
   const norte = elegidos.find(x => x.lado === 'norte').id;
-  const r = await abrir(b, VISTAS[0], norte, true);
-  ok(r.err.some(e => /Maximum call stack/.test(e)), 'con keepInView puesto a mano, #lugar=' + norte + ' en escritorio vuelve a dar «Maximum call stack size exceeded»', r.err);
+  const r = await abrir(b, VISTAS[0], norte, true, undefined, true);
+  ok(r.err.some(e => /Maximum call stack/.test(e)), 'con keepInView puesto a mano, el globo de ' + norte + ' abierto en escritorio mientras el mapa se mueve vuelve a dar «Maximum call stack size exceeded»', r.err);
 
   console.log('\n=== 7. el control sabe ver el corte: sin el arreglo ===');
-  const sinN = await abrir(b, VISTAS[0], norte, false, true);
-  ok(sinN.globo === norte && sinN.arriba < 0, 'sin el arreglo, ' + norte + ' en escritorio vuelve a quedar cortado por arriba (' + sinN.arriba + ' px)', sinN);
+  const sinN = await abrir(b, VISTAS[0], norte, false, true, true);
+  ok(sinN.globo === norte && sinN.arriba < 0, 'sin el arreglo, ' + norte + ' abierto en escritorio mientras el mapa se mueve vuelve a quedar cortado por arriba (' + sinN.arriba + ' px)', sinN);
+  const sinQ = await abrir(b, VISTAS[0], norte, false, true);
+  ok(sinQ.globo === norte && sinQ.arriba >= 0, '7b. con su enlace, que lo abre con el mapa quieto (nota 149), ' + norte + ' en escritorio cabe aunque falte el arreglo (arriba ' + sinQ.arriba + ' px)', sinQ);
   const sinK = await abrir(b, PORTATIL, 'kayak-punta-teno', false, true);
   ok(sinK.globo === 'kayak-punta-teno' && sinK.abajo < 0, 'sin el arreglo, el kayak de Punta de Teno en el portátil vuelve a quedar cortado por abajo (' + sinK.abajo + ' px)', sinK);
 
@@ -276,9 +297,16 @@ const cuenta = r => 'arriba ' + r.arriba + ' px, abajo ' + r.abajo + ' px' + (r.
     await ctx.route('**/*', q => { let h = ''; try { h = new URL(q.request().url()).host; } catch (e) {} return h === '127.0.0.1:' + PUERTO ? q.continue() : q.abort(); });
     await ctx.addInitScript(() => { try { localStorage.setItem('tenerife.tour.seen', '99'); localStorage.setItem('tgo_consent', JSON.stringify({ v: 'denied', t: Date.now() })); localStorage.setItem('tg_lang', 'es'); } catch (e) {} });
     const p = await ctx.newPage();
-    await p.goto(BASE + '?v=' + Date.now() + '#lugar=' + norte, { waitUntil: 'load', timeout: 90000 });
+    await p.goto(BASE + '?v=' + Date.now(), { waitUntil: 'load', timeout: 90000 });
+    await p.waitForFunction(() => typeof markerMap === 'object' && Object.keys(markerMap).length > 100, null, { timeout: 60000 });
     await p.waitForTimeout(1200);
     await p.evaluate(() => { const c = document.getElementById('v19-welcome-start'); if (c && c.offsetParent) c.click(); }).catch(() => {});
+    await p.waitForTimeout(800);
+    /* abierto mientras el mapa se mueve, que es como se acorta en escritorio (nota 149) */
+    await p.evaluate(id => {
+      const x = places.find(q => q.id === id), m = markerMap[id];
+      map.setView([x.lat, x.lng], 14, { animate: true }); clusterGroup.zoomToShowLayer(m, () => m.openPopup());
+    }, norte);
     await p.waitForTimeout(4800);
     const antes = await p.evaluate(() => { const g = document.querySelector('.leaflet-popup .popup-inner'), r = g.getBoundingClientRect(), c = map.getCenter();
       return { recortado: g.classList.contains('globo-encajado'), x: r.left + r.width / 2, y: r.top + r.height / 2, zoom: map.getZoom(), centro: [c.lat, c.lng] }; });
@@ -292,7 +320,7 @@ const cuenta = r => 'arriba ' + r.arriba + ' px, abajo ' + r.abajo + ' px' + (r.
       return { alFinal: g.scrollTop + g.clientHeight >= g.scrollHeight - 1, ultimo: ult.className, seVe: !!(e && ult.contains(e)), zoom: map.getZoom(), centro: [c.lat, c.lng] };
     });
     ok(antes.recortado && fin.alFinal && fin.seVe && fin.zoom === antes.zoom && Math.abs(fin.centro[0] - antes.centro[0]) < 1e-9 && Math.abs(fin.centro[1] - antes.centro[1]) < 1e-9,
-      norte + ' en escritorio, acortado: con la rueda se llega a lo último (' + fin.ultimo + ') y el mapa no se mueve', { antes, fin });
+      norte + ' en escritorio, abierto mientras el mapa se mueve y acortado: con la rueda se llega a lo último (' + fin.ultimo + ') y el mapa no se mueve', { antes, fin });
     await ctx.close();
   }
 

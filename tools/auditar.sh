@@ -153,6 +153,10 @@ control localidades.py python3 tools/localidades.py --comprobar
 # tools/nombres_chinos_mapa.py y tiene que estar al dia (Jerome, 31 de octubre de 2026).
 control nombres_chinos_mapa.py python3 tools/nombres_chinos_mapa.py --comprobar
 control auditar_mapa.js node tools/auditar_mapa.js "$PUERTO"
+echo; echo "════════ los filtros del mapa: una sola regla para lo que se ve, lo que se cuenta y a donde se va ════════"
+# Desde el 21 de diciembre de 2026 (nota 149). Jerome: con «Accesible en bus (500 m)» el mapa pasaba de 157 marcas a 46
+# y el contador del panel de categorias seguia en 1.147. Tambien el panel con el teclado.
+control probar_filtros_mapa.js node tools/probar_filtros_mapa.js "$PUERTO"
 # El globo de un lugar del borde de la isla, abierto con su enlace (3 de diciembre de 2026): con keepInView, en
 # escritorio, Benijo o el faro de Anaga chocaban con maxBounds hasta «Maximum call stack size exceeded». Los tres
 # lugares mas cerca de cada lado del limite, en escritorio y en el movil: su globo, sin errores y el mapa quieto.

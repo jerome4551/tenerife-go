@@ -1923,6 +1923,12 @@ window.onunhandledrejection = function(e) {
   .cat-sheet-bus-icon { font-size: 1.1rem; }
   .cat-sheet-bus-label { flex: 1; font-size: 0.78rem; color: var(--text); font-family: 'DM Sans', sans-serif; }
   .cat-sheet-bus-sub { font-size: 0.65rem; color: var(--muted); }
+  /* encendido y sin ninguna línea: el porqué, en la misma fila (nota 149) */
+  .cat-sheet-bus-aviso { font-size: 0.65rem; color: #f5c76b; margin-top: 2px; }
+  /* con el teclado (nota 149): las categorías y las dos filas, con el aro de los botones; el título, donde entra el foco
+     al abrir, sin aro */
+  .cat-chip:focus-visible, .cat-sheet-bus-row:focus-visible { outline: 2px solid #D4AF37; outline-offset: -2px; }
+  #cat-sheet-title:focus { outline: none; }
 
   /* ── Switch del bus (reutiliza el estilo existente) ── */
   .cat-sheet-switch {
@@ -6243,13 +6249,13 @@ window.onunhandledrejection = function(e) {
   <div class="cat-overlay" id="cat-overlay" onclick="closeCategorySheet()"></div>
 
   <!-- BOTTOM SHEET CATEGORÍAS -->
-  <div class="cat-sheet" id="cat-sheet" onclick="event.stopPropagation()">
+  <div class="cat-sheet" id="cat-sheet" role="dialog" aria-modal="true" aria-labelledby="cat-sheet-title" onclick="event.stopPropagation()">
     <div class="cat-sheet-handle"></div>
     <div class="cat-sheet-header">
-      <span class="cat-sheet-title" id="cat-sheet-title" data-tx="catTitulo">Categorías</span>
-      <button class="cat-sheet-clear" id="cat-sheet-clear-btn" onclick="clearCategoryFilter()" data-tx-aria="ariaQuitarFiltros" aria-label="Quitar filtros de categoría" data-tx="catMostrarTodos">Mostrar todos</button>
+      <span class="cat-sheet-title" id="cat-sheet-title" tabindex="-1" data-tx="catTitulo">Categorías</span>
+      <button class="cat-sheet-clear" id="cat-sheet-clear-btn" onclick="mostrarTodosHoja()" data-tx-aria="ariaQuitarFiltros" aria-label="Quitar filtros de categoría" data-tx="catMostrarTodos">Mostrar todos</button>
     </div>
-    <div class="cat-visible-count" id="cat-visible-count"></div>
+    <div class="cat-visible-count" id="cat-visible-count" aria-live="polite"></div>
 
     <!-- TABS de grupos -->
     <div class="cat-tabs" id="cat-tabs"></div>
@@ -6271,13 +6277,14 @@ window.onunhandledrejection = function(e) {
 
     <!-- Separador + toggle bus -->
     <div class="cat-sheet-sep"></div>
-    <div class="cat-sheet-bus-row" id="cat-sheet-bus-row" onclick="toggleBusAccessFilter(event)">
-      <span class="cat-sheet-bus-icon">🚏</span>
+    <div class="cat-sheet-bus-row" id="cat-sheet-bus-row" role="switch" tabindex="0" aria-checked="false" aria-labelledby="cat-sheet-bus-label" aria-describedby="cat-sheet-bus-sub" onclick="toggleBusAccessFilter(event)">
+      <span class="cat-sheet-bus-icon" aria-hidden="true">🚏</span>
       <div style="flex:1">
         <div class="cat-sheet-bus-label" id="cat-sheet-bus-label" data-tx="catSoloBus">Solo accesibles en bus</div>
-        <div class="cat-sheet-bus-sub" data-tx="catSoloBusSub">Paradas TITSA en 500 m</div>
+        <div class="cat-sheet-bus-sub" id="cat-sheet-bus-sub" data-tx="catSoloBusSub">Paradas TITSA en 500 m</div>
+        <div class="cat-sheet-bus-aviso" id="cat-sheet-bus-aviso" data-tx="busAccesoSinLineas" hidden>Active al menos una línea</div>
       </div>
-      <div class="cat-sheet-switch"></div>
+      <div class="cat-sheet-switch" aria-hidden="true"></div>
     </div>
     <div style="height:10px;flex-shrink:0;"></div>
   </div>
@@ -17058,31 +17065,53 @@ const BUS_ACCESS_RADIUS_M = 500;
 // Estado del toggle — solo en memoria (sin localStorage para evitar XSS/injection)
 let showOnlyBusAccessible = false;
 
-/**
- * Devuelve true si `place` tiene al menos una parada de alguna línea activa
- * a menos de BUS_ACCESS_RADIUS_M metros.
- * SEGURIDAD: usa solo datos locales (TITSA_LINES), sin fetch externo.
- */
-function placeHasActiveBusStop(place) {
-  // Sólo filtra si hay líneas activas en el mapa
-  if (!busActiveLines || busActiveLines.size === 0) return false;
-  for (const lineId of busActiveLines) {
-    const line = TITSA_LINES.find(l => l.id === lineId);
-    if (!line) continue;
-    for (const stop of line.paradas) {
-      if (haversineMeters(place.lat, place.lng, stop.lat, stop.lng) <= BUS_ACCESS_RADIUS_M) {
-        return true;
-      }
+/* Los lugares con una parada de alguna línea encendida a BUS_ACCESS_RADIUS_M metros o menos (SEGURIDAD: solo datos de
+   aquí, TITSA_LINES, sin fetch). Se calculan una vez por cada juego de líneas encendidas y no lugar por lugar en cada
+   repintado (nota 149, 21 de diciembre de 2026): ahora también los cuenta el panel de categorías, y con 30 líneas eran
+   270 ms cada vez en un móvil lento (Chromium con la CPU ×4). Las paradas van por casillas de 0,005° de latitud y 0,006°
+   de longitud, más de 500 m las dos en toda la isla: una parada a 500 m o menos está en la casilla del lugar o en una de
+   las ocho de alrededor, y se mide con la misma cuenta de siempre (haversineMeters). Sin ninguna línea, ninguno: el
+   filtro deja el mapa vacío y lo dice (busAccesoSinLineas). tools/probar_filtros_mapa.js lo coteja con la cuenta de
+   antes, parada por parada.
+   Se pregunta una vez por lugar: ver si las líneas son las mismas es una consulta por línea, sin copiar ni ordenar nada
+   (ordenarlas en cada pregunta costaba 80 ms por recuento con las 191 líneas encendidas). */
+let _enBus = { lineas: null, lugares: 0, ids: new Set() };
+function _mismasLineas(c) {
+  if (!c || c.size !== busActiveLines.size || _enBus.lugares !== places.length) return false;
+  for (const id of busActiveLines) if (!c.has(id)) return false;
+  return true;
+}
+function lugaresEnBus() {
+  if (_mismasLineas(_enBus.lineas)) return _enBus.ids;
+  const ids = new Set(), CLAT = 0.005, CLNG = 0.006, casillas = new Map();
+  busActiveLines.forEach(id => {
+    const line = TITSA_LINES.find(l => l.id === id);
+    if (line) line.paradas.forEach(st => {
+      const k = Math.floor(st.lat / CLAT) + ':' + Math.floor(st.lng / CLNG);
+      if (!casillas.has(k)) casillas.set(k, []);
+      casillas.get(k).push(st);
+    });
+  });
+  if (casillas.size) places.forEach(p => {
+    const i = Math.floor(p.lat / CLAT), j = Math.floor(p.lng / CLNG);
+    for (let a = -1; a <= 1; a++) for (let b = -1; b <= 1; b++) {
+      const c = casillas.get((i + a) + ':' + (j + b));
+      if (c && c.some(st => haversineMeters(p.lat, p.lng, st.lat, st.lng) <= BUS_ACCESS_RADIUS_M)) { ids.add(p.id); return; }
     }
-  }
-  return false;
+  });
+  _enBus = { lineas: new Set(busActiveLines), lugares: places.length, ids };
+  return ids;
+}
+function placeHasActiveBusStop(place) {
+  return lugaresEnBus().has(place.id);
 }
 
 function toggleBusAccessFilter(e) {
   if (e) e.stopPropagation();
   showOnlyBusAccessible = !showOnlyBusAccessible;
-  const wrap = document.getElementById('bus-access-toggle');
-  if (wrap) wrap.classList.toggle('active', showOnlyBusAccessible);
+  /* los dos interruptores, en el acto: el del panel no se encendía nunca hasta la nota 149 (miraba una variable que
+     nadie ponía) */
+  syncBusAccessToggleUI();
   updateMarkers();
 }
 
@@ -17248,21 +17277,14 @@ function updateDiceLabel() {
   b.title = SURPRISE_I18N[lg];
   b.setAttribute('aria-label', SURPRISE_I18N[lg]);
 }
-// Lo que puede salir en el dado: lo que se sugiere (lugarSugerible), con los
-// filtros de la vista (categorias, favoritos); si con ellos no queda nada, todo
-// lo que se sugiere.
+// Lo que puede salir en el dado: lo que se sugiere (lugarSugerible) y se ve en
+// el mapa, con la regla de sus filtros (lugarVisible: categorias, buscador,
+// favoritos y «Accesible en bus»); si con ellos no queda nada, todo lo que se
+// sugiere. Hasta la nota 149 llevaba su propia lista, sin el bus ni el buscador:
+// con «Accesible en bus» volaba a lugares escondidos y no se abria nada.
 function dadoPool() {
-  var todos = places.filter(lugarSugerible), pool = todos;
-  if (typeof selectedCategories !== 'undefined' && selectedCategories.size > 0) {
-    pool = pool.filter(function (p) {
-      return selectedCategories.has(p.category) ||
-             (p.cats && p.cats.some(function (c) { return selectedCategories.has(c); }));
-    });
-  }
-  if (typeof showOnlyFavorites !== 'undefined' && showOnlyFavorites &&
-      typeof favorites !== 'undefined' && favorites.size > 0) {
-    pool = pool.filter(function (p) { return favorites.has(p.id); });
-  }
+  var todos = places.filter(lugarSugerible);
+  var pool = todos.filter(function (p) { return lugarVisible(p); });
   return pool.length ? pool : todos;
 }
 function surpriseMe() {
@@ -17271,16 +17293,10 @@ function surpriseMe() {
     if (b) { b.classList.remove('spin'); void b.offsetWidth; b.classList.add('spin'); }
     var pool = dadoPool();
     var p = pool[Math.floor(Math.random() * pool.length)];
+    /* sin ninguno a la vista, sale uno de toda la isla: fuera los filtros que lo esconden, para que se abra (nota 149) */
+    if (!lugarVisible(p) && quitarFiltrosQueEsconden(p)) updateMarkers({ immediate: true });
     map.flyTo([p.lat, p.lng], 15, { duration: 1.1 });
-    setTimeout(function () {
-      var marker = markerMap[p.id];
-      if (!marker) return;
-      if (typeof clusterGroup !== 'undefined' && clusterGroup.hasLayer(marker)) {
-        clusterGroup.zoomToShowLayer(marker, function () { marker.openPopup(); });
-      } else {
-        marker.openPopup();
-      }
-    }, 1150);
+    abrirGlobo(p.id);                    // al acabar el vuelo (nota 149)
   } catch (e) {}
 }
 updateDiceLabel();
@@ -17451,6 +17467,18 @@ function gestosZoom(map) {
   }, { capture: true, passive: true });
   cont.addEventListener('touchcancel', function () { uno = null; dos = null; toque = null; }, { capture: true, passive: true });
 }
+
+/* Leaflet 1.9.4: map.hasLayer(undefined) no devuelve false, da un TypeError (busca la capa por su sello). Y markercluster
+   lo pregunta así: zoomToShowLayer(), con el que se abre el globo de un lugar (el dado, Intro, una sugerencia, #lugar=, el
+   ℹ️ de una ruta…), espera a cada movimiento del mapa hasta que se ve el marcador o su grupo, y si entretanto el mapa se
+   rehace (un filtro, el idioma), el marcador viejo se queda sin grupo (__parent). Desde ese momento cada movimiento del
+   mapa daba el error, y lo que esperaba detrás a ese mismo movimiento, como el globo del siguiente lugar, ya no llegaba
+   (nota 149, 21 de diciembre de 2026: lo vio tools/probar_filtros_mapa.js). Sin capa, no la tiene: la espera vieja se
+   queda sin hacer nada. */
+(function () {
+  const tiene = L.Map.prototype.hasLayer;
+  L.Map.include({ hasLayer: function (capa) { return !!capa && tiene.call(this, capa); } });
+})();
 
 map = L.map('map', {
   maxBounds: tenerifeBounds,
@@ -18338,6 +18366,41 @@ const clusterGroup = L.markerClusterGroup({
   }
 });
 map.addLayer(clusterGroup);
+
+/* ── EL GLOBO DE UN LUGAR, CON EL MAPA QUIETO (nota 149, 21 de diciembre de 2026) ─────────────────────────────────────
+   Ir a un lugar es mover el mapa hasta él (setView o flyTo) y abrir su globo con clusterGroup.zoomToShowLayer(). Cada sitio
+   lo hacía a su manera, a la vez que el movimiento o con un temporizador fijo. Si zoomToShowLayer() tiene que mover el mapa,
+   espera a que acabe; pero si ese final le llega mientras markercluster todavía anima sus grupos (el zoom de quien lo llamó
+   acaba de cambiar), no lo da por bueno y, cuando solo esperaba un desplazamiento, ya no vuelve a mirar: el globo no se
+   abría. Lo vio tools/probar_filtros_mapa.js con la máquina cargada, con un enlace #lugar=. Ahora el globo se abre aquí, con
+   el mapa quieto: sin moverse (entre movestart y moveend), sin zoom animado y sin grupos animándose. Si llega otra petición
+   antes, manda la última. */
+let _mapaSeMueve = false, _cancelarGlobo = null;
+map.on('movestart', function () { _mapaSeMueve = true; });
+map.on('moveend', function () { _mapaSeMueve = false; });
+function abrirGlobo(id) {
+  if (_cancelarGlobo) _cancelarGlobo();
+  let hecho = false;
+  const cancelar = function () {
+    hecho = true;
+    map.off('moveend', mirar); clusterGroup.off('animationend', mirar);
+    if (_cancelarGlobo === cancelar) _cancelarGlobo = null;
+  };
+  /* dos cuadros después: un zoom animado empieza en el cuadro siguiente al de quien lo pide */
+  function mirar() {
+    requestAnimationFrame(function () { requestAnimationFrame(function () {
+      if (hecho || _mapaSeMueve || map._animatingZoom || clusterGroup._inZoomAnimation) return;
+      cancelar();
+      const m = markerMap[id];
+      if (!m) return;
+      if (clusterGroup.hasLayer(m)) clusterGroup.zoomToShowLayer(m, function () { m.openPopup(); });
+      else m.openPopup();
+    }); });
+  }
+  _cancelarGlobo = cancelar;
+  map.on('moveend', mirar); clusterGroup.on('animationend', mirar);
+  mirar();
+}
 
 /* ── EL GLOBO, SU MARCADOR Y LOS BOTONES FLOTANTES (4 de diciembre de 2026, nota 101) ─────────────
    Dos cosas que la auditoría del 4 de diciembre midió tocando de verdad el marcador de un lugar:
@@ -19503,48 +19566,105 @@ function toggleCategorySheet(e) {
     sheet.classList.add('open');
     overlay.classList.add('open');
     document.getElementById('category-btn').classList.add('active');
+    /* el foco entra en el panel, que tapa el mapa: con el teclado se sigue desde aquí (nota 149). Con el ratón o el
+       dedo no se ve nada: el título no lleva aro */
+    const tit = document.getElementById('cat-sheet-title');
+    if (tit) tit.focus({ preventScroll: true });
   }
 }
 
 function closeCategorySheet() {
-  document.getElementById('cat-sheet').classList.remove('open');
+  const sheet = document.getElementById('cat-sheet');
+  const dentro = sheet.contains(document.activeElement);
+  sheet.classList.remove('open');
   document.getElementById('cat-overlay').classList.remove('open');
   document.getElementById('category-btn').classList.remove('active');
+  /* y vuelve al botón que lo abre, si estaba dentro (al cerrarlo con Escape, con «atrás» o tocando fuera) */
+  if (dentro) document.getElementById('category-btn').focus({ preventScroll: true });
 }
+
+/* «Mostrar todos», en el panel de categorías: quita sus dos filtros, las categorías y «Accesible en bus» (nota 149; antes
+   solo las categorías, y con el bus encendido no se mostraban todos). Los favoritos y el buscador no son del panel. */
+function mostrarTodosHoja() {
+  if (showOnlyBusAccessible) { showOnlyBusAccessible = false; syncBusAccessToggleUI(); }
+  clearCategoryFilter();
+}
+
+/* El panel con el teclado (nota 149): las categorías y el interruptor del bus se activan con Intro y con Espacio, como un
+   botón; Escape lo cierra; y el Tab no se sale de él, que tapa el mapa. Hasta entonces el Tab pasaba por «Mostrar
+   todos» y las pestañas y se iba al mapa de detrás: ni las categorías ni «Accesible en bus» se podían elegir. */
+document.addEventListener('keydown', function (ev) {
+  const sheet = document.getElementById('cat-sheet');
+  if (!sheet || !sheet.classList.contains('open')) return;
+  const a = document.activeElement, dentro = !!a && sheet.contains(a);
+  if (!dentro && a && a !== document.body) return;
+  if (ev.key === 'Escape') { ev.preventDefault(); closeCategorySheet(); return; }
+  if (ev.key === 'Tab') {
+    const L = [...sheet.querySelectorAll('button, [tabindex="0"]')].filter(e => !e.disabled && !e.hidden && e.getClientRects().length);
+    if (!L.length) return;
+    const i = L.indexOf(a);
+    if (ev.shiftKey ? i <= 0 : (i === -1 || i === L.length - 1)) { ev.preventDefault(); L[ev.shiftKey ? L.length - 1 : 0].focus(); }
+    return;
+  }
+  if (dentro && (ev.key === 'Enter' || ev.key === ' ' || ev.key === 'Spacebar')) {
+    const b = a.closest('[role="button"], [role="switch"]');
+    if (!b || b.tagName === 'BUTTON' || !sheet.contains(b)) return;
+    ev.preventDefault();
+    b.click();
+  }
+});
 
 // Tab activo en el sheet
 let _activeCatTab = CAT_GROUPS[0].id;
 
+/* «Solo este» (mantener pulsada una categoría): cuándo se soltó la última pulsación larga, o -1 mientras se mantiene. El
+   clic que llega al soltar no la quita (nota 149): el panel se rehace en la pulsación y, con el dedo, ese clic cae en la
+   categoría nueva y la apagaba. */
+let _soloEste = 0;
+document.addEventListener('pointerup', () => { if (_soloEste === -1) _soloEste = Date.now(); }, true);
+document.addEventListener('pointercancel', () => { if (_soloEste === -1) _soloEste = Date.now(); }, true);
+
+/* El contador del panel de categorías: lo que enseña el mapa, con la misma regla (lugarVisible), y con «de» en cuanto hay
+   algún filtro puesto, también «Accesible en bus», el buscador o los favoritos solos (nota 149: hasta entonces solo con
+   alguna categoría elegida, y contando solo categorías y favoritos). Con `cuantos`, lo que el mapa acaba de pintar, no se
+   vuelve a contar; sin él y con el panel cerrado no hace falta pintarlo: se pinta al abrirlo. */
+function pintarContadorHoja(cuantos) {
+  const countEl = document.getElementById('cat-visible-count');
+  if (!countEl) return;
+  const abierta = document.getElementById('cat-sheet').classList.contains('open');
+  if (typeof cuantos !== 'number' && !abierta) return;
+  const L = t();
+  /* La palabra, con la forma que toca a la cifra (bloque 5b, 27 de noviembre de 2026). Con .pop() salía siempre la
+     última forma, y en polaco esa vale para unas cifras y no para otras: «1031 miejsc» está bien, pero «1044
+     miejsc» no, es «1044 miejsca» (las que acaban en 2, 3 o 4, salvo 12, 13 y 14). Ahora la elige pluralIdx(),
+     como en plural(). Con algún filtro puesto («10 de 1044») la palabra va detrás de «de», y es la de la
+     píldora de abajo, que dice lo mismo (L.places): en polaco «z 1044 miejsc», en alemán «von 1044 Orten»; con
+     plural() salía «z 1044 miejsca» y «von 1044 Orte». */
+  if (hayFiltroLugares()) {
+    const visible = typeof cuantos === 'number' ? cuantos : places.filter(lugarVisible).length;
+    countEl.innerHTML = `<span>${visible}</span> ${L.of} ${places.length} ${L.places}`;
+  } else {
+    const formas = (tx('contadorLugares') || '').split('|');
+    countEl.innerHTML = `<span>${places.length}</span> ${formas[pluralIdx(places.length, formas.length)]}`;
+  }
+}
+
 function _buildCatSheet() {
   const _casc = _catCascade; _catCascade = false;
   const L = t();
+  /* con el teclado, el foco se queda en el mismo control aunque el panel se rehaga (la pestaña o la categoría que se
+     acaba de pulsar): sin esto se iba al principio de la página (nota 149) */
+  const _sheet = document.getElementById('cat-sheet'), _a = document.activeElement;
+  const _volver = _a && _sheet.contains(_a) && _a.dataset ? (_a.dataset.category ? '#cat-grid [data-category="' + CSS.escape(_a.dataset.category) + '"]'
+    : _a.dataset.grupo ? '#cat-tabs [data-grupo="' + CSS.escape(_a.dataset.grupo) + '"]' : null) : null;
   // Título y botón limpiar
   document.getElementById('cat-sheet-title').textContent = L.filterLabel || 'Categorías';
   const clearBtn = document.getElementById('cat-sheet-clear-btn');
-  /* tambien lleva data-tx="catMostrarTodos": lo pinta applyUiTx() */
-  clearBtn.classList.toggle('active', selectedCategories.size > 0);
+  /* tambien lleva data-tx="catMostrarTodos": lo pinta applyUiTx(). Quita las categorías y el bus (mostrarTodosHoja) */
+  clearBtn.classList.toggle('active', selectedCategories.size > 0 || showOnlyBusAccessible);
 
-  // Contador de lugares visibles
-  const countEl = document.getElementById('cat-visible-count');
-  if (countEl) {
-    const visible = places.filter(p => {
-      const matchesCat = placeMatchesCat(p, selectedCategories);
-      const matchesFav = !showOnlyFavorites || favorites.has(p.id);
-      return matchesCat && matchesFav;
-    }).length;
-    /* La palabra, con la forma que toca a la cifra (bloque 5b, 27 de noviembre de 2026). Con .pop() salía siempre la
-       última forma, y en polaco esa vale para unas cifras y no para otras: «1031 miejsc» está bien, pero «1044
-       miejsc» no, es «1044 miejsca» (las que acaban en 2, 3 o 4, salvo 12, 13 y 14). Ahora la elige pluralIdx(),
-       como en plural(). Con alguna categoría elegida («10 de 1044») la palabra va detrás de «de», y es la de la
-       píldora de abajo, que dice lo mismo (L.places): en polaco «z 1044 miejsc», en alemán «von 1044 Orten»; con
-       plural() salía «z 1044 miejsca» y «von 1044 Orte». */
-    if (selectedCategories.size > 0) {
-      countEl.innerHTML = `<span>${visible}</span> ${L.of} ${places.length} ${L.places}`;
-    } else {
-      const formas = (tx('contadorLugares') || '').split('|');
-      countEl.innerHTML = `<span>${places.length}</span> ${formas[pluralIdx(places.length, formas.length)]}`;
-    }
-  }
+  // Contador de lugares visibles: lo mismo que el mapa (nota 149)
+  pintarContadorHoja();
 
   // Bus toggle label
   const busLbl = document.getElementById('cat-sheet-bus-label');
@@ -19557,7 +19677,10 @@ function _buildCatSheet() {
   CAT_GROUPS.forEach(group => {
     const hasActive = group.cats.some(c => selectedCategories.has(c));
     const tab = document.createElement('button');
+    tab.type = 'button';
     tab.className = 'cat-tab' + (_activeCatTab === group.id ? ' active' : '') + (hasActive ? ' has-active' : '');
+    tab.dataset.grupo = group.id;
+    tab.setAttribute('aria-pressed', _activeCatTab === group.id ? 'true' : 'false');
     tab.innerHTML = `<span class="cat-tab-dot"></span>${group.icon} ${getCatGroupLabel(group)}`;
     tab.onclick = (ev) => {
       ev.stopPropagation();
@@ -19582,6 +19705,11 @@ function _buildCatSheet() {
     const chip = document.createElement('div');
     chip.className = 'cat-chip' + (isActive ? ' active' : '');
     chip.dataset.category = key;
+    /* con el teclado, como un botón que se queda pulsado: Intro o Espacio (nota 149) */
+    chip.tabIndex = 0;
+    chip.setAttribute('role', 'button');
+    chip.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+    chip.setAttribute('aria-label', (L.categories[key] || key) + ' (' + count + ')');
     if (_casc && !window.__tgoRM) { chip.classList.add('chip-in'); chip.style.animationDelay = (Math.min(_ci, 20) * 22) + 'ms'; }
     chip.innerHTML = `
       <span class="cat-chip-check">✓</span>
@@ -19593,6 +19721,7 @@ function _buildCatSheet() {
     // Tap normal: toggle
     chip.onclick = (ev) => {
       ev.stopPropagation();
+      if (_soloEste === -1 || Date.now() - _soloEste < 500) return;    // el clic de soltar «Solo este»
       // Sin precios de menos de 2 dias, «las mas baratas» se piden antes en vivo;
       // si no llegan, no se filtra y se dice por que.
       if (key === 'gasolinera_barata' && !preciosGasFrescos()) {
@@ -19607,6 +19736,7 @@ function _buildCatSheet() {
     chip.addEventListener('pointerdown', () => {
       if (key === 'gasolinera_barata' && !preciosGasFrescos()) return;
       pressTimer = setTimeout(() => {
+        _soloEste = -1;
         selectedCategories.clear();
         selectedCategories.add(key);
         document.getElementById('category-btn').classList.add('has-filter');
@@ -19618,11 +19748,22 @@ function _buildCatSheet() {
     chip.addEventListener('pointerleave', () => clearTimeout(pressTimer));
     gridEl.appendChild(chip);
   });
+  if (_volver) { const x = document.querySelector(_volver); if (x) x.focus({ preventScroll: true }); }
 }
 
+/* El interruptor «Accesible en bus» del panel: encendido si lo está el filtro (nota 149: hasta entonces miraba
+   window._busAccessFilterActive, que nadie ponía, y no se encendía nunca), también para un lector de pantalla
+   (aria-checked); y encendido sin ninguna línea, el porqué en la misma fila, que el mapa se queda vacío y la píldora
+   que lo dice queda detrás del panel. */
 function syncBusRowUI() {
   const row = document.getElementById('cat-sheet-bus-row');
-  if (row) row.classList.toggle('active', !!window._busAccessFilterActive);
+  if (!row) return;
+  row.classList.toggle('active', showOnlyBusAccessible);
+  row.setAttribute('aria-checked', showOnlyBusAccessible ? 'true' : 'false');
+  const sinLineas = showOnlyBusAccessible && busActiveLines.size === 0;
+  const aviso = document.getElementById('cat-sheet-bus-aviso');
+  if (aviso) aviso.hidden = !sinLineas;
+  row.setAttribute('aria-describedby', sinLineas ? 'cat-sheet-bus-sub cat-sheet-bus-aviso' : 'cat-sheet-bus-sub');
 }
 
 function toggleCategoryDropdown(e) {
@@ -19730,17 +19871,14 @@ searchInput.addEventListener('keydown', (e) => {
   e.preventDefault();
   if (searchQuery.length < 2) return;
 
-  const filtered = places.filter(p =>
-    sinTildes(p.name).includes(searchQuery) ||
-    (p.alias && sinTildes(p.alias).includes(searchQuery)) ||
-    (p.cat && sinTildes(p.cat[currentLang] || p.cat.en || p.cat.es || '').includes(searchQuery)) ||
-    etiquetasBuscables(p).includes(searchQuery)
-  );
+  const filtered = places.filter(p => buscaEnLugar(p, searchQuery));
   if (filtered.length === 0) return;
 
   // 1. Bloquear filtro → guardar IDs y activar lock
   searchLockedIds = new Set(filtered.map(p => p.id));
   searchLocked = true;
+  /* uno solo es ir a ese lugar: si otro filtro lo esconde, ese fuera, como al elegir una sugerencia (nota 149) */
+  if (filtered.length === 1) quitarFiltrosQueEsconden(filtered[0]);
 
   // 2. Cerrar sugerencias
   document.getElementById('search-suggestions').classList.remove('open');
@@ -19748,24 +19886,17 @@ searchInput.addEventListener('keydown', (e) => {
   // 3. Redibujar mapa inmediatamente (solo los resultados filtrados)
   updateMarkers({ immediate: true });
 
-  // 4. Zoom — usamos coordenadas directas (no markerMap) para no depender del cluster
-  if (filtered.length === 1) {
-    const place = filtered[0];
+  /* 4. Zoom a los que se ven, con sus coordenadas (no las del cluster). Los demás filtros pueden esconder alguno, o
+     todos: hasta la nota 149 el mapa iba a donde estaban todos, también los escondidos, y con «Playas» elegida y
+     «teide» se iba al Teide a enseñar nada. Si no se ve ninguno no se mueve: la píldora lo dice («0 de 1147»). */
+  const vistos = filtered.filter(p => markerMap[p.id]);
+  if (vistos.length === 1) {
+    const place = vistos[0];
     map.flyTo([place.lat, place.lng], 16, { duration: 1.0 });
-    // Intentar abrir popup una vez terminado el vuelo
-    setTimeout(() => {
-      const marker = markerMap[place.id];
-      if (marker) {
-        if (clusterGroup.hasLayer(marker)) {
-          clusterGroup.zoomToShowLayer(marker, () => marker.openPopup());
-        } else {
-          marker.openPopup();
-        }
-      }
-    }, 1200);
-  } else {
-    const allLat = filtered.map(p => p.lat);
-    const allLng = filtered.map(p => p.lng);
+    abrirGlobo(place.id);                // una vez terminado el vuelo (nota 149)
+  } else if (vistos.length > 1) {
+    const allLat = vistos.map(p => p.lat);
+    const allLng = vistos.map(p => p.lng);
     if (allLat.length && allLng.length) {
       map.flyToBounds([
         [Math.min(...allLat) - 0.02, Math.min(...allLng) - 0.02],
@@ -19777,8 +19908,9 @@ searchInput.addEventListener('keydown', (e) => {
 
 searchInput.addEventListener('click', (e) => e.stopPropagation());
 
-function clearSearch(e) {
-  if (e) e.stopPropagation();
+/* La búsqueda, vacía: lo escrito, la fijada con Intro, la lista y su cuenta (nota 149: lo de clearSearch, sin repintar, para
+   quien la vacía y repinta después; antes cada uno vaciaba unas cosas y otras no) */
+function vaciarBusqueda() {
   searchQuery = '';
   searchLocked = false;
   searchLockedIds = new Set();
@@ -19788,6 +19920,10 @@ function clearSearch(e) {
   const countEl = document.getElementById('search-results-count');
   if (countEl) { countEl.textContent = ''; countEl.classList.remove('visible'); }
   searchWrap.classList.remove('open');
+}
+function clearSearch(e) {
+  if (e) e.stopPropagation();
+  vaciarBusqueda();
   updateMarkers();
 }
 function updateSearchSuggestions() {
@@ -19799,12 +19935,9 @@ function updateSearchSuggestions() {
     return;
   }
   const L = t();
-  const filtered = places.filter(p =>
-    sinTildes(p.name).includes(searchQuery) ||
-    (p.alias && sinTildes(p.alias).includes(searchQuery)) ||
-    sinTildes(p.cat[currentLang] || p.cat.en || p.cat.es).includes(searchQuery) ||
-    etiquetasBuscables(p).includes(searchQuery)
-  );
+  /* lo que casa con lo escrito, en toda la isla: la misma regla del mapa (buscaEnLugar). Lo que los demás filtros
+     esconden también sale, y al elegirlo se ve (quitarFiltrosQueEsconden) */
+  const filtered = places.filter(p => buscaEnLugar(p, searchQuery));
 
   // Contador de resultados bajo la barra
   if (countEl) {
@@ -19857,14 +19990,10 @@ function updateSearchSuggestions() {
 function selectPlaceFromSuggestion(id) {
   const place = places.find(p => p.id === id);
 
-  // 1. Resetear filtro completamente — volver a mostrar todo
-  searchQuery = '';
-  searchLocked = false;
-  searchLockedIds = new Set();
-  searchInput.value = '';
-  document.getElementById('search-suggestions').classList.remove('open');
-  document.getElementById('search-clear').classList.remove('visible');
-  searchWrap.classList.remove('open');
+  // 1. Resetear filtro completamente — volver a mostrar todo. La búsqueda, y si otro filtro esconde el lugar elegido,
+  //    también ese (nota 149: con «Playas» elegida, «Volcán El Teide» iba al Teide y no se abría nada)
+  vaciarBusqueda();
+  if (place) quitarFiltrosQueEsconden(place);
 
   // 2. Redibujar todos los marcadores inmediatamente
   updateMarkers({ immediate: true });
@@ -19872,16 +20001,7 @@ function selectPlaceFromSuggestion(id) {
   // 3. Zoom al lugar elegido
   if (place) {
     map.flyTo([place.lat, place.lng], 15, { duration: 1.0 });
-    setTimeout(() => {
-      const marker = markerMap[id];
-      if (marker) {
-        if (clusterGroup.hasLayer(marker)) {
-          clusterGroup.zoomToShowLayer(marker, () => marker.openPopup());
-        } else {
-          marker.openPopup();
-        }
-      }
-    }, 1200);
+    abrirGlobo(id);                      // una vez terminado el vuelo (nota 149)
   }
 }
 
@@ -20511,6 +20631,61 @@ function placeInCat(place, key) {
   return place.category === key || (place.cats && place.cats.indexOf(key) !== -1);
 }
 
+/* ── LOS FILTROS DEL MAPA, CON UNA SOLA REGLA (nota 149, 21 de diciembre de 2026) ──────────────────────────────────
+   Son cuatro: las categorías, lo buscado, los favoritos y «Accesible en bus». Hasta la nota 149 varias partes de la app
+   llevaban su propia lista, y a cada una le faltaba alguno:
+     · el contador del panel de categorías contaba solo categorías y favoritos, y estos solo con alguna categoría
+       elegida: con «Accesible en bus» el mapa pasaba de 157 marcas a 46 y el contador seguía en 1.147 (Jerome,
+       21-12-2026), y con el buscador o con los favoritos, igual;
+     · el ℹ️ de «Ruta del día», el enlace #lugar=, las sugerencias del buscador (y con ellas «Gasolineras cerca de
+       usted») quitaban unos filtros y otros no, y el lugar al que se iba no se abría; y «Sorpréndeme» elegía con su
+       propia lista, sin el bus ni el buscador, y volaba a lugares escondidos;
+     · y lo que enseña qué filtros hay (el número del botón de categorías, el interruptor del bus, el botón de
+       favoritos) lo ponía cada sitio que cambiaba un filtro, y no todos lo hacían.
+   Ahora lugarVisible() es la regla, y la usan los marcadores, el contador y el dado; pintarFiltros() pone todo lo que
+   enseña los filtros, según el estado, al final de cada repintado del mapa (updateFilterStatus), cambie quien cambie el
+   filtro; y quitarFiltrosQueEsconden() quita los que esconden un lugar, y solo esos, para ir a él. Lo mira
+   tools/probar_filtros_mapa.js. */
+function buscaEnLugar(p, q) {
+  return sinTildes(p.name).includes(q) || (!!p.alias && sinTildes(p.alias).includes(q)) ||
+    sinTildes(localized(p.cat)).includes(q) || etiquetasBuscables(p).includes(q);
+}
+function casaConLaBusqueda(p) {
+  return searchLocked ? searchLockedIds.has(p.id) : (!searchQuery || buscaEnLugar(p, searchQuery));
+}
+function lugarVisible(p) {
+  return placeMatchesCat(p, selectedCategories) && casaConLaBusqueda(p) &&
+    (!showOnlyFavorites || favorites.has(p.id)) && (!showOnlyBusAccessible || placeHasActiveBusStop(p));
+}
+function hayFiltroLugares() {
+  return selectedCategories.size > 0 || !!searchQuery || searchLocked || showOnlyFavorites || showOnlyBusAccessible;
+}
+/* Ir a un lugar que los filtros esconden: fuera los que lo esconden, y solo esos. Devuelve si ha quitado alguno. */
+function quitarFiltrosQueEsconden(place) {
+  let quitados = false;
+  if (!placeMatchesCat(place, selectedCategories)) { clearCategoryFilter(); quitados = true; }
+  if (!casaConLaBusqueda(place)) { vaciarBusqueda(); quitados = true; }
+  if (showOnlyFavorites && !favorites.has(place.id)) { showOnlyFavorites = false; quitados = true; }
+  if (showOnlyBusAccessible && !placeHasActiveBusStop(place)) { showOnlyBusAccessible = false; quitados = true; }
+  return quitados;
+}
+/* Todo lo que enseña qué filtros hay puestos, según el estado. Va al final de cada repintado del mapa, así que lo cambie
+   quien lo cambie (el panel, la píldora, el ℹ️ de una ruta, un enlace, el panel de guaguas), se ve. */
+function pintarFiltros(cuantos) {
+  const cb = document.getElementById('category-btn');
+  if (cb) {
+    cb.classList.toggle('has-filter', selectedCategories.size > 0);
+    const g = cb.querySelector('.cat-count-badge');
+    if (g) { g.textContent = selectedCategories.size > 1 ? selectedCategories.size : ''; g.style.display = selectedCategories.size > 1 ? 'inline' : 'none'; }
+  }
+  const fb = document.getElementById('fav-toggle-btn');
+  if (fb) fb.classList.toggle('active', showOnlyFavorites);
+  const cl = document.getElementById('cat-sheet-clear-btn');
+  if (cl) cl.classList.toggle('active', selectedCategories.size > 0 || showOnlyBusAccessible);
+  syncBusAccessToggleUI();
+  pintarContadorHoja(cuantos);
+}
+
 let _updateMarkersTimer = null;
 function updateMarkers(opts) {
   if (opts && opts.immediate) {
@@ -20788,20 +20963,9 @@ function _updateMarkersImpl() {
 
   places.forEach(place => {
     const isFav = favorites.has(place.id);
-    const matchesCategory = placeMatchesCat(place, selectedCategories);
-    const matchesSearch = searchLocked
-      ? searchLockedIds.has(place.id)
-      : (!searchQuery ||
-          sinTildes(place.name).includes(searchQuery) ||
-          (place.alias && sinTildes(place.alias).includes(searchQuery)) ||
-          sinTildes(localized(place.cat)).includes(searchQuery) ||
-          etiquetasBuscables(place).includes(searchQuery));
-    const matchesFav = !showOnlyFavorites || isFav;
-    // Filtro bus: si está activo y no hay líneas dibujadas → mostrar aviso, no ocultar todo
-    const matchesBusAccess = !showOnlyBusAccessible ||
-      (busActiveLines && busActiveLines.size > 0 && placeHasActiveBusStop(place));
-
-    if (matchesCategory && matchesSearch && matchesFav && matchesBusAccess) {
+    /* la regla de los filtros, la misma del contador del panel de categorías (lugarVisible, nota 149). Con «Accesible
+       en bus» y ninguna línea encendida no se ve ninguno, y la píldora y el panel lo dicen */
+    if (lugarVisible(place)) {
       const favClass = isFav ? ' is-fav' : '';
       const icon = window.L.divIcon({
         className: '',
@@ -20844,7 +21008,7 @@ function updateFilterStatus() {
   const status = document.getElementById('filter-status');
   const textEl = document.getElementById('filter-status-text');
 
-  const hasFilter = selectedCategories.size > 0 || searchQuery || showOnlyFavorites || showOnlyBusAccessible;
+  const hasFilter = hayFiltroLugares();
   if (hasFilter) {
     let prefix = '';
     if (showOnlyFavorites) prefix += '⭐ ';
@@ -20866,24 +21030,19 @@ function updateFilterStatus() {
   } else {
     status.classList.remove('visible');
   }
+  pintarFiltros(count);
 }
 
 function clearAllFilters() {
   selectedCategories.clear();
-  searchQuery = '';
-  searchLocked = false;
-  searchLockedIds = new Set();
-  searchInput.value = '';
+  vaciarBusqueda();
   showOnlyFavorites = false;
   showOnlyBusAccessible = false;
-  document.getElementById('fav-toggle-btn').classList.remove('active');
-  syncBusAccessToggleUI();
   document.querySelectorAll('.cat-item').forEach(el => el.classList.remove('active'));
-  document.getElementById('category-btn').classList.remove('has-filter');
   document.getElementById('category-dropdown').classList.remove('open');
-  document.getElementById('search-clear').classList.remove('visible');
-  document.getElementById('search-suggestions').classList.remove('open');
-  searchWrap.classList.remove('open');
+  /* los botones (el de categorías y su número, favoritos y el bus) los pone pintarFiltros(), ya y al repintar: hasta la
+     nota 149 el número de categorías del botón se quedaba a la vista */
+  pintarFiltros();
   updateMarkers();
 }
 
@@ -23590,31 +23749,15 @@ function openPlaceFromHash() {
     const marker = markerMap[placeId];
     if (marker) {
       map.setView([place.lat, place.lng], 14, { animate: true });
-      // Si está dentro de un cluster, expandirlo antes de abrir popup
-      if (clusterGroup.hasLayer(marker)) {
-        clusterGroup.zoomToShowLayer(marker, () => marker.openPopup());
-      } else {
-        marker.openPopup();
-      }
+      abrirGlobo(placeId);               // con el mapa ya quieto (nota 149)
     } else {
-      // Si el marcador no está activo (por filtro de categoría), limpiar filtros
-      clearCategoryFilter();
-      searchQuery = '';
-      searchLocked = false;
-      searchLockedIds = new Set();
-      showOnlyFavorites = false;
-      document.getElementById('fav-toggle-btn').classList.remove('active');
+      // Si el marcador no está activo, fuera los filtros que lo esconden: también «Accesible en bus» (nota 149)
+      quitarFiltrosQueEsconden(place);
       updateMarkers({ immediate: true });
       setTimeout(() => {
-        const m = markerMap[placeId];
-        if (m) {
-          map.setView([place.lat, place.lng], 14, { animate: true });
-          if (clusterGroup.hasLayer(m)) {
-            clusterGroup.zoomToShowLayer(m, () => m.openPopup());
-          } else {
-            m.openPopup();
-          }
-        }
+        if (!markerMap[placeId]) return;
+        map.setView([place.lat, place.lng], 14, { animate: true });
+        abrirGlobo(placeId);
       }, 200);
     }
   }, 350);
@@ -23839,29 +23982,16 @@ function openDayTripStop(placeId) {
   const marker = markerMap[placeId];
   if (marker) {
     map.setView([place.lat, place.lng], 14, { animate: true });
-    setTimeout(() => {
-      if (clusterGroup.hasLayer(marker)) {
-        clusterGroup.zoomToShowLayer(marker, () => marker.openPopup());
-      } else {
-        marker.openPopup();
-      }
-    }, 300);
+    abrirGlobo(placeId);                 // con el mapa ya quieto (nota 149)
   } else {
-    clearCategoryFilter();
-    searchQuery = '';
-    showOnlyFavorites = false;
-    document.getElementById('fav-toggle-btn').classList.remove('active');
+    /* fuera los filtros que lo esconden: también «Accesible en bus» y la búsqueda fijada con Intro, que antes se quedaban
+       y el lugar no se abría (nota 149) */
+    quitarFiltrosQueEsconden(place);
     updateMarkers({ immediate: true });
     setTimeout(() => {
-      const m = markerMap[placeId];
-      if (m) {
-        map.setView([place.lat, place.lng], 14, { animate: true });
-        if (clusterGroup.hasLayer(m)) {
-          clusterGroup.zoomToShowLayer(m, () => m.openPopup());
-        } else {
-          m.openPopup();
-        }
-      }
+      if (!markerMap[placeId]) return;
+      map.setView([place.lat, place.lng], 14, { animate: true });
+      abrirGlobo(placeId);
     }, 250);
   }
 }
@@ -24003,6 +24133,10 @@ function saveBusActiveLines() {
   try {
     localStorage.setItem(BUS_STORAGE_KEY, JSON.stringify(Array.from(busActiveLines)));
   } catch (e) { /* silencioso */ }
+  /* Las líneas han cambiado: con «Accesible en bus» encendido, el mapa se rehace aquí, venga de donde venga el cambio (la
+     lista, «Quitar todas», los aeropuertos, una parada buscada o un enlace). Hasta la nota 149 solo lo hacían las dos
+     primeras, y con las otras el mapa se quedaba como estaba: vacío, si antes no había ninguna línea. */
+  if (showOnlyBusAccessible) updateMarkers();
 }
 
 // ── INICIALIZAR LAYER GROUP ───────────────────────────────
@@ -24418,8 +24552,7 @@ function toggleBusLine(lineId) {
   saveBusActiveLines();
   buildBusPanel();
   if (conFoco) { const item = document.getElementById('bus-item-' + lineId); if (item) item.focus({ preventScroll: true }); }
-  // Si el filtro bus está activo, recalcular qué lugares se muestran
-  if (showOnlyBusAccessible) updateMarkers();
+  // con el filtro del bus, el mapa lo rehace saveBusActiveLines() (nota 149)
 }
 
 // ── QUITAR TODAS LAS LÍNEAS ───────────────────────────────
@@ -24429,8 +24562,7 @@ function clearAllBusLines() {
   busActiveLines.clear();
   saveBusActiveLines();
   buildBusPanel();
-  // Si el filtro bus está activo, recalcular
-  if (showOnlyBusAccessible) updateMarkers();
+  // con el filtro del bus, el mapa lo rehace saveBusActiveLines() (nota 149)
 }
 
 // ── DIBUJAR UNA LÍNEA EN EL MAPA ─────────────────────────
@@ -31689,12 +31821,7 @@ function chatFlyToPoi(id){
     var p=chatById(id);
     if(!p||typeof map==='undefined')return;
     map.flyTo([p.lat,p.lng],15,{duration:1.0});
-    setTimeout(function(){
-      var m=(typeof markerMap!=='undefined')?markerMap[id]:null;
-      if(!m)return;
-      if(typeof clusterGroup!=='undefined'&&clusterGroup.hasLayer(m)){clusterGroup.zoomToShowLayer(m,function(){m.openPopup();});}
-      else{m.openPopup();}
-    },1150);
+    if(typeof abrirGlobo==='function')abrirGlobo(id);
   }catch(e3){}
 }
 function chatShowSet(ids,label){
