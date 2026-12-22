@@ -1,15 +1,17 @@
 {
  "alarmas": [],
  "avisos": [
-  "La red del GTFS ya no coincide con la de la app (datos/titsa.js), y es una diferencia nueva: hay que mirar el informe de tools/gtfs_red.py y regenerar la red si hace falta."
+  "El horario completo de los laborables acaba pronto: el 2026-12-24 (deducido de los viajes de cada día).",
+  "La red del GTFS ya no coincide con la de la app (datos/titsa.js), y es una diferencia nueva: hay que mirar el informe de tools/gtfs_red.py y regenerar la red si hace falta.",
+  "No se ha podido leer la ficha del portal de datos abiertos (https://datos.tenerife.es/es/datos/conjuntos-de-datos/informacion-sobre-el-sistema-de-transporte-de-titsa-en-tenerife): no se pudo conectar (_ssl.c:1063: The handshake operation timed out). No se ha comprobado la licencia."
  ],
  "fuente": "https://www.titsa.com/Google_transit.zip",
  "gtfs": {
   "agencias": [
    "TITSA"
   ],
-  "bytes": 20792042,
-  "desde": "2026-11-22",
+  "bytes": 18212845,
+  "desde": "2026-12-22",
   "dias_con_servicio": 181,
   "dias_sin_servicio": [],
   "ficheros": [
@@ -21,51 +23,43 @@
    "stops.txt",
    "trips.txt"
   ],
-  "hasta": "2027-05-21",
-  "horario_completo_hasta": "2026-12-21",
+  "hasta": "2027-06-20",
+  "horario_completo_hasta": "2026-12-24",
   "horario_completo_hasta_el_final": false,
   "http": 200,
-  "lineas": 181,
-  "modificado": "Sun, 22 Nov 2026 04:07:42 GMT",
-  "paradas": 3901,
-  "paradas_con_servicio": 3901,
-  "sha256": "f6188052d59ca5f47f266b4e0166a33b9d11b3e9947ce06f3cbb5041369b14bf",
+  "lineas": 188,
+  "modificado": "Tue, 22 Dec 2026 04:06:21 GMT",
+  "paradas": 3962,
+  "paradas_con_servicio": 3962,
+  "sha256": "5f18ad8660d517f9fdd7d019ddbaff4791555a00d802967b7da609405837b86d",
   "viajes_laborable_despues": 4022,
-  "viajes_laborable_referencia": 6252
+  "viajes_laborable_referencia": 6369
  },
  "nivel": "aviso",
  "portal": {
-  "licencia": "cc-by",
-  "licencia_nombre": "Creative Commons Attribution",
-  "ok": true,
-  "recurso_bytes": 21570232,
-  "recurso_modificado": "2026-11-22T00:01:15.133246"
+  "error": "no se pudo conectar (_ssl.c:1063: The handshake operation timed out)",
+  "ok": false
  },
  "red": {
   "cuantas": {
-   "lineas_nuevas": 1,
+   "lineas_nuevas": 0,
    "lineas_que_ya_no_estan": 1,
-   "paradas_nuevas": 12,
-   "paradas_que_ya_no_estan": 17
+   "paradas_nuevas": 9,
+   "paradas_que_ya_no_estan": 21
   },
   "ejemplos": {
-   "lineas_nuevas": [
-    "464"
-   ],
+   "lineas_nuevas": [],
    "lineas_que_ya_no_estan": [
     "948"
    ],
    "paradas_nuevas": [
-    "2827",
     "5286",
     "5287",
     "5288",
     "5289",
     "8435",
-    "8436",
     "8437",
     "8438",
-    "8439",
     "8442",
     "8443"
    ],
@@ -81,6 +75,10 @@
     "2325",
     "2672",
     "4799",
+    "7400",
+    "7401",
+    "7432",
+    "7433",
     "8329",
     "8351",
     "8352",
@@ -89,24 +87,21 @@
     "9478"
    ]
   },
-  "huella": "aec13ee6633284ba338611a73400d594935e33ee5bc3de11b79866f490b25bf9",
-  "lineas_app": 181,
+  "huella": "fc2be0bbf373454877f9e9333306316e041463707126cbdc5cba03dc6d909b20",
+  "lineas_app": 189,
   "nombres": {
-   "2827": "CC ALCAMPO - LANZADERA",
    "5286": "PASO ALTO",
    "5287": "TANQUE BAJO",
    "5288": "TELECLUB",
    "5289": "PASO ALTO",
    "8435": "BARRANCO DE AJABO",
-   "8436": "PRÍNCIPE PELINOR",
    "8437": "VIDAL",
    "8438": "VIDAL",
-   "8439": "INGENIERO MANUEL GONZÁLEZ",
    "8442": "EL LLANO",
    "8443": "YE"
   },
-  "paradas_app": 3906
+  "paradas_app": 3974
  },
- "ultima_vuelta": "2026-11-22T16:08:09Z",
+ "ultima_vuelta": "2026-12-22T12:47:32Z",
  "version": 1
 }
