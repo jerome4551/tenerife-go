@@ -2,8 +2,18 @@
  "fuente": "Gobierno de Canarias. Portal de Noticias, categoría «Alertas» (canal RSS).",
  "canal": "https://www3.gobiernodecanarias.org/noticias/category/alertas/feed/",
  "web": "https://www3.gobiernodecanarias.org/noticias/category/alertas/",
- "consultado": "2026-12-22T10:52:29Z",
+ "consultado": "2026-12-22T12:10:34Z",
  "alertas": [
+  {
+   "t": "2026-12-22T11:14:42Z",
+   "titulo": "El Gobierno de Canarias actualiza la situación y pasa a prealerta por fenómenos costeros en el archipiélago",
+   "enlace": "https://www3.gobiernodecanarias.org/noticias/el-gobierno-de-canarias-actualiza-la-situacion-y-pasa-a-prealerta-por-fenomenos-costeros-en-el-archipielago-2/"
+  },
+  {
+   "t": "2026-12-22T11:06:36Z",
+   "titulo": "El Gobierno da por finalizada la prealerta por inundaciones costeras en el archipiélago",
+   "enlace": "https://www3.gobiernodecanarias.org/noticias/el-gobierno-da-por-finalizada-la-prealerta-por-inundaciones-costeras-en-el-archipielago-2/"
+  },
   {
    "t": "2026-12-19T16:03:32Z",
    "titulo": "El Gobierno de Canarias declara la prealerta por riesgo de inundaciones costeras en el archipiélago",
@@ -53,16 +63,6 @@
    "t": "2026-12-08T11:57:48Z",
    "titulo": "El Gobierno de Canarias declara la situación de prealerta por calima en el archipiélago",
    "enlace": "https://www3.gobiernodecanarias.org/noticias/el-gobierno-de-canarias-declara-la-situacion-de-prealerta-por-calima-en-el-archipielago-6/"
-  },
-  {
-   "t": "2026-12-07T12:11:29Z",
-   "titulo": "El Gobierno de Canarias finaliza la prealerta por calima en el archipiélago",
-   "enlace": "https://www3.gobiernodecanarias.org/noticias/el-gobierno-de-canarias-finaliza-la-prealerta-por-calima-en-el-archipielago/"
-  },
-  {
-   "t": "2026-12-03T11:54:55Z",
-   "titulo": "El Gobierno de Canarias declara la prealerta por calima en todas las islas",
-   "enlace": "https://www3.gobiernodecanarias.org/noticias/el-gobierno-de-canarias-declara-la-prealerta-por-calima-en-todas-las-islas/"
   }
  ],
  "descartados": 0
