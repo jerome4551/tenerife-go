@@ -3,8 +3,8 @@
  "canal": "https://www.aemet.es/documentos_d/eltiempo/prediccion/avisos/rss/CAP_AFAP6596_RSS.xml",
  "web": "https://www.aemet.es/es/eltiempo/prediccion/avisos?p=6596",
  "aemet": {
-  "fichero": "Z_CAP_C_LEMM_20261223102902_AFAP6596.tar.gz",
-  "publicado": "2026-12-23T10:29:02+00:00",
+  "fichero": "Z_CAP_C_LEMM_20261223175637_AFAP6596.tar.gz",
+  "publicado": "2026-12-23T17:56:37+00:00",
   "titulo": "Estado completo de avisos para Tenerife",
   "alcance": "2026-12-25T23:59:59+00:00",
   "zonas_isla": [
@@ -16,7 +16,7 @@
    "659603C"
   ]
  },
- "consultado": "2026-12-23T17:32:19Z",
+ "consultado": "2026-12-23T18:12:09Z",
  "avisos": [
   {
    "id": "2.49.0.0.724.0.ES.20261223102902.659601VSVI26001798021742",
@@ -109,7 +109,7 @@
    }
   },
   {
-   "id": "2.49.0.0.724.0.ES.20261223102902.659602VIRM25151798021742",
+   "id": "2.49.0.0.724.0.ES.20261223175637.659602VIRM25151798048597",
    "nivel": "amarillo",
    "fenomeno": "VI",
    "fenomeno_es": "Vientos",
@@ -128,13 +128,13 @@
    ],
    "inicio": "2026-12-25T06:00:00+00:00",
    "fin": "2026-12-25T14:59:59+00:00",
-   "emitido": "2026-12-23T10:29:02Z",
+   "emitido": "2026-12-23T17:56:37Z",
    "es": {
-    "descripcion": "Rachas máximas: 80 km/h. Afectando a la fachada norte, sin descartar que se alcancen ocasionalmente los 90 km/h a sotavento de Anaga. Se podrán registrar rachas muy fuertes también a sotavento de la dorsal y, con menor probabilidad, en costas oeste.",
+    "descripcion": "Rachas máximas: 80 km/h. Rachas muy fuertes del sureste afectando a la fachada norte, sin descartar que se alcancen los 90 km/h a sotavento de Anaga. No se descartan rachas muy fuertes también a sotavento de la dorsal y, con menor probabilidad, en costas oeste.",
     "instruccion": "Esté atento. Manténgase informado de la predicción meteorológica más actualizada. Se pueden producir daños moderados a personas y bienes, especialmente a aquellos vulnerables o en zonas expuestas al fenómeno."
    },
    "en": {
-    "descripcion": "Maximum gust of wind: 80 km/h. Afectando a la fachada norte, sin descartar que se alcancen ocasionalmente los 90 km/h a sotavento de Anaga. Se podrán registrar rachas muy fuertes también a sotavento de la dorsal y, con menor probabilidad, en costas oeste.",
+    "descripcion": "Maximum gust of wind: 80 km/h. Rachas muy fuertes del sureste afectando a la fachada norte, sin descartar que se alcancen los 90 km/h a sotavento de Anaga. No se descartan rachas muy fuertes también a sotavento de la dorsal y, con menor probabilidad, en costas oeste.",
     "instruccion": "Be aware, keep up to date with the latest weather forecast. Moderate damages to people and properties may occur, especially to those vulnerable or in exposed areas."
    }
   }
