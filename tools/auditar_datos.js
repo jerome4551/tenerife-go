@@ -381,12 +381,22 @@ debe('lifeguard con un valor que no es true/false/null',
    que no reconoce el codigo que vigila no esta vigilando nada. */
 const fs_ = require('fs');
 const html = fs_.readFileSync(require('path').join(__dirname, '..', 'index.html'), 'utf8');
-const leenAlias = (html.match(/\.alias && sinTildes\([a-z]+\.alias\)\.includes\(searchQuery\)/g) || []).length;
+/* Desde la nota 149 (24 de diciembre de 2026) los tres filtros (el mapa, las sugerencias e Intro) no llevan cada uno su
+   comparacion: usan la misma, buscaEnLugar(). Se mira que ella lea el nombre, el alias, la categoria y las etiquetas, que
+   los tres la usen, y que ninguno compare por su cuenta con lo buscado: ese seria el cuarto filtro que se deja algo. */
+const regla = (/function buscaEnLugar\(p, q\) \{([\s\S]*?)\n\}/.exec(html) || [, ''])[1];
+const usos = (html.match(/buscaEnLugar\([a-z]+, searchQuery\)/g) || []).length;
+const leeAlias = /!!p\.alias && sinTildes\(p\.alias\)\.includes\(q\)/.test(regla);
+const leeResto = /sinTildes\(p\.name\)\.includes\(q\)/.test(regla) && /sinTildes\(localized\(p\.cat\)\)\.includes\(q\)/.test(regla);
+const porSuCuenta = (html.match(/\.includes\(searchQuery\)/g) || []).length;
+debe('la regla del buscador lee el nombre y la categoria', leeResto ? 'si' : 'NO', leeResto);
+debe('filtros que comparan lo buscado por su cuenta', porSuCuenta, porSuCuenta === 0);
+const leenAlias = leeAlias ? usos : 0;
 debe('filtros del buscador que leen alias', leenAlias, leenAlias >= 3);
 /* Y que esos mismos filtros lean tambien las etiquetas de la ficha (nota 48, 4h): en castellano y en el
    idioma de la app, por una sola funcion, etiquetasBuscables(). Si se anade un cuarto filtro que lee el
    alias y no las etiquetas, el buscador volveria a encontrar cosas distintas segun por donde se mire. */
-const leenEtiquetas = (html.match(/etiquetasBuscables\([a-z]+\)\.includes\(searchQuery\)/g) || []).length;
+const leenEtiquetas = /etiquetasBuscables\(p\)\.includes\(q\)/.test(regla) ? usos : 0;
 debe('filtros del buscador que leen las etiquetas', leenEtiquetas + ' de ' + leenAlias, leenEtiquetas === leenAlias && leenAlias >= 3);
 
 /* Y que la busqueda pliegue los acentos en los DOS lados. Si se pliega solo
