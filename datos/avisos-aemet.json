@@ -3,8 +3,8 @@
  "canal": "https://www.aemet.es/documentos_d/eltiempo/prediccion/avisos/rss/CAP_AFAP6596_RSS.xml",
  "web": "https://www.aemet.es/es/eltiempo/prediccion/avisos?p=6596",
  "aemet": {
-  "fichero": "Z_CAP_C_LEMM_20261223225002_AFAP6596.tar.gz",
-  "publicado": "2026-12-23T22:50:02+00:00",
+  "fichero": "Z_CAP_C_LEMM_20261224102856_AFAP6596.tar.gz",
+  "publicado": "2026-12-24T10:28:56+00:00",
   "titulo": "Estado completo de avisos para Tenerife",
   "alcance": "2026-12-26T23:59:59+00:00",
   "zonas_isla": [
@@ -16,10 +16,10 @@
    "659603C"
   ]
  },
- "consultado": "2026-12-24T06:42:48Z",
+ "consultado": "2026-12-24T10:55:35Z",
  "avisos": [
   {
-   "id": "2.49.0.0.724.0.ES.20261223102902.659601VSVI26001798021742",
+   "id": "2.49.0.0.724.0.ES.20261224102608.659601VSVI26001798107968",
    "nivel": "amarillo",
    "fenomeno": "VS",
    "fenomeno_es": "Polvo en suspensión",
@@ -38,7 +38,7 @@
    ],
    "inicio": "2026-12-25T03:00:00+00:00",
    "fin": "2026-12-25T23:59:59+00:00",
-   "emitido": "2026-12-23T10:29:02Z",
+   "emitido": "2026-12-24T10:26:08Z",
    "es": {
     "descripcion": "Visibilidad: 3000 m.",
     "instruccion": "Esté atento. Manténgase informado de la predicción meteorológica más actualizada. Se pueden producir daños moderados a personas y bienes, especialmente a aquellos vulnerables o en zonas expuestas al fenómeno."
@@ -49,7 +49,7 @@
    }
   },
   {
-   "id": "2.49.0.0.724.0.ES.20261223102902.659602VSVI26001798021742",
+   "id": "2.49.0.0.724.0.ES.20261224102608.659602VSVI26001798107968",
    "nivel": "amarillo",
    "fenomeno": "VS",
    "fenomeno_es": "Polvo en suspensión",
@@ -68,7 +68,7 @@
    ],
    "inicio": "2026-12-25T03:00:00+00:00",
    "fin": "2026-12-25T23:59:59+00:00",
-   "emitido": "2026-12-23T10:29:02Z",
+   "emitido": "2026-12-24T10:26:08Z",
    "es": {
     "descripcion": "Visibilidad: 3000 m.",
     "instruccion": "Esté atento. Manténgase informado de la predicción meteorológica más actualizada. Se pueden producir daños moderados a personas y bienes, especialmente a aquellos vulnerables o en zonas expuestas al fenómeno."
@@ -79,7 +79,7 @@
    }
   },
   {
-   "id": "2.49.0.0.724.0.ES.20261223102902.659603VSVI26001798021742",
+   "id": "2.49.0.0.724.0.ES.20261224102608.659603VSVI26001798107968",
    "nivel": "amarillo",
    "fenomeno": "VS",
    "fenomeno_es": "Polvo en suspensión",
@@ -98,7 +98,7 @@
    ],
    "inicio": "2026-12-25T03:00:00+00:00",
    "fin": "2026-12-25T23:59:59+00:00",
-   "emitido": "2026-12-23T10:29:02Z",
+   "emitido": "2026-12-24T10:26:08Z",
    "es": {
     "descripcion": "Visibilidad: 3000 m.",
     "instruccion": "Esté atento. Manténgase informado de la predicción meteorológica más actualizada. Se pueden producir daños moderados a personas y bienes, especialmente a aquellos vulnerables o en zonas expuestas al fenómeno."
@@ -109,7 +109,37 @@
    }
   },
   {
-   "id": "2.49.0.0.724.0.ES.20261223175637.659602VIRM25151798048597",
+   "id": "2.49.0.0.724.0.ES.20261224102608.659603COCO25161798107968",
+   "nivel": "amarillo",
+   "fenomeno": "CO",
+   "fenomeno_es": "Costeros",
+   "parametro": "CO",
+   "parametro_es": "Costeros",
+   "valor": "",
+   "probabilidad": "40%-70%",
+   "zonas": [
+    {
+     "codigo": "659603C",
+     "nombre_es": "Costa - Este, sur y oeste de Tenerife",
+     "poligonos": [
+      "28.21,-17.01 28.210689655172416,-17.008160919540231 28.27,-16.85 28.21,-16.84 28.11,-16.77 28.09,-16.74 28.05,-16.74 28.05,-16.71 28.01,-16.71 28.0,-16.68 28.0,-16.64 28.03,-16.6 28.03,-16.55 28.08,-16.49 28.14,-16.44 28.2,-16.42 28.31,-16.36 28.34,-16.36 28.23,-16.11 28.21,-16.05 28.02,-16.15 27.9,-16.18 27.81,-16.27 27.77,-16.31 27.74,-16.37 27.71,-16.43 27.7,-16.49 27.68,-16.65 27.68,-16.72 27.69,-16.79 27.71,-16.86 27.74,-16.92 27.78,-16.97 27.88,-16.94 28.0,-16.94 28.1,-16.95 28.16,-16.98 28.21,-17.01"
+     ]
+    }
+   ],
+   "inicio": "2026-12-25T04:00:00+00:00",
+   "fin": "2026-12-25T15:59:59+00:00",
+   "emitido": "2026-12-24T10:26:08Z",
+   "es": {
+    "descripcion": "En el canal entre Tenerife y La Gomera y al norte de la Gomera: viento del sureste de 51 a 60 km/h (fuerza 7).",
+    "instruccion": "Esté atento. Manténgase informado de la predicción meteorológica más actualizada. Se pueden producir daños moderados a personas y bienes, especialmente a aquellos vulnerables o en zonas expuestas al fenómeno."
+   },
+   "en": {
+    "descripcion": "En el canal entre Tenerife y La Gomera y al norte de la Gomera: viento del sureste de 51 a 60 km/h (fuerza 7).",
+    "instruccion": "Be aware, keep up to date with the latest weather forecast. Moderate damages to people and properties may occur, especially to those vulnerable or in exposed areas."
+   }
+  },
+  {
+   "id": "2.49.0.0.724.0.ES.20261224102608.659602VIRM25151798107968",
    "nivel": "amarillo",
    "fenomeno": "VI",
    "fenomeno_es": "Vientos",
@@ -128,7 +158,7 @@
    ],
    "inicio": "2026-12-25T06:00:00+00:00",
    "fin": "2026-12-25T14:59:59+00:00",
-   "emitido": "2026-12-23T17:56:37Z",
+   "emitido": "2026-12-24T10:26:08Z",
    "es": {
     "descripcion": "Rachas máximas: 80 km/h. Rachas muy fuertes del sureste afectando a la fachada norte, sin descartar que se alcancen los 90 km/h a sotavento de Anaga. No se descartan rachas muy fuertes también a sotavento de la dorsal y, con menor probabilidad, en costas oeste.",
     "instruccion": "Esté atento. Manténgase informado de la predicción meteorológica más actualizada. Se pueden producir daños moderados a personas y bienes, especialmente a aquellos vulnerables o en zonas expuestas al fenómeno."
@@ -139,7 +169,7 @@
    }
   },
   {
-   "id": "2.49.0.0.724.0.ES.20261223225002.659601VSVI26121798066202",
+   "id": "2.49.0.0.724.0.ES.20261224102856.659601VSVI26121798108136",
    "nivel": "amarillo",
    "fenomeno": "VS",
    "fenomeno_es": "Polvo en suspensión",
@@ -158,7 +188,7 @@
    ],
    "inicio": "2026-12-26T00:00:00+00:00",
    "fin": "2026-12-26T11:59:59+00:00",
-   "emitido": "2026-12-23T22:50:02Z",
+   "emitido": "2026-12-24T10:28:56Z",
    "es": {
     "descripcion": "Visibilidad: 3000 m.",
     "instruccion": "Esté atento. Manténgase informado de la predicción meteorológica más actualizada. Se pueden producir daños moderados a personas y bienes, especialmente a aquellos vulnerables o en zonas expuestas al fenómeno."
@@ -169,7 +199,7 @@
    }
   },
   {
-   "id": "2.49.0.0.724.0.ES.20261223225002.659602VSVI26121798066202",
+   "id": "2.49.0.0.724.0.ES.20261224102856.659602VSVI26121798108136",
    "nivel": "amarillo",
    "fenomeno": "VS",
    "fenomeno_es": "Polvo en suspensión",
@@ -188,7 +218,7 @@
    ],
    "inicio": "2026-12-26T00:00:00+00:00",
    "fin": "2026-12-26T11:59:59+00:00",
-   "emitido": "2026-12-23T22:50:02Z",
+   "emitido": "2026-12-24T10:28:56Z",
    "es": {
     "descripcion": "Visibilidad: 3000 m.",
     "instruccion": "Esté atento. Manténgase informado de la predicción meteorológica más actualizada. Se pueden producir daños moderados a personas y bienes, especialmente a aquellos vulnerables o en zonas expuestas al fenómeno."
@@ -199,7 +229,7 @@
    }
   },
   {
-   "id": "2.49.0.0.724.0.ES.20261223225002.659603VSVI26121798066202",
+   "id": "2.49.0.0.724.0.ES.20261224102856.659603VSVI26121798108136",
    "nivel": "amarillo",
    "fenomeno": "VS",
    "fenomeno_es": "Polvo en suspensión",
@@ -218,7 +248,7 @@
    ],
    "inicio": "2026-12-26T00:00:00+00:00",
    "fin": "2026-12-26T11:59:59+00:00",
-   "emitido": "2026-12-23T22:50:02Z",
+   "emitido": "2026-12-24T10:28:56Z",
    "es": {
     "descripcion": "Visibilidad: 3000 m.",
     "instruccion": "Esté atento. Manténgase informado de la predicción meteorológica más actualizada. Se pueden producir daños moderados a personas y bienes, especialmente a aquellos vulnerables o en zonas expuestas al fenómeno."
