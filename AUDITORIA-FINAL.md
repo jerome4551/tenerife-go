@@ -15839,6 +15839,168 @@ llegaron después solo cambian las alertas y los avisos de AEMET: repetidos los 
 del remo con garrafa y las manos de la flexión diamante, que en su coreografía forman una V abierta y no el triángulo
 que pide su ficha (es del entrenador, para otra nota).
 
+## Nota 149: el mapa, los filtros con una sola regla (24 de diciembre)
+
+**De dónde sale.** Jerome, sobre el panel de categorías: con «Accesible en bus (500 m)» el mapa se filtraba y el
+contador seguía en 1.147. Llegó el 21 en `mapa-nota-149-2026-12-21.zip`, con su parche, los ficheros como quedan, lo
+medido antes y después, y 24 averías a propósito. Jérôme, el 24: «Si sale en verde puedes publicar».
+
+**Lo que entra** (`index.html`, `README.md`, `tools/auditar.sh`, `tools/probar_globo_borde.js` y
+`tools/probar_filtros_mapa.js`, nuevo), con `git am`. Cada parte llevaba su propia lista de filtros: ahora
+`lugarVisible()` es la regla de las marcas, el contador y el dado; `pintarFiltros()` pone lo que enseñan los filtros
+al final de cada repintado; y `quitarFiltrosQueEsconden()` quita solo los que esconden el lugar al que se va.
+`abrirGlobo(id)`, el único sitio que abre el globo de un lugar, con el mapa quieto. `lugaresEnBus()`, por casillas. Y
+el panel, con el teclado.
+
+**Decidido en la nota (Jerome puede cambiarlo).** «Mostrar todos» quita también el bus; ir a un lugar quita solo lo
+que lo esconde; la cifra del buscador sigue contando toda la isla; el globo se abre cuando el mapa ha terminado de
+moverse.
+
+**Puesto y comprobado aquí.** Las 116 sumas del zip, bien; el parche, con la huella que da la nota; sobre `357a804`,
+el mismo árbol que dice (`ae5fdf9a…`), y los cinco ficheros idénticos a los suyos. Sin textos nuevos.
+`probar_filtros_mapa.js`, 69 de 69, y `probar_globo_borde.js`, 84 de 84. No probado, dicho en la nota: iPhone, Safari,
+Android de verdad y lector de pantalla.
+
+## El robot de TITSA: la Navidad que tiraba (24 de diciembre)
+
+**De dónde sale.** El robot de los horarios salió en rojo el 23 y el 24 de diciembre y no escribió nada; el 25, la app
+se habría quedado sin horario. Jérôme, el 24: «este robot debe verificar por él mismo. Si no hay en línea, segurísimo
+han puesto algo por el 25», «quiero que ya se arregla lo del robot» y «El arreglo de los guaguas debe ser por hoy
+mismo».
+
+**La causa, medida.** El GTFS de TITSA del 24 traía el 25 entero: 3.675 viajes, los de la 010, la 020, la 026, la 122
+y la 139 desde las 8:10, la hora que da su aviso de Navidad; y lo traía ya el del 19. Lo tiraba la regla del robot
+(`horario_completo`), que contaba los viajes de cada día de lunes a viernes: el viernes 25, festivo, tiene menos que
+un laborable (5.548), y lo que viene después está sin cargar, así que lo tomó por el principio de lo incompleto y
+cortó el 24. Los sábados y los domingos ni los miraba. Y como la 475 y las lanzaderas de la universidad ya no estaban
+en el GTFS, además creyó que perdía líneas. TITSA carga su horario por semanas, hasta un domingo o un lunes; a lo de
+después le faltan líneas de todos los días (la 010, la 020, la 101, la 102…).
+
+**El arreglo**, en tres commits (y el del control, abajo):
+
+- **El robot** (`tools/vigia_titsa.py`, `tools/gtfs_horarios.py`, `tools/gtfs_recorridos.py`,
+`tools/robot_recorridos.py`, el flujo, `tools/datos/festivos-tenerife.json` y `tools/pruebas/titsa/`). Un día está
+cargado si están sus líneas (`horario_cargado`): en los seis GTFS guardados de diciembre, a los días cargados les
+falta como mucho el 9 % de las de frecuencia, festivos y fines de semana incluidos, y a los otros del 23 al 38 %;
+corta en el 15 %. Lo que TITSA no da en esas fechas va en `sin_viajes`, también de las líneas de pocas salidas y de
+las que ya no están en el GTFS, y la app dice «Hoy no sale». Perder una línea que TITSA no da no para el fichero;
+perder una que sí da, sí; y si al primer día le faltan líneas, no se escribe. De las que ya no están, el robot lee él
+mismo su página de titsa.com. Los festivos oficiales de Tenerife, del BOE. Los recorridos no se rehacen mientras lo
+cargado traiga menos de tres laborables que no sean festivos, y antes de subirlos pasa `auditar_datos.js` (lo de
+abajo). Y dos vueltas al día, a las 05:47 y a las 17:17 UTC. El vigía mensual usa la misma regla.
+
+- **La app** (`index.html`, `tools/probar_guaguas.js`). `busEsFestivo()`: en las fechas del horario, los festivos de
+TITSA; fuera, los oficiales (la nota 151, abajo, la completa). Antes, fuera de esas fechas cada día de lunes a viernes
+contaba como laborable.
+
+- **Los datos**, los que escribe el robot nuevo con el GTFS del 24 de diciembre: del 24 al 27, con el 25 de festivo;
+65 líneas de pocas salidas con su horario. Los recorridos (`datos/titsa.js`) no cambian.
+
+**Lo que ve la gente el 25 a mediodía**, en la app de antes y en la de ahora: A→B contaba con 176 líneas y ahora con
+152, las que salen; la 605, la 475 y la 401 dicen «Hoy no sale».
+
+**El primer rojo de la auditoría, y sus dos causas.** La primera vuelta entera de las dos cosas juntas salió en rojo
+en el tramo 1, con cuatro controles de `auditar_datos.js`, y se paró sin publicar nada:
+
+- **La 381, por el arreglo.** Con la semana de Navidad cargada (un laborable normal, el festivo y el fin de semana),
+el robot rehacía nueve recorridos, y salían los de los domingos: la 381 perdía cinco paradas de La Longuera y le
+quedaban paradas a más de 200 m de su trazado. Ahora no los rehace con menos de tres laborables que no sean festivos
+(`LABORABLES_MIN`): lo dice en su informe, con lo que queda pendiente (la 012, la 121, la 271 y la 380 pasan esos días
+por paradas que la app no les da), y los rehace solo cuando TITSA carga una semana entera. Y antes de subirlos pasa el
+mismo control que lo vio.
+
+- **El buscador, por la nota 149.** Tres de los controles contaban tres copias de la misma comparación (el alias y las
+etiquetas), una por filtro; la nota las juntó en `buscaEnLugar()`, y no faltaba nada en la app. El control se ha
+cambiado (`tools/auditar_datos.js`): mira que esa función lea el nombre, el alias, la categoría y las etiquetas, que
+la usen los tres filtros y que ninguno compare por su cuenta. La auditoría de la 149 sola ya estaba en rojo por esto a
+las 14:50, y no se vio hasta la siguiente.
+
+**Pruebas que cambian, y por qué.** Dos del robot comprobaban avisos que se han cambiado a propósito: con menos de 7
+días cargados avisaba siempre, porque TITSA casi nunca carga más, y lo importante se perdía entre los avisos; ahora,
+con menos de 2. La sección 22 de `probar_guaguas.js` dependía de las fechas del fichero del día y al día siguiente
+habría salido mal sola: lleva las suyas. Nuevas: 32 en `gtfs_horarios.py`, con los seis GTFS de verdad guardados día a
+día, y las de la app para el 25 de diciembre, Reyes y la 605. Y en `robot_recorridos.py`, el tope de laborables y el
+control de los datos. Averías a propósito: nueve en los horarios, cinco en los recorridos y seis en el buscador; las
+veinte, vistas.
+
+**Queda por mirar.** La 475 (Circular Granadilla — Cruz de Tea): TITSA ya no la trae en su GTFS y su página de
+titsa.com da un 404; no hay fuente que diga por qué. En las fechas del horario la app no la ofrece; quitarla del todo
+lo decide Jerome.
+
+## Notas 151 y 152: las guaguas de Navidad, Fiestas y ES-Alert (24 de diciembre)
+
+**De dónde sale.** Llegaron esa tarde en `notas-151-152-2026-12-24.zip`, con tres parches, hechos y medidos sobre
+`f6affcc`, cuando el robot aún no traía el 25. Jérôme, a si se subían las dos con la 149 y el robot, en verde: «Si».
+
+**La 151, las guaguas en un día que el fichero no trae.** `busEsFestivo()` calcula los festivos de Tenerife sin el
+fichero, también el Jueves y el Viernes Santo; `BUS_DIAS_FRECUENCIA`, los días de siete líneas de frecuencia que no
+salen todos; y `BUS_AVISOS_DIA`, lo que TITSA y el tranvía avisan para el 24 y el 25 de diciembre y el 1 y el 6 de
+enero, con su fuente. Con el robot arreglado, el horario del 25 ya es el de TITSA, a su minuto (la 010, desde las
+08:10; la 111, desde las 08:25), y la 711 y la 104 no se ofrecen de madrugada. Lo que solo da la nota: el tranvía, que
+no está en el GTFS (el 24, hasta las 20:30; el 25, desde las 08:00), y las fiestas de enero si llegan antes que su
+horario.
+
+**Unida con el robot.** El parche no entraba a secas encima: las dos versiones traían su `busEsFestivo()`. Queda la de
+la nota, y cuenta además los `festivos_oficiales` que el robot saca del BOE, para que un festivo movido por decreto
+llegue sin tocar la app. La sección 22 de `probar_guaguas.js` es la del robot; la 23, la de la nota, y compara además
+los festivos de 2027 que calcula la app con los del robot: los mismos.
+
+**La 151, Fiestas.** «Navidad y belenes», arriba en diciembre (salía la última), y San Isidro, en junio; las filas,
+con Intro y Espacio; y la lista se rehace al pasar de día. Su prueba nueva, `probar_fiestas.js`, salía en rojo a
+veces, también con la nota sola: tocaba la fila siguiente a los 60 ms, y mientras el mapa hace su zoom, un cuarto de
+segundo, Leaflet no hace caso de otra orden (18 de 184 toques; con el mapa parado, 0 de 235). Ahora espera a que el
+mapa pare. Con cuatro averías a propósito, las cuatro en rojo.
+
+**La 152, SOS.** La guía de ES-Alert prometía que el aviso llega «después, cuando la tenga». Ahora dice que solo llega
+si sigue vigente y se está en la zona afectada; que se pueden desactivar las prealertas (nivel 2) y no las alertas
+(nivel 1), según Protección Civil; y que en el iPhone queda en el Centro de notificaciones hasta que se borra. En los
+once idiomas. Entró a secas.
+
+**Las fuentes, leídas otra vez aquí el 24 de diciembre**: el aviso de Navidad de TITSA, elDiario.es (que recoge el de
+Metrotenerife, para la L1 y la L2), el 112 Canarias y Protección Civil. Dicen lo que dicen las notas.
+
+**Lo que no se sabe o no se ha probado.** Del tranvía no se ha encontrado aviso para el 31 de diciembre, el 1 y el 6
+de enero: sale como siempre. Ninguna alerta real ni simulada, ningún iPhone físico, y sin revisor nativo.
+
+## La prueba del cielo, a una hora fija (24 de diciembre)
+
+**De dónde sale.** En la última vuelta de la auditoría, el tramo 11 acabó en rojo por un solo control,
+`auditar_cielo.js`, que se cayó en la parte 18, el foco del teclado en «Apunte al cielo»: buscaba el «Ya» de
+«Comprobar la brújula» y no estaba.
+
+**La causa, medida.** Esa parte usaba la hora de verdad. El 24 de diciembre, de 17:40 a 18:40 UTC (y de 07:50 a
+08:50), el Sol está a menos de 8° y no hay Luna, planeta ni estrella que sirva: la app contesta que no hay nada
+brillante sobre el horizonte con lo que comprobar, y hace bien. Con el reloj puesto a las 17:55 se cae igual en la
+versión que estaba publicada (`f6affcc`): no era de los cambios de ese día.
+
+**El arreglo** (`tools/auditar_cielo.js`; la app no cambia). La parte lleva una hora fija, y se comprueba además dónde
+queda el foco cuando no hay nada brillante (que la app lo dice ya lo miraba la parte 9, si le tocaba esa hora; el
+foco, nadie): lo dice, no abre la caja del «Ya» y el foco no se mueve. Tres averías a propósito en la app (no lo dice;
+toma el Sol demasiado bajo; pierde el foco), las tres en rojo.
+
+## La auditoría de todo junto (24 de diciembre)
+
+La 149, el robot, la 151 y la 152, sobre un mismo árbol (`46d11e0`), con `tools/auditar.sh` por tramos y en dos
+carriles, de las 16:33 a las 20:40 UTC. Dicho como fue, rojos incluidos:
+
+- **Antes**, dos vueltas paradas en el tramo 1: la de `auditar_datos.js` (arriba, en el robot) y otra por
+`auditar_sw.js`, uno de 153 controles: la app tardó 4,84 s en abrir con la caché, y el máximo son 4,5. La máquina
+estaba cargada con otras pruebas a la vez; no se tocó ese control, y sin ellas pasó.
+
+- **Los tramos del 1 al 10, el 12 y la app para las tiendas**, en verde.
+
+- **El tramo 11**, todos sus controles en verde menos `auditar_cielo.js`, que no pudo acabar por la hora (arriba).
+Vuelto a pasar sin tocarlo y sobre el mismo árbol, de 20:33 a 20:43, sin las carpetas de las fuentes: 371 controles,
+todos en verde (los seis que comparan con las fuentes ya habían pasado en el tramo). Y con su arreglo y con las
+fuentes, entero: 377 controles, todos en verde (20:55).
+
+- Los demás controles del tramo 11 no se repitieron: ya estaban en verde sobre ese árbol, y el arreglo solo toca
+`tools/auditar_cielo.js`.
+
+**Tras el rebase** sobre `main` (0b66ad0: solo ficheros de los robots, los terremotos, las alertas, los avisos de
+AEMET y el semáforo del INVOLCAN), con la misma huella de parche en los once, los controles que leen esos ficheros,
+los de los avisos, el SOS, la app y el cielo entero, en verde.
+
 ## La política de privacidad · lo que decía y lo que la app hace
 
 Decía dos cosas que no eran ciertas, en los diez idiomas:
