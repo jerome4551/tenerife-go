@@ -65,13 +65,17 @@ const ok = (c, que, det) => { if (c) { bien++; console.log('  OK  ' + que); } el
   ok(/^Navidad/.test(nav[0].n) && nav[0].p && nav[0].f === 'Diciembre', 'el 24 de diciembre, la primera es la Navidad, con «Pronto»', nav.slice(0, 2));
 
   console.log('2. El teclado');
+  /* el mapa hace su zoom en un cuarto de segundo, y mientras tanto Leaflet no hace caso de otro setView: sin esperar a que pare,
+     la fila siguiente, tocada a los 60 ms, dejaba el mapa en la de antes (18 de 184 toques; con el mapa parado, 0 de 235) */
+  const parado = () => p.waitForFunction(() => !map._animatingZoom, null, { timeout: 5000 });
   const toque = async (i, como) => {
+    await parado();
     await p.evaluate(() => { map.setView([28.2755, -16.5302], 10, { animate: false }); const P = document.getElementById('fi-panel'); if (P.style.display !== 'flex') document.getElementById('fi-btn').click(); });
     // el panel entra deslizándose un cuarto de segundo: un toque de ratón a medio camino cae en la fila de al lado
     await p.evaluate(() => Promise.all(document.getElementById('fi-panel').getAnimations().map(x => x.finished.catch(() => {}))));
     const f = p.locator('#fi-list .fi-row').nth(i);
     if (como === 'toque') await f.click(); else { await f.focus(); await p.keyboard.press(como); }
-    await p.waitForTimeout(60);
+    await p.waitForTimeout(60); await parado();
     return p.evaluate(() => ({ c: [map.getCenter().lat.toFixed(4), map.getCenter().lng.toFixed(4), map.getZoom()].join(), abierto: document.getElementById('fi-panel').style.display === 'flex', foco: document.activeElement.id }));
   };
   const dif = [], foco = [];
