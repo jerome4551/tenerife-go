@@ -22050,7 +22050,9 @@ function lineaDisponibleAhora(line, sentido, t) {
    y el 8; la 901, el 19 y el 20; y la 546, ningun dia. El robot de los horarios (tools/gtfs_horarios.py, sin_viajes)
    escribe en datos/titsa-horarios.json, de cada linea de frecuencia, los dias de su horario completo en que no sale
    ninguna de sus guaguas ({id: ['AAAA-MM-DD', ...]}): dentro de las fechas del fichero, ese dia no se ofrece; fuera de
-   ellas, o sin el fichero, como antes. Las de pocas salidas no van ahi: su horario ya dice que dias sale cada viaje.
+   ellas, o sin el fichero, como antes. Las de pocas salidas no van ahi: su horario ya dice que dias sale cada viaje;
+   menos (desde el 24-12-2026) las que van sin horario, y las que TITSA no da en esas fechas (las lanzaderas de la
+   universidad en vacaciones), que A→B seguia ofreciendo por su frecuencia.
    El dia es el de servicio: en una linea que pasa de la medianoche (su servicio acaba antes de empezar: la 473 hasta
    la 01:25, la 711N de las 22:00 a las 05:00), de madrugada y hasta que acaba, el de ayer, que es el de esas guaguas
    en el horario de TITSA. «Organice su día», que no tiene dia, no lo mira (como las notas de los laborables, nota
@@ -22092,18 +22094,28 @@ function busNoSaleHoy(line) {
    sin el fichero o un dia fuera de sus fechas), A→B la ofrecia todos los dias: el sabado 19 de diciembre de 2026, la
    402, la 404 y la 405, que son de lunes a viernes. Sus dias salen de su frecuencia, que es de TITSA (la del horario,
    busFrecuenciaDe, si la hay): «L-V, …», de lunes a viernes; «L-S, …», todos menos los domingos y festivos; «S-D y
-   festivos, …», los sabados, domingos y festivos. Un dia de lunes a viernes que esta en los «festivos» del fichero (si
-   cae en sus fechas) cuenta como domingo, como en el robot de los horarios. busDiasSale(line, k): si sale dentro de k
+   festivos, …», los sabados, domingos y festivos. Un dia de lunes a viernes que es festivo (busEsFestivo) cuenta como
+   domingo, como en el robot de los horarios. busDiasSale(line, k): si sale dentro de k
    dias (true), si no (false), o si no se sabe asi (null: una de frecuencia, una con su horario de hoy, o una frecuencia
    sin dias delante). */
+/* Si un dia es festivo (24 de diciembre de 2026). En las fechas del fichero del robot, los de sus «festivos» (los dias en
+   que TITSA da el servicio de un festivo); fuera de ellas, los oficiales que vienen («festivos_oficiales»: los nacionales,
+   los de Canarias y el insular de Tenerife, del BOE), que el robot deja escritos. Hasta entonces, fuera de las fechas del
+   fichero cada dia de lunes a viernes contaba como laborable: el viernes 25 de diciembre de 2026, sin horario de TITSA en
+   la app, A→B habria ofrecido las guaguas que solo salen los laborables. */
+function busEsFestivo(iso) {
+  const h = TITSA_HORARIOS;
+  if (!h) return false;
+  const lista = (iso >= h.desde && iso <= h.hasta) ? h.festivos : h.festivos_oficiales;
+  return Array.isArray(lista) && lista.indexOf(iso) !== -1;
+}
 function busDiasSale(line, k) {
   if (!line || busEsDeFrecuencia(line)) return null;
   if (horariosHoy() && horariosViajes(line.id)) return null;
   const m = BUS_FRASE_SALIDAS.exec(String(busFrecuenciaDe(line) || ''));
   if (!m || !m[1]) return null;
-  const iso = busFechaDentro(k || 0), d = new Date(iso + 'T12:00:00Z').getUTCDay(), h = TITSA_HORARIOS;
-  const festivo = d === 0 || (d >= 1 && d <= 5 && !!h && Array.isArray(h.festivos) && iso >= h.desde && iso <= h.hasta
-    && h.festivos.indexOf(iso) !== -1);
+  const iso = busFechaDentro(k || 0), d = new Date(iso + 'T12:00:00Z').getUTCDay();
+  const festivo = d === 0 || (d >= 1 && d <= 5 && busEsFestivo(iso));
   if (m[1] === 'L-V, ') return !festivo && d !== 6;
   if (m[1] === 'L-S, ') return !festivo;
   return festivo || d === 6;
@@ -22592,8 +22604,9 @@ let _busSinDia = false;
    y «SÁBADOS, DOMINGOS Y FESTIVOS» (la 108, «SÁBADOS» y «DOMINGOS Y FESTIVOS» aparte; leidas el 11 de diciembre de
    2026): laborable es de lunes a viernes, si no es festivo.
    Los festivos, del fichero del robot (datos/titsa-horarios.json, «festivos»: los dias de lunes a viernes de su horario
-   completo con menos de tres cuartos de los viajes de un laborable), en sus fechas; fuera de ellas, o sin el fichero,
-   cada dia de lunes a viernes cuenta como laborable y las notas de los laborables se aplican (se quita de mas). Se
+   completo con menos de tres cuartos de los viajes de un laborable), en sus fechas; fuera de ellas, los oficiales
+   (busEsFestivo, 24-12-2026); sin el fichero, cada dia de lunes a viernes cuenta como laborable y las notas de los
+   laborables se aplican (se quita de mas). Se
    mira una vez por minuto (y otra si cambian el fichero o fechaCanaria): busNoPara se llama miles de veces. */
 let _busLaborable = null;
 function busDiaLaborable() {
@@ -22601,7 +22614,7 @@ function busDiaLaborable() {
   if (c && c.h === h && c.fn === fn && c.t === t) return c.v;
   const f = fechaCanaria();
   let v = f.dia >= 1 && f.dia <= 5;
-  if (v && h && Array.isArray(h.festivos) && f.iso >= h.desde && f.iso <= h.hasta && h.festivos.indexOf(f.iso) !== -1) v = false;
+  if (v && busEsFestivo(f.iso)) v = false;
   _busLaborable = { h, fn, t, v };
   return v;
 }

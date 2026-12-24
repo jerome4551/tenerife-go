@@ -2285,11 +2285,16 @@ async function seccion(t, fn) {
     /* 19-12-2026: la 402 (de lunes a viernes; TITSA no da sus horas de paso en su GTFS y va sin horario) se ofrecía en
        A→B el sábado. Con el fichero del día: el sábado 19, no, y la tarjeta dice cuándo vuelve; el lunes 21, sí; un
        martes que el fichero da por festivo (de prueba), no. La 464, con su horario, como siempre. Y sin el fichero (sin
-       conexión), una de lunes a viernes y una de «S-D y festivos», cada una sus días. */
+       conexión), una de lunes a viernes y una de «S-D y festivos», cada una sus días.
+       24-12-2026: las fechas del fichero, puestas aquí (del 18 al 24 de diciembre) y la 402 sin horario: hasta ahora eran
+       las del fichero del día, y al cambiarlo el robot la prueba salía mal sola. Y los festivos oficiales, fuera de esas
+       fechas: el viernes 25, no; en ellas mandan los de TITSA; y con un fichero de antes, sin ellos, como antes. Y una
+       lanzadera de la universidad que TITSA no da esos días («sin_viajes»): no se ofrece y dice «Hoy no sale». */
     const H = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'datos', 'titsa-horarios.json'), 'utf8'));
-    const sin402 = (H.sin_horario || {})['bus-402'];
-    ok(typeof sin402 === 'string' && /horas de paso/.test(sin402), 'la 402 va sin horario en el fichero del día (' + sin402 + ')');
-    const { ctx: cx, p: px } = await abrir({ nombre: 'dias', conHorarios: true, delDia: true, horariosMas: { festivos: ['2026-12-22'] } });
+    const lineas = Object.assign({}, H.lineas); delete lineas['bus-402']; delete lineas['bus-605'];
+    const FECHAS = { desde: '2026-12-18', hasta: '2026-12-24', festivos: ['2026-12-22'], lineas };
+    const { ctx: cx, p: px } = await abrir({ nombre: 'dias', conHorarios: true, delDia: true, horariosMas: Object.assign({}, FECHAS,
+      { sin_viajes: {}, festivos_oficiales: ['2026-12-21', '2026-12-25', '2027-01-06'] }) });
     const r = await px.evaluate(async () => {
       await horariosCargar();
       const L = id => TITSA_LINES.find(l => l.id === id);
@@ -2303,7 +2308,10 @@ async function seccion(t, fn) {
         return { disp: lineaDisponibleAhora(l), txt: horarioDeLinea(l), directa: plan.direct ? plan.direct.line.numero : null,
                  conLa402: ids.includes('bus-402') };
       };
+      const lab = iso => { en(iso, 600); return busDiaLaborable(); };
       return { sab: ver('2026-12-19'), lun: ver('2026-12-21'), mar: ver('2026-12-22'),
+               navidad: ver('2026-12-25'), lun28: ver('2026-12-28'), reyes: ver('2027-01-06'),
+               lab: { nav: lab('2026-12-25'), l28: lab('2026-12-28'), lun: lab('2026-12-21'), mar: lab('2026-12-22') },
                l464sab: (en('2026-12-19', 600), lineaDisponibleAhora(L('bus-464'))) };
     });
     await cx.close();
@@ -2311,6 +2319,28 @@ async function seccion(t, fn) {
       'el sábado 19, A→B no ofrece la 402 (de lunes a viernes), y la tarjeta dice cuándo vuelve', r.sab);
     ok(r.lun.disp === true && r.lun.directa === '402', 'el lunes 21, sí', r.lun);
     ok(r.mar.disp === false && r.mar.conLa402 === false, 'un martes que el fichero da por festivo (el 22, de prueba), no: cuenta como domingo', r.mar);
+    ok(r.navidad.disp === false && r.navidad.conLa402 === false && r.navidad.txt === '402 (lunes 05:10–22:20)' && r.reyes.disp === false
+       && r.lun28.disp === true && r.lun28.directa === '402',
+      'fuera de las fechas del fichero, los festivos oficiales: el viernes 25 de diciembre y el miércoles 6 de enero, no (vuelve el lunes); el lunes 28, sí', { nav: r.navidad, reyes: r.reyes, l28: r.lun28 });
+    ok(r.lab.nav === false && r.lab.l28 === true && r.lab.lun === true && r.lab.mar === false,
+      'y las notas de los laborables, igual: el 25 no es laborable; en las fechas del fichero mandan los festivos de TITSA (el 21, oficial de prueba, sí es laborable; el 22, no)', r.lab);
+    const mira = async mas => {
+      const { ctx: cz, p: pz } = await abrir({ nombre: 'pausa', conHorarios: true, delDia: true, horariosMas: Object.assign({}, FECHAS, mas) });
+      const x = await pz.evaluate(async () => {
+        await horariosCargar();
+        const L = id => TITSA_LINES.find(l => l.id === id);
+        const en = (iso, min) => { window.fechaCanaria = () => ({ iso, dia: new Date(iso + 'T12:00:00Z').getUTCDay() }); window.horaCanaria = () => min; };
+        const de = iso => { en(iso, 600); return { disp: lineaDisponibleAhora(L('bus-605')), info: busHoyNoSaleInfo(L('bus-605')), l402: lineaDisponibleAhora(L('bus-402')) }; };
+        return { mie: de('2026-12-23'), vie25: de('2026-12-25') };
+      });
+      await cz.close();
+      return x;
+    };
+    const dias = [18, 19, 20, 21, 22, 23, 24].map(d => '2026-12-' + d);
+    const pausa = await mira({ sin_viajes: { 'bus-605': dias }, festivos_oficiales: [] });
+    ok(pausa.mie.disp === false && pausa.mie.info && pausa.mie.info.k === null, 'la 605, la lanzadera de la universidad, que TITSA no da en esas fechas: no se ofrece el miércoles 23, y «Hoy no sale» sin día de vuelta', pausa.mie);
+    const viejo = await mira({ sin_viajes: {}, festivos_oficiales: undefined });
+    ok(viejo.mie.disp === true && viejo.vie25.l402 === true, 'con un fichero de antes del 24-12-2026 (sin eso), como antes: las dos se ofrecían, el fallo que se arregla', viejo);
     ok(r.l464sab === true, 'la 464, con su horario, el sábado: lo dice su horario, no esta regla', r.l464sab);
     const { ctx: cy, p: py } = await abrir({ nombre: 'dias-sin' });
     const r2 = await py.evaluate(() => {
