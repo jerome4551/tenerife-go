@@ -60,7 +60,10 @@ que rehacerlo: --rehacer-no-pasa).
 Las lineas que TITSA no da (24 de diciembre de 2026; Jerome: «este robot debe verificar por el mismo»). Lo que no sale
 en las fechas del horario va en «sin_viajes», tambien de las lineas de pocas salidas y de las que ya no estan en el GTFS;
 y de estas, el robot lee su pagina de titsa.com (mirar_web): si es de dias lectivos (las lanzaderas de la universidad),
-va en el informe y no es un aviso. «festivos_oficiales»: los festivos de Tenerife que vienen
+va en el informe y no es un aviso. «sin_ruta»: las lineas de la app que el GTFS no trae en ninguna de sus fechas, que
+llegan a meses vista: la app tampoco las ofrece pasado el horario del fichero (Jerome, el 24-12-2026, de la 475:
+«Déjala con «Hoy no sale» hasta que TITSA lo confirme»), y si TITSA las repone, vuelven solas en la vuelta siguiente.
+«festivos_oficiales»: los festivos de Tenerife que vienen
 (tools/datos/festivos-tenerife.json), para la app fuera de las fechas del fichero.
 
 El nivel: «en-orden»; «aviso» si el horario completo se acaba en menos de 2 dias (TITSA carga por semanas; hasta el 24 de
@@ -1074,7 +1077,9 @@ def calcular(datos, memoria=None):
               'bytes y la fecha de sus ficheros) y «viajes_laborable», los viajes de un laborable del horario completo '
               '(la referencia de su regla); el robot no escribe un fichero nuevo con menos del 80 % de esos viajes. '
               'Desde el 24-12-2026, «sin_viajes» lleva tambien las lineas de pocas salidas sin viajes en «lineas», y '
-              '«festivos_oficiales» son los festivos de Tenerife que vienen (BOE), que la app usa fuera de estas fechas.'),
+              '«festivos_oficiales» son los festivos de Tenerife que vienen (BOE), que la app usa fuera de estas fechas. '
+              '«sin_ruta»: las lineas de la app que el GTFS no trae en ninguna de sus fechas; la app tampoco las ofrece '
+              'despues de «hasta».'),
         'fuente': {'sha256': sha, 'bytes': len(datos), 'fecha_del_zip': '%04d-%02d-%02d %02d:%02d' % fecha_zip[:5],
                    'viajes_laborable': laborable},
         'desde': desde.isoformat(), 'hasta': hasta.isoformat(),
@@ -1103,10 +1108,13 @@ def calcular(datos, memoria=None):
     salida['ventanas'] = ventanas(g, desde, hasta)
     # 24-12-2026: los festivos oficiales que vienen, para la app fuera de las fechas de este fichero
     salida['festivos_oficiales'] = sorted(d.isoformat() for d in ofic if d >= desde)
+    # 24-12-2026: las que el GTFS no trae en ninguna fecha (la 475): la app no las ofrece tampoco despues de estas fechas
+    del_gtfs = lineas_del_gtfs(g, desde, hasta)
+    salida['sin_ruta'] = sorted(lid for lid, _ in del_gtfs[1]) if por_lineas else []
     texto = json.dumps(salida, ensure_ascii=False, separators=(',', ':'), sort_keys=True) + '\n'
     return {'salida': salida, 'texto': texto, 'g': g, 'informe': informe, 'hc': hc, 'festivos': fest,
             'no_pasa_conteo': conteo, 'no_pasa_distinto': comparar_no_pasa(marcas, g['frecuentes']), 'faltan': faltan,
-            'lineas_del_gtfs': lineas_del_gtfs(g, desde, hasta), 'fuera_de_servicio': fuera_de_servicio(g, desde, hasta),
+            'lineas_del_gtfs': del_gtfs, 'fuera_de_servicio': fuera_de_servicio(g, desde, hasta),
             'sin_ficha': {l['id']: len(spd[l['id']]) for l in sin_ficha if l['id'] in spd}, 'festivos_hasta': ofic_hasta}
 
 
@@ -2531,6 +2539,10 @@ def probar_cargado(ok):
        'calcular: la lanzadera, que TITSA no da en esas fechas, en «sin_viajes» los siete días: la app no la ofrece')
     ok('bus-948' not in s['sin_viajes'], 'calcular: una línea que la app ya tiene fuera de servicio no va en «sin_viajes»')
     ok(s['festivos_oficiales'] == [], 'calcular: los festivos oficiales de antes de sus fechas no van')
+    ok(s['sin_ruta'] == ['bus-605'], 'calcular: la que el GTFS no trae en ninguna fecha, en «sin_ruta»; ni una con ruta y sin viajes, ni la 948, '
+       'fuera de servicio (%s)' % s['sin_ruta'])
+    vuelve = calcular(zip_de_prueba(todos, inicio=hoy, solo_dias=solo, rutas_sin_viajes=[x for x in con_ruta + ['605'] if x not in {num_linea(v[0]) for v in todos}]))
+    ok(vuelve['salida']['sin_ruta'] == [], 'calcular: si TITSA la repone, sale sola de «sin_ruta»')
     # el sabado: lo cargado, del viernes festivo al domingo, sin ningun laborable con que comparar: vale el del fichero de antes
     solo2 = {k: [d - 4 for d in ds if d >= 4] for k, ds in solo.items()}
     datos2 = zip_de_prueba([v for v in todos if solo2[v[1]]], inicio=dia(4), solo_dias={k: v for k, v in solo2.items() if v})

@@ -2293,7 +2293,8 @@ async function seccion(t, fn) {
        las del fichero del día, y al cambiarlo el robot la prueba salía mal sola. Y los festivos oficiales, fuera de esas
        fechas: el viernes 25, no; en ellas mandan los de TITSA; y con un fichero de antes, sin ellos, los sabe la app
        (nota 151). Y una
-       lanzadera de la universidad que TITSA no da esos días («sin_viajes»): no se ofrece y dice «Hoy no sale». */
+       lanzadera de la universidad que TITSA no da esos días («sin_viajes»): no se ofrece y dice «Hoy no sale». Y las que
+       el GTFS no trae en ninguna fecha («sin_ruta»; la 475): pasado el fichero, tampoco. */
     const H = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'datos', 'titsa-horarios.json'), 'utf8'));
     const lineas = Object.assign({}, H.lineas); delete lineas['bus-402']; delete lineas['bus-605'];
     const FECHAS = { desde: '2026-12-18', hasta: '2026-12-24', festivos: ['2026-12-22'], lineas };
@@ -2335,7 +2336,12 @@ async function seccion(t, fn) {
         const L = id => TITSA_LINES.find(l => l.id === id);
         const en = (iso, min) => { window.fechaCanaria = () => ({ iso, dia: new Date(iso + 'T12:00:00Z').getUTCDay() }); window.horaCanaria = () => min; };
         const de = iso => { en(iso, 600); return { disp: lineaDisponibleAhora(L('bus-605')), info: busHoyNoSaleInfo(L('bus-605')), l402: lineaDisponibleAhora(L('bus-402')) }; };
-        return { mie: de('2026-12-23'), vie25: de('2026-12-25') };
+        const nosale = iso => { en(iso, 600); const l = L('bus-475');
+          return [lineaDisponibleAhora(l), busHoyNoSalePanel(l), horarioDeLinea(l), lineaDisponibleAhora(L('bus-402'))]; };
+        const idiomas = []; en('2026-12-28', 600);
+        for (const lg of SUPPORTED_LANGS) { setLang(lg); await new Promise(z => setTimeout(z, 60)); idiomas.push(busHoyNoSalePanel(L('bus-475')) === tx('busHoyNoSale') && tx('busHoyNoSale') ? tx('busHoyNoSale') : 'MAL ' + lg); }
+        setLang('es');
+        return { mie: de('2026-12-23'), vie25: de('2026-12-25'), l475: { mie23: nosale('2026-12-23'), lun28: nosale('2026-12-28'), mar12: nosale('2027-01-12'), vie18: nosale('2026-12-18') }, idiomas };
       });
       await cz.close();
       return x;
@@ -2345,6 +2351,15 @@ async function seccion(t, fn) {
     ok(pausa.mie.disp === false && pausa.mie.info && pausa.mie.info.k === null, 'la 605, la lanzadera de la universidad, que TITSA no da en esas fechas: no se ofrece el miércoles 23, y «Hoy no sale» sin día de vuelta', pausa.mie);
     const viejo = await mira({ sin_viajes: {}, festivos_oficiales: undefined });
     ok(viejo.mie.disp === true && viejo.vie25.l402 === false, 'con un fichero de antes del 24-12-2026 (sin eso), la 605 se ofrecía (el fallo que se arregla); la 402, el 25, no: el festivo lo sabe la app (nota 151)', viejo);
+    /* 24-12-2026: la 475, que el GTFS no trae en ninguna fecha (Jerome: «Déjala con «Hoy no sale» hasta que TITSA lo confirme») */
+    const s475 = { 'bus-475': dias }, no = [false, 'Hoy no sale', '475', true], J = x => JSON.stringify(x);
+    const sinRuta = await mira({ sin_viajes: s475, sin_ruta: ['bus-475'], festivos_oficiales: [] });
+    ok(J(sinRuta.l475.mie23) === J(no) && J(sinRuta.l475.lun28) === J(no) && J(sinRuta.l475.mar12) === J(no),
+      'la 475, en «sin_ruta»: «Hoy no sale» y no se ofrece, ni en las fechas del fichero ni después (el lunes 28 y el 12 de enero); la 402, que no va ahí, sí', sinRuta.l475);
+    ok(sinRuta.idiomas.length === 11 && new Set(sinRuta.idiomas).size >= 10 && !sinRuta.idiomas.some(x => /^MAL/.test(x)), 'y lo dice en los once idiomas: ' + sinRuta.idiomas.join(' · '), sinRuta.idiomas);
+    const repuesta = await mira({ sin_viajes: {}, sin_ruta: [], festivos_oficiales: [] }), rara = await mira({ sin_viajes: s475, sin_ruta: 'bus-475', festivos_oficiales: [] });
+    ok(repuesta.l475.lun28[0] === true && repuesta.l475.lun28[1] === '' && rara.l475.lun28[0] === true,
+      'si TITSA la repone, vuelve sola; y con un «sin_ruta» mal escrito, como antes', { repuesta: repuesta.l475, rara: rara.l475 });
     ok(r.l464sab === true, 'la 464, con su horario, el sábado: lo dice su horario, no esta regla', r.l464sab);
     const { ctx: cy, p: py } = await abrir({ nombre: 'dias-sin' });
     const r2 = await py.evaluate(() => {

@@ -303,7 +303,11 @@ Navidad. Lo que TITSA no da esos días va en `sin_viajes`, también de las líne
 salidas (las lanzaderas de la universidad en vacaciones): la app no lo ofrece y dice «Hoy
 no sale». De una línea que ya no está en el GTFS, el robot lee él mismo su página de
 titsa.com: si dice que es de días lectivos, no es un aviso y vuelve sola; si su página ya
-no existe, lo avisa. Y `festivos_oficiales` lleva los festivos de Tenerife que vienen
+no existe, lo avisa. Las que el GTFS no trae en ninguna de sus fechas, que llegan a meses
+vista, van también en `sin_ruta`: la app no las ofrece ni siquiera pasado el horario
+cargado (la 475, que TITSA ya no trae; Jerome, el 24 de diciembre: «Déjala con «Hoy no
+sale» hasta que TITSA lo confirme»), y si TITSA las repone, vuelven solas. Y
+`festivos_oficiales` lleva los festivos de Tenerife que vienen
 (`tools/datos/festivos-tenerife.json`, del BOE), para los días que TITSA aún no ha
 cargado. Pasa dos veces al día, a las 05:47 y a las 17:17 UTC.
 

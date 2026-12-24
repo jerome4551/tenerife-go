@@ -22083,10 +22083,20 @@ function busSinViajesDe(line) {
   const d = sv[line.id];
   return Array.isArray(d) && d.length ? d : null;
 }
+/* LAS QUE TITSA NO TIENE EN NINGUNA FECHA (24 de diciembre de 2026; Jerome, de la 475, que ya no esta en el GTFS de TITSA y
+   cuya pagina de titsa.com da un 404, sin que nada diga que la han quitado: «Déjala con «Hoy no sale» hasta que TITSA lo
+   confirme»). «sin_viajes» son los dias del fichero, y pasado el ultimo A→B la volvia a ofrecer, de lunes a viernes. El
+   GTFS llega a meses vista, y el robot escribe en «sin_ruta» las lineas de la app que no trae en ninguna de sus fechas:
+   despues del fichero tampoco salen. Si TITSA la repone, el robot la quita de ahi en su vuelta siguiente y vuelve sola. */
+function busSinRuta(line) {
+  const r = TITSA_HORARIOS && TITSA_HORARIOS.sin_ruta;
+  return !!line && Array.isArray(r) && r.indexOf(line.id) !== -1;
+}
 function busNoSaleHoy(line) {
   const d = busSinViajesDe(line);
   if (!d) return false;
   const iso = busFechaDentro(busDiaDeServicio(line));
+  if (iso > TITSA_HORARIOS.hasta && busSinRuta(line)) return true;
   return iso >= TITSA_HORARIOS.desde && iso <= TITSA_HORARIOS.hasta && d.indexOf(iso) !== -1;
 }
 /* LOS DIAS DE UNA DE POCAS SALIDAS SIN SU HORARIO DE HOY (19 de diciembre de 2026; Jerome, a las lineas nuevas de TITSA:
