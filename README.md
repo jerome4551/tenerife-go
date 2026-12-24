@@ -270,9 +270,9 @@ claves de esas paradas, y la cita de la web. El planificador (`busTramoHasta` y
 «Organice su día». Desde el 11 de diciembre de 2026 (nota 127), las siete que la
 web dice solo de los laborables llevan `dias:"laborables"` y valen solo de lunes
 a viernes que no sean festivos (los festivos, de `festivos` en
-`datos/titsa-horarios.json`, en sus fechas; fuera de ellas, los oficiales, de
-`festivos_oficiales`; sin él, todos los de lunes a viernes); en «Organice su día»,
-que no tiene día, siempre.
+`datos/titsa-horarios.json`, en sus fechas; fuera de ellas o sin él, los
+oficiales de Tenerife, `busEsFestivo`); en «Organice su día», que no tiene
+día, siempre.
 
 Y las líneas de frecuencia llevan `noPasa` (nota 127): por sentido, los tramos
 de su recorrido por los que no pasa ni la mitad de sus guaguas en el GTFS de
@@ -333,6 +333,19 @@ de las de frecuencia la escribe el robot en `primeras` (la primera salida de cad
 día de las de `sin_viajes`; su `servicio` de `datos/titsa.js` no sirve: con el GTFS
 del 8 de diciembre de 2026, la 448 sale a las 07:20 y no a las 06:40); la de las de
 pocas salidas sale de sus viajes. A→B sigue con lo de la nota 132.
+
+Y un día que el fichero no trae (nota 151, 24 de diciembre de 2026). TITSA solo da
+entero el horario de unos días: el fichero del 22 acababa el 24, y la madrugada de
+Navidad A→B ofrecía la 711 y la 104, suspendidas esa noche, y a las 06:30 la 111,
+que empezaba a las 08:10. Fuera de las fechas del fichero, o sin él, los días de una
+línea salen de su frecuencia («L-V, …») o de `BUS_DIAS_FRECUENCIA` (las siete de
+frecuencia que no salen todos los días); los festivos, de `busEsFestivo` (fechas
+fijas, el Jueves y el Viernes Santo y, en `BUS_FESTIVOS_MOVIDOS`, el que el decreto
+del año pasa a otro día; y, con el fichero, también los de su `festivos_oficiales`,
+que el robot saca del BOE); y lo que TITSA y el tranvía avisan aparte (Nochebuena,
+Navidad, Año Nuevo y Reyes), de `BUS_AVISOS_DIA`, con su fuente. En sus fechas manda
+el fichero. **Cada diciembre hay que poner los avisos del año y, con el decreto del
+BOC, los festivos movidos.** Lo mira la sección 23 de `tools/probar_guaguas.js`.
 
 Y las horas de A→B (nota 139, 14 de diciembre de 2026). De una línea de frecuencia,
 A→B miraba su `servicio` de `datos/titsa.js`, puesto a mano, y no es el de TITSA:

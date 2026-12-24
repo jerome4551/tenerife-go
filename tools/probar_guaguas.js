@@ -56,6 +56,9 @@
  *   · en A→B, una línea de frecuencia solo en sus horas de TITSA: las ventanas de servicio que escribe el robot de los
  *     horarios, en el sentido del viaje y a la hora de subir; la tarjeta sin guagua dice las que le quedan (sección 20;
  *     la 17, sin ellas).
+ * Y desde el 24 de diciembre de 2026 (nota 151): un día que el fichero de TITSA no trae. El del 22 acababa el 24, y la
+ *   madrugada de Navidad A→B ofrecía la 711 y la 104, suspendidas, y por la mañana guaguas antes de las 08:10: los
+ *   festivos, los días de las de frecuencia y los avisos de TITSA y del tranvía (sección 23).
  * Y desde el 16 de diciembre de 2026 (Jerome: «Solución correcta no un parche temporal»): las secciones con el horario
  * de TITSA (12 y 14 a 20) usan el horario y los recorridos guardados en tools/pruebas/guaguas/, los de main del 15 de
  * diciembre de 2026 (014230c: el GTFS de TITSA de ese día, con el que esta prueba daba 83 de 83). El fichero de cada
@@ -2288,13 +2291,14 @@ async function seccion(t, fn) {
        conexión), una de lunes a viernes y una de «S-D y festivos», cada una sus días.
        24-12-2026: las fechas del fichero, puestas aquí (del 18 al 24 de diciembre) y la 402 sin horario: hasta ahora eran
        las del fichero del día, y al cambiarlo el robot la prueba salía mal sola. Y los festivos oficiales, fuera de esas
-       fechas: el viernes 25, no; en ellas mandan los de TITSA; y con un fichero de antes, sin ellos, como antes. Y una
+       fechas: el viernes 25, no; en ellas mandan los de TITSA; y con un fichero de antes, sin ellos, los sabe la app
+       (nota 151). Y una
        lanzadera de la universidad que TITSA no da esos días («sin_viajes»): no se ofrece y dice «Hoy no sale». */
     const H = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'datos', 'titsa-horarios.json'), 'utf8'));
     const lineas = Object.assign({}, H.lineas); delete lineas['bus-402']; delete lineas['bus-605'];
     const FECHAS = { desde: '2026-12-18', hasta: '2026-12-24', festivos: ['2026-12-22'], lineas };
     const { ctx: cx, p: px } = await abrir({ nombre: 'dias', conHorarios: true, delDia: true, horariosMas: Object.assign({}, FECHAS,
-      { sin_viajes: {}, festivos_oficiales: ['2026-12-21', '2026-12-25', '2027-01-06'] }) });
+      { sin_viajes: {}, festivos_oficiales: ['2026-12-21', '2026-12-25', '2026-12-29', '2027-01-06'] }) });
     const r = await px.evaluate(async () => {
       await horariosCargar();
       const L = id => TITSA_LINES.find(l => l.id === id);
@@ -2311,7 +2315,7 @@ async function seccion(t, fn) {
       const lab = iso => { en(iso, 600); return busDiaLaborable(); };
       return { sab: ver('2026-12-19'), lun: ver('2026-12-21'), mar: ver('2026-12-22'),
                navidad: ver('2026-12-25'), lun28: ver('2026-12-28'), reyes: ver('2027-01-06'),
-               lab: { nav: lab('2026-12-25'), l28: lab('2026-12-28'), lun: lab('2026-12-21'), mar: lab('2026-12-22') },
+               lab: { nav: lab('2026-12-25'), l28: lab('2026-12-28'), lun: lab('2026-12-21'), mar: lab('2026-12-22'), solo: lab('2026-12-29'), mie30: lab('2026-12-30') },
                l464sab: (en('2026-12-19', 600), lineaDisponibleAhora(L('bus-464'))) };
     });
     await cx.close();
@@ -2322,8 +2326,8 @@ async function seccion(t, fn) {
     ok(r.navidad.disp === false && r.navidad.conLa402 === false && r.navidad.txt === '402 (lunes 05:10–22:20)' && r.reyes.disp === false
        && r.lun28.disp === true && r.lun28.directa === '402',
       'fuera de las fechas del fichero, los festivos oficiales: el viernes 25 de diciembre y el miércoles 6 de enero, no (vuelve el lunes); el lunes 28, sí', { nav: r.navidad, reyes: r.reyes, l28: r.lun28 });
-    ok(r.lab.nav === false && r.lab.l28 === true && r.lab.lun === true && r.lab.mar === false,
-      'y las notas de los laborables, igual: el 25 no es laborable; en las fechas del fichero mandan los festivos de TITSA (el 21, oficial de prueba, sí es laborable; el 22, no)', r.lab);
+    ok(r.lab.nav === false && r.lab.l28 === true && r.lab.lun === true && r.lab.mar === false && r.lab.solo === false && r.lab.mie30 === true,
+      'y las notas de los laborables, igual: el 25 no es laborable; en las fechas del fichero mandan los festivos de TITSA (el 21, oficial de prueba, sí es laborable; el 22, no); y uno que solo trae la lista del robot (el 29, de prueba) también cuenta', r.lab);
     const mira = async mas => {
       const { ctx: cz, p: pz } = await abrir({ nombre: 'pausa', conHorarios: true, delDia: true, horariosMas: Object.assign({}, FECHAS, mas) });
       const x = await pz.evaluate(async () => {
@@ -2340,7 +2344,7 @@ async function seccion(t, fn) {
     const pausa = await mira({ sin_viajes: { 'bus-605': dias }, festivos_oficiales: [] });
     ok(pausa.mie.disp === false && pausa.mie.info && pausa.mie.info.k === null, 'la 605, la lanzadera de la universidad, que TITSA no da en esas fechas: no se ofrece el miércoles 23, y «Hoy no sale» sin día de vuelta', pausa.mie);
     const viejo = await mira({ sin_viajes: {}, festivos_oficiales: undefined });
-    ok(viejo.mie.disp === true && viejo.vie25.l402 === true, 'con un fichero de antes del 24-12-2026 (sin eso), como antes: las dos se ofrecían, el fallo que se arregla', viejo);
+    ok(viejo.mie.disp === true && viejo.vie25.l402 === false, 'con un fichero de antes del 24-12-2026 (sin eso), la 605 se ofrecía (el fallo que se arregla); la 402, el 25, no: el festivo lo sabe la app (nota 151)', viejo);
     ok(r.l464sab === true, 'la 464, con su horario, el sábado: lo dice su horario, no esta regla', r.l464sab);
     const { ctx: cy, p: py } = await abrir({ nombre: 'dias-sin' });
     const r2 = await py.evaluate(() => {
@@ -2357,6 +2361,111 @@ async function seccion(t, fn) {
       'sin el fichero de horarios, la ' + r2.fija + ' (de lunes a viernes): el sábado no, el lunes sí', r2);
     ok(r2.finde && r2.findeSab === true && r2.findeDom === true && r2.findeLun === false,
       'y la ' + r2.finde + ' («S-D y festivos»): el sábado y el domingo sí, el lunes no', r2);
+  });
+
+  await seccion('23. Un día que el fichero no trae: los festivos y los avisos de TITSA y del tranvía', async () => {
+    /* 24-12-2026 (nota 151). Con el horario guardado (del 15 al 21 de diciembre), las fiestas quedan fuera de sus fechas,
+       como el 25 quedó fuera del fichero del 22. Lo esperado va escrito aquí aparte, no sale de la app. */
+    const SIETE = { 'bus-105': 'L-V, ', 'bus-127': 'L-V, ', 'bus-128': 'L-V, ', 'bus-385': 'L-V, ', 'bus-923': 'L-V, ', 'bus-940': 'L-V, ', 'bus-253': 'L-S, ' };
+    // Decreto 115/2026, BOC 133 de 3 de julio de 2026: las once de 2027 y la insular; y las dos que ese año caen en domingo
+    const BOC2027 = ['2027-01-01', '2027-01-06', '2027-02-02', '2027-03-25', '2027-03-26', '2027-05-01', '2027-05-30', '2027-08-15', '2027-08-16',
+      '2027-10-12', '2027-11-01', '2027-12-06', '2027-12-08', '2027-12-25'];
+    // y los del fichero del robot (tools/datos/festivos-tenerife.json, del BOE): los mismos, los que caen de lunes a sábado
+    const ROBOT = Object.keys(JSON.parse(fs.readFileSync(path.join(__dirname, 'datos', 'festivos-tenerife.json'), 'utf8')).dias).filter(d => d.startsWith('2027'));
+    const VIERNES_SANTO = ['2026-04-03', '2027-03-26', '2028-04-14', '2029-03-30', '2030-04-19', '2035-03-23', '2038-04-23'];
+    const { ctx: cx, p: px } = await abrir({ nombre: 'sin-dia', conHorarios: true });
+    const r = await px.evaluate(async ([SIETE, VIERNES_SANTO]) => {
+      await horariosCargar();
+      const en = (iso, min) => { window.fechaCanaria = () => ({ iso, dia: new Date(iso + 'T12:00:00Z').getUTCDay() }); window.horaCanaria = () => min; };
+      const min = t => +t.slice(0, 2) * 60 + +t.slice(3);
+      const o = { h: [TITSA_HORARIOS.desde, TITSA_HORARIOS.hasta], de2027: [], santos: {}, dias: {}, antes: {}, lab: {} };
+      for (let t = Date.UTC(2027, 0, 1); t < Date.UTC(2028, 0, 1); t += 864e5) { const iso = new Date(t).toISOString().slice(0, 10); if (busEsFestivo(iso)) o.de2027.push(iso); }
+      for (const v of VIERNES_SANTO) { const m = k => new Date(Date.parse(v + 'T12:00:00Z') + k * 864e5).toISOString().slice(0, 10); o.santos[v] = [busEsFestivo(m(-2)), busEsFestivo(m(-1)), busEsFestivo(v), busEsFestivo(m(1))]; }
+      // las líneas que no salen todos los días, a las 10:00 de cuatro días: las que se ofrecen aunque ese día no salgan, y al revés
+      const dias = l => SIETE[l.id] || (/^(L-V, |L-S, |S-D y festivos, )/.exec(l.frecuencia || '') || [])[1];
+      const con = TITSA_LINES.filter(l => dias(l) && !l.fueraDeServicio);
+      const sale = { '2026-12-25': { 'S-D y festivos, ': 1 }, '2026-12-26': { 'L-S, ': 1, 'S-D y festivos, ': 1 }, '2026-12-27': { 'S-D y festivos, ': 1 }, '2026-12-28': { 'L-V, ': 1, 'L-S, ': 1 } };
+      for (const iso in sale) { en(iso, 600); o.dias[iso] = { n: con.length, mal: con.filter(l => busNoSalePorSusDias(l) === !!sale[iso][dias(l)]).map(l => l.numero) }; o.lab[iso] = busDiaLaborable(); }
+      // minuto a minuto, de cinco en cinco, qué se ofrece antes de que empiece el servicio
+      const g = TITSA_LINES.filter(l => l.tipo !== 'tranvia' && !l.fueraDeServicio), tr = TITSA_LINES.filter(l => l.tipo === 'tranvia');
+      const cruza = l => min(l.servicio.desde) > min(l.servicio.hasta);
+      for (const iso of ['2026-12-25', '2027-01-01', '2027-01-06']) {
+        const de = {}, falta = new Set();
+        for (let m = 0; m < 490; m += 5) { en(iso, m); for (const l of g) {
+          const suya = cruza(l) ? m <= min(l.servicio.hasta) : (min(l.servicio.hasta) <= 490 && m >= min(l.servicio.desde) && m <= min(l.servicio.hasta));
+          const debe = iso !== '2026-12-25' && suya && busDiasSale(l, 0) !== false;
+          if (lineaDisponibleAhora(l) !== debe) (debe ? falta.add(l.numero) : (de[l.numero] = de[l.numero] || []).push(m)); } }
+        en(iso, 490); const alas = g.filter(l => lineaDisponibleAhora(l)).length; en(iso, 489); const antes = g.filter(l => lineaDisponibleAhora(l)).length;
+        o.antes[iso] = { deMas: Object.keys(de), deMenos: [...falta], alas0810: alas, alas0809: antes };
+      }
+      const T = (iso, m) => (en(iso, m), tr.map(l => lineaDisponibleAhora(l)));
+      o.tranvia = { n: tr.length, h2030: T('2026-12-24', 1230), h2031: T('2026-12-24', 1231), h0759: T('2026-12-25', 479), h0800: T('2026-12-25', 480), otro: T('2026-12-28', 1300) };
+      // se sube pasada la medianoche: a las 23:50 del 24, andando 20 minutos
+      const L = id => TITSA_LINES.find(l => l.id === id); en('2026-12-24', 1430); o.cruce = [lineaDisponibleAhora(L('bus-711N')), lineaDisponibleAhora(L('bus-711N'), 1, 1450)];
+      return o;
+    }, [SIETE, VIERNES_SANTO]);
+    await cx.close();
+    ok(r.h[1] < '2026-12-24', 'el horario guardado no llega a las fiestas (del ' + r.h.join(' al ') + ')', r.h);
+    ok(JSON.stringify(r.de2027) === JSON.stringify(BOC2027), 'los festivos de 2027 en Tenerife, los del BOC: ' + r.de2027.length, r.de2027);
+    const sinDomingo = l => l.filter(d => new Date(d + 'T12:00:00Z').getUTCDay() !== 0);
+    ok(ROBOT.length >= 12 && JSON.stringify(sinDomingo(r.de2027)) === JSON.stringify(sinDomingo(ROBOT)), 'y son los mismos ' + ROBOT.length + ' que lleva el robot, del BOE (sin los que caen en domingo)', [r.de2027, ROBOT]);
+    ok(Object.values(r.santos).every(x => JSON.stringify(x) === '[false,true,true,false]'), 'el Jueves y el Viernes Santo de ' + VIERNES_SANTO.length + ' años, y ni el miércoles ni el sábado', r.santos);
+    ok(Object.values(r.dias).every(x => x.n >= 35 && x.mal.length === 0), 'las ' + r.dias['2026-12-25'].n + ' líneas que no salen todos los días, cada una los suyos: el 25 (festivo), el sábado 26, el domingo 27 y el lunes 28', r.dias);
+    ok(r.lab['2026-12-25'] === false && r.lab['2026-12-28'] === true, 'el 25 no es laborable para las notas de TITSA; el lunes 28, sí', r.lab);
+    ok(r.antes['2026-12-25'].deMas.length === 0 && r.antes['2026-12-25'].alas0809 === 0 && r.antes['2026-12-25'].alas0810 > 80,
+      'el 25, ninguna guagua hasta las 08:10 (a las 08:10, ' + r.antes['2026-12-25'].alas0810 + ' líneas)', r.antes['2026-12-25']);
+    ok(['2027-01-01', '2027-01-06'].every(k => r.antes[k].deMas.length === 0 && r.antes[k].deMenos.length === 0 && r.antes[k].alas0810 > 80),
+      'el 1 y el 6 de enero, hasta las 08:10 solo las nocturnas y las que acaban pasada la medianoche', r.antes);
+    ok(r.tranvia.n === 2 && r.tranvia.h2030.every(Boolean) && !r.tranvia.h2031.some(Boolean) && !r.tranvia.h0759.some(Boolean) && r.tranvia.h0800.every(Boolean) && r.tranvia.otro.every(Boolean),
+      'el tranvía, el 24 hasta las 20:30 y el 25 desde las 08:00; otro día, como siempre', r.tranvia);
+    ok(r.cruce[0] === true && r.cruce[1] === false, 'a las 23:50 del 24, con 20 minutos a pie, la 711 ya sería la del 25: no', r.cruce);
+
+    // con el fichero que sí trae el 25, manda el fichero; el aviso del tranvía vale igual
+    const { ctx: cy, p: py } = await abrir({ nombre: 'con-dia', conHorarios: true, horariosMas: { hasta: '2026-12-26' } });
+    const f = await py.evaluate(async () => {
+      await horariosCargar();
+      const en = (iso, min) => { window.fechaCanaria = () => ({ iso, dia: new Date(iso + 'T12:00:00Z').getUTCDay() }); window.horaCanaria = () => min; };
+      const L = id => TITSA_LINES.find(l => l.id === id); en('2026-12-25', 420);
+      return { festivo: busEsFestivo('2026-12-25'), aviso: busAvisoDe(L('bus-111'), 0), tranvia: lineaDisponibleAhora(L('tram-L1')), sinDias: busDiasSale(L('bus-127'), 0) };
+    });
+    await cy.close();
+    ok(f.festivo === false && f.aviso === null && f.sinDias === null && f.tranvia === false, 'en un día que el fichero sí trae manda el fichero, también sobre el festivo; el aviso del tranvía, igual', f);
+
+    // la tarjeta de A→B, de verdad, en los once idiomas
+    const { ctx: cz, p: pz } = await abrir({ nombre: 'tarjeta-151', conHorarios: true });
+    const ver = (iso, m, de, a) => pz.evaluate(async ([iso, m, de, a]) => {
+      window.fechaCanaria = () => ({ iso, dia: new Date(iso + 'T12:00:00Z').getUTCDay() }); window.horaCanaria = () => m;
+      const S = TITSA_PARADAS, q = n => S[n] || S[Object.keys(S).find(k => S[k].n === n)], tr = TITSA_LINES.find(l => l.id === 'tram-L1').paradas;
+      const P = n => n === 'La Trinidad' ? { lat: tr[tr.length - 1].lat, lng: tr[tr.length - 1].lng } : { lat: q(n).la, lng: q(n).lo };
+      routeOrigin = Object.assign({ id: 'a', name: de, emoji: '🚏' }, P(de)); routeDest = Object.assign({ id: 'b', name: a, emoji: '🚏' }, P(a));
+      await calculateBusPlan();
+      return { t: document.getElementById('route-bus-summary').textContent.trim(), d: document.getElementById('route-bus-detail').textContent.trim() };
+    }, [iso, m, de, a]);
+    const SC = 'Intercambiador Santa Cruz', t2 = await ver('2026-12-25', 120, SC, '7571'), t6 = await ver('2026-12-25', 390, SC, '7571'), t9 = await ver('2026-12-25', 540, SC, '7571');
+    ok(t2.t === 'Sin guagua' && /\b711 \(22:00\)/.test(t2.d) && /\b111 \(08:10–/.test(t2.d), 'el 25 a las 02:00, al Aeropuerto Sur: «Sin guagua», la 711 a las 22:00 y la 111 desde las 08:10', t2);
+    ok(t6.t === 'Sin guagua' && /\b111 \(08:10–/.test(t6.d) && !/05:30/.test(t6.d), 'a las 06:30, la 111 desde las 08:10, no desde las 05:30', t6);
+    ok(/^~\d+/.test(t9.t), 'y a las 09:00 ya hay guagua', t9);
+    // lo que dice la tarjeta de una línea: el tranvía el 24 a las 21:30; la 971 (solo de madrugada) el 25; la 111 el 31 por la noche; y
+    // una con su horario que ya no sale en lo que queda de fichero, solo su número (la 970, en Nochebuena, decía «970 (23:50–05:15)»);
+    // y las que dicen sus horas en la frecuencia, las suyas
+    const dice = await pz.evaluate(() => {
+      const en = (iso, min) => { window.fechaCanaria = () => ({ iso, dia: new Date(iso + 'T12:00:00Z').getUTCDay() }); window.horaCanaria = () => min; };
+      const L = id => TITSA_LINES.find(l => l.id === id), tramo = l => ({ iA: 0, iB: l.paradas.length - 1, circular: busEsCircular(l) });
+      const x = (iso, m, id) => (en(iso, m), horarioDeLinea(L(id), tramo(L(id))));
+      return [x('2026-12-24', 1290, 'tram-L1'), x('2026-12-25', 120, 'bus-971'), x('2026-12-31', 1380, 'bus-111'), x('2026-12-28', 1380, 'bus-111'), x('2027-01-01', 390, 'bus-971'), x('2026-12-21', 1380, 'bus-348'),
+        x('2026-12-24', 1290, 'bus-348'), x('2026-12-25', 390, 'bus-342'), x('2026-12-25', 120, 'bus-975')];
+    });
+    ok(JSON.stringify(dice) === JSON.stringify(['L1 (viernes 08:00–00:00)', '971 (sábado 00:00–05:00)', '111 (viernes 08:10–20:55)', '111 (05:30–20:55)', '971 (00:00–05:00)', '348',
+      '348 (09:30, vuelta 16:00)', '342 (09:25, vuelta 15:15)', '975 (23:30)']),
+      'y las horas de cada una: ' + dice.join(' · '), dice);
+    const malIdioma = [];
+    for (const lg of IDIOMAS) {
+      await pz.evaluate(l => setLang(l), lg); await pz.waitForTimeout(150);
+      const x = await ver('2026-12-25', 390, SC, '7571');
+      if (!/\b111 \(08:10–/.test(x.d) || (lg !== 'es' && /A esta hora|Sin guagua/.test(x.t + x.d))) malIdioma.push([lg, x]);
+    }
+    await cz.close();
+    ok(malIdioma.length === 0, 'la tarjeta del 25 a las 06:30, en los ' + IDIOMAS.length + ' idiomas', malIdioma);
   });
 
   ok(erroresPagina.length === 0, 'ningún error de página', erroresPagina);
