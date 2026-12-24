@@ -52,7 +52,9 @@ const DOMINIOS = ['gobiernodecanarias.org', '112canarias.com', 'boe.es', 'involc
   'infoplayascanarias.es',
   /* 10 de noviembre: el Govern de les Illes Balears, la fuente de «Avísele
      enseguida» (sosRes1) en la guia del rescate */
-  'caib.es'];
+  'caib.es',
+  /* 24 de diciembre de 2026: la Direccion General de Proteccion Civil, la fuente de los niveles de ES-Alert (sosEsa7 y sosEsa9) */
+  'proteccioncivil.es'];
 /* Los robots que dan datos al panel: su fichero y su flujo */
 const ROBOTS = { 'sismos-ign.json': 'sismos-ign.yml', 'semaforo-involcan.json': 'semaforo-involcan.yml', 'alertas-canarias.json': 'alertas-canarias.yml' };
 const SHELL = ['sosNavAria', 'sosTitulo', 'sosLlamar', 'sosLlamarSub', 'sosCargando', 'sosErrorCarga', 'sosReintentar', 'sosVolver'];
@@ -160,6 +162,20 @@ const textoMal = [];
 for (const m of armazon.matchAll(/<(\w+)[^>]*\sdata-tx="(\w+)"[^>]*>([^<]*)<\/\1>/g)) if (SHELL.includes(m[2]) && m[3] !== filaEs(m[2])) textoMal.push(m[2] + ': «' + m[3] + '»');
 for (const m of idx.matchAll(/\sdata-tx-aria="(sos\w+)"[^>]*\saria-label="([^"]*)"/g)) if (m[2] !== filaEs(m[1])) textoMal.push(m[1] + ' (aria): «' + m[2] + '»');
 ok(!textoMal.length, 'lo que el armazon trae escrito antes de traducirse es el castellano de su fila', textoMal.join(' · '));
+
+/* ES-Alert, sin prometer de mas (TG-2412-09, 24 de diciembre de 2026): decia «Si no tenia cobertura, le llegara despues», y el 112
+   Canarias y Proteccion Civil lo dan solo dentro del periodo de validez del aviso y en su zona. En los once idiomas, las dos
+   condiciones; y lo que se puede desactivar, con sus dos niveles. */
+const CONDICION = { es: ['sigue vigente', 'zona afectada'], en: ['still in force', 'affected area'], fr: ['toujours en vigueur', 'zone touchée'],
+  de: ['noch gilt', 'betroffenen Gebiet'], it: ['ancora valida', 'zona colpita'], nl: ['nog geldt', 'getroffen gebied'], zh: ['仍然有效', '受影响地区'],
+  zht: ['仍然有效', '受影響地區'], bg: ['още е в сила', 'засегнатия район'], pl: ['nadal obowiązuje', 'zagrożonej strefie'], ro: ['încă în vigoare', 'zona afectată'] };
+const sinCond = LANGS.filter(l => CONDICION[l].some(x => !((UI.sosEsa7 || {})[l] || '').includes(x)));
+ok(!sinCond.length, 'ES-Alert llega despues solo si sigue vigente y en la zona afectada, en los once idiomas (sosEsa7)', sinCond.join(', '));
+const sinNivel = LANGS.filter(l => !/2[^0-9]*1/.test((UI.sosEsa9 || {})[l] || ''));
+ok(!sinNivel.length, 'y lo que se puede desactivar, con sus dos niveles: el 2 si, el 1 no (sosEsa9)', sinNivel.join(', '));
+const guiaEs = SOS.guias.find(g => g.id === 'esalert') || { b: [{ lista: [] }], f: [] };
+ok(['sosEsa7', 'sosEsa9'].every(k => guiaEs.b[0].lista.includes(k)) && ['esalert112', 'esAlertDgpce'].every(k => guiaEs.f.includes(k)),
+  'las dos filas estan en la guia de ES-Alert, con el 112 Canarias y Proteccion Civil entre sus fuentes');
 
 /* ── 3. fuentes y enlaces ── */
 console.log('— fuentes y enlaces');

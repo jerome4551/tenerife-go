@@ -1028,16 +1028,16 @@
   {
    "tabla": "EMERG_UI",
    "clave": "sosEsa6",
-   "es": "Si lo cerró, en el iPhone queda en el Centro de notificaciones; en Android, en el historial de alertas de emergencia.",
+   "es": "Si lo cerró, en el iPhone queda en el Centro de notificaciones hasta que lo borre; en Android, en el historial de alertas de emergencia.",
    "forma": "texto",
-   "ro": "Dacă ați închis-o: pe iPhone rămâne în centrul de notificări; pe Android, în istoricul alertelor de urgență."
+   "ro": "Dacă ați închis-o: pe iPhone rămâne în centrul de notificări până când o ștergeți; pe Android, în istoricul alertelor de urgență."
   },
   {
    "tabla": "EMERG_UI",
    "clave": "sosEsa7",
-   "es": "Si no tenía cobertura, le llegará después, cuando la tenga. En el iPhone se puede desactivar, pero se recomienda no hacerlo.",
+   "es": "Si el móvil estaba sin cobertura, apagado o en modo avión, el aviso solo le llegará después si sigue vigente y usted está en la zona afectada. Que no le llegue no significa que no haya peligro: siga siempre las indicaciones de las autoridades.",
    "forma": "texto",
-   "ro": "Dacă nu aveați semnal, o veți primi mai târziu, când veți avea. Pe iPhone poate fi dezactivată, dar se recomandă să nu o dezactivați."
+   "ro": "Dacă telefonul era fără semnal, închis sau în modul avion, veți primi alerta mai târziu numai dacă este încă în vigoare și vă aflați în zona afectată. Dacă nu o primiți, nu înseamnă că nu există pericol: urmați întotdeauna indicațiile autorităților."
   },
   {
    "tabla": "EMERG_UI",
@@ -1045,6 +1045,13 @@
    "es": "ES-Alert nunca le pedirá datos personales.",
    "forma": "texto",
    "ro": "ES-Alert nu vă va cere niciodată date personale."
+  },
+  {
+   "tabla": "EMERG_UI",
+   "clave": "sosEsa9",
+   "es": "Según Protección Civil, en el móvil se pueden desactivar las prealertas (nivel 2), pero no las alertas (nivel 1). Se recomienda no desactivar nada.",
+   "forma": "texto",
+   "ro": "Potrivit Protecției Civile, pe telefon se pot dezactiva prealertele (nivelul 2), dar nu și alertele (nivelul 1). Se recomandă să nu dezactivați nimic."
   },
   {
    "tabla": "EMERG_UI",
@@ -4132,6 +4139,13 @@
    "es": "ES-Alert: folleto informativo",
    "forma": "texto",
    "ro": "ES-Alert: pliant informativ"
+  },
+  {
+   "tabla": "EMERG_UI",
+   "clave": "fte_esAlertDgpce",
+   "es": "ES-Alert: niveles de aviso y preguntas frecuentes",
+   "forma": "texto",
+   "ro": "ES-Alert: niveluri de alertă și întrebări frecvente"
   },
   {
    "tabla": "EMERG_UI",
