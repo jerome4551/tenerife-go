@@ -299,6 +299,10 @@ echo; echo "════════ las guaguas: cada línea en su sentido, dó
 # buscador sin marcador; «Paradas cerca» de las secuencias, con paradas y líneas de menos; y en «Cómo moverse», un
 # teléfono que no sale en ninguna fuente.
 control probar_guaguas.js node tools/probar_guaguas.js "$PUERTO"
+echo; echo "════════ Las fiestas: el orden del año, todo su mes las que solo tienen mes, y el teclado ════════"
+# Desde el 24 de diciembre de 2026 (nota 151): ese día, la Navidad salía la última de la lista, y Intro y Espacio no
+# hacían nada en ninguna fila.
+control probar_fiestas.js node tools/probar_fiestas.js "$PUERTO"
 echo; echo "════════ A→B: la carretera cortada de Teno, las líneas fuera de servicio, el resultado viejo y las estaciones ════════"
 # Desde el 19 de diciembre de 2026. Un informe sobre la web publicada: de Buenavista al Faro de Teno, 28 min en coche
 # por la TF-445, cortada desde el 29 de octubre, y la 369, fuera de servicio; al cambiar el destino, el resultado de

@@ -35018,6 +35018,10 @@ else { document.addEventListener('DOMContentLoaded', function () { pushInit(); p
   function fiNext(spec) {
     var now = new Date();
     var today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    /* Nota 151: la que solo tiene mes (la Navidad, la Romeria de San Isidro) esta en pie todo su mes. Se contaba desde el
+       dia 1, y del 5 en adelante saltaba al año siguiente: el 24 de diciembre de 2026, la Navidad salia la ultima de la
+       lista y sin «Pronto». */
+    if (spec.type === 'month' && today.getMonth() === spec.m - 1) return today;
     var d = fiDateForYear(spec, today.getFullYear());
     // Las fiestas de varios días siguen siendo "actuales" 3 días después
     if (d && fiAddDays(d, 3) < today) d = fiDateForYear(spec, today.getFullYear()+1);
@@ -35061,9 +35065,9 @@ else { document.addEventListener('DOMContentLoaded', function () { pushInit(); p
   }
 
   function fiRender() {
-    var lang = fiLang();
-    if (fiBuiltLang === lang) return;   // ya construido en este idioma
-    fiBuiltLang = lang;
+    var lang = fiLang(), clave = lang + ' ' + new Date().toDateString();
+    if (fiBuiltLang === clave) return;   // ya construido en este idioma y hoy (nota 151: al pasar de dia, se rehace)
+    fiBuiltLang = clave;
     var t = FI_T[lang];
 
     var ti = document.getElementById('fi-title');
@@ -35132,13 +35136,22 @@ else { document.addEventListener('DOMContentLoaded', function () { pushInit(); p
           }
         } catch (e) { /* nunca romper */ }
       });
+      /* Nota 151: la fila dice que es un boton y se llega a ella con el tabulador, pero Intro y Espacio no hacian nada. Al
+         cerrarse el panel, el foco vuelve al boton que lo abre, en vez de perderse en la pagina. */
+      row.addEventListener('keydown', function(e) {
+        if (e.key !== 'Enter' && e.key !== ' ') return;
+        e.preventDefault();
+        row.click();
+        var p = document.getElementById('fi-panel'), b = document.getElementById('fi-btn');
+        if (b && p && p.style.display !== 'flex') b.focus();
+      });
 
       list.appendChild(row);
     });
   }
 
-  /* fiRender se corta solo si el idioma no ha cambiado, asi que basta con
-     llamarla: si cambio, rehace titulo, pie y las 20 fiestas. */
+  /* fiRender se corta solo si no han cambiado ni el idioma ni el dia, asi que
+     basta con llamarla: si no, rehace titulo, pie y todas las fiestas. */
   try { TG_IDIOMA.registrar('fiestas y tradiciones', fiRender); } catch (e) {}
 
   function fiToggle() {
