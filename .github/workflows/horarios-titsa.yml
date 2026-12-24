@@ -8,11 +8,10 @@
 #
 # NO SE QUEDA MUDO, como el vigia: el programa siempre deja su informe y su nivel; si se cae sin dejarlos, este flujo lo
 # cuenta como alarma. Con alarma o aviso abre una incidencia (o comenta la abierta); con alarma, ademas, sale en rojo.
-# Aviso: el horario completo se acaba en menos de una semana, una linea se queda sin horario (tambien si TITSA no da sus
-# horas de paso: 19-12-2026), lo que dice la frecuencia de una linea en el panel ya no es lo del horario nuevo (nota
+# Aviso: el horario completo se acaba en menos de dos dias, una linea que TITSA da se queda sin horario, lo que dice la frecuencia de una linea en el panel ya no es lo del horario nuevo (nota
 # 124), o el GTFS tiene una linea con viajes que la app no tiene, o la app una que el GTFS ya no (19-12-2026, el mismo
 # dia: las de Granadilla, en servicio desde el 14, no las vio nadie hasta el 19). Alarma: no se pudo bajar
-# o leer el GTFS, el horario completo ya se acabo, o el fichero nuevo perderia lineas o la mitad de los viajes; con
+# o leer el GTFS, el horario completo ya se acabo, o el fichero nuevo perderia lineas que TITSA da o la mitad de los viajes; con
 # alarma no se escribe nada y la app sigue con el fichero de antes.
 #
 # LOS RECORRIDOS (nota 136, 13 de diciembre de 2026; Jerome: «tener un bot que actualiza las informaciones! Que si no
@@ -26,7 +25,15 @@
 # de diciembre de 2026; Jerome: «A pero verifica que el robot sea correcto»: con los primeros recorridos rehechos, el
 # 16, se quedaron viejas y la auditoria salio en rojo).
 #
-# TODOS LOS DIAS, a las 05:47 UTC (TITSA rehace su fichero hacia las 04:00 de Canarias; hasta el 15 de diciembre de
+# EL HORARIO CARGADO, POR LAS LINEAS (24 de diciembre de 2026; Jerome: «este robot debe verificar por el mismo»). El 23 y
+# el 24 el robot salio en rojo y no escribio nada: su regla contaba viajes, tomo el viernes 25, festivo, por un dia a medio
+# cargar y dejo fuera la Navidad, que TITSA tenia cargada desde el 19; y las lanzaderas de la universidad, de vacaciones,
+# le parecieron lineas perdidas. Ahora mira que esten las lineas de cada dia (tools/vigia_titsa.py, horario_cargado); lo
+# que TITSA no da esos dias va en «sin_viajes» y la app dice «Hoy no sale»; y las que ya no estan en el GTFS las busca el
+# mismo en su pagina de titsa.com. TITSA carga por semanas: solo avisa si lo cargado llega a menos de dos dias vista.
+#
+# TODOS LOS DIAS, a las 05:47 y a las 17:17 UTC (la segunda, por si la primera falla o TITSA cambia algo durante el dia;
+# TITSA rehace su fichero hacia las 04:00 de Canarias; hasta el 15 de diciembre de
 # 2026, los lunes y los jueves, y el reloj de GitHub llegaba a salir 18 horas tarde; Jerome: todos los dias). Sube
 # datos/titsa-horarios.json y, si los ha rehecho, datos/titsa.js con README.md y AUDITORIA-FINAL.md, y solo si cambian. Con todo en orden, cierra la
 # incidencia que siguiera abierta. Uso a mano: pestana Actions -> "Horarios TITSA" -> Run workflow.
@@ -36,6 +43,7 @@ name: Horarios TITSA
 on:
   schedule:
     - cron: '47 5 * * *'
+    - cron: '17 17 * * *'
   workflow_dispatch:
 
 permissions:

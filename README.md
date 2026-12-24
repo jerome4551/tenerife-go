@@ -181,8 +181,8 @@ después se abren y no lo sabemos. Necesitamos que se verifica y si entera cuand
 mira el día 22 de cada mes el GTFS oficial
 (`https://www.titsa.com/Google_transit.zip`, el que enlaza la ficha del portal
 de datos abiertos del Cabildo): que se baja y se lee, las fechas que cubre,
-hasta qué día llega el horario completo de los laborables (deducido de los
-viajes de cada día), la licencia de la ficha (cc-by, la del crédito del panel) y
+hasta qué día llega el horario completo (deducido, desde el 24 de diciembre de
+2026, de las líneas que trae cada día), la licencia de la ficha (cc-by, la del crédito del panel) y
 la red contra `datos/titsa.js`. No toca la app. Si no puede llegar a los datos,
 o si caducan, es una alarma: abre una incidencia en GitHub y el flujo sale en
 rojo; los avisos abren o comentan la misma incidencia. Cada vuelta deja su fecha
@@ -270,8 +270,9 @@ claves de esas paradas, y la cita de la web. El planificador (`busTramoHasta` y
 «Organice su día». Desde el 11 de diciembre de 2026 (nota 127), las siete que la
 web dice solo de los laborables llevan `dias:"laborables"` y valen solo de lunes
 a viernes que no sean festivos (los festivos, de `festivos` en
-`datos/titsa-horarios.json`, en sus fechas; sin él, todos los de lunes a
-viernes); en «Organice su día», que no tiene día, siempre.
+`datos/titsa-horarios.json`, en sus fechas; fuera de ellas, los oficiales, de
+`festivos_oficiales`; sin él, todos los de lunes a viernes); en «Organice su día»,
+que no tiene día, siempre.
 
 Y las líneas de frecuencia llevan `noPasa` (nota 127): por sentido, los tramos
 de su recorrido por los que no pasa ni la mitad de sus guaguas en el GTFS de
@@ -288,6 +289,23 @@ avisa si una línea deja de pasar por todo un sentido, o vuelve a pasar, y el de
 ZIP --rehacer-no-pasa`. El planificador no ofrece subir ni bajar ahí en ese
 sentido, y de una línea cuya parada más cercana es de esas, mira también la más
 cercana por la que sí pasa (`paradasPorLinea`).
+
+**Hasta qué día vale el horario de TITSA** (24 de diciembre de 2026). TITSA carga su
+GTFS por semanas, hasta un domingo o un lunes; lo de después es una base vieja a la
+que le faltan líneas de todos los días. El robot de los horarios
+(`tools/gtfs_horarios.py`, con `horario_cargado` de `tools/vigia_titsa.py`) mira día a
+día si **están las líneas** de frecuencia de la app: a los días cargados les falta como
+mucho el 9 %, también los sábados, los domingos y los festivos, y a los otros del 23 al
+38 % (medido en seis GTFS de diciembre de 2026, guardados día a día en
+`tools/pruebas/titsa/`); corta en el 15 %. Antes contaba viajes, y tomó el viernes 25 de
+diciembre, festivo, por un día a medio cargar: la app se quedaba sin el horario de
+Navidad. Lo que TITSA no da esos días va en `sin_viajes`, también de las líneas de pocas
+salidas (las lanzaderas de la universidad en vacaciones): la app no lo ofrece y dice «Hoy
+no sale». De una línea que ya no está en el GTFS, el robot lee él mismo su página de
+titsa.com: si dice que es de días lectivos, no es un aviso y vuelve sola; si su página ya
+no existe, lo avisa. Y `festivos_oficiales` lleva los festivos de Tenerife que vienen
+(`tools/datos/festivos-tenerife.json`, del BOE), para los días que TITSA aún no ha
+cargado. Pasa dos veces al día, a las 05:47 y a las 17:17 UTC.
 
 Y el día (nota 132, 12 de diciembre de 2026). De una línea de frecuencia la app
 solo miraba la hora (`lineaDisponibleAhora`, con su `servicio`), y la ofrecía los
@@ -367,7 +385,13 @@ el `noPasa` y los horarios con el GTFS de esa vuelta, y los sube solo si pasan
 `--comprobar` y que no es un cambio grande (ninguna línea de frecuencia sin
 recorrido o con menos de la mitad de sus paradas, ni más de una de cada cinco
 paradas distintas entre todas); si no, deja todo como estaba y lo dice en la
-incidencia, y entonces sí hace falta una nota. Justo antes de subirlos, con lo
+incidencia, y entonces sí hace falta una nota. Desde el 24 de diciembre de 2026
+pasa también `tools/auditar_datos.js` (que cada parada esté cerca del trazado de
+su línea, entre otras cosas), y no los rehace mientras lo que TITSA tenga cargado
+traiga menos de tres laborables que no sean festivos: en la semana de Navidad
+salían los recorridos de los domingos (la 381 perdía cinco paradas de La
+Longuera). Lo dice en la incidencia y los rehace solo cuando TITSA carga una
+semana entera. Justo antes de subirlos, con lo
 que se haya subido mientras tanto, vuelve a pasar `tools/verificar_red.js`: si
 no pasa, no sube nada y el flujo sale en rojo. En la app de las tiendas
 `datos/titsa.js` va dentro: los recorridos rehechos le llegan con la versión

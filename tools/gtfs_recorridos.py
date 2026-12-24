@@ -263,7 +263,7 @@ def leer_todo(zipf, texto):
 def tramos(g):
     """(desde, hasta del horario completo, hasta del tramo de despues)."""
     desde = min(g['viajes_dia'])
-    hc = G.horario_completo(g['viajes_dia'], desde)
+    hc = G.cargado(g, desde)   # 24-12-2026: por las lineas de cada dia, como el robot de los horarios
     hasta = hc['hasta'] if hc else max(g['viajes_dia'])
     return desde, hasta, min(max(g['viajes_dia']), hasta + dt.timedelta(days=DESPUES_DIAS))
 

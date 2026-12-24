@@ -99,9 +99,12 @@ TOPE_TXT = 300_000_000         # cada fichero de dentro, descomprimido (hoy, el 
 TOPE_TOTAL = 600_000_000       # todos juntos (hoy, 85 MB)
 NECESARIOS = ('agency.txt', 'routes.txt', 'stops.txt', 'trips.txt', 'stop_times.txt')
 AVISO_FIN_DIAS = 60
+AVISO_CARGADO_DIAS = 2          # el horario cargado (por las lineas): TITSA lo carga por semanas; menos de esto, aviso
 AVISO_HORARIO_DIAS = 14
 UMBRAL_COMPLETO = 0.8          # un laborable con menos del 80 % de los viajes de referencia no es el horario completo
 LABORABLES_REF = 10            # la referencia: de los diez primeros laborables desde hoy, los de antes del corte
+FALTAN_LINEAS = 0.15           # 24-12-2026: un dia al que le faltan mas del 15 % de las lineas de todos los dias no esta cargado
+MIN_BASICAS = 20               # con menos lineas de todos los dias que estas, no se sabe por las lineas (horario_cargado)
 MAX_DIAS_CALENDARIO = 800      # una fila de calendar.txt no se recorre mas alla
 EJEMPLOS = 12
 DIAS = ('monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday', 'sunday')
@@ -302,7 +305,10 @@ def leer_gtfs(datos):
         corto = (r.get('route_short_name') or '').strip() or (r.get('route_id') or '').strip()
         g['lineas'][num_linea(corto)] = (r.get('route_long_name') or '').strip()
     g['paradas'] = {r['stop_id'].strip(): (r.get('stop_name') or '').strip() for r in filas('stops.txt', ('stop_id',))}
-    viajes_servicio = Counter(r['service_id'].strip() for r in filas('trips.txt', ('trip_id', 'service_id')))
+    viajes_servicio, rutas_servicio = Counter(), defaultdict(set)
+    for r in filas('trips.txt', ('trip_id', 'service_id')):
+        viajes_servicio[r['service_id'].strip()] += 1
+        rutas_servicio[r['service_id'].strip()].add((r.get('route_id') or '').strip())
     servidas = set()
     for r in filas('stop_times.txt', ('trip_id', 'stop_id')):
         servidas.add(r['stop_id'].strip())
@@ -327,6 +333,9 @@ def leer_gtfs(datos):
     g['viajes_dia'] = {d: sum(viajes_servicio[s] for s in ss) for d, ss in dias.items() if ss}
     if not g['viajes_dia']:
         raise GTFSMal('ningún día tiene servicio')
+    numero = {(r.get('route_id') or '').strip(): num_linea((r.get('route_short_name') or '').strip() or (r.get('route_id') or '').strip())
+              for r in filas('routes.txt', ('route_id',))}
+    g['lineas_dia'] = {d: {numero[x] for s in ss for x in rutas_servicio[s] if x in numero} for d, ss in dias.items() if ss}
     if not g['lineas'] or not g['paradas']:
         raise GTFSMal('no trae líneas o paradas')
     return g
@@ -353,6 +362,61 @@ def horario_completo(viajes, hoy):
             return {'hasta': lab[k][0] - dt.timedelta(days=1), 'referencia': ref,
                     'despues': int(round(mediana(n[k:]))), 'hasta_el_final': False}
     return {'hasta': max(viajes), 'referencia': int(round(mediana(n[:LABORABLES_REF]))), 'despues': None, 'hasta_el_final': True}
+
+
+def lineas_de_frecuencia():
+    """Los numeros de las lineas de frecuencia de la app, las de todos los dias (tools/gtfs_horarios.py, que las lee de
+    datos/titsa.js), sin las que van fuera de servicio."""
+    import gtfs_horarios as G   # aqui dentro: gtfs_horarios importa este modulo
+    lineas, _, _ = G.leer_red_app()
+    return {num_linea(l['numero']) for l in lineas if G.es_frecuencia(l['frecuencia']) and not l['fuera']}
+
+
+def horario_cargado(viajes, lineas_dia, diarias, desde):
+    """Hasta que dia tiene TITSA cargado su horario, por las LINEAS de cada dia y no por cuantos viajes trae (24 de
+    diciembre de 2026; Jerome: «este robot debe verificar por el mismo»).
+
+    La regla de los viajes (horario_completo) tomaba el 25 de diciembre, un viernes festivo con 3.675 viajes, por un
+    laborable a medio cargar (los demas, 5.548), y cortaba el 24: la app se quedaba sin el horario de Navidad, que TITSA
+    tenia cargado desde el 19. TITSA carga su GTFS por semanas, hasta un domingo o un lunes; lo de despues es una base
+    vieja a la que le faltan lineas de todos los dias (la 010, la 020, la 101, la 102…). En los seis GTFS guardados (del
+    15, el 16, el 17, el 19 dos veces y el 24 de diciembre de 2026), a los dias cargados les falta como mucho el 9 % de las
+    lineas de frecuencia de la app (los sabados, los domingos y los festivos, las que solo salen los laborables) y a los
+    otros, del 23 al 38 %. Con los festivos y los fines de semana cuenta igual: se mira que esten las lineas.
+
+    viajes: {dia: cuantos}; lineas_dia: {dia: los numeros de linea con algun viaje}; diarias: los numeros de las lineas de
+    todos los dias (las de frecuencia de la app). Las que se miran son las de diarias que salen el primer dia. Devuelve lo
+    mismo que horario_completo, con la referencia sin poner (None: la pone quien sabe que dias son festivos), o None si
+    hay menos de MIN_BASICAS (un GTFS de prueba, o uno que no trae ni el primer dia): entonces no se sabe por las lineas."""
+    basicas = set(diarias) & set(lineas_dia.get(desde, ()))
+    if len(basicas) < MIN_BASICAS:
+        return None
+    fin = max(viajes)
+    hasta = d = desde
+    while d <= fin and len(basicas - set(lineas_dia.get(d, ()))) <= FALTAN_LINEAS * len(basicas):
+        hasta = d
+        d += dt.timedelta(days=1)
+    despues = [viajes[x] for x in sorted(viajes) if x > hasta and x.weekday() < 5][:LABORABLES_REF]
+    return {'hasta': hasta, 'referencia': None, 'despues': int(round(mediana(despues))) if despues else None,
+            'hasta_el_final': hasta >= fin, 'por_lineas': True}
+
+
+FESTIVOS = os.path.join(RAIZ, 'tools', 'datos', 'festivos-tenerife.json')
+
+
+def leer_festivos(ruta=FESTIVOS):
+    """Los festivos oficiales de Tenerife (tools/datos/festivos-tenerife.json): ({dia: su nombre}, hasta que dia llega la
+    lista). Mal escrito, se cae: es un fichero del repositorio."""
+    with open(ruta, encoding='utf-8') as f:
+        d = json.load(f)
+    return {dt.date.fromisoformat(k): v for k, v in d['dias'].items()}, dt.date.fromisoformat(d['hasta'])
+
+
+def viajes_laborable(viajes, desde, hasta, festivos):
+    """Los viajes de un laborable (la mediana) de los dias cargados, sin contar los festivos oficiales; None si entre
+    desde y hasta no hay ninguno (de un viernes festivo al domingo)."""
+    xs = [viajes[d] for d in viajes if desde <= d <= hasta and d.weekday() < 5 and d not in festivos]
+    return int(round(mediana(xs))) if xs else None
 
 
 def leer_red_app(texto):
@@ -452,7 +516,12 @@ def vuelta(hoy, ahora, previo, bajar_fn=bajar, permitido_fn=permitido, zip_local
             if d not in g['viajes_dia']:
                 sin.append(d.isoformat())
             d += dt.timedelta(days=1)
-        hc = horario_completo(g['viajes_dia'], hoy)
+        festivos, _ = leer_festivos()
+        hc = horario_cargado(g['viajes_dia'], g['lineas_dia'], lineas_de_frecuencia(), ini)
+        if hc:
+            hc['referencia'] = viajes_laborable(g['viajes_dia'], ini, hc['hasta'], festivos)
+        else:
+            hc = horario_completo(g['viajes_dia'], hoy)
         reg['gtfs'] = {
             'sha256': hashlib.sha256(datos).hexdigest(), 'bytes': len(datos),
             'http': cab.get('http'), 'modificado': cab.get('modificado') or cab.get('origen', ''),
@@ -472,7 +541,7 @@ def vuelta(hoy, ahora, previo, bajar_fn=bajar, permitido_fn=permitido, zip_local
                           % (hasta.isoformat(), (hasta - hoy).days))
         if sin:
             avisos.append('Hay %d días sin ningún servicio entre hoy y el final: %s.' % (len(sin), ', '.join(sin[:10]) + (' …' if len(sin) > 10 else '')))
-        if hc and not hc['hasta_el_final'] and (hc['hasta'] - hoy).days < AVISO_HORARIO_DIAS:
+        if hc and not hc['hasta_el_final'] and (hc['hasta'] - hoy).days < (AVISO_CARGADO_DIAS if hc.get('por_lineas') else AVISO_HORARIO_DIAS):
             avisos.append('El horario completo de los laborables acaba pronto: el %s (deducido de los viajes de cada día).'
                           % hc['hasta'].isoformat())
         ant = (previo or {}).get('gtfs') or {}
@@ -585,15 +654,16 @@ def informe(reg, hoy):
             g['desde'], g['hasta'], g['dias_con_servicio'],
             '' if not g['dias_sin_servicio'] else '; %d sin ninguno' % len(g['dias_sin_servicio'])))
         if g.get('horario_completo_hasta'):
+            cuantos = lambda n: mil(n) if n else '(ninguno en esas fechas)'
             if g.get('horario_completo_hasta_el_final'):
                 l.append('- **El horario completo de los laborables** (deducido de los viajes de cada día): hasta el final, '
-                         'con unos %s viajes cada laborable.' % mil(g['viajes_laborable_referencia']))
+                         'con unos %s viajes cada laborable.' % cuantos(g['viajes_laborable_referencia']))
             else:
                 d = dt.date.fromisoformat(g['horario_completo_hasta'])
                 l.append('- **El horario completo de los laborables** (deducido de los viajes de cada día; TITSA no lo dice): '
                          'hasta el %s %s, con unos %s viajes cada laborable; después, unos %s.' % (
-                             NOMBRE_DIA[d.weekday()], g['horario_completo_hasta'], mil(g['viajes_laborable_referencia']),
-                             mil(g['viajes_laborable_despues'])))
+                             NOMBRE_DIA[d.weekday()], g['horario_completo_hasta'], cuantos(g['viajes_laborable_referencia']),
+                             cuantos(g['viajes_laborable_despues'])))
         l.append('- **La red**: %s líneas y %s paradas (%s con servicio).' % (mil(g['lineas']), mil(g['paradas']), mil(g['paradas_con_servicio'])))
     else:
         l.append('- **El fichero**: no se ha podido leer (mira la alarma).')

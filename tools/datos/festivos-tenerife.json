@@ -1,0 +1,31 @@
+{
+  "_": "Los festivos oficiales de Tenerife, para los días en que TITSA aún no ha cargado su horario (24-12-2026). Dentro de las fechas del horario de TITSA mandan sus viajes, no esta lista. Solo los de toda la isla: los nacionales y de Canarias que marca el BOE y el insular de Tenerife; los locales de cada municipio, no. Los usan tools/gtfs_horarios.py y tools/vigia_titsa.py. Cada año, cuando el BOE publica los del siguiente (en octubre), se añaden y se cambia «hasta»: el robot avisa si faltan menos de 60 días para que se acaben.",
+  "fuentes": [
+    {
+      "que": "2027: Resolución de 8 de octubre de 2026, de la Dirección General de Trabajo, fiestas laborales para el año 2027 (columna de Canarias y su nota 1: en Tenerife, el 2 de febrero; Decreto 115/2026, BOC de 3 de julio de 2026)",
+      "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-21254",
+      "visto": "2026-12-24"
+    },
+    {
+      "que": "25 de diciembre de 2026, 1 y 6 de enero de 2027: TITSA empieza ese día a las 8:10 (Horarios de Navidad 2026)",
+      "url": "https://titsa.com/index.php/tus-guaguas/novedades/2532-horarios-de-navidad-2026-horarios-de-navidad-2026",
+      "visto": "2026-12-24"
+    }
+  ],
+  "hasta": "2027-12-31",
+  "dias": {
+    "2026-12-25": "Natividad del Señor",
+    "2027-01-01": "Año Nuevo",
+    "2027-01-06": "Epifanía del Señor",
+    "2027-02-02": "Virgen de la Candelaria (Tenerife)",
+    "2027-03-25": "Jueves Santo",
+    "2027-03-26": "Viernes Santo",
+    "2027-05-01": "Fiesta del Trabajo",
+    "2027-08-16": "Lunes siguiente a la Asunción de la Virgen",
+    "2027-10-12": "Fiesta Nacional de España",
+    "2027-11-01": "Todos los Santos",
+    "2027-12-06": "Día de la Constitución Española",
+    "2027-12-08": "Inmaculada Concepción",
+    "2027-12-25": "Natividad del Señor"
+  }
+}

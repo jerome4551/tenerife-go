@@ -34,7 +34,14 @@ Y despues lo comprueba, como una nota antes de entregarse:
   · que en su informe nuevo ya no queda nada de esto que rehacer, y que no es una alarma;
   · y que no es un cambio grande: ninguna linea de frecuencia desaparece, ninguna se queda con menos de la mitad de
     sus paradas, y entre todas no cambian mas de una de cada cinco. Un cambio asi (una red nueva de TITSA) se mira en
-    una nota.
+    una nota;
+  · y, ya con las cifras de la documentacion al dia, los datos de la app enteros, con el mismo control que la auditoria
+    (node tools/auditar_datos.js: que cada parada este cerca del trazado de su linea, entre otras cosas; 24-12-2026).
+
+Con menos de LABORABLES_MIN laborables que no sean festivos en lo cargado, no los rehace todavia (24 de diciembre de 2026):
+la semana de Navidad de 2026 solo traia uno (el 24), y el recorrido que salia era el de los domingos (la 381 perdia
+cinco paradas de La Longuera por las que pasa cada dia de diario). Lo dice en su informe y los rehace en la vuelta en que
+TITSA cargue una semana entera.
 
 Y con todo eso en orden, pone al dia las cifras de la red que dice la documentacion (las marquesinas, las paradas de
 los recorridos, los puntos del trazado...: node tools/cifras_red.js --escribir, en README.md y AUDITORIA-FINAL.md), que
@@ -63,6 +70,7 @@ AQUI = os.path.dirname(os.path.abspath(__file__))
 RAIZ = os.path.dirname(AQUI)
 QUEDAN_MIN = 0.5          # cada linea de frecuencia tiene que quedarse por lo menos con la mitad de sus paradas
 CAMBIO_MAX = 0.2          # y entre todas, las paradas de sus recorridos no cambian en mas de una de cada cinco
+LABORABLES_MIN = 3        # 24-12-2026: laborables que no son festivos que tiene que traer lo cargado para rehacerlos
 ESPERA = 900              # segundos que puede tardar cada paso (con el GTFS de TITSA, unos 15 cada uno)
 TITULO = 'TITSA: revisar los horarios de las guaguas'
 
@@ -126,7 +134,7 @@ def comandos_de_verdad(zipf, tmp):
             ('por donde no pasa cada sentido (tools/gtfs_horarios.py --rehacer-no-pasa)', [py, '-I', os.path.join(t, 'gtfs_horarios.py'), zipf, '--rehacer-no-pasa']),
             ('los horarios, con los recorridos nuevos (tools/gtfs_horarios.py --emitir)',
              [py, '-I', os.path.join(t, 'gtfs_horarios.py'), zipf, '--emitir', '--informe', os.path.join(tmp, 'informe.md'),
-              '--nivel', os.path.join(tmp, 'nivel'), '--estado', os.path.join(tmp, 'estado.json')]),
+              '--nivel', os.path.join(tmp, 'nivel'), '--estado', os.path.join(tmp, 'estado.json'), '--webs', os.path.join(tmp, 'webs.json')]),
         ],
         'red': ('la red (node tools/verificar_red.js)', ['node', os.path.join(t, 'verificar_red.js')]),
         'otra_vez': [
@@ -137,6 +145,8 @@ def comandos_de_verdad(zipf, tmp):
                       [py, '-I', os.path.join(t, 'gtfs_horarios.py'), zipf, '--comprobar']),
         'cifras': ('las cifras de la red en la documentación (node tools/cifras_red.js --escribir)',
                    ['node', os.path.join(t, 'cifras_red.js'), '--escribir']),
+        # el mismo control que la auditoria (24-12-2026): cada parada cerca de su trazado, entre otras cosas
+        'datos': ('los datos de la app con los recorridos nuevos (node tools/auditar_datos.js)', ['node', os.path.join(t, 'auditar_datos.js')]),
         'informe': os.path.join(tmp, 'informe.md'), 'nivel': os.path.join(tmp, 'nivel'), 'estado': os.path.join(tmp, 'estado.json'),
     }
 
@@ -223,6 +233,24 @@ def ejecutar(av, comandos=None):
     if not motivos:
         print('nada que rehacer: los recorridos de la app son los que dice el GTFS de esta vuelta')
         return 0
+    # 24-12-2026: con pocos laborables normales cargados (la semana de Navidad: uno, un festivo y el fin de semana), el
+    # recorrido que sale es el de los domingos: la 381 perdia cinco paradas de La Longuera por las que pasa cada dia de
+    # diario. No se rehacen hasta que TITSA cargue una semana de verdad; esos dias, por donde no pasa cada linea lo dice el
+    # horario (no_pasa)
+    lab = estado.get('laborables')
+    if isinstance(lab, int) and lab < LABORABLES_MIN:
+        cuantos = '1 laborable que no es festivo' if lab == 1 else '%d laborables que no son festivos' % lab
+        print('no se rehacen los recorridos: lo cargado (del %s al %s) solo trae %s, y hacen falta %d: '
+              'saldrian los de los domingos. Se mira en la vuelta en que TITSA cargue una semana entera. Pendiente: %s'
+              % (estado.get('desde'), estado.get('hasta'), cuantos, LABORABLES_MIN, '; '.join(motivos)))
+        md = (lee(informe_f) or '').rstrip('\n')
+        md += '\n\n## Los recorridos no se rehacen todavía\n\nLo que habría que rehacer:\n\n' + ''.join('- %s.\n' % m for m in motivos)
+        md += ('\nLo que TITSA tiene cargado (del %s al %s) solo trae %s, y hacen falta %d: saldrían '
+               'los recorridos de los domingos y los festivos. El robot los rehace solo en la vuelta en que TITSA cargue una '
+               'semana entera; no hay que hacer nada. Los horarios de esta vuelta sí se ponen al día.\n'
+               % (estado.get('desde'), estado.get('hasta'), cuantos, LABORABLES_MIN))
+        escribe(informe_f, md)
+        return 0
     print('hay que rehacer los recorridos: ' + '; '.join(motivos))
     titsa, horarios = os.path.join(RAIZ, 'datos', 'titsa.js'), os.path.join(RAIZ, 'datos', 'titsa-horarios.json')
     docs = [os.path.join(RAIZ, 'README.md'), os.path.join(RAIZ, 'AUDITORIA-FINAL.md')]
@@ -231,6 +259,8 @@ def ejecutar(av, comandos=None):
     informe0, nivel0 = lee(informe_f) or '', (lee(nivel_f) or '').strip()
     fallos, cambian = [], []
     with tempfile.TemporaryDirectory() as tmp:
+        # 24-12-2026: lo que el robot ya ha leido de titsa.com en esta vuelta, para no preguntarlo otra vez
+        escribe(os.path.join(tmp, 'webs.json'), json.dumps(estado.get('webs') or {}))
         c = comandos(zipf, tmp) if comandos else comandos_de_verdad(zipf, tmp)
         try:
             for nombre, orden in c['pasos']:
@@ -262,6 +292,8 @@ def ejecutar(av, comandos=None):
                 fallos += grande
                 if not fallos:
                     correr(*c['cifras'], fallos)
+                if not fallos:
+                    correr(*c['datos'], fallos)
         except Exception as e:   # noqa: BLE001 — que nada se quede a medias
             fallos.append('el robot de los recorridos se cayó: %s: %s' % (type(e).__name__, e))
         if fallos:
@@ -349,6 +381,7 @@ def probar():
                              ('no pasa otra vez', [py, '-c', 'pass'])],
                 'comprobar': ('comprobar', mal if falla == 'comprobar' else [py, '-c', 'pass']),
                 'cifras': ('cifras', cifras),
+                'datos': ('datos', mal if falla == 'datos' else [py, '-c', 'pass']),
                 'informe': os.path.join(tmp, 'informe.md'), 'nivel': os.path.join(tmp, 'nivel'), 'estado': os.path.join(tmp, 'estado.json'),
             }
         return c
@@ -382,6 +415,13 @@ def probar():
              lambda z, tmp: dict(comandos()(z, tmp), pasos=[('no existe', ['/no/existe/programa'])]), 'mal'),
             ('las cifras de la documentación salen mal (escriben una y se caen)', {'nivel': 'aviso', 'escrito': True, 'faltan': {'bus-901': {'1': ['66']}}},
              comandos(falla='cifras'), 'mal'),
+            ('los datos de la app salen mal: una parada lejos de su trazado (auditar_datos.js)', {'nivel': 'aviso', 'escrito': True, 'faltan': {'bus-901': {'1': ['66']}}},
+             comandos(falla='datos'), 'mal'),
+            ('con dos laborables cargados (la semana de Navidad) no se rehace', {'nivel': 'aviso', 'escrito': True, 'laborables': 2, 'faltan': {'bus-901': {'1': ['66']}}}, comandos(), 'luego'),
+            ('con uno solo', {'nivel': 'aviso', 'escrito': True, 'laborables': 1, 'faltan': {'bus-901': {'1': ['66']}}}, comandos(), 'luego'),
+            ('con tres, una parada nueva: rehace y sube', {'nivel': 'aviso', 'escrito': True, 'laborables': 3, 'faltan': {'bus-901': {'1': ['66']}}}, comandos(), 'bien'),
+            ('sin el paso de los datos de la app', {'nivel': 'aviso', 'escrito': True, 'faltan': {'bus-901': {'1': ['66']}}},
+             lambda z, tmp: {k: v for k, v in comandos()(z, tmp).items() if k != 'datos'}, 'mal'),
             ('sin el paso de las cifras', {'nivel': 'aviso', 'escrito': True, 'faltan': {'bus-901': {'1': ['66']}}},
              lambda z, tmp: {k: v for k, v in comandos()(z, tmp).items() if k != 'cifras'}, 'mal'),
         ]:
@@ -403,6 +443,11 @@ def probar():
                 if espera == 'nada':
                     ok(rc == 0 and t == red0 and h == hor0 and dc == doc0 and md.endswith('- lo de esta vuelta\n') and n == estado['nivel'] and ls == '',
                        caso + ': los dos ficheros, la documentación, el informe y el nivel, como estaban')
+                elif espera == 'luego':
+                    ok(rc == 0 and t == red0 and h == hor0 and dc == doc0 and '- lo de esta vuelta\n\n## Los recorridos no se rehacen todavía' in md
+                       and 'solo trae %s, y hacen falta 3' % ('1 laborable que no es festivo' if estado['laborables'] == 1 else '2 laborables que no son festivos') in md and 'pasa por 1 parada que no está' in md
+                       and n == estado['nivel'] and ls == '',
+                       caso + ': los ficheros y el nivel, como estaban, y el informe dice por qué y cuándo')
                 elif espera == 'bien':
                     ok(rc == 0 and t != red0 and h == hor1 and dc == doc1 and '## Recorridos rehechos por el robot (nota 136)' in md and '- nuevo' in md
                        and 'tools/cifras_red.js' in md and n == 'en-orden' and md.startswith('# %s (en-orden)' % TITULO),
