@@ -3973,6 +3973,10 @@ async function nota147(b) {
 async function nota147Foco(b) {
   titulo('18, sigue: el foco del teclado, «Llévame» en otra noche y los meses del sistema solar');
   const { ctx, p, err } = await abrirApp(b, 390, 844, null, false, { acceptDownloads: true, hasTouch: true }, VOZ_FALSA);
+  /* El reloj, a una hora fija (la misma que mas abajo). Con la de verdad, el 24-12-2026, de 17:40 a 18:40, el Sol estaba
+     a menos de 8 grados y la Luna y los planetas sin salir: «Comprobar la brujula» contesta entonces, y hace bien, que no
+     hay nada brillante con lo que comprobar, y la prueba se caia buscando un «Ya» que no sale. Ese momento se mira aparte. */
+  await p.clock.setSystemTime(new Date('2026-12-20T14:05:00Z'));
   await p.evaluate(async () => {
     try { localStorage.setItem('tgo_cielo_guia', '1'); localStorage.setItem('tgo_cielo_rojo_pista', '1'); } catch (e) {}
     await window.TG_CIELO_CARGAR(); await TG_CIELO.cargar(); await TG_CIELO.satelites().catch(() => {}); setLang('es'); window.__voz.ms = 60000;
@@ -4093,8 +4097,15 @@ async function nota147Foco(b) {
     ['«Quitar el ajuste»', async () => { await p.evaluate(async () => { TG_CIELO.cerrarVista(); localStorage.setItem('tgo_cielo_ajuste', '12'); TG_CIELO.vista({ sinGuia: true }); await window.__f.espera(60); await window.__f.sensores(); [...document.querySelectorAll('.cv-chip')].find(y => /^↺/.test(y.textContent) && y.getClientRects().length).focus(); }); }, /^Sensores$/]], malV = [];
   await p.keyboard.press('Enter'); await p.waitForTimeout(200);
   for (const [que, f, re] of DENTRO) { await f(); await p.keyboard.press('Enter'); await p.waitForTimeout(150); const r = await foco(); if (!re.test(r.en) || r.en === 'LA PAGINA' || !r.seVe) malV.push(que + ' → ' + di(r)); }
+  /* sin nada brillante sobre el horizonte (el 24-12-2026 a las 17:55): lo dice, no abre la caja del «Ya» y el foco sigue en el chip */
+  await p.clock.setSystemTime(new Date('2026-12-24T17:55:00Z'));
+  await p.evaluate(async () => { TG_CIELO.vista({ sinGuia: true }); await window.__f.espera(60); await window.__f.sensores(); TG_CIELO.sensores(); await window.__f.sensores(); [...document.querySelectorAll('.cv-chip')].find(y => /🎯/.test(y.textContent)).focus(); });
+  const chipSin = await foco(); await p.keyboard.press('Enter'); await p.waitForTimeout(150); const sinNada = await foco();
+  const dicho = await p.evaluate(() => ({ caja: !!document.querySelector('.cv-comprobar-ya'), aviso: document.getElementById('cielo-vista').innerText.includes('Ahora mismo no hay nada brillante sobre el horizonte con lo que comprobar.') }));
+  if (sinNada.en !== chipSin.en || !/Comprobar la brújula/.test(sinNada.en) || !sinNada.seVe || dicho.caja || !dicho.aviso) malV.push('sin nada brillante → ' + di(sinNada) + ' ' + JSON.stringify(dicho));
+  await p.clock.setSystemTime(new Date('2026-12-20T14:05:00Z'));
   await p.evaluate(() => TG_CIELO.cerrarVista());
-  ok(/^📱 Encuéntrelo en el cielo/.test(boton) && bien(dentro, 'Apunte al cielo') && vuelta.every(Boolean) && bien(fuera, boton) && !malV.length, '«Apunte al cielo», con el teclado: el foco entra, el Tab no sale, ' + DENTRO.map(x => x[0]).join(', ') + ' lo dejan dentro, y Escape lo devuelve al boton que la abrio, aunque el panel se repinte debajo', JSON.stringify([boton, di(dentro), vuelta.filter(x => !x).length, di(fuera)]) + ' ' + malV.join(' · '));
+  ok(/^📱 Encuéntrelo en el cielo/.test(boton) && bien(dentro, 'Apunte al cielo') && vuelta.every(Boolean) && bien(fuera, boton) && !malV.length, '«Apunte al cielo», con el teclado: el foco entra, el Tab no sale, ' + DENTRO.map(x => x[0]).join(', ') + ' lo dejan dentro; sin nada brillante (17:55 del 24-12-2026), «Comprobar la brújula» lo dice y el foco no se mueve; y Escape lo devuelve al boton que la abrio, aunque el panel se repinte debajo', JSON.stringify([boton, di(dentro), vuelta.filter(x => !x).length, di(fuera)]) + ' ' + malV.join(' · '));
   await p.evaluate(() => document.getElementById('cielo-cerrar').focus()); await p.keyboard.press('Enter'); await p.waitForTimeout(120); const cierra = await foco();
   ok(/^Cielo de Tenerife: /.test(cierra.en) && cierra.aro, 'la ✕ del panel, con Intro, devuelve el foco a 🔭', di(cierra));
 
