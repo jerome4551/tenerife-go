@@ -16198,6 +16198,65 @@ chat de Jérôme, el motor de Safari. Los textos nuevos, en los once idiomas, no
 Open-Meteo corta a las 10.000 consultas al día por conexión, y abrir el 🌊 cuesta 199: el arreglo de fondo, un robot
 que las pida una vez para todos, está sin montar.
 
+## Lo cerrado: no solo avisarlo, dejar de recomendarlo; y los calendarios del cielo, sin destino (nota 158, 25 de diciembre)
+
+**De dónde sale.** De una auditoría de lo publicado esa mañana, con dos puntos pendientes. El Asistente, a «¿Cómo voy a
+Punta de Teno?», avisaba del corte y a renglón seguido mandaba a la guagua lanzadera, que TITSA tiene suspendida; a «¿Qué
+ver en Anaga?», avisaba de que Benijo está cerrada y mandaba a sus playas: «hay que sustituir la recomendación mientras
+dure el cierre, no solo añadirle una advertencia». Y los calendarios que descarga el cielo (Cuadrántidas y Júpiter) ponían
+el Observatorio del Teide como destino, sin que nadie lo eligiera y con reserva previa obligatoria del IAC.
+
+**Era verdad, y era más.** Reproducido en la web publicada, que era la de `main`:
+
+| Qué | Antes | Ahora |
+|---|---|---|
+| Preguntas que nombran un sitio cerrado y no reciben ni una palabra del cierre, en los once idiomas | **84 de 111** | **6** |
+| Tipos de evento del cielo con destino en su calendario | **29 de 29** | **0** |
+| Fichas que mandaban a lo que no funciona, justo detrás del aviso (el Asistente las lee tal cual) | **4** | **0** |
+| Playas que el Asistente no encontraba por su nombre en francés, alemán, italiano, neerlandés y polaco | **61 de 70** | **10**, como en los demás |
+| «¿Se puede subir andando?» al Teide: el aviso del hielo y, detrás, «Sí» | **en los once idiomas** | **en ninguno** |
+
+Las seis que quedan: cinco escriben el nombre en su alfabeto («Бенихо», «贝尼霍»), que el Asistente no conoce de ningún
+lugar; la otra pregunta por una bodega, que no está cerrada: es solo con reserva.
+
+**El Asistente.** `chatRespuesta` ya no pone la frase delante de la respuesta de siempre: mientras el lugar esté «cerrado»,
+da la frase y la respuesta del cierre (`faq/fuente/cerrado/respuestas.json`), y debajo lo que propone, para tocarlo y verlo
+en el mapa: el Mirador de Archipenque, desde donde se ve el faro, por Punta de Teno; Roque de las Bodegas y Almáciga, por
+Benijo. Si eso se cierra también, o el móvil guarda un `faq/` de antes, sale la frase sola: nunca la recomendación. Lo que
+se nombra y está cerrado se dice delante de la lista o de la respuesta (`chatCerradoNombrado`, `avisoDeLugar`: la primera
+frase de su ficha, la misma que enseña «Antes de salir»), y en las listas para elegir, con «⚠️» en su fila. Entran «plage»,
+«Strand», «spiaggia», «strand» y «plaża», que se dejaron fuera el 17 de noviembre; «plaża», solo con su tilde, porque sin
+ella es la «plaza» de «Plaza de España». Y de una respuesta que no cabe se ve el principio, no el final: con una lista
+debajo, el aviso quedaba fuera de la vista.
+
+**El Teide con hielo, lo mismo.** «¿Se puede subir andando?» (`tei-06`) avisa de que por esos senderos solo pueden ir
+personas expertas o con guía acreditado, con crampones y piolet, y seguía con «🥾 Sí» y por dónde se sube. Ahora dice con
+qué condiciones, y manda al teleférico a quien no pueda ir a pie. El texto vale con el aviso y sin él: el día que el Cabildo
+levante la restricción se quita el aviso, como en `tei-01` y `pla-13`, y aquí no hay que tocar nada más. El 25 de diciembre
+no se ha podido confirmar en la web oficial si sigue; no hay noticia de que se haya levantado, así que el aviso se queda.
+
+**El cielo.** Fuera `LOCATION` y `GEO`. La descripción dice «Calculado para Izaña (Teide), solo como referencia: el sitio lo
+elige usted (en la app, «Dónde ir»)». La imagen de la noche que se comparte decía «Observatorio del Teide, Izaña», en
+castellano en los once idiomas, y el pie de las capturas, «desde el Observatorio del Teide» aunque la foto de la cámara
+fuera de otro sitio: ahora, las dos, «calculado para Izaña (Teide)».
+
+**Las fichas.** La del kayak decía «acceso solo en bus lanzadera TF-369 … o bicicleta»; en bicicleta no se puede ir ningún
+día (Ayuntamiento de Buenavista) y la línea es la 369. La del faro decía por dónde se va. La de Taganana contaba Benijo entre
+sus playas. Y la del PR-TF 58 acababa en «combinable con PR-TF 51», que termina en la carretera cortada, y «bus de regreso»;
+sus datos, además, no eran los del sendero: 10,5 km y 4,5-5 horas, y son 3,73 km y 2 h 20 min (Tenerife ON). Su marcador
+estaba en el casco de Buenavista, a 4,4 km; ahora está en la plaza de Teno Alto, con la coordenada de Tenerife ON. El Faro y
+el kayak enlazan ahora la página del Ayuntamiento que dice si la carretera está abierta, en vez de una noticia de octubre.
+
+**Las fuentes, el 25 de diciembre.** TITSA, página de la 369: fuera de servicio por desprendimientos hasta que la vía quede
+habilitada. Ayuntamiento de Buenavista del Norte, «Acceso a Punta de Teno»: carretera cerrada, guagua suspendida hasta nuevo
+aviso, y las normas de cuando está abierta. Tenerife ON, PR-TF 58: aviso por la TF-445 y los datos del sendero.
+webtenerife.co.uk: lo que se ve desde Archipenque, su aparcamiento y su puesta de sol.
+
+**Los controles.** `probar_estado.js`, de 39 a 50 casos; `auditar_faq.js`, la sección 9; `auditar_cielo.js`, cada tipo de
+evento de su calendario, y la imagen, en los once idiomas; `probar_faq.js`, 28 casos más. `auditar_letras.js`,
+`castellano_suelto.js` y `auditar_registro.js` leen también las respuestas del cierre. Veintinueve averías a propósito, las
+veintinueve en rojo.
+
 ## La política de privacidad · lo que decía y lo que la app hace
 
 Decía dos cosas que no eran ciertas, en los diez idiomas:
