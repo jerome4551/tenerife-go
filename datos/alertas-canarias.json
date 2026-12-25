@@ -2,8 +2,13 @@
  "fuente": "Gobierno de Canarias. Portal de Noticias, categoría «Alertas» (canal RSS).",
  "canal": "https://www3.gobiernodecanarias.org/noticias/category/alertas/feed/",
  "web": "https://www3.gobiernodecanarias.org/noticias/category/alertas/",
- "consultado": "2026-12-25T15:14:51Z",
+ "consultado": "2026-12-25T16:54:58Z",
  "alertas": [
+  {
+   "t": "2026-12-25T16:42:54Z",
+   "titulo": "El Gobierno de Canarias activa el PLATECA en prealerta por un episodio de contaminación marina en Gran Canaria",
+   "enlace": "https://www3.gobiernodecanarias.org/noticias/el-gobierno-de-canarias-activa-el-plateca-en-prealerta-por-un-episodio-de-contaminacion-marina-en-gran-canaria-2/"
+  },
   {
    "t": "2026-12-25T15:03:35Z",
    "titulo": "El Gobierno de Canarias actualiza la situación pasando a prealerta por viento en el Archipiélago",
@@ -58,11 +63,6 @@
    "t": "2026-12-14T20:44:30Z",
    "titulo": "El Gobierno de Canarias finaliza la prealerta por lluvia en La Palma",
    "enlace": "https://www3.gobiernodecanarias.org/noticias/el-gobierno-de-canarias-finaliza-la-prealerta-por-lluvia-en-la-palma/"
-  },
-  {
-   "t": "2026-12-14T20:33:11Z",
-   "titulo": "El Gobierno de Canarias finaliza la prealerta por calima en el archipiélago",
-   "enlace": "https://www3.gobiernodecanarias.org/noticias/el-gobierno-de-canarias-finaliza-la-prealerta-por-calima-en-el-archipielago-2/"
   }
  ],
  "descartados": 0
