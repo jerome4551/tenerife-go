@@ -24,6 +24,9 @@
  *      marcha, los seis cambios no quitan, mueven ni repintan un solo nodo de fuera de los modos, no vuelven a pedir la
  *      ubicacion ni tocan la voz; un enlace a un lugar (#lugar=) acaba en su tarjeta en los tres modos; y un modo
  *      guardado que no existe no entra en la pagina.
+ *  13. en pantalla grande (tableta y ordenador): el boton «Modo» en la barra, la muestra de cada estilo y el contraste;
+ *  12. el dia que se enciendan para todos: quien llega nuevo elige en la bienvenida; a quien ya usaba la app se le propone elegir
+ *      al entrar, sin guardar ninguno por el (nota 155).
  *
  *     node tools/probar_modos.js PUERTO [rapido]      (con la app servida en ese puerto, como en tools/auditar.sh) */
 'use strict';
@@ -160,6 +163,10 @@ const espera = (p, ms) => p.waitForTimeout(ms);
     await p.tap('.mo-aviso button'); await espera(p, 250); ok(await p.evaluate(() => favorites.has('teresitas')), '…y se puede deshacer');
     await p.evaluate(() => { document.getElementById('route-panel').classList.contains('open') || openRoutePanel(); switchRouteTab('ab'); }); await espera(p, 200); await p.evaluate(() => { const o = document.querySelector('#route-origin, .route-point'); if (o) o.click(); }); await espera(p, 400);
     ok(await p.evaluate(() => !document.getElementById('route-panel').classList.contains('picking-mode') || TG_MODOS.vista() === 'mapa'), 'elegir un punto en el mapa para una ruta enseña el mapa');
+    /* lo que el Inicio propone por su nombre mira tambien si el lugar esta abierto (nota 155) */
+    const o = await abrir(ctx, 'oro'), que = () => o.evaluate(() => Array.from(document.querySelectorAll('#mo-inicio .mo-ft > span')).map(e => e.firstChild.textContent)), antes = await que();
+    await o.evaluate(() => { places.find(q => q.id === 'teresitas').estado = 'cerrado'; TG_MODOS.aplicar('jerome'); TG_MODOS.aplicar('oro'); }); await espera(o, 400); const luego = await que();
+    ok(antes.length === 4 && luego.length === 4 && /Teresitas/.test(antes[0]) && !luego.some(x => /Teresitas/.test(x)), 'un lugar cerrado no sale en «Para descubrir», y en su sitio va otro', [antes, luego]);
     await ctx.close();
   }
 
@@ -238,6 +245,7 @@ const espera = (p, ms) => p.waitForTimeout(ms);
         let ns = typeof paso.sel === 'function' ? paso.sel() : document.querySelectorAll(paso.sel); ns = !ns ? [] : ns.length !== undefined && !ns.tagName ? Array.from(ns) : [ns];
         const ve = ns.some(n => { const q = n.getBoundingClientRect(); if (!(q.width > 4 && q.bottom > 0 && q.top < innerHeight && q.right > 0 && q.left < innerWidth)) return false; const capa = { inicio: 'mo-inicio', mas: 'mo-mas' }[TG_MODOS.vista()]; return n.closest('.v19-bottom-nav, #route-panel') ? true : capa ? document.getElementById(capa).contains(n) : !n.closest('.mo-capa'); });
         return { k: s.paso, bien: ve, vista: TG_MODOS.vista() }; });
+      if (r.k === 'tourRutaDia' && !await p.evaluate(() => { const t = tx('mdVisitaDia'); return !!t && document.querySelector('.v19t-next').parentElement.parentElement.textContent.indexOf(t) >= 0; })) malos7.push('«Mi día» se explica como la pantalla de antes');
       if (r.bien) vistos++; else malos7.push(r); if (i < total - 1) await p.evaluate(() => document.querySelector('.v19t-next').click());
     }
     ok(total >= 20 && !malos7.length, m + ': ' + vistos + ' de ' + total + ' pasos señalan algo que se ve', malos7); await ctx.close();
@@ -282,7 +290,7 @@ const espera = (p, ms) => p.waitForTimeout(ms);
   {
     const fs = require('fs'), R = path.join(__dirname, '..'), ix = fs.readFileSync(path.join(R, 'index.html'), 'utf8'), sw = fs.readFileSync(path.join(R, 'sw.js'), 'utf8');
     const publico = /^var MODOS_PUBLICO = true;$/m.test(ix), core = sw.slice(sw.indexOf('const CORE = ['), sw.indexOf('];', sw.indexOf('const CORE = [')));
-    const hace = ['modulos/modos.js', 'modulos/modos.css'].concat(fs.readdirSync(path.join(R, 'modulos/modos')).map(f => 'modulos/modos/' + f), fs.readdirSync(path.join(R, 'vendor/fuentes-modos')).filter(f => !/cyrillic/.test(f)).map(f => 'vendor/fuentes-modos/' + f));
+    const hace = ['modulos/modos.js', 'modulos/modos.css', 'modulos/modos-dia.js', 'modulos/modos-dia.css', 'datos/cuerpo/isla-relieve-dia.webp'].concat(fs.readdirSync(path.join(R, 'modulos/modos')).map(f => 'modulos/modos/' + f), fs.readdirSync(path.join(R, 'vendor/fuentes-modos')).filter(f => !/cyrillic/.test(f)).map(f => 'vendor/fuentes-modos/' + f));
     const faltan = hace.filter(f => core.indexOf("'./" + f + "'") < 0);
     ok(/^var MODOS_PUBLICO = (true|false);$/m.test(ix) && (!publico || !faltan.length), publico ? 'encendidos, y todo en el precache: tambien sin cobertura' : 'apagados para todos (MODOS_PUBLICO = false); al encenderlos, ' + hace.length + ' ficheros van a CORE', faltan);
   }
@@ -298,7 +306,7 @@ const espera = (p, ms) => p.waitForTimeout(ms);
     });
     await espera(p, 2600); await p.evaluate(() => document.querySelector('#tgc-ej-video .tgv-zona.cen').click()); await espera(p, 700);
     /* lo de los modos y la barra de abajo, que los modos si pintan, no cuentan; lo demas, nodo a nodo */
-    const MIO = '.mo-capa,.mo-ficha,.mo-elegir,.mo-aviso,.mo-mapa-arriba,.mo-mapa-lado,#mo-sosf,#mo-bienv,.v19-bottom-nav,script,style,link,meta,title';
+    const MIO = '.mo-d,.mo-velo,.mo-capa,.mo-ficha,.mo-elegir,.mo-aviso,.mo-mapa-arriba,.mo-mapa-lado,#mo-sosf,#mo-bienv,.v19-bottom-nav,script,style,link,meta,title';
     await p.evaluate(mio => {
       window.__n = { gps: 0, voz: 0 };
       ['getCurrentPosition', 'watchPosition', 'clearWatch'].forEach(k => { const f = Geolocation.prototype[k]; Geolocation.prototype[k] = function () { window.__n.gps++; return f.apply(this, arguments); }; });
@@ -331,6 +339,48 @@ const espera = (p, ms) => p.waitForTimeout(ms);
     const c = await contexto(), q = await c.newPage(); q.on('pageerror', e => errores.push('modo inventado: ' + String(e).slice(0, 160)));
     await q.addInitScript(() => { localStorage.clear(); localStorage.setItem('tenerife.modos', '1'); localStorage.setItem('tenerife.modo', JSON.stringify({ v: 1, m: '"><img src=x>' })); });
     await q.goto(APP, { waitUntil: 'load' }); await q.waitForFunction(() => window.TG_MODOS && TG_MODOS.modo()); ok(await q.evaluate(() => TG_MODOS.modo() === 'aventura' && document.documentElement.getAttribute('data-modo') === 'aventura'), 'un modo guardado que no existe: el de entrada, y nada mas'); await c.close();
+  }
+  console.log('\n12. El dia que se enciendan para todos');
+  {
+    /* la misma app con MODOS_PUBLICO en true, sin tocar el fichero. «propone que eligen es mejor» (Jerome, 25-12-2026) */
+    const ctx = await contexto(); await ctx.route(/\/index\.html/, async r => { const x = await r.fetch(); await r.fulfill({ response: x, body: (await x.text()).replace('var MODOS_PUBLICO = false;', 'var MODOS_PUBLICO = true;') }); });
+    const entra = async (antes, nada) => { const p = await ctx.newPage(); p.on('pageerror', e => errores.push('encendidos: ' + String(e).slice(0, 160)));
+      await p.addInitScript(a => { if (sessionStorage.getItem('puesto')) return; sessionStorage.setItem('puesto', '1'); localStorage.clear(); Object.keys(a).forEach(k => localStorage.setItem(k, a[k])); }, antes); await p.goto(APP, { waitUntil: 'load' }); await p.waitForFunction(() => window.TG_MODOS && TG_MODOS.modo()); await espera(p, 350); if (!nada) { await p.tap('#v19-welcome-start'); await espera(p, 1500); } return p; };
+    let p = await entra({}, true); ok(await p.evaluate(() => TG_MODOS.modo() === 'aventura' && !window.MODOS_PROPONER && document.querySelectorAll('#mo-bienv button').length === 3), 'quien llega nuevo elige en la bienvenida');
+    await p.tap('#v19-welcome-start'); await espera(p, 1500); const n1 = await p.evaluate(() => TG_MODOS.modo() + ' ' + !!document.getElementById('mo-elegir')); await p.reload({ waitUntil: 'load' }); await p.waitForFunction(() => window.TG_MODOS && TG_MODOS.modo()); await espera(p, 350); await p.tap('#v19-welcome-start'); await espera(p, 1500);
+    const n2 = await p.evaluate(() => TG_MODOS.modo() + ' ' + !!document.getElementById('mo-elegir')); ok(n1 === 'aventura false' && n2 === 'aventura false', '…y si entra sin tocarlo, la vez siguiente sigue en el que vio, sin preguntas', [n1, n2]); await p.close();
+    p = await entra({ 'tenerife.tour.seen': '99', tg_lang: 'es', tgo_cielo_guia: '1' });
+    ok(await p.evaluate(() => { const e = document.getElementById('mo-elegir'); return TG_MODOS.modo() === 'oro' && !!e && !document.getElementById('mo-bienv') && e.textContent.indexOf(TG_MODOS.filas.modoPropTxt.es) > 0 && e.textContent.indexOf(TG_MODOS.filas.modoEnUso.es) < 0 && e.querySelectorAll('.mo-bts button').length === 1 && !localStorage.getItem('tenerife.modo'); }), 'a quien ya usaba la app se le propone elegir, y no se guarda ninguno por el');
+    await p.goBack({ timeout: 2500 }).catch(() => {}); await espera(p, 500); ok(await p.evaluate(() => !document.getElementById('mo-elegir') && !localStorage.getItem('tenerife.modo') && TG_MODOS.vista() === 'inicio'), '«atras» cierra la propuesta sin elegir');
+    await p.reload({ waitUntil: 'load' }); await p.waitForFunction(() => window.TG_MODOS && TG_MODOS.modo()); await espera(p, 350); await p.tap('#v19-welcome-start'); await espera(p, 1500); ok(await p.evaluate(() => !!document.getElementById('mo-elegir')), '…y se vuelve a proponer la proxima vez');
+    await p.tap('.mo-op[data-m="jerome"]'); await espera(p, 150); await p.tap('.mo-si'); await espera(p, 350); const e = await est(p); ok(e.modo === 'jerome' && e.guardado === 'jerome' && !e.eligiendo, 'elegir uno lo guarda', e);
+    await p.reload({ waitUntil: 'load' }); await p.waitForFunction(() => window.TG_MODOS && TG_MODOS.modo()); await espera(p, 350); await p.tap('#v19-welcome-start'); await espera(p, 1500); ok(await p.evaluate(() => TG_MODOS.modo() === 'jerome' && !document.getElementById('mo-elegir')), '…y ya no se pregunta mas'); await ctx.close();
+  }
+  console.log('\n13. En pantalla grande: los colores y la letra, y su boton');
+  {
+    /* la V9 no dibuja tableta ni ordenador: el Inicio de cada modo es del movil. Aqui, la app de siempre vestida, y el boton «Modo» en su barra */
+    for (const [w, h] of [[768, 1024], [1280, 800]]) {
+      const ctx = await contexto(w, h), p = await abrir(ctx, 'oro'), mal = [];
+      for (const l of IDIOMAS) { await p.evaluate(l => setLang(l), l); await espera(p, 260); const r = await p.evaluate(l => { const b = document.getElementById('mo-modo-ancho'), t = b.parentNode, x = b.getBoundingClientRect(), i = document.getElementById('lang-btn').getBoundingClientRect(); return { v: x.width > 30 && x.height > 28 && x.left >= 0 && i.right <= innerWidth + 1 && x.right <= i.left && t.scrollWidth <= t.clientWidth + 1, t: b.title === TG_MODOS.filas.modoElija[l] }; }, l); if (!r.v || !r.t) mal.push(l + JSON.stringify(r)); }
+      ok(!mal.length, w + ' px: el boton «Modo» cabe en la barra de arriba en los once idiomas, y lo dice en cada uno', mal);
+      await p.evaluate(() => setLang('es')); await espera(p, 260); await p.click('#mo-modo-ancho'); await espera(p, 350); const e1 = await p.evaluate(() => [document.querySelectorAll('#mo-elegir .mo-mues').length, document.querySelectorAll('#mo-elegir img').length].join());
+      await p.click('.mo-op[data-m="jerome"]'); await espera(p, 120); await p.click('.mo-si'); await espera(p, 300); const e2 = await est(p); ok(e1 === '3,0' && e2.guardado === 'jerome' && !e2.eligiendo, w + ' px: enseña el color y la letra de cada uno, no el Inicio del movil, y se elige', [e1, e2]); await ctx.close();
+    }
+    const EST = { principal: () => {}, rutas: () => { toggleRoutePanel(); switchRouteTab('day'); }, plan: () => { toggleRoutePanel(); switchRouteTab('planner'); }, ab: () => { toggleRoutePanel(); switchRouteTab('ab'); }, guaguas: () => toggleBusPanel(), categorias: () => toggleCategorySheet(), mar: () => document.getElementById('mar-btn').click(), fiestas: () => document.getElementById('fi-btn').click(), micro: () => document.getElementById('mc-btn').click(), globo: () => goToPlace('teresitas'), perfil: () => abrirPerfil(), sos: () => abrirSOS() };
+    for (const m of MODOS) {
+      const ctx = await contexto(1280, 800), bajos = []; let n = 0;
+      for (const v of Object.keys(EST)) { const p = await abrir(ctx, m); await p.evaluate(EST[v]); await espera(p, 900); if (v === 'globo') { await p.evaluate(() => { const c = document.querySelector('.leaflet-popup .popup-car-btn'); c.scrollIntoView({ block: 'nearest' }); }); await espera(p, 200); }
+        const r = await p.evaluate(v => {
+          const col = s => { const m = /rgba?\(([\d.]+), ([\d.]+), ([\d.]+)(?:, ([\d.]+))?\)/.exec(s); return m ? [+m[1], +m[2], +m[3], m[4] === undefined ? 1 : +m[4]] : [0, 0, 0, 0]; }, lin = x => { x /= 255; return x <= .03928 ? x / 12.92 : Math.pow((x + .055) / 1.055, 2.4); }, lum = c => .2126 * lin(c[0]) + .7152 * lin(c[1]) + .0722 * lin(c[2]), sobre = (a, b) => [0, 1, 2].map(i => a[i] * a[3] + b[i] * (1 - a[3]));
+          const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT), out = []; let t, n = 0;
+          while ((t = w.nextNode())) { const s = t.nodeValue.trim(), e = t.parentElement; if (!/[\p{L}\p{N}]/u.test(s) || e.closest('script, style, .leaflet-marker-icon, .leaflet-control-attribution, .pp-pie, .bus-line-badge, .is-locked, [data-sin-traducir^="eslogan"]')) continue;   // el mapa, el logotipo, los colores de cada linea y lo que esta bloqueado
+            const q = document.createRange(); q.selectNodeContents(t); const c = q.getBoundingClientRect(); if (c.width < 2 || c.bottom < 0 || c.top > innerHeight || c.right < 0 || c.left > innerWidth) continue; const top = document.elementFromPoint(Math.min(innerWidth - 1, Math.max(0, c.left + c.width / 2)), Math.min(innerHeight - 1, Math.max(0, c.top + c.height / 2))); if (!top || !(top === e || e.contains(top) || top.contains(e))) continue;
+            let op = 1, foto = false; const pila = []; for (let x = e; x; x = x.parentElement) { const z = getComputedStyle(x); op *= +z.opacity; if (foto || (pila.length && pila[pila.length - 1][3] === 1)) continue; if (z.backgroundImage !== 'none') foto = true; const g = col(z.backgroundColor); if (g[3] > 0) pila.push(g); } if (foto || op < .3) continue;
+            let f = [255, 255, 255]; pila.reverse().forEach(g => { f = sobre(g, f); }); const z = getComputedStyle(e), k0 = col(z.color); k0[3] *= op; const k = sobre(k0, f), a = lum(k), y = lum(f), r = (Math.max(a, y) + .05) / (Math.min(a, y) + .05), g = parseFloat(z.fontSize) >= 24 || (parseFloat(z.fontSize) >= 18.6 && +z.fontWeight >= 700); n++; if (r < (g ? 3 : 4.5)) out.push(v + ' «' + s.slice(0, 24) + '» ' + r.toFixed(2)); }
+          return { n: n, out: [...new Set(out)] }; }, v);
+        n += r.n; bajos.push(...r.out); await p.close(); }
+      ok(!bajos.length && n > 250, m + ' a 1280 px: ' + n + ' textos en ' + Object.keys(EST).length + ' pantallas de siempre, todos con contraste AA', bajos.slice(0, 8)); await ctx.close();
+    }
   }
   ok(!errores.length, 'cero errores de pagina', [...new Set(errores)].slice(0, 5));
   await b.close(); console.log('\n' + bien + ' bien, ' + malos + ' mal'); process.exit(malos ? 1 : 0);

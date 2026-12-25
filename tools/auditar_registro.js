@@ -477,6 +477,13 @@ const ROTULOS_PL = new Set([
   /* y el del aviso de «Apunte al cielo» que lleva al mapa de lo que se miraba (20 de diciembre de 2026, nota 147): como
      «Pokaż na mapie nieba», el de las fichas del cielo */
   'Pokaż tamten moment na mapie nieba',
+  /* y los botones de los tres modos (24 y 25 de diciembre de 2026, notas 154 y 155) */
+  'Użyj tego stylu', 'Wróć do dotychczasowego wyglądu', 'Zaplanuj moją przygodę', 'Odkryj mapę',
+  'Szukaj na Teneryfie', 'Zobacz wszystko', 'Zapytaj', 'Zapytaj Jérôme’a', 'Odkryj miejsca', 'Zaplanuj mój dzień',
+  'Dodaj do mojego dnia', 'Otwórz w {m}', 'Otwórz trasę w mapach', 'Wyślij plan', 'Pobierz trasę', 'Szukaj na mapie',
+  'Szukaj miejsca', 'Zobacz moją trasę ({n})', 'Dodaj na końcu', 'Zmień zainteresowania', 'Zmień region',
+  'Użyj tego planu', 'Zmień dzień lub godzinę', 'Użyj tej godziny', 'Zobacz linie', 'Zmień kierunek',
+  'Zobacz jeszcze {n} przystanek|Zobacz jeszcze {n} przystanki|Zobacz jeszcze {n} przystanków',
 ]);
 /* la voz de quien usa la app («Zaskocz mnie», «Zaprowadź mnie», «Przypomnij mi w
    aplikacji», lo que se escribe al asistente), como «Sorpréndeme» y «Llévame»
@@ -645,7 +652,9 @@ async function textos() {
   /* (21 de noviembre de 2026) y ANTES_UI y COCHE_UI («Antes de salir» y «Mi coche», del 20, que este control tampoco
      leia), PASE_UI del «Pase de viaje» y HZ_UI de «¿Qué estoy viendo?» */
   for (const f of ['modulos/cielo.js', 'modulos/perfil.js', 'modulos/emergencias.js', 'modulos/cuerpo.js', 'modulos/isla3d.js', 'modulos/guia.js', 'modulos/entrenador.js',
-                   'modulos/antes.js', 'modulos/micoche.js', 'modulos/pase.js', 'modulos/horizonte.js']) {
+                   'modulos/antes.js', 'modulos/micoche.js', 'modulos/pase.js', 'modulos/horizonte.js',
+                   /* y los de los tres modos: MODOS_UI (24 de diciembre, que este control no leia) y MODOS_DIA_UI (nota 155) */
+                   'modulos/modos.js', 'modulos/modos-dia.js']) {
     for (const m of lee(f).matchAll(/^\s*"?([A-Za-z0-9_-]+)"?: (\{"es": .*\}),?\s*$/gm)) {
       let d; try { d = JSON.parse(m[2]); } catch (e) { continue; }
       for (const l of IDI) mete(f, m[1], l, d[l]);

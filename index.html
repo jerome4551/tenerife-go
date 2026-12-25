@@ -369,7 +369,11 @@ var MODOS_PUBLICO = false;
     window.MODOS_PRUEBA = !MODOS_PUBLICO && L.getItem('tenerife.modos') === '1';
     if (!MODOS_PUBLICO && !window.MODOS_PRUEBA) return;
     var o = null; try { o = JSON.parse(L.getItem('tenerife.modo')); } catch (e) {}
-    var m = o && /^(aventura|oro|jerome)$/.test(o.m) ? o.m : 'aventura';
+    var m = o && /^(aventura|oro|jerome)$/.test(o.m) ? o.m : '';
+    /* quien llega nuevo elige en la bienvenida. A quien ya usaba la app (tiene algo guardado de otra vez) se le propone elegir
+       al entrar, en modos.js: hasta que elija, «Oro volcanico», el mas parecido al de siempre (nota 155) */
+    window.MODOS_PROPONER = MODOS_PUBLICO && !m && L.length > 0;
+    m = m || (window.MODOS_PROPONER ? 'oro' : 'aventura');
     document.documentElement.setAttribute('data-modo', m);
     document.documentElement.setAttribute('data-vista', 'inicio');
     if (!window.matchMedia || matchMedia('(max-width: 767px)').matches) document.documentElement.classList.add('mo-movil');
@@ -17684,8 +17688,10 @@ const TG_GLOBO = { activo: true, margen: 8, ventana: 4000, sujeta: true, aparta:
 // el panel abierto. Antes esto no hacía nada y daba sensación de "se quedó
 // bloqueado". Los markers tienen su propio handler (patchMarkerForRoute) que
 // hace stopPropagation, así que este listener SOLO se dispara en zona vacía.
-map.on('click', () => {
+map.on('click', e => {
   if (pickingMode) {
+    /* en los tres modos, un punto cualquiera del mapa tambien vale (modulos/modos-dia.js, nota 155) */
+    if (window.TG_MODOS && TG_MODOS.dia && TG_MODOS.dia.tocar(e)) return;
     cancelPicking();
   }
 });
@@ -25345,6 +25351,9 @@ document.addEventListener('click', (e) => {
   const panel = document.getElementById('bus-panel');
   const btn   = document.getElementById('bus-quick-btn');
   if (!busPanelOpen || !panel) return;
+  /* en los tres modos (modulos/modos.js) el panel llena la pantalla: «fuera» solo quedan la barra de abajo, que ya lo
+     cierra, y lo que se abre encima (una hoja, un aviso, los idiomas), que no es salir (nota 155) */
+  if (document.documentElement.matches('.mo-movil[data-modo]')) return;
   const camino = typeof e.composedPath === 'function' ? e.composedPath() : [];
   const dentro = camino.indexOf(panel) >= 0 || panel.contains(e.target);
   const enBoton = !!btn && (camino.indexOf(btn) >= 0 || btn.contains(e.target));
@@ -35040,12 +35049,14 @@ else { document.addEventListener('DOMContentLoaded', function () { pushInit(); p
   }
 
   // ── Exportar ruta del día ──────────────────────────────────
-  function gpxExportDay() {
+  function gpxExportDay(otras) {
     var t = GPX_T[gpxLang()];
-    if (typeof dpCurrentStops === 'undefined' || !Array.isArray(dpCurrentStops) || dpCurrentStops.length === 0) {
+    /* las del itinerario sugerido o, si se le dan, otras: las de la ruta del dia (modulos/modos-dia.js, nota 155) */
+    var lista = Array.isArray(otras) ? otras : (typeof dpCurrentStops === 'undefined' ? null : dpCurrentStops);
+    if (!Array.isArray(lista) || lista.length === 0) {
       gpxToast(t.noDay); return;
     }
-    var stops = dpCurrentStops.filter(function(p) {
+    var stops = lista.filter(function(p) {
       return p && typeof p.lat === 'number' && typeof p.lng === 'number';
     }).map(function(p, i) {
       return { name: (i + 1) + ' · ' + (nombreLugar(p) || 'Parada'), lat: p.lat, lng: p.lng };
@@ -35085,6 +35096,7 @@ else { document.addEventListener('DOMContentLoaded', function () { pushInit(); p
     }
   }
 
+  window.TGO_GPX = { dia: gpxExportDay, texto: function () { return GPX_T[gpxLang()].btnDay; } };
   if (document.readyState !== 'loading') { gpxInit(); }
   else { document.addEventListener('DOMContentLoaded', gpxInit); }
   /* Los dos botones se crean una vez y se quedaban con el rotulo de
@@ -35792,6 +35804,8 @@ else { document.addEventListener('DOMContentLoaded', function () { pushInit(); p
     });
   } catch (e) {}
 
+  /* las mismas filas, para la pagina de los tres modos (modulos/modos-dia.js, nota 155) */
+  window.TGO_MOVERSE = function () { var t = HM_T[hmLang()]; return { titulo: t.label, filas: t.items }; };
   if (document.readyState !== 'loading') { hmInit(); }
   else { document.addEventListener('DOMContentLoaded', hmInit); }
 })();
@@ -38274,9 +38288,10 @@ function closePrivacyPanel() {
     ordenar();
   }
   /* para quien trae capas suyas y se carga despues (los tres modos, modulos/modos.js): las pone debajo de todas las de
-     aqui y pide el orden cuando cambian. abiertos() dice que hay abierto */
+     aqui, o encima (las paginas de dentro de un panel, modulos/modos-dia.js, nota 155), y pide el orden cuando cambian.
+     abiertos() dice que hay abierto */
   window.TG_ATRAS = {
-    registrar: function (ps) { PANELES = ps.concat(PANELES); pedirOrden(); },
+    registrar: function (ps, encima) { PANELES = encima ? PANELES.concat(ps) : ps.concat(PANELES); pedirOrden(); },
     ordenar: pedirOrden,
     abiertos: function () { return PANELES.filter(abierto).map(function (p) { return p[0]; }); }
   };
@@ -40856,13 +40871,13 @@ html.sos-abierto, html.sos-abierto body { overflow: hidden; }
    oculto y solo aparece si el relieve esta (mapa/tenerife-relieve.json): mas
    vale no ofrecer una vista que no se puede pintar. */
 #isla3d-btn { position: absolute; top: 108px; right: 14px; z-index: 500; width: 38px; height: 38px; border-radius: 50%;
-  background: rgba(27,35,48,0.92); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+  background: rgb(var(--m-f1, 27 35 48) / 0.92); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
   border: 1px solid var(--border); color: var(--gold); font: 700 0.78rem 'DM Sans', system-ui, sans-serif; letter-spacing: 0.02em;
   display: flex; align-items: center; justify-content: center; box-shadow: var(--shadow-md); cursor: pointer; padding: 0;
   -webkit-tap-highlight-color: transparent; }
 #isla3d-btn[hidden] { display: none; }
 #isla3d-btn:active { transform: scale(0.94); }
-#isla3d-btn:focus-visible { outline: 2px solid #f5c76b; outline-offset: 2px; }
+#isla3d-btn:focus-visible { outline: 2px solid rgb(var(--m-ac, 245 199 107)); outline-offset: 2px; }
 </style>
 
 <button id="isla3d-btn" type="button" hidden data-tx-title="isla3dBoton" data-tx-aria="isla3dBoton" title="Ver la isla en 3D" aria-label="Ver la isla en 3D">3D</button>

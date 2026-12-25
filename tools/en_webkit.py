@@ -14,7 +14,8 @@ No va en auditar.sh: necesita paquetes del sistema (en Ubuntu o Debian) y el Pyt
 Con la app servida en PUERTO (python3 -m http.server PUERTO):
     GDK_SCALE=2 LIBGL_ALWAYS_SOFTWARE=1 xvfb-run -a -s "-screen 0 1200x2000x24" \\
         /usr/bin/python3.12 tools/en_webkit.py PUERTO [--modo aventura|oro|jerome|no] [--idioma es] [--pantallas a,b]
-        [--ancho 390] [--alto 844] [--salida CARPETA]
+        [--ancho 390] [--alto 844] [--salida CARPETA] [--espera 2]
+Con la maquina cargada, --espera 2 o 3: si no, la captura coge las pantallas a medio abrir.
 """
 import argparse
 import json
@@ -38,6 +39,21 @@ PANTALLAS = {
     'elegir': ("MODOS.elegir()", 1100),
     'dia': ("['teide','masca'].forEach(function (i) { toggleDayTripStop(i); }); openRoutePanel(); switchRouteTab('day')", 1100),
     'a_b': ("openRoutePanel(); switchRouteTab('ab')", 1000),
+    # las paginas de «Mi día», del trayecto y de las guaguas (nota 155)
+    'dia_vacia': ("MODOS.dia.ponerRuta([]); openRoutePanel(); MODOS.dia.casa()", 1000),
+    'dia_orden': ("MODOS.dia.ponerRuta(['roques-garcia', 'teide-teleforico', 'ciudad-orotava']); openRoutePanel(); MODOS.dia.casa(); setTimeout(function () { document.querySelector('#mo-h-dia [data-op=orden]').click(); }, 200)", 1000),
+    'dia_anadir': ("openRoutePanel(); MODOS.dia.ver('anadir')", 900),
+    'dia_gustos': ("dpiReset(); openRoutePanel(); MODOS.dia.ver('tiempo'); dpiSelectTime('fullday'); MODOS.dia.ver('gustos')", 900),
+    'dia_zona': ("dpiReset(); openRoutePanel(); MODOS.dia.ver('tiempo'); dpiSelectTime('fullday'); document.querySelector('#dpi-zone-grid [data-zone=naturaleza]').click(); dpiConfirmZones(); MODOS.dia.ver('zona')", 1200),
+    'dia_plan': ("MODOS.dia.ponerRuta(['roques-garcia', 'teide-teleforico', 'ciudad-orotava', 'ciudad-puerto-cruz']); openRoutePanel(); MODOS.dia.casa(); setTimeout(function () { document.querySelector('.route-panel').scrollTop = 420; }, 400)", 1200),
+    'viaje': ("var f = function (i) { var x = places.find(function (q) { return q.id === i; }); return { id: x.id, name: nombreLugar(x), lat: x.lat, lng: x.lng, emoji: x.emoji }; }; MODOS.dia.trayecto(f('ciudad-puerto-cruz'), f('ciudad-laguna'), true)", 3000),
+    'viaje_mapa': ("var f = function (i) { var x = places.find(function (q) { return q.id === i; }); return { id: x.id, name: nombreLugar(x), lat: x.lat, lng: x.lng, emoji: x.emoji }; }; MODOS.dia.trayecto(f('ciudad-arona'), f('ciudad-laguna'), true); setTimeout(function () { document.querySelector('#mo-ab-res [data-op=principal]').click(); }, 2600)", 4600),
+    'cuando': ("openRoutePanel(); MODOS.dia.ver('ab'); setTimeout(function () { document.querySelector('#mo-ab-cu button').click(); }, 200)", 1100),
+    'linea': ("MODOS.dia.verLinea(TITSA_LINES.find(function (l) { return l.numero === '110'; }))", 1000),
+    'parada': ("MODOS.dia.verParada(TITSA_LINES.find(function (l) { return l.numero === '110'; }).paradas[0])", 1000),
+    'cerca': ("showNearbyStops(28.4682, -16.2546, null)", 1000),
+    'aeropuertos': ("MODOS.dia.verTra('aeropuertos', { w: 'south', ida: true })", 3500),
+    'mover': ("MODOS.dia.verTra('mover')", 900),
     'guaguas': ('toggleBusPanel()', 1100),
     'mar': ("document.getElementById('mar-btn').click()", 1500),
     'tiempo': ("document.getElementById('mc-btn').click()", 1300),
@@ -62,6 +78,7 @@ a.add_argument('--pantallas', default='')
 a.add_argument('--ancho', type=int, default=390)
 a.add_argument('--alto', type=int, default=844)
 a.add_argument('--salida', default='')
+a.add_argument('--espera', type=float, default=1, help='con la maquina cargada, 2 o 3: multiplica lo que espera antes de cada captura')
 o = a.parse_args()
 base = 'http://127.0.0.1:%s/' % o.puerto
 piden = [x for x in o.pantallas.split(',') if x] or list(PANTALLAS)
@@ -71,7 +88,7 @@ if o.salida:
     os.makedirs(o.salida, exist_ok=True)
 
 ANTES = """(function () {
-  try { localStorage.clear(); localStorage.setItem('tenerife.tour.seen', '99'); localStorage.setItem('tg_lang', %s); localStorage.setItem('tgo_cielo_guia', '1');
+  try { localStorage.clear(); localStorage.setItem('tenerife.tour.seen', '99'); localStorage.setItem('tg_lang', %s); localStorage.setItem('tgo_cielo_guia', '1'); localStorage.setItem('tf_pwa_install_dismissed', '1');
     if (%s !== 'no') { localStorage.setItem('tenerife.modos', '1'); localStorage.setItem('tenerife.modo', JSON.stringify({ v: 1, m: %s })); } } catch (e) {}
   window.__e = [];
   addEventListener('error', function (e) { var t = e.target; if (t && t !== window && (t.src || t.href)) { if ((t.src || t.href).indexOf(location.origin) === 0 && (t.src || t.href) !== location.href) window.__e.push('no carga ' + (t.src || t.href)); } else window.__e.push(e.message + ' (' + String(e.filename).split('/').pop() + ':' + e.lineno + ')'); }, true);
@@ -137,7 +154,7 @@ def pantalla():
         js('return window.__e;', cuenta)
 
     def dentro(_):
-        GLib.timeout_add(1400 if n != 'bienvenida' else 10, lambda: js(hace, lambda ha: GLib.timeout_add(ms, lambda: errores(ha) and False)) and False)
+        GLib.timeout_add(1400 if n != 'bienvenida' else 10, lambda: js(hace, lambda ha: GLib.timeout_add(int(ms * o.espera), lambda: errores(ha) and False)) and False)
     js('' if n == 'bienvenida' else "document.getElementById('v19-welcome-start').click()", dentro)
     return False
 

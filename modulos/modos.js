@@ -55,15 +55,17 @@
 
   var MODOS_UI = {
     "modoBoton": {"es": "Modo", "en": "Mode", "fr": "Mode", "de": "Modus", "it": "Modo", "nl": "Modus", "zh": "模式", "zht": "模式", "bg": "Режим", "pl": "Tryb", "ro": "Mod"},
-    "modoAventura": {"es": "Modo aventura", "en": "Adventure mode", "fr": "Mode aventure", "de": "Abenteuer-Modus", "it": "Modalità avventura", "nl": "Avontuur­modus", "zh": "冒险模式", "zht": "冒險模式", "bg": "Режим приключение", "pl": "Tryb przygody", "ro": "Modul aventură"},
+    "modoAventura": {"es": "Modo aventura", "en": "Adventure mode", "fr": "Mode aventure", "de": "Abenteuer-Modus", "it": "Modalità avventura", "nl": "Avontuur\u00admodus", "zh": "冒险模式", "zht": "冒險模式", "bg": "Режим приключение", "pl": "Tryb przygody", "ro": "Modul aventură"},
     "modoOro": {"es": "Oro volcánico", "en": "Volcanic gold", "fr": "Or volcanique", "de": "Vulkangold", "it": "Oro vulcanico", "nl": "Vulkanisch goud", "zh": "火山金", "zht": "火山金", "bg": "Вулканично злато", "pl": "Wulkaniczne złoto", "ro": "Aur vulcanic"},
     "modoJerome": {"es": "Jérôme le guía", "en": "Jérôme guides you", "fr": "Jérôme vous guide", "de": "Jérôme führt Sie", "it": "Jérôme La guida", "nl": "Jérôme gidst u", "zh": "热罗姆带您游", "zht": "熱羅姆帶您遊", "bg": "Жером Ви води", "pl": "Jérôme prowadzi", "ro": "Jérôme vă ghidează"},
     "modoAventuraTxt": {"es": "Colorido, con retos y con Jérôme de excursión.", "en": "Colourful, with challenges and Jérôme out exploring.", "fr": "Coloré, avec des défis et Jérôme en balade.", "de": "Farbenfroh, mit Herausforderungen und Jérôme auf Tour.", "it": "Colorato, con sfide e Jérôme in gita.", "nl": "Kleurrijk, met uitdagingen en Jérôme op pad.", "zh": "色彩鲜明，有挑战，热罗姆陪您出游。", "zht": "色彩鮮明，有挑戰，熱羅姆陪您出遊。", "bg": "Цветен, с предизвикателства и с Жером на излет.", "pl": "Kolorowy, z wyzwaniami i z Jérôme’em na wycieczce.", "ro": "Colorat, cu provocări și cu Jérôme în excursie."},
     "modoOroTxt": {"es": "Fotos grandes y calma. El más parecido al de siempre.", "en": "Large photos and calm. The closest to the usual look.", "fr": "Grandes photos et sérénité. Le plus proche du style habituel.", "de": "Große Fotos und Ruhe. Dem gewohnten Stil am ähnlichsten.", "it": "Foto grandi e calma. Il più simile a quello di sempre.", "nl": "Grote foto’s en rust. Lijkt het meest op de vertrouwde stijl.", "zh": "大图、沉静，最接近原来的样子。", "zht": "大圖、沉靜，最接近原來的樣子。", "bg": "Големи снимки и спокойствие. Най-близо до досегашния.", "pl": "Duże zdjęcia i spokój. Najbardziej podobny do dotychczasowego.", "ro": "Fotografii mari și calm. Cel mai apropiat de cel de până acum."},
     "modoJeromeTxt": {"es": "Claro y sencillo. Se lee mejor a pleno sol.", "en": "Light and simple. Easier to read in full sun.", "fr": "Clair et simple. Plus lisible en plein soleil.", "de": "Hell und einfach. Bei voller Sonne besser lesbar.", "it": "Chiaro e semplice. Si legge meglio in pieno sole.", "nl": "Licht en eenvoudig. Beter leesbaar in de volle zon.", "zh": "明亮简洁，阳光下更易阅读。", "zht": "明亮簡潔，陽光下更易閱讀。", "bg": "Светъл и прост. Чете се по-лесно на силно слънце.", "pl": "Jasny i prosty. Łatwiej czytać w pełnym słońcu.", "ro": "Deschis și simplu. Se citește mai ușor în plin soare."},
     "modoElija": {"es": "Elija su estilo", "en": "Choose your style", "fr": "Choisissez votre style", "de": "Wählen Sie Ihren Stil", "it": "Scelga il Suo stile", "nl": "Kies uw stijl", "zh": "选择您的风格", "zht": "選擇您的風格", "bg": "Изберете своя стил", "pl": "Wybór stylu", "ro": "Alegeți-vă stilul"},
+    "modoQueAncha": {"es": "Aquí cambian los colores y la letra. En el móvil, también las pantallas.", "en": "Here the colours and lettering change. On your phone, the screens do too.", "fr": "Ici, les couleurs et la police changent. Sur le mobile, les écrans aussi.", "de": "Hier ändern sich Farben und Schrift, auf dem Handy auch die Ansichten.", "it": "Qui cambiano i colori e i caratteri. Sul telefono, anche le schermate.", "nl": "Hier veranderen de kleuren en de letters. Op uw telefoon ook de schermen.", "zh": "此处更换的是颜色和字体；在手机上，页面布局也会改变。", "zht": "此處更換的是顏色和字型；在手機上，頁面版面也會改變。", "bg": "Тук се променят цветовете и шрифтът. На телефона – и екраните.", "pl": "Tutaj zmieniają się kolory i krój pisma. W telefonie także ekrany.", "ro": "Aici se schimbă culorile și literele. Pe telefon, și ecranele."},
     "modoElijaTxt": {"es": "Toque uno y mire cómo queda. Su ruta, sus favoritos y su búsqueda no cambian.", "en": "Tap one to see how it looks. Your route, favourites and search stay the same.", "fr": "Touchez-en un pour voir le résultat. Votre itinéraire, vos favoris et votre recherche ne changent pas.", "de": "Tippen Sie auf einen Stil, um ihn anzusehen. Route, Favoriten und Suche bleiben gleich.", "it": "Ne tocchi uno per vedere come sta. Il percorso, i preferiti e la ricerca non cambiano.", "nl": "Tik er een aan om te zien hoe het staat. Uw route, favorieten en zoekopdracht blijven gelijk.", "zh": "点按即可预览。您的路线、收藏和搜索都不会改变。", "zht": "點按即可預覽。您的路線、收藏和搜尋都不會改變。", "bg": "Докоснете един, за да видите как изглежда. Маршрутът, любимите и търсенето не се променят.", "pl": "Wystarczy dotknąć, żeby zobaczyć efekt. Trasa, ulubione i wyszukiwanie się nie zmienią.", "ro": "Atingeți unul ca să vedeți cum arată. Traseul, favoritele și căutarea nu se schimbă."},
-    "modoUsar": {"es": "Usar este estilo", "en": "Use this style", "fr": "Utiliser ce style", "de": "Diesen Stil verwenden", "it": "Usa questo stile", "nl": "Deze stijl gebruiken", "zh": "使用此风格", "zht": "使用此風格", "bg": "Използвайте този стил", "pl": "Użyj tego stylu", "ro": "Folosiți acest stil"},
+    "modoPropTxt": {"es": "Tenerife Go estrena tres estilos. Toque uno para verlo; puede cambiarlo cuando quiera.", "en": "Tenerife Go has three new styles. Tap one to see it; you can change it whenever you like.", "fr": "Tenerife Go a trois nouveaux styles. Touchez-en un pour le voir ; vous pourrez en changer quand vous voudrez.", "de": "Tenerife Go hat drei neue Stile. Tippen Sie auf einen, um ihn anzusehen; Sie können ihn jederzeit ändern.", "it": "Tenerife Go ha tre nuovi stili. Ne tocchi uno per vederlo; può cambiarlo quando vuole.", "nl": "Tenerife Go heeft drie nieuwe stijlen. Tik er een aan om hem te bekijken; u kunt altijd wisselen.", "zh": "Tenerife Go 推出三种新风格。点按即可预览，随时可以更换。", "zht": "Tenerife Go 推出三種新風格。點按即可預覽，隨時可以更換。", "bg": "Tenerife Go има три нови стила. Докоснете един, за да го видите; можете да го смените по всяко време.", "pl": "Tenerife Go ma trzy nowe style. Po dotknięciu widać podgląd; styl można zmienić w każdej chwili.", "ro": "Tenerife Go are trei stiluri noi. Atingeți unul ca să îl vedeți; îl puteți schimba oricând."},
+    "modoUsar": {"es": "Usar este estilo", "en": "Use this style", "fr": "Utiliser ce style", "de": "Diesen Stil verwenden", "it": "Usare questo stile", "nl": "Deze stijl gebruiken", "zh": "使用此风格", "zht": "使用此風格", "bg": "Използвайте този стил", "pl": "Użyj tego stylu", "ro": "Folosiți acest stil"},
     "modoVistaPrevia": {"es": "Vista previa", "en": "Preview", "fr": "Aperçu", "de": "Vorschau", "it": "Anteprima", "nl": "Voorbeeld", "zh": "预览", "zht": "預覽", "bg": "Преглед", "pl": "Podgląd", "ro": "Previzualizare"},
     "modoEnUso": {"es": "En uso", "en": "In use", "fr": "Utilisé", "de": "Aktiv", "it": "In uso", "nl": "In gebruik", "zh": "使用中", "zht": "使用中", "bg": "Използва се", "pl": "W użyciu", "ro": "În uz"},
     "modoAplicado": {"es": "Estilo aplicado: {m}", "en": "Style applied: {m}", "fr": "Style appliqué : {m}", "de": "Stil übernommen: {m}", "it": "Stile applicato: {m}", "nl": "Stijl toegepast: {m}", "zh": "已应用风格：{m}", "zht": "已套用風格：{m}", "bg": "Приложен стил: {m}", "pl": "Zastosowano styl: {m}", "ro": "Stil aplicat: {m}"},
@@ -99,7 +101,7 @@
     "modoCumbre": {"es": "Montaña", "en": "Mountains", "fr": "Montagne", "de": "Berge", "it": "Montagna", "nl": "Bergen", "zh": "山地", "zht": "山地", "bg": "Планина", "pl": "Góry", "ro": "Munte"},
     "modoPueblos": {"es": "Pueblos", "en": "Towns", "fr": "Villages", "de": "Orte", "it": "Paesi", "nl": "Dorpen", "zh": "城镇", "zht": "城鎮", "bg": "Градчета", "pl": "Miasteczka", "ro": "Localități"},
     "modoParaDescubrir": {"es": "Para descubrir", "en": "Worth discovering", "fr": "À découvrir", "de": "Zum Entdecken", "it": "Da scoprire", "nl": "Om te ontdekken", "zh": "值得探索", "zht": "值得探索", "bg": "За откриване", "pl": "Warto odkryć", "ro": "De descoperit"},
-    "modoVerTodo": {"es": "Ver todo", "en": "See all", "fr": "Tout voir", "de": "Alle ansehen", "it": "Vedi tutto", "nl": "Alles bekijken", "zh": "查看全部", "zht": "檢視全部", "bg": "Вижте всички", "pl": "Zobacz wszystko", "ro": "Vedeți tot"},
+    "modoVerTodo": {"es": "Ver todo", "en": "See all", "fr": "Tout voir", "de": "Alle ansehen", "it": "Vedere tutto", "nl": "Alles bekijken", "zh": "查看全部", "zht": "檢視全部", "bg": "Вижте всички", "pl": "Zobacz wszystko", "ro": "Vedeți tot"},
     "modoHola": {"es": "Hola, soy Jérôme.", "en": "Hello, I’m Jérôme.", "fr": "Bonjour, je suis Jérôme.", "de": "Hallo, ich bin Jérôme.", "it": "Ciao, sono Jérôme.", "nl": "Hallo, ik ben Jérôme.", "zh": "您好，我是热罗姆。", "zht": "您好，我是熱羅姆。", "bg": "Здравейте, аз съм Жером.", "pl": "Dzień dobry, jestem Jérôme.", "ro": "Bună ziua, sunt Jérôme."},
     "modoQueQuiere": {"es": "¿Qué quiere hacer hoy?", "en": "What would you like to do today?", "fr": "Que voulez-vous faire aujourd’hui ?", "de": "Was möchten Sie heute machen?", "it": "Che cosa vuole fare oggi?", "nl": "Wat wilt u vandaag doen?", "zh": "您今天想做什么？", "zht": "您今天想做什麼？", "bg": "Какво искате да правите днес?", "pl": "Co dziś w planach?", "ro": "Ce doriți să faceți astăzi?"},
     "modoGuia": {"es": "Su guía local", "en": "Your local guide", "fr": "Votre guide local", "de": "Ihr Guide vor Ort", "it": "La Sua guida locale", "nl": "Uw lokale gids", "zh": "您的本地向导", "zht": "您的在地嚮導", "bg": "Вашият местен водач", "pl": "Lokalny przewodnik", "ro": "Ghidul dumneavoastră local"},
@@ -141,7 +143,7 @@
     "modoFoto": {"es": "Foto: {a} · {l}", "en": "Photo: {a} · {l}", "fr": "Photo : {a} · {l}", "de": "Foto: {a} · {l}", "it": "Foto: {a} · {l}", "nl": "Foto: {a} · {l}", "zh": "照片：{a} · {l}", "zht": "照片：{a} · {l}", "bg": "Снимка: {a} · {l}", "pl": "Zdjęcie: {a} · {l}", "ro": "Foto: {a} · {l}"},
     "modoFotos": {"es": "Créditos de las fotos", "en": "Photo credits", "fr": "Crédits photo", "de": "Bildnachweise", "it": "Crediti delle foto", "nl": "Fotoverantwoording", "zh": "照片署名", "zht": "照片出處", "bg": "Автори на снимките", "pl": "Autorzy zdjęć", "ro": "Creditele fotografiilor"},
     "modoFotosRec": {"es": "Fotos de Wikimedia Commons, recortadas.", "en": "Photos from Wikimedia Commons, cropped.", "fr": "Photos de Wikimedia Commons, recadrées.", "de": "Fotos von Wikimedia Commons, zugeschnitten.", "it": "Foto di Wikimedia Commons, ritagliate.", "nl": "Foto’s van Wikimedia Commons, bijgesneden.", "zh": "照片来自维基共享资源，经过裁剪。", "zht": "照片來自維基共享資源，經過裁切。", "bg": "Снимки от Wikimedia Commons, изрязани.", "pl": "Zdjęcia z Wikimedia Commons, przycięte.", "ro": "Fotografii de pe Wikimedia Commons, decupate."},
-    "modoAnadirDia": {"es": "Añadir a mi día", "en": "Add to my day", "fr": "Ajouter à ma journée", "de": "Zu meinem Tag hinzufügen", "it": "Aggiungi alla mia giornata", "nl": "Aan mijn dag toevoegen", "zh": "加入我的一天", "zht": "加入我的一天", "bg": "Добавете към моя ден", "pl": "Dodaj do mojego dnia", "ro": "Adăugați la ziua mea"},
+    "modoAnadirDia": {"es": "Añadir a mi día", "en": "Add to my day", "fr": "Ajouter à ma journée", "de": "Zu meinem Tag hinzufügen", "it": "Aggiungere alla mia giornata", "nl": "Aan mijn dag toevoegen", "zh": "加入我的一天", "zht": "加入我的一天", "bg": "Добавете към моя ден", "pl": "Dodaj do mojego dnia", "ro": "Adăugați la ziua mea"},
     "modoEnDia": {"es": "En mi día", "en": "In my day", "fr": "Dans ma journée", "de": "In meinem Tag", "it": "Nella mia giornata", "nl": "In mijn dag", "zh": "已加入我的一天", "zht": "已加入我的一天", "bg": "В моя ден", "pl": "W moim dniu", "ro": "În ziua mea"},
     "modoSos": {"es": "Emergencias", "en": "Emergencies", "fr": "Urgences", "de": "Notfall", "it": "Emergenze", "nl": "Noodgevallen", "zh": "紧急求助", "zht": "緊急求助", "bg": "Спешни случаи", "pl": "Nagłe wypadki", "ro": "Urgențe"}
   };
@@ -205,7 +207,11 @@
   function idioma() { try { return MODOS_LOCALE[currentLang] ? currentLang : 'es'; } catch (e) { return 'es'; } }
   function T(k, v) {
     var r = MODOS_UI[k], s = r ? (r[idioma()] || r.es) : (typeof tx === 'function' ? tx(k, v) : '');
-    if (r && v) Object.keys(v).forEach(function (x) { s = s.split('{' + x + '}').join(String(v[x])); });
+    /* como tx(): la forma del plural si hay {n}, y el articulo de la una («a la 01:10») */
+    if (r && v && v.n !== undefined && s.indexOf('|') >= 0) { var fs = s.split('|'); s = fs[pluralIdx(Number(v.n), fs.length)]; }
+    if (r && v) Object.keys(v).forEach(function (x) { if (typeof v[x] === 'string' && /^0?1:\d\d/.test(v[x])) s = txLaUna(s, '{' + x + '}'); s = s.split('{' + x + '}').join(String(v[x])); });
+    /* una abreviatura al final de la frase no lleva dos puntos: «15-30 Min.», y no «Min..» */
+    if (r && v) s = s.replace(/([^.…])\.\.(?!\.)/g, '$1.');
     return s || '';
   }
   function $(id) { return D.getElementById(id); }
@@ -255,6 +261,7 @@
     if (tc) { if (S.colorBarra == null) S.colorBarra = tc.getAttribute('content'); tc.setAttribute('content', S.vista === 'inicio' ? MODOS[m].barra : MODOS[m].fondo); }
     pintarInicio();
     marcarBienvenida();
+    avisarTrozos('modo');
   }
   /* aplica un modo y lo guarda. Devuelve si se ha podido guardar */
   function aplicar(m, sinAviso) {
@@ -432,12 +439,15 @@
   /* ── EL INICIO DE CADA MODO ── */
   function logo() { var i = D.querySelector('.topbar-brand img'); return h('img', { cls: 'mo-logo', src: i ? i.src : 'icon-192.png', alt: '', width: 42, height: 42 }); }
   function cabecera() {
-    return h('header', { cls: 'mo-cab' }, [
-      logo(), h('span', { cls: 'mo-marca', txt: 'Tenerife Go', 'data-sin-traducir': 'marca' }),
+    return h('header', { cls: 'mo-cab' }, [logo(), h('span', { cls: 'mo-marca', txt: 'Tenerife Go', 'data-sin-traducir': 'marca' })].concat(pildoras()));
+  }
+  /* el modo, el idioma y el SOS: los mismos, y en el mismo sitio, en el Inicio y en las paginas de modos-dia.js */
+  function pildoras() {
+    return [
       bt({ cls: 'mo-pil mo-modo', 'aria-label': T('modoElija'), toque: elegir }, [h('span', { cls: 'mo-tres', 'aria-hidden': 'true' }, [h('i'), h('i'), h('i')]), h('span', { txt: T('modoBoton') })]),
       bt({ cls: 'mo-pil mo-idi', 'aria-label': T('ariaCambiarIdioma'), toque: abre('idioma'), txt: idioma() === 'zht' ? '繁' : idioma() === 'zh' ? '中' : idioma().toUpperCase(), 'data-sin-traducir': 'codigo del idioma' }),
       bt({ cls: 'mo-pil mo-sos', 'aria-label': T('modoSos'), toque: abre('sos'), txt: 'SOS', 'data-sin-traducir': 'sigla internacional' })
-    ]);
+    ];
   }
   /* si la marca no cabe entera entre el logo y los botones, se queda el logo: la misma regla que la barra de siempre */
   function ajustarMarca() {
@@ -505,7 +515,8 @@
     ]));
     c.appendChild(franja());
     c.appendChild(h('div', { cls: 'mo-cabez' }, [h('h2', { txt: T('modoParaDescubrir') }), bt({ cls: 'mo-lnk', toque: abre('categorias'), txt: T('modoVerTodo') })]));
-    c.appendChild(h('div', { cls: 'mo-fotos' }, ['teresitas', 'ciudad-laguna', 'roques-garcia', 'el-medano'].map(foto)));
+    /* lo que se propone mira si el lugar esta abierto, tambien aqui (lugarSugerible, la regla de toda la app); el Teide, de reserva (nota 155) */
+    c.appendChild(h('div', { cls: 'mo-fotos' }, ['teresitas', 'ciudad-laguna', 'roques-garcia', 'el-medano', 'teide'].filter(function (id) { return lugarSugerible(lugar(id)); }).slice(0, 4).map(foto)));
     c.appendChild(h('div', { cls: 'mo-lis' }, [fila('route', 'modoPrepararDia', T('modoPrepararDiaTxt'), abre('organiza')), fila('dumbbell', 'modoEntrenarJ', T('modoEntrenarTxt'), abre('cuerpo'))]));
     c.appendChild(bt({ cls: 'mo-cred', toque: creditos, txt: T('modoFoto', { a: FOTOS.teide.a, l: FOTOS.teide.l }) }));
   }
@@ -555,12 +566,12 @@
   function ventana(c, cerrar) {
     S.ventana = { c: c, cerrar: cerrar, foco: D.activeElement };
     c.addEventListener('keydown', function (e) { if (e.key === 'Escape') { e.stopPropagation(); cerrar(); } });
-    D.body.appendChild(c); c.classList.add('ab');
+    D.body.appendChild(c); c.classList.add('ab'); ordenar();
   }
   function quitarVentana(c) {
     var v = S.ventana; if (c.parentNode) c.parentNode.removeChild(c);
     if (!v || v.c !== c) return;
-    S.ventana = null; try { if (v.foco && v.foco.isConnected) v.foco.focus({ preventScroll: true }); } catch (e) {}
+    S.ventana = null; ordenar(); try { if (v.foco && v.foco.isConnected) v.foco.focus({ preventScroll: true }); } catch (e) {}
   }
   function entrarEn(b) { try { b.focus({ preventScroll: true }); } catch (e) {} }
   function creditos() {
@@ -714,7 +725,7 @@
   function rutasAbierto() { return clase('route-panel', 'open'); }
   function pintarBarra() {
     if (!S.modo || !movil()) return;
-    var on = rutasAbierto() ? 'v19-nav-routes' : { inicio: 'v19-nav-home', mapa: 'mo-nav-mapa', favoritos: 'v19-nav-fav', mas: 'mo-nav-mas' }[S.vista];
+    var on = (S.seccion && S.seccion()) || (rutasAbierto() ? 'v19-nav-routes' : { inicio: 'v19-nav-home', mapa: 'mo-nav-mapa', favoritos: 'v19-nav-fav', mas: 'mo-nav-mas' }[S.vista]);
     D.querySelectorAll('.v19-nav-item').forEach(function (e) { var si = e.id === on; e.classList.toggle('active', si); if (si) e.setAttribute('aria-current', 'page'); else e.removeAttribute('aria-current'); });
   }
   function botonBarra(id, icono, k) {
@@ -744,7 +755,10 @@
       if (a) {
         var ya = S.vista === a && !rutasAbierto() && !hayPanel(); cerrarPaneles(); ir(a);
         if (ya) { var c = $('mo-' + a); if (c) c.scrollTo({ top: 0, behavior: quieto() ? 'auto' : 'smooth' }); }
-      } else if (!rutasAbierto()) { cerrarPaneles(); openRoutePanel(); }
+      } else {
+        if (!rutasAbierto() || clase('bus-panel', 'open')) { cerrarPaneles(); openRoutePanel(); }
+        if (window.TG_MODOS.dia) window.TG_MODOS.dia.casa();   // la primera pagina de «Mi día»: su ruta, o por donde empezar
+      }
       pintarBarra();
     }, true);
   }
@@ -764,7 +778,7 @@
   /* algo ha movido el mapa mientras no se veia: a el, ahora o al cerrarse lo que lo tapa */
   var relojMapa = null;
   function tocado() {
-    if (!S.listo || !S.modo || !movil() || S.vista === 'mapa' || bienvenidaAbierta()) return;
+    if (S.callado || !S.listo || !S.modo || !movil() || S.vista === 'mapa' || bienvenidaAbierta()) return;
     S.pendiente = true;
     if (relojMapa) return;
     relojMapa = setInterval(function () {
@@ -781,8 +795,14 @@
     /* el filtro se cambia tambien desde la hoja, el dado o el asistente: los botones de arriba dicen siempre el que hay */
     var cb = $('category-btn'); if (cb) new MutationObserver(function () { if (S.modo && movil()) pintarChips(); }).observe(cb, { attributes: true, attributeFilter: ['class'] });
     /* elegir un punto en el mapa para una ruta: el panel se encoge y hace falta ver el mapa */
-    var rp = $('route-panel');
-    if (rp) new MutationObserver(function () { if (S.modo && movil()) { if (rp.classList.contains('picking-mode') && S.vista !== 'mapa') ir('mapa'); pintarBarra(); } }).observe(rp, { attributes: true, attributeFilter: ['class'] });
+    var rp = $('route-panel'), venia = null;
+    if (rp) new MutationObserver(function () {
+      if (!S.modo || !movil()) return; var elige = rp.classList.contains('picking-mode'), v = venia;
+      if (elige && S.vista !== 'mapa') { venia = S.vista; ir('mapa'); }
+      /* elegido el punto (o dejado), debajo del panel se vuelve a lo de antes: al cerrarlo se sale a donde se estaba */
+      else if (!elige && v) { venia = null; if (S.vista === 'mapa' && (rutasAbierto() || clase('bus-panel', 'open'))) ir(v); }
+      pintarBarra();
+    }).observe(rp, { attributes: true, attributeFilter: ['class'] });
   }
   function ordenar() { try { window.TG_ATRAS.ordenar(); } catch (e) {} }
   function registrarAtras() {
@@ -790,32 +810,42 @@
     var si = function (v) { return function () { return !!(S.listo && S.modo && movil() && S.vista === v && !bienvenidaAbierta()); }; }, casa = function () { ir('inicio'); };
     window.TG_ATRAS.registrar([
       ['modo-mapa', null, si('mapa'), casa], ['modo-mas', null, si('mas'), casa], ['modo-favoritos', null, si('favoritos'), casa],
-      ['modo-ficha', null, function () { return H.classList.contains('mo-hay-ficha') && S.vista === 'mapa'; }, function () { map.closePopup(); }],
-      ['modo-elegir', null, function () { return !!S.ventana; }, function () { S.ventana.cerrar(); }]
+      ['modo-ficha', null, function () { return H.classList.contains('mo-hay-ficha') && S.vista === 'mapa'; }, function () { map.closePopup(); }]
     ]);
+    window.TG_ATRAS.registrar([['modo-elegir', null, function () { return !!S.ventana; }, function () { S.ventana.cerrar(); }]], true);
   }
 
-  /* ── EL SELECTOR ── tocar uno lo pone al momento (previa); «Cancelar» devuelve el de antes; «Usar este estilo» lo guarda */
-  function elegir() {
-    if (S.elegir) return;
+  /* ── EL SELECTOR ── tocar uno lo pone al momento (previa); «Cancelar» devuelve el de antes; «Usar este estilo» lo guarda.
+     propuesta: a quien ya usaba la app cuando se enciendan los modos, una vez, al entrar (Jerome, el 25 de diciembre de 2026:
+     «propone que eligen es mejor»). No hay uno «en uso», y si la cierra sin elegir, se le vuelve a preguntar la proxima vez */
+  /* en pantalla grande no esta el Inicio de cada modo (la V9 no lo dibuja): cambian el color y la letra, y eso se enseña */
+  function muestra(m) { return h('i', { cls: 'mo-mues', 'data-m': m, 'aria-hidden': 'true' }, [h('b', { txt: 'Aa', 'data-sin-traducir': 'muestra de la letra' }), h('u')]); }
+  /* …ni tampoco su barra con el boton «Modo»: va en la de siempre, al lado del idioma */
+  function botonAncho() {
+    var l = $('lang-selector'), b = $('mo-modo-ancho'); if (!l) return;
+    if (!b) { b = bt({ id: 'mo-modo-ancho', cls: 'icon-btn', toque: function () { elegir(); } }, h('span', { cls: 'mo-tres', 'aria-hidden': 'true' }, [h('i'), h('i'), h('i')])); l.parentNode.insertBefore(b, l); }
+    b.title = T('modoElija'); b.setAttribute('aria-label', T('modoElija'));
+  }
+  function elegir(propuesta) {
+    if (S.elegir) return; propuesta = propuesta === true;
     var de = S.puesto || S.modo, c = h('div', { cls: 'mo-elegir', id: 'mo-elegir', role: 'dialog', 'aria-modal': 'true', 'aria-labelledby': 'mo-elegir-t' });
     var que = h('p', { cls: 'mo-que', 'aria-live': 'polite' }), ops = h('div', { cls: 'mo-tres-c', role: 'radiogroup', 'aria-labelledby': 'mo-elegir-t' });
     function pinta() {
-      Array.prototype.forEach.call(ops.children, function (b) { var m = b.getAttribute('data-m'), si = m === S.modo; b.setAttribute('aria-checked', String(si)); b.querySelector('small').textContent = m === de ? T('modoEnUso') : si ? T('modoVistaPrevia') : ''; });
-      que.textContent = T(MODOS[S.modo].q);
+      Array.prototype.forEach.call(ops.children, function (b) { var m = b.getAttribute('data-m'), si = m === S.modo; b.setAttribute('aria-checked', String(si)); b.querySelector('small').textContent = m === de && !propuesta ? T('modoEnUso') : si ? T('modoVistaPrevia') : ''; });
+      que.textContent = T(movil() ? MODOS[S.modo].q : 'modoQueAncha');
     }
     function fuera() { S.elegir = null; quitarVentana(c); }
     function cancelar() { if (S.modo !== de) { vestir(de); repintarCapas(); } fuera(); }
     ORDEN.forEach(function (m) {
-      ops.appendChild(bt({ cls: 'mo-op', role: 'radio', 'data-m': m, toque: function () { if (S.modo !== m) { vestir(m); repintarCapas(); } pinta(); } }, [h('img', { src: DIR + 'vista-' + m + '.webp', alt: '', width: 220, height: 262 }), h('span', { txt: T(MODOS[m].n) }), h('small')]));
+      ops.appendChild(bt({ cls: 'mo-op', role: 'radio', 'data-m': m, toque: function () { if (S.modo !== m) { vestir(m); repintarCapas(); } pinta(); } }, [movil() ? h('img', { src: DIR + 'vista-' + m + '.webp', alt: '', width: 220, height: 262 }) : muestra(m), h('span', { txt: T(MODOS[m].n) }), h('small')]));
     });
-    c.appendChild(h('h2', { id: 'mo-elegir-t', txt: T('modoElija') })); c.appendChild(h('p', { txt: T('modoElijaTxt') })); c.appendChild(ops); c.appendChild(que);
+    c.appendChild(h('h2', { id: 'mo-elegir-t', txt: T('modoElija') })); c.appendChild(h('p', { txt: T(propuesta ? 'modoPropTxt' : 'modoElijaTxt') })); c.appendChild(ops); c.appendChild(que);
     c.appendChild(h('div', { cls: 'mo-bts' }, [
-      bt({ cls: 'mo-no', txt: T('cuentaBorrarNo'), toque: cancelar }),
-      bt({ cls: 'mo-si', txt: T('modoUsar'), toque: function () { var m = S.modo; S.puesto = de; fuera(); aplicar(m, m === de); if (m === de) guardar(m); } })
+      propuesta ? null : bt({ cls: 'mo-no', txt: T('cuentaBorrarNo'), toque: cancelar }),
+      bt({ cls: 'mo-si', txt: T('modoUsar'), toque: function () { var m = S.modo; S.puesto = de; fuera(); aplicar(m, propuesta || m === de); if (m === de) guardar(m); } })
     ]));
     if (window.MODOS_PRUEBA) c.appendChild(bt({ cls: 'mo-clas', txt: T('modoClasico'), toque: function () { fuera(); quitar(); } }));
-    S.elegir = { cerrar: cancelar };
+    S.elegir = { propuesta: propuesta, cerrar: cancelar };
     ventana(c, cancelar); pinta(); encajarTodo(); entrarEn(ops.querySelector('[aria-checked="true"]'));
   }
   function repintarCapas() { if (S.vista === 'mas') pintarMas(); if (S.vista === 'favoritos') pintarFavoritos(); }
@@ -828,9 +858,12 @@
     '#cielo-btn': ['mas', 'cielo'], '#gas-top-btn': ['mas', 'gasolina'], '#bus-quick-btn': ['mas', 'guaguas'], '#v19-nav-routes': ['inicio'], '#v19-nav-fav': ['inicio'], '.tg-trophy-fab': ['mas', 'logros'],
     '#v19-nav-chat': ['mas', 'chat'], '#v19-nav-account': ['mas', 'perfil'], '#lang-btn': ['inicio', '.mo-idi'], '#v19-nav-sos': ['inicio', '.mo-cab .mo-sos'], '.pwa-fab.visible': ['mas', 'info'], tourFin: ['inicio']
   };
+  /* las tres pestañas de «Rutas» no estan en «Mi día» (modos-dia.js): Jérôme señala lo que hay en su sitio (nota 155) */
+  var VISITA_DIA = { '#tab-planner': '#mo-h-dia :is(.mo-ops, .mo-gri, .mo-tl)', '#tab-day': '#mo-h-dia :is(.mo-tres-f, .mo-tl)', '#tab-ab': '#tab-content-ab .route-stops' };
   function adaptarVisita(G) {
     try {
       G.tours.app.capitulos.forEach(function (c) { c.pasos.forEach(function (p) {
+        var pes = p.sel, dia = VISITA_DIA[pes]; if (dia) { var con = function () { return S.modo && movil() && H.classList.contains('mo-dia'); }; p.enModos = true; p.sel = function () { return D.querySelectorAll(con() ? dia : pes); }; if (pes === '#tab-day') p.clave = function () { return con() ? 'mdVisitaDia' : ''; }; return; }
         var v = VISITA[p.sel] || VISITA[p.k]; if (!v || p.enModos) return;
         var sel = p.sel, antes = p.antes, si = p.si;
         p.enModos = true;
@@ -859,7 +892,10 @@
   function marcarBienvenida() { var b = $('mo-bienv'); if (b) Array.prototype.forEach.call(b.children, function (x) { x.setAttribute('aria-checked', String(x.getAttribute('data-m') === S.modo)); }); encajar(b, 'button > span', ['mo-prieta', 'mo-parte']); }
   function pintarBienvenida() {
     var st = $('v19-welcome-start'); if (!st) return;
-    var b = $('mo-bienv'); if (!b) { b = h('div', { id: 'mo-bienv', role: 'radiogroup' }); st.parentNode.insertBefore(b, st); }
+    var b = $('mo-bienv');
+    /* a quien ya usaba la app se le propone al entrar, con su vista previa (elegir): aqui no se le pregunta otra vez */
+    if (window.MODOS_PROPONER && !leer()) { if (b) b.remove(); return; }
+    if (!b) { b = h('div', { id: 'mo-bienv', role: 'radiogroup' }); st.parentNode.insertBefore(b, st); }
     b.textContent = ''; b.setAttribute('aria-label', T('modoElija'));
     ORDEN.forEach(function (m) { b.appendChild(bt({ role: 'radio', 'data-m': m, style: '--c:' + MODOS[m].c, toque: function () { aplicar(m, true); } }, [h('i', { style: 'background:' + MODOS[m].c }), h('span', { txt: T(MODOS[m].n) })])); });
     marcarBienvenida();
@@ -867,7 +903,23 @@
 
   /* ── ARRANQUE ── */
   function ancho() { H.classList.toggle('mo-movil', movil()); textosBarra(); if (S.modo && movil()) { encajarTodo(); pintarBarra(); } }
-  function textos() { textosBarra(); pintarInicio(); pintarMapa(); pintarBienvenida(); repintarCapas(); if (S.elegir) { S.elegir.cerrar(); elegir(); } }
+  function textos() { textosBarra(); botonAncho(); pintarInicio(); pintarMapa(); pintarBienvenida(); repintarCapas(); if (S.elegir) { var pr = S.elegir.propuesta; S.elegir.cerrar(); elegir(pr); } avisarTrozos('idioma'); }
+
+  /* ── LOS OTROS TROZOS ── cada bloque de pantallas de la V9 va en su fichero y se pide cuando la app ya esta tranquila. Si uno
+     no llega (sin red la primera vez), sus paneles se ven como los de siempre con los colores del modo, y se vuelve a pedir
+     CARGA-PEREZOSA: modulos/modos-dia.js  (Mi dia, guaguas y de A a B; nota 155) */
+  var TROZOS = {}, oyentes = [];
+  function avisarTrozos(que) { oyentes.forEach(function (f) { try { f(que); } catch (e) { console.warn('[modos] ' + que, e); } }); }
+  function trozo(n) {
+    return TROZOS[n] = TROZOS[n] || new Promise(function (si, no) {
+      var l = h('link', { rel: 'stylesheet', href: './modulos/modos-' + n + '.css' }), s = h('script', { src: './modulos/modos-' + n + '.js' }), faltan = 2;
+      function uno() { if (!--faltan) si(); }
+      function mal() { TROZOS[n] = null; l.remove(); s.remove(); no(new Error('modos-' + n)); }
+      l.onload = s.onload = uno; l.onerror = s.onerror = mal;
+      D.head.appendChild(l); D.head.appendChild(s);
+    });
+  }
+  function pedirTrozos() { trozo('dia').catch(function () { setTimeout(pedirTrozos, 20000); }); }
   function quitar() {
     H.removeAttribute('data-modo'); H.removeAttribute('data-vista'); H.classList.remove('mo-movil', 'mo-hay-ficha'); S.modo = null; S.puesto = null;
     try { localStorage.removeItem(CLAVE); localStorage.removeItem('tenerife.modos'); } catch (e) {}
@@ -875,13 +927,17 @@
   }
   function iniciar() {
     var m = leer() || H.getAttribute('data-modo') || 'aventura';
+    /* a quien llega nuevo se le guarda desde el principio el que ve. Si no tocaba los botones de la bienvenida, la vez
+       siguiente entraba como quien ya usaba la app: en otro estilo y con la propuesta de elegir (nota 155) */
+    if (!leer() && !window.MODOS_PROPONER) guardar(m);
     ['mo-inicio', 'mo-mas', 'mo-favoritos'].forEach(function (id) { var c = h('main', { id: id, cls: 'mo-capa' }); D.body.appendChild(c); });
     S.puesto = m; ancho(); vestir(m); ir('inicio');
-    textosBarra(); escucharBarra(); pintarMapa(); montarFicha(); pintarBienvenida(); vigilarMapa(); registrarAtras(); vigilarVisita();
+    textosBarra(); botonAncho(); escucharBarra(); pintarMapa(); montarFicha(); pintarBienvenida(); vigilarMapa(); registrarAtras(); vigilarVisita();
     /* la isla entera en el tamaño nuevo del mapa; pero quien entra por un enlace ya puede tener su lugar abierto (en un movil
        lento, el globo sale antes de que llegue este fichero) */
     try { map.invalidateSize({ pan: false }); if (!porEnlace() && !globoAbierto()) map.fitBounds(islaBounds, { padding: [8, 8] }); } catch (e) {}
     S.listo = true;
+    if (window.requestIdleCallback) requestIdleCallback(pedirTrozos, { timeout: 1500 }); else setTimeout(pedirTrozos, 600);
     if (anchoMovil.addEventListener) anchoMovil.addEventListener('change', ancho);
     window.addEventListener('resize', encajarTodo);
     window.addEventListener('favorites:changed', function () { if (S.vista === 'favoritos') pintarFavoritos(); });
@@ -891,7 +947,8 @@
       if (bienvenidaAbierta()) return;
       moverJero(true); ordenar();
       /* quien entra por un enlace a un lugar o a una linea de guagua va a lo suyo, no al Inicio */
-      if (!S.dentro) { S.dentro = true; if (S.modo && movil() && S.vista === 'inicio' && (H.classList.contains('mo-hay-ficha') || porEnlace())) ir('mapa'); }
+      if (!S.dentro) { S.dentro = true; if (S.modo && movil() && S.vista === 'inicio' && (H.classList.contains('mo-hay-ficha') || porEnlace())) ir('mapa');
+        else if (window.MODOS_PROPONER && !leer()) setTimeout(function () { if (!leer() && !hayPanel()) elegir(true); }, 450); }
     }).observe(w, { attributes: true, attributeFilter: ['class', 'style'] });
     try { D.fonts.ready.then(encajarTodo); D.fonts.addEventListener('loadingdone', encajarTodo); } catch (e) {}
     /* un panel de siempre abierto: el SOS se queda arriba a la derecha, en su sitio de todas las pantallas */
@@ -904,6 +961,9 @@
 
   window.TG_MODOS = {
     version: VERSION, clave: CLAVE, modos: ORDEN.slice(), filas: MODOS_UI,
+    /* lo que usan los otros trozos (modulos/modos-dia.js) */
+    util: { S: S, ICO: ICO, UI: MODOS_UI, LOCALE: MODOS_LOCALE, FOTOS: FOTOS, DIR: DIR, h: h, bt: bt, ic: ic, T: T, idioma: idioma, movil: movil, quieto: quieto, lugar: lugar, abrirLugar: abrirLugar, ir: ir, abre: abre,
+      aviso: aviso, pildoras: pildoras, encajar: encajar, creditos: creditos, cerrarPaneles: cerrarPaneles, pintarBarra: pintarBarra, ordenar: ordenar, hora: hora, oir: function (f) { oyentes.push(f); } },
     modo: function () { return S.modo; }, puesto: function () { return S.puesto; }, vista: function () { return S.vista; },
     aplicar: aplicar, elegir: elegir, ir: ir, abrirLugar: abrirLugar, quitar: quitar, sol: sol,
     /* para tools/probar_modos.js */

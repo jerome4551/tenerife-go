@@ -62,6 +62,9 @@ html[data-modo="jerome"] {
   --m-so: 16 54 49; --m-ks: .42;
   --mo-tit: 'Manrope', 'DM Sans', system-ui, sans-serif;
 }
+/* en búlgaro, cada título con una sola letra: con la del modo, «Трамвай L1» salía mitad de una familia y mitad de otra (nota 155) */
+html[lang="bg"][data-modo="aventura"] { --mo-tit: 'Manrope', 'DM Sans', system-ui, sans-serif; }
+html[lang="bg"][data-modo="oro"] { --mo-tit: 'Cormorant Garamond', serif; --mo-peso: 700; }
 /* las guaguas van en azul y las rutas en verde: en los modos, cada panel lleva el acento del suyo */
 html[data-modo] .route-panel { --m-ok: var(--m-ac); --m-ok-t: var(--m-ac-t); }
 html[data-modo] .bus-panel, html[data-modo] .nearby-stops-panel { --m-in: var(--m-ac); --m-in-t: var(--m-ac-t); }
@@ -106,8 +109,8 @@ html.mo-movil[data-vista="inicio"] #mo-inicio, html.mo-movil[data-vista="mas"] #
 .mo-logo { width: 42px; height: 42px; border-radius: 50%; object-fit: cover; flex: none; }
 .mo-marca { flex: 1 1 auto; min-width: 0; font-family: var(--mo-tit); font-weight: var(--mo-peso); font-size: 1.06rem; letter-spacing: -.02em; white-space: nowrap; overflow: hidden; }
 .mo-cab.mo-justa .mo-marca { visibility: hidden; }
-.mo-capa .mo-pil { flex: none; display: flex; align-items: center; justify-content: center; gap: 6px; min-width: 44px; height: 44px; padding: 0 9px; border-radius: 15px; font-weight: 700; font-size: .84rem; background: rgb(var(--m-f1) / .86); border: 1px solid rgb(var(--m-velo) / .2); }
-.mo-capa .mo-pil.mo-sos { background: rgb(var(--mo-sos)); border-color: transparent; color: #fff; letter-spacing: .02em; }
+:is(.mo-capa, .mo-cab2) .mo-pil { flex: none; display: flex; align-items: center; justify-content: center; gap: 6px; min-width: 44px; height: 44px; padding: 0 9px; border-radius: 15px; font-weight: 700; font-size: .84rem; background: rgb(var(--m-f1) / .86); border: 1px solid rgb(var(--m-velo) / .2); }
+:is(.mo-capa, .mo-cab2) .mo-pil.mo-sos { background: rgb(var(--mo-sos)); border-color: transparent; color: #fff; letter-spacing: .02em; }
 .mo-tres { display: flex; } .mo-tres i { width: 11px; height: 11px; border-radius: 50%; margin-left: -4px; box-shadow: 0 0 0 1.5px rgb(var(--m-f1)); } .mo-tres i:first-child { margin-left: 0; }
 .mo-tres i:nth-child(1) { background: #D6FA6C; } .mo-tres i:nth-child(2) { background: #F4CD85; } .mo-tres i:nth-child(3) { background: #2FA08E; }
 
@@ -329,6 +332,15 @@ html[data-modo] .mo-elegir.ab { display: block; position: fixed; left: 0; right:
 .mo-elegir .mo-op { display: flex; flex-direction: column; border-radius: 18px; overflow: hidden; background: rgb(var(--m-f2) / .5); border: 2px solid rgb(var(--m-velo) / .18); text-align: center; }
 .mo-elegir .mo-op[aria-checked="true"] { border-color: rgb(var(--m-ac)); }
 .mo-op img { width: 100%; height: auto; aspect-ratio: 220 / 262; object-fit: cover; object-position: 50% 0; display: block; }
+/* en pantalla grande: la letra, el fondo y el boton de cada uno, y el boton «Modo» en la barra de siempre */
+.mo-mues { display: grid; place-content: center; justify-items: center; gap: 14px; aspect-ratio: 220 / 160; } .mo-mues u { width: 74px; height: 16px; border-radius: 99px; }
+.mo-mues[data-m="aventura"] { background: #0D1934; color: #fff; } .mo-mues[data-m="aventura"] b { font: 700 3.1rem/1 'Space Grotesk', 'DM Sans', sans-serif; } .mo-mues[data-m="aventura"] u { background: #D6FA6C; }
+.mo-mues[data-m="oro"] { background: #0B182A; color: #fff; } .mo-mues[data-m="oro"] b { font: 500 3.1rem/1 'Fraunces', serif; } .mo-mues[data-m="oro"] u { background: #F4CD85; }
+.mo-mues[data-m="jerome"] { background: #F5F8F1; color: #143B36; } .mo-mues[data-m="jerome"] b { font: 700 3.1rem/1 'Manrope', 'DM Sans', sans-serif; } .mo-mues[data-m="jerome"] u { background: #006257; }
+html[lang="bg"] .mo-mues[data-m="aventura"] b { font-family: 'Manrope', sans-serif; } html[lang="bg"] .mo-mues[data-m="oro"] b { font: 700 3.1rem/1 'Cormorant Garamond', serif; }
+/* …y dos textos de siempre: el pie de las banderas, y los tres enlaces legales, que van encima del mapa (claro en los tres modos) y a media tinta no se leian */
+html[data-modo] .popup-ban-src { opacity: .88; } html[data-modo] .pp-pie .pp-link { color: #17324A; text-shadow: 0 0 2px #fff, 0 0 3px #fff, 0 0 5px #fff; opacity: 1 !important; } html[data-modo] .pp-pie-web { opacity: 1; }
+#mo-modo-ancho { display: none; } html[data-modo]:not(.mo-movil) #mo-modo-ancho { display: flex; } #mo-modo-ancho .mo-tres i { box-shadow: 0 0 0 1.5px rgb(var(--m-f2)); }
 .mo-op span { padding: 8px 5px 3px; font-weight: 700; font-size: .84rem; line-height: 1.16; min-height: 41px; display: grid; place-items: center; } .mo-prieta .mo-op span { font-size: .74rem; letter-spacing: -.02em; padding-left: 2px; padding-right: 2px; } .mo-parte .mo-op span { overflow-wrap: anywhere; } .mo-op small { display: block; min-height: 20px; padding-bottom: 7px; font-size: .74rem; color: rgb(var(--m-ac-t)); font-weight: 700; }
 .mo-elegir .mo-que { min-height: 42px; margin: 12px 4px 0; font-size: .95rem; }
 .mo-bts { display: flex; gap: 10px; margin-top: 12px; }
@@ -365,7 +377,7 @@ html.mo-movil[data-modo] #offline-banner { box-sizing: border-box; padding: calc
 .mo-capa :focus-visible, .mo-elegir :focus-visible, .mo-ficha :focus-visible, .mo-mapa-arriba :focus-visible, .mo-mapa-lado :focus-visible { outline: 3px solid rgb(var(--m-ac-t)) !important; outline-offset: 2px; }
 @media (max-width: 359px) {
   html.mo-movil[data-modo="aventura"] .v19-bottom-nav { padding-left: 9px; padding-right: 9px; } html.mo-movil[data-modo] .v19-nav-item svg { padding-left: 11px; padding-right: 11px; }
-  .mo-cab { gap: 6px; padding-left: 10px; padding-right: 10px; } .mo-capa .mo-pil { padding: 0 9px; min-width: 44px; } .mo-jero { width: 138px; height: 160px; right: 6px; }
+  .mo-cab { gap: 6px; padding-left: 10px; padding-right: 10px; } :is(.mo-capa, .mo-cab2) .mo-pil { padding: 0 9px; min-width: 44px; } .mo-jero { width: 138px; height: 160px; right: 6px; }
   .mo-ci span.r { width: 48px; height: 48px; } .mo-rej, .mo-lis, .mo-gr, .mo-favs { padding-left: 14px; padding-right: 14px; } .mo-tar { padding: 44px 12px 12px; } .mo-guia h2 { font-size: 1.08rem; }
 }
 @media (prefers-reduced-motion: reduce) {

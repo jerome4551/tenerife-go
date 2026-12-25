@@ -1516,6 +1516,8 @@
   }
 
   /* el titulo de un paso: su fila kT o, si la app ya tiene ese rotulo, la suya (sin el emoji de delante) */
+  /* el texto de un paso: el suyo o, con los modos puestos, el que diga su «clave» (modulos/modos.js, nota 155) */
+  function claveP(st) { return (typeof st.clave === 'function' && st.clave()) || st.k + 'P'; }
   function tituloDe(st) {
     var s = T(st.t || st.k + 'T');
     return st.t ? s.replace(/^[^\p{L}\p{N}¡¿«„“「]+/u, '') : s;
@@ -1724,7 +1726,7 @@
 
   function textos(i, opc) {
     var st = M.pasos[i], S = M.pasos.length, cap = M.caps[st._cap], ultimo = i === S - 1;
-    var titulo = tituloDe(st), cuerpo = T(st.k + 'P'), chiste = st.chiste ? T(st.k + 'C') : '';
+    var titulo = tituloDe(st), cuerpo = T(claveP(st)), chiste = st.chiste ? T(st.k + 'C') : '';
     D.root.setAttribute('aria-label', titulo);
     D.ico.textContent = st.ico || '';
     D.cap.textContent = st.sinCap ? '' : nombreCap(cap);
@@ -1961,7 +1963,7 @@
     var st = M.pasos[M.i]; if (!st || !M.voz) return;
     var V = window.TG_VOZ, s = window.speechSynthesis, ses = M.vozSes, u, v = null;
     var zh = idioma() === 'zh' || idioma() === 'zht';
-    var texto = [tituloDe(st), T(st.k + 'P')].concat(st.chiste ? [T(st.k + 'C')] : []).map(function (x) {
+    var texto = [tituloDe(st), T(claveP(st))].concat(st.chiste ? [T(st.k + 'C')] : []).map(function (x) {
       x = String(x || '').replace(EMOJI, ' ').replace(/\s+/g, ' ').trim();
       return /[.!?…。！？]$/.test(x) ? x : x + (zh ? '。' : '.');
     }).join(zh ? '' : ' ');
