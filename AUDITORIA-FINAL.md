@@ -16001,6 +16001,31 @@ fuentes, entero: 377 controles, todos en verde (20:55).
 AEMET y el semáforo del INVOLCAN), con la misma huella de parche en los once, los controles que leen esos ficheros,
 los de los avisos, el SOS, la app y el cielo entero, en verde.
 
+## La 475 y las lanzaderas: «Hoy no sale», también pasado el horario (24 de diciembre)
+
+**De dónde sale.** La 475 (Circular Granadilla — Cruz de Tea) ya no está en el GTFS de TITSA y su página de titsa.com
+da un 404; no se ha encontrado ningún aviso de que la hayan quitado. Jérôme: «Déjala con «Hoy no sale» hasta que TITSA
+lo confirme».
+
+**Lo que fallaba.** La app lo decía solo en las fechas del fichero, hasta el 27 de diciembre. Desde el lunes 28, si
+TITSA no había cargado aún la semana, la volvía a ofrecer de lunes a viernes.
+
+**El arreglo.** El GTFS trae fechas a meses vista (el del 24 de diciembre, hasta el 22 de junio). El robot escribe en
+«sin_ruta» las líneas de la app que no salen en ninguna de ellas, y la app tampoco las ofrece pasado el horario del
+fichero. Hoy son cinco: la 475 y las cuatro lanzaderas de la universidad (605, 606, 608 y 611). Si TITSA las repone,
+el robot las quita de ahí en su vuelta siguiente y vuelven solas. Sin textos nuevos: «Hoy no sale» ya estaba en los
+once idiomas.
+
+**Los datos** (`datos/titsa-horarios.json`), hechos con la herramienta y con el mismo GTFS que tenía el robot: solo
+cambian la nota de cabecera y «sin_ruta».
+
+**Las pruebas.** Dos nuevas en `gtfs_horarios.py` (198 controles, en verde) y tres en la sección 22 de
+`probar_guaguas.js`: la 475, el 23 y el 28 de diciembre y el 12 de enero; los once idiomas; y que vuelve si TITSA la
+repone. Con tres averías a propósito, las tres en rojo.
+
+**La auditoría entera**, sobre `509e96b`, por tramos y en dos carriles, de las 21:37 del 24 a la 01:40 UTC del 25 de
+diciembre: los doce tramos y la app para las tiendas, en verde, sin ningún rojo.
+
 ## La política de privacidad · lo que decía y lo que la app hace
 
 Decía dos cosas que no eran ciertas, en los diez idiomas:
