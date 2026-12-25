@@ -16,7 +16,11 @@
  *   · ninguna playa recomendada pasa de su media hora: ni al abrir el panel horas
  *     despues con la red colgada, ni con el panel abierto;
  *   · ↻ pide tambien las playas, pero solo si hay un dato mas nuevo que pedir;
- *   · «El mar aquí», en el globo, lleva su advertencia tambien sin datos;
+ *   · abierto mientras la consulta del arranque sigue en camino, el panel sale entero;
+ *   · al volver con el movil desbloqueado, lo caducado se quita y se pide;
+ *   · la curva del dia marca la hora de la isla, tambien a las impares;
+ *   · «El mar aquí», en el globo, lleva su advertencia tambien sin datos, y cambia de
+ *     idioma aunque el mar salga de lo guardado;
  *   · todo, en los once idiomas, tambien al cambiar de idioma con el panel abierto.
  *
  *     node tools/probar_mar.js [puerto] [es,de]   (solo esos idiomas en la vuelta de los once)
@@ -52,8 +56,8 @@ function consulta(url) {
     const ctx = await nav.newContext({ viewport: { width: o.ancho, height: o.alto }, isMobile: true, hasTouch: true, serviceWorkers: 'block', timezoneId: o.zona });
     const pg = await ctx.newPage();
     pg.errores = []; pg.on('pageerror', e => pg.errores.push(e.message));
-    pg.om = { dato: o.dato, desfase: o.desfase, falla: Object.assign({}, o.falla) };
-    pg.pedido = []; pg.enVuelo = 0;
+    pg.om = { dato: o.dato, desfase: o.desfase, ola: o.ola, falla: Object.assign({}, o.falla) };
+    pg.pedido = []; pg.enVuelo = 0; pg.esperan = [];
     const cuerpo = (r, x) => r.fulfill({ status: 200, contentType: 'application/json', headers: { 'access-control-allow-origin': '*' }, body: JSON.stringify(x) });
     await pg.clock.install({ time: new Date(o.ahora) });
     await pg.route(u => !/^127\.0\.0\.1$/.test(u.hostname), r => r.abort());
@@ -62,11 +66,13 @@ function consulta(url) {
       pg.pedido.push(q);
       if (f === 'red') return r.abort('failed');
       if (f === 'colgada') return;                       // no contesta nunca
+      if (f === 'espera') { pg.esperan.push(() => { pg.om.falla[q] = null; return contesta(r); }); return; }   // hasta pg.suelta()
       if (typeof f === 'number') return r.fulfill({ status: f, contentType: 'application/json', headers: { 'access-control-allow-origin': '*' }, body: '{"error":true,"reason":"Daily API request limit exceeded. Please try again tomorrow."}' });
       const base = { utc_offset_seconds: pg.om.desfase, timezone: 'Atlantic/Canary' };
       const h = [...Array(24)].map((_, i) => pg.om.dato.slice(0, 11) + String(i).padStart(2, '0') + ':00');
-      const mar = Object.assign({}, base, { current: { time: pg.om.dato, interval: 900, wave_height: f === 'sin lectura' ? null : 0.5, wave_period: 7, swell_wave_height: 0.3, swell_wave_period: 8 } },
-        u.searchParams.get('hourly') === null || q === 'globo-mar' ? {} : { hourly: { time: h, wave_height: h.map(() => 0.5), wave_period: h.map(() => 7), swell_wave_height: h.map(() => 0.3), swell_wave_period: h.map(() => 8) } });
+      const ola = pg.om.ola || [0.5, 7];                // altura y periodo
+      const mar = Object.assign({}, base, { current: { time: pg.om.dato, interval: 900, wave_height: f === 'sin lectura' ? null : ola[0], wave_period: ola[1], swell_wave_height: 0.3, swell_wave_period: 8 } },
+        u.searchParams.get('hourly') === null || q === 'globo-mar' ? {} : { hourly: { time: h, wave_height: h.map(() => ola[0]), wave_period: h.map(() => ola[1]), swell_wave_height: h.map(() => 0.3), swell_wave_period: h.map(() => 8) } });
       const aire = Object.assign({}, base, { current_units: { wind_speed_10m: 'km/h' }, current: { time: pg.om.datoViento || pg.om.dato, interval: 900, wind_speed_10m: 12, wind_direction_10m: 45, uv_index: 1, temperature_2m: 20, weather_code: 1 } });
       const uno = u.hostname === 'marine-api.open-meteo.com' ? mar : aire;
       return cuerpo(r, n > 1 ? [...Array(n)].map(() => uno) : uno);
@@ -92,6 +98,9 @@ function consulta(url) {
       await pg.pasa(500);
     };
     pg.toca = async (id, ms) => { await pg.evaluate(i => document.getElementById(i).click(), id); await pg.pasa(ms === undefined ? 1500 : ms); };
+    pg.suelta = async () => { for (const f of pg.esperan.splice(0)) await f().catch(() => {}); await pg.llega(); await pg.pasa(300); };
+    /* el movil, bloqueado hasta esa hora: el reloj avanza y los temporizadores no corren; al desbloquearlo, la pagina se entera */
+    pg.desbloquea = async h => { await pg.clock.setSystemTime(new Date(h)); await pg.evaluate(() => document.dispatchEvent(new Event('visibilitychange'))); await pg.pasa(1500); };
     pg.cerrar = () => ctx.close();
     await pg.pasa(6000);                                 // el arranque: las playas (1,2 s) y las costas ligeras (4 s)
     return pg;
@@ -113,7 +122,8 @@ function consulta(url) {
       advertencia: ve(A) ? A.textContent.trim() : '', veces: P.textContent.split(UI_TX.marAdvertencia ? UI_TX.marAdvertencia[currentLang] : '¿?').length - 1,
       sinBajar: !!a && a.height > 0 && a.top >= q.top && a.bottom <= q.bottom + 0.5, pegada: H.nextElementSibling === A,
       letra: letra(A), letraHora: letra(P.querySelector('.bano-hoy-sub')), letraCostas: letra(P.querySelector('.mar-datos')),
-      costas: P.querySelectorAll('#mar-list .mar-row').length, horaCostas: t('.mar-datos'), mensaje: t('#mar-list .mar-msg')
+      costas: P.querySelectorAll('#mar-list .mar-row').length, horaCostas: t('.mar-datos'), mensaje: t('#mar-list .mar-msg'),
+      titulo: t('#mar-title'), alerta: document.getElementById('mar-btn').classList.contains('alerta')
     };
   });
   const ES = 'Previsión Open-Meteo, no es un aviso oficial. La bandera de la playa y el socorrista mandan siempre.';
@@ -146,6 +156,40 @@ function consulta(url) {
   pg = await abrir({ falla: { todo: 'red' } }); await pg.toca('mar-btn'); x = await leer(pg);
   caso('sin red y sin nada guardado: ninguna playa, y la advertencia', advertida(x) && x.playas === 0 && x.costas === 0 && x.mensaje === FALLO, x);
   await pg.cerrar();
+
+  console.log('=== abierto con la consulta del arranque todavia en camino ===');
+  pg = await abrir({ falla: { ligera: 'colgada', costas: 'espera' } }); await pg.toca('mar-btn'); x = await leer(pg);
+  caso('el panel sale entero: su titulo, «Consultando…» y la advertencia (salia sin titulo, sin costas y sin una palabra)', x.titulo === '🌊 El mar hoy' && /^Consultando/.test(x.mensaje) && advertida(x), x);
+  await pg.suelta(); x = await leer(pg);
+  caso('y al llegar, las siete costas', x.costas === 7 && !x.mensaje, x);
+  await pg.cerrar();
+  pg = await abrir({ falla: { ligera: 'espera' } }); await pg.toca('mar-btn'); await pg.suelta();
+  await pg.evaluate(() => document.querySelector('#mar-list .mar-row').click()); await pg.pasa(300);
+  caso('la del arranque llega despues: no pisa a la completa, que trae la curva de las 24 horas', await pg.evaluate(() => document.querySelectorAll('#mar-list .mar-bar').length) === 12);
+  await pg.cerrar();
+  pg = await abrir({ ola: [3, 9] }); caso('con el mar peligroso, el boton avisa al arrancar, sin abrir nada', (await leer(pg)).alerta === true);
+  pg.om.ola = [0.5, 7]; await pg.toca('mar-btn'); caso('y deja de avisar cuando el panel lo ve en calma', (await leer(pg)).alerta === false);
+  await pg.cerrar();
+
+  console.log('=== el movil bloqueado con el panel abierto ===');
+  pg = await abrir(); await pg.toca('mar-btn'); pg.om.dato = '2026-12-24T22:45'; pg.pedido.length = 0; await pg.desbloquea('2026-12-24T22:50:00Z'); x = await leer(pg);
+  caso('al desbloquearlo dos horas y media despues: las playas y las costas, pedidas y con su hora nueva', /22:45/.test(x.horaPlayas) && /22:45/.test(x.horaCostas) && pg.pedido.slice().sort().join() === 'costas,playas,viento', [x.horaPlayas, x.horaCostas, pg.pedido]);
+  pg.pedido.length = 0; await pg.desbloquea('2026-12-24T23:00:00Z');
+  caso('a los diez minutos: nada, que lo pintado todavia vale', pg.pedido.length === 0, pg.pedido);
+  pg.om.falla = { todo: 'red' }; await pg.desbloquea('2026-12-25T01:00:00Z'); x = await leer(pg);
+  caso('y sin red: ni las playas ni las costas de antes', x.playas === 0 && x.costas === 0 && x.mensaje === FALLO && advertida(x), x);
+  await pg.cerrar();
+  pg = await abrir(); pg.pedido.length = 0; await pg.desbloquea('2026-12-24T23:50:00Z');
+  caso('con el panel cerrado, al volver no se pide nada', pg.pedido.length === 0, pg.pedido);
+  await pg.cerrar();
+
+  console.log('=== la curva del dia ===');
+  for (const [ahora, zona, debe] of [['2026-12-24T12:20:00Z', 'Atlantic/Canary', '12'], ['2026-12-24T13:20:00Z', 'Atlantic/Canary', '12'], ['2026-12-24T12:20:00Z', 'Europe/Sofia', '12'], ['2026-12-24T12:20:00Z', 'America/New_York', '12']]) {
+    pg = await abrir({ ahora, zona, dato: ahora.slice(0, 14) + '15' }); await pg.toca('mar-btn'); await pg.evaluate(() => document.querySelector('#mar-list .mar-row').click()); await pg.pasa(300);
+    const m = await pg.evaluate(() => [...document.querySelectorAll('.mar-bar-h.now')].map(e => e.textContent).join());
+    caso(`a las ${ahora.slice(11, 16)} de la isla, con el telefono en la hora de ${zona}: marca la barra de las ${m || '(ninguna)'}`, m === debe, m);
+    await pg.cerrar();
+  }
 
   console.log('=== de cuando es cada dato ===');
   pg = await abrir(); await pg.toca('mar-btn'); x = await leer(pg);
@@ -241,6 +285,17 @@ function consulta(url) {
     caso('  sin errores de pagina', pg.errores.length === 0, pg.errores);
     await pg.cerrar();
   }
+  pg = await abrir({ ola: [1.1, 6] });
+  const suGlobo = async () => {
+    const id = await pg.evaluate(() => { const p = places.find(q => q.category === 'playa' && q.warn !== 'mar' && markerMap[q.id]); map.setView([p.lat, p.lng], 15, { animate: false }); return p.id; });
+    await pg.pasa(800); await pg.evaluate(i => markerMap[i].openPopup(), id); await pg.pasa(800);
+    await pg.evaluate(() => document.querySelector('.popup-sea-toggle').click()); await pg.pasa(800);
+    const r = await pg.evaluate(() => [...document.querySelectorAll('.popup-sea-details .popup-sea-k, .popup-sea-details .popup-sea-warn')].map(e => e.textContent).join(' | '));
+    await pg.evaluate(() => map.closePopup()); await pg.pasa(400); return r;
+  };
+  const gEs = await suGlobo(); pg.pedido.length = 0; await pg.evaluate(() => setLang('de')); await pg.pasa(800); const gDe = await suGlobo();
+  caso('al cambiar de idioma, el mismo globo sale en el nuevo, sin pedir otra vez el mar', /Olas/.test(gEs) && /Wellen/.test(gDe) && !/Olas|piscinas naturales|socorrista/i.test(gDe) && !pg.pedido.some(q => /globo/.test(q)), [gEs, gDe, pg.pedido]);
+  await pg.cerrar();
 
   await nav.close();
   console.log('\n' + (malos ? malos + ' de ' + total + ' fallan' : total + ' de ' + total));

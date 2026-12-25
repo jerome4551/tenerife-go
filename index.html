@@ -20483,7 +20483,8 @@ function seaLoadInto(det, place) {
   if (det.dataset.loaded === 'done' || det.dataset.loaded === 'pending') return;
   var aemet = seaLineasAemet(place);
   var c = SEA_CACHE[place.id];
-  if (c && (Date.now() - c.ts) < SEA_TTL) { det.innerHTML = aemet + c.html; det.dataset.loaded = 'done'; return; }
+  /* se guarda el mar, no lo escrito: con el HTML guardado, tras cambiar de idioma seguia media hora en el de antes (nota 153) */
+  if (c && (Date.now() - c.ts) < SEA_TTL) { det.innerHTML = aemet + seaBuildHtml(c.mar, c.aire, place); det.dataset.loaded = 'done'; return; }
   det.dataset.loaded = 'pending';
   det.innerHTML = aemet + '<div class="popup-sea-loading">' + escapeHtml(seaTx().loading) + '</div>' + seaAdvertencia(place);
   /* Se piden tambien swell_wave_height y swell_wave_period. Sin esas dos
@@ -20508,9 +20509,8 @@ function seaLoadInto(det, place) {
       det.innerHTML = aemet + '<div class="popup-sea-err">' + escapeHtml(seaTx().error) + '</div>' + seaAdvertencia(place);
       det.dataset.loaded = ''; return;
     }
-    var html = seaBuildHtml(res[0], res[1], place);
-    SEA_CACHE[place.id] = { ts: Date.now(), html: html };
-    det.innerHTML = aemet + html; det.dataset.loaded = 'done';
+    SEA_CACHE[place.id] = { ts: Date.now(), mar: res[0], aire: res[1] };
+    det.innerHTML = aemet + seaBuildHtml(res[0], res[1], place); det.dataset.loaded = 'done';
   }).catch(function () {
     det.innerHTML = aemet + '<div class="popup-sea-err">' + escapeHtml(seaTx().error) + '</div>' + seaAdvertencia(place);
     det.dataset.loaded = '';
@@ -33371,14 +33371,21 @@ function marCacheRead() {
 }
 /* Con el panel abierto, lo pintado se quedaba «ahora» para siempre: a la media hora se pide otra vez (nota 153).
    Cerrado, nada: al abrirlo, lo caducado ya no se lee. */
-var marReloj = null;
+var marReloj = null, marVence = 0;
 function marAlVencer(ts) {
+  marVence = ts + MAR_CACHE_TTL;
   clearTimeout(marReloj);
-  marReloj = setTimeout(function () {
-    var p = document.getElementById('mar-panel');
-    if (p && p.style.display === 'block') marFetch(false, false);
-  }, Math.max(0, ts + MAR_CACHE_TTL - Date.now()));
+  marReloj = setTimeout(marRenovar, Math.max(0, marVence - Date.now()));
 }
+function marRenovar() {
+  var p = document.getElementById('mar-panel');
+  if (p && p.style.display === 'block') marFetch(false, false);
+}
+/* Con el movil bloqueado, los temporizadores no corren: al volver cuatro horas despues con el panel abierto seguia lo
+   de entonces. Lo caducado se pide al volver. */
+document.addEventListener('visibilitychange', function () {
+  if (document.visibilityState === 'visible' && marVence && Date.now() >= marVence) marRenovar();
+});
 function marCacheWrite(d) {
   marAlVencer(Date.now());
   try { localStorage.setItem(MAR_CACHE_KEY, JSON.stringify({ ts: Date.now(), d: d })); } catch (e) {}
@@ -33424,8 +33431,10 @@ function marFetch(force, ligero) {
     var c = marCacheRead();
     if (c) { marData = c; marRender(); return; }
   }
-  marLoading = true;
-  if (!ligero) marRender();   // en modo ligero no se toca la interfaz
+  /* La ligera del arranque va por su cuenta: solo enciende el boton (nota 153). Compartia marLoading y marData con la
+     completa, y quien abria el 🌊 con ella todavia en camino -hasta 9 s con mala cobertura- veia el panel sin titulo,
+     sin costas y sin una palabra, y asi se quedaba. */
+  if (!ligero) { marLoading = true; marRender(); }
 
   var lats = MAR_COSTAS.map(function (z) { return z.lat; }).join(',');
   var lngs = MAR_COSTAS.map(function (z) { return z.lng; }).join(',');
@@ -33470,25 +33479,22 @@ function marFetch(force, ligero) {
         if (typeof d.waveH !== 'number') continue;
         out.push(d);
       }
+      if (ligero) { marUpdateBtn(out); return; }   // no trae las 24 h: ni se guarda ni se pinta
       /* Sin ninguna costa util NO es un mar en calma, pero tampoco es
          una caida de red: la peticion ha ido bien y el modelo no ha
          dado lectura. Se distingue para no decir "sin conexion" a
          quien tiene conexion de sobra. */
-      if (!out.length) {
-        marData = 'sindato';
-        marLoading = false;
-        if (ligero) marUpdateBtn(); else marRender();
-        return;
-      }
-      marData = out;
-      if (!ligero) marCacheWrite(out);  // la version ligera no trae las 24 h
       marLoading = false;
-      if (ligero) marUpdateBtn(); else marRender();
+      marData = out.length ? out : 'sindato';
+      if (out.length) marCacheWrite(out);
+      marRender();
     })
     .catch(function () {
       clearTimeout(timer);
+      if (ligero) return;
       marLoading = false;
-      if (!ligero) { marData = 'error'; marRender(); }
+      marData = 'error';
+      marRender();
     });
 }
 
@@ -33584,7 +33590,9 @@ function marDayStrip(d) {
   wrap.className = 'mar-strip';
   var maxH = 0.6;
   d.horas.forEach(function (h) { if (typeof h.waveH === 'number' && h.waveH > maxH) maxH = h.waveH; });
-  var nowH = new Date().getHours();
+  /* Las horas vienen en la de Canarias, asi que «ahora» es la de la isla y no la del telefono. Y hay una barra cada dos
+     horas: se marca la que esta en curso, que a las 13:20 no se marcaba ninguna (nota 153). */
+  var nowH = Math.floor(horaCanaria() / 120) * 2;
 
   d.horas.forEach(function (h, i) {
     if (i % 2 !== 0) return;                 // cada 2 h para que quepa
@@ -33675,12 +33683,10 @@ function marToggle() {
 
 // Si alguna costa esta en nivel peligroso, el boton lo avisa sin
 // necesidad de abrir el panel. Es informacion de seguridad: debe verse.
-function marUpdateBtn() {
-  var b = document.getElementById('mar-btn');
-  if (!b || !marData || marData === 'error' || marData === 'sindato') return;
-  var grave = false;
-  marData.forEach(function (d) { if (marNivel(d) === 'peligroso') grave = true; });
-  if (grave) b.classList.add('alerta'); else b.classList.remove('alerta');
+function marUpdateBtn(datos) {
+  var b = document.getElementById('mar-btn'), d = datos || marData;
+  if (!b || !Array.isArray(d) || !d.length) return;
+  b.classList.toggle('alerta', d.some(function (x) { return marNivel(x) === 'peligroso'; }));
 }
 
 function marInit() {
@@ -39495,10 +39501,15 @@ function banoCaducar(){
   if(holder){ holder.innerHTML=''; holder.style.display='none'; }
 }
 function banoAlVencer(){
+  clearTimeout(banoReloj);
   banoCaducar();
   const p=document.getElementById('mar-panel');
   if(p && p.style.display==='block') renderBanoHoy();
 }
+// con el movil bloqueado, el temporizador no corre: al volver, se mira
+document.addEventListener('visibilitychange', function(){
+  if(document.visibilityState==='visible' && banoVence && Date.now()>=banoVence) banoAlVencer();
+});
 
 // La cifra y su unidad, con conUnidad: «0,6 m» en es/fr/de/it/nl/pl, «0.6 m» en en, «0,6 м» en bg, «0.6米» en zh
 async function renderBanoHoy(nueva){
