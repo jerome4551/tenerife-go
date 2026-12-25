@@ -834,7 +834,12 @@
        your sides», el fallo corriente es abrirlos), y con las manos juntas tienden a abrirse (Contreras y otros, Strength and
        Conditioning Journal 34(5), 2012, p. 43). Hasta la nota 140 se abrían 38°, más que en la flexión normal; la nota 141 los
        cerró a 18° por elección mía, entre la de codos pegados (5°, que es otra ficha y sí lo dice) y la normal. */
-    var juntas = { a: [14.3, ALTO_MUN, 4] }, EN_DIAMANTE = apoyada([-Math.sin(35 * RAD), 0, Math.cos(35 * RAD)]);
+    /* (25-12-2026, nota 160) EL TRIÁNGULO, CERRADO. «Junte las manos en el suelo, de modo que pulgares e índices formen un triángulo»:
+       las muñecas, a 27,6 cm una de otra, y las manos, giradas 32,7° hacia dentro: así se tocan a la vez las yemas de los dos índices
+       y las de los dos pulgares (a 1,4 y 1,5 mm, medido en las bolas del dibujo, que son las de los contactos: bolasMano). Iban a 28,6
+       cm y 35°: los índices, a 2 mm, y los pulgares, a 1 cm (la nota 146 midió 4,5 cm entre índices en el esqueleto, sin el 12 % que
+       crece la mano dibujada ni el grueso del dedo) */
+    var G_DIAMANTE = 32.7, juntas = { a: [13.8, ALTO_MUN, 4] }, EN_DIAMANTE = apoyada([-Math.sin(G_DIAMANTE * RAD), 0, Math.cos(G_DIAMANTE * RAD)]);
     juntas.polo = (function () {
       var abierto = [1, 0.25, -0.5], cerrado = [0.6, 0.5, -1], meta = abreCodo(tabla(1.0, { b: MANOS_FLEXION })), a = 0, b = 1, x, i;
       for (i = 0; i < 24; i++) { x = (a + b) / 2; if (abreCodo(tabla(3.2, { b: { a: juntas.a, polo: mezcla(abierto, cerrado, x) }, m: EN_DIAMANTE })) > meta) a = x; else b = x; }

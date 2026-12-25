@@ -516,10 +516,10 @@
         vista: [[28, 12], [-38, 14]], isometrico: 'e', clavos: K3, clavosEn: { p0: T2 }, zoom: 0.9,
         material: [['pared', { x: -XW, z: 0, normal: [1, 0, 0], ancho: 150 }]],
         posturas: P, inicio: 'p0', encuadra: ['p0', 'e', 'eg'],
-        pasos: [{ sec: [['p0', 0.4, null, T2], ['n', 0.4, 'entra', T2], ['h0', 0.4, 'lineal', T2], ['h', 0.3, 'sale', T2], ['xm', 0.5, 'entra', KM], ['x', 0.6, 'sale', KM]], desde: 'p0' },
-                { sec: [['xe', 1.1, 'entra'], ['e', 1.2, 'sale']], desde: 'x' },
-                { sec: [['e', 0.5, null, K3], ['xe', 0.45, 'entra', K3], ['x', 0.45, 'sale', K3], ['xm', 0.35, 'entra', KM], ['h', 0.35, 'sale', KM], ['h0', 0.25, 'entra', T2], ['n', 0.25, 'lineal', T2], ['p0', 0.25, 'sale', T2]].concat(vuelta,
-                    [['ng', 0.25, 'entra', T2], ['h0g', 0.25, 'lineal', T2], ['hg', 0.25, 'sale', T2], ['xmg', 0.4, 'entra', KMg], ['xg', 0.45, 'sale', KMg], ['xeg', 0.7, 'entra', K3g], ['eg', 0.8, 'sale', K3g]]), desde: 'e', dura: 7.8 }]
+        pasos: [{ sec: [['p0', 0.4, null, T2], ['n', 0.5, 'suave', T2], ['h0', 0.45, 'suave', T2], ['h', 0.4, 'suave', K3], ['xm', 0.6, 'suave', KM], ['x', 0.6, 'suave', KM]], desde: 'p0' },
+                { sec: [['xe', 1.21, 'entra'], ['e', 1.09, 'sale']], desde: 'x' },
+                { sec: [['e', 0.5, null, K3], ['xe', 0.79, 'entra', K3], ['x', 1.01, 'sale', K3], ['xm', 0.55, 'suave', KM], ['h', 0.6, 'suave', KM], ['h0', 0.4, 'suave', T2], ['p0', 0.7, 'suave', T2]].concat(vuelta,
+                    [['ng', 0.5, 'suave', T2], ['h0g', 0.45, 'suave', T2], ['hg', 0.4, 'suave', K3g], ['xmg', 0.6, 'suave', KMg], ['xg', 0.6, 'suave', KMg], ['xeg', 0.94, 'entra', K3g], ['eg', 0.86, 'sale', K3g]]), desde: 'e', dura: 10.8 }]
       };
     })();
 

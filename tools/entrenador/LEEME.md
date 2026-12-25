@@ -1472,6 +1472,38 @@ que andan con `tramo` y `paseo`) y 1 en `7b`.
   (el límite de la cuenta es 8), y en los paseos con media vuelta las zapatillas llegan a tocarse (0,0 cm) al juntar los pies.
   No se han tocado.
 
+### Lo que salió en la nota 160 (25 de diciembre de 2026)
+
+**Seis arreglos de la cola de animación**, cada uno en su coreografía (el motor no cambia: solo una entrada de `FINO` que entra y
+otra que sale). Lo que enseñan, para las siguientes:
+
+- **Dónde cae un tirón.** `tirones.js` da el mayor de cada coreografía, no dónde. Con las cuentas de `herramientas/` de la nota
+  (`donde_tiron.js`: el instante, el tramo y el punto; `tramos.js`: lo que recorre cada punto en cada tramo y con qué velocidad
+  entra y sale de él) se ve de qué es. Casi siempre es una de estas tres cosas:
+  1. **Dos tramos que no casan.** «entra» acaba al doble de la velocidad media de su tramo y «sale» empieza al doble de la del suyo:
+     si lo que recorre un punto en cada uno no es proporcional a lo que duran, en el empalme cambia de velocidad de golpe. Se casa
+     con los tiempos (T1 : T2 como d1 : d2; con un «lineal» en medio, 2·d1 : d2 : 2·d3) o poniendo la postura de paso a mitad de
+     camino de verdad (la plancha con rotación: la mano hacía 53 cm en el primer tramo y 94 en el segundo).
+  2. **Una esquina.** Si en la postura de paso el punto cambia de rumbo (el pie que pasa por encima del otro, la mano que sube y
+     después empuja hacia la pared), casar las velocidades no basta: se tuerce a toda velocidad. O la postura de paso se pone en
+     el camino (el arco del brazo: `arco()` de la dirección del brazo en el tronco, que es como el motor lleva los huesos), o se
+     llega parado a ella («suave» y «suave»: dos gestos, cada uno en su tiempo). Lo segundo se ve como una pausa: vale donde una
+     persona también la haría (despegar el talón y, después, levantar el pie; subir las manos y, después, apoyarlas).
+  3. **Un miembro clavado que llega a su tope.** El hombro se aparta de la mano clavada más de lo que da el brazo: la mano resbala
+     y el codo llega a recto de golpe (`tt`). Se arregla en la postura, no en el tiempo (el giro de piernas tumbado: la columna se
+     inclina para que los hombros no se vayan con la pelvis).
+- **Clavar y soltar no sale gratis.** Una mano suelta va donde la lleva la postura con la vida puesta (respira, se mece), y clavada,
+  donde dice el clavo: al pasar de una cosa a otra en una postura quieta salta lo que las separe (en la plancha con rotación, 1 cm
+  la muñeca y 1,8 el codo en un cuadro). Por eso la mano que llega a una pared llega ya clavada (va en línea recta: el equilibrio a
+  una pierna), y por eso la plancha con rotación sigue con ese salto al soltar y al posar la mano: es del motor, y está en la cola.
+- **La mano clavada va en línea recta; la suelta, por arcos.** Para un brazo tendido que barre (la plancha con rotación), suelta.
+  Para llegar a algo fijo sin atravesarlo (la pared), clavada.
+- **Medir una sola coreografía**: `TG_SOLO=id node tools/entrenador/pruebas/tirones.js id` (sin `TG_SOLO` mide las 826 en sus
+  cuatro fases aunque se le dé un id). Y los tirones cambian con la fase: lo que no sale empezando en el cuadro 0 puede salir
+  empezando un cuarto de cuadro más tarde (`donde_tiron.js <repo> <id> <cuántos> <fase>`).
+- **La flexión diamante**: el triángulo se mide en las bolas de la mano dibujada (`bolasMano`, las de los contactos), que es un
+  12 % mayor que la del esqueleto y tiene grueso: `herramientas/triangulo.js`.
+
 ## El material (`50-material.js`)
 
 `barra` (con discos; `z: true`, la barra Z; `una: 'i'`, la lleva una mano por el centro; `almohadilla: true`, con un rulo de goma

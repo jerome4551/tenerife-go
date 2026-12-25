@@ -704,14 +704,19 @@
        rodillas en ángulo recto, juntas; las gira hacia la izquierda, bajándolas hacia el suelo, sin despegar la parte alta de la espalda ni
        los brazos; vuelve al centro y repite hacia la derecha. Como la rotación de rodillas del bloque 12, con los pies en el aire: la
        pelvis rueda sobre la cadera de ese lado (62°) y la columna gira lo mismo al revés (se busca): el pecho sigue mirando al techo y
-       los hombros, en el suelo; las piernas van con la pelvis, sin cambiar de forma */
+       los hombros, en el suelo; las piernas van con la pelvis, sin cambiar de forma.
+       (25-12-2026, nota 160) La pelvis, al rodar, se va 6 cm hacia ese lado, y el tronco entero se iba con ella: el hombro de ese lado
+       se arrimaba a su mano y el otro se le escapaba a la suya (a 54 cm, con un brazo de 51): esa mano resbalaba 3,4 cm y el codo
+       llegaba a recto de golpe (84 cm/s de tirón junto al tope, en cada giro). Ahora la columna se inclina de lado lo que hace falta
+       (12°) para que ningún hombro se aparte de su mano (de lado, menos de 1 cm; a lo largo del cuerpo, hasta 5, que al brazo no le
+       cambia el largo): las manos no resbalan y el codo no llega a recto. «Sin despegar la parte alta de la espalda ni los brazos» */
     COREO['giro-piernas-flexionadas-tumbado'] = (function () {
       var piernas = { p: { e: 90, z: -4, c: 90 }, t: { tob: 0 } };
       var a = sobre(SUPINO_SUELO, sobre(EN_CRUZ, piernas)), y0 = resolver(a).i.hom[1];
       var girado = function (f) {
         var rho = 62 * f, sr = Math.sin(rho * RAD), cr = Math.cos(rho * RAD);
         var G = function (tau) {
-          var Q = function (tw) { return sobre(EN_CRUZ, sobre(piernas, { pel: [6 * f, 11.5 - 0.9 * f + D.caderaX * sr, 20], base: baseEjes([0, -Math.sin(tau * RAD), -Math.cos(tau * RAD)], [sr, cr, 0]), col: [0, 0, tw], cab: [tau * 1.3, 0, 0] })); };
+          var Q = function (tw) { return sobre(EN_CRUZ, sobre(piernas, { pel: [6 * f, 11.5 - 0.9 * f + D.caderaX * sr, 20], base: baseEjes([0, -Math.sin(tau * RAD), -Math.cos(tau * RAD)], [sr, cr, 0]), col: [0, -12 * f, tw], cab: [tau * 1.3, 0, 0] })); };
           return Q(busca(function (tw) { return aplicar(resolver(Q(tw)).Bt, [0, 0, 1])[0]; }, 0, -89, 89));
         };
         return G(busca(function (tau) { var E = resolver(G(tau)); return (E.i.hom[1] + E.d.hom[1]) / 2; }, y0, 0, 25));

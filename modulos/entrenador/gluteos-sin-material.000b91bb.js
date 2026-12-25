@@ -9,14 +9,14 @@
   var T = window.TG_ENTRENADOR;
   if (!T || typeof T._trozo !== 'function') return;
   T._trozo('gluteos-sin-material', function (N) {
-    var ABRE = N.ABRE, ALTO_MUN = N.ALTO_MUN, ANCHO = N.ANCHO, C = N.C, COREO = N.COREO, D = N.D, EN_SUELO = N.EN_SUELO, HOMBRO = N.HOMBRO,
-        MATERIAL = N.MATERIAL, PIE = N.PIE, RAD = N.RAD, SUELTA = N.SUELTA, SUPINO_SUELO = N.SUPINO_SUELO, aLosLados = N.aLosLados, abre = N.abre,
-        aplicar = N.aplicar, apoyada = N.apoyada, bajoZapa = N.bajoZapa, busca = N.busca, cruz = N.cruz, cruzadosEnPecho = N.cruzadosEnPecho,
-        cruzandoEnPecho = N.cruzandoEnPecho, cuelga = N.cuelga, el = N.el, enSusMuslos = N.enSusMuslos, entre = N.entre, estirado = N.estirado,
-        girar = N.girar, huecoPelota = N.huecoPelota, idaYVuelta = N.idaYVuelta, inclinado = N.inclinado, largo = N.largo, lejos = N.lejos,
-        manoAPlano = N.manoAPlano, manoHacia = N.manoHacia, mas = N.mas, menos = N.menos, plano = N.plano, pon = N.pon, por = N.por, punto = N.punto,
-        quieto = N.quieto, refleja = N.refleja, reflejo = N.reflejo, resolver = N.resolver, sinParte = N.sinParte, sobre = N.sobre, une = N.une,
-        unidad = N.unidad;
+    var ABRE = N.ABRE, ALTO_MUN = N.ALTO_MUN, ANCHO = N.ANCHO, C = N.C, COREO = N.COREO, D = N.D, Director = N.Director, EN_SUELO = N.EN_SUELO,
+        HOMBRO = N.HOMBRO, MATERIAL = N.MATERIAL, PIE = N.PIE, RAD = N.RAD, SUELTA = N.SUELTA, SUPINO_SUELO = N.SUPINO_SUELO,
+        aLosLados = N.aLosLados, abre = N.abre, aplicar = N.aplicar, apoyada = N.apoyada, bajoZapa = N.bajoZapa, busca = N.busca, cruz = N.cruz,
+        cruzadosEnPecho = N.cruzadosEnPecho, cruzandoEnPecho = N.cruzandoEnPecho, cuelga = N.cuelga, el = N.el, enSusMuslos = N.enSusMuslos,
+        entre = N.entre, estirado = N.estirado, girar = N.girar, huecoPelota = N.huecoPelota, idaYVuelta = N.idaYVuelta, inclinado = N.inclinado,
+        largo = N.largo, lejos = N.lejos, manoAPlano = N.manoAPlano, manoHacia = N.manoHacia, mas = N.mas, menos = N.menos, plano = N.plano,
+        pon = N.pon, por = N.por, punto = N.punto, quieto = N.quieto, refleja = N.refleja, reflejo = N.reflejo, resolver = N.resolver,
+        sinParte = N.sinParte, sobre = N.sobre, une = N.une, unidad = N.unidad;
   /* ───────────────────────── las coreografías: SIN MATERIAL, GLÚTEOS Y CADERA (bloque 19) ─────────────────────────
      Las fichas de casa y de fuera que trabajan los glúteos y la cadera sin pedir nada (o una pared): boca arriba sobre las manos o los
      antebrazos, los equilibrios sobre una pierna, los pasos con los brazos, y los desplazamientos de lado. Las mismas reglas que en
@@ -175,7 +175,12 @@
        segundos, apoya el pie con suavidad y cambia de pierna. La pared va donde llegan las yemas con los brazos estirados.
        (20-12-2026, nota 145) «de cara a una pared con los brazos estirados»: la pared, donde llegan las yemas con el brazo estirado
        (L_BRAZO: el codo, a 13,5° con los dos pies en el suelo). Iba 1 cm más cerca: el codo, a 26°, y con el peso ya en una pierna
-       (el cuerpo se va 3,5 cm a ese lado y las manos no se mueven), a 29° y 32°; ahora, a 18° y 23°. Los tirones no cambian */
+       (el cuerpo se va 3,5 cm a ese lado y las manos no se mueven), a 29° y 32°; ahora, a 18° y 23°. Los tirones no cambian.
+       (25-12-2026, nota 160) Los tirones: las manos subían lanzadas («entra»), seguían a paso fijo hasta 8 cm de la pared y frenaban
+       en ella, y en cada empalme cambiaban de velocidad y de rumbo de golpe (107 cm/s en las muñecas); el pie se levantaba y se
+       posaba igual, torciendo en la postura de paso con el talón despegado (49 cm/s en el tobillo). Ahora cada cosa va en su tiempo y
+       llega parada: las manos suben delante del pecho y, de ahí, van derechas a la pared (clavadas: en línea recta); el talón se
+       despega y, después, el pie sube. Lo más, 21 cm/s en la mano y 10 en la rodilla (con el ajuste «p» del Director) */
     COREO['equilibrio-una-pierna-apoyo'] = (function () {
       var YM = HOMBRO - 4, XM = 16, P = {}, base = dePie({}), h = resolver(base).i.hom, LB = L_BRAZO;
       var W = [XM, YM, h[2] + Math.sqrt(LB * LB - (YM - h[1]) * (YM - h[1]) - (XM - h[0]) * (XM - h[0]))];
@@ -183,7 +188,7 @@
       var enPared = function (Q, dz) { return tienda(sobre(Q, { b: { a: [W[0], W[1] - (dz ? 2 : 0), W[2] - (dz || 0)], polo: [0.5, -1, -0.3] } })); };
       P.p0 = dePie();
       P.m = sobre(base, { b: { a: [XM + 1, 108, W[2] - 26], polo: [0.5, -1, -0.3] }, m: { tipo: 'suelta', prono: 20 } });
-      P.v = enPared(base, 8); P.y = enPared(base);
+      P.y = enPared(base);
       var Ey = resolver(P.y), ZP = busca(function (zp) { return manoAPlano(Ey.i, Ey.S.m.i, [0, 0, zp], [0, 0, -1]); }, -0.15, W[2] + 2, W[2] + 24);
       /* el pie izquierdo, levantado: la rodilla, algo adelante, y el pie, a un palmo del suelo; la rodilla de apoyo cede un poco */
       P.u = enPared(sobreLaDerecha({ pi: { e: 33, z: 2, c: 66 }, ti: { tob: 14 } }, {}, 1.6));
@@ -195,9 +200,9 @@
         vista: [[112, 10], [156, 14]], isometrico: 'u', clavos: K4, clavosEn: { p0: T2, u: KD, u2: KI }, zoom: 0.94,
         material: [['pared', { z: ZP, normal: [0, 0, -1], ancho: 130 }]],
         posturas: P, inicio: 'p0', encuadra: ['p0', 'y', 'u'],
-        pasos: [{ sec: [['p0', 0.7, null, T2], ['m', 0.75, 'entra', T2], ['v', 0.6, 'lineal', T2], ['y', 0.45, 'sale', T2]], desde: 'p0' },
-                { sec: [['k', 0.45, 'entra'], ['u', 0.9, 'sale', KD]], desde: 'y' },
-                { sec: [['u', 3.0, null, KD], ['k', 0.9, 'entra', KD], ['y', 0.5, 'sale'], ['y', 0.4], ['k2', 0.45, 'entra'], ['u2', 0.9, 'sale', KI], ['u2', 2.4, null, KI]], desde: 'u', dura: 9 }]
+        pasos: [{ sec: [['p0', 0.7, null, T2], ['m', 1.0, 'suave', T2], ['y', 0.9, 'suave']], desde: 'p0' },
+                { sec: [['k', 0.6, 'suave'], ['u', 0.75, 'suave', KD]], desde: 'y' },
+                { sec: [['u', 3.0, null, KD], ['k', 0.75, 'suave', KD], ['y', 0.6, 'suave'], ['y', 0.3], ['k2', 0.6, 'suave'], ['u2', 0.75, 'suave', KI], ['u2', 2.4, null, KI]], desde: 'u', dura: 9 }]
       };
     })();
 

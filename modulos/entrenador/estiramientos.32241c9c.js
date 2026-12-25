@@ -151,11 +151,15 @@
       var mano = { tipo: 'suelta', palma: [0, -1, 0] };
       var x = sobre(BASE, { bi: aTorax(-5, HY - 7.5, 45, [1, -0.5, 0]), bd: { a: [5, HY + 5, 44], en: 'torax', polo: [-1, -0.5, 0] }, m: mano, hom: [0, 2] });
       var r = sobre(BASE, { b: aTorax(26, HY - 3, 9, [0.7, -0.15, -1]), m: mano, hom: [0, -3.6], col: [-3, 0, 0] });
+      /* (25-12-2026, nota 160) «levante los brazos al frente a la altura de los hombros y crúcelos»: en dos tiempos, como lo dice su
+         paso. Primero los sube al frente, cada mano delante de su hombro (f), y después los cruza. Iba de colgar a cruzados de una
+         vez: 40 cm/s de tirón en la muñeca izquierda, a medio subir */
+      var f = sobre(BASE, { b: aTorax(D.hombroX - 4, HY - 1.5, 50.2, [1, -0.5, 0]), m: mano });
       return {
         vista: [[30, 14], [150, 26]], rastro: 'manos', esfuerzo: [0], clavos: T2,
-        posturas: { de: DE, x: x, r: r }, inicio: 'x', encuadra: ['de', 'x', 'r'],
+        posturas: { de: DE, f: f, x: x, r: r }, inicio: 'x', encuadra: ['de', 'x', 'r'],
         rep: [['r', 1.1, 'suave'], ['r', 0.6], ['x', 1.2, 'suave'], ['x', 0.4]],
-        pasos: [{ sec: [['de', 0.6], ['x', 1.6, 'suave']], desde: 'de' }, 'rep']
+        pasos: [{ sec: [['de', 0.6], ['f', 1.3, 'suave'], ['f', 0.3], ['x', 1.0, 'suave']], desde: 'de' }, 'rep']
       };
     })();
 

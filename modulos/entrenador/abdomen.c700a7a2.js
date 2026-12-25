@@ -13,11 +13,11 @@
         EN_BARRA = N.EN_BARRA, EN_SUELO = N.EN_SUELO, PIE = N.PIE, PIES_PUNTA = N.PIES_PUNTA, RAD = N.RAD, SUELTA = N.SUELTA,
         SUPINO_SUELO = N.SUPINO_SUELO, TOB_PUNTA = N.TOB_PUNTA, V = N.V, aLocal = N.aLocal, aLosLados = N.aLosLados, aUnBrazo = N.aUnBrazo,
         abre = N.abre, aplicar = N.aplicar, apoyada = N.apoyada, arco = N.arco, bajoZapa = N.bajoZapa, baseDe = N.baseDe, baseEjes = N.baseEjes,
-        busca = N.busca, cabezaAPlano = N.cabezaAPlano, colgando = N.colgando, conAgarre = N.conAgarre, cruzadosEnPecho = N.cruzadosEnPecho,
-        cuelloEnLinea = N.cuelloEnLinea, curva = N.curva, dosLados = N.dosLados, el = N.el, entre = N.entre, estirado = N.estirado,
-        flexion = N.flexion, girar = N.girar, giroX = N.giroX, giroY = N.giroY, inclinado = N.inclinado, largo = N.largo, lejos = N.lejos,
-        linea = N.linea, mas = N.mas, menos = N.menos, mezcla = N.mezcla, plano = N.plano, por = N.por, punto = N.punto, refleja = N.refleja,
-        reflejo = N.reflejo, resolver = N.resolver, signo = N.signo, sinParte = N.sinParte, sobre = N.sobre, tabla = N.tabla,
+        busca = N.busca, cabezaAPlano = N.cabezaAPlano, clavo = N.clavo, colgando = N.colgando, conAgarre = N.conAgarre,
+        cruzadosEnPecho = N.cruzadosEnPecho, cuelloEnLinea = N.cuelloEnLinea, curva = N.curva, dosLados = N.dosLados, el = N.el, entre = N.entre,
+        estirado = N.estirado, flexion = N.flexion, girar = N.girar, giroX = N.giroX, giroY = N.giroY, inclinado = N.inclinado, largo = N.largo,
+        lejos = N.lejos, linea = N.linea, mas = N.mas, menos = N.menos, mezcla = N.mezcla, plano = N.plano, por = N.por, punto = N.punto,
+        refleja = N.refleja, reflejo = N.reflejo, resolver = N.resolver, signo = N.signo, sinParte = N.sinParte, sobre = N.sobre, tabla = N.tabla,
         tablaAlta = N.tablaAlta, troncoAPlano = N.troncoAPlano, unidad = N.unidad;
   /* ───────────────────────── las coreografías: ABDOMEN Y LUMBARES (bloque 12) ─────────────────────────
      Las mismas reglas que en 70-coreografias.js: cada una sale de los pasos verificados de su ficha y no añade técnica
@@ -117,17 +117,30 @@
         var con = function (y) { return sobre(r0, { pi: { a: enEsfera(hi, xi, y, 77.7), polo: gv([0, -1, 0.3]) }, pd: { a: enEsfera(hd, xd, y + sube, 77.7), polo: gv([0, -1, 0.3]) } }); };
         return con(busca(function (y) { return bajoZapa(resolver(con(y)).i, 'i'); }, hueco == null ? -0.3 : hueco, 1, 16));
       };
-      /* a medio girar: la mano que se levanta, ya despegada y recogida bajo su hombro */
-      var m0 = girada(-40, 15.5, -2, 5, 35, null, 0.9), hm = resolver(m0).d.hom;
-      var m = conAgarre(sobre(m0, { md: SUELTA }), [hm[0] + 3, hm[1] - 33, hm[2] - 3], [-1, 0.3, -0.6], 'bd');
       var r1 = girada(-80, 21.5, 20.5, 10.6, 0, { md: { tipo: 'abierta', prono: 0 } });
       var r = estirado(r1, mas(resolver(r1).d.hom, [0, 100, 0]), 'bd', 0.3, [-1, 0, -0.3]);
+      /* a medio girar: la mano que se levanta, ya despegada, en el arco que lleva el brazo de «apoyado bajo el hombro» a «hacia el
+         techo» (el arco, en el tronco, que es como el motor lleva los huesos de una postura a otra): el brazo sube tendido por el
+         costado y la mano no cambia de rumbo al pasar por aquí.
+         (25-12-2026, nota 160) Iba recogida bajo el hombro, con el codo doblado: de ahí al techo la mano tenía que hacer casi el
+         doble de camino que del suelo a ahí (94 cm y 53), y torcía al pasar: 271 cm/s de tirón en la muñeca, en cada giro.
+         · El brazo, al 45 % del arco y no a la mitad: los dos tramos duran lo que duraban (0,55 y 0,65 s; el cuerpo va igual que
+           iba) y así la mano llega a esta postura y sale de ella a la misma velocidad (278 y 285 cm/s).
+         · La mano que sube va suelta desde que despega hasta que vuelve a posarse (KI3, KD3): suelta va por el arco; clavada iría
+           en línea recta.
+         · El pie de arriba, en x = 1 (iba en -2 y hacía en la segunda mitad el doble que en la primera; más allá, el tirón de la
+           pierna junto a su tope sube: medido en -2, 1, 4 y 7).
+         Queda lo que es del motor: al soltar del suelo la mano que estaba clavada, y al clavarla al posarse, el brazo pasa de golpe
+         de como lo lleva el clavo a como lo lleva la postura (1 cm la muñeca y 1,8 el codo en un cuadro: 108 cm/s; antes, 130) */
+      var m0 = girada(-40, 15.5, 1, 5, 35, null, 0.9), Ea = resolver(a), Er = resolver(r), Em = resolver(m0);
+      var um = aplicar(Em.Bt, arco(aLocal(Ea.Bt, unidad(menos(Ea.d.mun, Ea.d.hom))), aLocal(Er.Bt, unidad(menos(Er.d.mun, Er.d.hom))), 0.45));
+      var m = estirado(sobre(m0, { md: SUELTA }), mas(Em.d.hom, por(um, 100)), 'bd', 0.3, [-1, 0, -0.3]);
       return {
         vista: [[70, 14], [28, 30]], rastro: 'md', esfuerzo: [0, 1, 2, 6, 7, 8], clavos: K4, clavosEn: { r: KI3, r2: KD3, m: KI3, m2: KD3 },
         posturas: { a: a, m: m, r: r, m2: espejo(m), r2: espejo(r) }, inicio: 'a', encuadra: ['a', 'r', 'r2'],
-        rep: [['m', 0.55, 'entra', K4], ['r', 0.65, 'sale', KI3], ['r', 0.6, null, KI3], ['m', 0.65, 'entra', KI3], ['a', 0.55, 'sale', K4], ['a', 0.3, null, K4],
-              ['m2', 0.55, 'entra', K4], ['r2', 0.65, 'sale', KD3], ['r2', 0.6, null, KD3], ['m2', 0.65, 'entra', KD3], ['a', 0.55, 'sale', K4], ['a', 0.3, null, K4]],
-        pasos: ['a', { sec: [['m', 0.6, 'entra', K4], ['r', 0.7, 'sale', KI3]], desde: 'a' }, { rep: 1.8 }]
+        rep: [['m', 0.55, 'entra', KI3], ['r', 0.65, 'sale', KI3], ['r', 0.6, null, KI3], ['m', 0.65, 'entra', KI3], ['a', 0.55, 'sale', KI3], ['a', 0.3, null, K4],
+              ['m2', 0.55, 'entra', KD3], ['r2', 0.65, 'sale', KD3], ['r2', 0.6, null, KD3], ['m2', 0.65, 'entra', KD3], ['a', 0.55, 'sale', KD3], ['a', 0.3, null, K4]],
+        pasos: ['a', { sec: [['m', 0.6, 'entra', KI3], ['r', 0.7, 'sale', KI3]], desde: 'a' }, { rep: 1.8 }]
       };
     })();
 
