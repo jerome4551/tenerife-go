@@ -1421,6 +1421,57 @@ ni curvas escritas. Lo nuevo del Director va detrás de la tabla FINO, por coreo
   87 mejor y 1 con medidas peores: el giro y zancada pierde el ajuste de la 142, que le bajaba cinco medidas y le subía una por
   encima de la app, y se queda como en la app. La mediana del tirón de las puntas en la repetición: 79,1 antes, 4,5 en la app, 3,8 ahora.
 
+### Lo que salió en la nota 156 (25 de diciembre de 2026)
+
+**El bloque 24** (27 vídeos: piernas, glúteos y abdomen «con botellas o garrafas»; 826 de 958). Cada uno va junto a su gemelo:
+8 en `78`, 10 en `79` (todas las zancadas, con `zancadas()`), 3 en `7a`, 5 en `77` (los talones, el paseo de maleta y los ochos,
+que andan con `tramo` y `paseo`) y 1 en `7b`.
+
+- **Una pierna y después la otra** (Jerome: «tienen que hacerlo de un lado y después del otro», y «cuando cambia de lado, cambia
+  la cámara»). Como en el bloque 23: el último paso vuelve, cambia de pierna y lo hace una vez con la otra, que es la primera en
+  un espejo, y dura lo que eso tarda (`dura`); la cámara pasa al otro costado mientras tanto (`dosLados`, `por: [0, 180]`). Así
+  van las seis zancadas, las dos de la toalla, pasar el pie por encima de las botellas, la búlgara y los dos pesos muertos a una
+  pierna. **Las posturas del cambio llevan nombre propio aunque repitan otra**: la cámara reparte su camino por nombres, y una
+  postura que sale antes y después del barrido necesita dos (`a2` al llegar, `a2f` al volver; si no, el barrido acaba de golpe
+  en la primera vez que sale). El barrido se reparte hasta la bajada del segundo lado: de 30° a 62° por segundo.
+- **Las botellas cuelgan con la palma dicha en el mundo** (`conBotellasAPlomo`, en `79`; `{ tipo: 'puno', palma: [-1, 0, 0] }`).
+  Con `prono`, que se mide desde la bisagra del codo, y el brazo casi estirado, la botella (25 cm, cogida por abajo) quedaba
+  atravesada y se metía 7 cm en el muslo, y la mano quería girar de golpe (hasta 141° en un cuadro). Con mancuernas no se nota.
+- **`brazoCurl(Q, flex, ade, fuera)`** (en `70-coreografias.js`, para todos los trozos): un brazo que se dobla como una bisagra
+  con el codo colgando del hombro, dicho en el mundo. Sirve agachado (la sentadilla con curl alterno, la zancada con curl): con
+  el brazo dicho en el tórax, al agacharse las manos atravesaban los muslos y el Director las apartaba (el codo, de 9° a 21°, y
+  la mano, 62° en un cuadro). Abajo los brazos cuelgan por fuera de las rodillas: 22° abiertos.
+- **`lateral()` (en `79`) deja la postura de abajo sin brazos**: cada coreografía se los pone. Sin ellos salen los de por
+  defecto, dichos en el tronco, que con la cadera atrás atraviesan los muslos (y el Director los aparta: 124° en un cuadro).
+- **La toalla bajo un pie** (`50-material.js`: `bajoPie: { <postura>: 'i' | 'd' }`). Va con ese pie en los tramos que salen de
+  esas posturas y se queda en su sitio (`en`) en los demás: para cambiar de pie, él da un paso de lado (`cambioDeToalla`) y la
+  pisa con el otro; el segundo lado va corrido lo que separa los pies. **El pie que desliza se adelanta a la cadera**: de un
+  tirón, de pie a abajo, la rodilla se doblaba 53° a mitad de camino para volver a estirarse (`dobla-rep-viaja`, 29,5 con un
+  límite de 20); con una postura a medio camino (`m`: el pie, más de la mitad; la cadera, un tercio), 13.
+- **Lo que no se coge nunca** (dos botellas en el suelo: pasar el pie por encima, los ochos): `siempreEnReposo: true`, en el
+  material. La lista `reposo` de la coreografía es para lo que se va a coger: se suelta al final de cada tramo y no vale en la
+  repetición (la botella saltaba a la mano: 79 cm en un cuadro).
+- **El hip thrust con garrafa**: la garrafa va de pie sobre la cadera, entre las palmas (`entreManos`). Tumbada y con las manos
+  encima no puede ser: la palma miraría a lo largo del antebrazo, y la mano solo gira sobre él (107° y 179° en un cuadro, según
+  cómo se dijera). Dónde descansa está en su comentario (el fondo, un disco entre dos planos).
+- **La subida al banco del parque** baja al revés que sus gemelos (`subidaBanco(carga, K, { otraBaja: true })`: «lleve hacia
+  atrás la otra hasta el suelo y después baje la primera»), y se ve de lado (76°): desde más adelante el respaldo tapa las piernas.
+- **Los ochos** (`caminar-haciendo-ochos`): los pasos de `tramo`, puestos sobre una curva (dos círculos de 55 cm de radio, uno
+  alrededor de cada botella): cada pie cae a su lado del camino, con su `rumbo`, y la cadera gira con él. El ocho se anda entero
+  una vez, dure lo que dure el texto (`dura`): con la repetición, el paso siguiente lo cortaría donde le pillase.
+- **El paseo de maleta con garrafa**: dos recorridos (el segundo, con la otra mano: sus posturas llevan «w») y tres medias
+  vueltas; la cámara cambia de lado según hacia dónde mira cada postura (`idaYVuelta`, `porRumbo`). Las medias vueltas van un
+  15 % más despacio que con mancuernas (la garrafa cuelga más lejos del eje: 8,1 cm en un cuadro; ahora, menos de 8), y al
+  pasarse la garrafa las manos van dichas en el mundo tal como salen (`enMundo`: de una mano dicha por su giro a otra dicha por
+  su barra giraba 26° en un cuadro).
+- **Los ajustes finos** (`FINO`, en `60-director.js`) de los 27 se eligieron solo para ellos, en un árbol aparte
+  (`TG_SOLO=… tirones.js --elegir`, que deja la tabla solo con esos), y lo elegido se añadió a la tabla con su mismo formato: los
+  de las 799 no se tocan. Solo uno se queda con ajuste: `sentadilla-curl-alterno-botellas`, con la curva de empuje de antes (`e`);
+  los de la nota 143 (`t`, `h`) cambian algo en 5 y en 7, y no mejoran ninguno. Después, `construir.py` y `tirones.js --apuntar`.
+- **Lo que ya estaba y se ha visto de paso**: `paseo-granjero-garrafas` mueve la garrafa 8,1 cm en un cuadro en su media vuelta
+  (el límite de la cuenta es 8), y en los paseos con media vuelta las zapatillas llegan a tocarse (0,0 cm) al juntar los pies.
+  No se han tocado.
+
 ## El material (`50-material.js`)
 
 `barra` (con discos; `z: true`, la barra Z; `una: 'i'`, la lleva una mano por el centro; `almohadilla: true`, con un rulo de goma

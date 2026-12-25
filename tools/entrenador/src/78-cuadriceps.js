@@ -368,7 +368,7 @@
        delante del canto del banco, por encima de su tapa (u, v, x, y). carga: los brazos y lo que llevan; K: lo clavado de más.
        (28-11-2026) De paso, el tobillo queda a 8 cm por delante de donde pisaba en el suelo (antes, a 15): con 15, la punta de la
        zapatilla entraba por debajo del canto del asiento y lo atravesaba al subir (3,4 cm) ── */
-    function subidaBanco(carga, K) {
+    function subidaBanco(carga, K, o) {
       var H = 44, ZB = 40, ZA = ZB - 4, suelo = { suelo: [10, 0], abre: 5 }, arriba = { suelo: [10, ZA], abre: 5, alto: H, polo: [0.05, 0.2, 1] }, P = {}, k, T = T2.concat(K || []);
       var enAire = function (y, z, cae) { return { a: [10, y, z], polo: [0.05, 0.2, 1] }; };
       P.a = sobre(carga, { p: suelo });
@@ -387,6 +387,9 @@
       var otro = function (l) { return l.map(function (t) { return [t[0] === 'a' || t[0] === 'arr' ? t[0] : t[0] + '2', t[1], t[2], t[3]]; }); };
       ['u', 'p', 'v', 'x', 'q', 'y'].forEach(function (n) { P[n + '2'] = refleja(P[n]); });
       var dSube = sube.reduce(function (n, t) { return n + t[1]; }, 0);
+      /* (bloque 24) o.otraBaja: baja primero el pie que subió el último («cargue el peso en la pierna de delante, lleve hacia atrás la otra
+         hasta el suelo y después baje la primera»): la bajada es la de la otra pierna, reflejada */
+      if (o && o.otraBaja) return { P: P, sube: sube, baja: otro(baja), rep: sube.concat(otro(baja), otro(sube), baja), tBaja: dSube, H: H, ZB: ZB };
       return { P: P, sube: sube, baja: baja, rep: sube.concat(baja, otro(sube), otro(baja)), tBaja: dSube, H: H, ZB: ZB };
     }
     var BANCO_SUBIR = ['banco', { rumbo: 90, en: [0, 40], largo: 110 }];
@@ -814,6 +817,145 @@
         posturas: P, inicio: 'e', encuadra: ['d', 'v'],
         rep: salto('', '2', ['td']).concat(salto('2', '', ['ti'])),
         pasos: ['e', 'rep', 'rep', 'rep']
+      };
+    })();
+
+    /* ══════════ con botellas, latas o garrafas (bloque 24): el peso que hay en casa ══════════
+       Las sentadillas de arriba con lo que cada ficha dice: los pies (a la anchura de la cadera o a la de los hombros), lo que lleva en
+       las manos (50-material.js, botellas) y dónde lo lleva. Una botella en cada mano, a los lados, va de delante atrás junto al muslo,
+       con las palmas mirando al cuerpo (dichas en el mundo: de una postura a otra la mano no duda), y cuelga a plomo del hombro, 11 cm más
+       afuera que él, para que ni de pie ni agachado roce el muslo */
+    var CADERA_P = { suelo: [10.5, 0], abre: 7, polo: [0.14, 0.1, 1] };       /* «con los pies a la anchura de la cadera»; las rodillas, en la línea de las puntas */
+    var HOMBROS_P = { suelo: [17, 0], abre: 12, polo: [0.3, 0.1, 1] };        /* «a la anchura de los hombros» */
+    var CARA_B = { tipo: 'puno', barra: [0, 0, 1], palma: [-1, 0, 0] }, DENTRO_B = { tipo: 'puno', palma: [-1, 0, 0] }, G_B = 30;
+
+    /* con una botella en cada mano: de pie, con los pies a la anchura de la cadera; dobla las rodillas y baja como si fuera a sentarse en
+       una silla, con las rodillas en la línea de las puntas de los pies; baja hasta donde puede sin perder la postura y empuja con los pies
+       para volver arriba */
+    COREO['sentadilla-botellas'] = (function () {
+      var a = colgando({ pel: [0, altoCon(0.5), 0], p: CADERA_P, m: CARA_B }, G_B, 2), b = colgando(agachado(CADERA_P, 47, -27, 40, { col: [3, 0, 0], m: CARA_B }), G_B, 3);
+      return {
+        vista: [46, 90], rastro: 'pel', esfuerzo: [2], clavos: T2, material: [['botellas']],
+        posturas: { a: a, b: b },
+        rep: bajaSube('b', 'a', [2.1, 0.6, 1.7, 0.5]),
+        pasos: ['a', 'rep', 'rep']
+      };
+    })();
+
+    /* con latas sobre los hombros: una lata (o una botella) en cada mano, apoyada en la parte delantera del hombro; sin moverlas de ahí, baja
+       como si fuera a sentarse en una silla; y empuja con los pies para volver arriba */
+    COREO['sentadilla-latas-hombros'] = (function () {
+      var alHombro = { a: [13.5, 20.5, 15], en: 'torax', polo: [0.3, -0.6, 1] }, M = { tipo: 'puno', prono: 0 };
+      var a = { pel: [0, altoCon(0.5), 0], p: CADERA_P, b: alHombro, m: M }, b = agachado(CADERA_P, 47, -26, 38, { col: [4, 0, 0], b: alHombro, m: M });
+      return {
+        vista: [44, 90], rastro: 'pel', esfuerzo: [2], clavos: T2, material: [['botellas', { forma: 'lata' }]],
+        posturas: { a: a, b: b },
+        rep: bajaSube('b', 'a', [1.9, 0.4, 1.5, 0.6]),
+        pasos: ['a', 'rep', 'rep']
+      };
+    })();
+
+    /* a la silla: con una botella en cada mano y los brazos a los lados, de pie delante de una silla (queda detrás: su canto, a 8 cm de los
+       talones); baja llevando la pelvis atrás hasta rozar el asiento con los glúteos, sin sentarse (la cadera, a 11,6 cm de su tapa, como
+       en la sentadilla al banco); y empuja con los dos pies para volver de pie */
+    COREO['sentadilla-silla-botellas'] = (function () {
+      var ZS = -34;
+      var a = colgando({ pel: [0, altoCon(0.5), 0], p: CADERA_P, m: CARA_B }, G_B, 2), b = colgando(agachado(CADERA_P, 45 + 11.6, ZS + 10, 34, { col: [3, 0, 0], m: CARA_B }), G_B, 3);
+      return {
+        vista: [62, 16], rastro: 'pel', esfuerzo: [2], clavos: T2, material: [['silla', { en: [0, ZS] }], ['botellas']],
+        posturas: { a: a, b: b },
+        rep: bajaSube('b', 'a', [2.0, 0.5, 1.6, 0.5]),
+        pasos: ['a', 'rep', { rep: 2.5 }]
+      };
+    })();
+
+    /* goblet, con garrafa: los pies a la anchura de los hombros y una garrafa llena delante del pecho, de pie entre las dos palmas
+       (entreManos); con los codos cerca de las costillas y la espalda recta, baja sin mover la garrafa de su sitio hasta que la cadera
+       queda por debajo de las rodillas; y empuja el suelo con los dos pies para volver arriba */
+    COREO['sentadilla-goblet-garrafa'] = (function () {
+      var PALMAS = { tipo: 'suelta', palma: [-1, 0, 0] }, GX = 9.6;                 /* cada palma, a 9,6 cm del eje de la garrafa (mide 8,2 de radio) */
+      var en = function (Q) { var R = sobre(Q, { m: PALMAS }), q = resolver(R).i.hom; return conAgarre(R, [GX, q[1] - 15, q[2] + 21], [0.5, -1, -0.15]); };
+      return {
+        vista: [40, 90], rastro: 'pel', esfuerzo: [2], clavos: T2, material: [['botellas', { forma: 'garrafa', dos: true, entreManos: true }]],
+        posturas: { a: en({ p: HOMBROS_P }), b: en({ pel: [0, 36, -20], giro: [0, 28, 0], col: [6, 0, 0], cab: [-26, 0, 0], p: HOMBROS_P }) },
+        rep: bajaSube('b', 'a'),
+        pasos: ['a', 'rep', { rep: 1.9 }]
+      };
+    })();
+
+    /* con elevación de brazos: de pie, con una botella en cada mano a los lados, eleva los brazos por encima de la cabeza (por delante,
+       con las palmas enfrentadas); los baja mientras dobla las rodillas llevando la cadera atrás, hasta que las manos quedan sobre las
+       rodillas, sin tocarlas; y vuelve a subir estirando las rodillas y elevando otra vez los brazos */
+    COREO['sentadilla-botellas-elevacion-brazos'] = (function () {
+      var pie = { pel: [0, altoCon(0.5), 0], p: CADERA_P, m: DENTRO_B }, h = resolver(pie).i.hom;
+      var a0 = colgando(pie, G_B - 2, 2);
+      /* arriba: los brazos, estirados desde el hombro, a 21° de la vertical hacia delante (por encima de la cabeza sin taparle la cara) */
+      var a = estirado(sobre(pie, { hom: [2, 0] }), [h[0] + 3, h[1] + 100, h[2] + 20], 'b', 0.6, [1, 0.2, 0.4]);
+      /* de pie, con los brazos al frente: por ahí pasan al subir desde los lados */
+      var f = estirado(pie, [h[0] + 5, h[1] - 4, h[2] + 80], 'b', 0.8, [1, -0.4, 0]);
+      /* a medio camino, al frente (así suben y bajan por delante y no por los lados) */
+      var m = estirado(sobre(pie, { pel: [0, 76, -10], giro: [0, 18, 0], cab: [-14, 0, 0] }), [h[0] + 4, h[1] - 12, h[2] + 80], 'b', 0.8, [1, -0.4, 0]);
+      var bajo = agachado(CADERA_P, 50, -26, 36, { col: [3, 0, 0], m: DENTRO_B }), r = resolver(bajo).i.rod;
+      var b = conAgarre(bajo, [r[0] + 7, r[1] + 14.5, r[2] + 1], [1, -0.3, -0.5]);
+      return {
+        vista: [50, 90], rastro: 'manos', esfuerzo: [3, 4], clavos: T2, material: [['botellas']],
+        posturas: { a0: a0, f: f, a: a, m: m, b: b }, inicio: 'a', encuadra: ['a0', 'a', 'b'],
+        rep: [['m', 0.9, 'entra'], ['b', 1.0, 'sale'], ['b', 0.4], ['m', 0.8, 'entra'], ['a', 0.9, 'sale'], ['a', 0.5]],
+        pasos: [{ sec: [['a0', 0.8], ['f', 0.9, 'entra'], ['a', 0.9, 'sale']], desde: 'a0' }, 'rep', { rep: 2.3 }]
+      };
+    })();
+
+    /* con press de hombros: de pie, con los pies a la anchura de la cadera, sube una botella en cada mano hasta los hombros, con los codos
+       abiertos en ángulo recto (s: colgando; c: de camino, con los codos doblados; h: el brazo, hacia el lado y casi horizontal, y el
+       antebrazo, a plomo, con la palma al frente); lleva la cadera atrás y dobla las rodillas hasta que los muslos quedan paralelos al
+       suelo, y hace una pausa breve abajo; sube despacio y, mientras se pone de pie, estira los brazos por encima de la cabeza; y baja
+       los pesos hasta que los codos vuelven a quedar en ángulo recto. Las botellas, cogidas del revés: con la palma al frente el tapón
+       apuntaría a la cabeza */
+    COREO['sentadilla-press-botellas'] = (function () {
+      var AL_FRENTE = { tipo: 'puno', palma: [0, 0, 1] }, pie = { pel: [0, altoCon(0.5), 0], p: CADERA_P, m: AL_FRENTE };
+      var alHombro = function (Q) { var q = resolver(Q).i.hom; return conAgarre(Q, [q[0] + 25, q[1] + 28, q[2] + 8], [1, -0.15, 0.3]); };
+      var s = colgando(sobre(pie, { m: DENTRO_B }), G_B - 2, 2), c = sobre(pie, { b: brazoCurl(pie, 100, 6, 14), m: DENTRO_B });
+      var hu = resolver(pie).i.hom, u = estirado(pie, [20.5, hu[1] + 56.4, hu[2] + 3], 'b', 0.5, [1, -0.2, 0.5]);
+      return {
+        vista: [34, 86], rastro: 'manos', esfuerzo: [2], clavos: T2, material: [['botellas', { alReves: true }]],
+        posturas: { s: s, c: c, h: alHombro(pie), b: alHombro(agachado(CADERA_P, 47, -27, 36, { col: [4, 0, 0], m: AL_FRENTE })), u: u }, inicio: 'h', encuadra: ['s', 'u', 'b'],
+        rep: [['b', 2.0, 'freno'], ['b', 0.6], ['u', 2.2, 'empuje'], ['u', 0.4], ['h', 1.8, 'freno'], ['h', 0.4]],
+        pasos: [{ sec: [['s', 0.5], ['c', 0.8, 'entra'], ['h', 0.9, 'sale']], desde: 's' }, 'rep', { rep: 2.6 }, { rep: 5.2 }]
+      };
+    })();
+
+    /* con curl alterno: de pie, con las piernas separadas a la anchura de los hombros y una botella en cada mano, con los codos pegados
+       al cuerpo (las palmas, hacia él: como cuelgan); hace una sentadilla llevando el glúteo hacia los talones, con la espalda recta
+       (paso 2: una, sin doblar los codos); y en cada sentadilla acerca una botella al hombro, alternando los brazos, con los codos
+       cerca del cuerpo y sin subir los hombros (la mano que sube gira la palma hacia el hombro, como en un curl; la otra sigue como
+       estaba, y su botella no se cruza con la pierna). Abajo los brazos cuelgan por fuera de las rodillas (con las piernas así de
+       abiertas, a plomo atravesarían los muslos): 22° abiertos, y el codo del que sube, en su sitio; de pie, 15° (con 7°, a media
+       subida la botella del brazo que cuelga pasaba 3,3 cm por dentro del muslo). Las palmas, dichas en el mundo */
+    COREO['sentadilla-curl-alterno-botellas'] = (function () {
+      var AL_HOMBRO = { tipo: 'puno', palma: [0, 0, -1] }, de = { p: HOMBROS_P, m: DENTRO_B }, ag = agachado(HOMBROS_P, 40, -25, 33, { col: [4, 0, 0], m: DENTRO_B });
+      var pie = sobre(de, { b: brazoCurl(de, 12, 3, 15) }), bajo = sobre(ag, { b: brazoCurl(ag, 14, 5, 22) });
+      var bi = sobre(bajo, { bi: brazoCurl(ag, 146, 9, 22), mi: AL_HOMBRO, md: reflejo(DENTRO_B) });
+      return {
+        vista: [42, 90], rastro: 'pel', esfuerzo: [2, 6], clavos: T2, material: [['botellas']],
+        posturas: { a: pie, b: bajo, bi: bi, bd: refleja(bi) }, inicio: 'a',
+        rep: [['bi', 1.9, 'freno'], ['bi', 0.4], ['a', 1.6, 'empuje'], ['a', 0.35], ['bd', 1.9, 'freno'], ['bd', 0.4], ['a', 1.6, 'empuje'], ['a', 0.35]],
+        pasos: ['a', { sec: [['b', 1.9, 'freno'], ['b', 0.4], ['a', 1.6, 'empuje']], desde: 'a' }, 'rep']
+      };
+    })();
+
+    /* la subida al banco del parque con garrafas: de pie frente a un banco firme (el respaldo queda al otro lado), con los pies paralelos
+       a la anchura de la cadera y una garrafa en cada mano, con las palmas hacia el cuerpo (cuelgan de su asa, con los brazos algo
+       abiertos para que no rocen las piernas); sube despacio un pie al asiento, apoyándolo entero, y se sube con el tronco erguido; para
+       bajar carga el peso en la pierna de delante, lleva hacia atrás la otra hasta el suelo y después baja la primera (al revés que sus
+       gemelos del gimnasio: otraBaja); y la siguiente empieza con la otra pierna. El asiento, de z = 27 a z = 67: el pie cabe entero.
+       De lado (a 76°): desde más adelante el respaldo le taparía las piernas */
+    COREO['subida-banco-parque-garrafas'] = (function () {
+      var W = subidaBanco({ b: { e: 12.5, z: 90, g: 90, c: 5 }, m: { tipo: 'puno', prono: 0 } }, null, { otraBaja: true });
+      return {
+        vista: [[76, 12], [108, 10]], rastro: 'pel', esfuerzo: [2, 12], material: [['banco_parque', { en: [0, 47], rumbo: 180, respaldo: true }], ['botellas', { forma: 'garrafa' }]],
+        posturas: W.P, encuadra: ['arr'],
+        rep: W.rep,
+        pasos: ['a', { sec: W.sube.slice(0, 4), desde: 'a' }, { rep: W.tBaja }]
       };
     })();
 

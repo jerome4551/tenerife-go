@@ -144,7 +144,8 @@
   var N_MAT = 0;
   /* ¿espera en su sitio (o.reposo), porque todavía nadie lo ha cogido? Lo dice la coreografía («reposo»: en qué posturas); si el
      material trae su propia lista (reposoEn), manda esa: así dos cosas se cogen en momentos distintos */
-  function enReposo(o, ctx) { return !!(o.reposo && ctx && (o.reposoEn ? ctx.enLista && ctx.enLista(o.reposoEn) : ctx.reposo)); }
+  /* (bloque 24) siempreEnReposo: lo que no se coge nunca (dos botellas en el suelo, para pasar el pie por encima): espera en su sitio todo el vídeo */
+  function enReposo(o, ctx) { return !!(o.reposo && (o.siempreEnReposo || (ctx && (o.reposoEn ? ctx.enLista && ctx.enLista(o.reposoEn) : ctx.reposo)))); }
   /* ── la barra: sigue a las manos, o va pegada al cuerpo (a la espalda, a la cadera), o en un punto del mundo.
      o: { ancla: 'manos' | 'torax' | 'pelvis' | 'mundo', en: [x, y, z], eje: [x, y, z], largo, discos (radio; 0, sin discos), una: 'i' | 'd' (la
      lleva una sola mano, por el centro), z: true (la barra Z) }
@@ -442,7 +443,8 @@
      corre a lo largo de su eje), cambia: { i: [posturas] } (con lado: 'd': en los tramos que salen de esas posturas la lleva la otra mano),
      alReves: true (el tapón, del lado del meñique), tumbada: true (con dos: la garrafa, tumbada sobre las dos palmas, con el tapón hacia
      su izquierda), entreManos: true (con dos: la garrafa, de pie entre las dos palmas, que la sujetan por los costados), entrePalmas: true (con dos: la botella, atravesada, con una palma en su fondo y la otra en su tapón), bolsa: true (va
-     dentro de una bolsa, que cuelga del puño), reposo: { i: [x, y, z], d: […] } (dónde espera su base, de pie, en las posturas que la coreografía diga en «reposo») }
+     dentro de una bolsa, que cuelga del puño), reposo: { i: [x, y, z], d: […] } (dónde espera su base, de pie, en las posturas que la coreografía diga en «reposo»;
+     con siempreEnReposo: true, todo el vídeo: no se cogen) }
      La botella y la lata van en el puño como una mancuerna: a lo largo de su eje, con el tapón del lado del pulgar. La garrafa cuelga de
      su asa (cuelgaDe) */
   MATERIAL.botellas = function (esc, o) {
@@ -1358,7 +1360,10 @@
      Con rollo: [largo, radio], enrollada: un rulo tumbado a lo ancho (con «rumbo»), para ponerlo bajo una rodilla. Sobre la arena una
      toalla clara apenas se ve: el rulo lleva su contorno y una franja de color cerca de cada punta, como las toallas de playa.
      Doblada, con franjas: true lleva esas dos franjas (una cerca de cada canto, a lo ancho); y con bajo: 'talones' va con los pies,
-     deslizándose por el suelo: su centro queda bajo los dos tobillos, «dz» cm más allá (el curl de isquios deslizando los talones) ── */
+     deslizándose por el suelo: su centro queda bajo los dos tobillos, «dz» cm más allá (el curl de isquios deslizando los talones).
+     (Bloque 24) bajoPie: { <postura>: 'i' | 'd' }: en los tramos que salen de esas posturas (y mientras se mantienen) va bajo ese pie y
+     se desliza con él (su centro, bajo el tobillo, «dz» cm más allá); en los demás se queda en su sitio (en), que es donde ese pie la
+     deja: así un pie la suelta y el otro la pisa (la zancada atrás y el arrastre lateral sobre una toalla) ── */
   MATERIAL.toalla = function (esc, o) {
     this.o = o || {}; this.antes = true;
     if (!this.o.rollo) {
@@ -1385,10 +1390,14 @@
      a lo largo del tronco, entre el codo y las costillas; y cogido por delante, igual, con el puño «cogeCanto» cm por delante de él.
      Sin «sigue», el rulo es el de siempre: tumbado a lo ancho en su sitio. franja: [margen, ancho] dice dónde va cada franja de color,
      contando desde donde acaba lo recto del rulo, y lo que mide (1,2 y 3,4 cm: en un rulo corto se juntarían en el medio) */
-  MATERIAL.toalla.prototype.colocar = function (E, ctx) { var q = this.o.sigue; this.donde = (q && ctx && ctx.de != null && q[ctx.de]) || null; };
+  MATERIAL.toalla.prototype.colocar = function (E, ctx) {
+    var q = this.o.sigue, b = this.o.bajoPie;
+    this.donde = (q && ctx && ctx.de != null && q[ctx.de]) || null; this.pie = (b && ctx && ctx.de != null && b[ctx.de]) || null;
+  };
   MATERIAL.toalla.prototype.sitio = function (E) {
     var o = this.o, en = o.en, med = o.med || (o.rollo ? [2 * o.rollo[1], 2 * o.rollo[1], o.rollo[0]] : [26, 3, 14]), B = componer(giroY(o.rumbo || 0), giroX(o.cabeceo || 0)), sg = o.sesgo == null ? -13 : o.sesgo;
     if (o.bajo === 'talones') en = [(E.i.tob[0] + E.d.tob[0]) / 2, med[1] / 2, (E.i.tob[2] + E.d.tob[2]) / 2 + (o.dz || 0)];
+    if (this.pie) en = [E[this.pie].tob[0], med[1] / 2, E[this.pie].tob[2] + (o.dz || 0)];
     if (this.donde) {
       var L = E[this.donde.charAt(1)], que = this.donde.charAt(0);
       if (que === 'm') { en = [L.agarre[0], L.agarre[1] - 3 - med[1] / 2, L.agarre[2]]; sg = o.sesgoMano == null ? 1.5 : o.sesgoMano; }

@@ -1,4 +1,4 @@
-/* modulos/entrenador/abdomen.<huella>.js — Jérôme, el entrenador: las coreografías de «abdomen» (40 ejercicios).
+/* modulos/entrenador/abdomen.<huella>.js — Jérôme, el entrenador: las coreografías de «abdomen» (41 ejercicios).
    Lo pide modulos/entrenador.js al abrir la ficha de uno de ellos (TG_ENTRENADOR.pedir); solo, no hace nada.
    <huella> son los 8 primeros caracteres del sha256 de este fichero: si cambia una coma, cambia el nombre, y cada
    motor pide los suyos. Recibe del motor lo que usa de él (N) y le devuelve las huellas de los pasos de sus fichas.
@@ -9,11 +9,11 @@
   var T = window.TG_ENTRENADOR;
   if (!T || typeof T._trozo !== 'function') return;
   T._trozo('abdomen', function (N) {
-    var ALTO_MUN = N.ALTO_MUN, C = N.C, COLGADO = N.COLGADO, COREO = N.COREO, D = N.D, Director = N.Director, EN_BARRA = N.EN_BARRA,
-        EN_SUELO = N.EN_SUELO, PIE = N.PIE, PIES_PUNTA = N.PIES_PUNTA, RAD = N.RAD, SUELTA = N.SUELTA, SUPINO_SUELO = N.SUPINO_SUELO,
-        TOB_PUNTA = N.TOB_PUNTA, V = N.V, aLocal = N.aLocal, aLosLados = N.aLosLados, aUnBrazo = N.aUnBrazo, abre = N.abre, aplicar = N.aplicar,
-        apoyada = N.apoyada, arco = N.arco, bajoZapa = N.bajoZapa, baseDe = N.baseDe, baseEjes = N.baseEjes, busca = N.busca,
-        cabezaAPlano = N.cabezaAPlano, colgando = N.colgando, conAgarre = N.conAgarre, cruzadosEnPecho = N.cruzadosEnPecho,
+    var ALTO_MUN = N.ALTO_MUN, C = N.C, COLGADO = N.COLGADO, COREO = N.COREO, D = N.D, DE_PIE = N.DE_PIE, Director = N.Director,
+        EN_BARRA = N.EN_BARRA, EN_SUELO = N.EN_SUELO, PIE = N.PIE, PIES_PUNTA = N.PIES_PUNTA, RAD = N.RAD, SUELTA = N.SUELTA,
+        SUPINO_SUELO = N.SUPINO_SUELO, TOB_PUNTA = N.TOB_PUNTA, V = N.V, aLocal = N.aLocal, aLosLados = N.aLosLados, aUnBrazo = N.aUnBrazo,
+        abre = N.abre, aplicar = N.aplicar, apoyada = N.apoyada, arco = N.arco, bajoZapa = N.bajoZapa, baseDe = N.baseDe, baseEjes = N.baseEjes,
+        busca = N.busca, cabezaAPlano = N.cabezaAPlano, colgando = N.colgando, conAgarre = N.conAgarre, cruzadosEnPecho = N.cruzadosEnPecho,
         cuelloEnLinea = N.cuelloEnLinea, curva = N.curva, dosLados = N.dosLados, el = N.el, entre = N.entre, estirado = N.estirado,
         flexion = N.flexion, girar = N.girar, giroX = N.giroX, giroY = N.giroY, inclinado = N.inclinado, largo = N.largo, lejos = N.lejos,
         linea = N.linea, mas = N.mas, menos = N.menos, mezcla = N.mezcla, plano = N.plano, por = N.por, punto = N.punto, refleja = N.refleja,
@@ -1035,6 +1035,20 @@
       };
     })();
 
+    /* ── (bloque 24) acercar y alejar una botella a la altura del pecho: de pie, sujeta con las dos manos una botella llena (entre las
+       palmas, atravesada) a la altura del pecho; la aleja del cuerpo estirando los brazos (sin bloquear los codos) y vuelve a acercarla,
+       sin bajarla de esa altura ── */
+    COREO['acercar-alejar-botella-de-pie'] = (function () {
+      var P = sobre(DE_PIE, { m: { tipo: 'suelta', palma: [-1, 0, 0] } }), h = resolver(P).i.hom, G = 13.8, Y = h[1] - 9;
+      return {
+        vista: [[52, 12], [90, 12]], rastro: 'manos', esfuerzo: [0], clavos: T2, material: [['botellas', { dos: true, entrePalmas: true }]],
+        /* estirados, sin bloquear los codos: a 17° (como en los press); a 54,5 cm quedaban doblados 40° */
+        posturas: { a: conAgarre(P, [G, Y, h[2] + 22], [0.7, -1, 0.1]), b: conAgarre(P, [G, Y, h[2] + 57.4], [0.7, -1, 0.1]) },
+        rep: [['b', 1.7, 'suave'], ['b', 0.5], ['a', 1.7, 'suave'], ['a', 0.4]],
+        pasos: ['a', 'rep']
+      };
+    })();
+
     /* ── (nota 81) cuando cambia de lado, cambia la cámara ── Los que hacen un lado y después el otro dándose la vuelta: el segundo se veía
        de espaldas. [el ejercicio, la última postura del primer lado, la primera del segundo] (dosLados, en 70-coreografias.js) */
     [['plancha-lateral', 'a', 'a2'],
@@ -1047,6 +1061,6 @@
     ['plancha-alta', 'plancha-toque-hombro', 'plancha-arriba-abajo', 'plancha-alta-rotacion', 'perro-pajaro'].forEach(function (id) { cuelloEnLinea(COREO[id]); });
 
   })();
-    return {"plancha-alta": "25537df06abb", "plancha-toque-hombro": "9165943058fd", "plancha-arriba-abajo": "2fe3d09737a0", "plancha-alta-rotacion": "01b47a84d85f", "gateo-oso": "c7a31b444b05", "perro-pajaro": "b173d208b6db", "gato-vaca": "cb27002b7782", "postura-del-nino": "f2b78a3cf392", "plancha-lateral": "189b0947ddba", "plancha-lateral-dinamica": "19731e8f8614", "plancha-lateral-rodillas": "b0c3f3566970", "superman": "60189a4edea3", "estiramiento-cobra": "f14883ee377d", "toques-talon-laterales": "62ebe1cbee53", "toques-talon-tumbado": "28666789155c", "abdominal-completo": "ee9f5da78322", "crunch-bicicleta": "807bbee01c7c", "crunch-inverso": "1fbb4ca7d376", "patadas-alternas": "bea883c0b0c8", "rodillas-al-pecho": "d2254e7bbbbb", "rotacion-rodillas-tumbado": "bcf3534d699b", "retraccion-abdominal": "37cd3348cc69", "posicion-hueca": "7c9f6061b1e1", "elevacion-piernas-banco": "7343c9869454", "giro-ruso": "63fb58d6e280", "l-sit": "f18d392f3fc1", "l-sit-pies-apoyados": "b517d63cca44", "l-sit-encogido": "c8dda84742ad", "elevacion-piernas-colgado": "78072b85c30e", "pies-a-la-barra": "685c198b1ab6", "limpiaparabrisas-colgado": "04a8433ec8c6", "crunch-declinado": "0c29abfa3338", "hiperextension-lumbar": "eab788ab6de0", "crunch-lateral-de-pie": "329f745adc84", "flexion-lateral-mancuerna": "69a7743085e7", "paseo-maleta": "517aafb2a2b0", "press-pallof-polea": "b16c49dafe4c", "lenador-polea": "169e11e44404", "crunch-polea": "3914ac819c67", "rotacion-landmine": "661e8e02e705"};
+    return {"plancha-alta": "25537df06abb", "plancha-toque-hombro": "9165943058fd", "plancha-arriba-abajo": "2fe3d09737a0", "plancha-alta-rotacion": "01b47a84d85f", "gateo-oso": "c7a31b444b05", "perro-pajaro": "b173d208b6db", "gato-vaca": "cb27002b7782", "postura-del-nino": "f2b78a3cf392", "plancha-lateral": "189b0947ddba", "plancha-lateral-dinamica": "19731e8f8614", "plancha-lateral-rodillas": "b0c3f3566970", "superman": "60189a4edea3", "estiramiento-cobra": "f14883ee377d", "toques-talon-laterales": "62ebe1cbee53", "toques-talon-tumbado": "28666789155c", "abdominal-completo": "ee9f5da78322", "crunch-bicicleta": "807bbee01c7c", "crunch-inverso": "1fbb4ca7d376", "patadas-alternas": "bea883c0b0c8", "rodillas-al-pecho": "d2254e7bbbbb", "rotacion-rodillas-tumbado": "bcf3534d699b", "retraccion-abdominal": "37cd3348cc69", "posicion-hueca": "7c9f6061b1e1", "elevacion-piernas-banco": "7343c9869454", "giro-ruso": "63fb58d6e280", "l-sit": "f18d392f3fc1", "l-sit-pies-apoyados": "b517d63cca44", "l-sit-encogido": "c8dda84742ad", "elevacion-piernas-colgado": "78072b85c30e", "pies-a-la-barra": "685c198b1ab6", "limpiaparabrisas-colgado": "04a8433ec8c6", "crunch-declinado": "0c29abfa3338", "hiperextension-lumbar": "eab788ab6de0", "crunch-lateral-de-pie": "329f745adc84", "flexion-lateral-mancuerna": "69a7743085e7", "paseo-maleta": "517aafb2a2b0", "press-pallof-polea": "b16c49dafe4c", "lenador-polea": "169e11e44404", "crunch-polea": "3914ac819c67", "rotacion-landmine": "661e8e02e705", "acercar-alejar-botella-de-pie": "2ad41f605be6"};
   });
 })();

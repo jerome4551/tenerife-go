@@ -237,11 +237,12 @@
     'remo-polea-baja-una-mano': 'p', 'remo-renegado': 'e', 'remo-sentado-banda': 'p', 'retraccion-escapular-banda': 's',
     'retraccion-escapular-codos-altos': 'p', 'rotacion-de-pie-brazos-cruzados': 'ph', 'rotacion-de-pie-brazos-largos': 'p',
     'rotacion-externa-polea': 'pht', 'rotacion-interna-polea': 'ps', 'rotacion-tronco-de-pie': 'p', 'salto-desde-primer-escalon': 'p',
-    'salto-horizontal': 'pt', 'salto-rodillas-pecho': 'p', 'sentadilla-con-banda': 'pt', 'sentadilla-deslizando-pared': 'pt',
-    'sentadilla-hack-barra': 'p', 'sentadilla-hack-maquina': 'p', 'sentadilla-mancuernas': 'ph', 'sentadilla-multipower': 't',
-    'sentadilla-peso-corporal': 'pt', 'sentadilla-prisionero': 'pt', 'sentadilla-salto': 'pt', 'sentarse-levantarse': 'pt',
-    'subida-lateral-escalon': 'p', 'swing-kettlebell': 'p', 'tijeras-brazos-omoplatos': 'ph', 'tiron-dedos-enganchados': 'ps',
-    'toques-talon-laterales': 'p', 'torsion-tumbado-una-rodilla': 'p', 'zancada-estatica': 'p', 'zancada-lateral-mancuernas': 'p'
+    'salto-horizontal': 'pt', 'salto-rodillas-pecho': 'p', 'sentadilla-con-banda': 'pt', 'sentadilla-curl-alterno-botellas': 'e',
+    'sentadilla-deslizando-pared': 'pt', 'sentadilla-hack-barra': 'p', 'sentadilla-hack-maquina': 'p', 'sentadilla-mancuernas': 'ph',
+    'sentadilla-multipower': 't', 'sentadilla-peso-corporal': 'pt', 'sentadilla-prisionero': 'pt', 'sentadilla-salto': 'pt',
+    'sentarse-levantarse': 'pt', 'subida-lateral-escalon': 'p', 'swing-kettlebell': 'p', 'tijeras-brazos-omoplatos': 'ph',
+    'tiron-dedos-enganchados': 'ps', 'toques-talon-laterales': 'p', 'torsion-tumbado-una-rodilla': 'p', 'zancada-estatica': 'p',
+    'zancada-lateral-mancuernas': 'p'
     /*FIN-FINO*/
   };
   Director.prototype.cargar = function (co) {

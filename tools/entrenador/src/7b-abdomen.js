@@ -1014,6 +1014,20 @@
       };
     })();
 
+    /* ── (bloque 24) acercar y alejar una botella a la altura del pecho: de pie, sujeta con las dos manos una botella llena (entre las
+       palmas, atravesada) a la altura del pecho; la aleja del cuerpo estirando los brazos (sin bloquear los codos) y vuelve a acercarla,
+       sin bajarla de esa altura ── */
+    COREO['acercar-alejar-botella-de-pie'] = (function () {
+      var P = sobre(DE_PIE, { m: { tipo: 'suelta', palma: [-1, 0, 0] } }), h = resolver(P).i.hom, G = 13.8, Y = h[1] - 9;
+      return {
+        vista: [[52, 12], [90, 12]], rastro: 'manos', esfuerzo: [0], clavos: T2, material: [['botellas', { dos: true, entrePalmas: true }]],
+        /* estirados, sin bloquear los codos: a 17° (como en los press); a 54,5 cm quedaban doblados 40° */
+        posturas: { a: conAgarre(P, [G, Y, h[2] + 22], [0.7, -1, 0.1]), b: conAgarre(P, [G, Y, h[2] + 57.4], [0.7, -1, 0.1]) },
+        rep: [['b', 1.7, 'suave'], ['b', 0.5], ['a', 1.7, 'suave'], ['a', 0.4]],
+        pasos: ['a', 'rep']
+      };
+    })();
+
     /* ── (nota 81) cuando cambia de lado, cambia la cámara ── Los que hacen un lado y después el otro dándose la vuelta: el segundo se veía
        de espaldas. [el ejercicio, la última postura del primer lado, la primera del segundo] (dosLados, en 70-coreografias.js) */
     [['plancha-lateral', 'a', 'a2'],

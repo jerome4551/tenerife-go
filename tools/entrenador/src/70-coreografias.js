@@ -152,6 +152,15 @@
   function anteTronco(P, arriba_, fuera, x) { var E = resolver(P); return mas(E.pel, mas(aplicar(E.Bp, [0, arriba_, 0]), mas(aplicar(E.Bl, [0, 0, fuera]), [x || 0, 0, 0]))); }
   /* colgando: el puño, en la vertical del hombro (más «dz» hacia delante), con el brazo estirado */
   function colgando(P, G, dz) { var h = resolver(P).i.hom; return estirado(P, [G, h[1] - BRAZO, h[2] + (dz || 0)], 'b', 0.3, [1, 0.2, -0.6]); }
+  /* (bloque 24) un brazo que se dobla como en un curl, en la postura Q (el izquierdo; el derecho, su reflejo): el codo cuelga del hombro
+     «ade» grados hacia delante y «fuera» hacia el lado, y el antebrazo se dobla «flex» grados hacia delante desde la línea del brazo
+     (0, estirado; 150, la mano casi en el hombro), como una bisagra. El codo apunta siempre hacia atrás: aunque el brazo esté casi
+     estirado, la mano no cambia de cara. Va dicho en el mundo: vale con el tronco inclinado (agachado), no girado */
+  function brazoCurl(Q, flex, ade, fuera) {
+    var h = resolver(Q).i.hom, a = (ade || 0) * RAD, f = (fuera || 0) * RAD, u = [Math.sin(f), -Math.cos(a) * Math.cos(f), Math.sin(a) * Math.cos(f)];
+    var ad = unidad(sinParte([0, 0.25, 1], u)), c = flex * RAD;
+    return { a: mas(h, mas(por(u, D.brazo), por(mas(por(u, Math.cos(c)), por(ad, Math.sin(c))), D.antebrazo))), polo: u };
+  }
   /* busca, entre lo y hi, el valor de x con el que f(x) vale «meta» (f, monótona): para dejar un hombro a un brazo justo de una mano apoyada */
   function busca(f, meta, lo, hi) {
     var crece = f(hi) > f(lo), i, x;

@@ -1,4 +1,4 @@
-/* modulos/entrenador/isquiotibiales.<huella>.js — Jérôme, el entrenador: las coreografías de «isquiotibiales» (22 ejercicios).
+/* modulos/entrenador/isquiotibiales.<huella>.js — Jérôme, el entrenador: las coreografías de «isquiotibiales» (25 ejercicios).
    Lo pide modulos/entrenador.js al abrir la ficha de uno de ellos (TG_ENTRENADOR.pedir); solo, no hace nada.
    <huella> son los 8 primeros caracteres del sha256 de este fichero: si cambia una coma, cambia el nombre, y cada
    motor pide los suyos. Recibe del motor lo que usa de él (N) y le devuelve las huellas de los pasos de sus fichas.
@@ -9,12 +9,12 @@
   var T = window.TG_ENTRENADOR;
   if (!T || typeof T._trozo !== 'function') return;
   T._trozo('isquiotibiales', function (N) {
-    var ALTO_MUN = N.ALTO_MUN, COREO = N.COREO, D = N.D, EN_SUELO = N.EN_SUELO, PIE = N.PIE, PRONO = N.PRONO, RAD = N.RAD, SUELTA = N.SUELTA,
-        SUPINO_SUELO = N.SUPINO_SUELO, aLosLados = N.aLosLados, abre = N.abre, agarreDe = N.agarreDe, apoyada = N.apoyada, bajaSube = N.bajaSube,
-        bajoZapa = N.bajoZapa, busca = N.busca, colgando = N.colgando, conAgarre = N.conAgarre, cuelga = N.cuelga, deTalon = N.deTalon, el = N.el,
-        enSusMuslos = N.enSusMuslos, entre = N.entre, estirado = N.estirado, inclinado = N.inclinado, largo = N.largo, mas = N.mas, menos = N.menos,
-        plano = N.plano, por = N.por, porArco = N.porArco, refleja = N.refleja, reflejo = N.reflejo, resolver = N.resolver, sobre = N.sobre,
-        unidad = N.unidad;
+    var ALTO_MUN = N.ALTO_MUN, COREO = N.COREO, D = N.D, DE_PIE = N.DE_PIE, EN_SUELO = N.EN_SUELO, PIE = N.PIE, PRONO = N.PRONO, RAD = N.RAD,
+        SUELTA = N.SUELTA, SUPINO_SUELO = N.SUPINO_SUELO, aLosLados = N.aLosLados, abre = N.abre, agarreDe = N.agarreDe, anteTronco = N.anteTronco,
+        apoyada = N.apoyada, bajaSube = N.bajaSube, bajoZapa = N.bajoZapa, busca = N.busca, colgando = N.colgando, conAgarre = N.conAgarre,
+        cuelga = N.cuelga, deTalon = N.deTalon, dosLados = N.dosLados, el = N.el, enSusMuslos = N.enSusMuslos, entre = N.entre,
+        estirado = N.estirado, inclinado = N.inclinado, largo = N.largo, mas = N.mas, menos = N.menos, plano = N.plano, por = N.por,
+        porArco = N.porArco, refleja = N.refleja, reflejo = N.reflejo, resolver = N.resolver, sobre = N.sobre, unidad = N.unidad;
   /* ───────────────────────── las coreografías: ISQUIOTIBIALES (bloque 11) ─────────────────────────
      Las mismas reglas que en 70-coreografias.js: cada una sale de los pasos verificados de su ficha y no añade técnica
      que la ficha no diga. Van por familias: la bisagra de cadera sobre los dos pies (el peso muerto rumano en polea, los
@@ -564,7 +564,75 @@
         pasos: ['s', { sec: [['a', 1.3, 'suave']], desde: 's' }, { sec: [['a', 1.5], ['s', 0.9, 'suave'], ['a2', 1.3, 'suave']], desde: 'a' }]
       };
     })();
+    /* ══════════════════════════════ CON GARRAFAS Y BOTELLAS (bloque 24) ══════════════════════════════ */
+    /* el peso muerto rumano con garrafas: de pie, una garrafa llena en cada mano, apoyadas delante de los muslos (cuelgan de su asa, con
+       las palmas hacia el cuerpo); con las rodillas algo dobladas y la espalda recta, lleva la cadera atrás mientras baja las garrafas
+       hacia el suelo; para al notar tensión en la parte de atrás de las piernas (el fondo de las garrafas, a 6 cm del suelo: con el
+       tronco a 82°, como con mancuernas, darían en él); y sube empujando con los talones, con las garrafas muy cerca del cuerpo */
+    COREO['peso-muerto-rumano-garrafas'] = (function () {
+      var ATRAS = { tipo: 'puno', palma: [0, 0, -1] }, G = 17, FONDO = 8 + 27.6, abajo = function (x) { return colgando(inclinado(x, { m: ATRAS }), G, 3); };
+      var ang = busca(function (x) { return agarreDe(abajo(x))[1]; }, FONDO + 6, 30, 86);
+      return {
+        vista: [68, 38], rastro: 'manos', esfuerzo: [2], clavos: T2, material: [['botellas', { forma: 'garrafa' }]],
+        posturas: { a: colgando(sobre(DE_PIE, { m: ATRAS }), G, 16.5), b: abajo(ang) },
+        rep: bajaSube('b', 'a', [1.9, 0.35, 1.3, 0.5]),
+        pasos: ['a', 'rep', 'b', { rep: 2.25 }]
+      };
+    })();
+
+    /* las dos manos, juntas ante el vientre, una frente a otra (a 9 cm), en el asa: la garrafa pasa de una a otra */
+    function manosEnAsa(Q, baja, ade) {
+      var R = sobre(Q, { m: { tipo: 'puno', barra: [1, 0, 0], palma: [0, 0, -1] }, mi: null, md: null, bi: null, bd: null }), q = resolver(R).i.hom;
+      return conAgarre(conAgarre(R, [4.5, q[1] - baja, q[2] + ade], [0.9, -1, 0], 'bi'), [-4.5, q[1] - baja, q[2] + ade], [-0.9, -1, 0], 'bd');
+    }
+    /* a una pierna, con garrafa: sobre la pierna izquierda, con la rodilla algo doblada y la espalda recta, y la garrafa en la mano
+       contraria (delante del muslo; cuelga de su asa); se inclina desde la cadera y a la vez estira hacia atrás la pierna libre, con la
+       punta del pie estirada; con el brazo estirado, la garrafa baja en vertical por delante de la pierna de apoyo (hasta 6 cm del
+       suelo); empuja el suelo para subir, bajando la otra pierna, y hace una pausa en equilibrio. Y el otro lado: apoya el pie, se
+       pasa la garrafa a la otra mano por delante, a la vista, y lo hace sobre la otra pierna (reflejado; la cámara pasa al otro
+       costado por delante de él: dosLados) */
+    COREO['peso-muerto-una-pierna-garrafa'] = (function () {
+      var XG = -8, ATRAS = { tipo: 'puno', palma: [0, 0, -1] }, otro = { bi: aLosLados(14), mi: SUELTA, md: ATRAS }, KI = ['ti'], KD = ['td'], I = {}, P = {}, n;
+      var ang = busca(function (x) { return agarreDe(cuelgaD(enUna(x, otro, 52), XG, -4), 'd')[1]; }, 8 + 27.6 + 6, 30, 86);
+      I.de = cuelgaD(dePie(otro), XG - 4, 25); I.a = cuelgaD(despegado(otro), XG - 4, 25);
+      /* (a medio camino, c: la pierna libre, ya a 0,75 de lo que se inclina; más cerca del suelo, la punta estirada lo cortaba 4,5 cm al volver) */
+      I.c = cuelgaD(enUna(ang * 0.75, otro, 44), XG - 1, 3); I.b = cuelgaD(enUna(ang, sobre(otro, { cab: [-ang * 0.33, 0, 0] }), 52), XG, -4);
+      for (n in I) { P[n] = I[n]; P[n + '2'] = refleja(I[n]); }
+      P.dv = P.de; P.t = manosEnAsa(dePie(), 40, 28); P.c2f = P.c2; P.a2f = P.a2;
+      delete P.dv2;
+      return dosLados({
+        vista: [[-58, 12], [-112, 14]], rastro: 'md', rastroB: 'mi', clavos: T2, clavosEn: { a: KI, c: KI, b: KI, a2: KD, c2: KD, b2: KD, c2f: KD, a2f: KD },
+        material: [['botellas', { forma: 'garrafa', lado: 'd', cambia: { i: ['t', 'de2', 'a2', 'c2', 'b2', 'c2f', 'a2f'] } }]],
+        posturas: P, inicio: 'a', encuadra: ['de', 'b'],
+        pasos: [{ sec: [['de', 0.7, null, T2], ['a', 0.9, 'suave', T2]], desde: 'de' }, { sec: [['c', 1.5, 'suave', T2]], desde: 'a' }, { sec: [['b', 1.5, 'suave', KI]], desde: 'c' },
+                { sec: [['c', 0.6, 'entra', KI], ['a', 0.8, 'sale', T2], ['a', 0.7, null, KI], ['dv', 0.5, 'suave', T2], ['t', 0.7, 'suave', T2], ['t', 0.2, null, T2], ['de2', 0.7, 'suave', T2], ['a2', 0.6, 'suave', T2],
+                        ['c2', 0.9, 'entra', T2], ['b2', 1.0, 'sale', KD], ['b2', 0.35, null, KD], ['c2f', 0.6, 'entra', KD], ['a2f', 0.8, 'sale', T2]], desde: 'b', dura: 8.8 }]
+      }, 'a', 'b2', { por: [0, 180] });
+    })();
+
+    /* a una pierna, con remo: de pie, con una botella en cada mano, se inclina hacia delante pasando el peso a una pierna, con esa rodilla
+       algo flexionada, y eleva la otra por detrás (recta y en línea con el tronco; los brazos cuelgan); desde ahí dobla los codos hasta
+       que las manos llegan al pecho, juntando los omóplatos; baja despacio los brazos estirados hacia el suelo y vuelve a apoyar la
+       pierna elevada. Y el otro lado (como el remo inclinado a una pierna, en 72-dorsal.js: el primero es lo reflejado, con el apoyo
+       en la derecha, que es la que ve la cámara; la cámara pasa por delante al otro lado: dosLados) */
+    COREO['peso-muerto-una-pierna-remo-botellas'] = (function () {
+      var CARA_B = { tipo: 'puno', barra: [0, 0, 1], palma: [-1, 0, 0] }, KI = ['ti'], KD = ['td'], I = {}, P = {}, n;
+      var enU = enUna(76, { m: CARA_B }), arriba_ = sobre(enU, { hom: [-0.5, -2.4] });
+      I.de = colgando(dePie({ m: CARA_B }), 25, 2); I.m = colgando(despegado({ m: CARA_B }), 25, 2); I.a = colgando(enU, 23, 0);
+      I.b = conAgarre(arriba_, anteTronco(arriba_, 31, 9, 23.5), [0.6, 1, -0.2]);
+      P.de = I.de; P.dv = I.de; P.d2 = I.de;
+      for (n in I) if (n !== 'de') { P[n] = refleja(I[n]); P[n + '2'] = I[n]; }
+      P.av = P.a; P.mv = P.m; P.a2f = P.a2; P.m2f = P.m2;
+      return dosLados({
+        vista: [[-64, 12], [-116, 14]], rastro: 'manos', clavos: T2, clavosEn: { m: KD, a: KD, b: KD, av: KD, mv: KD, m2: KI, a2: KI, b2: KI, a2f: KI, m2f: KI },
+        material: [['botellas']],
+        posturas: P, inicio: 'de', encuadra: ['de', 'a'],
+        pasos: [{ sec: [['de', 0.7, null, T2], ['m', 0.9, 'suave', KD], ['a', 1.6, 'suave', KD]], desde: 'de' }, { sec: [['b', 1.1, 'empuje', KD], ['b', 0.5, null, KD]], desde: 'a' },
+                { sec: [['av', 1.6, 'freno', KD], ['mv', 1.0, 'suave', KD], ['dv', 0.4, 'suave', KD], ['dv', 0.15, null, T2], ['m2', 0.5, 'suave', KI], ['a2', 1.3, 'suave', KI], ['a2', 0.15, null, KI],
+                        ['b2', 1.0, 'empuje', KI], ['b2', 0.3, null, KI], ['a2f', 1.6, 'freno', KI], ['m2f', 1.0, 'suave', KI], ['d2', 0.4, 'suave', KI]], desde: 'b', dura: 9.7 }]
+      }, 'av', 'a2', { por: [0, 180] });
+    })();
   })();
-    return {"peso-muerto-rumano-polea": "e7290c9eee7d", "buenos-dias-barra": "7e15c0637bb4", "buenos-dias-piernas-abiertas": "852c2d9ab85f", "peso-muerto-piernas-rigidas": "f2f26dbbc56c", "peso-muerto-rumano-escalonado": "7f24e7261faa", "peso-muerto-una-pierna": "609470dc1603", "peso-muerto-una-pierna-kettlebell": "d5b535f7a860", "peso-muerto-una-pierna-mancuerna": "869f24f47081", "peso-muerto-una-pierna-polea": "85c68206040c", "peso-muerto-una-pierna-salto": "ebbcb6f4d9f4", "curl-femoral-de-pie-sin-peso": "c7eec75c6e69", "curl-femoral-de-pie-polea": "89e1ca5a13a9", "curl-isquios-toalla": "b73b53d69d1d", "curl-nordico": "15c86fc6aae6", "patadas-alternas-banco": "aff921462584", "hiperextension-inversa-banco": "f29e72cba645", "balanceo-pierna": "b992a0cb70f1", "estiramiento-isquios-escalon": "15f58676ac64", "estiramiento-isquios-sentado": "f1bb98d0d73c", "estiramiento-isquios-silla": "210e81eb53f4", "estiramiento-isquios-tumbado": "9f970d4c68ea", "isometrico-isquios-sentado": "53847639d18a"};
+    return {"peso-muerto-rumano-polea": "e7290c9eee7d", "buenos-dias-barra": "7e15c0637bb4", "buenos-dias-piernas-abiertas": "852c2d9ab85f", "peso-muerto-piernas-rigidas": "f2f26dbbc56c", "peso-muerto-rumano-escalonado": "7f24e7261faa", "peso-muerto-una-pierna": "609470dc1603", "peso-muerto-una-pierna-kettlebell": "d5b535f7a860", "peso-muerto-una-pierna-mancuerna": "869f24f47081", "peso-muerto-una-pierna-polea": "85c68206040c", "peso-muerto-una-pierna-salto": "ebbcb6f4d9f4", "curl-femoral-de-pie-sin-peso": "c7eec75c6e69", "curl-femoral-de-pie-polea": "89e1ca5a13a9", "curl-isquios-toalla": "b73b53d69d1d", "curl-nordico": "15c86fc6aae6", "patadas-alternas-banco": "aff921462584", "hiperextension-inversa-banco": "f29e72cba645", "balanceo-pierna": "b992a0cb70f1", "estiramiento-isquios-escalon": "15f58676ac64", "estiramiento-isquios-sentado": "f1bb98d0d73c", "estiramiento-isquios-silla": "210e81eb53f4", "estiramiento-isquios-tumbado": "9f970d4c68ea", "isometrico-isquios-sentado": "53847639d18a", "peso-muerto-rumano-garrafas": "20fa4f9fee16", "peso-muerto-una-pierna-garrafa": "130eb926bda6", "peso-muerto-una-pierna-remo-botellas": "2ba3e6f351de"};
   });
 })();
