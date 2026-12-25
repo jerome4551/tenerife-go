@@ -9,7 +9,8 @@
  *   3. la previa no guarda; «Cancelar» y Escape devuelven el de antes; «Usar este estilo» guarda; «Deshacer» deshace;
  *      si el movil no deja guardar, se dice y el modo vale hasta cerrar;
  *   4. el camino de «atras»: tarjeta, mapa, Inicio, salir; y los paneles abiertos desde el Inicio vuelven al Inicio, y
- *      los que mueven el mapa acaban en el mapa;
+ *      los que mueven el mapa acaban en el mapa; y las tres ventanas de los modos (el selector, los creditos de las fotos y
+ *      las capas) se cierran con «atras» y con Escape, sin mover lo de debajo, y el foco entra en ellas y vuelve;
  *   5. cinco anchos (320 a 430), once idiomas y tres modos: nada se sale de la pantalla, nada se corta en la barra ni en
  *      las tarjetas, ninguna palabra se parte por la mitad ni se sale de su boton (tampoco en la bienvenida, en el selector
  *      ni en la tarjeta del lugar), y todo lo que se toca mide 44 px o mas;
@@ -142,6 +143,17 @@ const espera = (p, ms) => p.waitForTimeout(ms);
     }
     await p.evaluate(() => { toggleBusPanel(); }); await espera(p, 300); await p.evaluate(() => { map.fitBounds([[28.4, -16.4], [28.5, -16.2]]); }); await espera(p, 200); e = await est(p); ok(e.vista === 'inicio' && e.panel, 'algo mueve el mapa con un panel delante: el panel no se quita', e);
     await p.evaluate(() => closeBusPanel()); await espera(p, 450); e = await est(p); ok(e.vista === 'mapa', '…y al cerrarlo, a la vista el mapa', e);
+    for (const [n, v, boton] of [['el selector', 'mas', () => TG_MODOS.elegir()], ['los créditos de las fotos', 'mas', '.mo-legal > button:last-child'], ['las capas', 'mapa', '.mo-mapa-lado .mo-cps']]) {
+      const abre = async () => { await p.evaluate(v => TG_MODOS.ir(v), v); await espera(p, 350); if (typeof boton === 'string') await p.evaluate(s => { const b = document.querySelector(s); b.focus(); b.click(); }, boton); else await p.evaluate(boton); await espera(p, 350); };
+      const mira = () => p.evaluate(s => { const c = document.querySelector('.mo-elegir.ab'), f = document.activeElement; return { abierta: !!c, foco: c ? c.contains(f) : !s || f === document.querySelector(s), vista: TG_MODOS.vista(), modo: TG_MODOS.modo(), de: document.querySelectorAll('.mo-elegir').length }; }, typeof boton === 'string' ? boton : null);
+      const malas = [];
+      for (const [q, cierra] of [['atrás', atras], ['Escape', async () => { await p.keyboard.press('Escape'); await espera(p, 350); }]]) {
+        await abre(); const uno = await mira(); if (n === 'el selector') { await p.evaluate(() => document.querySelector('.mo-elegir [data-m="oro"]').click()); await espera(p, 250); } await cierra(); const dos = await mira();
+        if (!uno.abierta || uno.de !== 1 || !uno.foco || dos.abierta || !dos.foco || dos.vista !== v || dos.modo !== 'jerome') malas.push([q, uno, dos]);
+      }
+      await atras(); const casa = await est(p); if (casa.vista !== 'inicio') malas.push(['y otro «atrás», al Inicio', casa]);
+      ok(!malas.length, n + ': «atrás» y Escape la cierran, lo de debajo sigue igual y el foco entra y vuelve; otro «atrás», al Inicio', malas);
+    }
     await p.tap('#v19-nav-fav'); await espera(p, 250); ok(await p.evaluate(() => document.querySelectorAll('#mo-favoritos .mo-fav').length === 1), 'los favoritos, en lista');
     await p.tap('#mo-favoritos .mo-fav > button:last-child'); await espera(p, 700); e = await est(p); ok(e.vista === 'favoritos' && await p.evaluate(() => favorites.size === 0 && !!document.querySelector('#mo-favoritos .mo-vac')), 'quitar uno desde la lista no se lleva a nadie al mapa', e);
     await p.tap('.mo-aviso button'); await espera(p, 250); ok(await p.evaluate(() => favorites.has('teresitas')), '…y se puede deshacer');

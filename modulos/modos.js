@@ -235,7 +235,7 @@
   function movil() { return !!anchoMovil.matches; }
 
   /* ── EL MODO: leer, guardar, previa, aplicar, cancelar y deshacer ── */
-  var S = { modo: null, puesto: null, vista: 'inicio', listo: false, pendiente: false, ficha: null, elegir: null, antes: null, visto: {} };
+  var S = { modo: null, puesto: null, vista: 'inicio', listo: false, pendiente: false, ficha: null, elegir: null, ventana: null, antes: null, visto: {} };
   function leer() {
     try { var o = JSON.parse(localStorage.getItem(CLAVE)); return o && MODOS[o.m] ? o.m : null; } catch (e) { return null; }
   }
@@ -565,14 +565,27 @@
     c.appendChild(pie);
     encajarTodo(); c.scrollTop = y;
   }
+  /* las ventanas de los modos (el selector, los creditos de las fotos y las capas): el foco entra en ellas y, al cerrarlas,
+     vuelve adonde estaba; y las cierran su boton, Escape y «atrás» (registrarAtras) */
+  function ventana(c, cerrar) {
+    S.ventana = { c: c, cerrar: cerrar, foco: D.activeElement };
+    c.addEventListener('keydown', function (e) { if (e.key === 'Escape') { e.stopPropagation(); cerrar(); } });
+    D.body.appendChild(c); c.classList.add('ab');
+  }
+  function quitarVentana(c) {
+    var v = S.ventana; if (c.parentNode) c.parentNode.removeChild(c);
+    if (!v || v.c !== c) return;
+    S.ventana = null; try { if (v.foco && v.foco.isConnected) v.foco.focus({ preventScroll: true }); } catch (e) {}
+  }
+  function entrarEn(b) { try { b.focus({ preventScroll: true }); } catch (e) {} }
   function creditos() {
     var c = h('div', { cls: 'mo-elegir', role: 'dialog', 'aria-modal': 'true', 'aria-label': T('modoFotos') });
-    var fuera = function () { if (c.parentNode) c.parentNode.removeChild(c); };
+    var fuera = function () { quitarVentana(c); }, si = bt({ cls: 'mo-si', txt: T('ariaCerrar'), toque: fuera });
     c.appendChild(h('h2', { txt: T('modoFotos') }));
     c.appendChild(h('p', { txt: T('modoFotosRec') }));
     c.appendChild(h('div', { cls: 'mo-lis', 'data-sin-traducir': 'autores y licencias' }, Object.keys(FOTOS).map(function (k) { var f = FOTOS[k], p = lugar(k); return h('p', { style: 'margin:0 0 10px;line-height:1.45' }, [h('b', { txt: p ? nombreLugar(p).split(' · ')[0] : k }), h('br'), f.a + ' · ' + f.l + ' · ', h('a', { href: f.u, target: '_blank', rel: 'noopener noreferrer', style: 'color:inherit', txt: 'Wikimedia Commons' })]); })));
-    c.appendChild(h('div', { cls: 'mo-bts' }, bt({ cls: 'mo-si', txt: T('ariaCerrar'), toque: fuera })));
-    D.body.appendChild(c); c.classList.add('ab');
+    c.appendChild(h('div', { cls: 'mo-bts' }, si));
+    ventana(c, fuera); entrarEn(si);
   }
 
   /* ── LOS FAVORITOS, EN LISTA ── */
@@ -629,7 +642,7 @@
   function ubicar() { try { if (typeof activarGPS === 'function') activarGPS(); else toca('gps-btn'); } catch (e) {} }
   /* las capas: el menu de siempre vive en la barra de arriba, que aqui no se ve; se saca al lado de su boton */
   function capas() {
-    var c = h('div', { cls: 'mo-elegir', role: 'dialog', 'aria-modal': 'true', 'aria-label': T('tCapasMapa') }), fuera = function () { if (c.parentNode) c.parentNode.removeChild(c); };
+    var c = h('div', { cls: 'mo-elegir', role: 'dialog', 'aria-modal': 'true', 'aria-label': T('tCapasMapa') }), fuera = function () { quitarVentana(c); };
     c.appendChild(h('h2', { txt: T('tCapasMapa') }));
     var ls = h('div', { cls: 'mo-lis', style: 'padding:6px 4px 0' });
     ['streets', 'satellite', 'topo', 'isla'].forEach(function (k) {
@@ -637,7 +650,7 @@
       ls.appendChild(bt({ cls: 'mo-li', style: 'min-height:58px', 'aria-pressed': String(o.classList.contains('active')), toque: function () { setStyleFromMenu(k); fuera(); } }, [h('span', { cls: 't', txt: n.textContent }), o.classList.contains('active') ? ic('check', 'mo-ir') : null]));
     });
     c.appendChild(ls); c.appendChild(h('div', { cls: 'mo-bts' }, bt({ cls: 'mo-no', txt: T('ariaCerrar'), toque: fuera })));
-    D.body.appendChild(c); c.classList.add('ab');
+    ventana(c, fuera); entrarEn(ls.querySelector('[aria-pressed="true"]') || ls.querySelector('button'));
   }
 
   /* ── LA TARJETA DEL LUGAR ── */
@@ -792,33 +805,33 @@
     var si = function (v) { return function () { return !!(S.listo && S.modo && movil() && S.vista === v && !bienvenidaAbierta()); }; }, casa = function () { ir('inicio'); };
     window.TG_ATRAS.registrar([
       ['modo-mapa', null, si('mapa'), casa], ['modo-mas', null, si('mas'), casa], ['modo-favoritos', null, si('favoritos'), casa],
-      ['modo-ficha', null, function () { return H.classList.contains('mo-hay-ficha') && S.vista === 'mapa'; }, function () { map.closePopup(); }]
+      ['modo-ficha', null, function () { return H.classList.contains('mo-hay-ficha') && S.vista === 'mapa'; }, function () { map.closePopup(); }],
+      ['modo-elegir', null, function () { return !!S.ventana; }, function () { S.ventana.cerrar(); }]
     ]);
   }
 
   /* ── EL SELECTOR ── tocar uno lo pone al momento (previa); «Cancelar» devuelve el de antes; «Usar este estilo» lo guarda */
   function elegir() {
     if (S.elegir) return;
-    var de = S.puesto || S.modo, c = h('div', { cls: 'mo-elegir', id: 'mo-elegir', role: 'dialog', 'aria-modal': 'true', 'aria-labelledby': 'mo-elegir-t' }), foco = D.activeElement;
+    var de = S.puesto || S.modo, c = h('div', { cls: 'mo-elegir', id: 'mo-elegir', role: 'dialog', 'aria-modal': 'true', 'aria-labelledby': 'mo-elegir-t' });
     var que = h('p', { cls: 'mo-que', 'aria-live': 'polite' }), ops = h('div', { cls: 'mo-tres-c', role: 'radiogroup', 'aria-labelledby': 'mo-elegir-t' });
     function pinta() {
       Array.prototype.forEach.call(ops.children, function (b) { var m = b.getAttribute('data-m'), si = m === S.modo; b.setAttribute('aria-checked', String(si)); b.querySelector('small').textContent = m === de ? T('modoEnUso') : si ? T('modoVistaPrevia') : ''; });
       que.textContent = T(MODOS[S.modo].q);
     }
-    function fuera() { S.elegir = null; if (c.parentNode) c.parentNode.removeChild(c); try { if (foco && foco.isConnected) foco.focus({ preventScroll: true }); } catch (e) {} }
+    function fuera() { S.elegir = null; quitarVentana(c); }
+    function cancelar() { if (S.modo !== de) { vestir(de); repintarCapas(); } fuera(); }
     ORDEN.forEach(function (m) {
       ops.appendChild(bt({ cls: 'mo-op', role: 'radio', 'data-m': m, toque: function () { if (S.modo !== m) { vestir(m); repintarCapas(); } pinta(); } }, [h('img', { src: DIR + 'vista-' + m + '.webp', alt: '', width: 220, height: 262 }), h('span', { txt: T(MODOS[m].n) }), h('small')]));
     });
     c.appendChild(h('h2', { id: 'mo-elegir-t', txt: T('modoElija') })); c.appendChild(h('p', { txt: T('modoElijaTxt') })); c.appendChild(ops); c.appendChild(que);
     c.appendChild(h('div', { cls: 'mo-bts' }, [
-      bt({ cls: 'mo-no', txt: T('cuentaBorrarNo'), toque: function () { if (S.modo !== de) { vestir(de); repintarCapas(); } fuera(); } }),
+      bt({ cls: 'mo-no', txt: T('cuentaBorrarNo'), toque: cancelar }),
       bt({ cls: 'mo-si', txt: T('modoUsar'), toque: function () { var m = S.modo; S.puesto = de; fuera(); aplicar(m, m === de); if (m === de) guardar(m); } })
     ]));
     if (window.MODOS_PRUEBA) c.appendChild(bt({ cls: 'mo-clas', txt: T('modoClasico'), toque: function () { fuera(); quitar(); } }));
-    c.addEventListener('keydown', function (e) { if (e.key === 'Escape') { if (S.modo !== de) { vestir(de); repintarCapas(); } fuera(); } });
-    S.elegir = { cerrar: function () { if (S.modo !== de) { vestir(de); repintarCapas(); } fuera(); } };
-    D.body.appendChild(c); c.classList.add('ab'); pinta(); encajarTodo();
-    try { ops.querySelector('[aria-checked="true"]').focus({ preventScroll: true }); } catch (e) {}
+    S.elegir = { cerrar: cancelar };
+    ventana(c, cancelar); pinta(); encajarTodo(); entrarEn(ops.querySelector('[aria-checked="true"]'));
   }
   function repintarCapas() { if (S.vista === 'mas') pintarMas(); if (S.vista === 'favoritos') pintarFavoritos(); }
 
