@@ -98,6 +98,8 @@ async function openMeteo(pg) {
       : r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(fichero) }));
     await pg.goto(BASE, { waitUntil: 'load' });
     await pg.waitForFunction(() => typeof setLang === 'function' && typeof renderWxAlerts === 'function', null, { timeout: 30000 });
+    // aqui siempre es de dia, a la hora que se pase: de noche no se recomienda ninguna playa, y eso lo mira probar_mar.js
+    await pg.evaluate(() => { TGO_SOL.noche = () => false; });
     await pg.evaluate(l => { try { setLang(l); } catch (e) {} }, lang);
     await pg.evaluate(() => fetchWxAlerts());
     return { pg, errores };

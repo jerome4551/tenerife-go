@@ -2140,13 +2140,6 @@
   },
   {
    "tabla": "(anonima)",
-   "clave": "ariaCerrarPlanificador",
-   "forma": "texto",
-   "es": "Cerrar planificador",
-   "ro": "Închideți planificatorul"
-  },
-  {
-   "tabla": "(anonima)",
    "clave": "ariaFiestasPanel",
    "forma": "texto",
    "es": "Fiestas y tradiciones de Tenerife",
@@ -2445,13 +2438,6 @@
    "forma": "texto",
    "es": "Microclimas",
    "ro": "Microclimate"
-  },
-  {
-   "tabla": "(anonima)",
-   "clave": "tInfoApp",
-   "forma": "texto",
-   "es": "Información de la app",
-   "ro": "Informații despre aplicație"
   },
   {
    "tabla": "(anonima)",
@@ -3243,6 +3229,20 @@
    "forma": "texto",
    "es": "Hoy no hay ninguna playa que recomendar: donde el mar lo permite, AEMET tiene aviso en la costa.",
    "ro": "Azi nu putem recomanda nicio plajă: acolo unde marea o permite, AEMET a emis avertizări pentru coastă."
+  },
+  {
+   "tabla": "(anonima)",
+   "clave": "banoNoche",
+   "forma": "texto",
+   "es": "De noche no se bañe.",
+   "ro": "Nu faceți baie noaptea."
+  },
+  {
+   "tabla": "(anonima)",
+   "clave": "banoNocheVuelve",
+   "forma": "texto",
+   "es": "Las playas recomendadas vuelven al salir el sol: {h}.",
+   "ro": "Plajele recomandate revin la răsăritul soarelui: {h}."
   },
   {
    "tabla": "(anonima)",

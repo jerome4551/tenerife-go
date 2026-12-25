@@ -92,7 +92,8 @@ const EN_LA_PAGINA = async () => {
     window.fetchPlayasHoyCached = async lista => { pedidos = lista.map(x => x.id); return null; };
     let holder = document.getElementById('bano-hoy-holder'), puesto = false;
     if (!holder) { holder = document.createElement('div'); holder.id = 'bano-hoy-holder'; document.body.appendChild(holder); puesto = true; }
-    try { await renderBanoHoy(); } finally { window.fetchPlayasHoyCached = orig; if (puesto) holder.remove(); }
+    const noche = TGO_SOL.noche; TGO_SOL.noche = () => false;      // de noche no se pide ninguna (nota 153)
+    try { await renderBanoHoy(); } finally { window.fetchPlayasHoyCached = orig; TGO_SOL.noche = noche; if (puesto) holder.remove(); }
     return pedidos;
   };
   const ruta = () => Object.keys(DAY_TRIP_ZONES).flatMap(z => {

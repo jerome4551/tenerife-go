@@ -13,6 +13,9 @@
  *   · las playas y las costas dicen de cuando son sus datos: la hora de Open-Meteo, no
  *     la del telefono; ayer, a la una, en verano y en un telefono con otra hora;
  *   · si fallan las costas, el panel dice que es eso lo que falla;
+ *   · de noche no se recomienda ninguna playa ni se manda a nadie al agua, y se dice
+ *     cuando vuelven: de la puesta a la salida del sol en la isla, tenga la hora que
+ *     tenga el telefono (contra Astronomy Engine, un año entero);
  *   · ninguna playa recomendada pasa de su media hora: ni al abrir el panel horas
  *     despues con la red colgada, ni con el panel abierto;
  *   · ↻ pide tambien las playas, pero solo si hay un dato mas nuevo que pedir;
@@ -52,7 +55,7 @@ function consulta(url) {
 
   /* abre la app con el reloj en «ahora» y Open-Meteo diciendo que sus datos son de «dato» (hora de Canarias) */
   async function abrir(o) {
-    o = Object.assign({ ahora: '2026-12-24T20:20:00Z', dato: '2026-12-24T20:15', desfase: 0, lang: 'es', zona: 'Atlantic/Canary', ancho: 390, alto: 844 }, o);
+    o = Object.assign({ ahora: '2026-12-24T12:20:00Z', dato: '2026-12-24T12:15', desfase: 0, lang: 'es', zona: 'Atlantic/Canary', ancho: 390, alto: 844 }, o);
     const ctx = await nav.newContext({ viewport: { width: o.ancho, height: o.alto }, isMobile: true, hasTouch: true, serviceWorkers: 'block', timezoneId: o.zona });
     const pg = await ctx.newPage();
     pg.errores = []; pg.on('pageerror', e => pg.errores.push(e.message));
@@ -123,6 +126,7 @@ function consulta(url) {
       sinBajar: !!a && a.height > 0 && a.top >= q.top && a.bottom <= q.bottom + 0.5, pegada: H.nextElementSibling === A,
       letra: letra(A), letraHora: letra(P.querySelector('.bano-hoy-sub')), letraCostas: letra(P.querySelector('.mar-datos')),
       costas: P.querySelectorAll('#mar-list .mar-row').length, horaCostas: t('.mar-datos'), mensaje: t('#mar-list .mar-msg'),
+      sinPlayas: ve(H) && !H.querySelector('[data-bano-id]') ? H.innerText.replace(/\s+/g, ' ').trim() : '', consejo: t('#mar-list .mar-guide'),
       titulo: t('#mar-title'), alerta: document.getElementById('mar-btn').classList.contains('alerta')
     };
   });
@@ -139,7 +143,7 @@ function consulta(url) {
   await pg.cerrar();
   for (const [f, dice] of [[429, 'un 429 (Open-Meteo corta)'], [503, 'un 503'], ['red', 'sin red'], ['sin lectura', 'el modelo sin lectura']]) {
     pg = await abrir({ falla: { costas: f } }); await pg.toca('mar-btn'); x = await leer(pg);
-    caso(`las costas, ${dice}: las playas siguen, con su hora, y la advertencia tambien`, advertida(x) && x.playas === 3 && x.costas === 0 && /hoy a las 20:15/.test(x.horaPlayas), x);
+    caso(`las costas, ${dice}: las playas siguen, con su hora, y la advertencia tambien`, advertida(x) && x.playas === 3 && x.costas === 0 && /hoy a las 12:15/.test(x.horaPlayas), x);
     if (f !== 'sin lectura') caso(`  y dice que lo que falla es la prevision por costas, no la conexion ni el mar entero`, x.mensaje === FALLO, x.mensaje);
     await pg.cerrar();
   }
@@ -157,6 +161,53 @@ function consulta(url) {
   caso('sin red y sin nada guardado: ninguna playa, y la advertencia', advertida(x) && x.playas === 0 && x.costas === 0 && x.mensaje === FALLO, x);
   await pg.cerrar();
 
+  console.log('=== de noche, ninguna ===');
+  const NOCHE = h => '🌙 De noche no se bañe. Las playas recomendadas vuelven al salir el sol: ' + h + '.';
+  const alSol = async pg => { const h = (await pg.evaluate(() => { document.getElementById('mc-btn').click(); const t = document.querySelector('.mc-sunset-time').textContent; document.getElementById('mc-btn').click(); return t; })).match(/(\d\d):(\d\d)/); return h[0]; };
+  pg = await abrir({ ahora: '2026-12-24T20:20:00Z', dato: '2026-12-24T20:15', ola: [1.1, 6] }); const alArrancar = pg.pedido.slice(); await pg.toca('mar-btn'); x = await leer(pg);
+  caso('a las 20:20 del 24 de diciembre: ninguna; lo dice, y cuando vuelven; la advertencia, pegada', x.playas === 0 && x.sinPlayas === NOCHE('mañana a las 07:56') && advertida(x), x);
+  caso('las costas siguen, con su dato; y no mandan a nadie al agua', x.costas === 7 && /hoy a las 20:15/.test(x.horaCostas) && x.consejo === 'Hay movimiento. De noche no se bañe.', x);
+  caso('y no se pide ninguna playa, ni al arrancar ni al abrir', !alArrancar.concat(pg.pedido).some(q => /playas|viento/.test(q)), pg.pedido);
+  await pg.toca('mar-refresh'); caso('ni con ↻', !pg.pedido.some(q => /playas|viento/.test(q)) && (await leer(pg)).sinPlayas === NOCHE('mañana a las 07:56'), pg.pedido);
+  await pg.cerrar();
+  for (const [que, o, debe] of [
+    ['a las cinco de la mañana', { ahora: '2026-12-25T05:00:00Z', dato: '2026-12-25T05:00' }, NOCHE('hoy a las 07:56')],
+    ['en julio, a las 21:30 de la isla', { ahora: '2027-07-10T20:30:00Z', dato: '2027-07-10T21:30', desfase: 3600 }, NOCHE('mañana a las 07:17')],
+    ['a las 20:30 de Sofia, que en la isla son las 18:30', { ahora: '2026-12-24T18:30:00Z', dato: '2026-12-24T18:30', zona: 'Europe/Sofia' }, NOCHE('mañana a las 07:56 (hora de Canarias)')],
+    ['a las 19:30 de Sofia, que en la isla son las 17:30 y hay sol', { ahora: '2026-12-24T17:30:00Z', dato: '2026-12-24T17:30', zona: 'Europe/Sofia' }, null],
+    ['en julio, a las 20:50 de la isla, todavia con sol', { ahora: '2027-07-10T19:50:00Z', dato: '2027-07-10T20:45', desfase: 3600 }, null]
+  ]) {
+    pg = await abrir(o); await pg.toca('mar-btn'); x = await leer(pg);
+    caso(`${que}: ${debe ? 'ninguna' : 'tres'}`, debe ? x.playas === 0 && x.sinPlayas === debe : x.playas === 3, x);
+    await pg.cerrar();
+  }
+  pg = await abrir({ ahora: '2026-12-24T18:10:00Z', dato: '2026-12-24T18:00', ola: [1.1, 6] }); await pg.toca('mar-btn'); x = await leer(pg);
+  const puesta = await alSol(pg); await pg.evaluate(() => { const p = document.getElementById('mar-panel'); if (p.style.display !== 'block') document.getElementById('mar-btn').click(); }); await pg.pasa(500);
+  const faltan = (Date.parse('2026-12-24T' + puesta + ':00Z') - await pg.evaluate(() => Date.now()));
+  pg.pedido.length = 0; await pg.pasa(faltan - 45000); const antes = await leer(pg); await pg.pasa(90000); const despues = await leer(pg);
+  caso(`con el panel abierto al ponerse el sol, a la hora que dice el panel del tiempo (${puesta}): hay tres hasta entonces y ninguna despues, sin pedir nada`, faltan > 0 && x.playas === 3 && antes.playas === 3 && despues.playas === 0 && despues.sinPlayas === NOCHE('mañana a las 07:56') && !pg.pedido.length, [faltan, antes, despues, pg.pedido]);
+  caso('y el consejo de las costas cambia con el', antes.consejo === 'Hay movimiento. Báñese en playas con socorrista y no se aleje.' && despues.consejo === 'Hay movimiento. De noche no se bañe.', [antes.consejo, despues.consejo]);
+  await pg.cerrar();
+  pg = await abrir({ ahora: '2026-12-25T07:50:00Z', dato: '2026-12-25T07:45' }); await pg.toca('mar-btn'); x = await leer(pg); await pg.pasa(await pg.evaluate(() => TGO_SOL.sale(Date.now()) - Date.now()) + 200); await pg.pasa(500); const luz = await leer(pg);
+  caso('con el panel abierto al salir el sol: vuelven', x.playas === 0 && luz.playas === 3, [x, luz]);
+  await pg.cerrar();
+  pg = await abrir({ ahora: '2026-12-24T17:00:00Z', dato: '2026-12-24T17:00' }); await pg.toca('mar-btn'); x = await leer(pg); pg.om.dato = '2026-12-24T21:00'; await pg.desbloquea('2026-12-24T21:00:00Z'); const vuelto = await leer(pg);
+  caso('el movil, bloqueado a las 17:00 y desbloqueado a las 21:00: ninguna', x.playas === 3 && vuelto.playas === 0 && vuelto.sinPlayas === NOCHE('mañana a las 07:56'), [x, vuelto]);
+  await pg.cerrar();
+  pg = await abrir({ ahora: '2026-12-24T18:16:00Z', dato: '2026-12-24T18:15', falla: { playas: 'espera' } }); await pg.toca('mar-btn', 500); await pg.clock.setSystemTime(new Date('2026-12-24T18:18:00Z')); await pg.suelta(); x = await leer(pg);
+  caso('pedidas con el ultimo sol y llegadas ya de noche: ninguna', x.playas === 0 && x.sinPlayas === NOCHE('mañana a las 07:56'), x);
+  await pg.cerrar();
+  pg = await abrir();
+  {
+    const A = require(require('path').join(__dirname, '..', 'vendor', 'astronomy.browser.min.js')), obs = new A.Observer(28.29, -16.63, 0), dias = [];
+    for (let d = Date.UTC(2027, 0, 1); d < Date.UTC(2028, 0, 1); d += 864e5) dias.push(d);
+    const suyo = await pg.evaluate(ds => ds.map(d => [TGO_SOL.sale(d), TGO_SOL.pone(d)]), dias);
+    let peor = 0; dias.forEach((d, i) => [1, -1].forEach((dir, j) => { peor = Math.max(peor, Math.abs(A.SearchRiseSet(A.Body.Sun, obs, dir, new Date(d), 1).date - suyo[i][j])); }));
+    caso(`la salida y la puesta de los 365 dias de 2027, contra Astronomy Engine: ${Math.round(peor / 1000)} s, la mayor diferencia`, peor < 9e4);
+    caso('de dia y de noche, sin huecos: a cada minuto de un dia, la proxima puesta o la proxima salida es la que toca', await pg.evaluate(() => { let c = 0, v = TGO_SOL.noche(Date.UTC(2027, 2, 28)); for (let t = Date.UTC(2027, 2, 28); t < Date.UTC(2027, 2, 29); t += 6e4) { const n = TGO_SOL.noche(t); if (n !== v) { c++; v = n; } if (TGO_SOL.sale(t) <= t || TGO_SOL.pone(t) <= t || (n ? TGO_SOL.sale(t) > TGO_SOL.pone(t) : TGO_SOL.pone(t) > TGO_SOL.sale(t))) return false; } return c === 2; }));
+  }
+  await pg.cerrar();
+
   console.log('=== abierto con la consulta del arranque todavia en camino ===');
   pg = await abrir({ falla: { ligera: 'colgada', costas: 'espera' } }); await pg.toca('mar-btn'); x = await leer(pg);
   caso('el panel sale entero: su titulo, «Consultando…» y la advertencia (salia sin titulo, sin costas y sin una palabra)', x.titulo === '🌊 El mar hoy' && /^Consultando/.test(x.mensaje) && advertida(x), x);
@@ -172,14 +223,14 @@ function consulta(url) {
   await pg.cerrar();
 
   console.log('=== el movil bloqueado con el panel abierto ===');
-  pg = await abrir(); await pg.toca('mar-btn'); pg.om.dato = '2026-12-24T22:45'; pg.pedido.length = 0; await pg.desbloquea('2026-12-24T22:50:00Z'); x = await leer(pg);
-  caso('al desbloquearlo dos horas y media despues: las playas y las costas, pedidas y con su hora nueva', /22:45/.test(x.horaPlayas) && /22:45/.test(x.horaCostas) && pg.pedido.slice().sort().join() === 'costas,playas,viento', [x.horaPlayas, x.horaCostas, pg.pedido]);
-  pg.pedido.length = 0; await pg.desbloquea('2026-12-24T23:00:00Z');
+  pg = await abrir(); await pg.toca('mar-btn'); pg.om.dato = '2026-12-24T14:45'; pg.pedido.length = 0; await pg.desbloquea('2026-12-24T14:50:00Z'); x = await leer(pg);
+  caso('al desbloquearlo dos horas y media despues: las playas y las costas, pedidas y con su hora nueva', /14:45/.test(x.horaPlayas) && /14:45/.test(x.horaCostas) && pg.pedido.slice().sort().join() === 'costas,playas,viento', [x.horaPlayas, x.horaCostas, pg.pedido]);
+  pg.pedido.length = 0; await pg.desbloquea('2026-12-24T15:00:00Z');
   caso('a los diez minutos: nada, que lo pintado todavia vale', pg.pedido.length === 0, pg.pedido);
-  pg.om.falla = { todo: 'red' }; await pg.desbloquea('2026-12-25T01:00:00Z'); x = await leer(pg);
+  pg.om.falla = { todo: 'red' }; await pg.desbloquea('2026-12-24T17:00:00Z'); x = await leer(pg);
   caso('y sin red: ni las playas ni las costas de antes', x.playas === 0 && x.costas === 0 && x.mensaje === FALLO && advertida(x), x);
   await pg.cerrar();
-  pg = await abrir(); pg.pedido.length = 0; await pg.desbloquea('2026-12-24T23:50:00Z');
+  pg = await abrir(); pg.pedido.length = 0; await pg.desbloquea('2026-12-24T17:50:00Z');
   caso('con el panel cerrado, al volver no se pide nada', pg.pedido.length === 0, pg.pedido);
   await pg.cerrar();
 
@@ -193,30 +244,31 @@ function consulta(url) {
 
   console.log('=== de cuando es cada dato ===');
   pg = await abrir(); await pg.toca('mar-btn'); x = await leer(pg);
-  caso('las playas: «Datos de viento y mar: hoy a las 20:15», la hora de Open-Meteo y no la del telefono (20:20)', x.horaPlayas === 'Datos de viento y mar: hoy a las 20:15 · se descartan las costas movidas', x.horaPlayas);
-  caso('las costas: «Datos del mar: hoy a las 20:15»', x.horaCostas === 'Datos del mar: hoy a las 20:15', x.horaCostas);
-  await pg.toca('mar-close', 0); pg.om.dato = '2026-12-24T20:30'; pg.om.falla = { playas: 'red', viento: 'red' };
+  caso('las playas: «Datos de viento y mar: hoy a las 12:15», la hora de Open-Meteo y no la del telefono (12:20)', x.horaPlayas === 'Datos de viento y mar: hoy a las 12:15 · se descartan las costas movidas', x.horaPlayas);
+  caso('las costas: «Datos del mar: hoy a las 12:15»', x.horaCostas === 'Datos del mar: hoy a las 12:15', x.horaCostas);
+  await pg.toca('mar-close', 0); pg.om.dato = '2026-12-24T12:30'; pg.om.falla = { playas: 'red', viento: 'red' };
   await pg.pasa(20 * MIN); await pg.evaluate(() => localStorage.removeItem('tgo_mar_cache_v1')); await pg.toca('mar-btn'); x = await leer(pg);
-  caso('a los 20 minutos, las playas de lo guardado (20:15) y las costas recien pedidas (20:30): cada una dice la suya', x.playas === 3 && /hoy a las 20:15/.test(x.horaPlayas) && x.costas === 7 && /hoy a las 20:30/.test(x.horaCostas), [x.horaPlayas, x.horaCostas]);
+  caso('a los 20 minutos, las playas de lo guardado (12:15) y las costas recien pedidas (12:30): cada una dice la suya', x.playas === 3 && /hoy a las 12:15/.test(x.horaPlayas) && x.costas === 7 && /hoy a las 12:30/.test(x.horaCostas), [x.horaPlayas, x.horaCostas]);
   await pg.cerrar();
   const horas = [
-    ['el viento, un cuarto de hora mas viejo que el mar: vale el mas viejo', { datoViento: '2026-12-24T20:00' }, /: hoy a las 20:00 ·/],
-    ['pasada la medianoche, un dato de las 23:45', { ahora: '2026-12-25T00:05:00Z', dato: '2026-12-24T23:45' }, /: ayer a las 23:45 ·/],
-    ['a la una', { ahora: '2026-12-25T01:20:00Z', dato: '2026-12-25T01:15' }, /: hoy a la 01:15 ·/],
+    ['el viento, un cuarto de hora mas viejo que el mar: vale el mas viejo', { datoViento: '2026-12-24T12:00' }, /: hoy a las 12:00 ·/],
+    ['pasada la medianoche, un dato de las 23:45', { ahora: '2026-12-25T00:05:00Z', dato: '2026-12-24T23:45' }, /: ayer a las 23:45$/],
+    ['a la una', { ahora: '2026-12-25T01:20:00Z', dato: '2026-12-25T01:15' }, /: hoy a la 01:15$/],
     ['en julio (Canarias, una hora por delante de UTC)', { ahora: '2027-07-10T16:20:00Z', dato: '2027-07-10T17:15', desfase: 3600 }, /: hoy a las 17:15 ·/],
-    ['un telefono con la hora de Sofia: lo dice', { zona: 'Europe/Sofia' }, /: hoy a las 20:15 \(hora de Canarias\) ·/],
-    ['uno con la de Londres, que es la misma: no lo dice', { zona: 'Europe/London' }, /: hoy a las 20:15 ·/]
+    ['un telefono con la hora de Sofia: lo dice', { zona: 'Europe/Sofia' }, /: hoy a las 12:15 \(hora de Canarias\) ·/],
+    ['uno con la de Londres, que es la misma: no lo dice', { zona: 'Europe/London' }, /: hoy a las 12:15 ·/]
   ];
   for (const [que, o, re] of horas) {
     pg = await abrir(o);
     if (o.datoViento) { pg.om.datoViento = o.datoViento; await pg.evaluate(() => { localStorage.removeItem('tgo_bano_cache_v2'); return renderBanoHoy(); }); }
     await pg.toca('mar-btn'); x = await leer(pg);
-    caso(`${que}: «${(x.horaPlayas.split(' · ')[0] || '')}»`, re.test(x.horaPlayas) && x.playas === 3, x.horaPlayas);
+    const hora = x.playas ? x.horaPlayas : x.horaCostas;         // de noche, sin playas: la de las costas
+    caso(`${que}: «${(hora.split(' · ')[0] || '')}»`, re.test(hora) && x.playas === (/T0[01]:/.test(o.ahora || '') ? 0 : 3), hora);
     await pg.cerrar();
   }
   pg = await abrir(); await pg.evaluate(() => { const c = JSON.parse(localStorage.getItem('tgo_bano_cache_v2')); delete c.hora; localStorage.setItem('tgo_bano_cache_v2', JSON.stringify(c)); });
   await pg.toca('mar-btn'); x = await leer(pg);
-  caso('lo guardado por la version anterior, sin hora: dice cuando se pidio', x.playas === 3 && /: hoy a las 20:20 ·/.test(x.horaPlayas), x.horaPlayas);
+  caso('lo guardado por la version anterior, sin hora: dice cuando se pidio', x.playas === 3 && /: hoy a las 12:20 ·/.test(x.horaPlayas), x.horaPlayas);
   await pg.cerrar();
 
   console.log('=== ninguna recomendacion pasa de su media hora ===');
@@ -226,8 +278,8 @@ function consulta(url) {
   await pg.pasa(10000); x = await leer(pg);
   caso('ni cuando la red se rinde', x.playas === 0 && x.mensaje === FALLO && advertida(x), x);
   await pg.cerrar();
-  pg = await abrir(); await pg.toca('mar-btn'); pg.om.dato = '2026-12-24T20:45'; pg.pedido.length = 0; await pg.vence(); x = await leer(pg);
-  caso('con el panel abierto mas de media hora: playas y costas se piden otra vez, con su hora nueva', x.playas === 3 && /20:45/.test(x.horaPlayas) && x.costas === 7 && /20:45/.test(x.horaCostas), [x, pg.pedido]);
+  pg = await abrir(); await pg.toca('mar-btn'); pg.om.dato = '2026-12-24T12:45'; pg.pedido.length = 0; await pg.vence(); x = await leer(pg);
+  caso('con el panel abierto mas de media hora: playas y costas se piden otra vez, con su hora nueva', x.playas === 3 && /12:45/.test(x.horaPlayas) && x.costas === 7 && /12:45/.test(x.horaCostas), [x, pg.pedido]);
   pg.om.falla = { todo: 'red' }; await pg.vence(); x = await leer(pg);
   caso('y si entonces no hay red, las playas se quitan y la advertencia sigue', x.playas === 0 && !x.horaPlayas && advertida(x), x);
   await pg.cerrar();
@@ -238,10 +290,10 @@ function consulta(url) {
   console.log('=== el boton ↻ ===');
   pg = await abrir(); await pg.toca('mar-btn'); pg.pedido.length = 0; await pg.toca('mar-refresh');
   caso('a los pocos minutos: solo las costas (el dato de las playas es el mismo hasta el cuarto de hora siguiente)', pg.pedido.join() === 'costas', pg.pedido);
-  await pg.pasa(12 * MIN); pg.om.dato = '2026-12-24T20:30'; pg.pedido.length = 0; await pg.toca('mar-refresh'); x = await leer(pg);
-  caso('con un dato nuevo: las playas y las costas, las dos con la hora nueva', pg.pedido.slice().sort().join() === 'costas,playas,viento' && x.playas === 3 && /20:30/.test(x.horaPlayas) && /20:30/.test(x.horaCostas), [pg.pedido, x.horaPlayas, x.horaCostas]);
+  await pg.pasa(12 * MIN); pg.om.dato = '2026-12-24T12:30'; pg.pedido.length = 0; await pg.toca('mar-refresh'); x = await leer(pg);
+  caso('con un dato nuevo: las playas y las costas, las dos con la hora nueva', pg.pedido.slice().sort().join() === 'costas,playas,viento' && x.playas === 3 && /12:30/.test(x.horaPlayas) && /12:30/.test(x.horaCostas), [pg.pedido, x.horaPlayas, x.horaCostas]);
   await pg.pasa(16 * MIN); pg.om.falla = { todo: 429 }; await pg.toca('mar-refresh'); x = await leer(pg);
-  caso('y si no contesta: las playas de antes, con su hora, y la advertencia', x.playas === 3 && /20:30/.test(x.horaPlayas) && x.mensaje === FALLO && advertida(x), x);
+  caso('y si no contesta: las playas de antes, con su hora, y la advertencia', x.playas === 3 && /12:30/.test(x.horaPlayas) && x.mensaje === FALLO && advertida(x), x);
   await pg.cerrar();
   pg = await abrir({ falla: { playas: 'red' } }); await pg.toca('mar-btn'); pg.om.falla = {}; pg.pedido.length = 0;
   await pg.evaluate(() => { document.getElementById('mar-refresh').click(); renderBanoHoy(); renderBanoHoy(true); }); await pg.pasa(1500); x = await leer(pg);
@@ -252,7 +304,7 @@ function consulta(url) {
   const castellano = /Previsi[oó]n Open|Datos de|Datos del|se descartan|No se ha podido|hoy a las|hora de Canarias/;
   for (const L of IDIOMAS) {
     pg = await abrir({ lang: L, zona: 'Europe/Sofia', falla: { costas: 429 } }); await pg.toca('mar-btn'); x = await leer(pg);
-    const fila = await pg.evaluate(() => ({ a: (UI_TX.marAdvertencia || {})[currentLang], canaria: UI_TX.wxHoraCanarias[currentLang], hoy: UI_TX.wxHoyA[currentLang].replace('{h}', wxHora('2026-12-24T20:15:00Z')) }));
+    const fila = await pg.evaluate(() => ({ a: (UI_TX.marAdvertencia || {})[currentLang], canaria: UI_TX.wxHoraCanarias[currentLang], hoy: UI_TX.wxHoyA[currentLang].replace('{h}', wxHora('2026-12-24T12:15:00Z')) }));
     pg.om.falla = {}; await pg.toca('mar-refresh'); const y = await leer(pg);
     const todo = [x.advertencia, x.horaPlayas, x.mensaje, y.horaCostas].join(' | ');
     caso(`[${L}] la advertencia, la hora de las playas y la de las costas, y el fallo, en su idioma`,
@@ -264,9 +316,21 @@ function consulta(url) {
     })());
     await pg.cerrar();
   }
+  for (const L of IDIOMAS) {
+    pg = await abrir({ lang: L, zona: 'Europe/Sofia', ahora: '2026-12-24T20:20:00Z', dato: '2026-12-24T20:15', ola: [1.1, 6] }); await pg.toca('mar-btn'); x = await leer(pg);
+    const z = await pg.evaluate(() => {
+      const de = (h, p) => TGO_MAR.estado({ waveH: h, waveP: p, swellH: 0.2, swellP: 6 }), casos = [[0.5, 7], [1.1, 6], [1.8, 6], [3, 8]], noche = casos.map(c => de(...c));
+      const q = TGO_SOL.noche; TGO_SOL.noche = () => false; const dia = casos.map(c => de(...c)); TGO_SOL.noche = q;
+      return { n: noche.map(e => e.consejo), d: dia.map(e => e.consejo), niveles: noche.map(e => e.nivel).join(), regla: UI_TX.banoNoche[currentLang], vuelve: UI_TX.banoNocheVuelve[currentLang], hora: TGO_AVISOS.momento(new Date(TGO_SOL.sale(Date.now())).toISOString()) };
+    });
+    const bien = i => { const uno = z.n[i].slice(0, z.n[i].length - z.regla.length).trim(); return z.n[i].endsWith(z.regla) && uno.length > 5 && /[.。]$/.test(uno) && z.d[i].startsWith(uno) && z.d[i].length > uno.length && z.d[i] !== z.n[i]; };
+    caso(`[${L}] de noche: ninguna playa, la regla y la hora de la salida, en su idioma`, x.playas === 0 && x.sinPlayas === '🌙 ' + z.regla + ' ' + z.vuelve.replace('{h}', z.hora) && /07:56/.test(z.hora) && !/[{}]|undefined/.test(x.sinPlayas) && (L === 'es' || !/noche|playas|mañana|Canarias\)/.test(x.sinPlayas)), [x.sinPlayas, z.hora]);
+    caso(`[${L}] y el consejo: en calma y moderado, como esta el mar y la regla; con mar fuerte o peligroso, el de siempre`, z.niveles === 'calma,moderado,fuerte,peligroso' && bien(0) && bien(1) && z.n[2] === z.d[2] && z.n[3] === z.d[3] && x.consejo === z.n[1], z);
+    await pg.cerrar();
+  }
   pg = await abrir({ falla: { costas: 503 } }); await pg.toca('mar-btn');
   const cambio = [];
-  for (const L of ['de', 'zh', 'ro', 'es']) { await pg.evaluate(l => setLang(l), L); await pg.pasa(400); const z = await leer(pg); const e = await pg.evaluate(() => [(UI_TX.marAdvertencia || {})[currentLang], UI_TX.wxHoyA[currentLang].replace('{h}', wxHora('2026-12-24T20:15:00Z'))]); if (z.advertencia !== e[0] || !z.horaPlayas.includes(e[1])) cambio.push([L, z.advertencia, z.horaPlayas]); }
+  for (const L of ['de', 'zh', 'ro', 'es']) { await pg.evaluate(l => setLang(l), L); await pg.pasa(400); const z = await leer(pg); const e = await pg.evaluate(() => [(UI_TX.marAdvertencia || {})[currentLang], UI_TX.wxHoyA[currentLang].replace('{h}', wxHora('2026-12-24T12:15:00Z'))]); if (z.advertencia !== e[0] || !z.horaPlayas.includes(e[1])) cambio.push([L, z.advertencia, z.horaPlayas]); }
   caso('al cambiar de idioma con el panel abierto, la advertencia y la hora de las playas cambian con el', !cambio.length, cambio);
   await pg.cerrar();
 
@@ -293,6 +357,9 @@ function consulta(url) {
     const r = await pg.evaluate(() => [...document.querySelectorAll('.popup-sea-details .popup-sea-k, .popup-sea-details .popup-sea-warn')].map(e => e.textContent).join(' | '));
     await pg.evaluate(() => map.closePopup()); await pg.pasa(400); return r;
   };
+  const gDia = await suGlobo(); await pg.clock.setSystemTime(new Date('2026-12-24T12:29:00Z'));
+  await pg.evaluate(() => { TGO_SOL.noche = () => true; }); pg.pedido.length = 0; const gNoche = await suGlobo(); await pg.evaluate(() => { TGO_SOL.noche = () => false; });
+  caso('de dia, el consejo de siempre; de noche no manda al agua, aunque el mar salga de lo guardado', /Báñese en playas con socorrista/.test(gDia) && /Hay movimiento\. De noche no se bañe\./.test(gNoche) && !/Báñese en playas/.test(gNoche) && !pg.pedido.some(q => /globo/.test(q)), [gDia, gNoche, pg.pedido]);
   const gEs = await suGlobo(); pg.pedido.length = 0; await pg.evaluate(() => setLang('de')); await pg.pasa(800); const gDe = await suGlobo();
   caso('al cambiar de idioma, el mismo globo sale en el nuevo, sin pedir otra vez el mar', /Olas/.test(gEs) && /Wellen/.test(gDe) && !/Olas|piscinas naturales|socorrista/i.test(gDe) && !pg.pedido.some(q => /globo/.test(q)), [gEs, gDe, pg.pedido]);
   await pg.cerrar();
