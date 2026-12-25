@@ -373,6 +373,7 @@ const A_MANO = async ({ idiomas, primera, preguntas, puesta, nombrados, noNombra
   console.log('\n=== lo escrito a mano ===');
   const cierra = id => d.datos.some(x => x.id === id && x.estado === 'cerrado');
   const sale = id => { const e = m.estados[id]; return !e || e === 'abierto'; };
+  const teno = () => cierra('faro-teno') || cierra('kayak-punta-teno');
   caso(`la puesta de sol: ${listaPuesta.length} sitios, cada uno con su ficha, y el que no la tiene (${listaPuesta.filter(x => !x[1]).map(x => x[0]).join(', ')}) no la tiene de verdad`,
     listaPuesta.length >= 3 && !Object.values(m.estados).includes('NO EXISTE')
     && listaPuesta.filter(x => !x[1]).every(([n]) => !m.nombres.some(y => PALABRA(y).includes(PALABRA(n).split(' ')[0]))), JSON.stringify([listaPuesta, m.estados]));
@@ -425,6 +426,20 @@ const A_MANO = async ({ idiomas, primera, preguntas, puesta, nombrados, noNombra
     }
   }
   caso(`ninguna de las ${faq.es.length} respuestas nombra uno de los ${m.cerrados.length} lugares cerrados sin declararlo`, m.cerrados.length > 0 && sinDeclarar.length === 0, sinDeclarar.join(', '));
+  /* y las fichas que el Asistente lee tampoco mandan a lo que no funciona: detras del corte, la del kayak decia «acceso solo en bus lanzadera TF-369 … o bicicleta» y
+     la del faro, por donde se va; la de Taganana, que esta abierta, contaba Benijo entre sus playas; y el PR-TF 58 acababa «combinable con PR-TF 51» y con «bus de regreso» */
+  const ficha = (L, id, c) => L === 'es' ? ((html.split('id:"' + id + '"')[1] || '').match(new RegExp(c + ':\\{ es:"([^"]*)"')) || [])[1] : (JSON.parse(fs.readFileSync(path.join(RAIZ, 'idiomas', L + '.json'), 'utf8'))[id] || {})[c];
+  const BENIJO = /Benijo|[贝貝]尼霍|Бенихо/, malFicha = [];
+  for (const L of IDIOMAS) {
+    if (teno()) for (const id of ['faro-teno', 'kayak-punta-teno', 'sendero-prtf-51-punta-teno', 'sendero-prtf-58-camino-risco']) {
+      const t = ficha(L, id, 'desc') || '';
+      if (!t || t.includes(LANZADERA[L]) || /TF-369/.test(t)) malFicha.push(L + ' ' + id + ': la lanzadera');
+      if (!/TF-445/.test(t.slice(0, 320)) || !t.startsWith('⚠️')) malFicha.push(L + ' ' + id + ': no dice el corte de la TF-445 delante');
+      if (id.includes('prtf-58') && /PR-TF 51/.test(t)) malFicha.push(L + ' ' + id + ': combinado con el PR-TF 51, que acaba en la carretera cortada');
+    }
+    if (cierra('benijo') && (!ficha(L, 'nucleo-taganana', 'desc') || BENIJO.test(ficha(L, 'nucleo-taganana', 'desc')))) malFicha.push(L + ' nucleo-taganana: Benijo entre sus playas');
+  }
+  caso(`las fichas de Teno (el faro, el kayak, el PR-TF 51 y el PR-TF 58) y la de Taganana, en los ${IDIOMAS.length} idiomas: el corte delante, sin la guagua que no sale ni la playa cerrada`, malFicha.length === 0, malFicha.join(' / '));
   const nSi = IDIOMAS.reduce((n, L) => n + m.nombrar[L].si.length, 0);
   const calla = IDIOMAS.flatMap(L => m.nombrar[L].si.filter(x => !x.si && !x.fila).map(x => L + ' «' + x.q + '» → ' + x.kind + ': ' + x.texto));
   caso(`lo cerrado, dicho cuando se nombra: ${nSi} preguntas en los ${IDIOMAS.length} idiomas («playa de Benijo», «plage de Benijo»…), con la frase de su ficha o, si hay varios para elegir, con «⚠️» en su fila`, nSi > 60 && calla.length === 0, calla.join(' / '));
@@ -437,10 +452,9 @@ const A_MANO = async ({ idiomas, primera, preguntas, puesta, nombrados, noNombra
   caso(`la frase del aviso, la misma que en «Antes de salir», en las fichas que lo llevan (${m.antes.es.n} en castellano) y en los ${IDIOMAS.length} idiomas`, malAntes.length === 0, JSON.stringify(malAntes.map(L => [L, m.antes[L]])));
   const malVista = vista.filter(v => v.larga ? (v.cabe || !/^⚠️/.test(v.texto) || v.arriba < 0 || v.arriba > 40) : !(v.final <= 1 && v.arriba >= 0));
   caso('en la pantalla, la respuesta que no cabe se ve desde su «⚠️», y la que cabe, entera', vista.length === 2 && malVista.length === 0, JSON.stringify(vista));
-  const teno = cierra('faro-teno') || cierra('kayak-punta-teno');
-  const malGlobo = IDIOMAS.filter(L => m.hoy[L].globo.includes('⚠️ ' + m.frases[L]['faro-teno']) !== teno || m.hoy[L].globo.includes(m.aviso[L]) !== !teno
+  const malGlobo = IDIOMAS.filter(L => m.hoy[L].globo.includes('⚠️ ' + m.frases[L]['faro-teno']) !== teno() || m.hoy[L].globo.includes(m.aviso[L]) !== !teno()
     || m.abierto[L].globo.includes(m.frases[L]['faro-teno']) || !m.abierto[L].globo.includes('⚠️ ' + m.aviso[L]));
-  caso(`el aparcamiento de Buenavista, en los ${IDIOMAS.length} idiomas: ${teno ? 'la carretera cortada, y no la guagua que no sale' : 'su aviso de siempre'}; con todo «abierto», su aviso`, malGlobo.length === 0,
+  caso(`el aparcamiento de Buenavista, en los ${IDIOMAS.length} idiomas: ${teno() ? 'la carretera cortada, y no la guagua que no sale' : 'su aviso de siempre'}; con todo «abierto», su aviso`, malGlobo.length === 0,
     malGlobo.map(L => L + ': ' + m.hoy[L].globo).join(' / '));
   caso('sin errores de pagina', errores.length === 0, errores.join(' / '));
 

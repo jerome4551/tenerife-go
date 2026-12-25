@@ -1000,16 +1000,16 @@
   {
    "tabla": "places",
    "clave": "sendero-prtf-58-camino-risco.desc",
-   "es": "Antiguo camino de fareros con descenso vertiginoso por acantilados de Teno. 10,5 km, 4,5-5 horas, desnivel -684 m. Inicio en Plaza Los Bailaderos (Teno Alto) y desciende en zigzag hasta Buenavista. Antiguamente único acceso a Punta de Teno. Combinable con PR-TF 51 para ruta completa. Para senderistas con experiencia. Bajada exigente para rodillas. Bus de regreso desde Buenavista.",
+   "es": "⚠️ Tenerife ON, la web de senderos del Cabildo, da este sendero con un aviso: la TF-445, la carretera a la que baja, sigue cerrada al tráfico por desprendimientos, y allí no hay guagua para volver (diciembre de 2026). Antiguo camino entre Teno Alto y Buenavista del Norte, también llamado Camino de los Muertos: por él se bajaban los ataúdes al pueblo para el entierro. Va de la plaza de Los Bailaderos (Teno Alto) a Casablanca, en la TF-445, por el barranco del Aderno y con vistas al Roque del Toscón. Son 3,73 km y unas 2 h 20 min, de dificultad media, entre los 784 y los 115 m de altitud.",
    "forma": "texto",
-   "ro": "Vechi drum al paznicilor de far, cu o coborâre amețitoare pe falezele din Teno. 10,5 km, 4,5-5 ore, diferență de nivel -684 m. Pornire din Plaza Los Bailaderos (Teno Alto); coboară în zigzag până la Buenavista. Odinioară, singurul acces spre Punta de Teno. Se poate combina cu PR-TF 51 pentru traseul complet. Pentru drumeți cu experiență. Coborâre solicitantă pentru genunchi. Autobuz de întoarcere din Buenavista."
+   "ro": "⚠️ Tenerife ON, site-ul de trasee al Cabildo, afișează pentru acest traseu un avertisment: TF-445, drumul la care coboară, este încă închis circulației din cauza căderilor de pietre, iar de acolo nu există autobuz de întoarcere (decembrie 2026). Vechi drum între Teno Alto și Buenavista del Norte, numit și Camino de los Muertos (drumul morților): pe aici se coborau sicriele în localitate, pentru înmormântare. Merge din piața din Los Bailaderos (Teno Alto) până la Casablanca, pe TF-445, prin Barranco del Aderno și cu vedere spre Roque del Toscón. Are 3,73 km și durează circa 2 h 20 min, cu dificultate medie, între 784 și 115 m altitudine."
   },
   {
    "tabla": "places",
    "clave": "sendero-prtf-58-camino-risco.cat",
-   "es": "PR-TF 58 · Teno (Difícil · 10,5 km · 4,5-5h)",
+   "es": "PR-TF 58 · Teno (Medio · 3,7 km · 2h 20min)",
    "forma": "texto",
-   "ro": "PR-TF 58 · Teno (Dificil · 10,5 km · 4,5-5h)"
+   "ro": "PR-TF 58 · Teno (Mediu · 3,7 km · 2h 20min)"
   },
   {
    "tabla": "places",

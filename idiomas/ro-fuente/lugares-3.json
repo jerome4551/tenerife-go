@@ -538,9 +538,9 @@
   {
    "tabla": "places",
    "clave": "faro-teno.desc",
-   "es": "⚠️ Sin acceso por carretera: la TF-445 a Punta de Teno está cortada por un desprendimiento desde el 29 de octubre de 2026, y aún no hay fecha de reapertura. El faro más icónico de Tenerife, en el extremo noroeste. En servicio desde 1897, se alza sobre los imponentes acantilados de Teno; su luz está a unos 60 m sobre el mar. Acceso por la espectacular y estrecha carretera TF-445 —reservada para residentes y transporte público— que serpentea entre montañas. Desde el faro, vistas épicas hacia La Gomera y los Gigantes. Ecosistema marino protegido con delfines y tortugas.",
+   "es": "⚠️ Sin acceso por carretera: la TF-445 a Punta de Teno está cortada por un desprendimiento desde el 29 de octubre de 2026, y aún no hay fecha de reapertura. El faro más icónico de Tenerife, en el extremo noroeste. En servicio desde 1897, se alza sobre los imponentes acantilados de Teno; su luz está a unos 60 m sobre el mar. La TF-445, estrecha y espectacular, serpentea entre montañas hasta el faro; también cuando está abierta, el acceso está regulado (buenavistadelnorte.es). Desde el faro, vistas épicas hacia La Gomera y los Gigantes. Ecosistema marino protegido con delfines y tortugas.",
    "forma": "texto",
-   "ro": "⚠️ Fără acces rutier: drumul TF-445 spre Punta de Teno este închis din cauza unei căderi de pietre din 29 octombrie 2026 și încă nu există o dată de redeschidere. Cel mai emblematic far din Tenerife, în extremitatea de nord-vest a insulei. În funcțiune din 1897, se înalță deasupra falezelor impunătoare din Teno; lumina lui se află la circa 60 m deasupra mării. Acces pe șoseaua TF-445, spectaculoasă și îngustă (rezervată localnicilor și transportului public), care șerpuiește printre munți. De la far, priveliști grandioase spre La Gomera și spre Los Gigantes. Ecosistem marin protejat, cu delfini și broaște-țestoase."
+   "ro": "⚠️ Fără acces rutier: drumul TF-445 spre Punta de Teno este închis din cauza unei căderi de pietre din 29 octombrie 2026 și încă nu există o dată de redeschidere. Cel mai emblematic far din Tenerife, în extremitatea de nord-vest a insulei. În funcțiune din 1897, se înalță deasupra falezelor impunătoare din Teno; lumina lui se află la circa 60 m deasupra mării. Șoseaua TF-445, îngustă și spectaculoasă, șerpuiește printre munți până la far; și atunci când este deschisă, accesul este reglementat (buenavistadelnorte.es). De la far, priveliști grandioase spre La Gomera și spre Los Gigantes. Ecosistem marin protejat, cu delfini și broaște-țestoase."
   },
   {
    "tabla": "places",
@@ -1154,9 +1154,9 @@
   {
    "tabla": "places",
    "clave": "nucleo-taganana.desc",
-   "es": "Pueblo del corazón verde de Anaga, accesible por una carretera serpenteante entre laurisilva. Casas tradicionales colgadas en la ladera, viñedos en bancales y tres playas cercanas: Roque de las Bodegas, Almáciga y Benijo. Anaga es Reserva de la Biosfera de la UNESCO.",
+   "es": "Pueblo del corazón verde de Anaga, accesible por una carretera serpenteante entre laurisilva. Casas tradicionales colgadas en la ladera, viñedos en bancales y playas cercanas como Roque de las Bodegas y Almáciga. Anaga es Reserva de la Biosfera de la UNESCO.",
    "forma": "texto",
-   "ro": "Localitate din inima verde a masivului Anaga, la care se ajunge pe o șosea șerpuită prin pădurea de laur. Case tradiționale agățate de versant, podgorii în terase și trei plaje în apropiere: Roque de las Bodegas, Almáciga și Benijo. Anaga este rezervație a biosferei UNESCO."
+   "ro": "Localitate din inima verde a masivului Anaga, la care se ajunge pe o șosea șerpuită prin pădurea de laur. Case tradiționale agățate de versant, podgorii în terase și plaje în apropiere, precum Roque de las Bodegas și Almáciga. Anaga este rezervație a biosferei UNESCO."
   },
   {
    "tabla": "places",

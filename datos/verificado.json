@@ -1450,6 +1450,10 @@
   "funcional-ftc-medano": {
    "fecha": "2026-12-11",
    "fuente": "Marcador de Jerome en Google Maps, captura del 11-12-2026 (28.0511481, -16.5311606; «Junto a FUTURE TRAINING CLUB, El Médano»; la «Dirección cercana» nombra otro negocio y se copia su calle: «Av. Juan Carlos I, 59A, 38612 El Médano, Santa Cruz de Tenerife»); no está en OpenStreetMap ni en el fichero del Cabildo; en las teselas de OpenStreetMap de la app (mapa/tenerife-osm.pmtiles), en el borde de un edificio y a 38 m de la avenida Juan Carlos I, la de su dirección. Fuentes: su web (futuretraining.es: «Avenida Juan Carlos I, 59. Edif. Los Martines», «38612 El Médano, Granadilla de Abona»; sus «Sesiones guiadas» y, entre sus «Servicios sueltos», «Sesión suelta», 20 €, «Pase semanal», «Entrenamiento libre», «Sesión privada» y «Fisioterapia / Nutrición») y la web de La Casa de Playa (lacasadeplaya.es, «Amenities»: «Future Training Club (FTC)», «Avenida Juan Carlos I, nº 59, Edif. Los Martines, El Médano, 38612 Granadilla de Abona», con «functional training, sports physiotherapy and nutritional advice»); leídas el 11-12-2026"
+  },
+  "sendero-prtf-58-camino-risco": {
+   "fecha": "2026-12-25",
+   "fuente": "Tenerife ON (Cabildo de Tenerife), ficha del PR-TF 58, «Plaza de Teno Alto, Camino Los Bailaderos»: 28.34341340038, -16.876792299528. Es el extremo de arriba, al que se llega en coche; el de abajo («Carretera Casablanca TF-445, intersección Camino del Risco», 28.361029100046, -16.87071999985) está en la carretera cortada. El punto de antes caía en el casco de Buenavista. 25-12-2026, https://www.tenerifeon.es/itinerarios/sendero/pr-tf-58-camino-del-risco"
   }
  },
  "areas": {

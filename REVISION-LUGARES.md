@@ -1,6 +1,6 @@
 # Revisión de los 1147 lugares
 
-**12 de diciembre de 2026.** Generado con `node tools/informe_lugares.js`.
+**25 de diciembre de 2026.** Generado con `node tools/informe_lugares.js`.
 Barre los 1147, no una muestra. Lo que no se puede comprobar desde aquí sale
 contado y listado, no callado.
 
@@ -21,7 +21,7 @@ el «deducida» es el resultado honesto, no una tarea pendiente.
 | `idiomas` | **cerrado** | Diez idiomas. auditar_idioma.js da 0 hallazgos en los diez sobre 1.705 textos de lugar y 544 de interfaz cada uno. 0 etiquetas sin |
 | `asistente` | **cerrado** | 122 respuestas x 10 idiomas = 1220, todas alcanzables desde el buscador; ninguna en un solo idioma (CHAT_KB fuera, 12/10/2026). La |
 | `mapa_sin_conexion` | **cerrado** | 76 controles en verde, 99,77 % de pixeles pintados con el estilo de la app, 12 teselas sin red. |
-| `coordenadas` | abierto | 351 verificadas con su fuente · 796 sin mirar · 20 puestas a ojo · 14 redondas a proposito |
+| `coordenadas` | abierto | 352 verificadas con su fuente · 795 sin mirar · 20 puestas a ojo · 14 redondas a proposito |
 | `municipio_de_cada_ficha` | **cerrado** | Aqui NO se escriben las cifras: las cuenta `node tools/auditar_municipio.js` al ejecutarse, porque un numero escrito a mano se que |
 | `lugares_en_el_mar` | **cerrado** | 0 fichas fuera de tierra que no sean puertos, marinas o charcos. |
 | `avisos_aemet` | **cerrado** | tools/probar_avisos_aemet.py 24 de 24 con copias reales de AEMET (tools/pruebas/aemet/); tools/probar_avisos.js 75 de 75 en un nav |
@@ -98,8 +98,8 @@ parecía que todo fallaba siempre.
 
 | | fichas |
 |---|---|
-| **Coordenada verificada**, con su fuente apuntada en `datos/verificado.json` | **351** |
-| Coordenada nunca comprobada por nadie | **796** |
+| **Coordenada verificada**, con su fuente apuntada en `datos/verificado.json` | **352** |
+| Coordenada nunca comprobada por nadie | **795** |
 
 **Lo que no está verificado no es que esté mal: es que nadie lo ha mirado
 todavía.** Son dos cosas distintas y este informe no las mezcla.
@@ -414,6 +414,7 @@ De dónde viene cada una:
 | `san-juan` | 2026-09-06 | Censo Nacional de Zonas de Aguas de Bano 2025 · Bandera Azul 2026 · Google Places (listas de playas y charcos, «ninguna coordenada estimada»)  [listasplayascharcos.md] |
 | `san-marcos` | 2026-09-06 | Censo Nacional de Zonas de Aguas de Bano 2025 · Bandera Azul 2026 · Google Places (listas de playas y charcos, «ninguna coordenada estimada»)  [listasplayascharcos.md] |
 | `sendero-la-orotava` | 2026-12-03 | La ruta Salitre, Almagre y Azufre del Ayuntamiento de La Orotava (laorotava.es, turismo) sale de la playa de El Bollullo, su etapa 1: el mismo punto de la ficha bollullo (Censo Nacional de Zonas de Aguas de Bano 2025 · Bandera Azul 2026 · Google Places, verificado el 6-9-2026). Nota 99 |
+| `sendero-prtf-58-camino-risco` | 2026-12-25 | Tenerife ON (Cabildo de Tenerife), ficha del PR-TF 58, «Plaza de Teno Alto, Camino Los Bailaderos»: 28.34341340038, -16.876792299528. Es el extremo de arriba, al que se llega en coche; el de abajo («Carretera Casablanca TF-445, intersección Camino del Risco», 28.361029100046, -16.87071999985) está en la carretera cortada. El punto de antes caía en el casco de Buenavista. 25-12-2026, https://www.tenerifeon.es/itinerarios/sendero/pr-tf-58-camino-del-risco |
 | `sendero-roque-bodegas` | 2026-09-06 | Censo Nacional de Zonas de Aguas de Bano 2025 · Bandera Azul 2026 · Google Places (listas de playas y charcos, «ninguna coordenada estimada»)  [listasplayascharcos.md] |
 | `sendero-roque-conde` | 2026-09-28 | Ayuntamiento de Adeje, costa-adeje.es/es/naturaleza/roque-del-conde: «Inicio: Calle Vento (Arona)». Coordenada publicada por el propio ayuntamiento. |
 | `super-mercadona-tacoronte` | 2026-09-28 | Jerome, 28 de septiembre de 2026: captura de Google Street View (junio de 2026) con el rotulo de MERCADONA y la entrada a la vista, coordenada del propio visor 28 28 43.0 N 16 24 47.7 W. Coincide a 1,2 m con el nodo de OSM node/903016696. |
@@ -525,8 +526,8 @@ menos preciso de cada ficha. Es la cuenta entera de los 1147, no un umbral:
 | 1 | ~11 km | **2** |
 | 2 | ~1,1 km | **28** |
 | 3 | ~110 m | **131** |
-| 4 | ~11 m | **543** |
-| 5 | ~1 m | **63** |
+| 4 | ~11 m | **542** |
+| 5 | ~1 m | **64** |
 | 6 | ~10 cm | **351** |
 | 7 | ~1 cm | **28** |
 | 15 |  | **1** |

@@ -18345,7 +18345,7 @@ no la secundaria**.
 | Con alias de búsqueda, que los 3 filtros leen | **103** |
 | Con aviso `warn`, y su tipo existe en `WARN_I18N` | **117** · 0 huérfanos |
 | De esos, `warn:"mar"` | **50** |
-| URLs de lugar sin cifrar | **0** de 35 |
+| URLs de lugar sin cifrar | **0** de 36 |
 
 Cada cifra de esta tabla, y las dos del texto de abajo (los filtros del alias
 y las líneas con más de dos terminales), las coteja `auditar_datos.js`: si una
