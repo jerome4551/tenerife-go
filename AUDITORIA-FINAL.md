@@ -16154,13 +16154,14 @@ planificador, las guaguas y el coche son los de siempre. Sus textos son dos tabl
 `MODOS_DIA_UI`, en los once idiomas.
 
 - Los colores fijos de la app van por papeles: `rgb(var(--m-papel, el de siempre) / opacidad)`. Un color fijo nuevo se
-pasa con `node tools/modos_colores.js --aplicar`; `auditar.sh` da en rojo el que quede sin papel. - Una hora de guagua
-sale solo si es del horario de TITSA; si no, su frecuencia, y se dice que es orientativa. - Decidido por Jérôme el 25
-de diciembre: a quien ya usa la app se le propone elegir estilo al entrar y, mientras, ve Oro volcánico; quien llega
-nuevo elige en la bienvenida; la app sigue de usted; y los modos se encienden cuando estén los siete bloques de la V9.
-Faltan cinco: Hoy, gasolineras y coche; SOS, asistente y cielo; pase, perfil y cuenta; Su cuerpo; y sin conexión,
-páginas sueltas y tiendas. - El día de encenderlos: `MODOS_PUBLICO = true` y sus ficheros en `CORE` de `sw.js`.
-`probar_modos.js` da en rojo si falta uno.
+  pasa con `node tools/modos_colores.js --aplicar`; `auditar.sh` da en rojo el que quede sin papel.
+- Una hora de guagua sale solo si es del horario de TITSA; si no, su frecuencia, y se dice que es orientativa.
+- Decidido por Jérôme el 25 de diciembre: a quien ya usa la app se le propone elegir estilo al entrar y, mientras, ve
+  Oro volcánico; quien llega nuevo elige en la bienvenida; la app sigue de usted; y los modos se encienden cuando
+  estén los siete bloques de la V9. Faltan cinco: Hoy, gasolineras y coche; SOS, asistente y cielo; pase, perfil y
+  cuenta; Su cuerpo; y sin conexión, páginas sueltas y tiendas.
+- El día de encenderlos: `MODOS_PUBLICO = true` y sus ficheros en `CORE` de `sw.js`. `probar_modos.js` da en rojo si
+  falta uno.
 
 **Lo que se cambió al ponerlas.** «Atrás» y Escape cierran las tres ventanas de los modos (el selector, los créditos
 de las fotos y las capas del mapa), y el foco entra en ellas y vuelve adonde estaba; con la nota sola, «atrás» cerraba
@@ -16172,6 +16173,19 @@ playas y los modos decían a veces un minuto distinto.
 probaron con averías a propósito, y cada una salió en rojo: la ✕ del SOS debajo del cartel, el enlace del coche en
 azul, un transbordo sin tiempo para cambiar, tres minutos de más en las horas de una parada, «atrás» solo en el
 selector, el estilo equivocado para quien ya usa la app, y la hora del sol de dos cuentas distintas.
+
+**Lo que salió en rojo al auditar.** En italiano, «Vedere un'altra fermata» no llevaba el número, como en los demás
+idiomas: ya dice «Vedere 1 altra fermata».
+
+**La memoria de `auditar_entrenador.js`.** El sistema cerró a media prueba la pestaña que pasa los 799 vídeos: había
+llegado a 12,8 GB. Se buscó de dónde salía antes de repetir nada. Montados y quitados 600 vídeos, y pasados 20
+enteros, el reproductor vuelve a sus 43 nodos y 0 oyentes. En 2.038 pases seguidos, la subida salió dos veces, en
+vídeos distintos: unos 50 a 70 MB por pase. Con ella en marcha (1.577 MB), se le pidió a Chromium que limpiara y bajó
+a 277: era basura suya sin recoger, no algo que la app guardase. A velocidad normal, como lo ve una persona, no crece:
+cuatro vídeos, seis minutos cada uno, entre 170 y 355 MB. Ahora la prueba limpia cada cinco vídeos, y un control nuevo
+compara lo que hay después del primer vídeo y después de los más de 10.000 montados: nodos, oyentes y memoria. Con una
+avería a propósito (un oyente que se queda al quitar el vídeo) sale en rojo. No se ha quitado ni aflojado ninguna
+medida.
 
 **Lo que no se ha probado.** Ningún iPhone ni Android de verdad, ni VoiceOver ni TalkBack: Chromium de móvil y, en el
 chat de Jérôme, el motor de Safari. Los textos nuevos, en los once idiomas, no los ha mirado un revisor nativo.

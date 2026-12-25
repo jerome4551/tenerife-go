@@ -67,6 +67,8 @@
  *    no se queda en un borrón y los avisos duran lo que una mirada. Y LA CABEZA, que es una
  *    sola y gira de verdad: vista desde 72 lados, sin números imposibles, con los rasgos que tocan
  *    (de frente, los dos ojos; de perfil, uno; de espaldas, ninguno y el nudo de la cinta).
+ *    Y LA MEMORIA (25 de diciembre de 2026): la pestaña se limpia cada pocos vídeos, y al acabar, quitado el último, no queda
+ *    nada de ninguno: ni nodos, ni oyentes, ni memoria que no estuvieran al empezar.
  * 3. En la app de verdad: «Su cuerpo» → un grupo → una ficha con coreografía: el vídeo sale, no
  *    arranca solo, se pone en marcha al tocarlo, sigue al cambiar de tema, no se reinicia al
  *    guardar unas series y se quita al volver; en una ficha sin coreografía no sale nada. LOS TROZOS EN LA APP (16 de
@@ -535,11 +537,25 @@ const huella = pasos => crypto.createHash('sha256').update(pasos.join('\n'), 'ut
     { const re = /"cuerpoG_(\w+)":\s*(\{[^}]*\})/g, fuente = lee('modulos/cuerpo.js'); let mm;
       while ((mm = re.exec(fuente))) { try { const o = JSON.parse(mm[2]); LANGS.forEach(l => { if (typeof o[l] === 'string' && o[l]) (GRUPOS[l] = GRUPOS[l] || {})[mm[1]] = o[l]; }); } catch (e) {} } }
     await pg.evaluate(n => window.nombrar(n), GRUPOS);
+    /* LA MEMORIA (25 de diciembre de 2026). Aquí se montan miles de vídeos en una pestaña, a toda prisa. Chromium suele recoger lo
+       que sobra de cada uno, pero alguna vez deja de hacerlo: ese día llegó a 12,8 GB y el sistema cerró la pestaña a media prueba.
+       Medido con la subida en marcha (1577 MB), al pedirle que limpiara bajó a 277: era basura suya, no algo que el reproductor
+       guardase. Por eso se le pide cada pocos vídeos. Y para que un vídeo que sí se quedara con algo no pase sin verse, se cuenta lo
+       que hay, limpio y sin ningún vídeo puesto, después del primero y después de todos: tiene que ser lo mismo */
+    const cdp = await ctx.newCDPSession(pg); await cdp.send('Performance.enable');
+    const limpiar = () => cdp.send('HeapProfiler.collectGarbage');
+    const loQueQueda = async () => {
+      await pg.evaluate(() => { if (window.R) { window.R.quitar(); window.R = null; } }); await pg.waitForTimeout(300); await limpiar();
+      const m = {}; (await cdp.send('Performance.getMetrics')).metrics.forEach(x => { m[x.name] = x.value; });
+      return { nodos: m.Nodes, oyentes: m.JSEventListeners, mb: Math.round(m.JSHeapUsedSize / 104857.6) / 10 };
+    };
+    await pg.evaluate(a => window.montar(a, 'es', 'dia'), idsVideo[0]); await pg.evaluate(() => window.entero());
+    const queda1 = await loQueQueda(); let montados = 1;
     const leyMal = []; let leyVistas = 0, leyAlta = [0, ''];
     for (const id of idsVideo) {
       const grupos = EJ[id].g.concat(EJ[id].s);
       for (const l of LANGS) {
-        const m = await pg.evaluate(a => window.montar(a[0], a[1], 'dia'), [id, l]);
+        const m = await pg.evaluate(a => window.montar(a[0], a[1], 'dia'), [id, l]); montados++;
         if (!m) { leyMal.push(id + ' (' + l + '): no se monta'); continue; }
         const y = await pg.evaluate(() => window.leyenda()), q = []; leyVistas++;
         if (y.dentro || y.pisa) q.push('pisa el dibujo (' + y.pisa + ' px²)');
@@ -552,6 +568,7 @@ const huella = pasos => crypto.createHash('sha256').update(pasos.join('\n'), 'ut
         if (y.alto > leyAlta[0]) leyAlta = [y.alto, id + ' (' + l + ')'];
         if (q.length) leyMal.push(id + ' (' + l + '): ' + q.join('; '));
       }
+      if (idsVideo.indexOf(id) % 50 === 49) await limpiar();
     }
     /* y en una pantalla alta (390 × 844, un iPhone), justo debajo del vídeo y delante de la tarjeta del paso: con unos cuantos, en dos idiomas */
     await pg.setViewportSize({ width: 390, height: 844 });
@@ -573,8 +590,9 @@ const huella = pasos => crypto.createHash('sha256').update(pasos.join('\n'), 'ut
          idioma, por turno entre los que no son el castellano (desde el interruptor del rumano, 22-11-2026, diez; contado
          de LANGS, para que otro idioma no se quede fuera) */
       const id = idsVideo[n], i = ids.indexOf(id);
+      if (n % 5 === 4) await limpiar();
       for (const l of ['es', LANGS[1 + (i % (LANGS.length - 1))]]) {
-        const m = await pg.evaluate(a => window.montar(a[0], a[1], a[2]), [id, l, i % 2 ? 'noche' : 'dia']);
+        const m = await pg.evaluate(a => window.montar(a[0], a[1], a[2]), [id, l, i % 2 ? 'noche' : 'dia']); montados++;
         if (!m) { peros.push(id + ' (' + l + '): no se monta'); continue; }
         /* en castellano, desde la primera vista; en el otro idioma, desde la de «Girar» */
         const r = await pg.evaluate(v => window.entero(v), l === 'es' ? 0 : 1);
@@ -690,6 +708,9 @@ const huella = pasos => crypto.createHash('sha256').update(pasos.join('\n'), 'ut
       && es.ojos === 0 && es.bocas === 0 && !es.gafas && es.nudo && es.nuca && es.cinta,
       'la cabeza gira de verdad (' + cg.vistas + ' vistas: cada 15°, y desde arriba y desde abajo): sin números imposibles; de frente, los dos ojos y la boca entera; de perfil, un ojo y media boca; de espaldas, ni cara ni gafas, y el nudo de la cinta', cg);
     ok(!/tgh-perfil|tgh-espalda|tgh-frente/.test(mod), 'ya no hay tres dibujos de cabeza (de frente, de perfil y de espaldas) entre los que saltar');
+    const queda2 = await loQueQueda();
+    ok(montados > idsVideo.length * LANGS.length && queda1.nodos > 0 && queda2.nodos <= queda1.nodos + 5 && queda2.oyentes <= queda1.oyentes && queda2.mb <= queda1.mb + 5,
+      'al quitarlo, un vídeo no deja nada: después de ' + montados + ' montados, los mismos nodos (' + queda1.nodos + ' tras el primero, ' + queda2.nodos + ' al final), los mismos oyentes (' + queda1.oyentes + ' y ' + queda2.oyentes + ') y la misma memoria (' + queda1.mb + ' y ' + queda2.mb + ' MB)', { queda1: queda1, queda2: queda2 });
     /* con «reducir movimiento»: se monta y se pasa igual */
     const ctx2 = await nav.newContext({ viewport: { width: 390, height: 844 }, reducedMotion: 'reduce', serviceWorkers: 'block' });
     await soloLocal(ctx2);
