@@ -9496,6 +9496,8 @@ const TG_FAQ = (function () {
         answer: (typeof window !== 'undefined' && window.TGO_NATIVO && e.n) ? e.n : e.a,
         follow: (e.f || []).map(function (id) { return rotulo[id]; }).filter(Boolean),
         showContact: e.c === 1,
+        /* los lugares que nombra y que pueden estar cerrados (avisosDeCierre) */
+        lugares: e.s || [],
         label: e.l
       };
     });
@@ -9564,6 +9566,8 @@ Object.assign(UI_TX, {"busNoDisponible": {"es": "Sin guagua", "en": "No bus", "f
 Object.assign(UI_TX, {"busFueraServicio": {"es": "Fuera de servicio", "en": "Out of service", "fr": "Hors service", "de": "Außer Betrieb", "it": "Fuori servizio", "nl": "Buiten dienst", "zh": "停运", "zht": "停駛", "bg": "Временно спряна", "pl": "Zawieszona", "ro": "Suspendată"}, "busFueraServicioLineas": {"es": "Fuera de servicio: {l}", "en": "Out of service: {l}", "fr": "Hors service : {l}", "de": "Außer Betrieb: {l}", "it": "Fuori servizio: {l}", "nl": "Buiten dienst: {l}", "zh": "停运：{l}", "zht": "停駛：{l}", "bg": "Временно спряна: {l}|Временно спрени: {l}", "pl": "Zawieszona: {l}|Zawieszone: {l}", "ro": "Suspendată: {l}|Suspendate: {l}"}});
 /* (19-12-2026) La carretera cortada de Punta de Teno en A→B (CORTES_CARRETERA): la frase es la de la ficha del Faro de Teno en cada idioma; y «Fuente», el enlace a la del lugar. */
 Object.assign(UI_TX, {"routeCorteFuente": {"es": "Fuente", "en": "Source", "fr": "Source", "de": "Quelle", "it": "Fonte", "nl": "Bron", "zh": "来源", "zht": "來源", "bg": "Източник", "pl": "Źródło", "ro": "Sursa"}, "corteTf445": {"es": "Sin acceso por carretera: la TF-445 a Punta de Teno está cortada por un desprendimiento desde el 29 de octubre de 2026, y aún no hay fecha de reapertura.", "en": "No road access: the TF-445 to Punta de Teno has been closed by a rockfall since 29 October 2026, and there is no reopening date yet.", "fr": "Pas d’accès par la route : la TF-445 vers Punta de Teno est coupée par un éboulement depuis le 29 octobre 2026, et il n’y a pas encore de date de réouverture.", "de": "Keine Zufahrt: Die TF-445 nach Punta de Teno ist seit dem 29. Oktober 2026 wegen eines Felssturzes gesperrt, und ein Datum für die Wiedereröffnung gibt es noch nicht.", "it": "Nessun accesso su strada: la TF-445 per Punta de Teno è chiusa per una frana dal 29 ottobre 2026, e non c’è ancora una data di riapertura.", "nl": "Niet bereikbaar over de weg: de TF-445 naar Punta de Teno is sinds 29 oktober 2026 afgesloten door een rotsval, en een datum voor de heropening is er nog niet.", "zh": "公路无法通行：前往特诺角的 TF-445 公路自 2026 年 10 月 29 日起因落石封闭，目前还没有重新开放的日期。", "zht": "公路無法通行：前往特諾角的 TF-445 公路自 2026 年 10 月 29 日起因落石封閉，目前還沒有重新開放的日期。", "bg": "Няма достъп с кола: пътят TF-445 до Пунта де Тено е затворен заради свличане на скали от 29 октомври 2026 г. и все още няма дата за отваряне.", "pl": "Brak dojazdu: droga TF-445 do Punta de Teno jest zamknięta z powodu osuwiska skalnego od 29 października 2026 r. i nie ma jeszcze daty ponownego otwarcia.", "ro": "Fără acces rutier: drumul TF-445 spre Punta de Teno este închis din cauza unei căderi de pietre din 29 octombrie 2026 și încă nu există o dată de redeschidere."}});
+/* (25-12-2026) La playa de Benijo cerrada, en el Asistente (AVISO_CIERRE): la frase es la de la ficha del PR-TF 6.2 en cada idioma, sin «junto al sendero». */
+Object.assign(UI_TX, {"cierreBenijo": {"es": "La playa de Benijo sigue cerrada desde julio de 2024: por el riesgo de desprendimientos del talud, el Ayuntamiento de Santa Cruz prohíbe bajar a ella hasta que se hagan las obras, y quien baje puede ser multado.", "en": "Benijo beach has been closed since July 2024: because of the risk of rockfalls from the slope, Santa Cruz City Council forbids going down to it until the works are done, and anyone who does may be fined.", "fr": "La plage de Benijo est fermée depuis juillet 2024 : à cause du risque d’éboulements du talus, la mairie de Santa Cruz interdit d’y descendre jusqu’à la fin des travaux, et qui y descend s’expose à une amende.", "de": "Der Strand von Benijo ist seit Juli 2024 gesperrt: Wegen der Steinschlaggefahr am Hang verbietet die Stadt Santa Cruz den Abstieg zum Strand, bis die Arbeiten erledigt sind, und wer trotzdem hinuntergeht, muss mit einer Strafe rechnen.", "it": "La spiaggia di Benijo è chiusa da luglio 2024: per il rischio di frane dalla scarpata il Comune di Santa Cruz vieta di scendervi fino alla fine dei lavori, e chi ci scende può essere multato.", "nl": "Het strand van Benijo is sinds juli 2024 gesloten: vanwege het gevaar van vallend gesteente van de helling verbiedt de gemeente Santa Cruz om ernaartoe af te dalen tot de werkzaamheden klaar zijn, en wie het toch doet, kan een boete krijgen.", "zh": "贝尼霍（Benijo）海滩自2024年7月起关闭：因边坡有落石风险，圣克鲁斯市政府禁止下到海滩，直至工程完成，擅自下去可能被罚款。", "zht": "貝尼霍（Benijo）海灘自2024年7月起關閉：因邊坡有落石風險，聖克魯斯市政府禁止下到海灘，直至工程完成，擅自下去可能被罰款。", "bg": "Плажът Бенихо (Benijo) е затворен от юли 2024 г.: заради опасността от свличане на камъни от склона общината на Санта Крус забранява слизането до него, докато се извършат работите, а който слезе, може да бъде глобен.", "pl": "Plaża Benijo jest zamknięta od lipca 2024: z powodu ryzyka obrywów ze skarpy ratusz Santa Cruz zakazuje schodzenia na nią do czasu wykonania prac, a za zejście grozi mandat.", "ro": "Plaja Benijo este închisă din iulie 2024: din cauza riscului de prăbușiri de pe taluz, Primăria din Santa Cruz interzice coborârea pe ea până la efectuarea lucrărilor, iar cine coboară poate fi amendat."}});
 /* (19-12-2026) Las estaciones de guaguas en la caja de la direccion de A→B: el rotulo de su fila. */
 Object.assign(UI_TX, {"dirEstacion": {"es": "Estación de guaguas", "en": "Bus station", "fr": "Gare routière", "de": "Busbahnhof", "it": "Stazione degli autobus", "nl": "Busstation", "zh": "公交车站", "zht": "公車站", "bg": "Автогара", "pl": "Dworzec autobusowy", "ro": "Autogară"}});
 Object.assign(UI_TX, {"busHoyNoSale": {"es": "Hoy no sale", "en": "Not running today", "fr": "Ne circule pas aujourd’hui", "de": "Fährt heute nicht", "it": "Oggi non circola", "nl": "Rijdt vandaag niet", "zh": "今天不发车", "zht": "今天不發車", "bg": "Днес не се движи", "pl": "Dziś nie kursuje", "ro": "Astăzi nu circulă"}, "busHoyNoSaleLineas": {"es": "Hoy no sale: {l}|Hoy no salen: {l}", "en": "Not running today: {l}", "fr": "Ne circule pas aujourd’hui : {l}|Ne circulent pas aujourd’hui : {l}", "de": "Fährt heute nicht: {l}|Fahren heute nicht: {l}", "it": "Oggi non circola: {l}|Oggi non circolano: {l}", "nl": "Rijdt vandaag niet: {l}|Rijden vandaag niet: {l}", "zh": "今天不发车：{l}", "zht": "今天不發車：{l}", "bg": "Днес не се движи: {l}|Днес не се движат: {l}", "pl": "Dziś nie kursuje: {l}|Dziś nie kursują: {l}", "ro": "Astăzi nu circulă: {l}"}});
@@ -15823,7 +15827,7 @@ const places = [
     cat:{ es:"Aparcamiento gratuito" },
     tags:["Los Silos", "Gratis", "Casco"] },
   { id:"pk-buenavista-casco", category:"parking", name:"Parking Municipal Casco · Buenavista del Norte", emoji:"🅿️", color:"#3b82f6", lat:28.3684, lng:-16.8495,
-    parking:{ plazas:null, gratis:true, precioHora:null, precioDia:null, precioFecha:null, aviso:{ es:"Se usa como punto de parada antes de coger la guagua que sube a Punta de Teno." } },
+    parking:{ plazas:null, gratis:true, precioHora:null, precioDia:null, precioFecha:null, aviso:{ es:"Se usa como punto de parada antes de coger la guagua que sube a Punta de Teno." }, corte:"tf445-punta-teno" },
     desc:{ es:"Aparcamiento público en superficie pensado para descongestionar el núcleo histórico protegido. Entrada por la Calle Los Claveles." },
     cat:{ es:"Aparcamiento gratuito" },
     tags:["Buenavista", "Gratis", "Punta de Teno"] },
@@ -20850,7 +20854,11 @@ function htmlGlobo(place) {
       if (pk.precioFecha) t += ' (' + tx('parkingPriceDate', { f: pk.precioFecha }) + ')';
       filas.push('<div class="popup-info-row">💶 ' + escapeHtml(t) + '</div>');
     }
-    if (pk.aviso) {
+    /* mientras dure el corte, la frase del corte: la guagua del aviso no sale (corteVigente) */
+    const corte = pk.corte ? corteVigente(pk.corte) : null;
+    if (corte) {
+      filas.push('<div class="popup-info-row" style="color:#fbbf24">⚠️ ' + escapeHtml(tx(corte.tx)) + '</div>');
+    } else if (pk.aviso) {
       filas.push('<div class="popup-info-row" style="color:#fbbf24">⚠️ ' + escapeHtml(localized(pk.aviso)) + '</div>');
     }
     if (!filas.length) filas.push('<div class="popup-info-row">🅿️ ' + escapeHtml(tx('parkingHere')) + '</div>');
@@ -21301,6 +21309,20 @@ function corteDeCarretera(punto) {
     if (ls.some(p => haversineKm(punto.lat, punto.lng, p.lat, p.lng) <= c.radioKm)) return c;
   }
   return null;
+}
+/* LO CERRADO, TAMBIÉN EN LO ESCRITO A MANO (25 de diciembre de 2026). La tarjeta de la puesta de sol proponía Punta de Teno,
+   con la TF-445 cortada desde el 29 de octubre, y la playa de Benijo, cerrada desde julio de 2024 y con multa a quien baje;
+   el Asistente decía que a Teno se va en la guagua lanzadera, que no sale, y mandaba a Benijo; y el aparcamiento de
+   Buenavista hablaba de esa guagua. Sus fichas ya lo decían: lo que está escrito a mano no miraba su estado. Ahora lo mira,
+   y el día que la ficha deje de estar «cerrado» todo vuelve solo. AVISO_CIERRE: la frase de cada cierre, para ponerla
+   delante de la respuesta que nombra ese lugar («lugares», en faq/fuente). Lo comprueba tools/probar_estado.js. */
+const AVISO_CIERRE = { 'faro-teno': 'corteTf445', 'benijo': 'cierreBenijo' };
+function avisosDeCierre(ids) {
+  return (ids || []).filter(id => AVISO_CIERRE[id] && places.some(p => p && p.id === id && p.estado === 'cerrado'))
+    .map(id => '⚠️ ' + tx(AVISO_CIERRE[id]));
+}
+function corteVigente(id) {
+  return CORTES_CARRETERA.find(c => c.id === id && corteLugares(c).some(p => p.estado === 'cerrado')) || null;
 }
 var cocheCorte = null;   // el corte que dice la tarjeta del coche ahora (para volver a decirlo al cambiar de idioma)
 function pintarCorte(c) {
@@ -31222,6 +31244,8 @@ function chatPalabrasDeIntencion(padded,tokset,qnc){
   }
   return w;
 }
+/* La respuesta, con lo cerrado que nombra dicho delante (AVISO_CIERRE). */
+function chatRespuesta(item){return avisosDeCierre(item.lugares).concat(item.answer).join('\n\n');}
 function chatEntradaPorId(id){
   var l=TG_FAQ.entradas();
   for(var i=0;i<l.length;i++){if(l[i].id===id)return l[i];}
@@ -32121,7 +32145,7 @@ function chatBuildReply(r){
       top=pool.slice(0,6);
       ids=[];for(i=0;i<pool.length;i++)ids.push(pool[i].id);
       if(r.kb){
-        out.answer=r.kb.answer+'\n\n'+chatFmt(chatT('catAlso'),{n:pool.length});
+        out.answer=chatRespuesta(r.kb)+'\n\n'+chatFmt(chatT('catAlso'),{n:pool.length});
         out.follow=(r.kb.follow&&r.kb.follow.length)?r.kb.follow:chatT('qrZones');
       }else{
         out.answer=chatFmt(chatT('catIntro'),{label:r.cats.label,zone:zTxt?' '+zTxt:'',n:pool.length});
@@ -32151,7 +32175,7 @@ function chatBuildReply(r){
          llevar {N} lugares y {L} idiomas y que salgan CONTADOS. La de
          cambiar idioma decia "elige entre 8" y nombraba ocho cuando ya
          habia diez; escrita a mano volveria a envejecer sola. */
-      out.answer=chatFmt(r.item.answer,{N:N,L:nIdiomasListos()});
+      out.answer=chatFmt(chatRespuesta(r.item),{N:N,L:nIdiomasListos()});
       out.follow=r.item.follow||chatT('qrHome');if(r.item.showContact)out.showContact=true;break;
     case 'askZone':
       out.answer=chatT('askZone');out.follow=chatT('qrZonesFull');out.pending={type:'what'};break;
@@ -34229,6 +34253,16 @@ else { document.addEventListener('DOMContentLoaded', function () { pushInit(); p
     return ((T - lngHour) % 24 + 24) % 24; // horas UTC
   }
 
+  /* Los sitios para verla, cada uno con el id de su ficha: solo salen los que se pueden proponer (lugarSugerible, la regla de
+     toda la app). El Parador no tiene ficha (null). Lo comprueba tools/probar_estado.js. */
+  var MC_PUESTA = [['Punta de Teno', 'faro-teno'], ['Playa de Benijo', 'benijo'], ['Mirador Archipenque', 'mir-archipenque'],
+    ['La Tejita', 'tejita'], ['Parador del Teide', null]];
+  function mcSitiosPuesta() {
+    return MC_PUESTA.filter(function(s) {
+      return !s[1] || lugarSugerible(places.find(function(p) { return p && p.id === s[1]; }));
+    }).map(function(s) { return s[0]; });
+  }
+
   function mcRenderSunset() {
     var box = document.getElementById('mc-sunset');
     if (!box) return;
@@ -34252,7 +34286,7 @@ else { document.addEventListener('DOMContentLoaded', function () { pushInit(); p
       line.textContent = t.sunset + ' ' + timeStr;
       var spots = document.createElement('div');
       spots.className = 'mc-sunset-spots';
-      spots.textContent = t.spots + 'Punta de Teno · Playa de Benijo · Mirador Archipenque · La Tejita · Parador del Teide';
+      spots.textContent = t.spots + mcSitiosPuesta().join(' · ');
       box.appendChild(line);
       box.appendChild(spots);
       box.style.display = 'block';

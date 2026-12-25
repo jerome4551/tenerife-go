@@ -880,13 +880,19 @@
    "cat": "naturaleza",
    "volatil": false,
    "bloque": "H3 · Planes, naturaleza y clima",
-   "version": "1.0"
+   "version": "1.0",
+   "lugares": [
+    "benijo"
+   ]
   },
   "pla-15": {
    "cat": "naturaleza",
    "volatil": true,
    "bloque": "H3 · Planes, naturaleza y clima",
-   "version": "1.0"
+   "version": "1.0",
+   "lugares": [
+    "faro-teno"
+   ]
   },
   "pla-16": {
    "cat": "naturaleza",

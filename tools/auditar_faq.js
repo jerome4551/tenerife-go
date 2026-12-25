@@ -166,6 +166,8 @@ for (const [id, inf] of Object.entries(indice)) {
   for (const L of IDIOMAS) {
     const x = porId(L).get(id);
     if (x && !!inf.contacto !== (x.c === 1)) mal(L + '/' + id + ': el boton de contacto no coincide con el indice');
+    // y los lugares que nombra y pueden estar cerrados (25-12-2026; lo que hace la app con ellos, probar_estado.js)
+    if (x && JSON.stringify(inf.lugares || []) !== JSON.stringify(x.s || [])) mal(L + '/' + id + ': los lugares no coinciden con el indice');
   }
 }
 

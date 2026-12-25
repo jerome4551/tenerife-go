@@ -33,6 +33,11 @@ claves de busqueda, ningun texto que lea el usuario.
 Una entrada con "contacto": true sale con "c": 1 y el asistente pinta debajo
 el boton para escribirle a Jerome (la de «algo falla»).
 
+Una entrada con "lugares": [ids] (25/12/2026) nombra lugares que hoy pueden
+estar cerrados; sale con "s": [ids] y, mientras su ficha diga «cerrado», el
+asistente pone delante la frase del cierre (AVISO_CIERRE, en index.html). El
+dia que la ficha cambie, la respuesta vuelve sola a ser la de siempre.
+
 No inventa nada: si un idioma le falta a una entrada, se planta.
 """
 import json, glob, os, sys, collections
@@ -139,6 +144,7 @@ def main():
             # los rotulos de la app que cita la respuesta: los mira auditar_faq.js
             if e.get('rotulos'): indice[e['id']]['rotulos'] = e['rotulos']
             if e.get('contacto'): indice[e['id']]['contacto'] = True
+            if e.get('lugares'): indice[e['id']]['lugares'] = e['lugares']
 
     idiomas = idiomas + ['bg']
 
@@ -219,6 +225,7 @@ def main():
                     'l': e['label'][L], 'a': e['a'][L],
                     'f': e.get('follow', [])}
             if e.get('contacto'): fila['c'] = 1
+            if e.get('lugares'): fila['s'] = e['lugares']
             if e['id'] in nativo: fila['n'] = nativo[e['id']][L]
             filas.append(fila)
         salida = {'v': 1, 'lang': L, 'e': filas}
