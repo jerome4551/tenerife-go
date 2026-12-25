@@ -61,7 +61,11 @@ const caso = (nombre, ok, detalle) => {
   await pg.goto(BASE, { waitUntil: 'networkidle' });
   await pg.waitForFunction(() => typeof findBestBusPlan === 'function' && typeof TITSA_LINES !== 'undefined' && TITSA_LINES.length > 0, null, { timeout: 30000 });
 
-  console.log('=== trayectos conocidos, a hora fija ===');
+  /* y a dia fijo, un miercoles corriente: con el dia de verdad, el 25 de diciembre de 2026 dos salian en rojo, y la app
+     tenia razon (TITSA empezaba a las 08:10 y esa madrugada no habia nocturnas: BUS_AVISOS_DIA, nota 151) */
+  const DIA = '2026-12-16', ponDia = iso => pg.evaluate(iso => { window.fechaCanaria = () => ({ iso, dia: new Date(iso + 'T12:00:00Z').getUTCDay() }); }, iso);
+  await ponDia(DIA);
+  console.log('=== trayectos conocidos, a dia y hora fijos ===');
   const plan = (a, b, hhmm) => pg.evaluate(([a, b, hhmm]) => {
     const [h, m] = hhmm.split(':').map(Number);
     window.horaCanaria = () => h * 60 + m;
@@ -91,6 +95,11 @@ const caso = (nombre, ok, detalle) => {
   caso('Puerto de la Cruz → Teleférico a las 12:00: sin guagua, y la 348 apuntada como fuera de horario', !hay(r) && r.fueraDirectas.includes('348'), desc(r));
   r = await plan('ciudad-puerto-cruz', 'teide-teleforico', '08:00');
   caso('Puerto de la Cruz → Teleférico a las 08:00: la 348', r.directa === '348', desc(r));
+  await ponDia('2026-12-25');
+  const noche = await plan('ciudad-laguna', 'ciudad-puerto-cruz', '03:00'), temprano = await plan('ciudad-puerto-cruz', 'teide-teleforico', '08:00'), luego = await plan('ciudad-laguna', 'ciudad-puerto-cruz', '10:00');
+  caso('el 25 de diciembre, sin el horario: a las 03:00 no hay nocturna y a las 08:00 aun no hay guagua (empiezan a las 08:10); a las 10:00, directa',
+    !hay(noche) && noche.fueraDirectas.includes('104') && !hay(temprano) && temprano.fueraDirectas.includes('348') && !!luego.directa, desc([noche, temprano, luego]));
+  await ponDia(DIA);
 
   console.log('\n=== lo que se ve, en los once idiomas ===');
   const dentro = async (L) => pg.evaluate(async (L) => {
