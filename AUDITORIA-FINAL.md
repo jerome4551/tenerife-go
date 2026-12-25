@@ -16247,12 +16247,18 @@ sus datos, además, no eran los del sendero: 10,5 km y 4,5-5 horas, y son 3,73 k
 estaba en el casco de Buenavista, a 4,4 km; ahora está en la plaza de Teno Alto, con la coordenada de Tenerife ON. El Faro y
 el kayak enlazan ahora la página del Ayuntamiento que dice si la carretera está abierta, en vez de una noticia de octubre.
 
+**El kayak, completo.** Con la carretera abierta, su ficha decía que en coche pasa «solo quien lleve una
+embarcación» o un equipo que no quepa en la guagua. La misma página del Ayuntamiento deja pasar también a quien
+tiene la tarjeta azul de aparcamiento, por movilidad reducida, y a los taxis. Jérôme, el 25 de diciembre: «Si con el
+kayak». Va en los once idiomas, y el horario, de 8:15 a 20:15, queda solo para quien lleva la embarcación o el
+equipo: de los otros dos la página no da ninguno, y la ficha tampoco.
+
 **Las fuentes, el 25 de diciembre.** TITSA, página de la 369: fuera de servicio por desprendimientos hasta que la vía quede
 habilitada. Ayuntamiento de Buenavista del Norte, «Acceso a Punta de Teno»: carretera cerrada, guagua suspendida hasta nuevo
 aviso, y las normas de cuando está abierta. Tenerife ON, PR-TF 58: aviso por la TF-445 y los datos del sendero.
 webtenerife.co.uk: lo que se ve desde Archipenque, su aparcamiento y su puesta de sol.
 
-**Los controles.** `probar_estado.js`, de 39 a 50 casos; `auditar_faq.js`, la sección 9; `auditar_cielo.js`, cada tipo de
+**Los controles.** `probar_estado.js`, de 39 a 51 casos; `auditar_faq.js`, la sección 9; `auditar_cielo.js`, cada tipo de
 evento de su calendario, y la imagen, en los once idiomas; `probar_faq.js`, 28 casos más. `auditar_letras.js`,
 `castellano_suelto.js` y `auditar_registro.js` leen también las respuestas del cierre. Veintinueve averías a propósito, las
 veintinueve en rojo.
