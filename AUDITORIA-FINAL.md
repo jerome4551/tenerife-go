@@ -16052,6 +16052,30 @@ foco que se pierde al cerrar la ficha y el buscador, y el círculo que nunca dic
 parche, los controles que leen esos ficheros, los de los avisos, el SOS y la app, en verde; y el cielo entero, con sus
 fuentes y ya arreglada la prueba, 377 controles, todos en verde.
 
+## El robot de TITSA en Navidad: la 546 y los recorridos (25 de diciembre)
+
+**De dónde sale.** El 25 de diciembre TITSA cargó sus horarios hasta el 3 de enero. El robot los puso él solo, con la
+475 y las cuatro lanzaderas en «sin_ruta», pero avisó de que no había podido rehacer los recorridos de la 012, la 271
+y la 380, que pasan por paradas nuevas. Jérôme, al arreglo: «Si sale en verde publica el arreglo del robot».
+
+**La 546.** No sale ningún día de los cargados (vuelve el 4 de enero). El robot leía que ya no pasa por ninguna de sus
+paradas y se las quitaba todas; `verificar_red.js` lo veía y no dejaba rehacer nada, tampoco lo de las otras tres.
+Ahora la línea que no sale ningún día se queda como está; la app no la ofrece esos días por «sin_viajes», como ya
+hacía.
+
+**Los recorridos, con una semana corriente.** Sin ese freno saltaba otro, y con razón: de los diez días cargados solo
+cuatro son laborables, el recorrido que sale es el de los festivos, y la 381 quedaba con paradas a 773 m de su trazado
+(`auditar_datos.js`). La regla pedía tres laborables; ahora pide además que sean más de la mitad de los días. Con
+menos, el robot lo dice en su informe y los rehace solo cuando TITSA carga una semana corriente.
+
+**Mientras tanto**, a esas tres líneas les faltan en la app unas pocas paradas (de tres a seis en cada sentido que
+cambia); no se ofrece ninguna por la que no pasen.
+
+**Las pruebas.** Cuatro nuevas en `gtfs_horarios.py` (202 controles) y tres en `robot_recorridos.py` (56), en verde;
+dos averías a propósito, las dos en rojo; y la vuelta entera del robot con el GTFS de ese día, en una copia de usar y
+tirar: escribe los horarios, no toca los recorridos y dice por qué. La app no cambia: solo el robot y su
+documentación.
+
 ## La política de privacidad · lo que decía y lo que la app hace
 
 Decía dos cosas que no eran ciertas, en los diez idiomas:
