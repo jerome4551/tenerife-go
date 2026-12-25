@@ -575,6 +575,12 @@ debe('idiomas declarados', sop.length + ' · a medias ' + incompl.length + ' · 
        Object.keys(filas).length > 0 && sinFila.length === 0);
   debe('filas de FREQ_I18N sin algun idioma de la app', faltan.length ? faltan.length + ': ' + faltan.slice(0, 3).join(', ') + '…' : 0,
        Object.keys(filas).length > 0 && faltan.length === 0);
+  /* La nota de una linea (la caja 📅 de su tarjeta): en todos los idiomas de la app, y ninguna igual que el castellano. La
+     de la 449 era un texto suelto en castellano y salia asi en todos; aqui no se veia (25-12-2026). */
+  const conNota = LINES.filter(l => l.nota !== undefined);
+  const malNota = conNota.flatMap(l => typeof l.nota !== 'object' || !l.nota ? [l.numero + ' (texto suelto)']
+    : sop.filter(x => !String(l.nota[x] || '').trim() || (x !== 'es' && l.nota[x] === l.nota.es)).map(x => l.numero + ' ' + x));
+  debe('notas de linea sin algun idioma de la app', malNota.length ? malNota.slice(0, 6).join(', ') : 0, conNota.length > 0 && malNota.length === 0);
   /* Nota 124: las filas de salidas al dia («[dias, ]N salidas/día», «A-B salidas/día», «1 salida/día») van con una
      forma en cada idioma; se rehace cada una y se compara. El polaco, «kurs» con 1, «kursy» si la ultima cifra acaba
      en 2, 3 o 4 (no 12-14), y si no «kursów»; el rumano, con «de» desde el 20 (no 101-119…), como en «limbi». */
