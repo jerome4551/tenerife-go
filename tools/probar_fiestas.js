@@ -14,6 +14,10 @@
  *      y el foco vuelve a 🎉;
  *   3. con la app abierta de un día a otro, la lista se rehace;
  *   4. en los once idiomas, las mismas fiestas, con su nombre, su sitio y su fecha.
+ *   5. las que caen por una regla, contra los días en que se celebraron de verdad (nota 157): la romería de San Isidro de La
+ *      Orotava, setenta días después de Pascua, y la embarcación del Puerto de la Cruz, el martes anterior al 16 de julio (o ese
+ *      día). La app las ponía el sábado de antes y siempre el 16. En 2024 la romería se movió por las elecciones europeas (iba
+ *      el 9 y fue el 16 de junio): ese año no sale de ninguna regla, y no se mira.
  * Sale con 1 si algo falla.
  */
 'use strict';
@@ -95,6 +99,12 @@ const ok = (c, que, det) => { if (c) { bien++; console.log('  OK  ' + que); } el
   const vacias = [], iguales = [];
   for (const lg of IDIOMAS) { await p.evaluate(l => setLang(l), lg); await p.waitForTimeout(120); const x = await filas(); if (x.length !== 18 || x.some(q => !q.n || q.l.length < 4 || !q.f)) vacias.push([lg, x.length]); if (lg !== 'es' && x.every((q, i) => q.n === z[i].n)) iguales.push(lg); }
   ok(!vacias.length && !iguales.length, 'en los ' + IDIOMAS.length + ' idiomas, las 18 con su nombre, su sitio y su fecha', [vacias, iguales]);
+  console.log('5. Las que caen por una regla');
+  const REALES = { 'san-isidro': ['2023-06-18', '2025-06-29', '2026-06-14'], 'carmen': ['2022-07-12', '2023-07-11', '2024-07-16', '2025-07-15', '2026-07-14'] };
+  const caen = await p.evaluate(r => Object.keys(r).map(id => [id, r[id].map(d => (TGO_FIESTAS.ano(+d.slice(0, 4)).find(f => f.id === id) || {}).iso)]), REALES);
+  ok(caen.every(([id, l]) => l.join() === REALES[id].join()), 'la romería de San Isidro y la Virgen del Carmen, los días en que fueron: ' + Object.keys(REALES).map(k => REALES[k].length).join(' y ') + ' años', caen);
+  const v27 = await p.evaluate(() => TGO_FIESTAS.ano(2027).map(f => [f.id, f.iso, f.del, f.al, f.sabe]).filter(f => /^(san-isidro|carmen|carnaval)$/.test(f[0])));
+  ok(JSON.stringify(v27.sort()) === JSON.stringify([['carmen', '2027-07-13', '2027-07-13', '2027-07-13', 'calculada'], ['carnaval', '2027-02-23', '2027-02-19', '2027-02-28', 'confirmada'], ['san-isidro', '2027-06-06', '2027-06-06', '2027-06-06', 'calculada']]), 'y en 2027: el Carnaval, en la calle del 19 al 28 de febrero; San Isidro, el 6 de junio, y el Carmen, el 13 de julio', v27);
   ok(!errores.length, 'ningún error de página', errores);
   await b.close();
   console.log('\n' + bien + ' bien, ' + mal + ' mal');

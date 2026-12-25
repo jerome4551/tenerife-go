@@ -35319,7 +35319,7 @@ else { document.addEventListener('DOMContentLoaded', function () { pushInit(); p
   // type: 'fixed' {m,d} · 'easter' {off} (días desde Pascua) ·
   //       'nthsun' {m,n} (n-ésimo domingo del mes) · 'month' {m}
   var FI_DATA = [
-    { emoji:'👑', date:{ type:'fixed', m:1, d:5 }, lat:28.4682, lng:-16.2475,
+    { id:'reyes', emoji:'👑', date:{ type:'fixed', m:1, d:5 }, mun:[], tipo:'isla', lat:28.4682, lng:-16.2475,
       name:{ es:"Cabalgata de Reyes Magos", en:"Three Kings Parade", fr:"Cavalcade des Rois mages", de:"Dreikönigsumzug", it:"Cavalcata dei Re Magi", nl:"Driekoningenoptocht", zh:"三王来朝花车游行", zht:"三王來朝花車遊行", bg:"Шествие на Тримата влъхви", pl: "Orszak Trzech Króli", ro: "Cavalcada Regilor Magi" }, place:{ es:"Toda la isla", en:"Whole island", fr:"Toute l'île", de:"Ganze Insel", it:"Tutta l'isola", nl:"Hele eiland", zh:"全岛", zht:"全島", bg:"Целият остров", pl: "Cała wyspa", ro: "Toată insula" },
       desc:{ es:'Cabalgatas en todos los municipios; las de Santa Cruz y Garachico (con camellos) son las más espectaculares.',
              en:'Three Kings parades across the island; Santa Cruz and Garachico (with camels) host the most spectacular ones.',
@@ -35334,7 +35334,7 @@ else { document.addEventListener('DOMContentLoaded', function () { pushInit(); p
        Avisos y RTVC, marzo de 2026). La misma excepcion lleva el avatar de oro del
        Carnaval (modulos/avatares.js, tf-oro-carnaval), y auditar_perfil.js mira que
        los dos digan lo mismo cada año. */
-    { emoji:'🎭', date:{ type:'easter', off:-47, exc:{ 2027:'02-23' } }, lat:28.4682, lng:-16.2475,
+    { id:'carnaval', emoji:'🎭', date:{ type:'easter', off:-47, exc:{ 2027:'02-23' } }, mun:['Santa Cruz de Tenerife'], tipo:'carnaval', web:'https://carnavaldetenerife.com/programa-carnaval/', conf:{ 2027:['02-19', '02-28'] }, lat:28.4682, lng:-16.2475,
       name:{ es:"Carnaval de Santa Cruz", en:"Santa Cruz Carnival", fr:"Carnaval de Santa Cruz", de:"Karneval von Santa Cruz", it:"Carnevale di Santa Cruz", nl:"Carnaval van Santa Cruz", zh:"圣克鲁斯狂欢节", zht:"聖克魯斯嘉年華", bg:"Карнавалът в Санта Крус", pl: "Karnawał w Santa Cruz", ro: "Carnavalul din Santa Cruz" }, place:'Santa Cruz de Tenerife',
       desc:{ es:'Fiesta de Interés Turístico Internacional y uno de los mayores carnavales del mundo: Gala de la Reina, coso y Entierro de la Sardina.',
              en:'Of International Tourist Interest and one of the world’s biggest carnivals: Queen’s Gala, main parade and the Burial of the Sardine.',
@@ -35344,7 +35344,7 @@ else { document.addEventListener('DOMContentLoaded', function () { pushInit(); p
              nl:'Van internationaal toeristisch belang en een van de grootste carnavals ter wereld: koninginnengala, optocht en de begrafenis van de sardine.',
              zh:'国际旅游节庆之一，也是世界最大的狂欢节之一：选后晚会、大巡游与「沙丁鱼葬礼」。',
              zht:'國際旅遊節慶之一，也是世界最大的嘉年華之一：選后晚會、大遊行與「沙丁魚葬禮」。', bg:'Празник от международен туристически интерес и един от най-големите карнавали в света: Гала на кралицата, голямото шествие и Погребението на сардината.', pl: "Święto o Międzynarodowym Znaczeniu Turystycznym i jeden z największych karnawałów świata: Gala Królowej, parada i Pogrzeb Sardynki.", ro: "Sărbătoare de Interes Turistic Internațional și unul dintre cele mai mari carnavaluri din lume: Gala Reginei, marea paradă (coso) și Înmormântarea Sardinei." } },
-    { emoji:'⛪', date:{ type:'easter', off:-2 }, lat:28.4874, lng:-16.3159,
+    { id:'semana-santa', emoji:'⛪', date:{ type:'easter', off:-2 }, mun:['San Cristóbal de La Laguna'], tipo:'local', web:'https://www.aytolalaguna.es/servicios/fiestas/', lat:28.4874, lng:-16.3159,
       name:{ es:"Semana Santa de La Laguna", en:"La Laguna Holy Week", fr:"Semaine sainte de La Laguna", de:"Karwoche in La Laguna", it:"Settimana Santa di La Laguna", nl:"Goede Week in La Laguna", zh:"拉拉古纳圣周", zht:"拉拉古納聖週", bg:"Страстната седмица в Ла Лагуна", pl: "Wielki Tydzień w La Laguna", ro: "Săptămâna Sfântă din La Laguna" }, place:'San Cristóbal de La Laguna',
       desc:{ es:'Procesiones por el casco histórico Patrimonio de la Humanidad; el Viernes Santo destaca la sobrecogedora Procesión del Silencio.',
              en:'Processions through the World Heritage old town; on Good Friday the haunting Silent Procession stands out.',
@@ -35354,7 +35354,7 @@ else { document.addEventListener('DOMContentLoaded', function () { pushInit(); p
              nl:'Processies door de historische binnenstad (werelderfgoed); op Goede Vrijdag springt de indrukwekkende Stille Processie eruit.',
              zh:'在世界遗产老城区举行游行；耶稣受难日的「静默游行」尤为动人。',
              zht:'在世界遺產老城區舉行遊行；耶穌受難日的「靜默遊行」尤為動人。', bg:'Шествия из историческия център, обект на световното наследство; на Разпети петък се откроява покъртителното Шествие на мълчанието.', pl: "Procesje po zabytkowym centrum wpisanym na listę światowego dziedzictwa; w Wielki Piątek wyróżnia się przejmująca Procesja Ciszy.", ro: "Procesiuni prin centrul istoric, patrimoniu mondial; în Vinerea Mare iese în evidență impresionanta Procesiune a Tăcerii." } },
-    { emoji:'🎆', date:{ type:'fixed', m:5, d:3 }, lat:28.3833, lng:-16.5860,
+    { id:'cruz', emoji:'🎆', date:{ type:'fixed', m:5, d:3 }, mun:['Los Realejos', 'Santa Cruz de Tenerife'], tipo:'local', web:'https://losrealejos.es/', lat:28.3833, lng:-16.5860,
       name:{ es:"Fiestas de la Cruz", en:"Festival of the Crosses", fr:"Fêtes de la Croix", de:"Fest der Kreuze", it:"Feste della Croce", nl:"Feest van het Kruis", zh:"十字架节", zht:"十字架節", bg:"Празник на Кръста", pl: "Święto Krzyża", ro: "Sărbătorile Crucii" }, place:'Los Realejos · Santa Cruz',
       desc:{ es:'En Los Realejos, la rivalidad entre las calles El Sol y El Medio produce una de las mayores exhibiciones pirotécnicas de España.',
              en:'In Los Realejos, the rivalry between El Sol and El Medio streets produces one of Spain’s biggest fireworks displays.',
@@ -35369,7 +35369,7 @@ else { document.addEventListener('DOMContentLoaded', function () { pushInit(); p
        oficial de fiestas del Ayuntamiento de 2026 pone la Infraoctava el jueves 11 de
        junio, y en 2025 fue el jueves 26 de junio (RTVC). Hasta el 4 de noviembre de
        2026 decia + 60, el jueves del Corpus: el 4 de junio de 2026, una semana antes. */
-    { emoji:'🌼', date:{ type:'easter', off:67 }, lat:28.3897, lng:-16.5233,
+    { id:'corpus', emoji:'🌼', date:{ type:'easter', off:67 }, mun:['La Orotava'], tipo:'local', web:'https://www.laorotava.es/es/areas/fiestas', lat:28.3897, lng:-16.5233,
       name:{ es:"Alfombras del Corpus", en:"Corpus Christi Carpets", fr:"Tapis de la Fête-Dieu", de:"Teppiche zu Fronleichnam", it:"Tappeti del Corpus Domini", nl:"Tapijten van Sacramentsdag", zh:"圣体节地毯", zht:"聖體節地毯", bg:"Килимите за Тяло Господне", pl: "Dywany na Boże Ciało", ro: "Covoarele de Corpus Christi" }, place:'La Orotava',
       desc:{ es:'Alfombras efímeras de flores y arenas volcánicas del Teide cubren las calles y la plaza del Ayuntamiento. Arte único en el mundo.',
              en:'Ephemeral carpets of flowers and volcanic Teide sands cover the streets and Town Hall square. Unique art in the world.',
@@ -35379,7 +35379,7 @@ else { document.addEventListener('DOMContentLoaded', function () { pushInit(); p
              nl:'Vergankelijke tapijten van bloemen en vulkanisch zand van de Teide bedekken de straten en het gemeenteplein. Kunst voor één dag.',
              zh:'用鲜花与泰德火山的火山砂铺成的地毯覆盖街道与市政广场，只存在一天的艺术。',
              zht:'用鮮花與泰德火山的火山砂鋪成的地毯覆蓋街道與市政廣場，只存在一天的藝術。', bg:'Ефимерни килими от цветя и вулканични пясъци от Тейде покриват улиците и площада пред общината. Изкуство, което няма аналог в света.', pl: "Ulotne dywany z kwiatów i wulkanicznych piasków z Teide pokrywają ulice i plac przed ratuszem. Sztuka jedyna w swoim rodzaju.", ro: "Covoare efemere din flori și nisipuri vulcanice din Teide acoperă străzile și piața primăriei. O artă unică în lume." } },
-    { emoji:'🚜', date:{ type:'month', m:6 }, lat:28.3905, lng:-16.5238,
+    { id:'san-isidro', emoji:'🚜', date:{ type:'easter', off:70 }, mun:['La Orotava'], tipo:'romeria', web:'https://www.laorotava.es/es/areas/fiestas', lat:28.3905, lng:-16.5238,
       name:{ es:"Romería de San Isidro", en:"San Isidro Pilgrimage", fr:"Pèlerinage de San Isidro", de:"San-Isidro-Wallfahrt", it:"Pellegrinaggio di San Isidro", nl:"Bedevaart van San Isidro", zh:"圣依西多禄朝圣游行", zht:"聖依西多祿朝聖遊行", bg:"Поклонничество на Сан Исидро", pl: "Pielgrzymka św. Izydora", ro: "Pelerinajul de San Isidro" }, place:'La Orotava',
       desc:{ es:'Una de las romerías más antiguas de Canarias: carretas engalanadas, trajes de mago, vino del país y música popular.',
              en:'One of the oldest pilgrimages in the Canaries: decorated carts, traditional dress, local wine and folk music.',
@@ -35389,7 +35389,7 @@ else { document.addEventListener('DOMContentLoaded', function () { pushInit(); p
              nl:'Een van de oudste bedevaartsfeesten van de Canarische Eilanden: versierde karren, klederdracht, lokale wijn en volksmuziek.',
              zh:'加那利最古老的朝圣游行之一：装饰的牛车、传统服饰、本地葡萄酒与民谣。',
              zht:'加那利最古老的朝聖遊行之一：裝飾的牛車、傳統服飾、在地葡萄酒與民謠。', bg:'Един от най-старите поклоннически събори на Канарските острови: украсени каруци, традиционни носии, местно вино и народна музика.', pl: "Jedna z najstarszych pielgrzymek na Wyspach Kanaryjskich: przystrojone wozy, stroje ludowe, miejscowe wino i muzyka ludowa.", ro: "Unul dintre cele mai vechi pelerinaje din Insulele Canare: căruțe împodobite, port tradițional (traje de mago), vin local și muzică populară." } },
-    { emoji:'🔥', date:{ type:'fixed', m:6, d:23 }, lat:28.4129, lng:-16.5570,
+    { id:'san-juan', emoji:'🔥', date:{ type:'fixed', m:6, d:23 }, mun:[], tipo:'isla', mar:1, lat:28.4129, lng:-16.5570,
       name:{ es:"Noche de San Juan", en:"St John's Night", fr:"Nuit de la Saint-Jean", de:"Johannisnacht", it:"Notte di San Giovanni", nl:"Sint-Jansnacht", zh:"圣约翰之夜", zht:"聖約翰之夜", bg:"Нощта на Свети Йоан", pl: "Noc świętojańska", ro: "Noaptea Sfântului Ioan" }, place:{ es:"Playas de toda la isla", en:"Beaches across the island", fr:"Plages de toute l'île", de:"Strände der ganzen Insel", it:"Spiagge di tutta l'isola", nl:"Stranden op het hele eiland", zh:"全岛各处海滩", zht:"全島各處海灘", bg:"Плажове из целия остров", pl: "Plaże na całej wyspie", ro: "Plajele din toată insula" },
       desc:{ es:'Hogueras en las playas la noche del 23 de junio; Playa Jardín en Puerto de la Cruz es uno de los puntos más mágicos.',
              en:'Bonfires on the beaches on the night of June 23rd; Playa Jardín in Puerto de la Cruz is one of the most magical spots.',
@@ -35399,7 +35399,7 @@ else { document.addEventListener('DOMContentLoaded', function () { pushInit(); p
              nl:'Vuren op de stranden in de nacht van 23 juni; Playa Jardín in Puerto de la Cruz is een van de mooiste plekken.',
              zh:'6 月 23 日夜晚在各海滩点篝火；波多克鲁斯的 Playa Jardín 最有气氛。',
              zht:'6 月 23 日夜晚在各海灘點篝火；波多克魯斯的 Playa Jardín 最有氣氛。', bg:'Огньове по плажовете в нощта на 23 юни; Плая Хардин в Пуерто де ла Крус е едно от най-вълшебните места.', pl: "Ogniska na plażach w nocy 23 czerwca; Playa Jardín w Puerto de la Cruz to jedno z najbardziej magicznych miejsc.", ro: "Focuri pe plaje în noaptea de 23 iunie; Playa Jardín din Puerto de la Cruz este unul dintre cele mai magice locuri." } },
-    { emoji:'🐐', date:{ type:'fixed', m:6, d:24 }, lat:28.4178, lng:-16.5494,
+    { id:'cabras', emoji:'🐐', date:{ type:'fixed', m:6, d:24 }, mun:['Puerto de la Cruz'], tipo:'local', mar:1, web:'https://www.puertodelacruz.es/', lat:28.4178, lng:-16.5494,
       name:{ es:"Baño de las Cabras", en:"Goat Bathing", fr:"Bain des chèvres", de:"Ziegenbad", it:"Bagno delle capre", nl:"Geitenbad", zh:"山羊沐浴节", zht:"山羊沐浴節", bg:"Къпането на козите", pl: "Kąpiel kóz", ro: "Baia caprelor" }, place:'Puerto de la Cruz',
       desc:{ es:'Al amanecer del 24 de junio, tradición de origen guanche: los ganaderos bañan sus cabras en el mar del muelle pesquero.',
              en:'At dawn on June 24th, a tradition of Guanche origin: herders bathe their goats in the sea by the fishing dock.',
@@ -35409,7 +35409,7 @@ else { document.addEventListener('DOMContentLoaded', function () { pushInit(); p
              nl:'Bij zonsopgang op 24 juni, een traditie van Guanche-oorsprong: herders baden hun geiten in zee bij de pier.',
              zh:'6 月 24 日破晓时分的关切人古俗：牧人把山羊赶进码头边的海里洗浴。',
              zht:'6 月 24 日破曉時分的關切人古俗：牧人把山羊趕進碼頭邊的海裡洗浴。', bg:'На разсъмване на 24 юни, традиция с гуанчски произход: животновъдите къпят козите си в морето до рибарския кей.', pl: "O świcie 24 czerwca, tradycja o rodowodzie guanczów: hodowcy kąpią swoje kozy w morzu przy porcie rybackim.", ro: "În zorii zilei de 24 iunie, o tradiție de origine guanșă: crescătorii își îmbăiază caprele în mare, lângă portul pescăresc." } },
-    { emoji:'🍇', date:{ type:'nthsun', m:7, n:2 }, lat:28.4885, lng:-16.3140,
+    { id:'san-benito', emoji:'🍇', date:{ type:'nthsun', m:7, n:2 }, mun:['San Cristóbal de La Laguna'], tipo:'romeria', web:'https://www.aytolalaguna.es/servicios/fiestas/', lat:28.4885, lng:-16.3140,
       name:{ es:"Romería de San Benito Abad", en:"San Benito Abad Pilgrimage", fr:"Pèlerinage de San Benito Abad", de:"San-Benito-Abad-Wallfahrt", it:"Pellegrinaggio di San Benito Abad", nl:"Bedevaart van San Benito Abad", zh:"圣本笃朝圣游行", zht:"聖本篤朝聖遊行", bg:"Поклонничество на Сан Бенито Абад", pl: "Pielgrzymka św. Benedykta Opata", ro: "Pelerinajul de San Benito Abad" }, place:'San Cristóbal de La Laguna',
       desc:{ es:'Una de las mayores romerías de Canarias: miles de romeros, carretas con comida típica que se comparte y ganado engalanado.',
              en:'One of the biggest pilgrimages in the Canaries: thousands of pilgrims, carts sharing typical food, and adorned livestock.',
@@ -35419,8 +35419,8 @@ else { document.addEventListener('DOMContentLoaded', function () { pushInit(); p
              nl:'Een van de grootste bedevaartsfeesten van de Canarische Eilanden: duizenden deelnemers, karren met streekgerechten die worden gedeeld, en vee.',
              zh:'加那利规模最大的朝圣游行之一：数千信众、载着乡土美食沿途分送的牛车与牲畜队伍。',
              zht:'加那利規模最大的朝聖遊行之一：數千信眾、載著鄉土美食沿途分送的牛車與牲畜隊伍。', bg:'Един от най-големите поклоннически събори на Канарските острови: хиляди поклонници, каруци с традиционна храна, която се раздава, и украсен добитък.', pl: "Jedna z największych pielgrzymek na Wyspach Kanaryjskich: tysiące pielgrzymów, wozy z tradycyjnym jedzeniem, którym się częstuje, i przystrojone zwierzęta.", ro: "Unul dintre cele mai mari pelerinaje din Insulele Canare: mii de pelerini, căruțe încărcate cu mâncare tradițională împărțită tuturor și animale împodobite." } },
-    { emoji:'⛵', date:{ type:'fixed', m:7, d:16 }, lat:28.4178, lng:-16.5494,
-      name:{ es:"Virgen del Carmen", en:"Our Lady of Mount Carmel", fr:"Vierge du Carmel", de:"Unsere Liebe Frau vom Berge Karmel", it:"Madonna del Carmine", nl:"Onze-Lieve-Vrouw van de Berg Karmel", zh:"海洋主保圣母节", zht:"海洋主保聖母節", bg:"Дева Мария от Кармел", pl: "Matka Boska z Góry Karmel", ro: "Fecioara de pe Muntele Carmel" }, place:'Puerto de la Cruz · Los Cristianos',
+    { id:'carmen', emoji:'⛵', date:{ type:'martes', m:7, d:16 }, mun:['Puerto de la Cruz'], tipo:'local', mar:1, web:'https://www.puertodelacruz.es/', lat:28.4178, lng:-16.5494,
+      name:{ es:"Virgen del Carmen", en:"Our Lady of Mount Carmel", fr:"Vierge du Carmel", de:"Unsere Liebe Frau vom Berge Karmel", it:"Madonna del Carmine", nl:"Onze-Lieve-Vrouw van de Berg Karmel", zh:"海洋主保圣母节", zht:"海洋主保聖母節", bg:"Дева Мария от Кармел", pl: "Matka Boska z Góry Karmel", ro: "Fecioara de pe Muntele Carmel" }, place:'Puerto de la Cruz',
       desc:{ es:'La patrona de los marineros sale en procesión marítima: la Virgen embarca rodeada de decenas de barcos engalanados.',
              en:'The patron saint of sailors goes out in a sea procession: the Virgin sails surrounded by dozens of decorated boats.',
              fr:'La patronne des marins sort en procession maritime : la Vierge embarque entourée de dizaines de bateaux décorés.',
@@ -35429,7 +35429,7 @@ else { document.addEventListener('DOMContentLoaded', function () { pushInit(); p
              nl:'De patrones van de zeelieden gaat in maritieme processie: het beeld vaart uit, omringd door tientallen versierde boten.',
              zh:'海员主保圣母的海上巡游：圣像登船出海，数十艘装饰渔船随行。',
              zht:'海員主保聖母的海上巡遊：聖像登船出海，數十艘裝飾漁船隨行。', bg:'Покровителката на моряците излиза в морско шествие: Богородица отплава, заобиколена от десетки украсени лодки.', pl: "Patronka marynarzy wypływa w procesji morskiej: figura wchodzi na pokład otoczona dziesiątkami przystrojonych łodzi.", ro: "Ocrotitoarea marinarilor iese în procesiune pe mare: statuia Fecioarei este îmbarcată, înconjurată de zeci de bărci împodobite." } },
-    { emoji:'🚶', date:{ type:'fixed', m:8, d:14 }, lat:28.3528, lng:-16.3697,
+    { id:'candelaria', emoji:'🚶', date:{ type:'fixed', m:8, d:14 }, mun:['Candelaria'], tipo:'local', mar:1, web:'https://www.candelaria.es/fiestas/', lat:28.3528, lng:-16.3697,
       name:{ es:"Peregrinación a Candelaria", en:"Pilgrimage to Candelaria", fr:"Pèlerinage à Candelaria", de:"Wallfahrt nach Candelaria", it:"Pellegrinaggio a Candelaria", nl:"Bedevaart naar Candelaria", zh:"坎德拉里亚朝圣", zht:"坎德拉里亞朝聖", bg:"Поклонничество до Канделария", pl: "Pielgrzymka do Candelarii", ro: "Pelerinajul la Candelaria" }, place:'Candelaria',
       desc:{ es:'Miles de personas caminan de noche desde toda la isla hasta la Basílica de la Virgen de Candelaria, Patrona de Canarias.',
              en:'Thousands walk through the night from across the island to the Basilica of the Virgin of Candelaria, Patroness of the Canaries.',
@@ -35439,7 +35439,7 @@ else { document.addEventListener('DOMContentLoaded', function () { pushInit(); p
              nl:'Duizenden mensen lopen ’s nachts vanuit het hele eiland naar de basiliek van Onze-Lieve-Vrouw van Candelaria, patrones van de Canarische Eilanden.',
              zh:'数千人于夜间从全岛各地徒步前往坎德拉里亚圣母大殿——加那利群岛的主保圣母。',
              zht:'數千人於夜間從全島各地徒步前往坎德拉里亞聖母大殿——加那利群島的主保聖母。', bg:'Хиляди хора вървят през нощта от целия остров до Базиликата на Дева Мария от Канделария, покровителка на Канарските острови.', pl: "Tysiące ludzi idzie nocą z całej wyspy do Bazyliki Matki Boskiej z Candelarii, patronki Wysp Kanaryjskich.", ro: "Mii de oameni merg noaptea pe jos, din toată insula, până la Bazilica Fecioarei din Candelaria, ocrotitoarea Insulelor Canare." } },
-    { emoji:'✨', date:{ type:'fixed', m:9, d:14 }, lat:28.4912, lng:-16.3127,
+    { id:'cristo', emoji:'✨', date:{ type:'fixed', m:9, d:14 }, mun:['San Cristóbal de La Laguna'], tipo:'local', web:'https://www.aytolalaguna.es/servicios/fiestas/', lat:28.4912, lng:-16.3127,
       name:{ es:"Fiestas del Cristo", en:"Festivities of the Christ", fr:"Fêtes du Christ", de:"Christusfest", it:"Feste del Cristo", nl:"Feesten van de Christus", zh:"基督节", zht:"基督節", bg:"Празници на Христос", pl: "Święto Chrystusa", ro: "Sărbătorile lui Cristos" }, place:'San Cristóbal de La Laguna',
       desc:{ es:'Las fiestas mayores de La Laguna: procesión del Cristo, conciertos y unos fuegos artificiales legendarios sobre la ciudad.',
              en:'La Laguna’s main festivities: procession of the Christ, concerts and legendary fireworks over the city.',
@@ -35449,7 +35449,7 @@ else { document.addEventListener('DOMContentLoaded', function () { pushInit(); p
              nl:'De grootste feesten van La Laguna: de Cristo-processie, concerten en legendarisch vuurwerk.',
              zh:'拉拉古纳最盛大的节庆：基督圣像游行、音乐会，以及远近闻名的烟火。',
              zht:'拉拉古納最盛大的節慶：基督聖像遊行、音樂會，以及遠近聞名的煙火。', bg:'Големите празници на Ла Лагуна: шествие на Христос, концерти и легендарна заря над града.', pl: "Największe święto La Laguny: procesja Chrystusa, koncerty i legendarne fajerwerki nad miastem.", ro: "Principalele sărbători din La Laguna: procesiunea lui Cristos, concerte și focuri de artificii legendare deasupra orașului." } },
-    { emoji:'🛷', date:{ type:'fixed', m:11, d:29 }, lat:28.3672, lng:-16.7110,
+    { id:'san-andres', emoji:'🛷', date:{ type:'fixed', m:11, d:29 }, mun:['Icod de los Vinos', 'San Cristóbal de La Laguna'], tipo:'local', web:'https://www.icoddelosvinos.es/', lat:28.3672, lng:-16.7110,
       name:{ es:"San Andrés y las Tablas", en:"San Andrés and the Board Run", fr:"San Andrés et les planches", de:"San Andrés und die Bretterfahrt", it:"San Andrés e le tavole", nl:"San Andrés en de plankenrace", zh:"圣安德烈木板滑行节", zht:"聖安德烈木板滑行節", bg:"Сан Андрес и дъските", pl: "Św. Andrzej i deski", ro: "San Andrés și cursa pe scânduri" }, place:'Icod de los Vinos · La Laguna',
       desc:{ es:'En Icod, los jóvenes se lanzan calle abajo sobre tablas enceradas; en el norte se abren las bodegas con vino nuevo y castañas asadas.',
              en:'In Icod, youngsters hurtle downhill on waxed boards; across the north, wineries open with new wine and roasted chestnuts.',
@@ -35459,7 +35459,7 @@ else { document.addEventListener('DOMContentLoaded', function () { pushInit(); p
              nl:'In Icod glijden jongeren op geboende houten planken door de straten; in het noorden openen de bodega’s met de nieuwe wijn.',
              zh:'在伊科德，年轻人踩着打蜡木板从街道滑下；北部的酒庄同时开桶迎新酒。',
              zht:'在伊科德，年輕人踩著打蠟木板從街道滑下；北部的酒莊同時開桶迎新酒。', bg:'В Икод младежите се спускат по улицата върху навосъчени дъски; в целия север избите отварят с ново вино и печени кестени.', pl: "W Icod młodzi zjeżdżają w dół ulicy na woskowanych deskach; na północy otwierają się piwnice z młodym winem i pieczonymi kasztanami.", ro: "În Icod, tinerii coboară în viteză străzile, pe scânduri unse cu ceară; în nord se deschid cramele, cu vin nou și castane coapte." } },
-    { emoji:'🎄', date:{ type:'month', m:12 }, lat:28.4682, lng:-16.2475,
+    { id:'navidad', todo:1, emoji:'🎄', date:{ type:'month', m:12 }, mun:[], tipo:'isla', lat:28.4682, lng:-16.2475,
       name:{ es:"Navidad y belenes", en:"Christmas and nativity scenes", fr:"Noël et crèches", de:"Weihnachten und Krippen", it:"Natale e presepi", nl:"Kerst en kerststallen", zh:"圣诞与耶稣诞生马槽", zht:"聖誕與耶穌誕生馬槽", bg:"Коледа и рождественски ясли", pl: "Boże Narodzenie i szopki", ro: "Crăciunul și ieslele" }, place:{ es:"Toda la isla", en:"Whole island", fr:"Toute l'île", de:"Ganze Insel", it:"Tutta l'isola", nl:"Hele eiland", zh:"全岛", zht:"全島", bg:"Целият остров", pl: "Cała wyspa", ro: "Toată insula" },
       desc:{ es:'Belenes artesanales en cada municipio, el tradicional concierto de Navidad del puerto de Santa Cruz y el canto de Lo Divino.',
              en:'Handcrafted nativity scenes in every town, the traditional Christmas concert at Santa Cruz harbour and Lo Divino carols.',
@@ -35469,7 +35469,7 @@ else { document.addEventListener('DOMContentLoaded', function () { pushInit(); p
              nl:'Ambachtelijke kerststallen in elke gemeente, het traditionele kerstconcert in de haven van Santa Cruz en volksliederen.',
              zh:'各市镇的手工圣诞马槽、圣克鲁斯港的传统圣诞音乐会与民谣吟唱。',
              zht:'各市鎮的手工聖誕馬槽、聖克魯斯港的傳統聖誕音樂會與民謠吟唱。', bg:'Ръчно изработени рождественски ясли във всяка община, традиционният коледен концерт на пристанището в Санта Крус и песните Ло Дивино.', pl: "Ręcznie robione szopki w każdej gminie, tradycyjny koncert bożonarodzeniowy w porcie Santa Cruz i śpiewy Lo Divino.", ro: "Iesle artizanale în fiecare municipalitate, tradiționalul concert de Crăciun din portul Santa Cruz și cântecele Lo Divino." } },
-    { emoji:'🐂', date:{ type:'fixed', m:8, d:16 }, lat:28.3736, lng:-16.7639,
+    { id:'san-roque', emoji:'🐂', date:{ type:'fixed', m:8, d:16 }, mun:['Garachico'], tipo:'romeria', mar:1, web:'https://www.garachico.es/', lat:28.3736, lng:-16.7639,
       name:{ es:"Romería de San Roque", en:"San Roque Pilgrimage", fr:"Pèlerinage de San Roque", de:"San-Roque-Wallfahrt", it:"Pellegrinaggio di San Roque", nl:"Bedevaart van San Roque", zh:"圣洛克朝圣游行", zht:"聖洛克朝聖遊行", bg:"Поклонничество на Сан Роке", pl: "Pielgrzymka św. Rocha", ro: "Pelerinajul de San Roque" }, place:'Garachico',
       desc:{ es:'Declarada de Interés Turístico Nacional. Carretas, yuntas de bueyes y rebaños acompañan al santo hasta su ermita, mientras los pescadores hacen una romería marítima por el litoral.',
              en:'Declared of National Tourist Interest. Ox carts, yokes and flocks escort the saint to his chapel, while fishermen hold a parallel sea procession along the coast.',
@@ -35479,7 +35479,7 @@ else { document.addEventListener('DOMContentLoaded', function () { pushInit(); p
              nl:'Van nationaal toeristisch belang. Ossenkarren, juk en kudden begeleiden de heilige naar zijn kapel, terwijl vissers een processie over zee houden langs de kust.',
              zh:'获列为国家级旅游节庆。牛车、牛轭队与畜群护送圣像回到小教堂，渔民同时在海上举行随行巡游。',
              zht:'獲列為國家級旅遊節慶。牛車、牛軛隊與畜群護送聖像回到小教堂，漁民同時在海上舉行隨行巡遊。', bg:'Обявен за празник от национален туристически интерес. Каруци, впрягове волове и стада съпровождат светеца до неговия параклис, а рибарите правят морско шествие покрай брега.', pl: "Uznana za Święto o Krajowym Znaczeniu Turystycznym. Wozy, zaprzęgi wołów i stada odprowadzają świętego do jego kaplicy, a rybacy urządzają romerię morską wzdłuż wybrzeża.", ro: "Declarat de Interes Turistic Național. Căruțe, perechi de boi și turme îl însoțesc pe sfânt până la capela sa, în timp ce pescarii fac un pelerinaj pe mare de-a lungul coastei." } },
-    { emoji:'🌾', date:{ type:'lastsun', m:4 }, lat:28.5203, lng:-16.32,
+    { id:'san-marcos', emoji:'🌾', date:{ type:'lastsun', m:4 }, mun:['Tegueste'], tipo:'romeria', web:'https://www.tegueste.es/', lat:28.5203, lng:-16.32,
       name:{ es:"Romería de San Marcos", en:"San Marcos Pilgrimage", fr:"Pèlerinage de San Marcos", de:"San-Marcos-Wallfahrt", it:"Pellegrinaggio di San Marcos", nl:"Bedevaart van San Marcos", zh:"圣马可朝圣游行", zht:"聖馬可朝聖遊行", bg:"Поклонничество на Сан Маркос", pl: "Pielgrzymka św. Marka", ro: "Pelerinajul de San Marcos" }, place:'Tegueste',
       desc:{ es:'Declarada de Interés Turístico Nacional y primera de las grandes romerías del año. Sus carretas se decoran con semillas y granos formando verdaderos mosaicos.',
              en:'Declared of National Tourist Interest and the first of the year’s great pilgrimage festivals. Its carts are decorated with seeds and grains forming true mosaics.',
@@ -35489,7 +35489,7 @@ else { document.addEventListener('DOMContentLoaded', function () { pushInit(); p
              nl:'Van nationaal toeristisch belang en het eerste grote bedevaartsfeest van het jaar. De karren worden versierd met zaden en granen die ware mozaïeken vormen.',
              zh:'获列为国家级旅游节庆，也是全年首场大型朝圣游行。牛车以各色种子与谷粒拼成图案，宛如镶嵌画。',
              zht:'獲列為國家級旅遊節慶，也是全年首場大型朝聖遊行。牛車以各色種子與穀粒拼成圖案，宛如鑲嵌畫。', bg:'Обявен за празник от национален туристически интерес и първият от големите поклоннически събори на годината. Каруците му се украсяват със семена и зърна, които образуват истински мозайки.', pl: "Uznana za Święto o Krajowym Znaczeniu Turystycznym i pierwsza z wielkich pielgrzymek w roku. Jej wozy zdobi się nasionami i ziarnami, układając prawdziwe mozaiki.", ro: "Declarat de Interes Turistic Național și primul dintre marile pelerinaje ale anului. Carele sale sunt decorate cu semințe și boabe care formează adevărate mozaicuri." } },
-    { emoji:'⛵', date:{ type:'fixed', m:9, d:7 }, lat:28.3186, lng:-16.4128,
+    { id:'socorro', emoji:'⛵', date:{ type:'fixed', m:9, d:7 }, mun:['Güímar'], tipo:'romeria', mar:1, web:'https://www.guimar.es/', lat:28.3186, lng:-16.4128,
       name:{ es:"Bajada de la Virgen del Socorro", en:"Descent of Our Lady of Socorro", fr:"Descente de la Vierge du Secours", de:"Prozession Unserer Lieben Frau von Socorro", it:"Discesa della Madonna del Soccorso", nl:"Afdaling van Onze-Lieve-Vrouw van Socorro", zh:"救助圣母下山巡游", zht:"救助聖母下山巡遊", bg:"Шествие на Дева Мария от Сокоро", pl: "Zejście Matki Boskiej z Socorro", ro: "Coborârea Fecioarei del Socorro" }, place:'Güímar',
       desc:{ es:'Considerada la romería más antigua de Canarias y declarada de Interés Turístico Regional. La Virgen baja hasta la ermita junto al mar el día 7 y regresa el 8, con la escenificación del Encuentro con los guanches.',
              en:'Regarded as the oldest pilgrimage festival in the Canaries and declared of Regional Tourist Interest. The Virgin is carried down to the seaside chapel on the 7th and returns on the 8th, with a re-enactment of the Encounter with the Guanches.',
@@ -35499,16 +35499,16 @@ else { document.addEventListener('DOMContentLoaded', function () { pushInit(); p
              nl:'Geldt als het oudste bedevaartsfeest van de Canarische Eilanden en is van regionaal toeristisch belang. Het Mariabeeld daalt op de 7e af naar de kapel aan zee en keert op de 8e terug, met een naspel van de Ontmoeting met de Guanchen.',
              zh:'被视为加那利最古老的朝圣游行，列为区域级旅游节庆。圣母像于 7 日被抬往海边小教堂，8 日返回，途中重演与关切人相遇的场景。',
              zht:'被視為加那利最古老的朝聖遊行，列為區域級旅遊節慶。聖母像於 7 日被抬往海邊小教堂，8 日返回，途中重演與關切人相遇的場景。', bg:'Смятан за най-стария поклоннически събор на Канарските острови и обявен за празник от регионален туристически интерес. Богородица слиза до параклиса край морето на 7-и и се завръща на 8-и, с възстановка на Срещата с гуанчите.', pl: "Uważana za najstarszą romerię na Wyspach Kanaryjskich i uznana za Święto o Regionalnym Znaczeniu Turystycznym. Figura schodzi do kaplicy nad morzem 7 i wraca 8, z inscenizacją Spotkania z guanczami.", ro: "Considerat cel mai vechi pelerinaj din Insulele Canare și declarat de Interes Turistic Regional. Statuia Fecioarei este coborâtă până la capela de lângă mare pe 7 și se întoarce pe 8, cu reconstituirea Întâlnirii cu guanșii." } },
-    { emoji:'👑', date:{ type:'fixed', m:10, d:9 }, lat:28.1227, lng:-16.726,
+    { id:'adeje', emoji:'👑', date:{ type:'month', m:10 }, mun:['Adeje'], tipo:'local', web:'https://www.adeje.es/fiestas/', lat:28.1227, lng:-16.726,
       name:{ es:"Fiestas Patronales de Adeje", en:"Adeje Patron Saint Festivities", fr:"Fêtes patronales d'Adeje", de:"Patronatsfest von Adeje", it:"Feste patronali di Adeje", nl:"Patroonsfeesten van Adeje", zh:"阿德赫主保节", zht:"阿德赫主保節", bg:"Патронни празници на Адехе", pl: "Święto patronalne Adeje", ro: "Sărbătorile patronale din Adeje" }, place:'Adeje',
-      desc:{ es:'Fiestas patronales en honor a la Virgen de la Encarnación y Santa Úrsula, del 9 al 18 de octubre. Son las fiestas mayores del municipio y reúnen a todos sus barrios.',
-             en:'Patron saint festivities honouring the Virgin of the Incarnation and Saint Ursula, from 9 to 18 October. They are the town’s main celebration and bring all its neighbourhoods together.',
-             fr:'Fêtes patronales en l’honneur de la Vierge de l’Incarnation et de Sainte Ursule, du 9 au 18 octobre. Ce sont les grandes fêtes de la commune et elles réunissent tous ses quartiers.',
-             de:'Patronatsfest zu Ehren der Jungfrau der Menschwerdung und der heiligen Ursula, vom 9. bis 18. Oktober. Es ist das Hauptfest der Gemeinde und vereint alle Stadtteile.',
-             it:'Feste patronali in onore della Vergine dell’Incarnazione e di Sant’Orsola, dal 9 al 18 ottobre. Sono le feste principali del comune e riuniscono tutti i suoi quartieri.',
-             nl:'Patroonsfeesten ter ere van de Maagd van de Menswording en de heilige Ursula, van 9 tot 18 oktober. Het zijn de grootste feesten van de gemeente en verenigen alle wijken.',
-             zh:'为纪念主保圣母「化身圣母」与共同主保圣女乌苏拉而举办，10 月 9 日至 18 日。这是全市最盛大的节庆，各街区共同参与。',
-             zht:'為紀念主保聖母「化身聖母」與共同主保聖女烏蘇拉而舉辦，10 月 9 日至 18 日。這是全市最盛大的節慶，各街區共同參與。', bg:'Патронни празници в чест на Дева Мария от Въплъщението и Света Урсула, от 9 до 18 октомври. Това са големите празници на общината и събират всичките ѝ квартали.', pl: "Święto patronalne ku czci Matki Boskiej Wcielenia i św. Urszuli, od 9 do 18 października. To największe święto gminy, gromadzi wszystkie jej dzielnice.", ro: "Sărbători patronale în cinstea Fecioarei Întrupării și a Sfintei Ursula, între 9 și 18 octombrie. Sunt principalele sărbători ale municipalității și reunesc toate cartierele sale." } },
+      desc:{ es:'Fiestas patronales en honor a la Virgen de la Encarnación y Santa Úrsula, en octubre; acaban con la romería. Son las fiestas mayores del municipio y reúnen a todos sus barrios.',
+             en:'Patron saint festivities honouring the Virgin of the Incarnation and Saint Ursula, in October; they end with a festive procession. They are the town’s main celebration and bring all its neighbourhoods together.',
+             fr:'Fêtes patronales en l’honneur de la Vierge de l’Incarnation et de Sainte Ursule, en octobre ; elles se terminent par un cortège festif. Ce sont les grandes fêtes de la commune et elles réunissent tous ses quartiers.',
+             de:'Patronatsfest zu Ehren der Jungfrau der Menschwerdung und der heiligen Ursula, im Oktober; den Abschluss bildet ein festlicher Umzug. Es ist das Hauptfest der Gemeinde und vereint alle Stadtteile.',
+             it:'Feste patronali in onore della Vergine dell’Incarnazione e di Sant’Orsola, a ottobre; si chiudono con un corteo festoso. Sono le feste principali del comune e riuniscono tutti i suoi quartieri.',
+             nl:'Patroonsfeesten ter ere van de Maagd van de Menswording en de heilige Ursula, in oktober; ze eindigen met een feestelijke optocht. Het zijn de grootste feesten van de gemeente en verenigen alle wijken.',
+             zh:'为纪念主保圣母「化身圣母」与共同主保圣女乌苏拉而举办，在每年 10 月，以朝圣游行收尾。这是全市最盛大的节庆，各街区共同参与。',
+             zht:'為紀念主保聖母「化身聖母」與共同主保聖女烏蘇拉而舉辦，在每年 10 月，以朝聖遊行收尾。這是全市最盛大的節慶，各街區共同參與。', bg:'Патронни празници в чест на Дева Мария от Въплъщението и Света Урсула, през октомври; завършват с празнично шествие. Това са големите празници на общината и събират всичките ѝ квартали.', pl: "Święto patronalne ku czci Matki Boskiej Wcielenia i św. Urszuli, w październiku; kończy je świąteczny pochód. To największe święto gminy, gromadzi wszystkie jej dzielnice.", ro: "Sărbători patronale în cinstea Fecioarei Întrupării și a Sfintei Ursula, în octombrie; se încheie cu un alai festiv. Sunt principalele sărbători ale municipalității și reunesc toate cartierele sale." } },
   ];
 
   // ── Motor de fechas ────────────────────────────────────────
@@ -35540,6 +35540,7 @@ else { document.addEventListener('DOMContentLoaded', function () { pushInit(); p
     if (spec.type === 'easter')  return fiAddDays(fiEaster(y), spec.off);
     if (spec.type === 'nthsun')  return fiNthSunday(y, spec.m, spec.n);
     if (spec.type === 'lastsun') return fiLastSunday(y, spec.m);
+    if (spec.type === 'martes')  { var x = new Date(y, spec.m-1, spec.d); return fiAddDays(x, -((x.getDay() + 5) % 7)); }   // el martes anterior a ese dia, o ese dia
     if (spec.type === 'month')   return new Date(y, spec.m-1, 1);
     return null;
   }
@@ -35697,12 +35698,26 @@ else { document.addEventListener('DOMContentLoaded', function () { pushInit(); p
     p.style.display = 'flex';
   }
 
-  /* para el Inicio de los tres modos (modulos/modos.js, nota 154): la fiesta con dia que toca ahora o la siguiente */
-  window.TGO_FIESTAS = { proxima: function () {
-    var m = null;
-    FI_DATA.forEach(function (f) { if (f.date.type === 'month') return; var d = fiNext(f.date); if (d && (!m || d < m.d)) m = { d: d, f: f }; });
-    return m ? { emoji: m.f.emoji, nombre: fiTxt(m.f.name), fecha: fiFormatDate(m.d, m.f.date, fiLang()), dia: +m.d } : null;
-  } };
+  /* Para los tres modos (modulos/modos.js, nota 154, y modulos/modos-hoy.js, nota 157). «proxima», la fiesta con dia que toca
+     ahora o la siguiente; «lista», todas, desde un dia, con lo seguro que es ese dia: «fija», el mismo dia todos los años;
+     «confirmada», la ha dado quien la organiza (conf, con su primer y su ultimo dia en la calle); «calculada», sale de una
+     regla (la Pascua, un domingo) y falta el programa; «mes», solo se sabe el mes; «todo», dura el mes entero. */
+  function fiFicha(f, d) {
+    var dos = function (n) { return (n < 10 ? '0' : '') + n; }, y = d.getFullYear(), c = f.conf && f.conf[y], tipo = f.date.type, iso = y + '-' + dos(d.getMonth() + 1) + '-' + dos(d.getDate());
+    return { id: f.id, emoji: f.emoji, nombre: fiTxt(f.name), lugar: fiTxt(f.place), desc: fiDesc(f, fiLang()), fecha: fiFormatDate(d, f.date, fiLang()), dia: +d, iso: iso,
+      del: c ? y + '-' + c[0] : iso, al: c ? y + '-' + c[1] : tipo === 'month' ? iso.slice(0, 8) + new Date(y, d.getMonth() + 1, 0).getDate() : iso, sabe: tipo === 'month' ? (f.todo ? 'todo' : 'mes') : c ? 'confirmada' : tipo === 'fixed' ? 'fija' : 'calculada',
+      lat: f.lat, lng: f.lng, mun: f.mun, tipo: f.tipo, mar: !!f.mar, web: f.web || '' };
+  }
+  window.TGO_FIESTAS = {
+    proxima: function () {
+      var m = null;
+      FI_DATA.forEach(function (f) { if (f.date.type === 'month') return; var d = fiNext(f.date); if (d && (!m || d < m.d)) m = { d: d, f: f }; });
+      return m ? fiFicha(m.f, m.d) : null;
+    },
+    lista: function () { return FI_DATA.map(function (f) { return fiFicha(f, fiNext(f.date)); }).sort(function (a, b) { return a.dia - b.dia; }); },
+    /* las de un año entero, para el calendario */
+    ano: function (y) { return FI_DATA.map(function (f) { return fiFicha(f, fiDateForYear(f.date, y)); }).sort(function (a, b) { return a.dia - b.dia; }); }
+  };
 
   function fiInit() {
     var btn = document.getElementById('fi-btn');

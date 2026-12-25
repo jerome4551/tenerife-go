@@ -292,7 +292,7 @@ function funcionDe(src, nombre) {
   return src.slice(i, k + 1);
 }
 const fiCod = ['fiEaster', 'fiAddDays', 'fiDateForYear'].map(n => funcionDe(index, n));
-const fiCarn = (index.match(/\{ emoji:'🎭', date:(\{ type:'easter', off:-?\d+(?:, exc:\{[^}]*\})? \}), lat:28\.4682/) || [])[1];
+const fiCarn = (index.match(/\{ id:'carnaval', emoji:'🎭', date:(\{ type:'easter', off:-?\d+(?:, exc:\{[^}]*\})? \}),/) || [])[1];
 const carnMal = [];
 try {
   const caja = {}; vm.runInNewContext(fiCod.join('\n') + '\nthis.f = fiDateForYear;', caja);

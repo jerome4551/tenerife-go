@@ -4856,8 +4856,8 @@
    "tabla": "FI_DATA",
    "clave": "desc",
    "forma": "texto",
-   "es": "Fiestas patronales en honor a la Virgen de la Encarnación y Santa Úrsula, del 9 al 18 de octubre. Son las fiestas mayores del municipio y reúnen a todos sus barrios.",
-   "ro": "Sărbători patronale în cinstea Fecioarei Întrupării și a Sfintei Ursula, între 9 și 18 octombrie. Sunt principalele sărbători ale municipalității și reunesc toate cartierele sale."
+   "es": "Fiestas patronales en honor a la Virgen de la Encarnación y Santa Úrsula, en octubre; acaban con la romería. Son las fiestas mayores del municipio y reúnen a todos sus barrios.",
+   "ro": "Sărbători patronale în cinstea Fecioarei Întrupării și a Sfintei Ursula, în octombrie; se încheie cu un alai festiv. Sunt principalele sărbători ale municipalității și reunesc toate cartierele sale."
   },
   {
    "tabla": "HM_T",
