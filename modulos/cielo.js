@@ -1684,12 +1684,17 @@
     D.objetos.forEach(function (o) { o.v = unitario(o.ra, o.dec); });
     D.estrellas.forEach(function (o) { o.v = unitario(o.ra, o.dec); });
     D.dobles.forEach(function (o) { o.v = unitario(o.ra, o.dec); });
-    D.variables.forEach(function (o) {
-      var s = D.estrellas.filter(function (e) { return e.h === o.h; })[0];
-      var b = null;
-      for (var i = 0; i < D.est.length; i++) if (D.est[i][4] === o.h) { b = D.est[i]; break; }
-      o.ra = s ? s.ra : (b ? b[0] : 0); o.dec = s ? s.dec : (b ? b[1] : 0);
+    /* cada variable trae su sitio (nota 161). Si el movil tiene guardado el
+       datos/cielo.json de antes, que no lo traia, sale solo la que esta en la
+       carta: la que no, iba al punto 0,0, y la app daba horas y alturas de ahi */
+    D.variables = D.variables.filter(function (o) {
+      if (o.ra === undefined) {
+        var s = D.estrellas.filter(function (e) { return e.h === o.h; })[0], b = D.est.filter(function (e) { return e[4] === o.h; })[0];
+        if (!s && !b) return false;
+        o.ra = s ? s.ra : b[0]; o.dec = s ? s.dec : b[1];
+      }
       o.v = unitario(o.ra, o.dec);
+      return true;
     });
     Object.keys(D.con).forEach(function (k) {
       var c = D.con[k]; c.etV = c.et.map(function (e) { return unitario(e[0], e[1]); }); c.v = c.etV[0];
@@ -2219,7 +2224,10 @@
       L.push({ k: 'dob', id: d.id, o: d, tipo: 'sistemas', niv: d.niv, ico: '⚪', nombre: nombreDoble(d), des: d.b, con: d.c, m: d.m1, alt: d.alt, mes: d.mes });
     });
     D.variables.forEach(function (v) {
-      L.push({ k: 'var', id: 'v' + v.h, o: v, tipo: 'variables', niv: v.max <= 6 ? 1 : (v.max <= 8.5 ? 2 : 3), ico: '🔁', nombre: nombreEstrella(v.h) || v.des, des: v.des, con: v.c, m: v.max, alt: v.alt, mes: v.mes });
+      /* con que se ve, por su maximo; una nova recurrente, por su minimo: T CrB
+         solo llega a la magnitud 2 cada 80 años, y el resto del tiempo es de la 10 */
+      var b = v.tipo === 'NR' ? v.min : v.max;
+      L.push({ k: 'var', id: 'v' + v.h, o: v, tipo: 'variables', niv: b <= 6 ? 1 : (b <= 8.5 ? 2 : 3), ico: '🔁', nombre: nombreEstrella(v.h) || v.des, des: v.des, con: v.c, m: v.max, alt: v.alt, mes: v.mes });
     });
     Object.keys(D.con).forEach(function (c) {
       var x = D.con[c];
@@ -2456,7 +2464,7 @@
         tt.appendChild(el('div', 'cielo-item-sub', (esDob ? T('TipoDoble') : nom(CIELO_TIPO, o.t)) + ' · ' + nombreCon(o.c)));
         tt.appendChild(el('div', 'cielo-item-sub', T('MejorA', { h: hora(Astronomy.MakeTime(x.x.u).date), alt: numero(x.x.alt, 0), dir: hacia(x.x.az) })));
         it.appendChild(tt);
-        var alMapa = function () { irAlMapa({ v: o.v, nombre: nomTxt, des: desTxt, t: Astronomy.MakeTime(x.x.u).date }); };
+        var alMapa = function () { irAlMapa({ v: o.v, nombre: nomTxt, des: desTxt, k: esDob ? 'dob' : 'obj', rec: o, t: Astronomy.MakeTime(x.x.u).date }); };
         it.addEventListener('click', alMapa); pulsable(it, alMapa);
         t5.appendChild(it);
       });
@@ -2806,7 +2814,8 @@
     if (x.k === 'obj') sub.push(nom(CIELO_TIPO, x.o.t));
     if (x.k === 'con') sub.push(T(x.vis === 't' ? 'ConVisTotal' : x.vis === 'p' ? 'ConVisParcial' : 'ConVisNo'));
     else sub.push(nombreCon(x.con));
-    if (x.m !== null && x.m !== undefined) sub.push(T('Mag', { m: mag(x.m) }));
+    if (x.k === 'var') sub.push(T('Mag', { m: mag(x.o.max) + '–' + mag(x.o.min) }));       // de cuanto a cuanto: el maximo solo dura unas semanas
+    else if (x.m !== null && x.m !== undefined) sub.push(T('Mag', { m: mag(x.m) }));
     tt.appendChild(el('div', 'cielo-item-sub', sub.join(' · ')));
     if (n && x.noche) tt.appendChild(el('div', 'cielo-item-sub', T('MejorA', { h: hora(Astronomy.MakeTime(x.noche.u).date), alt: numero(x.noche.alt, 0), dir: hacia(x.noche.az) })));
     var mas = el('div', 'cielo-item-mas');
@@ -2817,7 +2826,7 @@
     if (x.mes && x.vis !== 'n') mas.appendChild(barraMeses(x.mes));
     if (x.o.v && (x.alt === null || x.alt > 0)) {
       var bm = el('button', 'cielo-boton', '🗺️ ' + T('VerEnMapa')); bm.type = 'button';
-      bm.addEventListener('click', function (ev) { ev.stopPropagation(); irAlMapa({ v: x.o.v, nombre: x.nombre, des: x.des }); });
+      bm.addEventListener('click', function (ev) { ev.stopPropagation(); irAlMapa(x.k === 'con' ? { con: x.ab } : { v: x.o.v, nombre: x.nombre, des: x.des, k: x.k, rec: x.o }); });
       mas.appendChild(bm);
     }
     tt.appendChild(mas);
@@ -3644,6 +3653,10 @@
     if (S.mapa.anim) { cancelAnimationFrame(S.mapa.anim); S.mapa.anim = null; }
   }
   function pararMapa() { soltarMapa(); S.mapa.corre = false; }
+  /* Quien llama dice que es (k y rec, o con): por el sitio solo no se sabe. En
+     el centro de las Pleyades esta Alcione. Hasta la nota 161, desde el
+     catalogo, las Pleyades abrian la ficha de Alcione, y las 82 constelaciones
+     que salen aqui, una ficha vacia */
   function irAlMapa(o) {
     S.pestana = 'mapa';
     S.mapa.t = o.t || null; S.mapa.porDefecto = !o.t; S.mapa.ahora = false;
@@ -4466,6 +4479,8 @@
       var ne = D.estrellas.filter(function (e) { return e.h === rec.h; })[0];
       if (ne) { k = 'est'; rec = ne; }
       else { var st2 = D.est.filter(function (e) { return e[4] === rec.h; })[0]; if (st2) return cosaEstrellaCarta(st2, rec); }
+      if (!ne) return { id: 'v' + rec.h, tipo: 'estrella', rec: rec, hip: rec.h, nombre: nombreEstrella(rec.h) || rec.des, des: rec.des, tipoTxt: T('TipoEstrella'), con: rec.c,
+                        ico: '⭐', sel: sel, v: rec.v, ra: rec.ra, dec: rec.dec, alt: rec.alt, wp: wpEstrella(rec.des, null), variable: rec };
     }
     if (k === 'est' && rec) {
       var st3 = D.est.filter(function (e) { return e[4] === rec.h; })[0];
@@ -4490,10 +4505,11 @@
      (Bayer, distancia, tipo espectral) y su nombre de la UAI si lo tiene. */
   function cosaEstrellaCarta(st, variable) {
     var D = S.datos, propio = D.nombresIAU && D.nombresIAU[st[4]];
-    var des = st[6] || (st[4] ? 'HIP ' + st[4] : '');
+    variable = variable || D.variables.filter(function (x) { return x.h === st[4]; })[0] || null;
+    var des = st[6] || (variable && variable.des) || (st[4] ? 'HIP ' + st[4] : '');           // R Sct no tiene letra de Bayer
     return { id: 'h' + st[4], tipo: 'estrella', carta: st, hip: st[4], nombre: (propio && nombreUAI(st[4])) || des, des: des, tipoTxt: T('TipoEstrella'),
              con: conDe(st[0], st[1]), ico: '⭐', sel: { est: st }, v: st.v, ra: st[0], dec: st[1], m: st[2], bv: st[3], sp: st[7], al: st[5],
-             alt: Math.round((90 - Math.abs(OBS.lat - st[1])) * 10) / 10, wp: wpEstrella(st[6], propio), variable: variable || null };
+             alt: Math.round((90 - Math.abs(OBS.lat - st[1])) * 10) / 10, wp: wpEstrella(st[6] || (variable && variable.des), propio), variable: variable };
   }
   /* Los articulos de la Wikipedia en ingles con que se empieza (de ahi se
      salta al del idioma de quien lee, por los enlaces entre idiomas). La
@@ -4505,7 +4521,7 @@
   var WP_CUERPO = { Sun: 'Sun', Moon: 'Moon', Mercury: 'Mercury (planet)', Venus: 'Venus', Mars: 'Mars', Jupiter: 'Jupiter', Saturn: 'Saturn', Uranus: 'Uranus', Neptune: 'Neptune' };
   function wpEstrella(b, propio) {
     var out = [];
-    var m = b && b.match(/^([α-ω])([¹-⁹]?)\s+(\w+)$/) || (b && b.match(/^(\d+)()\s+(\w+)$/));
+    var m = b && b.match(/^([α-ω])([¹-⁹]?)\s+(\w+)$/) || (b && b.match(/^(\d+|[R-Z])()\s+(\w+)$/));       // la letra latina, de las variables: R Leo, T CrB
     if (m) {
       var c = S.datos.con[m[3]], gen = c && c.gen;
       if (gen) out.push((GRIEGAS[m[1]] || m[1]) + (m[2] ? SUPER_N[m[2]] || '' : '') + ' ' + gen);
@@ -4571,6 +4587,7 @@
     if (con && c.hip && con.alfa === c.hip) L.push(T('FichaMasBrillante', { c: nombreCon(c.con) }));
     var vr = c.vr || (c.variable ? [c.variable.tipo, c.variable.max, c.variable.min, c.variable.per] : null);
     if (vr) {
+      L.push(tipoVar(vr[0]));                         // que clase de variable es: «Nova recurrente», «tipo Mira»… (nota 161)
       L.push(T('VariableRango', { a: mag(vr[1]), b: mag(vr[2]) }));
       if (vr[3] && vr[0] !== 'NR') L.push(T('Periodo', { d: numero(vr[3], vr[3] < 20 ? 2 : 0) }));
     }

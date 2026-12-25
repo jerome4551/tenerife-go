@@ -754,7 +754,17 @@ se queda con el nombre de la UAI (y va en `idiomas/pantalla-aceptado.json`).
 
 El nivel de cada objeto —simple vista, prismáticos o telescopio— **no se
 escribe a mano**: sale de su magnitud y de la altura máxima a la que llega
-desde Tenerife.
+desde Tenerife. En una variable, de su brillo máximo, y su fila dice de cuánto a
+cuánto va; en una nova recurrente (T CrB), del mínimo, que es como está salvo en
+una erupción cada 80 años.
+
+**Cada cosa abre su ficha.** «Ver en el mapa del cielo» le dice a la carta qué
+se tocó, no solo dónde: en el centro de las Pléyades está Alcíone. Hasta la nota
+161, 103 de los 375 botones del catálogo abrían otra ficha o una vacía, y cuatro
+variables sin sitio en los datos (χ Cyg, R Leo, R CrB y T CrB) salían en el punto
+0,0 del cielo, con sus horas y sus alturas mal. `tools/probar_cielo_mapa.js` los
+toca uno a uno, mira que cada cosa caiga en la constelación que dice y coteja su
+altura con una cuenta aparte.
 
 **Los textos van en `modulos/cielo.js`** (`CIELO_UI` y las tablas `CIELO_*`),
 con la misma forma que `UI_TX`; solo las ocho filas que hacen falta antes de

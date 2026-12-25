@@ -505,7 +505,9 @@ const VARIABLES = [14576, 10826, 110991, 92420, 97804, 97629, 48036, 107259, 279
 const variables = VARIABLES.map(h => {
   const v = gcvs.get(h), s = porHip.get(h);
   if (!v) throw new Error('GCVS sin HIP ' + h);
-  return { h, des: v.des, tipo: v.tipo, max: v.max, min: v.min, per: v.per, c: s.con,
+  /* con su sitio (nota 161): el panel lo buscaba en la carta, y las que no llegan a
+     ella (χ Cyg, R Leo, R CrB y T CrB) iban al punto 0,0 del cielo, en Piscis */
+  return { h, des: v.des, tipo: v.tipo, max: v.max, min: v.min, per: v.per, c: s.con, ra: red(num(s.ra) * 15, 3), dec: red(num(s.dec), 3),
            alt: red(altMax(num(s.dec)), 1), mes: meses(num(s.ra) * 15, num(s.dec)) };
 });
 
