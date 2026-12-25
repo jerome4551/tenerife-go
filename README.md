@@ -632,8 +632,13 @@ del Parque Nacional para la noche, del Plan Rector de Uso y Gestión
 (Decreto 182/2025): dónde se puede montar un telescopio, qué luces se
 permiten (el láser, solo en las observaciones guiadas), que no se acampa ni
 se duerme en el coche y que el vivac se reserva antes en Tenerife ON. El
-consejo de antes de subir enlaza la predicción de AEMET para el Teide. Toda
-la letra del panel va a 11 px como mínimo, lo que pide Apple para iOS.
+consejo de antes de subir enlaza la predicción de AEMET para el Teide. Si la
+ficha de un sitio lleva un aviso (`estado`, `verificado`, `fuente` y la primera
+frase, con «⚠️»), «Dónde ir» lo enseña debajo, con la misma frase
+(`primeraFraseAviso`, en `index.html`, la del Asistente y la de «Antes de salir»): así
+se dice que el planetario del museo está cerrado, y se quita de un solo sitio
+el día que abra (nota 161, `tools/probar_cielo_sitios.js`). Toda la letra del
+panel va a 11 px como mínimo, lo que pide Apple para iOS.
 `tools/auditar_cielo.js` (partes 16a y 16) lo coteja con sus fuentes y lo
 mide en la pantalla, en los once idiomas.
 

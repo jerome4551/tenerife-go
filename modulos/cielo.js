@@ -2888,13 +2888,17 @@
     var t1 = tarjeta(T('Sitios'));
     t1.setAttribute('data-guia', 'sitios');       // el tour del panel la señala (modulos/guia.js)
     SITIOS.forEach(function (s) {
-      var existe = s[0] && typeof places !== 'undefined' && places.some(function (p) { return p.id === s[0]; });
+      var lugar = (s[0] && typeof places !== 'undefined' && places.filter(function (p) { return p.id === s[0]; })[0]) || null;
       var it = el('div', 'cielo-item');
       it.appendChild(el('div', 'cielo-item-ico', s[0] === 'museo-ciencia-cosmos' ? '🏛️' : (s[0] === 'observatorio' ? '🔭' : '⛰️')));
       var tt = el('div', 'cielo-item-txt');
       tt.appendChild(el('div', 'cielo-item-nom', T(s[1])));
       tt.appendChild(el('div', 'cielo-item-sub', T(s[1] + 'Txt')));
-      if (existe) {
+      /* lo que avisa hoy su ficha, con la misma frase: hasta la nota 161, con el
+         planetario del museo cerrado, esta lista lo seguia recomendando */
+      var av = lugar && lugar.estado && typeof primeraFraseAviso === 'function' ? primeraFraseAviso(lugar) : '';
+      if (av) tt.appendChild(el('div', 'cielo-aviso', '⚠️ ' + av));
+      if (lugar) {
         var b = el('button', 'cielo-boton', '📍 ' + T('VerEnElMapa')); b.type = 'button';
         b.addEventListener('click', function () { cerrar(); if (typeof goToPlace === 'function') goToPlace(s[0]); });
         tt.appendChild(b);

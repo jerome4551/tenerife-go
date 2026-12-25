@@ -433,6 +433,9 @@ echo; echo "════════ el cielo de Tenerife: textos, catalogo, cal
 # (modulos/cielo.js) y todo lo que ensena se calcula en el movil: ningun otro
 # control lo abre, y una hora mal calculada no da error, da una hora.
 control auditar_cielo.js node tools/auditar_cielo.js "$PUERTO"
+# «Dónde ir» enseña lo que avisa hoy la ficha de cada sitio (nota 161, 25-12-2026): el planetario del museo, cerrado, salia como
+# el plan de las noches nubladas. Una sola frase, la de la ficha, en los once idiomas.
+control probar_cielo_sitios.js node tools/probar_cielo_sitios.js "$PUERTO"
 echo; echo "════════ el perfil y los avatares ════════"
 # Desde el 22 de octubre de 2026. Los avatares (235 desde el 23, con los 36
 # paises de Europa, y 49 de oro) son SVG escritos a mano que la app pinta con
