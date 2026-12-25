@@ -137,8 +137,8 @@ const caso = (nombre, ok, detalle) => {
     out.sinParada = limpio(document.getElementById('route-bus-detail').textContent);
     const sep = (['en', 'zh', 'zht'].indexOf(L) >= 0) ? '.' : ',';
     out.sinParadaFila = limpio(tx('busSinParadaOrigen', { km: String(BUS_PLAN.MAX_WALK_KM).replace('.', sep) }));
-    // ninguna linea une los dos puntos (con un transbordo como mucho)
-    fija('nucleo-los-cristianos', 'masca', '12:00');
+    // ninguna linea une los dos puntos, ni con dos transbordos (nota 155; de Los Cristianos a Masca, que iba aqui, si se llega)
+    fija('masca', 'nucleo-taganana', '12:00');
     await calculateRoute(); await espera(50);
     out.sinLinea = limpio(document.getElementById('route-bus-detail').textContent);
     out.sinLineaFila = limpio(tx('busSinConexion'));

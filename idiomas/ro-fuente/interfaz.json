@@ -805,8 +805,8 @@
    "tabla": "(anonima)",
    "clave": "busSinConexion",
    "forma": "texto",
-   "es": "No hay líneas que conecten estos dos puntos.",
-   "ro": "Nu există linii care să lege aceste două puncte."
+   "es": "No hay guagua para este viaje, ni con dos transbordos.",
+   "ro": "Nu există autobuz pentru acest traseu, nici cu două schimbări."
   },
   {
    "tabla": "(anonima)",
@@ -4873,7 +4873,7 @@
      ],
      [
       "🚌",
-      "Pagar el bus",
+      "Pagar la guagua",
       "Pague al conductor en efectivo (importes pequeños) o con tarjeta bancaria o móvil sin contacto, o valide su Ten+ al subir y al bajar. Las guaguas conectan toda la isla."
      ],
      [

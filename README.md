@@ -481,6 +481,14 @@ Como todas las paradas salen ahora del mismo catálogo, eso ya no depende de
 copiar coordenadas a mano. Alcalá llegó a figurar con dos coordenadas separadas
 3,7 km y el planificador la trataba como dos pueblos.
 
+Si no hay directa ni con un transbordo, o si se ahorra más de media hora, A→B busca
+con dos (`busPlanDosTransbordos`, nota 155). Se cambia solo donde paran cuatro líneas
+o más (`busNodos`), en la misma parada o en otra a la vuelta de la esquina, y lo que
+se anda cuenta; a igualdad, gana la estación. Entre los pueblos y las ciudades de la
+app hay 930 viajes: un lunes a las 10:00, 540 salían ya y 287 más salen así, como el
+de Los Cristianos a Masca. Lo comprueba `tools/probar_dos_transbordos.js`, guagua a
+guagua, contra `datos/titsa-horarios.json`.
+
 Día y noche sí son nodos distintos a propósito: las búho paran en los cruces de
 la autopista (`Cruce Arico`) y las diurnas en el casco (`Arico`), a kilómetros de
 distancia. No se deben unificar.
