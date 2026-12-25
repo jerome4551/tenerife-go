@@ -114,7 +114,9 @@ const CARPETAS = [
      los deportes (uno por idioma). Dentro de la app no hay service worker que los guarde, y
      cambian con modulos/cuerpo.js, no a diario: van todos y salen sin conexion desde el
      primer dia */
-  ['datos/cuerpo', f => /^[a-z0-9-]+\.json$/.test(f)],
+  /* (24 de diciembre de 2026, nota 154) y los dos relieves de «Cruce la isla» (isla-relieve-dia.webp e
+     isla-relieve-noche.webp): con solo los .json, en la app de las tiendas el mapa salia sin su relieve */
+  ['datos/cuerpo', f => /^[a-z0-9-]+\.(json|webp)$/.test(f)],
   /* y los del personaje en 3D (7 de noviembre de 2026, bloque 3): el indice y los 71 ficheros que
      nombra (las mallas en .bin y las texturas), que tools/cuerpo3d/empaqueta3d.py escribe con la
      huella de su contenido en el nombre. Dentro de la app no hay service worker: van todos (2,6 MB)
@@ -333,6 +335,10 @@ function comprobar(montado) {
   for (const l of IDIOMAS) {
     for (const f of ['ejercicios-' + l + '.json', 'asistente-' + l + '.json', 'deportes-' + l + '.json']) if (!enWww('datos/cuerpo/' + f)) faltan.add('datos/cuerpo/' + f);
   }
+  /* (24-12-2026, nota 154) y las imagenes que modulos/cuerpo.js nombra enteras (los relieves de «Cruce la isla») */
+  const imgCuerpo = [...new Set([...lee('modulos/cuerpo.js').matchAll(/['"]\.\/(datos\/cuerpo\/[a-z0-9-]+\.webp)['"]/g)].map(m => m[1]))];
+  if (!imgCuerpo.length) faltan.add('datos/cuerpo/*.webp (modulos/cuerpo.js no nombra ninguna)');
+  for (const f of imgCuerpo) if (!enWww(f)) faltan.add(f);
   /* (16-11-2026) y cada trozo de coreografias que nombra el motor del video (en su cabecera, con el rotulo
      de la carga perezosa): modulos/entrenador.js los pide con una ruta armada, que lo de arriba no ve */
   const trozosVideo = [...lee('modulos/entrenador.js').matchAll(/CARGA-PEREZOSA: (modulos\/entrenador\/[a-z0-9-]+\.[0-9a-f]{8}\.js)/g)].map(m => m[1]);
