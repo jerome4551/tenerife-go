@@ -337,26 +337,11 @@
   }
 
   /* ── «HOY EN LA ISLA»: solo con datos de verdad; lo que no se sabe, no sale ── */
-  /* salida y puesta del Sol en el nivel del mar (ecuaciones de la NOAA), para el centro de la isla. Cotejado con
-     Astronomy Engine, el de «Cielo de Tenerife», en los 365 dias: tools/probar_modos.js */
-  function sol(ms) {
-    var LAT = 28.29, LON = -16.6, R = Math.PI / 180, dia = Math.floor(ms / 864e5) * 864e5;
-    function calc(sale, t) {
-      var jc = ((t / 864e5) + 2440587.5 - 2451545) / 36525;
-      var L0 = (280.46646 + jc * (36000.76983 + jc * 0.0003032)) % 360, M = 357.52911 + jc * (35999.05029 - 0.0001537 * jc), e = 0.016708634 - jc * (0.000042037 + 0.0000001267 * jc);
-      var C = Math.sin(M * R) * (1.914602 - jc * (0.004817 + 0.000014 * jc)) + Math.sin(2 * M * R) * (0.019993 - 0.000101 * jc) + Math.sin(3 * M * R) * 0.000289;
-      var om = (125.04 - 1934.136 * jc) * R, lam = (L0 + C - 0.00569 - 0.00478 * Math.sin(om)) * R;
-      var ob = (23 + (26 + (21.448 - jc * (46.815 + jc * (0.00059 - jc * 0.001813))) / 60) / 60 + 0.00256 * Math.cos(om)) * R;
-      var dec = Math.asin(Math.sin(ob) * Math.sin(lam)), y = Math.pow(Math.tan(ob / 2), 2);
-      var et = 4 / R * (y * Math.sin(2 * L0 * R) - 2 * e * Math.sin(M * R) + 4 * e * y * Math.sin(M * R) * Math.cos(2 * L0 * R) - 0.5 * y * y * Math.sin(4 * L0 * R) - 1.25 * e * e * Math.sin(2 * M * R));
-      var ha = Math.acos(Math.cos(90.833 * R) / (Math.cos(LAT * R) * Math.cos(dec)) - Math.tan(LAT * R) * Math.tan(dec)) / R;
-      return dia + (720 - 4 * (LON + (sale ? ha : -ha)) - et) * 6e4;
-    }
-    var a = calc(true, dia + 432e5), b = calc(false, dia + 432e5);
-    return { sale: calc(true, a), pone: calc(false, b) };
-  }
+  /* salida y puesta del Sol de ese dia: las de TGO_SOL (index.html), que son las del panel del tiempo y las de las playas
+     del mar. Aqui habia otra cuenta, y algunos dias decia otro minuto. Las compara tools/probar_modos.js */
+  function sol(ms) { var d = Math.floor(ms / 864e5) * 864e5; return { sale: window.TGO_SOL.sale(d), pone: window.TGO_SOL.pone(d) }; }
   function hora(ms) { try { return new Intl.DateTimeFormat(MODOS_LOCALE[idioma()], { hour: '2-digit', minute: '2-digit', timeZone: ZONA }).format(new Date(ms)); } catch (e) { return ''; } }
-  function esNoche(ms) { var s = sol(ms); return ms < s.sale || ms > s.pone; }
+  function esNoche(ms) { return window.TGO_SOL.noche(ms); }
   function chip(icono, txt, sub, cls, toque) {
     return bt({ cls: 'mo-ch' + (cls ? ' ' + cls : ''), toque: toque }, [ic(icono), h('span', {}, [txt, sub ? h('small', { txt: sub }) : null])]);
   }

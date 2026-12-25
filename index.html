@@ -34354,14 +34354,16 @@ else { document.addEventListener('DOMContentLoaded', function () { pushInit(); p
   }
 
   /* De dia o de noche en la isla (nota 153). La misma cuenta que «El sol se pone hoy a las…» de este panel: la miran el
-     panel del mar y «El mar aquí» para no mandar a nadie al agua de noche. En el centro de la isla: de Teno a Anaga
-     cambia de dos a cuatro minutos. En Canarias la salida y la puesta caen siempre dentro del mismo dia UTC. Contra
-     Astronomy Engine, el de «Cielo de Tenerife», de 2026 a 2036: 49 segundos, la mayor diferencia. */
+     panel del mar y «El mar aquí» para no mandar a nadie al agua de noche, y el Inicio de los tres modos. En el centro de
+     la isla: de Teno a Anaga cambia de dos a cuatro minutos. En Canarias la salida y la puesta caen siempre dentro del
+     mismo dia UTC. Contra Astronomy Engine, el de «Cielo de Tenerife», de 2026 a 2036: 49 segundos, la mayor diferencia.
+     Va al minuto, redondeada como la dice este panel: con los segundos, quien la corta («18:16») y quien la redondea
+     («18:17») decian otro minuto la mitad de los dias. Las playas se van y vuelven al minuto que se lee. */
   window.TGO_SOL = (function () {
     var DIA = 864e5;
     function hora(ms, salida) {
       var d = Math.floor(ms / DIA) * DIA;
-      return d + mcSolUTC(new Date(d), 28.29, -16.63, salida) * 36e5;
+      return d + Math.round(mcSolUTC(new Date(d), 28.29, -16.63, salida) * 60) * 6e4;
     }
     return {
       noche: function (ms) { return ms < hora(ms, true) || ms >= hora(ms, false); },

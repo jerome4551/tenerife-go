@@ -16,7 +16,8 @@
  *      ni en la tarjeta del lugar), y todo lo que se toca mide 44 px o mas;
  *   6. el contraste de los textos de las pantallas nuevas (WCAG AA), en los tres modos;
  *   7. la visita guiada: los pasos señalan un boton que se ve;
- *   8. la hora del Sol de «Hoy en la isla», contra Astronomy Engine (vendor/), los 365 dias: menos de 2 minutos;
+ *   8. la hora del Sol de «Hoy en la isla», contra Astronomy Engine (vendor/), los 365 dias: menos de 2 minutos; y la
+ *      misma que dicen el panel del tiempo (la puesta) y las playas del mar (la salida), al minuto, uno de cada cinco dias del año;
  *   9. los textos, en los once idiomas; y cero errores de pagina;
  *  10. que nadie los encienda para todos sin meterlos antes en el precache (sw.js).
  *  11. lo que la V9 pide que no se toque: con el video de la «Flexion diamante» a camara lenta y en pausa, y despues en
@@ -248,7 +249,25 @@ const espera = (p, ms) => p.waitForTimeout(ms);
     const ini = Date.UTC(2027, 0, 1); for (let d = 0; d < 365; d++) dias.push(ini + d * 864e5 + 432e5);
     const nuestros = await p.evaluate(ds => ds.map(d => TG_MODOS.sol(d)), dias), obs = new A.Observer(28.29, -16.6, 0); let peor = 0;
     dias.forEach((d, i) => { const t0 = new Date(d - 432e5), s = A.SearchRiseSet(A.Body.Sun, obs, 1, t0, 1), q = A.SearchRiseSet(A.Body.Sun, obs, -1, t0, 1); peor = Math.max(peor, Math.abs(s.date - nuestros[i].sale), Math.abs(q.date - nuestros[i].pone)); });
-    ok(peor < 12e4, '365 dias contra Astronomy Engine: la mayor diferencia, ' + Math.round(peor / 1000) + ' s'); await ctx.close();
+    ok(peor < 12e4, '365 dias contra Astronomy Engine: la mayor diferencia, ' + Math.round(peor / 1000) + ' s');
+    /* la app dice la hora del Sol en tres sitios. La de cada uno, leida en pantalla, con el reloj puesto a mediodia (la puesta de
+       hoy) y a las diez de la noche (la salida de mañana). Hasta el 25-12-2026 salian de dos cuentas, y una la redondeaba */
+    const otras = await p.evaluate(async ds => {
+      const D = Date, malas = [], hhmm = s => (String(s).match(/\d{1,2}[:.h]\d{2}/) || [''])[0]; let ahora = 0;
+      const R = class extends D { constructor(...a) { if (a.length) super(...a); else super(ahora); } static now() { return ahora; } }; window.Date = R;
+      const chip = ic => { TG_MODOS.ir('mapa'); TG_MODOS.ir('inicio'); const l = Array.from(document.querySelectorAll('#mo-inicio .mo-hoy .mo-ch')); return hhmm((l.find(c => ic.some(x => c.textContent.includes(x))) || {}).textContent); };
+      const pre = k => TG_MODOS.filas[k].es.split('{h}')[0].trim();
+      const mc = document.getElementById('mc-btn'), mcp = document.getElementById('mc-panel'), mar = document.getElementById('mar-panel');
+      try {
+        for (const d of ds) {
+          ahora = d; const a = chip([pre('modoAtardecer')]); if (mcp.style.display === 'block') mc.click(); mc.click(); const b = hhmm(document.querySelector('.mc-sunset-time').textContent); mc.click();
+          ahora = d + 36e6; const c = chip([pre('modoAmanecer')]); mar.style.display = 'block'; await renderBanoHoy(); const e = hhmm(document.getElementById('bano-hoy-holder').textContent); mar.style.display = 'none';
+          if (!a || !c || a !== b || c !== e) malas.push([new D(d).toISOString().slice(0, 10), a, b, c, e]);
+        }
+      } finally { window.Date = D; }
+      return malas;
+    }, dias.filter((d, i) => i % 5 === 0));
+    ok(!otras.length, 'la misma hora, al minuto, en «Hoy en la isla», en el panel del tiempo y en las playas del mar: 73 dias del año', otras.length + ' · ' + JSON.stringify(otras.slice(0, 4))); await ctx.close();
   }
 
   console.log('\n9. Los textos');
