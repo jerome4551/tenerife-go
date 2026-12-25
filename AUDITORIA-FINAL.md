@@ -16076,6 +16076,46 @@ dos averías a propósito, las dos en rojo; y la vuelta entera del robot con el 
 tirar: escribe los horarios, no toca los recorridos y dice por qué. La app no cambia: solo el robot y su
 documentación.
 
+## Lo cerrado, fuera de lo escrito a mano; y la nota de la 449 (25 de diciembre)
+
+**De dónde sale.** Al hacer las capturas de los modos se vio que la tarjeta de la puesta de sol (el panel «¿Dónde hace
+sol ahora?») recomendaba Punta de Teno y la playa de Benijo. La TF-445 a Punta de Teno está cortada desde el 29 de
+octubre de 2026, sin fecha de reapertura, y la playa de Benijo está cerrada desde julio de 2024, con multa a quien
+baje. Las dos fichas ya lo decían.
+
+**Por qué pasaba.** Todo lo que propone lugares mira el estado de la ficha (`lugarSugerible`), pero esa lista era un
+texto escrito a mano. Buscando los demás textos escritos a mano que nombran algo cerrado salieron tres más: el
+Asistente, a «¿Cómo voy a Punta de Teno?», decía que se va en la guagua lanzadera, que no sale; a «¿Qué ver en
+Anaga?», mandaba a la playa de Benijo; y el globo del aparcamiento de Buenavista hablaba de esa guagua.
+
+**El arreglo**, en los once idiomas y mirando siempre la ficha:
+
+- La puesta de sol: cada sitio de la lista va con el id de su ficha (`MC_PUESTA`) y solo sale si se puede proponer.
+Hoy quedan el Mirador Archipenque, La Tejita y el Parador del Teide, que no tiene ficha. - El Asistente: la respuesta
+que nombra un lugar que puede estar cerrado lo declara en `faq/fuente` («lugares»; sale como «s» en
+`faq/<idioma>.json`), y la app pone delante la frase del cierre (`AVISO_CIERRE`). La de Teno es la que ya usaba A→B;
+la de Benijo, la de la ficha del PR-TF 6.2. - El aparcamiento: mientras dure el corte dice el corte, y no la guagua
+(`corte` en su ficha, `corteVigente`).
+
+El día que la ficha deje de estar «cerrado», las cuatro cosas vuelven solas a ser las de siempre.
+
+**Comprobado hoy en las fuentes.** Tenerife ON (Cabildo) da la TF-445 cerrada por desprendimientos y no se ha
+encontrado fecha de reapertura; de Benijo, lo último es de septiembre de 2026 (Diario de Avisos): sigue cerrada. De
+ninguna de las dos se ha encontrado una noticia de diciembre.
+
+**La nota de la 449** (Adeje, El Cerco) era un texto suelto en castellano y salía así en todos los idiomas. Va en los
+once, como las otras ocho. Sus seis salidas y los días laborables son los del GTFS de TITSA del 25 de diciembre.
+
+**La prueba de las rutas** (`probar_rutas.js`) miraba el día de hoy, y el 25 de diciembre, con la guagua en horario de
+festivo, salía en rojo con la app en lo cierto. Va a día fijo, un miércoles laborable, y con un caso nuevo para el día
+de Navidad: 108 de 108.
+
+**Los controles.** `probar_estado.js`, diez casos nuevos (39): la lista de la puesta de sol, las respuestas del
+Asistente y el globo del aparcamiento, hoy y con todo «abierto», en los once idiomas; y ninguna de las 129 respuestas
+nombra un lugar cerrado sin declararlo. Ocho averías a propósito, las ocho en rojo. `auditar_faq.js` mira que los once
+idiomas declaren los mismos lugares. `auditar_datos.js` mira que toda nota de línea esté en todos los idiomas: con el
+texto suelto, o sin un idioma, sale en rojo.
+
 ## La política de privacidad · lo que decía y lo que la app hace
 
 Decía dos cosas que no eran ciertas, en los diez idiomas:
@@ -17917,7 +17957,7 @@ entradas del bloque del Teide.
 `idiomas/`, ni en el menú. Las respuestas están; la app todavía no sabe
 enseñarlas.
 
-## Idiomas · 61 tablas, 4055 filas (y 6.548 filas, dentro y fuera del fuente)
+## Idiomas · 61 tablas, 4056 filas (y 6.550 filas, dentro y fuera del fuente)
 
 *(Cifras del 12 de octubre: 34 filas nuevas de `UI_TX` para los avisos de
 AEMET, 3 del asistente para «socorro», 6 para ordenar los favoritos y 2 para
@@ -24955,7 +24995,7 @@ Y cada bloque por separado, si hace falta:
 |---|---|
 | `tools/cargar.js` | cargador comun: devuelve la red **ya hidratada** |
 | `tools/verificar_red.js` | los controles de la red |
-| `tools/auditar_datos.js` | catálogo, líneas, trazado y lugares |
+| `tools/auditar_datos.js` | catálogo, líneas (y sus notas, en todos los idiomas), trazado y lugares |
 | `tools/auditar_seguridad.py` | inyección, CSP, codificación (un guion blando, un espacio de ancho cero o una marca BOM dentro de un texto, en rojo), textos fijos y tipografía china |
 | `tools/auditar_xss.js` | regresión con datos hostiles, en navegador |
 | `tools/auditar_web.js` | idiomas, arranque y rendimiento, en navegador; que el mapa no se rehaga de más |
