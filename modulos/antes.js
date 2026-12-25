@@ -236,46 +236,46 @@
 
   /* ── ESTILOS (una vez) ───────────────────────────────────────────── */
   var CSS = "/* ── ANTES DE SALIR: el cuerpo de la pantalla (lo inyecta modulos/antes.js) ── */\n" +
-    "#antes-cuerpo .antes-intro { margin: 0; color: var(--muted, rgba(240,236,228,0.6)); font-size: 0.92rem; line-height: 1.5; }\n" +
-    ".antes-pestanas { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 4px; border-radius: 14px; background: rgba(255,255,255,0.05); }\n" +
-    ".antes-pestanas button { min-height: 40px; border: 0; border-radius: 10px; background: transparent; color: var(--muted, rgba(240,236,228,0.62)); font: 600 0.92rem 'DM Sans', system-ui, sans-serif; cursor: pointer; }\n" +
-    ".antes-pestanas button[aria-selected=\"true\"] { background: var(--panel, #1B2330); color: var(--gold-light, #F5C76B); box-shadow: 0 1px 0 rgba(255,255,255,0.06) inset; }\n" +
-    ".antes-pestanas button:focus-visible { outline: 2px solid #f5c76b; outline-offset: 2px; }\n" +
+    "#antes-cuerpo .antes-intro { margin: 0; color: var(--muted, rgb(var(--m-tx, 240 236 228) / calc(0.6 + var(--m-k, 0)))); font-size: 0.92rem; line-height: 1.5; }\n" +
+    ".antes-pestanas { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 4px; border-radius: 14px; background: rgb(var(--m-velo, 255 255 255) / 0.05); }\n" +
+    ".antes-pestanas button { min-height: 40px; border: 0; border-radius: 10px; background: transparent; color: var(--muted, rgb(var(--m-tx, 240 236 228) / calc(0.62 + var(--m-k, 0)))); font: 600 0.92rem 'DM Sans', system-ui, sans-serif; cursor: pointer; }\n" +
+    ".antes-pestanas button[aria-selected=\"true\"] { background: var(--panel, rgb(var(--m-f1, 27 35 48))); color: var(--gold-light, rgb(var(--m-ac-t, 245 199 107))); box-shadow: 0 1px 0 rgba(255,255,255,0.06) inset; }\n" +
+    ".antes-pestanas button:focus-visible { outline: 2px solid rgb(var(--m-ac, 245 199 107)); outline-offset: 2px; }\n" +
     ".antes-sec { display: flex; flex-direction: column; gap: 10px; }\n" +
     ".antes-vista { display: flex; flex-direction: column; gap: 16px; }\n" +
-    ".antes-sec-t { margin: 6px 0 0; font: 700 0.74rem 'DM Sans', system-ui, sans-serif; letter-spacing: 0.08em; text-transform: uppercase; color: var(--gold, #D4AF37); }\n" +
-    ".antes-caja { display: flex; flex-direction: column; gap: 8px; padding: 12px 13px; border-radius: 14px; background: var(--panel, #1B2330); border: 1px solid rgba(255,255,255,0.07); }\n" +
+    ".antes-sec-t { margin: 6px 0 0; font: 700 0.74rem 'DM Sans', system-ui, sans-serif; letter-spacing: 0.08em; text-transform: uppercase; color: var(--gold, rgb(var(--m-ac-t, 212 175 55))); }\n" +
+    ".antes-caja { display: flex; flex-direction: column; gap: 8px; padding: 12px 13px; border-radius: 14px; background: var(--panel, rgb(var(--m-f1, 27 35 48))); border: 1px solid rgb(var(--m-velo, 255 255 255) / 0.07); }\n" +
     ".antes-caja-t { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; font-weight: 700; font-size: 0.95rem; }\n" +
-    ".antes-muted { margin: 0; color: var(--muted, rgba(240,236,228,0.6)); font-size: 0.84rem; line-height: 1.45; }\n" +
-    ".antes-frase { margin: 0; font-size: 0.9rem; line-height: 1.5; color: var(--text, #f0ece4); }\n" +
+    ".antes-muted { margin: 0; color: var(--muted, rgb(var(--m-tx, 240 236 228) / calc(0.6 + var(--m-k, 0)))); font-size: 0.84rem; line-height: 1.45; }\n" +
+    ".antes-frase { margin: 0; font-size: 0.9rem; line-height: 1.5; color: var(--text, rgb(var(--m-tx, 240 236 228))); }\n" +
     ".antes-pildora { display: inline-block; padding: 3px 10px; border-radius: 999px; font: 700 0.74rem 'DM Sans', system-ui, sans-serif; letter-spacing: 0.02em; white-space: nowrap; }\n" +
-    ".antes-est-cerrado { background: rgba(248,113,113,0.16); color: #fca5a5; }\n" +
-    ".antes-est-restringido { background: rgba(251,146,60,0.16); color: #fdba74; }\n" +
-    ".antes-est-solo_reserva { background: rgba(212,175,55,0.16); color: var(--gold-light, #F5C76B); }\n" +
+    ".antes-est-cerrado { background: rgb(var(--m-pe, 248 113 113) / 0.16); color: rgb(var(--m-pe-t, 252 165 165)); }\n" +
+    ".antes-est-restringido { background: rgb(var(--m-av, 251 146 60) / 0.16); color: rgb(var(--m-av-t, 253 186 116)); }\n" +
+    ".antes-est-solo_reserva { background: rgb(var(--m-ac, 212 175 55) / 0.16); color: var(--gold-light, rgb(var(--m-ac-t, 245 199 107))); }\n" +
     ".antes-lugares { display: flex; flex-wrap: wrap; gap: 6px; }\n" +
     ".antes-lugar { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; max-width: 100%; padding: 6px 12px; border-radius: 999px; cursor: pointer; text-align: left;\n" +
-    "  border: 1px solid rgba(212,175,55,0.35); background: rgba(212,175,55,0.08); color: var(--text, #f0ece4); font: 500 0.86rem 'DM Sans', system-ui, sans-serif; overflow-wrap: anywhere; }\n" +
-    ".antes-lugar::after { content: '\\203A'; color: var(--gold, #D4AF37); font-size: 1.1em; line-height: 1; }\n" +
-    ".antes-lugar:focus-visible, .antes-enlace:focus-visible, .antes-ver:focus-visible, .antes-lista summary:focus-visible { outline: 2px solid #f5c76b; outline-offset: 2px; }\n" +
-    ".antes-pie-caja { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; font-size: 0.78rem; color: var(--muted, rgba(240,236,228,0.6)); }\n" +
-    ".antes-pie-caja a { color: var(--gold-light, #F5C76B); overflow-wrap: anywhere; }\n" +
-    ".antes-viejo { margin: 0; font-size: 0.82rem; color: #fdba74; }\n" +
-    ".antes-enlace { display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 9px 12px; border-radius: 12px; text-decoration: none; color: var(--text, #f0ece4); background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); }\n" +
+    "  border: 1px solid rgba(212,175,55,0.35); background: rgb(var(--m-ac, 212 175 55) / 0.08); color: var(--text, rgb(var(--m-tx, 240 236 228))); font: 500 0.86rem 'DM Sans', system-ui, sans-serif; overflow-wrap: anywhere; }\n" +
+    ".antes-lugar::after { content: '\\203A'; color: var(--gold, rgb(var(--m-ac-t, 212 175 55))); font-size: 1.1em; line-height: 1; }\n" +
+    ".antes-lugar:focus-visible, .antes-enlace:focus-visible, .antes-ver:focus-visible, .antes-lista summary:focus-visible { outline: 2px solid rgb(var(--m-ac, 245 199 107)); outline-offset: 2px; }\n" +
+    ".antes-pie-caja { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; font-size: 0.78rem; color: var(--muted, rgb(var(--m-tx, 240 236 228) / calc(0.6 + var(--m-k, 0)))); }\n" +
+    ".antes-pie-caja a { color: var(--gold-light, rgb(var(--m-ac-t, 245 199 107))); overflow-wrap: anywhere; }\n" +
+    ".antes-viejo { margin: 0; font-size: 0.82rem; color: rgb(var(--m-av-t, 253 186 116)); }\n" +
+    ".antes-enlace { display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 9px 12px; border-radius: 12px; text-decoration: none; color: var(--text, rgb(var(--m-tx, 240 236 228))); background: rgb(var(--m-velo, 255 255 255) / 0.04); border: 1px solid rgb(var(--m-velo, 255 255 255) / 0.08); }\n" +
     ".antes-enlace-txt { display: flex; flex-direction: column; min-width: 0; flex: 1 1 auto; }\n" +
     ".antes-enlace-t { font-weight: 600; font-size: 0.9rem; line-height: 1.3; }\n" +
-    ".antes-enlace-s { font-size: 0.76rem; color: var(--muted, rgba(240,236,228,0.6)); overflow-wrap: anywhere; }\n" +
-    ".antes-enlace-ico svg { width: 18px; height: 18px; fill: none; stroke: var(--gold, #D4AF37); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }\n" +
-    ".antes-alerta { display: block; padding: 9px 12px; border-radius: 12px; text-decoration: none; color: var(--text, #f0ece4); background: rgba(255,255,255,0.04); border-left: 3px solid #fb923c; font-size: 0.88rem; line-height: 1.4; }\n" +
-    ".antes-alerta small { display: block; margin-top: 2px; color: var(--muted, rgba(240,236,228,0.6)); font-size: 0.74rem; }\n" +
+    ".antes-enlace-s { font-size: 0.76rem; color: var(--muted, rgb(var(--m-tx, 240 236 228) / calc(0.6 + var(--m-k, 0)))); overflow-wrap: anywhere; }\n" +
+    ".antes-enlace-ico svg { width: 18px; height: 18px; fill: none; stroke: var(--gold, rgb(var(--m-ac-t, 212 175 55))); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }\n" +
+    ".antes-alerta { display: block; padding: 9px 12px; border-radius: 12px; text-decoration: none; color: var(--text, rgb(var(--m-tx, 240 236 228))); background: rgb(var(--m-velo, 255 255 255) / 0.04); border-left: 3px solid rgb(var(--m-av, 251 146 60)); font-size: 0.88rem; line-height: 1.4; }\n" +
+    ".antes-alerta small { display: block; margin-top: 2px; color: var(--muted, rgb(var(--m-tx, 240 236 228) / calc(0.6 + var(--m-k, 0)))); font-size: 0.74rem; }\n" +
     ".antes-aemet .wx-linea-btn { width: 100%; }\n" +
     ".antes-res { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; flex-wrap: wrap; }\n" +
     ".antes-res-n { font-weight: 600; font-size: 0.93rem; line-height: 1.35; overflow-wrap: anywhere; }\n" +
-    ".antes-ver { align-self: flex-start; min-height: 36px; padding: 6px 12px; border-radius: 999px; cursor: pointer; border: 1px solid rgba(255,255,255,0.14); background: transparent; color: var(--gold-light, #F5C76B); font: 600 0.82rem 'DM Sans', system-ui, sans-serif; }\n" +
+    ".antes-ver { align-self: flex-start; min-height: 36px; padding: 6px 12px; border-radius: 999px; cursor: pointer; border: 1px solid rgb(var(--m-velo, 255 255 255) / 0.14); background: transparent; color: var(--gold-light, rgb(var(--m-ac-t, 245 199 107))); font: 600 0.82rem 'DM Sans', system-ui, sans-serif; }\n" +
     ".antes-notas { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 6px; font-size: 0.88rem; line-height: 1.45; }\n" +
-    ".antes-lista summary { cursor: pointer; min-height: 36px; display: flex; align-items: center; gap: 8px; color: var(--gold-light, #F5C76B); font-weight: 600; font-size: 0.88rem; }\n" +
-    ".antes-cuenta { display: inline-flex; min-width: 24px; height: 22px; padding: 0 7px; border-radius: 999px; align-items: center; justify-content: center; background: rgba(212,175,55,0.16); color: var(--gold-light, #F5C76B); font: 700 0.76rem 'DM Sans', system-ui, sans-serif; font-variant-numeric: tabular-nums; }\n" +
+    ".antes-lista summary { cursor: pointer; min-height: 36px; display: flex; align-items: center; gap: 8px; color: var(--gold-light, rgb(var(--m-ac-t, 245 199 107))); font-weight: 600; font-size: 0.88rem; }\n" +
+    ".antes-cuenta { display: inline-flex; min-width: 24px; height: 22px; padding: 0 7px; border-radius: 999px; align-items: center; justify-content: center; background: rgb(var(--m-ac, 212 175 55) / 0.16); color: var(--gold-light, rgb(var(--m-ac-t, 245 199 107))); font: 700 0.76rem 'DM Sans', system-ui, sans-serif; font-variant-numeric: tabular-nums; }\n" +
     ".antes-lista .antes-lugares { margin-top: 8px; }\n" +
-    ".antes-pie { margin: 6px 0 0; font-size: 0.78rem; line-height: 1.5; color: var(--muted, rgba(240,236,228,0.55)); }\n" +
+    ".antes-pie { margin: 6px 0 0; font-size: 0.78rem; line-height: 1.5; color: var(--muted, rgb(var(--m-tx, 240 236 228) / calc(0.55 + var(--m-k, 0)))); }\n" +
     "#antes-cuerpo.antes-entra > * { animation: antes-sube 420ms var(--ease-out, cubic-bezier(0.16, 1, 0.3, 1)) both; }\n" +
     "#antes-cuerpo.antes-entra > *:nth-child(2) { animation-delay: 50ms; } #antes-cuerpo.antes-entra > *:nth-child(3) { animation-delay: 100ms; }\n" +
     "#antes-cuerpo.antes-entra > *:nth-child(4) { animation-delay: 150ms; } #antes-cuerpo.antes-entra > *:nth-child(n+5) { animation-delay: 200ms; }\n" +

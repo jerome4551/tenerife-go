@@ -211,29 +211,29 @@
 
   /* ── ESTILOS (una vez) ───────────────────────────────────────────── */
   var CSS = "/* ── MI COCHE: el cuerpo de la hoja (lo inyecta modulos/micoche.js) ── */\n" +
-    "#coche-cuerpo .coche-caja { display: flex; flex-direction: column; gap: 10px; padding: 12px 13px; border-radius: 14px; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); }\n" +
+    "#coche-cuerpo .coche-caja { display: flex; flex-direction: column; gap: 10px; padding: 12px 13px; border-radius: 14px; background: rgb(var(--m-velo, 255 255 255) / 0.04); border: 1px solid rgb(var(--m-velo, 255 255 255) / 0.08); }\n" +
     "#coche-cuerpo .coche-t { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; flex-wrap: wrap; font-weight: 700; font-size: 0.98rem; }\n" +
-    "#coche-cuerpo .coche-t small { font-weight: 400; font-size: 0.78rem; color: var(--muted, rgba(240,236,228,0.6)); }\n" +
-    "#coche-cuerpo .coche-p { margin: 0; font-size: 0.88rem; line-height: 1.45; color: var(--muted, rgba(240,236,228,0.66)); }\n" +
+    "#coche-cuerpo .coche-t small { font-weight: 400; font-size: 0.78rem; color: var(--muted, rgb(var(--m-tx, 240 236 228) / calc(0.6 + var(--m-k, 0)))); }\n" +
+    "#coche-cuerpo .coche-p { margin: 0; font-size: 0.88rem; line-height: 1.45; color: var(--muted, rgb(var(--m-tx, 240 236 228) / calc(0.66 + var(--m-k, 0)))); }\n" +
     "#coche-cuerpo .coche-dato { margin: 0; font-size: 0.95rem; line-height: 1.4; }\n" +
-    "#coche-cuerpo .coche-aviso { margin: 0; font-size: 0.84rem; line-height: 1.4; color: #fdba74; }\n" +
-    "#coche-cuerpo .coche-error { margin: 0; font-size: 0.86rem; line-height: 1.4; color: #fca5a5; }\n" +
+    "#coche-cuerpo .coche-aviso { margin: 0; font-size: 0.84rem; line-height: 1.4; color: rgb(var(--m-av-t, 253 186 116)); }\n" +
+    "#coche-cuerpo .coche-error { margin: 0; font-size: 0.86rem; line-height: 1.4; color: rgb(var(--m-pe-t, 252 165 165)); }\n" +
     "#coche-cuerpo .coche-fila { display: flex; flex-wrap: wrap; gap: 8px; }\n" +
     "#coche-cuerpo .coche-b { min-height: 44px; padding: 10px 14px; border-radius: 12px; cursor: pointer; font: 600 0.9rem 'DM Sans', system-ui, sans-serif; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: 6px;\n" +
-    "  border: 1px solid rgba(255,255,255,0.14); background: rgba(255,255,255,0.05); color: var(--text, #f0ece4); flex: 1 1 auto; }\n" +
-    "#coche-cuerpo .coche-b.oro { background: var(--gold, #D4AF37); border-color: var(--gold, #D4AF37); color: #1a1407; }\n" +
-    "#coche-cuerpo .coche-b.peligro { color: #fca5a5; }\n" +
+    "  border: 1px solid rgba(255,255,255,0.14); background: rgb(var(--m-velo, 255 255 255) / 0.05); color: var(--text, rgb(var(--m-tx, 240 236 228))); flex: 1 1 auto; }\n" +
+    "#coche-cuerpo .coche-b.oro { background: var(--gold, rgb(var(--m-ac, 212 175 55))); border-color: var(--gold, rgb(var(--m-ac, 212 175 55))); color: rgb(var(--m-sac, 26 20 7)); }\n" +
+    "#coche-cuerpo .coche-b.peligro { color: rgb(var(--m-pe-t, 252 165 165)); }\n" +
     "#coche-cuerpo .coche-b[aria-disabled=\"true\"] { opacity: 0.6; cursor: default; }\n" +
-    "#coche-cuerpo .coche-b:focus-visible, #coche-cuerpo input:focus-visible { outline: 2px solid #f5c76b; outline-offset: 2px; }\n" +
+    "#coche-cuerpo .coche-b:focus-visible, #coche-cuerpo input:focus-visible { outline: 2px solid rgb(var(--m-ac, 245 199 107)); outline-offset: 2px; }\n" +
     "#coche-cuerpo .coche-grande { width: 100%; min-height: 52px; font-size: 1rem; }\n" +
-    "#coche-cuerpo label { display: flex; flex-direction: column; gap: 6px; font-size: 0.8rem; color: var(--muted, rgba(240,236,228,0.66)); }\n" +
-    "#coche-cuerpo input { min-height: 42px; padding: 8px 11px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.16); background: rgba(0,0,0,0.25); color: var(--text, #f0ece4); font: 400 16px 'DM Sans', system-ui, sans-serif; }\n" +
+    "#coche-cuerpo label { display: flex; flex-direction: column; gap: 6px; font-size: 0.8rem; color: var(--muted, rgb(var(--m-tx, 240 236 228) / calc(0.66 + var(--m-k, 0)))); }\n" +
+    "#coche-cuerpo input { min-height: 42px; padding: 8px 11px; border-radius: 10px; border: 1px solid rgb(var(--m-velo, 255 255 255) / 0.16); background: rgba(0,0,0,0.25); color: var(--text, rgb(var(--m-tx, 240 236 228))); font: 400 16px 'DM Sans', system-ui, sans-serif; }\n" +
     "#coche-cuerpo output { display: block; font: 700 1.05rem 'DM Sans', system-ui, sans-serif; font-variant-numeric: tabular-nums; letter-spacing: 0.01em; }\n" +
-    "#coche-cuerpo .coche-pie { margin: 0; font-size: 0.76rem; line-height: 1.45; color: var(--muted, rgba(240,236,228,0.5)); }\n" +
-    ".coche-marca { display: flex; align-items: center; justify-content: center; border-radius: 50%; background: var(--gold, #D4AF37); border: 2px solid #1a1407;\n" +
+    "#coche-cuerpo .coche-pie { margin: 0; font-size: 0.76rem; line-height: 1.45; color: var(--muted, rgb(var(--m-tx, 240 236 228) / calc(0.5 + var(--m-k, 0)))); }\n" +
+    ".coche-marca { display: flex; align-items: center; justify-content: center; border-radius: 50%; background: var(--gold, rgb(var(--m-ac, 212 175 55))); border: 2px solid #1a1407;\n" +
     "  box-shadow: 0 4px 12px rgba(0,0,0,0.45); font-size: 20px; line-height: 1; }\n" +
     ".coche-marca.coche-late { animation: coche-late 900ms var(--ease-out, cubic-bezier(0.16, 1, 0.3, 1)) 2; }\n" +
-    "@keyframes coche-late { 0% { box-shadow: 0 0 0 0 rgba(212,175,55,0.7); } 100% { box-shadow: 0 0 0 18px rgba(212,175,55,0); } }\n" +
+    "@keyframes coche-late { 0% { box-shadow: 0 0 0 0 rgb(var(--m-ac, 212 175 55) / 0.7); } 100% { box-shadow: 0 0 0 18px rgb(var(--m-ac, 212 175 55) / 0); } }\n" +
     "@media (prefers-reduced-motion: reduce) { .coche-marca.coche-late { animation: none; } }\n";
   function estilos() {
     if (document.getElementById('coche-css')) return;
