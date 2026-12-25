@@ -33665,7 +33665,7 @@ function marAlVencer(ts) {
 }
 function marRenovar() {
   var p = document.getElementById('mar-panel');
-  if (p && p.style.display === 'block') marFetch(false, false);
+  if ((p && p.style.display === 'block') || (window.TGO_MAR.mira && window.TGO_MAR.mira())) marFetch(false, false);
 }
 /* Con el movil bloqueado, los temporizadores no corren: al volver cuatro horas despues con el panel abierto seguia lo
    de entonces. Lo caducado se pide al volver. */
@@ -33902,6 +33902,7 @@ function marDayStrip(d) {
 }
 
 function marRender() {
+  if (window.TGO_MAR && window.TGO_MAR.alPintar) window.TGO_MAR.alPintar();
   var box = document.getElementById('mar-list');
   if (!box) return;
   box.textContent = '';
@@ -34043,7 +34044,12 @@ window.TGO_MAR = {
      cambian los costeros de hoy, las costas se vuelven a pintar con ellos */
   repintar:   function () { if (marData) marRender(); },
   // lo que se dice mientras llega, tambien en «Báñese hoy aquí»
-  consultando: function () { return marTx('loading'); }
+  consultando: function () { return marTx('loading'); },
+  /* para «El mar» de los tres modos (modulos/modos-hoy.js, nota 157): el mismo criterio, los mismos datos y la misma peticion,
+     con otra pantalla. «mira» dice si esa pantalla esta delante, y «alPintar» la avisa cuando algo cambia */
+  orden: MAR_ORDEN, consejo: marConsejo, piscinasOk: marPiscinasOk, txt: marTx, avisos: marAvisosEn, pedir: marFetch,
+  datos: function () { return marData; }, cargando: function () { return marLoading; }, vence: function () { return marVence; },
+  mira: null, alPintar: null
 };
 
 /* --- NOTIFICACIONES DIARIAS --------------------------------------
@@ -34654,6 +34660,12 @@ else { document.addEventListener('DOMContentLoaded', function () { pushInit(); p
       return !s[1] || lugarSugerible(places.find(function(p) { return p && p.id === s[1]; }));
     }).map(function(s) { return s[0]; });
   }
+
+  /* Para «El tiempo» y «Buscar el sol» de los tres modos (modulos/modos-hoy.js, nota 157): las mismas seis zonas, la misma
+     cuenta de cual esta mejor y los mismos sitios para la puesta de sol, no una copia que se separe. */
+  window.TGO_CLIMA = { zonas: MC_ZONES, puntos: mcScore, sitios: function () {
+    return MC_PUESTA.filter(function (s) { return s[1] && mcSitiosPuesta().indexOf(s[0]) >= 0; }).map(function (s) { return s[1]; });
+  } };
 
   function mcRenderSunset() {
     var box = document.getElementById('mc-sunset');
@@ -38086,6 +38098,15 @@ const TG_DIRECCIONES = {
   })();
 
   D.foco = foco; D.sugerir = sugerir; D.tecla = tecla; D.buscar = buscar; D.cerrar = cerrar;
+  /* para «Mi coche» de los tres modos (modulos/modos-hoy.js, nota 157), que tiene su propia caja: lo de dentro, mientras se
+     escribe; y OpenStreetMap, solo cuando se pide, con el mismo interruptor, la misma espera y lo ya preguntado */
+  D.dentro = function (texto) { cargarLocalidades(); return deDentro(limpio(texto)); };
+  D.fuera = function (texto) {
+    const q = limpio(texto);
+    if (!bastante(q)) return Promise.resolve([]);
+    if (navigator.onLine === false) return Promise.reject(new Error('red'));
+    return leerInterruptor().then(function (activo) { if (!activo) throw new Error('servicio'); return preguntar(q, function () { return true; }); }).then(f => f || []);
+  };
 })();
 /* lo que llama el marcado de las dos cajas */
 function routeAddrFocus(type) { TG_DIRECCIONES.foco(type); }

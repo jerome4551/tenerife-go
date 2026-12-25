@@ -18121,7 +18121,7 @@ entradas del bloque del Teide.
 `idiomas/`, ni en el menú. Las respuestas están; la app todavía no sabe
 enseñarlas.
 
-## Idiomas · 64 tablas, 4328 filas (y 6.822 filas, dentro y fuera del fuente)
+## Idiomas · 65 tablas, 4651 filas (y 7.145 filas, dentro y fuera del fuente)
 
 *(Cifras del 12 de octubre: 34 filas nuevas de `UI_TX` para los avisos de
 AEMET, 3 del asistente para «socorro», 6 para ordenar los favoritos y 2 para

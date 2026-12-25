@@ -206,7 +206,23 @@
     "mdOtroOrigen": {"es": "Otro punto de salida", "en": "Another starting point", "fr": "Autre point de départ", "de": "Anderer Startpunkt", "it": "Un altro punto di partenza", "nl": "Ander vertrekpunt", "zh": "其他出发地", "zht": "其他出發地", "bg": "Друга начална точка", "pl": "Inny punkt startu", "ro": "Alt punct de plecare"},
     "mdMoverTxt": {"es": "Lo que conviene saber antes de subir.", "en": "What’s worth knowing before you board.", "fr": "Ce qu’il est utile de savoir avant de monter.", "de": "Was Sie vor dem Einsteigen wissen sollten.", "it": "Quello che conviene sapere prima di salire.", "nl": "Goed om te weten voordat u instapt.", "zh": "上车前值得了解的事项。", "zht": "上車前值得了解的事項。", "bg": "Какво е добре да знаете, преди да се качите.", "pl": "Co warto wiedzieć przed wejściem do autobusu.", "ro": "Ce e bine să știți înainte de a urca."},
     "mdSosTxt": {"es": "Teléfonos y ayuda", "en": "Phone numbers and help", "fr": "Numéros et aide", "de": "Nummern und Hilfe", "it": "Numeri e aiuto", "nl": "Nummers en hulp", "zh": "电话与求助", "zht": "電話與求助", "bg": "Телефони и помощ", "pl": "Telefony i pomoc", "ro": "Telefoane și ajutor"},
-    "mdMiCocheTxt": {"es": "Dónde lo ha aparcado", "en": "Where you parked it", "fr": "Où vous l’avez garée", "de": "Wo es geparkt ist", "it": "Dove l’ha parcheggiata", "nl": "Waar u hem hebt geparkeerd", "zh": "您停车的位置", "zht": "您停車的位置", "bg": "Къде сте я паркирали", "pl": "Gdzie jest zaparkowany", "ro": "Unde ați parcat-o"}
+    "mdMiCocheTxt": {"es": "Dónde lo ha aparcado", "en": "Where you parked it", "fr": "Où vous l’avez garée", "de": "Wo es geparkt ist", "it": "Dove l’ha parcheggiata", "nl": "Waar u hem hebt geparkeerd", "zh": "您停车的位置", "zht": "您停車的位置", "bg": "Къде сте я паркирали", "pl": "Gdzie jest zaparkowany", "ro": "Unde ați parcat-o"},
+    "mdNota": {"es": "Escribir una nota", "en": "Write a note", "fr": "Écrire une note", "de": "Notiz schreiben", "it": "Scrivere una nota", "nl": "Een notitie schrijven", "zh": "写备注", "zht": "寫備註", "bg": "Напишете бележка", "pl": "Dodaj notatkę", "ro": "Scrieți o notă"},
+    "mdNotaCambiar": {"es": "Cambiar la nota", "en": "Edit the note", "fr": "Modifier la note", "de": "Notiz ändern", "it": "Modificare la nota", "nl": "Notitie wijzigen", "zh": "修改备注", "zht": "修改備註", "bg": "Променете бележката", "pl": "Zmień notatkę", "ro": "Modificați nota"},
+    "mdNotaDe": {"es": "Nota: {p}", "en": "Note: {p}", "fr": "Note : {p}", "de": "Notiz: {p}", "it": "Nota: {p}", "nl": "Notitie: {p}", "zh": "备注：{p}", "zht": "備註：{p}", "bg": "Бележка: {p}", "pl": "Notatka: {p}", "ro": "Notă: {p}"},
+    "mdNotaPh": {"es": "La hora, la reserva, qué llevar…", "en": "The time, the booking, what to bring…", "fr": "L’heure, la réservation, ce qu’il faut emporter…", "de": "Uhrzeit, Buchung, was Sie mitnehmen…", "it": "L’ora, la prenotazione, cosa portare…", "nl": "De tijd, de reservering, wat u meeneemt…", "zh": "时间、预约、要带的东西…", "zht": "時間、預約、要帶的東西…", "bg": "Часът, резервацията, какво да вземете…", "pl": "Godzina, rezerwacja, co zabrać…", "ro": "Ora, rezervarea, ce să luați…"},
+    "mdNotaSolo": {"es": "Se guarda solo en este móvil. No se envía con el plan si usted no la marca.", "en": "It’s kept only on this phone. It isn’t sent with the plan unless you tick it.", "fr": "Elle reste uniquement sur ce téléphone. Elle n’est envoyée avec le programme que si vous la cochez.", "de": "Sie bleibt nur auf diesem Handy. Mit dem Plan wird sie nur gesendet, wenn Sie sie ankreuzen.", "it": "Resta solo su questo telefono. Non si invia con il piano se Lei non la spunta.", "nl": "Ze blijft alleen op deze telefoon. Ze gaat niet mee met het plan, tenzij u haar aanvinkt.", "zh": "仅保存在这部手机上。除非您勾选，否则不会随行程发送。", "zht": "僅儲存在這支手機上。除非您勾選，否則不會隨行程傳送。", "bg": "Остава само на този телефон. Не се изпраща с плана, ако не я отметнете.", "pl": "Zostaje tylko w tym telefonie. Nie trafia do wysyłanego planu, jeśli nie zostanie zaznaczona.", "ro": "Rămâne doar pe acest telefon. Nu se trimite cu planul decât dacă o bifați."},
+    "mdGuardar": {"es": "Guardar", "en": "Save", "fr": "Enregistrer", "de": "Speichern", "it": "Salvare", "nl": "Opslaan", "zh": "保存", "zht": "儲存", "bg": "Запазване", "pl": "Zapisz", "ro": "Salvați"},
+    "mdNotaNo": {"es": "Este móvil no deja guardar la nota.", "en": "This phone won’t let the note be saved.", "fr": "Ce téléphone ne permet pas d’enregistrer la note.", "de": "Auf diesem Handy lässt sich die Notiz nicht speichern.", "it": "Questo telefono non permette di salvare la nota.", "nl": "Op deze telefoon kan de notitie niet worden opgeslagen.", "zh": "这部手机无法保存备注。", "zht": "這支手機無法儲存備註。", "bg": "Този телефон не позволява бележката да се запази.", "pl": "Ten telefon nie pozwala zapisać notatki.", "ro": "Acest telefon nu permite salvarea notei."},
+    "mdNotaFuera": {"es": "Nota borrada", "en": "Note deleted", "fr": "Note supprimée", "de": "Notiz gelöscht", "it": "Nota eliminata", "nl": "Notitie verwijderd", "zh": "备注已删除", "zht": "備註已刪除", "bg": "Бележката е изтрита", "pl": "Notatka usunięta", "ro": "Notă ștearsă"},
+    "mdIncluir": {"es": "¿Qué quiere enviar?", "en": "What would you like to send?", "fr": "Que voulez-vous envoyer ?", "de": "Was möchten Sie senden?", "it": "Che cosa vuole inviare?", "nl": "Wat wilt u versturen?", "zh": "您想发送什么？", "zht": "您想傳送什麼？", "bg": "Какво искате да изпратите?", "pl": "Co wysłać?", "ro": "Ce doriți să trimiteți?"},
+    "mdIncLugares": {"es": "Lugares y orden", "en": "Places and order", "fr": "Lieux et ordre", "de": "Orte und Reihenfolge", "it": "Luoghi e ordine", "nl": "Plaatsen en volgorde", "zh": "地点与顺序", "zht": "地點與順序", "bg": "Места и ред", "pl": "Miejsca i kolejność", "ro": "Locuri și ordine"},
+    "mdIncLugaresTxt": {"es": "Con el enlace para abrir la ruta", "en": "With the link to open the route", "fr": "Avec le lien pour ouvrir l’itinéraire", "de": "Mit dem Link zum Öffnen der Route", "it": "Con il link per aprire il percorso", "nl": "Met de link om de route te openen", "zh": "附打开路线的链接", "zht": "附開啟路線的連結", "bg": "С връзката за отваряне на маршрута", "pl": "Z linkiem do otwarcia trasy", "ro": "Cu linkul pentru deschiderea traseului"},
+    "mdIncAvisos": {"es": "Avisos y permisos", "en": "Notices and permits", "fr": "Avis et autorisations", "de": "Hinweise und Genehmigungen", "it": "Avvisi e permessi", "nl": "Meldingen en vergunningen", "zh": "提示与许可", "zht": "提示與許可", "bg": "Съобщения и разрешения", "pl": "Uwagi i zezwolenia", "ro": "Avize și permise"},
+    "mdIncAvisosTxt": {"es": "Lo que pide reserva o está cerrado", "en": "What needs booking or is closed", "fr": "Ce qui demande une réservation ou est fermé", "de": "Was gebucht werden muss oder geschlossen ist", "it": "Quello che richiede prenotazione o è chiuso", "nl": "Wat gereserveerd moet worden of dicht is", "zh": "需要预约或已关闭的地点", "zht": "需要預約或已關閉的地點", "bg": "Какво изисква резервация или е затворено", "pl": "Co wymaga rezerwacji lub jest zamknięte", "ro": "Ce necesită rezervare sau este închis"},
+    "mdIncNotas": {"es": "Mis notas", "en": "My notes", "fr": "Mes notes", "de": "Meine Notizen", "it": "Le mie note", "nl": "Mijn notities", "zh": "我的备注", "zht": "我的備註", "bg": "Моите бележки", "pl": "Moje notatki", "ro": "Notele mele"},
+    "mdIncNotasTxt": {"es": "No van si no las marca", "en": "Not included unless you tick them", "fr": "Non incluses si vous ne les cochez pas", "de": "Nur dabei, wenn Sie sie ankreuzen", "it": "Non incluse se non le spunta", "nl": "Gaan alleen mee als u ze aanvinkt", "zh": "不勾选则不包含", "zht": "不勾選則不包含", "bg": "Не се включват, ако не ги отметнете", "pl": "Dołączane tylko po zaznaczeniu", "ro": "Nu se includ decât dacă le bifați"},
+    "mdMandar": {"es": "Elegir cómo enviarlo", "en": "Choose how to send it", "fr": "Choisir comment l’envoyer", "de": "Versandart wählen", "it": "Scegliere come inviarlo", "nl": "Kiezen hoe u het verstuurt", "zh": "选择发送方式", "zht": "選擇傳送方式", "bg": "Избор как да го изпратите", "pl": "Wybierz sposób wysyłki", "ro": "Alegeți cum îl trimiteți"}
   };
   Object.keys(MODOS_DIA_UI).forEach(function (k) { U.UI[k] = MODOS_DIA_UI[k]; });
 
@@ -238,6 +254,7 @@
     'mountain-snow': '<path d="m4.557 12.585 3.161 3.1a1 1 0 0 0 1.475-.082l1.835-2.248a1 1 0 0 1 1.49-.068l1.407 1.438a1 1 0 0 0 1.347.076l3.821-3.114"/><path d="M9.895 2.553a1 1 0 0 0-1.777-.021l-.06.135-6 17A1 1 0 0 0 3.001 21h18a1 1 0 0 0 .941-1.336l-5-14a1 1 0 0 0-1.717-.296l-1.208 1.993a1 1 0 0 1-1.752-.067z"/>',
     'navigation': '<path d="M10.03 15.76a3 3 0 0 0-1.8-1.8l-5.71-2.08a1 1 0 0 1 .1-1.8l17-7a1 1 0 0 1 1.3 1.3l-7 17a1 1 0 0 1-1.86-.04z"/>',
     'paw-print': '<circle cx="11" cy="4" r="2"/><circle cx="18" cy="8" r="2"/><circle cx="20" cy="16" r="2"/><path d="M9 10a5 5 0 0 1 5 5v3.5a3.5 3.5 0 0 1-6.84 1.045q-.64-2.065-2.7-2.705A3.5 3.5 0 0 1 5.5 10Z"/>',
+    'pencil': '<path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/><path d="m15 5 4 4"/>',
     'plane': '<path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2"/>',
     'plane-landing': '<path d="M2 22h20"/><path d="M3.77 10.77 2 9l2-4.5 1.1.55c.55.28.9.84.9 1.45s.35 1.17.9 1.45L8 8.5l3-6 1.05.53a2 2 0 0 1 1.09 1.52l.72 5.4a2 2 0 0 0 1.09 1.52l4.4 2.2c.42.22.78.55 1.01.96l.6 1.03c.49.88-.06 1.98-1.06 2.1l-1.18.15c-.47.06-.95-.02-1.37-.24L4.29 11.15a2 2 0 0 1-.52-.38"/>',
     'plane-takeoff': '<path d="M2 22h20"/><path d="M6.36 17.4 4 17l-2-4 1.1-.55a2 2 0 0 1 1.8 0l.17.1a2 2 0 0 0 1.8 0L8 12 5 6l.9-.45a2 2 0 0 1 2.09.2l4.02 3a2 2 0 0 0 2.1.2l4.19-2.06a2.4 2.4 0 0 1 1.73-.17L21 7a1.4 1.4 0 0 1 .87 1.99l-.38.76c-.23.46-.6.84-1.07 1.08L7.58 17.2a2 2 0 0 1-1.22.18Z"/>',
@@ -320,18 +337,19 @@
     if (m !== 'jerome' && !o.liso) c.appendChild(h('div', { cls: 'mo-int-f', 'aria-hidden': 'true' }, h('img', { src: m === 'aventura' ? U.DIR + 'aventura.svg' : foto(o.foto || 'teide'), alt: '' })));
     if (o.paso) c.appendChild(h('div', { cls: 'mo-pasos', role: 'img', 'aria-label': T('mdPaso', { n: o.paso, m: 4 }) }, [1, 2, 3, 4].map(function (n) { return h('i', { cls: n <= o.paso ? 'ya' : '' }); })));
     c.appendChild(h('h1', { tabindex: '-1' }, h('span', { txt: o.t })));
-    if (m === 'aventura' && !o.liso) c.appendChild(cara());
-    if (o.x) c.appendChild(dicho(o.x));
+    if (m === 'aventura' && !o.liso) c.appendChild(cara(o.j));
+    if (o.x) c.appendChild(dicho(o.x, o.j));
     return c;
   }
-  function cara() { return h('span', { cls: 'mo-cara', 'aria-hidden': 'true' }, h('img', { src: U.DIR + 'jero-gorra.webp', alt: '', width: 186, height: 215 })); }
-  function dicho(x) { return h('div', { cls: 'mo-dic' }, [S.modo === 'jerome' ? cara() : null, h('p', { txt: x })]); }
+  /* Jérôme, vestido para lo que toca: con gorra (de serie), con gafas de sol, con antifaz o con las suyas */
+  function cara(j) { return h('span', { cls: 'mo-cara', 'aria-hidden': 'true' }, h('img', { src: U.DIR + 'jero-' + (j || 'gorra') + '.webp', alt: '', width: 186, height: 215 })); }
+  function dicho(x, j) { return h('div', { cls: 'mo-dic' }, [S.modo === 'jerome' ? cara(j) : null, h('p', { txt: x })]); }
   /* opciones: en Aventura, tarjetas de dos en dos; en Oro, una tarjeta con filas; en Jérôme, filas sueltas */
   function ops(l) {
     l = l.filter(Boolean);
     return h('div', { cls: 'mo-ops' + (l.length % 2 ? ' impar' : '') }, l.map(function (o) {
-      return bt({ cls: 'mo-op2', toque: o.f, 'data-op': o.id, 'aria-pressed': o.si == null ? null : String(!!o.si) }, [
-        h('span', { cls: 'r' }, ic(o.i)), h('span', { cls: 't' }, [o.t, o.s ? h('small', { txt: o.s }) : null]), ic('chevron-right', 'mo-fl'), ic('arrow-up-right', 'mo-fl2')]);
+      var ks = [h('span', { cls: 'r' }, ic(o.i)), h('span', { cls: 't' }, [o.t, o.s ? h('small', { txt: o.s }) : null]), ic('chevron-right', 'mo-fl'), ic('arrow-up-right', 'mo-fl2')];
+      return o.u ? h('a', { cls: 'mo-op2', 'data-op': o.id, href: o.u, target: '_blank', rel: 'noopener noreferrer' }, ks) : bt({ cls: 'mo-op2' + (o.cls ? ' ' + o.cls : ''), toque: o.f, 'data-op': o.id, 'aria-pressed': o.si == null ? null : String(!!o.si) }, ks);
     }));
   }
   /* una rejilla de botones: tiempo, gustos, transporte */
@@ -531,6 +549,25 @@
   /* una parada: su numero en el hilo, su dibujo, el nombre (que se abre con lo que es) y su boton */
   function pero(p) { return p.estado && p.estado !== 'abierto' ? { cerrado: 'mdCerrado', restringido: 'mdRestringido', solo_reserva: 'mdSoloReserva' }[p.estado] : p.reserva ? 'mdReserva' : null; }
   function estadoDe(p) { var e = pero(p); return e ? h('span', { cls: 'mo-eti ' + (p.estado === 'cerrado' ? 'mal' : 'ojo'), txt: T(e) }) : null; }
+  /* ── LAS NOTAS ── de quien viaja, en cada parada: la hora, la reserva, que llevar. Solo en este movil, y fuera de lo que se
+     envia si no se marcan (07.6 de la V9). Van con el lugar: si se quita de la ruta y se vuelve a añadir, siguen */
+  var NOTAS = 'tenerife.notas', NOTA_MAX = 160;
+  function notas() { try { var d = JSON.parse(localStorage.getItem(NOTAS)); if (d && d.v === 1 && d.n && typeof d.n === 'object') return d.n; } catch (e) {} return {}; }
+  function notaDe(p) { var x = notas()[p.id]; return typeof x === 'string' ? x.slice(0, NOTA_MAX) : ''; }
+  function ponerNota(p, txt) {
+    var n = notas(); txt = String(txt || '').replace(/[\u0000-\u001f\u007f]+/g, ' ').replace(/\s+/g, ' ').trim().slice(0, NOTA_MAX);
+    if (txt) n[p.id] = txt; else delete n[p.id];
+    try { if (Object.keys(n).length) localStorage.setItem(NOTAS, JSON.stringify({ v: 1, n: n })); else localStorage.removeItem(NOTAS); return true; } catch (e) { return false; }
+  }
+  function escribirNota(p) {
+    var de = notaDe(p), c = h('textarea', { cls: 'mo-txt', rows: 3, maxlength: NOTA_MAX, placeholder: T('mdNotaPh'), 'aria-label': T('mdNotaDe', { p: corto(p) }), enterkeyhint: 'done' }); c.value = de;
+    hoja(T('mdNotaDe', { p: corto(p) }), [c, h('p', { txt: T('mdNotaSolo') })], [
+      bt({ cls: 'mo-no', txt: T('cuentaBorrarNo'), toque: cerrarHoja }),
+      bt({ cls: 'mo-si', 'data-op': 'guardar', txt: T('mdGuardar'), toque: function () { var ok = ponerNota(p, c.value); cerrarHoja(); pedir(); if (!ok) U.aviso(T('mdNotaNo')); else if (de && !notaDe(p)) U.aviso(T('mdNotaFuera'), T('modoDeshacer'), function () { ponerNota(p, de); pedir(); }); } })
+    ]);
+    c.addEventListener('keydown', function (e) { if (e.key === 'Enter' && !e.isComposing) e.preventDefault(); });
+    try { c.focus({ preventScroll: true }); c.setSelectionRange(c.value.length, c.value.length); } catch (e) {}
+  }
   function parada(p, i, o) {
     var come = o.plan && dpEsComida(p), k = (o.plan ? 'p' : 'r') + p.id, ab = E.abierto === k, li = h('li', { cls: 'mo-tl-p' + (ab ? ' ab' : ''), 'data-i': i });
     li.appendChild(h('span', { cls: 'n', 'aria-hidden': 'true' }, come ? ic('utensils') : String(o.num(i))));
@@ -544,7 +581,7 @@
     }
     li.appendChild(h('span', { cls: 'e', 'aria-hidden': 'true', txt: p.emoji || '📍' }));
     li.appendChild(bt({ cls: 't', 'data-k': k, 'aria-expanded': String(ab), toque: function () { E.abierto = ab ? null : k; pedir(); if (!ab) Promise.resolve().then(function () { asomar(k); }); } }, [
-      h('strong', { txt: corto(p) }), h('small', { txt: guion(['~' + dura(dpDuracion(p)), come ? dpT('pausaComida') : categoria(p)]) }), estadoDe(p)]));
+      h('strong', { txt: corto(p) }), h('small', { txt: guion(['~' + dura(dpDuracion(p)), come ? dpT('pausaComida') : categoria(p)]) }), estadoDe(p), notaDe(p) ? h('span', { cls: 'mo-nt' }, [ic('pencil'), h('span', { txt: notaDe(p) })]) : null]));
     if (o.plan) li.appendChild(bt({ cls: 'mo-ib', 'data-k': 'otro' + i, 'aria-label': T('mdOtro') + ': ' + corto(p), toque: function () { cambiar(i); } }, ic('refresh-cw')));
     else li.appendChild(h('span', { cls: 'mo-ib mudo', 'aria-hidden': 'true' }, ic('chevron-down')));
     if (ab) {
@@ -552,6 +589,7 @@
       li.appendChild(h('div', { cls: 'mas' }, [d ? h('p', { txt: d.length > 260 ? d.slice(0, d.lastIndexOf(' ', 258)) + '…' : d }) : null, h('div', { cls: 'mo-chs' }, [
         bt({ cls: 'mo-chp', toque: function () { U.abrirLugar(p.id); } }, [ic('map-pin'), h('span', { txt: T('modoVerEnMapa') })]),
         bt({ cls: 'mo-chp', toque: function () { hastaAqui(p); } }, [ic('route'), h('span', { txt: X('comoLlegarNav') })]),
+        bt({ cls: 'mo-chp', 'data-op': 'nota', 'data-k': 'nota' + p.id, toque: function () { escribirNota(p); } }, [ic('pencil'), h('span', { txt: T(notaDe(p) ? 'mdNotaCambiar' : 'mdNota') })]),
         bt({ cls: 'mo-chp', toque: function () { if (o.plan) quitarDelPlan(i); else quitar(p); } }, [ic('x'), h('span', { txt: T('mdQuitar') })])
       ])]));
     }
@@ -640,14 +678,26 @@
   }
   /* el plan, para mandarlo: las paradas en su orden, con lo que haya que saber antes de ir (la reserva, un cierre), y el enlace
      que abre la ruta en el mapa de quien lo reciba, tenga la app o no */
+  /* antes de enviarlo, que va dentro: los lugares, siempre; los avisos y permisos, si no se quitan; y las notas, solo si se marcan.
+     Sin avisos ni notas no hay nada que elegir: va derecho */
   function enviar(ps, m, plan) {
-    var n = 0, l = ps.map(function (p) { var e = pero(p); return (plan && dpEsComida(p) ? '🍽️' : (++n) + '.') + ' ' + nombreLugar(p) + (e ? '\n    ⚠️ ' + T(e) : ''); }), titulo = tx('dpCompartirTitulo'), g = m === 'bici' || m === 'pie' ? m : 'coche', enl = [];
+    var con = { avisos: ps.some(pero), notas: false }, hayNotas = ps.some(notaDe);
+    if (!con.avisos && !hayNotas) { mandar(ps, m, plan, con); return; }
+    function fila(k, i, t, s, fijo) {
+      var b = bt({ cls: 'mo-inc', role: 'checkbox', 'data-op': k, 'aria-checked': String(fijo || con[k]), 'aria-disabled': fijo ? 'true' : null, toque: function () { if (fijo) return; con[k] = !con[k]; b.setAttribute('aria-checked', String(con[k])); } }, [h('span', { cls: 'r' }, ic(i)), h('span', { cls: 't' }, [t, h('small', { txt: s })]), h('span', { cls: 'v', 'aria-hidden': 'true' }, ic('check'))]);
+      return b;
+    }
+    hoja(T('mdIncluir'), [h('div', { cls: 'mo-incs' }, [fila('lugares', 'map-pin', T('mdIncLugares'), T('mdIncLugaresTxt'), true), con.avisos ? fila('avisos', 'triangle-alert', T('mdIncAvisos'), T('mdIncAvisosTxt')) : null, hayNotas ? fila('notas', 'pencil', T('mdIncNotas'), T('mdIncNotasTxt')) : null])],
+      [bt({ cls: 'mo-si', 'data-op': 'mandar', txt: T('mdMandar'), toque: function () { cerrarHoja(); mandar(ps, m, plan, con); } })]);
+  }
+  function mandar(ps, m, plan, con) {
+    var n = 0, l = ps.map(function (p) { var e = con.avisos && pero(p), x = con.notas && notaDe(p); return (plan && dpEsComida(p) ? '🍽️' : (++n) + '.') + ' ' + nombreLugar(p) + (e ? '\n    ⚠️ ' + T(e) : '') + (x ? '\n    📝 ' + x : ''); }), titulo = tx('dpCompartirTitulo'), g = m === 'bici' || m === 'pie' ? m : 'coche', enl = [];
     for (var i = 0; i < ps.length; i += 4) enl.push(google(ps.slice(i, i + 4), g, i ? ps[i - 1] : null));
     compartir(titulo, '🗓️ ' + titulo + '\n\n' + l.join('\n') + '\n\n🗺️ ' + enl.join('\n') + '\n\n📍 ' + tx('dpCompartirPie') + ' · https://tenerifego.app');
   }
   /* los avisos de AEMET de hoy que tocan esas paradas, los pinta el bloque de siempre */
   function avisosDe(ps) {
-    var c = h('div', { cls: 'mo-aemet' }); try { window.TGO_AVISOS.pintarEn(c, ps, U.abre('antes')); } catch (e) {}
+    var c = h('div', { cls: 'mo-aemet' }); try { window.TGO_AVISOS.pintarEn(c, ps, U.abre('avisos')); } catch (e) {}
     return c.childNodes.length ? c : null;
   }
   function hayAlgo(ps) { return ps.some(function (p) { return p.reserva || !lugarSugerible(p); }); }
@@ -1510,6 +1560,10 @@
     ['mdVisitaDia'].forEach(function (k) { UI_TX[k] = MODOS_DIA_UI[k]; });
     H.classList.add('mo-dia'); repinta(); U.pintarBarra();
   }
-  M.dia = { ver: irA, casa: casa, vista: vista, aero: aero, tocar: tocarMapa, tra: function () { return E.tra.map(function (x) { return x.v; }); }, verTra: verTra, verLinea: verLinea, verParada: verParada, volver: volver, volverTra: volverTra, trayecto: trayecto, girar: girar, cuando: ponerCuando, viaje: function () { return viaje; }, vuelta: vuelta, planDe: planDe, reloj: reloj, enParada: enParada, sentido: sentido, salidasDe: salidasDe, isla: ISLA, camino: camino, trozo: trozo, deVuelta: deVuelta, mapas: mapas, mapasDe: mapasDe, usar: usar, resumen: resumen, ruta: ruta, ponerRuta: ponerRuta, porCercania: porCercania, dura: dura, limpio: limpio, estado: E, filas: MODOS_DIA_UI };
+  M.dia = { ver: irA, casa: casa, vista: vista, aero: aero, tocar: tocarMapa, tra: function () { return E.tra.map(function (x) { return x.v; }); }, verTra: verTra, verLinea: verLinea, verParada: verParada, volver: volver, volverTra: volverTra, trayecto: trayecto, girar: girar, cuando: ponerCuando, viaje: function () { return viaje; }, vuelta: vuelta, planDe: planDe, reloj: reloj, enParada: enParada, sentido: sentido, salidasDe: salidasDe, isla: ISLA, camino: camino, trozo: trozo, deVuelta: deVuelta, mapas: mapas, mapasDe: mapasDe, usar: usar, resumen: resumen, ruta: ruta, ponerRuta: ponerRuta, porCercania: porCercania, dura: dura, limpio: limpio, estado: E, filas: MODOS_DIA_UI,
+    /* lo que usa el tercer trozo (modulos/modos-hoy.js) */
+    piezas: { intro: intro, cara: cara, ops: ops, chips: chips, pie: pie, nota: nota, tarjeta: tarjeta, enlace: enlace, caja: caja, hoja: hoja, cerrarHoja: cerrarHoja, hayHoja: function () { return !!HO; }, SVG: SVG, px: px, relieve: relieve, credito: credito,
+      cabecera: cabecera, rodar: rodar, encajar: encajar, limpio: limpio, X: X, LG: LG, num: num, km: km, dura: dura, corto: corto, categoria: categoria, foto: foto, guion: guion, diaTxt: diaTxt, masDias: masDias, pero: pero, estadoDe: estadoDe, plano: plano,
+      punto: punto, compartir: compartir, ubicarme: ubicarme, mapasDe: mapasDe, envolver: envolver, ruta: ruta, loc: loc, zh: zh } };
   iniciar();
 })();

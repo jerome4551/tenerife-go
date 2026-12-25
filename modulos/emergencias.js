@@ -1941,6 +1941,8 @@
     estado: S, filas: EMERG_UI, fuentes: SOS_FUENTES, guias: GUIAS, subgrupos: SUBGRUPOS, mochila: MOCHILA, canales: CANALES, marcas: MARCAS,
     urls: URLS, telSalvamento: TEL_SALVAMENTO, telefonos: { salvamento: TEL_SALVAMENTO, info012: TEL_012, toxico: TEL_TOXICO },
     revisado: SOS_REVISADO, cargarVivo: cargarVivo,
-    validaSismos: validaSismos, validaSemaforo: validaSemaforo, validaAlertas: validaAlertas, t: t
+    validaSismos: validaSismos, validaSemaforo: validaSemaforo, validaAlertas: validaAlertas, t: t,
+    /* para «Avisos oficiales» de los tres modos (modulos/modos-hoy.js, nota 157): si lo que hay vale todavia, con los mismos plazos */
+    fresco: { semaforo: semaforoFresco, sismos: sismosFrescos, alertas: alertasFrescas }, sismoFuerte: sismoFuerte, haceCuanto: haceCuanto, fechaLarga: fechaLarga, diaIso: diaIso, numero: numero, hora: hora
   };
 })();

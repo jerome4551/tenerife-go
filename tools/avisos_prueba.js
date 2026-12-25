@@ -19,9 +19,10 @@ const real = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'datos', 'avi
 const iso = ms => new Date(ms).toISOString().replace(/\.\d{3}Z$/, 'Z');
 const H = 3600 * 1000;
 
-/* El <polygon> de una zona en el mensaje real de costeros (un .tar sin
-   comprimir son cabeceras de 512 bytes: nombre en 0..100, tamano en octal
-   en 124..136, y los datos detras, rellenos hasta 512). */
+/* El <polygon> de una zona en el mensaje real: de costeros si es de costa
+   (659601C), de lluvias si es de tierra (659601). Un .tar sin comprimir son
+   cabeceras de 512 bytes: nombre en 0..100, tamano en octal en 124..136, y
+   los datos detras, rellenos hasta 512. */
 const TAR = path.join(__dirname, 'pruebas', 'aemet', 'Z_CAP_C_LEMM_20261011215001_AFAP6596.tar.gz');
 function mensajes() {
   const tar = zlib.gunzipSync(fs.readFileSync(TAR)), out = [];
@@ -36,7 +37,7 @@ function mensajes() {
 }
 function contorno(codigo) {
   for (const { nombre, xml } of mensajes()) {
-    if (!/COCO\d*\.xml$/.test(nombre)) continue;
+    if (!(/C$/.test(codigo) ? /COCO\d*\.xml$/ : /PRP1\d*\.xml$/).test(nombre)) continue;
     const area = xml.split('<area>').find(a => a.includes('<value>' + codigo + '</value>'));
     const m = area && area.match(/<polygon>([^<]+)<\/polygon>/);
     if (m) return m[1].trim();

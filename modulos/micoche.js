@@ -146,11 +146,11 @@
     } catch (e) { mal(); }
   }
   /* sin preguntar: solo si el permiso ya esta dado */
-  function posSinPreguntar() {
+  function posSinPreguntar(luego) {
     try {
       if (!navigator.permissions || !navigator.permissions.query) return;
       navigator.permissions.query({ name: 'geolocation' }).then(function (r) {
-        if (r && r.state === 'granted') pedirPos(false, function (p) { S.pos = p; if (S.abierto) pintar(); }, function () {});
+        if (r && r.state === 'granted') pedirPos(false, function (p) { S.pos = p; if (S.abierto) pintar(); if (luego) luego(p); }, function () {});
       }, function () {});
     } catch (e) {}
   }
@@ -181,7 +181,7 @@
     try {
       var icono = L.divIcon({ className: 'coche-marca', html: '<span aria-hidden="true">🚗</span>', iconSize: [38, 38], iconAnchor: [19, 19] });
       S.marca = L.marker([S.coche.lat, S.coche.lng], { icon: icono, zIndexOffset: 900, keyboard: true, title: t('cocheSu'), alt: t('cocheSu') });
-      S.marca.on('click', function () { abrir(); });
+      S.marca.on('click', function () { (window.abrirCoche || abrir)(); });
       S.marca.addTo(map);
     } catch (e) { S.marca = null; }
   }
@@ -253,16 +253,21 @@
     v.textContent = '';
     setTimeout(function () { v.textContent = txt; }, 60);
   }
+  /* Guarda el coche en un punto, con la nota que tuviera. Devuelve '' si ha podido, o por que no: «fuera», «nocabe» */
+  function poner(p) {
+    if (!dentro(p.lat, p.lng)) return 'fuera';
+    var c = { v: 1, lat: Math.round(p.lat * 1e6) / 1e6, lng: Math.round(p.lng * 1e6) / 1e6, acc: Math.round(p.acc || 0), t: (p.t || new Date()).toISOString(), nota: (S.coche && S.coche.nota) || '' };
+    if (!escribir(c)) return 'nocabe';
+    S.coche = c; ponerMarca(); boton();
+    return '';
+  }
   function guardarAqui() {
     if (S.guardar === 'buscando') return;
     S.guardar = 'buscando'; pintar(); anunciar(t('cocheBuscando'));
     pedirPos(true, function (p) {
-      if (!dentro(p.lat, p.lng)) { S.guardar = 'fuera'; pintar(); anunciar(t('cocheFuera')); return; }
-      var nota = S.coche ? S.coche.nota : '';
-      var c = { v: 1, lat: Math.round(p.lat * 1e6) / 1e6, lng: Math.round(p.lng * 1e6) / 1e6, acc: Math.round(p.acc), t: p.t.toISOString(), nota: nota || '' };
-      if (!escribir(c)) { S.guardar = 'nocabe'; pintar(); anunciar(t('cocheNoCabe')); return; }
-      S.coche = c; S.pos = p; S.guardar = ''; S.borrar = 0;
-      ponerMarca(); boton(); pintar();
+      var no = poner(p);
+      if (no) { S.guardar = no; pintar(); anunciar(t(no === 'fuera' ? 'cocheFuera' : 'cocheNoCabe')); return; }
+      S.pos = p; S.guardar = ''; S.borrar = 0; pintar();
       anunciar(t('cocheHoy', { h: hora(p.t) }));
     }, function () { S.guardar = 'error'; pintar(); anunciar(t('cocheErrorPos')); });
   }
@@ -278,8 +283,9 @@
       setTimeout(function () { if (S.borrar && Date.now() - S.borrar >= 4000 && S.abierto) { S.borrar = 0; pintar(); } }, 4100);
       return;
     }
-    S.borrar = 0; quitar(); S.coche = null; quitarMarca(); boton(); pintar();
+    S.borrar = 0; olvidar(); pintar();
   }
+  function olvidar() { quitar(); S.coche = null; quitarMarca(); boton(); }
   function verEnMapa() {
     if (!S.coche || !hayMapa()) return;
     var c = S.coche;
@@ -343,8 +349,8 @@
         var dm = distancia(S.pos, S.coche);
         if (dm > Math.max(15, (S.pos.acc || 0) + S.coche.acc)) datos.push(t('cocheDistancia', { d: metros(dm) }));
       }
-      datos.push(t('cochePrecision', { m: String(S.coche.acc) }));
-      c.appendChild(el('p', 'coche-dato', datos.join(' · ')));
+      if (S.coche.acc > 0) datos.push(t('cochePrecision', { m: String(S.coche.acc) }));   // 0: puesto a mano en el mapa (nota 157)
+      if (datos.length) c.appendChild(el('p', 'coche-dato', datos.join(' · ')));
       if (S.coche.acc > PRECISION_BAJA) c.appendChild(el('p', 'coche-aviso', t('cochePrecisionBaja', { m: String(S.coche.acc) })));
       var lab = el('label', null, t('cocheNota'));
       lab.setAttribute('for', 'coche-nota');
@@ -486,6 +492,10 @@
   /* Para el cargador de index.html y para las herramientas de tools/ */
   window.TG_COCHE = {
     abrir: abrir, cerrar: cerrar, repintar: function () { if (S.abierto) pintar(); },
-    estado: S, filas: COCHE_UI, clave: CLAVE, leer: leer, valido: valido, urlAPie: urlAPie, t: t
+    estado: S, filas: COCHE_UI, clave: CLAVE, leer: leer, valido: valido, urlAPie: urlAPie, t: t,
+    /* para «Mi coche» de los tres modos (modulos/modos-hoy.js, nota 157): lo mismo que hace esta hoja, sin la hoja */
+    notaMax: NOTA_MAX, poner: poner, nota: cambiarNota, olvidar: olvidar, pedirPos: pedirPos, sinPreguntar: posSinPreguntar, dentro: dentro, distancia: distancia, metros: metros,
+    coord: coordTxt, urlMapa: urlMapa, precisionBaja: PRECISION_BAJA, cuando: function (c) { var d = new Date(c.t); return mismoDia(d, new Date()) ? t('cocheHoy', { h: hora(d) }) : t('cocheDia', { f: dia(d), h: hora(d) }); },
+    marca: function () { return S.marca; }
   };
 })();

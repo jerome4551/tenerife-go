@@ -578,6 +578,8 @@
     abrir: abrir, cerrar: cerrar, repintar: function () { if (S.abierto) pintar(); },
     estado: S, filas: ANTES_UI, fuentes: ANTES_FUENTES, revisado: REVISADO,
     sinFrase: SIN_FRASE, resWeb: RES_WEB, grupos: gruposEstado, conReserva: conReserva,
-    primeraFrase: primeraFrase, validaAlertas: validaAlertas, t: t
+    primeraFrase: primeraFrase, validaAlertas: validaAlertas, t: t,
+    /* para «Antes de una visita» de los tres modos (modulos/modos-hoy.js, nota 157) */
+    fecha: fecha, diasDesde: diasDesde, viejo: VIEJO_DIAS, dominio: dominio, seguro: seguro, tenerifeOn: TENERIFE_ON, central: CENTRAL_RESERVAS
   };
 })();

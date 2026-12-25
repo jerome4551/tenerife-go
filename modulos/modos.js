@@ -302,6 +302,7 @@
     tiempo: panelDisplay('mc-panel', 'mc-btn'),
     mar: panelDisplay('mar-panel', 'mar-btn'),
     fiestas: panelDisplay('fi-panel', 'fi-btn'),
+    fiesta: function () { ABRE.fiestas(); },   // la del Inicio, en su ficha (modos-hoy.js)
     cielo: function () { toca('cielo-btn'); },
     avisos: function () { var p = $('wx-panel'); if (p) p.style.display = 'block'; },
     chat: function () { openChatPanel(); },
@@ -383,8 +384,8 @@
     else if (ahora < s.pone) out.push(chip('sunset', T('modoAtardecer', { h: hora(s.pone) }), null, '', abre('cielo')));
     else out.push(chip('sunrise', T('modoAmanecer', { h: hora(sol(ahora + 864e5).sale) }), null, '', abre('cielo')));
     try {
-      var f = window.TGO_FIESTAS && window.TGO_FIESTAS.proxima();
-      if (f) out.push(chip('party-popper', f.nombre, f.fecha, '', abre('fiestas')));
+      var f = (S.fiestaSuya && S.fiestaSuya()) || (window.TGO_FIESTAS && window.TGO_FIESTAS.proxima());   // la que sigue, si esta cerca (modos-hoy.js)
+      if (f) out.push(chip('party-popper', f.nombre, f.fecha, '', abre('fiesta')));
     } catch (e) {}
     try {
       if (preciosGasFrescos()) {
@@ -772,6 +773,7 @@
     return ['sos-panel', 'antes-panel', 'coche-panel', 'pase-panel', 'perfil-panel', 'cuerpo-panel', 'isla3d', 'horizonte'].some(function (id) { var e = $(id); return !!e && !e.hidden && e.getClientRects().length > 0; });
   }
   function cerrarPaneles() {
+    if (S.cerrarHoy) S.cerrarHoy();
     try { closeRoutePanel(); } catch (e) {} try { closeBusPanel(); } catch (e) {} try { closeCategorySheet(); } catch (e) {} try { closeDetailSheet(); } catch (e) {} try { closeNearbyStops(); } catch (e) {} try { cerrarGasCerca(); } catch (e) {}
     ['mc-panel', 'mar-panel', 'wx-panel', 'fi-panel'].forEach(function (id) { var p = $(id); if (p) p.style.display = 'none'; });
   }
@@ -907,7 +909,8 @@
 
   /* ── LOS OTROS TROZOS ── cada bloque de pantallas de la V9 va en su fichero y se pide cuando la app ya esta tranquila. Si uno
      no llega (sin red la primera vez), sus paneles se ven como los de siempre con los colores del modo, y se vuelve a pedir
-     CARGA-PEREZOSA: modulos/modos-dia.js  (Mi dia, guaguas y de A a B; nota 155) */
+     CARGA-PEREZOSA: modulos/modos-dia.js  (Mi dia, guaguas y de A a B; nota 155)
+     CARGA-PEREZOSA: modulos/modos-hoy.js  (el tiempo, el mar, los avisos, las fiestas, la gasolina y el coche; nota 157) */
   var TROZOS = {}, oyentes = [];
   function avisarTrozos(que) { oyentes.forEach(function (f) { try { f(que); } catch (e) { console.warn('[modos] ' + que, e); } }); }
   function trozo(n) {
@@ -919,7 +922,8 @@
       D.head.appendChild(l); D.head.appendChild(s);
     });
   }
-  function pedirTrozos() { trozo('dia').catch(function () { setTimeout(pedirTrozos, 20000); }); }
+  /* uno detras de otro: el segundo usa las piezas del primero */
+  function pedirTrozos() { trozo('dia').then(function () { return trozo('hoy'); }).catch(function () { setTimeout(pedirTrozos, 20000); }); }
   function quitar() {
     H.removeAttribute('data-modo'); H.removeAttribute('data-vista'); H.classList.remove('mo-movil', 'mo-hay-ficha'); S.modo = null; S.puesto = null;
     try { localStorage.removeItem(CLAVE); localStorage.removeItem('tenerife.modos'); } catch (e) {}
@@ -961,8 +965,8 @@
 
   window.TG_MODOS = {
     version: VERSION, clave: CLAVE, modos: ORDEN.slice(), filas: MODOS_UI,
-    /* lo que usan los otros trozos (modulos/modos-dia.js) */
-    util: { S: S, ICO: ICO, UI: MODOS_UI, LOCALE: MODOS_LOCALE, FOTOS: FOTOS, DIR: DIR, h: h, bt: bt, ic: ic, T: T, idioma: idioma, movil: movil, quieto: quieto, lugar: lugar, abrirLugar: abrirLugar, ir: ir, abre: abre,
+    /* lo que usan los otros trozos (modulos/modos-dia.js y modos-hoy.js) */
+    util: { S: S, ICO: ICO, ABRE: ABRE, UI: MODOS_UI, LOCALE: MODOS_LOCALE, FOTOS: FOTOS, DIR: DIR, h: h, bt: bt, ic: ic, T: T, idioma: idioma, movil: movil, quieto: quieto, lugar: lugar, abrirLugar: abrirLugar, ir: ir, abre: abre,
       aviso: aviso, pildoras: pildoras, encajar: encajar, creditos: creditos, cerrarPaneles: cerrarPaneles, pintarBarra: pintarBarra, ordenar: ordenar, hora: hora, oir: function (f) { oyentes.push(f); } },
     modo: function () { return S.modo; }, puesto: function () { return S.puesto; }, vista: function () { return S.vista; },
     aplicar: aplicar, elegir: elegir, ir: ir, abrirLugar: abrirLugar, quitar: quitar, sol: sol,

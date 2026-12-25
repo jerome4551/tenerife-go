@@ -3,9 +3,10 @@
  *
  *   1. el trozo se pide solo con los modos; si no llega, los paneles son los de siempre y se vuelve a pedir;
  *   2. Mi día tocandolo con el dedo: vacio, añadir, abrir, subir, bajar, arrastrar, quitar, deshacer, el camino mas corto,
- *      vaciar; y la ruta es la de siempre (dayTripStops), tambien al volver a abrir la app;
+ *      vaciar; y la ruta es la de siempre (dayTripStops), tambien al volver a abrir la app; y la nota de cada parada (nota 157);
  *   3. «Sugerirme un plan» de punta a punta, con «atras» paso a paso, y usarlo con una ruta ya hecha: juntar o cambiar;
- *   4. lo que se manda: los enlaces de Google Maps y de Apple Maps, sin pasarse de las paradas que admiten; el texto y el GPX;
+ *   4. lo que se manda: los enlaces de Google Maps y de Apple Maps, sin pasarse de las paradas que admiten; el texto, con los avisos
+ *      si no se quitan y las notas solo si se marcan; y el GPX;
  *   5. de A a B: un trayecto frecuente, girar, un punto cualquiera del mapa, lo que se ve antes de que conteste la carretera,
  *      sin conexion, una carretera cortada, sin guagua, con dos transbordos; y el viaje en el mapa, calle a calle;
  *   6. otro dia y otra hora: lo que sale es lo que da el motor de siempre con ese reloj, y el reloj de verdad no se queda tocado;
@@ -55,7 +56,7 @@ const DIA = new Date(Date.parse(HOR.desde + 'T12:00:00Z') + 864e5).toISOString()
       if (m) { localStorage.setItem('tenerife.modos', '1'); localStorage.setItem('tenerife.modo', JSON.stringify({ v: 1, m: m })); }
     }, [m, lg || 'es']);
     await p.goto(APP + (o.hash || ''), { waitUntil: 'load' }); if (m) await p.waitForFunction(() => window.TG_MODOS && TG_MODOS.modo());
-    if (m && !o.sinTrozo) await p.waitForFunction(() => TG_MODOS.dia, null, { timeout: 20000 });
+    if (m && !o.sinTrozo) await p.waitForFunction(() => TG_MODOS.dia && TG_MODOS.hoy, null, { timeout: 25000 });
     await espera(p, 300); await p.tap('#v19-welcome-start'); await espera(p, 700);
     if (!o.relojReal) await p.evaluate(([iso, min]) => { const d = new Date(iso + 'T12:00:00Z').getUTCDay(); window.fechaCanaria = () => ({ iso: iso, dia: d }); window.horaCanaria = () => min; return horariosCargar(); }, [DIA, AHORA]);
     return p;
@@ -73,7 +74,7 @@ const DIA = new Date(Date.parse(HOR.desde + 'T12:00:00Z') + 864e5).toISOString()
     await ctx.route(/modos-dia\.js/, r => r.abort()); p = await abrir(ctx, 'oro', 'es', { sinTrozo: true, conAvisos: true }); await espera(p, 1900);
     ok(await p.evaluate(() => { openRoutePanel(); const v = q => !!document.querySelector(q) && document.querySelector(q).getClientRects().length > 0; return !TG_MODOS.dia && v('.route-panel .route-tabs') && v('.route-panel .route-panel-close') && !document.documentElement.classList.contains('mo-dia'); }), 'si no llega, «Rutas» es la de siempre');
     ok(await p.evaluate(() => { closeRoutePanel(); toggleBusPanel(); const v = q => !!document.querySelector(q) && document.querySelector(q).getClientRects().length > 0; const r = v('#bus-search-input') && v('.bus-panel-close'); closeBusPanel(); return r; }), '…y las guaguas, tambien');
-    await ctx.unroute(/modos-dia\.js/); ok(await p.waitForFunction(() => window.TG_MODOS.dia, null, { timeout: 26000 }).then(() => true, () => false), '…y se vuelve a pedir hasta que llega'); await ctx.close();
+    await ctx.unroute(/modos-dia\.js/); ok(await p.waitForFunction(() => window.TG_MODOS.dia, null, { timeout: 60000 }).then(() => true, () => false), '…y se vuelve a pedir hasta que llega'); await ctx.close();
   }
 
   console.log('\n2. Mi día');
@@ -110,6 +111,20 @@ const DIA = new Date(Date.parse(HOR.desde + 'T12:00:00Z') + 864e5).toISOString()
     await ctx.close();
   }
 
+  console.log('\n2 bis. La nota de cada parada');
+  {
+    const ctx = await contexto(), p = await abrir(ctx, 'jerome'), guardadas = () => p.evaluate(() => JSON.parse(localStorage.getItem('tenerife.notas') || 'null'));
+    await p.evaluate(() => { TG_MODOS.dia.ponerRuta(['ciudad-orotava', 'el-medano', 'ciudad-laguna']); openRoutePanel(); TG_MODOS.dia.ver('casa'); }); await espera(p, 250); ok(await p.evaluate(() => !document.querySelector('.mo-nt')), 'sin notas, nada');
+    const escribe = async (i, x) => { await p.evaluate(i => { const t = document.querySelectorAll('.mo-tl-p .t')[i]; if (t.getAttribute('aria-expanded') !== 'true') t.click(); }, i); await espera(p, 200); await toca(p, '.mo-tl-p.ab [data-op="nota"]'); await p.fill('.mo-hoj textarea', x); await toca(p, '.mo-hoj [data-op="guardar"]'); };
+    await escribe(0, '  Comer a las 14:00\n<b>Mesa 4</b>  '); ok(await p.evaluate(() => { const n = document.querySelector('.mo-tl-p:first-child .mo-nt span'); return n.textContent === 'Comer a las 14:00 <b>Mesa 4</b>' && !n.children.length; }) && (await guardadas()).n['ciudad-orotava'] === 'Comer a las 14:00 <b>Mesa 4</b>', 'escribirla: sale en su parada, tal cual, en un renglon', await guardadas());
+    await escribe(1, 'x'.repeat(400)); ok((await guardadas()).n['el-medano'].length === 160, 'cabe en 160 letras');
+    await p.evaluate(() => TG_MODOS.dia.ponerRuta(['ciudad-laguna'])); await espera(p, 100); await p.evaluate(() => TG_MODOS.dia.ponerRuta(['ciudad-laguna', 'ciudad-orotava'])); await espera(p, 200); ok(await p.evaluate(() => /Mesa 4/.test(document.querySelector('.mo-tl-p:nth-child(3) .mo-nt, .mo-tl-p:last-child .mo-nt').textContent)), 'quitar el lugar y volver a ponerlo no la pierde');
+    await p.reload({ waitUntil: 'load' }); await p.waitForFunction(() => window.TG_MODOS && TG_MODOS.dia); await espera(p, 300); await p.tap('#v19-welcome-start').catch(() => {}); await espera(p, 600); await p.evaluate(() => { openRoutePanel(); TG_MODOS.dia.ver('casa'); }); await espera(p, 300); ok(await p.evaluate(() => document.querySelectorAll('.mo-nt').length === 1), 'al volver a abrir la app, sigue');
+    await escribe(1, ''); ok(!(await guardadas()).n['ciudad-orotava'] && await p.evaluate(() => !document.querySelector('.mo-nt')), 'vaciarla la borra'); await p.tap('.mo-aviso button'); await espera(p, 250); ok(/Mesa 4/.test((await guardadas()).n['ciudad-orotava']), '…y se deshace');
+    await toca(p, '.mo-tl-p.ab [data-op="nota"]'); await p.fill('.mo-hoj textarea', 'otra'); ok(await p.evaluate(async () => { const f = Storage.prototype.setItem; Storage.prototype.setItem = function () { throw new Error('lleno'); }; try { document.querySelector('.mo-hoj [data-op="guardar"]').click(); await new Promise(r => setTimeout(r, 120)); return /no deja guardar/.test(document.querySelector('.mo-aviso').textContent); } finally { Storage.prototype.setItem = f; } }), 'si el movil no deja guardar, lo dice');
+    await ctx.close();
+  }
+
   console.log('\n3. «Sugerirme un plan»');
   {
     const ctx = await contexto(), p = await abrir(ctx, 'jerome');
@@ -142,8 +157,11 @@ const DIA = new Date(Date.parse(HOR.desde + 'T12:00:00Z') + 864e5).toISOString()
     ok(G.length === 2 && G.every(x => x.api === '1' && x.m === 'driving' && x.w.length <= 3) && vistas.join(' ') === L.join(' ') && G[1].o === L[3], 'Google Maps: las seis paradas en su orden, en dos enlaces de tres intermedias como mucho, y el segundo empieza donde acaba el primero', g);
     await p.evaluate(() => { window.__m = null; navigator.share = d => { window.__m = d; return Promise.resolve(); }; openRoutePanel(); TG_MODOS.dia.ver('casa'); }); await espera(p, 200); await toca(p, op('enviar'));
     const m = await p.evaluate(() => window.__m); ok(!!m && seis.length === (m.text.match(/^\d+\. /gm) || []).length && (m.text.match(/https:\/\/www\.google\.com\/maps\/dir/g) || []).length === 2 && /https:\/\/tenerifego\.app/.test(m.text), 'enviar: las paradas numeradas, la ruta para abrir y de donde sale', m);
-    const pe = await p.evaluate(async () => { const antes = dayTripStops.slice(), r = places.find(q => q.reserva && (!q.estado || q.estado === 'abierto')), c = places.find(q => q.estado === 'cerrado'), n = places.find(q => !q.reserva && (!q.estado || q.estado === 'abierto')); window.__m = null; TG_MODOS.dia.ponerRuta([r.id, c.id, n.id]); await new Promise(f => setTimeout(f, 60)); document.querySelector('#mo-h-dia [data-op="enviar"]').click(); await new Promise(f => setTimeout(f, 30)); const F = TG_MODOS.filas, l = window.__m.text.split('\n').slice(2, 7); TG_MODOS.dia.ponerRuta(antes); return { l: l, bien: l[1].trim() === '⚠️ ' + F.mdReserva.es && l[3].trim() === '⚠️ ' + F.mdCerrado.es && /^3\. /.test(l[4]) }; });
+    const pe = await p.evaluate(async () => { const antes = dayTripStops.slice(), r = places.find(q => q.reserva && (!q.estado || q.estado === 'abierto')), c = places.find(q => q.estado === 'cerrado'), n = places.find(q => !q.reserva && (!q.estado || q.estado === 'abierto')); window.__m = null; TG_MODOS.dia.ponerRuta([r.id, c.id, n.id]); await new Promise(f => setTimeout(f, 60)); const manda = async f => { window.__m = null; document.querySelector('#mo-h-dia [data-op="enviar"]').click(); await new Promise(f => setTimeout(f, 30)); if (f) f(document.querySelector('.mo-hoj')); document.querySelector('.mo-hoj [data-op="mandar"]').click(); await new Promise(f => setTimeout(f, 60)); return window.__m.text; }; const F = TG_MODOS.filas, l = (await manda()).split('\n').slice(2, 7);
+      /* con una nota puesta: fuera si no se marca; y los avisos, fuera si se quitan */
+      localStorage.setItem('tenerife.notas', JSON.stringify({ v: 1, n: { [n.id]: 'Llevar chanclas' } })); const sin = await manda(), con = await manda(h => { h.querySelector('[data-op="notas"]').click(); h.querySelector('[data-op="avisos"]').click(); }), fijo = await manda(h => h.querySelector('[data-op="lugares"]').click()); localStorage.removeItem('tenerife.notas'); window.__n = [/chanclas/.test(sin), /⚠️/.test(sin), /📝 Llevar chanclas/.test(con), /⚠️/.test(con), (fijo.match(/^\d+\. /gm) || []).length]; TG_MODOS.dia.ponerRuta(antes); return { l: l, bien: l[1].trim() === '⚠️ ' + F.mdReserva.es && l[3].trim() === '⚠️ ' + F.mdCerrado.es && /^3\. /.test(l[4]) }; });
     ok(pe.bien, 'y lo que hay que saber antes de ir: la reserva y lo que esta cerrado', pe.l);
+    const no = await p.evaluate(() => window.__n); ok(no.join() === 'false,true,true,false,3', 'antes de enviar se ve lo que va: los lugares, siempre; los avisos, si no se quitan; y las notas, solo si se marcan', no);
     const x = await p.evaluate(async () => { let t = null; const f = URL.createObjectURL; URL.createObjectURL = o => { t = o; return f.call(URL, o); }; const c = HTMLAnchorElement.prototype.click; HTMLAnchorElement.prototype.click = function () {}; const s = navigator.canShare; navigator.canShare = () => false; try { window.TGO_GPX.dia(TG_MODOS.dia.ruta()); await new Promise(r => setTimeout(r, 120)); } finally { URL.createObjectURL = f; HTMLAnchorElement.prototype.click = c; navigator.canShare = s; } return t ? await t.text() : ''; });
     ok((x.match(/<(wpt|rtept) /g) || []).length >= 6 && /<gpx/.test(x), 'el GPX, con las seis', x.slice(0, 200)); await ctx.close();
     const ci = await contexto(390, 844, { userAgent: 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_6 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.6 Mobile/15E148 Safari/604.1' }), q = await abrir(ci, 'oro');

@@ -14,7 +14,9 @@ No va en auditar.sh: necesita paquetes del sistema (en Ubuntu o Debian) y el Pyt
 Con la app servida en PUERTO (python3 -m http.server PUERTO):
     GDK_SCALE=2 LIBGL_ALWAYS_SOFTWARE=1 xvfb-run -a -s "-screen 0 1200x2000x24" \\
         /usr/bin/python3.12 tools/en_webkit.py PUERTO [--modo aventura|oro|jerome|no] [--idioma es] [--pantallas a,b]
-        [--ancho 390] [--alto 844] [--salida CARPETA] [--espera 2]
+        [--ancho 390] [--alto 844] [--salida CARPETA] [--espera 2] [--sin-red]
+Las que empiezan por hoy_ solo existen con un modo puesto. El tiempo y el mar son de mentira (tools/tiempo_prueba.js), y lo que
+traen los robots (avisos, precios…) sale con la hora de ahora; con --sin-red, ni lo uno ni lo otro.
 Con la maquina cargada, --espera 2 o 3: si no, la captura coge las pantallas a medio abrir.
 """
 import argparse
@@ -54,6 +56,37 @@ PANTALLAS = {
     'cerca': ("showNearbyStops(28.4682, -16.2546, null)", 1000),
     'aeropuertos': ("MODOS.dia.verTra('aeropuertos', { w: 'south', ida: true })", 3500),
     'mover': ("MODOS.dia.verTra('mover')", 900),
+    # las de «Hoy en la isla», las fiestas, la gasolina y el coche (nota 157)
+    'hoy_tiempo': ("HOY('tiempo')", 1300),
+    'hoy_horas': ("HOY('horas')", 1300),
+    'hoy_zona': ("HOY('zona')", 1100),
+    'hoy_sol': ("HOY('sol')", 1300),
+    'hoy_sol_mapa': ("HOY('sol'); setTimeout(function () { document.querySelector('#mo-hoy [data-op=principal]').click(); }, 900)", 2600),
+    'hoy_mar': ("HOY('mar', { c: 'norte' })", 1500),
+    'hoy_costas': ("HOY('costas')", 1500),
+    'hoy_playas': ("HOY('playas')", 2600),
+    'hoy_avisos': ("HOY('avisos')", 1500),
+    'hoy_aviso': ("HOY('aviso', { z: '' })", 1300),
+    'hoy_alertas': ("HOY('alertas')", 2200),
+    'hoy_volcan': ("HOY('volcan')", 2200),
+    'hoy_antes': ("HOY('antes', { q: 'monte' })", 2200),
+    'hoy_lugares': ("HOY('lugares', { q: '' })", 2200),
+    'hoy_reservas': ("HOY('reservas')", 2200),
+    'hoy_carreteras': ("HOY('carreteras')", 2000),
+    'hoy_revisar': ("MODOS.dia.ponerRuta(['teide-teleforico', 'el-medano', 'ciudad-puerto-cruz', 'faro-teno'].filter(function (i) { return places.some(function (q) { return q.id === i; }); })); HOY('revisar')", 2200),
+    'hoy_fiestas': ("HOY('fiestas', { mes: '2027-06' })", 1100),
+    'hoy_todas': ("HOY('todas')", 1100),
+    'hoy_tradiciones': ("HOY('tradiciones')", 1100),
+    'hoy_fiesta': ("HOY('fiesta', { id: 'carnaval' })", 1100),
+    'hoy_gas': ("YO; HOY('gas')", 1600),
+    'hoy_precios': ("YO; HOY('precios')", 1700),
+    'hoy_gasolinera': ("YO; HOY('gas'); setTimeout(function () { HOY('gasolinera', { id: MODOS.hoy.comparadas()[0].p.id }); }, 1200)", 2400),
+    'hoy_sincoche': ("HOY('coche')", 2000),
+    'hoy_coche': ("COCHE; HOY('coche')", 2400),
+    'hoy_volver': ("COCHE; HOY('volver')", 2400),
+    'hoy_singps': ("HOY('singps', { mal: true })", 2000),
+    'hoy_borrar': ("COCHE; HOY('borrar')", 2400),
+    'hoy_compartir': ("COCHE; HOY('compartir', { q: 'coche' })", 2400),
     'guaguas': ('toggleBusPanel()', 1100),
     'mar': ("document.getElementById('mar-btn').click()", 1500),
     'tiempo': ("document.getElementById('mc-btn').click()", 1300),
@@ -79,11 +112,12 @@ a.add_argument('--ancho', type=int, default=390)
 a.add_argument('--alto', type=int, default=844)
 a.add_argument('--salida', default='')
 a.add_argument('--espera', type=float, default=1, help='con la maquina cargada, 2 o 3: multiplica lo que espera antes de cada captura')
+a.add_argument('--sin-red', action='store_true')
 o = a.parse_args()
 base = 'http://127.0.0.1:%s/' % o.puerto
 piden = [x for x in o.pantallas.split(',') if x] or list(PANTALLAS)
 if o.modo == 'no':
-    piden = [x for x in piden if 'MODOS.' not in PANTALLAS[x][0]]
+    piden = [x for x in piden if 'MODOS.' not in PANTALLAS[x][0] and 'HOY(' not in PANTALLAS[x][0]]
 if o.salida:
     os.makedirs(o.salida, exist_ok=True)
 
@@ -93,8 +127,16 @@ ANTES = """(function () {
   window.__e = [];
   addEventListener('error', function (e) { var t = e.target; if (t && t !== window && (t.src || t.href)) { if ((t.src || t.href).indexOf(location.origin) === 0 && (t.src || t.href) !== location.href) window.__e.push('no carga ' + (t.src || t.href)); } else window.__e.push(e.message + ' (' + String(e.filename).split('/').pop() + ':' + e.lineno + ')'); }, true);
   addEventListener('unhandledrejection', function (e) { window.__e.push('promesa: ' + String(e.reason && e.reason.message || e.reason).slice(0, 200)); });
-  var f = window.fetch; window.fetch = function (u, q) { var s = String(u && u.url || u); return /^https?:/.test(s) && s.indexOf(location.origin) !== 0 ? Promise.reject(new TypeError('Load failed')) : f.call(window, u, q); };
-})();""" % (json.dumps(o.idioma), json.dumps(o.modo), json.dumps(o.modo))
+  var f = window.fetch, P = (function () { var module; %s; return { tiempo: tiempo, mar: mar }; })(), ya = function () { return Math.floor(Date.now() / 1000); };
+  window.fetch = function (u, q) {
+    var s = String(u && u.url || u), sale = function (d) { return new Response(JSON.stringify(d), { status: 200, headers: { 'content-type': 'application/json' } }); }, m;
+    if (!%s) {
+      if (/^https:\\/\\/(marine-)?api\\.open-meteo\\.com/.test(s)) return Promise.resolve(sale((/marine/.test(s) ? P.mar : P.tiempo)(s, ya())));
+      if ((m = /datos\\/(avisos-aemet|alertas-canarias|sismos-ign|semaforo-involcan|precios-gasolineras)\\.json/.exec(s))) return f.call(window, u, q).then(function (r) { return r.json(); }).then(function (d) { d[m[1] === 'precios-gasolineras' ? 'fecha' : 'consultado'] = new Date(Date.now() - 1200000).toISOString(); return sale(d); });
+    }
+    return /^https?:/.test(s) && s.indexOf(location.origin) !== 0 ? Promise.reject(new TypeError('Load failed')) : f.call(window, u, q);
+  };
+})();""" % (json.dumps(o.idioma), json.dumps(o.modo), json.dumps(o.modo), open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'tiempo_prueba.js'), encoding='utf-8').read(), json.dumps(bool(o.sin_red)))
 
 ctx = WebKit2.WebContext.new_ephemeral()
 cont = WebKit2.UserContentManager()
@@ -141,7 +183,9 @@ def siguiente():
 def pantalla():
     n = piden[E['i']]
     hace, ms = PANTALLAS[n]
-    hace = (hace.replace('MAPA', "(window.TG_MODOS && TG_MODOS.modo() && TG_MODOS.ir('mapa'))").replace('MODOS.', 'TG_MODOS.')
+    hace = (hace.replace('HOY(', 'MODOS.hoy.abrir(').replace('YO;', "MODOS.hoy.donde({ id: 'yo', n: '', lat: 28.0905, lng: -16.7365, puesta: false });")
+                .replace('COCHE;', "localStorage.setItem('tenerife.coche', JSON.stringify({ v: 1, lat: 28.0786, lng: -16.7372, acc: 80, t: new Date(Date.now() - 7200000).toISOString(), nota: 'Planta 2 · Zona azul' }));")
+                .replace('MAPA', "(window.TG_MODOS && TG_MODOS.modo() && TG_MODOS.ir('mapa'))").replace('MODOS.', 'TG_MODOS.')
                 .replace('TG_TG_', 'TG_').replace("IR('teresitas')", "(window.TG_MODOS && TG_MODOS.modo() ? TG_MODOS.abrirLugar('teresitas') : (location.hash = '#lugar=teresitas'))"))
 
     def errores(ha):
@@ -153,8 +197,18 @@ def pantalla():
             foto(n, siguiente)
         js('return window.__e;', cuenta)
 
+    def toca():
+        js(hace, lambda ha: GLib.timeout_add(int(ms * o.espera), lambda: errores(ha) and False))
+        return False
+
+    # Los trozos de los modos se piden solos, uno detras de otro, y el ultimo es modos-hoy.js: hasta que no esta, no se toca nada
+    # (20 s como mucho). Con un tiempo fijo, la maquina cargada daba un error que no era de la app (25-12-2026)
+    def listo(q=0):
+        js('return !!(window.TG_MODOS && TG_MODOS.hoy);', lambda r: toca() if r == 'true' or q >= 100 else GLib.timeout_add(200, lambda: listo(q + 1)))
+        return False
+
     def dentro(_):
-        GLib.timeout_add(1400 if n != 'bienvenida' else 10, lambda: js(hace, lambda ha: GLib.timeout_add(int(ms * o.espera), lambda: errores(ha) and False)) and False)
+        GLib.timeout_add(1400 if n != 'bienvenida' else 10, toca if n == 'bienvenida' or o.modo == 'no' else listo)
     js('' if n == 'bienvenida' else "document.getElementById('v19-welcome-start').click()", dentro)
     return False
 

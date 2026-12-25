@@ -484,6 +484,15 @@ const ROTULOS_PL = new Set([
   'Szukaj miejsca', 'Zobacz moją trasę ({n})', 'Dodaj na końcu', 'Zmień zainteresowania', 'Zmień region',
   'Użyj tego planu', 'Zmień dzień lub godzinę', 'Użyj tej godziny', 'Zobacz linie', 'Zmień kierunek',
   'Zobacz jeszcze {n} przystanek|Zobacz jeszcze {n} przystanki|Zobacz jeszcze {n} przystanków',
+  /* los de «Hoy en la isla», las fiestas, la gasolina, el coche y las notas del plan (25 de diciembre de 2026, nota 157) */
+  'Zmień', 'Sprawdź dojazd', 'Dodaj notatkę', 'Zmień notatkę', 'Wybierz sposób wysyłki', 'Pokaż jeszcze {n}', 'Zmień rejon', 'Dodaj rejon',
+  'Szukaj słońca', 'Pokaż rejony na mapie', 'Zobacz oficjalny komunikat', 'Pokaż wybrzeża na mapie',
+  'Pokaż plaże na mapie', 'Sprawdź ponownie', 'Zobacz oficjalne alerty', 'Sprawdź moją trasę', 'Zobacz drogi na żywo',
+  'Zobacz cały rok', 'Zobacz według miesięcy', 'Dodaj do kalendarza', 'Zobacz oficjalny program', 'Przesuń samochód',
+  'Zapisz wybrany punkt', 'Udostępnij lokalizację', 'Przesuń na mapie', 'Szukaj ulicy', 'Usuń punkt',
+  'Pokaż mój samochód', 'Otwórz wskazówki', 'Wybierz inny punkt startu', 'Szukaj adresu',
+  'Udostępnij miejsce parkowania', 'Szukaj też ulic', 'Usuń z tego telefonu', 'Anuluj i wróć',
+  'Użyj miejsca parkowania', 'Wybierz odbiorcę',
 ]);
 /* la voz de quien usa la app («Zaskocz mnie», «Zaprowadź mnie», «Przypomnij mi w
    aplikacji», lo que se escribe al asistente), como «Sorpréndeme» y «Llévame»
@@ -653,8 +662,8 @@ async function textos() {
      leia), PASE_UI del «Pase de viaje» y HZ_UI de «¿Qué estoy viendo?» */
   for (const f of ['modulos/cielo.js', 'modulos/perfil.js', 'modulos/emergencias.js', 'modulos/cuerpo.js', 'modulos/isla3d.js', 'modulos/guia.js', 'modulos/entrenador.js',
                    'modulos/antes.js', 'modulos/micoche.js', 'modulos/pase.js', 'modulos/horizonte.js',
-                   /* y los de los tres modos: MODOS_UI (24 de diciembre, que este control no leia) y MODOS_DIA_UI (nota 155) */
-                   'modulos/modos.js', 'modulos/modos-dia.js']) {
+                   /* y los de los tres modos: MODOS_UI (24 de diciembre, que este control no leia), MODOS_DIA_UI (nota 155) y MODOS_HOY_UI (nota 157) */
+                   'modulos/modos.js', 'modulos/modos-dia.js', 'modulos/modos-hoy.js']) {
     for (const m of lee(f).matchAll(/^\s*"?([A-Za-z0-9_-]+)"?: (\{"es": .*\}),?\s*$/gm)) {
       let d; try { d = JSON.parse(m[2]); } catch (e) { continue; }
       for (const l of IDI) mete(f, m[1], l, d[l]);

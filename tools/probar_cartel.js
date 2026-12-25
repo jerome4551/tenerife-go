@@ -20,19 +20,19 @@ const ok = (c, txt, det) => {
   if (c) { bien++; console.log('  OK  ' + txt); }
   else { malos++; console.log('  MAL ' + txt + (det !== undefined ? '   -> ' + (typeof det === 'string' ? det : JSON.stringify(det)).slice(0, 700) : '')); }
 };
-/* pantalla: [como se abre, que tiene que estar a la vista] */
+/* pantalla: [como se abre, que tiene que estar a la vista, y que con un modo puesto si es otra cosa (nota 157)] */
 const PANTALLAS = {
   inicio: ['', 'body'],
-  mar: ["document.getElementById('mar-btn').click()", '#mar-panel'],
-  tiempo: ["document.getElementById('mc-btn').click()", '#mc-panel'],
-  fiestas: ["document.getElementById('fi-btn').click()", '#fi-panel'],
+  mar: ["document.getElementById('mar-btn').click()", '#mar-panel', '#mo-hoy.open .v-mar'],
+  tiempo: ["document.getElementById('mc-btn').click()", '#mc-panel', '#mo-hoy.open .v-tiempo'],
+  fiestas: ["document.getElementById('fi-btn').click()", '#fi-panel', '#mo-hoy.open .v-fiestas'],
   filtros: ['toggleCategorySheet()', '#cat-sheet'],
   rutas: ['openRoutePanel()', '#route-panel'],
   guaguas: ['toggleBusPanel()', '#bus-panel'],
   asistente: ['openChatPanel()', '#chat-panel'],
   sos: ['abrirSOS()', '#sos-panel, .sos-panel, [id^="sos"]'],
-  antes: ["abrirAntes({ pest: 'hoy' })", '#antes-panel, [id^="antes"]'],
-  coche: ['abrirCoche()', '[id*="coche"]'],
+  antes: ["abrirAntes({ pest: 'hoy' })", '#antes-panel, [id^="antes"]', '#mo-hoy.open .v-antes'],
+  coche: ['abrirCoche()', '[id*="coche"]', '#mo-hoy.open .v-coche'],
   perfil: ['abrirPerfil()', '#perfil-panel'],
   pase: ['abrirPase()', '[id*="pase"]'],
   cielo: ["document.getElementById('cielo-btn').click()", '#cielo-panel'],
@@ -62,7 +62,7 @@ const TAPADOS = () => {
   const abrir = async (ctx, modo) => {
     const p = await ctx.newPage(); p.on('pageerror', e => errores.push((modo || 'sin modo') + ': ' + String(e && e.stack || e).slice(0, 200)));
     await p.addInitScript(m => { localStorage.clear(); localStorage.setItem('tenerife.tour.seen', '99'); localStorage.setItem('tg_lang', 'es'); localStorage.setItem('tgo_cielo_guia', '1'); if (m) { localStorage.setItem('tenerife.modos', '1'); localStorage.setItem('tenerife.modo', JSON.stringify({ v: 1, m })); } }, modo);
-    await p.goto(APP, { waitUntil: 'load' }); if (modo) { await p.waitForFunction(() => window.TG_MODOS && TG_MODOS.modo(), null, { timeout: 30000 }); await p.waitForFunction(() => TG_MODOS.dia, null, { timeout: 6000 }).catch(() => {}); }
+    await p.goto(APP, { waitUntil: 'load' }); if (modo) { await p.waitForFunction(() => window.TG_MODOS && TG_MODOS.modo(), null, { timeout: 30000 }); await p.waitForFunction(() => TG_MODOS.dia && TG_MODOS.hoy, null, { timeout: 9000 }).catch(() => {}); }
     await p.waitForTimeout(500); await p.evaluate(() => { const x = document.getElementById('v19-welcome-start'); if (x) x.click(); }); await p.waitForTimeout(900); return p;
   };
 
@@ -72,7 +72,7 @@ const TAPADOS = () => {
     await Promise.all([0, 1, 2].map(async () => {
       const ctx = await contexto(w, h);
       while (cola.length) {
-        const id = cola.shift(), [hace, ve] = PANTALLAS[id], p = await abrir(ctx, modo); await p.evaluate(SIN_RED); await p.waitForTimeout(350);
+        const id = cola.shift(), [hace, deSiempre, conModo] = PANTALLAS[id], ve = modo && conModo || deSiempre, p = await abrir(ctx, modo); await p.evaluate(SIN_RED); await p.waitForTimeout(350);
         try { if (hace) await p.evaluate(hace); } catch (e) { mal.push(id + ': no se abre (' + String(e).slice(0, 80) + ')'); }
         await p.waitForTimeout(id === 'cuerpo' || id === 'cielo' || id === 'perfil' ? 3600 : 1700);
         if (!await p.evaluate(q => [...document.querySelectorAll(q)].some(e => e.getClientRects().length > 0), ve)) mal.push(id + ': no esta a la vista');
