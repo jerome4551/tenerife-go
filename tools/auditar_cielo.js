@@ -61,7 +61,9 @@
  *      tablas publicadas; las fases contra el motor y contra el eclipse de
  *      Luna del IMCCE; las horas dorada y azul con el Sol a 6, −4 y −6
  *      grados, calculado aparte; el indice de la noche recalculado aparte
- *      en tres noches; el .ics (RFC 5545: CRLF, 75 octetos, UTC, VALARM);
+ *      en tres noches; el .ics (RFC 5545: CRLF, 75 octetos, UTC, VALARM),
+ *      sin sitio: Izaña es la referencia del calculo y no el destino de la
+ *      cita, en todos los tipos de evento y en los once idiomas (nota 158);
  *      los avisos puestos, ensenados y quitados; la fecha libre; el
  *      recorrido; las capturas (PNG, y la descarga de verdad); la guia; la
  *      precision de iOS en el chip; la comprobacion de la brujula con los
@@ -2024,18 +2026,51 @@ async function quejas(b) {
     const { lineas, des } = parsea(txt), mal = [];
     if (!/\r\n$/.test(txt) || /(^|[^\r])\n/.test(txt)) mal.push('saltos sin CRLF');
     const largas = lineas.filter(l => octetos(l) > 75); if (largas.length) mal.push(largas.length + ' lineas de mas de 75 octetos');
-    for (const k of ['BEGIN:VCALENDAR', 'VERSION:2.0', 'BEGIN:VEVENT', 'END:VEVENT', 'BEGIN:VALARM', 'TRIGGER:-P1D', 'ACTION:DISPLAY', 'END:VALARM', 'END:VCALENDAR', 'GEO:28.2987;-16.5106']) if (!des.includes(k)) mal.push('falta ' + k);
+    for (const k of ['BEGIN:VCALENDAR', 'VERSION:2.0', 'BEGIN:VEVENT', 'END:VEVENT', 'BEGIN:VALARM', 'TRIGGER:-P1D', 'ACTION:DISPLAY', 'END:VALARM', 'END:VCALENDAR']) if (!des.includes(k)) mal.push('falta ' + k);
     const get = k => (des.find(l => l.startsWith(k + ':')) || '').slice(k.length + 1);
     if (get('DTSTART') !== fechaIcs(ini)) mal.push('DTSTART ' + get('DTSTART') + ' y no ' + fechaIcs(ini));
     if (get('DTEND') !== fechaIcs(fin)) mal.push('DTEND ' + get('DTEND') + ' y no ' + fechaIcs(fin));
     if (!/^[A-Za-z0-9-]+@tenerifego\.app$/.test(get('UID'))) mal.push('UID ' + get('UID'));
     if (!/Hora de Canarias: \d\d:\d\d/.test(get('DESCRIPTION').replace(/\\n/g, '\n'))) mal.push('DESCRIPTION sin la hora de Canarias');
-    if (/[^\\][,;]/.test(get('LOCATION'))) mal.push('LOCATION sin escapar');
+    if (/[^\\][,;]/.test(get('DESCRIPTION'))) mal.push('DESCRIPTION sin escapar');
     if (!get('SUMMARY')) mal.push('sin SUMMARY');
     return mal.length ? nombre + ': ' + mal.join(', ') : '';
   };
   const malIcs = [revisa(ics.gem, 'Geminidas', new Date(new Date(ics.gemMejor).getTime() - 3600000), new Date(new Date(ics.gemMejor).getTime() + 3600000)), revisa(ics.sol, 'eclipse 2027', ics.solC1, ics.solC4)].filter(Boolean);
   ok(!malIcs.length, '.ics de las Geminidas (una hora a cada lado del mejor momento) y del eclipse de 2027 (de C1 a C4): RFC 5545, CRLF, 75 octetos, UTC, VALARM −1 dia, escapes, UID', malIcs.join(' | '));
+  /* SIN SITIO (25-12-2026, nota 158). Todos los .ics llevaban LOCATION y GEO del Observatorio del Teide: el calendario lo
+     tomaba por el destino de una cita que nadie habia elegido, y alli solo se entra con reserva del IAC. Izaña es para donde
+     se calcula: lo dice la descripcion, con la pestaña donde se elige el sitio. Y la imagen que se comparte y el pie de las
+     capturas, que decian «Observatorio del Teide» (la imagen, en castellano en los once idiomas), lo mismo. */
+  const sitio = await p.evaluate(async L => {
+    const out = {}, F = CanvasRenderingContext2D.prototype, o = F.fillText;
+    const tipo = e => e.tipo + (e.l ? ':' + e.l.id : e.p ? ':' + e.p : '');
+    for (const l of L) {
+      setLang(l);
+      const vistos = {}; TG_CIELO.eventos('2026-12-25').concat(TG_CIELO.pasosProximos().slice(0, 1)).forEach(e => { if (!vistos[tipo(e)]) vistos[tipo(e)] = TG_CIELO.ics(e); });
+      const pinta = []; F.fillText = function (t) { pinta.push(String(t)); return o.apply(this, arguments); };
+      try { TG_CIELO.imagenNoche('2026-12-13'); } finally { F.fillText = o; }
+      out[l] = { ics: vistos, pinta };
+    }
+    setLang('es'); return out;
+  }, IDI);
+  for (const l of IDI) { const u = k => (CIELO_UI[k] || {})[l] || ''; sitio[l].ref = u('cieloIcsReferencia').replace('{p}', u('cieloPesDonde')); sitio[l].pie = u('cieloCapturaDesde'); }
+  const malSitio = [];
+  let nTipos = 0;
+  for (const l of IDI) {
+    const x = sitio[l], pie = x.pie.split('{f}');
+    nTipos = Math.max(nTipos, Object.keys(x.ics).length);
+    for (const [k, t] of Object.entries(x.ics)) {
+      const { des } = parsea(t), d = (des.find(y => y.startsWith('DESCRIPTION:')) || '').replace(/\\n/g, '\n').replace(/\\([,;\\])/g, '$1').split('\n');
+      if (des.some(y => /^(LOCATION|GEO|X-APPLE-STRUCTURED-LOCATION)\b/.test(y))) malSitio.push(l + ' ' + k + ': lleva un sitio');
+      if (!x.ref || !d.includes(x.ref)) malSitio.push(l + ' ' + k + ': no dice que Izaña es la referencia');
+      if (d.some(y => /Observatorio del Teide/.test(y))) malSitio.push(l + ' ' + k + ': nombra el Observatorio');
+    }
+    if (!/Iza|伊[萨薩]尼[亚亞]|Исаня/.test(x.ref) || (l !== 'es' && x.ref === sitio.es.ref)) malSitio.push(l + ': la frase de la referencia');
+    if (!pie[0] || !x.pinta.some(y => y.startsWith(pie[0]) && !y.endsWith('…') && /2026/.test(y)) || x.pinta.some(y => /Observatorio/.test(y))) malSitio.push(l + ': la imagen, ' + (x.pinta.find(y => /2026/.test(y)) || 'sin la linea'));
+  }
+  ok(nTipos >= 20 && !malSitio.length, 'los ' + nTipos + ' tipos de evento del calendario, en los ' + IDI.length + ' idiomas: sin LOCATION ni GEO, y «' + sitio.es.ref + '»; y la imagen que se comparte, «' + sitio.es.pie.replace(/[,，]? ?\{f\}/, '') + '»',
+     malSitio.slice(0, 6).join(' | ') + ' (' + malSitio.length + '; ' + nTipos + ' tipos)');
   /* los avisos: ponerlo, verlo arriba en «esta noche» la vispera (con el
      reloj de la pagina puesto en el 12 de diciembre), quitarlos todos */
   await p.exposeFunction('__vispera', async () => { await p.clock.setFixedTime(new Date('2026-12-12T20:00:00Z')); });
@@ -2503,6 +2538,7 @@ async function satelites(b) {
     if (!/paso visible/.test(get('SUMMARY')) || !new RegExp(nom[primero.sat]).test(get('SUMMARY'))) malIcs.push('SUMMARY ' + get('SUMMARY'));
     if (!/Aparece a las|Sale de la sombra|Ya arriba/.test(get('DESCRIPTION').replace(/\\n/g, '\n')) || !/Más alto/.test(get('DESCRIPTION')) || /undefined/.test(ics.txt)) malIcs.push('DESCRIPTION ' + get('DESCRIPTION').slice(0, 80));
     if (!/^paso-[a-z]+-\d{4}-\d\d-\d\dT\d\d@tenerifego\.app$/.test(get('UID'))) malIcs.push('UID ' + get('UID'));
+    if (des.some(l => /^(LOCATION|GEO)\b/.test(l))) malIcs.push('lleva un sitio que nadie ha elegido');
     ok(!malIcs.length && ics.nAvisos === 1 && ics.avId === ics.id && /^paso\|[a-z]+\|\d{4}-\d\d-\d\dT\d\d$/.test(ics.id),
        'el .ics del paso: de la aparicion a la desaparicion, alarma media hora antes, el nombre y el detalle; y el aviso en la app se pone y se quita (id ' + ics.id + ')', malIcs.join(' | ') + ' avisos ' + ics.nAvisos);
     /* la nota al descargar el .ics de un paso (22-10-2026): decia «con un

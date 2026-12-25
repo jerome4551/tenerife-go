@@ -640,6 +640,8 @@ mide en la pantalla, en los once idiomas.
 calendario, «Añadir a mi calendario» crea un `.ics` (RFC 5545, con alarma el
 día antes) que abre el calendario del móvil, y «Recordármelo en la app» lo
 apunta en el móvil para enseñarlo arriba del todo los dos días de antes.
+El `.ics` no lleva sitio (ni `LOCATION` ni `GEO`): Izaña es para donde se
+calcula, y así lo dice su descripción; el destino lo elige cada uno (nota 158).
 Nada por defecto, nada en ningún servidor, y «Quitar todos los avisos» los
 quita.
 

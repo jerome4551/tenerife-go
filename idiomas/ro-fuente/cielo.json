@@ -4374,9 +4374,9 @@
   {
    "tabla": "CIELO_UI",
    "clave": "cieloCapturaDesde",
-   "es": "desde el Observatorio del Teide, {f}",
+   "es": "calculado para Izaña (Teide), {f}",
    "forma": "texto",
-   "ro": "de la Observatorul Teide, {f}"
+   "ro": "calculat pentru Izaña (Teide), {f}"
   },
   {
    "tabla": "CIELO_UI",
@@ -4671,6 +4671,13 @@
    "es": "Hora de Canarias: {h}",
    "forma": "texto",
    "ro": "Ora Insulelor Canare: {h}"
+  },
+  {
+   "tabla": "CIELO_UI",
+   "clave": "cieloIcsReferencia",
+   "es": "Calculado para Izaña (Teide), solo como referencia: el sitio lo elige usted (en la app, «{p}»).",
+   "forma": "texto",
+   "ro": "Calculat pentru Izaña (Teide), doar ca reper: locul îl alegeți dumneavoastră (în aplicație, „{p}”)."
   },
   {
    "tabla": "CIELO_UI",
