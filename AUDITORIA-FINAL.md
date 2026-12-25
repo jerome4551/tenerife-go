@@ -16187,6 +16187,12 @@ compara lo que hay después del primer vídeo y después de los más de 10.000 m
 avería a propósito (un oyente que se queda al quitar el vídeo) sale en rojo. No se ha quitado ni aflojado ninguna
 medida.
 
+**La espera de `probar_pase.js`.** «¿Qué estoy viendo?» salió en rojo en polaco y en rumano. La prueba daba por
+acabado el cálculo al ver un aviso sin barra, y «Buscando su posición…» también es un aviso sin barra: seguía a los
+0,2 s y miraba 0,4 s después. Con la máquina cargada, a medio calcular. Con el procesador frenado 20 veces, la prueba
+de antes repite los dos rojos y la de ahora, que espera al resultado, sale en verde. Con un cálculo que no acaba
+nunca, a propósito, sale en rojo. La app no tenía ningún fallo.
+
 **Lo que no se ha probado.** Ningún iPhone ni Android de verdad, ni VoiceOver ni TalkBack: Chromium de móvil y, en el
 chat de Jérôme, el motor de Safari. Los textos nuevos, en los once idiomas, no los ha mirado un revisor nativo.
 Open-Meteo corta a las 10.000 consultas al día por conexión, y abrir el 🌊 cuesta 199: el arreglo de fondo, un robot

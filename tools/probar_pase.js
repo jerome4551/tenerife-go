@@ -214,8 +214,9 @@ const botonPase = (p, re) => p.evaluate(src => { const r = new RegExp(src); cons
 const vista = p => p.evaluate(() => { const v = TG_HORIZONTE._prueba.vista(); if (!v) return null;
   return { lect: v.lectN.textContent, sub: v.lectS.textContent, vistos: v.R ? v.R.vistos.map(x => x.t) : null, estado: v.estado.hidden ? '' : v.estT.textContent,
            desde: v.desdeN.textContent, sens: v.V.sensores, ajuste: v.ajuste, rumbo: v.cRumbo.textContent, hoja: !v.hoja.hidden, cam: v.V.camara }; });
-/* hasta que hay calculo, o un aviso sin barra (fuera de Tenerife, relieve mal leido…) */
-const esperarCalculo = p => p.waitForFunction(() => { const v = window.TG_HORIZONTE && TG_HORIZONTE._prueba.vista(); return !!(v && (v.R || (!v.estado.hidden && v.barra.hidden))); }, null, { timeout: 15000 }).catch(() => {});
+/* hasta que hay calculo, o un aviso sin barra (fuera de Tenerife, relieve mal leido…). «Buscando su posicion…» tampoco lleva
+   barra, y no es el final: hasta el 25-12-2026 la espera acababa ahi, y con la maquina cargada se miraba a medio calcular */
+const esperarCalculo = p => p.waitForFunction(() => { const v = window.TG_HORIZONTE && TG_HORIZONTE._prueba.vista(); return !!(v && (v.R || (!v.estado.hidden && v.barra.hidden && v.estT.textContent !== TG_HORIZONTE.t('hzBuscandoPos')))); }, null, { timeout: 15000 }).catch(() => {});
 const girar = (p, alpha) => p.evaluate(a => { for (let i = 0; i < 8; i++) window.dispatchEvent(new DeviceOrientationEvent('deviceorientationabsolute', { alpha: a, beta: 90, gamma: 0, absolute: true })); }, alpha);
 
 (async () => {
