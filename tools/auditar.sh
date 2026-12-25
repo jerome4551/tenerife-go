@@ -282,6 +282,10 @@ echo; echo "════════ avisos de AEMET en la app, en los once idio
 # Desde el 21 de octubre de 2026 van en el boton del mar 🌊, y un costero quita
 # de «Báñese hoy aquí» las playas de su zona (contorno oficial de AEMET).
 control probar_avisos.js node tools/probar_avisos.js "$PUERTO"
+echo; echo "════════ el panel del mar: la advertencia de la bandera, siempre, y cada dato con su hora ════════"
+# Desde el 24 de diciembre de 2026 (nota 153). Con la prevision por costas caida, el panel recomendaba tres playas y
+# perdia la advertencia de la bandera y el socorrista; y las playas «de ahora» podian ser de cinco horas antes.
+control probar_mar.js node tools/probar_mar.js "$PUERTO"
 echo; echo "════════ rutas: guaguas a hora fija y lo que se ve al usarlas, en los once idiomas ════════"
 # Desde el 12 de octubre de 2026. Ningun control pedia una ruta: de noche
 # «A→B» decia que no habia guagua entre La Laguna y el Puerto de la Cruz, con

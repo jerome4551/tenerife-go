@@ -1828,8 +1828,11 @@ window.onunhandledrejection = function(e) {
   .mar-bar.mar-peligroso { background:#ef4444; }
   .mar-bar-h { font-size:0.52rem; color:rgba(255,255,255,0.35); margin-top:2px; }
   .mar-bar-h.now { color:var(--gold,#c9a84c); font-weight:700; }
-  .mar-disclaimer { font-size:0.63rem; line-height:1.35; color:rgba(255,255,255,0.38);
-                    padding:8px 6px 2px; border-top:1px solid rgba(255,255,255,0.07); margin-top:4px; }
+  /* la advertencia de la bandera y el socorrista, fija en el panel, y la hora de los datos (nota 153): a 11 px o
+     mas y con contraste de sobra, como el credito, que se tienen que poder leer */
+  .mar-advertencia { margin:10px 12px 12px; padding:1px 0 1px 10px; border-left:2px solid rgba(201,168,76,0.6);
+                     font-size:0.74rem; line-height:1.4; color:rgba(255,255,255,0.85); }
+  .mar-datos { font-size:11px; line-height:1.4; color:rgba(255,255,255,0.62); padding:0 8px 2px; }
   .mc-sep { height:1px; background:rgba(255,255,255,0.08); margin:6px 4px 10px; }
 
   /* ── Animaciones v25: pin drop · cascada chips · contadores ── */
@@ -5967,7 +5970,7 @@ window.onunhandledrejection = function(e) {
 /* Donde me bano hoy - dentro del panel del mar */
 .bano-hoy-wrap{margin:10px 12px 12px; padding:12px; background:linear-gradient(135deg, rgba(212,175,55,0.12), rgba(42,122,90,0.12)); border:1px solid rgba(212,175,55,0.28); border-radius:14px;}
 .bano-hoy-head{font-size:0.82rem; font-weight:700; color:#F5C76B; margin-bottom:8px; display:flex; align-items:center; gap:6px;}
-.bano-hoy-sub{font-size:0.62rem; color:rgba(255,255,255,0.45); margin-bottom:10px; line-height:1.3;}
+.bano-hoy-sub{font-size:11px; color:rgba(255,255,255,0.7); margin-bottom:10px; line-height:1.3;}
 .bano-hoy-cards{display:flex; flex-direction:column; gap:7px;}
 .bano-chip{width:100%; text-align:left; background:rgba(15,17,23,0.85); border:1px solid rgba(255,255,255,0.12); color:#e8e8e8; border-radius:10px; padding:10px 12px; font-size:0.82rem; cursor:pointer; transition:all .2s; display:flex; justify-content:space-between; align-items:center;}
 .bano-chip:hover{background:rgba(212,175,55,0.18); border-color:rgba(212,175,55,0.5); transform:translateX(2px);}
@@ -6671,7 +6674,7 @@ const LANGS = {
   es: {
     flag: '🇪🇸', code: 'ES',
     banoHoyTitle: 'Báñese hoy aquí:',
-    banoHoySub: 'Viento y mar de ahora · se descartan las costas movidas',
+    banoHoySub: 'Datos de viento y mar: {h} · se descartan las costas movidas',
     banoHoyNinguna: 'Hoy no hay ninguna playa que recomendar: el mar está movido en todas las costas.',
     banoHoySinSocorrista: 'Sin socorrista',
     parkingTitle: 'Parking y aforo',
@@ -6854,7 +6857,7 @@ banderasTitulo: '¿Qué significa cada bandera?',
   en: {
     flag: '🇬🇧', code: 'EN',
     banoHoyTitle: 'Swim here today:',
-    banoHoySub: 'Current wind and sea · rough coasts are excluded',
+    banoHoySub: 'Wind and sea data: {h} · rough coasts are excluded',
     banoHoyNinguna: 'No beach to recommend today: the sea is rough on every coast.',
     banoHoySinSocorrista: 'No lifeguard',
     parkingTitle: 'Parking & occupancy',
@@ -7037,7 +7040,7 @@ banderasTitulo: 'What does each flag mean?',
   fr: {
     flag: '🇫🇷', code: 'FR',
     banoHoyTitle: 'Baignez-vous ici aujourd’hui :',
-    banoHoySub: 'Vent et mer actuels · les côtes agitées sont écartées',
+    banoHoySub: 'Données sur le vent et la mer : {h} · les côtes agitées sont écartées',
     banoHoyNinguna: 'Aucune plage à recommander aujourd’hui : la mer est agitée sur toutes les côtes.',
     banoHoySinSocorrista: 'Sans sauveteur',
     parkingTitle: 'Parking et occupation',
@@ -7220,7 +7223,7 @@ banderasTitulo: 'Que signifie chaque drapeau ?',
   de: {
     flag: '🇩🇪', code: 'DE',
     banoHoyTitle: 'Heute hier baden:',
-    banoHoySub: 'Aktueller Wind und Seegang · raue Küsten werden ausgeschlossen',
+    banoHoySub: 'Wind- und Seegangsdaten: {h} · raue Küsten werden ausgeschlossen',
     banoHoyNinguna: 'Heute ist kein Strand zu empfehlen: die See ist an allen Küsten rau.',
     banoHoySinSocorrista: 'Ohne Rettungsschwimmer',
     parkingTitle: 'Parkplatz & Auslastung',
@@ -7408,7 +7411,7 @@ banderasTitulo: 'Was bedeutet welche Flagge?',
   it: {
     flag: '🇮🇹', code: 'IT',
     banoHoyTitle: 'Oggi faccia il bagno qui:',
-    banoHoySub: 'Vento e mare attuali · le coste agitate vengono escluse',
+    banoHoySub: 'Dati su vento e mare: {h} · le coste agitate vengono escluse',
     banoHoyNinguna: 'Oggi nessuna spiaggia da consigliare: il mare è mosso su tutte le coste.',
     banoHoySinSocorrista: 'Senza bagnino',
     parkingTitle: 'Parcheggio e occupazione',
@@ -7589,7 +7592,7 @@ banderasTitulo: 'Che cosa significa ogni bandiera?',
   nl: {
     flag: '🇳🇱', code: 'NL',
     banoHoyTitle: 'Zwem hier vandaag:',
-    banoHoySub: 'Huidige wind en zee · ruwe kusten vallen af',
+    banoHoySub: 'Gegevens over wind en zee: {h} · ruwe kusten vallen af',
     banoHoyNinguna: 'Vandaag geen strand aan te raden: de zee is ruw aan alle kusten.',
     banoHoySinSocorrista: 'Geen strandwacht',
     parkingTitle: 'Parking & bezetting',
@@ -7776,7 +7779,7 @@ banderasTitulo: 'Wat betekent elke vlag?',
   zh: {
     flag: '🇨🇳', code: '简',
     banoHoyTitle: '今天在这里游泳：',
-    banoHoySub: '当前风况与海况 · 已排除海面较大的海岸',
+    banoHoySub: '风况与海况数据：{h} · 已排除海面较大的海岸',
     banoHoyNinguna: '今天没有可推荐的海滩：各处海岸海面都较大。',
     banoHoySinSocorrista: '无救生员',
     parkingTitle: '停车场及占用率',
@@ -7965,7 +7968,7 @@ banderasTitulo: '每种旗帜是什么意思？',
     "flag": "🇧🇬",
     "code": "BG",
     "banoHoyTitle": "Днес се къпете тук:",
-    "banoHoySub": "Вятър и море в момента · без бреговете с бурно море",
+    "banoHoySub": "Данни за вятъра и морето: {h} · без бреговете с бурно море",
     "banoHoyNinguna": "Днес няма плаж за препоръчване: морето е бурно по всички брегове.",
     "banoHoySinSocorrista": "Без спасител",
     "parkingTitle": "Паркинг и места",
@@ -8150,7 +8153,7 @@ banderasTitulo: '每种旗帜是什么意思？',
     "flag": "🇵🇱",
     "code": "PL",
     "banoHoyTitle": "Gdzie się dziś wykąpać:",
-    "banoHoySub": "Aktualny wiatr i morze · wzburzone wybrzeża są pomijane",
+    "banoHoySub": "Dane o wietrze i morzu: {h} · wzburzone wybrzeża są pomijane",
     "banoHoyNinguna": "Dziś nie ma plaży, którą można polecić: morze jest wzburzone na każdym wybrzeżu.",
     "banoHoySinSocorrista": "Bez ratownika",
     "parkingTitle": "Parking i zajętość",
@@ -8335,7 +8338,7 @@ banderasTitulo: '每种旗帜是什么意思？',
     "flag": "🇷🇴",
     "code": "RO",
     "banoHoyTitle": "Faceți baie azi aici:",
-    "banoHoySub": "Vântul și marea de acum · coastele cu mare agitată sunt excluse",
+    "banoHoySub": "Date despre vânt și mare: {h} · coastele cu mare agitată sunt excluse",
     "banoHoyNinguna": "Azi nu putem recomanda nicio plajă: marea este agitată pe toate coastele.",
     "banoHoySinSocorrista": "Fără salvamar",
     "parkingTitle": "Parcare și grad de ocupare",
@@ -8841,7 +8844,7 @@ Object.keys(AUTH_STRINGS).forEach(lang => {
 // progresivamente vía ZHT_OVERRIDES; lo no traducido cae a simplificado.
 const ZHT_OVERRIDES = {
     banoHoyTitle: '今天在這裡游泳：',
-    banoHoySub: '當前風況與海況 · 已排除海面較大的海岸',
+    banoHoySub: '風況與海況資料：{h} · 已排除海面較大的海岸',
     banoHoyNinguna: '今天沒有可推薦的海灘：各處海岸海面都較大。',
     banoHoySinSocorrista: '無救生員',
     petfriendly: '寵物友善區 🐾',
@@ -9855,7 +9858,10 @@ Object.assign(UI_TX, {
      son las de las filas de arriba (alerte, Warnung, allerta, 预警...) y las
      de banoHoySub y banoHoyNinguna (écartées, ausgeschlossen, vallen af...). */
   "banoHoyAemet": {"es":"⚠️ Quedan fuera las playas de las costas con aviso de AEMET para hoy.","en":"⚠️ Beaches on coasts with an AEMET warning for today are left out.","fr":"⚠️ Les plages des côtes en alerte AEMET aujourd’hui sont écartées.","de":"⚠️ Strände an Küsten mit AEMET-Warnung für heute werden ausgeschlossen.","it":"⚠️ Sono escluse le spiagge delle coste con un’allerta AEMET per oggi.","nl":"⚠️ Stranden aan kusten met een AEMET-waarschuwing voor vandaag vallen af.","zh":"⚠️ 已排除今天有 AEMET 预警的海岸上的海滩。","zht":"⚠️ 已排除今天有 AEMET 預警的海岸上的海灘。","bg":"⚠️ Плажовете по бреговете с предупреждение от AEMET за днес не са включени.", pl: "⚠️ Plaże na wybrzeżach z ostrzeżeniem AEMET na dziś są pomijane.", ro: "⚠️ Sunt excluse plajele de pe coastele cu avertizare AEMET pentru azi."},
-  "banoHoyNingunaAemet": {"es":"Hoy no hay ninguna playa que recomendar: donde el mar lo permite, AEMET tiene aviso en la costa.","en":"No beach to recommend today: where the sea allows it, AEMET has a warning for the coast.","fr":"Aucune plage à recommander aujourd’hui : là où la mer le permet, l’AEMET a une alerte en cours sur la côte.","de":"Heute ist kein Strand zu empfehlen: wo das Meer es zulässt, gilt eine AEMET-Warnung für die Küste.","it":"Oggi nessuna spiaggia da consigliare: dove il mare lo permette, c’è un’allerta AEMET sulla costa.","nl":"Vandaag geen strand aan te raden: waar de zee het toelaat, geldt een AEMET-waarschuwing voor de kust.","zh":"今天没有可推荐的海滩：海况允许的地方，AEMET 都对海岸发布了预警。","zht":"今天沒有可推薦的海灘：海況允許的地方，AEMET 都對海岸發布了預警。","bg":"Днес няма плаж за препоръчване: където морето позволява, има предупреждение от AEMET за крайбрежието.", pl: "Dziś nie ma plaży, którą można polecić: tam, gdzie pozwala morze, obowiązuje ostrzeżenie AEMET dla wybrzeża.", ro: "Azi nu putem recomanda nicio plajă: acolo unde marea o permite, AEMET a emis avertizări pentru coastă."}
+  "banoHoyNingunaAemet": {"es":"Hoy no hay ninguna playa que recomendar: donde el mar lo permite, AEMET tiene aviso en la costa.","en":"No beach to recommend today: where the sea allows it, AEMET has a warning for the coast.","fr":"Aucune plage à recommander aujourd’hui : là où la mer le permet, l’AEMET a une alerte en cours sur la côte.","de":"Heute ist kein Strand zu empfehlen: wo das Meer es zulässt, gilt eine AEMET-Warnung für die Küste.","it":"Oggi nessuna spiaggia da consigliare: dove il mare lo permette, c’è un’allerta AEMET sulla costa.","nl":"Vandaag geen strand aan te raden: waar de zee het toelaat, geldt een AEMET-waarschuwing voor de kust.","zh":"今天没有可推荐的海滩：海况允许的地方，AEMET 都对海岸发布了预警。","zht":"今天沒有可推薦的海灘：海況允許的地方，AEMET 都對海岸發布了預警。","bg":"Днес няма плаж за препоръчване: където морето позволява, има предупреждение от AEMET за крайбрежието.", pl: "Dziś nie ma plaży, którą można polecić: tam, gdzie pozwala morze, obowiązuje ostrzeżenie AEMET dla wybrzeża.", ro: "Azi nu putem recomanda nicio plajă: acolo unde marea o permite, AEMET a emis avertizări pentru coastă."},
+  /* La advertencia del panel del mar, fija en el HTML con data-tx (nota 153): hasta entonces era MAR_T.disclaimer
+     y solo salia si llegaba la prevision por costas. */
+  "marAdvertencia": {"es": "Previsión Open-Meteo, no es un aviso oficial. La bandera de la playa y el socorrista mandan siempre.", "en": "Open-Meteo forecast, not an official warning. The beach flag and lifeguard always take precedence.", "fr": "Prévision Open-Meteo, pas un avis officiel. Le drapeau et le sauveteur priment toujours.", "de": "Open-Meteo-Vorhersage, keine amtliche Warnung. Strandflagge und Rettungsschwimmer gelten immer.", "it": "Previsione Open-Meteo, non è un avviso ufficiale. La bandiera e il bagnino hanno sempre la precedenza.", "nl": "Open-Meteo-verwachting, geen officiële waarschuwing. Strandvlag en strandwacht gaan altijd voor.", "zh": "Open-Meteo 预报，非官方警报。海滩旗帜与救生员的指示始终优先。", "zht": "Open-Meteo 預報，非官方警報。海灘旗幟與救生員的指示始終優先。", "bg": "Прогноза Open-Meteo, не е официално предупреждение. Флагът на плажа и спасителят винаги имат последната дума.", "pl": "Prognoza Open-Meteo, to nie jest ostrzeżenie urzędowe. Zawsze decyduje flaga na plaży i ratownik.", "ro": "Prognoză Open-Meteo, nu este o avertizare oficială. Steagul plajei și salvamarul au întotdeauna ultimul cuvânt."}
 });
 
 /* Cuatro trozos que estaban dentro de una frase con <strong> y que hay que
@@ -20414,11 +20420,7 @@ function seaBuildHtml(marine, weather, place) {
       html += '<div class="popup-sea-warn">' + escapeHtml(estado.consejo) + '</div>';
     }
   }
-  /* El generico solo si la ficha no trae aviso propio: el suyo ya se ve
-     arriba, siempre y sin desplegar nada. */
-  if (t.warn && !(place && place.warn === 'mar')) {
-    html += '<div class="popup-sea-warn">⚠️ ' + escapeHtml(t.warn) + '</div>';
-  }
+  html += seaAdvertencia(place);
   /* el credito de lo que haya llegado: el mar, el tiempo o los dos */
   html += tgoCreditoMeteo(marine && weather ? 'ambos' : (marine ? 'mar' : 'tiempo')).outerHTML;
   return html;
@@ -20446,13 +20448,19 @@ function seaLineasAemet(place) {
       + '<span class="wx-linea-cuando">' + escapeHtml(window.TGO_AVISOS.cuando(a)) + '</span></div>';
   }).join('');
 }
+/* La advertencia general del globo, tambien mientras llega el mar y si no llega (nota 153: solo salia con datos). Solo
+   si la ficha no trae la suya: esa ya se ve arriba, siempre y sin desplegar nada. */
+function seaAdvertencia(place) {
+  var t = seaTx();
+  return t.warn && !(place && place.warn === 'mar') ? '<div class="popup-sea-warn">⚠️ ' + escapeHtml(t.warn) + '</div>' : '';
+}
 function seaLoadInto(det, place) {
   if (det.dataset.loaded === 'done' || det.dataset.loaded === 'pending') return;
   var aemet = seaLineasAemet(place);
   var c = SEA_CACHE[place.id];
   if (c && (Date.now() - c.ts) < SEA_TTL) { det.innerHTML = aemet + c.html; det.dataset.loaded = 'done'; return; }
   det.dataset.loaded = 'pending';
-  det.innerHTML = aemet + '<div class="popup-sea-loading">' + escapeHtml(seaTx().loading) + '</div>';
+  det.innerHTML = aemet + '<div class="popup-sea-loading">' + escapeHtml(seaTx().loading) + '</div>' + seaAdvertencia(place);
   /* Se piden tambien swell_wave_height y swell_wave_period. Sin esas dos
      la ficha no puede ver el mar de fondo, que es el estado que mas
      accidentes causa en el norte porque la ola se ve pequena y arrastra.
@@ -20472,14 +20480,14 @@ function seaLoadInto(det, place) {
   ]).then(function (res) {
     // sin Open-Meteo el aviso oficial se sigue viendo: no depende de el
     if (!res[0] && !res[1]) {
-      det.innerHTML = aemet + '<div class="popup-sea-err">' + escapeHtml(seaTx().error) + '</div>';
+      det.innerHTML = aemet + '<div class="popup-sea-err">' + escapeHtml(seaTx().error) + '</div>' + seaAdvertencia(place);
       det.dataset.loaded = ''; return;
     }
     var html = seaBuildHtml(res[0], res[1], place);
     SEA_CACHE[place.id] = { ts: Date.now(), html: html };
     det.innerHTML = aemet + html; det.dataset.loaded = 'done';
   }).catch(function () {
-    det.innerHTML = aemet + '<div class="popup-sea-err">' + escapeHtml(seaTx().error) + '</div>';
+    det.innerHTML = aemet + '<div class="popup-sea-err">' + escapeHtml(seaTx().error) + '</div>' + seaAdvertencia(place);
     det.dataset.loaded = '';
   });
 }
@@ -32559,6 +32567,11 @@ function processUserMessage(text){
 <div id="mar-panel" role="dialog" data-tx-aria="ariaMarPanel" aria-label="Estado del mar en Tenerife">
 <div id="mar-avisos" class="mar-avisos" style="display:none"></div>
 <div id="bano-hoy-holder" class="bano-hoy-wrap" style="display:none"></div>
+<!-- LA ADVERTENCIA, FIJA (24 de diciembre de 2026, nota 153). La pintaba marRender al final de las costas, y salia antes de
+     llegar a ella si la prevision fallaba o estaba en camino: tres playas recomendadas y ni palabra de la bandera ni del
+     socorrista. Vale para las playas de arriba y para las costas de abajo, asi que no depende de ninguna consulta: ningun
+     script la pone ni la quita; el idioma, con data-tx. -->
+<p class="mar-advertencia" id="mar-advertencia" data-tx="marAdvertencia">Previsión Open-Meteo, no es un aviso oficial. La bandera de la playa y el socorrista mandan siempre.</p>
 
   <div class="mar-header">
     <div>
@@ -32685,6 +32698,16 @@ function wxDesdeCuando(iso) {
   if (isNaN(d)) return '';
   var r = wxRelativo(wxDia(d));
   return r === 'hoy' ? tx('wxHoyA', { h: wxHora(iso, false) }) : wxHoraCorta(iso);
+}
+/* La hora de un dato del mar o del viento (nota 153): «hoy a las 20:15», «ayer a las 23:45»; y «(hora de Canarias)» si
+   el telefono va con otra hora, que quien mira la app desde su casa leeria una hora que no es la suya. */
+function wxMomento(iso) {
+  var s = wxDesdeCuando(iso), d = new Date(iso), otra = false;
+  try {
+    var o = { hour:'2-digit', minute:'2-digit' };
+    otra = new Intl.DateTimeFormat('en-GB', o).format(d) !== new Intl.DateTimeFormat('en-GB', Object.assign({ timeZone:'Atlantic/Canary' }, o)).format(d);
+  } catch (e) {}
+  return s && otra ? s + ' (' + tx('wxHoraCanarias') + ')' : s;
 }
 /* Un momento de un aviso dicho como se dice (12 de noviembre de 2026): «hoy a las 10:00», «mañana a las 07:59», «el
    jueves a las 07:59» (el día de la semana entero, del navegador). Y cuándo es un aviso: si empieza y acaba hoy, «De
@@ -33042,7 +33065,8 @@ window.TGO_AVISOS = {
   linea: function (a) { return '⚠️ ' + tx('wxNivel_' + a.nivel) + ' · ' + wxNombreFen(a) + ' · AEMET'; },
   cuando: wxCuando,
   clase: function (a) { return WX_LEVELS[a.nivel] || ''; },
-  pintarEn: wxLineasEn
+  pintarEn: wxLineasEn,
+  momento: wxMomento
 };
 
 // ── ABRIR Y CERRAR ────────────────────────────────────────────
@@ -33215,7 +33239,7 @@ else document.addEventListener('DOMContentLoaded', wxIniciar);
    --------------------------------------------------------------- */
 var MAR_COSTAS = [{"id":"norte","lat":28.5,"lng":-16.55,"ref":"Puerto de la Cruz","nm":{"es":"Norte","en":"North","fr":"Nord","de":"Norden","it":"Nord","nl":"Noord","zh":"\u5317\u5cb8","zht":"\u5317\u5cb8","bg":"\u0421\u0435\u0432\u0435\u0440", pl: "Północ", ro: "Nord"}},{"id":"noroeste","lat":28.45,"lng":-16.9,"ref":"Garachico / Buenavista","nm":{"es":"Noroeste","en":"Northwest","fr":"Nord-ouest","de":"Nordwesten","it":"Nord-ovest","nl":"Noordwest","zh":"\u897f\u5317\u5cb8","zht":"\u897f\u5317\u5cb8","bg":"\u0421\u0435\u0432\u0435\u0440\u043e\u0437\u0430\u043f\u0430\u0434", pl: "Północny zachód", ro: "Nord-vest"}},{"id":"anaga","lat":28.62,"lng":-16.12,"ref":"Anaga / Taganana","nm":{"es":"Anaga","en":"Anaga","fr":"Anaga","de":"Anaga","it":"Anaga","nl":"Anaga","zh":"\u963f\u7eb3\u52a0","zht":"\u963f\u7d0d\u52a0","bg":"\u0410\u043d\u0430\u0433\u0430", pl: "Anaga", ro: "Anaga"}},{"id":"este","lat":28.35,"lng":-16.28,"ref":"Candelaria","nm":{"es":"Este","en":"East","fr":"Est","de":"Osten","it":"Est","nl":"Oost","zh":"\u4e1c\u5cb8","zht":"\u6771\u5cb8","bg":"\u0418\u0437\u0442\u043e\u043a", pl: "Wschód", ro: "Est"}},{"id":"sureste","lat":27.98,"lng":-16.53,"ref":"El M\u00e9dano","nm":{"es":"Sureste","en":"Southeast","fr":"Sud-est","de":"S\u00fcdosten","it":"Sud-est","nl":"Zuidoost","zh":"\u4e1c\u5357\u5cb8","zht":"\u6771\u5357\u5cb8","bg":"\u042e\u0433\u043e\u0438\u0437\u0442\u043e\u043a", pl: "Południowy wschód", ro: "Sud-est"}},{"id":"sur","lat":27.97,"lng":-16.72,"ref":"Los Cristianos","nm":{"es":"Sur","en":"South","fr":"Sud","de":"S\u00fcden","it":"Sud","nl":"Zuid","zh":"\u5357\u5cb8","zht":"\u5357\u5cb8","bg":"\u042e\u0433", pl: "Południe", ro: "Sud"}},{"id":"oeste","lat":28.25,"lng":-16.93,"ref":"Los Gigantes","nm":{"es":"Oeste","en":"West","fr":"Ouest","de":"Westen","it":"Ovest","nl":"West","zh":"\u897f\u5cb8","zht":"\u897f\u5cb8","bg":"\u0417\u0430\u043f\u0430\u0434", pl: "Zachód", ro: "Vest"}}];
 var MAR_NIVELES = {"calma":{"nm":{"es":"Tranquilo","en":"Calm","fr":"Calme","de":"Ruhig","it":"Calmo","nl":"Rustig","zh":"\u5e73\u9759","zht":"\u5e73\u975c","bg":"\u0421\u043f\u043e\u043a\u043e\u0439\u043d\u043e", pl: "Spokojne", ro: "Calmă"},"g":{"es":"Mar poco movido. Aun as\u00ed, mire siempre la bandera de la playa.","en":"Little swell. Even so, always check the beach flag.","fr":"Mer peu agit\u00e9e. V\u00e9rifiez toujours le drapeau de la plage.","de":"Wenig Seegang. Achten Sie trotzdem immer auf die Strandflagge.","it":"Mare poco mosso. Controlli comunque sempre la bandiera.","nl":"Weinig golfslag. Let toch altijd op de strandvlag.","zh":"\u6d77\u9762\u8f83\u5e73\u9759\u3002\u4ecd\u8bf7\u7559\u610f\u6d77\u6ee9\u65d7\u5e1c\u3002","zht":"\u6d77\u9762\u8f03\u5e73\u975c\u3002\u4ecd\u8acb\u7559\u610f\u6d77\u7058\u65d7\u5e5f\u3002","bg":"\u0421\u043b\u0430\u0431\u043e \u0432\u044a\u043b\u043d\u0435\u043d\u0438\u0435. \u0412\u044a\u043f\u0440\u0435\u043a\u0438 \u0442\u043e\u0432\u0430 \u0432\u0438\u043d\u0430\u0433\u0438 \u043f\u0440\u043e\u0432\u0435\u0440\u044f\u0432\u0430\u0439\u0442\u0435 \u0444\u043b\u0430\u0433\u0430 \u043d\u0430 \u043f\u043b\u0430\u0436\u0430.", pl: "Morze mało wzburzone. Mimo to zawsze warto sprawdzić flagę na plaży.", ro: "Mare puțin agitată. Chiar și așa, uitați-vă mereu la steagul plajei."}},"moderado":{"nm":{"es":"Moderado","en":"Moderate","fr":"Mod\u00e9r\u00e9","de":"M\u00e4\u00dfig","it":"Moderato","nl":"Matig","zh":"\u4e2d\u7b49","zht":"\u4e2d\u7b49","bg":"\u0423\u043c\u0435\u0440\u0435\u043d\u043e", pl: "Umiarkowane", ro: "Moderată"},"g":{"es":"Hay movimiento. B\u00e1\u00f1ese en playas con socorrista y no se aleje.","en":"Some movement. Swim on lifeguarded beaches and stay close in.","fr":"Mer remuante. Baignez-vous sur les plages surveill\u00e9es, restez pr\u00e8s du bord.","de":"Bewegte See. Nur an bewachten Str\u00e4nden baden und in Ufern\u00e4he bleiben.","it":"Mare mosso. Faccia il bagno in spiagge con bagnino e resti vicino a riva.","nl":"Bewogen zee. Zwem bij bewaakte stranden en blijf dicht bij de kant.","zh":"\u6d77\u9762\u6709\u6d8c\u52a8\u3002\u8bf7\u5728\u6709\u6551\u751f\u5458\u7684\u6d77\u6ee9\u4e0b\u6c34\uff0c\u52ff\u8fdc\u79bb\u5cb8\u8fb9\u3002","zht":"\u6d77\u9762\u6709\u6e67\u52d5\u3002\u8acb\u5728\u6709\u6551\u751f\u54e1\u7684\u6d77\u7058\u4e0b\u6c34\uff0c\u52ff\u9060\u96e2\u5cb8\u908a\u3002","bg":"\u0418\u043c\u0430 \u0432\u044a\u043b\u043d\u0435\u043d\u0438\u0435. \u041a\u044a\u043f\u0435\u0442\u0435 \u0441\u0435 \u043d\u0430 \u043f\u043b\u0430\u0436\u043e\u0432\u0435 \u0441\u044a\u0441 \u0441\u043f\u0430\u0441\u0438\u0442\u0435\u043b \u0438 \u043d\u0435 \u0441\u0435 \u043e\u0442\u0434\u0430\u043b\u0435\u0447\u0430\u0432\u0430\u0439\u0442\u0435 \u043e\u0442 \u0431\u0440\u0435\u0433\u0430.", pl: "Morze się rusza. Lepiej kąpać się na plażach z ratownikiem i nie oddalać się.", ro: "Marea este moderat agitată. Faceți baie pe plaje cu salvamar și nu vă îndepărtați de mal."}},"fuerte":{"nm":{"es":"Fuerte","en":"Rough","fr":"Agit\u00e9","de":"Rau","it":"Agitato","nl":"Ruw","zh":"\u8f83\u5927","zht":"\u8f03\u5927","bg":"\u0421\u0438\u043b\u043d\u043e", pl: "Silne", ro: "Agitată"},"g":{"es":"Mar movido. Evite piscinas naturales, charcos y rocas: el agua barre sin aviso.","en":"Rough sea. Avoid natural pools, rock pools and rocks: waves sweep without warning.","fr":"Mer agit\u00e9e. \u00c9vitez piscines naturelles et rochers : les vagues balaient sans pr\u00e9venir.","de":"Raue See. Meiden Sie Naturbecken und Felsen: Wellen rei\u00dfen ohne Vorwarnung mit.","it":"Mare agitato. Eviti piscine naturali e scogli: le onde travolgono senza preavviso.","nl":"Ruwe zee. Vermijd natuurlijke baden en rotsen: golven slaan onverwacht over.","zh":"\u6d77\u51b5\u8f83\u5dee\u3002\u8bf7\u8fdc\u79bb\u5929\u7136\u6cf3\u6c60\u4e0e\u7901\u77f3\uff1a\u6d6a\u4f1a\u6beb\u65e0\u9884\u8b66\u5730\u6251\u4e0a\u6765\u3002","zht":"\u6d77\u6cc1\u8f03\u5dee\u3002\u8acb\u9060\u96e2\u5929\u7136\u6cf3\u6c60\u8207\u7901\u77f3\uff1a\u6d6a\u6703\u6beb\u7121\u9810\u8b66\u5730\u64b2\u4e0a\u4f86\u3002","bg":"\u0420\u0430\u0437\u0432\u044a\u043b\u043d\u0443\u0432\u0430\u043d\u043e \u043c\u043e\u0440\u0435. \u0418\u0437\u0431\u044f\u0433\u0432\u0430\u0439\u0442\u0435 \u0435\u0441\u0442\u0435\u0441\u0442\u0432\u0435\u043d\u0438\u0442\u0435 \u0431\u0430\u0441\u0435\u0439\u043d\u0438 \u0438 \u0441\u043a\u0430\u043b\u0438\u0442\u0435: \u0432\u044a\u043b\u043d\u0438\u0442\u0435 \u0437\u0430\u043b\u0438\u0432\u0430\u0442 \u0431\u0435\u0437 \u043f\u0440\u0435\u0434\u0443\u043f\u0440\u0435\u0436\u0434\u0435\u043d\u0438\u0435.", pl: "Morze wzburzone. Unikać naturalnych basenów, sadzawek i skał: woda zmiata bez ostrzeżenia.", ro: "Mare agitată. Evitați piscinele naturale, bazinele dintre stânci și stâncile: apa mătură totul fără avertisment."}},"peligroso":{"nm":{"es":"Peligroso","en":"Dangerous","fr":"Dangereux","de":"Gef\u00e4hrlich","it":"Pericoloso","nl":"Gevaarlijk","zh":"\u5371\u9669","zht":"\u5371\u96aa","bg":"\u041e\u043f\u0430\u0441\u043d\u043e", pl: "Niebezpieczne", ro: "Periculoasă"},"g":{"es":"No se meta al agua ni se acerque a la orilla rocosa. Elija otra costa.","en":"Do not enter the water or go near rocky shores. Choose another coast.","fr":"N\u2019entrez pas dans l\u2019eau et n\u2019approchez pas des rochers. Changez de c\u00f4te.","de":"Nicht ins Wasser gehen, Felsk\u00fcste meiden. Andere K\u00fcste w\u00e4hlen.","it":"Non entri in acqua n\u00e9 si avvicini agli scogli. Scelga un\u2019altra costa.","nl":"Ga niet het water in en blijf weg van rotskust. Kies een andere kust.","zh":"\u8bf7\u52ff\u4e0b\u6c34\uff0c\u4e5f\u4e0d\u8981\u9760\u8fd1\u5ca9\u5cb8\u3002\u8bf7\u6539\u53bb\u5176\u4ed6\u6d77\u5cb8\u3002","zht":"\u8acb\u52ff\u4e0b\u6c34\uff0c\u4e5f\u4e0d\u8981\u9760\u8fd1\u5ca9\u5cb8\u3002\u8acb\u6539\u53bb\u5176\u4ed6\u6d77\u5cb8\u3002","bg":"\u041d\u0435 \u0432\u043b\u0438\u0437\u0430\u0439\u0442\u0435 \u0432\u044a\u0432 \u0432\u043e\u0434\u0430\u0442\u0430 \u0438 \u043d\u0435 \u0441\u0435 \u0434\u043e\u0431\u043b\u0438\u0436\u0430\u0432\u0430\u0439\u0442\u0435 \u0434\u043e \u0441\u043a\u0430\u043b\u0438\u0441\u0442\u0438\u044f \u0431\u0440\u044f\u0433. \u0418\u0437\u0431\u0435\u0440\u0435\u0442\u0435 \u0434\u0440\u0443\u0433\u043e \u043a\u0440\u0430\u0439\u0431\u0440\u0435\u0436\u0438\u0435.", pl: "Nie wchodzić do wody ani nie zbliżać się do skalistego brzegu. Lepiej wybrać inne wybrzeże.", ro: "Nu intrați în apă și nu vă apropiați de țărmul stâncos. Alegeți altă coastă."}}};
-var MAR_T = {"title":{"es":"\ud83c\udf0a El mar hoy","en":"\ud83c\udf0a The sea today","fr":"\ud83c\udf0a La mer aujourd\u2019hui","de":"\ud83c\udf0a Das Meer heute","it":"\ud83c\udf0a Il mare oggi","nl":"\ud83c\udf0a De zee vandaag","zh":"\ud83c\udf0a \u4eca\u65e5\u6d77\u51b5","zht":"\ud83c\udf0a \u4eca\u65e5\u6d77\u6cc1", "bg":"🌊 Морето днес", pl: "🌊 Morze dzisiaj", ro: "🌊 Marea azi"},"sub":{"es":"Estado por costas \u00b7 toque una para ver el d\u00eda","en":"By coast \u00b7 tap one to see the day","fr":"Par c\u00f4te \u00b7 touchez pour voir la journ\u00e9e","de":"Nach K\u00fcsten \u00b7 tippen f\u00fcr den Tagesverlauf","it":"Per costa \u00b7 tocchi per vedere la giornata","nl":"Per kust \u00b7 tik voor het dagverloop","zh":"\u6309\u6d77\u5cb8\u5212\u5206 \u00b7 \u70b9\u51fb\u67e5\u770b\u5168\u5929","zht":"\u6309\u6d77\u5cb8\u5283\u5206 \u00b7 \u9ede\u64ca\u67e5\u770b\u5168\u5929", "bg":"Състояние по брегове · докоснете един, за да видите деня", pl: "Stan według wybrzeży · dotknięcie wybrzeża pokazuje cały dzień", ro: "Starea mării pe coaste · atingeți una pentru a vedea prognoza zilei"},"loading":{"es":"Consultando el estado del mar\u2026","en":"Checking sea conditions\u2026","fr":"Consultation de l\u2019\u00e9tat de la mer\u2026","de":"Seegang wird abgefragt\u2026","it":"Controllo dello stato del mare\u2026","nl":"Zeegang wordt opgehaald\u2026","zh":"\u6b63\u5728\u67e5\u8be2\u6d77\u51b5\u2026","zht":"\u6b63\u5728\u67e5\u8a62\u6d77\u6cc1\u2026", "bg":"Проверява се състоянието на морето…", pl: "Sprawdzam stan morza…", ro: "Se verifică starea mării…"},"sinDato":{"es":"El modelo no da lectura de ninguna costa ahora mismo. Vuelva a intentarlo m\u00e1s tarde.","en":"The model has no reading for any coast right now. Please try again later.","fr":"Le mod\u00e8le ne donne aucune lecture pour le moment. R\u00e9essayez plus tard.","de":"Das Modell liefert derzeit f\u00fcr keine K\u00fcste Werte. Bitte sp\u00e4ter erneut versuchen.","it":"Il modello non fornisce dati per nessuna costa in questo momento. Riprovi pi\u00f9 tardi.","nl":"Het model geeft nu voor geen enkele kust een waarde. Probeer het later opnieuw.","zh":"\u6a21\u578b\u76ee\u524d\u6ca1\u6709\u4efb\u4f55\u6d77\u5cb8\u7684\u8bfb\u6570\u3002\u8bf7\u7a0d\u540e\u518d\u8bd5\u3002","zht":"\u6a21\u578b\u76ee\u524d\u6c92\u6709\u4efb\u4f55\u6d77\u5cb8\u7684\u8b80\u6578\u3002\u8acb\u7a0d\u5f8c\u518d\u8a66\u3002", "bg":"Моделът не дава отчет за нито един бряг в момента. Опитайте пак по-късно.", pl: "Model nie podaje w tej chwili odczytu dla żadnego wybrzeża. Proszę spróbować później.", ro: "Modelul nu oferă acum date pentru nicio coastă. Încercați din nou mai târziu."},"error":{"es":"Sin conexi\u00f3n. No se puede mostrar el estado del mar.","en":"No connection. Sea conditions unavailable.","fr":"Pas de connexion. \u00c9tat de la mer indisponible.","de":"Keine Verbindung. Seegang nicht verf\u00fcgbar.","it":"Nessuna connessione. Stato del mare non disponibile.","nl":"Geen verbinding. Zeegang niet beschikbaar.","zh":"\u65e0\u7f51\u7edc\u8fde\u63a5\uff0c\u65e0\u6cd5\u663e\u793a\u6d77\u51b5\u3002","zht":"\u7121\u7db2\u8def\u9023\u7dda\uff0c\u7121\u6cd5\u986f\u793a\u6d77\u6cc1\u3002", "bg":"Няма връзка. Състоянието на морето не може да се покаже.", pl: "Brak połączenia. Nie można pokazać stanu morza.", ro: "Fără conexiune. Starea mării nu poate fi afișată."},"wave":{"es":"ola","en":"wave","fr":"vague","de":"Welle","it":"onda","nl":"golf","zh":"\u6d6a\u9ad8","zht":"\u6d6a\u9ad8", "bg":"вълна", pl: "fala", ro: "val"},"period":{"es":"periodo","en":"period","fr":"p\u00e9riode","de":"Periode","it":"periodo","nl":"periode","zh":"\u5468\u671f","zht":"\u9031\u671f", "bg":"период", pl: "okres", ro: "perioadă"},"now":{"es":"ahora","en":"now","fr":"maintenant","de":"jetzt","it":"adesso","nl":"nu","zh":"\u5f53\u524d","zht":"\u76ee\u524d", "bg":"сега", pl: "teraz", ro: "acum"},"best":{"es":"Costa m\u00e1s tranquila ahora","en":"Calmest coast right now","fr":"C\u00f4te la plus calme maintenant","de":"Ruhigste K\u00fcste jetzt","it":"Costa pi\u00f9 calma adesso","nl":"Rustigste kust nu","zh":"\u5f53\u524d\u6700\u5e73\u9759\u7684\u6d77\u5cb8","zht":"\u76ee\u524d\u6700\u5e73\u975c\u7684\u6d77\u5cb8", "bg":"Най-спокойният бряг сега", pl: "Najspokojniejsze wybrzeże w tej chwili", ro: "Cea mai calmă coastă acum"},"swellLong":{"es":"\u26a0\ufe0f Mar de fondo: la ola parece peque\u00f1a pero arrastra con mucha fuerza. Especial cuidado en piscinas naturales y rocas.","en":"\u26a0\ufe0f Long-period swell: waves look small but pull with great force. Take special care at natural pools and rocks.","fr":"\u26a0\ufe0f Houle longue : les vagues paraissent petites mais tirent tr\u00e8s fort. Prudence aux piscines naturelles et rochers.","de":"\u26a0\ufe0f Lange D\u00fcnung: Wellen wirken klein, ziehen aber sehr stark. Besondere Vorsicht an Naturbecken und Felsen.","it":"\u26a0\ufe0f Mare lungo: le onde sembrano piccole ma trascinano con forza. Attenzione a piscine naturali e scogli.","nl":"\u26a0\ufe0f Lange deining: golven lijken klein maar trekken hard. Extra voorzichtig bij natuurlijke baden en rotsen.","zh":"\u26a0\ufe0f \u957f\u5468\u671f\u6d8c\u6d6a\uff1a\u6d6a\u770b\u4f3c\u4e0d\u5927\uff0c\u4f46\u62c9\u529b\u6781\u5f3a\u3002\u5929\u7136\u6cf3\u6c60\u4e0e\u7901\u77f3\u5904\u5c24\u987b\u5c0f\u5fc3\u3002","zht":"\u26a0\ufe0f \u9577\u9031\u671f\u6e67\u6d6a\uff1a\u6d6a\u770b\u4f3c\u4e0d\u5927\uff0c\u4f46\u62c9\u529b\u6975\u5f37\u3002\u5929\u7136\u6cf3\u6c60\u8207\u7901\u77f3\u8655\u5c24\u9808\u5c0f\u5fc3\u3002", "bg":"⚠️ Мъртво вълнение: вълната изглежда малка, но влече много силно. Особено внимание в естествените басейни и по скалите.", pl: "⚠️ Martwa fala: fala wygląda na małą, ale ciągnie z ogromną siłą. Szczególna ostrożność w naturalnych basenach i na skałach.", ro: "⚠️ Hulă: valul pare mic, dar trage cu mare forță. Atenție deosebită la piscinele naturale și pe stânci."},"poolsWarn":{"es":"\ud83d\udd73\ufe0f Piscinas naturales: no recomendadas con este estado del mar.","en":"\ud83d\udd73\ufe0f Natural pools: not advisable with these sea conditions.","fr":"\ud83d\udd73\ufe0f Piscines naturelles : d\u00e9conseill\u00e9es avec cet \u00e9tat de la mer.","de":"\ud83d\udd73\ufe0f Naturbecken: bei diesem Seegang nicht ratsam.","it":"\ud83d\udd73\ufe0f Piscine naturali: sconsigliate con questo stato del mare.","nl":"\ud83d\udd73\ufe0f Natuurlijke baden: afgeraden bij deze zeegang.","zh":"\ud83d\udd73\ufe0f \u5929\u7136\u6cf3\u6c60\uff1a\u6b64\u6d77\u51b5\u4e0b\u4e0d\u5efa\u8bae\u524d\u5f80\u3002","zht":"\ud83d\udd73\ufe0f \u5929\u7136\u6cf3\u6c60\uff1a\u6b64\u6d77\u6cc1\u4e0b\u4e0d\u5efa\u8b70\u524d\u5f80\u3002", "bg":"🕳️ Естествени басейни: не се препоръчват при това състояние на морето.", pl: "🕳️ Naturalne baseny: niewskazane przy takim stanie morza.", ro: "🕳️ Piscine naturale: nerecomandate cu această stare a mării."},"disclaimer":{"es":"Previsi\u00f3n Open-Meteo, no es un aviso oficial. La bandera de la playa y el socorrista mandan siempre.","en":"Open-Meteo forecast, not an official warning. The beach flag and lifeguard always take precedence.","fr":"Pr\u00e9vision Open-Meteo, pas un avis officiel. Le drapeau et le sauveteur priment toujours.","de":"Open-Meteo-Vorhersage, keine amtliche Warnung. Strandflagge und Rettungsschwimmer gelten immer.","it":"Previsione Open-Meteo, non \u00e8 un avviso ufficiale. La bandiera e il bagnino hanno sempre la precedenza.","nl":"Open-Meteo-verwachting, geen offici\u00eble waarschuwing. Strandvlag en strandwacht gaan altijd voor.","zh":"Open-Meteo \u9884\u62a5\uff0c\u975e\u5b98\u65b9\u8b66\u62a5\u3002\u6d77\u6ee9\u65d7\u5e1c\u4e0e\u6551\u751f\u5458\u7684\u6307\u793a\u59cb\u7ec8\u4f18\u5148\u3002","zht":"Open-Meteo \u9810\u5831\uff0c\u975e\u5b98\u65b9\u8b66\u5831\u3002\u6d77\u7058\u65d7\u5e5f\u8207\u6551\u751f\u54e1\u7684\u6307\u793a\u59cb\u7d42\u512a\u5148\u3002", "bg":"Прогноза Open-Meteo, не е официално предупреждение. Флагът на плажа и спасителят винаги имат последната дума.", pl: "Prognoza Open-Meteo, to nie jest ostrzeżenie urzędowe. Zawsze decyduje flaga na plaży i ratownik.", ro: "Prognoză Open-Meteo, nu este o avertizare oficială. Steagul plajei și salvamarul au întotdeauna ultimul cuvânt."}};
+var MAR_T = {"title":{"es":"\ud83c\udf0a El mar hoy","en":"\ud83c\udf0a The sea today","fr":"\ud83c\udf0a La mer aujourd\u2019hui","de":"\ud83c\udf0a Das Meer heute","it":"\ud83c\udf0a Il mare oggi","nl":"\ud83c\udf0a De zee vandaag","zh":"\ud83c\udf0a \u4eca\u65e5\u6d77\u51b5","zht":"\ud83c\udf0a \u4eca\u65e5\u6d77\u6cc1", "bg":"🌊 Морето днес", pl: "🌊 Morze dzisiaj", ro: "🌊 Marea azi"},"sub":{"es":"Estado por costas \u00b7 toque una para ver el d\u00eda","en":"By coast \u00b7 tap one to see the day","fr":"Par c\u00f4te \u00b7 touchez pour voir la journ\u00e9e","de":"Nach K\u00fcsten \u00b7 tippen f\u00fcr den Tagesverlauf","it":"Per costa \u00b7 tocchi per vedere la giornata","nl":"Per kust \u00b7 tik voor het dagverloop","zh":"\u6309\u6d77\u5cb8\u5212\u5206 \u00b7 \u70b9\u51fb\u67e5\u770b\u5168\u5929","zht":"\u6309\u6d77\u5cb8\u5283\u5206 \u00b7 \u9ede\u64ca\u67e5\u770b\u5168\u5929", "bg":"Състояние по брегове · докоснете един, за да видите деня", pl: "Stan według wybrzeży · dotknięcie wybrzeża pokazuje cały dzień", ro: "Starea mării pe coaste · atingeți una pentru a vedea prognoza zilei"},"loading":{"es":"Consultando el estado del mar\u2026","en":"Checking sea conditions\u2026","fr":"Consultation de l\u2019\u00e9tat de la mer\u2026","de":"Seegang wird abgefragt\u2026","it":"Controllo dello stato del mare\u2026","nl":"Zeegang wordt opgehaald\u2026","zh":"\u6b63\u5728\u67e5\u8be2\u6d77\u51b5\u2026","zht":"\u6b63\u5728\u67e5\u8a62\u6d77\u6cc1\u2026", "bg":"Проверява се състоянието на морето…", pl: "Sprawdzam stan morza…", ro: "Se verifică starea mării…"},"sinDato":{"es":"El modelo no da lectura de ninguna costa ahora mismo. Vuelva a intentarlo m\u00e1s tarde.","en":"The model has no reading for any coast right now. Please try again later.","fr":"Le mod\u00e8le ne donne aucune lecture pour le moment. R\u00e9essayez plus tard.","de":"Das Modell liefert derzeit f\u00fcr keine K\u00fcste Werte. Bitte sp\u00e4ter erneut versuchen.","it":"Il modello non fornisce dati per nessuna costa in questo momento. Riprovi pi\u00f9 tardi.","nl":"Het model geeft nu voor geen enkele kust een waarde. Probeer het later opnieuw.","zh":"\u6a21\u578b\u76ee\u524d\u6ca1\u6709\u4efb\u4f55\u6d77\u5cb8\u7684\u8bfb\u6570\u3002\u8bf7\u7a0d\u540e\u518d\u8bd5\u3002","zht":"\u6a21\u578b\u76ee\u524d\u6c92\u6709\u4efb\u4f55\u6d77\u5cb8\u7684\u8b80\u6578\u3002\u8acb\u7a0d\u5f8c\u518d\u8a66\u3002", "bg":"Моделът не дава отчет за нито един бряг в момента. Опитайте пак по-късно.", pl: "Model nie podaje w tej chwili odczytu dla żadnego wybrzeża. Proszę spróbować później.", ro: "Modelul nu oferă acum date pentru nicio coastă. Încercați din nou mai târziu."},"error":{"es": "No se ha podido consultar la previsión por costas. Vuelva a intentarlo más tarde.", "en": "The forecast by coast could not be loaded. Please try again later.", "fr": "Impossible de consulter la prévision par côte. Réessayez plus tard.", "de": "Die Vorhersage nach Küsten konnte nicht abgerufen werden. Bitte später erneut versuchen.", "it": "Non è stato possibile consultare la previsione per costa. Riprovi più tardi.", "nl": "De verwachting per kust kon niet worden opgehaald. Probeer het later opnieuw.", "zh": "无法获取各海岸的海况预报。请稍后再试。", "zht": "無法取得各海岸的海況預報。請稍後再試。", "bg": "Прогнозата по брегове не можа да бъде заредена. Опитайте пак по-късно.", "pl": "Nie udało się pobrać prognozy dla wybrzeży. Proszę spróbować później.", "ro": "Prognoza pe coaste nu a putut fi consultată. Încercați din nou mai târziu."},"wave":{"es":"ola","en":"wave","fr":"vague","de":"Welle","it":"onda","nl":"golf","zh":"\u6d6a\u9ad8","zht":"\u6d6a\u9ad8", "bg":"вълна", pl: "fala", ro: "val"},"period":{"es":"periodo","en":"period","fr":"p\u00e9riode","de":"Periode","it":"periodo","nl":"periode","zh":"\u5468\u671f","zht":"\u9031\u671f", "bg":"период", pl: "okres", ro: "perioadă"},"datos":{"es": "Datos del mar: {h}", "en": "Sea data: {h}", "fr": "Données sur la mer : {h}", "de": "Seegangsdaten: {h}", "it": "Dati sul mare: {h}", "nl": "Gegevens over de zee: {h}", "zh": "海况数据：{h}", "zht": "海況資料：{h}", "bg": "Данни за морето: {h}", "pl": "Dane o morzu: {h}", "ro": "Date despre mare: {h}"},"best":{"es":"Costa m\u00e1s tranquila ahora","en":"Calmest coast right now","fr":"C\u00f4te la plus calme maintenant","de":"Ruhigste K\u00fcste jetzt","it":"Costa pi\u00f9 calma adesso","nl":"Rustigste kust nu","zh":"\u5f53\u524d\u6700\u5e73\u9759\u7684\u6d77\u5cb8","zht":"\u76ee\u524d\u6700\u5e73\u975c\u7684\u6d77\u5cb8", "bg":"Най-спокойният бряг сега", pl: "Najspokojniejsze wybrzeże w tej chwili", ro: "Cea mai calmă coastă acum"},"swellLong":{"es":"\u26a0\ufe0f Mar de fondo: la ola parece peque\u00f1a pero arrastra con mucha fuerza. Especial cuidado en piscinas naturales y rocas.","en":"\u26a0\ufe0f Long-period swell: waves look small but pull with great force. Take special care at natural pools and rocks.","fr":"\u26a0\ufe0f Houle longue : les vagues paraissent petites mais tirent tr\u00e8s fort. Prudence aux piscines naturelles et rochers.","de":"\u26a0\ufe0f Lange D\u00fcnung: Wellen wirken klein, ziehen aber sehr stark. Besondere Vorsicht an Naturbecken und Felsen.","it":"\u26a0\ufe0f Mare lungo: le onde sembrano piccole ma trascinano con forza. Attenzione a piscine naturali e scogli.","nl":"\u26a0\ufe0f Lange deining: golven lijken klein maar trekken hard. Extra voorzichtig bij natuurlijke baden en rotsen.","zh":"\u26a0\ufe0f \u957f\u5468\u671f\u6d8c\u6d6a\uff1a\u6d6a\u770b\u4f3c\u4e0d\u5927\uff0c\u4f46\u62c9\u529b\u6781\u5f3a\u3002\u5929\u7136\u6cf3\u6c60\u4e0e\u7901\u77f3\u5904\u5c24\u987b\u5c0f\u5fc3\u3002","zht":"\u26a0\ufe0f \u9577\u9031\u671f\u6e67\u6d6a\uff1a\u6d6a\u770b\u4f3c\u4e0d\u5927\uff0c\u4f46\u62c9\u529b\u6975\u5f37\u3002\u5929\u7136\u6cf3\u6c60\u8207\u7901\u77f3\u8655\u5c24\u9808\u5c0f\u5fc3\u3002", "bg":"⚠️ Мъртво вълнение: вълната изглежда малка, но влече много силно. Особено внимание в естествените басейни и по скалите.", pl: "⚠️ Martwa fala: fala wygląda na małą, ale ciągnie z ogromną siłą. Szczególna ostrożność w naturalnych basenach i na skałach.", ro: "⚠️ Hulă: valul pare mic, dar trage cu mare forță. Atenție deosebită la piscinele naturale și pe stânci."},"poolsWarn":{"es":"\ud83d\udd73\ufe0f Piscinas naturales: no recomendadas con este estado del mar.","en":"\ud83d\udd73\ufe0f Natural pools: not advisable with these sea conditions.","fr":"\ud83d\udd73\ufe0f Piscines naturelles : d\u00e9conseill\u00e9es avec cet \u00e9tat de la mer.","de":"\ud83d\udd73\ufe0f Naturbecken: bei diesem Seegang nicht ratsam.","it":"\ud83d\udd73\ufe0f Piscine naturali: sconsigliate con questo stato del mare.","nl":"\ud83d\udd73\ufe0f Natuurlijke baden: afgeraden bij deze zeegang.","zh":"\ud83d\udd73\ufe0f \u5929\u7136\u6cf3\u6c60\uff1a\u6b64\u6d77\u51b5\u4e0b\u4e0d\u5efa\u8bae\u524d\u5f80\u3002","zht":"\ud83d\udd73\ufe0f \u5929\u7136\u6cf3\u6c60\uff1a\u6b64\u6d77\u6cc1\u4e0b\u4e0d\u5efa\u8b70\u524d\u5f80\u3002", "bg":"🕳️ Естествени басейни: не се препоръчват при това състояние на морето.", pl: "🕳️ Naturalne baseny: niewskazane przy takim stanie morza.", ro: "🕳️ Piscine naturale: nerecomandate cu această stare a mării."}};
 
 // Indice de energia del oleaje: proporcional a H^2 x T.
 function marEnergia(h, per) {
@@ -33316,12 +33340,31 @@ function marTx(key) {
 function marCacheRead() {
   try {
     var raw = JSON.parse(localStorage.getItem(MAR_CACHE_KEY));
-    if (raw && raw.ts && (Date.now() - raw.ts) < MAR_CACHE_TTL) return raw.d;
+    if (raw && raw.ts && (Date.now() - raw.ts) < MAR_CACHE_TTL) { marAlVencer(raw.ts); return raw.d; }
   } catch (e) {}
   return null;
 }
+/* Con el panel abierto, lo pintado se quedaba «ahora» para siempre: a la media hora se pide otra vez (nota 153).
+   Cerrado, nada: al abrirlo, lo caducado ya no se lee. */
+var marReloj = null;
+function marAlVencer(ts) {
+  clearTimeout(marReloj);
+  marReloj = setTimeout(function () {
+    var p = document.getElementById('mar-panel');
+    if (p && p.style.display === 'block') marFetch(false, false);
+  }, Math.max(0, ts + MAR_CACHE_TTL - Date.now()));
+}
 function marCacheWrite(d) {
+  marAlVencer(Date.now());
   try { localStorage.setItem(MAR_CACHE_KEY, JSON.stringify({ ts: Date.now(), d: d })); } catch (e) {}
+}
+
+/* De cuando es un dato de Open-Meteo, en ISO, o null. «current.time» viene en la hora que se pide (la de Canarias), sin
+   zona y de cuarto en cuarto de hora («2026-12-24T20:15»); utc_offset_seconds dice cuanto va por delante de UTC. */
+function marHora(res) {
+  var t = String((res && res.current && res.current.time) || '');
+  if (!/^\d{4}-\d\d-\d\dT\d\d:\d\d$/.test(t)) return null;
+  return new Date(Date.parse(t + ':00Z') - (res.utc_offset_seconds || 0) * 1000).toISOString();
 }
 
 // Une los datos de una costa: valores actuales + curva del dia
@@ -33341,6 +33384,7 @@ function marParse(res, i) {
   }
   return {
     costa:  MAR_COSTAS[i],
+    hora:   marHora(res),
     waveH:  cur.wave_height,
     waveP:  cur.wave_period,
     swellH: cur.swell_wave_height,
@@ -33562,6 +33606,15 @@ function marRender() {
     return;
   }
 
+  /* De cuando son: lo guardado vale media hora, y las playas de arriba van
+     con su propia consulta y su propia hora (nota 153). */
+  if (marData[0].hora && window.TGO_AVISOS) {
+    var dt = document.createElement('div');
+    dt.className = 'mar-datos';
+    dt.textContent = marTx('datos').split('{h}').join(window.TGO_AVISOS.momento(marData[0].hora));
+    box.appendChild(dt);
+  }
+
   // Costa mas tranquila: lo primero que necesita saber un turista. Una
   // costa con aviso costero de AEMET para hoy no lo es, diga lo que diga
   // el modelo; si lo tienen todas, no se nombra ninguna.
@@ -33582,11 +33635,6 @@ function marRender() {
   marData.forEach(function (d) { box.appendChild(marRow(d)); });
 
   marUpdateBtn();
-
-  var dis = document.createElement('div');
-  dis.className = 'mar-disclaimer';
-  dis.textContent = marTx('disclaimer');
-  box.appendChild(dis);
 }
 
 
@@ -33669,6 +33717,7 @@ window.TGO_MAR = {
   estado:     marEstado,
   niveles:    MAR_NIVELES,
   costas:     MAR_COSTAS,
+  hora:       marHora,
   /* para el bloque de avisos de AEMET, que vive fuera de este: cuando
      cambian los costeros de hoy, las costas se vuelven a pintar con ellos */
   repintar:   function () { if (marData) marRender(); }
@@ -39359,7 +39408,9 @@ async function fetchPlayasHoy(ids){
         swellH: cm.swell_wave_height, swellP: cm.swell_wave_period
       });
     }
-    return out.length ? out : null;
+    // de cuando son, segun Open-Meteo: si el mar y el viento no coinciden, lo mas viejo
+    const hora = [aM[0], aV[0]].map(window.TGO_MAR.hora).filter(Boolean).sort()[0] || new Date().toISOString();
+    return out.length ? { ts: Date.now(), hora: hora, data: out } : null;
   }catch(e){
     clearTimeout(timer);
     return null;
@@ -39372,18 +39423,46 @@ async function fetchPlayasHoy(ids){
    vuelva en cuanto haya red y no se quede apagado media hora. */
 var BANO_CACHE_KEY='tgo_bano_cache_v2';
 var BANO_CACHE_TTL=30*60*1000;
-async function fetchPlayasHoyCached(ids){
-  try{
-    var c=JSON.parse(localStorage.getItem(BANO_CACHE_KEY));
-    if(c && c.data && Date.now()-c.ts < BANO_CACHE_TTL) return c.data;
-  }catch(e){}
-  var data=await fetchPlayasHoy(ids);
-  if(data){ try{ localStorage.setItem(BANO_CACHE_KEY, JSON.stringify({ts:Date.now(), data:data})); }catch(e){} }
-  return data;
+var BANO_PASO=15*60*1000;        // Open-Meteo da un dato nuevo cada cuarto de hora
+var banoEnVuelo=null;
+/* Devuelve {ts, hora, data}: cuando se pidio, de cuando es el dato y las playas. «nueva» es el boton ↻ (nota 153): pide
+   otra vez solo si ya hay un dato mas nuevo que pedir, que cada playa cuenta como una consulta y Open-Meteo corta a las
+   600 por minuto; y si no contesta, sigue valiendo lo guardado, con su hora, hasta su media hora. */
+async function fetchPlayasHoyCached(ids, nueva){
+  const leer = function(){
+    try{
+      const c=JSON.parse(localStorage.getItem(BANO_CACHE_KEY));
+      if(c && c.data && Date.now()-c.ts < BANO_CACHE_TTL) return { ts:c.ts, hora:c.hora || new Date(c.ts).toISOString(), data:c.data };
+    }catch(e){}
+    return null;
+  };
+  const c=leer();
+  if(c && !(nueva && Date.now()-Date.parse(c.hora) >= BANO_PASO)) return c;
+  if(!banoEnVuelo) banoEnVuelo=fetchPlayasHoy(ids).finally(function(){ banoEnVuelo=null; });
+  const r=await banoEnVuelo;
+  if(!r) return leer();
+  try{ localStorage.setItem(BANO_CACHE_KEY, JSON.stringify(r)); }catch(e){}
+  return r;
+}
+
+/* Una recomendacion caduca con su dato (nota 153). Lo pintado se quedaba en el panel cerrado: al abrirlo cinco horas
+   despues salian las playas de entonces, «de ahora», hasta que contestaba la red (9 s si se queda colgada). A la media
+   hora se quita; y si el panel esta abierto, se pide otra vez. */
+var banoVence=0, banoReloj=null;
+function banoCaducar(){
+  if(!banoVence || Date.now() < banoVence) return;
+  banoVence=0;
+  const holder=document.getElementById('bano-hoy-holder');
+  if(holder){ holder.innerHTML=''; holder.style.display='none'; }
+}
+function banoAlVencer(){
+  banoCaducar();
+  const p=document.getElementById('mar-panel');
+  if(p && p.style.display==='block') renderBanoHoy();
 }
 
 // La cifra y su unidad, con conUnidad: «0,6 m» en es/fr/de/it/nl/pl, «0.6 m» en en, «0,6 м» en bg, «0.6米» en zh
-async function renderBanoHoy(){
+async function renderBanoHoy(nueva){
   const holder=document.getElementById('bano-hoy-holder');
   if(!holder) return;
   const apagar = function(){ holder.innerHTML=''; holder.style.display='none'; };
@@ -39404,13 +39483,18 @@ async function renderBanoHoy(){
              deducida:o.deducida, lifeguard:pl.lifeguard };
   }).filter(Boolean);
 
-  const datos = await fetchPlayasHoyCached(ids);
-  if(!datos){ apagar(); return; }   // sin dato real no se inventa nada
+  banoCaducar();
+  const r = await fetchPlayasHoyCached(ids, nueva===true);
+  if(!r){ banoVence=0; apagar(); return; }   // sin dato real no se inventa nada
+  const datos = r.data;
+  banoVence = r.ts + BANO_CACHE_TTL;
+  clearTimeout(banoReloj);
+  banoReloj = setTimeout(banoAlVencer, Math.max(0, banoVence-Date.now()));
 
   var tr = (typeof LANGS !== 'undefined' && LANGS[currentLang]) ? LANGS[currentLang] : LANGS.es;
   var lang = currentLang || 'es';
   var title  = tr.banoHoyTitle   || 'Banate hoy aqui:';
-  var subTxt = tr.banoHoySub     || 'Viento y mar de ahora';
+  var subTxt = (tr.banoHoySub    || 'Datos de viento y mar: {h}').split('{h}').join(window.TGO_AVISOS ? window.TGO_AVISOS.momento(r.hora) : '');
   var nadaTxt= tr.banoHoyNinguna || 'Hoy no hay ninguna playa que recomendar.';
   var sinSocTxt = tr.banoHoySinSocorrista || 'Sin socorrista';
 
@@ -39507,7 +39591,10 @@ function goToPlace(id){
 
 (function(){
   var marBtn=document.getElementById('mar-btn');
-  if(marBtn){ marBtn.addEventListener('click', function(){ setTimeout(renderBanoHoy, 300); }); }
+  if(marBtn){ marBtn.addEventListener('click', function(){ banoCaducar(); setTimeout(renderBanoHoy, 300); }); }
+  // ↻ refrescaba solo las costas: las playas se quedaban con su hora de antes
+  var marRef=document.getElementById('mar-refresh');
+  if(marRef){ marRef.addEventListener('click', function(){ renderBanoHoy(true); }); }
 })();
 setTimeout(renderBanoHoy, 1200);
 </script>

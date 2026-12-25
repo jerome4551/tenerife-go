@@ -10,7 +10,7 @@
     "flag": "🇪🇸",
     "code": "ES",
     "banoHoyTitle": "Báñese hoy aquí:",
-    "banoHoySub": "Viento y mar de ahora · se descartan las costas movidas",
+    "banoHoySub": "Datos de viento y mar: {h} · se descartan las costas movidas",
     "banoHoyNinguna": "Hoy no hay ninguna playa que recomendar: el mar está movido en todas las costas.",
     "banoHoySinSocorrista": "Sin socorrista",
     "parkingTitle": "Parking y aforo",
@@ -195,7 +195,7 @@
     "flag": "🇷🇴",
     "code": "RO",
     "banoHoyTitle": "Faceți baie azi aici:",
-    "banoHoySub": "Vântul și marea de acum · coastele cu mare agitată sunt excluse",
+    "banoHoySub": "Date despre vânt și mare: {h} · coastele cu mare agitată sunt excluse",
     "banoHoyNinguna": "Azi nu putem recomanda nicio plajă: marea este agitată pe toate coastele.",
     "banoHoySinSocorrista": "Fără salvamar",
     "parkingTitle": "Parcare și grad de ocupare",
@@ -3246,6 +3246,13 @@
   },
   {
    "tabla": "(anonima)",
+   "clave": "marAdvertencia",
+   "forma": "texto",
+   "es": "Previsión Open-Meteo, no es un aviso oficial. La bandera de la playa y el socorrista mandan siempre.",
+   "ro": "Prognoză Open-Meteo, nu este o avertizare oficială. Steagul plajei și salvamarul au întotdeauna ultimul cuvânt."
+  },
+  {
+   "tabla": "(anonima)",
    "clave": "shopTresMeses",
    "forma": "texto",
    "es": "primeros 3 meses gratis",
@@ -4361,8 +4368,8 @@
    "tabla": "MAR_T",
    "clave": "error",
    "forma": "texto",
-   "es": "Sin conexión. No se puede mostrar el estado del mar.",
-   "ro": "Fără conexiune. Starea mării nu poate fi afișată."
+   "es": "No se ha podido consultar la previsión por costas. Vuelva a intentarlo más tarde.",
+   "ro": "Prognoza pe coaste nu a putut fi consultată. Încercați din nou mai târziu."
   },
   {
    "tabla": "MAR_T",
@@ -4380,10 +4387,10 @@
   },
   {
    "tabla": "MAR_T",
-   "clave": "now",
+   "clave": "datos",
    "forma": "texto",
-   "es": "ahora",
-   "ro": "acum"
+   "es": "Datos del mar: {h}",
+   "ro": "Date despre mare: {h}"
   },
   {
    "tabla": "MAR_T",
@@ -4405,13 +4412,6 @@
    "forma": "texto",
    "es": "🕳️ Piscinas naturales: no recomendadas con este estado del mar.",
    "ro": "🕳️ Piscine naturale: nerecomandate cu această stare a mării."
-  },
-  {
-   "tabla": "MAR_T",
-   "clave": "disclaimer",
-   "forma": "texto",
-   "es": "Previsión Open-Meteo, no es un aviso oficial. La bandera de la playa y el socorrista mandan siempre.",
-   "ro": "Prognoză Open-Meteo, nu este o avertizare oficială. Steagul plajei și salvamarul au întotdeauna ultimul cuvânt."
   },
   {
    "tabla": "PUSH_TX",
