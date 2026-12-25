@@ -40,8 +40,10 @@ Y despues lo comprueba, como una nota antes de entregarse:
 
 Con menos de LABORABLES_MIN laborables que no sean festivos en lo cargado, no los rehace todavia (24 de diciembre de 2026):
 la semana de Navidad de 2026 solo traia uno (el 24), y el recorrido que salia era el de los domingos (la 381 perdia
-cinco paradas de La Longuera por las que pasa cada dia de diario). Lo dice en su informe y los rehace en la vuelta en que
-TITSA cargue una semana entera.
+cinco paradas de La Longuera por las que pasa cada dia de diario). Y tampoco si los laborables no son mas de la mitad de los
+dias cargados (25 de diciembre de 2026: del 25 al 3 de enero, cuatro de diez, y la 381 salia con paradas a 773 m de su
+trazado; una semana corriente trae cinco de siete). Lo dice en su informe y los rehace en la vuelta en que TITSA cargue una
+semana corriente.
 
 Y con todo eso en orden, pone al dia las cifras de la red que dice la documentacion (las marquesinas, las paradas de
 los recorridos, los puntos del trazado...: node tools/cifras_red.js --escribir, en README.md y AUDITORIA-FINAL.md), que
@@ -64,7 +66,7 @@ siguiente. Hasta entonces, para esas lineas, la app de las tiendas no usa lo del
 no es la de su recorrido, nota 128) y sigue con lo de dentro. En la web llegan al momento.
 
 Nada se inventa: todo sale del GTFS de TITSA, con las herramientas de las notas 127 y 128."""
-import io, json, os, re, subprocess, sys, tempfile
+import datetime as dt, io, json, os, re, subprocess, sys, tempfile
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
 RAIZ = os.path.dirname(AQUI)
@@ -123,6 +125,23 @@ def motivos_de(estado):
     for lid, sentido, todas in estado.get('no_pasa_entero') or []:
         out.append('la %s, en el sentido %s, %s por todas sus paradas' % (lid.replace('bus-', ''), sentido, 'ya no pasa' if todas else 'vuelve a pasar'))
     return out
+
+
+def pocos_laborables(estado):
+    """Por que con lo que TITSA tiene cargado no se rehacen todavia los recorridos, o '' si se puede: tienen que ser
+    LABORABLES_MIN laborables que no sean festivos, y mas de la mitad de los dias. Con menos, el recorrido que sale (el de
+    la mayoria de los viajes de cada linea) es el de los domingos y los festivos."""
+    lab = estado.get('laborables')
+    if not isinstance(lab, int):
+        return ''
+    cuantos = '1 laborable que no es festivo' if lab == 1 else '%d laborables que no son festivos' % lab
+    if lab < LABORABLES_MIN:
+        return 'solo trae %s, y hacen falta %d' % (cuantos, LABORABLES_MIN)
+    try:
+        dias = (dt.date.fromisoformat(estado['hasta']) - dt.date.fromisoformat(estado['desde'])).days + 1
+    except (KeyError, TypeError, ValueError):
+        return ''
+    return 'solo trae %s en %d días, y tienen que ser más de la mitad' % (cuantos, dias) if 2 * lab <= dias else ''
 
 
 def comandos_de_verdad(zipf, tmp):
@@ -237,18 +256,17 @@ def ejecutar(av, comandos=None):
     # recorrido que sale es el de los domingos: la 381 perdia cinco paradas de La Longuera por las que pasa cada dia de
     # diario. No se rehacen hasta que TITSA cargue una semana de verdad; esos dias, por donde no pasa cada linea lo dice el
     # horario (no_pasa)
-    lab = estado.get('laborables')
-    if isinstance(lab, int) and lab < LABORABLES_MIN:
-        cuantos = '1 laborable que no es festivo' if lab == 1 else '%d laborables que no son festivos' % lab
-        print('no se rehacen los recorridos: lo cargado (del %s al %s) solo trae %s, y hacen falta %d: '
-              'saldrian los de los domingos. Se mira en la vuelta en que TITSA cargue una semana entera. Pendiente: %s'
-              % (estado.get('desde'), estado.get('hasta'), cuantos, LABORABLES_MIN, '; '.join(motivos)))
+    pocos = pocos_laborables(estado)
+    if pocos:
+        print('no se rehacen los recorridos: lo cargado (del %s al %s) %s: '
+              'saldrian los de los domingos. Se mira en la vuelta en que TITSA cargue una semana corriente. Pendiente: %s'
+              % (estado.get('desde'), estado.get('hasta'), pocos, '; '.join(motivos)))
         md = (lee(informe_f) or '').rstrip('\n')
         md += '\n\n## Los recorridos no se rehacen todavía\n\nLo que habría que rehacer:\n\n' + ''.join('- %s.\n' % m for m in motivos)
-        md += ('\nLo que TITSA tiene cargado (del %s al %s) solo trae %s, y hacen falta %d: saldrían '
+        md += ('\nLo que TITSA tiene cargado (del %s al %s) %s: saldrían '
                'los recorridos de los domingos y los festivos. El robot los rehace solo en la vuelta en que TITSA cargue una '
-               'semana entera; no hay que hacer nada. Los horarios de esta vuelta sí se ponen al día.\n'
-               % (estado.get('desde'), estado.get('hasta'), cuantos, LABORABLES_MIN))
+               'semana corriente; no hay que hacer nada. Los horarios de esta vuelta sí se ponen al día.\n'
+               % (estado.get('desde'), estado.get('hasta'), pocos))
         escribe(informe_f, md)
         return 0
     print('hay que rehacer los recorridos: ' + '; '.join(motivos))
@@ -420,6 +438,10 @@ def probar():
             ('con dos laborables cargados (la semana de Navidad) no se rehace', {'nivel': 'aviso', 'escrito': True, 'laborables': 2, 'faltan': {'bus-901': {'1': ['66']}}}, comandos(), 'luego'),
             ('con uno solo', {'nivel': 'aviso', 'escrito': True, 'laborables': 1, 'faltan': {'bus-901': {'1': ['66']}}}, comandos(), 'luego'),
             ('con tres, una parada nueva: rehace y sube', {'nivel': 'aviso', 'escrito': True, 'laborables': 3, 'faltan': {'bus-901': {'1': ['66']}}}, comandos(), 'bien'),
+            ('con cuatro laborables de diez días (del 25-12 al 3-1) no se rehace', {'nivel': 'aviso', 'escrito': True, 'laborables': 4, 'desde': '2026-12-25', 'hasta': '2027-01-03',
+                                                                                  'faltan': {'bus-901': {'1': ['66']}}}, comandos(), 'luego'),
+            ('con cuatro de siete (una semana con un festivo), una parada nueva: rehace y sube', {'nivel': 'aviso', 'escrito': True, 'laborables': 4, 'desde': '2027-01-04', 'hasta': '2027-01-10',
+                                                                                                  'faltan': {'bus-901': {'1': ['66']}}}, comandos(), 'bien'),
             ('sin el paso de los datos de la app', {'nivel': 'aviso', 'escrito': True, 'faltan': {'bus-901': {'1': ['66']}}},
              lambda z, tmp: {k: v for k, v in comandos()(z, tmp).items() if k != 'datos'}, 'mal'),
             ('sin el paso de las cifras', {'nivel': 'aviso', 'escrito': True, 'faltan': {'bus-901': {'1': ['66']}}},
@@ -445,7 +467,8 @@ def probar():
                        caso + ': los dos ficheros, la documentación, el informe y el nivel, como estaban')
                 elif espera == 'luego':
                     ok(rc == 0 and t == red0 and h == hor0 and dc == doc0 and '- lo de esta vuelta\n\n## Los recorridos no se rehacen todavía' in md
-                       and 'solo trae %s, y hacen falta 3' % ('1 laborable que no es festivo' if estado['laborables'] == 1 else '2 laborables que no son festivos') in md and 'pasa por 1 parada que no está' in md
+                       and {1: 'solo trae 1 laborable que no es festivo, y hacen falta 3', 2: 'solo trae 2 laborables que no son festivos, y hacen falta 3',
+                            4: '(del 2026-12-25 al 2027-01-03) solo trae 4 laborables que no son festivos en 10 días, y tienen que ser más de la mitad'}[estado['laborables']] in md and 'pasa por 1 parada que no está' in md
                        and n == estado['nivel'] and ls == '',
                        caso + ': los ficheros y el nivel, como estaban, y el informe dice por qué y cuándo')
                 elif espera == 'bien':

@@ -872,13 +872,25 @@ def no_pasa_del_respaldo(l):
     return out
 
 
-def comparar_no_pasa(marcas, frecuentes):
+def sin_ningun_dia(sv, desde, hasta):
+    """Las lineas que no salen ningun dia del horario completo (sv: su «sin_viajes»): {id, ...}. De ellas el GTFS no dice por
+    donde pasan, dice que esos dias no hay ninguna: su recorrido y su noPasa de datos/titsa.js se quedan como estan
+    (tools/gtfs_recorridos.py ya los deja), y la app no las ofrece por «sin_viajes». 25 de diciembre de 2026: la 546, sin
+    ninguna del 25 de diciembre al 3 de enero y otra vez desde el 4. El robot leia que «ya no pasa» por ninguna de sus
+    paradas, le quitaba todas, verificar_red.js lo veia (sus tiempos, en paradas por las que no pasa) y no se rehacia
+    ningun recorrido, tampoco los de la 012, la 271 y la 380."""
+    n = (hasta - desde).days + 1
+    return {lid for lid, dias in sv.items() if len(dias) == n}
+
+
+def comparar_no_pasa(marcas, frecuentes, pausa=()):
     """Lo que dice el GTFS distinto del respaldo de datos/titsa.js: [(linea, sentido, solo del GTFS, solo del respaldo,
-    el GTFS no la deja en ninguna parada de ese sentido, el respaldo tampoco)], con los indices de menor a mayor."""
+    el GTFS no la deja en ninguna parada de ese sentido, el respaldo tampoco)], con los indices de menor a mayor. Las de
+    pausa (sin_ningun_dia), no."""
     out = []
     for l in frecuentes:
         n = len(l['paradas'])
-        if not n:
+        if not n or l['id'] in pausa:
             continue
         circular = n >= 4 and l['paradas'][0] == l['paradas'][-1]
         resp = no_pasa_del_respaldo(l)
@@ -904,10 +916,13 @@ def texto_no_pasa(m, rec):
     return COMENTARIO_NO_PASA + '    noPasa:[\n' + ''.join(filas) + '    ],\n' if filas else ''
 
 
-def escribir_no_pasa(s, marcas, frecuentes):
+def escribir_no_pasa(s, marcas, frecuentes, pausa=()):
     """El texto de datos/titsa.js (s) con el noPasa de cada linea de frecuencia segun marcas (las del GTFS): lo pone,
-    lo cambia o lo quita, despues de su linea de «terminales» (o de «paradas», si no tiene). Lo demas, tal cual."""
+    lo cambia o lo quita, despues de su linea de «terminales» (o de «paradas», si no tiene). Lo demas, tal cual, y las de
+    pausa (sin_ningun_dia), tambien."""
     for l in frecuentes:
+        if l['id'] in pausa:
+            continue
         i = s.find('id:"%s",' % l['id'])
         if i < 0:
             abortar('no encuentro la linea %s en datos/titsa.js' % l['id'])
@@ -1111,9 +1126,10 @@ def calcular(datos, memoria=None):
     # 24-12-2026: las que el GTFS no trae en ninguna fecha (la 475): la app no las ofrece tampoco despues de estas fechas
     del_gtfs = lineas_del_gtfs(g, desde, hasta)
     salida['sin_ruta'] = sorted(lid for lid, _ in del_gtfs[1]) if por_lineas else []
+    pausa = sin_ningun_dia(salida['sin_viajes'], desde, hasta)
     texto = json.dumps(salida, ensure_ascii=False, separators=(',', ':'), sort_keys=True) + '\n'
     return {'salida': salida, 'texto': texto, 'g': g, 'informe': informe, 'hc': hc, 'festivos': fest,
-            'no_pasa_conteo': conteo, 'no_pasa_distinto': comparar_no_pasa(marcas, g['frecuentes']), 'faltan': faltan,
+            'no_pasa_conteo': conteo, 'no_pasa_distinto': comparar_no_pasa(marcas, g['frecuentes'], pausa), 'faltan': faltan, 'sin_ningun_dia': pausa,
             'lineas_del_gtfs': del_gtfs, 'fuera_de_servicio': fuera_de_servicio(g, desde, hasta),
             'sin_ficha': {l['id']: len(spd[l['id']]) for l in sin_ficha if l['id'] in spd}, 'festivos_hasta': ofic_hasta}
 
@@ -1581,7 +1597,7 @@ def ejecutar(a, bajar_fn=bajar_gtfs, hoy=None, salida_ruta=SALIDA, pedir=None):
             # nota 127: solo el noPasa de datos/titsa.js, con lo que dice este GTFS
             ruta = os.path.join(RAIZ, 'datos', 'titsa.js')
             antes = io.open(ruta, encoding='utf-8').read()
-            despues = escribir_no_pasa(antes, r['salida']['no_pasa'], r['g']['frecuentes'])
+            despues = escribir_no_pasa(antes, r['salida']['no_pasa'], r['g']['frecuentes'], r['sin_ningun_dia'])
             m = r['salida']['no_pasa']
             print('noPasa del GTFS %s (horario completo del %s al %s): %d lineas, %d sentidos, %d tramos; datos/titsa.js %s'
                   % (r['salida']['fuente']['sha256'][:16], r['salida']['desde'], r['salida']['hasta'], len(m),
@@ -2217,6 +2233,9 @@ def probar_comparar(ok, lin, s2, de_verdad):
     rr2 = dict(rr, no_pasa_distinto=comparar_no_pasa({'bus-T': {}}, [lin([(1, 0, 4)])]),
                no_pasa_conteo={'bus-T': {'1': (14, {}), '-1': (20, {})}})
     av2 = avisos_no_pasa(rr2)
+    ok(comparar_no_pasa({'bus-T': {'1': [[0, 4]], '-1': [[0, 4]]}}, [lin([(1, 0, 4)])], {'bus-T'}) == []
+       and len(comparar_no_pasa({'bus-T': {'1': [[0, 4]], '-1': [[0, 4]]}}, [lin([(1, 0, 4)])], {'bus-U'})) == 1,
+       'una línea sin ningún viaje en esas fechas (en pausa): nada que comparar; si la que está en pausa es otra, sí')
     ok(len(av2) == 1 and 'vuelve a pasar' in av2[0] and 'la ofrece en ese sentido' in av2[0] and 'con 14 viajes-día' in av2[0], 'aviso: vuelve a pasar')
     ok(juzgar(s2, None, dt.date(2099, 1, 5), extra=av)[0] == 'aviso', 'con esos avisos, el nivel es aviso')
     inr = informe_no_pasa(rr)
@@ -2235,6 +2254,10 @@ def probar_comparar(ok, lin, s2, de_verdad):
     j2 = escribir_no_pasa(j1, {'bus-T': {'1': [[3, 4]]}}, lt)
     ok('desde:3, hasta:4, claves:["d","e"]' in j2 and j2.count('sentido:') == 1, 'con otros tramos: los cambia')
     ok(escribir_no_pasa(j2, {}, lt) == js, 'sin tramos: lo quita, y queda como estaba')
+    entera = {'bus-T': {'1': [[0, 4]], '-1': [[0, 4]]}, 'bus-U': {'-1': [[0, 1]]}}
+    jp = escribir_no_pasa(j2, entera, lt, {'bus-T'})
+    ok(jp[:jp.index('bus-U')] == j2[:j2.index('bus-U')] and 'desde:1, hasta:0, claves:["b","a"]' in jp[jp.index('bus-U'):]
+       and escribir_no_pasa(j2, entera, lt) != jp, 'la que está en pausa se queda con el noPasa que tenía; la otra, con lo que dice el GTFS')
     try:
         escribir_no_pasa(js.replace('    via:', '    noPasa:[ { sentido:1 } ],\n    via:'), {}, lt)
         ok(False, 'escribir_no_pasa: un noPasa con otra forma, ABORTADO')
@@ -2287,6 +2310,10 @@ def probar_132(ok, de_verdad):
     ok('bus-103' not in sv, 'la 103, todos los días: no va')
     ok('bus-348' not in sv, 'la 348, de pocas salidas, no va: su horario ya dice qué días sale')
     ok(sv.get('bus-546') == [fecha(k) for k in range(14)], 'la 546, con su ruta en el GTFS y ningún viaje: los 14 días')
+    ok(r['sin_ningun_dia'] == {'bus-546'} and 'bus-105' not in r['sin_ningun_dia'] and not any(x[0]['id'] == 'bus-546' for x in r['no_pasa_distinto'])
+       and any(x[0]['id'] == 'bus-105' for x in r['no_pasa_distinto']) and not any('La 546,' in x for x in avisos_no_pasa(r)),
+       'la 546, en pausa: ni «ya no pasa» por ninguna de sus paradas ni nada que rehacer; la 105, que solo descansa el fin de semana, se compara como siempre')
+    ok(sin_ningun_dia({'a': ['x'] * 13, 'b': ['x'] * 14}, inicio, inicio + dt.timedelta(days=13)) == {'b'}, 'sin_ningun_dia: con un solo día de servicio ya no lo está')
     sin_ruta = [l['id'] for l in lineas if es_frecuencia(l['frecuencia']) and num_linea(l['numero']) not in ('105', '103', '546')]
     ok(sin_ruta and not any(x in sv for x in sin_ruta), 'las de frecuencia sin ruta en el GTFS (%d) no van: de ellas no se sabe' % len(sin_ruta))
     ok(json.loads(r['texto'])['sin_viajes'] == sv and '"sin_viajes":{' in r['texto'], 'y en el texto del fichero, «sin_viajes» como lo calcula')

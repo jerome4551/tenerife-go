@@ -405,11 +405,12 @@ paradas distintas entre todas); si no, deja todo como estaba y lo dice en la
 incidencia, y entonces sí hace falta una nota. Desde el 24 de diciembre de 2026
 pasa también `tools/auditar_datos.js` (que cada parada esté cerca del trazado de
 su línea, entre otras cosas), y no los rehace mientras lo que TITSA tenga cargado
-traiga menos de tres laborables que no sean festivos: en la semana de Navidad
-salían los recorridos de los domingos (la 381 perdía cinco paradas de La
-Longuera). Lo dice en la incidencia y los rehace solo cuando TITSA carga una
-semana entera. Justo antes de subirlos, con lo
-que se haya subido mientras tanto, vuelve a pasar `tools/verificar_red.js`: si
+traiga menos de tres laborables que no sean festivos, o no sean más de la mitad
+de los días: en Navidad salían los recorridos de los domingos (la 381 perdía
+cinco paradas de La Longuera). Lo dice en la incidencia y los rehace solo cuando
+TITSA carga una semana corriente. Y la línea que no sale ningún día de los
+cargados (la 546, del 25 de diciembre al 3 de enero) se queda como está. Justo
+antes de subirlos, con lo que se haya subido mientras tanto, vuelve a pasar `tools/verificar_red.js`: si
 no pasa, no sube nada y el flujo sale en rojo. En la app de las tiendas
 `datos/titsa.js` va dentro: los recorridos rehechos le llegan con la versión
 siguiente. Los botones del aeropuerto encienden las líneas que paran
