@@ -16116,6 +16116,68 @@ nombra un lugar cerrado sin declararlo. Ocho averías a propósito, las ocho en 
 idiomas declaren los mismos lugares. `auditar_datos.js` mira que toda nota de línea esté en todos los idiomas: con el
 texto suelto, o sin un idioma, sale en rojo.
 
+## El mar de noche, el cartel sin conexión, dos transbordos y los tres modos, apagados (25 de diciembre)
+
+**De dónde sale.** Las tres notas son de Jérôme, del 24 y el 25 de diciembre de 2026. Van juntas porque la 155 toca
+las mismas líneas que la 154, y la 154 las de la 153. Lo que nota quien usa la app son los tres primeros apartados;
+los modos van apagados.
+
+**El panel del mar (nota 153).** La advertencia de la bandera y el socorrista está siempre a la vista, y las playas y
+las costas dicen de cuándo son sus datos. Con mala cobertura el panel se ve entero, y lo caducado se quita al
+desbloquear el móvil. De la puesta a la salida del sol no se recomienda ninguna playa: lo dice, y a qué hora vuelven.
+Y las playas se piden al abrir el 🌊, no en cada arranque: de 199 consultas a Open-Meteo a 7 (decisión de Jérôme).
+
+**El cartel de «Sin conexión» (nota 155).** Tapaba la barra de arriba y la ✕ del SOS y de «Antes de salir», que no se
+podían tocar: cada panel dejaba sitio para el reloj del teléfono, pero no para el cartel. Hay ahora una sola cuenta,
+`--tg-arriba`: el reloj o el cartel, lo que baje más.
+
+**Regla: lo que se pegue arriba de la pantalla usa `var(--tg-arriba)`, no `env(safe-area-inset-top)`.** La vigila
+`probar_cartel.js`.
+
+**«Cómo llegar en coche»**, en el globo de cada lugar, salía en azul oscuro sobre fondo oscuro (contraste 2,6; el
+mínimo es 4,5): Leaflet pinta los enlaces de sus globos. Ya lleva el color de los demás botones, y también el enlace a
+la web del lugar.
+
+**De A a B, con dos transbordos (nota 155).** Donde la app decía «No hay líneas que conecten estos dos puntos», muchas
+veces sí las hay. `busConDos` busca un tercer tramo si no hay directa ni con un transbordo, o si ahorra más de media
+hora. De 930 viajes entre los pueblos y ciudades de la app, un lunes a las 10:00: 540 ya salían y 287 más salen ahora.
+Los otros 103 siguen sin guagua, y se dice así: «No hay guagua para este viaje, ni con dos transbordos.» El ejemplo de
+Los Cristianos a Masca se comprobó aparte, leyendo el horario de TITSA del 28 de diciembre: la 464 sale de la Estación
+Costa Adeje a las 12:05 y llega a Santiago del Teide a las 12:29; la 355 sale de allí a las 13:25 y pasa por Masca a
+las 13:36.
+
+**Los tres modos (notas 154 y 155): Aventura, Oro volcánico y Jérôme le guía.** Están `modulos/modos.js` (el Inicio de
+cada uno, la barra de cinco, «Más», los favoritos, el mapa y el selector) y `modulos/modos-dia.js` (Mi día, guaguas y
+tranvía, y de A a B). Con `MODOS_PUBLICO = false` no se descarga nada y la app es la de siempre. Para verlos en un
+móvil, `#modos` al final de la dirección; `#modos-no` los quita. No calculan nada que la app ya calcule: el
+planificador, las guaguas y el coche son los de siempre. Sus textos son dos tablas nuevas, `MODOS_UI` y
+`MODOS_DIA_UI`, en los once idiomas.
+
+- Los colores fijos de la app van por papeles: `rgb(var(--m-papel, el de siempre) / opacidad)`. Un color fijo nuevo se
+pasa con `node tools/modos_colores.js --aplicar`; `auditar.sh` da en rojo el que quede sin papel. - Una hora de guagua
+sale solo si es del horario de TITSA; si no, su frecuencia, y se dice que es orientativa. - Decidido por Jérôme el 25
+de diciembre: a quien ya usa la app se le propone elegir estilo al entrar y, mientras, ve Oro volcánico; quien llega
+nuevo elige en la bienvenida; la app sigue de usted; y los modos se encienden cuando estén los siete bloques de la V9.
+Faltan cinco: Hoy, gasolineras y coche; SOS, asistente y cielo; pase, perfil y cuenta; Su cuerpo; y sin conexión,
+páginas sueltas y tiendas. - El día de encenderlos: `MODOS_PUBLICO = true` y sus ficheros en `CORE` de `sw.js`.
+`probar_modos.js` da en rojo si falta uno.
+
+**Lo que se cambió al ponerlas.** «Atrás» y Escape cierran las tres ventanas de los modos (el selector, los créditos
+de las fotos y las capas del mapa), y el foco entra en ellas y vuelve adonde estaba; con la nota sola, «atrás» cerraba
+solo el selector. Y la hora del sol sale de una sola cuenta, `TGO_SOL`, redondeada al minuto: el panel del tiempo, las
+playas y los modos decían a veces un minuto distinto.
+
+**Los controles.** Nuevos: `probar_mar.js`, `probar_cartel.js`, `probar_dos_transbordos.js`, `probar_modos.js`,
+`probar_modos_dia.js`, `modos_colores.js --pendientes` y `modos_isla.py --comprobar`, todos en `auditar.sh`. Se
+probaron con averías a propósito, y cada una salió en rojo: la ✕ del SOS debajo del cartel, el enlace del coche en
+azul, un transbordo sin tiempo para cambiar, tres minutos de más en las horas de una parada, «atrás» solo en el
+selector, el estilo equivocado para quien ya usa la app, y la hora del sol de dos cuentas distintas.
+
+**Lo que no se ha probado.** Ningún iPhone ni Android de verdad, ni VoiceOver ni TalkBack: Chromium de móvil y, en el
+chat de Jérôme, el motor de Safari. Los textos nuevos, en los once idiomas, no los ha mirado un revisor nativo.
+Open-Meteo corta a las 10.000 consultas al día por conexión, y abrir el 🌊 cuesta 199: el arreglo de fondo, un robot
+que las pida una vez para todos, está sin montar.
+
 ## La política de privacidad · lo que decía y lo que la app hace
 
 Decía dos cosas que no eran ciertas, en los diez idiomas:
@@ -21300,7 +21362,7 @@ usar cada pestaña con datos, y eso no lo hacía ningún control:
 3. **El planificador de guaguas busca como mucho un transbordo**. Los
    Cristianos → Masca dice «No hay líneas que conecten estos dos puntos»,
    y con dos transbordos se llega: hay 26 combinaciones en los datos, por
-   ejemplo 473 → 460 → 355.
+   ejemplo 473 → 460 → 355. *(Hecho el 25 de diciembre de 2026, nota 155.)*
 
 ## Senderismo, en la pestaña Deporte (13 de octubre)
 
@@ -25065,6 +25127,14 @@ Y cada bloque por separado, si hace falta:
 | `tools/semaforo_involcan.py` | lee el semáforo y la fecha del boletín semanal de INVOLCAN de Tenerife y escribe `datos/semaforo-involcan.json` (`.github/workflows/semaforo-involcan.yml`, cuatro veces al día); si algo no cuadra, no escribe; con `--probar`, contra un texto de prueba |
 | `tools/alertas_canarias.py` | lee el canal de la categoría «Alertas» de las noticias del Gobierno de Canarias y escribe `datos/alertas-canarias.json` con los titulares de los últimos 30 días, su fecha y su enlace (`.github/workflows/alertas-canarias.yml`, cada hora); solo enlaces de `www3.gobiernodecanarias.org/noticias/`; si el canal no es el del Gobierno o algo no cuadra, no escribe; con `--probar`, contra un canal de prueba |
 | `tools/vigia_sos.py` | el vigía del panel SOS: mira las páginas oficiales de las que sale lo que dice el panel (las de `SOS_FUENTES` de los organismos, más el índice de consejos del Gobierno de Canarias) y escribe un informe si alguna cambia o deja de responder tres veces seguidas; guarda sus huellas en `tools/datos/vigia-sos.json`; respeta el `robots.txt` de cada sitio (`.github/workflows/vigia-sos.yml`, los lunes: con el informe, abre una incidencia en GitHub o comenta la abierta); con `--probar`, sin red |
+| `tools/probar_mar.js` | el panel del mar: la bandera, cada dato con su hora, de noche ninguna playa, sin red |
+| `tools/probar_cartel.js` | sin conexión, dieciséis pantallas: ningún botón debajo del cartel |
+| `tools/probar_dos_transbordos.js` | A→B con dos transbordos, guagua a guagua, contra el horario de TITSA |
+| `tools/probar_modos.js` | los tres modos: cambiar, «atrás», anchos, idiomas, contraste y la hora del sol |
+| `tools/probar_modos_dia.js` | los tres modos: Mi día, guaguas y A→B; cada hora, contra el horario de TITSA |
+| `tools/modos_colores.js` | los colores de la app, por papeles: `--aplicar`, `--comprobar BASE` y `--pendientes` |
+| `tools/modos_isla.py` | la isla en dos zonas de «Mi día», del polígono oficial de los municipios |
+| `tools/en_webkit.py` | la app en el motor de Safari, sin iPhone; aparte, no va en `auditar.sh` |
 
 `tools/gtfs_red.py` regenera la red desde un GTFS completo. Necesita
 `routes.txt`, `trips.txt`, `stops.txt`, `stop_times.txt` y `shapes.txt`; con
