@@ -35,7 +35,7 @@ html[data-modo] {
   --mo-lupa: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round'%3E%3Cpath d='m21 21-4.34-4.34'/%3E%3Ccircle cx='11' cy='11' r='8'/%3E%3C/svg%3E");
   --mo-sos: 200 30 58; --mo-r: 18px; --mo-r2: 28px; --mo-peso: 700;
   --mo-barra: calc(72px + env(safe-area-inset-bottom, 0px));
-  --mo-arriba: env(safe-area-inset-top, 0px);
+  --mo-arriba: var(--tg-arriba);   /* el reloj del movil o, sin conexion, el cartel que lo dice (index.html) */
   --mo-sombra: 0 10px 30px rgb(var(--m-so, 0 0 0) / calc(.34 * var(--m-ks, 1)));
 }
 html[data-modo="aventura"] {
@@ -356,6 +356,10 @@ html[data-modo] .wx-footer-brand { color: rgb(var(--m-tx2)); opacity: 1; } html[
 
 /* en 360 px, el ancho mas corriente en Android, la marca cabe entera */
 @media (max-width: 374px) { .mo-cab { gap: 6px; padding-left: 10px; padding-right: 10px; } .mo-marca { font-size: .97rem; } }
+
+/* sin conexion, el cartel de siempre se queda arriba: debajo del reloj, y todo lo demas empieza debajo de el (nota 155). Tapaba
+   la mitad de la cabecera, el SOS incluido. Aqui, mas fino */
+html.mo-movil[data-modo] #offline-banner { box-sizing: border-box; padding: calc(env(safe-area-inset-top, 0px) + 6px) 14px 6px; font-size: .8rem; line-height: 1.25; }
 
 /* foco visible, letra grande y menos movimiento */
 .mo-capa :focus-visible, .mo-elegir :focus-visible, .mo-ficha :focus-visible, .mo-mapa-arriba :focus-visible, .mo-mapa-lado :focus-visible { outline: 3px solid rgb(var(--m-ac-t)) !important; outline-offset: 2px; }

@@ -3944,7 +3944,7 @@
     var comp = el('div', 'cv-comprobar'); comp.hidden = true; d.appendChild(comp);
     /* lo que se miraba, si era de otro momento: debajo del objetivo (pintarPlan) */
     var plan = el('div', 'cv-comprobar cv-plan'); plan.hidden = true; plan.setAttribute('role', 'status');
-    plan.style.top = 'calc(100px + env(safe-area-inset-top, 0px))'; plan.style.zIndex = 'auto'; d.appendChild(plan);
+    plan.style.top = 'calc(100px + var(--tg-arriba))'; plan.style.zIndex = 'auto'; d.appendChild(plan);
     var aviso = el('div', 'cv-aviso'); aviso.setAttribute('aria-live', 'polite'); d.appendChild(aviso);
     /* la guia de 20 segundos, la primera vez */
     var guia = el('div', 'cv-guia'); guia.hidden = true; guia.setAttribute('role', 'dialog'); guia.setAttribute('aria-label', T('GuiaTitulo')); d.appendChild(guia);

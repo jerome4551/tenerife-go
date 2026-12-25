@@ -24,7 +24,8 @@
  *     escena (Safari anterior al 16). En columna, la página queda entre lo uno y lo otro, sin apartarse de nada;
  *   · sin conexión, con el cartel de la app arriba del todo y por encima de todo: la ✕ y el nombre bajan lo que
  *     el cartel mida (también si ya estaba al cargar, si crece o si cambia de alto), la ✕ se puede tocar, y al
- *     volver la conexión todo vuelve a su sitio. Donde ya tapa más el teléfono, no se suma. En columna, la
+ *     volver la conexión todo vuelve a su sitio. En un teléfono con muesca, el cartel empieza debajo de ella —su
+ *     texto se lee; hasta la nota 155 quedaba detrás—, y la ✕ y el nombre, debajo del cartel. En columna, la
  *     página empieza debajo del cartel;
  *   · la ✕: a mano aunque la página se deslice, de 44 px, y cierra; «Escape» también;
  *   · el ojo de las tres contraseñas: enseña y tapa, dice lo que es, se tapa solo al cambiar de pantalla y al
@@ -380,7 +381,8 @@ async function enUnIphone() {
    Lo enseña la app al oír «offline» y lo quita 2,5 s después de oír «online»; aquí se le dice lo uno y lo otro. */
 const elCartel = p => p.evaluate(() => { const c = document.getElementById('offline-banner'), r = c.getBoundingClientRect();
   const x = document.getElementById('auth-modal-close').getBoundingClientRect(), e = document.elementFromPoint(x.left + x.width / 2, x.top + x.height / 2), a = document.elementFromPoint(12, 6);
-  return { visible: c.classList.contains('visible'), arr: r.top, aba: r.bottom, alto: r.height, encimaDeTodo: !!a && !!a.closest('#offline-banner'), equisLibre: !!e && e.id === 'auth-modal-close',
+  const g = document.createRange(); g.selectNodeContents(document.getElementById('offline-banner-text'));
+  return { visible: c.classList.contains('visible'), arr: r.top, aba: r.bottom, alto: r.height, texto: g.getBoundingClientRect().top, encimaDeTodo: !!a && !!a.closest('#offline-banner'), equisLibre: !!e && e.id === 'auth-modal-close',
     apuntado: getComputedStyle(document.documentElement).getPropertyValue('--ac-cartel').trim() }; });
 const seCae = async p => { await p.evaluate(() => window.dispatchEvent(new Event('offline')));
   return espera(p, () => { const c = document.getElementById('offline-banner'); return c.classList.contains('visible') && Math.abs(c.getBoundingClientRect().top) < 0.5; }); };
@@ -434,7 +436,8 @@ async function sinConexion() {
   ok('sin conexión desde antes de cargar: lo mismo, sin que el cartel tenga que avisar', k.visible && k.encimaDeTodo && debajo(m, k) && k.equisLibre && monteBien(m) && lunaBien(m, k.aba), sitios(m, k));
   await ctx.close();
 
-  /* en un iPhone con muesca, lo de arriba ya tapa más que el cartel: no se suma */
+  /* en un iPhone con muesca: el cartel mide la muesca y lo suyo, y su texto queda por debajo de ella. Hasta la nota
+     155 medía 38 px, menos que la muesca, y quedaba entero detrás: no se podía leer */
   ({ ctx, p } = await abrir('es', { nombre: 'sin conexión, con muesca', tapa: [47, 34] }));
   const t = await tapado(p);
   if (ok('un iPhone 14 (la muesca, 47 px): el navegador de la prueba hace de ese teléfono', t[0] === 47 && t[1] === 34, t)) {
@@ -442,11 +445,12 @@ async function sinConexion() {
     await seCae(p);
     await pausa(p, 200);
     m = await medidas(p); k = await elCartel(p);
-    ok('  con el cartel (' + Math.round(k.alto) + ' px) debajo de la muesca, la ✕ y el nombre siguen donde la muesca los deja: no se suma', k.visible && k.alto < 47 && Math.abs(m.cerrar.arr - 47 - 10) < 1 && Math.abs(m.marcaCaja.arr - 47 - 21) < 1 && k.equisLibre && monteBien(m) && lunaBien(m, 47), sitios(m, k));
+    ok('  el texto del cartel se lee, debajo de la muesca; y debajo del cartel (' + Math.round(k.alto) + ' px con ella), la ✕ y el nombre, a su distancia de siempre', k.visible && k.texto >= 47 && k.alto >= 47 + 30 && debajo(m, k) && k.equisLibre && monteBien(m) && lunaBien(m, k.aba), Object.assign({ texto: k.texto }, sitios(m, k)));
+    const alto3 = k.alto;
     await p.evaluate(() => { const x = document.getElementById('offline-banner-text'); x.textContent = x.textContent + ' — ' + x.textContent; });
     await pausa(p, 200);
     m = await medidas(p); k = await elCartel(p);
-    ok('  y si el cartel pasa de la muesca (dos líneas), mandan sus ' + Math.round(k.alto) + ' px', k.alto > 47 && debajo(m, k) && k.equisLibre && monteBien(m), sitios(m, k));
+    ok('  y si el cartel crece (dos líneas, ' + Math.round(k.alto) + ' px), bajan con él', k.alto >= alto3 + 10 && k.texto >= 47 && debajo(m, k) && k.equisLibre && monteBien(m), Object.assign({ antes: alto3, texto: k.texto }, sitios(m, k)));
   }
   await ctx.close();
 

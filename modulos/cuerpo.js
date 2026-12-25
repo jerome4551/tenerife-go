@@ -6562,7 +6562,7 @@
   --gl: max(16px, env(safe-area-inset-left, 0px)); --gr: max(16px, env(safe-area-inset-right, 0px));
   /* el alto de la cabecera, que va sobre la escena, y el margen de arriba del móvil (la isla
      dinámica del iPhone): la escena pasa por debajo de la hora; la cabecera, no */
-  --cab: 60px; --arriba: env(safe-area-inset-top, 0px);
+  --cab: 60px; --arriba: var(--tg-arriba);
   /* los niveles del mapa de músculos (los mismos que dibuja TG_FIGURA: MUSC.nivel) */
   --n0: #333E4D; --n1: #EE5F7E; --n2: #FFA04A; --n3: #FFE48A;
   /* ── el tema Día ── */

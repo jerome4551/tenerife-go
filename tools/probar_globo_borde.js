@@ -402,6 +402,24 @@ const cuenta = r => 'arriba ' + r.arriba + ' px, abajo ' + r.abajo + ' px' + (r.
   ok(suelto.marcador && suelto.abiertos >= 1 && suelto.cerrados >= 1 && !suelto.sigue,
     'sin sujetar el marcador (TG_GLOBO.sujeta = false), en el iPhone SE dentro de Safari el globo sale y se cierra solo', suelto);
 
+  /* «Cómo llegar en coche» y la web del lugar son enlaces, y vendor/leaflet.css pinta de azul (#0078A8) los de sus globos: hasta
+     el 25 de diciembre de 2026 (nota 155) salían en azul oscuro sobre el fondo oscuro, con un contraste de 2,6 */
+  console.log('\n=== 14. los enlaces del globo se leen ===');
+  {
+    const ctx = await b.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, serviceWorkers: 'block' });
+    await ctx.route('**/*', q => { let h = ''; try { h = new URL(q.request().url()).host; } catch (e) {} return h === '127.0.0.1:' + PUERTO ? q.continue() : q.abort(); });
+    await ctx.addInitScript(() => { try { localStorage.setItem('tenerife.tour.seen', '99'); localStorage.setItem('tg_lang', 'es'); } catch (e) {} });
+    const p = await ctx.newPage(); await p.goto(BASE + '?v=' + Date.now(), { waitUntil: 'load', timeout: 90000 }); await p.click('#v19-welcome-start').catch(() => {}); await p.waitForTimeout(900);
+    const mirar = async id => { await p.evaluate(i => goToPlace(i), id); await p.waitForTimeout(900); return p.evaluate(() => {
+      const col = s => { const m = /rgba?\(([\d.]+), ([\d.]+), ([\d.]+)(?:, ([\d.]+))?\)/.exec(s); return m ? [+m[1], +m[2], +m[3], m[4] === undefined ? 1 : +m[4]] : [0, 0, 0, 0]; }, lin = x => { x /= 255; return x <= .03928 ? x / 12.92 : Math.pow((x + .055) / 1.055, 2.4); }, lum = c => .2126 * lin(c[0]) + .7152 * lin(c[1]) + .0722 * lin(c[2]);
+      return Array.from(document.querySelectorAll('.leaflet-popup-content a')).map(a => { const pila = []; for (let x = a; x; x = x.parentElement) { const g = col(getComputedStyle(x).backgroundColor); if (g[3] > 0) pila.push(g); if (g[3] === 1) break; } let f = [15, 17, 23]; pila.reverse().forEach(g => { f = [0, 1, 2].map(i => g[i] * g[3] + f[i] * (1 - g[3])); });
+        const u = lum(col(getComputedStyle(a).color)), v = lum(f); return [a.textContent.trim().replace(/\s+/g, ' '), Math.round((Math.max(u, v) + .05) / (Math.min(u, v) + .05) * 10) / 10]; }); }); };
+    const l = [...await mirar('teresitas'), ...await mirar('wc-las-vistas')], bajos = l.filter(x => x[1] < 4.5);
+    ok(l.length >= 3 && l.some(x => /coche/.test(x[0])) && !bajos.length, l.length + ' enlaces en dos globos: ' + l.map(x => '«' + x[0] + '» ' + x[1]).join(' · '), bajos);
+    await p.addStyleTag({ content: '.leaflet-container a.popup-howto-btn { color: #0078A8 !important; }' }); const azul = (await mirar('teresitas')).find(x => /coche/.test(x[0]));
+    ok(azul && azul[1] < 4.5, 'el control sabe ver el fallo: con el azul de Leaflet, ' + (azul && azul[1]), azul); await ctx.close();
+  }
+
   await b.close();
   console.log('\n' + bien + ' bien, ' + malos + ' mal');
   process.exit(malos ? 1 : 0);

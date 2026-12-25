@@ -2039,7 +2039,7 @@
    privacidad (9999) y la ficha de la cuenta (10000), que se abre desde aquí. */
 #perfil-panel {
   position: fixed; inset: 0; z-index: 8900; overflow: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain;
-  padding: env(safe-area-inset-top, 0px) max(16px, env(safe-area-inset-right, 0px)) 24px max(16px, env(safe-area-inset-left, 0px));
+  padding: var(--tg-arriba) max(16px, env(safe-area-inset-right, 0px)) 24px max(16px, env(safe-area-inset-left, 0px));
   background:
     radial-gradient(60% 40% at 50% 0%, rgb(var(--m-ac, 212 175 55) / 0.10), transparent 70%),
     radial-gradient(40% 30% at 100% 80%, rgba(63,111,181,0.14), transparent 70%),
@@ -2220,7 +2220,7 @@ svg.tg-avatar { display: block; width: 100%; height: auto; }
    de la hora. Una franja del color de la cabecera, del alto de ese margen: 0 sin isla ni muesca,
    y entonces no se ve. Fija y sin recibir toques; las hojas de «Su cuerpo» (z-index 10 y 11) van
    por encima */
-#perfil-panel::before { content: ""; position: fixed; top: 0; left: 0; right: 0; height: env(safe-area-inset-top, 0px); z-index: 6; background: var(--dark); pointer-events: none; }
+#perfil-panel::before { content: ""; position: fixed; top: 0; left: 0; right: 0; height: var(--tg-arriba); z-index: 6; background: var(--dark); pointer-events: none; }
 .tgp-tab[aria-selected="true"] { background: var(--gold); color: rgb(var(--m-sac, 26 20 7)); }
 .tgp-tab:focus-visible { outline: 2px solid var(--gold-light); outline-offset: 2px; }
 .tgp-pestana { display: grid; gap: 14px; min-width: 0; }
