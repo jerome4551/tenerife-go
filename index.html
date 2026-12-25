@@ -6508,11 +6508,11 @@ window.onunhandledrejection = function(e) {
 
       <!-- PASO 2: Tipo -->
       <div id="dpi-step-2" class="dpi-step">
-        <button onclick="dpiGoBack(1)" style="background:none;border:none;color:rgba(255,255,255,0.5);font-size:0.8rem;cursor:pointer;padding:0 0 10px;text-align:left;width:100%;">‹ Cambiar tiempo</button>
-        <div class="dpi-step-title"><span id="dpi-step-title-main">¿Qué le apetece hacer?</span> <span id="dpi-step-title-sub" style="color:rgba(255,255,255,0.3);font-size:0.65rem;text-transform:none;letter-spacing:0">Elija uno o varios</span></div>
+        <button onclick="dpiGoBack(1)" style="background:none;border:none;color:rgb(var(--m-tx, 255 255 255) / calc(0.5 + var(--m-k, 0)));font-size:0.8rem;cursor:pointer;padding:0 0 10px;text-align:left;width:100%;">‹ Cambiar tiempo</button>
+        <div class="dpi-step-title"><span id="dpi-step-title-main">¿Qué le apetece hacer?</span> <span id="dpi-step-title-sub" style="color:rgb(var(--m-tx, 255 255 255) / calc(0.3 + var(--m-k, 0)));font-size:0.65rem;text-transform:none;letter-spacing:0">Elija uno o varios</span></div>
         <!-- Tarjetas generadas desde DP_CARDS (ver dpiRenderCards) -->
         <div class="dp-zone-grid" id="dpi-zone-grid"></div>
-        <button id="dpi-confirm-btn" onclick="dpiConfirmZones()" style="display:none;width:100%;margin-top:12px;background:linear-gradient(135deg,#c9a84c,#a07830);border:none;color:#000;font-weight:700;font-size:0.9rem;padding:12px;border-radius:10px;cursor:pointer;">
+        <button id="dpi-confirm-btn" onclick="dpiConfirmZones()" style="display:none;width:100%;margin-top:12px;background:linear-gradient(135deg,rgb(var(--m-ac, 201 168 76)),rgb(var(--m-ac, 160 120 48)));border:none;color:rgb(var(--m-sac, 0 0 0));font-weight:700;font-size:0.9rem;padding:12px;border-radius:10px;cursor:pointer;">
           Crear itinerario →
         </button>
       </div>
@@ -6521,14 +6521,14 @@ window.onunhandledrejection = function(e) {
            isla es grande, si voy de los cristianos a Santa Cruz son más de
            50km». Tarjetas generadas desde DP_ZONAS -->
       <div id="dpi-step-zona" class="dpi-step">
-        <button onclick="dpiGoBack(2)" style="background:none;border:none;color:rgba(255,255,255,0.5);font-size:0.8rem;cursor:pointer;padding:0 0 10px;text-align:left;width:100%;">‹ Cambiar actividades</button>
+        <button onclick="dpiGoBack(2)" style="background:none;border:none;color:rgb(var(--m-tx, 255 255 255) / calc(0.5 + var(--m-k, 0)));font-size:0.8rem;cursor:pointer;padding:0 0 10px;text-align:left;width:100%;">‹ Cambiar actividades</button>
         <div class="dpi-step-title" id="dpi-zona-title">¿Qué zona de la isla?</div>
         <div class="dp-time-grid" id="dpi-zona-grid"></div>
       </div>
 
       <!-- PASO 3: Transporte -->
       <div id="dpi-step-3" class="dpi-step">
-        <button onclick="dpiGoBack('zona')" style="background:none;border:none;color:rgba(255,255,255,0.5);font-size:0.8rem;cursor:pointer;padding:0 0 10px;text-align:left;width:100%;">‹ Cambiar zona</button>
+        <button onclick="dpiGoBack('zona')" style="background:none;border:none;color:rgb(var(--m-tx, 255 255 255) / calc(0.5 + var(--m-k, 0)));font-size:0.8rem;cursor:pointer;padding:0 0 10px;text-align:left;width:100%;">‹ Cambiar zona</button>
         <div class="dpi-step-title" id="dpi-transport-title">¿Cómo se mueve?</div>
         <div class="dp-time-grid" id="dpi-transport-grid"></div>
       </div>
@@ -18704,9 +18704,9 @@ function avisoApp(txt, esError) {
     var texto = String(txt == null ? '' : txt);
     el.setAttribute('role', esError ? 'alert' : 'status');
     el.setAttribute('aria-live', esError ? 'assertive' : 'polite');
-    el.style.background = esError ? 'rgba(153,27,27,0.97)' : 'rgba(15,17,23,0.96)';
-    el.style.border = '1px solid ' + (esError ? 'rgba(252,165,165,0.6)' : 'rgba(201,168,76,0.5)');
-    el.style.color = esError ? '#fff' : '#c9a84c';
+    el.style.background = esError ? 'rgba(153,27,27,0.97)' : 'rgb(var(--m-f1, 15 17 23) / 0.96)';
+    el.style.border = '1px solid ' + (esError ? 'rgba(252,165,165,0.6)' : 'rgb(var(--m-ac, 201 168 76) / 0.5)');
+    el.style.color = esError ? '#fff' : 'rgb(var(--m-ac-t, 201 168 76))';
     el.textContent = '';
     el.style.display = 'block';
     clearTimeout(el._t); clearTimeout(el._p);
@@ -20855,7 +20855,7 @@ function htmlGlobo(place) {
       filas.push('<div class="popup-info-row">🅿️ ' + escapeHtml(tx('parkingSpaces', { n: pk.plazas })) + '</div>');
     }
     if (pk.gratis) {
-      filas.push('<div class="popup-info-row" style="color:#4ade80">💶 ' + escapeHtml(tx('parkingFreeOfCharge')) + '</div>');
+      filas.push('<div class="popup-info-row" style="color:rgb(var(--m-ok-t, 74 222 128))">💶 ' + escapeHtml(tx('parkingFreeOfCharge')) + '</div>');
     } else if (typeof pk.precioHora === 'number') {
       let t = eur(pk.precioHora) + ' €/h ' + tx('parkingApprox');
       if (typeof pk.precioDia === 'number') t += ' · ' + tx('parkingMaxDay', { n: pk.precioDia });
@@ -20865,9 +20865,9 @@ function htmlGlobo(place) {
     /* mientras dure el corte, la frase del corte: la guagua del aviso no sale (corteVigente) */
     const corte = pk.corte ? corteVigente(pk.corte) : null;
     if (corte) {
-      filas.push('<div class="popup-info-row" style="color:#fbbf24">⚠️ ' + escapeHtml(tx(corte.tx)) + '</div>');
+      filas.push('<div class="popup-info-row" style="color:rgb(var(--m-av-t, 251 191 36))">⚠️ ' + escapeHtml(tx(corte.tx)) + '</div>');
     } else if (pk.aviso) {
-      filas.push('<div class="popup-info-row" style="color:#fbbf24">⚠️ ' + escapeHtml(localized(pk.aviso)) + '</div>');
+      filas.push('<div class="popup-info-row" style="color:rgb(var(--m-av-t, 251 191 36))">⚠️ ' + escapeHtml(localized(pk.aviso)) + '</div>');
     }
     if (!filas.length) filas.push('<div class="popup-info-row">🅿️ ' + escapeHtml(tx('parkingHere')) + '</div>');
     parkingInfo = '<div class="popup-info">' + filas.join('') + '</div>';
@@ -27656,7 +27656,7 @@ window.addEventListener('hashchange', () => {
       caja.innerHTML =
         fila(tx('mapaDetalle'), esc(etiqueta)) +
         '<div class="pwa-modal-actions"><button type="button" class="pwa-btn-detalle"></button></div>' +
-        '<div style="font-size:0.7rem;color:rgba(240,236,228,0.55);line-height:1.35;margin:-0.2rem 0 0.4rem">' +
+        '<div style="font-size:0.7rem;color:rgb(var(--m-tx, 240 236 228) / calc(0.55 + var(--m-k, 0)));line-height:1.35;margin:-0.2rem 0 0.4rem">' +
           esc(tx('mapaDetalleAviso')) + '</div>';
       var btn = caja.querySelector('.pwa-btn-detalle');
       btn.textContent = guardado ? tx('mapaBorrarDetalle')
@@ -33777,9 +33777,9 @@ function pushToast(txt, ok) {
         'box-shadow:0 6px 22px rgba(0,0,0,0.5);text-align:center;';
       document.body.appendChild(el);
     }
-    el.style.background = ok ? 'rgba(15,17,23,0.96)' : 'rgba(120,53,15,0.96)';
-    el.style.border = '1px solid ' + (ok ? 'rgba(201,168,76,0.5)' : 'rgba(245,158,11,0.5)');
-    el.style.color = ok ? '#c9a84c' : '#fcd34d';
+    el.style.background = ok ? 'rgb(var(--m-f1, 15 17 23) / 0.96)' : 'rgba(120,53,15,0.96)';
+    el.style.border = '1px solid ' + (ok ? 'rgb(var(--m-ac, 201 168 76) / 0.5)' : 'rgba(245,158,11,0.5)');
+    el.style.color = ok ? 'rgb(var(--m-ac-t, 201 168 76))' : '#fcd34d';
     el.textContent = txt;
     el.style.display = 'block';
     clearTimeout(el._t);
@@ -36601,8 +36601,8 @@ function dpiSelectTransport(t, card) {
   // Feedback visual breve antes de pasar
   document.querySelectorAll('#dpi-step-3 .dp-time-card').forEach(c => c.style.opacity = '0.4');
   card.style.opacity = '1';
-  card.style.background = 'rgba(201,168,76,0.15)';
-  card.style.borderColor = '#c9a84c';
+  card.style.background = 'rgb(var(--m-ac, 201 168 76) / 0.15)';
+  card.style.borderColor = 'rgb(var(--m-ac, 201 168 76))';
   setTimeout(() => {
     document.querySelectorAll('.dpi-step').forEach(s => s.classList.remove('active'));
     document.getElementById('dpi-step-4').classList.add('active');
