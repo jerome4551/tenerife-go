@@ -123,6 +123,11 @@ const CARPETAS = [
      y el 3D sale sin conexion desde el primer dia; el motor va con modulos/ */
   ['datos/cuerpo3d', f => f === 'indice.json' || /^[a-z0-9_-]+\.[0-9a-f]{8}\.(bin|webp|png)$/.test(f)],
   ['modulos', f => /\.js$/.test(f)],
+  /* y los tres modos (24 de diciembre de 2026, nota 154): su hoja, sus dibujos y sus letras. Van aunque esten apagados
+     (MODOS_PUBLICO, en index.html): asi se pueden probar tambien en la app antes de encenderlos */
+  ['modulos', f => f === 'modos.css'],
+  ['modulos/modos', f => /\.(webp|svg)$/.test(f)],
+  ['vendor/fuentes-modos', f => /\.woff2$/.test(f)],
   /* y los trozos del video de los ejercicios (16 de noviembre de 2026): las coreografias van por grupos en
      modulos/entrenador/<grupo>.<huella>.js y el motor (modulos/entrenador.js) las pide al abrir una ficha.
      Dentro de la app no hay service worker ni otra manera de traerlas: van todas, y los videos salen sin

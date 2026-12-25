@@ -1,0 +1,369 @@
+/* modulos/modos.css — LOS TRES MODOS DE TENERIFE GO (nota 154, 24-12-2026)
+
+   QUE ES. El diseño V9 de Jerome: la misma app con tres aspectos que elige quien la usa.
+     aventura  «Modo aventura»    ilustración, color y retos            (Space Grotesk)
+     oro       «Oro volcánico»    fotos grandes y calma                 (Fraunces)
+     jerome    «Jérôme le guía»   claro, sencillo, se lee al sol        (Manrope)
+
+   COMO FUNCIONA. Todo cuelga de html[data-modo]. Sin ese atributo no se aplica ni una regla de este fichero y la app
+   es la de siempre. Los colores de la app van por papeles (tools/modos_colores.js): aquí solo se les da valor, y
+   cambian a la vez en todas las pantallas. Lo demás es la capa nueva (modulos/modos.js): el Inicio de cada modo, la
+   barra de abajo de cinco, «Más», los favoritos en lista, la tarjeta del lugar y el selector de modo.
+   html.mo-movil lo pone modos.js en pantallas de menos de 768 px: la disposición nueva es del móvil; en pantallas
+   grandes solo cambian los colores y la letra.
+
+   LETRAS. vendor/fuentes-modos/*: Space Grotesk 700, Fraunces 500, Manrope 700 y DM Sans 700 (OFL, @fontsource). Space
+   Grotesk y Fraunces no tienen cirílico: en búlgaro, los títulos van en Manrope (aventura) y en Cormorant Garamond
+   (oro), que sí lo tienen. En chino, la letra del móvil. */
+
+@font-face { font-family: 'Space Grotesk'; font-weight: 700; font-display: swap; src: url(../vendor/fuentes-modos/spacegrotesk-700-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Space Grotesk'; font-weight: 700; font-display: swap; src: url(../vendor/fuentes-modos/spacegrotesk-700-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Fraunces'; font-weight: 500; font-display: swap; src: url(../vendor/fuentes-modos/fraunces-500-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Fraunces'; font-weight: 500; font-display: swap; src: url(../vendor/fuentes-modos/fraunces-500-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Manrope'; font-weight: 700; font-display: swap; src: url(../vendor/fuentes-modos/manrope-700-cyrillic.woff2) format('woff2'); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+@font-face { font-family: 'Manrope'; font-weight: 700; font-display: swap; src: url(../vendor/fuentes-modos/manrope-700-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Manrope'; font-weight: 700; font-display: swap; src: url(../vendor/fuentes-modos/manrope-700-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'DM Sans'; font-weight: 700; font-display: swap; src: url(../vendor/fuentes-modos/dmsans-700-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'DM Sans'; font-weight: 700; font-display: swap; src: url(../vendor/fuentes-modos/dmsans-700-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+
+/* ── LOS COLORES DE CADA MODO ────────────────────────────────────────────────────────────────────────────────── */
+html[data-modo] {
+  --m-k: .24;                                      /* el texto suave, un punto más firme que hoy */
+  --gold: rgb(var(--m-ac)); --gold-light: rgb(var(--m-ac-t)); --gold-accent: rgb(var(--m-ac));
+  --dark: rgb(var(--m-f0)); --panel: rgb(var(--m-f1)); --panel2: rgb(var(--m-f2));
+  --border: rgb(var(--m-velo) / .16); --text: rgb(var(--m-tx)); --muted: rgb(var(--m-tx2));
+  --mo-lupa: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round'%3E%3Cpath d='m21 21-4.34-4.34'/%3E%3Ccircle cx='11' cy='11' r='8'/%3E%3C/svg%3E");
+  --mo-sos: 200 30 58; --mo-r: 18px; --mo-r2: 28px; --mo-peso: 700;
+  --mo-barra: calc(72px + env(safe-area-inset-bottom, 0px));
+  --mo-arriba: env(safe-area-inset-top, 0px);
+  --mo-sombra: 0 10px 30px rgb(var(--m-so, 0 0 0) / calc(.34 * var(--m-ks, 1)));
+}
+html[data-modo="aventura"] {
+  color-scheme: dark;
+  --m-tx: 250 252 255; --m-tx2: 198 212 235; --m-velo: 170 196 255;
+  --m-ac: 214 250 108; --m-ac-t: 214 250 108; --m-sac: 16 29 58; --m-sok: 16 29 58;
+  --m-f0: 13 25 52; --m-f1: 27 44 81; --m-f2: 41 64 109;
+  --mo-tit: 'Space Grotesk', 'Manrope', 'DM Sans', system-ui, sans-serif;
+}
+html[data-modo="oro"] {
+  color-scheme: dark;
+  --m-tx: 255 249 240; --m-tx2: 191 208 226; --m-velo: 190 215 245;
+  --m-ac: 244 205 133; --m-ac-t: 244 205 133; --m-sac: 11 25 42; --m-sok: 11 25 42;
+  --m-f0: 11 24 42; --m-f1: 22 41 64; --m-f2: 37 59 84;
+  --mo-tit: 'Fraunces', 'Cormorant Garamond', 'Songti SC', 'Noto Serif CJK SC', serif; --mo-peso: 500;
+}
+html[data-modo="jerome"] {
+  color-scheme: light;
+  --m-tx: 16 54 49; --m-tx2: 72 98 95; --m-velo: 0 98 87; --m-k: .5;
+  --m-ac: 0 98 87; --m-ac-t: 0 98 87; --m-sac: 255 255 255; --m-sok: 255 255 255;
+  --m-f0: 245 248 241; --m-f1: 255 255 255; --m-f2: 217 239 227;
+  --m-ok: 17 124 78; --m-ok-t: 12 96 60; --m-in: 25 110 190; --m-in-t: 17 80 145;
+  --m-av: 214 140 10; --m-av-t: 132 78 0; --m-pe: 200 40 50; --m-pe-t: 164 26 38;
+  --m-so: 16 54 49; --m-ks: .42;
+  --mo-tit: 'Manrope', 'DM Sans', system-ui, sans-serif;
+}
+/* las guaguas van en azul y las rutas en verde: en los modos, cada panel lleva el acento del suyo */
+html[data-modo] .route-panel { --m-ok: var(--m-ac); --m-ok-t: var(--m-ac-t); }
+html[data-modo] .bus-panel, html[data-modo] .nearby-stops-panel { --m-in: var(--m-ac); --m-in-t: var(--m-ac-t); }
+html[data-modo] body { background: rgb(var(--m-f0)); }
+/* LO QUE SIGUE DE NOCHE. El cielo, el horizonte, la isla en 3D, la entrada de la cuenta, la bienvenida, la administracion y
+   la tienda se quedan con su aspecto de siempre en los tres modos: aqui los papeles vuelven a su valor de reserva. Un
+   cielo claro deslumbraria a quien mira las estrellas; lo demas espera a su bloque (nota 154). */
+html[data-modo] :is(#cielo-panel, #cielo-vista, #horizonte, #isla3d, #v19-welcome, .auth-modal-backdrop, #admin-overlay, #shop-panel, #cart-panel, #v19-tour) {
+  --m-tx: initial; --m-tx2: initial; --m-velo: initial; --m-ac: initial; --m-ac-t: initial; --m-sac: initial; --m-sok: initial; --m-f0: initial; --m-f1: initial; --m-f2: initial;
+  --m-ok: initial; --m-ok-t: initial; --m-in: initial; --m-in-t: initial; --m-av: initial; --m-av-t: initial; --m-pe: initial; --m-pe-t: initial; --m-so: initial; --m-ks: initial; --m-k: initial;
+  --gold: #D4AF37; --gold-light: #F5C76B; --gold-accent: #FF9E3D; --dark: #0F1117; --panel: #1B2330; --panel2: #2D3A4A; --border: rgba(212,175,55,0.2); --text: #f0ece4; --muted: rgba(240,236,228,0.5);
+  color-scheme: dark;
+}
+
+/* los títulos que ya tiene la app, con la letra de cada modo */
+html[data-modo] :is(.map-legend-title, .cat-sheet-title, .mar-title, .popup-name, .tg-badges-title, .route-panel-title, .route-info-value, .route-mode-summary, .gps-popup-title, .bus-panel-title, .nearby-stops-title, .nearby-stop-walk-dist, .gas-cerca-precio, .bus-popup-stop-name, .detail-sheet-name, .pwa-modal h3, .chat-header-name, #sos-titulo, #antes-titulo, #coche-titulo, #pase-titulo, .pase-prox-n, .v19t-card h3) {
+  font-family: var(--mo-tit); font-weight: var(--mo-peso); letter-spacing: 0;
+}
+html[data-modo] :is(.tgp, .tgp-toast, #cuerpo-panel) { --font-display: var(--mo-tit); }
+
+/* ══ LA CAPA NUEVA ═══════════════════════════════════════════════════════════════════════════════════════════════ */
+.mo-capa, .mo-ficha, .mo-elegir, .mo-aviso, .mo-mapa-arriba, .mo-mapa-lado { display: none; }
+
+html.mo-movil[data-modo] .topbar, html.mo-movil[data-modo] .tg-trophy-fab, html.mo-movil[data-modo] .map-legend-toggle,
+html.mo-movil[data-modo] .leaflet-control-zoom, html.mo-movil[data-modo] .category-btn-wrap, html.mo-movil[data-modo] #isla3d-btn,
+html.mo-movil[data-modo] #coche-btn, html.mo-movil[data-modo] .pwa-fab, html.mo-movil[data-modo] .pp-pie { display: none !important; }
+
+/* capas a pantalla completa, por encima del mapa y por debajo de los paneles de siempre */
+html.mo-movil[data-modo] .mo-capa { position: fixed; inset: 0; padding-bottom: calc(var(--mo-barra) + 18px); scroll-padding-bottom: var(--mo-barra); z-index: 700; overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain;
+  background: rgb(var(--m-f0)); color: rgb(var(--m-tx)); font-family: 'DM Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; font-size: 1rem; line-height: 1.35; }
+html.mo-movil[data-vista="inicio"] #mo-inicio, html.mo-movil[data-vista="mas"] #mo-mas, html.mo-movil[data-vista="favoritos"] #mo-favoritos { display: block; }
+.mo-capa *, .mo-ficha *, .mo-elegir *, .mo-mapa-arriba *, .mo-mapa-lado * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+.mo-capa button, .mo-ficha .mo-b, .mo-elegir button, .mo-mapa-arriba button, .mo-mapa-lado button, .mo-aviso button { font: inherit; color: inherit; background: none; border: 0; padding: 0; margin: 0; text-align: inherit; cursor: pointer; touch-action: manipulation; }
+.mo-capa h1, .mo-capa h2, .mo-capa h3, .mo-elegir h2, .mo-capa p { margin: 0; }
+.mo-capa :is(h1, h2, h3), .mo-elegir h2, .mo-tit { font-family: var(--mo-tit); font-weight: var(--mo-peso); letter-spacing: -.01em; }
+.mo-ic { width: 24px; height: 24px; flex: none; display: block; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.mo-capa button:active, .mo-elegir button:active, .mo-mapa-lado button:active { transform: scale(.975); }
+.mo-capa button, .mo-elegir button { transition: transform .12s ease, background-color .2s ease; }
+
+/* la cabecera: marca, modo, idioma y SOS */
+.mo-cab { position: relative; z-index: 3; display: flex; align-items: center; gap: 7px; padding: calc(var(--mo-arriba) + 10px) 14px 6px; min-height: 60px; }
+.mo-logo { width: 42px; height: 42px; border-radius: 50%; object-fit: cover; flex: none; }
+.mo-marca { flex: 1 1 auto; min-width: 0; font-family: var(--mo-tit); font-weight: var(--mo-peso); font-size: 1.06rem; letter-spacing: -.02em; white-space: nowrap; overflow: hidden; }
+.mo-cab.mo-justa .mo-marca { visibility: hidden; }
+.mo-capa .mo-pil { flex: none; display: flex; align-items: center; justify-content: center; gap: 6px; min-width: 44px; height: 44px; padding: 0 9px; border-radius: 15px; font-weight: 700; font-size: .84rem; background: rgb(var(--m-f1) / .86); border: 1px solid rgb(var(--m-velo) / .2); }
+.mo-capa .mo-pil.mo-sos { background: rgb(var(--mo-sos)); border-color: transparent; color: #fff; letter-spacing: .02em; }
+.mo-tres { display: flex; } .mo-tres i { width: 11px; height: 11px; border-radius: 50%; margin-left: -4px; box-shadow: 0 0 0 1.5px rgb(var(--m-f1)); } .mo-tres i:first-child { margin-left: 0; }
+.mo-tres i:nth-child(1) { background: #D6FA6C; } .mo-tres i:nth-child(2) { background: #F4CD85; } .mo-tres i:nth-child(3) { background: #2FA08E; }
+
+/* «Hoy en la isla»: lo que cambia cada día, de los datos de la propia app */
+.mo-hoy { margin: 18px 0 0; }
+.mo-hoy h2 { font-size: .8rem; font-family: 'DM Sans', system-ui, sans-serif; font-weight: 700; letter-spacing: .02em; color: rgb(var(--m-tx2)); padding: 0 20px 8px; }
+.mo-fila { display: flex; gap: 8px; overflow-x: auto; padding: 0 20px 4px; scrollbar-width: none; scroll-snap-type: x proximity; }
+.mo-fila::-webkit-scrollbar { display: none; }
+.mo-capa .mo-ch { flex: none; scroll-snap-align: start; scroll-margin-left: 20px; display: flex; align-items: center; gap: 9px; min-height: 46px; padding: 7px 14px 7px 11px; border-radius: 15px; background: rgb(var(--m-f1)); border: 1px solid rgb(var(--m-velo) / .14); max-width: 78vw; font-size: .86rem; line-height: 1.22; font-weight: 500; }
+.mo-ch small { display: block; font-size: .76rem; font-weight: 400; color: rgb(var(--m-tx2)); }
+.mo-ch .mo-ic { width: 20px; height: 20px; color: rgb(var(--m-ac-t)); }
+.mo-capa .mo-ch.mio { background: rgb(var(--m-ac)); color: rgb(var(--m-sac)); border-color: transparent; } .mo-ch.mio small { color: inherit; opacity: .86; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 58vw; } .mo-ch.mio .mo-ic { color: inherit; }
+.mo-ch.amarillo { border-color: rgb(250 204 21 / .7); } .mo-ch.naranja { border-color: rgb(251 146 60 / .85); } .mo-ch.rojo { border-color: rgb(239 68 68 / .95); }
+.mo-ch.amarillo .mo-ic { color: rgb(var(--m-av-t, 253 224 71)); } .mo-ch.naranja .mo-ic { color: rgb(var(--m-av-t, 251 146 60)); } .mo-ch.rojo .mo-ic { color: rgb(var(--m-pe-t, 248 113 113)); }
+
+/* ── INICIO · AVENTURA ── */
+.mo-av-cielo { position: absolute; inset: 0 0 auto 0; height: calc(var(--mo-arriba) + 306px); background: #303391; overflow: hidden; }
+.mo-av-cielo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 70% 100%; }
+.mo-av-hueco { height: 186px; position: relative; }
+.mo-jero { position: absolute; right: 14px; bottom: -4px; width: 158px; height: 183px; }
+.mo-jero > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+.mo-jero .tgg-jero { position: absolute; inset: 0; width: 100% !important; height: 100% !important; margin: 0; }
+.mo-jero .tgg-jero svg { width: 100%; height: 100%; overflow: visible; }
+.mo-av .mo-hoja { position: relative; z-index: 2; background: rgb(var(--m-f0)); border-radius: var(--mo-r2) var(--mo-r2) 0 0; padding: 22px 0 0; }
+.mo-av h1 { font-size: clamp(1.55rem, 7.4vw, 1.95rem); line-height: 1.12; padding: 0 20px; }
+.mo-av .mo-sub { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 4px 14px 0 20px; color: rgb(var(--m-tx2)); font-size: .98rem; }
+.mo-capa .mo-chat { flex: none; width: 44px; height: 44px; border-radius: 14px; display: grid; place-items: center; color: rgb(var(--m-ac-t)); }
+.mo-capa .mo-gordo { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: calc(100% - 40px); margin: 14px 20px 0; min-height: 58px; padding: 12px 20px; border-radius: var(--mo-r); background: rgb(var(--m-ac)); color: rgb(var(--m-sac)); font-weight: 700; font-size: 1.08rem; box-shadow: 0 4px 0 rgb(150 184 62); }
+.mo-capa .mo-gordo:active { transform: translateY(3px); box-shadow: 0 1px 0 rgb(150 184 62); }
+.mo-rej { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; padding: 16px 20px 0; }
+.mo-capa .mo-tar { position: relative; display: flex; flex-direction: column; justify-content: flex-end; min-height: 108px; padding: 45px 14px 13px; border-radius: var(--mo-r); background: rgb(var(--m-f1)); font-weight: 700; font-size: clamp(.94rem, 4.3vw, 1.04rem); line-height: 1.2; overflow-wrap: anywhere; }
+.mo-tar small { display: block; font-weight: 400; font-size: .84rem; color: rgb(var(--m-tx2)); margin-top: 3px; line-height: 1.25; }
+.mo-tar .mo-ic:first-child { position: absolute; left: 14px; top: 13px; width: 25px; height: 25px; }
+.mo-tar .mo-ir { position: absolute; right: 13px; top: 14px; width: 18px; height: 18px; color: rgb(var(--m-tx2)); }
+.mo-c1 { color: #63E0E6; } .mo-c2 { color: #FFC08A; } .mo-c3 { color: #D6FA6C; } .mo-c4 { color: #C6B4FF; }
+.mo-capa .mo-pas { display: flex; align-items: center; justify-content: center; gap: 9px; min-height: 52px; border-radius: 16px; background: rgb(var(--m-f2)); font-weight: 700; font-size: .98rem; }
+.mo-pas .mo-ic { width: 21px; height: 21px; }
+
+/* ── INICIO · ORO ── */
+.mo-or-foto { position: absolute; inset: 0 0 auto 0; height: calc(var(--mo-arriba) + 352px); overflow: hidden; }
+.mo-or-foto img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; display: block; }
+.mo-or-foto::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgb(11 24 42 / .62) 0, rgb(11 24 42 / .06) 27%, rgb(11 24 42 / .1) 46%, rgb(11 24 42 / .8) 82%, rgb(11 24 42) 100%); }
+.mo-capa .mo-or-lug { position: relative; z-index: 2; display: flex; align-items: flex-end; justify-content: space-between; gap: 14px; width: 100%; padding: 120px 20px 0; }
+.mo-or-lug .mo-ceja { display: block; color: rgb(var(--m-ac-t)); font-weight: 700; font-size: .8rem; letter-spacing: .01em; }
+.mo-or-lug .mo-ceja::before { content: ''; display: block; width: 32px; height: 2px; background: rgb(var(--m-ac)); margin-bottom: 11px; }
+.mo-or-lug strong { display: block; font-family: var(--mo-tit); font-weight: 500; font-size: clamp(2.5rem, 12.4vw, 3.15rem); line-height: 1.06; letter-spacing: -.015em; }
+.mo-or-lug em { display: block; font-style: normal; font-size: .99rem; margin-top: 4px; color: rgb(var(--m-tx)); }
+.mo-red { flex: none; width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; background: rgb(var(--m-ac)); color: rgb(var(--m-sac)); margin-bottom: 30px; }
+.mo-capa .mo-busca { position: relative; z-index: 2; display: flex; align-items: center; gap: 13px; width: calc(100% - 40px); margin: 18px 20px 0; min-height: 54px; padding: 0 18px; border-radius: 17px; background: rgb(var(--m-f1) / .95); border: 1px solid rgb(var(--m-velo) / .12); color: rgb(var(--m-tx2)); font-size: 1rem; }
+.mo-busca .mo-ic { color: rgb(var(--m-ac-t)); width: 22px; height: 22px; }
+.mo-circ { display: flex; justify-content: space-between; gap: 4px; padding: 20px 16px 0; }
+.mo-capa .mo-ci { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 8px; font-size: clamp(.67rem, 3.35vw, .86rem); letter-spacing: -.015em; font-weight: 700; text-align: center; line-height: 1.15; }
+.mo-circ.mo-prieta .mo-ci { font-size: clamp(.6rem, 2.85vw, .74rem); letter-spacing: -.03em; } .mo-circ.mo-parte .mo-ci { overflow-wrap: anywhere; }
+.mo-ci span.r { width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; background: rgb(var(--m-f2)); color: rgb(var(--m-ac-t)); }
+.mo-cabez { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 24px 20px 12px; }
+.mo-cabez h2 { font-size: 1.5rem; }
+.mo-capa .mo-lnk { color: rgb(var(--m-ac-t)); font-weight: 700; font-size: .92rem; min-height: 44px; padding: 0 2px; display: inline-flex; align-items: center; }
+.mo-fotos { display: flex; gap: 12px; overflow-x: auto; padding: 0 20px 6px; scroll-snap-type: x mandatory; scroll-padding-left: 20px; scrollbar-width: none; }
+.mo-fotos::-webkit-scrollbar { display: none; }
+.mo-capa .mo-ft { position: relative; flex: 0 0 44%; min-width: 156px; aspect-ratio: 169 / 186; border-radius: 20px; overflow: hidden; scroll-snap-align: start; background: rgb(var(--m-f1)); }
+.mo-ft img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.mo-ft span { position: absolute; inset: auto 0 0 0; padding: 40px 13px 12px; background: linear-gradient(180deg, transparent, rgb(6 14 26 / .84)); color: #fff; font-weight: 700; font-size: 1.05rem; line-height: 1.16; text-shadow: 0 1px 3px rgb(0 0 0 / .5); }
+.mo-ft small { display: block; font-size: .8rem; font-weight: 400; margin-top: 3px; }
+.mo-capa .mo-cred { display: block; margin: 14px 20px 0; min-height: 44px; font-size: .76rem; color: rgb(var(--m-tx2)); text-align: left; text-decoration: underline; text-decoration-color: rgb(var(--m-tx2) / .5); text-underline-offset: 3px; }
+
+/* ── INICIO · JÉRÔME ── */
+.mo-je-hola { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 20px 0; }
+.mo-je-hola h1 { font-size: clamp(1.5rem, 7.2vw, 1.85rem); line-height: 1.16; }
+.mo-je-hola p { color: rgb(var(--m-tx2)); font-size: 1.06rem; margin-top: 4px; }
+.mo-capa .mo-lupa { flex: none; width: 50px; height: 50px; border-radius: 50%; display: grid; place-items: center; background: rgb(var(--m-f2)); color: rgb(var(--m-ac-t)); }
+.mo-guia { position: relative; display: flex; margin: 18px 20px 0; min-height: 176px; border-radius: 24px; overflow: hidden; background: #083F3B; color: #fff; }
+.mo-guia > div { flex: 0 0 58%; min-width: 0; padding: 18px 12px 18px 17px; display: flex; flex-direction: column; justify-content: space-between; gap: 12px; }
+.mo-guia h2 { font-size: 1.24rem; line-height: 1.18; overflow-wrap: anywhere; }
+.mo-guia p { font-size: .95rem; line-height: 1.3; margin-top: 7px; color: #DCEFE6; }
+.mo-guia > img { position: absolute; right: 0; top: 0; width: 43%; height: 100%; object-fit: cover; object-position: 64% 0; background: #C5B2E6; }
+.mo-capa .mo-guia button { display: inline-flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 2px 9px; min-height: 46px; max-width: 100%; padding: 2px 10px; border-radius: 15px; background: #CDEFD9; color: #0B3B36; font-weight: 700; font-size: .98rem; }
+.mo-lis { padding: 12px 20px 0; }
+.mo-capa .mo-li { position: relative; display: flex; align-items: center; gap: 15px; width: 100%; min-height: 76px; padding: 12px 0; font-weight: 700; font-size: 1.05rem; line-height: 1.2; }
+.mo-li + .mo-li::before { content: ''; position: absolute; top: 0; left: 62px; right: 0; height: 1px; background: rgb(var(--m-velo) / .16); }
+.mo-li span.r { flex: none; width: 47px; height: 47px; border-radius: 50%; display: grid; place-items: center; background: rgb(var(--m-f2)); color: rgb(var(--m-ac-t)); }
+.mo-li span.t { flex: 1 1 auto; min-width: 0; } .mo-li small { display: block; font-weight: 400; font-size: .88rem; color: rgb(var(--m-tx2)); margin-top: 3px; line-height: 1.28; }
+.mo-li .mo-ir { width: 20px; height: 20px; color: rgb(var(--m-tx2)); }
+
+/* ── «MÁS» Y LOS FAVORITOS ── */
+html.mo-movil[data-modo] .mo-pag { padding-top: calc(var(--mo-arriba) + 14px); }
+.mo-pag > h1 { font-size: 1.75rem; padding: 6px 20px 0; }
+.mo-gr { padding: 20px 20px 0; }
+.mo-gr h2 { font-size: .86rem; font-family: 'DM Sans', system-ui, sans-serif; font-weight: 700; color: rgb(var(--m-tx2)); margin-bottom: 9px; letter-spacing: 0; }
+.mo-cua { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px; }
+.mo-capa .mo-az { display: flex; flex-direction: column; align-items: flex-start; justify-content: space-between; gap: 10px; min-height: 84px; padding: 12px 10px; border-radius: 17px; background: rgb(var(--m-f1)); font-weight: 700; font-size: .84rem; letter-spacing: -.01em; line-height: 1.16; }
+/* palabras enteras: si alguna no cabe en tres columnas, la letra un punto menor; y si tampoco, dos columnas (encajar, en modos.js) */
+#mo-mas.mo-prieta .mo-az { font-size: .79rem; letter-spacing: -.02em; padding-left: 8px; padding-right: 6px; }
+#mo-mas.mo-dos .mo-cua { grid-template-columns: repeat(2, minmax(0, 1fr)); } #mo-mas.mo-dos .mo-az { font-size: .84rem; letter-spacing: -.01em; min-height: 74px; padding: 11px 10px; }
+#mo-mas.mo-parte .mo-az { overflow-wrap: anywhere; }
+.mo-az .mo-ic { color: rgb(var(--m-ac-t)); }
+html[data-modo="jerome"] :is(.mo-az, .mo-ch, .mo-fav) { box-shadow: 0 1px 2px rgb(16 54 49 / .1), 0 0 0 1px rgb(16 54 49 / .06); }
+.mo-capa .mo-az.mo-pel { background: rgb(var(--mo-sos)); color: #fff; } .mo-az.mo-pel .mo-ic { color: #fff; }
+.mo-vac { margin: 26px 20px; padding: 26px 22px; border-radius: 22px; background: rgb(var(--m-f1)); color: rgb(var(--m-tx2)); text-align: center; line-height: 1.45; }
+.mo-favs { padding: 14px 20px 0; display: grid; gap: 9px; }
+.mo-fav { display: flex; align-items: stretch; border-radius: 17px; background: rgb(var(--m-f1)); overflow: hidden; }
+.mo-capa .mo-fav > button:first-child { flex: 1 1 auto; min-width: 0; display: flex; align-items: center; gap: 13px; min-height: 66px; padding: 10px 6px 10px 13px; font-weight: 700; font-size: 1rem; line-height: 1.2; }
+.mo-fav .e { flex: none; width: 42px; height: 42px; border-radius: 13px; display: grid; place-items: center; font-size: 1.25rem; background: rgb(var(--m-f2)); }
+.mo-fav small { display: block; font-size: .82rem; font-weight: 400; color: rgb(var(--m-tx2)); margin-top: 2px; }
+.mo-capa .mo-fav > button:last-child { flex: none; width: 52px; display: grid; place-items: center; color: rgb(var(--m-ac-t)); }
+.mo-fav > button:last-child .mo-ic { fill: currentColor; }
+
+.mo-legal { display: flex; flex-wrap: wrap; gap: 0 18px; padding: 18px 20px 0; }
+.mo-capa .mo-legal > * { min-height: 44px; min-width: 44px; display: inline-flex; align-items: center; font-size: .84rem; color: rgb(var(--m-tx2)); text-decoration: underline; text-decoration-color: rgb(var(--m-tx2) / .5); text-underline-offset: 3px; }
+
+/* ── EL MAPA ── entero, con la búsqueda y los filtros encima */
+html.mo-movil[data-modo] .search-bar-wrap { left: 14px !important; right: 78px !important; top: calc(var(--mo-arriba) + 12px) !important; width: auto; max-width: none; transform: none; }
+html.mo-movil[data-modo] .search-input-wrap { width: 100% !important; max-width: none; height: 48px; min-height: 48px; border-radius: 16px !important; background: rgb(var(--m-f1)) !important; border: 1px solid rgb(var(--m-velo) / .2) !important; box-shadow: var(--mo-sombra) !important; padding: 0 12px 0 16px !important; justify-content: flex-start; display: flex; align-items: center; }
+html.mo-movil[data-modo] .search-input-wrap #search-input { opacity: 1 !important; width: 100% !important; flex: 1 1 auto; color: rgb(var(--m-tx)); font-size: 1rem; padding: 0 8px 0 10px; pointer-events: auto; }
+html.mo-movil[data-modo] .search-input-wrap:not(.open) #search-input { pointer-events: none; }
+html.mo-movil[data-modo] #search-input::placeholder { color: rgb(var(--m-tx2)); opacity: 1; }
+html.mo-movil[data-modo] .search-icon { position: static; flex: none; font-size: 0; width: 21px; height: 21px; opacity: 1; background: rgb(var(--m-ac-t)); -webkit-mask: var(--mo-lupa) center / contain no-repeat; mask: var(--mo-lupa) center / contain no-repeat; }
+html.mo-movil[data-modo] .search-suggestions { left: 0 !important; right: -64px !important; width: auto !important; max-width: none; border-radius: 18px; max-height: 58vh; background: rgb(var(--m-f1)); }
+html.mo-movil[data-modo]:has(.search-suggestions.open) .mo-chips { visibility: hidden; }
+html.mo-movil[data-vista="mapa"] .mo-mapa-arriba { display: block; position: fixed; z-index: 499; top: calc(var(--mo-arriba) + 12px); left: 0; right: 0; pointer-events: none; font-family: 'DM Sans', system-ui, sans-serif; }
+.mo-mapa-arriba > * { pointer-events: auto; }
+.mo-mapa-arriba .mo-sosm { position: absolute; right: 14px; top: 0; }
+.mo-mapa-arriba .mo-sosm, #mo-sosf { width: 56px; height: 48px; border-radius: 16px; display: grid; place-items: center; background: rgb(var(--mo-sos)); color: #fff; font-weight: 700; font-size: .88rem; box-shadow: var(--mo-sombra); }
+.mo-chips { display: flex; gap: 8px; overflow-x: auto; padding: 4px 14px 12px; margin-top: 54px; scrollbar-width: none; }
+.mo-chips::-webkit-scrollbar { display: none; }
+.mo-mapa-arriba .mo-cp { flex: none; display: flex; align-items: center; gap: 7px; height: 44px; padding: 0 15px; border-radius: 22px; background: rgb(var(--m-f1)); color: rgb(var(--m-tx)); border: 1px solid rgb(var(--m-velo) / .2); font-weight: 700; font-size: .87rem; box-shadow: 0 3px 12px rgb(var(--m-so, 0 0 0) / calc(.3 * var(--m-ks, 1))); }
+.mo-cp .mo-ic { width: 18px; height: 18px; color: rgb(var(--m-ac-t)); }
+.mo-mapa-arriba .mo-cp[aria-pressed="true"] { background: rgb(var(--m-ac)); color: rgb(var(--m-sac)); border-color: transparent; } .mo-cp[aria-pressed="true"] .mo-ic { color: inherit; }
+html.mo-movil[data-vista="mapa"] .mo-mapa-lado { display: grid; gap: 9px; position: fixed; z-index: 499; right: 14px; bottom: calc(var(--mo-barra) + 30px); transition: opacity .18s; }
+.mo-mapa-lado button { width: 48px; height: 48px; border-radius: 16px; display: grid; place-items: center; background: rgb(var(--m-f1)); color: rgb(var(--m-ac-t)); border: 1px solid rgb(var(--m-velo) / .2); box-shadow: var(--mo-sombra); }
+.mo-mapa-lado button b { font-size: .92rem; font-weight: 700; }
+.mo-zoom { display: none; } @media (min-height: 700px) { .mo-zoom { display: grid; border-radius: 16px; box-shadow: var(--mo-sombra); } .mo-mapa-lado .mo-zoom button { height: 44px; box-shadow: none; } .mo-zoom button:first-child { border-radius: 16px 16px 0 0; border-bottom: 0; } .mo-zoom button:last-child { border-radius: 0 0 16px 16px; } }
+html.mo-movil[data-modo].mo-hay-ficha .mo-mapa-lado, html.mo-movil[data-modo].mo-hay-ficha .mo-chips { opacity: 0; pointer-events: none; }
+html.mo-movil[data-modo] .filter-status { bottom: calc(var(--mo-barra) + 32px) !important; }
+/* a la izquierda, para no llegar a los tres botones; y encima, con las gasolineras puestas, la mas barata cerca */
+html.mo-movil[data-modo] .filter-status { left: 14px; transform: none; max-width: calc(100vw - 90px); padding: 3px 5px 3px 16px; }
+html.mo-movil[data-modo] .gas-cerca-fab { left: 0; transform: none; max-width: calc(100vw - 90px); min-height: 48px; padding: 4px 18px; border-radius: 24px; border-color: rgb(var(--m-ac)); background: rgb(var(--m-ac)); color: rgb(var(--m-sac)); font-size: .86rem; font-weight: 700; }
+html.mo-movil[data-modo] .gas-cerca-fab:active { transform: scale(.97); }
+ html.mo-movil[data-modo] .filter-clear-btn { min-height: 44px; padding: 0 14px; border-radius: 18px; font-size: .78rem; font-weight: 700; }
+html.mo-movil[data-vista]:not([data-vista="mapa"]) .filter-status { visibility: hidden; }
+html[data-modo] .leaflet-control-attribution { background: rgb(var(--m-f1) / .8) !important; color: rgb(var(--m-tx2)) !important; } html[data-modo] .leaflet-control-attribution a { color: rgb(var(--m-tx)) !important; }
+
+/* los grupos de lugares: del color del modo, y siempre legibles */
+html[data-modo] .marker-cluster-custom { background: rgb(var(--m-f1) / .95); border-color: rgb(var(--m-ac)); box-shadow: 0 3px 12px rgb(0 0 0 / .3); } html[data-modo] .marker-cluster-custom span { color: rgb(var(--m-ac-t)); font-weight: 700; }
+
+/* ── LA TARJETA DEL LUGAR ── el globo de siempre, sacado del mapa y puesto abajo, a la altura del pulgar */
+html.mo-movil[data-modo] .leaflet-popup.globo-lugar { visibility: hidden; pointer-events: none; }
+html.mo-movil[data-modo] .mo-ficha { position: fixed; left: 0; right: 0; bottom: 0; padding-bottom: var(--mo-barra); box-sizing: border-box; z-index: 560; display: flex; flex-direction: column; max-height: calc(min(46vh, 392px) + var(--mo-barra)); max-height: calc(min(46dvh, 392px) + var(--mo-barra));
+  background: rgb(var(--m-f1)); color: rgb(var(--m-tx)); border-radius: 26px 26px 0 0; box-shadow: 0 -10px 34px rgb(var(--m-so, 0 0 0) / calc(.4 * var(--m-ks, 1))); transform: translateY(105%); visibility: hidden; transition: transform .28s cubic-bezier(.2,.8,.2,1), max-height .28s ease, visibility 0s .28s; font-family: 'DM Sans', system-ui, sans-serif; }
+html.mo-movil[data-modo].mo-hay-ficha[data-vista="mapa"] .mo-ficha { transform: none; visibility: visible; transition: transform .28s cubic-bezier(.2,.8,.2,1), max-height .28s ease; }
+html.mo-movil[data-modo] .mo-ficha.entera { max-height: calc(100vh - var(--mo-arriba) - 72px); max-height: calc(100dvh - var(--mo-arriba) - 72px); }
+.mo-ficha .mo-asa { flex: none; height: 30px; display: grid; place-items: center; touch-action: none; cursor: grab; width: 100%; }
+.mo-ficha .mo-asa::before { content: ''; width: 42px; height: 5px; border-radius: 3px; background: rgb(var(--m-velo) / .4); }
+.mo-ficha .mo-x { position: absolute; z-index: 2; top: 10px; right: 12px; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: rgb(var(--m-f1) / .92); color: rgb(var(--m-tx)); border: 1px solid rgb(var(--m-velo) / .2); }
+.mo-ficha .mo-cont { overflow-y: auto; overscroll-behavior: contain; padding: 0 18px 18px; }
+html[data-modo] .mo-ficha .popup-inner { display: flex; flex-wrap: wrap; gap: 0 10px; max-height: none !important; overflow: visible; padding: 0; width: auto; }
+.mo-ficha .popup-inner > * { flex: 0 0 100%; order: 6; margin-left: 0 !important; margin-right: 0 !important; }
+.mo-ficha .popup-photo { order: 1; border-radius: 18px; overflow: hidden; height: 132px; margin: 0 0 12px !important; }
+.mo-ficha .popup-photo.hidden { display: none; }
+.mo-ficha .popup-cat { order: 2; font-size: .82rem; letter-spacing: 0; text-transform: none; color: rgb(var(--m-ac-t)); font-weight: 700; margin: 0; padding-right: 52px; }
+html[data-modo] .mo-ficha .popup-inner .popup-name { order: 3; font-size: 1.4rem !important; line-height: 1.16; margin: 3px 0 10px; padding: 0 52px 0 0; color: rgb(var(--m-tx)); }
+.mo-ficha .popup-photo:not(.hidden) ~ .popup-name { padding-right: 0; } .mo-ficha .popup-photo:not(.hidden) ~ .popup-cat { padding-right: 0; }
+.mo-ficha .popup-warn { order: 3; }
+.mo-ficha .popup-howto-btn { order: 4; flex: 1 1 calc(50% - 5px); min-height: 48px; margin: 0 0 10px !important; border-radius: 15px; display: flex; align-items: center; justify-content: center; text-align: center; font-size: .9rem; line-height: 1.15; font-weight: 700; }
+.mo-ficha .popup-howto-btn.popup-car-btn { background: rgb(var(--m-ac)) !important; color: rgb(var(--m-sac)) !important; border-color: transparent !important; }
+html[data-modo] .mo-ficha .mo-dia { order: 5; min-height: 48px; margin: 0 0 10px !important; border-radius: 15px; display: flex; align-items: center; justify-content: center; gap: 8px; font-weight: 700; font-size: .95rem; color: rgb(var(--m-ac-t)); background: rgb(var(--m-ac) / .1); border: 1.5px solid rgb(var(--m-ac) / .75); }
+.mo-dia .mo-ic { width: 20px; height: 20px; stroke-width: 2.4; } html[data-modo] .mo-ficha .mo-dia[aria-pressed="true"] { background: rgb(var(--m-ac) / .22); }
+.mo-ficha .popup-actions { order: 5; display: flex; gap: 10px; margin: 0 0 12px !important; } .mo-ficha .popup-actions > button { flex: 1 1 0; min-height: 46px; border-radius: 15px; font-size: .88rem; }
+.mo-ficha .popup-desc { order: 6; font-size: .96rem !important; line-height: 1.46; color: rgb(var(--m-tx)); }
+.mo-ficha .popup-badges { order: 6; } .mo-ficha .popup-sea-wrap { order: 7; margin-top: 10px !important; }
+.mo-ficha :is(.popup-tts-btn, .popup-web-btn, .popup-visit-btn) { order: 8; flex: 1 1 calc(50% - 5px); min-height: 46px; border-radius: 15px; margin: 8px 0 0 !important; }
+.mo-ficha .popup-tags { order: 9; margin-top: 12px !important; } .mo-ficha .popup-tap-hint { order: 10; min-height: 44px; display: flex !important; align-items: center; justify-content: center; font-size: .9rem; }
+
+/* ── LA BARRA DE ABAJO ── */
+html.mo-movil[data-modo] .v19-bottom-nav { z-index: 850; background: rgb(var(--m-f0)); border-top: 1px solid rgb(var(--m-velo) / .14); padding-left: 4px; padding-right: 4px; }
+html.mo-movil[data-modo] .v19-nav-item { order: 9; min-width: 0; color: rgb(var(--m-tx2)); font-size: min(.74rem, max(3.05vw, 9.9px)); letter-spacing: -.012em; font-weight: 500; gap: 3px; padding: 6px 0; }
+html.mo-movil[data-modo] .v19-nav-item svg { box-sizing: content-box; width: 23px; height: 23px; padding: 4px 13px; border-radius: 13px; transition: background-color .2s; }
+html.mo-movil[data-modo] :is(#v19-nav-sos, #v19-nav-shop, #v19-nav-chat, #v19-nav-account) { display: none !important; }
+html[data-modo] #v19-nav-home { order: 1; } html[data-modo] #mo-nav-mapa { order: 2; } html[data-modo] #v19-nav-routes { order: 3; } html[data-modo] #v19-nav-fav { order: 4; } html[data-modo] #mo-nav-mas { order: 5; }
+html:not(.mo-movil) #mo-nav-mapa, html:not(.mo-movil) #mo-nav-mas, html:not([data-modo]) #mo-nav-mapa, html:not([data-modo]) #mo-nav-mas { display: none; }
+html.mo-movil[data-modo] .v19-nav-item.active { color: rgb(var(--m-ac-t)); font-weight: 700; } html.mo-movil[data-modo] .v19-nav-item.active::before { display: none; }
+html.mo-movil[data-modo] .v19-nav-item > span:not(.v19-nav-badge) { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+html.mo-movil[data-modo="aventura"] .v19-bottom-nav { background: linear-gradient(180deg, rgb(var(--m-f0) / 0), rgb(var(--m-f0)) 26%); border-top: 0; backdrop-filter: none; -webkit-backdrop-filter: none; }
+html.mo-movil[data-modo="aventura"] .v19-bottom-nav::before { content: ''; position: absolute; inset: 0 8px calc(6px + env(safe-area-inset-bottom, 0px)); border-radius: 22px; background: rgb(var(--m-f1)); z-index: -1; box-shadow: var(--mo-sombra); }
+html.mo-movil[data-modo="aventura"] .v19-bottom-nav { padding: 0 12px calc(6px + env(safe-area-inset-bottom, 0px)); isolation: isolate; }
+html.mo-movil[data-modo="aventura"] .v19-nav-item.active svg { background: rgb(var(--m-ac)); color: rgb(var(--m-sac)); }
+html.mo-movil[data-modo="oro"] .v19-nav-item.active svg { background: rgb(var(--m-f2)); }
+html.mo-movil[data-modo="oro"] .v19-nav-item.active::before { display: block; top: -1px; width: 40px; height: 2px; background: rgb(var(--m-ac)); }
+html.mo-movil[data-modo="jerome"] .v19-bottom-nav { background: #FFFFFF; } html.mo-movil[data-modo="jerome"] .v19-nav-item.active svg { background: rgb(var(--m-f2)); }
+html.mo-movil[data-modo] .v19-nav-badge { border-color: rgb(var(--m-f0)); background: rgb(var(--m-ac)); color: rgb(var(--m-sac)); }
+
+/* el SOS, en el mismo sitio en todas las pantallas: con un panel abierto, en «Más» y en los favoritos */
+#mo-sosf { display: none; border: 0; padding: 0; font: 700 .88rem 'DM Sans', system-ui, sans-serif; cursor: pointer; }
+html.mo-movil[data-modo]:is(.mo-hay-panel, [data-vista="mas"], [data-vista="favoritos"]) #mo-sosf { display: grid; position: fixed; z-index: 1510; right: 14px; top: calc(var(--mo-arriba) + 10px); height: 44px; }
+html.mo-movil[data-modo].mo-hay-panel :is(.route-panel-header, .bus-panel-header, .mc-header, .mar-header, .wx-panel-header, .fi-header, .cielo-cab) { padding-right: 82px !important; min-height: 64px; box-sizing: border-box; align-items: center; } html.mo-movil[data-modo] .route-panel.picking-mode ~ #mo-sosf { display: none; }
+html.mo-movil[data-vista="mas"].mo-hay-panel #mo-sosf, html.mo-movil[data-modo].mo-hay-panel #mo-sosf { z-index: 8900; }
+.mo-pag > h1 { padding-right: 84px !important; } .mo-pag > .mo-pil { margin: 10px 20px 0; }
+
+/* ── LOS PANELES DE SIEMPRE ── a pantalla completa y con botones que se aciertan */
+html.mo-movil[data-modo] :is(.route-panel, .bus-panel) { position: fixed; left: 0 !important; right: 0 !important; top: 0 !important; bottom: var(--mo-barra) !important; width: auto; max-width: none; max-height: none; border: 0; border-radius: 0; background: rgb(var(--m-f0)); box-shadow: none; z-index: 1500; padding-top: var(--mo-arriba); }
+html.mo-movil[data-modo] .route-panel.picking-mode { top: auto !important; max-height: 72px; border-radius: 22px 22px 0 0; padding-top: 0; box-shadow: var(--mo-sombra); }
+html.mo-movil[data-modo] :is(#mc-panel, #mar-panel, #wx-panel, #fi-panel) { left: 0 !important; right: 0 !important; top: 0 !important; bottom: var(--mo-barra) !important; max-width: none; max-height: none; margin: 0; border: 0; border-radius: 0; background: rgb(var(--m-f0)); overflow-y: auto; padding-top: var(--mo-arriba); }
+/* botones de siempre que salian con la letra del navegador */
+html[data-modo] :is(.wx-linea, .mar-aemet, .popup-sea-toggle, .popup-tts-btn, .popup-visit-btn, .popup-web-btn, .popup-howto-btn, .popup-fav-btn, .popup-share-btn) { font-family: 'DM Sans', system-ui, sans-serif; }
+/* los avisos de hoy, debajo de su titulo y no encima */
+html.mo-movil[data-modo] #mar-panel[style*="block"] { display: flex !important; flex-direction: column; } html.mo-movil[data-modo] #mar-panel .mar-header { order: -1; margin-bottom: 12px; }
+html[data-modo] .chat-sheet { background: rgb(var(--m-f0)); } html[data-modo] .chat-avatar { font-size: 0; background: url(modos/jero-cara.webp) center / cover; }
+/* opaco: con el .97 de siempre, donde el desenfoque no se pinta (WebKit), se leia el Inicio por debajo */
+html.mo-movil[data-modo] #cielo-panel { left: 0 !important; right: 0 !important; top: 0 !important; bottom: var(--mo-barra) !important; max-width: none; max-height: none; border: 0; border-radius: 0; padding-top: var(--mo-arriba); background: rgb(7 9 20); }
+html.mo-movil[data-modo] .gas-cerca-panel { background: rgb(var(--m-f0)); }
+html[data-modo] :is(.cat-sheet, .detail-sheet) { background: rgb(var(--m-f1)); border-radius: 26px 26px 0 0; }
+html.mo-movil[data-modo] .lang-dropdown { left: auto !important; right: 12px !important; top: calc(var(--mo-arriba) + 64px) !important; z-index: 9400; background: rgb(var(--m-f1)); }
+
+/* ── EL SELECTOR DE MODO ── una hoja abajo: se toca uno y la app de detrás cambia al momento */
+html[data-modo] .mo-elegir.ab { display: block; position: fixed; left: 0; right: 0; bottom: 0; z-index: 9450; max-width: 560px; margin: 0 auto; background: rgb(var(--m-f1)); color: rgb(var(--m-tx)); border-radius: 28px 28px 0 0; padding: 20px 16px calc(16px + env(safe-area-inset-bottom, 0px)); box-shadow: 0 -14px 44px rgb(0 0 0 / .42); font-family: 'DM Sans', system-ui, sans-serif; max-height: 86vh; overflow-y: auto; animation: mo-hoja .28s cubic-bezier(.2,.8,.2,1); }
+@keyframes mo-sube { from { transform: translateY(40px); opacity: 0; } }
+@keyframes mo-hoja { from { transform: translateY(100%); } }
+.mo-elegir h2 { font-size: 1.36rem; padding: 0 4px; } .mo-elegir > p { margin: 5px 4px 14px; color: rgb(var(--m-tx2)); font-size: .93rem; line-height: 1.4; }
+.mo-tres-c { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px; }
+.mo-elegir .mo-op { display: flex; flex-direction: column; border-radius: 18px; overflow: hidden; background: rgb(var(--m-f2) / .5); border: 2px solid rgb(var(--m-velo) / .18); text-align: center; }
+.mo-elegir .mo-op[aria-checked="true"] { border-color: rgb(var(--m-ac)); }
+.mo-op img { width: 100%; height: auto; aspect-ratio: 220 / 262; object-fit: cover; object-position: 50% 0; display: block; }
+.mo-op span { padding: 8px 5px 3px; font-weight: 700; font-size: .84rem; line-height: 1.16; min-height: 41px; display: grid; place-items: center; } .mo-prieta .mo-op span { font-size: .74rem; letter-spacing: -.02em; padding-left: 2px; padding-right: 2px; } .mo-parte .mo-op span { overflow-wrap: anywhere; } .mo-op small { display: block; min-height: 20px; padding-bottom: 7px; font-size: .74rem; color: rgb(var(--m-ac-t)); font-weight: 700; }
+.mo-elegir .mo-que { min-height: 42px; margin: 12px 4px 0; font-size: .95rem; }
+.mo-bts { display: flex; gap: 10px; margin-top: 12px; }
+.mo-bts button { flex: 1 1 0; min-height: 52px; border-radius: 16px; font-weight: 700; font-size: 1rem; text-align: center; padding: 0 10px; } .mo-elegir .mo-no { background: rgb(var(--m-f2)); } .mo-elegir .mo-si { flex-grow: 1.7; background: rgb(var(--m-ac)); color: rgb(var(--m-sac)); }
+.mo-elegir .mo-clas { display: block; width: 100%; min-height: 46px; margin-top: 6px; text-align: center; font-size: .88rem; color: rgb(var(--m-tx2)); text-decoration: underline; text-underline-offset: 3px; }
+
+html[data-modo] .mo-aviso.ab { display: flex; align-items: center; gap: 12px; position: fixed; left: 14px; right: 14px; bottom: calc(var(--mo-barra) + 12px); z-index: 9460; max-width: 480px; margin: 0 auto; padding: 8px 8px 8px 17px; min-height: 56px; border-radius: 17px; background: rgb(var(--m-tx)); color: rgb(var(--m-f0)); font: 500 .94rem/1.3 'DM Sans', system-ui, sans-serif; box-shadow: var(--mo-sombra); animation: mo-sube .22s ease; }
+.mo-aviso span { flex: 1 1 auto; } .mo-aviso button { min-height: 44px; padding: 0 15px; border-radius: 13px; font-weight: 700; background: rgb(var(--m-f0) / .14); }
+
+/* la bienvenida, con el modo elegido */
+#mo-bienv { display: none; }
+html[data-modo] #mo-bienv { display: flex; gap: 7px; justify-content: center; margin: 14px 0 18px; padding: 0 4px; width: 100%; box-sizing: border-box; }
+#mo-bienv button { flex: 1 1 0; min-width: min-content; max-width: 132px; min-height: 54px; padding: 7px 6px; border-radius: 15px; border: 1.5px solid rgb(255 255 255 / .2); background: rgb(255 255 255 / .05); color: #F4F1EA; font: 500 .78rem/1.15 'DM Sans', system-ui, sans-serif; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px; text-align: center; }
+#mo-bienv button i { flex: none; width: 11px; height: 11px; border-radius: 50%; } #mo-bienv button[aria-checked="true"] { border-color: var(--c); background: rgb(255 255 255 / .12); font-weight: 700; }
+@media (max-height: 620px) { html[data-modo] #mo-bienv { margin: 4px 0 8px; } #mo-bienv button { min-height: 48px; padding-top: 4px; padding-bottom: 4px; gap: 3px; } }
+#mo-bienv.mo-prieta button { font-size: .7rem; letter-spacing: -.02em; padding-left: 4px; padding-right: 4px; } #mo-bienv.mo-parte button { min-width: 0; overflow-wrap: anywhere; }
+html[data-modo="aventura"] #v19-welcome-start { background: #D6FA6C; color: #101D3A; border-color: #D6FA6C; box-shadow: 0 0 0 4px rgb(214 250 108 / .22); }
+html[data-modo="jerome"] #v19-welcome-start { background: #CDEFD9; color: #0B3B36; border-color: #CDEFD9; box-shadow: 0 0 0 4px rgb(205 239 217 / .2); }
+
+/* lo que quedaba por debajo del contraste minimo (WCAG AA) en los paneles de siempre: el numero de las lineas, el pie de AEMET y
+   la segunda linea del 112. El tranvia lleva un color claro: el numero, oscuro */
+html[data-modo] .bus-line-badge { background-image: linear-gradient(rgb(0 0 0 / .16), rgb(0 0 0 / .16)) !important; }
+html[data-modo] :is(#bus-item-tram-L1, #bus-item-tram-L2) .bus-line-badge { background-image: none !important; color: #06231F !important; }
+html[data-modo] .wx-footer-brand { color: rgb(var(--m-tx2)); opacity: 1; } html[data-modo] .sos-112-s { color: #FFFFFF; opacity: 1; }
+
+/* en 360 px, el ancho mas corriente en Android, la marca cabe entera */
+@media (max-width: 374px) { .mo-cab { gap: 6px; padding-left: 10px; padding-right: 10px; } .mo-marca { font-size: .97rem; } }
+
+/* foco visible, letra grande y menos movimiento */
+.mo-capa :focus-visible, .mo-elegir :focus-visible, .mo-ficha :focus-visible, .mo-mapa-arriba :focus-visible, .mo-mapa-lado :focus-visible { outline: 3px solid rgb(var(--m-ac-t)) !important; outline-offset: 2px; }
+@media (max-width: 359px) {
+  html.mo-movil[data-modo="aventura"] .v19-bottom-nav { padding-left: 9px; padding-right: 9px; } html.mo-movil[data-modo] .v19-nav-item svg { padding-left: 11px; padding-right: 11px; }
+  .mo-cab { gap: 6px; padding-left: 10px; padding-right: 10px; } .mo-capa .mo-pil { padding: 0 9px; min-width: 44px; } .mo-jero { width: 138px; height: 160px; right: 6px; }
+  .mo-ci span.r { width: 48px; height: 48px; } .mo-rej, .mo-lis, .mo-gr, .mo-favs { padding-left: 14px; padding-right: 14px; } .mo-tar { padding: 44px 12px 12px; } .mo-guia h2 { font-size: 1.08rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mo-capa *, .mo-elegir, .mo-elegir *, .mo-ficha, .mo-aviso, .mo-mapa-lado { transition: none !important; animation: none !important; }
+}

@@ -353,6 +353,31 @@ window.onunhandledrejection = function(e) {
      y era una peticion a Google desde el navegador del turista en cada
      carga. Se regeneran con tools/bajar_fuentes.sh. -->
 <link href="vendor/fuentes.css" rel="stylesheet">
+<!-- LOS TRES MODOS (nota 154, 24 de diciembre de 2026): «Modo aventura», «Oro volcánico» y «Jérôme le guía».
+     Apagado para todo el mundo mientras MODOS_PUBLICO sea false: no se descarga nada y la app es la de siempre. Para
+     verlo en UN movil, se abre la app una vez con #modos al final de la direccion (se queda apuntado en ese movil;
+     #modos-no lo quita). Va aqui, antes de pintar nada, para que no se vea un parpadeo del aspecto de antes; por eso la
+     hoja se escribe con document.write y no con un elemento, que no espera. Lo demas, en modulos/modos.js.
+     CARGA-PEREZOSA: modulos/modos.js -->
+<script>
+var MODOS_PUBLICO = false;
+(function () {
+  try {
+    var h = location.hash, L = localStorage;
+    if (h === '#modos') L.setItem('tenerife.modos', '1');
+    if (h === '#modos-no') { L.removeItem('tenerife.modos'); L.removeItem('tenerife.modo'); }
+    window.MODOS_PRUEBA = !MODOS_PUBLICO && L.getItem('tenerife.modos') === '1';
+    if (!MODOS_PUBLICO && !window.MODOS_PRUEBA) return;
+    var o = null; try { o = JSON.parse(L.getItem('tenerife.modo')); } catch (e) {}
+    var m = o && /^(aventura|oro|jerome)$/.test(o.m) ? o.m : 'aventura';
+    document.documentElement.setAttribute('data-modo', m);
+    document.documentElement.setAttribute('data-vista', 'inicio');
+    if (!window.matchMedia || matchMedia('(max-width: 767px)').matches) document.documentElement.classList.add('mo-movil');
+    /* «scr» + «ipt»: partido, para que tools/fuente.js no lo cuente entre lo que se baja al arrancar */
+    document.write('<link rel="stylesheet" href="./modulos/modos.css"><scr' + 'ipt src="./modulos/modos.js" defer></scr' + 'ipt>');
+  } catch (e) {}
+})();
+</script>
 
 <style>
   :root {
@@ -35351,6 +35376,13 @@ else { document.addEventListener('DOMContentLoaded', function () { pushInit(); p
     p.style.display = 'flex';
   }
 
+  /* para el Inicio de los tres modos (modulos/modos.js, nota 154): la fiesta con dia que toca ahora o la siguiente */
+  window.TGO_FIESTAS = { proxima: function () {
+    var m = null;
+    FI_DATA.forEach(function (f) { if (f.date.type === 'month') return; var d = fiNext(f.date); if (d && (!m || d < m.d)) m = { d: d, f: f }; });
+    return m ? { emoji: m.f.emoji, nombre: fiTxt(m.f.name), fecha: fiFormatDate(m.d, m.f.date, fiLang()), dia: +m.d } : null;
+  } };
+
   function fiInit() {
     var btn = document.getElementById('fi-btn');
     var topbarRight = document.querySelector('.topbar-right');
@@ -38029,6 +38061,13 @@ function closePrivacyPanel() {
     }).observe(document.body, { childList: true });
     ordenar();
   }
+  /* para quien trae capas suyas y se carga despues (los tres modos, modulos/modos.js): las pone debajo de todas las de
+     aqui y pide el orden cuando cambian. abiertos() dice que hay abierto */
+  window.TG_ATRAS = {
+    registrar: function (ps) { PANELES = ps.concat(PANELES); pedirOrden(); },
+    ordenar: pedirOrden,
+    abiertos: function () { return PANELES.filter(abierto).map(function (p) { return p[0]; }); }
+  };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', vigilar);
   else vigilar();
 })();
