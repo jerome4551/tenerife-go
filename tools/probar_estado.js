@@ -440,6 +440,13 @@ const A_MANO = async ({ idiomas, primera, preguntas, puesta, nombrados, noNombra
     if (cierra('benijo') && (!ficha(L, 'nucleo-taganana', 'desc') || BENIJO.test(ficha(L, 'nucleo-taganana', 'desc')))) malFicha.push(L + ' nucleo-taganana: Benijo entre sus playas');
   }
   caso(`las fichas de Teno (el faro, el kayak, el PR-TF 51 y el PR-TF 58) y la de Taganana, en los ${IDIOMAS.length} idiomas: el corte delante, sin la guagua que no sale ni la playa cerrada`, malFicha.length === 0, malFicha.join(' / '));
+  /* el kayak de Punta de Teno: quien puede pasar cuando la carretera esta abierta, como lo dice el Ayuntamiento (buenavistadelnorte.es, 25-12-2026): el que lleva una
+     embarcacion o un equipo grande, de 8:15 a 20:15; el que tiene la tarjeta azul; y los taxis. La ficha decia «solo» el primero. El horario es solo del primero: va antes */
+  const TARJETA = { es: 'tarjeta azul de aparcamiento', en: 'blue badge', fr: 'carte de stationnement', de: 'blauen Parkausweis', it: 'contrassegno blu', nl: 'gehandicaptenparkeerkaart', zh: '行动不便者停车证', zht: '行動不便者停車證',
+    bg: 'синята карта за паркиране', pl: 'kartą parkingową', ro: 'cardul albastru de parcare' };
+  const TAXI = { es: 'los taxis', en: 'taxis', fr: 'les taxis', de: 'Taxis', it: 'i taxi', nl: 'taxi’s', zh: '出租车', zht: '計程車', bg: 'такситата', pl: 'taksówki', ro: 'taxiurile' };
+  const malKayak = IDIOMAS.filter(L => { const t = ficha(L, 'kayak-punta-teno', 'desc') || '', i = t.indexOf('20:15'), j = t.indexOf(TARJETA[L] || '¿?'), k = t.indexOf(TAXI[L] || '¿?'); return !(i > 0 && j > i && k > j); });
+  caso(`el kayak de Punta de Teno, en los ${IDIOMAS.length} idiomas: con la carretera abierta pasan también la tarjeta azul y los taxis, y el horario es solo de quien lleva la embarcación`, malKayak.length === 0, malKayak.join(', '));
   const nSi = IDIOMAS.reduce((n, L) => n + m.nombrar[L].si.length, 0);
   const calla = IDIOMAS.flatMap(L => m.nombrar[L].si.filter(x => !x.si && !x.fila).map(x => L + ' «' + x.q + '» → ' + x.kind + ': ' + x.texto));
   caso(`lo cerrado, dicho cuando se nombra: ${nSi} preguntas en los ${IDIOMAS.length} idiomas («playa de Benijo», «plage de Benijo»…), con la frase de su ficha o, si hay varios para elegir, con «⚠️» en su fila`, nSi > 60 && calla.length === 0, calla.join(' / '));
