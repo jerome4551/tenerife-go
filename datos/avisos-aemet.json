@@ -16,7 +16,7 @@
    "659603C"
   ]
  },
- "consultado": "2026-12-25T14:17:48Z",
+ "consultado": "2026-12-25T15:11:49Z",
  "avisos": [
   {
    "id": "2.49.0.0.724.0.ES.20261224102608.659603COCO25161798107968",
@@ -45,36 +45,6 @@
    },
    "en": {
     "descripcion": "En el canal entre Tenerife y La Gomera y al norte de la Gomera: viento del sureste de 51 a 60 km/h (fuerza 7).",
-    "instruccion": "Be aware, keep up to date with the latest weather forecast. Moderate damages to people and properties may occur, especially to those vulnerable or in exposed areas."
-   }
-  },
-  {
-   "id": "2.49.0.0.724.0.ES.20261224102608.659602VIRM25151798107968",
-   "nivel": "amarillo",
-   "fenomeno": "VI",
-   "fenomeno_es": "Vientos",
-   "parametro": "RM",
-   "parametro_es": "Rachas máximas",
-   "valor": "80 km/h",
-   "probabilidad": ">70%",
-   "zonas": [
-    {
-     "codigo": "659602",
-     "nombre_es": "Área metropolitana de Tenerife",
-     "poligonos": [
-      "28.49,-16.43 28.52,-16.42 28.55,-16.38 28.56,-16.33 28.58,-16.32 28.56,-16.22 28.59,-16.16 28.55,-16.12 28.52,-16.15 28.48,-16.23 28.45,-16.25 28.38,-16.36 28.34,-16.36 28.34,-16.39 28.39,-16.44 28.43,-16.39 28.49,-16.43"
-     ]
-    }
-   ],
-   "inicio": "2026-12-25T06:00:00+00:00",
-   "fin": "2026-12-25T14:59:59+00:00",
-   "emitido": "2026-12-24T10:26:08Z",
-   "es": {
-    "descripcion": "Rachas máximas: 80 km/h. Rachas muy fuertes del sureste afectando a la fachada norte, sin descartar que se alcancen los 90 km/h a sotavento de Anaga. No se descartan rachas muy fuertes también a sotavento de la dorsal y, con menor probabilidad, en costas oeste.",
-    "instruccion": "Esté atento. Manténgase informado de la predicción meteorológica más actualizada. Se pueden producir daños moderados a personas y bienes, especialmente a aquellos vulnerables o en zonas expuestas al fenómeno."
-   },
-   "en": {
-    "descripcion": "Maximum gust of wind: 80 km/h. Rachas muy fuertes del sureste afectando a la fachada norte, sin descartar que se alcancen los 90 km/h a sotavento de Anaga. No se descartan rachas muy fuertes también a sotavento de la dorsal y, con menor probabilidad, en costas oeste.",
     "instruccion": "Be aware, keep up to date with the latest weather forecast. Moderate damages to people and properties may occur, especially to those vulnerable or in exposed areas."
    }
   },
