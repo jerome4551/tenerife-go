@@ -29,10 +29,23 @@
  *     sol proponia Punta de Teno, con la TF-445 cortada, y la playa de Benijo,
  *     cerrada y con multa; el Asistente mandaba a las dos, y el aparcamiento
  *     de Buenavista hablaba de una guagua que no sale). En los once idiomas:
- *     la lista de la puesta de sol, solo con lo que se puede proponer; las
- *     respuestas que nombran algo cerrado, con la frase del cierre delante; el
- *     globo del aparcamiento, con la del corte. Con todo «abierto», como
- *     siempre. Y ninguna respuesta nombra un lugar cerrado sin declararlo.
+ *     la lista de la puesta de sol, solo con lo que se puede proponer; el
+ *     globo del aparcamiento, con la frase del corte. Con todo «abierto», como
+ *     siempre. Y ninguna respuesta nombra un lugar cerrado sin declararlo;
+ *   · y que la respuesta que nombra un lugar cerrado no mande a el (nota 158,
+ *     ese mismo dia): con la frase del cierre delante de la de siempre, el
+ *     Asistente decia que la carretera de Punta de Teno esta cortada y, a
+ *     renglon seguido, que se va en la guagua lanzadera, que TITSA tiene
+ *     suspendida; y lo mismo con Anaga y las playas de Benijo. Ahora la de
+ *     siempre no sale: va la frase y la respuesta del cierre
+ *     (faq/fuente/cerrado/), con lo que propone en su lugar para tocarlo. Sin
+ *     ella (un faq/ de antes, guardado en el movil), o si lo que propone se
+ *     cierra tambien, la frase sola;
+ *   · y que lo cerrado se diga cuando se nombra. «Playa de Benijo», «plage de
+ *     Benijo», «¿está abierta la playa de Las Gaviotas?» daban la lista de
+ *     alrededor sin decir nada: 84 de 111 preguntas asi, en los once idiomas,
+ *     en la web del 25-12-2026. Y de una respuesta larga, que se vea el
+ *     principio, que es donde va el aviso.
  *
  *     node tools/probar_estado.js [puerto]
  */
@@ -169,7 +182,31 @@ const faq = {};
 for (const L of IDIOMAS) faq[L] = JSON.parse(fs.readFileSync(path.join(RAIZ, 'faq', L + '.json'), 'utf8')).e;
 const listaPuesta = [...((html.match(/var MC_PUESTA = \[([\s\S]*?)\];/) || [, ''])[1]).matchAll(/\['([^']+)', (?:'([^']+)'|null)\]/g)].map(m => [m[1], m[2] || null]);
 
-const A_MANO = async ({ idiomas, primera, preguntas, puesta }) => {
+/* La guagua lanzadera, como la llama la respuesta de siempre en cada idioma: en la del cierre no puede estar */
+const LANZADERA = { es: 'lanzadera', en: 'shuttle', fr: 'navette', de: 'Shuttlebus', it: 'navetta', nl: 'pendelbus', zh: '接驳', zht: '接駁', bg: 'совалка', pl: 'wahadłow', ro: 'navetă' };
+/* Como pregunta la gente por un sitio cerrado, en cada idioma, y cual es. (En bulgaro y en chino, con el nombre en letra
+   latina: «Бенихо» o «贝尼霍» no los conoce el asistente, y tampoco los de los demas lugares.) */
+const NOMBRADOS = {
+  es: [['playa de benijo', 'benijo'], ['benijo', 'benijo'], ['¿está abierta la playa de benijo?', 'benijo'], ['¿dónde está la playa de benijo?', 'benijo'], ['como llegar a benijo', 'benijo'],
+    ['playas cerca de benijo', 'benijo'], ['qué hacer en benijo', 'benijo'], ['bañarse en benijo', 'benijo'], ['surf en benijo', 'surf-benijo'], ['playa de las gaviotas', 'playa-las-gaviotas'],
+    ['restaurantes cerca de playa de las gaviotas', 'playa-las-gaviotas'], ['playa de los patos', 'playa-los-patos'], ['faro de teno', 'faro-teno'], ['kayak en teno', 'kayak-punta-teno'],
+    ['camping las hayas', 'camping-las-hayas'], ['barbacoa las hayas', 'ar-las-hayas'], ['parapente izaña', 'pp-izana'], ['pr-tf 51', 'sendero-prtf-51-punta-teno']],
+  en: [['benijo beach', 'benijo'], ['is benijo beach open', 'benijo'], ['how to get to benijo beach', 'benijo'], ['las gaviotas beach', 'playa-las-gaviotas'], ['los patos beach', 'playa-los-patos'],
+    ['teno lighthouse', 'faro-teno'], ['surf benijo', 'surf-benijo'], ['paragliding izaña', 'pp-izana']],
+  fr: [['plage de benijo', 'benijo'], ['la plage de benijo est-elle ouverte ?', 'benijo'], ['où est la plage de benijo', 'benijo'], ['plage de las gaviotas', 'playa-las-gaviotas'], ['phare de teno', 'faro-teno']],
+  de: [['strand benijo', 'benijo'], ['ist der strand von benijo offen', 'benijo'], ['wo ist der strand benijo', 'benijo'], ['strand los patos', 'playa-los-patos'], ['campingplatz las hayas', 'camping-las-hayas']],
+  it: [['spiaggia di benijo', 'benijo'], ['la spiaggia di benijo è aperta?', 'benijo'], ['dove si trova la spiaggia di benijo', 'benijo'], ['spiaggia las gaviotas', 'playa-las-gaviotas'], ['faro di teno', 'faro-teno']],
+  nl: [['strand benijo', 'benijo'], ['is het strand van benijo open', 'benijo'], ['waar is het strand van benijo', 'benijo'], ['strand los patos', 'playa-los-patos'], ['vuurtoren teno', 'faro-teno']],
+  pl: [['plaża benijo', 'benijo'], ['czy plaża benijo jest otwarta', 'benijo'], ['jak dojechać na plażę benijo', 'benijo'], ['plaza las gaviotas', 'playa-las-gaviotas'], ['latarnia teno', 'faro-teno']],
+  ro: [['plaja benijo', 'benijo'], ['plaja benijo este deschisă?', 'benijo'], ['unde este plaja benijo', 'benijo'], ['plaja los patos', 'playa-los-patos'], ['farul teno', 'faro-teno']],
+  bg: [['плаж benijo', 'benijo'], ['плажът benijo отворен ли е', 'benijo'], ['къде е плаж benijo', 'benijo'], ['плаж los patos', 'playa-los-patos'], ['фар тено', 'faro-teno']],
+  zh: [['benijo 海滩', 'benijo'], ['benijo海滩在哪里', 'benijo'], ['las gaviotas 海滩', 'playa-las-gaviotas'], ['特诺灯塔', 'faro-teno']],
+  zht: [['benijo 海灘', 'benijo'], ['benijo海灘在哪裡', 'benijo'], ['las gaviotas 海灘', 'playa-las-gaviotas'], ['特諾燈塔', 'faro-teno']],
+};
+/* y lo que lleva palabras de algo cerrado y no lo nombra: ni un aviso */
+const NO_NOMBRADOS = ['webcam benijo', 'despegue de parapente', 'pico mas alto de espana', 'acceso al parque', '¿El teleférico llega al pico?', 'playas en anaga', 'faros', 'camping', 'playa de las teresitas', 'taganana'];
+
+const A_MANO = async ({ idiomas, primera, preguntas, puesta, nombrados, noNombrados }) => {
   const espera = async (fn, que) => { for (let i = 0; i < 200; i++) { if (fn()) return; await new Promise(r => setTimeout(r, 50)); } throw new Error('no llega: ' + que); };
   const btn = document.getElementById('mc-btn'), panel = document.getElementById('mc-panel');
   const sol = () => {
@@ -184,15 +221,29 @@ const A_MANO = async ({ idiomas, primera, preguntas, puesta }) => {
     const r = { sol: sol(), globo: null, respuestas: {} };
     const d = document.createElement('div'); d.innerHTML = htmlGlobo(places.find(p => p.id === 'pk-buenavista-casco')); r.globo = d.textContent;
     for (const id of Object.keys(preguntas[L])) {
-      const q = chatResolve(preguntas[L][id], null);
-      r.respuestas[id] = { kind: q.kind, id: q.item && q.item.id, texto: chatBuildReply(q).answer,
+      const q = chatResolve(preguntas[L][id], null), o = chatBuildReply(q);
+      r.respuestas[id] = { kind: q.kind, id: q.item && q.item.id, texto: o.answer, pois: (o.pois || []).map(p => p.id),
         /* y si la respuesta sale encima de una lista de lugares (kind «cat» con su respuesta) */
         conLista: chatBuildReply({ kind: 'cat', cats: { keys: ['playa'], label: 'X' }, kb: chatEntradaPorId(id) }).answer };
     }
     return r;
   };
-  const out = { hoy: {}, abierto: {}, frases: {}, aviso: {} };
+  const out = { hoy: {}, cerrado: {}, abierto: {}, frases: {}, aviso: {}, nombrar: {}, antes: {} };
   const conEstado = places.filter(p => p.estado && p.estado !== 'abierto').map(p => [p, p.estado]);
+  const con = (ids, estado, fn) => {
+    const ps = ids.map(id => places.find(p => p.id === id)), eran = ps.map(p => ['estado' in p, p.estado]);
+    ps.forEach(p => { p.estado = estado; });
+    try { return fn(); } finally { ps.forEach((p, i) => { if (eran[i][0]) p.estado = eran[i][1]; else delete p.estado; }); }
+  };
+  const declarados = [...new Set(TG_FAQ.entradas().flatMap(e => e.lugares))];
+  /* lo que se nombra: la frase de su ficha (o la de AVISO_CIERRE), o su fila con «⚠️» si hay varios para elegir */
+  const dice = (L, [q, id]) => {
+    chatPending = null; chatLastPoiId = null;
+    const p = places.find(x => x.id === id), f = TG_ANTES.primeraFrase(p), r = chatResolve(q, null), o = chatBuildReply(r), fila = (o.pois || []).find(x => x.id === id);
+    return { q, id, kind: r.kind, si: (!!f && o.answer.includes(f)) || o.answer.startsWith('⚠️ ' + nombreLugar(p)) || (!!AVISO_CIERRE[id] && o.answer.includes(tx(AVISO_CIERRE[id]))),
+      fila: !!fila && fila.sub.startsWith('⚠️'), aviso: /^⚠️/.test(o.answer), texto: o.answer.slice(0, 140) };
+  };
+  await new Promise((si, no) => { const e = document.createElement('script'); e.src = 'modulos/antes.js'; e.onload = si; e.onerror = () => no(new Error('no llega modulos/antes.js')); document.head.appendChild(e); });
   for (const L of idiomas) {
     setLang(L);
     await espera(() => { const e = TG_FAQ.entradas().find(x => x.id === primera[L][0]); return e && e.label === primera[L][1]; }, 'faq/' + L);
@@ -200,11 +251,30 @@ const A_MANO = async ({ idiomas, primera, preguntas, puesta }) => {
     out.frases[L] = Object.fromEntries(Object.entries(AVISO_CIERRE).map(([id, k]) => [id, (UI_TX[k] || {})[L]]));
     out.aviso[L] = places.find(p => p.id === 'pk-buenavista-casco').parking.aviso[L];
     out.hoy[L] = mira(L);
+    out.cerrado[L] = con(declarados, 'cerrado', () => mira(L));
+    out.nombrar[L] = { si: con([...new Set(nombrados[L].map(x => x[1]))], 'cerrado', () => nombrados[L].map(x => dice(L, x))) };
     conEstado.forEach(([p]) => { p.estado = 'abierto'; });
-    try { out.abierto[L] = mira(L); } finally { conEstado.forEach(([p, e]) => { p.estado = e; }); }
+    try { out.abierto[L] = mira(L); out.nombrar[L].no = nombrados[L].map(x => dice(L, x)); } finally { conEstado.forEach(([p, e]) => { p.estado = e; }); }
+    /* la primera frase del aviso: la del asistente y la de «Antes de salir», la misma, en todas las fichas que lo llevan */
+    const conAviso = places.filter(p => /^\s*⚠/.test(String(localized(p.desc) || '')));
+    out.antes[L] = { n: conAviso.length, malos: conAviso.filter(p => !primeraFraseAviso(p) || primeraFraseAviso(p) !== TG_ANTES.primeraFrase(p)).map(p => p.id) };
   }
   /* un sitio de la lista que hoy sale: con cada estado de los que no se proponen, fuera */
   setLang('es');
+  await espera(() => { const e = TG_FAQ.entradas().find(x => x.id === primera.es[0]); return e && e.label === primera.es[1]; }, 'faq/es');
+  /* sin la respuesta del cierre (un faq/ de antes) y con lo que propone cerrado tambien: la frase sola, y nada que tocar */
+  out.soloFrase = {};
+  for (const it of TG_FAQ.entradas().filter(e => e.lugares.length)) {
+    const r = () => { const o = chatBuildReply({ kind: 'kb', item: it }); return [o.answer, (o.pois || []).length]; };
+    out.soloFrase[it.id] = con(it.lugares, 'cerrado', () => [r(), (() => { const x = it.cerrado, l = it.enSuLugar; it.cerrado = ''; it.enSuLugar = []; try { return r(); } finally { it.cerrado = x; it.enSuLugar = l; } })(),
+      con(it.enSuLugar.slice(0, 1), 'cerrado', r)]);
+  }
+  out.noNombrados = noNombrados.map(q => { chatPending = null; chatLastPoiId = null; const x = chatResolve(q, null); return [q, x.kind, chatBuildReply(x).answer.slice(0, 90)]; });
+  /* y en todos los lugares que se pueden proponer, preguntando que hay cerca: ni un aviso de otro */
+  out.deOtro = places.filter(lugarSugerible).map(p => { chatPending = null; chatLastPoiId = null; const x = chatResolve('playas cerca de ' + p.name, null); return x.kind === 'poi' ? '' : (/^⚠️[^\n]*/.exec(chatBuildReply(x).answer) || [''])[0] && p.id; }).filter(Boolean);
+  out.sugeribles = places.filter(lugarSugerible).length;
+  /* lo que propone cada respuesta del cierre, hoy */
+  out.enSuLugar = Object.fromEntries(TG_FAQ.entradas().filter(e => e.lugares.length).map(e => [e.id, e.enSuLugar.filter(id => !lugarSugerible(places.find(p => p.id === id)))]));
   out.quitar = {};
   for (const [n, id] of puesta) {
     const p = id && places.find(x => x.id === id);
@@ -235,7 +305,28 @@ const A_MANO = async ({ idiomas, primera, preguntas, puesta }) => {
   const d = await pg.evaluate(EN_LA_PAGINA);
   const conLugares = faq.es.filter(e => (e.s || []).length);
   const preguntas = Object.fromEntries(IDIOMAS.map(L => [L, Object.fromEntries(conLugares.map(e => [e.id, faq[L].find(x => x.id === e.id).l]))]));
-  const m = await pg.evaluate(A_MANO, { idiomas: IDIOMAS, primera: Object.fromEntries(IDIOMAS.map(L => [L, [faq[L][0].id, faq[L][0].l]])), preguntas, puesta: listaPuesta });
+  const m = await pg.evaluate(A_MANO, { idiomas: IDIOMAS, primera: Object.fromEntries(IDIOMAS.map(L => [L, [faq[L][0].id, faq[L][0].l]])), preguntas, puesta: listaPuesta, nombrados: NOMBRADOS, noNombrados: NO_NOMBRADOS });
+  /* en la pantalla: una respuesta larga (aviso, respuesta y lista) se ve desde su principio; una corta, con el final a la vista */
+  const vista = [];
+  await pg.evaluate(() => { places.find(p => p.id === 'benijo').estado = 'cerrado'; openChatPanel(); });
+  await pg.waitForFunction(() => document.querySelectorAll('#chat-messages .chat-body').length > 0, null, { timeout: 10000 });   // la bienvenida
+  for (const [q, larga] of [['playa de benijo', true], ['hola', false]]) {
+    await pg.waitForFunction(() => !chatIsTyping, null, { timeout: 10000 });
+    const antes = await pg.evaluate(() => document.querySelectorAll('#chat-messages .chat-body').length);
+    await pg.evaluate(q => processUserMessage(q), q);
+    await pg.waitForFunction(n => document.querySelectorAll('#chat-messages .chat-body').length > n, antes, { timeout: 10000 });
+    /* el desplazamiento del chat es suave: se mira cuando ha acabado, cinco veces seguidas en el mismo sitio (a los 250 ms, en
+       una maquina cargada, iba a medio camino) */
+    await pg.evaluate(() => new Promise(listo => {
+      const c = document.getElementById('chat-messages'); let y = -1, n = 0, t = 0;
+      const mira = () => { n = c.scrollTop === y ? n + 1 : 0; y = c.scrollTop; if (n >= 5 || ++t > 100) listo(); else setTimeout(mira, 100); };
+      setTimeout(mira, 200);
+    }));
+    vista.push(await pg.evaluate(([q, larga]) => {
+      const c = document.getElementById('chat-messages'), b = [...c.querySelectorAll('.chat-bubble.bot')].pop(), r = b.getBoundingClientRect(), k = c.getBoundingClientRect();
+      return { q, larga, texto: b.querySelector('.chat-body').textContent.slice(0, 40), arriba: Math.round(r.top - k.top), alto: c.clientHeight, cabe: c.scrollHeight - (r.top - k.top + c.scrollTop) <= c.clientHeight, final: Math.round(c.scrollHeight - c.scrollTop - c.clientHeight) };
+    }, [q, larga]));
+  }
   await nav.close();
 
   console.log('=== los datos ===');
@@ -300,26 +391,52 @@ const A_MANO = async ({ idiomas, primera, preguntas, puesta }) => {
   caso(`la frase de cada cierre (${Object.keys(m.frases.es).join(', ')}), escrita en los ${IDIOMAS.length} idiomas, y de lugares que existen`, malFrase.length === 0 && m.cierres.length === 0, malFrase.concat(m.cierres).join(', '));
   const sinFrase = conLugares.flatMap(e => e.s.filter(id => !m.frases.es[id]).map(id => e.id + ' → ' + id));
   caso(`las respuestas del Asistente que declaran lugares (${conLugares.map(e => e.id + ': ' + e.s.join(', ')).join('; ')}): cada lugar, con su frase`, conLugares.length > 0 && sinFrase.length === 0, sinFrase.join(', '));
-  const malHoy = [], malAbierto = [];
-  for (const L of IDIOMAS) for (const e of conLugares) {
-    const a = faq[L].find(x => x.id === e.id).a, r = m.hoy[L].respuestas[e.id], ab = m.abierto[L].respuestas[e.id];
-    const delante = e.s.filter(cierra).map(id => '⚠️ ' + m.frases[L][id]).concat(a).join('\n\n');
-    if (r.kind !== 'kb' || r.id !== e.id || r.texto !== delante || !r.conLista.startsWith(delante + '\n\n')) malHoy.push(L + ' ' + e.id + ': ' + r.texto.slice(0, 90));
-    if (ab.texto !== a || !ab.conLista.startsWith(a + '\n\n')) malAbierto.push(L + ' ' + e.id + ': ' + ab.texto.slice(0, 90));
+  /* la respuesta que toca: la de siempre, o la frase del cierre y la del cierre con lo que propone */
+  const malEstado = { hoy: [], cerrado: [], abierto: [] };
+  for (const S of Object.keys(malEstado)) for (const L of IDIOMAS) for (const e of conLugares) {
+    const f = faq[L].find(x => x.id === e.id), r = m[S][L].respuestas[e.id], c = S === 'cerrado' || (S === 'hoy' && e.s.some(cierra));
+    const debe = c ? e.s.map(id => '⚠️ ' + m.frases[L][id]).concat(f.x).join('\n\n') : f.a;
+    if (r.kind !== 'kb' || r.id !== e.id || r.texto !== debe || !r.conLista.startsWith(debe + '\n\n') || (c ? e.r : []).join() !== r.pois.join()) malEstado[S].push(L + ' ' + e.id + ': ' + r.texto.slice(0, 200));
   }
-  caso(`y al preguntarlas, en los ${IDIOMAS.length} idiomas, la frase del cierre va delante`, malHoy.length === 0, malHoy.join(' / '));
-  caso('con todo «abierto», la respuesta de siempre', malAbierto.length === 0, malAbierto.join(' / '));
+  caso(`al preguntarlas con el lugar «cerrado», en los ${IDIOMAS.length} idiomas: la frase del cierre y la respuesta del cierre, no la de siempre, y debajo lo que propone (${conLugares.map(e => e.id + ': ' + e.r.join(', ')).join('; ')})`,
+    malEstado.cerrado.length === 0, malEstado.cerrado.join(' / '));
+  caso(`y hoy, lo que toca con su ficha de hoy (${conLugares.map(e => e.id + (e.s.some(cierra) ? ', la del cierre' : ', la de siempre')).join('; ')})`, malEstado.hoy.length === 0, malEstado.hoy.join(' / '));
+  caso('con todo «abierto», la respuesta de siempre, sin nada debajo', malEstado.abierto.length === 0, malEstado.abierto.join(' / '));
+  const manda = IDIOMAS.flatMap(L => {
+    const t = faq[L].find(x => x.id === 'pla-15'), a = faq[L].find(x => x.id === 'pla-14'), w = LANZADERA[L];
+    return [!w || !t.a.includes(w) ? L + ': la de siempre de Punta de Teno no dice «' + w + '»' : '', w && t.x.includes(w) ? L + ': la del cierre manda a la lanzadera' : '', !t.x.includes('369') ? L + ': la del cierre no dice que la 369 no sale' : '',
+      !a.a.includes('Benijo') ? L + ': la de siempre de Anaga no nombra Benijo' : '', a.x.includes('Benijo') ? L + ': la del cierre manda a Benijo' : ''];
+  }).filter(Boolean);
+  caso(`la del cierre no manda alli, en los ${IDIOMAS.length} idiomas: ni a la guagua lanzadera de Punta de Teno, ni a la playa de Benijo`, manda.length === 0, manda.join(' / '));
+  const malSolo = Object.entries(m.soloFrase).filter(([id, [bien, vieja, otra]]) => {
+    const e = conLugares.find(x => x.id === id), f = '⚠️ ' + m.frases.es[e.s[0]];
+    return bien[0] !== f + '\n\n' + e.x || bien[1] !== e.r.length || vieja[0] !== f || vieja[1] !== 0 || otra[0] !== f || otra[1] !== 0;
+  });
+  caso('sin la respuesta del cierre (un faq/ de antes, guardado en el movil), o si lo que propone se cierra tambien: la frase sola, nunca la de siempre', Object.keys(m.soloFrase).length === conLugares.length && malSolo.length === 0, JSON.stringify(malSolo));
+  caso('lo que propone cada una se puede proponer hoy', Object.values(m.enSuLugar).every(v => v.length === 0), JSON.stringify(m.enSuLugar) + ': cambie la respuesta y «en_su_lugar» en faq/fuente/cerrado/respuestas.json');
   const sinDeclarar = [];
   for (const [id, nombre] of m.cerrados) {
     const propias = PALABRA(nombre).split(/[^a-z0-9ñ]+/).filter(w => w.length > 3 && !PALABRAS_COMUNES.has(w));
     for (const e of faq.es) for (const w of propias) {
-      if (!new RegExp('(^|[^a-z0-9])' + w + '([^a-z0-9]|$)').test(PALABRA(e.a + ' ' + (e.n || '')))) continue;
+      if (!new RegExp('(^|[^a-z0-9])' + w + '([^a-z0-9]|$)').test(PALABRA(e.a + ' ' + (e.n || '') + ' ' + (e.x || '')))) continue;
       if ((e.s || []).some(x => PALABRA((m.cerrados.find(y => y[0] === x) || ['', ''])[1]).includes(w))) continue;
       if (NOMBRAN_OTRA_COSA[e.id] && PALABRA(NOMBRAN_OTRA_COSA[e.id]) === w) continue;
       sinDeclarar.push(e.id + ' nombra «' + w + '» (' + id + ')');
     }
   }
   caso(`ninguna de las ${faq.es.length} respuestas nombra uno de los ${m.cerrados.length} lugares cerrados sin declararlo`, m.cerrados.length > 0 && sinDeclarar.length === 0, sinDeclarar.join(', '));
+  const nSi = IDIOMAS.reduce((n, L) => n + m.nombrar[L].si.length, 0);
+  const calla = IDIOMAS.flatMap(L => m.nombrar[L].si.filter(x => !x.si && !x.fila).map(x => L + ' «' + x.q + '» → ' + x.kind + ': ' + x.texto));
+  caso(`lo cerrado, dicho cuando se nombra: ${nSi} preguntas en los ${IDIOMAS.length} idiomas («playa de Benijo», «plage de Benijo»…), con la frase de su ficha o, si hay varios para elegir, con «⚠️» en su fila`, nSi > 60 && calla.length === 0, calla.join(' / '));
+  const deMas = IDIOMAS.flatMap(L => m.nombrar[L].no.filter(x => x.kind !== 'poi' && (x.aviso || x.fila)).map(x => L + ' «' + x.q + '» → ' + x.texto));
+  caso('con todo «abierto», ni un aviso', deMas.length === 0, deMas.join(' / '));
+  const malNo = m.noNombrados.filter(x => x[1] !== 'poi' && /^⚠️/.test(x[2]) && !(x[1] === 'kb' && conLugares.some(e => x[2].includes(m.frases.es[e.s[0]].slice(0, 30)))));
+  caso(`y lo que no se nombra no se dice (${NO_NOMBRADOS.map(x => '«' + x + '»').join(', ')})`, malNo.length === 0, JSON.stringify(malNo));
+  caso(`«playas cerca de…» con los ${m.sugeribles} lugares que se pueden proponer: ningun aviso de otro`, m.sugeribles > 1000 && m.deOtro.length === 0, m.deOtro.join(', '));
+  const malAntes = IDIOMAS.filter(L => !(m.antes[L].n > 10) || m.antes[L].malos.length);
+  caso(`la frase del aviso, la misma que en «Antes de salir», en las fichas que lo llevan (${m.antes.es.n} en castellano) y en los ${IDIOMAS.length} idiomas`, malAntes.length === 0, JSON.stringify(malAntes.map(L => [L, m.antes[L]])));
+  const malVista = vista.filter(v => v.larga ? (v.cabe || !/^⚠️/.test(v.texto) || v.arriba < 0 || v.arriba > 40) : !(v.final <= 1 && v.arriba >= 0));
+  caso('en la pantalla, la respuesta que no cabe se ve desde su «⚠️», y la que cabe, entera', vista.length === 2 && malVista.length === 0, JSON.stringify(vista));
   const teno = cierra('faro-teno') || cierra('kayak-punta-teno');
   const malGlobo = IDIOMAS.filter(L => m.hoy[L].globo.includes('⚠️ ' + m.frases[L]['faro-teno']) !== teno || m.hoy[L].globo.includes(m.aviso[L]) !== !teno
     || m.abierto[L].globo.includes(m.frases[L]['faro-teno']) || !m.abierto[L].globo.includes('⚠️ ' + m.aviso[L]));

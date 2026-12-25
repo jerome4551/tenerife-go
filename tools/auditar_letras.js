@@ -56,7 +56,7 @@ for (const f of ficheros) {
 // el asistente: rotulos y respuestas, no las claves
 for (const f of fs.readdirSync(path.join(RAIZ, 'faq')).filter(f => /^[a-z]{2,3}\.json$/.test(f))) {
   const d = JSON.parse(fs.readFileSync(path.join(RAIZ, 'faq', f), 'utf8'));
-  for (const e of d.e || []) mirar('faq/' + f + ' ' + e.id, e.l + '\n' + e.a);
+  for (const e of d.e || []) mirar('faq/' + f + ' ' + e.id, [e.l, e.a, e.n, e.x].filter(Boolean).join('\n'));
 }
 console.log('  textos mirados........ ' + mirados);
 console.log(fallos ? '\n' + fallos + ' palabra(s) sin sus letras' : '  palabras sin sus letras: 0\n\n  OK');

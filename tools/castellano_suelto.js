@@ -211,6 +211,8 @@ function textos(L) {
     const e = fqes.get(x.id) || {};
     r.push({ donde: 'faq ' + x.id + '.l', es: e.l, txt: x.l });
     r.push({ donde: 'faq ' + x.id + '.a', es: e.a, txt: x.a });
+    if (x.n) r.push({ donde: 'faq ' + x.id + '.n', es: e.n, txt: x.n });
+    if (x.x) r.push({ donde: 'faq ' + x.id + '.x', es: e.x, txt: x.x });
   }
   const pv = lee('idiomas/privacidad/' + L + '.json'), pves = lee('idiomas/privacidad/es.json');
   for (const [k, v] of Object.entries(pv)) if (typeof v === 'string') r.push({ donde: 'privacidad ' + k, es: pves[k], txt: v });

@@ -883,6 +883,10 @@
    "version": "1.0",
    "lugares": [
     "benijo"
+   ],
+   "en_su_lugar": [
+    "roque-bodegas",
+    "almaciga"
    ]
   },
   "pla-15": {
@@ -892,6 +896,9 @@
    "version": "1.0",
    "lugares": [
     "faro-teno"
+   ],
+   "en_su_lugar": [
+    "mir-archipenque"
    ]
   },
   "pla-16": {

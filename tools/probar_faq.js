@@ -318,7 +318,7 @@ let malos = 0;
     ['pl', 'Dzień dobry', 'greet'], ['pl', 'Cześć!', 'greet'], ['pl', 'Dziękuję bardzo', 'thanks'], ['pl', 'Dzięki', 'thanks'],
     ['bg', 'Здравейте', 'greet'], ['bg', 'Добър ден', 'greet'], ['bg', 'Благодаря ви', 'thanks'], ['bg', 'Мерси', 'thanks'],
     ['zh', '你好', 'greet'], ['zh', '您好！', 'greet'], ['zh', '谢谢', 'thanks'], ['zht', '你好', 'greet'], ['zht', '謝謝您', 'thanks'],
-    ['zh', '你好，我想去海滩', 'cat'], ['pl', 'Dzień dobry, gdzie jest plaża', 'kb'], ['es', 'hola, ¿qué playas hay en el norte?', 'cat'],
+    ['zh', '你好，我想去海滩', 'cat'], ['pl', 'Dzień dobry, gdzie jest plaża', 'cat'], ['es', 'hola, ¿qué playas hay en el norte?', 'cat'],
     ['pl', 'północna część', 'no'], ['pl', 'część wyspy', 'no'], ['pl', 'najlepsza część', 'no'],
     ['ro', 'Bună!', 'greet'], ['ro', 'Bună ziua', 'greet'], ['ro', 'Bună dimineața', 'greet'], ['ro', 'Salut', 'greet'],
     ['ro', 'Mulțumesc', 'thanks'], ['ro', 'Vă mulțumesc', 'thanks'], ['ro', 'Mersi', 'thanks'], ['ro', 'plajă bună', 'no'],
@@ -337,10 +337,19 @@ let malos = 0;
      lista, porque CHAT_CATS trae el singular y el plural; en los otros idiomas solo estaba el rótulo del menú, que
      va en plural, y «stacja paliw», «Tierarzt» o «belvédère» se quedaban sin respuesta (lo vio la sesión del
      rumano en polaco). Van en faq/fuente/intenciones/<idioma>.json las que no tenían ninguna respuesta y no están
-     en una clave de la base: «Apotheke» o «plage» ya llevan a su respuesta, y «Leuchtturm» está en «leuchtturm
-     teno», que tiene la suya. */
+     en una clave de la base: «Apotheke» ya lleva a su respuesta, y «Leuchtturm» está en «leuchtturm teno», que tiene
+     la suya. «plage», «Strand», «spiaggia», «strand» y «plaża» se dejaron fuera por lo mismo, y con eso «plage de Las
+     Teresitas» daba la respuesta general de las playas y nunca Las Teresitas (61 de las 70 playas, en los cinco), y
+     «plage de Benijo», ni una palabra de que está cerrada: entran el 25/12/2026, y la respuesta de siempre sigue
+     saliendo encima de la lista. «plaża» y «plaza» son lo mismo sin tildes: la «plaza» de «Plaza de España» no es una
+     playa ('no': ni la categoría). */
   console.log('');
   const SINGULAR = [
+    ['fr', 'plage', 'playa'], ['fr', 'plage de Las Teresitas', 'playa'], ['de', 'Strand', 'playa'], ['de', 'Strand Las Teresitas', 'playa'],
+    ['de', 'an den Stränden im Süden', 'playa'], ['it', 'spiaggia', 'playa'], ['it', 'spiaggia di Las Teresitas', 'playa'],
+    ['nl', 'strand', 'playa'], ['nl', 'strand Las Teresitas', 'playa'], ['pl', 'plaża', 'playa'], ['pl', 'plaża Las Teresitas', 'playa'],
+    ['pl', 'na plaży Las Teresitas', 'playa'], ['pl', 'Plaza de España', 'no'], ['pl', 'gdzie jest Plaza del Charco', 'no'],
+    ['bg', 'плажа', 'playa'], ['bg', 'плажът Las Teresitas', 'playa'], ['es', 'Plaza de España', 'no'],
     ['fr', 'ville', 'ciudad'], ['fr', 'commune', 'municipio'], ['fr', 'vétérinaire', 'veterinario'],
     ['fr', 'port commercial', 'puerto_comercial'], ['fr', 'port de plaisance', 'puerto_ocio'], ['fr', 'belvédère', 'mirador'],
     ['fr', 'point de vue', 'mirador'], ['fr', 'office de tourisme', 'oficina_turismo'], ['fr', 'office du tourisme', 'oficina_turismo'],
@@ -371,7 +380,7 @@ let malos = 0;
     await ctx.TG_FAQ.cambiarA(lang);
     ctx.currentLang = lang;
     const r = ctx.chatResolve(preg, null) || {}, ks = (r.cats && r.cats.keys) || [];
-    const ok = r.kind === 'cat' && ks.indexOf(esperada) >= 0;
+    const ok = esperada === 'no' ? ks.indexOf('playa') < 0 : r.kind === 'cat' && ks.indexOf(esperada) >= 0;
     if (!ok) malos++;
     console.log((ok ? '  ok  ' : ' FALLA') + ' [' + lang + '] ' + preg + '   → ' + r.kind + (ks.length ? ' ' + ks.join(',') : ''));
   }
@@ -461,8 +470,14 @@ let malos = 0;
     const ok = hay ? g.indexOf(aviso) === 0 : g.indexOf('⚠️') !== 0;
     if (!ok) malos++;
     console.log((ok ? '  ok  ' : ' FALLA') + ' [' + lang + '] pla-13 ' + (hay ? 'lleva el aviso de tei-01 y tei-06' : 'sin aviso, como tei-01 y tei-06'));
+    /* Y lo de detras no dice lo contrario (25/12/2026, nota 158): tei-06, «¿Se puede subir andando?», avisaba de que solo
+       pueden ir personas expertas, con crampones y piolet, y seguia con «🥾 Sí» y por donde se sube. Dice con que condiciones,
+       y manda al teleferico a quien no pueda; vale con el aviso y sin el. */
+    const detras = a6.slice(n), ok6 = !/^\W*(?:S[íì]|Yes|Oui|Ja|Tak|Да|Da|可以)(?!\p{L})/u.test(detras) && /volcanoteide\.com/.test(detras);
+    if (!ok6) malos++;
+    console.log((ok6 ? '  ok  ' : ' FALLA') + ' [' + lang + '] tei-06, detras del aviso: ' + detras.slice(0, 60) + '…');
   }
-  mirados += NIEVE.length + NO_NIEVE.length + IDIOMAS_TEIDE.length;
+  mirados += NIEVE.length + NO_NIEVE.length + 2 * IDIOMAS_TEIDE.length;
   console.log('\n' + malos + ' fallos de ' + (CASOS.length + mirados)
     + (saltadas ? '   (' + saltadas + ' saltada(s) por idioma que la app no tiene)' : ''));
   process.exit(malos ? 1 : 0);

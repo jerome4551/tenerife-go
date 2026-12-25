@@ -16,6 +16,11 @@ Entrada : faq/fuente/*.json             los bloques tal y como se redactaron
                                         (window.TGO_NATIVO), por id y por
                                         idioma, donde la de la web no seria
                                         verdad dentro de ella; sale como "n"
+          faq/fuente/cerrado/respuestas.json lo que se contesta mientras el
+                                        lugar que nombra la respuesta esta
+                                        «cerrado», por id y por idioma, y los
+                                        lugares que propone en su lugar; sale
+                                        como "x" y "r"
 
 Salida  : faq/<idioma>.json  lo que descarga el movil, solo su idioma
           faq/indice.json    cat/volatil/bloque; solo lo leen los controles
@@ -33,10 +38,16 @@ claves de busqueda, ningun texto que lea el usuario.
 Una entrada con "contacto": true sale con "c": 1 y el asistente pinta debajo
 el boton para escribirle a Jerome (la de «algo falla»).
 
-Una entrada con "lugares": [ids] (25/12/2026) nombra lugares que hoy pueden
-estar cerrados; sale con "s": [ids] y, mientras su ficha diga «cerrado», el
-asistente pone delante la frase del cierre (AVISO_CIERRE, en index.html). El
-dia que la ficha cambie, la respuesta vuelve sola a ser la de siempre.
+Una entrada con "lugares": [id] (25/12/2026) nombra un lugar que hoy puede
+estar cerrado; sale con "s": [id] y, mientras su ficha diga «cerrado», el
+asistente no da la respuesta de siempre: da la frase del cierre (AVISO_CIERRE,
+en index.html) y la de faq/fuente/cerrado/, que no manda alli. La frase sola
+delante de la de siempre no bastaba: decia que la carretera de Punta de Teno
+esta cortada y, a renglon seguido, que se va en la guagua lanzadera. Por eso
+aqui se exige que cada entrada con "lugares" traiga la suya, en todos los
+idiomas y distinta de la de siempre, y que nombre UN lugar: con dos, la que se
+escribe para el cierre de uno mandaria al otro. El dia que la ficha cambie, la
+respuesta vuelve sola a ser la de siempre.
 
 No inventa nada: si un idioma le falta a una entrada, se planta.
 """
@@ -189,6 +200,35 @@ def main():
             nativo[id_] = porL
             indice[id_]['nativo'] = True
 
+    # lo que se contesta mientras el lugar que nombra una entrada esta cerrado:
+    # una por cada entrada con «lugares», ni mas ni menos
+    cerrado = {}
+    fc = os.path.join(FUENTE, 'cerrado', 'respuestas.json')
+    app = open(os.path.join(RAIZ, 'index.html'), encoding='utf-8').read()
+    for id_, v in (json.load(open(fc, encoding='utf-8')) if os.path.exists(fc) else {}).items():
+        if id_.startswith('_'): continue
+        if id_ not in porid:
+            print(f'cerrado/respuestas.json: {id_} no es ninguna entrada'); return 1
+        e, porL = porid[id_], {k: t for k, t in v.items() if k != 'en_su_lugar'}
+        if len(e.get('lugares') or []) != 1:
+            print(f'cerrado/respuestas.json: {id_} tiene que nombrar un lugar, y uno solo, en «lugares» (nombra {e.get("lugares")})'); return 1
+        faltan = [L for L in idiomas if not str(porL.get(L, '')).strip()]
+        sobran = sorted(set(porL) - set(idiomas) - (set() if ro_activo else {'ro'}))
+        if faltan or sobran:
+            print(f'cerrado/respuestas.json: {id_} sin {faltan} o con idiomas que la app no tiene {sobran}'); return 1
+        iguales = [L for L in idiomas if porL[L].strip() == e['a'][L].strip()]
+        if iguales:
+            print(f'cerrado/respuestas.json: {id_} es la respuesta de siempre en {iguales}'); return 1
+        otros = v.get('en_su_lugar') or []
+        malos = [x for x in otros if x in e['lugares'] or f'{{ id:"{x}"' not in app]
+        if not otros or malos:
+            print(f'cerrado/respuestas.json: {id_}, «en_su_lugar»: al menos un lugar de la app, y otro que el cerrado {malos}'); return 1
+        cerrado[id_] = v
+        indice[id_]['en_su_lugar'] = otros
+    faltan = [e['id'] for e in entradas if e.get('lugares') and e['id'] not in cerrado]
+    if faltan:
+        print(f'faq/fuente/cerrado/respuestas.json no dice que contestar con el lugar cerrado en: {" ".join(faltan)}'); return 1
+
     # ── controles antes de escribir nada ──────────────────────────────
     ids = [e['id'] for e in entradas]
     rep = [i for i, c in collections.Counter(ids).items() if c > 1]
@@ -227,6 +267,7 @@ def main():
             if e.get('contacto'): fila['c'] = 1
             if e.get('lugares'): fila['s'] = e['lugares']
             if e['id'] in nativo: fila['n'] = nativo[e['id']][L]
+            if e['id'] in cerrado: fila['x'], fila['r'] = cerrado[e['id']][L], cerrado[e['id']]['en_su_lugar']
             filas.append(fila)
         salida = {'v': 1, 'lang': L, 'e': filas}
 

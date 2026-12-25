@@ -166,8 +166,9 @@ for (const [id, inf] of Object.entries(indice)) {
   for (const L of IDIOMAS) {
     const x = porId(L).get(id);
     if (x && !!inf.contacto !== (x.c === 1)) mal(L + '/' + id + ': el boton de contacto no coincide con el indice');
-    // y los lugares que nombra y pueden estar cerrados (25-12-2026; lo que hace la app con ellos, probar_estado.js)
+    // y el lugar que nombra y puede estar cerrado, con lo que propone en su lugar (25-12-2026; lo que hace la app, probar_estado.js)
     if (x && JSON.stringify(inf.lugares || []) !== JSON.stringify(x.s || [])) mal(L + '/' + id + ': los lugares no coinciden con el indice');
+    if (x && JSON.stringify(inf.en_su_lugar || []) !== JSON.stringify(x.r || [])) mal(L + '/' + id + ': lo que propone en su lugar no coincide con el indice');
   }
 }
 
@@ -250,6 +251,28 @@ for (const id of NATIVAS) {
     }
   }
 }
+/* ── 9. las respuestas del cierre ─────────────────────────────────────
+   Una entrada con "s" (el lugar que nombra y que puede estar cerrado) lleva
+   lo que se contesta mientras lo este ("x", de faq/fuente/cerrado/) y lo que
+   propone en su lugar ("r"); y al reves. En todos los idiomas y en el suyo,
+   distinta de la de siempre: la de siempre con la frase del cierre delante es
+   lo que mandaba a Punta de Teno en la guagua que no sale (25-12-2026). Que la
+   app de la una o la otra segun la ficha, tools/probar_estado.js. */
+const CON_CIERRE = Object.keys(indice).filter(id => (indice[id].lugares || []).length);
+for (const L of IDIOMAS) for (const x of ficheros[L].e)
+  if ((x.x || x.r) && CON_CIERRE.indexOf(x.id) < 0) mal(L + '/' + x.id + ': lleva respuesta del cierre y no nombra ningun lugar que se pueda cerrar');
+for (const id of CON_CIERRE) {
+  const es = porId('es').get(id), en = porId('en').get(id);
+  for (const L of IDIOMAS) {
+    const x = porId(L).get(id);
+    if (!x || !x.x || !x.x.trim()) { mal(L + '/' + id + ': nombra un lugar que se puede cerrar y no dice que contestar entonces'); continue; }
+    if (!(x.r || []).length) mal(L + '/' + id + ': la respuesta del cierre no propone nada en su lugar');
+    if (x.x === x.a) mal(L + '/' + id + ': la respuesta del cierre es la de siempre');
+    if (ESCRITURA[L] && !ESCRITURA[L].test(x.x)) mal(L + '/' + id + ': la respuesta del cierre no tiene ni un caracter de su alfabeto');
+    if (L !== 'es' && es && x.x === es.x) mal(L + '/' + id + ': la respuesta del cierre es la del castellano');
+    if (L !== 'es' && L !== 'en' && en && x.x === en.x) mal(L + '/' + id + ': la respuesta del cierre es la del ingles');
+  }
+}
 const ctxN = { places: [], LANGS, currentLang: 'es', window: { TGO_NATIVO: true }, fetch: ctx.fetch };
 vm.createContext(ctxN);
 vm.runInContext(modulo + '\n' + core + '\nthis.TG_FAQ=TG_FAQ;this.chatNorm=chatNorm;this.chatTokens=chatTokens;this.chatMatchKB=chatMatchKB;', ctxN);
@@ -297,6 +320,7 @@ const otras = [];
   }
   console.log('  entradas.................. ' + ids.length + ' x ' + IDIOMAS.length + ' idiomas = ' + mirado);
   console.log('  de la app de las tiendas.. ' + NATIVAS.length + ' x ' + IDIOMAS.length + ' idiomas = ' + nativas + ' (' + NATIVAS.join(' ') + ')');
+  console.log('  del cierre................ ' + CON_CIERRE.length + ' x ' + IDIOMAS.length + ' idiomas (' + CON_CIERRE.map(id => id + ': ' + indice[id].lugares.join(' ')).join(', ') + ')');
   console.log('  idiomas................... ' + IDIOMAS.join(' '));
   console.log('  se llega a ellas.......... ' + (mirado - perdidas) + ' de ' + mirado);
   console.log('  su rotulo lleva a otra.... ' + otras.length + (otras.length ? '  (' + otras.slice(0, 4).join(' · ') + (otras.length > 4 ? ' …' : '') + ')' : ''));

@@ -628,7 +628,7 @@ async function textos() {
     if (fs.existsSync(path.join(RAIZ, pf))) for (const [k, t] of Object.entries(json(pf))) mete(pf, k, l, t);
     const bc = 'idiomas/borrar-cuenta/' + l + '.json';
     if (fs.existsSync(path.join(RAIZ, bc))) for (const [k, t] of Object.entries(json(bc))) mete(bc, k, l, t);
-    for (const e of json('faq/' + l + '.json').e || []) { mete('faq/' + l + '.json', e.id + ' (rotulo)', l, e.l); mete('faq/' + l + '.json', e.id, l, e.a); if (e.n) mete('faq/' + l + '.json', e.id + ' (app)', l, e.n); }
+    for (const e of json('faq/' + l + '.json').e || []) { mete('faq/' + l + '.json', e.id + ' (rotulo)', l, e.l); mete('faq/' + l + '.json', e.id, l, e.a); if (e.n) mete('faq/' + l + '.json', e.id + ' (app)', l, e.n); if (e.x) mete('faq/' + l + '.json', e.id + ' (cierre)', l, e.x); }
   }
   const recorre = (o, ruta, l) => { if (typeof o === 'string') { if (l) mete('datos/app-store/ficha.json', ruta, l, o); } else if (o && typeof o === 'object') for (const [k, v] of Object.entries(o)) recorre(v, ruta ? ruta + '.' + k : k, IDI.includes(k) ? k : l); };
   recorre(json('datos/app-store/ficha.json'), '', null);

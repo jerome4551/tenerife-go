@@ -9537,8 +9537,9 @@ const TG_FAQ = (function () {
         answer: (typeof window !== 'undefined' && window.TGO_NATIVO && e.n) ? e.n : e.a,
         follow: (e.f || []).map(function (id) { return rotulo[id]; }).filter(Boolean),
         showContact: e.c === 1,
-        /* los lugares que nombra y que pueden estar cerrados (avisosDeCierre) */
-        lugares: e.s || [],
+        /* el lugar que nombra y que puede estar cerrado (avisosDeCierre); lo que se contesta mientras lo este, que no es la
+           de siempre; y los lugares que esa respuesta propone en su lugar (faq/fuente/cerrado/) */
+        lugares: e.s || [], cerrado: e.x || '', enSuLugar: e.r || [],
         label: e.l
       };
     });
@@ -21365,12 +21366,43 @@ function corteDeCarretera(punto) {
    con la TF-445 cortada desde el 29 de octubre, y la playa de Benijo, cerrada desde julio de 2024 y con multa a quien baje;
    el Asistente decía que a Teno se va en la guagua lanzadera, que no sale, y mandaba a Benijo; y el aparcamiento de
    Buenavista hablaba de esa guagua. Sus fichas ya lo decían: lo que está escrito a mano no miraba su estado. Ahora lo mira,
-   y el día que la ficha deje de estar «cerrado» todo vuelve solo. AVISO_CIERRE: la frase de cada cierre, para ponerla
-   delante de la respuesta que nombra ese lugar («lugares», en faq/fuente). Lo comprueba tools/probar_estado.js. */
+   y el día que la ficha deje de estar «cerrado» todo vuelve solo. AVISO_CIERRE: la frase de cada cierre, para la respuesta
+   que nombra ese lugar («lugares», en faq/fuente). Lo comprueba tools/probar_estado.js. */
 const AVISO_CIERRE = { 'faro-teno': 'corteTf445', 'benijo': 'cierreBenijo' };
 function avisosDeCierre(ids) {
   return (ids || []).filter(id => AVISO_CIERRE[id] && places.some(p => p && p.id === id && p.estado === 'cerrado'))
     .map(id => '⚠️ ' + tx(AVISO_CIERRE[id]));
+}
+/* Y LO QUE SE NOMBRA (nota 158, ese mismo día). La primera frase del aviso de una ficha, si empieza por «⚠️», en el idioma de
+   la app. Es la cuenta de «Antes de salir» (primeraFrase, en modulos/antes.js, que explica por qué no vale cortar en el primer
+   punto: «seit dem 29. Oktober», «3.715 m», «2026 г. поради»); está también aquí porque ese módulo solo se pide al tocar su
+   tarjeta, y tools/probar_estado.js comprueba que los dos digan lo mismo, ficha a ficha, en los once idiomas. */
+const AVISO_ABREV = /(?:^|[\s(])(?:\d{1,2}|Ctra|Avda|Av|Sr|Sra|Sto|Sta|Dr|St|Nr|Mt|ca|aprox|vgl|bzw)$/;
+function primeraFraseAviso(p) {
+  let d = String((p && localized(p.desc)) || '').trim();
+  if (!/^⚠/.test(d)) return '';
+  d = d.replace(/^⚠\uFE0F?\s*/, '');
+  for (let i = 0; i < d.length; i++) {
+    const c = d.charAt(i);
+    if (c === '\u3002' || c === '\uFF01' || c === '\uFF1F') return d.slice(0, i + 1).trim();
+    if (c !== '.' && c !== '!' && c !== '?') continue;
+    const resto = d.slice(i + 1);
+    if (!resto.trim()) return d.trim();
+    if (!/^\s/.test(resto)) continue;
+    if (c === '.') {
+      if (AVISO_ABREV.test(d.slice(0, i))) continue;
+      const sig = resto.replace(/^\s+/, '').charAt(0);
+      if (sig === sig.toLowerCase() && '\u00AB"\u201C\u201E(\u00BF\u00A1'.indexOf(sig) < 0) continue;
+    }
+    return d.slice(0, i + 1).trim();
+  }
+  return d.trim();
+}
+/* Lo que dice el Asistente de un lugar que hoy no se puede proponer cuando se pregunta por él: su nombre y esa frase */
+function avisoDeLugar(p) {
+  if (!p || lugarSugerible(p)) return '';
+  const f = primeraFraseAviso(p);
+  return '⚠️ ' + nombreLugar(p) + (f ? '\n' + f : '');
 }
 function corteVigente(id) {
   return CORTES_CARRETERA.find(c => c.id === id && corteLugares(c).some(p => p.estado === 'cerrado')) || null;
@@ -31322,13 +31354,17 @@ function chatNombreCat(k){
    gasolineras. En frances no la pedia: «Stations les moins chères» no lleva
    «Stations-service», y salia el «no tengo respuesta». */
 var CHAT_CAT_TAMBIEN={gasolinera:['gasolinera_barata']};
+/* Una palabra de categoria que sin tildes es tambien otra (25/12/2026): «plaża», playa en polaco, y la «plaza» de «Plaza de
+   España» quedan las dos en «plaza» (como «cześć» y «część», en CHAT_CORTESIA_SOLA). Vale solo si esta escrita con su
+   tilde; sin ella la pregunta sigue como iba. */
+var CHAT_CAT_CON_TILDE={'plaza':'plaża'};
 function chatCatVocab(k){
   var t=(LANGS[currentLang]&&LANGS[currentLang].categories)||{};
   var v=t[k]?[t[k]]:[],extra=TG_FAQ.categorias()[k],tb=CHAT_CAT_TAMBIEN[k]||[];
   for(var i=0;i<tb.length;i++){if(t[tb[i]])v.push(t[tb[i]]);}
   return extra?v.concat(extra):v;
 }
-function chatDetectCats(padded,tokset,qnc){
+function chatDetectCats(padded,tokset,qnc,escrito){
   var keys=[],labels=[],used={};
   for(var i=0;i<CHAT_CATS.length;i++){
     var c=CHAT_CATS[i],hit=false;
@@ -31346,6 +31382,7 @@ function chatDetectCats(padded,tokset,qnc){
     for(var v=0;v<voc.length;v++){
       var vn=chatNorm(voc[v]);
       if(!vn||!chatCoincide(vn,padded,tokset,qnc||''))continue;
+      if(CHAT_CAT_CON_TILDE[vn]&&String(escrito||'').toLowerCase().normalize('NFC').indexOf(CHAT_CAT_CON_TILDE[vn])<0)continue;
       hit=true;
       var vp=vn.split(' ');
       for(var vq=0;vq<vp.length;vq++)used[vp[vq]]=1;
@@ -31456,8 +31493,44 @@ function chatPalabrasDeIntencion(padded,tokset,qnc){
   }
   return w;
 }
-/* La respuesta, con lo cerrado que nombra dicho delante (AVISO_CIERRE). */
-function chatRespuesta(item){return avisosDeCierre(item.lugares).concat(item.answer).join('\n\n');}
+/* LA RESPUESTA, Y LO CERRADO. Mientras el lugar que nombra este «cerrado», la de siempre no sale: con la frase del cierre
+   delante (AVISO_CIERRE) decia que la carretera de Punta de Teno esta cortada y, a renglon seguido, que se va en la guagua
+   lanzadera, que TITSA tiene suspendida; y que Benijo esta cerrada, y que se vaya a sus playas (informe del 25/12/2026: «hay
+   que sustituir la recomendación mientras dure el cierre, no solo añadirle una advertencia»). Va la frase y la respuesta del
+   cierre (faq/fuente/cerrado/). Sin ella -un faq/ guardado en el movil de antes de que existiera- va la frase sola. */
+function chatRespuesta(item){
+  var av=avisosDeCierre(item.lugares);
+  if(!av.length)return item.answer;
+  if(item.cerrado&&chatEnSuLugar(item).length)av.push(item.cerrado);
+  return av.join('\n\n');
+}
+/* Lo que esa respuesta propone en su lugar. Si algo de eso tampoco se puede proponer ya, la respuesta tampoco vale: []. */
+function chatEnSuLugar(item){
+  if(!avisosDeCierre(item.lugares).length)return [];
+  chatBuildIndex();
+  var l=(item.enSuLugar||[]).map(chatById);
+  return l.every(lugarSugerible)?l:[];
+}
+/* LO QUE SE NOMBRA Y HOY NO SE PUEDE PROPONER (25/12/2026). «Playa de Benijo», «plage de Benijo», «¿está abierta la playa de
+   Las Gaviotas?» o «surf en Benijo» sacan la lista de alrededor, que no lleva lo cerrado, y nada decia que lo que se nombra lo
+   esta. De los que casan igual de bien con lo escrito (Benijo es una playa, una zona de surf, una webcam y dos senderos) mandan
+   los de la categoria que se pide; si no hay ninguno, el primero, que es el que da nombre a la lista. Si alguno de esos si se
+   puede proponer («despegue de parapente» son varios), no se dice nada: esta en la lista. */
+function chatEsDeCategoria(p,keys){
+  if(keys.indexOf(p.category)>=0)return true;
+  for(var i=0;p.cats&&i<p.cats.length;i++){if(keys.indexOf(p.cats[i])>=0)return true;}
+  return false;
+}
+function chatCerradoNombrado(matches,keys){
+  var m0=matches[0],suyos=[];
+  if(!m0)return null;
+  for(var i=0;i<matches.length;i++){if(matches[i].s===m0.s&&chatEsDeCategoria(matches[i].p,keys))suyos.push(matches[i].p);}
+  if(!suyos.length)suyos.push(m0.p);
+  return suyos.some(lugarSugerible)?null:suyos[0];
+}
+/* El lugar alrededor del que se busca. nombrado: lo dice la pregunta; si no, es el de la ficha que se acaba de ver, que ya
+   enseño su aviso. */
+function chatAncla(p,nombrado){return {lat:p.lat,lng:p.lng,name:nombreLugar(p),id:p.id,nombrado:nombrado};}
 function chatEntradaPorId(id){
   var l=TG_FAQ.entradas();
   for(var i=0;i<l.length;i++){if(l[i].id===id)return l[i];}
@@ -31562,11 +31635,11 @@ function chatResolve(question,pos){
      gasolinera «Tgas · Carretera TF-5 Santa Cruz-Icod» parecia una pregunta
      por restaurantes. */
   var cats;
-  if(qn0===qn)cats=chatDetectCats(padded,tokset,qnc);
+  if(qn0===qn)cats=chatDetectCats(padded,tokset,qnc,question);
   else{
     var tk0=chatTokens(qn0),ts0={};
     for(var i9=0;i9<tk0.length;i9++){var tv9=chatTokVariants(tk0[i9]);for(var v9=0;v9<tv9.length;v9++)ts0[tv9[v9]]=1;}
-    cats=chatDetectCats(' '+qn0+' ',ts0,chatSinEsp(qn0));
+    cats=chatDetectCats(' '+qn0+' ',ts0,chatSinEsp(qn0),question);
   }
   var zone=null;
   for(var z1=0;z1<toks.length;z1++){var zk=CHAT_ZONE_W[toks[z1]];if(zk&&!(z1>0&&(toks[z1-1]==='aeropuerto'||toks[z1-1]==='airport'))&&!(currentLang==='ro'&&toks[z1]==='este')){zone=zk;break;}}
@@ -31633,6 +31706,12 @@ function chatResolve(question,pos){
     }
   }
   var elPoi=function(){return empate.length>1?{kind:'poiList',list:empate}:{kind:'poi',p:best.p,kb:kbDelLugar};};
+  /* Y si contesta la base («¿se puede nadar en Benijo?»), solo lo «cerrado»: en lo «restringido» sus nombres llevan palabras
+     de cualquier pregunta («pico», «acceso», «cumbre») y las respuestas del Teide ya dicen lo del hielo. */
+  var elKb=function(){
+    var c=best&&best.strong&&best.s>=6?chatCerradoNombrado(matches,cats.keys):null;
+    return {kind:'kb',item:kbr.item,cerrado:c&&c.estado==='cerrado'?c:null};
+  };
 
   /* «SOCORRO» ES UNA PLAYA Y ES PEDIR AYUDA. Hasta el 12/10/2026 ganaba el
      nombre del sitio y abria la Playa El Socorro, tambien a quien lo escribia
@@ -31703,7 +31782,7 @@ function chatResolve(question,pos){
       if(kn2.length>fn.length&&(' '+kn2+' ').indexOf(best.f)>=0&&chatCoincide(kn2,padded,tokset,qnc))kbSobreLugar=true;
     }
   }
-  if(kbSobreLugar&&!zone)return {kind:'kb',item:kbr.item};
+  if(kbSobreLugar&&!zone)return elKb();
   /* Y al reves: la clave de la base es el nombre del lugar («roques de
      garcia», «barranco del infierno»). Gana la ficha, que es lo que se ha
      escrito; antes salia la lista de toda la categoria (montanas, senderos)
@@ -31716,19 +31795,19 @@ function chatResolve(question,pos){
       if(kn3&&(kp3.indexOf(best.f)>=0||best.f.indexOf(kp3)>=0)&&chatCoincide(kn3,padded,tokset,qnc))kbDelLugar=kbr.item;
     }
   }
-  if(whatWas&&bigName)return {kind:'what',anchor:{lat:best.p.lat,lng:best.p.lng,name:nombreLugar(best.p),id:best.p.id}};
+  if(whatWas&&bigName)return {kind:'what',anchor:chatAncla(best.p,true)};
 
   var askIdent=padded.indexOf(' que es ')>=0||padded.indexOf(' que son ')>=0||padded.indexOf(' what is ')>=0||padded.indexOf(' ce este ')>=0||padded.indexOf(' ce e ')>=0||padded.indexOf(' ce sunt ')>=0;
   var kbGuard=!zone&&!(cats.keys.length&&sToks.length);
-  if(kbr&&kbr.sc>=5&&!zone&&!bigName&&(!cats.keys.length||askIdent))return {kind:'kb',item:kbr.item};
-  if(kbr&&askIdent&&!zone&&!bigName)return {kind:'kb',item:kbr.item};
-  if(kbr&&askInfo&&kbGuard&&(!bigName||leftoverAll>0))return {kind:'kb',item:kbr.item};
+  if(kbr&&kbr.sc>=5&&!zone&&!bigName&&(!cats.keys.length||askIdent))return elKb();
+  if(kbr&&askIdent&&!zone&&!bigName)return elKb();
+  if(kbr&&askInfo&&kbGuard&&(!bigName||leftoverAll>0))return elKb();
 
   if(whereHit&&best&&best.strong&&best.s>=6&&(!sec||best.s>=sec.s)&&!catFuera)return elPoi();
 
   var namePick=best&&best.strong&&best.s>=10&&(!sec||best.s>=sec.s+3||best.s>=25);
   var townPick=namePick&&(best.p.category==='pueblo'||best.p.category==='ciudad'||best.p.category==='municipio');
-  if(townPick&&kbr&&leftoverAll>0&&!catFuera)return {kind:'kb',item:kbr.item};
+  if(townPick&&kbr&&leftoverAll>0&&!catFuera)return elKb();
 
   if(namePick&&!whatHit&&!cats.keys.length)return elPoi();
   if(namePick&&!whatHit&&cats.keys.length&&bigName&&!catFuera)return elPoi();
@@ -31739,18 +31818,18 @@ function chatResolve(question,pos){
   }
 
   var anchor=null;
-  if(best&&((best.strong&&best.s>=6)||(sToks.length===1&&best.s>=3)))anchor={lat:best.p.lat,lng:best.p.lng,name:nombreLugar(best.p),id:best.p.id};
+  if(best&&((best.strong&&best.s>=6)||(sToks.length===1&&best.s>=3)))anchor=chatAncla(best.p,true);
   if(!anchor&&nearHit&&chatLastPoiId){
     var lp=chatById(chatLastPoiId);
-    if(lp)anchor={lat:lp.lat,lng:lp.lng,name:nombreLugar(lp),id:lp.id};
+    if(lp)anchor=chatAncla(lp,false);
   }
 
   if(whatHit){
     if(anchor)return {kind:'what',anchor:anchor};
     if(pos&&nearHit)return {kind:'what',pos:pos};
     if(zone)return {kind:'what',zone:zone};
-    if(kbr)return {kind:'kb',item:kbr.item};
-    if(nearHit&&best)return {kind:'what',anchor:{lat:best.p.lat,lng:best.p.lng,name:nombreLugar(best.p),id:best.p.id}};
+    if(kbr)return elKb();
+    if(nearHit&&best)return {kind:'what',anchor:chatAncla(best.p,true)};
     if(nearHit)return {kind:'needGeo'};
     return {kind:'askZone'};
   }
@@ -31759,7 +31838,7 @@ function chatResolve(question,pos){
     /* «cerca de» un lugar que se nombra; si lo que casa es una palabra suelta
        que no dice ningun lugar («gasolineras mas baratas cerca de mi»: el
        «mas» de una etiqueta), cerca es de quien pregunta, no de ese sitio */
-    if(nearHit&&!anchor&&best&&(best.strong||best.s>=3))anchor={lat:best.p.lat,lng:best.p.lng,name:nombreLugar(best.p),id:best.p.id};
+    if(nearHit&&!anchor&&best&&(best.strong||best.s>=3))anchor=chatAncla(best.p,true);
     if(nearHit&&!anchor&&!pos)return {kind:'needGeo'};
     var usePos=(nearHit&&!anchor)?pos:null;
     // la respuesta de la base que casa por el nombre del lugar («garachico»)
@@ -31769,10 +31848,10 @@ function chatResolve(question,pos){
        en pocas palabras…») y esa iba encima de la lista de asociaciones y
        servicios de apoyo. Delante va el 112, en todos los idiomas. */
     if(cats.keys.indexOf('ayuda')>=0)kbCat=chatEntradaPorId(CHAT_ID_EMERGENCIA);
-    return {kind:'cat',cats:cats,zone:zone,anchor:anchor,pos:usePos,kb:kbCat};
+    return {kind:'cat',cats:cats,zone:zone,anchor:anchor,pos:usePos,kb:kbCat,cerrado:anchor&&anchor.nombrado?chatCerradoNombrado(matches,cats.keys):null};
   }
 
-  if(kbr)return {kind:'kb',item:kbr.item};
+  if(kbr)return elKb();
 
   if(best&&best.strong&&best.s>=6){
     var lst=[];
@@ -32259,9 +32338,18 @@ function chatPoisPack(list,ref){
     var q=list[i],sub;
     if(ref)sub=chatKmTxt(chatDistKm(ref.lat,ref.lng,q.lat,q.lng))+' · '+chatTrim(localized(q.cat),24);
     else sub=chatTrim(localized(q.cat),34);
+    /* lo que hoy no se puede proponer solo llega aqui porque se ha preguntado por su nombre: que se vea antes de tocarlo */
+    if(!lugarSugerible(q))sub='⚠️ '+chatTrim(primeraFraseAviso(q)||sub,60);
     out.push({id:q.id,emoji:q.emoji,name:nombreLugar(q),sub:sub});
   }
   return out;
+}
+/* Delante de una lista o de una respuesta de la base, el aviso de lo que se nombra (chatCerradoNombrado; en «qué hacer», el
+   lugar alrededor del que se busca), si no lo dice ya la respuesta: por ser la suya, o con la misma frase */
+function chatConAviso(r,texto){
+  var a=r.anchor,p=r.kind==='what'?(a&&a.nombrado?chatById(a.id):null):r.cerrado,av=avisoDeLugar(p),f=av&&primeraFraseAviso(p),kb=r.kb||r.item;
+  if(!av||(kb&&kb.lugares&&kb.lugares.indexOf(p.id)>=0)||(f&&texto.indexOf(f)>=0))return texto;
+  return av+'\n\n'+texto;
 }
 function chatBuildReply(r){
   var out={answer:'',follow:null,showContact:false,pois:null,actions:null,pending:null,lastPoi:null};
@@ -32351,7 +32439,7 @@ function chatBuildReply(r){
       if(ref)pool.sort(function(a,b){return chatDistKm(ref.lat,ref.lng,a.lat,a.lng)-chatDistKm(ref.lat,ref.lng,b.lat,b.lng);});
       zTxt=r.anchor?chatFmt(chatT('nearOf'),{a:r.anchor.name}):(r.pos?chatT('nearYou'):(zk?chatZoneTxt(zk):''));
       if(!pool.length){
-        out.answer=chatFmt(chatT('catNone'),{label:r.cats.label,zone:zTxt?' '+zTxt:''});
+        out.answer=chatConAviso(r,chatFmt(chatT('catNone'),{label:r.cats.label,zone:zTxt?' '+zTxt:''}));
         out.follow=chatT('qrZonesFull');break;
       }
       top=pool.slice(0,6);
@@ -32363,6 +32451,7 @@ function chatBuildReply(r){
         out.answer=chatFmt(chatT('catIntro'),{label:r.cats.label,zone:zTxt?' '+zTxt:'',n:pool.length});
         out.follow=(zk||ref)?chatT('qrHome'):chatT('qrZones');
       }
+      out.answer=chatConAviso(r,out.answer);
       out.pois=chatPoisPack(top,ref);
       out.actions=[{label:chatT('viewAll'),run:chatMakeShowSet(ids,r.cats.label+(zTxt?' '+zTxt:''))}];
       if(!zk&&!ref)out.pending={type:'cat',keys:r.cats.keys.slice(0),label:r.cats.label};
@@ -32377,7 +32466,7 @@ function chatBuildReply(r){
       zTxt=r.anchor?chatFmt(chatT('nearOf'),{a:r.anchor.name}):(r.pos?chatT('nearYou'):(zk?chatZoneTxt(zk):''));
       top=pool.slice(0,7);
       ids=[];for(i=0;i<top.length;i++)ids.push(top[i].id);
-      out.answer=chatFmt(chatT('whatIntro'),{zone:zTxt?' '+zTxt:''});
+      out.answer=chatConAviso(r,chatFmt(chatT('whatIntro'),{zone:zTxt?' '+zTxt:''}));
       out.pois=chatPoisPack(top,ref);
       out.actions=[{label:chatT('viewAll'),run:chatMakeShowSet(ids,chatT('whatLbl')+(zTxt?' '+zTxt:''))}];
       out.follow=chatT('qrHome');
@@ -32387,7 +32476,8 @@ function chatBuildReply(r){
          llevar {N} lugares y {L} idiomas y que salgan CONTADOS. La de
          cambiar idioma decia "elige entre 8" y nombraba ocho cuando ya
          habia diez; escrita a mano volveria a envejecer sola. */
-      out.answer=chatFmt(chatRespuesta(r.item),{N:N,L:nIdiomasListos()});
+      out.answer=chatConAviso(r,chatFmt(chatRespuesta(r.item),{N:N,L:nIdiomasListos()}));
+      ids=chatEnSuLugar(r.item);if(ids.length)out.pois=chatPoisPack(ids,null);
       out.follow=r.item.follow||chatT('qrHome');if(r.item.showContact)out.showContact=true;break;
     case 'askZone':
       out.answer=chatT('askZone');out.follow=chatT('qrZonesFull');out.pending={type:'what'};break;
@@ -32519,7 +32609,7 @@ function addBotMessage(text,quickReplies,showContact,extra){
     }
     if(showContact)msgs.appendChild(chatBuildContactBtn());
     setQuickReplies(quickReplies||[]);
-    scrollChat();
+    scrollChat(div);
     chatIsTyping=false;
   },700+Math.random()*400);
 }
@@ -32536,9 +32626,14 @@ function setQuickReplies(items){
     })(items[i]);
   }
 }
-function scrollChat(){
+/* Hasta el final; y con «desde» (la respuesta que acaba de salir), hasta el principio de esa respuesta si no cabe entera. De
+   una respuesta larga solo se veia el final: con su lista debajo, el «⚠️» de que el sitio esta cerrado quedaba arriba, fuera
+   de la vista (25/12/2026). La que cabe se ve como siempre: el navegador no baja mas alla del final. */
+function scrollChat(desde){
   var msgs=document.getElementById('chat-messages');if(!msgs)return;
-  setTimeout(function(){msgs.scrollTop=msgs.scrollHeight;},50);
+  setTimeout(function(){
+    msgs.scrollTop=desde?msgs.scrollTop+desde.getBoundingClientRect().top-msgs.getBoundingClientRect().top-8:msgs.scrollHeight;
+  },50);
 }
 
 // ── Entrada del usuario ───────────────────────────────────────────

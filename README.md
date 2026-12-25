@@ -226,6 +226,14 @@ anterior hasta volver a calcular. En la caja de la dirección, lo que nombra una
 las estaciones e intercambiadores del catálogo de TITSA; «Estación de bombeo» no las da, y
 lo de OpenStreetMap sigue debajo. Lo comprueba `tools/probar_ab.js`, en los once idiomas.
 
+**El Asistente y lo cerrado** (desde el 25 de diciembre de 2026). Mientras el lugar que nombra una
+respuesta esté «cerrado» en su ficha, la respuesta de siempre no sale: va la frase del cierre y otra,
+escrita para el cierre, que no manda allí y propone algo en su lugar (`faq/fuente/cerrado/respuestas.json`,
+en los once idiomas; `generar_faq.py` exige una por cada entrada con «lugares»). Si ese algo se cierra
+también, va la frase sola. Quien nombra un lugar cerrado («playa de Benijo», «plage de Benijo», «¿está
+abierta…?») lee primero que lo está, con la frase de su ficha. El día que la ficha deja de estar «cerrado»,
+vuelve sola la de siempre. Lo comprueba `tools/probar_estado.js`.
+
 Cada línea lleva su `nombre`: los sitios por los que pasa, separados por « — ».
 Desde el 12 de diciembre de 2026 (nota 131), quince que decían sitios por los que
 no pasan (la 111, «Santa Cruz — Los Cristianos (Autopista)», acaba en Costa Adeje;
