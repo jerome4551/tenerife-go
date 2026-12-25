@@ -9770,7 +9770,6 @@ Object.assign(UI_TX, {
   "catGrpMiradores": {"es":"Miradores","en":"Viewpoints","fr":"Belvédères","de":"Aussichtspunkte","it":"Punti panoramici","nl":"Uitzichtpunten","zh":"观景台","zht":"觀景台","bg":"Панорамни места", pl: "Punkty widokowe", ro: "Puncte de belvedere"},
   "catGrpMercadillos": {"es":"Mercadillos","en":"Markets","fr":"Marchés","de":"Märkte","it":"Mercatini","nl":"Markten","zh":"集市","zht":"市集","bg":"Пазари", pl: "Targi lokalne", ro: "Piețe locale"},
   "catGrpPractico": {"es":"Lo Práctico","en":"Practical","fr":"Pratique","de":"Praktisches","it":"Utilità","nl":"Praktisch","zh":"实用信息","zht":"實用資訊","bg":"Полезно", pl: "Praktyczne", ro: "Informații practice"},
-  "catPetsZona": {"es":"Con mascotas 🐾","en":"Pet-friendly 🐾","fr":"Animaux acceptés 🐾","de":"Haustiere willkommen 🐾","it":"Pet friendly 🐾","nl":"Huisdieren welkom 🐾","zh":"宠物友好区 🐾","zht":"寵物友善區 🐾","bg":"Зона за домашни любимци 🐾", pl: "Przyjazne zwierzętom 🐾", ro: "Cu animale de companie 🐾"},
   "catSoloBus": {"es":"Solo accesibles en bus","en":"Bus-accessible only","fr":"Accessibles en bus uniquement","de":"Nur mit dem Bus erreichbar","it":"Solo raggiungibili in autobus","nl":"Alleen bereikbaar met de bus","zh":"仅限公交可达","zht":"僅限公車可達","bg":"Само достъпните с автобус", pl: "Tylko dostępne autobusem", ro: "Doar locuri accesibile cu autobuzul"},
   "catSoloBusSub": {"es":"Paradas TITSA en 500 m","en":"TITSA stops within 500 m","fr":"Arrêts TITSA à moins de 500 m","de":"TITSA-Haltestellen im Umkreis von 500 m","it":"Fermate TITSA entro 500 m","nl":"TITSA-haltes binnen 500 m","zh":"500 米内有 TITSA 站点","zht":"500 公尺內有 TITSA 站點","bg":"Спирки на TITSA в рамките на 500 м", pl: "Przystanki TITSA w promieniu 500 m", ro: "Stații TITSA pe o rază de 500 m"},
   "catMostrarTodos": {"es":"Mostrar todos","en":"Show all","fr":"Tout afficher","de":"Alle anzeigen","it":"Mostra tutti","nl":"Alles tonen","zh":"显示全部","zht":"顯示全部","bg":"Покажи всички", pl: "Pokaż wszystkie", ro: "Afișați tot"},
@@ -9882,6 +9881,8 @@ Object.assign(UI_TX, {
      de banoHoySub y banoHoyNinguna (écartées, ausgeschlossen, vallen af...). */
   "banoHoyAemet": {"es":"⚠️ Quedan fuera las playas de las costas con aviso de AEMET para hoy.","en":"⚠️ Beaches on coasts with an AEMET warning for today are left out.","fr":"⚠️ Les plages des côtes en alerte AEMET aujourd’hui sont écartées.","de":"⚠️ Strände an Küsten mit AEMET-Warnung für heute werden ausgeschlossen.","it":"⚠️ Sono escluse le spiagge delle coste con un’allerta AEMET per oggi.","nl":"⚠️ Stranden aan kusten met een AEMET-waarschuwing voor vandaag vallen af.","zh":"⚠️ 已排除今天有 AEMET 预警的海岸上的海滩。","zht":"⚠️ 已排除今天有 AEMET 預警的海岸上的海灘。","bg":"⚠️ Плажовете по бреговете с предупреждение от AEMET за днес не са включени.", pl: "⚠️ Plaże na wybrzeżach z ostrzeżeniem AEMET na dziś są pomijane.", ro: "⚠️ Sunt excluse plajele de pe coastele cu avertizare AEMET pentru azi."},
   "banoHoyNingunaAemet": {"es":"Hoy no hay ninguna playa que recomendar: donde el mar lo permite, AEMET tiene aviso en la costa.","en":"No beach to recommend today: where the sea allows it, AEMET has a warning for the coast.","fr":"Aucune plage à recommander aujourd’hui : là où la mer le permet, l’AEMET a une alerte en cours sur la côte.","de":"Heute ist kein Strand zu empfehlen: wo das Meer es zulässt, gilt eine AEMET-Warnung für die Küste.","it":"Oggi nessuna spiaggia da consigliare: dove il mare lo permette, c’è un’allerta AEMET sulla costa.","nl":"Vandaag geen strand aan te raden: waar de zee het toelaat, geldt een AEMET-waarschuwing voor de kust.","zh":"今天没有可推荐的海滩：海况允许的地方，AEMET 都对海岸发布了预警。","zht":"今天沒有可推薦的海灘：海況允許的地方，AEMET 都對海岸發布了預警。","bg":"Днес няма плаж за препоръчване: където морето позволява, има предупреждение от AEMET за крайбрежието.", pl: "Dziś nie ma plaży, którą można polecić: tam, gdzie pozwala morze, obowiązuje ostrzeżenie AEMET dla wybrzeża.", ro: "Azi nu putem recomanda nicio plajă: acolo unde marea o permite, AEMET a emis avertizări pentru coastă."},
+  /* Se piden al abrir el 🌊 (nota 153): si no llegan, se dice, con las palabras de MAR_T.error */
+  "banoHoyError": {"es": "No se han podido consultar los datos de las playas. Vuelva a intentarlo más tarde.", "en": "Beach data could not be loaded. Please try again later.", "fr": "Impossible de consulter les données des plages. Réessayez plus tard.", "de": "Die Stranddaten konnten nicht abgerufen werden. Bitte später erneut versuchen.", "it": "Non è stato possibile consultare i dati delle spiagge. Riprovi più tardi.", "nl": "De strandgegevens konden niet worden opgehaald. Probeer het later opnieuw.", "zh": "无法获取海滩数据。请稍后再试。", "zht": "無法取得海灘資料。請稍後再試。", "bg": "Данните за плажовете не можаха да бъдат заредени. Опитайте пак по-късно.", "pl": "Nie udało się pobrać danych o plażach. Proszę spróbować później.", "ro": "Datele despre plaje nu au putut fi consultate. Încercați din nou mai târziu."},
   /* De noche no se recomienda ninguna playa (nota 153). La regla es la de la guia SOS, «nunca de noche» (sosPla18), con
      sus palabras en cada idioma; va tambien detras del consejo de cada costa (marConsejo). */
   "banoNoche": {"es": "De noche no se bañe.", "en": "Do not swim at night.", "fr": "Ne vous baignez pas la nuit.", "de": "Nachts nicht baden.", "it": "Non faccia il bagno di notte.", "nl": "Zwem ’s nachts niet.", "zh": "夜间请勿下水。", "zht": "夜間請勿下水。", "bg": "Не се къпете през нощта.", "pl": "Nie kąpać się w nocy.", "ro": "Nu faceți baie noaptea."},
@@ -10424,7 +10425,7 @@ function repintarModulosIdioma() {
   if (typeof marRender === 'function' && typeof marData !== 'undefined' && marData) marRender();
   // "Banate aqui hoy": igual. Sin esto se quedaba en el idioma con el
   // que se pinto y solo cambiaba al cerrar y reabrir el panel del mar.
-  // Usa la cache de viento (30 min), asi que no dispara red.
+  // Con el panel abierto sale de lo guardado; cerrado, no hace nada.
   if (typeof renderBanoHoy === 'function') renderBanoHoy();
   // El panel de guaguas tambien: las etiquetas de grupo y la nota de
   // la 325 son traducidas y se quedaban en el idioma anterior.
@@ -33441,6 +33442,7 @@ function marFetch(force, ligero) {
   if (marLoading) return;
   if (!force) {
     var c = marCacheRead();
+    if (c && ligero) { marUpdateBtn(c); return; }
     if (c) { marData = c; marRender(); return; }
   }
   /* La ligera del arranque va por su cuenta: solo enciende el boton (nota 153). Compartia marLoading y marData con la
@@ -33690,7 +33692,9 @@ function marToggle() {
   if (!p) return;
   var abierto = (p.style.display === 'block');
   p.style.display = abierto ? 'none' : 'block';
-  if (!abierto) marFetch(false, false);   // completa, con las 24 h
+  if (abierto) return;
+  marFetch(false, false);   // completa, con las 24 h
+  if (typeof renderBanoHoy === 'function') renderBanoHoy();   // y las playas, que se piden solo aqui (nota 153)
 }
 
 // Si alguna costa esta en nivel peligroso, el boton lo avisa sin
@@ -33735,8 +33739,9 @@ function marInit() {
   });
 
   // Consulta silenciosa al arrancar: solo para encender el aviso del boton
-  // si hay mar peligroso. No abre nada ni molesta.
-  setTimeout(function () { marFetch(true, true); }, 4000);
+  // si hay mar peligroso. No abre nada ni molesta. Si lo guardado aun vale,
+  // sale de ahi. Es lo unico que el mar pide sin tocar nada: 7 puntos.
+  setTimeout(function () { marFetch(false, true); }, 4000);
 }
 
 if (document.readyState !== 'loading') { marInit(); }
@@ -33763,7 +33768,9 @@ window.TGO_MAR = {
   hora:       marHora,
   /* para el bloque de avisos de AEMET, que vive fuera de este: cuando
      cambian los costeros de hoy, las costas se vuelven a pintar con ellos */
-  repintar:   function () { if (marData) marRender(); }
+  repintar:   function () { if (marData) marRender(); },
+  // lo que se dice mientras llega, tambien en «Báñese hoy aquí»
+  consultando: function () { return marTx('loading'); }
 };
 
 /* --- NOTIFICACIONES DIARIAS --------------------------------------
@@ -39549,8 +39556,7 @@ function banoCaducar(){
 function banoAlVencer(){
   clearTimeout(banoReloj);
   banoCaducar();
-  const p=document.getElementById('mar-panel');
-  if(p && p.style.display==='block'){
+  if(banoALaVista()){
     renderBanoHoy();
     try{ window.TGO_MAR.repintar(); }catch(e){}   // al ponerse o salir el sol cambia tambien el consejo de las costas
   }
@@ -39560,10 +39566,23 @@ document.addEventListener('visibilitychange', function(){
   if(document.visibilityState==='visible' && banoVence && Date.now()>=banoVence) banoAlVencer();
 });
 
+/* Solo con el panel del mar delante (Jerome, 25 de diciembre de 2026; nota 153). Se pedia a los 1,2 s de abrir la app,
+   aunque nadie tocara el 🌊: 96 playas en dos consultas, 192 de las 10.000 que Open-Meteo da al dia a cada conexion, y con
+   unos 50 arranques en la misma wifi el panel fallaba para todos. Ahora, al abrirlo (marToggle), y lo guardado vale su
+   media hora. La regla esta aqui y no en quien llama: cambiar de idioma tambien las pedia. */
+function banoALaVista(){
+  const p=document.getElementById('mar-panel');
+  return !!p && p.style.display==='block';
+}
+function banoTitulo(){
+  var tr = (typeof LANGS !== 'undefined' && LANGS[currentLang]) ? LANGS[currentLang] : LANGS.es;
+  return '<div class="bano-hoy-head">\u{1F3D6}\uFE0F '+escapeHtml(tr.banoHoyTitle || 'Banate hoy aqui:')+'</div>';
+}
+
 // La cifra y su unidad, con conUnidad: «0,6 m» en es/fr/de/it/nl/pl, «0.6 m» en en, «0,6 м» en bg, «0.6米» en zh
 async function renderBanoHoy(nueva){
   const holder=document.getElementById('bano-hoy-holder');
-  if(!holder) return;
+  if(!holder || !banoALaVista()) return;
   const apagar = function(){ holder.innerHTML=''; holder.style.display='none'; };
 
   // Sin el criterio del panel del mar no se recomienda nada: es la unica
@@ -39585,15 +39604,26 @@ async function renderBanoHoy(nueva){
   }).filter(Boolean);
 
   banoCaducar();
+  // Sin playas que enseñar todavia, se dice y se guarda su sitio: si no, al llegar empujarian lo que se estuviera
+  // leyendo o tocando. Si salen de lo guardado, esto no llega a verse.
+  if(!holder.querySelector('[data-bano-id]')){
+    holder.innerHTML = banoTitulo() + '<div class="bano-hoy-sub" style="min-height:2.6em">'+escapeHtml(window.TGO_MAR.consultando())+'</div>'+
+      '<div class="bano-hoy-cards" aria-hidden="true">'+'<span class="bano-chip bano-hueco" style="min-height:53px;opacity:.5;pointer-events:none"></span>'.repeat(3)+'</div>';
+    holder.style.display='block';
+  }
   const r = await fetchPlayasHoyCached(ids, nueva===true);
   if(window.TGO_SOL.noche(Date.now())){ banoDeNoche(holder); return; }   // se ha puesto el sol mientras contestaba
-  if(!r){ banoVence=0; apagar(); return; }   // sin dato real no se inventa nada
+  if(!r){   // sin dato real no se inventa nada, y se dice: antes el hueco se quedaba vacio
+    banoHasta(window.TGO_SOL.pone(Date.now()));
+    holder.innerHTML = banoTitulo() + '<div class="bano-hoy-nada">'+escapeHtml(tx('banoHoyError'))+'</div>';
+    holder.style.display='block';
+    return;
+  }
   const datos = r.data;
   banoHasta(Math.min(r.ts + BANO_CACHE_TTL, window.TGO_SOL.pone(Date.now())));
 
   var tr = (typeof LANGS !== 'undefined' && LANGS[currentLang]) ? LANGS[currentLang] : LANGS.es;
   var lang = currentLang || 'es';
-  var title  = tr.banoHoyTitle   || 'Banate hoy aqui:';
   var subTxt = (tr.banoHoySub    || 'Datos de viento y mar: {h}').split('{h}').join(window.TGO_AVISOS ? window.TGO_AVISOS.momento(r.hora) : '');
   var nadaTxt= tr.banoHoyNinguna || 'Hoy no hay ninguna playa que recomendar.';
   var sinSocTxt = tr.banoHoySinSocorrista || 'Sin socorrista';
@@ -39626,8 +39656,7 @@ async function renderBanoHoy(nueva){
       return a.waveH-b.waveH;                                                     // desempate real
     }).slice(0,3);
 
-  var cab = '<div class="bano-hoy-head">\u{1F3D6}\uFE0F '+escapeHtml(title)+'</div>'+
-            '<div class="bano-hoy-sub">'+escapeHtml(subTxt)+'</div>'+
+  var cab = banoTitulo() + '<div class="bano-hoy-sub">'+escapeHtml(subTxt)+'</div>'+
             (quitadasAemet && aptas.length ? '<div class="bano-hoy-aemet">'+escapeHtml(tx('banoHoyAemet'))+'</div>' : '');
 
   if(!aptas.length){
@@ -39690,13 +39719,10 @@ function goToPlace(id){
 }
 
 (function(){
-  var marBtn=document.getElementById('mar-btn');
-  if(marBtn){ marBtn.addEventListener('click', function(){ banoCaducar(); setTimeout(renderBanoHoy, 300); }); }
   // ↻ refrescaba solo las costas: las playas se quedaban con su hora de antes
   var marRef=document.getElementById('mar-refresh');
   if(marRef){ marRef.addEventListener('click', function(){ renderBanoHoy(true); }); }
 })();
-setTimeout(renderBanoHoy, 1200);
 </script>
 
 

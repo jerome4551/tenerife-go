@@ -2595,13 +2595,6 @@
   },
   {
    "tabla": "(anonima)",
-   "clave": "catPetsZona",
-   "forma": "texto",
-   "es": "Con mascotas 🐾",
-   "ro": "Cu animale de companie 🐾"
-  },
-  {
-   "tabla": "(anonima)",
    "clave": "catSoloBus",
    "forma": "texto",
    "es": "Solo accesibles en bus",
@@ -3229,6 +3222,13 @@
    "forma": "texto",
    "es": "Hoy no hay ninguna playa que recomendar: donde el mar lo permite, AEMET tiene aviso en la costa.",
    "ro": "Azi nu putem recomanda nicio plajă: acolo unde marea o permite, AEMET a emis avertizări pentru coastă."
+  },
+  {
+   "tabla": "(anonima)",
+   "clave": "banoHoyError",
+   "forma": "texto",
+   "es": "No se han podido consultar los datos de las playas. Vuelva a intentarlo más tarde.",
+   "ro": "Datele despre plaje nu au putut fi consultate. Încercați din nou mai târziu."
   },
   {
    "tabla": "(anonima)",
