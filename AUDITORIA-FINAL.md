@@ -16026,6 +16026,32 @@ repone. Con tres averías a propósito, las tres en rojo.
 **La auditoría entera**, sobre `509e96b`, por tramos y en dos carriles, de las 21:37 del 24 a la 01:40 UTC del 25 de
 diciembre: los doce tramos y la app para las tiendas, en verde, sin ningún rojo.
 
+## La prueba del cielo, dos veces más: esperar a lo que se toca, y el paso que toca (25 de diciembre)
+
+**De dónde sale.** Al unir lo de la 475 con `main`, `auditar_cielo.js` salió en rojo. Vuelto a pasar sin tocarlo,
+salió en rojo por otra cosa. Ninguna de las dos es de la 475, ni un fallo de la app: son de la prueba.
+
+**El foco en «Apunte al cielo», a veces.** La prueba esperaba un rato fijo y tocaba: a los 200 ms, el nombre del astro
+del círculo, y a los 90, el buscador. El nombre lo pone el primer cuadro de la carta; antes no hay nada escrito ni
+nada que abrir, y la app no abre nada. No volvió a salir en siete pasadas seguidas; con el procesador seis veces más
+lento, en 3 de 20 vueltas (una, la misma caída en el mismo punto). Del rojo de esa noche solo se guardó el final del
+mensaje: la línea es la misma; que la causa fuera esta es lo más probable, no está probado. Ahora espera a que el
+nombre esté y a que el buscador tenga el foco: 0 de 20.
+
+**El paso de satélite, siempre, desde los datos del 24 de diciembre a las 22:12.** La prueba mira el botón de la guía
+media hora antes de un paso y espera «en directo». Media hora antes del Hubble de las 19:26 pasaba la Tiangong (de
+18:55 a 18:59): la guía la daba a ella, con «Llévame» a secas, que es lo que toca. La prueba no miraba de qué satélite
+era la parada; ahora exige que sea ese, con su hora, y si no, va al paso siguiente. Con los 21 ficheros de satélites
+que guarda el historial, la regla de antes falla en uno, el de esa noche; la nueva, en ninguno.
+
+**Que siga cazando.** Tres averías a propósito en la app, las tres en rojo: una hora de margen para los satélites, el
+foco que se pierde al cerrar la ficha y el buscador, y el círculo que nunca dice el nombre. Solo cambia
+`tools/auditar_cielo.js`.
+
+**Tras unir con `main`** (8d87b34: solo alertas, avisos de AEMET, terremotos y satélites), con la misma huella de
+parche, los controles que leen esos ficheros, los de los avisos, el SOS y la app, en verde; y el cielo entero, con sus
+fuentes y ya arreglada la prueba, 377 controles, todos en verde.
+
 ## La política de privacidad · lo que decía y lo que la app hace
 
 Decía dos cosas que no eran ciertas, en los diez idiomas:
