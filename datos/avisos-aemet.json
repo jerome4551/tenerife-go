@@ -3,8 +3,8 @@
  "canal": "https://www.aemet.es/documentos_d/eltiempo/prediccion/avisos/rss/CAP_AFAP6596_RSS.xml",
  "web": "https://www.aemet.es/es/eltiempo/prediccion/avisos?p=6596",
  "aemet": {
-  "fichero": "Z_CAP_C_LEMM_20261225102429_AFAP6596.tar.gz",
-  "publicado": "2026-12-25T10:24:29+00:00",
+  "fichero": "Z_CAP_C_LEMM_20261225172235_AFAP6596.tar.gz",
+  "publicado": "2026-12-25T17:22:35+00:00",
   "titulo": "Estado completo de avisos para Tenerife",
   "alcance": "2026-12-27T23:59:59+00:00",
   "zonas_isla": [
@@ -16,10 +16,10 @@
    "659603C"
   ]
  },
- "consultado": "2026-12-25T16:48:28Z",
+ "consultado": "2026-12-25T17:55:56Z",
  "avisos": [
   {
-   "id": "2.49.0.0.724.0.ES.20261225102429.659601VSVI26121798194269",
+   "id": "2.49.0.0.724.0.ES.20261225172235.659601VSVI26151798219355",
    "nivel": "amarillo",
    "fenomeno": "VS",
    "fenomeno_es": "Polvo en suspensión",
@@ -36,9 +36,9 @@
      ]
     }
    ],
-   "inicio": "2026-12-25T10:00:00+00:00",
-   "fin": "2026-12-26T11:59:59+00:00",
-   "emitido": "2026-12-25T10:24:29Z",
+   "inicio": "2026-12-25T17:00:00+00:00",
+   "fin": "2026-12-26T14:59:59+00:00",
+   "emitido": "2026-12-25T17:22:35Z",
    "es": {
     "descripcion": "Visibilidad: 3000 m.",
     "instruccion": "Esté atento. Manténgase informado de la predicción meteorológica más actualizada. Se pueden producir daños moderados a personas y bienes, especialmente a aquellos vulnerables o en zonas expuestas al fenómeno."
@@ -49,7 +49,7 @@
    }
   },
   {
-   "id": "2.49.0.0.724.0.ES.20261225102429.659602VSVI26121798194269",
+   "id": "2.49.0.0.724.0.ES.20261225172235.659602VSVI26151798219355",
    "nivel": "amarillo",
    "fenomeno": "VS",
    "fenomeno_es": "Polvo en suspensión",
@@ -66,9 +66,9 @@
      ]
     }
    ],
-   "inicio": "2026-12-25T10:00:00+00:00",
-   "fin": "2026-12-26T11:59:59+00:00",
-   "emitido": "2026-12-25T10:24:29Z",
+   "inicio": "2026-12-25T17:00:00+00:00",
+   "fin": "2026-12-26T14:59:59+00:00",
+   "emitido": "2026-12-25T17:22:35Z",
    "es": {
     "descripcion": "Visibilidad: 3000 m.",
     "instruccion": "Esté atento. Manténgase informado de la predicción meteorológica más actualizada. Se pueden producir daños moderados a personas y bienes, especialmente a aquellos vulnerables o en zonas expuestas al fenómeno."
@@ -79,7 +79,7 @@
    }
   },
   {
-   "id": "2.49.0.0.724.0.ES.20261225102429.659603VSVI26121798194269",
+   "id": "2.49.0.0.724.0.ES.20261225172235.659603VSVI26151798219355",
    "nivel": "amarillo",
    "fenomeno": "VS",
    "fenomeno_es": "Polvo en suspensión",
@@ -96,9 +96,9 @@
      ]
     }
    ],
-   "inicio": "2026-12-25T10:00:00+00:00",
-   "fin": "2026-12-26T11:59:59+00:00",
-   "emitido": "2026-12-25T10:24:29Z",
+   "inicio": "2026-12-25T17:00:00+00:00",
+   "fin": "2026-12-26T14:59:59+00:00",
+   "emitido": "2026-12-25T17:22:35Z",
    "es": {
     "descripcion": "Visibilidad: 3000 m.",
     "instruccion": "Esté atento. Manténgase informado de la predicción meteorológica más actualizada. Se pueden producir daños moderados a personas y bienes, especialmente a aquellos vulnerables o en zonas expuestas al fenómeno."
