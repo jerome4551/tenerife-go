@@ -58,6 +58,15 @@ for (const f of fs.readdirSync(path.join(RAIZ, 'faq')).filter(f => /^[a-z]{2,3}\
   const d = JSON.parse(fs.readFileSync(path.join(RAIZ, 'faq', f), 'utf8'));
   for (const e of d.e || []) mirar('faq/' + f + ' ' + e.id, [e.l, e.a, e.n, e.x].filter(Boolean).join('\n'));
 }
+/* «Virgen» es la etiqueta de seis fichas (cuatro playas, el kayak de Punta de Teno y Buenavista): costa sin tocar. Y hasta el 25 de diciembre de 2026 en cinco idiomas
+   salia la otra virgen: «Jungfrau», «Maagd», «Богородица», «圣母». La palabra buena es la que ya dicen las fichas */
+const VIRGEN = { de: /Jungfrau/i, nl: /Maagd/i, bg: /Богородица|Дева$/i, zh: /圣母|室女|处女/, zht: /聖母|室女|處女/ };
+let santas = 0;
+for (const l in VIRGEN) {
+  const t = JSON.parse(fs.readFileSync(path.join(RAIZ, 'idiomas', 'etiquetas', l + '.json'), 'utf8')).Virgen;
+  if (!t || VIRGEN[l].test(t)) { santas++; fallos++; console.log('  idiomas/etiquetas/' + l + '.json: la etiqueta «Virgen» de una playa dice «' + t + '»'); }
+}
+console.log('  la etiqueta «Virgen».. ' + (santas ? santas + ' idiomas con la que no es' : 'sin tocar, no la Virgen, en los cinco que fallaban'));
 console.log('  textos mirados........ ' + mirados);
-console.log(fallos ? '\n' + fallos + ' palabra(s) sin sus letras' : '  palabras sin sus letras: 0\n\n  OK');
+console.log(fallos ? '\n' + fallos + ' palabra(s) mal escritas o que no son' : '  palabras sin sus letras: 0\n\n  OK');
 process.exit(fallos ? 1 : 0);

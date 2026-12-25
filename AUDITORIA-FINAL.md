@@ -16253,6 +16253,11 @@ tiene la tarjeta azul de aparcamiento, por movilidad reducida, y a los taxis. J�
 kayak». Va en los once idiomas, y el horario, de 8:15 a 20:15, queda solo para quien lleva la embarcación o el
 equipo: de los otros dos la página no da ninguno, y la ficha tampoco.
 
+**Y la etiqueta «Virgen».** Al mirar esa ficha en alemán salió «JUNGFRAU» entre sus etiquetas. La llevan seis fichas
+(cuatro playas, el kayak y Buenavista del Norte), y quiere decir «sin tocar»; en alemán, neerlandés, búlgaro y los
+dos chinos decía la Virgen o una doncella. Ahora, la palabra que ya usan las fichas: «Unberührt», «Ongerept»,
+«Девствена», «未开发» y «未開發». En los otros cinco la palabra vale también para una playa. Lo mira `auditar_letras.js`.
+
 **Las fuentes, el 25 de diciembre.** TITSA, página de la 369: fuera de servicio por desprendimientos hasta que la vía quede
 habilitada. Ayuntamiento de Buenavista del Norte, «Acceso a Punta de Teno»: carretera cerrada, guagua suspendida hasta nuevo
 aviso, y las normas de cuando está abierta. Tenerife ON, PR-TF 58: aviso por la TF-445 y los datos del sendero.
