@@ -16280,6 +16280,45 @@ evento de su calendario, y la imagen, en los once idiomas; `probar_faq.js`, 28 c
 `castellano_suelto.js` y `auditar_registro.js` leen también las respuestas del cierre. Veintinueve averías a propósito, las
 veintinueve en rojo.
 
+## Tres fiestas en su día, y los tres modos: el tiempo, el mar, los avisos, las fiestas, la gasolina y el coche (25 de diciembre)
+
+**De dónde sale.** De la nota 157 de Jérôme, del 25 de diciembre de 2026: el tercer bloque de los tres modos, que va
+apagado, y tres fiestas que la app ponía en un día que no es. Las fiestas sí las nota quien la usa.
+
+| Fiesta | La app decía | Es |
+|---|---|---|
+| Romería de San Isidro (La Orotava) | «Junio», sin día | El domingo, 70 días después de Pascua: el 6 de junio de 2027 |
+| Virgen del Carmen (Puerto de la Cruz) | El 16 de julio, siempre | La embarcación, el martes anterior al 16, o ese día: el 13 de julio de 2027 |
+| Patronales de Adeje | «Del 9 al 18 de octubre», todos los años | Cambian: en 2025, del 7 al 19. Ahora, «Octubre» |
+
+**Regla: una fiesta que no cae siempre el mismo día lleva la cuenta con la que se saca, o solo el mes.**
+`probar_fiestas.js` compara las dos cuentas nuevas con los días en que se celebraron: San Isidro en 2023, 2025 y 2026,
+y el Carmen de 2022 a 2026. En 2024 la romería se cambió por las elecciones europeas, y ese año no sale de ninguna
+cuenta. Los Cristianos ya no está en la ficha del Carmen: el martes es solo el del Puerto, y del día de Los Cristianos
+no hay fuente.
+
+**El tercer bloque de los modos.** Está en `modulos/modos-hoy.js`, que se pide después de `modos-dia.js` y solo con un
+modo puesto: el tiempo por zonas y dónde hace sol, el mar, los avisos, antes de una visita, las fiestas, las
+gasolineras y el coche; y una nota en cada parada de «Mi día». No calcula nada que la app ya calcule: qué zona está
+mejor, el nivel del mar, los avisos, los precios y el coche son los de siempre. Sus textos son otra tabla,
+`MODOS_HOY_UI`, en los once idiomas.
+
+- En el móvil, con un modo puesto, los botones de siempre (🌡️, 🌊, 🎉, 🚗, «Antes de salir» y «Gasolineras cerca»)
+  llevan a estas páginas; en tableta y ordenador, a sus paneles.
+- Nunca dice «sin avisos» si no se ha podido comprobar, ni enseña precios de hace más de dos días. Una fiesta calculada
+  lo lleva escrito, también en el calendario del móvil.
+- La ubicación no sale del móvil al pedir el tiempo: a Open-Meteo se le pide el del punto más cercano, de los 37 de la
+  app. Son seis consultas, y valen media hora; la del mar es la misma del panel de siempre.
+- El día de encender los modos, la política de privacidad tiene que decir lo que se guarda en el móvil: el estilo, la
+  zona, la búsqueda de gasolineras, las fiestas que se siguen y las notas. La frase, en los once idiomas, va en el zip
+  de la nota.
+
+**Los controles.** Nuevos, los dos en `auditar.sh`: `probar_modos_hoy.js` y `modos_avisos.py --comprobar`.
+
+**Lo que no se ha probado.** Ningún iPhone ni Android de verdad: Chromium de móvil y el motor de Safari. El tiempo y el
+mar, con respuestas de mentira que tienen la forma de las de Open-Meteo (`tools/tiempo_prueba.js`). El fichero del
+calendario, abierto en un móvil. Y los textos nuevos no los ha mirado un revisor nativo.
+
 ## La política de privacidad · lo que decía y lo que la app hace
 
 Decía dos cosas que no eran ciertas, en los diez idiomas:
@@ -25234,8 +25273,10 @@ Y cada bloque por separado, si hace falta:
 | `tools/probar_dos_transbordos.js` | A→B con dos transbordos, guagua a guagua, contra el horario de TITSA |
 | `tools/probar_modos.js` | los tres modos: cambiar, «atrás», anchos, idiomas, contraste y la hora del sol |
 | `tools/probar_modos_dia.js` | los tres modos: Mi día, guaguas y A→B; cada hora, contra el horario de TITSA |
+| `tools/probar_modos_hoy.js` · `tools/tiempo_prueba.js` | los tres modos: el tiempo, el mar, los avisos, las fiestas, las gasolineras y el coche; el segundo contesta como Open-Meteo, para las pruebas |
 | `tools/modos_colores.js` | los colores de la app, por papeles: `--aplicar`, `--comprobar BASE` y `--pendientes` |
 | `tools/modos_isla.py` | la isla en dos zonas de «Mi día», del polígono oficial de los municipios |
+| `tools/modos_avisos.py` | la isla de «Avisos oficiales» en las tres zonas de AEMET, contra los contornos que ella manda |
 | `tools/en_webkit.py` | la app en el motor de Safari, sin iPhone; aparte, no va en `auditar.sh` |
 
 `tools/gtfs_red.py` regenera la red desde un GTFS completo. Necesita
