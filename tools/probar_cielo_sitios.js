@@ -9,7 +9,10 @@
  *   2. la frase del aviso, la misma regla para todos: la de «Antes de salir» y la de «Dónde ir» dan la misma, entera y en su
  *      idioma, en todas las fichas que llevan aviso;
  *   3. en la pantalla, en los once idiomas: el museo sale con su aviso debajo, y ningun otro sitio lleva uno que no tenga; si
- *      otro se cierra, sale el suyo; y si el aviso se quita, desaparece.
+ *      otro se cierra, sale el suyo; y si el aviso se quita, desaparece;
+ *   4. las camaras de AEMET en Izaña, para ver si arriba esta despejado ahora: el consejo y su enlace en «Dónde ir», y debajo de la
+ *      prevision de nubes de esta noche (en la de otra noche no, que enseñan lo de ahora). En castellano, la pagina en castellano;
+ *      en los demas, la inglesa.
  *
  *     node tools/probar_cielo_sitios.js PUERTO      (con la app servida en ese puerto, como en tools/auditar.sh) */
 'use strict';
@@ -93,6 +96,36 @@ const ok = (c, txt, det) => {
   const sin = (await lee()).filas.filter(x => x.av.length).length;
   await p.evaluate(() => { const x = places.find(q => q.id === 'museo-ciencia-cosmos'); x.estado = window.__m[0]; x.desc.es = window.__m[1]; });
   ok(/^Museo interactivo/.test(abre) && sin === 0, 'el día que el planetario abra, basta con quitar el aviso de la ficha: desaparece también de «Dónde ir»', { abre, sin });
+
+  console.log('\n4. Las cámaras de AEMET en Izaña');
+  const malC = [];
+  for (const l of IDI) {
+    const r = await p.evaluate(async l => {
+      setLang(l); const S = TG_CIELO.estado, pausa = () => new Promise(x => setTimeout(x, 60));
+      /* una prevision de prueba: medio nublado abajo y nada arriba, desde ayer y para cuatro dias */
+      const h0 = Math.floor(Date.now() / 3600000) * 3600000 - 86400000; S.nubes = Array.from({ length: 96 }, (_, i) => ({ t: h0 + i * 3600000, b: 60, m: 0, a: 0 }));
+      const abre = window.open, vistas = []; window.open = (...a) => { vistas.push(a); return null; };
+      const pulsa = caja => { const x = [...caja.querySelectorAll('.cielo-enlaces button')].find(y => /izana\.aemet\.es/.test(y.textContent)); if (!x) return null; x.click(); return { txt: x.firstChild.textContent, cabe: x.scrollWidth <= x.clientWidth + 1 }; };
+      try {
+        S.fecha = null; S.fechaElegida = false; TG_CIELO.cerrar(); await TG_CIELO.ver('noche'); await pausa();
+        const nubes = () => { const f = document.querySelector('#cielo-cuerpo .cielo-nubes'); return f && f.closest('.cielo-tarjeta'); };
+        const t = nubes(), hoy = t && { frase: t.innerText.includes(tx('cieloConsejoCamaras')), enlace: pulsa(t) };
+        const manana = new Date(Date.parse(S.fecha + 'T12:00:00Z') + 86400000).toISOString().slice(0, 10); await TG_CIELO.ver('noche', manana); await pausa();
+        const t2 = nubes(), otra = t2 && { frase: t2.innerText.includes(tx('cieloConsejoCamaras')), enlace: pulsa(t2) };
+        S.fecha = null; S.fechaElegida = false; await TG_CIELO.ver('donde'); await pausa();
+        const tc = [...document.querySelectorAll('#cielo-cuerpo .cielo-tarjeta')].find(x => x.querySelector('h3') && x.querySelector('h3').textContent === tx('cieloConsejos'));
+        const donde = { segundo: tc.querySelectorAll('li')[1].textContent === tx('cieloConsejoCamaras'), enlace: pulsa(tc) };
+        return { hoy, otra, donde, vistas, frase: tx('cieloConsejoCamaras') };
+      } finally { window.open = abre; S.nubes = null; }
+    }, l);
+    const url = 'https://izana.aemet.es/' + (l === 'es' ? 'webcams-3/' : 'webcams/');
+    if (!r.hoy || !r.hoy.frase || !r.hoy.enlace) malC.push(l + ': no sale con las nubes de esta noche');
+    if (!r.otra || r.otra.frase || r.otra.enlace) malC.push(l + ': sale con las de mañana');
+    if (!r.donde.segundo || !r.donde.enlace) malC.push(l + ': no sale en «Dónde ir»');
+    if (r.vistas.length !== 2 || r.vistas.some(v => v[0] !== url || v[1] !== '_blank' || !/noopener/.test(v[2]))) malC.push(l + ': abre ' + JSON.stringify(r.vistas));
+    if (!/10/.test(r.frase) || !/AEMET/.test(r.frase) || [r.hoy, r.donde].some(x => x && x.enlace && !x.enlace.cabe)) malC.push(l + ': la frase o el botón');
+  }
+  ok(!malC.length, 'en los ' + IDI.length + ' idiomas: debajo de la previsión de nubes de esta noche (y no en la de mañana) y en los consejos de «Dónde ir», con su enlace a la página de AEMET', malC.slice(0, 5).join(' · '));
 
   ok(!errores.length, 'sin errores de página', errores.slice(0, 3).join(' · '));
   await b.close();

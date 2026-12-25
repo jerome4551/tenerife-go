@@ -632,7 +632,10 @@ del Parque Nacional para la noche, del Plan Rector de Uso y Gestión
 (Decreto 182/2025): dónde se puede montar un telescopio, qué luces se
 permiten (el láser, solo en las observaciones guiadas), que no se acampa ni
 se duerme en el coche y que el vivac se reserva antes en Tenerife ON. El
-consejo de antes de subir enlaza la predicción de AEMET para el Teide. Si la
+consejo de antes de subir enlaza la predicción de AEMET para el Teide y, para
+ver si arriba está despejado en ese momento, sus cámaras de Izaña (de cielo
+completo, una de día y otra de noche, con una foto cada 10 minutos); en «Esta
+noche», también debajo de la previsión de nubes (nota 161). Si la
 ficha de un sitio lleva un aviso (`estado`, `verificado`, `fuente` y la primera
 frase, con «⚠️»), «Dónde ir» lo enseña debajo, con la misma frase
 (`primeraFraseAviso`, en `index.html`, la del Asistente y la de «Antes de salir»): así
