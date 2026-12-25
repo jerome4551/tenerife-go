@@ -439,6 +439,9 @@ control probar_cielo_sitios.js node tools/probar_cielo_sitios.js "$PUERTO"
 # «Ver en el mapa del cielo», las 375 filas del catalogo una a una (nota 161): 103 abrian otra ficha o una vacia, y cuatro
 # variables estaban en el punto 0,0 del cielo. Todo eran numeros, y ningun control lo veia.
 control probar_cielo_mapa.js node tools/probar_cielo_mapa.js "$PUERTO"
+# La historia de Teide 1 (nota 161): donde esta, las cifras, que acertar la pregunta no apunte que alguien haya mirado al cielo,
+# lo que se guarda (el dia, en el movil) y que nada diga que el IAC colabora con la app.
+control probar_teide1.js node tools/probar_teide1.js "$PUERTO"
 echo; echo "════════ el perfil y los avatares ════════"
 # Desde el 22 de octubre de 2026. Los avatares (235 desde el 23, con los 36
 # paises de Europa, y 49 de oro) son SVG escritos a mano que la app pinta con

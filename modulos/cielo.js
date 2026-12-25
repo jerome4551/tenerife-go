@@ -1415,6 +1415,49 @@
     "cieloConOrigenVopel": {"es": "un asterismo antiguo (Ptolomeo lo llama «el rizo», junto a la cola de Leo); constelación propia desde el globo de Caspar Vopel ({a})", "en": "an ancient asterism (Ptolemy calls it “the lock”, by Leo’s tail); a constellation of its own since Caspar Vopel’s globe ({a})", "fr": "un astérisme antique (Ptolémée l’appelle « la boucle », près de la queue du Lion) ; constellation à part entière depuis le globe de Caspar Vopel ({a})", "de": "ein antiker Asterismus (Ptolemäus nennt ihn „die Locke“, am Schwanz des Löwen); eigenes Sternbild seit dem Globus von Caspar Vopel ({a})", "it": "un asterismo antico (Tolomeo lo chiama «il ricciolo», presso la coda del Leone); costellazione a sé dal globo di Caspar Vopel ({a})", "nl": "een antiek asterisme (Ptolemaeus noemt het “de lok”, bij de staart van de Leeuw); een eigen sterrenbeeld sinds de globe van Caspar Vopel ({a})", "zh": "古老的星群（托勒密称之为“发绺”，在狮子座的尾巴旁）；自卡斯帕·福佩尔的天球仪（{a} 年）起成为独立星座", "zht": "古老的星群（托勒密稱之為「髮綹」，在獅子座的尾巴旁）；自卡斯帕·福佩爾的天球儀（{a} 年）起成為獨立星座", "bg": "древен астеризъм (Птолемей го нарича „къдрицата“, до опашката на Лъва); самостоятелно съзвездие от глобуса на Каспар Фопел ({a})", "pl": "starożytny asteryzm (Ptolemeusz nazywa go „lokiem”, przy ogonie Lwa); osobny gwiazdozbiór od globusa Caspara Vopela ({a})", "ro": "un asterism antic (Ptolemeu îl numește „bucla”, lângă coada Leului); constelație separată începând cu globul lui Caspar Vopel ({a})"},
     /* ── el tamaño ─────────────────────────────────────────────────────────────── */
     "cieloConArea": {"es": "Tamaño: {a} grados cuadrados, la n.º {r} de 88", "en": "Size: {a} square degrees, number {r} of 88", "fr": "Taille : {a} degrés carrés, la n° {r} sur 88", "de": "Größe: {a} Quadratgrad, Nummer {r} von 88", "it": "Dimensione: {a} gradi quadrati, la n. {r} di 88", "nl": "Grootte: {a} vierkante graden, nummer {r} van 88", "zh": "大小：{a} 平方度，88 个星座中排第 {r}", "zht": "大小：{a} 平方度，88 個星座中排第 {r}", "bg": "Размер: {a} квадратни градуса, № {r} от 88", "pl": "Rozmiar w stopniach kwadratowych: {a}, nr {r} z 88", "ro": "Suprafață (în grade pătrate): {a}; locul {r} din 88"},
+    /* ── LA HISTORIA DE TEIDE 1 (nota 161, 25-12-2026) ─────────────────────────
+       De donde sale cada cosa:
+         · «la primera enana marrón confirmada», que es una enana marron, el tamaño
+           («un radio parecido al de Jupiter»), la masa (unas 55 veces la suya), los
+           2.600 K (unos 2.300 °C; el Sol, unos 5.500) y que las estrellas destruyen
+           el litio: IAC, 25 aniversario del descubrimiento.
+           https://www.iac.es/es/divulgacion/noticias/25-aniversario-del-descubrimiento-de-la-primera-enana-marron
+         · las imagenes del IAC80 (enero de 1994) y el espectro del William Herschel
+           (diciembre de 1994), uno de los objetos mas frios que se conocian: IAC.
+           https://iac.es/en/science-and-technology/publications/teide-1-and-discovery-brown-dwarfs
+         · el articulo: Nature 377, 129, del 14 de septiembre de 1995.
+           https://doi.org/10.1038/377129a0
+         · el litio, con el Keck, el 19 y el 20 de noviembre de 1995, y las 55 ± 15
+           masas de Jupiter: https://arxiv.org/abs/astro-ph/9607002
+         · el lugar y el brillo (TEIDE1, en el codigo): https://arxiv.org/abs/astro-ph/9604079
+           Con I = 18,80 y el ojo hasta la magnitud 6, 12,8 magnitudes: mas de
+           100.000 veces menos luz. En la luz que ve el ojo es aun mas debil.
+         · las seis estrellas que se distinguen: Royal Museums Greenwich (CIELO_DESC, M45).
+       CIRILICO-OK: Роса  es la «Rosa» de Maria Rosa Zapatero Osorio, no una errata de «Роха» (Roja). */
+    "cieloT1Tit": {"es": "Teide 1, la historia que empezó aquí", "en": "Teide 1, the story that began here", "fr": "Teide 1, l’histoire qui a commencé ici", "de": "Teide 1: die Geschichte, die hier begann", "it": "Teide 1, la storia cominciata qui", "nl": "Teide 1, het verhaal dat hier begon", "zh": "Teide 1：从这里开始的故事", "zht": "Teide 1：從這裡開始的故事", "bg": "Teide 1: историята, която започна тук", "pl": "Teide 1 – historia, która zaczęła się tutaj", "ro": "Teide 1, povestea care a început aici"},
+    "cieloT1Intro": {"es": "En enero de 1994, un telescopio del Observatorio del Teide tomó las imágenes en las que se descubrió la primera enana marrón confirmada, según el Instituto de Astrofísica de Canarias (IAC). Se llama Teide 1 y está en las Pléyades, un grupo de estrellas que se ve a simple vista.", "en": "In January 1994 a telescope at the Teide Observatory took the images in which the first confirmed brown dwarf was discovered, according to the Instituto de Astrofísica de Canarias (IAC). It is called Teide 1 and lies in the Pleiades, a group of stars you can see with the naked eye.", "fr": "En janvier 1994, un télescope de l’Observatoire du Teide a pris les images dans lesquelles a été découverte la première naine brune confirmée, selon l’Institut d’astrophysique des Canaries (IAC). Elle s’appelle Teide 1 et se trouve dans les Pléiades, un groupe d’étoiles visible à l’œil nu.", "de": "Im Januar 1994 machte ein Teleskop des Teide-Observatoriums die Aufnahmen, auf denen laut dem Instituto de Astrofísica de Canarias (IAC) der erste bestätigte Braune Zwerg entdeckt wurde. Er heißt Teide 1 und liegt in den Plejaden, einer Sterngruppe, die mit bloßem Auge zu sehen ist.", "it": "Nel gennaio 1994 un telescopio dell’Osservatorio del Teide scattò le immagini in cui fu scoperta la prima nana bruna confermata, secondo l’Istituto di Astrofisica delle Canarie (IAC). Si chiama Teide 1 e si trova nelle Pleiadi, un gruppo di stelle visibile a occhio nudo.", "nl": "In januari 1994 maakte een telescoop van het Teide-observatorium de opnamen waarop volgens het Instituto de Astrofísica de Canarias (IAC) de eerste bevestigde bruine dwerg werd ontdekt. Hij heet Teide 1 en staat in de Plejaden, een groep sterren die met het blote oog te zien is.", "zh": "1994年1月，泰德天文台的一台望远镜拍下了一批图像；据加那利天体物理研究所（IAC）介绍，第一颗得到确认的褐矮星就是从中发现的。它名为Teide 1，位于昴星团，那是一群肉眼可见的恒星。", "zht": "1994年1月，泰德天文台的一台望遠鏡拍下了一批影像；據加那利天體物理研究所（IAC）介紹，第一顆得到確認的棕矮星就是從中發現的。它名為Teide 1，位於昴宿星團，那是一群肉眼可見的恆星。", "bg": "През януари 1994 г. телескоп на обсерваторията Тейде заснема изображенията, на които според Института по астрофизика на Канарските острови (IAC) е открито първото потвърдено кафяво джудже. То се нарича Teide 1 и се намира в Плеядите – група звезди, която се вижда с просто око.", "pl": "W styczniu 1994 roku teleskop Obserwatorium Teide wykonał zdjęcia, na których według Instytutu Astrofizyki Wysp Kanaryjskich (IAC) odkryto pierwszego potwierdzonego brązowego karła. Nazywa się Teide 1 i znajduje się w Plejadach, grupie gwiazd widocznej gołym okiem.", "ro": "În ianuarie 1994, un telescop al Observatorului Teide a făcut imaginile în care a fost descoperită prima pitică maro confirmată, potrivit Institutului de Astrofizică al Insulelor Canare (IAC). Se numește Teide 1 și se află în Pleiade, un grup de stele care se vede cu ochiul liber."},
+    "cieloT1Leer": {"es": "Leer la historia", "en": "Read the story", "fr": "Lire l’histoire", "de": "Die Geschichte lesen", "it": "Tutta la storia", "nl": "Lees het verhaal", "zh": "阅读故事", "zht": "閱讀故事", "bg": "Прочетете историята", "pl": "Cała historia", "ro": "Citiți povestea"},
+    "cieloT1CartaPie": {"es": "Las seis estrellas que casi todo el mundo distingue, con el norte arriba. La cruz marca el lugar de Teide 1: a simple vista, ahí no se ve nada.", "en": "The six stars most people can make out, with north at the top. The cross marks where Teide 1 is: with the naked eye, you see nothing there.", "fr": "Les six étoiles que presque tout le monde distingue, avec le nord en haut. La croix marque l’endroit où se trouve Teide 1 : à l’œil nu, on n’y voit rien.", "de": "Die sechs Sterne, die fast jeder erkennt, mit Norden oben. Das Kreuz markiert die Stelle von Teide 1: Mit bloßem Auge ist dort nichts zu sehen.", "it": "Le sei stelle che quasi tutti distinguono, con il nord in alto. La croce segna il posto di Teide 1: a occhio nudo, lì non si vede nulla.", "nl": "De zes sterren die bijna iedereen onderscheidt, met het noorden boven. Het kruis geeft de plek van Teide 1 aan: met het blote oog is daar niets te zien.", "zh": "大多数人能分辨出的六颗星，上方为北。十字标出Teide 1的位置：肉眼在那里什么也看不到。", "zht": "大多數人能分辨出的六顆星，上方為北。十字標出Teide 1的位置：肉眼在那裡什麼也看不到。", "bg": "Шестте звезди, които почти всеки различава; север е горе. Кръстчето показва мястото на Teide 1: с просто око там не се вижда нищо.", "pl": "Sześć gwiazd, które rozróżnia prawie każdy; północ jest u góry. Krzyżyk wskazuje miejsce Teide 1: gołym okiem nic tam nie widać.", "ro": "Cele șase stele pe care le distinge aproape oricine, cu nordul în sus. Crucea marchează locul lui Teide 1: cu ochiul liber, acolo nu se vede nimic."},
+    "cieloT1CartaAria": {"es": "Carta de las Pléyades, con el norte arriba y el este a la izquierda. Con nombre: {e}. Una cruz, al norte de {a}, marca el lugar de Teide 1.", "en": "Chart of the Pleiades, with north at the top and east on the left. Named stars: {e}. A cross, north of {a}, marks where Teide 1 is.", "fr": "Carte des Pléiades, avec le nord en haut et l’est à gauche. Étoiles nommées : {e}. Une croix, au nord d’{a}, marque l’endroit où se trouve Teide 1.", "de": "Karte der Plejaden, mit Norden oben und Osten links. Sterne mit Namen: {e}. Ein Kreuz nördlich von {a} markiert die Stelle von Teide 1.", "it": "Carta delle Pleiadi, con il nord in alto e l’est a sinistra. Stelle con il nome: {e}. Una croce, a nord di {a}, segna il posto di Teide 1.", "nl": "Kaart van de Plejaden, met het noorden boven en het oosten links. Sterren met naam: {e}. Een kruis ten noorden van {a} geeft de plek van Teide 1 aan.", "zh": "昴星团星图，上方为北，左侧为东。标有名称的恒星：{e}。{a}北面的十字标出Teide 1的位置。", "zht": "昴宿星團星圖，上方為北，左側為東。標有名稱的恆星：{e}。{a}北面的十字標出Teide 1的位置。", "bg": "Карта на Плеядите: север е горе, изток е вляво. Звезди с име: {e}. Кръстче на север от {a} показва мястото на Teide 1.", "pl": "Mapa Plejad: północ u góry, wschód po lewej. Podpisane gwiazdy: {e}. Krzyżyk na północ od gwiazdy {a} wskazuje miejsce Teide 1.", "ro": "Harta Pleiadelor, cu nordul în sus și estul în stânga. Stele cu nume: {e}. O cruce, la nord de {a}, marchează locul lui Teide 1."},
+    "cieloT1Que": {"es": "Qué es una enana marrón", "en": "What a brown dwarf is", "fr": "Ce qu’est une naine brune", "de": "Was ein Brauner Zwerg ist", "it": "Che cos’è una nana bruna", "nl": "Wat een bruine dwerg is", "zh": "什么是褐矮星", "zht": "什麼是棕矮星", "bg": "Какво е кафяво джудже", "pl": "Czym jest brązowy karzeł", "ro": "Ce este o pitică maro"},
+    "cieloT1QueTxt": {"es": "Un cuerpo con más masa que un planeta y menos que una estrella: no le llega para fusionar el hidrógeno, como hace el Sol. Teide 1 es más o menos del tamaño de Júpiter, pero con unas {m} veces su masa, y en la superficie tiene unos {t} °C, menos de la mitad que el Sol.", "en": "A body with more mass than a planet and less than a star: not enough to fuse hydrogen, as the Sun does. Teide 1 is about the size of Jupiter but has some {m} times its mass, and its surface is at about {t} °C, less than half that of the Sun.", "fr": "Un corps plus massif qu’une planète et moins qu’une étoile : pas assez pour fusionner l’hydrogène, comme le fait le Soleil. Teide 1 a à peu près la taille de Jupiter, mais environ {m} fois sa masse, et sa surface est à environ {t} °C, moins de la moitié de celle du Soleil.", "de": "Ein Körper mit mehr Masse als ein Planet und weniger als ein Stern: zu wenig, um wie die Sonne Wasserstoff zu fusionieren. Teide 1 ist ungefähr so groß wie Jupiter, hat aber rund {m}-mal so viel Masse, und seine Oberfläche ist etwa {t} °C heiß, weniger als halb so heiß wie die der Sonne.", "it": "Un corpo con più massa di un pianeta e meno di una stella: non abbastanza per fondere l’idrogeno, come fa il Sole. Teide 1 è grande più o meno come Giove, ma ha circa {m} volte la sua massa, e in superficie ha circa {t} °C, meno della metà del Sole.", "nl": "Een object met meer massa dan een planeet en minder dan een ster: te weinig om waterstof te laten fuseren, zoals de zon doet. Teide 1 is ongeveer zo groot als Jupiter, maar heeft ongeveer {m} keer zijn massa, en aan het oppervlak is het ongeveer {t} °C, minder dan de helft van de zon.", "zh": "质量比行星大、比恒星小的天体：不足以像太阳那样让氢发生聚变。Teide 1的大小与木星差不多，质量却约为木星的{m}倍，表面约{t} °C，不到太阳的一半。", "zht": "質量比行星大、比恆星小的天體：不足以像太陽那樣讓氫發生核融合。Teide 1的大小與木星差不多，質量卻約為木星的{m}倍，表面約{t} °C，不到太陽的一半。", "bg": "Тяло с по-голяма маса от планета и с по-малка от звезда: не му стига, за да слива водород, както прави Слънцето. Teide 1 е горе-долу колкото Юпитер, но масата му е около {m} пъти по-голяма, а на повърхността му е около {t} °C – по-малко от половината на Слънцето.", "pl": "To ciało o masie większej niż planeta i mniejszej niż gwiazda: zbyt małej, by zachodziła w nim fuzja wodoru, jak w Słońcu. Teide 1 ma mniej więcej rozmiar Jowisza, ale masę około {m} razy większą, a na powierzchni ma około {t} °C, mniej niż połowę tego, co Słońce.", "ro": "Un corp cu mai multă masă decât o planetă și mai puțină decât o stea: nu îi ajunge pentru a fuziona hidrogenul, așa cum face Soarele. Teide 1 este cam cât Jupiter, dar are de aproximativ {m} de ori masa lui, iar la suprafață are aproximativ {t} °C, mai puțin de jumătate față de Soare."},
+    "cieloT1Como": {"es": "Cómo se descubrió", "en": "How it was discovered", "fr": "Comment elle a été découverte", "de": "Wie er entdeckt wurde", "it": "Come fu scoperta", "nl": "Hoe hij werd ontdekt", "zh": "发现经过", "zht": "發現經過", "bg": "Как беше открито", "pl": "Jak go odkryto", "ro": "Cum a fost descoperită"},
+    "cieloT1H1": {"es": "En Tenerife, el telescopio IAC80 del Observatorio del Teide toma las imágenes en las que se descubrió.", "en": "On Tenerife, the IAC80 telescope at the Teide Observatory takes the images in which it was discovered.", "fr": "À Tenerife, le télescope IAC80 de l’Observatoire du Teide prend les images dans lesquelles elle a été découverte.", "de": "Auf Teneriffa macht das Teleskop IAC80 des Teide-Observatoriums die Aufnahmen, auf denen er entdeckt wurde.", "it": "A Tenerife, il telescopio IAC80 dell’Osservatorio del Teide scatta le immagini in cui fu scoperta.", "nl": "Op Tenerife maakt de telescoop IAC80 van het Teide-observatorium de opnamen waarop hij werd ontdekt.", "zh": "在特内里费，泰德天文台的IAC80望远镜拍下了发现它的图像。", "zht": "在特內里費，泰德天文台的IAC80望遠鏡拍下了發現它的影像。", "bg": "На Тенерифе телескопът IAC80 на обсерваторията Тейде заснема изображенията, на които беше открито.", "pl": "Na Teneryfie teleskop IAC80 z Obserwatorium Teide wykonuje zdjęcia, na których go odkryto.", "ro": "În Tenerife, telescopul IAC80 al Observatorului Teide face imaginile în care a fost descoperită."},
+    "cieloT1H2": {"es": "En La Palma, el telescopio William Herschel analiza su luz: era uno de los astros más fríos que se conocían.", "en": "On La Palma, the William Herschel Telescope analyses its light: it was one of the coolest objects known at the time.", "fr": "À La Palma, le télescope William Herschel analyse sa lumière : c’était l’un des astres les plus froids connus à l’époque.", "de": "Auf La Palma analysiert das William-Herschel-Teleskop sein Licht: Er war eines der kühlsten Objekte, die man damals kannte.", "it": "A La Palma, il telescopio William Herschel analizza la sua luce: era uno degli astri più freddi allora conosciuti.", "nl": "Op La Palma analyseert de William Herschel-telescoop zijn licht: het was een van de koelste objecten die toen bekend waren.", "zh": "在拉帕尔马岛，威廉·赫歇尔望远镜分析了它的光：它是当时已知温度最低的天体之一。", "zht": "在拉帕爾馬島，威廉·赫歇爾望遠鏡分析了它的光：它是當時已知溫度最低的天體之一。", "bg": "На Ла Палма телескопът „Уилям Хершел“ анализира светлината му: то е един от най-студените обекти, познати дотогава.", "pl": "Na La Palmie Teleskop Williama Herschela bada jego światło: to jeden z najchłodniejszych obiektów znanych w tamtym czasie.", "ro": "Pe La Palma, telescopul William Herschel îi analizează lumina: era unul dintre cele mai reci obiecte cunoscute la acea vreme."},
+    "cieloT1H3": {"es": "Rafael Rebolo, María Rosa Zapatero Osorio y Eduardo Martín publican el descubrimiento en la revista Nature.", "en": "Rafael Rebolo, María Rosa Zapatero Osorio and Eduardo Martín publish the discovery in the journal Nature.", "fr": "Rafael Rebolo, María Rosa Zapatero Osorio et Eduardo Martín publient la découverte dans la revue Nature.", "de": "Rafael Rebolo, María Rosa Zapatero Osorio und Eduardo Martín veröffentlichen die Entdeckung in der Zeitschrift Nature.", "it": "Rafael Rebolo, María Rosa Zapatero Osorio ed Eduardo Martín pubblicano la scoperta sulla rivista Nature.", "nl": "Rafael Rebolo, María Rosa Zapatero Osorio en Eduardo Martín publiceren de ontdekking in het tijdschrift Nature.", "zh": "Rafael Rebolo、María Rosa Zapatero Osorio和Eduardo Martín在《自然》（Nature）杂志上发表了这一发现。", "zht": "Rafael Rebolo、María Rosa Zapatero Osorio和Eduardo Martín在《自然》（Nature）期刊上發表了這項發現。", "bg": "Рафаел Реболо, Мария Роса Сапатеро Осорио и Едуардо Мартин публикуват откритието в списание Nature.", "pl": "Rafael Rebolo, María Rosa Zapatero Osorio i Eduardo Martín publikują odkrycie w czasopiśmie Nature.", "ro": "Rafael Rebolo, María Rosa Zapatero Osorio și Eduardo Martín publică descoperirea în revista Nature."},
+    "cieloT1H4": {"es": "En Hawái, el telescopio Keck encuentra litio en Teide 1. Las estrellas lo destruyen y una enana marrón con tan poca masa lo conserva: era la prueba que faltaba.", "en": "In Hawaii, the Keck telescope finds lithium in Teide 1. Stars destroy it, while a brown dwarf with so little mass keeps it: this was the missing proof.", "fr": "À Hawaï, le télescope Keck trouve du lithium dans Teide 1. Les étoiles le détruisent, une naine brune aussi peu massive le conserve : c’était la preuve qui manquait.", "de": "Auf Hawaii findet das Keck-Teleskop Lithium in Teide 1. Sterne zerstören es, ein Brauner Zwerg mit so wenig Masse behält es: Das war der fehlende Beweis.", "it": "Alle Hawaii, il telescopio Keck trova litio in Teide 1. Le stelle lo distruggono, una nana bruna con così poca massa lo conserva: era la prova che mancava.", "nl": "Op Hawaï vindt de Keck-telescoop lithium in Teide 1. Sterren vernietigen het, een bruine dwerg met zo weinig massa behoudt het: dat was het ontbrekende bewijs.", "zh": "在夏威夷，凯克望远镜在Teide 1中发现了锂。恒星会破坏锂，而质量这么小的褐矮星能把它保留下来：这正是所缺的证据。", "zht": "在夏威夷，凱克望遠鏡在Teide 1中發現了鋰。恆星會破壞鋰，而質量這麼小的棕矮星能把它保留下來：這正是所缺的證據。", "bg": "На Хаваите телескопът „Кек“ открива литий в Teide 1. Звездите го унищожават, а кафяво джудже с толкова малка маса го запазва: това беше липсващото доказателство.", "pl": "Na Hawajach teleskop Kecka wykrywa w Teide 1 lit. Gwiazdy go niszczą, a brązowy karzeł o tak małej masie go zachowuje: tego dowodu brakowało.", "ro": "În Hawaii, telescopul Keck găsește litiu în Teide 1. Stelele îl distrug, iar o pitică maro cu o masă atât de mică îl păstrează: era dovada care lipsea."},
+    "cieloT1FotoPie": {"es": "Las Pléyades en infrarrojo, vistas por el telescopio espacial Spitzer de la NASA. En el recuadro, Teide 1.", "en": "The Pleiades in infrared, seen by NASA’s Spitzer Space Telescope. In the inset, Teide 1.", "fr": "Les Pléiades en infrarouge, vues par le télescope spatial Spitzer de la NASA. Dans l’encadré, Teide 1.", "de": "Die Plejaden im Infrarot, gesehen vom NASA-Weltraumteleskop Spitzer. Im Kasten: Teide 1.", "it": "Le Pleiadi nell’infrarosso, viste dal telescopio spaziale Spitzer della NASA. Nel riquadro, Teide 1.", "nl": "De Plejaden in infrarood, gezien door de ruimtetelescoop Spitzer van de NASA. In het kader: Teide 1.", "zh": "美国国家航空航天局（NASA）斯皮策太空望远镜拍摄的昴星团红外图像。方框中是Teide 1。", "zht": "美國國家航空暨太空總署（NASA）史匹哲太空望遠鏡拍攝的昴宿星團紅外線影像。方框中是Teide 1。", "bg": "Плеядите в инфрачервена светлина, видени от космическия телескоп „Спицър“ на НАСА. В карето е Teide 1.", "pl": "Plejady w podczerwieni, widziane przez kosmiczny teleskop Spitzera należący do NASA. W ramce Teide 1.", "ro": "Pleiadele în infraroșu, văzute de telescopul spațial Spitzer al NASA. În chenar, Teide 1."},
+    "cieloT1Ver": {"es": "¿Se puede ver?", "en": "Can you see it?", "fr": "Peut-on la voir ?", "de": "Kann man ihn sehen?", "it": "Si può vedere?", "nl": "Is hij te zien?", "zh": "看得到它吗？", "zht": "看得到它嗎？", "bg": "Вижда ли се?", "pl": "Czy można go zobaczyć?", "ro": "Se poate vedea?"},
+    "cieloT1VerTxt": {"es": "Las Pléyades, sí: a simple vista, en una noche oscura y despejada. Teide 1, no: brilla más de {n} veces menos que las estrellas más débiles que distingue el ojo.", "en": "The Pleiades, yes: with the naked eye, on a dark, clear night. Teide 1, no: it is more than {n} times fainter than the faintest stars the eye can make out.", "fr": "Les Pléiades, oui : à l’œil nu, par une nuit noire et dégagée. Teide 1, non : elle brille plus de {n} fois moins que les étoiles les plus faibles que l’œil distingue.", "de": "Die Plejaden ja: mit bloßem Auge, in einer dunklen, klaren Nacht. Teide 1 nein: Er ist mehr als {n}-mal schwächer als die schwächsten Sterne, die das Auge erkennt.", "it": "Le Pleiadi sì: a occhio nudo, in una notte buia e limpida. Teide 1 no: brilla oltre {n} volte meno delle stelle più deboli che l’occhio distingue.", "nl": "De Plejaden wel: met het blote oog, in een donkere, heldere nacht. Teide 1 niet: hij is meer dan {n} keer zwakker dan de zwakste sterren die het oog onderscheidt.", "zh": "昴星团可以：在黑暗晴朗的夜晚，肉眼就能看到。Teide 1不行：它的亮度还不到肉眼能分辨的最暗恒星的{n}分之一。", "zht": "昴宿星團可以：在黑暗晴朗的夜晚，肉眼就能看到。Teide 1不行：它的亮度還不到肉眼能分辨的最暗恆星的{n}分之一。", "bg": "Плеядите – да: с просто око, в тъмна и ясна нощ. Teide 1 – не: свети над {n} пъти по-слабо от най-бледите звезди, които окото различава.", "pl": "Plejady tak: gołym okiem, w ciemną i pogodną noc. Teide 1 nie: świeci ponad {n} razy słabiej niż najsłabsze gwiazdy dostrzegalne okiem.", "ro": "Pleiadele, da: cu ochiul liber, într-o noapte întunecată și senină. Teide 1, nu: strălucește de peste {n} de ori mai slab decât cele mai slabe stele pe care le distinge ochiul."},
+    "cieloT1Preg": {"es": "¿Qué puede reconocer a simple vista en una noche despejada?", "en": "What can you recognise with the naked eye on a clear night?", "fr": "Que pouvez-vous reconnaître à l’œil nu par une nuit dégagée ?", "de": "Was können Sie in einer klaren Nacht mit bloßem Auge erkennen?", "it": "Che cosa può riconoscere a occhio nudo in una notte limpida?", "nl": "Wat kunt u in een heldere nacht met het blote oog herkennen?", "zh": "在晴朗的夜晚，您用肉眼能认出什么？", "zht": "在晴朗的夜晚，您用肉眼能認出什麼？", "bg": "Какво можете да разпознаете с просто око в ясна нощ?", "pl": "Co można rozpoznać gołym okiem w pogodną noc?", "ro": "Ce puteți recunoaște cu ochiul liber într-o noapte senină?"},
+    "cieloT1Bien": {"es": "Eso es. Las Pléyades se ven a simple vista; Teide 1, solo en las imágenes de un telescopio.", "en": "That’s right. You can see the Pleiades with the naked eye; Teide 1 shows up only in telescope images.", "fr": "C’est cela. Les Pléiades se voient à l’œil nu ; Teide 1, seulement sur les images d’un télescope.", "de": "Genau. Die Plejaden sieht man mit bloßem Auge, Teide 1 nur auf den Aufnahmen eines Teleskops.", "it": "Esatto. Le Pleiadi si vedono a occhio nudo; Teide 1 solo nelle immagini di un telescopio.", "nl": "Precies. De Plejaden ziet u met het blote oog; Teide 1 alleen op opnamen van een telescoop.", "zh": "没错。昴星团肉眼可见；Teide 1只出现在望远镜拍摄的图像中。", "zht": "沒錯。昴宿星團肉眼可見；Teide 1只出現在望遠鏡拍攝的影像中。", "bg": "Точно така. Плеядите се виждат с просто око, а Teide 1 – само на снимки от телескоп.", "pl": "Tak jest. Plejady widać gołym okiem, a Teide 1 tylko na zdjęciach z teleskopu.", "ro": "Exact. Pleiadele se văd cu ochiul liber; Teide 1, doar în imaginile unui telescop."},
+    "cieloT1Pista": {"es": "No exactamente: Teide 1 está ahí, pero su luz es demasiado débil para el ojo. Pruebe otra vez.", "en": "Not quite: Teide 1 is there, but its light is too faint for the eye. Try again.", "fr": "Pas tout à fait : Teide 1 est bien là, mais sa lumière est trop faible pour l’œil. Essayez encore.", "de": "Nicht ganz: Teide 1 ist dort, aber sein Licht ist zu schwach für das Auge. Versuchen Sie es noch einmal.", "it": "Non proprio: Teide 1 è lì, ma la sua luce è troppo debole per l’occhio. Provi di nuovo.", "nl": "Niet helemaal: Teide 1 staat daar wel, maar zijn licht is te zwak voor het oog. Probeer het nog eens.", "zh": "不完全对：Teide 1确实在那里，但它的光对肉眼来说太弱了。请再试一次。", "zht": "不完全對：Teide 1確實在那裡，但它的光對肉眼來說太弱了。請再試一次。", "bg": "Не съвсем: Teide 1 е там, но светлината му е твърде слаба за окото. Опитайте пак.", "pl": "Nie do końca: Teide 1 tam jest, ale jego światło jest za słabe dla oka. Proszę spróbować jeszcze raz.", "ro": "Nu chiar: Teide 1 este acolo, dar lumina ei este prea slabă pentru ochi. Mai încercați o dată."},
+    "cieloT1Leida": {"es": "Historia aprendida: {f}", "en": "Story learned: {f}", "fr": "Histoire apprise : {f}", "de": "Geschichte gelernt: {f}", "it": "Storia imparata: {f}", "nl": "Verhaal geleerd: {f}", "zh": "故事已学完：{f}", "zht": "故事已學完：{f}", "bg": "Научена история: {f}", "pl": "Historia poznana: {f}", "ro": "Poveste învățată: {f}"},
+    "cieloT1Vi": {"es": "He visto las Pléyades", "en": "I have seen the Pleiades", "fr": "J’ai vu les Pléiades", "de": "Ich habe die Plejaden gesehen", "it": "Ho visto le Pleiadi", "nl": "Ik heb de Plejaden gezien", "zh": "我看到了昴星团", "zht": "我看到了昴宿星團", "bg": "Видях Плеядите", "pl": "Udało się zobaczyć Plejady", "ro": "Am văzut Pleiadele"},
+    "cieloT1Vista": {"es": "Vio las Pléyades: {f}", "en": "You saw the Pleiades: {f}", "fr": "Vous avez vu les Pléiades : {f}", "de": "Sie haben die Plejaden gesehen: {f}", "it": "Ha visto le Pleiadi: {f}", "nl": "U hebt de Plejaden gezien: {f}", "zh": "您看到昴星团的日期：{f}", "zht": "您看到昴宿星團的日期：{f}", "bg": "Видели сте Плеядите: {f}", "pl": "Plejady zaobserwowane: {f}", "ro": "Ați văzut Pleiadele: {f}"},
+    "cieloT1Nota": {"es": "Se apunta solo en este móvil: el día, sin su ubicación.", "en": "Noted only on this phone: the date, without your location.", "fr": "Noté seulement sur ce téléphone : le jour, sans votre position.", "de": "Nur auf diesem Handy notiert: der Tag, ohne Ihren Standort.", "it": "Annotato solo su questo telefono: il giorno, senza la Sua posizione.", "nl": "Alleen op deze telefoon genoteerd: de dag, zonder uw locatie.", "zh": "只记录在这部手机上：仅日期，不含您的位置。", "zht": "只記錄在這支手機上：僅日期，不含您的位置。", "bg": "Записва се само на този телефон: денят, без местоположението ви.", "pl": "Zapisuje się tylko na tym telefonie: dzień, bez lokalizacji.", "ro": "Se notează doar pe acest telefon: ziua, fără locația dumneavoastră."},
+    "cieloT1SinGuardar": {"es": "Este móvil no deja guardarlo: se borrará al cerrar la app.", "en": "This phone will not let it be saved: it will be lost when you close the app.", "fr": "Ce téléphone ne permet pas de l’enregistrer : ce sera effacé à la fermeture de l’application.", "de": "Dieses Handy lässt das Speichern nicht zu: Beim Schließen der App geht es verloren.", "it": "Questo telefono non permette di salvarlo: si cancellerà alla chiusura dell’app.", "nl": "Deze telefoon laat opslaan niet toe: het verdwijnt als u de app sluit.", "zh": "这部手机不允许保存：关闭应用后记录会消失。", "zht": "這支手機不允許儲存：關閉應用程式後記錄會消失。", "bg": "Този телефон не позволява запис: ще се изтрие, когато затворите приложението.", "pl": "Ten telefon nie pozwala tego zapisać: notatka zniknie po zamknięciu aplikacji.", "ro": "Acest telefon nu permite salvarea: se va șterge când închideți aplicația."},
+    "cieloT1Seguro": {"es": "¿Quitar esta anotación?", "en": "Remove this note?", "fr": "Retirer cette note ?", "de": "Diese Notiz entfernen?", "it": "Togliere questa annotazione?", "nl": "Deze notitie verwijderen?", "zh": "要移除这条记录吗？", "zht": "要移除這條記錄嗎？", "bg": "Да се премахне ли тази бележка?", "pl": "Usunąć tę notatkę?", "ro": "Eliminați această notiță?"},
     /* ── las etiquetas de las dos fuentes de la UAI (Wikipedia: la lista con el
        origen y la tabla por angulo solido con el tamaño), debajo de la curiosidad ── */
     "cieloConFuenteOrigen": {"es": "Wikipedia: origen", "en": "Wikipedia: origin", "fr": "Wikipedia : origine", "de": "Wikipedia: Herkunft", "it": "Wikipedia: origine", "nl": "Wikipedia: oorsprong", "zh": "Wikipedia：起源", "zht": "Wikipedia：起源", "bg": "Уикипедия: произход", "pl": "Wikipedia: pochodzenie", "ro": "Wikipedia: origine"},
@@ -1440,6 +1483,7 @@
     sat: { datos: null, carga: null, fallo: false, pasos: {}, porClave: null },   // la Estacion Espacial y los satelites brillantes (21-10-2026)
     sis: { vista: 'int', t: null, base: null, corre: false, sel: null, orbitas: null, dianas: null, anim: null, mes: null },   // el sistema solar hoy (21-10-2026)
     cacheListo: null,
+    t1: { abierta: {}, resp: null, quita: null, sinFoto: false },      // la historia de Teide 1 (nota 161): donde esta abierta, la respuesta, lo que se va a quitar y si la foto no llega
     rojo: false
   };
 
@@ -2370,6 +2414,7 @@
     /* los avisos que caen en los dos dias de antes, el indice de la noche y la noche guiada */
     c.appendChild(tarjetaAvisos({ pronto: true }));
     c.appendChild(tarjetaIndice(n));
+    c.appendChild(tarjetaTeide1());               // plegada (nota 161)
     c.appendChild(tarjetaGuia(n));
     /* Sol y oscuridad */
     var t1 = tarjeta(T('Oscuridad'));
@@ -2823,6 +2868,11 @@
     var dsc = descripcion(x);
     if (dsc) { var p = el('div', null, dsc); p.style.marginTop = '5px'; mas.appendChild(p); }
     var cu = bloqueCuriosidad(curiosidadDe({ tipo: x.k, ab: x.ab, hip: x.o && x.o.h, dec: x.o && x.o.dec }), false); if (cu) mas.appendChild(cu);
+    if (x.id === 'M45') {                             // la historia de Teide 1, en su tarjeta: aqui la columna es estrecha
+      var bt = el('button', 'cielo-boton', '📖 ' + T1('T1Tit')); bt.type = 'button';
+      bt.addEventListener('click', function (ev) { ev.stopPropagation(); irATeide1(); });
+      mas.appendChild(bt);
+    }
     if (x.mes && x.vis !== 'n') mas.appendChild(barraMeses(x.mes));
     if (x.o.v && (x.alt === null || x.alt > 0)) {
       var bm = el('button', 'cielo-boton', '🗺️ ' + T('VerEnMapa')); bm.type = 'button';
@@ -2898,6 +2948,26 @@
   var URL_AEMET_TEIDE = 'https://www.aemet.es/documentos/es/eltiempo/prediccion/montana/boletin_montana/BM_Teide.pdf';
   /* las camaras de AEMET en Izaña: de cielo completo, una de dia y otra de noche, y cinco vistas; la pagina, en castellano o en ingles */
   function urlCamaras() { return 'https://izana.aemet.es/' + (lang() === 'es' ? 'webcams-3/' : 'webcams/'); }
+  /* un sitio: su nombre, lo que se sabe de el, lo que avisa hoy su ficha y el boton al mapa */
+  function filaSitio(s) {
+    var lugar = (s[0] && typeof places !== 'undefined' && places.filter(function (p) { return p.id === s[0]; })[0]) || null;
+    var it = el('div', 'cielo-item');
+    it.appendChild(el('div', 'cielo-item-ico', s[0] === 'museo-ciencia-cosmos' ? '🏛️' : (s[0] === 'observatorio' ? '🔭' : '⛰️')));
+    var tt = el('div', 'cielo-item-txt');
+    tt.appendChild(el('div', 'cielo-item-nom', T(s[1])));
+    tt.appendChild(el('div', 'cielo-item-sub', T(s[1] + 'Txt')));
+    /* lo que avisa hoy su ficha, con la misma frase: hasta la nota 161, con el
+       planetario del museo cerrado, esta lista lo seguia recomendando */
+    var av = lugar && lugar.estado && typeof primeraFraseAviso === 'function' ? primeraFraseAviso(lugar) : '';
+    if (av) tt.appendChild(el('div', 'cielo-aviso', '⚠️ ' + av));
+    if (lugar) {
+      var b = el('button', 'cielo-boton', '📍 ' + T('VerEnElMapa')); b.type = 'button';
+      b.addEventListener('click', function () { cerrar(); if (typeof goToPlace === 'function') goToPlace(s[0]); });
+      tt.appendChild(b);
+    }
+    it.appendChild(tt);
+    return it;
+  }
   function pintarDonde(c) {
     c.appendChild(tarjetaOffline());
     var t0 = tarjeta(T('PorQue'));
@@ -2908,25 +2978,7 @@
     c.appendChild(t0);
     var t1 = tarjeta(T('Sitios'));
     t1.setAttribute('data-guia', 'sitios');       // el tour del panel la señala (modulos/guia.js)
-    SITIOS.forEach(function (s) {
-      var lugar = (s[0] && typeof places !== 'undefined' && places.filter(function (p) { return p.id === s[0]; })[0]) || null;
-      var it = el('div', 'cielo-item');
-      it.appendChild(el('div', 'cielo-item-ico', s[0] === 'museo-ciencia-cosmos' ? '🏛️' : (s[0] === 'observatorio' ? '🔭' : '⛰️')));
-      var tt = el('div', 'cielo-item-txt');
-      tt.appendChild(el('div', 'cielo-item-nom', T(s[1])));
-      tt.appendChild(el('div', 'cielo-item-sub', T(s[1] + 'Txt')));
-      /* lo que avisa hoy su ficha, con la misma frase: hasta la nota 161, con el
-         planetario del museo cerrado, esta lista lo seguia recomendando */
-      var av = lugar && lugar.estado && typeof primeraFraseAviso === 'function' ? primeraFraseAviso(lugar) : '';
-      if (av) tt.appendChild(el('div', 'cielo-aviso', '⚠️ ' + av));
-      if (lugar) {
-        var b = el('button', 'cielo-boton', '📍 ' + T('VerEnElMapa')); b.type = 'button';
-        b.addEventListener('click', function () { cerrar(); if (typeof goToPlace === 'function') goToPlace(s[0]); });
-        tt.appendChild(b);
-      }
-      it.appendChild(tt);
-      t1.appendChild(it);
-    });
+    SITIOS.forEach(function (s) { t1.appendChild(filaSitio(s)); });
     t1.appendChild(el('div', 'cielo-nota', T('SitiosFuente')));
     t1.appendChild(el('div', 'cielo-nota', T('RutaPaneles')));
     c.appendChild(t1);
@@ -4792,6 +4844,8 @@
     if (dsc) f.appendChild(el('p', 'cielo-p', dsc));
     /* ¿sabias que...? con su fuente (codigo11) */
     var cu = bloqueCuriosidad(curiosidadDe(c), false); if (cu) f.appendChild(cu);
+    /* en la de las Pleyades, la historia de Teide 1, plegada (nota 161) */
+    if (c.rec && c.rec.M === 45) f.appendChild(bloqueTeide1('ficha'));
     /* botones */
     var bt = el('div', 'cielo-ficha-botones');
     if (opc.buscar && c.tipo !== 'punto') {
@@ -6622,6 +6676,216 @@
     });
     return f;
   }
+
+  /* ── LA HISTORIA DE TEIDE 1 (nota 161, 25-12-2026) ─────────────────
+     La primera enana marron confirmada se descubrio con imagenes tomadas desde
+     Izaña, y esta en las Pleyades, que se ven a simple vista. Sale plegada en su
+     tarjeta de «Esta noche» (la fila de las Pleyades, en el catalogo, lleva ahi)
+     y en la ficha de las Pleyades. Cada dato, con su fuente, junto a las filas T1*.
+       · La carta se dibuja con las estrellas del catalogo, con el norte arriba y
+         el este a la izquierda, como en el cielo; con nombre, las seis que casi
+         todo el mundo distingue. La cruz va donde esta Teide 1 de verdad.
+       · La foto es de Wikimedia Commons, el sitio de las fotos de los lugares;
+         sin conexion no sale, y queda la carta.
+       · La pregunta se puede repetir las veces que se quiera; al acertar queda
+         apuntada la historia. Haber visto las Pleyades lo dice quien las ve, con
+         otro boton: acertar no lo apunta. */
+  var TEIDE1 = { ra: 56.825, dec: 24.3753, i: 18.80, masas: 55, grados: 2300, veces: 1e5 };      // 03 h 47 min 18,0 s, +24° 22′ 31″ (J2000)
+  var FUENTES_T1 = [['IAC', 'https://www.iac.es/es/divulgacion/noticias/25-aniversario-del-descubrimiento-de-la-primera-enana-marron'],
+    ['IAC (R. Rebolo)', 'https://iac.es/en/science-and-technology/publications/teide-1-and-discovery-brown-dwarfs'],
+    ['Nature 377, 129', 'https://doi.org/10.1038/377129a0'], ['arXiv astro-ph/9607002', 'https://arxiv.org/abs/astro-ph/9607002']];
+  var FOTO_T1 = 'https://upload.wikimedia.org/wikipedia/commons/thumb/4/4e/Pleiades_and_Teide_1.png/';
+  var FUENTES_FOTO_T1 = [['Meli thev, NASA/Spitzer (Wikimedia Commons)', 'https://commons.wikimedia.org/wiki/File:Pleiades_and_Teide_1.png'],
+    ['CC BY-SA 4.0', 'https://creativecommons.org/licenses/by-sa/4.0/']];
+  /* año, mes (0 es enero) y, si se sabe, el dia */
+  var HITOS_T1 = [['T1H1', 1994, 0], ['T1H2', 1994, 11], ['T1H3', 1995, 8, 14], ['T1H4', 1995, 10]];
+
+  /* «Teide 1» entero, sin partirse al final de un renglon */
+  function T1(k, v) { return T(k, v).replace(/Teide 1(?!\d)/g, 'Teide\u00a01'); }
+  /* los puntos, en un SVG; los nombres, encima y en letra de la pagina, que no
+     baja de 11 px aunque el dibujo mida 200 (la ficha en un movil de 320) */
+  function cartaTeide1() {
+    var NS = 'http://www.w3.org/2000/svg', W = 300, H = 190, k = 205, c = Math.cos(24.1 * RAD), nombres = [];
+    var caja = el('div', 'cielo-t1-carta'), svg = document.createElementNS(NS, 'svg');
+    function xy(ra, de) { return [W / 2 - (ra - 56.75) * c * k, H / 2 + 8 - (de - 24.18) * k]; }
+    function pon(tag, at) { var e = document.createElementNS(NS, tag); for (var i in at) e.setAttribute(i, at[i]); svg.appendChild(e); }
+    function rotulo(x, y, txt, cls) { var s = el('span', cls, txt); s.style.left = (x / W * 100).toFixed(2) + '%'; s.style.top = (y / H * 100).toFixed(2) + '%'; caja.appendChild(s); return s; }
+    svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H); caja.appendChild(svg);
+    var E = S.datos.est.filter(function (s) { var q = xy(s[0], s[1]); return q[0] > 5 && q[0] < W - 5 && q[1] > 5 && q[1] < H - 5; }).sort(function (a, b) { return a[2] - b[2]; });
+    E.forEach(function (s, i) {
+      var q = xy(s[0], s[1]), r = 1.3 + (6 - s[2]) * 0.95, col = 'rgb(' + rgbKelvin(kelvinBV(s[3])).join(',') + ')';
+      pon('circle', { cx: q[0].toFixed(1), cy: q[1].toFixed(1), r: (r * 2.3).toFixed(1), fill: col, opacity: 0.16 });
+      pon('circle', { cx: q[0].toFixed(1), cy: q[1].toFixed(1), r: r.toFixed(1), fill: col });
+      if (i > 5) return;
+      var n = nombreEstrella(s[4]) || nombreUAI(s[4]); nombres.push(n);
+      if (s[4] === 17573) rotulo(q[0] + r, q[1], n, 'dcha');                       // Maia: a la izquierda esta la cruz
+      else if (s[4] === 17531) rotulo(q[0], q[1] - r, n, 'sobre');                 // Taigeta: debajo esta Maia
+      else rotulo(q[0], q[1] + r, n);
+    });
+    var t = xy(TEIDE1.ra, TEIDE1.dec);
+    [[-1, 0], [1, 0], [0, -1], [0, 1]].forEach(function (d) {
+      pon('line', { x1: (t[0] + d[0] * 4).toFixed(1), y1: (t[1] + d[1] * 4).toFixed(1), x2: (t[0] + d[0] * 11).toFixed(1), y2: (t[1] + d[1] * 11).toFixed(1), stroke: '#F5C76B', 'stroke-width': 1.6 });
+    });
+    rotulo(t[0], t[1] - 11, 'Teide\u00a01', 'sobre oro').setAttribute('data-sin-traducir', 'designacion astronomica');
+    rotulo(W / 2, 0, T('RumboN'), 'rumbo'); rotulo(0, H / 2, T('RumboE'), 'rumbo dcha'); rotulo(W, H / 2, T('RumboO'), 'rumbo izda');
+    caja.setAttribute('role', 'img'); caja.setAttribute('aria-label', T1('T1CartaAria', { e: nombres.join(/^zh/.test(lang()) ? '、' : ', '), a: nombres[0] }));
+    return caja;
+  }
+  function fotoTeide1() {
+    if (S.t1.sinFoto || navigator.onLine === false) return document.createDocumentFragment();
+    var f = el('figure', 'cielo-t1-foto'), im = el('img');
+    im.alt = ''; im.width = 500; im.height = 560; im.loading = 'lazy'; im.decoding = 'async';       // lo que se ve lo dice el pie
+    try { im.referrerPolicy = 'no-referrer'; } catch (e) {}
+    im.addEventListener('error', function () { S.t1.sinFoto = true; f.remove(); });           // se vuelve a intentar al abrir la historia otra vez
+    im.sizes = '(max-width: 480px) 80vw, 420px';
+    im.srcset = FOTO_T1 + '330px-Pleiades_and_Teide_1.png 330w, ' + FOTO_T1 + '500px-Pleiades_and_Teide_1.png 500w';
+    im.src = FOTO_T1 + '330px-Pleiades_and_Teide_1.png';
+    f.appendChild(im);
+    var pie = el('figcaption'); pie.appendChild(el('div', 'cielo-nota', T1('T1FotoPie'))); pie.appendChild(fuentes(FUENTES_FOTO_T1));
+    f.appendChild(pie);
+    return f;
+  }
+
+  /* ── LO QUE APUNTA QUIEN MIRA ──────────────────────────────────────
+     La historia aprendida y lo que dice haber visto, con su dia (hora de
+     Canarias) y nada mas: ni el sitio ni una foto. Solo en este movil
+     (politica de privacidad, 2: ppDatosPrefTxt). Lo guardado se mira al leerlo:
+     una clave de las nuestras y un dia que no este por venir. Si el movil no
+     deja guardar, vale mientras la app este abierta, y se dice. */
+  var MIO_CLAVE = 'tgo_cielo_mio_v1', MIO = null, MIO_FALLA = false;
+  function mio() {
+    if (MIO) return MIO;
+    var x = {}, hoy = fechaLocal(new Date()); MIO = {};
+    try { x = JSON.parse(localStorage.getItem(MIO_CLAVE) || '{}') || {}; } catch (e) {}
+    Object.keys(x).forEach(function (k) { if (/^(leida|vista):[\w-]+$/.test(k) && /^\d{4}-\d{2}-\d{2}$/.test(x[k]) && x[k] <= hoy) MIO[k] = x[k]; });
+    return MIO;
+  }
+  function apuntar(k, si) {
+    var m = mio();
+    if (si) { if (m[k]) return; m[k] = fechaLocal(new Date()); } else delete m[k];
+    try { localStorage.setItem(MIO_CLAVE, JSON.stringify(m)); MIO_FALLA = false; } catch (e) { MIO_FALLA = true; }
+  }
+  function diaMio(k) { return diaAnio(instanteLocal(mio()[k], 12, 0)); }
+  /* la historia puede estar a la vez en la tarjeta y en la ficha de encima: se ponen al dia las dos */
+  function alDiaMio() { [].forEach.call(document.querySelectorAll('.cielo-t1'), function (x) { if (x.alDia) x.alDia(); }); }
+  function registroTeide1() {
+    var caja = el('div', 'cielo-t1-mio');
+    /* tras cada toque la caja se rehace: el foco va al control que sigue, no al principio de la pagina (nota 147) */
+    function tocar(fn, aDonde) { return function () { fn(); alDiaMio(); enfocar(caja.querySelector(aDonde) || controles(caja)[0]); }; }
+    function boton(k, rot, txt, fn, aDonde) {
+      var b = el('button', 'cielo-boton', rot); b.type = 'button'; b.setAttribute('data-foco', k);
+      if (txt) b.setAttribute('aria-label', rot + ' · ' + txt);
+      b.addEventListener('click', tocar(fn, aDonde));
+      return b;
+    }
+    function linea(k, txt) {
+      var f = el('div', 'cielo-t1-linea');
+      f.appendChild(el('span', 'cielo-nota-aviso', txt));
+      if (S.t1.quita === k) {
+        /* se pregunta antes de quitarla: el dia no se puede recuperar */
+        f.appendChild(el('span', null, T('T1Seguro')));
+        f.appendChild(boton('no ' + k, tx('cuentaBorrarNo'), txt, function () { S.t1.quita = null; }, '[data-foco="quitar ' + k + '"]'));
+        f.appendChild(boton('si ' + k, T('AvisoQuitar'), txt, function () { S.t1.quita = null; apuntar(k, false); if (k === 'leida:teide1') S.t1.resp = null; }, '[data-foco="visto"]'));
+      } else f.appendChild(boton('quitar ' + k, T('AvisoQuitar'), txt, function () { S.t1.quita = k; }, '[data-foco="no ' + k + '"]'));
+      return f;
+    }
+    caja.rehacer = function () {
+      var m = mio();
+      caja.textContent = '';
+      if (m['leida:teide1']) caja.appendChild(linea('leida:teide1', '★ ' + T('T1Leida', { f: diaMio('leida:teide1') })));
+      if (m['vista:M45']) caja.appendChild(linea('vista:M45', '👁 ' + T('T1Vista', { f: diaMio('vista:M45') })));
+      else caja.appendChild(boton('visto', '👁 ' + T('T1Vi'), '', function () { apuntar('vista:M45', true); }, '[data-foco="quitar vista:M45"]'));
+      caja.appendChild(el('div', 'cielo-nota', T(MIO_FALLA ? 'T1SinGuardar' : 'T1Nota')));
+    };
+    caja.rehacer();
+    return caja;
+  }
+  function preguntaTeide1() {
+    var q = el('div', 'cielo-t1-preg'), ops = el('div', 'cielo-t1-op'), dice = el('p', 'cielo-p');
+    dice.setAttribute('role', 'status');
+    q.appendChild(el('p', 'cielo-p', T1('T1Preg')));
+    [['teide1', 'Teide 1'], ['M45', nombreObjeto(S.datos.porId.M45)]].forEach(function (o) {
+      var b = el('button', 'cielo-boton', o[1]); b.type = 'button'; b.setAttribute('data-op', o[0]);
+      if (o[0] === 'teide1') b.setAttribute('data-sin-traducir', 'designacion astronomica');
+      b.addEventListener('click', function () { S.t1.resp = o[0]; if (o[0] === 'M45') apuntar('leida:teide1', true); alDiaMio(); });
+      ops.appendChild(b);
+    });
+    q.appendChild(ops); q.appendChild(dice);
+    q.rehacer = function () {
+      var r = S.t1.resp;
+      [].forEach.call(ops.children, function (b) { var es = b.getAttribute('data-op') === r; b.setAttribute('aria-pressed', es ? 'true' : 'false'); b.classList.toggle('bien', es && r === 'M45'); });
+      dice.textContent = r ? (r === 'M45' ? '✓ ' + T1('T1Bien') : T1('T1Pista')) : '';
+    };
+    q.rehacer();
+    return q;
+  }
+  function cuerpoTeide1(enTarjeta) {
+    var c = el('div', 'cielo-t1-cuerpo'), o = S.datos.porId.M45;
+    function tit(k) { c.appendChild(el('h4', null, T1(k))); }
+    function txt(k, v) { c.appendChild(el('p', 'cielo-p', T1(k, v))); }
+    if (!enTarjeta) txt('T1Intro');
+    c.appendChild(cartaTeide1());
+    c.appendChild(el('div', 'cielo-nota', T1('T1CartaPie')));
+    tit('T1Que'); txt('T1QueTxt', { m: numero(TEIDE1.masas, 0), t: numero(TEIDE1.grados, 0) });
+    tit('T1Como');
+    var ol = el('ol', 'cielo-t1-hitos');
+    HITOS_T1.forEach(function (h) {
+      var li = el('li'), d = new Date(Date.UTC(h[1], h[2], h[3] || 15, 12));
+      li.appendChild(el('b', null, h[3] ? fmt(d, { day: 'numeric', month: 'long', year: 'numeric' }) : mesAnio(d)));
+      li.appendChild(el('span', null, T1(h[0])));
+      ol.appendChild(li);
+    });
+    c.appendChild(ol);
+    c.appendChild(fotoTeide1());
+    tit('T1Ver'); txt('T1VerTxt', { n: numero(TEIDE1.veces, 0) });
+    /* las Pleyades, la noche que se mira y en que meses; en la ficha ya lo dice lo de alrededor */
+    if (enTarjeta) {
+      var x = maxNoche(noche(), o.v), t = Astronomy.MakeTime(x.u).date;
+      if (x.alt >= 20) c.appendChild(el('p', 'cielo-p', nombreObjeto(o) + ' · ' + T('MejorA', { h: hora(t), alt: numero(x.alt, 0), dir: hacia(x.az) })));
+      c.appendChild(barraMeses(o.mes)); c.appendChild(el('div', 'cielo-nota', T('MesesAyuda')));
+      if (x.alt >= 20) {
+        var bm = el('button', 'cielo-boton', '🗺️ ' + T('VerEnMapa')); bm.type = 'button';
+        bm.addEventListener('click', function () { irAlMapa({ v: o.v, nombre: nombreObjeto(o), des: designacionObjeto(o), k: 'obj', rec: o, t: t }); });
+        c.appendChild(bm);
+      }
+    }
+    c.appendChild(preguntaTeide1());
+    c.appendChild(registroTeide1());
+    /* donde se hizo: el Observatorio, con lo mismo que dice «Dónde ir» */
+    c.appendChild(filaSitio(SITIOS.filter(function (s) { return s[0] === 'observatorio'; })[0]));
+    c.appendChild(fuentes(FUENTES_T1));
+    return c;
+  }
+  /* donde: 'noche' (la tarjeta) o 'ficha' (la de las Pleyades) */
+  function bloqueTeide1(donde) {
+    var enTarjeta = donde === 'noche', caja = el('div', 'cielo-t1'), sello = el('div', 'cielo-nota cielo-nota-aviso'), cuerpo = null;
+    var intro = enTarjeta ? el('p', 'cielo-p', T1('T1Intro')) : null;
+    var b = el('button', 'cielo-boton cielo-t1-abre', '📖 ' + T1(enTarjeta ? 'T1Leer' : 'T1Tit')); b.type = 'button';
+    function poner() {
+      var si = !!S.t1.abierta[donde];
+      b.setAttribute('aria-expanded', si ? 'true' : 'false');
+      if (cuerpo) { cuerpo.remove(); cuerpo = null; }
+      if (si) { cuerpo = cuerpoTeide1(enTarjeta); caja.appendChild(cuerpo); }
+      caja.alDia();
+    }
+    caja.alDia = function () {
+      var hay = !!mio()['leida:teide1'];
+      if (intro) intro.hidden = hay && !cuerpo;                                     // aprendida y plegada, la tarjeta se queda en su titulo
+      sello.hidden = !hay || !!cuerpo; sello.textContent = hay ? '★ ' + T('T1Leida', { f: diaMio('leida:teide1') }) : '';
+      if (cuerpo) [].forEach.call(cuerpo.querySelectorAll('.cielo-t1-preg, .cielo-t1-mio'), function (x) { x.rehacer(); });
+    };
+    b.addEventListener('click', function () { S.t1.abierta[donde] = !S.t1.abierta[donde]; S.t1.quita = null; S.t1.sinFoto = false; poner(); });
+    if (intro) caja.appendChild(intro);
+    caja.appendChild(b); caja.appendChild(sello);
+    poner();
+    return caja;
+  }
+  function irATeide1() {
+    S.t1.abierta.noche = true; S.pestana = 'noche'; pintar();
+    var t = document.getElementById('cielo-teide1');
+    if (t) { t.scrollIntoView({ block: 'start' }); enfocar(t.querySelector('.cielo-t1-abre')); }
+  }
+  function tarjetaTeide1() { var t = tarjeta('✨ ' + T1('T1Tit')); t.id = 'cielo-teide1'; t.appendChild(bloqueTeide1('noche')); return t; }
 
   /* la luz zodiacal, en su temporada: febrero-marzo al anochecer (oeste),
      septiembre-octubre de madrugada (este); y si la Luna la deja ver, mirando

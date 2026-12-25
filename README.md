@@ -604,6 +604,20 @@ calendario: del 31 de enero, al 28 de febrero, y de ahí al 31 de marzo.
 cada posición con los elementos keplerianos de la JPL
 (`tools/elementos_planetas.json`) calculados aparte.
 
+**La historia de Teide 1** (nota 161). La primera enana marrón confirmada se
+descubrió con imágenes tomadas en enero de 1994 desde el Observatorio del Teide,
+y está en las Pléyades. La cuentan una tarjeta plegada de «Esta noche» (la fila
+de las Pléyades, en el catálogo, lleva ahí) y la ficha de las Pléyades: su sitio
+en una carta dibujada con las estrellas del catálogo, qué es una enana marrón,
+los cuatro momentos del descubrimiento, una foto de Wikimedia Commons con su
+autor y su licencia, una pregunta que se puede repetir y un botón para apuntar
+que se han visto las Pléyades. Acertar apunta la historia, nunca la observación;
+todo queda en el móvil (`tgo_cielo_mio_v1`: el día y nada más) y se quita ahí
+mismo. Cada dato lleva su fuente encima de las filas `cieloT1*`, y el sitio y
+las cifras van en `TEIDE1`, en `modulos/cielo.js`. El IAC es la fuente, no un
+colaborador: ningún texto puede dar a entender otra cosa. Lo comprueba
+`tools/probar_teide1.js`, que proyecta la carta con una cuenta aparte.
+
 **Con el teclado.** Todo el panel se usa con Tab, Intro y Espacio. Casi todo se
 rehace al tocar algo, y el foco sigue en su sitio: en el mismo control, o en el
 de delante si ha desaparecido («Hoy», al volver a hoy), con su aro a la vista.
