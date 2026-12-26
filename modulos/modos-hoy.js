@@ -1168,14 +1168,15 @@
     if (f.web) c.appendChild(pieFuera({ t: T('mhPrograma'), u: f.web })); else c.appendChild(pie({ t: T('mhVerMes'), i: 'calendar-days', f: function () { ver('fiestas', { mes: f.iso.slice(0, 7) }); } }));
   };
   /* al calendario del movil: un fichero .ics con el dia entero (o los dias), hecho aqui; no pasa por ningun servidor. Si el dia es
-     calculado, el propio evento lo dice */
+     calculado, el propio evento lo dice. Las de toda la isla (Reyes, San Juan) van sin sitio: el punto que lleva su ficha no lo
+     ha elegido nadie, y el calendario del movil manda alli (la regla de los calendarios del cielo, nota 158) */
   function alCalendario(f) {
     var esc = function (s) { return String(s).replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\r?\n/g, '\\n'); }, dia = function (iso) { return iso.replace(/-/g, ''); };
     var plega = function (l) { var o = [], a = '', n = 0; Array.from(l).forEach(function (ch) { var b = new Blob([ch]).size; if (n + b > (o.length ? 74 : 75)) { o.push(a); a = ''; n = 0; } a += ch; n += b; }); o.push(a); return o.join('\r\n '); };
-    var txt = [f.desc, segura(f) ? '' : T('mhFCalc'), f.web, 'Tenerife Go · https://tenerifego.app/'].filter(Boolean).join('\n');
+    var sitio = f.mun.length > 0, txt = [f.desc, sitio ? '' : f.lugar, segura(f) ? '' : T('mhFCalc'), f.web, 'Tenerife Go · https://tenerifego.app/'].filter(Boolean).join('\n');
     var ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Tenerife Go//Fiestas//' + U.idioma().toUpperCase(), 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH', 'BEGIN:VEVENT', 'UID:fiesta-' + f.id + '-' + f.iso + '@tenerifego.app', 'DTSTAMP:' + new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, ''),
-      'DTSTART;VALUE=DATE:' + dia(f.del), 'DTEND;VALUE=DATE:' + dia(G.masDias(f.al, 1)), 'SUMMARY:' + esc(f.nombre + (segura(f) ? '' : ' (' + sabeTxt(f) + ')')), 'DESCRIPTION:' + esc(txt), 'LOCATION:' + esc(f.lugar + ', Tenerife'), 'GEO:' + f.lat + ';' + f.lng, 'TRANSP:TRANSPARENT',
-      'BEGIN:VALARM', 'ACTION:DISPLAY', 'TRIGGER:-P7D', 'DESCRIPTION:' + esc(f.nombre), 'END:VALARM', 'END:VEVENT', 'END:VCALENDAR'].map(plega).join('\r\n') + '\r\n';
+      'DTSTART;VALUE=DATE:' + dia(f.del), 'DTEND;VALUE=DATE:' + dia(G.masDias(f.al, 1)), 'SUMMARY:' + esc(f.nombre + (segura(f) ? '' : ' (' + sabeTxt(f) + ')')), 'DESCRIPTION:' + esc(txt)].concat(sitio ? ['LOCATION:' + esc(f.lugar + ', Tenerife'), 'GEO:' + f.lat + ';' + f.lng] : [], ['TRANSP:TRANSPARENT',
+      'BEGIN:VALARM', 'ACTION:DISPLAY', 'TRIGGER:-P7D', 'DESCRIPTION:' + esc(f.nombre), 'END:VALARM', 'END:VEVENT', 'END:VCALENDAR']).map(plega).join('\r\n') + '\r\n';
     U.ultimoIcs = ics; var b = new Blob([ics], { type: 'text/calendar;charset=utf-8' }), n = 'tenerife-' + f.id + '-' + f.iso + '.ics', fi = null, puede = false;
     try { fi = new File([b], n, { type: b.type }); puede = !!(navigator.canShare && navigator.canShare({ files: [fi] })); } catch (e) {}
     var bajar = function () { try { var u = URL.createObjectURL(b), a = h('a', { href: u, download: n, style: 'display:none' }); D.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(u); }, 60000); U.aviso(T('mhIcsListo')); } catch (e) { U.aviso(T('mhNoGuarda')); } };
