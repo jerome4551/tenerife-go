@@ -160,6 +160,9 @@ echo; echo "════════ los filtros del mapa: una sola regla para l
 # Desde el 21 de diciembre de 2026 (nota 149). Jerome: con «Accesible en bus (500 m)» el mapa pasaba de 157 marcas a 46
 # y el contador del panel de categorias seguia en 1.147. Tambien el panel con el teclado.
 control probar_filtros_mapa.js node tools/probar_filtros_mapa.js "$PUERTO"
+# La lupa encuentra lo que se escribe como lo escribe la gente (nota 167, 26-12-2026): «playa teresitas», «siam park » con el espacio del
+# teclado o «farmacias» daban «No se encontraron lugares». Todos los lugares por su nombre, y los rotulos del menu en los once idiomas.
+control probar_lupa.js node tools/probar_lupa.js "$PUERTO"
 # El globo de un lugar del borde de la isla, abierto con su enlace (3 de diciembre de 2026): con keepInView, en
 # escritorio, Benijo o el faro de Anaga chocaban con maxBounds hasta «Maximum call stack size exceeded». Los tres
 # lugares mas cerca de cada lado del limite, en escritorio y en el movil: su globo, sin errores y el mapa quieto.

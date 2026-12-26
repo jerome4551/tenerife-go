@@ -393,6 +393,11 @@ const leeResto = /sinTildes\(p\.name\)\.includes\(q\)/.test(regla) && /sinTildes
 const porSuCuenta = (html.match(/\.includes\(searchQuery\)/g) || []).length;
 debe('la regla del buscador lee el nombre y la categoria', leeResto ? 'si' : 'NO', leeResto);
 debe('filtros que comparan lo buscado por su cuenta', porSuCuenta, porSuCuenta === 0);
+/* Y desde la nota 167 (26 de diciembre de 2026), si lo escrito no sale tal cual, palabra a palabra, en lupaTexto(): tiene que leer lo
+   mismo que la comparacion entera. Lo que encuentra, con cada lugar y en los once idiomas, lo mira tools/probar_lupa.js. */
+const textoLupa = (/function lupaTexto\(p\) \{([\s\S]*?)\n\}/.exec(html) || [, ''])[1];
+const leeLoMismo = ['p.name', 'p.alias', 'localized(p.cat)', 'etiquetasBuscables(p)', 'rotulosDeCategoria(p)'].every(x => textoLupa.includes(x) && regla.includes(x)) && /lupaCasa\(lupaTexto\(p\), /.test(regla);
+debe('y palabra a palabra lee lo mismo (lupaTexto)', leeLoMismo ? 'si' : 'NO', leeLoMismo);
 const leenAlias = leeAlias ? usos : 0;
 debe('filtros del buscador que leen alias', leenAlias, leenAlias >= 3);
 /* Y que esos mismos filtros lean tambien las etiquetas de la ficha (nota 48, 4h): en castellano y en el

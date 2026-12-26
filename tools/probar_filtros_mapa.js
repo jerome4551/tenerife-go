@@ -125,8 +125,13 @@ async function abrir(opc) {
         places.forEach(x => { if (lineas.some(l => l.paradas.some(s => haversineMeters(x.lat, x.lng, s.lat, s.lng) <= 500))) r.add(x.id); });
         return r;
       },
+      /* lo escrito contra un lugar, sin usar la regla de la app: tal cual, o cada palabra al principio de alguna suya (nota 167;
+         los plurales y las palabras de enlace los mira tools/probar_lupa.js) */
       casa(x, q) {
-        return sinTildes(x.name).includes(q) || (!!x.alias && sinTildes(x.alias).includes(q)) || sinTildes(localized(x.cat)).includes(q) || etiquetasBuscables(x).includes(q);
+        const e = q.trim(), suyo = [x.name, x.alias || '', localized(x.cat), etiquetasBuscables(x), ...[x.category].concat(x.cats || []).map(k => t().categories[k] || '')].map(sinTildes);
+        if (!e || suyo.some(s => s.includes(e))) return true;
+        const palabras = suyo.join(' ').split(/[^\p{L}\p{N}]+/u);
+        return !places.some(y => sinTildes(y.name) === e) && e.split(/\s+/).every(w => palabras.some(s => s.startsWith(w)));
       },
       visibles() {
         const bus = showOnlyBusAccessible ? this.enBus() : null, q = searchQuery;

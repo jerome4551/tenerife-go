@@ -20143,7 +20143,7 @@ function updateSearchSuggestions() {
   const L = t();
   /* lo que casa con lo escrito, en toda la isla: la misma regla del mapa (buscaEnLugar). Lo que los demás filtros
      esconden también sale, y al elegirlo se ve (quitarFiltrosQueEsconden) */
-  const filtered = places.filter(p => buscaEnLugar(p, searchQuery));
+  const filtered = lupaOrden(places.filter(p => buscaEnLugar(p, searchQuery)), searchQuery);
 
   // Contador de resultados bajo la barra
   if (countEl) {
@@ -20160,9 +20160,10 @@ function updateSearchSuggestions() {
      <mark> caiga encima de la palabra con su tilde puesta. Vale porque
      sinTildes() no cambia el largo: los indices son los mismos. */
   function highlight(text, query) {
+    query = query.trim();
     if (!query) return text;
     const idx = sinTildes(text).indexOf(sinTildes(query));
-    if (idx === -1) return text;
+    if (idx === -1) return lupaResalta(text, searchQuery);      // no va seguido: palabra a palabra (nota 167)
     return text.slice(0, idx) + '<mark>' + text.slice(idx, idx + query.length) + '</mark>' + text.slice(idx + query.length);
   }
 
@@ -20858,9 +20859,86 @@ function placeInCat(place, key) {
    enseña los filtros, según el estado, al final de cada repintado del mapa (updateFilterStatus), cambie quien cambie el
    filtro; y quitarFiltrosQueEsconden() quita los que esconden un lugar, y solo esos, para ir a él. Lo mira
    tools/probar_filtros_mapa.js. */
+/* LO ESCRITO EN LA LUPA, CONTRA UN LUGAR (nota 167, 26-12-2026). Hasta ese día tenía que salir tal cual, seguido y en un solo
+   sitio de la ficha. Escribiendo el nombre de cada lugar sin «de» ni «la» se encontraban 256 de 1.147; y con el espacio que
+   deja el teclado del móvil al elegir una palabra, 2: «playa teresitas», «pirámides güímar» o «siam park » daban «No se
+   encontraron lugares». Y también «farmacias», «museos» o «faros», que es como los llama el menú de la app. Ahora:
+     1. tal cual, como siempre, y además en el rótulo del menú de su categoría: nada de lo que se encontraba se pierde;
+     2. y palabra a palabra: cada una tiene que ser el principio de alguna palabra de la ficha (el nombre, sus otros nombres,
+        la categoría, las etiquetas y ese rótulo), en el idioma de la app, y un plural encuentra su singular. Las de enlace
+        («de», «las», «the») no cuentan, ni una letra suelta a medio escribir. En chino, que no separa las palabras, basta
+        con que esté dentro.
+   Si lo escrito es el nombre exacto de un lugar, solo lo primero: con Intro se va derecho a él, y «Puerto de la Cruz» no trae lo
+   que hay en el puerto de Santa Cruz. Lo mira tools/probar_lupa.js. */
+const LUPA_ENLACE = new Set(('a al con de del el en la las lo los o para por un una y and at by for from in near of on the to au aux avec d des du et l ' +
+  'le les pres sur am an auf bei das dem den der die ein eine im und vom von zu zum zur ai alla da dal degli dei della delle di e gli i il ' +
+  'nel per aan bij een het naar op te van voor в във до за и на от при с със do na nad od przy w z cu din langa pe si spre').split(' '));
+const LUPA_SEPARA = /[\s\u0000-\u002f\u003a-\u0060\u007b-\u00bf\u2000-\u206f\u3000-\u303f\uff01-\uff0f]+/g;
+/* un texto, plegado y con un espacio a cada lado de cada palabra: « playa las teresitas » */
+function lupaPalabras(s) { return ' ' + sinTildes(s).replace(LUPA_SEPARA, ' ').trim() + ' '; }
+/* cómo se busca una palabra ahí dentro: el principio de alguna; o, entera, sin su plural («farmacias», «miradores», «Strände») ni el
+   artículo que el rumano y el búlgaro pegan detrás («punctul», «площадката»). Una letra o una cifra suelta, entera */
+const LUPA_FINALES = ['s', 'es', 'x', 'n', 'en', 'e', 'er', 'l', 'ul', 'та', 'то', 'те', 'ът'];
+function lupaFormas(w) {
+  if (/[\u2e80-\u9fff\uf900-\ufaff]/.test(w)) return [w];
+  if (w.length < 2) return [' ' + w + ' '];
+  return [' ' + w].concat(LUPA_FINALES.filter(x => w.endsWith(x) && w.length - x.length > 3).map(x => ' ' + w.slice(0, -x.length) + ' '));
+}
+let _lupa = { q: null };
+/* lo escrito, partido una vez y no una por lugar */
+function lupaPartes(q) {
+  if (_lupa.q === q) return _lupa;
+  const tal = q.trim(), todas = lupaPalabras(tal).split(' ').filter(Boolean), acabada = /\s$/.test(q);
+  const cuentan = todas.filter((w, i) => acabada || i < todas.length - 1 ? !LUPA_ENLACE.has(w) : w.length > 1 || !/[a-z\u0400-\u04ff]/.test(w));
+  const palabras = cuentan.length ? cuentan : todas;
+  _lupa = { q, tal, palabras, formas: palabras.map(lupaFormas), exacta: !!tal && places.some(p => sinTildes(p.name) === tal) };
+  return _lupa;
+}
+function lupaCasa(texto, formas) { return formas.every(f => f.some(x => texto.includes(x))); }
+/* cómo llama el menú de la app a sus categorías («Farmacias», «Museos»), en el idioma de ahora */
+function rotulosDeCategoria(p) {
+  const L = t().categories || {};
+  return [p.category].concat(p.cats || []).map(k => L[k] || '').join('\n');
+}
+/* todo lo que se busca de una ficha, en palabras. Se pliega una vez y se guarda; si cambia algo (otro idioma, las etiquetas que
+   acaban de llegar, la gasolinera más barata de hoy), se rehace solo */
+const _lupaTextos = new WeakMap();
+function lupaTexto(p) {
+  const crudo = [p.name, p.alias || '', localized(p.cat), etiquetasBuscables(p), rotulosDeCategoria(p)].join('\n');
+  let x = _lupaTextos.get(p);
+  if (!x || x.crudo !== crudo) { x = { crudo, texto: lupaPalabras(crudo) }; _lupaTextos.set(p, x); }
+  return x.texto;
+}
 function buscaEnLugar(p, q) {
+  const lo = lupaPartes(q);
+  q = lo.tal;
+  if (!q) return true;
   return sinTildes(p.name).includes(q) || (!!p.alias && sinTildes(p.alias).includes(q)) ||
-    sinTildes(localized(p.cat)).includes(q) || etiquetasBuscables(p).includes(q);
+    sinTildes(localized(p.cat)).includes(q) || etiquetasBuscables(p).includes(q) || sinTildes(rotulosDeCategoria(p)).includes(q) ||
+    (!lo.exacta && lupaCasa(lupaTexto(p), lo.formas));
+}
+/* de lo hallado, primero lo que se llama así («puerto cruz», Puerto de la Cruz), después lo que lo lleva en el nombre, y
+   después lo demás; dentro de cada grupo, el orden de siempre. La lista enseña ocho */
+function lupaOrden(lista, q) {
+  const lo = lupaPartes(q), grupos = [[], [], []], yo = lo.palabras.join(' ');
+  lista.forEach(p => {
+    const suyas = lupaPalabras(p.name).split(' ').filter(w => w && !LUPA_ENLACE.has(w)).join(' ');
+    grupos[suyas === yo ? 0 : lupaCasa(lupaPalabras(p.name + '\n' + (p.alias || '')), lo.formas) ? 1 : 2].push(p);
+  });
+  return grupos[0].concat(grupos[1], grupos[2]);
+}
+/* las palabras buscadas, marcadas en el nombre. sinTildes() no cambia el largo: los sitios son los mismos en los dos */
+function lupaResalta(texto, q) {
+  const plano = sinTildes(texto), marca = [];
+  lupaPartes(q).formas.forEach(f => f.forEach(x => {
+    const w = x.trim(), suelta = x !== w;
+    for (let i = plano.indexOf(w); w && i >= 0; i = plano.indexOf(w, i + 1)) {
+      if (!suelta || i === 0 || /^[\s\u0000-\u002f\u003a-\u0060\u007b-\u00bf\u2000-\u206f]$/.test(plano[i - 1])) for (let k = i; k < i + w.length; k++) marca[k] = true;
+    }
+  }));
+  let sale = '';
+  for (let i = 0; i < texto.length; i++) sale += (marca[i] && !marca[i - 1] ? '<mark>' : '') + texto[i] + (marca[i] && !marca[i + 1] ? '</mark>' : '');
+  return sale;
 }
 function casaConLaBusqueda(p) {
   return searchLocked ? searchLockedIds.has(p.id) : (!searchQuery || buscaEnLugar(p, searchQuery));

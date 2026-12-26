@@ -873,6 +873,8 @@
     try { VI.blis.focus({ preventScroll: true }); } catch (e) {}
   }
   function quitarAcentos(s) { return String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, ''); }
+  /* con la regla de la lupa del mapa (index.html, nota 167): «mirador tabonal» es el «Mirador del Tabonal Negro» */
+  function casaNombre(n, q) { return quitarAcentos(n).indexOf(q) >= 0 || (typeof lupaCasa === 'function' && lupaCasa(lupaPalabras(n), lupaPartes(q).formas)); }
   function abrirElegir() {
     if (!VI) return;
     var c = abrirHoja('elegir', t('hzElegir'));
@@ -896,7 +898,7 @@
       if (!q) lista.appendChild(fila('📍 ' + t('hzMiPos'), '', VI.origen && VI.origen.tipo === 'pos', function () { cerrarHoja(); usarPosicion(); }));
       var n = 0;
       M.forEach(function (m) {
-        if (q && quitarAcentos(m.n).indexOf(q) < 0) return;
+        if (q && !casaNombre(m.n, q)) return;
         n++;
         lista.appendChild(fila(m.n, m.d !== null ? t('hzA', { d: distTxt(m.d) }) : '', VI.origen && VI.origen.id === m.p.id, function () { cerrarHoja(); usarLugar(m.p); }));
       });

@@ -143,6 +143,16 @@ esos. **Un filtro nuevo va en esa regla**: si no, el mapa y el contador
 dejan de decir lo mismo, como le pasó a «Accesible en bus» hasta el 21 de
 diciembre de 2026. Lo vigila `tools/probar_filtros_mapa.js`.
 
+Lo que se escribe en la lupa se compara con cada lugar en un solo sitio,
+`buscaEnLugar()`: tal cual y, desde el 26 de diciembre de 2026 (nota 167),
+también palabra a palabra. Cada una tiene que ser el principio de alguna
+palabra de la ficha (el nombre, sus otros nombres, la categoría, las
+etiquetas y el rótulo del menú), en el idioma de la app; «de», «las» o
+«the» no cuentan, y un plural encuentra su singular. Hasta ese día, «playa
+teresitas», «farmacias» o «siam park » (con el espacio que deja el teclado
+del móvil) daban «No se encontraron lugares». La caja de elegir mirador, en
+«¿Qué estoy viendo?», usa la misma regla. Lo vigila `tools/probar_lupa.js`.
+
 ### Idiomas
 
 Dos estructuras distintas, y conviene no confundirlas:

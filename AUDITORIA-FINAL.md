@@ -15879,6 +15879,30 @@ el mismo árbol que dice (`ae5fdf9a…`), y los cinco ficheros idénticos a los 
 `probar_filtros_mapa.js`, 69 de 69, y `probar_globo_borde.js`, 84 de 84. No probado, dicho en la nota: iPhone, Safari,
 Android de verdad y lector de pantalla.
 
+## La lupa, palabra a palabra (nota 167, 26 de diciembre)
+
+«El buscador no lo encuentra», decía la auditoría del Tabonal Negro. Con su ficha puesta, «mirador tabonal negro» seguía sin encontrarlo, y no era
+cosa suya: lo escrito tenía que salir tal cual, seguido y en un solo sitio de la ficha. Medido con los 1.147 lugares de ese día:
+
+| Se escribe | Antes lo encontraba en | Ahora |
+|---|---|---|
+| El nombre, sin «de» ni «la» ni signos («playa teresitas», «pirámides güímar») | 256 | todos |
+| El nombre tal cual y un espacio, el que deja el teclado del móvil al elegir la palabra («siam park ») | 2 | todos |
+| Las dos primeras palabras (en los 1.114 que tienen más de una) | 511 | todos |
+
+Tampoco salía nada con «farmacias», «museos» o «faros», que es como los llama el menú de la app. Ahora `buscaEnLugar()` mira primero tal cual, como
+siempre, y también en el rótulo del menú de la categoría; y además palabra a palabra: cada una tiene que ser el principio de alguna palabra de la
+ficha, en el idioma de la app. Las de enlace no cuentan, y un plural encuentra su singular. La lista enseña primero lo que se llama así: con «puerto
+cruz», Puerto de la Cruz. Si lo escrito es el nombre exacto de un lugar, solo sale lo de antes: si no, «Puerto de la Cruz» traería lo que hay en el puerto
+de Santa Cruz.
+
+Las otras dos cajas de la app que buscan lugares: la de elegir mirador, en «¿Qué estoy viendo?» (`modulos/horizonte.js`), tenía el mismo fallo y lleva ya
+la misma regla; la de direcciones, en «A→B», ya buscaba palabra a palabra.
+
+**El control**, `probar_lupa.js`: cada lugar por su nombre, de cuatro maneras; más de siete mil búsquedas en tres idiomas, en las que todo lo que salía
+sigue saliendo; quince escritas tecla a tecla; los rótulos del menú en los once idiomas; Intro; elegir mirador; y lo que cuesta cada tecla, unos 25 ms con la CPU cuatro
+veces más lenta (antes, 9). `auditar_datos.js` mira que las dos maneras lean lo mismo.
+
 ## El robot de TITSA: la Navidad que tiraba (24 de diciembre)
 
 **De dónde sale.** El robot de los horarios salió en rojo el 23 y el 24 de diciembre y no escribió nada; el 25, la app
