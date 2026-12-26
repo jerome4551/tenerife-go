@@ -1495,8 +1495,9 @@ terminan en segundos. Sin token y sin reloj de fuera, como decidiste.
 ## 26 de diciembre · los precios se piden desde Europa
 
 Desde el 9 de diciembre el Ministerio no contesta a los servidores de GitHub, donde trabaja nuestro robot, y a tu
-móvil sí. Ahora el robot los pide a través de una función pequeña de tu Supabase, en Irlanda; probado antes de
-subirlo, 10 de 10. Si algún día falla, los pide directamente, como antes. Sin claves nuevas y sin otra cuenta.
+móvil sí. Lo confirmó por correo el 17 de diciembre: solo funciona con direcciones de Europa, y pide usar una. Ahora
+el robot los pide a través de una función pequeña de tu Supabase, en Irlanda; probado antes de subirlo, 10 de 10. Si
+algún día falla, los pide directamente, como antes. Sin claves nuevas y sin otra cuenta.
 Los detalles, en `AUDITORIA-FINAL.md`, «Los precios de las gasolineras se piden desde Europa».
 
 ## Lo que queda

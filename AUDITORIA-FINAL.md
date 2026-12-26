@@ -16346,6 +16346,38 @@ hecho que el mismo azar da siempre el mismo itinerario, y no: al optimizar, el m
 y dos sitios empatados se cambian el orden (86 de 504, hechos dos veces; sin optimizar, ninguno). Ahora coge uno que en ese momento sirva. `verificar_red.js`, el control 16. `vigia_titsa.py --probar`, de 59 a 77.
 `probar_ab.js`, dos casos puestos al día.
 
+**Al ponerla.** `probar_llegar.js` miraba la tarjeta a Masca con la hora de verdad: de día, en verde; al anochecer, cuando la
+tarjeta dice, y bien, que ya no pasa ninguna guagua, en rojo sin haber fallo. Ahora fija su reloj (las 8:00 de un día del
+fichero, de miércoles a sábado). Otras 12 averías a propósito, distintas de las de la nota: 11 vistas, y la que no, no rompía
+nada: la 673 está quitada en dos sitios de la búsqueda de dos transbordos, y quitando los dos tampoco saldría (181 viajes
+medidos, ninguno). Las fuentes, leídas otra vez aparte: las páginas de la 355, la 462, la 673, la 342 y la 348, la del
+Ayuntamiento, la del camino de Masca y la de Diario de Avisos dicen lo mismo. Las de Tenerife ON, no: no dejan entrar a esta
+máquina, y va lo que leyó la nota.
+
+## El cielo: la brújula, lo que se encuentra y lo que se pinta (nota 166, 26 de diciembre)
+
+Jerome: «Mira la brújula también que apunta el bueno lugar. Que se encuentra fácil las informaciones y los modos». Cómo
+funciona cada cosa está en el `README.md`; aquí, lo que estaba mal y cómo se ha comprobado.
+
+- **La brújula.** El iPhone da el rumbo de su borde de arriba, que con el móvil levantado hacia una estrella apunta a
+  cualquier sitio. La app lo tomaba en cuanto llegaba: quien levantaba el móvil deprisa, o volvía de otra app, veía el
+  cielo girado (hasta 124°) sin que se dijera. Ahora el norte se mide con el móvil bajado y quieto, y mientras no se
+  sepa, se dice y no se nombra nada. El mismo bloque, letra a letra, en «Apunte al cielo» y en «¿Qué estoy viendo?».
+- **Encontrar las cosas.** «Esta noche» medía diez pantallas sin índice: empieza por «Apunte al cielo» y por una fila de
+  apartados. La lupa de la app sabe del cielo («luna», «perseidas», «Sirio»). Los modos, abajo y con su nombre.
+- **La Vía Láctea y el horizonte de la carta** estaban mal pintados: aclaraba lo de fuera de la banda, y el suelo acababa
+  en escalones.
+
+**Comprobado al ponerla.** Sus tres pruebas nuevas, `probar_brujula.js`, `probar_cielo_encontrar.js` y
+`probar_cielo_pintura.js`, y `probar_teide1.js`, en verde. Siete averías a propósito, distintas de las 30 de la nota:
+seis vistas; la séptima, un iPad apaisado que no diga `window.orientation`, no la miraba nadie. La app lo hacía bien; ahora
+lo mira `probar_brujula.js`, en las cuatro posturas de la pantalla. Los textos nuevos, releídos en los once idiomas; no los ha
+leído ningún nativo.
+
+**Sin probar: ningún iPhone, iPad ni Android de verdad.** La brújula está probada con un móvil simulado que da los datos como
+los de WebKit y contra otro motor de cálculo (astropy, 132 apuntes, a menos de 1°). Jerome la mirará en su móvil, una noche en
+la isla, cuando vuelva (hacia el 30 de diciembre).
+
 ## Tres fiestas en su día, y los tres modos: el tiempo, el mar, los avisos, las fiestas, la gasolina y el coche (25 de diciembre)
 
 **De dónde sale.** De la nota 157 de Jérôme, del 25 de diciembre de 2026: el tercer bloque de los tres modos, que va
@@ -16494,9 +16526,10 @@ respaldo.
 | el móvil de Jérôme | contesta | — | — |
 | Supabase, en Irlanda | 10 de 10, en cerca de un segundo | — | — |
 
-O sea: el servicio funciona, y a los servidores de GitHub no les contesta. Por qué, no lo sabemos; se le pregunta al
-Ministerio. El Excel trae los mismos precios cada hora, pero su servidor va a ratos, y a GitHub no le contestó
-nunca.
+O sea: el servicio funciona, y a los servidores de GitHub no les contesta. Por qué, lo dijo el Ministerio el 17 de
+diciembre, por correo: desde esa semana el servicio solo funciona con direcciones IP de territorio europeo, y pide que
+se use una. El arreglo hace justo eso. El Excel trae los mismos precios cada hora, pero su servidor va a ratos, y a
+GitHub no le contestó nunca.
 
 **El arreglo.** Los dos robots que lo necesitan, `precios-gasolineras.yml` y `registro-gasolineras.yml`, bajan con
 el mismo guion, `tools/bajar_carburantes.sh` (antes, cada uno con su copia de las mismas líneas). Pide primero por
@@ -16518,6 +16551,9 @@ del guion y de los dos flujos. 41 averías a propósito, las 41 vistas; en la pr
 tope de tamaño y una provincia cambiada) y se cerraron. Y en GitHub, de principio a fin, en una rama aparte: 210
 gasolineras con precio de ese día, las mismas y al mismo precio por la provincia que por Canarias. El Escobonal no
 venía ese día en el registro: se queda sin precio, no se inventa.
+
+**Ya subido.** La primera pasada propia del robot, a las 18:13 UTC de ese día: «Descargado de: el puente de Supabase,
+en Irlanda», 210 gasolineras. En la web publicada, con el Ministerio cortado, las 210 enseñan su precio de ese día.
 
 ## La política de privacidad · lo que decía y lo que la app hace
 
@@ -18360,7 +18396,7 @@ entradas del bloque del Teide.
 `idiomas/`, ni en el menú. Las respuestas están; la app todavía no sabe
 enseñarlas.
 
-## Idiomas · 66 tablas, 4812 filas (y 7.306 filas, dentro y fuera del fuente)
+## Idiomas · 66 tablas, 4846 filas (y 7.355 filas, dentro y fuera del fuente)
 
 *(Cifras del 12 de octubre: 34 filas nuevas de `UI_TX` para los avisos de
 AEMET, 3 del asistente para «socorro», 6 para ordenar los favoritos y 2 para
