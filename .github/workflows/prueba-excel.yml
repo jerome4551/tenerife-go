@@ -1,0 +1,32 @@
+# Prueba: ¿contesta a GitHub el Excel oficial de precios del Geoportal? Solo mira; no escribe nada en el repositorio.
+name: Prueba Excel gasolineras
+on:
+  push:
+    branches: [prueba-excel-gasolineras]
+permissions:
+  contents: read
+jobs:
+  prueba:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Pedir el Excel hasta que llegue entero, con pausa
+        run: |
+          URL=https://geoportalgasolineras.es/resources/files/preciosEESS_es.xls
+          ok=0
+          for i in $(seq 1 15); do
+            r=$(curl -sS --connect-timeout 15 --max-time 60 -D cab.txt -o p.xls -w '%{http_code} %{size_download} %{time_total}s' "$URL" 2>err.txt || true)
+            echo "$i · $(date -u +%H:%M:%S) · $r · $(head -c 100 err.txt)"
+            case "$r" in "200 "*) if [ ! -s err.txt ]; then ok=1; break; fi;; esac
+            sleep 8
+          done
+          if [ "$ok" = 1 ]; then grep -iE '^(last-modified|content-length|content-type)' cab.txt; sha256sum p.xls; file p.xls; fi
+          echo "ok=$ok"
+          [ "$ok" = 1 ]
+      - name: Con el Excel ya bajado, diez preguntas mas (solo la cabecera) para saber cuantas veces contesta
+        if: success()
+        run: |
+          for i in $(seq 1 10); do
+            r=$(curl -sS -I --connect-timeout 10 --max-time 20 -o /dev/null -w '%{http_code} %{time_total}s' https://geoportalgasolineras.es/resources/files/preciosEESS_es.xls 2>&1 || true)
+            echo "$i · $r"; sleep 4
+          done
