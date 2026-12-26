@@ -437,7 +437,7 @@ async function seccion(titulo, f) {
      transportes y las tres zonas (672 itinerarios), llamando a las funciones */
   const barrido = p => p.evaluate(() => {
     if (!routePanelOpen) toggleRoutePanel(); switchRouteTab('planner');
-    const r = { n: 0, sin: 0, con: 0, mal: [], pasan: [], primero: null, maxVisitas: {} };
+    const r = { n: 0, sin: 0, con: 0, mal: [], pasan: [], sinComida: [], maxVisitas: {} };
     for (const c of DP_CARDS) for (const tiempo of ['morning', 'afternoon', 'halfday', 'fullday'])
     for (const modo of ['coche', 'guagua', 'pie', 'bici']) for (const zona of ['norte', 'sur', 'igual']) {
       window.__sem.v = 5001;
@@ -446,7 +446,7 @@ async function seccion(titulo, f) {
       const st = dpCurrentStops, l = document.getElementById('dpi-sin-comida'), nombre = [c.id, tiempo, modo, zona].join('/');
       const conComida = tiempo === 'halfday' || tiempo === 'fullday';
       const debe = conComida && st.length > 0 && !st.some(dpEsComida);
-      if (debe) { r.sin++; if (!r.primero) r.primero = nombre; } else if (conComida && st.length) r.con++;
+      if (debe) { r.sin++; r.sinComida.push(nombre); } else if (conComida && st.length) r.con++;
       const sale = !l.hidden && !!l.textContent && l.textContent === dpT('sinParadaComida');
       if (sale !== debe || (!debe && (!l.hidden || l.textContent))) r.mal.push(nombre + (debe ? ': sin la linea' : ': con la linea'));
       const visitas = st.length - (conComida ? st.filter(dpEsComida).length : 0);
@@ -461,20 +461,26 @@ async function seccion(titulo, f) {
     const b = await barrido(p);
     ok(b.n === 672 && b.sin > 0 && b.con > 0 && b.mal.length === 0,
       `en ${b.n} itinerarios, la linea en los ${b.sin} de medio día o día completo sin sitio de comer, y en ninguno mas (${b.con} con comida, ni en los de mañana o tarde)`, b.mal.slice(0, 6));
-    const idiomas = await p.evaluate(async ([L, caso]) => {
-      const [tipo, tiempo, modo, zona] = caso.split('/');
-      window.__sem.v = 5001;
-      dpiReset(); dpiTime = tiempo; dpiSelectedZones = [tipo]; dpiZone = tipo; dpiZona = zona; dpiTransport = modo; dpiGenerate();
-      const mal = [];
+    /* La misma semilla no da siempre el mismo itinerario: al optimizar, el motor redondea distinto el ultimo decimal de una distancia
+       y dos sitios empatados se cambian el orden (el 26 de diciembre de 2026, 86 de 504 hechos dos veces; sin optimizar, ninguno).
+       Asi que se coge el primero de los que salieron sin sitio de comer que tampoco lo lleva ahora. */
+    const { caso, mal: idiomas } = await p.evaluate(async ([L, casos]) => {
+      const caso = casos.find(x => {
+        const [tipo, tiempo, modo, zona] = x.split('/');
+        window.__sem.v = 5001;
+        dpiReset(); dpiTime = tiempo; dpiSelectedZones = [tipo]; dpiZone = tipo; dpiZona = zona; dpiTransport = modo; dpiGenerate();
+        return dpCurrentStops.length > 0 && !dpCurrentStops.some(dpEsComida);
+      });
+      const mal = caso ? [] : ['ninguno de los ' + casos.length + ' sale ahora sin sitio de comer'];
       for (const l of L) {
         setLang(l); await new Promise(r => setTimeout(r, 60));
         const e = document.getElementById('dpi-sin-comida'), fila = DP_UI.sinParadaComida && DP_UI.sinParadaComida[l];
         if (!fila || e.hidden || e.textContent !== fila) mal.push(l + ': ' + (e.hidden ? '(no sale)' : e.textContent));
       }
       setLang('es');
-      return mal;
-    }, [IDIOMAS, b.primero]);
-    ok(idiomas.length === 0, `la linea, con su fila, en los once idiomas (${b.primero})`, idiomas);
+      return { caso, mal };
+    }, [IDIOMAS, b.sinComida]);
+    ok(idiomas.length === 0, `la linea, con su fila, en los once idiomas (${caso})`, idiomas);
     // con el dedo: uno con su comida, y se quita la comida con su ✕
     const conComida = await p.evaluate(() => {
       for (let k = 1; k <= 40; k++) {

@@ -16,7 +16,9 @@
  *      que tiene regla, con el enlace hasta donde se deja el coche y su frase; y las demas, como siempre, a su punto. Las de
  *      las dos primeras, en los once idiomas. Y la ficha del movil, igual;
  *   3. al reabrir: los botones vuelven solos, y a Punta de Teno el coche llega hasta Buenavista, con la guagua 369 si circula;
- *   4. los otros tres estilos, que enseñan la misma ficha;
+ *   4. los otros tres estilos: la misma ficha; «Mi día», que se salta lo cerrado en los tramos, el mapa, el GPX y lo que se
+ *      comparte; A→B en coche y a pie, con la misma regla; y el pase de viaje. Lo que hoy esta cerrado se cierra aqui a mano:
+ *      asi este control no cambia el dia que reabran;
  *   5. A→B en coche: el viaje es hasta donde se deja, con su frase, sus enlaces y la «P» en el mapa; a la ida, a la vuelta, sin
  *      servidor de rutas, en los once idiomas, y en un iPhone;
  *   6. «Organice su día», que no manda a donde el coche no llega;
@@ -92,6 +94,61 @@ async function abrir(nav, { modo = '', idioma = 'es', iphone = false } = {}) {
   return { ctx, p };
 }
 
+/* «Mi día», A→B y la parada, en uno de los tres estilos: a lo cerrado no lleva nada, y en coche se va hasta donde se deja */
+async function losEstilos(q, m) {
+  const ios = m === 'jerome', un = u => decodeURIComponent(u || '');
+  await q.evaluate(() => { window.__gpx = []; const g = window.TGO_GPX; if (g) g.dia = l => __gpx.push(l.map(x => x.id)); navigator.share = d => { window.__dice = d.text; return Promise.resolve(); }; return horariosCargar(); });
+  const dia = async (ids, medio, abre) => {
+    await q.evaluate(([ids, medio]) => { TG_MODOS.dia.ponerRuta(ids); TG_MODOS.dia.estado.medio = medio; TG_MODOS.dia.estado.abierto = null; if (!routePanelOpen) openRoutePanel(); TG_MODOS.dia.casa(); }, [ids, medio]); await q.waitForTimeout(700);
+    if (abre) { await q.evaluate(k => document.querySelector('#mo-h-dia [data-k="r' + k + '"]').click(), abre); await q.waitForTimeout(500); }
+    return q.evaluate(async () => { const c = document.getElementById('mo-h-dia'), t = e => e ? e.textContent.replace(/\s+/g, ' ').trim() : '', ab = c.querySelector('.mo-tl .mas'), n = ab && ab.querySelector('.mo-llega');
+      __gpx.length = 0; const g = c.querySelector('[data-op=gpx]'); if (g) { g.click(); await new Promise(r => setTimeout(r, 300)); }
+      return { paradas: [...c.querySelectorAll('.mo-tl > li:not(.mo-tl-s)')].map(t), tramos: [...c.querySelectorAll('.mo-tl > .mo-tl-s')].map(t), mapas: [...document.querySelectorAll('#mo-h-dia .mo-pie a')].map(a => a.href), pie: !!c.querySelector('.mo-pie'),
+        llegar: !!(ab && ab.querySelector('[data-op=llegar]')), aviso: t(n), fuente: n && n.querySelector('a') ? n.querySelector('a').href : '', gpx: g ? __gpx.slice() : null }; });
+  };
+  const T = await q.evaluate(() => { const f = id => { const x = __L(id), r = reglaCoche(x), l = comoLlegar(x); return { n: nombreLugar(x), co: x.lat.toFixed(6) + ',' + x.lng.toFixed(6), no: l.no || '', fu: l.fuente || '', hasta: r && r.hasta ? r.hasta.lat.toFixed(6) + ',' + r.hasta.lng.toFixed(6) : '', regla: r ? tx(r.tx) : '', aPie: r && r.regulado ? tx(r.txGuagua || r.tx) : '', fr: r && r.fuente || '' }; };
+    const o = {}; ['teresitas', 'benijo', 'nucleo-taganana', 'faro-teno', 'ruta-masca-playa', 'faro-anaga', 'ciudad-laguna', 'ciudad-adeje', 'siam-park'].forEach(i => { o[i] = f(i); }); return o; });
+  const pel = s => s.replace(/^[^\p{L}«¡¿]+/u, ''), B = T.benijo, M = T['ruta-masca-playa'], F = T['faro-anaga'];
+
+  const a = await dia(['teresitas', 'benijo', 'nucleo-taganana'], 'coche', 'benijo'), mapa = a.mapas.map(un).join(' ');
+  ok(a.paradas.length === 3 && a.paradas[1].includes(B.n) && a.aviso.includes(pel(B.no)) && a.fuente === B.fu && !a.llegar && a.tramos.length === 1 && a.tramos[0].includes(T.teresitas.n), m + ': «Mi día», con Benijo cerrada en medio: se queda en la lista con su aviso y su fuente, sin «Cómo llegar», y el camino va de la de antes a la de después, y lo dice', a);
+  if (ios) { await q.evaluate(() => { const b = document.querySelector('#mo-h-dia .mo-pie button'); if (b) b.click(); }); await q.waitForTimeout(500); }
+  const enl = (ios ? await q.evaluate(() => { const l = [...document.querySelectorAll('.mo-enls a')].map(x => x.href); const x = document.querySelector('.mo-hoj .mo-ib'); if (x) x.click(); return l; }) : a.mapas).map(un);
+  ok(enl.length === (ios ? 2 : 1) && enl.every(u => u.includes(T.teresitas.co) && u.includes(T['nucleo-taganana'].co) && !u.includes(B.co)) && a.gpx && a.gpx.length === 1 && a.gpx[0].join() === 'teresitas,nucleo-taganana', m + ': el mapa' + (ios ? ' (Apple Maps y Google Maps)' : '') + ' y el GPX, solo con las dos a las que se puede ir', { enl, gpx: a.gpx, mapa });
+  if (ios) await q.evaluate(() => { TG_MODOS.dia.casa(); }).then(() => q.waitForTimeout(300));
+  const manda = quita => q.evaluate(async quita => { const esp = n => new Promise(r => setTimeout(r, n)); window.__dice = ''; document.querySelector('#mo-h-dia [data-op=enviar]').click(); await esp(400); const s = document.querySelector('[data-op=mandar]'), v = document.querySelector('[data-op=avisos]'); if (quita && v) v.click(); if (s) s.click(); await esp(400); return window.__dice; }, quita), dice = await manda(false), sin = await manda(true);
+  ok(dice.includes(B.n + '\n    ⚠️ ') && sin && !/⚠️/.test(sin) && [dice, sin].every(t => un(t).includes(T['nucleo-taganana'].co) && !un(t).includes(B.co)), m + ': lo que se comparte dice que Benijo está cerrada, salvo que se quiten los avisos; y su enlace no pasa por ella en ningún caso', { dice, sin });
+  const solo = await dia(['benijo', 'faro-teno'], 'coche', 'faro-teno'), pri = await dia(['benijo', 'teresitas'], 'guagua');
+  ok(solo.paradas.length === 2 && !solo.tramos.length && !solo.mapas.length && !solo.pie && solo.gpx === null && !solo.llegar && solo.aviso, m + ': con todas cerradas, ni mapa, ni GPX, ni camino', solo);
+  await q.evaluate(() => { const b = document.querySelector('#mo-h-dia .mo-pie button'); if (b) b.click(); }); await q.waitForTimeout(700);
+  ok(pri.pie && await q.evaluate(() => !!routeDest && routeDest.id === 'teresitas'), m + ': «Ir a la primera parada» va a la primera que está abierta', pri);
+  const reg = await dia(['ruta-masca-playa', 'faro-anaga', 'ciudad-laguna'], 'coche', 'ruta-masca-playa');
+  if (!ios) ok(un(reg.mapas[0]).includes(M.hasta) && un(reg.mapas[0]).includes(F.hasta) && !un(reg.mapas[0]).includes(M.co) && !un(reg.mapas[0]).includes(F.co) && reg.llegar && reg.aviso.includes(M.regla), m + ': en coche, el mapa del día va a donde se deja: el cementerio de Santiago del Teide y Chamorga', reg);
+
+  /* A→B */
+  const ab = async (de, a, v) => { osrm = []; await q.evaluate(([de, a, v]) => { TG_MODOS.dia.estado.res = v; TG_MODOS.dia.estado.resTocada = true; TG_MODOS.dia.trayecto(__P(de), __P(a), true); }, [de, a, v]);
+    await q.waitForFunction(() => { const c = document.getElementById('mo-ab-res'); return c && c.querySelector('.mo-seg') && !/…/.test(c.querySelector('.mo-seg').textContent); }, null, { timeout: 20000 }).catch(() => {}); await q.waitForTimeout(350);
+    return q.evaluate(() => { const c = document.getElementById('mo-ab-res'); return { dice: c.textContent.replace(/\s+/g, ' '), mapas: [...c.querySelectorAll('a')].map(x => x.href).filter(u => /maps/.test(u)), fuentes: [...c.querySelectorAll('.mo-llega a')].map(x => x.href), gpx: !!c.querySelector('[data-op=gpx]') }; }); };
+  const nMapas = ios ? 2 : 1;
+  const bc = await ab('nucleo-taganana', 'benijo', 'coche'), bp = await ab('nucleo-taganana', 'benijo', 'pie'), bg = await ab('nucleo-taganana', 'benijo', 'guagua'), warnB = pel(await q.evaluate(() => primeraFraseAviso(__L('benijo'))));
+  ok([bc, bp].every(x => !x.mapas.length && !x.gpx && x.dice.includes(warnB) && x.fuentes.includes(B.fu)) && !bg.mapas.length && bg.dice.includes(warnB), m + ': A→B a Benijo, en coche, a pie y en guagua: el aviso y ningún mapa', { bc, bp, bg, warnB });
+  const mc = await ab('ciudad-adeje', 'ruta-masca-playa', 'coche'), rm = osrm.slice(), mp = await ab('ciudad-adeje', 'ruta-masca-playa', 'pie'), H = M.hasta.split(',').map(Number);
+  ok(mc.mapas.length === nMapas && mc.mapas.every(u => un(u).includes(M.hasta)) && mc.dice.includes(M.regla) && mc.fuentes.includes(M.fr) && mc.gpx && rm.length === 1 && rm[0].endsWith(';' + H[1] + ',' + H[0]) && !mp.mapas.length && mp.dice.includes(M.aPie), m + ': A→B al barranco de Masca: en coche, hasta el cementerio, con su frase; a pie, lo del billete de la 355', { mc, mp, rm });
+  const ida = await ab('ciudad-laguna', 'faro-anaga', 'coche'), vta = await ab('faro-anaga', 'ciudad-laguna', 'coche'), normal = await ab('ciudad-adeje', 'siam-park', 'coche'), andando = await ab('ciudad-adeje', 'siam-park', 'pie');
+  ok(ida.mapas.length === nMapas && ida.mapas.every(u => un(u).includes(F.hasta)) && vta.mapas.every(u => un(u).includes(F.hasta) && un(u).includes(T['ciudad-laguna'].co)) && [ida, vta].every(x => x.dice.includes(F.regla)), m + ': A→B al Faro de Anaga y de vuelta: el coche, en Chamorga', { ida, vta });
+  ok([normal, andando].every(x => x.mapas.length === nMapas && x.mapas.every(u => un(u).includes(T['siam-park'].co)) && !x.fuentes.length) && normal.gpx, m + ': A→B a Siam Park, como siempre', { normal, andando });
+  const corte = await q.evaluate(() => !!corteDeCarretera(__P('faro-teno')));
+  if (corte) { const tc = await ab('ciudad-buenavista', 'faro-teno', 'coche'), tp = await ab('ciudad-buenavista', 'faro-teno', 'pie'); ok([tc, tp].every(x => !x.mapas.length && !x.gpx && /TF-445/.test(x.dice)), m + ': A→B al Faro de Teno, con la carretera cortada: en coche y a pie, el corte y ningún mapa', { tc, tp }); }
+
+  /* la parada de la 673, y «Añadir a mi día» en la ficha */
+  const par = await q.evaluate(async () => { closeRoutePanel(); const l = TITSA_LINES.find(x => x.id === 'bus-673'); TG_MODOS.dia.verParada(l.paradas[l.paradas.length - 1]); await new Promise(r => setTimeout(r, 800)); const o = { dice: [...document.querySelectorAll('.mo-nota')].filter(x => x.offsetParent).map(x => x.textContent.trim()), pide: busReservaTexto([l]) }; try { closeBusPanel(); } catch (e) {} return o; });
+  ok(par.pide.includes('673') && par.dice.some(x => x.includes(par.pide)), m + ': la parada de la 673 dice que hace falta reserva', par);
+  const fi = await q.evaluate(async () => { const esp = n => new Promise(r => setTimeout(r, n)), b = () => { const x = document.querySelector('.mo-ficha .mo-dia'); return x ? x.textContent.trim() : null; };
+    const abre = async id => { map.closePopup(); await esp(500); TG_MODOS.abrirLugar(id); for (let i = 0; i < 30; i++) { await esp(150); if (document.querySelector('.mo-ficha .popup-inner [data-place-id="' + id + '"]')) break; } await esp(300); };
+    const o = {}; TG_MODOS.dia.ponerRuta([]); await abre('siam-park'); o.siam = b(); await abre('benijo'); o.benijo = b(); TG_MODOS.dia.ponerRuta(['benijo']); await abre('benijo'); o.puesta = b(); const x = document.querySelector('.mo-ficha .mo-dia'); if (x) x.click(); await esp(300); o.quitada = b(); o.dia = dayTripStops.slice(); map.closePopup(); return o; });
+  ok(fi.siam && fi.benijo === null && fi.puesta && fi.quitada === null && !fi.dia.length, m + ': «Añadir a mi día», en Siam Park sí y en lo cerrado no; si ya estaba, se puede quitar', fi);
+}
+
 (async () => {
   const nav = await chromium.launch({ executablePath: process.env.TGO_CHROMIUM || '/opt/pw-browsers/chromium', args: ['--no-proxy-server'] });
   const { p } = await abrir(nav);
@@ -144,6 +201,10 @@ async function abrir(nav, { modo = '', idioma = 'es', iphone = false } = {}) {
     }
     return o; }, [...especiales, 'siam-park', 'montana-blanca']);
   const malH = hoja.filter(x => x.cerrado ? x.boton || x.clase !== 'popup-llegar no' : x.regla ? !x.boton || x.clase !== 'popup-llegar ojo' : !x.boton || x.clase);
+  const letra = await p.evaluate(async () => { const esp = n => new Promise(r => setTimeout(r, n)), px = e => parseFloat(getComputedStyle(e).fontSize), o = {}; openDetailSheet('benijo'); await esp(300);
+    const h = document.querySelector('#detail-llegar .popup-llegar'), b = document.getElementById('detail-sheet-howto'), f = document.getElementById('detail-sheet-fav'); o.hoja = px(h); closeDetailSheet(); openDetailSheet('ruta-masca-playa'); await esp(300); o.izq = [b, f, document.querySelector('#detail-llegar .popup-llegar')].map(e => Math.round(e.getBoundingClientRect().left)); closeDetailSheet();
+    const d = document.createElement('div'); d.innerHTML = htmlGlobo(__L('benijo')); document.body.appendChild(d); o.globo = px(d.querySelector('.popup-llegar')); d.remove(); return o; });
+  ok(letra.hoja >= 13 && letra.globo >= 12 && new Set(letra.izq).size === 1, 'el aviso, con letra de 13 px en la ficha y de 12 en el globo; y el botón de la guagua, en línea con los demás', letra);
   ok(malH.length === 0 && hoja.every(x => !x.clase || (x.izq >= 8 && x.izq + x.ancho <= 382)), 'la ficha del móvil, las mismas y dos sin nada: el botón de la guagua solo si no está cerrado, y el aviso dentro de la pantalla', malH.length ? malH : hoja);
 
   console.log('\n3. Al reabrir');
@@ -163,9 +224,12 @@ async function abrir(nav, { modo = '', idioma = 'es', iphone = false } = {}) {
   ok(re.vuelve, 'cerrados otra vez, sin botones');
 
   console.log('\n4. Los otros tres estilos');
+  /* cerrados, lo esten o no ese dia */
+  const CIERRA = () => ['faro-teno', 'kayak-punta-teno', 'benijo'].forEach(i => { const x = __L(i); x.estado = 'cerrado'; x.fuente = x.fuente || 'https://www.buenavistadelnorte.es/'; });
   for (const m of ['aventura', 'oro', 'jerome']) {
-    const { ctx: c2, p: q } = await abrir(nav, { modo: m }); const r = [];
+    const { ctx: c2, p: q } = await abrir(nav, { modo: m, iphone: m === 'jerome' }); const r = [];
     await q.waitForFunction(() => window.TG_MODOS && TG_MODOS.modo(), null, { timeout: 30000 });
+    await q.evaluate(CIERRA);
     for (const id of ['faro-teno', 'kayak-punta-teno', 'benijo', 'ruta-masca-playa', 'siam-park']) {
       await q.evaluate(id => TG_MODOS.abrirLugar(id), id);
       await q.waitForFunction(id => TG_MODOS.estado().ficha === id && document.querySelector('.mo-ficha .popup-inner [data-place-id="' + id + '"]'), id, { timeout: 12000 }).catch(() => {}); await q.waitForTimeout(500);
@@ -173,8 +237,13 @@ async function abrir(nav, { modo = '', idioma = 'es', iphone = false } = {}) {
       await q.evaluate(() => map.closePopup()); await q.waitForFunction(() => !document.documentElement.classList.contains('mo-hay-ficha'), null, { timeout: 5000 }).catch(() => {});
     }
     ok(r.every(x => !x.falta) && r.slice(0, 3).every(x => !x.guagua && !x.coche && !x.mapas && x.ve && /no$/.test(x.clase)) && /28\.294976,-16\.810826/.test(r[3].coche) && r[3].ve && r[4].guagua && r[4].coche && !r[4].clase && r[2].hueco !== null && r.every(x => x.hueco === null || x.hueco >= 8), m + ': lo cerrado, sin enlaces y con el aviso a la vista, sin pegarse al del mar; Masca, hasta el cementerio; Siam Park, como siempre', r);
-    await c2.close();
+    await losEstilos(q, m); await c2.close();
   }
+
+  const pase = await p.evaluate(async () => { const esp = n => new Promise(r => setTimeout(r, n)), x = __L('ciudad-garachico'), e = x.estado, o = {};
+    const mira = async () => { await abrirPase(); for (let i = 0; i < 40 && !(window.TG_PASE && TG_PASE.abierto()); i++) await esp(100); await esp(400); document.querySelectorAll('#pase-cuerpo .pase-tarjeta .pase-btn')[1].click(); for (let i = 0; i < 30 && document.querySelectorAll('.pase-ruta-item').length < 8; i++) await esp(100); document.querySelectorAll('.pase-ruta-item')[2].click(); await esp(600); const l = [...document.querySelectorAll('.pase-acciones a')].map(a => a.href).filter(u => /maps/.test(u)); cerrarPase(); await esp(400); return l; };
+    o.antes = await mira(); x.estado = 'cerrado'; o.cerrado = await mira(); if (e) x.estado = e; else delete x.estado; o.co = x.lat.toFixed(6) + ',' + x.lng.toFixed(6); return o; });
+  ok(pase.antes.length === 2 && pase.antes[1].includes(pase.co) && pase.cerrado.join() === pase.antes[0], 'el pase de viaje: «Cómo llegar» a las dos puntas de la ruta, y a la que esté cerrada, no', pase);
 
   console.log('\n5. A→B en coche');
   const dest = await p.evaluate(() => COCHE_HASTA.filter(r => r.hasta).map(r => { const id = r.lugares.find(i => __L(i).estado !== 'cerrado') || r.lugares[0], x = reglaCoche(__L(id)); return { id, h: x.hasta, tx: tx(x.tx), fuente: x.fuente, mapa: urlCoche(x.hasta), cerrado: __L(id).estado === 'cerrado' }; }));

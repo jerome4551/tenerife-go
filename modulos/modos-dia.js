@@ -586,10 +586,10 @@
     if (o.plan) li.appendChild(bt({ cls: 'mo-ib', 'data-k': 'otro' + i, 'aria-label': T('mdOtro') + ': ' + corto(p), toque: function () { cambiar(i); } }, ic('refresh-cw')));
     else li.appendChild(h('span', { cls: 'mo-ib mudo', 'aria-hidden': 'true' }, ic('chevron-down')));
     if (ab) {
-      var d = localized(p.desc) || '';
-      li.appendChild(h('div', { cls: 'mas' }, [d ? h('p', { txt: d.length > 260 ? d.slice(0, d.lastIndexOf(' ', 258)) + '…' : d }) : null, h('div', { cls: 'mo-chs' }, [
+      var d = localized(p.desc) || '', ll = comoLlegar(p), dice = ll.no || ll.nota;   // lo de su ficha (nota 164): a lo cerrado, sin «Cómo llegar»
+      li.appendChild(h('div', { cls: 'mas' }, [d ? h('p', { txt: d.length > 260 ? d.slice(0, d.lastIndexOf(' ', 258)) + '…' : d }) : null, dice ? cuidado(dice, ll.fuente) : null, h('div', { cls: 'mo-chs' }, [
         bt({ cls: 'mo-chp', toque: function () { U.abrirLugar(p.id); } }, [ic('map-pin'), h('span', { txt: T('modoVerEnMapa') })]),
-        bt({ cls: 'mo-chp', toque: function () { hastaAqui(p); } }, [ic('route'), h('span', { txt: X('comoLlegarNav') })]),
+        ll.no ? null : bt({ cls: 'mo-chp', 'data-op': 'llegar', toque: function () { hastaAqui(p); } }, [ic('route'), h('span', { txt: X('comoLlegarNav') })]),
         bt({ cls: 'mo-chp', 'data-op': 'nota', 'data-k': 'nota' + p.id, toque: function () { escribirNota(p); } }, [ic('pencil'), h('span', { txt: T(notaDe(p) ? 'mdNotaCambiar' : 'mdNota') })]),
         bt({ cls: 'mo-chp', toque: function () { if (o.plan) quitarDelPlan(i); else quitar(p); } }, [ic('x'), h('span', { txt: T('mdQuitar') })])
       ])]));
@@ -608,7 +608,7 @@
     return tonos[x] = 'background:rgb(' + c.map(Math.round).join(' ') + ');color:' + t;
   }
   /* de una a la siguiente. Al tocarlo, ese trayecto en «De A a B», con el horario de hoy */
-  function tramo(a, b, m) {
+  function tramo(a, b, m, salta) {
     var x = tramoSi(a, b, m), t = h('span', { cls: 't' }), i = x && x.aPie ? 'footprints' : ICO_MEDIO[m];
     if (!x) t.textContent = '…';
     else if (x.sinGuagua) { t.textContent = tx('dpSinGuagua'); }
@@ -616,14 +616,22 @@
       t.appendChild(D.createTextNode([x.min != null ? '~' + dura(x.min) : null, x.km != null ? km(x.km) : null].filter(Boolean).join(' · ')));
       if (x.lineas) x.lineas.forEach(function (l, n) { t.appendChild(D.createTextNode(n ? ' + ' : ' ')); t.appendChild(placa(l)); });
       if (x.subir && x.bajar) t.appendChild(h('small', { txt: X(x.cambio ? 'busSubaCambieBaje' : 'busSubaBaje', { a: x.subir, b: x.bajar, c: x.cambio }) }));
+      busCondiciones(x.tramos || [], true).forEach(function (y) { t.appendChild(h('small', { txt: '⚠️ ' + y })); });
     }
+    if (salta) t.appendChild(h('small', { txt: T('mdDesde', { p: corto(a) }) }));
     return h('li', { cls: 'mo-tl-s' + (x && x.sinGuagua ? ' sin' : '') }, bt({ toque: function () { trayecto(punto(a), punto(b), true); } }, [ic(i), t, ic('chevron-right', 'mo-fl')]));
   }
   function hilo(ps, o) {
     var n = 0, nums = ps.map(function (p) { return o.plan && dpEsComida(p) ? 0 : ++n; });
     o.num = function (i) { return nums[i]; }; o.n = ps.length;
     var ol = h('ol', { cls: 'mo-tl' + (o.edita ? ' edita' : '') });
-    ps.forEach(function (p, i) { ol.appendChild(parada(p, i, o)); if (!o.edita && i < ps.length - 1) ol.appendChild(tramo(p, ps[i + 1], o.m)); });
+    /* los tramos, entre las paradas a las que se puede ir: lo cerrado se queda en la lista, con su aviso, y se salta (nota 164) */
+    var antes = null;
+    ps.forEach(function (p, i) {
+      var no = !!comoLlegar(p).no;
+      if (!o.edita && antes && !no) ol.appendChild(tramo(antes, p, o.m, ps[i - 1] !== antes));
+      ol.appendChild(parada(p, i, o)); if (!no) antes = p;
+    });
     return ol;
   }
 
@@ -667,8 +675,13 @@
     return l.length > 1 ? u + '&waypoints=' + encodeURIComponent(l.slice(0, -1).map(co).join('|')) : u;
   }
   function apple(l, m, de) { return 'https://maps.apple.com/directions?' + (de ? 'source=' + co(de) + '&' : '') + 'destination=' + co(l[l.length - 1]) + l.slice(0, -1).map(function (p) { return '&waypoint=' + co(p); }).join('') + '&mode=' + MODO_A[m]; }
+  /* LO CERRADO (nota 164). Hoy no se puede ir: fuera de los tramos, del tiempo, de los mapas y del GPX, y sin «Cómo llegar». Y en
+     coche, el mapa va a donde se deja (COCHE_HASTA). Es la regla de la ficha: comoLlegar, en index.html */
+  function abiertas(ps) { return ps.filter(function (p) { return !comoLlegar(p).no; }); }
+  function alMapa(ps, m) { return abiertas(ps).map(function (p) { return m === 'coche' ? cochePunto(p) : p; }); }
+  function cuidado(txt, fuente) { return h('div', { cls: 'mo-nota mal mo-llega', role: 'note' }, [ic('triangle-alert'), h('p', {}, [limpio(txt) + ' ', fuente ? h('a', { cls: 'mo-lnk2', href: fuente, target: '_blank', rel: 'noopener noreferrer', txt: tx('routeCorteFuente') }) : null])]); }
   function mapas(ps, m) {
-    var l = []; if (!MODO_G[m]) return l;
+    var l = []; if (!MODO_G[m]) return l; ps = alMapa(ps, m); if (!ps.length) return l;
     if (ios >= 18.04 && ps.length <= 14) l.push({ t: T('mdAbrirEn', { m: 'Apple Maps' }), u: apple(ps, m) });
     for (var i = 0, n = 0; i < ps.length; i += 4, n++) { var q = ps.slice(i, i + 4); l.push({ t: T('mdAbrirEn', { m: 'Google Maps' }) + (ps.length > 4 ? ' · ' + (i + 1) + (q.length > 1 ? '–' + (i + q.length) : '') : ''), u: google(q, m, i ? ps[i - 1] : null) }); }
     return l;
@@ -693,8 +706,8 @@
   }
   function mandar(ps, m, plan, con) {
     var n = 0, l = ps.map(function (p) { var e = con.avisos && pero(p), x = con.notas && notaDe(p); return (plan && dpEsComida(p) ? '🍽️' : (++n) + '.') + ' ' + nombreLugar(p) + (e ? '\n    ⚠️ ' + T(e) : '') + (x ? '\n    📝 ' + x : ''); }), titulo = tx('dpCompartirTitulo'), g = m === 'bici' || m === 'pie' ? m : 'coche', enl = [];
-    for (var i = 0; i < ps.length; i += 4) enl.push(google(ps.slice(i, i + 4), g, i ? ps[i - 1] : null));
-    compartir(titulo, '🗓️ ' + titulo + '\n\n' + l.join('\n') + '\n\n🗺️ ' + enl.join('\n') + '\n\n📍 ' + tx('dpCompartirPie') + ' · https://tenerifego.app');
+    var pm = alMapa(ps, g); for (var i = 0; i < pm.length; i += 4) enl.push(google(pm.slice(i, i + 4), g, i ? pm[i - 1] : null));
+    compartir(titulo, '🗓️ ' + titulo + '\n\n' + l.join('\n') + (enl.length ? '\n\n🗺️ ' + enl.join('\n') : '') + '\n\n📍 ' + tx('dpCompartirPie') + ' · https://tenerifego.app');
   }
   /* los avisos de AEMET de hoy que tocan esas paradas, los pinta el bloque de siempre */
   function avisosDe(ps) {
@@ -709,9 +722,9 @@
 
   PINTA.casa = function (c) {
     var ps = ruta(); if (!ps.length) return vacia(c);
-    var m = medio(), maps = mapas(ps, m); if (ps.length < 2) E.edita = false;
+    var m = medio(), maps = mapas(ps, m), va = abiertas(ps); if (ps.length < 2) E.edita = false;
     if (E.edita) { ordenar(c, ps, m); return; }
-    c.appendChild(intro({ t: T('mdSuRuta'), x: T('mdNParadas', { n: ps.length }) + ' · ' + resumenTxt(ps, m), foto: 'roques-garcia' }));
+    c.appendChild(intro({ t: T('mdSuRuta'), x: T('mdNParadas', { n: ps.length }) + (va.length ? ' · ' + resumenTxt(va, m) : ''), foto: 'roques-garcia' }));
     c.appendChild(chips(['coche', 'guagua', 'pie'].concat(dpiTransport === 'bici' ? ['bici'] : []).map(function (k) { return { id: k, i: ICO_MEDIO[k], t: deTabla(DP_TRANSPORT, k)[0], si: m === k, f: function () { E.medio = k; pedir(); } }; }), 'medios'));
     var av = avisosDe(ps); if (av) c.appendChild(av);
     c.appendChild(hilo(ps, { m: m })); c.appendChild(mini(ps));
@@ -720,13 +733,14 @@
       ps.length > 1 ? { id: 'orden', i: 'arrow-up-down', t: T('mdOrden'), s: T('mdOrdenSub'), f: function () { E.edita = true; E.abierto = null; pedir(); panel().scrollTop = 0; } } : null,
       OP_ANTES(),
       { id: 'enviar', i: 'send', t: T('mdEnviar'), s: T('mdEnviarTxt'), f: function () { enviar(ps, m); } },
-      { id: 'gpx', i: 'download', t: T('mdGpx'), s: T('mdGpxTxt'), f: function () { window.TGO_GPX.dia(ps); } },
+      va.length ? { id: 'gpx', i: 'download', t: T('mdGpx'), s: T('mdGpxTxt'), f: function () { window.TGO_GPX.dia(va); } } : null,
       { id: 'plan', i: 'sparkles', t: T('mdSugerir'), s: T('mdSugerirTxt'), f: sugerir }, OP_AB()
     ]));
-    c.appendChild(maps.length === 1 ? h('div', { cls: 'mo-pie' }, h('a', { cls: 'mo-pri', href: maps[0].u, target: '_blank', rel: 'noopener noreferrer' }, [h('span', { txt: maps[0].t }), h('span', { cls: 'fl', 'aria-hidden': 'true' }, ic('navigation'))]))
+    var abajo = maps.length === 1 ? h('div', { cls: 'mo-pie' }, h('a', { cls: 'mo-pri', href: maps[0].u, target: '_blank', rel: 'noopener noreferrer' }, [h('span', { txt: maps[0].t }), h('span', { cls: 'fl', 'aria-hidden': 'true' }, ic('navigation'))]))
       : maps.length ? pie({ t: T('mdAbrirMapa'), i: 'navigation', f: function () { hoja(T('mdAbrirMapa'), [h('p', { txt: T('mdAbrirMapaTxt') }), h('div', { cls: 'mo-enls' }, maps.map(enlace))]); } })
-        : pie({ t: T('mdIrPrimera'), i: 'route', f: function () { hastaAqui(ps[0]); } }));
-    completar(ps, m);
+        : va.length ? pie({ t: T('mdIrPrimera'), i: 'route', f: function () { hastaAqui(va[0]); } }) : null;
+    if (abajo) c.appendChild(abajo);
+    completar(va, m);
   };
 
   /* cambiar el orden: subir, bajar, arrastrar, quitar, el camino mas corto o vaciarla. Todo se guarda al momento y se deshace */
@@ -1059,14 +1073,14 @@
     var c = $('mo-ab-res'), caja0 = $('tab-content-ab'); if (!c) return; var r = E.ab, si = !!(r.calc || r.hecho);
     caja0.classList.toggle('mo-con-res', si); $('mo-h-dia').classList.toggle('mo-con-res', si); c.textContent = '';
     if (!si) { if (!routeOrigin && !routeDest) frecuentes(c); return; }
-    var b = r.bus && mejorDe(r.bus.plan), a = aPie(), kmC = typeof cocheUltimoKm === 'number' ? cocheUltimoKm : null, minC = parseInt(($('route-car-time').textContent || '').replace(/\D/g, ''), 10), coche = cocheCorte ? 'corte' : kmC && minC ? { km: kmC, min: minC } : null;
+    var b = r.bus && mejorDe(r.bus.plan), a = aPie(), kmC = typeof cocheUltimoKm === 'number' ? cocheUltimoKm : null, minC = parseInt(($('route-car-time').textContent || '').replace(/\D/g, ''), 10), coche = cocheCorte && !cocheCorte.hasta ? 'corte' : kmC && minC ? { km: kmC, min: minC } : null;
     /* la que se ve: la que se toco; si no, la guagua si la hay, y si no, el coche */
     var v = E.res; if (!E.resTocada) v = r.bus && !b && coche && coche !== 'corte' ? 'coche' : 'guagua';
     c.appendChild(h('div', { cls: 'mo-seg', role: 'group', 'aria-label': T('mdFormas') }, [['guagua', b ? '~' + dura(b.totalMin) : r.bus ? '—' : '…'], ['coche', coche === 'corte' ? '—' : coche ? '~' + dura(coche.min) : '…'], ['pie', a && !a.lejos ? '~' + dura(a.min) : '—']].map(function (z) {
       return bt({ 'aria-pressed': String(v === z[0]), 'data-op': 'res-' + z[0], 'data-k': 'res-' + z[0], toque: function () { E.res = z[0]; E.resTocada = true; pintarRes(); var n = $('mo-ab-res').querySelector('[data-k="res-' + z[0] + '"]'); if (n) n.focus({ preventScroll: true }); } }, [ic(ICO_MEDIO[z[0]]), h('span', { txt: z[1] }), h('small', { txt: T({ guagua: 'mdGuagua', coche: 'mdCoche', pie: 'mdPie' }[z[0]]) })]);
     })));
     ({ guagua: resGuagua, coche: resCoche, pie: resPie })[v](c, { b: b, r: r, coche: coche, a: a });
-    c.appendChild(h('div', { cls: 'mo-chs' }, [v === 'guagua' && b && !E.vuelta ? bt({ cls: 'mo-chp', 'data-op': 'vuelta', toque: vuelta }, [ic('moon'), h('span', { txt: T('mdUltimaVuelta') })]) : null, bt({ cls: 'mo-chp', 'data-op': 'limpiar', toque: function () { clearRoute(); viaje = null; E.resTocada = false; pintarAB(); } }, [ic('rotate-ccw'), h('span', { txt: T('mdEmpezar') })]), v === 'coche' && coche && coche !== 'corte' ? bt({ cls: 'mo-chp', 'data-op': 'gpx', toque: function () { var g = $('gpx-route-btn'); if (g) g.click(); } }, [ic('download'), h('span', { txt: 'GPX', 'data-sin-traducir': 'formato de fichero' })]) : null]));
+    c.appendChild(h('div', { cls: 'mo-chs' }, [v === 'guagua' && b && !E.vuelta ? bt({ cls: 'mo-chp', 'data-op': 'vuelta', toque: vuelta }, [ic('moon'), h('span', { txt: T('mdUltimaVuelta') })]) : null, bt({ cls: 'mo-chp', 'data-op': 'limpiar', toque: function () { clearRoute(); viaje = null; E.resTocada = false; pintarAB(); } }, [ic('rotate-ccw'), h('span', { txt: T('mdEmpezar') })]), v === 'coche' && coche && coche !== 'corte' && !(U.lugar(routeDest.id) && comoLlegar(U.lugar(routeDest.id)).no) ? bt({ cls: 'mo-chp', 'data-op': 'gpx', toque: function () { var g = $('gpx-route-btn'); if (g) g.click(); } }, [ic('download'), h('span', { txt: 'GPX', 'data-sin-traducir': 'formato de fichero' })]) : null]));
     if (r.hecho || (v === 'guagua' && b)) c.appendChild(pie({ t: T('modoVerEnMapa'), i: 'map', f: function () { verEnMapa(v === 'guagua' ? b : null); } }));
     encajar(panel());
   }
@@ -1208,19 +1222,27 @@
   }
   function resCoche(c, o) {
     if (o.coche === 'corte') { var d = $('route-car-detail'), a = d.querySelector('a'); c.appendChild(tarjeta('mal', [h('div', { cls: 'cab' }, [ic('route-off'), h('h2', { txt: T('mdSinCarretera') })]), h('p', { txt: tx(cocheCorte.tx) }), a ? h('a', { cls: 'mo-lnk2', href: a.href, target: '_blank', rel: 'noopener noreferrer', txt: a.textContent }) : null])); return; }
-    if (!o.coche) { espera0(c); return; }
-    var B = [routeDest], l = mapasDe(B, 'coche', routeOrigin.id === 'gps' ? null : routeOrigin);
-    c.appendChild(tarjeta('res', [h('div', { cls: 'gordo' }, [h('strong', { txt: '~' + dura(o.coche.min) }), h('span', { txt: km(o.coche.km) })]), h('p', { txt: T(o.r.recta ? 'mdCocheRecta' : 'mdCocheTxt') })]));
+    /* hasta donde llega el coche (COCHE_HASTA) y lo cerrado (nota 164): el viaje y el mapa, hasta donde se deja, y desde donde se deja si
+       se sale de uno de esos sitios; a lo cerrado, ningun mapa */
+    var hasta = cocheCorte && cocheCorte.hasta, q = U.lugar(routeDest.id), no = q ? comoLlegar(q).no : '', regla = hasta ? cocheCorte : reglaCoche(routeDest);
+    if (!o.coche && !hasta) { espera0(c); return; }
+    var l = no ? [] : mapasDe([cochePunto(routeDest)], 'coche', routeOrigin.id === 'gps' ? null : cochePunto(routeOrigin));
+    (regla ? [{ texto: tx(regla.tx), fuente: regla.fuente }] : []).concat(avisosDelDestino(false)).forEach(function (x) { c.appendChild(cuidado(x.texto, x.fuente)); });
+    if (o.coche) c.appendChild(tarjeta('res', [h('div', { cls: 'gordo' }, [h('strong', { txt: '~' + dura(o.coche.min) }), h('span', { txt: km(o.coche.km) })]), h('p', { txt: T(o.r.recta ? 'mdCocheRecta' : 'mdCocheTxt') })]));
     if (o.r.recta) c.appendChild(h('div', { cls: 'mo-chs' }, bt({ cls: 'mo-chp', 'data-op': 'reintentar', toque: function () { calculateRoute(); } }, [ic('refresh-cw'), h('span', { txt: tx('sosReintentar') })])));
     /* sin guagua se enseña el coche; y por que no la hay, tambien, que no todo el mundo tiene coche */
     if (o.r.bus && !o.b) c.appendChild(nota(o.r.bus.error ? tx('busErrorCalculo') : tx('busNoDisponible') + ' · ' + o.r.bus.msg, 'bus'));
-    c.appendChild(h('div', { cls: 'mo-enls' }, l.map(enlace)));
+    if (l.length) c.appendChild(h('div', { cls: 'mo-enls' }, l.map(enlace)));
     c.appendChild(ops([OP_ANTES()]));
   }
   function resPie(c, o) {
     var a = o.a; if (!a) return;
+    /* a pie, tampoco a lo cerrado; ni a Punta de Teno o al barranco de Masca, donde el control no deja pasar a quien llega andando */
+    var q = U.lugar(routeDest.id), corte = corteDeCarretera(routeDest), no = !!corte || !!q && !!comoLlegar(q).no, r = reglaCoche(routeDest);
+    (corte ? [{ texto: tx(corte.tx), fuente: ((corteLugares(corte)[0] || {}).fuente) }] : avisosDelDestino(false).concat(r && r.regulado ? [{ texto: tx(r.txGuagua || r.tx), fuente: r.fuente }] : [])).forEach(function (x) { c.appendChild(cuidado(x.texto, x.fuente)); });
+    if (corte) return;
     c.appendChild(tarjeta(a.lejos ? 'mal' : 'res', [h('div', { cls: 'gordo' }, [h('strong', { txt: a.lejos ? '~' + km(a.km) : '~' + dura(a.min) }), a.lejos ? null : h('span', { txt: '~' + km(a.km) })]), h('p', { txt: T(a.lejos ? 'mdPieLejos' : 'mdPieTxt') })]));
-    if (!a.lejos) c.appendChild(h('div', { cls: 'mo-enls' }, mapasDe([routeDest], 'pie', routeOrigin.id === 'gps' ? null : routeOrigin).map(enlace)));
+    if (!a.lejos && !no && !(r && r.regulado)) c.appendChild(h('div', { cls: 'mo-enls' }, mapasDe([routeDest], 'pie', routeOrigin.id === 'gps' ? null : routeOrigin).map(enlace)));
   }
   function mapasDe(l, m, de) { var r = []; if (ios >= 18.04) r.push({ t: T('mdAbrirEn', { m: 'Apple Maps' }), u: apple(l, m, de) }); r.push({ t: T('mdAbrirEn', { m: 'Google Maps' }), u: google(l, m, de) }); return r; }
 
@@ -1349,7 +1371,7 @@
     return bt({ cls: 'mo-fl-l' + (busActiveLines.has(l.id) ? ' puesta' : ''), 'data-k': 'l' + l.id, toque: function () { verLinea(l); } }, [placa(l), h('span', { cls: 't' }, [h('strong', { txt: limpio(l.nombre) }), h('small', { txt: guion([l.frecuencia && !l.fueraDeServicio ? busFrecuenciaTexto(busFrecuenciaDe(l)) : '', pr]) }), no ? h('span', { cls: 'mo-eti ojo', txt: no }) : null]), ic('chevron-right', 'mo-fl')]);
   }
   function filaParada(o) {
-    var ls = o.lines || o.ls || [], no = o.dist != null ? busHoyNoSaleTexto(ls, o.stop) : '';
+    var ls = o.lines || o.ls || [], no = [o.dist != null ? busHoyNoSaleTexto(ls, o.stop) : '', busReservaTexto(ls)].filter(Boolean).join(' · ');   // y la que pide reserva (nota 164)
     return bt({ cls: 'mo-fl-l', toque: function () { verParada(o.stop); } }, [o.dist != null ? h('span', { cls: 'dist' }, [h('b', { txt: formatDistance(o.dist) }), h('small', { txt: dura(walkMinutes(o.dist)) })]) : h('span', { cls: 'r' }, ic(o.stop.esTerminal ? 'bus' : 'map-pin')),
       h('span', { cls: 't' }, [h('strong', { txt: o.stop.nombre }), o.dist == null && o.stop.municipio ? h('small', { txt: o.stop.municipio }) : null, h('span', { cls: 'lins' }, ls.slice(0, 7).map(placa).concat(ls.length > 7 ? [h('b', { cls: 'mo-lin mas', txt: '+' + (ls.length - 7) })] : [])), no ? h('span', { cls: 'mo-eti ojo', txt: no }) : null]), ic('chevron-right', 'mo-fl')]);
   }
@@ -1449,6 +1471,7 @@
     var p = d.p, id = p.stopId && /^\d+$/.test(p.stopId) ? T('mdParadaN', { n: p.stopId }) : '', f = [];
     d.ls.forEach(function (l) { f = f.concat(enParada(l, p)); }); f.sort(function (a, b) { return a.orden - b.orden; });
     c.appendChild(intro({ t: p.nombre, x: guion([p.municipio, id]), foto: 'ciudad-laguna' }));
+    var pide = busReservaTexto(d.ls); if (pide) c.appendChild(nota(pide, 'triangle-alert'));   // nota 164
     c.appendChild(h('h2', { cls: 'mo-h2', txt: T('mdSalidas') }));
     c.appendChild(h('div', { cls: 'mo-lst sal' }, f.map(function (o) {
       return bt({ cls: 'mo-fl-l' + (o.no ? ' no' : ''), toque: function () { verLinea(o.l, o.s); } }, [placa(o.l), h('span', { cls: 't' }, [h('strong', { txt: o.hacia ? T('mdHacia', { p: o.hacia }) : o.l.nombre }),

@@ -3672,11 +3672,11 @@ var MODOS_PUBLICO = false;
 
   /* Lo que se dice de cómo llegar (nota 164): en el sitio de los dos botones si está cerrado (.no), y debajo de ellos lo que
      haga falta saber (.ojo). En los tres modos, la ficha ordena lo suyo: va con los botones */
-  .popup-llegar { margin-top: 6px; padding: 7px 10px; border-radius: 8px; font-family: 'DM Sans', sans-serif; font-size: 0.7rem; line-height: 1.4; text-align: left; color: var(--text); background: rgb(var(--m-av, 245 158 11) / 0.08); border: 1px solid rgb(var(--m-av, 245 158 11) / 0.3); }
+  .popup-llegar { margin-top: 6px; padding: 5px 9px; border-radius: 8px; font-family: 'DM Sans', sans-serif; font-size: 0.78rem; line-height: 1.42; text-align: left; color: var(--text); background: rgb(var(--m-av, 245 158 11) / 0.08); border: 1px solid rgb(var(--m-av, 245 158 11) / 0.3); }
   .popup-llegar.no { background: rgb(var(--m-pe, 239 68 68) / 0.1); border-color: rgb(var(--m-pe, 239 68 68) / 0.4); font-weight: 600; }
   .popup-llegar a, .leaflet-container .popup-llegar a, #route-car-detail a { color: rgb(var(--m-in-t, 147 197 253)); text-decoration: underline; white-space: nowrap; }
-  .detail-llegar .popup-llegar { font-size: 0.74rem; margin: 6px 16px 0; }
-  .mo-ficha .popup-inner > .popup-llegar { order: 4; font-size: 0.86rem; margin: 0 0 12px !important; border-radius: 14px; }
+  .detail-llegar .popup-llegar { font-size: 0.82rem; margin: 6px 16px 0; padding: 7px 10px; }
+  .mo-ficha .popup-inner > .popup-llegar { order: 4; font-size: 0.86rem; margin: 0 0 12px !important; padding: 7px 10px; border-radius: 14px; }
   .mo-ficha .popup-inner > .popup-warn { margin-bottom: 10px; }   /* si no, el aviso del mar se pega a los botones, o al de cerrado */
   #route-car-detail .route-car-aviso { display: block; margin-top: 3px; color: rgb(var(--m-av-t, 251 191 36)); }
 
@@ -5880,7 +5880,7 @@ var MODOS_PUBLICO = false;
   }
   .detail-sheet-howto {
     display: flex; align-items: center; justify-content: center; gap: 6px;
-    width: 100%; padding: 9px; margin-top: 6px;
+    width: calc(100% - 32px); padding: 10px; margin: 6px 16px 0;
     background: rgb(var(--m-velo, 255 255 255) / 0.04); border: 1px solid var(--border);
     border-radius: 10px; color: var(--text); font-size: 0.72rem;
     font-family: 'DM Sans', sans-serif; cursor: pointer; transition: all 0.15s;
@@ -37616,7 +37616,9 @@ function dpParadas(p) {
 function dpTramo(a, b, modo) {
   const k = a.id + '>' + b.id + ':' + modo;
   if (_dpTramos.has(k)) return _dpTramos.get(k);
-  const recta = haversineKm(a.lat, a.lng, b.lat, b.lng);
+  // en coche, desde donde se deja y hasta donde se deja (COCHE_HASTA, nota 164): al Faro de Anaga, hasta Chamorga
+  const [ca, cb] = modo === 'coche' ? [cochePunto(a), cochePunto(b)] : [a, b];
+  const recta = haversineKm(ca.lat, ca.lng, cb.lat, cb.lng);
   let r;
   if (modo === 'pie') {
     const km = recta * BUS_PLAN.WALK_DETOUR;

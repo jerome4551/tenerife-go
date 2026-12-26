@@ -697,8 +697,10 @@
   /* «Añadir a mi día», en la propia tarjeta: hasta ahora solo se podia desde el panel de las rutas */
   function ponerDia(inner, id) {
     if (typeof toggleDayTripStop !== 'function' || !lugar(id) || inner.querySelector('.mo-dia')) return;
+    /* a lo cerrado no se va: no se ofrece; si ya estaba en el dia, se puede quitar (nota 164) */
+    var no = function () { return lugar(id).estado === 'cerrado' && dayTripStops.indexOf(id) < 0; }; if (no()) return;
     var b = bt({ cls: 'mo-b mo-dia', toque: function () {
-      toggleDayTripStop(id); pinta();
+      toggleDayTripStop(id); if (no()) { b.remove(); return; } pinta();
       if (dayTripStops.indexOf(id) >= 0) aviso(nombreLugar(lugar(id)).split(' · ')[0] + ' · ' + T('modoEnDia'), T('modoMiDia'), abre('dia'));
     } });
     function pinta() { var si = dayTripStops.indexOf(id) >= 0; b.textContent = ''; b.appendChild(ic(si ? 'check' : 'plus')); b.appendChild(h('span', { txt: T(si ? 'modoEnDia' : 'modoAnadirDia') })); b.setAttribute('aria-pressed', String(si)); }

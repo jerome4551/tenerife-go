@@ -833,6 +833,7 @@
     acc.appendChild(boton(t('paseEmpezar'), 'pase-btn oro grande', function () { empezar(r); }));
     /* las dos puntas: la ruta se hace en los dos sentidos (empezar(), abajo) */
     [P[0], P[P.length - 1]].forEach(function (q) {
+      if (q.estado === 'cerrado') return;   // a lo cerrado, ningun enlace (comoLlegar, nota 164)
       var a = el('a', 'pase-btn', t('paseLlegarA', { x: nombre(q) }));
       a.href = urlComoLlegar(q.lat, q.lng, 'd'); a.target = '_blank'; a.rel = 'noopener';
       acc.appendChild(a);
