@@ -19,6 +19,8 @@
  *     2,5 s, o no llega. Hasta ese dia, a 1,5 s la app pedia otro, y el segundo sacaba de la app. Se mira que no sale,
  *     que lo que se abre mientras tanto (un panel o el SOS) no se cierra solo, y que no queda ninguna entrada muerta.
  *     Y lo mismo con el «atras» con que se cierra el SOS al tocar un aviso: el panel de los avisos no se cierra solo;
+ *   · dos toques seguidos en la flecha del SOS (26 de diciembre de 2026), con el navegador normal y con uno que tarda
+ *     300 ms: un solo «atras». Hasta ese dia, el segundo toque pedia otro y sacaba de la app;
  *   · cero errores de pagina.
  *
  *     node tools/probar_atras.js PUERTO      (con la app servida en ese puerto, como en tools/auditar.sh) */
@@ -267,6 +269,19 @@ const PANELES = [
     } catch (e) { ok(false, txt + ': la prueba no pudo', e.message.split('\n')[0]); }
   }
   await p.unroute('**/datos/avisos-aemet.json');
+  for (const [entre, tarda] of [[0, 0], [150, 300], [250, 300]]) {
+    const txt = 'en el SOS, dos toques en su flecha ' + (entre ? 'a ' + entre + ' ms, y el navegador tarda ' + tarda + ' ms' : 'a la vez') + ': un solo «atras», la app sigue y el siguiente sale de ella';
+    try {
+      await entrar();
+      await lento.abreSos(); await p.waitForTimeout(500);
+      await p.evaluate(ms => { window.__atrasLento = ms ? [ms, ms] : []; }, tarda);
+      await p.evaluate(ms => { const a = document.getElementById('sos-atras'); a.click(); if (ms) setTimeout(() => a.click(), ms); else a.click(); }, entre);
+      await p.waitForTimeout(2000);
+      const d = { enLaApp: enApp() };
+      if (d.enLaApp) { d.sos = await lento.sos(); await p.evaluate(() => { window.__atrasLento = []; }); await atras(); d.sale = p.url().startsWith(ANTES); }
+      ok(d.enLaApp && d.sos === false && d.sale, txt, d);
+    } catch (e) { ok(false, txt + ': la prueba no pudo', e.message.split('\n')[0]); }
+  }
 
   ok(errores.length === 0, 'cero errores de pagina', errores.slice(0, 3).join(' | '));
   console.log('\n' + bien + ' bien, ' + malos + ' mal');

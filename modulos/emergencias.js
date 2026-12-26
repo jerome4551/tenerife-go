@@ -1884,7 +1884,7 @@
     cerrar();
   }
   function cerrar() {
-    if (!S.abierto) return;
+    if (!S.abierto || S.cerrando) return;   /* dos toques seguidos: un solo «atras» */
     if (S.historia > 0) {
       S.cerrando = true;
       /* si el navegador no devuelve el popstate, se cierra igual */
