@@ -96,8 +96,10 @@ const toca = (p, sel) => p.evaluate(s => { const b = __t().querySelector(s); if 
   console.log('\n2. Plegada, y la foto');
   let e = await p.evaluate(() => ({ abierto: __t().querySelector('.cielo-t1-abre').getAttribute('aria-expanded'), svg: __t().querySelectorAll('svg, img').length, alto: Math.round(__t().getBoundingClientRect().height) }));
   ok(e.abierto === 'false' && !e.svg && e.alto < 260 && !p.red.fotos.length, 'sale plegada (' + e.alto + ' px de alto) y sin pedir nada a la red', { e, fotos: p.red.fotos });
+  /* se espera a que pase, no medio segundo: la foto es perezosa y, con la maquina cargada, tarda mas (nota 166) */
+  const hasta = async (pag, f) => { for (let k = 0; k < 80 && !(await f()); k++) await pag.waitForTimeout(100); };
   await p.evaluate(() => { __abre(true); __t().querySelector('.cielo-t1-foto').scrollIntoView(); });
-  await p.waitForTimeout(500);
+  await hasta(p, () => p.red.fotos.length); await p.waitForTimeout(400);
   const foto = await p.evaluate(() => { const f = __t().querySelector('.cielo-t1-foto'), i = f && f.querySelector('img'); return i && { src: i.currentSrc, alt: i.alt, ref: i.referrerPolicy, pie: f.querySelector('figcaption').innerText, enl: [...f.querySelectorAll('button, a')].map(x => x.textContent), ok: typeof isSafeWikiUrl === 'function' && isSafeWikiUrl(i.src) }; });
   ok(foto && p.red.fotos.length === 1 && p.red.fotos.every(u => u.startsWith('https://upload.wikimedia.org/wikipedia/commons/thumb/')) && foto.ok && foto.ref === 'no-referrer',
      'abierta, una sola petición: la foto, en Wikimedia Commons, el sitio de las fotos de los lugares', { foto, fotos: p.red.fotos });
@@ -105,10 +107,10 @@ const toca = (p, sel) => p.evaluate(s => { const b = __t().querySelector(s); if 
   p.red.foto = false;
   await p.evaluate(() => { __abre(false); });
   const q = await abrir(b, { foto: false });
-  await q.evaluate(() => { __abre(true); __t().querySelector('.cielo-t1-foto').scrollIntoView(); }); await q.waitForTimeout(500);
+  await q.evaluate(() => { __abre(true); __t().querySelector('.cielo-t1-foto').scrollIntoView(); }); await hasta(q, () => q.evaluate(() => !__t().querySelector('.cielo-t1-foto')));
   const sin = await q.evaluate(() => ({ img: __t().querySelectorAll('.cielo-t1-foto, img').length, carta: !!__t().querySelector('.cielo-t1-carta svg') }));
   q.red.foto = true; q.red.fotos.length = 0;
-  await q.evaluate(() => { __abre(false); __abre(true); const f = __t().querySelector('.cielo-t1-foto'); if (f) f.scrollIntoView(); }); await q.waitForTimeout(500);
+  await q.evaluate(() => { __abre(false); __abre(true); const f = __t().querySelector('.cielo-t1-foto'); if (f) f.scrollIntoView(); }); await hasta(q, () => q.red.fotos.length);
   const otra = await q.evaluate(() => __t().querySelectorAll('.cielo-t1-foto img').length);
   await q.context().setOffline(true); q.red.fotos.length = 0;
   const off = await q.evaluate(() => { __abre(false); __abre(true); return { img: __t().querySelectorAll('.cielo-t1-foto, img').length, carta: !!__t().querySelector('.cielo-t1-carta svg'), hitos: __t().querySelectorAll('.cielo-t1-hitos li').length }; });
@@ -170,10 +172,12 @@ const toca = (p, sel) => p.evaluate(s => { const b = __t().querySelector(s); if 
     const S = TG_CIELO.estado; S.cat.tipo = 'todo'; S.cat.nivel = 0; S.cat.estaNoche = false; S.cat.busca = 'M45'; await TG_CIELO.ver('catalogo');
     const f = document.querySelector('#cielo-cuerpo .cielo-item'); f.querySelector('.cielo-item-nom').click();
     __b(f, /^📖/).click(); await new Promise(r => setTimeout(r, 120)); S.cat.busca = '';
-    const c = document.getElementById('cielo-cuerpo').getBoundingClientRect(), t = __t().getBoundingClientRect();
-    return { pes: S.pestana, abierta: __t().querySelector('.cielo-t1-abre').getAttribute('aria-expanded'), foco: document.activeElement === __t().querySelector('.cielo-t1-abre'), arriba: Math.round(t.top - c.top) };
+    /* debajo de la fila de los apartados, que se queda arriba; y si luego llegan las nubes, que ponen su tarjeta antes, tambien (nota 166) */
+    const mira = () => ({ pes: S.pestana, abierta: __t().querySelector('.cielo-t1-abre').getAttribute('aria-expanded'), foco: document.activeElement === __t().querySelector('.cielo-t1-abre'), arriba: Math.round(__t().getBoundingClientRect().top - document.querySelector('#cielo-cuerpo .cielo-ir').getBoundingClientRect().bottom), nubes: !!document.querySelector('#cielo-cuerpo [data-ir="nubes"]') });
+    const antes = mira(), t0 = Date.parse(S.fecha + 'T12:00:00Z'); S.nubes = [...Array(36)].map((_, i) => ({ t: t0 + i * 36e5, b: 40, m: 10, a: 20 })); window.dispatchEvent(new Event('online')); await new Promise(r => setTimeout(r, 200));
+    return { antes, luego: mira() };
   });
-  ok(cat.pes === 'noche' && cat.abierta === 'true' && cat.foco && Math.abs(cat.arriba) < 40, 'la fila de las Pléyades, en el catálogo, lleva a la historia abierta, con el foco en ella', cat);
+  ok([cat.antes, cat.luego].every(x => x.pes === 'noche' && x.abierta === 'true' && x.foco && x.arriba >= 0 && x.arriba < 40) && !cat.antes.nubes && cat.luego.nubes, 'la fila de las Pléyades, en el catálogo, lleva a la historia abierta, con el foco en ella, y ahí se queda aunque lleguen las nubes', cat);
   const otros = await p.evaluate(() => TG_CIELO.catalogo().filter(x => x.k === 'obj' && x.o.M !== 45).slice(0, 40).filter(x => TG_CIELO.ficha({ k: 'obj', rec: x.o, v: x.o.v }).querySelector('.cielo-t1')).length);
   const mapa = await p.evaluate(async () => {
     __b(__t(), /^🗺️/).click(); await new Promise(r => setTimeout(r, 200));

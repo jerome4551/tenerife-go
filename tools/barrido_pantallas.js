@@ -132,7 +132,7 @@ window.__estados = [
       document.querySelector('#cielo-vista .cv-nombre').click(); await espera(500); }],
   ['cielo:apunta buscar', async () => {
       await window.TG_CIELO_CARGAR(); await TG_CIELO.cargar(); TG_CIELO.vista({ sinGuia: true }); await espera(300);
-      document.querySelectorAll('#cielo-vista .cv-btn')[2].click(); await espera(300); }],
+      document.querySelector('#cielo-vista [data-modo="buscar"]').click(); await espera(300); }],
   /* Lo del 21 de octubre de 2026: la guia de la brujula, la comprobacion con
      un astro (el chip y el cartel de «Ya»), las fases en el calendario y un
      aviso puesto (la tarjeta «Mis avisos» y los botones de cada evento). */

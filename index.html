@@ -2075,6 +2075,10 @@ var MODOS_PUBLICO = false;
     opacity: 0.5;
   }
   .suggestion:hover .suggestion-arrow { opacity: 1; color: var(--gold); }
+  /* lo del cielo, entre los lugares: es un boton, asi que se le quita lo de boton (nota 166) */
+  .suggestion-cielo { width: 100%; background: none; border-width: 0 0 1px; text-align: left; font: inherit; color: inherit; }
+  .suggestion-cielo .suggestion-info, .suggestion-cielo .suggestion-name { display: block; }
+  .suggestion-cielo .suggestion-meta { display: flex; }
   .no-results { padding: 1.2rem; text-align: center; color: var(--muted); font-size: 0.78rem; }
   .no-results-icon { font-size: 1.4rem; margin-bottom: 0.3rem; }
   .suggestions-header {
@@ -19949,7 +19953,11 @@ searchInput.addEventListener('keydown', (e) => {
   if (searchQuery.length < 2) return;
 
   const filtered = places.filter(p => buscaEnLugar(p, searchQuery));
-  if (filtered.length === 0) return;
+  if (filtered.length === 0) {
+    const cielo = apartadoDeLaBusqueda(searchQuery);      // «perseidas», Intro: a su sitio del panel del cielo (nota 166)
+    if (cielo) irAlCieloBuscado(cielo.id, cielo.que);
+    return;
+  }
 
   // 1. Bloquear filtro → guardar IDs y activar lock
   searchLockedIds = new Set(filtered.map(p => p.id));
@@ -20003,6 +20011,67 @@ function clearSearch(e) {
   vaciarBusqueda();
   updateMarkers();
 }
+/* LO QUE NO ES UN LUGAR (nota 166). La lupa buscaba lugares y nada mas: «luna», «perseidas», «estación espacial» o
+   «constelaciones» daban «No se encontraron lugares», y todo eso esta en el panel del cielo. Cada fila: el apartado
+   del panel al que lleva (TG_CIELO.ir, modulos/cielo.js), su dibujo y las palabras en los once idiomas, separadas
+   por «|». La primera es el rotulo que se ensena, y los nombres son los del panel, letra a letra. En «ficha», las
+   mismas y en el mismo orden en los once: se abre el catalogo con el nombre en el idioma de la app. Se miran las del
+   idioma de la app y ademas las del castellano y el ingles; lo que se escribe igual en estos no se repite en los
+   otros. Lo mira tools/probar_cielo_encontrar.js. */
+const BUSCA_CIELO = [
+  ['noche', '🔭', {"es": "Cielo de Tenerife|cielo|cielo nocturno|noche estrellada|estrellas|estrella|astronomía|telescopio|astros", "en": "Tenerife night sky|sky|night sky|stars|star|astronomy|telescope", "fr": "Ciel de Tenerife|ciel|ciel nocturne|ciel étoilé|étoiles|étoile|astronomie", "de": "Himmel über Teneriffa|Himmel|Nachthimmel|Sternenhimmel|Sterne|Stern|Astronomie|Teleskop", "it": "Cielo di Tenerife|cielo notturno|cielo stellato|stelle|stella", "nl": "Sterrenhemel van Tenerife|hemel|nachthemel|sterrenhemel|sterren|ster|astronomie|sterrenkunde|telescoop", "zh": "特内里费星空|星空|夜空|星星|天文|望远镜", "zht": "特內里費星空|星空|夜空|星星|天文|望遠鏡", "bg": "Небето над Тенерифе|небе|нощно небе|звездно небе|звезди|звезда|астрономия|телескоп", "pl": "Niebo nad Teneryfą|niebo|nocne niebo|gwiaździste niebo|gwiazdy|gwiazda|teleskop", "ro": "Cerul din Tenerife|cer|cerul nopții|cer înstelat|stele|stea|astronomie|telescop"}],
+  ['luna', '🌙', {"es": "Luna|luna llena|luna nueva|fase lunar|fases de la luna", "en": "Moon|full moon|new moon|moon phase|moon phases", "fr": "Lune|pleine lune|nouvelle lune|phases de la lune", "de": "Mond|Vollmond|Neumond|Mondphase|Mondphasen", "it": "Luna|luna piena|luna nuova|fasi lunari", "nl": "Maan|volle maan|nieuwe maan|maanfase|maanstand", "zh": "月亮|满月|新月|月相", "zht": "月亮|滿月|新月|月相", "bg": "Луна|пълнолуние|новолуние|фази на луната", "pl": "Księżyc|pełnia|nów|fazy księżyca", "ro": "Luna|lună plină|lună nouă|fazele lunii"}],
+  ['planetas', '🪐', {"es": "Planetas|Mercurio|Venus|Marte|Júpiter|Saturno|Urano|Neptuno|planeta", "en": "Planets|Mercury|Mars|Saturn|Uranus|Neptune|planet", "fr": "Planètes|Mercure|Saturne|planète", "de": "Planeten|Merkur|Neptun", "it": "Pianeti|Venere|Giove|Nettuno|pianeta", "nl": "Planeten|Mercurius|Saturnus|Neptunus|planeet", "zh": "行星|水星|金星|火星|木星|土星|天王星|海王星", "zht": "行星|水星|金星|火星|木星|土星|天王星|海王星", "bg": "Планети|Меркурий|Венера|Марс|Юпитер|Сатурн|Уран|Нептун|планета", "pl": "Planety|Merkury|Wenus|Jowisz|Uran|Neptun", "ro": "Planete|Mercur|Neptun"}],
+  ['satelites', '🛰️', {"es": "Satélites|satélite|Estación Espacial|Estación Espacial Internacional|ISS|EEI|Tiangong|Hubble", "en": "Satellites|satellite|Space Station|International Space Station", "fr": "Satellites|Station spatiale|Station spatiale internationale", "de": "Satelliten|Satellit|Raumstation|Internationale Raumstation", "it": "Satelliti|Stazione spaziale|Stazione spaziale internazionale", "nl": "Satellieten|satelliet|ruimtestation|Internationaal Ruimtestation", "zh": "卫星|空间站|国际空间站|天宫|哈勃", "zht": "衛星|太空站|國際太空站|天宮|哈伯", "bg": "Спътници|сателит|спътник|космическа станция|МКС|Тянгун|Хъбъл", "pl": "Satelity|satelita|stacja kosmiczna|Międzynarodowa Stacja Kosmiczna", "ro": "Sateliți|satelit|stația spațială|Stația Spațială Internațională"}],
+  ['vialactea', '🌌', {"es": "Vía Láctea", "en": "Milky Way", "fr": "Voie lactée", "de": "Milchstraße|Milchstrasse", "it": "Via Lattea", "nl": "Melkweg", "zh": "银河", "zht": "銀河", "bg": "Млечният път|Млечен път", "pl": "Droga Mleczna", "ro": "Calea Lactee"}],
+  ['sol', '🌅', {"es": "Sol y oscuridad|Puesta de sol|Salida del sol|atardecer|amanecer|ocaso|anochecer|crepúsculo", "en": "Sun and darkness|Sunset|Sunrise|dusk|dawn|twilight", "fr": "Soleil et obscurité|Coucher du soleil|Lever du soleil|coucher de soleil|lever de soleil|crépuscule|aube", "de": "Sonne und Dunkelheit|Sonnenuntergang|Sonnenaufgang|Dämmerung|Morgendämmerung|Abenddämmerung", "it": "Sole e buio|Tramonto|Alba|crepuscolo|imbrunire", "nl": "Zon en duisternis|Zonsondergang|Zonsopkomst|zonsopgang|schemering", "zh": "日落与夜色|日落|日出|黄昏|黎明", "zht": "日落與夜色|日落|日出|黃昏|黎明", "bg": "Слънце и тъмнина|Залез|Изгрев|здрач|зазоряване", "pl": "Słońce i ciemność|Zachód słońca|Wschód słońca|zmierzch|świt", "ro": "Soarele și întunericul|Apusul Soarelui|Răsăritul Soarelui|apus|apus de soare|răsărit|răsărit de soare|amurg"}],
+  ['fotos', '📷', {"es": "Para fotos|hora dorada|hora azul|astrofotografía|fotografía nocturna", "en": "For photos|golden hour|blue hour|astrophotography|night photography", "fr": "Pour les photos|heure dorée|heure bleue|astrophotographie", "de": "Für Fotos|goldene Stunde|blaue Stunde|Astrofotografie", "it": "Per le foto|ora d’oro|ora blu", "nl": "Voor foto’s|gouden uur|blauwe uur|astrofotografie", "zh": "摄影时段|黄金时刻|蓝调时刻|星空摄影", "zht": "攝影時段|黃金時刻|藍調時刻|星空攝影", "bg": "За снимки|златен час|син час|астрофотография", "pl": "Dla fotografów|złota godzina|niebieska godzina", "ro": "Pentru fotografii|ora de aur|ora albastră|astrofotografie"}],
+  ['lluvia', '☄️', {"es": "Lluvias de estrellas|Cuadrántidas|Líridas|Eta Acuáridas|Delta Acuáridas del Sur|Alfa Capricórnidas|Perseidas|Dracónidas|Oriónidas|Leónidas|Gemínidas|Úrsidas|lluvia de estrellas|estrella fugaz|estrellas fugaces|meteoros|lágrimas de San Lorenzo", "en": "Meteor showers|Quadrantids|Lyrids|Eta Aquariids|Southern Delta Aquariids|Alpha Capricornids|Perseids|Draconids|Orionids|Leonids|Geminids|Ursids|meteor shower|shooting star|shooting stars|meteors", "fr": "Étoiles filantes|Quadrantides|Lyrides|Êta Aquarides|Delta Aquarides du Sud|Alpha Capricornides|Perséides|Draconides|Orionides|Léonides|Géminides|Ursides|étoile filante|pluie d’étoiles|météores", "de": "Sternschnuppen|Quadrantiden|Lyriden|Eta-Aquariiden|Südliche Delta-Aquariiden|Alpha-Capricorniden|Perseiden|Draconiden|Orioniden|Leoniden|Geminiden|Ursiden|Sternschnuppe|Meteore|Meteorschauer", "it": "Stelle cadenti|Quadrantidi|Liridi|Eta Aquaridi|Delta Aquaridi Australi|Alfa Capricornidi|Perseidi|Draconidi|Orionidi|Leonidi|Geminidi|Ursidi|stella cadente|meteore|notte di San Lorenzo", "nl": "Meteorenzwermen|Quadrantiden|Lyriden|Eta Aquariden|Zuidelijke Delta Aquariden|Alfa Capricorniden|Perseïden|Draconiden|Orioniden|Leoniden|Geminiden|Ursiden|vallende ster|vallende sterren|meteoren", "zh": "流星雨|象限仪座流星雨|天琴座流星雨|宝瓶座η流星雨|宝瓶座南δ流星雨|摩羯座α流星雨|英仙座流星雨|天龙座流星雨|猎户座流星雨|狮子座流星雨|双子座流星雨|小熊座流星雨|流星", "zht": "流星雨|象限儀座流星雨|天琴座流星雨|寶瓶座η流星雨|寶瓶座南δ流星雨|摩羯座α流星雨|英仙座流星雨|天龍座流星雨|獵戶座流星雨|獅子座流星雨|雙子座流星雨|小熊座流星雨|流星", "bg": "Метеорни потоци|Квадрантиди|Лириди|Ета Аквариди|Южни Делта Аквариди|Алфа Каприкорниди|Персеиди|Дракониди|Ориониди|Леониди|Геминиди|Урсиди|падаща звезда|падащи звезди|метеори", "pl": "Roje meteorów|Kwadrantydy|Lirydy|Eta Akwarydy|Południowe Delta Akwarydy|Alfa Kaprikornidy|Perseidy|Drakonidy|Orionidy|Leonidy|Geminidy|Ursydy|spadająca gwiazda|spadające gwiazdy|meteory", "ro": "Ploi de meteori|Quadrantidele|Liridele|Eta Aquaridele|Delta Aquaridele de Sud|Alfa Capricornidele|Perseidele|Draconidele|Orionidele|Leonidele|Geminidele|Ursidele|stea căzătoare|stele căzătoare|meteori"}],
+  ['eclipse', '🌑', {"es": "Eclipses|eclipse|eclipse solar|eclipse lunar|eclipse de sol|eclipse de luna", "en": "Eclipses|solar eclipse|lunar eclipse", "fr": "Éclipses|éclipse solaire|éclipse lunaire|éclipse de soleil|éclipse de lune", "de": "Finsternisse|Finsternis|Sonnenfinsternis|Mondfinsternis|Eklipse", "it": "Eclissi|eclissi solare|eclissi lunare|eclissi di sole|eclissi di luna", "nl": "Eclipsen|eclips|zonsverduistering|maansverduistering", "zh": "日月食|日食|月食", "zht": "日月食|日食|月食", "bg": "Затъмнения|затъмнение|слънчево затъмнение|лунно затъмнение", "pl": "Zaćmienia|zaćmienie|zaćmienie Słońca|zaćmienie Księżyca", "ro": "Eclipse|eclipsă|eclipsă de soare|eclipsă de lună"}],
+  ['catalogo', '✨', {"es": "Constelaciones|constelación", "en": "Constellations|constellation", "fr": "Constellations", "de": "Sternbilder|Sternbild", "it": "Costellazioni|costellazione", "nl": "Sterrenbeelden|sterrenbeeld", "zh": "星座", "zht": "星座", "bg": "Съзвездия|съзвездие", "pl": "Gwiazdozbiory|gwiazdozbiór", "ro": "Constelații|constelație"}],
+  ['donde', '📍', {"es": "Dónde mirar las estrellas|dónde ver estrellas|dónde ver las estrellas|ver estrellas|ver las estrellas|observar estrellas|observación de estrellas|Starlight", "en": "Where to stargaze|stargazing|where to see stars|where to see the stars", "fr": "Où observer les étoiles|observer les étoiles|voir les étoiles|observation des étoiles", "de": "Wo man Sterne beobachtet|Sterne beobachten|Sterne sehen|Sternbeobachtung", "it": "Dove guardare le stelle|guardare le stelle|vedere le stelle|osservare le stelle", "nl": "Waar u naar de sterren kijkt|sterren kijken|sterrenkijken", "zh": "观星地点|观星|看星星", "zht": "觀星地點|觀星|看星星", "bg": "Къде да гледаме звездите|наблюдение на звезди|гледане на звезди", "pl": "Gdzie oglądać gwiazdy|obserwacja gwiazd|oglądanie gwiazd", "ro": "Unde să priviți stelele|observarea stelelor|privitul stelelor"}],
+  ['teide1', '✨', {"es": "Teide 1|enana marrón", "en": "Teide 1|brown dwarf", "fr": "Teide 1|naine brune", "de": "Teide 1|Brauner Zwerg|Braune Zwerge", "it": "Teide 1|nana bruna", "nl": "Teide 1|bruine dwerg", "zh": "Teide 1|褐矮星", "zht": "Teide 1|棕矮星|褐矮星", "bg": "Teide 1|кафяво джудже", "pl": "Teide 1|brązowy karzeł", "ro": "Teide 1|pitică maro|pitică brună"}],
+  ['ficha', '✨', {"es": "Orión|Osa Mayor|Osa Menor|Casiopea|Cruz del Sur|Escorpio|Cisne|Andrómeda|Pegaso|Estrella Polar|Sirio|Canopo|Vega|Betelgeuse|Antares|Aldebarán|Pléyades", "en": "Orion|Ursa Major|Ursa Minor|Cassiopeia|Crux|Scorpius|Cygnus|Andromeda|Pegasus|Polaris|Sirius|Canopus|Vega|Betelgeuse|Antares|Aldebaran|Pleiades", "fr": "Orion|Grande Ourse|Petite Ourse|Cassiopée|Croix du Sud|Scorpion|Cygne|Andromède|Pégase|Étoile polaire|Sirius|Canopus|Véga|Bételgeuse|Antarès|Aldébaran|Pléiades", "de": "Orion|Großer Bär|Kleiner Bär|Kassiopeia|Kreuz des Südens|Skorpion|Schwan|Andromeda|Pegasus|Polarstern|Sirius|Canopus|Wega|Beteigeuze|Antares|Aldebaran|Plejaden", "it": "Orione|Orsa Maggiore|Orsa Minore|Cassiopea|Croce del Sud|Scorpione|Cigno|Andromeda|Pegaso|Stella Polare|Sirio|Canopo|Vega|Betelgeuse|Antares|Aldebaran|Pleiadi", "nl": "Orion|Grote Beer|Kleine Beer|Cassiopeia|Zuiderkruis|Schorpioen|Zwaan|Andromeda|Pegasus|Poolster|Sirius|Canopus|Wega|Betelgeuze|Antares|Aldebaran|Plejaden", "zh": "猎户座|大熊座|小熊座|仙后座|南十字座|天蝎座|天鹅座|仙女座|飞马座|北极星|天狼星|老人星|织女星|参宿四|心宿二|毕宿五|昴星团", "zht": "獵戶座|大熊座|小熊座|仙后座|南十字座|天蠍座|天鵝座|仙女座|飛馬座|北極星|天狼星|老人星|織女星|參宿四|心宿二|畢宿五|昴宿星團", "bg": "Орион|Голяма мечка|Малка мечка|Касиопея|Южен кръст|Скорпион|Лебед|Андромеда|Пегас|Полярна звезда|Сириус|Канопус|Вега|Бетелгейзе|Антарес|Алдебаран|Плеядите", "pl": "Orion|Wielka Niedźwiedzica|Mała Niedźwiedzica|Kasjopeja|Krzyż Południa|Skorpion|Łabędź|Andromeda|Pegaz|Gwiazda Polarna|Syriusz|Kanopus|Wega|Betelgeza|Antares|Aldebaran|Plejady", "ro": "Orion|Ursa Mare|Ursa Mică|Cassiopeia|Crucea Sudului|Scorpionul|Lebăda|Andromeda|Pegas|Steaua Polară|Sirius|Canopus|Vega|Betelgeuse|Antares|Aldebaran|Pleiadele"}]
+];
+/* los cuatro apostrofos que da un teclado, en uno (con sus codigos: una comilla suelta en una expresion descoloca a las herramientas que leen los textos del fuente) */
+function plegarBusqueda(s) { return sinTildes(s).replace(/[\u2018\u2019\u0060\u00b4]/g, '\u0027').replace(/\s+/g, ' ').trim(); }
+let _buscaCielo = null;
+/* a que apartado del cielo lleva lo escrito, o null. exacta: es una de sus palabras. entera: lleva una dentro («ver la
+   luna llena»). Si no, es el principio de alguna, con tres letras por lo menos (dos en chino). Gana la palabra mas larga. */
+function apartadoDeLaBusqueda(escrito) {
+  const q = plegarBusqueda(escrito), chino = /[\u3400-\u9fff]/.test(q);
+  if (q.length < 2) return null;
+  if (!_buscaCielo) _buscaCielo = BUSCA_CIELO.map(([id, ico, f]) => ({ id, ico, f, w: Object.fromEntries(Object.keys(f).map(l => [l, f[l].split('|').map(plegarBusqueda)])) }));
+  let mejor = null;
+  _buscaCielo.forEach(x => new Set([currentLang, 'es', 'en']).forEach(l => (x.w[l] || []).forEach((w, i) => {
+    const nota = w === q ? 3000 + w.length : (chino ? q.includes(w) : (' ' + q + ' ').includes(' ' + w + ' ')) ? 2000 + w.length :
+      q.length >= (chino ? 2 : 3) && w.startsWith(q) ? 1000 - w.length : 0;
+    if (nota > (mejor ? mejor.nota : 0)) mejor = { nota, exacta: nota >= 3000, entera: nota >= 2000, id: x.id === 'ficha' ? 'catalogo' : x.id, ico: x.ico,
+      que: x.id === 'ficha' ? (x.f[currentLang] || x.f.es).split('|')[i] : '', rotulo: (x.f[currentLang] || x.f.es).split('|')[x.id === 'ficha' ? i : 0] };
+  })));
+  return mejor;
+}
+function filaDelCielo(a) {
+  /* debajo del rotulo, en que panel esta; el del panel entero dice lo que hay dentro («estrellas, planetas y eclipses») */
+  const donde = a.id === 'noche' ? (tx('cieloBoton').split(/\s*[:：]\s*/)[1] || '') : tx('cieloTitulo');
+  return `<button type="button" class="suggestion suggestion-cielo" data-cielo="${a.id}" data-que="${escapeHtml(a.que)}">
+      <span class="suggestion-emoji" aria-hidden="true">${a.ico}</span>
+      <span class="suggestion-info">
+        <span class="suggestion-name">${escapeHtml(a.rotulo)}</span>
+        <span class="suggestion-meta"><span class="suggestion-dot" style="background:#7f8fe0"></span><span class="suggestion-cat">${escapeHtml(donde)}</span></span>
+      </span>
+      <span class="suggestion-arrow" aria-hidden="true">›</span>
+    </button>`;
+}
+function irAlCieloBuscado(id, que) {
+  vaciarBusqueda();
+  updateMarkers({ immediate: true });
+  if (window.TG_CIELO_IR) window.TG_CIELO_IR(id, que);
+}
+document.getElementById('search-suggestions').addEventListener('click', e => {
+  const b = e.target.closest('[data-cielo]');
+  if (b) { e.stopPropagation(); irAlCieloBuscado(b.dataset.cielo, b.dataset.que); }
+});
 function updateSearchSuggestions() {
   const suggestions = document.getElementById('search-suggestions');
   const countEl = document.getElementById('search-results-count');
@@ -20037,13 +20106,16 @@ function updateSearchSuggestions() {
     return text.slice(0, idx) + '<mark>' + text.slice(idx, idx + query.length) + '</mark>' + text.slice(idx + query.length);
   }
 
+  /* lo del cielo: arriba si es justo lo que se ha escrito, abajo si solo va dentro, y si es el principio de una
+     palabra, nada mas cuando no hay lugares (con «teide» no hace falta ofrecer «Teide 1») */
+  const cielo = apartadoDeLaBusqueda(searchQuery), filaCielo = cielo && (cielo.entera || !filtered.length) ? filaDelCielo(cielo) : '';
   if (filtered.length === 0) {
-    suggestions.innerHTML = `<div class="no-results"><div class="no-results-icon">🔍</div>${L.noResults || 'Sin resultados'}</div>`;
+    suggestions.innerHTML = filaCielo || `<div class="no-results"><div class="no-results-icon">🔍</div>${L.noResults || 'Sin resultados'}</div>`;
   } else {
     const MAX_SHOW = 8;
     const shown = filtered.slice(0, MAX_SHOW);
     const extra = filtered.length - MAX_SHOW;
-    suggestions.innerHTML =
+    suggestions.innerHTML = (cielo && cielo.exacta ? filaCielo : '') +
       `<div class="suggestions-header">${escapeHtml(plural('contadorResultados', filtered.length))}</div>` +
       shown.map(p => {
         const catLabel = (p.cat && (p.cat[currentLang] || p.cat.en || p.cat.es)) || '';
@@ -20060,7 +20132,8 @@ function updateSearchSuggestions() {
           <span class="suggestion-arrow">›</span>
         </div>`;
       }).join('') +
-      (extra > 0 ? `<div class="no-results" style="padding:0.5rem;font-size:0.62rem;">${escapeHtml(tx('buscarMasEscribe', {n: extra}))}</div>` : '');
+      (extra > 0 ? `<div class="no-results" style="padding:0.5rem;font-size:0.62rem;">${escapeHtml(tx('buscarMasEscribe', {n: extra}))}</div>` : '') +
+      (cielo && !cielo.exacta ? filaCielo : '');
   }
   suggestions.classList.add('open');
 }
@@ -40498,6 +40571,13 @@ function goToPlace(id){
   color: rgba(255,255,255,0.72); border-radius: 999px; padding: 5px 10px; font-size: 0.64rem; cursor: pointer; white-space: nowrap;
 }
 .cielo-chips button[aria-pressed="true"] { background: rgba(212,175,55,0.16); border-color: rgba(212,175,55,0.45); color: #F5C76B; }
+/* lo que se queda arriba al bajar (nota 166): los apartados de «Esta noche» y de «Dónde ir», a un toque; el filtro del
+   calendario y la busqueda del catalogo, que son veinte pantallas cada uno */
+.cielo-fija { position: sticky; top: -10px; z-index: 4; margin: 3px -10px 8px; padding: 12px 10px 7px; background: rgba(9,12,25,0.97); }
+.cielo-fija:first-child { margin-top: -10px; }
+.cielo-fija .cielo-busca { margin-bottom: 0; }
+.cielo-ir button { min-height: 28px; }
+.cielo-ir button[aria-current="true"] { background: rgba(212,175,55,0.16); border-color: rgba(212,175,55,0.45); color: #F5C76B; }
 .cielo-busca {
   width: 100%; box-sizing: border-box; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1);
   color: #fff; border-radius: 10px; padding: 8px 10px; font-size: var(--letra-caja); margin-bottom: 7px;
@@ -40602,7 +40682,7 @@ function goToPlace(id){
   position: absolute; left: 0; right: 0; top: 0; display: flex; align-items: center; gap: 6px;
   padding: calc(8px + var(--tg-arriba)) 10px 8px; background: linear-gradient(rgba(0,0,0,0.55), rgba(0,0,0,0));
 }
-#cielo-vista .cv-titulo { flex: 1; font-size: 0.8rem; font-weight: 800; color: #F5C76B; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#cielo-vista .cv-titulo { flex: 1; font-size: 0.8rem; font-weight: 800; color: #F5C76B; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-shadow: 0 0 3px rgba(0,0,0,0.9), 0 1px 8px rgba(0,0,0,0.7); }
 /* hacia donde se mira, rumbo y altura, debajo del nombre (nota 166) */
 #cielo-vista .cv-tit-n { display: block; font-size: 0.6875rem; line-height: 1.25; font-weight: 700; color: rgba(255,255,255,0.78); overflow: hidden; text-overflow: ellipsis; }
 #cielo-vista .cv-rumbo { display: block; font-size: 0.88rem; line-height: 1.3; font-variant-numeric: tabular-nums; }
@@ -40611,7 +40691,6 @@ function goToPlace(id){
   backdrop-filter: blur(6px); color: #fff; font-size: 1rem; line-height: 1; cursor: pointer; padding: 0; flex-shrink: 0;
 }
 #cielo-vista .cv-btn[aria-pressed="true"] { background: rgba(212,175,55,0.3); border-color: rgba(212,175,55,0.7); }
-#cielo-vista .cv-btn-rojo { color: #ff6b6b; font-size: 0.8rem; }
 #cielo-vista .cv-btn-mini { width: 26px; height: 26px; font-size: 0.75rem; margin-left: 6px; }
 #cielo-vista .cv-mira {
   position: absolute; left: 50%; top: 50%; width: 68px; height: 68px; margin: -34px 0 0 -34px; border-radius: 50%;
@@ -40636,12 +40715,15 @@ function goToPlace(id){
   opacity: 0; transition: opacity .3s; pointer-events: none;
 }
 #cielo-vista .cv-aviso.visto { opacity: 1; }
-#cielo-vista .cv-objetivo:not([hidden]) ~ .cv-aviso { top: calc(100px + var(--tg-arriba)); }
+#cielo-vista .cv-objetivo:not([hidden]) ~ .cv-aviso { top: calc(66px + var(--cv-obj, 34px) + var(--tg-arriba)); }
 #cielo-vista .cv-objetivo {
   position: absolute; left: 50%; transform: translateX(-50%); top: calc(58px + var(--tg-arriba)); max-width: calc(100% - 28px);
-  display: flex; align-items: center; font-size: 0.7rem; background: rgba(8,12,24,0.78); border: 1px solid rgba(120,230,170,0.45);
-  border-radius: 999px; padding: 5px 6px 5px 12px; white-space: nowrap; overflow: hidden;
+  display: flex; align-items: center; gap: 4px; font-size: 0.7rem; line-height: 1.3; background: rgba(8,12,24,0.78); border: 1px solid rgba(120,230,170,0.45);
+  border-radius: 18px; padding: 5px 6px 5px 12px; box-sizing: border-box; width: max-content;
 }
+/* si no cabe en una linea, en dos: la ✕, siempre a la vista (en la sombra de la Tierra, la frase la sacaba; nota 166) */
+#cielo-vista .cv-objetivo > span, #cielo-vista .cv-objetivo > b { min-width: 0; }
+#cielo-vista .cv-objetivo > :first-child, #cielo-vista .cv-objetivo > button { flex-shrink: 0; }
 #cielo-vista .cv-objetivo b { color: #9ff0c0; }
 #cielo-vista .cv-objetivo.cerca { background: rgba(30,90,60,0.85); }
 /* la comprobacion de la brujula: el texto y «Ya», arriba */
@@ -40649,7 +40731,7 @@ function goToPlace(id){
   position: absolute; left: 14px; right: 14px; top: calc(58px + var(--tg-arriba)); display: flex; flex-direction: column; gap: 6px; align-items: center;
   font-size: 0.72rem; line-height: 1.4; text-align: center; background: rgba(8,12,24,0.86); border: 1px solid rgba(120,230,170,0.5); border-radius: 12px; padding: 9px 12px;
 }
-#cielo-vista .cv-comprobar:not([hidden]) ~ .cv-aviso { top: auto; bottom: calc(112px + env(safe-area-inset-bottom, 0px)); }
+#cielo-vista .cv-comprobar:not([hidden]) ~ .cv-aviso { top: auto; bottom: calc(var(--cv-pie, 120px) + 8px); }
 #cielo-vista .cv-comprobar { z-index: 2; }
 #cielo-vista .cv-comprobar-sol { font-size: 0.62rem; color: #ffb3b3; }
 #cielo-vista .cv-comprobar-btns { display: flex; align-items: center; gap: 4px; }
@@ -40667,18 +40749,46 @@ function goToPlace(id){
 @keyframes cv-ocho { 0% { transform: translate(0, 0) rotate(0); } 25% { transform: translate(5px, -4px) rotate(8deg); } 50% { transform: translate(0, 0) rotate(0); } 75% { transform: translate(-5px, -4px) rotate(-8deg); } 100% { transform: translate(0, 0) rotate(0); } }
 @media (prefers-reduced-motion: reduce) { #cielo-vista .cv-guia-ocho { animation: none; } }
 @media (min-width: 700px) { #cielo-vista .cv-guia, #cielo-vista .cv-comprobar { left: 50%; right: auto; width: 480px; transform: translate(-50%, -50%); } #cielo-vista .cv-comprobar { transform: translateX(-50%); } }
+/* abajo, a mano del pulgar y en una sola columna: la hora si se abre, los chips de los sensores y la barra de los modos,
+   cada uno con su nombre (nota 166). Lo que mide va en --cv-pie (montarVista), y los avisos se ponen encima. Entre los
+   botones, el dedo sigue moviendo el cielo. */
 #cielo-vista .cv-abajo {
-  position: absolute; left: 0; right: 0; bottom: 0; display: flex; gap: 6px; justify-content: center; flex-wrap: wrap;
-  padding: 10px 10px calc(12px + env(safe-area-inset-bottom, 0px)); background: linear-gradient(rgba(0,0,0,0), rgba(0,0,0,0.6));
+  position: absolute; left: 0; right: 0; bottom: 0; display: flex; flex-direction: column; gap: 7px; pointer-events: none;
+  padding: 12px 8px calc(6px + env(safe-area-inset-bottom, 0px)); background: linear-gradient(rgba(0,0,0,0), rgba(0,0,0,0.72) 55%);
+}
+#cielo-vista .cv-abajo > * > * { pointer-events: auto; }
+#cielo-vista .cv-estado { display: flex; gap: 6px; justify-content: center; flex-wrap: wrap; }
+#cielo-vista .cv-modos { display: flex; gap: 2px; width: 100%; max-width: 460px; margin: 0 auto; }
+#cielo-vista .cv-modo {
+  flex: 1 1 0; min-width: 0; min-height: 48px; display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 5px 1px 4px;
+  background: none; border: 1px solid transparent; border-radius: 12px; color: rgba(255,255,255,0.88); cursor: pointer; font: inherit;
+}
+#cielo-vista .cv-modo-ico { font-size: 1.15rem; line-height: 1.15; }
+#cielo-vista .cv-modo-txt { font-size: 0.6875rem; line-height: 1.15; text-align: center; max-width: 100%; white-space: pre-line; }
+#cielo-vista .cv-modo[aria-pressed="true"], #cielo-vista .cv-modo[aria-expanded="true"] { background: rgba(212,175,55,0.22); border-color: rgba(212,175,55,0.55); color: #F5C76B; }
+#cielo-vista .cv-modo-aviso { color: #ffcf8a; }
+#cielo-vista .cv-modo[data-modo="rojo"] .cv-modo-ico { color: #ff5a5a; }
+/* a 320 px, «Rechercher» y «Fotocamera», enteros y a 11 px: los cinco se reparten el ancho entero */
+@media (max-width: 360px) {
+  #cielo-vista .cv-abajo { padding-left: 1px; padding-right: 1px; }
+  #cielo-vista .cv-modos { gap: 0; }
+  #cielo-vista .cv-modo { padding-left: 0; padding-right: 0; }
+  #cielo-vista .cv-tiempo { margin: 0 7px; }
+}
+/* apaisado, todo en una fila: en vertical no sobra nada */
+@media (max-height: 480px) and (min-width: 560px) {
+  #cielo-vista .cv-abajo { flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px 14px; }
+  #cielo-vista .cv-tiempo { flex: 1 1 100%; }
+  #cielo-vista .cv-estado { flex: 0 1 auto; }
+  #cielo-vista .cv-modos { flex: 1 1 300px; margin: 0; }
 }
 #cielo-vista .cv-chip {
   background: rgba(10,14,28,0.65); border: 1px solid rgba(255,255,255,0.18); color: rgba(255,255,255,0.88);
   border-radius: 999px; padding: 7px 12px; font-size: 0.66rem; cursor: pointer; backdrop-filter: blur(6px); white-space: nowrap;
 }
 #cielo-vista .cv-chip[aria-pressed="true"] { background: rgba(212,175,55,0.22); border-color: rgba(212,175,55,0.55); color: #F5C76B; }
-#cielo-vista .cv-chip-aviso { border-color: rgba(255,170,80,0.7); color: #ffcf8a; }
 #cielo-vista .cv-tiempo {
-  position: absolute; left: 10px; right: 10px; bottom: calc(58px + env(safe-area-inset-bottom, 0px)); display: flex; gap: 6px; align-items: center;
+  display: flex; gap: 6px; align-items: center; pointer-events: auto;
   background: rgba(8,12,24,0.78); border: 1px solid rgba(255,255,255,0.12); border-radius: 12px; padding: 7px 8px;
 }
 #cielo-vista .cv-tiempo input[type=range] { flex: 1; min-width: 80px; accent-color: #D4AF37; }
@@ -40768,7 +40878,7 @@ html.cielo-rojo body::before {
 /* el regulador de brillo, en la cabecera del panel y en la fila de chips de la vista */
 #cielo-brillo, .cv-brillo { width: 72px; accent-color: #ff6b6b; margin: 0; flex-shrink: 0; }
 #cielo-brillo[hidden], .cv-brillo[hidden] { display: none; }
-#cielo-vista .cv-brillo { width: 84px; align-self: center; }
+#cielo-vista .cv-brillo { flex: 1 1 50px; min-width: 50px; max-width: 96px; align-self: center; }          /* a 320 px, en la misma fila que los dos chips */
 /* la pista de la luz roja, debajo de las pestanas */
 .cielo-pista { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; padding: 8px 12px; margin: 0 8px 6px; border-radius: 10px;
   background: rgba(190,30,30,0.14); border: 1px solid rgba(255,80,80,0.35); font-size: 0.66rem; line-height: 1.45; color: rgba(255,255,255,0.9); flex-shrink: 0; }
@@ -40896,6 +41006,11 @@ html.cielo-rojo body::before {
     if (window.TG_CIELO) window.TG_CIELO.cerrar();
     else { var p = panel(); if (p) p.style.display = 'none'; }
   }
+  /* a un apartado del panel, desde el buscador de la app (nota 166); la primera vez, cuando llegue el modulo */
+  function ir(destino, que) {
+    abrir();
+    cargar().then(function () { if (abierto()) window.TG_CIELO.ir(destino, que); }, function () {});
+  }
   function iniciar() {
     var btn = document.getElementById('cielo-btn'), barra = document.querySelector('.topbar-right');
     if (btn && barra) {
@@ -40924,6 +41039,7 @@ html.cielo-rojo body::before {
   }
   /* Para las herramientas de tools/ */
   window.TG_CIELO_CARGAR = cargar;
+  window.TG_CIELO_IR = ir;
   if (document.readyState !== 'loading') iniciar();
   else document.addEventListener('DOMContentLoaded', iniciar);
 })();

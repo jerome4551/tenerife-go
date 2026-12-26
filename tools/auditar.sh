@@ -456,6 +456,9 @@ control probar_teide1.js node tools/probar_teide1.js "$PUERTO"
 # La brujula de «Apunte al cielo» y de «¿Qué estoy viendo?» (nota 166, 26-12-2026): tocar y levantar el movil en medio segundo
 # dejaba el cielo girado, hasta 124 grados, el rato entero y sin decirlo. Un iPhone simulado, que da los datos como WebKit.
 control probar_brujula.js node tools/probar_brujula.js "$PUERTO"
+# Que lo del cielo se encuentre (nota 166): la lupa de la app no sabia nada del cielo, «Esta noche» eran diez pantallas sin indice y
+# los modos de «Apunte al cielo», cuatro redondos sin una palabra. Las palabras en los once idiomas, y a su sitio.
+control probar_cielo_encontrar.js node tools/probar_cielo_encontrar.js "$PUERTO"
 echo; echo "════════ el perfil y los avatares ════════"
 # Desde el 22 de octubre de 2026. Los avatares (235 desde el 23, con los 36
 # paises de Europa, y 49 de oro) son SVG escritos a mano que la app pinta con

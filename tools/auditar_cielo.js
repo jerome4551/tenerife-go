@@ -1881,7 +1881,7 @@ async function apunta(b) {
     /* 60 grados a un lado: ya no esta en el circulo; se busca, y la flecha dice cuanto falta */
     evento(c.h.az + 60, c.h.alt); await espera(500);
     out.centroLejos = document.querySelector('#cielo-vista .cv-nombre').innerText;
-    document.querySelectorAll('#cielo-vista .cv-btn')[2].click(); await espera(200);
+    document.querySelector('#cielo-vista [data-modo="buscar"]').click(); await espera(200);
     out.busqueda = !document.querySelector('#cielo-vista .cv-busqueda').hidden;
     const inp = document.querySelector('#cielo-vista .cv-busqueda input'); inp.value = c.nombre.slice(0, 4); inp.dispatchEvent(new Event('input')); await espera(100);
     const it = [...document.querySelectorAll('#cielo-vista .cv-busqueda-item')].find(x => x.textContent.includes(c.nombre));
@@ -1894,20 +1894,20 @@ async function apunta(b) {
     out.objetivoCerca = document.querySelector('#cielo-vista .cv-objetivo').innerText;
     out.cerca = document.querySelector('#cielo-vista .cv-objetivo').classList.contains('cerca');
     /* la camara falsa */
-    document.querySelectorAll('#cielo-vista .cv-btn')[1].click(); await espera(1500);
+    document.querySelector('#cielo-vista [data-modo="camara"]').click(); await espera(1500);
     out.camara = { video: !document.querySelector('#cielo-vista video').hidden, avisa: document.querySelector('#cielo-vista .cv-aviso').textContent.slice(0, 40) };
     const cv = document.querySelector('#cielo-vista canvas'), g = cv.getContext('2d'), d = g.getImageData(0, 0, cv.width, cv.height).data;
     let claros = 0; for (let i = 0; i < d.length; i += 4) if (d[i] + d[i + 1] + d[i + 2] > 450) claros++;
     out.camara.pintado = claros;
-    document.querySelectorAll('#cielo-vista .cv-btn')[1].click(); await espera(300);
+    document.querySelector('#cielo-vista [data-modo="camara"]').click(); await espera(300);
     out.camaraFuera = document.querySelector('#cielo-vista video').hidden;
     /* la hoja con la ficha, tocando el nombre */
     document.querySelector('#cielo-vista .cv-nombre').click(); await espera(600);
     const hoja = document.querySelector('#cielo-vista .cv-hoja');
     out.hoja = hoja.hidden ? null : hoja.innerText.slice(0, 200);
     /* a mano, sin sensores: el cielo sigue al dedo */
-    document.querySelectorAll('#cielo-vista .cv-chip')[1].click(); await espera(100);
-    out.aMano = document.querySelectorAll('#cielo-vista .cv-chip')[1].textContent;
+    document.querySelector('#cielo-vista [data-modo="sensores"]').click(); await espera(100);
+    out.aMano = document.querySelector('#cielo-vista [data-modo="sensores"]').textContent;
     TG_CIELO.cerrarVista();
     out.cerrada = !document.getElementById('cielo-vista');
     return out;
@@ -2219,7 +2219,7 @@ async function quejas(b) {
     const magnetico = az => (az - dec + 360) % 360;
     const evento = (az, alt) => { const ev = new Event('deviceorientationabsolute'); Object.assign(ev, { alpha: (360 - magnetico(az)) % 360, beta: 90 + alt, gamma: 0, absolute: true }); window.dispatchEvent(ev); };
     evento(200, 40); await espera(500);
-    out.chipAntes = document.querySelectorAll('#cielo-vista .cv-chip')[1].textContent;
+    out.chipAntes = document.querySelector('#cielo-vista [data-modo="sensores"]').textContent;
     out.chipComprobar = [...document.querySelectorAll('#cielo-vista .cv-chip')].filter(x => !x.hidden).map(x => x.textContent).join(' | ');
     let ref = TG_CIELO.comprobar(); await espera(200);
     /* Con el Sol entre −3 y 8 grados (al amanecer y al atardecer) no hay con
@@ -2254,23 +2254,23 @@ async function quejas(b) {
     evento(h.az + 10, h.alt); await espera(700);
     out.r = TG_CIELO.comprobarYa(); await espera(200);
     out.ajuste = TG_CIELO.ajuste(); out.aviso = document.querySelector('#cielo-vista .cv-aviso').textContent;
-    out.chip = document.querySelectorAll('#cielo-vista .cv-chip')[1].textContent; out.bannerFuera = document.querySelector('#cielo-vista .cv-comprobar').hidden;
+    out.chip = document.querySelector('#cielo-vista [data-modo="sensores"]').textContent; out.bannerFuera = document.querySelector('#cielo-vista .cv-comprobar').hidden;
     out.guardado = (JSON.parse(localStorage.getItem('tgo_cielo_giro')) || {}).g;
     await espera(700);
     out.centro = document.querySelector('#cielo-vista .cv-nombre').innerText;
     Date.now = ahoraDeVerdad;
     /* la captura con la camara falsa puesta */
-    document.querySelectorAll('#cielo-vista .cv-btn')[1].click(); await espera(1200);
+    document.querySelector('#cielo-vista [data-modo="camara"]').click(); await espera(1200);
     const b = await TG_CIELO.capturarVista();
     out.cap = { type: b && b.type, size: b && b.size, video: !document.querySelector('#cielo-vista video').hidden };
-    document.querySelectorAll('#cielo-vista .cv-btn')[1].click(); await espera(200);
+    document.querySelector('#cielo-vista [data-modo="camara"]').click(); await espera(200);
     TG_CIELO.cerrarVista(); await espera(100);
     /* la segunda vez, sin guia; y la precision de iOS en el chip */
     const VS2 = TG_CIELO.vista({ evento: 'deviceorientation' }); await espera(200); for (let i = 0; i < 100 && !VS2.tipoEv && !VS2.sinSensor; i++) await espera(20);
     out.guia2 = !document.querySelector('#cielo-vista .cv-guia').hidden;
     const ev = new Event('deviceorientation'); Object.assign(ev, { alpha: 37, beta: 50, gamma: 0, absolute: false, webkitCompassHeading: 100, webkitCompassAccuracy: 15 }); window.dispatchEvent(ev);
     await espera(900);
-    out.chipIOS = document.querySelectorAll('#cielo-vista .cv-chip')[1].textContent; out.chipTitulo = document.querySelectorAll('#cielo-vista .cv-chip')[1].title;
+    out.chipIOS = document.querySelector('#cielo-vista [data-modo="sensores"]').textContent; out.chipTitulo = document.querySelector('#cielo-vista [data-modo="sensores"]').title;
     TG_CIELO.cerrarVista();
     return out;
   });
@@ -2346,7 +2346,7 @@ async function quejas(b) {
         if (!c) { out[k] = null; continue; }
         Date.now = () => c.t;
         TG_CIELO.cerrarVista();
-        TG_CIELO.vista({ objetivo: { sat: c.clave }, sinGuia: true }); await espera(900);
+        const V = TG_CIELO.vista({ objetivo: { sat: c.clave }, sinGuia: true }); for (let i = 0; i < 80 && !V.sinSensor; i++) await espera(50); await espera(500);      // sin sensores: hasta saberlo no se dice (nota 166)
         out[k] = { clave: c.clave, alt: Math.round(c.alt), hora: new Date(c.t).toISOString().slice(0, 16), txt: banner() };
       }
     } finally { Date.now = ahoraDeVerdad; }
@@ -2494,7 +2494,7 @@ async function satelites(b) {
       out.centro = document.querySelector('#cielo-vista .cv-nombre').innerText;
       out.donde = { alt: x.alt, az: x.az, sol: x.sol };
       /* la busqueda encuentra al Hubble por su nombre y a la ISS por sus siglas */
-      document.querySelectorAll('#cielo-vista .cv-btn')[2].click(); await espera(200);
+      document.querySelector('#cielo-vista [data-modo="buscar"]').click(); await espera(200);
       const inp = document.querySelector('#cielo-vista .cv-busqueda input');
       inp.value = 'Hubble'; inp.dispatchEvent(new Event('input')); await espera(100);
       out.buscaHubble = [...document.querySelectorAll('#cielo-vista .cv-busqueda-item')].map(x => x.textContent);
@@ -3605,7 +3605,7 @@ async function lecturaL2(b) {
           Date.now = () => ms;
           const VI = await __abrir();
           __apuntar(200, 40, ms); await __espera(200);
-          if (camara && !VI.V.camara) { document.querySelectorAll('#cielo-vista .cv-btn')[1].click(); await __espera(900); }
+          if (camara && !VI.V.camara) { document.querySelector('#cielo-vista [data-modo="camara"]').click(); await __espera(900); }
           const t = A.MakeTime(new Date(ms)), ref = TG_CIELO.comprobar(); await __espera(80);
           const sol = A.Horizon(t, o, A.Equator(A.Body.Sun, t, o, true, true).ra, A.Equator(A.Body.Sun, t, o, true, true).dec, 'normal').altitude;
           const fila = { t: new Date(ms).toISOString().slice(11, 16), camara: !!VI.V.camara, sol: +sol.toFixed(1), ref: null };
@@ -3735,7 +3735,7 @@ async function lecturaL2(b) {
   const sol = await p.evaluate(async () => {
     const aviso = () => (document.querySelector('#cielo-vista .cv-aviso') || {}).textContent || '', out = {};
     await __abrir(); __apuntar(200, 40, Date.now()); await __espera(300);          // un movil con sensores: la ayuda sale al primer dato
-    document.querySelectorAll('#cielo-vista .cv-btn')[2].click(); await __espera(250);
+    document.querySelector('#cielo-vista [data-modo="buscar"]').click(); await __espera(250);
     const inp = document.querySelector('#cielo-vista .cv-busqueda input'); inp.value = TG_CIELO.cosa({ planeta: 'Sun' }).nombre; inp.dispatchEvent(new Event('input')); await __espera(150);
     const item = [...document.querySelectorAll('#cielo-vista .cv-busqueda-item')].find(x => x.textContent.includes(TG_CIELO.cosa({ planeta: 'Sun' }).nombre));
     if (item) { item.click(); await __espera(250); }
@@ -3954,7 +3954,7 @@ async function nota147(b) {
     out.todo = TG_CIELO.catalogo().filter(x => !(x.k === 'con' && x.vis === 'n')).length;
     enCat('');
     TG_CIELO.vista({ sinGuia: true }); await new Promise(r => setTimeout(r, 400));
-    document.querySelectorAll('#cielo-vista .cv-btn')[2].click(); await new Promise(r => setTimeout(r, 150));
+    document.querySelector('#cielo-vista [data-modo="buscar"]').click(); await new Promise(r => setTimeout(r, 150));
     const inv = document.querySelector('.cv-busqueda input'), enVista = q => { inv.value = q; inv.dispatchEvent(new Event('input')); return [...document.querySelectorAll('.cv-busqueda-item')].map(x => x.textContent.slice(x.querySelector('.cielo-item-ico').textContent.length)); };
     mira('Apunte al cielo', enVista);
     out.vista = { vacio: enVista('').length, c14: enVista('C 14'), orion: enVista('orion').length };
@@ -4049,6 +4049,8 @@ async function nota147Foco(b) {
   const prepara = t => p.evaluate(async t => {
     TG_CIELO.cerrarVista(); const calla = document.querySelector('[data-voz="parar"]'); if (calla) calla.click(); const S = TG_CIELO.estado; S.cal = 'eclipse'; Object.assign(S.cat, { tipo: 'nebulosas', nivel: 0, estaNoche: false, busca: 'M' });
     Object.assign(S.mapa, { corre: false, cenital: false, az: 180, alt: 40, fov: 105, lineas: true, nombres: true, profundo: true, sel: { planeta: 'Jupiter' }, rastro: null, desfase: 0 });
+    /* la historia de Teide 1, plegada: abierta, tiene diez controles mas, y los de debajo cambiaban de numero (nota 166) */
+    Object.assign(S.t1, { abierta: {}, resp: null, quita: null });
     TG_CIELO.quitarAvisos(); TG_CIELO.ponerAviso(TG_CIELO.eventos().find(e => e.tipo === 'eclipseLuna')); S.sis.sel = 'Mars'; S.sis.corre = false; await TG_CIELO.ver(t, '2026-12-25'); await window.__f.espera(20);
   }, t);
   const OTRO = { Hoy: /^Elegir otra fecha$/, 'Todo el cielo': /^Vista desde el suelo$/, '🛤️ Ver su recorrido esta noche': /^✕ Quitar el recorrido$/, Quitar: /^🛰️ Satélites$/, 'Quitar todos los avisos': /^🛰️ Satélites$/, '🔊 Leer en voz alta': /^⏸️ Pausa$/ };
@@ -4064,11 +4066,13 @@ async function nota147Foco(b) {
       await p.keyboard.press(/range|search/.test(q.tipo) ? 'ArrowLeft' : 'Enter'); await p.waitForTimeout(90);
       const r = await foco(), [vivo, mismo] = await p.evaluate(() => [window.__e.isConnected && window.__e.getClientRects().length > 0, document.activeElement === window.__e]); n++; if (!vivo) rehechos++;
       /* el mismo boton, sin rehacer; la vista; otra pestaña; o su equivalente */
-      const va = mismo || (r.vista ? r.en === 'Apunte al cielo' : r.pestana !== t ? r.en === r.elegida : (OTRO[q.en] || { test: x => x === q.en }).test(r.en));
+      /* una etiqueta de los apartados lleva al suyo, y el foco, a su titulo (nota 166) */
+      const suyo = await p.evaluate(() => { const b = window.__e.closest('.cielo-ir') && window.__e.getAttribute('data-foco'); return b ? window.__f.dice(document.querySelector('[data-ir="' + b.slice(3) + '"] h3')) : null; });
+      const va = suyo ? r.en === suyo && r.pestana === t : mismo || (r.vista ? r.en === 'Apunte al cielo' : r.pestana !== t ? r.en === r.elegida : (OTRO[q.en] || { test: x => x === q.en }).test(r.en));
       if (!va || !r.seVe || !r.aro) malF.push(t + ' «' + q.en.slice(0, 34) + '» → ' + di(r));
     }
   }
-  ok(!malF.length && n >= 60 && rehechos >= 38, 'cada control del panel con Intro, uno a uno (' + n + ', y ' + rehechos + ' se rehacen al activarlos): el foco sigue en el mismo, con su aro y a la vista; si lleva a otra pestaña, en esa pestaña; y si desaparece («Hoy», «Quitar»), en el de delante', malF.slice(0, 5).join(' · '));
+  ok(!malF.length && n >= 60 && rehechos >= 38, 'cada control del panel con Intro, uno a uno (' + n + ', y ' + rehechos + ' se rehacen al activarlos): el foco sigue en el mismo, con su aro y a la vista; si lleva a otra pestaña, en esa pestaña; si es la etiqueta de un apartado, en su titulo; y si desaparece («Hoy», «Quitar»), en el de delante', malF.slice(0, 5).join(' · '));
   /* 3. con varios avisos, «Quitar» pasa al siguiente; y la voz: pausa, seguir, siguiente y parar */
   const varios = await p.evaluate(async () => {
     const S = TG_CIELO.estado, F = window.__f; TG_CIELO.quitarAvisos(); TG_CIELO.eventos().filter(e => e.tipo === 'eclipseLuna').slice(0, 3).forEach(e => TG_CIELO.ponerAviso(e)); S.cal = 'lluvia'; await TG_CIELO.ver('calendario', '2026-12-25');
@@ -4123,7 +4127,10 @@ async function nota147Foco(b) {
   await corre(); const r0 = await p.evaluate(() => { window.dispatchEvent(new Event('online')); return TG_CIELO.estado.sis.t; }); await p.waitForTimeout(250); const r1 = await p.evaluate(() => [TG_CIELO.estado.sis.corre, TG_CIELO.estado.sis.t, [...document.querySelectorAll('.cielo-sis-chips button')].pop().textContent]);
   ok(r1[0] && r1[1] > r0 + 864e5 && r1[1] < r0 + 40 * 864e5 && r1[2] === '⏸', 'y si el panel se repinta solo mientras corre, sigue corriendo', JSON.stringify([r0, r1]));
   ok(t1[0] > t0[0] && t1[1] !== t0[1] && /^(true → false|false → true)$/.test(pliega) && alMapa.pestana === 'mapa' && alMapa.sel === '{"planeta":"Mars"}' && alMapa.t >= tc, 'el sistema solar con «▶»: las cifras de la hoja corren, «¿Sabía que…?» se abre o se cierra y «Ver en el mapa» lleva a la carta, en la fecha por la que iba', JSON.stringify({ pliega, alMapa }));
-  await p.evaluate(async () => { const V = TG_CIELO.vista({ sinGuia: true, objetivo: { planeta: 'Jupiter' } }); V.V.az = 10; window.__m = setInterval(() => { V.V.az = (V.V.az + 2) % 360; }, 16); await window.__f.espera(200); }); const g0 = await p.evaluate(() => document.querySelector('.cv-objetivo').textContent); await p.waitForTimeout(200); const g1 = await p.evaluate(() => document.querySelector('.cv-objetivo').textContent);
+  /* lo que se busca, uno que este arriba a esta hora: de lo que esta bajo el horizonte no se dicen los grados (nota 166) */
+  await p.evaluate(async () => { const A = Astronomy, t = A.MakeTime(new Date()), o = new A.Observer(28.3009, -16.5106, 2390), alto = (ra, dec) => A.Horizon(t, o, ra, dec, 'normal').altitude;
+    const cual = ['Jupiter', 'Saturn', 'Venus', 'Mars', 'Moon', 'Sun'].find(k => { const q = A.Equator(A.Body[k], t, o, true, true); return alto(q.ra, q.dec) > 10; });
+    const V = TG_CIELO.vista({ sinGuia: true, objetivo: cual ? { planeta: cual } : { est: TG_CIELO.estado.datos.est.find(e => alto(e[0] / 15, e[1]) > 20) } }); for (let i = 0; i < 80 && !V.sinSensor; i++) await window.__f.espera(50); V.V.az = 10; window.__m = setInterval(() => { V.V.az = (V.V.az + 2) % 360; }, 16); await window.__f.espera(200); }); const g0 = await p.evaluate(() => document.querySelector('.cv-objetivo').textContent); await p.waitForTimeout(200); const g1 = await p.evaluate(() => document.querySelector('.cv-objetivo').textContent);
   await aprieta('.cv-objetivo .cv-btn'); const quitado = await p.evaluate(() => { clearInterval(window.__m); return document.querySelector('.cv-objetivo').hidden; });
   ok(g0 !== g1 && /siga la flecha|Ahí está/.test(g1) && quitado, '«Apunte al cielo» con el movil en movimiento: los grados que faltan cambian y la ✕ del objetivo se deja pulsar', JSON.stringify([g0, g1, quitado]));
   /* 9. «Apunte al cielo»: al abrirla el foco entra, el Tab da la vuelta dentro, y al cerrarla vuelve al boton que la abrio, aunque el panel se haya repintado debajo */
@@ -4134,8 +4141,8 @@ async function nota147Foco(b) {
   /* cada paso espera a lo que va a tocar, y no un rato fijo: el nombre del circulo lo pone el primer cuadro de la carta, y
      el foco del buscador llega 50 ms despues de abrirlo. Con la maquina cargada (25-12-2026) la prueba tocaba antes: el
      circulo aun sin nombre, que no abre nada, y se caia; y «Vega», antes de que el buscador tuviera el foco. */
-  const DENTRO = [['la ficha', async () => { await p.waitForFunction(() => /\S/.test((document.querySelector('.cv-nombre') || {}).textContent || '')); await p.evaluate(() => { const x = document.querySelector('.cv-nombre'); x.focus(); x.click(); document.querySelector('.cv-hoja .cv-btn').focus(); }); }, /./], ['el buscador', async () => { await p.evaluate(() => [...document.querySelectorAll('.cv-arriba .cv-btn')][2].click()); await p.waitForFunction(() => document.activeElement && document.activeElement.matches('#cielo-vista input[type="search"]')); await p.keyboard.type('Vega'); await p.keyboard.press('Tab'); await p.keyboard.press('Tab'); }, /^Buscar un astro$/],
-    ['el objetivo', () => p.evaluate(() => document.querySelector('.cv-objetivo .cv-btn').focus()), /^Buscar un astro$/], ['«Comprobar la brújula»', async () => { await p.evaluate(async () => { await window.__f.sensores(); TG_CIELO.sensores(); const x = [...document.querySelectorAll('.cv-chip')].find(y => /🎯/.test(y.textContent)); x.focus(); }); }, /^Ya$/], ['la guia de antes de apuntar', async () => { await p.evaluate(() => { const x = document.querySelector('.cv-comprobar:not(.cv-plan) .cv-btn'); x.click(); document.querySelector('.cv-guia button').focus(); }); }, /^Antes de apuntar: 20 segundos$/],
+  const DENTRO = [['la ficha', async () => { await p.waitForFunction(() => /\S/.test((document.querySelector('.cv-nombre') || {}).textContent || '')); await p.evaluate(() => { const x = document.querySelector('.cv-nombre'); x.focus(); x.click(); document.querySelector('.cv-hoja .cv-btn').focus(); }); }, /./], ['el buscador', async () => { await p.evaluate(() => document.querySelector('#cielo-vista [data-modo="buscar"]').click()); await p.waitForFunction(() => document.activeElement && document.activeElement.matches('#cielo-vista input[type="search"]')); await p.keyboard.type('Vega'); await p.keyboard.press('Tab'); await p.keyboard.press('Tab'); }, /^Buscar$/],
+    ['el objetivo', () => p.evaluate(() => document.querySelector('.cv-objetivo .cv-btn').focus()), /^Buscar$/], ['«Comprobar la brújula»', async () => { await p.evaluate(async () => { await window.__f.sensores(); TG_CIELO.sensores(); const x = [...document.querySelectorAll('.cv-chip')].find(y => /🎯/.test(y.textContent)); x.focus(); }); }, /^Ya$/], ['la guia de antes de apuntar', async () => { await p.evaluate(() => { const x = document.querySelector('.cv-comprobar:not(.cv-plan) .cv-btn'); x.click(); document.querySelector('.cv-guia button').focus(); }); }, /^Antes de apuntar: 20 segundos$/],
     ['la ✕ de la brujula', () => p.evaluate(() => [...document.querySelectorAll('.cv-comprobar:not(.cv-plan) .cv-btn')].pop().focus()), /^Comprobar la brújula$/],
     ['«Quitar el ajuste»', async () => { await p.evaluate(async () => { TG_CIELO.cerrarVista(); localStorage.setItem('tgo_cielo_giro', JSON.stringify({ g: 12, t: Date.now() })); TG_CIELO.vista({ sinGuia: true }); await window.__f.espera(60); await window.__f.sensores(); [...document.querySelectorAll('.cv-chip')].find(y => /^↺/.test(y.textContent) && y.getClientRects().length).focus(); }); }, /^Sensores$/]], malV = [];
   await p.keyboard.press('Enter'); await p.waitForTimeout(200);
@@ -4155,7 +4162,7 @@ async function nota147Foco(b) {
   /* ── «Llévame» con otra noche elegida ── */
   await p.clock.setFixedTime(new Date('2026-12-20T14:05:00Z'));
   const guia_ = () => p.evaluate(() => { const g = document.getElementById('cielo-guia'); return { intro: g.querySelector('.cielo-p').textContent, filas: [...g.querySelectorAll('.cielo-parada')].map(x => ({ nom: x.querySelector('.cielo-item-nom').childNodes[0].textContent, sub: [...x.querySelectorAll('.cielo-item-sub')].map(y => y.textContent).find(y => /^\d\d:\d\d/.test(y)) || '', bot: [...x.querySelectorAll('button')].map(y => y.textContent) })) }; });
-  const vista_ = () => p.evaluate(() => { const v = document.getElementById('cielo-vista'); if (!v) return null; const k = v.querySelector('.cv-plan'); return { chip: v.querySelector('.cv-chip').textContent, obj: v.querySelector('.cv-objetivo').textContent, plan: k.hidden ? null : k.querySelector('span').textContent, boton: k.hidden ? null : k.querySelector('button').textContent }; });
+  const vista_ = () => p.evaluate(() => { const v = document.getElementById('cielo-vista'); if (!v) return null; const k = v.querySelector('.cv-plan'); return { chip: v.querySelector('[data-modo="hora"]').textContent, obj: v.querySelector('.cv-objetivo').textContent, plan: k.hidden ? null : k.querySelector('span').textContent, boton: k.hidden ? null : k.querySelector('button').textContent }; });
   const mapa_ = () => p.evaluate(() => { const M = TG_CIELO.estado.mapa; return { pestana: TG_CIELO.estado.pestana, hora: document.querySelector('.cielo-mapa-hora').textContent, noche: document.querySelector('.cielo-fecha-txt').textContent, sel: JSON.stringify(M.sel || {}).slice(0, 60), ficha: (document.querySelector('.cielo-ficha-nom') || document.querySelector('.cielo-ficha') || {}).textContent || '' }; });
   await p.evaluate(() => TG_CIELO.ver('noche', '2027-06-21')); await p.waitForTimeout(150);
   const g27 = await guia_(), malG = [];
@@ -4163,7 +4170,7 @@ async function nota147Foco(b) {
     await p.evaluate(() => TG_CIELO.ver('noche', '2027-06-21')); const fila = p.locator('#cielo-guia .cielo-parada', { hasText: que }).first();
     await fila.locator('button', { hasText: 'Llévame' }).click(); await p.waitForTimeout(200); const v = await vista_();
     await p.locator('.cv-plan button').first().click(); await p.waitForTimeout(200); const m = await mapa_();
-    if (!v || v.chip !== '🕒 14:05' || !v.obj.includes(que) || v.plan !== 'Este es el cielo en directo, el de ahora mismo. Lo que miraba es de otro momento: 21 jun 2027, 23:09.' || v.boton !== '🗺️ Ver ese momento en el mapa del cielo' || m.pestana !== 'mapa' || m.hora !== 'lun, 21 jun · 23:09' || m.noche !== 'Noche del lun, 21 jun' || !m.ficha.includes(que)) malG.push(que + ': ' + JSON.stringify([v, m]));
+    if (!v || v.chip !== '🕒14:05' || !v.obj.includes(que) || v.plan !== 'Este es el cielo en directo, el de ahora mismo. Lo que miraba es de otro momento: 21 jun 2027, 23:09.' || v.boton !== '🗺️ Ver ese momento en el mapa del cielo' || m.pestana !== 'mapa' || m.hora !== 'lun, 21 jun · 23:09' || m.noche !== 'Noche del lun, 21 jun' || !m.ficha.includes(que)) malG.push(que + ': ' + JSON.stringify([v, m]));
   }
   ok(/^Paradas de la noche del 21 jun 2027, desde las 23:09, /.test(g27.intro) && /«Llévame» usa el cielo en directo, el de ahora mismo, y no el de esa noche\.$/.test(g27.intro) && g27.filas.length >= 6 && g27.filas[0].nom === 'Júpiter' && /^23:09/.test(g27.filas[0].sub) && g27.filas.every(f => f.bot.length === 2 && f.bot[0] === '🗺️ Ver en el mapa del cielo' && f.bot[1] === '🧭 Llévame · en directo') && !malG.length,
      'la noche del 21-06-2027, mirada el 20-12-2026 a las 14:05: la guia dice de que noche es y que «Llévame» es el cielo de ahora; cada parada, primero su mapa y despues «🧭 Llévame · en directo»; y si se toca (Jupiter, Vega), la vista lo dice y el mapa de las 23:09 de esa noche queda a un toque, con el astro elegido', malG.slice(0, 2).join(' · ').slice(0, 420) + ' ' + JSON.stringify(g27).slice(0, 300));
@@ -4184,7 +4191,7 @@ async function nota147Foco(b) {
   const hoy = async iso => { await p.clock.setFixedTime(new Date(iso)); await p.evaluate(async () => { const S = TG_CIELO.estado; TG_CIELO.cerrarVista(); S.fecha = null; S.fechaElegida = false; S.sis.t = null; TG_CIELO.cerrar(); TG_CIELO.abrir(); await TG_CIELO.ver('noche'); }); await p.waitForTimeout(120); const g = await guia_(); await p.locator('#cielo-guia .cielo-parada button', { hasText: 'Llévame' }).first().click(); await p.waitForTimeout(150); const v = await vista_(); await p.evaluate(() => TG_CIELO.cerrarVista()); return { g, v }; };
   const tarde = await hoy('2026-12-20T14:05:00Z'), noche_ = await hoy('2026-12-20T21:00:00Z');
   ok(/para esta noche, desde las 20:\d\d/.test(tarde.g.intro) && tarde.g.filas.every(f => f.bot[0] === '🧭 Llévame · en directo') && /otro momento: 20 dic 2026, 20:\d\d\.$/.test(tarde.v.plan) &&
-     /para esta noche, desde las 21:00/.test(noche_.g.intro) && noche_.g.filas.filter(f => /^21:00/.test(f.sub)).length >= 4 && noche_.g.filas.filter(f => /^21:00/.test(f.sub)).every(f => f.bot[0] === '🧭 Llévame') && noche_.v.plan === null && noche_.v.chip === '🕒 21:00',
+     /para esta noche, desde las 21:00/.test(noche_.g.intro) && noche_.g.filas.filter(f => /^21:00/.test(f.sub)).length >= 4 && noche_.g.filas.filter(f => /^21:00/.test(f.sub)).every(f => f.bot[0] === '🧭 Llévame') && noche_.v.plan === null && noche_.v.chip === '🕒21:00',
      'la de esta noche: por la tarde «Llévame» tambien avisa (la guia es de las ' + ((tarde.v.plan || '').match(/\d\d:\d\d/) || [''])[0] + '); ya de noche, «🧭 Llévame» a secas y sin aviso, como siempre', JSON.stringify([tarde.g.intro.slice(0, 60), tarde.v, noche_.g.filas.map(f => f.sub.slice(0, 5) + f.bot[0]), noche_.v]).slice(0, 420));
   const pista = await p.evaluate(async () => { await TG_CIELO.ver('calendario'); localStorage.removeItem('tgo_cielo_rojo_pista'); TG_CIELO.estado._pistaDada = false; TG_CIELO.pista(); const b_ = document.querySelector('#cielo-pista button:last-child'); if (!b_) return 'sin pista'; b_.focus(); b_.click(); const r = [!!document.getElementById('cielo-pista'), window.__f.dice(document.activeElement)]; await TG_CIELO.ver('noche'); return r; });
   ok(String(pista) === 'false,📅Calendario', 'la pista de la luz roja, que se quita al contestar: el foco, en la pestaña', JSON.stringify(pista));

@@ -472,6 +472,15 @@
      sitios y visitas lleva encima la fuente de donde sale. */
   var CIELO_UI = {
     "cieloPesNoche": {"es": "Esta noche", "en": "Tonight", "fr": "Ce soir", "de": "Heute Nacht", "it": "Stanotte", "nl": "Vannacht", "zh": "今晚", "zht": "今晚", "bg": "Тази нощ", "pl": "Dziś w nocy", "ro": "Noaptea asta"},
+    /* las etiquetas que llevan a cada apartado de «Esta noche» y de «Dónde ir» (nota 166) */
+    "cieloApartados": {"es": "Apartados", "en": "Sections", "fr": "Rubriques", "de": "Abschnitte", "it": "Sezioni", "nl": "Onderdelen", "zh": "栏目", "zht": "欄目", "bg": "Раздели", "pl": "Sekcje", "ro": "Secțiuni"},
+    "cieloIrSitios": {"es": "Sitios", "en": "Places", "fr": "Lieux", "de": "Orte", "it": "Luoghi", "nl": "Plekken", "zh": "观星地点", "zht": "觀星地點", "bg": "Места", "pl": "Miejsca", "ro": "Locuri"},
+    "cieloIrSinRed": {"es": "Sin conexión", "en": "Offline", "fr": "Hors ligne", "de": "Offline", "it": "Offline", "nl": "Offline", "zh": "离线使用", "zht": "離線使用", "bg": "Офлайн", "pl": "Offline", "ro": "Offline"},
+    "cieloIrConsejos": {"es": "Consejos", "en": "Tips", "fr": "Conseils", "de": "Tipps", "it": "Consigli", "nl": "Tips", "zh": "提示", "zht": "提示", "bg": "Съвети", "pl": "Wskazówki", "ro": "Sfaturi"},
+    "cieloIrNormas": {"es": "Normas", "en": "Rules", "fr": "Règles", "de": "Regeln", "it": "Norme", "nl": "Regels", "zh": "规定", "zht": "規定", "bg": "Правила", "pl": "Zasady", "ro": "Reguli"},
+    "cieloIrEquipo": {"es": "Qué llevar", "en": "What to bring", "fr": "Matériel", "de": "Ausrüstung", "it": "Cosa portare", "nl": "Meenemen", "zh": "器材", "zht": "器材", "bg": "Какво да вземете", "pl": "Co zabrać", "ro": "Ce să luați"},
+    "cieloIrPorQue": {"es": "Por qué aquí", "en": "Why here", "fr": "Pourquoi ici", "de": "Warum hier", "it": "Perché qui", "nl": "Waarom hier", "zh": "为何在这里", "zht": "為何在這裡", "bg": "Защо тук", "pl": "Dlaczego tutaj", "ro": "De ce aici"},
+    "cieloIrFuentes": {"es": "Fuentes", "en": "Sources", "fr": "Sources", "de": "Quellen", "it": "Fonti", "nl": "Bronnen", "zh": "来源", "zht": "來源", "bg": "Източници", "pl": "Źródła", "ro": "Surse"},
     "cieloPesCalendario": {"es": "Calendario", "en": "Calendar", "fr": "Calendrier", "de": "Kalender", "it": "Calendario", "nl": "Kalender", "zh": "天象日历", "zht": "天象日曆", "bg": "Календар", "pl": "Kalendarz", "ro": "Calendar"},
     "cieloPesCatalogo": {"es": "Catálogo", "en": "Catalogue", "fr": "Catalogue", "de": "Katalog", "it": "Catalogo", "nl": "Catalogus", "zh": "星表", "zht": "星表", "bg": "Каталог", "pl": "Katalog", "ro": "Catalog"},
     "cieloPesMapa": {"es": "Mapa", "en": "Sky map", "fr": "Carte", "de": "Karte", "it": "Mappa", "nl": "Kaart", "zh": "星图", "zht": "星圖", "bg": "Карта", "pl": "Mapa", "ro": "Hartă"},
@@ -865,7 +874,7 @@
     "cieloApunta": {"es": "Apunte al cielo", "en": "Point at the sky", "fr": "Pointez vers le ciel", "de": "Auf den Himmel zeigen", "it": "Punta al cielo", "nl": "Richt op de hemel", "zh": "对准星空", "zht": "對準星空", "bg": "Насочи към небето", "pl": "Wyceluj w niebo", "ro": "Îndreptați spre cer"},
     "cieloApuntaSub": {"es": "Levante el móvil hacia una estrella y le dice cuál es, con su ficha. Con cámara si quiere.", "en": "Hold your phone up to a star and it tells you which one it is, with its card. With the camera if you like.", "fr": "Levez le téléphone vers une étoile : il vous dit laquelle c’est, avec sa fiche. Avec la caméra si vous voulez.", "de": "Halten Sie das Handy auf einen Stern, und es sagt Ihnen, welcher es ist, mit Steckbrief. Auf Wunsch mit Kamera.", "it": "Alzi il telefono verso una stella e Le dice qual è, con la sua scheda. Con la fotocamera, se vuole.", "nl": "Richt uw telefoon op een ster en hij vertelt u welke het is, met zijn kaart. Met camera als u wilt.", "zh": "把手机举向一颗星，它会告诉您那是什么，并显示资料卡。也可以打开相机。", "zht": "把手機舉向一顆星，它會告訴您那是什麼，並顯示資料卡。也可以打開相機。", "bg": "Вдигнете телефона към някоя звезда и той ви казва коя е, с нейната карта. С камера, ако искате.", "pl": "Wystarczy unieść telefon ku gwieździe, a aplikacja powie, która to, i pokaże jej kartę. Z kamerą lub bez.", "ro": "Ridicați telefonul spre o stea și vă spune care este, cu fișa ei. Cu camera, dacă doriți."},
     "cieloApuntaAyuda": {"es": "Mueva el móvil: lo que quede en el círculo se nombra abajo. Toque un astro para ver su ficha, 🔍 para buscar uno.", "en": "Move the phone: whatever sits in the circle is named below. Tap an object for its card, 🔍 to search for one.", "fr": "Bougez le téléphone : ce qui entre dans le cercle est nommé en dessous. Touchez un astre pour sa fiche, 🔍 pour en chercher un.", "de": "Bewegen Sie das Handy: Was im Kreis liegt, wird darunter benannt. Tippen Sie auf ein Objekt für seinen Steckbrief, 🔍 zum Suchen.", "it": "Muova il telefono: ciò che resta nel cerchio è nominato sotto. Tocchi un astro per la sua scheda, 🔍 per cercarne uno.", "nl": "Beweeg de telefoon: wat in de cirkel staat, wordt eronder genoemd. Tik op een object voor zijn kaart, 🔍 om er een te zoeken.", "zh": "转动手机：圆圈里的天体会显示在下方。点一下天体看资料卡，点🔍可搜索。", "zht": "轉動手機：圓圈裡的天體會顯示在下方。點一下天體看資料卡，點🔍可搜尋。", "bg": "Движете телефона: това, което попадне в кръга, се изписва отдолу. Докоснете обект за картата му, 🔍 за търсене.", "pl": "Wystarczy poruszać telefonem: to, co znajdzie się w kółku, pojawia się poniżej. Dotknięcie obiektu otwiera jego kartę, a 🔍 – wyszukiwanie.", "ro": "Mișcați telefonul: ce rămâne în cerc este numit mai jos. Atingeți un astru pentru fișa lui sau 🔍 pentru a căuta unul."},
-    "cieloApuntaEstrella": {"es": "Apunte a una estrella para saber cuál es", "en": "Point at a star to find out which it is", "fr": "Visez une étoile pour savoir laquelle c’est", "de": "Ziele auf einen Stern, um zu erfahren, welcher es ist", "it": "Punti una stella per sapere qual è", "nl": "Richt op een ster om te weten welke het is", "zh": "对准一颗星即可知道它是什么", "zht": "對準一顆星即可知道它是什麼", "bg": "Насочете към звезда, за да разберете коя е", "pl": "Wystarczy wycelować w gwiazdę, by dowiedzieć się, która to", "ro": "Îndreptați telefonul spre o stea pentru a afla care este"},
+    "cieloApuntaEstrella": {"es": "Apunte a una estrella para saber cuál es", "en": "Point at a star to find out which it is", "fr": "Visez une étoile pour savoir laquelle c’est", "de": "Zielen Sie auf einen Stern, um zu erfahren, welcher es ist", "it": "Punti una stella per sapere qual è", "nl": "Richt op een ster om te weten welke het is", "zh": "对准一颗星即可知道它是什么", "zht": "對準一顆星即可知道它是什麼", "bg": "Насочете към звезда, за да разберете коя е", "pl": "Wystarczy wycelować w gwiazdę, by dowiedzieć się, która to", "ro": "Îndreptați telefonul spre o stea pentru a afla care este"},
     "cieloSaberMas": {"es": "Toque para saber más", "en": "Tap to learn more", "fr": "Touchez pour en savoir plus", "de": "Tippen für mehr", "it": "Tocchi per saperne di più", "nl": "Tik voor meer", "zh": "点击了解更多", "zht": "點擊了解更多", "bg": "Докоснете за още", "pl": "Więcej po dotknięciu", "ro": "Atingeți pentru a afla mai multe"},
     "cieloSensores": {"es": "Sensores", "en": "Sensors", "fr": "Capteurs", "de": "Sensoren", "it": "Sensori", "nl": "Sensoren", "zh": "传感器", "zht": "感測器", "bg": "Сензори", "pl": "Czujniki", "ro": "Senzori"},
     "cieloAMano": {"es": "A mano", "en": "By hand", "fr": "À la main", "de": "Von Hand", "it": "A mano", "nl": "Met de hand", "zh": "手动", "zht": "手動", "bg": "Ръчно", "pl": "Ręcznie", "ro": "Manual"},
@@ -874,10 +883,11 @@
     "cieloSensoresPermiso": {"es": "Sin permiso para los sensores de movimiento, el cielo se mueve con el dedo. Se puede dar en los ajustes del navegador.", "en": "Without permission for the motion sensors, the sky moves with your finger. You can grant it in the browser settings.", "fr": "Sans autorisation pour les capteurs de mouvement, le ciel se déplace au doigt. Vous pouvez l’accorder dans les réglages du navigateur.", "de": "Ohne Zugriff auf die Bewegungssensoren folgt der Himmel dem Finger. Die Erlaubnis lässt sich in den Browser-Einstellungen geben.", "it": "Senza il permesso per i sensori di movimento, il cielo si muove col dito. Si può concedere nelle impostazioni del browser.", "nl": "Zonder toestemming voor de bewegingssensoren beweegt de hemel met uw vinger. U kunt die geven in de browserinstellingen.", "zh": "未获得运动传感器权限，请用手指移动星空。可在浏览器设置中授权。", "zht": "未取得動作感測器權限，請用手指移動星空。可在瀏覽器設定中授權。", "bg": "Без разрешение за сензорите за движение небето се движи с пръст. Може да го дадете в настройките на браузъра.", "pl": "Bez zgody na czujniki ruchu niebo przesuwa się palcem. Zgodę można dać w ustawieniach przeglądarki.", "ro": "Fără permisiune pentru senzorii de mișcare, cerul se mișcă cu degetul. O puteți acorda din setările browserului."},
     "cieloSensoresPermisoApp": {"es": "Sin permiso para los sensores de movimiento, el cielo se mueve con el dedo.", "en": "Without permission for the motion sensors, the sky moves with your finger.", "fr": "Sans autorisation pour les capteurs de mouvement, le ciel se déplace au doigt.", "de": "Ohne Zugriff auf die Bewegungssensoren folgt der Himmel dem Finger.", "it": "Senza il permesso per i sensori di movimento, il cielo si muove col dito.", "nl": "Zonder toestemming voor de bewegingssensoren beweegt de hemel met uw vinger.", "zh": "未获得运动传感器权限，请用手指移动星空。", "zht": "未取得動作感測器權限，請用手指移動星空。", "bg": "Без разрешение за сензорите за движение небето се движи с пръст.", "pl": "Bez zgody na czujniki ruchu niebo przesuwa się palcem.", "ro": "Fără permisiune pentru senzorii de mișcare, cerul se mișcă cu degetul."},
     "cieloCalibraBrujula": {"es": "La brújula del móvil no está segura de dónde está el norte: haga un ocho en el aire con el móvil, o arrastre el cielo hasta que cuadre.", "en": "The phone’s compass isn’t sure where north is: wave the phone in a figure of eight, or drag the sky until it lines up.", "fr": "La boussole du téléphone n’est pas sûre du nord : dessinez un huit en l’air avec le téléphone, ou glissez le ciel jusqu’à ce qu’il coïncide.", "de": "Der Kompass des Handys ist sich beim Norden nicht sicher: Zeichnen Sie mit dem Handy eine Acht in die Luft, oder ziehen Sie den Himmel zurecht.", "it": "La bussola del telefono non è sicura di dove sia il nord: disegni un otto in aria col telefono, o trascini il cielo finché combacia.", "nl": "Het kompas van de telefoon weet niet zeker waar het noorden is: maak een acht in de lucht met de telefoon, of sleep de hemel tot hij klopt.", "zh": "手机指南针不确定北方在哪：拿着手机在空中画个 8 字，或拖动星空直到对准。", "zht": "手機指南針不確定北方在哪：拿著手機在空中畫個 8 字，或拖曳星空直到對準。", "bg": "Компасът на телефона не е сигурен къде е север: начертайте осмица във въздуха с телефона или плъзнете небето, докато съвпадне.", "pl": "Kompas telefonu nie jest pewien, gdzie jest północ: wystarczy zakreślić telefonem ósemkę w powietrzu albo przeciągnąć niebo, aż się zgra.", "ro": "Busola telefonului nu știe sigur unde este nordul: descrieți un opt în aer cu telefonul sau trageți cerul până când se potrivește."},
-"cieloNorteBaje": {"es": "Para encontrar el norte, baje un momento el móvil con la pantalla hacia arriba y vuelva a levantarlo.", "en": "To find north, lower the phone for a moment with the screen facing up, then raise it again.", "fr": "Pour trouver le nord, baissez un instant le téléphone, écran vers le haut, puis relevez-le.", "de": "Um Norden zu finden, senken Sie das Handy kurz mit dem Display nach oben und heben Sie es dann wieder an.", "it": "Per trovare il nord, abbassi un momento il telefono con lo schermo verso l’alto e poi lo rialzi.", "nl": "Laat de telefoon even zakken met het scherm naar boven en til hem dan weer op: zo vindt hij het noorden.", "zh": "要找到北方，请先把手机放低片刻，屏幕朝上，然后再举起来。", "zht": "要找到北方，請先把手機放低片刻，螢幕朝上，然後再舉起來。", "bg": "За да се намери север, свалете за момент телефона с екрана нагоре и пак го вдигнете.", "pl": "Aby znaleźć północ, wystarczy na chwilę opuścić telefon ekranem do góry i znów go unieść.", "ro": "Pentru a găsi nordul, coborâți telefonul o clipă cu ecranul în sus, apoi ridicați-l din nou."},
+    "cieloNorteBaje": {"es": "Para encontrar el norte, baje un momento el móvil con la pantalla hacia arriba y vuelva a levantarlo.", "en": "To find north, lower the phone for a moment with the screen facing up, then raise it again.", "fr": "Pour trouver le nord, baissez un instant le téléphone, écran vers le haut, puis relevez-le.", "de": "Um Norden zu finden, senken Sie das Handy kurz mit dem Display nach oben und heben Sie es dann wieder an.", "it": "Per trovare il nord, abbassi un momento il telefono con lo schermo verso l’alto e poi lo rialzi.", "nl": "Laat de telefoon even zakken met het scherm naar boven en til hem dan weer op: zo vindt hij het noorden.", "zh": "要找到北方，请先把手机放低片刻，屏幕朝上，然后再举起来。", "zht": "要找到北方，請先把手機放低片刻，螢幕朝上，然後再舉起來。", "bg": "За да се намери север, свалете за момент телефона с екрана нагоре и пак го вдигнете.", "pl": "Aby znaleźć północ, wystarczy na chwilę opuścić telefon ekranem do góry i znów go unieść.", "ro": "Pentru a găsi nordul, coborâți telefonul o clipă cu ecranul în sus, apoi ridicați-l din nou."},
     "cieloNorteSuelto": {"es": "Este móvil no tiene brújula: el cielo sigue sus movimientos, pero no sabe dónde está el norte. Arrastre el cielo hasta que cuadre con lo que ve, o toque 🎯 y hágalo con un astro.", "en": "This phone has no compass: the sky follows its movements but does not know where north is. Drag the sky until it matches what you see, or tap 🎯 and use an object in the sky.", "fr": "Ce téléphone n’a pas de boussole : le ciel suit ses mouvements, mais ne sait pas où est le nord. Faites glisser le ciel jusqu’à ce qu’il corresponde à ce que vous voyez, ou touchez 🎯 et servez-vous d’un astre.", "de": "Dieses Handy hat keinen Kompass: Der Himmel folgt seinen Bewegungen, weiß aber nicht, wo Norden ist. Ziehen Sie den Himmel, bis er zu dem passt, was Sie sehen, oder tippen Sie auf 🎯 und nehmen Sie ein Gestirn zu Hilfe.", "it": "Questo telefono non ha la bussola: il cielo segue i suoi movimenti, ma non sa dov’è il nord. Trascini il cielo finché coincide con ciò che vede, oppure tocchi 🎯 e si serva di un astro.", "nl": "Deze telefoon heeft geen kompas: de hemel volgt zijn bewegingen, maar weet niet waar het noorden is. Sleep de hemel tot hij klopt met wat u ziet, of tik op 🎯 en gebruik een hemellichaam.", "zh": "这部手机没有指南针：星空会随手机转动，但不知道北方在哪。请拖动星空，直到与您看到的一致，或点🎯用一个天体来对准。", "zht": "這支手機沒有指南針：星空會隨手機轉動，但不知道北方在哪。請拖曳星空，直到與您看到的一致，或點🎯用一個天體來對準。", "bg": "Този телефон няма компас: небето следва движенията му, но не знае къде е север. Плъзнете небето, докато съвпадне с това, което виждате, или докоснете 🎯 и го направете с небесно тяло.", "pl": "Ten telefon nie ma kompasu: niebo podąża za jego ruchami, ale nie wie, gdzie jest północ. Wystarczy przeciągnąć niebo, aż będzie zgodne z tym, co widać, albo dotknąć 🎯 i użyć ciała niebieskiego.", "ro": "Acest telefon nu are busolă: cerul îi urmează mișcările, dar nu știe unde este nordul. Glisați cerul până când se potrivește cu ce vedeți sau atingeți 🎯 și folosiți un astru."},
     "cieloAjusteQuitar": {"es": "Quitar el ajuste a mano", "en": "Remove the manual adjustment", "fr": "Retirer le réglage manuel", "de": "Manuelle Anpassung entfernen", "it": "Togliere la regolazione manuale", "nl": "Handmatige aanpassing weghalen", "zh": "取消手动调整", "zht": "取消手動調整", "bg": "Премахни ръчната настройка", "pl": "Usuń ręczną korektę", "ro": "Eliminați ajustarea manuală"},
     "cieloCamara": {"es": "Cámara", "en": "Camera", "fr": "Caméra", "de": "Kamera", "it": "Fotocamera", "nl": "Camera", "zh": "相机", "zht": "相機", "bg": "Камера", "pl": "Kamera", "ro": "Camera"},
+    "cieloModos": {"es": "Modos", "en": "Modes", "fr": "Modes", "de": "Modi", "it": "Modalità", "nl": "Modi", "zh": "模式", "zht": "模式", "bg": "Режими", "pl": "Tryby", "ro": "Moduri"},
     "cieloCamaraAyuda": {"es": "Las estrellas se pintan sobre la imagen. Si no caen encima de las de verdad, pellizque hasta que encajen: se recuerda en este móvil. Nada de la cámara se guarda ni sale del móvil.", "en": "The stars are drawn over the picture. If they don’t land on the real ones, pinch until they fit: this phone remembers it. Nothing from the camera is stored or leaves the phone.", "fr": "Les étoiles sont dessinées sur l’image. Si elles ne tombent pas sur les vraies, pincez jusqu’à ce qu’elles coïncident : ce téléphone s’en souvient. Rien de la caméra n’est enregistré ni ne quitte le téléphone.", "de": "Die Sterne werden über das Bild gezeichnet. Liegen sie nicht auf den echten, ziehen Sie mit zwei Fingern, bis sie passen: Dieses Handy merkt es sich. Nichts von der Kamera wird gespeichert oder verlässt das Handy.", "it": "Le stelle sono disegnate sopra l’immagine. Se non cadono su quelle vere, pizzichi finché combaciano: questo telefono lo ricorda. Nulla della fotocamera viene salvato né esce dal telefono.", "nl": "De sterren worden over het beeld getekend. Vallen ze niet op de echte, knijp dan tot ze passen: deze telefoon onthoudt het. Niets van de camera wordt opgeslagen of verlaat de telefoon.", "zh": "星星会叠加在画面上。如果没有对准真实的星星，用双指缩放直到重合：本机会记住。相机画面不会保存，也不会离开手机。", "zht": "星星會疊加在畫面上。如果沒有對準真實的星星，用雙指縮放直到重合：本機會記住。相機畫面不會儲存，也不會離開手機。", "bg": "Звездите се рисуват върху образа от камерата. Ако не попадат върху истинските, щипнете, докато съвпаднат: този телефон го запомня. Нищо от камерата не се записва и не напуска телефона.", "pl": "Gwiazdy są rysowane na obrazie. Jeśli nie pokrywają się z prawdziwymi, wystarczy uszczypnąć ekran, aż się zgrają: ten telefon to zapamięta. Nic z kamery nie jest zapisywane ani nie opuszcza telefonu.", "ro": "Stelele sunt desenate peste imagine. Dacă nu cad peste cele adevărate, apropiați sau depărtați degetele până se potrivesc: telefonul ține minte. Nimic din ce vede camera nu se salvează și nu iese de pe telefon."},
     "cieloCamaraSinSensores": {"es": "Sin sensores de orientación la cámara no puede seguir al cielo: la imagen sale, pero el cielo se mueve con el dedo.", "en": "Without orientation sensors the camera can’t follow the sky: the picture shows, but the sky moves with your finger.", "fr": "Sans capteurs d’orientation, la caméra ne peut pas suivre le ciel : l’image s’affiche, mais le ciel se déplace au doigt.", "de": "Ohne Lagesensoren kann die Kamera dem Himmel nicht folgen: Das Bild ist da, aber der Himmel folgt dem Finger.", "it": "Senza sensori di orientamento la fotocamera non può seguire il cielo: l’immagine c’è, ma il cielo si muove col dito.", "nl": "Zonder standsensoren kan de camera de hemel niet volgen: het beeld is er, maar de hemel beweegt met uw vinger.", "zh": "没有方向传感器，相机无法跟随星空：画面会显示，但星空要用手指移动。", "zht": "沒有方向感測器，相機無法跟隨星空：畫面會顯示，但星空要用手指移動。", "bg": "Без сензори за ориентация камерата не може да следва небето: образът се вижда, но небето се движи с пръст.", "pl": "Bez czujników położenia kamera nie nadąży za niebem: obraz jest, ale niebo przesuwa się palcem.", "ro": "Fără senzori de orientare, camera nu poate urmări cerul: imaginea apare, dar cerul se mișcă cu degetul."},
     "cieloCamaraPermiso": {"es": "Sin permiso para la cámara. Se puede dar en los ajustes del navegador; el cielo funciona igual sin ella.", "en": "No permission for the camera. You can grant it in the browser settings; the sky works just the same without it.", "fr": "Pas d’autorisation pour la caméra. Vous pouvez l’accorder dans les réglages du navigateur ; le ciel fonctionne aussi bien sans.", "de": "Kein Zugriff auf die Kamera. Die Erlaubnis lässt sich in den Browser-Einstellungen geben; der Himmel geht auch ohne.", "it": "Nessun permesso per la fotocamera. Si può concedere nelle impostazioni del browser; il cielo funziona lo stesso senza.", "nl": "Geen toestemming voor de camera. U kunt die geven in de browserinstellingen; de hemel werkt ook zonder.", "zh": "未获得相机权限。可在浏览器设置中授权；没有相机，星空同样可用。", "zht": "未取得相機權限。可在瀏覽器設定中授權；沒有相機，星空同樣可用。", "bg": "Няма разрешение за камерата. Може да го дадете в настройките на браузъра; небето работи и без нея.", "pl": "Brak zgody na kamerę. Zgodę można dać w ustawieniach przeglądarki; niebo działa tak samo bez niej.", "ro": "Fără permisiune pentru cameră. O puteți acorda din setările browserului; cerul funcționează la fel și fără ea."},
@@ -2321,8 +2331,36 @@
     pintarCuerpo(c);
     var x = volverFoco(foto, c, pestanaElegida);
     c.scrollTop = misma ? arriba : 0;
+    if (IR) { var hasta = IR.hasta; if (misma && Date.now() < hasta && irAApartado(IR.id, false, IR.foco)) IR.hasta = hasta; else soltarIr(); }
+    marcarApartado();
     /* con el teclado, que se siga viendo; si ya no se veia (se habia bajado a leer), no se mueve nada */
     if (x && conTeclado && foto.seVe) x.scrollIntoView({ block: 'nearest' });
+  }
+  /* LO QUE SE LEE, QUIETO (nota 166). Cuando el panel se rehace porque llega algo que nadie ha tocado (las nubes, los
+     satelites, la red, otro idioma), por encima aparece o crece una tarjeta: se guardaba la altura, y lo que se estaba leyendo
+     saltaba 400 px. La referencia es lo primero que se ve (una fila y, por si desaparece, su tarjeta), como hacen los
+     navegadores con lo que ellos mueven, y se deja donde estaba. Lo que toca quien mira sigue pasando por pintar(): su boton no se mueve. */
+  function senaFila(e) { return e.getAttribute('data-ir') || [].map.call(e.querySelectorAll('.cielo-item-nom, .cielo-item-der'), function (x) { return x.textContent; }).join('|'); }
+  function repintar() {
+    var c = document.getElementById('cielo-cuerpo'), A = [], sel = '[data-ir], .cielo-item';
+    if (c && c.scrollTop > 8 && !(IR && Date.now() < IR.hasta)) {
+      var k = c.getBoundingClientRect(), f = c.querySelector('.cielo-fija'), tope = f ? Math.max(k.top, f.getBoundingClientRect().bottom) : k.top, veces = {}, fila = null, tarj = null;
+      [].some.call(c.querySelectorAll(sel), function (e) {
+        var y = e.getBoundingClientRect().top, q = senaFila(e);
+        if (y >= (tope + k.bottom) / 2) return true;
+        veces[q] = (veces[q] || 0) + 1;
+        var a = { q: q, n: veces[q], y: y };
+        if (e.hasAttribute('data-ir')) tarj = a;
+        if (!fila && y >= tope) fila = a;
+      });
+      A = [fila, tarj].filter(Boolean);
+    }
+    pintar();
+    A.some(function (a) {
+      var n = 0, x = [].filter.call(c.querySelectorAll(sel), function (e) { return senaFila(e) === a.q && ++n === a.n; })[0];
+      if (x) c.scrollTop += x.getBoundingClientRect().top - a.y;
+      return !!x;
+    });
   }
   function pintarCuerpo(c) {
     c.textContent = '';
@@ -2409,16 +2447,69 @@
     caja.appendChild(ley);
     return caja;
   }
+  /* ── LOS APARTADOS, A UN TOQUE (nota 166) ─────────────────────────
+     «Esta noche» mide diez pantallas de movil y «Dónde ir», siete: la Estacion
+     Espacial o la Via Lactea estaban, pero habia que saber que estaban y bajar
+     hasta ellas. Una fila de etiquetas, que se queda arriba al bajar y marca
+     por donde se va. Los nombres, los de las propias tarjetas. */
+  function apartado(caja, id, ico, nombre) { caja.setAttribute('data-ir', id); caja.setAttribute('data-ico', ico); caja.setAttribute('data-nombre', nombre); return caja; }
+  function filaApartados(c, antesDe) {
+    var L = [].slice.call(c.querySelectorAll('[data-ir]')); if (L.length < 3) return;
+    var f = el('div', 'cielo-chips cielo-fija cielo-ir'); f.setAttribute('role', 'navigation'); f.setAttribute('aria-label', T('Apartados'));
+    L.forEach(function (x) {
+      var b = el('button', null, x.getAttribute('data-ico') + ' ' + x.getAttribute('data-nombre')); b.type = 'button';
+      b.setAttribute('data-foco', 'ir ' + x.getAttribute('data-ir'));
+      b.addEventListener('click', function () { irAApartado(x.getAttribute('data-ir'), true); });
+      f.appendChild(b);
+    });
+    c.insertBefore(f, antesDe);
+    marcarApartado();
+  }
+  /* lleva la tarjeta justo debajo de la fila; con el teclado, tambien el foco, a su titulo. Si entre medias llega algo y
+     el panel se repinta (los satelites, las nubes), se sigue yendo (IR), hasta que quien mira toca o pasan 4 s */
+  var IR = null;
+  function irAApartado(id, suave, foco) {
+    var c = document.getElementById('cielo-cuerpo'), x = c && c.querySelector('[data-ir="' + id + '"]'), f = c && c.querySelector('.cielo-ir'); if (!x) return false;
+    var y = Math.max(0, c.scrollTop + x.getBoundingClientRect().top - c.getBoundingClientRect().top - (f ? f.offsetHeight : 0) - 6);
+    IR = { id: id, hasta: Date.now() + 4000, foco: foco };
+    if (suave && !conTeclado && !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) {
+      /* de lejos se salta hasta cerca y solo se desliza el final: diez pantallas rodando eran mas de un segundo */
+      var falta = y - c.scrollTop; if (Math.abs(falta) > 600) c.scrollTop = y - (falta > 0 ? 260 : -260);
+      try { c.scrollTo({ top: y, behavior: 'smooth' }); } catch (e) { c.scrollTop = y; }
+    } else c.scrollTop = y;
+    var h = x.querySelector(foco || 'h3'); if (h) { if (!foco) h.tabIndex = -1; enfocar(h); }
+    return true;
+  }
+  function marcarApartado() {
+    var c = document.getElementById('cielo-cuerpo'), f = c && c.querySelector('.cielo-ir'); if (!f) return;
+    var tope = c.getBoundingClientRect().top + f.offsetHeight + 40, L = c.querySelectorAll('[data-ir]'), k = -1, fin = c.scrollTop + c.clientHeight >= c.scrollHeight - 4;
+    for (var i = 0; i < L.length; i++) if (L[i].getBoundingClientRect().top <= tope) k = i;
+    if (fin && c.scrollTop > 0) k = L.length - 1;
+    for (var j = 0; j < f.children.length; j++) {
+      var b = f.children[j], si = j === k; if ((b.getAttribute('aria-current') === 'true') === si) continue;
+      if (si) { b.setAttribute('aria-current', 'true'); f.scrollLeft = Math.max(0, b.offsetLeft - f.offsetLeft - 24); } else b.removeAttribute('aria-current');
+    }
+  }
+  function botonApunta() {
+    var ap = el('button', 'cielo-apunta', '');
+    ap.type = 'button'; ap.setAttribute('data-foco', 'apunta');
+    ap.appendChild(el('span', 'cielo-apunta-ico', '📱'));
+    var apt = el('span', 'cielo-apunta-txt'); apt.appendChild(el('b', null, T('Apunta'))); apt.appendChild(el('span', null, T('ApuntaSub')));
+    ap.appendChild(apt);
+    ap.addEventListener('click', function () { abrirVista({}); });
+    return ap;
+  }
   function pintarNoche(c) {
     var n = noche();
     selectorFecha(c, S.fecha);
+    /* lo que mas se viene a buscar, lo primero: «¿que es esa estrella?». Estaba solo en «Mapa», debajo de la carta */
+    c.appendChild(botonApunta());
     /* sin conexion: que sigue funcionando y que no */
     var sr = chipSinRed(); if (sr) c.appendChild(sr);
     /* los avisos que caen en los dos dias de antes, el indice de la noche y la noche guiada */
-    c.appendChild(tarjetaAvisos({ pronto: true }));
+    var av = tarjetaAvisos({ pronto: true }); c.appendChild(av);
     c.appendChild(tarjetaIndice(n));
-    c.appendChild(tarjetaTeide1());               // plegada (nota 161)
-    c.appendChild(tarjetaGuia(n));
+    c.appendChild(apartado(tarjetaGuia(n), 'guia', '🌠', T('GuiaNoche')));
     /* Sol y oscuridad */
     var t1 = tarjeta(T('Oscuridad'));
     t1.appendChild(lineaNoche(n));
@@ -2432,7 +2523,7 @@
       t1.appendChild(fila(T('SinLunaDe'), n.tramos.map(function (x) { return hora(Astronomy.MakeTime(x[0]).date) + '–' + hora(Astronomy.MakeTime(x[1]).date); }).join(' · ')));
     }
     t1.appendChild(el('div', 'cielo-nota', T('NotaLugar')));
-    c.appendChild(t1);
+    c.appendChild(apartado(t1, 'sol', '🌅', T('Oscuridad')));
     /* Luna */
     var t2 = tarjeta(T('Luna'));
     var lu = el('div', 'cielo-luna');
@@ -2451,11 +2542,11 @@
     lu.appendChild(ld); t2.appendChild(lu);
     var prox = proximasFases();
     if (prox.length) t2.appendChild(el('div', 'cielo-nota', prox.map(function (q) { return T(q.quarter === 0 ? 'ProxNueva' : 'ProxLlena', { f: dia(q.time.date) }); }).join(' · ')));
-    c.appendChild(t2);
+    c.appendChild(apartado(t2, 'luna', '🌙', T('Luna')));
     /* Nubes (solo si hay prevision para esa noche) */
-    var tn = tarjetaNubes(n); if (tn) c.appendChild(tn);
+    var tn = tarjetaNubes(n); if (tn) c.appendChild(apartado(tn, 'nubes', '☁️', T('Nubes')));
     /* las horas para fotos: dorada, azul y la Via Lactea */
-    var tf = tarjetaFotos(n); if (tf) c.appendChild(tf);
+    var tf = tarjetaFotos(n); if (tf) c.appendChild(apartado(tf, 'fotos', '📷', T('ParaFotos')));
     /* Planetas */
     var t3 = tarjeta(T('Planetas'));
     t3.setAttribute('data-guia', 'planetas');     // el tour del panel la señala (modulos/guia.js)
@@ -2481,9 +2572,9 @@
       it.addEventListener('click', alMapa); pulsable(it, alMapa);
       t3.appendChild(it);
     });
-    c.appendChild(t3);
+    c.appendChild(apartado(t3, 'planetas', '🪐', T('Planetas')));
     /* la Estacion Espacial y los satelites brillantes */
-    c.appendChild(tarjetaSatelites(n));
+    c.appendChild(apartado(tarjetaSatelites(n), 'satelites', '🛰️', T('CalSatelites')));
     /* Via Lactea */
     var vl = viaLacteaNoche(n), t4 = tarjeta(T('ViaLactea'));
     if (vl.mejor) t4.appendChild(el('div', 'cielo-item-sub', T('ViaLacteaSi', { a: hora(Astronomy.MakeTime(vl.desde).date), b: hora(Astronomy.MakeTime(vl.hasta).date), dir: hacia(vl.mejor.az), alt: numero(vl.mejor.alt, 0) })));
@@ -2493,7 +2584,7 @@
       t4.appendChild(el('div', 'cielo-item-sub', T('ViaLacteaNo') + (fv ? ' ' + T('ViaLacteaVuelve', { f: diaAnio(instanteLocal(fv, 12, 0)) }) : '')));
     }
     t4.appendChild(el('div', 'cielo-nota', T('ViaLacteaNota')));
-    c.appendChild(t4);
+    c.appendChild(apartado(t4, 'vialactea', '🌌', T('ViaLactea')));
     /* Lo mejor de esta noche, por instrumento */
     var mj = mejoresNoche(n), t5 = tarjeta(T('Mejores'));
     if (mj.molesta) t5.appendChild(el('div', 'cielo-nota', T('LunaApaga')));
@@ -2517,9 +2608,11 @@
         t5.appendChild(it);
       });
     });
-    c.appendChild(t5);
+    c.appendChild(apartado(t5, 'mejores', '⭐', T('Mejores')));
+    /* la historia de Teide 1 (nota 161), despues de lo que se ve esta noche */
+    c.appendChild(apartado(tarjetaTeide1(), 'teide1', '✨', 'Teide 1'));
     /* el sistema solar hoy, visto desde arriba */
-    c.appendChild(tarjetaSistema(n));
+    c.appendChild(apartado(tarjetaSistema(n), 'sistema', '☀️', T('SistemaTitulo')));
     /* Lo proximo del calendario */
     /* hasta que acaba lo que se ve desde aqui, no hasta el maximo: el 31-12-2028
        el maximo es a las 16:52 y la Luna sale a las 18:20 (nota 147) */
@@ -2530,8 +2623,9 @@
       var bt = el('button', 'cielo-boton', T('VerCalendario')); bt.type = 'button';
       bt.addEventListener('click', function () { S.pestana = 'calendario'; pintar(); });
       t6.appendChild(bt);
-      c.appendChild(t6);
+      c.appendChild(apartado(t6, 'proximo', '📅', T('PesCalendario')));
     }
+    filaApartados(c, av);
   }
   /* las dos lunas nueva y llena que vienen: desde el mediodia de la noche que
      se mira o, en la ficha, desde su instante */
@@ -2568,7 +2662,7 @@
         if (!d.length) return;
         S.nubes = d;
         try { localStorage.setItem(NUBES_CACHE, JSON.stringify({ ts: Date.now(), d: d })); } catch (e) {}
-        if (S.abierto && S.pestana === 'noche') pintar();
+        if (S.abierto && S.pestana === 'noche') repintar();
       })
       .catch(function () {
         try { var c = JSON.parse(localStorage.getItem(NUBES_CACHE) || 'null'); if (c) S.nubes = c.d; } catch (e) {}
@@ -2690,15 +2784,17 @@
     var der = el('div', 'cielo-item-der', dia(e.t)); it.appendChild(der);
     return it;
   }
+  /* una fila de etiquetas que se desplaza de lado: al repintar volvia al principio, y la elegida podia quedar fuera */
+  function verElegida(f) { var b = f.querySelector('[aria-pressed="true"]'); if (b && b.offsetLeft + b.offsetWidth > f.offsetLeft + f.clientWidth - 24) f.scrollLeft = b.offsetLeft - f.offsetLeft - 24; }
   function pintarCalendario(c) {
-    var chips = el('div', 'cielo-chips');
+    var chips = el('div', 'cielo-chips cielo-fija');          // se queda arriba al bajar (nota 166): son veinte pantallas
     FILTROS_CAL.forEach(function (f) {
       var b = el('button', null, (f[0] === 'luna' ? '🌙 ' : f[0] === 'satelites' ? '🛰️ ' : '') + T(f[1])); b.type = 'button';
       b.setAttribute('aria-pressed', S.cal === f[0] ? 'true' : 'false');
-      b.addEventListener('click', function () { S.cal = f[0]; pintar(); });
+      b.addEventListener('click', function () { S.cal = f[0]; pintar(); c.scrollTop = 0; });      // otra lista: desde el principio
       chips.appendChild(b);
     });
-    c.appendChild(chips);
+    c.appendChild(chips); verElegida(chips);
     /* los avisos puestos, arriba del todo */
     c.appendChild(tarjetaAvisos({}));
     /* los satelites: los pasos de las siete noches que vienen, calculados
@@ -2733,7 +2829,7 @@
   function pintarPasos(c) {
     if (!S.sat.datos) {
       c.appendChild(el('div', 'cielo-estado', S.sat.fallo ? T('SatSinDatos') : T('Cargando')));
-      if (!S.sat.fallo) cargarSatelites().then(function () { if (S.abierto) pintar(); }, function () { if (S.abierto) pintar(); });
+      if (!S.sat.fallo) cargarSatelites().then(function () { if (S.abierto) repintar(); }, function () { if (S.abierto) repintar(); });
       return;
     }
     var lista = pasosProximos(), epoca = epocaMasNueva();
@@ -2796,7 +2892,7 @@
     var busca = el('input', 'cielo-busca');
     busca.type = 'search'; busca.placeholder = T('Buscar'); busca.value = S.cat.busca;
     busca.setAttribute('aria-label', T('Buscar'));
-    c.appendChild(busca);
+    var fija = el('div', 'cielo-fija'); fija.appendChild(busca); c.appendChild(fija);
     var chips = el('div', 'cielo-chips');
     TIPOS_CAT.forEach(function (f) {
       var b = el('button', null, T(f[1])); b.type = 'button';
@@ -2804,7 +2900,7 @@
       b.addEventListener('click', function () { S.cat.tipo = f[0]; pintar(); });
       chips.appendChild(b);
     });
-    c.appendChild(chips);
+    c.appendChild(chips); verElegida(chips);
     var chips2 = el('div', 'cielo-chips');
     [[0, 'CatCualquiera'], [1, 'Niv1'], [2, 'Niv2'], [3, 'Niv3']].forEach(function (f) {
       var b = el('button', null, T(f[1])); b.type = 'button';
@@ -2816,7 +2912,7 @@
     bn.setAttribute('aria-pressed', S.cat.estaNoche ? 'true' : 'false');
     bn.addEventListener('click', function () { S.cat.estaNoche = !S.cat.estaNoche; pintar(); });
     chips2.appendChild(bn);
-    c.appendChild(chips2);
+    c.appendChild(chips2); verElegida(chips2);
     var cuenta = el('div', 'cielo-cuenta'); c.appendChild(cuenta);
     var lista = el('div'); c.appendChild(lista);
     var n = S.cat.estaNoche ? noche() : null;
@@ -2839,7 +2935,7 @@
       r.slice(0, 250).forEach(function (x) { lista.appendChild(itemCatalogo(x, n)); });
       if (r.length > 250) lista.appendChild(el('div', 'cielo-cuenta', T('CatMas', { n: r.length - 250 })));
     }
-    busca.addEventListener('input', function () { S.cat.busca = busca.value; filtrar(); });
+    busca.addEventListener('input', function () { S.cat.busca = busca.value; filtrar(); c.scrollTop = 0; });       // lo que sale, desde el primero
     filtrar();
     c.appendChild(el('div', 'cielo-nota', T('NotaNiveles')));
     var D = S.datos, vis = function (o) { return !!o.niv; };
@@ -2972,19 +3068,16 @@
     return it;
   }
   function pintarDonde(c) {
-    c.appendChild(tarjetaOffline());
-    var t0 = tarjeta(T('PorQue'));
-    t0.appendChild(el('p', 'cielo-p', T('PorQueTxt')));
-    t0.appendChild(el('p', 'cielo-p', T('BrilloCielo')));
-    t0.appendChild(el('p', 'cielo-p', T('LeyCielo')));
-    t0.appendChild(el('p', 'cielo-p', T('Starlight')));
-    c.appendChild(t0);
+    /* primero, donde ir: hasta la nota 166 habia que pasar antes cuatro parrafos de por que este cielo */
     var t1 = tarjeta(T('Sitios'));
     t1.setAttribute('data-guia', 'sitios');       // el tour del panel la señala (modulos/guia.js)
     SITIOS.forEach(function (s) { t1.appendChild(filaSitio(s)); });
     t1.appendChild(el('div', 'cielo-nota', T('SitiosFuente')));
     t1.appendChild(el('div', 'cielo-nota', T('RutaPaneles')));
-    c.appendChild(t1);
+    c.appendChild(apartado(t1, 'sitios', '📍', T('IrSitios')));
+    /* si falta guardar algo para cuando no haya cobertura, eso va antes que nada; guardado, detras de los sitios */
+    var tOff = apartado(tarjetaOffline(), 'sinred', '📶', T('IrSinRed'));
+    if (S.cacheListo) c.appendChild(tOff); else c.insertBefore(tOff, t1);
     var t2 = tarjeta(T('Consejos'));
     var ul = el('ul', 'cielo-lista-p');
     ['Consejo1', 'ConsejoCamaras', 'Consejo2', 'Consejo3', 'Consejo4', 'Consejo5', 'Consejo6'].forEach(function (k) { ul.appendChild(el('li', null, T(k))); });
@@ -2993,7 +3086,7 @@
     t2.appendChild(enlaces([['EnlaceAemetTeide', URL_AEMET_TEIDE]]));
     t2.appendChild(enlaces([['EnlaceCamaras', urlCamaras()]]));          // y el 2, a las camaras de Izaña (nota 161)
     t2.appendChild(el('div', 'cielo-aviso', T('AvisoSol')));
-    c.appendChild(t2);
+    c.appendChild(apartado(t2, 'consejos', '💡', T('IrConsejos')));
     /* Las normas del Parque Nacional para la noche (22-10-2026, octavo bloque): lo que dice el
        Plan Rector de Uso y Gestion (Decreto 182/2025) del telescopio, las luces, dormir arriba
        y las excursiones; cada frase, de un apartado (las citas, junto a las filas Norma*). */
@@ -3003,7 +3096,7 @@
     tn.appendChild(uln);
     tn.appendChild(el('div', 'cielo-nota', T('NormasFuente')));
     tn.appendChild(enlaces([['EnlacePrug', URL_PRUG]]));
-    c.appendChild(tn);
+    c.appendChild(apartado(tn, 'normas', '📋', T('IrNormas')));
     var t3 = tarjeta(T('Equipo'));
     [['Niv1', 'EquipoOjo'], ['Niv2', 'EquipoPrismaticos'], ['Niv3', 'EquipoTelescopio']].forEach(function (k, i) {
       var it = el('div', 'cielo-item');
@@ -3012,7 +3105,13 @@
       tt.appendChild(el('div', 'cielo-item-sub', T(k[1])));
       it.appendChild(tt); t3.appendChild(it);
     });
-    c.appendChild(t3);
+    c.appendChild(apartado(t3, 'equipo', '🔭', T('IrEquipo')));
+    var t0 = tarjeta(T('PorQue'));
+    t0.appendChild(el('p', 'cielo-p', T('PorQueTxt')));
+    t0.appendChild(el('p', 'cielo-p', T('BrilloCielo')));
+    t0.appendChild(el('p', 'cielo-p', T('LeyCielo')));
+    t0.appendChild(el('p', 'cielo-p', T('Starlight')));
+    c.appendChild(apartado(t0, 'porque', '🏔️', T('IrPorQue')));
     var t4 = tarjeta(T('Oficiales'));
     t4.appendChild(enlaces([
       ['EnlaceAtlas', 'https://astronomia.ign.es/oan/atlas-celeste'],
@@ -3026,7 +3125,7 @@
       ['EnlaceStarlight', 'https://fundacionstarlight.org/docs/files/255_255-1-listado-certificaciones-dtrs-actualizado.pdf'],
       ['EnlaceImo', 'https://www.imo.net/']
     ]));
-    c.appendChild(t4);
+    c.appendChild(apartado(t4, 'fuentes', '🔗', T('IrFuentes')));
     var t5 = tarjeta(T('Creditos'));
     t5.appendChild(el('p', 'cielo-p', T('CreditosTxt')));
     /* HYG: el repositorio de GitHub esta archivado (14-02-2025); el proyecto sigue en Codeberg */
@@ -3038,7 +3137,24 @@
       ['CreditoStellarium', 'https://github.com/Stellarium/stellarium']
     ]));
     c.appendChild(t5);
+    filaApartados(c, c.firstChild);
   }
+  /* Desde el buscador de la app (index.html, BUSCAR-CIELO): «luna», «saturno», «perseidas»… a su sitio (nota 166) */
+  function irDesdeFuera(destino, que) {
+    vozParar();
+    soltarIr();
+    S._ultimaPestana = null;             // y se pinta desde arriba, este donde este
+    if (destino === 'donde') { S.pestana = 'donde'; pintar(); return; }
+    if (destino === 'eclipse' || destino === 'lluvia') { S.cal = destino; S.pestana = 'calendario'; pintar(); return; }
+    if (destino === 'catalogo') {
+      S.cat.tipo = que ? 'todo' : 'constelaciones'; S.cat.nivel = 0; S.cat.estaNoche = false; S.cat.busca = que || ''; S.pestana = 'catalogo'; pintar();
+      if (que && !document.querySelector('#cielo-cuerpo .cielo-item')) { S.cat.busca = ''; pintar(); }
+      return;
+    }
+    S.fecha = nocheDeHoy(); S.fechaElegida = false; S.pestana = 'noche'; pintar();
+    irAApartado(destino, false);
+  }
+  function soltarIr() { IR = null; }
 
   /* ── LA CARTA DEL CIELO ────────────────────────────────────────────
      Un cielo pintado como se ve desde Izaña en el instante elegido: el color
@@ -3668,6 +3784,7 @@
        sombra a las 21:03:16 y el aviso siguio pidiendo seguir la flecha, sin
        decir que ya no se podia ver; la ficha si lo decia.) */
     if (V.objetivo.sat) { var st = satPorClave(V.objetivo.sat), sx = st && satSirve(st, I.t.date.getTime()) ? dondeSat(st, I.t.date) : null; V.objetivo.sombra = !!(sx && sx.alt > 0 && !sx.sol); }
+    V.objetivo.bajo = e[2] < 0;
     if (V.sinNorte) { V.objetivo.cerca = false; return; }       // sin norte no se sabe hacia donde cae: ni flecha ni anillo (nota 166)
     var B = V.B || baseVista(V), q = [0, 0, 0];
     var X = pto(e, B.r), Y = pto(e, B.u), Z = pto(e, B.f);
@@ -3775,13 +3892,7 @@
     M.canvas = cv;
     var V = vistaMapa(); V.cv = cv;
     /* «Apunta al cielo»: lo que pidio Jerome, la estrella de la terraza */
-    var ap = el('button', 'cielo-apunta', '');
-    ap.type = 'button';
-    ap.appendChild(el('span', 'cielo-apunta-ico', '📱'));
-    var apt = el('span', 'cielo-apunta-txt'); apt.appendChild(el('b', null, T('Apunta'))); apt.appendChild(el('span', null, T('ApuntaSub')));
-    ap.appendChild(apt);
-    ap.addEventListener('click', function () { abrirVista({}); });
-    c.appendChild(ap);
+    c.appendChild(botonApunta());
     /* la hora */
     var c1 = el('div', 'cielo-mapa-ctl');
     var rg = el('input'); rg.type = 'range'; rg.min = -360; rg.max = 720; rg.step = 5; rg.value = M.desfase;
@@ -4219,18 +4330,14 @@
     var bx = botonMapa('✕', null, function () { cerrarVista(); }, cerrarTxt(), 'cv-btn');
     var tit = el('div', 'cv-titulo'), rot = el('b', 'cv-rumbo');
     tit.appendChild(el('span', 'cv-tit-n', T('Apunta'))); rot.setAttribute('aria-hidden', 'true'); tit.appendChild(rot);
-    var bcam = botonMapa('📷', false, function () { camara(!VI.V.camara); }, T('Camara'), 'cv-btn');
-    var bbus = botonMapa('🔍', null, function () { buscar(true); }, T('BuscarCielo'), 'cv-btn');
-    var bcap = botonMapa('📸', null, function () { capturarVista(); }, T('Capturar'), 'cv-btn');
-    var broj = botonMapa('●', S.rojo, function () { rojo(!S.rojo); broj.setAttribute('aria-pressed', S.rojo ? 'true' : 'false'); }, T('Rojo'), 'cv-btn cv-btn-rojo');
-    [bx, tit, bcam, bbus, bcap, broj].forEach(function (x) { arriba.appendChild(x); });
+    [bx, tit].forEach(function (x) { arriba.appendChild(x); });
     d.appendChild(arriba);
     var obj = el('div', 'cv-objetivo'); obj.hidden = true; d.appendChild(obj);
     /* la comprobacion de la brujula: «pon la Luna en el circulo y toca Ya» */
     var comp = el('div', 'cv-comprobar'); comp.hidden = true; d.appendChild(comp);
     /* lo que se miraba, si era de otro momento: debajo del objetivo (pintarPlan) */
     var plan = el('div', 'cv-comprobar cv-plan'); plan.hidden = true; plan.setAttribute('role', 'status');
-    plan.style.top = 'calc(100px + var(--tg-arriba))'; plan.style.zIndex = 'auto'; d.appendChild(plan);
+    plan.style.top = 'calc(66px + var(--cv-obj, 34px) + var(--tg-arriba))'; plan.style.zIndex = 'auto'; d.appendChild(plan);
     var aviso = el('div', 'cv-aviso'); aviso.setAttribute('aria-live', 'polite'); d.appendChild(aviso);
     /* la guia de 20 segundos, la primera vez */
     var guia = el('div', 'cv-guia'); guia.hidden = true; guia.setAttribute('role', 'dialog'); guia.setAttribute('aria-label', T('GuiaTitulo')); d.appendChild(guia);
@@ -4238,16 +4345,30 @@
     var nombre = el('button', 'cv-nombre'); nombre.type = 'button';
     nombre.addEventListener('click', function () { if (VI.centro) abrirHoja(VI.centro); });
     d.appendChild(nombre);
-    var abajo = el('div', 'cv-abajo');
-    var bhora = botonMapa('', null, function () { VI.tiempo.hidden = !VI.tiempo.hidden; }, T('MapaHora'), 'cv-chip');
-    var bmodo = botonMapa('', null, function () { modoSensores(!VI.V.sensores); }, T('Sensores'), 'cv-chip');
-    var bcomp = botonMapa('', null, function () { comprobarBrujula(); }, T('Comprobar'), 'cv-chip');
+    /* LOS MODOS, ABAJO Y CON SU NOMBRE (nota 166). Eran cuatro redondos arriba sin una palabra: 📷 y 📸, que a oscuras
+       son iguales, 🔍 y un punto rojo. Ahora, una barra como la de la app, a mano del pulgar; encima, el chip de los
+       sensores y el de comprobar la brujula; y encima, la hora cuando se abre. Todo en la misma columna: antes la hora
+       iba a 58 px del borde, y con la luz roja puesta (dos filas) caia encima de los chips. */
+    var abajo = el('div', 'cv-abajo'), estado = el('div', 'cv-estado'), modos = el('div', 'cv-modos');
+    modos.setAttribute('role', 'group'); modos.setAttribute('aria-label', T('Modos'));
+    function modo(id, ico, txt, pulsado, f, ayuda) {
+      var b = botonMapa('', pulsado, f, txt, 'cv-modo'), i = el('span', 'cv-modo-ico', ico); b.setAttribute('data-modo', id); b.title = ayuda || txt;
+      i.setAttribute('aria-hidden', 'true'); b.appendChild(i); b.appendChild(el('span', 'cv-modo-txt', txt)); return b;
+    }
+    var bbus = modo('buscar', '🔍', tx('tBuscar'), null, function () { buscar(true); }, T('BuscarCielo'));
+    var bcam = modo('camara', '📷', T('Camara'), false, function () { camara(!VI.V.camara); });
+    var bhora = modo('hora', '🕒', T('MapaHora'), null, function () { VI.tiempo.hidden = !VI.tiempo.hidden; bhora.setAttribute('aria-expanded', VI.tiempo.hidden ? 'false' : 'true'); });
+    bhora.setAttribute('aria-expanded', 'false');
+    var broj = modo('rojo', '●', T('Rojo'), S.rojo, function () { rojo(!S.rojo); broj.setAttribute('aria-pressed', S.rojo ? 'true' : 'false'); }, T('RojoAyuda'));
+    var bcap = modo('capturar', '📸', T('Compartir'), null, function () { capturarVista(); }, T('Capturar'));
+    [bbus, bcam, bhora, broj, bcap].forEach(function (x) { modos.appendChild(x); });
+    var bmodo = botonMapa('', null, function () { modoSensores(!VI.V.sensores); }, T('Sensores'), 'cv-chip'); bmodo.setAttribute('data-modo', 'sensores');
+    var bcomp = botonMapa('', null, function () { comprobarBrujula(); }, T('Comprobar'), 'cv-chip'); bcomp.setAttribute('data-modo', 'comprobar');
     bcomp.hidden = true;
     var baj = botonMapa('', null, function () { ponerGiro(0); BRUJULA.soltar(SEN); VI.cal = 1; guardar('tgo_cielo_cal', 1); VI.comprobada = null; conFoco(baj, pintarChips, function () { return bmodo; }); }, T('AjusteQuitar'), 'cv-chip');
-    baj.hidden = true;
+    baj.hidden = true; baj.setAttribute('data-modo', 'ajuste');
     var bri = controlBrillo('cv-brillo'); bri.hidden = !S.rojo;
-    [bhora, bmodo, bcomp, baj, bri].forEach(function (x) { abajo.appendChild(x); });
-    d.appendChild(abajo);
+    [bmodo, bcomp, baj, bri].forEach(function (x) { estado.appendChild(x); });
     /* la hora: «ahora» por defecto, que es el cielo que se tiene delante */
     var tiempo = el('div', 'cv-tiempo'); tiempo.hidden = true;
     var rg = el('input'); rg.type = 'range'; rg.min = -720; rg.max = 720; rg.step = 5; rg.value = 0; rg.setAttribute('aria-label', T('MapaHora'));
@@ -4255,12 +4376,20 @@
     var bplay = botonMapa('▶', false, function () { VI.corre = !VI.corre; pintarChips(); }, T('MapaCorre'), 'cv-chip');
     var bya = botonMapa(T('Ahora'), null, function () { VI.desfase = 0; VI.corre = false; rg.value = 0; pintarChips(); }, null, 'cv-chip');
     tiempo.appendChild(bplay); tiempo.appendChild(rg); tiempo.appendChild(bya);
-    d.appendChild(tiempo);
+    [tiempo, estado, modos].forEach(function (x) { abajo.appendChild(x); });
+    d.appendChild(abajo);
     var hoja = el('div', 'cv-hoja'); hoja.hidden = true; d.appendChild(hoja);
     var bus = el('div', 'cv-busqueda'); bus.hidden = true; d.appendChild(bus);
     document.body.appendChild(d);
+    /* lo que miden de verdad la barra de abajo (una o dos filas, la hora abierta, el idioma) y lo que se busca, arriba (una
+       o dos lineas): los avisos van encima de la una y debajo de lo otro */
+    var medir = function () { d.style.setProperty('--cv-pie', abajo.offsetHeight + 'px'); if (!obj.hidden) d.style.setProperty('--cv-obj', obj.offsetHeight + 'px'); };
+    medir(); if (typeof ResizeObserver === 'function') { var ro = new ResizeObserver(medir); ro.observe(abajo); ro.observe(obj); }
     var V = nuevaVista(cv);
     V.az = S.mapa.az; V.alt = 35; V.fov = 70; V.suelo = 0.8; V.nombres = true; V.lineas = true; V.profundo = true;
+    /* hasta el primer dato de los sensores (o hasta saber que no hay) se pinta mirando a lo que se busca: decia «¡Ahí está!», y el
+       movil vibraba, nada mas abrir y apuntara a donde apuntara (nota 166) */
+    V.aunNo = true;
     V.quieto = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
     VI = { d: d, V: V, video: video, cv: cv, tit: tit, rot: rot, bcam: bcam, bbus: bbus, nombre: nombre, aviso: aviso, obj: obj, plan: plan, bhora: bhora, bmodo: bmodo, baj: baj, vuelta: vuelta,
            bcomp: bcomp, comp: comp, guia: guia, comprobando: null, comprobada: null, guiaAbierta: false, ayudaDada: false,
@@ -4480,6 +4609,7 @@
     V.focal = V.camara ? focalCamara(V) : null;
     if (V.camara && !V.focal) V.fov = 60;
     V.sinNorte = V.sensores && BRUJULA.estado(SEN) !== 'lista';
+    V.aunNo = !V.sensores && !VI.sinSensor && !VI.estrenada;
     pintarCielo(V, fecha, V.quieto ? 0 : ahora);
     centro(V);
     if (VI.tChips === undefined || ahora - VI.tChips > 330) { VI.tChips = ahora; vigilarNorte(); pintarChips(true); }     // por tiempo: con la camara van la mitad de cuadros
@@ -4521,8 +4651,10 @@
     /* lo que se busca: ¿ya esta en el circulo? */
     if (V.objetivo) {
       var o = V.objetivo;
-      if (!!o.sombra !== VI.sombraObjetivo) { VI.sombraObjetivo = !!o.sombra; pintarObjetivo(!!o.cerca); }
-      else if (o.cerca && !VI.vibro) { VI.vibro = true; try { navigator.vibrate && navigator.vibrate(40); } catch (x) {} pintarObjetivo(true); if (o.planeta === 'Sun') solSinMirar(9000); }
+      /* en la sombra de la Tierra o bajo el horizonte no se ve: se dice, y no se celebra (nota 166) */
+      var noSeVe = o.sombra ? 'sombra' : o.bajo ? 'bajo' : V.sinNorte || V.aunNo ? 'norte' : '';
+      if (noSeVe !== VI.objetivoNoSeVe) { VI.objetivoNoSeVe = noSeVe; pintarObjetivo(!!o.cerca); }
+      else if (o.cerca && !VI.vibro && noSeVe !== 'norte') { VI.vibro = true; try { if (!noSeVe && navigator.vibrate) navigator.vibrate(40); } catch (x) {} pintarObjetivo(true); if (o.planeta === 'Sun') solSinMirar(9000); }
       else if (!o.cerca && VI.vibro) { VI.vibro = false; pintarObjetivo(false); }
       else if (!o.cerca && Math.round(o.grados || 0) !== VI.gradosObjetivo) { VI.gradosObjetivo = Math.round(o.grados || 0); pintarObjetivo(false); }
     }
@@ -4547,8 +4679,10 @@
   function pintarChips(soloHora) {
     if (!VI) return;
     var f = new Date(Date.now() + VI.desfase * 60000);
-    VI.bhora.textContent = '🕒 ' + hora(f) + (Math.abs(VI.desfase) >= 5 ? ' · ' + (VI.desfase > 0 ? '+' : '−') + duracion(Math.abs(VI.desfase)) : '');
-    VI.bhora.classList.toggle('cv-chip-aviso', Math.abs(VI.desfase) >= 5);
+    /* la hora y, debajo, cuanto se ha movido de la de ahora */
+    var otra = Math.abs(VI.desfase) >= 5, txtHora = hora(f) + (otra ? '\n' + (VI.desfase > 0 ? '+' : '−') + duracion(Math.abs(VI.desfase)) : ''), lh = VI.bhora.lastChild;
+    if (lh.textContent !== txtHora) { lh.textContent = txtHora; VI.bhora.setAttribute('aria-label', T('MapaHora') + ': ' + txtHora.replace('\n', ' · ')); }
+    VI.bhora.classList.toggle('cv-modo-aviso', otra);
     /* el chip de los sensores lleva la precision que da iOS (grados de
        error de la brujula) y una marca si se comprobo con un astro */
     var prec = VI.V.sensores && typeof SEN.prec === 'number' && SEN.prec >= 0 ? Math.round(SEN.prec) : null;
@@ -4636,7 +4770,7 @@
     if (!VI) return;
     if (VI.comprobando) { VI.comprobando = null; pintarComprobar(); pintarChips(); }
     quitarPlan();
-    VI.V.objetivo = sel; VI.vibro = false; VI.gradosObjetivo = null; VI.sombraObjetivo = undefined;
+    VI.V.objetivo = sel; VI.vibro = false; VI.gradosObjetivo = null; VI.objetivoNoSeVe = undefined;
     cerrarHoja();
     var I = instante(new Date(Date.now() + VI.desfase * 60000)), e = vectorSel(sel, I);
     if (e && !VI.V.sensores) { var h = altAzDe(e); VI.V.az = h.az; VI.V.alt = limitar(h.alt, -30, 85); }
@@ -4664,8 +4798,10 @@
       o.appendChild(VI.objetivoTxt);
       o.appendChild(botonMapa('✕', null, function () { conFoco(o, function () { VI.V.objetivo = null; quitarPlan(); pintarObjetivo(false); }, function () { return VI.bbus; }); }, cerrarTxt(), 'cv-btn cv-btn-mini'));
     }
-    VI.objetivoTxt.textContent = ' · ' + (s.sombra ? T('SatEnSombra') : cerca ? T('AhiEsta') : T('AGrados', { g: numero(s.grados || 0, 0) }));
-    o.classList.toggle('cerca', !!cerca);
+    /* sin norte no se sabe cuanto falta ni si ya esta: solo el nombre, y el aviso dice que hacer */
+    var falta = s.sombra ? T('SatEnSombra') : s.bajo ? T('BajoHorizonte') : VI.V.sinNorte || VI.V.aunNo ? '' : cerca ? T('AhiEsta') : T('AGrados', { g: numero(s.grados || 0, 0) });
+    VI.objetivoTxt.textContent = falta && ' · ' + falta;
+    o.classList.toggle('cerca', !!cerca && !s.bajo && !s.sombra && !VI.V.aunNo);
     o.hidden = false;
   }
 
@@ -5485,7 +5621,9 @@
       if (tieneAviso(e)) { quitarAviso(idEvento(e)); var s = caja.querySelector('.cielo-nota-aviso'); if (s) s.remove(); }
       else { ponerAviso(e); notaBajo(b2, T('AvisoPuesto')); }
       pintarB2();
-      var c = S.avisosCaja; if (c) pintarMisAvisos(c, S.avisosOpc);
+      var c = S.avisosCaja, cu = document.getElementById('cielo-cuerpo'), y = b2.getBoundingClientRect().top;
+      if (c) pintarMisAvisos(c, S.avisosOpc);
+      if (cu && cu.contains(b2)) cu.scrollTop += b2.getBoundingClientRect().top - y;      // lo que se ha tocado, bajo el dedo (nota 166)
       if (conTeclado) b2.scrollIntoView({ block: 'nearest' });      // la tarjeta de arriba ha crecido (nota 147)
     });
     pintarB2();
@@ -5651,8 +5789,8 @@
        Hubble de Jerome, la brujula iba 43 grados torcida: la flecha le habria
        alejado de la Luna de verdad). Se ven sin ayuda. Con un planeta o una
        estrella, si: ayuda a saber cual es. */
-    VI.V.objetivo = inconfundible(ref) ? null : ref; VI.vibro = false; VI.gradosObjetivo = null; VI.sombraObjetivo = undefined;
-    quitarPlan(); cerrarHoja();
+    VI.V.objetivo = inconfundible(ref) ? null : ref; VI.vibro = false; VI.gradosObjetivo = null; VI.objetivoNoSeVe = undefined;
+    quitarPlan(); cerrarHoja(); avisar('');                     // lo que hay que hacer lo dice la caja: el aviso de antes, fuera
     conFoco(VI.bcomp, function () { pintarComprobar(); pintarChips(); }, function () { return VI.comp.querySelector('button'); });
   }
   /* al acabar, con «Ya» o con la ✕: el foco, al chip «Comprobar la brujula» */
@@ -5877,7 +6015,7 @@
     var t = tarjeta('🛰️ ' + T('SatTitulo'));
     if (!S.sat.datos) {
       if (S.sat.fallo) { t.appendChild(el('div', 'cielo-item-sub', T('SatSinDatos'))); }
-      else { t.appendChild(el('div', 'cielo-item-sub', T('Cargando'))); cargarSatelites().then(function () { if (S.abierto) pintar(); }, function () { if (S.abierto) pintar(); }); }
+      else { t.appendChild(el('div', 'cielo-item-sub', T('Cargando'))); cargarSatelites().then(function () { if (S.abierto) repintar(); }, function () { if (S.abierto) repintar(); }); }
       return t;
     }
     var v = ventanaNoche(n.fecha), vivos = v ? S.sat.datos.sat.filter(function (s) { return satSirve(s, v[0]) && satSirve(s, v[1]); }) : [];
@@ -6677,7 +6815,7 @@
     return t;
   }
   function escucharRed() {
-    ['online', 'offline'].forEach(function (ev) { window.addEventListener(ev, function () { if (S.abierto) pintar(); }); });
+    ['online', 'offline'].forEach(function (ev) { window.addEventListener(ev, function () { if (S.abierto) repintar(); }); });
   }
 
   /* ── LAS CURIOSIDADES Y LA FICHA DEL PLANETA (22-10-2026, quinto bloque) ──
@@ -7075,8 +7213,7 @@
   }
   function irATeide1() {
     S.t1.abierta.noche = true; S.pestana = 'noche'; pintar();
-    var t = document.getElementById('cielo-teide1');
-    if (t) { t.scrollIntoView({ block: 'start' }); enfocar(t.querySelector('.cielo-t1-abre')); }
+    irAApartado('teide1', false, '.cielo-t1-abre');         // debajo de la fila, y aunque luego lleguen los satelites (nota 166)
   }
   function tarjetaTeide1() { var t = tarjeta('✨ ' + T1('T1Tit')); t.id = 'cielo-teide1'; t.appendChild(bloqueTeide1('noche')); return t; }
 
@@ -7171,7 +7308,7 @@
       var t = {};
       Object.keys(j || {}).forEach(function (k) { if (/^cieloCurCon[A-Z][A-Za-z]{2}$/.test(k) && typeof j[k] === 'string') t[k] = j[k]; });
       CUR_CON[l] = t; delete CUR_CON_PIDE[l];
-      if (S.conFalta && S.abierto && l === lang()) { S.conFalta = false; pintar(); }
+      if (S.conFalta && S.abierto && l === lang()) { S.conFalta = false; repintar(); }
       return t;
     }, function () { delete CUR_CON_PIDE[l]; return null; });
     return CUR_CON_PIDE[l];
@@ -7221,14 +7358,15 @@
     if (entra && tit) { tit.tabIndex = -1; enfocar(tit); }
     /* con el motor ya cargado se vuelve a mirar: la primera vez que se abre el panel, nocheDeHoy() aun no sabia
        cuando acaba la noche de ayer y ha usado la regla de las 7 */
-    cargar().then(function () { seguirReloj(); pedirNubes(); pintar(); pistaRoja(); cargarSatelites().then(function () { if (S.abierto) pintar(); }, function () {}); }, function () { pintar(); });
+    cacheListo().then(function (x) { S.cacheListo = x; });      // «Donde ir» pone primero lo que falte por guardar
+    cargar().then(function () { seguirReloj(); pedirNubes(); repintar(); pistaRoja(); cargarSatelites().then(function () { if (S.abierto) repintar(); }, function () {}); }, function () { pintar(); });
     cargarCurCon();
   }
   function cerrar() {
     var p = document.getElementById('cielo-panel');
     var a = document.activeElement, dentro = !!a && ((p && p.contains(a)) || (VI && VI.d.contains(a)));
     if (p) p.style.display = 'none';
-    S.abierto = false;
+    S.abierto = false; soltarIr();
     pararMapa();
     vozParar();
     if (VI) cerrarVista();
@@ -7245,13 +7383,18 @@
     if (r) { r.hidden = false; r.addEventListener('click', function () { rojo(!S.rojo); }); }
     try { S.rojo = localStorage.getItem('tgo_cielo_rojo') === '1'; } catch (e) {}
     montarBrillo(); pintarBrillo(); escucharRed();
+    var cu = document.getElementById('cielo-cuerpo'), pide = 0;
+    if (cu) {
+      cu.addEventListener('scroll', function () { if (!pide) pide = requestAnimationFrame(function () { pide = 0; marcarApartado(); }); }, { passive: true });
+      ['touchstart', 'wheel', 'keydown', 'mousedown'].forEach(function (ev) { cu.addEventListener(ev, soltarIr, { passive: true, capture: true }); });
+    }
     document.addEventListener('visibilitychange', alVolverMapa);
     document.addEventListener('keydown', function (e) { if (e.key !== 'Escape') return; if (VI) cerrarVista(); else if (S.abierto) cerrar(); });
     window.addEventListener('popstate', alAtras);
     try {
       /* Al cambiar de idioma se rehace lo que esta abierto: los textos salen
          del idioma en cada pintado, no se guardan. */
-      TG_IDIOMA.registrar('cielo de Tenerife', function () { vozParar(); if (S.abierto) { cargarCurCon(); pintar(); } });
+      TG_IDIOMA.registrar('cielo de Tenerife', function () { vozParar(); if (S.abierto) { cargarCurCon(); repintar(); } });
     } catch (e) {}
     /* la noche guiada en voz alta: con la pagina oculta (otra app, la pantalla
        bloqueada) el movil deja de leer, asi que se queda en pausa; y las voces
@@ -7269,6 +7412,8 @@
      espera a que el catalogo y el motor esten cargados. */
   window.TG_CIELO = {
     abrir: abrir, cerrar: cerrar, estado: S, cargar: cargar,
+    /* desde el buscador de la app: a su apartado, a su filtro del calendario o a su ficha del catalogo */
+    ir: function (destino, que) { if (!S.abierto) abrir(); return cargar().then(function () { if (S.abierto) irDesdeFuera(destino, que); }); },
     /* las curiosidades de las 88 en un idioma (el de ahora si no se dice) */
     curiosidades: function (l) { return cargarCurCon(l); },
     /* una noche concreta se respeta mientras carga el motor; con el, si es la de hoy (nocheDeHoy), vuelve a seguir al reloj */

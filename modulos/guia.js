@@ -364,6 +364,8 @@
 /* la barra de la luz roja del panel del cielo y, con la luz puesta, el regulador de brillo de su cabecera:
    apartados mientras dura la visita (TOURS.cielo) */
 '#cielo-panel.tgg-de-visita #cielo-pista, #cielo-panel.tgg-de-visita #cielo-brillo { display: none !important; }',
+/* y la fila de los apartados no se queda arriba (nota 166): debajo de lo oscuro no sirve, y en 320×568 el bocadillo se quedaba sin sitio */
+'#cielo-panel.tgg-de-visita .cielo-fija { position: static; }',
 '@keyframes tggPista { from { opacity: 0; transform: translateY(-6px) scale(0.9); } to { opacity: 1; transform: none; } }',
 '.tgg-llama { animation: tggLlama 1.5s ease-in-out infinite; }',
 '@keyframes tggLlama { 0%, 100% { box-shadow: 0 0 0 0 rgba(245,199,107,0.55); } 50% { box-shadow: 0 0 0 7px rgba(245,199,107,0); } }',
@@ -2276,6 +2278,7 @@
   function cieloSubir(sel) {
     var c = $('cielo-cuerpo'), n = nodos(sel)[0];
     if (!c || !n) return;
+    n = (n.closest && n.closest('.cielo-tarjeta')) || n;          // la tarjeta entera, con su titulo (nota 166)
     c.scrollTop += n.getBoundingClientRect().top - c.getBoundingClientRect().top - 6;
   }
   function cieloPaso(p) { return function () { return cieloVer(p); }; }
@@ -2328,7 +2331,7 @@
         { sel: '#cielo-rojo', r: 16, pad: 9, ico: '🔴', k: 'guiaCiRoja', t: 'cieloRojo', ctx: 'rojo', atuendo: 'frontal-rojo', escena: 'rojo', si: function () { var b = $('cielo-rojo'); return !!b && (!cielo() || !b.hidden); }, emo: 'guino' }   /* el boton lo destapa el modulo al llegar: sin el todavia (el menu de visitas), se cuenta */
       ] },
       { nombre: pes('cieloPesDonde'), pasos: [
-        { sel: tarjetaCon('.cielo-offline'), dentro: '#cielo-cuerpo', r: 14, pad: 2, ico: '📶', k: 'guiaCiSubir', t: 'cieloOfflineTitulo', antes: cieloPaso('donde'), coloca: arriba() },
+        { sel: tarjetaCon('.cielo-offline'), dentro: '#cielo-cuerpo', r: 14, pad: 2, ico: '📶', k: 'guiaCiSubir', t: 'cieloOfflineTitulo', antes: cieloPaso('donde'), coloca: arriba('.cielo-offline') },
         { sel: '#cielo-cuerpo [data-guia="sitios"]', dentro: '#cielo-cuerpo', r: 14, pad: 2, ico: '⛰️', k: 'guiaCiDonde', t: 'cieloSitios', antes: cieloPaso('donde'), coloca: arriba('#cielo-cuerpo [data-guia="sitios"]') },
         { sel: null, ico: '🌌', k: 'guiaCiFin', gesto: 'pulgar', fiesta: 'estrellas', sinCap: true, antes: cieloPaso('noche'), coloca: arriba(), emo: 'frio', chiste: true, emoC: 'apuro' }
       ] }

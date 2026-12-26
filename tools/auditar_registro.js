@@ -173,6 +173,7 @@ const MARCAS = {
          'Entdeck', 'Sorg', 'Leg', 'Nenn', 'Renn(?!-)', 'Frag', 'Tu', 'Sag', 'Grüß', 'Füll', 'Streck', 'Verdien', 'Dank',
          'Beginn mit', 'Beginn dort', 'Beginn bei', 'Versuch auch', 'Versuch,',
          /* y los que solo vio el repaso a mano, frase a frase (22 de octubre) */
+         'Ziele auf', 'Ziel auf',                                  // «Ziele auf einen Stern», en «Apunte al cielo» (nota 166)
          'Würfle', 'Fahr', 'Prüf', 'Berechne', 'Versuche es', 'Versuch eine', 'Versuch es', 'Sprich', 'Schreib', 'Park nie',
          /* (16 de noviembre de 2026) el de la cesta vacia, «Stöbere in Touren und Souvenirs.», que no estaba */
          'Stöbere', 'Stöber'),

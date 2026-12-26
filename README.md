@@ -548,6 +548,19 @@ con «añadir a mi calendario» en cada evento), el **catálogo** por
 instrumento, la **carta del cielo** y **dónde ir**. Tiene luz roja para la
 noche, y cualquier noche se elige con 📅.
 
+**Todo, a un toque** (nota 166). «Esta noche» empieza por «Apunte al cielo» y
+por una fila de etiquetas, una por apartado y con su mismo nombre, que se queda
+arriba al bajar, marca por dónde se va y lleva a cada uno; «Dónde ir», igual, y
+con los sitios primero (antes, solo lo que falte por guardar para cuando no haya
+cobertura). Una tarjeta nueva entra en la fila al pasarla por `apartado()`. En el
+calendario y en el catálogo se quedan arriba el filtro y la búsqueda
+(`.cielo-fija`). Y **la lupa de la app** también sabe del cielo: «luna»,
+«perseidas», «estación espacial» o «Sirio», con o sin tildes y en los once
+idiomas, llevan a su apartado, a su filtro o a su ficha (`BUSCA_CIELO`, en
+`index.html`, y `TG_CIELO.ir`). Los nombres de esa tabla son los del panel, letra
+a letra; si aquí cambia uno, allí también. `tools/probar_cielo_encontrar.js` los
+escribe y toca todo como un dedo, a 320 y a 390 píxeles.
+
 **La carta** pinta el cielo como se ve: el color del crepúsculo hacia donde
 se puso el Sol, la Vía Láctea, cada estrella con el color de su temperatura
 (B−V, Ballesteros 2012) y apagándose hacia el horizonte (extinción de las
@@ -566,8 +579,10 @@ pedido al abrirla y guardado 30 días en el móvil.
 **«Apunta al cielo»** es la carta a pantalla completa orientada con los
 sensores del móvil (brújula, giroscopio, acelerómetro; en iOS pide permiso
 en el mismo toque): se levanta el móvil hacia una estrella y el círculo del
-centro dice cuál es. Con 📷 la imagen de la cámara va detrás; con 🔍 se
-busca un astro y una flecha lleva hasta él, y el móvil vibra al centrarlo.
+centro dice cuál es. Los modos van abajo, en una barra a mano del pulgar y cada
+uno con su nombre (nota 166): buscar, cámara, hora, luz roja y compartir. Con la
+cámara, su imagen va detrás; con la búsqueda, una flecha lleva hasta el astro, y
+el móvil vibra al centrarlo (si está bajo el horizonte, lo dice y no vibra).
 La brújula marca el norte magnético: se corrige con la declinación del
 WMM2025 en Izaña (`datos/cielo.json`, `declinacion`, calculada por
 `tools/cielo_wmm.js` y comprobada contra la tabla de prueba de la NOAA).
