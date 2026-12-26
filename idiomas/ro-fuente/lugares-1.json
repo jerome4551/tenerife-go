@@ -118,16 +118,16 @@
   {
    "tabla": "places",
    "clave": "mirador-la-ruleta.desc",
-   "es": "Mirador panorámico dentro del Parque Nacional del Teide, junto a la TF-21. Vistas espectaculares al Teide y a las Cañadas. Acceso fácil en coche. Especialmente mágico al amanecer.",
+   "es": "El mirador más visitado del Parque Nacional del Teide, según el propio Parque. Está en el km 46,5 de la TF-21, junto a los Roques de García, y de él sale su sendero circular. Desde sus plataformas se ven el Teide y Pico Viejo, el Llano de Ucanca y la pared oeste de la caldera. Especialmente mágico al amanecer.",
    "forma": "texto",
-   "ro": "Punct de belvedere panoramic în Parcul Național Teide, lângă drumul TF-21. Priveliști spectaculoase spre Teide și Las Cañadas. Acces ușor cu mașina. Deosebit de magic la răsărit."
+   "ro": "Cel mai vizitat punct de belvedere din Parcul Național Teide, potrivit parcului însuși. Se află la kilometrul 46,5 al drumului TF-21, lângă Roques de García, și de aici pornește traseul lor circular. De pe platformele sale se văd Teide și Pico Viejo, Llano de Ucanca și peretele de vest al calderei. Deosebit de magic la răsărit."
   },
   {
    "tabla": "places",
    "clave": "mirador-la-ruleta.cat",
-   "es": "Mirador · Parque Nacional",
+   "es": "Mirador · Las Cañadas",
    "forma": "texto",
-   "ro": "Punct de belvedere · Parc național"
+   "ro": "Punct de belvedere · Las Cañadas"
   },
   {
    "tabla": "places",
@@ -1378,9 +1378,9 @@
   {
    "tabla": "places",
    "clave": "mirador-teide.desc",
-   "es": "El mirador más impresionante del Parque Nacional, a 2.356 m junto a la estación del Teleférico. Vistas de 360° al cráter, las Cañadas y toda la isla. Punto de partida del cable car y de las rutas a cumbre.",
+   "es": "Mirador del Parque Nacional al pie del Teide, junto a la estación base del Teleférico, a 2.356 m de altitud. Se ven Las Cañadas, la pared de la caldera y, desde abajo, el volcán, con su ladera empinada y sus lavas. Se llega por la carretera del Teleférico, que sale del km 42,8 de la TF-21.",
    "forma": "texto",
-   "ro": "Cel mai impresionant punct de belvedere din parcul național, la 2.356 m, lângă stația telecabinei. Priveliști de 360° spre crater, spre Las Cañadas și spre toată insula. Punct de plecare al telecabinei și al traseelor spre vârf."
+   "ro": "Punct de belvedere din Parcul Național, la poalele vulcanului Teide, lângă stația de jos a telecabinei, la 2.356 m altitudine. Se văd Las Cañadas, peretele calderei și, de jos, vulcanul, cu panta sa abruptă și curgerile sale de lavă. Se ajunge pe drumul telecabinei, care pornește de la kilometrul 42,8 al drumului TF-21."
   },
   {
    "tabla": "places",
@@ -1500,20 +1500,6 @@
    "es": "Caldera · Parque Nacional",
    "forma": "texto",
    "ro": "Calderă · Parc național"
-  },
-  {
-   "tabla": "places",
-   "clave": "mirador-ruleta-canadas.desc",
-   "es": "El mirador más secreto y espectacular de las Cañadas del Teide. Vista directa al Pico Viejo y al flanco suroeste del Teide, los más agrestes y menos fotografiados. Ideal para contemplar la grandeza del volcán sin multitudes. Al atardecer la luz dorada tiñe las lavas de un rojo-naranja mágico. Parking junto a la carretera TF-21.",
-   "forma": "texto",
-   "ro": "Cel mai secret și mai spectaculos punct de belvedere din Las Cañadas del Teide. Priveliște directă spre Pico Viejo și spre flancul de sud-vest al vulcanului Teide, cele mai sălbatice și mai puțin fotografiate. Ideal pentru a admira măreția vulcanului fără mulțimi. La apus, lumina aurie colorează lavele într-un roșu-portocaliu magic. Parcare lângă drumul TF-21."
-  },
-  {
-   "tabla": "places",
-   "clave": "mirador-ruleta-canadas.cat",
-   "es": "Mirador · Las Cañadas",
-   "forma": "texto",
-   "ro": "Punct de belvedere · Las Cañadas"
   },
   {
    "tabla": "places",

@@ -32,8 +32,8 @@
   "cat": "Punkt widokowy · Anaga"
  },
  "mirador-la-ruleta": {
-  "desc": "Panoramiczny punkt widokowy w Parku Narodowym Teide, przy TF-21. Spektakularne widoki na Teide i Las Cañadas. Łatwy dojazd samochodem. Szczególnie magiczny o wschodzie słońca.",
-  "cat": "Punkt widokowy · Park narodowy"
+  "desc": "Najczęściej odwiedzany punkt widokowy Parku Narodowego Teide, jak podaje sam park. Znajduje się na 46,5 km drogi TF-21, obok Roques de García, i stąd rusza prowadząca wokół nich pętla. Z jego platform widać Teide i Pico Viejo, Llano de Ucanca oraz zachodnią ścianę kaldery. Szczególnie magiczny o wschodzie słońca.",
+  "cat": "Punkt widokowy · Las Cañadas"
  },
  "teresitas": {
   "desc": "Wielka plaża Santa Cruz, przy wiosce San Andrés: około 1,3 km złocistego piasku przywiezionego z Sahary, otwarta w 1973 roku. Palmy i spokojna woda za falochronem. Ratowników zapewnia Czerwony Krzyż.",
@@ -390,7 +390,7 @@
   "cat": "Drzewa pomnikowe · Vilaflor · Południe"
  },
  "mirador-teide": {
-  "desc": "Najbardziej imponujący punkt widokowy Parku Narodowego, na 2356 m przy stacji kolejki linowej. Widok 360° na krater, Las Cañadas i całą wyspę. Punkt startowy kolejki i tras na szczyt.",
+  "desc": "Punkt widokowy w Parku Narodowym u stóp Teide, obok dolnej stacji kolejki linowej, na wysokości 2356 m. Widać Las Cañadas, ścianę kaldery i, z dołu, wulkan ze stromym zboczem i potokami lawy. Dojeżdża się drogą do kolejki, która odchodzi od TF-21 na 42,8 km.",
   "cat": "Punkt widokowy · Stacja kolejki"
  },
  "mirador-punta-homem": {

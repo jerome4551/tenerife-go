@@ -305,8 +305,9 @@ console.log('\n=== lugares ===');
    1147 -> 1148 el 26 de diciembre de 2026: el mirador del Tabonal Negro (nota 167), que «Dónde ir», en el panel del
    cielo, recomendaba desde octubre sin ficha: ni botón de mapa, ni en la lupa. El punto, el del mapa del Parque Nacional.
    1148 -> 1151 ese mismo día: las otras tres paradas de la ruta de los paneles del cielo, que «Dónde ir» también nombraba
-   sin ficha: Minas de San José, Los Azulejos y el Museo Etnográfico Juan Évora. Los tres puntos, los del mapa del Parque. */
-debe('lugares', PLACES.length, PLACES.length === 1151);
+   sin ficha: Minas de San José, Los Azulejos y el Museo Etnográfico Juan Évora. Los tres puntos, los del mapa del Parque.
+   1151 -> 1150 ese mismo día: La Ruleta salía dos veces, en el mismo punto: mirador-ruleta-canadas, con mirador-la-ruleta. */
+debe('lugares', PLACES.length, PLACES.length === 1150);
 /* Y el resumen de arriba de AUDITORIA-FINAL.md («# 1 · Qué hay»): decia 787
    con 980 en el mapa (17 de octubre de 2026). Ahora se coteja aqui. */
 {
@@ -317,6 +318,10 @@ debe('lugares', PLACES.length, PLACES.length === 1151);
 }
 ['id','name','emoji','color','lat','lng','desc','category'].forEach(c =>
   debe('sin ' + c, PLACES.filter(p => p[c] === undefined || p[c] === '').length, PLACES.every(p => p[c] !== undefined && p[c] !== '')));
+/* Lo que se llama «Mirador…», en «Miradores». El 26-12-2026 faltaban siete, y entre ellos La Ruleta, el mas visitado del Parque
+   Nacional, el Pico del Inglés y el de Masca: iban solo en «Montañas» o en «Naturaleza» (nota 167). */
+const fueraDeMiradores = PLACES.filter(p => /^mirador\b/i.test(p.name) && p.category !== 'mirador' && !(p.cats || []).includes('mirador')).map(p => p.id);
+debe('miradores que no salen en «Miradores»', fueraDeMiradores.length + (fueraDeMiradores.length ? ': ' + fueraDeMiradores.join(', ') : ''), fueraDeMiradores.length === 0);
 debe('ids que no cumplen [a-z0-9-]', PLACES.filter(p => !/^[a-z0-9-]+$/.test(p.id)).length, true);
 debe('fuera de la caja de Tenerife',
      PLACES.filter(p => p.lat < 27.95 || p.lat > 28.62 || p.lng < -16.98 || p.lng > -16.05).length, true);

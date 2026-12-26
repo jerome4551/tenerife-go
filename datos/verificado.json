@@ -380,6 +380,14 @@
    "fecha": "2026-12-26",
    "fuente": "Mapa del Parque Nacional del Teide (Gobierno de Canarias; capa «Puntos de información»: «Museo Etnográfico Juan Évora», 28.212361, -16.681649; su mirador, «Mirador de Juan Évora», 28.212893, -16.681289, a 69 m). El aparcamiento, en la ruta por los planetas y las estrellas de Turismo de Tenerife («Aparcamiento Museo Juan Évora», 28.2127991, -16.6812104). El horario y los días que cierra: la página «Centros y horarios» del Parque; el cierre del aparcamiento a las 15:45: MITECO (Teide, centros de visitantes) y Turismo de Tenerife, que dan también las 15:45 para el museo; la entrada gratuita: Turismo de Tenerife; el km 53,2 y las vistas: la página de miradores del Parque; el panel: Turismo de Tenerife, ruta autoguiada de los siete paneles. Leídas el 26-12-2026"
   },
+  "mirador-la-ruleta": {
+   "fecha": "2026-12-26",
+   "fuente": "Página de miradores del Parque Nacional del Teide (Gobierno de Canarias), «La Ruleta»: p.k. 46.5 de la TF-21, la pared occidental de la Caldera, el llano de Ucanca, el edificio Teide-Pico Viejo, el sendero PNT 03 y «Es el mirador más visitado del parque». El punto de siempre: a 30 m del que da su mapa de miradores («Mirador de La Ruleta», 28.223104, -16.630996). Se junta aquí la ficha «mirador-ruleta-canadas», que estaba en el mismo punto y decía «el mirador más secreto… sin multitudes». Leída el 26-12-2026"
+  },
+  "mirador-teide": {
+   "fecha": "2026-12-26",
+   "fuente": "Mapa de miradores del Parque Nacional del Teide (Gobierno de Canarias; capa «MIRADORES EN EL PARQUE NACIONAL DEL TEIDE 2025»: «Mirador Base del Teide», 28.254743, -16.62575). Antes estaba a 322 m, más cerca de Majúa 1, y decía «Vistas de 360° al cráter, las Cañadas y toda la isla», que desde la base no se ven. Lo que se ve y el acceso, por la carretera del teleférico, que parte del p.k. 42.8 de la TF-21: su página de miradores, «Base del Teide». La altitud, 2.356 m, es la de la estación base del Teleférico; el relieve de la app (MDT05 del IGN) da ahí 2.351 m. Leídas el 26-12-2026"
+  },
   "mirador-pico-ingles": {
    "fecha": "2026-10-11",
    "fuente": "Turismo de Tenerife, Mirador Pico del Inglés: UTM huso 28 X 376352 Y 3156846. Pasado a WGS84 con pyproj (EPSG:32628 y EPSG:4083 dan lo mismo): 28.5325194, -16.2637869. Aportada por Jerome el 11 de octubre de 2026. Sustituye al pico «Pico del Inglés» de OSM, que esta a 116 m."

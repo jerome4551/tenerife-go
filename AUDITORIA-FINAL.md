@@ -27,7 +27,7 @@ faq/         10 ficheros · 122 respuestas del asistente en cada idioma
 
 | | |
 |---|---|
-| Lugares | **1151**, con descripción y categoría en 11 idiomas (lo coteja `auditar_datos.js`) |
+| Lugares | **1150**, con descripción y categoría en 11 idiomas (lo coteja `auditar_datos.js`) |
 | Líneas | **191** — 189 de guagua de TITSA (la 948, de verano, ya no está en su GTFS) + L1 y L2 del tranvía |
 | Paradas | **6.740** referencias sobre un catálogo de **2.561** marquesinas |
 | Idiomas | es · en · fr · de · it · nl · zh · zht · bg · **pl** — los diez terminados |
@@ -15799,6 +15799,15 @@ lo mismo: Minas de San José, Los Azulejos y el Museo Etnográfico Juan Évora. 
 Minas de San José sí se puede montar un telescopio; Los Azulejos tiene un sendero accesible de punta a punta, y sale también en «Accesible»; y el aparcamiento
 del museo se cierra a las 15:45. Los mismos dos controles las miran.
 
+**Los miradores, contra el mapa del Parque.** Al ponerlas se vieron dos fichas de siempre que no decían lo que es:
+
+- **La Ruleta salía dos veces**, en el mismo punto. La segunda, `mirador-ruleta-canadas`, decía «el mirador más secreto… sin multitudes»; el Parque dice que
+  es el más visitado, y la propia app lo decía ya en la ficha de los Roques de García. Se junta con `mirador-la-ruleta`, que cuenta ahora lo que da el Parque.
+- **El Mirador del Teleférico** estaba a 322 m de su sitio y prometía «vistas de 360° al cráter, las Cañadas y toda la isla», que desde la base no se ven.
+
+Y siete que se llaman «Mirador…» no salían en «Miradores»: La Ruleta, el del Teleférico, el Pico del Inglés, Masca, Las Teresitas, la Cruz del Carmen y el Pino
+Galdo iban solo en «Montañas» o en «Naturaleza». Ahora van en los dos sitios, y `auditar_datos.js` lo mira.
+
 ## Notas 146 y 148: «Su cuerpo», nueve fallos de la web y lo que dejaron por tocar (21 de diciembre)
 
 **De dónde sale.** El 20 de diciembre, a las 10:30 y a las 10:46, Jerome pasó dos avisos de quien probó la web
@@ -18861,10 +18870,10 @@ no la secundaria**.
 | Paradas o lugares fuera de Tenerife | **0** |
 | Parada repetida consecutiva en una línea | **0** |
 | `via` y `viaVuelta` con punto mal formado | **0** de 29.265 |
-| Lugares completos (id, nombre, categoría, coordenada, color, emoji) | **1151** |
-| Ids de lugar que cumplen `[a-z0-9-]` | **1151** |
+| Lugares completos (id, nombre, categoría, coordenada, color, emoji) | **1150** |
+| Ids de lugar que cumplen `[a-z0-9-]` | **1150** |
 | Con calidad de agua, y su año | **46** · 46 |
-| Con alias de búsqueda, que los 3 filtros leen | **107** |
+| Con alias de búsqueda, que los 3 filtros leen | **109** |
 | Con aviso `warn`, y su tipo existe en `WARN_I18N` | **119** · 0 huérfanos |
 | De esos, `warn:"mar"` | **50** |
 | URLs de lugar sin cifrar | **0** de 37 |
@@ -19008,6 +19017,7 @@ Y el 26 de diciembre, de 1147 a 1148 lugares: el mirador del Tabonal Negro (nota
 cielo, recomendaba sin ficha (dos filas más de `places[]` en cada idioma de `idiomas/*.json`: 2.620).
 Y ese mismo día, de 1148 a 1151: las otras tres paradas de la ruta de los paneles del cielo (siete filas más en cada
 idioma: 2.627).
+Y de 1151 a 1150: La Ruleta, que salía dos veces (dos filas menos en cada idioma: 2.625).
 
 Lo que aparece y **viene de TITSA tal cual**: las paradas 5279 «La Romántica» y
 5280 «Geranios» comparten coordenada exacta en `stops.txt`, y 73 paradas no
