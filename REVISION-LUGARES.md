@@ -1,6 +1,6 @@
 # Revisión de los 1147 lugares
 
-**25 de diciembre de 2026.** Generado con `node tools/informe_lugares.js`.
+**26 de diciembre de 2026.** Generado con `node tools/informe_lugares.js`.
 Barre los 1147, no una muestra. Lo que no se puede comprobar desde aquí sale
 contado y listado, no callado.
 
@@ -21,7 +21,7 @@ el «deducida» es el resultado honesto, no una tarea pendiente.
 | `idiomas` | **cerrado** | Diez idiomas. auditar_idioma.js da 0 hallazgos en los diez sobre 1.705 textos de lugar y 544 de interfaz cada uno. 0 etiquetas sin |
 | `asistente` | **cerrado** | 122 respuestas x 10 idiomas = 1220, todas alcanzables desde el buscador; ninguna en un solo idioma (CHAT_KB fuera, 12/10/2026). La |
 | `mapa_sin_conexion` | **cerrado** | 76 controles en verde, 99,77 % de pixeles pintados con el estilo de la app, 12 teselas sin red. |
-| `coordenadas` | abierto | 352 verificadas con su fuente · 795 sin mirar · 20 puestas a ojo · 14 redondas a proposito |
+| `coordenadas` | abierto | 353 verificadas con su fuente · 794 sin mirar · 20 puestas a ojo · 14 redondas a proposito |
 | `municipio_de_cada_ficha` | **cerrado** | Aqui NO se escriben las cifras: las cuenta `node tools/auditar_municipio.js` al ejecutarse, porque un numero escrito a mano se que |
 | `lugares_en_el_mar` | **cerrado** | 0 fichas fuera de tierra que no sean puertos, marinas o charcos. |
 | `avisos_aemet` | **cerrado** | tools/probar_avisos_aemet.py 24 de 24 con copias reales de AEMET (tools/pruebas/aemet/); tools/probar_avisos.js 75 de 75 en un nav |
@@ -98,8 +98,8 @@ parecía que todo fallaba siempre.
 
 | | fichas |
 |---|---|
-| **Coordenada verificada**, con su fuente apuntada en `datos/verificado.json` | **352** |
-| Coordenada nunca comprobada por nadie | **795** |
+| **Coordenada verificada**, con su fuente apuntada en `datos/verificado.json` | **353** |
+| Coordenada nunca comprobada por nadie | **794** |
 
 **Lo que no está verificado no es que esté mal: es que nadie lo ha mirado
 todavía.** Son dos cosas distintas y este informe no las mezcla.
@@ -411,6 +411,7 @@ De dónde viene cada una:
 | `rocodromo-racoon-santacruz` | 2026-12-03 | OpenStreetMap, el extracto de Geofabrik con datos del 26-09-2026 (datos/osm-geofabrik/osm/osm_pois_tenerife.json; ODbL): «Racoon Climbing», node/12519434005, sports_centre (28.463608, -16.254069); y climbing.place (la ficha de Racoon Climbing: un rocódromo de búlder en el centro de Santa Cruz de Tenerife, en la Avenida de San Sebastián, 38005; leída el 03-12-2026). En las teselas de OpenStreetMap de la app, dentro de un edificio, a 6 m de la Avenida de San Sebastián y a 113 m de la Plaza de San Sebastián |
 | `roque-bodegas` | 2026-09-06 | Censo Nacional de Zonas de Aguas de Bano 2025 · Bandera Azul 2026 · Google Places (listas de playas y charcos, «ninguna coordenada estimada»)  [listasplayascharcos.md] |
 | `ruta-anaga-taganana` | 2026-09-06 | Censo Nacional de Zonas de Aguas de Bano 2025 · Bandera Azul 2026 · Google Places (listas de playas y charcos, «ninguna coordenada estimada»)  [listasplayascharcos.md] |
+| `ruta-masca-playa` | 2026-12-26 | Tenerife ON (Cabildo de Tenerife), ficha del Centro de Visitantes Camino del Barranco de Masca (calle El Lomito, 4), enlace «Access»: 28.305262608947022, -16.840595729754728. Ahí está el control de acceso del camino, por el que hay que pasar antes de bajar (https://www.caminobarrancodemasca.com/es/masca/como-llegar/). El punto de antes caía a mitad del barranco, y A→B le sumaba 28 minutos a pie desde la parada. 26-12-2026, https://tenerifeon.es/en/facilities/visitors-centre/centro-de-visitantes-camino-del-barranco-de-masca |
 | `san-juan` | 2026-09-06 | Censo Nacional de Zonas de Aguas de Bano 2025 · Bandera Azul 2026 · Google Places (listas de playas y charcos, «ninguna coordenada estimada»)  [listasplayascharcos.md] |
 | `san-marcos` | 2026-09-06 | Censo Nacional de Zonas de Aguas de Bano 2025 · Bandera Azul 2026 · Google Places (listas de playas y charcos, «ninguna coordenada estimada»)  [listasplayascharcos.md] |
 | `sendero-la-orotava` | 2026-12-03 | La ruta Salitre, Almagre y Azufre del Ayuntamiento de La Orotava (laorotava.es, turismo) sale de la playa de El Bollullo, su etapa 1: el mismo punto de la ficha bollullo (Censo Nacional de Zonas de Aguas de Bano 2025 · Bandera Azul 2026 · Google Places, verificado el 6-9-2026). Nota 99 |
@@ -525,8 +526,8 @@ menos preciso de cada ficha. Es la cuenta entera de los 1147, no un umbral:
 |---|---|---|
 | 1 | ~11 km | **2** |
 | 2 | ~1,1 km | **28** |
-| 3 | ~110 m | **131** |
-| 4 | ~11 m | **542** |
+| 3 | ~110 m | **130** |
+| 4 | ~11 m | **543** |
 | 5 | ~1 m | **64** |
 | 6 | ~10 cm | **351** |
 | 7 | ~1 cm | **28** |
@@ -668,8 +669,9 @@ Puede ser correcto —dos cosas en el mismo sitio— o una coordenada copiada.
 
 ## 3 · Pares a menos de 25 m que no comparten coordenada
 
-**23 pares.** A esa distancia los dos pines se solapan en el mapa.
+**24 pares.** A esa distancia los dos pines se solapan en el mapa.
 
+- 4 m · `ruta-masca-playa` y `turismo-cv-masca`
 - 10 m · `gym-redgym-adeje` y `marcial-bjjaborigen-adeje`
 - 10 m · `pp-la-corona` y `mir-la-corona-guimar`
 - 11 m · `puertito-los-abrigos` y `zona-mariscos-los-abrigos`

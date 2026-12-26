@@ -1454,6 +1454,10 @@
   "sendero-prtf-58-camino-risco": {
    "fecha": "2026-12-25",
    "fuente": "Tenerife ON (Cabildo de Tenerife), ficha del PR-TF 58, «Plaza de Teno Alto, Camino Los Bailaderos»: 28.34341340038, -16.876792299528. Es el extremo de arriba, al que se llega en coche; el de abajo («Carretera Casablanca TF-445, intersección Camino del Risco», 28.361029100046, -16.87071999985) está en la carretera cortada. El punto de antes caía en el casco de Buenavista. 25-12-2026, https://www.tenerifeon.es/itinerarios/sendero/pr-tf-58-camino-del-risco"
+  },
+  "ruta-masca-playa": {
+   "fecha": "2026-12-26",
+   "fuente": "Tenerife ON (Cabildo de Tenerife), ficha del Centro de Visitantes Camino del Barranco de Masca (calle El Lomito, 4), enlace «Access»: 28.305262608947022, -16.840595729754728. Ahí está el control de acceso del camino, por el que hay que pasar antes de bajar (https://www.caminobarrancodemasca.com/es/masca/como-llegar/). El punto de antes caía a mitad del barranco, y A→B le sumaba 28 minutos a pie desde la parada. 26-12-2026, https://tenerifeon.es/en/facilities/visitors-centre/centro-de-visitantes-camino-del-barranco-de-masca"
   }
  },
  "areas": {
