@@ -16382,6 +16382,12 @@ texto no cuenta, y el panel solo sigue al foco si el foco sigue ahí. Lo mira `p
 y sin cada mitad del arreglo sale en rojo. El otro rojo de esa vuelta era de la prueba: sin norte, una de cada diez veces el móvil
 simulado miraba hacia donde no hay montes y no había nada que buscar; ahora se gira hasta tener alguno delante.
 
+**Las palabras de la lupa, en el control de idiomas.** `auditar_idioma.js` se ponía en rojo en los diez idiomas: tomaba
+`BUSCA_CIELO` por frases y las veía cortas («Eclipses|solar eclipse|lunar eclipse» contra las seis del castellano). Son listas:
+cada idioma lleva las suyas y no repite las que ya valen en castellano o en inglés, que la lupa mira siempre. En esas trece
+filas, y solo en esas, ya no mira el largo sino que ninguna esté vacía, repetida o con un espacio de más; si la tabla cambia de
+nombre, se para. Los plurales, que también llevan «|», van como antes. Cuatro averías a propósito, las cuatro vistas.
+
 **Sin probar: ningún iPhone, iPad ni Android de verdad.** La brújula está probada con un móvil simulado que da los datos como
 los de WebKit y contra otro motor de cálculo (astropy, 132 apuntes, a menos de 1°). Jerome la mirará en su móvil, una noche en
 la isla, cuando vuelva (hacia el 30 de diciembre).

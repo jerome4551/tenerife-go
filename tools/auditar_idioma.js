@@ -736,6 +736,13 @@ if (LANG !== 'es') {
 }
 
 let nLugar = 0;
+/* las lineas de BUSCA_CIELO en index.html, de la primera a la ultima: si no estan, se para (mas abajo, en mirar) */
+let nListas = 0;
+const LUPA = (() => {
+  const ls = fs.readFileSync(path.join(RAIZ, 'index.html'), 'utf8').split('\n'), a = ls.findIndex(l => l.startsWith('const BUSCA_CIELO = [')), b = ls.findIndex((l, i) => i > a && l === '];');
+  if (a < 0 || b < 0) { console.error('no se encuentra BUSCA_CIELO en index.html'); process.exit(2); }
+  return { de: a + 2, a: b };      // contando desde 1: la linea de detras del corchete y la de antes del cierre
+})();
 for (const p of PLACES) {
   for (const campo of CAMPOS) {
     const fila = trozo(p, campo);
@@ -905,7 +912,19 @@ function mirar(es, tr, donde, campo) {
        mirar una lista. Para el texto largo esta faltan_textos.js, que
        compara contra la mediana de cada idioma. */
     const min = MINIMO[LANG] || 0.45;
-    if (es.length >= 60 && tr.length < es.length * min) apunta('MUY-CORTA', donde, tr.length + ' vs ' + es.length + ' :: ' + es.slice(0, 40));
+    /* Las palabras con que la lupa encuentra lo del cielo (BUSCA_CIELO, en index.html; nota 166) son una lista separada por «|», no
+       una frase: cada idioma lleva las suyas, y no repite las que ya valen en castellano o en ingles, que la lupa mira siempre. El
+       largo no dice nada: «Eclipses|eclipse|eclipse solar…» son 75, y en ingles 36 sin que falte ninguna. Que cada nombre del panel
+       este y lleve a su sitio lo mira tools/probar_cielo_encontrar.js, palabra a palabra y en los once idiomas; aqui, lo que
+       haria que una no se encontrase nunca: vacia, repetida o con un espacio de mas. Solo esas lineas: los plurales («{n} día|{n} días»)
+       tambien llevan «|», y van como cualquier texto. */
+    const lista = /^interfaz:\d+$/.test(donde) && +donde.slice(9) >= LUPA.de && +donde.slice(9) <= LUPA.a;
+    if (lista) {
+      nListas++;
+      const ws = tr.split('|'), malas = ws.filter((w, i) => !w.trim() || w !== w.trim() || ws.findIndex(x => x.toLowerCase() === w.toLowerCase()) !== i);
+      if (malas.length) apunta('LISTA-MAL', donde, JSON.stringify(malas.slice(0, 4)) + ' :: ' + tr.slice(0, 60));
+    }
+    if (!lista && es.length >= 60 && tr.length < es.length * min) apunta('MUY-CORTA', donde, tr.length + ' vs ' + es.length + ' :: ' + es.slice(0, 40));
   }
 }
 
@@ -916,6 +935,7 @@ console.log('=== ' + LANG + ' ===');
 console.log('  textos de lugar mirados....... ' + nLugar);
 console.log('  textos de interfaz mirados.... ' + nUi +
             (EXENTAS.length ? '   (exentas: ' + EXENTAS.map(e => e.nom).join(', ') + ')' : ''));
+if (LANG !== 'es') console.log('  listas de la lupa............. ' + nListas + ' de ' + (LUPA.a - LUPA.de + 1));
 console.log('  hallazgos..................... ' + hallazgos.length);
 for (const t of Object.keys(porTipo).sort()) {
   console.log('    ' + t.padEnd(20) + String(porTipo[t].length).padStart(5));
