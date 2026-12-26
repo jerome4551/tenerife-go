@@ -1,0 +1,47 @@
+# Prueba: ¿le contesta el Ministerio a la función de Supabase (Irlanda)? No escribe nada en el repositorio.
+# Verde: 8 de 10 pasadas buenas o más, siempre desde eu-west-1, Canarias entera también, sin pase no se entra,
+# y tools/precios_gasolineras.py (el de main, sin tocar) hace su cuenta con lo que llega.
+name: Prueba puente gasolineras
+on:
+  push:
+    branches: [prueba-excel-gasolineras]
+permissions:
+  contents: read
+  id-token: write
+jobs:
+  prueba:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      URL: https://aupjvdrubjytryzqirdn.supabase.co/functions/v1/precios-carburantes
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+          persist-credentials: false
+      - name: Diez pasadas, Canarias entera y sin pase
+        run: |
+          set -uo pipefail
+          pase() { P=$(curl -sS --max-time 20 -H "Authorization: bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" "$ACTIONS_ID_TOKEN_REQUEST_URL&audience=precios-carburantes.tenerifego.app" | jq -r .value); echo "::add-mask::$P"; }
+          pedir() { curl -sS --max-time 140 -D cab.txt -o "$2" -w '%{http_code} %{size_download} %{time_total}s' -H "Authorization: Bearer $P" -H 'x-region: eu-west-1' "$URL?ambito=$1"; }
+          ver() { echo "$1 · $(date -u +%H:%M:%S) · $2 · región $(grep -i '^x-sb-edge-region' cab.txt | tr -d '\r' | cut -d' ' -f2) · intentos $(grep -i '^x-intentos' cab.txt | tr -d '\r' | cut -d' ' -f2) · $(head -c 160 "$3" | tr '\r\n' '  ')"; }
+          bien=0; region=1
+          for i in $(seq 1 10); do
+            pase; r=$(pedir 38 r38.json || true); ver "$i" "$r" r38.json
+            case "$r" in "200 "*) bien=$((bien+1)); cp r38.json bueno.json;; esac
+            grep -qi '^x-sb-edge-region: eu-west-1' cab.txt || region=0
+            sleep 12
+          done
+          pase; r=$(pedir 05 r05.json || true); ver "Canarias" "$r" r05.json; c05=${r%% *}
+          s=$(curl -sS --max-time 60 -o sin.json -w '%{http_code}' -H 'x-region: eu-west-1' "$URL?ambito=38"); echo "sin pase · $s · $(cat sin.json)"
+          echo "RESULTADO: $bien de 10 · región fija: $region · Canarias: $c05 · sin pase: $s"
+          [ "$bien" -ge 8 ] && [ "$region" = 1 ] && [ "$c05" = 200 ] && [ "$s" = 401 ]
+      - name: La cuenta del robot, con lo que ha llegado (a un fichero aparte)
+        env:
+          PYTHONIOENCODING: utf-8
+        run: |
+          python3 tools/precios_gasolineras.py --registro bueno.json --forzar --salida "$RUNNER_TEMP/precios.json"
+          python3 -c "
+          import json,os; d=json.load(open(os.environ['RUNNER_TEMP']+'/precios.json'))
+          print('fecha', d['fecha_ministerio'], d['fecha'], 'franja', d['franja'], 'municipios', len(d['municipios']), 'estaciones', len(d['estaciones']))"
+          git status --porcelain --untracked-files=no
