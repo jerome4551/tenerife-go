@@ -35,6 +35,8 @@ Publicada en GitHub Pages, en su dominio: <https://tenerifego.app/> (desde el
 | `modulos/modos-dia.js`, `modulos/modos-dia.css` | De los tres modos: Mi día, guaguas y A→B |
 | `modulos/modos-hoy.js`, `modulos/modos-hoy.css` | De los tres modos: el tiempo, el mar, los avisos, las fiestas, las gasolineras y el coche |
 | `modulos/modos-sos.js`, `modulos/modos-sos.css` | De los tres modos: el SOS |
+| `modulos/modos-viaje.js`, `modulos/modos-viaje.css` | De los tres modos: el pase, las rutas, el tesoro, los miradores y «Mi viaje» |
+| `modulos/modos-cuenta.js`, `modulos/modos-cuenta.css` | De los tres modos: la cuenta y los ajustes |
 | `mapa/tenerife-relieve*.png` y `.json` | El relieve de «La isla en 3D»: una celda de 60 m del MDT05 del IGN (el terreno de los vuelos LiDAR, 5 m) o, si ese no sale, del Copernicus DEM GLO-30 (ESA / Unión Europea), con la costa del mapa detallado. Lo hace `tools/relieve_construir.py` desde el workflow «Generar relieve 3D»; mientras no exista, el botón no sale. El de ahora sale del MDT05 del IGN, con lo bajado el 17 de noviembre de 2026 (`fuente` en `mapa/tenerife-relieve.json`); el primero, del 1 de noviembre, salía del Copernicus DEM (`AUDITORIA-FINAL.md`). Qué es cada fichero, la licencia y cómo se rehace: `mapa/RELIEVE.md`. |
 | `datos/cielo.json` | El catálogo del cielo: estrellas, constelaciones, cielo profundo, dobles, variables y lluvias de estrellas, solo números y designaciones. Lo hace `tools/cielo_construir.js`. |
 | `datos/satelites.json` | Los elementos orbitales (TLE) de la Estación Espacial Internacional, de Tiangong y del Hubble, de CelesTrak, con su época. Los renueva el robot `tools/satelites_traer.py` dos veces al día; el panel calcula con ellos los pasos visibles. |
@@ -1107,8 +1109,10 @@ Cadena completa, y los tres eslabones tienen que estar:
    instalada en la pantalla de inicio: en iOS es obligatorio y en Android es
    lo sensato. El botón «Activar notificaciones» está siempre: en el perfil
    (lo que abre «Cuenta»), con sesión y sin ella, y en la ficha de la cuenta
-   (con la sesión iniciada y en «Continuar como invitado»). La suscripción no
-   va unida a ninguna cuenta.
+   (con la sesión iniciada y en «Continuar como invitado»). Con los avisos
+   encendidos, el mismo botón los apaga: anula la suscripción y deja una marca
+   (`tgo_push_no`) para que la app instalada no la vuelva a crear al abrirse.
+   La suscripción no va unida a ninguna cuenta.
 2. **El workflow** se lanza doce veces, de las 00:07 a las 15:07 UTC:
    nueve de madrugada, porque GitHub retrasa sus crons varias horas, y tres
    de reserva a las 09:07, 12:07 y 15:07, porque a veces lanza los primeros

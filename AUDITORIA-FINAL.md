@@ -16501,6 +16501,82 @@ lo dice tapaba la ✕ del ritmo y de la frase. `probar_cartel.js` mira ahora tam
 GPS en la calle. No se ha llamado al 112. No lo ha leído nadie de emergencias ni sanitario, y los textos nuevos, en los
 once idiomas, no los ha mirado un revisor nativo.
 
+## Los tres modos: el pase, «Mi viaje» y la cuenta, y cuatro arreglos para todos (26 de diciembre)
+
+**De dónde sale.** De la nota 163 de Jérôme, del 26 de diciembre de 2026: el quinto bloque de los tres modos, las vistas
+16 a 20 del diseño V9. Va apagado, como los otros. Al hacerlo salieron cuatro fallos de la app de siempre, que se notan
+con los modos apagados.
+
+**Para todos:**
+
+| Qué pasaba | Qué hace ahora |
+|---|---|
+| Un favorito quitado volvía: si se quitaba sin conexión, o si se quitaba en otro móvil | Se queda quitado, en los dos |
+| La ruta de Anaga decía 43 km. El dibujo seguía 9 km de más, hasta donde se puede girar | 34 km. A OSRM se le pide que deje dar la vuelta en una parada (`continue_straight=false`) |
+| Sin conexión, el camino de cada ruta salía en línea recta; y una ruta se perdía con un «atrás» o si el móvil cerraba la página | El camino, los kilómetros y el tiempo de las ocho van dentro de `modulos/pase.js`. Lo que se lleva contado se guarda tres días, y «Seguir la ruta» sigue por donde iba |
+| Los avisos se encendían desde la app y solo se podían apagar en los ajustes del navegador | El mismo botón los apaga, y no se vuelven a encender solos |
+
+**Regla: de un favorito que está en un solo lado no se sabe si es nuevo o si se ha quitado.** La app junta lo del móvil y
+lo de la cuenta. Ahora apunta en el dispositivo qué tenía la cuenta la última vez que se pusieron de acuerdo
+(`tenerife.favoritos.cuenta`), y con eso lo sabe. Todo lo que habla con la cuenta va en fila (`enFila`): lo que se toca
+mientras se lee no se pierde. No poder leer la cuenta no es que esté vacía. Lo prueba `probar_favoritos_nube.js`.
+
+**Regla: lo que falta hasta la próxima parada se mide por la carretera.** Salía en línea recta («a 18 km») justo después
+de que la voz dijera los kilómetros de verdad («a 35 km»). A más de 600 m del camino no se sabe por dónde se viene: ahí
+sale en línea recta, y en los modos se dice.
+
+**En los tres modos:**
+
+- `modulos/modos-viaje.js`: el pase, las ocho rutas, la ruta en marcha, el tesoro, los miradores, «Mi viaje», los
+  avatares, la isla, los logros, el pasaporte y «Mis visitas». El trabajo lo hacen los de siempre: `modulos/pase.js`
+  (`TG_PASE.motor`), `modulos/horizonte.js` (`TG_HORIZONTE.motor`) y `modulos/perfil.js` (`TG_PERFIL.modos`).
+- `modulos/modos-cuenta.js`: la cuenta, entrar, crear, recuperar la contraseña, la sincronización, los ajustes, los
+  datos, los avisos, la privacidad, eliminar la cuenta, la lectura, el idioma y los permisos.
+- **La ruta en marcha no se para al mirar otra página**: queda una barra encima de la de abajo. Al girar el móvil pasa al
+  panel de siempre, y al ponerlo derecho vuelve, sin cortar la voz.
+
+**Regla: los formularios de la cuenta se prestan, no se copian.** Son los de `index.html`, con sus comprobaciones y sus
+mensajes; la página los pone en su sitio y los devuelve al salir. Un formulario copiado sería otro que mantener, y los
+gestores de contraseñas no lo reconocerían.
+
+**Regla: nada sube a la cuenta sin «Acepto».** Encender la copia del perfil enseña antes todo lo que se guarda, con las
+mismas palabras del permiso de siempre.
+
+**Regla: una guía de emergencia se ve, se abra desde donde se abra; y al volver sigue lo que había.** «Su cuerpo» tiene
+respuestas que llevan al SOS. Con un modo puesto esa guía es una página: si se pide desde algo que va encima de las
+páginas, sube (`subir`, en `modulos/modos-hoy.js`), y al volver baja. La entrada del historial que se pone encima de otras
+lleva las marcas de las de debajo (`estado`, en `index.html`): sin ellas, el «atrás» de la guía cerraba «Su cuerpo» por
+debajo. Eso corre también con los modos apagados, y ahí no cambia nada de lo que se ve. Y con un modo puesto «Su cuerpo» va
+solo: al cerrarlo se vuelve a donde se estaba, no a un perfil que nadie ha abierto.
+
+**La lectura** (`TG_LECTURA`, al principio de `index.html`): la letra al 115 o al 130 %, más contraste y menos movimiento,
+en toda la app, guardado en el dispositivo y puesto antes de pintar nada. De momento solo se llega desde los modos. La
+letra crece con `text-size-adjust`; donde el navegador no lo hace, crece la medida de la página.
+
+**«Cómo llegar», en el pase y en los miradores.** Con la regla de la nota 164: a lo cerrado no se da, y el coche va hasta donde
+se deja (`llega` y `seDeja`, en `modulos/modos-viaje.js`, que preguntan a `comoLlegar` y `cochePunto`, de `index.html`). Sin esa
+nota se mira solo si el sitio consta como cerrado. Lo mira `probar_modos_viaje.js`, en su apartado 18.
+
+**Los controles.** Nuevos, en `auditar.sh`: `probar_modos_viaje.js`, `probar_modos_cuenta.js` y
+`probar_favoritos_nube.js`. Los dos últimos usan `tools/supabase_de_prueba.js`, un Supabase de mentira en la red: el
+cliente, la cuenta y el perfil son los de verdad. `tools/modos_mirar.js` es lo común de mirar cada página.
+`tools/pase_medidas.py` vuelve a pedir a OSRM lo que miden las rutas; hay que pasarlo si cambia una parada.
+
+**Regla: un trozo de los modos se apunta con `CARGA-PEREZOSA` en `modulos/modos.js`.** Sin esa línea, `tools/fuente.js` no
+lo junta al fuente y los controles de idioma no ven sus textos. `probar_modos.js` mira que estén los cinco.
+
+**Regla: un módulo puede llegar de la versión de antes.** Al poner al día la app con mala cobertura, `sw.js` da la copia
+guardada si la red tarda más de tres segundos. Quien use algo nuevo de otro fichero mira antes que esté (`nuevo`, en
+`modulos/modos-viaje.js`, y la primera línea de cada trozo). Si no está, la página lo dice y sale el aviso de siempre para
+recargar; para entonces ya se ha guardado el nuevo.
+
+**Regla: nada que se toque va dentro de algo marcado como imagen (`role="img"`) o como decorado (`aria-hidden`).** Un lector
+de pantalla no lo oye. Lo mira `tools/modos_mirar.js` en todas las páginas de estos dos trozos.
+
+**Lo que no se ha probado.** Ningún iPhone ni Android de verdad: ni una ruta en coche, ni la voz con la pantalla apagada,
+ni los permisos. La cuenta se ha probado contra un Supabase de mentira, no contra el de la app. Los textos nuevos, en los
+once idiomas, no los ha mirado un revisor nativo.
+
 ## Jérôme, el entrenador: el bloque 24 y seis arreglos de animación (notas 156 y 160, 25 y 26 de diciembre)
 
 **La nota 156: 27 vídeos más.** Los ejercicios «con botellas o garrafas» de piernas, glúteos y abdomen. De 799 a 826
@@ -25551,6 +25627,9 @@ Y cada bloque por separado, si hace falta:
 | `tools/probar_cartel.js` | sin conexión, dieciséis pantallas: ningún botón debajo del cartel |
 | `tools/probar_dos_transbordos.js` | A→B con dos transbordos, guagua a guagua, contra el horario de TITSA |
 | `tools/probar_modos.js` | los tres modos: cambiar, «atrás», anchos, idiomas, contraste y la hora del sol |
+| `tools/probar_modos_viaje.js` | los tres modos: el pase y «Mi viaje»; los kilómetros, los rumbos y los sellos, contra la cuenta hecha aparte |
+| `tools/probar_modos_cuenta.js` | los tres modos: la cuenta y los ajustes, contra un Supabase de mentira; nada sube sin «Acepto» |
+| `tools/probar_favoritos_nube.js` | un favorito quitado no vuelve, y los avisos se apagan desde la app |
 | `tools/probar_modos_dia.js` | los tres modos: Mi día, guaguas y A→B; cada hora, contra el horario de TITSA |
 | `tools/probar_modos_hoy.js` · `tools/tiempo_prueba.js` | los tres modos: el tiempo, el mar, los avisos, las fiestas, las gasolineras y el coche; el segundo contesta como Open-Meteo, para las pruebas |
 | `tools/probar_modos_sos.js` | los tres modos: el SOS; las guías, contra las del panel de siempre, y el 112 a un toque en todas las páginas |
