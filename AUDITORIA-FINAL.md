@@ -16374,6 +16374,14 @@ seis vistas; la séptima, un iPad apaisado que no diga `window.orientation`, no 
 lo mira `probar_brujula.js`, en las cuatro posturas de la pantalla. Los textos nuevos, releídos en los once idiomas; no los ha
 leído ningún nativo.
 
+**Un fallo de la app, visto por la auditoría y arreglado antes de subirla.** De la lupa a «Luna», la primera vez, el panel se
+quedaba a veces 380 px más arriba de la Luna. Para saber si se usa teclado, el módulo mira al cargarse si lo que tiene el foco se
+ve enfocado, y una casilla de texto lo parece siempre; al llegar los satélites se iba entonces al botón de antes. En un
+iPhone, donde un botón no coge el foco al tocarlo, pasaba siempre; y con teclado de verdad, también. Ahora una casilla de
+texto no cuenta, y el panel solo sigue al foco si el foco sigue ahí. Lo mira `probar_cielo_encontrar.js` de las dos maneras,
+y sin cada mitad del arreglo sale en rojo. El otro rojo de esa vuelta era de la prueba: sin norte, una de cada diez veces el móvil
+simulado miraba hacia donde no hay montes y no había nada que buscar; ahora se gira hasta tener alguno delante.
+
 **Sin probar: ningún iPhone, iPad ni Android de verdad.** La brújula está probada con un móvil simulado que da los datos como
 los de WebKit y contra otro motor de cálculo (astropy, 132 apuntes, a menos de 1°). Jerome la mirará en su móvil, una noche en
 la isla, cuando vuelva (hacia el 30 de diciembre).

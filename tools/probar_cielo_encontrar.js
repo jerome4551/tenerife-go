@@ -43,10 +43,23 @@ const ok = (si, que, dato) => { if (si) { bien++; console.log('  OK  ' + que); }
   const sinModulo = await p.evaluate(() => !window.TG_CIELO), luna = await escribe('luna');
   await p.locator('#search-suggestions [data-cielo]').tap();
   await p.waitForFunction(() => window.TG_CIELO && TG_CIELO.estado.abierto && document.querySelector('[data-ir="luna"]'), null, { timeout: 15000 }).catch(() => {}); await p.waitForTimeout(900);
-  const enSuSitio = id => p.evaluate(id => { const c = document.getElementById('cielo-cuerpo'), x = c.querySelector('[data-ir="' + id + '"]'), f = c.querySelector('.cielo-ir'); if (!x || !f) return null; const h = x.querySelector('h3').getBoundingClientRect(), k = c.getBoundingClientRect(), r = f.getBoundingClientRect(); return { titulo: Math.round(h.top - r.bottom), fondo: Math.round(k.bottom - h.bottom), alFinal: c.scrollTop + c.clientHeight >= c.scrollHeight - 2, marcada: (f.querySelector('[aria-current="true"]') || { getAttribute: () => '' }).getAttribute('data-foco'), foco: document.activeElement === x.querySelector('h3'), buscador: document.getElementById('search-suggestions').classList.contains('open'), mapa: searchQuery }; }, id);
+  const enSuSitio = (id, de) => (de || p).evaluate(id => { const c = document.getElementById('cielo-cuerpo'), x = c.querySelector('[data-ir="' + id + '"]'), f = c.querySelector('.cielo-ir'); if (!x || !f) return null; const h = x.querySelector('h3').getBoundingClientRect(), k = c.getBoundingClientRect(), r = f.getBoundingClientRect(); return { titulo: Math.round(h.top - r.bottom), fondo: Math.round(k.bottom - h.bottom), alFinal: c.scrollTop + c.clientHeight >= c.scrollHeight - 2, marcada: (f.querySelector('[aria-current="true"]') || { getAttribute: () => '' }).getAttribute('data-foco'), foco: document.activeElement === x.querySelector('h3'), buscador: document.getElementById('search-suggestions').classList.contains('open'), mapa: searchQuery }; }, id);
   const s1 = await enSuSitio('luna');
   ok(sinModulo && luna.cielo && luna.cielo.id === 'luna' && luna.cielo.primero && luna.cielo.nombre === 'Luna' && luna.cielo.meta === 'Cielo de Tenerife' && luna.lugares > 0 && s1 && s1.titulo >= 0 && s1.titulo < 40 && s1.foco && !s1.buscador && s1.mapa === '',
      '«luna»: la Luna del panel, lo primero, y debajo los ' + luna.lugares + ' lugares; un toque, y está delante, con la búsqueda recogida', JSON.stringify([sinModulo, luna, s1]));
+  /* lo mismo en un iPhone: alli un boton no coge el foco al tocarlo, y cuando llega el modulo lo tiene todavia la casilla de la
+     lupa. El panel lo tomaba por teclado y, al llegar los satelites, se iba al boton de antes: la Luna, 380 px mas abajo (26 de
+     diciembre de 2026; en esta maquina, solo a veces). Y con el teclado de verdad, escribir y darle a Intro: a su sitio tambien */
+  for (const [como, escrito, id] of [['en un iPhone, donde un botón no coge el foco', 'luna', 'luna'], ['con el teclado, escribir y darle a Intro', 'vía láctea', 'vialactea']]) {
+    const q = await abre(390, 844), intro = /Intro/.test(como);
+    if (!intro) await q.evaluate(() => document.addEventListener('mousedown', e => { if (e.target.closest('button')) e.preventDefault(); }, true));
+    await q.evaluate(() => openSearch()); await q.waitForTimeout(400);
+    if (intro) { await q.keyboard.type(escrito); await q.keyboard.press('Enter'); } else { await q.fill('#search-input', escrito); await q.waitForTimeout(40); await q.locator('#search-suggestions [data-cielo]').tap(); }
+    await q.waitForFunction(id => window.TG_CIELO && TG_CIELO.estado.abierto && TG_CIELO.estado.sat.datos && document.querySelector('[data-ir="' + id + '"]'), id, { timeout: 15000 }).catch(() => {}); await q.waitForTimeout(1500);
+    const s = await enSuSitio(id, q), aro = await q.evaluate(id => getComputedStyle(document.querySelector('[data-ir="' + id + '"] h3')).outlineStyle, id);
+    ok(s && (intro || aro === 'none') && s.titulo >= 0 && s.titulo < 40 && s.foco && !s.buscador && !q.err.length, '   y ' + como + ': «' + escrito + '», y su apartado, delante también cuando han llegado los satélites' + (intro ? '' : ', y sin el cerco del teclado'), JSON.stringify([s, aro, q.err]));
+    await q.context().close();
+  }
   await p.evaluate(() => TG_CIELO.cerrar());
   const frases = [];
   for (const [q, id, que] of [['perseidas', 'lluvia', ''], ['ver la luna llena', 'luna', ''], ['donde ver las estrellas', 'donde', ''], ['estacion espacial', 'satelites', ''], ['via lactea', 'vialactea', ''], ['puesta de sol', 'sol', ''], ['ECLIPSE', 'eclipse', ''], ['sirio', 'catalogo', 'Sirio'], ['osa mayor', 'catalogo', 'Osa Mayor'], ['constelac', 'catalogo', ''], ['full moon', 'luna', ''], ['teide 1', 'teide1', ''], ['saturno', 'planetas', ''], ['hora azul', 'fotos', '']]) {

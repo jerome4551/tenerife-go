@@ -1559,7 +1559,9 @@
      Un boton rehecho en cada cuadro tampoco se puede pulsar con el raton: el
      clic pide soltarlo en el mismo en que se apreto. */
   var conTeclado = false;
-  try { conTeclado = document.activeElement.matches(':focus-visible'); } catch (e) {}      // la tecla que abrio el panel, antes de que esto se cargara
+  /* la tecla que abrio el panel, antes de que esto se cargara. Una casilla de texto no lo dice: se ve siempre enfocada, tambien si
+     se toco con el dedo, y desde la lupa (nota 166) es la que tiene el foco: en un iPhone, siempre, que alli un boton no lo coge */
+  try { conTeclado = document.activeElement.matches(':focus-visible:not(input):not(textarea)'); } catch (e) {}
   document.addEventListener('keydown', function () { conTeclado = true; }, true);
   document.addEventListener('pointerdown', function () { conTeclado = false; }, true);
   function alaVista(e) { return !!e && e.getClientRects().length > 0; }
@@ -2327,7 +2329,7 @@
     if (IR) { var hasta = IR.hasta; if (misma && Date.now() < hasta && irAApartado(IR.id, false, IR.foco)) IR.hasta = hasta; else soltarIr(); }
     marcarApartado();
     /* con el teclado, que se siga viendo; si ya no se veia (se habia bajado a leer), no se mueve nada */
-    if (x && conTeclado && foto.seVe) x.scrollIntoView({ block: 'nearest' });
+    if (x && x === document.activeElement && conTeclado && foto.seVe) x.scrollIntoView({ block: 'nearest' });      // si IR se ha llevado el foco a su apartado, ahi se queda
   }
   /* LO QUE SE LEE, QUIETO (nota 166). Cuando el panel se rehace porque llega algo que nadie ha tocado (las nubes, los
      satelites, la red, otro idioma), por encima aparece o crece una tarjeta: se guardaba la altura, y lo que se estaba leyendo

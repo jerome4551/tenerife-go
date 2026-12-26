@@ -375,12 +375,15 @@ const cielo = async p => { await p.evaluate(async () => {
     const abrir = async (clase, x, ev) => { if (H.abierto()) { H.cerrar(); await window.__espera(700); } Object.assign(window.__movil, { clase, encendido: true, valido: true, r: 0, cero: 200, modo: 'arriba' }, x); H.abrir(Object.assign({ desde: 'mirador-humboldt' }, ev ? { evento: ev } : {})); };
     const d = places.filter(p => p.category === 'mirador')[0]; out.mirador = d && d.id;
     await abrir('ios', { A: 200, h: 0 }, 'deviceorientation'); await window.__espera(2600); out.antes = ve();
+    /* sin norte, la vista mira a un lado o al contrario según temblara la mano al abrir (de pie, el borde de arriba apunta a cualquier sitio), y
+       hacia uno no hay montes: una vez de cada diez no había qué buscar. Se gira hasta tener alguno delante, y luego se vuelve */
+    for (const A of [290, 20, 110]) { if (P.vista().dibujados.length) break; await window.__poner({ A }, 600); await window.__espera(400); }
     /* se busca justo lo que cae en la mira y, después, algo que cae detrás: sin norte, ni «¡Ahí está!» ni flecha */
     { const V = P.vista(), medio = V.V.W / 2, q = V.dibujados.slice().sort((a, b) => Math.abs(a.x - medio) - Math.abs(b.x - medio))[0]; out.hay = V.dibujados.length;
       if (q) { V.V.fov = 60; V.obj = q.r; V.objVisto = false; await window.__espera(500); out.enMira = ve(); }
       const az = Math.atan2(V.V.base.f[0], V.V.base.f[1]) * 180 / Math.PI, lejos = V.R.vistos.slice().sort((a, b) => Math.cos((a.az - az) * Math.PI / 180) - Math.cos((b.az - az) * Math.PI / 180))[0];
       V.obj = lejos; V.objVisto = false; await window.__espera(500); out.detras = ve(); out.lejos = lejos.t; }
-    await window.__poner({ h: -45 }, 300); await window.__espera(900); await window.__poner({ h: 0 }, 300); await window.__espera(900); out.despues = ve();
+    await window.__poner({ h: -45, A: 200 }, 300); await window.__espera(900); await window.__poner({ h: 0 }, 300); await window.__espera(900); out.despues = ve();
     out.baje = H.filas.hzNorteBaje.es; out.suelto = H.filas.hzNorteSuelto.es;
     const oculta = si => { Object.defineProperty(document, 'hidden', { configurable: true, get: () => si }); document.dispatchEvent(new Event('visibilitychange')); };
     oculta(true); window.__movil.encendido = false; await window.__espera(300); localStorage.removeItem('tgo_brujula_v1'); Object.assign(window.__movil, { cero: 331, encendido: true }); oculta(false); delete document.hidden; await window.__espera(2600); out.volver = ve();
