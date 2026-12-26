@@ -1015,6 +1015,12 @@ titulo('16a. «Donde ir» contra sus fuentes, las normas del Parque Nacional, la
   ok(conFicha.length === sit.length && !sinFicha.length, 'los ' + sit.length + ' sitios tienen su ficha, y con ella su boton al mapa y su sitio en la lupa', sinFicha.join(', '));
   ok(Object.keys(PARQUE).every(id => conFicha.some(x => x[0] === id)) && aCuanto.every(x => x[1] <= 60),
      'y los cinco del Parque estan donde los pone su mapa de miradores (' + aCuanto.map(x => x[0] + ', ' + x[1] + ' m').join('; ') + ')', aCuanto.filter(x => x[1] > 60).join(' · '));
+  /* y las seis paradas de la ruta de los paneles, que la misma pestana nombra: a tres les pasaba lo del Tabonal (nota 167) */
+  const PANELES = { 'mir-minas-san-jose': ['Minas de San José', [28.265783, -16.588747]], 'mir-tabonal-negro': ['Tabonal Negro', PARQUE['mir-tabonal-negro']],
+                    'mirador-la-ruleta': ['Roques de García', PARQUE['mirador-la-ruleta']], 'mir-los-azulejos': ['Los Azulejos', [28.218556, -16.627898]],
+                    'llano-ucanca': ['Llano de Ucanca', PARQUE['llano-ucanca']], 'museo-juan-evora': ['Museo Juan Évora', [28.212361, -16.681649]] };
+  const malPan = Object.keys(PANELES).filter(id => !es('cieloRutaPaneles').includes(PANELES[id][0]) || !puntoFicha(id) || metros(puntoFicha(id), PANELES[id][1]) > 60);
+  ok(!malPan.length, 'las seis paradas de la ruta de los paneles tienen tambien su ficha, donde dice el mapa del Parque (' + Object.values(PANELES).map(x => x[0]).join(', ') + ')', malPan.join(', '));
   ok(/^A 2\.390 m\./.test(es('cieloSitioIzanaTxt')) && /Las visitas son de día; de noche no se visita, y no se admiten menores de 8 años\./.test(es('cieloSitioIzanaTxt'))
      && / hay que reservar antes la zona de vivac en Tenerife ON\.$/.test(es('cieloSitioGuajaraTxt')) && / Tiene acreditación Starlight desde 2015\.$/.test(es('cieloSitioParadorTxt')),
      'Izaña a 2.390 m y de dia (Volcano Teide: «El observatorio no se puede visitar en horario nocturno.», «no admite menores de 8 años»); Guajara, con la zona de vivac reservada en Tenerife ON; el Parador, acreditado Starlight en 2015');

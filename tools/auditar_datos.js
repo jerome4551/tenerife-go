@@ -303,8 +303,10 @@ console.log('\n=== lugares ===');
    boxes en «Entrenamiento funcional» (uno en Adeje, uno en San Miguel de Abona y uno en Granadilla de
    Abona), los tres con el marcador de Jerome.
    1147 -> 1148 el 26 de diciembre de 2026: el mirador del Tabonal Negro (nota 167), que «Dónde ir», en el panel del
-   cielo, recomendaba desde octubre sin ficha: ni botón de mapa, ni en la lupa. El punto, el del mapa del Parque Nacional. */
-debe('lugares', PLACES.length, PLACES.length === 1148);
+   cielo, recomendaba desde octubre sin ficha: ni botón de mapa, ni en la lupa. El punto, el del mapa del Parque Nacional.
+   1148 -> 1151 ese mismo día: las otras tres paradas de la ruta de los paneles del cielo, que «Dónde ir» también nombraba
+   sin ficha: Minas de San José, Los Azulejos y el Museo Etnográfico Juan Évora. Los tres puntos, los del mapa del Parque. */
+debe('lugares', PLACES.length, PLACES.length === 1151);
 /* Y el resumen de arriba de AUDITORIA-FINAL.md («# 1 · Qué hay»): decia 787
    con 980 en el mapa (17 de octubre de 2026). Ahora se coteja aqui. */
 {

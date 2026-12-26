@@ -1,0 +1,56 @@
+{
+ "_": "Rumano (ro) de las tres paradas de la ruta de los paneles del cielo que no tenían ficha (nota 167): Minas de San José, Los Azulejos y el Museo Etnográfico Juan Évora. Cada texto lleva el castellano que traduce. Lo monta tools/lugares_traduccion.js en idiomas/ro.json cuando todos los trozos casen con index.html.",
+ "idioma": "ro",
+ "fichero": "idiomas/ro.json",
+ "filas": [
+  {
+   "tabla": "places",
+   "clave": "mir-minas-san-jose.desc",
+   "es": "Mirador del Parque Nacional del Teide, en el km 38,5 de la TF-21, a unos 2.300 m de altitud, en una antigua mina de piedra pómez a cielo abierto. Tiene dos zonas: desde la del norte de la carretera se ven las lavas de Montaña Rajada; desde la del sur, un campo de lava, valles de piedra pómez y Las Cañadas. En sus aparcamientos se puede montar un telescopio, que el Parque solo permite en unos pocos sitios. El mirador tiene dos de los siete paneles de la ruta autoguiada de Turismo de Tenerife sobre el cielo y los planetas.",
+   "forma": "texto",
+   "ro": "Punct de belvedere în Parcul Național Teide, la kilometrul 38,5 al drumului TF-21, la circa 2.300 m altitudine, într-o fostă mină de piatră ponce la suprafață. Are două zone: din cea de la nord de drum se văd lavele de la Montaña Rajada; din cea de la sud, un câmp de lavă, văi de piatră ponce și Las Cañadas. În parcările sale se poate instala un telescop, lucru pe care Parcul îl permite doar în câteva locuri. Punctul de belvedere are două dintre cele șapte panouri ale traseului autoghidat al Turismo de Tenerife despre cer și planete."
+  },
+  {
+   "tabla": "places",
+   "clave": "mir-minas-san-jose.cat",
+   "es": "Mirador · Teide · TF-21",
+   "forma": "texto",
+   "ro": "Punct de belvedere · Teide · TF-21"
+  },
+  {
+   "tabla": "places",
+   "clave": "mir-los-azulejos.desc",
+   "es": "Mirador del Parque Nacional del Teide, en el km 47 de la TF-21, a unos 2.100 m de altitud, con el Llano de Ucanca a sus pies. Las rocas de alrededor deben su colorido a un fenómeno hidrotermal: el magma pasó cerca de una masa de agua que empapaba el subsuelo. Un sendero de unos 180 m, accesible para personas con movilidad reducida, lo recorre de punta a punta. El mirador tiene uno de los siete paneles de la ruta autoguiada de Turismo de Tenerife sobre el cielo y los planetas: cuenta que los científicos prueban aquí métodos para buscar rastros de agua, y quizá de vida, en otros planetas.",
+   "forma": "texto",
+   "ro": "Punct de belvedere în Parcul Național Teide, la kilometrul 47 al drumului TF-21, la circa 2.100 m altitudine, cu Llano de Ucanca la picioarele sale. Stâncile din jur își datorează culorile unui fenomen hidrotermal: magma a trecut pe lângă o masă de apă care îmbiba subsolul. O potecă de circa 180 m, accesibilă persoanelor cu mobilitate redusă, îl străbate de la un capăt la altul. Punctul de belvedere are unul dintre cele șapte panouri ale traseului autoghidat al Turismo de Tenerife despre cer și planete: povestește că aici oamenii de știință testează metode pentru a căuta urme de apă, și poate de viață, pe alte planete."
+  },
+  {
+   "tabla": "places",
+   "clave": "mir-los-azulejos.cat",
+   "es": "Mirador · Teide · TF-21",
+   "forma": "texto",
+   "ro": "Punct de belvedere · Teide · TF-21"
+  },
+  {
+   "tabla": "places",
+   "clave": "museo-juan-evora.desc",
+   "es": "Pequeño museo etnográfico y punto de información del Parque Nacional del Teide, en la casa donde vivió Juan Évora, el último habitante de Las Cañadas: enseña cómo vivían allí los pastores. Está en Boca Tauce, en el km 53,2 de la TF-21, junto al cruce con la TF-38. Entrada gratuita. Abre todos los días de 9:00 a 16:00, menos el 25 de diciembre, el 1 de enero y el 6 de enero; el aparcamiento se cierra a las 15:45: saque el coche antes. Desde su mirador se ven el Teide, Pico Viejo y el barranco de Tauce. En el aparcamiento está el último de los siete paneles de la ruta autoguiada de Turismo de Tenerife sobre el cielo y los planetas.",
+   "forma": "texto",
+   "ro": "Mic muzeu etnografic și punct de informare al Parcului Național Teide, în casa în care a locuit Juan Évora, ultimul locuitor din Las Cañadas: arată cum trăiau acolo păstorii. Se află la Boca Tauce, la kilometrul 53,2 al drumului TF-21, lângă intersecția cu TF-38. Intrare gratuită. Deschis în fiecare zi de la 9:00 la 16:00, în afară de 25 decembrie, 1 ianuarie și 6 ianuarie; parcarea se închide la 15:45: scoateți mașina înainte. De la punctul său de belvedere se văd Teide, Pico Viejo și râpa Tauce. În parcare se află ultimul dintre cele șapte panouri ale traseului autoghidat al Turismo de Tenerife despre cer și planete."
+  },
+  {
+   "tabla": "places",
+   "clave": "museo-juan-evora.cat",
+   "es": "Museo · Teide · Boca Tauce",
+   "forma": "texto",
+   "ro": "Muzeu · Teide · Boca Tauce"
+  },
+  {
+   "tabla": "places",
+   "clave": "museo-juan-evora.hours",
+   "es": "A diario 9:00–16:00",
+   "forma": "texto",
+   "ro": "Zilnic 9:00–16:00"
+  }
+ ]
+}

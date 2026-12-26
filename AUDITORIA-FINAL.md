@@ -27,7 +27,7 @@ faq/         10 ficheros · 122 respuestas del asistente en cada idioma
 
 | | |
 |---|---|
-| Lugares | **1148**, con descripción y categoría en 11 idiomas (lo coteja `auditar_datos.js`) |
+| Lugares | **1151**, con descripción y categoría en 11 idiomas (lo coteja `auditar_datos.js`) |
 | Líneas | **191** — 189 de guagua de TITSA (la 948, de verano, ya no está en su GTFS) + L1 y L2 del tranvía |
 | Paradas | **6.740** referencias sobre un catálogo de **2.561** marquesinas |
 | Idiomas | es · en · fr · de · it · nl · zh · zht · bg · **pl** — los diez terminados |
@@ -15794,6 +15794,11 @@ dónde sale cada dato, en `datos/verificado.json`.
 de donde los pone su mapa: hoy, a 22, 30, 5, 39 y 0 m. `probar_cielo_sitios.js` pulsa los siete botones y busca el mirador en la lupa en
 los once idiomas. Contra la app de antes, los tres controles nuevos salen en rojo.
 
+**Y las otras tres.** La misma pestaña cuenta la ruta de los siete paneles del cielo de Turismo de Tenerife, y a tres de sus seis paradas les pasaba
+lo mismo: Minas de San José, Los Azulejos y el Museo Etnográfico Juan Évora. Van con el punto del mapa del Parque, y con lo que allí hace falta saber: en
+Minas de San José sí se puede montar un telescopio; Los Azulejos tiene un sendero accesible de punta a punta, y sale también en «Accesible»; y el aparcamiento
+del museo se cierra a las 15:45. Los mismos dos controles las miran.
+
 ## Notas 146 y 148: «Su cuerpo», nueve fallos de la web y lo que dejaron por tocar (21 de diciembre)
 
 **De dónde sale.** El 20 de diciembre, a las 10:30 y a las 10:46, Jerome pasó dos avisos de quien probó la web
@@ -18856,11 +18861,11 @@ no la secundaria**.
 | Paradas o lugares fuera de Tenerife | **0** |
 | Parada repetida consecutiva en una línea | **0** |
 | `via` y `viaVuelta` con punto mal formado | **0** de 29.265 |
-| Lugares completos (id, nombre, categoría, coordenada, color, emoji) | **1148** |
-| Ids de lugar que cumplen `[a-z0-9-]` | **1148** |
+| Lugares completos (id, nombre, categoría, coordenada, color, emoji) | **1151** |
+| Ids de lugar que cumplen `[a-z0-9-]` | **1151** |
 | Con calidad de agua, y su año | **46** · 46 |
-| Con alias de búsqueda, que los 3 filtros leen | **104** |
-| Con aviso `warn`, y su tipo existe en `WARN_I18N` | **118** · 0 huérfanos |
+| Con alias de búsqueda, que los 3 filtros leen | **107** |
+| Con aviso `warn`, y su tipo existe en `WARN_I18N` | **119** · 0 huérfanos |
 | De esos, `warn:"mar"` | **50** |
 | URLs de lugar sin cifrar | **0** de 37 |
 
@@ -19001,6 +19006,8 @@ trazado, de 26.593 a 27.940, con los 2.663 de `viaVuelta`, la vuelta por donde n
 más de 2 paradas como terminal, de 7 a 4.
 Y el 26 de diciembre, de 1147 a 1148 lugares: el mirador del Tabonal Negro (nota 167), que «Dónde ir», en el panel del
 cielo, recomendaba sin ficha (dos filas más de `places[]` en cada idioma de `idiomas/*.json`: 2.620).
+Y ese mismo día, de 1148 a 1151: las otras tres paradas de la ruta de los paneles del cielo (siete filas más en cada
+idioma: 2.627).
 
 Lo que aparece y **viene de TITSA tal cual**: las paradas 5279 «La Romántica» y
 5280 «Geranios» comparten coordenada exacta en `stops.txt`, y 73 paradas no

@@ -161,6 +161,20 @@ const ok = (c, txt, det) => {
     if (!r.q || !r.sale || !/41[.,]1/.test(r.de)) malL.push(l + ': ' + JSON.stringify(r).slice(0, 160));
   }
   ok(!malL.length, 'en los ' + IDI.length + ' idiomas, la lupa encuentra el Tabonal Negro con el nombre que le da el panel, y su ficha está en ese idioma', malL.slice(0, 3).join(' · '));
+  /* y las otras tres paradas de la ruta de los paneles que no tenian ficha, con el nombre con que las escribe esa frase en cada idioma */
+  const PARADAS = { 'mir-minas-san-jose': { zh: '米纳斯德圣何塞', zht: '米納斯德聖何塞', bg: 'Минас де Сан Хосе', '': 'Minas de San José' }, 'mir-los-azulejos': { zh: '洛斯阿苏莱霍斯', zht: '洛斯阿蘇萊霍斯', bg: 'Лос Асулехос', '': 'Los Azulejos' },
+                    'museo-juan-evora': { zh: '胡安·埃沃拉博物馆', zht: '胡安·埃沃拉博物館', bg: 'Хуан Евора', pl: 'Évor', '': 'Juan Évora' } };
+  const malP3 = [];
+  for (const l of IDI) {
+    const r = await p.evaluate(async ([l, P]) => {
+      setLang(l); const ids = Object.keys(P), mal = [];
+      for (let i = 0; i < 40 && l !== 'es' && !ids.every(id => { const x = places.find(q => q.id === id); return x && x.desc[l] && x.cat[l]; }); i++) await new Promise(y => setTimeout(y, 100));
+      ids.forEach(id => { const q = P[id][l] || P[id]['']; if (!tx('cieloRutaPaneles').includes(q)) mal.push(id + ': la frase no dice «' + q + '»'); if (!places.some(x => x.id === id && buscaEnLugar(x, sinTildes(q)))) mal.push(id + ': no sale con «' + q + '»'); });
+      return mal;
+    }, [l, PARADAS]);
+    malP3.push(...r.map(x => l + ' ' + x));
+  }
+  ok(!malP3.length, 'y Minas de San José, Los Azulejos y el Museo Juan Évora, con el nombre que les da la frase de la ruta de los paneles', malP3.slice(0, 5).join(' · '));
 
   ok(!errores.length, 'sin errores de página', errores.slice(0, 3).join(' · '));
   await b.close();

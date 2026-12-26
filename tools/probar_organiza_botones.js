@@ -25,8 +25,8 @@
  *      el globo del lugar.
  *   3. «⭐+» con la sesion iniciada (un Supabase de mentira, como probar_cuenta.js): una sola peticion a favorites con
  *      los lugares del itinerario, cada uno una vez; sin sesion, ninguna; y el contador de favoritos al dia.
- *   4. «🔄 Otro» sin otro (Museos en el Sur por la mañana: son dos): el boton dice «😅 Sin más opciones» un momento y
- *      vuelve a «🔄 Otro»; las paradas no cambian. En los once idiomas, con su fila.
+ *   4. «🔄 Otro» sin otro (Museos en el Sur por la mañana, con los demas museos ya usados): el boton dice «😅 Sin más
+ *      opciones» un momento y vuelve a «🔄 Otro»; las paradas no cambian. En los once idiomas, con su fila.
  *   5. Con dos y con tres tipos elegidos, al cambiar de idioma el boton dice los tipos, en los once idiomas; con uno,
  *      «Crear itinerario →».
  *   6. Teclado y lector de pantalla: cada tarjeta de los cuatro pasos es un boton (rol y foco; su icono, escondido al
@@ -283,6 +283,9 @@ async function seccion(titulo, f) {
   await seccion('4. «🔄 Otro» cuando no queda otro (Museos, en el Sur, por la mañana)', async () => {
     const { ctx, p } = await abrir({ nombre: 'otro' });
     const ids = await planear(p, 'morning', ['museo'], 'sur', 'coche');
+    /* los demas museos de la zona, como ya usados: asi no queda otro, haya los que haya. Hasta la nota 167 eran dos justos, y
+       con el Museo Juan Évora quedaba uno por ofrecer */
+    await p.evaluate(() => { window.__sinOtro = () => places.forEach(x => { if (dpiCategorias().includes(x.category) && dpiEnZona(x)) dpUsedIds.add(x.id); }); window.__sinOtro(); });
     await toca(p, '#dpi-stop-0 .dp-swap-btn');
     await espera(250);
     const r = await p.evaluate(() => ({ boton: document.querySelector('#dpi-stop-0 .dp-swap-btn').textContent.trim(), fila: tx('sinMasOpciones'), ids: dpCurrentStops.map(x => x.id) }));
@@ -295,7 +298,7 @@ async function seccion(titulo, f) {
       const mal = [];
       for (const l of L) {
         setLang(l); await new Promise(r => setTimeout(r, 60));
-        dpiSwapOne(0);
+        window.__sinOtro(); dpiSwapOne(0);      // al cambiar de idioma se vuelve a pintar, y los usados se cuentan otra vez
         const b = document.querySelector('#dpi-stop-0 .dp-swap-btn');
         const fila = tx('sinMasOpciones');
         if (!fila || !b || b.textContent.trim() !== fila) mal.push(l + ': ' + (b && b.textContent.trim()));
