@@ -16332,6 +16332,57 @@ SOS, tres toques seguidos en la flecha salen de la app. Es otra línea del SOS y
 mar, con respuestas de mentira que tienen la forma de las de Open-Meteo (`tools/tiempo_prueba.js`). El fichero del
 calendario, abierto en un móvil. Y los textos nuevos no los ha mirado un revisor nativo.
 
+## Los tres modos: el SOS (26 de diciembre)
+
+**De dónde sale.** De la nota 162 de Jérôme, del 26 de diciembre de 2026: el cuarto bloque de los tres modos, empezando
+por el SOS (las vistas 13.1 a 13.3 del diseño V9). Va apagado, como los otros. Con los modos apagados cambia una sola
+cosa: en el panel SOS en búlgaro, una frase que acaba en fecha ya no lleva dos puntos seguidos («2026 г..»).
+
+**Regla: lo que hay que hacer en una emergencia está escrito en un solo sitio.** Las 25 guías, los teléfonos, las
+fuentes, la mochila y lo que pasa ahora son los de `modulos/emergencias.js`. El trozo nuevo, `modulos/modos-sos.js`, los
+coloca de otra manera y no copia ninguno. `probar_modos_sos.js` compara las guías con las del panel de siempre, palabra
+por palabra, en los once idiomas.
+
+**Regla: en todas las páginas del SOS, el 112 está a un toque.** Arriba, en medio y abajo del todo, y con la letra del
+móvil al 130 %. Lo mide la misma prueba. La excepción es la pantalla que parpadea de la señal: ahí está a dos, que
+primero hay que pararla.
+
+Lo que el panel de siempre no tiene:
+
+| Qué | Cómo |
+|---|---|
+| «¿Qué ha pasado?» | Diez situaciones; cada una lleva a su línea de la guía y la señala |
+| Buscar en las guías | Mira dentro de las 25, en el idioma de la app, sin tildes y con media palabra |
+| Escuchar una guía | La voz del móvil, línea a línea; sin voz para ese idioma, no sale el botón |
+| «Dónde estoy» | La posición se afina sola, con su margen y su hora. No se guarda, y el GPS se apaga al salir |
+| «Pedir ayuda a alguien» | Ocho frases en español y en inglés, a pantalla completa o en voz alta |
+| Urgencias | Las 16 que la app tiene abiertas 24 horas, de la más cercana a la más lejana, en línea recta |
+| La señal de socorro | Seis luces o pitidos en un minuto, y un minuto de espera |
+| El ritmo de la reanimación | 110 compresiones por minuto, 30 y 2 o solo compresiones, con el relevo cada dos minutos |
+
+- Lo que la guía no decía lleva su fuente en la misma página: la señal, el servicio de rescate de montaña de Croacia
+  (HGSS); la pausa de menos de diez segundos y el relevo, MedlinePlus. Los 110 por minuto están dentro de los 100 a 120
+  de la guía.
+- La app no manda la posición a nadie. Abre la hoja de compartir del móvil, y quien la usa elige. Al 112 se le llama.
+- En tableta, en ordenador y con el móvil tumbado, el panel de siempre con los colores del modo. Al girar el móvil no se
+  pierde la guía ni se para el ritmo.
+- Si el trozo no ha llegado (sin red la primera vez), se abre el panel de siempre.
+- Con un boletín del volcán de más de ocho días dice «Lectura no disponible», y con unos terremotos de más de seis horas,
+  desde cuándo no se comprueban: nunca un dato viejo como si fuera de ahora.
+
+**Regla: los trozos de los modos comparten los nombres de sus páginas.** El que se carga después le quita el nombre al de
+antes: al hacer este, «Todo el año» de las fiestas abría las guías de emergencia. La prueba mira ahora que no se repita
+ninguna página, ningún dibujo y ningún texto entre los cuatro.
+
+**Regla: una capa a pantalla entera empieza en `--tg-arriba`.** Sin conexión, que en el monte es lo normal, el cartel que
+lo dice tapaba la ✕ del ritmo y de la frase. `probar_cartel.js` mira ahora también las tres capas del SOS.
+
+**Los controles.** Nuevo, en `auditar.sh`: `probar_modos_sos.js`.
+
+**Lo que no se ha probado.** Ningún iPhone ni Android de verdad: ni la voz, ni el sonido con el móvil en silencio, ni el
+GPS en la calle. No se ha llamado al 112. No lo ha leído nadie de emergencias ni sanitario, y los textos nuevos, en los
+once idiomas, no los ha mirado un revisor nativo.
+
 ## La política de privacidad · lo que decía y lo que la app hace
 
 Decía dos cosas que no eran ciertas, en los diez idiomas:
@@ -25287,6 +25338,7 @@ Y cada bloque por separado, si hace falta:
 | `tools/probar_modos.js` | los tres modos: cambiar, «atrás», anchos, idiomas, contraste y la hora del sol |
 | `tools/probar_modos_dia.js` | los tres modos: Mi día, guaguas y A→B; cada hora, contra el horario de TITSA |
 | `tools/probar_modos_hoy.js` · `tools/tiempo_prueba.js` | los tres modos: el tiempo, el mar, los avisos, las fiestas, las gasolineras y el coche; el segundo contesta como Open-Meteo, para las pruebas |
+| `tools/probar_modos_sos.js` | los tres modos: el SOS; las guías, contra las del panel de siempre, y el 112 a un toque en todas las páginas |
 | `tools/modos_colores.js` | los colores de la app, por papeles: `--aplicar`, `--comprobar BASE` y `--pendientes` |
 | `tools/modos_isla.py` | la isla en dos zonas de «Mi día», del polígono oficial de los municipios |
 | `tools/modos_avisos.py` | la isla de «Avisos oficiales» en las tres zonas de AEMET, contra los contornos que ella manda |
