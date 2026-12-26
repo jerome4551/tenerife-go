@@ -15,7 +15,7 @@ Con la app servida en PUERTO (python3 -m http.server PUERTO):
     GDK_SCALE=2 LIBGL_ALWAYS_SOFTWARE=1 xvfb-run -a -s "-screen 0 1200x2000x24" \\
         /usr/bin/python3.12 tools/en_webkit.py PUERTO [--modo aventura|oro|jerome|no] [--idioma es] [--pantallas a,b]
         [--ancho 390] [--alto 844] [--salida CARPETA] [--espera 2] [--sin-red]
-Las que empiezan por hoy_ solo existen con un modo puesto. El tiempo y el mar son de mentira (tools/tiempo_prueba.js), y lo que
+Las que empiezan por hoy_ o por sos_ solo existen con un modo puesto. El tiempo y el mar son de mentira (tools/tiempo_prueba.js), y lo que
 traen los robots (avisos, precios…) sale con la hora de ahora; con --sin-red, ni lo uno ni lo otro.
 Con la maquina cargada, --espera 2 o 3: si no, la captura coge las pantallas a medio abrir.
 """
@@ -87,6 +87,21 @@ PANTALLAS = {
     'hoy_singps': ("HOY('singps', { mal: true })", 2000),
     'hoy_borrar': ("COCHE; HOY('borrar')", 2400),
     'hoy_compartir': ("COCHE; HOY('compartir', { q: 'coche' })", 2400),
+    # las del SOS (nota 162)
+    'sos_guias': ("HOY('guias')", 1300),
+    'sos_grupo': ("HOY('grupo', { g: 'mar' })", 1300),
+    'sos_indice': ("HOY('indice', { q: 'medusa' })", 1500),
+    'sos_guia': ("HOY('guia', { id: 'auxilios' })", 1700),
+    'sos_prep': ("HOY('prep')", 1400),
+    'sos_donde': ("GPS; HOY('donde')", 1700),
+    'sos_enviar': ("GPS; HOY('enviar')", 1500),
+    'sos_pedir': ("GPS; HOY('pedir')", 1500),
+    'sos_senales': ("HOY('senales')", 1300),
+    'sos_urgencias': ("GPS; HOY('urgencias')", 1700),
+    'sos_telefonos': ("HOY('telefonos')", 1300),
+    'sos_ritmo': ("HOY('guia', { id: 'auxilios' }); setTimeout(function () { MODOS.sos.ritmo(); }, 900)", 2600),
+    'sos_senal': ("HOY('senales'); setTimeout(function () { document.querySelector('#mo-hoy [data-op=empieza]').click(); }, 700)", 1500),
+    'sos_frase': ("GPS; HOY('pedir'); setTimeout(function () { document.querySelector('#mo-hoy [data-op=grande]').click(); }, 700)", 1700),
     'guaguas': ('toggleBusPanel()', 1100),
     'mar': ("document.getElementById('mar-btn').click()", 1500),
     'tiempo': ("document.getElementById('mc-btn').click()", 1300),
@@ -184,6 +199,7 @@ def pantalla():
     n = piden[E['i']]
     hace, ms = PANTALLAS[n]
     hace = (hace.replace('HOY(', 'MODOS.hoy.abrir(').replace('YO;', "MODOS.hoy.donde({ id: 'yo', n: '', lat: 28.0905, lng: -16.7365, puesta: false });")
+                .replace('GPS;', "(function (q) { Object.defineProperty(navigator, 'geolocation', { configurable: true, value: { watchPosition: function (f) { setTimeout(function () { f(q()); }, 60); return 1; }, getCurrentPosition: function (f) { f(q()); }, clearWatch: function () {} } }); })(function () { return { coords: { latitude: 28.0905, longitude: -16.7365, accuracy: 9, altitude: null }, timestamp: Date.now() }; });")
                 .replace('COCHE;', "localStorage.setItem('tenerife.coche', JSON.stringify({ v: 1, lat: 28.0786, lng: -16.7372, acc: 80, t: new Date(Date.now() - 7200000).toISOString(), nota: 'Planta 2 · Zona azul' }));")
                 .replace('MAPA', "(window.TG_MODOS && TG_MODOS.modo() && TG_MODOS.ir('mapa'))").replace('MODOS.', 'TG_MODOS.')
                 .replace('TG_TG_', 'TG_').replace("IR('teresitas')", "(window.TG_MODOS && TG_MODOS.modo() ? TG_MODOS.abrirLugar('teresitas') : (location.hash = '#lugar=teresitas'))"))
@@ -201,10 +217,10 @@ def pantalla():
         js(hace, lambda ha: GLib.timeout_add(int(ms * o.espera), lambda: errores(ha) and False))
         return False
 
-    # Los trozos de los modos se piden solos, uno detras de otro, y el ultimo es modos-hoy.js: hasta que no esta, no se toca nada
+    # Los trozos de los modos se piden solos, uno detras de otro, y el ultimo es modos-sos.js: hasta que no esta, no se toca nada
     # (20 s como mucho). Con un tiempo fijo, la maquina cargada daba un error que no era de la app (25-12-2026)
     def listo(q=0):
-        js('return !!(window.TG_MODOS && TG_MODOS.hoy);', lambda r: toca() if r == 'true' or q >= 100 else GLib.timeout_add(200, lambda: listo(q + 1)))
+        js('return !!(window.TG_MODOS && TG_MODOS.hoy && TG_MODOS.sos);', lambda r: toca() if r == 'true' or q >= 100 else GLib.timeout_add(200, lambda: listo(q + 1)))
         return False
 
     def dentro(_):

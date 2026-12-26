@@ -20,7 +20,7 @@ const ok = (c, txt, det) => {
   if (c) { bien++; console.log('  OK  ' + txt); }
   else { malos++; console.log('  MAL ' + txt + (det !== undefined ? '   -> ' + (typeof det === 'string' ? det : JSON.stringify(det)).slice(0, 700) : '')); }
 };
-/* pantalla: [como se abre, que tiene que estar a la vista, y que con un modo puesto si es otra cosa (nota 157)] */
+/* pantalla: [como se abre, que tiene que estar a la vista, y que con un modo puesto si es otra cosa (notas 157 y 162)] */
 const PANTALLAS = {
   inicio: ['', 'body'],
   mar: ["document.getElementById('mar-btn').click()", '#mar-panel', '#mo-hoy.open .v-mar'],
@@ -30,7 +30,11 @@ const PANTALLAS = {
   rutas: ['openRoutePanel()', '#route-panel'],
   guaguas: ['toggleBusPanel()', '#bus-panel'],
   asistente: ['openChatPanel()', '#chat-panel'],
-  sos: ['abrirSOS()', '#sos-panel, .sos-panel, [id^="sos"]'],
+  sos: ['abrirSOS()', '#sos-panel, .sos-panel, [id^="sos"]', '#mo-hoy.open .v-sos'],
+  /* las capas a pantalla entera del SOS de los modos: en el monte, sin conexion, es donde mas falta hacen (nota 162) */
+  ritmo: ["TG_MODOS.hoy.abrir('guia', { id: 'auxilios' }); setTimeout(() => TG_MODOS.sos.ritmo(), 500)", null, '.ms-capa.ms-rit'],
+  senal: ["TG_MODOS.hoy.abrir('senales'); setTimeout(() => document.querySelector('#mo-hoy [data-op=\"empieza\"]').click(), 500)", null, '.ms-capa.ms-luz'],
+  frase: ["TG_MODOS.hoy.abrir('pedir'); setTimeout(() => document.querySelector('#mo-hoy [data-op=\"grande\"]').click(), 500)", null, '.ms-capa.ms-gra'],
   antes: ["abrirAntes({ pest: 'hoy' })", '#antes-panel, [id^="antes"]', '#mo-hoy.open .v-antes'],
   coche: ['abrirCoche()', '[id*="coche"]', '#mo-hoy.open .v-coche'],
   perfil: ['abrirPerfil()', '#perfil-panel'],
@@ -62,13 +66,13 @@ const TAPADOS = () => {
   const abrir = async (ctx, modo) => {
     const p = await ctx.newPage(); p.on('pageerror', e => errores.push((modo || 'sin modo') + ': ' + String(e && e.stack || e).slice(0, 200)));
     await p.addInitScript(m => { localStorage.clear(); localStorage.setItem('tenerife.tour.seen', '99'); localStorage.setItem('tg_lang', 'es'); localStorage.setItem('tgo_cielo_guia', '1'); if (m) { localStorage.setItem('tenerife.modos', '1'); localStorage.setItem('tenerife.modo', JSON.stringify({ v: 1, m })); } }, modo);
-    await p.goto(APP, { waitUntil: 'load' }); if (modo) { await p.waitForFunction(() => window.TG_MODOS && TG_MODOS.modo(), null, { timeout: 30000 }); await p.waitForFunction(() => TG_MODOS.dia && TG_MODOS.hoy, null, { timeout: 9000 }).catch(() => {}); }
+    await p.goto(APP, { waitUntil: 'load' }); if (modo) { await p.waitForFunction(() => window.TG_MODOS && TG_MODOS.modo(), null, { timeout: 30000 }); await p.waitForFunction(() => TG_MODOS.dia && TG_MODOS.hoy && TG_MODOS.sos, null, { timeout: 9000 }).catch(() => {}); }
     await p.waitForTimeout(500); await p.evaluate(() => { const x = document.getElementById('v19-welcome-start'); if (x) x.click(); }); await p.waitForTimeout(900); return p;
   };
 
   console.log('\n1. Cada pantalla, sin conexion');
   for (const [que, w, h, modo] of [['en el movil', 390, 844, null], ['en pantalla grande', 1280, 800, null], ['en Modo aventura', 390, 844, 'aventura'], ['en Oro volcánico', 390, 844, 'oro'], ['en Jérôme le guía', 390, 844, 'jerome']]) {
-    const cola = Object.keys(PANTALLAS), mal = []; let n = 0, alto = 0;
+    const cola = Object.keys(PANTALLAS).filter(k => modo || PANTALLAS[k][1]), cuantas = cola.length, mal = []; let n = 0, alto = 0;
     await Promise.all([0, 1, 2].map(async () => {
       const ctx = await contexto(w, h);
       while (cola.length) {
@@ -80,7 +84,7 @@ const TAPADOS = () => {
       }
       await ctx.close();
     }));
-    ok(!mal.length && n > 20, que + ': ' + Object.keys(PANTALLAS).length + ' pantallas y ' + n + ' botones cerca de arriba, ninguno debajo del cartel (' + alto + ' px)', mal.slice(0, 8));
+    ok(!mal.length && n > 20, que + ': ' + cuantas + ' pantallas y ' + n + ' botones cerca de arriba, ninguno debajo del cartel (' + alto + ' px)', mal.slice(0, 8));
   }
 
   console.log('\n2. Con la hora del telefono encima, y al volver la conexion');

@@ -514,6 +514,8 @@ IGUAL_UI.it.push('+ 1 serie');
    2026, #120): «3 × 10 con 50 kg» y «3 serie con 50 kg». «con» es la misma preposición en las dos lenguas, y
    las marcas las rellena la app con cifras y con «serie», que ya es italiano */
 IGUAL_UI.it.push('{series} × {reps} con {kg} kg', '{series} con {kg} kg');
+/* «Infarto o ictus»: en italiano se dice con las mismas palabras (el SOS de los tres modos, 26-12-2026, nota 162) */
+IGUAL_UI.it.push('Infarto o ictus');
 
 /* Los nombres de sitio no se declaran a mano: se sacan del propio catalogo.
    El ultimo trozo de cada `cat` en castellano es siempre el municipio o el

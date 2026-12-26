@@ -38462,11 +38462,13 @@ function closePrivacyPanel() {
   }
   /* para quien trae capas suyas y se carga despues (los tres modos, modulos/modos.js): las pone debajo de todas las de
      aqui, o encima (las paginas de dentro de un panel, modulos/modos-dia.js, nota 155), y pide el orden cuando cambian.
-     abiertos() dice que hay abierto */
+     abiertos() dice que hay abierto, y cerrar(id) lo cierra: lo que se enseña en el mapa desde el SOS tiene que verse, se haya
+     abierto encima de lo que se haya abierto (modulos/modos-hoy.js, nota 162) */
   window.TG_ATRAS = {
     registrar: function (ps, encima) { PANELES = encima ? PANELES.concat(ps) : ps.concat(PANELES); pedirOrden(); },
     ordenar: pedirOrden,
-    abiertos: function () { return PANELES.filter(abierto).map(function (p) { return p[0]; }); }
+    abiertos: function () { return PANELES.filter(abierto).map(function (p) { return p[0]; }); },
+    cerrar: function (id) { cerrar(id); pedirOrden(); }
   };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', vigilar);
   else vigilar();

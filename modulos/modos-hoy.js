@@ -154,9 +154,14 @@
     "mhEn48": {"es": "48 h", "en": "48 h", "fr": "48 h", "de": "48 Std.", "it": "48 ore", "nl": "48 uur", "zh": "48 小时", "zht": "48 小時", "bg": "48 ч", "pl": "48 h", "ro": "48 de ore"},
     "mhNinguna48": {"es": "Ninguna en 48 h", "en": "None in 48 h", "fr": "Aucune en 48 h", "de": "Keine in 48 Std.", "it": "Nessuno in 48 ore", "nl": "Geen in 48 uur", "zh": "48 小时内没有", "zht": "48 小時內沒有", "bg": "Няма за 48 ч", "pl": "Brak w ciągu 48 h", "ro": "Niciuna în 48 de ore"},
     "mhGobierno": {"es": "Gobierno de Canarias", "en": "Government of the Canary Islands", "fr": "Gouvernement des Canaries", "de": "Regierung der Kanaren", "it": "Governo delle Canarie", "nl": "Regering van de Canarische Eilanden", "zh": "加那利群岛政府", "zht": "加那利群島政府", "bg": "Правителство на Канарските острови", "pl": "Rząd Wysp Kanaryjskich", "ro": "Guvernul Insulelor Canare"},
-    "mhVolcan": {"es": "Actividad volcánica", "en": "Volcanic activity", "fr": "Activité volcanique", "de": "Vulkanaktivität", "it": "Attività vulcanica", "nl": "Vulkanische activiteit", "zh": "火山活动", "zht": "火山活動", "bg": "Вулканична активност", "pl": "Aktywność wulkaniczna", "ro": "Activitate vulcanică"},
+    "mhVolcan": {"es": "Volcán y terremotos", "en": "Volcano and earthquakes", "fr": "Volcan et séismes", "de": "Vulkan und Erdbeben", "it": "Vulcano e terremoti", "nl": "Vulkaan en aardbevingen", "zh": "火山和地震", "zht": "火山和地震", "bg": "Вулкан и земетресения", "pl": "Wulkan i trzęsienia ziemi", "ro": "Vulcan și cutremure"},
     "mhSemaforo": {"es": "Semáforo: {c}", "en": "Traffic light: {c}", "fr": "Feu : {c}", "de": "Ampel: {c}", "it": "Semaforo: {c}", "nl": "Stoplicht: {c}", "zh": "信号灯：{c}", "zht": "信號燈：{c}", "bg": "Светофар: {c}", "pl": "Sygnalizacja: {c}", "ro": "Semafor: {c}"},
-    "mhVolcanX": {"es": "El semáforo volcánico y los últimos terremotos.", "en": "The volcanic traffic light and the latest earthquakes.", "fr": "Le feu volcanique et les derniers séismes.", "de": "Die Vulkan-Ampel und die letzten Erdbeben.", "it": "Il semaforo vulcanico e gli ultimi terremoti.", "nl": "Het vulkaanstoplicht en de laatste aardbevingen.", "zh": "火山信号灯和最近的地震。", "zht": "火山信號燈和最近的地震。", "bg": "Вулканичният светофар и последните земетресения.", "pl": "Wulkaniczna sygnalizacja i ostatnie trzęsienia ziemi.", "ro": "Semaforul vulcanic și ultimele cutremure."},
+    "mhVolcanX": {"es": "Fíjese en la hora y en quién publica cada dato.", "en": "Check the time and who publishes each figure.", "fr": "Regardez l’heure et qui publie chaque donnée.", "de": "Achten Sie auf die Uhrzeit und darauf, wer jede Angabe veröffentlicht.", "it": "Guardi l’ora e chi pubblica ogni dato.", "nl": "Let op het tijdstip en op wie elk gegeven publiceert.", "zh": "请留意每项数据的时间和发布机构。", "zht": "請留意每項資料的時間和發布機構。", "bg": "Обърнете внимание на часа и на това кой публикува данните.", "pl": "Ważna jest godzina i to, kto publikuje dane.", "ro": "Verificați ora și cine publică fiecare informație."},
+    "mhSinLecturaT": {"es": "Lectura no disponible", "en": "No reading available", "fr": "Données indisponibles", "de": "Keine Messwerte verfügbar", "it": "Dati non disponibili", "nl": "Geen gegevens beschikbaar", "zh": "暂无读数", "zht": "暫無讀數", "bg": "Няма налични данни", "pl": "Brak odczytu", "ro": "Date indisponibile"},
+    "mhSinLecturaX": {"es": "Sin datos recientes no se puede saber cómo está la isla. Mire las fuentes oficiales.", "en": "Without recent data there is no way to know how the island is. Check the official sources.", "fr": "Sans données récentes, on ne peut pas savoir où en est l’île. Consultez les sources officielles.", "de": "Ohne aktuelle Daten lässt sich nicht sagen, wie es um die Insel steht. Sehen Sie in den offiziellen Quellen nach.", "it": "Senza dati recenti non si può sapere come sta l’isola. Guardi le fonti ufficiali.", "nl": "Zonder recente gegevens is niet te zeggen hoe het met het eiland gaat. Kijk bij de officiële bronnen.", "zh": "没有最新数据，无法判断岛上的情况。请查看官方来源。", "zht": "沒有最新資料，無法判斷島上的情況。請查看官方來源。", "bg": "Без скорошни данни не може да се знае какво е положението на острова. Вижте официалните източници.", "pl": "Bez świeżych danych nie wiadomo, jaka jest sytuacja na wyspie. Trzeba sprawdzić oficjalne źródła.", "ro": "Fără date recente nu se poate ști cum este insula. Verificați sursele oficiale."},
+    "mhMapaSis": {"es": "Terremotos de los últimos 10 días. El tamaño, según la magnitud.", "en": "Earthquakes in the last 10 days. Size shows magnitude.", "fr": "Séismes des 10 derniers jours. La taille indique la magnitude.", "de": "Erdbeben der letzten 10 Tage. Die Größe zeigt die Magnitude.", "it": "Terremoti degli ultimi 10 giorni. La dimensione indica la magnitudo.", "nl": "Aardbevingen van de laatste 10 dagen. De grootte geeft de magnitude aan.", "zh": "最近 10 天的地震。圆圈大小表示震级。", "zht": "最近 10 天的地震。圓圈大小表示規模。", "bg": "Земетресения от последните 10 дни. Размерът показва магнитуда.", "pl": "Trzęsienia ziemi z ostatnich 10 dni. Wielkość koła oznacza magnitudę.", "ro": "Cutremure din ultimele 10 zile. Mărimea cercului arată magnitudinea."},
+    "mhPoblacion": {"es": "Avisos a la población", "en": "Warnings to the public", "fr": "Alertes à la population", "de": "Warnungen an die Bevölkerung", "it": "Avvisi alla popolazione", "nl": "Waarschuwingen aan de bevolking", "zh": "向公众发布的警报", "zht": "向民眾發布的警報", "bg": "Предупреждения към населението", "pl": "Ostrzeżenia dla ludności", "ro": "Avertizări pentru populație"},
+    "mhFuentes": {"es": "Consultar fuentes", "en": "See the sources", "fr": "Consulter les sources", "de": "Quellen ansehen", "it": "Consultare le fonti", "nl": "Bronnen raadplegen", "zh": "查看来源", "zht": "查看來源", "bg": "Вижте източниците", "pl": "Zobacz źródła", "ro": "Consultați sursele"},
     "mhAvisosZona": {"es": "Consultar avisos de zona", "en": "See warnings by area", "fr": "Voir les alertes par zone", "de": "Warnungen nach Zone", "it": "Vedere le allerte di zona", "nl": "Waarschuwingen per zone", "zh": "查看区域预警", "zht": "查看區域預警", "bg": "Предупреждения по зони", "pl": "Ostrzeżenia dla rejonu", "ro": "Avertizări pe zone"},
     "mhAvisoT": {"es": "Aviso de zona", "en": "Area warning", "fr": "Alerte de zone", "de": "Zonenwarnung", "it": "Allerta di zona", "nl": "Waarschuwing per zone", "zh": "区域预警", "zht": "區域預警", "bg": "Предупреждение за зона", "pl": "Ostrzeżenie dla rejonu", "ro": "Avertizare de zonă"},
     "mhAvisoX": {"es": "Compruebe la hora de la consulta antes de fiarse.", "en": "Check when it was last read before relying on it.", "fr": "Vérifiez l’heure de la consultation avant de vous y fier.", "de": "Prüfen Sie den Zeitpunkt der Abfrage, bevor Sie sich darauf verlassen.", "it": "Controlli l’ora della consultazione prima di fidarsi.", "nl": "Controleer het tijdstip voordat u erop vertrouwt.", "zh": "参考前请先查看查询时间。", "zht": "參考前請先查看查詢時間。", "bg": "Проверете часа на справката, преди да разчитате на нея.", "pl": "Przed skorzystaniem warto sprawdzić godzinę odczytu.", "ro": "Verificați ora consultării înainte de a vă baza pe ea."},
@@ -344,6 +349,7 @@
     "mhUsarCoche": {"es": "Usar el aparcamiento", "en": "Use the parking spot", "fr": "Utiliser la place de parking", "de": "Parkplatz verwenden", "it": "Usare il parcheggio", "nl": "De parkeerplek gebruiken", "zh": "使用停车位置", "zht": "使用停車位置", "bg": "Мястото на колата", "pl": "Użyj miejsca parkowania", "ro": "Folosiți locul de parcare"},
     "mhSinEnviar": {"es": "Salir sin enviar", "en": "Leave without sending", "fr": "Quitter sans envoyer", "de": "Ohne Senden verlassen", "it": "Uscire senza inviare", "nl": "Weggaan zonder te versturen", "zh": "不发送并退出", "zht": "不傳送並離開", "bg": "Изход без изпращане", "pl": "Wyjście bez wysyłania", "ro": "Ieșiți fără a trimite"},
     "mhDestinatario": {"es": "Elegir destinatario", "en": "Choose who to send it to", "fr": "Choisir le destinataire", "de": "Empfänger wählen", "it": "Scegliere il destinatario", "nl": "Ontvanger kiezen", "zh": "选择收件人", "zht": "選擇收件人", "bg": "Изберете получател", "pl": "Wybierz odbiorcę", "ro": "Alegeți destinatarul"},
+    "mhCopiar": {"es": "Copiar", "en": "Copy", "fr": "Copier", "de": "Kopieren", "it": "Copiare", "nl": "Kopiëren", "zh": "复制", "zht": "複製", "bg": "Копирайте", "pl": "Skopiuj", "ro": "Copiați"},
     "mhMensajeCoche": {"es": "El coche está aquí: {c}", "en": "The car is here: {c}", "fr": "La voiture est ici : {c}", "de": "Das Auto steht hier: {c}", "it": "L’auto è qui: {c}", "nl": "De auto staat hier: {c}", "zh": "车在这里：{c}", "zht": "車在這裡：{c}", "bg": "Колата е тук: {c}", "pl": "Samochód stoi tutaj: {c}", "ro": "Mașina este aici: {c}"}
   };
   Object.keys(MODOS_HOY_UI).forEach(function (k) { U.UI[k] = MODOS_HOY_UI[k]; });
@@ -447,13 +453,23 @@
   function apuntarY() { var a = arriba(); if (a && abierto()) a.y = P.scrollTop; }
   /* debajo puede haber un modulo de los que ocupan la pantalla entera (el pase, el SOS): entonces va encima de el */
   function alto() { return ['sos-panel', 'pase-panel', 'perfil-panel', 'cuerpo-panel'].some(function (id) { var e = $(id); return !!e && !e.hidden && e.getClientRects().length > 0; }); }
-  /* el SOS va por encima de todo; si la pagina se abrio desde el, primero se quita ella */
-  function sos(g) { if (P.classList.contains('alto')) cerrar(true); window.abrirSOS(g); }
+  /* …y el SOS se puede abrir encima de cualquier cosa (la bienvenida, el asistente, el 3D): si algo tapa la pagina, sube */
+  function tapada() { var e = D.elementFromPoint(innerWidth / 2, innerHeight / 3); return !!e && !P.contains(e); }
+  /* el SOS es otra pagina de este panel (modulos/modos-sos.js): «atras» vuelve a donde se estaba. Si ese trozo no ha llegado, el
+     panel de siempre, que va por encima de todo; si la pagina se abrio desde el, primero se quita ella */
+  function sos(g) { if (M.sos) { M.sos.abrir(g); return; } if (P.classList.contains('alto')) cerrar(true); window.abrirSOS(g); }
+  /* lo que pone la cabecera: el sitio de la app en el que se esta. Los avisos, si se abren desde el SOS, son de «Ayuda» */
+  var TITULO = {}; Object.keys(DECOCHE).forEach(function (k) { TITULO[k] = 'modoCoche'; });
+  function titulo() { var a = arriba(), de = a && TITULO[a.v]; if (!de && PILA.some(function (x) { return TITULO[x.v] === 'msAyuda'; })) de = 'msAyuda'; return T(de || 'modoHoy'); }
+  /* se ha pintado otra pagina, o se ha cerrado el panel: quien tenga algo en marcha en la de antes (la voz, el GPS) lo para */
+  var ENPAG = '';
+  function avisarPagina() { var a = arriba(), v = abierto() && a ? a.v : ''; if (v === ENPAG) return; ENPAG = v; try { P.dispatchEvent(new CustomEvent('mo-pagina', { detail: v })); } catch (e) {} }
   function abrir(v, d) {
     if (!activo()) return;
     quitarCapa(); if (G.hayHoja()) cerrarHoja();
     if (!abierto()) { foco = D.activeElement; P.classList.toggle('alto', alto()); P.classList.add('open'); }
     PILA = [{ v: v, d: d || {}, y: 0 }]; pintar(true);
+    if (!P.classList.contains('alto') && tapada()) P.classList.add('alto');
   }
   /* una pagina mas; si ya esta en la pila, se vuelve a ella en vez de dar vueltas */
   function ver(v, d) {
@@ -462,11 +478,14 @@
     if (i >= 0) { PILA.length = i + 1; if (d) PILA[i].d = d; PILA[i].y = 0; } else PILA.push({ v: v, d: d || {}, y: 0 });
     pintar(true);
   }
+  /* las paginas que habia, tal como estaban */
+  function poner(l) { if (!activo() || abierto()) return; quitarCapa(); foco = D.activeElement; P.classList.toggle('alto', alto()); P.classList.add('open'); PILA = l; pintar(true); if (!P.classList.contains('alto') && tapada()) P.classList.add('alto'); }
   function volver() { if (PILA.length > 1) { PILA.pop(); pintar(true); } else cerrar(); }
   function cerrar(sinFoco) {
     if (!abierto()) return;
     if (G.hayHoja()) cerrarHoja();
     devolver(); P.classList.remove('open', 'alto', 'mo-baja'); PILA = []; P.lastChild.textContent = '';
+    avisarPagina();
     var f = foco; foco = null;
     if (sinFoco !== true) try { if (f && f.isConnected) f.focus({ preventScroll: true }); } catch (e) {}
     U.pintarBarra(); U.ordenar();
@@ -474,15 +493,16 @@
   function pintar(nueva) {
     var p = arriba(); if (!p || !abierto()) return;
     var c = P.lastChild, a = D.activeElement, k = !nueva && a && c.contains(a) ? a.getAttribute('data-k') : null, y = P.scrollTop, xs = nueva ? [] : Array.prototype.map.call(c.querySelectorAll('.mo-chs.eleg, .mo-hrs'), function (g) { return g.scrollLeft; });
-    devolver(); P.setAttribute('data-mo', p.v); G.cabecera(P.firstChild, T(DECOCHE[p.v] ? 'modoCoche' : 'modoHoy'), volver);
+    devolver(); P.setAttribute('data-mo', p.v); P.setAttribute('aria-label', titulo()); G.cabecera(P.firstChild, titulo(), volver);
     c.textContent = ''; c.className = 'mo-d mo-h v-' + p.v;
     PINTA[p.v](c, p.d);
     Array.prototype.forEach.call(c.querySelectorAll('.mo-chs.eleg, .mo-hrs'), function (g, i) { if (xs[i]) g.scrollLeft = xs[i]; });
     P.scrollTop = nueva ? p.y || 0 : y; G.rodar(P); encajar();
     if (k) { var f = c.querySelector('[data-k="' + k + '"]'); if (f) f.focus({ preventScroll: true }); }
     if (nueva) { var t1 = c.querySelector('h1'); if (t1) try { t1.focus({ preventScroll: true }); } catch (e) {} }
-    U.pintarBarra(); U.ordenar();
+    U.pintarBarra(); U.ordenar(); avisarPagina();
   }
+  var ENCAJAN = [];   // las rejillas de otros trozos: [cual, que palabras, que pasos]
   function encajar() {
     if (!abierto() || !P.clientWidth) return; G.encajar(P);
     /* en una fila de botones que se desliza, el elegido, a la vista */
@@ -490,6 +510,7 @@
     P.querySelectorAll('.mo-dos-f').forEach(function (g) { U.encajar(g, '.mo-ft > span', ['mo-prieta', 'mo-parte']); });
     P.querySelectorAll('.mo-dos-b').forEach(function (g) { U.encajar(g, 'button > strong', ['mo-prieta', 'mo-parte']); });
     P.querySelectorAll('.mo-cli .z').forEach(function (g) { U.encajar(g, 'h2', ['mo-prieta', 'mo-parte']); });
+    ENCAJAN.forEach(function (x) { P.querySelectorAll(x[0]).forEach(function (g) { U.encajar(g, x[1], x[2]); }); });
   }
   /* algo ha llegado o ha cambiado: si se esta mirando, se pinta otra vez en su sitio. De una vez, aunque lleguen varias cosas */
   var pedido = null;
@@ -503,6 +524,7 @@
   var VISTO = {}, MAL = {};
   function tocaPedir(k, ms) { var n = Date.now(); if (VISTO[k] && n - VISTO[k] < (ms || 60000)) return false; VISTO[k] = n; return true; }
   function otraVez(k) { return { t: T('mhReintentar'), i: 'rotate-ccw', f: function () { VISTO[k] = 0; MAL[k] = false; pintar(false); } }; }
+  function unaVez(k) { var o = otraVez(k); return bt({ cls: 'mo-chp', 'data-op': 'otravez', 'data-k': 'otravez', toque: o.f }, [ic(o.i), h('span', { txt: o.t })]); }
 
   /* «Báñese hoy aquí» es un bloque de siempre, que vive en el panel del mar: se trae mientras se mira, y se devuelve */
   var PRESTADO = null;
@@ -533,9 +555,16 @@
     if (!CAPA) return; var c = CAPA; quitarCapa(); if (c.mal) c.mal();
     U.ir(c.vista); PILA = c.pila; foco = c.foco; P.classList.add('open'); pintar(true);
   }
+  /* lo que se enseña en el mapa tiene que verse. El SOS se abre encima de cualquier cosa, y desde el se va al mapa: la bienvenida, el
+     cielo, el asistente, «Su cuerpo» o el pase, si estaban debajo, se cierran */
+  function despejar() {
+    try { window.TG_ATRAS.abiertos().forEach(function (id) { if (!/^m(odo|o|s)-/.test(id)) window.TG_ATRAS.cerrar(id); }); } catch (e) {}
+    ['TG_CUERPO', 'TG_PASE', 'TG_PERFIL', 'TG_ISLA3D', 'TG_HORIZONTE'].forEach(function (n) { try { if (window[n] && (!window[n].abierto || window[n].abierto())) window[n].cerrar(); } catch (e) {} });
+    var w = $('v19-welcome'); if (w && !w.classList.contains('hidden') && w.style.display !== 'none') $('v19-welcome-start').click();
+  }
   function ponerCapa(o, barra) {
     apuntarY(); var c = { g: window.L.layerGroup(), pila: PILA.slice(), vista: S.vista, foco: foco, barra: barra, ps: [], mal: o.mal };
-    cerrar(true); U.cerrarPaneles(); U.ir('mapa'); try { map.closePopup(); } catch (e) {}
+    cerrar(true); U.cerrarPaneles(); despejar(); U.ir('mapa'); try { map.closePopup(); } catch (e) {}
     CAPA = c; c.g.addTo(map); D.body.appendChild(barra); H.classList.add('mo-con-capa'); H.classList.toggle('mo-capa-sola', !o.lugares);
     U.ordenar(); return c;
   }
@@ -861,10 +890,10 @@
   /* ══ 10.4 · LOS AVISOS OFICIALES ════════════════════════════════════════════════════════════════════════════════════
      AEMET, el Gobierno de Canarias, INVOLCAN y el IGN, cada uno con su hora. Con la regla de siempre: «sin avisos» solo se dice
      si se ha podido comprobar hace menos de seis horas; si no, se dice desde cuando no, y se manda a la web oficial. */
-  var VIVO = false, pideCoche = null;
+  var VIVO = false, pideCoche = null, DESOS = [];   // DESOS: las paginas de modulos/modos-sos.js
   /* los textos y los datos de esas fuentes son los del SOS (modulos/emergencias.js) y los de «Antes de salir»: se piden al hacer falta */
   function conSos() {
-    var ver5 = function () { repintar('playas', 'avisos', 'alertas', 'volcan', 'antes'); };
+    var ver5 = function () { repintar.apply(null, ['playas', 'avisos', 'alertas', 'volcan', 'antes'].concat(DESOS)); };
     if (window.TG_SOS) { if (tocaPedir('vivo', 10 * 60000)) window.TG_SOS.cargarVivo().then(function () { VIVO = true; ver5(); }, function () { VIVO = true; ver5(); }); return window.TG_SOS; }
     if (tocaPedir('sos')) window.TG_SOS_CARGAR().then(ver5, function () { MAL.sos = true; ver5(); });
     return null;
@@ -963,23 +992,45 @@
     c.appendChild(pieFuera({ t: T('mhVerGobierno'), u: GOB }));
   };
 
-  /* el volcan: el semaforo del ultimo boletin de INVOLCAN y los terremotos del IGN */
+  /* 13.3 · EL VOLCAN Y LOS TERREMOTOS ── el semaforo del ultimo boletin de INVOLCAN y los terremotos del IGN, tambien en la isla. Sin
+     datos recientes no se dice nada de como esta: se dice que no se sabe, y donde mirarlo */
+  function mapaSismos(l) {
+    /* la isla entera, y el mar de alrededor si hizo falta: los hay entre Tenerife y Gran Canaria */
+    var ps = l.map(function (x) { return { q: px({ lat: x.lat, lng: x.lon }), m: x.m }; }), a = 0, b = 0, z = ISLA.w, y = ISLA.h;
+    ps.forEach(function (p) { a = Math.min(a, p.q[0] - 34); b = Math.min(b, p.q[1] - 34); z = Math.max(z, p.q[0] + 34); y = Math.max(y, p.q[1] + 34); });
+    var k = Math.max(1, (z - a) / ISLA.w, (y - b) / ISLA.h);
+    /* los pequeños, encima de los grandes, que si no los taparian */
+    return h('div', { cls: 'mo-isla con' }, [SVG('svg', { viewBox: [a, b, z - a, y - b].map(function (n) { return n.toFixed(1); }).join(' '), preserveAspectRatio: 'xMidYMid meet', role: 'img', 'aria-label': T('mhMapaSis') }, [G.relieve()].concat(ps.sort(function (p, q) { return q.m - p.m; }).map(function (p) {
+      return SVG('circle', { cx: p.q[0].toFixed(1), cy: p.q[1].toFixed(1), r: (k * Math.max(5, 4 + p.m * 5)).toFixed(1), 'class': 'sis' + (p.m >= 3 ? ' f' : ''), 'stroke-width': (2 * k).toFixed(1) });
+    }))), G.credito()]);
+  }
   PINTA.volcan = function (c) {
-    var q = conSos(), s = q && q.estado.semaforo, si = vivo('semaforo'), t = q && q.estado.sismos, ti = vivo('sismos'), va = q && !VIVO && !s;
-    c.appendChild(intro({ t: T('mhVolcan'), x: T('mhVolcanX'), liso: true, j: 'sol' }));
-    if (!q || va) { falta(c, 'sos'); if (!MAL.sos) c.appendChild(pieFuera({ t: T('mhVerInvolcan'), u: 'https://www.involcan.org/' })); return; }
-    if (si) c.appendChild(h('section', { cls: 'mo-tj sema' }, [h('div', { cls: 'luces', 'aria-hidden': 'true' }, ['verde', 'amarillo', 'naranja', 'rojo'].map(function (k) { return h('i', { cls: k + (k === si.color ? ' si' : '') }); })), h('h2', { txt: T('mhSemaforo', { c: q.t('sosColor_' + si.color) }) }), h('p', { txt: q.t('sosSemaforoBoletin', { f: q.fechaLarga(q.diaIso(si.boletin)), c: q.t('sosColor_' + si.color) }) }), h('p', { cls: 'f', txt: q.t('sosSemaforoNota') })]));
-    else c.appendChild(estado({ cls: 'mal', i: 'cloud-off', t: T('mhNoAct'), x: s ? q.t('sosSemaforoViejo', { f: q.fechaLarga(q.diaIso(s.boletin)) }) : T('mhNoSabemos') }));
+    var q = conSos(), s = q && q.estado.semaforo, si = vivo('semaforo'), t = q && q.estado.sismos, ti = vivo('sismos'), va = q ? !VIVO && !s : !MAL.sos;
+    c.appendChild(intro({ t: T('mhVolcan'), x: T('mhVolcanX'), liso: true, j: false }));
+    if (va) c.appendChild(espera());
+    else if (si) c.appendChild(h('section', { cls: 'mo-tj sema' }, [h('div', { cls: 'luces', 'aria-hidden': 'true' }, ['verde', 'amarillo', 'naranja', 'rojo'].map(function (k) { return h('i', { cls: k + (k === si.color ? ' si' : '') }); })), h('h2', { txt: T('mhSemaforo', { c: q.t('sosColor_' + si.color) }) }), h('p', { txt: q.t('sosSemaforoBoletin', { f: q.fechaLarga(q.diaIso(si.boletin)), c: q.t('sosColor_' + si.color) }) }), h('p', { cls: 'f', txt: q.t('sosSemaforoNota') })]));
+    else c.appendChild(estado({ cls: 'mal', i: 'circle-alert', t: T('mhSinLecturaT'), x: T('mhSinLecturaX'), ks: s ? [h('p', { cls: 'f', txt: q.t('sosSemaforoViejo', { f: q.fechaLarga(q.diaIso(s.boletin)) }) })] : null }));
+    if (!q) { if (!va) c.appendChild(h('div', { cls: 'mo-chs' }, unaVez('sos'))); c.appendChild(pie({ t: T('mhFuentes'), i: 'external-link', f: fuentesVolcan })); return; }
     c.appendChild(h2(q.t('sosSismosTitulo')));
-    if (!ti) c.appendChild(nota(t ? q.t('sosSismosViejo', { f: q.fechaLarga(new Date(t.consultado)) + ' ' + q.hora(new Date(t.consultado)) }) : T('mhNoSabemos'), 'cloud-off', 'mal'));
+    if (!ti) c.appendChild(va ? espera() : nota(t ? q.t('sosSismosViejo', { f: q.fechaLarga(new Date(t.consultado)) + ' ' + q.hora(new Date(t.consultado)) }) : T('mhNoSabemos'), 'cloud-off', 'mal'));
     else if (!ti.sismos.length) c.appendChild(nota(q.t('sosSismosNinguno'), 'check'));
     else {
+      c.appendChild(mapaSismos(ti.sismos)); c.appendChild(ayuda(T('mhMapaSis')));
       c.appendChild(lista(ti.sismos.slice(0, 6).map(function (x) { return h('div', { cls: 'mo-fl-l' }, [h('b', { cls: 'mag' + (x.m >= 3 ? ' f' : ''), txt: q.numero(x.m, 1) }), h('span', { cls: 't' }, [h('strong', { txt: x.lugar, translate: 'no', 'data-sin-traducir': 'nombre de lugar del IGN' }), h('small', { txt: q.haceCuanto(Date.now() - Date.parse(x.t)) })])]); })));
       c.appendChild(ayuda(q.t('sosSismosCuantos', { n: ti.sismos.length, d: 10 }) + '\u00a0· ' + q.t('sosSismosNota')));
     }
-    c.appendChild(ops([{ id: 'guia', i: 'life-buoy', t: q.t('sosGuiaSemaforo'), s: T('mhQueHacer'), f: function () { sos('semaforo'); } }, { id: 'ign', i: 'activity', t: T('mhVerIgn'), s: 'ign.es', u: ti ? ti.web : 'https://www.ign.es/web/ign/portal/vlc-ultimo-terremoto/-/terremotos-canarias/get10dias' }]));
-    c.appendChild(pieFuera({ t: T('mhVerInvolcan'), u: 'https://www.involcan.org/' }));
+    c.appendChild(ops([
+      { id: 'guia', i: 'triangle-alert', t: q.t('sosGuiaSemaforo'), s: T('mhQueHacer'), f: function () { sos('semaforo'); } },
+      { id: 'sismo', i: 'activity', t: q.t('sosGuiaSismo'), s: q.t('sosGrupoTierra'), f: function () { sos('sismo'); } },
+      { id: 'poblacion', i: 'shield-alert', t: T('mhPoblacion'), s: T('mhGobierno'), f: function () { ver('alertas'); } },
+      { id: 'ign', i: 'external-link', t: T('mhVerIgn'), s: 'ign.es', u: ti ? ti.web : q.urls.ignCanarias }]));
+    c.appendChild(pie({ t: T('mhFuentes'), i: 'external-link', f: fuentesVolcan }));
   };
+  /* quien lo publica: el boletin de cada semana y las webs oficiales, las mismas que en «Qué pasa ahora» del SOS de siempre */
+  function fuentesVolcan() {
+    var q = window.TG_SOS, l = q ? [['involcan', 'sosEstadoSemaforo'], ['ignCanarias', 'sosEstadoSismos'], ['alertas', 'sosEstadoAlertas'], ['cabildo', 'sosEstadoCabildo']].map(function (x) { return { u: q.urls[x[0]], t: q.t(x[1]) }; }) : [{ u: 'https://www.involcan.org/', t: T('mhVerInvolcan') }, { u: GOB, t: T('mhVerGobierno') }];
+    hoja(T('mhFuentes'), [h('div', { cls: 'mo-enls' }, l.map(function (x) { return enlace({ u: x.u, t: x.t, i: 'info' }); }))]);
+  }
 
   /* ══ 10.6 · ANTES DE UNA VISITA ══ lo de «Antes de salir» (modulos/antes.js), a la montaña o a la costa */
   var COSTA = { playa: 1, piscinas: 1, surf: 1, windsurf: 1, kayak: 1, buceo: 1, pesca: 1, faros: 1, puerto_ocio: 1 }, MONTE = { senderismo: 1, montana: 1, escalada: 1, mirador: 1, naturaleza: 1, camping: 1, barbacoa: 1, parapente: 1, ciclismo: 1 };
@@ -1484,11 +1535,17 @@
     var q = window.TG_COCHE, m = encodeURIComponent(txt);
     if (navigator.share) { navigator.share({ text: txt }).catch(function (e) { if (!e || e.name !== 'AbortError') aElegir(); }); return; }
     aElegir();
+    /* sin el modulo del coche (de el son los textos del SMS) quedan WhatsApp y copiar: el SOS manda su posicion con esto */
     function aElegir() {
       hoja(T('mhDestinatario'), [h('div', { cls: 'mo-enls' }, [enlace({ u: 'https://wa.me/?text=' + m, t: 'WhatsApp', i: 'message-square-text' }),
-        h('a', { cls: 'mo-enl', href: 'sms:?&body=' + m }, [ic('phone'), h('span', { txt: q.t('cocheSms') }), ic('chevron-right', 'mo-fl')]),
-        bt({ cls: 'mo-enl', 'data-op': 'copiar', toque: function () { var mal = function () { cerrarHoja(); hoja(T('mhVaAEnviar'), [h('textarea', { cls: 'mo-txt', readonly: true, rows: 5, txt: txt })]); }; try { navigator.clipboard.writeText(txt).then(function () { cerrarHoja(); U.aviso(X('copiadoPapeles')); }, mal); } catch (e) { mal(); } } }, [ic('copy'), h('span', { txt: q.t('cocheCopiar') }), ic('chevron-right', 'mo-fl')])]), h('p', { txt: q.t('cocheSmsNota') })]);
+        q ? h('a', { cls: 'mo-enl', href: 'sms:?&body=' + m }, [ic('phone'), h('span', { txt: q.t('cocheSms') }), ic('chevron-right', 'mo-fl')]) : null,
+        bt({ cls: 'mo-enl', 'data-op': 'copiar', toque: function () { copiar(txt); } }, [ic('copy'), h('span', { txt: T('mhCopiar') }), ic('chevron-right', 'mo-fl')])]), q ? h('p', { txt: q.t('cocheSmsNota') }) : null]);
     }
+  }
+  /* al portapapeles; si el movil no deja, el texto a la vista, para copiarlo a mano */
+  function copiar(txt) {
+    var mal = function () { cerrarHoja(); hoja(T('mhVaAEnviar'), [h('textarea', { cls: 'mo-txt', readonly: true, rows: 5, txt: txt })]); };
+    try { navigator.clipboard.writeText(txt).then(function () { cerrarHoja(); U.aviso(X('copiadoPapeles')); }, mal); } catch (e) { mal(); }
   }
 
   /* ══ ARRANQUE ══════════════════════════════════════════════════════════════════════════════════════════════════════ */
@@ -1499,6 +1556,12 @@
     var v; try { Object.defineProperty(window, n, { configurable: true, enumerable: true, get: function () { return v; }, set: function (x) { v = x; if (x) hacer(x); } }); } catch (e) {}
   }
   function enSuLugar(id, clase, pagina) { return function (q) { var base = q.abrir; q.abrir = function (o) { if (!activo()) return base.apply(this, arguments); var p = $(id); if (p) p.hidden = true; H.classList.remove(clase); pagina(o); }; }; }
+  /* al girar el movil (o en una pantalla grande) estan los paneles de siempre. Una guia de emergencia no se pierde por eso: sigue en el
+     suyo. Con el ritmo o la señal en marcha, a pantalla entera, no se toca nada hasta que se quiten */
+  function girado() {
+    if (activo()) { encajar(); return; } if (M.sos && M.sos.ocupado()) return;
+    var a = arriba(), l = PILA.slice(); apuntarY(); quitarCapa(); if (abierto()) { cerrar(true); if (a && M.sos) M.sos.girar(a, l); }
+  }
   function pagAntes(o) { if (o && o.pest === 'reservas') dentroDe(['antes'], 'reservas'); else abrir('antes'); }
   function pagCoche() { abrir('coche'); }
   function iniciar() {
@@ -1520,24 +1583,27 @@
     /* lo que llega solo: el mar, los avisos y los precios */
     MAR.mira = function () { return activo() && viendo('mar', 'costas', 'antes', 'revisar'); }; MAR.alPintar = function () { repintar('mar', 'costas', 'antes', 'revisar'); };
     envolver('banoALaVista', function (base, a) { return viendo('playas') || base.apply(this, a); });
-    envolver('renderWxAlerts', function (base, a) { var r = base.apply(this, a); repintar('avisos', 'aviso', 'antes', 'revisar', 'tiempo', 'mar', 'costas'); return r; });
+    envolver('renderWxAlerts', function (base, a) { var r = base.apply(this, a); repintar('avisos', 'aviso', 'antes', 'revisar', 'tiempo', 'mar', 'costas', 'sos'); return r; });
     envolver('aplicarPreciosGas', function (base, a) { var r = base.apply(this, a); repintar('gas', 'precios', 'gasolinera'); return r; });
     S.cerrarHoy = function () { cerrar(true); quitarCapa(); };
     var antes = S.seccion; S.seccion = function () { return activo() && abierto() ? (DECOCHE[arriba().v] ? 'mo-nav-mapa' : 'mo-nav-mas') : antes ? antes() : null; };
-    if (window.TG_ATRAS) window.TG_ATRAS.registrar([1, 2, 3, 4, 5, 6, 7, 8, 9].map(function (n) { return ['mo-hoy-' + n, null, function () { return abierto() && PILA.length >= n; }, volver]; }).concat([['mo-capa', null, function () { return !!CAPA; }, volverDeCapa]]), true);
+    if (window.TG_ATRAS) window.TG_ATRAS.registrar([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12].map(function (n) { return ['mo-hoy-' + n, null, function () { return abierto() && PILA.length >= n; }, volver]; }).concat([['mo-capa', null, function () { return !!CAPA; }, volverDeCapa]]), true);
     /* lo puesto en el mapa se quita al irse de el o al usar sus filtros y su busqueda */
     new MutationObserver(function () { if (CAPA && H.getAttribute('data-vista') !== 'mapa') quitarCapa(); }).observe(H, { attributes: true, attributeFilter: ['data-vista'] });
     D.addEventListener('click', function (e) { if (CAPA && e.target.closest && e.target.closest('.mo-chips, .search-bar-wrap')) quitarCapa(); }, true);
     P.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !G.hayHoja()) volver(); });
     /* volver a la app despues de un rato: lo de «ahora» ya no es de ahora */
-    D.addEventListener('visibilitychange', function () { if (D.visibilityState === 'visible') repintar('tiempo', 'horas', 'sol', 'zona', 'mar', 'costas', 'avisos', 'aviso', 'alertas', 'volcan', 'antes', 'gas', 'precios', 'gasolinera', 'coche'); });
-    U.oir(function () { if (G.hayHoja()) cerrarHoja(); if (abierto()) { P.setAttribute('aria-label', T(DECOCHE[arriba().v] ? 'modoCoche' : 'modoHoy')); pintar(false); } });
-    window.addEventListener('resize', function () { if (!activo()) { quitarCapa(); if (abierto()) cerrar(true); } else encajar(); });
+    D.addEventListener('visibilitychange', function () { if (D.visibilityState === 'visible') repintar('tiempo', 'horas', 'sol', 'zona', 'mar', 'costas', 'avisos', 'aviso', 'alertas', 'volcan', 'antes', 'gas', 'precios', 'gasolinera', 'coche', 'sos'); });
+    U.oir(function () { if (G.hayHoja()) cerrarHoja(); if (abierto()) pintar(false); });
+    window.addEventListener('resize', girado);
     if (activo()) ['coche-panel', 'antes-panel'].forEach(function (id, i) { var e = $(id); if (e && !e.hidden) { e.hidden = true; H.classList.remove(['coche-abierto', 'antes-abierto'][i]); if (i) pagAntes(); else pagCoche(); } });
     H.classList.add('mo-hoyya'); U.pintarBarra();
   }
   /* para los otros trozos y para tools/probar_modos_hoy.js */
   M.hoy = { abrir: abrir, ver: ver, volver: volver, cerrar: cerrar, repintar: repintar, paginas: function () { return PILA.map(function (x) { return x.v; }); }, datos: function () { var a = arriba(); return a && a.d; }, vistas: Object.keys(PINTA), recuerdo: R, zonas: ZONAS, municipios: municipios, clima: CL,
-    capa: function () { return CAPA; }, volverDeCapa: volverDeCapa, quitarCapa: quitarCapa, avisosDe: avisosDe, nivelDe: nivelDe, muniDe: muniDe, semana: semana, abreAhora: abreAhora, comparadas: comparadas, ahorro: ahorro, revisa: revisa, tramo: tramo, cielo: cielo, delMes: delMes, donde: function (q) { if (!q) { YO = null; return; } ponerYo(q).puesta = !!q.puesta; }, filas: MODOS_HOY_UI };
+    capa: function () { return CAPA; }, volverDeCapa: volverDeCapa, quitarCapa: quitarCapa, avisosDe: avisosDe, nivelDe: nivelDe, muniDe: muniDe, semana: semana, abreAhora: abreAhora, comparadas: comparadas, ahorro: ahorro, revisa: revisa, tramo: tramo, cielo: cielo, delMes: delMes, donde: function (q) { if (!q) { YO = null; return; } ponerYo(q).puesta = !!q.puesta; }, filas: MODOS_HOY_UI,
+    /* lo que usa el cuarto trozo (modulos/modos-sos.js): sus paginas van en este panel y con esta pila */
+    piezas: { PINTA: PINTA, TITULO: TITULO, DESOS: DESOS, ENCAJAN: ENCAJAN, MAL: MAL, panel: function () { return P; }, abierto: abierto, arriba: arriba, viendo: viendo, activo: activo, poner: poner, girado: girado, pintar: pintar, alLlegar: alLlegar, enSuLugar: enSuLugar, tocaPedir: tocaPedir, unaVez: unaVez,
+      conSos: conSos, conCoche: conCoche, vivo: vivo, alertasDe: alertasDe, avisosDe: avisosDe, nivelDe: nivelDe, fila: fila, lista: lista, estado: estado, h2: h2, ayuda: ayuda, espera: espera, punto1: punto1, islaCon: islaCon, alMapa: alMapa, mandarPunto: mandarPunto, copiar: copiar, junto: junto, dominio: dominio } };
   iniciar();
 })();

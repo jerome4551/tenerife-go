@@ -1945,6 +1945,8 @@
     revisado: SOS_REVISADO, cargarVivo: cargarVivo,
     validaSismos: validaSismos, validaSemaforo: validaSemaforo, validaAlertas: validaAlertas, t: t,
     /* para «Avisos oficiales» de los tres modos (modulos/modos-hoy.js, nota 157): si lo que hay vale todavia, con los mismos plazos */
-    fresco: { semaforo: semaforoFresco, sismos: sismosFrescos, alertas: alertasFrescas }, sismoFuerte: sismoFuerte, haceCuanto: haceCuanto, fechaLarga: fechaLarga, diaIso: diaIso, numero: numero, hora: hora
+    fresco: { semaforo: semaforoFresco, sismos: sismosFrescos, alertas: alertasFrescas }, sismoFuerte: sismoFuerte, haceCuanto: haceCuanto, fechaLarga: fechaLarga, diaIso: diaIso, numero: numero, hora: hora,
+    /* y para el SOS de los tres modos (modulos/modos-sos.js, nota 162): las mismas guias, la misma mochila y las mismas fuentes */
+    guia: guia, org: org, seguro: seguro, sinCortar: sinCortar, leerMochila: leerMochila, guardarMochila: guardarMochila
   };
 })();

@@ -290,7 +290,7 @@ const espera = (p, ms) => p.waitForTimeout(ms);
   {
     const fs = require('fs'), R = path.join(__dirname, '..'), ix = fs.readFileSync(path.join(R, 'index.html'), 'utf8'), sw = fs.readFileSync(path.join(R, 'sw.js'), 'utf8');
     const publico = /^var MODOS_PUBLICO = true;$/m.test(ix), core = sw.slice(sw.indexOf('const CORE = ['), sw.indexOf('];', sw.indexOf('const CORE = [')));
-    const hace = ['modulos/modos.js', 'modulos/modos.css', 'modulos/modos-dia.js', 'modulos/modos-dia.css', 'modulos/modos-hoy.js', 'modulos/modos-hoy.css', 'datos/cuerpo/isla-relieve-dia.webp'].concat(fs.readdirSync(path.join(R, 'modulos/modos')).map(f => 'modulos/modos/' + f), fs.readdirSync(path.join(R, 'vendor/fuentes-modos')).filter(f => !/cyrillic/.test(f)).map(f => 'vendor/fuentes-modos/' + f));
+    const hace = ['modulos/modos.js', 'modulos/modos.css', 'modulos/modos-dia.js', 'modulos/modos-dia.css', 'modulos/modos-hoy.js', 'modulos/modos-hoy.css', 'modulos/modos-sos.js', 'modulos/modos-sos.css', 'datos/cuerpo/isla-relieve-dia.webp'].concat(fs.readdirSync(path.join(R, 'modulos/modos')).map(f => 'modulos/modos/' + f), fs.readdirSync(path.join(R, 'vendor/fuentes-modos')).filter(f => !/cyrillic/.test(f)).map(f => 'vendor/fuentes-modos/' + f));
     const faltan = hace.filter(f => core.indexOf("'./" + f + "'") < 0);
     ok(/^var MODOS_PUBLICO = (true|false);$/m.test(ix) && (!publico || !faltan.length), publico ? 'encendidos, y todo en el precache: tambien sin cobertura' : 'apagados para todos (MODOS_PUBLICO = false); al encenderlos, ' + hace.length + ' ficheros van a CORE', faltan);
   }

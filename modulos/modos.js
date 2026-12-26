@@ -910,7 +910,8 @@
   /* ── LOS OTROS TROZOS ── cada bloque de pantallas de la V9 va en su fichero y se pide cuando la app ya esta tranquila. Si uno
      no llega (sin red la primera vez), sus paneles se ven como los de siempre con los colores del modo, y se vuelve a pedir
      CARGA-PEREZOSA: modulos/modos-dia.js  (Mi dia, guaguas y de A a B; nota 155)
-     CARGA-PEREZOSA: modulos/modos-hoy.js  (el tiempo, el mar, los avisos, las fiestas, la gasolina y el coche; nota 157) */
+     CARGA-PEREZOSA: modulos/modos-hoy.js  (el tiempo, el mar, los avisos, las fiestas, la gasolina y el coche; nota 157)
+     CARGA-PEREZOSA: modulos/modos-sos.js  (el SOS; nota 162) */
   var TROZOS = {}, oyentes = [];
   function avisarTrozos(que) { oyentes.forEach(function (f) { try { f(que); } catch (e) { console.warn('[modos] ' + que, e); } }); }
   function trozo(n) {
@@ -922,8 +923,8 @@
       D.head.appendChild(l); D.head.appendChild(s);
     });
   }
-  /* uno detras de otro: el segundo usa las piezas del primero */
-  function pedirTrozos() { trozo('dia').then(function () { return trozo('hoy'); }).catch(function () { setTimeout(pedirTrozos, 20000); }); }
+  /* uno detras de otro: cada uno usa las piezas del de antes */
+  function pedirTrozos() { trozo('dia').then(function () { return trozo('hoy'); }).then(function () { return trozo('sos'); }).catch(function () { setTimeout(pedirTrozos, 20000); }); }
   function quitar() {
     H.removeAttribute('data-modo'); H.removeAttribute('data-vista'); H.classList.remove('mo-movil', 'mo-hay-ficha'); S.modo = null; S.puesto = null;
     try { localStorage.removeItem(CLAVE); localStorage.removeItem('tenerife.modos'); } catch (e) {}
@@ -965,7 +966,7 @@
 
   window.TG_MODOS = {
     version: VERSION, clave: CLAVE, modos: ORDEN.slice(), filas: MODOS_UI,
-    /* lo que usan los otros trozos (modulos/modos-dia.js y modos-hoy.js) */
+    /* lo que usan los otros trozos (modulos/modos-dia.js, modos-hoy.js y modos-sos.js) */
     util: { S: S, ICO: ICO, ABRE: ABRE, UI: MODOS_UI, LOCALE: MODOS_LOCALE, FOTOS: FOTOS, DIR: DIR, h: h, bt: bt, ic: ic, T: T, idioma: idioma, movil: movil, quieto: quieto, lugar: lugar, abrirLugar: abrirLugar, ir: ir, abre: abre,
       aviso: aviso, pildoras: pildoras, encajar: encajar, creditos: creditos, cerrarPaneles: cerrarPaneles, pintarBarra: pintarBarra, ordenar: ordenar, hora: hora, oir: function (f) { oyentes.push(f); } },
     modo: function () { return S.modo; }, puesto: function () { return S.puesto; }, vista: function () { return S.vista; },

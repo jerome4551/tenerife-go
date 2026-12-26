@@ -60,6 +60,7 @@ html[data-modo="jerome"] .mo-dic { display: grid; grid-template-columns: 66px mi
 html[data-modo="jerome"] .mo-dic .mo-cara { width: 66px; }
 html[data-modo="jerome"] .mo-dic p { position: relative; padding: 14px 16px; min-height: 66px; display: flex; align-items: center; border-radius: 20px; background: rgb(var(--m-f2)); font-size: .97rem; line-height: 1.38; }
 html[data-modo="jerome"] .mo-dic p::before { content: ''; position: absolute; left: -7px; top: 50%; width: 15px; height: 15px; margin-top: -7px; background: inherit; transform: rotate(45deg); border-radius: 0 0 0 4px; }
+html[data-modo="jerome"] .mo-dic.serio { display: block; } html[data-modo="jerome"] .mo-dic.serio p { display: block; min-height: 0; padding: 0; background: none; font-size: 1rem; color: rgb(var(--m-tx2)); } html[data-modo="jerome"] .mo-dic.serio p::before { content: none; }
 
 /* ── LAS PIEZAS ── */
 .mo-tj, .mo-lst, .mo-gri, .mo-tl, .mo-par, .mo-inf, .mo-aer, .mo-seg { background: rgb(var(--m-f1)); border-radius: 21px; margin-top: 14px; }

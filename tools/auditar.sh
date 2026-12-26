@@ -57,7 +57,7 @@ echo "  scripts en linea: $(ls chk/*.js 2>/dev/null | wc -l), con fallo: $mal"
 # Y modulos/pase.js y modulos/horizonte.js, el «Pase de viaje» y «¿Qué estoy viendo?» (21 de noviembre de 2026).
 # Y modulos/entrenador.js, el vídeo de cada ejercicio de «Su cuerpo» (12 de noviembre de 2026), y sus trozos, las
 # coreografías por grupos de modulos/entrenador/ (16 de noviembre de 2026; cada una lleva en el nombre la huella de su contenido).
-for f in sw.js enviar-notificacion.js datos/titsa.js modulos/cielo.js modulos/avatares.js modulos/perfil.js modulos/emergencias.js modulos/cuerpo.js modulos/isla3d.js modulos/guia.js modulos/antes.js modulos/micoche.js modulos/pase.js modulos/horizonte.js modulos/entrenador.js modulos/entrenador/*.js modulos/modos.js modulos/modos-dia.js modulos/modos-hoy.js; do
+for f in sw.js enviar-notificacion.js datos/titsa.js modulos/cielo.js modulos/avatares.js modulos/perfil.js modulos/emergencias.js modulos/cuerpo.js modulos/isla3d.js modulos/guia.js modulos/antes.js modulos/micoche.js modulos/pase.js modulos/horizonte.js modulos/entrenador.js modulos/entrenador/*.js modulos/modos.js modulos/modos-dia.js modulos/modos-hoy.js modulos/modos-sos.js; do
   if node --check "$f"; then echo "  $f ok"; else mal=$((mal+1)); fi
 done
 [ "$mal" != 0 ] && falla sintaxis
@@ -262,6 +262,9 @@ control probar_modos_dia.js node tools/probar_modos_dia.js "$PUERTO"
 # avisos, en las tres zonas de AEMET y con sus municipios; y cada pagina, contra los datos de los que sale
 control modos_avisos.py python3 tools/modos_avisos.py --comprobar
 control probar_modos_hoy.js node tools/probar_modos_hoy.js "$PUERTO"
+# nota 162 (26 de diciembre de 2026): el SOS de los tres modos. Las 25 guias, palabra por palabra las del panel de siempre; el 112 a un
+# toque en todas las paginas; la posicion, la voz, la señal y el ritmo, contra la cuenta hecha aparte
+control probar_modos_sos.js node tools/probar_modos_sos.js "$PUERTO"
 echo; echo "════════ lo que queda encima de cada panel del mapa, en un iPhone y en un Android ════════"
 # Desde el 20 de noviembre de 2026 (prueba de los dos moviles, bloque 3): la Leyenda, el 🏆, la ⓘ y los enlaces de
 # abajo se pintaban encima del panel de guaguas, y en el iPhone el panel subia por debajo de la barra de arriba, con

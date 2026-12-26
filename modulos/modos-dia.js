@@ -343,7 +343,8 @@
   }
   /* Jérôme, vestido para lo que toca: con gorra (de serie), con gafas de sol, con antifaz o con las suyas */
   function cara(j) { return h('span', { cls: 'mo-cara', 'aria-hidden': 'true' }, h('img', { src: U.DIR + 'jero-' + (j || 'gorra') + '.webp', alt: '', width: 186, height: 215 })); }
-  function dicho(x, j) { return h('div', { cls: 'mo-dic' }, [S.modo === 'jerome' ? cara(j) : null, h('p', { txt: x })]); }
+  /* j: false, sin el dibujo: en las paginas que se abren con una emergencia encima (el SOS, el volcan) no pinta nada */
+  function dicho(x, j) { return h('div', { cls: 'mo-dic' + (j === false ? ' serio' : '') }, [S.modo === 'jerome' && j !== false ? cara(j) : null, h('p', { txt: x })]); }
   /* opciones: en Aventura, tarjetas de dos en dos; en Oro, una tarjeta con filas; en Jérôme, filas sueltas */
   function ops(l) {
     l = l.filter(Boolean);
@@ -407,7 +408,7 @@
     var lado = function (x, a, b) { return SVG('rect', { x: x, y: 0, width: 21, height: ISLA.h, fill: 'url(#' + a + ')', 'class': b }); }, gr = function (id, a, b) { return SVG('linearGradient', { id: id }, [SVG('stop', { offset: 0, 'stop-color': '#d0e6ea', 'stop-opacity': a }), SVG('stop', { offset: 1, 'stop-color': '#d0e6ea', 'stop-opacity': b })]); };
     return SVG('g', {}, [SVG('defs', {}, [gr('mo-mar-a', 1, 0), gr('mo-mar-b', 0, 1)]), SVG('image', { href: './datos/cuerpo/isla-relieve-dia.webp', x: 0, y: 0, width: ISLA.w, height: ISLA.h }), lado(-1, 'mo-mar-a'), lado(ISLA.w - 20, 'mo-mar-b')]);
   }
-  function credito() { return h('p', { cls: 'mo-cre', 'data-sin-traducir': 'credito del mapa, con el texto que pide su licencia' }, 'Obra derivada de MDT05-cob1 2008-2015 CC-BY 4.0 scne.es · © OpenStreetMap'); }
+  function credito() { return h('p', { cls: 'mo-cre', 'data-sin-traducir': 'credito del mapa, con el texto que pide su licencia' }, 'Obra derivada de MDT05-cob1 2008-2015 CC-BY 4.0 scne.es · ©\u00a0OpenStreetMap'); }
   /* las paradas en la isla, numeradas y unidas en su orden. Se acerca a ellas, sin pasarse: siempre se reconoce la costa */
   function mini(ps, rot) {
     var q = ps.map(px); if (!q.length) return null;
@@ -1561,7 +1562,7 @@
     H.classList.add('mo-dia'); repinta(); U.pintarBarra();
   }
   M.dia = { ver: irA, casa: casa, vista: vista, aero: aero, tocar: tocarMapa, tra: function () { return E.tra.map(function (x) { return x.v; }); }, verTra: verTra, verLinea: verLinea, verParada: verParada, volver: volver, volverTra: volverTra, trayecto: trayecto, girar: girar, cuando: ponerCuando, viaje: function () { return viaje; }, vuelta: vuelta, planDe: planDe, reloj: reloj, enParada: enParada, sentido: sentido, salidasDe: salidasDe, isla: ISLA, camino: camino, trozo: trozo, deVuelta: deVuelta, mapas: mapas, mapasDe: mapasDe, usar: usar, resumen: resumen, ruta: ruta, ponerRuta: ponerRuta, porCercania: porCercania, dura: dura, limpio: limpio, estado: E, filas: MODOS_DIA_UI,
-    /* lo que usa el tercer trozo (modulos/modos-hoy.js) */
+    /* lo que usan el tercero y el cuarto (modulos/modos-hoy.js y modos-sos.js) */
     piezas: { intro: intro, cara: cara, ops: ops, chips: chips, pie: pie, nota: nota, tarjeta: tarjeta, enlace: enlace, caja: caja, hoja: hoja, cerrarHoja: cerrarHoja, hayHoja: function () { return !!HO; }, SVG: SVG, px: px, relieve: relieve, credito: credito,
       cabecera: cabecera, rodar: rodar, encajar: encajar, limpio: limpio, X: X, LG: LG, num: num, km: km, dura: dura, corto: corto, categoria: categoria, foto: foto, guion: guion, diaTxt: diaTxt, masDias: masDias, pero: pero, estadoDe: estadoDe, plano: plano,
       punto: punto, compartir: compartir, ubicarme: ubicarme, mapasDe: mapasDe, envolver: envolver, ruta: ruta, loc: loc, zh: zh } };
