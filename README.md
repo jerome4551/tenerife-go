@@ -576,6 +576,16 @@ los anillos de Saturno— más el resumen de Wikipedia en el idioma del lector
 (CC BY-SA) o, si no hay artículo en ese idioma, el aviso de que no lo hay,
 pedido al abrirla y guardado 30 días en el móvil.
 
+**La Vía Láctea y el suelo, en su sitio** (nota 166). Los contornos de la Vía
+Láctea (d3-celestial, tres niveles) pasan una vez a un mapa de su brillo en
+coordenadas galácticas (`mapaVia`), y la carta mira ese mapa punto a punto: con
+sus huecos, como la Gran Grieta, y nada fuera de la banda. Antes se rellenaba cada
+contorno en la pantalla, y como los dos bordes de la banda dan la vuelta al cielo,
+se aclaraba media esfera y quedaba una franja oscura a cada lado. El suelo se
+recorta por donde pasa el horizonte (`pintarSuelo`), no en casillas de diez
+píxeles. `tools/probar_cielo_pintura.js` lo mira en los píxeles, contra una cuenta
+aparte.
+
 **«Apunta al cielo»** es la carta a pantalla completa orientada con los
 sensores del móvil (brújula, giroscopio, acelerómetro; en iOS pide permiso
 en el mismo toque): se levanta el móvil hacia una estrella y el círculo del

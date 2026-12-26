@@ -1756,16 +1756,9 @@
     Object.keys(D.con).forEach(function (k) {
       var c = D.con[k]; c.etV = c.et.map(function (e) { return unitario(e[0], e[1]); }); c.v = c.etV[0];
     });
-    /* las figuras y la Via Lactea, tambien en vectores: la carta las gira en
-       cada redibujo, y con el dedo se redibuja muchas veces por segundo */
-    D.via.forEach(function (pol) {
-      pol.v = pol[1].map(function (p) { return unitario(p[0], p[1]); });
-      /* lo cerca que queda del centro de la galaxia (0 a 1): la carta pinta
-         mas calido y denso el trozo de Sagitario y Escorpio, como se ve */
-      var c = [0, 0, 0];
-      pol.v.forEach(function (v) { c[0] += v[0]; c[1] += v[1]; c[2] += v[2]; });
-      pol.tibio = Math.max(0, 1 - Math.acos(Math.max(-1, Math.min(1, pto(unir(c), CENTRO_GALAXIA)))) / RAD / 70);
-    });
+    /* las figuras, tambien en vectores: la carta las gira en cada redibujo, y con el dedo se redibuja muchas veces por
+       segundo; y la Via Lactea, en un mapa de su brillo (mapaVia) */
+    D.viaMapa = mapaVia(D.via);
     D.linV = {};
     Object.keys(D.lin).forEach(function (c) { D.linV[c] = D.lin[c].map(function (tr) { return tr.map(function (p) { return unitario(p[0], p[1]); }); }); });
     D.porId = {};
@@ -3351,6 +3344,78 @@
       return true;
     };
   }
+  /* ── LA VIA LACTEA (nota 166) ──
+     Los contornos de d3-celestial son tres niveles de brillo, y cada nivel, muchos anillos: los de fuera, sus huecos (la
+     Gran Grieta, de Cisne a Centauro) y, en el primero, los dos bordes de la banda, que dan la vuelta entera al cielo. Se
+     rellenaba cada anillo por su cuenta, en la pantalla: los huecos aclaraban en vez de oscurecer, y de los dos bordes de
+     la banda salia clara media esfera, la de fuera, con una franja oscura a cada lado de la Via Lactea. Ahora se hace una
+     vez un mapa de su brillo en coordenadas galacticas, de medio en medio grado: en cada meridiano se apuntan los cruces
+     con los anillos de un nivel y, viniendo del polo, que esta fuera, se entra en uno y se sale en el siguiente. La carta
+     mira ese mapa punto a punto, en cualquier proyeccion y sin recortar nada. Lo mira tools/probar_cielo_pintura.js. */
+  var VIA_N = 720, VIA_M = 360, VIA_PESO = [0, 0.085, 0.13, 0.175];
+  /* de J2000 a galacticas: la matriz del catalogo Hipparcos (ESA SP-1200, vol. 1, 1.5.11) */
+  var A_GALACTICAS = [[-0.0548755604, -0.8734370902, -0.4838350155], [0.4941094279, -0.4448296300, 0.7469822445], [-0.8676661490, -0.1980763734, 0.4559837762]];
+  function mapaVia(via) {
+    var N = VIA_N, M = VIA_M, G = A_GALACTICAS, m = new Float32Array(N * M), i, c, f;
+    function gal(p) { var v = unitario(p[0], p[1]); return [(Math.atan2(pto(G[1], v), pto(G[0], v)) / RAD + 360) % 360, Math.asin(limitar(pto(G[2], v), -1, 1)) / RAD]; }
+    for (var nivel = 1; nivel < VIA_PESO.length; nivel++) {
+      var cruces = []; for (c = 0; c < N; c++) cruces.push([]);
+      via.forEach(function (pol) {
+        if (pol[0] !== nivel) return;
+        var g = pol[1].map(gal);
+        g.forEach(function (a, k) {
+          var b = g[(k + 1) % g.length], dl = ((b[0] - a[0] + 540) % 360) - 180, desde = Math.min(a[0], a[0] + dl), hasta = Math.max(a[0], a[0] + dl);
+          for (var x = Math.ceil(desde * 2 - 0.5); (x + 0.5) / 2 < hasta; x++) cruces[((x % N) + N) % N].push(a[1] + ((x + 0.5) / 2 - a[0]) / dl * (b[1] - a[1]));
+        });
+      });
+      for (c = 0; c < N; c++) {
+        var q = cruces[c].sort(function (x, y) { return x - y; });
+        for (i = 0; i + 1 < q.length; i += 2) {
+          var y0 = (q[i] + 90) * 2, y1 = (q[i + 1] + 90) * 2;
+          for (f = Math.floor(y0); f < y1 && f < M; f++) m[f * N + c] += VIA_PESO[nivel] * (Math.min(f + 1, y1) - Math.max(f, y0));
+        }
+      }
+    }
+    /* una niebla no tiene bordes: dos pasadas de media, de dos grados y medio, a lo largo y a lo ancho */
+    for (var vez = 0; vez < 2; vez++) [1, N].forEach(function (paso) {
+      var o = new Float32Array(N * M);
+      for (f = 0; f < M; f++) for (c = 0; c < N; c++) {
+        var t = 0;
+        for (i = -2; i <= 2; i++) t += paso === 1 ? m[f * N + (c + i + N) % N] : m[limitar(f + i, 0, M - 1) * N + c];
+        o[f * N + c] = t / 5;
+      }
+      m = o;
+    });
+    return m;
+  }
+  /* el brillo en una direccion galactica (un vector), entre las cuatro casillas de alrededor */
+  function brilloVia(m, g0, g1, g2) {
+    if (g2 > 0.62 || g2 < -0.62) return 0;                       // a mas de 38 grados de la banda no hay nada
+    var x = Math.atan2(g1, g0) / RAD * 2 - 0.5, y = (Math.asin(g2) / RAD + 90) * 2 - 0.5;
+    if (x < 0) x += VIA_N;
+    var c = Math.floor(x), f = Math.floor(y), tx_ = x - c, ty = y - f, d = (c + 1) % VIA_N; c %= VIA_N;
+    var a = f * VIA_N, b = a + VIA_N;
+    return (m[a + c] * (1 - tx_) + m[a + d] * tx_) * (1 - ty) + (m[b + c] * (1 - tx_) + m[b + d] * tx_) * ty;
+  }
+  function pintarVia(ctx, V, B, esc, rot, dpr, fuerza) {
+    var paso = Math.max(4, Math.round(5 * dpr)), cw = Math.ceil(V.W / paso), ch = Math.ceil(V.H / paso), mw = V._mw, G = A_GALACTICAS, m = S.datos.viaMapa;
+    if (!mw || mw.w !== cw || mw.h !== ch) { var c = document.createElement('canvas'); c.width = cw; c.height = ch; mw = V._mw = { w: cw, h: ch, c: c, d: c.getContext('2d').createImageData(cw, ch) }; }
+    /* de la pantalla a las galacticas en una sola matriz: el giro del cielo al reves (aEnu) y despues A_GALACTICAS */
+    var K = G.map(function (g) { return [-(g[0] * rot[0][1] + g[1] * rot[1][1] + g[2] * rot[2][1]), g[0] * rot[0][0] + g[1] * rot[1][0] + g[2] * rot[2][0], g[0] * rot[0][2] + g[1] * rot[1][2] + g[2] * rot[2][2]]; });
+    var d = mw.d.data, tapa = V.camara || V.suelo > 0.5 ? -0.03 : -1;      // lo que tapa el suelo no se mira
+    for (var j = 0; j < ch; j++) for (var i = 0; i < cw; i++) {
+      var e = alCielo(V, B, esc, (i + 0.5) * paso, (j + 0.5) * paso), k = (j * cw + i) * 4, g0, a = 0;
+      if (e[2] > tapa) { g0 = K[0][0] * e[0] + K[0][1] * e[1] + K[0][2] * e[2]; a = brilloVia(m, g0, K[1][0] * e[0] + K[1][1] * e[1] + K[1][2] * e[2], K[2][0] * e[0] + K[2][1] * e[1] + K[2][2] * e[2]); }
+      if (a < 0.002) { d[k + 3] = 0; continue; }
+      /* mas calida cerca del centro de la galaxia (0 a 1 en setenta grados), como se ve */
+      var w = Math.max(0, 1 - Math.acos(limitar(g0, -1, 1)) / RAD / 70);
+      d[k] = 200 + 45 * w; d[k + 1] = 210 + 20 * w; d[k + 2] = 255 - 40 * w; d[k + 3] = 255 * a;
+    }
+    mw.c.getContext('2d').putImageData(mw.d, 0, 0);
+    ctx.globalCompositeOperation = 'lighter'; ctx.globalAlpha = fuerza;
+    ctx.drawImage(mw.c, 0, 0, cw, ch, 0, 0, cw * paso, ch * paso);
+    ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over';
+  }
   /* Un punto de la pantalla, de vuelta al cielo (este, norte, arriba) */
   function alCielo(V, B, esc, px, py) {
     var a = (px - V.W / 2) / esc, b = (V.H / 2 - py) / esc, X, Y, Z;
@@ -3470,7 +3535,7 @@
     if (!bufs || bufs.w !== cw || bufs.h !== ch) {
       var c1 = document.createElement('canvas'), c2 = document.createElement('canvas');
       c1.width = c2.width = cw; c1.height = c2.height = ch;
-      bufs = V._bufs = { w: cw, h: ch, cielo: c1, suelo: c2, dc: c1.getContext('2d').createImageData(cw, ch), ds: c2.getContext('2d').createImageData(cw, ch) };
+      bufs = V._bufs = { w: cw, h: ch, cielo: c1, bruma: c2, dc: c1.getContext('2d').createImageData(cw, ch), ds: c2.getContext('2d').createImageData(cw, ch), z: new Float32Array((cw + 2) * (ch + 2)) };
     }
     var dc = bufs.dc.data, ds = bufs.ds.data, col = [0, 0, 0];
     var se = sol.e, le = luna.e, nocheSuelo = suave(-6, 6, sol.alt);
@@ -3479,14 +3544,11 @@
       var alt = Math.asin(limitar(e[2], -1, 1)) / RAD;
       colorCielo(alt, pto(e, se), sol.alt, pto(e, le), lunaLuz, col);
       dc[k4] = col[0]; dc[k4 + 1] = col[1]; dc[k4 + 2] = col[2]; dc[k4 + 3] = 255;
-      /* el suelo: oscuro y algo azulado de noche, gris verdoso de dia; la
-         bruma, del color del cielo de ese sitio, en los seis grados de abajo */
-      if (alt < 0) {
-        var p0 = suave(0, -25, alt);
-        ds[k4] = 6 + 18 * nocheSuelo - 3 * p0; ds[k4 + 1] = 8 + 22 * nocheSuelo - 3 * p0; ds[k4 + 2] = 13 + 12 * nocheSuelo - 4 * p0;
-        ds[k4 + 3] = 255 * V.suelo;
-      } else if (alt < 6 && !V.camara) {
-        var bz = (1 - alt / 6); bz *= bz;
+      bufs.z[(j + 1) * (cw + 2) + i + 1] = e[2];                  // para el borde del suelo (pintarSuelo)
+      /* la bruma, del color del cielo de ese sitio, en los seis grados de abajo; por debajo del horizonte se
+         apaga en tres, que ahi va el suelo encima */
+      if (alt < 6 && alt > -3 && !V.camara) {
+        var bz = alt < 0 ? 1 + alt / 3 : 1 - alt / 6; bz *= bz;
         ds[k4] = Math.min(255, col[0] * 1.25 + 6); ds[k4 + 1] = Math.min(255, col[1] * 1.25 + 8); ds[k4 + 2] = Math.min(255, col[2] * 1.2 + 12);
         ds[k4 + 3] = 255 * 0.55 * bz;
       } else ds[k4 + 3] = 0;
@@ -3499,31 +3561,9 @@
     } else {
       ctx.fillStyle = 'rgba(0,0,0,0.18)'; ctx.fillRect(0, 0, W, H);       // un velo, para que lo pintado se lea encima de la imagen
     }
-    /* 2. la Via Lactea: los contornos de d3-celestial, en baja resolucion y
-       aclarando, que es como se ve: una niebla. Mas calida hacia el centro
-       de la galaxia. Brillo de dibujo, con la oscuridad y la Luna. */
-    var brilloVia = brilloViaLactea(V, I);
-    if (brilloVia > 0.02) {
-      var mw = V._mw, mf = 5;
-      if (!mw || mw.width !== Math.ceil(W / mf) || mw.height !== Math.ceil(H / mf)) { mw = V._mw = document.createElement('canvas'); mw.width = Math.ceil(W / mf); mw.height = Math.ceil(H / mf); }
-      var mc = mw.getContext('2d');
-      mc.setTransform(1, 0, 0, 1, 0, 0); mc.clearRect(0, 0, mw.width, mw.height); mc.setTransform(1 / mf, 0, 0, 1 / mf, 0, 0);
-      D.via.forEach(function (pol) {
-        var pts = recortar(pol.v, rot, P, V.gnomonica ? 0.05 : -0.6, B);
-        if (pts.length < 3) return;
-        mc.beginPath();
-        pts.forEach(function (q, n) { if (n) mc.lineTo(q[0], q[1]); else mc.moveTo(q[0], q[1]); });
-        mc.closePath();
-        var w = pol.tibio;
-        mc.fillStyle = 'rgba(' + Math.round(200 + 45 * w) + ',' + Math.round(210 + 20 * w) + ',' + Math.round(255 - 40 * w) + ',' + (0.085 + 0.045 * (pol[0] - 1)) + ')';
-        mc.fill();
-      });
-      ctx.globalCompositeOperation = 'lighter'; ctx.globalAlpha = brilloVia;
-      try { ctx.filter = 'blur(' + (4 * dpr) + 'px)'; } catch (e) {}      // Safari viejo: sin desenfoque, pero pinta
-      ctx.drawImage(mw, 0, 0, mw.width, mw.height, 0, 0, mw.width * mf, mw.height * mf);
-      try { ctx.filter = 'none'; } catch (e) {}
-      ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over';
-    }
+    /* 2. la Via Lactea, aclarando, que es como se ve: una niebla. Brillo de dibujo, con la oscuridad y la Luna. */
+    var fuerzaVia = brilloViaLactea(V, I);
+    if (fuerzaVia > 0.02) pintarVia(ctx, V, B, esc, rot, dpr, fuerzaVia);
     /* 3. las figuras de las constelaciones */
     var conSel = V.sel && V.sel.con ? V.sel.con : null;
     if (V.lineas) {
@@ -3646,8 +3686,9 @@
     });
     /* 7. el suelo, la bruma del horizonte y el horizonte nitido */
     if (V.suelo > 0) {
-      bufs.suelo.getContext('2d').putImageData(bufs.ds, 0, 0);
-      ctx.drawImage(bufs.suelo, 0, 0, cw, ch, 0, 0, cw * paso, ch * paso);
+      bufs.bruma.getContext('2d').putImageData(bufs.ds, 0, 0);
+      ctx.drawImage(bufs.bruma, 0, 0, cw, ch, 0, 0, cw * paso, ch * paso);
+      pintarSuelo(ctx, bufs, paso, V.suelo, nocheSuelo);
     }
     horizonte(ctx, V, P, dpr);
     /* 8. nombres: constelaciones, estrellas */
@@ -3705,26 +3746,6 @@
     V.dianas = dianas;
     V.inst = I; V.esc = esc; V.B = B;
   }
-  /* Un poligono del cielo, girado y recortado contra el plano de delante
-     (Sutherland-Hodgman con un solo plano): lo que queda detras de quien
-     mira no se proyecta, se corta en el borde. */
-  function recortar(vs, rot, P, zmin, B) {
-    var out = [], prev = null, pz = 0, e = [0, 0, 0];
-    var lista = vs.map(function (v) { var x = aEnu(rot, v, [0, 0, 0]); return x; });
-    for (var i = 0; i <= lista.length; i++) {
-      var cur = lista[i % lista.length], cz = pto(cur, B.f);
-      if (prev) {
-        if ((pz >= zmin) !== (cz >= zmin)) {
-          var t = (zmin - pz) / (cz - pz);
-          var x = [prev[0] + t * (cur[0] - prev[0]), prev[1] + t * (cur[1] - prev[1]), prev[2] + t * (cur[2] - prev[2])];
-          var q = [0, 0, 0]; if (P(unir(x), q) || P(x, q)) out.push(q);
-        }
-      }
-      if (i < lista.length && cz >= zmin) { var q2 = [0, 0, 0]; if (P(cur, q2)) out.push(q2); }
-      prev = cur; pz = cz;
-    }
-    return out;
-  }
   function segmento(ctx, a, b, rot, P, zmin, B, ocultarBajo) {
     var ea = aEnu(rot, a, [0, 0, 0]), eb = aEnu(rot, b, [0, 0, 0]);
     if (ocultarBajo && ea[2] < -0.02 && eb[2] < -0.02) return;
@@ -3751,6 +3772,39 @@
     var v = s.v || (s.est && s.est.v) || (s.obj && s.obj.v) || (s.rec && s.rec.v);
     if (!v && s.con && S.datos.con[s.con]) v = S.datos.con[s.con].etV[0];
     return v ? refractar(aEnu(I.rot, v, [0, 0, 0])) : null;
+  }
+  /* EL SUELO, HASTA LA RAYA DEL HORIZONTE Y NI UN PIXEL MAS (nota 166). Iba en la misma imagen que el color del cielo, de
+     10 en 10 pixeles, y de dia su borde se veia en escalones de 10: el cielo se metia por debajo de la raya y el suelo
+     asomaba por encima. Ahora, con la altura de cada punto de esa rejilla (bufs.z, el seno), se busca entre dos puntos por
+     donde pasa el cero, y se rellena hasta ahi. Oscuro y algo azulado de noche, gris verdoso de dia. */
+  function pintarSuelo(ctx, bufs, paso, opaco, dia_) {
+    var cw = bufs.w, ch = bufs.h, n = cw + 2, z = bufs.z, i, j, k;
+    /* medio paso mas alla de cada borde, en linea recta: las casillas van de centro a centro y se quedaban cortas */
+    for (j = 1; j <= ch; j++) { k = j * n; z[k] = 2 * z[k + 1] - z[k + Math.min(2, cw)]; z[k + cw + 1] = 2 * z[k + cw] - z[k + Math.max(1, cw - 1)]; }
+    for (i = 0; i < n; i++) { z[i] = 2 * z[n + i] - z[Math.min(2, ch) * n + i]; z[(ch + 1) * n + i] = 2 * z[ch * n + i] - z[Math.max(1, ch - 1) * n + i]; }
+    var hay = false, X = function (q) { return (q - 0.5) * paso; };
+    ctx.beginPath();
+    for (j = 0; j <= ch; j++) {
+      var desde = -1;
+      for (i = 0; i <= cw + 1; i++) {
+        k = j * n + i;
+        var a = z[k], b = z[k + 1], c = z[k + n + 1], d = z[k + n], abajo = i <= cw && a < 0 && b < 0 && c < 0 && d < 0;
+        if (abajo) { if (desde < 0) desde = i; continue; }
+        if (desde >= 0) { ctx.rect(X(desde), X(j), (i - desde) * paso, paso); hay = true; desde = -1; }
+        if (i > cw || (a >= 0 && b >= 0 && c >= 0 && d >= 0)) continue;
+        /* el horizonte cruza la casilla: sus esquinas de abajo y los dos puntos por donde entra y sale */
+        var x0 = X(i), y0 = X(j), E = [[a, x0, y0], [b, x0 + paso, y0], [c, x0 + paso, y0 + paso], [d, x0, y0 + paso]], primero = true;
+        for (var m = 0; m < 4; m++) {
+          var u = E[m], v = E[(m + 1) % 4];
+          if (u[0] < 0) { if (primero) ctx.moveTo(u[1], u[2]); else ctx.lineTo(u[1], u[2]); primero = false; }
+          if ((u[0] < 0) !== (v[0] < 0)) { var t = u[0] / (u[0] - v[0]), px = u[1] + (v[1] - u[1]) * t, py = u[2] + (v[2] - u[2]) * t; if (primero) ctx.moveTo(px, py); else ctx.lineTo(px, py); primero = false; }
+        }
+        ctx.closePath(); hay = true;
+      }
+    }
+    if (!hay) return;
+    ctx.fillStyle = 'rgba(' + Math.round(4.5 + 18 * dia_) + ',' + Math.round(6.5 + 22 * dia_) + ',' + Math.round(11 + 12 * dia_) + ',' + opaco + ')';
+    ctx.fill();
   }
   /* El horizonte nitido y los puntos cardinales sobre el suelo */
   function horizonte(ctx, V, P, dpr) {
@@ -7433,6 +7487,14 @@
     declinacion: function (fecha) { return declinacionHoy(fecha || new Date()); },
     lunasJupiter: function (fecha) { return lunasJupiter(fecha); },
     kelvinBV: kelvinBV, rgbKelvin: rgbKelvin, claseMK: claseMK, masaAire: masaAire,
+    /* pinta el cielo en un lienzo, a una hora y mirando a donde se le diga, y devuelve en que pixel cae una direccion o un
+       sitio del cielo (J2000): tools/probar_cielo_pintura.js, el suelo hasta el horizonte y la Via Lactea en su sitio */
+    lienzo: function (cv, fecha, vista) {
+      var V = nuevaVista(cv), q = [0, 0, 0]; Object.keys(vista || {}).forEach(function (k) { V[k] = vista[k]; }); V.quieto = true;
+      pintarCielo(V, fecha);
+      var P = proyector(V, baseVista(V), escalaVista(V)), I = instante(fecha), da = function (e) { return P(e, q) ? [q[0], q[1]] : null; };
+      return { direccion: function (az, alt) { return da(enuDe(alt, az)); }, astro: function (ra, dec) { var e = aEnu(I.rot, unitario(ra, dec), [0, 0, 0]); return { p: da(e), alt: Math.asin(e[2]) / RAD }; }, fuerza: brilloViaLactea(V, I) };
+    },
     /* lo del 21 de octubre: indice, horas para fotos, recorrido, .ics, avisos,
        capturas y la comprobacion de la brujula (tools/auditar_cielo.js, parte 10) */
     indice: function (f) { return indiceNoche(calcularNoche(f)); },

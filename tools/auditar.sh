@@ -459,6 +459,9 @@ control probar_brujula.js node tools/probar_brujula.js "$PUERTO"
 # Que lo del cielo se encuentre (nota 166): la lupa de la app no sabia nada del cielo, «Esta noche» eran diez pantallas sin indice y
 # los modos de «Apunte al cielo», cuatro redondos sin una palabra. Las palabras en los once idiomas, y a su sitio.
 control probar_cielo_encontrar.js node tools/probar_cielo_encontrar.js "$PUERTO"
+# Lo que la carta pinta, pixel a pixel (nota 166): la Via Lactea aclaraba media esfera, la de fuera, y dejaba oscuros sus bordes; y
+# el suelo acababa en escalones de diez pixeles. Todo eran cuentas bien hechas, y ningun control miraba el dibujo.
+control probar_cielo_pintura.js node tools/probar_cielo_pintura.js "$PUERTO"
 echo; echo "════════ el perfil y los avatares ════════"
 # Desde el 22 de octubre de 2026. Los avatares (235 desde el 23, con los 36
 # paises de Europa, y 49 de oro) son SVG escritos a mano que la app pinta con
