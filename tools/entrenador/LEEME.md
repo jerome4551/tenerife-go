@@ -1498,7 +1498,7 @@ otra que sale). Lo que enseñan, para las siguientes:
   una pierna), y por eso la plancha con rotación sigue con ese salto al soltar y al posar la mano: es del motor, y está en la cola.
 - **La mano clavada va en línea recta; la suelta, por arcos.** Para un brazo tendido que barre (la plancha con rotación), suelta.
   Para llegar a algo fijo sin atravesarlo (la pared), clavada.
-- **Medir una sola coreografía**: `TG_SOLO=id node tools/entrenador/pruebas/tirones.js id` (sin `TG_SOLO` mide las 826 en sus
+- **Medir una sola coreografía**: `TG_SOLO=id node tools/entrenador/pruebas/tirones.js id` (sin `TG_SOLO` mide las 859 en sus
   cuatro fases aunque se le dé un id). Y los tirones cambian con la fase: lo que no sale empezando en el cuadro 0 puede salir
   empezando un cuarto de cuadro más tarde (`donde_tiron.js <repo> <id> <cuántos> <fase>`).
 - **La flexión diamante**: el triángulo se mide en las bolas de la mano dibujada (`bolasMano`, las de los contactos), que es un

@@ -16526,6 +16526,34 @@ Quedan 132 fichas sin vídeo, los bloques 25 a 28.
 
 **Lo que no se ha probado.** Ningún teléfono de verdad, y no lo ha mirado un fisioterapeuta ni un entrenador.
 
+## Jérôme, el entrenador: el bloque 25 y los remos apoyados (nota 165, 26 de diciembre)
+
+**33 vídeos más.** Los ejercicios «con mochila o bolsas de la compra (y el cubo)». De 826 a 859 fichas con vídeo, de
+958: quedan 99, los bloques 26 a 28. Tres dibujos nuevos: la mochila, las bolsas de la compra y el cubo de arroz. Lo
+que la ficha no dice, y cómo se ha resuelto, está en `tools/entrenador/LEEME.md`.
+
+**Una regla de esta línea, desde el 26 de diciembre:** donde la ficha calla o hay que elegir una técnica, no se le
+pregunta a Jérôme; se buscan fuentes reconocidas y se apunta lo que dicen.
+
+**Once vídeos de antes cambian.** Los otros 815 salen idénticos, cuadro a cuadro.
+
+| Vídeo | Qué pasaba | Cómo queda |
+|---|---|---|
+| `remo-una-mano-de-pie-apoyado-mesa` | El brazo y la botella atravesaban el canto de la mesa | La mesa, 11 cm más lejos |
+| `remo-una-mano-garrafa-banco-parque-de-pie` | Al cambiar de mano, la garrafa atravesaba el asiento | La sube ya erguido |
+| Los cuatro paseos con carga y `paseo-maleta-garrafa` | En la media vuelta, un pie caía encima del otro | A 8,5 cm |
+| `sentadilla-goblet-garrafa`, `sentadilla-curl-alterno-botellas` | Los codos, abiertos | Junto al cuerpo |
+| `sentadilla-bulgara-garrafa-banco-parque` | Lo mismo, y la espinilla cruzaba el canto del banco | Y el banco, 7 cm atrás |
+| `subida-banco-parque-garrafas` | El pie se hundía 1 cm en el asiento | Empieza donde acaba el paso anterior |
+
+**Lo que queda, dicho en la nota.** En trece vídeos de antes el pie entra en el canto del escalón, del taco o de las
+escaleras; cuatro se sientan más hundidos que los demás; cuatro pasan el brazo por el tablero al sentarse a la mesa, y
+tres, la mano o la botella por la silla o por el banco. En los hip thrust del banco, la espalda alta está por mirar. Son
+de antes de esta nota, van a la cola de animación y no se han tocado.
+
+**Lo que no se ha probado.** Ningún teléfono de verdad, tampoco un Samsung, y no lo ha mirado un fisioterapeuta ni un
+entrenador.
+
 ## Los precios de las gasolineras se piden desde Europa (26 de diciembre)
 
 **Lo que pasaba.** El robot «Precios gasolineras» no guardaba precios desde el 9 de diciembre a las 12:53 UTC: todas
