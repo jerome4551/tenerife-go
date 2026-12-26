@@ -1,4 +1,4 @@
-/* modulos/entrenador/pecho.<huella>.js — Jérôme, el entrenador: las coreografías de «pecho» (41 ejercicios).
+/* modulos/entrenador/pecho.<huella>.js — Jérôme, el entrenador: las coreografías de «pecho» (42 ejercicios).
    Lo pide modulos/entrenador.js al abrir la ficha de uno de ellos (TG_ENTRENADOR.pedir); solo, no hace nada.
    <huella> son los 8 primeros caracteres del sha256 de este fichero: si cambia una coma, cambia el nombre, y cada
    motor pide los suyos. Recibe del motor lo que usa de él (N) y le devuelve las huellas de los pasos de sus fichas.
@@ -601,15 +601,36 @@
       })();
     })();
 
+    /* ══════════ con la mochila a la espalda (bloque 25, nota 165) ══════════ */
+    /* la flexión con mochila: con una mochila con algo de peso bien ajustada a la espalda; las manos, a la anchura de los hombros, y el
+       cuerpo en línea recta, sobre las rodillas («o, si puede, sobre las puntas de los pies»: el vídeo enseña la primera, que es la
+       que la ficha da por delante); baja el pecho con control hasta cerca del suelo, con los codos pegados a los costados y hacia
+       atrás, y empuja para subir. Es la flexión de rodillas, con los codos más pegados */
+    COREO['flexion-mochila'] = (function () {
+      var manos = { a: [19, ALTO_MUN, 13], polo: [0.1, 0.3, -1] }, m = EN_SUELO;
+      var piernas = { a: [10, 7, -98], polo: [0, -1, 0.3] }, pies = { punta: [0, -0.1, -1], arriba: [0, -1, 0.1] };
+      var linea = function (ang, cab) { return { pel: [0, 7 + 40 * Math.sin(ang * RAD), -60 + 40 * Math.cos(ang * RAD)], giro: [0, 90 - ang, 0], cab: [cab, 0, 0], p: piernas, t: pies, b: manos, m: m }; };
+      return {
+        vista: [78, [32, 34]], picado: 16, rastro: 'pecho', esfuerzo: [2], clavos: T4, material: [['mochila']],
+        posturas: {
+          c: aUnBrazo(function (g) { return { pel: [0, 39.8, -37.1], giro: [0, g, 0], cab: [-14, 0, 0], p: piernas, t: pies, b: manos, m: m }; }, manos.a, 60, 88),
+          a: aUnBrazo(function (x) { return linea(x, -16); }, manos.a, 15, 50), b: linea(8, -24)
+        },
+        inicio: 'a', encuadra: ['c'],
+        rep: bajaSube('b', 'a', [1.7, 0.2, 1.2, 0.5]),
+        pasos: ['c', { sec: [['a', 1.5, 'suave']], desde: 'c' }, 'rep']
+      };
+    })();
+
     /* ── (nota 81) cuando cambia de lado, cambia la cámara ── Los que hacen un lado y después el otro dándose la vuelta: el segundo se veía
        de espaldas. [el ejercicio, la última postura del primer lado, la primera del segundo] (dosLados, en 70-coreografias.js) */
     [['estiramiento-pecho-pared', 'v0', 'v3']].forEach(function (q) { COREO[q[0]] = dosLados(COREO[q[0]], q[1], q[2], q[3]); });
 
 
     /* ── (nota 141) el cuello, en línea con la espalda ── En tabla boca abajo la cabeza no se levanta (cuelloEnLinea, en 70-coreografias.js) */
-    ['flexion-inclinada', 'flexion-declinada', 'flexion-rodillas', 'flexion-abierta', 'flexion-manos-escalonadas', 'flexion-arquero', 'flexion-explosiva', 'flexion-deficit', 'flexion-despegue-manos', 'flexion-una-pierna', 'flexion-en-t-ocho-tiempos'].forEach(function (id) { cuelloEnLinea(COREO[id]); });
+    ['flexion-mochila', 'flexion-inclinada', 'flexion-declinada', 'flexion-rodillas', 'flexion-abierta', 'flexion-manos-escalonadas', 'flexion-arquero', 'flexion-explosiva', 'flexion-deficit', 'flexion-despegue-manos', 'flexion-una-pierna', 'flexion-en-t-ocho-tiempos'].forEach(function (id) { cuelloEnLinea(COREO[id]); });
 
   })();
-    return {"press-banca-mancuernas": "ea7e2428539f", "press-inclinado-mancuernas": "ec72ffef0e80", "press-inclinado-mancuernas-agarre-neutro": "60d10b66214b", "press-declinado-mancuernas": "45c9428d0f5a", "press-mancuerna-un-brazo": "66bd8ec609e1", "press-mancuernas-juntas": "f091713b4a71", "press-suelo-mancuernas": "6dfbda271d6b", "press-suelo-botellas": "a5f843f97f83", "press-inclinado-barra": "55155a5da1b0", "press-declinado-barra": "f979c8c00d1e", "aperturas-mancuernas": "280ac673880f", "aperturas-inclinadas-mancuernas": "424fe64cf9dd", "aperturas-declinadas-mancuernas": "61480bf7b82e", "aperturas-banco-parque-botellas": "f54cf64a27c1", "press-banca-banco-parque-botellas": "31f3399b9518", "apertura-mancuerna-un-brazo": "07aab169f9f8", "pullover-mancuerna": "f95f5139fb5b", "pullover-barra-brazos-flexionados": "438b948a4041", "cruce-poleas": "bf3634bd668f", "cruce-poleas-bajo-alto": "b5881a421586", "cruce-poleas-alto-bajo": "31e1daaddc42", "press-pecho-polea-un-brazo": "f98b97747751", "aperturas-polea-banco-plano": "9b499a8c4931", "aperturas-polea-banco-inclinado": "90b53f929484", "aperturas-polea-sentado": "f38143f27693", "flexion-pared": "4fc6b2c075b4", "flexion-inclinada": "0d583fcb2245", "flexion-declinada": "9b633bee29db", "flexion-rodillas": "e04101fe4fe8", "flexion-abierta": "5ef35ab79883", "flexion-manos-escalonadas": "3d73f42d667e", "flexion-arquero": "552ca8b5da70", "flexion-explosiva": "dacd796e5eec", "flexion-deficit": "c09f9f22c1f2", "fondos-paralelas": "f581ec3ed8d1", "estiramiento-pecho-sentado": "9036a173b2a4", "estiramiento-pecho-marco-puerta": "608bc0ca7dd6", "estiramiento-pecho-pared": "1e80b89c616c", "flexion-despegue-manos": "a58981776f33", "flexion-una-pierna": "1a0aa82d92ee", "flexion-en-t-ocho-tiempos": "bdc4d6f46f09"};
+    return {"press-banca-mancuernas": "ea7e2428539f", "press-inclinado-mancuernas": "ec72ffef0e80", "press-inclinado-mancuernas-agarre-neutro": "60d10b66214b", "press-declinado-mancuernas": "45c9428d0f5a", "press-mancuerna-un-brazo": "66bd8ec609e1", "press-mancuernas-juntas": "f091713b4a71", "press-suelo-mancuernas": "6dfbda271d6b", "press-suelo-botellas": "a5f843f97f83", "press-inclinado-barra": "55155a5da1b0", "press-declinado-barra": "f979c8c00d1e", "aperturas-mancuernas": "280ac673880f", "aperturas-inclinadas-mancuernas": "424fe64cf9dd", "aperturas-declinadas-mancuernas": "61480bf7b82e", "aperturas-banco-parque-botellas": "f54cf64a27c1", "press-banca-banco-parque-botellas": "31f3399b9518", "apertura-mancuerna-un-brazo": "07aab169f9f8", "pullover-mancuerna": "f95f5139fb5b", "pullover-barra-brazos-flexionados": "438b948a4041", "cruce-poleas": "bf3634bd668f", "cruce-poleas-bajo-alto": "b5881a421586", "cruce-poleas-alto-bajo": "31e1daaddc42", "press-pecho-polea-un-brazo": "f98b97747751", "aperturas-polea-banco-plano": "9b499a8c4931", "aperturas-polea-banco-inclinado": "90b53f929484", "aperturas-polea-sentado": "f38143f27693", "flexion-pared": "4fc6b2c075b4", "flexion-inclinada": "0d583fcb2245", "flexion-declinada": "9b633bee29db", "flexion-rodillas": "e04101fe4fe8", "flexion-abierta": "5ef35ab79883", "flexion-manos-escalonadas": "3d73f42d667e", "flexion-arquero": "552ca8b5da70", "flexion-explosiva": "dacd796e5eec", "flexion-deficit": "c09f9f22c1f2", "fondos-paralelas": "f581ec3ed8d1", "estiramiento-pecho-sentado": "9036a173b2a4", "estiramiento-pecho-marco-puerta": "608bc0ca7dd6", "estiramiento-pecho-pared": "1e80b89c616c", "flexion-despegue-manos": "a58981776f33", "flexion-una-pierna": "1a0aa82d92ee", "flexion-en-t-ocho-tiempos": "bdc4d6f46f09", "flexion-mochila": "43cef34393be"};
   });
 })();

@@ -21,7 +21,7 @@ vectorial que se mueve dentro de la app. Aquí están sus fuentes; lo que la app
 | `src/20-figura.js` | la cámara y el cuerpo, dibujado por masas a tres tintas: torso, brazos y piernas, manos con dedos, zapatillas que se doblan, el brillo de los músculos |
 | `src/30-cabeza.js` | la cabeza, con volumen: gira de verdad (ya no son tres dibujos). Las caras, la mirada y el tupé, que va un instante detrás |
 | `src/40-escenario.js` | la escena: el orden de pintado, la sombra, los tres decorados (fuera, calistenia, gimnasio; día y noche) |
-| `src/50-material.js` | barra (y la barra Z), mancuernas, pesa rusa, banco, banco predicador, soporte, barra de dominadas, escalón, pared, polea, toallas, banda elástica, poste, las máquinas y el multipower, el fitball, el disco, el balón medicinal, la cinta de suspensión, las anillas, la rueda, la pista (el suelo que pasa bajo quien corre sin moverse del sitio), la escalera y (bloque 21) la silla de casa… |
+| `src/50-material.js` | barra (y la barra Z), mancuernas, pesa rusa, banco, banco predicador, soporte, barra de dominadas, escalón, pared, polea, toallas, banda elástica, poste, las máquinas y el multipower, el fitball, el disco, el balón medicinal, la cinta de suspensión, las anillas, la rueda, la pista (el suelo que pasa bajo quien corre sin moverse del sitio), la escalera, (bloque 21) la silla de casa y (bloque 25) la mochila, las bolsas de la compra y el cubo de arroz… |
 | `src/55-vida.js` | lo que le da vida: respira, llega por partes (y qué partes no, si la coreografía lo dice: `sobreManos`, `columnaSinDemora`), cabecea al frenar, reparte el peso, acompaña con la mano al hablar |
 | `src/60-director.js` | interpreta una coreografía: repetición, secuencias, lo clavado, la estela, los avisos, el encuadre; y los gestos del presentador |
 | `src/70-coreografias.js` | **las coreografías**, una por ejercicio: el bloque 1 (los 40 más conocidos de los 12 grupos) y las ayudas comunes (`tabla`, `bajaSube`, `aLosLados`, las manos; y las de cualquier bloque: `conAgarre`, `estirado`, `inclinado`, `colgando`, `anteTronco`, `cuelga`/`activo`, `barraD`, `manoHacia`, `deTalon`, `enPunta`, `enSuMuslo`, `pieSobreSuelo`, y los brazos cruzados sobre el pecho, uno por delante del otro: `cruzadosEnPecho`, `cruzandoEnPecho`…) |
@@ -1504,6 +1504,148 @@ otra que sale). Lo que enseñan, para las siguientes:
 - **La flexión diamante**: el triángulo se mide en las bolas de la mano dibujada (`bolasMano`, las de los contactos), que es un
   12 % mayor que la del esqueleto y tiene grueso: `herramientas/triangulo.js`.
 
+### Lo que salió en la nota 165 (26 de diciembre de 2026)
+
+**El bloque 25** (33 vídeos «con mochila o bolsas de la compra», y los dos del cubo de arroz; 859 de 958). Cada uno va junto a su
+gemelo: 6 en `78`, 6 en `79`, 3 en `7a`, 6 en `77`, 4 en `72`, 5 en `74` y 1 en `71`, en `73` y en `75`. Y, de paso, once vídeos
+que ya estaban: seis de antes y cinco del bloque 24 (`herramientas/escritas_distinto.js` da la lista; los demás salen iguales
+cuadro a cuadro, `herramientas/videos_iguales.js`).
+
+- **Tres dibujos nuevos** (`50-material.js`): la mochila, las bolsas de la compra y el cubo de arroz. Los tres se hacen con
+  `Bulto` (un cuerpo convexo dicho por anillos: su silueta es la envolvente de sus puntos, con su sombra). Las bolsas y el cubo
+  se traslucen: en las bolsas se ve lo que llevan (`dentro: ['botella', 'lata'…]`) y en el cubo, la mano dentro del arroz (se
+  pinta en dos capas, una por detrás de la mano y otra por delante).
+- **El arroz, sin `<pattern>`.** Los granos del cubo eran un `<pattern>`, y el canvas de Samsung Internet (`85-lienzo.js`) no los
+  copia: allí el arroz habría salido liso. Lo dio la auditoría entera («el dibujo… está hecho solo de lo que el canvas de
+  Samsung Internet copia»). Ahora van en dos trazados, grano a grano, con el mismo dibujo (en Chromium se ve igual: cambia el
+  0,03 % de los píxeles de una hoja, los granos del borde, que antes salían cortados y ahora van enteros o no van).
+- **La mochila, según cómo se lleve** (`a`): `'espalda'` (puesta, con sus correas), `'pecho'` (abrazada, atravesada: a lo alto no
+  cabe entre el pecho y los muslos al agacharse), `'pelvis'` (sobre la cadera, en el hip thrust: en el hueco entre el abdomen y
+  los muslos, que se cierra al bajar), `'muslos'` (sentado) y `'manos'`. En las manos, `agarre: 'lados'` (una palma en cada
+  extremo: de plano, como una bandeja, para el press; o con `conLasManos`, que va con los dedos, para remar: abajo cuelga de
+  canto y arriba queda de plano sobre los muslos) o `agarre: 'costado'` (cuelga a plomo de los dos puños, como una barra corta:
+  el curl, el peso muerto rumano, la elevación frontal; o, con `lado`, de un puño solo, como una maleta: el remo en el banco).
+- **Lo que cuelga se mide** (`herramientas/bulto_cuerpo.js`): la mochila y las bolsas contra el tronco, la cabeza, los muslos,
+  las piernas, los brazos, el suelo y los muebles, cuadro a cuadro (`BULTO_TRAZA=muslo` dice en qué cuadro). Lo que por su sitio
+  tiene que tocar (la espalda, el pecho abrazado, las manos que la cogen) no se mira o lleva más holgura.
+- **Los muebles se miden pieza a pieza** (`herramientas/muebles.js`): a cada mueble se le pide que se pinte una vez con `Caja.pon`
+  y `Cilindro.pon` enganchados, y quedan apuntadas sus cajas y sus barras (el tablero, el faldón y las patas de la mesa; los
+  listones, el respaldo y los hierros del banco del parque; la silla, el escalón, la barandilla). Contra ellas se miden los
+  bultos (`bulto_cuerpo.js`), las botellas (`botella_cuerpo.js`) y el cuerpo (`cuerpo_mueble.js`: brazos, antebrazos, manos,
+  muslos, piernas, pies y tronco). El control de contactos del repositorio solo mira la mano apoyada: que un brazo atraviese
+  una mesa no lo veía nadie. Lo que tiene que tocar sale con su cifra y hay que saber leerlo: sentado, el muslo da de 2 a 3 cm;
+  un pie apoyado, 3,0; la muñeca de la mano apoyada, 1,1.
+- **El remo apoyado en la mesa** (`remo-una-mano-de-pie-apoyado-mesa`, publicado, y el de la bolsa, que sale de él): el hombro
+  quedaba encima del canto del tablero y el brazo que cuelga lo atravesaba (el antebrazo, 5,2 cm; la botella, 5,3; y la bolsa
+  con ellos). La mesa va ahora 11 cm más lejos (su canto, a 45 cm de los tobillos), de pie se inclina 33° para alcanzarla y,
+  al adelantar el pie, la pelvis queda 6 cm más atrás: el brazo cuelga 15 cm por delante del canto. Para cambiar de mano el
+  brazo sube a su lado mientras se endereza (`em`) y lleva la botella al centro ya erguido; con la bolsa, que es más ancha, la
+  sube con el codo doblado y apartada del muslo. El último paso dura medio segundo más.
+- **El remo apoyado en el banco del parque, de pie, con garrafa** (publicado): al enderezarse para cambiar de mano, el brazo de la
+  garrafa sigue colgando, a plomo del hombro; iba derecho a delante del pecho y la mano y la garrafa atravesaban el canto del
+  asiento (3,5 y 7,4 cm).
+- **Las manos van al respaldo por encima** (la media sentadilla con mochila): un punto de paso 14 cm por encima y 16 antes;
+  derechas desde los costados atravesaban el listón de arriba de la silla (3,3 cm).
+- **Las dos búlgaras del banco del parque** (con garrafa, del bloque 24, y con mochila): el banco va 7 cm más atrás. Al bajar la
+  rodilla de atrás, la espinilla cruzaba el canto del asiento (6,4 cm, medida con su radio); ahora el tobillo queda sobre el
+  canto y el empeine, en el asiento (1,9: apoyada).
+- **El último paso de las subidas empieza donde acaba el anterior** (`tArriba`, en `subidaBanco`; 1,9 s en la del escalón): recién
+  subido, antes de la pausa de arriba. Empezándolo al acabar la pausa, el Director mezcla 0,6 s la postura quieta de arriba con
+  la repetición, que ya baja, y el pie que baja se hundía 1 cm en el asiento o en el escalón. Va en las tres subidas de los
+  bloques 24 y 25; las dos del gimnasio (`subida-banco-mancuernas` y `-barra`) siguen con `tBaja`.
+- **Una mano dicha sola no se refleja.** `m: { palma: [-1, 0, 0] }` vale para las dos manos (la derecha, en un espejo); `md: {…}`
+  va tal cual, en el mundo: con `[-1, 0, 0]` la derecha queda con la palma hacia fuera, el puño del revés, y al subir el brazo
+  se da la vuelta de golpe (180° en un cuadro: la elevación lateral con bolsa). `herramientas/palma_fuera.js` las busca.
+- **Una palma dicha en el mundo no gira con el cuerpo.** En los paseos, que dan media vuelta, las manos van dichas por su giro
+  (`{ tipo: 'puno', prono: 0 }`), como en sus gemelos: con `palma: [-1, 0, 0]`, a la vuelta miraban hacia fuera. Al cogerlas del
+  suelo sí van en el mundo, y al ponerse de pie se dice en el mundo la mano tal como queda (de una manera de decirla a la otra,
+  el puño giraba por el camino y la bolsa, que va con él, se metía 1,9 cm en el muslo).
+- **La mano en el cubo va dicha en el mundo** (`enCubo(s, tipo, mun, gira)`, en `77`): la palma hacia dentro, y lo que gira. Dicha
+  por el giro del antebrazo saltaba: con el brazo estirado del todo, en el fondo del cubo, el codo no dice hacia dónde mira la
+  mano (65° en un cuadro), y de una manera de decirla a otra giraba de golpe (hasta 90°).
+- **Pasarse algo de una mano a otra, a la altura de la cadera.** Con los puños de canto y los brazos casi estirados (el paseo de
+  maleta, la elevación lateral, el remo en el banco). Más arriba, con los antebrazos tendidos, la palma que agarra «de delante
+  atrás» tiene que darse la vuelta a mitad de camino (179° en un cuadro).
+- **El cambio de mano de los remos de pie a una mano** (`cambioSinGolpe(em, t)`, en `72`): la mano que lleva la botella (o la
+  bolsa) va dicha en el mundo de camino y al juntarse con la otra; la que la recibe, que viene de estar apoyada y solo dice su
+  palma, la dice ya como la dejará la barra al juntarse. Sin eso giraba de golpe dos veces (de 31° a 41° en un cuadro). Va en el
+  remo apoyado en la mesa (y en el de la bolsa, que es el mismo) y en el del banco del parque de pie; el de la pared sigue como
+  estaba (la mano que deja la pared gira 30° en un cuadro con arreglo y sin él: es del motor).
+- **El remo con la rodilla en el banco del parque, con mochila**: la lleva como una maleta, de un puño. Para cambiar de lado da
+  media vuelta sobre sus pies, hacia fuera del banco, y a mitad del giro (de espaldas al banco) junta las dos manos en ella,
+  delante y algo alta; acaba de girar con ella en la otra mano y la baja a su lado por delante y por fuera del muslo. Más baja o
+  más tarde, el muslo que da el paso se metía en ella (de 5 a 7,5 cm). La mano del banco va apoyada de plano y dicha en el
+  mundo (`apoyada`): dicha por su giro, con el brazo casi estirado, giraba a saltos (de 22° a 27° en un cuadro, seis veces).
+  **La rodilla va de verdad encima del asiento**: su centro, a 6 cm de los listones (como en la silla del bloque 23), con el
+  muslo echado adelante (la rodilla, 19 cm por delante de la cadera: el pie de apoyo no deja subir más la pelvis) y la
+  espinilla tendida; con el muslo a plomo, como en el gemelo del gimnasio, quedaba a 1 cm, hundida en la madera. Sube en tres
+  tiempos (el pie atrás, la rodilla arriba con la espinilla ya tendida, y la posa desde arriba): entrando por debajo, la pierna
+  atravesaba el canto del asiento (6,7 cm). La mano apoya con los dedos hacia el respaldo: con los dedos hacia delante quedaba
+  debajo del brazo de hierro del banco y lo atravesaba al ir a posarse (3,4). Y el banco va 8 cm más apartado: de pie junto a
+  él, la rodilla se metía en el listón de delante. La mano que va al banco se dice en el mundo desde el tiempo de antes (`k1`):
+  de suelta a dicha, la mezcla le ponía de golpe la orientación de llegada (34° en un cuadro).
+- **Los codos pegados se miden** (`herramientas/aire_codo.js`: el aire entre el brazo y el costado, en el vídeo entero). «Pegados»
+  es el codo hacia atrás, no hacia fuera: en el remo inclinado con bolsas, arriba queda pegado al costado, por detrás de la
+  espalda (con el codo hacia fuera, a 12 cm); en el de la mochila, a 3,5 (18,8); en la flexión con mochila, a 1,7 (5,7), con el
+  `polo` de la flexión de codos pegados.
+- **El remo inclinado con mochila**: va atravesada, una palma en cada extremo (ACE: «laterally»), y con las manos. A 58° de tronco,
+  como sus gemelos: abajo llega al arranque de las espinillas y arriba queda sobre los muslos y contra el vientre, a la altura
+  del ombligo. Con el tronco más tendido bajaría más, pero arriba ya no cabría ahí (la cuenta está en su comentario). Sube por
+  un punto de paso puesto en la recta entre abajo y arriba (los brazos van por arcos y, sin él, la mochila se metía 2,2 cm en
+  los muslos), con los tiempos en proporción a lo que recorre cada trozo.
+- **La media vuelta de los paseos** (`vuelta()`, en `77`; `Z_VUELTA`): el pie que se abre va 19 cm atrás (antes, 12) y el otro
+  cae 6 cm por delante (antes, 1). Con las medidas de antes, al caer el segundo pie su punta quedaba encima de la zapatilla del
+  primero, que sigue de través: la nota 156 lo apuntó como «llegan a tocarse (0,0 cm)», y es que los ejes de las dos
+  zapatillas se cruzaban. Ahora quedan a 8,5 cm. Cambia en los siete paseos que la dan (los tres del granjero con mancuernas,
+  los dos con garrafas y los dos con bolsas) y, con sus medidas, en el giro del remo en el banco.
+- **Tres vídeos del bloque 24, con los codos como piden sus fichas**: la goblet y la búlgara con garrafa («los codos cerca de /
+  pegados a las costillas»: iban abiertos hacia los lados, a 10,7 y 10,9 cm del costado; ahora van junto a él, algo por detrás
+  de las manos: a 1,2 y 1,7) y la sentadilla con curl alterno («los codos pegados al cuerpo»: de pie, a 3,2 cm y no a 6,4, y el
+  brazo que hace el curl, a 4,1 y no a 9,5; el que cuelga se abre a medio bajar, por una postura de paso, para que su botella
+  pase por fuera del muslo: abajo sigue a 9,5).
+- **Lo que la ficha no dice**, y sus fuentes tampoco (se han mirado una a una): con la mochila a la espalda, los brazos van como
+  en el gemelo sin peso; la mochila abrazada va atravesada; en el hip thrust, sobre la cadera y cogida por sus extremos; en el
+  curl, el peso muerto rumano y la elevación frontal, colgada de los puños por un costado; el cubo, en el suelo, y él de
+  rodillas (la ficha solo nombra el cubo); la flexión, sobre las rodillas (lo primero que dice la ficha); en la subida al
+  escalón baja primero el pie de atrás, como su gemelo; y los dos remos a una mano se hacen de un lado y después del otro.
+- **Los ajustes finos** (`FINO`): elegidos solo para los 33 y los retocados, en un árbol aparte (`TG_SOLO=… tirones.js --elegir`), y
+  añadidos a la tabla con `herramientas/fino_pon.py`. Se quedan con ajuste cinco: `sentadilla-banco-parque-mochila`,
+  `sentadilla-mochila-espalda` y `peso-muerto-bolsa` (`p`), `elevacion-lateral-una-mano-bolsa` (`ph`) y `paseo-granjero` (`a`:
+  antes no llevaba ninguno, y su media vuelta ha cambiado). `sentadilla-curl-alterno-botellas` pierde el suyo (`e`, la curva de
+  empuje de antes): con la postura de paso ya no lo elige. Es el único que queda por encima de lo apuntado en la nota 156, y en
+  las manos (t, de 3,2 a 10,7 cm/s; ta, de 25,6 a 29,2); el cuerpo va más suave (tc, de 2,8 a 1,9). Es el precio de abrir pronto
+  el brazo que cuelga. Los nueve que se retocaron después, al medirlos contra los muebles (los cuatro remos apoyados, las tres
+  subidas, la media sentadilla y los buenos días), se volvieron a pasar por `--elegir`: ninguno pide ajuste, y ninguno queda
+  peor que lo apuntado (en el remo de la mesa, publicado, por eso se alargaron los tramos del cambio de mano).
+- **Lo que ya estaba y se ha visto de paso, sin tocar**: de los 45 vídeos cuya ficha habla de llevar los codos pegados, junto o
+  cerca (del cuerpo, de los costados, de las costillas), `aire_codo.js` da más de 5 cm de aire en algún momento en 17 de los de
+  antes (en unos, solo al colocarse; en otros, en la repetición: los dos press declinados, el jalón supino, el press JM, el remo
+  inclinado supino con botellas…): hay que mirarlos uno a uno contra su ficha. Y el freno de la mano (`herramientas/freno.js`)
+  salta en vídeos de antes: `paseo-granjero` (al ponerse de pie con las mancuernas, 151° en cuatro cuadros, y al andar, 54°),
+  `paseo-granjero-toalla` (11 veces, hasta 55°), `paseo-maleta` (18 veces, hasta 71°) y `remo-botella-apoyo-pared` (6 veces, hasta 38°).
+  **Y contra los muebles** (`cuerpo_mueble.js` y `botella_cuerpo.js`, en los 72 vídeos que tienen silla, mesa, banco del parque,
+  escalón, escalera o barandilla; las salidas enteras van en `auditoria/`). Quitando lo que es contacto debido (un pie apoyado da
+  3,0, los 3 cm de su radio; sentado, el muslo da de 1,9 a 2,8), queda:
+  - **el pie, en el canto de lo que pisa**, de 2,5 a 4,3 cm de verdad: las cuatro elevaciones de talones en el escalón (6,9 medido),
+    las tres sentado, con el taco bajo las puntas (6,4), `impulso-alterno-escalon` (7,3), `impulso-una-pierna-escalon` (7,1) y, en
+    las escaleras, `sprint-escaleras` (6,9), `subir-escaleras-de-dos-en-dos` (7,2), `salto-desde-primer-escalon` (6,0) y
+    `subir-bajar-escaleras` (5,5). Menos de 1 cm en `bajada-escalon`, `estiramiento-aductores-escalon` y
+    `estiramiento-gemelo-escalon`;
+  - **sentado más hundido que los demás**: `elevacion-frontal-sentado-botellas` (el muslo, 5,0), `sentarse-levantarse-pie-adelantado`
+    (4,9, al sentarse), `press-hombros-sentado-banco-parque-botellas` y `curl-sentado-botellas-banco-parque` (4,1);
+  - **el brazo que pasa por el tablero** al sentarse a la mesa: el antebrazo, 2,7 cm (`curl-muneca-botella-mesa`,
+    `desviacion-radial-cubital-botella-mesa`, `pronacion-supinacion-botella-mesa`) y 1,4 (`curl-muneca-inverso-lata-mesa`);
+  - **la mano** que atraviesa el respaldo de la silla al cambiar de lado en `remo-botella-rodilla-en-silla` (3,2) y el asiento en
+    `elevaciones-laterales-sentado-banco-parque` (3,5), donde además la botella pasa por el brazo de hierro del banco (4,7); y la
+    botella que roza el asiento en `pajaros-sentado-banco-parque-botellas` (2,3);
+  - **las escaleras**: el antebrazo y la mano en la barandilla de `subir-bajar-escaleras` (3,6 y 4,3, donde se agarra), y
+    `cangrejo-bajando-escaleras`, que va sentado por los peldaños (la pierna, 6,0): los dos, por leer con calma;
+  - y, **tumbado con la espalda alta en el banco** (los dos hip thrust del banco del parque, colocados como los cuatro del
+    gimnasio), el tronco, que medido como una barra de 10 cm de radio entra en el canto del asiento (9,0 y 8,8), y el brazo (4,7 y
+    4,1).
+
+  El banco del gimnasio (111 vídeos) está medido y sin leer: ahí casi todo es contacto debido. Su salida va también en `auditoria/`.
+
 ## El material (`50-material.js`)
 
 `barra` (con discos; `z: true`, la barra Z; `una: 'i'`, la lleva una mano por el centro; `almohadilla: true`, con un rulo de goma
@@ -1615,8 +1757,9 @@ mantenida): con eso vuela el balón.
 
 **De qué se dibuja.** El material, como todo lo demás, solo con `path`, `circle`, `ellipse` y `rect` (en grupos `g`,
 con sus degradados y sus recortes): es lo que `src/85-lienzo.js` sabe copiar al canvas con Samsung Internet. Un
-`line`, un `polygon`, un `text`, un `use`, una máscara o un filtro, en ese navegador no se verían, y en Chromium nadie
-lo notaría: `auditar_entrenador.js` lo mira en cada vídeo y se pone en rojo.
+`line`, un `polygon`, un `text`, un `use`, un `pattern`, una máscara o un filtro, en ese navegador no se verían, y en
+Chromium nadie lo notaría: `auditar_entrenador.js` lo mira en cada vídeo y se pone en rojo. (Un dibujo que se repite, como
+los granos del cubo de arroz, se hace con un trazado que lleva todas sus piezas: bloque 25.)
 
 El material del bloque 15:
 
@@ -1679,6 +1822,21 @@ El material del bloque 18:
   rellano (80), baranda (−1 | 1: a qué lado, en x), altoBaranda (86, por encima de la línea de los cantos), madera }`. Cada
   peldaño tapa lo que le queda detrás, como el escalón: `tapa` es aquí una lista (`40-escenario.js`). El pie plantado en un
   peldaño lleva su `alto`.
+- `mochila` (bloque 25): 38 cm de alto, 28 de ancho y 14 de fondo, con su bolsillo, su asa y, puesta, sus dos correas. `{ a:
+  'espalda' | 'pecho' | 'pelvis' | 'muslos' (`donde`: a cuánto de la cadera, de 0 a 1) | 'manos', agarre: 'lados' (entre las dos
+  palmas, por sus extremos: de plano, como una bandeja; con `conLasManos: true`, su ancho va a lo largo de los dedos) | 'costado'
+  (cuelga a plomo de los dos puños; con `lado: 'i' | 'd'`, de ese puño solo, como una maleta, y con `cambia: { i: [posturas] }`
+  pasa de una mano a otra al juntarse las dos), cuelga (de los puños a ese costado: 2,5), en: [x, y, z] (lo que se corre, en su
+  base) }`. `marcoMochila(E, o, lleva)` da dónde queda (para poner las manos en ella) y `bultos(E)`, sus puntos (para medirla).
+- `bolsas` (bloque 25): una bolsa de la compra en cada mano, o en una (`lado`), o una entre las dos (`dos: true`): cuelga a
+  plomo del puño, con su ancho (26 cm) a lo largo de él, y se trasluce lo que lleva (`dentro: ['botella', 'lata'…]`). `cambia`,
+  como la mochila; `reposo: { i | d: [x, z] }`, dónde espera de pie en el suelo en las posturas que la coreografía diga en
+  `reposo`, y `rumboReposo`, hacia dónde mira su ancho mientras espera.
+- `cubo` (bloque 25): un cubo que se trasluce, con arroz dentro. `{ en: [x, z], arroz (hasta dónde llega: 19 cm), cae: { i | d:
+  [posturas] } }`: mientras esa mano está quieta en una de esas posturas, de ella cae un hilo de arroz. Se pinta en dos capas,
+  una por detrás de la mano y otra por delante. `medidas()` da su boca, su fondo y su alto. Los granos son un dibujo que se
+  repite (cinco cada 11 × 9, anclado al pie del cubo), pero no un `<pattern>`: la cara de arriba y el velo de delante llevan
+  cada uno un trazado con los granos que caben enteros dentro, y solo se rehace cuando la cámara se mueve.
 
 ## Cómo se hace una
 

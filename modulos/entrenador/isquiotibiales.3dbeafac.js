@@ -1,4 +1,4 @@
-/* modulos/entrenador/isquiotibiales.<huella>.js — Jérôme, el entrenador: las coreografías de «isquiotibiales» (25 ejercicios).
+/* modulos/entrenador/isquiotibiales.<huella>.js — Jérôme, el entrenador: las coreografías de «isquiotibiales» (28 ejercicios).
    Lo pide modulos/entrenador.js al abrir la ficha de uno de ellos (TG_ENTRENADOR.pedir); solo, no hace nada.
    <huella> son los 8 primeros caracteres del sha256 de este fichero: si cambia una coma, cambia el nombre, y cada
    motor pide los suyos. Recibe del motor lo que usa de él (N) y le devuelve las huellas de los pasos de sus fichas.
@@ -632,7 +632,57 @@
                         ['b2', 1.0, 'empuje', KI], ['b2', 0.3, null, KI], ['a2f', 1.6, 'freno', KI], ['m2f', 1.0, 'suave', KI], ['d2', 0.4, 'suave', KI]], desde: 'b', dura: 9.7 }]
       }, 'av', 'a2', { por: [0, 180] });
     })();
+    /* ══════════ con mochila o con una bolsa (bloque 25, nota 165) ══════════ */
+    /* los buenos días con la mochila a la espalda, «como un chaleco con peso»: los pies, a la anchura de los hombros; lleva el peso a
+       los talones y empuja la cadera hacia atrás con la espalda recta, e inclina el tronco hasta medio camino entre la vertical y el
+       suelo (45°), con las rodillas apenas dobladas; y vuelve despacio a ponerse de pie, apretando los glúteos y empujando la cadera
+       hacia delante y arriba. Los brazos, sueltos: al inclinarse cuelgan a plomo (la ficha no dice dónde van; su fuente, ACE, lo
+       enseña con una barra a lo largo de la espalda, que aquí no hay) */
+    COREO['buenos-dias-mochila'] = (function () {
+      var pies = { suelo: [17, 0], abre: 7 };
+      var a = { pel: [0, PIE - 0.6, 0], p: pies, b: aLosLados(10), m: SUELTA }, b = colgando({ pel: [0, PIE - 3, -19.4], giro: [0, 45, 0], cab: [-13.5, 0, 0], p: pies, m: SUELTA }, 21, 2);     /* (la cadera, atrás como en inclinado(45), y 3 cm más alta: «con las rodillas apenas dobladas», 14° y no 32°) */
+      return {
+        vista: [[66, 12], [114, 14]], rastro: 'hombros', esfuerzo: [2], clavos: T2, material: [['mochila']],
+        posturas: { a: a, b: b },
+        rep: bajaSube('b', 'a', [2.0, 0.35, 1.5, 0.5]),
+        pasos: ['a', { sec: [['b', 2.1, 'freno']], desde: 'a' }, { rep: 2.35 }]
+      };
+    })();
+
+    /* el peso muerto rumano con la mochila: llena, cogida con las dos manos y apoyada delante de los muslos (cuelga de los puños,
+       atravesada, cogida por un costado: 50-material.js); con las rodillas algo dobladas y la espalda recta, lleva la cadera atrás
+       mientras baja la mochila hacia el suelo; para al notar tensión en la parte de atrás de las piernas (las manos, por debajo de las
+       rodillas); y sube empujando el suelo con los talones, con la mochila muy cerca del cuerpo */
+    COREO['peso-muerto-rumano-mochila'] = (function () {
+      var ATRAS = { tipo: 'puno', palma: [0, 0, -1] }, G = 14, abajo = function (x) { return colgando(inclinado(x, { m: ATRAS }), G, 1.5); };
+      var ang = busca(function (x) { return agarreDe(abajo(x))[1]; }, 43, 30, 86);
+      return {
+        vista: [68, 38], rastro: 'manos', esfuerzo: [2], clavos: T2, material: [['mochila', { a: 'manos', agarre: 'costado', en: [0, 0, -2.6] }]],
+        posturas: { a: colgando(sobre(DE_PIE, { m: ATRAS }), G, 15.5), b: abajo(ang) },
+        rep: bajaSube('b', 'a', [1.9, 0.35, 1.3, 0.5]),
+        pasos: ['a', 'rep', 'b', { rep: 2.25 }]
+      };
+    })();
+
+    /* el peso muerto con una bolsa: de pie, con los pies a la anchura de la cadera y la bolsa (con unas latas) en el suelo, entre los
+       pies y algo por delante; lleva la cadera atrás e inclina el tronco para agarrarla con las dos manos (juntas, en sus asas); la
+       levanta estirando la cadera, con el abdomen firme, y la baja por el mismo camino, recta entre las piernas. La bolsa espera en el
+       suelo (reposo) hasta que la coge; de pie, cuelga por delante de los muslos, con su ancho de lado a lado */
+    COREO['peso-muerto-bolsa'] = (function () {
+      var pies = { suelo: [10.5, 0], abre: 7 }, ATRAS = { tipo: 'puno', palma: [0, 0, -1] }, G = 4.4, Y_ASA = 29 + 9;
+      var abajo = function (x) { return colgando(inclinado(x, { p: pies, m: ATRAS }), G, 0); };
+      var g = abajo(busca(function (x) { return agarreDe(abajo(x))[1]; }, Y_ASA, 30, 86)), ZB = agarreDe(g)[2];
+      var b = colgando({ pel: [0, PIE - 0.8, 0], p: pies, hom: [0, -1.2], m: ATRAS }, G, ZB + 6);
+      return {
+        vista: [66, 38], rastro: 'manos', esfuerzo: [0], clavos: T2, reposo: ['a0'],
+        material: [['bolsas', { dos: true, dentro: ['lata', 'lata', 'lata'], reposo: { d: [0, ZB] }, rumboReposo: 90 }]],
+        posturas: { a0: { pel: [0, PIE - 0.6, 0], p: pies, b: aLosLados(10), m: SUELTA }, g: g, b: b },
+        inicio: 'g', encuadra: ['a0'],
+        rep: [['b', 1.4, 'empuje'], ['b', 0.5], ['g', 1.9, 'freno'], ['g', 0.5]],
+        pasos: ['a0', { sec: [['g', 1.5, 'suave']], desde: 'a0' }, 'rep']
+      };
+    })();
   })();
-    return {"peso-muerto-rumano-polea": "e7290c9eee7d", "buenos-dias-barra": "7e15c0637bb4", "buenos-dias-piernas-abiertas": "852c2d9ab85f", "peso-muerto-piernas-rigidas": "f2f26dbbc56c", "peso-muerto-rumano-escalonado": "7f24e7261faa", "peso-muerto-una-pierna": "609470dc1603", "peso-muerto-una-pierna-kettlebell": "d5b535f7a860", "peso-muerto-una-pierna-mancuerna": "869f24f47081", "peso-muerto-una-pierna-polea": "85c68206040c", "peso-muerto-una-pierna-salto": "ebbcb6f4d9f4", "curl-femoral-de-pie-sin-peso": "c7eec75c6e69", "curl-femoral-de-pie-polea": "89e1ca5a13a9", "curl-isquios-toalla": "b73b53d69d1d", "curl-nordico": "15c86fc6aae6", "patadas-alternas-banco": "aff921462584", "hiperextension-inversa-banco": "f29e72cba645", "balanceo-pierna": "b992a0cb70f1", "estiramiento-isquios-escalon": "15f58676ac64", "estiramiento-isquios-sentado": "f1bb98d0d73c", "estiramiento-isquios-silla": "210e81eb53f4", "estiramiento-isquios-tumbado": "9f970d4c68ea", "isometrico-isquios-sentado": "53847639d18a", "peso-muerto-rumano-garrafas": "20fa4f9fee16", "peso-muerto-una-pierna-garrafa": "130eb926bda6", "peso-muerto-una-pierna-remo-botellas": "2ba3e6f351de"};
+    return {"peso-muerto-rumano-polea": "e7290c9eee7d", "buenos-dias-barra": "7e15c0637bb4", "buenos-dias-piernas-abiertas": "852c2d9ab85f", "peso-muerto-piernas-rigidas": "f2f26dbbc56c", "peso-muerto-rumano-escalonado": "7f24e7261faa", "peso-muerto-una-pierna": "609470dc1603", "peso-muerto-una-pierna-kettlebell": "d5b535f7a860", "peso-muerto-una-pierna-mancuerna": "869f24f47081", "peso-muerto-una-pierna-polea": "85c68206040c", "peso-muerto-una-pierna-salto": "ebbcb6f4d9f4", "curl-femoral-de-pie-sin-peso": "c7eec75c6e69", "curl-femoral-de-pie-polea": "89e1ca5a13a9", "curl-isquios-toalla": "b73b53d69d1d", "curl-nordico": "15c86fc6aae6", "patadas-alternas-banco": "aff921462584", "hiperextension-inversa-banco": "f29e72cba645", "balanceo-pierna": "b992a0cb70f1", "estiramiento-isquios-escalon": "15f58676ac64", "estiramiento-isquios-sentado": "f1bb98d0d73c", "estiramiento-isquios-silla": "210e81eb53f4", "estiramiento-isquios-tumbado": "9f970d4c68ea", "isometrico-isquios-sentado": "53847639d18a", "peso-muerto-rumano-garrafas": "20fa4f9fee16", "peso-muerto-una-pierna-garrafa": "130eb926bda6", "peso-muerto-una-pierna-remo-botellas": "2ba3e6f351de", "buenos-dias-mochila": "42ea0f6fc024", "peso-muerto-rumano-mochila": "ee5a05b3d04e", "peso-muerto-bolsa": "9476105f5eef"};
   });
 })();

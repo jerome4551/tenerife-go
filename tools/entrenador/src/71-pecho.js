@@ -583,12 +583,33 @@
       })();
     })();
 
+    /* ══════════ con la mochila a la espalda (bloque 25, nota 165) ══════════ */
+    /* la flexión con mochila: con una mochila con algo de peso bien ajustada a la espalda; las manos, a la anchura de los hombros, y el
+       cuerpo en línea recta, sobre las rodillas («o, si puede, sobre las puntas de los pies»: el vídeo enseña la primera, que es la
+       que la ficha da por delante); baja el pecho con control hasta cerca del suelo, con los codos pegados a los costados y hacia
+       atrás, y empuja para subir. Es la flexión de rodillas, con los codos más pegados */
+    COREO['flexion-mochila'] = (function () {
+      var manos = { a: [19, ALTO_MUN, 13], polo: [0.1, 0.3, -1] }, m = EN_SUELO;
+      var piernas = { a: [10, 7, -98], polo: [0, -1, 0.3] }, pies = { punta: [0, -0.1, -1], arriba: [0, -1, 0.1] };
+      var linea = function (ang, cab) { return { pel: [0, 7 + 40 * Math.sin(ang * RAD), -60 + 40 * Math.cos(ang * RAD)], giro: [0, 90 - ang, 0], cab: [cab, 0, 0], p: piernas, t: pies, b: manos, m: m }; };
+      return {
+        vista: [78, [32, 34]], picado: 16, rastro: 'pecho', esfuerzo: [2], clavos: T4, material: [['mochila']],
+        posturas: {
+          c: aUnBrazo(function (g) { return { pel: [0, 39.8, -37.1], giro: [0, g, 0], cab: [-14, 0, 0], p: piernas, t: pies, b: manos, m: m }; }, manos.a, 60, 88),
+          a: aUnBrazo(function (x) { return linea(x, -16); }, manos.a, 15, 50), b: linea(8, -24)
+        },
+        inicio: 'a', encuadra: ['c'],
+        rep: bajaSube('b', 'a', [1.7, 0.2, 1.2, 0.5]),
+        pasos: ['c', { sec: [['a', 1.5, 'suave']], desde: 'c' }, 'rep']
+      };
+    })();
+
     /* ── (nota 81) cuando cambia de lado, cambia la cámara ── Los que hacen un lado y después el otro dándose la vuelta: el segundo se veía
        de espaldas. [el ejercicio, la última postura del primer lado, la primera del segundo] (dosLados, en 70-coreografias.js) */
     [['estiramiento-pecho-pared', 'v0', 'v3']].forEach(function (q) { COREO[q[0]] = dosLados(COREO[q[0]], q[1], q[2], q[3]); });
 
 
     /* ── (nota 141) el cuello, en línea con la espalda ── En tabla boca abajo la cabeza no se levanta (cuelloEnLinea, en 70-coreografias.js) */
-    ['flexion-inclinada', 'flexion-declinada', 'flexion-rodillas', 'flexion-abierta', 'flexion-manos-escalonadas', 'flexion-arquero', 'flexion-explosiva', 'flexion-deficit', 'flexion-despegue-manos', 'flexion-una-pierna', 'flexion-en-t-ocho-tiempos'].forEach(function (id) { cuelloEnLinea(COREO[id]); });
+    ['flexion-mochila', 'flexion-inclinada', 'flexion-declinada', 'flexion-rodillas', 'flexion-abierta', 'flexion-manos-escalonadas', 'flexion-arquero', 'flexion-explosiva', 'flexion-deficit', 'flexion-despegue-manos', 'flexion-una-pierna', 'flexion-en-t-ocho-tiempos'].forEach(function (id) { cuelloEnLinea(COREO[id]); });
 
   })();

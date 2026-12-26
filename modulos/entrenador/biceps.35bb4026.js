@@ -1,4 +1,4 @@
-/* modulos/entrenador/biceps.<huella>.js — Jérôme, el entrenador: las coreografías de «biceps» (50 ejercicios).
+/* modulos/entrenador/biceps.<huella>.js — Jérôme, el entrenador: las coreografías de «biceps» (51 ejercicios).
    Lo pide modulos/entrenador.js al abrir la ficha de uno de ellos (TG_ENTRENADOR.pedir); solo, no hace nada.
    <huella> son los 8 primeros caracteres del sha256 de este fichero: si cambia una coma, cambia el nombre, y cada
    motor pide los suyos. Recibe del motor lo que usa de él (N) y le devuelve las huellas de los pasos de sus fichas.
@@ -11,13 +11,14 @@
   T._trozo('biceps', function (N) {
     var ALTO_BARRA = N.ALTO_BARRA, ALTO_MUN = N.ALTO_MUN, BANCO_DETRAS = N.BANCO_DETRAS, BRAZO = N.BRAZO, C = N.C, COLGADO = N.COLGADO,
         COREO = N.COREO, D = N.D, EN_BARRA_SUP = N.EN_BARRA_SUP, EN_SUELO = N.EN_SUELO, PIE = N.PIE, RAD = N.RAD, SUELTA = N.SUELTA,
-        SUPINO_SUELO = N.SUPINO_SUELO, aLosLados = N.aLosLados, aUnBrazo = N.aUnBrazo, abre = N.abre, activo = N.activo, agarreDe = N.agarreDe,
-        apoyada = N.apoyada, arco = N.arco, bancoParque = N.bancoParque, barraD = N.barraD, busca = N.busca, clavosB = N.clavosB,
-        colgando = N.colgando, conAgarre = N.conAgarre, cuelga = N.cuelga, dosLados = N.dosLados, el = N.el, entre = N.entre, estirado = N.estirado,
-        flexion = N.flexion, flexionG = N.flexionG, girar = N.girar, inclinado = N.inclinado, largo = N.largo, mas = N.mas,
+        SUPINO = N.SUPINO, SUPINO_SUELO = N.SUPINO_SUELO, aLosLados = N.aLosLados, aUnBrazo = N.aUnBrazo, abre = N.abre, activo = N.activo,
+        agarreDe = N.agarreDe, apoyada = N.apoyada, arco = N.arco, bancoParque = N.bancoParque, barraD = N.barraD, busca = N.busca,
+        clavosB = N.clavosB, colgando = N.colgando, conAgarre = N.conAgarre, cuelga = N.cuelga, dosLados = N.dosLados, el = N.el, entre = N.entre,
+        estirado = N.estirado, flexion = N.flexion, flexionG = N.flexionG, girar = N.girar, inclinado = N.inclinado, largo = N.largo, mas = N.mas,
         mediaVuelta = N.mediaVuelta, menos = N.menos, mezcla = N.mezcla, miraBarra = N.miraBarra, plano = N.plano, por = N.por, punto = N.punto,
-        refleja = N.refleja, reflejo = N.reflejo, resolver = N.resolver, sentadoAlBorde = N.sentadoAlBorde, sentadoEnParque = N.sentadoEnParque,
-        sentadoEnRespaldo = N.sentadoEnRespaldo, silla5 = N.silla5, sinParte = N.sinParte, sobre = N.sobre, unidad = N.unidad;
+        quieto = N.quieto, refleja = N.refleja, reflejo = N.reflejo, resolver = N.resolver, sentadoAlBorde = N.sentadoAlBorde,
+        sentadoEnParque = N.sentadoEnParque, sentadoEnRespaldo = N.sentadoEnRespaldo, silla5 = N.silla5, sinParte = N.sinParte, sobre = N.sobre,
+        unidad = N.unidad;
   /* ───────────────────────── las coreografías: BÍCEPS (bloque 6) ─────────────────────────
      Las mismas reglas que en 70-coreografias.js: cada una sale de los pasos verificados de su ficha y no añade técnica
      que la ficha no diga. Van por familias: de pie con una barra, de pie con mancuernas (y con la pesa rusa), en un banco
@@ -881,11 +882,26 @@
     COREO['curl-concentrado-botella-silla'] = concentradoCasa({ asiento: ['silla', { en: [0, -4], sesgo: -20 }], forma: 'botella' });
     COREO['curl-concentrado-garrafa-banco-parque'] = concentradoCasa({ asiento: bancoParque(false, { en: [0, 0] }), forma: 'garrafita', cuelga: 23 });
 
+    /* ── con la mochila (bloque 25, nota 165) ── el curl: la mochila (o una bolsa de deporte) llena de arena o de libros, cogida con
+       las dos manos, con las palmas hacia arriba y a la anchura de los hombros; la sube hacia los hombros doblando los codos, que no
+       se separan del cuerpo; y la baja despacio, con el pecho quieto y moviendo solo los brazos. La mochila cuelga a plomo de los
+       dos puños, atravesada, cogida por un costado (50-material.js): abajo queda delante de los muslos y arriba, delante del pecho,
+       así que las manos suben hasta la altura de los hombros a un palmo por delante de ellos (más cerca, la mochila se metería en él) */
+    COREO['curl-biceps-mochila'] = (function () {
+      var base = { pel: [0, PIE - 1.5, 0], p: { suelo: [12, 0], abre: 7 }, m: SUPINO };
+      return {
+        vista: [50, 0], rastro: 'manos', esfuerzo: [0], clavos: ['ti', 'td'], material: [['mochila', { a: 'manos', agarre: 'costado', cuelga: 3.5, en: [0, 0, 3] }]],
+        posturas: { a: sobre(base, { b: { e: 13, z: 0, g: 0, c: 8 } }), b: sobre(base, { b: { e: 13, z: 0, g: 0, c: 136 } }) },
+        rep: [['b', 1.4, 'empuje'], ['b', 0.4], ['a', 2.0, 'freno'], ['a', 0.45]],
+        pasos: ['a', { sec: [['b', 1.4, 'empuje']], desde: 'a' }, { rep: 1.4 }]
+      };
+    })();
+
     /* ── (nota 81) cuando cambia de lado, cambia la cámara ── Los que hacen un lado y después el otro dándose la vuelta: el segundo se veía
        de espaldas. [el ejercicio, la última postura del primer lado, la primera del segundo] (dosLados, en 70-coreografias.js) */
     [['estiramiento-biceps-pared', 'v0', 'v3']].forEach(function (q) { COREO[q[0]] = dosLados(COREO[q[0]], q[1], q[2], q[3]); });
 
   })();
-    return {"curl-barra-z": "49740a9b2d10", "curl-barra-z-agarre-estrecho": "eb2b9b031c69", "curl-barra-agarre-ancho": "1f335f883347", "curl-barra-agarre-estrecho": "552503d97091", "curl-invertido-barra": "b72937f3eca8", "curl-barra-una-mano": "0eaeef2420ca", "curl-alterno-mancuernas": "e0813f593947", "curl-martillo-alterno": "d65bb4ec6dd1", "curl-martillo-cruzado": "2aedcef6da17", "curl-arrastre": "601c945889d7", "curl-zottman": "a5630f582437", "curl-invertido-mancuernas": "a2976149a923", "curl-kettlebell": "7d0f8cc88b8a", "curl-kettlebell-una-mano": "bfb012b8a84d", "curl-mancuernas-sentado": "4eab367d82de", "curl-inclinado-mancuernas": "baf6b1f07685", "curl-tumbado-banco": "985003b5b2f6", "curl-arana-mancuernas": "f62c806f3260", "curl-banco-inclinado-de-pie": "10c87c0fc965", "curl-concentrado": "ab3e48cb2803", "curl-concentrado-barra": "0719d317d3e5", "curl-predicador-barra": "ff9b97fde86d", "curl-predicador-mancuerna": "f3acfd9d5da0", "curl-predicador-martillo": "251f0121bf57", "curl-zottman-predicador": "1544293924b5", "curl-predicador-polea": "8bb7bba25bd7", "curl-arana-barra": "dcfaaa10bcd1", "curl-polea-baja": "73d6ab0fc69d", "curl-martillo-polea-cuerda": "398bb612444a", "curl-polea-una-mano": "835a1293eae0", "curl-polea-alta": "7de691557dd4", "curl-tumbado-polea": "c8a6c33bdb7f", "remo-invertido-supino": "0b52f2b036d3", "curl-biceps-peso-corporal": "45052903ce6b", "muscle-up": "3df16b708d6a", "estiramiento-biceps-pared": "47b10edc0fc6", "curl-biceps-botellas": "8408eea61e51", "curl-alterno-garrafas": "5830338dc2e6", "curl-martillo-alterno-botellas": "a164b0cf9f74", "curl-martillo-botellas": "9a574ac2cb83", "curl-arrastre-botellas": "1e35c47a9a38", "curl-invertido-botellas": "95fc7a06c6fe", "curl-martillo-cruzado-botellas": "8646d4b8d315", "curl-zottman-botellas": "fa9d81517b0f", "curl-press-latas": "b548fc58a1be", "curl-garrafa-dos-manos": "fa14c2e90d80", "curl-biceps-sentado-silla-botellas": "1e148c79f306", "curl-sentado-botellas-banco-parque": "e48d75c132f9", "curl-concentrado-botella-silla": "a0808d400f91", "curl-concentrado-garrafa-banco-parque": "ea3fbf674039"};
+    return {"curl-barra-z": "49740a9b2d10", "curl-barra-z-agarre-estrecho": "eb2b9b031c69", "curl-barra-agarre-ancho": "1f335f883347", "curl-barra-agarre-estrecho": "552503d97091", "curl-invertido-barra": "b72937f3eca8", "curl-barra-una-mano": "0eaeef2420ca", "curl-alterno-mancuernas": "e0813f593947", "curl-martillo-alterno": "d65bb4ec6dd1", "curl-martillo-cruzado": "2aedcef6da17", "curl-arrastre": "601c945889d7", "curl-zottman": "a5630f582437", "curl-invertido-mancuernas": "a2976149a923", "curl-kettlebell": "7d0f8cc88b8a", "curl-kettlebell-una-mano": "bfb012b8a84d", "curl-mancuernas-sentado": "4eab367d82de", "curl-inclinado-mancuernas": "baf6b1f07685", "curl-tumbado-banco": "985003b5b2f6", "curl-arana-mancuernas": "f62c806f3260", "curl-banco-inclinado-de-pie": "10c87c0fc965", "curl-concentrado": "ab3e48cb2803", "curl-concentrado-barra": "0719d317d3e5", "curl-predicador-barra": "ff9b97fde86d", "curl-predicador-mancuerna": "f3acfd9d5da0", "curl-predicador-martillo": "251f0121bf57", "curl-zottman-predicador": "1544293924b5", "curl-predicador-polea": "8bb7bba25bd7", "curl-arana-barra": "dcfaaa10bcd1", "curl-polea-baja": "73d6ab0fc69d", "curl-martillo-polea-cuerda": "398bb612444a", "curl-polea-una-mano": "835a1293eae0", "curl-polea-alta": "7de691557dd4", "curl-tumbado-polea": "c8a6c33bdb7f", "remo-invertido-supino": "0b52f2b036d3", "curl-biceps-peso-corporal": "45052903ce6b", "muscle-up": "3df16b708d6a", "estiramiento-biceps-pared": "47b10edc0fc6", "curl-biceps-botellas": "8408eea61e51", "curl-alterno-garrafas": "5830338dc2e6", "curl-martillo-alterno-botellas": "a164b0cf9f74", "curl-martillo-botellas": "9a574ac2cb83", "curl-arrastre-botellas": "1e35c47a9a38", "curl-invertido-botellas": "95fc7a06c6fe", "curl-martillo-cruzado-botellas": "8646d4b8d315", "curl-zottman-botellas": "fa9d81517b0f", "curl-press-latas": "b548fc58a1be", "curl-garrafa-dos-manos": "fa14c2e90d80", "curl-biceps-sentado-silla-botellas": "1e148c79f306", "curl-sentado-botellas-banco-parque": "e48d75c132f9", "curl-concentrado-botella-silla": "a0808d400f91", "curl-concentrado-garrafa-banco-parque": "ea3fbf674039", "curl-biceps-mochila": "2d303728d064"};
   });
 })();

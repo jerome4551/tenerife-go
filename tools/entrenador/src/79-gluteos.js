@@ -1615,22 +1615,131 @@
     /* ── la búlgara con garrafa, en el banco del parque: de espaldas al banco, adelanta un pie y apoya detrás, sobre el asiento, el
        empeine del otro; la garrafa, en vertical delante del pecho, sujeta con las dos manos (entre las palmas) y con los codos pegados
        a las costillas; con la espalda recta, baja la rodilla de atrás hacia el suelo; y antes de que lo toque empuja con el pie de
-       delante para volver arriba. Y la otra pierna: posa el pie en el suelo y sube el otro al banco. El asiento, de z = −60 a z = −100
-       (el respaldo, al otro lado); «Girar», a 102°: desde más atrás el respaldo taparía el pie del banco ── */
+       delante para volver arriba. Y la otra pierna: posa el pie en el suelo y sube el otro al banco. El asiento, de z = −67 a z = −107
+       (el respaldo, al otro lado); «Girar», a 102°: desde más atrás el respaldo taparía el pie del banco.
+       (nota 165) El banco iba 7 cm más cerca (el canto del asiento, en z = −60) y, al bajar la rodilla de atrás, la espinilla cruzaba
+       ese canto (medida con su radio, 6,4 cm dentro del listón). Ahora el tobillo queda sobre el canto y el empeine, en el asiento ── */
     COREO['sentadilla-bulgara-garrafa-banco-parque'] = (function () {
       var PALMAS = { tipo: 'suelta', palma: [-1, 0, 0] };
-      var copa = function (Q) { var R = sobre(Q, { m: PALMAS }), q = resolver(R).i.hom; return conAgarre(R, [9.6, q[1] - 15, q[2] + 21], [0.5, -1, -0.15]); };
+      /* (nota 165) los codos, pegados a las costillas, como pide la ficha: van junto a ellas, algo por detrás de las manos. Antes se abrían
+         hacia los lados (10,3 cm de aire entre el brazo y el costado) */
+      var copa = function (Q) { var R = sobre(Q, { m: PALMAS }), q = resolver(R).i.hom; return conAgarre(R, [9.6, q[1] - 15, q[2] + 21], [0.16, -1, -0.5]); };
       var P = bulgara(copa);
       ['m1', 'm2', 'a', 'b'].forEach(function (n) { P[n + '2'] = refleja(P[n]); });
       P.n2 = P.m2; P.n1 = P.m1; P.n0 = P.a0; P.a2f = P.a2;
       return dosLados({
         vista: [[68, 14], [102, 12]], rastro: 'pel', clavos: T2,
-        material: [['banco_parque', { en: [0, -80], respaldo: true }], ['botellas', { forma: 'garrafa', dos: true, entreManos: true }]],
+        material: [['banco_parque', { en: [0, -87], respaldo: true }], ['botellas', { forma: 'garrafa', dos: true, entreManos: true }]],
         posturas: P, inicio: 'a0', encuadra: ['a0', 'b'],
         pasos: [{ sec: [TT('a0', 0.8), TT('m1', 0.6, 'entra'), TT('m2', 0.5, 'lineal'), TT('a', 0.6, 'sale')], desde: 'a0' }, 'a', { sec: [TT('b', 1.9, 'freno')], desde: 'a' },
                 { sec: [TT('b', 0.3), TT('a', 1.3, 'empuje'), TT('n2', 0.35, 'entra'), TT('n1', 0.3, 'lineal'), TT('n0', 0.4, 'sale'), TT('n0', 0.2), TT('m12', 0.4, 'entra'), TT('m22', 0.35, 'lineal'), TT('a2', 0.4, 'sale'),
                         TT('b2', 1.8, 'freno'), TT('b2', 0.3), TT('a2f', 1.3, 'empuje')], desde: 'b', dura: 7.7 }]
       }, 'a', 'b2', POR_DELANTE);
+    })();
+
+    /* ══════════ con mochila (bloque 25, nota 165) ══════════
+       La mochila cargada va a la espalda (50-material.js, mochila) y los brazos, como en la misma zancada sin peso: sueltos a los lados
+       (en la zancada lateral, al frente al bajar, para equilibrar). Ni las fichas ni sus fuentes dicen dónde van las manos */
+    var MOCHILA = ['mochila'];
+
+    /* la zancada al frente: con la mochila a la espalda y los pies juntos, da un paso largo al frente y dobla las dos rodillas para bajar
+       el cuerpo cerca del suelo; empuja el suelo con el pie de delante para volver a juntar los pies, y repite con la otra pierna (a
+       la segunda, la cámara cambia de lado) */
+    COREO['zancada-mochila'] = (function () {
+      var Z = zancadas(9, SUELTOS, 6), L = Z_LARGO, P = { a: Z.con(Z.pie(0)) };
+      N_ZANCADA.forEach(function (n) { P[n] = Z.con(Z[n](L)); P[n + '2'] = refleja(P[n]); });
+      P.a2 = P.a;
+      return dosLados({
+        vista: [[64, 12], [112, 12]], rastro: 'pel', clavos: T2, material: [MOCHILA],
+        posturas: P, inicio: 'a', encuadra: ['a', 'baja'],
+        pasos: ['a', { sec: zBaja(''), desde: 'a' },
+                { sec: [TT('baja', 0.5)].concat(zVuelve('', 'a'), [TT('a', 0.4)], zBaja('2'), [TT('baja2', 0.6)], zVuelve('2', 'a2')), desde: 'baja', dura: 7 }]
+      }, 'a', 'baja2', POR_DELANTE);
+    })();
+
+    /* hacia atrás: con la mochila a la espalda y los pies a la anchura de la cadera, da un paso atrás y dobla las dos rodillas, bajando
+       la de atrás hacia el suelo con el tronco erguido; con la espinilla de delante vertical, estira las rodillas para volver y alterna
+       la pierna */
+    COREO['zancada-atras-mochila'] = (function () {
+      var Z = zancadas(10, SUELTOS), P = { a: Z.con(Z.pie(0)) }, N = { p: 'atras', f: 'alta', b: 'baja', s: 'sube' }, n;
+      for (n in N) { P[n] = Z.con(Z[N[n]](0)); P[n + '2'] = refleja(P[n]); }
+      P.a2 = P.a;
+      return dosLados({
+        vista: [[62, 14], [116, 12]], rastro: 'pel', clavos: T2, material: [MOCHILA],
+        posturas: P, inicio: 'a', encuadra: ['a', 'b'],
+        pasos: ['a', { sec: [TT('p', 0.7, 'entra'), TT('f', 0.8, 'sale'), TT('b', 1.6, 'freno')], desde: 'a' },
+                { sec: [TT('b', 0.5), TT('s', 0.6, 'empuje'), TT('a', 0.6, 'sale'), TT('a', 0.3), TT('p2', 0.7, 'entra'), TT('f2', 0.8, 'sale'), TT('b2', 1.6, 'freno'), TT('b2', 0.5), TT('s2', 0.6, 'empuje'), TT('a2', 0.6, 'sale')],
+                  desde: 'b', dura: 7.2 }]
+      }, 'a', 'b2', POR_DELANTE);
+    })();
+
+    /* caminando: con la mochila a la espalda y los pies a la anchura de la cadera, en un sitio con espacio; con la espalda recta, da
+       un paso al frente y baja la rodilla de atrás hacia el suelo; empuja con el pie de delante para levantarse (se pone de pie, con
+       los pies juntos) y sigue avanzando con un paso de la otra pierna. A la vuelta, la cámara cambia de lado */
+    COREO['zancada-caminando-mochila'] = (function () {
+      var W = andando(10, SUELTOS, true);
+      return idaYVuelta({
+        vista: [[76, 12], [118, 14]], rastro: 'pel', clavos: T2, material: [MOCHILA],
+        posturas: W.P, inicio: 'e0', encuadra: ['e0', 'e2', 'b1', 'b2'],
+        rep: W.rep,
+        pasos: ['e0', { sec: W.ida.slice(0, 4), desde: 'e0' }, { rep: W.hasta('b1') }]
+      }, ['e2', 'e0r'], ['e2r', 'e0']);
+    })();
+
+    /* de lado: con la mochila a la espalda y los pies algo separados, da un paso a un lado con las puntas de los pies hacia delante y
+       baja llevando la cadera atrás y doblando esa rodilla; empuja con la pierna doblada para volver al centro y repite hacia el otro
+       lado (la cámara, que lo ve casi de frente, pasa al otro lado de su frente). Los brazos, al frente a medida que la cadera va
+       atrás, como en la zancada lateral sin peso */
+    COREO['zancada-lateral-mochila'] = (function () {
+      var P = lateral(SUELTOS, 40), br = function (e, z, c) { return { b: { e: e, z: z, g: z, c: c }, m: SUELTA }; };
+      P.l = sobre(P.l, br(14, 70, 14)); P.w = sobre(P.w, br(22, 30, 14)); P.h = sobre(P.h, br(48, 12, 16)); P.b = sobre(P.b, br(84, 8, 18));
+      ['l', 'w', 'h', 'b'].forEach(function (q) { P[q + '2'] = refleja(P[q]); });
+      P.a2 = P.a;
+      var ida = function (r) { return [TT('l' + r, 0.45, 'entra'), TT('w' + r, 0.45, 'sale'), TT('h' + r, 0.7, 'suave'), TT('b' + r, 1.3, 'freno')]; };
+      var vuelta = function (r, fin) { return [TT('h' + r, 0.7, 'empuje'), TT('l' + r, 0.45, 'lineal'), TT(fin, 0.45, 'sale')]; };
+      return dosLados({
+        vista: [[24, 14], [-62, 12]], rastro: 'pel', clavos: T2, material: [MOCHILA],
+        posturas: P, inicio: 'a', encuadra: ['a', 'b'],
+        pasos: ['a', { sec: ida(''), desde: 'a' },
+                { sec: [TT('b', 0.4)].concat(vuelta('', 'a'), [TT('a', 0.3)], ida('2'), [TT('b2', 0.5)], vuelta('2', 'a2')), desde: 'b', dura: 7.6 }]
+      }, 'a', 'b2');
+    })();
+
+    /* la búlgara en el banco del parque: con la mochila a la espalda, de espaldas al banco, adelanta un pie y apoya detrás, sobre el
+       asiento, el empeine del otro; con la espalda recta, baja la rodilla de atrás hacia el suelo; antes de que lo toque, empuja con
+       el pie de delante y aprieta el empeine contra el banco para volver arriba. Después, la otra pierna (la cámara cambia de lado).
+       El banco, donde el de la garrafa: el tobillo de atrás queda sobre el canto del asiento */
+    COREO['sentadilla-bulgara-mochila-banco-parque'] = (function () {
+      var P = bulgara(SUELTOS);
+      ['m1', 'm2', 'a', 'b'].forEach(function (n) { P[n + '2'] = refleja(P[n]); });
+      P.n2 = P.m2; P.n1 = P.m1; P.n0 = P.a0; P.a2f = P.a2;
+      return dosLados({
+        vista: [[68, 14], [102, 12]], rastro: 'pel', clavos: T2,
+        material: [['banco_parque', { en: [0, -87], respaldo: true }], MOCHILA],
+        posturas: P, inicio: 'a0', encuadra: ['a0', 'b'],
+        pasos: [{ sec: [TT('a0', 0.8), TT('m1', 0.6, 'entra'), TT('m2', 0.5, 'lineal'), TT('a', 0.6, 'sale')], desde: 'a0' }, { sec: [TT('b', 1.9, 'freno')], desde: 'a' },
+                { sec: [TT('b', 0.3), TT('a', 1.3, 'empuje'), TT('n2', 0.35, 'entra'), TT('n1', 0.3, 'lineal'), TT('n0', 0.4, 'sale'), TT('n0', 0.2), TT('m12', 0.4, 'entra'), TT('m22', 0.35, 'lineal'), TT('a2', 0.4, 'sale'),
+                        TT('b2', 1.8, 'freno'), TT('b2', 0.3), TT('a2f', 1.3, 'empuje')], desde: 'b', dura: 7.7 }]
+      }, 'a', 'b2', POR_DELANTE);
+    })();
+
+    /* el hip thrust en el banco del parque, con la mochila sobre la cadera: la parte alta de la espalda y los hombros, de través en el
+       asiento, y los pies en el suelo a la anchura de la cadera; la mochila cargada, sobre la cadera, sujeta con las manos (una en
+       cada extremo); baja despacio el coxis hacia el suelo y, para subir, empuja el suelo con los dos pies y aprieta los
+       glúteos. La mochila va en el hueco entre el abdomen y los muslos y se levanta con él cuando la cadera se dobla (50-material.js) */
+    COREO['hip-thrust-mochila-banco-parque'] = (function () {
+      var pies = { suelo: [10, 60], abre: 4, polo: [0.1, 1, 0.3] }, OM = { a: 'pelvis' };
+      var con = function (P) {
+        var E = resolver(P), F = marcoMochila(E, OM), g = mas(F.o, aplicar(F.B, [0, 38 + 1.4, 8]));
+        return conAgarre(sobre(P, { m: { tipo: 'suelta', palma: [-1, 0, 0] } }), g, [1, -0.6, -0.2]);
+      };
+      return {
+        vista: [[40, 22], [80, 14]], rastro: 'pel', esfuerzo: [0], clavos: T2,
+        material: [['banco_parque', { en: [0, -41], respaldo: true }], ['mochila', OM]],
+        posturas: { h: con(enBanco(49, { cab: [14, 0, 0], p: pies })), a: con(enBanco(17, { p: pies })) }, inicio: 'a', encuadra: ['h', 'a'],
+        rep: [['h', 1.2, 'empuje'], ['h', 0.6], ['a', 1.8, 'freno'], ['a', 0.5]],
+        pasos: ['h', 'h', { rep: 1.8 }]
+      };
     })();
 
     /* ── (nota 81) cuando cambia de lado, cambia la cámara ── Los que hacen un lado y después el otro dándose la vuelta: el segundo se veía

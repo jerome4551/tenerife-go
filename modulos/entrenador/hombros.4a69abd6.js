@@ -1,4 +1,4 @@
-/* modulos/entrenador/hombros.<huella>.js — Jérôme, el entrenador: las coreografías de «hombros» (53 ejercicios).
+/* modulos/entrenador/hombros.<huella>.js — Jérôme, el entrenador: las coreografías de «hombros» (58 ejercicios).
    Lo pide modulos/entrenador.js al abrir la ficha de uno de ellos (TG_ENTRENADOR.pedir); solo, no hace nada.
    <huella> son los 8 primeros caracteres del sha256 de este fichero: si cambia una coma, cambia el nombre, y cada
    motor pide los suyos. Recibe del motor lo que usa de él (N) y le devuelve las huellas de los pasos de sus fichas.
@@ -10,16 +10,16 @@
   if (!T || typeof T._trozo !== 'function') return;
   T._trozo('hombros', function (N) {
     var ALTO = N.ALTO, ALTO_CANTO = N.ALTO_CANTO, ALTO_MUN = N.ALTO_MUN, BANCO_DETRAS = N.BANCO_DETRAS, BRAZO = N.BRAZO, C = N.C, COREO = N.COREO,
-        D = N.D, DE_PIE = N.DE_PIE, Director = N.Director, EN_SUELO = N.EN_SUELO, HOMBRO = N.HOMBRO, PIE = N.PIE, PIES_PUNTA = N.PIES_PUNTA,
-        RAD = N.RAD, SUELTA = N.SUELTA, TOB_PUNTA = N.TOB_PUNTA, V = N.V, aDosBrazos = N.aDosBrazos, aLosLados = N.aLosLados, aUnBrazo = N.aUnBrazo,
-        abre = N.abre, anteTronco = N.anteTronco, aplicar = N.aplicar, apoyada = N.apoyada, arco = N.arco, bajaSube = N.bajaSube,
-        bancoParque = N.bancoParque, busca = N.busca, cabezaAPlano = N.cabezaAPlano, colgando = N.colgando, conAgarre = N.conAgarre, cruz = N.cruz,
-        cuelga = N.cuelga, cuelloEnLinea = N.cuelloEnLinea, deVuelta = N.deVuelta, dosLados = N.dosLados, el = N.el, entre = N.entre,
-        estirado = N.estirado, flexion = N.flexion, girar = N.girar, inclinado = N.inclinado, largo = N.largo, lejos = N.lejos, mas = N.mas,
-        menos = N.menos, mezcla = N.mezcla, miembroAPlano = N.miembroAPlano, pieSobreSuelo = N.pieSobreSuelo, plano = N.plano, por = N.por,
-        punto = N.punto, quieto = N.quieto, refleja = N.refleja, reflejo = N.reflejo, resolver = N.resolver, rotada = N.rotada,
-        sentadoAlBorde = N.sentadoAlBorde, sentadoEnParque = N.sentadoEnParque, sentadoEnRespaldo = N.sentadoEnRespaldo, silla5 = N.silla5,
-        sinParte = N.sinParte, sobre = N.sobre, tabla = N.tabla, troncoAPlano = N.troncoAPlano, une = N.une, unidad = N.unidad,
+        D = N.D, DE_PIE = N.DE_PIE, Director = N.Director, EN_SUELO = N.EN_SUELO, HOMBRO = N.HOMBRO, MOCHILA = N.MOCHILA, PIE = N.PIE,
+        PIES_PUNTA = N.PIES_PUNTA, RAD = N.RAD, SUELTA = N.SUELTA, TOB_PUNTA = N.TOB_PUNTA, V = N.V, aDosBrazos = N.aDosBrazos,
+        aLosLados = N.aLosLados, aUnBrazo = N.aUnBrazo, abre = N.abre, anteTronco = N.anteTronco, aplicar = N.aplicar, apoyada = N.apoyada,
+        arco = N.arco, bajaSube = N.bajaSube, bancoParque = N.bancoParque, busca = N.busca, cabezaAPlano = N.cabezaAPlano, colgando = N.colgando,
+        conAgarre = N.conAgarre, cruz = N.cruz, cuelga = N.cuelga, cuelloEnLinea = N.cuelloEnLinea, deVuelta = N.deVuelta, dosLados = N.dosLados,
+        el = N.el, entre = N.entre, estirado = N.estirado, flexion = N.flexion, girar = N.girar, inclinado = N.inclinado, largo = N.largo,
+        lejos = N.lejos, mas = N.mas, menos = N.menos, mezcla = N.mezcla, miembroAPlano = N.miembroAPlano, pieSobreSuelo = N.pieSobreSuelo,
+        plano = N.plano, por = N.por, punto = N.punto, quieto = N.quieto, refleja = N.refleja, reflejo = N.reflejo, resolver = N.resolver,
+        rotada = N.rotada, sentadoAlBorde = N.sentadoAlBorde, sentadoEnParque = N.sentadoEnParque, sentadoEnRespaldo = N.sentadoEnRespaldo,
+        silla5 = N.silla5, sinParte = N.sinParte, sobre = N.sobre, tabla = N.tabla, troncoAPlano = N.troncoAPlano, une = N.une, unidad = N.unidad,
         zapaAPlano = N.zapaAPlano;
   /* ───────────────────────── las coreografías: HOMBROS (bloque 5) ─────────────────────────
      Las mismas reglas que en 70-coreografias.js: cada una sale de los pasos verificados de su ficha y no añade técnica
@@ -1398,10 +1398,108 @@
       }, 'a', 'a2');
     })();
 
+    /* ══════════════════════════════ CON MOCHILA O CON BOLSAS DE LA COMPRA (bloque 25, nota 165) ══════════════════════════════ */
+    var DE_CANTO = { tipo: 'puno', barra: [0, 1, 0], palma: [-1, 0, 0] };      /* el puño de canto: su eje, a plomo, y la palma hacia dentro (el brazo, al frente) */
+
+    /* la elevación frontal alterna con bolsas: de pie, con la cadera y las rodillas algo dobladas y una bolsa (con botellas de agua
+       dentro) en cada mano; aprieta el abdomen y la zona lumbar; y sube por delante un brazo y luego el otro, alternando, y los baja
+       con control. Las bolsas cuelgan a plomo: a los lados, con las palmas hacia el cuerpo (la ficha no dice hacia dónde miran), y el
+       brazo sube así, con el pulgar hacia arriba: la bolsa no se vuelve */
+    COREO['elevacion-frontal-alterna-bolsas'] = (function () {
+      var base = { pel: [0, PIE - 2.5, -2.5], giro: [0, 3, 0], p: { suelo: [12, 0], abre: 7 } }, h = resolver(base).i.hom;
+      var a = sobre(base, { b: { e: 9, z: 90, g: 90, c: 3 }, m: NEUTRA });
+      var i = sobre(a, { bi: estirado(base, [h[0] + 1, h[1] + 0.5, h[2] + 100], 'bi', 0.4, [1, -0.3, -0.2]).bi, mi: DE_CANTO });
+      return {
+        vista: [52, 4], rastro: 'mi', esfuerzo: [0, 1], clavos: T2B, material: [['bolsas']],
+        posturas: { a: a, i: i, d: refleja(i) },
+        rep: [['i', 1.4, 'empuje'], ['i', 0.4], ['a', 1.7, 'freno'], ['a', 0.25], ['d', 1.4, 'empuje'], ['d', 0.4], ['a', 1.7, 'freno'], ['a', 0.25]],
+        pasos: ['a', 'a', 'rep']
+      };
+    })();
+
+    /* la elevación frontal con la mochila: de pie, cogida con las dos manos delante de los muslos, con las palmas mirando hacia ellos
+       (cuelga de los dos puños, atravesada, cogida por un costado); endurece el tronco contrayendo el abdomen; la sube despacio por
+       delante del cuerpo (hasta la altura de los hombros, como dice su fuente: ACE) y la baja con suavidad */
+    COREO['elevacion-frontal-mochila'] = (function () {
+      var G = 14, base = { pel: [0, PIE - 2.5, -2.5], giro: [0, 2, 0], p: { suelo: [12, 0], abre: 7 } }, h = resolver(base).i.hom;
+      return {
+        vista: [-50, 18], rastro: 'manos', esfuerzo: [0, 1], clavos: T2B, material: [['mochila', { a: 'manos', agarre: 'costado', en: [0, 0, 2.5] }]],
+        posturas: {
+          a: colgando(sobre(base, { m: HACIA_EL }), G, 17),
+          b: estirado(sobre(base, { m: ABAJO }), [G, h[1] + 1, h[2] + 100], 'b', 0.3, [1, -0.3, -0.2])
+        },
+        rep: [['b', 1.7, 'suave'], ['b', 0.6], ['a', 1.8, 'suave'], ['a', 0.4]],
+        pasos: ['a', 'a', 'rep']
+      };
+    })();
+
+    /* la elevación lateral a una mano con una bolsa: de pie y erguido, con los brazos a los lados y la bolsa (con botellas de agua) en
+       una mano; sube ese brazo por el lado, con el codo estirado (hasta la altura del hombro); lo baja despacio y con control, y hace
+       después el otro brazo: se pasa la bolsa por delante, con las dos manos en las asas (la mano que la lleva rodea el muslo: xv, xw) */
+    COREO['elevacion-lateral-una-mano-bolsa'] = (function () {
+      var base = { p: { suelo: [12, 0], abre: 7 } }, lado = { e: 9, z: 90, g: 90, c: 3 }, h = resolver(base).i.hom;
+      /* (la mano derecha, dicha sola, no se refleja: su palma hacia el cuerpo es [1, 0, 0]; con la de la izquierda quedaba del revés,
+         la palma hacia fuera, y al subir el brazo el puño se daba la vuelta: 180° en un cuadro) */
+      var a = sobre(base, { bd: lado, md: { tipo: 'puno', barra: [0, 0, 1], palma: [1, 0, 0] }, bi: aLosLados(8), mi: SUELTA });
+      var u = sobre(a, { bd: { a: [-(h[0] + 50.4), h[1], h[2] + 2], polo: [0, -0.4, -1] }, md: ABAJO_Z });
+      /* se la pasa delante de la cadera, con los brazos casi estirados (como en el paseo de maleta): más arriba, con los antebrazos
+         tendidos, la palma del puño tenía que darse la vuelta de golpe a mitad de camino (179° en un cuadro) */
+      var J = sobre(base, { m: NEUTRA }), t = conAgarre(J, [4.4, PIE - 5, 34], [1, -0.2, -0.6]);
+      var xv = conAgarre(a, [-29, PIE - 9.5, 23], [-1, -0.1, -0.6], 'bd'), a2 = refleja(a), xw = refleja(xv);
+      /* (no tiene repetición, va por secuencias: el esfuerzo se enseña donde aguanta arriba, en cada lado, como en los remos a una mano) */
+      return dosLados({
+        vista: [0, 44], rastro: 'md', rastroB: 'mi', clavos: T2B, aguanta: ['u', 'u2'],
+        material: [['bolsas', { lado: 'd', cambia: { i: ['t', 'xw', 'a2', 'u2', 'a2f'] } }]],
+        posturas: { a: a, u: u, av: a, xv: xv, t: t, xw: xw, a2: a2, u2: refleja(u), a2f: a2 },
+        inicio: 'a', encuadra: ['a', 'u'],
+        pasos: ['a', { sec: [['u', 1.6, 'empuje'], ['u', 0.3]], desde: 'a' },
+                { sec: [['av', 2.1, 'freno'], ['av', 0.3], ['xv', 0.4, 'entra'], ['t', 0.55, 'sale'], ['t', 0.25], ['xw', 0.55, 'entra'], ['a2', 0.4, 'sale'], ['a2', 0.2],
+                        ['u2', 1.6, 'empuje'], ['u2', 0.3], ['a2f', 2.1, 'freno']], desde: 'u', dura: 9.2 }]
+      }, 'av', 'a2');
+    })();
+
+    /* ── el press con la mochila: cogida por sus dos extremos, entre las palmas, de plano como una bandeja (50-material.js, «lados»):
+       así no le tapa la cara. De delante de los hombros sube primero a plomo, por delante de la frente (m), y de ahí va a quedar
+       encima de la cabeza: en línea recta desde abajo, la mochila, que mide 28 cm de fondo, pasaría por la cara ── */
+    function pressMochila(base, yAbajo) {
+      var PALMAS = { tipo: 'suelta', palma: [-1, 0, 0] }, GX = 19 + 2, P = sobre(base, { m: PALMAS }), h = resolver(P).i.hom;
+      return {
+        b: conAgarre(P, [GX, h[1] + yAbajo, h[2] + 27.5], [0.12, -1, 0.05]),
+        m: conAgarre(P, [GX, h[1] + 36, h[2] + 25.5], [0.45, -0.6, 0.65]),
+        u: estirado(P, [GX, h[1] + 57, h[2] + 5], 'b', 0.5, [1, -0.2, 0.5])
+      };
+    }
+    var REP_PRESS_M = [['m', 0.95, 'entra'], ['u', 0.85, 'sale'], ['u', 0.6], ['m', 1.05, 'entra'], ['b', 1.15, 'sale'], ['b', 0.4]];
+
+    /* de pie: la mochila, con poco peso, cogida con las dos manos a la altura de los hombros; con la espalda recta y erguida, la
+       empuja en línea recta por encima de la cabeza; y la baja despacio hasta los hombros */
+    COREO['press-hombros-mochila'] = (function () {
+      var W = pressMochila(HOMBROS_B, 0);
+      return {
+        vista: [34, 84], rastro: 'manos', esfuerzo: [0], clavos: T2B, material: [['mochila', { a: 'manos', agarre: 'lados' }]],
+        posturas: W, inicio: 'b', encuadra: ['b', 'u'],
+        rep: REP_PRESS_M,
+        pasos: ['b', { sec: REP_PRESS_M.slice(0, 2), desde: 'b' }, { rep: 1.8 }]
+      };
+    })();
+
+    /* sentado en el banco del parque, con la espalda recta (sin apoyarla): la mochila cargada, cogida con las dos manos delante de los
+       hombros, a la altura de la barbilla; con los pies en el suelo y el abdomen apretado, y con los codos hacia delante, la empuja
+       en línea recta por encima de la cabeza; y la baja despacio hasta la altura de la barbilla */
+    COREO['press-hombros-sentado-banco-parque-mochila'] = (function () {
+      var W = pressMochila(sentadoEnParque(false, 0), 10);
+      return {
+        vista: [34, 84], rastro: 'manos', esfuerzo: [0], clavos: T2B, material: [bancoParque(false), ['mochila', { a: 'manos', agarre: 'lados' }]],
+        posturas: W, inicio: 'b', encuadra: ['b', 'u'],
+        rep: REP_PRESS_M,
+        pasos: ['b', { sec: REP_PRESS_M.slice(0, 2), desde: 'b' }, { rep: 1.8 }]
+      };
+    })();
+
     /* ── (nota 141) el cuello, en línea con la espalda ── En tabla boca abajo la cabeza no se levanta (cuelloEnLinea, en 70-coreografias.js) */
     ['flexion-pica-pies-elevados', 'flexion-pseudoplancha', 'apoyo-escapular-mano-adelantada', 'apoyo-escapular-plancha-hombro-abajo'].forEach(function (id) { cuelloEnLinea(COREO[id]); });
 
   })();
-    return {"press-hombros-barra-sentado": "d66b94946187", "press-hombros-mancuernas": "38003bb6c4eb", "press-hombro-mancuerna-un-brazo": "2775529078f5", "press-arnold": "30a9a896a67a", "press-hombros-inclinado-mancuernas": "5a2942f116c9", "press-hombros-rotacion": "1fe650641685", "push-press": "9c23439d230d", "elevaciones-laterales-sentado": "a522e4675689", "elevacion-frontal-barra": "d13a016dcf7a", "elevacion-lateral-polea": "d9768e4b90df", "apertura-inversa-polea-un-brazo": "7c1dd69f0b58", "rotacion-externa-polea": "82e2462542b8", "pajaro-polea-inclinado": "80de90e40db8", "elevacion-frontal-polea": "b01ed4163239", "pajaros-mancuernas": "377c97f4ed0b", "pajaros-tumbado-banco": "2e8a120c3539", "pajaro-tumbado-un-brazo": "5e522017d6c4", "remo-deltoides-posterior-mancuernas": "512a375699fa", "remo-deltoides-posterior-barra": "92d511ee56d3", "aperturas-inversas-polea": "94ad20265333", "pajaros-polea-sentado": "11ad0428e77f", "rotacion-externa-mancuerna-tumbado": "9e58747504ca", "rotacion-interna-polea": "502383813ddb", "empuje-isometrico-hombro-pared": "2114f9da73fd", "flexion-pica": "d338d144be1b", "flexion-pica-pies-elevados": "89c2229d768a", "flexion-pseudoplancha": "f94d2cd5cdcd", "flexion-hindu": "2941e2517f2f", "pino-libre": "ceb6859fcff7", "flexion-pino-pared": "b189f45c00e7", "pino-pared": "bc5d3a16d718", "circulos-brazos": "4feceeff49aa", "estiramiento-hombro-cruzado": "5fcc791d96b7", "estiramiento-durmiente": "cd8c68cb3d9d", "apoyo-escapular-mano-adelantada": "747aa81ee095", "apoyo-escapular-plancha-hombro-abajo": "fac4b39e08dc", "deslizamiento-antebrazos-pared": "55741f7c0fb8", "extension-isometrica-hombro-pared": "4f5b2ccfeeba", "pajaros-de-pie-botellas": "6986e3a625f9", "pajaros-sentado-banco-parque-botellas": "0fc476a1ace0", "elevacion-frontal-botellas": "0cffaae8575d", "elevacion-frontal-sentado-botellas": "529fde087a0c", "elevacion-lateral-codos-doblados-botellas": "bd6d42f321dd", "elevaciones-laterales-botellas": "94a3fa970ec0", "elevacion-lateral-sentado-silla-botellas": "3f110adf7ad2", "elevaciones-laterales-sentado-banco-parque": "729a82a673dd", "press-hombros-botellas": "d27fc29106b6", "press-hombros-sentado-banco-parque-botellas": "ebfb9c3c79af", "press-hombros-rotacion-botellas": "e91b037581df", "press-hombro-una-mano-botella": "4b368870d98d", "press-dos-manos-bolsa-garrafa": "7f47163bbfdc", "ochos-brazo-tumbado": "a0de4e731e3c", "rotacion-externa-botella-toalla": "9d88a1a972f6"};
+    return {"press-hombros-barra-sentado": "d66b94946187", "press-hombros-mancuernas": "38003bb6c4eb", "press-hombro-mancuerna-un-brazo": "2775529078f5", "press-arnold": "30a9a896a67a", "press-hombros-inclinado-mancuernas": "5a2942f116c9", "press-hombros-rotacion": "1fe650641685", "push-press": "9c23439d230d", "elevaciones-laterales-sentado": "a522e4675689", "elevacion-frontal-barra": "d13a016dcf7a", "elevacion-lateral-polea": "d9768e4b90df", "apertura-inversa-polea-un-brazo": "7c1dd69f0b58", "rotacion-externa-polea": "82e2462542b8", "pajaro-polea-inclinado": "80de90e40db8", "elevacion-frontal-polea": "b01ed4163239", "pajaros-mancuernas": "377c97f4ed0b", "pajaros-tumbado-banco": "2e8a120c3539", "pajaro-tumbado-un-brazo": "5e522017d6c4", "remo-deltoides-posterior-mancuernas": "512a375699fa", "remo-deltoides-posterior-barra": "92d511ee56d3", "aperturas-inversas-polea": "94ad20265333", "pajaros-polea-sentado": "11ad0428e77f", "rotacion-externa-mancuerna-tumbado": "9e58747504ca", "rotacion-interna-polea": "502383813ddb", "empuje-isometrico-hombro-pared": "2114f9da73fd", "flexion-pica": "d338d144be1b", "flexion-pica-pies-elevados": "89c2229d768a", "flexion-pseudoplancha": "f94d2cd5cdcd", "flexion-hindu": "2941e2517f2f", "pino-libre": "ceb6859fcff7", "flexion-pino-pared": "b189f45c00e7", "pino-pared": "bc5d3a16d718", "circulos-brazos": "4feceeff49aa", "estiramiento-hombro-cruzado": "5fcc791d96b7", "estiramiento-durmiente": "cd8c68cb3d9d", "apoyo-escapular-mano-adelantada": "747aa81ee095", "apoyo-escapular-plancha-hombro-abajo": "fac4b39e08dc", "deslizamiento-antebrazos-pared": "55741f7c0fb8", "extension-isometrica-hombro-pared": "4f5b2ccfeeba", "pajaros-de-pie-botellas": "6986e3a625f9", "pajaros-sentado-banco-parque-botellas": "0fc476a1ace0", "elevacion-frontal-botellas": "0cffaae8575d", "elevacion-frontal-sentado-botellas": "529fde087a0c", "elevacion-lateral-codos-doblados-botellas": "bd6d42f321dd", "elevaciones-laterales-botellas": "94a3fa970ec0", "elevacion-lateral-sentado-silla-botellas": "3f110adf7ad2", "elevaciones-laterales-sentado-banco-parque": "729a82a673dd", "press-hombros-botellas": "d27fc29106b6", "press-hombros-sentado-banco-parque-botellas": "ebfb9c3c79af", "press-hombros-rotacion-botellas": "e91b037581df", "press-hombro-una-mano-botella": "4b368870d98d", "press-dos-manos-bolsa-garrafa": "7f47163bbfdc", "ochos-brazo-tumbado": "a0de4e731e3c", "rotacion-externa-botella-toalla": "9d88a1a972f6", "elevacion-frontal-alterna-bolsas": "67306f5205cc", "elevacion-frontal-mochila": "ac97bbf04106", "elevacion-lateral-una-mano-bolsa": "08d31f641922", "press-hombros-mochila": "427adb5f2bdf", "press-hombros-sentado-banco-parque-mochila": "e904ab8ec01a"};
   });
 })();

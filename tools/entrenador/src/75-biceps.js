@@ -861,6 +861,21 @@
     COREO['curl-concentrado-botella-silla'] = concentradoCasa({ asiento: ['silla', { en: [0, -4], sesgo: -20 }], forma: 'botella' });
     COREO['curl-concentrado-garrafa-banco-parque'] = concentradoCasa({ asiento: bancoParque(false, { en: [0, 0] }), forma: 'garrafita', cuelga: 23 });
 
+    /* ── con la mochila (bloque 25, nota 165) ── el curl: la mochila (o una bolsa de deporte) llena de arena o de libros, cogida con
+       las dos manos, con las palmas hacia arriba y a la anchura de los hombros; la sube hacia los hombros doblando los codos, que no
+       se separan del cuerpo; y la baja despacio, con el pecho quieto y moviendo solo los brazos. La mochila cuelga a plomo de los
+       dos puños, atravesada, cogida por un costado (50-material.js): abajo queda delante de los muslos y arriba, delante del pecho,
+       así que las manos suben hasta la altura de los hombros a un palmo por delante de ellos (más cerca, la mochila se metería en él) */
+    COREO['curl-biceps-mochila'] = (function () {
+      var base = { pel: [0, PIE - 1.5, 0], p: { suelo: [12, 0], abre: 7 }, m: SUPINO };
+      return {
+        vista: [50, 0], rastro: 'manos', esfuerzo: [0], clavos: ['ti', 'td'], material: [['mochila', { a: 'manos', agarre: 'costado', cuelga: 3.5, en: [0, 0, 3] }]],
+        posturas: { a: sobre(base, { b: { e: 13, z: 0, g: 0, c: 8 } }), b: sobre(base, { b: { e: 13, z: 0, g: 0, c: 136 } }) },
+        rep: [['b', 1.4, 'empuje'], ['b', 0.4], ['a', 2.0, 'freno'], ['a', 0.45]],
+        pasos: ['a', { sec: [['b', 1.4, 'empuje']], desde: 'a' }, { rep: 1.4 }]
+      };
+    })();
+
     /* ── (nota 81) cuando cambia de lado, cambia la cámara ── Los que hacen un lado y después el otro dándose la vuelta: el segundo se veía
        de espaldas. [el ejercicio, la última postura del primer lado, la primera del segundo] (dosLados, en 70-coreografias.js) */
     [['estiramiento-biceps-pared', 'v0', 'v3']].forEach(function (q) { COREO[q[0]] = dosLados(COREO[q[0]], q[1], q[2], q[3]); });

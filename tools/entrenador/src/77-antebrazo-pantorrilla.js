@@ -185,15 +185,19 @@
       return { P: P, sec: sec, largo: z[N_PASOS] };
     }
     /* la media vuelta, sobre el sitio y hacia su izquierda, en tres apoyos: el pie izquierdo se abre hacia atrás, el derecho lo rodea por
-       delante (pasando por el aire) y el izquierdo se le junta. Sale de pie, mirando a +Z, con los tobillos en z = 0; acaba mirando a −Z, con los tobillos en z = 1.
+       delante (pasando por el aire) y el izquierdo se le junta. Sale de pie, mirando a +Z, con los tobillos en z = 0; acaba mirando a −Z, con los tobillos en z = Z_VUELTA.
        (Nota 84) derecha: la misma, hacia su derecha (en un espejo: se abre el pie derecho y lo rodea el izquierdo). «junta»: el pie que
        sigue plantado mientras el otro se le junta, en el tramo que llega a la primera postura de lo que venga después */
+    var Z_VUELTA = 6;        /* lo que avanza en la media vuelta: acaba con los tobillos en z = 6 */
     function vuelta(base, pre, derecha) {
-      var s = derecha ? -1 : 1, A = derecha ? 'd' : 'i', B = derecha ? 'i' : 'd', P = {}, abre = { suelo: [2 * s, -12], rumbo: 96 * s, abre: 0 }, c1, cm, c2;
-      c1 = { pel: [1 * s, PIE - 1.2, -2], giro: [48 * s, 0, 0] }; c1['p' + A] = abre; c1['p' + B] = { suelo: [-SEP * s, 0], rumbo: 0, abre: 5 };
+      /* (nota 165) el pie que se abre va 19 cm atrás (antes, 12) y el otro cae 6 cm por delante de donde estaban (antes, 1): con
+         aquellas medidas, al caer el segundo pie su punta quedaba encima de la zapatilla del primero, que sigue de través (los ejes
+         de las dos zapatillas se cruzaban; ahora pasan a 8,5 cm uno de otro: herramientas/piernas.js) */
+      var s = derecha ? -1 : 1, A = derecha ? 'd' : 'i', B = derecha ? 'i' : 'd', P = {}, abre = { suelo: [2 * s, -19], rumbo: 96 * s, abre: 0 }, c1, cm, c2;
+      c1 = { pel: [1 * s, PIE - 1.8, -5], giro: [48 * s, 0, 0] }; c1['p' + A] = abre; c1['p' + B] = { suelo: [-SEP * s, 0], rumbo: 0, abre: 5 };
       /* el otro pie, a medio camino: en el aire y mirando ya de lado (así gira por el plano del suelo y no por debajo de él) */
-      cm = { pel: [1.5 * s, PIE - 1, -2.5], giro: [92 * s, 0, 0] }; cm['p' + A] = abre; cm['p' + B] = { a: [-2 * s, 15.5, 9], polo: [1 * s, 0.1, 0.1] }; cm['t' + B] = { punta: [0.99 * s, -0.14, 0], arriba: [0.14 * s, 0.99, 0] };
-      c2 = { pel: [2 * s, PIE - 1.2, -3], giro: [136 * s, 0, 0] }; c2['p' + A] = abre; c2['p' + B] = { suelo: [SEP * s, 1], rumbo: 180 * s, abre: 5 };
+      cm = { pel: [1.5 * s, PIE - 1.6, -5], giro: [92 * s, 0, 0] }; cm['p' + A] = abre; cm['p' + B] = { a: [-2 * s, 15.5, 9], polo: [1 * s, 0.1, 0.1] }; cm['t' + B] = { punta: [0.99 * s, -0.14, 0], arriba: [0.14 * s, 0.99, 0] };
+      c2 = { pel: [2 * s, PIE - 2.4, -5.5], giro: [136 * s, 0, 0] }; c2['p' + A] = abre; c2['p' + B] = { suelo: [SEP * s, Z_VUELTA], rumbo: 180 * s, abre: 5 };
       P[pre + '1'] = sobre(base, c1); P[pre + 'm'] = sobre(base, cm); P[pre + '2'] = sobre(base, c2);
       return { P: P, sec: [[pre + '1', 0.32, 'suave', ['t' + B]], [pre + 'm', 0.19, 'entra', ['t' + A]], [pre + '2', 0.19, 'sale', ['t' + A]]], junta: ['t' + B] };
     }
@@ -207,8 +211,8 @@
       var A = tramo(base, 'a'), V = tramo(base, 'v'), G = vuelta(base, 'g', alaDerecha), H = vuelta(base, 'h'), P = {}, n, L = A.largo;
       for (n in A.P) P[n] = enMarco(A.P[n], 0, 0);
       for (n in G.P) P[n] = enMarco(G.P[n], 0, L);
-      for (n in V.P) P[n] = enMarco(V.P[n], 180, L + 1);
-      for (n in H.P) P[n] = enMarco(H.P[n], 180, 1);
+      for (n in V.P) P[n] = enMarco(V.P[n], 180, L + Z_VUELTA);
+      for (n in H.P) P[n] = enMarco(H.P[n], 180, Z_VUELTA);
       /* al acabar cada media vuelta está en la primera postura del tramo siguiente */
       return { P: P, ida: A.sec, giro1: G.sec.concat([['v0', 0.32, 'suave', G.junta]]), regreso: V.sec, giro2: H.sec.concat([['a0', 0.32, 'suave', H.junta]]), largo: L };
     }
@@ -1372,6 +1376,169 @@
         posturas: P, inicio: 's', encuadra: ['s', 'm4', 'm5', 'm13', 'm14', 'm2', 'm7', 'm11', 'm16'],
         pasos: ['s', { sec: [['s', 0.5, null, T2]].concat(sec), desde: 's', dura: 11.2 }, 'f']
       };
+    })();
+
+    /* ══════════════════════════════ CON MOCHILA, CON BOLSAS DE LA COMPRA Y CON EL CUBO DE ARROZ (bloque 25, nota 165) ══════════════════════════════ */
+    /* la elevación de talones de pie con la mochila a la espalda: los pies, a la anchura de la cadera, bien apoyados y con las puntas al
+       frente; con el pecho alto y las rodillas un poco dobladas, empuja el suelo con la parte delantera de los pies y sube los talones;
+       una pausa arriba, y los baja despacio. Los brazos, sueltos a los lados (ni la ficha ni sus fuentes dicen otra cosa) */
+    COREO['elevacion-talones-mochila'] = (function () {
+      var q = deTalon(40), pies = function (t) { return { suelo: [10, 0], abre: 1.5, talon: t || 0 }; }, manos = { b: aLosLados(8), m: SUELTA };
+      return {
+        vista: [[96, 10], [36, 14]], rastro: 'tli', esfuerzo: [0], clavos: T2, material: [['mochila']],
+        posturas: { a: sobre(manos, { pel: [0, PIE - 1.5, 0], p: pies(0) }), b: sobre(manos, { pel: [0, PIE - 1.5 + q[1], q[0]], p: pies(40) }) },
+        inicio: 'a',
+        rep: [['b', 1.7, 'suave'], ['b', 0.7], ['a', 1.9, 'freno'], ['a', 0.4]],
+        pasos: ['a', { sec: [['b', 1.7, 'suave']], desde: 'a' }, { rep: 1.7 }]
+      };
+    })();
+
+    /* sentado, con la mochila sobre los muslos: erguido en una silla, con los pies en el suelo a la anchura de la cadera y la mochila
+       cargada atravesada sobre los muslos (50-material.js), sujeta por sus dos extremos; sube los dos talones empujando el suelo con
+       las puntas, solo hasta donde resulte cómodo (las rodillas suben, y la mochila con ellas); y los baja despacio */
+    COREO['elevacion-talones-sentado-mochila-silla'] = (function () {
+      var OM = { a: 'muslos', donde: 0.62 };
+      var en = function (talon) {
+        var P = sentadoAlBorde(0, { p: { suelo: [10, 42], abre: 4, talon: talon, polo: [0.1, 1, 0.4] }, m: { tipo: 'suelta', palma: [-1, 0, 0] } }), F = marcoMochila(resolver(P), OM);
+        return conAgarre(P, mas(F.o, aplicar(F.B, [-1, 38 + 1.4, 7.5])), [1, -0.5, -0.7]);
+      };
+      return {
+        vista: [[62, 10], [24, 16]], rastro: 'tli', esfuerzo: [0], clavos: ['ti', 'td', 'mi', 'md'], material: [['silla', { en: [0, -2], sesgo: -20 }], ['mochila', OM]],
+        posturas: { a: en(0), b: en(34) }, inicio: 'a',
+        rep: [['b', 1.4, 'suave'], ['b', 0.5], ['a', 1.9, 'freno'], ['a', 0.4]],
+        pasos: ['a', 'rep', { rep: 1.9 }]
+      };
+    })();
+
+    /* ── las bolsas de la compra (50-material.js, bolsas): cuelgan a plomo del puño; con los brazos a los lados y las palmas hacia el
+       cuerpo, su ancho va de delante atrás, junto a la pierna ── */
+    var Y_BOLSA = 29 + 9;                 /* a qué altura queda el puño que coge la bolsa que espera en el suelo: su alto y sus asas */
+
+    /* el paseo del granjero con dos bolsas de la compra, con el mismo peso (dos botellas cada una): esperan en el suelo, a los lados;
+       se agacha, coge una en cada mano con un agarre firme y se pone de pie; con los brazos a los lados y la espalda recta, anda el
+       tramo; al llegar da la vuelta (hacia su izquierda, de cara a la cámara) y vuelve al punto de partida. Como el de las garrafas
+       del bloque 24: sus pasos y su media vuelta; a la vuelta, la cámara cambia de lado */
+    COREO['paseo-granjero-bolsas'] = (function () {
+      var W = paseo({ b: { e: 12.5, z: 90, g: 90, c: 5 }, m: NEUTRA }), R = [32.5, 6], P = W.P;
+      delete P.h1; delete P.hm; delete P.h2;
+      P.s = { pel: [0, PIE, 3], p: { suelo: [SEP, 0], abre: 5 }, b: aLosLados(8), m: { tipo: 'suelta', palma: [-1, 0, 0] } };
+      P.g = aCoger({ m: AL_CUERPO }, [R[0], Y_BOLSA, R[1]]); P.g0 = aCoger({ m: AL_CUERPO }, [R[0], Y_BOLSA, R[1]], null, 0.4);
+      /* al ponerse de pie, las manos dichas en el mundo tal como quedan en a0 (su palma y el eje del puño): de la mano dicha por su palma
+         (al coger) a la dicha por su giro (al andar), el puño giraba por el camino y la bolsa, que va con él, se metía 1,9 cm en el muslo */
+      P.a0m = (function (Q) { var E = resolver(Q), c = {}; ['i', 'd'].forEach(function (k) { c['m' + k] = { tipo: 'puno', barra: E[k].mano.eje, palma: E[k].mano.palma }; }); return sobre(Q, c); })(P.a0);
+      return dosLados({
+        vista: [[38, 14], [-142, 12]], reposo: ['s', 'g0'], clavos: T2,
+        material: [['bolsas', { reposo: { i: R, d: [-R[0], R[1]] } }]],
+        posturas: P, inicio: 's', encuadra: ['s', 'g', 'a0', 'af'],
+        pasos: [{ sec: [['s', 0.6], ['g0', 0.6, 'entra', T2], ['g', 0.85, 'sale', T2], ['g', 0.3, null, T2], ['a0m', 1.4, 'suave', T2]], desde: 's' },
+                { sec: W.ida, desde: 'a0' },
+                { sec: W.giro1.concat(W.regreso), desde: 'af' }]
+      }, 'af', 'v0');
+    })();
+
+    /* el paseo de maleta con una bolsa de la compra (unas latas y una botella): la coge con una mano; erguido y con el cuerpo centrado,
+       anda hasta un extremo de la habitación y vuelve; y repite con la bolsa en la otra mano (se la pasa por delante, con las dos manos
+       juntas en las asas). Como el de la garrafa del bloque 24: sus pasos, sus medias vueltas (de cara a la cámara) y su cambio de mano;
+       la cámara cambia de lado con él (idaYVuelta, porRumbo). Las posturas del segundo recorrido llevan «w» */
+    COREO['paseo-maleta-bolsa'] = (function () {
+      var brazo = { e: 14, z: 90, g: 90, c: 5 }, W = paseo({ bd: brazo, md: NEUTRA, bi: aLosLados(9), mi: SUELTA }, true), V = paseo({ bi: brazo, mi: NEUTRA, bd: aLosLados(9), md: SUELTA }, true), P = W.P, n, deI = ['x'];
+      for (n in V.P) if (n.charAt(0) !== 'h' && n !== 'a0') { P[n + 'w'] = V.P[n]; deI.push(n + 'w'); }
+      var ren = function (l) { return l.map(function (q) { return [q[0] + 'w', q[1], q[2], q[3]]; }); };
+      var lenta = function (l) { return l.map(function (q) { return [q[0], Math.round(q[1] * 115) / 100, q[2], q[3]]; }); };
+      P.x = conAgarre(sobre(P.a0, { m: { tipo: 'puno', barra: [0, 0, 1], palma: [-1, 0, 0] }, mi: null, md: null, bi: null, bd: null }), [4.4, PIE - 5, 34], [1, -0.2, -0.6]);
+      var enMundo = function (Q) { var E = resolver(Q), c = {}; ['i', 'd'].forEach(function (k) { c['m' + k] = { tipo: (Q['m' + k] || Q.m || SUELTA).tipo, barra: E[k].mano.eje, palma: E[k].mano.palma }; }); return sobre(Q, c); };
+      P.a0m = enMundo(P.a0); P.a0wm = enMundo(V.P.a0); deI.push('a0wm');
+      /* de un costado a las dos manos, y de ellas al otro costado, la bolsa (26 cm de ancho) rodea el muslo: la mano que la lleva
+         pasa por delante y por fuera de él (xv, xw). En línea recta, su canto se metía 2,4 cm en el muslo */
+      P.xv = conAgarre(P.a0m, [-30, PIE - 9.5, 23], [-1, -0.1, -0.6], 'bd'); P.xw = conAgarre(P.a0wm, [30, PIE - 9.5, 23], [1, -0.1, -0.6], 'bi'); deI.push('xw');
+      var g2 = lenta(W.giro2); g2[g2.length - 1][0] = 'a0m';
+      return idaYVuelta({
+        vista: [[-38, 14], [142, 12]], rastro: 'pel', clavos: T2, sinCuenta: true,
+        material: [['bolsas', { lado: 'd', cambia: { i: deI }, dentro: ['lata', 'botella', 'lata'] }]],
+        posturas: P, inicio: 'a0', encuadra: ['a0', 'af'],
+        pasos: ['a0', { sec: W.ida.concat(lenta(W.giro1), W.regreso), desde: 'a0', dura: 6.9 },
+                { sec: g2.concat([['xv', 0.4, 'entra', T2], ['x', 0.55, 'sale', T2], ['x', 0.25, null, T2], ['xw', 0.55, 'entra', T2], ['a0wm', 0.4, 'sale', T2]], ren(V.ida), lenta(ren(V.giro1)), ren(V.regreso)), desde: 'vf', dura: 10.2 }]
+      }, ['af', 'v0'], null, { porRumbo: true });
+    })();
+
+    /* ══════════ el cubo de arroz ══════════
+       De rodillas, sentado hacia los talones, con el cubo delante, en el suelo (50-material.js, cubo: se trasluce, para que la mano se
+       vea dentro). Las fichas no dicen cómo se pone ni dónde va el cubo (sus fuentes tampoco: Nationwide Children's, CommonSpirit Health
+       y el hospital de Bath, que usa un cuenco): el único material de la ficha es el cubo, así que va en el suelo, y de rodillas es
+       como la mano le llega al fondo. Trabaja una mano y la otra descansa en su muslo; después, la otra mano, y la cámara cambia de lado.
+       anteCubo(s, inc, g, mano): s, −1 la mano derecha y 1 la izquierda; inc, lo que se inclina el tronco; g, dónde va el centro de
+       esa mano ([x hacia su lado, y, z desde el centro del cubo]); mano, cómo va */
+    var Z_CUBO = 22.5, CUBO_ARROZ = 19;
+    function anteCubo(s, inc, g, mano) {
+      var k = s < 0 ? 'd' : 'i', o = s < 0 ? 'i' : 'd', c = {};
+      c['m' + k] = mano; c['m' + o] = { tipo: 'suelta', palma: [0, -1, 0] };
+      var P = arrodillado(30, inc, sobre({ cab: [-inc * 0.5, 0, 0], hom: [0, 0] }, c));
+      P = conAgarre(P, puntoEnMuslo(P, 21, 9.3 + 1.6, o), [-s, -0.2, -0.8], 'b' + o);
+      return g ? conPuno(P, [s * g[0], g[1], Z_CUBO + g[2]], [s, 0.25, -0.7], 'b' + k) : conAgarre(P, puntoEnMuslo(P, 21, 9.3 + 1.6, k), [s, -0.2, -0.8], 'b' + k);
+    }
+    /* la mano que trabaja en el cubo (s, como en anteCubo), dicha en el mundo: la palma mira hacia dentro (hacia la otra mano) y «gira»
+       grados hacia abajo y atrás (la palma se vuelve hacia abajo: hacia dentro) o, en negativo, hacia arriba y delante (hacia fuera);
+       mun, lo que se dobla la muñeca. Dicha por el giro del antebrazo saltaba: con el brazo estirado del todo, en el fondo, el codo no
+       dice hacia dónde mira la mano (65° en un cuadro), y de una manera de decirla a otra giraba de golpe (hasta 90°) */
+    function enCubo(s, tipo, mun, gira) { var g = (gira || 0) * RAD; return { tipo: tipo, palma: [-s * Math.cos(g), -0.5 * Math.sin(g), -0.87 * Math.sin(g)], mun: mun || 0 }; }
+
+    /* hundir la mano y agarrar: mete la mano en el arroz, intentando llegar hasta el fondo; con la mano dentro, agarra el arroz y lo va
+       pasando por la mano para que caiga por un lado (cierra el puño, lo saca, y el arroz cae por el lado del meñique); y lo hace con
+       las dos manos */
+    COREO['cubo-arroz-hundir-y-agarrar'] = (function () {
+      var P = {}, una = function (s, r) {
+        P['k' + r] = sobre(anteCubo(s, 8), { mi: { tipo: 'suelta', palma: [0, -1, 0] }, md: { tipo: 'suelta', palma: [0, -1, 0] } });
+        P['v' + r] = anteCubo(s, 28, [0.5, CUBO_ARROZ + 17, 0], enCubo(s, 'abierta'));
+        P['f' + r] = anteCubo(s, 47, [0.5, 9.6, 1.5], enCubo(s, 'abierta'));
+        P['c' + r] = anteCubo(s, 47, [0.5, 9.6, 1.5], enCubo(s, 'puno'));
+        P['s' + r] = anteCubo(s, 36, [0.5, CUBO_ARROZ + 10.5, 0], enCubo(s, 'puno'));
+      };
+      una(-1, ''); una(1, '2'); P.km = P.k; P.sf = P.s; P.s2f = P.s2;
+      var agarra = function (r, fin) { return [['c' + r, 0.5, 'suave'], ['c' + r, 0.25], ['s' + r, 0.85, 'suave'], [fin || 's' + r, 1.5]]; };
+      return dosLados({
+        vista: [[-52, 24], [-96, 18]], rastro: 'manos', clavos: T2,
+        material: [['cubo', { en: [0, Z_CUBO], arroz: CUBO_ARROZ, cae: { d: ['s', 'sf'], i: ['s2', 's2f'] } }]],
+        posturas: P, inicio: 'k', encuadra: ['k', 'f'],
+        pasos: [{ sec: [['k', 0.6], ['v', 0.9, 'suave'], ['f', 1.2, 'suave']], desde: 'k' },
+                { sec: agarra('').concat([['f', 0.9, 'suave']], agarra('', 'sf')), desde: 'f', dura: 7.4 },
+                { sec: [['km', 1.0, 'suave'], ['v2', 1.0, 'suave'], ['f2', 1.2, 'suave']].concat(agarra('2'), [['f2', 0.9, 'suave']], agarra('2', 's2f')), desde: 'sf', dura: 10.6 }]
+      }, 'sf', 'v2');
+    })();
+
+    /* la muñeca, los giros y los dedos: con la mano cerrada en puño, la hunde en el arroz mientras dobla y estira la muñeca; repite
+       el movimiento con la mano abierta; con la mano dentro del arroz, la gira hacia dentro y hacia fuera, y abre los dedos con
+       fuerza; los hace seguidos y después los repite con la otra mano */
+    COREO['cubo-arroz-muneca-giros-dedos'] = (function () {
+      var P = {}, G = 34;
+      var una = function (s, r) {
+        var m = function (tipo, mun, gira) { return enCubo(s, tipo, mun, gira); };
+        P['k' + r] = sobre(anteCubo(s, 8), { mi: { tipo: 'suelta', palma: [0, -1, 0] }, md: { tipo: 'suelta', palma: [0, -1, 0] } });
+        /* el puño: arriba; y hundiéndose en tres tiempos, doblando y estirando la muñeca */
+        P['p0' + r] = anteCubo(s, 28, [0.5, CUBO_ARROZ + 15, 0], m('puno', 0));
+        P['p1' + r] = anteCubo(s, 38, [-1, 16, 2.5], m('puno', G)); P['p2' + r] = anteCubo(s, 43, [-1, 12.5, 2.5], m('puno', -G)); P['p3' + r] = anteCubo(s, 46, [-1, 10, 2.5], m('puno', G));
+        /* la mano abierta: lo mismo */
+        P['q0' + r] = anteCubo(s, 28, [0.5, CUBO_ARROZ + 15, 0], m('abierta', 0));
+        P['q1' + r] = anteCubo(s, 38, [-1, 16.5, 2.5], m('abierta', G)); P['q2' + r] = anteCubo(s, 43, [-1, 13.5, 2.5], m('abierta', -G)); P['q3' + r] = anteCubo(s, 46, [-1, 11.5, 2.5], m('abierta', G));
+        /* dentro del arroz: gira hacia dentro y hacia fuera; y abre los dedos con fuerza */
+        P['g0' + r] = anteCubo(s, 46, [-1, 11.5, 2.5], m('abierta', 0));
+        P['gi' + r] = anteCubo(s, 46, [-1, 11.5, 2.5], m('abierta', 0, 62)); P['go' + r] = anteCubo(s, 46, [-1, 11.5, 2.5], m('abierta', 0, -62));
+        P['dp' + r] = anteCubo(s, 46, [-1, 11.5, 2.5], m('puno', 0)); P['ds' + r] = anteCubo(s, 46, [-1, 11.5, 2.5], m('separados', 0));
+      };
+      una(-1, ''); una(1, '2'); P.km = P.k; P.dsf = P.ds; P.q0f = P.q0;
+      var T = function (n, t, c) { return [n, t, c]; };
+      var puno = function (r) { return [T('p1' + r, 0.7, 'suave'), T('p2' + r, 0.7, 'suave'), T('p3' + r, 0.7, 'suave')]; };
+      var abierta = function (r) { return [T('q1' + r, 0.7, 'suave'), T('q2' + r, 0.7, 'suave'), T('q3' + r, 0.7, 'suave')]; };
+      var giros = function (r) { return [T('gi' + r, 0.6, 'suave'), T('go' + r, 0.8, 'suave'), T('gi' + r, 0.8, 'suave'), T('g0' + r, 0.5, 'suave')]; };
+      var dedos = function (r, fin) { return [T('dp' + r, 0.4, 'suave'), T('ds' + r, 0.35, 'empuje'), T('ds' + r, 0.3), T('dp' + r, 0.4, 'suave'), T(fin || 'ds' + r, 0.35, 'empuje')]; };
+      return dosLados({
+        vista: [[-52, 24], [-96, 18]], rastro: 'manos', clavos: T2,
+        material: [['cubo', { en: [0, Z_CUBO], arroz: CUBO_ARROZ }]],
+        posturas: P, inicio: 'k', encuadra: ['k', 'p3'],
+        pasos: [{ sec: [T('k', 0.5), T('p0', 0.9, 'suave')].concat(puno(''), [T('p3', 0.3)]), desde: 'k' },
+                { sec: [T('q0', 0.9, 'suave')].concat(abierta(''), [T('q3', 0.3)]), desde: 'p3' },
+                { sec: [T('g0', 0.4, 'suave')].concat(giros(''), dedos('', 'dsf')), desde: 'q3', dura: 5.6 },
+                { sec: [T('q0f', 0.7, 'suave'), T('km', 1.0, 'suave'), T('p02', 1.0, 'suave')].concat(puno('2'), [T('q02', 0.8, 'suave')], abierta('2'), [T('g02', 0.4, 'suave')], giros('2'), dedos('2')), desde: 'dsf', dura: 13.8 }]
+      }, 'q0f', 'p02');
     })();
 
     /* ── (nota 141) el cuello, en línea con la espalda ── En tabla boca abajo la cabeza no se levanta (cuelloEnLinea, en 70-coreografias.js) */

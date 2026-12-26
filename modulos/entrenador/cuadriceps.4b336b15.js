@@ -1,4 +1,4 @@
-/* modulos/entrenador/cuadriceps.<huella>.js — Jérôme, el entrenador: las coreografías de «cuadriceps» (39 ejercicios).
+/* modulos/entrenador/cuadriceps.<huella>.js — Jérôme, el entrenador: las coreografías de «cuadriceps» (45 ejercicios).
    Lo pide modulos/entrenador.js al abrir la ficha de uno de ellos (TG_ENTRENADOR.pedir); solo, no hace nada.
    <huella> son los 8 primeros caracteres del sha256 de este fichero: si cambia una coma, cambia el nombre, y cada
    motor pide los suyos. Recibe del motor lo que usa de él (N) y le devuelve las huellas de los pasos de sus fichas.
@@ -9,15 +9,16 @@
   var T = window.TG_ENTRENADOR;
   if (!T || typeof T._trozo !== 'function') return;
   T._trozo('cuadriceps', function (N) {
-    var ALTO = N.ALTO, ALTO_MUN = N.ALTO_MUN, BANCO_DETRAS = N.BANCO_DETRAS, BRAZO = N.BRAZO, COREO = N.COREO, D = N.D, EN_BARRA = N.EN_BARRA,
-        EN_SUELO = N.EN_SUELO, PIE = N.PIE, PLANA_PARED = N.PLANA_PARED, PRONO = N.PRONO, PUNO = N.PUNO, RAD = N.RAD, SUELTA = N.SUELTA,
-        SUPINO_SUELO = N.SUPINO_SUELO, aLosLados = N.aLosLados, abre = N.abre, aplicar = N.aplicar, apoyada = N.apoyada, bajaSube = N.bajaSube,
-        bajoZapa = N.bajoZapa, baseEjes = N.baseEjes, brazoCurl = N.brazoCurl, busca = N.busca, colgando = N.colgando, conAgarre = N.conAgarre,
-        cruzadosEnPecho = N.cruzadosEnPecho, cuelga = N.cuelga, deTalon = N.deTalon, dosLados = N.dosLados, el = N.el, enPunta = N.enPunta,
-        enSuMuslo = N.enSuMuslo, enSusMuslos = N.enSusMuslos, entre = N.entre, estirado = N.estirado, idaYVuelta = N.idaYVuelta,
-        inclinado = N.inclinado, largo = N.largo, lejos = N.lejos, manoHacia = N.manoHacia, mas = N.mas, menos = N.menos, n1 = N.n1, n2 = N.n2,
-        plano = N.plano, por = N.por, porArco = N.porArco, punto = N.punto, puntoEnMuslo = N.puntoEnMuslo, refleja = N.refleja, reflejo = N.reflejo,
-        resolver = N.resolver, sinParte = N.sinParte, sobre = N.sobre, unidad = N.unidad;
+    var ALTO = N.ALTO, ALTO_MUN = N.ALTO_MUN, BANCO_DETRAS = N.BANCO_DETRAS, BRAZO = N.BRAZO, COREO = N.COREO, D = N.D, Director = N.Director,
+        EN_BARRA = N.EN_BARRA, EN_SUELO = N.EN_SUELO, MOCHILA = N.MOCHILA, PIE = N.PIE, PLANA_PARED = N.PLANA_PARED, PRONO = N.PRONO, PUNO = N.PUNO,
+        RAD = N.RAD, SUELTA = N.SUELTA, SUPINO_SUELO = N.SUPINO_SUELO, aLosLados = N.aLosLados, abre = N.abre, aplicar = N.aplicar,
+        apoyada = N.apoyada, bajaSube = N.bajaSube, bajoZapa = N.bajoZapa, baseEjes = N.baseEjes, brazoCurl = N.brazoCurl, busca = N.busca,
+        colgando = N.colgando, conAgarre = N.conAgarre, cruzadosEnPecho = N.cruzadosEnPecho, cuelga = N.cuelga, deTalon = N.deTalon,
+        dosLados = N.dosLados, el = N.el, enPunta = N.enPunta, enSuMuslo = N.enSuMuslo, enSusMuslos = N.enSusMuslos, entre = N.entre,
+        estirado = N.estirado, idaYVuelta = N.idaYVuelta, inclinado = N.inclinado, largo = N.largo, lejos = N.lejos, manoHacia = N.manoHacia,
+        mas = N.mas, menos = N.menos, mezcla = N.mezcla, n1 = N.n1, n2 = N.n2, plano = N.plano, por = N.por, porArco = N.porArco, punto = N.punto,
+        puntoEnMuslo = N.puntoEnMuslo, refleja = N.refleja, reflejo = N.reflejo, resolver = N.resolver, sinParte = N.sinParte, sobre = N.sobre,
+        unidad = N.unidad;
   /* ───────────────────────── las coreografías: CUÁDRICEPS (bloque 9) ─────────────────────────
      Las mismas reglas que en 70-coreografias.js: cada una sale de los pasos verificados de su ficha y no añade técnica
      que la ficha no diga. Van por familias: las sentadillas sobre los dos pies (con mancuernas, con barra, con apoyo, en la
@@ -409,8 +410,11 @@
       var dSube = sube.reduce(function (n, t) { return n + t[1]; }, 0);
       /* (bloque 24) o.otraBaja: baja primero el pie que subió el último («cargue el peso en la pierna de delante, lleve hacia atrás la otra
          hasta el suelo y después baje la primera»): la bajada es la de la otra pierna, reflejada */
-      if (o && o.otraBaja) return { P: P, sube: sube, baja: otro(baja), rep: sube.concat(otro(baja), otro(sube), baja), tBaja: dSube, H: H, ZB: ZB };
-      return { P: P, sube: sube, baja: baja, rep: sube.concat(baja, otro(sube), otro(baja)), tBaja: dSube, H: H, ZB: ZB };
+      /* (nota 165) tArriba: el instante de la repetición en que acaba de subir, antes de la pausa de arriba. Un último paso que la
+         empieza ahí sigue donde lo dejó el anterior; empezándola al acabar la pausa (tBaja), el Director la mezcla 0,6 s con la
+         postura quieta de arriba mientras ya baja, y el pie que baja se hundía 1 cm en el asiento */
+      if (o && o.otraBaja) return { P: P, sube: sube, baja: otro(baja), rep: sube.concat(otro(baja), otro(sube), baja), tBaja: dSube, tArriba: dSube - sube[4][1], H: H, ZB: ZB };
+      return { P: P, sube: sube, baja: baja, rep: sube.concat(baja, otro(sube), otro(baja)), tBaja: dSube, tArriba: dSube - sube[4][1], H: H, ZB: ZB };
     }
     var BANCO_SUBIR = ['banco', { rumbo: 90, en: [0, 40], largo: 110 }];
 
@@ -894,7 +898,9 @@
        queda por debajo de las rodillas; y empuja el suelo con los dos pies para volver arriba */
     COREO['sentadilla-goblet-garrafa'] = (function () {
       var PALMAS = { tipo: 'suelta', palma: [-1, 0, 0] }, GX = 9.6;                 /* cada palma, a 9,6 cm del eje de la garrafa (mide 8,2 de radio) */
-      var en = function (Q) { var R = sobre(Q, { m: PALMAS }), q = resolver(R).i.hom; return conAgarre(R, [GX, q[1] - 15, q[2] + 21], [0.5, -1, -0.15]); };
+      /* (nota 165) los codos, cerca de las costillas, como pide la ficha: van junto a ellas, algo por detrás de las manos. Antes se abrían
+         hacia los lados (10,3 cm de aire entre el brazo y el costado) */
+      var en = function (Q) { var R = sobre(Q, { m: PALMAS }), q = resolver(R).i.hom; return conAgarre(R, [GX, q[1] - 15, q[2] + 21], [0.16, -1, -0.5]); };
       return {
         vista: [40, 90], rastro: 'pel', esfuerzo: [2], clavos: T2, material: [['botellas', { forma: 'garrafa', dos: true, entreManos: true }]],
         posturas: { a: en({ p: HOMBROS_P }), b: en({ pel: [0, 36, -20], giro: [0, 28, 0], col: [6, 0, 0], cab: [-26, 0, 0], p: HOMBROS_P }) },
@@ -953,13 +959,21 @@
        subida la botella del brazo que cuelga pasaba 3,3 cm por dentro del muslo). Las palmas, dichas en el mundo */
     COREO['sentadilla-curl-alterno-botellas'] = (function () {
       var AL_HOMBRO = { tipo: 'puno', palma: [0, 0, -1] }, de = { p: HOMBROS_P, m: DENTRO_B }, ag = agachado(HOMBROS_P, 40, -25, 33, { col: [4, 0, 0], m: DENTRO_B });
-      var pie = sobre(de, { b: brazoCurl(de, 12, 3, 15) }), bajo = sobre(ag, { b: brazoCurl(ag, 14, 5, 22) });
-      var bi = sobre(bajo, { bi: brazoCurl(ag, 146, 9, 22), mi: AL_HOMBRO, md: reflejo(DENTRO_B) });
+      /* (nota 165) de pie, los codos pegados al cuerpo, como pide la ficha (abiertos 8° y no 15°: 3 cm de aire entre el brazo y el costado,
+         y no 6,4); y el brazo que hace el curl, cerca del cuerpo (10° y no 22°). El que cuelga sí se abre al agacharse (22°): su botella
+         pasa por fuera del muslo, y para eso se abre pronto, a medio bajar (m, mi, md), y se cierra tarde al subir: abriéndose a la vez
+         que baja, la botella se metía 1,7 cm en el muslo */
+      var pie = sobre(de, { b: brazoCurl(de, 12, 3, 8) }), bajo = sobre(ag, { b: brazoCurl(ag, 14, 5, 22) });
+      var bi = sobre(bajo, { bi: brazoCurl(ag, 146, 9, 10), mi: AL_HOMBRO, md: reflejo(DENTRO_B) });
+      var med = agachado(HOMBROS_P, 67, -10.5, 14, { col: [1.7, 0, 0], m: DENTRO_B }), m = sobre(med, { b: brazoCurl(med, 13, 4, 16) });
+      var mi = sobre(m, { bi: brazoCurl(med, 72, 6, 10), mi: { tipo: 'puno', palma: [-0.75, 0, -0.66] }, md: reflejo(DENTRO_B) });
+      /* (los tiempos de cada mitad, en proporción a lo que baja la cadera en ella: 19 y 27 cm; así pasa por el medio sin cambiar de velocidad) */
+      var baja = function (n, w) { return [[w, 0.79, 'entra'], [n, 1.11, 'sale'], [n, 0.4], [w, 1.11, 'entra'], ['a', 0.79, 'sale'], ['a', 0.35]]; };
       return {
         vista: [42, 90], rastro: 'pel', esfuerzo: [2, 6], clavos: T2, material: [['botellas']],
-        posturas: { a: pie, b: bajo, bi: bi, bd: refleja(bi) }, inicio: 'a',
-        rep: [['bi', 1.9, 'freno'], ['bi', 0.4], ['a', 1.6, 'empuje'], ['a', 0.35], ['bd', 1.9, 'freno'], ['bd', 0.4], ['a', 1.6, 'empuje'], ['a', 0.35]],
-        pasos: ['a', { sec: [['b', 1.9, 'freno'], ['b', 0.4], ['a', 1.6, 'empuje']], desde: 'a' }, 'rep']
+        posturas: { a: pie, b: bajo, bi: bi, bd: refleja(bi), m: m, mi: mi, md: refleja(mi) }, inicio: 'a',
+        rep: baja('bi', 'mi').concat(baja('bd', 'md')),
+        pasos: ['a', { sec: baja('b', 'm').slice(0, 5), desde: 'a' }, 'rep']
       };
     })();
 
@@ -975,7 +989,106 @@
         vista: [[76, 12], [108, 10]], rastro: 'pel', esfuerzo: [2, 12], material: [['banco_parque', { en: [0, 47], rumbo: 180, respaldo: true }], ['botellas', { forma: 'garrafa' }]],
         posturas: W.P, encuadra: ['arr'],
         rep: W.rep,
-        pasos: ['a', { sec: W.sube.slice(0, 4), desde: 'a' }, { rep: W.tBaja }]
+        pasos: ['a', { sec: W.sube.slice(0, 4), desde: 'a' }, { rep: W.tArriba }]
+      };
+    })();
+
+    /* ══════════ con mochila (bloque 25, nota 165): el peso que hay en casa, a la espalda ══════════
+       La mochila cargada va puesta (50-material.js, mochila) y no cambia el ejercicio: los brazos hacen lo que en la misma sentadilla
+       sin peso (sueltos a los lados y, al agacharse, al frente, para equilibrar). Las fichas no dicen dónde van las manos, y sus fuentes
+       tampoco (ACE, NCHPAD, Health and Wellbeing Queensland: «póngase la mochila a la espalda», sin más) */
+    var AL_FRENTE = { b: { e: 62, z: 6, c: 14 }, m: SUELTA }, MOCHILA = ['mochila'];
+
+    /* a la espalda: de pie, con los pies a la anchura de la cadera; dobla las rodillas y baja como si fuera a sentarse en una silla, con
+       las rodillas en la línea de las puntas; baja hasta donde puede sin perder la postura y empuja con los pies para volver arriba */
+    COREO['sentadilla-mochila-espalda'] = (function () {
+      var a = { pel: [0, altoCon(0.5), 0], p: CADERA_P, m: SUELTA }, b = agachado(CADERA_P, 47, -27, 40, sobre(AL_FRENTE, { col: [3, 0, 0] }));
+      return {
+        vista: [46, 100], rastro: 'pel', esfuerzo: [2], clavos: T2, material: [MOCHILA],
+        posturas: { a: a, b: b },
+        rep: bajaSube('b', 'a', [2.1, 0.6, 1.7, 0.5]),
+        pasos: ['a', 'rep', 'rep']
+      };
+    })();
+
+    /* al banco del parque: de pie delante del banco, de espaldas a él, con los pies algo más abiertos que los hombros; con el abdomen
+       firme y el pecho alto, lleva la cadera atrás y baja con la espalda recta hasta rozar el banco (lo roza: no se sienta); y empuja
+       el suelo con los pies y adelanta la cadera para volver de pie */
+    COREO['sentadilla-banco-parque-mochila'] = (function () {
+      var ZB = -34, pies = { suelo: [22, 0], abre: 14, polo: [0.34, 0.1, 1] };
+      var a = { pel: [0, altoCon(12), 0], p: pies, m: SUELTA }, b = agachado(pies, 44 + 11.6, ZB + 10, 36, sobre(AL_FRENTE, { col: [3, 0, 0] }));
+      return {
+        vista: [62, 106], rastro: 'pel', esfuerzo: [2], clavos: T2, material: [['banco_parque', { en: [0, ZB], respaldo: true }], MOCHILA],
+        posturas: { a: a, b: b },
+        rep: bajaSube('b', 'a', [2.1, 0.8, 1.8, 0.5]),
+        pasos: ['a', 'rep', { rep: 2.9 }]
+      };
+    })();
+
+    /* media sentadilla, apoyado en una silla: con la mochila a la espalda, las manos en lo alto del respaldo de una silla firme y los
+       pies a la anchura de la cadera; dobla despacio las rodillas tanto como le resulte cómodo (44°), con las rodillas hacia delante y
+       la espalda recta; y vuelve a subir con suavidad. Como la media sentadilla con apoyo, con una silla de casa (su respaldo, a 88 cm) */
+    COREO['media-sentadilla-mochila-silla'] = (function () {
+      var pies = { suelo: [10, 0], abre: 4, polo: [0.1, 0.1, 1] }, ZS = 56, Y_R = 88.2, Z_R = ZS - 23.9;
+      var enResp = { a: [10.5, Y_R + ALTO_MUN, Z_R - 0.6], polo: [0.9, -0.5, -0.6] }, K = T2.concat(['mi', 'md']);
+      var a0 = { p: pies, b: aLosLados(10), m: SUELTA }, a = { p: pies, b: enResp, m: { tipo: 'plana', prono: 90, mun: -40 } };
+      /* (las manos van al respaldo por encima: suben por delante del cuerpo hasta 14 cm por encima de él y 16 antes, y se posan. Derechas
+         desde los costados, atravesaban su listón de arriba: 3,3 cm) */
+      var a1 = { p: pies, b: { a: [10.5, Y_R + ALTO_MUN + 14, Z_R - 16], polo: [0.9, -0.5, -0.6] }, m: { tipo: 'plana', prono: 90, mun: -25 } };
+      var abajo = function (y) { return agachado(pies, y, -(PIE - y), 9, { b: enResp, m: { tipo: 'plana', prono: 90, mun: -50 } }); };
+      var dobla = function (P) { var L = resolver(P).i; return 180 - Math.acos(entre(punto(unidad(menos(L.cad, L.rod)), unidad(menos(L.tob, L.rod))), -1, 1)) / RAD; };
+      var b = abajo(busca(function (y) { return -dobla(abajo(y)); }, -44, 72, 85));
+      return {
+        vista: [80, 128], rastro: 'pel', esfuerzo: [2], clavos: K, material: [['silla', { en: [0, ZS] }], MOCHILA],
+        posturas: { a0: a0, a1: a1, a: a, b: b }, inicio: 'a', encuadra: ['a0'],
+        rep: bajaSube('b', 'a', [1.9, 0.35, 1.6, 0.5]),
+        pasos: [{ sec: [['a0', 0.7, null, T2], ['a1', 0.95, 'entra', T2], ['a', 0.55, 'sale', T2]], desde: 'a0' }, 'rep', { rep: 2.25 }]
+      };
+    })();
+
+    /* abrazada al pecho: la mochila (o una bolsa de deporte) llena, sujeta delante del pecho con los dos brazos; de pie, con los pies a
+       la anchura de la cadera, lleva la cadera atrás y abajo, con la mochila siempre pegada al pecho; con el tronco erguido, sin
+       inclinarse hacia delante, y empuja con los pies para volver arriba. La mochila va atravesada (50-material.js) y los antebrazos la
+       cruzan por delante, uno por encima del otro: el izquierdo, arriba */
+    COREO['sentadilla-mochila-pecho'] = (function () {
+      var abrazo = function (P) {
+        var Q = sobre(P, { hom: [2, 0] }), Bt = resolver(Q).Bt, pm = aplicar(Bt, [0, 0, -1]);
+        return sobre(Q, { bi: { a: [6, 12, 35], en: 'torax', polo: [1, -0.2, 0.5] }, bd: { a: [-6, 7, 35.2], en: 'torax', polo: [-1, -0.2, 0.5] },
+                          mi: { tipo: 'suelta', palma: pm }, md: { tipo: 'suelta', palma: pm } });
+      };
+      var a = abrazo({ pel: [0, altoCon(0.5), 0], p: CADERA_P }), b = abrazo(agachado(CADERA_P, 46.5, -24, 21, { col: [3, 0, 0] }));
+      return {
+        vista: [40, 90], rastro: 'pel', esfuerzo: [2], clavos: T2, material: [['mochila', { a: 'pecho' }]],
+        posturas: { a: a, b: b },
+        rep: bajaSube('b', 'a', [2.0, 0.5, 1.6, 0.5]),
+        pasos: ['a', 'rep', { rep: 2.5 }]
+      };
+    })();
+
+    /* la subida al banco del parque (44 cm), con la mochila a la espalda: frente al banco, con los pies paralelos a la anchura de la
+       cadera; sube despacio un pie al asiento, apoyándolo entero, y se sube con el tronco erguido; para bajar, carga el peso en la pierna
+       de delante, lleva hacia atrás la otra hasta el suelo y después baja la primera (otraBaja, como con las garrafas del bloque 24) */
+    COREO['subida-banco-parque-mochila'] = (function () {
+      var W = subidaBanco({ b: aLosLados(11), m: SUELTA }, null, { otraBaja: true });
+      return {
+        vista: [[76, 12], [108, 10]], rastro: 'pel', esfuerzo: [2, 12], material: [['banco_parque', { en: [0, 47], rumbo: 180, respaldo: true }], MOCHILA],
+        posturas: W.P, encuadra: ['arr'],
+        rep: W.rep,
+        pasos: ['a', { sec: W.sube.slice(0, 4), desde: 'a' }, { rep: W.tArriba }]
+      };
+    })();
+
+    /* la subida al escalón de la escalera, con la mochila a la espalda: delante del primer escalón, donde pueda agarrarse a la barandilla
+       (a su derecha, como en la subida al escalón sin peso, que es esta misma: sus posturas y sus tiempos); apoya el pie entero en el
+       escalón, sube y lleva el otro pie a su lado; baja controlando el movimiento y alterna el pie con el que empieza */
+    COREO['subida-escalon-mochila'] = (function () {
+      var S = COREO['subida-escalon'];
+      return {
+        vista: S.vista, rastro: S.rastro, esfuerzo: S.esfuerzo, clavos: S.clavos, material: S.material.concat([MOCHILA]),
+        posturas: S.posturas,
+        rep: S.rep,
+        /* (el último paso empieza la repetición donde acaba el anterior, recién subido: 1,9 s; ver tArriba, en subidaBanco) */
+        pasos: ['a', { sec: S.rep.slice(0, 4), desde: 'a' }, { rep: 1.9 }]
       };
     })();
 
@@ -984,6 +1097,6 @@
     [['estiramiento-cuadriceps-tumbado', 'r', 'a2', { por: 0 }]].forEach(function (q) { COREO[q[0]] = dosLados(COREO[q[0]], q[1], q[2], q[3]); });
 
   })();
-    return {"sentadilla-mancuernas": "c6ff61582506", "sentadilla-prisionero": "db9cc3079475", "sentadilla-sumo-mancuerna": "3c5a7fd3fa80", "sentadilla-frontal-mancuernas": "78e8727e5448", "sentadilla-sumo-barra": "69056a007525", "sentadilla-al-banco-barra": "ab325fa78420", "sentadilla-frontal-barra": "f1e20cecb6e1", "sentadilla-por-encima-cabeza": "20af7ff5f9f0", "sentadilla-hack-barra": "b7f6e4427044", "media-sentadilla-apoyo": "cc8f53c415ac", "sentadilla-deslizando-pared": "8ec8e0eee9f6", "sentadilla-hindu": "4806ef9c53fc", "sentarse-levantarse": "d5449dee5cae", "sentarse-levantarse-pie-adelantado": "a8e1d71c7291", "extension-rodilla-sentado": "d9728411b7f8", "bajada-escalon": "f9d6db85b920", "subida-banco-mancuernas": "01d5e2879cf0", "subida-banco-barra": "008d61188fe2", "sentadilla-una-pierna": "1d66cf2ceae4", "sentadilla-camaron": "ccc5e97d5447", "sentadilla-pistol": "3adc6cc54c0a", "curl-nordico-inverso": "3cd42f5f2b05", "estiramiento-flexor-cadera-rodillas": "8aa323311a85", "elevacion-pierna-recta": "32a0b414d346", "cuadriceps-isometrico-toalla": "71fd512a7d6f", "estiramiento-cuadriceps-tumbado": "7f550ebbee2e", "estiramiento-cuadriceps-de-pie": "8f51e6988e63", "salto-rodillas-pecho": "4539fbaeca0e", "salto-horizontal": "c24e2240464b", "salto-cajon": "3bd1c7602998", "impulso-alterno-escalon": "4287dab8892e", "sentadilla-botellas": "88dc9e1b47dc", "sentadilla-latas-hombros": "c300a4fa9ccf", "sentadilla-silla-botellas": "b9724c637bd4", "sentadilla-goblet-garrafa": "9c40b06f6ba2", "sentadilla-botellas-elevacion-brazos": "a8d3ef447bfe", "sentadilla-press-botellas": "fb7cc675f1e8", "sentadilla-curl-alterno-botellas": "2cd7c16f381b", "subida-banco-parque-garrafas": "1ed84af44037"};
+    return {"sentadilla-mancuernas": "c6ff61582506", "sentadilla-prisionero": "db9cc3079475", "sentadilla-sumo-mancuerna": "3c5a7fd3fa80", "sentadilla-frontal-mancuernas": "78e8727e5448", "sentadilla-sumo-barra": "69056a007525", "sentadilla-al-banco-barra": "ab325fa78420", "sentadilla-frontal-barra": "f1e20cecb6e1", "sentadilla-por-encima-cabeza": "20af7ff5f9f0", "sentadilla-hack-barra": "b7f6e4427044", "media-sentadilla-apoyo": "cc8f53c415ac", "sentadilla-deslizando-pared": "8ec8e0eee9f6", "sentadilla-hindu": "4806ef9c53fc", "sentarse-levantarse": "d5449dee5cae", "sentarse-levantarse-pie-adelantado": "a8e1d71c7291", "extension-rodilla-sentado": "d9728411b7f8", "bajada-escalon": "f9d6db85b920", "subida-banco-mancuernas": "01d5e2879cf0", "subida-banco-barra": "008d61188fe2", "sentadilla-una-pierna": "1d66cf2ceae4", "sentadilla-camaron": "ccc5e97d5447", "sentadilla-pistol": "3adc6cc54c0a", "curl-nordico-inverso": "3cd42f5f2b05", "estiramiento-flexor-cadera-rodillas": "8aa323311a85", "elevacion-pierna-recta": "32a0b414d346", "cuadriceps-isometrico-toalla": "71fd512a7d6f", "estiramiento-cuadriceps-tumbado": "7f550ebbee2e", "estiramiento-cuadriceps-de-pie": "8f51e6988e63", "salto-rodillas-pecho": "4539fbaeca0e", "salto-horizontal": "c24e2240464b", "salto-cajon": "3bd1c7602998", "impulso-alterno-escalon": "4287dab8892e", "sentadilla-botellas": "88dc9e1b47dc", "sentadilla-latas-hombros": "c300a4fa9ccf", "sentadilla-silla-botellas": "b9724c637bd4", "sentadilla-goblet-garrafa": "9c40b06f6ba2", "sentadilla-botellas-elevacion-brazos": "a8d3ef447bfe", "sentadilla-press-botellas": "fb7cc675f1e8", "sentadilla-curl-alterno-botellas": "2cd7c16f381b", "subida-banco-parque-garrafas": "1ed84af44037", "sentadilla-mochila-espalda": "9a8f7f7fd375", "sentadilla-banco-parque-mochila": "e23a14c7b792", "media-sentadilla-mochila-silla": "5b0834b6f6b8", "sentadilla-mochila-pecho": "f0b2e34ac0df", "subida-banco-parque-mochila": "06c937a8caa2", "subida-escalon-mochila": "166e7f544b46"};
   });
 })();

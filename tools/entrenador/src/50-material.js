@@ -1948,3 +1948,319 @@
     [gi, gd].forEach(function (g, i) { yo.mango[i].pon(cam, mas(g, por(e, -5.5)), mas(g, por(e, 5.5)), 1.75, lista, 0.9); });
     this.d.pon(cam, c, e, this.o.radio || 9, 4.2, lista, 0.2);
   };
+
+  /* ══════════════ (bloque 25, nota 165) la mochila, las bolsas de la compra y el cubo de arroz ══════════════
+     Un bulto blando (la mochila, el saco de una bolsa) es convexo: se dice por anillos a lo alto y su contorno es la envolvente de sus
+     puntos, mire la cámara desde donde mire (como el tronco de Jérôme). Lleva su sombra por abajo a la derecha, como las piezas de la
+     figura (recorte, en 20-figura.js). anillos: [[alto, semiancho, fondo hacia delante, fondo hacia atrás (0: de espaldar plano), dónde
+     empieza el fondo]]; puntosBulto los devuelve dichos en la base del bulto ([ancho, alto, fondo]) */
+  var K_BULTO = 9, POT_BULTO = 0.62;
+  function puntosBulto(anillos) {
+    var P = [];
+    anillos.forEach(function (r) {
+      var j, t, c, x, z, z0 = r[4] || 0;
+      for (j = 0; j <= K_BULTO; j++) {
+        t = Math.PI * j / K_BULTO; c = Math.cos(t);
+        x = r[1] * (c < 0 ? -1 : 1) * Math.pow(Math.abs(c), POT_BULTO); z = Math.pow(Math.max(0, Math.sin(t)), POT_BULTO);
+        P.push([x, r[0], z0 + r[2] * z]);
+        if (r[3] && j > 0 && j < K_BULTO) P.push([x, r[0], z0 - r[3] * z]);
+      }
+    });
+    return P;
+  }
+  /* col: [su color (null: sin sombra, de un solo tono: lo que se trasluce), su sombra (o su único tono), su borde] */
+  function Bulto(col, ancho) {
+    this.g = crear('g');
+    this.s = crear('path', { fill: col[1], stroke: col[2], 'stroke-width': ancho || 0.9, 'stroke-linejoin': 'round' }, this.g);
+    this.c = col[0] ? crear('path', { fill: col[0] }, this.g) : null;
+  }
+  /* o3: su origen; B: su base; pts: sus puntos; sombra: cuánto mide (cm) */
+  Bulto.prototype.pon = function (cam, o3, B, pts, sombra) {
+    var H = envolvente(pts.map(function (p) { var q = cam.p(mas(o3, aplicar(B, p))); return [q[0], q[1]]; })), k = (sombra == null ? 1.5 : sombra) * cam.esc;
+    pon(this.s, 'd', poli(H));
+    if (this.c) pon(this.c, 'd', poli(recorte(H, LUZ[0] * k, LUZ[1] * k)));
+  };
+  function seVe(el, si) { var v = si ? '' : 'none'; if (el.style.display !== v) el.style.display = v; }
+  /* las ocho esquinas de una caja: su origen (el centro del pie de su espaldar), su base y lo que mide ([ancho, alto, fondo]) */
+  function esquinasCaja(o3, B, med) {
+    var L = [], i, j, k;
+    for (i = -1; i <= 1; i += 2) for (j = 0; j <= 1; j++) for (k = 0; k <= 1; k++) L.push(mas(o3, aplicar(B, [i * med[0] / 2, j * med[1], k * med[2]])));
+    return L;
+  }
+
+  /* ── la mochila: 38 cm de alto, 28 de ancho y 14 de fondo, con su bolsillo, su asa de arriba y, puesta, sus dos correas. Su base:
+     [ancho, alto, fondo (del espaldar al bolsillo)]; su origen, el centro del pie de su espaldar.
+     o.a: 'espalda' (puesta: pegada a la espalda, con las correas por encima de los hombros) | 'pecho' (abrazada: atravesada, con el
+       espaldar contra el pecho y su canto de arriba a la altura de la barbilla; de pie, puesta a lo alto, no cabría entre el pecho y
+       los muslos al agacharse) | 'pelvis' (atravesada sobre la cadera, en el hueco entre el abdomen y los muslos) | 'muslos' (atravesada sobre los muslos, sentado; o.donde: a cuánto
+       de la cadera, de 0 a 1) | 'manos', con o.agarre:
+         'lados'   entre las dos palmas, que la cogen por sus dos extremos (el de arriba y el de abajo): atravesada y de plano, como
+                   una bandeja, con el bolsillo hacia el dorso de los dedos (para empujarla por encima de la cabeza); con
+                   o.conLasManos: true, va con ellas, como lo que se aprieta entre las palmas: su ancho, a lo largo de los dedos
+                   (para remar con ella: abajo cuelga de canto ante las piernas y arriba queda de plano sobre los muslos);
+         'costado' cuelga a plomo de los dos puños, atravesada, cogida por un costado (como una barra corta); o, con o.lado
+                   ('i' | 'd'), de ese puño solo, cogida por el medio de ese costado, a lo largo del puño (como una maleta); y con
+                   o.cambia: { i: [posturas] }, en los tramos que salen de esas posturas la lleva la otra mano (al juntarse las dos,
+                   pasa de una a otra, como las botellas). o.cuelga: de los puños a ese costado (2,5).
+     o.en: [x, y, z], cuánto se corre, en su base, de donde le toca ── */
+  var MOCHILA = [28, 38, 14];
+  var MOCHILA_PTS = puntosBulto([[0.4, 11.5, 9.5], [3, 13, 12.3], [10, 14, 14], [22, 13.8, 13.6], [30, 12.6, 11.6], [35, 10.2, 8.2], [38, 6.4, 4.2]]);
+  var MOCHILA_BOLS = puntosBulto([[4.5, 8.6, 2.6, 0, 11.4], [11, 9.6, 3, 0, 12.4], [19.5, 8.8, 2.6, 0, 12.2], [21.5, 6.5, 1.4, 0, 11.8]]);
+  /* las correas, puesta: cada una, en cuatro tramos (del alto de la mochila a lo alto del hombro; de ahí al pecho; pecho abajo hasta
+     la axila; y por debajo del brazo hasta el costado de la mochila), dichos en el tórax, para la izquierda (la derecha, reflejada) */
+  var MOCHILA_COR = [
+    [[7, 21.5, -11.4], [8.5, 25.4, -7], [10, 26.7, -1]],
+    [[10, 26.7, -1], [11, 25.7, 4.6], [11.6, 22.5, 8.4]],
+    [[11.6, 22.5, 8.4], [12.6, 17, 11.3], [14, 11, 11.4], [15.6, 6, 7.4]],
+    [[15.6, 6, 7.4], [16.7, 2, 1], [14.3, -3, -5.2], [13.5, -10, -12.4]]
+  ];
+  MATERIAL.mochila = function (esc, o) {
+    this.o = o || {};
+    var C = ['#e8823a', '#c2611f', '#8f4313'], CB = ['#d6702c', '#ad5419', '#8f4313'], yo = this;
+    this.g = crear('g');
+    this.bolsDet = new Bulto(CB, 0.7); this.cuerpo = new Bulto(C); this.bolsDel = new Bulto(CB, 0.7);
+    this.crem = trazo('', '#f6b47c', 1); this.asa = trazo('', '#8f4313', 2); this.tira = trazo('', '#8f4313', 2);
+    [this.asa, this.tira, this.bolsDet.g, this.cuerpo.g, this.bolsDel.g, this.crem].forEach(function (n) { yo.g.appendChild(n); });
+    this.cor = (this.o.a || 'espalda') === 'espalda' ? MOCHILA_COR.concat(MOCHILA_COR).map(function () {
+      var g = crear('g'); return { g: g, a: crear('path', { fill: 'none', stroke: '#8f4313', 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, g), b: crear('path', { fill: 'none', stroke: '#d6702c', 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, g) };
+    }) : null;
+  };
+  MATERIAL.mochila.prototype.colocar = function (E, ctx) {
+    var q = this.o.cambia, k;
+    this.lleva = null;
+    if (q && ctx && ctx.de) for (k in q) if (q[k].indexOf(ctx.de) >= 0) this.lleva = k;
+  };
+  /* dónde está: { o, su origen; B, su base }. o: lo que se le dice a la mochila (lo usan también las coreografías, para llevar las manos
+     a ella); lleva: qué mano la lleva ahora, si no es la suya */
+  MATERIAL.mochila.prototype.marco = function (E) { return marcoMochila(E, this.o, this.lleva); };
+  function marcoMochila(E, o, lleva) {
+    var a = o.a || 'espalda', M = MOCHILA, X, Y, Z, c, arriba = [0, 1, 0];
+    if (a === 'espalda') { X = por(E.Bt[0], -1); Y = E.Bt[1]; Z = por(E.Bt[2], -1); c = mas(E.tor, aplicar(E.Bt, [0, -15, -11.6])); }
+    else if (a === 'pecho') { X = por(E.Bt[1], -1); Y = E.Bt[0]; Z = E.Bt[2]; c = mas(E.tor, aplicar(E.Bt, [-M[1] / 2, 11, 14.6])); }
+    else if (a === 'pelvis') {
+      /* en el hueco entre el abdomen y los muslos: con la cadera estirada, de plano sobre ella; cuando la cadera se dobla (al bajar en un
+         hip thrust) el hueco se cierra y la mochila se levanta con él: su espaldar queda de cara a la bisectriz del hueco, apoyado en el
+         abdomen y en los muslos (10,3 cm de grueso los dos, de su eje a su cara) y hundido en ellos lo que cede una mochila (4 cm por canto) */
+      var Yp = E.Bp[1], u = unidad(mas(unidad(menos(E.i.rod, E.i.cad)), unidad(menos(E.d.rod, E.d.cad)))), w = mas(Yp, u), F = E.Bp[2];
+      Z = unidad(punto(w, F) > 0.35 ? w : mas(w, por(F, 0.35 - punto(w, F)))); Y = E.Bp[0]; Z = unidad(sinParte(Z, Y), F); X = cruz(Y, Z);
+      var sm = Math.sqrt(Math.max(0.25, (1 - punto(Yp, u)) / 2)), cm = Math.sqrt(Math.max(0, 1 - sm * sm));
+      c = mas(E.pel, mas(por(Z, 10.3 / sm + (M[0] / 2 - 4) * cm / sm), por(Y, -M[1] / 2)));
+    }
+    else if (a === 'muslos') {
+      var f = o.donde == null ? 0.6 : o.donde, mi = mezcla(E.i.cad, E.i.rod, f), md = mezcla(E.d.cad, E.d.rod, f);
+      X = unidad(menos(mezcla(E.i.rod, E.d.rod, 0.5), mezcla(E.i.cad, E.d.cad, 0.5)), [0, 0, 1]);      /* a lo largo de los muslos, hacia las rodillas */
+      Y = unidad(sinParte(menos(mi, md), X), [1, 0, 0]); Z = cruz(X, Y);
+      c = mas(mezcla(mi, md, 0.5), mas(por(Z, 9.2), por(Y, -M[1] / 2)));
+    } else {
+      var gi = E.i.agarre, gd = E.d.agarre, ag = o.agarre || 'lados';
+      if (ag === 'lados') {
+        Y = unidad(menos(gi, gd), [1, 0, 0]);
+        /* «conLasManos»: va con ellas, como va lo que se aprieta entre las palmas: su ancho (28 cm), a lo largo de los dedos. Colgando
+           de los brazos queda de canto, con el bolsillo hacia delante; y si los antebrazos se tienden hacia delante, de plano ante ellos */
+        if (o.conLasManos) { X = unidad(sinParte(mas(E.i.mano.dir, E.d.mano.dir), Y), [0, -1, 0]); Z = cruz(X, Y); }
+        else { Z = unidad(sinParte(por(mas(E.i.mano.dir, E.d.mano.dir), -1), Y), [0, 1, 0]); X = cruz(Y, Z); }
+        c = mas(mezcla(gi, gd, 0.5), mas(por(Y, -M[1] / 2), por(Z, -M[2] / 2)));
+      } else if (o.lado) {
+        /* de un puño: a lo largo de él (visto desde arriba), colgando de su mitad (a 7 cm de sus dos caras). El bolsillo queda hacia
+           fuera en las dos manos: al pasarla por delante, con los pulgares enfrentados, mira al frente, y no se da la vuelta */
+        var L = E[lleva || o.lado], g = L.agarre, eje = sinParte(L.mano.eje, arriba);
+        if (o.cambia) { var sc = entre((largo(menos(gi, gd)) - 11) / 16, 0, 1); g = mezcla(mezcla(gi, gd, 0.5), g, sc * sc * (3 - 2 * sc)); }
+        if (largo(eje) < 0.25) eje = sinParte(E.Bp[2], arriba);
+        Y = por(unidad(eje, [0, 0, 1]), (lleva || o.lado) === 'd' ? -1 : 1); X = arriba; Z = cruz(X, Y);
+        c = mas(g, mas(por(arriba, -((o.cuelga == null ? 2.5 : o.cuelga) + M[0] / 2)), mas(por(Y, -M[1] / 2), por(Z, -M[2] / 2))));
+      } else {
+        Y = unidad(sinParte(menos(gd, gi), arriba), [-1, 0, 0]); X = arriba; Z = cruz(X, Y);
+        c = mas(mezcla(gi, gd, 0.5), mas(por(arriba, -((o.cuelga == null ? 2.5 : o.cuelga) + M[0] / 2)), mas(por(Y, -M[1] / 2), por(Z, -4))));
+      }
+    }
+    if (o.en) c = mas(c, aplicar([X, Y, Z], o.en));
+    return { o: c, B: [X, Y, Z] };
+  }
+  MATERIAL.mochila.prototype.extremos = function (E) { var F = this.marco(E); return esquinasCaja(F.o, F.B, MOCHILA); };
+  /* para medirla (lo que roza o atraviesa): su marco y sus puntos, dichos en él */
+  MATERIAL.mochila.prototype.bultos = function (E) { var F = this.marco(E); return [{ k: this.lleva || this.o.lado || '', o: F.o, B: F.B, pts: MOCHILA_PTS, a: this.o.a || 'espalda', agarre: this.o.agarre || 'lados', una: !!this.o.lado }]; };
+  MATERIAL.mochila.prototype.pintar = function (E, cam, lista) {
+    var o = this.o, a = o.a || 'espalda', F = this.marco(E), B = F.B, c = F.o, k = cam.esc, yo = this;
+    var P = function (q) { return mas(c, aplicar(B, q)); }, S = function (q) { var p = cam.p(q); return n1(p[0]) + ',' + n1(p[1]); };
+    var ve = punto(B[2], cam.k);                /* > 0: la cámara ve su cara de fuera, la del bolsillo */
+    this.cuerpo.pon(cam, c, B, MOCHILA_PTS);
+    /* el bolsillo: por delante del cuerpo si se ve su cara; si se ve de canto o algo de espaldas, por detrás (asoma por el canto) */
+    seVe(this.bolsDel.g, ve > 0.04); seVe(this.bolsDet.g, ve <= 0.04 && ve > -0.55);
+    if (ve > 0.04) this.bolsDel.pon(cam, c, B, MOCHILA_BOLS, 1); else if (ve > -0.55) this.bolsDet.pon(cam, c, B, MOCHILA_BOLS, 1);
+    seVe(this.crem, ve > 0.2);
+    if (ve > 0.2) { pon(this.crem, 'd', 'M' + S(P([-6.6, 17.2, 14.6])) + ' Q' + S(P([0, 18.9, 15.6])) + ' ' + S(P([6.6, 17.2, 14.6]))); pon(this.crem, 'stroke-width', n1(Math.max(0.5, 0.55 * k))); pon(this.crem, 'opacity', n2(entre((ve - 0.2) * 3, 0, 0.9))); }
+    /* el asa de arriba: un lazo. Cogida por un costado: una tira corta de cada puño a ese costado (o, de un puño solo, dos, que se
+       abren hacia él desde el puño: va cogida por las dos correas) */
+    var ag = a === 'manos' ? (o.agarre || 'lados') : '';
+    pon(this.asa, 'd', 'M' + S(P([-3.6, 37.3, 2.6])) + ' Q' + S(P([-3.2, 41.2, 2.8])) + ' ' + S(P([0, 41.2, 2.8])) + ' Q' + S(P([3.2, 41.2, 2.8])) + ' ' + S(P([3.6, 37.3, 2.6])));
+    pon(this.asa, 'stroke-width', n1(Math.max(0.8, 1.1 * k)));
+    seVe(this.tira, ag === 'costado');
+    if (ag === 'costado') {
+      var al = function (g, y) { return P([MOCHILA[0] / 2 - 0.6, y == null ? entre(punto(menos(g, c), B[1]), 3, MOCHILA[1] - 3) : y, o.lado ? MOCHILA[2] / 2 : 4]); }, g1 = E.i.agarre, g2 = E.d.agarre, d;
+      if (o.lado) { g1 = mas(c, aplicar(B, [MOCHILA[0] / 2 + (o.cuelga == null ? 2.5 : o.cuelga), MOCHILA[1] / 2, MOCHILA[2] / 2])); d = 'M' + S(al(g1, MOCHILA[1] / 2 - 7)) + ' L' + S(g1) + ' L' + S(al(g1, MOCHILA[1] / 2 + 7)); }
+      else d = 'M' + S(g1) + ' L' + S(al(g1)) + ' M' + S(g2) + ' L' + S(al(g2));
+      pon(this.tira, 'd', d); pon(this.tira, 'stroke-width', n1(Math.max(0.8, 1.3 * k)));
+    }
+    var zc = cam.p(P([0, MOCHILA[1] / 2, MOCHILA[2] / 2]))[2];
+    lista.push({ z: zc + (o.sesgo || 0), el: this.g });
+    /* las correas: cada tramo, con su fondo (el de en medio de sus puntos): el del pecho se ve de frente y no de espaldas, y así los demás */
+    if (this.cor) this.cor.forEach(function (n, i) {
+      var sg = i < 4 ? 1 : -1, pts = MOCHILA_COR[i % 4].map(function (q) { return mas(E.tor, aplicar(E.Bt, [sg * q[0], q[1], q[2]])); }), z = 0, d = '';
+      pts.forEach(function (p, j) { var s = cam.p(p); z += s[2] / pts.length; d += (j ? 'L' : 'M') + n1(s[0]) + ',' + n1(s[1]); });
+      pon(n.a, 'd', d); pon(n.b, 'd', d); pon(n.a, 'stroke-width', n1(Math.max(1.2, 3.1 * k))); pon(n.b, 'stroke-width', n1(Math.max(0.6, 1.9 * k)));
+      lista.push({ z: z + 0.6, el: n.g });
+    });
+  };
+
+  /* ── las bolsas de la compra: un saco blando, que se trasluce, colgando a plomo del puño por sus dos asas; dentro, de pie en su fondo,
+     lo que lleva (o.dentro: ['botella', 'botella'], si no se dice; también 'lata' y 'pequena'). El saco: 26 cm de ancho, 11 de fondo y
+     29 de alto; las asas, 9. Su ancho va a lo largo del puño (visto desde arriba), que es como cuelga una bolsa de la mano.
+     o: { lado: 'i' | 'd' (una sola, en esa mano; si no, una en cada mano), dos: true (una sola, cogida con las dos manos juntas),
+          cambia: { i: [posturas] } (con lado: 'd': en los tramos que salen de esas posturas la lleva la otra mano; al juntarse las
+          manos pasa de una a otra, como las botellas), reposo: { d: [x, z] } (dónde espera, de pie en el suelo, en las posturas que
+          la coreografía diga en «reposo»), rumboReposo (hacia dónde mira su ancho mientras espera: 0, de delante atrás) } ── */
+  var BOLSA = [26, 29, 11], BOLSA_ASA = 9;
+  var BOLSA_PTS = puntosBulto([[0.3, 9.6, 4, 4], [2.5, 12, 5.2, 5.2], [9, 13, 5.5, 5.5], [19, 12.2, 5, 5], [25.5, 9.4, 3.2, 3.2], [29, 6, 1.2, 1.2]]);
+  MATERIAL.bolsas = function (esc, o) {
+    o = o || {}; this.o = o; this.lados = o.dos ? ['d'] : o.lado ? [o.lado] : ['i', 'd'];
+    var dentro = o.dentro || ['botella', 'botella'], yo = this;
+    this.dentro = dentro; this.p = {}; this.x = {};
+    this.lados.forEach(function (k) {
+      yo.p[k] = { saco: new Bulto([null, 'rgba(255,255,255,.72)', '#cfcabd'], 0.8), asas: trazo('', '#e6e2d6', 1.2), cosas: dentro.map(function (f) { return new BotellaDib(f); }) };
+    });
+  };
+  MATERIAL.bolsas.prototype.colocar = function (E, ctx) {
+    var q = this.o.cambia, k;
+    this.suelta = enReposo(this.o, ctx); this.lleva = null;
+    if (q && ctx && ctx.de) for (k in q) if (q[k].indexOf(ctx.de) >= 0) this.lleva = k;
+  };
+  /* dónde va cada una: { k, c (de dónde cuelga: el puño, o entre los dos), o (el centro de su fondo), B (su base), suelta, manos } */
+  MATERIAL.bolsas.prototype.sitios = function (E) {
+    var o = this.o, yo = this, arriba = [0, 1, 0];
+    return this.lados.map(function (k) {
+      var L = E[yo.lleva || k], c = L.agarre, eje = L.mano.eje, X, manos = [L.agarre];
+      if (yo.suelta && o.reposo && o.reposo[k]) {
+        var r = (o.rumboReposo || 0) * RAD;
+        return { k: k, suelta: true, o: [o.reposo[k][0], 0, o.reposo[k][1]], B: [[Math.sin(r), 0, Math.cos(r)], arriba, [Math.cos(r), 0, -Math.sin(r)]] };
+      }
+      if (o.dos) { c = mezcla(E.i.agarre, E.d.agarre, 0.5); eje = mas(E.i.mano.eje, punto(E.i.mano.eje, E.d.mano.eje) < 0 ? por(E.d.mano.eje, -1) : E.d.mano.eje); manos = [E.i.agarre, E.d.agarre]; }
+      else if (o.cambia) { var sc = entre((largo(menos(E.i.agarre, E.d.agarre)) - 11) / 16, 0, 1); c = mezcla(mezcla(E.i.agarre, E.d.agarre, 0.5), L.agarre, sc * sc * (3 - 2 * sc)); manos = [c]; }
+      X = sinParte(eje, arriba);
+      /* el puño, casi de punta (su eje, a plomo): la bolsa sigue mirando a donde miraba */
+      if (largo(X) < 0.25) X = yo.x[k] || sinParte(E.Bp[2], arriba);
+      X = unidad(X, [0, 0, 1]); if (yo.x[k] && punto(X, yo.x[k]) < 0) X = por(X, -1);
+      yo.x[k] = X;
+      return { k: k, c: c, o: [c[0], c[1] - BOLSA_ASA - BOLSA[1], c[2]], B: [X, arriba, cruz(X, arriba)], manos: manos };
+    });
+  };
+  MATERIAL.bolsas.prototype.bultos = function (E) { var yo = this; return this.sitios(E).map(function (q) { return { k: yo.lleva || q.k, o: q.o, B: q.B, pts: BOLSA_PTS, a: 'bolsa', suelta: !!q.suelta, dos: !!yo.o.dos }; }); };
+  MATERIAL.bolsas.prototype.extremos = function (E) {
+    var L = [];
+    this.sitios(E).forEach(function (q) { L = L.concat(esquinasCaja(mas(q.o, por(q.B[2], -BOLSA[2] / 2)), q.B, BOLSA)); });
+    return L;
+  };
+  MATERIAL.bolsas.prototype.pintar = function (E, cam, lista) {
+    var yo = this, k = cam.esc, n = this.dentro.length;
+    this.sitios(E).forEach(function (q) {
+      var D = yo.p[q.k], P = function (a) { return mas(q.o, aplicar(q.B, a)); }, S = function (a) { var p = cam.p(a); return n1(p[0]) + ',' + n1(p[1]); };
+      var zc = cam.p(P([0, BOLSA[1] * 0.45, 0]))[2];
+      /* lo que lleva: de pie en el fondo, repartido a lo ancho; se ve a través del saco */
+      D.cosas.forEach(function (b, i) { b.pon(cam, P([(i - (n - 1) / 2) * 8.6, 0.8, 0]), q.B[1], lista, 0); });
+      /* (cada trozo de una botella entra en la lista con su propio fondo: se les pone el del saco, un pelo por detrás) */
+      for (var j = lista.length - 1, m = 0; j >= 0 && m < 3 * n; j--, m++) lista[j].z = zc - 0.3 + m * 0.001;
+      D.saco.pon(cam, q.o, q.B, BOLSA_PTS);
+      var a1 = P([-4.4, BOLSA[1] - 0.6, 0]), a2 = P([4.4, BOLSA[1] - 0.6, 0]), d;
+      if (q.suelta) d = 'M' + S(a1) + ' Q' + S(P([-3.6, BOLSA[1] + 6.5, 0])) + ' ' + S(P([0, BOLSA[1] + 6, 0])) + ' Q' + S(P([3.6, BOLSA[1] + 6.5, 0])) + ' ' + S(a2);
+      else if (q.manos.length > 1) { var m1 = q.manos[0], m2 = q.manos[1]; if (punto(menos(m1, m2), q.B[0]) > 0) { m1 = q.manos[1]; m2 = q.manos[0]; } d = 'M' + S(a1) + ' L' + S(m1) + ' M' + S(a2) + ' L' + S(m2); }
+      else d = 'M' + S(a1) + ' L' + S(mas(q.c, por(q.B[0], -1))) + ' M' + S(a2) + ' L' + S(mas(q.c, por(q.B[0], 1)));
+      pon(D.asas, 'd', d); pon(D.asas, 'stroke-width', n1(Math.max(0.7, 0.9 * k)));
+      lista.push({ z: zc, el: D.saco.g }, { z: zc + 0.1, el: D.asas });
+    });
+  };
+
+  /* ── el cubo de arroz: un cubo de plástico claro, de pie en el suelo, con arroz casi hasta el borde. La mano se hunde en él, así que
+     se pinta en dos veces: por detrás de la mano (su pared de atrás y el arroz) y por delante (su pared de delante, que se trasluce,
+     y un velo de arroz): la mano se ve dentro. o: { en: [x, z], radio (13,5 arriba; abajo, 0,8 de eso), alto (25), arroz (hasta
+     dónde llega: 19), cae: { i: [posturas], d: […] } (mientras aguanta una de esas posturas, de ese puño cae un hilo de arroz) } ── */
+  /* (los cinco granos de la tesela: [x, y, giro en grados, coseno, seno]) */
+  var GRANOS = [[2, 2, 20], [7.4, 1.4, -35], [5, 5.2, 70], [9.6, 6.6, 10], [1.4, 7.2, -50]].map(function (q) { var r = q[2] * Math.PI / 180; return [q[0], q[1], q[2], Math.cos(r), Math.sin(r)]; });
+  MATERIAL.cubo = function (esc, o) {
+    this.o = o || {};
+    this.det = crear('g'); this.del = crear('g');
+    /* los granos: un dibujo que se repite (cinco granos cada 11 × 9, a 3,2 unidades por centímetro, anclado al pie del cubo) y llena la
+       cara de arriba y el velo de delante. No es un <pattern>: el canvas de Samsung Internet (85-lienzo.js) no los copia, y allí el
+       arroz salía liso (lo dio la auditoría entera). Cada figura lleva sus granos en un solo trazado, una elipse pequeña por grano:
+       los de la tesela que caben enteros dentro de ella (pintar) */
+    this.pared = crear('path', { fill: '#c3e0f1', stroke: '#5e9cc0', 'stroke-width': 0.9, 'stroke-linejoin': 'round' }, this.det);
+    this.masa = crear('path', { fill: '#efe6cc' }, this.det);
+    this.cara = crear('ellipse', { fill: '#faf4e2', stroke: '#cdbd92', 'stroke-width': 0.7 }, this.det);
+    this.caraG = crear('path', { fill: '#c7b683' }, this.det);
+    this.hilo = crear('path', { fill: 'none', stroke: '#faf4e2', 'stroke-linecap': 'round', 'stroke-dasharray': '1.6 2.4' }, this.del);
+    this.velo = crear('path', { fill: 'rgba(244,236,214,.5)' }, this.del);
+    this.veloG = crear('path', { fill: '#c7b683', opacity: 0.8 }, this.del);
+    this.frente = crear('path', { fill: 'rgba(150,202,235,.26)', stroke: '#5e9cc0', 'stroke-width': 1, 'stroke-linejoin': 'round' }, this.del);
+    this.luz = trazo('', 'rgba(255,255,255,.65)', 1.4); this.del.appendChild(this.luz);
+    this.asa = trazo('', '#7b8794', 0.9); this.del.appendChild(this.asa);
+  };
+  MATERIAL.cubo.prototype.medidas = function () { var o = this.o, R = o.radio || 13.5; return { c: [(o.en || [0, 30])[0], 0, (o.en || [0, 30])[1]], R: R, r: R * 0.8, alto: o.alto || 25, arroz: o.arroz == null ? 19 : o.arroz }; };
+  MATERIAL.cubo.prototype.colocar = function (E, ctx) {
+    var q = this.o.cae, k; this.cae = null; this.u = (ctx && ctx.u) || 0;
+    if (q && ctx && ctx.de && ctx.a === ctx.de) for (k in q) if (q[k].indexOf(ctx.de) >= 0) this.cae = k;
+  };
+  MATERIAL.cubo.prototype.extremos = function () { var M = this.medidas(), c = M.c; return [[c[0] - M.R, 0, c[2] - M.R], [c[0] + M.R, M.alto, c[2] + M.R], [c[0] - M.R, M.alto, c[2] + M.R], [c[0] + M.R, 0, c[2] - M.R]]; };
+  MATERIAL.cubo.prototype.pintar = function (E, cam, lista) {
+    var M = this.medidas(), c = M.c, k = cam.esc, ap = Math.abs(cam.d([0, 1, 0])[2]);
+    /* un círculo tumbado, a una altura: su centro en la pantalla y sus dos medios ejes */
+    var el = function (y, r) { var p = cam.p([c[0], y, c[2]]); return { x: p[0], y: p[1], a: r * k, b: Math.max(0.4, r * k * ap) }; };
+    var rA = M.r + (M.R - M.r) * M.arroz / M.alto, T = el(M.alto, M.R), A = el(M.arroz, rA), F = el(0, M.r);
+    var iz = function (e) { return n1(e.x - e.a) + ',' + n1(e.y); }, de = function (e) { return n1(e.x + e.a) + ',' + n1(e.y); };
+    /* el medio arco de una elipse, de su izquierda a su derecha: por arriba (lo de lejos) o por abajo (lo de cerca), y al revés */
+    var arco = function (e, lejos) { return ' A' + n1(e.a) + ' ' + n1(e.b) + ' 0 0 ' + (lejos ? 1 : 0) + ' ' + de(e); };
+    var vuelve = function (e) { return ' A' + n1(e.a) + ' ' + n1(e.b) + ' 0 0 1 ' + iz(e); };
+    pon(this.pared, 'd', 'M' + iz(F) + ' L' + iz(T) + arco(T, true) + ' L' + de(F) + vuelve(F) + 'z');
+    pon(this.masa, 'd', 'M' + iz(A) + arco(A, true) + ' L' + de(F) + vuelve(F) + 'z');
+    pon(this.cara, 'cx', n1(A.x)); pon(this.cara, 'cy', n1(A.y)); pon(this.cara, 'rx', n1(A.a)); pon(this.cara, 'ry', n1(A.b));
+    pon(this.velo, 'd', 'M' + iz(A) + arco(A, false) + ' L' + de(F) + vuelve(F) + 'z');
+    /* los granos van con el cubo y a su tamaño: el dibujo se ancla a su pie y se estira con la cámara. Solo se rehacen si ella se mueve */
+    var s = k / 3.2, clave = [n1(F.x), n1(F.y), n2(s), n1(A.x), n1(A.y), n1(A.a), n1(A.b), n1(F.a), n1(F.b)].join(' ');
+    if (clave !== this.claveG) {
+      this.claveG = clave;
+      var rx = 1.25 * s, ry = 0.5 * s, RX = n2(rx), RY = n2(ry), dc = '', dg = '';
+      var grano = function (x, y, q) {
+        var dx = rx * q[3], dy = rx * q[4], a = 'A' + RX + ' ' + RY + ' ' + q[2] + ' 1 0 ';
+        return 'M' + n2(x - dx) + ',' + n2(y - dy) + a + n2(x + dx) + ',' + n2(y + dy) + a + n2(x - dx) + ',' + n2(y - dy) + 'z';
+      };
+      /* dentro de la cara de arriba (una elipse), y dentro del velo: bajo el arco de cerca del arroz, entre los dos costados y sobre el
+         arco de cerca del pie; con el medio largo del grano de holgura, para que quepa entero */
+      var enCara = function (x, y) { var a = A.a - rx, b = A.b - rx; if (!(a > 0 && b > 0)) return false; var u = (x - A.x) / a, v = (y - A.y) / b; return u * u + v * v <= 1; };
+      var enVelo = function (x, y) {
+        var u = (x - A.x) / A.a; if (!(u > -1 && u < 1)) return false;
+        if (y < A.y + A.b * Math.sqrt(1 - u * u) + rx) return false;
+        if (y <= F.y) { var t = F.y > A.y ? (y - A.y) / (F.y - A.y) : 1; t = t < 0 ? 0 : t; var cx = A.x + (F.x - A.x) * t, m = A.a + (F.a - A.a) * t - rx; return x >= cx - m && x <= cx + m; }
+        var fa = F.a - rx, fb = F.b - rx; if (!(fa > 0 && fb > 0)) return false;
+        var p = (x - F.x) / fa, q = (y - F.y) / fb; return p * p + q * q <= 1;
+      };
+      var x0 = Math.min(A.x - A.a, F.x - F.a), x1 = Math.max(A.x + A.a, F.x + F.a), y0 = A.y - A.b, y1 = F.y + F.b;
+      for (var j = Math.floor((y0 - F.y) / (9 * s)) - 1; j <= Math.ceil((y1 - F.y) / (9 * s)); j++)
+        for (var i = Math.floor((x0 - F.x) / (11 * s)) - 1; i <= Math.ceil((x1 - F.x) / (11 * s)); i++)
+          GRANOS.forEach(function (q) {
+            var x = F.x + (q[0] + 11 * i) * s, y = F.y + (q[1] + 9 * j) * s;
+            if (enCara(x, y)) dc += grano(x, y, q);
+            if (enVelo(x, y)) dg += grano(x, y, q);
+          });
+      pon(this.caraG, 'd', dc); pon(this.veloG, 'd', dg);
+    }
+    pon(this.frente, 'd', 'M' + iz(T) + arco(T, false) + ' L' + de(F) + vuelve(F) + 'z');
+    pon(this.luz, 'd', 'M' + n1(T.x - T.a * 0.62) + ',' + n1(T.y + T.b * 0.8 + 2.2 * k) + ' L' + n1(F.x - F.a * 0.62) + ',' + n1(F.y + F.b * 0.8 - 2.2 * k)); pon(this.luz, 'stroke-width', n1(Math.max(0.6, 1.1 * k)));
+    pon(this.asa, 'd', 'M' + iz(T) + ' Q' + n1(T.x) + ',' + n1(T.y + T.b + 15 * k) + ' ' + de(T)); pon(this.asa, 'stroke-width', n1(Math.max(0.5, 0.45 * k)));
+    /* el hilo de arroz que cae del puño (por el lado del meñique) al arroz: unos granos que bajan mientras dura el tramo */
+    seVe(this.hilo, !!this.cae);
+    if (this.cae) {
+      var L = E[this.cae], p0 = mas(L.agarre, por(L.mano.eje, -4.2)), a = cam.p(p0), b = cam.p([p0[0], M.arroz, p0[2]]);
+      pon(this.hilo, 'd', 'M' + n1(a[0]) + ',' + n1(a[1]) + ' L' + n1(b[0]) + ',' + n1(b[1])); pon(this.hilo, 'stroke-width', n1(Math.max(0.8, 0.9 * k)));
+      pon(this.hilo, 'stroke-dasharray', n1(1.1 * k) + ' ' + n1(1.5 * k)); pon(this.hilo, 'stroke-dashoffset', n1(-this.u * 26 * k));
+      pon(this.hilo, 'opacity', n2(p0[1] > M.arroz + 1 ? entre(Math.min(this.u, 1 - this.u) * 6, 0, 1) : 0));
+    }
+    var z = cam.p([c[0], M.alto / 2, c[2]])[2];
+    lista.push({ z: z - M.R - 2, el: this.det }, { z: z + M.R + 2, el: this.del });
+  };

@@ -1,4 +1,4 @@
-/* modulos/entrenador/espalda-alta.<huella>.js — Jérôme, el entrenador: las coreografías de «espalda-alta» (45 ejercicios).
+/* modulos/entrenador/espalda-alta.<huella>.js — Jérôme, el entrenador: las coreografías de «espalda-alta» (46 ejercicios).
    Lo pide modulos/entrenador.js al abrir la ficha de uno de ellos (TG_ENTRENADOR.pedir); solo, no hace nada.
    <huella> son los 8 primeros caracteres del sha256 de este fichero: si cambia una coma, cambia el nombre, y cada
    motor pide los suyos. Recibe del motor lo que usa de él (N) y le devuelve las huellas de los pasos de sus fichas.
@@ -668,10 +668,21 @@
       };
     })();
 
+    /* ── con bolsas de la compra (bloque 25, nota 165) ── los encogimientos: el mismo peso en dos bolsas, una en cada mano (cuelgan a
+       plomo del puño, junto a la pierna); de pie y erguido, junta los omóplatos y sube los hombros hacia arriba y hacia atrás; aguanta
+       un momento arriba y los baja despacio. Como con botellas, con los brazos algo más abiertos (9°): la bolsa es más ancha */
+    COREO['encogimientos-bolsas'] = (function () {
+      var W = encogimientosBotellas({ p: { suelo: [12, 0], abre: 7 } }, [['bolsas']], [0, 62]), n;
+      for (n in W.posturas) W.posturas[n] = sobre(W.posturas[n], { b: { e: 9, z: 90, g: 90, c: 3 } });
+      W.inicio = 'a2';
+      W.pasos = ['a', { sec: [['a2', 0.9, 'suave'], ['b', 1.0, 'empuje']], desde: 'a' }, { rep: 1.0 }];
+      return W;
+    })();
+
     /* ── (nota 141) el cuello, en línea con la espalda ── En tabla boca abajo la cabeza no se levanta (cuelloEnLinea, en 70-coreografias.js) */
     ['flexion-escapular-cuadrupedia'].forEach(function (id) { cuelloEnLinea(COREO[id]); });
 
   })();
-    return {"encogimientos-barra": "be290b78deb6", "encogimientos-polea": "43e385970f55", "encogimientos-entre-poleas": "7bc2d0890b90", "encogimiento-silverback": "07f0cc6635b5", "encogimientos-sin-peso": "543f5bbdb174", "remo-sentado-polea": "3bdc2494463f", "remo-sentado-polea-agarre-ancho": "15c6497f7bdf", "remo-sentado-polea-supino": "fa5024f5c76b", "remo-alto-polea-sentado": "e00b0aedaa88", "remo-alto-inclinado-mancuernas": "c4b2c4dfdc9d", "remo-landmine-perpendicular": "882699bc5f93", "remo-pecho-apoyado-mancuernas": "6dcad43afddd", "elevacion-plano-escapular": "971bebdc8317", "protraccion-escapular-tumbado": "3aa69164c552", "empaquetado-escapular": "6c8238044d76", "elevacion-trap-3": "c604c8a2e0f8", "angeles-en-pared": "2448cfe79b5e", "flexion-escapular-pared": "3af1450075ed", "flexion-escapular-cuadrupedia": "aa3549977bfd", "dominadas-escapulares": "7962fd8825f9", "elevacion-prona-y": "aa4e674c6926", "elevacion-prona-t": "8af59f9017df", "elevacion-prona-i": "ed2b2c676b66", "elevacion-prona-w": "9d42b45b32e6", "angel-de-nieve-inverso": "0a335f1239ca", "superman-mariposa": "4188fee8571b", "estiramiento-trapecio-superior": "e3834978700e", "estiramiento-elevador-escapula": "a81e533b1ae3", "estiramiento-nuca": "5b06d38b57b6", "circulos-hombros": "f4bf4a834c4c", "elevacion-prona-l": "347c0ddb31c9", "nadador": "7e0b9be08d91", "elevacion-brazo-pierna-prono": "8ba0929cf5f7", "remo-prono": "554c9fce97be", "remo-prono-de-pie": "75ac4642b1df", "retraccion-escapular-codos-altos": "eb2123b51671", "t-isometrica-inclinado": "8340ae4cabf8", "retraccion-cervical": "580594da1343", "retraccion-cervical-cuatro-patas": "f5637dd8a593", "elevacion-plano-escapular-botellas": "2c4781a8b8d4", "encogimientos-botellas": "3ecb34a97fef", "encogimientos-sentado-silla-botellas": "df2d22708ea7", "remo-menton-pie-botellas": "15567cc77956", "remo-menton-sentado-silla-latas": "9fc1f0f22ca4", "estiramiento-cuello-botella": "036930dc16df"};
+    return {"encogimientos-barra": "be290b78deb6", "encogimientos-polea": "43e385970f55", "encogimientos-entre-poleas": "7bc2d0890b90", "encogimiento-silverback": "07f0cc6635b5", "encogimientos-sin-peso": "543f5bbdb174", "remo-sentado-polea": "3bdc2494463f", "remo-sentado-polea-agarre-ancho": "15c6497f7bdf", "remo-sentado-polea-supino": "fa5024f5c76b", "remo-alto-polea-sentado": "e00b0aedaa88", "remo-alto-inclinado-mancuernas": "c4b2c4dfdc9d", "remo-landmine-perpendicular": "882699bc5f93", "remo-pecho-apoyado-mancuernas": "6dcad43afddd", "elevacion-plano-escapular": "971bebdc8317", "protraccion-escapular-tumbado": "3aa69164c552", "empaquetado-escapular": "6c8238044d76", "elevacion-trap-3": "c604c8a2e0f8", "angeles-en-pared": "2448cfe79b5e", "flexion-escapular-pared": "3af1450075ed", "flexion-escapular-cuadrupedia": "aa3549977bfd", "dominadas-escapulares": "7962fd8825f9", "elevacion-prona-y": "aa4e674c6926", "elevacion-prona-t": "8af59f9017df", "elevacion-prona-i": "ed2b2c676b66", "elevacion-prona-w": "9d42b45b32e6", "angel-de-nieve-inverso": "0a335f1239ca", "superman-mariposa": "4188fee8571b", "estiramiento-trapecio-superior": "e3834978700e", "estiramiento-elevador-escapula": "a81e533b1ae3", "estiramiento-nuca": "5b06d38b57b6", "circulos-hombros": "f4bf4a834c4c", "elevacion-prona-l": "347c0ddb31c9", "nadador": "7e0b9be08d91", "elevacion-brazo-pierna-prono": "8ba0929cf5f7", "remo-prono": "554c9fce97be", "remo-prono-de-pie": "75ac4642b1df", "retraccion-escapular-codos-altos": "eb2123b51671", "t-isometrica-inclinado": "8340ae4cabf8", "retraccion-cervical": "580594da1343", "retraccion-cervical-cuatro-patas": "f5637dd8a593", "elevacion-plano-escapular-botellas": "2c4781a8b8d4", "encogimientos-botellas": "3ecb34a97fef", "encogimientos-sentado-silla-botellas": "df2d22708ea7", "remo-menton-pie-botellas": "15567cc77956", "remo-menton-sentado-silla-latas": "9fc1f0f22ca4", "estiramiento-cuello-botella": "036930dc16df", "encogimientos-bolsas": "df4f9b1657fa"};
   });
 })();

@@ -650,6 +650,17 @@
       };
     })();
 
+    /* ── con bolsas de la compra (bloque 25, nota 165) ── los encogimientos: el mismo peso en dos bolsas, una en cada mano (cuelgan a
+       plomo del puño, junto a la pierna); de pie y erguido, junta los omóplatos y sube los hombros hacia arriba y hacia atrás; aguanta
+       un momento arriba y los baja despacio. Como con botellas, con los brazos algo más abiertos (9°): la bolsa es más ancha */
+    COREO['encogimientos-bolsas'] = (function () {
+      var W = encogimientosBotellas({ p: { suelo: [12, 0], abre: 7 } }, [['bolsas']], [0, 62]), n;
+      for (n in W.posturas) W.posturas[n] = sobre(W.posturas[n], { b: { e: 9, z: 90, g: 90, c: 3 } });
+      W.inicio = 'a2';
+      W.pasos = ['a', { sec: [['a2', 0.9, 'suave'], ['b', 1.0, 'empuje']], desde: 'a' }, { rep: 1.0 }];
+      return W;
+    })();
+
     /* ── (nota 141) el cuello, en línea con la espalda ── En tabla boca abajo la cabeza no se levanta (cuelloEnLinea, en 70-coreografias.js) */
     ['flexion-escapular-cuadrupedia'].forEach(function (id) { cuelloEnLinea(COREO[id]); });
 
