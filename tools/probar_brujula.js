@@ -98,6 +98,11 @@ console.log('\n2. La geometría, contra una cuenta aparte');
   const ipad = { webkitCompassHeading: 0, webkitCompassAccuracy: -1 };
   const a1 = tumbado(sola(0, 'portrait-primary', 90), ipad), a2 = tumbado(sola(undefined, 'portrait-primary', 90), ipad), a3 = tumbado(sola(undefined, 'portrait-primary', 0), {});
   ok([a1, a2, a3].every(x => Math.abs(x - 70) < 1e-6), 'un iPad de pie, que dice que su pantalla está girada 90 grados: el cielo sale derecho (y si no hubiera window.orientation, también)', { a1, a2, a3 });
+  /* y sin window.orientation, lo mismo que con ella en las cuatro posturas de la pantalla, no solo de pie */
+  const posturas = [[0, 'portrait-primary'], [90, 'landscape-primary'], [180, 'portrait-secondary'], [-90, 'landscape-secondary']].map(([w, tipo]) => {
+    const [x, y] = [w, undefined].map(o => { const B = sola(o, tipo, 0), K = B.nueva(); B.dato(K, Object.assign({ type: 'deviceorientation', timeStamp: 16 }, M.angulos(M.ejes(120, 20, 0), 50), ipad)); return B.base(K, 0, 0); });
+    return { tipo, d: Math.max(...['f', 'u', 'r'].flatMap(k => [0, 1, 2].map(i => Math.abs(x[k][i] - y[k][i])))), alto: x.u[2] }; });
+  ok(posturas.every(x => x.d < 1e-6) && new Set(posturas.map(x => x.alto.toFixed(3))).size > 2, 'y en las cuatro posturas, con window.orientation y sin ella, el mismo cielo', posturas);
 }
 
 /* ── 3. un iPhone de verdad, simulado ───────────────────────────────────────────────────────────────────────── */

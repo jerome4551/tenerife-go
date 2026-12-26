@@ -47,6 +47,10 @@ const viajes = id => (HOR.lineas[id] || []).map(([s, sv, i0, t]) => {
 });
 const N = Math.round((Date.parse(HOR.hasta) - Date.parse(HOR.desde)) / 864e5) + 1;
 const DIAS = [...Array(N).keys()].map(k => ({ k, iso: new Date(Date.parse(HOR.desde + 'T12:00:00Z') + k * 864e5).toISOString().slice(0, 10) })).map(d => Object.assign(d, { dia: new Date(d.iso + 'T12:00:00Z').getUTCDay() }));
+/* El reloj de los apartados 1 a 6: las 8:00 de un dia del fichero, de miercoles a sabado y sin ser festivo. Con la hora de verdad,
+   al anochecer la tarjeta a Masca dice, y bien, que a esa hora ya no pasa ninguna guagua, sin lo del billete, y la prueba salia en rojo
+   sin haber fallo (visto el 26-12-2026, a las 18:50). El 7 pone la suya. */
+const RELOJ = DIAS.find(d => d.dia >= 3 && !HOR.festivos.includes(d.iso)) || DIAS[0];
 const deEseDia = (id, k) => viajes(id).filter(v => (HOR.servicios[v.sv] || '')[k] === '1');
 
 let osrm = [], osrmVa = true;
@@ -70,10 +74,11 @@ async function abrir(nav, { modo = '', idioma = 'es', iphone = false } = {}) {
   await p.goto(APP, { waitUntil: 'load' }); await p.waitForTimeout(1200);
   await p.evaluate(() => { const x = document.getElementById('v19-welcome-start'); if (x && x.offsetParent) x.click(); });
   await p.waitForFunction(() => typeof horariosCargar === 'function' && typeof TITSA_LINES !== 'undefined' && TITSA_LINES.length > 100, null, { timeout: 60000 });
-  await p.evaluate(() => {
+  await p.evaluate(iso => {
     window.__L = id => places.find(x => x.id === id);
     window.__P = id => { const q = __L(id); return { id: q.id, name: nombreLugar(q), lat: q.lat, lng: q.lng, emoji: q.emoji }; };
     window.__reloj = (iso, min) => { const d = new Date(iso + 'T12:00:00Z').getUTCDay(); window.fechaCanaria = () => ({ iso, dia: d }); window.horaCanaria = () => min; };
+    __reloj(iso, 480);
     /* lo que ofrece un trozo de ficha para llegar */
     window.__ve = d => { const c = d.querySelector('.popup-car-btn'), n = d.querySelector('.popup-llegar'), a = n && n.querySelector('a'), limpio = s => String(s || '').replace(/\s+/g, ' ').trim();
       return { guagua: !!d.querySelector('[data-action="howto"]'), coche: c ? c.getAttribute('href') : '', rotulo: c ? limpio(c.textContent) : '', clase: n ? n.className : '', texto: n ? limpio(n.textContent) : '', fuente: a ? a.getAttribute('href') : '',
@@ -90,7 +95,7 @@ async function abrir(nav, { modo = '', idioma = 'es', iphone = false } = {}) {
       return { min: t('route-car-time'), km: t('route-car-dist'), coche: t('route-car-detail'), enlaces: [...document.querySelectorAll('#route-car-detail a')].map(x => x.getAttribute('href')), P,
         guagua: t('route-bus-summary'), detalle: t('route-bus-detail'), aviso: t('route-bus-warn'), lineas: [...new Set([...document.querySelectorAll('#route-bus-card .line-badge')].map(e => e.textContent.trim()))] };
     };
-  });
+  }, RELOJ.iso);
   return { ctx, p };
 }
 
