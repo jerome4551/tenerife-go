@@ -1149,6 +1149,8 @@
       if (typeof txLaUna === 'function' && typeof vars[v] === 'string' && /^0?1:\d\d/.test(vars[v])) s = txLaUna(s, '{' + v + '}');
       s = s.split('{' + v + '}').join(String(vars[v]));
     }
+    /* una abreviatura al final de la frase no lleva dos puntos: en bulgaro la fecha acaba en «2026 г.» (26-12-2026) */
+    if (vars) s = s.replace(/([^.…])\.\.(?!\.)/g, '$1.');
     return s;
   }
   /* org: un nombre propio, o una fila sosOrg* */

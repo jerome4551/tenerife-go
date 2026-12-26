@@ -240,6 +240,13 @@ async function abrirApp(b, L, opc) {
     ok(JSON.stringify(una) === JSON.stringify(['precisión ±8 m · medida a la 01:10', 'precisión ±8 m · medida a las 11:10',
       'precisione ±8 m · rilevata all’01:10', 'precisione ±8 m · rilevata alle 11:10', 'dokładność ±8 m · pomiar o 01:10', 'dokładność ±8 m · pomiar o 11:10']),
       'la hora de las coordenadas, a la una: «medida a la 01:10», «rilevata all’01:10» (y «a las 11:10», «alle 11:10»; el polaco, como estaba)', una);
+    /* una fecha que acaba en abreviatura cierra la frase con un solo punto: en bulgaro salia «2026 г..» (26-12-2026, nota 162) */
+    const cierres = await p.evaluate(ls => { const antes = currentLang, r = [];
+      try { for (const l of ls) { currentLang = l; const f = TG_SOS.fechaLarga(new Date('2026-11-01T12:00:00Z'));
+        for (const k of ['sosRevisado', 'sosSismosViejo', 'sosAlertasViejo', 'sosSemaforoBoletin']) r.push([l, k, TG_SOS.t(k, { f, c: TG_SOS.t('sosColor_verde') })]); } }
+      finally { currentLang = antes; }
+      return r; }, LANGS);
+    ok(cierres.length === 44 && cierres.some(x => /г\.$/.test(x[2])) && !cierres.some(x => /\.\.(?!\.)/.test(x[2])), 'las frases que acaban en fecha, con un solo punto en los once idiomas', cierres.filter(x => /\.\.(?!\.)/.test(x[2])));
     const vivo = await p.innerText('#sos-vivo').catch(() => '');
     ok(vivo.includes(await prefijo('sosSemaforoBoletin', { f: '@@', c: '' })) && vivo.includes(await p.evaluate(() => TG_SOS.t('sosColor_amarillo'))), '«Que pasa ahora» dice el boletin, con su fecha y su color', vivo.slice(0, 160));
     ok(await p.locator('#sos-vivo .sos-luz-amarillo').count() === 1, 'con la luz de su color');
