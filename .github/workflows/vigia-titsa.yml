@@ -2,6 +2,8 @@
 # oficial de las guaguas (lineas, paradas y horarios), lo compara con la red de
 # la app y avisa con una incidencia en GitHub si no puede leer los datos, si
 # caducan pronto, si la licencia cambia o si la red ya no coincide con la app.
+# Desde el 26 de diciembre de 2026 (nota 164), lee tambien las 186 paginas de
+# linea de titsa.com, por lo que piden para subir (unos 7 minutos).
 # No toca la app. Todo lo que hace y por que esta en tools/vigia_titsa.py.
 #
 # Jerome: «Prepara el bots para que lo verifica cada mes a la misma fecha.
@@ -36,7 +38,7 @@ concurrency:
 jobs:
   vigia:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v5
 

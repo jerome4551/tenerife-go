@@ -21,7 +21,13 @@ QUE MIRA, cada vez:
      tools/gtfs_red.py, leyendo su informe, y eso lo decide una persona.
   4. La ficha del portal (su API): que la licencia sigue siendo la que cita
      el credito del panel de guaguas (cc-by).
-  5. Se revisa a si mismo: vuelve a leer lo que ha guardado y comprueba que
+  5. Lo que TITSA pide para subir (nota 164, 26 de diciembre de 2026): lee
+     las paginas de linea de titsa.com, una a una, y las que hablan de
+     prioridad o de reserva tienen que ser las que lo dicen en la app
+     (condicion, en datos/titsa.js), y en la 355 y la 462, con las mismas
+     salidas. El GTFS no lo trae: Jerome vio que la 355 de las 10:50 da
+     prioridad a quien lleva entrada al barranco de Masca y A→B no lo decia.
+  6. Se revisa a si mismo: vuelve a leer lo que ha guardado y comprueba que
      cuadra con lo que ha visto, y cuenta otra vez, de otra forma, la huella
      del fichero y sus lineas. Si algo no cuadra, es una alarma.
 
@@ -35,8 +41,9 @@ en orden, y su nivel (--nivel): «en-orden», «aviso» o «alarma».
   · aviso: los datos acaban en menos de AVISO_FIN_DIAS dias, el horario
     completo en menos de AVISO_HORARIO_DIAS, hay dias sin ningun servicio, el
     fichero es el mismo que el de la vuelta anterior, la ficha del portal no
-    se puede leer o su licencia ha cambiado, o la red difiere de la app de
-    una forma nueva. El flujo abre (o comenta) una incidencia.
+    se puede leer o su licencia ha cambiado, la red difiere de la app de una
+    forma nueva, lo que se pide para subir ya no es lo que dice la app o no se
+    han podido leer sus paginas. El flujo abre (o comenta) una incidencia.
   · Nunca se queda callado: cada vuelta guarda su fecha y lo que ha visto en
     tools/datos/vigia-titsa.json, aunque no cambie nada mas; si el script se
     cae sin dejar su informe, el flujo lo cuenta como alarma.
@@ -71,11 +78,13 @@ import ssl
 import sys
 import tempfile
 import time
+import unicodedata
 import urllib.error
 import urllib.request
 import urllib.robotparser
 import zipfile
 from collections import Counter, defaultdict
+from html.parser import HTMLParser
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ESTADO = os.path.join(RAIZ, 'tools', 'datos', 'vigia-titsa.json')
@@ -93,8 +102,14 @@ LICENCIA = 'cc-by'
 TITULO_INCIDENCIA = 'TITSA: revisar los datos de las guaguas'
 UA = 'TenerifeGo/1.0 (+https://tenerifego.app/)'
 
+PAGINA_LINEA = 'https://www.titsa.com/index.php/tus-guaguas/lineas-y-horarios/linea-%s'
+PIDE = re.compile(r'priorid|priority|reserv|ticket|cita previa|antelaci|solicitud|demanda', re.I)   # el 26-12-2026, de 186 paginas, solo la 355, la 462 y la 673
+DIAS_TITULO = {'lunes martes y domingos': (1, 2, 0), 'miercoles jueves viernes y sabado': (3, 4, 5, 6), 'de miercoles a sabados': (3, 4, 5, 6)}
+
 TOPE_ZIP = 80_000_000          # el fichero bajado (hoy, 21 MB)
 TOPE_JSON = 2_000_000          # la respuesta del portal
+TOPE_PAGINA = 3_000_000        # una pagina de linea (hoy, unos 100 KB)
+TOPE_PAGINAS_S = 900           # todas las paginas de linea, juntas (hoy, 186, a unos 2 s cada una)
 TOPE_TXT = 300_000_000         # cada fichero de dentro, descomprimido (hoy, el mayor: 51 MB)
 TOPE_TOTAL = 600_000_000       # todos juntos (hoy, 85 MB)
 NECESARIOS = ('agency.txt', 'routes.txt', 'stops.txt', 'trips.txt', 'stop_times.txt')
@@ -477,6 +492,163 @@ def mirar_portal(bajar_fn=bajar, permitido_fn=permitido):
             'recurso_modificado': rec.get('last_modified'), 'recurso_bytes': rec.get('size')}
 
 
+# ──────────────────────────── lo que se pide para subir (nota 164)
+
+class Tablas(HTMLParser):
+    """Las tablas de una pagina: cada una, sus filas, y cada fila, el texto de sus celdas."""
+    def __init__(self):
+        super().__init__()
+        self.abiertas, self.tablas, self.fuera = [], [], 0
+
+    def handle_starttag(self, t, a):
+        if t in ('script', 'style'):
+            self.fuera += 1
+        elif t == 'table':
+            self.abiertas.append([])
+            self.tablas.append(self.abiertas[-1])
+        elif self.abiertas and t == 'tr':
+            self.abiertas[-1].append([])
+        elif self.abiertas and t in ('td', 'th'):
+            if not self.abiertas[-1]:
+                self.abiertas[-1].append([])
+            self.abiertas[-1][-1].append('')
+        elif t in ('br', 'p', 'div'):
+            self.handle_data(' ')
+
+    def handle_endtag(self, t):
+        if t in ('script', 'style'):
+            self.fuera = max(0, self.fuera - 1)
+        elif t == 'table' and self.abiertas:
+            self.abiertas.pop()
+
+    def handle_data(self, d):
+        if not self.fuera and self.abiertas and self.abiertas[-1] and self.abiertas[-1][-1]:
+            self.abiertas[-1][-1][-1] += d
+
+
+def plano(s):
+    s = unicodedata.normalize('NFKD', s or '')
+    return re.sub(r'[^a-z0-9]+', ' ', ''.join(x for x in s if not unicodedata.combining(x)).lower()).strip()
+
+
+def frases_de(b):
+    """Las lineas de texto de una pagina, sin sus etiquetas: cada parrafo o celda, una."""
+    s = b.decode('utf-8', 'replace')
+    s = re.sub(r'(?is)<(script|style|noscript|template)\b.*?</\1\s*>|<!--.*?-->', ' ', s)
+    s = re.sub(r'(?i)</?(br|p|tr|td|th|li|div|h\d|table|option)\b[^>]*>', '\n', s)
+    s = html.unescape(re.sub(r'(?s)<[^>]+>', '', s))
+    return [x for x in (re.sub(r'\s+', ' ', l).strip() for l in s.split('\n')) if x]
+
+
+def leer_condiciones_app(texto):
+    """{linea: {que, con, sin}} de datos/titsa.js, sin ejecutar JS; con y sin, conjuntos de (parada, dia, hora)."""
+    sal = {}
+    for m in re.finditer(r'\bid:"bus-[^"]+",\s*numero:"([^"]*)"((?:(?!\bid:"bus-).)*?)\bparadas:\[', texto, re.S):
+        c = re.search(r'\bcondicion:\{ que:"(\w+)"(.*?)\bfuente:"', m.group(2), re.S)
+        if not c:
+            continue
+        d = {'que': c.group(1)}
+        for k in ('con', 'sin'):
+            lista = re.search(r'\b%s:\[((?:\s*\{[^{}]*\}\s*,?)*)\s*\]' % k, c.group(2))
+            d[k] = {(en, int(x), h) for dias, en, horas in re.findall(r'\{ dias:\[([\d,]+)\], en:"(\w+)", horas:"([^"]*)" \}', lista.group(1) if lista else '')
+                    for x in dias.split(',') for h in horas.split()}
+        if (d['que'] == 'prioridad') != bool(d['con']):
+            raise RedAppMal('no entiendo la condición de la línea %s' % m.group(1))
+        sal[num_linea(m.group(1))] = d
+    cuantas = len(re.findall(r'^\s*condicion:\{', texto, re.M))
+    if len(sal) != cuantas:
+        raise RedAppMal('leo %d condiciones de %d' % (len(sal), cuantas))
+    return sal
+
+
+def hora_de(celda):
+    m = re.match(r'\s*(\d{1,2}):(\d{2})', celda)
+    return '%02d:%s' % (int(m.group(1)), m.group(2)) if m else ''
+
+
+def prioridad_de_la_pagina(linea, tablas):
+    """(con, sin) de la pagina de la 355 o de la 462, como los de la app; None si sus tablas ya no son como eran.
+    En la 355, (1) es la prioridad, y sin ella van las otras que solo hacen Santiago del Teide–Masca: las que salen de
+    Masca (sin hora en Buenavista) y las que acaban en Masca, (2) o sin hora de paso por alli. En la 462, todas las del
+    cuadro de refuerzos."""
+    forma = {'355': (2, ['buenavista', 'masca', 'masca', 'santiago del teide'], 2), '462': (1, ['santiago del teide', 'los gigantes'], 1)}
+    if linea not in forma:
+        return None
+    en, cabecera, cuantas = forma[linea]
+    con, sin, leidas = set(), set(), 0
+    for filas in tablas:
+        titulo = plano(' '.join(filas[0])) if filas else ''
+        dias = next((d for t, d in DIAS_TITULO.items() if titulo.startswith(t)), None)
+        if dias is None or len(filas) < en + 3:
+            continue
+        if [plano(x) for x in filas[en]] != cabecera:
+            return None
+        leidas += 1
+        for f in filas[en + 2:]:
+            if len(f) != len(cabecera):
+                continue
+            if linea == '462':
+                con.update((p, d, hora_de(x)) for p, x in zip(('4673', '7228'), f) if hora_de(x) for d in dias)
+                continue
+            if hora_de(f[1]) and ('(1)' in f[1] or not hora_de(f[0])):
+                (con if '(1)' in f[1] else sin).update(('4553', d, hora_de(f[1])) for d in dias)
+            if hora_de(f[3]) and ('(1)' in f[3] or '(2)' in f[3] or not hora_de(f[2])):
+                (con if '(1)' in f[3] else sin).update(('4673', d, hora_de(f[3])) for d in dias)
+    return (con, sin) if leidas == cuantas and con else None
+
+
+def mirar_condiciones(app, ctx, bajar_fn=bajar, permitido_fn=permitido, pausa=0.3, solo=None):
+    """Las paginas de linea de titsa.com, contra las condiciones de la app: {ok, paginas, piden, sin_leer, diferencias}.
+    Cuales hay lo dice el menu de la primera. «solo», para mirar unas pocas a mano."""
+    ini, piden, leidas, sin_leer, difs = time.monotonic(), {}, set(), [], []
+
+    def pagina(n):
+        b, _ = bajar_fn(PAGINA_LINEA % n, TOPE_PAGINA, ctx)
+        if b'lineas-y-horarios/linea-' not in b:
+            raise SinAcceso('en lugar de la página de la línea sale una que dice ' + citar(texto_html(b)))
+        return b
+
+    if not permitido_fn(PAGINA_LINEA % '355', ctx):
+        return {'ok': False, 'error': 'su robots.txt no deja leerlas'}
+    try:
+        primera = pagina('355')
+    except SinAcceso as e:
+        return {'ok': False, 'error': str(e)}
+    todas = sorted(set(re.findall(r'lineas-y-horarios/linea-(\w+)', primera.decode('utf-8', 'replace'))) | {'355'})
+    for n in [x for x in todas if not solo or x in solo]:
+        k = num_linea(n)
+        try:
+            if time.monotonic() - ini > TOPE_PAGINAS_S:
+                raise SinAcceso('sin tiempo')
+            b = primera if n == '355' else pagina(n)
+        except SinAcceso as e:
+            sin_leer.append([k, str(e)])
+            continue
+        leidas.add(k)
+        d, frases = app.get(k) or {}, [x for x in frases_de(b) if PIDE.search(x)]
+        if frases:
+            piden[k] = frases[0][:300]
+            if d.get('que') not in ('prioridad', 'reserva'):
+                difs.append('la %s pide algo para subir que la app no dice: %s' % (k, citar(frases[0][:300])))
+        if frases and d.get('que') == 'prioridad':
+            t = Tablas()
+            t.feed(b.decode('utf-8', 'replace'))
+            r = prioridad_de_la_pagina(k, t.tablas)
+            if r is None:
+                difs.append('el cuadro de horas de la %s ya no es como era: hay que leerlo' % k)
+            for nombre, web, suyo in ((('con prioridad', r[0], d['con']), ('sin ella', r[1], d['sin'])) if r else ()):
+                for donde, xs in (('en la web y no en la app', web - suyo), ('en la app y no en la web', suyo - web)):
+                    if xs:
+                        difs.append('la %s, salidas %s, %s: %s' % (k, nombre, donde, citar(', '.join(sorted({'%s %s' % (h, p) for p, _, h in xs})[:EJEMPLOS]))))
+        if n != '355' and pausa:
+            time.sleep(pausa)
+    quedan = {x[0] for x in sin_leer} | ({num_linea(x) for x in app} - {num_linea(x) for x in solo} if solo else set())
+    for k, d in sorted(app.items()):
+        if d['que'] in ('prioridad', 'reserva') and k not in piden and k not in quedan:
+            difs.append('la página de la %s ya no habla de %s, y la app sí' % (k, d['que']) if k in leidas else 'la %s ya no tiene página en titsa.com' % k)
+    return {'ok': True, 'paginas': len(leidas), 'piden': piden, 'sin_leer': sin_leer, 'diferencias': difs}
+
+
 # ─────────────────────────────────────────────────────────── la vuelta
 
 def red_app_fichero():
@@ -485,11 +657,11 @@ def red_app_fichero():
 
 
 def vuelta(hoy, ahora, previo, bajar_fn=bajar, permitido_fn=permitido, zip_local=None,
-           red_fn=red_app_fichero, portal_fn=None, contexto_fn=contexto_tls):
+           red_fn=red_app_fichero, portal_fn=None, contexto_fn=contexto_tls, condiciones_fn=None):
     """Una vuelta entera. Devuelve el registro que se guarda; dentro van sus
     alarmas y avisos, y lo necesario para revisarse."""
     alarmas, avisos = [], []
-    reg = {'version': 1, 'ultima_vuelta': ahora, 'fuente': GTFS_URL, 'gtfs': None, 'portal': None, 'red': None}
+    reg = {'version': 1, 'ultima_vuelta': ahora, 'fuente': GTFS_URL, 'gtfs': None, 'portal': None, 'red': None, 'condiciones': None}
     datos, cab = None, {}
     if zip_local:
         datos, cab = zip_local, {'origen': 'fichero local'}
@@ -572,6 +744,26 @@ def vuelta(hoy, ahora, previo, bajar_fn=bajar, permitido_fn=permitido, zip_local
     elif p.get('licencia') != LICENCIA:
         avisos.append('La licencia de la ficha del portal ya no es %s: es %s. El crédito del panel de guaguas dice '
                       '«CC BY»: hay que revisarlo.' % (LICENCIA, citar(p.get('licencia'))))
+    # lo que se pide para subir, en las paginas de linea (nota 164)
+    def de_las_paginas():
+        with open(RED_APP, encoding='utf-8') as f:
+            app = leer_condiciones_app(f.read())
+        return mirar_condiciones(app, contexto_fn(), bajar_fn, permitido_fn)
+    try:
+        k = (condiciones_fn or de_las_paginas)()
+    except (SinAcceso, RedAppMal, OSError) as e:
+        k = {'ok': False, 'error': str(e)}
+    reg['condiciones'] = k
+    if not k.get('ok'):
+        avisos.append('No se han podido leer las páginas de línea de titsa.com: %s. No se ha comprobado lo que se pide '
+                      'para subir (prioridad o reserva).' % k.get('error'))
+    else:
+        if k['sin_leer']:
+            avisos.append('No se han podido leer %d de las páginas de línea de titsa.com: %s.' % (
+                len(k['sin_leer']), '; '.join('%s (%s)' % tuple(x) for x in k['sin_leer'][:EJEMPLOS]) + (' …' if len(k['sin_leer']) > EJEMPLOS else '')))
+        if k['diferencias']:
+            avisos.append('Lo que TITSA pide para subir ya no es lo que dice la app (condicion, en datos/titsa.js; 4673 es '
+                          'Santiago del Teide; 4553, Masca; 7228, Los Gigantes): ' + '; '.join(k['diferencias'][:EJEMPLOS]) + '.')
     reg['alarmas'], reg['avisos'] = alarmas, avisos
     reg['nivel'] = 'alarma' if alarmas else ('aviso' if avisos else 'en-orden')
     reg['_datos'] = datos
@@ -687,6 +879,13 @@ def informe(reg, hoy):
             citar(p.get('licencia')), (', recurso modificado el ' + citar(p['recurso_modificado'])) if p.get('recurso_modificado') else ''))
     elif p:
         l.append('- **La ficha del portal**: no se ha podido leer.')
+    k = reg.get('condiciones') or {}
+    if k.get('ok'):
+        l.append('- **Lo que se pide para subir** (prioridad o reserva), en %d páginas de línea de titsa.com: %s; %s.' % (
+            k['paginas'], ('lo piden ' + ', '.join(sorted(k['piden']))) if k.get('piden') else 'ninguna lo pide',
+            'distinto de la app (mira los avisos)' if k['diferencias'] else 'como en la app'))
+    elif k:
+        l.append('- **Lo que se pide para subir**: no se han podido leer las páginas de línea.')
     l.append('- **Se ha revisado a sí mismo**: %s' % ('lo guardado cuadra con lo visto.' if not reg.get('_revision') else
                                                      'NO cuadra (mira la alarma).'))
     l += ['', '## Qué hacer', '']
@@ -799,6 +998,7 @@ def probar():
         kw.setdefault('portal_fn', portal_bien)
         kw.setdefault('red_fn', app_igual)
         kw.setdefault('contexto_fn', lambda: None)
+        kw.setdefault('condiciones_fn', lambda: {'ok': True, 'paginas': 186, 'piden': {'355': 'x'}, 'sin_leer': [], 'diferencias': []})
         kw.setdefault('permitido_fn', lambda u, c, *a: True)
         reg, txt = ejecutar(ruta, inf, niv, hoy=kw.pop('hoy', hoy), ahora=kw.pop('ahora', ahora), **kw)
         return reg, txt, open(niv, encoding='utf-8').read().strip(), ruta
@@ -945,6 +1145,80 @@ def probar():
         ok(p['ok'] and p['licencia'] == 'cc-by' and p['recurso_modificado'] == 'x', 'mirar_portal: la respuesta de la API se lee')
         p = mirar_portal(lambda *a, **k: (b'{"success": false}', {'http': 200, 'tipo': 'application/json'}), lambda u, c, *a: True)
         ok(not p['ok'], 'mirar_portal: «success» que no es true no pasa')
+
+        # lo que se pide para subir: paginas de mentira, hechas con lo que dice la app
+        with open(RED_APP, encoding='utf-8') as f:
+            app = leer_condiciones_app(f.read())
+        ok(app.get('355', {}).get('que') == 'prioridad' and len(app['355']['con']) > 100 and app['355']['sin'] and app.get('462', {}).get('que') == 'prioridad'
+           and app.get('673', {}).get('que') == 'reserva', 'las condiciones de la app se dejan leer: %s' % ', '.join('%s (%s)' % (x, app[x]['que']) for x in sorted(app)))
+        try:
+            leer_condiciones_app('  id:"bus-1", numero:"1",\n    condicion:{ que:"prioridad",\n fuente:"x" },\n paradas:["1"]')
+            ok(False, 'una condición que no se entiende no pasa')
+        except RedAppMal:
+            ok(True, 'una condición que no se entiende no pasa: no compara a ciegas')
+
+        def web(quita=(), pon=(), titulo='MIÉRCOLES, JUEVES, VIERNES Y SÁBADO', cabecera=('Buenavista', 'Masca', 'Masca', 'Santiago del Teide'),
+                nota673='OJO: Esta línea requiere reserva previa obligatoria.', nota010='Nada que decir.', caen=()):
+            fila = lambda *cs: '<tr>%s</tr>' % ''.join('<td><p>%s</p></td>' % x for x in cs)
+            con, sin = (app['355']['con'] - set(quita)) | set(pon), app['355']['sin']
+
+            def tabla(tit, d):
+                f = [fila(tit), fila('SALIDAS DESDE', 'PASO POR', 'PASO POR', 'SALIDAS DESDE'), fila(*cabecera),
+                     fila('⇨', '⇨', '⇦', '⇦'), fila('7:00', '7:30', '8:15', '8:00')]
+                for xs, m1, m2 in ((con, '(1)', '(1)(2)'), (sin, '(4)', '(2)' if d == 1 else '(4)')):
+                    f += [fila('---', h.lstrip('0') + ' ' + m1, '---', '---') if p == '4553' else fila('---', '---', '---', h.lstrip('0') + ' ' + m2) for p, x, h in sorted(xs) if x == d]
+                return '<table>%s</table>' % ''.join(f)
+            cuerpo = {
+                '355': tabla('LUNES, MARTES Y DOMINGOS', 1) + tabla(titulo, 4) + '<p>Tendrán prioridad para acceder a la guagua los que muestren su ticket.</p>',
+                '462': '<p>REFUERZOS PARA LOS VISITANTES, CON PRIORIDAD AL MOSTRAR SU TICKET</p><table>%s</table>' % (
+                    fila('DE MIÉRCOLES A SÁBADOS FROM WEDNESDAY') + fila('SANTIAGO DEL TEIDE', 'LOS GIGANTES') + fila('⇨', '⇦')
+                    + ''.join(fila(h, '----') if p == '4673' else fila('----', h + ' (2)') for p, x, h in sorted(app['462']['con']) if x == 3)),
+                '673': '<p>%s</p>' % nota673, '010': '<p>%s</p>' % nota010}
+            menu = ''.join('<option value="/index.php/tus-guaguas/lineas-y-horarios/linea-%s">x</option>' % x for x in sorted(cuerpo))
+
+            def f(url, tope, ctx=None, intentos=2, espera=8):
+                n = url.rsplit('-', 1)[1]
+                if n in caen:
+                    raise SinAcceso('el servidor responde HTTP 500')
+                return ('<html><body><select>%s</select>%s<script>var x = "reserva";</script></body></html>' % (menu, cuerpo[n])).encode('utf-8'), {'http': 200, 'tipo': 'text/html'}
+            return f
+
+        def mira(f, de=None, permiso=True):
+            return mirar_condiciones(de or app, None, f, lambda u, c, *a: permiso, pausa=0)
+        r = mira(web())
+        ok(r['ok'] and r['paginas'] == 4 and sorted(r['piden']) == ['355', '462', '673'] and not r['diferencias'] and not r['sin_leer'], 'las páginas, como la app: sin diferencias %s' % r['diferencias'])
+        r = mira(web(quita=[x for x in app['355']['con'] if x[0] == '4673' and x[2] == '10:10']))
+        ok(('4673', 4, '10:10') in app['355']['con'] and len(r['diferencias']) == 1 and 'con prioridad, en la app y no en la web: `10:10 4673`' in r['diferencias'][0], 'una salida que la web deja de marcar: la nombra')
+        r = mira(web(pon=[('4553', 4, '18:45')]))
+        ok(len(r['diferencias']) == 1 and 'con prioridad, en la web y no en la app: `18:45 4553`' in r['diferencias'][0], 'una salida nueva con prioridad: la nombra')
+        for cambio, que in (({'titulo': 'MIÉRCOLES A DOMINGO'}, 'los días de un cuadro'), ({'cabecera': ('Santiago del Teide', 'Masca', 'Masca', 'Buenavista')}, 'las columnas')):
+            r = mira(web(**cambio))
+            ok(r['diferencias'] == ['el cuadro de horas de la 355 ya no es como era: hay que leerlo'], 'si cambian %s, lo dice: no compara a ciegas' % que)
+        r = mira(web(nota010='Solo con cita previa, @alguien #12'))
+        ok(len(r['diferencias']) == 1 and r['diferencias'][0].startswith('la 10 pide algo') and re.search(r'`[^`]*@alguien[^`]*`', r['diferencias'][0]) is not None, 'otra línea que empieza a pedir algo: la nombra, con su frase como código')
+        r = mira(web(nota673='Servicio regular.'))
+        ok(r['diferencias'] == ['la página de la 673 ya no habla de reserva, y la app sí'], 'una que deja de pedirlo: lo dice')
+        r = mira(web(), de={x: y for x, y in app.items() if x != '673'})
+        ok(len(r['diferencias']) == 1 and r['diferencias'][0].startswith('la 673 pide algo'), 'y si es la app la que no lo dice, también')
+        r = mira(web(), de=dict(app, **{'999': {'que': 'reserva', 'con': set(), 'sin': set()}}))
+        ok(r['diferencias'] == ['la 999 ya no tiene página en titsa.com'], 'una línea de la app con condición y sin página: lo dice')
+        r = mira(web(caen=('462',)))
+        ok(r['ok'] and r['sin_leer'] == [['462', 'el servidor responde HTTP 500']] and not r['diferencias'], 'una página que no se puede leer: dice cuál, y no la toma por una diferencia')
+        r = mira(web(caen=('355',)))
+        ok(not r['ok'] and 'HTTP 500' in r['error'], 'sin la primera no se sabe cuáles hay: no se ha mirado, y lo dice')
+        r = mira(lambda *a, **k: (b'<html><body>Bloqueo de pagina web 7704</body></html>', {'http': 200, 'tipo': 'text/html'}))
+        ok(not r['ok'] and 'Bloqueo' in r['error'], 'una página de bloqueo no pasa por una página de línea')
+        r = mira(web(), permiso=False)
+        ok(not r['ok'] and 'robots.txt' in r['error'], 'si el robots.txt no deja, no se leen')
+        reg, txt, niv, _ = una(tmp, 'cond', bajar_fn=red(gtfs), condiciones_fn=lambda: mira(web(nota673='Servicio regular.')))
+        ok(niv == 'aviso' and 'ya no es lo que dice la app' in txt and 'distinto de la app' in txt, 'en la vuelta, es un aviso y va en el informe')
+        reg, txt, niv, _ = una(tmp, 'cond2', bajar_fn=red(gtfs), condiciones_fn=lambda: mira(web()))
+        ok(niv == 'en-orden' and 'lo piden 355, 462, 673; como en la app' in txt, 'y si está como en la app, en orden, y lo dice')
+
+        def sin_red():
+            raise SinAcceso('no se pudo conectar (timed out)')
+        reg, txt, niv, _ = una(tmp, 'cond3', bajar_fn=red(gtfs), condiciones_fn=sin_red)
+        ok(niv == 'aviso' and 'timed out' in txt and 'No se ha comprobado lo que se pide' in txt, 'sin poder leerlas: aviso, no alarma, y lo dice')
 
         # se revisa a si mismo
         reg, txt, niv, ruta = una(tmp, 'revisar', bajar_fn=red(gtfs))

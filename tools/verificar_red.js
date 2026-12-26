@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /* Los 7 controles de la seccion 6 del documento de reconstruccion (y el 8; el 9, de la nota 124; el 10, de la 127; el 11, de la 128;
- * el 12 y el 13, de la 131; y el 14 y el 15, de la 133).
+ * el 12 y el 13, de la 131; el 14 y el 15, de la 133; y el 16, de la 164).
  * Se lanza tras cada fase. Sale con codigo 1 si falla alguno.
  *
  *     node tools/verificar_red.js
@@ -636,6 +636,34 @@ let det15 = '';
 }
 ok('15 · la 111 en el asistente', mal15.length === 0,
    mal15.length ? mal15.slice(0, 4).join(' | ') : 'en los once idiomas: ' + det15 + ' (todas paran en la terminal); pla-12, lo de la nota 133');
+
+/* 16 · lo que TITSA pide para subir (condicion; nota 164, 26 de diciembre de 2026): de la pagina de esa linea en titsa.com, con
+   el dia en que se leyo, y su nota en los once idiomas. En las de prioridad, las dos paradas entre las que van esos viajes
+   estan en su recorrido, y cada hora de las listas (con y sin) esta una sola vez por dia y parada, en orden. Que las horas
+   sean las de la web lo mira cada mes tools/vigia_titsa.py; que la app lo diga, tools/probar_llegar.js. */
+const mal16 = [], DICE16 = {}, IDIOMAS16 = ['es', 'en', 'fr', 'de', 'it', 'nl', 'zh', 'zht', 'bg', 'pl', 'ro'];
+let horas16 = 0;
+for (const l of LINES.filter(l => l.condicion !== undefined)) {
+  const c = l.condicion || {}, falla = q => mal16.push(l.id + ': ' + q), claves = (l.paradas || []).map(p => (typeof p === 'string' ? p : p.stopId));
+  (DICE16[c.que] = DICE16[c.que] || []).push(l.numero);
+  if (!['prioridad', 'reserva', 'unaVuelta'].includes(c.que)) falla('que ' + JSON.stringify(c.que));
+  if (c.fuente !== 'https://www.titsa.com/index.php/tus-guaguas/lineas-y-horarios/linea-' + l.numero) falla('su fuente no es la pagina de la linea');
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(c.visto || '')) falla('sin el dia en que se leyo');
+  if (IDIOMAS16.some(L => !l.nota || typeof l.nota[L] !== 'string' || !l.nota[L].trim())) falla('sin su nota en los once idiomas');
+  if (c.que !== 'prioridad') { if (c.extremos || c.con || c.sin) falla('con listas de horas, y no es de prioridad'); continue; }
+  if (!Array.isArray(c.extremos) || c.extremos.length !== 2 || c.extremos[0] === c.extremos[1] || !c.extremos.every(e => claves.includes(e))) { falla('extremos ' + JSON.stringify(c.extremos)); continue; }
+  if (!Array.isArray(c.con) || !c.con.length) { falla('sin ningun viaje con prioridad'); continue; }
+  const vistas = new Set();
+  for (const x of [...c.con, ...(c.sin || [])]) {
+    const hs = String(x.horas || '').split(' ');
+    if (!c.extremos.includes(x.en)) falla('salidas desde ' + JSON.stringify(x.en) + ', que no es un extremo');
+    if (!Array.isArray(x.dias) || !x.dias.length || new Set(x.dias).size !== x.dias.length || !x.dias.every(d => Number.isInteger(d) && d >= 0 && d <= 6)) { falla('dias ' + JSON.stringify(x.dias)); continue; }
+    if (!hs.every((h, i) => /^([01]\d|2[0-3]):[0-5]\d$/.test(h) && (!i || h > hs[i - 1]))) falla('horas ' + JSON.stringify(x.horas));
+    for (const d of x.dias) for (const h of hs) { const k = x.en + ' ' + d + ' ' + h; if (vistas.has(k)) falla('dos veces ' + k); vistas.add(k); horas16++; }
+  }
+}
+ok('16 · lo que pide para subir', mal16.length === 0 && horas16 > 0,
+   mal16.length ? mal16.slice(0, 4).join(' | ') : Object.entries(DICE16).map(([q, ns]) => q + ' ' + ns.join(', ')).join(' · ') + '; ' + horas16 + ' salidas de la semana, de la web de TITSA');
 
 // resumen
 console.log('\n  lineas %d · paradas %d%s',
