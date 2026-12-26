@@ -165,6 +165,8 @@ async function losEstilos(q, m) {
   ok(D.reglas.filter(r => r.regulado || !r.pedia).every(r => r.fuente), 'las que dicen que no dejan pasar, y la que solo avisa, con su fuente', D.reglas.filter(r => !r.fuente).map(r => r.id));
   const repes = D.reglas.flatMap(r => r.lugares); ok(new Set(repes).size === repes.length, 'ningún lugar en dos reglas', repes);
   ok(D.textos.every(t => !t.faltan.length && !t.huecos.length), D.textos.length + ' textos nuevos en los ' + IDIOMAS.length + ' idiomas, con los mismos huecos y distintos del castellano', D.textos.filter(t => t.faltan.length || t.huecos.length));
+  const frases = await p.evaluate(ls => ls.map(l => ({ l, cruz: UI_TX.llegarCruzCarmen[l], res: UI_TX.busReserva[l] })), IDIOMAS), num = t => (t.replace(/922 633 576/, '').match(/\d+/g) || []).map(Number).sort((a, b) => a - b).join();
+  ok(frases.every(f => /922 633 576/.test(f.cruz) && f.cruz.split('Tenerife ON').length === 2 && num(f.cruz) === num(frases[0].cruz.replace('diciembre', /^zh/.test(f.l) ? '12' : '').replace('diciembre', /^zh/.test(f.l) ? '12' : '')) && /48/.test(f.res) && /Tenerife ON/.test(f.res)), 'Cruz del Carmen y la 673, en los ' + IDIOMAS.length + ' idiomas: las mismas fechas, el mismo teléfono y las 48 horas', frases);
   ok(D.cerrados.length > 0 && D.cerrados.every(x => /^https:\/\//.test(x.fuente || '')), D.cerrados.length + ' fichas cerradas, cada una con su fuente', D.cerrados);
   const rutas = (HTML.match(/google\.com\/maps\/dir|maps\.apple\.com/g) || []).length;
   ok(rutas === 2, 'en index.html, un solo sitio que hace enlaces de ruta (urlCoche, uno para cada mapa)', rutas);
