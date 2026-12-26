@@ -235,10 +235,13 @@ lugar esté «cerrado», su globo y su ficha no llevan ninguno de los dos botone
 (`comoLlegar`): vuelven solos el día que deje de estarlo. `COCHE_HASTA` dice a qué sitios no llega el coche de cualquiera, hasta
 dónde va y por qué: Punta de Teno (coche en Buenavista, y la 369 o un taxi: el Ayuntamiento no deja pasar coches, bicis ni a pie
 ningún día), el barranco de Masca (en el control no dejan entrar a quien llega en coche), los acantilados de Los Gigantes, el
-Faro de Anaga, Antequera, el Faro de La Rasca y el Paisaje Lunar; y una que solo avisa, la de los senderos de Cruz del Carmen. El
+Faro de Anaga, Antequera, el Faro de La Rasca y el Paisaje Lunar; y una que solo avisa, la de los senderos de Cruz del Carmen
+(el Cabildo pide transporte público y reserva para cuatro y no dice cuáles; Tenerife ON aún da los once como de acceso libre). El
 enlace del coche va hasta ahí, A→B calcula el viaje hasta ahí («P» en el mapa) y «Organice su día» no manda en coche a donde no
-se llega (`dpSeLlega`). Para otro sitio, una línea más en `COCHE_HASTA`, con su texto en los once idiomas y su fuente. Lo
-comprueba `tools/probar_llegar.js`, ficha a ficha.
+se llega (`dpSeLlega`). En los otros tres estilos, «Mi día» deja en la lista lo cerrado, con su aviso, y se lo salta en el camino,
+el mapa, el GPX y lo que se comparte; A→B no da mapa a lo cerrado; y la ficha no ofrece añadirlo al día (`abiertas`, `alMapa` y
+`cuidado`, en `modulos/modos-dia.js`). Para otro sitio, una línea más en `COCHE_HASTA`, con su texto en los once idiomas y su
+fuente. Lo comprueba `tools/probar_llegar.js`, ficha a ficha y estilo a estilo.
 
 **El Asistente y lo cerrado** (desde el 25 de diciembre de 2026). Mientras el lugar que nombra una
 respuesta esté «cerrado» en su ficha, la respuesta de siempre no sale: va la frase del cierre y otra,
@@ -517,7 +520,8 @@ guagua, contra `datos/titsa-horarios.json`.
 `condicion` (`datos/titsa.js`, nota 164). «prioridad», la 355 y la 462: en unas salidas suben primero
 quienes enseñan la entrada del barranco de Masca; A→B lo dice si la suya es de esas, con la hora de la
 siguiente que no, y si TITSA cambia una hora y no está en las listas, avisa sin asegurarlo. «reserva»,
-la 673: no es el plan si hay otra forma de ir, y se dice debajo para quien ya la tenga. «unaVuelta», la
+la 673: no es el plan si hay otra forma de ir, y se dice debajo para quien ya la tenga (hace falta una
+para la ida y otra para la vuelta). «unaVuelta», la
 342 y la 348: a qué hora vuelve la única del día. Lo comprueban `tools/verificar_red.js` (control 16) y
 `tools/probar_llegar.js`, y cada mes el vigía de TITSA lee las 186 páginas de línea y avisa si otra
 línea empieza a pedir algo o si cambian esas salidas.

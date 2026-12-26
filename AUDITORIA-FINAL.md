@@ -16297,6 +16297,12 @@ lo que dice su propia ficha: los acantilados de Los Gigantes, el Faro de Anaga, 
 - **A→B** calcula el viaje en coche hasta donde se deja, lo marca con una «P» y lo dice con la misma frase; y a un destino
   cerrado al que sí llega la carretera (Benijo) le pone debajo el aviso de su ficha y su fuente, también en la guagua.
 - En **los otros tres estilos**, la ficha es la misma; y el aviso del mar, que se pegaba a los botones, lleva ahora su separación.
+  «Mi día» y A→B, que seguían dando el mapa de una playa cerrada, van con la misma regla: lo cerrado se queda en la lista con su
+  aviso y su fuente, y el camino, el tiempo, el mapa, el GPX y el enlace que se comparte se lo saltan; en coche, el mapa va a donde
+  se deja; a pie, tampoco a Punta de Teno ni al barranco de Masca, donde el control no deja pasar a quien llega andando; y la ficha
+  de lo cerrado no ofrece «Añadir a mi día». El pase de viaje, a la punta de una ruta que esté cerrada, tampoco.
+- **La letra.** El aviso medía 11,2 px en el globo y 11,8 en la ficha del estilo de siempre. Ahora, 12,5 y 13,1. Y el botón «Cómo
+  llegar en bus» de esa ficha, que iba de borde a borde de la pantalla, va en línea con los de arriba.
 - **«Organice su día»** mandaba al Faro de Anaga y contaba quince minutos de visita, con 1 h 40 min a pie desde donde acaba la
   carretera. En 1.008 itinerarios de prueba, 30 llevaban a uno de esos sitios (el Faro de La Rasca, el Paisaje Lunar, el Faro de
   Anaga, Antequera); ahora, ninguno (`dpSeLlega`).
@@ -16313,17 +16319,31 @@ con reserva; y la 342 y la 348, que suben al Teide una vez al día, dicen a qué
 **Que no vuelva a pasar.** `tools/vigia_titsa.py` lee cada mes las 186 páginas de línea: avisa si otra línea empieza a pedir reserva o
 prioridad, y si cambian las salidas de la 355 o la 462. Su lectura del 26 de diciembre y las listas escritas a mano dicen lo mismo, una a una.
 
-**Lo que queda por saber.** El Cabildo anunció que desde el 15 de diciembre «los cuatro senderos que parten de Cruz del Carmen»
-necesitan transporte público y reserva en Tenerife ON. Ninguna de las noticias encontradas dice cuáles, y las páginas de Tenerife ON de dos de los
-que salen de ahí seguían con «Acceso libre sin reserva». Las cinco fichas que salen de Cruz del Carmen lo dicen así, con el teléfono
-del centro de visitantes.
+**Lo que queda por saber: los cuatro senderos de Cruz del Carmen.** El Cabildo anunció que desde el 15 de diciembre «los cuatro
+senderos que parten de Cruz del Carmen» necesitan transporte público y reserva en Tenerife ON. Todas las noticias repiten esa frase
+de la consejera y ninguna dice cuáles son. Tenerife ON da once itinerarios que salen de ahí (PR-TF 1, 10, 11, 12, 12.1 y 12.2, Hija
+Cambada, Pista de Las Hiedras, Bosque de los Enigmas y Los Sentidos 1 y 2): el 26 de diciembre, las once fichas decían «Acceso libre
+sin reserva para el resto de visitantes», y ninguno estaba en su página de reservas ni en la de espacios con autorización previa. O
+sea: anunciado, y sin aplicar todavía en la web oficial. Las cinco fichas de la app que salen de ahí lo dicen así, con el teléfono
+del centro de visitantes. El día que Tenerife ON lo publique se cambia una frase, `llegarCruzCarmen`.
+
+**La 673, una reserva por sentido.** La página de la lanzadera, en Tenerife ON, dice que el trayecto contrario necesita su propia
+reserva. La frase lo dice ahora, con las 48 horas del aviso n.º 8135 de TITSA.
+
+**Los textos, repasados.** Los 23 textos de esta nota (253 frases, en los once idiomas) se releyeron uno a uno contra cómo llama la
+app a cada cosa en los demás sitios: el barranco de Masca, el centro de visitantes, los faros, el autobús. Cambian 91: 22 porque
+dicen algo más (la reserva por sentido y Cruz del Carmen) y 69 por claridad o por el nombre. No los ha leído ningún nativo.
 
 **Las fuentes, el 26 de diciembre.** Ayuntamiento de Buenavista del Norte, «Acceso a Punta de Teno». Camino del Barranco de Masca, «Cómo
-llegar». Tenerife ON, el Centro de Visitantes del camino. TITSA, las páginas de sus líneas. Diario de Avisos, la lanzadera de Anaga. OpenStreetMap, la calle de Palm-Mar y el camino al
+llegar». Tenerife ON, el Centro de Visitantes del camino, la lanzadera de Anaga y los once itinerarios que salen de Cruz del Carmen.
+TITSA, las páginas de sus líneas y su aviso n.º 8135. Diario de Avisos, la lanzadera de Anaga. OpenStreetMap, la calle de Palm-Mar y el camino al
 Faro de La Rasca.
 
-**Los controles.** Nuevo, `probar_llegar.js`: las 1.147 fichas, una a una; al reabrir; los cuatro estilos; A→B; «Organice su día»; y cada
-salida de la 355 y la 462 de los días del fichero. `verificar_red.js`, el control 16. `vigia_titsa.py --probar`, de 59 a 77.
+**Los controles.** Nuevo, `probar_llegar.js`: las 1.147 fichas, una a una; al reabrir; los cuatro estilos, con su «Mi día» y su A→B; el
+pase; «Organice su día»; y cada salida de la 355 y la 462 de los días del fichero. `probar_modos_sos.js` leía el contraste del botón de
+SOS a medio cambiar de color, y a veces salía en rojo sin haber fallo: ahora espera a que acabe. `probar_organiza_botones.js` daba por
+hecho que el mismo azar da siempre el mismo itinerario, y no: al optimizar, el motor redondea distinto el último decimal de una distancia
+y dos sitios empatados se cambian el orden (86 de 504, hechos dos veces; sin optimizar, ninguno). Ahora coge uno que en ese momento sirva. `verificar_red.js`, el control 16. `vigia_titsa.py --probar`, de 59 a 77.
 `probar_ab.js`, dos casos puestos al día.
 
 ## Tres fiestas en su día, y los tres modos: el tiempo, el mar, los avisos, las fiestas, la gasolina y el coche (25 de diciembre)
