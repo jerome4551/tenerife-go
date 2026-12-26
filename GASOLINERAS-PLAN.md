@@ -1492,6 +1492,13 @@ baja precios la primera después de las 7:00 y la primera después de las 15:00
 de Canarias, también tras el cambio de hora del 25 de octubre; las demás
 terminan en segundos. Sin token y sin reloj de fuera, como decidiste.
 
+## 26 de diciembre · los precios se piden desde Europa
+
+Desde el 9 de diciembre el Ministerio no contesta a los servidores de GitHub, donde trabaja nuestro robot, y a tu
+móvil sí. Ahora el robot los pide a través de una función pequeña de tu Supabase, en Irlanda; probado antes de
+subirlo, 10 de 10. Si algún día falla, los pide directamente, como antes. Sin claves nuevas y sin otra cuenta.
+Los detalles, en `AUDITORIA-FINAL.md`, «Los precios de las gasolineras se piden desde Europa».
+
 ## Lo que queda
 
 - **La notificación diaria**: decidiste el 9 de octubre no crear el token

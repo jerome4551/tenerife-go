@@ -16414,6 +16414,45 @@ Quedan 132 fichas sin vídeo, los bloques 25 a 28.
 
 **Lo que no se ha probado.** Ningún teléfono de verdad, y no lo ha mirado un fisioterapeuta ni un entrenador.
 
+## Los precios de las gasolineras se piden desde Europa (26 de diciembre)
+
+**Lo que pasaba.** El robot «Precios gasolineras» no guardaba precios desde el 9 de diciembre a las 12:53 UTC: todas
+las pasadas, en rojo. La app seguía pidiéndolos en vivo desde cada móvil; lo que se quedó viejo es la copia de
+respaldo.
+
+**De dónde venía, medido el 26 de diciembre:**
+
+| Desde | `energia.serviciosmin.gob.es` | `sedeaplicaciones.minetur.gob.es` | El Excel del Geoportal |
+|---|---|---|---|
+| GitHub | tiempo agotado, siempre | 503, siempre | 0 de 30 |
+| el móvil de Jérôme | contesta | — | — |
+| Supabase, en Irlanda | 10 de 10, en cerca de un segundo | — | — |
+
+O sea: el servicio funciona, y a los servidores de GitHub no les contesta. Por qué, no lo sabemos; se le pregunta al
+Ministerio. El Excel trae los mismos precios cada hora, pero su servidor va a ratos, y a GitHub no le contestó
+nunca.
+
+**El arreglo.** Los dos robots que lo necesitan, `precios-gasolineras.yml` y `registro-gasolineras.yml`, bajan con
+el mismo guion, `tools/bajar_carburantes.sh` (antes, cada uno con su copia de las mismas líneas). Pide primero por
+una función del Supabase de Tenerife Go, `supabase/functions/precios-carburantes`, fijada en Irlanda, y si falla,
+directamente al Ministerio, como antes. Las cuentas y sus comprobaciones no cambian: `tools/precios_gasolineras.py`.
+
+**La función, por dentro.** No es un puente para nada más: quien llama elige la provincia (`38`) o Canarias (`05`),
+no una dirección. No toca la base de datos ni ve a los usuarios, y se presenta por su nombre. Solo entran esos dos
+flujos, desde `main`: GitHub firma en cada pasada un pase que dura minutos (OIDC) y la función comprueba la firma,
+para quién es, el repositorio y el flujo. No hay ninguna clave guardada en ningún sitio, y un «fork» no puede
+entrar.
+
+**Si se cambia** el nombre de uno de esos dos flujos, hay que cambiarlo también en `FLUJOS` (`logica.mjs`) y volver
+a desplegar la función, con «Verify JWT» quitado: el pase lo comprueba ella. Lo que hay en Supabase es lo que hay en
+la carpeta, sin más.
+
+**El control.** `tools/probar_puente_gasolineras.mjs`, sin red, en `auditar.sh`: 154 comprobaciones de la función,
+del guion y de los dos flujos. 41 averías a propósito, las 41 vistas; en la primera vuelta se le escaparon dos (el
+tope de tamaño y una provincia cambiada) y se cerraron. Y en GitHub, de principio a fin, en una rama aparte: 210
+gasolineras con precio de ese día, las mismas y al mismo precio por la provincia que por Canarias. El Escobonal no
+venía ese día en el registro: se queda sin precio, no se inventa.
+
 ## La política de privacidad · lo que decía y lo que la app hace
 
 Decía dos cosas que no eran ciertas, en los diez idiomas:
@@ -25370,6 +25409,8 @@ Y cada bloque por separado, si hace falta:
 | `tools/probar_modos_dia.js` | los tres modos: Mi día, guaguas y A→B; cada hora, contra el horario de TITSA |
 | `tools/probar_modos_hoy.js` · `tools/tiempo_prueba.js` | los tres modos: el tiempo, el mar, los avisos, las fiestas, las gasolineras y el coche; el segundo contesta como Open-Meteo, para las pruebas |
 | `tools/probar_modos_sos.js` | los tres modos: el SOS; las guías, contra las del panel de siempre, y el 112 a un toque en todas las páginas |
+| `tools/bajar_carburantes.sh` | los precios del Ministerio para los robots, por el puente de Supabase |
+| `tools/probar_puente_gasolineras.mjs` | ese puente, sin red: quién entra, a dónde sale y qué pasa si falla |
 | `tools/modos_colores.js` | los colores de la app, por papeles: `--aplicar`, `--comprobar BASE` y `--pendientes` |
 | `tools/modos_isla.py` | la isla en dos zonas de «Mi día», del polígono oficial de los municipios |
 | `tools/modos_avisos.py` | la isla de «Avisos oficiales» en las tres zonas de AEMET, contra los contornos que ella manda |
