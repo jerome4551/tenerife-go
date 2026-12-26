@@ -187,8 +187,9 @@ mira el día 22 de cada mes el GTFS oficial
 (`https://www.titsa.com/Google_transit.zip`, el que enlaza la ficha del portal
 de datos abiertos del Cabildo): que se baja y se lee, las fechas que cubre,
 hasta qué día llega el horario completo (deducido, desde el 24 de diciembre de
-2026, de las líneas que trae cada día), la licencia de la ficha (cc-by, la del crédito del panel) y
-la red contra `datos/titsa.js`. No toca la app. Si no puede llegar a los datos,
+2026, de las líneas que trae cada día), la licencia de la ficha (cc-by, la del crédito del panel),
+la red contra `datos/titsa.js` y, desde la nota 164, lo que TITSA pide para subir, en las páginas
+de sus líneas («condicion», más abajo). No toca la app. Si no puede llegar a los datos,
 o si caducan, es una alarma: abre una incidencia en GitHub y el flujo sale en
 rojo; los avisos abren o comentan la misma incidencia. Cada vuelta deja su fecha
 en `tools/datos/vigia-titsa.json`, y vuelve a leer lo que ha guardado para
@@ -228,6 +229,16 @@ anterior hasta volver a calcular. En la caja de la dirección, lo que nombra una
 («Estación de Guaguas de Costa Adeje», «Costa Adeje bus station», «Busbahnhof…») da primero
 las estaciones e intercambiadores del catálogo de TITSA; «Estación de bombeo» no las da, y
 lo de OpenStreetMap sigue debajo. Lo comprueba `tools/probar_ab.js`, en los once idiomas.
+
+**«Cómo llegar», ni a lo cerrado ni a donde no llega el coche** (desde el 26 de diciembre de 2026, nota 164). Mientras un
+lugar esté «cerrado», su globo y su ficha no llevan ninguno de los dos botones de llegada, sino el aviso y su fuente
+(`comoLlegar`): vuelven solos el día que deje de estarlo. `COCHE_HASTA` dice a qué sitios no llega el coche de cualquiera, hasta
+dónde va y por qué: Punta de Teno (coche en Buenavista, y la 369 o un taxi: el Ayuntamiento no deja pasar coches, bicis ni a pie
+ningún día), el barranco de Masca (en el control no dejan entrar a quien llega en coche), los acantilados de Los Gigantes, el
+Faro de Anaga, Antequera, el Faro de La Rasca y el Paisaje Lunar; y una que solo avisa, la de los senderos de Cruz del Carmen. El
+enlace del coche va hasta ahí, A→B calcula el viaje hasta ahí («P» en el mapa) y «Organice su día» no manda en coche a donde no
+se llega (`dpSeLlega`). Para otro sitio, una línea más en `COCHE_HASTA`, con su texto en los once idiomas y su fuente. Lo
+comprueba `tools/probar_llegar.js`, ficha a ficha.
 
 **El Asistente y lo cerrado** (desde el 25 de diciembre de 2026). Mientras el lugar que nombra una
 respuesta esté «cerrado» en su ficha, la respuesta de siempre no sale: va la frase del cierre y otra,
@@ -501,6 +512,15 @@ se anda cuenta; a igualdad, gana la estación. Entre los pueblos y las ciudades 
 app hay 930 viajes: un lunes a las 10:00, 540 salían ya y 287 más salen así, como el
 de Los Cristianos a Masca. Lo comprueba `tools/probar_dos_transbordos.js`, guagua a
 guagua, contra `datos/titsa-horarios.json`.
+
+**Lo que TITSA pide para subir** no viene en su GTFS: está en la página de cada línea, y va en
+`condicion` (`datos/titsa.js`, nota 164). «prioridad», la 355 y la 462: en unas salidas suben primero
+quienes enseñan la entrada del barranco de Masca; A→B lo dice si la suya es de esas, con la hora de la
+siguiente que no, y si TITSA cambia una hora y no está en las listas, avisa sin asegurarlo. «reserva»,
+la 673: no es el plan si hay otra forma de ir, y se dice debajo para quien ya la tenga. «unaVuelta», la
+342 y la 348: a qué hora vuelve la única del día. Lo comprueban `tools/verificar_red.js` (control 16) y
+`tools/probar_llegar.js`, y cada mes el vigía de TITSA lee las 186 páginas de línea y avisa si otra
+línea empieza a pedir algo o si cambian esas salidas.
 
 Día y noche sí son nodos distintos a propósito: las búho paran en los cruces de
 la autopista (`Cruce Arico`) y las diurnas en el casco (`Arico`), a kilómetros de

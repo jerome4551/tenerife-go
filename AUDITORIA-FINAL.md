@@ -16280,6 +16280,52 @@ evento de su calendario, y la imagen, en los once idiomas; `probar_faq.js`, 28 c
 `castellano_suelto.js` y `auditar_registro.js` leen también las respuestas del cierre. Veintinueve averías a propósito, las
 veintinueve en rojo.
 
+## «Cómo llegar»: ni a lo cerrado, ni a donde no llega el coche; y lo que TITSA pide para subir (nota 164, 26 de diciembre)
+
+Dos avisos de Jerome sobre la web publicada, el 26 por la mañana. Los dos eran verdad, y los dos eran más grandes.
+
+**«Cómo llegar en coche» a Punta de Teno, con la carretera cortada.** La ficha del Faro y la del kayak lo decían, y debajo seguía
+el botón, directo a Punta de Teno en Google Maps. No eran dos: las diez fichas en estado «cerrado» llevaban los dos botones de
+llegada. Ahora, mientras un lugar esté cerrado, su globo y su ficha llevan en ese sitio el aviso y la fuente donde mirar si ha
+reabierto. Y «cuando reabra, respetar las restricciones»: el Ayuntamiento de Buenavista prohíbe llegar en coche particular, a pie
+o en bicicleta todos los días de la semana, así que el enlace irá hasta Buenavista, con la frase que lo explica: la 369, o un taxi
+mientras TITSA la tenga fuera de servicio. Al buscar el mismo fallo en lo que está abierto salió otro: la ruta del barranco de
+Masca, donde a quien llega en coche no lo dejan entrar. Su web oficial manda aparcar en el cementerio de Santiago del Teide y
+subir a la 355, y ahí lleva ahora el enlace. Con la misma regla (`COCHE_HASTA`), cinco sitios más a los que el coche no llega, por
+lo que dice su propia ficha: los acantilados de Los Gigantes, el Faro de Anaga, Antequera, el Faro de La Rasca y el Paisaje Lunar.
+
+- **A→B** calcula el viaje en coche hasta donde se deja, lo marca con una «P» y lo dice con la misma frase; y a un destino
+  cerrado al que sí llega la carretera (Benijo) le pone debajo el aviso de su ficha y su fuente, también en la guagua.
+- En **los otros tres estilos**, la ficha es la misma; y el aviso del mar, que se pegaba a los botones, lleva ahora su separación.
+- **«Organice su día»** mandaba al Faro de Anaga y contaba quince minutos de visita, con 1 h 40 min a pie desde donde acaba la
+  carretera. En 1.008 itinerarios de prueba, 30 llevaban a uno de esos sitios (el Faro de La Rasca, el Paisaje Lunar, el Faro de
+  Anaga, Antequera); ahora, ninguno (`dpSeLlega`).
+- El **marcador** de la ruta del barranco de Masca estaba a mitad del barranco, a 1,6 km de la parada, y A→B le sumaba 28 minutos a
+  pie. Ahora está en el Centro de Visitantes, donde está el control de acceso, con la coordenada de Tenerife ON.
+
+**La prioridad de la 355.** En Los Cristianos → Masca, la 355 de las 10:50 deja subir primero a quien enseña la entrada del Camino
+del Barranco de Masca. No viene en el GTFS: está en una nota de la página de la línea. Se leyeron las 186 páginas de línea de
+titsa.com, y salió otra peor: de La Laguna a Cruz del Carmen, A→B daba la **673**, que solo lleva a quien reservó antes en Tenerife
+ON, sin decirlo. Va en `condicion` (`datos/titsa.js`): en la 355 y la 462, la tarjeta dice si esa salida es de las que tienen
+prioridad y a qué hora pasa la siguiente que no; la 673 no es el plan si hay otra forma de ir, y en sus paradas se dice que es solo
+con reserva; y la 342 y la 348, que suben al Teide una vez al día, dicen a qué hora vuelven.
+
+**Que no vuelva a pasar.** `tools/vigia_titsa.py` lee cada mes las 186 páginas de línea: avisa si otra línea empieza a pedir reserva o
+prioridad, y si cambian las salidas de la 355 o la 462. Su lectura del 26 de diciembre y las listas escritas a mano dicen lo mismo, una a una.
+
+**Lo que queda por saber.** El Cabildo anunció que desde el 15 de diciembre «los cuatro senderos que parten de Cruz del Carmen»
+necesitan transporte público y reserva en Tenerife ON. Ninguna de las noticias encontradas dice cuáles, y las páginas de Tenerife ON de dos de los
+que salen de ahí seguían con «Acceso libre sin reserva». Las cinco fichas que salen de Cruz del Carmen lo dicen así, con el teléfono
+del centro de visitantes.
+
+**Las fuentes, el 26 de diciembre.** Ayuntamiento de Buenavista del Norte, «Acceso a Punta de Teno». Camino del Barranco de Masca, «Cómo
+llegar». Tenerife ON, el Centro de Visitantes del camino. TITSA, las páginas de sus líneas. Diario de Avisos, la lanzadera de Anaga. OpenStreetMap, la calle de Palm-Mar y el camino al
+Faro de La Rasca.
+
+**Los controles.** Nuevo, `probar_llegar.js`: las 1.147 fichas, una a una; al reabrir; los cuatro estilos; A→B; «Organice su día»; y cada
+salida de la 355 y la 462 de los días del fichero. `verificar_red.js`, el control 16. `vigia_titsa.py --probar`, de 59 a 77.
+`probar_ab.js`, dos casos puestos al día.
+
 ## Tres fiestas en su día, y los tres modos: el tiempo, el mar, los avisos, las fiestas, la gasolina y el coche (25 de diciembre)
 
 **De dónde sale.** De la nota 157 de Jérôme, del 25 de diciembre de 2026: el tercer bloque de los tres modos, que va
@@ -25371,6 +25417,7 @@ Y cada bloque por separado, si hace falta:
 | `tools/probar_rutas.js` | Rutas usadas de verdad: guaguas en trayectos conocidos a hora fija, y en los diez idiomas el aviso al elegir origen, el botón tras calcular, sin parada, fuera de horario, ninguna línea, los minutos, los kilómetros del coche y lo que se comparte del itinerario |
 | `tools/probar_organiza.js` | «Organiza tu día» entero en los diez idiomas, con el azar fijo: los pasos contra sus tablas, cada tramo calculado otra vez por su cuenta, el título con las catorce tarjetas, Senderismo en Deporte, Norte y Sur sin paradas de la otra zona (y «Otro» tampoco), nunca dos paradas del mismo sitio (comprobado con código propio), el aviso cuando no hay más, el cambio de idioma con el itinerario abierto y ningún texto igual que en castellano; y desde el 30 de octubre, que cada itinerario quepa en las horas de su tarjeta, una comida como mucho y donde se come, nada cerrado, en guagua a pie lo que es un paseo, y «Otro» y compartir con las mismas reglas |
 | `tools/probar_estado.js` | el estado de los lugares (`estado`, `fuente`, `verificado`): cada uno válido y con su fuente; lo que no está «abierto», con su aviso en los diez idiomas y fuera de todo lo que propone lugares (el planificador y «Otro», el dado, «¿Dónde me baño hoy?», «Ruta del día» y el Asistente), con los de verdad y con un estado de prueba |
+| `tools/probar_llegar.js` | lo que hace falta saber antes de ir: ningún enlace a lo cerrado, el coche hasta donde se deja, y lo que TITSA pide para subir (prioridad, reserva, una sola vuelta) |
 | `tools/probar_instalar.js` | instalar la app desde el móvil, en los diez idiomas: el banner de margen a margen, sin desbordar ni tapar la barra de abajo, y escondido del todo al pulsarlo; los pasos de Safari (con «•••», iOS 26), los del navegador de otra app (Instagram, Facebook, una vista web sin marca, Instagram en Android) con «Copiar el enlace», y los de Chrome en el iPhone; el cambio de idioma con el banner a la vista; sin banner con la app instalada, después de «×» y en Chrome de Android; a 320 y 430 px |
 | `tools/probar_play.js` | lo que pide Google Play (LANZAMIENTO-PLAY.md, Fase 1), en un navegador y con un Supabase falso: la tienda que no se ve ni se abre, el botón de administrador solo para quien lo es, borrar la cuenta (botón, confirmación, fallos y borrado) en los diez idiomas y `borrar-cuenta.html` sin JavaScript |
 | `tools/generar_borrar_cuenta.py` | escribe `borrar-cuenta.html` desde `idiomas/borrar-cuenta/` y los botones de la app; con `--comprobar`, para si no está al día |
