@@ -268,6 +268,9 @@ control probar_modos_hoy.js node tools/probar_modos_hoy.js "$PUERTO"
 # nota 162 (26 de diciembre de 2026): el SOS de los tres modos. Las 25 guias, palabra por palabra las del panel de siempre; el 112 a un
 # toque en todas las paginas; la posicion, la voz, la señal y el ritmo, contra la cuenta hecha aparte
 control probar_modos_sos.js node tools/probar_modos_sos.js "$PUERTO"
+# nota 163 (26 de diciembre de 2026): un favorito quitado (sin conexion, o en otro movil) no vuelve, y los avisos se apagan desde
+# la app. La cuenta, contra un Supabase de mentira en la red
+control probar_favoritos_nube.js node tools/probar_favoritos_nube.js "$PUERTO"
 echo; echo "════════ lo que queda encima de cada panel del mapa, en un iPhone y en un Android ════════"
 # Desde el 20 de noviembre de 2026 (prueba de los dos moviles, bloque 3): la Leyenda, el 🏆, la ⓘ y los enlaces de
 # abajo se pintaban encima del panel de guaguas, y en el iPhone el panel subia por debajo de la barra de arriba, con

@@ -20,7 +20,17 @@
    nativa(), 1 de diciembre de 2026); en la web no se puede. El dibujo de la
    carretera lo calcula OSRM (router.project-osrm.org, el servidor de rutas que la app ya usa),
    al que se le mandan solo las paradas, nunca la posicion de nadie; se guarda en el dispositivo
-   (TRAZADO_CLAVE) y, sin conexion, salen lineas rectas.
+   (TRAZADO_CLAVE). Uno mas sencillo, con los km y el tiempo de cada ruta, va ya en RUTAS (del mismo
+   OSRM, el 26 de diciembre de 2026): sale desde el principio y sin conexion, donde antes salian
+   lineas rectas.
+
+   UNA RUTA A MEDIAS NO SE PIERDE (26 de diciembre de 2026, nota 163). Se perdia con un «atras» sin
+   querer o si el movil cerraba la pagina, y habia que empezar otra vez, con las paradas ya contadas
+   por contar. Ahora se guarda en el dispositivo que paradas se han contado (MARCHA_CLAVE; nunca la
+   posicion), y «Seguir la ruta» sigue donde iba. «Terminar» la borra; si no, a los tres dias.
+
+   LOS TRES MODOS (nota 163). modulos/modos-viaje.js enseña el «Pase» con sus propias paginas y con
+   este motor (TG_PASE.motor, al final): las rutas, la voz, el tesoro y lo que se guarda son de aqui.
 
    LA BUSQUEDA DEL TESORO (TESORO). Garachico, tres pistas a pie. Los sitios y los datos de cada
    pista estan comprobados uno a uno (ver TESORO, con la fuente de cada cosa): NO salen de las
@@ -50,7 +60,11 @@
   var MARGEN_TESORO = 60;      // m: con mas margen que esto en el GPS no se da nada por encontrado
   var LEJOS_TESORO = 3000;     // m del centro de Garachico: mas lejos, la busqueda se juega alli
   var TESORO_CLAVE = 'tenerife.pase.tesoro';
-  var TRAZADO_CLAVE = 'tenerife.pase.trazado.v1.';
+  /* v2 (nota 163): los de la v1 daban un rodeo. OSRM, por su cuenta, no deja dar la vuelta en una parada, y en la de
+     Anaga seguia 9 km de mas, hasta donde se puede girar, y volvia: 43 km donde son 34 (continue_straight=false) */
+  var TRAZADO_CLAVE = 'tenerife.pase.trazado.v2.';
+  var MARCHA_CLAVE = 'tenerife.pase.marcha';
+  var MARCHA_VALE = 3 * 864e5;   // ms: a los tres dias, una ruta a medias ya no es la de este paseo
   var OSRM = 'https://router.project-osrm.org/route/v1/driving/';
 
   /* SIN-TRADUCIR: PASE_LOCALE codigos de idioma para Intl (numeros), no textos */
@@ -111,6 +125,11 @@
     "paseVozIntroApp": {"es": "{r}. {n} paradas. Cada una se contará al llegar, también con la pantalla apagada.", "en": "{r}. {n} stops. Each one will be described as you arrive, even with the screen off.", "fr": "{r}. {n} arrêts. Chacun sera présenté à votre arrivée, même écran éteint.", "de": "{r}. {n} Stationen. Jede wird bei der Ankunft vorgestellt, auch bei ausgeschaltetem Bildschirm.", "it": "{r}. {n} tappe. Ognuna verrà raccontata all’arrivo, anche a schermo spento.", "nl": "{r}. {n} stops. Elke stop wordt bij aankomst voorgelezen, ook met het scherm uit.", "zh": "{r}。共 {n} 站，每到一站都会自动讲解，屏幕关闭时也一样。", "zht": "{r}。共 {n} 站，每到一站都會自動講解，螢幕關閉時也一樣。", "bg": "{r}. {n} спирки. Всяка ще бъде представена при пристигане, дори при изключен екран.", "pl": "{r}. Przystanków: {n}. Każdy zostanie opisany po dotarciu, także przy wyłączonym ekranie.", "ro": "{r}. Opriri: {n}. Fiecare va fi prezentată când ajungeți, chiar și cu ecranul stins."},
     "pasePantallaApp": {"es": "Puede apagar la pantalla para ahorrar batería: la ruta sigue y le cuenta cada parada al llegar. Mientras dura, arriba se ve el indicador de la ubicación; al acabar la ruta o al tocar «Terminar», la app deja de usarla.", "en": "You can turn the screen off to save battery: the route carries on and tells you about each stop as you arrive. While it runs, the location indicator shows at the top; when the route ends or you tap “Finish”, the app stops using your location.", "fr": "Vous pouvez éteindre l’écran pour économiser la batterie : l’itinéraire continue et vous présente chaque arrêt à votre arrivée. Pendant ce temps, l’indicateur de localisation s’affiche en haut ; à la fin de l’itinéraire ou si vous touchez « Terminer », l’app cesse de l’utiliser.", "de": "Sie können den Bildschirm ausschalten, um Akku zu sparen: Die Route läuft weiter und stellt Ihnen jeden Halt bei der Ankunft vor. Solange sie läuft, ist oben die Standortanzeige zu sehen; am Ende der Route oder wenn Sie auf „Beenden“ tippen, nutzt die App den Standort nicht mehr.", "it": "Può spegnere lo schermo per risparmiare batteria: l’itinerario continua e le racconta ogni tappa all’arrivo. Nel frattempo in alto si vede l’indicatore della posizione; alla fine dell’itinerario o se tocca «Termina», l’app smette di usarla.", "nl": "U kunt het scherm uitzetten om de batterij te sparen: de route loopt door en vertelt u bij aankomst over elke stop. Zolang de route loopt, ziet u bovenaan de locatie-indicator; aan het eind van de route of als u op ‘Beëindigen’ tikt, gebruikt de app uw locatie niet meer.", "zh": "您可以关闭屏幕以节省电量：路线会继续，每到一站都会为您讲解。路线进行期间，屏幕顶部会显示定位标志；路线结束或点按「结束」后，应用即停止使用定位。", "zht": "您可以關閉螢幕以節省電量：路線會繼續，每到一站都會為您講解。路線進行期間，螢幕頂端會顯示定位標誌；路線結束或點按「結束」後，應用程式即停止使用定位。", "bg": "Можете да изключите екрана, за да пестите батерията: маршрутът продължава и ви представя всяка спирка при пристигане. Докато трае, горе се вижда знакът за местоположение; в края на маршрута или когато докоснете „Край“, приложението спира да го използва.", "pl": "Ekran można wyłączyć, żeby oszczędzać baterię: trasa trwa dalej i po dotarciu do każdego przystanku opowiada o nim. W tym czasie u góry widać wskaźnik lokalizacji; po ostatnim przystanku albo po dotknięciu „Zakończ” aplikacja przestaje z niej korzystać.", "ro": "Puteți stinge ecranul ca să economisiți bateria: traseul continuă și vă prezintă fiecare oprire când ajungeți. Cât durează, sus se vede indicatorul de localizare; la sfârșitul traseului sau când atingeți „Încheiați”, aplicația nu o mai folosește."},
     "paseVozNotaApp": {"es": "Cada parada se lee en voz alta al llegar, con la voz del móvil, también con la pantalla apagada o con otra app delante. Hace falta la ubicación.", "en": "Each stop is read aloud as you arrive, using the phone’s voice, even with the screen off or another app in the foreground. It needs your location.", "fr": "Chaque arrêt est lu à voix haute à votre arrivée, avec la voix du téléphone, même écran éteint ou avec une autre app au premier plan. Il faut la localisation.", "de": "Jeder Halt wird bei der Ankunft mit der Stimme des Handys vorgelesen, auch bei ausgeschaltetem Bildschirm oder mit einer anderen App im Vordergrund. Dafür braucht es den Standort.", "it": "Ogni tappa viene letta ad alta voce all’arrivo, con la voce del telefono, anche a schermo spento o con un’altra app in primo piano. Serve la posizione.", "nl": "Elke stop wordt bij aankomst voorgelezen met de stem van de telefoon, ook met het scherm uit of met een andere app op de voorgrond. Daarvoor is uw locatie nodig.", "zh": "每到一站，手机会用语音朗读介绍，屏幕关闭或切换到其他应用时也一样。需要开启定位。", "zht": "每到一站，手機會用語音朗讀介紹，螢幕關閉或切換到其他應用程式時也一樣。需要開啟定位。", "bg": "Всяка спирка се прочита на глас при пристигане, с гласа на телефона, дори при изключен екран или с друго приложение на преден план. Нужно е местоположението.", "pl": "Każdy przystanek jest odczytywany na głos po dotarciu, głosem telefonu, także przy wyłączonym ekranie albo z inną aplikacją na wierzchu. Potrzebna jest lokalizacja.", "ro": "Fiecare oprire este citită cu voce tare când ajungeți, cu vocea telefonului, chiar și cu ecranul stins sau cu altă aplicație în prim-plan. Este nevoie de localizare."},
+    "paseMedias": {"es": "Tiene una ruta a medias", "en": "You have an unfinished route", "fr": "Vous avez un itinéraire en cours", "de": "Sie haben eine angefangene Route", "it": "Ha un itinerario a metà", "nl": "U hebt een onvoltooide route", "zh": "您有一条未完成的路线", "zht": "您有一條未完成的路線", "bg": "Имате недовършен маршрут", "pl": "Niedokończona trasa", "ro": "Aveți un traseu neterminat"},
+    "paseMediasTxt": {"es": "«{r}»: van {i} de {n} paradas. Se guarda en este móvil, tres días como mucho.", "en": "“{r}”: {i} of {n} stops so far. It’s kept on this phone, for three days at most.", "fr": "« {r} » : {i} arrêts sur {n}. C’est conservé sur ce téléphone, trois jours au plus.", "de": "„{r}“: {i} von {n} Halten. Das bleibt auf diesem Handy gespeichert, höchstens drei Tage.", "it": "«{r}»: {i} tappe su {n}. Resta salvato su questo telefono, al massimo tre giorni.", "nl": "‘{r}’: {i} van {n} stops. Dit blijft op deze telefoon bewaard, hooguit drie dagen.", "zh": "「{r}」：已完成 {i}/{n} 站。仅保存在这部手机上，最多三天。", "zht": "「{r}」：已完成 {i}/{n} 站。僅儲存在這支手機上，最多三天。", "bg": "„{r}“: {i} от {n} спирки. Съхранява се на този телефон най-много три дни.", "pl": "„{r}”: {i} z {n} przystanków. Zapis zostaje na tym telefonie, najwyżej trzy dni.", "ro": "„{r}”: {i} din {n} opriri. Se păstrează pe acest telefon, cel mult trei zile."},
+    "paseSeguir": {"es": "Seguir la ruta", "en": "Continue the route", "fr": "Reprendre l’itinéraire", "de": "Route fortsetzen", "it": "Riprendi l’itinerario", "nl": "Route hervatten", "zh": "继续路线", "zht": "繼續路線", "bg": "Продължи маршрута", "pl": "Wznów trasę", "ro": "Reluați traseul"},
+    "paseVozSeguir": {"es": "Seguimos con la ruta: {r}.", "en": "Continuing the route: {r}.", "fr": "On reprend l’itinéraire : {r}.", "de": "Weiter geht es mit der Route: {r}.", "it": "Riprendiamo l’itinerario: {r}.", "nl": "We gaan verder met de route: {r}.", "zh": "继续路线：{r}。", "zht": "繼續路線：{r}。", "bg": "Продължаваме маршрута: {r}.", "pl": "Wznawiamy trasę: {r}.", "ro": "Reluăm traseul: {r}."},
+    "paseComoRutas6": {"es": "Si la deja a medias, o el móvil cierra la página, al volver toque «Seguir la ruta»: sigue donde iba. «Terminar» la borra.", "en": "If you leave it halfway, or the phone closes the page, tap “Continue the route” when you come back: it picks up where you left off. “Finish” clears it.", "fr": "Si vous l’interrompez, ou si le téléphone ferme la page, touchez « Reprendre l’itinéraire » à votre retour : il reprend là où vous en étiez. « Terminer » l’efface.", "de": "Wenn Sie unterbrechen oder das Handy die Seite schließt, tippen Sie danach auf „Route fortsetzen“: Es geht dort weiter, wo Sie waren. „Beenden“ löscht sie.", "it": "Se lo lascia a metà, o se il telefono chiude la pagina, al ritorno tocchi «Riprendi l’itinerario»: riparte da dov’era. «Termina» lo cancella.", "nl": "Stopt u halverwege, of sluit de telefoon de pagina, tik dan bij terugkomst op ‘Route hervatten’: u gaat verder waar u was. ‘Beëindigen’ wist de route.", "zh": "如果中途离开，或手机关闭了页面，回来后点「继续路线」，即可从中断处继续。点「结束」则会清除。", "zht": "如果中途離開，或手機關閉了頁面，回來後點「繼續路線」，即可從中斷處繼續。點「結束」則會清除。", "bg": "Ако го прекъснете или телефонът затвори страницата, след това докоснете „Продължи маршрута“: продължава оттам, докъдето сте стигнали. „Край“ го изтрива.", "pl": "Jeśli trasa zostanie przerwana albo telefon zamknie stronę, po powrocie należy dotknąć „Wznów trasę”: rusza od miejsca przerwania. „Zakończ” ją usuwa.", "ro": "Dacă îl lăsați la jumătate sau telefonul închide pagina, la întoarcere atingeți „Reluați traseul”: continuă de unde ați rămas. „Încheiați” îl șterge."},
     "paseIrTesoro": {"es": "Ya está en Garachico: hay una búsqueda del tesoro a pie.", "en": "You’re in Garachico: there’s a treasure hunt on foot.", "fr": "Vous êtes à Garachico : une chasse au trésor à pied vous attend.", "de": "Sie sind in Garachico: Hier gibt es eine Schatzsuche zu Fuß.", "it": "È a Garachico: c’è una caccia al tesoro a piedi.", "nl": "U bent in Garachico: er is een schattenjacht te voet.", "zh": "您已到加拉奇科：这里有一场步行寻宝游戏。", "zht": "您已到加拉奇科：這裡有一場步行尋寶遊戲。", "bg": "Вече сте в Гарачико: тук има търсене на съкровище пеша.", "pl": "To już Garachico: czeka tu piesze poszukiwanie skarbu.", "ro": "Sunteți deja în Garachico: aici vă așteaptă o vânătoare de comori pe jos."},
     "paseVozSiguienteSin": {"es": "Próxima parada: {p}.", "en": "Next stop: {p}.", "fr": "Prochain arrêt : {p}.", "de": "Nächster Halt: {p}.", "it": "Prossima tappa: {p}.", "nl": "Volgende stop: {p}.", "zh": "下一站：{p}。", "zht": "下一站：{p}。", "bg": "Следваща спирка: {p}.", "pl": "Następny przystanek: {p}.", "ro": "Următoarea oprire: {p}."},
     "paseLlegarGarachico": {"es": "Cómo llegar a Garachico", "en": "Directions to Garachico", "fr": "Itinéraire jusqu’à Garachico", "de": "Weg nach Garachico", "it": "Come arrivare a Garachico", "nl": "Route naar Garachico", "zh": "前往加拉奇科的路线", "zht": "前往加拉奇科的路線", "bg": "Как да стигнете до Гарачико", "pl": "Dojazd do Garachico", "ro": "Cum ajungeți la Garachico"},
@@ -176,16 +195,27 @@
      el 1 de diciembre de 2026: siguen los pueblos de las rutas de Turismo de Tenerife que les dan nombre
      («The wine route», «The sea meets the mountains in the south», «Tradition meets trend on the
      coast», «Whale haven»), cada ficha revisada dato a dato, y OSRM pone cada parada a menos de 65 m de
-     la carretera. Las cuatro primeras van delante y en el mismo orden: las pruebas cuentan con ello */
+     la carretera. Las cuatro primeras van delante y en el mismo orden: las pruebas cuentan con ello.
+     m, s, t y c: los metros, los segundos (con la regla de pedirTrazado), los metros de cada tramo y el camino, de OSRM el
+     26 de diciembre de 2026 (tools/pase_medidas.py los vuelve a sacar): salen desde el principio y sin conexion. El camino
+     (c) es la polilinea simplificada, con cinco decimales; el de detalle se pide al abrir la ruta (pedirTrazado) */
   var RUTAS = [
-    { id: 'teide', paradas: ['ciudad-orotava', 'teide-teleforico', 'roques-garcia', 'llano-ucanca', 'mir-narices-teide', 'ciudad-vilaflor'] },
-    { id: 'anaga', paradas: ['ciudad-laguna', 'mir-la-jardina', 'mirador-punta-homem', 'mirador-pico-ingles', 'mir-bailadero', 'nucleo-taganana', 'roque-bodegas'] },
-    { id: 'teno', paradas: ['ciudad-santiago-teide', 'mir-cherfe', 'masca', 'mir-cruz-hilda', 'mir-baracan', 'mir-ermita-palmar', 'ciudad-buenavista', 'ciudad-garachico'] },
-    { id: 'norte', paradas: ['ciudad-tacoronte', 'mir-la-garanona', 'mirador-humboldt', 'ciudad-orotava', 'ciudad-puerto-cruz', 'mir-rambla-castro', 'ciudad-san-juan-rambla', 'icod'] },
-    { id: 'vino', paradas: ['ciudad-tegueste', 'casa-carta-valle-guerra', 'ciudad-tacoronte', 'casa-del-vino-sauzal', 'ciudad-matanza', 'ciudad-victoria', 'ciudad-santa-ursula'] },
-    { id: 'sur', paradas: ['el-medano', 'ciudad-granadilla', 'ciudad-vilaflor', 'ciudad-san-miguel', 'ciudad-arona', 'ciudad-adeje'] },
-    { id: 'este', paradas: ['teresitas', 'ciudad-santa-cruz', 'candelaria', 'ciudad-arafo', 'piramides-guimar', 'ciudad-fasnia', 'ciudad-arico'] },
-    { id: 'oeste', paradas: ['ciudad-santiago-teide', 'mir-archipenque', 'nucleo-los-gigantes', 'arena', 'alcala', 'san-juan'] }
+    { id: 'teide', paradas: ['ciudad-orotava', 'teide-teleforico', 'roques-garcia', 'llano-ucanca', 'mir-narices-teide', 'ciudad-vilaflor'], m: 67450, s: 6017, t: [35352, 3665, 2295, 7789, 18348],
+      c: 'qehlDhazcBMm^rP~P~AqeAtfAb|@LiLngAsMwD}~@x_@cs@iDn_@djAzvCxFrEkCk}AbeA|hBp|@pWn`@pf@bBhhAvm@l`DlQcw@tDfVd]ef@zYvWfIcTfsAVjj@dhAbRi@~GrVtZc@f_AtoAwFxRrMhIdIrvA_LxQvd@t|@`|@p`@n{BuIrCvKgB}Kxi@sOh\\|TjEva@rAzfCs_@tpAtJvu@wvCzyBjuCmwB~p@hNfOcLgMu[|Vy\\xQbTrTgMmAm]h\\fFrBo]lSkHsF_Xrg@dLpWyJxPcg@rHdCqKwJ~Y}Wob@eEfOqc@|x@qZiOrLzZ{IcPzPvQvGb]uL' },
+    { id: 'anaga', paradas: ['ciudad-laguna', 'mir-la-jardina', 'mirador-punta-homem', 'mirador-pico-ingles', 'mir-bailadero', 'nucleo-taganana', 'roque-bodegas'], m: 33880, s: 3485, t: [8414, 2496, 1954, 11510, 7038, 2467],
+      c: 'a`{lDhtqbBpXkKcGL}EyM}P|AkOuLuLc@gJ}HqQrAsSaR_F|AiOpa@kEWs]a\\}JaDoGoT_Xkb@gKaFeFkIkM_E}HwJaDiXvFpF}EmQ`NlPmHmLgDcXmQ`AJxNgCdKt@sKwIsPNcJzD\\qM}EqMah@m@uRnD_L`DaBnB{OcB^KzNaD`BoD~Kh@bQ_Hh@aBmGoH`EkDmAs@sDhFmFu@_NbPq@|GyLm@wNxFQWaIzHeEH_FsG_P`Aqj@aJc[`@sHmEsHj@mTkCaPqFqL_K_@{FmGcFcOlIqBS}SzGaQ[gOwAhLiGtIqHySqRmLmEiJwE{Z~JyRoK|Cl@wJgJ_AnIf@eEDuD{Eg@uCdCoENdIhMkB~@`FrPcCdE{FiFzDiIeDCaFwO{@}QrNoBkCk^hHiJiCdKpLvDdBfBiDnGbFkFwAaChHkPjGiFnGrOqBsCzEr@hCcCl@_@`JkNpFt@zDsA`ArAaAu@{DlFcAoPo@hFo@wOqJoLn@{DoBwHqTRaX}CaH' },
+    { id: 'teno', paradas: ['ciudad-santiago-teide', 'mir-cherfe', 'masca', 'mir-cruz-hilda', 'mir-baracan', 'mir-ermita-palmar', 'ciudad-buenavista', 'ciudad-garachico'], m: 37980, s: 3906, t: [1465, 3840, 2148, 2760, 8578, 9236, 9952],
+      c: 'yxukDrhseBtA`JyBpB|BrAyKdLqBjJxFaGElBqHdNoGdFdInA}CjEpExEcPyEy@lEaHzE@pDcD`@lE`@sFbBrG`@{DdAUhGbBlE\\qFfAvHiFfGv@`F|@uGr@lKcJzRmJhByDoDaBnGqGvBrAbFaEhBy@|OtNDqMxE}LkFqDAeRrXnCrOsFo@aPnQeDTOnDeE}@mChGaFyCkDzAsCuFoEzDgGsAzMoUpHoDg@uEpE_@dEyLUyVcDb@mBqLcDnA_D`N_CnAgEeBc@iIuHeBsBvJ`A`KsDrBgJqFsBiHaEDsEcEF|JcE~M~BdNqCvEwVWiJgFeFDhCpYiDl@lCxDoD`@jEvGcJbAlJvHvG_CnBhDpEyAfIzAkIN_VtK~UuKjIOgI{AqExAoBiDwG~BmJwHbJcAkEwGnDa@mCyDhDm@mCiYhFMmWsXeF@PuG_IaF_HfFuAsDM~IaEsHoH`ByAqFs@nHeKmEg@nIgNmKrBvNoKaKi@~KeCsGZwKoHvVPlJkDmGaJm@et@dXIbBjI{DxBkYxMac@g@io@xHi[n@om@pDaOZqWcEkXmM_LkJid@yCui@v@cNmKem@wA}UfBsGeEep@vCwPxGlAbAiMsEM}D_KwJuDiDiM' },
+    { id: 'norte', paradas: ['ciudad-tacoronte', 'mir-la-garanona', 'mirador-humboldt', 'ciudad-orotava', 'ciudad-puerto-cruz', 'mir-rambla-castro', 'ciudad-san-juan-rambla', 'icod'], m: 48669, s: 5016, t: [2858, 13022, 2896, 7176, 6854, 5961, 9901],
+      c: 'ksylD`rdcBsRtGvDzFc@fkA~QlRkKtVhLg@a@kOz_@`V_DyIfw@jEzeAzhCx{AznAbo@pwAh[za@lRd{@j]z_@`SiAj\\n\\tZgGpb@jBda@jW]hTzI~]bW~Ia@`EqMiG_@yJ}FZgIi_@ci@}A|CtHkZ`dByGvQgd@va@tJ|TgI~c@nJhMkKyHmHdC|]zBpObJdBxNpW~]pGjp@pLSbVnTjIk@bRlZiAfg@cKbX|LjTqVfVxMfZfJdr@aF|Qk@tq@jH|r@aOte@vFzc@mGj]hCdg@oKtv@p]xQzLtq@eCb`@xt@jZy@bo@bNjjB{H`SvKv\\~]`[@xZnGjR`JiPfEtHpMeD' },
+    { id: 'vino', paradas: ['ciudad-tegueste', 'casa-carta-valle-guerra', 'ciudad-tacoronte', 'casa-del-vino-sauzal', 'ciudad-matanza', 'ciudad-victoria', 'ciudad-santa-ursula'], m: 27934, s: 2873, t: [8364, 5181, 4141, 4061, 2651, 3536],
+      c: 'izamDd_vbBjFxBmNrjAeGrIsK?eJvZsD{@zCvQoXsAeFxIhEjm@xm@fh@|H`\\zP~OnB`VlLrGjOn\\rGy\\jB|Obb@tfAly@bc@~Tf@jTbLbb@y@rC~I`f@xDqDxCsRtGkCyQdQs@x_@d]zTbk@mBzm@`Rp[~DeEnPbDfj@x{AvAgHzi@br@|Y~JjbA|a@bTdz@MwLrKiCmH|IjTx]xQlKnL_FqBt\\pJrXsJdMb@rO' },
+    { id: 'sur', paradas: ['el-medano', 'ciudad-granadilla', 'ciudad-vilaflor', 'ciudad-san-miguel', 'ciudad-arona', 'ciudad-adeje'], m: 64143, s: 6321, t: [10943, 13954, 12034, 11060, 16152],
+      c: '{kdjDdf}cBsNcA}]bTaOpVsZmBsr@zXyOba@egAd_@ySv^MpLw`@jBgJfLec@tFXta@gs@pOys@yFcG}Fue@|DjIkBnVhSqKdPpCda@wf@vCqh@rfAwNa@hHfQyGnIvFvIcItE_@pQ`JtI|@tUgNuMaUtDnK|GcApIoGzEaByIgRf^SaYs\\lh@lAtDkXhFp@lHjFQ}Fv\\iT`CzDrGcY`OaPgC`PfCnNoKzY`CfUiI|b@bK|b@oDlc@i]v]{CuMa[|VkCuCwKdVyVz@dJlNaC`HnItF_MiE{JzO~Do@hIlIGwA}d@|Y]i@oMbKpE{AaM|_@n^tE`T~IeQ_JdQvJ`QgDbRpZjZgB`PzPrG~Ajh@nc@`JxQwLtMbBkb@rUcCpLyJzB{LzRcNhAhCdu@bSl\\bAhNyN~DcHjNz@t_@_Gx\\e[bKoRcBg@qF`Dn@|BtIvFi@n[pZjGdYvTaHLdUvG{ItKzC~NkZCyNnVoHNhJfi@ht@sAzTzK|Z`BnbAzKbHxQ{DqJxv@iPpY}b@rWqlAgBkoBhQs{Avi@mOwQlDsI' },
+    { id: 'este', paradas: ['teresitas', 'ciudad-santa-cruz', 'candelaria', 'ciudad-arafo', 'piramides-guimar', 'ciudad-fasnia', 'ciudad-arico'], m: 77929, s: 7126, t: [9612, 21129, 8281, 3011, 17409, 18486],
+      c: 'ak_mDjbxaBoEyOnMta@xs@pk@x@`v@rsArmE|`Axz@dw@lHgM[`SeF~_@`Qzd@bcCl_CvsAhYpmBl|@d^~dAtfAd[~r@kBjs@t\\xg@pfAjh@l^nvAjvCnbApd@DpDkPfUxMaIbFvIft@je@cClXda@w@nXh_@bYoP|BqUnw@vOjt@}QdHpA~S|`Bkn@d]rBiDtObMmMp{@lCbO|Wxp@rIjZc`AqCu[h]qFDrUzq@rGbeAjkAfH``@zN{Jnc@hs@zj@dF|Wvk@fUyLpw@vXxj@xKzKp]zLaHRbO~WgBtXjZleANXdVxn@pW_Ofr@hWbKxMfh@tMyE~Op[jQkKpP~V`@sMjQwArHdPwMnTtb@|L`KnW`SmHwKno@xJ|Rf]cE' },
+    { id: 'oeste', paradas: ['ciudad-santiago-teide', 'mir-archipenque', 'nucleo-los-gigantes', 'arena', 'alcala', 'san-juan'], m: 23841, s: 2517, t: [12980, 1509, 2597, 3953, 2802],
+      c: 'yxukDrhseBjv@aKjNsSdNxDjTqGsKn[nYuHgGdd@xWa]vHaAsDpj@fWwTdCtJ`L_BtG`MpS}@vBfGxDqHOhVpHrHrCqFbKrEdC_KpHbOfCsFrIpInJ_CpFdK`PaOrMtTdLkKrAjU`OhYkBnMbIa@kc@vIbIxEaPzC~HfEfMuP`MjAw@pNbJrEfr@aLhMc@h]}^nf@c@ng@aYzd@}DtToRcBpI|AmIzt@mf@fz@{\\xBrH' }
   ];
   /* La busqueda del tesoro de Garachico. Cada sitio, con su posicion y de donde sale (consultado el
      21 de noviembre de 2026); las pistas y lo que se cuenta al encontrarlo (paseTesoroPista_* y
@@ -287,6 +317,60 @@
     }
     return P;
   }
+  /* los km y el tiempo de una ruta: los de su dibujo, si ya esta; si no, los que van con ella */
+  function medidas(r, P, tr) {
+    if (tr) return tr;
+    return r.t && r.t.length === P.length - 1 && P.length === r.paradas.length ? { m: r.m, s: r.s, tramos: r.t } : null;
+  }
+  /* el camino por carretera: el de detalle, si ya se pidio (leerTrazado); si no, el que va con la ruta. Antes, sin conexion
+     salian lineas rectas de parada a parada */
+  function trazadoDe(r, P) { return leerTrazado(r, P) || (r.c && P.length === r.paradas.length ? { v: 1, c: r.puntos || (r.puntos = descifrar(r.c)), m: r.m, s: r.s, tramos: r.t, puesto: true } : null); }
+  /* LO QUE FALTA HASTA LA PROXIMA PARADA (nota 163). Salia en linea recta («a 18 km») justo despues de que la voz dijera los
+     km de la carretera («a 35 km»). Ahora se mide por el camino de la ruta: donde se esta en el (entre la ultima parada
+     contada y la proxima, para no confundir la ida con la vuelta en las carreteras que se hacen dos veces) y cuanto queda. A mas
+     de 600 m del camino no se sabe por donde se viene, y sale la distancia en linea recta. {d, recta} */
+  function loQueFalta(M) {
+    var p = M.pos && M.i >= 0 ? M.P[M.i] : null, tr = M.tr;
+    if (!p) return null;
+    var recto = { d: distGC(M.pos, p), recta: true };
+    if (!tr || !tr.c || tr.c.length < 2 || !tr.tramos || M.pos.acc > 1000) return recto;
+    var C = tr.c, R = tr.regla || (tr.regla = regla(C, M.P)), ky = 111195, kx = ky * Math.cos(28.3 * Math.PI / 180), a = 0, b = R.s[C.length - 1];
+    if (M.ult >= 0) { a = Math.min(R.k[M.ult], R.k[M.i]); b = Math.max(R.k[M.ult], R.k[M.i]); }
+    var x = M.pos.lng * kx, y = M.pos.lat * ky, mejor = Infinity, en = 0;
+    for (var i = 1; i < C.length; i++) {
+      if (R.s[i] < a - 1 || R.s[i - 1] > b + 1) continue;
+      var ax = C[i - 1][1] * kx, ay = C[i - 1][0] * ky, dx = C[i][1] * kx - ax, dy = C[i][0] * ky - ay, L = dx * dx + dy * dy;
+      var f = L ? Math.max(0, Math.min(1, ((x - ax) * dx + (y - ay) * dy) / L)) : 0, d = Math.hypot(x - ax - f * dx, y - ay - f * dy);
+      if (d < mejor) { mejor = d; en = R.s[i - 1] + f * (R.s[i] - R.s[i - 1]); }
+    }
+    if (mejor > 600) return recto;
+    /* el camino simplificado corta las curvas: cada tramo se corrige con lo que mide de verdad (tr.tramos) */
+    var deVerdad = function (q) { var m = 0, j, l; for (j = 1; j < R.k.length; j++) { l = R.k[j] - R.k[j - 1]; if (q <= R.k[j] || j === R.k.length - 1) return m + (l > 0 ? (q - R.k[j - 1]) / l : 0) * tr.tramos[j - 1]; m += tr.tramos[j - 1]; } return m; };
+    return { d: Math.max(recto.d, Math.abs(deVerdad(R.k[M.i]) - deVerdad(en))), recta: false };
+  }
+  /* los metros desde el principio hasta cada punto del camino, y hasta cada parada (en su orden: cada una, despues de la de antes) */
+  function regla(C, P) {
+    var ky = 111195, kx = ky * Math.cos(28.3 * Math.PI / 180), s = [0], i;
+    for (i = 1; i < C.length; i++) s.push(s[i - 1] + Math.hypot((C[i][1] - C[i - 1][1]) * kx, (C[i][0] - C[i - 1][0]) * ky));
+    var desde = 0, k = P.map(function (p, n) {
+      if (n === P.length - 1) return s[s.length - 1];
+      var mejor = Infinity, q = desde;
+      for (var j = desde; j < C.length; j++) {
+        var d = Math.hypot((p.lng - C[j][1]) * kx, (p.lat - C[j][0]) * ky);
+        /* la primera vez que pasa cerca, y no la mas cercana de todas: si vuelve por el mismo sitio, la buena es la de la ida */
+        if (d < mejor - 1) { mejor = d; q = j; } else if (mejor < 300 && s[j] - s[q] > 1500) break;
+      }
+      desde = q; return s[q];
+    });
+    return { s: s, k: k };
+  }
+  /* una polilinea codificada (el formato de Google, el que da OSRM) en [[lat, lng], …] */
+  function descifrar(s) {
+    var o = [], i = 0, a = 0, b = 0;
+    function n() { var r = 0, k = 0, c; do { c = s.charCodeAt(i++) - 63; r |= (c & 31) << k; k += 5; } while (c >= 32); return r & 1 ? ~(r >> 1) : r >> 1; }
+    while (i < s.length) { a += n(); b += n(); o.push([a / 1e5, b / 1e5]); }
+    return o;
+  }
   /* para leer en voz alta: sin emojis ni simbolos */
   function limpiar(s) {
     return String(s || '').replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{2B00}-\u{2BFF}\u{FE0F}\u{200D}\u{20E3}]/gu, '').replace(/\s+/g, ' ').trim();
@@ -310,7 +394,23 @@
   }
 
   /* ── LA VOZ (TG_VOZ, voces del propio movil) ────────────────────── */
-  var VOZ = { ses: 0, activo: false, alAcabar: null, vigia: null };
+  var VOZ = { ses: 0, activo: false, alAcabar: null, vigia: null, cola: null, k: 0, pausa: null };
+  /* OTRA pantalla: la de los tres modos (modulos/modos-viaje.js). Se le dice que ha cambiado algo ('marcha', 'voz' o
+     'tesoro') y ella lo pinta; el panel de aqui solo pinta si esta abierto */
+  var OTRA = null;
+  function avisar(q) { if (OTRA) { try { OTRA(q); } catch (e) {} } }
+  /* la explicacion, en frases: parada en medio, sigue por la frase en que iba, y se sabe cuanto lleva. Un punto solo acaba
+     frase si detras hay un espacio y una mayuscula (o un signo que abre), y no si va tras una o dos cifras: ni «3.718 m» ni
+     «16. Jahrhundert» se parten */
+  function frases(partes) {
+    var o = [];
+    partes.forEach(function (p, n) {
+      var a = String(p.txt).replace(/(\d*)([.!?…]["”»’)]*)\s+(?=[\p{Lu}¿¡«“„"(])|([。！？]["”」』）]*)/gu, function (m, d, f, z) { return z ? z + '\n' : d && d.length < 3 && f.charAt(0) === '.' ? m : d + f + '\n'; }).split('\n'), x = '';
+      a.forEach(function (f, i) { x += (x && f ? ' ' : '') + f.trim(); if (x.length < 18 && i < a.length - 1 && !/[。！？]$/.test(x)) return; if (x) o.push({ txt: x, lg: p.lg, de: n }); x = ''; });
+      if (x) o.push({ txt: x, lg: p.lg, de: n });
+    });
+    return o;
+  }
   function hayVozPara(lg) {
     var V = window.TG_VOZ;
     if (!V || !window.speechSynthesis || typeof SpeechSynthesisUtterance === 'undefined') return false;
@@ -318,20 +418,23 @@
   }
   /* partes: [{txt, lg}], una detras de otra, cada una con la voz de su idioma; la que no tiene voz
      se salta. Un vigia por si el motor no avisa del final (algunos Android), como cielo.js */
-  function decir(partes, alAcabar) {
+  function decir(partes, alAcabar, desde) {
     callar();
     var V = window.TG_VOZ, synth = window.speechSynthesis;
     var cola = (partes || []).filter(function (p) { return p && p.txt && hayVozPara(p.lg); });
+    if (OTRA && desde === undefined) cola = frases(cola);
     if (!V || !synth || !cola.length) { if (alAcabar) alAcabar(false); return false; }
     var ses = ++VOZ.ses;
-    VOZ.activo = true; VOZ.alAcabar = alAcabar || null;
+    VOZ.activo = true; VOZ.alAcabar = alAcabar || null; VOZ.cola = cola; VOZ.pausa = null;
     function una(i) {
       if (ses !== VOZ.ses) return;
       if (i >= cola.length) {
-        VOZ.activo = false; clearTimeout(VOZ.vigia);
+        VOZ.activo = false; clearTimeout(VOZ.vigia); VOZ.cola = null;
         var f = VOZ.alAcabar; VOZ.alAcabar = null; if (f) f(true);
+        avisar('voz');
         return;
       }
+      VOZ.k = i; avisar('voz');
       var p = cola[i], u = new SpeechSynthesisUtterance(p.txt), hecho = false;
       try { u.lang = V.locale(p.lg); var v = V.vozLocal(p.lg); if (v) u.voice = v; } catch (e) {}
       u.rate = 0.95;
@@ -341,14 +444,23 @@
       VOZ.vigia = setTimeout(sig, 4000 + p.txt.length * 110);
       try { synth.speak(u); } catch (e) { sig(); }
     }
-    una(0);
+    una(desde || 0);
     return true;
   }
+  /* parar en medio y seguir por la misma frase (la voz del movil no deja seguir a mitad de una) */
+  function pausarVoz() {
+    if (!VOZ.activo || !VOZ.cola) return false;
+    var q = { cola: VOZ.cola, k: VOZ.k, fin: VOZ.alAcabar }; VOZ.alAcabar = null;
+    callar(); VOZ.pausa = q; avisar('voz'); return true;
+  }
+  function seguirVoz() { var q = VOZ.pausa; if (!q) return false; VOZ.pausa = null; return decir(q.cola, q.fin, q.k); }
   function callar() {
-    VOZ.ses++; VOZ.activo = false; clearTimeout(VOZ.vigia);
+    var hablaba = VOZ.activo || !!VOZ.pausa;
+    VOZ.ses++; VOZ.activo = false; clearTimeout(VOZ.vigia); VOZ.cola = null; VOZ.pausa = null;
     var f = VOZ.alAcabar; VOZ.alAcabar = null;
     try { if (window.TG_VOZ && window.TG_VOZ.parar) window.TG_VOZ.parar(); else if (window.speechSynthesis) window.speechSynthesis.cancel(); } catch (e) {}
     if (f) { try { f(false); } catch (e) {} }
+    if (hablaba) avisar('voz');
   }
 
   /* ── LO QUE SE GUARDA EN EL DISPOSITIVO ─────────────────────────── */
@@ -363,6 +475,29 @@
   }
   function guardarTesoro(hechas) { try { localStorage.setItem(TESORO_CLAVE, JSON.stringify({ v: 1, id: TESORO.id, hechas: hechas })); } catch (e) {} }
   function borrarTesoro() { try { localStorage.removeItem(TESORO_CLAVE); } catch (e) {} }
+  /* la ruta a medias: {v:1, id, p: sus paradas, est, i, dir, seguro, ult, voz, nat, viva, f}. Solo cuando ya se ha contado o
+     saltado alguna; se pone a cada paso, y «f» (cuando se vio en marcha por ultima vez), cada minuto. viva: se
+     estaba haciendo (si la pagina se cierra sola, se queda en true). Nunca la posicion */
+  function guardarMarcha(viva) {
+    var M = S.marcha;
+    if (!M || M.dejada) return;
+    if (M.fin) { olvidarMarcha(); return; }
+    if (!M.est.some(function (x) { return x; })) return;
+    M.f = Date.now();
+    try { localStorage.setItem(MARCHA_CLAVE, JSON.stringify({ v: 1, id: M.r.id, p: M.r.paradas.join(','), est: M.est.map(function (x) { return x || ''; }), i: M.i, dir: M.dir, seguro: M.seguro, ult: M.ult, voz: M.voz !== false, nat: M.nat || null, viva: viva !== false, f: M.f })); } catch (e) {}
+  }
+  function olvidarMarcha() { try { localStorage.removeItem(MARCHA_CLAVE); } catch (e) {} }
+  function leerMarcha() {
+    try {
+      var o = JSON.parse(localStorage.getItem(MARCHA_CLAVE) || 'null'), r = o && o.v === 1 ? rutaPorId(o.id) : null, P = r ? paradasDe(r) : [], n = P.length;
+      var indice = function (x) { return Number.isInteger(x) && x >= -1 && x < n; };
+      var bien = r && o.p === r.paradas.join(',') && Array.isArray(o.est) && o.est.length === n && o.est.every(function (x) { return x === '' || x === 'hecha' || x === 'saltada'; }) &&
+        o.est.indexOf('') >= 0 && o.est.some(function (x) { return x; }) && indice(o.i) && indice(o.ult) && [-1, 0, 1].indexOf(o.dir) >= 0 && o.f > 0 && Date.now() - o.f < MARCHA_VALE && o.f - Date.now() < 864e5;
+      if (!bien) { if (o) olvidarMarcha(); return null; }
+      var nat = Array.isArray(o.nat) && o.nat.length > 1 && o.nat.every(function (x, k, a) { return indice(x) && x >= 0 && (!k || x > a[k - 1]); }) ? o.nat : null;
+      return { r: r, P: P, est: o.est.map(function (x) { return x || null; }), i: o.i, dir: o.dir, seguro: !!o.seguro, ult: o.ult, voz: o.voz !== false, nat: nat, viva: o.viva === true, f: o.f, van: o.est.filter(function (x) { return x === 'hecha'; }).length };
+    } catch (e) { return null; }
+  }
   /* el dibujo de la carretera de cada ruta (de OSRM): {v:1, c: [[lat, lng]…], m, s, tramos: [m…], f} */
   function claveTrazado(r) { return TRAZADO_CLAVE + r.id; }
   function leerTrazado(r, P) {
@@ -379,11 +514,13 @@
      15 km), de 42 hasta 40 km y de 60 por encima, que en las carreteras de montaña de la isla es
      lo que se tarda de verdad */
   var pidiendo = {};
+  /* los dibujos viejos, fuera: ocupaban sitio y tenian el rodeo */
+  try { RUTAS.forEach(function (r) { localStorage.removeItem('tenerife.pase.trazado.v1.' + r.id); }); } catch (e) {}
   function pedirTrazado(r, P, fin) {
     if (pidiendo[r.id]) return;
     if (!window.fetch || P.length < 2) { fin(null); return; }
     pidiendo[r.id] = true;
-    var url = OSRM + P.map(function (p) { return (+p.lng).toFixed(5) + ',' + (+p.lat).toFixed(5); }).join(';') + '?overview=full&geometries=geojson&steps=false';
+    var url = OSRM + P.map(function (p) { return (+p.lng).toFixed(5) + ',' + (+p.lat).toFixed(5); }).join(';') + '?overview=full&geometries=geojson&steps=false&continue_straight=false';
     var ctl = (typeof AbortController === 'function') ? new AbortController() : null;
     var reloj = setTimeout(function () { if (ctl) ctl.abort(); }, 10000);
     fetch(url, ctl ? { signal: ctl.signal } : {}).then(function (res) {
@@ -528,22 +665,23 @@
   function plugin() { return window.Capacitor.Plugins.PaseRuta; }
   /* lo que el plugin dira, preparado aqui: lo mismo que llegar(), siguienteParte() y saltar() le dan a decir() */
   function frasesNativas(M) {
-    var P = M.P, V = window.TG_VOZ;
+    /* una ruta que se sigue (M.nat): el plugin lleva solo las paradas que faltaban, y aqui se sabe cual es cada una */
+    var P = M.P, V = window.TG_VOZ, J = M.nat || P.map(function (p, k) { return k; }), Q = J.map(function (k) { return P[k]; }), med = medidas(M.r, P, M.tr);
     var voz = function (lg) { try { return V.locale(lg); } catch (e) { return PASE_LOCALE[lg] || 'es-ES'; } };
     var lengua = voz(lang());
     return {
       ruta: M.r.id,
-      paradas: P.map(function (p) { return { lat: +p.lat, lng: +p.lng }; }),
-      llegadas: P.map(function (p) {
+      paradas: Q.map(function (p) { return { lat: +p.lat, lng: +p.lng }; }),
+      llegadas: Q.map(function (p) {
         var d = textoLugar(p), f = [{ t: nombre(p) + '.', l: lengua }];
         if (d) f.push({ t: d.txt, l: voz(d.lg) });
         var a = limpiar(avisoTxt(p)); if (a) f.push({ t: a, l: lengua });
         return f;
       }),
-      siguientes: P.map(function (p, k) { return P.map(function (q, j) { return j === k ? '' : fraseSiguiente(P, M.tr, k, j); }); }),
-      siguientesSin: P.map(function (p) { return t('paseVozSiguienteSin', { p: nombre(p) }); }),
+      siguientes: J.map(function (k) { return J.map(function (j) { return j === k ? '' : fraseSiguiente(P, med, k, j); }); }),
+      siguientesSin: Q.map(function (p) { return t('paseVozSiguienteSin', { p: nombre(p) }); }),
       fin: t('paseVozFin'),
-      intro: [{ t: t('paseVozIntroApp', { r: t('paseRuta_' + M.r.id), n: P.length }), l: lengua }],
+      intro: [{ t: M.sigue ? t('paseVozSeguir', { r: t('paseRuta_' + M.r.id) }) : t('paseVozIntroApp', { r: t('paseRuta_' + M.r.id), n: P.length }), l: lengua }],
       lengua: lengua,
       radio: RADIO_PARADA,
       voz: M.voz !== false
@@ -556,16 +694,19 @@
     if (e.activa === false) {
       /* el plugin ya no tiene la ruta: acabada */
       if (!M.fin) { M.fin = true; M.i = -1; for (var k = 0; k < M.est.length; k++) if (!M.est[k]) M.est[k] = 'saltada'; }
+      guardarMarcha();
       repintarMarcha();
       return;
     }
-    if ((e.ruta && e.ruta !== M.r.id) || !Array.isArray(e.est) || e.est.length !== M.P.length) return;
-    M.est = e.est.map(function (x) { return x === 'hecha' || x === 'saltada' ? x : null; });
-    M.i = typeof e.i === 'number' ? e.i : -1;
-    M.dir = e.dir || 0; M.seguro = !!e.seguro; M.ult = typeof e.ult === 'number' ? e.ult : -1;
+    var J = M.nat || M.P.map(function (p, k) { return k; }), cual = function (x) { return typeof x === 'number' && x >= 0 && x < J.length ? J[x] : -1; };
+    if ((e.ruta && e.ruta !== M.r.id) || !Array.isArray(e.est) || e.est.length !== J.length) return;
+    J.forEach(function (k, a) { M.est[k] = e.est[a] === 'hecha' || e.est[a] === 'saltada' ? e.est[a] : null; });
+    M.i = cual(e.i);
+    M.dir = e.dir || 0; M.seguro = !!e.seguro; if (!M.nat || cual(e.ult) >= 0) M.ult = cual(e.ult);
     M.fin = !!e.fin; M.voz = e.voz !== false; M.gpsNo = !!e.gpsNo;
     if (e.pos && isFinite(e.pos.lat) && isFinite(e.pos.lng)) M.pos = { lat: +e.pos.lat, lng: +e.pos.lng, acc: +e.pos.acc || 9999 };
     if (M.ult >= 0 && M.P[M.ult]) { var p = M.P[M.ult], d = textoLugar(p); M.texto = nombre(p) + '. ' + (d ? d.txt : ''); }
+    guardarMarcha();
     repintarMarcha();
   }
   function trasNativo(M) { return function (e) { if (S.marcha === M) aplicarNativa(e); }; }
@@ -579,7 +720,7 @@
   function quitarEscucha(M) { try { if (M.escucha && M.escucha.remove) M.escucha.remove(); } catch (e) {} M.escucha = null; }
 
   /* ── EL PANEL Y SUS PANTALLAS ───────────────────────────────────── */
-  var S = { abierto: false, pila: [], cerrando: false, yendo: false, marcha: null, tes: null, despierto: false, opener: null, mantener: false, sobrePerfil: false, despues: null };
+  var S = { abierto: false, pila: [], cerrando: false, yendo: false, marcha: null, tes: null, despierto: false, opener: null, mantener: false, sobrePerfil: false, despues: null, traida: false, suelta: false };
   function $(id) { return document.getElementById(id); }
   function el(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt !== undefined && txt !== null) e.textContent = txt; return e; }
   function boton(txt, cls, fn) { var b = el('button', cls, txt); b.type = 'button'; b.addEventListener('click', fn); return b; }
@@ -595,8 +736,9 @@
   function entrada(n) { var e = { tgPase: n }; if (S.sobrePerfil) e.tgPerfil = 1; return e; }
   function rutaPorId(id) { for (var i = 0; i < RUTAS.length; i++) if (RUTAS[i].id === id) return RUTAS[i]; return null; }
   function enfocar() { try { var h = $('pase-titulo'); if (h) h.focus({ preventScroll: true }); } catch (e) {} }
-  /* opc.vista: 'rutas', 'tesoro' o 'ruta:<id>' (los enlaces #pase-rutas, #pase-tesoro); y en la app de
-     iPhone, 'marcha:<id>' con opc.nativa (la ruta que sigue con la pantalla apagada: reanudar) */
+  /* opc.vista: 'rutas', 'tesoro' o 'ruta:<id>' (los enlaces #pase-rutas, #pase-tesoro); en la app de
+     iPhone, 'marcha:<id>' con opc.nativa (la ruta que sigue con la pantalla apagada: reanudar); y 'sigue', la que ya
+     esta en marcha en las paginas de un modo, sin pararla (al girar el movil) */
   function abrir(opc) {
     opc = opc || {};
     var p = $('pase-panel');
@@ -610,17 +752,20 @@
       try { history.pushState(entrada(1), ''); } catch (e) {}
     }
     var v = opc.vista || '';
-    if (v === 'rutas' || v === 'tesoro') { if (arriba().v !== v) ir({ v: v }); else pintar(); }
+    S.traida = v === 'sigue' || !!opc.traida;
+    if (v === 'sigue' && S.marcha) { ir({ v: 'rutas' }); ir({ v: 'ruta', id: S.marcha.r.id }); ir({ v: 'marcha', id: S.marcha.r.id }); }
+    else if (v === 'rutas' || v === 'tesoro') { if (arriba().v !== v) ir({ v: v }); else pintar(); }
     else if (v.indexOf('ruta:') === 0 && rutaPorId(v.slice(5))) { ir({ v: 'rutas' }); ir({ v: 'ruta', id: v.slice(5) }); }
     else if (v.indexOf('marcha:') === 0 && rutaPorId(v.slice(7)) && opc.nativa) reanudar(rutaPorId(v.slice(7)), opc.nativa);
     else pintar();
+    S.traida = false;
     enfocar();
   }
   function ir(e) {
     var ant = arriba();
     S.pila.push(e);
     try { history.pushState(entrada(S.pila.length), ''); } catch (er) {}
-    if (ant.v !== 'marcha') callar();
+    if (ant.v !== 'marcha' && !S.traida) callar();
     pintar(); enfocar();
   }
   /* Ir a otra pantalla desde el inicio del «Pase» (al acabar la ruta de Teno, la busqueda del
@@ -644,7 +789,7 @@
     pintar(); enfocar();
   }
   function salirDe(e) {
-    if (!e) return;
+    if (!e || S.suelta) return;   /* soltar(): se va el panel, y la ruta o la busqueda siguen en las paginas de un modo */
     if (e.v === 'marcha') pararMarcha();
     if (e.v === 'tesoro') pararTesoro();
     callar();
@@ -670,14 +815,17 @@
   }
   function cerrarYa() {
     S.pila.forEach(salirDe); S.pila = [];
-    S.abierto = false;
+    S.abierto = false; S.suelta = false;
     var p = $('pase-panel'); if (p) p.hidden = true;
     document.documentElement.classList.remove('pase-abierto');
     var c = $('pase-cuerpo'); if (c) c.textContent = '';
     var o = S.opener; S.opener = null;
     try { if (o && o.focus && document.contains(o)) o.focus({ preventScroll: true }); } catch (e) {}
   }
+  /* se cierra el panel sin parar lo que lleva en marcha */
+  function soltar() { if (!S.abierto) return; S.suelta = true; cerrar(); }
   function pintar() {
+    if (!S.abierto) { avisar('tesoro'); return; }
     var c = $('pase-cuerpo'), tit = $('pase-titulo');
     if (!c || !tit) return;
     var e = arriba(), r = e.id ? rutaPorId(e.id) : null;
@@ -699,7 +847,7 @@
      horizonte.js. Si cambia un boton o un color, cambia su fila */
   var COMO = {
     hz: { pasos: ['paseComoHz1', 'paseComoHz2', 'paseComoHz3', 'paseComoHz4'], nota: 'paseComoHzNota' },
-    rutas: { pasos: ['paseComoRutas1', 'paseComoRutas2', 'paseComoRutas3', 'paseComoRutas4', 'paseComoRutas5'] },
+    rutas: { pasos: ['paseComoRutas1', 'paseComoRutas2', 'paseComoRutas3', 'paseComoRutas4', 'paseComoRutas5', 'paseComoRutas6'] },
     tesoro: { pasos: ['paseComoTesoro1', 'paseComoTesoro2', 'paseComoTesoro3', 'paseComoTesoro4', 'paseComoTesoro5'] }
   };
   /* abierta: en una hoja que ya es la leyenda (la de «¿Qué estoy viendo?»), la lista sin plegar.
@@ -732,8 +880,21 @@
     s.appendChild(ico); s.appendChild(txt);
     return s;
   }
+  /* la ruta a medias: seguirla donde iba, o terminarla. r: solo si es la de esa ruta */
+  function cajaMedias(c, r) {
+    var g = S.marcha ? null : leerMarcha();
+    if (!g || (r && g.r !== r)) return false;
+    var s = el('section', 'pase-caja pase-medias'), f = el('div', 'pase-acciones');
+    s.appendChild(el('h3', null, t('paseMedias')));
+    s.appendChild(el('p', null, t('paseMediasTxt', { r: t('paseRuta_' + g.r.id), i: g.van, n: g.P.length })));
+    f.appendChild(boton(t('paseSeguir'), 'pase-btn oro', function () { seguirRuta(); }));
+    f.appendChild(boton(t('paseTerminar'), 'pase-btn', function () { olvidarMarcha(); pintar(); enfocar(); }));
+    s.appendChild(f); c.appendChild(s);
+    return true;
+  }
   function vistaInicio(c) {
     c.appendChild(el('p', 'pase-intro', t('paseIntro')));
+    cajaMedias(c);
     var av = el('p', 'pase-error'); av.setAttribute('role', 'alert'); av.hidden = true; c.appendChild(av);
     S.avisoInicio = av;
     c.appendChild(tarjeta(SVG_OJO, t('paseHzTit'), t('paseHzLema'), function () { abrirHorizonte(); }, 'hz'));
@@ -761,6 +922,7 @@
   /* ── LAS RUTAS ──────────────────────────────────────────────────── */
   function vistaRutas(c) {
     c.appendChild(el('p', 'pase-intro', t('paseRutasLema')));
+    cajaMedias(c);
     leyenda('rutas', c);
     RUTAS.forEach(function (r) {
       var P = paradasDe(r);
@@ -768,7 +930,7 @@
       var b = el('button', 'pase-ruta-item'); b.type = 'button';
       b.appendChild(el('span', 'pase-ruta-n', t('paseRuta_' + r.id)));
       b.appendChild(el('span', 'pase-ruta-s', t('paseDeA', { a: nombre(P[0]), b: nombre(P[P.length - 1]) })));
-      var tr = leerTrazado(r, P);
+      var tr = medidas(r, P, leerTrazado(r, P));
       b.appendChild(el('span', 'pase-ruta-d', t('paseParadas', { n: P.length }) + (tr ? ' · ' + t('paseKmT', { km: num(tr.m / 1000), t: durTxt(tr.s) }) : '')));
       b.addEventListener('click', function () { ir({ v: 'ruta', id: r.id }); });
       c.appendChild(b);
@@ -794,14 +956,16 @@
     var km = el('p', 'pase-dato'); km.hidden = true; c.appendChild(km);
     var cv = el('canvas', 'pase-mapa'); cv.setAttribute('role', 'img'); cv.setAttribute('aria-label', t('paseMapaAria')); c.appendChild(cv);
     var nota = el('p', 'pase-nota pase-creditos'); c.appendChild(nota);
+    cajaMedias(c, r);
     var poner = function (tr) {
-      km.textContent = tr ? t('paseKmT', { km: num(tr.m / 1000), t: durTxt(tr.s) }) : '';
-      km.hidden = !tr;
+      var med = medidas(r, P, tr);
+      km.textContent = med ? t('paseKmT', { km: num(med.m / 1000), t: durTxt(med.s) }) : '';
+      km.hidden = !med;
       nota.textContent = tr ? t('paseCarretera') + ' · ' + t('paseContorno') : t('paseRecta') + ' ' + t('paseContorno');
       pintarMapa(cv, P, { trazado: tr });
     };
     var tr = leerTrazado(r, P);
-    requestAnimationFrame(function () { poner(tr); });
+    requestAnimationFrame(function () { poner(tr || trazadoDe(r, P)); });
     if (!tr) pedirTrazado(r, P, function (o) {
       if (!o) return;
       tr = o;
@@ -862,20 +1026,52 @@
      ya no es un supuesto. M.ult: la ultima contada (-1: ninguna) */
   function nuevaMarcha(r, P) {
     return { r: r, P: P, i: -1, dir: 0, seguro: false, ult: -1, est: P.map(function () { return null; }), voz: true, pos: null, gps: null, gpsNo: false,
-             fin: false, ultimo: null, texto: null, tr: leerTrazado(r, P), ui: null, nativa: false, escucha: null };
+             fin: false, ultimo: null, texto: null, tr: trazadoDe(r, P), ui: null, nativa: false, escucha: null, nat: null, sigue: false, dejada: false, f: 0 };
   }
-  function empezar(r) {
+  /* dir: por que punta se quiere empezar (1, la primera; -1, la ultima). Es un supuesto, como el que saca la primera
+     posicion: la ubicacion puede cambiarlo */
+  function empezar(r, dir) {
     var P = paradasDe(r);
-    if (P.length < 2) return;
-    S.marcha = nuevaMarcha(r, P);
-    ir({ v: 'marcha', id: r.id });
-    if (apagada()) empezarNativa(S.marcha);
-    else empezarWeb(S.marcha);
+    if (P.length < 2) return false;
+    if (S.marcha) pararMarcha();
+    var M = S.marcha = nuevaMarcha(r, P);
+    if (dir) { M.dir = dir; M.i = siguienteEn(dir > 0 ? -1 : P.length, dir); }
+    arrancar(M);
+    return true;
   }
+  /* en el panel de aqui, su pantalla; en las paginas de los modos, la suya (OTRA) */
+  function arrancar(M) {
+    if (S.abierto) ir({ v: 'marcha', id: M.r.id });
+    if (apagada()) empezarNativa(M);
+    else empezarWeb(M);
+    avisar('marcha');
+  }
+  /* «Seguir la ruta»: las paradas ya contadas siguen contadas, y la proxima es la que tocaba. En el movil, el toque de
+     este boton es el que deja hablar a la voz */
+  function seguirRuta() {
+    var g = leerMarcha();
+    if (!g || S.marcha) return false;
+    var M = nuevaMarcha(g.r, g.P);
+    M.est = g.est; M.i = g.i; M.dir = g.dir; M.seguro = g.seguro; M.ult = g.ult; M.voz = g.voz; M.sigue = true;
+    if (M.i < 0 || M.est[M.i]) M.i = -1;
+    if (M.ult >= 0) { var p = M.P[M.ult], d = textoLugar(p); M.texto = nombre(p) + '. ' + (d ? d.txt : ''); }
+    var faltan = M.est.map(function (x, k) { return x ? -1 : k; }).filter(function (k) { return k >= 0; });
+    /* el plugin de la app necesita dos paradas o mas: con una sola, como en la web */
+    M.nat = faltan.length > 1 ? faltan : null;
+    S.marcha = M;
+    if (M.i < 0) M.i = siguienteEn(M.dir < 0 ? M.P.length : -1, M.dir || 1);
+    if (S.abierto) { if (arriba().v === 'inicio') ir({ v: 'rutas' }); if (arriba().v === 'rutas') ir({ v: 'ruta', id: M.r.id }); }
+    arrancar(M);
+    guardarMarcha();
+    return true;
+  }
+  /* «Terminar»: se acabo, y no queda a medias. El «atras» solo la deja: se puede seguir */
+  function terminarMarcha() { var M = S.marcha; if (M) M.dejada = true; olvidarMarcha(); }
   function empezarWeb(M) {
-    var intro = [{ txt: t('paseVozIntro', { r: t('paseRuta_' + M.r.id), n: M.P.length }), lg: lang() }];
+    var intro = [{ txt: t(M.sigue ? 'paseVozSeguir' : 'paseVozIntro', { r: t('paseRuta_' + M.r.id), n: M.P.length }), lg: lang() }];
+    if (M.sigue && M.i >= 0) intro.push({ txt: t('paseVozSiguienteSin', { p: nombre(M.P[M.i]) }), lg: lang() });
     M.ultimo = intro;
-    decir(intro);
+    if (M.voz) decir(intro);
     M.gps = vigilar(alPosMarcha, alErrorMarcha);
     despierto(true);
   }
@@ -883,13 +1079,14 @@
      apagada; la pantalla no se mantiene encendida. Si el plugin no puede, o no tiene voz para el idioma
      de la app, como en la web */
   function empezarNativa(M) {
+    if (M.sigue && !M.nat) { empezarWeb(M); return; }
     M.nativa = true;
     escucharNativa(M);
     var comoEnLaWeb = function () {
       if (S.marcha !== M || !M.nativa) return;
       quitarEscucha(M);
       try { plugin().terminar(); } catch (e) {}
-      M.nativa = false;
+      M.nativa = false; M.nat = null;
       empezarWeb(M);
       repintarMarcha();
     };
@@ -905,13 +1102,14 @@
      sin ella: le pasa a una app grande en segundo plano, a veces), index.html la vuelve a abrir aqui
      al volver, con lo que el plugin cuenta (abrir({vista: 'marcha:<id>', nativa: estado})) */
   function reanudar(r, e) {
-    var P = paradasDe(r);
-    if (S.marcha || !nativa() || P.length < 2 || !e || !Array.isArray(e.est) || e.est.length !== P.length) { pintar(); return; }
-    if (arriba().v !== 'rutas') ir({ v: 'rutas' });
-    ir({ v: 'ruta', id: r.id });
-    S.marcha = nuevaMarcha(r, P);
-    S.marcha.nativa = true;
-    ir({ v: 'marcha', id: r.id });
+    var P = paradasDe(r), g = leerMarcha(), nat = g && g.r === r && g.nat && e && Array.isArray(e.est) && e.est.length === g.nat.length && e.est.length !== P.length ? g.nat : null;
+    if (S.marcha || !nativa() || P.length < 2 || !e || !Array.isArray(e.est) || (e.est.length !== P.length && !nat)) { if (S.abierto) pintar(); return; }
+    if (S.abierto) { if (arriba().v !== 'rutas') ir({ v: 'rutas' }); ir({ v: 'ruta', id: r.id }); }
+    var M = S.marcha = nuevaMarcha(r, P);
+    M.nativa = true;
+    /* era una que se seguia: lo de antes, de lo guardado; lo de ahora, del plugin */
+    if (nat) { M.nat = nat; M.est = g.est; M.ult = g.ult; M.sigue = true; }
+    if (S.abierto) ir({ v: 'marcha', id: r.id });
     escucharNativa(S.marcha);
     aplicarNativa(e);
   }
@@ -930,7 +1128,7 @@
     var bVoz = boton('', 'pase-btn', function () { vozMarcha(); });
     var bRep = boton(t('paseRepetir'), 'pase-btn', function () { repetirMarcha(); });
     var bSal = boton(t('paseSaltar'), 'pase-btn', function () { saltar(); });
-    var bFin = boton(t('paseTerminar'), 'pase-btn', function () { atras(); });
+    var bFin = boton(t('paseTerminar'), 'pase-btn', function () { terminarMarcha(); atras(); });
     [bAqui, bVoz, bRep, bSal, bFin].forEach(function (b) { bots.appendChild(b); });
     c.appendChild(bots);
     var pant = el('p', 'pase-nota'); c.appendChild(pant);
@@ -940,6 +1138,7 @@
   }
   function repintarMarcha() {
     var M = S.marcha;
+    if (!S.abierto) { avisar('marcha'); return; }
     if (!M || !M.ui || !document.contains(M.ui.cv)) return;
     var U = M.ui, P = M.P;
     if (M.fin) {
@@ -958,7 +1157,8 @@
       var p = M.i >= 0 ? P[M.i] : null, np = p ? nombre(p) : '…';
       U.eye.textContent = t('paseProxima') + (p ? ' · ' + t('paseDeN', { i: M.i + 1, n: P.length }) : '');
       if (U.n.textContent !== np) U.n.textContent = np;
-      U.d.textContent = (p && M.pos) ? t('paseA', { d: distTxt(distGC(M.pos, p)) }) : '';
+      var fa = loQueFalta(M);
+      U.d.textContent = fa ? t('paseA', { d: distTxt(fa.d) }) : '';
       U.bSal.hidden = !p; U.bAqui.hidden = !p;
     }
     U.gps.textContent = M.fin ? '' : (M.gpsNo ? t('paseGpsNo') : (!M.pos ? t('paseEsperaGps') : (M.pos.acc > 200 ? t('paseImprecisa', { m: distTxt(M.pos.acc) }) : '')));
@@ -996,7 +1196,7 @@
     if (!M || M.fin) return;
     M.pos = pos; M.gpsNo = false;
     if (!M.dir) {
-      M.dir = distGC(pos, M.P[0]) <= distGC(pos, M.P[M.P.length - 1]) ? 1 : -1;
+      M.dir = distGC(pos, M.P[0]) <= distGC(pos, M.P[M.P.length - 1]) ? 1 : -1; M.auto = true;
       M.i = siguienteEn(M.dir > 0 ? -1 : M.P.length, M.dir);
     }
     if (pos.acc <= 200) {
@@ -1008,6 +1208,7 @@
       }
       if (k >= 0) llegar(k);
     }
+    if (Date.now() - M.f > 60000) guardarMarcha();
     repintarMarcha();
   }
   /* sin permiso de ubicacion: en el orden de la lista, con «Estoy aquí» y «Saltar» */
@@ -1024,7 +1225,7 @@
      medio, que son de paradas ya contadas o saltadas), o sin ellos */
   function siguienteParte(k, sig) {
     var M = S.marcha;
-    return { txt: fraseSiguiente(M.P, M.tr, k, sig), lg: lang() };
+    return { txt: fraseSiguiente(M.P, medidas(M.r, M.P, M.tr), k, sig), lg: lang() };
   }
   /* (tambien para el plugin de la app: frasesNativas) */
   function fraseSiguiente(P, tr, k, sig) {
@@ -1049,7 +1250,23 @@
     if (M.voz) decir(partes);
     try { if (navigator.vibrate) navigator.vibrate(40); } catch (e) {}
     if (sig < 0) acabar();
+    guardarMarcha();
   }
+  /* una parada elegida a mano (los modos): se cuenta como si se hubiera llegado; si ya estaba contada, o la ruta la lleva la
+     app de iPhone (que cuenta ella), solo se lee */
+  function contarParada(k) {
+    var M = S.marcha;
+    if (!M || !M.P[k]) return;
+    if (M.fin || M.est[k] === 'hecha' || (M.nativa && !M.gpsNo)) { leerParada(M.P[k]); return; }
+    if (M.nativa) { quitarEscucha(M); try { plugin().terminar(); } catch (e) {} M.nativa = false; M.nat = null; }
+    llegar(k); repintarMarcha();
+  }
+  function partesDe(p) {
+    var d = textoLugar(p), l = [{ txt: nombre(p) + '.', lg: lang() }], a = limpiar(avisoTxt(p));
+    if (d) l.push(d); if (a) l.push({ txt: a, lg: lang() });
+    return l;
+  }
+  function leerParada(p, alAcabar) { return decir(partesDe(p), alAcabar); }
   /* «Estoy aquí»: la de la pantalla se cuenta ya, como si la ubicacion la hubiera visto */
   function aquiMarcha() {
     var M = S.marcha;
@@ -1070,6 +1287,7 @@
     if (sig < 0) { acabar(); M.ultimo = [{ txt: t('paseVozFin'), lg: lang() }]; }
     else M.ultimo = [{ txt: t('paseVozSiguienteSin', { p: nombre(M.P[sig]) }), lg: lang() }];
     if (M.voz) decir(M.ultimo);
+    guardarMarcha();
     repintarMarcha();
   }
   /* al acabar, las que quedan sin contar salen saltadas (gris en el mapa) */
@@ -1085,6 +1303,7 @@
     M.voz = !M.voz;
     if (M.nativa) { try { plugin().voz({ si: M.voz }).then(trasNativo(M), function () {}); } catch (e) {} }
     else if (!M.voz) callar();
+    guardarMarcha();
     repintarMarcha();
   }
   function repetirMarcha() {
@@ -1093,12 +1312,14 @@
     if (M.nativa) { try { plugin().repetir(); } catch (e) {} return; }
     if (M.ultimo) decir(M.ultimo);
   }
-  /* «Terminar» o «atras»: en la app de iPhone, el plugin suelta la ubicacion y la voz */
+  /* «Terminar» o «atras»: en la app de iPhone, el plugin suelta la ubicacion y la voz. Lo contado queda guardado, por si
+     se quiere seguir (guardarMarcha), salvo que se haya terminado */
   function pararMarcha() {
     var M = S.marcha;
     if (!M) return;
+    guardarMarcha(false);
     if (M.nativa) { quitarEscucha(M); try { plugin().terminar(); } catch (e) {} }
-    dejarDeVigilar(M.gps); despierto(false); callar(); S.marcha = null;
+    dejarDeVigilar(M.gps); despierto(false); callar(); S.marcha = null; avisar('marcha');
   }
 
   /* ── LA BUSQUEDA DEL TESORO ─────────────────────────────────────── */
@@ -1106,12 +1327,13 @@
     for (var i = 0; i < TESORO.paradas.length; i++) if (hechas.indexOf(TESORO.paradas[i].id) < 0) return i;
     return -1;
   }
+  /* calla: en las paginas de los modos la ubicacion solo se pide al tocar el boton; tampoco se pide por girar el movil y pasar aqui */
+  function entrarTesoro(calla) { return S.tes || (S.tes = { pos: null, gps: null, gpsNo: false, ultD: null, tend: 0, ayuda: false, rendida: false, recien: null, msg: '', ui: null, calla: calla === true }); }
+  function mirarTesoro() { var T = S.tes; if (!T || T.gps !== null) return; T.calla = false; T.gps = vigilar(alPosTesoro, alErrorTesoro); }
   function vistaTesoro(c) {
     var T = S.tes;
-    if (!T) {
-      T = S.tes = { pos: null, gps: null, gpsNo: false, ultD: null, tend: 0, ayuda: false, rendida: false, recien: null, msg: '', ui: null };
-      T.gps = vigilar(alPosTesoro, alErrorTesoro);
-    }
+    if (!T) { T = entrarTesoro(); mirarTesoro(); }
+    else if (T.gps === null && !T.gpsNo && !T.calla) mirarTesoro();
     var hechas = leerTesoro(), n = TESORO.paradas.length, i = primeraPendiente(hechas);
     c.appendChild(el('p', 'pase-intro', t('paseTesoroLema')));
     c.appendChild(el('p', 'pase-nota', t('paseTesoroComo')));
@@ -1172,12 +1394,13 @@
   function reiniciarTesoro() { borrarTesoro(); var T = S.tes; if (T) { T.recien = null; T.ayuda = false; T.rendida = false; T.ultD = null; T.tend = 0; T.msg = ''; } pintar(); }
   function repintarTesoro() {
     var T = S.tes;
+    if (!S.abierto) { avisar('tesoro'); return; }
     if (!T || !T.ui) return;
     var hechas = leerTesoro(), i = primeraPendiente(hechas), U = T.ui, txt = '';
     if (T.recien === null && i >= 0) {
       var p = TESORO.paradas[i];
       if (T.gpsNo) txt = t(window.TGO_NATIVO ? 'paseGpsTesoroApp' : 'paseGpsTesoro');
-      else if (!T.pos) txt = t('paseEsperaGps');
+      else if (!T.pos) txt = T.msg || (T.calla ? '' : t('paseEsperaGps'));
       else {
         var d = distGC(T.pos, p), lejos = distGC(T.pos, TESORO.centro);
         if (U.dist) U.dist.textContent = t('paseFalta', { d: distTxt(d) }) + (T.tend ? ' · ' + t(T.tend > 0 ? 'paseCerca' : 'paseLejos') : '');
@@ -1265,7 +1488,8 @@
      mientras tanto (con la pantalla apagada la pagina esta parada) */
   document.addEventListener('visibilitychange', function () {
     var M = S.marcha;
-    if (document.hidden || !M || M.fin) return;
+    if (document.hidden) { if (M) guardarMarcha(); return; }
+    if (!M || M.fin) return;
     if (M.nativa) { try { plugin().estado().then(trasNativo(M), function () {}); } catch (e) {} return; }
     LOCK = null; despierto(true);
   });
@@ -1283,13 +1507,23 @@
      texto) y para tools/probar_pase.js */
   window.TG_PASE = {
     abrir: abrir, cerrar: cerrar, abierto: function () { return S.abierto; }, filas: PASE_UI,
-    leyenda: leyenda, texto: function (k, v) { return t(k, v); },
+    leyenda: leyenda, texto: function (k, v) { return t(k, v); }, soltar: soltar, vista: function () { return S.abierto ? arriba() : null; },
+    /* el motor, para las paginas de los tres modos (modulos/modos-viaje.js) */
+    motor: {
+      escuchar: function (f) { OTRA = f; }, rutas: RUTAS, ruta: rutaPorId, paradas: paradasDe, medidas: function (r) { var P = paradasDe(r); return medidas(r, P, leerTrazado(r, P)); }, trazado: trazadoDe, pedirTrazado: pedirTrazado,
+      nombre: nombre, texto: textoLugar, aviso: avisoTxt, dist: distGC, falta: function () { return S.marcha ? loQueFalta(S.marcha) : null; }, distTxt: distTxt, durTxt: durTxt, comoLlegar: urlComoLlegar, como: COMO, variante: variante, contorno: CONTORNO,
+      marcha: function () { return S.marcha; }, medias: leerMarcha, empezar: empezar, seguir: seguirRuta, reanudar: reanudar, aqui: aquiMarcha, contar: contarParada, saltar: saltar, vozSi: vozMarcha, repetir: repetirMarcha, dejar: pararMarcha,
+      terminar: function () { terminarMarcha(); pararMarcha(); }, olvidar: olvidarMarcha, sinLuz: function () { return !!S.sinLock; }, apagada: apagada,
+      partes: partesDe, leer: leerParada, decir: decir, callar: callar, hayVoz: hayVozPara, pausa: pausarVoz, sigue: seguirVoz, voz: function () { return { habla: VOZ.activo, pausa: !!VOZ.pausa, k: VOZ.pausa ? VOZ.pausa.k : VOZ.k, cola: VOZ.pausa ? VOZ.pausa.cola : VOZ.cola }; },
+      tesoro: TESORO, tes: function () { return S.tes; }, hechas: leerTesoro, pista: function () { return primeraPendiente(leerTesoro()); }, entrarTesoro: entrarTesoro, mirarTesoro: mirarTesoro, dejarTesoro: pararTesoro, comprobar: comprobarAqui, reiniciar: reiniciarTesoro,
+      rumboTxt: function (a, b) { return haciaTxt(rumbo(a, b)); }, margen: MARGEN_TESORO, lejos: LEJOS_TESORO
+    },
     _prueba: {
       como: COMO, aqui: aquiMarcha, saltar: saltar, alErrorMarcha: alErrorMarcha, nuevaMarcha: nuevaMarcha,
       nativa: nativa, apagada: apagada, frasesNativas: frasesNativas,
       rutas: RUTAS, tesoro: TESORO, contorno: CONTORNO, estado: function () { return S; }, paradasDe: paradasDe, textoLugar: textoLugar,
       leerTesoro: leerTesoro, borrarTesoro: borrarTesoro, leerTrazado: leerTrazado, pedirTrazado: pedirTrazado, distGC: distGC,
-      alPosMarcha: alPosMarcha, alPosTesoro: alPosTesoro, num: num, distTxt: distTxt, durTxt: durTxt, radio: RADIO_PARADA, radioTesoro: RADIO_TESORO
+      alPosMarcha: alPosMarcha, alPosTesoro: alPosTesoro, frases: frases, leerMarcha: leerMarcha, guardarMarcha: guardarMarcha, num: num, distTxt: distTxt, durTxt: durTxt, radio: RADIO_PARADA, radioTesoro: RADIO_TESORO
     }
   };
 })();

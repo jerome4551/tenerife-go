@@ -498,6 +498,8 @@ const ROTULOS_PL = new Set([
   'Zadzwoń na numer alarmowy', 'Zadzwoń', 'Pokaż położenie', 'Udostępnij położenie', 'Sprawdź według sytuacji', 'Otwórz poradniki',
   'Poproś kogoś o pomoc', 'Zobacz wszystkie poradniki', 'Szukaj w poradnikach', 'Posłuchaj', 'Wyznacz rytm', 'Zacznij',
   'Kontynuuj teraz', 'Odtwórz na głos', 'Pokaż najbliższe', 'Zobacz źródła', 'Skopiuj',
+  /* el boton que apaga los avisos (26 de diciembre de 2026, nota 163) */
+  'Wyłącz powiadomienia',
 ]);
 /* la voz de quien usa la app («Zaskocz mnie», «Zaprowadź mnie», «Przypomnij mi w
    aplikacji», lo que se escribe al asistente), como «Sorpréndeme» y «Llévame»

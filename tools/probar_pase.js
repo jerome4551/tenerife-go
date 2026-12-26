@@ -45,6 +45,10 @@
  *     ruta que sigue tras cerrarse la pagina; y como en la web si el plugin falla o no tiene voz. En
  *     los once idiomas, sus textos. Y que la logica de la web da lo que dice tools/pase_ruta_casos.json,
  *     los casos con que el Mac del flujo «App Store» prueba la de la app (tools/probar_pase_ruta);
+ *   · (26 de diciembre de 2026) la ruta a medias: con «atras», o si la pagina se cierra sola, lo contado se guarda (nunca la
+ *     posicion) y «Seguir la ruta» sigue donde iba, tambien con el plugin de la app; «Terminar» la borra, y a los tres dias se
+ *     olvida; al abrir la app antes de media hora, se abre en ella. Los km y el tiempo de las ocho, desde el principio, y a
+ *     OSRM se le pide que deje dar la vuelta en las paradas;
  *   · la busqueda: lejos, lo dice y ofrece como llegar; con el GPS fino, cada sitio se encuentra
  *     al llegar y con el GPS grueso no; «Estoy aquí» lejos dice cuanto falta; «Me rindo» lo dice
  *     y ofrece el camino a pie; lo encontrado sigue al volver a abrir la app; «Empezar de nuevo»
@@ -71,7 +75,8 @@ const CASTELLANO = ['Pase de viaje', 'Gratis por ahora', 'Rutas en coche', 'Bús
   /* «Cómo funciona» (1 de diciembre de 2026), que se lee abierta */
   'Cómo funciona', 'dos sentidos', 'Antes de arrancar', 'giro a giro', 'Lo encontrado se guarda', 'Si los nombres no cuadran',
   /* y lo de la app de iPhone, con la pantalla apagada */
-  'pantalla apagada', 'Puede apagar la pantalla', 'ahorrar batería', 'indicador de la ubicación', 'cierra la app del todo'];
+  'pantalla apagada', 'Puede apagar la pantalla', 'ahorrar batería', 'indicador de la ubicación', 'cierra la app del todo',
+  'a medias', 'Seguir la ruta'];
 /* textos que pueden ser iguales al castellano: nombres propios, unidades y marcas */
 const IGUALES = /^(paseRuta_anaga|paseTesoroDonde|paseKm|paseM|paseDur|paseDurMin|hzKm|hzM|hzTeide|hzIsla_(gc|go|lp|hi)|hzRumbo[A-Z]+|hzTipoCima|hzA|paseA)$/;
 const PLAZA = { latitude: 28.4682, longitude: -16.2546, accuracy: 20 };          /* Plaza de España, Santa Cruz */
@@ -117,9 +122,11 @@ async function abrirApp(b, L, opc) {
   const p = await ctx.newPage();
   const errores = []; p.on('pageerror', e => errores.push(e.message));
   p.osrm = [];
-  await p.addInitScript(([tesoro, sinLock, nativa, voces]) => {
+  await p.addInitScript(([tesoro, sinLock, nativa, voces, medias]) => {
+    if (medias) try { localStorage.setItem('tenerife.pase.marcha', medias); } catch (e) {}
     try { localStorage.setItem('tenerife.tour.seen', '99'); localStorage.setItem('tgo_consent', JSON.stringify({ v: 'denied', t: Date.now() })); } catch (e) {}
     if (tesoro) try { localStorage.setItem('tenerife.pase.tesoro', tesoro); } catch (e) {}
+    try { if (!sessionStorage.getItem('v1')) { sessionStorage.setItem('v1', '1'); localStorage.setItem('tenerife.pase.trazado.v1.anaga', '{"v":1}'); } } catch (e) {}
     /* la pantalla encendida: se cuenta cuantas veces se pide */
     window.__despierto = 0;
     /* el GPS de la pagina: se cuenta cuantas veces se vigila (con el plugin de la app, ninguna) */
@@ -170,7 +177,7 @@ async function abrirApp(b, L, opc) {
     } catch (e) {}
     /* sinLock: un movil que no deja tener la pantalla encendida (sin Wake Lock) */
     try { Object.defineProperty(navigator, 'wakeLock', { configurable: true, value: sinLock ? undefined : { request: () => { window.__despierto++; return Promise.resolve({ release: () => Promise.resolve(), addEventListener() {} }); } } }); } catch (e) {}
-  }, [opc.tesoro || null, !!opc.sinLock, opc.nativa || null, opc.voces || null]);
+  }, [opc.tesoro || null, !!opc.sinLock, opc.nativa || null, opc.voces || null, opc.medias || null]);
   await p.route('**/*', r => {
     const u = r.request().url();
     if (u.startsWith('http://127.0.0.1:' + PUERTO + '/')) {
@@ -187,7 +194,7 @@ async function abrirApp(b, L, opc) {
   });
   await p.goto(BASE + (opc.hash || ''), { waitUntil: 'load' });
   await p.waitForTimeout(700);
-  if (!opc.hash) await bienvenida(p, L);
+  if (!opc.hash && !opc.medias && !(opc.nativa && opc.nativa.estado)) await bienvenida(p, L);   // con una ruta en marcha, la app se abre en ella y sin la bienvenida
   return { ctx, p, errores };
 }
 /* la bienvenida sale en cada arranque (tambien al recargar) y tapa lo de debajo: se elige el idioma y «Empezar» */
@@ -246,12 +253,13 @@ const girar = (p, alpha) => p.evaluate(a => { for (let i = 0; i < 8; i++) window
        su rotulo de verdad en cada idioma (si un boton cambia de nombre, esto avisa: su fila de la leyenda
        tambien tiene que cambiar). En los rotulos con {x}, cada trozo de fuera */
     const como = await p.evaluate(() => TG_PASE._prueba.como);
-    ok(como.hz.pasos.length === 4 && como.hz.nota && como.rutas.pasos.length === 5 && como.tesoro.pasos.length === 5 &&
+    ok(como.hz.pasos.length === 4 && como.hz.nota && como.rutas.pasos.length === 6 && como.tesoro.pasos.length === 5 &&
        [].concat(como.hz.pasos, [como.hz.nota], como.rutas.pasos, como.tesoro.pasos, ['paseComo']).every(k => t.pase[k]),
-       'la leyenda de los tres modos: 4 pasos y una nota, 5 y 5, todos con su fila', como);
+       'la leyenda de los tres modos: 4 pasos y una nota, 6 y 5, todos con su fila', como);
     const CITA = [['paseComoRutas1', 'pase', 'paseLlegarA'], ['paseComoRutas2', 'pase', 'paseEmpezar'], ['paseComoRutas5', 'pase', 'paseEstoyAqui'],
       ['paseComoRutas5', 'pase', 'paseSaltar'], ['paseComoRutas5', 'pase', 'paseRepetir'], ['paseComoTesoro3', 'pase', 'paseAyuda'],
       ['paseComoTesoro3', 'pase', 'paseRendirse'], ['paseComoTesoro4', 'pase', 'paseEstoyAqui'], ['paseComoTesoro5', 'pase', 'paseTesoroOtraVez'],
+      ['paseComoRutas6', 'pase', 'paseSeguir'], ['paseComoRutas6', 'pase', 'paseTerminar'],
       ['paseGpsNo', 'pase', 'paseEstoyAqui'], ['paseGpsNo', 'pase', 'paseSaltar'], ['paseComoHz1', 'hz', 'hzDesde'],
       /* los de la app de iPhone, con la pantalla apagada */
       ['paseComoRutas3App', 'pase', 'paseTerminar'], ['pasePantallaApp', 'pase', 'paseTerminar']];
@@ -315,7 +323,7 @@ const girar = (p, alpha) => p.evaluate(a => { for (let i = 0; i < 8; i++) window
       if (nombre === 'la busqueda') { await p.goBack(); await p.waitForTimeout(300); await p.goBack(); await p.waitForTimeout(300); await p.evaluate(() => document.querySelectorAll('#pase-cuerpo .pase-tarjeta .pase-btn')[2].click()); await p.waitForTimeout(800); }
       /* «Cómo funciona»: la de cada modo en el inicio, la de las rutas arriba de la lista y la de la busqueda en ella;
          se abren todas para medir lo que ocupan y leer lo que dicen */
-      const ESPERA = { 'el «Pase»': [['hz', 4, 1], ['rutas', 5, 0], ['tesoro', 5, 0]], 'las rutas': [['rutas', 5, 0]], 'una ruta': [], 'la busqueda': [['tesoro', 5, 0]] }[nombre];
+      const ESPERA = { 'el «Pase»': [['hz', 4, 1], ['rutas', 6, 0], ['tesoro', 5, 0]], 'las rutas': [['rutas', 6, 0]], 'una ruta': [], 'la busqueda': [['tesoro', 5, 0]] }[nombre];
       const hay = await p.evaluate(() => [...document.querySelectorAll('#pase-cuerpo details.pase-como')].map(d => { d.open = true;
         return [d.getAttribute('data-como'), d.querySelectorAll('li').length, d.querySelectorAll('.pase-como-nota').length, d.querySelector('summary').textContent]; }));
       const titCom = await p.evaluate(() => TG_PASE.filas.paseComo[currentLang]);
@@ -468,6 +476,23 @@ const girar = (p, alpha) => p.evaluate(a => { for (let i = 0; i < 8; i++) window
     await abrirPase(p);
     await p.evaluate(() => document.querySelectorAll('#pase-cuerpo .pase-tarjeta .pase-btn')[1].click()); await p.waitForTimeout(400);
     ok(await p.evaluate(() => document.querySelectorAll('.pase-ruta-item').length === 8), 'las ocho rutas');
+    const ds = await p.evaluate(() => [...document.querySelectorAll('.pase-ruta-d')].map(x => x.textContent));
+    ok(ds.every(x => /^\d paradas · \d+ km · unos /.test(x)) && !p.osrm.length, 'con sus km y su tiempo desde el principio, sin pedir nada', ds);
+    const med = await p.evaluate(() => TG_PASE._prueba.rutas.map(r => [r.id, r.t.length === r.paradas.length - 1, Math.abs(r.t.reduce((a, b) => a + b, 0) - r.m), r.s / 3600, r.m / r.s * 3.6]));
+    ok(med.every(x => x[1] && x[2] <= 8 && x[3] > .5 && x[3] < 2.5 && x[4] > 25 && x[4] < 45), 'y cuadran: un tramo menos que paradas, los tramos suman la ruta, y a la velocidad de esas carreteras', med);
+    /* el camino que va con cada ruta: se descifra bien, pasa por sus paradas y no es mas largo que la ruta */
+    const cam = await p.evaluate(() => TG_PASE.motor.rutas.map(r => {
+      const m = TG_PASE.motor, P = m.paradas(r), t = m.trazado(r, P), KY = 111195, KX = KY * Math.cos(28.3 * Math.PI / 180);
+      const seg = (p, a, b) => { const x = p[1] * KX, y = p[0] * KY, ax = a[1] * KX, ay = a[0] * KY, bx = b[1] * KX, by = b[0] * KY, L = (bx - ax) ** 2 + (by - ay) ** 2, k = L ? Math.max(0, Math.min(1, ((x - ax) * (bx - ax) + (y - ay) * (by - ay)) / L)) : 0; return Math.hypot(x - ax - k * (bx - ax), y - ay - k * (by - ay)); };
+      let largo = 0; for (let i = 1; i < t.c.length; i++) largo += Math.hypot((t.c[i][0] - t.c[i - 1][0]) * KY, (t.c[i][1] - t.c[i - 1][1]) * KX);
+      return [r.id, t.puesto === true, t.c.length, Math.round(Math.max(...P.map(p => Math.min(...t.c.slice(1).map((b, i) => seg([+p.lat, +p.lng], t.c[i], b)))))), +(largo / r.m).toFixed(3)];
+    }));
+    ok(cam.length === 8 && cam.every(x => x[1] && x[2] > 40 && x[3] < 250 && x[4] > .8 && x[4] <= 1.001), 'y el camino que va con cada una pasa por sus paradas (a menos de 250 m) y mide lo que la ruta', cam);
+    /* lo que falta hasta la proxima: en cada parada, el tramo entero por la carretera; lejos del camino, en linea recta */
+    const fal = await p.evaluate(() => { const m = TG_PASE.motor, o = []; m.rutas.forEach(r => { const P = m.paradas(r); const S = TG_PASE._prueba.estado(), M = S.marcha = TG_PASE._prueba.nuevaMarcha(r, P);   // sin arrancarla: no cambia de pantalla
+      for (let k = 0; k + 1 < P.length; k++) for (const [ult, i] of [[k, k + 1], [k + 1, k]]) { M.ult = ult; M.i = i; M.pos = { lat: P[ult].lat, lng: P[ult].lng, acc: 10 }; const f = m.falta(); o.push([r.id + ' ' + ult + '>' + i, !f.recta && Math.abs(f.d / r.t[k] - 1) < .08, +(f.d / r.t[k]).toFixed(3)]); }
+      M.pos = { lat: 27.95, lng: -16.95, acc: 10 }; const l = m.falta(); o.push([r.id + ' lejos', l.recta === true && Math.abs(l.d - m.dist(M.pos, P[M.i])) < 1, l.d]); S.marcha = null; }); return o; });
+    ok(fal.length > 90 && fal.every(x => x[1]), 'lo que falta hasta la proxima parada, por la carretera y en los dos sentidos (' + fal.length + ' casos)', fal.filter(x => !x[1]));
     await p.evaluate(() => document.querySelectorAll('.pase-ruta-item')[2].click()); await p.waitForTimeout(1200);
     const avisos = await p.evaluate(() => [...document.querySelectorAll('#pase-cuerpo .pase-caja li')].map(x => x.textContent));
     ok(avisos.length === 2 && /Carretera de montaña/.test(avisos.join()) && /acantilados/.test(avisos.join()), 'Teno: los avisos de la carretera y del vertigo, los de sus fichas', avisos);
@@ -476,7 +501,9 @@ const girar = (p, alpha) => p.evaluate(a => { for (let i = 0; i < 8; i++) window
     const pedidas = p.osrm[0] ? decodeURIComponent(p.osrm[0].split('/driving/')[1].split('?')[0]).split(';') : [];
     const paradas = await p.evaluate(() => TG_PASE._prueba.paradasDe(TG_PASE._prueba.rutas[2]).map(x => (+x.lng).toFixed(5) + ',' + (+x.lat).toFixed(5)));
     ok(JSON.stringify(pedidas) === JSON.stringify(paradas), 'a OSRM van solo las ocho paradas, nunca la posicion', pedidas.length);
-    ok(await p.evaluate(() => { const o = JSON.parse(localStorage.getItem('tenerife.pase.trazado.v1.teno') || 'null'); return !!(o && o.c.length > 1 && o.tramos.length === 7); }), 'el dibujo se guarda en el dispositivo');
+    ok(/[?&]continue_straight=false(&|$)/.test(p.osrm[0] || ''), 'y se le pide que deje dar la vuelta en una parada: sin eso, la de Anaga daba un rodeo de 9 km', p.osrm[0] && p.osrm[0].split('?')[1]);
+    ok(await p.evaluate(() => !localStorage.getItem('tenerife.pase.trazado.v1.anaga')), 'los dibujos con el rodeo, los de antes, se borran');
+    ok(await p.evaluate(() => { const o = JSON.parse(localStorage.getItem('tenerife.pase.trazado.v2.teno') || 'null'); return !!(o && o.c.length > 1 && o.tramos.length === 7); }), 'el dibujo se guarda en el dispositivo');
     ok(await p.evaluate(() => /km · unos/.test(document.querySelector('#pase-cuerpo .pase-dato').textContent) && /OSRM/.test(document.querySelector('.pase-creditos').textContent)), 'con el dibujo, los km y el tiempo, y OSRM citado');
     /* las dos puntas: la ruta se hace en los dos sentidos */
     const llegarA = await p.evaluate(() => [...document.querySelectorAll('#pase-cuerpo .pase-acciones a.pase-btn')].map(a => [a.textContent, a.href]));
@@ -609,6 +636,89 @@ const girar = (p, alpha) => p.evaluate(a => { for (let i = 0; i < 8; i++) window
     }
   }
 
+  /* ── la ruta a medias (26 de diciembre de 2026, nota 163) ── */
+  {
+    console.log('— la ruta a medias');
+    const { ctx, p, errores } = await abrirApp(b, 'es', { geo: PLAZA });
+    const a = { P: null };
+    const guardado = () => p.evaluate(() => localStorage.getItem('tenerife.pase.marcha'));
+    const caja = () => p.evaluate(() => { const c = document.querySelector('#pase-cuerpo .pase-medias'); return c && c.getClientRects().length ? c.innerText : ''; });
+    const est = () => p.evaluate(() => { const M = TG_PASE._prueba.estado().marcha; return M ? { i: M.i, dir: M.dir, ult: M.ult, voz: M.voz, est: M.est.slice(), prox: document.querySelector('.pase-prox-n').textContent } : null; });
+    const abrirRuta = async n => {
+      await abrirPase(p); await p.evaluate(() => document.querySelectorAll('#pase-cuerpo .pase-tarjeta .pase-btn')[1].click()); await p.waitForTimeout(300);
+      await p.evaluate(k => document.querySelectorAll('.pase-ruta-item')[k].click(), n); await p.waitForTimeout(600);
+    };
+    await abrirRuta(0);
+    a.P = await p.evaluate(() => TG_PASE._prueba.paradasDe(TG_PASE._prueba.rutas[0]).map(x => ({ latitude: +x.lat, longitude: +x.lng, accuracy: 15 })));
+    await botonPase(p, /Empezar la ruta/); await p.waitForTimeout(900);
+    await p.goBack(); await p.waitForTimeout(500);
+    ok(!(await guardado()) && !(await caja()), 'sin haber contado ninguna parada no queda nada a medias');
+    await botonPase(p, /Empezar la ruta/); await p.waitForTimeout(700);
+    await ctx.setGeolocation(a.P[0]); await p.waitForTimeout(1300);
+    await ctx.setGeolocation(a.P[1]); await p.waitForTimeout(1300);
+    let e = await est(), g = JSON.parse(await guardado() || 'null');
+    ok(e && e.est[1] === 'hecha' && g && g.id === 'teide' && g.viva === true && g.est.join() === 'hecha,hecha,,,,', 'a cada parada, lo contado se guarda', g);
+    ok(g && Object.keys(g).sort().join() === 'dir,est,f,i,id,nat,p,seguro,ult,v,viva,voz' && !/28\.|16\./.test(JSON.stringify(g)), 'y solo eso: ni la posicion ni la de las paradas', g && Object.keys(g).join());
+    await p.goBack(); await p.waitForTimeout(500);
+    ok(/Tiene una ruta a medias/.test(await caja()) && /van 2 de 6 paradas/.test(await caja()) && !(await est()), 'con «atras» la ruta se para y queda a medias: van 2 de 6', await caja());
+    ok(JSON.parse(await guardado()).viva === false, 'y no se da por en marcha');
+    await p.goBack(); await p.waitForTimeout(400); const enRutas = await caja(); await p.goBack(); await p.waitForTimeout(400);
+    ok(/a medias/.test(enRutas) && /a medias/.test(await caja()), 'tambien sale arriba de las rutas y en el inicio del «Pase»');
+    await p.evaluate(() => { window.__dicho = []; });
+    await botonPase(p, /^Seguir la ruta$/); await p.waitForTimeout(900);
+    e = await est();
+    ok(e && e.est.slice(0, 2).join() === 'hecha,hecha' && e.i === 2 && e.dir === 1 && /Roques de García/.test(e.prox), '«Seguir la ruta»: las dos contadas siguen contadas y la proxima es la que tocaba', e);
+    await p.waitForFunction(() => __dicho.length >= 2, null, { timeout: 5000 }).catch(() => {});
+    ok(await p.evaluate(() => __dicho[0] && __dicho[0].t === 'Seguimos con la ruta: El Teide por Las Cañadas.' && __dicho[1] && /^Próxima parada: Roques de García/.test(__dicho[1].t)), 'y lo dice', await p.evaluate(() => __dicho.map(x => x.t.slice(0, 60))));
+    ok(!(await caja()), 'mientras va, no hay ninguna a medias');
+    /* la pagina se cierra sola: al abrir la app, la ruta */
+    await p.reload(); await p.waitForFunction(() => window.TG_PASE && TG_PASE.abierto(), null, { timeout: 15000 }).catch(() => {}); await p.waitForTimeout(700);
+    ok(await p.evaluate(() => !!window.TG_PASE && TG_PASE.abierto() && document.getElementById('pase-titulo').textContent === 'El Teide por Las Cañadas') && /van 2 de 6/.test(await caja()), 'si el movil cierra la pagina en plena ruta, al volver se abre en ella, con «Seguir la ruta»');
+    ok(await p.evaluate(() => { const c = document.querySelector('.pase-medias button'), r = c && c.getBoundingClientRect(); return !!r && document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2) === c; }), 'y a la vista, sin nada encima');
+    await botonPase(p, /^Seguir la ruta$/); await p.waitForTimeout(700); await botonPase(p, /^Pausar la voz$/); await p.waitForTimeout(200);
+    await botonPase(p, /^Terminar$/); await p.waitForTimeout(700);
+    ok(!(await guardado()) && !(await caja()) && !(await est()), '«Terminar» la borra: ya no queda a medias');
+    /* desde la caja; caducada; rota; y vieja de mas de media hora, que no se abre sola */
+    const poner = (o, quita) => p.evaluate(([o, quita]) => { const r = TG_PASE._prueba.rutas[0], g = Object.assign({ v: 1, id: 'teide', p: r.paradas.join(','), est: ['hecha', '', '', '', '', ''], i: 1, dir: 1, seguro: true, ult: 0, voz: true, nat: null, viva: true, f: Date.now() }, o); if (quita) delete g[quita]; localStorage.setItem('tenerife.pase.marcha', JSON.stringify(g)); return !!TG_PASE._prueba.leerMarcha(); }, [o, quita]);
+    ok(await poner({}) && await poner({ f: Date.now() - 2 * 864e5 }) && !(await poner({ f: Date.now() - 3 * 864e5 - 1000 })) && !(await guardado()), 'a los tres dias se olvida');
+    const malas = [];
+    for (const [o, q] of [[{ est: ['hecha'] }], [{ est: ['hecha', 'x', '', '', '', ''] }], [{ est: ['hecha', 'hecha', 'hecha', 'hecha', 'hecha', 'hecha'] }], [{ id: 'nada' }], [{ p: 'otra' }], [{ i: 9 }], [{ dir: 4 }], [{ v: 2 }], [{}, 'est'], [{}, 'f']]) if (await poner(o, q)) malas.push([o, q]);
+    ok(!malas.length, 'lo que no cuadra no se ofrece', malas);
+    await poner({ f: Date.now() - 31 * 60000 }); await p.reload({ waitUntil: 'load' }); await p.waitForTimeout(2600);
+    ok(await p.evaluate(() => (!window.TG_PASE || !TG_PASE.abierto()) && !document.getElementById('v19-welcome').classList.contains('hidden')), 'pasada media hora, la app se abre como siempre, con su bienvenida');
+    await bienvenida(p, 'es');
+    await abrirPase(p);
+    ok(/van 1 de 6/.test(await caja()), 'y la ruta sigue ahi, en el «Pase»');
+    await botonPase(p, /^Terminar$/); await p.waitForTimeout(300);
+    ok(!(await guardado()) && !(await caja()), '«Terminar», desde la caja, tambien la borra');
+    ok(!errores.length, 'sin errores de pagina', errores.slice(0, 3));
+    await ctx.close();
+    /* con el plugin de la app de iPhone: se le mandan solo las que faltan, y lo que cuenta se pinta en su sitio */
+    const n = await abrirApp(b, 'es', { geo: PLAZA, ios: true, nativa: {} }), q = n.p;
+    await abrirPase(q); await q.evaluate(() => document.querySelectorAll('#pase-cuerpo .pase-tarjeta .pase-btn')[1].click()); await q.waitForTimeout(300);
+    await q.evaluate(() => document.querySelectorAll('.pase-ruta-item')[0].click()); await q.waitForTimeout(600);
+    await botonPase(q, /Empezar la ruta/); await q.waitForTimeout(700);
+    const base = { activa: true, ruta: 'teide', dir: 1, seguro: true, fin: false, voz: true, gpsNo: false, esperaPermiso: false, vozLengua: true, pos: null };
+    await q.evaluate(e => __nativa.emitir(e), Object.assign({}, base, { i: 2, ult: 1, est: ['hecha', 'hecha', null, null, null, null] })); await q.waitForTimeout(300);
+    await q.goBack(); await q.waitForTimeout(500);
+    ok(await q.evaluate(() => __nativa.llamadas.some(x => x[0] === 'terminar') && /van 2 de 6/.test(document.querySelector('.pase-medias').innerText)), 'en la app de iPhone, «atras» para el plugin y la ruta queda a medias');
+    await botonPase(q, /^Seguir la ruta$/); await q.waitForTimeout(700);
+    const d = await q.evaluate(() => __nativa.datos);
+    ok(d && d.paradas.length === 4 && d.llegadas.length === 4 && d.siguientes.length === 4 && /^Roques de García/.test(d.llegadas[0][0].t) && d.intro[0].t === 'Seguimos con la ruta: El Teide por Las Cañadas.', 'al seguirla se le mandan las cuatro que faltan', d && [d.paradas.length, d.llegadas[0][0].t, d.intro]);
+    ok(d && /^Próxima parada: Mirador de las Narices del Teide, a 1\d km\.$/.test(d.siguientes[0][2]) || /a \d+(,\d)? km/.test(d && d.siguientes[0][2]), 'con los km de la carretera entre ellas', d && d.siguientes[0]);
+    await q.evaluate(e => __nativa.emitir(e), Object.assign({}, base, { i: 1, ult: 0, est: ['hecha', null, null, null] })); await q.waitForTimeout(300);
+    let m = await q.evaluate(() => { const M = TG_PASE._prueba.estado().marcha; return { est: M.est.slice(), i: M.i, ult: M.ult, prox: document.querySelector('.pase-prox-n').textContent }; });
+    ok(m.est.join() === 'hecha,hecha,hecha,,,' && m.i === 3 && m.ult === 2 && /Ucanca/.test(m.prox), 'y lo que cuenta el plugin se pinta en la parada que es', m);
+    /* y si iOS cierra la pagina con esa ruta en marcha */
+    const g2 = await q.evaluate(() => localStorage.getItem('tenerife.pase.marcha')); await n.ctx.close();
+    const c = await abrirApp(b, 'es', { geo: PLAZA, ios: true, nativa: { estado: Object.assign({}, base, { i: 2, ult: 1, est: ['hecha', 'hecha', null, null] }) }, medias: g2 });
+    await c.p.waitForFunction(() => window.TG_PASE && TG_PASE._prueba.estado().marcha, null, { timeout: 9000 }).catch(() => {}); await c.p.waitForTimeout(400);
+    m = await c.p.evaluate(() => { const M = window.TG_PASE && TG_PASE._prueba.estado().marcha; return M && { est: M.est.slice(), i: M.i, ult: M.ult }; });
+    ok(m && m.est.join() === 'hecha,hecha,hecha,hecha,,' && m.i === 4 && m.ult === 3, 'si iOS cierra la pagina con una ruta que se seguia, al abrirla casa lo guardado con lo que cuenta el plugin', m);
+    ok(!n.errores.length && !c.errores.length, 'sin errores de pagina', n.errores.concat(c.errores).slice(0, 3));
+    await c.ctx.close();
+  }
+
   /* ── la app de iPhone: la ruta con la pantalla apagada (1 de diciembre de 2026), contra un plugin de mentira ── */
   {
     console.log('— la app de iPhone: la ruta con la pantalla apagada');
@@ -619,7 +729,7 @@ const girar = (p, alpha) => p.evaluate(a => { for (let i = 0; i < 8; i++) window
     ok(await p.evaluate(() => TG_PASE._prueba.nativa() && TG_PASE._prueba.apagada()), 'con el plugin PaseRuta y voz para el idioma, la ruta va con la pantalla apagada');
     await p.evaluate(() => document.querySelectorAll('#pase-cuerpo .pase-tarjeta .pase-btn')[1].click()); await p.waitForTimeout(400);
     const como = await p.evaluate(() => [...document.querySelectorAll('#pase-cuerpo details.pase-como li')].map(x => x.textContent));
-    ok(como.length === 5 && como[2] === F.paseComoRutas3App && !como.includes(F.paseComoRutas3), '«Cómo funciona» dice que se puede apagar la pantalla (y no que la ruta se para)', como[2]);
+    ok(como.length === 6 && como[2] === F.paseComoRutas3App && !como.includes(F.paseComoRutas3), '«Cómo funciona» dice que se puede apagar la pantalla (y no que la ruta se para)', como[2]);
     await p.evaluate(() => document.querySelectorAll('.pase-ruta-item')[2].click()); await p.waitForTimeout(1200);
     const textoRuta = await p.innerText('#pase-cuerpo');
     ok(textoRuta.includes(F.paseVozNotaApp) && !textoRuta.includes(F.paseVozNota), 'la ruta: se lee al llegar, tambien con la pantalla apagada', textoRuta.slice(0, 160));
@@ -833,7 +943,7 @@ const girar = (p, alpha) => p.evaluate(a => { for (let i = 0; i < 8; i++) window
   /* ── sin red, con el service worker ── */
   {
     console.log('— sin red');
-    const { ctx, p, errores } = await abrirApp(b, 'es', { geo: HUMBOLDT, sw: true });
+    const { ctx, p, errores } = await abrirApp(b, 'es', { geo: HUMBOLDT, sw: true, osrm: false });
     await p.evaluate(() => navigator.serviceWorker && navigator.serviceWorker.ready);
     await p.waitForFunction(() => caches.keys().then(ks => Promise.all(ks.map(k => caches.open(k).then(c => c.keys())))).then(ls => ls.flat().some(r => /modulos\/horizonte\.js$/.test(r.url))), null, { timeout: 30000 }).catch(() => {});
     await p.waitForTimeout(3000);
@@ -842,6 +952,9 @@ const girar = (p, alpha) => p.evaluate(a => { for (let i = 0; i < 8; i++) window
     await p.evaluate(() => abrirPase());
     await p.waitForFunction(() => window.TG_PASE && TG_PASE.abierto(), null, { timeout: 8000 }).catch(() => {});
     ok(await p.evaluate(() => !!(window.TG_PASE && TG_PASE.abierto())), 'sin red, el «Pase» abre de la cache');
+    await p.evaluate(() => TG_PASE.abrir({ vista: 'ruta:teno' })); await p.waitForTimeout(500);
+    ok(await p.evaluate(() => { const x = document.getElementById('pase-cuerpo').textContent, m = TG_PASE.motor, r = m.ruta('teno'); return !/línea recta/.test(x) && /38 km/.test(x) && m.trazado(r, m.paradas(r)).c.length > 60; }), 'y el camino de cada ruta es el de la carretera, no una linea recta', await p.evaluate(() => document.getElementById('pase-cuerpo').textContent.slice(0, 200)));
+    await p.evaluate(() => TG_PASE.cerrar()); await p.waitForTimeout(400); await p.evaluate(() => abrirPase()); await p.waitForTimeout(400);
     await p.tap('#pase-cuerpo .pase-tarjeta .pase-btn');
     await esperarCalculo(p); await p.waitForTimeout(500);
     const v = await vista(p);

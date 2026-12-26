@@ -451,7 +451,7 @@ ok(/\n    logout:        \(\) => doLogout\(\),\n    openLogin:     \(\) => \{ tr
 const fin = f => (index.match(new RegExp('(?:async )?function ' + f + '\\([^)]*\\) \\{[\\s\\S]*?\\n  \\}')) || [''])[0];
 ok(/window\.dispatchEvent\(new Event\('tg-sesion'\)\);\n  \}$/.test(fin('handleSignedIn')) && /window\.dispatchEvent\(new Event\('tg-sesion'\)\);\n  \}$/.test(fin('handleSignedOut')),
   'el evento tg-sesion, al final de handleSignedIn y de handleSignedOut');
-ok(/window\.TG_PUSH = \{ pedir: pushPedir, textos: PUSH_TX, anadirBoton: pushAnadirBoton \};/.test(index) && /function pushAnadirBoton\(boton, mensaje\)/.test(index) && /P\.anadirBoton\('tgp-push', 'tgp-push-msg'\)/.test(MOD),
+ok(/window\.TG_PUSH = \{ pedir: pushPedir, textos: PUSH_TX, anadirBoton: pushAnadirBoton[ ,]/.test(index) && /function pushAnadirBoton\(boton, mensaje\)/.test(index) && /P\.anadirBoton\('tgp-push', 'tgp-push-msg'\)/.test(MOD),
   'el boton de notificaciones del perfil es un par mas de los de la cuenta (TG_PUSH.anadirBoton): se esconde igual en la app de la tienda');
 ok(/TG_IDIOMA\.registrar\('perfil'/.test(MOD), 'el perfil se apunta al cambio de idioma (TG_IDIOMA)');
 
