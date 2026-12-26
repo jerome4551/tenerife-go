@@ -6,6 +6,9 @@
 # Guarda la respuesta oficial, sin modificar, en registro/gasolineras-canarias.json.
 # Si la descarga falla o el fichero no supera las comprobaciones, el run sale
 # en rojo y no se escribe nada en el repo.
+#
+# Desde el 26 de diciembre de 2026 baja con tools/bajar_carburantes.sh, como
+# precios-gasolineras.yml: el Ministerio no contesta a los servidores de GitHub.
 
 name: Registro gasolineras
 
@@ -14,34 +17,19 @@ on:
 
 permissions:
   contents: write
+  id-token: write
 
 jobs:
   descargar:
     runs-on: ubuntu-latest
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v5
 
       - name: Descargar registro (Canarias, comunidad 05)
         run: |
-          set -euo pipefail
           mkdir -p registro
-          RUTA="PreciosCarburantes/EstacionesTerrestres/FiltroCCAA/05"
-          OK=""
-          for BASE in "https://energia.serviciosmin.gob.es/ServiciosRestCarburantes" \
-                      "https://sedeaplicaciones.minetur.gob.es/ServiciosRESTCarburantes"; do
-            if curl -sS --fail --retry 3 --retry-delay 15 --max-time 120 \
-                 -H "Accept: application/json" \
-                 -o registro/descarga.tmp "$BASE/$RUTA"; then
-              OK="$BASE"
-              break
-            fi
-          done
-          if [ -z "$OK" ]; then
-            echo "::error::No se pudo descargar el registro desde ninguno de los dos dominios"
-            exit 1
-          fi
-          mv registro/descarga.tmp registro/gasolineras-canarias.json
-          echo "Descargado de $OK"
+          bash tools/bajar_carburantes.sh 05 registro/gasolineras-canarias.json
 
       - name: Comprobar y resumir
         env:

@@ -110,6 +110,9 @@ echo "════════ cada gasolinera, contra el registro, campo a camp
 control revisar_gasolineras.py python3 tools/revisar_gasolineras.py
 echo "════════ los precios de las gasolineras (las mas baratas de cada municipio, y la de cada una) ════════"
 control auditar_precios_gasolineras.py python3 tools/auditar_precios_gasolineras.py
+# Desde el 9 de diciembre de 2026 el Ministerio no contesta a los servidores de GitHub, y a un móvil sí. Los robots piden
+# los precios por una función del Supabase de Tenerife Go, en Irlanda: quién entra, a dónde sale y qué pasa si falla.
+control probar_puente_gasolineras.mjs node tools/probar_puente_gasolineras.mjs
 echo "════════ el boton «la gasolinera mas barata cerca de mi», en los once idiomas ════════"
 control auditar_gas_cerca.js node tools/auditar_gas_cerca.js "$PUERTO"
 echo; echo "════════ el municipio que dice cada ficha ════════"

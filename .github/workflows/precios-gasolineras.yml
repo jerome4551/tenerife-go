@@ -57,6 +57,13 @@
 #
 # Uso a mano: pestana Actions -> "Precios gasolineras" -> Run workflow, con
 # forzar=si (lo que sale por defecto): baja y escribe aunque no toque.
+#
+# 26 DE DICIEMBRE: LOS PRECIOS SE PIDEN DESDE EUROPA. Desde el 9 de diciembre el
+# Ministerio no contesta a los servidores de GitHub (tiempo agotado en todas las
+# pasadas) y a un movil si. tools/bajar_carburantes.sh los pide a traves de una
+# funcion del Supabase de Tenerife Go, en Irlanda, y si falla, directamente,
+# como antes. «id-token: write» es para el pase que GitHub firma en cada pasada
+# y con el que entra: no hay ninguna clave guardada. No da permiso para nada mas.
 
 name: Precios gasolineras
 
@@ -96,6 +103,7 @@ on:
 
 permissions:
   contents: write
+  id-token: write
 
 concurrency:
   group: precios-gasolineras
@@ -104,6 +112,7 @@ concurrency:
 jobs:
   precios:
     runs-on: ubuntu-latest
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v5
 
@@ -122,21 +131,9 @@ jobs:
           fi
           echo "evento=$EVENTO forzar=${FORZAR:-(no viene)} -> $(tail -1 "$GITHUB_OUTPUT")"
 
-      - name: Descargar el registro del Ministerio (Canarias)
+      - name: Descargar el registro del Ministerio (provincia de Santa Cruz de Tenerife)
         if: steps.toca.outputs.toca == 'si'
-        run: |
-          set -euo pipefail
-          RUTA="PreciosCarburantes/EstacionesTerrestres/FiltroCCAA/05"
-          for BASE in "https://energia.serviciosmin.gob.es/ServiciosRestCarburantes" \
-                      "https://sedeaplicaciones.minetur.gob.es/ServiciosRESTCarburantes"; do
-            if curl -sS --fail --retry 3 --retry-delay 15 --max-time 120 \
-                 -H "Accept: application/json" -o "$RUNNER_TEMP/registro.json" "$BASE/$RUTA"; then
-              echo "Descargado de $BASE"
-              exit 0
-            fi
-          done
-          echo "::error::No se pudo descargar el registro desde ninguno de los dos dominios"
-          exit 1
+        run: bash tools/bajar_carburantes.sh 38 "$RUNNER_TEMP/registro.json"
 
       - name: Las mas baratas de cada municipio, y el precio de cada una
         if: steps.toca.outputs.toca == 'si'
