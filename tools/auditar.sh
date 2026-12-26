@@ -453,6 +453,9 @@ control probar_cielo_mapa.js node tools/probar_cielo_mapa.js "$PUERTO"
 # La historia de Teide 1 (nota 161): donde esta, las cifras, que acertar la pregunta no apunte que alguien haya mirado al cielo,
 # lo que se guarda (el dia, en el movil) y que nada diga que el IAC colabora con la app.
 control probar_teide1.js node tools/probar_teide1.js "$PUERTO"
+# La brujula de «Apunte al cielo» y de «¿Qué estoy viendo?» (nota 166, 26-12-2026): tocar y levantar el movil en medio segundo
+# dejaba el cielo girado, hasta 124 grados, el rato entero y sin decirlo. Un iPhone simulado, que da los datos como WebKit.
+control probar_brujula.js node tools/probar_brujula.js "$PUERTO"
 echo; echo "════════ el perfil y los avatares ════════"
 # Desde el 22 de octubre de 2026. Los avatares (235 desde el 23, con los 36
 # paises de Europa, y 49 de oro) son SVG escritos a mano que la app pinta con

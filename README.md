@@ -580,7 +580,26 @@ de los sensores lleva además la precisión que da el sistema (±N°). Si aun
 así no cuadra se arrastra el cielo hasta que encaje. Nada de la cámara ni de
 los sensores sale del móvil (política de privacidad, 2). La comprobación
 elige solo entre lo que la carta pinta en ese momento: en el crepúsculo, lo
-que ya se ve.
+que ya se ve; y nada a más de 65° de altura, donde un grado de pulso son
+muchos de rumbo.
+
+**El norte se mide cuando se puede medir** (nota 166). Un iPhone da el rumbo de
+su borde de arriba, que con el móvil levantado apunta a cualquier sitio; el
+primero que da puede ser el de la última vez, y a veces dice él mismo que no
+vale. `BRUJULA`, el bloque común de `modulos/cielo.js` y `modulos/horizonte.js`
+(el mismo, letra a letra), lo mide con la pantalla hacia arriba y el móvil
+quieto, y levantado sigue con el giroscopio; aprende qué rumbo da ese móvil
+levantado y con eso corrige lo que el giroscopio se va yendo. Al volver de otra
+app los sensores arrancan de nuevo, con el cero donde les toque: se mide otra
+vez. **Si no se sabe dónde está el norte, se dice**, y el aviso se queda hasta
+que se sepa: baje un momento el móvil, haga el ocho, o póngalo usted con un
+astro o con el dedo (un Android sin brújula también sigue al móvil). Arriba van
+el rumbo y la altura del círculo («SE 135° ↑ 48°»); sin norte, solo la altura,
+y el círculo no nombra nada. Lo que se ajusta con el dedo vale una hora:
+corrige una brújula aquí y ahora. Todo lo que lea el rumbo o el giro de la
+pantalla pasa por ese bloque. `tools/probar_brujula.js` lo prueba con un iPhone
+simulado que da los datos como los de WebKit, 1.200 ratos al azar, y en la
+pantalla con ocho estrellas calculadas aparte.
 
 **Tu noche guiada.** Arriba de «Esta noche», las paradas de la noche
 calculadas de lo que está en el cielo a esa hora (ahora, si ya es de noche;

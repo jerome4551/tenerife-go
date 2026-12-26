@@ -40596,12 +40596,16 @@ function goToPlace(id){
 #cielo-vista { position: fixed; inset: 0; z-index: 8798; background: #02040c; color: #fff; overflow: hidden; touch-action: none; }
 #cielo-vista [hidden] { display: none !important; }
 #cielo-vista .cv-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-#cielo-vista .cv-lienzo { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+#cielo-vista .cv-lienzo { position: absolute; inset: 0; width: 100%; height: 100%; display: block; transition: opacity .25s; }
+#cielo-vista.cv-sin-norte .cv-lienzo { opacity: .3; }   /* aún no se sabe dónde está el norte: se enciende al encontrarlo (nota 166) */
 #cielo-vista .cv-arriba {
   position: absolute; left: 0; right: 0; top: 0; display: flex; align-items: center; gap: 6px;
   padding: calc(8px + var(--tg-arriba)) 10px 8px; background: linear-gradient(rgba(0,0,0,0.55), rgba(0,0,0,0));
 }
 #cielo-vista .cv-titulo { flex: 1; font-size: 0.8rem; font-weight: 800; color: #F5C76B; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+/* hacia donde se mira, rumbo y altura, debajo del nombre (nota 166) */
+#cielo-vista .cv-tit-n { display: block; font-size: 0.6875rem; line-height: 1.25; font-weight: 700; color: rgba(255,255,255,0.78); overflow: hidden; text-overflow: ellipsis; }
+#cielo-vista .cv-rumbo { display: block; font-size: 0.88rem; line-height: 1.3; font-variant-numeric: tabular-nums; }
 #cielo-vista .cv-btn {
   width: 36px; height: 36px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.2); background: rgba(10,14,28,0.6);
   backdrop-filter: blur(6px); color: #fff; font-size: 1rem; line-height: 1; cursor: pointer; padding: 0; flex-shrink: 0;

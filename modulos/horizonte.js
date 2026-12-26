@@ -21,12 +21,12 @@
    queda por encima de todo lo de delante se ve; lo demas, no. Con calima o nubes puede no verse lo
    que dice, y la pantalla lo avisa.
 
-   LOS SENSORES Y LA CAMARA, como «Apunte al cielo» (modulos/cielo.js): la orientacion del movil
-   con la matriz de la especificacion W3C, el rumbo de la brujula de iOS (webkitCompassHeading)
-   tomado con el movil inclinado hacia delante, la declinacion del WMM2025 en Izaña (HZ_DECL, la
-   misma tabla de datos/cielo.json) y un filtro de 90 ms. La camara de atras, con el campo de un
-   26 mm. Si los nombres no caen en su sitio, se arrastra a un lado; «↺» lo quita. Sin sensores
-   (un ordenador, o sin permiso) se arrastra para girar y se pellizca para acercar.
+   LOS SENSORES Y LA CAMARA, como «Apunte al cielo» (modulos/cielo.js): hacia donde mira el movil
+   lo dice BRUJULA (el mismo trozo, letra a letra, que alli: nota 166), con la declinacion del
+   WMM2025 en Izaña (HZ_DECL, la misma tabla de datos/cielo.json) y un filtro de 90 ms. Si no se
+   sabe donde esta el norte, se avisa y el rumbo de arriba no sale. La camara de atras, con el
+   campo de un 26 mm. Si los nombres no caen en su sitio, se arrastra a un lado; «↺» lo quita. Sin
+   sensores (un ordenador, o sin permiso) se arrastra para girar y se pellizca para acercar.
 
    NADA SALE DEL MOVIL: ni la posicion, ni la orientacion, ni la imagen de la camara (solo se
    enseña). Ver ppDatosSensores y ppDatosCamara en la politica de privacidad. No guarda nada.
@@ -111,6 +111,8 @@
     "hzArrastra": {"es": "Arrastre para girar", "en": "Drag to turn", "fr": "Glissez pour tourner", "de": "Zum Drehen wischen", "it": "Trascini per girare", "nl": "Sleep om te draaien", "zh": "拖动以转动", "zht": "拖曳以轉動", "bg": "Плъзнете, за да завъртите", "pl": "Przeciągnąć, aby obrócić", "ro": "Glisați pentru a roti"},
     "hzAyuda": {"es": "Levante el móvil y apunte al horizonte. Si los nombres no caen en su sitio, arrastre a un lado hasta que cuadren.", "en": "Hold up your phone and point it at the horizon. If the names are not in the right place, drag sideways until they line up.", "fr": "Levez le téléphone et pointez l’horizon. Si les noms ne tombent pas au bon endroit, faites glisser sur le côté jusqu’à ce qu’ils correspondent.", "de": "Halten Sie das Handy hoch und richten Sie es auf den Horizont. Wenn die Namen nicht an der richtigen Stelle stehen, wischen Sie zur Seite, bis sie passen.", "it": "Sollevi il telefono e lo punti verso l’orizzonte. Se i nomi non cadono al posto giusto, trascini di lato finché non coincidono.", "nl": "Houd uw telefoon omhoog en richt op de horizon. Staan de namen niet op de goede plek, sleep dan opzij tot ze kloppen.", "zh": "举起手机，对准地平线。如果名称没有对准实际位置，请左右拖动直到吻合。", "zht": "舉起手機，對準地平線。如果名稱沒有對準實際位置，請左右拖曳直到吻合。", "bg": "Вдигнете телефона и го насочете към хоризонта. Ако имената не застанат на мястото си, плъзнете встрани, докато съвпаднат.", "pl": "Wystarczy unieść telefon i skierować go na horyzont. Jeśli nazwy nie trafiają na swoje miejsce, przeciągnąć w bok, aż się zgodzą.", "ro": "Ridicați telefonul și îndreptați-l spre orizont. Dacă numele nu stau unde trebuie, glisați într-o parte până se potrivesc."},
     "hzCalibra": {"es": "La brújula va imprecisa: mueva el móvil dibujando un ocho.", "en": "The compass is inaccurate: move your phone in a figure of eight.", "fr": "La boussole est imprécise : faites un huit avec le téléphone.", "de": "Der Kompass ist ungenau: Bewegen Sie das Handy in Form einer Acht.", "it": "La bussola è imprecisa: muova il telefono disegnando un otto.", "nl": "Het kompas is onnauwkeurig: beweeg uw telefoon in de vorm van een acht.", "zh": "指南针不够准确：请拿着手机画“8”字。", "zht": "指南針不夠準確：請拿著手機畫「8」字。", "bg": "Компасът е неточен: движете телефона, като описвате осмица.", "pl": "Kompas jest niedokładny: wystarczy poruszać telefonem po ósemce.", "ro": "Busola este imprecisă: mișcați telefonul desenând un opt."},
+    "hzNorteBaje": {"es": "Para encontrar el norte, baje un momento el móvil con la pantalla hacia arriba y vuelva a levantarlo.", "en": "To find north, lower the phone for a moment with the screen facing up, then raise it again.", "fr": "Pour trouver le nord, baissez un instant le téléphone, écran vers le haut, puis relevez-le.", "de": "Um Norden zu finden, senken Sie das Handy kurz mit dem Display nach oben und heben Sie es dann wieder an.", "it": "Per trovare il nord, abbassi un momento il telefono con lo schermo verso l’alto e poi lo rialzi.", "nl": "Laat de telefoon even zakken met het scherm naar boven en til hem dan weer op: zo vindt hij het noorden.", "zh": "要找到北方，请先把手机放低片刻，屏幕朝上，然后再举起来。", "zht": "要找到北方，請先把手機放低片刻，螢幕朝上，然後再舉起來。", "bg": "За да се намери север, свалете за момент телефона с екрана нагоре и пак го вдигнете.", "pl": "Aby znaleźć północ, wystarczy na chwilę opuścić telefon ekranem do góry i znów go unieść.", "ro": "Pentru a găsi nordul, coborâți telefonul o clipă cu ecranul în sus, apoi ridicați-l din nou."},
+    "hzNorteSuelto": {"es": "Este móvil no tiene brújula: la vista sigue sus movimientos, pero no sabe dónde está el norte. Arrastre a un lado hasta que los nombres cuadren con lo que ve.", "en": "This phone has no compass: the view follows its movements but does not know where north is. Drag sideways until the names line up with what you see.", "fr": "Ce téléphone n’a pas de boussole : la vue suit ses mouvements, mais ne sait pas où est le nord. Faites glisser sur le côté jusqu’à ce que les noms correspondent à ce que vous voyez.", "de": "Dieses Handy hat keinen Kompass: Die Ansicht folgt seinen Bewegungen, weiß aber nicht, wo Norden ist. Wischen Sie zur Seite, bis die Namen zu dem passen, was Sie sehen.", "it": "Questo telefono non ha la bussola: la vista segue i suoi movimenti, ma non sa dov’è il nord. Trascini di lato finché i nomi corrispondono a ciò che vede.", "nl": "Deze telefoon heeft geen kompas: het beeld volgt zijn bewegingen, maar weet niet waar het noorden is. Sleep opzij tot de namen kloppen met wat u ziet.", "zh": "这部手机没有指南针：画面会随手机转动，但不知道北方在哪。请左右拖动，直到名称与您看到的一致。", "zht": "這支手機沒有指南針：畫面會隨手機轉動，但不知道北方在哪。請左右拖曳，直到名稱與您看到的一致。", "bg": "Този телефон няма компас: изгледът следва движенията му, но не знае къде е север. Плъзнете настрани, докато имената съвпаднат с това, което виждате.", "pl": "Ten telefon nie ma kompasu: widok podąża za jego ruchami, ale nie wie, gdzie jest północ. Wystarczy przeciągnąć w bok, aż nazwy będą pasować do tego, co widać.", "ro": "Acest telefon nu are busolă: imaginea îi urmează mișcările, dar nu știe unde este nordul. Glisați într-o parte până când numele se potrivesc cu ce vedeți."},
     "hzQuitarAjuste": {"es": "Quitar el ajuste de la brújula", "en": "Remove the compass adjustment", "fr": "Annuler le réglage de la boussole", "de": "Kompasskorrektur zurücksetzen", "it": "Annulla la regolazione della bussola", "nl": "Kompascorrectie wissen", "zh": "取消指南针校正", "zht": "取消指南針校正", "bg": "Премахни корекцията на компаса", "pl": "Usuń korektę kompasu", "ro": "Anulați ajustarea busolei"},
     "hzKm": {"es": "{n} km", "en": "{n} km", "fr": "{n} km", "de": "{n} km", "it": "{n} km", "nl": "{n} km", "zh": "{n} 公里", "zht": "{n} 公里", "bg": "{n} км", "pl": "{n} km", "ro": "{n} km"},
     "hzM": {"es": "{n} m", "en": "{n} m", "fr": "{n} m", "de": "{n} m", "it": "{n} m", "nl": "{n} m", "zh": "{n} 米", "zht": "{n} 公尺", "bg": "{n} м", "pl": "{n} m", "ro": "{n} m"},
@@ -429,7 +431,8 @@
     'html.hz-abierto,html.hz-abierto body{overflow:hidden;}',
     'html.hz-abierto .pwa-install-banner.show{visibility:hidden;pointer-events:none;}',
     '#hz-vista .hz-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;}',
-    '#hz-vista .hz-lienzo{position:absolute;inset:0;width:100%;height:100%;display:block;}',
+    '#hz-vista .hz-lienzo{position:absolute;inset:0;width:100%;height:100%;display:block;transition:opacity .25s;}',
+    '#hz-vista.hz-sin-norte .hz-lienzo{opacity:.3;}',
     '#hz-vista .hz-arriba{position:absolute;left:0;right:0;top:0;display:flex;align-items:center;gap:8px;',
     'padding:calc(8px + var(--tg-arriba)) max(10px,env(safe-area-inset-right,0px)) 8px max(10px,env(safe-area-inset-left,0px));',
     'background:linear-gradient(rgba(8,12,20,.82),rgba(8,12,20,0));}',
@@ -508,7 +511,169 @@
   }
   function cerrarTxt() { return (typeof tx === 'function' && tx('ariaCerrar')) || '✕'; }
 
-  var VI = null, SEN = { n: 0 };
+  /* BRUJULA-COMUN ── hacia dónde mira el móvil (nota 166, 26 de diciembre de 2026). Este trozo está dos veces, letra a
+     letra: en modulos/cielo.js («Apunte al cielo») y en modulos/horizonte.js («¿Qué estoy viendo?»). Cada módulo se vale
+     solo, y tools/probar_brujula.js no deja que se separen.
+
+     ANDROID da «deviceorientationabsolute»: la orientación ya va respecto al norte magnético.
+     EL IPHONE, NO. Su alfa se cuenta desde donde estaba el móvil al empezar (Core Motion con su marco por defecto,
+     xArbitraryZVertical), y el norte llega aparte, en webkitCompassHeading. Lo que hace WebKit está en su código
+     (WebCoreMotionManager.mm) y lo que vale un rumbo, en la documentación de CLHeading. De ahí, lo que no se hacía:
+       · hasta que llega el primer rumbo, WebKit manda «0» con precisión −1; y con precisión negativa, dice Apple, el rumbo
+         no vale. Se tomaba igual: a quien tocaba el botón y levantaba el móvil enseguida le quedaba el cielo girado
+         (124 grados en la prueba) hasta que volvía a bajarlo, y sin un aviso;
+       · el rumbo es el de la parte de arriba del móvil, que apuntando al cielo mira hacia atrás, y Apple no dice qué da
+         entonces. Por eso se mide con la pantalla hacia quien lee y, levantado, lo sostiene el giroscopio. Lo que da
+         levantado ese iPhone se aprende comparando (medido abajo, ¿con cuál cuadra?), de diez en diez grados de altura, y
+         se recuerda: la vez siguiente ya se puede medir también con el móvil arriba;
+       · llega con retraso: midiendo mientras se gira, las estrellas se arrastraban 22 grados. Girando no se mide;
+       · lo primero que llega puede ser el rumbo de la última vez que se usó: se espera a que cambie;
+       · al irse a otra app o apagar la pantalla, WebKit para los sensores (Page.cpp, setIsVisibleInternal), y al volver los arranca
+         con el cero de alfa donde le toque. Se seguía con el norte de antes, y el cielo quedaba girado, sin decirlo. Se mide de
+         nuevo (parada);
+       · en un iPad, screen.orientation.angle se cuenta desde apaisado (ScreenOrientationType.h) y los sensores, desde de
+         pie: el cielo salía tumbado. window.orientation se cuenta como los sensores.
+     UN MÓVIL SIN BRÚJULA (hay Android que no la llevan) da «deviceorientation», que sigue los movimientos sin saber dónde
+     está el norte: antes se quedaba en «a mano»; ahora se mueve con el móvil y el norte se le da con un astro o con el dedo.
+     Sin un norte que valga, estado() lo dice, y quien lo usa avisa en vez de enseñar un cielo cualquiera. */
+  var BRUJULA = (function () {
+    var G = Math.PI / 180;
+    function dif(a) { a %= 360; return a > 180 ? a - 360 : (a <= -180 ? a + 360 : a); }
+    function az(v) { return Math.atan2(v[0], v[1]) / G; }
+    function llano(v) { return Math.hypot(v[0], v[1]); }
+    function girar(v, d) { var c = Math.cos(d * G), s = Math.sin(d * G); return [v[0] * c + v[1] * s, -v[0] * s + v[1] * c, v[2]]; }
+    /* la matriz de la especificación DeviceOrientation (W3C), R = Rz(alfa) Rx(beta) Ry(gamma): los ejes del móvil en
+       este-norte-arriba. x, su derecha; y, su parte de arriba; z, hacia quien lo mira; la cámara mira hacia −z */
+    function ejes(K) {
+      var a = K.a * G, b = K.b * G, g = K.g * G;
+      var cA = Math.cos(a), sA = Math.sin(a), cB = Math.cos(b), sB = Math.sin(b), cG = Math.cos(g), sG = Math.sin(g);
+      var z = [cA * sG + sA * sB * cG, sA * sG - cA * sB * cG, cB * cG];
+      return { x: [cA * cG - sA * sB * sG, sA * cG + cA * sB * sG, -cB * sG], y: [-sA * cB, cA * cB, sB], z: z, f: [-z[0], -z[1], -z[2]] };
+    }
+    /* lo girada que está la pantalla respecto a los sensores */
+    function pantalla(K) {
+      if (typeof window.orientation === 'number') return window.orientation;
+      var o = null; try { o = window.screen.orientation; } catch (e) {}
+      if (!o) return 0;
+      if (K.clase === 'ios') return { 'landscape-primary': 90, 'portrait-secondary': 180, 'landscape-secondary': 270 }[o.type] || 0;
+      return typeof o.angle === 'number' ? o.angle : 0;
+    }
+    /* lo aprendido: {"2":"c"} es «con la cámara entre 20 y 30 grados de altura, el rumbo que da es el de la cámara»; "a", el de
+       la parte de arriba. Son 60 datos seguidos (un segundo) para apuntarlo, y diez en contra lo borran */
+    var CLAVE = 'tgo_brujula_v1';
+    function sabido() { try { var x = JSON.parse(localStorage.getItem(CLAVE)); if (x && typeof x === 'object') return x; } catch (e) {} return {}; }
+    function aprender(K, zona, quien) {
+      var S = K.sabe;
+      if (K.voto !== zona + quien) { K.voto = zona + quien; K.votos = 0; }
+      K.votos++;
+      if (S[zona] === quien) return;
+      if (S[zona] ? K.votos < 10 : K.votos < 60) return;
+      if (S[zona]) delete S[zona]; else S[zona] = quien;
+      try { localStorage.setItem(CLAVE, JSON.stringify(S)); } catch (e) {}
+    }
+    /* clase: 'abs' (el norte viene dado), 'ios' (llega aparte) o 'suelta' (no hay). off: lo que hay que girar alfa para que
+       su norte sea el magnético, o null si aún no se sabe nada. firme: medido como es debido */
+    function nueva() { return { n: 0, clase: null, a: 0, b: 0, g: 0, prec: null, off: null, firme: false, buenas: 0, w: 0, t: 0, salta: false, sabe: sabido() }; }
+    /* la página se ha ido y ha vuelto: con el siguiente dato se empieza de nuevo, y solo queda lo aprendido */
+    function parada(K) { K.corte = true; }
+    function dato(K, e) {
+      var t = e.timeStamp > 0 ? e.timeStamp : performance.now();
+      if (K.n && (K.corte || t - K.t > 5000)) { Object.keys(K).forEach(function (k) { delete K[k]; }); Object.assign(K, nueva()); K.salta = true; }
+      var dt = K.n ? Math.min(250, Math.max(1, t - K.t)) : 16;
+      var clase = e.type === 'deviceorientationabsolute' || e.absolute === true ? 'abs' : (typeof e.webkitCompassHeading === 'number' ? 'ios' : 'suelta');
+      if (K.clase !== clase) { if (K.clase) K.salta = true; K.clase = clase; K.off = clase === 'abs' ? 0 : null; K.firme = clase === 'abs'; }
+      /* lo deprisa que gira, en grados por segundo, sin el temblor de la mano */
+      if (K.n) K.w += (1 - Math.exp(-dt / 120)) * (dif(e.alpha - K.a) / dt * 1000 - K.w);
+      if (Math.abs(K.w) > 25) K.tGiro = t;
+      if (!K.n) K.t1 = t;
+      K.n++; K.t = t; K.a = e.alpha; K.b = e.beta; K.g = e.gamma;
+      if (clase === 'ios') medir(K, e.webkitCompassHeading, typeof e.webkitCompassAccuracy === 'number' ? e.webkitCompassAccuracy : 0, t, dt);
+    }
+    function medir(K, h, prec, t, dt) {
+      K.prec = prec;
+      if (!(prec >= 0) || !(h >= 0)) { K.sinValer = K.sinValer || t; K.vivo = true; return; }      // el que venga después ya es de ahora
+      K.sinValer = 0;
+      if (K.h0 === undefined) { K.h0 = h; K.th = t; }
+      if (h !== K.h0 || t - K.th > 2500) K.vivo = true;            // en la mano cambia enseguida; en una mesa, no
+      if (!K.vivo) return;                                        // puede ser el de la última vez
+      var E = ejes(K), ay = az(E.y), af = az(E.f), hy = llano(E.y), hf = llano(E.f), ref = ay, zona = null, dicho = null;
+      /* leyendo: la pantalla mira hacia arriba. Hasta 55 grados de inclinación el rumbo es el de la parte de arriba, como dice
+         Apple; hasta 70, si la cámara mira al mismo lado y da igual cuál sea */
+      var leyendo = E.z[2] > 0.2, claro = leyendo && (hy > 0.57 || (hy > 0.34 && Math.abs(dif(af - ay)) < 8));
+      var quieto = K.tGiro === undefined || t - K.tGiro > 200;
+      if (claro) { K.pista = dif(h - ay); K.tPista = t; }          // aunque sea un solo dato y girando: dice de qué lado está el norte
+      /* levantado entre 10 y 70 grados y derecho: el rumbo es el de la cámara o el de la parte de arriba, que mira al revés */
+      if (E.f[2] > 0.17 && hf > 0.34 && Math.abs(dif(af - ay - 180)) < 5) {
+        zona = String(Math.floor(Math.asin(E.f[2]) / G / 10)); dicho = K.sabe[zona];
+        if (K.medido && quieto) {
+          var dc = Math.abs(dif(h - af - K.off));
+          if (dc < 25) aprender(K, zona, 'c'); else if (dc > 155) aprender(K, zona, 'a');
+        }
+        /* si se levantó antes de poder medir, lo que se alcanzó a ver abajo dice cuál de los dos es */
+        if (!dicho && !K.firme && K.pista !== undefined && t - K.tPista < 20000) {
+          var pc = Math.abs(dif(h - af - K.pista)); dicho = pc < 45 ? 'c' : (pc > 135 ? 'a' : null);
+        }
+        if (dicho) { claro = true; ref = dicho === 'c' ? af : ay; }
+      }
+      /* el rumbo que llega se midió hace un cuarto de segundo: recién cambiada la postura, todavía es el de la otra */
+      if (!claro) K.tOtra = t; else if (K.tOtra !== undefined && t - K.tOtra < 250) quieto = false;
+      if (!K.firme) {
+        /* mientras no se pueda medir: leyendo, la parte de arriba; levantado, la cámara, que es lo que cuentan que dan los iPhone */
+        var d0 = dif(h - (claro ? ref : (leyendo ? ay : (hf > 0.25 ? af : ay + 180))));
+        if (K.off === null || Math.abs(dif(d0 - K.off)) > 20) { K.off = d0; K.salta = true; }
+        else if (quieto) K.off = dif(K.off + dif(d0 - K.off) * (1 - Math.exp(-dt / 300)));
+        if (!claro || !quieto) { K.buenas = 0; return; }
+        if (++K.buenas < (zona ? 15 : 4)) return;
+        K.firme = true; K.medido = !zona; K.off = dif(h - ref); K.tFirme = K.t0 = t; K.precFirme = prec; K.salta = true;
+        if (!zona) K.tAbajo = t;
+        return;
+      }
+      if (!claro || !quieto || (K.fijo && t < K.fijo)) return;     // recién cuadrado con un astro, manda el astro
+      if (prec > 30 && prec > 1.5 * K.precFirme && t - K.tFirme < 120000) return;       // hierro cerca: valía más lo de antes
+      var d = dif(dif(h - ref) - K.off);
+      if (zona) {
+        /* arriba solo se corrige lo que el giroscopio se va yendo, al minuto y despacio: lo de abajo se midió mejor */
+        if (Math.abs(d) > 12 || (K.tAbajo && t - K.tAbajo < 60000)) return;
+        K.off = dif(K.off + d * (1 - Math.exp(-dt / 20000)));
+      } else if (Math.abs(d) > 12) {
+        /* un salto: o iOS acaba de calibrarla o algo la desvía. Si se queda ahí, vale */
+        if (!K.tRaro || t - K.tUlt > 400) K.tRaro = t;
+        K.tUlt = t;
+        if (t - K.tRaro < (t - K.t0 < 3000 ? 400 : 1500)) return;
+        K.off = dif(K.off + d); K.tRaro = 0; K.salta = true;
+      } else { K.tRaro = 0; K.off = dif(K.off + d * (1 - Math.exp(-dt / 800))); }
+      if (!zona) { K.medido = true; K.tAbajo = t; }
+      K.tFirme = t; K.precFirme = prec;
+    }
+    /* 'lista'; 'baje' (hay brújula, pero no se ha podido medir con el móvil bajado, o hace ya diez minutos: el giroscopio
+       solo se va yendo); 'mala' (iOS dice que su rumbo no vale); 'suelta' (sin brújula); 'espera' (aún es pronto) */
+    function estado(K) {
+      if (!K.n) return 'espera';
+      if (K.clase === 'abs') return 'lista';
+      if (K.clase === 'suelta') return K.puesto ? 'lista' : 'suelta';
+      if (K.firme) return K.t - Math.max(K.tFirme, K.fijo ? K.fijo - 600000 : 0) > 600000 ? 'baje' : 'lista';
+      if (K.h0 === undefined || (K.sinValer && K.t - K.sinValer > 1500)) return K.t - K.t1 > 2500 ? 'mala' : 'espera';
+      return K.t - K.t1 > (K.vivo ? 1200 : 2700) ? 'baje' : 'espera';
+    }
+    /* adelante, arriba y derecha de lo que se ve, en este-norte-arriba. giro: la declinación y el ajuste a mano. azSin: hacia
+       dónde se miraba, para no saltar mientras no se sepa el norte */
+    function base(K, giro, azSin) {
+      var E = ejes(K), th = pantalla(K) * G, c = Math.cos(th), s = Math.sin(th);
+      if (K.off === null) K.off = dif((azSin || 0) - giro - az(llano(E.f) > 0.1 ? E.f : E.y));
+      giro += K.off;
+      var de = function (i) { return c * E.x[i] - s * E.y[i]; }, ar = function (i) { return s * E.x[i] + c * E.y[i]; };
+      return { f: girar(E.f, giro), u: girar([ar(0), ar(1), ar(2)], giro), r: girar([de(0), de(1), de(2)], giro) };
+    }
+    /* cuadrado con un astro o con el dedo: diez minutos sin hacer caso a la brújula, que es la que iba mal */
+    function cuadrada(K) {
+      K.fijo = K.t + 600000; K.puesto = true;
+      if (K.clase === 'ios' && !K.firme) { K.firme = true; K.tFirme = K.t0 = K.t; K.precFirme = 99; }
+    }
+    function soltar(K) { K.fijo = 0; K.puesto = false; }
+    return { nueva: nueva, dato: dato, parada: parada, estado: estado, base: base, cuadrada: cuadrada, soltar: soltar };
+  })();
+  /* fin de BRUJULA-COMUN */
+  var VI = null, SEN = BRUJULA.nueva();
 
   function montar() {
     var d = el('div'); d.id = 'hz-vista';
@@ -532,7 +697,7 @@
     var cRumbo = el('div', 'hz-chip'); cRumbo.setAttribute('aria-hidden', 'true');
     var cModo = el('div', 'hz-chip'); cModo.hidden = true;
     var cAjuste = el('button', 'hz-chip'); cAjuste.type = 'button'; cAjuste.hidden = true;
-    cAjuste.addEventListener('click', function () { VI.ajuste = 0; pintarChips(); pedirCuadro(); });
+    cAjuste.addEventListener('click', function () { VI.ajuste = 0; BRUJULA.soltar(SEN); pintarChips(); pedirCuadro(); });
     /* «?»: «Cómo funciona», la leyenda de este modo (1 de diciembre de 2026: abrirComo, abajo). Va a la
        izquierda del rumbo, en su misma fila: la columna no crece hacia abajo, donde salen los avisos */
     var cComo = el('button', 'hz-chip hz-como', '?'); cComo.type = 'button';
@@ -802,63 +967,52 @@
   function escucharSensores() {
     if (!VI) return;
     VI.tipoEv = VI.evento || ('ondeviceorientationabsolute' in window ? 'deviceorientationabsolute' : 'deviceorientation');
+    VI.desdeSen = performance.now();
     window.addEventListener(VI.tipoEv, alGirar, true);
+    if (!VI.evento && VI.tipoEv !== 'deviceorientation') window.addEventListener('deviceorientation', alGirar, true);
     avisar(t('hzSensoresEspera'), 0);
     VI.espera = setTimeout(function () { if (VI && !SEN.n) sinSensores('nada'); }, 2500);
   }
+  function dejarDeEscuchar() {
+    window.removeEventListener('deviceorientationabsolute', alGirar, true);
+    window.removeEventListener('deviceorientation', alGirar, true);
+  }
   function alGirar(e) {
     if (!VI || e.alpha === null || e.beta === null || e.gamma === null || e.alpha === undefined) return;
-    SEN.n++;
-    SEN.a = e.alpha; SEN.b = e.beta; SEN.g = e.gamma;
-    SEN.abs = e.type === 'deviceorientationabsolute' || e.absolute === true;
-    SEN.ios = typeof e.webkitCompassHeading === 'number' && e.webkitCompassHeading >= 0 ? e.webkitCompassHeading : null;
-    SEN.prec = typeof e.webkitCompassAccuracy === 'number' ? e.webkitCompassAccuracy : null;
+    if (e.type !== VI.tipoEv) {                               // sin norte: solo si el que lo trae no llega
+      if (SEN.clase === 'abs' || (!e.absolute && performance.now() - VI.desdeSen < 1200)) return;
+    } else if (!VI.evento && VI.tipoEv !== 'deviceorientation') window.removeEventListener('deviceorientation', alGirar, true);
+    BRUJULA.dato(SEN, e);
     if (SEN.n === 1) {
       clearTimeout(VI.espera); VI.V.sensores = true; VI.sinSensor = false;
-      avisar(t('hzAyuda'), 7000); pintarChips(); pedirCuadro();
+      if (!VI.estrenada) { VI.estrenada = true; avisar(t('hzAyuda'), 7000); }      // al volver de otra app, ya lo sabe
+      pintarChips(); pedirCuadro();
     }
+  }
+  /* si no se sabe donde esta el norte, se dice, y el aviso se queda hasta que se sepa (nota 166) */
+  var AVISO_NORTE = { baje: 'hzNorteBaje', mala: 'hzCalibra', suelta: 'hzNorteSuelto' };
+  function vigilarNorte() {
+    var e = VI.V.sensores ? BRUJULA.estado(SEN) : 'espera', k = AVISO_NORTE[e] || null;
+    if (k && (k !== VI.avisoNorte || !VI.aviso.classList.contains('visto'))) avisar(t(k), 0);
+    else if (!k && VI.avisoNorte && VI.aviso.textContent === t(VI.avisoNorte)) avisar('');
+    if (e === 'lista' && SEN.prec > 25 && !VI.avisoCal && !SEN.puesto) { VI.avisoCal = true; avisar(t('hzCalibra'), 9000); }
+    VI.avisoNorte = k; VI.norte = e;
+    VI.d.classList.toggle('hz-sin-norte', e === 'baje' || e === 'mala');      // apagado mientras no este en su sitio; sin brujula no, que se cuadra mirandolo
   }
   function sinSensores(motivo) {
     if (!VI) return;
-    window.removeEventListener('deviceorientationabsolute', alGirar, true);
-    window.removeEventListener('deviceorientation', alGirar, true);
+    dejarDeEscuchar();
     VI.V.sensores = false; VI.sinSensor = true;
     avisar(t(motivo === 'permiso' ? (window.TGO_NATIVO ? 'hzSensoresPermisoApp' : 'hzSensoresPermiso') : 'hzSensoresNo'), 9000);
     pintarChips(); pedirCuadro();
   }
-  function anguloPantalla() {
-    try { if (screen.orientation && typeof screen.orientation.angle === 'number') return screen.orientation.angle; } catch (e) {}
-    return typeof window.orientation === 'number' ? window.orientation : 0;
-  }
-  function girarVertical(v, d) { var c = Math.cos(d * RAD), s = Math.sin(d * RAD); return [v[0] * c + v[1] * s, -v[0] * s + v[1] * c, v[2]]; }
   function rumboDe(v) { return norm360(Math.atan2(v[0], v[1]) / RAD); }
   function pto(a, b) { return a[0] * b[0] + a[1] * b[1] + a[2] * b[2]; }
   function cruz(a, b) { return [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]]; }
   function unir(v) { var n = Math.hypot(v[0], v[1], v[2]) || 1; return [v[0] / n, v[1] / n, v[2] / n]; }
-  function baseSensores(fecha) {
-    var a = SEN.a * RAD, b = SEN.b * RAD, g = SEN.g * RAD;
-    var cA = Math.cos(a), sA = Math.sin(a), cB = Math.cos(b), sB = Math.sin(b), cG = Math.cos(g), sG = Math.sin(g);
-    var x = [cA * cG - sA * sB * sG, sA * cG + cA * sB * sG, -cB * sG];
-    var y = [-sA * cB, cA * cB, sB];
-    var z = [cA * sG + sA * sB * cG, sA * sG - cA * sB * cG, cB * cG];
-    var f = [-z[0], -z[1], -z[2]];
-    var th = anguloPantalla() * RAD, c = Math.cos(th), s = Math.sin(th);
-    var u = [s * x[0] + c * y[0], s * x[1] + c * y[1], s * x[2] + c * y[2]];
-    var giro = declinacionHoy(fecha) + VI.ajuste;
-    if (!SEN.abs && SEN.ios !== null) {
-      var adelante = SEN.b > 10 && SEN.b < 80 && Math.abs(SEN.g) < 35;
-      var hv = Math.hypot(y[0], y[1]) > 0.25 ? y : f;
-      var dif = ((SEN.ios - rumboDe(hv)) + 540) % 360 - 180;
-      if (SEN.offIOS === undefined || (adelante && SEN.offProv)) { SEN.offIOS = dif; SEN.offProv = !adelante; }
-      else if (adelante) SEN.offIOS += (((dif - SEN.offIOS) + 540) % 360 - 180) * 0.08;
-      giro += SEN.offIOS;
-      if (SEN.prec !== null && SEN.prec > 25 && !VI.avisoCal) { VI.avisoCal = true; avisar(t('hzCalibra'), 9000); }
-    }
-    return { f: girarVertical(f, giro), u: girarVertical(u, giro) };
-  }
   function suavizar(B, dt) {
     var k = 1 - Math.exp(-dt / 0.09), s = SEN.suave;
-    if (!s || dt > 1) { SEN.suave = { f: B.f.slice(), u: B.u.slice() }; s = SEN.suave; }
+    if (!s || dt > 1 || SEN.salta) { SEN.suave = { f: B.f.slice(), u: B.u.slice() }; s = SEN.suave; SEN.salta = false; }   // otro norte: de golpe
     else for (var i = 0; i < 3; i++) { s.f[i] += k * (B.f[i] - s.f[i]); s.u[i] += k * (B.u[i] - s.u[i]); }
     var f = unir(s.f), d = pto(s.u, f), u = unir([s.u[0] - d * f[0], s.u[1] - d * f[1], s.u[2] - d * f[2]]);
     s.f = f; s.u = u;
@@ -928,12 +1082,14 @@
     if (w && h && (cv.width !== w || cv.height !== h)) { cv.width = w; cv.height = h; }
     V.dpr = dpr; V.W = cv.width; V.H = cv.height;
     try { V.yTope = (VI.fila2.getBoundingClientRect().bottom + 8) * dpr; } catch (e) { V.yTope = 120 * dpr; }
-    V.base = (V.sensores && SEN.n) ? suavizar(baseSensores(new Date()), dt) : baseManual(V);
+    V.base = (V.sensores && SEN.n) ? suavizar(BRUJULA.base(SEN, declinacionHoy(new Date()) + VI.ajuste, V.az), dt) : baseManual(V);
+    V.sinNorte = V.sensores && BRUJULA.estado(SEN) !== 'lista';
     V.F = focal(V);
     dibujar(V);
     lectura(V);
     objetivo(V);
-    var az = rumboDe(V.base.f), rt = rumboTxt(az) + ' ' + Math.round(az) % 360 + '°';
+    if (VI.tNorte === undefined || ahora - VI.tNorte > 330) { VI.tNorte = ahora; vigilarNorte(); }
+    var az = rumboDe(V.base.f), rt = V.sinNorte ? (AVISO_NORTE[VI.norte] ? '⚠️' : '…') : rumboTxt(az) + ' ' + Math.round(az) % 360 + '°';
     if (VI.cRumbo.textContent !== rt) VI.cRumbo.textContent = rt;
     if (vivo) VI.anim = requestAnimationFrame(cuadro);
   }
@@ -1047,9 +1203,10 @@
     }
   }
   function enPantalla(x) { for (var i = 0; i < VI.dibujados.length; i++) if (VI.dibujados[i].r === x) return true; return false; }
-  /* abajo: lo elegido, o lo que hay en la mira, o a que distancia queda el horizonte */
+  /* abajo: lo elegido, o lo que hay en la mira, o a que distancia queda el horizonte. Sin saber donde esta el norte diria
+     un monte por otro: no dice nada, ni hay flecha hacia lo buscado, y el aviso de arriba dice que hacer (nota 166) */
   function lectura(V) {
-    var R = VI.R, n = '', s = '';
+    var R = V.sinNorte ? null : VI.R, n = '', s = '';
     if (R) {
       var x = (VI.sel && enPantalla(VI.sel)) ? VI.sel : null;
       if (!x) { var dmin = 22 * V.dpr; VI.dibujados.forEach(function (q) { var dd = Math.abs(q.x - V.W / 2); if (dd < dmin) { dmin = dd; x = q.r; } }); }
@@ -1066,7 +1223,7 @@
   /* lo buscado desde la lista: una flecha al borde hasta que entra en la mira (y el movil vibra) */
   function objetivo(V) {
     var x = VI.obj, E = VI.objEl;
-    if (!x || !V.sensores) { E.hidden = true; return; }
+    if (!x || !V.sensores || V.sinNorte) { E.hidden = true; return; }
     var p = proy(V, x.az, x.tg);
     if (p && p[0] > 0 && p[0] < V.W && p[1] > V.yTope && p[1] < V.H) {
       E.hidden = true;
@@ -1100,9 +1257,11 @@
     });
     cv.addEventListener('pointermove', function (e) {
       if (!VI || !VI.ptrs[e.pointerId]) return;
-      var q = VI.ptrs[e.pointerId], dx = e.clientX - q.x, dy = e.clientY - q.y;
-      q.x = e.clientX; q.y = e.clientY;
-      var ids = Object.keys(VI.ptrs), V = VI.V;
+      var q = VI.ptrs[e.pointerId], ids = Object.keys(VI.ptrs), V = VI.V;
+      /* un toque siempre tiembla unos pixeles: hasta 8 (16 con los sensores, donde girar es cambiar el norte) no es arrastrar (nota 166) */
+      if (!q.arrastra && ids.length === 1 && Math.hypot(e.clientX - q.x0, e.clientY - q.y0) < (V.sensores ? 16 : 8)) { q.x = e.clientX; q.y = e.clientY; return; }
+      var dx = q.arrastra ? e.clientX - q.x : 0, dy = q.arrastra ? e.clientY - q.y : 0;
+      q.arrastra = true; q.x = e.clientX; q.y = e.clientY;
       if (ids.length >= 2 && VI.pinza) {
         var a = VI.ptrs[ids[0]], b = VI.ptrs[ids[1]], dd = Math.hypot(a.x - b.x, a.y - b.y) || 1;
         if (V.camara) VI.cal = Math.max(0.6, Math.min(1.8, VI.pinza.cal0 * dd / VI.pinza.d0));
@@ -1110,7 +1269,12 @@
         pedirCuadro(); return;
       }
       var por = (V.F ? 2 * Math.atan(V.W / 2 / V.F) / RAD : V.fov) / Math.max(1, cv.clientWidth);
-      if (V.sensores) { VI.ajuste = Math.max(-60, Math.min(60, VI.ajuste - dx * por)); pintarChips(); }
+      if (V.sensores) {
+        var aj = VI.ajuste - dx * por;
+        VI.ajuste = SEN.clase === 'suelta' ? (aj + 540) % 360 - 180 : Math.max(-60, Math.min(60, aj));      // sin brujula, lo que haga falta
+        if (dx) BRUJULA.cuadrada(SEN);
+        pintarChips();
+      }
       else { V.az = norm360(V.az - dx * por); V.alt = Math.max(-25, Math.min(30, V.alt + dy * por)); }
       pedirCuadro();
     });
@@ -1118,7 +1282,9 @@
       if (!VI || !VI.ptrs[e.pointerId]) return;
       var q = VI.ptrs[e.pointerId];
       delete VI.ptrs[e.pointerId];
-      if (Object.keys(VI.ptrs).length < 2) VI.pinza = null;
+      var quedan = Object.keys(VI.ptrs);
+      if (VI.pinza && quedan.length === 1) { var o = VI.ptrs[quedan[0]]; o.arrastra = false; o.x0 = o.x; o.y0 = o.y; o.t0 = -1e9; }     // al soltar un dedo de la pinza, el otro ni gira ni toca
+      if (quedan.length < 2) VI.pinza = null;
       if (e.type === 'pointerup' && Math.hypot(e.clientX - q.x0, e.clientY - q.y0) < 8 && performance.now() - q.t0 < 500) tocar(e.clientX, e.clientY);
     }
     cv.addEventListener('pointerup', fin);
@@ -1159,7 +1325,7 @@
   function alVisibilidad() {
     if (!VI) return;
     if (document.hidden) { pararCamara(); despierto(false); }
-    else { despierto(true); if (VI.V.camara) camara(true); pedirCuadro(); }
+    else { BRUJULA.parada(SEN); despierto(true); if (VI.V.camara) camara(true); pedirCuadro(); }      // los sensores arrancan otra vez (nota 166)
   }
   /* opc.permiso: la promesa de DeviceOrientationEvent.requestPermission(), pedida en el mismo
      toque que abre (iOS solo la deja pedir ahi; modulos/pase.js la pide antes de cargar esto).
@@ -1208,8 +1374,7 @@
   function cerrarYa() {
     if (!VI) return;
     var v = VI;
-    window.removeEventListener('deviceorientationabsolute', alGirar, true);
-    window.removeEventListener('deviceorientation', alGirar, true);
+    dejarDeEscuchar();
     document.removeEventListener('visibilitychange', alVisibilidad);
     if (v.anim) cancelAnimationFrame(v.anim);
     clearTimeout(v.espera); clearTimeout(v.avisoT);
@@ -1217,7 +1382,7 @@
     pararCamara();
     despierto(false);
     if (v.d && v.d.parentNode) v.d.parentNode.removeChild(v.d);
-    VI = null; SEN = { n: 0 };
+    VI = null; SEN = BRUJULA.nueva();
     document.documentElement.classList.remove('hz-abierto');
     if (v.alCerrar) { try { v.alCerrar(); } catch (e) {} }
   }

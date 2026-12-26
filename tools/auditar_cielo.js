@@ -1933,18 +1933,20 @@ async function apunta(b) {
        camino de iOS (deviceorientation + webkitCompassHeading) */
     const VS = TG_CIELO.vista({ evento: 'deviceorientation', sinGuia: true }); await espera(150); for (let i = 0; i < 100 && !VS.tipoEv && !VS.sinSensor; i++) await espera(20);
     const dec = TG_CIELO.declinacion(new Date());
-    const ev = (alpha, beta, h) => { const e = new Event('deviceorientation'); Object.assign(e, { alpha, beta, gamma: 0, absolute: false, webkitCompassHeading: h, webkitCompassAccuracy: 10 }); window.dispatchEvent(e); };
+    const ev = (alpha, beta, h, prec) => { const e = new Event('deviceorientation'); Object.assign(e, { alpha, beta, gamma: 0, absolute: false, webkitCompassHeading: h, webkitCompassAccuracy: prec }); window.dispatchEvent(e); };
     const H = (0 - dec + 360) % 360;                            // la brujula apuntando al norte verdadero
-    ev(37, 50, H); await espera(300);                           // inclinado hacia delante: se toma la diferencia
-    ev(37, 130, H); await espera(600);                          // la camara 40 grados arriba, mismo rumbo
+    ev(37, 50, 0, -1); await espera(20);                        // lo que manda WebKit hasta que llega el primer rumbo: no vale (nota 166)
+    const nada = TG_CIELO.sensores().firme;
+    for (let i = 0; i < 6; i++) { ev(37, 50, H, 10); await espera(20); }      // inclinado hacia delante: se toma la diferencia
+    ev(37, 130, H, 10); await espera(600);                      // la camara 40 grados arriba, mismo rumbo
     const s = TG_CIELO.sensores();
     /* con alpha 37 el rumbo del movil en su marco es 360 − 37 = 323; la
        diferencia esperada es H − 323 */
-    const out = { n: s.n, ios: s.ios, off: s.offIOS, abs: s.abs, esperado: ((H - 323) + 540) % 360 - 180 };
+    const out = { n: s.n, nada, firme: s.firme, off: s.off, clase: s.clase, esperado: ((H - 323) + 540) % 360 - 180 };
     TG_CIELO.cerrarVista();
     return out;
   });
-  ok(ios.n === 2 && ios.abs === false && typeof ios.off === 'number' && Math.abs(ios.off - ios.esperado) < 0.5,
+  ok(ios.n === 8 && ios.clase === 'ios' && ios.nada === false && ios.firme === true && Math.abs(ios.off - ios.esperado) < 0.5,
      'iOS: deviceorientation relativo + webkitCompassHeading: la diferencia con la brujula (' + (ios.off || 0).toFixed(1) + '°) se toma con el movil inclinado hacia delante y lleva al rumbo de la brujula', JSON.stringify(ios));
   ok(!err.filter(e => !/Failed to fetch|NetworkError|ERR_/i.test(e)).length, 'sin errores de pagina', err.slice(0, 3).join(' · '));
   await ctx.close();
@@ -2204,7 +2206,7 @@ async function quejas(b) {
   /* la vista: guia, precision de iOS, comprobacion con la brujula 10 grados desviada, captura con la camara */
   const vista = await p.evaluate(async () => {
     const espera = ms => new Promise(r => setTimeout(r, ms));
-    try { localStorage.removeItem('tgo_cielo_guia'); localStorage.removeItem('tgo_cielo_ajuste'); } catch (e) {}
+    try { localStorage.removeItem('tgo_cielo_guia'); localStorage.removeItem('tgo_cielo_giro'); } catch (e) {}
     const A = Astronomy, D = TG_CIELO.estado.datos, o = new A.Observer(D.obs.lat, D.obs.lon, D.obs.h), out = {};
     let t = A.MakeTime(new Date());
     const VS = TG_CIELO.vista({}); await espera(300); for (let i = 0; i < 100 && !VS.tipoEv && !VS.sinSensor; i++) await espera(20);
@@ -2253,7 +2255,7 @@ async function quejas(b) {
     out.r = TG_CIELO.comprobarYa(); await espera(200);
     out.ajuste = TG_CIELO.ajuste(); out.aviso = document.querySelector('#cielo-vista .cv-aviso').textContent;
     out.chip = document.querySelectorAll('#cielo-vista .cv-chip')[1].textContent; out.bannerFuera = document.querySelector('#cielo-vista .cv-comprobar').hidden;
-    out.guardado = localStorage.getItem('tgo_cielo_ajuste');
+    out.guardado = (JSON.parse(localStorage.getItem('tgo_cielo_giro')) || {}).g;
     await espera(700);
     out.centro = document.querySelector('#cielo-vista .cv-nombre').innerText;
     Date.now = ahoraDeVerdad;
@@ -2305,7 +2307,7 @@ async function quejas(b) {
     try {
       Date.now = () => T0;
       for (const [k, dAlt] of [['bien', 0], ['mal', 10]]) {
-        TG_CIELO.cerrarVista(); try { localStorage.removeItem('tgo_cielo_ajuste'); } catch (e) {}
+        TG_CIELO.cerrarVista(); try { localStorage.removeItem('tgo_cielo_giro'); } catch (e) {}
         const V = TG_CIELO.vista({ sinGuia: true }); await espera(300); for (let i = 0; i < 100 && !V.tipoEv && !V.sinSensor; i++) await espera(20);
         evento(x.azimuth + 43, x.altitude + dAlt); await espera(700);
         const ref = TG_CIELO.comprobar(); await espera(200);
@@ -2314,7 +2316,7 @@ async function quejas(b) {
         out[k].ajuste = TG_CIELO.ajuste(); out[k].aviso = aviso();
       }
     } finally { Date.now = ahoraDeVerdad; }
-    TG_CIELO.cerrarVista(); try { localStorage.removeItem('tgo_cielo_ajuste'); } catch (e) {}
+    TG_CIELO.cerrarVista(); try { localStorage.removeItem('tgo_cielo_giro'); } catch (e) {}
     return out;
   });
   ok(torcida.bien.ref === 'Moon' && !torcida.bien.flecha && torcida.bien.r && Math.abs(torcida.bien.r.dAz + 43) < 0.5 && Math.abs(torcida.bien.ajuste + 43) < 0.5 && /iba 43° desviada/.test(torcida.bien.aviso),
@@ -3584,7 +3586,7 @@ async function lecturaL2(b) {
     } catch (e) {}
   };
   const { ctx, p, err } = await abrirApp(b, 390, 844, null, false, { permissions: ['camera', 'accelerometer', 'gyroscope', 'magnetometer'], isMobile: true, hasTouch: true }, candado);
-  await p.evaluate(async () => { try { localStorage.setItem('tgo_cielo_guia', '1'); localStorage.removeItem('tgo_cielo_ajuste'); localStorage.setItem('tgo_cielo_rojo_pista', '1'); } catch (e) {} await window.TG_CIELO_CARGAR(); await TG_CIELO.cargar(); setLang('es'); TG_CIELO.estado.fecha = null; TG_CIELO.abrir(); });
+  await p.evaluate(async () => { try { localStorage.setItem('tgo_cielo_guia', '1'); localStorage.removeItem('tgo_cielo_giro'); localStorage.setItem('tgo_cielo_rojo_pista', '1'); } catch (e) {} await window.TG_CIELO_CARGAR(); await TG_CIELO.cargar(); setLang('es'); TG_CIELO.estado.fecha = null; TG_CIELO.abrir(); });
   /* lo que hace falta en cada prueba de la vista: abrirla, esperar a que escuche y apuntar el movil a algo */
   const VISTA = `
     window.__espera = ms => new Promise(r => setTimeout(r, ms));
@@ -4016,7 +4018,9 @@ async function nota147Foco(b) {
   await p.evaluate(async () => {
     try { localStorage.setItem('tgo_cielo_guia', '1'); localStorage.setItem('tgo_cielo_rojo_pista', '1'); } catch (e) {}
     await window.TG_CIELO_CARGAR(); await TG_CIELO.cargar(); await TG_CIELO.satelites().catch(() => {}); setLang('es'); window.__voz.ms = 60000;
-    const dice = e => !e || e === document.body ? 'LA PAGINA' : (e.getAttribute('aria-label') || e.textContent || e.tagName).replace(/\s+/g, ' ').trim();
+    /* el nombre que lee un lector de pantalla: sin lo que va con aria-hidden (el rumbo de «Apunte al cielo», que cambia a cada paso; nota 166) */
+    const texto = e => { const c = e.cloneNode(true); c.querySelectorAll('[aria-hidden="true"]').forEach(x => x.remove()); return c.textContent; };
+    const dice = e => !e || e === document.body ? 'LA PAGINA' : (e.getAttribute('aria-label') || texto(e) || e.tagName).replace(/\s+/g, ' ').trim();
     const aLaVista = e => e.getClientRects().length > 0;
     window.__f = {
       dice, espera: ms => new Promise(r => setTimeout(r, ms)),
@@ -4133,7 +4137,7 @@ async function nota147Foco(b) {
   const DENTRO = [['la ficha', async () => { await p.waitForFunction(() => /\S/.test((document.querySelector('.cv-nombre') || {}).textContent || '')); await p.evaluate(() => { const x = document.querySelector('.cv-nombre'); x.focus(); x.click(); document.querySelector('.cv-hoja .cv-btn').focus(); }); }, /./], ['el buscador', async () => { await p.evaluate(() => [...document.querySelectorAll('.cv-arriba .cv-btn')][2].click()); await p.waitForFunction(() => document.activeElement && document.activeElement.matches('#cielo-vista input[type="search"]')); await p.keyboard.type('Vega'); await p.keyboard.press('Tab'); await p.keyboard.press('Tab'); }, /^Buscar un astro$/],
     ['el objetivo', () => p.evaluate(() => document.querySelector('.cv-objetivo .cv-btn').focus()), /^Buscar un astro$/], ['«Comprobar la brújula»', async () => { await p.evaluate(async () => { await window.__f.sensores(); TG_CIELO.sensores(); const x = [...document.querySelectorAll('.cv-chip')].find(y => /🎯/.test(y.textContent)); x.focus(); }); }, /^Ya$/], ['la guia de antes de apuntar', async () => { await p.evaluate(() => { const x = document.querySelector('.cv-comprobar:not(.cv-plan) .cv-btn'); x.click(); document.querySelector('.cv-guia button').focus(); }); }, /^Antes de apuntar: 20 segundos$/],
     ['la ✕ de la brujula', () => p.evaluate(() => [...document.querySelectorAll('.cv-comprobar:not(.cv-plan) .cv-btn')].pop().focus()), /^Comprobar la brújula$/],
-    ['«Quitar el ajuste»', async () => { await p.evaluate(async () => { TG_CIELO.cerrarVista(); localStorage.setItem('tgo_cielo_ajuste', '12'); TG_CIELO.vista({ sinGuia: true }); await window.__f.espera(60); await window.__f.sensores(); [...document.querySelectorAll('.cv-chip')].find(y => /^↺/.test(y.textContent) && y.getClientRects().length).focus(); }); }, /^Sensores$/]], malV = [];
+    ['«Quitar el ajuste»', async () => { await p.evaluate(async () => { TG_CIELO.cerrarVista(); localStorage.setItem('tgo_cielo_giro', JSON.stringify({ g: 12, t: Date.now() })); TG_CIELO.vista({ sinGuia: true }); await window.__f.espera(60); await window.__f.sensores(); [...document.querySelectorAll('.cv-chip')].find(y => /^↺/.test(y.textContent) && y.getClientRects().length).focus(); }); }, /^Sensores$/]], malV = [];
   await p.keyboard.press('Enter'); await p.waitForTimeout(200);
   for (const [que, f, re] of DENTRO) { await f(); await p.keyboard.press('Enter'); await p.waitForTimeout(150); const r = await foco(); if (!re.test(r.en) || r.en === 'LA PAGINA' || !r.seVe) malV.push(que + ' → ' + di(r)); }
   /* sin nada brillante sobre el horizonte (el 24-12-2026 a las 17:55): lo dice, no abre la caja del «Ya» y el foco sigue en el chip */
