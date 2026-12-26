@@ -16383,6 +16383,31 @@ lo dice tapaba la ✕ del ritmo y de la frase. `probar_cartel.js` mira ahora tam
 GPS en la calle. No se ha llamado al 112. No lo ha leído nadie de emergencias ni sanitario, y los textos nuevos, en los
 once idiomas, no los ha mirado un revisor nativo.
 
+## Jérôme, el entrenador: el bloque 24 y seis arreglos de animación (notas 156 y 160, 25 y 26 de diciembre)
+
+**La nota 156: 27 vídeos más.** Los ejercicios «con botellas o garrafas» de piernas, glúteos y abdomen. De 799 a 826
+fichas con vídeo, de 958. Cada coreografía sale de los pasos de su ficha, uno a uno; lo que la ficha no dice, y cómo
+se ha resuelto, está en `tools/entrenador/LEEME.md`. Doce hacen un lado y después el otro; en tres de ellos la ficha
+no lo pide (la sentadilla búlgara y los dos pesos muertos a una pierna) y lo hacen por la regla del 12 de diciembre.
+
+**La nota 160: seis vídeos de antes, arreglados.** Solo cambia su coreografía, no el motor:
+
+| Vídeo | Qué cambia | Tirón, en cm/s |
+|---|---|---|
+| `plancha-alta-rotacion` | El brazo sube tendido por el costado, en un arco | De 271 a 64 |
+| `giro-piernas-flexionadas-tumbado` | Los hombros no se van con la pelvis: las manos no resbalan | De 84 a 21 |
+| `tijeras-brazos-omoplatos` | Entra en dos tiempos, como dice su ficha | De 40 a 6 |
+| `equilibrio-una-pierna-apoyo` | Cada gesto en su tiempo, y llega parado | De 107 a 28 |
+| `estiramiento-banda-iliotibial-de-pie` | Lo mismo, con los tiempos casados | De 237 a 37 |
+| `flexion-diamante` | Se tocan las yemas de los índices y las de los pulgares | El hueco, de 10 mm a 1,5 |
+
+**Lo que queda distinto, dicho en las notas.** En los ochos se le ve la espalda parte del recorrido. En el hip
+thrust, la garrafa está puesta desde el principio. El último paso del estiramiento lateral dura 10,8 s, y eran 7,8.
+La plancha con rotación sigue con un salto pequeño de la mano al soltarla del suelo y al posarla: es del motor.
+Quedan 132 fichas sin vídeo, los bloques 25 a 28.
+
+**Lo que no se ha probado.** Ningún teléfono de verdad, y no lo ha mirado un fisioterapeuta ni un entrenador.
+
 ## La política de privacidad · lo que decía y lo que la app hace
 
 Decía dos cosas que no eran ciertas, en los diez idiomas:
