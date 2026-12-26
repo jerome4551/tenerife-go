@@ -2,8 +2,13 @@
  "fuente": "Gobierno de Canarias. Portal de Noticias, categoría «Alertas» (canal RSS).",
  "canal": "https://www3.gobiernodecanarias.org/noticias/category/alertas/feed/",
  "web": "https://www3.gobiernodecanarias.org/noticias/category/alertas/",
- "consultado": "2026-12-26T13:49:31Z",
+ "consultado": "2026-12-26T15:21:30Z",
  "alertas": [
+  {
+   "t": "2026-12-26T14:40:07Z",
+   "titulo": "El Gobierno activa el PLATECA en prealerta por posible episodio de contaminación marina en Lanzarote",
+   "enlace": "https://www3.gobiernodecanarias.org/noticias/el-gobierno-activa-el-plateca-en-prealerta-por-posible-episodio-de-contaminacion-marina-en-lanzarote/"
+  },
   {
    "t": "2026-12-25T16:42:54Z",
    "titulo": "El Gobierno de Canarias activa el PLATECA en prealerta por un episodio de contaminación marina en Gran Canaria",
@@ -58,11 +63,6 @@
    "t": "2026-12-19T15:42:30Z",
    "titulo": "El Gobierno de Canarias declara la alerta por fenómenos costeros en Lanzarote, La Graciosa y Fuerteventura",
    "enlace": "https://www3.gobiernodecanarias.org/noticias/el-gobierno-de-canarias-declara-la-alerta-por-fenomenos-costeros-en-lanzarote-la-graciosa-y-fuerteventura/"
-  },
-  {
-   "t": "2026-12-14T20:44:30Z",
-   "titulo": "El Gobierno de Canarias finaliza la prealerta por lluvia en La Palma",
-   "enlace": "https://www3.gobiernodecanarias.org/noticias/el-gobierno-de-canarias-finaliza-la-prealerta-por-lluvia-en-la-palma/"
   }
  ],
  "descartados": 0
