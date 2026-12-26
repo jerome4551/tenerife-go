@@ -20,7 +20,7 @@ const ok = (c, txt, det) => {
   if (c) { bien++; console.log('  OK  ' + txt); }
   else { malos++; console.log('  MAL ' + txt + (det !== undefined ? '   -> ' + (typeof det === 'string' ? det : JSON.stringify(det)).slice(0, 700) : '')); }
 };
-/* pantalla: [como se abre, que tiene que estar a la vista, y que con un modo puesto si es otra cosa (notas 157 y 162)] */
+/* pantalla: [como se abre, que tiene que estar a la vista, y que con un modo puesto si es otra cosa (notas 157, 162 y 163)] */
 const PANTALLAS = {
   inicio: ['', 'body'],
   mar: ["document.getElementById('mar-btn').click()", '#mar-panel', '#mo-hoy.open .v-mar'],
@@ -37,11 +37,13 @@ const PANTALLAS = {
   frase: ["TG_MODOS.hoy.abrir('pedir'); setTimeout(() => document.querySelector('#mo-hoy [data-op=\"grande\"]').click(), 500)", null, '.ms-capa.ms-gra'],
   antes: ["abrirAntes({ pest: 'hoy' })", '#antes-panel, [id^="antes"]', '#mo-hoy.open .v-antes'],
   coche: ['abrirCoche()', '[id*="coche"]', '#mo-hoy.open .v-coche'],
-  perfil: ['abrirPerfil()', '#perfil-panel'],
-  pase: ['abrirPase()', '[id*="pase"]'],
+  perfil: ['abrirPerfil()', '#perfil-panel', '#mo-hoy.open .v-viaje'],
+  pase: ['abrirPase()', '[id*="pase"]', '#mo-hoy.open .v-pase'],
+  /* la barra de la ruta en marcha, encima de la de abajo: en el Teide no hay cobertura (nota 163) */
+  marcha: ["TG_PASE_CARGAR().then(() => { TG_PASE.motor.empezar(TG_PASE.motor.ruta('teide'), 1); TG_MODOS.hoy.abrir('marcha'); })", null, '#mo-hoy.open .v-marcha'],
   cielo: ["document.getElementById('cielo-btn').click()", '#cielo-panel'],
   cuerpo: ['abrirCuerpo()', '[id*="cuerpo"]'],
-  cuenta: ['openAuthModal()', '.auth-modal-backdrop'],
+  cuenta: ['openAuthModal()', '.auth-modal-backdrop', '#mo-hoy.open .v-entrar'],
 };
 const SIN_RED = () => { Object.defineProperty(navigator, 'onLine', { configurable: true, get: () => false }); window.dispatchEvent(new Event('offline')); };
 /* los botones y enlaces a la vista que el cartel tapa: en su centro, lo que se tocaria es el cartel */
@@ -66,7 +68,7 @@ const TAPADOS = () => {
   const abrir = async (ctx, modo) => {
     const p = await ctx.newPage(); p.on('pageerror', e => errores.push((modo || 'sin modo') + ': ' + String(e && e.stack || e).slice(0, 200)));
     await p.addInitScript(m => { localStorage.clear(); localStorage.setItem('tenerife.tour.seen', '99'); localStorage.setItem('tg_lang', 'es'); localStorage.setItem('tgo_cielo_guia', '1'); if (m) { localStorage.setItem('tenerife.modos', '1'); localStorage.setItem('tenerife.modo', JSON.stringify({ v: 1, m })); } }, modo);
-    await p.goto(APP, { waitUntil: 'load' }); if (modo) { await p.waitForFunction(() => window.TG_MODOS && TG_MODOS.modo(), null, { timeout: 30000 }); await p.waitForFunction(() => TG_MODOS.dia && TG_MODOS.hoy && TG_MODOS.sos, null, { timeout: 9000 }).catch(() => {}); }
+    await p.goto(APP, { waitUntil: 'load' }); if (modo) { await p.waitForFunction(() => window.TG_MODOS && TG_MODOS.modo(), null, { timeout: 30000 }); await p.waitForFunction(() => TG_MODOS.dia && TG_MODOS.hoy && TG_MODOS.sos && TG_MODOS.viaje && TG_MODOS.cuenta, null, { timeout: 12000 }).catch(() => {}); }
     await p.waitForTimeout(500); await p.evaluate(() => { const x = document.getElementById('v19-welcome-start'); if (x) x.click(); }); await p.waitForTimeout(900); return p;
   };
 

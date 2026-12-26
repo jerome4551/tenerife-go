@@ -47,7 +47,9 @@
     teresitas:  { f: 'teresitas.webp', a: 'Carlos Teixidor Cadenas', l: 'CC BY 4.0', u: 'https://commons.wikimedia.org/wiki/File:La_playa_de_Las_Teresitas,_en_la_isla_de_Tenerife._Espa%C3%B1a._Spain.jpg' },
     'ciudad-laguna': { f: 'laguna.webp', a: 'dronepicr', l: 'CC BY 2.0', u: 'https://commons.wikimedia.org/wiki/File:Street_with_view_to_the_church_Iglesia_de_la_Concepci%C3%B3n_in_San_Crist%C3%B3bal_de_La_Laguna_on_Tenerife,_Spain_(48225413182).jpg' },
     'roques-garcia': { f: 'roques.webp', a: 'Christoph Strässler', l: 'CC BY-SA 4.0', u: 'https://commons.wikimedia.org/wiki/File:Roques_de_Garc%C3%ADa_and_Roque_Cinchado,_Tenerife,_Spain.jpg' },
-    'el-medano': { f: 'medano.webp', a: 'Papm1949', l: 'CC BY-SA 4.0', u: 'https://commons.wikimedia.org/wiki/File:ES7020049_Tenerife_Monta%C3%B1a_Roja,_playa_de_El_M%C3%A9dano.jpg' }
+    'el-medano': { f: 'medano.webp', a: 'Papm1949', l: 'CC BY-SA 4.0', u: 'https://commons.wikimedia.org/wiki/File:ES7020049_Tenerife_Monta%C3%B1a_Roja,_playa_de_El_M%C3%A9dano.jpg' },
+    masca:      { f: 'masca.webp', a: 'Thomas Tolkien', l: 'CC BY 2.0', u: 'https://commons.wikimedia.org/wiki/File:Masca_Tenerife_panoramic.jpg' },
+    'nucleo-los-gigantes': { f: 'gigantes.webp', a: 'Thomas Tolkien', l: 'CC BY 2.0', u: 'https://commons.wikimedia.org/wiki/File:Los_Gigantes_Tenerife_with_cliffs.jpg' }
   };
   var ZONA = 'Atlantic/Canary';
   /* SIN-TRADUCIR: MODOS_LOCALE codigos de idioma para Intl (horas y numeros), no textos */
@@ -131,7 +133,9 @@
     "modoSorpresa": {"es": "Sorpréndame", "en": "Surprise me", "fr": "Surprenez-moi", "de": "Überraschen Sie mich", "it": "Mi sorprenda", "nl": "Verras me", "zh": "给我惊喜", "zht": "給我驚喜", "bg": "Изненадайте ме", "pl": "Niespodzianka", "ro": "Surprindeți-mă"},
     "modo3D": {"es": "Isla en 3D", "en": "Island in 3D", "fr": "Île en 3D", "de": "Insel in 3D", "it": "Isola in 3D", "nl": "Eiland in 3D", "zh": "3D 岛屿", "zht": "3D 島嶼", "bg": "Острова в 3D", "pl": "Wyspa w 3D", "ro": "Insula în 3D"},
     "modoVisita": {"es": "Visita guiada", "en": "Guided tour", "fr": "Visite guidée", "de": "Geführte Tour", "it": "Visita guidata", "nl": "Rondleiding", "zh": "导览", "zht": "導覽", "bg": "Обиколка", "pl": "Wizyta z przewodnikiem", "ro": "Tur ghidat"},
-    "modoPerfil": {"es": "Mi perfil", "en": "My profile", "fr": "Mon profil", "de": "Mein Profil", "it": "Il mio profilo", "nl": "Mijn profiel", "zh": "我的资料", "zht": "我的資料", "bg": "Моят профил", "pl": "Mój profil", "ro": "Profilul meu"},
+    "modoMiViaje": {"es": "Mi viaje", "en": "My trip", "fr": "Mon voyage", "de": "Meine Reise", "it": "Il mio viaggio", "nl": "Mijn reis", "zh": "我的旅程", "zht": "我的旅程", "bg": "Моето пътуване", "pl": "Moja podróż", "ro": "Călătoria mea"},
+    "modoMiCuenta": {"es": "Mi cuenta", "en": "My account", "fr": "Mon compte", "de": "Mein Konto", "it": "Il mio account", "nl": "Mijn account", "zh": "我的账户", "zht": "我的帳戶", "bg": "Моят акаунт", "pl": "Moje konto", "ro": "Contul meu"},
+    "modoAjustes": {"es": "Ajustes", "en": "Settings", "fr": "Réglages", "de": "Einstellungen", "it": "Impostazioni", "nl": "Instellingen", "zh": "设置", "zht": "設定", "bg": "Настройки", "pl": "Ustawienia", "ro": "Setări"},
     "modoIdioma": {"es": "Idioma", "en": "Language", "fr": "Langue", "de": "Sprache", "it": "Lingua", "nl": "Taal", "zh": "语言", "zht": "語言", "bg": "Език", "pl": "Język", "ro": "Limbă"},
     "modoInfo": {"es": "Información", "en": "Information", "fr": "Informations", "de": "Informationen", "it": "Informazioni", "nl": "Informatie", "zh": "信息", "zht": "資訊", "bg": "Информация", "pl": "Informacje", "ro": "Informații"},
     "modoLeyenda": {"es": "Leyenda", "en": "Legend", "fr": "Légende", "de": "Legende", "it": "Legenda", "nl": "Legenda", "zh": "图例", "zht": "圖例", "bg": "Легенда", "pl": "Legenda", "ro": "Legendă"},
@@ -177,7 +181,8 @@
     'party-popper': '<path d="M10 2.015a3 3 0 0 1 .836 3.216"/><path d="M14.53 8.849c0-.798.37-1.596 1.755-1.596 1.126 0 1.855-.515 1.855-1.684C18.153 2.948 20.6 2 22 2"/><path d="M15 2h.01"/><path d="M21 16h.01"/><path d="M22 11.764a3 3 0 0 0-4.246.247"/><path d="M22 7h.01"/><path d="M3.828 15.828 8.13 20.13"/><path d="m5.46 11.462 7.001 7"/><path d="M6 3h.01"/><path d="M6.591 8.465a1 1 0 0 1 1.585-.249l7.595 7.454a1 1 0 0 1-.341 1.646l-12.134 4.68A1 1 0 0 1 2 20.713L6.54 8.579z"/>',
     'telescope': '<path d="m10.065 12.493-6.18 1.318a.934.934 0 0 1-1.108-.702l-.537-2.15a1.07 1.07 0 0 1 .691-1.265l13.504-4.44"/><path d="m13.56 11.747 4.332-.924"/><path d="m16 21-3.105-6.21"/><path d="M16.485 5.94a2 2 0 0 1 1.455-2.425l1.09-.272a1 1 0 0 1 1.212.727l1.515 6.06a1 1 0 0 1-.727 1.213l-1.09.272a2 2 0 0 1-2.425-1.455z"/><path d="m6.158 8.633 1.114 4.456"/><path d="m8 21 3.105-6.21"/><circle cx="12" cy="13" r="2"/>',
     'life-buoy': '<circle cx="12" cy="12" r="10"/><path d="m4.93 4.93 4.24 4.24"/><path d="m14.83 9.17 4.24-4.24"/><path d="m14.83 14.83 4.24 4.24"/><path d="m9.17 14.83-4.24 4.24"/><circle cx="12" cy="12" r="4"/>',
-    'circle-user-round': '<path d="M17.925 20.056a6 6 0 0 0-11.851.001"/><circle cx="12" cy="11" r="4"/><circle cx="12" cy="12" r="10"/>',
+    'backpack': '<path d="M4 10a4 4 0 0 1 4-4h8a4 4 0 0 1 4 4v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/><path d="M8 10h8"/><path d="M8 18h8"/><path d="M8 22v-6a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v6"/><path d="M9 6V4a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2"/>',
+    'user': '<path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>',
     'settings': '<path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915"/><circle cx="12" cy="12" r="3"/>',
     'languages': '<path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/>',
     'shield': '<path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/>',
@@ -306,11 +311,14 @@
     cielo: function () { toca('cielo-btn'); },
     avisos: function () { var p = $('wx-panel'); if (p) p.style.display = 'block'; },
     chat: function () { openChatPanel(); },
-    cuerpo: function () { window.abrirCuerpo(); },
+    cuerpo: function () { window.abrirCuerpo().catch(function () { aviso(tx('cocheErrorCarga')); }); },   // si no llega, se dice
     pase: function () { window.abrirPase(); },
     isla3d: function () { toca('isla3d-btn'); },
     logros: function () { var b = D.querySelector('.tg-trophy-fab'); if (b) b.click(); },
-    perfil: function () { window.abrirPerfil(); },
+    /* los tres llevan a sus paginas cuando llegan modos-viaje.js y modos-cuenta.js; hasta entonces, a lo de siempre */
+    viaje: function () { window.abrirPerfil(); },
+    cuenta: function () { window.openAuthModal(); },
+    ajustes: function () { window.abrirPerfil(); },
     visita: function () { if (hay('v19TourMenu')) window.v19TourMenu(); },
     sos: function () { window.abrirSOS(); },
     idioma: function () { toca('lang-btn'); },
@@ -468,7 +476,7 @@
   }
   function encajarTodo() {
     ajustarMarca();
-    encajar($('mo-mas'), '.mo-az > span', ['mo-prieta', 'mo-dos', 'mo-parte']);
+    encajar($('mo-mas'), '.mo-cua .mo-az > span', ['mo-prieta', 'mo-dos', 'mo-parte']); encajar(D.querySelector('#mo-mas .mo-tria'), '.mo-az > span', ['mo-prieta', 'mo-una', 'mo-parte']);
     encajar(D.querySelector('#mo-inicio .mo-circ'), '.mo-ci > span:last-child', ['mo-prieta', 'mo-parte']);
     encajar($('mo-bienv'), 'button > span', ['mo-prieta', 'mo-parte']);
     encajar(D.querySelector('.mo-elegir .mo-tres-c'), '.mo-op > span', ['mo-prieta', 'mo-parte']);
@@ -550,11 +558,12 @@
     var c = $('mo-mas'); if (!c) return; var y = c.scrollTop; c.textContent = ''; c.className = 'mo-capa mo-pag';
     var b3 = $('isla3d-btn');
     c.appendChild(h('h1', { txt: T('modoMas') }));
+    c.appendChild(h('section', { cls: 'mo-tria' }, [azul('user', T('modoMiCuenta'), 'cuenta'), azul('backpack', T('modoMiViaje'), 'viaje'), azul('dumbbell', T('modoEntrenar'), 'cuerpo')]));
     c.appendChild(grupo('modoGrMoverse', [azul('bus', T('modoGuaguas'), 'guaguas'), azul('route', T('modoAB'), 'ab'), azul('fuel', T('modoGasolina'), 'gasolina'), azul('car', T('modoCoche'), 'coche'), azul('clipboard-check', T('antesTitulo'), 'antes'), azul('life-buoy', T('modoSos'), 'sos', 'mo-pel')]));
     c.appendChild(grupo('modoHoy', [azul('thermometer-sun', T('modoTiempo'), 'tiempo'), azul('waves', T('modoMar'), 'mar'), azul('triangle-alert', T('modoAvisos'), 'avisos'), azul('party-popper', T('modoFiestas'), 'fiestas'), azul('telescope', T('modoCielo'), 'cielo')]));
     c.appendChild(grupo('modoGrDescubrir', [azul('compass', T('modoDescubrir'), 'categorias'), azul('dices', T('modoSorpresa'), 'sorpresa'), b3 && !b3.hidden ? azul('mountain', T('modo3D'), 'isla3d') : null, azul('ticket', T('paseTitulo'), 'pase'), azul('trophy', T('ariaLogros'), 'logros'), azul('list', T('modoLeyenda'), 'leyenda')]));
-    c.appendChild(grupo('modoGrJerome', [azul('message-square-text', T('modoPreguntar'), 'chat'), azul('dumbbell', T('modoEntrenar'), 'cuerpo'), azul('map-pin', T('modoVisita'), 'visita')]));
-    c.appendChild(grupo('modoGrCuenta', [azul('circle-user-round', T('modoPerfil'), 'perfil'), azul('palette', T('modoApariencia'), 'apariencia'), azul('languages', T('modoIdioma'), 'idioma'), D.querySelector('.pwa-fab') ? azul('info', T('modoInfo'), 'info') : null]));
+    c.appendChild(grupo('modoGrJerome', [azul('message-square-text', T('modoPreguntar'), 'chat'), azul('map-pin', T('modoVisita'), 'visita')]));
+    c.appendChild(grupo('modoGrCuenta', [azul('palette', T('modoApariencia'), 'apariencia'), azul('settings', T('modoAjustes'), 'ajustes'), azul('languages', T('modoIdioma'), 'idioma'), D.querySelector('.pwa-fab') ? azul('info', T('modoInfo'), 'info') : null]));
     /* lo legal, que en la app de siempre va encima del mapa: la politica, su pagina web, borrar la cuenta y las fotos */
     var pie = h('div', { cls: 'mo-legal' }, bt({ txt: T('ppEnlace'), toque: abre('privacidad') }));
     ['pp-enlace-web', 'pp-enlace-borrar'].forEach(function (id) { var a = $(id); if (a) pie.appendChild(h('a', { href: a.href, target: '_blank', rel: 'noopener', txt: a.textContent })); });
@@ -860,7 +869,7 @@
     '#search-input-wrap': ['mapa'], '#category-btn': ['mapa', '.mo-chips .mo-cp:first-child'], '#dice-btn': ['mas', 'sorpresa'], '#layers-btn': ['mapa', '.mo-mapa-lado .mo-cps'],
     '#isla3d-btn': ['mapa', '.mo-3d'], tourPines: ['mapa'], '#map-legend-toggle': ['mas', 'leyenda'], '#mc-btn': ['mas', 'tiempo'], '#mar-btn': ['mas', 'mar'], '#fi-btn': ['mas', 'fiestas'],
     '#cielo-btn': ['mas', 'cielo'], '#gas-top-btn': ['mas', 'gasolina'], '#bus-quick-btn': ['mas', 'guaguas'], '#v19-nav-routes': ['inicio'], '#v19-nav-fav': ['inicio'], '.tg-trophy-fab': ['mas', 'logros'],
-    '#v19-nav-chat': ['mas', 'chat'], '#v19-nav-account': ['mas', 'perfil'], '#lang-btn': ['inicio', '.mo-idi'], '#v19-nav-sos': ['inicio', '.mo-cab .mo-sos'], '.pwa-fab.visible': ['mas', 'info'], tourFin: ['inicio']
+    '#v19-nav-chat': ['mas', 'chat'], '#v19-nav-account': ['mas', 'cuenta'], '#lang-btn': ['inicio', '.mo-idi'], '#v19-nav-sos': ['inicio', '.mo-cab .mo-sos'], '.pwa-fab.visible': ['mas', 'info'], tourFin: ['inicio']
   };
   /* las tres pestañas de «Rutas» no estan en «Mi día» (modos-dia.js): Jérôme señala lo que hay en su sitio (nota 155) */
   var VISITA_DIA = { '#tab-planner': '#mo-h-dia :is(.mo-ops, .mo-gri, .mo-tl)', '#tab-day': '#mo-h-dia :is(.mo-tres-f, .mo-tl)', '#tab-ab': '#tab-content-ab .route-stops' };
@@ -913,7 +922,10 @@
      no llega (sin red la primera vez), sus paneles se ven como los de siempre con los colores del modo, y se vuelve a pedir
      CARGA-PEREZOSA: modulos/modos-dia.js  (Mi dia, guaguas y de A a B; nota 155)
      CARGA-PEREZOSA: modulos/modos-hoy.js  (el tiempo, el mar, los avisos, las fiestas, la gasolina y el coche; nota 157)
-     CARGA-PEREZOSA: modulos/modos-sos.js  (el SOS; nota 162) */
+     CARGA-PEREZOSA: modulos/modos-sos.js  (el SOS; nota 162)
+     CARGA-PEREZOSA: modulos/modos-viaje.js  (el pase y «Mi viaje»; nota 163)
+     CARGA-PEREZOSA: modulos/modos-cuenta.js  (la cuenta y los ajustes; nota 163)
+     Estas lineas las lee tools/fuente.js: sin la suya, los controles de idioma no miran los textos de ese fichero */
   var TROZOS = {}, oyentes = [];
   function avisarTrozos(que) { oyentes.forEach(function (f) { try { f(que); } catch (e) { console.warn('[modos] ' + que, e); } }); }
   function trozo(n) {
@@ -926,7 +938,7 @@
     });
   }
   /* uno detras de otro: cada uno usa las piezas del de antes */
-  function pedirTrozos() { trozo('dia').then(function () { return trozo('hoy'); }).then(function () { return trozo('sos'); }).catch(function () { setTimeout(pedirTrozos, 20000); }); }
+  function pedirTrozos() { ['dia', 'hoy', 'sos', 'viaje', 'cuenta'].reduce(function (p, n) { return p.then(function () { return trozo(n); }); }, Promise.resolve()).catch(function () { setTimeout(pedirTrozos, 20000); }); }
   function quitar() {
     H.removeAttribute('data-modo'); H.removeAttribute('data-vista'); H.classList.remove('mo-movil', 'mo-hay-ficha'); S.modo = null; S.puesto = null;
     try { localStorage.removeItem(CLAVE); localStorage.removeItem('tenerife.modos'); } catch (e) {}
@@ -946,7 +958,7 @@
     S.listo = true;
     if (window.requestIdleCallback) requestIdleCallback(pedirTrozos, { timeout: 1500 }); else setTimeout(pedirTrozos, 600);
     if (anchoMovil.addEventListener) anchoMovil.addEventListener('change', ancho);
-    window.addEventListener('resize', encajarTodo);
+    window.addEventListener('resize', encajarTodo); window.addEventListener('tg-lectura', encajarTodo);
     window.addEventListener('favorites:changed', function () { if (S.vista === 'favoritos') pintarFavoritos(); });
     /* lo de hoy cambia solo: los avisos llegan un poco despues de arrancar, y el Sol y los precios, con las horas */
     [1800, 3500, 7000].forEach(function (x) { setTimeout(refrescarHoy, x); }); setInterval(function () { if (!D.hidden && S.vista === 'inicio') refrescarHoy(); }, 5 * 60000);
@@ -968,7 +980,7 @@
 
   window.TG_MODOS = {
     version: VERSION, clave: CLAVE, modos: ORDEN.slice(), filas: MODOS_UI,
-    /* lo que usan los otros trozos (modulos/modos-dia.js, modos-hoy.js y modos-sos.js) */
+    /* lo que usan los otros trozos (modulos/modos-dia.js, modos-hoy.js, modos-sos.js, modos-viaje.js y modos-cuenta.js) */
     util: { S: S, ICO: ICO, ABRE: ABRE, UI: MODOS_UI, LOCALE: MODOS_LOCALE, FOTOS: FOTOS, DIR: DIR, h: h, bt: bt, ic: ic, T: T, idioma: idioma, movil: movil, quieto: quieto, lugar: lugar, abrirLugar: abrirLugar, ir: ir, abre: abre,
       aviso: aviso, pildoras: pildoras, encajar: encajar, creditos: creditos, cerrarPaneles: cerrarPaneles, pintarBarra: pintarBarra, ordenar: ordenar, hora: hora, oir: function (f) { oyentes.push(f); } },
     modo: function () { return S.modo; }, puesto: function () { return S.puesto; }, vista: function () { return S.vista; },

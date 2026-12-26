@@ -1905,6 +1905,7 @@
                   'botella', 'silla', 'toalla', 'mochila', 'mesa', 'cubo'];
   function kg2(v) { var r = Number(Math.round(Number(v + 'e2')) + 'e-2'); return isFinite(r) ? r : Math.round(v * 100) / 100; }
   var reducido = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  window.addEventListener('tg-lectura', function () { reducido = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); });   /* elegido en «Accesibilidad» (nota 163) */
   /* El prototipo (un artefacto dentro de otra página) pone TG_CUERPO_SIN_HISTORIA: allí el historial
      es el de la página de fuera, y un back() de más la cambiaría. En la app no se pone. */
   var conHistoria = !window.TG_CUERPO_SIN_HISTORIA;
@@ -5832,6 +5833,7 @@
     /* el panel SOS va encima (las respuestas enlazan a sus guías): ese Escape es suyo */
     var sos = document.getElementById('sos-panel');
     if (sos && !sos.hidden) return;
+    if (document.querySelector('#mo-hoy.open.alto')) return;   /* …y con un modo puesto, el SOS es una pagina suya (nota 163) */
     /* y no lo oye nadie más, tampoco en window: el Escape del perfil, si se enganchó después que
        este, ya no vería la hoja abierta y cerraría también el perfil */
     e.stopImmediatePropagation();

@@ -318,7 +318,7 @@
     "mhOtroOrigen": {"es": "Elegir otro origen", "en": "Choose another starting point", "fr": "Choisir un autre départ", "de": "Anderen Startpunkt wählen", "it": "Scegliere un’altra partenza", "nl": "Ander vertrekpunt kiezen", "zh": "选择其他出发点", "zht": "選擇其他出發點", "bg": "Друга начална точка", "pl": "Wybierz inny punkt startu", "ro": "Alegeți alt punct de plecare"},
     "mhBuscarDir": {"es": "Buscar una dirección", "en": "Search for an address", "fr": "Chercher une adresse", "de": "Adresse suchen", "it": "Cercare un indirizzo", "nl": "Een adres zoeken", "zh": "搜索地址", "zht": "搜尋地址", "bg": "Търсене на адрес", "pl": "Szukaj adresu", "ro": "Căutați o adresă"},
     "mhCompartirCoche": {"es": "Compartir aparcamiento", "en": "Share the parking spot", "fr": "Partager la place de parking", "de": "Parkplatz teilen", "it": "Condividere il parcheggio", "nl": "Parkeerplek delen", "zh": "分享停车位置", "zht": "分享停車位置", "bg": "Споделете мястото", "pl": "Udostępnij miejsce parkowania", "ro": "Distribuiți locul de parcare"},
-    "mhSinGps": {"es": "Sin su ubicación", "en": "Without your location", "fr": "Sans votre position", "de": "Ohne Ihren Standort", "it": "Senza la Sua posizione", "nl": "Zonder uw locatie", "zh": "没有您的位置", "zht": "沒有您的位置", "bg": "Без местоположението ви", "pl": "Bez lokalizacji", "ro": "Fără locația dvs."},
+    "mhSinGps": {"es": "Sin su ubicación", "en": "Without your location", "fr": "Sans votre position", "de": "Ohne Ihren Standort", "it": "Senza la Sua posizione", "nl": "Zonder uw locatie", "zh": "没有您的位置", "zht": "沒有您的位置", "bg": "Без местопо\u00adложението ви", "pl": "Bez lokalizacji", "ro": "Fără locația dvs."},
     "mhSinGpsX": {"es": "Puede marcar el coche en el mapa sin activar la ubicación.", "en": "You can mark the car on the map without turning location on.", "fr": "Vous pouvez placer la voiture sur la carte sans activer la localisation.", "de": "Sie können das Auto auf der Karte markieren, ohne den Standort zu aktivieren.", "it": "Può segnare l’auto sulla mappa senza attivare la posizione.", "nl": "U kunt de auto op de kaart aanwijzen zonder uw locatie aan te zetten.", "zh": "无需开启定位，也可以在地图上标记车辆。", "zht": "無需開啟定位，也可以在地圖上標記車輛。", "bg": "Можете да отбележите колата на картата, без да включвате местоположението.", "pl": "Samochód można zaznaczyć na mapie bez włączania lokalizacji.", "ro": "Puteți marca mașina pe hartă fără să activați locația."},
     "mhUsarDir": {"es": "Con una dirección", "en": "With an address", "fr": "Avec une adresse", "de": "Mit einer Adresse", "it": "Con un indirizzo", "nl": "Met een adres", "zh": "使用地址", "zht": "使用地址", "bg": "С адрес", "pl": "Za pomocą adresu", "ro": "Cu o adresă"},
     "mhAireLibre": {"es": "Mejor al aire libre", "en": "Best outdoors", "fr": "De préférence en plein air", "de": "Am besten im Freien", "it": "Meglio all’aperto", "nl": "Liefst buiten", "zh": "最好在室外", "zht": "最好在室外", "bg": "По-добре на открито", "pl": "Najlepiej na zewnątrz", "ro": "Mai bine în aer liber"},
@@ -382,7 +382,6 @@
     'shield-check': '<path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/>',
     'snowflake': '<path d="m10 20-1.25-2.5L6 18"/><path d="M10 4 8.75 6.5 6 6"/><path d="m14 20 1.25-2.5L18 18"/><path d="m14 4 1.25 2.5L18 6"/><path d="m17 21-3-6h-4"/><path d="m17 3-3 6 1.5 3"/><path d="M2 12h6.5L10 9"/><path d="m20 10-1.5 2 1.5 2"/><path d="M22 12h-6.5L14 15"/><path d="m4 10 1.5 2L4 14"/><path d="m7 21 3-6-1.5-3"/><path d="m7 3 3 6h4"/>',
     'thermometer-snowflake': '<path d="m10 20-1.25-2.5L6 18"/><path d="M10 4 8.75 6.5 6 6"/><path d="M10.585 15H10"/><path d="M2 12h6.5L10 9"/><path d="M20 14.54a4 4 0 1 1-4 0V4a2 2 0 0 1 4 0z"/><path d="m4 10 1.5 2L4 14"/><path d="m7 21 3-6-1.5-3"/><path d="m7 3 3 6h2"/>',
-    'user': '<path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>',
     'waves-ladder': '<path d="M19 5a2 2 0 0 0-2 2v11"/><path d="M2 18c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/><path d="M7 13h10"/><path d="M7 9h10"/><path d="M9 5a2 2 0 0 0-2 2v11"/>',
     'wind': '<path d="M12.8 19.6A2 2 0 1 0 14 16H2"/><path d="M17.5 8a2.5 2.5 0 1 1 2 4H2"/><path d="M9.8 4.4A2 2 0 1 1 11 8H2"/>'
   };
@@ -447,6 +446,7 @@
 
   /* ── EL PANEL Y SUS PAGINAS ── */
   var P = null, PILA = [], foco = null, PINTA = {}, DECOCHE = { coche: 1, volver: 1, singps: 1, borrar: 1, compartir: 1, calle: 1 };
+  var SECCION = {};   // la pestaña de la barra de las paginas de otros trozos que no son de «Más»
   function abierto() { return !!P && P.classList.contains('open'); }
   function arriba() { return PILA[PILA.length - 1] || null; }
   function viendo() { var a = arriba(); return abierto() && !!a && Array.prototype.indexOf.call(arguments, a.v) >= 0; }
@@ -454,7 +454,14 @@
   /* debajo puede haber un modulo de los que ocupan la pantalla entera (el pase, el SOS): entonces va encima de el */
   function alto() { return ['sos-panel', 'pase-panel', 'perfil-panel', 'cuerpo-panel'].some(function (id) { var e = $(id); return !!e && !e.hidden && e.getClientRects().length > 0; }); }
   /* …y el SOS se puede abrir encima de cualquier cosa (la bienvenida, el asistente, el 3D): si algo tapa la pagina, sube */
-  function tapada() { var e = D.elementFromPoint(innerWidth / 2, innerHeight / 3); return !!e && !P.contains(e); }
+  function tapada() { var e = D.elementFromPoint(innerWidth / 2, innerHeight / 3); return !!e && !P.contains(e) && !e.closest('.mo-velo, .mo-elegir, .mo-aviso'); }
+  /* tambien con las paginas ya abiertas por debajo: «Su cuerpo» se abre encima de «Sus datos», y una respuesta suya lleva a una guia del
+     SOS. Desde esa pagina va todo arriba, y al volver «atras» a las de antes, baja y vuelve a verse lo que habia (x.al: esa pagina va arriba) */
+  function subir(mira) {
+    var a = arriba(); if (!a) return;
+    if (mira || a.al === undefined) a.al = !!(a.al || P.classList.contains('alto') || mira && (alto() || tapada()));
+    P.classList.toggle('alto', a.al);
+  }
   /* el SOS es otra pagina de este panel (modulos/modos-sos.js): «atras» vuelve a donde se estaba. Si ese trozo no ha llegado, el
      panel de siempre, que va por encima de todo; si la pagina se abrio desde el, primero se quita ella */
   function sos(g) { if (M.sos) { M.sos.abrir(g); return; } if (P.classList.contains('alto')) cerrar(true); window.abrirSOS(g); }
@@ -468,19 +475,18 @@
     if (!activo()) return;
     quitarCapa(); if (G.hayHoja()) cerrarHoja();
     if (!abierto()) { foco = D.activeElement; P.classList.toggle('alto', alto()); P.classList.add('open'); }
-    PILA = [{ v: v, d: d || {}, y: 0 }]; pintar(true);
-    if (!P.classList.contains('alto') && tapada()) P.classList.add('alto');
+    PILA = [{ v: v, d: d || {}, y: 0 }]; pintar(true); subir(true);
   }
   /* una pagina mas; si ya esta en la pila, se vuelve a ella en vez de dar vueltas */
   function ver(v, d) {
     if (!abierto()) { abrir(v, d); return; }
     apuntarY(); var i = PILA.map(function (x) { return x.v; }).lastIndexOf(v);
     if (i >= 0) { PILA.length = i + 1; if (d) PILA[i].d = d; PILA[i].y = 0; } else PILA.push({ v: v, d: d || {}, y: 0 });
-    pintar(true);
+    pintar(true); subir(true);
   }
   /* las paginas que habia, tal como estaban */
-  function poner(l) { if (!activo() || abierto()) return; quitarCapa(); foco = D.activeElement; P.classList.toggle('alto', alto()); P.classList.add('open'); PILA = l; pintar(true); if (!P.classList.contains('alto') && tapada()) P.classList.add('alto'); }
-  function volver() { if (PILA.length > 1) { PILA.pop(); pintar(true); } else cerrar(); }
+  function poner(l) { if (!activo() || abierto()) return; quitarCapa(); foco = D.activeElement; P.classList.toggle('alto', alto()); P.classList.add('open'); l.forEach(function (x) { delete x.al; }); PILA = l; pintar(true); subir(true); }
+  function volver() { if (PILA.length > 1) { PILA.pop(); subir(); pintar(true); } else cerrar(); }
   function cerrar(sinFoco) {
     if (!abierto()) return;
     if (G.hayHoja()) cerrarHoja();
@@ -503,6 +509,7 @@
     U.pintarBarra(); U.ordenar(); avisarPagina();
   }
   var ENCAJAN = [];   // las rejillas de otros trozos: [cual, que palabras, que pasos]
+  window.addEventListener('tg-lectura', function () { encajar(); });
   function encajar() {
     if (!abierto() || !P.clientWidth) return; G.encajar(P);
     /* en una fila de botones que se desliza, el elegido, a la vista */
@@ -553,7 +560,7 @@
   }
   function volverDeCapa() {
     if (!CAPA) return; var c = CAPA; quitarCapa(); if (c.mal) c.mal();
-    U.ir(c.vista); PILA = c.pila; foco = c.foco; P.classList.add('open'); pintar(true);
+    U.ir(c.vista); c.pila.forEach(function (x) { delete x.al; }); PILA = c.pila; foco = c.foco; P.classList.add('open'); pintar(true);
   }
   /* lo que se enseña en el mapa tiene que verse. El SOS se abre encima de cualquier cosa, y desde el se va al mapa: la bienvenida, el
      cielo, el asistente, «Su cuerpo» o el pase, si estaban debajo, se cierran */
@@ -571,28 +578,48 @@
   function icono(cont) { return window.L.divIcon({ className: 'mo-hmc', html: cont, iconSize: [0, 0] }); }
   function alMapa(o) {
     var c = ponerCapa(o, h('div', { cls: 'mo-hbar', role: 'region', 'aria-label': o.t }, [bt({ cls: 'mo-ib', 'data-op': 'vuelve', 'aria-label': tx('ariaVolverAtras'), toque: volverDeCapa }, ic('arrow-left')), h('div', { cls: 't' }, [h('strong', { txt: o.t }), o.s ? h('small', { txt: o.s }) : null]), bt({ cls: 'mo-ib', 'data-op': 'quita', 'aria-label': tx('ariaCerrar'), toque: quitarCapa }, ic('x'))]));
+    /* o.lineas: [{pts, c, recta, f}], por debajo de los letreros: cada una con su borde claro, que se vea sobre cualquier fondo */
+    (o.lineas || []).forEach(function (l) {
+      var a = { color: '#fff', weight: 9, opacity: .82, lineCap: 'round', lineJoin: 'round', interactive: false }, b = { color: l.c, weight: 5, opacity: 1, lineCap: 'round', lineJoin: 'round', dashArray: l.recta ? '1 10' : null };
+      c.g.addLayer(window.L.polyline(l.pts, a)); var q = window.L.polyline(l.pts, b); if (l.f) q.on('click', function () { volverDeCapa(); l.f(); }); c.g.addLayer(q);
+    });
     o.ps.forEach(function (p, i) {
       var e = h('span', { cls: 'mo-hm' + (p.si ? ' si' : '') + (p.cls ? ' ' + p.cls : '') }, [p.i ? ic(p.i) : null, p.t ? h('b', { txt: p.t }) : null]);
       var m = window.L.marker([p.lat, p.lng], { icon: icono(e), title: p.a, alt: p.a, keyboard: true, zIndexOffset: 5000 - i });
       if (p.f) m.on('click', function () { volverDeCapa(); p.f(); });
-      c.g.addLayer(m); c.ps.push({ e: e, p: p });
+      c.g.addLayer(m); c.ps.push({ e: e, p: p, m: m });
     });
     setTimeout(function () {
       if (CAPA !== c) return;
       try { map.invalidateSize({ pan: false });
-        if (o.ps.length > 1) map.fitBounds(window.L.latLngBounds(o.ps.map(function (p) { return [p.lat, p.lng]; })), { paddingTopLeft: [46, 150], paddingBottomRight: [62, 110], maxZoom: 15, animate: false });
+        if (o.ps.length > 1) map.fitBounds(window.L.latLngBounds(o.ps.map(function (p) { return [p.lat, p.lng]; }).concat.apply([], [o.ps.map(function (p) { return [p.lat, p.lng]; })].concat((o.lineas || []).map(function (l) { return l.pts; })))), { paddingTopLeft: [46, 150], paddingBottomRight: [62, 110], maxZoom: 15, animate: false });
         else map.setView([o.ps[0].lat, o.ps[0].lng], o.z || 16, { animate: false });
       } catch (e) {}
       map.on('zoomend moveend', acomodar); acomodar();
     }, 40);
   }
   /* dos letreros que se pisan no se leen: manda el que va antes en la lista (el mas barato, la mejor zona) y el otro se queda en un punto */
+  function pisa(r, q) { return !!q && r.left < q.right + 3 && r.right > q.left - 3 && r.top < q.bottom + 3 && r.bottom > q.top - 3; }
+  /* los que pueden ir en varios sitios (las paradas de una ruta: p.otras): el reparto en el que caben mas, sin pisarse ni salirse */
+  function repartir() {
+    var ps = CAPA.ps, S = ps.map(function (x) {
+      var l = [[x.p.lat, x.p.lng]].concat(x.p.otras); x.m.setLatLng(l[0]); var r = x.e.getBoundingClientRect(), a = map.latLngToContainerPoint(l[0]); if (!r.width) return [];
+      var al = r.height + 16;   // encima del punto o, si no cabe, debajo
+      return [0, 1].reduce(function (o, ab) { return o.concat(l.map(function (q) { var b = map.latLngToContainerPoint(q), dx = b.x - a.x, dy = b.y - a.y + ab * al; return { q: q, ab: ab, left: r.left + dx, right: r.right + dx, top: r.top + dy, bottom: r.bottom + dy }; })); }, []).filter(function (r) { return r.left > 5 && r.right < innerWidth - 5 && r.top > 92 && r.bottom < innerHeight - 92; });
+    }), mejor = { n: -1, l: [] }, pasos = 0;
+    (function prueba(k, l, n) {
+      if (mejor.n === ps.length || n + ps.length - k <= mejor.n || pasos++ > 20000) return;
+      if (k === ps.length) { mejor = { n: n, l: l.slice() }; return; }
+      S[k].forEach(function (r) { if (!l.some(function (q) { return pisa(r, q); })) prueba(k + 1, l.concat([r]), n + 1); }); prueba(k + 1, l.concat([null]), n);
+    })(0, [], 0);
+    ps.forEach(function (x, i) { var r = mejor.l[i]; if (r) { x.m.setLatLng(r.q); x.e.classList.toggle('abajo', !!r.ab); } else x.e.classList.add('punto'); });
+  }
   function acomodar() {
     if (!CAPA) return; var ya = [];
-    CAPA.ps.forEach(function (x) { x.e.classList.remove('punto'); });
+    CAPA.ps.forEach(function (x) { x.e.classList.remove('punto', 'abajo'); }); if (CAPA.ps[0] && CAPA.ps[0].p.otras) { repartir(); return; }
     CAPA.ps.forEach(function (x) {
       var r = x.e.getBoundingClientRect(); if (!r.width) return;
-      if (ya.some(function (q) { return r.left < q.right + 3 && r.right > q.left - 3 && r.top < q.bottom + 3 && r.bottom > q.top - 3; })) x.e.classList.add('punto'); else ya.push(r);
+      if (ya.some(function (q) { return pisa(r, q); })) x.e.classList.add('punto'); else ya.push(r);
     });
   }
   /* poner un punto: se toca el mapa o se arrastra, y se guarda con el boton */
@@ -1222,16 +1249,21 @@
      calculado, el propio evento lo dice. Las de toda la isla (Reyes, San Juan) van sin sitio: el punto que lleva su ficha no lo
      ha elegido nadie, y el calendario del movil manda alli (la regla de los calendarios del cielo, nota 158) */
   function alCalendario(f) {
+    var sitio = f.mun.length > 0;
+    mandarIcs({ uid: 'fiesta-' + f.id + '-' + f.iso, de: 'Fiestas', del: f.del, al: f.al, t: f.nombre, st: segura(f) ? '' : sabeTxt(f), x: [f.desc, sitio ? '' : f.lugar, segura(f) ? '' : T('mhFCalc'), f.web], lugar: sitio ? f.lugar + ', Tenerife' : '', lat: sitio ? f.lat : 0, lng: f.lng, fich: f.id + '-' + f.iso });
+  }
+  /* o: {uid, de, del, al, t, st, x: [lineas], lugar, lat, lng, fich} */
+  function mandarIcs(o) {
     var esc = function (s) { return String(s).replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\r?\n/g, '\\n'); }, dia = function (iso) { return iso.replace(/-/g, ''); };
     var plega = function (l) { var o = [], a = '', n = 0; Array.from(l).forEach(function (ch) { var b = new Blob([ch]).size; if (n + b > (o.length ? 74 : 75)) { o.push(a); a = ''; n = 0; } a += ch; n += b; }); o.push(a); return o.join('\r\n '); };
-    var sitio = f.mun.length > 0, txt = [f.desc, sitio ? '' : f.lugar, segura(f) ? '' : T('mhFCalc'), f.web, 'Tenerife Go · https://tenerifego.app/'].filter(Boolean).join('\n');
-    var ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Tenerife Go//Fiestas//' + U.idioma().toUpperCase(), 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH', 'BEGIN:VEVENT', 'UID:fiesta-' + f.id + '-' + f.iso + '@tenerifego.app', 'DTSTAMP:' + new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, ''),
-      'DTSTART;VALUE=DATE:' + dia(f.del), 'DTEND;VALUE=DATE:' + dia(G.masDias(f.al, 1)), 'SUMMARY:' + esc(f.nombre + (segura(f) ? '' : ' (' + sabeTxt(f) + ')')), 'DESCRIPTION:' + esc(txt)].concat(sitio ? ['LOCATION:' + esc(f.lugar + ', Tenerife'), 'GEO:' + f.lat + ';' + f.lng] : [], ['TRANSP:TRANSPARENT',
-      'BEGIN:VALARM', 'ACTION:DISPLAY', 'TRIGGER:-P7D', 'DESCRIPTION:' + esc(f.nombre), 'END:VALARM', 'END:VEVENT', 'END:VCALENDAR']).map(plega).join('\r\n') + '\r\n';
-    U.ultimoIcs = ics; var b = new Blob([ics], { type: 'text/calendar;charset=utf-8' }), n = 'tenerife-' + f.id + '-' + f.iso + '.ics', fi = null, puede = false;
+    var txt = o.x.concat('Tenerife Go · https://tenerifego.app/').filter(Boolean).join('\n');
+    var ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Tenerife Go//' + o.de + '//' + U.idioma().toUpperCase(), 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH', 'BEGIN:VEVENT', 'UID:' + o.uid + '@tenerifego.app', 'DTSTAMP:' + new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, ''),
+      'DTSTART;VALUE=DATE:' + dia(o.del), 'DTEND;VALUE=DATE:' + dia(G.masDias(o.al, 1)), 'SUMMARY:' + esc(o.t + (o.st ? ' (' + o.st + ')' : '')), 'DESCRIPTION:' + esc(txt), o.lugar ? 'LOCATION:' + esc(o.lugar) : '', o.lat ? 'GEO:' + o.lat + ';' + o.lng : '', 'TRANSP:TRANSPARENT',
+      'BEGIN:VALARM', 'ACTION:DISPLAY', 'TRIGGER:' + (o.aviso || '-P7D'), 'DESCRIPTION:' + esc(o.t), 'END:VALARM', 'END:VEVENT', 'END:VCALENDAR'].filter(Boolean).map(plega).join('\r\n') + '\r\n';
+    U.ultimoIcs = ics; var b = new Blob([ics], { type: 'text/calendar;charset=utf-8' }), n = 'tenerife-' + o.fich + '.ics', fi = null, puede = false;
     try { fi = new File([b], n, { type: b.type }); puede = !!(navigator.canShare && navigator.canShare({ files: [fi] })); } catch (e) {}
     var bajar = function () { try { var u = URL.createObjectURL(b), a = h('a', { href: u, download: n, style: 'display:none' }); D.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(u); }, 60000); U.aviso(T('mhIcsListo')); } catch (e) { U.aviso(T('mhNoGuarda')); } };
-    if (puede) navigator.share({ files: [fi], title: f.nombre }).catch(function (e) { if (!e || e.name !== 'AbortError') bajar(); }); else bajar();
+    if (puede) navigator.share({ files: [fi], title: o.t }).catch(function (e) { if (!e || e.name !== 'AbortError') bajar(); }); else bajar();
   }
   /* la que se sigue, en «Hoy en la isla» cuando falta un mes o menos */
   S.fiestaSuya = function () { var hoy = hoyIso(), l = FI().lista().filter(function (f) { return sigo(f.id) && f.al >= hoy && (dIso(f.del) - dIso(hoy)) / 864e5 <= 30; }); return l[0] || null; };
@@ -1558,9 +1590,12 @@
   function enSuLugar(id, clase, pagina) { return function (q) { var base = q.abrir; q.abrir = function (o) { if (!activo()) return base.apply(this, arguments); var p = $(id); if (p) p.hidden = true; H.classList.remove(clase); pagina(o); }; }; }
   /* al girar el movil (o en una pantalla grande) estan los paneles de siempre. Una guia de emergencia no se pierde por eso: sigue en el
      suyo. Con el ritmo o la señal en marcha, a pantalla entera, no se toca nada hasta que se quiten */
+  /* GIRAN: los trozos que no quieren perder lo suyo (una guia del SOS, una ruta en marcha, la cuenta a medio escribir). Cada uno
+     mira si la pagina de arriba es suya, la pasa a su panel de siempre y devuelve true */
+  var GIRAN = [];
   function girado() {
     if (activo()) { encajar(); return; } if (M.sos && M.sos.ocupado()) return;
-    var a = arriba(), l = PILA.slice(); apuntarY(); quitarCapa(); if (abierto()) { cerrar(true); if (a && M.sos) M.sos.girar(a, l); }
+    var a = arriba(), l = PILA.slice(); apuntarY(); quitarCapa(); if (abierto()) { cerrar(true); if (a && !GIRAN.some(function (f) { return f(a, l); }) && M.sos) M.sos.girar(a, l); }
   }
   function pagAntes(o) { if (o && o.pest === 'reservas') dentroDe(['antes'], 'reservas'); else abrir('antes'); }
   function pagCoche() { abrir('coche'); }
@@ -1586,7 +1621,7 @@
     envolver('renderWxAlerts', function (base, a) { var r = base.apply(this, a); repintar('avisos', 'aviso', 'antes', 'revisar', 'tiempo', 'mar', 'costas', 'sos'); return r; });
     envolver('aplicarPreciosGas', function (base, a) { var r = base.apply(this, a); repintar('gas', 'precios', 'gasolinera'); return r; });
     S.cerrarHoy = function () { cerrar(true); quitarCapa(); };
-    var antes = S.seccion; S.seccion = function () { return activo() && abierto() ? (DECOCHE[arriba().v] ? 'mo-nav-mapa' : 'mo-nav-mas') : antes ? antes() : null; };
+    var antes = S.seccion; S.seccion = function () { return activo() && abierto() ? (SECCION[arriba().v] || (DECOCHE[arriba().v] ? 'mo-nav-mapa' : 'mo-nav-mas')) : antes ? antes() : null; };
     if (window.TG_ATRAS) window.TG_ATRAS.registrar([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12].map(function (n) { return ['mo-hoy-' + n, null, function () { return abierto() && PILA.length >= n; }, volver]; }).concat([['mo-capa', null, function () { return !!CAPA; }, volverDeCapa]]), true);
     /* lo puesto en el mapa se quita al irse de el o al usar sus filtros y su busqueda */
     new MutationObserver(function () { if (CAPA && H.getAttribute('data-vista') !== 'mapa') quitarCapa(); }).observe(H, { attributes: true, attributeFilter: ['data-vista'] });
@@ -1602,8 +1637,8 @@
   /* para los otros trozos y para tools/probar_modos_hoy.js */
   M.hoy = { abrir: abrir, ver: ver, volver: volver, cerrar: cerrar, repintar: repintar, paginas: function () { return PILA.map(function (x) { return x.v; }); }, datos: function () { var a = arriba(); return a && a.d; }, vistas: Object.keys(PINTA), recuerdo: R, zonas: ZONAS, municipios: municipios, clima: CL,
     capa: function () { return CAPA; }, volverDeCapa: volverDeCapa, quitarCapa: quitarCapa, avisosDe: avisosDe, nivelDe: nivelDe, muniDe: muniDe, semana: semana, abreAhora: abreAhora, comparadas: comparadas, ahorro: ahorro, revisa: revisa, tramo: tramo, cielo: cielo, delMes: delMes, donde: function (q) { if (!q) { YO = null; return; } ponerYo(q).puesta = !!q.puesta; }, filas: MODOS_HOY_UI,
-    /* lo que usa el cuarto trozo (modulos/modos-sos.js): sus paginas van en este panel y con esta pila */
-    piezas: { PINTA: PINTA, TITULO: TITULO, DESOS: DESOS, ENCAJAN: ENCAJAN, MAL: MAL, panel: function () { return P; }, abierto: abierto, arriba: arriba, viendo: viendo, activo: activo, poner: poner, girado: girado, pintar: pintar, alLlegar: alLlegar, enSuLugar: enSuLugar, tocaPedir: tocaPedir, unaVez: unaVez,
+    /* lo que usan los trozos de despues (modos-sos.js, modos-viaje.js y modos-cuenta.js): sus paginas van en este panel y con esta pila */
+    piezas: { SECCION: SECCION, GIRAN: GIRAN, pila: function () { return PILA.map(function (x) { return x.v; }); }, encajar: encajar, falta: falta, dentroDe: dentroDe, mandarIcs: mandarIcs, traer: traer, devolver: devolver, PINTA: PINTA, TITULO: TITULO, DESOS: DESOS, ENCAJAN: ENCAJAN, MAL: MAL, panel: function () { return P; }, abierto: abierto, arriba: arriba, viendo: viendo, activo: activo, poner: poner, girado: girado, pintar: pintar, alLlegar: alLlegar, enSuLugar: enSuLugar, tocaPedir: tocaPedir, unaVez: unaVez,
       conSos: conSos, conCoche: conCoche, vivo: vivo, alertasDe: alertasDe, avisosDe: avisosDe, nivelDe: nivelDe, fila: fila, lista: lista, estado: estado, h2: h2, ayuda: ayuda, espera: espera, punto1: punto1, islaCon: islaCon, alMapa: alMapa, mandarPunto: mandarPunto, copiar: copiar, junto: junto, dominio: dominio } };
   iniciar();
 })();

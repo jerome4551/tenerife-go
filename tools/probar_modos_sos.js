@@ -3,7 +3,8 @@
  *
  *   1. el trozo se pide solo con los modos; sin ellos, el panel de siempre; y si no llega, tambien, y se vuelve a pedir;
  *   2. lo abra quien lo abra (el boton, una guia, un enlace, un aviso con la app abierta), y encima de lo que haya: la bienvenida, el
- *      cielo, «Su cuerpo», el pase, el asistente; y lo que se enseña en el mapa se ve;
+ *      cielo, «Su cuerpo», el pase, el asistente; y lo que se enseña en el mapa se ve; y una guia pedida desde
+ *      «Su cuerpo» queda encima de el, y «atras» vuelve a el y a la pagina de la que se venia;
  *   3. las 25 guias, en los once idiomas: los mismos textos, en el mismo orden y con las mismas fuentes que modulos/emergencias.js;
  *   4. «¿Qué ha pasado?»: cada boton, a su linea, tambien la primera vez, con el modulo aun por llegar; y la busqueda;
  *   5. la posicion: se afina y no se estropea, se dice de cuando es, no se guarda, el GPS se apaga al salir; sin permiso; fuera de la
@@ -125,11 +126,23 @@ const SONIDO = () => {
       if (h === '#sos') { await p.evaluate(() => { __gps.ultimo = null; __gps.da(28.0905, -16.7365, 9); }); await ve(p, 'donde'); await p.evaluate(() => __gps.da(28.0905, -16.7365, 9)); await espera(p, 200); await toca(p, op('mapa')); await espera(p, 900); ok(await encima(p, '#map') && await p.evaluate(() => !!document.querySelector('.mo-hbar') && !!document.querySelector('.mo-hmc')), '…y «Ver en el mapa» quita la bienvenida de delante', await p.evaluate(() => { const e = document.elementFromPoint(innerWidth / 2, innerHeight / 3); return e && (e.id || e.className); })); } await p.close(); }
     /* con otras cosas abiertas */
     p = await abrir(ctx, 'oro', 'es', { gps: AQUI }); const malas = [];
-    for (const [n, abre, ya] of [['el cielo', () => toggleCielo2(), '#cielo-panel'], ['«Su cuerpo»', () => abrirCuerpo(), '#cuerpo-panel'], ['el pase', () => abrirPase(), '#pase-panel'], ['el perfil', () => abrirPerfil(), '#perfil-panel'], ['el asistente', () => openChatPanel(), '#chat-panel'], ['las guaguas', () => toggleBusPanel(), '#bus-panel'], ['la isla en 3D', () => document.getElementById('isla3d-btn').click(), '#isla3d']]) {
+    for (const [n, abre, ya, antes] of [['el cielo', () => toggleCielo2(), '#cielo-panel'], ['«Su cuerpo»', () => abrirCuerpo(), '#cuerpo-panel'], ['el pase', () => abrirPase(), '#mo-hoy .v-pase', 'pase>'], ['el perfil', () => abrirPerfil(), '#mo-hoy .v-viaje', 'viaje>'], ['el asistente', () => openChatPanel(), '#chat-panel'], ['las guaguas', () => toggleBusPanel(), '#bus-panel'], ['la isla en 3D', () => document.getElementById('isla3d-btn').click(), '#isla3d']]) {
       await p.evaluate(n => { TG_MODOS.hoy.cerrar(true); TG_MODOS.ir('mapa'); window.toggleCielo2 = () => document.getElementById('cielo-btn').click(); }, n); await espera(p, 200); await p.evaluate(abre); await p.waitForFunction(s => { const e = document.querySelector(s); return e && e.getClientRects().length > 0; }, ya, { timeout: 9000 }).catch(() => malas.push(n + ' no se abre')); await espera(p, 500);
-      await p.evaluate(() => abrirSOS()); await espera(p, 450); if (!(await encima(p)) || await pag(p) !== 'sos') malas.push(n + ': no queda encima'); await ve(p, 'donde'); await espera(p, 250); await toca(p, op('mapa')); await espera(p, 1100); if (!(await encima(p, '#map'))) malas.push(n + ': tapa el mapa ' + await p.evaluate(() => { const e = document.elementFromPoint(innerWidth / 2, innerHeight / 3); return e && (e.id || String(e.className)); })); await p.evaluate(() => TG_MODOS.hoy.quitarCapa()); await espera(p, 250);
+      await p.evaluate(() => abrirSOS()); await espera(p, 450); if (!(await encima(p)) || await pag(p) !== (antes || '') + 'sos') malas.push(n + ': no queda encima (' + await pag(p) + ')'); await ve(p, 'donde'); await espera(p, 250); await toca(p, op('mapa')); await espera(p, 1100); if (!(await encima(p, '#map'))) malas.push(n + ': tapa el mapa ' + await p.evaluate(() => { const e = document.elementFromPoint(innerWidth / 2, innerHeight / 3); return e && (e.id || String(e.className)); })); await p.evaluate(() => TG_MODOS.hoy.quitarCapa()); await espera(p, 250);
     }
-    ok(!malas.length, 'encima del cielo, «Su cuerpo», el pase, el perfil, el asistente, las guaguas y el 3D; y desde el SOS se llega al mapa', malas); await ctx.close();
+    ok(!malas.length, 'encima del cielo, «Su cuerpo», el pase, el perfil, el asistente, las guaguas y el 3D; y desde el SOS se llega al mapa', malas); await p.close();
+    /* «Su cuerpo» tiene respuestas que llevan a una guia de emergencia. Tiene que verse, se haya abierto desde donde se haya abierto; y «atras» no
+       cierra por debajo lo que se estaba leyendo */
+    p = await abrir(ctx, 'jerome', 'es', { gps: AQUI }); await p.waitForFunction(() => window.TG_MODOS.cuenta, null, { timeout: 25000 });
+    const que = () => p.evaluate(() => { const e = document.elementFromPoint(innerWidth / 2, innerHeight / 3), P = document.getElementById('mo-hoy'); return [TG_MODOS.hoy.paginas().join('>'), !e ? '' : e.closest('#mo-hoy') ? 'pagina' : e.closest('#cuerpo-panel') ? 'cuerpo' : 'otra', P.classList.contains('alto') ? 'alto' : '', window.TG_CUERPO && TG_CUERPO.abierto() ? 'abierto' : ''].join(' ').trim(); });
+    const guia = async () => { await p.waitForSelector('#cuerpo-panel [data-sos="calor"]', { timeout: 20000 }); await p.evaluate(() => document.querySelector('#cuerpo-panel [data-sos="calor"]').scrollIntoView({ block: 'center' })); await espera(p, 200); await p.tap('#cuerpo-panel [data-sos="calor"]'); await conSos(p); await espera(p, 400); };
+    const PREG = 'Creo que alguien tiene un golpe de calor', sigue = () => p.evaluate(() => !!document.querySelector('#cuerpo-panel [data-sos="calor"]')), pasos = [];
+    await ve(p, 'datos'); await p.evaluate(q => abrirCuerpo({ pregunta: q }), PREG); await p.waitForFunction(() => window.TG_CUERPO && TG_CUERPO.abierto(), null, { timeout: 20000 }); await espera(p, 400); pasos.push(await que());
+    await guia(); pasos.push(await que(), await titulo(p)); await atras(p); pasos.push(await que(), await sigue()); await atras(p); pasos.push(await que());
+    ok(JSON.stringify(pasos) === JSON.stringify(['datos cuerpo  abierto', 'datos>guia pagina alto abierto', 'Calor y calima', 'datos cuerpo  abierto', true, 'datos pagina']), 'de «Sus datos» a «Su cuerpo» y a una guia: se ve la guia; «atras» vuelve a la respuesta que se leia, y otro, a «Sus datos»', pasos);
+    await p.evaluate(() => { TG_MODOS.hoy.cerrar(true); TG_MODOS.ir('mas'); }); await espera(p, 300); await p.tap('#mo-mas [data-ir="cuerpo"], #mo-mas .mo-tria .mo-az:last-child'); await p.waitForFunction(() => window.TG_CUERPO && TG_CUERPO.abierto(), null, { timeout: 20000 });
+    const dos = []; await p.evaluate(q => TG_CUERPO.abrir({ pregunta: q }), PREG); await guia(); dos.push(await que()); await atras(p); dos.push(await que()); await p.keyboard.press('Escape'); await espera(p, 500); dos.push(await que(), await sigue()); await atras(p); dos.push(await que(), await p.evaluate(() => TG_MODOS.vista()));
+    ok(JSON.stringify(dos) === JSON.stringify(['sos>guia pagina alto abierto', 'sos pagina alto abierto', 'cuerpo  abierto', true, 'otra', 'mas']), '…y desde «Más»: la guia, el inicio del SOS, la respuesta (tambien con Escape) y «Más»', dos); await ctx.close();
   }
 
   if (toca1(3)) {

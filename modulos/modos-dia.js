@@ -410,9 +410,10 @@
   }
   function credito() { return h('p', { cls: 'mo-cre', 'data-sin-traducir': 'credito del mapa, con el texto que pide su licencia' }, 'Obra derivada de MDT05-cob1 2008-2015 CC-BY 4.0 scne.es · ©\u00a0OpenStreetMap'); }
   /* las paradas en la isla, numeradas y unidas en su orden. Se acerca a ellas, sin pasarse: siempre se reconoce la costa */
-  function mini(ps, rot) {
-    var q = ps.map(px); if (!q.length) return null;
-    var xs = q.map(function (a) { return a[0]; }), ys = q.map(function (a) { return a[1]; });
+  /* o (la ruta del pase, modos-viaje.js): c, el camino por carretera ([[lat, lng], …]); cls(i), como va cada parada; yo, donde se esta */
+  function mini(ps, rot, o) {
+    o = o || {}; var q = ps.map(px); if (!q.length) return null;
+    var via = (o.c || []).map(function (p) { return px({ lat: p[0], lng: p[1] }); }), xs = q.concat(via).map(function (a) { return a[0]; }), ys = q.concat(via).map(function (a) { return a[1]; });
     var x0 = Math.min.apply(0, xs), x1 = Math.max.apply(0, xs), y0 = Math.min.apply(0, ys), y1 = Math.max.apply(0, ys), R = 1.9;
     var an = Math.min(Math.max((x1 - x0) * 1.3 + 40, (y1 - y0) * R * 1.3 + 60, 205), ISLA.h * R), al = an / R, u = an / 350;
     /* dentro del dibujo mientras quepa; a los lados, si no cabe, sigue el mar */
@@ -426,12 +427,13 @@
     n.forEach(function (p) { p[0] = Math.max(a + 13 * u, Math.min(a + an - 13 * u, p[0])); p[1] = Math.max(b + 13 * u, Math.min(b + al - 35 * u, p[1])); });
     function traza(l) { return 'M' + l.map(function (p) { return p[0].toFixed(1) + ' ' + p[1].toFixed(1); }).join('L'); }
     return h('div', { cls: 'mo-mini', 'aria-hidden': 'true' }, [SVG('svg', { viewBox: [a, b, an, al].map(function (x) { return x.toFixed(1); }).join(' '), preserveAspectRatio: 'xMidYMid slice' }, [relieve(),
-      q.length > 1 ? SVG('path', { d: traza(q), 'class': 'hilo', 'stroke-width': 2.6 * u, 'stroke-dasharray': (.1 * u) + ' ' + (6 * u) }) : null
+      via.length ? SVG('path', { d: traza(via), 'class': 'via0', 'stroke-width': 6.4 * u }) : null, via.length ? SVG('path', { d: traza(via), 'class': 'via', 'stroke-width': 3.4 * u }) : null,
+      q.length > 1 && !via.length ? SVG('path', { d: traza(q), 'class': 'hilo', 'stroke-width': 2.6 * u, 'stroke-dasharray': (.1 * u) + ' ' + (6 * u) }) : null
     ].concat(q.map(function (p, i) { return SVG('path', { d: traza([p, n[i]]), 'class': 'guia', 'stroke-width': 2 * u }); }), q.map(function (p) { return SVG('circle', { cx: p[0].toFixed(1), cy: p[1].toFixed(1), r: (3.4 * u).toFixed(2), 'class': 'sitio' }); }), n.map(function (p, i) {
       var t = rot ? rot(i) : i + 1, x;
       if (t) { x = SVG('text', { 'class': 'num', y: 4.7, 'text-anchor': 'middle' }); x.textContent = String(t); } else { x = ic('utensils'); x.setAttribute('x', -7); x.setAttribute('y', -7); x.setAttribute('width', 14); x.setAttribute('height', 14); }
-      return SVG('g', { transform: 'translate(' + p[0].toFixed(1) + ' ' + p[1].toFixed(1) + ') scale(' + u.toFixed(3) + ')' }, [SVG('circle', { r: 12, 'class': 'punto' }), x]);
-    }))), credito()]);
+      return SVG('g', { transform: 'translate(' + p[0].toFixed(1) + ' ' + p[1].toFixed(1) + ') scale(' + u.toFixed(3) + ')', 'class': o.cls && o.cls(i) || null }, [SVG('circle', { r: 12, 'class': 'punto' }), x]);
+    }), o.yo ? (function (p) { return SVG('circle', { cx: p[0].toFixed(1), cy: p[1].toFixed(1), r: (6.5 * u).toFixed(2), 'stroke-width': (2.4 * u).toFixed(2), 'class': 'yo' }); })(px(o.yo)) : null)), credito()]);
   }
 
   /* ── EL PANEL DE MI DIA Y DEL TRAYECTO ── */
@@ -1586,7 +1588,7 @@
   }
   M.dia = { ver: irA, casa: casa, vista: vista, aero: aero, tocar: tocarMapa, tra: function () { return E.tra.map(function (x) { return x.v; }); }, verTra: verTra, verLinea: verLinea, verParada: verParada, volver: volver, volverTra: volverTra, trayecto: trayecto, girar: girar, cuando: ponerCuando, viaje: function () { return viaje; }, vuelta: vuelta, planDe: planDe, reloj: reloj, enParada: enParada, sentido: sentido, salidasDe: salidasDe, isla: ISLA, camino: camino, trozo: trozo, deVuelta: deVuelta, mapas: mapas, mapasDe: mapasDe, usar: usar, resumen: resumen, ruta: ruta, ponerRuta: ponerRuta, porCercania: porCercania, dura: dura, limpio: limpio, estado: E, filas: MODOS_DIA_UI,
     /* lo que usan el tercero y el cuarto (modulos/modos-hoy.js y modos-sos.js) */
-    piezas: { intro: intro, cara: cara, ops: ops, chips: chips, pie: pie, nota: nota, tarjeta: tarjeta, enlace: enlace, caja: caja, hoja: hoja, cerrarHoja: cerrarHoja, hayHoja: function () { return !!HO; }, SVG: SVG, px: px, relieve: relieve, credito: credito,
+    piezas: { intro: intro, cara: cara, dicho: dicho, mini: mini, ops: ops, chips: chips, pie: pie, nota: nota, tarjeta: tarjeta, enlace: enlace, caja: caja, hoja: hoja, cerrarHoja: cerrarHoja, hayHoja: function () { return !!HO; }, SVG: SVG, px: px, relieve: relieve, credito: credito,
       cabecera: cabecera, rodar: rodar, encajar: encajar, limpio: limpio, X: X, LG: LG, num: num, km: km, dura: dura, corto: corto, categoria: categoria, foto: foto, guion: guion, diaTxt: diaTxt, masDias: masDias, pero: pero, estadoDe: estadoDe, plano: plano,
       punto: punto, compartir: compartir, ubicarme: ubicarme, mapasDe: mapasDe, envolver: envolver, ruta: ruta, loc: loc, zh: zh } };
   iniciar();

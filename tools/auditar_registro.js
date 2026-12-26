@@ -498,6 +498,11 @@ const ROTULOS_PL = new Set([
   'Zadzwoń na numer alarmowy', 'Zadzwoń', 'Pokaż położenie', 'Udostępnij położenie', 'Sprawdź według sytuacji', 'Otwórz poradniki',
   'Poproś kogoś o pomoc', 'Zobacz wszystkie poradniki', 'Szukaj w poradnikach', 'Posłuchaj', 'Wyznacz rytm', 'Zacznij',
   'Kontynuuj teraz', 'Odtwórz na głos', 'Pokaż najbliższe', 'Zobacz źródła', 'Skopiuj',
+  /* y los del pase, el viaje, la cuenta y los ajustes de los tres modos (26 de diciembre de 2026, nota 163) */
+  'Pokaż wszystkie na mapie', 'Kontynuuj stąd', 'Odtwórz ponownie', 'Zamknij tekst', 'Przeczytaj o przystanku',
+  'Zostaw na później', 'Pokaż trasy', 'Sprawdź odległość', 'Zapisz i wyjdź', 'Przeczytaj wskazówkę jeszcze raz', 'Użyj aparatu',
+  'Wybierz na mapie', 'Zobacz miejsce', 'Edytuj', 'Pokaż moją wyspę', 'Pokaż moje osiągnięcia', 'Zapisz paszport', 'Poproś o nowy link',
+  'Pobierz moje dane', 'Sprawdź uprawnienia', 'Przeczytaj politykę prywatności',
   /* el boton que apaga los avisos (26 de diciembre de 2026, nota 163) */
   'Wyłącz powiadomienia',
 ]);
@@ -669,9 +674,9 @@ async function textos() {
      leia), PASE_UI del «Pase de viaje» y HZ_UI de «¿Qué estoy viendo?» */
   for (const f of ['modulos/cielo.js', 'modulos/perfil.js', 'modulos/emergencias.js', 'modulos/cuerpo.js', 'modulos/isla3d.js', 'modulos/guia.js', 'modulos/entrenador.js',
                    'modulos/antes.js', 'modulos/micoche.js', 'modulos/pase.js', 'modulos/horizonte.js',
-                   /* y los de los tres modos: MODOS_UI (24 de diciembre, que este control no leia), MODOS_DIA_UI (nota 155), MODOS_HOY_UI (nota 157)
-                      y MODOS_SOS_UI (nota 162) */
-                   'modulos/modos.js', 'modulos/modos-dia.js', 'modulos/modos-hoy.js', 'modulos/modos-sos.js']) {
+                   /* y los de los tres modos: MODOS_UI (24 de diciembre, que este control no leia), MODOS_DIA_UI (nota 155), MODOS_HOY_UI (nota 157),
+                      MODOS_SOS_UI (nota 162), MODOS_VIAJE_UI y MODOS_CUENTA_UI (nota 163) */
+                   'modulos/modos.js', 'modulos/modos-dia.js', 'modulos/modos-hoy.js', 'modulos/modos-sos.js', 'modulos/modos-viaje.js', 'modulos/modos-cuenta.js']) {
     for (const m of lee(f).matchAll(/^\s*"?([A-Za-z0-9_-]+)"?: (\{"es": .*\}),?\s*$/gm)) {
       let d; try { d = JSON.parse(m[2]); } catch (e) { continue; }
       for (const l of IDI) mete(f, m[1], l, d[l]);

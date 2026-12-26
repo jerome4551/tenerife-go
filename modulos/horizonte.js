@@ -836,6 +836,8 @@
         VI.R = R; VI.sel = null; VI.obj = null; if (VI.objEl) VI.objEl.hidden = true;
         estado(null);
         if (!VI.V.sensores) mirarAlPrincipal();
+        /* desde las paginas de los modos se puede entrar buscando un sitio, o mirando hacia un lado */
+        if (VI.mira) { var q = VI.mira, y = q.t ? R.vistos.filter(function (x) { return x.t === q.t && x.tipo === q.tipo; })[0] : null; VI.mira = null; if (y) buscarRotulo(y); else if (isFinite(q.az) && !VI.V.sensores) VI.V.az = q.az; }
         if (precision && precision > 150) avisar(t('hzImprecisa', { m: distTxt(precision) }), 8000);
         pedirCuadro();
       });
@@ -1346,6 +1348,7 @@
     VI.fila2 = VI.d.querySelector('.hz-fila2');
     VI.evento = opc.evento || null;
     VI.alCerrar = opc.alCerrar || null;
+    VI.mira = opc.mira || null;
     document.documentElement.classList.add('hz-abierto');
     VI.sobrePerfil = (function () { var pp = document.getElementById('perfil-panel'); return !!(pp && !pp.hidden); })();
     try { history.pushState(entradaHz({ tgHorizonte: 1 }), ''); VI.historia = 1; } catch (e) {}
@@ -1403,6 +1406,24 @@
   /* Para modulos/pase.js y para tools/probar_pase.js */
   window.TG_HORIZONTE = {
     abrir: abrir, cerrar: cerrar, abierto: function () { return !!VI; }, t: t, filas: HZ_UI,
+    /* el calculo, para las paginas de los tres modos (modulos/modos-viaje.js, nota 163): desde un punto, lo que se ve y el
+       perfil del relieve. ver() devuelve como parar. mal: 'fuera', 'mal-leido' o 'red' */
+    motor: {
+      miradores: miradores, nombre: nombreApp, detalle: detalle, distTxt: distTxt, rumboTxt: rumboTxt, dist: distGC,
+      ver: function (lat, lng, alPaso, alAcabar, mal) {
+        var R = null, no = false;
+        cargarRelieve().then(function () {
+          if (no) return; var o = enCaja(lat, lng) ? observador(lat, lng) : null;
+          if (!o) { mal('fuera'); return; }
+          R = calcular(o, function (f) { if (!no && alPaso) alPaso(f); }, function (r) { if (!no) alAcabar(r); });
+        }, function (e) { if (!no) mal(e && e.message === 'mal-leido' ? 'mal-leido' : 'red'); });
+        return function () { no = true; cancelar(R); };
+      },
+      /* las alturas del relieve en un rumbo (tangentes), de la capa de cerca a la de lejos, puestas en l; y la del mar */
+      capas: function (R, az, l) { var k = (Math.round(norm360(az) / PASO_AZ) % N_RAYOS) * NB; for (var b = 0; b < NB; b++) l[b] = R.tB[k + b]; return l; }, n: NB, paso: PASO_AZ,
+      mar: function (R) { return R.tDip; }, alto: function (R) { var x = 0; for (var k = 0; k < N_RAYOS; k++) if (R.tT[k] > x) x = R.tT[k]; return x; }, horizonte: function (R, az) { var k = Math.round(norm360(az) / PASO_AZ) % N_RAYOS; return R.tL[k] > R.tDip ? { tierra: true, d: R.dL[k] } : { tierra: false, d: R.dMar }; },
+      credito: function () { return (D && D.credito) || 'Obra derivada de MDT05-cob1 2008-2015 CC-BY 4.0 scne.es'; }
+    },
     _prueba: {
       cargarRelieve: cargarRelieve, observador: observador, calcular: calcular, islas: ISLAS, decl: HZ_DECL, hitos: HITOS,
       distGC: distGC, rumboGC: rumboGC, num: num, distTxt: distTxt, vista: function () { return VI; }, sen: function () { return SEN; },

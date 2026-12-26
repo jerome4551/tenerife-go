@@ -269,7 +269,7 @@ function sinNombres(t, es) {
   /* primero las formas («Avenida Juan Carlos I»), luego el catalogo: al
      reves, el catalogo se comia «Juan Carlos I» y «Avenida» se quedaba sola */
   let s = String(t).replace(/📍[^·\n]*/g, ' § ')
-    .replace(/https?:\/\/\S+|\S+@\S+\.\S+|\b[\w./-]+\.(?:es|com|org|net|eu|sql|json|js)\b\S*|\{[\w.]+\}/g, ' § ')
+    .replace(/https?:\/\/\S+|\S+@\S+\.\S+|\b[\w./-]+\.(?:es|com|org|net|eu|app|sql|json|js)\b\S*|\{[\w.]+\}/g, ' § ')
     .replace(RE_GENERICO, ' § ').replace(RE_CONECTOR, ' § ');
   const enEs = new Map();
   const loTiene = m => {

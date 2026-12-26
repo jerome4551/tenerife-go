@@ -377,8 +377,8 @@ const DIA = new Date(Date.parse(HOR.desde + 'T12:00:00Z') + 864e5).toISOString()
     ok(!malB.length, 'la barra de elegir en el mapa cabe entera, a 320 px, en ' + lgs.length + ' idiomas', malB); await cb.close();
   }
 
-  console.log('\n13. El contraste (WCAG AA)');
-  for (const m of MODOS) { const ctx = await contexto(), p = await abrir(ctx, m), bajos = new Map(); let n = 0;
+  console.log('\n13. El contraste (WCAG AA)');   // sin movimiento: se mide el color que se queda, no uno a medio cambiar
+  for (const m of MODOS) { const ctx = await contexto(), p = await abrir(ctx, m), bajos = new Map(); await p.evaluate(() => document.documentElement.setAttribute('data-quieto', '')); let n = 0;
     for (const g of Object.keys(PAG)) { await pon(p, g); await espera(p, 80);
       const r = await p.evaluate(() => { const col = s => { const m = /rgba?\(([\d.]+), ([\d.]+), ([\d.]+)(?:, ([\d.]+))?\)/.exec(s); return m ? [+m[1], +m[2], +m[3], m[4] === undefined ? 1 : +m[4]] : [0, 0, 0, 0]; }, lin = x => { x /= 255; return x <= .03928 ? x / 12.92 : Math.pow((x + .055) / 1.055, 2.4); }, lum = c => .2126 * lin(c[0]) + .7152 * lin(c[1]) + .0722 * lin(c[2]), sobre = (a, b) => [0, 1, 2].map(i => a[i] * a[3] + b[i] * (1 - a[3])), out = []; let n = 0;
         const c = document.querySelector('.mo-hoj') || document.querySelector('.bus-panel.open') || document.querySelector('.route-panel.open'), w = document.createTreeWalker(c, NodeFilter.SHOW_TEXT); let t;

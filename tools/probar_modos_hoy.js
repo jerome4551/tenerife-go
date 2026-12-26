@@ -322,8 +322,8 @@ const EJEMPLO = [aviso('VI', '659602', 'naranja', Object.assign({ fenomeno_es: '
   }
 
   if (toca1(14)) {
-    console.log('\n14. El contraste (WCAG AA)');
-    for (const m of MODOS) { const ctx = await contexto(), p = await abrir(ctx, m), bajos = new Map(); await llena(p); let n = 0;
+    console.log('\n14. El contraste (WCAG AA)');   // sin movimiento: se mide el color que se queda, no uno a medio cambiar
+    for (const m of MODOS) { const ctx = await contexto(), p = await abrir(ctx, m, 'es', { guardado: { 'tenerife.lectura': '{"v":1,"t":100,"r":false,"c":false,"m":true}' } }), bajos = new Map(); await llena(p); let n = 0;
       for (const g of Object.keys(PAG)) { await pon(p, g); await espera(p, 80);
         const r = await p.evaluate(() => { const col = s => { const m = /rgba?\(([\d.]+), ([\d.]+), ([\d.]+)(?:, ([\d.]+))?\)/.exec(s); return m ? [+m[1], +m[2], +m[3], m[4] === undefined ? 1 : +m[4]] : [0, 0, 0, 0]; }, lin = x => { x /= 255; return x <= .03928 ? x / 12.92 : Math.pow((x + .055) / 1.055, 2.4); }, lum = c => .2126 * lin(c[0]) + .7152 * lin(c[1]) + .0722 * lin(c[2]), sobre = (a, b) => [0, 1, 2].map(i => a[i] * a[3] + b[i] * (1 - a[3])), out = []; let n = 0;
           const cs0 = [document.querySelector('.mo-hoj') || document.querySelector('.mo-hbar') || document.querySelector('#mo-hoy.open')].concat([...document.querySelectorAll('.mo-hmc')]);

@@ -79,6 +79,17 @@ html[data-modo] :is(#cielo-panel, #cielo-vista, #horizonte, #isla3d, #v19-welcom
   color-scheme: dark;
 }
 
+/* ── MÁS CONTRASTE ── (nota 163) «Accesibilidad» → «Más contraste», o el que ya pide el móvil (TG_LECTURA, en index.html). El texto suave
+   casi como el otro; cada tarjeta y cada botón, con su borde; y bajo lo que se lee encima de una foto, fondo liso */
+html[data-modo][data-contraste] { --m-k: .8; --border: rgb(var(--m-velo) / .6); }
+html[data-modo="aventura"][data-contraste] { --m-tx: 255 255 255; --m-tx2: 232 240 253; --m-velo: 214 228 255; --m-f0: 5 12 28; --m-f1: 17 30 60; --m-f2: 34 56 100; }
+html[data-modo="oro"][data-contraste] { --m-tx: 255 255 255; --m-tx2: 236 240 246; --m-velo: 236 232 218; --m-ac: 255 221 158; --m-ac-t: 255 221 158; --m-f0: 4 12 24; --m-f1: 14 30 50; --m-f2: 31 53 79; }
+html[data-modo="jerome"][data-contraste] { --m-tx: 0 28 24; --m-tx2: 30 56 52; --m-velo: 0 56 49; --m-ac: 0 76 67; --m-ac-t: 0 76 67; --m-f0: 255 255 255; --m-f2: 205 234 219; }
+html[data-modo][data-contraste] :is(.mo-tj, .mo-lst, .mo-gri, .mo-tl, .mo-par, .mo-inf, .mo-aer, .mo-seg, .mo-enl, .mo-nota, .mo-az, .mo-tria, .mo-tar, .mo-fav, .mo-ch, .mo-chp, .mo-cp, .mo-busca, .mo-vac, .mo-sec, .mo-pil, .mo-hoj, .mv-anc, .mv-tres, .mv-par), html[data-modo="oro"][data-contraste] .mo-ops, html:not([data-modo="oro"])[data-modo][data-contraste] .mo-op2 { box-shadow: inset 0 0 0 1.5px rgb(var(--m-velo) / .7) !important; }
+html[data-modo][data-contraste] :is(.mo-tria .mo-az, .mo-sos, .mo-pel, [aria-pressed="true"].mo-chp) { box-shadow: none !important; }
+html[data-modo][data-contraste] .mo-int-f::after { background: rgb(var(--m-f0) / .88) !important; } html[data-modo][data-contraste] .mo-or-foto::after { background: linear-gradient(180deg, rgb(var(--m-f0) / .62), rgb(var(--m-f0) / .2) 24%, rgb(var(--m-f0) / .9) 52%, rgb(var(--m-f0))); } html[data-modo="aventura"][data-contraste] .mo-int > h1 span { background: rgb(var(--m-f0)); }
+html[data-modo][data-contraste] .mo-ft > span { padding-top: 11px !important; padding-bottom: 11px !important; background: rgb(6 14 26 / .94) !important; text-shadow: none; } html[data-modo][data-contraste] .mv-por .tx { background: rgb(4 14 24 / .84) !important; }
+
 /* los títulos que ya tiene la app, con la letra de cada modo */
 html[data-modo] :is(.map-legend-title, .cat-sheet-title, .mar-title, .popup-name, .tg-badges-title, .route-panel-title, .route-info-value, .route-mode-summary, .gps-popup-title, .bus-panel-title, .nearby-stops-title, .nearby-stop-walk-dist, .gas-cerca-precio, .bus-popup-stop-name, .detail-sheet-name, .pwa-modal h3, .chat-header-name, #sos-titulo, #antes-titulo, #coche-titulo, #pase-titulo, .pase-prox-n, .v19t-card h3) {
   font-family: var(--mo-tit); font-weight: var(--mo-peso); letter-spacing: 0;
@@ -202,9 +213,14 @@ html.mo-movil[data-modo] .mo-pag { padding-top: calc(var(--mo-arriba) + 14px); }
 .mo-cua { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px; }
 .mo-capa .mo-az { display: flex; flex-direction: column; align-items: flex-start; justify-content: space-between; gap: 10px; min-height: 84px; padding: 12px 10px; border-radius: 17px; background: rgb(var(--m-f1)); font-weight: 700; font-size: .84rem; letter-spacing: -.01em; line-height: 1.16; }
 /* palabras enteras: si alguna no cabe en tres columnas, la letra un punto menor; y si tampoco, dos columnas (encajar, en modos.js) */
-#mo-mas.mo-prieta .mo-az { font-size: .79rem; letter-spacing: -.02em; padding-left: 8px; padding-right: 6px; }
-#mo-mas.mo-dos .mo-cua { grid-template-columns: repeat(2, minmax(0, 1fr)); } #mo-mas.mo-dos .mo-az { font-size: .84rem; letter-spacing: -.01em; min-height: 74px; padding: 11px 10px; }
-#mo-mas.mo-parte .mo-az { overflow-wrap: anywhere; }
+.mo-tria { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 18px 20px 0; border-radius: 21px; background: rgb(var(--m-f1)); }
+.mo-capa .mo-tria .mo-az { position: relative; align-items: center; text-align: center; justify-content: flex-start; min-height: 104px; padding: 16px 6px 13px; background: none; box-shadow: none !important; font-size: .9rem; } .mo-tria .mo-az + .mo-az::before { content: ''; position: absolute; left: 0; top: 18px; bottom: 18px; width: 1px; background: rgb(var(--m-velo) / .16); }
+.mo-tria .mo-az .mo-ic { box-sizing: content-box; padding: 12px; border-radius: 50%; background: rgb(var(--m-f2)); } html[data-modo="jerome"] .mo-tria { box-shadow: 0 1px 2px rgb(16 54 49 / .1), 0 0 0 1px rgb(16 54 49 / .06); }
+#mo-mas.mo-prieta .mo-cua .mo-az { font-size: .79rem; letter-spacing: -.02em; padding-left: 8px; padding-right: 6px; }
+#mo-mas.mo-dos .mo-cua { grid-template-columns: repeat(2, minmax(0, 1fr)); } #mo-mas.mo-dos .mo-cua .mo-az { font-size: .84rem; letter-spacing: -.01em; min-height: 74px; padding: 11px 10px; }
+#mo-mas.mo-parte .mo-cua .mo-az, .mo-tria.mo-parte .mo-az { overflow-wrap: anywhere; }
+.mo-capa .mo-tria.mo-prieta .mo-az { font-size: .8rem; letter-spacing: -.025em; padding-left: 3px; padding-right: 3px; }
+.mo-tria.mo-una { grid-template-columns: minmax(0, 1fr); } .mo-capa .mo-tria.mo-una .mo-az { flex-direction: row; justify-content: flex-start; gap: 13px; min-height: 60px; padding: 7px 14px; font-size: .95rem; letter-spacing: 0; text-align: left; } .mo-tria.mo-una .mo-az .mo-ic { flex: none; padding: 9px; } .mo-tria.mo-una .mo-az + .mo-az::before { left: 14px; right: 14px; top: 0; bottom: auto; width: auto; height: 1px; }
 .mo-az .mo-ic { color: rgb(var(--m-ac-t)); }
 html[data-modo="jerome"] :is(.mo-az, .mo-ch, .mo-fav) { box-shadow: 0 1px 2px rgb(16 54 49 / .1), 0 0 0 1px rgb(16 54 49 / .06); }
 .mo-capa .mo-az.mo-pel { background: rgb(var(--mo-sos)); color: #fff; } .mo-az.mo-pel .mo-ic { color: #fff; }
@@ -383,3 +399,5 @@ html.mo-movil[data-modo] #offline-banner { box-sizing: border-box; padding: calc
 @media (prefers-reduced-motion: reduce) {
   .mo-capa *, .mo-elegir, .mo-elegir *, .mo-ficha, .mo-aviso, .mo-mapa-lado { transition: none !important; animation: none !important; }
 }
+/* lo que dice un buscador vacio, que quepa tambien en el movil mas estrecho */
+.mo-caja input:placeholder-shown { text-overflow: ellipsis; } @media (max-width: 340px) { .mo-caja input::placeholder { font-size: .88em; } }

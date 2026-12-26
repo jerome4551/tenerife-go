@@ -554,6 +554,7 @@
   var TOPE_REGISTROS = 2000;
   var EDAD_ADULTO = 20;   /* OMS: de 5 a 19 años se usa el IMC para la edad, no estas categorias */
   var reducido = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  window.addEventListener('tg-lectura', function () { reducido = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); });
 
   /* Nombres en bulgaro que se parecen a otros de la app y estan bien (tools/auditar_cirilico.py):
      CIRILICO-OK: Баба      «Баба Марта», la fiesta bulgara del 1 de marzo (avatar de oro bg-oro-marta); no es «Баха» */
@@ -589,6 +590,7 @@
      o desde la nube, se repinta. */
   function guardar() {
     try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {}
+    avisarModos();
     if (st.avatar !== avatarCuenta) {
       avatarCuenta = st.avatar;
       try { if (typeof window.TG_AVATAR_CUENTA === 'function') window.TG_AVATAR_CUENTA(); } catch (e) {}
@@ -601,6 +603,14 @@
     }
   }
   var nacCuerpo;
+  /* LOS TRES MODOS (26 de diciembre de 2026, nota 163): modulos/modos-viaje.js y modos-cuenta.js enseñan el pasaporte con sus
+     paginas, y lo que se guarda y sus reglas siguen aqui (TG_PERFIL.modos, al final). GANCHO: {toast(txt), cambia()}; los
+     avisos de esta pantalla, si esta cerrada, salen por alli */
+  var GANCHO = null, avisado = false;
+  function avisarModos() {
+    if (!GANCHO || avisado) return; avisado = true;
+    Promise.resolve().then(function () { avisado = false; if (GANCHO) try { GANCHO.cambia(); } catch (e) {} });
+  }
   /* Id de cada caminata, unico tambien entre moviles (es su clave en la
      nube): crypto.randomUUID si existe (iOS 15.4, Chrome 92), y si no, hora
      + azar. */
@@ -613,6 +623,7 @@
      (los avisos de la nube llegan a 120 letras). */
   function toast(txt) {
     if (prestamo && prestamo.toast) { try { prestamo.toast(String(txt)); return; } catch (x) {} }
+    if (GANCHO && !abierto) { try { GANCHO.toast(String(txt)); return; } catch (x) {} }
     var e = $('tgp-toast'); if (!e) return;
     e.textContent = txt; e.classList.add('show'); clearTimeout(toastT);
     var cjk = (String(txt).match(/[\u3000-\u9fff\uff00-\uffef]/g) || []).length;
@@ -635,12 +646,12 @@
   /* ── estado ── */
   function porDefecto() {
     /* editado: cuando se toco el perfil por ultima vez (para juntarlo con la nube).
-       nube: null o { uid, desde, ok }: el permiso de ESA cuenta (desde = cuando se dio;
-       ok = este movil ya se junto con la nube). colas: lo que falta por subir, por cuenta. */
+       nube: null o { uid, desde, ok, vez }: el permiso de ESA cuenta (desde = cuando se dio;
+       ok = este movil ya se junto con la nube; vez = cuando quedo todo subido la ultima vez). colas: lo que falta por subir, por cuenta. */
     return { v: 1, nombre: '', avatar: '', unidades: 'metric', altura_cm: null, nacimiento: null, objetivo_kg: null,
       medidas: [], km: [], creado: hoy(), rango: 30, tab: 'peso', pestana: 'viaje', editado: null, nube: null, colas: {}, oro: {} };
   }
-  function leerNube(n) { return (n && typeof n === 'object' && esUid(n.uid) && esInstante(n.desde)) ? { uid: n.uid, desde: n.desde, ok: n.ok === true } : null; }
+  function leerNube(n) { return (n && typeof n === 'object' && esUid(n.uid) && esInstante(n.desde)) ? { uid: n.uid, desde: n.desde, ok: n.ok === true, vez: esInstante(n.vez) ? n.vez : null } : null; }
   function leerColas(cs) {
     var out = {}; if (!cs || typeof cs !== 'object') return out;
     Object.keys(cs).slice(0, 8).forEach(function (u) {
@@ -831,7 +842,10 @@
     clearTimeout(nubeT); clearTimeout(reintentoT);
     var p = nubeCadena.then(function () {
       var h0 = huella();
-      return vueltaNube().then(function (r) { if (huella() !== h0) repintarTrasNube(); estadoNube(); return r; });
+      return vueltaNube().then(function (r) {
+        var u = sesion(); if (r === 'ok' && st.nube && u && st.nube.uid === u.id && !st.colas[u.id]) { st.nube.vez = new Date().toISOString(); guardar(); }
+        if (huella() !== h0) repintarTrasNube(); estadoNube(); return r;
+      });
     }).catch(function () { estadoNube(); return 'error'; }).then(function (r) { reintentar(r); return r; });
     nubeCadena = p;
     return p;
@@ -1244,12 +1258,21 @@
   var ajustePendiente = false;
   function ajustarLuego() { if (ajustePendiente) return; ajustePendiente = true; requestAnimationFrame(function () { ajustePendiente = false; ajustarNombres(); ajustarPestanas(); }); }
   var ORO_CONFETI = ['#F4CD52', '#FFF6C9', '#D4A020', '#FFFFFF'];
-  function elegirAvatar(id) {
-    var a = AV.porId(id); if (!a || !avatarLibre(a)) return;
+  /* coge el avatar si se puede: false, 'si' u 'oro' (uno de oro que no tenia) */
+  function cogerAvatar(id) {
+    var a = AV.porId(id); if (!a || !avatarLibre(a)) return false;
     var nuevoOro = esOro(a) && !tieneOro(a.id);
     if (nuevoOro) st.oro[a.id] = hoy();
     if (st.avatar !== id) { st.avatar = id; marcar('perfil'); }
     guardar();
+    return nuevoOro ? 'oro' : 'si';
+  }
+  function ponerNombre(n) {
+    n = String(n || '').trim().slice(0, 24); if (n === st.nombre) return false;
+    st.nombre = n; marcar('perfil'); guardar(); return true;
+  }
+  function elegirAvatar(id) {
+    var a = AV.porId(id), que = cogerAvatar(id), nuevoOro = que === 'oro'; if (!que) return;
     renderHero(true); renderSets();
     jugar($('tgp-ava-big'));
     var b = $('tgp-strip').querySelector('.tgp-av[data-id="' + id + '"]'); if (b) jugar(b);
@@ -1582,6 +1605,7 @@
   /* Lo que cambia con la nube, sin rehacer la tarjeta: una sincronizacion de fondo no
      cierra la confirmacion que alguien esta leyendo. */
   function estadoNube() {
+    avisarModos();
     if (!montado()) return;
     var u = sesion(), on = nubeEncendida(), menor = !on && menorParaNube();
     var status = $('tgp-cuenta-status');
@@ -1859,7 +1883,7 @@
       var inp = el('input', 'tgp-name-input'); inp.type = 'text'; inp.maxLength = 24; inp.value = st.nombre; inp.placeholder = tx('perfilNombrePlaceholder'); inp.autocomplete = 'nickname';
       inp.setAttribute('aria-label', tx('perfilEditarNombre'));
       var h = $('tgp-name'); h.hidden = true; row.insertBefore(inp, h); inp.focus(); inp.select();
-      function fin() { var antes = st.nombre; st.nombre = inp.value.trim().slice(0, 24); if (st.nombre !== antes) marcar('perfil'); guardar(); inp.remove(); h.hidden = false; renderHero(false); if (st.nombre) toast(tx('perfilBienvenida', { nombre: st.nombre })); }
+      function fin() { ponerNombre(inp.value); inp.remove(); h.hidden = false; renderHero(false); if (st.nombre) toast(tx('perfilBienvenida', { nombre: st.nombre })); }
       inp.addEventListener('blur', fin); inp.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); inp.blur(); } if (e.key === 'Escape') { inp.value = st.nombre; inp.blur(); } });
     });
     $('tgp-form').addEventListener('submit', guardarDatos);
@@ -2770,7 +2794,20 @@ svg.tg-avatar { display: block; width: 100%; height: auto; }
     pestana: function (p) { if (abierto) irAPestana(p, false); },
     /* (#99) «Sus datos» y «Su evolución», a la pestaña «Evolución» de «Su cuerpo» (modulos/cuerpo.js) */
     prestar: prestar,
-    devolver: devolver
+    devolver: devolver,
+    /* para las paginas de los tres modos: lo que se sabe y lo que se puede hacer, con las reglas de aqui */
+    modos: {
+      enganchar: function (g) { montar(); GANCHO = g; },
+      avatar: avatarActual, coger: cogerAvatar, libre: avatarLibre, esOro: esOro, tieneOro: tieneOro, oroHoy: oroHoy, cuando: cuandoOro, corta: fechaCortaOro, ordenados: orosOrdenados, nota: notaOro, jugar: jugar,
+      aMano: setsAMano, inicial: setInicial, abierto: setDesbloqueado, nombreAvatar: nombreAvatar, nombreSet: nombreSet, ingles: nombreSetIngles, plano: sinTildes,
+      visitados: visitados, comprobadas: comprobadas, favoritos: favoritos, logros: listaLogros, conseguidos: logrosConseguidos, nombreLogro: nombreLogro,
+      nombre: ponerNombre, unidades: function (u) { if (u === st.unidades || ['metric', 'imperial'].indexOf(u) < 0) return; st.unidades = u; marcar('perfil'); guardar(); },
+      nacimiento: function (n) { if (n === st.nacimiento || !(n === null || (Number.isInteger(n) && n >= 1900 && n <= new Date().getFullYear()))) return false; st.nacimiento = n; marcar('perfil'); guardar(); return true; },
+      sesion: sesion, nube: nubeEncendida, menor: menorParaNube, edadNube: EDAD_NUBE, encender: nubeEncender, apagar: nubeApagar,
+      /* lo que falta por subir del perfil, en cambios; null si no hay copia en la cuenta */
+      pendientes: function () { var u = sesion(), c = u && st.colas[u.id]; return !u || (!nubeEncendida() && !(c && c.baja)) ? null : c ? (c.perfil || c.alta || c.baja ? 1 : 0) + Object.keys(c.pesos).length + Object.keys(c.km).length : 0; },
+      exportar: exportar, borrar: borrarLocal, salir: cerrarSesion, admin: conAdmin
+    }
   };
   /* (#99, 10 de noviembre de 2026) Se mueven los dos elementos, no se copian: sus eventos van con ellos, $() los
      encuentra en todo el documento, y lo que se guarde es lo mismo que aqui (y en la cuenta, solo con permiso). La

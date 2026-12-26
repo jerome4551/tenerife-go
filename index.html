@@ -353,6 +353,53 @@ window.onunhandledrejection = function(e) {
      y era una peticion a Google desde el navegador del turista en cada
      carga. Se regeneran con tools/bajar_fuentes.sh. -->
 <link href="vendor/fuentes.css" rel="stylesheet">
+<!-- LA LECTURA (nota 163, 26 de diciembre de 2026): el tamaño de la letra, mas contraste y menos movimiento, como se elijan en
+     «Ajustes» → «Accesibilidad» (modulos/modos-cuenta.js). Se guarda solo en este dispositivo (tenerife.lectura:
+     {v: 1, t: 100 | 115 | 130, r, c, m}) y va aqui: antes de pintar nada, y antes de que nadie pregunte por
+     prefers-reduced-motion. Sin nada elegido no cambia nada: manda lo que pida el movil. -->
+<script>
+window.TG_LECTURA = (function () {
+  var CLAVE = 'tenerife.lectura', H = document.documentElement, TAM = [100, 115, 130], L = { t: 100, r: false, c: null, m: false };
+  var mm = window.matchMedia ? window.matchMedia.bind(window) : null;
+  function pide(q) { try { return !!(mm && mm(q).matches); } catch (e) { return false; } }
+  try {
+    var d = JSON.parse(localStorage.getItem(CLAVE));
+    if (d && d.v === 1) { if (TAM.indexOf(d.t) > 0) L.t = d.t; L.r = d.r === true; if (typeof d.c === 'boolean') L.c = d.c; L.m = d.m === true; }
+  } catch (e) {}
+  /* «Menos movimiento»: quien pregunta a matchMedia recibe la respuesta elegida, con una consulta de verdad (min-width: 0px, siempre;
+     max-width: 0px, nunca). La hoja de estilo, con html[data-quieto] */
+  if (mm) window.matchMedia = function (q) {
+    if (L.m && /prefers-reduced-motion/.test(q)) q = String(q).replace(/\(\s*prefers-reduced-motion\s*:\s*no-preference\s*\)/g, '(max-width: 0px)').replace(/\(\s*prefers-reduced-motion\s*(:\s*reduce\s*)?\)/g, '(min-width: 0px)');
+    return mm(q);
+  };
+  function contraste() { return L.c === null ? pide('(prefers-contrast: more)') : L.c; }
+  function marca(a, si) { if (si) H.setAttribute(a, ''); else H.removeAttribute(a); }
+  function aplicar() {
+    var p = L.t === 100 ? '' : L.t + '%', s = H.style;
+    s.webkitTextSizeAdjust = s.textSizeAdjust = L.r ? '' : p; s.fontSize = L.r ? p : '';
+    marca('data-letra', L.t !== 100); marca('data-contraste', contraste()); marca('data-quieto', L.m);
+  }
+  /* text-size-adjust agranda toda la letra en Safari y en Chrome de movil. Donde no hace nada (Firefox, un ordenador, la app de Android)
+     se agranda la medida de la pagina, que es de la que sale casi toda la letra. Se prueba, no se supone */
+  function porLaRaiz() {
+    var e = document.createElement('div'), a, b; e.textContent = '00000000'; e.style.cssText = 'position:absolute;top:-99px;left:0;display:inline-block;white-space:nowrap;font:16px sans-serif';
+    e.style.webkitTextSizeAdjust = e.style.textSizeAdjust = '100%'; document.body.appendChild(e); a = e.offsetWidth;
+    e.style.webkitTextSizeAdjust = e.style.textSizeAdjust = '200%'; b = e.offsetWidth; e.remove(); return !(b > a * 1.5);
+  }
+  aplicar();
+  return {
+    clave: CLAVE, tam: TAM,
+    /* movil: el telefono ya pide menos movimiento, y aqui no se le quita */
+    estado: function () { var m = pide('(prefers-reduced-motion: reduce)'); return { t: L.t, c: contraste(), m: L.m || m, movil: m }; },
+    poner: function (o) {
+      if (TAM.indexOf(o.t) >= 0) { L.t = o.t; L.r = o.t !== 100 && porLaRaiz(); } if (typeof o.c === 'boolean') L.c = o.c; if (typeof o.m === 'boolean') L.m = o.m;
+      var ok = true; try { localStorage.setItem(CLAVE, JSON.stringify({ v: 1, t: L.t, r: L.r, c: L.c, m: L.m })); } catch (e) { ok = false; }
+      window.__tgoRM = L.m || pide('(prefers-reduced-motion: reduce)');
+      aplicar(); window.dispatchEvent(new Event('tg-lectura')); return ok;
+    }
+  };
+})();
+</script>
 <!-- LOS TRES MODOS (nota 154, 24 de diciembre de 2026): «Modo aventura», «Oro volcánico» y «Jérôme le guía».
      Apagado para todo el mundo mientras MODOS_PUBLICO sea false: no se descarga nada y la app es la de siempre. Para
      verlo en UN movil, se abre la app una vez con #modos al final de la direccion (se queda apuntado en ese movil;
@@ -384,6 +431,9 @@ var MODOS_PUBLICO = false;
 </script>
 
 <style>
+  /* LA LECTURA (nota 163; TG_LECTURA, arriba). «Su cuerpo» y el perfil fijan el tamaño de su letra: con uno elegido, llevan ese */
+  html[data-letra] :is(.tgp, .tgp-toast, #cuerpo-panel) { -webkit-text-size-adjust: inherit !important; text-size-adjust: inherit !important; }
+  html[data-quieto] *, html[data-quieto] *::before, html[data-quieto] *::after { animation-duration: .01ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; transition-delay: 0s !important; scroll-behavior: auto !important; }
   :root {
     /* ── PALETA "TENERIFE GO" (v18 — branding premium) ────────────────
        Dorados cálidos + azules oscuros profundos. Inspirada en el logo
@@ -26198,6 +26248,10 @@ window.addEventListener('hashchange', () => {
     // los favoritos y la cuenta: lo que falta por llevar a ella ({subir, quitar, vez}, o null) y ponerlos de acuerdo
     favoritos:     () => pendientesFavoritos(),
     llevar:        () => syncFavoritesAfterLogin(),
+    // para las paginas de los tres modos (modulos/modos-cuenta.js): poner a punto un formulario, si falta la contraseña nueva, y borrar
+    vista:         (v) => { applyTranslations(); showTab(v); },
+    recuperando:   () => recuperando && !!currentUser,
+    borrar:        () => borrarCuenta(),
     // «Cerrar sesión» del perfil (modulos/perfil.js), el mismo de la ficha
     logout:        () => doLogout(),
     openLogin:     () => { try { openAuthModal(); } catch (_) {} }
@@ -26793,6 +26847,16 @@ window.addEventListener('hashchange', () => {
     try { if (si) sessionStorage.setItem(MARCA_RECUPERANDO, '1'); else sessionStorage.removeItem(MARCA_RECUPERANDO); } catch (_) {}
   }
 
+  /* LOS TRES MODOS (26 de diciembre de 2026, nota 163). Con un modo puesto en un movil, la cuenta son las paginas de
+     modulos/modos-cuenta.js, y llevan dentro estos mismos formularios: lo que se hace y lo que se contesta sigue aqui. ensenar()
+     abre la pagina que toca o, sin modo o sin ese modulo, la hoja de siempre; aLaVista(), si una de las dos esta abierta */
+  function enPaginas() { const m = window.TG_MODOS && window.TG_MODOS.cuenta; return m && m.activo() ? m : null; }
+  function ensenar(vista) {
+    const m = enPaginas(), els = getModalEls();
+    if (m) m.vista(vista || els.hoja.getAttribute('data-vista')); else els.backdrop.classList.add('show');
+  }
+  function aLaVista() { const m = enPaginas(); return getModalEls().backdrop.classList.contains('show') || !!(m && m.abierta()); }
+
   /* El formulario de la contraseña nueva, con el email de la cuenta a la vista: se ve de quien es. */
   function abrirNueva(email) {
     applyTranslations();
@@ -26805,7 +26869,7 @@ window.addEventListener('hashchange', () => {
     els.nuevaPassword.disabled = false;
     els.nuevaSubmit.hidden = false;
     showTab('nueva');
-    els.backdrop.classList.add('show');
+    ensenar();
   }
 
   /* El formulario que pide el enlace; con un mensaje, si lo hay (el del enlace caducado). */
@@ -26816,7 +26880,7 @@ window.addEventListener('hashchange', () => {
     showTab('olvido');
     if (!els.olvidoEmail.value) els.olvidoEmail.value = (els.loginEmail.value || '').trim();
     if (texto) showMessage(els.olvidoMsg, clase, texto);
-    els.backdrop.classList.add('show');
+    ensenar(texto ? 'caducado' : '');
   }
 
   async function atenderVuelta() {
@@ -27031,7 +27095,7 @@ window.addEventListener('hashchange', () => {
         showMessage(els.nuevaMsg, 'success', tx('authNuevaHecho'));
         // y, al poco, la cuenta: «Sesión iniciada como…»
         setTimeout(() => {
-          if (els.formNueva.classList.contains('active') && els.backdrop.classList.contains('show')) openAuthModal();
+          if (els.formNueva.classList.contains('active') && aLaVista()) openAuthModal();
         }, 2500);
       });
     }
@@ -27080,25 +27144,10 @@ window.addEventListener('hashchange', () => {
       });
       borrarSi.addEventListener('click', async () => {
         if (authBusy) return;
-        authBusy = true;
         setBusy(borrarSi, true);
-        let borrada = false;
-        try {
-          if (sbClient && currentUser) {
-            const { data, error } = await sbClient.rpc('borrar_mi_cuenta');
-            borrada = !error && data === true;
-          }
-          if (borrada) {
-            try { await sbClient.auth.signOut({ scope: 'local' }); } catch (_) {}
-            handleSignedOut();
-          }
-        } catch (_) {
-          borrada = false;
-        } finally {
-          authBusy = false;
-          setBusy(borrarSi, false, tx('cuentaBorrarSi'));
-          borrarSi.textContent = tx('cuentaBorrarSi');
-        }
+        const borrada = await borrarCuenta();
+        setBusy(borrarSi, false, tx('cuentaBorrarSi'));
+        borrarSi.textContent = tx('cuentaBorrarSi');
         borrarCaja.hidden = true;
         borrarBtn.hidden = false;
         if (borrada) {
@@ -27116,6 +27165,29 @@ window.addEventListener('hashchange', () => {
         }
       });
     }
+  }
+
+  /* Eliminar la cuenta: true si se ha borrado. Lo de alrededor (la confirmacion y lo que se contesta), en quien lo llama: el boton
+     de arriba y la pagina «Eliminar cuenta» de los tres modos (nota 163) */
+  async function borrarCuenta() {
+    if (authBusy) return false;
+    authBusy = true;
+    let borrada = false;
+    try {
+      if (sbClient && currentUser) {
+        const { data, error } = await sbClient.rpc('borrar_mi_cuenta');
+        borrada = !error && data === true;
+      }
+      if (borrada) {
+        try { await sbClient.auth.signOut({ scope: 'local' }); } catch (_) {}
+        handleSignedOut();
+      }
+    } catch (_) {
+      borrada = false;
+    } finally {
+      authBusy = false;
+    }
+    return borrada;
   }
 
   // ─────────────────────────────────────────────────────────────────
@@ -27137,7 +27209,7 @@ window.addEventListener('hashchange', () => {
     } else {
       showTab('login');
     }
-    document.getElementById('auth-modal-backdrop').classList.add('show');
+    ensenar();
   }
 
   /* El boton de administrador, en la cuenta desde el 16 de octubre de 2026.
@@ -27158,6 +27230,7 @@ window.addEventListener('hashchange', () => {
     document.getElementById('auth-modal-backdrop').classList.remove('show');
     clearMessages();
     taparContrasenas();
+    window.dispatchEvent(new Event('tg-cuenta-cerrada'));   // la pagina que llevaba el formulario (nota 163)
   }
 
   window.openAuthModal  = openAuthModal;
@@ -38627,7 +38700,8 @@ function closePrivacyPanel() {
    entrada en el historial. Ahora cada panel del mapa pone la suya al abrirse, y «atrás» cierra el de arriba.
    · Los paneles se miran por su estado (la clase, el display de su elemento) con un MutationObserver: da igual por
      dónde se abran o se cierren (su botón, su ✕, tocar fuera, Escape, el tour, otro panel).
-   · Al abrirse uno: pushState({ tgPanel, tgN, tgI }) (tgN crece con cada entrada; tgI es esta carga de la página).
+   · Al abrirse uno: pushState({ tgPanel, tgN, tgI }) (tgN crece con cada entrada; tgI es esta carga de la página), con
+     las marcas que ya llevara la entrada de arriba.
      Si a la vez se cierra el de la entrada de arriba (la ficha que da paso a «Paradas cerca»), se usa su misma
      entrada (replaceState) en vez de quitar una y poner otra.
    · Al cerrarse sin «atrás» (su ✕, tocar fuera…): si su entrada es la de arriba, history.back(); si hay algo encima,
@@ -38695,7 +38769,13 @@ function closePrivacyPanel() {
   ];
   function abierto(p) { try { return !!p[2](); } catch (e) { return false; } }
   function dePanel(s) { return !!(s && s.tgPanel); }
-  function estado(id, n) { return { tgPanel: id, tgN: n, tgI: INSTANCIA }; }
+  /* con las marcas de lo que tiene debajo (tgPerfil, tgCuerpo, tgPase…): al volver «atras», cada modulo mira en la entrada a la que se
+     llega si es suya o de algo que tiene encima. Con dos paginas de un modo encima de «Su cuerpo» (una guia del SOS y su inicio), sin
+     esto el primer «atras» lo cerraba tambien a el, por debajo (nota 163) */
+  function estado(id, n) {
+    var e = {}; if (actual && typeof actual === 'object') for (var k in actual) e[k] = actual[k];
+    e.tgPanel = id; e.tgN = n; e.tgI = INSTANCIA; return e;
+  }
   function viva(s) {
     if (!dePanel(s) || s.tgI !== INSTANCIA) return false;
     for (var id in vivas) if (vivas[id] === s.tgN) return true;
@@ -41238,7 +41318,10 @@ html.cielo-rojo body::before {
      pantalla completa, con su flecha de vuelta; del 1 al 6 iba dentro de la pestaña (incrustar) */
   function abrirCuerpo(op) {
     return cargarPerfil().then(cargarCuerpo).then(function () {
-      window.TG_PERFIL.abrir(); window.TG_PERFIL.pestana('cuerpo');
+      /* con un modo puesto el perfil son paginas (modulos/modos-viaje.js): «Su cuerpo» va solo, y al cerrarlo se vuelve a donde se
+         estaba («Mas», «Sus datos»…) y no a un perfil que nadie ha abierto (nota 163) */
+      var m = window.TG_MODOS;
+      if (!(m && m.viaje && m.hoy.piezas.activo())) { window.TG_PERFIL.abrir(); window.TG_PERFIL.pestana('cuerpo'); }
       window.TG_CUERPO.abrir(op);
     });
   }
