@@ -15,6 +15,10 @@
  *   · un modulo que se cierra con su propio «atras» y abre a la vez un panel de aqui: en el SOS, tocar un aviso de la
  *     AEMET (los de prueba de tools/avisos_prueba.js) deja a la vista el panel de los avisos; un «atras» lo cierra y
  *     el siguiente sale de la app;
+ *   · el navegador, lento (25 de diciembre de 2026): el «atras» que pide la app al cerrar un panel con su ✕ llega a los
+ *     2,5 s, o no llega. Hasta ese dia, a 1,5 s la app pedia otro, y el segundo sacaba de la app. Se mira que no sale,
+ *     que lo que se abre mientras tanto (un panel o el SOS) no se cierra solo, y que no queda ninguna entrada muerta.
+ *     Y lo mismo con el «atras» con que se cierra el SOS al tocar un aviso: el panel de los avisos no se cierra solo;
  *   · cero errores de pagina.
  *
  *     node tools/probar_atras.js PUERTO      (con la app servida en ese puerto, como en tools/auditar.sh) */
@@ -78,6 +82,26 @@ const PANELES = [
     localStorage.setItem('tenerife.tour.seen', '99'); localStorage.setItem('tgo_consent', JSON.stringify({ v: 'denied', t: Date.now() }));
     localStorage.setItem('tg_lang', 'es'); localStorage.setItem('tenerife.cuerpo.3d', 'no');
   } catch (e) {} });
+  /* el navegador, lento: con __atrasLento = [2500] el «atras» siguiente que pida la app llega a los 2,5 s, y con ['no'],
+     no llega. Los «atras» se atienden en su orden: el que llega tarde lleva a donde llevaba cuando se pidio, por muchas
+     entradas que se hayan puesto despues */
+  await ctx.addInitScript(() => {
+    const H = History.prototype, vuelve = H.back, ve = H.go, pone = H.pushState;
+    let puestas = 0;
+    window.__atrasLento = []; window.__atrasPedidos = 0;
+    H.pushState = function () { puestas++; return pone.apply(this, arguments); };
+    H.back = function () {
+      const ms = window.__atrasLento.shift(), antes = puestas;
+      window.__atrasPedidos++;
+      if (ms === undefined) return vuelve.call(this);
+      if (ms !== 'no') setTimeout(() => ve.call(this, -(1 + puestas - antes)), ms);
+    };
+    H.go = function (n) {
+      const ms = window.__atrasLento.shift(), antes = puestas;
+      if (ms === undefined) return ve.call(this, n);
+      if (ms !== 'no') setTimeout(() => ve.call(this, n - (puestas - antes)), ms);
+    };
+  });
   const p = await ctx.newPage();
   const errores = [];
   p.on('pageerror', e => errores.push(e.message));
@@ -184,6 +208,65 @@ const PANELES = [
       'en el SOS, un aviso de la AEMET deja a la vista el panel de los avisos; un «atras» lo cierra y el siguiente sale de la app', { a0, a1, url: p.url() });
     await p.unroute('**/datos/avisos-aemet.json');
   } catch (e) { ok(false, 'el SOS y los avisos: la prueba no pudo', e.message.split('\n')[0]); }
+
+  console.log('\n── el navegador, lento: el «atras» que pide la app llega tarde, o no llega ──');
+  const lento = {
+    mar: () => p.evaluate(() => document.getElementById('mar-panel').style.display === 'block'),
+    fiestas: () => p.evaluate(() => document.getElementById('fi-panel').style.display === 'flex'),
+    sos: () => p.evaluate(() => !!(window.TG_SOS && TG_SOS.estado.abierto)),
+    abreFiestas: () => p.tap('#fi-btn'),
+    abreSos: async () => { await p.tap('#v19-nav-sos'); await p.waitForFunction(() => window.TG_SOS && TG_SOS.estado.abierto, null, { timeout: 20000 }); }
+  };
+  /* el panel del mar, abierto y cerrado con su ✕; a los «cuando» ms se abre «que», y se mira cuando ya ha llegado todo */
+  for (const [nombre, tarda, cuando, que] of [
+    ['llega a los 2,5 s', 2500, 0, null],
+    ['no llega', 'no', 0, null],
+    ['llega a los 2,5 s, y a los 2 s se abren las fiestas', 2500, 2000, 'fiestas'],
+    ['llega a los 2,5 s, y a los 2 s se abre el SOS', 2500, 2000, 'sos'],
+    ['llega al segundo, y antes se abren las fiestas', 1000, 200, 'fiestas'],
+    ['llega al segundo, y antes se abre el SOS', 1000, 200, 'sos'],
+    ['no llega, y a los 2 s se abren las fiestas', 'no', 2000, 'fiestas'],
+    ['no llega, y a los 2 s se abre el SOS', 'no', 2000, 'sos']
+  ]) {
+    try {
+      await entrar();
+      if (que === 'sos') { await lento.abreSos(); await atras(); }   /* ya cargado: lo que se mira es el historial, no la bajada */
+      await p.tap('#mar-btn'); await p.waitForTimeout(600);
+      const abierto = await lento.mar();
+      await p.evaluate(ms => { window.__atrasPedidos = 0; window.__atrasLento = [ms]; }, tarda);
+      await p.tap('#mar-close'); await p.waitForTimeout(cuando);
+      if (que) await lento[que === 'sos' ? 'abreSos' : 'abreFiestas']();
+      await p.waitForTimeout(4500 - cuando);
+      const d = { abierto, enLaApp: enApp() };
+      if (d.enLaApp) {
+        d.mar = await lento.mar(); d.pedidos = await p.evaluate(() => window.__atrasPedidos);
+        if (que) { d.sigue = await lento[que](); await atras(); d.sigueEnLaApp = enApp(); d.trasAtras = d.sigueEnLaApp ? await lento[que]() : null; }
+        await atras();
+        /* si el de la app se perdio y no se ha abierto nada, su entrada sigue: un «atras» de mas, y ninguno de menos */
+        if (tarda === 'no' && !que && enApp()) await atras();
+        d.sale = p.url().startsWith(ANTES);
+      }
+      ok(d.abierto && d.enLaApp && !d.mar && d.pedidos === 1 && (!que || (d.sigue && d.sigueEnLaApp && d.trasAtras === false)) && d.sale,
+        nombre + ': la app sigue' + (que ? ', lo abierto tambien, un «atras» lo cierra' : '') + ' y el siguiente sale de la app', d);
+    } catch (e) { ok(false, nombre + ': la prueba no pudo', e.message.split('\n')[0]); }
+  }
+  await p.route('**/datos/avisos-aemet.json', r => r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(AVISOS) }));
+  for (const [nombre, tarda] of [['a los 2,5 s', 2500], ['no', 'no']]) {
+    const txt = 'en el SOS, un aviso de la AEMET, y el «atras» del SOS ' + (tarda === 'no' ? 'no llega' : 'llega ' + nombre) + ': el panel de los avisos sigue; un «atras» lo cierra y ninguno saca de la app antes de tiempo';
+    try {
+      await entrar();
+      await lento.abreSos();
+      await p.waitForFunction(() => document.querySelectorAll('#sos-aemet .wx-linea-btn').length > 0, null, { timeout: 20000 });
+      await p.evaluate(ms => { window.__atrasLento = [ms]; }, tarda);
+      await p.locator('#sos-aemet .wx-linea-btn').first().tap(); await p.waitForTimeout(4500);
+      const mira = () => enApp() ? p.evaluate(() => ({ sos: TG_SOS.estado.abierto, avisos: document.getElementById('wx-panel').style.display === 'block' })) : null;
+      const a0 = await mira(); await atras(); const a1 = await mira();
+      if (tarda === 'no') await atras();   /* la entrada que dejo el SOS */
+      const dentro = enApp(); await atras();
+      ok(a0 && !a0.sos && a0.avisos && a1 && !a1.sos && !a1.avisos && dentro && p.url().startsWith(ANTES), txt, { a0, a1, dentro, url: p.url() });
+    } catch (e) { ok(false, txt + ': la prueba no pudo', e.message.split('\n')[0]); }
+  }
+  await p.unroute('**/datos/avisos-aemet.json');
 
   ok(errores.length === 0, 'cero errores de pagina', errores.slice(0, 3).join(' | '));
   console.log('\n' + bien + ' bien, ' + malos + ' mal');

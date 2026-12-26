@@ -38238,11 +38238,20 @@ function closePrivacyPanel() {
      ordena al acabar lo que esté pasando (setTimeout 0) y no en medio, y mientras un módulo espera su popstate no se
      toca: el popstate que pidió no es un «atrás» de la persona, no cierra nada de aquí, y después va la entrada del
      panel que se abrió. history.back y history.go se envuelven para saber cuándo lo pide un módulo.
+   · UN SOLO «ATRÁS» POR ENTRADA (25 de diciembre de 2026). Si el popstate no llegaba en 1,5 s se daba por perdido y se
+     pedía otro: si solo venía tarde (un teléfono lento, la página parada un rato), eran dos «atrás» para una entrada y el
+     segundo sacaba de la app. Lo destapó tools/probar_mar.js, que se quedó sin página. A los 1,5 s ya no se espera más
+     para poner la entrada de lo que se abra, pero el «atrás» sigue pedido y no se pide otro. Cuando llega, lo que se puso
+     encima mientras tanto se ha ido con él: se vuelve a poner, y no se cierra. Y si «atrás» lleva a la entrada que había
+     que quitar, o a una de encima, no es el nuestro (los «atrás» se atienden en su orden): el nuestro se perdió, y ese
+     es de la persona. Con el «atrás» de un módulo que tarda más de 1,5 s, lo mismo: el panel que se abrió al cerrarse el
+     módulo (el de los avisos, desde el SOS) no se cierra cuando llega.
    Comprobado en tools/probar_atras.js (también lo del SOS y los avisos) y en tools/probar_emergencias.js. */
 (function () {
   'use strict';
   var INSTANCIA = Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
-  var contador = 0, vivas = {}, atrasNuestros = 0, reloj = null, ajenos = 0, relojAjeno = null, pendiente = null;
+  var contador = 0, vivas = {}, atrasNuestros = 0, esperando = false, reloj = null, quitada = null, encima = [];
+  var ajenos = 0, relojAjeno = null, tarde = 0, dejada = null, sobre = [], pendiente = null;
   var actual = history.state;
   function $(id) { return document.getElementById(id); }
   function clase(id, c) { var e = $(id); return !!(e && e.classList.contains(c)); }
@@ -38290,25 +38299,39 @@ function closePrivacyPanel() {
   }
   /* la entrada de arriba, también cuando la ponen los módulos */
   var poner = history.pushState, cambiar = history.replaceState, volver = history.back, ir = history.go;
-  history.pushState = function (s) { var r = poner.apply(history, arguments); actual = s; return r; };
-  history.replaceState = function (s) { var r = cambiar.apply(history, arguments); actual = s; return r; };
-  /* y los «atrás» que piden los módulos: hasta que llegue su popstate (o 1,5 s, si no llegara), no se toca el historial */
+  history.pushState = function (s) {
+    var r = poner.apply(history, arguments); actual = s;
+    if (atrasNuestros) encima.push(s);
+    if (tarde) sobre.push(s);
+    return r;
+  };
+  history.replaceState = function (s) {
+    var r = cambiar.apply(history, arguments); actual = s;
+    if (atrasNuestros && encima.length) encima[encima.length - 1] = s;
+    return r;
+  };
+  /* y los «atrás» que piden los módulos: hasta que llegue su popstate (o 1,5 s: después, tarde) no se toca el historial */
   function ajeno() {
+    if (!ajenos && !tarde) { dejada = actual; sobre = []; }
     ajenos++;
     clearTimeout(relojAjeno);
-    relojAjeno = setTimeout(function () { ajenos = 0; ordenar(); }, 1500);
+    relojAjeno = setTimeout(function () { tarde += ajenos; ajenos = 0; ordenar(); }, 1500);
   }
   history.back = function () { ajeno(); return volver.apply(history, arguments); };
   history.go = function (n) { if (n) ajeno(); return ir.apply(history, arguments); };
   /* una entrada de un panel de una carga anterior de la página (se recargó con un panel abierto): sin marca */
   if (dePanel(actual) && actual.tgI !== INSTANCIA) { try { history.replaceState(null, ''); } catch (e) {} }
   function atras() {
-    atrasNuestros++;
+    atrasNuestros = 1; esperando = true; quitada = actual; encima = [];
     clearTimeout(reloj);
-    /* por si el popstate no llegara: no se queda nada esperando */
-    reloj = setTimeout(function () { atrasNuestros = 0; ordenar(); }, 1500);
-    try { volver.call(history); } catch (e) { atrasNuestros = 0; clearTimeout(reloj); }
+    /* si el popstate tarda: lo que se abra no se queda sin su entrada. El «atrás» sigue pedido: no se pide otro */
+    reloj = setTimeout(function () { esperando = false; ordenar(); }, 1500);
+    try { volver.call(history); } catch (e) { llegado(); }
   }
+  function llegado() { atrasNuestros = 0; esperando = false; clearTimeout(reloj); quitada = null; encima = []; }
+  function igual(a, b) { try { return !!a && JSON.stringify(a) === JSON.stringify(b); } catch (e) { return false; } }
+  /* ¿el «atrás» que se pidió para quitar una entrada es el que lleva a «s»? No, si «s» es esa entrada o una puesta encima */
+  function esElPedido(s, quitar, puestas) { return !igual(s, quitar) && !puestas.some(function (x) { return igual(s, x); }); }
   /* El historial, al día con los paneles: lo que se ha cerrado deja de contar; si la entrada de arriba es de un panel
      que ya no está abierto, se usa para uno nuevo o se quita con «atrás»; y cada panel nuevo, su entrada. Mientras va
      un «atrás» de aquí o de un módulo, espera a que llegue. Se pide con pedirOrden(): al acabar lo que esté pasando. */
@@ -38316,7 +38339,7 @@ function closePrivacyPanel() {
     if (!pendiente) pendiente = setTimeout(function () { pendiente = null; ordenar(); }, 0);
   }
   function ordenar() {
-    if (atrasNuestros || ajenos) return;
+    if (esperando || ajenos) return;
     var nuevos = [];
     PANELES.forEach(function (p) {
       var id = p[0];
@@ -38324,7 +38347,7 @@ function closePrivacyPanel() {
       else delete vivas[id];
     });
     try {
-      if (dePanel(actual) && !viva(actual)) {
+      if (dePanel(actual) && !viva(actual) && !atrasNuestros) {
         if (!nuevos.length) { atras(); return; }
         var id = nuevos.shift();
         vivas[id] = ++contador;
@@ -38344,10 +38367,16 @@ function closePrivacyPanel() {
   window.addEventListener('popstate', function (e) {
     var antes = actual;
     actual = e.state;
+    if (atrasNuestros && !esElPedido(e.state, quitada, encima)) llegado();   /* el nuestro se perdió: este es de la persona */
     if (atrasNuestros) {
-      atrasNuestros--;
-      if (!atrasNuestros) clearTimeout(reloj);
+      var otraVez = encima;
+      llegado();
       e.stopImmediatePropagation();
+      otraVez.forEach(function (s) {
+        if (dePanel(s) && !viva(s)) return;                  /* ya se cerró */
+        if (ajenos) { if (dePanel(s)) delete vivas[s.tgPanel]; return; }   /* un módulo espera el suyo: ya la pondrá ordenar() */
+        try { history.pushState(s, ''); } catch (er) {}
+      });
       ordenar();
       return;
     }
@@ -38356,6 +38385,15 @@ function closePrivacyPanel() {
     if (ajenos) {
       ajenos--;
       if (!ajenos) clearTimeout(relojAjeno);
+      pedirOrden();
+      return;
+    }
+    /* el mismo, tarde: los paneles que se abrieron mientras tanto han perdido su entrada; ordenar() se la vuelve a poner */
+    if (tarde && !esElPedido(e.state, dejada, sobre)) tarde = 0;
+    if (tarde) {
+      tarde--;
+      sobre.forEach(function (s) { if (viva(s)) delete vivas[s.tgPanel]; });
+      sobre = [];
       pedirOrden();
       return;
     }

@@ -16258,6 +16258,18 @@ equipo: de los otros dos la página no da ninguno, y la ficha tampoco.
 dos chinos decía la Virgen o una doncella. Ahora, la palabra que ya usan las fichas: «Unberührt», «Ongerept»,
 «Девствена», «未开发» y «未開發». En los otros cinco la palabra vale también para una playa. Lo mira `auditar_letras.js`.
 
+**Dos «atrás» para una entrada: cerrar un panel podía sacar de la app.** Lo destapó la auditoría de este mismo
+trabajo: `probar_mar.js` se paró a medias porque la página ya no tenía el botón del mar. No era la prueba. Al cerrar
+un panel con su ✕, la app pide un «atrás» para quitar su entrada del historial; si el navegador no contestaba en
+1,5 s lo daba por perdido y pedía otro. Si solo iba tarde (un teléfono lento), eran dos para una entrada, y el segundo
+llevaba a la página de antes. Reproducido con el reloj de verdad y el «atrás» a los 2 s: la app se cerraba. Con el
+SOS recién abierto era peor: se quedaba sin su entrada y el «atrás» siguiente salía de la app. Ese código es de noviembre.
+Ahora hay un solo «atrás» por entrada: a los 1,5 s se deja de esperar, pero no se pide otro, y lo que se abre
+mientras tanto (un panel, el SOS, los avisos de la AEMET desde el SOS) conserva su entrada y no se cierra solo.
+`probar_mar.js` no se ha tocado: 90 de 90 en dos idiomas con el «atrás» a los 250 ms, donde la app de antes se paraba
+igual que en la auditoría. `probar_atras.js`, de 25 a 35 casos: con la app de antes, 8 en rojo; y cinco averías a
+propósito en el arreglo, las cinco en rojo.
+
 **Las fuentes, el 25 de diciembre.** TITSA, página de la 369: fuera de servicio por desprendimientos hasta que la vía quede
 habilitada. Ayuntamiento de Buenavista del Norte, «Acceso a Punta de Teno»: carretera cerrada, guagua suspendida hasta nuevo
 aviso, y las normas de cuando está abierta. Tenerife ON, PR-TF 58: aviso por la TF-445 y los datos del sendero.
