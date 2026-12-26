@@ -16313,6 +16313,19 @@ mejor, el nivel del mar, los avisos, los precios y el coche son los de siempre. 
   zona, la búsqueda de gasolineras, las fiestas que se siguen y las notas. La frase, en los once idiomas, va en el zip
   de la nota.
 
+**El calendario de una fiesta de toda la isla, sin sitio (26 de diciembre).** Reyes y San Juan llevan en su ficha un
+punto concreto para poder pintarlas, y su `.ics` lo daba como destino, con «Toda la isla, Tenerife» de dirección. Es
+lo mismo que se quitó de los calendarios del cielo (nota 158). Ahora va sin `LOCATION` ni `GEO`, y dónde es lo dice
+el texto; las que tienen su pueblo siguen con él. Va en los modos, apagados. Caso nuevo en `probar_modos_hoy.js`:
+con el código de antes, en rojo, y con cuatro averías a propósito, las cuatro.
+
+**Dos toques en la flecha del SOS sacaban de la app (26 de diciembre).** Con un teléfono lento, o con dos toques a
+la vez, el segundo pedía otro «atrás» para la misma entrada y llevaba a la página de antes. `cerrar()`, en
+`modulos/emergencias.js`, no miraba si ya se estaba cerrando; la isla en 3D, «Antes de salir», «Mi coche», el
+horizonte y el «Pase» sí. Es una línea, con el sí de Jérôme; ni un texto ni un teléfono cambian. `probar_atras.js`,
+de 35 a 38 casos: los tres nuevos, en rojo con la app de antes. Queda uno, también de antes: dentro de una guía del
+SOS, tres toques seguidos en la flecha salen de la app. Es otra línea del SOS y espera su sí.
+
 **Los controles.** Nuevos, los dos en `auditar.sh`: `probar_modos_hoy.js` y `modos_avisos.py --comprobar`.
 
 **Lo que no se ha probado.** Ningún iPhone ni Android de verdad: Chromium de móvil y el motor de Safari. El tiempo y el
