@@ -16323,8 +16323,14 @@ con el código de antes, en rojo, y con cuatro averías a propósito, las cuatro
 la vez, el segundo pedía otro «atrás» para la misma entrada y llevaba a la página de antes. `cerrar()`, en
 `modulos/emergencias.js`, no miraba si ya se estaba cerrando; la isla en 3D, «Antes de salir», «Mi coche», el
 horizonte y el «Pase» sí. Es una línea, con el sí de Jérôme; ni un texto ni un teléfono cambian. `probar_atras.js`,
-de 35 a 38 casos: los tres nuevos, en rojo con la app de antes. Queda uno, también de antes: dentro de una guía del
-SOS, tres toques seguidos en la flecha salen de la app. Es otra línea del SOS y espera su sí.
+de 35 a 38 casos: los tres nuevos, en rojo con la app de antes.
+
+**Y dentro de una guía del SOS, tres toques (26 de diciembre, con el sí de Jérôme).** La flecha de una guía pedía un
+«atrás» por toque, y el tercero sacaba de la app. Ahora hay un solo «atrás» por entrada, como en los paneles del
+mapa: hasta que el navegador contesta no se pide otro; si tarda, el inicio del SOS sale igual a los 450 ms; y el que
+llega tarde no cierra la guía que se haya abierto entretanto. Vale también para «Qué pasa ahora» y para ir a los
+hospitales. Ni un texto ni un teléfono cambian. `probar_atras.js`, de 38 a 45 casos: con la app de antes, seis de
+los siete nuevos en rojo; y seis averías a propósito, las seis en rojo.
 
 **Los controles.** Nuevos, los dos en `auditar.sh`: `probar_modos_hoy.js` y `modos_avisos.py --comprobar`.
 

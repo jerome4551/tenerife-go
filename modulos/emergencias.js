@@ -1117,7 +1117,7 @@
     multitud: '<circle cx="12" cy="7" r="2.5"/><circle cx="5.5" cy="9" r="2"/><circle cx="18.5" cy="9" r="2"/><path d="M8 20v-2a4 4 0 0 1 8 0v2M2 19v-1a3.5 3.5 0 0 1 5-3.2M22 19v-1a3.5 3.5 0 0 0-5-3.2"/>'
   };
 
-  var S = { abierto: false, vista: 'inicio', historia: 0, cerrando: false, coords: null, coordsEstado: '',
+  var S = { abierto: false, vista: 'inicio', historia: 0, cerrando: false, volviendo: false, tarde: false, coords: null, coordsEstado: '',
             sismos: null, semaforo: null, alertas: null, vivoPedido: 0, scroll: 0, vigia: 0, aemetFirma: '',
             irAhora: false, ancla: null };
 
@@ -1836,7 +1836,7 @@
   function verAhora() {
     if (S.vista === 'inicio') { pintar(); llegarAhora(); return; }
     S.irAhora = true;
-    if (S.historia === 2) { try { history.back(); return; } catch (e) {} }
+    if (S.historia === 2) { alInicio(); return; }
     S.historia = Math.min(S.historia, 1); S.vista = 'inicio'; pintar(); llegarAhora();
   }
   function llegarAhora() {
@@ -1880,10 +1880,26 @@
   }
   function atras() {
     if (S.vista !== 'inicio') {
-      if (S.historia === 2) { try { history.back(); return; } catch (e) {} }
+      if (S.historia === 2) { alInicio(); return; }
       S.historia = Math.min(S.historia, 1); irA('inicio'); return;
     }
     cerrar();
+  }
+  /* De una guia al inicio, un solo «atras» por entrada: hasta que el navegador
+     contesta no se pide otro (con tres toques seguidos, el tercero sacaba de la
+     app). Si tarda, el inicio sale igual y no se pide otro: el que llegue tarde
+     no cambia lo que se ve, y a la guia que se haya abierto entretanto se le
+     devuelve su entrada si se la ha llevado (alAtras) */
+  function alInicio() {
+    if (S.volviendo || S.cerrando) return;
+    S.volviendo = true;
+    setTimeout(function () { if (S.volviendo) { S.tarde = true; yaInicio(); } }, 450);
+    try { history.back(); } catch (e) { yaInicio(); }
+  }
+  function yaInicio() {
+    S.volviendo = false;
+    S.historia = 1; S.vista = 'inicio'; pintar(); var sc = scroller(); if (sc) sc.scrollTop = S.scroll;
+    if (S.irAhora) llegarAhora(); else enfocar();
   }
   function cerrar() {
     if (!S.abierto || S.cerrando) return;   /* dos toques seguidos: un solo «atras» */
@@ -1891,12 +1907,12 @@
       S.cerrando = true;
       /* si el navegador no devuelve el popstate, se cierra igual */
       setTimeout(function () { if (S.cerrando) cerrarYa(); }, 450);
-      try { history.go(-S.historia); return; } catch (e) { S.cerrando = false; }
+      try { history.go(-(S.historia - (S.volviendo ? 1 : 0))); return; } catch (e) { S.cerrando = false; }   /* el de la guia ya esta pedido */
     }
     cerrarYa();
   }
   function cerrarYa() {
-    S.abierto = false; S.cerrando = false; S.historia = 0; S.vista = 'inicio'; S.irAhora = false; S.ancla = null;
+    S.abierto = false; S.cerrando = false; S.volviendo = false; S.tarde = false; S.historia = 0; S.vista = 'inicio'; S.irAhora = false; S.ancla = null;
     if (S.vigia) { clearInterval(S.vigia); S.vigia = 0; }
     var p = panel(); if (p) p.hidden = true;
     document.documentElement.classList.remove('sos-abierto');
@@ -1908,11 +1924,15 @@
   function alAtras() {
     if (!S.abierto) return;
     if (S.cerrando) { cerrarYa(); return; }
-    if (S.vista !== 'inicio') {
-      S.historia = 1; S.vista = 'inicio'; pintar(); var sc = scroller(); if (sc) sc.scrollTop = S.scroll;
-      if (S.irAhora) llegarAhora(); else enfocar();
+    /* el «atras» de una guia, que llega tarde: lo que hay en pantalla ya es lo que tiene que haber */
+    var en = history.state && history.state.tgSos;
+    if (S.tarde && en) {
+      S.tarde = false;
+      if (S.historia === 2 && en === 1) { try { history.pushState({ tgSos: 2 }, ''); } catch (e) { S.historia = 1; } }
       return;
     }
+    S.tarde = false;
+    if (S.vista !== 'inicio') { yaInicio(); return; }
     S.historia = 0; cerrarYa();
   }
   function enfocar() { var tit = document.getElementById('sos-titulo'); if (tit) { tit.setAttribute('tabindex', '-1'); try { tit.focus({ preventScroll: true }); } catch (e) {} } }

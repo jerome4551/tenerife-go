@@ -21,6 +21,8 @@
  *     Y lo mismo con el «atras» con que se cierra el SOS al tocar un aviso: el panel de los avisos no se cierra solo;
  *   · dos toques seguidos en la flecha del SOS (26 de diciembre de 2026), con el navegador normal y con uno que tarda
  *     300 ms: un solo «atras». Hasta ese dia, el segundo toque pedia otro y sacaba de la app;
+ *   · y dentro de una guia del SOS, tres toques seguidos, o un «atras» que llega al segundo (con otra guia abierta
+ *     entretanto, o cerrando el SOS): la app sigue, la guia abierta no se cierra sola y no queda ninguna entrada muerta;
  *   · cero errores de pagina.
  *
  *     node tools/probar_atras.js PUERTO      (con la app servida en ese puerto, como en tools/auditar.sh) */
@@ -280,6 +282,37 @@ const PANELES = [
       const d = { enLaApp: enApp() };
       if (d.enLaApp) { d.sos = await lento.sos(); await p.evaluate(() => { window.__atrasLento = []; }); await atras(); d.sale = p.url().startsWith(ANTES); }
       ok(d.enLaApp && d.sos === false && d.sale, txt, d);
+    } catch (e) { ok(false, txt + ': la prueba no pudo', e.message.split('\n')[0]); }
+  }
+  /* dentro de una guia: los toques (en ms, contados desde el primero), lo que tarda cada «atras» que pide la app, cuando se abre
+     otra guia entretanto, y lo que tiene que quedar. Los toques que caen antes de que el navegador conteste cuentan como uno: de
+     la guia al inicio. El que cae despues, ya en el inicio, cierra el SOS */
+  for (const [nombre, toques, tarda, otra, queda, cierra] of [
+    ['tres toques a la vez', [0, 0, 0], 0, 0, 'inicio'],
+    ['tres toques cada 100 ms, y el navegador tarda 300 ms', [0, 100, 200], 300, 0, 'inicio'],
+    ['cuatro toques cada 200 ms, y el navegador tarda 300 ms', [0, 200, 400, 600], 300, 0, 'cerrado'],
+    ['dos toques cada 600 ms, y el navegador tarda un segundo', [0, 600], 1000, 0, 'cerrado'],
+    ['un toque, el navegador tarda un segundo y a los 700 ms se abre otra guia', [0], 1000, 700, 'confinar'],
+    ['un toque, el navegador tarda 300 ms y a los 100 ms se cierra el SOS (como al ir a los hospitales)', [0], 300, 0, 'cerrado', 100],
+    ['se cierra el SOS, el navegador tarda 300 ms y a los 100 ms cae un toque', [100], 300, 0, 'cerrado', 1]
+  ]) {
+    const txt = 'en una guia del SOS, ' + nombre + ': ' + (otra ? 'la otra guia no se cierra sola, y' : 'la app sigue, y') + ' cada «atras» quita lo suyo';
+    try {
+      await entrar();
+      await lento.abreSos(); await p.waitForTimeout(400);
+      await p.evaluate(() => TG_SOS.ver('evacuar')); await p.waitForTimeout(300);
+      await p.evaluate(([l, ms, o, c]) => {
+        window.__atrasLento = ms ? l.concat(c || []).map(() => ms) : [];
+        if (c) setTimeout(() => TG_SOS.cerrar(), c);
+        const a = document.getElementById('sos-atras');
+        l.forEach(t => t ? setTimeout(() => a.click(), t) : a.click());
+        if (o) setTimeout(() => TG_SOS.ver('confinar'), o);
+      }, [toques, tarda, otra, cierra]);
+      await p.waitForTimeout(3000);
+      const mira = () => enApp() ? p.evaluate(() => TG_SOS.estado.abierto ? TG_SOS.estado.vista : 'cerrado') : 'fuera', d = { queda: await mira(), atras: [] };
+      if (enApp()) await p.evaluate(() => { window.__atrasLento = []; });
+      for (let n = 0; n < 4 && enApp(); n++) { await atras(); d.atras.push(await mira()); }
+      ok(d.queda === queda && d.atras.join() === { confinar: 'inicio,cerrado,fuera', inicio: 'cerrado,fuera', cerrado: 'fuera' }[queda], txt, d);
     } catch (e) { ok(false, txt + ': la prueba no pudo', e.message.split('\n')[0]); }
   }
 
