@@ -153,6 +153,10 @@ teresitas», «farmacias» o «siam park » (con el espacio que deja el teclado
 del móvil) daban «No se encontraron lugares». La caja de elegir mirador, en
 «¿Qué estoy viendo?», usa la misma regla. Lo vigila `tools/probar_lupa.js`.
 
+El buscador de «Guaguas» compara con esa regla las líneas y las paradas, en
+`busBuscar()`: hasta el 27 de diciembre, «puerto cruz», «plaza españa» o «playa
+teresitas» (la 910) daban «Sin resultados». Lo que ya salía va lo primero.
+
 ### Idiomas
 
 Dos estructuras distintas, y conviene no confundirlas:

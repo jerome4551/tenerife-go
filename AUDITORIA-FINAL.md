@@ -15913,9 +15913,14 @@ de Santa Cruz.
 Las otras dos cajas de la app que buscan lugares: la de elegir mirador, en «¿Qué estoy viendo?» (`modulos/horizonte.js`), tenía el mismo fallo y lleva ya
 la misma regla; la de direcciones, en «A→B», ya buscaba palabra a palabra.
 
+**Y el buscador de «Guaguas»**, con las líneas y las paradas, igual: «puerto cruz», «plaza españa» o «cruz carmen» daban «Sin resultados», y «playa teresitas»
+no traía la 910, que es la que va. De los 2.007 nombres de parada, 464 no salían sin su «de», su «la» o sus signos. Ahora mira con la misma regla (`busBuscar()`), y
+también entre el nombre y el municipio: «hospital icod» encuentra el Hospital del Norte. Lo que ya salía sale lo primero y en su orden, que la lista enseña quince.
+
 **El control**, `probar_lupa.js`: cada lugar por su nombre, de cuatro maneras; más de siete mil búsquedas en tres idiomas, en las que todo lo que salía
-sigue saliendo; quince escritas tecla a tecla; los rótulos del menú en los once idiomas; Intro; elegir mirador; y lo que cuesta cada tecla, unos 25 ms con la CPU cuatro
-veces más lenta (antes, 9). `auditar_datos.js` mira que las dos maneras lean lo mismo.
+sigue saliendo; quince escritas tecla a tecla; los rótulos del menú en los once idiomas; Intro; elegir mirador; en «Guaguas», cada nombre de parada, y 1.572 búsquedas
+en las que lo de antes sigue lo primero; y lo que cuesta cada tecla, unos 25 ms con la CPU cuatro veces más lenta (antes, 9). `auditar_datos.js` mira que las
+dos maneras lean lo mismo.
 
 ## El robot de TITSA: la Navidad que tiraba (24 de diciembre)
 

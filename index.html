@@ -25070,25 +25070,46 @@ function busBoton(el, pulsado) {
 }
 
 // ── RESULTADOS DE BÚSQUEDA ────────────────────────────────
-function renderBusSearchResults(list) {
-  const L_ = t();
-  const q = sinTildes(busSearchQuery);
+/* Con la regla de la lupa (lupaCasa, nota 167): tal cual, como siempre, y además palabra a palabra. Hasta el 27-12-2026,
+   «puerto cruz», «plaza españa» u «hospital candelaria» daban aquí «Sin resultados»: de 2.007 nombres de parada, 464 no
+   salían sin su «de», su «la» o sus signos. Primero, y en su orden, lo que salía antes; después, las paradas que lo llevan
+   en el nombre; y después, las que lo llevan entre el nombre y el municipio («hospital icod»), que la lista enseña quince.
+   Lo mira tools/probar_lupa.js. */
+const _paradaTextos = new WeakMap();      // lo que se busca de cada parada, plegado una vez: son 2.500, y se miran en cada tecla
+function paradaTexto(stop) {
+  let x = _paradaTextos.get(stop);
+  if (!x) {
+    const n = stop.nombre || '', m = stop.municipio || '';
+    x = { n: sinTildes(n), m: sinTildes(m), nombre: lupaPalabras(n), todo: lupaPalabras(n + ' ' + m) };
+    _paradaTextos.set(stop, x);
+  }
+  return x;
+}
+function busBuscar(texto) {
+  const q = sinTildes(texto), formas = lupaPartes(q).formas;
 
   // 1. Buscar líneas por número o nombre
-  const matchedLines = TITSA_LINES.filter(line =>
-    sinTildes(line.numero).includes(q) ||
-    sinTildes(line.nombre).includes(q)
-  );
+  const tal = line => sinTildes(line.numero).includes(q) || sinTildes(line.nombre).includes(q);
+  const lineas = TITSA_LINES.filter(tal).concat(TITSA_LINES.filter(line => !tal(line) && lupaCasa(lupaPalabras(line.nombre), formas)));
 
   // 2. Buscar paradas unicas por nombre o municipio, sobre el catalogo entero
+  const halladas = [[], [], []];
+  busTodasLasParadas().forEach(o => {
+    const x = paradaTexto(o.stop);
+    const g = x.n.includes(q) || x.m.includes(q) ? 0 : lupaCasa(x.nombre, formas) ? 1 : lupaCasa(x.todo, formas) ? 2 : -1;
+    if (g >= 0) halladas[g].push(o);
+  });
   const stopsByKey = {};
-  busTodasLasParadas().forEach(({ stop, lines }) => {
-    if (!(sinTildes(stop.nombre).includes(q) || sinTildes(stop.municipio || '').includes(q))) return;
+  halladas[0].concat(halladas[1], halladas[2]).forEach(({ stop, lines }) => {
     const key = `${stop.lat.toFixed(4)},${stop.lng.toFixed(4)}`;
     if (!stopsByKey[key]) stopsByKey[key] = { stop, lines: [] };
     lines.forEach(l => { if (!stopsByKey[key].lines.find(x => x.id === l.id)) stopsByKey[key].lines.push(l); });
   });
-  const matchedStops = Object.values(stopsByKey);
+  return { lineas, paradas: Object.values(stopsByKey) };
+}
+function renderBusSearchResults(list) {
+  const L_ = t();
+  const { lineas: matchedLines, paradas: matchedStops } = busBuscar(busSearchQuery);
 
   if (matchedLines.length === 0 && matchedStops.length === 0) {
     const empty = document.createElement('div');

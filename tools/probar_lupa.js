@@ -18,7 +18,9 @@
  *      que le da el panel del cielo;
  *   6. Intro: se quedan esos, y el mapa va a ellos;
  *   7. la otra caja que busca lugares, la de elegir mirador en «¿Qué estoy viendo?» (modulos/horizonte.js), con la misma regla;
- *   8. lo que cuesta cada tecla con la CPU cuatro veces mas lenta.
+ *   8. el buscador de «Guaguas», con las lineas y las paradas: «puerto cruz», «plaza españa» o «playa teresitas» daban «Sin
+ *      resultados»; lo que salia sigue saliendo, lo primero y en su orden;
+ *   9. lo que cuesta cada tecla, en las dos cajas, con la CPU cuatro veces mas lenta.
  * Sale con 1 si algo falla. */
 'use strict';
 const { chromium } = require(process.env.TGO_PLAYWRIGHT || '/opt/node22/lib/node_modules/playwright');
@@ -35,6 +37,12 @@ const DE_VERDAD = [
   ['pirámides güímar', 'piramides-guimar'], ['faro teno', 'faro-teno'], ['teleferico teide', 'teide-teleforico'], ['puerto cruz', 'ciudad-puerto-cruz'],
   ['cueva viento', 'cueva-viento'], ['roques garcia', 'roques-garcia'], ['mirador humboldt', 'mirador-humboldt'], ['mirador tabonal negro', 'mir-tabonal-negro'],
   ['teide', 'teide'], ['loro parque', 'loro-parque']
+];
+
+/* y en «Guaguas»: lo que se escribe, el numero de una linea que tiene que salir y el nombre de una parada, el primero (null: ninguna) */
+const GUAGUAS = [
+  ['puerto cruz', '103', 'Puerto de la Cruz'], ['playa teresitas', '910', null], ['plaza españa', '914', 'Plaza de España'], ['cruz carmen', '273', 'Cruz del Carmen'],
+  ['punta hidalgo', '050', 'Punta del Hidalgo'], ['hospital candelaria', '126', 'Hospital la Candelaria'], ['hospital icod', '357', 'Hospital del Norte'], ['costa adeje', '111', 'Estación Costa Adeje']
 ];
 
 (async () => {
@@ -176,15 +184,56 @@ const DE_VERDAD = [
   ok(soloEl('tabonal', 'Tabonal Negro') && soloEl('mirador tabonal', 'Tabonal Negro') && soloEl('Mirador de Humboldt ', 'Humboldt') && !elegir['xyzzy'].length && elegir[''].length > 30,
     'con «mirador tabonal», el Mirador del Tabonal Negro; y sin escribir nada, todos (' + (elegir[''] || []).length + ' filas)', elegir);
 
-  console.log('\n8. Lo que cuesta cada tecla');
+  console.log('\n8. El buscador de «Guaguas»');
+  const gua = await p.evaluate(async () => {
+    for (let i = 0; i < 60 && !(typeof TITSA_LINES !== 'undefined' && TITSA_LINES.length && busTodasLasParadas().length > 2000); i++) await new Promise(r => setTimeout(r, 250));
+    const L = window.__L, todas = busTodasLasParadas(), clave = s => s.lat.toFixed(4) + ',' + s.lng.toFixed(4), donde = {}, r = { faltan: [], cambia: [], miradas: 0, nuevas: 0 };
+    todas.forEach(o => { (donde[o.stop.nombre] = donde[o.stop.nombre] || []).push(clave(o.stop)); });
+    const nombres = Object.keys(donde), hoy = q => { const x = busBuscar(q); return { l: x.lineas.map(l => l.id), p: x.paradas.map(o => clave(o.stop)) }; };
+    r.n = nombres.length;
+    nombres.forEach(n => { const q = L.natural(n); if (q.length < 2) return; const h = new Set(hoy(q).p); if (!donde[n].every(k => h.has(k))) r.faltan.push(n + ' («' + q + '»)'); });
+    /* la regla de antes de la nota 167, palabra por palabra: lo que salia, lo primero y en su orden */
+    const antes = q => ({ l: TITSA_LINES.filter(l => L.pliega(l.numero).includes(q) || L.pliega(l.nombre).includes(q)).map(l => l.id),
+      p: [...new Set(todas.filter(o => L.pliega(o.stop.nombre).includes(q) || L.pliega(o.stop.municipio || '').includes(q)).map(o => clave(o.stop)))] });
+    const qs = new Set(TITSA_LINES.map(l => L.pliega(l.numero)));
+    todas.forEach(o => qs.add(L.pliega(o.stop.municipio || '')));
+    nombres.forEach((n, i) => { const x = L.pliega(n); if (i % 3 === 0) qs.add(x); if (i % 7 === 0) { qs.add(x.slice(0, 5)); qs.add(x.slice(2, 9).trim()); } });
+    TITSA_LINES.forEach(l => L.pliega(l.nombre).split(/\s+—\s+/).forEach(x => qs.add(x)));
+    qs.forEach(q => {
+      if (q.length < 2) return; r.miradas++;
+      const a = antes(q), h = hoy(q);
+      if (h.l.slice(0, a.l.length).join() !== a.l.join() || h.p.slice(0, a.p.length).join() !== a.p.join()) r.cambia.push('«' + q + '»');
+    });
+    return r;
+  });
+  ok(gua.n > 1500 && !gua.faltan.length, 'los ' + gua.n + ' nombres de parada, sin «de» ni «la» ni signos', gua.faltan.slice(0, 8).join(', '));
+  ok(gua.miradas > 1000 && !gua.cambia.length, gua.miradas + ' búsquedas (números, municipios, nombres y trozos): lo que salía sigue saliendo, lo primero y en el mismo orden', gua.cambia.slice(0, 8).join(', '));
+  await p.evaluate(() => { if (!busPanelOpen) toggleBusPanel(); }); await p.waitForTimeout(500);
+  const malG = [];
+  for (const [q, linea, parada] of GUAGUAS) {
+    await p.fill('#bus-search-input', ''); await p.focus('#bus-search-input'); await p.keyboard.type(q); await p.waitForTimeout(120);
+    const r = await p.evaluate(() => ({ l: [...document.querySelectorAll('#bus-lines-list .bus-line-badge')].map(x => x.textContent.trim()), p: [...document.querySelectorAll('#bus-lines-list .bus-stop-result-name')].map(x => x.textContent.trim()) }));
+    if (!r.l.includes(linea) || (r.p[0] || null) !== parada) malG.push('«' + q + '»: líneas ' + r.l.slice(0, 5).join(',') + ' · paradas ' + r.p.slice(0, 2).join(' | '));
+  }
+  ok(!malG.length, 'tecla a tecla, ' + GUAGUAS.length + ' búsquedas: «playa teresitas», la 910; «puerto cruz», la 103 y la parada «Puerto de la Cruz»; «hospital icod», el Hospital del Norte…', malG.join(' · '));
+  const nadaG = await p.evaluate(() => ['xyzzy', 'plaza xyzzy'].map(q => { const x = busBuscar(q); return x.lineas.length + x.paradas.length; }));
+  ok(nadaG.join() === '0,0', 'y lo que no existe no sale', nadaG);
+
+  console.log('\n9. Lo que cuesta cada tecla');
   const cdp = await ctx.newCDPSession(p); await cdp.send('Emulation.setCPUThrottlingRate', { rate: 4 });
   const ms = await p.evaluate(async () => {
     const t = [];
     for (const q of ['playa teresitas', 'farmacias adeje', 'puerto de la cruz']) for (let k = 1; k <= q.length; k++) { const a = performance.now(); window.__L.escribe(q.slice(0, k)); t.push(performance.now() - a); await new Promise(r => setTimeout(r, 120)); }
     clearSearch(); t.sort((a, b) => a - b); return { media: Math.round(t[t.length >> 1]), peor: Math.round(t[t.length - 1]) };
   });
+  const msG = await p.evaluate(async () => {
+    const t = [], i = document.getElementById('bus-search-input');
+    for (const q of ['puerto cruz', 'plaza españa', 'hospital candelaria']) for (let k = 2; k <= q.length; k++) { i.value = q.slice(0, k); const a = performance.now(); onBusSearchInput(); t.push(performance.now() - a); await new Promise(r => setTimeout(r, 120)); }
+    clearBusSearch(); closeBusPanel(); t.sort((a, b) => a - b); return { media: Math.round(t[t.length >> 1]), peor: Math.round(t[t.length - 1]) };
+  });
   await cdp.send('Emulation.setCPUThrottlingRate', { rate: 1 });
-  ok(ms.media < 100, 'con la CPU cuatro veces más lenta, ' + ms.media + ' ms por tecla (la peor, ' + ms.peor + ')', ms);
+  ok(ms.media < 100, 'en la lupa, con la CPU cuatro veces más lenta, ' + ms.media + ' ms por tecla (la peor, ' + ms.peor + ')', ms);
+  ok(msG.media < 100, 'y en «Guaguas», ' + msG.media + ' ms (la peor, ' + msG.peor + ')', msG);
 
   ok(!errores.length, 'sin errores de página', errores.slice(0, 3).join(' · '));
   await b.close();
