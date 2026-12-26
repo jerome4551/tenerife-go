@@ -340,6 +340,11 @@ control probar_ab.js node tools/probar_ab.js "$PUERTO"
 # De A a B con dos transbordos (nota 155, 25-12-2026): cada viaje entre los pueblos de la app, guagua a guagua, contra el
 # fichero de TITSA; la tarjeta en los once idiomas; y que un fallo ahi no quite el plan de siempre.
 control probar_dos_transbordos.js node tools/probar_dos_transbordos.js "$PUERTO"
+# Lo que hace falta saber antes de ir (nota 164, 26-12-2026; Jerome, sobre la web publicada): las fichas de lo cerrado
+# seguian con «Cómo llegar en coche», directo a Punta de Teno, y A→B no decia que en la 355 de las 10:50 suben primero los
+# de la entrada al barranco de Masca. Todas las fichas, una a una; al reabrir; los cuatro estilos; A→B en coche hasta donde
+# se deja; y cada salida de la 355 y la 462, la 673, que pide reserva, y la unica vuelta de la 342 y la 348.
+control probar_llegar.js node tools/probar_llegar.js "$PUERTO"
 echo; echo "════════ «He olvidado mi contraseña»: pedir el enlace, volver del correo y poner la nueva ════════"
 # Desde el 4 de diciembre de 2026 (nota 105; auditoria del 4-12, A4). Quien olvidaba la contraseña perdia la
 # cuenta. Con un Supabase de mentira: lo que se le pide y con que direccion de vuelta, lo que se dice despues,

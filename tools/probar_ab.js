@@ -19,8 +19,9 @@
  *     tiempo ni trazado, el corte con la fuente del lugar, y la guagua sin la 369 y diciéndolo, con su nota; en los once
  *     idiomas, y al cambiar de idioma con el resultado a la vista;
  *   · los controles: una ruta sin corte (Buenavista — Garachico) va al OSRM y da su tiempo; un sendero cerrado lejos de
- *     Teno (el PR-TF 51) no da corte (no se infiere el cierre de todos los senderos); y con el Faro y el kayak
- *     «abierto», el corte deja de contar solo;
+ *     Teno (el PR-TF 51) no da corte (no se infiere el cierre de todos los senderos), y dice el aviso de su ficha con su
+ *     fuente (nota 164); y con el Faro y el kayak «abierto», el corte deja de contar solo, y el coche llega hasta donde se
+ *     deja (COCHE_HASTA: lo suyo, en tools/probar_llegar.js);
  *   · las líneas fuera de servicio: A→B no las coge a ninguna hora, y su tarjeta del panel no da su frecuencia y dice
  *     «Fuera de servicio» y su nota, en los once idiomas;
  *   · el resultado viejo: al cambiar B (y A), en los dos órdenes, desaparece el resultado de antes y el botón se puede
@@ -198,19 +199,27 @@ const BOMBEO = [
   caso('…y calculando ya en cada idioma', calcIdioma.length === 0, calcIdioma);
 
   console.log('=== los controles: sin corte, el coche de siempre ===');
-  const sinCorte = async (a, b, nombre) => {
+  const sinCorte = async (a, b, nombre, espera = {}) => {
     await pg.evaluate(() => clearRoute());
     await poner('origin', a); await poner('dest', b);
     osrm = [];
     await calcular();
     const v = await ver();
     caso(nombre + ': va al OSRM (una petición) y da su tiempo y su trazado, sin «⛔»',
-      osrm.length === 1 && v.visible && /^\d+$/.test(v.tiempo) && v.lineas >= 1 && v.detalle === TX.routeCarDetail.es && !v.enlace, { osrm, v });
+      osrm.length === 1 && v.visible && /^\d+$/.test(v.tiempo) && v.lineas >= 1 && v.detalle === (espera.detalle || TX.routeCarDetail.es)
+      && (v.enlace ? v.enlace.href : '') === (espera.enlace || '') && (!espera.hasta || osrm[0].endsWith(';' + espera.hasta)), { osrm, v, espera });
   };
   await sinCorte('golf-buenavista', 'ciudad-garachico', 'de Buenavista a Garachico');
-  await sinCorte('golf-buenavista', 'sendero-prtf-51-punta-teno', 'al PR-TF 51, cerrado pero lejos de Teno (13 km)');
+  /* lo que se dice de un destino cerrado y de uno al que no llega el coche (nota 164), leido de sus datos */
+  const lo = await pg.evaluate(() => {
+    const p = places.find(x => x.id === 'sendero-prtf-51-punta-teno'), b = places.find(x => x.id === 'pk-buenavista-casco');
+    return { aviso: primeraFraseAviso(p), fuente: p.fuente, buenavista: b.lng + ',' + b.lat, teno: tx('cocheTenoTaxi'), hasta: tx('cocheHasta'), mapa: urlCoche(b) };
+  });
+  await sinCorte('golf-buenavista', 'sendero-prtf-51-punta-teno', 'al PR-TF 51, cerrado pero lejos de Teno (13 km), con el aviso de su ficha y su fuente',
+    { detalle: TX.routeCarDetail.es + '⚠️ ' + lo.aviso + ' ' + TX.routeCorteFuente.es, enlace: lo.fuente });
   await pg.evaluate(() => ['faro-teno', 'kayak-punta-teno'].forEach(id => { const p = places.find(x => x.id === id); p._estadoPrueba = p.estado; p.estado = 'abierto'; }));
-  await sinCorte('golf-buenavista', 'faro-teno', 'con el Faro y el kayak «abierto», el corte deja de contar');
+  await sinCorte('golf-buenavista', 'faro-teno', 'con el Faro y el kayak «abierto», el corte deja de contar, y el coche llega hasta Buenavista',
+    { detalle: '🅿️ ' + lo.teno + ' ' + lo.hasta + ' ' + TX.routeCorteFuente.es, enlace: lo.mapa, hasta: lo.buenavista });
   await pg.evaluate(() => ['faro-teno', 'kayak-punta-teno'].forEach(id => { const p = places.find(x => x.id === id); p.estado = p._estadoPrueba; delete p._estadoPrueba; }));
   const vuelve = await pg.evaluate(() => !!corteDeCarretera(places.find(x => x.id === 'faro-teno')));
   caso('…y otra vez «cerrado», vuelve', vuelve);
