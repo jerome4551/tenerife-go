@@ -364,6 +364,10 @@
    "fecha": "2026-10-17",
    "fuente": "Turismo de Tenerife, ficha «Mirador de San Pedro»: «TF-5 Km pt. 41. Los Realejos», UTM 28N 0343842/3142082; OSM area/129728824 «Mirador de San Pedro» a 6 m  [datos/entregas/lanzamiento-lugares.json]"
   },
+  "mir-tabonal-negro": {
+   "fecha": "2026-12-26",
+   "fuente": "Mapa de miradores del Parque Nacional del Teide (Gobierno de Canarias; «UBICACIÓN DE MIRADORES EN EL MAPA», capa «MIRADORES EN EL PARQUE NACIONAL DEL TEIDE 2025»: «Mirador del Tabonal Negro», 28.257688, -16.610749). Coinciden, a menos de 25 m entre todos: el de Turismo de Tenerife en su ruta por los planetas y las estrellas («Mirador Tabonal Negro», 28.257751, -16.6107431; a 7 m), la señal SS63T de la Red Española de Nivelación de Alta Precisión del IGN, clavada en la parte oeste del mirador (reseña 30937063: 28° 15' 27,7'' N, 16° 36' 39,0'' O, 2.357,9 m, La Orotava; a 8 m) y el nodo 310424395 de OpenStreetMap (28.2576204, -16.6106411; a 13 m). El km 41,1 de la TF-21, la vista y la «tabona»: la página de miradores del Parque y su folleto «Asómese al Parque Nacional del Teide» (MITECO); las estrellas, el aparcamiento y los tajinastes: Turismo de Tenerife, «The best places for stargazing in Tenerife» (5-7-2023); el panel: Turismo de Tenerife, ruta autoguiada de los siete paneles; el telescopio: Plan Rector de Uso y Gestión del Parque (Decreto 182/2025, BOC 240, 3-12-2025), 6.3.2.5. Leídas el 26-12-2026"
+  },
   "mirador-pico-ingles": {
    "fecha": "2026-10-11",
    "fuente": "Turismo de Tenerife, Mirador Pico del Inglés: UTM huso 28 X 376352 Y 3156846. Pasado a WGS84 con pyproj (EPSG:32628 y EPSG:4083 dan lo mismo): 28.5325194, -16.2637869. Aportada por Jerome el 11 de octubre de 2026. Sustituye al pico «Pico del Inglés» de OSM, que esta a 116 m."

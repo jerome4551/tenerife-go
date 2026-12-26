@@ -301,8 +301,10 @@ console.log('\n=== lugares ===');
    Jerome, uno con el punto de OpenStreetMap y uno con el del fichero del Cabildo.
    1144 -> 1147 el 11 de diciembre de 2026: el bloque 6n (nota 126), entrenamiento funcional del sur: tres
    boxes en «Entrenamiento funcional» (uno en Adeje, uno en San Miguel de Abona y uno en Granadilla de
-   Abona), los tres con el marcador de Jerome. */
-debe('lugares', PLACES.length, PLACES.length === 1147);
+   Abona), los tres con el marcador de Jerome.
+   1147 -> 1148 el 26 de diciembre de 2026: el mirador del Tabonal Negro (nota 167), que «Dónde ir», en el panel del
+   cielo, recomendaba desde octubre sin ficha: ni botón de mapa, ni en la lupa. El punto, el del mapa del Parque Nacional. */
+debe('lugares', PLACES.length, PLACES.length === 1148);
 /* Y el resumen de arriba de AUDITORIA-FINAL.md («# 1 · Qué hay»): decia 787
    con 980 en el mapa (17 de octubre de 2026). Ahora se coteja aqui. */
 {

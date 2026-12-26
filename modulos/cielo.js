@@ -3028,13 +3028,15 @@
   }
 
   /* ── PESTANA «DONDE OBSERVAR» ──────────────────────────────────── */
-  /* Los sitios son fichas que ya estan en places[] -con su coordenada
-     verificada-, los que Turismo de Tenerife recomienda para mirar las
-     estrellas. El mirador del Tabonal Negro no tiene ficha: va sin boton de
-     mapa antes que con una coordenada sin fuente. */
+  /* Los sitios son fichas que ya estan en places[], con su boton al mapa: los
+     cinco que Turismo de Tenerife recomienda para mirar las estrellas, Izaña y
+     el museo. Hasta la nota 167 (26-12-2026) el del Tabonal Negro no tenia
+     ficha: aqui salia sin boton, y la lupa no lo encontraba. Que ninguno se
+     quede sin ella, y que cada una este donde dice el mapa de miradores del
+     Parque Nacional, lo mira tools/auditar_cielo.js (16a). */
   var SITIOS = [
     ['llano-ucanca', 'SitioUcanca'], ['mirador-la-ruleta', 'SitioRuleta'], ['turismo-cv-canada-blanca', 'SitioParador'],
-    ['sendero-guajara', 'SitioGuajara'], [null, 'SitioTabonal'], ['observatorio', 'SitioIzana'], ['museo-ciencia-cosmos', 'SitioMuseo']
+    ['sendero-guajara', 'SitioGuajara'], ['mir-tabonal-negro', 'SitioTabonal'], ['observatorio', 'SitioIzana'], ['museo-ciencia-cosmos', 'SitioMuseo']
   ];
   /* El Plan Rector de Uso y Gestion del Parque Nacional del Teide (BOC n.º 240, 3-12-2025) y la
      prediccion de AEMET para el Teide (el mismo PDF, rehecho cada dia). Octavo bloque. */

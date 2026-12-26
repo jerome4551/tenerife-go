@@ -1,0 +1,21 @@
+{
+ "_": "Rumano (ro) del mirador del Tabonal Negro (nota 167), el que «Dónde ir», en el panel del cielo, recomendaba sin ficha. Cada texto lleva el castellano que traduce. Lo monta tools/lugares_traduccion.js en idiomas/ro.json cuando todos los trozos casen con index.html.",
+ "idioma": "ro",
+ "fichero": "idiomas/ro.json",
+ "filas": [
+  {
+   "tabla": "places",
+   "clave": "mir-tabonal-negro.desc",
+   "es": "Mirador del Parque Nacional del Teide, en el km 41,1 de la TF-21, a unos 2.360 m de altitud. De espaldas al Teide se ven la montaña de Guajara y el Valle Chiñoque, con la colada de lava de Montaña Blanca que llaman el Tabonal Negro: «tabona» era la herramienta de corte que los guanches hacían con obsidiana. Es uno de los sitios que Turismo de Tenerife recomienda para mirar las estrellas, a simple vista o con prismáticos: el Parque no permite montar aquí un telescopio. El mirador tiene uno de los siete paneles de la ruta autoguiada sobre el cielo y los planetas. El aparcamiento es pequeño; de día viene más gente cuando florecen los tajinastes rojos, una planta endémica.",
+   "forma": "texto",
+   "ro": "Punct de belvedere în Parcul Național Teide, la kilometrul 41,1 al drumului TF-21, la circa 2.360 m altitudine. Cu spatele la Teide, se văd muntele Guajara și valea Chiñoque, cu curgerea de lavă de la Montaña Blanca numită Tabonal Negro: „tabona” era unealta de tăiat pe care guanșii o făceau din obsidian. Este unul dintre locurile pe care Turismo de Tenerife le recomandă pentru observarea stelelor, cu ochiul liber sau cu binoclul: Parcul nu permite instalarea unui telescop aici. Punctul de belvedere are unul dintre cele șapte panouri ale traseului autoghidat despre cer și planete. Parcarea este mică; ziua vine mai multă lume când înflorește tajinaste roșu, o plantă endemică."
+  },
+  {
+   "tabla": "places",
+   "clave": "mir-tabonal-negro.cat",
+   "es": "Mirador · Teide · TF-21",
+   "forma": "texto",
+   "ro": "Punct de belvedere · Teide · TF-21"
+  }
+ ]
+}

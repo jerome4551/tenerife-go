@@ -1001,6 +1001,20 @@ titulo('16a. «Donde ir» contra sus fuentes, las normas del Parque Nacional, la
   const sit = [...((modulo.match(/var SITIOS = \[([\s\S]*?)\];/) || [, ''])[1]).matchAll(/'(Sitio\w+)'/g)].map(m => m[1]);
   ok(sit.slice(0, 5).join() === 'SitioUcanca,SitioRuleta,SitioParador,SitioGuajara,SitioTabonal' && /^Los cinco primeros/.test(es('cieloSitiosFuente')),
      'los cinco primeros sitios son los que recomienda Turismo de Tenerife en julio de 2023 (Guajara, el Parador, Ucanca, el Tabonal Negro y La Ruleta), y la nota dice «cinco»', sit.join(', '));
+  /* y cada sitio tiene su ficha, y esta donde dice el mapa de miradores del propio Parque Nacional (nota 167, 26-12-2026). El Tabonal
+     Negro llevaba dos meses recomendado aqui sin ficha: ni boton de mapa, ni sitio en el mapa, ni la lupa lo encontraba, y ningun
+     control lo decia. Los puntos son los de su capa «MIRADORES EN EL PARQUE NACIONAL DEL TEIDE 2025», leida el 26-12-2026
+     (https://www.gobiernodecanarias.org/parquesnacionales/teide/visita/rutas_miradores_y_areas_recreativas/miradores/) */
+  const puntoFicha = id => { const m = index.match(new RegExp('\\{ id:"' + id + '",[^\\n]*?lat:([\\d.]+), lng:(-[\\d.]+)')); return m && [Number(m[1]), Number(m[2])]; };
+  const metros = (a, b) => Math.round(Math.hypot((a[0] - b[0]) * 111195, (a[1] - b[1]) * 111195 * Math.cos(a[0] * Math.PI / 180)));
+  const PARQUE = { 'llano-ucanca': [28.2111, -16.635076], 'mirador-la-ruleta': [28.223104, -16.630996], 'turismo-cv-canada-blanca': [28.224242, -16.627128],
+                   'sendero-guajara': [28.216877, -16.612098], 'mir-tabonal-negro': [28.257688, -16.610749] };
+  const conFicha = [...((modulo.match(/var SITIOS = \[([\s\S]*?)\];/) || [, ''])[1]).matchAll(/\[(null|'[^']+'), '(Sitio\w+)'\]/g)].map(m => [m[1].replace(/'/g, ''), m[2]]);
+  const sinFicha = conFicha.filter(x => !puntoFicha(x[0])).map(x => x[1]);
+  const aCuanto = Object.keys(PARQUE).map(id => [id, puntoFicha(id) ? metros(puntoFicha(id), PARQUE[id]) : Infinity]);
+  ok(conFicha.length === sit.length && !sinFicha.length, 'los ' + sit.length + ' sitios tienen su ficha, y con ella su boton al mapa y su sitio en la lupa', sinFicha.join(', '));
+  ok(Object.keys(PARQUE).every(id => conFicha.some(x => x[0] === id)) && aCuanto.every(x => x[1] <= 60),
+     'y los cinco del Parque estan donde los pone su mapa de miradores (' + aCuanto.map(x => x[0] + ', ' + x[1] + ' m').join('; ') + ')', aCuanto.filter(x => x[1] > 60).join(' · '));
   ok(/^A 2\.390 m\./.test(es('cieloSitioIzanaTxt')) && /Las visitas son de día; de noche no se visita, y no se admiten menores de 8 años\./.test(es('cieloSitioIzanaTxt'))
      && / hay que reservar antes la zona de vivac en Tenerife ON\.$/.test(es('cieloSitioGuajaraTxt')) && / Tiene acreditación Starlight desde 2015\.$/.test(es('cieloSitioParadorTxt')),
      'Izaña a 2.390 m y de dia (Volcano Teide: «El observatorio no se puede visitar en horario nocturno.», «no admite menores de 8 años»); Guajara, con la zona de vivac reservada en Tenerife ON; el Parador, acreditado Starlight en 2015');

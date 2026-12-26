@@ -27,7 +27,7 @@ faq/         10 ficheros · 122 respuestas del asistente en cada idioma
 
 | | |
 |---|---|
-| Lugares | **1147**, con descripción y categoría en 11 idiomas (lo coteja `auditar_datos.js`) |
+| Lugares | **1148**, con descripción y categoría en 11 idiomas (lo coteja `auditar_datos.js`) |
 | Líneas | **191** — 189 de guagua de TITSA (la 948, de verano, ya no está en su GTFS) + L1 y L2 del tranvía |
 | Paradas | **6.740** referencias sobre un catálogo de **2.561** marquesinas |
 | Idiomas | es · en · fr · de · it · nl · zh · zht · bg · **pl** — los diez terminados |
@@ -15776,6 +15776,24 @@ guaguas: `verificar_red.js`, `cifras_red.js --comprobar`, `auditar_readme.js`, `
 **Lo que no se ha probado, dicho en la nota.** En un iPhone o un Android de verdad, en Safari o Firefox, con un lector
 de pantalla; importar el `.ics` en el calendario de Apple o de Google; y el 503 de verdad en producción.
 
+## El mirador del Tabonal Negro: recomendado, y sin ficha (nota 167, 26 de diciembre)
+
+De la auditoría de Jerome del 26 de diciembre. «Dónde ir», en el panel del cielo, recomienda siete sitios para mirar las estrellas, y uno,
+el mirador del Tabonal Negro, no tenía ficha: ni botón «Ver en el mapa», ni marca en el mapa, ni la lupa lo encontraba. Se dejó así a
+propósito en octubre, «antes que con una coordenada sin fuente», y ningún control lo recordaba.
+
+**El punto** es el del mapa de miradores del propio Parque Nacional: 28.257688, -16.610749. El que traía la auditoría, el nodo 310424395
+de OpenStreetMap, también es bueno (está a 13 m), pero el del Parque es oficial. A 7 m queda el de Turismo de Tenerife, y a 8 la señal
+SS63T del IGN, clavada en la parte oeste del mirador, que además da la altitud: 2.357,9 m.
+
+**La ficha**, en los once idiomas, dice lo que se ve, de dónde viene el nombre y lo que hay que saber de noche: aquí se mira a simple vista o con
+prismáticos, porque el Plan Rector del Parque solo deja montar un telescopio en otros sitios (6.3.2.5). Lleva el aviso de alta montaña. De
+dónde sale cada dato, en `datos/verificado.json`.
+
+**Que no vuelva a pasar.** `auditar_cielo.js` (16a) pide que los siete sitios tengan ficha, y que los cinco del Parque estén a menos de 60 m
+de donde los pone su mapa: hoy, a 22, 30, 5, 39 y 0 m. `probar_cielo_sitios.js` pulsa los siete botones y busca el mirador en la lupa en
+los once idiomas. Contra la app de antes, los tres controles nuevos salen en rojo.
+
 ## Notas 146 y 148: «Su cuerpo», nueve fallos de la web y lo que dejaron por tocar (21 de diciembre)
 
 **De dónde sale.** El 20 de diciembre, a las 10:30 y a las 10:46, Jerome pasó dos avisos de quien probó la web
@@ -18814,11 +18832,11 @@ no la secundaria**.
 | Paradas o lugares fuera de Tenerife | **0** |
 | Parada repetida consecutiva en una línea | **0** |
 | `via` y `viaVuelta` con punto mal formado | **0** de 29.265 |
-| Lugares completos (id, nombre, categoría, coordenada, color, emoji) | **1147** |
-| Ids de lugar que cumplen `[a-z0-9-]` | **1147** |
+| Lugares completos (id, nombre, categoría, coordenada, color, emoji) | **1148** |
+| Ids de lugar que cumplen `[a-z0-9-]` | **1148** |
 | Con calidad de agua, y su año | **46** · 46 |
-| Con alias de búsqueda, que los 3 filtros leen | **103** |
-| Con aviso `warn`, y su tipo existe en `WARN_I18N` | **117** · 0 huérfanos |
+| Con alias de búsqueda, que los 3 filtros leen | **104** |
+| Con aviso `warn`, y su tipo existe en `WARN_I18N` | **118** · 0 huérfanos |
 | De esos, `warn:"mar"` | **50** |
 | URLs de lugar sin cifrar | **0** de 37 |
 
@@ -18957,6 +18975,8 @@ nuevo con el GTFS de TITSA y con sus dos sentidos (`tools/gtfs_recorridos.py`): 
 6.506, sobre un catálogo de 2.516 marquesinas (dos nuevas, la 8436 de la 448 y la 8439 de la 120); los puntos del
 trazado, de 26.593 a 27.940, con los 2.663 de `viaVuelta`, la vuelta por donde no va la ida; y las líneas que marcan
 más de 2 paradas como terminal, de 7 a 4.
+Y el 26 de diciembre, de 1147 a 1148 lugares: el mirador del Tabonal Negro (nota 167), que «Dónde ir», en el panel del
+cielo, recomendaba sin ficha (dos filas más de `places[]` en cada idioma de `idiomas/*.json`: 2.620).
 
 Lo que aparece y **viene de TITSA tal cual**: las paradas 5279 «La Romántica» y
 5280 «Geranios» comparten coordenada exacta en `stops.txt`, y 73 paradas no

@@ -12,7 +12,9 @@
  *      otro se cierra, sale el suyo; y si el aviso se quita, desaparece;
  *   4. las camaras de AEMET en Izaña, para ver si arriba esta despejado ahora: el consejo y su enlace en «Dónde ir», y debajo de la
  *      prevision de nubes de esta noche (en la de otra noche no, que enseñan lo de ahora). En castellano, la pagina en castellano;
- *      en los demas, la inglesa.
+ *      en los demas, la inglesa;
+ *   5. los siete sitios llevan su boton, y el boton abre su ficha en el mapa; y el Tabonal Negro sale en la lupa con el nombre que
+ *      le da el panel en cada idioma (nota 167, 26-12-2026: iba recomendado aqui sin ficha, ni boton, ni sitio en la lupa).
  *
  *     node tools/probar_cielo_sitios.js PUERTO      (con la app servida en ese puerto, como en tools/auditar.sh) */
 'use strict';
@@ -126,6 +128,39 @@ const ok = (c, txt, det) => {
     if (!/10/.test(r.frase) || !/AEMET/.test(r.frase) || [r.hoy, r.donde].some(x => x && x.enlace && !x.enlace.cabe)) malC.push(l + ': la frase o el botón');
   }
   ok(!malC.length, 'en los ' + IDI.length + ' idiomas: debajo de la previsión de nubes de esta noche (y no en la de mañana) y en los consejos de «Dónde ir», con su enlace a la página de AEMET', malC.slice(0, 5).join(' · '));
+
+  console.log('\n5. Los siete, al mapa; y el Tabonal Negro, en la lupa');
+  const malM = [], abiertas = [];
+  await p.evaluate(() => { setLang('es'); if (typeof closeDetailSheet === 'function') closeDetailSheet(); });
+  for (let i = 0; i < 7; i++) {
+    const r = await p.evaluate(async i => {
+      const pausa = ms => new Promise(x => setTimeout(x, ms));
+      closeDetailSheet(); map.closePopup(); await TG_CIELO.ver('donde'); await pausa(80);
+      const fila = document.querySelectorAll('#cielo-cuerpo [data-guia="sitios"] .cielo-item')[i], b = fila.querySelector('.cielo-boton'), nom = fila.querySelector('.cielo-item-nom').textContent;
+      if (!b) return { nom, boton: false };
+      b.click(); await pausa(700);
+      const x = places.find(q => q.id === _detailPlaceId), hoja = document.getElementById('detail-sheet-name').textContent, c = map.getCenter();
+      return { nom, boton: b.textContent, id: x && x.id, hoja, bien: !!x && hoja.includes(nombreLugar(x)), panel: getComputedStyle(document.getElementById('cielo-panel') || document.body).display, lejos: x ? Math.round(map.distance(c, [x.lat, x.lng])) : null };
+    }, i);
+    abiertas.push(r.id);
+    if (!r.boton || !r.bien || r.lejos === null || r.lejos > 3000) malM.push(r.nom + ': ' + JSON.stringify(r));
+  }
+  ok(!malM.length && new Set(abiertas).size === 7, 'los siete botones «Ver en el mapa» llevan cada uno a su ficha: ' + abiertas.join(', '), malM.slice(0, 3).join(' · '));
+  const malL = [];
+  for (const l of IDI) {
+    const r = await p.evaluate(async l => {
+      closeDetailSheet(); setLang(l); const x = places.find(q => q.id === 'mir-tabonal-negro');
+      if (!x) return { q: '', sale: false, de: '', falta: 'la ficha' };
+      for (let i = 0; i < 40 && l !== 'es' && !(x.desc[l] && x.cat[l]); i++) await new Promise(y => setTimeout(y, 100));
+      /* lo que es solo suyo del nombre del panel: «Tabonal Negro»; en chino, el nombre entero, que alli no lleva espacios */
+      const panel = tx('cieloSitioTabonal'), q = /[\u3400-\u9fff]/.test(panel) ? panel : (panel.match(/(Tabonal|Табонал) (Negro|Негро)/) || [''])[0];
+      const i = document.getElementById('search-input'); i.value = q; i.dispatchEvent(new Event('input', { bubbles: true })); await new Promise(y => setTimeout(y, 60));
+      const sale = [...document.querySelectorAll('#search-suggestions .suggestion')].some(y => (y.getAttribute('onclick') || '').includes("'mir-tabonal-negro'"));
+      clearSearch(); return { q, sale, de: x.desc[l] || '' };
+    }, l);
+    if (!r.q || !r.sale || !/41[.,]1/.test(r.de)) malL.push(l + ': ' + JSON.stringify(r).slice(0, 160));
+  }
+  ok(!malL.length, 'en los ' + IDI.length + ' idiomas, la lupa encuentra el Tabonal Negro con el nombre que le da el panel, y su ficha está en ese idioma', malL.slice(0, 3).join(' · '));
 
   ok(!errores.length, 'sin errores de página', errores.slice(0, 3).join(' · '));
   await b.close();

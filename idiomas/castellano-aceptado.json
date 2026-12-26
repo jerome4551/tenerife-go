@@ -36,6 +36,9 @@
   "plantas con nombre local, el que usan las guias de la isla, sin otro nombre corriente (viñátigo, píjara, retama, tabaiba, cardón)": {
    "todos": ["viñátigo", "píjara", "píjaras", "píjara-varens", "retamas", "tabaiba", "tabaibas", "cardón", "cardónstruweel"]
   },
+  "nota 167 · el mirador del Tabonal Negro: «tabona» es la palabra guanche de la que viene su nombre, y el texto la explica (la herramienta de corte de obsidiana); y el tajinaste, otra planta con nombre local, que el texto dice que es endémica": {
+   "todos": ["tabona@lugar mir-tabonal-negro.desc", "tajinaste@lugar mir-tabonal-negro.desc", "tajinastes@lugar mir-tabonal-negro.desc"]
+  },
   "en rumano, «acebiño» va con los otros nombres canarios de su lista («follao, viñátigo, tilo, acebiño»), como los dicen las guias de la isla: no se ha encontrado un nombre rumano comprobado (bloque 7 del rumano; queda para la lectura de un nativo)": {
    "ro": ["acebiño@lugar pr-tf-52-monte-agua.desc"]
   },
