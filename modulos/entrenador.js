@@ -20,25 +20,25 @@
    POR TROZOS (16 de noviembre de 2026)
    Aquí van el motor y las 40 coreografías del bloque 1. Las otras 819 van por grupos en modulos/entrenador/,
    cada fichero con la huella de su contenido en el nombre, y se piden al abrir la ficha de uno de sus ejercicios:
-     CARGA-PEREZOSA: modulos/entrenador/pecho.094f5642.js   (42)
+     CARGA-PEREZOSA: modulos/entrenador/pecho.efb57cc3.js   (42)
      CARGA-PEREZOSA: modulos/entrenador/dorsal.b1fd6ceb.js   (46)
      CARGA-PEREZOSA: modulos/entrenador/espalda-alta.a62ed564.js   (46)
      CARGA-PEREZOSA: modulos/entrenador/hombros.ac2d5ea4.js   (58)
-     CARGA-PEREZOSA: modulos/entrenador/biceps.35bb4026.js   (51)
+     CARGA-PEREZOSA: modulos/entrenador/biceps.4197f972.js   (51)
      CARGA-PEREZOSA: modulos/entrenador/triceps.4649ae64.js   (44)
-     CARGA-PEREZOSA: modulos/entrenador/antebrazo-pantorrilla.2ff94d0f.js   (65)
-     CARGA-PEREZOSA: modulos/entrenador/cuadriceps.95d1ccd4.js   (45)
+     CARGA-PEREZOSA: modulos/entrenador/antebrazo-pantorrilla.f37f2da4.js   (65)
+     CARGA-PEREZOSA: modulos/entrenador/cuadriceps.9884440f.js   (45)
      CARGA-PEREZOSA: modulos/entrenador/gluteos.73b25e8d.js   (63)
      CARGA-PEREZOSA: modulos/entrenador/isquiotibiales.3dbeafac.js   (28)
-     CARGA-PEREZOSA: modulos/entrenador/abdomen.e26c2eed.js   (41)
+     CARGA-PEREZOSA: modulos/entrenador/abdomen.36b15620.js   (41)
      CARGA-PEREZOSA: modulos/entrenador/banda.3e2eed63.js   (38)
      CARGA-PEREZOSA: modulos/entrenador/maquinas.211c66a2.js   (41)
      CARGA-PEREZOSA: modulos/entrenador/accesorios.8fc49f3c.js   (37)
      CARGA-PEREZOSA: modulos/entrenador/estiramientos.32241c9c.js   (30)
-     CARGA-PEREZOSA: modulos/entrenador/estiramientos-piernas.9579595d.js   (43)
-     CARGA-PEREZOSA: modulos/entrenador/piernas-sin-material.643e4311.js   (50)
+     CARGA-PEREZOSA: modulos/entrenador/estiramientos-piernas.50069ca5.js   (43)
+     CARGA-PEREZOSA: modulos/entrenador/piernas-sin-material.3a72e4d9.js   (50)
      CARGA-PEREZOSA: modulos/entrenador/gluteos-sin-material.000b91bb.js   (24)
-     CARGA-PEREZOSA: modulos/entrenador/abdomen-sin-material.bb7709b7.js   (27)
+     CARGA-PEREZOSA: modulos/entrenador/abdomen-sin-material.f1c6a498.js   (27)
 
    NO EDITAR A MANO: lo hace tools/entrenador/construir.py juntando los trozos de tools/entrenador/src/. */
 (function () {
@@ -5720,7 +5720,7 @@
     'elevacion-talon-una-pierna-escalon': { 3: 'a' }, 'puente-gluteos-una-pierna': { 3: 'b2' }, 'hip-thrust-una-pierna': { 3: 'b' }, 'escalador': { 2: 'b' },
     'marcha-con-alcance-al-pie': { 3: 'a1' }, 'saltos-diagonales-adelante-atras': { 2: 'h2' }, 'zancada-salto': { 2: 's', 3: 'x', 4: 'b2' }, 'salto-cajon': { 3: 'l' },
     'salto-horizontal': { 2: 'v', 3: 'l' }, 'salto-rodillas-pecho': { 3: 'l' }, 'salto-desde-primer-escalon': { 2: 'v', 3: 'l' }, 'salto-lateral-un-pie': { 2: 'v' },
-    'impulso-una-pierna-escalon': { 3: 'c' }, 'giro-ruso': { 3: 'g2' }, 'remo-inclinado-mancuernas': { 3: 'b' }, 'remo-meadows': { 4: 'b' }, 'elevaciones-laterales-mancuernas': { 4: 'b' },
+    'impulso-una-pierna-escalon': { 3: 'q' } /* (nota 173) el fondo del aterrizaje tiene ahora su postura: «c» es solo la flexión de antes de saltar */, 'giro-ruso': { 3: 'g2' }, 'remo-inclinado-mancuernas': { 3: 'b' }, 'remo-meadows': { 4: 'b' }, 'elevaciones-laterales-mancuernas': { 4: 'b' },
     'peso-muerto-una-pierna': { 4: 'a' },
     /* «repita con la otra pierna», «en otras direcciones»: haciéndolo, y no quieto donde empieza y acaba */
     'zancada-botellas': { 4: 'baja2' }, 'zancada-curl-botellas': { 4: 'baja2' }, 'alcances-una-pierna-reloj': { 3: 'r2' }, 'equilibrio-estrella': { 3: 't' }
@@ -5831,6 +5831,12 @@
     var deB = {}; (co.encuadraB || []).forEach(function (s) { deB[s] = 1; });
     for (n in usadas) if (LB[n] >= 1) { deB[n] = 1; delete usadas[n]; }
     var picado = co.picado == null ? 9 : co.picado, cam = new Camara();
+    /* (nota 173) plano: 'medio' — el ejercicio es solo de manos (abrir y cerrar las manos) y de cuerpo entero una mano mide lo que una
+       uña del pulgar en la pantalla: lo que tiene que caber es de la cadera para arriba (la cabeza, los hombros, los codos y las manos de
+       todas las posturas que se usan), sin las piernas ni el suelo, y puede acercarse hasta donde se acerca el primer plano del
+       presentador (BUSTO.esc), que es hasta donde el dibujo está probado. Las piernas quedan cortadas por abajo a propósito, como en ese
+       plano; la auditoría lo sabe (pruebas/auditoria.html: en un plano medio, lo de abajo no cuenta como salirse del cuadro). */
+    var medio = co.plano === 'medio';
     /* las vistas de un juego: lo que tiene que caber (unas posturas) y desde dónde se mira */
     var juego = function (nombres, rumbos) {
       var pts = [], n;
@@ -5838,12 +5844,12 @@
         var E = yo.suelto(n) ? yo.K[n] : yo.clavar(yo.K[n], yo.K[n], yo.K[n], 0, yo.clavos);
         /* la cabeza: lo alto del tupé (a 43 cm de la barbilla) y sus lados */
         pts.push(mas(E.cab, aplicar(E.Bc, [0, 43, 3])), mas(E.cab, aplicar(E.Bc, [0, 18, 14])), mas(E.cab, aplicar(E.Bc, [0, 18, -14])), E.pel);
-        LADOS.forEach(function (k) { pts.push(E[k].dedos, E[k].cod, E[k].rod, E[k].dedosPie, E[k].talon, E[k].hom); });
+        LADOS.forEach(function (k) { pts.push(E[k].dedos, E[k].cod, E[k].hom); if (!medio) pts.push(E[k].rod, E[k].dedosPie, E[k].talon); });
         mats.forEach(function (m) { m.colocar(E); if (m.extremos) pts = pts.concat(m.extremos(E)); });
       }
       var mn = [1e9, 1e9, 1e9], mx = [-1e9, -1e9, -1e9];
       pts.forEach(function (p) { for (var i = 0; i < 3; i++) { mn[i] = Math.min(mn[i], p[i]); mx[i] = Math.max(mx[i], p[i]); } });
-      mn[1] = Math.min(mn[1], 0);
+      if (!medio) mn[1] = Math.min(mn[1], 0);
       var mira = [(mn[0] + mx[0]) / 2, (mn[1] + mx[1]) / 2, (mn[2] + mx[2]) / 2];
       /* cada vista, con su escala: lo que se ve cabe entre la barra de arriba y el borde de abajo */
       return rumbos.map(function (r) {
@@ -5852,7 +5858,7 @@
         cam.rumbo = r; cam.picado = pic; cam.esc = 1; cam.ox = 0; cam.oy = 0; cam.mira = mira; cam.calc();
         var a = [1e9, 1e9], b = [-1e9, -1e9];
         pts.forEach(function (p) { var q = cam.p(p); a[0] = Math.min(a[0], q[0]); a[1] = Math.min(a[1], q[1]); b[0] = Math.max(b[0], q[0]); b[1] = Math.max(b[1], q[1]); });
-        var e = entre(Math.min((ANCHO - 36) / (b[0] - a[0] + 12), (ALTO - 96) / (b[1] - a[1] + 8)) * (co.zoom || 1), 0.9, 2.6);
+        var e = entre(Math.min((ANCHO - 36) / (b[0] - a[0] + 12), (ALTO - 96) / (b[1] - a[1] + 8)) * (co.zoom || 1), 0.9, medio ? BUSTO.esc : 2.6);
         /* corre: [dx, dy], si lo que importa cae justo bajo las etiquetas de los músculos (en un pino, la cabeza y las manos): el encuadre se corre eso */
         var cr = co.corre || [0, 0];
         return { rumbo: r, picado: pic, esc: e, mira: mira, ox: ANCHO / 2 - (a[0] + b[0]) / 2 * e + cr[0], oy: 58 + (ALTO - 96) / 2 - (a[1] + b[1]) / 2 * e + 4 + cr[1], cx: (a[0] + b[0]) / 2, cy: (a[1] + b[1]) / 2 };
@@ -5863,7 +5869,10 @@
     /* los dos juegos, a la misma escala (la menor de las dos, vista a vista): al pasar al otro lado no se acerca ni se aleja. Y un 2 %
        más lejos: cada juego encuadra lo suyo desde su rumbo, y mientras la cámara va de uno a otro lo que le queda más cerca se ve más
        bajo (el picado); en el Pallof de rodillas, a media vuelta, le quedaban 3,9 px por abajo (el límite son 4) */
-    if (this.vistasB) this.vistas.forEach(function (v, i) {
+    /* (nota 173) escalaPropia: true — cada vista se queda con su escala. Es para cuando el segundo juego no es «el otro lado» sino
+       otra manera de mirar lo mismo (el paso de las manos de la flexión diamante, desde arriba y de cerca): ahí acercarse es lo que
+       se quiere, y la cámara se aleja al volver al perfil */
+    if (this.vistasB && !co.escalaPropia) this.vistas.forEach(function (v, i) {
       var w = yo.vistasB[i], e = Math.min(v.esc, w.esc) * 0.98, cr = co.corre || [0, 0];
       [v, w].forEach(function (q) { q.esc = e; q.ox = ANCHO / 2 - q.cx * e + cr[0]; q.oy = 58 + (ALTO - 96) / 2 - q.cy * e + 4 + cr[1]; });
     });
@@ -6737,11 +6746,19 @@
       for (i = 0; i < 24; i++) { x = (a + b) / 2; if (abreCodo(tabla(3.2, { b: { a: juntas.a, polo: mezcla(abierto, cerrado, x) }, m: EN_DIAMANTE })) > meta) a = x; else b = x; }
       return mezcla(abierto, cerrado, (a + b) / 2);
     })();
+    /* (nota 173, auditoría V13: «conservar la vista de perfil de la diamante y usar la elevada para presentar las manos») El paso 1 es el
+       de las manos («junte las manos en el suelo, de modo que pulgares e índices formen un triángulo») y de perfil ese triángulo no se
+       ve: una mano tapa la otra. Ese paso se mira ahora desde arriba y por delante, que es la vista que la diamante ya tenía en «Girar»;
+       los pasos 2 y 3 (el cuerpo en línea, bajar y empujar) siguen de perfil. No hace falta nada nuevo en el motor: es el juego de vistas
+       «del otro lado» (vistaB y ladoB), que lleva la cámara de una vista a otra según la postura. «m» es la misma postura que «a», con
+       otro nombre para que la cámara sepa que toca mirar las manos; con «Girar», en cada paso se ve la otra. escalaPropia: cada
+       vista con su escala (la de arriba, tan cerca como estaba: 2,6; igualadas, como en los ejercicios que se dan la vuelta, se
+       quedaba en 1,85 y las manos, un 29 % más pequeñas que antes). */
     COREO['flexion-diamante'] = {
-      vista: [78, [32, 34]], picado: 16, rastro: 'pecho', esfuerzo: [2], clavos: ['mi', 'md', 'ti', 'td'],
-      posturas: { a: tablaAlta(juntas.a, juntas.polo, { m: EN_DIAMANTE }), b: tabla(3.2, { b: juntas, m: EN_DIAMANTE, cab: [-22, 0, 0] }) },
+      vista: [78, [32, 34]], vistaB: [[32, 34], 78], ladoB: { m: 1 }, encuadraB: ['m'], escalaPropia: true, picado: 16, rastro: 'pecho', esfuerzo: [2], clavos: ['mi', 'md', 'ti', 'td'],
+      posturas: { a: tablaAlta(juntas.a, juntas.polo, { m: EN_DIAMANTE }), m: tablaAlta(juntas.a, juntas.polo, { m: EN_DIAMANTE }), b: tabla(3.2, { b: juntas, m: EN_DIAMANTE, cab: [-22, 0, 0] }) },
       rep: bajaSube('b', 'a', [1.7, 0.2, 1.1, 0.5]),
-      pasos: ['a', 'a', 'rep']
+      pasos: ['m', 'a', 'rep']
     };
   })();
 
@@ -6989,6 +7006,14 @@
     "entFin3": {"es": "Con calma: la isla no se va a ninguna parte.", "en": "Take your time: the island isn’t going anywhere.", "fr": "Prenez votre temps : l’île ne va nulle part.", "de": "Ganz in Ruhe: Die Insel läuft nicht weg.", "it": "Con calma: l’isola non va da nessuna parte.", "nl": "Rustig aan: het eiland loopt niet weg.", "zh": "慢慢来，岛又不会跑。", "zht": "慢慢來，島又不會跑。", "bg": "Спокойно: островът няма да избяга.", "pl": "Spokojnie: wyspa nigdzie nie ucieknie.", "ro": "Cu calm: insula nu pleacă nicăieri."},
     "entFin4": {"es": "Yo me quedo aquí, por si quiere verlo otra vez.", "en": "I’ll stay right here in case you want to see it again.", "fr": "Je reste ici, au cas où vous voudriez le revoir.", "de": "Ich bleibe hier, falls Sie es noch einmal sehen möchten.", "it": "Io resto qui, nel caso volesse rivederlo.", "nl": "Ik blijf hier, voor als u het nog eens wilt zien.", "zh": "我就在这儿，您想再看一遍随时可以。", "zht": "我就在這兒，您想再看一遍隨時可以。", "bg": "Аз оставам тук, ако искате да го видите пак.", "pl": "Zostaję tutaj, gdyby trzeba było obejrzeć to jeszcze raz.", "ro": "Eu rămân aici, dacă doriți să-l mai vedeți o dată."},
     "entFin5": {"es": "A mí también me costó la primera.", "en": "The first one was hard for me too.", "fr": "Moi aussi, la première m’a coûté.", "de": "Die erste ist mir auch schwergefallen.", "it": "Anche a me la prima è costata.", "nl": "De eerste kostte mij ook moeite.", "zh": "第一个，我当初也觉得难。", "zht": "第一個，我當初也覺得難。", "bg": "И на мен първото ми беше трудно.", "pl": "Mnie pierwsze też przyszło z trudem.", "ro": "Și mie mi-a fost greu la prima."},
+    "entCrono": {"es": "Cronómetro", "en": "Timer", "fr": "Chronomètre", "de": "Stoppuhr", "it": "Cronometro", "nl": "Stopwatch", "zh": "计时器", "zht": "計時器", "bg": "Хронометър", "pl": "Stoper", "ro": "Cronometru"},
+    "entSeg": {"es": "{n} s", "en": "{n} s", "fr": "{n} s", "de": "{n} s", "it": "{n} s", "nl": "{n} s", "zh": "{n}秒", "zht": "{n}秒", "bg": "{n} с", "pl": "{n} s", "ro": "{n} s"},
+    "entPrepare": {"es": "Prepárese", "en": "Get ready", "fr": "Préparez-vous", "de": "Machen Sie sich bereit", "it": "Prepararsi", "nl": "Maak u klaar", "zh": "请准备", "zht": "請準備", "bg": "Пригответе се", "pl": "Przygotować się", "ro": "Pregătiți-vă"},
+    "entOtroLado": {"es": "El otro lado", "en": "Other side", "fr": "L’autre côté", "de": "Die andere Seite", "it": "L’altro lato", "nl": "De andere kant", "zh": "换另一侧", "zht": "換邊", "bg": "Другата страна", "pl": "Druga strona", "ro": "Cealaltă parte"},
+    "entOtraPos": {"es": "La otra posición", "en": "Other position", "fr": "L’autre position", "de": "Die andere Position", "it": "L’altra posizione", "nl": "De andere houding", "zh": "换另一个姿势", "zht": "換另一個姿勢", "bg": "Другата позиция", "pl": "Druga pozycja", "ro": "Cealaltă poziție"},
+    "entHecho": {"es": "¡Hecho!", "en": "Done!", "fr": "C’est fait !", "de": "Geschafft!", "it": "Fatto!", "nl": "Klaar!", "zh": "完成！", "zht": "完成！", "bg": "Готово!", "pl": "Gotowe!", "ro": "Gata!"},
+    "entTerminar": {"es": "Terminar", "en": "Finish", "fr": "Terminer", "de": "Beenden", "it": "Termina", "nl": "Stoppen", "zh": "结束", "zht": "結束", "bg": "Край", "pl": "Zakończ", "ro": "Terminați"},
+    "entRepetir": {"es": "Repetir", "en": "Again", "fr": "Recommencer", "de": "Noch einmal", "it": "Ripeti", "nl": "Opnieuw", "zh": "再来一次", "zht": "再來一次", "bg": "Отново", "pl": "Jeszcze raz", "ro": "Încă o dată"},
     "entFin6": {"es": "Sin prisa. Yo no tengo otra cosa que hacer.", "en": "No rush. I’ve got nothing else on.", "fr": "Rien ne presse. Je n’ai rien d’autre à faire.", "de": "Keine Eile. Ich habe sonst nichts vor.", "it": "Senza fretta. Io non ho altro da fare.", "nl": "Geen haast. Ik heb toch niets anders te doen.", "zh": "不着急，我也没别的事。", "zht": "不急，我也沒別的事。", "bg": "Без бързане. Аз нямам друга работа.", "pl": "Bez pośpiechu. I tak nie mam nic innego do roboty.", "ro": "Fără grabă. Eu n-am altceva de făcut."}
   };
   var N_FIN = 6;
@@ -7018,6 +7043,11 @@
 '.tgv-hueco { flex: 1; }',
 '.tgv-rep { min-width: 28px; justify-content: center; font-variant-numeric: tabular-nums; }',
 '.tgv-chip[hidden], .tgv[data-estado="pausa"] .tgv-rep { display: none; }',
+/* (nota 173) el cronómetro de lo que se mantiene: los segundos, en grande (se miran desde el suelo, a un par de metros) */
+'.tgv-crono { min-width: 76px; min-height: 52px; padding: 4px 14px; border-radius: 18px; justify-content: center; font-size: 28px; font-weight: 700; letter-spacing: 0; font-variant-numeric: tabular-nums; transition: opacity .2s ease; }',
+'.tgv-crono.ya { background: linear-gradient(180deg, #f6d268, #D4AF37); color: #171106; }',
+'.tgv-crono[hidden] { display: none; }',
+'.tgv-cab.con-crono { align-items: flex-start; }',
 /* la cabecera y el cierre: el título, en grande */
 '.tgv-titulo { position: absolute; z-index: 3; left: 16px; right: 16px; bottom: 16px; display: grid; gap: 4px; pointer-events: none; opacity: 0; transform: translateY(10px); transition: opacity .35s ease, transform .45s cubic-bezier(.2,.9,.3,1); }',
 '.tgv-titulo.ve { opacity: 1; transform: none; }',
@@ -7069,7 +7099,7 @@
 '.tgv-corte { position: absolute; z-index: 6; inset: -4px -30%; background: linear-gradient(100deg, rgba(212,175,55,0) 0%, #D4AF37 22%, #F5C76B 50%, #D4AF37 78%, rgba(212,175,55,0) 100%); transform: translateX(-120%) skewX(-12deg); pointer-events: none; will-change: transform; }',
 /* debajo: el paso y los mandos */
 '.tgv-pie { display: grid; gap: 10px; min-width: 0; }',
-'.tgv-paso { display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 10px; align-items: start; min-height: 96px; padding: 12px 14px; border-radius: 18px; background: var(--tv-fondo); }',
+'.tgv-paso { display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 10px; align-items: start; align-content: start; min-height: 96px; padding: 12px 14px; border-radius: 18px; background: var(--tv-fondo); }',
 '.tgv-paso-n { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; background: linear-gradient(180deg, #f6d268, #D4AF37); color: #171106; font-weight: 700; font-size: 15px; font-variant-numeric: tabular-nums; }',
 '.tgv-paso-n svg { width: 17px; height: 17px; }',
 '.tgv-paso-t { margin: 0; font-size: 15.5px; line-height: 1.45; color: var(--tv-tinta); overflow-wrap: anywhere; }',
@@ -7077,6 +7107,12 @@
 '.tgv-paso-t .tgv-pal { opacity: 0; transition: opacity .22s ease; }',
 '.tgv-paso-t .tgv-pal.ve { opacity: 1; }',
 '.tgv-paso-t em { font-style: italic; color: var(--tv-oro); }',
+'.tgv-practica { grid-column: 2; justify-self: start; max-width: 100%; min-height: 42px; padding: 6px 16px 6px 12px; border-radius: 14px; border: 0; background: linear-gradient(180deg, #f6d268, #D4AF37); color: #171106; display: inline-flex; align-items: center; gap: 8px; font: 700 14.5px/1.15 var(--tv-texto); text-align: left; cursor: pointer; }',
+'.tgv-practica[hidden] { display: none; }',
+'.tgv-practica svg { width: 19px; height: 19px; flex: none; }',
+'.tgv-practica.otro { padding-left: 16px; background: var(--tv-tarjeta); color: var(--tv-tinta); border: 1.5px solid var(--tv-linea); }',
+'.tgv-practica:active { transform: scale(.97); }',
+'.tgv-practica:focus-visible { outline: 3px solid var(--tv-orov); outline-offset: 2px; }',
 '.tgv-mandos { display: flex; align-items: center; gap: 7px; min-width: 0; }',
 '.tgv-btn { position: relative; flex: 0 1 46px; min-width: 34px; width: 46px; height: 46px; border-radius: 14px; border: 1.5px solid var(--tv-linea); background: var(--tv-tarjeta); color: var(--tv-tinta); display: grid; place-items: center; padding: 0; cursor: pointer; font: 700 13.5px/1 var(--tv-texto); transition: background .15s ease, border-color .15s ease, color .15s ease, transform .12s ease; }',
 '.tgv-btn svg { width: 21px; height: 21px; }',
@@ -7107,6 +7143,7 @@
     lupa: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.3"/><path d="M15.2 15.2L20 20M8 10.5h5"/><path class="tgv-mas" d="M10.5 8v5"/></svg>',
     lados: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.6 7.5L4 12l4.6 4.5M15.4 7.5L20 12l-4.6 4.5"/></svg>',
     bombilla: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1 2V16h5.2v-.2c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/></svg>',
+    crono: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13.5" r="7.5"/><path d="M12 9.6v3.9l2.6 1.7M9.6 2.8h4.8M12 2.8V6"/></svg>',
     mano: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 11V5.5a1.5 1.5 0 0 1 3 0V10M10 10V4a1.5 1.5 0 0 1 3 0v6M13 10V5a1.5 1.5 0 0 1 3 0v7M16 9.5a1.5 1.5 0 0 1 3 0V14a7 7 0 0 1-7 7 6 6 0 0 1-5-2.6L4 14a1.5 1.5 0 0 1 2.4-1.8L7 13"/></svg>'
   };
   /* de qué habla un paso (por sus palabras, en castellano): dónde se pone el anillo */
@@ -7175,6 +7212,90 @@
   var ESPERA_VUELTA = 6.5, ESPERA_GESTO = 4.5;
   /* y lo que se queda después de cerrar la vuelta, para que el «× 1» del contador llegue a verse antes de la cortinilla */
   var ESPERA_CUENTA = 0.25;
+  /* (nota 173) LO QUE SE MANTIENE. Un vídeo enseña el gesto; no es un cronómetro: donde la ficha dice «mantenga 30 segundos», el
+     paso dura lo que se tarda en leerlo (de 4 a 10 s). Para hacerlo de verdad, esos pasos ofrecen un cronómetro aparte (practicar):
+     Jérôme se queda en la postura y cuentan los segundos. Esta tabla dice qué pasos lo llevan: los que piden mantener 10 s o más
+     (los de menos se cuentan como una repetición). Por ejercicio, una lista de:
+       p   el paso (el primero es el 1);
+       s   [mínimo, máximo], en segundos, como lo dice su texto («de 20 a 30 segundos»: [20, 30]; «unos 30»: [30, 30]);
+       en  en qué postura de la secuencia del paso se mantiene; con dos, la segunda es el otro lado (o la otra posición, con
+           otra: 'pos'), y el paso de una a otra lo enseña la propia secuencia. Sin «en», donde se enseña el paso en pausa (vaDe, nota 168: la postura a la que lleva).
+     tools/auditar_entrenador.js coteja la tabla con los textos, en los once idiomas: que cada paso que pide mantener 10 s o más
+     esté, con sus cifras, y que no haya ninguno de más */
+  var PRACTICA = {
+    'abrazo-espalda-alta': [{ p: 3, s: [30, 30], en: ['b'] }],
+    'apoyo-una-pierna-ojos-cerrados': [{ p: 3, s: [60, 60], en: ['o', 'o2'] }],
+    'empuje-isometrico-hombro-pared': [{ p: 3, s: [20, 30], en: ['b'] }],
+    'equilibrio-pies-juntos-ojos-cerrados': [{ p: 2, s: [20, 30], en: ['o'] }],
+    'estiramiento-aductores-escalon': [{ p: 3, s: [20, 20], en: ['b', 'bg'] }],
+    'estiramiento-antebrazos-rodillas-manos-suelo': [{ p: 3, s: [20, 20] }],
+    'estiramiento-banda-iliotibial-de-pie': [{ p: 3, s: [30, 30], en: ['e', 'eg'] }],
+    'estiramiento-brazos-arriba-manos-entrelazadas': [{ p: 3, s: [10, 12], en: ['b'] }],
+    'estiramiento-cadera-rodilla-al-lado': [{ p: 3, s: [10, 30], en: ['b', 'b2'] }],
+    'estiramiento-cadera-rodillas-giro': [{ p: 3, s: [20, 20], en: ['g', 'g2'] }],
+    'estiramiento-cadera-zancada-giro': [{ p: 3, s: [20, 20], en: ['g', 'g2'] }],
+    'estiramiento-cobra': [{ p: 3, s: [15, 30], en: ['b'] }],
+    'estiramiento-cuadriceps-de-pie': [{ p: 3, s: [20, 30], en: ['b', 'b2'] }],
+    'estiramiento-cuadriceps-tumbado': [{ p: 3, s: [15, 20], en: ['b', 'b2'] }],
+    'estiramiento-cuello-botella': [{ p: 3, s: [30, 30], en: ['b', 'b2'] }],
+    'estiramiento-dorsal-rodillas-banco': [{ p: 4, s: [30, 45] }],
+    'estiramiento-durmiente': [{ p: 3, s: [10, 10], en: ['s'] }],
+    'estiramiento-espalda-manos-pared': [{ p: 3, s: [20, 20], en: ['c', 'cr'] }],
+    'estiramiento-flexor-cadera-rodillas': [{ p: 4, s: [30, 45], en: ['b', 'b2'] }],
+    'estiramiento-flexores-muneca': [{ p: 3, s: [30, 30] }],
+    'estiramiento-gemelo-escalon': [{ p: 3, s: [15, 30], en: ['f', 'f2'] }],
+    'estiramiento-gemelo-pared': [{ p: 3, s: [15, 20], en: ['b', 'b2'] }],
+    'estiramiento-gluteo-tumbado': [{ p: 3, s: [15, 20], en: ['e', 'e2'] }],
+    'estiramiento-hombros-pared-brazos-en-cruz': [{ p: 2, s: [10, 30], en: ['e'] }, { p: 3, s: [10, 30], en: ['i'] }],
+    'estiramiento-ingle-zancada-lateral': [{ p: 3, s: [20, 30], en: ['c', 'b2'] }],
+    'estiramiento-isquios-desde-cuclillas': [{ p: 3, s: [20, 20] }],
+    'estiramiento-isquios-escalon': [{ p: 3, s: [20, 30], en: ['b', 'b2'] }],
+    'estiramiento-isquios-sentado': [{ p: 3, s: [10, 30], en: ['e', 'e2'] }],
+    'estiramiento-isquios-silla': [{ p: 3, s: [15, 15], en: ['b', 'b2'] }],
+    'estiramiento-isquios-talon-pared': [{ p: 3, s: [30, 30], en: ['e', 'e2'] }],
+    'estiramiento-isquios-tumbado': [{ p: 3, s: [15, 20], en: ['e', 'e2'] }],
+    'estiramiento-lateral-brazos-arriba': [{ p: 3, s: [20, 30], en: ['l', 'l2'] }],
+    'estiramiento-mariposa': [{ p: 3, s: [15, 20], en: ['e'] }],
+    'estiramiento-nuca': [{ p: 3, s: [15, 30], en: ['c'] }],
+    'estiramiento-pantorrilla-toalla': [{ p: 3, s: [20, 30], en: ['b', 'b2'] }],
+    'estiramiento-pecho-manos-entrelazadas-espalda': [{ p: 3, s: [15, 15], en: ['b'] }],
+    'estiramiento-soleo-escalon': [{ p: 3, s: [10, 10], en: ['b', 'b2'] }],
+    'estiramiento-soleo-pared': [{ p: 3, s: [20, 30], en: ['b', 'b2'] }],
+    'estiramiento-tibial-rodillas': [{ p: 3, s: [15, 30], en: ['e'] }],
+    'extension-isometrica-hombro-pared': [{ p: 3, s: [20, 30], en: ['b'] }],
+    'extension-tronco-de-pie': [{ p: 3, s: [15, 15], en: ['b'] }],
+    'extension-y-flexion-en-plancha': [{ p: 2, s: [20, 30], en: ['s'] }, { p: 4, s: [20, 30], en: ['v'] }],
+    'gato-vaca': [{ p: 2, s: [10, 15], en: ['g'] }, { p: 3, s: [10, 15], en: ['v'] }],
+    'giro-cabeza-estiramiento': [{ p: 2, s: [10, 12], en: ['g', 'g2'] }],
+    'guerrero-uno': [{ p: 3, s: [20, 30], en: ['g3', 'g3b'] }],
+    'letras-t-l-brazos': [{ p: 3, s: [20, 20], en: ['l', 't'], otra: 'pos' }],
+    'letras-y-w-candelabro': [{ p: 3, s: [20, 20], en: ['w', 'y'], otra: 'pos' }],
+    'marcha-dedos-movilidad-hombros': [{ p: 2, s: [10, 10], en: ['w4'] }],
+    'perro-boca-abajo': [{ p: 4, s: [10, 15] }],
+    'postura-del-nino': [{ p: 3, s: [30, 60] }],
+    'rodillas-al-pecho': [{ p: 3, s: [30, 30] }],
+    'rotacion-hombros-tumbado': [{ p: 3, s: [15, 60], en: ['e'] }],
+    'rotacion-rodillas-tumbado': [{ p: 3, s: [30, 30], en: ['b', 'b2'] }],
+    'sentadilla-isometrica-pared': [{ p: 3, s: [30, 30], en: ['c'] }],
+    'subir-manos-por-la-pared': [{ p: 3, s: [10, 30], en: ['w4'] }],
+    'torsion-figura-cuatro-tumbado': [{ p: 3, s: [30, 60], en: ['b', 'b2'] }]
+  };
+  /* lo que se tarda en prepararse antes de mantener, y lo que se deja para asentarse al llegar al otro lado */
+  var PREPARA = 5, ASIENTA = 3;
+  /* lo que ocupa el botón del cronómetro en la tarjeta del paso, con su separación (medir) */
+  var ALTO_PRACT = 52;
+  /* (nota 173) el texto de un paso, palabra a palabra (en chino, letra a letra), dentro de «cont»: devuelve las palabras. Lo usan
+     quien lo escribe (entrar) y quien lo mide (medir), para que midan lo mismo: con el texto de un tirón, sin sus palabras
+     sueltas, las líneas se parten de otra manera y un paso podía medir una línea menos de la que luego ocupa (la tarjeta crecía
+     al llegar a él y los mandos bajaban) */
+  function enPalabras(cont, texto, idioma, vistas) {
+    var pal = [];
+    (/^zh/.test(idioma) ? texto.split('') : texto.split(/(\s+)/)).forEach(function (w) {
+      if (/^\s+$/.test(w)) cont.appendChild(document.createTextNode(w));
+      else if (w) { var s = el('span', vistas ? 'tgv-pal ve' : 'tgv-pal', w); cont.appendChild(s); pal.push(s); }
+    });
+    return pal;
+  }
   function Reproductor(caja, datos, opc) {
     opc = opc || {};
     var yo = this, co = COREO[datos.id];
@@ -7207,6 +7328,15 @@
       yo.tramos.push({ tipo: 'paso', i: i, texto: tx, es: (datos.pasosEs || pasos)[i], accion: a, dur: Math.max(4.4, 1.9 + tx.length * (/^zh/.test(yo.idioma) ? 0.16 : 0.058), (a && a.dura) || 0) });
     });
     this.tramos.push({ tipo: 'cierre', dur: 4.2 });
+    /* (nota 173) lo que el vídeo pide mantener: de cada vez, su tramo, sus segundos, en qué postura y cómo se llama el cambio */
+    this.manten = [];
+    (PRACTICA[datos.id] || []).forEach(function (h) {
+      var k = -1; yo.tramos.forEach(function (t, i) { if (t.tipo === 'paso' && t.i === h.p - 1) k = i; });
+      if (k < 0) return;
+      (h.en && h.en.length ? h.en : [null]).forEach(function (nom, j) {
+        yo.manten.push({ k: k, s: h.s, en: nom, otra: j ? (h.otra === 'pos' ? 'entOtraPos' : 'entOtroLado') : (yo.manten.length ? 'entOtraPos' : null) });
+      });
+    });
     this.barras = el('div', 'tgv-barras');
     this.tramos.forEach(function (t) { var i = el('i', t.tipo === 'paso' ? '' : 'corto'); i.appendChild(el('b')); yo.barras.appendChild(i); t.barra = i; });
     escena.appendChild(this.barras);
@@ -7215,6 +7345,8 @@
     cab.appendChild(el('span', 'tgv-hueco'));
     this.chipRep = el('span', 'tgv-chip tgv-rep tgv-oculto', '0'); this.chipRep.setAttribute('aria-hidden', 'true'); cab.appendChild(this.chipRep);
     this.chipPausa = el('span', 'tgv-chip'); this.chipPausa.innerHTML = ICO.pausa; this.chipPausa.appendChild(document.createTextNode(T('entEnPausa'))); this.chipPausa.hidden = true; cab.appendChild(this.chipPausa);
+    this.chipCrono = el('span', 'tgv-chip tgv-crono tgv-oculto', ''); this.chipCrono.setAttribute('aria-hidden', 'true'); this.chipCrono.hidden = true; cab.appendChild(this.chipCrono);
+    this.cab = cab;
     escena.appendChild(cab); this.cajaEsc = escena; this.cajaCab = cab;
     /* el título (cabecera y cierre) */
     var tit = el('div', 'tgv-titulo'); this.titulo = tit;
@@ -7253,6 +7385,17 @@
     this.pasoL = el('span', 'tgv-solo-lector');       /* el paso entero, de una vez, para los lectores de pantalla */
     paso.appendChild(this.pasoN); paso.appendChild(this.pasoT); paso.appendChild(this.pasoL);
     this.pasoT.setAttribute('aria-hidden', 'true');
+    /* (nota 173) el botón del cronómetro: en la tarjeta, bajo el texto del paso que pide mantener y bajo el del cierre («¡Su turno!»).
+       Lo que cambia en él no lo lee el lector de pantalla por su cuenta (va dentro de la tarjeta, que sí avisa de sus cambios) */
+    this.bPract = el('button', 'tgv-practica'); this.bPract.type = 'button'; this.bPract.hidden = true; this.bPract.setAttribute('aria-live', 'off');
+    this.bPract.addEventListener('click', function () {
+      var P = yo.pract;
+      if (!P) yo.practicar(yo.mantenDe(yo.n));
+      else if (P.fase === 'hecho') yo.practicar(P.de);
+      else if (P.i < yo.manten.length - 1) yo.alOtroLado();
+      else yo.acabaPract();
+    });
+    paso.appendChild(this.bPract);
     pie.appendChild(paso);
     var mandos = el('div', 'tgv-mandos');
     var boton = function (cls, ico, rot, f, txt) {
@@ -7263,7 +7406,7 @@
     this.bPlay = boton('play', ICO.play, T('entPlay'), function () { if (yo.fin) yo.irA(0); yo.alternar(); });
     this.bSig = boton('', ICO.sig, T('entSig'), function () { yo.irA(yo.n + 1); });
     mandos.appendChild(el('span', 'tgv-sep'));
-    this.bLento = boton('', '', T('entLento'), function () { yo.lento = !yo.lento; yo.dir.vel = yo.lento ? LENTO : 1; yo.bLento.setAttribute('aria-pressed', yo.lento ? 'true' : 'false'); }, '½×');
+    this.bLento = boton('', '', T('entLento'), function () { yo.lento = !yo.lento; if (!yo.pract) yo.dir.vel = yo.lento ? LENTO : 1; yo.bLento.setAttribute('aria-pressed', yo.lento ? 'true' : 'false'); }, '½×');
     this.bLento.setAttribute('aria-pressed', 'false');
     this.bGirar = boton('', ICO.girar, T('entGirar'), function () { yo.dir.girar(); if (!yo.suena) yo.asentar(); });
     this.bVoz = boton('', ICO.voz, T('entVozOn'), function () { yo.voz(!yo.conVoz); });
@@ -7308,7 +7451,17 @@
     if (this.anchoMedido === ancho) return;
     var p = document.createElement('p'); p.className = 'tgv-paso-t'; p.style.cssText = 'position:absolute;visibility:hidden;left:0;top:0;width:' + ancho + 'px';
     c.style.position = 'relative'; c.appendChild(p);
-    this.tramos.forEach(function (q) { if (q.tipo !== 'paso') return; p.textContent = ''; if (q.accion === 'nota') p.appendChild(el('b', '', yo.T('entConsejo'))); p.appendChild(document.createTextNode(q.texto)); max = Math.max(max, p.offsetHeight); });
+    this.tramos.forEach(function (q, k) {
+      /* (nota 173) también la portada y el cierre, que no se medían: con pasos de una línea la tarjeta crecía al llegar al cierre
+         (el título y su frase) y los mandos bajaban, hasta 24 px. Y donde sale el botón del cronómetro (el paso que pide mantener,
+         con su título mientras se practica, y el cierre), con él */
+      var conBoton = yo.manten.length && (q.tipo === 'cierre' || yo.manten.some(function (h) { return h.k === k; })), em, et;
+      p.textContent = '';
+      if (q.tipo === 'cabecera') { p.appendChild(el('b', '', yo.datos.nombre)); et = (yo.datos.etiquetas || []).join(' \u00b7 '); if (et) p.appendChild(document.createTextNode(et)); }
+      else if (q.tipo === 'cierre') { p.appendChild(el('b', '', yo.T('entTurno'))); em = el('em'); enPalabras(em, yo.T('entFin' + (1 + (yo.hash() % N_FIN))), yo.idioma); p.appendChild(em); }
+      else { if (q.accion === 'nota') p.appendChild(el('b', '', yo.T('entConsejo'))); else if (conBoton) p.appendChild(el('b', '', yo.T('entPrepare'))); enPalabras(p, q.texto, yo.idioma); }
+      max = Math.max(max, p.offsetHeight + (conBoton ? ALTO_PRACT : 0));
+    });
     c.removeChild(p);
     if (max) { c.style.minHeight = Math.ceil(max + 26) + 'px'; this.anchoMedido = ancho; }
   };
@@ -7340,12 +7493,15 @@
   Reproductor.prototype.reproducir = function () {
     if (this.suena) return;
     if (this.fin) { this.fin = false; this.entrar(0); }
+    /* (nota 173) acabado el cronómetro, reproducir es volver al vídeo: sigue por este paso, desde su principio */
+    if (this.pract && this.pract.fase === 'hecho') { this.salirPract(); this.entrar(this.n); }
     this.suena = true; cancelAnimationFrame(this.rafCam);
     this.dir.lupa = null;
     this.medir();
     this.pintarEstado();
     this.antes = performance.now();
     if (this.conVoz && this.vozPendiente) this.decir(this.vozPendiente);
+    if (this.pract) this.despierta(true);
     this.raf = requestAnimationFrame(this._cuadro);
   };
   /* (nota 168) al pararlo, lo que estaba a medias se acaba: la cortinilla (se quedaba parada tapando el dibujo) y el cambio de plano que
@@ -7360,6 +7516,7 @@
     this.alFinal();
     this.pintarEstado();
     this.asentar();
+    this.despierta(false);
   };
   /* parado en el cierre ya no queda nada por ver: es el final, con su «Ver otra vez» */
   Reproductor.prototype.alFinal = function () { if (this.n === this.tramos.length - 1) { this.fin = true; this.tramos[this.n].barra.classList.add('hecho'); } };
@@ -7373,12 +7530,13 @@
     if (this.raiz.getAttribute('data-estado') !== e) this.raiz.setAttribute('data-estado', e);
     this.dir.enPausa = enPausa;
     this.rotulos();
-    this.chipPausa.hidden = !enPausa;
+    this.chipPausa.hidden = !enPausa || !!this.pract;        /* (nota 173) con el cronómetro puesto, su ficha dice lo que pasa */
     /* de cerca no hay nada que girar: Jérôme mira a quien le escucha */
     this.bGirar.disabled = !ejercicio || this.dir.vistas.length < 2;
-    this.bLupa.hidden = !(enPausa && ejercicio && nombrados(t.es, 1).length);
+    this.bLupa.hidden = !(enPausa && ejercicio && !this.pract && nombrados(t.es, 1).length);
     this.bLupa.setAttribute('aria-pressed', this.dir.lupa ? 'true' : 'false');
-    this.barraMov.hidden = !(enPausa && this.duraMov());
+    /* (nota 173) con el cronómetro puesto no hay barra: moverlo sacaría a Jérôme de la postura que se está manteniendo */
+    this.barraMov.hidden = !(enPausa && !this.pract && this.duraMov());
     this.pintarBarra();
     /* quien va con el teclado o con un lector de pantalla estaba en un botón que se ha ido: pasa al de abajo, que hace lo mismo */
     if (foco && (foco === this.gran && (this.gran.hidden || this.gran.parentNode.classList.contains('tgv-libre')) || foco === this.bLupa && this.bLupa.hidden || foco === this.barraIn && this.barraMov.hidden)) this.bPlay.focus({ preventScroll: true });
@@ -7484,6 +7642,7 @@
     icono(this.gran, deOtra ? 'otra' : 'play'); this.gran.setAttribute('aria-label', T(deOtra ? 'entOtraVez' : 'entPlay'));
     this.gran.hidden = !!this.suena;
     this.gran.parentNode.classList.toggle('tgv-libre', !this.suena && !(deOtra || (t && t.tipo === 'cabecera')));
+    this.rotuloPract();
   };
   /* un cuadro */
   Reproductor.prototype.cuadro = function (ahora) {
@@ -7491,9 +7650,13 @@
     /* si al móvil le cuesta (más de media ración de cuadro solo en mover el dibujo), pinta uno de cada dos: 30 por
        segundo, a su velocidad. Y si aun así va justo, se saltan cuadros antes que ir a cámara lenta (hasta 10 por segundo). */
     if (this.aMitad && (this.par = !this.par)) { this.raf = requestAnimationFrame(this._cuadro); return; }
-    var dt = Math.min(0.1, Math.max(0, (ahora - this.antes) / 1000)); this.antes = ahora;
+    var dt = Math.min(0.1, Math.max(0, (ahora - this.antes) / 1000));
+    /* (nota 173) el cronómetro cuenta lo que ha pasado de verdad aunque el móvil vaya a menos de diez cuadros por segundo (el vídeo,
+       antes que saltar, va más despacio); pero no lo que se haya estado fuera (la pantalla apagada, otra pestaña) */
+    this.dtReal = Math.min(1, Math.max(0, (ahora - this.antes) / 1000)); this.antes = ahora;
     var t0 = performance.now();
     this.avanzar(dt);
+    this.dtReal = null;
     var coste = performance.now() - t0;
     this.costeM = this.costeM == null ? coste : this.costeM + (coste - this.costeM) * 0.06; this.nCoste = (this.nCoste || 0) + 1;
     if (this.nCoste > 45) this.aMitad = this.costeM > (this.aMitad ? 5.5 : 9);
@@ -7502,6 +7665,8 @@
   /* avanza el tiempo (lo usa también la grabación, cuadro a cuadro) */
   Reproductor.prototype.avanzar = function (dt) {
     var t = this.tramos[this.n], yo = this;
+    /* (nota 173) con el cronómetro en marcha manda él, y cuenta el tiempo de verdad */
+    if (this.pract) return this.avanzarPract(this.dtReal != null ? this.dtReal : dt);
     if (this.posado) { this.posado = false; if (this.dir.busto) this.alPrincipio(); else this.cortar(function () { yo.alPrincipio(); }); }
     this.tt += dt;
     /* el reloj del tramo va a la velocidad de lo que se está viendo, que es la del Director. A cámara lenta («½×») el ejercicio va
@@ -7583,6 +7748,8 @@
   };
   /* lo que la regla de arriba puede esperar, para quien la mida (pruebas/auditoria.html) */
   Reproductor.ESPERA = { vuelta: ESPERA_VUELTA, gesto: ESPERA_GESTO, cuenta: ESPERA_CUENTA };
+  /* y lo que tarda el cronómetro en prepararse y en asentarse (pruebas/auditoria.html) */
+  Reproductor.PRACTICA = { prepara: PREPARA, asienta: ASIENTA };
   Reproductor.prototype.acabar = function () {
     this.fin = true; this.tramos[this.n].barra.classList.add('hecho');
     this.pausar();
@@ -7609,6 +7776,7 @@
     if (this.pendiente) { var g = this.pendiente; this.pendiente = null; g(); }
     if (!this.suena) this.quitarCorte();
     this.n = n; this.tt = 0; this.tm = 0; this.posado = false; this.gesto = null;
+    if (this.pract && !this.pract.dentro) this.salirPract();        /* (nota 173) irse a otro paso es dejar el cronómetro */
     this.tramos.forEach(function (q, i) { q.barra.classList.toggle('hecho', i < n); q.barra.firstChild.style.width = i < n ? '100%' : '0%'; });
     this.bAnt.disabled = n === 0; this.bSig.disabled = n === this.tramos.length - 1;
     var N = this.tramos.length - 2;
@@ -7619,8 +7787,7 @@
       if (titulo) yo.pasoT.appendChild(el('b', '', titulo));
       var cont = aparte ? el('em') : yo.pasoT;
       /* palabra a palabra (en chino, letra a letra) */
-      var trozos = /^zh/.test(yo.idioma) ? texto.split('') : texto.split(/(\s+)/);
-      trozos.forEach(function (w) { if (/^\s+$/.test(w)) cont.appendChild(document.createTextNode(w)); else if (w) { var s = el('span', 'tgv-pal', w); cont.appendChild(s); yo.palabras.push(s); } });
+      yo.palabras = enPalabras(cont, texto, yo.idioma);
       if (aparte) yo.pasoT.appendChild(cont);
       yo.pasoL.textContent = (titulo ? titulo + '. ' : '') + texto;
       if (yo.quieto || !yo.suena) yo.textoEntero();
@@ -7683,6 +7850,189 @@
     this.salida = null;
     this.pintarEstado();
   };
+  /* ── (nota 173) EL CRONÓMETRO DE LO QUE SE MANTIENE ──
+     Lo arranca el botón de la tarjeta, en el paso que pide mantener o en el cierre. Jérôme se pone en la postura y se queda en
+     ella (vivo: respira; el reloj de su secuencia, parado: dir.vel = 0), y la ficha grande de arriba cuenta:
+       prep      unos segundos para colocarse (PREPARA), hacia atrás;
+       mantiene  los segundos, hacia arriba, hasta el máximo que dice el paso; al llegar al mínimo («de 20 a 30»: a los 20) la
+                 ficha se pone dorada y el móvil vibra: ya vale, y se puede seguir hasta el máximo;
+       cambio    si hay otro lado u otra posición, Jérôme enseña el cambio (la propia secuencia del paso, o los pasos que haya
+                 entre uno y otro) y se dejan unos segundos para asentarse (ASIENTA);
+       hecho     se acabó: el vídeo queda parado ahí, con «Repetir».
+     El botón de reproducir y el toque en el dibujo paran y siguen (el cronómetro también); el de la tarjeta pasa ya al otro lado,
+     o termina. Irse a otro paso lo deja. Mientras cuenta, la pantalla no se apaga (donde el navegador deja pedirlo). Lo que pasa se
+     le dice al lector de pantalla (pasoL) y, con la voz puesta, lo dice Jérôme. */
+  /* la primera vez que hay que mantener desde un tramo (en el cierre, desde el principio) */
+  Reproductor.prototype.mantenDe = function (n) { for (var i = 0; i < this.manten.length; i++) if (this.manten[i].k === n) return i; return 0; };
+  /* en qué instante de la secuencia de su paso se mantiene: cuando llega a su postura (o, sin postura dicha, donde se enseña el
+     paso en pausa); null si su paso no es una secuencia (una postura: es ella) */
+  Reproductor.prototype.dondeMantiene = function (h) {
+    var t = this.tramos[h.k], a = t.accion, t0 = 0, i;
+    if (!(a && a.sec)) return null;
+    if (!h.en) return this.vaDe(t.i).llega;
+    if ((a.desde || this.dir.inicio) === h.en) return 0;
+    for (i = 0; i < a.sec.length; i++) { t0 += a.sec[i][1]; if (a.sec[i][0] === h.en) return t0; }
+    return this.vaDe(t.i).llega;
+  };
+  /* cuándo deja esa postura la secuencia (pasada la espera que el vídeo hace en ella): desde ahí se enseña el cambio */
+  Reproductor.prototype.trasMantener = function (h) {
+    var a = this.tramos[h.k].accion, tau = this.dondeMantiene(h), t0 = 0, i;
+    for (i = 0; i < a.sec.length; i++) { if (t0 >= tau - 1e-9 && a.sec[i][0] !== h.en) return t0; t0 += a.sec[i][1]; }
+    return t0;
+  };
+  /* pone a Jérôme, de golpe, en lo que hay que mantener */
+  Reproductor.prototype.ponerEn = function (h) {
+    var d = this.dir, a = this.tramos[h.k].accion, tau = this.dondeMantiene(h);
+    if (tau != null) { d.aPostura(a.desde || d.inicio, 0); d.cuadro(0.001, true); d.aSecuencia(a.sec, a.desde); d.tau = tau; d.w = 1; }
+    d.cuadro(0.016, true);
+  };
+  Reproductor.prototype.practicar = function (i) {
+    var h = this.manten[i = i || 0]; if (!h) return;
+    if (this.suena) this.pausar();
+    this.salirPract();
+    this.fin = false;
+    this.irA(h.k);                              /* en pausa: su plano, su texto entero, sus músculos */
+    this.vozPendiente = null;
+    this.pract = { i: i, de: i, fase: 'prep', t: 0, dura: PREPARA, cola: [], titulo: 'entPrepare' };
+    this.dir.vel = 0;
+    this.ponerEn(h);
+    this.chipCrono.hidden = false; this.cab.classList.add('con-crono');
+    this.pintaPract(true);
+    this.reproducir();
+    this.avisa(this.T('entCrono') + '. ' + this.T('entPrepare'));
+  };
+  /* al otro lado (o a la otra posición): lo que Jérôme tiene que hacer para llegar, en cola */
+  Reproductor.prototype.alOtroLado = function () {
+    var P = this.pract, d = this.dir, h = this.manten[P.i], h2 = this.manten[P.i + 1], cola = [], k, t, a, tau;
+    if (!h2) return this.acabaPract();
+    if (h2.k === h.k) cola.push({ k: h.k, de: this.trasMantener(h), a: this.dondeMantiene(h2) });
+    else {
+      for (k = h.k + 1; k < h2.k; k++) { t = this.tramos[k]; a = t.accion; if (t.tipo !== 'paso' || a === 'nota') continue; cola.push(a && a.sec ? { k: k, de: 0, a: Infinity } : { k: k, espera: 0.9 }); }
+      tau = this.dondeMantiene(h2); cola.push(tau == null ? { k: h2.k, espera: 0.9 } : { k: h2.k, de: 0, a: tau });
+    }
+    this.tramos[h.k].barra.firstChild.style.width = '100%';
+    P.i++; P.fase = 'cambio'; P.t = 0; P.cola = cola; P.titulo = h2.otra || 'entOtroLado';
+    this.trozo();
+    this.pintaPract(true);
+    this.vibra(60);
+    this.avisa(this.T(P.titulo));
+  };
+  /* arranca el primer trozo de la cola: en su tramo (entrando en él, si es otro) y desde su instante */
+  Reproductor.prototype.trozo = function () {
+    var P = this.pract, d = this.dir, c = P.cola[0], a;
+    if (!c) return;
+    if (c.k !== this.n) { P.dentro = true; this.entrar(c.k); P.dentro = false; this.vozPendiente = null; this.pintaPract(true); }
+    else if (c.de != null) {
+      a = this.tramos[c.k].accion;
+      if (d.modo !== 'sec') { d.aPostura(a.desde || d.inicio, 0); d.cuadro(0.001, true); d.aSecuencia(a.sec, a.desde); d.w = 1; }
+      d.tau = c.de;
+    }
+  };
+  Reproductor.prototype.acabaPract = function () {
+    var P = this.pract, h = this.manten[P.i];
+    P.fase = 'hecho'; P.cola = []; this.dir.vel = 0;
+    this.tramos[h.k].barra.firstChild.style.width = '100%';
+    this.pintaPract(true);
+    this.vibra([80, 60, 80]);
+    this.avisa(this.T('entHecho'));
+    /* se para sin cortar la voz, que está diciendo que ya está */
+    this.suena = false; cancelAnimationFrame(this.raf);
+    this.pintarEstado(); this.dir.foto(0); this.despierta(false);
+  };
+  Reproductor.prototype.salirPract = function () {
+    if (!this.pract) return;
+    this.pract = null; this.dir.vel = this.lento ? LENTO : 1;
+    this.chipCrono.hidden = true; this.chipCrono.classList.add('tgv-oculto'); this.chipCrono.classList.remove('ya'); this.cab.classList.remove('con-crono');
+    this.despierta(false);
+  };
+  Reproductor.prototype.avanzarPract = function (dt) {
+    var P = this.pract, d = this.dir, h = this.manten[P.i], cab = this.esc.cab, c, antes;
+    this.tt += dt;
+    if (P.fase === 'prep') {
+      P.t += dt;
+      if (P.t >= P.dura) { P.fase = 'mantiene'; P.t = 0; this.pintaPract(true); this.vibra(40); this.avisa(this.rango(h.s)); }
+    } else if (P.fase === 'mantiene') {
+      antes = P.t; P.t += dt;
+      if (antes < h.s[0] && P.t >= h.s[0] && h.s[0] < h.s[1]) { this.vibra(60); this.pasoL.textContent = this.T('entSeg', { n: h.s[0] }); }
+      if (P.t >= h.s[1]) { P.t = h.s[1]; this.pintaPract(false); if (P.i < this.manten.length - 1) this.alOtroLado(); else this.acabaPract(); return; }
+    } else if (P.fase === 'cambio') {
+      P.t += dt;
+      c = P.cola[0];
+      if (c && c.espera != null) { c.espera -= dt; if (c.espera <= 0) { P.cola.shift(); this.trozo(); } }
+      else if (c && (d.modo !== 'sec' || d.tau >= c.a - 1e-6)) { if (d.modo === 'sec' && c.a < d.secT - 1e-6) d.tau = c.a; P.cola.shift(); this.trozo(); }
+      if (!P.cola.length) { P.fase = 'prep'; P.t = 0; P.dura = ASIENTA; }
+    }
+    c = P.cola[0];
+    d.vel = P.fase === 'cambio' && c && c.espera == null ? 1 : 0;
+    this.pintaPract(false);
+    var emo = P.fase === 'mantiene' ? 'concentra' : 'atento';
+    if (!d.busto && cab.emo !== emo) cab.emocion(emo);
+    d.cuadro(dt, false);
+  };
+  /* «30 s», o «20–30 s» */
+  Reproductor.prototype.rango = function (s) { return this.T('entSeg', { n: s[0] === s[1] ? s[0] : s[0] + '\u2013' + s[1] }); };
+  /* lo que falta del cambio: lo que le queda a Jérôme por hacer y lo que se deja para asentarse */
+  Reproductor.prototype.faltaCambio = function () {
+    var P = this.pract, d = this.dir, yo = this, falta = ASIENTA;
+    P.cola.forEach(function (c, j) {
+      if (c.espera != null) { falta += Math.max(0, c.espera); return; }
+      var T = 0, a; yo.tramos[c.k].accion.sec.forEach(function (q) { T += q[1]; });
+      a = Math.min(c.a, T);
+      falta += Math.max(0, a - (j === 0 && yo.n === c.k && d.modo === 'sec' ? d.tau : c.de || 0));
+    });
+    return falta;
+  };
+  /* lo que se ve del cronómetro: la ficha de los segundos y la barra del paso, a cada cuadro (solo se toca el DOM cuando cambia lo
+     que dice); y, con «todo», la ficha de la izquierda, la tarjeta y el botón */
+  Reproductor.prototype.pintaPract = function (todo) {
+    var P = this.pract, T = this.T, h = this.manten[P.i], t = this.tramos[h.k], dice, ya = false, titulo, hay = 0, i;
+    if (P.fase === 'prep') dice = String(Math.max(1, Math.ceil(P.dura - P.t)));
+    else if (P.fase === 'cambio') dice = String(Math.max(1, Math.ceil(this.faltaCambio())));
+    else if (P.fase === 'mantiene') { dice = T('entSeg', { n: Math.floor(P.t + 1e-6) }); ya = P.t >= h.s[0]; }
+    else { dice = '\u2713'; ya = true; }
+    if (dice !== P.dice) { P.dice = dice; this.chipCrono.textContent = dice; }
+    if (ya !== P.ya) { P.ya = ya; this.chipCrono.classList.toggle('ya', ya); }
+    this.chipCrono.classList.remove('tgv-oculto');
+    if (P.fase === 'mantiene') t.barra.firstChild.style.width = (entre(P.t / h.s[1], 0, 1) * 100).toFixed(1) + '%';
+    else if (P.fase === 'prep') t.barra.firstChild.style.width = '0%';
+    if (!todo) return;
+    for (i = 0; i < this.manten.length; i++) if (i >= P.de) hay++;
+    this.chipPaso.textContent = T('entCrono') + (hay > 1 ? ' \u00b7 ' + (P.i - P.de + 1) + '/' + hay : '');
+    this.chipRep.classList.add('tgv-oculto'); this.repVisible = false;
+    titulo = P.fase === 'mantiene' ? this.rango(h.s) : P.fase === 'hecho' ? T('entHecho') : T(P.titulo);
+    t = this.tramos[this.n];
+    this.pasoN.textContent = ''; this.pasoN.innerHTML = ICO.crono;
+    this.pasoT.textContent = ''; this.palabras = []; this.palN = 0;
+    this.pasoT.appendChild(el('b', '', titulo));
+    if (t.tipo === 'paso') enPalabras(this.pasoT, t.texto, this.idioma, true);
+    this.rotuloPract();
+  };
+  /* el botón de la tarjeta: lo que hace ahora, y si sale */
+  Reproductor.prototype.rotuloPract = function () {
+    var P = this.pract, T = this.T, b = this.bPract, n = this.n, t = this.tramos[n], M = this.manten, h, sale;
+    if (!b) return;
+    sale = !!M.length && (!!P || (t && (t.tipo === 'cierre' || M.some(function (q) { return q.k === n; }))));
+    b.hidden = !sale;
+    if (!sale) return;
+    if (!P) { h = M[this.mantenDe(n)]; b.className = 'tgv-practica'; b.innerHTML = ICO.crono; b.appendChild(el('span', '', T('entCrono') + ' \u00b7 ' + this.rango(h.s))); }
+    else if (P.fase === 'hecho') { b.className = 'tgv-practica'; b.innerHTML = ICO.crono; b.appendChild(el('span', '', T('entRepetir'))); }
+    else { b.className = 'tgv-practica otro'; b.textContent = ''; b.appendChild(el('span', '', P.i < M.length - 1 ? T(M[P.i + 1].otra || 'entOtroLado') : T('entTerminar'))); }
+  };
+  /* que la pantalla no se apague mientras se cuenta (el vídeo de siempre no lo necesita: sus pasos se tocan cada poco) */
+  Reproductor.prototype.despierta = function (si) {
+    var yo = this;
+    try {
+      if (si) {
+        if ((!this.cerrojo || this.cerrojo.released) && !this.pideCerrojo && navigator.wakeLock && navigator.wakeLock.request) {
+          this.pideCerrojo = true;
+          navigator.wakeLock.request('screen').then(function (l) { yo.pideCerrojo = false; if (yo.pract && yo.suena) yo.cerrojo = l; else l.release(); }).catch(function () { yo.pideCerrojo = false; });
+        }
+      } else if (this.cerrojo) { this.cerrojo.release(); this.cerrojo = null; }
+    } catch (e) {}
+  };
+  Reproductor.prototype.vibra = function (p) { try { if (navigator.vibrate) navigator.vibrate(p); } catch (e) {} };
+  /* lo dice el lector de pantalla y, con la voz puesta, Jérôme */
+  Reproductor.prototype.avisa = function (texto) { this.pasoL.textContent = texto; this.decir(texto); this.vozPendiente = null; };
   /* un número fijo por ejercicio, para elegir su frase de cierre */
   Reproductor.prototype.hash = function () { var s = this.datos.id || '', h = 0; for (var i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) >>> 0; return h; };
   /* ── la voz: la del móvil (las voces instaladas), elegida con vocesDe ── */
@@ -7707,7 +8057,9 @@
       this.hablando = true; this.vozArranco = false; this.esc.cab.hablar(60);
       var fin = function () { if (yo.uVoz === u) { yo.hablando = false; yo.esc.cab.hablar(0); } };
       u.onstart = function () { if (yo.uVoz === u) yo.vozArranco = true; };
-      u.onend = fin; u.onerror = fin; this.uVoz = u;
+      /* (nota 173) la frase que ya se ha dicho entera no se repite al seguir tras una pausa («evitar la doble lectura», auditoría V13):
+         al acabar de decirla deja de estar pendiente. La que la pausa corta sí se vuelve a decir (callar la suelta antes de cortarla) */
+      u.onend = function () { if (yo.uVoz === u && yo.vozPendiente === texto) yo.vozPendiente = null; fin(); }; u.onerror = fin; this.uVoz = u;
       window.speechSynthesis.speak(u);
     } catch (e) { this.hablando = false; }
   };
@@ -7718,7 +8070,7 @@
   };
   Reproductor.prototype.tema = function (t) { this.raiz.setAttribute('data-tema', t === 'noche' ? 'noche' : 'dia'); this.esc.ambiente(this.esc.nombreAmb, t); if (!this.suena) this.dir.foto(0); };
   Reproductor.prototype.quitar = function () {
-    this.pausar(); this.callar(); cancelAnimationFrame(this.rafCam);
+    this.pausar(); this.callar(); cancelAnimationFrame(this.rafCam); this.despierta(false);
     window.removeEventListener('resize', this._medir);
     document.removeEventListener('visibilitychange', this._tapa);
     try { if (this._voces) window.speechSynthesis.removeEventListener('voiceschanged', this._voces); } catch (e) {}
@@ -8003,8 +8355,8 @@
      como las mallas del 3D) y un motor nunca se junta con un trozo que no se auditó con él.
      Un trozo es una función: recibe del motor lo que usa (NUCLEO: nombres de este fichero), define sus COREO y devuelve
      las huellas de sus pasos. TROZOS y NUCLEO los escribe tools/entrenador/construir.py. */
-  var TROZOS = {"pecho": ["pecho.094f5642", ["press-banca-mancuernas", "press-inclinado-mancuernas", "press-inclinado-mancuernas-agarre-neutro", "press-declinado-mancuernas", "press-mancuerna-un-brazo", "press-mancuernas-juntas", "press-suelo-mancuernas", "press-suelo-botellas", "press-inclinado-barra", "press-declinado-barra", "aperturas-mancuernas", "aperturas-inclinadas-mancuernas", "aperturas-declinadas-mancuernas", "aperturas-banco-parque-botellas", "press-banca-banco-parque-botellas", "apertura-mancuerna-un-brazo", "pullover-mancuerna", "pullover-barra-brazos-flexionados", "cruce-poleas", "cruce-poleas-bajo-alto", "cruce-poleas-alto-bajo", "press-pecho-polea-un-brazo", "aperturas-polea-banco-plano", "aperturas-polea-banco-inclinado", "aperturas-polea-sentado", "flexion-pared", "flexion-inclinada", "flexion-declinada", "flexion-rodillas", "flexion-abierta", "flexion-manos-escalonadas", "flexion-arquero", "flexion-explosiva", "flexion-deficit", "fondos-paralelas", "estiramiento-pecho-sentado", "estiramiento-pecho-marco-puerta", "estiramiento-pecho-pared", "flexion-despegue-manos", "flexion-una-pierna", "flexion-en-t-ocho-tiempos", "flexion-mochila"]], "dorsal": ["dorsal.b1fd6ceb", ["dominadas-agarre-ancho", "dominadas-agarre-neutro", "dominadas-agarre-estrecho", "dominadas-negativas", "dominada-isometrica", "dominadas-parciales", "dominadas-arquero", "dominadas-maquina-de-escribir", "dominadas-comando", "front-lever", "front-lever-agrupado", "dominada-front-lever", "ice-cream-maker", "jalon-al-pecho", "jalon-agarre-estrecho", "jalon-supino", "jalon-agarre-neutro", "jalon-unilateral-cruzado", "jalon-unilateral-rodilla", "jalon-brazos-rectos", "jalon-brazos-rectos-cuerda", "remo-inclinado-mancuernas", "remo-inclinado-barra", "remo-inclinado-barra-supino", "remo-inclinado-garrafas", "remo-inclinado-supino-botellas", "remo-inclinado-una-pierna-botellas", "remo-botella-apoyo-pared", "remo-una-mano-de-pie-apoyado-mesa", "remo-una-mano-garrafa-banco-parque-de-pie", "remo-botella-rodilla-en-silla", "remo-pendlay", "remo-barra-t", "remo-barra-t-agarre-ancho", "remo-helms", "remo-renegado", "remo-meadows", "remo-polea-de-pie-una-mano", "remo-polea-alta-una-mano", "remo-polea-baja-una-mano", "estiramiento-dorsal-rodillas-banco", "estiramiento-dorsal-codos-banco", "remo-inclinado-bolsas", "remo-inclinado-mochila", "remo-una-mano-bolsa-mesa", "remo-una-mano-mochila-banco-parque"]], "espalda-alta": ["espalda-alta.a62ed564", ["encogimientos-barra", "encogimientos-polea", "encogimientos-entre-poleas", "encogimiento-silverback", "encogimientos-sin-peso", "remo-sentado-polea", "remo-sentado-polea-agarre-ancho", "remo-sentado-polea-supino", "remo-alto-polea-sentado", "remo-alto-inclinado-mancuernas", "remo-landmine-perpendicular", "remo-pecho-apoyado-mancuernas", "elevacion-plano-escapular", "protraccion-escapular-tumbado", "empaquetado-escapular", "elevacion-trap-3", "angeles-en-pared", "flexion-escapular-pared", "flexion-escapular-cuadrupedia", "dominadas-escapulares", "elevacion-prona-y", "elevacion-prona-t", "elevacion-prona-i", "elevacion-prona-w", "angel-de-nieve-inverso", "superman-mariposa", "estiramiento-trapecio-superior", "estiramiento-elevador-escapula", "estiramiento-nuca", "circulos-hombros", "elevacion-prona-l", "nadador", "elevacion-brazo-pierna-prono", "remo-prono", "remo-prono-de-pie", "retraccion-escapular-codos-altos", "t-isometrica-inclinado", "retraccion-cervical", "retraccion-cervical-cuatro-patas", "elevacion-plano-escapular-botellas", "encogimientos-botellas", "encogimientos-sentado-silla-botellas", "remo-menton-pie-botellas", "remo-menton-sentado-silla-latas", "estiramiento-cuello-botella", "encogimientos-bolsas"]], "hombros": ["hombros.ac2d5ea4", ["press-hombros-barra-sentado", "press-hombros-mancuernas", "press-hombro-mancuerna-un-brazo", "press-arnold", "press-hombros-inclinado-mancuernas", "press-hombros-rotacion", "push-press", "elevaciones-laterales-sentado", "elevacion-frontal-barra", "elevacion-lateral-polea", "apertura-inversa-polea-un-brazo", "rotacion-externa-polea", "pajaro-polea-inclinado", "elevacion-frontal-polea", "pajaros-mancuernas", "pajaros-tumbado-banco", "pajaro-tumbado-un-brazo", "remo-deltoides-posterior-mancuernas", "remo-deltoides-posterior-barra", "aperturas-inversas-polea", "pajaros-polea-sentado", "rotacion-externa-mancuerna-tumbado", "rotacion-interna-polea", "empuje-isometrico-hombro-pared", "flexion-pica", "flexion-pica-pies-elevados", "flexion-pseudoplancha", "flexion-hindu", "pino-libre", "flexion-pino-pared", "pino-pared", "circulos-brazos", "estiramiento-hombro-cruzado", "estiramiento-durmiente", "apoyo-escapular-mano-adelantada", "apoyo-escapular-plancha-hombro-abajo", "deslizamiento-antebrazos-pared", "extension-isometrica-hombro-pared", "pajaros-de-pie-botellas", "pajaros-sentado-banco-parque-botellas", "elevacion-frontal-botellas", "elevacion-frontal-sentado-botellas", "elevacion-lateral-codos-doblados-botellas", "elevaciones-laterales-botellas", "elevacion-lateral-sentado-silla-botellas", "elevaciones-laterales-sentado-banco-parque", "press-hombros-botellas", "press-hombros-sentado-banco-parque-botellas", "press-hombros-rotacion-botellas", "press-hombro-una-mano-botella", "press-dos-manos-bolsa-garrafa", "ochos-brazo-tumbado", "rotacion-externa-botella-toalla", "elevacion-frontal-alterna-bolsas", "elevacion-frontal-mochila", "elevacion-lateral-una-mano-bolsa", "press-hombros-mochila", "press-hombros-sentado-banco-parque-mochila"]], "biceps": ["biceps.35bb4026", ["curl-barra-z", "curl-barra-z-agarre-estrecho", "curl-barra-agarre-ancho", "curl-barra-agarre-estrecho", "curl-invertido-barra", "curl-barra-una-mano", "curl-alterno-mancuernas", "curl-martillo-alterno", "curl-martillo-cruzado", "curl-arrastre", "curl-zottman", "curl-invertido-mancuernas", "curl-kettlebell", "curl-kettlebell-una-mano", "curl-mancuernas-sentado", "curl-inclinado-mancuernas", "curl-tumbado-banco", "curl-arana-mancuernas", "curl-banco-inclinado-de-pie", "curl-concentrado", "curl-concentrado-barra", "curl-predicador-barra", "curl-predicador-mancuerna", "curl-predicador-martillo", "curl-zottman-predicador", "curl-predicador-polea", "curl-arana-barra", "curl-polea-baja", "curl-martillo-polea-cuerda", "curl-polea-una-mano", "curl-polea-alta", "curl-tumbado-polea", "remo-invertido-supino", "curl-biceps-peso-corporal", "muscle-up", "estiramiento-biceps-pared", "curl-biceps-botellas", "curl-alterno-garrafas", "curl-martillo-alterno-botellas", "curl-martillo-botellas", "curl-arrastre-botellas", "curl-invertido-botellas", "curl-martillo-cruzado-botellas", "curl-zottman-botellas", "curl-press-latas", "curl-garrafa-dos-manos", "curl-biceps-sentado-silla-botellas", "curl-sentado-botellas-banco-parque", "curl-concentrado-botella-silla", "curl-concentrado-garrafa-banco-parque", "curl-biceps-mochila"]], "triceps": ["triceps.4649ae64", ["press-frances-barra-z", "press-frances-barra", "press-frances-mancuernas", "extension-triceps-tumbado-una-mancuerna", "extension-triceps-tumbado-un-brazo", "press-frances-inclinado-mancuernas", "press-frances-declinado-barra-z", "press-frances-declinado-mancuernas", "press-frances-suelo", "extension-triceps-sobre-cabeza-mancuerna", "extension-triceps-sentado-mancuerna", "extension-triceps-un-brazo-mancuerna", "extension-triceps-sobre-cabeza-barra", "patada-triceps-mancuerna", "patada-triceps-dos-mancuernas", "patada-triceps-polea", "patada-triceps-banco-inclinado", "extension-triceps-polea-barra", "extension-triceps-polea-barra-v", "extension-triceps-polea-agarre-inverso", "extension-triceps-polea-un-brazo", "extension-triceps-polea-sobre-cabeza", "extension-triceps-polea-baja-un-brazo", "extension-triceps-polea-tumbado", "press-banca-agarre-cerrado", "press-banca-agarre-inverso", "press-jm", "press-mancuernas-codos-pegados", "press-tate", "fondos-entre-bancos", "fondos-banco-con-rotacion", "fondos-suelo", "fondos-paralelas-triceps", "soporte-paralelas", "flexion-codos-pegados", "flexion-triceps-rodillas-postura-nino", "extension-triceps-dos-manos-botella", "extension-triceps-sentado-banco-parque-botella", "patada-triceps-sentado-silla-botellas", "patada-triceps-dos-botellas", "talon-gluteo-extension-brazos-botellas", "extension-triceps-botella-una-mano", "patada-triceps-botella", "estiramiento-triceps"]], "antebrazo-pantorrilla": ["antebrazo-pantorrilla.2ff94d0f", ["curl-muneca-barra", "curl-muneca-inverso-barra", "curl-muneca-mancuernas", "curl-muneca-inverso-mancuernas", "desviacion-radial-cubital-peso", "curl-muneca-polea", "flexoextension-muneca-de-pie", "pronacion-supinacion-mancuerna", "paseo-granjero", "paseo-granjero-toalla", "paseo-mancuerna-por-extremo", "dominada-con-toallas", "flexiones-yemas-dedos", "estiramiento-flexores-muneca", "estiramiento-extensores-muneca", "estiramiento-oracion", "elevacion-talon-una-pierna", "elevacion-talones-bajada-una-pierna", "elevacion-talon-una-pierna-escalon", "elevacion-talones-escalon-mancuerna", "elevacion-talones-barra", "elevacion-talones-sentado-barra", "elevacion-talones-sentado-mancuernas", "elevacion-talon-sentado-una-pierna", "elevacion-talones-sentado", "elevacion-tibial-de-pie", "toques-puntas-sentado", "saltos-pogo-altos", "saltos-pogo-laterales", "saltos-laterales-una-pierna", "estiramiento-soleo-pared", "estiramiento-soleo-escalon", "estiramiento-pantorrilla-toalla", "estiramiento-tibial-rodillas", "estiramiento-tobillo-sentado", "abrir-cerrar-manos", "tiron-dedos-enganchados", "equilibrio-puntillas-talones", "saltador-alto-sin-salto", "medio-salto-tijera", "salto-con-giro-alterno", "saltos-cruzando-pies", "saltos-pata-coja-en-el-sitio", "salto-cuarto-de-giro-alterno", "rodilla-al-pecho-saltando-de-lado", "flexoextension-muneca-botellas", "curl-muneca-botellas-banco-parque", "curl-muneca-inverso-botellas-banco-parque", "pronacion-supinacion-botellas-banco-parque", "curl-muneca-botella-mesa", "curl-muneca-inverso-lata-mesa", "desviacion-radial-cubital-botella-mesa", "pronacion-supinacion-botella-mesa", "paseo-granjero-garrafas", "elevacion-talones-botellas", "elevacion-talones-sentado-botellas-silla", "elevacion-talon-una-pierna-escalon-garrafa", "paseo-maleta-garrafa", "caminar-haciendo-ochos", "elevacion-talones-mochila", "elevacion-talones-sentado-mochila-silla", "paseo-granjero-bolsas", "paseo-maleta-bolsa", "cubo-arroz-hundir-y-agarrar", "cubo-arroz-muneca-giros-dedos"]], "cuadriceps": ["cuadriceps.95d1ccd4", ["sentadilla-mancuernas", "sentadilla-prisionero", "sentadilla-sumo-mancuerna", "sentadilla-frontal-mancuernas", "sentadilla-sumo-barra", "sentadilla-al-banco-barra", "sentadilla-frontal-barra", "sentadilla-por-encima-cabeza", "sentadilla-hack-barra", "media-sentadilla-apoyo", "sentadilla-deslizando-pared", "sentadilla-hindu", "sentarse-levantarse", "sentarse-levantarse-pie-adelantado", "extension-rodilla-sentado", "bajada-escalon", "subida-banco-mancuernas", "subida-banco-barra", "sentadilla-una-pierna", "sentadilla-camaron", "sentadilla-pistol", "curl-nordico-inverso", "estiramiento-flexor-cadera-rodillas", "elevacion-pierna-recta", "cuadriceps-isometrico-toalla", "estiramiento-cuadriceps-tumbado", "estiramiento-cuadriceps-de-pie", "salto-rodillas-pecho", "salto-horizontal", "salto-cajon", "impulso-alterno-escalon", "sentadilla-botellas", "sentadilla-latas-hombros", "sentadilla-silla-botellas", "sentadilla-goblet-garrafa", "sentadilla-botellas-elevacion-brazos", "sentadilla-press-botellas", "sentadilla-curl-alterno-botellas", "subida-banco-parque-garrafas", "sentadilla-mochila-espalda", "sentadilla-banco-parque-mochila", "media-sentadilla-mochila-silla", "sentadilla-mochila-pecho", "subida-banco-parque-mochila", "subida-escalon-mochila"]], "gluteos": ["gluteos.73b25e8d", ["abduccion-tumbado-lado", "aduccion-tumbado-lado", "recogida-pierna-tumbado-de-lado", "almeja", "almeja-plancha-lateral", "copenhague-rodilla", "copenhague", "patada-gluteo-cuadrupedia", "patada-lateral-cuadrupedia", "estiramiento-rana", "rana-boca-abajo", "elevacion-lateral-pierna-pie", "extension-cadera-de-pie", "empuje-isometrico-pared", "puente-gluteos-extension-pierna", "puente-gluteos-una-pierna", "hip-thrust-barra", "hip-thrust-mancuernas", "hip-thrust-una-pierna", "patada-gluteo-polea", "aduccion-cadera-polea", "pull-through-polea", "peso-muerto-sumo-kettlebell", "swing-kettlebell", "zancada-estatica", "zancada-frontal", "zancada-mancuernas", "zancada-barra", "zancada-atras-mancuernas", "zancada-atras-barra", "zancada-caminando", "zancada-caminando-brazo-arriba", "zancada-caminando-giro", "zancada-caminando-mancuernas", "zancada-cruzada", "zancada-lateral", "zancadas-laterales-encadenadas", "zancada-lateral-mancuernas", "zancada-atras-salto", "zancada-salto", "salto-lateral-un-pie", "sentadilla-bulgara-barra", "sentadilla-bulgara-mancuerna", "subida-lateral-escalon", "peso-muerto-sumo", "estiramiento-gluteo-tumbado", "estiramiento-mariposa", "zancada-botellas", "zancada-atras-botellas", "zancada-curl-botellas", "zancada-giro-botella", "zancada-lateral-botellas", "zancada-atras-toalla-elevacion-frontal", "arrastre-lateral-toalla-elevacion-lateral", "hip-thrust-garrafa-banco-parque", "pasar-pie-sobre-botellas", "sentadilla-bulgara-garrafa-banco-parque", "zancada-mochila", "zancada-atras-mochila", "zancada-caminando-mochila", "zancada-lateral-mochila", "sentadilla-bulgara-mochila-banco-parque", "hip-thrust-mochila-banco-parque"]], "isquiotibiales": ["isquiotibiales.3dbeafac", ["peso-muerto-rumano-polea", "buenos-dias-barra", "buenos-dias-piernas-abiertas", "peso-muerto-piernas-rigidas", "peso-muerto-rumano-escalonado", "peso-muerto-una-pierna", "peso-muerto-una-pierna-kettlebell", "peso-muerto-una-pierna-mancuerna", "peso-muerto-una-pierna-polea", "peso-muerto-una-pierna-salto", "curl-femoral-de-pie-sin-peso", "curl-femoral-de-pie-polea", "curl-isquios-toalla", "curl-nordico", "patadas-alternas-banco", "hiperextension-inversa-banco", "balanceo-pierna", "estiramiento-isquios-escalon", "estiramiento-isquios-sentado", "estiramiento-isquios-silla", "estiramiento-isquios-tumbado", "isometrico-isquios-sentado", "peso-muerto-rumano-garrafas", "peso-muerto-una-pierna-garrafa", "peso-muerto-una-pierna-remo-botellas", "buenos-dias-mochila", "peso-muerto-rumano-mochila", "peso-muerto-bolsa"]], "abdomen": ["abdomen.e26c2eed", ["plancha-alta", "plancha-toque-hombro", "plancha-arriba-abajo", "plancha-alta-rotacion", "gateo-oso", "perro-pajaro", "gato-vaca", "postura-del-nino", "plancha-lateral", "plancha-lateral-dinamica", "plancha-lateral-rodillas", "superman", "estiramiento-cobra", "toques-talon-laterales", "toques-talon-tumbado", "abdominal-completo", "crunch-bicicleta", "crunch-inverso", "patadas-alternas", "rodillas-al-pecho", "rotacion-rodillas-tumbado", "retraccion-abdominal", "posicion-hueca", "elevacion-piernas-banco", "giro-ruso", "l-sit", "l-sit-pies-apoyados", "l-sit-encogido", "elevacion-piernas-colgado", "pies-a-la-barra", "limpiaparabrisas-colgado", "crunch-declinado", "hiperextension-lumbar", "crunch-lateral-de-pie", "flexion-lateral-mancuerna", "paseo-maleta", "press-pallof-polea", "lenador-polea", "crunch-polea", "rotacion-landmine", "acercar-alejar-botella-de-pie"]], "banda": ["banda.3e2eed63", ["sentadilla-con-banda", "elevacion-talones-banda", "curl-banda", "curl-banda-alterno", "curl-banda-cruzado", "curl-banda-una-mano", "elevacion-lateral-banda", "aperturas-banda-bajo-alto", "curl-femoral-de-pie-banda", "aperturas-banda", "press-pecho-banda", "face-pull-banda", "remo-banda-anclada", "pajaros-banda", "rotacion-externa-banda", "retraccion-escapular-banda", "peso-muerto-una-pierna-banda", "extension-rodilla-pie-banda", "lenador-inverso-banda", "press-pallof-banda-rodillas", "apertura-inversa-rodillas", "abduccion-sentado-banda", "puente-gluteos-banda", "almeja-banda", "patada-gluteo-banda", "paso-lateral-banda", "paso-monstruo-banda", "remo-sentado-banda", "flexion-dorsal-banda", "flexion-plantar-banda", "dominadas-asistidas-banda", "separacion-banda", "rotacion-externa-hombro-bufanda", "extension-triceps-banda", "extension-muneca-banda", "flexion-muneca-banda", "desviacion-radial-cubital-banda", "pronacion-supinacion-banda"]], "maquinas": ["maquinas.211c66a2", ["extension-cuadriceps-maquina", "curl-femoral-sentado", "abduccion-cadera-maquina", "aduccion-cadera-maquina", "prensa-piernas", "prensa-piernas-pies-juntos", "prensa-piernas-una-pierna", "elevacion-talones-prensa", "sentadilla-hack-maquina", "elevacion-talones-hack", "sentadilla-cinturon", "curl-femoral-tumbado", "curl-femoral-tumbado-una-pierna", "curl-femoral-de-pie-maquina", "elevacion-gluteo-isquio", "elevacion-talones-maquina-de-pie", "elevacion-talones-sentado-maquina", "crunch-maquina", "elevacion-piernas-silla-romana", "hip-thrust-maquina", "press-pecho-maquina", "press-inclinado-maquina", "press-declinado-maquina", "press-hombros-maquina", "fondos-maquina", "remo-maquina-sentado", "remo-maquina-una-mano", "remo-alto-maquina", "remo-alto-maquina-una-mano", "contractor-pecho", "contractor-inverso", "elevaciones-laterales-maquina", "curl-maquina", "dominadas-asistidas-maquina", "dominadas-supinas-asistidas-maquina", "sentadilla-multipower", "press-banca-multipower", "press-inclinado-multipower", "press-cerrado-multipower", "press-hombros-multipower", "remo-deltoides-posterior-multipower"]], "accesorios": ["accesorios.8fc49f3c", ["sentadilla-con-disco", "elevacion-frontal-disco", "curl-invertido-disco", "pinza-discos", "sentadilla-sissy-disco", "lanzamiento-balon-pared", "lanzamiento-balon-medicinal-suelo", "rotacion-tronco-balon-sentado", "puente-gluteos-fitball", "curl-femoral-fitball", "curl-femoral-fitball-una-pierna", "crunch-fitball", "extension-lumbar-fitball", "encogimiento-rodillas-fitball", "pica-fitball", "flexion-manos-fitball", "flexion-pies-fitball", "curl-fitball", "flexion-balon-medicinal", "flexion-lastrada", "dominadas-lastradas", "rueda-abdominal", "rollout-barra-rodillas", "rollout-barra-de-pie", "fondos-anillas", "soporte-anillas", "remo-suspension", "remo-alto-suspension", "curl-suspension", "curl-suspension-agarre-prono", "curl-martillo-suspension", "curl-suspension-una-mano", "sentadilla-asistida-cinta", "press-pecho-cinta-suspension", "extension-triceps-cinta-suspension", "fondos-cinta-suspension", "flexion-cinta-suspension"]], "estiramientos": ["estiramientos.32241c9c", ["estiramiento-pecho-manos-entrelazadas-espalda", "estiramiento-brazos-arriba-manos-entrelazadas", "estiramiento-lateral-brazos-arriba", "apertura-codos-manos-nuca", "estiramiento-espalda-alta-manos-delante", "giro-cabeza-estiramiento", "separar-juntar-omoplatos-brazos-al-frente", "tijeras-brazos-omoplatos", "circulos-codos-manos-hombros", "letras-t-l-brazos", "letras-y-w-candelabro", "marcha-dedos-movilidad-hombros", "circulos-munecas-dedos-entrelazados", "estiramiento-oracion-invertida", "rotaciones-muneca", "perro-boca-abajo", "perro-boca-abajo-desde-plancha", "estiramiento-antebrazos-rodillas-manos-suelo", "enhebrar-la-aguja", "rotacion-cuadrupedia-mano-nuca", "postura-nino-lateral", "subir-manos-por-la-pared", "estiramiento-espalda-manos-pared", "estiramiento-hombros-pared-brazos-en-cruz", "estiramiento-durmiente-de-pie-pared", "barrido-circular-brazo-pared", "libro-abierto-tumbado", "rotacion-hombros-tumbado", "abrazo-espalda-alta", "zancada-corredor-rotacion"]], "estiramientos-piernas": ["estiramientos-piernas.9579595d", ["estiramiento-puntillas-brazos-arriba", "extension-tronco-de-pie", "inclinacion-lateral-de-pie", "inclinacion-lateral-brazo-arriba", "desplazamiento-lateral-tronco", "rotacion-tronco-de-pie", "circulos-cadera-de-pie", "flexion-y-alcance", "molino-de-pie", "rotacion-de-pie-brazos-largos", "rotacion-de-pie-brazos-cruzados", "estiramiento-isquios-de-pie-talon", "estiramiento-isquios-desde-cuclillas", "patada-frontal-toque-alterno", "estiramiento-flexor-cadera-de-pie", "estiramiento-cadera-zancada-giro", "estiramiento-ingle-zancada-lateral", "zancada-lateral-rotacion", "estiramiento-banda-iliotibial-de-pie", "estiramiento-aductores-escalon", "estiramiento-gemelo-escalon", "movilidad-tobillo-semi-rodillas", "estiramiento-cadera-rodillas-giro", "estiramiento-flexor-cadera-tumbado", "estiramiento-cadera-rodilla-al-lado", "mariposa-tumbado", "bascula-pelvica-tumbado", "torsion-figura-cuatro-tumbado", "torsion-tumbado-una-rodilla", "estiramiento-gluteo-sentado-pierna-cruzada", "rotacion-cadera-90-90", "postura-de-la-paloma", "extension-y-flexion-en-plancha", "perro-boca-abajo-pierna-elevada", "estiramiento-isquios-talon-pared", "caminar-abrazando-rodilla", "caminar-tobillo-rodilla-al-pecho", "caminar-estirando-cuadriceps", "abrir-la-puerta-caminando", "cerrar-la-puerta-caminando", "patada-pierna-recta-caminando", "marcha-equilibrio-pausa", "marcha-con-alcance-al-pie"]], "piernas-sin-material": ["piernas-sin-material.643e4311", ["carrera-continua-buena-tecnica", "sprint-largo", "carrera-cuesta-abajo", "carrera-cuesta-arriba", "aceleraciones-en-cuesta", "rodillas-altas-trote", "caminar-cuesta-arriba-paso-potente", "skipping-rodilla-hacia-fuera", "progresivos", "trote-y-arrancada", "fartlek", "sprint-corto", "carrera-lanzada", "carrera-por-sendero", "marcha-en-el-sitio", "skipping-b", "marcha-b", "salida-por-caida", "aceleraciones-cortas", "carrera-de-espaldas", "sprint-ida-vuelta-toque-suelo", "carrera-agachado", "sentadilla-alcance-sobre-puntas", "sentadilla-y-flexion-de-tronco", "sentadilla-en-y", "toques-talon-al-frente", "curl-femoral-con-curl-brazos", "guerrero-uno", "saltador-alto", "saltos-diagonales-adelante-atras", "subida-banco-elevacion-rodilla", "impulso-una-pierna-escalon", "subir-bajar-escaleras", "sprint-escaleras", "subir-escaleras-de-dos-en-dos", "salto-desde-primer-escalon", "caminar-sobre-obstaculos", "cangrejo-arena", "cangrejo-bajando-escaleras", "patinador-adelante-arena", "skipping-potencia", "caminar-de-puntillas", "caminar-sobre-talones", "marcha-talon-punta", "saltitos-alternos-avanzando", "saltos-pogo-avanzando", "skipping-brazos-cruzados", "skipping-hacia-atras", "carrera-brazos-al-frente", "carrera-manos-a-la-espalda"]], "gluteos-sin-material": ["gluteos-sin-material.000b91bb", ["mesa-invertida", "plancha-invertida-antebrazos", "plancha-invertida-elevacion-pierna", "equilibrio-una-pierna-apoyo", "equilibrio-una-pierna-brazos-cruzados", "la-ciguena-equilibrio", "paso-atras-elevacion-frontal", "paso-lateral-elevacion-brazos", "pendulo-pierna-lateral", "equilibrio-estrella", "alcances-una-pierna-reloj", "recoger-objeto-una-pierna", "caminar-de-lado", "desplazamiento-lateral", "paso-cruzado-lateral", "carioca", "carioca-elevacion-rodilla", "rodillas-altas-laterales", "skipping-lateral-cruzado", "desplazamiento-lateral-con-giro", "giro-y-zancada", "apoyo-una-pierna-ojos-cerrados", "equilibrio-pies-juntos-ojos-cerrados", "posicion-tandem"]], "abdomen-sin-material": ["abdomen-sin-material.bb7709b7", ["plancha-subida-cadera-rapida", "plancha-subida-cadera-una-pierna", "plancha-subida-cadera-pierna-abierta", "escalador", "plancha-rodilla-codo-contrario", "gusano", "gateo-spiderman-arena", "plancha-arcoiris", "plancha-cadera-arriba-v-invertida", "plancha-rodillas-presion", "plancha-rodillas-brazo-pierna", "plancha-lateral-mano-brazo-arriba", "plancha-lateral-pared", "giro-piernas-flexionadas-tumbado", "v-up-rodillas-flexionadas", "v-up", "remero-tumbado", "crunch-isometrico-pies-pared", "prensa-abdominal-una-pierna", "prensa-abdominal-rodilla-hacia-fuera", "prensa-abdominal-cruzada", "prensa-abdominal-dos-piernas", "recogida-piernas-con-giro", "recogida-piernas-giro-pies-apoyados", "elevacion-rodilla-de-pie", "lenador-sin-peso", "encogimiento-rodillas-borde-banco"]]};          /* { nombre: [el fichero, sin «.js», [sus ejercicios]] }, en el orden de los fuentes */
-  var NUCLEO = { ABRE: ABRE, ALTO: ALTO, ALTO_BARRA: ALTO_BARRA, ALTO_CANTO: ALTO_CANTO, ALTO_MUN: ALTO_MUN, ANCHO: ANCHO, BANCO_DETRAS: BANCO_DETRAS, BRAZO: BRAZO, C: C, CINTA: CINTA, COLGADO: COLGADO, COREO: COREO, CRUZ_SUELTA: CRUZ_SUELTA, CURVA: CURVA, D: D, DE_PIE: DE_PIE, Director: Director, EN_BARRA: EN_BARRA, EN_BARRA_SUP: EN_BARRA_SUP, EN_SUELO: EN_SUELO, GESTOS: GESTOS, HOMBRO: HOMBRO, KM: KM, LADOS: LADOS, MATERIAL: MATERIAL, MOCHILA: MOCHILA, M_COL: M_COL, PIE: PIE, PIES_PUNTA: PIES_PUNTA, PL: PL, PLANA_PARED: PLANA_PARED, PRONO: PRONO, PUNO: PUNO, RAD: RAD, SECC: SECC, SUELTA: SUELTA, SUPINO: SUPINO, SUPINO_SUELO: SUPINO_SUELO, TOALLA: TOALLA, TOB_PUNTA: TOB_PUNTA, V: V, Z_BIS: Z_BIS, aDosBrazos: aDosBrazos, aLocal: aLocal, aLosLados: aLosLados, aUnBrazo: aUnBrazo, abre: abre, activo: activo, agarreDe: agarreDe, anteTronco: anteTronco, aplicar: aplicar, apoyada: apoyada, arco: arco, arcoRodillas: arcoRodillas, aro: aro, bajaSube: bajaSube, bajoZapa: bajoZapa, bancoDe: bancoDe, bancoParque: bancoParque, barraD: barraD, baseDe: baseDe, baseEjes: baseEjes, brazoCurl: brazoCurl, busca: busca, cabezaAPlano: cabezaAPlano, clavar: clavar, clavo: clavo, clavosB: clavosB, colgando: colgando, conAgarre: conAgarre, conPuno: conPuno, cruz: cruz, cruzadosEnPecho: cruzadosEnPecho, cruzandoEnPecho: cruzandoEnPecho, cuelga: cuelga, cuelloEnLinea: cuelloEnLinea, curva: curva, deLado: deLado, deTalon: deTalon, deVuelta: deVuelta, dosLados: dosLados, el: el, enPunta: enPunta, enSuMuslo: enSuMuslo, enSusMuslos: enSusMuslos, entre: entre, estirado: estirado, flexion: flexion, flexionG: flexionG, girar: girar, giroX: giroX, giroY: giroY, huecoPelota: huecoPelota, idaYVuelta: idaYVuelta, inclinado: inclinado, largo: largo, lejos: lejos, linea: linea, manoAPlano: manoAPlano, manoEnMuslo: manoEnMuslo, manoHacia: manoHacia, marcoMochila: marcoMochila, mas: mas, mediaVuelta: mediaVuelta, menos: menos, mezcla: mezcla, miembroAPlano: miembroAPlano, miraBarra: miraBarra, movida: movida, n1: n1, n2: n2, paradasDe: paradasDe, pelotaContra: pelotaContra, pieSobreSuelo: pieSobreSuelo, plano: plano, pon: pon, por: por, porArco: porArco, punto: punto, puntoEnMuslo: puntoEnMuslo, quieto: quieto, refleja: refleja, reflejo: reflejo, resolver: resolver, rotada: rotada, sentadoAlBorde: sentadoAlBorde, sentadoEnParque: sentadoEnParque, sentadoEnRespaldo: sentadoEnRespaldo, signo: signo, silla5: silla5, sinParte: sinParte, sobre: sobre, subeBaja: subeBaja, tabla: tabla, tablaAlta: tablaAlta, troncoAPlano: troncoAPlano, tumbadoEn: tumbadoEn, une: une, unidad: unidad, yColgado: yColgado, zapaAPlano: zapaAPlano };
+  var TROZOS = {"pecho": ["pecho.efb57cc3", ["press-banca-mancuernas", "press-inclinado-mancuernas", "press-inclinado-mancuernas-agarre-neutro", "press-declinado-mancuernas", "press-mancuerna-un-brazo", "press-mancuernas-juntas", "press-suelo-mancuernas", "press-suelo-botellas", "press-inclinado-barra", "press-declinado-barra", "aperturas-mancuernas", "aperturas-inclinadas-mancuernas", "aperturas-declinadas-mancuernas", "aperturas-banco-parque-botellas", "press-banca-banco-parque-botellas", "apertura-mancuerna-un-brazo", "pullover-mancuerna", "pullover-barra-brazos-flexionados", "cruce-poleas", "cruce-poleas-bajo-alto", "cruce-poleas-alto-bajo", "press-pecho-polea-un-brazo", "aperturas-polea-banco-plano", "aperturas-polea-banco-inclinado", "aperturas-polea-sentado", "flexion-pared", "flexion-inclinada", "flexion-declinada", "flexion-rodillas", "flexion-abierta", "flexion-manos-escalonadas", "flexion-arquero", "flexion-explosiva", "flexion-deficit", "fondos-paralelas", "estiramiento-pecho-sentado", "estiramiento-pecho-marco-puerta", "estiramiento-pecho-pared", "flexion-despegue-manos", "flexion-una-pierna", "flexion-en-t-ocho-tiempos", "flexion-mochila"]], "dorsal": ["dorsal.b1fd6ceb", ["dominadas-agarre-ancho", "dominadas-agarre-neutro", "dominadas-agarre-estrecho", "dominadas-negativas", "dominada-isometrica", "dominadas-parciales", "dominadas-arquero", "dominadas-maquina-de-escribir", "dominadas-comando", "front-lever", "front-lever-agrupado", "dominada-front-lever", "ice-cream-maker", "jalon-al-pecho", "jalon-agarre-estrecho", "jalon-supino", "jalon-agarre-neutro", "jalon-unilateral-cruzado", "jalon-unilateral-rodilla", "jalon-brazos-rectos", "jalon-brazos-rectos-cuerda", "remo-inclinado-mancuernas", "remo-inclinado-barra", "remo-inclinado-barra-supino", "remo-inclinado-garrafas", "remo-inclinado-supino-botellas", "remo-inclinado-una-pierna-botellas", "remo-botella-apoyo-pared", "remo-una-mano-de-pie-apoyado-mesa", "remo-una-mano-garrafa-banco-parque-de-pie", "remo-botella-rodilla-en-silla", "remo-pendlay", "remo-barra-t", "remo-barra-t-agarre-ancho", "remo-helms", "remo-renegado", "remo-meadows", "remo-polea-de-pie-una-mano", "remo-polea-alta-una-mano", "remo-polea-baja-una-mano", "estiramiento-dorsal-rodillas-banco", "estiramiento-dorsal-codos-banco", "remo-inclinado-bolsas", "remo-inclinado-mochila", "remo-una-mano-bolsa-mesa", "remo-una-mano-mochila-banco-parque"]], "espalda-alta": ["espalda-alta.a62ed564", ["encogimientos-barra", "encogimientos-polea", "encogimientos-entre-poleas", "encogimiento-silverback", "encogimientos-sin-peso", "remo-sentado-polea", "remo-sentado-polea-agarre-ancho", "remo-sentado-polea-supino", "remo-alto-polea-sentado", "remo-alto-inclinado-mancuernas", "remo-landmine-perpendicular", "remo-pecho-apoyado-mancuernas", "elevacion-plano-escapular", "protraccion-escapular-tumbado", "empaquetado-escapular", "elevacion-trap-3", "angeles-en-pared", "flexion-escapular-pared", "flexion-escapular-cuadrupedia", "dominadas-escapulares", "elevacion-prona-y", "elevacion-prona-t", "elevacion-prona-i", "elevacion-prona-w", "angel-de-nieve-inverso", "superman-mariposa", "estiramiento-trapecio-superior", "estiramiento-elevador-escapula", "estiramiento-nuca", "circulos-hombros", "elevacion-prona-l", "nadador", "elevacion-brazo-pierna-prono", "remo-prono", "remo-prono-de-pie", "retraccion-escapular-codos-altos", "t-isometrica-inclinado", "retraccion-cervical", "retraccion-cervical-cuatro-patas", "elevacion-plano-escapular-botellas", "encogimientos-botellas", "encogimientos-sentado-silla-botellas", "remo-menton-pie-botellas", "remo-menton-sentado-silla-latas", "estiramiento-cuello-botella", "encogimientos-bolsas"]], "hombros": ["hombros.ac2d5ea4", ["press-hombros-barra-sentado", "press-hombros-mancuernas", "press-hombro-mancuerna-un-brazo", "press-arnold", "press-hombros-inclinado-mancuernas", "press-hombros-rotacion", "push-press", "elevaciones-laterales-sentado", "elevacion-frontal-barra", "elevacion-lateral-polea", "apertura-inversa-polea-un-brazo", "rotacion-externa-polea", "pajaro-polea-inclinado", "elevacion-frontal-polea", "pajaros-mancuernas", "pajaros-tumbado-banco", "pajaro-tumbado-un-brazo", "remo-deltoides-posterior-mancuernas", "remo-deltoides-posterior-barra", "aperturas-inversas-polea", "pajaros-polea-sentado", "rotacion-externa-mancuerna-tumbado", "rotacion-interna-polea", "empuje-isometrico-hombro-pared", "flexion-pica", "flexion-pica-pies-elevados", "flexion-pseudoplancha", "flexion-hindu", "pino-libre", "flexion-pino-pared", "pino-pared", "circulos-brazos", "estiramiento-hombro-cruzado", "estiramiento-durmiente", "apoyo-escapular-mano-adelantada", "apoyo-escapular-plancha-hombro-abajo", "deslizamiento-antebrazos-pared", "extension-isometrica-hombro-pared", "pajaros-de-pie-botellas", "pajaros-sentado-banco-parque-botellas", "elevacion-frontal-botellas", "elevacion-frontal-sentado-botellas", "elevacion-lateral-codos-doblados-botellas", "elevaciones-laterales-botellas", "elevacion-lateral-sentado-silla-botellas", "elevaciones-laterales-sentado-banco-parque", "press-hombros-botellas", "press-hombros-sentado-banco-parque-botellas", "press-hombros-rotacion-botellas", "press-hombro-una-mano-botella", "press-dos-manos-bolsa-garrafa", "ochos-brazo-tumbado", "rotacion-externa-botella-toalla", "elevacion-frontal-alterna-bolsas", "elevacion-frontal-mochila", "elevacion-lateral-una-mano-bolsa", "press-hombros-mochila", "press-hombros-sentado-banco-parque-mochila"]], "biceps": ["biceps.4197f972", ["curl-barra-z", "curl-barra-z-agarre-estrecho", "curl-barra-agarre-ancho", "curl-barra-agarre-estrecho", "curl-invertido-barra", "curl-barra-una-mano", "curl-alterno-mancuernas", "curl-martillo-alterno", "curl-martillo-cruzado", "curl-arrastre", "curl-zottman", "curl-invertido-mancuernas", "curl-kettlebell", "curl-kettlebell-una-mano", "curl-mancuernas-sentado", "curl-inclinado-mancuernas", "curl-tumbado-banco", "curl-arana-mancuernas", "curl-banco-inclinado-de-pie", "curl-concentrado", "curl-concentrado-barra", "curl-predicador-barra", "curl-predicador-mancuerna", "curl-predicador-martillo", "curl-zottman-predicador", "curl-predicador-polea", "curl-arana-barra", "curl-polea-baja", "curl-martillo-polea-cuerda", "curl-polea-una-mano", "curl-polea-alta", "curl-tumbado-polea", "remo-invertido-supino", "curl-biceps-peso-corporal", "muscle-up", "estiramiento-biceps-pared", "curl-biceps-botellas", "curl-alterno-garrafas", "curl-martillo-alterno-botellas", "curl-martillo-botellas", "curl-arrastre-botellas", "curl-invertido-botellas", "curl-martillo-cruzado-botellas", "curl-zottman-botellas", "curl-press-latas", "curl-garrafa-dos-manos", "curl-biceps-sentado-silla-botellas", "curl-sentado-botellas-banco-parque", "curl-concentrado-botella-silla", "curl-concentrado-garrafa-banco-parque", "curl-biceps-mochila"]], "triceps": ["triceps.4649ae64", ["press-frances-barra-z", "press-frances-barra", "press-frances-mancuernas", "extension-triceps-tumbado-una-mancuerna", "extension-triceps-tumbado-un-brazo", "press-frances-inclinado-mancuernas", "press-frances-declinado-barra-z", "press-frances-declinado-mancuernas", "press-frances-suelo", "extension-triceps-sobre-cabeza-mancuerna", "extension-triceps-sentado-mancuerna", "extension-triceps-un-brazo-mancuerna", "extension-triceps-sobre-cabeza-barra", "patada-triceps-mancuerna", "patada-triceps-dos-mancuernas", "patada-triceps-polea", "patada-triceps-banco-inclinado", "extension-triceps-polea-barra", "extension-triceps-polea-barra-v", "extension-triceps-polea-agarre-inverso", "extension-triceps-polea-un-brazo", "extension-triceps-polea-sobre-cabeza", "extension-triceps-polea-baja-un-brazo", "extension-triceps-polea-tumbado", "press-banca-agarre-cerrado", "press-banca-agarre-inverso", "press-jm", "press-mancuernas-codos-pegados", "press-tate", "fondos-entre-bancos", "fondos-banco-con-rotacion", "fondos-suelo", "fondos-paralelas-triceps", "soporte-paralelas", "flexion-codos-pegados", "flexion-triceps-rodillas-postura-nino", "extension-triceps-dos-manos-botella", "extension-triceps-sentado-banco-parque-botella", "patada-triceps-sentado-silla-botellas", "patada-triceps-dos-botellas", "talon-gluteo-extension-brazos-botellas", "extension-triceps-botella-una-mano", "patada-triceps-botella", "estiramiento-triceps"]], "antebrazo-pantorrilla": ["antebrazo-pantorrilla.f37f2da4", ["curl-muneca-barra", "curl-muneca-inverso-barra", "curl-muneca-mancuernas", "curl-muneca-inverso-mancuernas", "desviacion-radial-cubital-peso", "curl-muneca-polea", "flexoextension-muneca-de-pie", "pronacion-supinacion-mancuerna", "paseo-granjero", "paseo-granjero-toalla", "paseo-mancuerna-por-extremo", "dominada-con-toallas", "flexiones-yemas-dedos", "estiramiento-flexores-muneca", "estiramiento-extensores-muneca", "estiramiento-oracion", "elevacion-talon-una-pierna", "elevacion-talones-bajada-una-pierna", "elevacion-talon-una-pierna-escalon", "elevacion-talones-escalon-mancuerna", "elevacion-talones-barra", "elevacion-talones-sentado-barra", "elevacion-talones-sentado-mancuernas", "elevacion-talon-sentado-una-pierna", "elevacion-talones-sentado", "elevacion-tibial-de-pie", "toques-puntas-sentado", "saltos-pogo-altos", "saltos-pogo-laterales", "saltos-laterales-una-pierna", "estiramiento-soleo-pared", "estiramiento-soleo-escalon", "estiramiento-pantorrilla-toalla", "estiramiento-tibial-rodillas", "estiramiento-tobillo-sentado", "abrir-cerrar-manos", "tiron-dedos-enganchados", "equilibrio-puntillas-talones", "saltador-alto-sin-salto", "medio-salto-tijera", "salto-con-giro-alterno", "saltos-cruzando-pies", "saltos-pata-coja-en-el-sitio", "salto-cuarto-de-giro-alterno", "rodilla-al-pecho-saltando-de-lado", "flexoextension-muneca-botellas", "curl-muneca-botellas-banco-parque", "curl-muneca-inverso-botellas-banco-parque", "pronacion-supinacion-botellas-banco-parque", "curl-muneca-botella-mesa", "curl-muneca-inverso-lata-mesa", "desviacion-radial-cubital-botella-mesa", "pronacion-supinacion-botella-mesa", "paseo-granjero-garrafas", "elevacion-talones-botellas", "elevacion-talones-sentado-botellas-silla", "elevacion-talon-una-pierna-escalon-garrafa", "paseo-maleta-garrafa", "caminar-haciendo-ochos", "elevacion-talones-mochila", "elevacion-talones-sentado-mochila-silla", "paseo-granjero-bolsas", "paseo-maleta-bolsa", "cubo-arroz-hundir-y-agarrar", "cubo-arroz-muneca-giros-dedos"]], "cuadriceps": ["cuadriceps.9884440f", ["sentadilla-mancuernas", "sentadilla-prisionero", "sentadilla-sumo-mancuerna", "sentadilla-frontal-mancuernas", "sentadilla-sumo-barra", "sentadilla-al-banco-barra", "sentadilla-frontal-barra", "sentadilla-por-encima-cabeza", "sentadilla-hack-barra", "media-sentadilla-apoyo", "sentadilla-deslizando-pared", "sentadilla-hindu", "sentarse-levantarse", "sentarse-levantarse-pie-adelantado", "extension-rodilla-sentado", "bajada-escalon", "subida-banco-mancuernas", "subida-banco-barra", "sentadilla-una-pierna", "sentadilla-camaron", "sentadilla-pistol", "curl-nordico-inverso", "estiramiento-flexor-cadera-rodillas", "elevacion-pierna-recta", "cuadriceps-isometrico-toalla", "estiramiento-cuadriceps-tumbado", "estiramiento-cuadriceps-de-pie", "salto-rodillas-pecho", "salto-horizontal", "salto-cajon", "impulso-alterno-escalon", "sentadilla-botellas", "sentadilla-latas-hombros", "sentadilla-silla-botellas", "sentadilla-goblet-garrafa", "sentadilla-botellas-elevacion-brazos", "sentadilla-press-botellas", "sentadilla-curl-alterno-botellas", "subida-banco-parque-garrafas", "sentadilla-mochila-espalda", "sentadilla-banco-parque-mochila", "media-sentadilla-mochila-silla", "sentadilla-mochila-pecho", "subida-banco-parque-mochila", "subida-escalon-mochila"]], "gluteos": ["gluteos.73b25e8d", ["abduccion-tumbado-lado", "aduccion-tumbado-lado", "recogida-pierna-tumbado-de-lado", "almeja", "almeja-plancha-lateral", "copenhague-rodilla", "copenhague", "patada-gluteo-cuadrupedia", "patada-lateral-cuadrupedia", "estiramiento-rana", "rana-boca-abajo", "elevacion-lateral-pierna-pie", "extension-cadera-de-pie", "empuje-isometrico-pared", "puente-gluteos-extension-pierna", "puente-gluteos-una-pierna", "hip-thrust-barra", "hip-thrust-mancuernas", "hip-thrust-una-pierna", "patada-gluteo-polea", "aduccion-cadera-polea", "pull-through-polea", "peso-muerto-sumo-kettlebell", "swing-kettlebell", "zancada-estatica", "zancada-frontal", "zancada-mancuernas", "zancada-barra", "zancada-atras-mancuernas", "zancada-atras-barra", "zancada-caminando", "zancada-caminando-brazo-arriba", "zancada-caminando-giro", "zancada-caminando-mancuernas", "zancada-cruzada", "zancada-lateral", "zancadas-laterales-encadenadas", "zancada-lateral-mancuernas", "zancada-atras-salto", "zancada-salto", "salto-lateral-un-pie", "sentadilla-bulgara-barra", "sentadilla-bulgara-mancuerna", "subida-lateral-escalon", "peso-muerto-sumo", "estiramiento-gluteo-tumbado", "estiramiento-mariposa", "zancada-botellas", "zancada-atras-botellas", "zancada-curl-botellas", "zancada-giro-botella", "zancada-lateral-botellas", "zancada-atras-toalla-elevacion-frontal", "arrastre-lateral-toalla-elevacion-lateral", "hip-thrust-garrafa-banco-parque", "pasar-pie-sobre-botellas", "sentadilla-bulgara-garrafa-banco-parque", "zancada-mochila", "zancada-atras-mochila", "zancada-caminando-mochila", "zancada-lateral-mochila", "sentadilla-bulgara-mochila-banco-parque", "hip-thrust-mochila-banco-parque"]], "isquiotibiales": ["isquiotibiales.3dbeafac", ["peso-muerto-rumano-polea", "buenos-dias-barra", "buenos-dias-piernas-abiertas", "peso-muerto-piernas-rigidas", "peso-muerto-rumano-escalonado", "peso-muerto-una-pierna", "peso-muerto-una-pierna-kettlebell", "peso-muerto-una-pierna-mancuerna", "peso-muerto-una-pierna-polea", "peso-muerto-una-pierna-salto", "curl-femoral-de-pie-sin-peso", "curl-femoral-de-pie-polea", "curl-isquios-toalla", "curl-nordico", "patadas-alternas-banco", "hiperextension-inversa-banco", "balanceo-pierna", "estiramiento-isquios-escalon", "estiramiento-isquios-sentado", "estiramiento-isquios-silla", "estiramiento-isquios-tumbado", "isometrico-isquios-sentado", "peso-muerto-rumano-garrafas", "peso-muerto-una-pierna-garrafa", "peso-muerto-una-pierna-remo-botellas", "buenos-dias-mochila", "peso-muerto-rumano-mochila", "peso-muerto-bolsa"]], "abdomen": ["abdomen.36b15620", ["plancha-alta", "plancha-toque-hombro", "plancha-arriba-abajo", "plancha-alta-rotacion", "gateo-oso", "perro-pajaro", "gato-vaca", "postura-del-nino", "plancha-lateral", "plancha-lateral-dinamica", "plancha-lateral-rodillas", "superman", "estiramiento-cobra", "toques-talon-laterales", "toques-talon-tumbado", "abdominal-completo", "crunch-bicicleta", "crunch-inverso", "patadas-alternas", "rodillas-al-pecho", "rotacion-rodillas-tumbado", "retraccion-abdominal", "posicion-hueca", "elevacion-piernas-banco", "giro-ruso", "l-sit", "l-sit-pies-apoyados", "l-sit-encogido", "elevacion-piernas-colgado", "pies-a-la-barra", "limpiaparabrisas-colgado", "crunch-declinado", "hiperextension-lumbar", "crunch-lateral-de-pie", "flexion-lateral-mancuerna", "paseo-maleta", "press-pallof-polea", "lenador-polea", "crunch-polea", "rotacion-landmine", "acercar-alejar-botella-de-pie"]], "banda": ["banda.3e2eed63", ["sentadilla-con-banda", "elevacion-talones-banda", "curl-banda", "curl-banda-alterno", "curl-banda-cruzado", "curl-banda-una-mano", "elevacion-lateral-banda", "aperturas-banda-bajo-alto", "curl-femoral-de-pie-banda", "aperturas-banda", "press-pecho-banda", "face-pull-banda", "remo-banda-anclada", "pajaros-banda", "rotacion-externa-banda", "retraccion-escapular-banda", "peso-muerto-una-pierna-banda", "extension-rodilla-pie-banda", "lenador-inverso-banda", "press-pallof-banda-rodillas", "apertura-inversa-rodillas", "abduccion-sentado-banda", "puente-gluteos-banda", "almeja-banda", "patada-gluteo-banda", "paso-lateral-banda", "paso-monstruo-banda", "remo-sentado-banda", "flexion-dorsal-banda", "flexion-plantar-banda", "dominadas-asistidas-banda", "separacion-banda", "rotacion-externa-hombro-bufanda", "extension-triceps-banda", "extension-muneca-banda", "flexion-muneca-banda", "desviacion-radial-cubital-banda", "pronacion-supinacion-banda"]], "maquinas": ["maquinas.211c66a2", ["extension-cuadriceps-maquina", "curl-femoral-sentado", "abduccion-cadera-maquina", "aduccion-cadera-maquina", "prensa-piernas", "prensa-piernas-pies-juntos", "prensa-piernas-una-pierna", "elevacion-talones-prensa", "sentadilla-hack-maquina", "elevacion-talones-hack", "sentadilla-cinturon", "curl-femoral-tumbado", "curl-femoral-tumbado-una-pierna", "curl-femoral-de-pie-maquina", "elevacion-gluteo-isquio", "elevacion-talones-maquina-de-pie", "elevacion-talones-sentado-maquina", "crunch-maquina", "elevacion-piernas-silla-romana", "hip-thrust-maquina", "press-pecho-maquina", "press-inclinado-maquina", "press-declinado-maquina", "press-hombros-maquina", "fondos-maquina", "remo-maquina-sentado", "remo-maquina-una-mano", "remo-alto-maquina", "remo-alto-maquina-una-mano", "contractor-pecho", "contractor-inverso", "elevaciones-laterales-maquina", "curl-maquina", "dominadas-asistidas-maquina", "dominadas-supinas-asistidas-maquina", "sentadilla-multipower", "press-banca-multipower", "press-inclinado-multipower", "press-cerrado-multipower", "press-hombros-multipower", "remo-deltoides-posterior-multipower"]], "accesorios": ["accesorios.8fc49f3c", ["sentadilla-con-disco", "elevacion-frontal-disco", "curl-invertido-disco", "pinza-discos", "sentadilla-sissy-disco", "lanzamiento-balon-pared", "lanzamiento-balon-medicinal-suelo", "rotacion-tronco-balon-sentado", "puente-gluteos-fitball", "curl-femoral-fitball", "curl-femoral-fitball-una-pierna", "crunch-fitball", "extension-lumbar-fitball", "encogimiento-rodillas-fitball", "pica-fitball", "flexion-manos-fitball", "flexion-pies-fitball", "curl-fitball", "flexion-balon-medicinal", "flexion-lastrada", "dominadas-lastradas", "rueda-abdominal", "rollout-barra-rodillas", "rollout-barra-de-pie", "fondos-anillas", "soporte-anillas", "remo-suspension", "remo-alto-suspension", "curl-suspension", "curl-suspension-agarre-prono", "curl-martillo-suspension", "curl-suspension-una-mano", "sentadilla-asistida-cinta", "press-pecho-cinta-suspension", "extension-triceps-cinta-suspension", "fondos-cinta-suspension", "flexion-cinta-suspension"]], "estiramientos": ["estiramientos.32241c9c", ["estiramiento-pecho-manos-entrelazadas-espalda", "estiramiento-brazos-arriba-manos-entrelazadas", "estiramiento-lateral-brazos-arriba", "apertura-codos-manos-nuca", "estiramiento-espalda-alta-manos-delante", "giro-cabeza-estiramiento", "separar-juntar-omoplatos-brazos-al-frente", "tijeras-brazos-omoplatos", "circulos-codos-manos-hombros", "letras-t-l-brazos", "letras-y-w-candelabro", "marcha-dedos-movilidad-hombros", "circulos-munecas-dedos-entrelazados", "estiramiento-oracion-invertida", "rotaciones-muneca", "perro-boca-abajo", "perro-boca-abajo-desde-plancha", "estiramiento-antebrazos-rodillas-manos-suelo", "enhebrar-la-aguja", "rotacion-cuadrupedia-mano-nuca", "postura-nino-lateral", "subir-manos-por-la-pared", "estiramiento-espalda-manos-pared", "estiramiento-hombros-pared-brazos-en-cruz", "estiramiento-durmiente-de-pie-pared", "barrido-circular-brazo-pared", "libro-abierto-tumbado", "rotacion-hombros-tumbado", "abrazo-espalda-alta", "zancada-corredor-rotacion"]], "estiramientos-piernas": ["estiramientos-piernas.50069ca5", ["estiramiento-puntillas-brazos-arriba", "extension-tronco-de-pie", "inclinacion-lateral-de-pie", "inclinacion-lateral-brazo-arriba", "desplazamiento-lateral-tronco", "rotacion-tronco-de-pie", "circulos-cadera-de-pie", "flexion-y-alcance", "molino-de-pie", "rotacion-de-pie-brazos-largos", "rotacion-de-pie-brazos-cruzados", "estiramiento-isquios-de-pie-talon", "estiramiento-isquios-desde-cuclillas", "patada-frontal-toque-alterno", "estiramiento-flexor-cadera-de-pie", "estiramiento-cadera-zancada-giro", "estiramiento-ingle-zancada-lateral", "zancada-lateral-rotacion", "estiramiento-banda-iliotibial-de-pie", "estiramiento-aductores-escalon", "estiramiento-gemelo-escalon", "movilidad-tobillo-semi-rodillas", "estiramiento-cadera-rodillas-giro", "estiramiento-flexor-cadera-tumbado", "estiramiento-cadera-rodilla-al-lado", "mariposa-tumbado", "bascula-pelvica-tumbado", "torsion-figura-cuatro-tumbado", "torsion-tumbado-una-rodilla", "estiramiento-gluteo-sentado-pierna-cruzada", "rotacion-cadera-90-90", "postura-de-la-paloma", "extension-y-flexion-en-plancha", "perro-boca-abajo-pierna-elevada", "estiramiento-isquios-talon-pared", "caminar-abrazando-rodilla", "caminar-tobillo-rodilla-al-pecho", "caminar-estirando-cuadriceps", "abrir-la-puerta-caminando", "cerrar-la-puerta-caminando", "patada-pierna-recta-caminando", "marcha-equilibrio-pausa", "marcha-con-alcance-al-pie"]], "piernas-sin-material": ["piernas-sin-material.3a72e4d9", ["carrera-continua-buena-tecnica", "sprint-largo", "carrera-cuesta-abajo", "carrera-cuesta-arriba", "aceleraciones-en-cuesta", "rodillas-altas-trote", "caminar-cuesta-arriba-paso-potente", "skipping-rodilla-hacia-fuera", "progresivos", "trote-y-arrancada", "fartlek", "sprint-corto", "carrera-lanzada", "carrera-por-sendero", "marcha-en-el-sitio", "skipping-b", "marcha-b", "salida-por-caida", "aceleraciones-cortas", "carrera-de-espaldas", "sprint-ida-vuelta-toque-suelo", "carrera-agachado", "sentadilla-alcance-sobre-puntas", "sentadilla-y-flexion-de-tronco", "sentadilla-en-y", "toques-talon-al-frente", "curl-femoral-con-curl-brazos", "guerrero-uno", "saltador-alto", "saltos-diagonales-adelante-atras", "subida-banco-elevacion-rodilla", "impulso-una-pierna-escalon", "subir-bajar-escaleras", "sprint-escaleras", "subir-escaleras-de-dos-en-dos", "salto-desde-primer-escalon", "caminar-sobre-obstaculos", "cangrejo-arena", "cangrejo-bajando-escaleras", "patinador-adelante-arena", "skipping-potencia", "caminar-de-puntillas", "caminar-sobre-talones", "marcha-talon-punta", "saltitos-alternos-avanzando", "saltos-pogo-avanzando", "skipping-brazos-cruzados", "skipping-hacia-atras", "carrera-brazos-al-frente", "carrera-manos-a-la-espalda"]], "gluteos-sin-material": ["gluteos-sin-material.000b91bb", ["mesa-invertida", "plancha-invertida-antebrazos", "plancha-invertida-elevacion-pierna", "equilibrio-una-pierna-apoyo", "equilibrio-una-pierna-brazos-cruzados", "la-ciguena-equilibrio", "paso-atras-elevacion-frontal", "paso-lateral-elevacion-brazos", "pendulo-pierna-lateral", "equilibrio-estrella", "alcances-una-pierna-reloj", "recoger-objeto-una-pierna", "caminar-de-lado", "desplazamiento-lateral", "paso-cruzado-lateral", "carioca", "carioca-elevacion-rodilla", "rodillas-altas-laterales", "skipping-lateral-cruzado", "desplazamiento-lateral-con-giro", "giro-y-zancada", "apoyo-una-pierna-ojos-cerrados", "equilibrio-pies-juntos-ojos-cerrados", "posicion-tandem"]], "abdomen-sin-material": ["abdomen-sin-material.f1c6a498", ["plancha-subida-cadera-rapida", "plancha-subida-cadera-una-pierna", "plancha-subida-cadera-pierna-abierta", "escalador", "plancha-rodilla-codo-contrario", "gusano", "gateo-spiderman-arena", "plancha-arcoiris", "plancha-cadera-arriba-v-invertida", "plancha-rodillas-presion", "plancha-rodillas-brazo-pierna", "plancha-lateral-mano-brazo-arriba", "plancha-lateral-pared", "giro-piernas-flexionadas-tumbado", "v-up-rodillas-flexionadas", "v-up", "remero-tumbado", "crunch-isometrico-pies-pared", "prensa-abdominal-una-pierna", "prensa-abdominal-rodilla-hacia-fuera", "prensa-abdominal-cruzada", "prensa-abdominal-dos-piernas", "recogida-piernas-con-giro", "recogida-piernas-giro-pies-apoyados", "elevacion-rodilla-de-pie", "lenador-sin-peso", "encogimiento-rodillas-borde-banco"]]};          /* { nombre: [el fichero, sin «.js», [sus ejercicios]] }, en el orden de los fuentes */
+  var NUCLEO = { ABRE: ABRE, ALTO: ALTO, ALTO_BARRA: ALTO_BARRA, ALTO_CANTO: ALTO_CANTO, ALTO_MUN: ALTO_MUN, ANCHO: ANCHO, BANCO_DETRAS: BANCO_DETRAS, BRAZO: BRAZO, C: C, CINTA: CINTA, COLGADO: COLGADO, COREO: COREO, CRUZ_SUELTA: CRUZ_SUELTA, CUERPO: CUERPO, CURVA: CURVA, D: D, DE_PIE: DE_PIE, Director: Director, EN_BARRA: EN_BARRA, EN_BARRA_SUP: EN_BARRA_SUP, EN_SUELO: EN_SUELO, GESTOS: GESTOS, HOMBRO: HOMBRO, KM: KM, LADOS: LADOS, MATERIAL: MATERIAL, MOCHILA: MOCHILA, M_COL: M_COL, NS: NS, PIE: PIE, PIES_PUNTA: PIES_PUNTA, PL: PL, PLANA_PARED: PLANA_PARED, PRONO: PRONO, PUNO: PUNO, RAD: RAD, SECC: SECC, SUELTA: SUELTA, SUPINO: SUPINO, SUPINO_SUELO: SUPINO_SUELO, TOALLA: TOALLA, TOB_PUNTA: TOB_PUNTA, V: V, Z_BIS: Z_BIS, aDosBrazos: aDosBrazos, aLocal: aLocal, aLosLados: aLosLados, aUnBrazo: aUnBrazo, abre: abre, activo: activo, agarreDe: agarreDe, anteTronco: anteTronco, aplicar: aplicar, apoyada: apoyada, arco: arco, arcoRodillas: arcoRodillas, aro: aro, bajaSube: bajaSube, bajoZapa: bajoZapa, bancoDe: bancoDe, bancoParque: bancoParque, barraD: barraD, baseDe: baseDe, baseEjes: baseEjes, brazoCurl: brazoCurl, busca: busca, cabezaAPlano: cabezaAPlano, clavar: clavar, clavo: clavo, clavosB: clavosB, colgando: colgando, conAgarre: conAgarre, conPuno: conPuno, cruz: cruz, cruzadosEnPecho: cruzadosEnPecho, cruzandoEnPecho: cruzandoEnPecho, cuelga: cuelga, cuelloEnLinea: cuelloEnLinea, curva: curva, deLado: deLado, deTalon: deTalon, deVuelta: deVuelta, dosLados: dosLados, el: el, enPunta: enPunta, enSuMuslo: enSuMuslo, enSusMuslos: enSusMuslos, entre: entre, estirado: estirado, flexion: flexion, flexionG: flexionG, girar: girar, giroX: giroX, giroY: giroY, huecoPelota: huecoPelota, idaYVuelta: idaYVuelta, inclinado: inclinado, largo: largo, lejos: lejos, linea: linea, manoAPlano: manoAPlano, manoEnMuslo: manoEnMuslo, manoHacia: manoHacia, marcoMochila: marcoMochila, mas: mas, mediaVuelta: mediaVuelta, menos: menos, mezcla: mezcla, miembroAPlano: miembroAPlano, miraBarra: miraBarra, movida: movida, n1: n1, n2: n2, paradasDe: paradasDe, pelotaContra: pelotaContra, pieSobreSuelo: pieSobreSuelo, plano: plano, pon: pon, por: por, porArco: porArco, punto: punto, puntoEnMuslo: puntoEnMuslo, quieto: quieto, refleja: refleja, reflejo: reflejo, resolver: resolver, rotada: rotada, sentadoAlBorde: sentadoAlBorde, sentadoEnParque: sentadoEnParque, sentadoEnRespaldo: sentadoEnRespaldo, signo: signo, silla5: silla5, sinParte: sinParte, sobre: sobre, subeBaja: subeBaja, tabla: tabla, tablaAlta: tablaAlta, troncoAPlano: troncoAPlano, tumbadoEn: tumbadoEn, une: une, unidad: unidad, yColgado: yColgado, zapaAPlano: zapaAPlano };
   var IDS_NUCLEO = Object.keys(COREO), TROZO_DE = {}, TROZO_ESTA = {}, TROZO_BASE = '';
   Object.keys(TROZOS).forEach(function (n) { TROZOS[n][1].forEach(function (id) { TROZO_DE[id] = n; }); });
   /* de dónde se piden: de la carpeta que se llama como este fichero (…/modulos/entrenador.js → …/modulos/entrenador/).
@@ -8074,7 +8426,7 @@
     },
     /* la huella de los pasos en castellano con los que se hizo cada coreografía (la coteja tools/auditar_entrenador.js) */
     huellas: HUELLAS,
-    _: { resolver: resolver, rotada: rotada, deVuelta: deVuelta, movida: movida, mezclar: mezclar, clavar: clavar, munecaPara: munecaPara, armar: armar, Escenario: Escenario, Director: Director, Camara: Camara, D: D, C: C, CURVA: CURVA, COREO: COREO, FINO: FINO, MATERIAL: MATERIAL, PRESENTA: PRESENTA, GESTOS: GESTOS, GESTOS_DE: GESTOS_DE, Vida: Vida, bajoZapa: bajoZapa, manoAPlano: manoAPlano, bolasMano: bolasMano, zapaAPlano: zapaAPlano, miembroAPlano: miembroAPlano, troncoAPlano: troncoAPlano, cabezaAPlano: cabezaAPlano, cabezaACilindro: cabezaACilindro, frenteDePierna: frenteDePierna, VGM: VGM, piezaAEsfera: piezaAEsfera, huecoPelota: huecoPelota, pelotaContra: pelotaContra, Cilindro: Cilindro, Esfera: Esfera, Disco: Disco, Torneado: Torneado, manoEnMuslo: manoEnMuslo, anteEnAnte: anteEnAnte, apartaMano: apartaMano, BUSTO: BUSTO, ANCHO: ANCHO, ALTO: ALTO, PUNTOS: PUNTOS, EMO: EMO, Reproductor: Reproductor, SECC: SECC, MARCA_DUR: MARCA_DUR }
+    _: { PRACTICA: PRACTICA, resolver: resolver, rotada: rotada, deVuelta: deVuelta, movida: movida, mezclar: mezclar, clavar: clavar, munecaPara: munecaPara, armar: armar, Escenario: Escenario, Director: Director, Camara: Camara, D: D, C: C, CURVA: CURVA, COREO: COREO, FINO: FINO, MATERIAL: MATERIAL, PRESENTA: PRESENTA, GESTOS: GESTOS, GESTOS_DE: GESTOS_DE, Vida: Vida, bajoZapa: bajoZapa, manoAPlano: manoAPlano, bolasMano: bolasMano, zapaAPlano: zapaAPlano, miembroAPlano: miembroAPlano, troncoAPlano: troncoAPlano, cabezaAPlano: cabezaAPlano, cabezaACilindro: cabezaACilindro, frenteDePierna: frenteDePierna, VGM: VGM, piezaAEsfera: piezaAEsfera, huecoPelota: huecoPelota, pelotaContra: pelotaContra, Cilindro: Cilindro, Esfera: Esfera, Disco: Disco, Torneado: Torneado, manoEnMuslo: manoEnMuslo, anteEnAnte: anteEnAnte, apartaMano: apartaMano, BUSTO: BUSTO, ANCHO: ANCHO, ALTO: ALTO, PUNTOS: PUNTOS, EMO: EMO, Reproductor: Reproductor, SECC: SECC, MARCA_DUR: MARCA_DUR }
   };
 
 })();

@@ -649,7 +649,13 @@
        En el suelo, con la cabeza hacia −Z (SUPINO_SUELO: la cadera, en z = 20). Como en 7b-abdomen.js y 79-gluteos.js */
     var K4 = T2.concat(['mi', 'md']), NADA = [], M2 = ['mi', 'md'];
     var EN_SUELO_PIERNA = -2.3, TENDIDAS = { e: EN_SUELO_PIERNA, z: 0, c: 0 }, PIES_PUENTE = { suelo: [11, 62], abre: 4, polo: [0.1, 1, 0.2] };
-    var AL_LADO = { b: { a: [26, ALTO_MUN, 18], polo: [1, -0.3, 0] }, m: EN_SUELO }, ABIERTOS = { b: { a: [60, ALTO_MUN, -6], polo: [0, 0.3, 1] }, m: apoyada([0.94, 0, 0.34]) };
+    /* (nota 173) ABIERTOS: el codo dobla hacia la cabeza y descansa en el suelo (antes, hacia los pies y a la altura del hombro, a 11 cm
+       del suelo). Con la palma en el suelo, un codo doblado hacia los pies pide al antebrazo 157° de giro (pruebas/muneca.js: la
+       ficha 085 de la auditoría V13); hacia la cabeza, de −2° a 5°: el brazo sale derecho del hombro y el antebrazo baja hacia la
+       cadera. El polo, un pelo hacia arriba: quieto, el codo queda a 7 cm del suelo, y cuando el hombro de ese lado baja y se
+       arrima a su mano (las rotaciones), a no menos de 4: más bajo, el brazo se hundía en el suelo. Y la mano sigue al antebrazo (los
+       dedos, 52° hacia los pies; antes, 20°): con el codo cambiado y la mano como estaba, la muñeca quedaba ladeada 32° */
+    var AL_LADO = { b: { a: [26, ALTO_MUN, 18], polo: [1, -0.3, 0] }, m: EN_SUELO }, ABIERTOS = { b: { a: [60, ALTO_MUN, -6], polo: [0, 0.1, -1] }, m: apoyada([0.61, 0, 0.79]) };
     /* la pelvis, girada «g» grados hacia las costillas (la zona lumbar se aplana contra el suelo; con g negativo, se arquea), con la
        columna doblada lo mismo: los hombros de «a» no se mueven del suelo */
     function enrollado(a, g, extra) {

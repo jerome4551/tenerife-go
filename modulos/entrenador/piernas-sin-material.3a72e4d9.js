@@ -9,8 +9,8 @@
   var T = window.TG_ENTRENADOR;
   if (!T || typeof T._trozo !== 'function') return;
   T._trozo('piernas-sin-material', function (N) {
-    var ALTO_MUN = N.ALTO_MUN, ANCHO = N.ANCHO, C = N.C, COREO = N.COREO, D = N.D, Director = N.Director, EN_SUELO = N.EN_SUELO,
-        MATERIAL = N.MATERIAL, PIE = N.PIE, PIES_PUNTA = N.PIES_PUNTA, RAD = N.RAD, SUELTA = N.SUELTA, V = N.V, aLosLados = N.aLosLados,
+    var ABRE = N.ABRE, ALTO_MUN = N.ALTO_MUN, ANCHO = N.ANCHO, C = N.C, COREO = N.COREO, D = N.D, Director = N.Director, EN_SUELO = N.EN_SUELO,
+        MATERIAL = N.MATERIAL, NS = N.NS, PIE = N.PIE, PIES_PUNTA = N.PIES_PUNTA, RAD = N.RAD, SUELTA = N.SUELTA, V = N.V, aLosLados = N.aLosLados,
         aUnBrazo = N.aUnBrazo, abre = N.abre, activo = N.activo, aplicar = N.aplicar, apoyada = N.apoyada, arco = N.arco, bajaSube = N.bajaSube,
         busca = N.busca, colgando = N.colgando, conPuno = N.conPuno, cruz = N.cruz, curva = N.curva, deTalon = N.deTalon, el = N.el,
         enSusMuslos = N.enSusMuslos, entre = N.entre, estirado = N.estirado, flexion = N.flexion, idaYVuelta = N.idaYVuelta, inclinado = N.inclinado,
@@ -1109,32 +1109,70 @@
       var br = function (e, c) { return { b: { e: e, z: e < 0 ? -10 : 8, g: 0, c: c == null ? 18 : c }, m: SUELTA }; }, quietos = { b: aLosLados(14), m: SUELTA };
       var P = {};
       P.e = sobre({ pel: [-1, 82, 6], giro: [0, 16, 0], cab: [-4, 0, 0], pd: arr(), pi: aba() }, quietos);
-      P.c = sobre({ pel: [-1, 76, 5], giro: [0, 27, 0], cab: [-12, 0, 0], pd: arr(), pi: aba(20) }, br(-34, 16));
-      P.m = sobre({ pel: [-2, 93, 11], giro: [0, 18, 0], cab: [-10, 0, 0], pd: arr(20), pi: { a: [9, 21, ZS + 5], polo: [0.1, 0.2, 1] }, ti: alAire(4, 0.72) }, br(14, 18));
-      P.d = sobre({ pel: [-2, 108, 16], giro: [0, 9, 0], cab: [-6, 0, 0], pd: arr(44), pi: { e: 58, z: 0, c: 86 }, ti: { tob: 6 } }, br(56, 22));
-      /* en el aire: el pie del escalón, justo encima de él; la rodilla izquierda, arriba, con el talón recogido bajo el muslo (la rodilla,
+      P.c = sobre({ pel: [-1, 76, 5], giro: [0, 27, 0], cab: [-12, 0, 0], pd: arr(), pi: aba(20) }, { b: { e: -34.8, z: -11.7, g: 0, c: 16 }, m: SUELTA });
+      /* (nota 173) EL SALTO, DE UNA PIEZA. La auditoría V13 (ficha 424) midió aquí el mayor tirón de los 826 vídeos: al aterrizar, la
+         rodilla de la pierna de abajo daba 19 cm en un cuadro y al siguiente volvía 7 (1.499 cm/s de cambio de velocidad). El pie
+         de abajo llegaba al suelo con la pierna recta del todo (bloqueada: lo que la ficha pide que no pase, «sin bloquear las
+         rodillas») y a toda velocidad, y de ahí la rodilla se doblaba de golpe. Y al despegar, la pierna libre subía en cinco
+         cuadros (0,08 s), con otros dos tirones (452 y 388 cm/s).
+         Ahora el salto entero lleva una sola velocidad en cada empalme. Para que un punto no cambie de velocidad al pasar de un
+         tramo a otro, lo que recorre en cada uno tiene que ir como sus tiempos (con «entra» o «sale», la mitad): por eso las
+         posturas de paso no se escriben a mano, se sacan de las de los extremos (entre).
+         · EL IMPULSO: de abajo (c) al punto más alto (v) todo va por un solo camino, acelerando (c → m, «entra»), a velocidad
+           constante (m → d) y frenando en el aire (d → v, «sale»); m y d son c y v mezcladas, y la pierna libre sube por una recta.
+           Los tiempos salen de la física: sube 12 cm después de despegar (0,16 s, y despega a 1,5 m/s), y para llegar a esa
+           velocidad sin un escalón, el empuje dura 0,32 s (antes, 0,21: salía a 2,6 m/s y en el aire iba a 1,4).
+         · LA CAÍDA Y EL ATERRIZAJE: cae 32 cm (0,25 s; antes, 29 en 0,2) y la cadera sigue bajando a la velocidad a la que venía
+           hasta parar 16 cm más abajo (q: «la cadera atrás y abajo», 0,125 s). Toca primero el pie del escalón, por su mitad (k), con
+           las dos rodillas dobladas; el de abajo sigue bajando mientras la cadera amortigua y se posa en el suelo, sin golpe, cuando
+           ella para (su camino es una sola recta de v a q, y en k va por donde le toca para no cambiar de velocidad). Los brazos
+           bajan por delante (antes, al amortiguar, se iban atrás de golpe: 100° en 0,24 s).
+         · En el aire (v) la pierna del escalón ya no va recta del todo (el tobillo, 2 cm más alto): al empezar a caer, la rodilla
+           salía de recta de golpe. */
+      var T_BAJ = 0.4, T_EMP = 0.22, T_SUB = 0.1, T_VUE = 0.16, T_CAE = 0.25, T_AMO = 0.125;
+      var S_IMP = T_EMP / 2 + T_SUB + T_VUE / 2, F_M = T_EMP / 2 / S_IMP, F_D = (T_EMP / 2 + T_SUB) / S_IMP, F_K = T_CAE / (T_CAE + T_AMO);
+      var ang = function (a, b, f) { return a + (b - a) * f; };
+      /* los brazos se balancean en un plano (el del hombro, abierto 8° hacia fuera con el brazo colgando): pasan junto a la cadera sin
+         rozarla, y por delante y arriba se van juntando. Por un solo plano, la mano no tuerce al pasar de un tramo a otro (con e y z
+         dichos a mano, torcía en cada postura de paso). «f», lo que va por delante de la vertical (negativo, por detrás) */
+      var ABRE = 8 * RAD, brP = function (f, c) {
+        var a = f * RAD, s = f < 0 ? -1 : 1;
+        return { b: { e: s * Math.acos(Math.cos(a) * Math.cos(ABRE)) / RAD, z: Math.atan2(s * Math.cos(a) * Math.sin(ABRE), s * Math.sin(a)) / RAD, g: 0, c: c == null ? 18 : c }, m: SUELTA };
+      };
+      /* en el aire: el pie del escalón, encima de él; la rodilla izquierda, arriba, con el talón recogido bajo el muslo (la rodilla,
          doblada 124°: con el pie más adelantado, al bajar al suelo la punta cortaba la esquina del escalón); y los brazos, arriba y al frente */
-      P.v = sobre({ pel: [-2, 120, 17], giro: [0, 6, 0], cab: [-4, 0, 0], pd: { a: [-10, H + 23, ZE + 2], polo: [-0.08, 0.2, 1] }, td: reflejo(alAire(4, 0.4)), pi: { e: 80, z: 0, c: 124 }, ti: { tob: 8 } }, br(122, 24));
-      /* al tocar: el pie de arriba, por su mitad; el de abajo, por delante. Y de ahí, la cadera atrás y abajo */
-      P.k = sobre({ pel: [-1, 91, 9], giro: [0, 15, 0], cab: [-6, 0, 0], pd: arr(9), pi: aba(38) }, br(66, 20));
+      P.v = sobre({ pel: [-2, 118, 17], giro: [0, 6, 0], cab: [-4, 0, 0], pd: { a: [-10, H + 23, ZE + 2], polo: [-0.08, 0.2, 1] }, td: reflejo(alAire(4, 0.4)), pi: { e: 80, z: 0, c: 124 }, ti: { tob: 8 } }, brP(122, 24));
+      /* abajo del todo, al amortiguar: la cadera, atrás y abajo; los dos pies apoyados (el de abajo, por delante) */
+      P.q = sobre({ pel: [-1, 72, 3.5], giro: [0, 25, 0], cab: [-9, 0, 0], pd: arr(), pi: aba(14) }, brP(38, 22));
+      var tobC = resolver(P.c).i.tob, tobV = resolver(P.v).i.tob, tobQ = resolver(P.q).i.tob;
+      /* entre c y v, en f: «talon», lo que lleva levantado el talón del pie del escalón; «cae», lo que apunta al suelo el pie libre */
+      var sube = function (f, talon, cae) {
+        return sobre({ pel: mezcla(P.c.pel, P.v.pel, f), giro: [0, ang(27, 6, f), 0], cab: [ang(-12, -4, f), 0, 0], pd: arr(talon),
+          pi: { a: mezcla(tobC, tobV, f), polo: [0.09, 0.2, 1] }, ti: alAire(4, cae) }, brP(ang(-34, 122, f), ang(16, 24, f)));
+      };
+      P.m = sube(F_M, 24, 0.6);
+      P.d = sube(F_D, 46, 0.72);
+      /* al tocar el pie del escalón, por su mitad: entre v y q, donde toca */
+      P.k = sobre({ pel: mezcla(P.v.pel, P.q.pel, F_K), giro: [0, ang(6, 25, F_K), 0], cab: [ang(-4, -9, F_K), 0, 0], pd: arr(9),
+        pi: { a: mezcla(tobV, tobQ, F_K), polo: [0.08, 0.2, 1] }, ti: alAire(4, 0.45) }, brP(ang(122, 38, F_K), ang(24, 22, F_K)));
       /* el cambio de pie, andando: baja el derecho (x), los dos en el suelo (s), sube el izquierdo (y). De paso (x), el pie queda alto y
          ya fuera del escalón (el tobillo, a 16 cm de su canto): más adelantado, al bajar la punta se metía 2 cm por la esquina */
       P.x = sobre({ pel: [1, PIE - 2, ZS + 5], giro: [0, 8, 0], pi: aba(), pd: { a: [-10, H + 14, 2], polo: [-0.08, 0.2, 1] }, td: reflejo(alAire(4, 0.1)) }, quietos);
       P.s = sobre({ pel: [0, PIE - 0.6, ZS + 1], giro: [0, 3, 0], pi: aba(), pd: reflejo(aba()) }, quietos);
-      ['e', 'c', 'm', 'd', 'v', 'k', 'x'].forEach(function (n) { P[n + '2'] = refleja(P[n]); });
-      var salto = function (r, ka) {
-        /* al despegar, el tobillo del pie del escalón sigue clavado a su camino (sube en línea recta): suelto, el pie se iba primero hacia
-           atrás, arrastrando la punta 1 cm por dentro de la tapa del escalón */
-        return [['c' + r, 0.4, 'suave', T2], ['m' + r, 0.13, 'entra', ka], ['d' + r, 0.08, 'lineal', ka], ['v' + r, 0.17, 'sale', ka], ['k' + r, 0.2, 'entra', T2],
-                ['c' + r, 0.24, 'sale', T2], ['e' + r, 0.55, 'suave', T2], ['e' + r, 0.6, null, T2]];
+      ['e', 'c', 'm', 'd', 'v', 'k', 'q', 'x'].forEach(function (n) { P[n + '2'] = refleja(P[n]); });
+      /* todo el salto va con los dos tobillos clavados a su camino (rectas): el del escalón gira sobre su bola mientras empuja (enBola)
+         y, al despegar, sube derecho (suelto, el pie se iba primero hacia atrás, arrastrando la punta 1 cm por dentro de la tapa) */
+      var salto = function (r) {
+        return [['c' + r, T_BAJ, 'suave', T2], ['m' + r, T_EMP, 'entra', T2], ['d' + r, T_SUB, 'lineal', T2], ['v' + r, T_VUE, 'sale', T2], ['k' + r, T_CAE, 'entra', T2],
+                ['q' + r, T_AMO, 'sale', T2], ['e' + r, 0.55, 'suave', T2], ['e' + r, 0.6, null, T2]];
       };
       var cambio = function (r, o) { return [['x' + r, 0.5, 'entra', T2], ['s', 0.42, 'sale', T2], ['x' + o, 0.45, 'entra', T2], ['e' + o, 0.5, 'sale', T2], ['e' + o, 0.5, null, T2]]; };
-      var tS = 0.4 + 0.13 + 0.08 + 0.17 + 0.2 + 0.24 + 0.55 + 0.6;
+      var tS = T_BAJ + T_EMP + T_SUB + T_VUE + T_CAE + T_AMO + 0.55 + 0.6;
       return {
         vista: [[-66, 12], [-112, 12]], rastro: 'pel', esfuerzo: [0, 1, 2, 13, 14, 15], zoom: 0.92, clavos: T2, enBola: T2,
         material: [['escalon', { med: [86, H, 40], en: [0, 38] }]],
         posturas: P, inicio: 'e', encuadra: ['e', 'v', 's'],
-        rep: salto('', ['td']).concat(cambio('', '2'), salto('2', ['ti']), cambio('2', '')),
+        rep: salto('').concat(cambio('', '2'), salto('2'), cambio('2', '')),
         pasos: ['e', 'rep', 'rep', { rep: tS }]
       };
     })();
@@ -1309,6 +1347,103 @@
       return sec;
     }
 
+    /* (nota 173) SUBIR A ZANCADAS DE DOS EN DOS, DE UNA PIEZA. Con zancadasArriba(…, 2) cada zancada eran tres posturas (empuje,
+       vuelo y caída) unidas en línea recta: en cada una la cadera cambiaba de velocidad de golpe (hasta 190 cm/s), y en la del vuelo la
+       pierna de atrás no llegaba a donde se le pedía (82 cm de la cadera al tobillo; la pierna mide 78): iba recta del todo, y al
+       soltarla la rodilla daba 5 cm atrás y 8 adelante en dos cuadros (746 cm/s: el tirón de la ficha 783 de la auditoría V13).
+       Ahora la zancada sale de unas cuentas, como el trote (carrera, más arriba), y se saca una postura cada 5 o 6 centésimas:
+       · la cadera avanza a velocidad constante (dos huellas por zancada) y sube como lo que es: en el vuelo, algo que cae (despega
+         subiendo a 1,8 m/s y toca bajando a 0,4: en una escalera se pisa casi en lo más alto del vuelo); en el apoyo, empujada
+         desde esa velocidad hasta la del despegue. Al empezar sale de parada (con su contramovimiento) y al acabar frena en 26 cm;
+       · el pie apoyado gira sobre su bola (cae con el talón a 15°, cede y despega a 45°); el que va por el aire sigue una curva
+         suave del despegue a la pisada, por encima de los cantos, y nunca queda más lejos de la cadera de lo que mide la pierna;
+       · los brazos van como un péndulo, al revés que las piernas.
+       tob(j): dónde pisa el tobillo en el peldaño j (a 3 cm del canto: se pisa con la parte de delante; en el suelo, a 22 cm de la
+       escalera; en el rellano, a 20 de su canto). Devuelve la secuencia: de pie abajo (…r) a de pie en el rellano (…fin) */
+    function zancadasDeDos(P, pre, Z0, nT) {
+      var TF = 0.22, TS = 0.26, T0 = 0.36, TFIN = 0.6, TZ = TF + TS, n = nT / 2, SUBE = 2 * CO;
+      var VY1 = SUBE / TZ + G_CM * TF / 2, VY0 = VY1 - G_CM * TF, AS = (VY1 - VY0) / TS, DF = (VY1 + VY0) / 2 * TF;   /* despega subiendo a VY1 y toca a VY0 */
+      var VZ = 2 * HU / TZ, ZP = 18.5, YP = 90;                 /* a cuánto avanza; y dónde va la cadera al despegar: por delante del tobillo que empuja y por encima de su peldaño */
+      var tob = function (jj) { return jj <= 0 ? Z0 - 22 : jj >= nT ? Z0 + (nT - 1) * HU + 20 : Z0 + (jj - 1) * HU + 3; };
+      var tp = function (i) { return T0 + (i - 1) * TZ; }, tl = function (i) { return tp(i) + TF; }, tN = tl(n), tFin = tN + TFIN;
+      var z0 = tob(0), zN = z0 + ZP + VZ * (tN - T0), tFrena = 2 * (tob(nT) - zN) / VZ, yN = (nT - 2) * CO + YP + DF, yFin = nT * CO + PIE - 0.5;
+      var uno = function (pts, w, m0, m1) { return porPuntos(pts, w, m0, m1)[0]; };
+      /* la cadera: [y, z] y lo que se inclina */
+      var cadera = function (t) {
+        var i, s, u, z, y, lean = 20;
+        if (t <= T0) { z = uno([[0, z0 - 3], [T0, z0 + ZP]], t, [0], [VZ]); y = uno([[0, 78], [T0, YP]], t, [0], [VY1]); lean = uno([[0, 22], [T0, 20]], t, [0], [0]); }
+        else if (t >= tN) {
+          u = t - tN; z = u >= tFrena ? tob(nT) : zN + VZ * u - VZ / tFrena * u * u / 2;
+          y = uno([[tN, yN], [tFin, yFin]], Math.min(t, tFin), [VY0], [0]); lean = uno([[tN, 20], [tFin, 0]], Math.min(t, tFin), [0], [0]);
+        } else {
+          i = Math.min(n, Math.floor((t - T0) / TZ + 1e-9) + 1); s = t - tp(i); z = z0 + ZP + VZ * (t - T0);
+          if (s <= TF) y = (2 * i - 2) * CO + YP + VY1 * s - G_CM * s * s / 2;
+          else { u = s - TF; y = (2 * i - 2) * CO + YP + DF + VY0 * u + AS * u * u / 2; }
+        }
+        return { y: y, z: z, lean: lean };
+      };
+      /* el talón del pie apoyado: en el primer empuje (de parado), en una zancada y en el rellano, al acabar */
+      var talon0 = function (t) { var u = entre(t / T0, 0, 1); return 45 * u * u * u; };
+      var talon = function (u) { return uno([[0, 15], [0.09, 9], [TS, 45]], u, [-100], [300]); };
+      var talonFin = function (u) { return u >= 0.2 ? 0 : uno([[0, 15], [0.2, 0]], u, [-100], [0]); };
+      /* el pie por el aire, desde que despega del peldaño m (en «s» segundos): [y, z, lo que la punta mira al suelo] */
+      /* (al despegar sale como iba girando sobre su bola, hacia delante, y sube casi a plomo: la punta, que mira al suelo, tiene que
+         pasar de la altura del peldaño siguiente antes de adelantarse, o se mete en su contrahuella) */
+      var Y45 = tobY(45), Z45 = D.bola - bolaZ(45), Y15 = tobY(15), Z15 = D.bola - bolaZ(15), SALE = [16, 81, 0], CAE = [-90, 55, 1];
+      var FR = [0, 0.055, 0.2165, 0.4634, 0.7293, 0.9193, 1], TA = [0, 0.11, 0.22, 0.35, 0.48, 0.59, TF + TZ], YA = [Y45, 38, 60, 70, 86, 90, SUBE * 2 + Y15], CA = [0.71, 0.72, 0.6, 0.4, 0.2, 0.12, 0.26];
+      var vuelo = function (m, s) {                                 /* de m a m + 4: una zancada entera por el aire */
+        var L = tob(m + 4) - tob(m) + Z15 - Z45, pts = TA.map(function (ta, q) { return [ta, m * CO + YA[q], tob(m) + Z45 + L * FR[q], CA[q]]; });
+        return porPuntos(pts, s, SALE, CAE);
+      };
+      var vuelo0 = function (t) {                                   /* el primer pie, del suelo al peldaño 2: sube a plomo hasta pasar de la altura del primer peldaño, y entonces va hacia delante */
+        return porPuntos([[0, D.tobillo, z0, 0], [0.16, 33, z0 - 2, 0.3], [0.36, 52, z0 + 27, 0.18], [0.47, 58, z0 + 47, 0.1], [T0 + TF, SUBE + Y15, tob(2) + Z15, 0.26]], t, [0, 0, 0], CAE);
+      };
+      var TLL = 0.72, vueloFin = function (s) {                     /* el último, del peldaño nT − 2 al rellano, junto al otro: se posa plano y sin golpe */
+        var m = nT - 2;
+        return porPuntos([[0, m * CO + Y45, tob(m) + Z45, 0.71], [0.11, m * CO + 38, tob(m) + 15, 0.72], [0.22, m * CO + 58, tob(m) + 30, 0.6], [0.46, m * CO + 52, tob(m) + 62, 0.3], [TLL, nT * CO + D.tobillo, tob(nT), 0]], Math.min(s, TLL), SALE, [0, 0, 0]);
+      };
+      var enAire = function (v) { return { a: [v[0], v[1]], cae: entre(v[2], 0, 0.95) }; };
+      /* cada pie, en el instante t: sus apoyos ([desde, hasta, peldaño]: el derecho empuja desde el suelo y la zancada c cae en el
+         peldaño 2c, un pie cada vez) y, entre uno y otro, por el aire. En el instante justo en que pisa o despega cuenta como apoyado
+         (el pie apoyado se dobla por la bola; el que va por el aire, no: de punta, la puntera se metería en el peldaño) */
+      var apoyos = { i: [], d: [[-Infinity, tp(1), 0]] }, c;
+      for (c = 1; c <= n; c++) apoyos[c % 2 ? 'i' : 'd'].push([tl(c), c < n ? tp(c + 1) : Infinity, 2 * c]);
+      var pie = function (k, t) {
+        var L = apoyos[k], q, a = null, hay = false;
+        for (q = 0; q < L.length; q++) {
+          if (t >= L[q][0] - 1e-6 && t <= L[q][1] + 1e-6) return L[q][2] <= 0 ? { f: z0, talon: talon0(Math.max(t, 0)) } : { f: tob(L[q][2]), alto: L[q][2] * CO, talon: L[q][2] >= nT ? talonFin(t - L[q][0]) : talon(entre(t - L[q][0], 0, TS)) };
+          if (L[q][1] < t) a = L[q]; else hay = true;
+        }
+        if (!a) return enAire(vuelo0(t));
+        if (hay) return enAire(vuelo(a[2], t - a[1]));
+        return t - a[1] >= TLL ? { f: tob(nT), alto: nT * CO } : enAire(vueloFin(t - a[1]));
+      };
+      /* los brazos: un péndulo, con el brazo contrario delante al pisar; de parado, desde donde espera, y al acabar, a media altura */
+      var W = Math.PI / TZ, pendulo = function (t) { return -0.85 * Math.cos(W * (t - tl(1))); };
+      var brazos = function (t) {
+        if (t <= T0) return uno([[0, 0.6], [T0, pendulo(T0)]], t, [0], [0.85 * W * Math.sin(W * (T0 - tl(1)))]);
+        if (t >= tN) return uno([[tN, pendulo(tN)], [tFin, 0]], Math.min(t, tFin), [0], [0]);
+        return pendulo(t);
+      };
+      var sec = [], antes = 0, pon = function (nombre, t, dt, modo) {
+        var c = cadera(t), f = brazos(t);
+        P[pre + nombre] = sobre(andando(1, { pel: [0, c.y, c.z], lean: c.lean, pi: pie('i', t), pd: pie('d', t) }), brazosCorre(f, -f));
+        sec.push([pre + nombre, dt == null ? t - antes : dt, modo || 'lineal', T2]); antes = t;
+      };
+      var i, q, NE = 6, NF = 4, NS = 4, NP = 8;
+      pon('r', 0, 0.34, 'suave');
+      for (q = 1; q <= NE; q++) pon('e' + q, T0 * q / NE);
+      for (i = 1; i <= n; i++) {
+        for (q = 1; q <= NF; q++) pon((q === NF ? 'l' : q === NF / 2 ? 'v' : 'v' + q + '_') + i, tp(i) + TF * q / NF);
+        if (i < n) for (q = 1; q <= NS; q++) pon((q === NS ? 'p' : 'a' + q + '_') + (i + 1), tl(i) + TS * q / NS);
+      }
+      for (q = 1; q <= NP; q++) pon('f' + q, tN + TFIN * q / NP);
+      /* y, ya parado, baja los brazos */
+      P[pre + 'fin'] = sobre(andando(1, { pel: [0, yFin, tob(nT)], pi: { f: tob(nT), alto: nT * CO }, pd: { f: tob(nT), alto: nT * CO } }), { b: aLosLados(12), m: SUELTA });
+      sec.push([pre + 'fin', 0.4, 'suave', T2]);
+      return sec;
+    }
+
     /* el sprint escaleras arriba: tras calentar, busca una escalera al aire libre, como la grada de un estadio, y sube un tramo
        corriendo tan rápido como puede; vuelve al punto de partida y recupera caminando antes de volver a subir. Lo tercero es un aviso */
     COREO['sprint-escaleras'] = (function () {
@@ -1339,7 +1474,7 @@
         /* los dos últimos pasos acaban planos y donde empezó: de ahí sale hacia la escalera */
         retoca: function (q, e, i, n) { if (i >= n - 2) { q.th = [e.thL, e.thM, 0]; q.k = [e.kL, e.kM, 5]; q.queda = [q.lado === 'i' ? 9 : -9, 0]; } } });
       for (k in J.P) P[k] = corrida(J.P[k], [0, zA]);
-      var sube = zancadasArriba(P, 'z', Z0, NT, 2), s2 = [[J.fin, 0.5, null, T2]].concat(sube);
+      var sube = zancadasDeDos(P, 'z', Z0, NT), s2 = [[J.fin, 0.5, null, T2]].concat(sube);
       var dur = function (s) { var t = 0; s.forEach(function (q) { t += q[1]; }); return Math.ceil(t * 10) / 10 + 0.3; };
       return {
         vista: [[-80, 9], [-138, 14]], clavos: T2, enBola: T2, zoom: 0.98, sinDemora: true,

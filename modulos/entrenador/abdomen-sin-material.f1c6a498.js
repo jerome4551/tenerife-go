@@ -9,17 +9,17 @@
   var T = window.TG_ENTRENADOR;
   if (!T || typeof T._trozo !== 'function') return;
   T._trozo('abdomen-sin-material', function (N) {
-    var ALTO_MUN = N.ALTO_MUN, C = N.C, COREO = N.COREO, CRUZ_SUELTA = N.CRUZ_SUELTA, D = N.D, EN_SUELO = N.EN_SUELO, MATERIAL = N.MATERIAL,
-        PIE = N.PIE, PIES_PUNTA = N.PIES_PUNTA, RAD = N.RAD, SUELTA = N.SUELTA, SUPINO_SUELO = N.SUPINO_SUELO, TOB_PUNTA = N.TOB_PUNTA, V = N.V,
-        aDosBrazos = N.aDosBrazos, aLosLados = N.aLosLados, aUnBrazo = N.aUnBrazo, abre = N.abre, aplicar = N.aplicar, apoyada = N.apoyada,
-        arco = N.arco, bajoZapa = N.bajoZapa, baseDe = N.baseDe, baseEjes = N.baseEjes, busca = N.busca, colgando = N.colgando, cruz = N.cruz,
-        cruzadosEnPecho = N.cruzadosEnPecho, cruzandoEnPecho = N.cruzandoEnPecho, cuelga = N.cuelga, cuelloEnLinea = N.cuelloEnLinea,
-        curva = N.curva, deTalon = N.deTalon, deVuelta = N.deVuelta, dosLados = N.dosLados, el = N.el, enSusMuslos = N.enSusMuslos, entre = N.entre,
-        estirado = N.estirado, girar = N.girar, inclinado = N.inclinado, largo = N.largo, lejos = N.lejos, linea = N.linea, manoHacia = N.manoHacia,
-        mas = N.mas, mediaVuelta = N.mediaVuelta, menos = N.menos, mezcla = N.mezcla, miembroAPlano = N.miembroAPlano, movida = N.movida,
-        plano = N.plano, pon = N.pon, por = N.por, punto = N.punto, refleja = N.refleja, reflejo = N.reflejo, resolver = N.resolver,
-        rotada = N.rotada, signo = N.signo, sinParte = N.sinParte, sobre = N.sobre, tabla = N.tabla, tablaAlta = N.tablaAlta,
-        troncoAPlano = N.troncoAPlano, unidad = N.unidad, zapaAPlano = N.zapaAPlano;
+    var ALTO_MUN = N.ALTO_MUN, C = N.C, COREO = N.COREO, CRUZ_SUELTA = N.CRUZ_SUELTA, CURVA = N.CURVA, D = N.D, EN_SUELO = N.EN_SUELO,
+        MATERIAL = N.MATERIAL, PIE = N.PIE, PIES_PUNTA = N.PIES_PUNTA, RAD = N.RAD, SUELTA = N.SUELTA, SUPINO_SUELO = N.SUPINO_SUELO,
+        TOB_PUNTA = N.TOB_PUNTA, V = N.V, aDosBrazos = N.aDosBrazos, aLosLados = N.aLosLados, aUnBrazo = N.aUnBrazo, abre = N.abre,
+        aplicar = N.aplicar, apoyada = N.apoyada, arco = N.arco, bajoZapa = N.bajoZapa, baseDe = N.baseDe, baseEjes = N.baseEjes, busca = N.busca,
+        colgando = N.colgando, cruz = N.cruz, cruzadosEnPecho = N.cruzadosEnPecho, cruzandoEnPecho = N.cruzandoEnPecho, cuelga = N.cuelga,
+        cuelloEnLinea = N.cuelloEnLinea, curva = N.curva, deTalon = N.deTalon, deVuelta = N.deVuelta, dosLados = N.dosLados, el = N.el,
+        enSusMuslos = N.enSusMuslos, entre = N.entre, estirado = N.estirado, girar = N.girar, inclinado = N.inclinado, largo = N.largo,
+        lejos = N.lejos, linea = N.linea, manoHacia = N.manoHacia, mas = N.mas, mediaVuelta = N.mediaVuelta, menos = N.menos, mezcla = N.mezcla,
+        miembroAPlano = N.miembroAPlano, movida = N.movida, plano = N.plano, pon = N.pon, por = N.por, punto = N.punto, quieto = N.quieto,
+        refleja = N.refleja, reflejo = N.reflejo, resolver = N.resolver, rotada = N.rotada, signo = N.signo, sinParte = N.sinParte, sobre = N.sobre,
+        tabla = N.tabla, tablaAlta = N.tablaAlta, troncoAPlano = N.troncoAPlano, unidad = N.unidad, zapaAPlano = N.zapaAPlano;
   /* ───────────────────────── las coreografías: SIN MATERIAL, ABDOMEN Y LUMBARES (bloque 21) ─────────────────────────
      Las fichas de casa y de fuera que trabajan el abdomen y las lumbares sin pedir nada (o una pared, o un banco del parque): las planchas
      sobre las manos y sobre los antebrazos, las de rodillas, las laterales, lo de boca arriba, lo de sentado sobre las manos y lo de pie.
@@ -243,15 +243,28 @@
        más pide, con los hombros del lado de acá de las manos */
     function uve(o) {
       var pie = function (z, y) { var dt = deTalon(o.g), sn = Math.sin(o.g * RAD), cs = Math.cos(o.g * RAD); return { tob: [0, D.tobillo + dt[1] + (y || 0), z - D.bola + dt[0]], t: { punta: [0, -sn, cs], arriba: [0, cs, sn], flex: o.g } }; };
-      var Fi = pie(o.zi, o.yi), Fd = pie(o.zd, o.yd), R = (o.yi ? Fd : o.yd ? Fi : (Fi.tob[2] < Fd.tob[2] ? Fi : Fd)).tob;
+      /* (nota 173) o.manda: el pie al que se ata la cadera (si no se dice, el que pisa; de los dos, el de más atrás) y o.largo, a
+         cuánto de su tobillo (si no, a una pierna estirada); o.brazo: el brazo que se mide (si no, el que más pide) y o.largoBrazo,
+         cuánto mide (si no, estirado). Es lo que deja ir de un paso al siguiente poco a poco: sin ello, la pierna o el brazo que
+         manda cambia de golpe, y el que deja de mandar sale de recto (o llega) de un cuadro al siguiente */
+      var Fi = pie(o.zi, o.yi), Fd = pie(o.zd, o.yd), R = (o.manda === 'i' ? Fi : o.manda === 'd' ? Fd : o.yi ? Fd : o.yd ? Fi : (Fi.tob[2] < Fd.tob[2] ? Fi : Fd)).tob;
+      var LP = o.largo || L_PIERNA, LB = o.largoBrazo || L_BRAZO;
       var P = function (fi) {
-        return { pel: [0, R[1] + L_PIERNA * Math.sin(fi * RAD), R[2] + L_PIERNA * Math.cos(fi * RAD)], giro: [0, 270 - o.eta - fi, 0], cab: [o.cab || 0, 0, 0],
+        return { pel: [0, R[1] + LP * Math.sin(fi * RAD), R[2] + LP * Math.cos(fi * RAD)], giro: [0, 270 - o.eta - fi, 0], cab: [o.cab || 0, 0, 0],
           pi: { a: [10, Fi.tob[1], Fi.tob[2]], polo: [0, -0.4, 1] }, pd: { a: [-10, Fd.tob[1], Fd.tob[2]], polo: [0, -0.4, 1] }, ti: Fi.t, td: Fd.t,
           bi: { a: o.wi, polo: CODO_V }, bd: { a: o.wd, polo: [-CODO_V[0], CODO_V[1], CODO_V[2]] }, mi: o.mi || EN_SUELO, md: o.md || EN_SUELO };
       };
-      var d = function (fi) { var E = resolver(P(fi)); return Math.max(largo(menos(E.i.hom, o.wi)), largo(menos(E.d.hom, o.wd))); }, mejor = 0, dm = 1e9, f, v;
-      for (f = -10; f <= 120; f += 2.5) { v = d(f); if (v < dm) { dm = v; mejor = f; } }
-      return P(dm > L_BRAZO ? mejor : busca(d, L_BRAZO, mejor, Math.min(mejor + 100, 125)));
+      var d = function (fi) { var E = resolver(P(fi)); return o.brazo === 'i' ? largo(menos(E.i.hom, o.wi)) : o.brazo === 'd' ? largo(menos(E.d.hom, o.wd)) : Math.max(largo(menos(E.i.hom, o.wi)), largo(menos(E.d.hom, o.wd))); }, mejor = 0, dm = 1e9, f, v, lo, hi;
+      /* (o.cerca: el ángulo de la postura de al lado; la de ahora queda a un paso corto, y se busca ahí sin recorrerlo todo) */
+      if (o.cerca != null && d(o.cerca - 8) < LB && d(o.cerca + 8) > LB) {
+        lo = o.cerca - 8; hi = o.cerca + 8;
+        for (f = 0; f < 20; f++) { v = (lo + hi) / 2; if (d(v) > LB) hi = v; else lo = v; }
+        uve.fi = (lo + hi) / 2;
+      } else {
+        for (f = -10; f <= 120; f += 2.5) { v = d(f); if (v < dm) { dm = v; mejor = f; } }
+        uve.fi = dm > LB ? mejor : busca(d, LB, mejor, Math.min(mejor + 100, 125));
+      }
+      return P(uve.fi);
     }
     /* el gusano: de pie, tensa el abdomen y se inclina desde la cadera, con las rodillas casi estiradas, hasta apoyar las manos en el suelo
        delante de él; avanza con las manos a pasos cortos, sin mover los pies, hasta quedar en plancha alta, con la espalda, la cadera y la
@@ -266,17 +279,20 @@
       var de_u = function (u) { return { eta: 30 + 150 * u, g: 70 * Math.pow(entre(u, 0, 1), 1.2), cab: -40 + 24 * u }; };
       var mano = function (sg, z, y) { return [sg * 19, ALTO_MUN + (y || 0), z]; };
       /* las manos salen: los pies, en ZB; zi y zd, dónde va cada mano */
-      var conManos = function (zi, zd, sube) {
-        var o = de_u(((zi + zd) / 2 - ZB - D0) / TR);
-        o.zi = ZB; o.zd = ZB; o.wi = mano(1, zi, sube === 'i' ? 7 : 0); o.wd = mano(-1, zd, sube === 'd' ? 7 : 0);
+      var conManos = function (zi, zd, sube, alto, ata) {
+        var o = de_u(((zi + zd) / 2 - ZB - D0) / TR), y = alto == null ? 7 : alto, k;
+        o.zi = ZB; o.zd = ZB; o.wi = mano(1, zi, sube === 'i' ? y : 0); o.wd = mano(-1, zd, sube === 'd' ? y : 0);
         if (sube === 'i') o.mi = EN_AIRE; if (sube === 'd') o.md = EN_AIRE;
+        for (k in (ata || {})) o[k] = ata[k];
         return uve(o);
       };
       /* los pies vienen: las manos, en W; zi y zd, dónde va la bola de cada pie */
-      var conPies = function (zi, zd, sube) {
-        var o = de_u(1 - ((zi + zd) / 2 - ZB) / TR);
+      var conPies = function (zi, zd, sube, alto, ata) {
+        var o = de_u(1 - ((zi + zd) / 2 - ZB) / TR), y = alto == null ? 5 : alto, k;
         o.zi = zi; o.zd = zd; o.wi = mano(1, W[2]); o.wd = mano(-1, W[2]);
-        if (sube === 'i') o.yi = 5; if (sube === 'd') o.yd = 5;
+        if (sube === 'i') o.yi = y; if (sube === 'd') o.yd = y;
+        for (k in (ata || {})) o[k] = ata[k];
+        if (o.masEta) o.eta += o.masEta;
         return uve(o);
       };
       /* los pasos de dos que se turnan: el primero y el último de «a», de medio paso; devuelve la lista de [quién, de dónde, a dónde] */
@@ -285,18 +301,48 @@
         for (k = 0; k < 2 * n + 1; k++) { q = k % 2 ? 'b' : 'a'; dz = k === 0 || k === 2 * n ? h : 2 * h; l.push([q, z[q], z[q] + dz, z[q === 'a' ? 'b' : 'a']]); z[q] += dz; }
         return l;
       };
-      var sale = [], viene = [];
-      turnos(ZB + D0, TR, 3).forEach(function (q, k) {
-        var izq = q[0] === 'a', m = (q[1] + q[2]) / 2;
-        P['m' + k] = izq ? conManos(m, q[3], 'i') : conManos(q[3], m, 'd'); P['n' + k] = izq ? conManos(q[2], q[3]) : conManos(q[3], q[2]);
-        sale.push(['m' + k, 0.17, 'entra', K4], ['n' + k, 0.17, 'sale', K4]);
-      });
-      turnos(ZB, TR, 4).forEach(function (q, k) {
-        var izq = q[0] === 'a', m = (q[1] + q[2]) / 2;
-        P['p' + k] = izq ? conPies(m, q[3], 'i') : conPies(q[3], m, 'd'); P['q' + k] = izq ? conPies(q[2], q[3]) : conPies(q[3], q[2]);
-        viene.push(['p' + k, 0.17, 'entra', K4], ['q' + k, 0.17, 'sale', K4]);
-      });
-      P.f = conManos(ZB + D0, ZB + D0); P.pl = conManos(W[2], W[2]);
+      /* (nota 173) CADA PASO, DE UNA PIEZA. Cada paso de una mano o de un pie eran dos tramos por una postura a medio camino («entra»
+         y «sale»): ahí la mano o el pie cambiaban de sentido en vertical a toda velocidad, y la pierna (o el brazo) que apoya, que es
+         la que manda, quedaba recta de golpe justo en esa postura: la rodilla daba 6,5 cm en un cuadro y se paraba (356 cm/s: el
+         tirón de la ficha 413 de la auditoría V13; en los brazos, hasta 175). Ahora cada paso son N_G posturas seguidas:
+         · la mano o el pie que avanza arranca y llega sin golpe (suave) y sube y baja a su altura de siempre sin esquina; va
+           SUELTO (no clavado a una recta): así la rodilla o el codo se doblan poco a poco desde rectos, que clavados salían de
+           recto de golpe (cerca de recto, un pelo de acortar es mucho de doblar);
+         · la pierna que apoya se va estirando durante todo el paso y llega a recta frenando; con las manos, el brazo que apoya se
+           va doblando desde recto, igual. Lo que se reparte es lo que la rodilla o el codo se apartan de su recta (h), no lo que
+           mide el miembro: h va con la raíz de lo que se acorta, y repartiendo el largo llegaba a recto a toda velocidad */
+      var N_G = 6, T_G = 0.34, lejos = function (E, k, brazo) { return largo(menos(brazo ? E[k].hom : E[k].cad, brazo ? E[k].mun : E[k].tob)); };
+      /* lo que se aparta la articulación de en medio cuando el miembro (de huesos a y b) mide L; y al revés */
+      var aparta = function (L, a, b) { var p = (a + b + L) / 2; return L >= a + b ? 0 : 2 * Math.sqrt(Math.max(0, p * (p - a) * (p - b) * (p - L))) / L; };
+      var mide = function (h, a, b) { return Math.sqrt(a * a - h * h) + Math.sqrt(b * b - h * h); };
+      var FI = {}, hecha = function (n, Q) { P[n] = Q; FI[n] = uve.fi; return Q; };
+      var deUna = function (lista, pre, k, q, antes, deManos) {
+        var izq = q[0] === 'a', A = izq ? 'i' : 'd', B = izq ? 'd' : 'i', fin = pre + k, j, t, S, z, y, ata, h0, h1, n, a = deManos ? D.brazo : D.muslo, b = deManos ? D.antebrazo : D.pierna;
+        var cl = K4.filter(function (c) { return c !== (deManos ? 'm' : 't') + A; });
+        hecha(fin, deManos ? (izq ? conManos(q[2], q[3], null, 0, { cerca: FI[antes] }) : conManos(q[3], q[2], null, 0, { cerca: FI[antes] })) : (izq ? conPies(q[2], q[3], null, 0, { cerca: FI[antes] }) : conPies(q[3], q[2], null, 0, { cerca: FI[antes] })));
+        var fiFin = FI[fin];
+        var Ea = resolver(P[antes]), giraB = 0;
+        h0 = aparta(lejos(Ea, B, deManos), a, b); h1 = aparta(lejos(resolver(P[fin]), B, deManos), a, b);
+        /* (con los pies) el ángulo entre las piernas y el tronco se cuenta desde la pierna que manda: al pasar a mandar la de delante,
+           que está doblada y sube más derecha, el tronco giraría de golpe lo que va de una a otra. Se lo descuenta al empezar, y lo
+           va devolviendo durante el paso (al acabar, la que manda vuelve a ser la de atrás, recta) */
+        if (!deManos) giraB = Math.atan2(Ea[B].cad[1] - Ea[B].tob[1], Ea[B].cad[2] - Ea[B].tob[2]) / RAD - FI[antes];
+        for (j = 1; j < N_G; j++) {
+          t = j / N_G; S = CURVA.suave(t); z = q[1] + (q[2] - q[1]) * S; y = Math.pow(Math.sin(Math.PI * t), 2); n = pre + k + '_' + j;
+          ata = { cerca: FI[j === 1 ? antes : pre + k + '_' + (j - 1)] };
+          if (deManos) { ata.brazo = B; ata.largoBrazo = mide(h0 + (h1 - h0) * S, a, b); hecha(n, izq ? conManos(z, q[3], 'i', 7 * y, ata) : conManos(q[3], z, 'd', 7 * y, ata)); }
+          else { ata.manda = B; ata.largo = mide(h0 + (h1 - h0) * S, a, b); ata.masEta = -giraB * (1 - S); ata.cerca = (j === 1 ? FI[antes] + giraB : FI[pre + k + '_' + (j - 1)]); hecha(n, izq ? conPies(z, q[3], 'i', 5 * y, ata) : conPies(q[3], z, 'd', 5 * y, ata)); }
+          lista.push([n, T_G / N_G, 'lineal', cl]);
+        }
+        FI[fin] = fiFin;
+        lista.push([fin, T_G / N_G, 'lineal', cl]);
+        return fin;
+      };
+      hecha('f', conManos(ZB + D0, ZB + D0)); hecha('pl', conManos(W[2], W[2]));
+      var sale = [], viene = [], ult = 'f';
+      turnos(ZB + D0, TR, 3).forEach(function (q, k) { ult = deUna(sale, 'n', k, q, ult, true); });
+      ult = 'pl';
+      turnos(ZB, TR, 4).forEach(function (q, k) { ult = deUna(viene, 'q', k, q, ult, false); });
       P.ab = tabla(1.0, { b: { a: W, polo: POLO_W }, cab: [-24, 0, 0] });
       /* de pie, con los pies donde van a estar, y a medio inclinarse: la cadera, atrás, y los brazos, colgando */
       var ZT = ZB - D.bola, pies = { p: { a: [10, D.tobillo, ZT], polo: [0, -0.2, 1] }, t: { punta: [0, 0, 1], arriba: [0, 1, 0] } };
@@ -720,7 +766,13 @@
     var S_SUP = resolver(SUPINO_SUELO).i.hom, TENDIDAS = { e: EN_SUELO_PIERNA, z: 0, c: 0 }, PIES_APOYADOS = { suelo: [11, 60], abre: 4, polo: [0.1, 1, 0.2] };
     var AL_LADO = { b: { a: [26, ALTO_MUN, 18], polo: [1, -0.3, 0] }, m: EN_SUELO };
     var A_45 = { b: { a: [S_SUP[0] + L_BRAZO * 0.7, ALTO_MUN, S_SUP[2] + L_BRAZO * 0.7], polo: [1, -0.3, -0.5] }, m: apoyada([0.7, 0, 0.7]) };
-    var EN_CRUZ = { b: { a: [S_SUP[0] + L_BRAZO - 3, ALTO_MUN, S_SUP[2]], polo: [0, 0.5, 1] }, m: apoyada([1, 0, 0]) };      /* con el codo un pelo doblado: da para seguir en su sitio si el hombro se mueve */
+    /* (nota 173) el codo dobla hacia la cabeza y descansa en el suelo (antes, hacia los pies y a la altura del hombro): con la palma
+       en el suelo, hacia los pies el antebrazo tendría que girar de 131° a 175° (pruebas/muneca.js: «el codo dobla al revés de como
+       mira la palma», nota 143; la ficha 409 de la auditoría V13); hacia la cabeza, queda dentro de lo que gira un antebrazo. El
+       polo, un pelo hacia arriba: quieto, el codo queda a 8 cm del suelo, y cuando el hombro de ese lado baja al rodar la pelvis,
+       a no menos de 4: más bajo, el brazo se hundía en el suelo. Y la mano sigue al antebrazo (los dedos, 20° hacia los pies; antes,
+       derechos hacia fuera): la muñeca quedaba ladeada hasta 24° */
+    var EN_CRUZ = { b: { a: [S_SUP[0] + L_BRAZO - 3, ALTO_MUN, S_SUP[2]], polo: [0, 0.15, -1] }, m: apoyada([0.94, 0, 0.34]) };      /* con el codo un pelo doblado: da para seguir en su sitio si el hombro se mueve */
 
     /* el giro de piernas flexionadas en el aire: boca arriba, con los brazos en cruz y las palmas en el suelo, levanta las piernas con cadera y
        rodillas en ángulo recto, juntas; las gira hacia la izquierda, bajándolas hacia el suelo, sin despegar la parte alta de la espalda ni

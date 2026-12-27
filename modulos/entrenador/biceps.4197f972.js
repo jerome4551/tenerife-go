@@ -13,12 +13,12 @@
         COREO = N.COREO, D = N.D, EN_BARRA_SUP = N.EN_BARRA_SUP, EN_SUELO = N.EN_SUELO, PIE = N.PIE, RAD = N.RAD, SUELTA = N.SUELTA,
         SUPINO = N.SUPINO, SUPINO_SUELO = N.SUPINO_SUELO, aLosLados = N.aLosLados, aUnBrazo = N.aUnBrazo, abre = N.abre, activo = N.activo,
         agarreDe = N.agarreDe, apoyada = N.apoyada, arco = N.arco, bancoParque = N.bancoParque, barraD = N.barraD, busca = N.busca,
-        clavosB = N.clavosB, colgando = N.colgando, conAgarre = N.conAgarre, cuelga = N.cuelga, dosLados = N.dosLados, el = N.el, entre = N.entre,
-        estirado = N.estirado, flexion = N.flexion, flexionG = N.flexionG, girar = N.girar, inclinado = N.inclinado, largo = N.largo, mas = N.mas,
-        mediaVuelta = N.mediaVuelta, menos = N.menos, mezcla = N.mezcla, miraBarra = N.miraBarra, plano = N.plano, por = N.por, punto = N.punto,
-        quieto = N.quieto, refleja = N.refleja, reflejo = N.reflejo, resolver = N.resolver, sentadoAlBorde = N.sentadoAlBorde,
-        sentadoEnParque = N.sentadoEnParque, sentadoEnRespaldo = N.sentadoEnRespaldo, silla5 = N.silla5, sinParte = N.sinParte, sobre = N.sobre,
-        unidad = N.unidad;
+        clavosB = N.clavosB, colgando = N.colgando, conAgarre = N.conAgarre, cuelga = N.cuelga, curva = N.curva, dosLados = N.dosLados, el = N.el,
+        entre = N.entre, estirado = N.estirado, flexion = N.flexion, flexionG = N.flexionG, girar = N.girar, inclinado = N.inclinado,
+        largo = N.largo, mas = N.mas, mediaVuelta = N.mediaVuelta, menos = N.menos, mezcla = N.mezcla, miraBarra = N.miraBarra,
+        paradasDe = N.paradasDe, plano = N.plano, por = N.por, punto = N.punto, quieto = N.quieto, refleja = N.refleja, reflejo = N.reflejo,
+        resolver = N.resolver, sentadoAlBorde = N.sentadoAlBorde, sentadoEnParque = N.sentadoEnParque, sentadoEnRespaldo = N.sentadoEnRespaldo,
+        silla5 = N.silla5, sinParte = N.sinParte, sobre = N.sobre, unidad = N.unidad;
   /* ───────────────────────── las coreografías: BÍCEPS (bloque 6) ─────────────────────────
      Las mismas reglas que en 70-coreografias.js: cada una sale de los pasos verificados de su ficha y no añade técnica
      que la ficha no diga. Van por familias: de pie con una barra, de pie con mancuernas (y con la pesa rusa), en un banco
@@ -641,8 +641,15 @@
         material: [barraD({ ancho: 64 })],
         posturas: { a: miraBarra(cuelga(G), -4, -10), a2: miraBarra(activo(G), -5, -14), p: p, t: t_, s: s },
         encuadra: ['p', 't', 's'],
-        pasos: [{ sec: [['a', 0.9], ['a2', 0.45, 'suave'], ['p', 0.5, 'sale'], ['p', 0.25], ['a2', 1.2, 'freno'], ['a2', 0.35], ['p', 0.5, 'sale']], desde: 'a' },
-                { sec: [['p', 0.5], ['t', 0.6, 'sale']], desde: 'p' },
+        /* (nota 173) La dominada explosiva y el paso por encima de la barra iban con «sale», que es la curva de los saltos: arranca ya
+           lanzada. Desde parado, el codo pasaba de 0 a 8,1 cm de un cuadro al siguiente (486 cm/s: el tirón de la ficha 461 de la
+           auditoría V13), y nadie arranca así colgado de una barra. Van con «empuje», la curva de las subidas medidas a personas
+           (nota 143): arranca sin golpe, llega a su punta antes de la mitad (1,7 veces la media) y frena largo. Sigue siendo
+           «más rápida de lo normal»: medio segundo, por 1,25 de la dominada de siempre. Y antes de la primera se queda un instante
+           con los hombros activos (a2, 0,2 s, que se quitan de la espera colgado): sin esa parada el motor no sabe que arranca de
+           parado (paradasDe) y «empuje» salía lanzada igual */
+        pasos: [{ sec: [['a', 0.7], ['a2', 0.45, 'suave'], ['a2', 0.2], ['p', 0.5, 'empuje'], ['p', 0.25], ['a2', 1.2, 'freno'], ['a2', 0.35], ['p', 0.5, 'empuje']], desde: 'a' },
+                { sec: [['p', 0.5], ['t', 0.6, 'empuje']], desde: 'p' },
                 { sec: [['t', 0.4], ['s', 1.3, 'empuje']], desde: 't' }]
       };
     })();
