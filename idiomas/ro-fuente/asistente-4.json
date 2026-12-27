@@ -2247,7 +2247,10 @@
      "boque(a|o)",
      "(hacer|hago|hacerle|empezar|empiezo|como se (le )?hace) (la |el )?(rcp|reanimacion|masaje cardiaco|boca a boca)",
      "parada (cardiaca|cardiorrespiratoria)",
-     "(rcp|reanimacion|masaje cardiaco|boca a boca) (como se hace|pasos|que hago|como hacer|como hacerlo)"
+     "(rcp|reanimacion|masaje cardiaco|boca a boca) (como se hace|pasos|que hago|como hacer|como hacerlo)",
+     "^(?!.*(cursos?|clases?|taller|titulo|certificado|formacion|monitor|instructor)( [a-z]+){0,5} (rcp|reanimacion|dea|desfibrilador))(?!.*(por|de) (el )?boca a boca).*(^| )(rcp|reanimacion cardiopulmonar|masaje (cardiaco|al corazon)|boca a boca|compresiones toracicas|dea|paro (cardiaco|cardiorrespiratorio))( |$)",
+     "^(la |una )?reanimacion$|(^| )reanimacion (paso a paso|por pasos|pasos|basica|guiada|instrucciones|a un|a una)( |$)|(pasos|guia|instrucciones|maniobras)( [a-z]+){0,2} reanimacion$|(^| )reanimar(lo|la|le)?( a| al|$)",
+     "^(?!.*(implant|marcapasos|subcutaneo|curso|clase)).*(^(un |el |necesito (un )?|busco (un )?)?desfibrilador(es)?$|(^| )desfibrilador(es)? (paso a paso|por pasos|pasos|instrucciones|externo|automatico|semiautomatico|cerca|mas cercano|donde|como (se |lo |usar|poner|funciona))|(como|donde)( [a-z]+){0,2} (us[ao]r?|utiliza[r]?|pon[eg][a-z]*|coloc[a-z]*|hay|esta|encuentro|funciona)( [a-z]+){0,2} desfibrilador(es)?( |$))"
     ]
    },
    "ro": {
@@ -2298,7 +2301,10 @@
      "(respiratie agonica|trage aer rar)",
      "(fac|sa fac|sa ii fac|ii fac|incep|cum se face|cum fac|cum sa fac|cum incep|cum se fac)( [a-z]+){0,2} (rcp|resuscitar[a-z]*|masaj[a-z]* cardiac|respirati[a-z]* gura la gura|gura la gura|compresii toracice)",
      "stop[a-z]* (cardiac|cardiorespirator)",
-     "(rcp|resuscitar[a-z]*|masaj[a-z]* cardiac|gura la gura)( [a-z]+){0,1} (cum se face|pasi|ce fac|cum fac|cum sa fac|pas cu pas)"
+     "(rcp|resuscitar[a-z]*|masaj[a-z]* cardiac|gura la gura)( [a-z]+){0,1} (cum se face|pasi|ce fac|cum fac|cum sa fac|pas cu pas)",
+     "^(?!.*(curs|cursuri|cursul|certificat|diploma|formare|instructor)( [a-z]+){0,5} (rcp|resuscitar[a-z]*|dea|defibrilator)).*((^| )(rcp|cpr|aed|resuscitar[a-z]* cardio[a-z]*|masaj(ul)? cardiac|compresii(le)? toracice|gura la gura)( |$)|^(un )?dea$)",
+     "^resuscitare(a)?$|(^| )resuscitare(a)? (pas|pasi|ghidata|de baza|instructiuni)( |$)|(pasi|pasii|ghid|instructiuni|manevre)( [a-z]+){0,2} resuscitar[a-z]*$|(^| )(sa resuscitez|resuscitez)( |$)",
+     "^(?!.*(implant|stimulator|pacemaker|curs)).*(^(un |caut un )?defibrilator(ul|ului|oare)?$|(^| )defibrilator(ul|ului)? (pas|pasi|instructiuni|cum|unde|extern|automat|aproape)( |$)|(cum|unde)( [a-z]+){0,2} (folose[a-z]*|utiliz[a-z]*|functioneaza|pun|este|e|gasesc|gaseste)( [a-z]+){0,2} defibrilator(ul|ului)?( |$))"
     ]
    }
   },

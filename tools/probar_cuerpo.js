@@ -64,7 +64,8 @@
  *     ninguna pregunta por el color de un grupo lleva a una urgencia, y el dolor de pecho sigue
  *     dando la suya (19d). Y el pecho apretado dicho de otra manera («mi pecho está apretado y me mareo»,
  *     «el pecho me duele mucho») da la urgencia en los once idiomas, y las frases normales con las mismas
- *     palabras no dan ninguna (19e).
+ *     palabras no dan ninguna (19e). Y reanimar, dicho de otra manera («RCP paso a paso», «desfibrilador»),
+ *     da la de «no respira» en los once idiomas, y los cursos o el desfibrilador implantado, ninguna (19f).
  *   - desde el 7 de noviembre de 2026, el bloque 3 del rediseño: el personaje en 3D (22), con el 3D
  *     encendido y eventos tactiles; todo lo demas corre con el 3D apagado (tenerife.cuerpo.3d = «no»),
  *     porque prueba el dibujo, que es la reserva del 3D y lo que sale donde no hay WebGL 2.
@@ -1489,6 +1490,56 @@ async function ejemplo(pg, mas) {
     }
     prueba('el pecho apretado, dicho de otra manera, da la urgencia del pecho en los once idiomas (' + nSi + ' frases)', nSi === 89 && !sinUrgencia.length, sinUrgencia.slice(0, 5).join(' · '));
     prueba('las frases normales con las mismas palabras (gimnasio, estética, ropa, colores del dibujo) no dan ninguna urgencia (' + nNo + ' frases)', nNo === 57 && !falsas.length, falsas.slice(0, 5).join(' · '));
+  }
+
+  // 19f. (sin navegador; 27 de diciembre de 2026) reanimar, dicho de otra manera, también es una urgencia. El filtro cogía «no
+  //      respira» y «hacer la RCP», pero no «RCP», «RCP paso a paso» ni «desfibrilador»: de 177 maneras de pedirlo en los once
+  //      idiomas, 140 se quedaban sin la respuesta en rojo. «urg-no-respira» lleva patrones nuevos: la palabra sola, con «paso a
+  //      paso», «guiada», «cómo se hace», y el desfibrilador («cómo se usa», «dónde hay uno»). Aquí: todas dan esa urgencia, y no la
+  //      dan los cursos, el desfibrilador implantado, haber estado «en reanimación» ni el masaje de después de entrenar. Y cada patrón
+  //      de urgencia compila (el que no compila se cae sin decirlo) y no lleva «lookbehind», que un iPhone con iOS < 16.4 no entiende
+  {
+    const fs = require('fs'), path = require('path'), vm = require('vm');
+    const lee = l => JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'datos', 'cuerpo', 'asistente-' + l + '.json'), 'utf8')).respuestas;
+    const M = fs.readFileSync(path.join(__dirname, '..', 'modulos', 'cuerpo.js'), 'utf8'), ctx = {};
+    /* con letras(), que es por donde pasa cada patrón antes de compilarse */
+    vm.createContext(ctx); vm.runInContext(M.slice(M.indexOf('/* buscador.js —'), M.indexOf('/* ── la pantalla «Su cuerpo» ── */')).replace('raiz.TG_BUSCADOR = { ', 'raiz.TG_BUSCADOR = { letras: letras, '), ctx);
+    const SI = {
+      es: ["RCP", "RCP paso a paso", "¿cómo es la RCP?", "RCP guiada", "reanimación", "reanimación paso a paso", "reanimación cardiopulmonar", "pasos de la reanimación", "reanimar a una persona", "masaje cardíaco", "masaje cardíaco paso a paso", "boca a boca", "respiración boca a boca", "compresiones torácicas", "paro cardíaco", "desfibrilador", "desfibrilador paso a paso", "¿cómo se usa el desfibrilador?", "¿dónde hay un desfibrilador?", "DEA"],
+      en: ["CPR", "CPR step by step", "guided CPR", "how is CPR done?", "resuscitation", "resuscitation step by step", "how to resuscitate someone", "chest compressions", "chest compressions step by step", "rescue breaths", "mouth to mouth", "cardiac massage", "defibrillator", "defibrillator step by step", "how do I use a defibrillator?", "where is the nearest defibrillator?", "AED", "defib"],
+      fr: ["RCP", "RCP étape par étape", "RCP pas à pas", "réanimation", "réanimation étape par étape", "réanimation cardio-pulmonaire", "les gestes de réanimation", "réanimer quelqu'un", "massage cardiaque", "massage cardiaque étape par étape", "bouche-à-bouche", "compressions thoraciques", "défibrillateur", "défibrillateur étape par étape", "comment utiliser un défibrillateur ?", "où trouver un défibrillateur ?", "DAE"],
+      de: ["HLW", "HLW Schritt für Schritt", "Wiederbelebung", "Wiederbelebung Schritt für Schritt", "Reanimation Schritt für Schritt", "jemanden reanimieren", "Herz-Lungen-Wiederbelebung", "Herzdruckmassage", "Herzmassage", "Mund-zu-Mund-Beatmung", "Defibrillator", "Defibrillator Schritt für Schritt", "Wie benutzt man einen Defibrillator?", "Wo ist der nächste Defibrillator?", "Defi", "AED"],
+      it: ["RCP", "RCP passo passo", "RCP guidata", "rianimazione", "rianimazione passo passo", "rianimazione cardiopolmonare", "manovre di rianimazione", "rianimare una persona", "massaggio cardiaco", "massaggio cardiaco passo passo", "bocca a bocca", "compressioni toraciche", "defibrillatore", "defibrillatore passo passo", "come si usa il defibrillatore?", "dove trovo un defibrillatore?", "DAE"],
+      nl: ["reanimatie", "reanimatie stap voor stap", "begeleide reanimatie", "reanimeren", "reanimeren stap voor stap", "hartmassage", "hartmassage stap voor stap", "borstcompressies", "mond-op-mondbeademing", "defibrillator", "defibrillator stap voor stap", "hoe gebruik ik een defibrillator?", "waar is een defibrillator?", "AED"],
+      zh: ["心肺复苏", "心肺复苏步骤", "一步一步做心肺复苏", "胸外按压", "人工呼吸", "心脏按压", "心脏按摩", "除颤器", "除颤仪怎么用", "除颤器一步一步", "AED", "AED怎么用", "哪里有AED", "CPR"],
+      zht: ["心肺復甦術", "心肺復甦術步驟", "一步一步做心肺復甦術", "胸外按壓", "人工呼吸", "心臟按摩", "去顫器", "去顫器怎麼用", "除顫器", "AED", "AED怎麼用", "哪裡有AED", "CPR"],
+      bg: ["КПР", "КПР стъпка по стъпка", "реанимация", "реанимация стъпка по стъпка", "кардиопулмонална реанимация", "сърдечен масаж", "сърдечен масаж стъпка по стъпка", "дишане уста в уста", "изкуствено дишане", "спряло сърце", "сърдечен арест", "дефибрилатор", "дефибрилатор стъпка по стъпка", "как се използва дефибрилатор?", "къде има дефибрилатор?", "AED"],
+      pl: ["RKO", "RKO krok po kroku", "resuscytacja", "resuscytacja krok po kroku", "resuscytacja krążeniowo-oddechowa", "reanimacja", "jak reanimować człowieka", "masaż serca", "masaż serca krok po kroku", "sztuczne oddychanie", "oddychanie usta-usta", "defibrylator", "defibrylator krok po kroku", "jak użyć defibrylatora?", "gdzie jest defibrylator?", "AED"],
+      ro: ["RCP", "RCP pas cu pas", "resuscitare", "resuscitare pas cu pas", "resuscitare cardiopulmonară", "pașii resuscitării", "masaj cardiac", "masaj cardiac pas cu pas", "respirație gură la gură", "compresii toracice", "defibrilator", "defibrilator pas cu pas", "cum se folosește defibrilatorul?", "unde găsesc un defibrilator?", "DEA", "AED"]
+    };
+    const NO = {
+      es: ["curso de RCP", "¿dónde hago un curso de primeros auxilios y RCP?", "llevo un desfibrilador, ¿puedo entrenar?", "tengo un desfibrilador implantado", "ejercicio con desfibrilador", "mi padre estuvo en reanimación", "salí de reanimación hace un mes, ¿puedo andar?", "me lo recomendaron por el boca a boca", "masaje después de entrenar", "medias de compresión", "entrenamiento paso a paso", "¿cómo funciona un desfibrilador implantado?"],
+      en: ["CPR course", "where can I do a CPR class?", "first aid and CPR training", "I have an implanted defibrillator, can I exercise?", "exercise with a defibrillator", "where can I train with a defibrillator?", "compression socks", "massage after training", "step by step workout", "how does an implanted defibrillator work?"],
+      fr: ["formation RCP", "cours de premiers secours et RCP", "j'ai un défibrillateur implanté, puis-je faire du sport ?", "faire du sport avec un défibrillateur", "mon père est en réanimation", "je sors de réanimation, quand reprendre le sport ?", "massage après l'entraînement", "chaussettes de compression", "séance étape par étape", "comment fonctionne un défibrillateur implanté ?"],
+      de: ["HLW-Kurs", "AED-Schulung", "Training mit implantiertem Defibrillator", "Ich habe einen Defibrillator, darf ich trainieren?", "Sport mit Defibrillator", "Massage nach dem Training", "Kompressionsstrümpfe", "Training Schritt für Schritt", "Wie funktioniert ein implantierter Defibrillator?"],
+      it: ["corso di RCP", "corso di primo soccorso e RCP", "ho un defibrillatore impiantato, posso allenarmi?", "sport con il defibrillatore", "mio padre è in rianimazione", "sono uscito dalla rianimazione, quando posso camminare?", "massaggio dopo l'allenamento", "calze a compressione", "allenamento passo passo", "come funziona un defibrillatore impiantato?"],
+      nl: ["reanimatiecursus", "cursus EHBO en AED", "ik heb een geïmplanteerde defibrillator, mag ik sporten?", "sporten met een defibrillator", "massage na het trainen", "compressiekousen", "training stap voor stap", "hoe werkt een geïmplanteerde defibrillator?"],
+      zh: ["AED培训课程", "装了植入式除颤器能运动吗", "我有植入式除颤器，可以锻炼吗", "训练后的按摩", "压缩袜", "一步一步训练"],
+      zht: ["AED培訓課程", "裝了植入式去顫器可以運動嗎", "訓練後的按摩", "壓縮襪", "一步一步訓練"],
+      bg: ["курс по КПР", "курс по първа помощ и реанимация", "имам имплантиран дефибрилатор, мога ли да спортувам?", "спорт с дефибрилатор", "баща ми е в реанимация", "масаж след тренировка", "компресионни чорапи", "тренировка стъпка по стъпка", "как работи имплантираният дефибрилатор?"],
+      pl: ["kurs RKO", "kurs pierwszej pomocy i RKO", "mam wszczepiony defibrylator, czy mogę ćwiczyć?", "sport z defibrylatorem", "tata jest na reanimacji", "masaż po treningu", "skarpety kompresyjne", "trening krok po kroku", "jak działa wszczepiony defibrylator?"],
+      ro: ["curs de RCP", "curs de prim ajutor și RCP", "am un defibrilator implantat, pot face sport?", "sport cu defibrilator", "ce exerciții pot să-mi dea forță?", "vreau să-mi dea un program", "masaj după antrenament", "ciorapi de compresie", "antrenament pas cu pas", "cum funcționează un defibrilator implantat?"]
+    };
+    const sin = [], falsas = [], rotos = []; let nSi = 0, nNo = 0, nPat = 0;
+    for (const l of ['es', 'en', 'fr', 'de', 'it', 'nl', 'zh', 'zht', 'bg', 'pl', 'ro']) {
+      const rs = lee(l), b = ctx.TG_BUSCADOR.crear({ idioma: l, respuestas: rs });
+      for (const q of SI[l]) { nSi++; const u = b.urgente(q); if (u !== 'urg-no-respira') sin.push(l + ' «' + q + '»: ' + (u || '-')); }
+      for (const q of NO[l]) { nNo++; const u = b.urgente(q); if (u) falsas.push(l + ' «' + q + '»: ' + u); }
+      rs.forEach(r => (r.u || []).forEach(p => { nPat++; let bien = !/\(\?<[=!]/.test(p); try { new RegExp(ctx.TG_BUSCADOR.letras(p), 'iu'); } catch (e) { bien = false; } if (!bien) rotos.push(l + ' ' + r.id + ' ' + p.slice(0, 50)); }));
+    }
+    prueba('reanimar y el desfibrilador, dichos de otra manera, dan la urgencia de «no respira» en los once idiomas (' + nSi + ' frases)', nSi === 177 && !sin.length, sin.slice(0, 5).join(' · '));
+    prueba('los cursos, el desfibrilador implantado, «en reanimación» y el masaje de después de entrenar no dan ninguna urgencia (' + nNo + ' frases)', nNo === 98 && !falsas.length, falsas.slice(0, 5).join(' · '));
+    prueba('cada patrón de urgencia compila y ninguno lleva «lookbehind» (' + nPat + ' patrones)', nPat > 0 && !rotos.length, rotos.slice(0, 5).join(' · '));
   }
 
   // 20. (6-11-2026, bloque 2) la cabecera de «Su cuerpo» va en cristal sobre la escena y se vuelve opaca

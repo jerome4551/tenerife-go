@@ -16955,6 +16955,25 @@ una sola regla para todas las hojas de «Su cuerpo» y para los tres modos, y ni
 vídeo. Con el fondo de antes, cuatro de los seis se ponen en rojo. Y en los tres modos, medido aparte: 72 capturas sin ninguna mal; con el
 fondo de antes, 35 de 36.
 
+## El asistente de «Su cuerpo»: «RCP» y «desfibrilador» también llevan a la urgencia (27 de diciembre)
+
+**El fallo.** Estaba publicado. El asistente reconocía «no respira» o «hacer la RCP», pero no «RCP», «RCP paso a paso», «reanimación» ni
+«desfibrilador». De 177 maneras de pedirlo, en los once idiomas, 37 daban la respuesta como se debe: en rojo y con el botón de llamar al 112.
+Otras 54 daban la misma, sin el rojo ni el botón; 21, solo como una más en una lista de preguntas; y 65 no la daban: 15 otra urgencia, 15 una
+respuesta que no tenía que ver («RCP paso a paso», la de estar sentado todo el día), 23 una lista sin ella y 12 nada. Se vio al buscar
+preguntas para la sesión guiada.
+
+**El arreglo** (`asistente-*.json`). 27 patrones nuevos en esa respuesta, en los once idiomas. Ninguno de los de antes se quita ni se cambia, y
+la respuesta es la misma, palabra por palabra.
+
+**Lo que se deja fuera, a propósito.** Los cursos de RCP, llevar un desfibrilador implantado, haber estado «en reanimación» y el masaje de
+después de entrenar. «Compresiones en el pecho» sigue dando la urgencia del pecho. Y en rumano, «dea» dentro de una frase es un verbo.
+
+**Comprobado.** El control 19f de `probar_cuerpo.js`: esas 177 frases la dan, 98 parecidas no dan ninguna, y los 1.246 patrones de urgencia
+compilan sin nada que un iPhone de antes de iOS 16.4 no entienda (uno que no compila se cae sin decirlo). Ve las 51 averías que se le
+pusieron a propósito. De las 40.497 preguntas y palabras que ya tenía el asistente cambian de respuesta 29, todas la palabra
+«desfibrilador» o «DEA» sola (y el texto de cuatro patrones, que nadie escribe).
+
 ## Jérôme, el entrenador: el bloque 24 y seis arreglos de animación (notas 156 y 160, 25 y 26 de diciembre)
 
 **La nota 156: 27 vídeos más.** Los ejercicios «con botellas o garrafas» de piernas, glúteos y abdomen. De 799 a 826
