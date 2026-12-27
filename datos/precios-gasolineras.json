@@ -6,9 +6,9 @@
   "La app no ensena estos precios si «fecha» tiene mas de 2 dias."
  ],
  "fuente": "Ministerio para la Transicion Ecologica y el Reto Demografico, Geoportal de Gasolineras",
- "fecha": "2026-12-27T07:20:31Z",
- "fecha_ministerio": "27/12/2026 8:20:31",
- "franja": "2026-12-27 07:00",
+ "fecha": "2026-12-27T15:27:36Z",
+ "fecha_ministerio": "27/12/2026 16:27:36",
+ "franja": "2026-12-27 15:00",
  "municipios": {
   "Adeje": {
    "gasolineras": 14,
@@ -671,7 +671,7 @@
    "diesel": 1.669
   },
   "gas-11394-santa-cruz-de-tenerife": {
-   "g95": 1.449,
+   "g95": 1.459,
    "diesel": 1.659
   },
   "gas-11525-adeje": {
@@ -1026,7 +1026,7 @@
    "diesel": 1.544
   },
   "gas-7747-la-guancha": {
-   "g95": 1.389,
+   "g95": 1.379,
    "diesel": 1.537
   },
   "gas-7749-garachico": {
@@ -1302,8 +1302,8 @@
    "diesel": 1.549
   },
   "gas-8772-arona": {
-   "g95": 1.439,
-   "diesel": 1.619
+   "g95": 1.449,
+   "diesel": 1.629
   },
   "gas-8776-la-orotava": {
    "g95": 1.409,
@@ -1418,8 +1418,8 @@
    "diesel": 1.589
   },
   "gas-tf51-vilaflor": {
-   "g95": 1.439,
-   "diesel": 1.619
+   "g95": 1.449,
+   "diesel": 1.639
   },
   "gas-tf82-guia-isora": {
    "g95": 1.499,
