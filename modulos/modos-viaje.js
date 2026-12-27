@@ -373,7 +373,7 @@
   function portada(o) {
     return h('div', { cls: 'mv-por' + (o.arr ? ' arr' : '') }, [h('img', { src: G.foto(o.p), alt: '', width: 460, height: 520 }), h('div', { cls: 'tx' }, [h('p', { cls: 'k', txt: o.k }), h('h1', { tabindex: '-1' }, h('span', { txt: o.t })), o.s ? h('p', { cls: 's', txt: o.s }) : null])]);
   }
-  
+
   /* a que hora se acaba si se sale ahora, y si para entonces ya es de noche: las horas del sol son las de toda la app (TGO_SOL) */
   function aQueHora(s, n) {
     var ya = Date.now(), sol = window.TGO_SOL, fin = ya + s * 1000 + n * EN_PARADA * 60000; if (!sol) return null;
