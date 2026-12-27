@@ -16652,6 +16652,74 @@ de pantalla no lo oye. Lo mira `tools/modos_mirar.js` en todas las páginas de e
 ni los permisos. La cuenta se ha probado contra un Supabase de mentira, no contra el de la app. Los textos nuevos, en los
 once idiomas, no los ha mirado un revisor nativo.
 
+## Los tres modos: «Su cuerpo»; y para todos, el vídeo en pausa y el buscador de ejercicios (nota 168, 27 de diciembre)
+
+**De dónde sale.** El 26 de diciembre Jérôme pasó un paquete de diseño, «Cuerpo V12», con esto: «mira los errores y si
+puedes aportar algo mejor todavía. Mira que cuadra con los nuevos modos que tenemos en la app. Y mira los errores en las
+vídeos». El paquete trae láminas y documentos, ni un vídeo ni código. Sus cuatro avisos sobre la app eran ciertos, y salen
+abajo. Sus cifras eran de antes (799 vídeos; hay 859).
+
+**Los vídeos, en pausa** (`tools/entrenador/src/60-director.js` y `80-reproductor.js`). Al ir de un paso a otro con el
+vídeo parado, el texto del paso no se veía (en los 1.807 pasos) y «Girar» no hacía nada: lo dice el paquete. Y lo que no
+dice: el dibujo se quedaba en la postura del paso de antes, en 500 de los 859 vídeos a más de 5 cm de la suya, y en 399 a
+más de 20. Ahora cada paso enseña lo suyo, y en pausa hay además una lupa, que acerca lo que nombra el paso, y una barra
+para llevar a Jérôme por el movimiento con el dedo.
+
+**Regla: una coreografía nueva se pasa parada, paso a paso, antes de darla por buena.** La postura que enseña cada paso no
+se escribe: la busca `poses()`. Donde no acierta, va a mano en `ENSENA` (hoy, 30 pasos de 26 vídeos).
+`tools/entrenador/LEEME.md`, «En pausa». El control mide todos los vídeos, no una muestra: que el paso se lea entero, y que la
+postura sea adonde lleva y no de donde sale.
+
+**Los vídeos, mirados uno a uno**, de los dos lados, en hojas de miniaturas; y otra vez los 36 que cambian las notas 169 y 170,
+con ellas puestas. Un solo error de dibujo: en `rotacion-landmine`, el codo derecho entraba 14,7 cm en la barriga. Arreglado.
+
+**«Su cuerpo», para todos** (`modulos/cuerpo.js`):
+
+- Un buscador de los 958 ejercicios: por el nombre, el músculo o el material. Hasta aquí había que saber de qué grupo es cada
+  uno. Va por lo que escribe la gente, y no por cómo se llama la ficha: sin tildes, en plural («flexiones»), con el artículo
+  que el rumano y el búlgaro pegan detrás («pieptul», «краката»), con el otro nombre corriente («push-ups» encuentra los
+  «Press-up»; «gainage», las «Planche»), con una errata («flecion») y por partes del cuerpo («piernas» deja encima las
+  tarjetas de sus cuatro grupos). Las tablas son `PLURAL`, `DICHO` y `TAMBIEN`, en `modulos/cuerpo.js`: son palabras para
+  buscar y no se enseñan. Los básicos salen delante de sus variantes.
+- Los filtros dicen cuántos ejercicios dejan fuera y cuáles son, con un botón para quitarlos. El primer día, «¿Qué entreno
+  hoy?» dejaba puesto «Inicial», y buscar «sentadilla» decía que no hay ninguna. Ahora, lo que filtra la app vale para esa
+  visita, y lo que filtra la persona se queda como lo dejó.
+- En «Evolución», el pie decía que nada se sube a ninguna parte, justo debajo de la tarjeta que ofrece guardar el peso en la
+  cuenta. Ahora dice las dos cosas en la misma frase.
+- Con un nombre largo, la ✕ quedaba fuera de la pantalla: a 320 px, en 674 de los 10.538 nombres (los 958, en los once
+  idiomas); a 360, en 112; a 390, en 25. Ahora, en ninguno.
+- El dibujo del cuerpo se queda hasta que el 3D está pintado de verdad.
+- A 320 px, lo que dicen los buscadores vacíos cabe entero. La casilla del peso tiene nombre para un lector de pantalla.
+
+**«Atrás», después de recargar** (`TG_ATRAS`, en `index.html`). Safari recarga solo una página si le falta memoria, y el
+historial vuelve con la marca de lo que había abierto. Al abrir otra vez el pase, el primer «atrás» no lo cerraba. **Regla: al
+cargar no hay nada abierto, así que la entrada en la que se está se queda sin marcas.** Con la nota 163, que copia las marcas de
+una entrada a la de encima, pasaba también con «Su cuerpo». Lo prueba `probar_atras.js`.
+
+**Los tres modos, sexto bloque: «Su cuerpo»** (`modulos/modos-cuerpo.js` y su hoja). Una portada y nueve páginas, cada una
+con su título, su «atrás» y la barra de abajo. Dentro está la pantalla de siempre: las series, las comidas y los vídeos son
+los mismos, y no se copia nada. Apagado, como los otros: `MODOS_PUBLICO = false`. En tableta y en ordenador, la pantalla
+entera de siempre con los colores del modo. Si el trozo no ha llegado (sin red la primera vez), o si `cuerpo.js` llega de la
+versión de antes, la pantalla de siempre.
+
+**Regla: los ficheros de los modos se cogen por su nombre, `modos-<algo>`.** En `sw.js` y en `tools/app_preparar.js` la lista
+iba a mano, y uno nuevo se quedaba viejo en el móvil o no entraba en la app de las tiendas. `tools/probar_modos.js` mira que
+no falte ninguno.
+
+**Comprobado.** Con las notas 163, 167, 169 y 170 puestas: `auditar_entrenador.js`, 94 controles, con los 859 vídeos también
+en pausa (3.525 tramos); `probar_cuerpo.js`, 935 (28 más, la sección 50); `probar_modos_cuerpo.js`, nuevo, 73;
+`probar_atras.js`, 46; `probar_cartel.js`, con la portada y una página de «Su cuerpo»; y los demás que leen lo que la nota
+toca. Todo en verde. En marcha, los 859 vídeos salen iguales que antes, cuadro a cuadro, menos `rotacion-landmine`. En el
+motor de Safari, 13 pantallas en cada modo, sin un error. Y 30 averías a propósito, las 30 vistas.
+
+**Decidido en la nota (Jérôme puede cambiarlo).** En pausa, el botón dorado del centro no sale: tapaba el cuerpo, y se
+reanuda tocando el dibujo o con el botón de abajo. Es la misma regla de la nota 170, que trae también la mitad justa de «½×». En
+los modos, la figura lleva siempre el cielo del amanecer: ahí es donde se distinguen los músculos.
+
+**Lo que no se ha probado.** Un iPhone y un Samsung de verdad: esto ha pasado por Chromium de móvil y por WebKitGTK, el motor
+de Safari. Los textos nuevos, en once idiomas, no los ha mirado un hablante nativo. Y las posturas las ha mirado Claude contra
+el texto de cada ficha, no un fisioterapeuta.
+
 ## Jérôme, el entrenador: el bloque 24 y seis arreglos de animación (notas 156 y 160, 25 y 26 de diciembre)
 
 **La nota 156: 27 vídeos más.** Los ejercicios «con botellas o garrafas» de piernas, glúteos y abdomen. De 799 a 826
@@ -25708,6 +25776,7 @@ Y cada bloque por separado, si hace falta:
 | `tools/probar_dos_transbordos.js` | A→B con dos transbordos, guagua a guagua, contra el horario de TITSA |
 | `tools/probar_modos.js` | los tres modos: cambiar, «atrás», anchos, idiomas, contraste y la hora del sol |
 | `tools/probar_modos_viaje.js` | los tres modos: el pase y «Mi viaje»; los kilómetros, los rumbos y los sellos, contra la cuenta hecha aparte |
+| `tools/probar_modos_cuerpo.js` | los tres modos: «Su cuerpo»; por dentro, la pantalla de siempre; «atrás», la abra quien la abra, y los anchos en once idiomas |
 | `tools/probar_modos_cuenta.js` | los tres modos: la cuenta y los ajustes, contra un Supabase de mentira; nada sube sin «Acepto» |
 | `tools/probar_favoritos_nube.js` | un favorito quitado no vuelve, y los avisos se apagan desde la app |
 | `tools/probar_modos_dia.js` | los tres modos: Mi día, guaguas y A→B; cada hora, contra el horario de TITSA |
