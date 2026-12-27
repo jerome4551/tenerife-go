@@ -1,7 +1,7 @@
-# Revisión de los 1147 lugares
+# Revisión de los 1150 lugares
 
-**26 de diciembre de 2026.** Generado con `node tools/informe_lugares.js`.
-Barre los 1147, no una muestra. Lo que no se puede comprobar desde aquí sale
+**27 de diciembre de 2026.** Generado con `node tools/informe_lugares.js`.
+Barre los 1150, no una muestra. Lo que no se puede comprobar desde aquí sale
 contado y listado, no callado.
 
 ## 0 · El estado de cada área, de un vistazo
@@ -21,7 +21,7 @@ el «deducida» es el resultado honesto, no una tarea pendiente.
 | `idiomas` | **cerrado** | Diez idiomas. auditar_idioma.js da 0 hallazgos en los diez sobre 1.705 textos de lugar y 544 de interfaz cada uno. 0 etiquetas sin |
 | `asistente` | **cerrado** | 122 respuestas x 10 idiomas = 1220, todas alcanzables desde el buscador; ninguna en un solo idioma (CHAT_KB fuera, 12/10/2026). La |
 | `mapa_sin_conexion` | **cerrado** | 76 controles en verde, 99,77 % de pixeles pintados con el estilo de la app, 12 teselas sin red. |
-| `coordenadas` | abierto | 353 verificadas con su fuente · 794 sin mirar · 20 puestas a ojo · 14 redondas a proposito |
+| `coordenadas` | abierto | 359 verificadas con su fuente · 791 sin mirar · 20 puestas a ojo · 14 redondas a proposito |
 | `municipio_de_cada_ficha` | **cerrado** | Aqui NO se escriben las cifras: las cuenta `node tools/auditar_municipio.js` al ejecutarse, porque un numero escrito a mano se que |
 | `lugares_en_el_mar` | **cerrado** | 0 fichas fuera de tierra que no sean puertos, marinas o charcos. |
 | `avisos_aemet` | **cerrado** | tools/probar_avisos_aemet.py 24 de 24 con copias reales de AEMET (tools/pruebas/aemet/); tools/probar_avisos.js 75 de 75 en un nav |
@@ -98,8 +98,8 @@ parecía que todo fallaba siempre.
 
 | | fichas |
 |---|---|
-| **Coordenada verificada**, con su fuente apuntada en `datos/verificado.json` | **353** |
-| Coordenada nunca comprobada por nadie | **794** |
+| **Coordenada verificada**, con su fuente apuntada en `datos/verificado.json` | **359** |
+| Coordenada nunca comprobada por nadie | **791** |
 
 **Lo que no está verificado no es que esté mal: es que nadie lo ha mirado
 todavía.** Son dos cosas distintas y este informe no las mezcla.
@@ -294,10 +294,16 @@ De dónde viene cada una:
 | `mesa-mar` | 2026-09-06 | Censo Nacional de Zonas de Aguas de Bano 2025 · Bandera Azul 2026 · Google Places (listas de playas y charcos, «ninguna coordenada estimada»)  [listasplayascharcos.md] |
 | `mir-cherfe` | 2026-10-17 | OSM node/314031941 «Mirador Cherfe» (viewpoint), a 0 m; a 12 m de la raya entre Buenavista del Norte y Santiago del Teide, por eso la ficha no dice municipio. Sin fuente oficial: con el OK de Jerome, que vive en la isla y conoce el sitio («vivo aquí y conozco estos lugares», 17/10/2026)  [datos/entregas/lanzamiento-lugares.json, pendiente_de_jerome] |
 | `mir-la-garanona` | 2026-10-17 | OSM area/496120712 «Mirador de La Garañona» (viewpoint), a 0 m. Sin fuente oficial: con el OK de Jerome, que vive en la isla y conoce el sitio («vivo aquí y conozco estos lugares», 17/10/2026)  [datos/entregas/lanzamiento-lugares.json, pendiente_de_jerome] |
+| `mir-los-azulejos` | 2026-12-26 | Mapa de miradores del Parque Nacional del Teide (Gobierno de Canarias; «UBICACIÓN DE MIRADORES EN EL MAPA», capa «MIRADORES EN EL PARQUE NACIONAL DEL TEIDE 2025»: «Mirador de Los Azulejos», 28.218556, -16.627898). Coincide el de Turismo de Tenerife en su ruta por los planetas y las estrellas (28.2187456, -16.6278961; a 21 m). El km 47, la vista y el agua a altísima temperatura: la página de miradores del Parque y su folleto «Asómese al Parque Nacional del Teide» (MITECO); el fenómeno hidrotermal y el sendero accesible: el mismo mapa del Parque, capa «Senderos Accesibles PMR PNT», «SA PMR 07 PNT - Sendero de Los Azulejos», que «recorre de punta a punta el Mirador» (178 m, medidos sobre su trazado); el panel: Turismo de Tenerife, «Territorio de pruebas para buscar indicios de vida en Marte»; la altitud: 2.115 m, el relieve de la app (MDT05 del IGN). Leídas el 26-12-2026 |
+| `mir-minas-san-jose` | 2026-12-26 | Mapa de miradores del Parque Nacional del Teide (Gobierno de Canarias; «UBICACIÓN DE MIRADORES EN EL MAPA», capa «MIRADORES EN EL PARQUE NACIONAL DEL TEIDE 2025»: «Mirador Minas de San José a Montaña Rajada», 28.265783, -16.588747; la otra zona, «al Circo de las Cañadas», 28.263547, -16.588086, al sur de la carretera). Coinciden el de Turismo de Tenerife en su ruta por los planetas y las estrellas («Mirador Minas de San José», 28.2656764, -16.5885213; a 25 m) y el de Tenerife ON, final del PNT 39 (28.265759, -16.588570; a 18 m). El km 38,5, la mina de piedra pómez y las vistas: la página de miradores del Parque y su folleto «Asómese al Parque Nacional del Teide» (MITECO); los paneles: Turismo de Tenerife, ruta autoguiada de los siete paneles; el telescopio: Plan Rector de Uso y Gestión del Parque (Decreto 182/2025, BOC 240, 3-12-2025), 6.3.2.5; la altitud: 2.298 m, el relieve de la app (MDT05 del IGN). Leídas el 26-12-2026 |
 | `mir-rambla-castro` | 2026-10-17 | Turismo de Tenerife, ficha «Mirador de San Pedro»: «TF-5 Km pt. 41. Los Realejos», UTM 28N 0343842/3142082; OSM area/129728824 «Mirador de San Pedro» a 6 m  [datos/entregas/lanzamiento-lugares.json] |
+| `mir-tabonal-negro` | 2026-12-26 | Mapa de miradores del Parque Nacional del Teide (Gobierno de Canarias; «UBICACIÓN DE MIRADORES EN EL MAPA», capa «MIRADORES EN EL PARQUE NACIONAL DEL TEIDE 2025»: «Mirador del Tabonal Negro», 28.257688, -16.610749). Coinciden, a menos de 25 m entre todos: el de Turismo de Tenerife en su ruta por los planetas y las estrellas («Mirador Tabonal Negro», 28.257751, -16.6107431; a 7 m), la señal SS63T de la Red Española de Nivelación de Alta Precisión del IGN, clavada en la parte oeste del mirador (reseña 30937063: 28° 15' 27,7'' N, 16° 36' 39,0'' O, 2.357,9 m, La Orotava; a 8 m) y el nodo 310424395 de OpenStreetMap (28.2576204, -16.6106411; a 13 m). El km 41,1 de la TF-21, la vista y la «tabona»: la página de miradores del Parque y su folleto «Asómese al Parque Nacional del Teide» (MITECO); las estrellas, el aparcamiento y los tajinastes: Turismo de Tenerife, «The best places for stargazing in Tenerife» (5-7-2023); el panel: Turismo de Tenerife, ruta autoguiada de los siete paneles; el telescopio: Plan Rector de Uso y Gestión del Parque (Decreto 182/2025, BOC 240, 3-12-2025), 6.3.2.5. Leídas el 26-12-2026 |
+| `mirador-la-ruleta` | 2026-12-26 | Página de miradores del Parque Nacional del Teide (Gobierno de Canarias), «La Ruleta»: p.k. 46.5 de la TF-21, la pared occidental de la Caldera, el llano de Ucanca, el edificio Teide-Pico Viejo, el sendero PNT 03 y «Es el mirador más visitado del parque». El punto de siempre: a 30 m del que da su mapa de miradores («Mirador de La Ruleta», 28.223104, -16.630996). Se junta aquí la ficha «mirador-ruleta-canadas», que estaba en el mismo punto y decía «el mirador más secreto… sin multitudes». Leída el 26-12-2026 |
 | `mirador-pico-ingles` | 2026-10-11 | Turismo de Tenerife, Mirador Pico del Inglés: UTM huso 28 X 376352 Y 3156846. Pasado a WGS84 con pyproj (EPSG:32628 y EPSG:4083 dan lo mismo): 28.5325194, -16.2637869. Aportada por Jerome el 11 de octubre de 2026. Sustituye al pico «Pico del Inglés» de OSM, que esta a 116 m. |
+| `mirador-teide` | 2026-12-26 | Mapa de miradores del Parque Nacional del Teide (Gobierno de Canarias; capa «MIRADORES EN EL PARQUE NACIONAL DEL TEIDE 2025»: «Mirador Base del Teide», 28.254743, -16.62575). Antes estaba a 322 m, más cerca de Majúa 1, y decía «Vistas de 360° al cráter, las Cañadas y toda la isla», que desde la base no se ven. Lo que se ve y el acceso, por la carretera del teleférico, que parte del p.k. 42.8 de la TF-21: su página de miradores, «Base del Teide». La altitud, 2.356 m, es la de la estación base del Teleférico; el relieve de la app (MDT05 del IGN) da ahí 2.351 m. Leídas el 26-12-2026 |
 | `montana-amarilla` | 2026-09-27 | OSM del repositorio: «Monumento Natural de Montaña Amarilla» (nature_reserve), a 71 m de la coordenada redonda anterior. Unico con ese nombre en el extracto. |
 | `montana-taco` | 2026-09-28 | Wikipedia en español, «Montaña de Taco (embalse)», coordenadas del articulo 28 22 26 N 16 50 01 O. Aportada por Jerome el 28 de septiembre de 2026. |
+| `museo-juan-evora` | 2026-12-26 | Mapa del Parque Nacional del Teide (Gobierno de Canarias; capa «Puntos de información»: «Museo Etnográfico Juan Évora», 28.212361, -16.681649; su mirador, «Mirador de Juan Évora», 28.212893, -16.681289, a 69 m). El aparcamiento, en la ruta por los planetas y las estrellas de Turismo de Tenerife («Aparcamiento Museo Juan Évora», 28.2127991, -16.6812104). El horario y los días que cierra: la página «Centros y horarios» del Parque; el cierre del aparcamiento a las 15:45: MITECO (Teide, centros de visitantes) y Turismo de Tenerife, que dan también las 15:45 para el museo; la entrada gratuita: Turismo de Tenerife; el km 53,2 y las vistas: la página de miradores del Parque; el panel: Turismo de Tenerife, ruta autoguiada de los siete paneles. Leídas el 26-12-2026 |
 | `natacion-acidalio-santacruz` | 2026-12-04 | OpenStreetMap, el extracto de Geofabrik con datos del 26-09-2026 (datos/osm-geofabrik/osm/osm_pois_tenerife.json; ODbL): «Piscina Municipal Acidalio Lorenzo», area/2587949, swimming_pool (28.458016, -16.263869); el fichero «Centros deportivos y de ocio en Tenerife» de los datos abiertos del Cabildo (CC BY; datos/cabildo/centros-deportivos-y-de-ocio-en-tenerife.csv) la pone a 10 m («Piscina Municipal Acidalio Lorenzo», Calle Benito Pérez Armas, 1). Segunda fuente: la «Revisión del Plan Insular de Piscinas de Tenerife» del Cabildo (deportestenerife.es, diciembre de 2015; tomo II, las fichas de las instalaciones) (SC-PUB-02, «Piscina Municipal de Santa Cruz – Acidalio Lorenzo», pública) y el Ayuntamiento de Santa Cruz (el proyecto de adecuación de la piscina de 2015, en su perfil del contratante: «los dos vasos actualmente existentes (de 50 y 25…»); leídos el 04-12-2026 |
 | `natacion-anaza-santacruz` | 2026-12-04 | OpenStreetMap, el extracto de Geofabrik con datos del 26-09-2026 (datos/osm-geofabrik/osm/osm_pois_tenerife.json; ODbL): «Piscina Municipal Dácil Cabrera Flores», area/130091867, sports_centre (28.425976, -16.299325); el fichero «Centros deportivos y de ocio en Tenerife» de los datos abiertos del Cabildo (CC BY; datos/cabildo/centros-deportivos-y-de-ocio-en-tenerife.csv) la pone a 5 m («Piscina Municipal Dacil Cabrera Añaza», Añaza, 20). Segunda fuente: la «Revisión del Plan Insular de Piscinas de Tenerife» del Cabildo (deportestenerife.es, diciembre de 2015; tomo II, las fichas de las instalaciones) (SC-PUB-06, «Piscina Municipal de Añaza – Dácil Cabrera», pública) y la ordenanza de precios públicos de la piscina de Añaza del Ayuntamiento de Santa Cruz (17-10-2018, con su «entrada puntual»); leídos el 04-12-2026 |
 | `natacion-cdat-puerto` | 2026-12-04 | OpenStreetMap, el extracto de Geofabrik con datos del 26-09-2026 (datos/osm-geofabrik/osm/osm_pois_tenerife.json; ODbL): «Centro De Deportes Acuaticos De Tenerife», area/984745881 (28.414945, -16.557908); el fichero «Centros deportivos y de ocio en Tenerife» de los datos abiertos del Cabildo (CC BY; datos/cabildo/centros-deportivos-y-de-ocio-en-tenerife.csv) tiene a 14 m la piscina municipal de antes, en la misma parcela («Piscina Municipal Puerto de la Criz», Luis Lavaggi, 6). Segunda fuente: el Gobierno de Canarias (sus noticias del Centro de Deportes Acuáticos de Tenerife, CDAT, en Puerto de la Cruz, sede del Campeonato de España de natación artística y del Mundial júnior femenino de waterpolo de 2026) y teneriffa-news (el «Centro Insular de Deportes Acuáticos»: la piscina nueva, al aire libre, con una de 50 metros y otra de 25 y gradas para unas 500 personas). Que es del Cabildo: su Consejo de Gobierno aprobó la licitación de la «Remodelación de la piscina de Puerto de la Cruz en el Centro de Deportes Acuáticos» (que.es, 28-11-2019), y su presidente visitó las obras del Centro Insular, en la parcela de la antigua piscina municipal (Diario de Avisos, septiembre de 2022); leídos el 04-12-2026 |
@@ -520,16 +526,16 @@ cuáles, así que desde aquí no se pueden separar.
 ## 1 · Con cuánta precisión está escrita cada coordenada
 
 Decimales **significativos** —los ceros de la derecha no cuentan— del eje
-menos preciso de cada ficha. Es la cuenta entera de los 1147, no un umbral:
+menos preciso de cada ficha. Es la cuenta entera de los 1150, no un umbral:
 
 | decimales | cuadrícula | fichas |
 |---|---|---|
 | 1 | ~11 km | **2** |
 | 2 | ~1,1 km | **28** |
-| 3 | ~110 m | **130** |
-| 4 | ~11 m | **543** |
-| 5 | ~1 m | **64** |
-| 6 | ~10 cm | **351** |
+| 3 | ~110 m | **129** |
+| 4 | ~11 m | **542** |
+| 5 | ~1 m | **65** |
+| 6 | ~10 cm | **355** |
 | 7 | ~1 cm | **28** |
 | 15 |  | **1** |
 
@@ -588,11 +594,11 @@ caigan a la vez por casualidad es una entre un millón.
 
 ## 2 · Fichas que comparten coordenada exacta
 
-**62 grupos, 136 fichas.** La mayoría es a propósito: una playa y su
+**60 grupos, 132 fichas.** La mayoría es a propósito: una playa y su
 webcam, una playa y su ficha de accesibilidad, un área recreativa y su
 zona de acampada, un puerto y los tres negocios que salen de él.
 
-### 41 grupos que se explican solos
+### 40 grupos que se explican solos
 
 Son pares o tríos donde las acompañantes llevan prefijo conocido (`wc-`,
 `acc-`, `camping-`, `surf-`, `deporte-`, `bici-`, `kayak-`, `buceo-`,
@@ -613,7 +619,6 @@ Son pares o tríos donde las acompañantes llevan prefijo conocido (`wc-`,
 - `mirador-pico-ingles` = `bici-puerto-pico-ingles`
 - `siam-park` = `acc-siam-park`
 - `nucleo-los-cristianos` = `wc-los-cristianos`
-- `mirador-teide` = `wc-teide-parque`
 - `piscinas-garachico` = `wc-garachico`
 - `piscina-jover-tejina` = `acc-piscina-jover`
 - `lago-martianez` = `wc-martianez`
@@ -640,13 +645,12 @@ Son pares o tríos donde las acompañantes llevan prefijo conocido (`wc-`,
 - `ciudad-orotava` = `wc-orotava`
 - `nucleo-los-gigantes` = `wc-gigantes`
 
-### 21 grupos que conviene mirar
+### 20 grupos que conviene mirar
 
 Aquí dos fichas distintas comparten punto sin que el prefijo lo explique.
 Puede ser correcto —dos cosas en el mismo sitio— o una coordenada copiada.
 
 - `bosque-esperanza` = `ar-las-raices` = `camping-las-raices`  ·  `28.4198,-16.3784`
-- `mirador-la-ruleta` = `mirador-ruleta-canadas`  ·  `28.2231,-16.6313`
 - `bollullo` = `sendero-la-orotava` = `surf-bollullo`  ·  `28.4175,-16.5201`
 - `san-juan` = `nucleo-playa-san-juan` = `wc-san-juan`  ·  `28.1816,-16.8171`
 - `sendero-sentidos` = `sendero-bosque-enigmas` = `bici-anaga-cruz-carmen` = `turismo-cv-cruz-carmen`  ·  `28.53115,-16.27984`
@@ -707,12 +711,12 @@ Salida de `node tools/auditar_municipio.js`:
 
 ```
 === el municipio que dice la ficha, contra donde cae el punto ===
-  lugares....................................... 1147
+  lugares....................................... 1150
     que nombran un municipio.................... 682
     de esos, comprobados contra el POLIGONO del Cabildo 672
     y con el punto en el agua: no cae en ningun municipio 10
   solo nombran una zona de varios municipios.... 15
-  no declaran municipio......................... 450
+  no declaran municipio......................... 453
 
   nombran una ZONA, que no es un municipio: no hay nada que comprobar
       bici-alquiler-sur             dice «Las Américas»  ·  el poligono dice «Adeje»
@@ -752,7 +756,7 @@ que cada semana saliera una lista nueva.
 | **Que el sitio exista** | pasó con `charco-infierno-arafo` y con `montana-colorada`, que se dieron de baja. No hay forma de saberlo sin una fuente de fuera |
 | **Horarios, precios y teléfonos** | cambian y no hay contra qué contrastarlos |
 | **Lo que dice cada descripción** | que un pueblo sea «famoso por sus aguacates» no se puede verificar con lo que hay dentro del repositorio |
-| **El municipio de 450 fichas** | no declaran ninguno en el `cat` ni en el nombre, así que no hay nada que contrastar |
+| **El municipio de 453 fichas** | no declaran ninguno en el `cat` ni en el nombre, así que no hay nada que contrastar |
 | **El de 15 más** | solo nombran una zona que abarca varios municipios, no un municipio |
 | **El de 10 que sí lo nombran** | el punto cae en el agua, fuera de todos los polígonos: no hay con qué compararlo |
 
@@ -761,16 +765,16 @@ tenerife.es, webtenerife.com, eldia.es y los dos endpoints de Overpass dan
 `000` o `403`. Todo lo de arriba sale de cruzar datos que ya estaban dentro
 del repositorio.
 
-## 6 · Lo que sí queda comprobado sobre los 1147
+## 6 · Lo que sí queda comprobado sobre los 1150
 
 | comprobación | resultado |
 |---|---|
-| Caen dentro de la caja de Tenerife | **1147 de 1147** |
-| Caen en tierra (capa `earth` de OSM) | **1138** de 1147; 9 en el agua a propósito, exentas con su motivo, y **0** que tendrían que estar en tierra (`auditar_en_el_mar.py`) |
-| Ids únicos y con el formato `[a-z0-9-]` | **1147** de 1147 |
-| Tienen `desc` y `cat` en los once idiomas | **1147** de 1147 |
+| Caen dentro de la caja de Tenerife | **1150 de 1150** |
+| Caen en tierra (capa `earth` de OSM) | **1141** de 1150; 9 en el agua a propósito, exentas con su motivo, y **0** que tendrían que estar en tierra (`auditar_en_el_mar.py`) |
+| Ids únicos y con el formato `[a-z0-9-]` | **1150** de 1150 |
+| Tienen `desc` y `cat` en los once idiomas | **1150** de 1150 |
 | Referencias huérfanas desde el planificador | **0** de 161 |
 | Zonas de baño sin orientación | **0** de 99 |
 | `lifeguard` con un valor que no sea true/false/null | **0** |
 | Colores fuera de `#rrggbb` | **0** |
-| Avisos `warn` cuyo tipo no existe | **0** de 117 |
+| Avisos `warn` cuyo tipo no existe | **0** de 119 |
