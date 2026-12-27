@@ -124,6 +124,34 @@
     "cuerpoGuardarCambios": {"es": "Guardar los cambios", "en": "Save changes", "fr": "Enregistrer les modifications", "de": "Änderungen speichern", "it": "Salva le modifiche", "nl": "Wijzigingen opslaan", "zh": "保存更改", "zht": "儲存變更", "bg": "Запази промените", "pl": "Zapisz zmiany", "ro": "Salvați modificările"},
     "cuerpoEntradaCorregida": {"es": "Anotación corregida", "en": "Entry updated", "fr": "Note corrigée", "de": "Eintrag korrigiert", "it": "Annotazione modificata", "nl": "Notitie gecorrigeerd", "zh": "记录已修改", "zht": "紀錄已修改", "bg": "Записът е поправен", "pl": "Wpis poprawiony", "ro": "Înregistrarea a fost corectată"},
     "cuerpoHistMas": {"es": "Ver anteriores", "en": "Show earlier entries", "fr": "Voir les précédentes", "de": "Frühere Einträge zeigen", "it": "Vedi le precedenti", "nl": "Eerdere notities bekijken", "zh": "查看更早的记录", "zht": "查看更早的紀錄", "bg": "Покажи по-ранните записи", "pl": "Pokaż wcześniejsze wpisy", "ro": "Vedeți înregistrările anterioare"},
+    "cuerpoGuiaEmpezar": {"es": "Empezar la sesión", "en": "Start the session", "fr": "Commencer la séance", "de": "Einheit starten", "it": "Inizia la sessione", "nl": "Sessie starten", "zh": "开始训练", "zht": "開始訓練", "bg": "Започни тренировката", "pl": "Rozpocznij trening", "ro": "Începeți sesiunea"},
+    "cuerpoGuiaSeguir": {"es": "Seguir con la sesión", "en": "Continue the session", "fr": "Reprendre la séance", "de": "Einheit fortsetzen", "it": "Continua la sessione", "nl": "Sessie hervatten", "zh": "继续训练", "zht": "繼續訓練", "bg": "Продължи тренировката", "pl": "Kontynuuj trening", "ro": "Continuați sesiunea"},
+    "cuerpoGuiaHoyHecha": {"es": "Sesión de hoy, hecha.", "en": "Today’s session: done.", "fr": "Séance du jour : terminée.", "de": "Heutige Einheit: geschafft.", "it": "Sessione di oggi: completata.", "nl": "Sessie van vandaag: klaar.", "zh": "今天的训练已完成。", "zht": "今天的訓練已完成。", "bg": "Днешната тренировка е завършена.", "pl": "Dzisiejszy trening wykonany.", "ro": "Sesiunea de azi este încheiată."},
+    "cuerpoGuiaEj": {"es": "Ejercicio {n} de {total}", "en": "Exercise {n} of {total}", "fr": "Exercice {n} sur {total}", "de": "Übung {n} von {total}", "it": "Esercizio {n} di {total}", "nl": "Oefening {n} van {total}", "zh": "第 {n} 个动作，共 {total} 个", "zht": "第 {n} 個動作，共 {total} 個", "bg": "Упражнение {n} от {total}", "pl": "Ćwiczenie {n} z {total}", "ro": "Exercițiul {n} din {total}"},
+    "cuerpoGuiaSerie": {"es": "Serie {n} de {total}", "en": "Set {n} of {total}", "fr": "Série {n} sur {total}", "de": "Satz {n} von {total}", "it": "Serie {n} di {total}", "nl": "Set {n} van {total}", "zh": "第 {n} 组，共 {total} 组", "zht": "第 {n} 組，共 {total} 組", "bg": "Серия {n} от {total}", "pl": "Seria {n} z {total}", "ro": "Seria {n} din {total}"},
+    "cuerpoGuiaSerieN": {"es": "Serie {n}", "en": "Set {n}", "fr": "Série {n}", "de": "Satz {n}", "it": "Serie {n}", "nl": "Set {n}", "zh": "第 {n} 组", "zht": "第 {n} 組", "bg": "Серия {n}", "pl": "Seria {n}", "ro": "Seria {n}"},
+    "cuerpoGuiaSi": {"es": "Serie hecha", "en": "Set done", "fr": "Série faite", "de": "Satz fertig", "it": "Serie fatta", "nl": "Set gedaan", "zh": "完成本组", "zht": "完成本組", "bg": "Серията е готова", "pl": "Seria zrobiona", "ro": "Serie terminată"},
+    "cuerpoGuiaAnotada": {"es": "Serie {n} anotada.", "en": "Set {n} logged.", "fr": "Série {n} notée.", "de": "Satz {n} eingetragen.", "it": "Serie {n} annotata.", "nl": "Set {n} genoteerd.", "zh": "已记录第 {n} 组。", "zht": "已記錄第 {n} 組。", "bg": "Серия {n} е записана.", "pl": "Zapisano serię {n}.", "ro": "Seria {n} a fost notată."},
+    "cuerpoGuiaSaltar": {"es": "Saltar el descanso", "en": "Skip rest", "fr": "Passer le repos", "de": "Pause überspringen", "it": "Salta il recupero", "nl": "Rust overslaan", "zh": "跳过休息", "zht": "跳過休息", "bg": "Пропусни почивката", "pl": "Pomiń przerwę", "ro": "Săriți peste pauză"},
+    "cuerpoGuiaMenosS": {"es": "{n} segundo menos|{n} segundos menos", "en": "{n} second less|{n} seconds less", "fr": "{n} seconde de moins|{n} secondes de moins", "de": "{n} Sekunde weniger|{n} Sekunden weniger", "it": "{n} secondo in meno|{n} secondi in meno", "nl": "{n} seconde minder|{n} seconden minder", "zh": "减少 {n} 秒", "zht": "減少 {n} 秒", "bg": "{n} секунда по-малко|{n} секунди по-малко", "pl": "{n} sekunda mniej|{n} sekundy mniej|{n} sekund mniej", "ro": "{n} secundă mai puțin|{n} secunde mai puțin|{n} de secunde mai puțin"},
+    "cuerpoGuiaMasS": {"es": "{n} segundo más|{n} segundos más", "en": "{n} second more|{n} seconds more", "fr": "{n} seconde de plus|{n} secondes de plus", "de": "{n} Sekunde mehr|{n} Sekunden mehr", "it": "{n} secondo in più|{n} secondi in più", "nl": "{n} seconde meer|{n} seconden meer", "zh": "增加 {n} 秒", "zht": "增加 {n} 秒", "bg": "{n} секунда повече|{n} секунди повече", "pl": "{n} sekunda więcej|{n} sekundy więcej|{n} sekund więcej", "ro": "{n} secundă în plus|{n} secunde în plus|{n} de secunde în plus"},
+    "cuerpoGuiaSinDesc": {"es": "Este ejercicio no tiene un descanso marcado: siga cuando quiera.", "en": "This exercise has no fixed rest time: carry on when you are ready.", "fr": "Pas de temps de repos fixé pour cet exercice : continuez quand vous voulez.", "de": "Für diese Übung ist keine Pausenzeit festgelegt: Machen Sie weiter, wenn Sie so weit sind.", "it": "Per questo esercizio non c’è un recupero fissato: continui quando vuole.", "nl": "Voor deze oefening is geen rusttijd vastgelegd: ga verder wanneer u wilt.", "zh": "这个动作没有规定组间休息时间：您可以随时继续。", "zht": "這個動作沒有規定組間休息時間：您可以隨時繼續。", "bg": "За това упражнение няма определена почивка: продължете, когато желаете.", "pl": "Dla tego ćwiczenia nie ma określonej przerwy: można kontynuować w dowolnej chwili.", "ro": "Pentru acest exercițiu nu este stabilită o pauză: continuați când doriți."},
+    "cuerpoGuiaLista": {"es": "Descanso terminado. Serie {n}, cuando quiera.", "en": "Rest over. Set {n} whenever you are ready.", "fr": "Repos terminé. Série {n}, quand vous voulez.", "de": "Pause vorbei. Satz {n}, wenn Sie so weit sind.", "it": "Recupero finito. Serie {n}, quando vuole.", "nl": "Rust voorbij. Set {n}, wanneer u wilt.", "zh": "休息结束。准备好后开始第 {n} 组。", "zht": "休息結束。準備好後開始第 {n} 組。", "bg": "Почивката свърши. Серия {n}, когато желаете.", "pl": "Koniec przerwy. Seria {n} w dowolnej chwili.", "ro": "Pauza s-a terminat. Seria {n}, când doriți."},
+    "cuerpoGuiaSig": {"es": "Siguiente ejercicio", "en": "Next exercise", "fr": "Exercice suivant", "de": "Nächste Übung", "it": "Prossimo esercizio", "nl": "Volgende oefening", "zh": "下一个动作", "zht": "下一個動作", "bg": "Следващо упражнение", "pl": "Następne ćwiczenie", "ro": "Exercițiul următor"},
+    "cuerpoGuiaAnt": {"es": "Ejercicio anterior", "en": "Previous exercise", "fr": "Exercice précédent", "de": "Vorherige Übung", "it": "Esercizio precedente", "nl": "Vorige oefening", "zh": "上一个动作", "zht": "上一個動作", "bg": "Предишно упражнение", "pl": "Poprzednie ćwiczenie", "ro": "Exercițiul anterior"},
+    "cuerpoGuiaTerminar": {"es": "Terminar la sesión", "en": "Finish the session", "fr": "Terminer la séance", "de": "Einheit beenden", "it": "Termina la sessione", "nl": "Sessie afronden", "zh": "结束训练", "zht": "結束訓練", "bg": "Завърши тренировката", "pl": "Zakończ trening", "ro": "Încheiați sesiunea"},
+    "cuerpoGuiaOtra": {"es": "Otra serie", "en": "One more set", "fr": "Encore une série", "de": "Noch ein Satz", "it": "Un’altra serie", "nl": "Nog een set", "zh": "再做一组", "zht": "再做一組", "bg": "Още една серия", "pl": "Jeszcze jedna seria", "ro": "Încă o serie"},
+    "cuerpoGuiaMenosR": {"es": "Una repetición menos", "en": "One rep fewer", "fr": "Une répétition de moins", "de": "Eine Wiederholung weniger", "it": "Una ripetizione in meno", "nl": "Eén herhaling minder", "zh": "减少 1 次", "zht": "減少 1 次", "bg": "Едно повторение по-малко", "pl": "Jedno powtórzenie mniej", "ro": "O repetare mai puțin"},
+    "cuerpoGuiaMasR": {"es": "Una repetición más", "en": "One rep more", "fr": "Une répétition de plus", "de": "Eine Wiederholung mehr", "it": "Una ripetizione in più", "nl": "Eén herhaling meer", "zh": "增加 1 次", "zht": "增加 1 次", "bg": "Едно повторение повече", "pl": "Jedno powtórzenie więcej", "ro": "O repetare în plus"},
+    "cuerpoGuiaCrono": {"es": "Cronómetro", "en": "Timer", "fr": "Chronomètre", "de": "Stoppuhr", "it": "Cronometro", "nl": "Stopwatch", "zh": "计时器", "zht": "計時器", "bg": "Хронометър", "pl": "Stoper", "ro": "Cronometru"},
+    "cuerpoGuiaPrepare": {"es": "Prepárese", "en": "Get ready", "fr": "Préparez-vous", "de": "Machen Sie sich bereit", "it": "Prepararsi", "nl": "Maak u klaar", "zh": "请准备", "zht": "請準備", "bg": "Пригответе се", "pl": "Przygotować się", "ro": "Pregătiți-vă"},
+    "cuerpoGuiaMin": {"es": "{n} s: puede parar, o seguir hasta {max} s.", "en": "{n} s: you can stop, or go on to {max} s.", "fr": "{n} s : vous pouvez arrêter, ou continuer jusqu’à {max} s.", "de": "{n} s: Sie können aufhören oder bis {max} s weitermachen.", "it": "{n} s: può fermarsi, o continuare fino a {max} s.", "nl": "{n} s: u kunt stoppen, of doorgaan tot {max} s.", "zh": "{n}秒：可以停下，也可以坚持到{max}秒。", "zht": "{n}秒：可以停下，也可以堅持到{max}秒。", "bg": "{n} с: може да спрете или да продължите до {max} с.", "pl": "{n} s: można zakończyć albo wytrzymać do {max} s.", "ro": "{n} s: vă puteți opri sau puteți continua până la {max} s."},
+    "cuerpoGuiaMax": {"es": "{n} s: ya puede parar.", "en": "{n} s: you can stop now.", "fr": "{n} s : vous pouvez arrêter.", "de": "{n} s: Sie können jetzt aufhören.", "it": "{n} s: ora può fermarsi.", "nl": "{n} s: u kunt nu stoppen.", "zh": "{n}秒：可以停下了。", "zht": "{n}秒：可以停下了。", "bg": "{n} с: вече може да спрете.", "pl": "{n} s: można już zakończyć.", "ro": "{n} s: acum vă puteți opri."},
+    "cuerpoGuiaParar": {"es": "Parar", "en": "Stop", "fr": "Arrêter", "de": "Stopp", "it": "Ferma", "nl": "Stoppen", "zh": "停止", "zht": "停止", "bg": "Спри", "pl": "Zatrzymaj", "ro": "Opriți"},
+    "cuerpoGuiaSonido": {"es": "Avisar con sonido", "en": "Sound alert", "fr": "Alerte sonore", "de": "Signalton", "it": "Avviso sonoro", "nl": "Geluidssignaal", "zh": "提示音", "zht": "提示音", "bg": "Звуков сигнал", "pl": "Sygnał dźwiękowy", "ro": "Semnal sonor"},
+    "cuerpoGuiaVideoNo": {"es": "Cerrar el vídeo", "en": "Close the video", "fr": "Fermer la vidéo", "de": "Video schließen", "it": "Chiudi il video", "nl": "Video sluiten", "zh": "关闭视频", "zht": "關閉影片", "bg": "Затвори видеото", "pl": "Zamknij film", "ro": "Închideți videoclipul"},
+    "cuerpoGuiaFin": {"es": "Sesión terminada", "en": "Session finished", "fr": "Séance terminée", "de": "Einheit beendet", "it": "Sessione terminata", "nl": "Sessie afgerond", "zh": "训练结束", "zht": "訓練結束", "bg": "Тренировката завърши", "pl": "Trening zakończony", "ro": "Sesiune încheiată"},
+    "cuerpoGuiaSinHacer": {"es": "Sin hacer", "en": "Not done", "fr": "Non fait", "de": "Nicht gemacht", "it": "Non fatto", "nl": "Niet gedaan", "zh": "未做", "zht": "未做", "bg": "Не е направено", "pl": "Niewykonane", "ro": "Nefăcut"},
     "cuerpoVolverPerfil": {"es": "Volver a su perfil", "en": "Back to your profile", "fr": "Revenir à votre profil", "de": "Zurück zu Ihrem Profil", "it": "Torna al profilo", "nl": "Terug naar uw profiel", "zh": "返回我的资料", "zht": "返回個人檔案", "bg": "Назад към вашия профил", "pl": "Powrót do profilu", "ro": "Înapoi la profil"},
     "cuerpoTemaNoche": {"es": "Cambiar al tema Noche", "en": "Switch to the Night theme", "fr": "Passer au thème Nuit", "de": "Zum Nachtthema wechseln", "it": "Passa al tema Notte", "nl": "Naar het nachtthema", "zh": "切换到夜间模式", "zht": "切換到夜間模式", "bg": "Превключи към тема „Нощ“", "pl": "Przełącz na motyw Noc", "ro": "Treceți la tema Noapte"},
     "cuerpoTemaDia": {"es": "Cambiar al tema Día", "en": "Switch to the Day theme", "fr": "Passer au thème Jour", "de": "Zum Tagthema wechseln", "it": "Passa al tema Giorno", "nl": "Naar het dagthema", "zh": "切换到日间模式", "zht": "切換到日間模式", "bg": "Превключи към тема „Ден“", "pl": "Przełącz na motyw Dzień", "ro": "Treceți la tema Zi"},
@@ -4100,7 +4128,7 @@
      móvil (a 320 px, con 674 de los 10.538 nombres de ejercicio; a 390, con 25). Baja de letra; si ni así cabe entre los dos botones, pasa a
      su propia fila, debajo de ellos; y solo si tampoco cabe ahí se parte, por la sílaba */
   function encajarTitulo() {
-    var h = $('tgc-hoja').querySelector('.tgc-pag:not([hidden]) .tgc-hoja-cab h2'); if (!h || !h.clientWidth) return;
+    var h = Array.prototype.filter.call($('tgc-hoja').querySelectorAll('.tgc-pag:not([hidden]) .tgc-hoja-cab h2'), function (n) { return n.clientWidth; })[0]; if (!h) return;
     var cab = h.parentNode, sobra = function () { return h.scrollWidth > h.clientWidth + 1; };
     var baja = function (l) { h.style.fontSize = ''; var px = parseFloat(getComputedStyle(h).fontSize); l.forEach(function (f) { if (sobra()) h.style.fontSize = (px * f).toFixed(1) + 'px'; }); };
     cab.classList.remove('dos', 'parte'); baja([.9, .8]);
@@ -4454,11 +4482,13 @@
   }
   /* «2–3», o «3» si las dos cifras son iguales */
   function rango(v) { return v[0] === v[1] ? fmtN(v[0], 0) : fmtN(v[0], 0) + '–' + fmtN(v[1], 0); }
+  /* «Descanso: 1–2 min», o en segundos si no son minutos enteros */
+  function descTxt(q) { return tx('cuerpoRutDesc', { t: q.d[0] % 60 === 0 && q.d[1] % 60 === 0 ? tx('cuerpoMin', { n: rango([q.d[0] / 60, q.d[1] / 60]) }) : tx('cuerpoSegN', { n: rango(q.d) }) }); }
   /* «2–3 × 10–15 · Descanso: 1–2 min»; con segundos, «2–3 × 30–60 s»; con las dos cosas, «3 × 5 × 20–30 s» */
   function pautaTxt(q) {
     var out = q.r ? tx('cuerpoCargaSR', { series: rango(q.s), reps: rango(q.r) }) + (q.t ? ' × ' + tx('cuerpoSegN', { n: rango(q.t) }) : '')
       : tx('cuerpoRutSeg', { series: rango(q.s), seg: rango(q.t) });
-    if (q.d) out += ' · ' + tx('cuerpoRutDesc', { t: q.d[0] % 60 === 0 && q.d[1] % 60 === 0 ? tx('cuerpoMin', { n: rango([q.d[0] / 60, q.d[1] / 60]) }) : tx('cuerpoSegN', { n: rango(q.d) }) });
+    if (q.d) out += ' · ' + descTxt(q);
     return out;
   }
   /* las fuentes, como en «Preguntar»: el nombre corto con su enlace y lo leído, tal como se copió (ya entre comillas) */
@@ -4520,6 +4550,364 @@
     sesGrupos = [];
     SH.ejs.forEach(function (e) { RUT.x[e.id][0].forEach(function (g) { if (sesGrupos.indexOf(g) < 0) sesGrupos.push(g); }); });
     $('tgc-ses-estirar').hidden = !sesGrupos.length;
+    renderGuiaBoton(SH);
+  }
+
+  /* ══ (27-12-2026) LA SESIÓN, EJERCICIO A EJERCICIO (Jérôme, «Si», a «¿Quieres que preparemos esas dos funciones?») ══
+     «Empezar la sesión», en «¿Qué entreno hoy?», abre una página de la hoja con un ejercicio cada vez: su pauta, lo que hizo la última vez, el
+     vídeo, los pasos y las alternativas. Abajo, siempre en el mismo sitio, un solo botón: «Serie hecha» la anota y empieza el descanso.
+     - El descanso es el de la pauta de cada ejercicio (rutinas.json, con sus fuentes): cuenta el menor de los dos, y se alarga o se acorta. Si la
+       pauta no da descanso, se dice y no se cuenta nada. Entre un ejercicio y el siguiente tampoco: ninguna fuente de las rutinas da esa cifra.
+     - Lo que se aguanta (planchas, colgarse, acarreos) lleva un cronómetro, que avisa al llegar al mínimo y al máximo de su pauta.
+     - Cada serie se anota como desde la ficha (apuntar): las mismas filas y la misma clave. No se guarda nada más: por dónde va se sabe por lo
+       anotado hoy, y la alternativa elegida, el descanso cambiado y lo escrito viven en G, en memoria.
+     - Los relojes van por la hora, no por los tics: si el móvil se apaga, al volver marcan lo que es. Mientras está abierta se pide que la
+       pantalla no se apague (como el vídeo), hasta diez minutos sin tocarla: el aviso solo suena con la app a la vista ══ */
+  var GUIA_PREPARA = 5, GUIA_DESC = [15, 600], GUIA_GUARDA = 700, GUIA_OLVIDO = 72e5, GUIA_VELA = 6e5;
+  var guiaAbierta = false, guiaHistoria = false, antesDeGuia = null, G = null, guiaReloj = null, guiaVela = null, guiaVelaPide = false, guiaVelaT = null, guiaSon = true, guiaAudio = null;
+  /* las series anotadas el día d en cada hueco de la sesión, con sus anotaciones. Un ejercicio cuenta en el hueco donde es el titular; si no, en
+     el que se eligió como alternativa; y si no, en el primero que lo tiene de alternativa */
+  function seriesDeSesion(ejs, alt, d) {
+    var en = Object.create(null), out = ejs.map(function () { return { n: 0, id: '', t: -1, notas: [] }; });
+    ejs.forEach(function (e, k) { e.alts.forEach(function (a) { if (en[a] === undefined) en[a] = k; }); });
+    ejs.forEach(function (e, k) { if (alt && alt[e.id]) en[alt[e.id]] = k; });
+    ejs.forEach(function (e, k) { en[e.id] = k; });
+    Object.keys(en).forEach(function (id) {
+      var o = out[en[id]];
+      notasEj(id).forEach(function (x) { if (x.d !== d) return; o.n += x.n; o.notas.push(x); if (x.t >= o.t) { o.t = x.t; o.id = id; } });
+    });
+    return out;
+  }
+  function guiaEjs(SH) { return SH && !SH.descanso ? SH.ejs.filter(function (e) { return !e.descansa; }) : []; }
+  /* lo que hay en memoria vale si es la misma sesión, del mismo día y con los mismos ejercicios */
+  function guiaVale(SH, ejs) {
+    var ids = function (l) { return l.map(function (e) { return e.id + ':' + e.alts.join(); }).join('|'); };
+    return !!(G && G.d === hoy() && G.s === SH.s.id && ids(G.ejs) === ids(ejs));
+  }
+  function guiaCuenta() { return seriesDeSesion(G.ejs, G.alt, G.d); }
+  /* el ejercicio que se ve en un hueco: el elegido; si no, el último que se anotó hoy ahí; si no, el titular */
+  function guiaEj(k, H) { var e = G.ejs[k]; return G.alt[e.id] || (H || guiaCuenta())[k].id || e.id; }
+  /* el primer hueco, desde k, con menos series que el mínimo de su pauta; −1 si no queda ninguno */
+  function guiaPendiente(k, H) { for (var i = k; i < G.ejs.length; i++) if (H[i].n < G.ejs[i].p.s[0]) return i; return -1; }
+  /* la tarjeta: «Empezar», «Seguir» o «Sesión de hoy, hecha.» (todos los que hoy tocan, con el mínimo de su pauta) */
+  function renderGuiaBoton(SH) {
+    var ejs = guiaEjs(SH), H = seriesDeSesion(ejs, ejs.length && guiaVale(SH, ejs) ? G.alt : null, hoy());
+    var hecha = ejs.length > 0 && H.every(function (o, k) { return o.n >= ejs[k].p.s[0]; });
+    $('tgc-ses-guia').hidden = hecha || !ejs.length; $('tgc-ses-hecha').hidden = !hecha;
+    $('tgc-ses-guia-txt').textContent = tx(H.some(function (o) { return o.n > 0; }) ? 'cuerpoGuiaSeguir' : 'cuerpoGuiaEmpezar');
+  }
+  function abrirGuia() {
+    var SH = guiaAbierta || !EJ ? null : sesionDatos(), ejs = guiaEjs(SH);
+    if (!ejs.length) return;
+    if (grupoAbierto) cerrarHoja(true);
+    if (cifrasAbiertas) cerrarCifras(true);
+    if (movAbierto) cerrarMov(true);
+    var sigue = guiaVale(SH, ejs), H;
+    if (!sigue) G = { d: hoy(), s: SH.s.id, nivel: SH.s.n, letra: SH.s.l, ejs: ejs, i: 0, alt: Object.create(null), des: Object.create(null), campos: Object.create(null), fase: 'serie', fin: 0, total: 0, desde: 0, aviso: 0, cambio: 0, toque: 0, otra: false, ult: null, dice: null, video: '' };
+    H = guiaCuenta();
+    if (!sigue || G.fase === 'fin' || H[G.i].n >= G.ejs[G.i].p.s[1]) G.i = Math.max(0, guiaPendiente(0, H));
+    if (!(sigue && G.fase === 'descanso' && G.fin > Date.now() && H[G.i].n < G.ejs[G.i].p.s[1])) guiaPorLoHecho(H);
+    G.ult = null; G.dice = null; G.video = '';
+    guiaAbierta = true; antesDeGuia = document.activeElement;
+    ['grupo', 'ej', 'cifras', 'mov'].forEach(function (p) { $('tgc-pag-' + p).hidden = true; });
+    $('tgc-pag-guia').hidden = false;
+    var h = $('tgc-hoja'); h.classList.add('con-guia'); $('tgc-velo').hidden = false; h.hidden = false;
+    debajoInerte(true); panel.classList.add('con-hoja');
+    if (conHistoria && !guiaHistoria) { try { history.pushState({ tgPerfil: 1, tgCuerpo: 1, tgCuerpoHoja: 1, tgCuerpoGuia: 1 }, ''); guiaHistoria = true; } catch (e) {} }
+    guiaAnda(); guiaToca(); guiaEnsena();
+  }
+  function cerrarGuia(sinHistoria) {
+    if (!guiaAbierta) return;
+    guiaSinVideo(); clearInterval(guiaReloj); guiaReloj = null; guiaSuelta(); clearTimeout(guiaVelaT);
+    if (guiaAudio) { try { guiaAudio.close().catch(function () {}); } catch (e) {} guiaAudio = null; }
+    if (G.fase === 'prepara' || G.fase === 'cuenta') guiaPorLoHecho();      /* el cronómetro no sigue; el descanso, sí: va por la hora */
+    guiaAbierta = false;
+    var h = $('tgc-hoja'); h.classList.remove('con-guia'); h.style.scrollPaddingBottom = '';
+    $('tgc-velo').hidden = true; h.hidden = true;
+    $('tgc-pag-guia').hidden = true; $('tgc-pag-grupo').hidden = false;
+    h.setAttribute('aria-labelledby', 'tgc-hoja-tit');
+    debajoInerte(false); panel.classList.remove('con-hoja');
+    if (guiaHistoria && !sinHistoria) { try { atrasPendiente = true; history.back(); } catch (e) { atrasPendiente = false; } }
+    guiaHistoria = false;
+    renderPlan();
+    /* el foco, a su botón; si ya no está (la sesión, hecha), a la línea que lo dice */
+    [antesDeGuia, $('tgc-ses-guia'), $('tgc-ses-hecha'), $('tgc-plan-btn')].some(function (n) {
+      if (!n || !document.contains(n) || !n.getClientRects().length || typeof n.focus !== 'function') return false;
+      try { n.focus({ preventScroll: true }); } catch (e) {} return true;
+    });
+    antesDeGuia = null;
+    soltarSellos();
+  }
+  /* una sesión que se dejó abierta ayer: con el día cambiado y dos horas sin tocarla se cierra, para no anotar lo de hoy en el día de ayer. A quien
+     entrena a medianoche no le pasa nada: sus series van al día en que empezó */
+  function guiaOlvidada() { return !!G && G.d !== hoy() && Date.now() - G.toque > GUIA_OLVIDO; }
+  function guiaToca() { G.toque = Date.now(); guiaOido(); guiaVelar(); }
+  function guiaVelar() {
+    clearTimeout(guiaVelaT); guiaVelaT = setTimeout(guiaSuelta, GUIA_VELA);
+    if (guiaVelaPide || (guiaVela && !guiaVela.released) || !navigator.wakeLock || !navigator.wakeLock.request || document.visibilityState !== 'visible') return;
+    guiaVelaPide = true;
+    navigator.wakeLock.request('screen').then(function (l) { guiaVelaPide = false; if (guiaAbierta) guiaVela = l; else l.release().catch(function () {}); }, function () { guiaVelaPide = false; });
+  }
+  function guiaSuelta() { if (guiaVela) { try { guiaVela.release().catch(function () {}); } catch (e) {} guiaVela = null; } }
+  document.addEventListener('visibilitychange', function () {
+    if (document.visibilityState !== 'visible' || !guiaAbierta) return;
+    if (guiaOlvidada()) { cerrarGuia(); return; }
+    guiaOido(); guiaVelar(); guiaTic();
+  });
+  /* el aviso: un tono corto (o dos) y, si el móvil sabe, una vibración. El sonido nace en un toque: los navegadores no dejan otra cosa */
+  function guiaOido() {
+    if (!guiaSon) return;
+    try {
+      var A = window.AudioContext || window.webkitAudioContext; if (!A) return;
+      if (!guiaAudio) guiaAudio = new A();
+      if (guiaAudio.state !== 'running') guiaAudio.resume().catch(function () {});
+    } catch (e) {}
+  }
+  function guiaTono(n) {
+    try { if (navigator.vibrate) navigator.vibrate(n > 1 ? [180, 120, 180] : 180); } catch (e) {}
+    if (!guiaSon || !guiaAudio || guiaAudio.state !== 'running') return;
+    try {
+      for (var k = 0; k < n; k++) {
+        var t0 = guiaAudio.currentTime + 0.02 + k * 0.3, o = guiaAudio.createOscillator(), g = guiaAudio.createGain();
+        o.type = 'sine'; o.frequency.value = 880;
+        g.gain.setValueAtTime(0.0001, t0); g.gain.exponentialRampToValueAtTime(0.5, t0 + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.22);
+        o.connect(g); g.connect(guiaAudio.destination); o.start(t0); o.stop(t0 + 0.25);
+      }
+    } catch (e) {}
+  }
+  function guiaFase(f) { G.fase = f; G.cambio = Date.now(); guiaAnda(); }
+  /* el reloj de la pantalla anda mientras la fase cuente algo: al cambiar de fase, y al volver a una sesión que se dejó descansando */
+  function guiaAnda() { clearInterval(guiaReloj); guiaReloj = G.fase === 'descanso' || G.fase === 'prepara' || G.fase === 'cuenta' ? setInterval(guiaTic, 200) : null; }
+  /* la fase que toca por lo anotado: con el máximo de la pauta, hecho; si no, la serie que sigue */
+  function guiaPorLoHecho(H) { guiaFase((H || guiaCuenta())[G.i].n >= G.ejs[G.i].p.s[1] ? 'hecho' : 'serie'); G.otra = false; }
+  /* un ejercicio en pantalla, desde arriba y con el foco en su nombre */
+  function guiaEnsena() {
+    renderGuia(); $('tgc-hoja').scrollTop = 0;
+    try { $(G.fase === 'fin' ? 'tgc-guia-fin-tit' : 'tgc-guia-nom').focus({ preventScroll: true }); } catch (e) {}
+  }
+  function guiaIr(k) {
+    if (k < 0 || k >= G.ejs.length) return;
+    guiaSinVideo(); G.i = k; G.ult = null; G.dice = null; $('tgc-guia-alt').open = false;      /* «Cómo se hace» se queda como la persona la dejó */
+    guiaPorLoHecho(); guiaEnsena();
+  }
+  function guiaSeguir() {
+    var k = guiaPendiente(G.i + 1, guiaCuenta());
+    if (k >= 0) { guiaIr(k); return; }
+    guiaSinVideo(); G.ult = null; G.dice = null; guiaFase('fin'); guiaEnsena();
+  }
+  function guiaCambia(id) {
+    var e = G.ejs[G.i]; if (id !== e.id && e.alts.indexOf(id) < 0) return;
+    G.alt[e.id] = id; guiaIr(G.i);
+  }
+  /* justo después de un cambio (el descanso que se acaba, la serie recién anotada) el botón dice otra cosa: un toque de más no hace nada */
+  function guiaPronto() { var d = Date.now() - G.cambio; return d >= 0 && d < GUIA_GUARDA; }      /* menos de 0: al móvil le han atrasado la hora */
+  function guiaPrincipal() {
+    if (guiaPronto()) return;
+    if (G.fase === 'descanso') { guiaPorLoHecho(); guiaConsola(); }
+    else if (G.fase === 'hecho') guiaSeguir();
+    else guiaAnotar();
+  }
+  function guiaOtro() {
+    if (guiaPronto()) return;
+    if (G.fase === 'prepara' || G.fase === 'cuenta') { G.dice = null; guiaFase('serie'); guiaConsola(); }
+    else if (G.fase === 'hecho') { G.ult = null; G.dice = null; guiaFase('serie'); G.otra = true; guiaConsola(); }
+    else guiaSeguir();
+  }
+  /* «Serie hecha»: si es igual que la anterior de hoy (las mismas repeticiones y el mismo peso), suma una a esa anotación; si no, una nueva */
+  function guiaAnotar() {
+    var q = G.ejs[G.i].p, id = guiaEj(G.i), x = EJ.porId[id], r = q.r ? leerReps('tgc-guia-reps') : null, kg = leerKg('tgc-guia-kg');
+    marcarMal('tgc-guia-reps', r === false); marcarMal('tgc-guia-kg', kg === false);
+    if (r === false || kg === false) {
+      guiaSinVideo(); if (G.fase !== 'serie') guiaFase('serie');
+      G.ult = null; G.dice = function () { return tx('cuerpoEjCargaMal'); }; guiaConsola();
+      try { $(r === false ? 'tgc-guia-reps' : 'tgc-guia-kg').focus(); } catch (e) {}
+      return;
+    }
+    var ns = notasEj(id), u = ns[ns.length - 1], suma = !!(u && u.t && u.d === G.d && (u.r || null) === r && (u.kg || null) === kg && u.n < MAX_N), t;
+    if (suma) {
+      var fs = filasDe(u), habia = fs.map(function (y) { return y.n; });
+      fs.forEach(function (y) { y.n = Math.min(MAX_N, y.n + 1); }); t = u.t;
+      if (!guardar()) { fs.forEach(function (y, k) { y.n = habia[k]; }); return; }
+    } else { t = apuntar(x, 1, r, kg, G.d); if (!t) return; }
+    G.ult = { e: id, d: G.d, t: t, suma: suma };
+    G.campos[id] = { r: $('tgc-guia-reps').value, kg: $('tgc-guia-kg').value };
+    if (videoEjR) { try { videoEjR.pausar(); } catch (e) {} }
+    var n = guiaCuenta()[G.i].n, lleno = n >= q.s[1], cuenta = !lleno && q.d;
+    G.otra = false; guiaFase(lleno ? 'hecho' : (cuenta ? 'descanso' : 'serie'));
+    if (cuenta) { G.total = Math.max(GUIA_DESC[0], Math.min(GUIA_DESC[1], G.des[id] || q.d[0])); G.fin = Date.now() + G.total * 1000; }
+    G.dice = function () { return tx('cuerpoGuiaAnotada', { n: n }) + (lleno || cuenta ? '' : (/^zh/.test(lengua()) ? '' : ' ') + tx('cuerpoGuiaSinDesc')); };
+    guiaSegmentos(); guiaConsola(); renderMusculos();
+  }
+  function guiaDeshacer() {
+    var u = G.ult; if (!u) return;
+    var y = st.series.filter(function (z) { return z.e === u.e && z.d === u.d && z.t === u.t; })[0], antes = st.series, habia = null;
+    if (y) {
+      var fs = filasDe(y); habia = fs.map(function (z) { return z.n; });
+      if (u.suma) fs.forEach(function (z) { z.n = Math.max(1, z.n - 1); }); else st.series = st.series.filter(function (z) { return fs.indexOf(z) < 0; });
+      if (!guardar()) { st.series = antes; fs.forEach(function (z, k) { z.n = habia[k]; }); return; }
+    }
+    G.ult = null; G.dice = null; guiaPorLoHecho();
+    guiaSegmentos(); guiaConsola(); renderMusculos();
+    try { $('tgc-guia-si').focus({ preventScroll: true }); } catch (e) {}
+  }
+  /* alargar o acortar el descanso: vale para lo que queda y para los siguientes de este ejercicio */
+  function guiaAjusta(s) {
+    if (G.fase !== 'descanso') return;
+    var t = Math.max(GUIA_DESC[0], Math.min(GUIA_DESC[1], G.total + s));
+    G.fin += (t - G.total) * 1000; G.total = t; G.des[guiaEj(G.i)] = t;
+    guiaTic();
+  }
+  function guiaPasoDesc() { var q = G.ejs[G.i].p; return q.d && q.d[1] > 180 ? 30 : 15; }
+  function guiaCrono() {
+    if (G.fase !== 'serie' || !G.ejs[G.i].p.t) return;
+    guiaSinVideo(); G.ult = null; G.dice = null; guiaFase('prepara'); G.desde = Date.now() + GUIA_PREPARA * 1000; G.aviso = 0;
+    guiaConsola();
+    try { $('tgc-guia-si').focus({ preventScroll: true }); } catch (e) {}
+  }
+  function guiaTic() {
+    if (!guiaAbierta || !G) return;
+    var ahora = Date.now(), t = G.ejs[G.i].p.t;
+    if (G.fase === 'descanso' && ahora >= G.fin) {
+      var tarde = ahora - G.fin > 4000, n = guiaCuenta()[G.i].n + 1;
+      guiaFase('serie'); G.ult = null; G.dice = function () { return tx('cuerpoGuiaLista', { n: n }); };
+      if (!tarde) guiaTono(2);      /* si se acabó con el móvil apagado, ya no se avisa: se ve */
+      guiaConsola(); return;
+    }
+    if (G.fase === 'prepara' && ahora >= G.desde) { guiaFase('cuenta'); guiaTono(1); guiaConsola(); }
+    if (G.fase === 'cuenta') {
+      var s = Math.floor((ahora - G.desde) / 1000), aviso = s >= t[1] ? 2 : (s >= t[0] ? 1 : 0);
+      if (aviso > G.aviso) {
+        G.aviso = aviso; guiaTono(aviso);
+        G.dice = aviso === 2 ? function () { return tx('cuerpoGuiaMax', { n: t[1] }); } : function () { return tx('cuerpoGuiaMin', { n: t[0], max: t[1] }); };
+        guiaConsola();
+      }
+    }
+    guiaCifra();
+  }
+  function guiaSinVideo() { if (!G || !G.video) return; quitarVideoEj(); G.video = ''; guiaBotonVideo(); }
+  function guiaBotonVideo() {
+    var b = $('tgc-guia-vervideo'), si = !!G.video;
+    b.setAttribute('aria-expanded', si ? 'true' : 'false'); $('tgc-guia-vervideo-txt').textContent = tx(si ? 'cuerpoGuiaVideoNo' : 'cuerpoEjVerVideo');
+    $('tgc-pag-guia').classList.toggle('con-video', si);
+  }
+  function guiaVideo() {
+    var id = guiaEj(G.i);
+    if (G.video) { guiaSinVideo(); guiaConsola(); return; }
+    if (!conVideo(id)) return;
+    G.video = id; guiaBotonVideo(); guiaConsola(); verVideo();
+  }
+
+  /* ── pintarla ── */
+  function guiaSegmentos(H) {
+    H = H || guiaCuenta();
+    var c = $('tgc-guia-segs'); c.textContent = '';
+    G.ejs.forEach(function (e, k) { c.appendChild(el('i', (H[k].n >= e.p.s[0] ? 'si' : (H[k].n ? 'ya' : '')) + (k === G.i ? ' es' : ''))); });
+  }
+  function renderGuia() {
+    if (!guiaAbierta) return;
+    var fin = G.fase === 'fin';
+    $('tgc-guia-paso').hidden = fin; $('tgc-guia-fin').hidden = !fin;
+    $('tgc-hoja').setAttribute('aria-labelledby', fin ? 'tgc-guia-fin-tit' : 'tgc-guia-nom');
+    if (fin) { renderGuiaFin(); return; }
+    var H = guiaCuenta(), e = G.ejs[G.i], id = guiaEj(G.i, H), t = txEj(id) || { nombre: id, pasos: [] };
+    $('tgc-guia-num').textContent = tx('cuerpoGuiaEj', { n: G.i + 1, total: G.ejs.length }); guiaSegmentos(H);
+    $('tgc-guia-ant').disabled = G.i === 0; $('tgc-guia-sig').disabled = G.i === G.ejs.length - 1;
+    $('tgc-guia-nom').textContent = t.nombre; encajarTitulo();
+    $('tgc-guia-pauta').textContent = pautaTxt(e.p);
+    var esf = txL(e.p.x); $('tgc-guia-esf').textContent = esf; $('tgc-guia-esf').hidden = !esf;
+    /* la última vez, antes de hoy: lo de hoy está en la cuenta de las series */
+    var ns = notasEj(id).filter(function (y) { return y.d < G.d; }), u = ns[ns.length - 1];
+    $('tgc-guia-ultima').hidden = !u; $('tgc-guia-ultima').textContent = u ? tx('cuerpoEjUltima', { cuando: cuando(u.d), que: cargaTxt(u) }) : '';
+    $('tgc-guia-vervideo').hidden = !conVideo(id); guiaBotonVideo();
+    if (G.video) videoEj(EJ.porId[id], t);      /* en otro idioma, sus textos también */
+    /* el maniquí de la ficha, por el lado donde se ve lo que trabaja: los principales en amarillo y los secundarios en rosa */
+    var x = EJ.porId[id], niv = {}; x.s.forEach(function (g) { niv[g] = 1; }); x.g.forEach(function (g) { niv[g] = 3; });
+    $('tgc-guia-fig').innerHTML = F.svg({ vista: VISTA_GRUPO[x.g[0]] || 'frente', modo: 'musculos', aspecto: st.aspecto, niveles: niv, id: 'tgc-guia-fig', viewBox: '40 8 320 784' });
+    var ol = $('tgc-guia-pasos'); ol.textContent = ''; t.pasos.forEach(function (p) { ol.appendChild(el('li', '', p)); });
+    $('tgc-guia-como').hidden = !ol.firstChild;
+    /* las alternativas, con el titular si se cambió; sin las que ya ocupan otro hueco */
+    var otros = G.ejs.map(function (x, k) { return k === G.i ? '' : guiaEj(k, H); }), w = $('tgc-guia-alts'); w.textContent = '';
+    [e.id].concat(e.alts).forEach(function (a) {
+      if (a === id || otros.indexOf(a) >= 0) return;
+      var b = el('button', 'tgc-ver', nombreEj(a)); b.type = 'button'; b.dataset.id = a; if (conVideo(a)) b.appendChild(marcaVideo()); w.appendChild(b);
+    });
+    $('tgc-guia-alt').hidden = !w.firstChild;
+    guiaCampos(id); guiaConsola(H);
+  }
+  /* las repeticiones y el peso: lo que se escribió en esta sesión; si no, lo de la última vez que se anotaron; si no, vacíos, con las de la pauta
+     en gris. No se pone ninguna cifra que la persona no haya puesto */
+  function guiaCampos(id) {
+    var q = G.ejs[G.i].p, c = G.campos[id], ns = notasEj(id), r = null, kg = null;
+    for (var i = ns.length - 1; i >= 0 && !c && (r === null || kg === null); i--) { if (r === null && ns[i].r) r = ns[i].r; if (kg === null && ns[i].kg) kg = ns[i].kg; }
+    $('tgc-guia-reps').value = c ? c.r : (r ? String(r) : ''); $('tgc-guia-kg').value = c ? c.kg : (kg ? fmtN(kg, 2) : '');
+    $('tgc-guia-reps').placeholder = q.r ? rango(q.r) : '';
+    marcarMal('tgc-guia-reps', false); marcarMal('tgc-guia-kg', false);
+  }
+  function guiaConsola(H) {
+    if (!guiaAbierta || G.fase === 'fin') return;
+    H = H || guiaCuenta();
+    var q = G.ejs[G.i].p, n = H[G.i].n, f = G.fase, reloj = f === 'descanso' || f === 'prepara' || f === 'cuenta', sig = guiaPendiente(G.i + 1, H), foco = document.activeElement;
+    var serie = tx(n < q.s[1] ? 'cuerpoGuiaSerie' : 'cuerpoGuiaSerieN', { n: n + 1, total: rango(q.s) });
+    var dice = G.dice ? G.dice() : ''; if ($('tgc-guia-dice').textContent !== dice) $('tgc-guia-dice').textContent = dice;
+    $('tgc-guia-deshacer').hidden = !G.ult; $('tgc-guia-avisos').classList.toggle('vacio', !dice);      /* no se esconde del todo: un lector de pantalla dice lo que cambia en ella */
+    $('tgc-guia-serie').hidden = reloj; $('tgc-guia-reloj').hidden = !reloj;
+    $('tgc-guia-serie').classList.toggle('hecha', f === 'hecho');
+    $('tgc-guia-stit').textContent = f === 'hecho' ? tx('cuerpoNSeries', { n: n }) : serie;
+    $('tgc-guia-campos').hidden = f === 'hecho';
+    $('tgc-guia-reps-caja').hidden = !q.r;
+    $('tgc-guia-crono').hidden = !q.t; $('tgc-guia-crono-txt').textContent = q.t ? tx('cuerpoGuiaCrono') + ' · ' + tx('cuerpoSegN', { n: rango(q.t) }) : '';
+    if (reloj) {
+      var paso = guiaPasoDesc();
+      $('tgc-guia-rtit').textContent = f === 'descanso' ? descTxt(q) : (f === 'prepara' ? tx('cuerpoGuiaPrepare') : serie + ' · ' + tx('cuerpoSegN', { n: rango(q.t) }));
+      [['tgc-guia-desc-menos', '−', 'cuerpoGuiaMenosS'], ['tgc-guia-desc-mas', '+', 'cuerpoGuiaMasS']].forEach(function (b) {
+        $(b[0]).hidden = f !== 'descanso'; $(b[0]).textContent = b[1] + tx('cuerpoSegN', { n: paso }); $(b[0]).setAttribute('aria-label', tx(b[2], { n: paso }));
+      });
+      $('tgc-guia-son').setAttribute('aria-pressed', guiaSon ? 'true' : 'false');
+      $('tgc-guia-marca').hidden = f !== 'cuenta'; if (q.t) $('tgc-guia-marca').style.left = (100 * q.t[0] / q.t[1]) + '%';
+      guiaCifra();
+    }
+    var si = $('tgc-guia-si'), k = f === 'descanso' ? 'cuerpoGuiaSaltar' : (f === 'hecho' ? (sig < 0 ? 'cuerpoGuiaTerminar' : 'cuerpoGuiaSig') : 'cuerpoGuiaSi'), pie = '';
+    si.classList.toggle('gold', f !== 'descanso'); $('tgc-guia-si-txt').textContent = tx(k);
+    /* el de debajo: seguir desde el mínimo de la pauta; en el último, terminar aunque no se haga */
+    if (f === 'prepara' || f === 'cuenta') pie = 'cuerpoGuiaParar'; else if (f === 'hecho') pie = 'cuerpoGuiaOtra';
+    else if (n >= q.s[0] || (sig < 0 && H.some(function (o) { return o.n > 0; }))) pie = sig < 0 ? 'cuerpoGuiaTerminar' : 'cuerpoGuiaSig';
+    $('tgc-guia-otro').hidden = !pie; $('tgc-guia-otro').textContent = pie ? tx(pie) : '';
+    /* si lo que tenía el foco ya no está (el campo, al empezar el descanso), al botón principal */
+    if (foco && foco !== document.body && $('tgc-guia-consola').contains(foco) && !foco.getClientRects().length) { try { si.focus({ preventScroll: true }); } catch (e) {} }
+    guiaMide();
+  }
+  function guiaCifra() {
+    var f = G.fase, ahora = Date.now(), t = G.ejs[G.i].p.t, v = 0, txt = '';
+    if (f === 'descanso') { var s = Math.max(0, Math.ceil((G.fin - ahora) / 1000)); v = Math.max(0, Math.min(1, (G.fin - ahora) / 1000 / G.total)); txt = Math.floor(s / 60) + ':' + ('0' + s % 60).slice(-2); }
+    else if (f === 'prepara') { txt = String(Math.max(1, Math.ceil((G.desde - ahora) / 1000))); }
+    else if (f === 'cuenta') { var c = Math.max(0, (ahora - G.desde) / 1000); v = Math.min(1, c / t[1]); txt = tx('cuerpoSegN', { n: Math.floor(c) }); }
+    if ($('tgc-guia-cifra').textContent !== txt) $('tgc-guia-cifra').textContent = txt;
+    $('tgc-guia-barra').style.transform = 'scaleX(' + v.toFixed(4) + ')';
+  }
+  /* la consola no se mueve mientras deje sitio a lo de arriba; con el móvil tumbado o la letra muy grande, va detrás de lo demás */
+  function guiaMide() {
+    if (!guiaAbierta || G.fase === 'fin') return;
+    var c = $('tgc-guia-consola'), h = $('tgc-hoja'), alto = c.offsetHeight, suelta = alto > h.clientHeight * 0.66 || (!!G.video && h.clientHeight - alto < 330);
+    c.classList.toggle('suelta', suelta); h.style.scrollPaddingBottom = suelta ? '' : (alto + 8) + 'px';
+  }
+  window.addEventListener('resize', guiaMide);
+  function renderGuiaFin() {
+    var H = guiaCuenta(), n = 0, con = 0, ol = $('tgc-guia-fin-l'); ol.textContent = '';
+    H.forEach(function (o, k) {
+      n += o.n; if (o.n) con++;
+      var corto = o.n < G.ejs[k].p.s[0], li = el('li', o.n ? 'hecho' : ''), c = corto ? el('button', 'tgc-guia-falta') : el('div', 'tgc-guia-hizo'), ids = [];
+      o.notas.forEach(function (x) { if (ids.indexOf(x.e) < 0) ids.push(x.e); });
+      if (corto) { c.type = 'button'; c.dataset.i = String(k); }
+      (ids.length ? ids : [guiaEj(k, H)]).forEach(function (id) {
+        c.appendChild(el('span', 'tgc-guia-fin-nom', nombreEj(id)));
+        c.appendChild(el('span', 'tgc-guia-fin-que', o.n ? o.notas.filter(function (x) { return x.e === id; }).map(cargaTxt).join(' · ') : tx('cuerpoGuiaSinHacer')));
+      });
+      li.appendChild(c); ol.appendChild(li);
+    });
+    $('tgc-guia-fin-nom').textContent = tx('cuerpoRutSesion', { letra: G.letra, nivel: nombreNivel(G.nivel) });
+    $('tgc-guia-fin-n').textContent = tx('cuerpoNSeries', { n: n }) + ' · ' + tx('cuerpoNEjercicios', { n: con });
+    $('tgc-guia-fin-estirar').hidden = !sesGrupos.length; $('tgc-hoja').style.scrollPaddingBottom = '';
+    encajarTitulo();
   }
 
   /* ══ (nota 40, 13-11-2026) Los estiramientos, junto a las rutinas (Jérôme: «Hazme un plan completo de estiramiento.
@@ -4934,10 +5322,12 @@
       });
     }).catch(function () {});
   }
+  /* (27-12-2026) dónde va el vídeo: en la ficha o en la sesión guiada (nunca en las dos): el ejercicio, su caja y su botón */
+  function sitioVid() { return guiaAbierta ? { id: G.video || null, c: $('tgc-guia-video'), b: $('tgc-guia-vervideo') } : { id: ejAbierto, c: $('tgc-ej-video'), b: $('tgc-ej-vervideo') }; }
   function quitarVideoEj() {
     if (videoEjR) { try { videoEjR.quitar(); } catch (e) {} videoEjR = null; }
     videoEjDe = '';
-    var c = $('tgc-ej-video'); if (c) { c.textContent = ''; c.hidden = true; }
+    var c = sitioVid().c; if (c) { c.textContent = ''; c.hidden = true; }
   }
   /* (15-11-2026) devuelve una promesa con el reproductor montado, o null si no hay vídeo (para «Ver el vídeo») */
   function videoEj(x, t) {
@@ -4950,35 +5340,37 @@
       var E0 = window.TG_ENTRENADOR;
       return typeof E0.pedir === 'function' ? E0.pedir(x.id) : null;
     }).then(function () {
-      var E = window.TG_ENTRENADOR, c = $('tgc-ej-video');
+      var E = window.TG_ENTRENADOR, s = sitioVid(), c = s.c;
       /* otra ficha u otro idioma mientras llegaba el módulo: esta llamada ya no vale */
-      if (ejAbierto !== x.id || clave !== x.id + '|' + lengua() || !c) return null;
+      if (s.id !== x.id || clave !== x.id + '|' + lengua() || !c) return null;
       /* ya lo montó otra llamada (el botón «Ver el vídeo» mientras llegaba el módulo) */
       if (videoEjR) return videoEjDe === clave ? videoEjR : null;
-      if (!E.tiene(x.id, t.pasos.length)) { $('tgc-ej-vervideo').hidden = true; return null; }
+      if (!E.tiene(x.id, t.pasos.length)) { sinVideo(s); return null; }
       var nombres = {}, es = (EJ_TX.es || {})[x.id];
       x.g.concat(x.s).forEach(function (g) { nombres[g] = nombre(g); });
       var etq = [nombreEnt(x.en[0]), tx('cuerpoNivel_' + x.n)].concat(x.m.filter(function (m) { return m !== 'ninguno'; }).map(function (m) { return tx('cuerpoMat_' + m); }));
       c.hidden = false;
       videoEjR = E.montar(c, { id: x.id, nombre: t.nombre, pasos: t.pasos, pasosEs: Array.isArray(es) && Array.isArray(es[1]) ? es[1] : null, prim: x.g, sec: x.s, nombres: nombres, etiquetas: etq, entorno: x.en[0], nivel: x.n },
         { idioma: lengua(), tema: tema });
-      if (videoEjR) videoEjDe = clave; else { c.hidden = true; $('tgc-ej-vervideo').hidden = true; }
+      if (videoEjR) videoEjDe = clave; else { c.hidden = true; sinVideo(s); }
       return videoEjR;
     }, function () {
       /* sin el módulo, o sin el trozo de este ejercicio, no hay vídeo: el botón se va (la ficha siguiente lo vuelve a pedir) */
-      if (ejAbierto === x.id) $('tgc-ej-vervideo').hidden = true;
+      var s = sitioVid(); if (s.id === x.id) sinVideo(s);
       return null;
     });
   }
+  function sinVideo(s) { if (guiaAbierta) guiaSinVideo(); s.b.hidden = true; }
   /* (15-11-2026) «🎬 Ver el vídeo» de la ficha: lleva al vídeo si no se ve entero y lo pone en marcha (si el módulo
      aún no ha llegado, cuando llegue). El foco se queda en el botón; el paso que suena lo dice el propio vídeo */
   function verVideo() {
-    var x = EJ && EJ.porId[ejAbierto], t = x && txEj(x.id);
+    var x = EJ && EJ.porId[sitioVid().id], t = x && txEj(x.id);
     if (!t || !conVideo(x.id)) return;
     videoEj(x, t).then(function (r) {
-      if (!r || ejAbierto !== x.id) return;
-      var h = $('tgc-hoja'), c = $('tgc-ej-video'), ch = c.getBoundingClientRect(), hh = h.getBoundingClientRect();
-      if (ch.top < hh.top || ch.bottom > hh.bottom) {
+      var s = sitioVid();
+      if (!r || s.id !== x.id) return;
+      var h = $('tgc-hoja'), c = s.c, ch = c.getBoundingClientRect(), hh = h.getBoundingClientRect(), cons = $('tgc-guia-consola');
+      if (ch.top < hh.top || ch.bottom > (guiaAbierta && !cons.classList.contains('suelta') ? cons.getBoundingClientRect().top : hh.bottom)) {
         var y = Math.max(0, h.scrollTop + ch.top - hh.top - 12);
         try { h.scrollTo({ top: y, behavior: reducido ? 'auto' : 'smooth' }); } catch (e) { h.scrollTop = y; }
       }
@@ -5081,7 +5473,18 @@
     videoEj(x, t);
     renderCorr();
   }
-  /* anotar desde la ficha: una anotación por cada grupo principal, con el ejercicio */
+  /* anotar n series de un ejercicio: una fila por cada grupo principal, con la hora a unas milésimas (filasDe). Devuelve la hora de la primera, o 0
+     si no se ha podido guardar, y entonces lo anotado se queda como estaba.
+     (nota 146, 20-12-2026) un estiramiento se anota con su marca (est: 1): se ve en «Lo último anotado» y en el día, y no cuenta como fuerza (antes
+     subía «Días con fuerza» y «Grupos trabajados») */
+  function apuntar(x, n, r, kg, d) {
+    var ahora = Date.now(), antes = st.series.slice();
+    x.g.forEach(function (g, k) { var y = { d: d, g: g, n: n, t: ahora + k, e: x.id }; if (x.t === 'estiramiento') y.est = 1; if (r) y.r = r; if (kg) y.kg = kg; st.series.push(y); });
+    if (st.series.length > MAX_ENTRADAS) st.series = st.series.slice(-MAX_ENTRADAS);
+    if (guardar()) return ahora;
+    st.series = antes; return 0;
+  }
+  /* anotar desde la ficha */
   function anotarEj() {
     var x = EJ && EJ.porId[ejAbierto]; if (!x) return;
     var n = Math.max(1, Math.min(MAX_N, Math.round(Number($('tgc-ej-n').value) || anotarN)));
@@ -5089,12 +5492,7 @@
     var r = leerReps(), kg = leerKg();
     marcarMal('tgc-ej-reps', r === false); marcarMal('tgc-ej-kg', kg === false);
     if (r === false || kg === false) { toast(tx('cuerpoEjCargaMal')); try { $(r === false ? 'tgc-ej-reps' : 'tgc-ej-kg').focus(); } catch (e) {} return; }
-    var d = anotarDia === 'ayer' ? sumar(hoy(), -1) : hoy(), ahora = Date.now(), antes = st.series.length;
-    /* (nota 146, 20-12-2026) un estiramiento se anota con su marca (est: 1): se ve en «Lo último anotado» y en el día, y
-       no cuenta como fuerza (antes subía «Días con fuerza» y «Grupos trabajados») */
-    x.g.forEach(function (g, k) { var y = { d: d, g: g, n: n, t: ahora + k, e: x.id }; if (x.t === 'estiramiento') y.est = 1; if (r) y.r = r; if (kg) y.kg = kg; st.series.push(y); });
-    if (st.series.length > MAX_ENTRADAS) st.series = st.series.slice(-MAX_ENTRADAS);
-    if (!guardar()) { st.series.length = Math.min(st.series.length, antes); return; }
+    if (!apuntar(x, n, r, kg, anotarDia === 'ayer' ? sumar(hoy(), -1) : hoy())) return;
     anotarN = n;
     renderMusculos(); renderHoja();
     toast(tx('cuerpoAnotadoEj', { n: n, ejercicio: nombreEj(x.id) }));
@@ -5104,6 +5502,7 @@
      por el otro lado (desde la rejilla), el dibujo se da la vuelta solo */
   function abrirHoja(g, desdeLista) {
     if (GRUPOS.indexOf(g) < 0) return;
+    if (guiaAbierta) cerrarGuia(true);
     if (cifrasAbiertas) cerrarCifras(true);
     if (movAbierto) cerrarMov(true);
     var nueva = !grupoAbierto;
@@ -5155,6 +5554,7 @@
     var heredada = false;
     if (grupoAbierto) { heredada = hojaHistoria && !ejHistoria; if (heredada) hojaHistoria = false; cerrarHoja(true); }
     if (movAbierto) cerrarMov(true);
+    if (guiaAbierta) cerrarGuia(true);
     cifrasAbiertas = true;
     antesDeCifras = document.activeElement;
     $('tgc-pag-grupo').hidden = true; $('tgc-pag-ej').hidden = true; $('tgc-pag-cifras').hidden = false;
@@ -5199,6 +5599,7 @@
     if (movAbierto) return;
     if (grupoAbierto) cerrarHoja(true);
     if (cifrasAbiertas) cerrarCifras(true);
+    if (guiaAbierta) cerrarGuia(true);
     movAbierto = true;
     if (!movSel) movReset();           /* lo elegido la última vez se recuerda mientras la pantalla siga abierta */
     antesDeMov = document.activeElement;
@@ -5529,7 +5930,7 @@
      tarjeta para guardarla con el dedo, compartirla con el menú del móvil (Web Share con ficheros, si el
      navegador lo tiene) o descargarla. Todo se queda en el dispositivo. */
   var fiestaCola = [], fiestaActiva = null, antesDeFiesta = null, sellosEnEspera = [], postalUrl = null, postalBlob = null, postalMiniClave = '', postalMiniEspera = false;
-  function hayHoja() { return !!(grupoAbierto || movAbierto || cifrasAbiertas); }
+  function hayHoja() { return !!(grupoAbierto || movAbierto || cifrasAbiertas || guiaAbierta); }
   function escHtml(t) { return String(t).replace(/[<>&"]/g, function (c) { return { '<': '&lt;', '>': '&gt;', '&': '&amp;', '"': '&quot;' }[c]; }); }
   function nombreSello(s) {
     if (s.parada) return GR131.paradas[s.parada].corto;
@@ -5778,7 +6179,9 @@
     prestado = false;
     try { window.TG_PERFIL.devolver(); } catch (x) {}
   }
-  function renderTodo() { aplicarTextos(); ponerTema(tema); renderModo(); renderMusculos(); renderBuscar(); renderDeporte(); renderEditor(); renderComida(); if (grupoAbierto) renderHoja(); if (modo === 'preguntar') renderAsistente(); if (movAbierto) renderMov(); }
+  function renderTodo() { aplicarTextos(); ponerTema(tema); renderModo(); renderMusculos(); renderBuscar(); renderDeporte(); renderEditor(); renderComida(); if (grupoAbierto) renderHoja(); if (modo === 'preguntar') renderAsistente(); if (movAbierto) renderMov();
+    /* la sesión guiada, en otro idioma, cuando están sus nombres y sus pasos (hasta entonces, como estaba) */
+    if (guiaAbierta) cargarEjercicios().then(renderGuia, function () {}); }
   /* (nota 146, 20-12-2026) las dos confirmaciones de borrado («Borrar lo anotado» de «Comida» y «Borrar los datos», al
      pie) no sobreviven a un cambio de pestaña ni a cerrar la pantalla: al volver hay que pedir el borrado otra vez.
      Antes «Sí, borrar» seguía a la vista sin haberlo pedido de nuevo. No toca nada de lo anotado */
@@ -5858,11 +6261,11 @@
     $('tgc-borrar-no').addEventListener('click', function () { $('tgc-borrar-confirm').hidden = true; $('tgc-borrar').hidden = false; try { $('tgc-borrar').focus(); } catch (e) {} });
     $('tgc-borrar-si').addEventListener('click', function () {
       try { localStorage.removeItem(KEY); localStorage.removeItem(HOY_CLAVE); } catch (e) {}   /* también la zona y el tiempo guardados (bloque 5) */
-      st = vacio(); hoyCache = null; hoyError = false; $('tgc-borrar-confirm').hidden = true; $('tgc-borrar').hidden = false;
+      st = vacio(); G = null; hoyCache = null; hoyError = false; $('tgc-borrar-confirm').hidden = true; $('tgc-borrar').hidden = false;
       renderTodo(); pedirHoy(); toast(tx('cuerpoBorrado')); avisarCambio();
     });
     /* la hoja */
-    $('tgc-velo').addEventListener('click', function () { if (movAbierto) cerrarMov(); else if (cifrasAbiertas) cerrarCifras(); else cerrarHoja(); });
+    $('tgc-velo').addEventListener('click', function () { if (guiaAbierta) cerrarGuia(); else if (movAbierto) cerrarMov(); else if (cifrasAbiertas) cerrarCifras(); else cerrarHoja(); });
     $('tgc-hoja-cerrar').addEventListener('click', function () { cerrarHoja(); });
     /* «Anotar movimiento» (bloque 4) */
     $('tgc-mov-btn').addEventListener('click', abrirMov);
@@ -5996,7 +6399,9 @@
       if (!sesGrupos.length) return;
       estSesGrupos = sesGrupos.slice(); estZona = 'sesion'; planQue = 'estirar'; estError = false;
       renderPlan();
-      try { $('tgc-est-zonas').querySelector('[data-zona="sesion"]').focus(); } catch (x) {}
+      /* (27-12-2026) la primera vez, los estiramientos llegan después: el foco va a su zona en cuanto está (se perdía) */
+      var foco = function () { var z = $('tgc-est-zonas').querySelector('[data-zona="sesion"]'); if (z && planQue === 'estirar') z.focus(); return !!z; };
+      if (!foco()) cargarEstiramientos().then(foco, function () {});
     });
     $('tgc-est-antes').addEventListener('click', function () { preguntaIdPendiente = ['estirar']; setModo('preguntar'); });
     $('tgc-est-lista').addEventListener('click', function (e) {
@@ -6052,6 +6457,37 @@
     $('tgc-ej-hoy').addEventListener('click', function () { anotarDia = 'hoy'; pintarPaso('tgc-ej'); });
     $('tgc-ej-ayer').addEventListener('click', function () { anotarDia = 'ayer'; pintarPaso('tgc-ej'); });
     $('tgc-ej-guardar').addEventListener('click', anotarEj);
+    /* (27-12-2026) la sesión, ejercicio a ejercicio. Lo primero de cada toque: si se quedó abierta de otro día, se cierra */
+    $('tgc-ses-guia').addEventListener('click', abrirGuia);
+    $('tgc-pag-guia').addEventListener('click', function (e) { if (guiaOlvidada()) { e.stopPropagation(); e.preventDefault(); cerrarGuia(); } else if (guiaAbierta) guiaToca(); }, true);
+    $('tgc-guia-cerrar').addEventListener('click', function () { cerrarGuia(); });
+    $('tgc-guia-ant').addEventListener('click', function () { guiaIr(G.i - 1); });
+    $('tgc-guia-sig').addEventListener('click', function () { guiaIr(G.i + 1); });
+    $('tgc-guia-si').addEventListener('click', guiaPrincipal);
+    $('tgc-guia-otro').addEventListener('click', guiaOtro);
+    $('tgc-guia-deshacer').addEventListener('click', guiaDeshacer);
+    $('tgc-guia-vervideo').addEventListener('click', guiaVideo);
+    $('tgc-guia-alts').addEventListener('click', function (e) { var b = e.target.closest('button[data-id]'); if (b) guiaCambia(b.dataset.id); });
+    var escrito = function () { G.campos[guiaEj(G.i)] = { r: $('tgc-guia-reps').value, kg: $('tgc-guia-kg').value }; };
+    var unaMas = function (s) {
+      var n = $('tgc-guia-reps'), q = G.ejs[G.i].p, v = leerReps('tgc-guia-reps');
+      n.value = String(v ? Math.max(1, Math.min(MAX_REPS, v + s)) : q.r[0]); marcarMal('tgc-guia-reps', false); escrito();
+    };
+    $('tgc-guia-reps-menos').addEventListener('click', function () { unaMas(-1); });
+    $('tgc-guia-reps-mas').addEventListener('click', function () { unaMas(1); });
+    ['tgc-guia-reps', 'tgc-guia-kg'].forEach(function (id) {
+      $(id).addEventListener('input', escrito);
+      /* «Listo» del teclado: se va el teclado, y no se anota nada (se puede escribir antes de hacer la serie) */
+      $(id).addEventListener('keydown', function (e) { if (e.key !== 'Enter') return; e.preventDefault(); try { $('tgc-guia-si').focus({ preventScroll: true }); } catch (x) {} });
+    });
+    $('tgc-guia-crono').addEventListener('click', guiaCrono);
+    $('tgc-guia-desc-menos').addEventListener('click', function () { guiaAjusta(-guiaPasoDesc()); });
+    $('tgc-guia-desc-mas').addEventListener('click', function () { guiaAjusta(guiaPasoDesc()); });
+    $('tgc-guia-son').addEventListener('click', function () { guiaSon = !guiaSon; $('tgc-guia-son').setAttribute('aria-pressed', guiaSon ? 'true' : 'false'); if (guiaSon) guiaOido(); });
+    $('tgc-guia-fin-l').addEventListener('click', function (e) { var b = e.target.closest('button[data-i]'); if (b) guiaIr(Number(b.dataset.i)); });
+    $('tgc-guia-fin-x').addEventListener('click', function () { cerrarGuia(); });
+    $('tgc-guia-fin-cerrar').addEventListener('click', function () { cerrarGuia(); });
+    $('tgc-guia-fin-estirar').addEventListener('click', function () { cerrarGuia(); $('tgc-ses-estirar').click(); });
     /* el foco no sale de la hoja mientras está abierta */
     $('tgc-hoja').addEventListener('keydown', function (e) {
       if (e.key !== 'Tab') return;
@@ -6139,7 +6575,8 @@
     cerrarConfirmaciones();               /* (nota 146) al volver a abrir, el borrado hay que pedirlo otra vez */
     /* (nota 168) las entradas del historial que hay encima de la suya se quitan con ella, de una vez: la de la hoja abierta (y la de su
        ficha). Se quedaban, y el «atrás» siguiente no hacía nada */
-    var pasos = (movHistoria ? 1 : 0) + (cifrasHistoria ? 1 : 0) + (hojaHistoria ? 1 : 0) + (ejHistoria ? 1 : 0);
+    var pasos = (movHistoria ? 1 : 0) + (cifrasHistoria ? 1 : 0) + (hojaHistoria ? 1 : 0) + (ejHistoria ? 1 : 0) + (guiaHistoria ? 1 : 0);
+    if (guiaAbierta) cerrarGuia(true);
     if (movAbierto) cerrarMov(true);
     if (cifrasAbiertas) cerrarCifras(true);
     if (grupoAbierto) cerrarHoja(true);
@@ -6178,6 +6615,7 @@
     if (grupoAbierto && !s.tgCuerpoHoja) { hojaHistoria = false; ejHistoria = false; cerrarHoja(true); }
     if (cifrasAbiertas && !s.tgCuerpoCifras) { cifrasHistoria = false; cerrarCifras(true); }
     if (movAbierto && !s.tgCuerpoMov) { movHistoria = false; cerrarMov(true); }
+    if (guiaAbierta && !s.tgCuerpoGuia) { guiaHistoria = false; cerrarGuia(true); }
     if (s.tgCuerpo || !abierto) return;
     historia = false;
     cerrar(true);
@@ -6194,7 +6632,7 @@
     /* y no lo oye nadie más, tampoco en window: el Escape del perfil, si se enganchó después que
        este, ya no vería la hoja abierta y cerraría también el perfil */
     e.stopImmediatePropagation();
-    if (fiestaActiva) cerrarFiesta(); else if (corrige) cerrarCorr(); else if (ejAbierto) volverGrupo(); else if (grupoAbierto) cerrarHoja(); else if (cifrasAbiertas) cerrarCifras(); else if (movAbierto) cerrarMov(); else cerrar();
+    if (fiestaActiva) cerrarFiesta(); else if (corrige) cerrarCorr(); else if (ejAbierto) volverGrupo(); else if (grupoAbierto) cerrarHoja(); else if (cifrasAbiertas) cerrarCifras(); else if (movAbierto) cerrarMov(); else if (guiaAbierta) cerrarGuia(); else cerrar();
   }, true);
   try { TG_IDIOMA.registrar('cuerpo', function () { if (abierto) renderTodo(); }); } catch (e) {}
 
@@ -7612,6 +8050,60 @@ html[data-letra] .tgc-btn { white-space: normal; padding-top: 8px; padding-botto
 .tgc-ses-alt > summary:focus-visible { outline: 2px solid var(--oro); outline-offset: 2px; border-radius: 8px; }
 .tgc-ses-alts { display: flex; flex-wrap: wrap; gap: 2px 16px; }
 .tgc-ej-casa { margin: 0; }
+/* (27-12-2026) la sesión, ejercicio a ejercicio: la hoja, de alto fijo, y abajo una consola que no se mueve: el botón principal está siempre en el
+   mismo sitio, para darle sin mirar */
+.tgc-ses-guia svg { flex: none; } .tgc-ses-guia { white-space: normal; padding-block: 8px; line-height: 1.25; }
+.tgc-ses-hecha { margin: 0; padding: 12px 14px; border-radius: 14px; background: var(--verde-f); color: var(--tinta); font-weight: 600; font-size: 15px; }
+.tgc-hoja.con-guia { height: 92vh; height: 92svh; max-height: 780px; grid-template-rows: auto 1fr; padding-bottom: 0; }
+.tgc-guia-paso { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; min-width: 0; min-height: 100%; } .tgc-guia-paso > * { max-width: 100%; }
+.tgc-guia-paso > .tgc-hoja-cab, .tgc-guia-top, .tgc-guia-paso > .tgc-ej-video, .tgc-guia-det, .tgc-guia-consola { width: 100%; }
+.tgc-guia-top { display: flex; align-items: center; gap: 8px; }
+.tgc-guia-dos { width: 100%; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 14px; align-items: start; } .tgc-guia-datos { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: start; gap: 12px; }
+.tgc-guia-datos .tgc-ej-ultima { padding: 0; } .tgc-guia-datos .tgc-ej-vervideo { min-height: 44px; } .tgc-guia-fig { width: 82px; } .tgc-guia-fig svg { display: block; width: 100%; height: auto; }
+.tgc-guia-paso > .tgc-ej-video { align-self: center; } .con-video .tgc-guia-fig { display: none; }
+.tgc-guia-top .tgc-icon-btn:disabled { opacity: .35; cursor: default; }
+.tgc-guia-cuenta { flex: 1; min-width: 0; display: grid; gap: 7px; text-align: center; font-size: 13.5px; line-height: 1.25; font-weight: 600; color: var(--tinta-2); font-variant-numeric: tabular-nums; }
+.tgc-guia-segs { display: flex; gap: 4px; } .tgc-guia-segs i { flex: 1; height: 6px; border-radius: 6px; background: var(--linea); }
+.tgc-guia-segs i.ya { background: linear-gradient(90deg, var(--verde) 50%, var(--linea) 50%); } .tgc-guia-segs i.si { background: var(--verde); } .tgc-guia-segs i.es { box-shadow: 0 0 0 2px var(--hoja), 0 0 0 3.5px var(--oro); }
+.tgc-guia-paso > .tgc-ses-ej-pauta { max-width: 100%; border-radius: 14px; font-size: 14px; line-height: 1.45; padding: 3px 11px; }
+.tgc-guia-det > summary { min-height: 44px; font-size: 15px; } .tgc-guia-det .tgc-ej-pasos { margin-top: 6px; } .tgc-guia-det .tgc-ver { min-height: 44px; }
+.tgc-guia-consola {
+  position: sticky; bottom: 0; z-index: 2; margin: auto 0 0; padding: 12px 0 calc(8px + env(safe-area-inset-bottom, 0px)); display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px;
+  background: var(--hoja); border-top: 1.5px solid var(--linea);
+}
+.tgc-guia-consola.suelta { position: static; }
+.tgc-guia-avisos { display: flex; align-items: center; justify-content: space-between; gap: 4px 12px; font-size: 14px; line-height: 1.35; color: var(--tinta-2); }
+.tgc-guia-avisos.vacio { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } .tgc-guia-avisos p { min-width: 0; } .tgc-guia-avisos .tgc-ver { flex: none; min-height: 36px; }
+.tgc-guia-tit { font: 600 23px/1.15 var(--font-display); color: var(--tinta); font-variant-numeric: tabular-nums; }
+.tgc-guia-serie, .tgc-guia-reloj { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
+.tgc-guia-serie.hecha .tgc-guia-tit::before { content: "✓ "; color: var(--verde); }
+.tgc-guia-campos { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 10px 12px; }
+.tgc-guia-campo { display: grid; gap: 4px; } .tgc-guia-campo label { font-size: 13.5px; font-weight: 600; color: var(--tinta-2); }
+.tgc-guia-campo .tgc-paso button { width: 48px; height: 48px; } .tgc-guia-campo .tgc-paso input, .tgc-guia-campo .tgc-carga { height: 48px; } .tgc-guia-campo .tgc-carga { width: 96px; }
+.tgc-guia-campo .tgc-paso input::placeholder { font-size: 14px; font-weight: 600; color: var(--tinta-2); opacity: .8; } .tgc-guia-campo .tgc-paso input[aria-invalid="true"] { border-color: var(--rojo); background: var(--rojo-f); }
+#tgc-guia-crono { min-height: 48px; flex: 1 1 132px; min-width: 0; white-space: normal; line-height: 1.2; padding-inline: 10px; } #tgc-guia-crono svg { flex: none; }
+.tgc-guia-cifras { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 10px; }
+.tgc-guia-cifras .tgc-btn { min-height: 48px; padding: 0 10px; font-variant-numeric: tabular-nums; } #tgc-guia-desc-menos { justify-self: start; } #tgc-guia-desc-mas { justify-self: end; grid-column: 3; }
+.tgc-guia-cifra { grid-column: 2; min-width: 3.2ch; text-align: center; font: 600 58px/1 var(--font-display); letter-spacing: -1px; color: var(--tinta); font-variant-numeric: tabular-nums; }
+.tgc-guia-pista { position: relative; height: 8px; border-radius: 8px; background: var(--linea); overflow: hidden; }
+.tgc-guia-pista i { position: absolute; inset: 0; border-radius: 8px; background: var(--oro-vivo); transform-origin: 0 50%; transition: transform .2s linear; } .tgc-guia-pista b { position: absolute; top: 0; bottom: 0; width: 3px; margin-left: -1.5px; background: var(--tinta); }
+.tgc-guia-son { justify-self: center; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 12px; border: 0; background: none; font-size: 14px; font-weight: 600; color: var(--tinta-2); }
+.tgc-guia-son svg { flex: none; } .tgc-guia-son[aria-pressed="true"] .no, .tgc-guia-son[aria-pressed="false"] .si { display: none; } .tgc-guia-son[aria-pressed="false"] span { text-decoration: line-through; }
+.tgc-guia-si { min-height: 58px; font-size: 18px; white-space: normal; line-height: 1.2; } .tgc-guia-pie { display: grid; justify-items: center; min-height: 44px; } .tgc-guia-pie .tgc-ver { min-height: 44px; font-size: 15px; font-weight: 600; }
+/* con el vídeo abierto, la consola se queda en lo justo: el vídeo se ve entero encima */
+.con-video .tgc-guia-campos, .con-video .tgc-guia-son { display: none; } .con-video .tgc-guia-reloj { gap: 6px; } .con-video .tgc-guia-cifra { font-size: 34px; } .con-video .tgc-guia-tit { font-size: 18px; }
+#tgc-guia-video .tgv-escena { width: min(100%, max(230px, (min(92vh, 780px) - 420px) * .87)); width: min(100%, max(230px, (min(92svh, 780px) - 420px) * .87)); margin-inline: auto; }
+.tgc-guia-fin { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: 14px; padding-bottom: calc(20px + env(safe-area-inset-bottom, 0px)); }
+.tgc-guia-fin .tgc-ses-nom { margin: -6px 0 0; } .tgc-guia-fin-n { font: 600 23px/1.2 var(--font-display); color: var(--tinta); font-variant-numeric: tabular-nums; }
+.tgc-guia-fin-l { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.tgc-guia-hizo, .tgc-guia-falta { width: 100%; display: grid; gap: 2px; padding: 10px 14px; border-radius: 14px; border: 1.5px solid var(--linea); background: var(--fondo); text-align: start; }
+.tgc-guia-falta { min-height: 52px; border-style: dashed; } .tgc-guia-fin-nom { font-weight: 700; font-size: 15px; line-height: 1.3; } .tgc-guia-fin-que { font-size: 14px; line-height: 1.4; color: var(--tinta-2); font-variant-numeric: tabular-nums; }
+.tgc-guia-hizo .tgc-guia-fin-nom::before { content: "✓ "; color: var(--verde); }
+/* en un móvil bajo (los de 568 y 667 de alto), la consola se aprieta: que se vean el nombre y la pauta encima */
+@media (max-height: 700px) {
+  .tgc-guia-paso { gap: 8px; } .tgc-guia-consola { padding-top: 8px; gap: 6px; } .tgc-guia-serie, .tgc-guia-reloj { gap: 6px; } .tgc-guia-tit { font-size: 20px; } .tgc-guia-cifra { font-size: 46px; }
+  .tgc-guia-si { min-height: 52px; } .tgc-hoja.con-guia .tgc-guia-paso > .tgc-hoja-cab h2 { font-size: 25px; } .tgc-guia-fig { width: 66px; }
+}
 /* (#120) «Su fuerza», en «Evolución»: cada ejercicio con su última vez, su mejor marca y la primera, y una línea pequeña */
 .tgc-fuerza { display: grid; gap: 10px; margin-top: 14px; }
 .tgc-fuerza h2 { margin: 0; }
@@ -8017,6 +8509,8 @@ html[data-letra] .tgc-btn { white-space: normal; padding-top: 8px; padding-botto
           </details>
           <button type="button" class="tgc-ver" id="tgc-ses-banda" hidden>¿Sin banda elástica? Haga la sesión de calistenia del mismo nivel, en un parque con barras.</button>
           <button type="button" class="tgc-ver" id="tgc-ses-calentar">Antes de empezar: cómo calentar</button>
+          <button type="button" class="tgc-btn gold wide tgc-ses-guia" id="tgc-ses-guia" hidden><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.2v13.6a.8.8 0 0 0 1.2.7l10.7-6.8a.8.8 0 0 0 0-1.4L9.2 4.5A.8.8 0 0 0 8 5.2z"/></svg><span id="tgc-ses-guia-txt">Empezar la sesión</span></button>
+          <p class="tgc-ses-hecha" id="tgc-ses-hecha" tabindex="-1" hidden>Sesión de hoy, hecha.</p>
           <ol class="tgc-ses-lista" id="tgc-ses-lista"></ol>
           <button type="button" class="tgc-ver" id="tgc-ses-estirar" hidden>Después: estire lo que ha trabajado</button>
           <div id="tgc-ses-f"></div>
@@ -8464,6 +8958,94 @@ html[data-letra] .tgc-btn { white-space: normal; padding-top: 8px; padding-botto
     <p class="tgc-fuentes" id="tgc-fuentes"></p>
   </div>
 
+  <div class="tgc-pag tgc-guia" id="tgc-pag-guia" hidden>
+    <div class="tgc-guia-paso" id="tgc-guia-paso">
+      <div class="tgc-guia-top">
+        <button type="button" class="tgc-icon-btn" id="tgc-guia-ant">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+        </button>
+        <div class="tgc-guia-cuenta">
+          <p id="tgc-guia-num"></p>
+          <div class="tgc-guia-segs" id="tgc-guia-segs" aria-hidden="true"></div>
+        </div>
+        <button type="button" class="tgc-icon-btn" id="tgc-guia-sig">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
+        </button>
+        <button type="button" class="tgc-icon-btn" id="tgc-guia-cerrar">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </div>
+      <div class="tgc-hoja-cab"><h2 id="tgc-guia-nom" tabindex="-1" aria-describedby="tgc-guia-num tgc-guia-pauta"></h2></div>
+      <p class="tgc-ses-ej-pauta" id="tgc-guia-pauta"></p>
+      <div class="tgc-guia-dos">
+        <div class="tgc-guia-datos">
+          <p class="tgc-ayuda" id="tgc-guia-esf" hidden></p>
+          <p class="tgc-ej-ultima" id="tgc-guia-ultima" hidden></p>
+          <button type="button" class="tgc-btn sm tgc-ej-vervideo" id="tgc-guia-vervideo" aria-expanded="false" hidden><span class="tgc-vid-ico" aria-hidden="true">🎬</span><span id="tgc-guia-vervideo-txt">Ver el vídeo</span></button>
+        </div>
+        <div class="tgc-guia-fig" id="tgc-guia-fig" aria-hidden="true"></div>
+      </div>
+      <div class="tgc-ej-video" id="tgc-guia-video" hidden></div>
+      <details class="tgc-ses-alt tgc-guia-det" id="tgc-guia-como">
+        <summary><span id="tgc-guia-como-t">Cómo se hace</span></summary>
+        <ol class="tgc-ej-pasos" id="tgc-guia-pasos"></ol>
+      </details>
+      <details class="tgc-ses-alt tgc-guia-det" id="tgc-guia-alt" hidden>
+        <summary><span id="tgc-guia-alt-t">Alternativas</span></summary>
+        <div class="tgc-ses-alts" id="tgc-guia-alts"></div>
+      </details>
+      <div class="tgc-guia-consola" id="tgc-guia-consola">
+        <div class="tgc-guia-avisos" id="tgc-guia-avisos">
+          <p id="tgc-guia-dice" role="status"></p>
+          <button type="button" class="tgc-ver" id="tgc-guia-deshacer" hidden>Deshacer</button>
+        </div>
+        <div class="tgc-guia-serie" id="tgc-guia-serie">
+          <p class="tgc-guia-tit" id="tgc-guia-stit"></p>
+          <div class="tgc-guia-campos" id="tgc-guia-campos">
+            <div class="tgc-guia-campo" id="tgc-guia-reps-caja">
+              <label for="tgc-guia-reps" id="tgc-guia-reps-l">Repeticiones</label>
+              <div class="tgc-paso">
+                <button type="button" id="tgc-guia-reps-menos">−</button>
+                <input type="number" id="tgc-guia-reps" inputmode="numeric" enterkeyhint="done" min="1" max="200" step="1" autocomplete="off">
+                <button type="button" id="tgc-guia-reps-mas">+</button>
+              </div>
+            </div>
+            <div class="tgc-guia-campo">
+              <label for="tgc-guia-kg" id="tgc-guia-kg-l">Peso (kg)</label>
+              <input type="text" class="tgc-carga" id="tgc-guia-kg" inputmode="decimal" enterkeyhint="done" maxlength="6" autocomplete="off" spellcheck="false">
+            </div>
+            <button type="button" class="tgc-btn sm" id="tgc-guia-crono" hidden><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13.5" r="7.5"/><path d="M12 9.5v4l2.5 1.5M9.5 2.5h5M12 2.5V6"/></svg><span id="tgc-guia-crono-txt"></span></button>
+          </div>
+        </div>
+        <div class="tgc-guia-reloj" id="tgc-guia-reloj" hidden>
+          <p class="tgc-guia-tit" id="tgc-guia-rtit"></p>
+          <div class="tgc-guia-cifras">
+            <button type="button" class="tgc-btn sm" id="tgc-guia-desc-menos"></button>
+            <p class="tgc-guia-cifra" id="tgc-guia-cifra" role="timer"></p>
+            <button type="button" class="tgc-btn sm" id="tgc-guia-desc-mas"></button>
+          </div>
+          <div class="tgc-guia-pista" aria-hidden="true"><i id="tgc-guia-barra"></i><b id="tgc-guia-marca" hidden></b></div>
+          <button type="button" class="tgc-guia-son" id="tgc-guia-son" aria-pressed="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4z"/><path class="si" d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11"/><path class="no" d="M16 9.5l5 5M21 9.5l-5 5"/></svg><span id="tgc-guia-son-t">Avisar con sonido</span></button>
+        </div>
+        <button type="button" class="tgc-btn gold wide tgc-guia-si" id="tgc-guia-si"><span id="tgc-guia-si-txt"></span></button>
+        <div class="tgc-guia-pie"><button type="button" class="tgc-ver" id="tgc-guia-otro" hidden></button></div>
+      </div>
+    </div>
+    <div class="tgc-guia-fin" id="tgc-guia-fin" hidden>
+      <div class="tgc-hoja-cab">
+        <h2 id="tgc-guia-fin-tit" tabindex="-1">Sesión terminada</h2>
+        <button type="button" class="tgc-icon-btn" id="tgc-guia-fin-x">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </div>
+      <p class="tgc-ses-nom" id="tgc-guia-fin-nom"></p>
+      <p class="tgc-guia-fin-n" id="tgc-guia-fin-n"></p>
+      <button type="button" class="tgc-ver" id="tgc-guia-fin-estirar" hidden>Después: estire lo que ha trabajado</button>
+      <ol class="tgc-guia-fin-l" id="tgc-guia-fin-l"></ol>
+      <button type="button" class="tgc-btn gold wide" id="tgc-guia-fin-cerrar"><span id="tgc-guia-fin-cerrar-t">Cerrar</span></button>
+    </div>
+  </div>
+
   <div class="tgc-pag" id="tgc-pag-mov" hidden>
     <div class="tgc-hoja-cab">
       <h2 id="tgc-mov-tit" tabindex="-1">Anotar movimiento</h2>
@@ -8691,6 +9273,23 @@ html[data-letra] .tgc-btn { white-space: normal; padding-top: 8px; padding-botto
     ['#tgc-ses-calentar', 'tx', 'cuerpoRutCalentar'],
     ['#tgc-plan-que-tit', 'tx', 'cuerpoPlanQue'],
     ['#tgc-ses-estirar', 'tx', 'cuerpoSesEstirar'],
+    /* (27-12-2026) la sesión, ejercicio a ejercicio */
+    ['#tgc-ses-hecha', 'tx', 'cuerpoGuiaHoyHecha'],
+    ['#tgc-guia-ant', 'aria', 'cuerpoGuiaAnt'],
+    ['#tgc-guia-sig', 'aria', 'cuerpoGuiaSig'],
+    ['#tgc-guia-cerrar', 'aria', 'ariaCerrar'],
+    ['#tgc-guia-como-t', 'tx', 'cuerpoComoSeHace'],
+    ['#tgc-guia-alt-t', 'tx', 'cuerpoRutAlt'],
+    ['#tgc-guia-deshacer', 'tx', 'cuerpoDeshacer'],
+    ['#tgc-guia-reps-l', 'tx', 'cuerpoEjReps'],
+    ['#tgc-guia-kg-l', 'tx', 'cuerpoEjKg'],
+    ['#tgc-guia-reps-menos', 'aria', 'cuerpoGuiaMenosR'],
+    ['#tgc-guia-reps-mas', 'aria', 'cuerpoGuiaMasR'],
+    ['#tgc-guia-son-t', 'tx', 'cuerpoGuiaSonido'],
+    ['#tgc-guia-fin-tit', 'tx', 'cuerpoGuiaFin'],
+    ['#tgc-guia-fin-x', 'aria', 'ariaCerrar'],
+    ['#tgc-guia-fin-estirar', 'tx', 'cuerpoSesEstirar'],
+    ['#tgc-guia-fin-cerrar-t', 'tx', 'cuerpoCerrarB'],
     ['#tgc-est-tit', 'tx', 'cuerpoEstTit'],
     ['#tgc-est-antes', 'tx', 'cuerpoEstAntes'],
     ['#tgc-fuerza-tit', 'tx', 'cuerpoFuerzaTit'],

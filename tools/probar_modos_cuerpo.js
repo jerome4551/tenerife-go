@@ -11,7 +11,7 @@
  *   6. lo anotado no se toca al pasear; anotar una serie se ve en la portada; el modo y el idioma cambian con la pantalla abierta; el tema
  *      de dia o de noche que se eligio sigue guardado, y sin modos es el que manda;
  *   7. anchos, idiomas y modos: nada se sale, nada se corta, ninguna palabra se parte, y lo que se toca mide 44 px;
- *   8. el contraste (WCAG AA), en las paginas, en las hojas, en el video y en el aviso de abajo;
+ *   8. el contraste (WCAG AA), en las paginas, en las hojas (con las de la sesion guiada), en el video y en el aviso de abajo;
  *   9. los textos, en los once idiomas; un titulo por pagina y todos los botones con nombre.
  *
  *     node tools/probar_modos_cuerpo.js PUERTO [rapido]      (con la app servida en ese puerto, como en tools/auditar.sh)
@@ -79,6 +79,11 @@ const CON_EJERCICIO = () => {
     'h-mov': async p => { await ve(p, 'deportes'); await p.evaluate(() => TG_CUERPO.anotarMovimiento()); await espera(p, 200); },
     'h-cifras': async p => { await ve(p, 'deportes'); await p.evaluate(() => document.getElementById('tgc-cifras-link').click()); await espera(p, 200); },
     's-sesion': async p => { await ve(p, 'sesion'); await p.evaluate(async () => { const e = ms => new Promise(f => setTimeout(f, ms)); document.querySelector('#tgc-plan-sitios button[data-v="casa"], #tgc-plan-sitios button:nth-child(2)').click(); await e(500); const n = document.querySelector('#tgc-plan-niveles button'); if (n) n.click(); await e(700); }); await espera(p, 300); },
+    /* la sesion guiada (27-12-2026): una serie, su descanso y el final. Lo que anota se quita de lo guardado nada mas verlo: la hoja sigue igual, y la
+       siguiente vez que se abre «Su cuerpo» lee lo de siempre */
+    's-guia': async p => { await HOJAS['s-sesion'](p); await p.evaluate(() => document.getElementById('tgc-ses-guia').click()); await p.waitForSelector('#tgc-pag-guia:not([hidden])', { timeout: 20000 }); await espera(p, 760); },
+    's-guia-descanso': async p => { await HOJAS['s-guia'](p); await p.evaluate(() => { const a = localStorage.getItem('tenerife.cuerpo'); document.getElementById('tgc-guia-si').click(); localStorage.setItem('tenerife.cuerpo', a); if (document.getElementById('tgc-guia-cifra').hidden) throw new Error('la primera serie de la sesion no da paso a su descanso'); }); await espera(p, 120); },
+    's-guia-final': async p => { await HOJAS['s-guia-descanso'](p); await p.evaluate(() => { const $ = i => document.getElementById(i); while (!$('tgc-guia-sig').disabled) $('tgc-guia-sig').click(); }); await espera(p, 760); await p.evaluate(() => document.getElementById('tgc-guia-otro').click()); await p.waitForSelector('#tgc-guia-fin:not([hidden])', { timeout: 20000 }); await espera(p, 120); },
     's-buscar': async p => { await ve(p, 'buscar'); await p.evaluate(() => { const q = document.getElementById('tgc-todo-buscar'); q.value = '1'; q.dispatchEvent(new Event('input', { bubbles: true })); }); await p.waitForFunction(() => !/…/.test(document.getElementById('tgc-todo-estado').textContent), null, { timeout: 20000 }); await p.evaluate(() => { const q = document.getElementById('tgc-todo-buscar'); q.value = document.querySelector('#tgc-lista .tgc-fila-nom, #tgc-lista button').textContent.trim().slice(0, 3); q.dispatchEvent(new Event('input', { bubbles: true })); }); await espera(p, 150); },
     's-comida': async p => { await ve(p, 'comida'); await p.evaluate(() => { const b = document.getElementById('tgc-com-empezar'); if (b.getClientRects().length) b.click(); }); await espera(p, 150); },
     's-respuesta': async p => { await ve(p, 'preguntar'); await p.waitForSelector('#tgc-sugeridas button', { timeout: 20000 }); await p.evaluate(() => document.querySelector('#tgc-sugeridas button').click()); await espera(p, 300); }

@@ -371,6 +371,8 @@ const ROTULOS_IT = new Set([
   'Vedi quel momento sulla mappa del cielo',
   /* y los de corregir lo ya anotado en «Su cuerpo» (27 de diciembre de 2026): «Guardar los cambios», como «Salva», y «Ver anteriores» */
   'Salva le modifiche', 'Vedi le precedenti',
+  /* y los de la sesión guiada de «Su cuerpo» (27 de diciembre de 2026): «Cerrar el vídeo» */
+  'Chiudi il video',
 ]);
 
 /* Los del bulgaro (22 de octubre de 2026): el boton en imperativo («Затвори»,
@@ -412,6 +414,8 @@ const ROTULOS_BG = new Set([
   'Покажи онзи момент на картата на небето',
   /* y los de corregir lo ya anotado en «Su cuerpo» (27 de diciembre de 2026): «Guardar los cambios», como «Запази», y «Ver anteriores» */
   'Запази промените', 'Покажи по-ранните записи',
+  /* y los de la sesión guiada de «Su cuerpo» (27 de diciembre de 2026): «Cerrar el vídeo» */
+  'Затвори видеото',
 ]);
 
 /* Los del polaco (22 de octubre de 2026): el boton en imperativo («Zamknij»,
@@ -511,6 +515,8 @@ const ROTULOS_PL = new Set([
   'Wyłącz powiadomienia',
   /* y los de corregir lo ya anotado en «Su cuerpo» (27 de diciembre de 2026): «Guardar los cambios», como «Zapisz», y «Ver anteriores» */
   'Zapisz zmiany', 'Pokaż wcześniejsze wpisy',
+  /* y los de la sesión guiada de «Su cuerpo» (27 de diciembre de 2026): «Seguir con la sesión», «Saltar el descanso» y «Cerrar el vídeo» */
+  'Kontynuuj trening', 'Pomiń przerwę', 'Zamknij film',
 ]);
 /* la voz de quien usa la app («Zaskocz mnie», «Zaprowadź mnie», «Przypomnij mi w
    aplikacji», lo que se escribe al asistente), como «Sorpréndeme» y «Llévame»

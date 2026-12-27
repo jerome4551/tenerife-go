@@ -62,6 +62,8 @@ html[data-modo] #cuerpo-panel :is(h1, h2, h3)[tabindex="-1"]:focus { outline: no
 /* LO QUE SE TOCA, en el movil: 44 px, como en todas las paginas de los modos */
 html.mo-movil[data-modo] #cuerpo-panel :is(.tgc-seg button, .tgc-dias button, .tgc-tipos .tgc-tipo, .tgc-gr-op, .tgc-gr-fijo, .tgc-btn, .tgc-btn.sm, .tgc-link, .tgc-chip span, .tgc-chip-preg, .tgc-ej-var, .tgc-ver, .tgc-hoy-zona select, .tgc-dep-sel select, .tgc-buscar, .tgc-resp-chip, summary, #tgc-evo-montaje :is(button, select, input)) { min-height: 44px; }
 html.mo-movil[data-modo] #cuerpo-panel #tgc-evo-montaje button { min-width: 44px; }
+/* (27-12-2026) el botón de la sesión guiada, el que se toca entre serie y serie, más alto */
+html.mo-movil[data-modo] #cuerpo-panel #tgc-guia-si.tgc-btn { min-height: 58px; } @media (max-height: 700px) { html.mo-movil[data-modo] #cuerpo-panel #tgc-guia-si.tgc-btn { min-height: 52px; } }
 html.mo-movil[data-modo] #cuerpo-panel :is(.tgc-ver, .tgc-link) { display: inline-flex; align-items: center; } html.mo-movil[data-modo] #cuerpo-panel .tgc-cab { align-items: center; } html.mo-movil[data-modo] #cuerpo-panel :is(.tgc-ver, .tgc-link)[hidden] { display: none !important; } html.mo-movil[data-modo] #cuerpo-panel .tgc-ver { min-width: 44px; }
 html.mo-movil[data-modo] #cuerpo-panel :is(.tgc-color span, .tgc-hist-x, .tgc-hist-ed, .tgc-icon-btn) { width: 44px; height: 44px; }
 /* las palabras, enteras: antes de partir una, la letra baja un punto (modos-cuerpo.js, cabe) */

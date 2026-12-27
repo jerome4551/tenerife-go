@@ -113,7 +113,8 @@
        "t": "Le faltan por trabajar en los últimos 7 días: {lista}.",
        "p": [
         "Toque cualquiera de esos grupos para ver sus ejercicios, con filtros por gimnasio, en casa, fuera o calistenia y por nivel.",
-        "Una sesión de cuerpo completo cubre varios grupos a la vez; si anota desde la ficha de un ejercicio, cuenta para cada uno de sus grupos principales."
+        "Una sesión de cuerpo completo cubre varios grupos a la vez; si anota desde la ficha de un ejercicio, cuenta para cada uno de sus grupos principales.",
+        "En «¿Qué entreno hoy?», elija dónde entrena y su nivel: sale una sesión hecha, y «Empezar la sesión» le lleva ejercicio a ejercicio, con sus descansos."
        ],
        "n": "No conozco sus molestias. Con agujetas, suele ser mejor esperar a que cedan; si el dolor empezó de golpe, no trabaje ese grupo; si dura más de 5 días o va a más, consulte."
       },
@@ -128,14 +129,16 @@
        "t": "Todavía no tiene nada anotado, así que no sé qué le falta. Un buen primer día: cuerpo completo con ejercicios de nivel inicial.",
        "p": [
         "Elija un ejercicio de nivel inicial para Pecho, Dorsales, Hombros, Abdomen y lumbares, Cuádriceps e Isquiotibiales, y anote sus series.",
-        "La OMS recomienda a los adultos fuerza al menos 2 días por semana; de 5 a 17 años, 3 días. Empiece con poco y aumente poco a poco."
+        "La OMS recomienda a los adultos fuerza al menos 2 días por semana; de 5 a 17 años, 3 días. Empiece con poco y aumente poco a poco.",
+        "En «¿Qué entreno hoy?», elija dónde entrena y su nivel: sale una sesión hecha, y «Empezar la sesión» le lleva ejercicio a ejercicio, con sus descansos."
        ]
       },
       "segunda": {
        "t": "Ya ha trabajado los 12 grupos en los últimos 7 días. Para la segunda vez de la semana le tocan: {lista}.",
        "p": [
         "La OMS recomienda a los adultos ejercicios de fuerza al menos 2 días por semana, con todos los grupos musculares principales, y de 5 a 17 años, al menos 3 días.",
-        "Para un mismo grupo, el ACSM (2011) aconsejaba al menos 48 horas entre sesiones. Los que trabajó ayer u hoy no salen."
+        "Para un mismo grupo, el ACSM (2011) aconsejaba al menos 48 horas entre sesiones. Los que trabajó ayer u hoy no salen.",
+        "En «¿Qué entreno hoy?», elija dónde entrena y su nivel: sale una sesión hecha, y «Empezar la sesión» le lleva ejercicio a ejercicio, con sus descansos."
        ],
        "n": "No conozco sus molestias. Con agujetas, suele ser mejor esperar a que cedan; si el dolor empezó de golpe, no trabaje ese grupo; si dura más de 5 días o va a más, consulte."
       },
@@ -186,7 +189,8 @@
        "t": "În ultimele 7 zile nu ați lucrat: {lista}.",
        "p": [
         "Atingeți oricare dintre aceste grupe ca să vedeți exercițiile ei, cu filtre după loc (sală de sport, acasă, în aer liber sau calistenie) și după nivel.",
-        "O sesiune pentru tot corpul acoperă mai multe grupe deodată; dacă notați din fișa unui exercițiu, seriile se adună la fiecare dintre grupele lui principale."
+        "O sesiune pentru tot corpul acoperă mai multe grupe deodată; dacă notați din fișa unui exercițiu, seriile se adună la fiecare dintre grupele lui principale.",
+        "La „Ce antrenez azi?” alegeți unde vă antrenați și nivelul: apare o sesiune gata făcută, iar „Începeți sesiunea” vă duce exercițiu cu exercițiu, cu tot cu pauze."
        ],
        "n": "Nu știu ce dureri aveți. Dacă aveți febră musculară, de obicei e mai bine să așteptați să treacă; dacă durerea a început brusc, nu lucrați grupa respectivă; dacă durează mai mult de 5 zile sau se agravează, consultați un medic."
       },
@@ -201,14 +205,16 @@
        "t": "Încă nu ați notat nimic, așa că nu știu ce vă lipsește. O primă zi bună: tot corpul, cu exerciții de nivel începător.",
        "p": [
         "Alegeți câte un exercițiu de nivel începător pentru Piept, Dorsali, Umeri, Abdomen și zona lombară, Cvadriceps și Femurali, apoi notați-vă seriile.",
-        "OMS le recomandă adulților forță cel puțin 2 zile pe săptămână, iar între 5 și 17 ani, 3 zile. Începeți cu puțin și creșteți treptat."
+        "OMS le recomandă adulților forță cel puțin 2 zile pe săptămână, iar între 5 și 17 ani, 3 zile. Începeți cu puțin și creșteți treptat.",
+        "La „Ce antrenez azi?” alegeți unde vă antrenați și nivelul: apare o sesiune gata făcută, iar „Începeți sesiunea” vă duce exercițiu cu exercițiu, cu tot cu pauze."
        ]
       },
       "segunda": {
        "t": "Ați lucrat deja toate cele 12 grupe în ultimele 7 zile. Pentru a doua oară în săptămână urmează: {lista}.",
        "p": [
         "OMS le recomandă adulților exerciții de forță cel puțin 2 zile pe săptămână, pentru toate grupele musculare principale, iar între 5 și 17 ani, cel puțin 3 zile.",
-        "Pentru aceeași grupă, ACSM (2011) recomanda cel puțin 48 de ore între sesiuni. Grupele lucrate ieri sau azi nu apar."
+        "Pentru aceeași grupă, ACSM (2011) recomanda cel puțin 48 de ore între sesiuni. Grupele lucrate ieri sau azi nu apar.",
+        "La „Ce antrenez azi?” alegeți unde vă antrenați și nivelul: apare o sesiune gata făcută, iar „Începeți sesiunea” vă duce exercițiu cu exercițiu, cu tot cu pauze."
        ],
        "n": "Nu știu ce dureri aveți. Dacă aveți febră musculară, de obicei e mai bine să așteptați să treacă; dacă durerea a început brusc, nu lucrați grupa respectivă; dacă durează mai mult de 5 zile sau se agravează, consultați un medic."
       },

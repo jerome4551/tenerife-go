@@ -16898,6 +16898,45 @@ los de ayer, y los de lo que se hizo hoy antes de empezarla, se quedan.
 **Comprobado.** Primero, el fallo: 12 de 68 cambiaban. Ahora, ninguna, en sus 456 pasos y en 1.636 comienzos. La sección 52 de
 `probar_cuerpo.js`, 12 controles, ve las 13 averías que se le pusieron a propósito.
 
+## «Su cuerpo»: la sesión, ejercicio a ejercicio (27 de diciembre)
+
+**De dónde sale.** Es la otra idea del paquete «Cuerpo V12» a la que Jérôme dijo «Si». Hasta ahora «¿Qué entreno hoy?» daba la lista,
+y cada serie había que anotarla entrando en la ficha de su ejercicio; el descanso, cada uno con su reloj.
+
+**Lo que hay** (`modulos/cuerpo.js`). «Empezar la sesión» abre una página de la hoja con un ejercicio cada vez: su pauta, lo de la última
+vez, los músculos, el vídeo, los pasos y las alternativas. Abajo, siempre en el mismo sitio, un solo botón: «Serie hecha» la anota y
+empieza el descanso. Se puede cambiar el peso o las repeticiones, deshacer, pasar a otro ejercicio con las flechas, dejarla y volver a
+donde se estaba. Al final, lo hecho y lo que queda sin hacer, y «Después: estire lo que ha trabajado».
+
+**El descanso es el de la pauta de cada ejercicio** (`rutinas.json`), no una cifra nueva: cuenta el menor de los dos (de «1–2 min», 1
+minuto), y se alarga o se acorta de 15 en 15 segundos. Donde la pauta no da descanso, se dice y no se cuenta nada; entre un ejercicio y
+el siguiente tampoco, porque ninguna fuente de las rutinas da esa cifra. Lo que se aguanta (las planchas, colgarse, los acarreos) lleva un
+cronómetro, que avisa al llegar al mínimo y al máximo de su pauta.
+
+**Lo que guarda es lo de siempre.** Cada serie se anota como desde la ficha (`apuntar()`): las mismas filas en `tenerife.cuerpo`, y ninguna
+clave nueva. Por dónde va la sesión se sabe por lo anotado hoy; la alternativa elegida, el descanso cambiado y lo escrito viven en memoria,
+y se van al cerrar la app o con «Borrar los datos».
+
+**El sonido, solo con la app a la vista.** Con el móvil bloqueado, la página no puede sonar. Por eso se pide que la pantalla no se apague
+mientras la sesión está abierta (hasta diez minutos sin tocarla), y los relojes van por la hora, no por los segundos contados: si el móvil
+se duerme, al volver marcan lo que es, y si el descanso se acabó hace rato, lo dice y no pita. «Avisar con sonido» se puede quitar.
+
+**El asistente** lo explica en «¿Qué entreno hoy?» y en «¿Cuánto descanso entre series?», en los once idiomas. No se le añadió la
+pregunta «sesión guiada paso a paso»: con ella, «RCP paso a paso» iba a parar a la sesión. Ninguna de sus 40.681 preguntas, variantes y
+palabras cambia de respuesta.
+
+**Comprobado.** La sección 53 de `probar_cuerpo.js`, 49 controles, con un reloj de la prueba y un sonido, una vibración y una pantalla
+encendida que apuntan lo que se les pide: una sesión entera, la medianoche, sin sitio para guardar, y todas sus caras en los once idiomas
+a 320 px. Ve las 67 averías que se le pusieron a propósito. En total, `probar_cuerpo.js` son 1019 controles. Y
+`probar_modos_cuerpo.js` mira también sus hojas en los tres modos, que siguen apagados: que nada se corte, y el contraste.
+
+**Lo que se vio al releerla, con todo en verde.** Al dejar la sesión descansando y volver, el reloj se quedaba parado: la prueba miraba
+que estuviera, no que anduviera. Arreglado, y ahora lo mira. Y dos controles medían con prisa y podían salir en rojo con la máquina
+muy cargada: ahora esperan a lo que miran, sin pedir menos.
+
+**Lo que no se ha probado.** Un iPhone y un Samsung de verdad: el sonido, la vibración y que la pantalla no se apague. Los 28 textos
+nuevos, en once idiomas, no los ha mirado un hablante nativo.
+
 ## Jérôme, el entrenador: el bloque 24 y seis arreglos de animación (notas 156 y 160, 25 y 26 de diciembre)
 
 **La nota 156: 27 vídeos más.** Los ejercicios «con botellas o garrafas» de piernas, glúteos y abdomen. De 799 a 826
@@ -18835,7 +18874,7 @@ entradas del bloque del Teide.
 `idiomas/`, ni en el menú. Las respuestas están; la app todavía no sabe
 enseñarlas.
 
-## Idiomas · 70 tablas, 5291 filas (y 7.836 filas, dentro y fuera del fuente)
+## Idiomas · 70 tablas, 5319 filas (y 7.864 filas, dentro y fuera del fuente)
 
 *(Cifras del 12 de octubre: 34 filas nuevas de `UI_TX` para los avisos de
 AEMET, 3 del asistente para «socorro», 6 para ordenar los favoritos y 2 para
