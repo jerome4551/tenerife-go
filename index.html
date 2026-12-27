@@ -21086,15 +21086,17 @@ function buscaEnLugar(p, q) {
     sinTildes(localized(p.cat)).includes(q) || etiquetasBuscables(p).includes(q) || sinTildes(rotulosDeCategoria(p)).includes(q) ||
     (!lo.exacta && lupaCasa(lupaTexto(p), lo.formas));
 }
-/* de lo hallado, primero lo que se llama así («puerto cruz», Puerto de la Cruz), después lo que lo lleva en el nombre, y
-   después lo demás; dentro de cada grupo, el orden de siempre. La lista enseña ocho */
+/* de lo hallado, primero lo que se llama así («puerto cruz», Puerto de la Cruz), también sin lo que lleva entre paréntesis
+   («mirador pico viejo», Mirador de Pico Viejo (Teide): nota 172), después lo que lo lleva en el nombre, y después lo demás;
+   dentro de cada grupo, el orden de siempre. La lista enseña ocho */
 function lupaOrden(lista, q) {
-  const lo = lupaPartes(q), grupos = [[], [], []], yo = lo.palabras.join(' ');
+  const lo = lupaPartes(q), grupos = [[], [], [], []], yo = lo.palabras.join(' ');
+  const suyas = n => lupaPalabras(n).split(' ').filter(w => w && !LUPA_ENLACE.has(w)).join(' ');
   lista.forEach(p => {
-    const suyas = lupaPalabras(p.name).split(' ').filter(w => w && !LUPA_ENLACE.has(w)).join(' ');
-    grupos[suyas === yo ? 0 : lupaCasa(lupaPalabras(p.name + '\n' + (p.alias || '')), lo.formas) ? 1 : 2].push(p);
+    const corto = p.name.replace(/\s*\([^()]*\)/g, '');
+    grupos[suyas(p.name) === yo ? 0 : corto !== p.name && suyas(corto) === yo ? 1 : lupaCasa(lupaPalabras(p.name + '\n' + (p.alias || '')), lo.formas) ? 2 : 3].push(p);
   });
-  return grupos[0].concat(grupos[1], grupos[2]);
+  return grupos[0].concat(grupos[1], grupos[2], grupos[3]);
 }
 /* las palabras buscadas, marcadas en el nombre. sinTildes() no cambia el largo: los sitios son los mismos en los dos */
 function lupaResalta(texto, q) {

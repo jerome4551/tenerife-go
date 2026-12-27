@@ -15,7 +15,7 @@
  *   3. lo que se escribe de verdad, tecla a tecla: lo primero de la lista, las marcas del mapa, que son los mismos lugares, y lo marcado;
  *   4. el nombre exacto de un sitio («Puerto de la Cruz») no trae lo de otro: los municipios, como antes;
  *   5. en los once idiomas, cada categoria con el nombre que le da el menu encuentra todos sus lugares; y el Tabonal Negro, con el nombre
- *      que le da el panel del cielo;
+ *      que le da el panel del cielo; y los miradores del Parque Nacional (nota 172), cada uno con el nombre que le da su mapa;
  *   6. Intro: se quedan esos, y el mapa va a ellos;
  *   7. la otra caja que busca lugares, la de elegir mirador en «¿Qué estoy viendo?» (modulos/horizonte.js), con la misma regla;
  *   8. el buscador de «Guaguas», con las lineas y las paradas: «puerto cruz», «plaza españa» o «playa teresitas» daban «Sin
@@ -163,6 +163,18 @@ const GUAGUAS = [
   ok(cuantas > 45 * IDI.length && !malC.length, 'cada categoría, con el nombre que le da el menú, encuentra todos sus lugares («Farmacias», «Museums», «Aussichtspunkte»…): ' + cuantas + ' rótulos', malC.slice(0, 6).join(' · '));
   ok(!malT.length, 'el mirador del Tabonal Negro sale con el nombre entero que le da el panel del cielo en cada idioma', malT.join(' · '));
 
+  /* los miradores del mapa del Parque Nacional del Teide, con el nombre que les da el Parque: el primero de la lista */
+  const parque = JSON.parse(require('fs').readFileSync(require('path').join(__dirname, 'datos', 'miradores-parque.json'), 'utf8')).miradores.filter(m => m.ficha);
+  const malParque = await p.evaluate(async ms => {
+    const mal = [];
+    for (const m of ms) for (const q of [m.nombre, __L.natural(m.nombre)]) {
+      __L.escribe(q); await new Promise(r => setTimeout(r, 60));
+      const l = __L.lista(); if (l[0] !== m.ficha) mal.push(q + ': ' + (l.slice(0, 3).join(', ') || 'nada') + ' (y no ' + m.ficha + ')');
+    }
+    __L.escribe(''); return mal;
+  }, parque);
+  ok(parque.length === 44 && malParque.length === 0, 'los ' + parque.length + ' miradores del mapa del Parque que tienen ficha, con el nombre que les da el Parque y sin sus «de» y «la»: su ficha, la primera', malParque);
+
   console.log('\n6. Intro');
   await p.evaluate(() => { setLang('es'); openSearch(); map.setView([28.05, -16.72], 12, { animate: false }); }); await p.waitForTimeout(500);
   await p.fill('#search-input', 'playa teresitas'); await p.waitForTimeout(300); await p.press('#search-input', 'Enter'); await p.waitForTimeout(1800);
@@ -171,18 +183,22 @@ const GUAGUAS = [
   await p.evaluate(() => clearSearch());
 
   console.log('\n7. Elegir mirador en «¿Qué estoy viendo?»');
-  const elegir = await p.evaluate(async () => {
+  const elegir = await p.evaluate(async ms => {
     const espera = ms => new Promise(r => setTimeout(r, ms));
     await window.TG_HORIZONTE_CARGAR(); await TG_HORIZONTE.abrir({ desde: 'mirador-humboldt' }); await espera(900);
     document.querySelector('.hz-desde').click(); await espera(400);
     const i = document.querySelector('.hz-hoja input[type="search"]'), r = {};
-    for (const q of ['tabonal', 'mirador tabonal', 'Mirador de Humboldt ', 'xyzzy', '']) { i.value = q; i.dispatchEvent(new Event('input', { bubbles: true })); r[q] = [...document.querySelectorAll('.hz-hoja .hz-fila b')].map(x => x.textContent); }
+    const filas = q => { i.value = q; i.dispatchEvent(new Event('input', { bubbles: true })); return [...document.querySelectorAll('.hz-hoja .hz-fila b')].map(x => x.textContent); };
+    for (const q of ['tabonal', 'mirador tabonal', 'Mirador de Humboldt ', 'xyzzy', '']) r[q] = filas(q);
+    r.mapa = places.filter(x => x.category === 'mirador' || (x.cats || []).includes('mirador')).length;
+    r.parque = ms.filter(m => { const x = places.find(y => y.id === m.ficha), n = nombreLugar(x).replace(/\s*\([^)]*\)\s*$/, ''); return !filas(m.nombre).includes(n); }).map(m => m.nombre);
     TG_HORIZONTE.cerrar(); await espera(300);
     return r;
-  });
+  }, parque);
   const soloEl = (q, n) => (elegir[q] || []).length === 1 && elegir[q][0].includes(n);
   ok(soloEl('tabonal', 'Tabonal Negro') && soloEl('mirador tabonal', 'Tabonal Negro') && soloEl('Mirador de Humboldt ', 'Humboldt') && !elegir['xyzzy'].length && elegir[''].length > 30,
     'con «mirador tabonal», el Mirador del Tabonal Negro; y sin escribir nada, todos (' + (elegir[''] || []).length + ' filas)', elegir);
+  ok(elegir[''].length === elegir.mapa + 1 && !elegir.parque.length, 'son los mismos ' + elegir.mapa + ' de «Miradores» en el mapa, más «Mi posición»; y los del Parque, también con el nombre que les da', { filas: elegir[''].length, mapa: elegir.mapa, faltan: elegir.parque });
 
   console.log('\n8. El buscador de «Guaguas»');
   const gua = await p.evaluate(async () => {

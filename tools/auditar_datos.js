@@ -324,6 +324,26 @@ debe('lugares', PLACES.length, PLACES.length === 1169);
    Nacional, el Pico del Inglés y el de Masca: iban solo en «Montañas» o en «Naturaleza» (nota 167). */
 const fueraDeMiradores = PLACES.filter(p => /^mirador\b/i.test(p.name) && p.category !== 'mirador' && !(p.cats || []).includes('mirador')).map(p => p.id);
 debe('miradores que no salen en «Miradores»', fueraDeMiradores.length + (fueraDeMiradores.length ? ': ' + fueraDeMiradores.join(', ') : ''), fueraDeMiradores.length === 0);
+/* Los 45 miradores del mapa del Parque Nacional del Teide (nota 172, 27-12-2026): cada uno con su ficha, en «Miradores», a los metros
+   que dice tools/datos/miradores-parque.json; y a los que no llega el coche, con su regla (COCHE_HASTA). La del crater de Pico Viejo
+   estaba a 858 m de su sitio y nadie lo sabia: si se mueve una ficha, aqui salta. El nombre en la lupa lo mira probar_lupa.js. */
+{
+  const fs = require('fs'), path = require('path'), R = JSON.parse(fs.readFileSync(path.join(__dirname, 'datos', 'miradores-parque.json'), 'utf8')).miradores;
+  const html = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8'), a = html.indexOf('const COCHE_HASTA = [');
+  const reglas = eval(html.slice(html.indexOf('[', a), html.indexOf('\n];', a) + 2)), mal = [];
+  for (const m of R) {
+    const p = PLACES.find(x => x.id === m.ficha);
+    if (m.fuera && !m.ficha) continue;
+    if (!p) { mal.push(m.nombre + ': sin ficha'); continue; }
+    if (p.category !== 'mirador' && !(p.cats || []).includes('mirador')) mal.push(m.nombre + ': no sale en «Miradores»');
+    const lejos = Math.round(Math.hypot((p.lat - m.lat) * 111195, (p.lng - m.lng) * 111195 * Math.cos(p.lat * Math.PI / 180)));
+    if (Math.abs(lejos - m.a) > 2) mal.push(m.nombre + ': su ficha está a ' + lejos + ' m, y no a ' + m.a);
+    const r = reglas.find(x => x.lugares.includes(p.id));
+    if (!!m.aPie !== !!(r && r.hasta && r.aPie)) mal.push(m.nombre + (m.aPie ? ': no llega el coche y no lo dice' : ': dice que no llega el coche'));
+  }
+  const con = R.filter(m => m.ficha).length;
+  debe('miradores del Parque con su ficha', con + ' de ' + R.length + (mal.length ? ': ' + mal.join(' · ') : ''), R.length === 45 && con === 44 && !mal.length);
+}
 debe('ids que no cumplen [a-z0-9-]', PLACES.filter(p => !/^[a-z0-9-]+$/.test(p.id)).length, true);
 debe('fuera de la caja de Tenerife',
      PLACES.filter(p => p.lat < 27.95 || p.lat > 28.62 || p.lng < -16.98 || p.lng > -16.05).length, true);

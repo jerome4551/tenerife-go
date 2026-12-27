@@ -15828,6 +15828,11 @@ del mapa (`esMirador`), y se busca también por los otros nombres de cada uno.
 acaba donde se aparca, y lo dice (`COCHE_HASTA`): la base del Teleférico, Cañada Blanca y el Mirador de Las Narices del Teide. Y a La Rambleta, a donde se sube en el Teleférico,
 «Organice su día» no la cuenta ya como una parada de veinte minutos.
 
+**El control.** `tools/datos/miradores-parque.json` lleva los 45, con el punto del Parque, la ficha que los cuenta y a cuántos metros está. `auditar_datos.js` mira que cada una siga
+ahí, en «Miradores» y a esos metros, y que a las que no llega el coche lo digan; y `probar_lupa.js`, que con el nombre que les da el Parque salga su ficha la primera; y `probar_nombres.js`, que el Asistente la abra. Al pasarlo
+por primera vez falló con dos: «Mirador de La Fortaleza» y «Mirador de Pico Viejo» sacaban otra ficha delante, porque la suya lleva detrás «(Teide)». La lupa cuenta ya también el
+nombre sin lo que va entre paréntesis; con los nombres de los 1.169 lugares, catorce búsquedas que abrían otra ficha aciertan, y ninguna empeora.
+
 **Dos cosas de la fuente que no cuadran, y la ficha no las dice:** el km 49,9 del segundo mirador de Ucanca (en su propio mapa está más cerca), y cuál de las dos paradas de La
 Tarta es la de los colores, que el mapa y la página numeran al revés.
 

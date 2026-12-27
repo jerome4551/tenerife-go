@@ -139,6 +139,13 @@ const IDIOMAS = ['es', 'en', 'fr', 'de', 'it', 'nl', 'zh', 'zht', 'bg', 'pl', 'r
   const malCharcos = await pg.evaluate(L => L.map(([q, id]) => { chatPending = null; chatLastPoiId = null; const a = chatResolve(q, null); return (a.kind === 'poi' ? a.p.id : '') === id ? '' : q + ' → ' + a.kind + (a.p ? ':' + a.p.id : ''); }).filter(Boolean), CHARCOS);
   if (malCharcos.length) mal++;
   console.log('\n=== los charcos, con sus otros nombres ===\n' + (malCharcos.length ? '  MAL  ' : '  ok   ') + (CHARCOS.length - malCharcos.length) + ' de ' + CHARCOS.length + malCharcos.map(x => '\n        ' + x).join(''));
+  /* LOS MIRADORES DEL PARQUE NACIONAL DEL TEIDE (nota 172): cada uno, con el nombre que le da el mapa del Parque, abre su ficha. En las que cuentan
+     varios, o que son ademas otra cosa, ese es otro de sus nombres (alias) */
+  await pg.evaluate(l => setLang(l), 'es'); await pg.waitForTimeout(1200);
+  const parque = JSON.parse(fs.readFileSync(path.join(__dirname, 'datos', 'miradores-parque.json'), 'utf8')).miradores.filter(m => m.ficha);
+  const malParque = await pg.evaluate(ms => ms.map(m => { chatPending = null; chatLastPoiId = null; const a = chatResolve(m.nombre, null); return a.kind === 'poi' && a.p.id === m.ficha ? '' : m.nombre + ' → ' + a.kind + (a.p ? ':' + a.p.id : ''); }).filter(Boolean), parque);
+  if (parque.length !== 44 || malParque.length) mal++;
+  console.log('\n=== los miradores del Parque Nacional, con el nombre que les da su mapa ===\n' + (malParque.length ? '  MAL  ' : '  ok   ') + (parque.length - malParque.length) + ' de ' + parque.length + malParque.map(x => '\n        ' + x).join(''));
   /* LOS DOS NOMBRES REPETIDOS (nota 48, 4f; Jérôme: «sí»). «Playa San Juan» es la playa y es el pueblo, en la misma
      coordenada, y «Mesa del Mar» son las piscinas y el núcleo de casas de al lado. El del pueblo y el del núcleo llevan
      su paréntesis en el idioma de la app donde se ENSEÑA el nombre: el globo, la hoja de detalle, las sugerencias del
