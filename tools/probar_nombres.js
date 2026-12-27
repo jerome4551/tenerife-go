@@ -33,7 +33,8 @@
  *       («Parapente» son seis despegues) y entonces lo bueno es la lista;
  *     · cada categoria del menu del mapa, pedida con su rotulo de ese idioma,
  *       saca la lista de esa categoria («Gasolineras más baratas», que no
- *       tiene lugares propios, la de las gasolineras: CHAT_CAT_TAMBIEN).
+ *       tiene lugares propios, la de las gasolineras: CHAT_CAT_TAMBIEN);
+ *     · y lo que la propia app invita a escribir, en la bienvenida y cuando no sabe contestar (nota 172), lo entiende.
  *
  *     node tools/probar_nombres.js [puerto]
  */
@@ -102,11 +103,23 @@ const IDIOMAS = ['es', 'en', 'fr', 'de', 'it', 'nl', 'zh', 'zht', 'bg', 'pl', 'r
         if (!(a.kind === 'cat' && a.cats.keys.indexOf(quiere) >= 0))
           out.catsMal.push(k + ' «' + (rot[k] || '') + '» → ' + a.kind + (a.cats ? ':' + a.cats.keys.join('+') : '') + (a.item ? ':' + a.item.id : '') + (a.p ? ':' + a.p.id : ''));
       }
+      /* y lo que la propia app invita a escribir, en la bienvenida y cuando no sabe contestar (nota 172): «sentieri», «Wanderwege» o «uitzichtpunten in
+         het zuiden» recibian «aun no tengo una respuesta exacta». Lo que va entre barras son categorias; lo demas, cualquier respuesta */
+      const frases = [...(chatT('fallback') + '\n' + chatT('greet')).matchAll(/[«„「“]([^»”“」]{2,90})[»“”」]/g)].map(m => m[1].trim()).filter(f => f.indexOf('+') < 0 && !/^[….]/.test(f));
+      const dice = f => { chatPending = null; chatLastPoiId = null; return chatResolve(f, null).kind; };
+      const deCat = [...new Set(frases.filter(f => f.indexOf('/') >= 0).flatMap(f => f.split(/\s*\/\s*/)))], otras = [...new Set(frases.filter(f => f.indexOf('/') < 0))];
+      out.invita = deCat.concat(otras);
+      out.invitaMal = deCat.filter(f => dice(f) !== 'cat').concat(otras.filter(f => dice(f) === 'fallback'));
+      /* y con «Teide» detras, en su idioma, la categoria es la de alrededor del Teide, no la de toda la isla */
+      chatPending = null; chatLastPoiId = null;
+      const delTeide = (rot.mirador || '').replace(/[^\p{L} ]/gu, '').trim() + ' ' + ({ bg: 'на Тейде', zh: '泰德', zht: '泰德' }[currentLang] || 'Teide'), dt = chatResolve(delTeide, null);
+      if (!(dt.kind === 'cat' && dt.anchor && dt.anchor.id === 'teide' && !dt.kb)) out.invitaMal.push(delTeide + (dt.kb ? ' (encima, ' + dt.kb.id + ')' : ''));
+      out.invita.push(delTeide);
       return out;
     });
     if (r.error) { console.log('  MAL  [' + L + '] ' + r.error); mal++; continue; }
     const pedidas = r.total * r.plantillas.length;
-    const ok = r.entero === pedidas && !r.catsMal.length;
+    const ok = r.entero === pedidas && !r.catsMal.length && r.invita.length >= 4 && !r.invitaMal.length;
     if (!ok) mal++;
     console.log((ok ? '  ok   ' : '  MAL  ') + ('[' + L + ']').padEnd(6) + ' nombre entero: ' + r.entero + ' de ' + pedidas +
       '  (' + r.plantillas.map(x => '«' + x + '»').join(' y ') + ')');
@@ -115,7 +128,17 @@ const IDIOMAS = ['es', 'en', 'fr', 'de', 'it', 'nl', 'zh', 'zht', 'bg', 'pl', 'r
     if (r.fallan.length > 12) console.log('        … y ' + (r.fallan.length - 12) + ' mas');
     console.log('        categorias por su rotulo: ' + (r.cats - r.catsMal.length) + ' de ' + r.cats);
     for (const f of r.catsMal) console.log('        no la saca: ' + f);
+    console.log('        lo que la app invita a escribir: ' + (r.invita.length - r.invitaMal.length) + ' de ' + r.invita.length + ' (' + r.invita.join(' · ') + ')');
+    for (const f of r.invitaMal) console.log('        invita a escribirlo y no lo entiende: «' + f + '»');
   }
+  /* LOS OTROS NOMBRES DE UN CHARCO (nota 172): «Charco de Isla Cangrejo» es la piscina natural de Los Gigantes, y el de Tabaiba, que esta cerrado, lo cuenta la
+     ficha de su playa: escritos enteros, su ficha. El que se llama como otro no se elige por nadie: la lista */
+  await pg.evaluate(l => setLang(l), 'es'); await pg.waitForTimeout(1200);
+  const CHARCOS = [['charco de isla cangrejo', 'piscina-gigantes'], ['¿cómo llego al charco de isla cangrejo?', 'piscina-gigantes'], ['charco del golete', 'charco-golete'], ['charco archile', 'charco-archile'],
+    ['charco la laja bajamar', 'charco-laja-bajamar'], ['charco de tabaiba', 'playa-tabaiba'], ['charco la laja', '']];
+  const malCharcos = await pg.evaluate(L => L.map(([q, id]) => { chatPending = null; chatLastPoiId = null; const a = chatResolve(q, null); return (a.kind === 'poi' ? a.p.id : '') === id ? '' : q + ' → ' + a.kind + (a.p ? ':' + a.p.id : ''); }).filter(Boolean), CHARCOS);
+  if (malCharcos.length) mal++;
+  console.log('\n=== los charcos, con sus otros nombres ===\n' + (malCharcos.length ? '  MAL  ' : '  ok   ') + (CHARCOS.length - malCharcos.length) + ' de ' + CHARCOS.length + malCharcos.map(x => '\n        ' + x).join(''));
   /* LOS DOS NOMBRES REPETIDOS (nota 48, 4f; Jérôme: «sí»). «Playa San Juan» es la playa y es el pueblo, en la misma
      coordenada, y «Mesa del Mar» son las piscinas y el núcleo de casas de al lado. El del pueblo y el del núcleo llevan
      su paréntesis en el idioma de la app donde se ENSEÑA el nombre: el globo, la hoja de detalle, las sugerencias del

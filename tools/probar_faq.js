@@ -264,6 +264,26 @@ let malos = 0;
     console.log((ok ? '  ok  ' : ' FALLA') + ' [' + lang + '] ' + preg + '   → ' + c.keys.join(',') + (c.con ? ' (' + c.con + ')' : '') + (kb ? ' · ' + (r.kb && r.kb.id) : ''));
   }
   mirados += PERRO.length;
+  /* Lo accesible (nota 172), igual: pedir otra cosa «accesible» o «en silla de ruedas» es pedir «Accesible» (y con, esa otra cosa). Menos un servicio,
+     y lo que es accesible en guagua o de precio. */
+  console.log('');
+  const RUEDAS = [
+    ['es', 'playas accesibles', 'accesible', 'playa'], ['es', 'playa para silla de ruedas', 'accesible', 'playa'], ['es', 'senderos accesibles', 'accesible', 'senderismo'], ['es', 'miradores accesibles', 'accesible', 'mirador'],
+    ['es', 'playas y senderos accesibles', 'accesible', 'playa'], ['es', 'museos accesibles', 'accesible', 'museo'], ['es', 'accesible', 'accesible', null], ['es', '¿se puede ir al Teide en silla de ruedas?', 'accesible', null],
+    ['es', 'aparcamiento accesible', 'parking', null], ['es', 'farmacia accesible', 'farmacia', null], ['es', 'playas accesibles en guagua', 'playa', null], ['es', 'restaurantes a precios accesibles', 'gastronomia', null],
+    ['es', 'playas accesibles en coche para silla de ruedas', 'accesible', 'playa'], ['en', 'wheelchair accessible beaches', 'accesible', 'playa'], ['en', 'accessible trails', 'accesible', 'senderismo'],
+    ['en', 'beaches accessible by bus', 'playa', null], ['fr', 'plage fauteuil roulant', 'accesible', 'playa'], ['fr', 'plages accessibles', 'accesible', 'playa'], ['de', 'Strand Rollstuhl', 'accesible', 'playa'],
+    ['de', 'barrierefreie Strände', 'accesible', 'playa'], ['it', 'spiaggia sedia a rotelle', 'accesible', 'playa'], ['it', 'ristoranti a prezzi accessibili', 'gastronomia', null], ['nl', 'strand rolstoel', 'accesible', 'playa'],
+    ['pl', 'plaże dla niepełnosprawnych', 'accesible', 'playa'], ['zh', '轮椅海滩', 'accesible', 'playa'], ['zht', '輪椅海灘', 'accesible', 'playa'], ['bg', 'плаж инвалидна количка', 'accesible', 'playa'], ['bg', 'достъпни плажове', 'accesible', 'playa'], ['bg', 'ресторанти на достъпни цени', 'gastronomia', null], ['ro', 'plajă scaun cu rotile', 'accesible', 'playa'],
+  ];
+  for (const [lang, preg, esperada, con] of RUEDAS) {
+    await ctx.TG_FAQ.cambiarA(lang);
+    ctx.currentLang = lang;
+    const c = categorias(preg), ok = c.keys.join() === esperada && (c.con || null) === con;
+    if (!ok) malos++;
+    console.log((ok ? '  ok  ' : ' FALLA') + ' [' + lang + '] ' + preg + '   → ' + c.keys.join(',') + (c.con ? ' (' + c.con + ')' : ''));
+  }
+  mirados += RUEDAS.length;
   /* Las zonas en el idioma de cada uno. La bienvenida de cada idioma invita a
      pedir «plages dans le nord»; hasta el 12 de octubre de 2026 el norte solo
      se entendia en castellano e ingles y el resto recibia la isla entera.

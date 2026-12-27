@@ -31668,7 +31668,7 @@ var CHAT_CATS=[
 {k:'veterinario',w:['veterinario','veterinarios','veterinaria','vet','vets']},
 {k:'gasolinera',w:['gasolinera','gasolineras','gasolina','diesel','repostar','gas station','petrol station','fuel']},
 {k:'petfriendly',w:['perro','perros','dog','dogs','mascota','mascotas','pet','pets','pet friendly','petfriendly']},
-{k:'accesible',w:['accesible','accesibles','accesibilidad','accessible','wheelchair','silla de ruedas','movilidad reducida']},
+{k:'accesible',w:['accesible','accesibles','accesibilidad','accessible','accessibility','wheelchair','wheelchairs','silla de ruedas','sillas de ruedas','movilidad reducida','reduced mobility','discapacitado','discapacitados','discapacidad','minusvalido','minusvalidos','disabled','pmr']},
 {k:'puerto_ocio',w:['marina','marinas','puerto deportivo','puertos deportivos']},
 {k:'ciclismo',w:['bici','bicis','bicicleta','bicicletas','ciclismo','cycling','bike','bikes','mtb','btt']},
 {k:'parapente',w:['parapente','paragliding']},
@@ -31756,8 +31756,24 @@ function chatBuildIndex(){
     for(var j=0;j<toks.length;j++){var t=toks[j];tokset[t]=1;if(!seen[t]){seen[t]=1;chatDF[t]=(chatDF[t]||0)+1;}}
     var tagset={};
     if(p.tags){for(var j2=0;j2<p.tags.length;j2++){var tt=chatTokens(chatNorm(p.tags[j2]));for(var k2=0;k2<tt.length;k2++)tagset[tt[k2]]=1;}}
-    chatIdx.push({p:p,n:' '+n+' ',a:n.split(' '),tokset:tokset,tagset:tagset});
+    chatIdx.push({p:p,n:' '+n+' ',a:n.split(' '),tokset:tokset,tagset:tagset,otros:chatOtros(p)});
   }
+  var otros=chatIdx.map(function(e){return e.otros;});
+  chatIdx.forEach(function(e,i){e.otros=e.otros.filter(function(o){
+    return o.indexOf(' charco ')!==0||!otros.some(function(z,j){return j!==i&&(chatIdx[j].n.indexOf(o)===0||z.some(function(q){return q.indexOf(o)===0;}));});
+  });});
+}
+/* Los otros nombres (su alias, que la lupa del mapa ya leia) de un mirador, «Mirador Base del Teide» o «Casa de Juan Évora», y los de un charco, «Charco
+   de Isla Cangrejo»: escritos enteros, son su ficha (nota 172). Los de lo demas no: los de las playas son los del registro, y hay entre ellos pueblos
+   («La Matanza», «Los Abrigos»). Y el charco que se llama como otro, tampoco: con «Charco La Laja», que hay dos, sale la lista. */
+function chatOtros(p){
+  var m=chatEsDeCategoria(p,['mirador']);
+  return (p.alias?p.alias.split(' · '):[]).filter(function(o){return m||o.indexOf('Charco ')===0;}).map(function(o){return ' '+chatNorm(o)+' ';});
+}
+function chatOtroNombre(e,paddedFull){
+  var o='';
+  for(var i=0;i<e.otros.length;i++){if(e.otros[i].length>o.length&&e.otros[i].length>=9&&paddedFull.indexOf(e.otros[i])>=0)o=e.otros[i];}
+  return o;
 }
 function chatById(id){return chatIdMap?chatIdMap[id]:null;}
 
@@ -31853,8 +31869,9 @@ function chatFindByName(paddedFull,sToks,allowRev,extra){
   var paddedS=' '+sToks.join(' ')+' ';
   var res=[],pri=chatPrincipioUnico(paddedFull,sToks);
   for(var i=0;i<chatIdx.length;i++){
-    var e=chatIdx[i],s=0,strong=false,anyRare=false,entero=false;
-    if(e.n.length>=7&&paddedFull.indexOf(e.n)>=0){s+=100+e.n.length;strong=true;entero=true;}
+    var e=chatIdx[i],s=0,strong=false,anyRare=false,entero=false,otro=chatOtroNombre(e,paddedFull);
+    if(e.n.length>=7&&e.n.length>=otro.length&&paddedFull.indexOf(e.n)>=0){s+=100+e.n.length;strong=true;entero=true;otro='';}
+    else if(otro){s+=100+otro.length;strong=true;entero=true;}
     else if(pri&&pri.e===e){s+=100+pri.len;strong=true;}
     else{
       for(var j=0;j<sToks.length;j++){
@@ -31887,7 +31904,7 @@ function chatFindByName(paddedFull,sToks,allowRev,extra){
         if(sToks.length&&e.n.indexOf(paddedS)===0)kk+=2;
       }
       // f: la frase del nombre que esta escrita, cuando es el nombre entero o su principio
-      res.push({p:e.p,s:s,strong:strong,x:x,k:kk,f:entero?e.n:(pri&&pri.e===e?pri.f:null)});
+      res.push({p:e.p,s:s,strong:strong,x:x,k:kk,f:entero?(otro||e.n):(pri&&pri.e===e?pri.f:null),otro:otro});
     }
   }
   res.sort(function(a,b){return (b.s-a.s)||(b.x-a.x)||(b.k-a.k);});
@@ -31954,7 +31971,7 @@ function chatDetectCats(padded,tokset,qnc,escrito){
       var vp=vn.split(' ');
       for(var vq=0;vq<vp.length;vq++)used[vp[vq]]=1;
     }
-    if(hit&&keys.indexOf(c.k)<0&&(keys.length<2||c.k==='petfriendly')){keys.push(c.k);labels.push(chatNombreCat(c.k));}
+    if(hit&&keys.indexOf(c.k)<0&&(keys.length<2||c.k==='petfriendly'||c.k==='accesible')){keys.push(c.k);labels.push(chatNombreCat(c.k));}
   }
   /* CON PERRO, SOLO DONDE DEJAN (nota 172, 27/12/2026). «Playas para perros» daba todas las playas, con Las Teresitas la primera, y
      «senderos con perro» empezaba por los Roques de García, que estan en el Parque Nacional del Teide, donde no pueden entrar. Si se
@@ -31967,8 +31984,22 @@ function chatDetectCats(padded,tokset,qnc,escrito){
     if(suya==='veterinario')con=null;
     keys=[suya];labels=[chatNombreCat(suya)];
   }
+  /* Y LO ACCESIBLE, LO MISMO (nota 172, 27/12/2026). «Senderos accesibles» daba todos los senderos y, entre los seis primeros, el de Masca a
+     la playa; «playas accesibles», todas las playas. Quien lo pide va en silla de ruedas: la lista es la de «Accesible» y, de ella, lo que
+     lleve la etiqueta de lo que pide (CHAT_CON_ACCESIBLE). Una farmacia o un aparcamiento se dan como siempre, que ahi la app no sabe cual
+     lo es. Y «accesible» puede ser otra cosa: en guagua, o de precio (CHAT_ACCESIBLE_OTRO). */
+  if(keys.indexOf('accesible')>=0){
+    var otra=keys[0]==='accesible'?keys[1]:keys[0];
+    if(CHAT_SERVICIO[otra]||(CHAT_ACCESIBLE_OTRO.test(padded)&&!CHAT_RUEDAS.test(padded)))keys=keys.filter(function(k){return k!=='accesible';});
+    else if(otra){con=otra;keys=['accesible'];}
+    labels=keys.map(chatNombreCat);
+  }
   return {keys:keys,label:labels.join(' + '),used:used,con:con};
 }
+var CHAT_CON_ACCESIBLE={playa:['Playa'],piscinas:['Piscina Natural'],senderismo:['Sendero','Paseo'],mirador:['Mirador','Miradores'],naturaleza:['Naturaleza'],familia:['Familia']};
+var CHAT_SERVICIO={parking:1,gasolinera:1,hospital:1,csalud:1,farmacia:1,veterinario:1,supermercado:1,oficina_turismo:1,ayuda:1};
+var CHAT_ACCESIBLE_OTRO=/ (accesib|accessib|toegankelijk|dostepn|достъп)[^ ]* ([^ ]+ ){0,2}(guaguas?|bus|buses|autobus[^ ]*|autobuz[^ ]*|coche|carro|tranvia|tram[^ ]*|transporte|pie|car|foot|public|voiture|pied|auto|macchina|piedi|masina|jos|voet|samochod[^ ]*|pieszo|автобус|кола|пеша) | (precios?|prices?|prix|prezz[io]|preturi|pret|cen[ay]?|cenach|prijs|prijzen|цени|цена) /;
+var CHAT_RUEDAS=/ (sillas?|ruedas|wheelchairs?|mobility|fauteuil|mobilite|rotelle|carrozzina|mobilita|rolstoel[^ ]*|mobiliteit|inwalidzk[^ ]*|wozk[^ ]*|колички?|rotile|mobilitate|movilidad) /;
 var CHAT_CON_PERRO={playa:'Playa',senderismo:'Senderismo'},CHAT_VETERINARIO={veterinario:1,hospital:1,csalud:1,farmacia:1};
 /* la respuesta de los perros y el Teide: la unica que va encima de una lista pedida con perro */
 var CHAT_ID_PERROS='tei-16';
@@ -32116,6 +32147,8 @@ function chatCerradoNombrado(matches,keys){
 }
 /* El lugar alrededor del que se busca. nombrado: lo dice la pregunta; si no, es el de la ficha que se acaba de ver, que ya
    enseño su aviso. */
+var CHAT_TEIDE=/ (teide|теиде) |泰德/;   // chatNorm quita las tildes, y en bulgaro la de la «й»: «Тейде» llega como «теиде»
+var CHAT_ID_TEIDE='pla-13';   // la general del Teide
 function chatAncla(p,nombrado){return {lat:p.lat,lng:p.lng,name:nombreLugar(p),id:p.id,nombrado:nombrado};}
 function chatEntradaPorId(id){
   var l=TG_FAQ.entradas();
@@ -32329,7 +32362,7 @@ function chatResolve(question,pos){
   var bigName=best&&best.s>=60;
   var leftoverAll=0;
   if(best){
-    var bset0=chatNorm(best.p.name).split(' ');
+    var bset0=(chatNorm(best.p.name)+best.otro).split(' ');
     for(var la=0;la<sToks.length;la++){if(bset0.indexOf(sToks[la])<0)leftoverAll++;}
     /* la «cuesta» de «Lidl La Laguna (La Cuesta-Taco)» es parte del nombre,
        no la pregunta de cuanto cuesta */
@@ -32349,7 +32382,7 @@ function chatResolve(question,pos){
     var enSuCat=cats.keys.indexOf(best.p.category)>=0;
     if(!enSuCat&&best.p.cats){for(var cf=0;cf<best.p.cats.length;cf++){if(cats.keys.indexOf(best.p.cats[cf])>=0){enSuCat=true;break;}}}
     if(!enSuCat){
-      var nomF={},nf=chatTokens(chatNorm(best.p.name));
+      var nomF={},nf=chatTokens(chatNorm(best.p.name)+best.otro);
       for(var f1=0;f1<nf.length;f1++){var vn1=chatTokVariants(nf[f1]);for(var f4=0;f4<vn1.length;f4++)nomF[vn1[f4]]=1;}
       for(var f2=0;f2<deCat.length&&!catFuera;f2++){
         var vf=chatTokVariants(deCat[f2]),dentroF=false;
@@ -32410,6 +32443,11 @@ function chatResolve(question,pos){
 
   var anchor=null;
   if(best&&((best.strong&&best.s>=6)||(sToks.length===1&&best.s>=3)))anchor=chatAncla(best.p,true);
+  /* «MIRADORES DEL TEIDE» (nota 172, 27/12/2026). «Teide» lo llevan tantas fichas que puntua como si no dijera nada: salian seis miradores de
+     toda la isla; con «restaurantes en el Teide», los de Tacoronte; y con «cerca del Teide» se pedia la posicion. Si se pide una categoria
+     sin nombrar otro lugar ni una zona, el sitio es el Teide. */
+  var delTeide=!anchor&&!zone&&cats.keys.length>0&&CHAT_TEIDE.test(padded)&&chatById('teide');
+  if(delTeide)anchor=chatAncla(delTeide,true);
   if(!anchor&&nearHit&&chatLastPoiId){
     var lp=chatById(chatLastPoiId);
     if(lp)anchor=chatAncla(lp,false);
@@ -32439,8 +32477,10 @@ function chatResolve(question,pos){
        en pocas palabras…») y esa iba encima de la lista de asociaciones y
        servicios de apoyo. Delante va el 112, en todos los idiomas. */
     if(cats.keys.indexOf('ayuda')>=0)kbCat=chatEntradaPorId(CHAT_ID_EMERGENCIA);
-    if(cats.con&&kbCat&&kbCat.id!==CHAT_ID_PERROS)kbCat=null;   // la de las playas no dice a cual se puede ir con perro
-    return {kind:'cat',cats:cats,zone:zone,anchor:anchor,pos:usePos,kb:kbCat,cerrado:anchor&&anchor.nombrado?chatCerradoNombrado(matches,cats.keys):null};
+    if(cats.con&&kbCat&&kbCat.id!==CHAT_ID_PERROS)kbCat=null;   // la de las playas no dice a cual se puede ir con perro, ni en silla de ruedas
+    /* «miradores del Teide»: la lista, y no lo del teleferico y el permiso, que solo casa por «Teide». Con los senderos si va, que lleva lo del hielo */
+    if(delTeide&&kbCat&&kbCat.id===CHAT_ID_TEIDE&&cats.keys.indexOf('senderismo')<0)kbCat=null;
+    return {kind:'cat',cats:cats,zone:zone,anchor:anchor,pos:usePos,kb:kbCat,cerrado:anchor&&anchor.nombrado&&!delTeide?chatCerradoNombrado(matches,cats.keys):null};
   }
 
   if(kbr)return elKb();
@@ -33025,11 +33065,16 @@ function chatBuildReply(r){
         if(!hitK&&p.cats){for(var c2=0;c2<p.cats.length;c2++){if(r.cats.keys.indexOf(p.cats[c2])>=0){hitK=true;break;}}}
         if(hitK&&lugarSugerible(p))pool.push(p);
       }
-      if(CHAT_CON_PERRO[r.cats.con]){f=pool.filter(function(q){return (q.tags||[]).indexOf(CHAT_CON_PERRO[r.cats.con])>=0;});if(f.length)pool=f;}
+      var conQue=r.cats.keys[0]==='accesible'?CHAT_CON_ACCESIBLE[r.cats.con]:CHAT_CON_PERRO[r.cats.con]?[CHAT_CON_PERRO[r.cats.con]]:null;
+      if(conQue){f=pool.filter(function(q){return (q.tags||[]).some(function(t){return conQue.indexOf(t)>=0;});});if(f.length)pool=f;}
       zk=r.zone||null;
       if(zk){f=[];for(i=0;i<pool.length;i++){if(chatZoneOf(pool[i])===zk)f.push(pool[i]);}pool=f;}
       ref=r.anchor||r.pos||null;
       if(ref)pool.sort(function(a,b){return chatDistKm(ref.lat,ref.lng,a.lat,a.lng)-chatDistKm(ref.lat,ref.lng,b.lat,b.lng);});
+      /* del Teide, primero a lo que se llega en coche: lo que esta mas cerca de la cumbre pide el Teleferico o una caminata larga */
+      if(r.anchor&&r.anchor.id==='teide'&&r.cats.keys.indexOf('senderismo')<0){
+        f=[];pool=pool.filter(function(q){var rc=reglaCoche(q);if(rc&&rc.aPie)f.push(q);return !(rc&&rc.aPie);}).concat(f);
+      }
       zTxt=r.anchor?chatFmt(chatT('nearOf'),{a:r.anchor.name}):(r.pos?chatT('nearYou'):(zk?chatZoneTxt(zk):''));
       if(!pool.length){
         out.answer=chatConAviso(r,chatFmt(chatT('catNone'),{label:r.cats.label,zone:zTxt?' '+zTxt:''}));

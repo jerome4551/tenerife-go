@@ -167,6 +167,10 @@ const EN_LA_PAGINA = async () => {
 
   /* y lo que se pide con perro, solo de «Con mascotas» (nota 172: «senderos con perro» empezaba por los Roques de García) */
   out.conPerro = Object.fromEntries(['senderos con perro', 'playas para perros', '¿puedo llevar a mi perro al Teide?'].map(q => [q, asistente(q).ids.map(id => places.find(p => p.id === id)).map(p => [p.id, p.category === 'petfriendly' && !p.soloAviso])]));
+  /* igual con lo accesible («senderos accesibles» daba el de Masca a la playa), y «del Teide», lo del Teide, primero a lo que se llega en coche */
+  out.accesible = Object.fromEntries(['senderos accesibles', 'playas accesibles', 'playa para silla de ruedas', 'miradores accesibles'].map(q => [q, asistente(q).ids.map(id => places.find(p => p.id === id)).map(p => [p.id, p.category === 'accesible' || (p.cats || []).includes('accesible')])]));
+  out.delTeide = Object.fromEntries(['miradores del Teide', 'miradores cerca del Teide', 'Teide viewpoints', 'restaurantes en el Teide', 'senderos del Teide'].map(q => {
+    const T = places.find(p => p.id === 'teide'), l = asistente(q).ids.map(id => places.find(p => p.id === id)); return [q, l.slice(0, 6).map(p => [p.id, Math.round(chatDistKm(T.lat, T.lng, p.lat, p.lng) * 10) / 10, !!(reglaCoche(p) && reglaCoche(p).aPie)])]; }));
   /* 2. con un estado de prueba en lugares que si salen: desaparecen; con «abierto», vuelven */
   out.prueba = {};
   for (const [k, fn] of Object.entries(partes)) {
@@ -397,6 +401,9 @@ const A_MANO = async ({ idiomas, primera, preguntas, puesta, nombrados, noNombra
   for (const [k, v] of Object.entries(d.deVerdad)) caso(`${k}: ${v.n} lugares, ninguno de los que no se sugieren`, v.n > 0 && v.malos.length === 0, v.malos.join(', '));
 
   for (const [q, v] of Object.entries(d.conPerro)) caso(`el Asistente, «${q}»: ${v.length} lugares, todos de «Con mascotas»`, v.length > 0 && v.every(x => x[1]), JSON.stringify(v.filter(x => !x[1]).slice(0, 8)));
+  for (const [q, v] of Object.entries(d.accesible)) caso(`el Asistente, «${q}»: ${v.length} lugares, todos de «Accesible»`, v.length > 0 && v.every(x => x[1]), JSON.stringify(v.filter(x => !x[1]).slice(0, 8)));
+  for (const [q, v] of Object.entries(d.delTeide)) caso(`el Asistente, «${q}»: los seis primeros, los de alrededor${/senderos/.test(q) ? '' : ', y a los que llega el coche'} (${v.map(x => x[0]).join(', ')})`,
+    v.length === 6 && v.every(x => x[1] < 20 && (/senderos/.test(q) || !x[2])), JSON.stringify(v));
 
   console.log('\n=== con un estado de prueba en lugares que si salen ===');
   for (const [k, v] of Object.entries(d.prueba)) {

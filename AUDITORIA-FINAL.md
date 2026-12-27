@@ -16040,6 +16040,22 @@ sale solo de «Con mascotas»; y lo entiende en los once idiomas, no en tres.
 **La entrada de Cañada Blanca.** La ficha del centro de visitantes decía «Entrada gratuita». Tenerife ON pide entrada: 3 €, 2 € con bonificación, 1 € residentes en Canarias y
 gratis residentes en Tenerife y menores de 8 años; el último pase, a las 15:30. Fuera también la sala de cine y la cafetería, que esa página no da. El Portillo sigue siendo gratis.
 
+## El Asistente: lo accesible, los sitios del Teide y los otros nombres (nota 172, 27 de diciembre)
+
+**«Senderos accesibles» daba todos los senderos**, y entre los seis primeros, el de Masca a la playa; «playas accesibles», todas las playas; y «Strand Rollstuhl» o «plage
+fauteuil roulant», ni eso: en ocho idiomas no sabía cómo se dice. Quien lo pregunta va en silla de ruedas. Ahora pasa lo mismo que con perro: la lista es la de «Accesible» y, de
+ella, lo que lleve la etiqueta de lo que se pide (`CHAT_CON_ACCESIBLE`). Una farmacia o un aparcamiento se dan como siempre, y «accesible en guagua» o «precios accesibles» no lo son.
+
+**«Miradores del Teide» daba seis de toda la isla**; «restaurantes en el Teide», los de Tacoronte; y «miradores cerca del Teide» pedía la posición. «Teide» lo llevan tantas fichas
+que no contaba como sitio. Ahora sí, y sale primero lo que tiene cerca y a lo que se llega en coche.
+
+**Invitaba a escribir palabras que no entendía.** Cuando no sabe contestar, y en la bienvenida, el Asistente propone «Strände / Wanderwege / Aussichtspunkte im Süden». «Wanderwege»,
+«sentiers», «sentieri», «paden», «uitzichtpunten» y «пътеки» recibían «aún no tengo una respuesta exacta»; y los restaurantes, en italiano, chino, búlgaro y polaco. Ya las entiende, y
+`probar_nombres.js` le pregunta, en cada idioma, lo que él mismo invita a escribir.
+
+**Los otros nombres de un mirador o de un charco**, los que la lupa del mapa ya leía, valen también aquí: «Mirador Base del Teide», «Casa de Juan Évora» o «Charco de Isla Cangrejo»
+son su ficha. Los de las demás fichas no: los de las playas son los del registro, y entre ellos hay pueblos. Y el que es de dos, como «Charco La Laja», tampoco. Lo miran `probar_faq.js`, `probar_estado.js` y `probar_nombres.js`.
+
 ## Notas 151 y 152: las guaguas de Navidad, Fiestas y ES-Alert (24 de diciembre)
 
 **De dónde sale.** Llegaron esa tarde en `notas-151-152-2026-12-24.zip`, con tres parches, hechos y medidos sobre
