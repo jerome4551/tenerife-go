@@ -4147,12 +4147,26 @@ async function nota147Foco(b) {
   await corre(); const r0 = await p.evaluate(() => { window.dispatchEvent(new Event('online')); return TG_CIELO.estado.sis.t; }); await p.waitForTimeout(250); const r1 = await p.evaluate(() => [TG_CIELO.estado.sis.corre, TG_CIELO.estado.sis.t, [...document.querySelectorAll('.cielo-sis-chips button')].pop().textContent]);
   ok(r1[0] && r1[1] > r0 + 864e5 && r1[1] < r0 + 40 * 864e5 && r1[2] === '⏸', 'y si el panel se repinta solo mientras corre, sigue corriendo', JSON.stringify([r0, r1]));
   ok(t1[0] > t0[0] && t1[1] !== t0[1] && /^(true → false|false → true)$/.test(pliega) && alMapa.pestana === 'mapa' && alMapa.sel === '{"planeta":"Mars"}' && alMapa.t >= tc, 'el sistema solar con «▶»: las cifras de la hoja corren, «¿Sabía que…?» se abre o se cierra y «Ver en el mapa» lleva a la carta, en la fecha por la que iba', JSON.stringify({ pliega, alMapa }));
-  /* lo que se busca, uno que este arriba a esta hora: de lo que esta bajo el horizonte no se dicen los grados (nota 166) */
-  await p.evaluate(async () => { const A = Astronomy, t = A.MakeTime(new Date()), o = new A.Observer(28.3009, -16.5106, 2390), alto = (ra, dec) => A.Horizon(t, o, ra, dec, 'normal').altitude;
-    const cual = ['Jupiter', 'Saturn', 'Venus', 'Mars', 'Moon', 'Sun'].find(k => { const q = A.Equator(A.Body[k], t, o, true, true); return alto(q.ra, q.dec) > 10; });
-    const V = TG_CIELO.vista({ sinGuia: true, objetivo: cual ? { planeta: cual } : { est: TG_CIELO.estado.datos.est.find(e => alto(e[0] / 15, e[1]) > 20) } }); for (let i = 0; i < 80 && !V.sinSensor; i++) await window.__f.espera(50); V.V.az = 10; window.__m = setInterval(() => { V.V.az = (V.V.az + 2) % 360; }, 16); await window.__f.espera(200); }); const g0 = await p.evaluate(() => document.querySelector('.cv-objetivo').textContent); await p.waitForTimeout(200); const g1 = await p.evaluate(() => document.querySelector('.cv-objetivo').textContent);
+  /* El movil da la vuelta entera, parando cada 5 grados, y en cada parada lo que se lee es lo que falta de verdad hasta Venus, calculado aqui
+     aparte; al tenerla delante, «¡Ahí está!». (A la hora fijada arriba, Venus esta a 17 grados de alto: de lo que esta bajo el horizonte no se dicen
+     los grados; nota 166.) Son 72 paradas y cada numero sale dos veces, una a cada lado de Venus: unos 35 distintos; con menos de 30, la vista no
+     habria girado. Y luego gira sin parar, entre 30 y 150 grados de Venus, donde los grados cambian a cada paso: no dejan de cambiar, y la ✕ se
+     deja pulsar (nota 147). En marcha no se comparan con los de verdad: con el reloj fijado, el giro puede caer entre el pintado y la lectura.
+     Hasta el 27-12-2026 se leia dos veces, con 0,2 s entre las dos, y bastaba con que no saliera lo mismo. Pero al girar los grados suben hasta el
+     lado contrario y vuelven a bajar: con la maquina cargada, las dos lecturas cayeron una a cada lado, «a 141°» y «a 141°», y salio en rojo sin
+     haber nada mal. Un numero equivocado, si cambiaba, pasaba por bueno; y una ✕ que no se dejara pulsar, a veces tambien. */
+  const gira = await p.evaluate(async () => { const A = Astronomy, o = new A.Observer(28.3009, -16.5106, 2390), R = Math.PI / 180, cuadros = async n => { while (n--) await new Promise(r => requestAnimationFrame(r)); };
+    const lee = () => document.querySelector('.cv-objetivo').textContent, num = x => +(/a (\d+)°: siga la flecha/.exec(x) || [0, NaN])[1], out = { mal: [], numeros: new Set(), ahi: 0, andando: new Set() };
+    const V = TG_CIELO.vista({ sinGuia: true, objetivo: { planeta: 'Venus' } }); for (let i = 0; i < 80 && !V.sinSensor; i++) await window.__f.espera(50);
+    const venus = () => { const t = A.MakeTime(new Date()), q = A.Equator(A.Body.Venus, t, o, true, true); return A.Horizon(t, o, q.ra, q.dec, 'normal'); };
+    const mira = () => { const h = venus(), a = V.V.alt * R, b = h.altitude * R, d = Math.acos(Math.sin(a) * Math.sin(b) + Math.cos(a) * Math.cos(b) * Math.cos((V.V.az - h.azimuth) * R)) / R, x = lee(), ahi = /Ahí está/.test(x);
+      if (!(d < 3 ? ahi : Math.abs(num(x) - d) <= 1 || (d < 5 && ahi))) out.mal.push([Math.round(V.V.az), +d.toFixed(1), x]); return [x, ahi]; };
+    for (let az = 0; az < 360; az += 5) { V.V.az = az; await cuadros(2); const [x, ahi] = mira(); if (ahi) out.ahi++; else out.numeros.add(num(x)); }
+    const az0 = venus().azimuth + 30; let g = 0; window.__m = setInterval(() => { g = (g + 2) % 120; V.V.az = (az0 + g) % 360; }, 16);
+    for (const fin = performance.now() + 1e4; out.andando.size < 20 && performance.now() < fin;) { await cuadros(1); out.andando.add(lee()); }
+    return { mal: out.mal.length, cuales: out.mal.slice(0, 4), numeros: out.numeros.size, ahi: out.ahi, andando: out.andando.size }; });
   await aprieta('.cv-objetivo .cv-btn'); const quitado = await p.evaluate(() => { clearInterval(window.__m); return document.querySelector('.cv-objetivo').hidden; });
-  ok(g0 !== g1 && /siga la flecha|Ahí está/.test(g1) && quitado, '«Apunte al cielo» con el movil en movimiento: los grados que faltan cambian y la ✕ del objetivo se deja pulsar', JSON.stringify([g0, g1, quitado]));
+  ok(!gira.mal && gira.numeros >= 30 && gira.ahi >= 1 && gira.andando >= 20 && quitado, '«Apunte al cielo» con el movil en movimiento: en toda la vuelta, los grados que faltan son los de verdad; no dejan de cambiar, y la ✕ del objetivo se deja pulsar', JSON.stringify([gira, quitado]));
   /* 9. «Apunte al cielo»: al abrirla el foco entra, el Tab da la vuelta dentro, y al cerrarla vuelve al boton que la abrio, aunque el panel se haya repintado debajo */
   await p.keyboard.press('Escape'); await p.evaluate(async () => { Object.assign(TG_CIELO.estado.mapa, { sel: { planeta: 'Jupiter' } }); await TG_CIELO.ver('mapa', '2027-06-21'); document.querySelector('.cielo-vivo').focus(); }); const boton = (await foco()).en;
   await p.keyboard.press('Enter'); await p.waitForTimeout(250); const dentro = await foco(), vuelta = [];
