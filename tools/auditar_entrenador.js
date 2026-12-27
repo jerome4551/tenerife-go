@@ -585,6 +585,9 @@ const huella = pasos => crypto.createHash('sha256').update(pasos.join('\n'), 'ut
       'la leyenda de músculos, con los nombres de la app en los once idiomas (' + leyVistas + ' vistas, a 320 × 640): en su fila, sin pisar el dibujo, la tarjeta del paso ni los mandos, ni salirse de ancho; en esa pantalla, que es baja, detrás de la tarjeta del paso, y en una alta (' + leyVistasP + ' vistas a 390 × 844), justo debajo del vídeo', leyMal.concat(leyAltaP).slice(0, 6));
     info('la leyenda más alta: ' + leyAlta[0] + ' px · ' + leyAlta[1]);
     const peros = [], gestos = {}, tope = {}, dibujo = [], plegados = [], salen = [], arrimados = [], piezas = {}, noCopia = [], otraDur = []; let pasados = 0, cuadros = 0, mirados = 0, girados = 0, borron = 99, encuadrados = 0, cotejados = 0;
+    /* (nota 170) las veces que un vídeo deja una repetición que se cuenta por un plano de cerca: con una vuelta entera, o sin ella
+       porque le quedaba lejos; y las que la deja sin haberla enseñado entera teniéndola cerca, o a medio gesto */
+    const cortados = []; let salidasN = 0, enterasN = 0, lejosN = 0, gestoN = 0, esperanN = 0, mayorEspera = 0, topes = null;
     for (let n = 0; n < idsVideo.length; n++) {
       /* el idioma y el tema de cada uno, los de siempre (por su puesto entre todos), se pase entero o por partes: el otro
          idioma, por turno entre los que no son el castellano (desde el interruptor del rumano, 22-11-2026, diez; contado
@@ -614,7 +617,10 @@ const huella = pasos => crypto.createHash('sha256').update(pasos.join('\n'), 'ut
         /* lo que dura cada paso en el reproductor es lo que dice la cuenta de arriba (con la que se mira que cada secuencia quepa) */
         if (!Array.isArray(m.durs) || m.durs.length !== m.pasos.length) otraDur.push(id + ' (' + l + '): sin las duraciones de sus pasos');
         else m.durs.forEach((d, k) => { const pk = (T.COREO[id].pasos || [])[k]; cotejados++; if (Math.abs(d - durPaso(l, m.pasos[k], pk)) > 1e-9) otraDur.push(id + ' (' + l + '), paso ' + (k + 1) + ': dura ' + d + ' s y la cuenta da ' + durPaso(l, m.pasos[k], pk)); });
-        const esperados = Math.round(m.dur * 30), q = [];
+        /* (nota 170) más lo que sus pasos hayan esperado a que acabe un gesto (r.sal.mas, en segundos del ejercicio) */
+        const esperados = Math.round((m.dur + ((r.sal && r.sal.mas) || 0)) * 30), q = [];
+        if (r.sal) { salidasN += r.sal.n; enterasN += r.sal.enteras; lejosN += r.sal.lejos; gestoN += r.sal.gesto; esperanN += r.sal.esperan; mayorEspera = Math.max(mayorEspera, r.sal.mayor); topes = r.sal.esp; r.sal.mal.forEach(x => cortados.push(id + ' (' + l + '), ' + x)); }
+        else cortados.push(id + ' (' + l + '): sin medir');
         if (!r.fin) q.push('no acaba');
         /* cada tramo acaba en el primer cuadro que pasa de su duración: uno de más por tramo, como mucho */
         if (r.cuadros < esperados || r.cuadros > esperados + m.pasos.length + 3) q.push('dura ' + r.cuadros + ' cuadros y no ' + esperados);
@@ -637,10 +643,15 @@ const huella = pasos => crypto.createHash('sha256').update(pasos.join('\n'), 'ut
         cuadros += r.cuadros;
       }
     }
+    {
+      const [tV, tG, tC] = topes || [], coma = x => String(x).replace('.', ',');
+      ok(!cortados.length && tV > 0 && tG > 0 && salidasN === enterasN + lejosN && (PARCIAL || (salidasN > 500 && esperanN >= 10 && enterasN > salidasN * 0.9)) && mayorEspera <= tV + tC + 0.04,      /* un cuadro de más: el paso decide en el primer cuadro que pasa de su tiempo */
+        'el cierre no se lleva una repetición que aún no se ha visto entera (nota 170): de las ' + salidasN + ' veces que un vídeo deja una repetición que se cuenta por un plano de cerca, en castellano y en otro idioma, ' + enterasN + ' la dejan con una vuelta entera o más; las otras ' + lejosN + ' la tenían a más de ' + coma(tV) + ' s (' + coma(tG) + ' las que no tienen pausas, que son marchas y carreras) y ninguna de ellas se va a mitad de un gesto que tuviera su pausa a ' + coma(tG) + ' s o menos (' + gestoN + ' esperan a esa pausa). En total ' + esperanN + ' pasos esperan; el que más, ' + mayorEspera.toFixed(2) + ' s', cortados.slice(0, 8));
+    }
     ok(!peros.length && pasados === idsVideo.length * 2, 'los ' + idsVideo.length + ' vídeos, enteros, en castellano y en otro idioma (' + pasados + ' pases, ' + cuadros + ' cuadros): acaban, duran lo suyo, se lee el paso de la ficha palabra por palabra, sin NaN y sin salirse de ancho', peros.slice(0, 8));
     ok(!noCaben.length && !otraDur.length && secuencias > 0 && cotejados >= idsVideo.length * 2, 'cada secuencia cabe en su paso, en los once idiomas (' + secuencias + ' secuencias de ' + conSec + ' ejercicios; la más justa, con ' + justa[0].toFixed(2) + ' s de margen: ' + justa[1] + '): un paso dura lo que se tarda en leerlo, no lo que dure su acción, y una secuencia más larga se quedaría a medias; la cuenta es la del reproductor (cotejada en ' + cotejados + ' pasos de estos ' + idsVideo.length + ' vídeos)', noCaben.concat(otraDur).slice(0, 8));
     /* a cámara lenta («½×») se ve lo mismo que a velocidad normal, más despacio. El reloj del reproductor va a la velocidad de lo que se
-       está viendo: un ejercicio, a la del Director (0,45); de cerca (la cabecera, un consejo, el cierre), a la suya. Así el paso de un
+       está viendo: un ejercicio, a la del Director (la mitad: 0,5 desde la nota 170; antes, 0,45); de cerca (la cabecera, un consejo, el cierre), a la suya. Así el paso de un
        ejercicio dura lo que su movimiento, la secuencia acaba dentro de él y la repetición va, al acabar cada paso y cada tanda, por el
        mismo punto que a velocidad normal; y de cerca todo dura lo mismo. La cortinilla de un cambio de plano (0,25 s hasta que tapa) va
        con lo que tapa: despacio al dejar un ejercicio, a su velocidad al dejar un plano de cerca. Hasta el 14-11-2026 cada paso duraba lo
@@ -670,7 +681,10 @@ const huella = pasos => crypto.createHash('sha256').update(pasos.join('\n'), 'ut
           if (x.falta > 0.02) q.push('a velocidad normal, la secuencia del tramo ' + k + ' se queda a ' + x.falta + ' s de acabar');
           if (y.falta > 0.02) q.push('a cámara lenta, la secuencia del tramo ' + k + ' se queda a ' + y.falta + ' s de acabar');
           if (Math.abs(x.real - x.dur) > 0.05) q.push('a velocidad normal, el tramo ' + k + ' dura ' + x.real + ' s y no ' + x.dur.toFixed(2));
-          if (Math.abs(y.real - debe) > 0.05) q.push('a cámara lenta, el tramo ' + k + (cerca ? ' (de cerca)' : '') + ' dura ' + y.real + ' s y no ' + debe.toFixed(2));
+          /* (nota 170) un paso que espera a que su repetición acabe se va cuando ella acaba, no cuando pasa su tiempo: dura lo mismo con el
+             margen con el que se compara por dónde va la repetición (un cuadro por cada paso que lleve la tanda), en segundos de verdad */
+          const holgura = 0.05 + (x.mas > 0 || y.mas > 0 ? margen(x.rep ? x.rep.k : 1) / b.vel : 0);
+          if (Math.abs(y.real - debe) > holgura) q.push('a cámara lenta, el tramo ' + k + (cerca ? ' (de cerca)' : '') + ' dura ' + y.real + ' s y no ' + debe.toFixed(2));
           /* de cerca, el gesto del presentador va a su velocidad: al acabar el tramo ha andado lo mismo */
           if (cerca && (x.gesto == null || y.gesto == null || Math.abs(y.gesto - x.gesto) > 0.08)) q.push('a cámara lenta, el gesto del tramo ' + k + ' (de cerca) va por ' + y.gesto + ' s y a velocidad normal por ' + x.gesto);
           /* al acabar un paso de repeticiones, la tanda va por el mismo punto */
@@ -700,6 +714,18 @@ const huella = pasos => crypto.createHash('sha256').update(pasos.join('\n'), 'ut
     info('para mirar a ojo — en la primera vista, el brazo de este lado plegado sobre sí mismo y con el hombro tras la mano más del 20 % de la repetición: ' + (plegados.length ? plegados.join(', ') : 'ninguno'));
     const faltan = []; ['cabecera', 'cierre'].forEach(mo => T.GESTOS_DE[mo].forEach(g => { if (!gestos[mo + ':' + g]) faltan.push(mo + ':' + g); }));
     ok((PARCIAL || !faltan.length) && Object.keys(gestos).every(g => /^(cabecera|cierre|consejo):/.test(g)), 'los gestos se reparten: cada ejercicio tiene el suyo en la cabecera y en el cierre, y salen todos (' + Object.keys(gestos).map(g => g.split(':')[1] + ' ' + gestos[g]).join(', ') + ')', faltan);
+    /* (nota 170) los mandos: lo que anuncian y lo que se ve en cada estado, con los botones de verdad, en cada vídeo (en castellano y,
+       rotando, en los otros diez idiomas: los rótulos son los de cada uno) */
+    {
+      const malM = []; let nM = 0;
+      for (let i = 0; i < idsVideo.length; i++) {
+        const l = i % 3 === 0 ? LANGS[1 + (i / 3) % (LANGS.length - 1)] : 'es';
+        if (!await pg.evaluate(a => window.montar(a[0], a[1], 'dia'), [idsVideo[i], l])) { malM.push(idsVideo[i] + ': no se monta'); continue; }
+        const r = await pg.evaluate(() => window.mandos()); nM++;
+        if (r.mal.length) malM.push(idsVideo[i] + ' (' + l + '): ' + r.mal.slice(0, 2).join(' · '));
+      }
+      ok(!malM.length && nM === idsVideo.length, 'los mandos dicen lo que hacen (nota 170), en los ' + nM + ' vídeos y con sus botones: el de abajo, la zona del centro y el botón grande anuncian lo mismo que harían al pulsarlos (al montar, en marcha, en pausa, al acabar y al volver atrás desde el final), el botón grande solo se ve en la portada y al acabar (en pausa dentro de un paso no tapa el ejercicio) y la cámara lenta va a lo que pone su botón, la mitad', malM.slice(0, 8));
+    }
     /* la cabeza: una sola, con volumen, vista desde todos los lados */
     await pg.evaluate(a => window.montar(a, 'es', 'dia'), ids[0]);
     const cg = await pg.evaluate(() => window.cabezaGira()), f = cg.frente || {}, pf = cg.perfil || {}, es = cg.espalda || {};

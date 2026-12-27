@@ -236,8 +236,9 @@ mientras tanto. Es para lo que no se puede abreviar sin dejar de entenderse: en 
 terminar, cambie de pierna» se lee en 4,4 s, y volver, agacharse, pasar la tobillera al otro tobillo, levantarse y dar
 la patada con la otra pierna son 8,7. La auditoría hace la misma cuenta (`durPaso`) y la coteja con el reproductor.
 
-**A cámara lenta («½×»)** el Director va a 0,45 mientras se ve un ejercicio, y el reloj del reproductor va a la
-velocidad de lo que se está viendo (`tm`, en `80-reproductor.js`): el paso de un ejercicio dura 1/0,45 veces lo suyo
+**A cámara lenta («½×»)** el Director va a la mitad (0,5: lo que pone el botón; hasta la nota 170 iba a 0,45) mientras se ve
+un ejercicio, y el reloj del reproductor va a la velocidad de lo que se está viendo (`tm`, en `80-reproductor.js`): el paso de
+un ejercicio dura el doble de lo suyo
 y se ve lo mismo que a velocidad normal, más despacio (la secuencia entera y, al acabar el paso, la repetición por el
 mismo punto). Lo que cabe a velocidad normal cabe a cámara lenta. El texto y la voz van a su ritmo (`tt`, el tiempo de
 verdad). De cerca (la cabecera, un consejo, el cierre) no hay ejercicio que mirar despacio: el gesto del presentador
@@ -245,6 +246,23 @@ va a su velocidad y el tramo dura lo mismo. La cortinilla de un cambio de plano 
 ejercicio, despacio (el ejercicio avanza debajo lo mismo que a velocidad normal, y por eso ese tramo de cerca dura
 0,3 s más); al dejar un plano de cerca, a su velocidad. Hasta el 14-11-2026 cada paso duraba lo mismo con «½×» y el
 movimiento se quedaba a medias en más de la mitad de los vídeos.
+
+**El cierre no se lleva una repetición que aún no se ha visto entera** (nota 170; `vueltaAMedias`, en `80-reproductor.js`). La
+repetición «da las vueltas que quepan», y a veces no cabe ni una: el curl alterno tarda 8,4 s en hacer los dos brazos y su último
+paso se lee en 5,5; la elevación de rodilla de pie, 10,4 s y 4,6. Cuando el tiempo de un paso de repeticiones se acaba y lo que
+viene es un plano de cerca (el cierre o un consejo), si la repetición se cuenta (no lleva `sinCuenta`) y la tanda no ha dado
+todavía una vuelta entera:
+
+1. si a la vuelta le faltan `ESPERA_VUELTA` segundos del ejercicio o menos (6,5; en una repetición sin ninguna pausa, que es una
+   marcha o una carrera, `ESPERA_GESTO`: 4,5), el paso espera a que se cierre, y un cuarto de segundo más (`ESPERA_CUENTA`) para
+   que el «× 1» del contador llegue a verse antes de la cortinilla;
+2. si le falta más (un paseo de zancadas de 17 s), que al menos no corte el gesto en curso: espera a la primera pausa de la
+   repetición (un tramo de una postura a ella misma), si está a `ESPERA_GESTO` o menos; en una pausa, se va ya.
+
+El texto sigue en pantalla. Se decide una vez por paso, al acabarse su tiempo (lo más que se alarga un paso son 6,75 s), y lo
+que ha esperado queda en `tramo.mas`. La vuelta que se entra a medias (`{ rep: 2.1 }`) viene de una secuencia que ya enseñó lo
+anterior: cerrarla es haberla visto entera. **Al escribir una repetición más larga que eso** (un paseo, unas zancadas que van y
+vuelven): una pausa (`['a', 0.3]`) después de cada gesto que deba verse entero, para que el paso tenga dónde irse.
 
 La repetición no vuelve a empezar de un paso `'rep'` al siguiente: sigue por donde iba. `{ rep: 2.1 }` solo cuenta
 cuando se llega a ese paso desde una postura o una secuencia (o saltando a él con los mandos).
@@ -2040,6 +2058,30 @@ asienta. Cada ejercicio tiene el suyo, siempre el mismo (sale de su `id`), para 
 
 Para verlos fotograma a fotograma: `pruebas/busto.html?g=saludo,visera&n=8` (y un ejercicio en marcha:
 `pruebas/busto.html?id=<id>&rep=1&n=8&t1=3.6`).
+
+## El reproductor: los mandos, la cámara lenta y el cierre (nota 170, 27 de diciembre de 2026)
+
+De contrastar con el código la auditoría V13 de los vídeos (un paquete de fuera: 826 vídeos, 2.561 pasos, las dos vistas).
+Todo lo que dice se reprodujo en `main`; esta nota arregla lo que no llevaba ya otra (la pausa y el giro, de la V12, van en la
+nota 168; los muebles, en la 169).
+
+- **Los mandos dicen lo que hacen** (`rotulos`, en `80-reproductor.js`). El icono y el nombre de cada mando (el que oye un lector
+  de pantalla y el del rótulo) salen del estado, en un solo sitio, y se ponen al arrancar, al parar y al entrar en cada tramo. La
+  zona del centro nacía diciendo «Pausa» con el vídeo parado; al volver atrás desde el final, el botón grande decía «Ver otra vez»
+  con el icono de reproducir; y el rótulo del botón de abajo se quedaba en «Reproducir» con el vídeo en marcha.
+- **El botón grande no tapa el ejercicio.** Se ve en la portada (la cabecera) y al acabar. En pausa dentro de un paso, no: caía
+  sobre el tronco, las manos o lo que lleva en ellas. Se quita con la clase `tgv-libre` de la escena, **no con `hidden`**, que
+  sigue queriendo decir «en marcha» (lo leen `auditar_entrenador.js` y `probar_cuerpo.js`).
+- **«½×» es la mitad**: 0,5 (era 0,45).
+- **El cierre no se lleva una repetición que aún no se ha visto entera** («Cuánto dura un paso», arriba). En castellano eran 30
+  vídeos con cuenta que se iban al cierre sin haber dado una vuelta (la marca T de la V13; sus dos ejemplos, el curl alterno con
+  garrafas y la elevación de rodilla de pie, se iban con el segundo lado a medias); en chino, que es donde los textos son más
+  cortos, 44 y 45; en alguno de los once idiomas, 49. Ahora, en castellano, 29 dan la vuelta entera antes de irse, con el
+  contador en «× 1» (esperan 2,1 s de media; el que más, 6,5), y el otro, un paseo de zancadas de 17 s, acaba su gesto.
+  `pruebas/auditoria.html` lo mide en cada pase (`entero`: `sal`) y lo que un paso espera se suma a lo que tiene que durar.
+- **Dos controles nuevos** en `auditar_entrenador.js` (sección 2): los mandos, con sus botones de verdad, en cada vídeo (en
+  castellano y rotando por los otros diez idiomas), y el cierre que no se lleva una repetición sin haberla enseñado entera, en
+  los dos pases de cada vídeo.
 
 ## La voz
 

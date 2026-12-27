@@ -28,6 +28,40 @@ window.montar = function (id, lang, tema) {
   return window.R ? { pasos: t[1], nombre: t[0], dur: window.R.tramos.reduce(function (a, q) { return a + q.dur; }, 0),
     durs: window.R.tramos.filter(function (q) { return q.tipo === 'paso'; }).map(function (q) { return q.dur; }) } : null;
 };
+/* (nota 170) LOS MANDOS DICEN LO QUE HACEN, y el botón grande no tapa el ejercicio. Con el vídeo recién montado y con sus botones
+   de verdad: lo que anuncian el botón de abajo, la zona del centro y el botón grande (a un lector de pantalla y en el rótulo) y
+   si el grande se ve, al montar, en marcha, en pausa en la portada, en pausa en un paso, al acabar, al volver atrás desde el
+   final y de vuelta en la portada. Y que la cámara lenta va a lo que pone su botón. Devuelve lo que no cuadra. */
+window.mandos = function () {
+  var R = window.R, r = R.raiz, b = r.querySelectorAll('.tgv-btn'), zona = r.querySelector('.tgv-zona.cen'), gran = R.gran, T = R.T, N = R.tramos.length, mal = [], k;
+  var ant = b[0], play = b[1], sig = b[2], lento = b[3];
+  var rot = function (e) { return e.getAttribute('aria-label'); }, seVe = function (e) { return !e.hidden && getComputedStyle(e).display !== 'none'; };
+  var ico = function (e) { return e.innerHTML.indexOf('<rect') >= 0 ? 'pausa' : e.innerHTML.indexOf('M4 12a8') >= 0 ? 'otra' : 'play'; };
+  var mira = function (donde, abajo, grande) {
+    var q = [];
+    if (rot(play) !== T(abajo) || play.title !== T(abajo) || ico(play) !== (abajo === 'entPausa' ? 'pausa' : 'play')) q.push('el botón de abajo dice «' + rot(play) + '» (' + ico(play) + ')');
+    if (rot(zona) !== T(abajo)) q.push('la zona del centro dice «' + rot(zona) + '»');
+    if (seVe(gran) !== !!grande) q.push('el botón grande ' + (seVe(gran) ? 'se ve' : 'no se ve'));
+    if (grande && (rot(gran) !== T(grande) || ico(gran) !== (grande === 'entOtraVez' ? 'otra' : 'play'))) q.push('el botón grande dice «' + rot(gran) + '» (' + ico(gran) + ')');
+    if (gran.hidden !== !!R.suena) q.push('«hidden» del botón grande no dice si está en marcha');
+    if (q.length) mal.push(donde + ': ' + q.join('; '));
+  };
+  mira('al montar', 'entPlay', 'entPlay');
+  gran.click(); R.avanzar(1 / 30); mira('en marcha', 'entPausa', null);
+  play.click(); mira('en pausa en la portada', 'entPlay', 'entPlay');
+  sig.click(); mira('en pausa en el primer paso', 'entPlay', null);
+  zona.click(); R.avanzar(1 / 30); mira('en marcha tras tocar el dibujo', 'entPausa', null);
+  zona.click(); mira('en pausa a mitad de un paso', 'entPlay', null);
+  R.irA(N - 1); R.reproducir(); for (k = 0; k < 600 && !R.fin; k++) R.avanzar(1 / 30);
+  mira('al acabar', 'entPlay', 'entOtraVez');
+  ant.click(); mira('al volver atrás desde el final', 'entPlay', null);
+  if (rot(gran) !== T('entPlay') || ico(gran) !== 'play') mal.push('al volver atrás desde el final: el botón grande, que no se ve, sigue diciendo «' + rot(gran) + '»');
+  play.click(); if (!R.suena || R.n !== N - 2) mal.push('al volver atrás desde el final, el botón de abajo no sigue desde el último paso (va por el tramo ' + R.n + ')');
+  play.click(); R.irA(0); mira('de vuelta en la portada', 'entPlay', 'entPlay');
+  lento.click(); var vel = R.dir.vel, texto = lento.textContent; lento.click();
+  if (texto !== '\u00bd\u00d7' || Math.abs(vel - 0.5) > 1e-9 || R.dir.vel !== 1) mal.push('la cámara lenta pone «' + texto + '» y va a ' + vel);
+  return { mal: mal, vel: vel, texto: texto };
+};
 /* la leyenda de músculos del vídeo montado: va en su fila, debajo del dibujo (dentro, tapaba a Jérôme). Dónde está, si pisa el
    dibujo, si algo suyo se sale del ancho del reproductor, y lo que pone */
 window.leyenda = function () {
@@ -130,8 +164,39 @@ window.entero = function (vista) {
   var mov = { clavo: 0, clavoEn: '', salto: 0, saltoEn: '', saltoM: 0, saltoMEn: '', aireMin: 9, aireMax: -9, cabRep: 0, cabBusto: 0, pelo: 0, brazo: 0, fuera: 0 };
   var antes = null, cortesAntes = -1, tramoAntes = -1, dist = function (a, b) { return Math.sqrt((a[0] - b[0]) * (a[0] - b[0]) + (a[1] - b[1]) * (a[1] - b[1]) + (a[2] - b[2]) * (a[2] - b[2])); };
   R.suena = true; R.gran.hidden = true;
+  /* (nota 170) cómo deja el vídeo una repetición que se cuenta cuando se va a un plano de cerca (el cierre o un consejo): con una
+     vuelta entera, o sin ella si le quedaba lejos (más de ESPERA.vuelta; en una repetición sin pausas, de ESPERA.gesto:
+     80-reproductor.js), y entonces nunca a mitad de un gesto que tuviera su pausa a ESPERA.gesto o menos. «mas» es lo que los
+     pasos han esperado por eso, en segundos del ejercicio */
+  var ESP = R.constructor.ESPERA || {}, conPausas = (d.rep || []).some(function (x) { return x.de === x.a; }), r2 = function (x) { return Math.round(x * 100) / 100; };
+  var sal = { n: 0, enteras: 0, lejos: 0, gesto: 0, esperan: 0, mas: 0, mayor: 0, mal: [], esp: [ESP.vuelta, ESP.gesto, ESP.cuenta] }, q0 = null;
+  var hastaPausa = function (tau) {
+    var L = d.rep || [], i, f;
+    for (i = 0; i < L.length; i++) if (tau < L[i].t0 + L[i].dur) break;
+    if (i >= L.length || L[i].de === L[i].a) return 0;
+    f = L[i].t0 + L[i].dur - tau; for (i++; i < L.length && L[i].de !== L[i].a; i++) f += L[i].dur;
+    return f;
+  };
   while (!R.fin && cuadros < 30 * 300) {
+    q0 = { n: R.n, modo: d.modo, busto: d.busto, reps: d.reps, tau: d.tau };
     R.avanzar(1 / 30); cuadros++;
+    if (R.n !== q0.n || R.fin) {
+      var tq = R.tramos[q0.n], sg = R.tramos[q0.n + 1], masq = tq.mas || 0;
+      if (masq > 0) { sal.esperan++; sal.mas += masq; sal.mayor = Math.max(sal.mayor, masq); }
+      if (tq.tipo === 'paso' && q0.modo === 'rep' && !q0.busto && !R.co.sinCuenta && sg && (sg.tipo !== 'paso' || sg.accion === 'nota')) {
+        sal.n++;
+        if (R.rep0 != null && q0.reps !== R.rep0) sal.enteras++;
+        else {
+          /* se va sin la vuelta entera. Lo que le faltaba cuando se acabó el tiempo del paso (ha esperado «masq» desde entonces),
+             y lo que le falta ahora para su pausa (dos cuadros de margen: lo que se mira es de antes del cuadro en que sale) */
+          var vq = d.T - q0.tau + masq, fq = hastaPausa(q0.tau);
+          if (vq <= (conPausas ? ESP.vuelta : ESP.gesto) - (masq ? 0.08 : 0)) sal.mal.push('paso ' + (tq.i + 1) + ': se va sin la vuelta entera, que tenía a ' + r2(vq) + ' s');
+          else if (!masq && fq > 0.08 && fq <= ESP.gesto) sal.mal.push('paso ' + (tq.i + 1) + ': a mitad de un gesto, a ' + r2(fq) + ' s de su pausa');
+          else if (masq && fq > 0.08) sal.mal.push('paso ' + (tq.i + 1) + ': esperó ' + r2(masq) + ' s y no está en una pausa (le faltan ' + r2(fq) + ')');
+          else { sal.lejos++; if (masq) sal.gesto++; }
+        }
+      }
+    }
     var t = R.tramos[R.n], E = d.E, v = d.vida, cab = R.esc.cab;
     if (t.tipo === 'paso' && R.tt > t.dur * 0.9 && leido[t.i] == null) leido[t.i] = R.pasoL.textContent;
     modos[d.busto ? 'busto' : d.modo] = 1;
@@ -169,7 +234,8 @@ window.entero = function (vista) {
     }
   }
   ['clavo', 'salto', 'saltoM', 'aireMin', 'aireMax', 'cabRep', 'cabBusto', 'pelo', 'brazo'].forEach(function (k) { mov[k] = Math.round(mov[k] * 1000) / 1000; });
-  return { fin: R.fin, cuadros: cuadros, leido: leido, raros: raros, nodos: nodos, modos: Object.keys(modos), ancho: document.documentElement.scrollWidth, vista: document.documentElement.clientWidth,
+  sal.mas = Math.round(sal.mas * 1000) / 1000; sal.mayor = Math.round(sal.mayor * 1000) / 1000;
+  return { fin: R.fin, cuadros: cuadros, sal: sal, leido: leido, raros: raros, nodos: nodos, modos: Object.keys(modos), ancho: document.documentElement.scrollWidth, vista: document.documentElement.clientWidth,
            titulo: R.nombre.textContent, voz: R.bVoz.hidden ? 'sin' : 'con', mov: mov, gestos: Object.keys(gestos), tipos: Object.keys(tipos), ajenos: ajenos,
            dib: { estampa: dib.estampa, estampaSeguidos: dib.estampaSeguidos, marca: Math.round(dib.marca * 100) / 100, borron: Math.round(dib.borron * 100) / 100, fuera: dib.fuera, fueraEn: dib.fueraEn, mirados: dib.mirados, sale: Math.round(dib.sale * 10) / 10, saleEn: dib.saleEn, salidos: dib.salidos,
                   pleg: dib.plegN ? Math.round(100 * dib.pleg / dib.plegN) : 0 }, vistas: d.vistas.length, vistaN: d.vista };
@@ -196,7 +262,8 @@ window.pase = function (lento) {
       if (antes.sec && antes.modo === 'sec' && !antes.busto) falta = Math.max(0, (antes.u.de === antes.u.a ? antes.u.t0 : antes.secT) - antes.tau);
       /* por dónde va la tanda de repeticiones al acabar un paso (en segundos del ejercicio), y cuántos pasos lleva la tanda */
       if (antes.tipo === 'paso' && !antes.nota && antes.modo === 'rep' && !antes.busto) { k++; if (viva) viva.k = k; rep = { va: Math.round(((antes.reps - base) * d.T + antes.tau) * 1000) / 1000, k: k }; }
-      tramos.push({ tipo: antes.tipo, nota: antes.nota, sec: antes.sec, dur: antes.dur, real: Math.round((t - t0) * 1000) / 1000, falta: Math.round(falta * 1000) / 1000, gesto: antes.gesto == null ? null : Math.round(antes.gesto * 1000) / 1000, rep: rep });
+      /* (nota 170) lo que dura el tramo es lo que se tarda en leerlo más lo que haya esperado a que su repetición acabe (mas) */
+      tramos.push({ tipo: antes.tipo, nota: antes.nota, sec: antes.sec, dur: antes.dur + (R.tramos[antes.n].mas || 0), mas: R.tramos[antes.n].mas || 0, real: Math.round((t - t0) * 1000) / 1000, falta: Math.round(falta * 1000) / 1000, gesto: antes.gesto == null ? null : Math.round(antes.gesto * 1000) / 1000, rep: rep });
       t0 = t;
     }
   }

@@ -76,6 +76,8 @@
 '.tgv-gran svg { width: 34px; height: 34px; }',
 '.tgv-gran:active { transform: scale(.94); }',
 '.tgv-gran[hidden] { display: none; }',
+/* (nota 170) en pausa dentro de un paso, el dibujo queda libre: el botón grande solo sale en la portada y al acabar */
+'.tgv-libre .tgv-gran { display: none; }',
 /* el corte entre dos planos: una cortinilla dorada que cruza */
 '.tgv-corte { position: absolute; z-index: 6; inset: -4px -30%; background: linear-gradient(100deg, rgba(212,175,55,0) 0%, #D4AF37 22%, #F5C76B 50%, #D4AF37 78%, rgba(212,175,55,0) 100%); transform: translateX(-120%) skewX(-12deg); pointer-events: none; will-change: transform; }',
 /* debajo: el paso y los mandos */
@@ -174,6 +176,14 @@
     /* «que ponga la suya»: en un aparato de Apple, si aún no hay lista o si las del idioma que enseña son las robóticas */
     return { locale: locale, voz: nota >= 0 ? mejor : null, nota: nota, sistema: !(nota >= 0) && apple && (!lista.length || del), lista: lista };
   }
+  /* (nota 170) a cámara lenta el ejercicio va a la mitad, que es lo que pone su botón («½×»): iba a 0,45 */
+  var LENTO = 0.5;
+  /* (nota 170) lo más que se alarga un paso de repeticiones, en segundos del ejercicio: para que la repetición acabe la vuelta que
+     aún no se ha visto entera (una marcha o una carrera, que no tienen pausas, solo lo de ESPERA_GESTO); y, si la vuelta queda más
+     lejos, para que al menos acabe el gesto en curso */
+  var ESPERA_VUELTA = 6.5, ESPERA_GESTO = 4.5;
+  /* y lo que se queda después de cerrar la vuelta, para que el «× 1» del contador llegue a verse antes de la cortinilla */
+  var ESPERA_CUENTA = 0.25;
   function Reproductor(caja, datos, opc) {
     opc = opc || {};
     var yo = this, co = COREO[datos.id];
@@ -231,7 +241,7 @@
     /* las zonas de toque */
     var zona = function (cls, rot, f) { var b = el('button', 'tgv-zona ' + cls); b.type = 'button'; b.setAttribute('aria-label', rot); b.addEventListener('click', f); escena.appendChild(b); return b; };
     zona('izq', T('entAnt'), function () { yo.irA(yo.n - 1); });
-    this.zCen = zona('cen', T('entPausa'), function () { yo.alternar(); });
+    this.zCen = zona('cen', T('entPlay'), function () { yo.alternar(); });
     zona('der', T('entSig'), function () { yo.irA(yo.n + 1); });
     this.gran = el('button', 'tgv-gran'); this.gran.type = 'button'; this.gran.innerHTML = ICO.play; this.gran.setAttribute('aria-label', T('entPlay'));
     this.gran.addEventListener('click', function () { if (yo.fin) yo.irA(0); yo.reproducir(); });
@@ -256,7 +266,7 @@
     this.bPlay = boton('play', ICO.play, T('entPlay'), function () { if (yo.fin) yo.irA(0); yo.alternar(); });
     this.bSig = boton('', ICO.sig, T('entSig'), function () { yo.irA(yo.n + 1); });
     mandos.appendChild(el('span', 'tgv-sep'));
-    this.bLento = boton('', '', T('entLento'), function () { yo.lento = !yo.lento; yo.dir.vel = yo.lento ? 0.45 : 1; yo.bLento.setAttribute('aria-pressed', yo.lento ? 'true' : 'false'); }, '½×');
+    this.bLento = boton('', '', T('entLento'), function () { yo.lento = !yo.lento; yo.dir.vel = yo.lento ? LENTO : 1; yo.bLento.setAttribute('aria-pressed', yo.lento ? 'true' : 'false'); }, '½×');
     this.bLento.setAttribute('aria-pressed', 'false');
     this.bGirar = boton('', ICO.girar, T('entGirar'), function () { yo.dir.girar(); });
     if (this.dir.vistas.length < 2) this.bGirar.disabled = true;
@@ -314,6 +324,7 @@
     this.suena = true; this.gran.hidden = true;
     this.medir();
     this.bPlay.innerHTML = ICO.pausa; this.bPlay.setAttribute('aria-label', this.T('entPausa')); this.zCen.setAttribute('aria-label', this.T('entPausa'));
+    this.rotulos();
     this.antes = performance.now();
     if (this.conVoz && this.vozPendiente) this.decir(this.vozPendiente);
     this.raf = requestAnimationFrame(this._cuadro);
@@ -324,8 +335,25 @@
     this.gran.hidden = false; this.gran.innerHTML = this.fin ? ICO.otra : ICO.play; this.gran.setAttribute('aria-label', this.T(this.fin ? 'entOtraVez' : 'entPlay'));
     this.bPlay.innerHTML = ICO.play; this.bPlay.setAttribute('aria-label', this.T('entPlay')); this.zCen.setAttribute('aria-label', this.T('entPlay'));
     this.callar();
+    this.rotulos();
   };
   Reproductor.prototype.alternar = function () { if (this.suena) this.pausar(); else this.reproducir(); };
+  /* (nota 170) LOS MANDOS DICEN LO QUE HACEN. El icono, el nombre que oye un lector de pantalla y el rótulo de cada mando salen
+     de aquí, del estado, y no de quien lo cambió por última vez: la zona del centro nacía diciendo «Pausa» con el vídeo parado, y
+     al volver atrás desde el final el botón grande seguía diciendo «Ver otra vez» con el icono de reproducir (y reproducía).
+     Y EL BOTÓN GRANDE NO TAPA EL EJERCICIO: se ve en la portada (la cabecera, antes de empezar o al volver a ella) y al acabar
+     («Ver otra vez»). En pausa dentro de un paso no: quien para el vídeo es para mirar la postura, y el botón caía encima del
+     tronco, de las manos o de lo que lleva en ellas (en la sentadilla con garrafa, sobre la garrafa). Para seguir quedan el
+     botón de abajo, que hace lo mismo, y el toque en el dibujo. Se quita con una clase en la escena (tgv-libre) y no con
+     «hidden», que sigue queriendo decir lo de siempre: el vídeo está en marcha (así lo leen las pruebas de la app). */
+  Reproductor.prototype.rotulos = function () {
+    var T = this.T, t = this.tramos[this.n], rot = T(this.suena ? 'entPausa' : 'entPlay'), deOtra = this.fin && !this.suena;
+    this.bPlay.innerHTML = this.suena ? ICO.pausa : ICO.play; this.bPlay.setAttribute('aria-label', rot); this.bPlay.title = rot;
+    this.zCen.setAttribute('aria-label', rot);
+    this.gran.innerHTML = deOtra ? ICO.otra : ICO.play; this.gran.setAttribute('aria-label', T(deOtra ? 'entOtraVez' : 'entPlay'));
+    this.gran.hidden = !!this.suena;
+    this.gran.parentNode.classList.toggle('tgv-libre', !this.suena && !(deOtra || (t && t.tipo === 'cabecera')));
+  };
   /* un cuadro */
   Reproductor.prototype.cuadro = function (ahora) {
     if (!this.suena) return;
@@ -368,9 +396,15 @@
     var esperaVoz = this.conVoz && this.hablando;
     var f = entre(this.tm / t.dur, 0, 1);
     t.barra.firstChild.style.width = (f * 100).toFixed(1) + '%';
-    if (this.tm >= t.dur && !esperaVoz) {
+    if (this.tm >= (this.salida != null ? this.salida : t.dur) && !esperaVoz) {
       if (this.n >= this.tramos.length - 1) { this.acabar(); }
-      else this.entrar(this.n + 1);
+      else {
+        /* (nota 170) si la repetición aún no se ha visto entera y le falta poco, el paso espera a que acabe (una vez por paso) */
+        var falta = this.salida == null ? this.vueltaAMedias(t) : 0;
+        /* el reloj del paso y el de la repetición van a la par (los dos avanzan dv por cuadro): cuando al uno le falte eso, al otro también */
+        if (falta > 0) { this.salida = this.tm + falta; t.mas = this.salida - t.dur; }
+        else { if (this.salida == null) t.mas = 0; this.entrar(this.n + 1); }
+      }
     }
     /* la cara: según el esfuerzo */
     var d = this.dir, cab = this.esc.cab, nivel = this.datos.nivel || 1;
@@ -382,6 +416,38 @@
     }
     d.cuadro(dt, false);
   };
+  /* (nota 170) EL CIERRE NO SE LLEVA UNA REPETICIÓN QUE AÚN NO SE HA VISTO ENTERA. Un paso dura lo que se tarda en leerlo, y la
+     repetición «da las vueltas que quepan». Pero a veces no cabe ni una (el curl alterno: la vuelta son los dos brazos, 8,4 s, y su
+     último paso se lee en 5,5; la elevación de rodilla: 10,4 s y 4,6), y el vídeo se iba al cierre con el segundo lado a medias,
+     sin que el contador hubiera llegado a «× 1». Ahora, al acabarse el tiempo de un paso de repeticiones QUE SE CUENTAN, si lo
+     que viene es un plano de cerca (el cierre o un consejo) y la tanda no ha dado todavía una vuelta entera:
+       1. si a la vuelta le falta poco (ESPERA_VUELTA; en una repetición sin ninguna pausa, que es una marcha o una carrera,
+          ESPERA_GESTO), el paso espera a que se cierre, y un cuarto de segundo más (ESPERA_CUENTA): se ve la repetición
+          entera y el contador marca la primera;
+       2. si le falta más (un paseo de zancadas de 17 s), que al menos no corte el gesto en curso: espera a la primera pausa de la
+          repetición (un tramo de una postura a ella misma), si está a ESPERA_GESTO o menos; en una pausa, se va ya.
+     El texto sigue en pantalla y la barra del paso, llena. Devuelve cuántos segundos del ejercicio hay que esperar (0: ninguno).
+     No espera en lo que no se cuenta (sinCuenta: una carrera en la que cada vuelta es una zancada), ni cuando ya se ha visto una
+     vuelta entera (lo de siempre: sale de donde esté), ni cuando lo que sigue es otro paso del ejercicio (sigue, mezclando). Va
+     por el reloj del ejercicio (tm): a cámara lenta espera lo mismo, más despacio; con la voz puesta, cuenta desde que la voz
+     acaba. La vuelta que se entra a medias ({ rep: 2.1 }) viene de una secuencia que ya enseñó lo anterior: cerrarla es haberla
+     visto entera. */
+  Reproductor.prototype.vueltaAMedias = function (t) {
+    var d = this.dir, sig = this.tramos[this.n + 1], L = d.rep || [], i, falta, pausas = false;
+    if (t.tipo !== 'paso' || d.busto || d.modo !== 'rep' || this.co.sinCuenta || this.pendiente) return 0;
+    if (!sig || (sig.tipo === 'paso' && sig.accion !== 'nota')) return 0;
+    if (this.rep0 == null || d.reps !== this.rep0) return 0;                 /* ya ha dado una vuelta entera */
+    for (i = 0; i < L.length; i++) if (L[i].de === L[i].a) { pausas = true; break; }
+    falta = d.T - d.tau;
+    if (falta <= (pausas ? ESPERA_VUELTA : ESPERA_GESTO)) return falta + ESPERA_CUENTA;      /* 1: la vuelta entera */
+    for (i = 0; i < L.length; i++) if (d.tau < L[i].t0 + L[i].dur) break;
+    if (i >= L.length || L[i].de === L[i].a) return 0;                       /* 2: está en una pausa, buen momento para irse */
+    falta = L[i].t0 + L[i].dur - d.tau;
+    for (i++; i < L.length && L[i].de !== L[i].a; i++) falta += L[i].dur;     /*    o hasta la primera pausa */
+    return falta <= ESPERA_GESTO ? falta : 0;
+  };
+  /* lo que la regla de arriba puede esperar, para quien la mida (pruebas/auditoria.html) */
+  Reproductor.ESPERA = { vuelta: ESPERA_VUELTA, gesto: ESPERA_GESTO, cuenta: ESPERA_CUENTA };
   Reproductor.prototype.acabar = function () {
     this.fin = true; this.tramos[this.n].barra.classList.add('hecho');
     this.pausar();
@@ -459,7 +525,7 @@
           var desdeBusto = antes && (antes.tipo !== 'paso' || antes.accion === 'nota');
           if (a === 'rep' || (a && a.rep != null)) {
             if (desdeBusto) { d.aPostura(d.inicio, 0); d.cuadro(0.001, true); }
-            if (d.modo !== 'rep') { d.aRep(desdeBusto ? 0 : 0.6); if (a.rep != null) d.tau = a.rep; }
+            if (d.modo !== 'rep') { d.aRep(desdeBusto ? 0 : 0.6); if (a.rep != null) d.tau = a.rep; yo.rep0 = d.reps; }
             /* la cuenta de repeticiones no sale en lo que no se cuenta (una carrera: sinCuenta) */
             yo.repVisible = !yo.co.sinCuenta; yo.chipRep.classList.toggle('tgv-oculto', !d.reps || !yo.repVisible);
           } else if (a && a.sec) {
@@ -473,6 +539,8 @@
       }
       this.decir(t.texto);
     }
+    this.salida = null;
+    this.rotulos();
   };
   /* un número fijo por ejercicio, para elegir su frase de cierre */
   Reproductor.prototype.hash = function () { var s = this.datos.id || '', h = 0; for (var i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) >>> 0; return h; };
