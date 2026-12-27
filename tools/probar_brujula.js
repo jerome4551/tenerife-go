@@ -372,12 +372,12 @@ const cielo = async p => { await p.evaluate(async () => {
   const hz = await z.evaluate(async () => {
     const out = {}; await window.TG_HORIZONTE_CARGAR(); const H = TG_HORIZONTE, P = H._prueba, ve = () => ({ rumbo: document.querySelector('#hz-vista .hz-chips-fila .hz-chip:last-child').textContent, aviso: document.querySelector('.hz-aviso').classList.contains('visto') ? document.querySelector('.hz-aviso').textContent : '', lee: P.vista().lect.hidden ? '' : P.vista().lectN.textContent, flecha: !P.vista().objEl.hidden, visto: P.vista().objVisto, luz: +(+getComputedStyle(P.vista().cv).opacity).toFixed(2) });
     localStorage.removeItem('tgo_brujula_v1');
-    const abrir = async (clase, x, ev) => { if (H.abierto()) { H.cerrar(); await window.__espera(700); } Object.assign(window.__movil, { clase, encendido: true, valido: true, r: 0, cero: 200, modo: 'arriba' }, x); H.abrir(Object.assign({ desde: 'mirador-humboldt' }, ev ? { evento: ev } : {})); };
+    /* desde el Pico del Inglés, con nombres por todos lados (el hueco más grande, de 45 grados, y la vista abarca 60). Sin norte, de pie, la vista
+       mira a un lado o al contrario según tiemble la mano, y desde el mirador de Humboldt, el de antes, hacia el norte y el este no hay ninguno: aunque
+       se girara a los cuatro lados, a veces no tocaba nada que buscar, y salía en rojo sin haber nada mal (27-12-2026) */
+    const abrir = async (clase, x, ev) => { if (H.abierto()) { H.cerrar(); await window.__espera(700); } Object.assign(window.__movil, { clase, encendido: true, valido: true, r: 0, cero: 200, modo: 'arriba' }, x); H.abrir(Object.assign({ desde: 'mirador-pico-ingles' }, ev ? { evento: ev } : {})); };
     const d = places.filter(p => p.category === 'mirador')[0]; out.mirador = d && d.id;
     await abrir('ios', { A: 200, h: 0 }, 'deviceorientation'); await window.__espera(2600); out.antes = ve();
-    /* sin norte, la vista mira a un lado o al contrario según temblara la mano al abrir (de pie, el borde de arriba apunta a cualquier sitio), y
-       hacia uno no hay montes: una vez de cada diez no había qué buscar. Se gira hasta tener alguno delante, y luego se vuelve */
-    for (const A of [290, 20, 110]) { if (P.vista().dibujados.length) break; await window.__poner({ A }, 600); await window.__espera(400); }
     /* se busca justo lo que cae en la mira y, después, algo que cae detrás: sin norte, ni «¡Ahí está!» ni flecha */
     { const V = P.vista(), medio = V.V.W / 2, q = V.dibujados.slice().sort((a, b) => Math.abs(a.x - medio) - Math.abs(b.x - medio))[0]; out.hay = V.dibujados.length;
       if (q) { V.V.fov = 60; V.obj = q.r; V.objVisto = false; await window.__espera(500); out.enMira = ve(); }

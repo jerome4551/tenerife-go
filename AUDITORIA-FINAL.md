@@ -16442,6 +16442,11 @@ iPhone, donde un botón no coge el foco al tocarlo, pasaba siempre; y con teclad
 texto no cuenta, y el panel solo sigue al foco si el foco sigue ahí. Lo mira `probar_cielo_encontrar.js` de las dos maneras,
 y sin cada mitad del arreglo sale en rojo. El otro rojo de esa vuelta era de la prueba: sin norte, una de cada diez veces el móvil
 simulado miraba hacia donde no hay montes y no había nada que buscar; ahora se gira hasta tener alguno delante.
+Girar no bastaba (27 de diciembre): sin norte, a cada giro la vista puede caer justo al contrario, y desde el
+mirador de Humboldt hay 230 grados seguidos sin un nombre; si tocaban cuatro lados vacíos, otra vez en rojo sin
+haber nada mal. La prueba mira ahora desde el Pico del Inglés, que los tiene por todos lados (el hueco más grande es
+de 45 grados, y la vista abarca 60): en 45 medidas, siempre hubo al menos dos delante. Pide lo mismo que antes, y lo
+sigue cazando: cuatro averías a propósito en `modulos/horizonte.js`, las cuatro vistas.
 
 **Las palabras de la lupa, en el control de idiomas.** `auditar_idioma.js` se ponía en rojo en los diez idiomas: tomaba
 `BUSCA_CIELO` por frases y las veía cortas («Eclipses|solar eclipse|lunar eclipse» contra las seis del castellano). Son listas:
