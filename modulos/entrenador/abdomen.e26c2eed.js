@@ -1022,23 +1022,27 @@
        la esfera que le deja el anclaje) y lo empuja hacia arriba hasta estirar los brazos en alto; gira el tronco para bajar la barra
        en arco hacia un lado de la cadera (el izquierdo); y la sube con control hasta la posición inicial */
     COREO['rotacion-landmine'] = (function () {
-      var PIV = [0, 5, 179], R = 206.7, PAL_L = [[0.89, -0.45, -0.07], [-0.49, -0.76, -0.43]];
+      var PIV = [0, 5, 179], R = 206.7, PAL_L = [[0.69, -0.69, -0.23], [-0.49, -0.76, -0.43]];
       var punta = function (x, y) { return [x, y, PIV[2] - Math.sqrt(R * R - x * x - (y - PIV[1]) * (y - PIV[1]))]; };
       /* cada mano dice la barra tal como va (dicha una vez para las dos, la derecha la llevaba reflejada) y hacia dónde mira su palma:
          arriba, la una hacia la otra (pi, pd: si no se dicen) */
-      var con = function (t, extra, pi, pd) {
+      var con = function (t, extra, pi, pd, codoD) {
         var d = unidad(menos(PIV, t)), P = sobre({ pel: [0, PIE - 1.5, 0], p: ANCHOS, mi: { tipo: 'puno', barra: d, palma: pi || [-1, 0, 0] }, md: { tipo: 'puno', barra: d, palma: pd || [1, 0, 0] } }, extra || {});
-        return conAgarre(conAgarre(P, [t[0] + 4.3, t[1], t[2]], [1, -0.6, -0.2], 'bi'), [t[0] - 4.3, t[1], t[2]], [-1, -0.6, -0.2], 'bd');
+        return conAgarre(conAgarre(P, [t[0] + 4.3, t[1], t[2]], [1, -0.6, -0.2], 'bi'), [t[0] - 4.3, t[1], t[2]], codoD || [-1, -0.6, -0.2], 'bd');
       };
       var c = con(punta(0, 139)), t = con(punta(0, 166), { hom: [1.5, 0], pel: [0, PIE - 1.5, 2.5], giro: [0, 4, 0] });
-      /* hacia la cadera izquierda: el tronco gira hacia allí (el signo, el que adelanta el hombro derecho) y se inclina un poco */
-      var gira = function (g) { return { pel: [2.5, PIE - 2.4, 0], col: [6, 5, g], cab: [4, g * 0.3, 0] }; };
-      var gl = resolver(sobre({ p: ANCHOS }, gira(36))).d.hom[2] > resolver(sobre({ p: ANCHOS }, gira(-36))).d.hom[2] ? 36 : -36;
+      /* hacia la cadera izquierda: el tronco gira hacia allí (el signo, el que adelanta el hombro derecho) y se inclina un poco.
+         (nota 168) Y la cadera gira con él, 22° de los 62: con el tronco solo (36°), la punta de la barra quedaba al lado del cuerpo y el
+         brazo derecho, para llegar a ella, lo atravesaba: el codo caía en mitad de la barriga (14,7 cm dentro) y en pantalla el antebrazo
+         desaparecía y la mano salía por el otro lado. Ahora cruza por delante, con el codo hacia fuera (codoD), y la barra baja hasta
+         junto a la cadera, un palmo por delante de ella */
+      var gira = function (g) { return { pel: [0, PIE - 2.4, -7], giro: [0, g * 0.55, 0], col: [10, 5, g], cab: [0, g * 0.3, 0] }; };
+      var gl = resolver(sobre({ p: ANCHOS }, gira(36))).d.hom[2] > resolver(sobre({ p: ANCHOS }, gira(-36))).d.hom[2] ? 40 : -40;
       /* (22-11-2026) abajo, las manos siguen del lado de la barra por el que la cogieron arriba (no la sueltan): al bajarla junto a la
          cadera, la izquierda queda entre la barra y el cuerpo, con la palma hacia fuera, y la derecha, que cruza, encima, con la palma
          hacia abajo. Dichas «la una hacia la otra» también abajo, a media bajada la palma dejaba de decir de qué lado de la barra
          quedaba la mano y los dos puños daban media vuelta de golpe (en cada repetición, al bajar y al subir) */
-      var l = con(punta(29, 91), gira(gl), PAL_L[0], PAL_L[1]);
+      var l = con(punta(32, 98), gira(gl), PAL_L[0], PAL_L[1], [0.6, -0.5, 1]);
       return {
         vista: [[-34, 10], [18, 8]], rastro: 'manos', esfuerzo: [2, 3], clavos: T2,
         material: [['landmine', { pivote: [PIV[0], PIV[2]], a: 'manos', sobra: 8, dentro: 26, discos: 13 }]],
