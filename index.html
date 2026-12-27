@@ -17301,8 +17301,10 @@ let showOnlyFavorites = false;
 // mínima sobre window en lugar de la variable directamente: así el
 // módulo auth no depende de detalles internos del script principal.
 window.AppFavorites = {
-  // Devuelve un array con los IDs actuales (copia, no la referencia interna)
-  list: function() { return [...favorites]; },
+  // Devuelve un array con los IDs actuales (copia, no la referencia interna), al dia con lo guardado
+  list: function() { favoritosAlDia(); return [...favorites]; },
+  // ¿Hay lista guardada, y se lee? Si no, que falten aqui no quiere decir que se hayan quitado
+  guardados: function() { return !!leerFavoritosGuardados(); },
   // Reemplaza el set entero (usado tras login para fusionar nube + local)
   replaceAll: function(arr) {
     if (!Array.isArray(arr)) return;
@@ -17320,33 +17322,54 @@ window.AppFavorites = {
   has: function(id) { return favorites.has(id); }
 };
 
-function loadFavorites() {
+// Los que hay guardados en el dispositivo; null si no hay lista o no se puede leer
+function leerFavoritosGuardados() {
   try {
-    const raw = localStorage.getItem(FAV_KEY);
-    if (raw) {
-      const arr = JSON.parse(raw);
-      if (Array.isArray(arr)) {
-        // Validación estricta: solo strings cortos con caracteres seguros (id de lugares).
-        // Esto previene que un localStorage manipulado inyecte objetos o IDs maliciosos
-        // que pudieran usarse en concatenaciones inseguras posteriores.
-        const safe = arr.filter(function(id) {
-          return typeof id === 'string'
-              && id.length > 0
-              && id.length <= 64
-              && /^[a-zA-Z0-9_-]+$/.test(id);
-        });
-        favorites = new Set(safe.filter(function(id) { return !LUGARES_RETIRADOS.has(id); }));
-      }
-    }
+    const arr = JSON.parse(localStorage.getItem(FAV_KEY) || 'null');
+    if (!Array.isArray(arr)) return null;
+    // Validación estricta: solo strings cortos con caracteres seguros (id de lugares).
+    // Esto previene que un localStorage manipulado inyecte objetos o IDs maliciosos
+    // que pudieran usarse en concatenaciones inseguras posteriores.
+    return new Set(arr.filter(function(id) {
+      return typeof id === 'string'
+          && id.length > 0
+          && id.length <= 64
+          && /^[a-zA-Z0-9_-]+$/.test(id)
+          && !LUGARES_RETIRADOS.has(id);
+    }));
   } catch (e) {
     console.warn('No se pudieron cargar los favoritos:', e);
+    return null;
   }
 }
+function loadFavorites() {
+  const g = leerFavoritosGuardados();
+  if (g) favorites = g;
+}
+
+/* LA APP ABIERTA DOS VECES (27 de diciembre de 2026). La app instalada y una pestaña del navegador, o dos pestañas, guardan
+   en el mismo sitio, y cada una leia la lista una sola vez, al abrirse. Al tocar una estrella, la que no se habia enterado
+   guardaba la suya encima, sin lo de la otra. Con la nota 163 era peor: lo que falta aqui y la cuenta tenia se da por quitado,
+   y se borraba tambien de la cuenta. Ahora manda lo guardado: se vuelve a leer cuando cambia en la otra (storage), al volver a
+   la app y antes de cambiar o de comparar nada. Si no se pudo guardar (sin sitio), vale lo de aqui */
+let favoritosSinGuardar = false;
+function favoritosAlDia() {
+  const g = favoritosSinGuardar ? null : leerFavoritosGuardados();
+  if (!g || (g.size === favorites.size && [...g].every(function(id) { return favorites.has(id); }))) return;
+  favorites = g;
+  try { updateFavBadge(); } catch (_) {}
+  try { updateMarkers(); } catch (_) {}
+  try { window.dispatchEvent(new CustomEvent('favorites:changed', { detail: { count: favorites.size, deOtra: true } })); } catch (_) {}
+}
+window.addEventListener('storage', function(e) { if (e.key === FAV_KEY) favoritosAlDia(); });
+document.addEventListener('visibilitychange', function() { if (!document.hidden) favoritosAlDia(); });
 
 function saveFavorites() {
   try {
     localStorage.setItem(FAV_KEY, JSON.stringify([...favorites]));
+    favoritosSinGuardar = false;
   } catch (e) {
+    favoritosSinGuardar = true;
     console.warn('No se pudieron guardar los favoritos:', e);
   }
   // Notificar al resto de la app (en particular al bottom-nav badge) que
@@ -17359,11 +17382,12 @@ function saveFavorites() {
 }
 
 function toggleFavorite(id) {
-  const adding = !favorites.has(id);
-  if (favorites.has(id)) {
-    favorites.delete(id);
-  } else {
+  const adding = !favorites.has(id);   // lo que dice la estrella que se ha tocado
+  favoritosAlDia();
+  if (adding) {
     favorites.add(id);
+  } else {
+    favorites.delete(id);
   }
   saveFavorites();
   updateFavBadge();
@@ -26576,7 +26600,9 @@ window.addEventListener('hashchange', () => {
     if (!FA || !u || !sbClient) return false;
     const alEmpezar = FA.list(), nube = await fetchCloudFavorites();
     if (nube === null || !currentUser || currentUser.id !== u.id) return false;
-    const aqui = new Set(FA.list()), cuenta = new Set(nube), sabia = leerSabe();
+    const aqui = new Set(FA.list()), cuenta = new Set(nube);
+    /* sin la lista guardada (el navegador la borro, o esta rota) no se ha quitado nada: se juntan todos, como la primera vez */
+    const sabia = FA.guardados() ? leerSabe() : null;
     const recien = new Set(alEmpezar.filter(id => !aqui.has(id)));   // quitados mientras se leia la cuenta
     const quedan = new Set();
     [...new Set([...aqui, ...cuenta])].forEach(id => {
@@ -26600,7 +26626,8 @@ window.addEventListener('hashchange', () => {
   });
   /* Cambien por donde cambien: la estrella de una ficha, «⭐+» de «Organice su día» o la lista de los tres modos. Lo avisa
      saveFavorites(). Antes iba enganchado a toggleFavorite(), y lo que no pasaba por ella no llegaba a la cuenta */
-  window.addEventListener('favorites:changed', function () {
+  window.addEventListener('favorites:changed', function (e) {
+    if (e.detail && e.detail.deOtra) return;   // cambio en la otra ventana (favoritosAlDia): lo lleva ella
     if (!currentUser || !sbClient || navigator.onLine === false) return;
     if (initialMergeDone) llevarFavoritos(); else syncFavoritesAfterLogin();
   });
@@ -38733,6 +38760,7 @@ function dpiSaveToRoute() {
    («favorites:changed»), y el modulo de la cuenta sube los nuevos de una vez. */
 function dpiSaveToFavs() {
   if (!dpCurrentStops || !dpCurrentStops.length) return;
+  favoritosAlDia();
   let added = 0;
   dpCurrentStops.forEach(place => {
     if (!favorites.has(place.id)) {

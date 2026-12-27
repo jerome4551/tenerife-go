@@ -597,7 +597,8 @@
   /* ── LOS FAVORITOS, EN LISTA ── */
   /* como toggleFavorite, pero sin volver a abrir el globo del lugar: desde la lista, quitar uno no se lleva a nadie al mapa */
   function cambiarFavorito(id) {
-    if (favorites.has(id)) favorites.delete(id); else favorites.add(id);
+    var quitar = favorites.has(id); try { favoritosAlDia(); } catch (e) {}
+    if (quitar) favorites.delete(id); else favorites.add(id);
     saveFavorites(); updateFavBadge(); updateMarkers();
   }
   function pintarFavoritos() {

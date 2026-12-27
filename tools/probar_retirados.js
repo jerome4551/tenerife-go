@@ -36,9 +36,14 @@ const vivos = new Set(places.map(p => p.id));
 const siguen = ids.filter(id => vivos.has(id));
 prueba('ninguno es una ficha de la app (' + places.length + ' fichas)', !siguen.length, siguen.join(', '));
 
-prueba('loadFavorites y AppFavorites.replaceAll los descartan',
-  (src.match(/favorites = new Set\(safe\.filter\(function\(id\) \{ return !LUGARES_RETIRADOS\.has\(id\); \}\)\);/g) || []).length === 2 &&
-  !/favorites = new Set\(safe\);/.test(src));
+/* (27-12-2026) con el codigo de la app en marcha, y no por como esta escrito: el trozo de los favoritos, con un localStorage de mentira */
+const trozo = src.slice(src.indexOf('const LUGARES_RETIRADOS = new Set(['), src.indexOf('function toggleFavorite(id) {'));
+const quedan = vm.runInNewContext("const FAV_KEY = 'f', CustomEvent = function () {}, document = { addEventListener() {} }, window = { addEventListener() {}, dispatchEvent() {} }; let caja = null;\n" +
+  'const localStorage = { getItem: () => caja, setItem: (k, v) => { caja = v; } }, console = { warn() {} };\n' + trozo + '\nconst L = ' + JSON.stringify(ids) + `.concat('teide'), S = JSON.stringify(L), sale = [];
+  caja = S; loadFavorites(); sale.push([...favorites]);
+  favorites = new Set(); caja = '[]'; window.AppFavorites.replaceAll(L); sale.push([...favorites], JSON.parse(caja));
+  favorites = new Set(); caja = S; sale.push(window.AppFavorites.list()); JSON.stringify(sale)`);
+prueba('al abrir la app, al juntarlos con los de la cuenta y al releerlos, se descartan', quedan === JSON.stringify(Array(4).fill(['teide'])), quedan);
 
 const restos = [];
 for (const f of fs.readdirSync(path.join(RAIZ, 'idiomas')).filter(f => /^[a-z]+\.json$/.test(f))) {
