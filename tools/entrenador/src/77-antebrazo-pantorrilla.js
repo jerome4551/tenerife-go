@@ -843,7 +843,9 @@
       COREO['abrir-cerrar-manos'] = (function () {
         var arriba = function (tipo) { return sobre(PIES_E, { b: { a: [27, 15.5, 17], en: 'torax', polo: [0.6, -1, -0.2] }, m: { tipo: tipo, palma: [0, 0, 1] } }); };
         return {
-          vista: [[14, 10], [-48, 12]], rastro: 'manos',
+          /* (nota 173, auditoría V13: «añadir una toma de detalle a los dedos») todo el ejercicio está en los dedos y de cuerpo entero
+             una mano medía 36 px de los 400 del cuadro: va en plano medio (de la cadera para arriba; 60-director.js, encuadrar) */
+          vista: [[14, 10], [-48, 12]], rastro: 'manos', plano: 'medio',
           /* (de pie, las palmas van dichas, hacia dentro: sin decir, a medio camino la mano pasaba de golpe a mirar al frente, 98° en un cuadro) */
           posturas: { s: sobre(sobre(PIES_E, QUIETO), { mi: { tipo: 'suelta', palma: [-1, 0, 0] }, md: { tipo: 'suelta', palma: [1, 0, 0] } }), a: arriba('separados'), b: arriba('puno') }, inicio: 'a', encuadra: ['s'],
           rep: [['b', 0.55, 'suave'], ['b', 0.35], ['a', 0.55, 'suave'], ['a', 0.35]],

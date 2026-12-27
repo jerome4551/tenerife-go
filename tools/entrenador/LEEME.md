@@ -182,7 +182,8 @@ clavada en el aire, el cuerpo, que respira y se balancea, se le echa encima), `t
 llega a su sitio tan estirado como en las posturas: abajo, «Lo tenso»), `enBola: ['ti', 'td']` (de los pies clavados, los que
 giran sobre su bola: de puntillas o con el talón bajo, el tobillo va por el arco y no por la recta) y
 `sobreCanto: { c: [z, y], s, r }` (el cuerpo gira sobre el canto de un banco en el que apoya la espalda; los dos, en «Lo que salió
-en la nota 169»), `picado` (16 para los ejercicios de suelo), `zoom`, `corre: [dx, dy]` (el
+en la nota 169»), `picado` (16 para los ejercicios de suelo), `zoom`, `plano: 'medio'` (nota 173: el encuadre, de la cadera
+para arriba, sin las piernas ni el suelo, para lo que es solo de manos; abajo, en «La muñeca y las vistas»), `corre: [dx, dy]` (el
 encuadre, corrido eso en las dos vistas, en px de los 400 del dibujo: en un pino, la cabeza y las manos caen justo
 bajo los rótulos de los músculos, y con `corre: [50, 0]` quedan a su derecha), `sobreManos: true` (anda sobre las
 manos: el tronco no va un instante detrás de la cadera, que es lo que hace «la vida» en los demás; con los brazos
@@ -202,6 +203,8 @@ posturas del segundo lado que tienen que caber en su juego, como `encuadra` en e
 «seguidos» de los de `vista` (de −12 a −168 se va por −90, no por +90: por donde él da la cara mientras gira). Y `aguanta:
 ['bB']`: las posturas que una secuencia mantiene (un tramo de esa postura a ella misma) enseñando el esfuerzo, como la
 `isometrico` cuando el paso entero es mantener; hace falta para el segundo lado, que se mantiene dentro de una secuencia.
+Y `escalaPropia: true` (nota 173): cada vista se queda con su escala, en vez de igualarse las de los dos juegos; es para cuando el
+segundo juego no es «el otro lado» sino otra manera de mirar lo mismo (el paso de las manos de la flexión diamante, desde arriba).
 `auditar_entrenador.js` comprueba las cuatro claves. Y `rastroB: 'md'` (nota 129): el punto que deja estela en el segundo lado,
 cuando el que trabaja ya no es el de `rastro` (lo que se hace con un brazo y después con el otro); la estela pasa a él cuando la
 cámara está ya más cerca del segundo juego de vistas que del primero, y empieza de nuevo. **La cámara cambia de lado a paso
@@ -2192,6 +2195,77 @@ Lo que ha enseñado, para la siguiente:
 - **Cuánto cuesta.** El banco pasa de 20 tramos a 166 (158 posturas) y de 10,3 a 11,2 s la vuelta: montar cada uno de los dos
   vídeos, de unos 13 ms a unos 26–35 en el equipo de pruebas; preparar el trozo de cuádriceps, unos 3 ms más (un 7 %); pintar
   cada cuadro, lo mismo que antes.
+
+## La muñeca y las vistas de la auditoría V13 (nota 173, 27 de diciembre de 2026)
+
+Las marcas G y D (el antebrazo girado de más) y A y B (el brazo de este lado tapándose a sí mismo) de la auditoría V13. La nota
+170 las dejó sin tocar; Jerome pidió el 27-12 que quedaran hechas.
+
+**La muñeca.** Se mide con `pruebas/muneca.js`: el giro del antebrazo de una mano clavada palma abajo, con el codo doblado 20° o
+más (un antebrazo de verdad gira unos 77–82° hacia cada lado).
+
+| vídeo | antes | ahora | qué era |
+|---|---|---|---|
+| 409 `giro-piernas-flexionadas-tumbado` | de −131,4° a −174,6° | de −18,0° a 16,9° | los brazos en cruz, con el codo hacia arriba |
+| 085 `crunch-inverso` (y, con los mismos brazos, `rotacion-rodillas-tumbado` y `torsion-figura-cuatro-tumbado`) | de −154,9° a −157,7° | de 3,8° a 5,3° | lo mismo |
+| 528 `plancha-alta-rotacion` | 145,7° | el brazo de apoyo va estirado toda la vuelta: no queda giro que medir | un error de postura |
+| 367 `flexion-diamante` | 116,3° | igual | es la técnica |
+| 017, 536, 531 y 530 (planchas sobre el antebrazo) | de 90,3° a 102,9° | igual | es la mano plana |
+| 187 y 191 (marca D) | −82,1° y −35,7° | igual | solo salen en la prueba aislada, y la V13 pide no corregir a partir de esos dos datos |
+
+- **Tumbado boca arriba, con los brazos abiertos y las palmas en el suelo, el codo mira a la cabeza y va pegado al suelo**
+  (`ABIERTOS`, en `7b` y en `7g`: `polo: [0, 0.1, -1]`; `EN_CRUZ`, en `7j`: `polo: [0, 0.15, -1]`). Con el codo hacia arriba
+  (`[0, 0.3, 1]`, `[0, 0.5, 1]`) el antebrazo tenía que dar casi media vuelta para dejar la palma en el suelo. Más bajo no: a
+  ras, el antebrazo se hunde (`contactos.js`: cuerpo-suelo, de −1,1 a −2,1; así, −0,7, con el codo a 3,6–4,4 cm del suelo).
+  **Y la mano sigue al antebrazo** (los dedos, `apoyada([0.61, 0, 0.79])` y `apoyada([0.94, 0, 0.34])`): con el codo cambiado y
+  la mano como estaba, la muñeca quedaba ladeada 32° (antes de la nota, de −22° a −25°); ahora, 0° en el crunch inverso y
+  entre −13° y 5° en el giro de piernas.
+- **Una rotación sobre una mano gira alrededor del hombro de apoyo, no de la mano** (528). El eje del giro pasaba por la mano de
+  apoyo: arriba, el hombro de ese lado bajaba de 53 a 12 cm y Jérôme quedaba tumbado de lado en la arena, con el brazo «de
+  apoyo» acostado (el tronco, a 5,9 cm del suelo). Ahora el eje va de los pies al hombro de apoyo, que no se mueve: una T de
+  verdad sobre un brazo vertical y estirado (el tronco, a 27,7 cm; la mano de arriba, a 136). Y `sobreManos: true`: con la
+  demora del tronco el codo de apoyo bailaba (de 13° a 21°). Dentro cuesta algo de fluidez (`tirones.js`, `tt` de la
+  repetición: de 40,7 a 50,3); en pantalla lo mayor baja de 59 a 55 cm/s.
+- **La diamante se queda** (367). Probadas siete direcciones del codo en el fondo: de 113° a 129°, ninguna por debajo de 113°.
+  Con las manos en triángulo bajo el pecho y el pecho bajando hasta ellas, la mano plana del modelo obliga a ese giro; la
+  flexión normal (358), con el mismo camino del codo, da 86°. La V13: «las cifras describen el modelo, no son una medida de
+  carga articular humana». Cambiar la técnica para bajar la cifra sería peor.
+- **Las planchas sobre el antebrazo se quedan.** 90° sale de cómo están hechas (la palma plana, el antebrazo en el suelo y el
+  brazo vertical); la 017 llega a 103° cuando el brazo se inclina 12,5°. La mano plana es regla del dibujo.
+
+**Las vistas.** La marca dice: «en esa vista, el antebrazo de este lado tapa su brazo, con el hombro tras la mano, más del 20 %
+de la repetición». Es la lista «para mirar a ojo» de `auditar_entrenador.js`, no una nota de calidad: se enciende y se apaga
+con muy poco (la sentadilla hack: 51 % desde 66° y 0 % desde 70°; abrir y cerrar las manos: 100 % desde 14° y 0 % desde 0° y
+desde 30°; en 26 de los 35 vídeos pasa de 20 % o más a 0 % con 10° de rumbo) y no ve ni el material ni la cara. Se han mirado
+los 35 uno a uno, en sus dos vistas y desde otros ángulos:
+
+- **Las 31 con señal solo en la vista de entrada**: probada la de «Girar» como entrada, no mejora ninguna. En 19 es la espalda;
+  en 4, un perfil con los discos o las mancuernas delante de la cara; en cinco press tumbado, la vista desde los pies (el
+  cuerpo en escorzo, la cara tapada) y en el de multipower, desde detrás de la cabeza; en el press inclinado con mancuernas,
+  de frente, donde no se ve la inclinación del banco; y en abrir y cerrar las manos, las manos de canto.
+- **Las 4 con señal en las dos** (589, 597, 598 y 631), con un tercer ángulo: se quedan. En los press con barra, entre 50° y
+  60° el disco de este lado tapa el hombro y la barbilla; de frente no se ve por dónde sube la barra. En el press con
+  mancuernas juntas, la vista desde los pies es la que enseña que van juntas. En el remo alto a una mano, a 25° la almohadilla
+  tapa el brazo y a 80° se pierde la cara.
+- **Abrir y cerrar las manos (006) va en plano medio** (`plano: 'medio'`, nuevo: `encuadrar`, en `60-director.js`). La vista de
+  entrada es la buena (las palmas dan a la cámara), pero todo el ejercicio está en los dedos y de cuerpo entero una mano
+  medía 35 px de los 400 del cuadro. En plano medio cabe lo que hay de la cadera para arriba (la cabeza, los hombros, los
+  codos y las manos de todas las posturas que se usan), sin las piernas ni el suelo, hasta la escala del primer plano del
+  presentador (3,5): aquí, de 1,92 a 2,89, y la mano, 52 px. Las piernas quedan cortadas por abajo a propósito; la auditoría
+  lo sabe (en un plano medio, lo de abajo no cuenta como salirse del cuadro; por arriba y por los lados, sí).
+- **Caminar haciendo ochos (051)** conserva la vista del recorrido. El detalle del pie, no: el paso es caminar el ocho, y de
+  cerca se pierde el camino.
+- **La flexión diamante (367) enseña las manos desde arriba.** La V13: «conservar la vista de perfil de la diamante y usar la
+  elevada para presentar las manos». El paso 1 es el de las manos («junte las manos en el suelo, de modo que pulgares e
+  índices formen un triángulo») y de perfil una mano tapa la otra: ese paso se mira ahora desde arriba y por delante (la vista
+  que ya tenía en «Girar», a su misma escala: 2,6), y los pasos 2 y 3 siguen de perfil. Va con lo que ya había para los
+  ejercicios que se dan la vuelta (`vistaB`, `ladoB`): la postura del paso 1 lleva otro nombre («m») y la cámara la mira desde
+  el segundo juego. Y `escalaPropia: true` (nuevo): cada vista se queda con su escala, en vez de igualarse las dos. En pausa
+  la cámara llega de una vez a la vista de cada paso (lo hace la pausa de la nota 168, `posar`): medido en los cuatro
+  ejercicios que se dan la vuelta y en la diamante, 23 pasos de 23, se llegue por donde se llegue (`cam_pausa.js`).
+
+Cómo se ha mirado: `hoja_vistas.js` (las dos vistas de cada vídeo, con lo que se ve del pecho), `hoja_rumbos.js` (el mismo
+instante desde varios rumbos) y `barrido_rumbos.js` (la marca de la auditoría desde cada rumbo, de 10 en 10); van con la nota.
 
 ## Las manos y los muslos (`60-director.js`, `20-figura.js`)
 

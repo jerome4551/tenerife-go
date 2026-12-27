@@ -860,11 +860,19 @@
       for (i = 0; i < 24; i++) { x = (a + b) / 2; if (abreCodo(tabla(3.2, { b: { a: juntas.a, polo: mezcla(abierto, cerrado, x) }, m: EN_DIAMANTE })) > meta) a = x; else b = x; }
       return mezcla(abierto, cerrado, (a + b) / 2);
     })();
+    /* (nota 173, auditoría V13: «conservar la vista de perfil de la diamante y usar la elevada para presentar las manos») El paso 1 es el
+       de las manos («junte las manos en el suelo, de modo que pulgares e índices formen un triángulo») y de perfil ese triángulo no se
+       ve: una mano tapa la otra. Ese paso se mira ahora desde arriba y por delante, que es la vista que la diamante ya tenía en «Girar»;
+       los pasos 2 y 3 (el cuerpo en línea, bajar y empujar) siguen de perfil. No hace falta nada nuevo en el motor: es el juego de vistas
+       «del otro lado» (vistaB y ladoB), que lleva la cámara de una vista a otra según la postura. «m» es la misma postura que «a», con
+       otro nombre para que la cámara sepa que toca mirar las manos; con «Girar», en cada paso se ve la otra. escalaPropia: cada
+       vista con su escala (la de arriba, tan cerca como estaba: 2,6; igualadas, como en los ejercicios que se dan la vuelta, se
+       quedaba en 1,85 y las manos, un 29 % más pequeñas que antes). */
     COREO['flexion-diamante'] = {
-      vista: [78, [32, 34]], picado: 16, rastro: 'pecho', esfuerzo: [2], clavos: ['mi', 'md', 'ti', 'td'],
-      posturas: { a: tablaAlta(juntas.a, juntas.polo, { m: EN_DIAMANTE }), b: tabla(3.2, { b: juntas, m: EN_DIAMANTE, cab: [-22, 0, 0] }) },
+      vista: [78, [32, 34]], vistaB: [[32, 34], 78], ladoB: { m: 1 }, encuadraB: ['m'], escalaPropia: true, picado: 16, rastro: 'pecho', esfuerzo: [2], clavos: ['mi', 'md', 'ti', 'td'],
+      posturas: { a: tablaAlta(juntas.a, juntas.polo, { m: EN_DIAMANTE }), m: tablaAlta(juntas.a, juntas.polo, { m: EN_DIAMANTE }), b: tabla(3.2, { b: juntas, m: EN_DIAMANTE, cab: [-22, 0, 0] }) },
       rep: bajaSube('b', 'a', [1.7, 0.2, 1.1, 0.5]),
-      pasos: ['a', 'a', 'rep']
+      pasos: ['m', 'a', 'rep']
     };
   })();
 

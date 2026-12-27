@@ -744,7 +744,13 @@
     var S_SUP = resolver(SUPINO_SUELO).i.hom, TENDIDAS = { e: EN_SUELO_PIERNA, z: 0, c: 0 }, PIES_APOYADOS = { suelo: [11, 60], abre: 4, polo: [0.1, 1, 0.2] };
     var AL_LADO = { b: { a: [26, ALTO_MUN, 18], polo: [1, -0.3, 0] }, m: EN_SUELO };
     var A_45 = { b: { a: [S_SUP[0] + L_BRAZO * 0.7, ALTO_MUN, S_SUP[2] + L_BRAZO * 0.7], polo: [1, -0.3, -0.5] }, m: apoyada([0.7, 0, 0.7]) };
-    var EN_CRUZ = { b: { a: [S_SUP[0] + L_BRAZO - 3, ALTO_MUN, S_SUP[2]], polo: [0, 0.5, 1] }, m: apoyada([1, 0, 0]) };      /* con el codo un pelo doblado: da para seguir en su sitio si el hombro se mueve */
+    /* (nota 173) el codo dobla hacia la cabeza y descansa en el suelo (antes, hacia los pies y a la altura del hombro): con la palma
+       en el suelo, hacia los pies el antebrazo tendría que girar de 131° a 175° (pruebas/muneca.js: «el codo dobla al revés de como
+       mira la palma», nota 143; la ficha 409 de la auditoría V13); hacia la cabeza, queda dentro de lo que gira un antebrazo. El
+       polo, un pelo hacia arriba: quieto, el codo queda a 8 cm del suelo, y cuando el hombro de ese lado baja al rodar la pelvis,
+       a no menos de 4: más bajo, el brazo se hundía en el suelo. Y la mano sigue al antebrazo (los dedos, 20° hacia los pies; antes,
+       derechos hacia fuera): la muñeca quedaba ladeada hasta 24° */
+    var EN_CRUZ = { b: { a: [S_SUP[0] + L_BRAZO - 3, ALTO_MUN, S_SUP[2]], polo: [0, 0.15, -1] }, m: apoyada([0.94, 0, 0.34]) };      /* con el codo un pelo doblado: da para seguir en su sitio si el hombro se mueve */
 
     /* el giro de piernas flexionadas en el aire: boca arriba, con los brazos en cruz y las palmas en el suelo, levanta las piernas con cadera y
        rodillas en ángulo recto, juntas; las gira hacia la izquierda, bajándolas hacia el suelo, sin despegar la parte alta de la espalda ni

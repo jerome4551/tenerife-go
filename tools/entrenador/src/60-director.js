@@ -1392,6 +1392,12 @@
     var deB = {}; (co.encuadraB || []).forEach(function (s) { deB[s] = 1; });
     for (n in usadas) if (LB[n] >= 1) { deB[n] = 1; delete usadas[n]; }
     var picado = co.picado == null ? 9 : co.picado, cam = new Camara();
+    /* (nota 173) plano: 'medio' — el ejercicio es solo de manos (abrir y cerrar las manos) y de cuerpo entero una mano mide lo que una
+       uña del pulgar en la pantalla: lo que tiene que caber es de la cadera para arriba (la cabeza, los hombros, los codos y las manos de
+       todas las posturas que se usan), sin las piernas ni el suelo, y puede acercarse hasta donde se acerca el primer plano del
+       presentador (BUSTO.esc), que es hasta donde el dibujo está probado. Las piernas quedan cortadas por abajo a propósito, como en ese
+       plano; la auditoría lo sabe (pruebas/auditoria.html: en un plano medio, lo de abajo no cuenta como salirse del cuadro). */
+    var medio = co.plano === 'medio';
     /* las vistas de un juego: lo que tiene que caber (unas posturas) y desde dónde se mira */
     var juego = function (nombres, rumbos) {
       var pts = [], n;
@@ -1399,12 +1405,12 @@
         var E = yo.suelto(n) ? yo.K[n] : yo.clavar(yo.K[n], yo.K[n], yo.K[n], 0, yo.clavos);
         /* la cabeza: lo alto del tupé (a 43 cm de la barbilla) y sus lados */
         pts.push(mas(E.cab, aplicar(E.Bc, [0, 43, 3])), mas(E.cab, aplicar(E.Bc, [0, 18, 14])), mas(E.cab, aplicar(E.Bc, [0, 18, -14])), E.pel);
-        LADOS.forEach(function (k) { pts.push(E[k].dedos, E[k].cod, E[k].rod, E[k].dedosPie, E[k].talon, E[k].hom); });
+        LADOS.forEach(function (k) { pts.push(E[k].dedos, E[k].cod, E[k].hom); if (!medio) pts.push(E[k].rod, E[k].dedosPie, E[k].talon); });
         mats.forEach(function (m) { m.colocar(E); if (m.extremos) pts = pts.concat(m.extremos(E)); });
       }
       var mn = [1e9, 1e9, 1e9], mx = [-1e9, -1e9, -1e9];
       pts.forEach(function (p) { for (var i = 0; i < 3; i++) { mn[i] = Math.min(mn[i], p[i]); mx[i] = Math.max(mx[i], p[i]); } });
-      mn[1] = Math.min(mn[1], 0);
+      if (!medio) mn[1] = Math.min(mn[1], 0);
       var mira = [(mn[0] + mx[0]) / 2, (mn[1] + mx[1]) / 2, (mn[2] + mx[2]) / 2];
       /* cada vista, con su escala: lo que se ve cabe entre la barra de arriba y el borde de abajo */
       return rumbos.map(function (r) {
@@ -1413,7 +1419,7 @@
         cam.rumbo = r; cam.picado = pic; cam.esc = 1; cam.ox = 0; cam.oy = 0; cam.mira = mira; cam.calc();
         var a = [1e9, 1e9], b = [-1e9, -1e9];
         pts.forEach(function (p) { var q = cam.p(p); a[0] = Math.min(a[0], q[0]); a[1] = Math.min(a[1], q[1]); b[0] = Math.max(b[0], q[0]); b[1] = Math.max(b[1], q[1]); });
-        var e = entre(Math.min((ANCHO - 36) / (b[0] - a[0] + 12), (ALTO - 96) / (b[1] - a[1] + 8)) * (co.zoom || 1), 0.9, 2.6);
+        var e = entre(Math.min((ANCHO - 36) / (b[0] - a[0] + 12), (ALTO - 96) / (b[1] - a[1] + 8)) * (co.zoom || 1), 0.9, medio ? BUSTO.esc : 2.6);
         /* corre: [dx, dy], si lo que importa cae justo bajo las etiquetas de los músculos (en un pino, la cabeza y las manos): el encuadre se corre eso */
         var cr = co.corre || [0, 0];
         return { rumbo: r, picado: pic, esc: e, mira: mira, ox: ANCHO / 2 - (a[0] + b[0]) / 2 * e + cr[0], oy: 58 + (ALTO - 96) / 2 - (a[1] + b[1]) / 2 * e + 4 + cr[1], cx: (a[0] + b[0]) / 2, cy: (a[1] + b[1]) / 2 };
@@ -1424,7 +1430,10 @@
     /* los dos juegos, a la misma escala (la menor de las dos, vista a vista): al pasar al otro lado no se acerca ni se aleja. Y un 2 %
        más lejos: cada juego encuadra lo suyo desde su rumbo, y mientras la cámara va de uno a otro lo que le queda más cerca se ve más
        bajo (el picado); en el Pallof de rodillas, a media vuelta, le quedaban 3,9 px por abajo (el límite son 4) */
-    if (this.vistasB) this.vistas.forEach(function (v, i) {
+    /* (nota 173) escalaPropia: true — cada vista se queda con su escala. Es para cuando el segundo juego no es «el otro lado» sino
+       otra manera de mirar lo mismo (el paso de las manos de la flexión diamante, desde arriba y de cerca): ahí acercarse es lo que
+       se quiere, y la cámara se aleja al volver al perfil */
+    if (this.vistasB && !co.escalaPropia) this.vistas.forEach(function (v, i) {
       var w = yo.vistasB[i], e = Math.min(v.esc, w.esc) * 0.98, cr = co.corre || [0, 0];
       [v, w].forEach(function (q) { q.esc = e; q.ox = ANCHO / 2 - q.cx * e + cr[0]; q.oy = 58 + (ALTO - 96) / 2 - q.cy * e + 4 + cr[1]; });
     });

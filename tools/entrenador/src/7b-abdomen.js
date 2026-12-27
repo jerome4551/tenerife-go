@@ -84,7 +84,16 @@
        El giro es el de la tabla entera sobre la línea que va de la mano que apoya a donde pisa ese pie: el brazo de apoyo sigue recto y
        su mano no se mueve; los pies ruedan sobre su canto (el de abajo, por fuera; el de arriba queda sobre él) */
     COREO['plancha-alta-rotacion'] = (function () {
-      var a = tablaAlta(W, POLO_W), Q = [10, 0, -92], eje = unidad(menos(W, Q)), B = baseDe(a.giro);
+      /* (nota 173) EL CUERPO GIRA SOBRE LA LÍNEA QUE VA DE LOS PIES AL HOMBRO DE APOYO, no a la mano. Girando sobre la mano (como iba),
+         el hombro, que en la plancha está 50 cm por encima de ella, daba la vuelta a su alrededor y acababa en el suelo, a medio
+         metro de su mano: arriba del giro Jérôme quedaba tumbado de lado en la arena (el tronco a 6 cm del suelo y la cabeza a 21),
+         con el brazo «de apoyo» tendido por el suelo, y eso es lo que medía la muñeca de la ficha 528 de la auditoría V13 (146° de
+         giro del antebrazo, con el antebrazo a 12° del suelo). La ficha: «empuje el suelo con una mano y gire cadera y hombros para
+         llevar el otro brazo hacia el techo». Ahora el hombro de apoyo no se mueve de encima de su mano, el brazo sigue a plomo y
+         el cuerpo queda en T, recto de los pies a la cabeza (el tronco, a 28 cm del suelo como poco). Y sobreManos: se sostiene en
+         esa mano, y con el tronco un instante detrás de la cadera el hombro se iba hasta 3 cm de su sitio en cada giro (el codo de
+         apoyo se doblaba de 13° a 21°; ahora, de 3° a 19°) */
+      var a = tablaAlta(W, POLO_W), Q = [10, 0, -92], eje = unidad(menos(resolver(a).i.hom, Q)), B = baseDe(a.giro);
       var enEsfera = function (h, x, y, r) { return [x, y, h[2] - Math.sqrt(r * r - (h[0] - x) * (h[0] - x) - (h[1] - y) * (h[1] - y))]; };
       /* girada «rho» grados: el pie de abajo, con el tobillo en xi y a la altura que deja la zapatilla posada (se busca); el de arriba, en
          [xd, lo que suba sobre el otro]; las piernas, rectas (cada tobillo, a una pierna de su cadera) */
@@ -115,7 +124,7 @@
       var um = aplicar(Em.Bt, arco(aLocal(Ea.Bt, unidad(menos(Ea.d.mun, Ea.d.hom))), aLocal(Er.Bt, unidad(menos(Er.d.mun, Er.d.hom))), 0.45));
       var m = estirado(sobre(m0, { md: SUELTA }), mas(Em.d.hom, por(um, 100)), 'bd', 0.3, [-1, 0, -0.3]);
       return {
-        vista: [[70, 14], [28, 30]], rastro: 'md', esfuerzo: [0, 1, 2, 6, 7, 8], clavos: K4, clavosEn: { r: KI3, r2: KD3, m: KI3, m2: KD3 },
+        vista: [[70, 14], [28, 30]], rastro: 'md', esfuerzo: [0, 1, 2, 6, 7, 8], clavos: K4, clavosEn: { r: KI3, r2: KD3, m: KI3, m2: KD3 }, sobreManos: true,
         posturas: { a: a, m: m, r: r, m2: espejo(m), r2: espejo(r) }, inicio: 'a', encuadra: ['a', 'r', 'r2'],
         rep: [['m', 0.55, 'entra', KI3], ['r', 0.65, 'sale', KI3], ['r', 0.6, null, KI3], ['m', 0.65, 'entra', KI3], ['a', 0.55, 'sale', KI3], ['a', 0.3, null, K4],
               ['m2', 0.55, 'entra', KD3], ['r2', 0.65, 'sale', KD3], ['r2', 0.6, null, KD3], ['m2', 0.65, 'entra', KD3], ['a', 0.55, 'sale', KD3], ['a', 0.3, null, K4]],
@@ -417,7 +426,13 @@
        En el suelo, con la cabeza hacia −Z (SUPINO_SUELO: la cadera, en z = 20). Las manos detrás de la cabeza (NUCA) o en el suelo junto
        a la cadera, con las palmas hacia abajo (AL_LADO); las piernas, tendidas (TENDIDAS) o con los pies apoyados */
     var NUCA = { a: [8, 37, -8], en: 'torax', polo: [1, 0.2, 0.15] }, AL_LADO = { b: { a: [26, ALTO_MUN, 18], polo: [1, -0.3, 0] }, m: EN_SUELO };
-    var TENDIDAS = { e: EN_SUELO_PIERNA, z: 0, c: 0 }, ABIERTOS = { b: { a: [60, ALTO_MUN, -6], polo: [0, 0.3, 1] }, m: apoyada([0.94, 0, 0.34]) };
+    /* (nota 173) ABIERTOS: el codo dobla hacia la cabeza y descansa en el suelo (antes, hacia los pies y a la altura del hombro, a 11 cm
+       del suelo). Con la palma en el suelo, un codo doblado hacia los pies pide al antebrazo 157° de giro (pruebas/muneca.js: la
+       ficha 085 de la auditoría V13); hacia la cabeza, de −2° a 5°: el brazo sale derecho del hombro y el antebrazo baja hacia la
+       cadera. El polo, un pelo hacia arriba: quieto, el codo queda a 7 cm del suelo, y cuando el hombro de ese lado baja y se
+       arrima a su mano (las rotaciones), a no menos de 4: más bajo, el brazo se hundía en el suelo. Y la mano sigue al antebrazo (los
+       dedos, 52° hacia los pies; antes, 20°): con el codo cambiado y la mano como estaba, la muñeca quedaba ladeada 32° */
+    var TENDIDAS = { e: EN_SUELO_PIERNA, z: 0, c: 0 }, ABIERTOS = { b: { a: [60, ALTO_MUN, -6], polo: [0, 0.1, -1] }, m: apoyada([0.61, 0, 0.79]) };
     /* la pelvis, girada «g» grados hacia las costillas, con la columna doblada lo mismo: los hombros de «a» no se mueven del suelo */
     function enrollado(a, g, extra) {
       var Sa = resolver(a).i.hom, P = sobre(a, sobre({ giro: [0, -90 - g, 0], col: [g, 0, 0] }, extra || {}));

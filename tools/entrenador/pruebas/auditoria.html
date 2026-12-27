@@ -133,7 +133,9 @@ window.entero = function (vista) {
     if (a[0] > b[0]) return;
     var lados = [['izquierda', marco[0] - a[0]], ['derecha', b[0] - marco[2]], ['arriba', marco[1] - a[1]], ['abajo', b[1] - marco[3]]];
     dib.salidos++;
-    lados.forEach(function (l) { if (l[1] > dib.sale) { dib.sale = l[1]; dib.saleEn = 'por ' + l[0] + ', tramo ' + R.n + ' (' + R.tt.toFixed(2) + ' s)'; } });
+    /* (nota 173) en un plano medio (co.plano: 'medio', 60-director.js) las piernas quedan cortadas por abajo a propósito, como en el
+       primer plano: por abajo no cuenta; por arriba y por los lados, sí, igual que siempre */
+    lados.forEach(function (l) { if (l[0] === 'abajo' && d.co && d.co.plano === 'medio') return; if (l[1] > dib.sale) { dib.sale = l[1]; dib.saleEn = 'por ' + l[0] + ', tramo ' + R.n + ' (' + R.tt.toFixed(2) + ' s)'; } });
   };
   var dentro = function (q) { pt.x = q[0]; pt.y = q[1]; return gc.f.isPointInFill(pt) || gp.f.isPointInFill(pt); };
   var aSeg = function (p, a, b) { var vx = b[0] - a[0], vy = b[1] - a[1], l2 = vx * vx + vy * vy, u = l2 ? Math.max(0, Math.min(1, ((p[0] - a[0]) * vx + (p[1] - a[1]) * vy) / l2)) : 0; return [Math.hypot(p[0] - a[0] - vx * u, p[1] - a[1] - vy * u), a[2] + (b[2] - a[2]) * u]; };
