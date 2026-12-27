@@ -1952,16 +1952,16 @@
   {
    "tabla": "places",
    "clave": "teide-petfriendly.desc",
-   "es": "⚠️ Se puede pasear con perro solo por los senderos oficiales y siempre con correa: espacio natural protegido con fauna endémica sensible; las infracciones se sancionan. El Parque Nacional del Teide permite perros con correa en las zonas de acceso libre y carreteras del parque. No están permitidos en los senderos protegidos ni en el interior del teleférico. Imprescindible llevar agua para la mascota por la altitud y el calor.",
+   "es": "⚠️ No se puede entrar con perros ni con otras mascotas en el Parque Nacional del Teide. Lo dice su Plan Rector, publicado en el Boletín Oficial de Canarias el 3 de diciembre de 2025: solo pueden entrar los perros guía de personas con discapacidad y los que trabajan en rescate, vigilancia, gestión o control de animales del Parque. El teleférico tampoco admite animales, salvo perros guía y de terapia. Si tiene que cruzar el Parque en coche con su perro, pregunte antes a la oficina del Parque: 922 92 23 71, de lunes a viernes, de 9:00 a 14:00.",
    "forma": "texto",
-   "ro": "⚠️ Cu câinele vă puteți plimba doar pe traseele oficiale și numai în lesă: este o zonă naturală protejată, cu o faună endemică sensibilă; încălcările se sancționează. Parcul Național Teide acceptă câinii în lesă în zonele cu acces liber și pe drumurile parcului. Nu sunt permiși pe traseele protejate și nici în telecabină. Este esențial să aveți apă pentru animal, din cauza altitudinii și a căldurii."
+   "ro": "⚠️ În Parcul Național Teide nu se poate intra cu câini și nici cu alte animale de companie. Așa prevede planul său de gestionare, publicat în Buletinul Oficial al Canarelor la 3 decembrie 2025: pot intra doar câinii-ghid care însoțesc persoane cu dizabilități și cei care lucrează în Parc la salvare, supraveghere, administrare sau controlul animalelor. Nici telecabina nu acceptă animale, cu excepția câinilor-ghid și de terapie. Dacă trebuie să traversați Parcul cu mașina împreună cu câinele, întrebați mai întâi la biroul Parcului: 922 92 23 71, de luni până vineri, de la 9:00 la 14:00."
   },
   {
    "tabla": "places",
    "clave": "teide-petfriendly.cat",
-   "es": "Parque Nacional Pet Friendly · Teide",
+   "es": "Solo perros guía · Parque Nacional",
    "forma": "texto",
-   "ro": "Parc național Pet Friendly · Teide"
+   "ro": "Doar câini-ghid · Parcul Național"
   },
   {
    "tabla": "places",

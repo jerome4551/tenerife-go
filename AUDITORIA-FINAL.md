@@ -16026,6 +16026,20 @@ de 2026, apartado séptimo).
 **Que no vuelva a pasar.** `probar_estado.js` pide que la ficha que dice «Cerrada» al empezar, o que avisa con una fecha, lleve su estado: entonces sale en la incidencia
 semanal del robot en cuanto pasan catorce días sin comprobarla. Con la app de antes, ese control da once fichas en rojo.
 
+## Dos cosas del Parque Nacional que la app decía y no son verdad (nota 172, 27 de diciembre)
+
+**Los perros.** Una ficha de «Con mascotas» decía que en el Parque Nacional del Teide se puede pasear con perro si va con correa. El Plan Rector (Decreto 182/2025, BOC 240,
+3-12-2025, 6.2.1.k) lo prohíbe en todo el Parque: solo entran perros guía de personas con discapacidad y los de rescate, vigilancia, gestión y control de poblaciones. La ficha se
+llama ahora «Perros en el Teide», con «no se permiten» en cada idioma, y se queda en «Con mascotas», que es donde lo mira quien viaja con su perro. No es un sitio al que ir:
+`soloAviso`, que lleva la fuente, la saca del planificador, del dado y de las listas del Asistente, y en vez de «Cómo llegar» pone su frase; sin darle un estado, que es para lo
+que cambia. Lo dice también la ficha del Teide. Y el Asistente,
+que a «¿puedo llevar a mi perro al Teide?» contestaba con los senderos y la nieve, tiene su respuesta (tei-16), y debajo salen los sitios a los que sí se puede ir. También
+mezclaba: «playas para perros» daba todas las playas y «senderos con perro» empezaba por los Roques de García, que están en el Parque. Ahora, si se pide algo con perro, la lista
+sale solo de «Con mascotas»; y lo entiende en los once idiomas, no en tres.
+
+**La entrada de Cañada Blanca.** La ficha del centro de visitantes decía «Entrada gratuita». Tenerife ON pide entrada: 3 €, 2 € con bonificación, 1 € residentes en Canarias y
+gratis residentes en Tenerife y menores de 8 años; el último pase, a las 15:30. Fuera también la sala de cine y la cafetería, que esa página no da. El Portillo sigue siendo gratis.
+
 ## Notas 151 y 152: las guaguas de Navidad, Fiestas y ES-Alert (24 de diciembre)
 
 **De dónde sale.** Llegaron esa tarde en `notas-151-152-2026-12-24.zip`, con tres parches, hechos y medidos sobre
@@ -19004,10 +19018,10 @@ no la secundaria**.
 | Lugares completos (id, nombre, categoría, coordenada, color, emoji) | **1150** |
 | Ids de lugar que cumplen `[a-z0-9-]` | **1150** |
 | Con calidad de agua, y su año | **46** · 46 |
-| Con alias de búsqueda, que los 3 filtros leen | **109** |
+| Con alias de búsqueda, que los 3 filtros leen | **110** |
 | Con aviso `warn`, y su tipo existe en `WARN_I18N` | **119** · 0 huérfanos |
 | De esos, `warn:"mar"` | **50** |
-| URLs de lugar sin cifrar | **0** de 44 |
+| URLs de lugar sin cifrar | **0** de 45 |
 
 Cada cifra de esta tabla, y las dos del texto de abajo (los filtros del alias
 y las líneas con más de dos terminales), las coteja `auditar_datos.js`: si una

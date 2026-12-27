@@ -104,6 +104,12 @@
    "bloque": "B1 · Teide y Parque Nacional",
    "version": "1.0"
   },
+  "tei-16": {
+   "cat": "teide",
+   "volatil": false,
+   "bloque": "B1 · Teide y Parque Nacional",
+   "version": "1.0"
+  },
   "mov-01": {
    "cat": "movilidad",
    "volatil": true,

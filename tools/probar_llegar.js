@@ -14,7 +14,7 @@
  *   1. las reglas de COCHE_HASTA: sus lugares y su punto existen, y sus textos estan en los once idiomas;
  *   2. TODAS las fichas, una a una: la cerrada, sin ningun enlace a un mapa ni boton para llegar, con el aviso y su fuente; la
  *      que tiene regla, con el enlace hasta donde se deja el coche y su frase; y las demas, como siempre, a su punto. Las de
- *      las dos primeras, en los once idiomas. Y la ficha del movil, igual;
+ *      las dos primeras, en los once idiomas. Y la ficha del movil, igual. La que solo avisa (soloAviso, nota 172), como la cerrada;
  *   3. al reabrir: los botones vuelven solos, y a Punta de Teno el coche llega hasta Buenavista, con la guagua 369 si circula;
  *   4. los otros tres estilos: la misma ficha; «Mi día», que se salta lo cerrado en los tramos, el mapa, el GPX y lo que se
  *      comparte; A→B en coche y a pie, con la misma regla; y el pase de viaje. Lo que hoy esta cerrado se cierra aqui a mano:
@@ -160,7 +160,7 @@ async function losEstilos(q, m) {
 
   console.log('\n1. Las reglas: hasta dónde llega el coche');
   const D = await p.evaluate(ls => {
-    const cla = [...new Set(COCHE_HASTA.flatMap(r => [r.tx, r.txGuagua, r.sinLinea && r.sinLinea.tx]).filter(Boolean).concat(['llegarCerrado', 'llegarCorte', 'cocheHasta', 'busPrioridad', 'busPrioridadSig', 'busPrioridadGeneral', 'busReserva', 'busAltReserva', 'busSoloReserva', 'busUnaVuelta']))];
+    const cla = [...new Set(COCHE_HASTA.flatMap(r => [r.tx, r.txGuagua, r.sinLinea && r.sinLinea.tx]).filter(Boolean).concat(['llegarCerrado', 'llegarCorte', 'llegarConPerro', 'cocheHasta', 'busPrioridad', 'busPrioridadSig', 'busPrioridadGeneral', 'busReserva', 'busAltReserva', 'busSoloReserva', 'busUnaVuelta']))];
     return { reglas: COCHE_HASTA.map(r => { const x = reglaCoche(__L(r.lugares[0])); return { id: r.id, lugares: r.lugares, faltan: r.lugares.filter(i => !__L(i)), hasta: x && x.hasta, pedia: !!r.hasta, fuente: r.fuente || '', linea: r.sinLinea ? TITSA_LINES.some(l => l.id === r.sinLinea.linea) : true, regulado: !!r.regulado, aPie: !!r.aPie }; }),
       textos: cla.map(k => ({ k, faltan: ls.filter(l => !UI_TX[k] || typeof UI_TX[k][l] !== 'string' || !UI_TX[k][l].trim() || (l !== 'es' && UI_TX[k][l] === UI_TX[k].es)), huecos: ls.filter(l => UI_TX[k] && (String(UI_TX[k][l]).match(/\{\w+\}/g) || []).sort().join() !== (UI_TX[k].es.match(/\{\w+\}/g) || []).sort().join()) })),
       cerrados: places.filter(x => x.estado === 'cerrado').map(x => ({ id: x.id, fuente: x.fuente })), total: places.length };
@@ -180,8 +180,8 @@ async function losEstilos(q, m) {
   const fichas = async ids => p.evaluate(ids => {
     const xs = ids ? places.filter(x => ids.includes(x.id)) : places;
     return { L: currentLang, dir: t().directionsBtn, hasta: tx('cocheHasta'), fu: tx('routeCorteFuente'), xs: xs.map(x => {
-      const r = reglaCoche(x), c = x.estado === 'cerrado';
-      return { id: x.id, cerrado: c, lat: x.lat, lng: x.lng, propia: x.fuente || '', v: __ficha(x.id), dice: c ? tx(corteDeCarretera(x) ? 'llegarCorte' : 'llegarCerrado') : r ? '⚠️ ' + tx(r.tx) : '', r: r && { hasta: r.hasta, fuente: r.fuente } }; }) };
+      const r = reglaCoche(x), c = x.estado === 'cerrado' || !!x.soloAviso;
+      return { id: x.id, cerrado: c, lat: x.lat, lng: x.lng, propia: x.fuente || x.soloAviso || '', v: __ficha(x.id), dice: x.soloAviso ? tx('llegarConPerro') : c ? tx(corteDeCarretera(x) ? 'llegarCorte' : 'llegarCerrado') : r ? '⚠️ ' + tx(r.tx) : '', r: r && { hasta: r.hasta, fuente: r.fuente } }; }) };
   }, ids || null);
   const juzga = F => { const mal = [];
     for (const x of F.xs) {
@@ -204,7 +204,7 @@ async function losEstilos(q, m) {
     for (const id of ids) {
       openDetailSheet(id); await new Promise(r => setTimeout(r, 260)); const b = document.getElementById('detail-sheet-howto'), d = document.getElementById('detail-llegar'), n = d.querySelector('.popup-llegar'), c = n && n.getBoundingClientRect();
       const x = __L(id), r = reglaCoche(x);
-      o.push({ id, cerrado: x.estado === 'cerrado', regla: !!r, boton: !!b.offsetParent, clase: n ? n.className : '', ancho: c ? Math.round(c.width) : 0, izq: c ? Math.round(c.left) : 0, texto: n ? n.textContent : '', mapas: document.querySelectorAll('#detail-sheet a[href*="maps"]').length }); closeDetailSheet(); await new Promise(r => setTimeout(r, 120));
+      o.push({ id, cerrado: x.estado === 'cerrado' || !!x.soloAviso, regla: !!r, boton: !!b.offsetParent, clase: n ? n.className : '', ancho: c ? Math.round(c.width) : 0, izq: c ? Math.round(c.left) : 0, texto: n ? n.textContent : '', mapas: document.querySelectorAll('#detail-sheet a[href*="maps"]').length }); closeDetailSheet(); await new Promise(r => setTimeout(r, 120));
     }
     return o; }, [...especiales, 'siam-park', 'montana-blanca']);
   const malH = hoja.filter(x => x.cerrado ? x.boton || x.clase !== 'popup-llegar no' : x.regla ? !x.boton || x.clase !== 'popup-llegar ojo' : !x.boton || x.clase);

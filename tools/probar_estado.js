@@ -22,6 +22,9 @@
  *     fuente y fecha: sale en la incidencia semanal del robot en cuanto pasan
  *     catorce dias sin comprobarlo;
  *   · y las fichas del Teide cuentan la regla de siempre, sin fecha.
+ * Y soloAviso, la ficha que no es un sitio sino algo que hay que saber
+ * («Perros en el Teide»: el Plan Rector del Parque Nacional no los deja entrar,
+ * y la app decia que con correa si): lleva su «⚠️» y tampoco se propone.
  *
  * QUE MIRA, con su propia regla y no con la de la app:
  *   · los datos: cada estado es «abierto», «cerrado», «solo_reserva» o
@@ -88,11 +91,12 @@ const caso = (nombre, ok, detalle) => {
 };
 
 const EN_LA_PAGINA = async () => {
-  const NO = p => !!p && !!p.estado && p.estado !== 'abierto';
+  const NO = p => !!p && (!!p.soloAviso || (!!p.estado && p.estado !== 'abierto'));
   const out = {};
   out.datos = places.filter(p => 'estado' in p || 'fuente' in p || 'verificado' in p)
     .map(p => ({ id: p.id, estado: p.estado, fuente: p.fuente, verificado: p.verificado }));
   out.noSugeribles = places.filter(NO).map(p => p.id);
+  out.soloAviso = places.filter(p => 'soloAviso' in p).map(p => [p.id, p.soloAviso, p.estado || null]);
   const azar = Math.random;
   const conSemilla = (s, fn) => {
     let a = s;
@@ -147,6 +151,10 @@ const EN_LA_PAGINA = async () => {
     'el Asistente, «playas nudistas»': () => asistente('playas nudistas').ids,
     'el Asistente, «playas»': () => asistente('playas').ids,
     'el Asistente, «bodegas»': () => asistente('bodegas').ids,
+    'Organice su día (Con mascotas, toda la isla)': () => planificador(['petfriendly'], 'fullday', 'igual', 'coche', 20),
+    'el Asistente, «sitios para perros»': () => asistente('sitios para perros').ids,
+    'el Asistente, «senderos con perro»': () => asistente('senderos con perro').ids,
+    'el Asistente, «playas para perros»': () => asistente('playas para perros').ids,
     'el Asistente, «qué hacer en el norte»': () => asistente('que hacer en el norte').ids,
   };
 
@@ -157,6 +165,8 @@ const EN_LA_PAGINA = async () => {
     out.deVerdad[k] = { n: ids.length, malos: ids.filter(id => NO(places.find(p => p.id === id))) };
   }
 
+  /* y lo que se pide con perro, solo de «Con mascotas» (nota 172: «senderos con perro» empezaba por los Roques de García) */
+  out.conPerro = Object.fromEntries(['senderos con perro', 'playas para perros', '¿puedo llevar a mi perro al Teide?'].map(q => [q, asistente(q).ids.map(id => places.find(p => p.id === id)).map(p => [p.id, p.category === 'petfriendly' && !p.soloAviso])]));
   /* 2. con un estado de prueba en lugares que si salen: desaparecen; con «abierto», vuelven */
   out.prueba = {};
   for (const [k, fn] of Object.entries(partes)) {
@@ -179,6 +189,7 @@ const EN_LA_PAGINA = async () => {
   out.porNombre = {
     'playa-los-patos': asistente('Playa de Los Patos'),
     'bodega-frontos-granadilla': asistente('Bodega Frontos'),
+    'teide-petfriendly': asistente('Perros en el Teide'),
   };
   return out;
 };
@@ -350,6 +361,7 @@ const A_MANO = async ({ idiomas, primera, preguntas, puesta, nombrados, noNombra
     d.datos.length > 0 && malDato.length === 0, JSON.stringify(malDato));
   const jerome = Object.entries(DE_JEROME).map(([id, e]) => { const x = d.datos.find(y => y.id === id); return [id, e, x && x.estado]; });
   caso(`los de Jerome: ${jerome.map(([id, e]) => id + ', ' + e).join('; ')}`, jerome.every(([, e, v]) => e === v), JSON.stringify(jerome));
+  caso(`las que solo avisan (soloAviso): ${d.soloAviso.map(x => x[0]).join(', ')}; con su fuente (https) y sin estado, que es para lo que cambia`, d.soloAviso.length > 0 && d.soloAviso.every(x => /^https:\/\/\S+$/.test(x[1]) && !x[2]), JSON.stringify(d.soloAviso));
   const enIdioma = (L, id) => L === 'es' ? ((html.split('id:"' + id + '"')[1] || '').match(/desc:\{ es:"([^"]*)"/) || [])[1]
     : (JSON.parse(fs.readFileSync(path.join(RAIZ, 'idiomas', L + '.json'), 'utf8'))[id] || {}).desc;
   const restringe = id => (d.datos.find(y => y.id === id) || {}).estado === 'restringido';
@@ -383,6 +395,8 @@ const A_MANO = async ({ idiomas, primera, preguntas, puesta, nombrados, noNombra
 
   console.log('\n=== con los de verdad, ninguno ===');
   for (const [k, v] of Object.entries(d.deVerdad)) caso(`${k}: ${v.n} lugares, ninguno de los que no se sugieren`, v.n > 0 && v.malos.length === 0, v.malos.join(', '));
+
+  for (const [q, v] of Object.entries(d.conPerro)) caso(`el Asistente, «${q}»: ${v.length} lugares, todos de «Con mascotas»`, v.length > 0 && v.every(x => x[1]), JSON.stringify(v.filter(x => !x[1]).slice(0, 8)));
 
   console.log('\n=== con un estado de prueba en lugares que si salen ===');
   for (const [k, v] of Object.entries(d.prueba)) {

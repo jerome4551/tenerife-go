@@ -6,9 +6,9 @@
   {
    "tabla": "places",
    "clave": "teide.desc",
-   "es": "El techo de España con 3.715 m. Patrimonio de la Humanidad. El teleférico le lleva casi a la cima.",
+   "es": "El techo de España con 3.715 m. Patrimonio de la Humanidad. El teleférico le lleva casi a la cima. En el Parque Nacional no se admiten perros, salvo perros guía.",
    "forma": "texto",
-   "ro": "Cel mai înalt vârf al Spaniei: 3.715 m. Inclus în Patrimoniul Mondial UNESCO. Telecabina vă duce aproape până în vârf."
+   "ro": "Cel mai înalt vârf al Spaniei: 3.715 m. Inclus în Patrimoniul Mondial UNESCO. Telecabina vă duce aproape până în vârf. Câinii nu sunt admiși în Parcul Național, cu excepția câinilor-ghid."
   },
   {
    "tabla": "places",

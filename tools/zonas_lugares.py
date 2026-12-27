@@ -85,7 +85,7 @@ ZONA = dict([(m, 'norte') for m in NORTE] + [(m, 'sur') for m in SUR])
 LAS_DOS = {
     'teide': 'La Orotava',               # Volcán El Teide
     'pico-teide-cumbre': 'La Orotava',   # Pico del Teide — Cumbre (3.715 m)
-    'teide-petfriendly': 'La Orotava',   # Parque Nacional Teide 🐾
+    'teide-petfriendly': 'La Orotava',   # Perros en el Teide
     'teide-teleforico': 'La Orotava',    # Teleférico del Teide
     'roques-garcia': 'La Orotava',       # Roques de García · Roque Cinchado
     # El Mirador de Cherfe cae en Buenavista del Norte a 12 m de la raya con

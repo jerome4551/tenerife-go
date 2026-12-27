@@ -388,6 +388,14 @@
    "fecha": "2026-12-26",
    "fuente": "Mapa de miradores del Parque Nacional del Teide (Gobierno de Canarias; capa «MIRADORES EN EL PARQUE NACIONAL DEL TEIDE 2025»: «Mirador Base del Teide», 28.254743, -16.62575). Antes estaba a 322 m, más cerca de Majúa 1, y decía «Vistas de 360° al cráter, las Cañadas y toda la isla», que desde la base no se ven. Lo que se ve y el acceso, por la carretera del teleférico, que parte del p.k. 42.8 de la TF-21: su página de miradores, «Base del Teide». La altitud, 2.356 m, es la de la estación base del Teleférico; el relieve de la app (MDT05 del IGN) da ahí 2.351 m. Leídas el 26-12-2026"
   },
+  "teide-petfriendly": {
+   "fecha": "2026-12-27",
+   "fuente": "Plan Rector de Uso y Gestión del Parque Nacional del Teide (Decreto 182/2025, BOC 240, 3-12-2025; https://www.idecanarias.es/resources/PLA_ENP_URB/TF/AD/T-00_Teide/PRUG-PN25/TNP/prug-pnc-tei-doe-nu.pdf), 6.2.1.k, entre lo prohibido: «La introducción de animales no nativos en el parque nacional», salvo los perros de rescate, vigilancia y gestión, los de control poblacional, los perros guía para personas con discapacidad y las abejas. Lo mismo dicen las fichas de Tenerife ON de los senderos con reserva (PNT 09 y PNT 28: prohibidos «los animales de compañía, salvo perros guía») y el Teleférico (volcanoteide.com: «No se admiten animales, salvo perros guía y de terapia»). El teléfono y el horario de la oficina: la web del Parque. Antes la ficha decía que se podía ir con correa. Leídos el 27-12-2026"
+  },
+  "turismo-cv-canada-blanca": {
+   "fecha": "2026-12-27",
+   "fuente": "Tenerife ON, https://www.tenerifeon.es/equipamientos/centro-de-visitantes/centro-de-visitantes-canada-blanca: la entrada, sus precios, dónde se compra, el último pase a las 15:30, el horario, los días de cierre y los servicios (información, exposición permanente, librería y baños; el restaurante es el del Parador). El teléfono, 922 373 391: «Centros y horarios» del Parque. El balcón de la segunda planta y lo que se ve: su página de miradores, «Cañada Blanca». Antes la ficha decía «Entrada gratuita», sala de cine y cafetería. Leídos el 27-12-2026"
+  },
   "mirador-pico-ingles": {
    "fecha": "2026-10-11",
    "fuente": "Turismo de Tenerife, Mirador Pico del Inglés: UTM huso 28 X 376352 Y 3156846. Pasado a WGS84 con pyproj (EPSG:32628 y EPSG:4083 dan lo mismo): 28.5325194, -16.2637869. Aportada por Jerome el 11 de octubre de 2026. Sustituye al pico «Pico del Inglés» de OSM, que esta a 116 m."

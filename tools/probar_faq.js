@@ -173,6 +173,22 @@ const CASOS = [
   ['ro', 'violență domestică',            '016'],
   ['ro', 'avertizări AEMET',              'punct galben, portocaliu sau roșu'],
   ['ro', 'cod galben',                    'Faceți baie azi aici'],
+  /* Los perros y el Teide (tei-16; nota 172, 27-12-2026): contestaba con los senderos y la nieve. Una por idioma, como se dice. */
+  ['es', '¿puedo llevar a mi perro al Teide?',     'no se puede entrar con perros'],
+  ['es', '¿se admiten perros en el Parque Nacional del Teide?', 'no se puede entrar con perros'],
+  ['es', 'Teide con perro',               'no se puede entrar con perros'],
+  ['es', 'parque nacional teide',         '3.715'],
+  ['es', '¿puedo subir con mi perro en el teleférico?', 'El teleférico tampoco admite animales'],
+  ['en', 'can I take my dog to Teide?',   'not even on a lead'],
+  ['de', 'Darf mein Hund in den Teide-Nationalpark?', 'auch nicht an der Leine'],
+  ['fr', 'chien au Teide',                'même en laisse'],
+  ['it', 'cane al Teide',                 'nemmeno al guinzaglio'],
+  ['nl', 'mag mijn hond mee naar de Teide', 'ook niet aangelijnd'],
+  ['pl', 'pies na Teide',                 'nawet na smyczy'],
+  ['zh', '可以带狗去泰德吗',               '牵绳也不行'],
+  ['zht','可以帶狗去泰德嗎',               '牽繩也不行'],
+  ['bg', 'куче на Тейде',                 'дори на повод'],
+  ['ro', 'pot merge la Teide cu câinele', 'nici măcar în lesă'],
 ];
 
 let malos = 0;
@@ -228,6 +244,26 @@ let malos = 0;
     console.log((ok ? '  ok  ' : ' FALLA') + ' [' + lang + '] ' + preg
       + '   → ' + (c.keys.length ? c.keys.join(',') + '  «' + c.label + '»' : 'NINGUNA CATEGORIA'));
   }
+  /* Con perro, solo donde dejan (nota 172): pedir otra cosa «con perro» es pedir «Con mascotas» (y con, esa otra cosa); el medico, el del
+     perro. Y en los ocho idiomas que no sabian decirlo. */
+  console.log('');
+  const PERRO = [
+    ['es', 'playas para perros', 'petfriendly', 'playa'], ['es', 'senderos con perro', 'petfriendly', 'senderismo'], ['es', 'restaurantes con perro', 'petfriendly', 'gastronomia'],
+    ['es', 'playas y senderos con perro', 'petfriendly', 'playa'], ['es', 'perros', 'petfriendly', null], ['es', '¿puedo subir con mi perro en el teleférico?', 'petfriendly', null, 'tei-16'], ['en', 'are dogs allowed on the cable car', 'petfriendly', null, 'tei-16'], ['de', 'Hunde in der Seilbahn', 'petfriendly', null, 'tei-16'],
+    ['es', 'senderos del Teide con perro', 'petfriendly', 'senderismo', 'tei-16'], ['it', 'cane in funivia', 'petfriendly', null, 'tei-16'], ['es', 'veterinario para mi perro', 'veterinario', null],
+    ['es', 'urgencias para mi perro', 'veterinario', null], ['es', 'playas', 'playa', null], ['en', 'dog beach', 'petfriendly', 'playa'], ['en', 'hiking with my dog', 'petfriendly', 'senderismo'],
+    ['de', 'Strände für Hunde', 'petfriendly', 'playa'], ['de', 'Wandern mit Hund', 'petfriendly', 'senderismo'], ['de', 'Hundestrand', 'petfriendly', null], ['fr', 'plage pour chiens', 'petfriendly', 'playa'],
+    ['it', 'spiaggia per cani', 'petfriendly', 'playa'], ['nl', 'stranden voor honden', 'petfriendly', 'playa'], ['pl', 'plaże dla psów', 'petfriendly', 'playa'], ['zh', '可以带狗的海滩', 'petfriendly', 'playa'],
+    ['zht', '可以帶狗的海灘', 'petfriendly', 'playa'], ['bg', 'плаж за кучета', 'petfriendly', 'playa'], ['ro', 'plaje pentru câini', 'petfriendly', 'playa'],
+  ];
+  for (const [lang, preg, esperada, con, kb] of PERRO) {
+    await ctx.TG_FAQ.cambiarA(lang);
+    ctx.currentLang = lang;
+    const c = categorias(preg), r = kb ? ctx.chatResolve(preg, null) : null, ok = c.keys.join() === esperada && (c.con || null) === con && (!kb || (r.kb && r.kb.id) === kb);
+    if (!ok) malos++;
+    console.log((ok ? '  ok  ' : ' FALLA') + ' [' + lang + '] ' + preg + '   → ' + c.keys.join(',') + (c.con ? ' (' + c.con + ')' : '') + (kb ? ' · ' + (r.kb && r.kb.id) : ''));
+  }
+  mirados += PERRO.length;
   /* Las zonas en el idioma de cada uno. La bienvenida de cada idioma invita a
      pedir «plages dans le nord»; hasta el 12 de octubre de 2026 el norte solo
      se entendia en castellano e ingles y el resto recibia la isla entera.
