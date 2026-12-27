@@ -4214,7 +4214,7 @@
     var prio = prioActual(), P = planHoy(R, prio); planUltimo = P;
     /* (nota 34) con el sitio y el nivel elegidos, la sesión de la rutina (sus datos se piden la primera vez) */
     if (!RUT && !rutCarga && !rutError && st.sitio && nivelRut()) cargarRutinas().then(function () { renderPlan(); }, function () {});
-    var SH = sesionDatos(R);
+    var SH = sesionDatos();
     var hay = P.grupos.length > 0;
     $('tgc-plan-btn').setAttribute('aria-expanded', planAbierto ? 'true' : 'false');
     $('tgc-plan-resumen').textContent = SH ? (SH.descanso ? tx('cuerpoPlanResDescanso') : tx('cuerpoPlanPara', { lista: SH.nombre }))
@@ -4324,7 +4324,8 @@
        perfil, la menor edad posible, adulto()).
      - La sesión de hoy: la siguiente a la última hecha (el día más reciente con algún ejercicio suyo anotado, el
        principal o una alternativa), en el orden de las letras; si ese día es hoy, la misma. Un ejercicio cuyo grupo se
-       trabajó hoy o ayer lleva «Hoy no» (las 48 horas del ACSM, 2011); si no queda ninguno, «Hoy, descanso».
+       trabajó hoy o ayer lleva «Hoy no» (las 48 horas del ACSM, 2011), y lo de ayer también con la sesión empezada; si no
+       queda ninguno, «Hoy, descanso».
      - En casa, el ejercicio de la sesión o, si no se puede con lo marcado, su primera alternativa que sí; y si no se
        puede ninguno, no sale (nota 42).
      - Fuera, si la sesión pide banda elástica, un botón lleva a la de calistenia del mismo nivel (la nota 34). */
@@ -4396,21 +4397,24 @@
   function sesionesDe(sitio, nivel) {
     return RUT ? RUT.s.filter(function (q) { return q.si === sitio && q.n === nivel; }).sort(function (a, b) { return a.l < b.l ? -1 : (a.l > b.l ? 1 : 0); }) : [];
   }
-  function idsSes(q) { var r = []; q.e.forEach(function (z) { [z[0]].concat(z[2]).forEach(function (id) { if (r.indexOf(id) < 0) r.push(id); }); }); return r; }
+  /* La sesión de un día es la que más ejercicios suyos tiene anotados ese día. (27-12-2026) Si empatan, la que tocaba, que es la que la
+     pantalla enseñaba: un ejercicio puede estar en dos sesiones, y en 12 de las 68, al anotar el primero, la tarjeta saltaba a otra a mitad
+     del entrenamiento (con la B empezada, a la A). Por eso se recorren los días en orden, y no solo el último: qué tocaba un día depende del
+     anterior. Si la que tocaba no está en el empate, la que lo tiene de titular y no de alternativa; y si no, la primera que venía después */
   function sesionHoy() {
-    var nivel = nivelRut(), ss = st.sitio && nivel ? sesionesDe(st.sitio, nivel) : [];
-    if (!ss.length) return null;
-    var h = hoy(), ids = ss.map(idsSes), ultimo = '';
-    st.series.forEach(function (z) { if (z.e && z.d <= h && z.d > ultimo && ids.some(function (l) { return l.indexOf(z.e) >= 0; })) ultimo = z.d; });
-    var i = 0, deHoy = false;
-    if (ultimo) {
-      var hechos = Object.create(null); st.series.forEach(function (z) { if (z.e && z.d === ultimo) hechos[z.e] = 1; });
-      var cuenta = ids.map(function (l) { return l.filter(function (id) { return hechos[id]; }).length; });
-      var k = cuenta.indexOf(Math.max.apply(null, cuenta));
-      deHoy = ultimo === h;
-      i = deHoy ? k : (k + 1) % ss.length;
-    }
-    return { s: ss[i], deHoy: deHoy };
+    var nivel = nivelRut(), ss = st.sitio && nivel ? sesionesDe(st.sitio, nivel) : [], N = ss.length;
+    if (!N) return null;
+    var h = hoy(), en = Object.create(null), dias = Object.create(null), toca = 0, fue = 0, ultimo = '';
+    ss.forEach(function (q, i) { q.e.forEach(function (z) { [z[0]].concat(z[2]).forEach(function (id, j) { var m = en[id] || (en[id] = []); if (!j) m[i] = 2; else if (!m[i]) m[i] = 1; }); }); });
+    st.series.forEach(function (z) { if (z.e && z.d <= h && en[z.e]) (dias[z.d] || (dias[z.d] = Object.create(null)))[z.e] = 1; });
+    Object.keys(dias).sort().forEach(function (d) {
+      var n = ss.map(function () { return 0; }), titular = n.slice();
+      Object.keys(dias[d]).forEach(function (id) { en[id].forEach(function (c, i) { n[i]++; if (c === 2) titular[i]++; }); });
+      fue = toca;
+      for (var v = 1; v < N; v++) { var i = (toca + v) % N; if (n[i] > n[fue] || (n[i] === n[fue] && fue !== toca && titular[i] > titular[fue])) fue = i; }
+      toca = (fue + 1) % N; ultimo = d;
+    });
+    return { s: ss[ultimo === h ? fue : toca], deHoy: ultimo === h };
   }
   /* al menos un día de descanso total a la semana (el consenso ECSS/ACSM, 2013, que la app ya cita en «¿Cuántos días de
      descanso necesito?»): con fuerza anotada cada uno de los 6 días anteriores y nada hoy, hoy no hay sesión */
@@ -4421,18 +4425,23 @@
     for (var k = 1; k <= 6; k++) if (!dias[sumar(h, -k)]) return false;
     return true;
   }
-  function sesionDatos(R) {
+  function sesionDatos() {
     var S = RUT ? sesionHoy() : null;
     if (!S) return null;
     if (!S.deHoy && seisSeguidos()) return { s: S.s, deHoy: false, ejs: [], descanso: true, semana: true, nombre: tx('cuerpoRutSesion', { letra: S.s.l, nivel: nombreNivel(S.s.n) }) };
-    var ayer = sumar(hoy(), -1);
+    /* (27-12-2026) los «Hoy no» no cambian a mitad de la sesión: al anotar la primera serie se borraban todos. Descansa lo que se trabajó ayer y
+       lo de hoy de ANTES de empezarla; lo que se hace ya con ella no cansa al resto, y lo hecho hoy (o su alternativa) no lleva «Hoy no» */
+    var h = hoy(), ayer = sumar(h, -1), suyo = Object.create(null), cansado = Object.create(null), hecho = Object.create(null), empezo = Infinity;
+    S.s.e.forEach(function (z) { [z[0]].concat(z[2]).forEach(function (id) { suyo[id] = 1; }); });
+    st.series.forEach(function (z) { if (z.d === h && suyo[z.e]) empezo = Math.min(empezo, z.t); });
+    st.series.forEach(function (z) { if (z.est) return; if (z.d === ayer || (z.d === h && z.t < empezo)) cansado[z.g] = 1; if (z.d === h && z.e) hecho[z.e] = 1; });
     /* (nota 42) en casa, el de la sesión o su primera alternativa que se pueda con lo marcado; si no se puede ninguno,
        no sale (Jérôme, 13-11-2026: «si uno no tiene botella como hace ejercicio con botella»), como en los
        estiramientos. Si no quedara ninguno de la sesión (con las rutinas de hoy no pasa), la sesión tal cual */
     var uno = function (z, usa) {
       var id = usa[0];
       return { id: id, alts: usa.slice(1), p: RUT.p[z[1]],
-               descansa: !S.deHoy && RUT.x[id][0].some(function (g) { return !!R.ultima[g] && R.ultima[g] >= ayer; }) };
+               descansa: !usa.some(function (a) { return hecho[a]; }) && RUT.x[id][0].some(function (g) { return cansado[g]; }) };
     };
     var ejs = S.s.e.map(function (z) {
       var todos = [z[0]].concat(z[2]);

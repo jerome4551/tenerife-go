@@ -16884,6 +16884,20 @@ apretó por las otras dos, y ve las 24. Sin la respuesta nueva del asistente, la
 **Lo que no se ha probado.** Un iPhone y un Samsung de verdad. Los textos nuevos, en once idiomas, no los ha mirado un hablante
 nativo.
 
+## «Su cuerpo»: la sesión de hoy no cambia a mitad del entrenamiento (27 de diciembre)
+
+**El fallo.** Estaba publicado, y se vio al preparar la sesión guiada. En «¿Qué entreno hoy?», la sesión de un día es la que más
+ejercicios suyos tiene anotados, y si empataban ganaba la primera letra. El primer ejercicio de 12 de las 68 sesiones está también en
+otra: con la B empezada, la tarjeta saltaba a la A, y al día siguiente volvía a tocar la que ya se había hecho. Además, al anotar la
+primera serie se borraban todos los «Hoy no», también los de lo trabajado ayer (las 48 horas del ACSM).
+
+**El arreglo** (`sesionDatos()`, en `modulos/cuerpo.js`). Si empatan, es la que tocaba, que es la que la pantalla enseñaba: se recorren
+los días en orden, porque lo que tocaba un día depende del anterior. Y los «Hoy no» se van solo de lo que ya se ha hecho en la sesión;
+los de ayer, y los de lo que se hizo hoy antes de empezarla, se quedan.
+
+**Comprobado.** Primero, el fallo: 12 de 68 cambiaban. Ahora, ninguna, en sus 456 pasos y en 1.636 comienzos. La sección 52 de
+`probar_cuerpo.js`, 12 controles, ve las 13 averías que se le pusieron a propósito.
+
 ## Jérôme, el entrenador: el bloque 24 y seis arreglos de animación (notas 156 y 160, 25 y 26 de diciembre)
 
 **La nota 156: 27 vídeos más.** Los ejercicios «con botellas o garrafas» de piernas, glúteos y abdomen. De 799 a 826

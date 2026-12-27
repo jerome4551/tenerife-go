@@ -102,6 +102,7 @@
  *   - y, desde el 27 de diciembre de 2026, corregir lo ya anotado: el lápiz de cada línea de «Lo último anotado», «Corregir» en la ficha, las
  *     dos filas de un ejercicio de dos grupos a la vez y solo lo que se cambia, «Deshacer», «Ver anteriores», a 320 px en los once idiomas, y
  *     la respuesta del asistente que lo explica (51).
+ *   - y, del mismo día, la sesión de hoy, que no cambia a otra al anotar su primer ejercicio ni pierde los «Hoy no» de lo de ayer (52).
  * Sin red de fuera, sin service worker, a 390 x 844.
  */
 const { chromium } = require(process.env.TGO_PLAYWRIGHT || '/opt/node22/lib/node_modules/playwright');
@@ -5793,6 +5794,60 @@ async function ejemplo(pg, mas) {
       if (!nu || nu.r.p.length !== 5 || !nu.r.t.includes(F51.cuerpoGuardarCambios[l]) || !nu.r.p[1].includes(F51.cuerpoCorregir[l])) malA.push(l + ' sin la respuesta o sin sus botones');
       PREG51[l].forEach((q, i) => { const m = bu.buscar(q, { edad: 30 }).mejor, quiere = i < 3 ? 'corregir-anotacion' : i === 3 ? 'como-anotar' : 'borrar-datos'; if (!m || m.id !== quiere) malA.push(l + ' «' + q + '»: ' + (m && m.id)); }); }
     prueba('51: el asistente explica cómo se corrige una anotación, con el nombre de sus botones, y lo encuentra quien lo pregunta, en los once idiomas (55 preguntas, dos de cada cinco de anotar y de borrar)', !malA.length, malA.slice(0, 5).join(' · '));
+  }
+
+  // 52. (27-12-2026) LA SESIÓN DE HOY NO CAMBIA A MITAD DEL ENTRENAMIENTO. El primer ejercicio de 12 de las 68 sesiones está también en otra: al
+  //     anotarlo, la tarjeta saltaba a esa otra (con la B empezada, a la A), y al día siguiente volvía a tocar la que ya se había hecho. Y con la
+  //     primera serie anotada se borraban todos los «Hoy no» de lo que se trabajó ayer
+  {
+    const fs = require('fs'), path = require('path'), vm = require('vm'), RU = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'datos', 'cuerpo', 'rutinas.json'), 'utf8')), S52 = fs.readFileSync(path.join(__dirname, '..', 'modulos', 'cuerpo.js'), 'utf8');
+    const dia52 = n => { const d = new Date(); d.setHours(12, 0, 0, 0); d.setDate(d.getDate() + n); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
+    const filas52 = (n, id, k) => RU.x[id][0].map((g, q) => ({ d: dia52(n), g, n: 3, t: Date.now() - 9e8 + n * 864e5 + (k || 0) * 1000 + q, e: id })), grupos52 = {};
+    RU.s.forEach(s => (grupos52[s.si + ' ' + s.n] = grupos52[s.si + ' ' + s.n] || []).push(s)); Object.values(grupos52).forEach(g => g.sort((a, b) => a.l < b.l ? -1 : 1));
+    /* sin navegador: la función que elige la sesión, la del propio módulo, con las 68 en todos sus pasos */
+    const x52 = { st: { series: [], sitio: '', nivel: 0 }, RUT: { s: RU.s }, hoy: () => dia52(0), nivelRut: () => x52.st.nivel }; vm.createContext(x52);
+    vm.runInContext(S52.slice(S52.indexOf('  function sesionesDe('), S52.indexOf('  /* al menos un día de descanso total')), x52);
+    const elige = (q, series) => { x52.st = { sitio: q.si, nivel: q.n, series }; const r = x52.sesionHoy(); return r.s.id + (r.deHoy ? ' (hoy)' : ''); }, mal52 = [[], [], [], []]; let pasos52 = 0, unos52 = 0;
+    for (const ss of Object.values(grupos52)) ss.forEach((q, i) => { const N = ss.length, ant = ss[(i + N - 1) % N], sig = ss[(i + 1) % N], antes = ant.e.flatMap((z, k) => filas52(-3, z[0], k)), va = [];
+      if (elige(q, antes) !== q.id) mal52[0].push(q.id + ': ' + elige(q, antes));
+      q.e.forEach((z, k) => { va.push(...filas52(0, z[0], k)); pasos52++; const r = elige(q, antes.concat(va)); if (r !== q.id + ' (hoy)') mal52[1].push(q.id + ' tras ' + (k + 1) + ': ' + r); });
+      const uno = elige(q, antes.concat(filas52(-1, q.e[0][0]))); if (uno !== sig.id) mal52[2].push(q.id + ', al día siguiente: ' + uno);
+      /* empezando por cualquiera de los suyos, titular o alternativa */
+      q.e.forEach(z => [z[0]].concat(z[2]).forEach(a => { unos52++; const r = elige(q, antes.concat(filas52(0, a))); if (r !== q.id + ' (hoy)') mal52[3].push(q.id + ' con ' + a + ': ' + r); })); });
+    prueba('52: en las 68 sesiones, con la anterior hecha hace tres días toca la siguiente, y sigue siendo ella tras anotar cada ejercicio, del primero al último (' + pasos52 + ' pasos)', RU.s.length === 68 && !mal52[0].length && !mal52[1].length, mal52[0].concat(mal52[1]).slice(0, 14).join(' · '));
+    prueba('52: …también si empieza por cualquier otro de los suyos, o por una alternativa (' + unos52 + ' comienzos)', unos52 > 1000 && !mal52[3].length, mal52[3].slice(0, 14).join(' · '));
+    prueba('52: …y si solo se hizo su primer ejercicio, al día siguiente toca la que viene después, no la misma otra vez', !mal52[2].length, mal52[2].slice(0, 14).join(' · '));
+    const [A52, B52] = grupos52['gimnasio 1'], soloA = A52.e.map(z => z[0]).filter(id => !B52.e.some(z => z[0] === id || z[2].includes(id)));
+    prueba('52: si se anotan más ejercicios de otra que de la que tocaba, la sesión de hoy es esa otra', soloA.length >= 2 && elige(B52, A52.e.flatMap((z, k) => filas52(-3, z[0], k)).concat(filas52(0, soloA[0], 0), filas52(0, soloA[1], 1))) === A52.id + ' (hoy)', soloA.join());
+
+    /* en la pantalla: la tarjeta, antes y después de anotar en la ficha de verdad */
+    const c52 = await contexto(b), p52 = await c52.newPage(), e52 = []; vigilar(p52, e52); await abrirApp(p52); await p52.evaluate(() => abrirCuerpo({ modo: 'musculos' })); await p52.waitForFunction(() => window.TG_CUERPO && TG_CUERPO.abierto());
+    const pon52 = async (q, series) => { await p52.evaluate(s => { localStorage.setItem('tenerife.cuerpo', JSON.stringify(s)); TG_CUERPO.abrir(); if (document.getElementById('tgc-plan-btn').getAttribute('aria-expanded') !== 'true') document.getElementById('tgc-plan-btn').click(); }, { v: 1, estRev: 1, matRev: 1, sitio: q.si, nivel: q.n, series });
+      await p52.waitForFunction(() => document.querySelectorAll('#tgc-ses-lista > li').length > 0 || !document.getElementById('tgc-plan-tit').hidden, null, { timeout: 15000 }); await p52.waitForTimeout(150); };
+    const L52 = () => p52.evaluate(() => ({ ses: document.getElementById('tgc-ses').hidden ? 'sin sesión' : document.getElementById('tgc-ses-nom').textContent, res: document.getElementById('tgc-plan-resumen').textContent, no: [...document.querySelectorAll('#tgc-ses-lista > li')].filter(li => li.querySelector('.tgc-ses-no')).map(li => li.querySelector('.tgc-ses-ej-btn').dataset.id), ids: [...document.querySelectorAll('#tgc-ses-lista .tgc-ses-ej-btn')].map(x => x.dataset.id) }));
+    const hechaA = n => A52.e.flatMap((z, k) => filas52(n, z[0], k));
+    await pon52(B52, hechaA(-3)); const v1 = await L52();
+    await p52.evaluate(id => document.querySelector('#tgc-ses-lista [data-id="' + id + '"]').click(), B52.e[0][0]); await p52.waitForTimeout(300); await p52.evaluate(() => document.getElementById('tgc-ej-guardar').click()); await p52.waitForTimeout(200); await p52.evaluate(() => document.getElementById('tgc-ej-cerrar').click()); await p52.waitForTimeout(300); const v2 = await L52();
+    prueba('52: en la tarjeta: toca la B, se anota su primer ejercicio en su ficha (' + B52.e[0][0] + ', que también está en la A) y la tarjeta sigue en la B', v1.ses === 'Sesión B · Inicial' && v2.ses === v1.ses && v2.res === v1.res && JSON.stringify(v2.ids) === JSON.stringify(v1.ids), JSON.stringify([v1.ses, v2.ses, v2.res]));
+    /* lo de ayer descansa hoy, antes y después de empezar */
+    const AYER = 'prensa-piernas', gA = RU.x[AYER][0], cansa = B52.e.map(z => z[0]).filter(id => RU.x[id][0].some(g => gA.includes(g))), libre = B52.e.map(z => z[0]).find(id => !cansa.includes(id));
+    await pon52(B52, filas52(-1, AYER)); const w1 = await L52(); await pon52(B52, filas52(-1, AYER).concat(filas52(0, libre))); const w2 = await L52();
+    prueba('52: lo que trabajó ayer lleva «Hoy no» antes de empezar la sesión y también con una serie ya anotada (' + cansa.join(', ') + ')', cansa.length > 0 && w1.ses === 'Sesión B · Inicial' && w2.ses === w1.ses && JSON.stringify(w1.no) === JSON.stringify(cansa) && JSON.stringify(w2.no) === JSON.stringify(cansa), JSON.stringify([w1.no, w2.no]));
+    await pon52(B52, filas52(-1, AYER).concat(filas52(0, cansa[0]))); const w3 = await L52();
+    prueba('52: …y si aun así lo hace, ese ya no lo lleva', w3.ses === w1.ses && JSON.stringify(w3.no) === JSON.stringify(cansa.slice(1)), JSON.stringify(w3));
+    await pon52(B52, hechaA(-1)); const y1 = await L52(); await pon52(B52, hechaA(-1).concat(filas52(0, B52.e[1][0]))); const y2 = await L52(); const con = B52.e.findIndex(z => z[2].length); await pon52(B52, hechaA(-1).concat(filas52(0, B52.e[con][2][0]))); const y3 = await L52(), quedan = k => B52.e.map(z => z[0]).filter((id, i) => i !== k);
+    prueba('52: con toda la sesión trabajada ayer, «Hoy, descanso»; si aun así empieza, con uno suyo o con una alternativa, la sesión se queda en pantalla y los demás llevan «Hoy no»', y1.ses === 'sin sesión' && /descanso/.test(y1.res) && y2.ses === 'Sesión B · Inicial' && JSON.stringify(y2.no) === JSON.stringify(quedan(1)) && con >= 0 && y3.ses === y2.ses && JSON.stringify(y3.no) === JSON.stringify(quedan(con)), JSON.stringify([y1, y2, y3]).slice(0, 500));
+    /* lo que se hace hoy no cansa a lo que queda de la misma sesión: una con dos ejercicios del mismo grupo */
+    const par52 = RU.s.filter(q => q.si === 'gimnasio').map(q => { for (const [i, z] of q.e.entries()) { const o = q.e.slice(i + 1).find(y => RU.x[y[0]][0].some(g => RU.x[z[0]][0].includes(g))); if (o) return [q, z[0], o[0]]; } return null; }).find(Boolean), ssP = grupos52[par52[0].si + ' ' + par52[0].n], antP = ssP[(ssP.indexOf(par52[0]) + ssP.length - 1) % ssP.length];
+    await pon52(par52[0], antP.e.flatMap((z, k) => filas52(-3, z[0], k)).concat(filas52(0, par52[1]))); const z1 = await L52();
+    prueba('52: lo que se hace hoy no pone «Hoy no» a lo que queda de la sesión, aunque sea del mismo grupo (' + par52[1] + ' y ' + par52[2] + ')', z1.ids.includes(par52[2]) && !z1.no.length, JSON.stringify([par52[0].id, z1]));
+    /* …y lo que se hizo hoy fuera de la sesión, sí */
+    await pon52(B52, [{ d: dia52(0), g: gA[0], n: 3, t: Date.now() - 1e6 }]); const z2 = await L52(), deG = (z2.ses === 'Sesión A · Inicial' ? A52 : B52).e.map(z => z[0]).filter(id => RU.x[id][0].includes(gA[0]));
+    const otro52 = z2.ids.find(id => !deG.includes(id)); await pon52(B52, [{ d: dia52(0), g: gA[0], n: 3, t: Date.now() - 1e6 }].concat(RU.x[otro52][0].map((g, q) => ({ d: dia52(0), g, n: 1, t: Date.now() - 1e4 + q, e: otro52 })))); const z4 = await L52();
+    prueba('52: si hoy ya anotó ese grupo por su cuenta, lo suyo lleva «Hoy no» antes de empezar la sesión y también después de anotar la primera serie', deG.length > 0 && JSON.stringify(z2.no) === JSON.stringify(deG) && z4.ses === z2.ses && JSON.stringify(z4.no) === JSON.stringify(deG), JSON.stringify([z2, z4]));
+    await pon52(B52, hechaA(-3).concat([{ d: dia52(-1), g: 'cuadriceps', n: 1, t: Date.now() - 9e7, e: 'estiramiento-cuadriceps-de-pie', est: 1 }])); const z3 = await L52();
+    prueba('52: un estiramiento de ayer no pone «Hoy no»: no es fuerza', z3.ses === 'Sesión B · Inicial' && B52.e.some(z => RU.x[z[0]][0].includes('cuadriceps')) && !z3.no.length, JSON.stringify(z3));
+    prueba('52: sin errores de página', e52.length === 0, e52.join(' | ')); await c52.close();
   }
 
   prueba('ningún error en toda la prueba', errores.length === 0, errores.join(' | '));
