@@ -122,6 +122,7 @@
   var RES_WEB = {
     'pico-teide-cumbre': { url: 'https://www.tenerifeon.es/itinerarios/sendero/pnt-10-telesforo-bravo', web: 'Tenerife ON' },
     'montana-blanca': { url: 'https://tenerifeon.es/en/routes/hiking/pnt-07-montana-blanca-la-rambleta', web: 'Tenerife ON' },
+    'mir-montana-blanca': { url: 'https://tenerifeon.es/en/routes/hiking/pnt-07-montana-blanca-la-rambleta', web: 'Tenerife ON' },
     'sendero-pijaral': { url: 'https://tenerifeon.es/en/routes/hiking/pra-72-la-ensillada-cabezo-del-tejo', web: 'Tenerife ON' },
     'sendero-barranco-infierno': { url: 'https://www.barrancodelinfierno.es/', web: 'barrancodelinfierno.es' }
   };

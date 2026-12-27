@@ -39,6 +39,12 @@
   "nota 167 · el mirador del Tabonal Negro: «tabona» es la palabra guanche de la que viene su nombre, y el texto la explica (la herramienta de corte de obsidiana); y el tajinaste, otra planta con nombre local, que el texto dice que es endémica": {
    "todos": ["tabona@lugar mir-tabonal-negro.desc", "tajinaste@lugar mir-tabonal-negro.desc", "tajinastes@lugar mir-tabonal-negro.desc"]
   },
+  "nota 172 · los miradores del Parque Nacional del Teide: el «tagoror» era el círculo de piedra donde se reunían los guanches, y el texto lo explica; y la tarta, el asiento de gallina y la retama van en castellano detrás de su traducción, porque son los nombres que se oyen allí": {
+   "todos": ["tagorores@lugar mir-alto-guamaso.desc"],
+   "zh": ["tarta@lugar mir-la-tarta.desc", "asiento@lugar mir-arenas-negras.desc", "gallina@lugar mir-arenas-negras.desc", "retama@lugar mir-llano-ucanca-2.desc"],
+   "zht": ["tarta@lugar mir-la-tarta.desc", "asiento@lugar mir-arenas-negras.desc", "gallina@lugar mir-arenas-negras.desc", "retama@lugar mir-llano-ucanca-2.desc"],
+   "bg": ["tarta@lugar mir-la-tarta.desc", "asiento@lugar mir-arenas-negras.desc", "gallina@lugar mir-arenas-negras.desc"]
+  },
   "en rumano, «acebiño» va con los otros nombres canarios de su lista («follao, viñátigo, tilo, acebiño»), como los dicen las guias de la isla: no se ha encontrado un nombre rumano comprobado (bloque 7 del rumano; queda para la lectura de un nativo)": {
    "ro": ["acebiño@lugar pr-tf-52-monte-agua.desc"]
   },

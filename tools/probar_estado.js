@@ -79,7 +79,7 @@ const ESTADOS = ['abierto', 'cerrado', 'solo_reserva', 'restringido'];
    fichas de los siete senderos, ni en las alertas, ni en las incidencias. Lo que queda es la regla de siempre (resolucion del Cabildo de
    octubre de 2026, apartado septimo): la misma frase, al final de estas fichas y de tres respuestas del Asistente (tools/probar_faq.js).
    SI EL CABILDO RESTRINGE OTRA VEZ: a las tres primeras, estado:"restringido" con su fuente y su fecha, y el aviso, con ⚠️, delante. */
-const TEIDE_HIELO = ['montana-blanca', 'ruta-pico-viejo', 'pico-teide-cumbre', 'mir-rambleta-teide'];
+const TEIDE_HIELO = ['montana-blanca', 'ruta-pico-viejo', 'pico-teide-cumbre', 'mir-rambleta-teide', 'mir-fortaleza-teide', 'mir-pico-viejo'];
 /* Un aviso con fecha: «Desde el 1 de noviembre de 2026», «(diciembre de 2026)». Con «hoy», «sigue», «cerrad»… en la misma frase */
 const MES = '(?:enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|octubre|noviembre|diciembre) de 20\\d\\d';
 

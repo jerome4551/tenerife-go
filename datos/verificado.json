@@ -396,6 +396,82 @@
    "fecha": "2026-12-27",
    "fuente": "Tenerife ON, https://www.tenerifeon.es/equipamientos/centro-de-visitantes/centro-de-visitantes-canada-blanca: la entrada, sus precios, dónde se compra, el último pase a las 15:30, el horario, los días de cierre y los servicios (información, exposición permanente, librería y baños; el restaurante es el del Parador). El teléfono, 922 373 391: «Centros y horarios» del Parque. El balcón de la segunda planta y lo que se ve: su página de miradores, «Cañada Blanca». Antes la ficha decía «Entrada gratuita», sala de cine y cafetería. Leídos el 27-12-2026"
   },
+  "mir-el-valle": {
+   "fecha": "2026-12-27",
+   "fuente": "Punto: mapa de miradores del Parque Nacional del Teide (Gobierno de Canarias; capa «MIRADORES EN EL PARQUE NACIONAL DEL TEIDE 2025»: «Mirador de El Valle»). Lo que se ve y el punto kilométrico: página de miradores del Parque, «El Valle» (TF-24, 31.7). Altitud: el relieve de la app (MDT05 del IGN). Aparcamiento: Plan Rector del Parque (BOC 240, 3-12-2025), anexo 9.9. Leídos el 27-12-2026"
+  },
+  "mir-la-tarta": {
+   "fecha": "2026-12-27",
+   "fuente": "Punto: mapa de miradores del Parque Nacional del Teide (Gobierno de Canarias; capa «MIRADORES EN EL PARQUE NACIONAL DEL TEIDE 2025»: «Mirador de La Tarta 2», y a 78 m «Mirador de La Tarta 1», 28.333584, -16.490274). Lo que se ve y el punto kilométrico: página de miradores del Parque, «La Tarta 1» (31.8) y «La Tarta 2» (31.9). El mapa y la página no numeran las dos paradas en el mismo orden: la ficha no dice cuál es cuál. Altitud: el relieve de la app (MDT05 del IGN). Aparcamiento: Plan Rector del Parque (BOC 240, 3-12-2025), anexo 9.9. Leídos el 27-12-2026"
+  },
+  "mir-igueque": {
+   "fecha": "2026-12-27",
+   "fuente": "Punto: mapa de miradores del Parque Nacional del Teide (Gobierno de Canarias; capa «MIRADORES EN EL PARQUE NACIONAL DEL TEIDE 2025»: «Mirador de Igueque»). Lo que se ve y el punto kilométrico: página de miradores del Parque, «Igueque» (TF-24, 32.8). Altitud: el relieve de la app (MDT05 del IGN). Aparcamiento: Plan Rector del Parque (BOC 240, 3-12-2025), anexo 9.9. Leídos el 27-12-2026"
+  },
+  "mir-montana-limon": {
+   "fecha": "2026-12-27",
+   "fuente": "Punto: mapa de miradores del Parque Nacional del Teide (Gobierno de Canarias; capa «MIRADORES EN EL PARQUE NACIONAL DEL TEIDE 2025»: «Mirador de Montaña Limón»). Lo que se ve y el punto kilométrico: página de miradores del Parque, «Montaña Limón» (TF-24, 35.4). Altitud: el relieve de la app (MDT05 del IGN). Aparcamiento: Plan Rector del Parque (BOC 240, 3-12-2025), anexo 9.9. Leídos el 27-12-2026"
+  },
+  "mir-izana": {
+   "fecha": "2026-12-27",
+   "fuente": "Punto: mapa de miradores del Parque Nacional del Teide (Gobierno de Canarias; capa «MIRADORES EN EL PARQUE NACIONAL DEL TEIDE 2025»: «Mirador Izaña a Volcanes de Fasnia»). Lo que se ve y el punto kilométrico: página de miradores del Parque, «Izaña (a Volcanes de Fasnia)» (TF-514, 0.5; la TF-514 parte del 37.1 de la TF-24). Altitud: el relieve de la app (MDT05 del IGN). Aparcamiento: Plan Rector del Parque (BOC 240, 3-12-2025), anexo 9.9. Leídos el 27-12-2026"
+  },
+  "mir-corral-del-nino": {
+   "fecha": "2026-12-27",
+   "fuente": "Punto: mapa de miradores del Parque Nacional del Teide (Gobierno de Canarias; capa «MIRADORES EN EL PARQUE NACIONAL DEL TEIDE 2025»: «Mirador de Corral del Niño 1», y a 228 m «Mirador de Corral del Niño 2», 28.302691, -16.521974). Lo que se ve y el punto kilométrico: página de miradores del Parque, «Corral del Niño 1» (TF-24, 38) y «Corral del Niño 2». Los senderos PNT 20 y PNT 21 empiezan a menos de 20 m, en la red de senderos del mismo mapa. Altitud: el relieve de la app (MDT05 del IGN). Aparcamiento: Plan Rector del Parque (BOC 240, 3-12-2025), anexo 9.9. Leídos el 27-12-2026"
+  },
+  "mir-roque-caramujo": {
+   "fecha": "2026-12-27",
+   "fuente": "Punto: mapa de miradores del Parque Nacional del Teide (Gobierno de Canarias; capa «MIRADORES EN EL PARQUE NACIONAL DEL TEIDE 2025»: «Mirador del Roque del Caramujo»). Lo que se ve y el punto kilométrico: página de miradores del Parque, «Roque del Caramujo» (TF-24, 39.8). El sendero accesible, sus 208 m y las plazas de aparcamiento: SA PMR 06, en el mismo mapa (la página dice 263 m). Altitud: el relieve de la app (MDT05 del IGN). Aparcamiento: Plan Rector del Parque (BOC 240, 3-12-2025), anexo 9.9. Leídos el 27-12-2026"
+  },
+  "mir-alto-guamaso": {
+   "fecha": "2026-12-27",
+   "fuente": "Punto: mapa de miradores del Parque Nacional del Teide (Gobierno de Canarias; capa «MIRADORES EN EL PARQUE NACIONAL DEL TEIDE 2025»: «Mirador de Alto de Guamaso»). Lo que se ve y el punto kilométrico: página de miradores del Parque, «El Alto de Guamaso» (TF-24, 42.5). El sendero accesible, sus 313 m y las plazas de aparcamiento: SA PMR 05, en el mismo mapa. Altitud: el relieve de la app (MDT05 del IGN). Aparcamiento: Plan Rector del Parque (BOC 240, 3-12-2025), anexo 9.9. Leídos el 27-12-2026"
+  },
+  "jardin-botanico-teide": {
+   "fecha": "2026-12-27",
+   "fuente": "Punto: mapa de miradores del Parque Nacional del Teide (Gobierno de Canarias; capa «MIRADORES EN EL PARQUE NACIONAL DEL TEIDE 2025»: «Mirador del Jardín Botánico vista al Mar de nubes»; los otros dos, «vista al Teide», 28.304819, -16.568207, y «al Portillo Bajo», 28.305901, -16.567046). Lo que se ve y el punto kilométrico: página de miradores del Parque, 21, 27 y 28. Horario, días de cierre, teléfono y los más de 1.000 m de caminos, la mitad accesibles: «Centros y horarios» del Parque. Las 4 hectáreas y los senderos accesibles (SA PMR 03, 321 m, y SA PMR 04, 813 m): Tenerife ON y el mapa del Parque. Gratis: Turismo de Tenerife. El nombre, del 24-6-2024: RTVC. Altitud: el relieve de la app (MDT05 del IGN). Leídos el 27-12-2026"
+  },
+  "mir-arenas-negras": {
+   "fecha": "2026-12-27",
+   "fuente": "Punto: mapa de miradores del Parque Nacional del Teide (Gobierno de Canarias; capa «MIRADORES EN EL PARQUE NACIONAL DEL TEIDE 2025»: «Mirador de Arenas Negras»). Lo que se ve y el punto kilométrico: página de miradores del Parque, «Arenas Negras» (TF-21, 33.5, y unos 100 m a pie). Altitud: el relieve de la app (MDT05 del IGN). Leídos el 27-12-2026"
+  },
+  "mir-el-cabezon": {
+   "fecha": "2026-12-27",
+   "fuente": "Punto: mapa de miradores del Parque Nacional del Teide (Gobierno de Canarias; capa «MIRADORES EN EL PARQUE NACIONAL DEL TEIDE 2025»: «Mirador de El Cabezón»). Lo que se ve y el punto kilométrico: página de miradores del Parque, «El Cabezón». El camino (PNT 01, 3,21 km, y PNT 29, 1,36 km), medido en la red de senderos del mismo mapa; la dificultad, el acceso libre y los cierres por el control del muflón: sus fichas de Tenerife ON. Altitud: el relieve de la app (MDT05 del IGN). Leídos el 27-12-2026"
+  },
+  "mir-alto-fortaleza": {
+   "fecha": "2026-12-27",
+   "fuente": "Punto: mapa de miradores del Parque Nacional del Teide (Gobierno de Canarias; capa «MIRADORES EN EL PARQUE NACIONAL DEL TEIDE 2025»: «Mirador del Alto de La Fortaleza»). Lo que se ve y el punto kilométrico: página de miradores del Parque, «Alto de La Fortaleza». El camino (PNT 01, 3,21 km; PNT 29, 0,33; PNT 36, de 1 a 1,19, según el lado; y PNT 36.1, 0,2), medido en la red de senderos del mismo mapa; la dificultad, el acceso libre, la altitud y los cierres por el control del muflón: sus fichas de Tenerife ON. Leídos el 27-12-2026"
+  },
+  "mir-montana-blanca": {
+   "fecha": "2026-12-27",
+   "fuente": "Punto: mapa de miradores del Parque Nacional del Teide (Gobierno de Canarias; capa «MIRADORES EN EL PARQUE NACIONAL DEL TEIDE 2025»: «Mirador de Montaña Blanca»). Lo que se ve y el punto kilométrico: página de miradores del Parque, «Montaña Blanca». El camino: sendero PNT 07 (4,62 km hasta el cruce) y ramal PNT 07.1 (828 m; el mirador, a 698 m del cruce), medidos en la red de senderos del mismo mapa. La reserva y la dificultad: sus fichas de Tenerife ON. Altitud: el relieve de la app (MDT05 del IGN). Leídos el 27-12-2026"
+  },
+  "mir-fortaleza-teide": {
+   "fecha": "2026-12-27",
+   "fuente": "Punto: mapa de miradores del Parque Nacional del Teide (Gobierno de Canarias; capa «MIRADORES EN EL PARQUE NACIONAL DEL TEIDE 2025»: «Mirador de La Fortaleza»). Lo que se ve y el punto kilométrico: página de miradores del Parque, «La Fortaleza» (3.543 m). El sendero PNT 11 (0,58 km, 45 min, media, acceso libre sin reserva): Tenerife ON. La ropa obligatoria y la regla del hielo: resolución del Cabildo de octubre de 2026 (apartados sexto y séptimo). Leídos el 27-12-2026"
+  },
+  "mir-pico-viejo": {
+   "fecha": "2026-12-27",
+   "fuente": "Punto: mapa de miradores del Parque Nacional del Teide (Gobierno de Canarias; capa «MIRADORES EN EL PARQUE NACIONAL DEL TEIDE 2025»: «Mirador de Pico Viejo»). Lo que se ve y el punto kilométrico: página de miradores del Parque, «Pico Viejo» (3.504 m). El sendero PNT 12 (0,72 km, 55 min, media, acceso libre sin reserva): Tenerife ON. La ropa obligatoria y la regla del hielo: resolución del Cabildo de octubre de 2026 (apartados sexto y séptimo). Leídos el 27-12-2026"
+  },
+  "mir-majua": {
+   "fecha": "2026-12-27",
+   "fuente": "Punto: mapa de miradores del Parque Nacional del Teide (Gobierno de Canarias; capa «MIRADORES EN EL PARQUE NACIONAL DEL TEIDE 2025»: «Mirador de Majua 3»; los otros cuatro, a menos de 460 m: 28.254335, -16.622687; 28.253789, -16.624414; 28.249079, -16.627385; y el alto, 28.250369, -16.623441). Lo que se ve y el punto kilométrico: página de miradores del Parque, «Majúa 1» a «Majúa 4» (TF-21, 43.1 a 43.9) y «Alto de Majúa». Altitud: el relieve de la app (MDT05 del IGN). Aparcamiento: Plan Rector del Parque (BOC 240, 3-12-2025), anexo 9.9. Leídos el 27-12-2026"
+  },
+  "mir-llano-ucanca-2": {
+   "fecha": "2026-12-27",
+   "fuente": "Punto: mapa de miradores del Parque Nacional del Teide (Gobierno de Canarias; capa «MIRADORES EN EL PARQUE NACIONAL DEL TEIDE 2025»: «Mirador del Llano de Ucanca 2», a 951 m en línea recta de «Llano de Ucanca 1»). Lo que se ve y el punto kilométrico: página de miradores del Parque, «Llano de Ucanca 2». El km 49.9 que da esa página no cuadra con su propio mapa (la Zapatilla de la Reina, en el 50.5, está a 1,2 km en línea recta): la ficha no lo dice. Altitud: el relieve de la app (MDT05 del IGN). Leídos el 27-12-2026"
+  },
+  "mir-zapatilla-reina": {
+   "fecha": "2026-12-27",
+   "fuente": "Punto: mapa de miradores del Parque Nacional del Teide (Gobierno de Canarias; capa «MIRADORES EN EL PARQUE NACIONAL DEL TEIDE 2025»: «Mirador de la Zapatillla de la Reina»). Lo que se ve y el punto kilométrico: página de miradores del Parque, «Zapatilla de la Reina» (TF-21, 50.5, y unos 100 m a pie). Altitud: el relieve de la app (MDT05 del IGN). Aparcamiento: Plan Rector del Parque (BOC 240, 3-12-2025), anexo 9.9. Leídos el 27-12-2026"
+  },
+  "mir-boca-tauce": {
+   "fecha": "2026-12-27",
+   "fuente": "Punto: mapa de miradores del Parque Nacional del Teide (Gobierno de Canarias; capa «MIRADORES EN EL PARQUE NACIONAL DEL TEIDE 2025»: «Mirador de Boca Tauce»). Lo que se ve y el punto kilométrico: página de miradores del Parque, «Boca de Tauce» (TF-21, 53). El sendero PNT 40 empieza a 3 m, en la red de senderos del mismo mapa. Altitud: el relieve de la app (MDT05 del IGN). Aparcamiento: Plan Rector del Parque (BOC 240, 3-12-2025), anexo 9.9. Leídos el 27-12-2026"
+  },
   "mirador-pico-ingles": {
    "fecha": "2026-10-11",
    "fuente": "Turismo de Tenerife, Mirador Pico del Inglés: UTM huso 28 X 376352 Y 3156846. Pasado a WGS84 con pyproj (EPSG:32628 y EPSG:4083 dan lo mismo): 28.5325194, -16.2637869. Aportada por Jerome el 11 de octubre de 2026. Sustituye al pico «Pico del Inglés» de OSM, que esta a 116 m."

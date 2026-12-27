@@ -27,7 +27,7 @@ faq/         10 ficheros · 122 respuestas del asistente en cada idioma
 
 | | |
 |---|---|
-| Lugares | **1150**, con descripción y categoría en 11 idiomas (lo coteja `auditar_datos.js`) |
+| Lugares | **1169**, con descripción y categoría en 11 idiomas (lo coteja `auditar_datos.js`) |
 | Líneas | **191** — 189 de guagua de TITSA (la 948, de verano, ya no está en su GTFS) + L1 y L2 del tranvía |
 | Paradas | **6.740** referencias sobre un catálogo de **2.561** marquesinas |
 | Idiomas | es · en · fr · de · it · nl · zh · zht · bg · **pl** — los diez terminados |
@@ -15808,6 +15808,18 @@ del museo se cierra a las 15:45. Los mismos dos controles las miran.
 Y siete que se llaman «Mirador…» no salían en «Miradores»: La Ruleta, el del Teleférico, el Pico del Inglés, Masca, Las Teresitas, la Cruz del Carmen y el Pino
 Galdo iban solo en «Montañas» o en «Naturaleza». Ahora van en los dos sitios, y `auditar_datos.js` lo mira.
 
+## Los 45 miradores del Parque, con su ficha (nota 172, 27 de diciembre)
+
+El mapa del Parque Nacional del Teide da 45 miradores, y 28 no tenían ficha. Con esta nota la tienen todos menos uno. Los 27 van en 19 fichas: las paradas seguidas de la misma
+carretera (La Tarta, el Corral del Niño, Majúa) van juntas, como las verá quien pare en ellas, y los tres del Jardín Botánico de El Portillo, en la del jardín, que tampoco
+estaba. **Cada punto** es el del mapa del Parque; lo que se ve, su página de miradores; el aparcamiento, el Plan Rector; y a los que solo se llega andando, el sendero, su
+largo y su dificultad, de Tenerife ON. De dónde sale cada dato, en `datos/verificado.json`.
+
+**El que se queda fuera** es el del Canal Lávico, en la TF-38: el propio Parque avisa de que no tiene aparcamiento oficial ni un acceso claro y seguro desde la carretera.
+
+**Dos cosas de la fuente que no cuadran, y la ficha no las dice:** el km 49,9 del segundo mirador de Ucanca (en su propio mapa está más cerca), y cuál de las dos paradas de La
+Tarta es la de los colores, que el mapa y la página numeran al revés.
+
 ## Notas 146 y 148: «Su cuerpo», nueve fallos de la web y lo que dejaron por tocar (21 de diciembre)
 
 **De dónde sale.** El 20 de diciembre, a las 10:30 y a las 10:46, Jerome pasó dos avisos de quien probó la web
@@ -19031,11 +19043,11 @@ no la secundaria**.
 | Paradas o lugares fuera de Tenerife | **0** |
 | Parada repetida consecutiva en una línea | **0** |
 | `via` y `viaVuelta` con punto mal formado | **0** de 29.265 |
-| Lugares completos (id, nombre, categoría, coordenada, color, emoji) | **1150** |
-| Ids de lugar que cumplen `[a-z0-9-]` | **1150** |
+| Lugares completos (id, nombre, categoría, coordenada, color, emoji) | **1169** |
+| Ids de lugar que cumplen `[a-z0-9-]` | **1169** |
 | Con calidad de agua, y su año | **46** · 46 |
-| Con alias de búsqueda, que los 3 filtros leen | **110** |
-| Con aviso `warn`, y su tipo existe en `WARN_I18N` | **119** · 0 huérfanos |
+| Con alias de búsqueda, que los 3 filtros leen | **129** |
+| Con aviso `warn`, y su tipo existe en `WARN_I18N` | **127** · 0 huérfanos |
 | De esos, `warn:"mar"` | **50** |
 | URLs de lugar sin cifrar | **0** de 45 |
 
@@ -19179,6 +19191,8 @@ cielo, recomendaba sin ficha (dos filas más de `places[]` en cada idioma de `id
 Y ese mismo día, de 1148 a 1151: las otras tres paradas de la ruta de los paneles del cielo (siete filas más en cada
 idioma: 2.627).
 Y de 1151 a 1150: La Ruleta, que salía dos veces (dos filas menos en cada idioma: 2.625).
+Y el 27 de diciembre, de 1150 a 1169: los miradores del Parque Nacional del Teide que no tenían ficha (nota 172; treinta y nueve
+filas más en cada idioma: 2.664).
 
 Lo que aparece y **viene de TITSA tal cual**: las paradas 5279 «La Romántica» y
 5280 «Geranios» comparten coordenada exacta en `stops.txt`, y 73 paradas no

@@ -306,8 +306,10 @@ console.log('\n=== lugares ===');
    cielo, recomendaba desde octubre sin ficha: ni botón de mapa, ni en la lupa. El punto, el del mapa del Parque Nacional.
    1148 -> 1151 ese mismo día: las otras tres paradas de la ruta de los paneles del cielo, que «Dónde ir» también nombraba
    sin ficha: Minas de San José, Los Azulejos y el Museo Etnográfico Juan Évora. Los tres puntos, los del mapa del Parque.
-   1151 -> 1150 ese mismo día: La Ruleta salía dos veces, en el mismo punto: mirador-ruleta-canadas, con mirador-la-ruleta. */
-debe('lugares', PLACES.length, PLACES.length === 1150);
+   1151 -> 1150 ese mismo día: La Ruleta salía dos veces, en el mismo punto: mirador-ruleta-canadas, con mirador-la-ruleta.
+   1150 -> 1169 el 27 de diciembre de 2026: los miradores del mapa del Parque Nacional del Teide que no tenían ficha (nota 172).
+   Son 27 de los 45, en 19 fichas: las paradas seguidas de una misma carretera van juntas (AUDITORIA-FINAL.md). */
+debe('lugares', PLACES.length, PLACES.length === 1169);
 /* Y el resumen de arriba de AUDITORIA-FINAL.md («# 1 · Qué hay»): decia 787
    con 980 en el mapa (17 de octubre de 2026). Ahora se coteja aqui. */
 {

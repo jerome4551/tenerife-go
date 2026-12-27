@@ -1,0 +1,280 @@
+{
+ "_": "Rumano (ro) de los 19 miradores del Parque Nacional del Teide que no tenían ficha (nota 172). Cada texto lleva el castellano que traduce. Lo monta tools/lugares_traduccion.js en idiomas/ro.json cuando todos los trozos casen con index.html.",
+ "idioma": "ro",
+ "fichero": "idiomas/ro.json",
+ "filas": [
+  {
+   "tabla": "places",
+   "clave": "mir-el-valle.desc",
+   "es": "Mirador del Parque Nacional del Teide, en el km 31,7 de la TF-24, la carretera que sube por La Esperanza, a unos 2.100 m de altitud. Da al Valle de La Orotava, que se formó hace unos 500.000 años entre la ladera de Santa Úrsula, al este, y la de Tigaiga, al oeste. También se ve el Teide. Tiene aparcamiento.",
+   "forma": "texto",
+   "ro": "Punct de belvedere în Parcul Național Teide, la kilometrul 31,7 al drumului TF-24, cel care urcă prin La Esperanza, la circa 2.100 m altitudine. Dă spre valea La Orotava, formată acum aproximativ 500.000 de ani între versantul Santa Úrsula, la est, și versantul Tigaiga, la vest. Se vede și Teide. Are parcare."
+  },
+  {
+   "tabla": "places",
+   "clave": "mir-el-valle.cat",
+   "es": "Mirador · Teide · TF-24",
+   "forma": "texto",
+   "ro": "Punct de belvedere · Teide · TF-24"
+  },
+  {
+   "tabla": "places",
+   "clave": "mir-la-tarta.desc",
+   "es": "Dos paradas seguidas del Parque Nacional del Teide, en los km 31,8 y 31,9 de la TF-24, a unos 2.120 m de altitud, las dos con aparcamiento. En una, un talud enseña capas de materiales volcánicos de épocas y colores muy distintos, como las de una tarta: de ahí su nombre. La otra está en la cabecera de un barranco pequeño, donde se ve cómo el agua desgasta un material tan frágil, con la isla de La Palma al fondo.",
+   "forma": "texto",
+   "ro": "Două opriri una după alta în Parcul Național Teide, la kilometrii 31,8 și 31,9 de pe drumul TF-24, la circa 2.120 m altitudine, ambele cu parcare. La una, un taluz arată straturi de materiale vulcanice din epoci și de culori foarte diferite, ca ale unui tort („tarta”): de aici numele. Cealaltă se află la obârșia unei mici râpe, unde se vede cum apa erodează un material atât de fragil, cu insula La Palma în fundal."
+  },
+  {
+   "tabla": "places",
+   "clave": "mir-la-tarta.cat",
+   "es": "Mirador · Teide · TF-24",
+   "forma": "texto",
+   "ro": "Punct de belvedere · Teide · TF-24"
+  },
+  {
+   "tabla": "places",
+   "clave": "mir-igueque.desc",
+   "es": "Mirador del Parque Nacional del Teide, en el km 32,8 de la TF-24, a unos 2.190 m de altitud, detrás de la Montaña de Igueque. Da al pinar del Valle de La Orotava y, a menudo, al mar de nubes, la capa espesa que suele cubrir el norte de la isla, vista desde arriba. Tiene aparcamiento.",
+   "forma": "texto",
+   "ro": "Punct de belvedere în Parcul Național Teide, la kilometrul 32,8 al drumului TF-24, la circa 2.190 m altitudine, în spatele Montaña de Igueque. Dă spre pădurea de pini din valea La Orotava și, adesea, spre marea de nori, stratul gros care acoperă de obicei nordul insulei, văzut de sus. Are parcare."
+  },
+  {
+   "tabla": "places",
+   "clave": "mir-igueque.cat",
+   "es": "Mirador · Teide · TF-24",
+   "forma": "texto",
+   "ro": "Punct de belvedere · Teide · TF-24"
+  },
+  {
+   "tabla": "places",
+   "clave": "mir-montana-limon.desc",
+   "es": "Mirador del Parque Nacional del Teide, en el km 35,4 de la TF-24, a unos 2.220 m de altitud. Entre el Cabezón de Izaña, a la izquierda, y la Yegua Blanca, a la derecha, se ve un valle pequeño lleno de volcanes. Muchos salieron de erupciones fisurales, en las que la lava brota de una grieta larga: también Montaña Limón, la que da nombre al mirador. Tiene aparcamiento.",
+   "forma": "texto",
+   "ro": "Punct de belvedere în Parcul Național Teide, la kilometrul 35,4 al drumului TF-24, la circa 2.220 m altitudine. Între Cabezón de Izaña, la stânga, și Yegua Blanca, la dreapta, se vede o vale mică plină de vulcani. Mulți s-au format în erupții fisurale, în care lava iese dintr-o crăpătură lungă: și Montaña Limón, care dă numele punctului de belvedere. Are parcare."
+  },
+  {
+   "tabla": "places",
+   "clave": "mir-montana-limon.cat",
+   "es": "Mirador · Teide · TF-24",
+   "forma": "texto",
+   "ro": "Punct de belvedere · Teide · TF-24"
+  },
+  {
+   "tabla": "places",
+   "clave": "mir-izana.desc",
+   "es": "Mirador del Parque Nacional del Teide, muy cerca de los observatorios de Izaña: está en el km 0,5 de la TF-514, la carretera que sube a ellos desde el km 37,1 de la TF-24, a unos 2.330 m de altitud. Mira hacia los volcanes de Fasnia, y se ven volcanes de dentro y de fuera de la caldera de Las Cañadas: unos nacieron en una sola erupción y otros, los estratovolcanes, en varias. Tiene aparcamiento.",
+   "forma": "texto",
+   "ro": "Punct de belvedere în Parcul Național Teide, foarte aproape de observatoarele din Izaña: se află la kilometrul 0,5 al drumului TF-514, care urcă la ele de la kilometrul 37,1 al drumului TF-24, la circa 2.330 m altitudine. Este orientat spre vulcanii din Fasnia și se văd vulcani din interiorul și din afara calderei Las Cañadas: unii s-au născut într-o singură erupție, iar alții, stratovulcanii, în mai multe. Are parcare."
+  },
+  {
+   "tabla": "places",
+   "clave": "mir-izana.cat",
+   "es": "Mirador · Izaña · TF-514",
+   "forma": "texto",
+   "ro": "Punct de belvedere · Izaña · TF-514"
+  },
+  {
+   "tabla": "places",
+   "clave": "mir-corral-del-nino.desc",
+   "es": "Dos paradas del Parque Nacional del Teide en el km 38 de la TF-24, a unos 200 m una de otra y a unos 2.300 m de altitud, las dos con aparcamiento. Desde la primera se ven, a la izquierda, las torres de los telescopios de Izaña y, al fondo del Llano de El Río, los conos negros de los volcanes de Siete Fuentes y Fasnia, de 1704 y 1705. Desde la segunda, el lado este del Teide, la zona de La Fortaleza y, en el horizonte, La Palma. De aquí salen dos senderos del Parque: el del Volcán de Fasnia (PNT 20) y el de la Yegua Blanca (PNT 21).",
+   "forma": "texto",
+   "ro": "Două opriri în Parcul Național Teide la kilometrul 38 al drumului TF-24, la circa 200 m una de alta și la circa 2.300 m altitudine, ambele cu parcare. De la prima se văd, la stânga, turnurile telescoapelor din Izaña și, la capătul Llano de El Río, conurile negre ale vulcanilor Siete Fuentes și Fasnia, din 1704 și 1705. De la a doua, latura de est a vulcanului Teide, zona La Fortaleza și, la orizont, La Palma. De aici pornesc două trasee ale Parcului: cel al vulcanului Fasnia (PNT 20) și cel al Yegua Blanca (PNT 21)."
+  },
+  {
+   "tabla": "places",
+   "clave": "mir-corral-del-nino.cat",
+   "es": "Mirador · Teide · TF-24",
+   "forma": "texto",
+   "ro": "Punct de belvedere · Teide · TF-24"
+  },
+  {
+   "tabla": "places",
+   "clave": "mir-roque-caramujo.desc",
+   "es": "Mirador del Parque Nacional del Teide, en el km 39,8 de la TF-24, a unos 2.220 m de altitud. Un sendero de algo más de 200 m, adaptado para personas con movilidad reducida, lleva del aparcamiento a unos bancos de piedra, desde donde se ven el Roque del Caramujo, restos de cabañas de pastores y, a vista de pájaro, el Valle de La Orotava. El aparcamiento tiene plazas para coches con la tarjeta azul de aparcamiento.",
+   "forma": "texto",
+   "ro": "Punct de belvedere în Parcul Național Teide, la kilometrul 39,8 al drumului TF-24, la circa 2.220 m altitudine. O potecă de puțin peste 200 m, adaptată persoanelor cu mobilitate redusă, duce din parcare la niște bănci de piatră, de unde se văd stânca Roque del Caramujo, resturi de colibe de păstori și, de sus, valea La Orotava. Parcarea are locuri pentru mașinile cu cardul albastru de parcare."
+  },
+  {
+   "tabla": "places",
+   "clave": "mir-roque-caramujo.cat",
+   "es": "Mirador · Teide · TF-24",
+   "forma": "texto",
+   "ro": "Punct de belvedere · Teide · TF-24"
+  },
+  {
+   "tabla": "places",
+   "clave": "mir-alto-guamaso.desc",
+   "es": "Mirador del Parque Nacional del Teide, en el km 42,5 de la TF-24, cerca de El Portillo, a unos 2.070 m de altitud. Tiene enfrente el pinar de la cabecera del Valle de La Orotava. Un sendero de unos 300 m, adaptado para personas con movilidad reducida, lleva a los «tagorores», unos círculos de piedra donde sentarse: así llamaban los guanches al lugar donde se reunían. Detrás queda el volcán del Alto de Guamaso. El aparcamiento tiene plazas para coches con la tarjeta azul de aparcamiento.",
+   "forma": "texto",
+   "ro": "Punct de belvedere în Parcul Național Teide, la kilometrul 42,5 al drumului TF-24, aproape de El Portillo, la circa 2.070 m altitudine. În față se află pădurea de pini din partea de sus a văii La Orotava. O potecă de circa 300 m, adaptată persoanelor cu mobilitate redusă, duce la „tagorores”, niște cercuri de piatră unde vă puteți așeza: așa numeau guanșii locul în care se adunau. În spate se află vulcanul Alto de Guamaso. Parcarea are locuri pentru mașinile cu cardul albastru de parcare."
+  },
+  {
+   "tabla": "places",
+   "clave": "mir-alto-guamaso.cat",
+   "es": "Mirador · Teide · TF-24",
+   "forma": "texto",
+   "ro": "Punct de belvedere · Teide · TF-24"
+  },
+  {
+   "tabla": "places",
+   "clave": "jardin-botanico-teide.desc",
+   "es": "El jardín botánico del Parque Nacional del Teide, junto al Centro de Visitantes de El Portillo, en el km 32,1 de la TF-21, a unos 2.060 m de altitud. En 4 hectáreas reúne la flora de la alta montaña de Tenerife, con muchas plantas endémicas. Tiene más de 1.000 m de caminos, la mitad adaptados para personas con movilidad reducida, y tres miradores del Parque: uno al mar de nubes, en el extremo norte; otro al Teide, en el extremo oeste, a unos 320 m del Centro por un camino adaptado; y el de Portillo Bajo, en un saliente de roca del sendero del pinar. Entrada gratuita. Abre todos los días de 9:00 a 16:15, excepto el 25 de diciembre, el 1 de enero y el 6 de enero. Desde 2024 lleva el nombre del botánico Wolfredo Wildpret.",
+   "forma": "texto",
+   "ro": "Grădina botanică a Parcului Național Teide, lângă Centrul de vizitare El Portillo, la kilometrul 32,1 al drumului TF-21, la circa 2.060 m altitudine. Pe 4 hectare reunește flora munților înalți din Tenerife, cu multe plante endemice. Are peste 1.000 m de alei, jumătate adaptate persoanelor cu mobilitate redusă, și trei puncte de belvedere ale Parcului: unul spre marea de nori, la capătul de nord; altul spre Teide, la capătul de vest, la circa 320 m de Centru pe o alee adaptată; și cel de la Portillo Bajo, pe un colț de stâncă al potecii prin pădurea de pini. Intrare gratuită. Deschisă în fiecare zi de la 9:00 la 16:15, în afară de 25 decembrie, 1 ianuarie și 6 ianuarie. Poartă numele botanistului Wolfredo Wildpret din 2024."
+  },
+  {
+   "tabla": "places",
+   "clave": "jardin-botanico-teide.cat",
+   "es": "Jardín Botánico · Teide · El Portillo",
+   "forma": "texto",
+   "ro": "Grădină botanică · Teide · El Portillo"
+  },
+  {
+   "tabla": "places",
+   "clave": "jardin-botanico-teide.hours",
+   "es": "A diario 9:00–16:15",
+   "forma": "texto",
+   "ro": "Zilnic 9:00–16:15"
+  },
+  {
+   "tabla": "places",
+   "clave": "mir-arenas-negras.desc",
+   "es": "Mirador del Parque Nacional del Teide, en El Portillo Alto: está a unos 100 m a pie del km 33,5 de la TF-21, a unos 2.130 m de altitud, donde empieza la ruta de Siete Cañadas. Enfrente tiene el volcán de Arenas Negras, que por su forma llaman «el asiento de gallina», y se ve cómo la pared de Las Cañadas va ganando altura hasta llegar a los 330 m en esta zona.",
+   "forma": "texto",
+   "ro": "Punct de belvedere în Parcul Național Teide, în El Portillo Alto: se află la circa 100 m pe jos de kilometrul 33,5 al drumului TF-21, la circa 2.130 m altitudine, acolo unde începe traseul Siete Cañadas. În față se află vulcanul Arenas Negras, numit din cauza formei sale „el asiento de gallina” (scaunul găinii), și se vede cum peretele Las Cañadas câștigă înălțime până când ajunge la 330 m în această zonă."
+  },
+  {
+   "tabla": "places",
+   "clave": "mir-arenas-negras.cat",
+   "es": "Mirador · Teide · TF-21",
+   "forma": "texto",
+   "ro": "Punct de belvedere · Teide · TF-21"
+  },
+  {
+   "tabla": "places",
+   "clave": "mir-el-cabezon.desc",
+   "es": "Mirador del borde norte del Parque Nacional del Teide, en lo alto de la Ladera de Tigaiga y a unos 2.030 m de altitud: se ve todo el Valle de La Orotava. Solo se llega a pie: son unos 4,5 km de ida desde el Centro de Visitantes de El Portillo, por el sendero de La Fortaleza (PNT 01) y después por el de la Degollada del Cedro (PNT 29), los dos de dificultad baja y sin reserva. Lleve agua, abrigo y protección solar. Antes de ir, mire en Tenerife ON si están cerrados por el control del muflón.",
+   "forma": "texto",
+   "ro": "Punct de belvedere la marginea de nord a Parcului Național Teide, în partea de sus a versantului Tigaiga și la circa 2.030 m altitudine: se vede toată valea La Orotava. Se ajunge doar pe jos: sunt circa 4,5 km la dus de la Centrul de vizitare El Portillo, pe traseul La Fortaleza (PNT 01) și apoi pe cel al Degollada del Cedro (PNT 29), ambele cu dificultate scăzută și fără rezervare. Luați apă, haine groase și protecție solară. Înainte de a merge, verificați pe Tenerife ON dacă nu sunt închise pentru controlul muflonilor."
+  },
+  {
+   "tabla": "places",
+   "clave": "mir-el-cabezon.cat",
+   "es": "Mirador · Teide · A pie",
+   "forma": "texto",
+   "ro": "Punct de belvedere · Teide · Pe jos"
+  },
+  {
+   "tabla": "places",
+   "clave": "mir-alto-fortaleza.desc",
+   "es": "Mirador del norte del Parque Nacional del Teide, en lo alto del macizo de La Fortaleza, a unos 2.120 m de altitud. Se ven la cara norte del Teide, la cumbre de Abeque hasta Teno y, en el horizonte, La Palma: el Parque destaca sus atardeceres. Solo se llega a pie: son casi 5 km de ida desde el Centro de Visitantes de El Portillo, por los senderos PNT 01, PNT 29 y PNT 36 y un ramal corto, el PNT 36.1, todos de dificultad baja y sin reserva. Si se queda a la puesta de sol, lleve linterna y abrigo para volver. Antes de ir, mire en Tenerife ON si están cerrados por el control del muflón.",
+   "forma": "texto",
+   "ro": "Punct de belvedere în nordul Parcului Național Teide, pe masivul La Fortaleza, la circa 2.120 m altitudine. Se văd fața de nord a vulcanului Teide, creasta Abeque până la Teno și, la orizont, La Palma: Parcul îi laudă apusurile. Se ajunge doar pe jos: sunt aproape 5 km la dus de la Centrul de vizitare El Portillo, pe traseele PNT 01, PNT 29 și PNT 36 și pe o ramificație scurtă, PNT 36.1, toate cu dificultate scăzută și fără rezervare. Dacă rămâneți la apus, luați o lanternă și haine groase pentru întoarcere. Înainte de a merge, verificați pe Tenerife ON dacă nu sunt închise pentru controlul muflonilor."
+  },
+  {
+   "tabla": "places",
+   "clave": "mir-alto-fortaleza.cat",
+   "es": "Mirador · Teide · A pie",
+   "forma": "texto",
+   "ro": "Punct de belvedere · Teide · Pe jos"
+  },
+  {
+   "tabla": "places",
+   "clave": "mir-montana-blanca.desc",
+   "es": "El punto más alto de Montaña Blanca, a unos 2.740 m, en el Parque Nacional del Teide: desde aquí se ven enteras Las Cañadas. Solo se llega a pie: unos 4,6 km de subida desde el km 40,2 de la TF-21 por el sendero PNT 07, el que va al Teide, y unos 700 m más por un ramal, el PNT 07.1, de dificultad alta. El PNT 07 necesita reserva previa en Tenerife ON. Lleve agua, abrigo, protección solar y calzado de montaña.",
+   "forma": "texto",
+   "ro": "Cel mai înalt punct al Montaña Blanca, la circa 2.740 m, în Parcul Național Teide: de aici se vede Las Cañadas în întregime. Se ajunge doar pe jos: circa 4,6 km de urcuș de la kilometrul 40,2 al drumului TF-21, pe traseul PNT 07, cel care merge la Teide, și încă vreo 700 m pe o ramificație, PNT 07.1, cu dificultate ridicată. PNT 07 necesită rezervare prealabilă pe Tenerife ON. Luați apă, haine groase, protecție solară și încălțăminte de munte."
+  },
+  {
+   "tabla": "places",
+   "clave": "mir-montana-blanca.cat",
+   "es": "Mirador · Teide · A pie",
+   "forma": "texto",
+   "ro": "Punct de belvedere · Teide · Pe jos"
+  },
+  {
+   "tabla": "places",
+   "clave": "mir-fortaleza-teide.desc",
+   "es": "Mirador a 3.543 m de altitud, cerca de la cumbre del Teide. Se llega a pie desde La Rambleta, la estación superior del Teleférico, por el sendero PNT 11: 0,58 km y unos 45 min, de dificultad media y sin reserva. Se ven el centro y el norte de Tenerife: el Valle de La Orotava, el de La Guancha e Icod, El Portillo, Izaña y, a lo lejos, Anaga. En el sendero son obligatorios el pantalón largo, una prenda de abrigo como el forro polar y el calzado de montaña. Con hielo o nieve, el Cabildo puede cerrar siete senderos altos del Teide o tramos de ellos (PNT 07, 09, 10, 11, 12, 23 y 28), o dejarlos solo para personas expertas en alta montaña o con profesionales acreditados por el Parque, con la declaración responsable de Tenerife ON, crampones y piolet. Mire Tenerife ON el mismo día.",
+   "forma": "texto",
+   "ro": "Punct de belvedere la 3.543 m altitudine, aproape de vârful vulcanului Teide. Se ajunge pe jos din La Rambleta, stația superioară a telecabinei, pe traseul PNT 11: 0,58 km și circa 45 min, cu dificultate medie și fără rezervare. Se văd centrul și nordul insulei Tenerife: valea La Orotava, cea a localităților La Guancha și Icod, El Portillo, Izaña și, în depărtare, Anaga. Pe traseu sunt obligatorii pantalonii lungi, o haină groasă, precum un polar, și încălțămintea de munte. Pe gheață sau zăpadă, Cabildo (consiliul insular) poate închide șapte trasee de altitudine ale vulcanului Teide sau porțiuni din ele (PNT 07, 09, 10, 11, 12, 23 și 28) ori le poate lăsa doar pentru alpiniștii experimentați sau pentru persoanele însoțite de profesioniști acreditați de Parcul Național, cu declarația pe propria răspundere din Tenerife ON, colțari și piolet. Verificați Tenerife ON în aceeași zi."
+  },
+  {
+   "tabla": "places",
+   "clave": "mir-fortaleza-teide.cat",
+   "es": "Mirador · Teide · 3.543 m",
+   "forma": "texto",
+   "ro": "Punct de belvedere · Teide · 3.543 m"
+  },
+  {
+   "tabla": "places",
+   "clave": "mir-pico-viejo.desc",
+   "es": "Mirador a 3.504 m de altitud, cerca de la cumbre del Teide. Se llega a pie desde La Rambleta, la estación superior del Teleférico, por el sendero PNT 12: 0,72 km y unos 55 min, de dificultad media y sin reserva. Enfrente está el cráter de Pico Viejo, de unos 800 m de diámetro y 200 m de profundidad; detrás, la Cordillera de Abeque y el macizo de Teno y, casi siempre, El Hierro, La Gomera y La Palma. En el sendero son obligatorios el pantalón largo, una prenda de abrigo como el forro polar y el calzado de montaña. Con hielo o nieve, el Cabildo puede cerrar siete senderos altos del Teide o tramos de ellos (PNT 07, 09, 10, 11, 12, 23 y 28), o dejarlos solo para personas expertas en alta montaña o con profesionales acreditados por el Parque, con la declaración responsable de Tenerife ON, crampones y piolet. Mire Tenerife ON el mismo día.",
+   "forma": "texto",
+   "ro": "Punct de belvedere la 3.504 m altitudine, aproape de vârful vulcanului Teide. Se ajunge pe jos din La Rambleta, stația superioară a telecabinei, pe traseul PNT 12: 0,72 km și circa 55 min, cu dificultate medie și fără rezervare. În față se află craterul Pico Viejo, cu un diametru de circa 800 m și o adâncime de 200 m; în spate, lanțul Abeque și masivul Teno și, aproape întotdeauna, El Hierro, La Gomera și La Palma. Pe traseu sunt obligatorii pantalonii lungi, o haină groasă, precum un polar, și încălțămintea de munte. Pe gheață sau zăpadă, Cabildo (consiliul insular) poate închide șapte trasee de altitudine ale vulcanului Teide sau porțiuni din ele (PNT 07, 09, 10, 11, 12, 23 și 28) ori le poate lăsa doar pentru alpiniștii experimentați sau pentru persoanele însoțite de profesioniști acreditați de Parcul Național, cu declarația pe propria răspundere din Tenerife ON, colțari și piolet. Verificați Tenerife ON în aceeași zi."
+  },
+  {
+   "tabla": "places",
+   "clave": "mir-pico-viejo.cat",
+   "es": "Mirador · Teide · 3.504 m",
+   "forma": "texto",
+   "ro": "Punct de belvedere · Teide · 3.504 m"
+  },
+  {
+   "tabla": "places",
+   "clave": "mir-majua.desc",
+   "es": "Cuatro paradas seguidas del Parque Nacional del Teide, entre los km 43,1 y 43,9 de la TF-21, cerca de la base del Teleférico y a unos 2.290 m de altitud, con sitio para aparcar. A un lado de la carretera está la Montaña Majúa, un domo volcánico de poca altura, con las cumbres de Guajara, Pasajirón y Risco Verde detrás; al otro lado, el Teide. En la última se ven las huellas de las minas de piedra pómez. A la Montaña Majúa se puede subir libremente: en lo alto hay un quinto mirador, sobre el campo de lavas que llega hasta Guajara.",
+   "forma": "texto",
+   "ro": "Patru opriri una după alta în Parcul Național Teide, între kilometrii 43,1 și 43,9 de pe drumul TF-21, aproape de stația de jos a telecabinei și la circa 2.290 m altitudine, cu loc de parcare. De o parte a drumului se află Montaña Majúa, un dom vulcanic scund, cu vârfurile Guajara, Pasajirón și Risco Verde în spate; de cealaltă parte, Teide. La ultima se văd urmele minelor de piatră ponce. Pe Montaña Majúa se poate urca liber: sus există un al cincilea punct de belvedere, deasupra câmpului de lavă care ajunge până la Guajara."
+  },
+  {
+   "tabla": "places",
+   "clave": "mir-majua.cat",
+   "es": "Miradores · Teide · TF-21",
+   "forma": "texto",
+   "ro": "Puncte de belvedere · Teide · TF-21"
+  },
+  {
+   "tabla": "places",
+   "clave": "mir-llano-ucanca-2.desc",
+   "es": "Otra parada de la TF-21 en el Llano de Ucanca, la mayor llanura del Parque Nacional del Teide: está a 1 km del mirador principal, hacia Boca Tauce, y a unos 2.010 m de altitud. Se ven el Teide, Pico Viejo y el retamar que crece repartido por el llano. El mirador principal tiene más cerca los Roques de García y La Catedral.",
+   "forma": "texto",
+   "ro": "Încă o oprire pe TF-21 în Llano de Ucanca, cea mai mare câmpie din Parcul Național Teide: se află la 1 km de punctul de belvedere principal, spre Boca Tauce, și la circa 2.010 m altitudine. Se văd Teide, Pico Viejo și tufele de retama care cresc pe toată câmpia. Punctul de belvedere principal este mai aproape de Roques de García și de La Catedral."
+  },
+  {
+   "tabla": "places",
+   "clave": "mir-llano-ucanca-2.cat",
+   "es": "Mirador · Teide · TF-21",
+   "forma": "texto",
+   "ro": "Punct de belvedere · Teide · TF-21"
+  },
+  {
+   "tabla": "places",
+   "clave": "mir-zapatilla-reina.desc",
+   "es": "Aquí se ve una de las rocas más curiosas del Parque Nacional del Teide: la erosión la ha tallado con la forma de un zapato de tacón. Se deja el coche en el aparcamiento del km 50,5 de la TF-21 y se andan unos 100 m; está a unos 2.040 m de altitud. También la llaman Zapato de la Reina.",
+   "forma": "texto",
+   "ro": "Aici se vede una dintre cele mai curioase stânci din Parcul Național Teide: eroziunea i-a dat forma unui pantof cu toc. Mașina se lasă în parcarea de la kilometrul 50,5 al drumului TF-21 și se merg circa 100 m pe jos; se află la circa 2.040 m altitudine. I se mai spune și Pantoful Reginei (Zapato de la Reina)."
+  },
+  {
+   "tabla": "places",
+   "clave": "mir-zapatilla-reina.cat",
+   "es": "Mirador · Teide · TF-21",
+   "forma": "texto",
+   "ro": "Punct de belvedere · Teide · TF-21"
+  },
+  {
+   "tabla": "places",
+   "clave": "mir-boca-tauce.desc",
+   "es": "Mirador del Parque Nacional del Teide, en el km 53 de la TF-21, cerca del cruce con la TF-38, a unos 2.040 m de altitud. Para quien sube desde el sur es el primer sitio desde el que se ve entero el conjunto del Teide y Pico Viejo, y delante, coladas de lava de formas y colores muy distintos que rellenan parte del llano. De aquí sale el sendero PNT 40, que cruza el Llano de Ucanca. Tiene aparcamiento.",
+   "forma": "texto",
+   "ro": "Punct de belvedere în Parcul Național Teide, la kilometrul 53 al drumului TF-21, aproape de intersecția cu TF-38, la circa 2.040 m altitudine. Pentru cei care urcă dinspre sud, este primul loc din care se văd în întregime Teide și Pico Viejo, iar în față, curgeri de lavă cu forme și culori foarte diferite, care umplu o parte din câmpie. De aici pornește traseul PNT 40, care traversează Llano de Ucanca. Are parcare."
+  },
+  {
+   "tabla": "places",
+   "clave": "mir-boca-tauce.cat",
+   "es": "Mirador · Teide · TF-21",
+   "forma": "texto",
+   "ro": "Punct de belvedere · Teide · TF-21"
+  }
+ ]
+}

@@ -35,11 +35,15 @@ const ficheros = ['index.html', 'sw.js', 'datos/titsa.js']
   .concat(require('./fuente').perezosos().map(f => f.ruta))
   .concat(fs.readdirSync(path.join(RAIZ, 'idiomas')).filter(f => f.endsWith('.json')).map(f => 'idiomas/' + f))
   .concat(fs.readdirSync(path.join(RAIZ, 'idiomas', 'etiquetas')).filter(f => f.endsWith('.json')).map(f => 'idiomas/etiquetas/' + f));
+/* y la que en otro idioma de la app si es una palabra: «schoen» es zapato en neerlandes (el Mirador de la Zapatilla de la Reina, nota 172) */
+const EXISTE_EN = { schoen: 'nl' };
 let fallos = 0, mirados = 0;
 const reFormas = new RegExp('(^|[^\\p{L}])(' + FORMAS.map(f => f.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|') + ')(?=$|[^\\p{L}])', 'giu');
 function mirar(nombre, txt) {
   mirados++;
   for (const m of txt.matchAll(reFormas)) {
+    const suyo = EXISTE_EN[m[2].toLowerCase()];
+    if (suyo && new RegExp('(^|/)' + suyo + '\\.json( |$)').test(nombre)) continue;
     fallos++;
     const i = m.index;
     console.log('  ' + nombre + ': «' + m[2] + '» · …' + txt.slice(Math.max(0, i - 40), i + 50).replace(/\s+/g, ' ') + '…');
