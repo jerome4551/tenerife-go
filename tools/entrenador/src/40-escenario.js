@@ -81,6 +81,7 @@
     /* el horizonte: cuanto más desde arriba se mira, más suelo se ve (y la tarima nunca se sale del suelo) */
     var hor = Math.round(Math.min(o[1] - 46 - 20 * cam.esc, o[1] - ryT * 1.1 - 8));
     if (this.soloFigura) hor = Math.max(hor, ALTO + 260);      /* de cerca, que no asome nada de lo de lejos */
+    hor = Math.max(hor, ALTO - 500);        /* con la lupa (nota 168) el horizonte se va muy arriba: el suelo, que mide 500, tiene que llegar abajo */
     if (this.horizonte !== hor) { this.horizonte = hor; this.ajustarAmbiente(); }
   };
   Escenario.n = 0;

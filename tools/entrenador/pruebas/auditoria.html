@@ -52,7 +52,11 @@ window.mandos = function () {
   sig.click(); mira('en pausa en el primer paso', 'entPlay', null);
   zona.click(); R.avanzar(1 / 30); mira('en marcha tras tocar el dibujo', 'entPausa', null);
   zona.click(); mira('en pausa a mitad de un paso', 'entPlay', null);
-  R.irA(N - 1); R.reproducir(); for (k = 0; k < 600 && !R.fin; k++) R.avanzar(1 / 30);
+  /* (nota 168) parado en el cierre ya no queda nada por ver: es el final. Y al final se llega también en marcha, desde el paso de antes */
+  R.irA(N - 1); mira('parado en el cierre', 'entPlay', 'entOtraVez');
+  var pinta = R.esc.pintar; R.esc.pintar = function () {};
+  R.irA(N - 2); R.reproducir(); for (k = 0; k < 3600 && !R.fin; k++) R.avanzar(1 / 30);
+  R.esc.pintar = pinta;
   mira('al acabar', 'entPlay', 'entOtraVez');
   ant.click(); mira('al volver atrás desde el final', 'entPlay', null);
   if (rot(gran) !== T('entPlay') || ico(gran) !== 'play') mal.push('al volver atrás desde el final: el botón grande, que no se ve, sigue diciendo «' + rot(gran) + '»');
@@ -239,6 +243,49 @@ window.entero = function (vista) {
            titulo: R.nombre.textContent, voz: R.bVoz.hidden ? 'sin' : 'con', mov: mov, gestos: Object.keys(gestos), tipos: Object.keys(tipos), ajenos: ajenos,
            dib: { estampa: dib.estampa, estampaSeguidos: dib.estampaSeguidos, marca: Math.round(dib.marca * 100) / 100, borron: Math.round(dib.borron * 100) / 100, fuera: dib.fuera, fueraEn: dib.fueraEn, mirados: dib.mirados, sale: Math.round(dib.sale * 10) / 10, saleEn: dib.saleEn, salidos: dib.salidos,
                   pleg: dib.plegN ? Math.round(100 * dib.pleg / dib.plegN) : 0 }, vistas: d.vistas.length, vistaN: d.vista };
+};
+/* LA PAUSA (nota 168): parado, y paso a paso con los mandos. De cada paso: que se lee entero; que el dibujo es el suyo (el mismo que se ve en
+   marcha al llegar a ese instante: cm entre los dos); que la cámara está en su sitio; que «Girar» llega al otro lado sin mover nada más; que
+   al reanudar sale del principio del paso; y que los mandos son los que tocan. El dibujo no se pinta (se mide la postura, y va seis veces más
+   deprisa); que se ve lo que se mide lo mira la app, en la sección 3. Y va: cuánto se aparta esa postura de la de salida (también los dedos, la
+   palma y la cara: hay pasos que solo giran la mano o la cabeza); al: en los que empiezan mandando subir o bajar, los cm que ha subido o bajado (menos de 0, al revés) */
+window.pausa = function () {
+  var R = window.R, d = R.dir, N = R.tramos.length, out = [], i, n, pinta = R.esc.pintar, D = function (a, b) { return Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]); };
+  var PT = function (E) { return [E.cab, E.pel, E.i.mun, E.d.mun, E.i.cod, E.d.cod, E.i.rod, E.d.rod, E.i.tob, E.d.tob]; };
+  var dif = function (A, B) { var a = PT(A), b = PT(B), m = 0; a.forEach(function (p, j) { m = Math.max(m, D(p, b[j])); }); return m; };
+  var LEJOS = function (E) { var s = function (p, v, n) { return [p[0] + v[0] * n, p[1] + v[1] * n, p[2] + v[2] * n]; }, r = PT(E).concat([s(E.cab, E.Bc[1], 12), s(E.cab, E.Bc[2], 12)]); [E.i, E.d].forEach(function (L) { r.push(L.dedos, s(L.mun, L.mano.palma, 8)); }); return r; };
+  var alto = function (E) { return [E.pel, E.cab, E.i.mun, E.d.mun, E.i.tob, E.d.tob].map(function (p) { return p[1]; }); };
+  var giro = function (a, b) { var x = (a - b) % 360; if (x > 180) x -= 360; if (x < -180) x += 360; return Math.abs(x); };
+  R.esc.pintar = function () {};
+  R.suena = true; for (i = 0; i < 30 * 6; i++) R.avanzar(1 / 30); R.pausar();
+  for (n = 1; n < N; n++) {
+    var t = R.tramos[n], a = t.accion, q = []; R.irA(n);
+    if (R.palabras.some(function (s) { return !s.classList.contains('ve'); }) || !R.palabras.length) q.push('no se lee entero');
+    var est = R.raiz.getAttribute('data-estado'), fin = n === N - 1; if (est !== (fin ? 'fin' : 'pausa')) q.push('dice «' + est + '»');
+    if ((!R.gran.hidden && getComputedStyle(R.gran).display !== 'none') !== fin) q.push('el botón grande'); if (R.chipPausa.hidden !== fin) q.push('el aviso «En pausa»');
+    if (t.tipo !== 'paso' || a === 'nota') { if (!R.barraMov.hidden || !R.bLupa.hidden || !R.bGirar.disabled) q.push('de cerca, sin barra, sin lupa y sin girar'); out.push({ n: n, q: q }); continue; }
+    var E = d.E, V = d.wB >= 1 && d.vistasB ? d.vistasB[d.vista] : d.vistas[d.vista], cam = R.esc.cam, dur = R.duraMov(), o = { n: n, q: q, mov: !!dur };
+    if (R.barraMov.hidden !== !dur) q.push('la barra del movimiento');
+    if (!d.vistasB && giro(V.rumbo, cam.rumbo) + Math.abs(V.ox - cam.ox) + Math.abs(V.oy - cam.oy) > 0.5) q.push('la cámara no está en su sitio');
+    if (d.vistas.length > 1) {
+      var t0 = [d.t, d.tau, R.tm, R.tt].join(), r0 = cam.rumbo, k = 0;
+      d.girar(); while (d.foto(1 / 60) && k < 240) k++;
+      if (!d.vistasB && Math.abs(giro(cam.rumbo, r0) - giro(d.vistas[d.vista].rumbo, r0)) > 0.5) q.push('girar no llega al otro lado'); if (d.E !== E || [d.t, d.tau, R.tm, R.tt].join() !== t0) q.push('girar mueve algo más que la cámara');
+      d.girar(); d.foto(0);
+    }
+    if (dur) {
+      /* en marcha desde ahí: el primer cuadro sale del principio del paso; y al llegar al instante que enseñaba la pausa, la misma postura */
+      var llega = d.tau, dt = 1 / 60, f, falta = function () { return d.modo === 'rep' ? ((llega - d.tau) % d.T + d.T) % d.T : d.modo === 'sec' ? llega - d.tau : 0; };
+      R.quieto = true; R.suena = true; R.avanzar(dt); if (Math.abs(d.tau - dt - R.vaDe(t.i).sale) > 0.03) q.push('al reanudar no sale del principio del paso');
+      var sale = LEJOS(d.E); o.va = Math.round(LEJOS(E).reduce(function (m, p, j) { return Math.max(m, D(p, sale[j])); }, 0) * 10) / 10;
+      var manda = /^(b[aá]j[ae]|descienda)/i.test(t.es || '') ? -1 : /^(s[uú]b[ae]|lev[aá]nt[ae]|el[eé]v[ae])/i.test(t.es || '') ? 1 : 0, de = alto(d.E), al = 0;
+      if (manda) { alto(E).forEach(function (y, j) { if (Math.abs(y - de[j]) > Math.abs(al)) al = y - de[j]; }); o.al = Math.round(manda * al * 10) / 10; }
+      for (k = 0, f = falta(); k < 1500 && f > dt * 0.5 && d.modo !== 'postura'; k++) { var g = f; d.cuadro(Math.min(dt, f), false); f = falta(); if (f > g + 0.5) break; }
+      o.cm = dif(E, d.E); R.suena = false; R.quieto = false;
+    } else o.cm = dif(E, d.K[d.meta]);
+    o.cm = Math.round(o.cm * 10) / 10; out.push(o);
+  }
+  R.esc.pintar = pinta; return out;
 };
 /* el vídeo entero, sin medir el dibujo, a velocidad normal o a cámara lenta (con su botón, «½×»): cuánto dura de verdad cada tramo,
    cuánto le falta a cada secuencia para acabar cuando entra el tramo siguiente (lo que sobra tras la última postura, si es quedarse

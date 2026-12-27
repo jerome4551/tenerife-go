@@ -1,12 +1,17 @@
   /* ───────────────────────── el reproductor ─────────────────────────
      El «vídeo» de un ejercicio: la cabecera (Jérôme saluda), un tramo por cada paso de la ficha
      (el texto del paso, tal cual, debajo; arriba, lo que ese paso describe) y el cierre. Con sus
-     mandos: pausa, paso a paso, despacio, girar y la voz del móvil. */
+     mandos: pausa, paso a paso, despacio, girar y la voz del móvil.
+     EN PAUSA (nota 168) se estudia: el paso se lee entero, cada paso enseña SU postura, «Girar» gira, una lupa acerca lo que el paso
+     nombra y con la barra de abajo se lleva a Jérôme por el movimiento con el dedo. */
   var ENT_UI = {
     "entCon": {"es": "Jérôme se lo enseña", "en": "Jérôme shows you how", "fr": "Jérôme vous montre", "de": "Jérôme zeigt es Ihnen", "it": "Jérôme Le mostra come", "nl": "Jérôme doet het voor", "zh": "热罗姆为您示范", "zht": "熱羅姆為您示範", "bg": "Жером ще ви покаже", "pl": "Jérôme pokazuje, jak to zrobić", "ro": "Jérôme vă arată"},
     "entVideo": {"es": "Vídeo del ejercicio", "en": "Exercise video", "fr": "Vidéo de l’exercice", "de": "Video zur Übung", "it": "Video dell’esercizio", "nl": "Video van de oefening", "zh": "动作视频", "zht": "動作影片", "bg": "Видео на упражнението", "pl": "Film z ćwiczeniem", "ro": "Videoclipul exercițiului"},
     "entPaso": {"es": "Paso {n} de {N}", "en": "Step {n} of {N}", "fr": "Étape {n} sur {N}", "de": "Schritt {n} von {N}", "it": "Passo {n} di {N}", "nl": "Stap {n} van {N}", "zh": "第 {n} 步，共 {N} 步", "zht": "第 {n} 步，共 {N} 步", "bg": "Стъпка {n} от {N}", "pl": "Krok {n} z {N}", "ro": "Pasul {n} din {N}"},
     "entPlay": {"es": "Reproducir", "en": "Play", "fr": "Lire", "de": "Abspielen", "it": "Riproduci", "nl": "Afspelen", "zh": "播放", "zht": "播放", "bg": "Пусни", "pl": "Odtwórz", "ro": "Redați"},
+    "entEnPausa": {"es": "En pausa", "en": "Paused", "fr": "En pause", "de": "Angehalten", "it": "In pausa", "nl": "Gepauzeerd", "zh": "已暂停", "zht": "已暫停", "bg": "На пауза", "pl": "Wstrzymano", "ro": "În pauză"},
+    "entMover": {"es": "Mover el ejercicio a mano", "en": "Move through the exercise by hand", "fr": "Faire défiler l’exercice à la main", "de": "Übung von Hand durchgehen", "it": "Scorrere l’esercizio a mano", "nl": "Met de hand door de oefening gaan", "zh": "手动拖动，查看动作", "zht": "手動拖曳，查看動作", "bg": "Преминаване през упражнението с ръка", "pl": "Ręczne przewijanie ćwiczenia", "ro": "Parcurgerea manuală a exercițiului"},
+    "entLupa": {"es": "Ver de cerca", "en": "Close-up", "fr": "Voir de près", "de": "Aus der Nähe ansehen", "it": "Vedere da vicino", "nl": "Van dichtbij bekijken", "zh": "放大查看", "zht": "放大查看", "bg": "Поглед отблизо", "pl": "Zbliżenie", "ro": "Vedere de aproape"},
     "entPausa": {"es": "Pausa", "en": "Pause", "fr": "Pause", "de": "Pause", "it": "Pausa", "nl": "Pauze", "zh": "暂停", "zht": "暫停", "bg": "Пауза", "pl": "Pauza", "ro": "Pauză"},
     "entAnt": {"es": "Paso anterior", "en": "Previous step", "fr": "Étape précédente", "de": "Vorheriger Schritt", "it": "Passo precedente", "nl": "Vorige stap", "zh": "上一步", "zht": "上一步", "bg": "Предишна стъпка", "pl": "Poprzedni krok", "ro": "Pasul anterior"},
     "entSig": {"es": "Paso siguiente", "en": "Next step", "fr": "Étape suivante", "de": "Nächster Schritt", "it": "Passo successivo", "nl": "Volgende stap", "zh": "下一步", "zht": "下一步", "bg": "Следваща стъпка", "pl": "Następny krok", "ro": "Pasul următor"},
@@ -51,6 +56,7 @@
 '.tgv-chip svg { width: 14px; height: 14px; flex: none; }',
 '.tgv-hueco { flex: 1; }',
 '.tgv-rep { min-width: 28px; justify-content: center; font-variant-numeric: tabular-nums; }',
+'.tgv-chip[hidden], .tgv[data-estado="pausa"] .tgv-rep { display: none; }',
 /* la cabecera y el cierre: el título, en grande */
 '.tgv-titulo { position: absolute; z-index: 3; left: 16px; right: 16px; bottom: 16px; display: grid; gap: 4px; pointer-events: none; opacity: 0; transform: translateY(10px); transition: opacity .35s ease, transform .45s cubic-bezier(.2,.9,.3,1); }',
 '.tgv-titulo.ve { opacity: 1; transform: none; }',
@@ -71,13 +77,33 @@
 '.tgv-zona { position: absolute; z-index: 1; top: 0; bottom: 0; border: 0; padding: 0; margin: 0; background: transparent; cursor: pointer; }',
 '.tgv-zona.izq { left: 0; width: 28%; } .tgv-zona.cen { left: 28%; width: 44%; } .tgv-zona.der { right: 0; width: 28%; }',
 '.tgv-zona:focus-visible { outline: 3px solid #F5C76B; outline-offset: -6px; border-radius: 22px; }',
-/* el botón grande del centro: al empezar, en pausa y al acabar */
-'.tgv-gran { position: absolute; z-index: 5; left: 50%; top: 50%; width: 76px; height: 76px; margin: -38px 0 0 -38px; border-radius: 50%; border: 0; background: linear-gradient(180deg, #f6d268, #D4AF37); color: #171106; display: grid; place-items: center; box-shadow: 0 10px 28px rgba(10,16,32,.4); cursor: pointer; transition: transform .2s ease, opacity .2s ease; }',
-'.tgv-gran svg { width: 34px; height: 34px; }',
+/* el botón grande: al empezar y al acabar. En pausa no (nota 168): caía justo encima del cuerpo, que es lo que se está mirando; se reanuda
+   con el botón dorado de abajo o tocando el dibujo, y arriba pone «En pausa». Al empezar, en el hueco que deja el título (--gy y --gd salen
+   de colocar(): en un móvil estrecho, con un nombre de tres líneas, le caía encima). Al acabar, abajo a la derecha: en el centro le tapaba la
+   boca a Jérôme en los tres cierres; el título le deja su sitio */
+'.tgv-gran { position: absolute; z-index: 5; left: 50%; top: var(--gy, 50%); width: var(--gd, 76px); height: var(--gd, 76px); margin: calc(var(--gd, 76px) / -2) 0 0 calc(var(--gd, 76px) / -2); padding: 0; border-radius: 50%; border: 0; background: linear-gradient(180deg, #f6d268, #D4AF37); color: #171106; display: grid; place-items: center; box-shadow: 0 10px 28px rgba(10,16,32,.4); cursor: pointer; transition: transform .2s ease, opacity .2s ease; }',
+'.tgv-gran svg { width: 45%; height: 45%; }',
+'.tgv[data-estado="fin"] .tgv-gran { left: auto; right: 12px; top: auto; bottom: 12px; width: 60px; height: 60px; margin: 0; }',
+'.tgv-titulo.cierre .tgv-nombre, .tgv-titulo.cierre .tgv-etiquetas { padding-right: 64px; }',
+'.tgv-titulo.cierre .tgv-kicker { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }',
+/* (sin el sitio y el nivel, «¡Su turno!» queda a la altura del botón, y el nombre del ejercicio, siempre por encima de él) */
+'.tgv-titulo.justo .tgv-etiquetas { display: none; } .tgv-titulo.cierre.justo .tgv-nombre { display: flex; align-items: center; min-height: 58px; }',
 '.tgv-gran:active { transform: scale(.94); }',
 '.tgv-gran[hidden] { display: none; }',
 /* (nota 170) en pausa dentro de un paso, el dibujo queda libre: el botón grande solo sale en la portada y al acabar */
 '.tgv-libre .tgv-gran { display: none; }',
+/* en pausa: la lupa, y la barra con la que se lleva a Jérôme por el movimiento (en el hueco que el encuadre deja por abajo) */
+'.tgv-lupa { position: absolute; z-index: 4; right: 10px; top: 58px; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: rgba(13,20,36,.55); color: #fff; display: grid; place-items: center; cursor: pointer; -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); transition: background .15s ease, color .15s ease; }',
+'.tgv-lupa svg { width: 22px; height: 22px; }',
+'.tgv-lupa[aria-pressed="true"] { background: #F5C76B; color: #171106; }',
+'.tgv-lupa[aria-pressed="true"] .tgv-mas, .tgv-lupa[hidden], .tgv-desliza[hidden] { display: none; }',
+'.tgv-desliza { position: absolute; z-index: 4; left: 8px; right: 8px; bottom: 0; height: 44px; cursor: ew-resize; touch-action: pan-y; --p: 0; }',
+'.tgv-desliza input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; pointer-events: none; }',
+'.tgv-pista { position: absolute; left: 6px; right: 6px; bottom: 13px; height: 10px; border-radius: 5px; background: rgba(13,20,36,.6); overflow: hidden; pointer-events: none; }',
+'.tgv-pista::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: calc(16px + (100% - 32px) * var(--p)); background: #D4AF37; }',
+'.tgv-pomo { position: absolute; left: calc(6px + (100% - 40px) * var(--p)); bottom: 4px; width: 28px; height: 28px; border-radius: 50%; background: linear-gradient(180deg, #f6d268, #D4AF37); color: #171106; display: grid; place-items: center; box-shadow: 0 3px 10px rgba(10,16,32,.45); pointer-events: none; }',
+'.tgv-pomo svg { width: 18px; height: 18px; }',
+'.tgv-desliza input:focus-visible ~ .tgv-pomo, .tgv-lupa:focus-visible { outline: 3px solid #fff; outline-offset: 2px; box-shadow: 0 0 0 5px rgba(13,20,36,.8); }',
 /* el corte entre dos planos: una cortinilla dorada que cruza */
 '.tgv-corte { position: absolute; z-index: 6; inset: -4px -30%; background: linear-gradient(100deg, rgba(212,175,55,0) 0%, #D4AF37 22%, #F5C76B 50%, #D4AF37 78%, rgba(212,175,55,0) 100%); transform: translateX(-120%) skewX(-12deg); pointer-events: none; will-change: transform; }',
 /* debajo: el paso y los mandos */
@@ -102,7 +128,7 @@
 '.tgv-sep { flex: 1 1 0; min-width: 0; }',
 '.tgv .tgv-solo-lector { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }',
 '@media (max-height: 700px) { .tgv-musc { order: 1; } .tgv-mandos { order: 2; } }',
-'@media (prefers-reduced-motion: reduce) { .tgv-titulo, .tgv-musc, .tgv-paso-t .tgv-pal, .tgv-btn, .tgv-gran { transition: none; } }'
+'@media (prefers-reduced-motion: reduce) { .tgv-titulo, .tgv-musc, .tgv-paso-t .tgv-pal, .tgv-btn, .tgv-gran, .tgv-lupa { transition: none; } }'
   ].join('\n');
   function ponerEstilosV() {
     if (document.getElementById('tgv-estilos')) return;
@@ -117,6 +143,8 @@
     girar: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.6-5.9"/><path d="M20.4 3.6v4.6h-4.6"/></svg>',
     voz: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path d="M15.5 9.2a4 4 0 0 1 0 5.6"/><path d="M18 6.8a7.4 7.4 0 0 1 0 10.4"/></svg>',
     otra: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.6-5.9"/><path d="M3.6 3.6v4.6h4.6"/></svg>',
+    lupa: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.3"/><path d="M15.2 15.2L20 20M8 10.5h5"/><path class="tgv-mas" d="M10.5 8v5"/></svg>',
+    lados: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.6 7.5L4 12l4.6 4.5M15.4 7.5L20 12l-4.6 4.5"/></svg>',
     bombilla: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1 2V16h5.2v-.2c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/></svg>',
     mano: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 11V5.5a1.5 1.5 0 0 1 3 0V10M10 10V4a1.5 1.5 0 0 1 3 0v6M13 10V5a1.5 1.5 0 0 1 3 0v7M16 9.5a1.5 1.5 0 0 1 3 0V14a7 7 0 0 1-7 7 6 6 0 0 1-5-2.6L4 14a1.5 1.5 0 0 1 2.4-1.8L7 13"/></svg>'
   };
@@ -126,14 +154,16 @@
     [/gl[uú]teos?/, ['gluteos']], [/abdomen|ombligo/, ['abdomen']], [/zona lumbar|espalda|columna|tronco/, ['espalda']], [/\bpecho\b/, ['pecho']],
     [/om[oó]platos?|esc[aá]pulas?|hombros?/, ['hi', 'hd']], [/codos?/, ['ci', 'cd']], [/mu[ñn]ecas?|manos?|palmas?|agarr|dedos/, ['mi', 'md']], [/cabeza|cuello|barbilla/, ['cab']]
   ];
-  function nombrados(texto) {
+  function nombrados(texto, cuantos) {
     var t = String(texto || '').toLowerCase(), halla = [];
     NOMBRA.forEach(function (q) { var m = q[0].exec(t); if (m) halla.push([m.index, q[1]]); });
     halla.sort(function (a, b) { return a[0] - b[0]; });
     var r = [];
-    halla.slice(0, 2).forEach(function (h) { r = r.concat(h[1]); });
+    halla.slice(0, cuantos || 2).forEach(function (h) { r = r.concat(h[1]); });
     return r;
   }
+  /* un paso de repetición: 'rep', o { rep: desde qué instante } */
+  function esRep(a) { return a === 'rep' || !!(a && a.rep != null); }
   function el(tag, cls, txt) { var n = document.createElement(tag); if (cls) n.className = cls; if (txt != null) n.textContent = txt; return n; }
 
   /* datos: { id, nombre, pasos: [texto…], pasosEs: [texto en castellano…] (para los anillos), prim: [grupos], sec: [grupos],
@@ -223,7 +253,8 @@
     this.chipPaso = el('span', 'tgv-chip'); cab.appendChild(this.chipPaso);
     cab.appendChild(el('span', 'tgv-hueco'));
     this.chipRep = el('span', 'tgv-chip tgv-rep tgv-oculto', '0'); this.chipRep.setAttribute('aria-hidden', 'true'); cab.appendChild(this.chipRep);
-    escena.appendChild(cab);
+    this.chipPausa = el('span', 'tgv-chip'); this.chipPausa.innerHTML = ICO.pausa; this.chipPausa.appendChild(document.createTextNode(T('entEnPausa'))); this.chipPausa.hidden = true; cab.appendChild(this.chipPausa);
+    escena.appendChild(cab); this.cajaEsc = escena; this.cajaCab = cab;
     /* el título (cabecera y cierre) */
     var tit = el('div', 'tgv-titulo'); this.titulo = tit;
     this.kicker = el('span', 'tgv-kicker', T('entCon')); tit.appendChild(this.kicker);
@@ -246,6 +277,11 @@
     this.gran = el('button', 'tgv-gran'); this.gran.type = 'button'; this.gran.innerHTML = ICO.play; this.gran.setAttribute('aria-label', T('entPlay'));
     this.gran.addEventListener('click', function () { if (yo.fin) yo.irA(0); yo.reproducir(); });
     escena.appendChild(this.gran);
+    /* en pausa: la lupa y la barra del movimiento */
+    this.bLupa = el('button', 'tgv-lupa'); this.bLupa.type = 'button'; this.bLupa.innerHTML = ICO.lupa; this.bLupa.setAttribute('aria-label', T('entLupa')); this.bLupa.title = T('entLupa'); this.bLupa.hidden = true;
+    this.bLupa.addEventListener('click', function () { yo.deCerca(!yo.dir.lupa); });
+    escena.appendChild(this.bLupa);
+    this.montarBarra(escena);
     this.corte = el('div', 'tgv-corte'); escena.appendChild(this.corte);
     /* debajo: la leyenda de músculos (en su fila: ya no va sobre el dibujo), el paso y los mandos; en una pantalla baja,
        el paso, la leyenda y los mandos (el orden lo cambia la hoja de estilo, no esto) */
@@ -268,8 +304,7 @@
     mandos.appendChild(el('span', 'tgv-sep'));
     this.bLento = boton('', '', T('entLento'), function () { yo.lento = !yo.lento; yo.dir.vel = yo.lento ? LENTO : 1; yo.bLento.setAttribute('aria-pressed', yo.lento ? 'true' : 'false'); }, '½×');
     this.bLento.setAttribute('aria-pressed', 'false');
-    this.bGirar = boton('', ICO.girar, T('entGirar'), function () { yo.dir.girar(); });
-    if (this.dir.vistas.length < 2) this.bGirar.disabled = true;
+    this.bGirar = boton('', ICO.girar, T('entGirar'), function () { yo.dir.girar(); if (!yo.suena) yo.asentar(); });
     this.bVoz = boton('', ICO.voz, T('entVozOn'), function () { yo.voz(!yo.conVoz); });
     this.bVoz.setAttribute('aria-pressed', 'false');
     if (!this.hayVoz()) this.bVoz.hidden = true;
@@ -281,6 +316,7 @@
 
     this.cajaPaso = paso;
     this.n = 0; this.tt = 0; this.tm = 0; this.suena = false; this.fin = false; this.lento = false; this.conVoz = false; this.antes = 0; this.raf = 0;
+    this.rafCam = 0; this.posado = false;
     this.dir.alRepetir = function (r) { yo.chipRep.textContent = '\u00d7 ' + r; yo.chipRep.classList.toggle('tgv-oculto', !yo.repVisible); };
     this.dir.aBusto(true);
     this.entrar(0, true);
@@ -289,10 +325,14 @@
     this._cuadro = function (ahora) { yo.cuadro(ahora); };
     /* solo corre mientras se ve */
     if ('IntersectionObserver' in window) {
-      this.io = new IntersectionObserver(function (es) { yo.visible = es[0].isIntersecting; if (!yo.visible && yo.suena) yo.pausar(); });
+      this.io = new IntersectionObserver(function (es) { yo.visible = es[0].isIntersecting; if (yo.visible) yo.medir(); else if (yo.suena) yo.pausar(); });
       this.io.observe(escena);
     }
     this.visible = true;
+    /* y al bloquear el móvil o cambiar de aplicación, se para (nota 168): el dibujo se quedaba quieto solo, pero la voz del sistema se corta
+       sin avisar, y el vídeo se pasaba hasta 22 s en el mismo paso esperando a que acabara */
+    this._tapa = function () { if (document.hidden) yo.pausar(); };
+    document.addEventListener('visibilitychange', this._tapa);
     this.medir();
     this._medir = function () { yo.medir(); };
     window.addEventListener('resize', this._medir);
@@ -303,12 +343,30 @@
   Reproductor.prototype.medir = function () {
     var c = this.cajaPaso, t = this.pasoT, ancho = t.clientWidth, max = 0, yo = this;
     if (!ancho) return;
+    this.colocar();
     if (this.anchoMedido === ancho) return;
     var p = document.createElement('p'); p.className = 'tgv-paso-t'; p.style.cssText = 'position:absolute;visibility:hidden;left:0;top:0;width:' + ancho + 'px';
     c.style.position = 'relative'; c.appendChild(p);
     this.tramos.forEach(function (q) { if (q.tipo !== 'paso') return; p.textContent = ''; if (q.accion === 'nota') p.appendChild(el('b', '', yo.T('entConsejo'))); p.appendChild(document.createTextNode(q.texto)); max = Math.max(max, p.offsetHeight); });
     c.removeChild(p);
     if (max) { c.style.minHeight = Math.ceil(max + 26) + 'px'; this.anchoMedido = ancho; }
+  };
+  /* el título y el botón de empezar, cada uno en su hueco (nota 168). El título, por debajo de la barbilla: con un nombre largo, en un móvil
+     estrecho, se subía encima de la cara; ahora baja de letra lo justo y, si ni así cabe, se quedan fuera el sitio, el nivel y el material, que
+     ya van en la ficha, encima del vídeo (en el cierre, donde ya salieron al empezar, eso va antes que bajar de letra). El botón, entre la
+     cabecera y el título: en el centro si cabe; si no, más arriba y algo más pequeño (nunca menos de 44) */
+  Reproductor.prototype.colocar = function () {
+    var alto = this.cajaEsc.clientHeight, fin = this.tramos[this.n].tipo === 'cierre', tit = this.titulo, nom = this.nombre;
+    if (!alto || (this.n && !fin)) return;
+    var cabe = function () { return tit.offsetTop >= alto * 0.57; };
+    var letra = function () { nom.style.fontSize = ''; [27, 24, 22].forEach(function (px) { if (!cabe()) nom.style.fontSize = px + 'px'; }); };
+    nom.style.fontSize = ''; tit.classList.remove('justo');
+    if (!fin) letra();
+    if (!cabe()) { tit.classList.add('justo'); letra(); }
+    if (this.n) return;
+    var techo = this.cajaCab.offsetTop + this.cajaCab.offsetHeight + 6, suelo = tit.offsetTop - 8, d = entre(suelo - techo, 44, 76);
+    this.gran.style.setProperty('--gd', d + 'px');
+    this.gran.style.setProperty('--gy', Math.max(techo + d / 2, Math.min(alto / 2, suelo - d / 2)).toFixed(1) + 'px');
   };
   Reproductor.prototype.hayVoz = function () {
     try {
@@ -321,21 +379,131 @@
   Reproductor.prototype.reproducir = function () {
     if (this.suena) return;
     if (this.fin) { this.fin = false; this.entrar(0); }
-    this.suena = true; this.gran.hidden = true;
+    this.suena = true; cancelAnimationFrame(this.rafCam);
+    this.dir.lupa = null;
     this.medir();
-    this.bPlay.innerHTML = ICO.pausa; this.bPlay.setAttribute('aria-label', this.T('entPausa')); this.zCen.setAttribute('aria-label', this.T('entPausa'));
-    this.rotulos();
+    this.pintarEstado();
     this.antes = performance.now();
     if (this.conVoz && this.vozPendiente) this.decir(this.vozPendiente);
     this.raf = requestAnimationFrame(this._cuadro);
   };
+  /* (nota 168) al pararlo, lo que estaba a medias se acaba: la cortinilla (se quedaba parada tapando el dibujo) y el cambio de plano que
+     llevaba dentro, y las palabras del paso que aún no habían salido (se quedaban sin salir: con el vídeo parado no se leía el paso) */
   Reproductor.prototype.pausar = function () {
     if (!this.suena) return;
     this.suena = false; cancelAnimationFrame(this.raf);
-    this.gran.hidden = false; this.gran.innerHTML = this.fin ? ICO.otra : ICO.play; this.gran.setAttribute('aria-label', this.T(this.fin ? 'entOtraVez' : 'entPlay'));
-    this.bPlay.innerHTML = ICO.play; this.bPlay.setAttribute('aria-label', this.T('entPlay')); this.zCen.setAttribute('aria-label', this.T('entPlay'));
+    var g = this.pendiente; this.pendiente = null; this.quitarCorte();
+    if (g) { g(); this.dir.cuadro(0, true); }
+    this.textoEntero();
     this.callar();
+    this.alFinal();
+    this.pintarEstado();
+    this.asentar();
+  };
+  /* parado en el cierre ya no queda nada por ver: es el final, con su «Ver otra vez» */
+  Reproductor.prototype.alFinal = function () { if (this.n === this.tramos.length - 1) { this.fin = true; this.tramos[this.n].barra.classList.add('hecho'); } };
+  Reproductor.prototype.quitarCorte = function () { this.corteT = null; this.corte.style.transform = ''; };
+  Reproductor.prototype.textoEntero = function () { this.palabras.forEach(function (w) { w.classList.add('ve'); }); this.palN = this.palabras.length; };
+  /* en qué anda (sin empezar, en marcha, en pausa o acabado), y lo que se ve en pausa. Lo que dice cada mando y cuándo sale el botón
+     grande, en rotulos() (nota 170), que se llama solo desde aquí */
+  Reproductor.prototype.pintarEstado = function () {
+    var t = this.tramos[this.n], e = this.suena ? 'marcha' : this.fin ? 'fin' : this.n || this.tt ? 'pausa' : 'inicio', enPausa = e === 'pausa';
+    var ejercicio = t.tipo === 'paso' && t.accion !== 'nota', foco = document.activeElement;
+    if (this.raiz.getAttribute('data-estado') !== e) this.raiz.setAttribute('data-estado', e);
+    this.dir.enPausa = enPausa;
     this.rotulos();
+    this.chipPausa.hidden = !enPausa;
+    /* de cerca no hay nada que girar: Jérôme mira a quien le escucha */
+    this.bGirar.disabled = !ejercicio || this.dir.vistas.length < 2;
+    this.bLupa.hidden = !(enPausa && ejercicio && nombrados(t.es, 1).length);
+    this.bLupa.setAttribute('aria-pressed', this.dir.lupa ? 'true' : 'false');
+    this.barraMov.hidden = !(enPausa && this.duraMov());
+    this.pintarBarra();
+    /* quien va con el teclado o con un lector de pantalla estaba en un botón que se ha ido: pasa al de abajo, que hace lo mismo */
+    if (foco && (foco === this.gran && (this.gran.hidden || this.gran.parentNode.classList.contains('tgv-libre')) || foco === this.bLupa && this.bLupa.hidden || foco === this.barraIn && this.barraMov.hidden)) this.bPlay.focus({ preventScroll: true });
+  };
+  /* en pausa, la cámara va hasta su sitio (al girar, con la lupa) y ahí se queda. El ejercicio no se mueve */
+  Reproductor.prototype.asentar = function () {
+    var yo = this, antes = performance.now();
+    cancelAnimationFrame(this.rafCam);
+    var paso = function (ahora) {
+      if (yo.suena) return;
+      var dt = entre((ahora - antes) / 1000, 0.001, 0.1); antes = ahora;
+      if (yo.dir.foto(dt)) yo.rafCam = requestAnimationFrame(paso);
+    };
+    if (!this.suena) this.rafCam = requestAnimationFrame(paso);
+  };
+  /* lo que dura el movimiento de este paso (0: es una postura, o Jérôme de cerca) */
+  Reproductor.prototype.duraMov = function () {
+    var t = this.tramos[this.n], a = t.accion;
+    if (t.tipo !== 'paso' || a === 'nota') return 0;
+    return esRep(a) ? (this.dir.rep.length ? this.dir.T : 0) : a && a.sec ? a.sec.reduce(function (n, q) { return n + q[1]; }, 0) : 0;
+  };
+  /* en pausa, cada paso enseña SU postura: adonde lleva su movimiento (poses, en el Director) */
+  Reproductor.prototype.posar = function () {
+    var t = this.tramos[this.n], a = t.accion, d = this.dir;
+    this.esc.cab.hablar(0); this.posado = false;
+    if (t.tipo === 'cabecera') d.posar(0);
+    else if (t.tipo === 'cierre' || a === 'nota') { d.posar(d.dura()); this.posado = true; }
+    else { d.posar(this.vaDe(t.i).llega, this.vaDe(t.i).sale); this.posado = !!this.duraMov(); }
+    this.ponerCara(); d.foto(0);
+    this.pintarBarra();
+  };
+  Reproductor.prototype.vaDe = function (i) {
+    if (!this.van) { var ps = this.tramos.filter(function (q) { return q.tipo === 'paso'; }); this.van = this.dir.poses(ps.map(function (q) { return q.accion; }), ps.map(function (q) { return q.es; })); }
+    return this.van[i] || { sale: 0, llega: 0 };
+  };
+  /* al reanudar desde esa postura, el paso empieza por el principio */
+  Reproductor.prototype.alPrincipio = function () {
+    var t = this.tramos[this.n], a = t.accion, d = this.dir;
+    this.posado = false;
+    if (t.tipo !== 'paso' || a === 'nota') { if (this.gesto) this.gesto(); return; }
+    if (esRep(a)) { d.aRep(0); d.posar(this.vaDe(t.i).sale, this.vaDe(t.i).sale); }
+    else if (a && a.sec) { d.aSecuencia(a.sec, a.desde); d.posar(0); }
+    d.marcar(nombrados(t.es)); this.esc.cab.hablar(Math.min(1.6, t.dur * 0.3));
+  };
+  /* ── la lupa ── */
+  Reproductor.prototype.deCerca = function (si) {
+    var t = this.tramos[this.n], que = nombrados(t.es, 1);
+    this.dir.lupa = si && !this.suena && que.length ? que : null;
+    this.bLupa.setAttribute('aria-pressed', this.dir.lupa ? 'true' : 'false');
+    this.asentar();
+  };
+  /* ── la barra del movimiento: un control deslizante de los de siempre (con las flechas del teclado y con los lectores de pantalla), y
+     encima el dedo, que vale en cualquier punto y no solo en el pomo ── */
+  Reproductor.prototype.montarBarra = function (escena) {
+    var yo = this, c = el('div', 'tgv-desliza'), i = el('input'), pomo = el('span', 'tgv-pomo'), dedo = null, x0 = null, u = 0, pide = 0;
+    i.type = 'range'; i.min = 0; i.max = 100; i.step = 1; i.value = 0; i.setAttribute('aria-label', this.T('entMover')); pomo.innerHTML = ICO.lados;
+    c.appendChild(i); c.appendChild(el('span', 'tgv-pista')); c.appendChild(pomo); c.hidden = true;
+    i.addEventListener('input', function () { yo.llevar(i.value / 100); });
+    var va = function (ev) {
+      var r = c.getBoundingClientRect(); u = entre((ev.clientX - r.left - 20) / Math.max(1, r.width - 40), 0, 1);
+      if (!pide) pide = requestAnimationFrame(function () { pide = 0; yo.llevar(u); });
+    };
+    /* con el dedo, hasta que se va de lado (o se levanta donde estaba) no se mueve nada: puede que quiera bajar por la ficha */
+    c.addEventListener('pointerdown', function (ev) { if (ev.button || dedo != null) return; dedo = ev.pointerId; try { c.setPointerCapture(dedo); } catch (e) {} x0 = ev.pointerType === 'mouse' ? null : ev.clientX; if (x0 == null) va(ev); });
+    c.addEventListener('pointermove', function (ev) { if (ev.pointerId !== dedo) return; if (x0 != null && Math.abs(ev.clientX - x0) < 4) return; x0 = null; va(ev); });
+    c.addEventListener('pointerup', function (ev) { if (ev.pointerId !== dedo) return; dedo = null; if (x0 != null) va(ev); });
+    ['pointercancel', 'lostpointercapture'].forEach(function (n) { c.addEventListener(n, function (ev) { if (ev.pointerId === dedo) dedo = null; }); });
+    this.barraMov = c; this.barraIn = i; escena.appendChild(c);
+  };
+  /* lleva a Jérôme a un punto del movimiento (de 0 a 1). De ahí sigue, si se reanuda: el instante lo ha elegido quien mira */
+  Reproductor.prototype.llevar = function (u) {
+    var t = this.tramos[this.n], a = t.accion, d = this.dir, dur = this.duraMov();
+    if (this.suena || !dur) return;
+    cancelAnimationFrame(this.rafCam);
+    if (esRep(a)) d.aRep(0); else if (d.modo !== 'sec') d.aSecuencia(a.sec, a.desde);
+    d.posar(u * dur, this.vaDe(t.i).sale); this.posado = false; this.salida = null;      /* lo que el paso fuera a esperar (nota 170), desde ahí */
+    if (this.ponerCara()) d.foto(0);
+    /* una secuencia va a la par que su paso: el reloj del paso se pone donde ella, o no le daría tiempo a acabar */
+    if (!esRep(a)) { this.tm = Math.min(d.tau, t.dur); t.barra.firstChild.style.width = (entre(this.tm / t.dur, 0, 1) * 100).toFixed(1) + '%'; }
+    this.pintarBarra();
+  };
+  Reproductor.prototype.pintarBarra = function () {
+    if (this.barraMov.hidden) return;
+    /* (una secuencia acabada deja a Jérôme en su última postura: el final de la barra) */
+    var dur = this.duraMov(), d = this.dir, u = d.modo === 'postura' ? 1 : entre(d.tau / dur, 0, 1);
+    this.barraMov.style.setProperty('--p', u.toFixed(4)); this.barraIn.value = Math.round(u * 100);
   };
   Reproductor.prototype.alternar = function () { if (this.suena) this.pausar(); else this.reproducir(); };
   /* (nota 170) LOS MANDOS DICEN LO QUE HACEN. El icono, el nombre que oye un lector de pantalla y el rótulo de cada mando salen
@@ -348,9 +516,11 @@
      «hidden», que sigue queriendo decir lo de siempre: el vídeo está en marcha (así lo leen las pruebas de la app). */
   Reproductor.prototype.rotulos = function () {
     var T = this.T, t = this.tramos[this.n], rot = T(this.suena ? 'entPausa' : 'entPlay'), deOtra = this.fin && !this.suena;
-    this.bPlay.innerHTML = this.suena ? ICO.pausa : ICO.play; this.bPlay.setAttribute('aria-label', rot); this.bPlay.title = rot;
+    /* (nota 168) el icono, solo cuando cambia: rehacerlo con el dedo encima, justo al pasar de paso, podía comerse el toque */
+    var icono = function (b, i) { if (b._ico !== i) { b._ico = i; b.innerHTML = ICO[i]; } };
+    icono(this.bPlay, this.suena ? 'pausa' : 'play'); this.bPlay.setAttribute('aria-label', rot); this.bPlay.title = rot;
     this.zCen.setAttribute('aria-label', rot);
-    this.gran.innerHTML = deOtra ? ICO.otra : ICO.play; this.gran.setAttribute('aria-label', T(deOtra ? 'entOtraVez' : 'entPlay'));
+    icono(this.gran, deOtra ? 'otra' : 'play'); this.gran.setAttribute('aria-label', T(deOtra ? 'entOtraVez' : 'entPlay'));
     this.gran.hidden = !!this.suena;
     this.gran.parentNode.classList.toggle('tgv-libre', !this.suena && !(deOtra || (t && t.tipo === 'cabecera')));
   };
@@ -370,7 +540,8 @@
   };
   /* avanza el tiempo (lo usa también la grabación, cuadro a cuadro) */
   Reproductor.prototype.avanzar = function (dt) {
-    var t = this.tramos[this.n];
+    var t = this.tramos[this.n], yo = this;
+    if (this.posado) { this.posado = false; if (this.dir.busto) this.alPrincipio(); else this.cortar(function () { yo.alPrincipio(); }); }
     this.tt += dt;
     /* el reloj del tramo va a la velocidad de lo que se está viendo, que es la del Director. A cámara lenta («½×») el ejercicio va
        más despacio y su paso dura en proporción: se ve lo mismo que a velocidad normal (la secuencia entera, las mismas repeticiones),
@@ -406,15 +577,18 @@
         else { if (this.salida == null) t.mas = 0; this.entrar(this.n + 1); }
       }
     }
-    /* la cara: según el esfuerzo */
-    var d = this.dir, cab = this.esc.cab, nivel = this.datos.nivel || 1;
-    if (!d.busto) {
-      var emo = d.esf > 0.55 ? (nivel >= 2 ? 'esfuerzo' : 'concentra') : (d.modo === 'rep' ? 'concentra' : 'atento');
-      if (d.modo === 'rep' && d.tramo && d.tramo.de === d.tramo.a && d.esf < 0.3) emo = 'contento';
-      if (cab.emo !== emo) cab.emocion(emo);
-      cab.sudar(nivel >= 3 && d.modo === 'rep');
-    }
-    d.cuadro(dt, false);
+    this.ponerCara();
+    this.dir.cuadro(dt, false);
+  };
+  /* la cara: según el esfuerzo. Dice si ha cambiado */
+  Reproductor.prototype.ponerCara = function () {
+    var d = this.dir, cab = this.esc.cab, nivel = this.datos.nivel || 1, emo;
+    if (d.busto) return false;
+    emo = d.esf > 0.55 ? (nivel >= 2 ? 'esfuerzo' : 'concentra') : (d.modo === 'rep' ? 'concentra' : 'atento');
+    if (d.modo === 'rep' && d.tramo && d.tramo.de === d.tramo.a && d.esf < 0.3) emo = 'contento';
+    cab.sudar(nivel >= 3 && d.modo === 'rep');
+    if (cab.emo === emo) return false;
+    cab.emocion(emo); return true;
   };
   /* (nota 170) EL CIERRE NO SE LLEVA UNA REPETICIÓN QUE AÚN NO SE HA VISTO ENTERA. Un paso dura lo que se tarda en leerlo, y la
      repetición «da las vueltas que quepan». Pero a veces no cabe ni una (el curl alterno: la vuelta son los dos brazos, 8,4 s, y su
@@ -455,9 +629,9 @@
   };
   Reproductor.prototype.irA = function (n) {
     n = entre(n, 0, this.tramos.length - 1);
-    this.fin = false;
-    this.entrar(n);
-    if (!this.suena) { this.dir.cuadro(0.016, true); this.gran.innerHTML = ICO.play; }
+    this.fin = false; this.dir.lupa = null;
+    this.entrar(n, false, true);
+    if (!this.suena) { cancelAnimationFrame(this.rafCam); this.posar(); this.alFinal(); this.pintarEstado(); }
   };
   /* el corte de plano: la cortinilla cruza y, cuando tapa, se cambia */
   Reproductor.prototype.cortar = function (f) {
@@ -466,12 +640,14 @@
     this.corteT = 0;
     this.pendiente = f; this.pendT = 0.25;       /* se cambia de plano cuando la cortinilla tapa (lo cuenta avanzar) */
   };
-  /* entra en un tramo */
-  Reproductor.prototype.entrar = function (n, sinCorte) {
+  /* entra en un tramo. salta: ha llegado con los mandos, y no porque el anterior haya acabado. Entonces el paso puede empezar lejos de donde
+     está Jérôme (de pie, y el paso empieza tumbado): se cambia con la cortinilla, como de un plano a otro. Hasta la nota 168 el dibujo
+     se deformaba de una postura a otra en medio segundo, con los pies resbalando: a más de 40 cm, en 1.289 de los 2.928 saltos posibles */
+  Reproductor.prototype.entrar = function (n, sinCorte, salta) {
     var yo = this, T = this.T, d = this.dir, cab = this.esc.cab, t = this.tramos[n], antes = this.tramos[this.n];
     if (this.pendiente) { var g = this.pendiente; this.pendiente = null; g(); }
-    if (!this.suena) { this.corteT = null; this.corte.style.transform = ''; }
-    this.n = n; this.tt = 0; this.tm = 0;
+    if (!this.suena) this.quitarCorte();
+    this.n = n; this.tt = 0; this.tm = 0; this.posado = false; this.gesto = null;
     this.tramos.forEach(function (q, i) { q.barra.classList.toggle('hecho', i < n); q.barra.firstChild.style.width = i < n ? '100%' : '0%'; });
     this.bAnt.disabled = n === 0; this.bSig.disabled = n === this.tramos.length - 1;
     var N = this.tramos.length - 2;
@@ -486,17 +662,18 @@
       trozos.forEach(function (w) { if (/^\s+$/.test(w)) cont.appendChild(document.createTextNode(w)); else if (w) { var s = el('span', 'tgv-pal', w); cont.appendChild(s); yo.palabras.push(s); } });
       if (aparte) yo.pasoT.appendChild(cont);
       yo.pasoL.textContent = (titulo ? titulo + '. ' : '') + texto;
-      if (yo.quieto) yo.palabras.forEach(function (s) { s.classList.add('ve'); });
+      if (yo.quieto || !yo.suena) yo.textoEntero();
     };
-    var plano = function (busto, f) { if (d.busto !== busto && !sinCorte) yo.cortar(function () { d.aBusto(busto); f(); }); else { d.aBusto(busto); f(); } };
-    this.titulo.classList.toggle('ve', t.tipo !== 'paso' || false);
+    var lejos = false;
+    var plano = function (busto, f) { if ((d.busto !== busto || lejos) && !sinCorte) yo.cortar(function () { d.aBusto(busto); f(); }); else { d.aBusto(busto); f(); } };
+    this.titulo.classList.toggle('ve', t.tipo !== 'paso' || false); this.titulo.classList.toggle('cierre', t.tipo === 'cierre');
     var conMusc = t.tipo === 'paso' && t.accion !== 'nota';
     if (!conMusc) this.musc.classList.add('tgv-oculto');
     this.chipRep.classList.add('tgv-oculto'); this.repVisible = false;
     if (t.tipo === 'cabecera') {
       this.chipPaso.textContent = T('entVideo');
       this.kicker.textContent = T('entCon'); this.nombre.textContent = this.datos.nombre;
-      this.titulo.classList.add('ve');
+      this.titulo.classList.add('ve'); this.colocar();
       escribir('', ICO.mano, '', this.datos.nombre);
       this.pasoT.textContent = ''; this.pasoT.appendChild(el('b', '', this.datos.nombre)); this.palabras = [];
       var et = (this.datos.etiquetas || []).join(' · '); if (et) this.pasoT.appendChild(document.createTextNode(et));
@@ -505,10 +682,11 @@
     } else if (t.tipo === 'cierre') {
       this.chipPaso.textContent = T('entVideo');
       var fr = T('entFin' + (1 + (this.hash() % N_FIN)));
-      this.kicker.textContent = this.datos.nombre; this.nombre.textContent = T('entTurno');
+      this.kicker.textContent = this.datos.nombre; this.nombre.textContent = T('entTurno'); this.colocar();
       escribir('', ICO.mano, T('entTurno'), fr, true);
-      var deCerca = d.busto;
-      plano(true, function () { d.gesto(d.gestoPara('cierre', yo.hash() >>> 3), !deCerca); d.marcar([]); });
+      var deCerca = d.busto, cierra = function (deGolpe) { d.gesto(d.gestoPara('cierre', yo.hash() >>> 3), deGolpe); d.marcar([]); };
+      this.gesto = function () { cierra(false); };
+      plano(true, function () { cierra(!deCerca); });
       this.decir(T('entTurno') + ' ' + fr);
     } else {
       var a = t.accion;
@@ -517,13 +695,15 @@
       if (a === 'nota') {
         escribir('', ICO.bombilla, T('entConsejo'), t.texto);
         /* un consejo corto, con el índice en alto; uno largo, explicándolo con la mano abierta (por el texto en castellano: igual en todos los idiomas) */
-        var yaCerca = d.busto;
-        plano(true, function () { d.gesto(d.gestoPara('consejo', (t.es || t.texto).length > 110 ? 1 : 0), !yaCerca); cab.hablar(Math.min(t.dur - 0.6, 3.2)); d.marcar([]); });
+        var yaCerca = d.busto, consejo = function (deGolpe) { d.gesto(d.gestoPara('consejo', (t.es || t.texto).length > 110 ? 1 : 0), deGolpe); cab.hablar(Math.min(t.dur - 0.6, 3.2)); d.marcar([]); };
+        this.gesto = function () { consejo(false); };
+        plano(true, function () { consejo(!yaCerca); });
       } else {
         escribir(String(t.i + 1), '', '', t.texto);
+        lejos = !!salta && this.suena && !d.busto && d.lejosDe(a) > 25;
         plano(false, function () {
-          var desdeBusto = antes && (antes.tipo !== 'paso' || antes.accion === 'nota');
-          if (a === 'rep' || (a && a.rep != null)) {
+          var desdeBusto = lejos || (antes && (antes.tipo !== 'paso' || antes.accion === 'nota'));
+          if (esRep(a)) {
             if (desdeBusto) { d.aPostura(d.inicio, 0); d.cuadro(0.001, true); }
             if (d.modo !== 'rep') { d.aRep(desdeBusto ? 0 : 0.6); if (a.rep != null) d.tau = a.rep; yo.rep0 = d.reps; }
             /* la cuenta de repeticiones no sale en lo que no se cuenta (una carrera: sinCuenta) */
@@ -540,7 +720,7 @@
       this.decir(t.texto);
     }
     this.salida = null;
-    this.rotulos();
+    this.pintarEstado();
   };
   /* un número fijo por ejercicio, para elegir su frase de cierre */
   Reproductor.prototype.hash = function () { var s = this.datos.id || '', h = 0; for (var i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) >>> 0; return h; };
@@ -575,10 +755,11 @@
     try { if (this.conVoz && window.speechSynthesis) window.speechSynthesis.cancel(); } catch (e) {}
     this.esc.cab.hablar(0);
   };
-  Reproductor.prototype.tema = function (t) { this.raiz.setAttribute('data-tema', t === 'noche' ? 'noche' : 'dia'); this.esc.ambiente(this.esc.nombreAmb, t); if (!this.suena) this.dir.cuadro(0.016, true); };
+  Reproductor.prototype.tema = function (t) { this.raiz.setAttribute('data-tema', t === 'noche' ? 'noche' : 'dia'); this.esc.ambiente(this.esc.nombreAmb, t); if (!this.suena) this.dir.foto(0); };
   Reproductor.prototype.quitar = function () {
-    this.pausar(); this.callar();
+    this.pausar(); this.callar(); cancelAnimationFrame(this.rafCam);
     window.removeEventListener('resize', this._medir);
+    document.removeEventListener('visibilitychange', this._tapa);
     try { if (this._voces) window.speechSynthesis.removeEventListener('voiceschanged', this._voces); } catch (e) {}
     if (this.io) this.io.disconnect();
     if (this.lienzo) { try { this.lienzo.soltar(); } catch (e) {} this.lienzo = null; }

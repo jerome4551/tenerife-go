@@ -267,6 +267,17 @@ que ha esperado queda en `tramo.mas`. La vuelta que se entra a medias (`{ rep: 2
 anterior: cerrarla es haberla visto entera. **Al escribir una repetición más larga que eso** (un paseo, unas zancadas que van y
 vuelven): una pausa (`['a', 0.3]`) después de cada gesto que deba verse entero, para que el paso tenga dónde irse.
 
+**En pausa** (nota 168) se mira con calma. Con los mandos, parado, cada paso enseña lo suyo: el texto entero y la postura a la que ese paso
+lleva. Esa postura no se escribe: la busca `poses()`, en `60-director.js`, con lo que dice el paso («baje», «suba», «vuelva») y con lo que se
+mueve cada punto del cuerpo (de una postura mantenida, ella misma; de una repetición, el punto más lejano del camino que ese verbo describe; de
+una secuencia, su final, o lo más lejos de donde salió si vuelve al principio). Cuando la cuenta no acierta —se ha mirado paso a paso en los
+859— el nombre de la postura va a mano en `ENSENA`, una tabla corta: `'id': { paso: 'postura' }`. **Al hacer una coreografía, pásela parada, paso
+a paso: si un paso no enseña lo que dice, añada su línea a esa tabla.** Lo demás, parado: `mirar()` mueve solo la cámara (por eso «Girar» gira
+en pausa); la **lupa** acerca el encuadre a lo que nombra el paso, y no sale si no nombra nada (`conLupa`); y la **barra** lleva a Jérôme por el
+movimiento con el dedo (`posar(tau)`: un instante de la repetición, de la secuencia o del gesto, con todo ya en su sitio). Al reanudar, el paso
+empieza por su principio, detrás de la cortinilla. El botón grande del centro sale solo al empezar y al acabar, donde no tapa ni la cara ni el
+nombre (`colocar`). Lo mide `pausa()`, en `pruebas/auditoria.html`, con todos los vídeos; y en la app, `tools/probar_cuerpo.js` (168).
+
 La repetición no vuelve a empezar de un paso `'rep'` al siguiente: sigue por donde iba. `{ rep: 2.1 }` solo cuenta
 cuando se llega a ese paso desde una postura o una secuencia (o saltando a él con los mandos).
 

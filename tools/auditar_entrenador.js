@@ -58,6 +58,8 @@
  *    quedaría a medias al entrar el paso siguiente (la cuenta se coteja con lo que dura cada paso en el reproductor). Y A CÁMARA LENTA
  *    («½×», 14 de noviembre de 2026) se ve lo mismo, más despacio: el paso dura lo que su movimiento, la repetición va al acabar cada
  *    paso por el mismo punto, y de cerca todo dura lo mismo (con unos de muestra; en un pase parcial, con todos los que se piden).
+ *    Y EN PAUSA (nota 168), paso a paso con los mandos, en todos: el texto se lee entero, el dibujo es el de su paso (adonde lleva, no de
+ *    donde sale), la cámara está en su sitio, «Girar» gira sin mover nada más, y al reanudar el paso empieza por su principio.
  *    Y EL MOVIMIENTO, medido en cada cuadro:
  *    lo clavado no se mueve (el pie en el suelo, la mano en la barra) aunque Jérôme respire y
  *    reparta el peso; nada se teletransporta de un cuadro al siguiente; respira; la cabeza y el
@@ -588,6 +590,24 @@ const huella = pasos => crypto.createHash('sha256').update(pasos.join('\n'), 'ut
     ok(Object.keys(GRUPOS).length === LANGS.length && !leyMal.length && leyVistas === idsVideo.length * LANGS.length && !leyAltaP.length && leyVistasP > 0,
       'la leyenda de músculos, con los nombres de la app en los once idiomas (' + leyVistas + ' vistas, a 320 × 640): en su fila, sin pisar el dibujo, la tarjeta del paso ni los mandos, ni salirse de ancho; en esa pantalla, que es baja, detrás de la tarjeta del paso, y en una alta (' + leyVistasP + ' vistas a 390 × 844), justo debajo del vídeo', leyMal.concat(leyAltaP).slice(0, 6));
     info('la leyenda más alta: ' + leyAlta[0] + ' px · ' + leyAlta[1]);
+    /* EN PAUSA (nota 168): los tramos de todos los vídeos, parados, uno a uno (window.pausa, en pruebas/auditoria.html). Los cm: lo que hay
+       entre el dibujo parado y el mismo instante en marcha. En una postura mantenida, el reparto del peso y un agarre que aún no se ha
+       cerrado mueven algo las manos (hasta 13,3 cm con una barra en los hombros); antes, el dibujo era el de otro paso: hasta metro y medio */
+    {
+      const malP = []; let tr = 0, conMov = 0, peorP = [0, ''], mandan = 0; const todosP = [], paradosP = [], otroP = [], quietosP = [];
+      for (let n = 0; n < idsVideo.length; n++) {
+        const id = idsVideo[n]; if (n % 25 === 24) await limpiar();
+        if (!(await pg.evaluate(a => window.montar(a, 'es', 'dia'), id))) { malP.push(id + ': no se monta'); continue; }
+        const suyos = await pg.evaluate(() => window.pausa()), conSitio = suyos.filter(p => p.mov); if (conSitio.length && conSitio.every(p => p.va < 1)) quietosP.push(id);
+        suyos.forEach(p => { tr++; const que = id + ', tramo ' + p.n; if (p.mov) { conMov++; if (p.va < 1) paradosP.push(que); } if (p.al != null) { mandan++; if (p.al < 2) otroP.push(que + ' (' + p.al + ' cm)'); } if (p.cm != null) { todosP.push(p.cm); if (p.cm > peorP[0]) peorP = [p.cm, id + ', tramo ' + p.n]; if (p.cm > 14) p.q.push('el dibujo está a ' + p.cm + ' cm del suyo'); } if (p.q.length) malP.push(id + ', tramo ' + p.n + ': ' + p.q.join('; ')); });
+      }
+      todosP.sort((a, b) => a - b);
+      ok(!malP.length && tr > idsVideo.length * 2, 'en pausa, paso a paso con los mandos (' + tr + ' tramos de ' + idsVideo.length + ' vídeos, ' + conMov + ' con movimiento): el texto entero, el dibujo de su paso, la cámara en su sitio, «Girar» gira sin mover nada más, y al reanudar se empieza por el principio', malP.slice(0, 6));
+      /* que ese dibujo es el del paso y no el de donde sale: si poses() fallara, lo de arriba no lo vería. Ningún vídeo se queda quieto en todos
+         sus pasos; y en el total, los que no se mueven (mantener, cerrar la mano) y los que mandan bajar y lo que más se mueve sube, son pocos */
+      ok(!quietosP.length && (PARCIAL || paradosP.length <= conMov * 0.03 && otroP.length <= mandan * 0.1), 'y esa postura es adonde lleva el paso, no de donde sale: de los ' + conMov + ' con movimiento, ' + (conMov - paradosP.length) + ' se han ido de su sitio; de los ' + mandan + ' que empiezan mandando subir o bajar, ' + (mandan - otroP.length) + ' suben o bajan; y ningún vídeo se queda quieto en todos', quietosP.slice(0, 6).concat(paradosP.slice(0, 4), otroP.slice(0, 4)));
+      info('lo que hay entre el dibujo parado y el mismo instante en marcha: la mediana, ' + todosP[Math.floor(todosP.length / 2)] + ' cm; lo más, ' + peorP[0] + ' cm (' + peorP[1] + ')');
+    }
     const peros = [], gestos = {}, tope = {}, dibujo = [], plegados = [], salen = [], arrimados = [], piezas = {}, noCopia = [], otraDur = []; let pasados = 0, cuadros = 0, mirados = 0, girados = 0, borron = 99, encuadrados = 0, cotejados = 0;
     /* (nota 170) las veces que un vídeo deja una repetición que se cuenta por un plano de cerca: con una vuelta entera, o sin ella
        porque le quedaba lejos; y las que la deja sin haberla enseñado entera teniéndola cerca, o a medio gesto */
@@ -771,10 +791,11 @@ const huella = pasos => crypto.createHash('sha256').update(pasos.join('\n'), 'ut
       if (g) { await p.evaluate(q => document.querySelector('#cuerpo-panel .tgc-fila[data-g="' + q + '"]').click(), g); await p.waitForTimeout(1800); }
       return abre;
     };
-    const fichaDe = (p, id) => p.evaluate(q => document.querySelector('#tgc-ej-lista .tgc-ej-fila[data-id="' + q + '"]').click(), id);
+    /* (nota 168) se espera a que la lista tenga esa fila: con esperas fijas, en una máquina cargada se tocaba antes de que estuviera */
+    const fichaDe = async (p, id) => { const fila = '#tgc-ej-lista .tgc-ej-fila[data-id="' + id + '"]'; await p.waitForSelector(fila, { state: 'attached', timeout: 20000 }); return p.evaluate(q => document.querySelector(q).click(), fila); };
     /* ¿se ha puesto en marcha? (el botón grande se va y la barra avanza). Se espera a que pase, con un tope: con una espera fija de
        1,2 s, una máquina cargada daba un rojo que no era (16-11-2026) */
-    const enMarcha = p => p.waitForFunction(() => { const b = document.querySelector('#tgc-ej-video .tgv-gran'), w = document.querySelector('#tgc-ej-video .tgv-barras b'); return !!b && b.hidden && !!w && parseFloat(w.style.width) > 0; }, null, { timeout: 8000 }).then(() => true, () => false);
+    const enMarcha = p => p.waitForFunction(() => { const b = document.querySelector('#tgc-ej-video .tgv'), w = document.querySelector('#tgc-ej-video .tgv-barras b'); return !!b && b.getAttribute('data-estado') === 'marcha' && !!w && parseFloat(w.style.width) > 0; }, null, { timeout: 8000 }).then(() => true, () => false);
     const conVideo = (PARCIAL ? idsVideo[0] : ids.filter(id => EJ[id].g[0] === 'pecho')[0]) || ids[0], grupo = EJ[conVideo].g[0];
     const abierto = await hastaElGrupo(pg, '');
     ok(abierto, '«Su cuerpo» se abre');
@@ -988,7 +1009,7 @@ const huella = pasos => crypto.createHash('sha256').update(pasos.join('\n'), 'ut
     };
     const oscuro = await chromium.launch(Object.assign({}, opc, { args: opc.args.concat(['--blink-settings=forceDarkModeEnabled=true']) }));
     const malS = [], refs = {}, medidas = [];
-    let momentos = 0, coste = null;
+    let momentos = 0, coste = null, enPausa = 0;
     try {
       for (const [modo, b] of [['samsung', nav], ['otro', nav], ['forzado', oscuro]]) {
         const ctx = await b.newContext(Object.assign({ viewport: { width: 360, height: 780 }, deviceScaleFactor: 2, serviceWorkers: 'block' }, modo === 'otro' ? {} : { userAgent: UA_SAMSUNG }));
@@ -1032,6 +1053,18 @@ const huella = pasos => crypto.createHash('sha256').update(pasos.join('\n'), 'ut
               return { caja: [b.x, b.y, b.width, b.height] }; });
             const f = await fotos(pg, r), d = await compara(pg, f.lienzo, f.svg, 2);
             if (!IGUAL(d)) malS.push('samsung · ' + id + ': con el vídeo en marcha el canvas no se repinta solo (' + CIFRAS(d) + ')');
+            /* (nota 168) y en pausa, sin pedírselo tampoco: al pasar de paso, al girar, con la lupa y al llevar a Jérôme con la barra */
+            let antes = f;
+            /* de paso, al que tenga la postura más distinta de la que hay: con uno cualquiera, en un vídeo que vuelve a estar de pie no cambiaba nada */
+            const alMasLejano = () => { const R = window.R, P = () => { const E = R.dir.E; return [E.pel, E.cab, E.i.mun, E.d.mun, E.i.tob, E.d.tob]; }, de = P(); let q = 1, m = -1;
+              R.tramos.forEach((t, n) => { if (t.tipo !== 'paso' || t.accion === 'nota') return; R.irA(n); const x = P().reduce((v, p, j) => Math.max(v, Math.hypot(p[0] - de[j][0], p[1] - de[j][1], p[2] - de[j][2])), 0); if (x > m) { m = x; q = n; } }); R.irA(q); };
+            for (const [que, hace] of [['al pasar de paso', alMasLejano], ['al girar', () => window.R.raiz.querySelectorAll('.tgv-mandos .tgv-btn')[4].click()], ['con la lupa', () => window.R.bLupa.click()], ['con la barra', () => window.R.llevar(0.15)]]) {
+              await pg.evaluate(hace); await pg.waitForTimeout(1400);
+              const g = await fotos(pg, r), dp = await compara(pg, g.lienzo, g.svg, 2), cambia = await compara(pg, g.lienzo, antes.lienzo, 0);
+              if (!IGUAL(dp)) malS.push('samsung · ' + id + ': en pausa, ' + que + ', el canvas no se repinta (' + CIFRAS(dp) + ')');
+              if (!(cambia.media > 0.5)) malS.push('samsung · ' + id + ': la prueba no vale, en pausa, ' + que + ', el dibujo no cambia (' + CIFRAS(cambia) + ')');
+              antes = g; enPausa++;
+            }
             /* lo que cuesta pintarlo: 60 cuadros, solo el canvas, y con la CPU frenada ×4 */
             const mide = () => pg.evaluate(() => { const R = window.R, e = R.raiz.querySelector('.tgv-escena'); R.irA(2); let t = 0; for (let k = 0; k < 60; k++) { R.avanzar(1 / 30); const t0 = performance.now(); e.tgvLienzo.dibujar(); t += performance.now() - t0; } return t / 60; });
             const normal = await mide(), cdp = await ctx.newCDPSession(pg);
@@ -1044,7 +1077,7 @@ const huella = pasos => crypto.createHash('sha256').update(pasos.join('\n'), 'ut
         await ctx.close();
       }
     } finally { await oscuro.close(); }
-    ok(!malS.length && momentos >= MUESTRA.reduce((n, id) => n + TEMAS(id).length, 0) * 4 + 4, 'Samsung Internet: el vídeo en un canvas (' + (PARCIAL ? 'los ' + MUESTRA.length + ' del pase parcial' : MUESTRA.join(', ')) + '; ' + momentos + ' momentos, de día y de noche, y con el modo oscuro forzado): el mismo dibujo que el SVG (la mayor diferencia media, ' + (medidas.length ? Math.max(...medidas).toFixed(2) : '–') + ' de 255), se repinta solo con el vídeo en marcha, el modo oscuro no lo cambia y en otro navegador no hay canvas', malS.slice(0, 6));
+    ok(!malS.length && enPausa === 4 && momentos >= MUESTRA.reduce((n, id) => n + TEMAS(id).length, 0) * 4 + 4, 'Samsung Internet: el vídeo en un canvas (' + (PARCIAL ? 'los ' + MUESTRA.length + ' del pase parcial' : MUESTRA.join(', ')) + '; ' + momentos + ' momentos, de día y de noche, y con el modo oscuro forzado; y ' + enPausa + ' en pausa): el mismo dibujo que el SVG (la mayor diferencia media, ' + (medidas.length ? Math.max(...medidas).toFixed(2) : '–') + ' de 255), se repinta solo con el vídeo en marcha, el modo oscuro no lo cambia y en otro navegador no hay canvas', malS.slice(0, 6));
     if (coste) info('pintar el canvas, un cuadro: ' + coste[0].toFixed(1) + ' ms de media; con la CPU frenada ×4, ' + coste[1].toFixed(1) + ' ms (como mucho 30 veces por segundo)');
   }
   await nav.close();

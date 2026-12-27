@@ -990,7 +990,7 @@
       this.tau += dt * v;
       if (this.tau >= this.T) { this.tau -= this.T; this.reps++; if (this.alRepetir) this.alRepetir(this.reps); }
       var r = this.mezclaRep(this.tau); E = r.E; A = r.A; B = r.B; e = r.e; clavos = r.clavos; tr = this.tramo;
-      this.esf += ((this.tramo.esf ? 1 : 0) - this.esf) * (1 - Math.exp(-dt * 7));
+      this.esf += ((this.tramo.esf ? 1 : 0) - this.esf) * (this.posando ? 1 : 1 - Math.exp(-dt * 7));
     } else if (this.modo === 'sec') {
       this.tau = Math.min(this.secT, this.tau + dt * v);
       var s = this.sec[this.sec.length - 1];
@@ -1001,12 +1001,12 @@
       /* (29-11-2026) co.aguanta: las posturas que se mantienen dentro de una secuencia (el segundo lado de lo que se hace de un lado y
          después del otro) enseñan el esfuerzo como la isométrica */
       var agu = s.de === s.a && this.co && this.co.aguanta && this.co.aguanta.indexOf(s.a) >= 0;
-      this.esf += ((agu ? 0.8 : 0) - this.esf) * (1 - Math.exp(-dt * (agu ? 4 : 5)));
+      this.esf += ((agu ? 0.8 : 0) - this.esf) * (this.posando ? 1 : 1 - Math.exp(-dt * (agu ? 4 : 5)));
       if (this.tau >= this.secT) { this.modo = 'postura'; this.w = 1; }
     } else {
       E = this.K[this.meta] || this.K.listo; A = B = E;
       if (this.co && this.meta !== 'listo' && !this.suelto(this.meta)) clavos = this.clavosDe(this.meta);
-      this.esf += ((this.co && this.co.isometrico && this.meta === this.co.isometrico ? 0.8 : 0) - this.esf) * (1 - Math.exp(-dt * 4));
+      this.esf += ((this.co && this.co.isometrico && this.meta === this.co.isometrico ? 0.8 : 0) - this.esf) * (this.posando ? 1 : 1 - Math.exp(-dt * 4));
     }
     /* de cerca presenta: ahí no hay barra que agarrar ni suelo que pisar */
     if (this.busto) clavos = null;
@@ -1049,6 +1049,13 @@
     E = this.sinGolpe(this.suave(E, this.despejar(E, clavos), dt, clavos), dt);
     this.E = E;
     this.vida.mide(E, parado ? 0 : dt);
+    this.eCam = e; this.trCam = tr;        /* con qué se ha hecho esta postura: la vuelve a mirar foto(), en pausa */
+    return this.mirar(E, dt, parado, v);
+  };
+  /* mira una postura y la pinta: la cámara, la cara, el material, la figura, la estela y los avisos. Sale de cuadro() y, en pausa, de
+     foto() (nota 168): la misma postura desde otro sitio, sin que avance nada */
+  Director.prototype.mirar = function (E, dt, parado, v) {
+    var esc = this.esc, e = this.eCam, tr = this.trCam;
     /* la cámara: hacia su vista, con suavidad; de cerca, se va acercando muy despacio */
     var cam = esc.cam, V = this.vistas[this.vista], kk = 1 - Math.exp(-dt * 5.5);
     /* del otro lado (co.vistaB y co.ladoB): la cámara va de un juego de vistas al otro a la vez que el cuerpo se da la vuelta. Sin memoria:
@@ -1069,9 +1076,11 @@
       if (!parado) this.tBusto += dt;
       var cerca = quieto() ? 0 : CURVA.suave(entre(this.tBusto / 5, 0, 1));
       V = { rumbo: this.vBusto.rumbo, picado: this.vBusto.picado, esc: this.vBusto.esc * (1 + BUSTO.acerca * cerca), mira: this.vBusto.mira, ox: this.vBusto.ox, oy: this.vBusto.oy + BUSTO.baja * cerca };
-    }
+    } else if (this.lupa) V = this.conLupa(E, V);
     if (this.salto) { kk = 1; this.salto = false; }
     var dr = V.rumbo - cam.rumbo; while (dr > 180) dr -= 360; while (dr < -180) dr += 360;
+    /* lo que le falta para llegar, en puntos del dibujo (foto, en pausa, para cuando ya no se ve que se mueva) */
+    this.faltaCam = Math.max(Math.abs(dr) * 2, Math.abs(V.esc - cam.esc) * 90, Math.abs(V.ox - cam.ox), Math.abs(V.oy - cam.oy), Math.abs(V.picado - cam.picado) * 2);
     cam.rumbo += dr * kk; cam.esc += (V.esc - cam.esc) * kk; cam.ox += (V.ox - cam.ox) * kk; cam.oy += (V.oy - cam.oy) * kk; cam.picado += (V.picado - cam.picado) * kk;
     cam.mira = mezcla(cam.mira, V.mira, kk);
     /* la mirada: a quien le escucha; cuando el paso nombra algo, un vistazo a eso; y, de cerca, no se queda clavada */
@@ -1121,6 +1130,205 @@
     this.pintarMarcas(E);
     return E;
   };
+  /* ───────────────────────── EN PAUSA (nota 168, 26 de diciembre de 2026) ─────────────────────────
+     Con el vídeo parado se estudia: se lee el paso, se mira su postura desde un lado y desde el otro, de cerca, y se pasa el movimiento
+     con el dedo. Hasta aquí, parado, la cámara no se movía («Girar» no hacía nada hasta reanudar) y, al ir de un paso a otro con los
+     mandos, el dibujo se quedaba en la postura del paso de antes: en 483 de los 826 vídeos, a más de 5 cm de la suya; en 385, a más de 20.
+     · foto(dt): la misma postura, con la cámara un poco más cerca de donde va. No avanza el reloj, ni el movimiento, ni la vida.
+       Devuelve si todavía le falta.
+     · posar(tau, sale): se queda en un instante de lo que esté haciendo (la repetición, la secuencia o un gesto), llegando de golpe: la
+       cámara en su sitio, el esfuerzo puesto y la estela de ese momento, desde donde salió su paso (sale; si no, desde el principio).
+     · poses(pasos): de cada paso, de qué instante sale su movimiento y a cuál llega. El que llega es el que enseña la pausa: «baje
+       despacio hasta casi tocar el suelo» enseña a Jérôme abajo, y no arriba, que es donde empieza. */
+  Director.prototype.foto = function (dt) {
+    if (!this.E) return false;
+    var ya = !(dt > 0) || quieto(); if (ya) this.salto = true;
+    this.mirar(this.E, dt || 0, true, 0);
+    if (!ya && this.faltaCam < 0.6) { this.salto = true; this.mirar(this.E, 0, true, 0); return false; }
+    return !ya;
+  };
+  Director.prototype.dura = function () { return this.modo === 'rep' ? this.T : this.modo === 'sec' ? this.secT : 0; };
+  Director.prototype.posar = function (tau, sale) {
+    var fin = this.dura();
+    if (fin) this.tau = entre(tau || 0, 0, fin - 0.001);        /* nunca al final del todo: ahí la repetición vuelve a empezar y la secuencia se acaba */
+    if (this.gestoDe) { this.tGesto = this.tau; this.caraN = 0; }
+    this.w = 1; this.Eprev = null; this.vida.corte(); this.cortes++; this.ap = null; this.gm = null; this.esc.cab.corte = true; this.salto = true;
+    this.posando = true; this.cuadro(0, true); this.posando = false;
+    if (fin && !this.busto) { this.estela(this.modo === 'rep' && sale <= this.tau ? this.tau - sale : this.tau); this.pintarRastro(this.E, 0, 0); }
+  };
+  /* la estela que habría si hubiera llegado hasta aquí andando: lo que lleva hecho de su paso (segundos), y no más de lo que se ve en
+     marcha (pintarRastro). Un punto cada 40 ms: con menos, el camino de una mano salía a trazos rectos */
+  Director.prototype.estela = function (hecho) {
+    var f = PUNTOS[this.rastroAhora], L = this.modo === 'rep' ? this.rep : this.sec, yo = this, P = [], k, t, metas = this.metas;
+    this.rastro = []; if (!f || !L) return;
+    var LB = this.co.rastroB && this.vistasB ? (this.co.ladoB || {}) : null, largoT = Math.min(hecho, this.T * 0.92, 4), n = Math.ceil(largoT * 25);
+    for (k = 0; k < n; k++) {
+      t = this.tau - largoT * (1 - k / n); if (t < 0) t += this.T;
+      var s = L[L.length - 1], i, u, e, A, B, E, c;
+      for (i = 0; i < L.length; i++) if (t < L[i].t0 + L[i].dur) { s = L[i]; break; }
+      u = entre((t - s.t0) / s.dur, 0, 1); e = s.curva(u); A = this.K[s.de]; B = this.K[s.a];
+      /* del otro lado se sigue otro punto: la estela empieza donde cambia */
+      if (LB && (((LB[s.de] || 0) + ((LB[s.a] || 0) - (LB[s.de] || 0)) * u >= 0.5) !== (this.rastroAhora === this.co.rastroB))) { P = []; continue; }
+      E = s.de === s.a ? A : mezclar(A, B, e); c = s.clavos ? s.clavos.map(clavo) : this.clavos;
+      P.push(f(c && c.length ? this.clavar(E, A, B, e, c) : E));
+    }
+    P.push(f(this.E));
+    this.rastro = P; this.metas = metas;
+    /* el material, donde estaba (al clavar una mano a una barra, la barra va con la postura que se mira) */
+    this.esc.material.forEach(function (m) { m.colocar(yo.E, yo.ctx); });
+  };
+  /* lo lejos que están dos posturas: lo que más se mueve de la cabeza (la barbilla, el tupé y la nariz), la cadera, los brazos hasta la punta
+     de los dedos y las piernas hasta la del pie (cm). Con los dedos y las puntas, también se ve lo que solo mueve la muñeca o el tobillo; y
+     con la palma, lo que solo gira la mano */
+  var PARTES = ['hom', 'cod', 'mun', 'dedos', 'rod', 'tob', 'talon', 'dedosPie'];
+  function puntosDe(E, espejo) {
+    var o = [E.pel, E.cab, mas(E.cab, aplicar(E.Bc, [0, 36, 0])), mas(E.cab, aplicar(E.Bc, [0, 14, 15]))];
+    (espejo ? ['d', 'i'] : LADOS).forEach(function (k) { PARTES.forEach(function (q) { o.push(E[k][q]); }); o.push(mas(E[k].mun, por(E[k].mano.palma, 8))); });
+    return o;
+  }
+  function cmEntre(A, B) { var m = 0, i; for (i = 0; i < A.length; i++) m = Math.max(m, largo(menos(A[i], B[i]))); return m; }
+  function lejosUna(A, B) { return cmEntre(puntosDe(A), puntosDe(B)); }
+  /* a cuánto está de donde empieza un paso (cm). Entre dos pasos de la misma repetición, a nada: sigue por donde iba */
+  Director.prototype.lejosDe = function (a) {
+    var n = this.inicio, t, i;
+    if (a === 'rep' || (a && a.rep != null)) {
+      if (this.modo === 'rep') return 0;
+      t = a.rep || 0; for (i = 0; i < this.rep.length; i++) if (t >= this.rep[i].t0 - 0.002) n = this.rep[i].de;
+    } else n = a && a.sec ? a.desde || n : a;
+    return this.E && this.K[n] ? lejosUna(this.E, this.K[n]) : 0;
+  };
+  /* adónde llega el movimiento que empieza en el instante «desde» de la repetición: sus tramos hasta la primera espera (un tramo de una
+     postura a ella misma) y, de sus posturas, la más lejana a la de salida; si varias lo están casi igual, la última (en una zancada, abajo
+     y no al apoyar el talón). Si no hay ninguna espera en toda la vuelta (una carrera), solo se mira hasta donde empieza el paso siguiente
+     («hasta», en segundos) o, si eso es largo, un segundo y pico, y vale la primera: esa zancada, y no la de otro momento de la carrera */
+  Director.prototype.llegada = function (desde, hasta) {
+    var L = this.rep, n = L.length, i = 0, k, r, sale, l, c = [], mx = 0, seguido = L.every(function (r) { return r.de !== r.a; }), t = 0;
+    while (i < n - 1 && desde >= L[i].t0 + L[i].dur - 0.002) i++;
+    if (desde >= L[n - 1].t0 + L[n - 1].dur - 0.002) i = 0;
+    if (L[i].de === L[i].a) i = (i + 1) % n;
+    if (!(hasta > 0)) hasta = this.T;
+    if (hasta > 3) hasta = 1.2;
+    sale = this.K[L[i].de];
+    for (k = 0; k < n; k++) {
+      r = L[(i + k) % n]; t += r.dur; if (r.de === r.a || (seguido && c.length && t > hasta + 0.01)) break;
+      l = lejosUna(sale, this.K[r.a]); mx = Math.max(mx, l); c.push([r.t0 + r.dur, l]);
+    }
+    if (seguido) c.reverse();
+    for (k = c.length - 1; k >= 0; k--) if (c[k][1] >= mx * 0.9) return c[k][0];
+    return L[i].t0 + L[i].dur;
+  };
+  /* LA FORMA de una postura, esté donde esté y mire adonde mire: cada punto visto desde la cadera (adelante, a un lado y arriba), y a qué
+     altura está la cadera. espejo: la misma con el lado izquierdo por el derecho */
+  function figuraDe(E, espejo) {
+    var f = E.Bp[2], n, l, P = puntosDe(E, espejo);
+    if (Math.abs(f[1]) > 0.75) f = por(E.Bp[1], f[1] > 0 ? -1 : 1);        /* tumbado: hacia dónde quedan la cabeza o los pies */
+    n = unidad([f[0], 0, f[2]], [0, 0, 1]); l = [n[2], 0, -n[0]];
+    return P.map(function (q, i) { if (!i) return [0, 0, q[1]]; var d = menos(q, E.pel); return [punto(d, n), punto(d, l) * (espejo ? -1 : 1), d[1]]; });
+  }
+  /* LO QUE MANDA EL PASO, por su texto en castellano: lo primero que dice que se haga, ¿es subir (1) o bajar (−1)? 0 si es otra cosa («tire…»,
+     «empuje… y bájela») o si no habla de eso. Lo que dice que NO se haga («no baje de los 90 grados») no cuenta */
+  var RE_SUBE = /\b(suba|s[uú]b[ae]l[oa]s?|eleve|el[eé]vel[oa]s?|levante|lev[aá]ntel[oa]s?|despegue|desp[eé]guel[oa]s?|salte|incorp[oó]rese|p[oó]ngase de pie|vuelva arriba|vuelva a subir)\b/i, RE_BAJA = /\b(baje|b[aá]j[ae]l[oa]s?|descienda|ag[aá]chese|d[eé]jese (caer|bajar)|vuelva a bajar)\b/i;
+  var OTRA_COSA = /\b(emp[uú]j[ae]\w*|tire|doble|d[oó]bl[ae]l[oa]s?|estire|est[ií]r[ae]l[oa]s?|gire|g[ií]r[ae]l[oa]s?|junte|lleve|ll[eé]vel[oa]s?|extienda|flexione|acerque|haga|aterrice|agarre|coja|sujete|salte de nuevo)\b/i;
+  function subeOBaja(texto) {
+    var t = String(texto || '').replace(/\bno (baje|suba|levante|eche)\b/gi, ''), s = RE_SUBE.exec(t), b = RE_BAJA.exec(t), o = OTRA_COSA.exec(t), i = Math.min(s ? s.index : 1e9, b ? b.index : 1e9);
+    if (i === 1e9 || (o && o.index <= i)) return 0;
+    return /\bsalte\b/i.test(t) || (s && s.index === i) ? 1 : -1;
+  }
+  /* de una postura a otra, ¿se sube o se baja? (cm: lo que más cambia de altura de la cadera, la cabeza, las manos y los pies) */
+  function subidaDe(A, B) {
+    var m = 0, v = function (a, b) { if (Math.abs(b[1] - a[1]) > Math.abs(m)) m = b[1] - a[1]; };
+    v(A.pel, B.pel); v(A.cab, B.cab); LADOS.forEach(function (k) { v(A[k].mun, B[k].mun); v(A[k].tob, B[k].tob); });
+    return m;
+  }
+  /* de una secuencia, qué instante enseña el paso. Lo normal es lo último, que es lo que deja hecho: «agárrela y bájela hasta el pecho»,
+     «mantenga y cambie de pierna» (ya en la otra). Pero si acaba como empezó, o en lo mismo con el otro lado, y por el camino hace lo suyo
+     («suba el brazo hasta la altura del hombro y bájelo; luego cambie de lado»), es lo más lejos que llega la primera vez.
+     texto: el del paso, en castellano. Si lo primero que manda es mantener, volver o cambiar, no hay nada suyo por el camino */
+  var SOLO_VUELVE = /^(mantenga|mant[eé]ng|aguante|cambie|repita|termine|al (terminar|acabar)|vuelva|haga (una|otra) (breve )?pausa|b[aá]j[ae]l[oa]s?\b|suba despacio hasta quedar)/i;
+  Director.prototype.finSec = function (sec, desde, texto) {
+    var yo = this, t = 0, n = sec.length - 1, A = this.K[desde] || this.K[this.inicio], fin = sec[n][0], F = this.K[fin] || A, de = figuraDe(A), c, k, mx = 0, coge, ido;
+    /* de cada parada, cuándo llega y cuánto se aparta su forma de la de salida (d) o de ella y su espejo (v) */
+    c = sec.map(function (s) { var f = yo.K[s[0]] || A, d = cmEntre(de, figuraDe(f)); t += s[1]; return { t: t, d: d, v: Math.min(d, cmEntre(de, figuraDe(f, true))) }; });
+    for (k = 0; k <= n; k++) mx = Math.max(mx, c[k].v);
+    /* «baje hasta que la rodilla casi toque el suelo, aguante un momento y vuelva» acaba de pie, y «vuelva arriba y cambie de pierna», otra vez
+       abajo. Si lo que manda es bajar (o subir), es lo primero que hace y al final no queda casi nada de eso: lo que más baja (o sube) esa
+       primera vez */
+    var manda = subeOBaja(texto), al = manda * subidaDe(A, F), mejor = null, x;
+    for (k = 0; manda && k <= n; k++) {
+      x = manda * subidaDe(A, this.K[sec[k][0]] || A);
+      if (mejor ? x < mejor[1] * 0.35 : x < -2) break;
+      if (x > 2 && (!mejor || x > mejor[1] + 1)) mejor = [c[k].t, x];
+    }
+    if (mejor && al < mejor[1] * 0.35 && mejor[1] > -al * 0.8) return mejor[0];
+    if (SOLO_VUELVE.test(texto || '')) return t;
+    if (c[n].v >= 12 || c[n].v >= mx * 0.35) return t;
+    /* empieza quieto en su postura y acaba en la del otro lado: el paso era mantenerla y cambiar */
+    if (sec[0][0] === desde && c[n].d >= 12 && /manteng|aguante/i.test(texto || '')) return t;
+    /* ha cogido algo que estaba esperando en su sitio (reposo), o ha dado unos pasos para colocarse: lo último */
+    coge = function (l) { return !!l && l.indexOf(desde) >= 0 && l.indexOf(fin) < 0; };
+    if (coge(this.co.reposo) || (this.co.material || []).some(function (m) { return m[1] && coge(m[1].reposoEn); })) return t;
+    ido = largo([F.pel[0] - A.pel[0], 0, F.pel[2] - A.pel[2]]);
+    if (ido > 15 && ido < 70) return t;
+    /* la primera vez que se va, hasta que vuelve */
+    for (k = 0, mx = 0; k <= n; k++) { if (mx > 3 && c[k].v < mx * 0.35) break; mx = Math.max(mx, c[k].v); }
+    for (n = k, k = 0; k < n; k++) if (c[k].v >= mx * 0.9) return c[k].t;
+    return t;
+  };
+  /* LO QUE SE DICE A MANO: en estos pasos el movimiento no dice bastante (saltos con cinco posturas en medio segundo, o el cambio de mano a mitad
+     del paso). De cada ejercicio, qué postura enseña cada paso: el nombre que tiene en su coreografía; la primera vez que se llega a ella */
+  var ENSENA = {
+    'aduccion-tumbado-lado': { 3: 'd' }, 'curl-muneca-inverso-lata-mesa': { 3: 'b' }, 'curl-muneca-botella-mesa': { 3: 'b' }, 'pronacion-supinacion-botella-mesa': { 3: 'pr' },
+    'elevacion-talon-una-pierna-escalon': { 3: 'a' }, 'puente-gluteos-una-pierna': { 3: 'b2' }, 'hip-thrust-una-pierna': { 3: 'b' }, 'escalador': { 2: 'b' },
+    'marcha-con-alcance-al-pie': { 3: 'a1' }, 'saltos-diagonales-adelante-atras': { 2: 'h2' }, 'zancada-salto': { 2: 's', 3: 'x', 4: 'b2' }, 'salto-cajon': { 3: 'l' },
+    'salto-horizontal': { 2: 'v', 3: 'l' }, 'salto-rodillas-pecho': { 3: 'l' }, 'salto-desde-primer-escalon': { 2: 'v', 3: 'l' }, 'salto-lateral-un-pie': { 2: 'v' },
+    'impulso-una-pierna-escalon': { 3: 'c' }, 'giro-ruso': { 3: 'g2' }, 'remo-inclinado-mancuernas': { 3: 'b' }, 'remo-meadows': { 4: 'b' }, 'elevaciones-laterales-mancuernas': { 4: 'b' },
+    'peso-muerto-una-pierna': { 4: 'a' },
+    /* «repita con la otra pierna», «en otras direcciones»: haciéndolo, y no quieto donde empieza y acaba */
+    'zancada-botellas': { 4: 'baja2' }, 'zancada-curl-botellas': { 4: 'baja2' }, 'alcances-una-pierna-reloj': { 3: 'r2' }, 'equilibrio-estrella': { 3: 't' }
+  };
+  /* pasos: las acciones de la coreografía. Los de repetición que van seguidos cuentan la misma repetición por partes («baje…», «suba…»):
+     cada uno sale de donde llega el anterior, o de su propio punto de partida ({ rep: tau }). Si son más que las llegadas de una vuelta,
+     los primeros se reparten el camino hasta la primera («lleve la cadera atrás», «baje hasta…», «suba»). Y si el paso manda subir y ahí
+     lo que viene es bajar (o al revés: «suba hasta donde pueda y bájela despacio», cuando el anterior ya había subido), enseña la siguiente */
+  Director.prototype.poses = function (pasos, textos) {
+    var out = [], i, j, k, t, a, n, m, q, ya, libre, antes, primera, manda, T = this.T, esRep = function (x) { return x === 'rep' || !!(x && x.rep != null); };
+    var L = this.rep, dicho = {}, llegaA = function (lista, nombre, desde) { var i, x = null; for (i = 0; i < lista.length; i++) if (lista[i].a === nombre) { x = lista[i].t0 + lista[i].dur; if (x >= desde - 0.002) return x; } return x; };
+    for (i in COREO) if (COREO[i] === this.co) dicho = ENSENA[i] || dicho;
+    for (i = 0; i < pasos.length; i++) {
+      a = pasos[i];
+      if (a && a.sec) { out[i] = { sale: 0, llega: this.finSec(a.sec, a.desde, textos && textos[i]) }; if (dicho[i + 1]) { t = 0; out[i].llega = llegaA(a.sec.map(function (q) { t += q[1]; return { a: q[0], t0: t - q[1], dur: q[1] }; }), dicho[i + 1], 0) || out[i].llega; } continue; }
+      if (!esRep(a) || !this.rep.length) { out[i] = null; continue; }
+      for (j = i; j < pasos.length && esRep(pasos[j]); j++) {}
+      n = j - i; libre = true; for (k = i + 1; k < j; k++) if (pasos[k].rep != null) libre = false;
+      t = a.rep || 0;
+      /* las llegadas de una vuelta, contando desde donde sale el primero */
+      m = 0; if (libre) { q = t; ya = {}; while (m < 40) { q = this.llegada(q); if (ya[q]) break; ya[q] = 1; m++; } }
+      antes = libre ? Math.max(0, n - Math.max(1, m)) : 0; primera = this.llegada(t);
+      var de0 = t, tramo = primera > t ? primera - t : primera + T - t;
+      for (k = i; k < j; k++) {
+        if (k > i && pasos[k].rep != null) t = pasos[k].rep;
+        if (k - i < antes) { q = de0 + tramo * (k - i + 1) / (antes + 1); if (q > T) q -= T; }
+        else {
+          q = this.llegada(t, k < j - 1 && pasos[k + 1].rep > t ? pasos[k + 1].rep - t : 0); manda = subeOBaja(textos && textos[k]);
+          if (manda && manda * subidaDe(this.enRep(t), this.enRep(q)) < -2) { ya = this.llegada(q); if (manda * subidaDe(this.enRep(q), this.enRep(ya)) > 2) { t = q; q = ya; } }
+        }
+        if (dicho[k + 1]) q = llegaA(L, dicho[k + 1], t) || q;
+        out[k] = { sale: t >= T - 0.002 ? 0 : t, llega: q }; t = q;
+      }
+      i = j - 1;
+    }
+    return out;
+  };
+  /* LA LUPA. Lo que nombra el paso (this.lupa: nombres de PUNTOS), al doble o más y en el centro, desde la vista que esté puesta. Sigue a
+     lo que mira si se mueve. Sin nada que mirar, la vista entera */
+  Director.prototype.conLupa = function (E, V) {
+    var c = this.camL || (this.camL = new Camara()), a = [1e9, 1e9], b = [-1e9, -1e9], n = 0;
+    c.rumbo = V.rumbo; c.picado = V.picado; c.esc = 1; c.ox = 0; c.oy = 0; c.mira = V.mira; c.calc();
+    this.lupa.forEach(function (k) { if (!PUNTOS[k]) return; var q = c.p(PUNTOS[k](E)); n++; a = [Math.min(a[0], q[0]), Math.min(a[1], q[1])]; b = [Math.max(b[0], q[0]), Math.max(b[1], q[1])]; });
+    if (!n) return V;
+    var esc = entre(Math.min(ANCHO * 0.86 / (b[0] - a[0] + 62), ALTO * 0.66 / (b[1] - a[1] + 52)), V.esc * 1.3, V.esc * 2.6);
+    return { rumbo: V.rumbo, picado: V.picado, esc: esc, mira: V.mira, ox: ANCHO / 2 - (a[0] + b[0]) / 2 * esc, oy: 236 - (a[1] + b[1]) / 2 * esc };
+  };
   /* la estela del punto que se sigue */
   Director.prototype.pintarRastro = function (E, dt, v) {
     /* (nota 129) co.rastroB: el punto que se sigue en el segundo lado, cuando la cámara ya está más cerca de sus vistas que de las del
@@ -1149,17 +1357,19 @@
   };
   /* el aviso sobre lo que nombra el paso: dos ondas que se abren desde el punto y se apagan, como cuando se toca un
      mapa. Dura lo que una mirada (MARCA_DUR): no se queda encima del cuerpo mientras trabaja. Con «reducir
-     movimiento», un aro quieto que aparece y se va. */
+     movimiento», un aro quieto que aparece y se va. En pausa (enPausa, nota 168) el reloj no anda y no salía ninguno: un aro quieto en
+     cada cosa que nombra el paso; con la lupa, ninguno, que ya está en el centro. */
   var MARCA_DUR = 2.1;
   Director.prototype.marcar = function (nombres) { this.marcas = (nombres || []).filter(function (n) { return PUNTOS[n]; }).slice(0, 4); this.tMarca = this.t; };
   Director.prototype.pintarMarcas = function (E) {
     var cam = this.esc.cam, yo = this, edad = this.t - (this.tMarca || 0) - 0.25, fijo = quieto();
     this.cMarcas.forEach(function (g) {
       var nom = yo.marcas[yo.cMarcas.indexOf(g)];
-      if (!nom || yo.busto || edad < 0 || edad > MARCA_DUR) { pon(g, 'opacity', '0'); return; }
+      if (!nom || yo.busto || (yo.enPausa ? !!yo.lupa : edad < 0 || edad > MARCA_DUR)) { pon(g, 'opacity', '0'); return; }
       var p = cam.p(PUNTOS[nom](E));
       pon(g, 'transform', 'translate(' + n1(p[0]) + ',' + n1(p[1]) + ')'); pon(g, 'opacity', '1');
       g._o.forEach(function (c, j) {
+        if (yo.enPausa) { pon(c, 'r', '11'); pon(c, 'stroke-width', '2.2'); pon(c, 'opacity', j ? '0' : '0.95'); return; }
         /* cada onda: 1,15 s; la segunda sale 0,75 s después */
         var u = fijo ? (j ? -1 : edad / MARCA_DUR) : (edad - j * 0.75) / 1.15;
         if (u < 0 || u > 1) { pon(c, 'opacity', '0'); return; }
