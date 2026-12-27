@@ -10,15 +10,15 @@
   if (!T || typeof T._trozo !== 'function') return;
   T._trozo('cuadriceps', function (N) {
     var ALTO = N.ALTO, ALTO_MUN = N.ALTO_MUN, BANCO_DETRAS = N.BANCO_DETRAS, BRAZO = N.BRAZO, COREO = N.COREO, D = N.D, Director = N.Director,
-        EN_BARRA = N.EN_BARRA, EN_SUELO = N.EN_SUELO, MOCHILA = N.MOCHILA, PIE = N.PIE, PLANA_PARED = N.PLANA_PARED, PRONO = N.PRONO, PUNO = N.PUNO,
-        RAD = N.RAD, SUELTA = N.SUELTA, SUPINO_SUELO = N.SUPINO_SUELO, aLosLados = N.aLosLados, abre = N.abre, aplicar = N.aplicar,
-        apoyada = N.apoyada, bajaSube = N.bajaSube, bajoZapa = N.bajoZapa, baseEjes = N.baseEjes, brazoCurl = N.brazoCurl, busca = N.busca,
-        colgando = N.colgando, conAgarre = N.conAgarre, cruzadosEnPecho = N.cruzadosEnPecho, cuelga = N.cuelga, deTalon = N.deTalon,
-        dosLados = N.dosLados, el = N.el, enPunta = N.enPunta, enSuMuslo = N.enSuMuslo, enSusMuslos = N.enSusMuslos, entre = N.entre,
-        estirado = N.estirado, idaYVuelta = N.idaYVuelta, inclinado = N.inclinado, largo = N.largo, lejos = N.lejos, manoHacia = N.manoHacia,
-        mas = N.mas, menos = N.menos, mezcla = N.mezcla, n1 = N.n1, n2 = N.n2, plano = N.plano, por = N.por, porArco = N.porArco, punto = N.punto,
-        puntoEnMuslo = N.puntoEnMuslo, refleja = N.refleja, reflejo = N.reflejo, resolver = N.resolver, sinParte = N.sinParte, sobre = N.sobre,
-        unidad = N.unidad;
+        EN_BARRA = N.EN_BARRA, EN_SUELO = N.EN_SUELO, GESTOS = N.GESTOS, MOCHILA = N.MOCHILA, PIE = N.PIE, PLANA_PARED = N.PLANA_PARED,
+        PRONO = N.PRONO, PUNO = N.PUNO, RAD = N.RAD, SUELTA = N.SUELTA, SUPINO_SUELO = N.SUPINO_SUELO, aLosLados = N.aLosLados, abre = N.abre,
+        aplicar = N.aplicar, apoyada = N.apoyada, arco = N.arco, bajaSube = N.bajaSube, bajoZapa = N.bajoZapa, baseEjes = N.baseEjes,
+        brazoCurl = N.brazoCurl, busca = N.busca, colgando = N.colgando, conAgarre = N.conAgarre, cruzadosEnPecho = N.cruzadosEnPecho,
+        cuelga = N.cuelga, deTalon = N.deTalon, dosLados = N.dosLados, el = N.el, enPunta = N.enPunta, enSuMuslo = N.enSuMuslo,
+        enSusMuslos = N.enSusMuslos, entre = N.entre, estirado = N.estirado, idaYVuelta = N.idaYVuelta, inclinado = N.inclinado, largo = N.largo,
+        lejos = N.lejos, manoHacia = N.manoHacia, mas = N.mas, menos = N.menos, mezcla = N.mezcla, n1 = N.n1, n2 = N.n2, plano = N.plano,
+        por = N.por, porArco = N.porArco, punto = N.punto, puntoEnMuslo = N.puntoEnMuslo, refleja = N.refleja, reflejo = N.reflejo,
+        resolver = N.resolver, sinParte = N.sinParte, sobre = N.sobre, unidad = N.unidad;
   /* ───────────────────────── las coreografías: CUÁDRICEPS (bloque 9) ─────────────────────────
      Las mismas reglas que en 70-coreografias.js: cada una sale de los pasos verificados de su ficha y no añade técnica
      que la ficha no diga. Van por familias: las sentadillas sobre los dos pies (con mancuernas, con barra, con apoyo, en la
@@ -546,12 +546,19 @@
          manos en el muslo de un tirón (0,46 s), con la mano que cruza ya reflejada de verdad (su muñeca se ladeaba al revés: reflejo,
          en 10-esqueleto.js), el codo daba la vuelta al muslo por detrás y saltaba 26 cm en un cuadro. El paso dura lo que su secuencia */
       var posturas = { a0: a0, a: a, b: b, r: r, rb: rb, k: k, r2: refleja(r), rb2: refleja(rb), a02: refleja(a0), a2: refleja(a), b2: refleja(b) };
-      var echa = porArco(posturas, 'ab', a, b, 'b', 1, 2.2, K_ROD), vuelve = porArco(posturas, 'ba', b, a0, 'a0', 1, 0.7, K_ROD), echa2 = porArco(posturas, 'ab2', posturas.a2, posturas.b2, 'b2', 1, 1.25, K_ROD);
+      /* (nota 170) LA VUELTA DEL PRIMER LADO, EN DOS GESTOS, como la ida: se endereza con las manos aún en el muslo (b → a, por el
+         arco) y después las suelta (a → a0). Iba de un tirón, del cuerpo echado con las manos en el muslo a erguido con los brazos
+         sueltos (0,7 s): la postura de en medio (ba1) tenía la mano que cruza dentro del muslo, el Director la apartaba y, al acabar
+         ese tramo, la muñeca izquierda hacía 12,6 y 16,2 cm en dos cuadros seguidos, cambiando de rumbo, con el codo asomando por
+         detrás de la cintura (1.660 cm/s: el mayor tirón apuntado de todas las coreografías; lo señaló la auditoría V13 de los
+         vídeos, 26-12-2026). Ahora, 131. Es el mismo arreglo que ya llevaba el segundo lado (a02 y a2, abajo). La secuencia dura
+         1,1 s más, y su paso con ella */
+      var echa = porArco(posturas, 'ab', a, b, 'b', 1, 2.2, K_ROD), vuelve = porArco(posturas, 'ba', b, a, 'a', 1, 0.7, K_ROD).concat([['a0', 1.1, 'suave']]), echa2 = porArco(posturas, 'ab2', posturas.a2, posturas.b2, 'b2', 1, 1.25, K_ROD);
       return {
         vista: [[-72, 12], [-24, 16]], isometrico: 'b', clavos: T2, material: [ESTERILLA],
         posturas: posturas, inicio: 'a0', encuadra: ['b'],
         pasos: ['a0', { sec: [['a', 1.4, 'suave']], desde: 'a0' }, { sec: echa, desde: 'a' },
-                { sec: [['b', 0.35]].concat(vuelve, [['r', 0.34, 'entra'], ['rb', 0.3, 'lineal'], ['k', 0.3, 'sale'], ['rb2', 0.3, 'entra'], ['r2', 0.3, 'lineal'], ['a02', 0.36, 'sale'], ['a2', 1.0, 'suave']], echa2), desde: 'b', dura: 5.5 }]      /* 5,20 s de secuencia */
+                { sec: [['b', 0.35]].concat(vuelve, [['r', 0.34, 'entra'], ['rb', 0.3, 'lineal'], ['k', 0.3, 'sale'], ['rb2', 0.3, 'entra'], ['r2', 0.3, 'lineal'], ['a02', 0.36, 'sale'], ['a2', 1.0, 'suave']], echa2), desde: 'b', dura: 6.6 }]      /* 6,30 s de secuencia */
       };
     })();
 
