@@ -16937,6 +16937,24 @@ muy cargada: ahora esperan a lo que miran, sin pedir menos.
 **Lo que no se ha probado.** Un iPhone y un Samsung de verdad: el sonido, la vibración y que la pantalla no se apague. Los 28 textos
 nuevos, en once idiomas, no los ha mirado un hablante nativo.
 
+## «Su cuerpo»: las dos esquinas de la hoja, con el velo siempre detrás (27 de diciembre)
+
+**El fallo.** Se vio en las capturas de la sesión guiada, y con los vídeos estaba publicado: mientras algo se mueve dentro de la hoja, sus dos
+esquinas redondas de arriba salen claras (o negras, con la pantalla ×3 de un móvil) en vez de con el velo oscuro. En el descanso, casi
+siempre; con el vídeo de un ejercicio, en 16 de 80 capturas, al cambiar de paso.
+
+**De dónde viene.** Es del navegador (Chromium, el de Android; en un iPhone no se ha podido mirar). Cambiando una cosa cada vez, con un control
+entre una y otra: solo pasa si la hoja se desplaza, su fondo es un color liso y dentro se anima algo con su propio recorte redondo. Con
+el mismo fondo un 0,5 % transparente, o pintado como imagen, no pasa: el navegador da el color liso por opaco de lado a lado, también en
+las esquinas, y se ahorra pintar lo que hay detrás.
+
+**El arreglo** (`.tgc-hoja`, en `modulos/cuerpo.js`). El mismo color, puesto como imagen: así se pinta en la caja de la hoja, con su curva. Es
+una sola regla para todas las hojas de «Su cuerpo» y para los tres modos, y ningún color cambia.
+
+**Comprobado.** El bloque 54 de `probar_cuerpo.js`, 6 controles, mira 240 puntos de la pantalla (×1 y ×3), en el descanso y cambiando de paso el
+vídeo. Con el fondo de antes, cuatro de los seis se ponen en rojo. Y en los tres modos, medido aparte: 72 capturas sin ninguna mal; con el
+fondo de antes, 35 de 36.
+
 ## Jérôme, el entrenador: el bloque 24 y seis arreglos de animación (notas 156 y 160, 25 y 26 de diciembre)
 
 **La nota 156: 27 vídeos más.** Los ejercicios «con botellas o garrafas» de piernas, glúteos y abdomen. De 799 a 826

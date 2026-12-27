@@ -7901,10 +7901,14 @@ html[data-letra] .tgc-btn { white-space: normal; padding-top: 8px; padding-botto
 .tgc-velo { position: fixed; inset: 0; z-index: 10; background: var(--velo); -webkit-backdrop-filter: blur(2px); backdrop-filter: blur(2px); }
 .tgc-hoja {
   position: fixed; left: 0; right: 0; bottom: 0; z-index: 11; margin: 0 auto; width: 100%; max-width: 560px; max-height: 80vh; max-height: 80svh; overflow: auto; overscroll-behavior: contain;
-  border-radius: 26px 26px 0 0; background: var(--hoja); color: var(--tinta);
+  border-radius: 26px 26px 0 0; background: linear-gradient(var(--hoja), var(--hoja)) var(--hoja); color: var(--tinta);
   padding: 10px max(18px, env(safe-area-inset-right, 0px)) calc(20px + env(safe-area-inset-bottom, 0px)) max(18px, env(safe-area-inset-left, 0px));
   display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; box-shadow: 0 -10px 40px rgba(0,0,0,0.25); animation: tgc-sube var(--t-slow) var(--ease-emph);
 }
+/* (27 de diciembre de 2026) El fondo de la hoja, como imagen (del mismo color al mismo color) y no solo como color. Uno liso, Chromium lo pinta en
+   la capa que se desplaza y la da por opaca de lado a lado, también en las dos esquinas redondas: en cuanto algo se anima dentro con su propio
+   recorte redondo (la cortinilla del vídeo, la barra del descanso), deja de pintar el velo detrás de ellas y salen dos triángulos claros. Con una
+   imagen lo pinta en la caja de la hoja, con su curva. Lo mira el bloque 54 de tools/probar_cuerpo.js, punto a punto. */
 /* (18 de diciembre de 2026) La columna de la hoja, como mucho la hoja (minmax(0, 1fr)): con la de por defecto, un boton
    que no cabia la ensanchaba, y en un iPhone de 320 px, en bulgaro, «Записване на движение» medía 329 px y su X de cerrar
    quedaba 9 px fuera de la pantalla. Y los botones de las filas de opciones (.tgc-seg) parten linea si no caben en

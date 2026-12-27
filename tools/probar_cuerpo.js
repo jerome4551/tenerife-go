@@ -107,7 +107,8 @@
  *     apuntan lo que se les pide: cada serie con un toque, y las mismas filas que la ficha; el descanso de la pauta, alargado, acortado,
  *     saltado y acabado con el móvil dormido; el cronómetro de lo que se aguanta; las alternativas; «Deshacer»; dejarla de cuatro maneras
  *     y volver a donde se estaba; el final, y el estirar; sin sitio para guardar; a medianoche; y en los once idiomas a 320 × 568, todas
- *     sus caras: nada se sale, el botón a la vista y cada texto, el de su idioma.
+ *     sus caras: nada se sale, el botón a la vista y cada texto, el de su idioma;
+ *   - y las dos esquinas de la hoja, que siguen con el velo detrás mientras algo se mueve dentro: el descanso y el vídeo (54).
  * Sin red de fuera, sin service worker, a 390 x 844.
  */
 const { chromium } = require(process.env.TGO_PLAYWRIGHT || '/opt/node22/lib/node_modules/playwright');
@@ -6057,6 +6058,55 @@ async function ejemplo(pg, mas) {
         prueba('53: sin errores de página (los once idiomas)', e.length === 0, e.join(' | ')); await c.close();
       })
     ]);
+  }
+
+  // 54. (27-12-2026) LAS DOS ESQUINAS DE LA HOJA, con el velo detrás también mientras algo se mueve dentro (la barra del descanso, el vídeo): con un
+  //     fondo liso, Chromium lo pintaba en la capa que se desplaza, la daba por opaca de lado a lado y dejaba de pintar el velo detrás de las curvas:
+  //     dos triángulos claros. Se miran los puntos de la pantalla, con el reloj de verdad y con las pantallas ×1 y ×3
+  {
+    const zlib = require('zlib');
+    /* los puntos de una captura: el PNG de Chromium (8 bits por color, sin entrelazar), deshechos sus cinco filtros */
+    const png54 = buf => {
+      let w = 0, h = 0, c = 4; const trozos = [];
+      for (let o = 8; o < buf.length;) { const n = buf.readUInt32BE(o), k = buf.toString('latin1', o + 4, o + 8), x = buf.subarray(o + 8, o + 8 + n); if (k === 'IHDR') { w = x.readUInt32BE(0); h = x.readUInt32BE(4); c = x[9] === 6 ? 4 : 3; } else if (k === 'IDAT') trozos.push(x); o += 12 + n; }
+      const r = zlib.inflateSync(Buffer.concat(trozos)), L = w * c, s = Buffer.alloc(h * L);
+      for (let y = 0; y < h; y++) for (let i = 0, f = r[y * (L + 1)]; i < L; i++) {
+        const a = i >= c ? s[y * L + i - c] : 0, b = y ? s[(y - 1) * L + i] : 0, q = i >= c && y ? s[(y - 1) * L + i - c] : 0, p = a + b - q, pa = Math.abs(p - a), pb = Math.abs(p - b), pq = Math.abs(p - q);
+        s[y * L + i] = r[y * (L + 1) + 1 + i] + [0, a, b, (a + b) >> 1, pa <= pb && pa <= pq ? a : pb <= pq ? b : q][f];
+      }
+      return (x, y) => [...s.subarray((y * w + x) * c, (y * w + x) * c + 3)];
+    };
+    /* en cada captura, 3 y 6 píxeles por debajo del borde de arriba y pegado a cada lado (fuera de la curva), el color es el que hay 8 por encima de la hoja: el del velo */
+    const esquinas54 = async (p, dsf, veces, antes) => {
+      const malas = []; let vistas = 0;
+      for (let k = 0; k < veces; k++) {
+        if (antes) await antes(k);
+        const t = await p.evaluate(() => Math.round(document.getElementById('tgc-hoja').getBoundingClientRect().top)), v = png54(await p.screenshot({ clip: { x: 0, y: t - 12, width: 390, height: 40 } }));
+        const q = (x, y) => v(Math.round(x * dsf), Math.round(y * dsf));
+        [2, 387].forEach(x => [15, 18].forEach(y => { vistas++; const a = q(x, 4), z = q(x, y); if (a.reduce((s, n, i) => s + Math.abs(n - z[i]), 0) > 90) malas.push('captura ' + (k + 1) + ', x ' + x + ': velo ' + a + ', esquina ' + z); }));
+        await p.waitForTimeout(60);
+      }
+      return { malas, vistas };
+    };
+    await Promise.all([1, 3].map(async dsf => {
+      const c = await contexto(b, { contexto: { deviceScaleFactor: dsf, isMobile: true, hasTouch: true } }), p = await c.newPage(), e = []; vigilar(p, e);
+      try {
+        await abrirApp(p); await p.evaluate(() => { localStorage.setItem('tenerife.cuerpo', JSON.stringify({ v: 1, estRev: 1, matRev: 1, material: ['banco', 'barra'], sitio: 'calistenia', nivel: 1, series: [] })); localStorage.setItem('tenerife.cuerpo.tema', 'dia'); abrirCuerpo({ modo: 'musculos' }); });
+        await p.waitForFunction(() => window.TG_CUERPO && TG_CUERPO.abierto()); await p.evaluate(() => { const x = document.getElementById('tgc-plan-btn'); if (x.getAttribute('aria-expanded') !== 'true') x.click(); });
+        await p.waitForFunction(() => !document.getElementById('tgc-ses').hidden && !document.getElementById('tgc-ses-guia').hidden, null, { timeout: 15000 });
+        await p.evaluate(() => document.getElementById('tgc-ses-guia').click()); await p.waitForTimeout(900); await p.evaluate(() => { document.getElementById('tgc-guia-si').click(); for (let i = 0; i < 12; i++) document.getElementById('tgc-guia-desc-mas').click(); }); await p.waitForTimeout(600);
+        const anda = () => p.evaluate(() => document.getAnimations().some(a => a.effect && a.effect.target && a.effect.target.id === 'tgc-guia-barra')); let andaba = 0;
+        const d = await esquinas54(p, dsf, 6, async () => { andaba += await anda() ? 1 : 0; });
+        prueba('54: ×' + dsf + ', en el descanso de la sesión guiada, con la barra andando, las dos esquinas de la hoja siguen con el velo (' + d.vistas + ' puntos)', d.vistas === 24 && andaba >= 4 && !d.malas.length, 'andaba en ' + andaba + ' · ' + d.malas.slice(0, 4).join(' · '));
+        await p.evaluate(() => document.getElementById('tgc-guia-cerrar').click()); await p.waitForTimeout(500);
+        await p.evaluate(() => document.querySelector('#tgc-lista button[data-g="pecho"]').click()); await p.waitForSelector('#tgc-ej-lista > li', { state: 'attached' }); await p.waitForTimeout(300); await p.evaluate(() => document.querySelector('#tgc-ej-lista [data-id="flexion"]').click());
+        await p.waitForFunction(() => { const x = [...document.querySelectorAll('#tgc-hoja button')].find(z => z.textContent.includes('Ver el vídeo') && z.getClientRects().length); if (!x) return false; x.click(); return true; }, null, { timeout: 15000, polling: 200 });
+        await p.waitForSelector('#tgc-hoja .tgv-escena', { timeout: 15000 }); await p.waitForTimeout(1500); let pasos = 0;
+        const v = await esquinas54(p, dsf, 24, async k => { if (k % 3) return; pasos += await p.evaluate(k => { const x = [...document.querySelectorAll('#tgc-hoja .tgv button')].find(z => z.getClientRects().length && z.getAttribute('aria-label') === (k % 9 === 6 ? 'Paso anterior' : 'Paso siguiente')); if (x) x.click(); return x ? 1 : 0; }, k); });
+        prueba('54: ×' + dsf + ', con el vídeo de un ejercicio en marcha y cambiando de paso (' + pasos + ' veces), también (' + v.vistas + ' puntos)', v.vistas === 96 && pasos === 8 && !v.malas.length, 'pasos ' + pasos + ' · ' + v.malas.slice(0, 4).join(' · '));
+      } catch (x) { prueba('54: ×' + dsf + ', hasta el final', false, String(x && x.message || x).slice(0, 300)); }
+      prueba('54: ×' + dsf + ', sin errores de página', e.length === 0, e.join(' | ')); await c.close();
+    }));
   }
 
   prueba('ningún error en toda la prueba', errores.length === 0, errores.join(' | '));
