@@ -268,6 +268,11 @@ también, va la frase sola. Quien nombra un lugar cerrado («playa de Benijo», 
 abierta…?») lee primero que lo está, con la frase de su ficha. El día que la ficha deja de estar «cerrado»,
 vuelve sola la de siempre. Lo comprueba `tools/probar_estado.js`.
 
+**El aviso del hielo en el Teide** (desde el 27 de diciembre de 2026). Cuando el Cabildo restringe los senderos altos por hielo y
+nieve, el aviso va en seis fichas y tres respuestas del Asistente, en los once idiomas. No se pone ni se quita a mano:
+`node tools/teide_hielo.js --poner AAAA-MM-DD https://fuente` y `node tools/teide_hielo.js --quitar`; sin nada detrás, dice cómo
+está. Solo se quita con una fuente que diga que se ha levantado. Los textos, en `tools/datos/teide-hielo.json`.
+
 Cada línea lleva su `nombre`: los sitios por los que pasa, separados por « — ».
 Desde el 12 de diciembre de 2026 (nota 131), quince que decían sitios por los que
 no pasan (la 111, «Santa Cruz — Los Cristianos (Autopista)», acaba en Costa Adeje;

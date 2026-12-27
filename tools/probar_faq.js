@@ -513,23 +513,26 @@ let malos = 0;
     if (!ok) malos++;
     console.log((ok ? '  ok  ' : ' FALLA') + ' [' + lang + '] ' + preg + '   → ' + r.kind + (id ? ' ' + id : '') + ' (no tei-11)');
   }
-  /* Y el Teide con hielo o nieve: la regla de siempre (nota 172), la misma frase y sin fecha, al final de tei-01, tei-06 y pla-13, en cada
-     idioma. El aviso de la nota 48 («Desde el 1 de noviembre de 2026…») se quito el 27/12/2026: Tenerife ON ya no lo publicaba. Si el
-     Cabildo restringe otra vez, el aviso va delante de las tres: si lo llevan tei-01 y tei-06, tambien pla-13, y el mismo. */
+  /* Y el Teide con hielo o nieve, en tei-01, tei-06 y pla-13 y en cada idioma: o las tres empiezan por el mismo aviso, con su fecha, que es
+     el de las fichas (nota 48), o ninguna, y las tres acaban con la regla de siempre, sin fecha. Lo pone y lo quita tools/teide_hielo.js. */
   const IDIOMAS_TEIDE = ['es', 'en', 'fr', 'de', 'it', 'nl', 'pl', 'bg', 'zh', 'zht', 'ro'];
+  const nombra = x => /PNT 07/.test(x) && /Tenerife ON/.test(x);
   for (const lang of IDIOMAS_TEIDE) {
     await ctx.TG_FAQ.cambiarA(lang);
     const a1 = ctx.chatEntradaPorId('tei-01').answer, a6 = ctx.chatEntradaPorId('tei-06').answer;
-    const g = ctx.chatEntradaPorId('pla-13').answer;
-    let c = 0; while (c < a1.length && a1[a1.length - 1 - c] === a6[a6.length - 1 - c] && a6[a6.length - 1 - c] === g[g.length - 1 - c]) c++;
-    const regla = a1.slice(a1.length - c), bien = /PNT 07/.test(regla) && (regla.match(/Tenerife ON/g) || []).length > 1 && !/20[0-9][0-9]/.test(regla);
+    const g = ctx.chatEntradaPorId('pla-13').answer, tres = [a1, a6, g];
+    let n = 0; while (tres.every(x => x.length > n && x[n] === a1[n])) n++;
+    let c = 0; while (tres.every(x => x.length > c && x[x.length - 1 - c] === a1[a1.length - 1 - c])) c++;
+    const aviso = a1.slice(0, n), regla = a1.slice(a1.length - c), hay = tres.some(x => x.indexOf('⚠️') === 0);
+    const bien = hay ? aviso.indexOf('⚠️') === 0 && nombra(aviso) && /20\d\d/.test(aviso) && !nombra(regla)
+      : nombra(regla) && regla.match(/Tenerife ON/g).length > 1 && !/20\d\d/.test(regla);
     if (!bien) malos++;
-    console.log((bien ? '  ok  ' : ' FALLA') + ' [' + lang + '] tei-01, tei-06 y pla-13 acaban con la regla del hielo: ' + regla.slice(0, 60) + '…');
-    let n = 0; while (n < a1.length && a1[n] === a6[n]) n++;
-    const aviso = a1.slice(0, n), hay = aviso.indexOf('⚠️') === 0;
-    const ok = hay ? g.indexOf(aviso) === 0 : g.indexOf('⚠️') !== 0 && a1.indexOf('⚠️') !== 0 && a6.indexOf('⚠️') !== 0;
+    console.log((bien ? '  ok  ' : ' FALLA') + ' [' + lang + '] tei-01, tei-06 y pla-13 ' + (hay ? 'empiezan por el aviso del hielo: ' + aviso : 'acaban con la regla del hielo: ' + regla).slice(0, 90) + '…');
+    const ficha = lang === 'es' ? ((html.split('id:"montana-blanca"')[1] || '').match(/desc:\{ es:"([^"]*)"/) || [])[1]
+      : JSON.parse(fs.readFileSync(path.join(RAIZ, 'idiomas', lang + '.json'), 'utf8'))['montana-blanca'].desc;
+    const ok = hay ? ficha.indexOf(aviso.trim()) === 0 : ficha.indexOf('⚠️') !== 0;
     if (!ok) malos++;
-    console.log((ok ? '  ok  ' : ' FALLA') + ' [' + lang + '] pla-13 ' + (hay ? 'lleva el aviso de tei-01 y tei-06' : 'sin aviso, como tei-01 y tei-06'));
+    console.log((ok ? '  ok  ' : ' FALLA') + ' [' + lang + '] y la ficha de Montaña Blanca ' + (hay ? 'lleva ese mismo aviso' : 'no lleva aviso'));
     /* Y lo de detras no dice lo contrario (25/12/2026, nota 158): tei-06, «¿Se puede subir andando?», avisaba de que solo
        pueden ir personas expertas, con crampones y piolet, y seguia con «🥾 Sí» y por donde se sube. Dice con que condiciones,
        y manda al teleferico a quien no pueda; vale con el aviso y sin el. */

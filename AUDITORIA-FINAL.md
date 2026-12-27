@@ -16018,14 +16018,14 @@ lo decide Jerome.
 
 ## Los avisos de cierre, al día (nota 172, 27 de diciembre)
 
-La app seguía diciendo que siete senderos del Teide estaban restringidos por hielo y nieve «desde el 1 de noviembre… aún no hay fecha de fin», y no
-proponía ni Montaña Blanca, ni Pico Viejo, ni la cumbre. Tenerife ON ya no lo publica: la noticia que era su fuente da error 404, y la restricción no sale en las
-fichas de los senderos, ni en las alertas, ni en las incidencias. Nadie se enteró: ese sitio no deja entrar al robot de los estados. Mirados ese día, uno a uno, los
-avisos de la app que salen de Tenerife ON:
+Tenerife ON ya no enseña la restricción de siete senderos del Teide por hielo y nieve: la noticia que era la fuente de la app da error 404, y no sale en las
+fichas de los senderos, ni en las alertas, ni en las incidencias. La nota quitaba por eso el aviso; **sigue puesto**, porque nadie ha publicado que se haya
+levantado (abajo, «El aviso del hielo, de un solo mando»). Ese sitio no deja entrar al robot de los estados, así que se miraron ese día, uno a uno, los
+avisos de la app que salen de él:
 
 | Lugar | La app decía | Tenerife ON, el 27 de diciembre |
 |---|---|---|
-| Pico del Teide, Montaña Blanca, Pico Viejo y La Rambleta | restringidos, sin fecha de fin | sin restricción |
+| Pico del Teide, Montaña Blanca, Pico Viejo y La Rambleta | restringidos, sin fecha de fin | la noticia ya no está; tampoco dice que se haya levantado |
 | Zona de acampada y área recreativa de Las Hayas | cerradas por obras | abiertas |
 | Área recreativa de Chío | cerrada entre semana | abierta |
 | Área recreativa de La Laguneta Chica | cerrada desde el incendio de 2023 | abierta |
@@ -16047,12 +16047,38 @@ fuente y su fecha, y no se proponen. Y la cumbre del Teide, que sin la restricci
 Teleférico (`COCHE_HASTA`). Lo que está abierto y avisa de algo con una fecha (el PR-TF 2, tres tramos del GR-131 y la playa de Tabaiba) lleva `estado:"abierto"`, con su
 fuente: así lo mira también el robot.
 
-**Del hielo y la nieve queda la regla de siempre**, sin fecha, en las cuatro fichas del Teide y en tres respuestas del Asistente: con hielo o nieve el Cabildo puede cerrar
+**Para cuando no haya restricción, la regla de siempre**, sin fecha, al final de las fichas del Teide y de tres respuestas del Asistente: con hielo o nieve el Cabildo puede cerrar
 esos siete senderos o dejarlos solo para personas expertas o con profesionales acreditados, y hay que mirar Tenerife ON el mismo día (resolución del Cabildo de octubre
 de 2026, apartado séptimo).
 
 **Que no vuelva a pasar.** `probar_estado.js` pide que la ficha que dice «Cerrada» al empezar, o que avisa con una fecha, lleve su estado: entonces sale en la incidencia
 semanal del robot en cuanto pasan catorce días sin comprobarla. Con la app de antes, ese control da once fichas en rojo.
+
+## El aviso del hielo, de un solo mando (27 de diciembre)
+
+La nota 172 quitaba la restricción por hielo y nieve de los senderos altos del Teide porque Tenerife ON ya no la enseña. Que no se encuentre no es que se haya
+levantado, así que se buscó quién lo dijera. Leído el 27 de diciembre de 2026:
+
+| Fuente | Qué dice |
+|---|---|
+| Nota del Cabildo del 1-11-2026, en Sol del Sur | Los siete senderos y sus tramos; siguen así «hasta que una nueva resolución de la Consejería Insular del Medio Natural deje sin efecto las medidas» |
+| RTVC, ese mismo día | Los mismos siete, con los mismos límites |
+| Picuco y Los apuntes del viajero (9-12), hiking-tenerife.com (24-12) | La dan por vigente, sin fecha de fin |
+| Web del Parque Nacional, «Incidencias» (27-12) | «No hay alertas activas»; no consta que la restricción saliera ahí en noviembre |
+| Noticias del Cabildo, Sol del Sur, RTVC y elDiario.es, del 5-11 al 27-12 | Nada: ni que se levante ni que siga |
+
+En abril de 2025, al acabar la del invierno anterior, Tenerife ON sí lo publicó. **El aviso, pues, sigue**: decir «abierto» a quien puede encontrarse hielo a 3.500 m sin crampones es
+peor que decir «restringido» a quien lo encuentre abierto. Y ahora acaba con «Mire Tenerife ON el mismo día». Lo llevan también, con su `estado`, dos de los miradores nuevos,
+que están en senderos restringidos enteros: La Fortaleza (PNT 11) y Pico Viejo (PNT 12). El de Montaña Blanca no: el tramo restringido del PNT 07 empieza en su cima. La Rambleta
+lleva el aviso y `estado:"abierto"`: a ese mirador se sube en teleférico.
+
+**`tools/teide_hielo.js`** lo pone (`--poner DÍA FUENTE`) y lo quita (`--quitar`) en las seis fichas y las tres respuestas, en los once idiomas: noventa y nueve textos en veintidós ficheros, con el
+estado, el día y la fuente de cada ficha. Los textos están en `tools/datos/teide-hielo.json`. Si alguno no está como espera, se para y no toca nada; sin argumentos, dice cómo está y
+si cuadra. Quitarlo y volverlo a poner deja los ficheros como estaban, byte a byte. **Solo se quita con una fuente que diga que se ha levantado.** `probar_estado.js` y `probar_faq.js`
+piden que esté en todos esos sitios o en ninguno, y valen con él y sin él.
+
+La última frase, «el mismo día», decía en cinco idiomas otra cosa («am selben Tag», «dezelfde dag nog», «tego samego dnia», «в същия ден», «în aceeași zi»: ese mismo día, o antes
+de que acabe). Dice ya «el día que vaya».
 
 ## Dos cosas del Parque Nacional que la app decía y no son verdad (nota 172, 27 de diciembre)
 

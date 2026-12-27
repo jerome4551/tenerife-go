@@ -9,19 +9,20 @@
  * baño. Se queda en el mapa, con aviso de cierre». La Bodega Frontos,
  * «solo_reserva»: fuera del planificador. Y desde el 16 de noviembre de 2026
  * (nota 48), «restringido»: los senderos del Teide con hielo y nieve, que el
- * Cabildo dejo solo para personas expertas o con guía acreditado; no es
+ * Cabildo deja solo para personas expertas o con guía acreditado; no es
  * «cerrado», pero tampoco se propone mientras dure.
  *
- * LO QUE SE QUEDA VIEJO (27 de diciembre de 2026, nota 172). Aquella
- * restriccion ya no estaba en Tenerife ON y la app la seguia dando «sin fecha
- * de fin»: el robot de los estados no puede leer ese sitio. Y seis lugares
+ * LO QUE SE QUEDA VIEJO (27 de diciembre de 2026, nota 172). Seis lugares
  * decian en su texto que estaban cerrados y no llevaban estado: se proponian
  * igual y nadie los miraba. Y otros tres cerrados, o cuatro con la piscina
  * de Tabaiba, ni lo decian. Por eso:
  *   · quien dice «Cerrada» al empezar, o da un aviso con fecha, lleva estado,
  *     fuente y fecha: sale en la incidencia semanal del robot en cuanto pasan
  *     catorce dias sin comprobarlo;
- *   · y las fichas del Teide cuentan la regla de siempre, sin fecha.
+ *   · y el aviso del Teide esta en todas sus fichas o en ninguna, con el estado
+ *     de cada una (tools/teide_hielo.js). Tenerife ON ya no enseñaba la noticia
+ *     de la restriccion, pero nadie habia publicado que se hubiera levantado:
+ *     que no se encuentre no es que no este, y el aviso sigue.
  * Y soloAviso, la ficha que no es un sitio sino algo que hay que saber
  * («Perros en el Teide»: el Plan Rector del Parque Nacional no los deja entrar,
  * y la app decia que con correa si): lleva su «⚠️» y tampoco se propone.
@@ -75,11 +76,14 @@ const IDIOMAS = ((html.match(/SUPPORTED_LANGS\s*=\s*\[([^\]]*)\]/) || [, ''])[1]
 /* los dos que verifico Jerome el 30 de octubre de 2026 */
 const DE_JEROME = { 'playa-los-patos': 'cerrado', 'bodega-frontos-granadilla': 'solo_reserva' };
 const ESTADOS = ['abierto', 'cerrado', 'solo_reserva', 'restringido'];
-/* El Teide con hielo y nieve. La restriccion del 1-11-2026 (nota 48) ya no estaba en Tenerife ON el 27-12-2026 (nota 172): ni en las
-   fichas de los siete senderos, ni en las alertas, ni en las incidencias. Lo que queda es la regla de siempre (resolucion del Cabildo de
-   octubre de 2026, apartado septimo): la misma frase, al final de estas fichas y de tres respuestas del Asistente (tools/probar_faq.js).
-   SI EL CABILDO RESTRINGE OTRA VEZ: a las tres primeras, estado:"restringido" con su fuente y su fecha, y el aviso, con ⚠️, delante. */
-const TEIDE_HIELO = ['montana-blanca', 'ruta-pico-viejo', 'pico-teide-cumbre', 'mir-rambleta-teide', 'mir-fortaleza-teide', 'mir-pico-viejo'];
+/* El Teide con hielo y nieve. Desde el 1-11-2026 el Cabildo restringe siete senderos o tramos de ellos (nota 48), «hasta que una nueva
+   resolucion deje sin efecto las medidas». O el aviso esta en todas estas fichas (delante, el mismo, con su fecha, y cada una con su estado)
+   o en ninguna (al final, la regla de siempre, la misma y sin fecha; resolucion del Cabildo de octubre de 2026, apartado septimo): lo pone y
+   lo quita tools/teide_hielo.js, aqui y en tres respuestas del Asistente (tools/probar_faq.js). La Rambleta es «abierto»: a ese mirador se
+   sube en teleferico, y lo restringido son los senderos que salen de el. El mirador de Montaña Blanca no esta en la lista: el tramo
+   restringido del PNT 07 empieza en su cima. */
+const TEIDE_HIELO = { 'montana-blanca': 'restringido', 'ruta-pico-viejo': 'restringido', 'pico-teide-cumbre': 'restringido',
+  'mir-fortaleza-teide': 'restringido', 'mir-pico-viejo': 'restringido', 'mir-rambleta-teide': 'abierto' };
 /* Un aviso con fecha: «Desde el 1 de noviembre de 2026», «(diciembre de 2026)». Con «hoy», «sigue», «cerrad»… en la misma frase */
 const MES = '(?:enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|octubre|noviembre|diciembre) de 20\\d\\d';
 
@@ -369,17 +373,26 @@ const A_MANO = async ({ idiomas, primera, preguntas, puesta, nombrados, noNombra
   caso(`las que solo avisan (soloAviso): ${d.soloAviso.map(x => x[0]).join(', ')}; con su fuente (https) y sin estado, que es para lo que cambia`, d.soloAviso.length > 0 && d.soloAviso.every(x => /^https:\/\/\S+$/.test(x[1]) && !x[2]), JSON.stringify(d.soloAviso));
   const enIdioma = (L, id) => L === 'es' ? ((html.split('id:"' + id + '"')[1] || '').match(/desc:\{ es:"([^"]*)"/) || [])[1]
     : (JSON.parse(fs.readFileSync(path.join(RAIZ, 'idiomas', L + '.json'), 'utf8'))[id] || {}).desc;
-  const restringe = id => (d.datos.find(y => y.id === id) || {}).estado === 'restringido';
-  const malTeide = [];
+  const hielo = Object.keys(TEIDE_HIELO), estadoDe = id => (d.datos.find(y => y.id === id) || {}).estado;
+  const puesto = hielo.some(id => (enIdioma('es', id) || '').startsWith('⚠️')), malTeide = [];
+  const nombra = x => /PNT 07/.test(x) && /28/.test(x) && /Tenerife ON/.test(x);
   for (const L of IDIOMAS) {
-    const t = TEIDE_HIELO.map(id => enIdioma(L, id) || '');
-    let n = 0; while (t.every(x => x.length > n && x[x.length - 1 - n] === t[0][t[0].length - 1 - n])) n++;
-    const regla = t[0].slice(t[0].length - n);   // lo que tienen las cuatro al final
-    if (!/PNT 07/.test(regla) || !/28/.test(regla) || (regla.match(/Tenerife ON/g) || []).length < 2 || /20[0-9][0-9]/.test(regla)) malTeide.push(L + ': no acaban con la regla del hielo: ' + regla.slice(0, 80));
-    TEIDE_HIELO.forEach((id, i) => { if (t[i].startsWith('⚠️') !== restringe(id)) malTeide.push(L + ' ' + id + (restringe(id) ? ': restringido y sin aviso' : ': aviso sin estar restringido')); });
+    const t = hielo.map(id => enIdioma(L, id) || '');
+    let n = 0; while (t.every(x => x.length > n && x[n] === t[0][n])) n++;
+    let m = 0; while (t.every(x => x.length > m && x[x.length - 1 - m] === t[0][t[0].length - 1 - m])) m++;
+    const aviso = t[0].slice(0, n), regla = t[0].slice(t[0].length - m);   // lo que tienen las seis al principio, y al final
+    if (puesto && !(aviso.startsWith('⚠️') && nombra(aviso) && /20\d\d/.test(aviso))) malTeide.push(L + ': no empiezan por el mismo aviso, con su fecha: ' + aviso.slice(0, 80));
+    if (puesto && nombra(regla)) malTeide.push(L + ': el aviso delante y la regla detrás, que dicen lo mismo');
+    if (!puesto && t.some(x => x.startsWith('⚠️'))) malTeide.push(L + ': alguna empieza por un aviso que en castellano no está');
+    if (!puesto && !(nombra(regla) && regla.match(/Tenerife ON/g).length > 1 && !/20\d\d/.test(regla))) malTeide.push(L + ': no acaban con la regla del hielo, sin fecha: ' + regla.slice(0, 80));
   }
-  caso(`el Teide con hielo o nieve: ${TEIDE_HIELO.join(', ')} acaban con la misma regla, sin fecha, en los ${IDIOMAS.length} idiomas; y el aviso delante, solo si están «restringido» (hoy, ${TEIDE_HIELO.filter(restringe).length})`,
-    malTeide.length === 0, malTeide.join(' / '));
+  for (const id of hielo) {
+    const quiere = puesto ? TEIDE_HIELO[id] : undefined, tiene = estadoDe(id);
+    if (tiene !== quiere) malTeide.push(id + ': ' + (tiene || 'sin estado') + ', y ' + (puesto ? 'con el aviso puesto es «' + quiere + '»' : 'sin el aviso no lleva'));
+    if (d.noSugeribles.includes(id) !== (quiere === 'restringido')) malTeide.push(id + (quiere === 'restringido' ? ': se propone' : ': no se propone'));
+  }
+  caso(`el Teide con hielo o nieve (${hielo.join(', ')}), en los ${IDIOMAS.length} idiomas: ` + (puesto ? 'el mismo aviso delante, con su fecha; restringidos y sin proponer, menos La Rambleta'
+    : 'sin aviso ni estado, y la misma regla al final, sin fecha'), malTeide.length === 0, malTeide.join(' / '));
   /* lo que dice que esta cerrado, o avisa con una fecha, lleva su estado: si no, se propone igual y el robot no lo mira */
   const sinEstado = [];
   const trozos = html.slice(html.indexOf('const places = ['), html.indexOf('\n];', html.indexOf('const places = ['))).split(/\n(?= {2}\{ id:")/).slice(1);
