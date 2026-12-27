@@ -63,7 +63,7 @@ html[data-modo] #cuerpo-panel :is(h1, h2, h3)[tabindex="-1"]:focus { outline: no
 html.mo-movil[data-modo] #cuerpo-panel :is(.tgc-seg button, .tgc-dias button, .tgc-tipos .tgc-tipo, .tgc-gr-op, .tgc-gr-fijo, .tgc-btn, .tgc-btn.sm, .tgc-link, .tgc-chip span, .tgc-chip-preg, .tgc-ej-var, .tgc-ver, .tgc-hoy-zona select, .tgc-dep-sel select, .tgc-buscar, .tgc-resp-chip, summary, #tgc-evo-montaje :is(button, select, input)) { min-height: 44px; }
 html.mo-movil[data-modo] #cuerpo-panel #tgc-evo-montaje button { min-width: 44px; }
 html.mo-movil[data-modo] #cuerpo-panel :is(.tgc-ver, .tgc-link) { display: inline-flex; align-items: center; } html.mo-movil[data-modo] #cuerpo-panel .tgc-cab { align-items: center; } html.mo-movil[data-modo] #cuerpo-panel :is(.tgc-ver, .tgc-link)[hidden] { display: none !important; } html.mo-movil[data-modo] #cuerpo-panel .tgc-ver { min-width: 44px; }
-html.mo-movil[data-modo] #cuerpo-panel :is(.tgc-color span, .tgc-hist-x, .tgc-icon-btn) { width: 44px; height: 44px; }
+html.mo-movil[data-modo] #cuerpo-panel :is(.tgc-color span, .tgc-hist-x, .tgc-hist-ed, .tgc-icon-btn) { width: 44px; height: 44px; }
 /* las palabras, enteras: antes de partir una, la letra baja un punto (modos-cuerpo.js, cabe) */
 html.mo-movil[data-modo] #cuerpo-panel :is(.tgc-fila-nom, .tgc-meta-de, .tgc-comp-nom) { overflow-wrap: normal; hyphens: manual; max-width: 100%; } html.mo-movil[data-modo] #cuerpo-panel .tgc-comp-op { grid-template-columns: minmax(0, 1fr); }
 html.mo-movil[data-modo] #cuerpo-panel .mo-prieta :is(.tgc-fila-nom, .tgc-meta-de, .tgc-comp-nom) { font-size: 12px; letter-spacing: -.035em; } html.mo-movil[data-modo] #cuerpo-panel .tgc-lista.mo-dos { grid-template-columns: repeat(2, minmax(0, 1fr)); }

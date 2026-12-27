@@ -369,6 +369,8 @@ const ROTULOS_IT = new Set([
   /* y el del aviso de «Apunte al cielo» que lleva al mapa de lo que se miraba (20 de diciembre de 2026, nota 147): como
      «Vedi sulla mappa del cielo», el de las fichas del cielo */
   'Vedi quel momento sulla mappa del cielo',
+  /* y los de corregir lo ya anotado en «Su cuerpo» (27 de diciembre de 2026): «Guardar los cambios», como «Salva», y «Ver anteriores» */
+  'Salva le modifiche', 'Vedi le precedenti',
 ]);
 
 /* Los del bulgaro (22 de octubre de 2026): el boton en imperativo («Затвори»,
@@ -408,6 +410,8 @@ const ROTULOS_BG = new Set([
   /* y el del aviso de «Apunte al cielo» que lleva al mapa de lo que se miraba (20 de diciembre de 2026, nota 147): como
      «Покажи на картата на небето», el de las fichas del cielo */
   'Покажи онзи момент на картата на небето',
+  /* y los de corregir lo ya anotado en «Su cuerpo» (27 de diciembre de 2026): «Guardar los cambios», como «Запази», y «Ver anteriores» */
+  'Запази промените', 'Покажи по-ранните записи',
 ]);
 
 /* Los del polaco (22 de octubre de 2026): el boton en imperativo («Zamknij»,
@@ -505,6 +509,8 @@ const ROTULOS_PL = new Set([
   'Pobierz moje dane', 'Sprawdź uprawnienia', 'Przeczytaj politykę prywatności',
   /* el boton que apaga los avisos (26 de diciembre de 2026, nota 163) */
   'Wyłącz powiadomienia',
+  /* y los de corregir lo ya anotado en «Su cuerpo» (27 de diciembre de 2026): «Guardar los cambios», como «Zapisz», y «Ver anteriores» */
+  'Zapisz zmiany', 'Pokaż wcześniejsze wpisy',
 ]);
 /* la voz de quien usa la app («Zaskocz mnie», «Zaprowadź mnie», «Przypomnij mi w
    aplikacji», lo que se escribe al asistente), como «Sorpréndeme» y «Llévame»
@@ -696,7 +702,7 @@ async function textos() {
       (Array.isArray(e[1]) ? e[1] : []).forEach((p, i) => mete(f, id + ' paso ' + (i + 1), l, p));
     }
   }
-  /* y, desde el 3 de noviembre, las 178 respuestas del asistente de «Su cuerpo» y las
+  /* y, desde el 3 de noviembre, las respuestas del asistente de «Su cuerpo» y las
      guias de los deportes (datos/cuerpo/asistente-<l>.json y deportes-<l>.json): de una
      respuesta, la pregunta, el texto, sus puntos, su nota y sus casos; de un deporte,
      cada texto de la guia y sus preguntas. No entran las variantes («v», como lo escribe

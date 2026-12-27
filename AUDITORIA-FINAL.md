@@ -16849,6 +16849,41 @@ los modos, la figura lleva siempre el cielo del amanecer: ahí es donde se disti
 de Safari. Los textos nuevos, en once idiomas, no los ha mirado un hablante nativo. Y las posturas las ha mirado Claude contra
 el texto de cada ficha, no un fisioterapeuta.
 
+## «Su cuerpo»: corregir lo ya anotado (27 de diciembre)
+
+**De dónde sale.** Es una de las ideas del paquete «Cuerpo V12». A «¿Quieres que preparemos esas dos funciones?» (esta y la sesión
+guiada), Jérôme: «Si». Una serie mal apuntada había que borrarla y anotarla otra vez, y solo se anota en hoy o en ayer: la de hace
+tres días no tenía arreglo. Y de «Lo último anotado» solo se veían seis.
+
+**Lo que hay** (`modulos/cuerpo.js`). Cada línea de «Lo último anotado» lleva un lápiz, y la ficha de un ejercicio, «Corregir» junto
+a «La última vez». Abren el mismo formulario, dentro de la línea o donde se anota: las series, las repeticiones, el peso y el día,
+que se elige por su nombre y no pasa de hoy. Se guarda con «Guardar los cambios» o con Intro, y se deshace. «Ver anteriores» enseña
+diez más cada vez. Vale también para los estiramientos.
+
+**Regla: lo que se anotó de una vez se corrige de una vez.** Una serie de un ejercicio con dos grupos principales (215 de los 958)
+son dos filas, una por grupo, con la hora a unas milésimas (`filasDe()`). Se corrigen las dos, y solo lo que la persona ha cambiado:
+con «−», un grupo puede tener una serie menos, y la conserva. No se tocan la hora (`t`), que las une y las ordena, ni la marca de los
+estiramientos (`est`). Lo guardado no cambia de forma: `tenerife.cuerpo` es el de siempre.
+
+**El asistente.** Contestaba que una serie mal anotada se borra y se anota otra vez, y de 66 maneras de preguntar cómo se corrige, en
+los once idiomas, solo encontraba respuesta a 11. Hay una nueva, `corregir-anotacion`, y son 179. La encuentran 63; las otras tres, en
+francés, en italiano y en neerlandés, preguntan por corregir «un error» y van a la de avisar de un fallo de la app. A las 39.278 preguntas,
+variantes y palabras de las otras 178 contesta lo mismo que antes, menos a 23: palabras sueltas como «anotación» o «corregir».
+
+**Lo que no cambia.** Un movimiento (un paseo, un nado) se corrige como siempre, borrándolo y anotándolo otra vez, y la respuesta lo
+dice. Y la «×» borra la línea solo del grupo que se está viendo, como hasta ahora.
+
+**De paso, el aviso de abajo con los tres modos.** Su «Deshacer» iba en el color vivo del modo sobre un fondo del color de la letra:
+contraste 1,15 en Aventura, 1,44 en Oro y 1,81 en Jérôme, cuando hace falta 4,5. Ahora va del color de su texto y subrayado. No lo
+miraba nadie, porque el aviso no es una página ni una hoja; ahora lo mide `probar_modos_cuerpo.js`. Los modos siguen apagados.
+
+**Comprobado.** `probar_cuerpo.js`, 958 controles (23 más, la sección 51: en los once idiomas a 320 px, y 55 preguntas al asistente);
+`probar_modos_cuerpo.js`, 76, con el formulario en los tres modos. 24 averías a propósito: la prueba vio 22 a la primera, se
+apretó por las otras dos, y ve las 24. Sin la respuesta nueva del asistente, la 51 sale en rojo.
+
+**Lo que no se ha probado.** Un iPhone y un Samsung de verdad. Los textos nuevos, en once idiomas, no los ha mirado un hablante
+nativo.
+
 ## Jérôme, el entrenador: el bloque 24 y seis arreglos de animación (notas 156 y 160, 25 y 26 de diciembre)
 
 **La nota 156: 27 vídeos más.** Los ejercicios «con botellas o garrafas» de piernas, glúteos y abdomen. De 799 a 826
@@ -18786,7 +18821,7 @@ entradas del bloque del Teide.
 `idiomas/`, ni en el menú. Las respuestas están; la app todavía no sabe
 enseñarlas.
 
-## Idiomas · 70 tablas, 5283 filas (y 7.828 filas, dentro y fuera del fuente)
+## Idiomas · 70 tablas, 5291 filas (y 7.836 filas, dentro y fuera del fuente)
 
 *(Cifras del 12 de octubre: 34 filas nuevas de `UI_TX` para los avisos de
 AEMET, 3 del asistente para «socorro», 6 para ordenar los favoritos y 2 para

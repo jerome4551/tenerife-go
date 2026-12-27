@@ -95,7 +95,7 @@
      "t": "Al final de la pantalla «Su cuerpo», el botón «Borrar los datos de “Su cuerpo”» borra todo lo de esta pantalla; le pide confirmación y no se puede deshacer.",
      "p": [
       "Se borran las series, el historial, el aspecto del personaje, el deporte elegido y el diario de comidas de este dispositivo.",
-      "Una sola anotación se borra desde la hoja de su grupo, en «Lo último anotado», con la X; ahí sí puede deshacerlo unos segundos.",
+      "Una sola anotación se corrige (con el lápiz) o se borra (con la X) desde la hoja de su grupo, en «Lo último anotado»; ahí sí puede deshacerlo unos segundos.",
       "En «Comida», «Borrar lo anotado» quita solo las raciones, y «Pausar el diario» las esconde sin borrarlas.",
       "El asistente no guarda nada: al cerrar la pantalla, la conversación desaparece.",
       "El año de nacimiento y el peso son del perfil: se borran allí, con «Borrar los datos del perfil de este dispositivo»."
@@ -122,7 +122,6 @@
      "deshacer",
      "reset",
      "apuntado",
-     "corregir",
      "equivocado",
      "meter mal"
     ],
@@ -134,7 +133,7 @@
      "t": "În partea de jos a ecranului „Corp”, butonul „Ștergeți datele din «Corp»” șterge tot ce ține de acest ecran; vă cere să confirmați, iar acțiunea nu poate fi anulată.",
      "p": [
       "Se șterg de pe acest dispozitiv seriile, istoricul, aspectul personajului, sportul ales și jurnalul alimentar.",
-      "O singură înregistrare se șterge din panoul grupei ei, la „Ultimele înregistrări”, cu X; acolo puteți anula ștergerea timp de câteva secunde.",
+      "O singură înregistrare se corectează (cu creionul) sau se șterge (cu X) din panoul grupei ei, la „Ultimele înregistrări”; acolo puteți anula timp de câteva secunde.",
       "În „Mâncare”, „Ștergeți ce ați notat” șterge doar porțiile, iar „Puneți jurnalul pe pauză” le ascunde fără să le șteargă.",
       "Asistentul nu salvează nimic: când închideți ecranul, conversația dispare.",
       "Anul nașterii și greutatea țin de profil: se șterg acolo, cu „Ștergeți datele profilului de pe acest dispozitiv”."
@@ -161,9 +160,7 @@
      "anulare",
      "resetare",
      "notat",
-     "corectare",
-     "greșit",
-     "notat greșit"
+     "greșit"
     ],
     "u": []
    }
@@ -335,7 +332,7 @@
      "p": [
       "Desde la ficha de un ejercicio también puede anotar: se apunta una anotación por cada grupo principal del ejercicio, con el nombre del ejercicio.",
       "El mapa se ilumina con las series de los últimos 7 días: gris sin series, y rosa, naranja y amarillo para 1–4, 5–9 y 10 o más.",
-      "Si se equivoca, bórrelo desde «Lo último anotado»; durante unos segundos puede deshacer el borrado."
+      "Si se equivoca, corríjalo con el lápiz o bórrelo con la X en «Lo último anotado»; durante unos segundos puede deshacerlo."
      ]
     },
     "f": [],
@@ -374,7 +371,7 @@
      "p": [
       "Puteți nota și din fișa unui exercițiu: se adaugă câte o înregistrare pentru fiecare grupă principală a exercițiului, cu numele exercițiului.",
       "Harta mușchilor se luminează cu seriile din ultimele 7 zile: gri fără serii, iar roz, portocaliu și galben pentru 1–4, 5–9 și 10 sau mai multe.",
-      "Dacă greșiți, ștergeți înregistrarea din „Ultimele înregistrări”; timp de câteva secunde puteți anula ștergerea."
+      "Dacă greșiți, corectați înregistrarea cu creionul sau ștergeți-o cu X la „Ultimele înregistrări”; timp de câteva secunde puteți anula."
      ]
     },
     "f": [],
@@ -404,6 +401,79 @@
      "sală",
      "introducere",
      "antrenament"
+    ],
+    "u": []
+   }
+  },
+  {
+   "id": "corregir-anotacion",
+   "es": {
+    "q": "¿Cómo corrijo algo que anoté mal?",
+    "r": {
+     "t": "En la hoja de su grupo, en «Lo último anotado», toque el lápiz de esa línea, cambie lo que haga falta y pulse «Guardar los cambios».",
+     "p": [
+      "Puede cambiar las series y el día; si lo anotó desde la ficha de un ejercicio, también las repeticiones y el peso.",
+      "En la ficha del ejercicio, «Corregir» abre lo último que anotó de él.",
+      "Un ejercicio que se anota en dos grupos se corrige en los dos a la vez.",
+      "Si no lo hizo, bórrelo con la X. Durante unos segundos puede deshacer una corrección o un borrado.",
+      "Lo anotado en «Anotar movimiento» no se corrige: se borra con la X y se anota otra vez."
+     ]
+    },
+    "f": [],
+    "v": [
+     "corregir una anotación",
+     "¿cómo corrijo una serie?",
+     "editar una serie",
+     "modificar lo que anoté",
+     "cambiar el peso que anoté",
+     "puse mal las repeticiones",
+     "me equivoqué al anotar",
+     "cambiar el día de una anotación",
+     "anoté mal el peso",
+     "¿se puede editar un entrenamiento guardado?"
+    ],
+    "k": [
+     "corregir",
+     "editar",
+     "modificar",
+     "rectificar",
+     "lápiz",
+     "equivocación"
+    ],
+    "u": []
+   },
+   "ro": {
+    "q": "Cum corectez ceva notat greșit?",
+    "r": {
+     "t": "În panoul grupei, la „Ultimele înregistrări”, atingeți creionul de pe rândul respectiv, schimbați ce este nevoie și apăsați „Salvați modificările”.",
+     "p": [
+      "Puteți schimba seriile și ziua; dacă ați notat din fișa unui exercițiu, și repetările și greutatea.",
+      "În fișa exercițiului, „Corectați” deschide ultima înregistrare a acelui exercițiu.",
+      "Un exercițiu care se notează la două grupe se corectează la amândouă deodată.",
+      "Dacă nu l-ați făcut, ștergeți înregistrarea cu X. Timp de câteva secunde puteți anula o corectare sau o ștergere.",
+      "Ce notați la „Notați mișcarea” nu se corectează: ștergeți cu X și notați din nou."
+     ]
+    },
+    "f": [],
+    "v": [
+     "corectez o înregistrare",
+     "cum corectez o serie?",
+     "modific o înregistrare",
+     "schimb ce am notat",
+     "schimb greutatea notată",
+     "am pus repetări greșite",
+     "am greșit când am notat",
+     "schimb ziua unei înregistrări",
+     "am notat greșit greutatea",
+     "pot modifica un antrenament salvat?"
+    ],
+    "k": [
+     "corectare",
+     "corectez",
+     "modific",
+     "editare",
+     "creion",
+     "greșeală"
     ],
     "u": []
    }

@@ -34,6 +34,12 @@ const ANOTADO = () => {
   const d = n => { const f = new Date(Date.now() - n * 864e5); return f.getFullYear() + '-' + String(f.getMonth() + 1).padStart(2, '0') + '-' + String(f.getDate()).padStart(2, '0'); }, t = n => Date.now() - n * 864e5;
   localStorage.setItem('tenerife.cuerpo', JSON.stringify({ v: 1, series: [{ d: d(0), g: 'pecho', n: 3, t: t(0) }, { d: d(1), g: 'dorsal', n: 6, t: t(1) }, { d: d(2), g: 'cuadriceps', n: 11, t: t(2) }, { d: d(20), g: 'biceps', n: 5, t: t(20) }], mov: [{ d: d(1), tipo: 'senderismo', min: 90, km: 9.5, int: 'm', t: t(1) }] }));
 };
+/* …y, para corregirlo (27-12-2026), un ejercicio de dos grupos y las flexiones, de ayer: se ponen al ir a ver sus dos formularios */
+const CON_EJERCICIO = () => {
+  const s = JSON.parse(localStorage.getItem('tenerife.cuerpo')), a = s.series[1]; if (s.series.some(x => x.e)) return;
+  [['pecho', 'press-mancuernas-juntas', 0, 12.5], ['triceps', 'press-mancuernas-juntas', 1, 12.5], ['pecho', 'flexion', 5000]].forEach(([g, e, k, kg]) => s.series.push({ d: a.d, g, n: 3, t: a.t + 1000 + k, e, r: 12, kg }));
+  localStorage.setItem('tenerife.cuerpo', JSON.stringify(s));
+};
 
 (async () => {
   const b = await chromium.launch({ executablePath: process.env.TGO_CHROMIUM || '/opt/pw-browsers/chromium', args: ['--no-proxy-server'] });
@@ -68,6 +74,8 @@ const ANOTADO = () => {
     'h-filtros': async p => { await HOJAS['h-grupo'](p); await p.evaluate(() => { document.querySelector('#tgc-ej-niv [data-v="1"]').click(); const q = document.getElementById('tgc-ej-buscar'); q.value = document.querySelector('#tgc-ej-lista .tgc-ej-nombre') ? 'zzz' : ''; q.dispatchEvent(new Event('input', { bubbles: true })); q.value = ''; q.dispatchEvent(new Event('input', { bubbles: true })); }); },
     'h-ejercicio': async p => { await HOJAS['h-grupo'](p); await p.evaluate(() => document.querySelector('#tgc-ej-lista [data-id="flexion"]').click()); await p.waitForSelector('.tgv-escena svg', { timeout: 20000 }); await espera(p, 200); },
     'h-pausa': async p => { await HOJAS['h-ejercicio'](p); await p.evaluate(() => { const s = document.querySelectorAll('.tgv-mandos .tgv-btn')[2]; s.click(); s.click(); s.click(); }); await espera(p, 200); },
+    'h-corregir': async p => { await p.evaluate(CON_EJERCICIO); await HOJAS['h-grupo'](p); await p.evaluate(() => [...document.querySelectorAll('#tgc-hist .tgc-hist-ed')].find(b => b.dataset.i === '4').click()); await espera(p, 150); },
+    'h-corregir-ej': async p => { await p.evaluate(CON_EJERCICIO); await HOJAS['h-ejercicio'](p); await p.evaluate(() => document.getElementById('tgc-ej-corregir').click()); await espera(p, 150); },
     'h-mov': async p => { await ve(p, 'deportes'); await p.evaluate(() => TG_CUERPO.anotarMovimiento()); await espera(p, 200); },
     'h-cifras': async p => { await ve(p, 'deportes'); await p.evaluate(() => document.getElementById('tgc-cifras-link').click()); await espera(p, 200); },
     's-sesion': async p => { await ve(p, 'sesion'); await p.evaluate(async () => { const e = ms => new Promise(f => setTimeout(f, ms)); document.querySelector('#tgc-plan-sitios button[data-v="casa"], #tgc-plan-sitios button:nth-child(2)').click(); await e(500); const n = document.querySelector('#tgc-plan-niveles button'); if (n) n.click(); await e(700); }); await espera(p, 300); },

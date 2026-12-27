@@ -39,7 +39,7 @@
    solo se lee el año de nacimiento, para elegir la recomendación de la OMS. */
 (function () {
   'use strict';
-  /* Los textos de la pantalla, en los once idiomas (694 filas). */
+  /* Los textos de la pantalla, en los once idiomas (713 filas). */
   var CUERPO_UI = {
     "cuerpoTitulo": {"es": "Su cuerpo", "en": "Your body", "fr": "Votre corps", "de": "Ihr Körper", "it": "Corpo", "nl": "Uw lichaam", "zh": "我的身体", "zht": "我的身體", "bg": "Вашето тяло", "pl": "Ciało", "ro": "Corp"},
     "cuerpoLema": {"es": "Sus músculos, su semana y su personaje", "en": "Your muscles, your week and your character", "fr": "Vos muscles, votre semaine et votre personnage", "de": "Ihre Muskeln, Ihre Woche und Ihre Figur", "it": "Muscoli, settimana e personaggio", "nl": "Uw spieren, uw week en uw personage", "zh": "肌肉、一周训练和形象", "zht": "肌肉、一週訓練和形象", "bg": "Вашите мускули, вашата седмица и вашият герой", "pl": "Mięśnie, tydzień i postać", "ro": "Mușchii, săptămâna și personajul dumneavoastră"},
@@ -116,6 +116,14 @@
     "cuerpoBorrarEntrada": {"es": "Borrar: {series}, {fecha}", "en": "Delete: {series}, {fecha}", "fr": "Supprimer : {series}, {fecha}", "de": "Löschen: {series}, {fecha}", "it": "Elimina: {series}, {fecha}", "nl": "Verwijderen: {series}, {fecha}", "zh": "删除：{series}，{fecha}", "zht": "刪除：{series}，{fecha}", "bg": "Изтрий: {series}, {fecha}", "pl": "Usuń: {series}, {fecha}", "ro": "Ștergeți: {series}, {fecha}"},
     "cuerpoEntradaBorrada": {"es": "Anotación borrada", "en": "Entry deleted", "fr": "Note supprimée", "de": "Eintrag gelöscht", "it": "Annotazione eliminata", "nl": "Notitie verwijderd", "zh": "记录已删除", "zht": "紀錄已刪除", "bg": "Записът е изтрит", "pl": "Wpis usunięty", "ro": "Înregistrarea a fost ștearsă"},
     "cuerpoDeshacer": {"es": "Deshacer", "en": "Undo", "fr": "Annuler", "de": "Rückgängig", "it": "Annulla", "nl": "Ongedaan maken", "zh": "撤销", "zht": "復原", "bg": "Отмени", "pl": "Cofnij", "ro": "Anulați"},
+    "cuerpoCorregir": {"es": "Corregir", "en": "Edit", "fr": "Corriger", "de": "Korrigieren", "it": "Correggi", "nl": "Corrigeren", "zh": "修改", "zht": "修改", "bg": "Поправи", "pl": "Popraw", "ro": "Corectați"},
+    "cuerpoCorregirEntrada": {"es": "Corregir: {series}, {fecha}", "en": "Edit: {series}, {fecha}", "fr": "Corriger : {series}, {fecha}", "de": "Korrigieren: {series}, {fecha}", "it": "Correggi: {series}, {fecha}", "nl": "Corrigeren: {series}, {fecha}", "zh": "修改：{series}，{fecha}", "zht": "修改：{series}，{fecha}", "bg": "Поправи: {series}, {fecha}", "pl": "Popraw: {series}, {fecha}", "ro": "Corectați: {series}, {fecha}"},
+    "cuerpoCorrVarios": {"es": "También se corrige en: {lista}.", "en": "Also updated in: {lista}.", "fr": "Corrigé aussi dans : {lista}.", "de": "Wird auch korrigiert bei: {lista}.", "it": "Si corregge anche in: {lista}.", "nl": "Wordt ook gecorrigeerd bij: {lista}.", "zh": "同时修改：{lista}。", "zht": "同時修改：{lista}。", "bg": "Поправя се и в: {lista}.", "pl": "Poprawka obejmie też: {lista}.", "ro": "Se corectează și la: {lista}."},
+    "cuerpoDiaAntes": {"es": "Un día antes", "en": "One day earlier", "fr": "Un jour plus tôt", "de": "Einen Tag früher", "it": "Un giorno prima", "nl": "Eén dag eerder", "zh": "前一天", "zht": "前一天", "bg": "Един ден по-рано", "pl": "Dzień wcześniej", "ro": "Cu o zi mai devreme"},
+    "cuerpoDiaDespues": {"es": "Un día después", "en": "One day later", "fr": "Un jour plus tard", "de": "Einen Tag später", "it": "Un giorno dopo", "nl": "Eén dag later", "zh": "后一天", "zht": "後一天", "bg": "Един ден по-късно", "pl": "Dzień później", "ro": "Cu o zi mai târziu"},
+    "cuerpoGuardarCambios": {"es": "Guardar los cambios", "en": "Save changes", "fr": "Enregistrer les modifications", "de": "Änderungen speichern", "it": "Salva le modifiche", "nl": "Wijzigingen opslaan", "zh": "保存更改", "zht": "儲存變更", "bg": "Запази промените", "pl": "Zapisz zmiany", "ro": "Salvați modificările"},
+    "cuerpoEntradaCorregida": {"es": "Anotación corregida", "en": "Entry updated", "fr": "Note corrigée", "de": "Eintrag korrigiert", "it": "Annotazione modificata", "nl": "Notitie gecorrigeerd", "zh": "记录已修改", "zht": "紀錄已修改", "bg": "Записът е поправен", "pl": "Wpis poprawiony", "ro": "Înregistrarea a fost corectată"},
+    "cuerpoHistMas": {"es": "Ver anteriores", "en": "Show earlier entries", "fr": "Voir les précédentes", "de": "Frühere Einträge zeigen", "it": "Vedi le precedenti", "nl": "Eerdere notities bekijken", "zh": "查看更早的记录", "zht": "查看更早的紀錄", "bg": "Покажи по-ранните записи", "pl": "Pokaż wcześniejsze wpisy", "ro": "Vedeți înregistrările anterioare"},
     "cuerpoVolverPerfil": {"es": "Volver a su perfil", "en": "Back to your profile", "fr": "Revenir à votre profil", "de": "Zurück zu Ihrem Profil", "it": "Torna al profilo", "nl": "Terug naar uw profiel", "zh": "返回我的资料", "zht": "返回個人檔案", "bg": "Назад към вашия профил", "pl": "Powrót do profilu", "ro": "Înapoi la profil"},
     "cuerpoTemaNoche": {"es": "Cambiar al tema Noche", "en": "Switch to the Night theme", "fr": "Passer au thème Nuit", "de": "Zum Nachtthema wechseln", "it": "Passa al tema Notte", "nl": "Naar het nachtthema", "zh": "切换到夜间模式", "zht": "切換到夜間模式", "bg": "Превключи към тема „Нощ“", "pl": "Przełącz na motyw Noc", "ro": "Treceți la tema Noapte"},
     "cuerpoTemaDia": {"es": "Cambiar al tema Día", "en": "Switch to the Day theme", "fr": "Passer au thème Jour", "de": "Zum Tagthema wechseln", "it": "Passa al tema Giorno", "nl": "Naar het dagthema", "zh": "切换到日间模式", "zht": "切換到日間模式", "bg": "Превключи към тема „Ден“", "pl": "Przełącz na motyw Dzień", "ro": "Treceți la tema Zi"},
@@ -2526,6 +2534,9 @@
   var panel = null, abierto = false, historia = false, atrasPendiente = false, antesDeAbrir = null;
   var modo = 'musculos', vista = 'frente', grupoAbierto = null, hojaHistoria = false, antesDeHoja = null;
   var anotarN = 3, anotarDia = 'hoy', deshacer = null, toastReloj = null, entraReloj = null;
+  /* (27-12-2026) «Lo último anotado»: cuántas líneas se ven («Ver anteriores» añade) y la que se está corrigiendo: { x, su fila; n y d, las
+     series y el día elegidos; habia, las series que tenía; enFicha, si se abrió desde la ficha de un ejercicio } */
+  var HIST_CORTO = 6, histN = HIST_CORTO, corrige = null, recien = null, corrFoco = null;
   /* «Las cifras» (6-11-2026, bloque 2): la hoja con las recomendaciones y las fuentes */
   var cifrasAbiertas = false, cifrasHistoria = false, antesDeCifras = null;
   /* El tema (6-11-2026, bloque 2; Jerome: Día por defecto). Se recuerda solo en este dispositivo, en
@@ -2761,9 +2772,25 @@
     if (x.kg) return tx('cuerpoCargaSK', { series: tx('cuerpoNSeries', { n: x.n }), kg: fmtN(x.kg, 2) });
     return tx('cuerpoNSeries', { n: x.n });
   }
+  /* lo que dice la línea de una anotación; (nota 146) un estiramiento, con su tipo delante («Estiramiento: 1 serie»): se ve que no es una serie
+     de fuerza */
+  function textoEntrada(x) { var s = cargaTxt(x); return x.est ? dosPuntos(tx('cuerpoTipo_estiramiento'), s) : s; }
+  /* (27-12-2026) las filas de la misma anotación que x, con ella: el mismo ejercicio, el mismo día y la misma hora (ahora + k, como en
+     notasEj); lo anotado antes de guardar la hora (t = 0), las seguidas con las mismas series. Una por grupo */
+  function filasDe(x) {
+    if (!x.e) return [x];
+    if (x.t) return st.series.filter(function (y) { return y === x || (y.g !== x.g && y.e === x.e && y.d === x.d && y.t && Math.abs(y.t - x.t) < 50); });
+    var i = st.series.indexOf(x), out = [x], vistos = {}; vistos[x.g] = 1;
+    [-1, 1].forEach(function (paso) {
+      for (var k = i + paso, y = st.series[k]; y && !y.t && y.e === x.e && y.d === x.d && y.n === x.n && !vistos[y.g]; k += paso, y = st.series[k]) { vistos[y.g] = 1; out.push(y); }
+    });
+    return out;
+  }
+  /* el número de series de un campo: vacío o con algo que no es un número (nota 146), lo que había */
+  function leerN(id, habia) { var s = String($(id).value || '').trim(), v = s ? Math.round(Number(s)) : NaN; return isFinite(v) ? Math.max(1, Math.min(MAX_N, v)) : habia; }
   /* lo que se escribe en la ficha: vacío es null (no se guarda); lo que no vale, false */
-  function leerReps() {
-    var n = $('tgc-ej-reps'), s = String(n.value || '').trim();
+  function leerReps(id) {
+    var n = $(id || 'tgc-ej-reps'), s = String(n.value || '').trim();
     /* (nota 146, 20-12-2026) el campo es de tipo número: con algo que no lo es («1e», «e») el navegador da '', igual
        que vacío, y la serie se guardaba sin repeticiones y sin aviso. validity.badInput dice que hay algo escrito que
        no vale: es false, como cualquier otro valor malo, y no se guarda nada. Vacío de verdad sigue siendo null */
@@ -2773,8 +2800,8 @@
   }
   /* un campo que no vale: aria-invalid="true" (vacío valdría «false» para un lector de pantalla) */
   function marcarMal(id, mal) { var n = $(id); if (mal) n.setAttribute('aria-invalid', 'true'); else n.removeAttribute('aria-invalid'); }
-  function leerKg() {
-    var s = String($('tgc-ej-kg').value || '').replace(/\s/g, '').replace(',', '.');
+  function leerKg(id) {
+    var s = String($(id || 'tgc-ej-kg').value || '').replace(/\s/g, '').replace(',', '.');
     if (!s) return null;
     if (!/^\d{1,3}(\.\d{1,2})?$/.test(s)) return false;
     var v = Number(s); return v > 0 && v <= MAX_KG ? kg2(v) : false;
@@ -4098,25 +4125,32 @@
     $('tgc-menos').disabled = seriesDelDia(g) < 1;
     $('tgc-hoy').setAttribute('aria-pressed', anotarDia === 'hoy' ? 'true' : 'false');
     $('tgc-ayer').setAttribute('aria-pressed', anotarDia === 'ayer' ? 'true' : 'false');
+    aparcarCorr();
     var ul = $('tgc-hist'); ul.textContent = '';
     var mias = st.series.map(function (x, i) { return { x: x, i: i }; }).filter(function (o) { return o.x.g === g; })
-      .sort(function (a, b) { return a.x.d === b.x.d ? b.x.t - a.x.t || b.i - a.i : (a.x.d < b.x.d ? 1 : -1); }).slice(0, 6);
-    mias.forEach(function (o) {
-      var li = el('li', 'tgc-hist-fila'), series = cargaTxt(o.x), f = fmtFecha(o.x.d);
-      /* (nota 146) un estiramiento, con su tipo delante («Estiramiento: 1 serie»): se ve que no es una serie de fuerza */
-      if (o.x.est) series = dosPuntos(tx('cuerpoTipo_estiramiento'), series);
+      .sort(function (a, b) { return a.x.d === b.x.d ? b.x.t - a.x.t || b.i - a.i : (a.x.d < b.x.d ? 1 : -1); });
+    /* (27-12-2026) las seis últimas y, con «Ver anteriores», más: lo de antes también se puede corregir o borrar. La que se está corrigiendo,
+       siempre a la vista */
+    if (corrige) histN = Math.max(histN, mias.map(function (o) { return o.x; }).indexOf(corrige.x) + 1);
+    $('tgc-hist-mas').hidden = mias.length <= histN;
+    mias.slice(0, histN).forEach(function (o) {
+      var li = el('li', 'tgc-hist-fila con-lapiz' + (o.x === recien ? ' corregida' : '')), series = textoEntrada(o.x), f = fmtFecha(o.x.d);
       var txt = el('span', 'tgc-hist-n', series);
       /* si se anotó desde la ficha de un ejercicio, su nombre (cuando los ejercicios ya están cargados) */
       if (o.x.e && EJ && EJ.porId[o.x.e]) txt.appendChild(el('span', 'tgc-hist-ej', nombreEj(o.x.e)));
       li.appendChild(txt);
       li.appendChild(el('span', 'tgc-hist-f', f));
+      var bot = el('span', 'tgc-hist-bot'), ed = el('button', 'tgc-hist-ed'); ed.type = 'button'; ed.dataset.i = String(o.i);
+      ed.appendChild($('tgc-ej-corregir').querySelector('svg').cloneNode(true));
+      ed.setAttribute('aria-label', tx('cuerpoCorregirEntrada', { series: series, fecha: f })); ed.setAttribute('aria-expanded', 'false');
+      bot.appendChild(ed);
       var b = el('button', 'tgc-hist-x', '×'); b.type = 'button'; b.dataset.i = String(o.i);
       b.setAttribute('aria-label', tx('cuerpoBorrarEntrada', { series: series, fecha: f }));
-      li.appendChild(b); ul.appendChild(li);
+      bot.appendChild(b); li.appendChild(bot); ul.appendChild(li);
     });
     $('tgc-hist-nada').hidden = mias.length > 0;
     renderEjLista();
-    if (ejAbierto) renderEj();
+    if (ejAbierto) renderEj(); else renderCorr();
   }
   /* el paso de «Anotar series» de la ficha de un ejercicio (prefijo tgc-ej) */
   function pintarPaso(pre) {
@@ -5011,6 +5045,7 @@
     var ns = notasEj(x.id), u = ns[ns.length - 1], pu = $('tgc-ej-ultima');
     pu.hidden = !u;
     pu.textContent = u ? tx('cuerpoEjUltima', { cuando: cuando(u.d), que: cargaTxt(u) }) : '';
+    $('tgc-ej-previa').hidden = !u;          /* (27-12-2026) con «Corregir» al lado */
     if (ejCargaDe !== x.id) {
       ejCargaDe = x.id;
       if (u) { anotarN = Math.max(1, Math.min(MAX_N, u.n)); pintarPaso('tgc-ej'); }
@@ -5035,6 +5070,7 @@
     });
     $('tgc-ej-vervideo').hidden = !conVideo(x.id);
     videoEj(x, t);
+    renderCorr();
   }
   /* anotar desde la ficha: una anotación por cada grupo principal, con el ejercicio */
   function anotarEj() {
@@ -5062,7 +5098,7 @@
     if (cifrasAbiertas) cerrarCifras(true);
     if (movAbierto) cerrarMov(true);
     var nueva = !grupoAbierto;
-    grupoAbierto = g;
+    grupoAbierto = g; histN = HIST_CORTO;
     if (nueva) {
       antesDeHoja = document.activeElement;
       anotarN = 3; anotarDia = 'hoy';
@@ -5089,6 +5125,7 @@
     var pasos = (hojaHistoria ? 1 : 0) + (ejHistoria ? 1 : 0);
     grupoAbierto = null; ejAbierto = null; ejCargaDe = null; ejFuentesDe = null;
     if (ejSuyos) { ejEntorno = ejSuyos[0]; ejNivel = ejSuyos[1]; ejVideo = ejSuyos[2]; ejSuyos = null; }
+    corrige = null; renderCorr();
     quitarVideoEj();
     $('tgc-velo').hidden = true; $('tgc-hoja').hidden = true;
     $('tgc-pag-ej').hidden = true; $('tgc-pag-grupo').hidden = false;
@@ -5359,6 +5396,98 @@
     toast(tx('cuerpoEntradaBorrada'), tx('cuerpoDeshacer'), function () {
       if (!deshacer) return;
       st.series.splice(Math.min(deshacer.i, st.series.length), 0, deshacer.x); deshacer = null;
+      guardar(); renderMusculos(); renderHoja();
+    });
+  }
+
+  /* ── corregir lo ya anotado (27-12-2026; sí de Jérôme) ──
+     Una serie mal apuntada había que borrarla y anotarla otra vez, y solo se anota en hoy o en ayer. Ahora cada línea de «Lo último anotado» lleva
+     un lápiz, y la ficha de un ejercicio, «Corregir» junto a «La última vez»: el mismo formulario (#tgc-corr, uno solo, que cambia de sitio) con
+     sus series, sus repeticiones, su peso y su día. Una anotación de ficha son varias filas, una por grupo principal: se corrigen todas a la
+     vez, y solo lo que la persona ha cambiado (con «−», un grupo puede tener una serie menos). Ni la hora (t), que las une y las ordena, ni la
+     marca de los estiramientos (est) se tocan. Con «Deshacer», como al borrar */
+  function aparcarCorr() {
+    var caja = $('tgc-corr');
+    if (corrige && caja.contains(document.activeElement)) corrFoco = document.activeElement;      /* al cambiarlo de sitio se pierde el foco */
+    $('tgc-corr-sitio').appendChild(caja);
+  }
+  /* el día, por su nombre: «Hoy», «Ayer» o «jueves, 24 de diciembre» (con el año, si es otro) */
+  function diaCorr(d) {
+    var n = dias(d, hoy());
+    if (n === 0 || n === 1) return tx(n ? 'cuerpoAyerB' : 'cuerpoHoyB');
+    var o = { weekday: 'long', day: 'numeric', month: 'long' }; if (d.slice(0, 4) !== hoy().slice(0, 4)) o.year = 'numeric';
+    try { return fecha(d).toLocaleDateString(locale(), o); } catch (e) { return d; }
+  }
+  function pintarCorr() {
+    var c = corrige; if (!c) return;
+    $('tgc-corr-n').value = String(c.n);
+    $('tgc-corr-menos').disabled = c.n <= 1; $('tgc-corr-mas').disabled = c.n >= MAX_N;
+    $('tgc-corr-dia').textContent = diaCorr(c.d);
+    $('tgc-corr-antes').disabled = c.d <= sumar(hoy(), -DIAS_GUARDA); $('tgc-corr-despues').disabled = c.d >= hoy();
+  }
+  /* el formulario, en su sitio: dentro de la línea que se corrige o, en la ficha, en el de «Anotar series», que espera mientras tanto. Si esa
+     anotación ya no está o se ha pasado a otra página, se cierra. No repinta lo escrito */
+  function renderCorr() {
+    var c = corrige, x = c && c.x, enFicha = !!ejAbierto, caja = $('tgc-corr'), abre = $('tgc-ej-corregir');
+    if (x && (st.series.indexOf(x) < 0 || c.enFicha !== enFicha || (enFicha ? x.e !== ejAbierto : x.g !== grupoAbierto))) x = corrige = null;
+    aparcarCorr();
+    $('tgc-ej-nueva').hidden = !!(x && enFicha);
+    abre.setAttribute('aria-expanded', x && enFicha ? 'true' : 'false');
+    Array.prototype.forEach.call($('tgc-hist').querySelectorAll('.tgc-hist-ed'), function (b) {
+      var si = !!x && !enFicha && st.series[Number(b.dataset.i)] === x;
+      b.setAttribute('aria-expanded', si ? 'true' : 'false');
+      if (si) b.closest('li').appendChild(caja);
+    });
+    if (!x) { corrFoco = null; return; }
+    if (x.n !== c.habia) { if (c.n === c.habia) c.n = x.n; c.habia = x.n; }      /* una serie menos, con «−», mientras se corrige */
+    if (enFicha) $('tgc-ej-corr-sitio').appendChild(caja);
+    var otros = filasDe(x).filter(function (y) { return y !== x; }).map(function (y) { return nombre(y.g); });
+    $('tgc-corr-tit').hidden = !enFicha;          /* en la lista, la línea ya lo dice encima (y da nombre al formulario) */
+    $('tgc-corr-tit').textContent = tx('cuerpoCorregirEntrada', { series: textoEntrada(x), fecha: fmtFecha(x.d) });
+    $('tgc-corr-reps-fila').hidden = $('tgc-corr-kg-fila').hidden = !x.e;
+    $('tgc-corr-varios').hidden = !otros.length || enFicha;
+    $('tgc-corr-varios').textContent = otros.length ? tx('cuerpoCorrVarios', { lista: lista(otros) }) : '';
+    pintarCorr();
+    if (corrFoco) { try { corrFoco.focus({ preventScroll: true }); } catch (e) {} corrFoco = null; }
+  }
+  function abrirCorr(x, enFicha) {
+    if (!x || st.series.indexOf(x) < 0) return;
+    corrige = { x: x, n: x.n, habia: x.n, d: x.d, enFicha: !!enFicha };
+    $('tgc-corr-reps').value = x.r ? String(x.r) : ''; $('tgc-corr-kg').value = x.kg ? fmtN(x.kg, 2) : '';
+    marcarMal('tgc-corr-reps', false); marcarMal('tgc-corr-kg', false);
+    renderCorr();
+    var caja = $('tgc-corr');
+    try { caja.focus({ preventScroll: true }); caja.scrollIntoView({ block: 'nearest', behavior: reducido ? 'auto' : 'smooth' }); } catch (e) {}
+  }
+  /* el foco, de vuelta al lápiz (o a «Corregir») de esa anotación; si ya no está a la vista, al título de la lista */
+  function focoLapiz(x, enFicha) {
+    var b = enFicha ? $('tgc-ej-corregir') : $('tgc-hist').querySelector('.tgc-hist-ed[data-i="' + st.series.indexOf(x) + '"]');
+    try { (b || $('tgc-hist-tit')).focus({ preventScroll: !!b }); } catch (e) {}
+  }
+  function cerrarCorr() {
+    var c = corrige; if (!c) return;
+    corrige = null; renderCorr(); focoLapiz(c.x, c.enFicha);
+  }
+  function reponerFila(y, v) { y.n = v.n; y.d = v.d; if (v.r) y.r = v.r; else delete y.r; if (v.kg) y.kg = v.kg; else delete y.kg; }
+  function guardarCorr() {
+    var c = corrige, x = c && c.x; if (!x || st.series.indexOf(x) < 0) return;
+    var n = leerN('tgc-corr-n', c.n), r = x.e ? leerReps('tgc-corr-reps') : null, kg = x.e ? leerKg('tgc-corr-kg') : null;
+    marcarMal('tgc-corr-reps', r === false); marcarMal('tgc-corr-kg', kg === false);
+    if (r === false || kg === false) { toast(tx('cuerpoEjCargaMal')); try { $(r === false ? 'tgc-corr-reps' : 'tgc-corr-kg').focus(); } catch (e) {} return; }
+    var otroN = n !== x.n, otroD = c.d !== x.d, otroR = (r || 0) !== (x.r || 0), otroKg = (kg || 0) !== (x.kg || 0);
+    if (!otroN && !otroD && !otroR && !otroKg) { cerrarCorr(); return; }
+    /* en la ficha, «Anotar series» se rellenó con lo de esta anotación: si sigue igual, se rellena con lo corregido */
+    if (c.enFicha && $('tgc-ej-reps').value === (x.r ? String(x.r) : '') && $('tgc-ej-kg').value === (x.kg ? fmtN(x.kg, 2) : '')) ejCargaDe = null;
+    var filas = filasDe(x), antes = filas.map(function (y) { return { i: st.series.indexOf(y), g: y.g, t: y.t, e: y.e, n: y.n, d: y.d, r: y.r, kg: y.kg }; });
+    filas.forEach(function (y) { reponerFila(y, { n: otroN ? n : y.n, d: otroD ? c.d : y.d, r: otroR ? r : y.r, kg: otroKg ? kg : y.kg }); });
+    if (!guardar()) { filas.forEach(function (y, k) { reponerFila(y, antes[k]); }); return; }
+    corrige = null; recien = x;
+    renderMusculos(); renderHoja(); recien = null; focoLapiz(x, c.enFicha);
+    deshacer = { corr: antes };
+    toast(tx('cuerpoEntradaCorregida'), tx('cuerpoDeshacer'), function () {
+      if (!deshacer || !deshacer.corr) return;
+      deshacer.corr.forEach(function (v) { var y = st.series[v.i]; if (y && y.g === v.g && y.t === v.t && y.e === v.e) reponerFila(y, v); });
+      deshacer = null;
       guardar(); renderMusculos(); renderHoja();
     });
   }
@@ -5767,7 +5896,26 @@
     $('tgc-mas3').addEventListener('click', function () { anotar(3); });
     $('tgc-hoy').addEventListener('click', function () { anotarDia = 'hoy'; renderHoja(); });
     $('tgc-ayer').addEventListener('click', function () { anotarDia = 'ayer'; renderHoja(); });
-    $('tgc-hist').addEventListener('click', function (e) { var b = e.target.closest('.tgc-hist-x'); if (b) borrarEntrada(Number(b.dataset.i)); });
+    $('tgc-hist').addEventListener('click', function (e) {
+      var b = e.target.closest('.tgc-hist-x'); if (b) { borrarEntrada(Number(b.dataset.i)); return; }
+      b = e.target.closest('.tgc-hist-ed'); if (!b) return;
+      var x = st.series[Number(b.dataset.i)]; if (corrige && corrige.x === x) cerrarCorr(); else abrirCorr(x, false);
+    });
+    /* (27-12-2026) «Ver anteriores»: diez más, y el foco en la primera de ellas */
+    $('tgc-hist-mas').addEventListener('click', function () {
+      var habia = histN; histN += 10; renderHoja();
+      var b = $('tgc-hist').querySelectorAll('.tgc-hist-ed')[habia]; try { if (b) b.focus({ preventScroll: true }); } catch (x) {}
+    });
+    /* …y corregir lo anotado: el lápiz de cada línea (arriba), «Corregir» en la ficha y su formulario */
+    $('tgc-ej-corregir').addEventListener('click', function () { if (corrige) { cerrarCorr(); return; } var ns = notasEj(ejAbierto); abrirCorr(ns[ns.length - 1], true); });
+    $('tgc-corr-menos').addEventListener('click', function () { corrige.n = Math.max(1, leerN('tgc-corr-n', corrige.n) - 1); pintarCorr(); });
+    $('tgc-corr-mas').addEventListener('click', function () { corrige.n = Math.min(MAX_N, leerN('tgc-corr-n', corrige.n) + 1); pintarCorr(); });
+    $('tgc-corr-n').addEventListener('change', function () { if (corrige) { corrige.n = leerN('tgc-corr-n', corrige.n); pintarCorr(); } });
+    $('tgc-corr-antes').addEventListener('click', function () { corrige.d = sumar(corrige.d, -1); pintarCorr(); });
+    $('tgc-corr-despues').addEventListener('click', function () { corrige.d = sumar(corrige.d, 1); pintarCorr(); });
+    $('tgc-corr-guardar').addEventListener('click', guardarCorr);
+    $('tgc-corr-no').addEventListener('click', cerrarCorr);
+    $('tgc-corr').addEventListener('keydown', function (e) { if (e.key === 'Enter' && e.target.tagName === 'INPUT') { e.preventDefault(); guardarCorr(); } });
     /* los ejercicios */
     $('tgc-ej-ent').addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; ejEntorno = b.dataset.v; if (ejSuyos) ejSuyos[0] = ejEntorno; renderEjLista(); });
     /* (#120) «¿Qué entreno hoy?»: abrir y cerrar; el sitio y el material se guardan al tocarlos; un grupo abre su hoja
@@ -6037,7 +6185,7 @@
     /* y no lo oye nadie más, tampoco en window: el Escape del perfil, si se enganchó después que
        este, ya no vería la hoja abierta y cerraría también el perfil */
     e.stopImmediatePropagation();
-    if (fiestaActiva) cerrarFiesta(); else if (ejAbierto) volverGrupo(); else if (grupoAbierto) cerrarHoja(); else if (cifrasAbiertas) cerrarCifras(); else if (movAbierto) cerrarMov(); else cerrar();
+    if (fiestaActiva) cerrarFiesta(); else if (corrige) cerrarCorr(); else if (ejAbierto) volverGrupo(); else if (grupoAbierto) cerrarHoja(); else if (cifrasAbiertas) cerrarCifras(); else if (movAbierto) cerrarMov(); else cerrar();
   }, true);
   try { TG_IDIOMA.registrar('cuerpo', function () { if (abierto) renderTodo(); }); } catch (e) {}
 
@@ -7356,6 +7504,25 @@ html[data-letra] .tgc-btn { white-space: normal; padding-top: 8px; padding-botto
 .tgc-hist-f { color: var(--tinta-2); font-size: 13px; }
 .tgc-hist-x { width: 40px; height: 40px; border: 0; border-radius: 10px; background: transparent; color: var(--tinta-2); font-size: 20px; line-height: 1; }
 .tgc-hist-x:hover { color: var(--rojo); background: var(--rojo-f); }
+/* (27-12-2026) corregir lo anotado: el lápiz de cada línea y su formulario, dentro de ella; en un móvil estrecho, la fecha debajo */
+.tgc-hist-fila.con-lapiz { grid-template-columns: minmax(0, 1fr) auto auto; column-gap: 8px; }
+.tgc-hist-bot { display: flex; gap: 2px; }
+.tgc-hist-ed { display: grid; place-items: center; width: 40px; height: 40px; border: 0; border-radius: 10px; background: transparent; color: var(--tinta-2); }
+.tgc-hist-ed:hover, .tgc-hist-ed[aria-expanded="true"] { color: var(--tinta); background: var(--tarjeta); }
+@media (max-width: 379px) {
+  .tgc-hist-fila.con-lapiz { grid-template-columns: minmax(0, 1fr) auto; row-gap: 0; }
+  .con-lapiz .tgc-hist-f { grid-area: 2 / 1; padding-bottom: 4px; } .con-lapiz .tgc-hist-bot { grid-area: 1 / 2 / span 2; }
+}
+#tgc-hist-mas { justify-self: start; } #tgc-ej-corr-sitio:empty { display: none; }
+.tgc-corr { grid-column: 1 / -1; outline: none; }
+.tgc-hist .tgc-corr { margin: 2px 0 4px; padding: 12px 8px 8px 0; border-radius: 0; border-top: 1px solid var(--linea); background: none; }
+.tgc-corr-tit { font-weight: 700; font-size: 15px; font-variant-numeric: tabular-nums; }
+/* el día, entre sus dos flechas: no se mueven aunque cambie su nombre */
+.tgc-paso.tgc-corr-dias { display: grid; grid-template-columns: 44px minmax(0, 1fr) 44px; width: min(100%, 250px); }
+.tgc-corr-dias span { text-align: center; font-weight: 600; font-size: 14.5px; line-height: 1.25; }
+.tgc-corr-pie { display: flex; flex-wrap: wrap; gap: 8px; } .tgc-corr-pie .tgc-btn { flex: 1 1 auto; white-space: normal; padding-block: 8px; line-height: 1.25; }
+@keyframes tgc-corregida { from { background: var(--oro-f); } to { background: var(--fondo); } }
+.tgc-hist-fila.corregida { animation: tgc-corregida 2s var(--ease-out); }
 /* la ficha de un ejercicio: el paso de «Anotar series» */
 .tgc-anotar { display: grid; gap: 12px; padding: 14px; border-radius: 18px; background: var(--fondo); }
 .tgc-fila-ctl { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
@@ -7452,7 +7619,9 @@ html[data-letra] .tgc-btn { white-space: normal; padding-top: 8px; padding-botto
 .tgc-fuerza-linea { display: block; width: 100%; height: 30px; }
 .tgc-fuerza-linea polyline { fill: none; stroke: var(--oro); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .tgc-fuerza-linea circle { fill: var(--oro); }
-.tgc-ej-ultima { margin: 0 0 10px; padding: 10px 12px; border-radius: 14px; background: var(--oro-f); font-weight: 600; font-size: 14px; line-height: 1.4; font-variant-numeric: tabular-nums; }
+.tgc-ej-previa { display: flex; align-items: center; gap: 8px; margin: 0 0 10px; padding: 5px 5px 5px 12px; border-radius: 14px; background: var(--oro-f); }
+.tgc-ej-previa .tgc-btn { flex: none; gap: 6px; padding-inline: 12px; }
+.tgc-ej-ultima { flex: 1; min-width: 0; padding: 5px 0; text-wrap: pretty; font-weight: 600; font-size: 14px; line-height: 1.4; font-variant-numeric: tabular-nums; }
 
 /* «Anotar movimiento» (bloque 4): «Qué ha hecho» encima de sus cinco tipos, con su icono */
 .tgc-campo { display: grid; gap: 8px; }
@@ -8130,9 +8299,44 @@ html[data-letra] .tgc-btn { white-space: normal; padding-top: 8px; padding-botto
     <button type="button" class="tgc-ver" id="tgc-h-ref">Referencia: 10 series (ACSM)</button>
   </div>
   <p class="tgc-hoja-sello" id="tgc-hoja-sello" role="status" hidden></p>
-  <h3 id="tgc-hist-tit">Lo último anotado</h3>
+  <h3 id="tgc-hist-tit" tabindex="-1">Lo último anotado</h3>
   <ul class="tgc-hist" id="tgc-hist"></ul>
+  <button type="button" class="tgc-btn sm ghost" id="tgc-hist-mas" hidden><span>Ver anteriores</span></button>
   <p class="tgc-ayuda" id="tgc-hist-nada"></p>
+  <div id="tgc-corr-sitio" hidden>
+    <div class="tgc-anotar tgc-corr" id="tgc-corr" role="group" aria-labelledby="tgc-corr-tit" tabindex="-1">
+      <p class="tgc-corr-tit" id="tgc-corr-tit"></p>
+      <div class="tgc-fila-ctl">
+        <span id="tgc-corr-cuantas">Series</span>
+        <div class="tgc-paso">
+          <button type="button" id="tgc-corr-menos">−</button>
+          <input type="number" id="tgc-corr-n" inputmode="numeric" min="1" max="30" step="1" value="1" aria-labelledby="tgc-corr-cuantas">
+          <button type="button" id="tgc-corr-mas">+</button>
+        </div>
+      </div>
+      <div class="tgc-fila-ctl" id="tgc-corr-reps-fila">
+        <label for="tgc-corr-reps" id="tgc-corr-reps-l">Repeticiones</label>
+        <input type="number" class="tgc-carga" id="tgc-corr-reps" inputmode="numeric" min="1" max="200" step="1" autocomplete="off">
+      </div>
+      <div class="tgc-fila-ctl" id="tgc-corr-kg-fila">
+        <label for="tgc-corr-kg" id="tgc-corr-kg-l">Peso (kg)</label>
+        <input type="text" class="tgc-carga" id="tgc-corr-kg" inputmode="decimal" maxlength="6" autocomplete="off" spellcheck="false">
+      </div>
+      <div class="tgc-fila-ctl">
+        <span id="tgc-corr-cuando">Cuándo</span>
+        <div class="tgc-paso tgc-corr-dias" role="group" aria-labelledby="tgc-corr-cuando">
+          <button type="button" id="tgc-corr-antes"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button>
+          <span id="tgc-corr-dia" aria-live="polite"></span>
+          <button type="button" id="tgc-corr-despues"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></button>
+        </div>
+      </div>
+      <p class="tgc-ayuda" id="tgc-corr-varios" hidden></p>
+      <div class="tgc-corr-pie">
+        <button type="button" class="tgc-btn gold" id="tgc-corr-guardar"><span>Guardar los cambios</span></button>
+        <button type="button" class="tgc-btn ghost" id="tgc-corr-no"><span>Cancelar</span></button>
+      </div>
+    </div>
+  </div>
   <h3 id="tgc-ej-tit" tabindex="-1">Ejercicios</h3>
   <div class="tgc-filtros">
     <div class="tgc-seg" role="group" id="tgc-ej-ent">
@@ -8194,8 +8398,12 @@ html[data-letra] .tgc-btn { white-space: normal; padding-top: 8px; padding-botto
       <ul class="tgc-ej-variantes" id="tgc-ej-variantes"></ul>
     </div>
     <h3 id="tgc-ej-anotar-tit">Anotar series de este ejercicio</h3>
-    <p class="tgc-ej-ultima" id="tgc-ej-ultima" hidden></p>
-    <div class="tgc-anotar">
+    <div class="tgc-ej-previa" id="tgc-ej-previa" hidden>
+      <p class="tgc-ej-ultima" id="tgc-ej-ultima" hidden></p>
+      <button type="button" class="tgc-btn sm ghost" id="tgc-ej-corregir" aria-expanded="false"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1-4.5L16.5 4a2.1 2.1 0 0 1 3 3L8 18.5 4 20zM14.5 6l3 3"/></svg><span>Corregir</span></button>
+    </div>
+    <div id="tgc-ej-corr-sitio"></div>
+    <div class="tgc-anotar" id="tgc-ej-nueva">
       <div class="tgc-fila-ctl">
         <span id="tgc-ej-cuantas">Series</span>
         <div class="tgc-paso">
@@ -8442,6 +8650,19 @@ html[data-letra] .tgc-btn { white-space: normal; padding-top: 8px; padding-botto
     ['#tgc-h-ref', 'tx', 'cuerpoRefCorta'],
     ['#tgc-hist-tit', 'tx', 'cuerpoHistorial'],
     ['#tgc-hist-nada', 'tx', 'cuerpoSinHistorial'],
+    ['#tgc-hist-mas span', 'tx', 'cuerpoHistMas'],
+    /* (27-12-2026) corregir lo anotado */
+    ['#tgc-corr-cuantas', 'tx', 'cuerpoCuantas'],
+    ['#tgc-corr-menos', 'aria', 'cuerpoMenos'],
+    ['#tgc-corr-mas', 'aria', 'cuerpoMas'],
+    ['#tgc-corr-reps-l', 'tx', 'cuerpoEjReps'],
+    ['#tgc-corr-kg-l', 'tx', 'cuerpoEjKg'],
+    ['#tgc-corr-cuando', 'tx', 'cuerpoCuando'],
+    ['#tgc-corr-antes', 'aria', 'cuerpoDiaAntes'],
+    ['#tgc-corr-despues', 'aria', 'cuerpoDiaDespues'],
+    ['#tgc-corr-guardar span', 'tx', 'cuerpoGuardarCambios'],
+    ['#tgc-corr-no span', 'tx', 'cuentaBorrarNo'],
+    ['#tgc-ej-corregir span', 'tx', 'cuerpoCorregir'],
     ['#tgc-ej-tit', 'tx', 'cuerpoEjercicios'],
     ['#tgc-ej-ent', 'aria', 'cuerpoEntorno'],
     ['#tgc-ej-ent [data-v="todos"]', 'tx', 'cuerpoEntTodos'],

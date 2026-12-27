@@ -99,6 +99,9 @@
  *     que pone la app, solo para esa visita), el aviso de datos de «Evolución», la pista que no tapa la cabeza, el vídeo EN PAUSA (el paso
  *     entero, su dibujo, «Girar», la barra, la lupa, el botón que no tapa la cara), los nombres larguísimos a 320 px y el paso del dibujo
  *     al 3D sin un hueco (50).
+ *   - y, desde el 27 de diciembre de 2026, corregir lo ya anotado: el lápiz de cada línea de «Lo último anotado», «Corregir» en la ficha, las
+ *     dos filas de un ejercicio de dos grupos a la vez y solo lo que se cambia, «Deshacer», «Ver anteriores», a 320 px en los once idiomas, y
+ *     la respuesta del asistente que lo explica (51).
  * Sin red de fuera, sin service worker, a 390 x 844.
  */
 const { chromium } = require(process.env.TGO_PLAYWRIGHT || '/opt/node22/lib/node_modules/playwright');
@@ -231,7 +234,7 @@ async function ejemplo(pg, mas) {
      para la travesía («Cuentan para su travesía», «A pie» y «siempre», para el lector), 146; desde el 8 (bloque 8), con
      «Su compañero de travesía» (el título, «A pie», «En bici» y la ayuda) y «Senderos de la isla» (el título), 151; y 2 placeholders (el
      del buscador de ejercicios y el de la pregunta) */
-  prueba('textos fijos puestos (175 elementos, con la línea de la IA, desde el 10-11-2026 la pestaña «Evolución» y, desde el 12-11-2026, «Repeticiones» y «Peso (kg)» de la ficha, «En casa» de sus filtros y los cinco de «¿Qué entreno hoy?» y el título de «Su fuerza»; desde la nota 34, los cinco de las rutinas: «¿A qué nivel entrena?», «Su sesión de hoy», «¿Sin mancuernas, disco o banco?», «sin banda» y «cómo calentar» (166); desde la nota 40, los cuatro de los estiramientos: «¿Qué quiere hacer hoy?», «Sus estiramientos», «¿Tengo que estirar antes o después de entrenar?» y «Después: estire lo que ha trabajado» (170); desde el 15-11-2026, «Solo con vídeo» de los filtros y «Ver el vídeo» de la ficha (172); desde la nota 168, el buscador de todos los ejercicios, su atajo junto a la figura y «Quitar los filtros» (175); y 3 placeholders)', r2.n === 175 && r2.ph === 3, r2.n + '/' + r2.ph);
+  prueba('textos fijos puestos (187 elementos, con la línea de la IA, desde el 10-11-2026 la pestaña «Evolución» y, desde el 12-11-2026, «Repeticiones» y «Peso (kg)» de la ficha, «En casa» de sus filtros y los cinco de «¿Qué entreno hoy?» y el título de «Su fuerza»; desde la nota 34, los cinco de las rutinas: «¿A qué nivel entrena?», «Su sesión de hoy», «¿Sin mancuernas, disco o banco?», «sin banda» y «cómo calentar» (166); desde la nota 40, los cuatro de los estiramientos: «¿Qué quiere hacer hoy?», «Sus estiramientos», «¿Tengo que estirar antes o después de entrenar?» y «Después: estire lo que ha trabajado» (170); desde el 15-11-2026, «Solo con vídeo» de los filtros y «Ver el vídeo» de la ficha (172); desde la nota 168, el buscador de todos los ejercicios, su atajo junto a la figura y «Quitar los filtros» (175); desde el 27-12-2026, los doce de corregir lo ya anotado: «Ver anteriores», «Corregir» y los diez de su formulario (187); y 3 placeholders)', r2.n === 187 && r2.ph === 3, r2.n + '/' + r2.ph);
   prueba('todas las claves fijas existen', r2.malos.length === 0, r2.malos.join(', '));
   const r2b = await pg.evaluate(() => {
     const L = ['es', 'en', 'fr', 'de', 'it', 'nl', 'zh', 'zht', 'bg', 'pl', 'ro'], huecos = [];
@@ -5684,6 +5687,112 @@ async function ejemplo(pg, mas) {
     prueba('50: del dibujo al 3D, siempre hay un cuerpo a la vista: el dibujo está entero hasta que el lienzo tiene su primer cuadro', cu50.es3d === 'activo' && cu50.n > 10 && cu50.vacios === 0 && cu50.pronto === 0 && cu50.acaba[0] && cu50.acaba[1] === 0 && !cu50.acaba[2], JSON.stringify(cu50));
     prueba('50: sin errores de página, con el 3D', e50b.length === 0, e50b.join(' | '));
     await c50b.close();
+  }
+
+  // 51. (27-12-2026; sí de Jerome) CORREGIR lo ya anotado: el lápiz de cada línea de «Lo último anotado», «Corregir» en la ficha de un ejercicio y
+  //     su formulario; «Ver anteriores»; y la respuesta del asistente que lo explica
+  {
+    const fs = require('fs'), path = require('path'), vm = require('vm'), L51 = ['es', 'en', 'fr', 'de', 'it', 'nl', 'zh', 'zht', 'bg', 'pl', 'ro'];
+    const dia51 = n => { const d = new Date(); d.setHours(12, 0, 0, 0); d.setDate(d.getDate() + n); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
+    const T51 = Date.now() - 6e8, DOS = 'press-mancuernas-juntas', UNO = 'press-banca-barra', EST51 = 'estiramiento-cuadriceps-de-pie';
+    const base51 = () => { const s = []; for (let k = 20; k > 8; k--) s.push({ d: dia51(-k), g: 'pecho', n: 3, t: T51 - k * 864e5, e: UNO, r: 10, kg: 60 });
+      s.push({ d: dia51(-2), g: 'pecho', n: 4, t: T51 + 1e6, e: UNO, r: 8, kg: 62.5 }, { d: dia51(-1), g: 'pecho', n: 3, t: T51 + 2e6 }, { d: dia51(0), g: 'pecho', n: 4, t: T51 + 3e6, e: DOS, r: 12, kg: 12.5 }, { d: dia51(0), g: 'triceps', n: 4, t: T51 + 3e6 + 1, e: DOS, r: 12, kg: 12.5 }); return s; };
+    const c51 = await contexto(b), p51 = await c51.newPage(), e51 = []; vigilar(p51, e51); await abrirApp(p51);
+    const pon51 = async (series, g) => { await p51.evaluate(s => { localStorage.setItem('tenerife.cuerpo', JSON.stringify(s)); if (window.TG_CUERPO && TG_CUERPO.abierto()) TG_CUERPO.cerrar(); }, { v: 1, estRev: 1, matRev: 1, series }); await p51.waitForTimeout(350);
+      await p51.evaluate(() => abrirCuerpo({ modo: 'musculos' })); await p51.waitForFunction(() => window.TG_CUERPO && TG_CUERPO.abierto()); await p51.evaluate(() => TG_CUERPO.abrir()); await p51.waitForTimeout(250);
+      if (g) { await p51.evaluate(g => document.querySelector('#tgc-lista button[data-g="' + g + '"]').click(), g); await p51.waitForSelector('#tgc-ej-lista > li', { state: 'attached', timeout: 15000 }); await p51.waitForTimeout(250); } };
+    const E51 = () => p51.evaluate(() => { const $ = i => document.getElementById(i), ve = n => !!n && n.getClientRects().length > 0, c = $('tgc-corr'), li = c.closest('li'), a = document.activeElement;
+      return { filas: [...document.querySelectorAll('#tgc-hist > li')].map(x => x.querySelector('.tgc-hist-n').firstChild.textContent + ' · ' + x.querySelector('.tgc-hist-f').textContent), lapiz: [...document.querySelectorAll('#tgc-hist .tgc-hist-ed')].map(x => [x.getAttribute('aria-label'), x.getAttribute('aria-expanded')]),
+        equis: document.querySelectorAll('#tgc-hist .tgc-hist-x').length, mas: ve($('tgc-hist-mas')), abierto: ve(c), en: li ? [...li.parentNode.children].indexOf(li) : ve(c) ? 'ficha' : null, tit: $('tgc-corr-tit').textContent, titVe: ve($('tgc-corr-tit')), nombre: c.getAttribute('aria-labelledby'),
+        n: $('tgc-corr-n').value, r: $('tgc-corr-reps').value, kg: $('tgc-corr-kg').value, conCarga: [ve($('tgc-corr-reps')), ve($('tgc-corr-kg'))], dia: $('tgc-corr-dia').textContent, antes: $('tgc-corr-antes').disabled, despues: $('tgc-corr-despues').disabled, varios: ve($('tgc-corr-varios')) ? $('tgc-corr-varios').textContent : '',
+        nueva: ve($('tgc-ej-nueva')), foco: a && (a.id || a.className + (a.dataset.i ? ':' + a.dataset.i : '')), hoja: !$('tgc-hoja').hidden, ficha: ve($('tgc-pag-ej')), aviso: $('tgc-toast').classList.contains('show') ? $('tgc-toast-txt').textContent + ($('tgc-toast-btn').hidden ? '' : ' [' + $('tgc-toast-btn').textContent + ']') : '',
+        mal: ['tgc-corr-reps', 'tgc-corr-kg'].filter(i => $(i).getAttribute('aria-invalid') === 'true'), ultima: ve($('tgc-ej-ultima')) ? $('tgc-ej-ultima').textContent : '', series: $('tgc-h-series').textContent }; });
+    const st51 = () => p51.evaluate(() => TG_CUERPO.estado().series), ls51 = () => p51.evaluate(() => JSON.parse(localStorage.getItem('tenerife.cuerpo')).series), J = x => JSON.stringify(x);
+    const toca51 = async (sel, ms) => { await p51.evaluate(s => document.querySelector(s).click(), sel); await p51.waitForTimeout(ms || 120); };
+    const lapiz51 = async k => { await p51.evaluate(k => document.querySelectorAll('#tgc-hist .tgc-hist-ed')[k].click(), k); await p51.waitForTimeout(120); };
+    const pone51 = async (id, v) => { if (!(await p51.evaluate(i => document.getElementById(i).getClientRects().length > 0, id))) return; await p51.click('#' + id); await p51.keyboard.press('Control+A'); await p51.keyboard.press('Delete'); if (v) await p51.keyboard.type(v); };
+
+    /* la lista */
+    await pon51(base51(), 'pecho'); const a1 = await E51(), corta51 = await p51.evaluate(d => { const f = new Date(d + 'T12:00:00'); return f.toLocaleDateString('es-ES', { day: 'numeric', month: 'short' }); }, dia51(0));
+    prueba('51: cada línea de «Lo último anotado» lleva su lápiz, con su nombre, al lado de la ×', a1.filas.length === 6 && a1.lapiz.length === 6 && a1.equis === 6 && a1.lapiz[0][0] === 'Corregir: 4 × 12 con 12,5 kg, ' + corta51 && a1.lapiz.every(x => x[1] === 'false') && !a1.abierto, J([a1.lapiz[0], a1.filas]));
+    await toca51('#tgc-hist-mas'); const a2 = await E51();
+    prueba('51: «Ver anteriores» enseña las demás (antes, lo de antes de las seis últimas no se podía ni ver), y el foco va a la primera de ellas', a1.mas && a2.filas.length === 15 && !a2.mas && /tgc-hist-ed/.test(a2.foco) && a2.foco === 'tgc-hist-ed:' + (await st51()).findIndex(x => x.d === dia51(-12)), J([a1.mas, a2.filas.length, a2.mas, a2.foco]));
+
+    /* el formulario, en su línea */
+    await lapiz51(0); const a3 = await E51();
+    prueba('51: el lápiz abre el formulario dentro de su línea, con lo que se anotó: las series, las repeticiones, el peso y el día (de hoy no se pasa), y dice en qué otro grupo se corrige', a3.abierto && a3.en === 0 && a3.lapiz[0][1] === 'true' && a3.lapiz.filter(x => x[1] === 'true').length === 1 && a3.n === '4' && a3.r === '12' && a3.kg === '12,5' && a3.dia === 'Hoy' && a3.despues && !a3.antes && a3.varios === 'También se corrige en: Tríceps.' && a3.nombre === 'tgc-corr-tit' && a3.tit === a1.lapiz[0][0] && !a3.titVe && a3.foco === 'tgc-corr', J(a3).slice(0, 380));
+    await lapiz51(1); const a4 = await E51(); await lapiz51(1); const a5 = await E51();
+    prueba('51: otro lápiz lo pasa a su línea; sin ejercicio, solo las series y el día; y el mismo lápiz lo cierra y se queda el foco', a4.en === 1 && a4.lapiz.filter(x => x[1] === 'true').length === 1 && a4.n === '3' && !a4.conCarga[0] && !a4.conCarga[1] && a4.dia === 'Ayer' && !a4.despues && !a4.varios && !a5.abierto && a5.foco === 'tgc-hist-ed:13' && !a5.nueva, J([a4, a5.abierto, a5.foco]).slice(0, 380));
+
+    /* guardar: las dos filas, y solo lo que se cambió; y deshacer, exacto */
+    const s0 = J(await st51()); await lapiz51(0); await toca51('#tgc-corr-menos'); await pone51('tgc-corr-kg', '15'); for (let k = 0; k < 3; k++) await toca51('#tgc-corr-antes', 40);
+    const larga51 = await p51.evaluate(([d, h]) => { const f = new Date(d + 'T12:00:00'), o = { weekday: 'long', day: 'numeric', month: 'long' }; if (d.slice(0, 4) !== h.slice(0, 4)) o.year = 'numeric'; return f.toLocaleDateString('es-ES', o); }, [dia51(-3), dia51(0)]), a6 = await E51(); await toca51('#tgc-corr-guardar', 250); const a7 = await E51(), s1 = await st51();
+    const quiere51 = JSON.parse(s0).map(x => x.e === DOS ? Object.assign({}, x, { n: 3, kg: 15, d: dia51(-3) }) : x);
+    prueba('51: el día se elige por su nombre («' + larga51 + '») y se guarda todo en las dos filas del ejercicio, la del pecho y la del tríceps; la hora, el ejercicio, las repeticiones y las demás, sin tocar', a6.dia === larga51 && a6.n === '3' && J(s1) === J(quiere51) && J(await ls51()) === J(quiere51), J([a6.dia, s1.slice(-2)]));
+    prueba('51: …se cierra, se dice con «Deshacer», la línea cambia de sitio y el foco sigue en su lápiz', !a7.abierto && a7.aviso === 'Anotación corregida [Deshacer]' && a7.filas[2].startsWith('3 × 12 con 15 kg') && a7.foco === 'tgc-hist-ed:14', J([a7.aviso, a7.filas.slice(0, 3), a7.foco]));
+    await toca51('#tgc-toast-btn', 250); prueba('51: «Deshacer» lo deja exactamente como estaba, también lo guardado', J(await st51()) === s0 && J(await ls51()) === s0, J((await st51()).slice(-2)));
+
+    /* con «−», un grupo puede tener una serie menos: corregir el peso no la devuelve; y si se quita con el formulario abierto, lo sigue */
+    await toca51('#tgc-menos', 150); await lapiz51(0); await pone51('tgc-corr-kg', '14'); await toca51('#tgc-corr-guardar', 200); const s2 = (await st51()).slice(-2);
+    prueba('51: solo se cambia lo que la persona ha cambiado: el pecho sigue con una serie menos que el tríceps, y el peso, en los dos', s2[0].n === 3 && s2[1].n === 4 && s2[0].kg === 14 && s2[1].kg === 14, J(s2));
+    await lapiz51(0); await toca51('#tgc-menos', 200); const a8 = await E51(); await pone51('tgc-corr-kg', '13'); await toca51('#tgc-corr-guardar', 200); const s3 = (await st51()).slice(-2);
+    prueba('51: y si se quita una serie con «−» mientras se corrige, el formulario sigue abierto y la cuenta también baja', a8.abierto && a8.n === '2' && s3[0].n === 2 && s3[1].n === 4 && s3[0].kg === 13, J([a8.abierto, a8.n, s3]));
+
+    /* lo que no vale; vaciar; Intro, Escape y Cancelar; sin cambios no se escribe; y si no se puede guardar */
+    await pon51(base51(), 'pecho'); await lapiz51(0); await pone51('tgc-corr-reps', '0'); await toca51('#tgc-corr-guardar', 150); const a9 = await E51(); await pone51('tgc-corr-reps', '12'); await pone51('tgc-corr-kg', '12,5,1'); await toca51('#tgc-corr-guardar', 150); const a10 = await E51();
+    prueba('51: unas repeticiones o un peso que no valen no se guardan: se dice, se marca el campo y el foco va a él', a9.abierto && a9.mal.join() === 'tgc-corr-reps' && a9.foco === 'tgc-corr-reps' && a9.aviso.length > 10 && a10.abierto && a10.mal.join() === 'tgc-corr-kg' && a10.foco === 'tgc-corr-kg' && J(await st51()) === s0, J([a9.mal, a9.foco, a9.aviso, a10.mal, a10.foco]));
+    await pone51('tgc-corr-n', ''); await p51.keyboard.press('Tab'); const n1 = (await E51()).n; await pone51('tgc-corr-n', '99'); await p51.keyboard.press('Tab'); const n2 = (await E51()).n; await p51.keyboard.press('Escape'); await p51.waitForTimeout(150); const a11 = await E51();
+    prueba('51: las series, vacías, son las que había, y no pasan de 30; Escape cierra solo el formulario, sin guardar', n1 === '4' && n2 === '30' && !a11.abierto && a11.hoja && a11.foco === 'tgc-hist-ed:14' && J(await st51()) === s0, J([n1, n2, a11.abierto, a11.hoja, a11.foco]));
+    await lapiz51(0); await pone51('tgc-corr-kg', '99'); await toca51('#tgc-corr-no', 150); const a12 = await E51(), ig12 = J(await st51()) === s0; await lapiz51(0); const a13 = await E51();
+    const graba51 = f => p51.evaluate(async f => { const o = Storage.prototype.setItem; let n = 0; Storage.prototype.setItem = function (k) { if (k === 'tenerife.cuerpo') n++; return o.apply(this, arguments); }; document.querySelector(f).click(); await new Promise(r => setTimeout(r, 150)); Storage.prototype.setItem = o; return n; }, f);
+    const veces = await graba51('#tgc-corr-guardar'), a14 = await E51();
+    prueba('51: «Cancelar» no guarda y al volver a abrirlo está lo anotado; y guardar sin haber cambiado nada solo lo cierra', !a12.abierto && ig12 && a13.kg === '12,5' && veces === 0 && !a14.abierto, J([a12.abierto, ig12, a13.kg, veces, a14.abierto]));
+    await lapiz51(0); await pone51('tgc-corr-kg', ''); await pone51('tgc-corr-reps', ''); await p51.keyboard.press('Enter'); await p51.waitForTimeout(200); const s4 = (await st51()).slice(-2), a15 = await E51();
+    prueba('51: Intro guarda, y vaciar las repeticiones y el peso los quita de los dos grupos', s4.every(x => !('r' in x) && !('kg' in x) && x.n === 4) && a15.filas[0].startsWith('4 series'), J([s4, a15.filas[0]]));
+    await toca51('#tgc-toast-btn', 200); await lapiz51(0); await pone51('tgc-corr-kg', '20'); await p51.evaluate(() => { window.__set51 = Storage.prototype.setItem; Storage.prototype.setItem = function () { throw new Error('lleno'); }; }); await toca51('#tgc-corr-guardar', 200); const a16 = await E51(), s5 = J(await st51()); await p51.evaluate(() => { Storage.prototype.setItem = window.__set51; });
+    prueba('51: si el dispositivo no deja guardar, se dice, no cambia nada y lo escrito sigue ahí', a16.abierto && a16.kg === '20' && a16.aviso.length > 10 && !/Deshacer/.test(a16.aviso) && s5 === s0 && J(await ls51()) === s0, J([a16.abierto, a16.kg, a16.aviso, s5 === s0]));
+    await p51.evaluate(() => document.querySelector('#tgc-hist .tgc-hist-x').click()); await p51.waitForTimeout(150); const a17 = await E51(); await toca51('#tgc-toast-btn', 200); const a17b = await E51();
+    prueba('51: borrar con la × la línea que se corrige cierra el formulario, y «Deshacer» devuelve la línea, no el formulario', !a17.abierto && a17.filas.length === 6 && a17.filas[0].startsWith('3 series') && !a17b.abierto && a17b.filas[0] === a16.filas[0] && J(await st51()) === s0, J([a17.abierto, a17.filas[0], a17b.abierto, a17b.filas[0]]));
+
+    /* otra anotación del mismo ejercicio el mismo día, lo de antes de guardar la hora y los estiramientos */
+    const s6 = [{ d: dia51(-1), g: 'pecho', n: 3, t: 0, e: DOS }, { d: dia51(-1), g: 'triceps', n: 3, t: 0, e: DOS }, { d: dia51(-1), g: 'pecho', n: 5, t: 0, e: DOS }, { d: dia51(0), g: 'pecho', n: 2, t: T51, e: DOS, r: 10 }, { d: dia51(0), g: 'triceps', n: 2, t: T51 + 1, e: DOS, r: 10 }, { d: dia51(0), g: 'pecho', n: 2, t: T51 + 9e5, e: DOS, r: 9 }, { d: dia51(0), g: 'triceps', n: 2, t: T51 + 9e5 + 1, e: DOS, r: 9 }, { d: dia51(0), g: 'cuadriceps', n: 1, t: T51 + 5, e: EST51, est: 1 }];
+    await pon51(s6, 'pecho'); await lapiz51(1); await toca51('#tgc-corr-mas'); await toca51('#tgc-corr-guardar', 200); const s7 = await st51(); await lapiz51(3); const a18 = await E51(); await toca51('#tgc-corr-mas'); await toca51('#tgc-corr-guardar', 200); const s8 = await st51();
+    prueba('51: de dos veces el mismo ejercicio el mismo día, solo la que se toca; y lo anotado antes de guardar la hora, con su pareja', s7.map(x => x.n).join() === '3,3,5,3,3,2,2,1' && a18.n === '3' && s8.map(x => x.n).join() === '4,4,5,3,3,2,2,1', J([s7.map(x => x.n), a18.filas, s8.map(x => x.n)]));
+    await pon51(s6, 'cuadriceps'); const a19 = await E51(); await lapiz51(0); await toca51('#tgc-corr-antes'); await toca51('#tgc-corr-guardar', 200); const s9 = (await st51())[7];
+    prueba('51: un estiramiento se corrige y sigue siendo un estiramiento', a19.lapiz[0][0].startsWith('Corregir: Estiramiento: 1 serie, ') && s9.est === 1 && s9.d === dia51(-1) && s9.n === 1 && s9.t === T51 + 5, J([a19.lapiz, s9]));
+
+    /* la ficha */
+    await pon51(base51(), 'pecho'); await toca51('#tgc-ej-lista [data-id="' + DOS + '"]', 400); const h1 = await p51.evaluate(() => history.length), f1 = await E51(); await toca51('#tgc-ej-corregir', 200); const f2 = await E51(), h2 = await p51.evaluate(() => history.length);
+    prueba('51: en la ficha, «Corregir» al lado de «La última vez» abre lo mismo donde se anota, que espera mientras tanto, y dice qué se corrige', f1.ultima === 'La última vez, hoy: 4 × 12 con 12,5 kg' && f1.nueva && !f1.abierto && f2.abierto && f2.en === 'ficha' && !f2.nueva && f2.titVe && f2.tit === a1.lapiz[0][0] && f2.kg === '12,5' && !f2.varios && h2 === h1, J([f1.ultima, f1.nueva, f2.en, f2.nueva, f2.tit, h1, h2]));
+    await pone51('tgc-corr-kg', '17,5'); await toca51('#tgc-corr-guardar', 250); const f3 = await E51(), nk = await p51.evaluate(() => document.getElementById('tgc-ej-kg').value);
+    prueba('51: …y al guardar cambian «La última vez» y el peso que propone la próxima', f3.ultima === 'La última vez, hoy: 4 × 12 con 17,5 kg' && !f3.abierto && f3.nueva && nk === '17,5' && f3.foco === 'tgc-ej-corregir' && (await st51()).slice(-2).every(x => x.kg === 17.5), J([f3.ultima, nk, f3.foco]));
+    await toca51('#tgc-toast-btn', 200); await toca51('#tgc-ej-corregir', 200); await p51.goBack(); await p51.waitForTimeout(350); const f4 = await E51(); await toca51('#tgc-ej-lista [data-id="' + DOS + '"]', 400); const f5 = await E51();
+    prueba('51: «atrás» con el formulario abierto vuelve al grupo, y al entrar otra vez en la ficha está cerrado', f4.hoja && !f4.ficha && !f4.abierto && f5.ficha && !f5.abierto && f5.nueva && J(await st51()) === s0, J([f4.hoja, f4.ficha, f4.abierto, f5.ficha, f5.abierto, f5.nueva]));
+
+    /* al cambiar de idioma, lo escrito se queda; y en los once, a 320 px, entero */
+    await toca51('#tgc-ej-volver', 300); await p51.setViewportSize({ width: 320, height: 700 }); await lapiz51(0); await pone51('tgc-corr-kg', '18'); for (let k = 0; k < 3; k++) await toca51('#tgc-corr-antes', 30);
+    const mal51 = [], dias51 = new Set(), S51 = fs.readFileSync(path.join(__dirname, '..', 'modulos', 'cuerpo.js'), 'utf8'), fila51 = k => JSON.parse(S51.match(new RegExp('^    "' + k + '": (\\{.*\\}),?$', 'm'))[1]);
+    const F51 = Object.fromEntries(['cuerpoCorregir', 'cuerpoGuardarCambios', 'cuerpoCorrVarios', 'cuerpoDiaAntes', 'cuerpoDiaDespues', 'cuerpoHistMas'].map(k => [k, fila51(k)]));
+    for (const l of L51) { await idioma(p51, l); await p51.waitForTimeout(150);
+      const r = await p51.evaluate(() => { const $ = i => document.getElementById(i), h = $('tgc-hoja'), c = $('tgc-corr'), rc = c.getBoundingClientRect(), fuera = [...c.querySelectorAll('button, input, span, label, p')].filter(e => e.getClientRects().length).filter(e => { const r = e.getBoundingClientRect(); return r.left < rc.left - 1 || r.right > rc.right + 1 || e.scrollWidth > e.clientWidth + 1 && getComputedStyle(e).display !== 'inline' && e.tagName !== 'INPUT'; }).map(e => e.id || e.textContent.slice(0, 20));
+        return { ancho: h.scrollWidth - h.clientWidth, fuera, kg: $('tgc-corr-kg').value, dia: $('tgc-corr-dia').textContent, guardar: $('tgc-corr-guardar').textContent, varios: $('tgc-corr-varios').textContent, antes: $('tgc-corr-antes').getAttribute('aria-label'), despues: $('tgc-corr-despues').getAttribute('aria-label'), mas: $('tgc-hist-mas').textContent, ficha: $('tgc-ej-corregir').textContent,
+          chicos: [...c.querySelectorAll('button, input')].filter(e => e.getClientRects().length && (e.getBoundingClientRect().height < 43.5 || e.getBoundingClientRect().width < 43.5)).map(e => e.id) }; });
+      dias51.add(r.dia); const va = r.varios.split(F51.cuerpoCorrVarios[l].split('{lista}')[0]).length === 2;
+      if (r.ancho > 0 || r.fuera.length || r.chicos.length || r.kg !== '18' || r.guardar !== F51.cuerpoGuardarCambios[l] || !va || r.antes !== F51.cuerpoDiaAntes[l] || r.despues !== F51.cuerpoDiaDespues[l] || r.mas !== F51.cuerpoHistMas[l] || r.ficha !== F51.cuerpoCorregir[l]) mal51.push(l + ' ' + J(r)); }
+    prueba('51: en los once idiomas, a 320 px, el formulario entero, con botones de 44 px, sus textos y el día en cada idioma, y sin perder lo escrito al cambiar', !mal51.length && dias51.size >= 10, mal51.slice(0, 2).join(' | ') + ' ' + dias51.size);
+    await idioma(p51, 'es'); prueba('51: sin errores de página', e51.length === 0, e51.join(' | ')); await c51.close();
+
+    /* el asistente, sin navegador: a quien pregunta cómo se corrige, su respuesta; y a quien pregunta cómo se anota o cómo se borra, la de siempre */
+    const PREG51 = { es: ['¿cómo corrijo una serie?', 'cambiar el peso que anoté', 'puse mal las repeticiones', '¿cómo anoto?', 'borrar todo'], en: ['how do I correct a set?', 'change the weight I logged', 'I logged it wrong', 'how do i log', 'wipe everything'],
+      fr: ['comment corriger une série ?', 'modifier une note', 'je me suis trompé en notant', 'comment je note', 'tout effacer'], de: ['Wie korrigiere ich einen Satz?', 'das eingetragene Gewicht ändern', 'falsche Wiederholungen eingetragen', 'Wie trage ich was ein?', 'alles löschen'],
+      it: ['come correggo una serie?', 'cambiare il peso annotato', 'ho sbagliato ad annotare', 'come annoto', 'cancellare tutto'], nl: ['hoe corrigeer ik een set?', 'het genoteerde gewicht wijzigen', 'ik heb het verkeerd genoteerd', 'hoe noteer ik', 'alles wissen'],
+      zh: ['怎么修改一组记录？', '改重量记录', '记错次数怎么改', '怎么记录', '全部删掉'], zht: ['怎麼修改一組紀錄？', '改重量紀錄', '記錯次數怎麼改', '怎麼記錄', '全部刪掉'], bg: ['как да поправя серия?', 'да променя записаната тежест', 'сбърках при записването', 'как да запиша тренировка', 'изтрий всичко'],
+      pl: ['jak poprawić serię?', 'zmienić zapisany ciężar', 'pomyliłem się przy wpisie', 'jak zapisywać serie', 'usunąć wszystko'], ro: ['cum corectez o serie?', 'schimb greutatea notată', 'am greșit când am notat', 'cum notez', 'șterg tot'] };
+    const x51 = {}; vm.createContext(x51); vm.runInContext(S51.slice(S51.indexOf('/* buscador.js —'), S51.indexOf('/* ── la pantalla «Su cuerpo» ── */')), x51); const malA = [];
+    for (const l of L51) { const R = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'datos', 'cuerpo', 'asistente-' + l + '.json'), 'utf8')).respuestas, bu = x51.TG_BUSCADOR.crear({ idioma: l, respuestas: R }), nu = R.find(r => r.id === 'corregir-anotacion');
+      if (!nu || nu.r.p.length !== 5 || !nu.r.t.includes(F51.cuerpoGuardarCambios[l]) || !nu.r.p[1].includes(F51.cuerpoCorregir[l])) malA.push(l + ' sin la respuesta o sin sus botones');
+      PREG51[l].forEach((q, i) => { const m = bu.buscar(q, { edad: 30 }).mejor, quiere = i < 3 ? 'corregir-anotacion' : i === 3 ? 'como-anotar' : 'borrar-datos'; if (!m || m.id !== quiere) malA.push(l + ' «' + q + '»: ' + (m && m.id)); }); }
+    prueba('51: el asistente explica cómo se corrige una anotación, con el nombre de sus botones, y lo encuentra quien lo pregunta, en los once idiomas (55 preguntas, dos de cada cinco de anotar y de borrar)', !malA.length, malA.slice(0, 5).join(' · '));
   }
 
   prueba('ningún error en toda la prueba', errores.length === 0, errores.join(' | '));
