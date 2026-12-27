@@ -438,8 +438,9 @@ self.addEventListener('fetch', e => {
          con lo de por defecto (cache primero) y no se piden dos veces. Ni el motor ni
          los datos se precargan: se piden al abrir «Su cuerpo», si hay WebGL 2. */
       /* Y los tres modos (24 de diciembre de 2026, nota 154): modulos/modos.js y su hoja, y los trozos de cada grupo de
-         pantallas (modulos/modos-dia.js, modos-hoy.js, modos-sos.js, modos-viaje.js y modos-cuenta.js; notas 155, 157, 162
-         y 163), red primero por lo mismo.
+         pantallas (modulos/modos-dia.js, modos-hoy.js, modos-sos.js, modos-viaje.js, modos-cuenta.js y modos-cuerpo.js;
+         notas 155, 157, 162, 163 y 168), red primero por lo mismo: todos los que se llamen modos-<algo>, para que ninguno
+         nuevo se quede fuera de la regla.
          No estan en el precache mientras index.html diga MODOS_PUBLICO = false: solo los pide quien los prueba con
          #modos, y se quedan guardados al usarlos. Al encenderlos para todos van arriba, en CORE, con sus dibujos
          (modulos/modos/) y sus letras (vendor/fuentes-modos/): tools/probar_modos.js no deja encenderlos sin eso. */
@@ -464,7 +465,7 @@ self.addEventListener('fetch', e => {
           url.pathname.endsWith('/modulos/micoche.js') ||
           url.pathname.endsWith('/modulos/pase.js') ||
           url.pathname.endsWith('/modulos/horizonte.js') ||
-          /\/modulos\/modos(-dia|-hoy|-sos|-viaje|-cuenta)?\.(js|css)$/.test(url.pathname) ||
+          /\/modulos\/modos(-[a-z]+)?\.(js|css)$/.test(url.pathname) ||
           /\/mapa\/tenerife-relieve(-ao)?\.(png|json)$/.test(url.pathname) ||
           url.pathname.endsWith('/datos/cielo.json') ||
           url.pathname.endsWith('/datos/satelites.json') ||

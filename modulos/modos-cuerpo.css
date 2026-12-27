@@ -1,0 +1,121 @@
+/* modulos/modos-cuerpo.css — LOS TRES MODOS: «Su cuerpo» (nota 168, 26-12-2026; secciones 21 a 25 de la V9 y las 30 vistas de la V12)
+
+   Va con modulos/modos-cuerpo.js, encima de modos.css (los colores, por papeles), modos-dia.css y modos-hoy.css (las piezas). «Su cuerpo»
+   (modulos/cuerpo.js) tiene todos sus colores en variables de #cuerpo-panel: aqui se les da el valor del modo, y con eso cambia entera.
+     1 · los colores y la letra: con un modo puesto, en cualquier tamaño de pantalla
+     2 · la colocacion por paginas: en el movil, con data-mb (lo pone modos-cuerpo.js)
+     3 · la portada, en el panel de las paginas de los modos
+   El cielo de la figura, los mapas y la postal son dibujos: se quedan con su color de siempre, el del dia. */
+
+/* ══ 1 · LOS COLORES ══ */
+html[data-modo] #cuerpo-panel {
+  --font-body: 'DM Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  color-scheme: dark;
+  --tinta: rgb(var(--m-tx)); --tinta-2: rgb(var(--m-tx2)); --fondo: rgb(var(--m-f0)); --tarjeta: rgb(var(--m-f1)); --linea: rgb(var(--m-velo) / .2);
+  --oro: rgb(var(--m-ac-t)); --oro-vivo: rgb(var(--m-ac)); --oro-f: rgb(var(--m-ac) / .15); --boton-tinta: rgb(var(--m-sac));
+  --zonas: #C9BCFF; --zonas-f: rgb(201 188 255 / .16);
+  --fuerza: #FF95A5; --fuerza-f: rgb(255 149 165 / .17); --mov: #63DDE6; --mov-f: rgb(99 221 230 / .15);
+  --verde: #7FE0A8; --verde-f: rgb(127 224 168 / .16); --rojo: #FFB4B4; --rojo-f: rgb(239 68 68 / .2);
+  --suave: rgb(var(--m-velo) / .08); --suave-2: rgb(var(--m-velo) / .18); --suave-3: rgb(var(--m-velo) / .5);
+  --sombra: none; --hoja: rgb(var(--m-f1)); --velo: rgb(4 9 20 / .62); --aviso-btn: rgb(var(--m-ac));
+}
+html[data-modo="jerome"] #cuerpo-panel {
+  color-scheme: light;
+  --zonas: #4D41B8; --zonas-f: #E7E4FB; --fuerza: #B32A46; --fuerza-f: #FBE3E8; --mov: #08666F; --mov-f: #D9F1F2; --verde: #1C6B3E; --verde-f: #DDF2E4; --rojo: #A3142F; --rojo-f: #FBE3E8;
+  --linea: rgb(var(--m-tx) / .14); --suave: rgb(var(--m-tx) / .06); --suave-2: rgb(var(--m-tx) / .14); --suave-3: rgb(var(--m-tx) / .5);
+  --sombra: 0 1px 2px rgb(16 54 49 / .08), 0 0 0 1px rgb(16 54 49 / .05); --velo: rgb(16 54 49 / .45);
+}
+/* «Más contraste» (nota 163): cada tarjeta y cada boton, con su borde, como en las demas paginas */
+html[data-modo][data-contraste] #cuerpo-panel { --linea: rgb(var(--m-velo) / .7); }
+/* los dibujos, como de dia: la figura sobre su cielo, el relieve de la isla con sus letreros y el sello en su papel */
+html[data-modo] #cuerpo-panel :is(.tgc-escena, .tgc-mapa) {
+  color-scheme: light; --tinta: #12233A; --tinta-2: #51627A; --fondo: #EEF3F8; --tarjeta: #FFFFFF; --linea: #D5DFEA; --oro: #8A6A12; --oro-vivo: #D4AF37; --oro-f: #FBF2D4;
+  --zonas: #5B4FCF; --zonas-f: #E7E4FB; --mov: #0B7C86; --mov-f: #D9F1F2; --fuerza: #C2334F; --verde: #2A7A4B; --verde-f: #DDF2E4; --boton-tinta: #12233A;
+}
+/* los titulos, con la letra del modo y su peso (Fraunces es de 500: con 600 el navegador la engorda a mano), y a su medida */
+html[data-modo] #cuerpo-panel :is(h1, h2, .tgc-sec h3, .tgc-com h3, .tgc-meta-n, .tgc-isla-cifra, .tgc-send-pc, .tgc-marc-n, .tgc-isla-teide-t, .tgv-nombre, .tgv-paso-t b) { font-weight: var(--mo-peso); }
+html[data-modo] #cuerpo-panel :is(.tgc-semana h2, .tgc-card h2, .tgc-grupos h2, .tgc-isla h2, .tgc-send h2, .tgc-sellos-cab h2, .tgc-postal-txt h2, #tgc-evo-montaje .tgp-card h2, .tgc-hoy-cab h2) { font-size: 1.3rem; line-height: 1.18; letter-spacing: -.012em; }
+html[data-modo] #cuerpo-panel .tgc-hoja-cab h2 { font-size: 1.45rem; line-height: 1.14; letter-spacing: -.012em; padding-top: 8px; }
+html[data-modo] #cuerpo-panel .tgc-fiesta-tarj h2 { font-size: 1.6rem; }
+html[data-modo] #cuerpo-panel :is(.tgc-meta-n, .tgc-isla-cifra) { font-size: 2.7rem; letter-spacing: -.03em; } html[data-modo] #cuerpo-panel .tgc-send-pc { font-size: 2.3rem; letter-spacing: -.03em; } html[data-modo] #cuerpo-panel .tgc-marc-n { font-size: 3.2rem; letter-spacing: -.03em; }
+html[data-modo="oro"] #cuerpo-panel :is(.tgc-semana h2, .tgc-card h2, .tgc-grupos h2, .tgc-isla h2, .tgc-send h2, .tgc-sellos-cab h2, .tgc-postal-txt h2, #tgc-evo-montaje .tgp-card h2) { font-size: 1.4rem; }
+/* los enlaces y lo pulsado, con el acento del modo */
+html[data-modo] #cuerpo-panel :is(.tgc-ver, .tgc-link) { color: rgb(var(--m-ac-t)); }
+html[data-modo] #cuerpo-panel :is(.tgc-seg button[aria-pressed="true"], .tgc-dias button[aria-pressed="true"], .tgc-chip input:checked + span, #tgc-evo-montaje .tgp-seg button.is-on) { background: rgb(var(--m-ac)); border-color: rgb(var(--m-ac)); color: rgb(var(--m-sac)); }
+html[data-modo] #cuerpo-panel .tgc-color input:checked + span { box-shadow: 0 0 0 2px var(--tarjeta), 0 0 0 4px rgb(var(--m-ac-t)); }
+html[data-modo] #cuerpo-panel :focus-visible { outline-color: rgb(var(--m-ac-t)); }
+html[data-modo="oro"] #cuerpo-panel .tgc-btn.gold { background: linear-gradient(100deg, #FBE2AE, #EFC079); border-color: transparent; }
+/* lo que va suelto encima de una hoja: un punto mas claro que ella */
+html[data-modo]:not([data-modo="jerome"]) #cuerpo-panel .tgc-hoja { --fondo: rgb(var(--m-f2) / .55); --tarjeta: rgb(var(--m-f2)); }
+html[data-modo="jerome"] #cuerpo-panel .tgc-hoja { --fondo: rgb(var(--m-f0)); }
+html[data-modo] #cuerpo-panel .tgc-buscar { background-color: rgb(var(--m-f1)); border-color: rgb(var(--m-ac) / .6); } html[data-modo]:not([data-modo="jerome"]) #cuerpo-panel .tgc-hoja .tgc-buscar { background-color: rgb(var(--m-f0) / .6); }
+/* la luna no hace nada aqui: los colores los pone el modo */
+html[data-modo] #cuerpo-panel #tgc-tema { display: none; }
+/* el video: las piezas de debajo, del modo; el dibujo, igual */
+html[data-modo] #cuerpo-panel .tgv { --tv-fondo: var(--fondo); --tv-tarjeta: transparent; --tv-tinta: var(--tinta); --tv-linea: var(--linea); --tv-oro: var(--oro); --tv-orov: rgb(var(--m-ac)); --tv-titulo: var(--mo-tit); }
+html[data-modo] #cuerpo-panel :is(.tgv-btn.play, .tgv-gran, .tgv-paso-n) { background: rgb(var(--m-ac)); color: rgb(var(--m-sac)); } html[data-modo="oro"] #cuerpo-panel :is(.tgv-btn.play, .tgv-gran, .tgv-paso-n) { background: linear-gradient(100deg, #FBE2AE, #EFC079); }
+
+html[data-modo] #cuerpo-panel :is(h1, h2, h3)[tabindex="-1"]:focus { outline: none !important; }
+
+/* LO QUE SE TOCA, en el movil: 44 px, como en todas las paginas de los modos */
+html.mo-movil[data-modo] #cuerpo-panel :is(.tgc-seg button, .tgc-dias button, .tgc-tipos .tgc-tipo, .tgc-gr-op, .tgc-gr-fijo, .tgc-btn, .tgc-btn.sm, .tgc-link, .tgc-chip span, .tgc-chip-preg, .tgc-ej-var, .tgc-ver, .tgc-hoy-zona select, .tgc-dep-sel select, .tgc-buscar, .tgc-resp-chip, summary, #tgc-evo-montaje :is(button, select, input)) { min-height: 44px; }
+html.mo-movil[data-modo] #cuerpo-panel #tgc-evo-montaje button { min-width: 44px; }
+html.mo-movil[data-modo] #cuerpo-panel :is(.tgc-ver, .tgc-link) { display: inline-flex; align-items: center; } html.mo-movil[data-modo] #cuerpo-panel .tgc-cab { align-items: center; } html.mo-movil[data-modo] #cuerpo-panel :is(.tgc-ver, .tgc-link)[hidden] { display: none !important; } html.mo-movil[data-modo] #cuerpo-panel .tgc-ver { min-width: 44px; }
+html.mo-movil[data-modo] #cuerpo-panel :is(.tgc-color span, .tgc-hist-x, .tgc-icon-btn) { width: 44px; height: 44px; }
+/* las palabras, enteras: antes de partir una, la letra baja un punto (modos-cuerpo.js, cabe) */
+html.mo-movil[data-modo] #cuerpo-panel :is(.tgc-fila-nom, .tgc-meta-de, .tgc-comp-nom) { overflow-wrap: normal; hyphens: manual; max-width: 100%; } html.mo-movil[data-modo] #cuerpo-panel .tgc-comp-op { grid-template-columns: minmax(0, 1fr); }
+html.mo-movil[data-modo] #cuerpo-panel .mo-prieta :is(.tgc-fila-nom, .tgc-meta-de, .tgc-comp-nom) { font-size: 12px; letter-spacing: -.035em; } html.mo-movil[data-modo] #cuerpo-panel .tgc-lista.mo-dos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+html.mo-movil[data-modo] #cuerpo-panel .mo-parte :is(.tgc-fila-nom, .tgc-meta-de, .tgc-comp-nom) { overflow-wrap: anywhere; hyphens: auto; }
+
+/* ══ 2 · POR PAGINAS ══ */
+#mb-cab, #mb-tit, #mb-pie { display: none; }
+html.mo-movil[data-modo].mo-dia #cuerpo-panel[data-mb] { bottom: var(--mo-barra); padding: 0; scroll-padding: calc(var(--mo-arriba) + 70px) 0 96px; --gl: 18px; --gr: 18px; font-size: 1rem; }
+html.mo-movil[data-modo].mo-dia #cuerpo-panel[data-mb] :is(#tgc-top, #tgc-modos) { display: none; }
+html.mo-movil[data-modo].mo-dia #cuerpo-panel[data-mb] #tgc { max-width: none; min-height: 100%; }
+html.mo-movil[data-modo].mo-dia #cuerpo-panel[data-mb] #mb-cab { display: flex; }
+html.mo-movil[data-modo].mo-dia #cuerpo-panel[data-mb].mo-baja #mb-cab::before { opacity: 1; }
+html.mo-movil[data-modo].mo-dia #cuerpo-panel[data-mb] #mb-tit { display: block; min-height: 0; z-index: 0; }
+html.mo-movil[data-modo].mo-dia #cuerpo-panel[data-mb] :is(.tgc-vista-m, .tgc-vista-a, .tgc-vista-c, .tgc-vista-e, .tgc-vista-p, .tgc-pie) { position: relative; z-index: 1; }   /* por encima de la foto del titulo */
+html.mo-movil[data-modo].mo-dia #cuerpo-panel[data-mb] #mb-pie:not(:empty) { display: block; min-height: 0; position: sticky; bottom: 0; z-index: 5; margin-top: auto; }
+html.mo-movil[data-modo].mo-dia #cuerpo-panel[data-mb] :is(.tgc-vista-m, .tgc-vista-a, .tgc-vista-c, .tgc-vista-e, .tgc-vista-p) { padding-top: 16px; gap: 24px; }
+html.mo-movil[data-modo].mo-dia #cuerpo-panel[data-mb] .tgc-card { border: 0; border-radius: 21px; padding: 17px; box-shadow: var(--sombra); }
+html.mo-movil[data-modo].mo-dia #cuerpo-panel[data-mb] .tgc-pie { padding-left: 18px; padding-right: 18px; }
+/* las hojas van por encima de la barra de abajo, como todas */
+html.mb-dentro.mo-movil[data-modo] .v19-bottom-nav { z-index: 8940 !important; }
+
+/* de «Musculos», solo el trozo de cada pagina */
+html.mo-movil[data-modo].mo-dia #cuerpo-panel[data-mb="grupos"] #tgc-vista-musculos > :not(#tgc-leyenda, #tgc-grupos),
+html.mo-movil[data-modo].mo-dia #cuerpo-panel[data-mb="buscar"] #tgc-vista-musculos > :not(#tgc-grupos),
+html.mo-movil[data-modo].mo-dia #cuerpo-panel[data-mb="sesion"] #tgc-vista-musculos > :not(#tgc-plan),
+html.mo-movil[data-modo].mo-dia #cuerpo-panel[data-mb="deportes"] #tgc-vista-musculos > :not(#tgc-deporte, #tgc-resumen, #tgc-hoy-isla, #tgc-isla, #tgc-send),
+html.mo-movil[data-modo].mo-dia #cuerpo-panel[data-mb="sellos"] #tgc-vista-musculos > :not(#tgc-sellos, #tgc-postal),
+html.mo-movil[data-modo].mo-dia #cuerpo-panel:is([data-mb="buscar"], [data-mb="sesion"], [data-mb="deportes"], [data-mb="sellos"]) #tgc-escena { display: none; }
+/* …sin lo que ya dice el titulo de la pagina, o su boton de abajo */
+html.mo-movil[data-modo].mo-dia #cuerpo-panel[data-mb] :is(#tgc-grupos-tit, #tgc-grupos-ayuda, #tgc-ir-grupos, #tgc-plan-btn, #tgc-com-tit, #tgc-com-lema, #tgc-asis-tit, #tgc-asis-lema, #tgc-aspecto-tit) { display: none; }
+html.mo-movil[data-modo].mo-dia #cuerpo-panel[data-mb="deportes"] #tgc-mov-btn { display: none; }
+html.mo-movil[data-modo].mo-dia #cuerpo-panel[data-mb="grupos"] #tgc-todo-buscar { order: 0; }
+
+/* la figura: en su tarjeta, debajo del titulo */
+html.mo-movil[data-modo].mo-dia #cuerpo-panel[data-mb] .tgc-escena { margin: 14px 18px 0; border-radius: 22px; height: clamp(340px, 54vh, 540px); height: clamp(340px, 54svh, 540px); }
+html.mo-movil[data-modo].mo-dia #cuerpo-panel[data-mb] .tgc-fig { height: calc(100% - 64px); max-height: 86%; }
+html.mo-movil[data-modo].mo-dia #cuerpo-panel[data-mb] .tgc-pista { top: 10px; }
+html.mo-movil[data-modo].mo-dia #cuerpo-panel[data-mb="figura"] .tgc-escena { top: calc(60px + var(--mo-arriba) + 6px); height: clamp(230px, 36vh, 330px); height: clamp(230px, 36svh, 330px); }
+html.mo-movil[data-modo].mo-dia #cuerpo-panel[data-mb="figura"] .tgc-fig { height: calc(100% - 16px); max-height: none; }
+@media (max-width: 359px) { html.mo-movil[data-modo].mo-dia #cuerpo-panel[data-mb] { --gl: 13px; --gr: 13px; } html.mo-movil[data-modo].mo-dia #cuerpo-panel[data-mb] .tgc-escena { margin-left: 13px; margin-right: 13px; } }
+
+/* lo que se abre encima de la pantalla: el selector de modo, sus avisos y los idiomas */
+html[data-modo]:has(#cuerpo-panel:not([hidden])) .mo-elegir.ab { z-index: 9720; } html[data-modo]:has(#cuerpo-panel:not([hidden])) .mo-aviso.ab { z-index: 9730; } html.mo-movil[data-modo]:has(#cuerpo-panel:not([hidden])) .lang-dropdown { z-index: 9715; }
+html:has(#cuerpo-panel:not([hidden])) .mo-velo { z-index: 9710 !important; }
+html.mo-movil[data-modo].mo-dia:has(#cuerpo-panel:not([hidden])) #mo-sosf { display: none; }
+
+/* ══ 3 · LA PORTADA ══ */
+.mo-d .mb-bus { width: 100%; display: flex; align-items: center; gap: 13px; min-height: 56px; margin-top: 16px; padding: 8px 15px 8px 17px; border-radius: 18px; background: rgb(var(--m-f1)); border: 1.5px solid rgb(var(--m-velo) / .2); font-weight: 700; line-height: 1.2; }
+.mb-bus > .mo-ic { color: rgb(var(--m-ac-t)); } .mb-bus > span { flex: 1 1 auto; min-width: 0; } html[data-modo="jerome"] .mb-bus { box-shadow: 0 1px 2px rgb(16 54 49 / .08); border-color: rgb(var(--m-f2)); }
+.mo-tj.mb-mus { display: grid; grid-template-columns: minmax(104px, 34%) minmax(0, 1fr); gap: 16px; align-items: stretch; padding: 11px; }
+.mo-d .mb-dib { display: grid; place-items: center; min-height: 186px; padding: 8px 4px; border-radius: 15px; background: #CBD9F8; overflow: hidden; } html[data-modo="oro"] .mb-dib { background: #E9DFCC; } html[data-modo="jerome"] .mb-dib { background: #E4F1E8; }
+.mb-dib svg { display: block; width: auto; height: 172px; max-width: 100%; } .mb-dib .mo-ic { width: 34px; height: 34px; color: #12233A; }
+.mb-mus .t { display: flex; flex-direction: column; min-width: 0; padding: 7px 5px 4px 0; } .mo-d .mb-mus h2 { flex: none; font-size: 1.22rem; } .mo-d .mb-mus p { margin-top: 7px; font-size: .93rem; line-height: 1.38; color: rgb(var(--m-tx2)); } .mo-d .mb-mus p.n { margin: 2px 0 12px; font-weight: 700; color: rgb(var(--m-tx)); font-variant-numeric: tabular-nums; }
+.mo-d .mb-gr { display: flex; align-items: center; justify-content: center; gap: 9px; min-height: 48px; margin-top: auto; padding: 6px 12px; border-radius: 24px; background: rgb(var(--m-f2)); color: rgb(var(--m-ac-t)); font-weight: 700; font-size: .95rem; line-height: 1.15; } .mb-gr .mo-ic { width: 20px; height: 20px; } .mb-gr.mo-prieta { font-size: .86rem; letter-spacing: -.02em; }
+.mb-dos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 10px; } .mo-d .mb-dos button { display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 54px; padding: 7px 10px; border-radius: 18px; background: rgb(var(--m-f2) / .8); line-height: 1.15; } html[data-modo="jerome"] .mo-d .mb-dos button { background: rgb(var(--m-f2)); }
+.mb-dos .mo-ic { width: 21px; height: 21px; color: rgb(var(--m-ac-t)); } .mb-dos strong { font-weight: 700; font-size: .98rem; min-width: 0; } .mb-dos.mo-prieta strong { font-size: .88rem; letter-spacing: -.025em; } .mb-dos.mo-una { grid-template-columns: minmax(0, 1fr); } .mb-dos.mo-una strong { font-size: .98rem; letter-spacing: 0; } .mb-dos.mo-parte strong, .mb-mus.mo-parte .mb-gr > span { overflow-wrap: anywhere; }
+@media (max-width: 359px) { .mo-tj.mb-mus { grid-template-columns: minmax(92px, 32%) minmax(0, 1fr); gap: 12px; } }

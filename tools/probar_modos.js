@@ -290,17 +290,22 @@ const espera = (p, ms) => p.waitForTimeout(ms);
   {
     const fs = require('fs'), R = path.join(__dirname, '..'), ix = fs.readFileSync(path.join(R, 'index.html'), 'utf8'), sw = fs.readFileSync(path.join(R, 'sw.js'), 'utf8');
     const publico = /^var MODOS_PUBLICO = true;$/m.test(ix), core = sw.slice(sw.indexOf('const CORE = ['), sw.indexOf('];', sw.indexOf('const CORE = [')));
-    const hace = ['modulos/modos.js', 'modulos/modos.css', 'modulos/modos-dia.js', 'modulos/modos-dia.css', 'modulos/modos-hoy.js', 'modulos/modos-hoy.css', 'modulos/modos-sos.js', 'modulos/modos-sos.css', 'modulos/modos-viaje.js', 'modulos/modos-viaje.css', 'modulos/modos-cuenta.js', 'modulos/modos-cuenta.css', 'datos/cuerpo/isla-relieve-dia.webp'].concat(fs.readdirSync(path.join(R, 'modulos/modos')).map(f => 'modulos/modos/' + f), fs.readdirSync(path.join(R, 'vendor/fuentes-modos')).filter(f => !/cyrillic/.test(f)).map(f => 'vendor/fuentes-modos/' + f));
+    const hace = ['modulos/modos.js', 'modulos/modos.css', 'modulos/modos-dia.js', 'modulos/modos-dia.css', 'modulos/modos-hoy.js', 'modulos/modos-hoy.css', 'modulos/modos-sos.js', 'modulos/modos-sos.css', 'modulos/modos-viaje.js', 'modulos/modos-viaje.css', 'modulos/modos-cuenta.js', 'modulos/modos-cuenta.css', 'modulos/modos-cuerpo.js', 'modulos/modos-cuerpo.css', 'datos/cuerpo/isla-relieve-dia.webp'].concat(fs.readdirSync(path.join(R, 'modulos/modos')).map(f => 'modulos/modos/' + f), fs.readdirSync(path.join(R, 'vendor/fuentes-modos')).filter(f => !/cyrillic/.test(f)).map(f => 'vendor/fuentes-modos/' + f));
     const faltan = hace.filter(f => core.indexOf("'./" + f + "'") < 0);
     ok(/^var MODOS_PUBLICO = (true|false);$/m.test(ix) && (!publico || !faltan.length), publico ? 'encendidos, y todo en el precache: tambien sin cobertura' : 'apagados para todos (MODOS_PUBLICO = false); al encenderlos, ' + hace.length + ' ficheros van a CORE', faltan);
     /* tools/fuente.js lee en modos.js que ficheros llevan textos: el que no este apuntado no lo mira ningun control de idioma (paso con dos en la nota 163) */
     const mo = fs.readFileSync(path.join(R, 'modulos/modos.js'), 'utf8'), tro = (/function pedirTrozos\(\) \{ \[([^\]]+)\]/.exec(mo) || ['', ''])[1].split(',').map(x => x.replace(/[' ]/g, '')).filter(Boolean), sinLinea = tro.filter(n => mo.indexOf('CARGA-PEREZOSA: modulos/modos-' + n + '.js ') < 0);
     ok(tro.length >= 5 && !sinLinea.length, 'los controles de idioma miran los ' + tro.length + ' trozos (CARGA-PEREZOSA, en modos.js)', [tro, sinLinea]);
+    /* (nota 168) un trozo nuevo que no estuviera en estas dos reglas se quedaba viejo en el movil de quien ya lo tuviera, o sin su hoja en la app de las tiendas */
+    const trozos = [...fs.readFileSync(path.join(R, 'modulos/modos.js'), 'utf8').matchAll(/CARGA-PEREZOSA: (modulos\/modos-[a-z]+)\.js/g)].map(m => m[1]), regla = (s, re) => { const m = re.exec(s); return m ? new RegExp(m[1]) : /^$/; };
+    const enSw = regla(sw, /\/(\\\/modulos\\\/modos[^\n]*?\$)\/\.test\(url\.pathname\)/), enApp = regla(fs.readFileSync(path.join(R, 'tools/app_preparar.js'), 'utf8'), /\['modulos', f => \/(\^modos[^\n]*?\$)\/\.test\(f\)\]/);
+    const fuera = trozos.filter(t => !['.js', '.css'].every(x => fs.existsSync(path.join(R, t + x)) && enSw.test('/' + t + x)) || !enApp.test(path.basename(t) + '.css') || hace.indexOf(t + '.js') < 0 || hace.indexOf(t + '.css') < 0);
+    ok(trozos.length >= 6 && !fuera.length, 'los ' + trozos.length + ' trozos, con su hoja: van «red primero» en sw.js (una version nueva llega a quien ya tenia la vieja), a la app de las tiendas y a la lista de CORE', fuera);
   }
   console.log('\n11. Lo demas, sin tocar');
   {
     const ctx = await contexto(), p = await abrir(ctx, 'aventura', 'es'), SEIS = ['oro', 'jerome', 'aventura', 'jerome', 'oro', 'aventura'];
-    await p.evaluate(() => abrirCuerpo()); await p.waitForSelector('.tgc-fila[data-g="pecho"]', { timeout: 20000, state: 'attached' });
+    await p.evaluate(() => abrirCuerpo({ modo: 'musculos' })); await p.waitForSelector('.tgc-fila[data-g="pecho"]', { timeout: 20000, state: 'attached' });
     await p.evaluate(() => document.querySelector('.tgc-fila[data-g="pecho"]').click()); await p.waitForSelector('.tgc-ej-fila[data-id="flexion-diamante"]', { timeout: 20000, state: 'attached' });
     await p.evaluate(() => document.querySelector('.tgc-ej-fila[data-id="flexion-diamante"]').click()); await p.waitForSelector('#tgc-ej-video .tgv-gran', { timeout: 20000, state: 'attached' });
     await p.evaluate(() => {

@@ -125,7 +125,7 @@ const CARPETAS = [
   ['modulos', f => /\.js$/.test(f)],
   /* y los tres modos (24 de diciembre de 2026, nota 154): su hoja, sus dibujos y sus letras. Van aunque esten apagados
      (MODOS_PUBLICO, en index.html): asi se pueden probar tambien en la app antes de encenderlos */
-  ['modulos', f => /^modos(-dia|-hoy|-sos|-viaje|-cuenta)?\.css$/.test(f)],
+  ['modulos', f => /^modos(-[a-z]+)?\.css$/.test(f)],
   ['modulos/modos', f => /\.(webp|svg)$/.test(f)],
   ['vendor/fuentes-modos', f => /\.woff2$/.test(f)],
   /* y los trozos del video de los ejercicios (16 de noviembre de 2026): las coreografias van por grupos en

@@ -2394,7 +2394,7 @@
         { sel: '#tgc-sellos', r: 16, pad: 0, alto: 0.36, ico: '🏅', k: 'guiaCuSellos', t: 'cuerpoSellosTitulo', coloca: cuVer('#tgc-sellos'), emo: 'ilusion' },
         { sel: '#tgc-postal', r: 22, pad: 2, ico: '🖼️', k: 'guiaCuPostal', t: 'cuerpoPostalTitulo', escena: 'tarde', coloca: cuVer('#tgc-postal'), chiste: true, emoC: 'picaro' },
         { sel: '#tgc-privacidad, #tgc-aviso, #tgc-ia, #tgc-borrar', r: 14, pad: 8, ico: '🔒', k: 'guiaCuPrivado', escena: 'noche', coloca: cuVer('#tgc-privacidad'), emo: 'serio' },
-        { sel: '#tgc-tema, #tgc-cifras-btn', r: 24, pad: 6, ico: '🌗', k: 'guiaCuArriba', coloca: cuVer(null) }
+        { sel: '#tgc-tema, #tgc-cifras-btn', r: 24, pad: 6, ico: '🌗', k: 'guiaCuArriba', si: cuSi('#tgc-tema'), coloca: cuVer(null) }   /* (nota 168) con uno de los tres modos, el botón de día y noche no está */
       ] },
       { nombre: pes('cuerpoModoAspecto'), pasos: [
         { sel: '#tgc-modo-a', r: 16, pad: 2, ico: '🧑‍🎨', k: 'guiaCuAspecto', t: 'cuerpoAspectoTitulo', coloca: cuVer(null), emo: 'guino' }

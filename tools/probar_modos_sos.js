@@ -95,10 +95,10 @@ const SONIDO = () => {
 
   if (toca1(1)) {
     console.log('\n1. El trozo');
-    /* los cuatro trozos comparten los dibujos y los textos; y los dos ultimos, tambien las paginas del panel. El que se carga despues le
+    /* los trozos comparten los dibujos y los textos; y desde modos-hoy.js, tambien las paginas del panel. El que se carga despues le
        quitaria el nombre al de antes (al hacer este bloque, «Todo el año» de las fiestas abria las guias de emergencia); y dentro de uno
        pasa lo mismo: una costa sin lectura decia lo del volcan */
-    const trozos = ['modos.js', 'modos-dia.js', 'modos-hoy.js', 'modos-sos.js'].map(f => fs.readFileSync(path.join(RAIZ, 'modulos', f), 'utf8'));
+    const trozos = ['modos.js', 'modos-dia.js', 'modos-hoy.js', 'modos-sos.js', 'modos-cuerpo.js'].map(f => fs.readFileSync(path.join(RAIZ, 'modulos', f), 'utf8'));
     const choca = (re, de) => { const v = {}, r = []; trozos.slice(de).forEach(s => [...s.matchAll(re)].map(m => m[1]).forEach(k => { if (v[k]) r.push(k); v[k] = 1; })); return Object.keys(v).length > 20 ? r : ['no se leen']; };
     const chocan = [choca(/\bPINTA\.([a-z]+) *=(?!=)/g, 2), choca(/^\s*'?([a-z][a-z0-9-]*)'?: '<(?:path|circle|rect|line|poly|ellipse)/gm), choca(/^\s*"([A-Za-z0-9_]+)": \{"es":/gm)];
     ok(!chocan.some(x => x.length), 'ninguna pagina, ningun dibujo y ningun texto le quita el nombre a otro de los modos', chocan);
@@ -126,7 +126,7 @@ const SONIDO = () => {
       if (h === '#sos') { await p.evaluate(() => { __gps.ultimo = null; __gps.da(28.0905, -16.7365, 9); }); await ve(p, 'donde'); await p.evaluate(() => __gps.da(28.0905, -16.7365, 9)); await espera(p, 200); await toca(p, op('mapa')); await espera(p, 900); ok(await encima(p, '#map') && await p.evaluate(() => !!document.querySelector('.mo-hbar') && !!document.querySelector('.mo-hmc')), '…y «Ver en el mapa» quita la bienvenida de delante', await p.evaluate(() => { const e = document.elementFromPoint(innerWidth / 2, innerHeight / 3); return e && (e.id || e.className); })); } await p.close(); }
     /* con otras cosas abiertas */
     p = await abrir(ctx, 'oro', 'es', { gps: AQUI }); const malas = [];
-    for (const [n, abre, ya, antes] of [['el cielo', () => toggleCielo2(), '#cielo-panel'], ['«Su cuerpo»', () => abrirCuerpo(), '#cuerpo-panel'], ['el pase', () => abrirPase(), '#mo-hoy .v-pase', 'pase>'], ['el perfil', () => abrirPerfil(), '#mo-hoy .v-viaje', 'viaje>'], ['el asistente', () => openChatPanel(), '#chat-panel'], ['las guaguas', () => toggleBusPanel(), '#bus-panel'], ['la isla en 3D', () => document.getElementById('isla3d-btn').click(), '#isla3d']]) {
+    for (const [n, abre, ya, antes] of [['el cielo', () => toggleCielo2(), '#cielo-panel'], ['«Su cuerpo»', () => abrirCuerpo({ modo: 'comida' }), '#cuerpo-panel', 'cuerpo>'], ['el pase', () => abrirPase(), '#mo-hoy .v-pase', 'pase>'], ['el perfil', () => abrirPerfil(), '#mo-hoy .v-viaje', 'viaje>'], ['el asistente', () => openChatPanel(), '#chat-panel'], ['las guaguas', () => toggleBusPanel(), '#bus-panel'], ['la isla en 3D', () => document.getElementById('isla3d-btn').click(), '#isla3d']]) {
       await p.evaluate(n => { TG_MODOS.hoy.cerrar(true); TG_MODOS.ir('mapa'); window.toggleCielo2 = () => document.getElementById('cielo-btn').click(); }, n); await espera(p, 200); await p.evaluate(abre); await p.waitForFunction(s => { const e = document.querySelector(s); return e && e.getClientRects().length > 0; }, ya, { timeout: 9000 }).catch(() => malas.push(n + ' no se abre')); await espera(p, 500);
       await p.evaluate(() => abrirSOS()); await espera(p, 450); if (!(await encima(p)) || await pag(p) !== (antes || '') + 'sos') malas.push(n + ': no queda encima (' + await pag(p) + ')'); await ve(p, 'donde'); await espera(p, 250); await toca(p, op('mapa')); await espera(p, 1100); if (!(await encima(p, '#map'))) malas.push(n + ': tapa el mapa ' + await p.evaluate(() => { const e = document.elementFromPoint(innerWidth / 2, innerHeight / 3); return e && (e.id || String(e.className)); })); await p.evaluate(() => TG_MODOS.hoy.quitarCapa()); await espera(p, 250);
     }
@@ -138,11 +138,11 @@ const SONIDO = () => {
     const guia = async () => { await p.waitForSelector('#cuerpo-panel [data-sos="calor"]', { timeout: 20000 }); await p.evaluate(() => document.querySelector('#cuerpo-panel [data-sos="calor"]').scrollIntoView({ block: 'center' })); await espera(p, 200); await p.tap('#cuerpo-panel [data-sos="calor"]'); await conSos(p); await espera(p, 400); };
     const PREG = 'Creo que alguien tiene un golpe de calor', sigue = () => p.evaluate(() => !!document.querySelector('#cuerpo-panel [data-sos="calor"]')), pasos = [];
     await ve(p, 'datos'); await p.evaluate(q => abrirCuerpo({ pregunta: q }), PREG); await p.waitForFunction(() => window.TG_CUERPO && TG_CUERPO.abierto(), null, { timeout: 20000 }); await espera(p, 400); pasos.push(await que());
-    await guia(); pasos.push(await que(), await titulo(p)); await atras(p); pasos.push(await que(), await sigue()); await atras(p); pasos.push(await que());
-    ok(JSON.stringify(pasos) === JSON.stringify(['datos cuerpo  abierto', 'datos>guia pagina alto abierto', 'Calor y calima', 'datos cuerpo  abierto', true, 'datos pagina']), 'de «Sus datos» a «Su cuerpo» y a una guia: se ve la guia; «atras» vuelve a la respuesta que se leia, y otro, a «Sus datos»', pasos);
-    await p.evaluate(() => { TG_MODOS.hoy.cerrar(true); TG_MODOS.ir('mas'); }); await espera(p, 300); await p.tap('#mo-mas [data-ir="cuerpo"], #mo-mas .mo-tria .mo-az:last-child'); await p.waitForFunction(() => window.TG_CUERPO && TG_CUERPO.abierto(), null, { timeout: 20000 });
-    const dos = []; await p.evaluate(q => TG_CUERPO.abrir({ pregunta: q }), PREG); await guia(); dos.push(await que()); await atras(p); dos.push(await que()); await p.keyboard.press('Escape'); await espera(p, 500); dos.push(await que(), await sigue()); await atras(p); dos.push(await que(), await p.evaluate(() => TG_MODOS.vista()));
-    ok(JSON.stringify(dos) === JSON.stringify(['sos>guia pagina alto abierto', 'sos pagina alto abierto', 'cuerpo  abierto', true, 'otra', 'mas']), '…y desde «Más»: la guia, el inicio del SOS, la respuesta (tambien con Escape) y «Más»', dos); await ctx.close();
+    await guia(); pasos.push(await que(), await titulo(p)); await atras(p); pasos.push(await que(), await sigue()); await atras(p); pasos.push(await que()); await atras(p); pasos.push(await que());
+    ok(JSON.stringify(pasos) === JSON.stringify(['datos>cuerpo cuerpo  abierto', 'datos>cuerpo>guia pagina alto abierto', 'Calor y calima', 'datos>cuerpo cuerpo  abierto', true, 'datos>cuerpo pagina', 'datos pagina']), 'de «Sus datos» a «Su cuerpo» y a una guia: se ve la guia; «atras» vuelve a la respuesta que se leia, otro a la portada de «Su cuerpo» (nota 168) y otro a «Sus datos»', pasos);
+    await p.evaluate(() => { TG_MODOS.hoy.cerrar(true); TG_MODOS.ir('mas'); }); await espera(p, 300); await p.tap('#mo-mas [data-ir="cuerpo"], #mo-mas .mo-tria .mo-az:last-child'); await p.waitForSelector('#mo-hoy .mb-mus svg', { timeout: 20000 });
+    const dos = []; await p.evaluate(q => TG_CUERPO.abrir({ pregunta: q }), PREG); await guia(); dos.push(await que()); await p.keyboard.press('Escape'); await espera(p, 500); dos.push(await que(), await sigue()); await atras(p); dos.push(await que()); await atras(p); dos.push(await que(), await p.evaluate(() => TG_MODOS.vista()));
+    ok(JSON.stringify(dos) === JSON.stringify(['cuerpo>guia pagina alto abierto', 'cuerpo cuerpo  abierto', true, 'cuerpo pagina', 'otra', 'mas']), '…y desde «Más»: la guia, la respuesta (tambien con Escape), la portada y «Más»', dos); await ctx.close();
   }
 
   if (toca1(3)) {

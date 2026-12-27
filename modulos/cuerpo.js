@@ -242,7 +242,7 @@
     "cuerpoCompAyuda": {"es": "Avanza por el mapa con sus kilómetros y cambia con lo último que cuente para su travesía: a pie, el que elija aquí; en bici, su bici.", "en": "It moves along the map with your kilometres and changes with your latest entry that counts towards your crossing: on foot, the one you choose here; by bike, your bike.", "fr": "Il avance sur la carte avec vos kilomètres et change selon votre dernière activité qui compte pour votre traversée : à pied, celui que vous choisissez ici ; à vélo, votre vélo.", "de": "Er bewegt sich mit Ihren Kilometern über die Karte und wechselt mit Ihrem letzten Eintrag, der für Ihre Durchquerung zählt: zu Fuß der, den Sie hier wählen; mit dem Rad Ihr Rad.", "it": "Avanza sulla mappa con i chilometri e cambia secondo l’ultima attività annotata che conta per la traversata: a piedi, quello scelto qui; in bici, la bici scelta.", "nl": "Hij beweegt over de kaart met uw kilometers en wisselt met uw laatste notitie die meetelt voor uw tocht: te voet degene die u hier kiest; op de fiets uw fiets.", "zh": "它会随您的公里数在地图上前进，并随最近一次计入穿越之旅的记录而变化：步行时是您在这里选的伙伴；骑车时是您的自行车。", "zht": "它會隨您的公里數在地圖上前進，並隨最近一次計入穿越之旅的記錄而變化：步行時是您在這裡選的夥伴；騎車時是您的自行車。", "bg": "Придвижва се по картата с вашите километри и се сменя според последния ви запис, който се брои за прехода: пеша – този, когото изберете тук; с колело – вашето колело.", "pl": "Porusza się po mapie razem z kilometrami i zmienia się według ostatniego wpisu, który liczy się do przejścia: pieszo – ten wybrany tutaj; rowerem – wybrany rower.", "ro": "Însoțitorul înaintează pe hartă cu kilometrii dumneavoastră și se schimbă după ultima înregistrare care contează pentru traversare: pe jos, cel pe care îl alegeți aici; cu bicicleta, bicicleta dumneavoastră."},
     "cuerpoComp_persona": {"es": "Senderista", "en": "Hiker", "fr": "Randonneur", "de": "Wanderer", "it": "Escursionista", "nl": "Wandelaar", "zh": "徒步者", "zht": "健行者", "bg": "Планинар", "pl": "Turysta", "ro": "Drumeț"},
     "cuerpoComp_perro": {"es": "Presa canario", "en": "Presa Canario", "fr": "Presa Canario", "de": "Presa Canario", "it": "Presa Canario", "nl": "Presa Canario", "zh": "普雷萨加纳利犬", "zht": "普雷薩加納利犬", "bg": "Преса Канарио", "pl": "Presa Canario", "ro": "Presa Canario"},
-    "cuerpoComp_lagarto": {"es": "Lagarto tizón", "en": "Tenerife lizard", "fr": "Lézard de Tenerife", "de": "Teneriffa-Eidechse", "it": "Lucertola di Tenerife", "nl": "Tenerifehagedis", "zh": "特内里费蜥蜴", "zht": "特內里費蜥蜴", "bg": "Тенерифски гущер", "pl": "Jaszczurka teneryfska", "ro": "Șopârla de Tenerife"},
+    "cuerpoComp_lagarto": {"es": "Lagarto tizón", "en": "Tenerife lizard", "fr": "Lézard de Tenerife", "de": "Teneriffa-Eidechse", "it": "Lucertola di Tenerife", "nl": "Tenerife\u00adhagedis", "zh": "特内里费蜥蜴", "zht": "特內里費蜥蜴", "bg": "Тенерифски гущер", "pl": "Jaszczurka teneryfska", "ro": "Șopârla de Tenerife"},
     "cuerpoComp_carretera": {"es": "De carretera", "en": "Road bike", "fr": "Vélo de route", "de": "Rennrad", "it": "Bici da strada", "nl": "Racefiets", "zh": "公路车", "zht": "公路車", "bg": "Шосеен", "pl": "Szosowy", "ro": "De șosea"},
     "cuerpoComp_montana": {"es": "De montaña", "en": "Mountain bike", "fr": "VTT", "de": "Mountainbike", "it": "Mountain bike", "nl": "Mountainbike", "zh": "山地车", "zht": "登山車", "bg": "Планински", "pl": "Górski", "ro": "De munte"},
     "cuerpoComp_electrica": {"es": "Eléctrica", "en": "E-bike", "fr": "Vélo électrique", "de": "E-Bike", "it": "Bici elettrica", "nl": "Elektrische fiets", "zh": "电动自行车", "zht": "電動自行車", "bg": "Електрически", "pl": "Elektryczny", "ro": "Electrică"},
@@ -2531,7 +2531,9 @@
   /* El tema (6-11-2026, bloque 2; Jerome: Día por defecto). Se recuerda solo en este dispositivo, en
      su propia clave: no es un dato de la persona y «Borrar los datos de «Su cuerpo»» no lo toca. */
   var KEY_TEMA = 'tenerife.cuerpo.tema';
-  function leerTema() { try { return localStorage.getItem(KEY_TEMA) === 'noche' ? 'noche' : 'dia'; } catch (e) { return 'dia'; } }
+  /* (nota 168) con uno de los tres modos (html[data-modo]) los colores los pone el modo (modulos/modos-cuerpo.css) y el cielo de la figura es
+     el del amanecer en los tres: ahí es donde se distinguen los músculos. Lo que se eligió aquí, día o noche, sigue guardado para el diseño de siempre */
+  function leerTema() { if (document.documentElement.hasAttribute('data-modo')) return 'dia'; try { return localStorage.getItem(KEY_TEMA) === 'noche' ? 'noche' : 'dia'; } catch (e) { return 'dia'; } }
   var tema = leerTema();
   /* El personaje en 3D (7-11-2026, bloque 3; decisiones 8 a 10 de Jerome). El motor (modulos/cuerpo3d.js)
      y los datos (datos/cuerpo3d/, solo los del aspecto elegido) se piden al abrir «Su cuerpo», si el
@@ -2828,6 +2830,13 @@
     ambienteDe('noche');
     sitio.innerHTML = F.svg({ vista: 'frente', modo: 'aspecto', aspecto: leer().aspecto, id: 'tgc-mini', viewBox: '110 20 180 300' });
     ambiente();
+  }
+  /* (nota 168) el mapa de músculos, entero, de frente y con lo de los últimos 7 días, para la portada de los modos (modulos/modos-cuerpo.js). Dice cuántas series son */
+  function mapa(sitio) {
+    if (!abierto) st = leer();
+    var R = resumen(), d = deporteActual(); ambienteDe('dia');
+    sitio.innerHTML = F.svg({ vista: 'frente', modo: 'musculos', aspecto: st.aspecto, niveles: R.niveles, sel: null, prio: d ? d.prio : [], cara: true, id: 'tgc-portada', brillo: false, viewBox: '40 8 320 784' });
+    ambiente(); return R.total;
   }
   /* al girar, el dibujo se pliega por el medio y vuelve con la otra vista; en 3D, el personaje da la vuelta */
   function girar() {
@@ -5640,12 +5649,14 @@
     var c = $('tgc-borrar-confirm');
     if (c && !c.hidden) { c.hidden = true; $('tgc-borrar').hidden = false; }
   }
+  var ropa = null;
+  function repintar() { if (!abierto) return; tema = leerTema(); renderTodo(); if (ropa) ropa.cambia(modo); }
   function setModo(m) {
     if (m === modo) return;
     if (m === 'evolucion' && !perfilPresta()) return;
     cerrarConfirmaciones();
     var antes = modo;
-    modo = m; renderModo(); renderFigura(); vivo3d();
+    modo = m; if (ropa) ropa.cambia(m); renderModo(); renderFigura(); vivo3d();
     if (m === 'aspecto') traerTodo3d();
     if (m === 'musculos' || m === 'aspecto' || m === 'evolucion') { panel.scrollTop = 0; }
     if (m === 'preguntar') renderAsistente();
@@ -5976,6 +5987,7 @@
     if (cifrasAbiertas) cerrarCifras(true);
     if (grupoAbierto) cerrarHoja(true);
     abierto = false;
+    if (ropa) pasos += ropa.pasos();      /* y las páginas de dentro, con un modo puesto */
     cerrarFiesta();                       /* la celebración que hubiera, fuera (lo que esperaba sigue esperando) */
     if (todoBuscar) { todoBuscar = ''; $('tgc-todo-buscar').value = ''; renderBuscar(); }      /* (nota 168) lo buscado no espera a la próxima vez */
     devolverPerfil();                     /* (#99) «Sus datos» y «Su evolución», de vuelta al perfil */
@@ -8501,7 +8513,13 @@ html[data-letra] .tgc-btn { white-space: normal; padding-top: 8px; padding-botto
     /* el personaje en pequeño para la tarjeta de la pestaña Cuerpo del perfil */
     mini: mini,
     tema: function () { return tema; },
-    repintar: function () { if (abierto) renderTodo(); },
+    mapa: mapa,
+    repintar: repintar,
+    /* (nota 168) al cambiar de modo: con otro tema se pinta todo; con el mismo, nada de lo de dentro se toca (un vídeo a medias, lo escrito…) */
+    otroModo: function () { if (!abierto) return; if (leerTema() !== tema) repintar(); else if (ropa) ropa.cambia(modo); },
+    /* (nota 168) quien viste esta pantalla con un modo (modulos/modos-cuerpo.js): cambia(pestaña), que se ha pasado a otra o se ha repintado, y
+       pasos(), cuántas páginas suyas hay en el historial encima de la entrada de esta pantalla */
+    vestir: function (o) { ropa = o; },
     /* (#99) el botón «Anotar movimiento» de «Su evolución» (modulos/perfil.js): la hoja, con la pantalla abierta;
        y el nombre de cada deporte, para su lista de kilómetros */
     anotarMovimiento: function () { if (abierto && !fiestaActiva) abrirMov(); },

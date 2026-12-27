@@ -15,7 +15,7 @@ Con la app servida en PUERTO (python3 -m http.server PUERTO):
     GDK_SCALE=2 LIBGL_ALWAYS_SOFTWARE=1 xvfb-run -a -s "-screen 0 1200x2000x24" \\
         /usr/bin/python3.12 tools/en_webkit.py PUERTO [--modo aventura|oro|jerome|no] [--idioma es] [--pantallas a,b]
         [--ancho 390] [--alto 844] [--salida CARPETA] [--espera 2] [--sin-red]
-Las que empiezan por hoy_, sos_, viaje_ o cuenta_ solo existen con un modo puesto. El tiempo y el mar son de mentira (tools/tiempo_prueba.js), y lo que
+Las que empiezan por hoy_, sos_, viaje_, cuenta_ o cuerpo_ solo existen con un modo puesto. El tiempo y el mar son de mentira (tools/tiempo_prueba.js), y lo que
 traen los robots (avisos, precios…) sale con la hora de ahora; con --sin-red, ni lo uno ni lo otro.
 Con la maquina cargada, --espera 2 o 3: si no, la captura coge las pantallas a medio abrir.
 """
@@ -136,6 +136,22 @@ PANTALLAS = {
     'cuenta_grande': ("TG_LECTURA.poner({ t: 130, c: true }); HOY('lectura')", 1600),
     'cuenta_idioma': ("HOY('idioma')", 1600),
     'cuenta_permisos': ("HOY('permisos')", 1500),
+    # «Su cuerpo» en los modos (nota 168): sus páginas
+    'cuerpo_grupos': ("CUERPO('grupos')", 4200),
+    'cuerpo_buscar': ("CUERPO('buscar')", 4200),
+    'cuerpo_sesion': ("CUERPO('sesion')", 4600),
+    'cuerpo_deportes': ("CUERPO('deportes')", 4200),
+    'cuerpo_sellos': ("CUERPO('sellos')", 4200),
+    'cuerpo_figura': ("CUERPO('figura')", 4600),
+    'cuerpo_comida': ("CUERPO('comida')", 4200),
+    'cuerpo_evolucion': ("CUERPO('evolucion')", 4600),
+    'cuerpo_preguntar': ("CUERPO('preguntar')", 4200),
+    # y el vídeo de un ejercicio, con modo y sin él: al abrir la ficha, parado en un paso con movimiento (la barra y la lupa), girado, y al acabar
+    'video_inicio': ("VIDEO([])", 5200),
+    'video_pausa': ("VIDEO([3, 3, 3])", 6800),
+    'video_girar': ("VIDEO([3, 3, 3, 5])", 7600),
+    'video_marcha': ("VIDEO([3, 3, 3, 2])", 7600),
+    'video_fin': ("VIDEO([3, 3, 3, 3, 3, 3, 3])", 7600),
     'guaguas': ('toggleBusPanel()', 1100),
     'mar': ("document.getElementById('mar-btn').click()", 1500),
     'tiempo': ("document.getElementById('mc-btn').click()", 1300),
@@ -166,7 +182,7 @@ o = a.parse_args()
 base = 'http://127.0.0.1:%s/' % o.puerto
 piden = [x for x in o.pantallas.split(',') if x] or list(PANTALLAS)
 if o.modo == 'no':
-    piden = [x for x in piden if 'MODOS.' not in PANTALLAS[x][0] and 'HOY(' not in PANTALLAS[x][0]]
+    piden = [x for x in piden if not any(y in PANTALLAS[x][0] for y in ('MODOS.', 'HOY(', 'CUERPO('))]
 if o.salida:
     os.makedirs(o.salida, exist_ok=True)
 
@@ -229,10 +245,19 @@ def siguiente():
     return False
 
 
+# la ficha de un ejercicio con su vídeo, por donde va la gente (el grupo, la lista), y los mandos que se tocan (1 atrás, 2 pausa, 3 siguiente, 4 ½×, 5 girar)
+VIDEO = """(function (toca) {
+  var d = document, espera = function (s, f, q) { var e = d.querySelector(s); if (e) return f(e); if (q > 60) throw new Error('no sale ' + s); setTimeout(function () { espera(s, f, (q || 0) + 1); }, 100); };
+  Promise.resolve(abrirCuerpo({ modo: 'musculos' })).then(function () { espera('#tgc-lista button[data-g="pecho"]', function (b) { b.click(); espera('#tgc-ej-lista [data-id="flexion"]', function (f) { f.click(); espera('#tgc-ej-video .tgv-escena svg', function (v) {
+    v.closest('.tgv-escena').scrollIntoView({ block: 'start' }); var i = 0; (function sigue() { if (i >= toca.length) return; d.querySelectorAll('.tgv-mandos .tgv-btn')[toca[i++] - 1].click(); setTimeout(sigue, 420); })();
+  }); }); }); });
+})("""
+
+
 def pantalla():
     n = piden[E['i']]
     hace, ms = PANTALLAS[n]
-    hace = (hace.replace('PASE ', 'TG_PASE_CARGAR().then(function () { ').replace(' FIN', ' })').replace('HOY(', 'MODOS.hoy.abrir(').replace('YO;', "MODOS.hoy.donde({ id: 'yo', n: '', lat: 28.0905, lng: -16.7365, puesta: false });")
+    hace = (hace.replace('CUERPO(', '(function (q) { abrirCuerpo().then(function () { TG_MODOS.cuerpo.ira(q); }); })(').replace('VIDEO(', VIDEO).replace('PASE ', 'TG_PASE_CARGAR().then(function () { ').replace(' FIN', ' })').replace('HOY(', 'MODOS.hoy.abrir(').replace('YO;', "MODOS.hoy.donde({ id: 'yo', n: '', lat: 28.0905, lng: -16.7365, puesta: false });")
                 .replace('GPS;', "(function (q) { Object.defineProperty(navigator, 'geolocation', { configurable: true, value: { watchPosition: function (f) { setTimeout(function () { f(q()); }, 60); return 1; }, getCurrentPosition: function (f) { f(q()); }, clearWatch: function () {} } }); })(function () { return { coords: { latitude: 28.0905, longitude: -16.7365, accuracy: 9, altitude: null }, timestamp: Date.now() }; });")
                 .replace('COCHE;', "localStorage.setItem('tenerife.coche', JSON.stringify({ v: 1, lat: 28.0786, lng: -16.7372, acc: 80, t: new Date(Date.now() - 7200000).toISOString(), nota: 'Planta 2 · Zona azul' }));")
                 .replace('MAPA', "(window.TG_MODOS && TG_MODOS.modo() && TG_MODOS.ir('mapa'))").replace('MODOS.', 'TG_MODOS.')
@@ -251,10 +276,10 @@ def pantalla():
         js(hace, lambda ha: GLib.timeout_add(int(ms * o.espera), lambda: errores(ha) and False))
         return False
 
-    # Los trozos de los modos se piden solos, uno detras de otro, y el ultimo es modos-cuenta.js: hasta que no esta, no se toca nada
+    # Los trozos de los modos se piden solos, uno detras de otro, y el ultimo es modos-cuerpo.js: hasta que no esta, no se toca nada
     # (20 s como mucho). Con un tiempo fijo, la maquina cargada daba un error que no era de la app (25-12-2026)
     def listo(q=0):
-        js('return !!(window.TG_MODOS && TG_MODOS.hoy && TG_MODOS.sos && TG_MODOS.cuenta);', lambda r: toca() if r == 'true' or q >= 100 else GLib.timeout_add(200, lambda: listo(q + 1)))
+        js('return !!(window.TG_MODOS && TG_MODOS.hoy && TG_MODOS.sos && TG_MODOS.cuerpo);', lambda r: toca() if r == 'true' or q >= 100 else GLib.timeout_add(200, lambda: listo(q + 1)))
         return False
 
     def dentro(_):

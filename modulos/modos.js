@@ -926,6 +926,7 @@
      CARGA-PEREZOSA: modulos/modos-sos.js  (el SOS; nota 162)
      CARGA-PEREZOSA: modulos/modos-viaje.js  (el pase y «Mi viaje»; nota 163)
      CARGA-PEREZOSA: modulos/modos-cuenta.js  (la cuenta y los ajustes; nota 163)
+     CARGA-PEREZOSA: modulos/modos-cuerpo.js  («Su cuerpo»; nota 168)
      Estas lineas las lee tools/fuente.js: sin la suya, los controles de idioma no miran los textos de ese fichero */
   var TROZOS = {}, oyentes = [];
   function avisarTrozos(que) { oyentes.forEach(function (f) { try { f(que); } catch (e) { console.warn('[modos] ' + que, e); } }); }
@@ -939,7 +940,7 @@
     });
   }
   /* uno detras de otro: cada uno usa las piezas del de antes */
-  function pedirTrozos() { ['dia', 'hoy', 'sos', 'viaje', 'cuenta'].reduce(function (p, n) { return p.then(function () { return trozo(n); }); }, Promise.resolve()).catch(function () { setTimeout(pedirTrozos, 20000); }); }
+  function pedirTrozos() { ['dia', 'hoy', 'sos', 'viaje', 'cuenta', 'cuerpo'].reduce(function (p, n) { return p.then(function () { return trozo(n); }); }, Promise.resolve()).catch(function () { setTimeout(pedirTrozos, 20000); }); }
   function quitar() {
     H.removeAttribute('data-modo'); H.removeAttribute('data-vista'); H.classList.remove('mo-movil', 'mo-hay-ficha'); S.modo = null; S.puesto = null;
     try { localStorage.removeItem(CLAVE); localStorage.removeItem('tenerife.modos'); } catch (e) {}
