@@ -772,14 +772,16 @@
   };
   /* ── el banco del parque (bloque 22): listones de madera sobre dos pies de hierro, con respaldo o sin él ──
      Quien se sienta mira hacia +Z (rumbo 0) y el banco va a lo largo de x. o: { en: [x, z] (el centro del asiento), rumbo, largo (150),
-     alto (el de encima del asiento: 44), fondo (40), respaldo: true (tres listones echados 12° hacia atrás, hasta 86 cm) } */
+     alto (el de encima del asiento: 44), fondo (40), respaldo: true (tres listones echados 12° hacia atrás, hasta 86 cm),
+     sinBrazos: true (nota 169: con respaldo pero sin los dos brazos de hierro, que van a 59 cm del centro y a 20 del asiento: justo
+     por donde pasa la mano de quien, sentado en medio, sube los brazos en cruz) } */
   var BP_LISTON = 2.6, BP_ECHADO = 12;
   MATERIAL.banco_parque = function (esc, o) {
     var m = ['#dba878', '#c48a55', '#9c6a3c', '#9c6a3c'], yo = this;
     this.o = o || {};
     this.asiento = [0, 1, 2, 3].map(function () { return new Caja(m); });
     this.resp = this.o.respaldo ? [0, 1, 2].map(function () { return new Caja(m); }) : [];
-    this.hierros = []; for (var i = 0; i < (this.o.respaldo ? 8 : 6); i++) yo.hierros.push(new Cilindro('#2b313c', 'rgba(255,255,255,.22)'));
+    this.hierros = []; for (var i = 0; i < (this.o.respaldo && !this.o.sinBrazos ? 8 : 6); i++) yo.hierros.push(new Cilindro('#2b313c', 'rgba(255,255,255,.22)'));
     this.antes = true;
   };
   MATERIAL.banco_parque.prototype.colocar = function () {};
@@ -804,13 +806,13 @@
     /* el asiento va detrás de quien se sienta en él (sg); el respaldo y los pies, con su fondo de verdad: desde detrás, tapan */
     this.resp.forEach(function (c, i) { var t = 16 + i * 12.5; c.pon(cam, al(0, q.h + t * cs, zr - t * s), Br, [2 * q.l, 9.5, 2.4], lista, 0); });
     /* los pies de hierro, a 16 cm de cada punta: la pata de delante, la de atrás (que con respaldo sigue hasta lo alto de él), el
-       travesaño bajo el asiento y, con respaldo, el brazo que une la pata de atrás con el canto de delante */
+       travesaño bajo el asiento y, con respaldo (y si no se pide sin brazos), el brazo que une la pata de atrás con el canto de delante */
     [-1, 1].forEach(function (lado) {
       var x = lado * (q.l - 16), hierro = function (a, b, r) { yo.hierros[n++].pon(cam, a, b, r, lista, -1); };
       hierro(al(x, 0, q.f - 4), al(x, q.h - BP_LISTON, q.f - 5), 2.1);
       hierro(al(x, 0, -q.f - 3), o.respaldo ? al(x, q.h + 43 * cs, zr - 1.4 - 43 * s) : al(x, q.h - BP_LISTON, -q.f + 3), 2.1);
       hierro(al(x, q.h - BP_LISTON - 1.7, -q.f + 1), al(x, q.h - BP_LISTON - 1.7, q.f - 3), 1.7);
-      if (o.respaldo) hierro(al(x, q.h + 20, zr - 1.4 - 20 * s / cs), al(x, q.h + 19, q.f - 6), 1.6);
+      if (o.respaldo && !o.sinBrazos) hierro(al(x, q.h + 20, zr - 1.4 - 20 * s / cs), al(x, q.h + 19, q.f - 6), 1.6);
     });
   };
   /* ── el escalón o el cajón ── */

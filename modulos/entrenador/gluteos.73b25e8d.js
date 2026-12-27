@@ -10,15 +10,15 @@
   if (!T || typeof T._trozo !== 'function') return;
   T._trozo('gluteos', function (N) {
     var ALTO_MUN = N.ALTO_MUN, BRAZO = N.BRAZO, C = N.C, COREO = N.COREO, D = N.D, EN_SUELO = N.EN_SUELO, LADOS = N.LADOS, MOCHILA = N.MOCHILA,
-        PIE = N.PIE, PLANA_PARED = N.PLANA_PARED, PRONO = N.PRONO, PUNO = N.PUNO, RAD = N.RAD, SUELTA = N.SUELTA, SUPINO_SUELO = N.SUPINO_SUELO,
-        TOALLA = N.TOALLA, V = N.V, aLosLados = N.aLosLados, aUnBrazo = N.aUnBrazo, abre = N.abre, activo = N.activo, aplicar = N.aplicar,
-        apoyada = N.apoyada, arco = N.arco, bajaSube = N.bajaSube, bajoZapa = N.bajoZapa, baseDe = N.baseDe, baseEjes = N.baseEjes,
-        brazoCurl = N.brazoCurl, busca = N.busca, colgando = N.colgando, conAgarre = N.conAgarre, cuelga = N.cuelga, cuelloEnLinea = N.cuelloEnLinea,
-        deLado = N.deLado, deTalon = N.deTalon, dosLados = N.dosLados, el = N.el, enPunta = N.enPunta, enSusMuslos = N.enSusMuslos, entre = N.entre,
-        estirado = N.estirado, girar = N.girar, giroY = N.giroY, idaYVuelta = N.idaYVuelta, inclinado = N.inclinado, largo = N.largo,
-        linea = N.linea, manoHacia = N.manoHacia, marcoMochila = N.marcoMochila, mas = N.mas, menos = N.menos, n1 = N.n1, n2 = N.n2, plano = N.plano,
-        por = N.por, punto = N.punto, refleja = N.refleja, reflejo = N.reflejo, resolver = N.resolver, sinParte = N.sinParte, sobre = N.sobre,
-        tabla = N.tabla, unidad = N.unidad;
+        PIE = N.PIE, PLANA_PARED = N.PLANA_PARED, PRONO = N.PRONO, PUNO = N.PUNO, RAD = N.RAD, SECC = N.SECC, SUELTA = N.SUELTA,
+        SUPINO_SUELO = N.SUPINO_SUELO, TOALLA = N.TOALLA, V = N.V, aLosLados = N.aLosLados, aUnBrazo = N.aUnBrazo, abre = N.abre, activo = N.activo,
+        aplicar = N.aplicar, apoyada = N.apoyada, arco = N.arco, bajaSube = N.bajaSube, bajoZapa = N.bajoZapa, baseDe = N.baseDe,
+        baseEjes = N.baseEjes, brazoCurl = N.brazoCurl, busca = N.busca, colgando = N.colgando, conAgarre = N.conAgarre, cuelga = N.cuelga,
+        cuelloEnLinea = N.cuelloEnLinea, deLado = N.deLado, deTalon = N.deTalon, dosLados = N.dosLados, el = N.el, enPunta = N.enPunta,
+        enSusMuslos = N.enSusMuslos, entre = N.entre, estirado = N.estirado, girar = N.girar, giroY = N.giroY, idaYVuelta = N.idaYVuelta,
+        inclinado = N.inclinado, largo = N.largo, linea = N.linea, manoHacia = N.manoHacia, marcoMochila = N.marcoMochila, mas = N.mas,
+        menos = N.menos, n1 = N.n1, n2 = N.n2, plano = N.plano, por = N.por, punto = N.punto, quieto = N.quieto, refleja = N.refleja,
+        reflejo = N.reflejo, resolver = N.resolver, sinParte = N.sinParte, sobre = N.sobre, tabla = N.tabla, unidad = N.unidad;
   /* ───────────────────────── las coreografías: GLÚTEOS (bloque 10) ─────────────────────────
      Las mismas reglas que en 70-coreografias.js: cada una sale de los pasos verificados de su ficha y no añade técnica
      que la ficha no diga. Van por familias: tumbado de lado (la abducción, la aducción y la almeja), de pie con apoyo en la
@@ -473,13 +473,27 @@
     })();
 
     /* ══════════════════════════════ EL HIP THRUST ══════════════════════════════
-       Como el del bloque 1: la parte alta de la espalda, contra el canto de un banco atravesado; el tronco gira sobre ese canto (los
-       hombros no se mueven de [z = −24, y = 48,5]) y los pies no se mueven. enBanco(y): con la cadera a «y» del suelo (11,8, sentado en él;
-       49, arriba: las rodillas, la cadera y los hombros, en línea, y los pies justo debajo de las rodillas) */
-    var PIES_HT = { suelo: [17, 60], abre: 6, polo: [0.15, 1, 0.3] }, BANCO_HT = ['banco', { rumbo: 90, en: [0, -36], largo: 110 }], EJE_HT = [-24, 48.5];
-    function enBanco(y, extra) {
-      var dy = EJE_HT[1] - y, dz = Math.sqrt(43.5 * 43.5 - dy * dy);
-      return sobre({ pel: [0, y, EJE_HT[0] + dz], giro: [0, -Math.atan2(dz, dy) / RAD, 0], cab: [12, 0, 0], p: PIES_HT }, extra || {});
+       La parte alta de la espalda, contra el canto de un banco atravesado; el tronco gira sobre ese canto y los pies no se mueven.
+       enBanco(y): con la cadera a «y» del suelo (11,8, sentado en él; ARRIBA_HT, arriba: las rodillas, la cadera y los hombros, en
+       línea, y los pies justo debajo de las rodillas).
+       (nota 169) LA ESPALDA SE APOYA EN EL CANTO, NO LO ATRAVIESA. Hasta la nota 165 lo que giraba sobre el canto era el EJE del tronco
+       (los hombros, quietos en [z = −24, y = 48,5], a 2 cm del canto y 4 por encima del asiento): la espalda quedaba de 8 a 9 cm
+       metida en el banco en los seis vídeos (medido: herramientas/cuerpo_mueble.js, el tronco). Ahora el canto (CANTO_HT: el de
+       delante y arriba del asiento) toca la ESPALDA a S_HT cm de la cadera por el tronco (a media escápula: 7,5 cm por debajo de
+       los hombros) y el eje del tronco pasa a R_HT de él. R_HT = 10,1 está MEDIDO en el dibujo: con 10,1 el tronco dibujado toca el
+       canto (0,0 cm) en los seis; con 11,5, que es el semifondo de esa sección (20-figura.js, SECC) sin contar que su centro va
+       adelantado, la espalda quedaba a 1,4 cm del canto, sin tocarlo. La cadera va por un arco alrededor del canto (60-director.js,
+       enCanto: también entre postura y postura). Arriba (ARRIBA_HT = 50,1; antes, 49) es donde las rodillas, la cadera y los
+       hombros quedan en línea con la espalda así apoyada (a 51, la cadera pasaba 1 cm de la recta); los pies, 5 cm más cerca del
+       banco que antes, para seguir bajo las rodillas. Abajo el tronco queda más derecho que antes (28° de la vertical con la cadera
+       a 17 cm, y no 44°): echado 44° solo cabía dentro del banco */
+    var PIES_HT = { suelo: [17, 55], abre: 6, polo: [0.15, 1, 0.3] }, BANCO_HT = ['banco', { rumbo: 90, en: [0, -36], largo: 110 }];
+    var CANTO_HT = [-22, 44], S_HT = 36, R_HT = 10.1, ARRIBA_HT = 50.1, SOBRE_HT = { c: CANTO_HT, s: S_HT, r: R_HT };      /* sobreCanto: 60-director.js, enCanto */
+    function enBanco(y, extra, canto) {
+      var C = canto || CANTO_HT, L2 = S_HT * S_HT + R_HT * R_HT, dy = C[1] - y, dz = Math.sqrt(L2 - dy * dy);
+      /* de la cadera a los hombros (z, y): el canto queda a S_HT por el tronco y a R_HT por detrás de él */
+      var uz = (-S_HT * dz + R_HT * dy) / L2, uy = (S_HT * dy + R_HT * dz) / L2;
+      return sobre({ pel: [0, y, C[0] + dz], giro: [0, -Math.atan2(-uz, uy) / RAD, 0], cab: [12, 0, 0], p: PIES_HT }, extra || {});
     }
     /* dónde descansa lo que se lleva en la ingle (la barra con su almohadilla, una mancuerna): en el hueco entre el abdomen y los muslos, a
        «r» de los dos (en la bisectriz del ángulo que forman el tronco y los muslos); x, a un lado */
@@ -495,7 +509,10 @@
        arriba hasta la línea recta de rodillas a hombros; y baja el coxis hacia el suelo con control */
     COREO['hip-thrust-barra'] = (function () {
       var G = 27, RB = 12, ZR = 82, R = [0, 21, ZR], MANO = { tipo: 'puno', barra: [1, 0, 0], palma: [0, -1, -0.3] }, PIE_E = { punta: [0, 0.57, 0.82], arriba: [0, 0.82, -0.57] };
-      var conBarra = function (P, c) { c = c || enIngle(P, RB); return conAgarre(sobre(P, { m: MANO }), [G, c[1], c[2]], [1, -0.3, -0.5]); };
+      /* (nota 169) los codos, hacia fuera y apenas hacia delante ([1, −0,1, 0,1]; antes, [1, −0,3, −0,5]): sentado contra el banco, con
+         −0,5 quedaban 7 cm por detrás de los hombros, dentro del canto del banco (6,9 cm); y hacia abajo, al subir rozaban el canto.
+         Ahora pasan a 3,5 cm de él */
+      var conBarra = function (P, c) { c = c || enIngle(P, RB); return conAgarre(sobre(P, { m: MANO }), [G, c[1], c[2]], [1, -0.1, 0.1]); };
       var recto = function (P, y) { var c = resolver(P).i.cad, d = 77.6; return sobre(P, { p: { a: [11, y, c[2] + Math.sqrt(d * d - 1 - (c[1] - y) * (c[1] - y))], polo: [0, 1, 0] }, t: PIE_E }); };
       var yT = busca(function (y) { return bajoZapa(resolver(recto(enBanco(11.8), y)).i, 'i'); }, -0.3, 4, 16), pz = enBanco(11.8).pel[2];
       var echado = function (x) { return recto(sobre(enBanco(11.8), { giro: [0, x, 0], col: [x * 0.4, 0, 0], cab: [-x * 0.5, 0, 0] }), yT); };
@@ -503,15 +520,18 @@
       var P = {
         s: enSusMuslos(enBanco(11.8)), e: enSusMuslos(recto(enBanco(11.8), yT)),
         g: conBarra(echado(xg), R), r1: conBarra(echado(xg * 0.3), [0, 23.5, pz + 34]), r: conBarra(recto(enBanco(11.8), yT)),
-        k: conBarra(enBanco(11.8)), a: conBarra(enBanco(17)), b: conBarra(enBanco(49, { cab: [14, 0, 0] }))
+        k: conBarra(enBanco(11.8)), a: conBarra(enBanco(17)), b: conBarra(enBanco(ARRIBA_HT, { cab: [14, 0, 0] }))
       };
       return {
-        vista: [[40, 22], [80, 14]], rastro: 'pel', esfuerzo: [3], clavos: T2, reposo: ['s', 'e'],
+        vista: [[40, 22], [80, 14]], rastro: 'pel', esfuerzo: [3], clavos: T2, reposo: ['s', 'e'], sobreCanto: SOBRE_HT,
         material: [BANCO_HT, ['barra', { almohadilla: true, reposo: R }]],
         posturas: P, inicio: 'b', encuadra: ['s', 'g', 'b'],
         rep: [['b', 0.5], ['a', 1.8, 'freno'], ['a', 0.4], ['b', 1.2, 'empuje']],
-        pasos: ['s', { sec: [['e', 0.8, 'suave', T2], ['g', 1.0, 'suave', T2], ['g', 0.2, null, T2], ['r1', 0.8, 'entra', K4], ['r', 0.6, 'sale', K4]], desde: 's' },
-                { sec: [['k', 0.9, 'suave', T2], ['b', 1.3, 'empuje', T2], ['b', 0.6, null, T2], ['a', 1.8, 'freno', T2], ['a', 0.3, null, T2], ['b', 1.3, 'empuje', T2]], desde: 'r' }, 'rep']
+        /* (nota 169) la barra rueda en dos gestos, «suave» y «suave» (hasta las rodillas, r1, y hasta la cadera): con «entra» y «sale»
+           seguidos por r1, donde el camino tuerce, los codos cambiaban 74 cm/s en un cuadro (ahora, 16) */
+        pasos: ['s', { sec: [['e', 0.8, 'suave', T2], ['g', 1.0, 'suave', T2], ['g', 0.2, null, T2], ['r1', 0.8, 'suave', K4], ['r', 0.7, 'suave', K4]], desde: 's' },
+                /* (nota 169) dos décimas quieto con los pies ya recogidos, antes de empujar: sin ellas el empuje arrancaba lanzado (72 cm/s de golpe) */
+                { sec: [['k', 0.9, 'suave', T2], ['k', 0.2, null, T2], ['b', 1.3, 'empuje', T2], ['b', 0.6, null, T2], ['a', 1.8, 'freno', T2], ['a', 0.3, null, T2], ['b', 1.3, 'empuje', T2]], desde: 'r' }, 'rep']
       };
     })();
 
@@ -519,12 +539,12 @@
        las mancuernas esperan en el banco, junto a los hombros); las coge, una en cada mano, y las apoya sobre la cadera; baja despacio el
        coxis hacia el suelo sin soltarlas; y, para subir, empuja el suelo con los pies */
     COREO['hip-thrust-mancuernas'] = (function () {
-      var RD = 6.6, XM = 13.5, r = 10.2 + RD - 1.2, RM = [46, 44 + RD + 0.3, -36], pies = { suelo: [10, 60], abre: 4, polo: [0.1, 1, 0.3] };
+      var RD = 6.6, XM = 13.5, r = 10.2 + RD - 1.2, RM = [46, 44 + RD + 0.3, -36], pies = { suelo: [10, PIES_HT.suelo[1]], abre: 4, polo: [0.1, 1, 0.3] };
       var con = function (P) { var c = enIngle(P, r); return conAgarre(sobre(P, { m: { tipo: 'puno', barra: [1, 0, 0], palma: aplicar(resolver(P).Bp, [0, 0, -1]) } }), [XM, c[1], c[2]], [1, -0.4, -0.4]); };
-      var arriba = enBanco(49, { cab: [14, 0, 0], p: pies }), b0 = sobre(arriba, { b: { a: [16, 13, 6], en: 'pelvis', polo: [1, 0, -0.3] }, m: SUELTA });
+      var arriba = enBanco(ARRIBA_HT, { cab: [14, 0, 0], p: pies }), b0 = sobre(arriba, { b: { a: [16, 13, 6], en: 'pelvis', polo: [1, 0, -0.3] }, m: SUELTA });
       var g = conAgarre(sobre(arriba, { m: { tipo: 'puno', barra: [0, 0, 1], palma: [0, -1, 0] } }), RM, [0.5, -0.3, 1]);
       return {
-        vista: [[40, 22], [80, 14]], rastro: 'pel', esfuerzo: [0], clavos: T2, reposo: ['b0'],
+        vista: [[40, 22], [80, 14]], rastro: 'pel', esfuerzo: [0], clavos: T2, reposo: ['b0'], sobreCanto: SOBRE_HT,
         material: [BANCO_HT, ['mancuernas', { reposo: { i: RM, d: [-RM[0], RM[1], RM[2]] }, ejeReposo: [0, 0, 1] }]],
         posturas: { b0: b0, g: g, h: con(arriba), a: con(enBanco(17, { p: pies })) }, inicio: 'a', encuadra: ['b0', 'g'],
         rep: [['h', 1.2, 'empuje'], ['h', 0.6], ['a', 1.8, 'freno'], ['a', 0.5]],
@@ -536,14 +556,20 @@
        levanta una pierna del suelo; empuja con el pie apoyado y extiende la cadera hasta alinear rodilla, cadera y hombros; baja y cambia
        de pierna */
     COREO['hip-thrust-una-pierna'] = (function () {
-      var brazos = { b: { a: [16, 13, 6], en: 'pelvis', polo: [1, 0, -0.3] }, m: SUELTA }, LIBRE = { e: 68, z: 0, c: 84 };
+      /* (nota 169) la pierna levantada se dice desde la cadera, y el tronco ya no va echado como antes (enBanco: abajo, 15° más
+         derecho): para que abajo quede como estaba (el muslo, 33° por encima de la horizontal; estaba a 30,5°. El pie, a 4 cm del
+         suelo) se levanta 84,6° y no 68° (con 68° y el tronco de ahora, el pie se metía 11,3 cm en el suelo). Arriba va igual de
+         levantada respecto a la cadera: la pierna sube con ella, como una pieza */
+      var brazos = { b: { a: [16, 13, 6], en: 'pelvis', polo: [1, 0, -0.3] }, m: SUELTA }, LIBRE = { e: 84.6, z: 0, c: 84 };
       var con = function (y, cab) { return enBanco(y, sobre(brazos, { cab: [cab, 0, 0], pi: PIES_HT, pd: LIBRE, td: { tob: 8 } })); };
-      var a = enBanco(22, brazos), l = con(22, 12), b = con(49, 14), KI = ['ti'], KD = ['td'];
+      var a = enBanco(22, brazos), l = con(22, 12), b = con(ARRIBA_HT, 14), KI = ['ti'], KD = ['td'];
       return {
-        vista: [[72, 16], [30, 24]], rastro: 'pel', clavos: KI, clavosEn: { a: T2, l2: KD, b2: KD }, material: [BANCO_HT],
-        posturas: { a: a, l: l, b: b, l2: refleja(l), b2: refleja(b) }, inicio: 'a', encuadra: ['b'],
+        vista: [[72, 16], [30, 24]], rastro: 'pel', clavos: KI, clavosEn: { a: T2, l2: KD, b2: KD }, sobreCanto: SOBRE_HT, material: [BANCO_HT],
+        /* (nota 169) en el encuadre, también abajo con la pierna levantada (l) y los del otro lado: solo con b, a media subida el pie
+           libre quedaba a 1,7 px del borde del cuadro (lo vio la auditoría: «no se sale del cuadro ni toca su borde») */
+        posturas: { a: a, l: l, b: b, l2: refleja(l), b2: refleja(b) }, inicio: 'a', encuadra: ['l', 'b', 'l2', 'b2'],
         pasos: ['a', { sec: [['l', 1.2, 'suave', KI]], desde: 'a' },
-                { sec: [['b', 1.2, 'empuje', KI], ['b', 0.5, null, KI], ['l', 1.6, 'freno', KI], ['a', 0.7, 'suave', KI], ['l2', 0.8, 'suave', KD], ['b2', 1.2, 'empuje', KD]], desde: 'l' }]
+                { sec: [['b', 1.2, 'empuje', KI], ['b', 0.5, null, KI], ['l', 1.6, 'freno', KI], ['l', 0.15, null, KI], ['a', 0.7, 'suave', KI], ['l2', 0.8, 'suave', KD], ['l2', 0.25, null, KD], ['b2', 1.2, 'empuje', KD]], desde: 'l' }]        /* (nota 169) un cuarto de segundo quieto antes de empujar con la otra: sin él, el empuje arrancaba lanzado (56 cm/s de golpe); y 0,15 s abajo, antes de posar el pie: «freno» llegaba lanzado (15 cm/s) */
       };
     })();
 
@@ -1586,18 +1612,18 @@
        (10,6 + 8,2·cos θ) / sen θ de la cadera por la bisectriz, con θ la mitad del ángulo del hueco; con 9, a media bajada entraba 1,4 cm en el vientre). Tumbada y con las manos encima no
        puede ser: la palma miraría a lo largo del antebrazo, y la mano giraba de golpe (107° y 179° en un cuadro) ── */
     COREO['hip-thrust-garrafa-banco-parque'] = (function () {
-      var RG = 8.2, pies = { suelo: [10, 60], abre: 4, polo: [0.1, 1, 0.3] }, PALMAS = { tipo: 'suelta', palma: [-1, 0, 0] };
+      var RG = 8.2, pies = { suelo: [10, PIES_HT.suelo[1] + 1], abre: 4, polo: [0.1, 1, 0.3] }, PALMAS = { tipo: 'suelta', palma: [-1, 0, 0] }, CANTO_BP = [-21, 44];      /* el canto del listón de delante del asiento */
       var con = function (P) {
         /* la bisectriz del hueco, por delante del cuerpo (con el tronco y los muslos en línea, o algo más allá, es el frente de la pelvis) */
         var E = resolver(P), Y = aplicar(E.Bp, [0, 1, 0]), F = aplicar(E.Bp, [0, 0, 1]), u = unidad(mas(unidad(menos(E.i.rod, E.i.cad)), unidad(menos(E.d.rod, E.d.cad))));
         var w = mas(Y, u), bis = unidad(punto(w, F) > 0.35 ? w : mas(w, por(F, 0.35 - punto(w, F)))), sm = Math.sqrt(Math.max(0.3, (1 - punto(Y, u)) / 2));
-        var f = mas(E.pel, por(bis, (10.6 + RG * Math.sqrt(1 - sm * sm)) / sm));
+        var f = mas(E.pel, por(bis, (11.3 + RG * Math.sqrt(1 - sm * sm)) / sm));      /* (nota 169: 11,3 y no 10,6; con el cuerpo girando sobre el canto del banco, a media bajada la garrafa entraba 0,5 cm en el vientre) */
         return conAgarre(sobre(P, { m: PALMAS }), [RG + 1.4, f[1] + 13.8, f[2]], [0.6, -1, 0]);
       };
       return {
-        vista: [[40, 22], [80, 14]], rastro: 'pel', esfuerzo: [0], clavos: T2,
+        vista: [[40, 22], [80, 14]], rastro: 'pel', esfuerzo: [0], clavos: T2, sobreCanto: { c: CANTO_BP, s: S_HT, r: R_HT },
         material: [['banco_parque', { en: [0, -41], respaldo: true }], ['botellas', { forma: 'garrafa', dos: true, entreManos: true }]],
-        posturas: { h: con(enBanco(49, { cab: [14, 0, 0], p: pies })), a: con(enBanco(17, { p: pies })) }, inicio: 'a', encuadra: ['h', 'a'],
+        posturas: { h: con(enBanco(ARRIBA_HT, { cab: [14, 0, 0], p: pies }, CANTO_BP)), a: con(enBanco(17, { p: pies }, CANTO_BP)) }, inicio: 'a', encuadra: ['h', 'a'],
         rep: [['h', 1.2, 'empuje'], ['h', 0.6], ['a', 1.8, 'freno'], ['a', 0.5]],
         pasos: ['h', 'h', { sec: [['a', 2.0, 'freno']], desde: 'h' }, 'rep']
       };
@@ -1749,15 +1775,15 @@
        cada extremo); baja despacio el coxis hacia el suelo y, para subir, empuja el suelo con los dos pies y aprieta los
        glúteos. La mochila va en el hueco entre el abdomen y los muslos y se levanta con él cuando la cadera se dobla (50-material.js) */
     COREO['hip-thrust-mochila-banco-parque'] = (function () {
-      var pies = { suelo: [10, 60], abre: 4, polo: [0.1, 1, 0.3] }, OM = { a: 'pelvis' };
+      var pies = { suelo: [10, PIES_HT.suelo[1] + 1], abre: 4, polo: [0.1, 1, 0.3] }, OM = { a: 'pelvis' }, CANTO_BP = [-21, 44];
       var con = function (P) {
         var E = resolver(P), F = marcoMochila(E, OM), g = mas(F.o, aplicar(F.B, [0, 38 + 1.4, 8]));
         return conAgarre(sobre(P, { m: { tipo: 'suelta', palma: [-1, 0, 0] } }), g, [1, -0.6, -0.2]);
       };
       return {
-        vista: [[40, 22], [80, 14]], rastro: 'pel', esfuerzo: [0], clavos: T2,
+        vista: [[40, 22], [80, 14]], rastro: 'pel', esfuerzo: [0], clavos: T2, sobreCanto: { c: CANTO_BP, s: S_HT, r: R_HT },
         material: [['banco_parque', { en: [0, -41], respaldo: true }], ['mochila', OM]],
-        posturas: { h: con(enBanco(49, { cab: [14, 0, 0], p: pies })), a: con(enBanco(17, { p: pies })) }, inicio: 'a', encuadra: ['h', 'a'],
+        posturas: { h: con(enBanco(ARRIBA_HT, { cab: [14, 0, 0], p: pies }, CANTO_BP)), a: con(enBanco(17, { p: pies }, CANTO_BP)) }, inicio: 'a', encuadra: ['h', 'a'],
         rep: [['h', 1.2, 'empuje'], ['h', 0.6], ['a', 1.8, 'freno'], ['a', 0.5]],
         pasos: ['h', 'h', { rep: 1.8 }]
       };

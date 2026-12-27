@@ -463,7 +463,9 @@
     })();
 
     /* ── en el escalón (20 cm): la parte delantera del pie en el borde, el talón en el aire ── */
-    var ALTO_E = 20, ESCALON = ['escalon', { med: [86, ALTO_E, 40], en: [0, 19.5] }], Z_PIE = -10;
+    /* (nota 169) el canto del escalón, a 1 cm de la bola del pie (antes, a 2,5: en [0, 19,5]): con el talón 9° por debajo, la suela, que
+       baja desde la bola, se metía 0,3 cm en ese canto */
+    var ALTO_E = 20, ESCALON = ['escalon', { med: [86, ALTO_E, 40], en: [0, 21] }], Z_PIE = -10;
     function enBorde(x, talon) { return { suelo: [x, Z_PIE], abre: 3, alto: ALTO_E, talon: talon }; }
     /* a una pierna: el otro pie, cruzado por detrás del tobillo del que apoya (va con él: sube y se adelanta lo mismo). Sube el talón tanto
        como le resulte cómodo, una pausa, y baja despacio; y repite con la otra pierna. Los brazos, algo abiertos: aquí no se sujeta a nada */
@@ -479,7 +481,7 @@
          (3,6 cm). Los tiempos de cada paso son los de antes */
       var d1 = sobre(brazos, { pel: [1.5, PIE + ALTO_E - 0.6, Z_PIE], pi: enBorde(9, 0), pd: { a: [-9, ALTO_E + D.tobillo + 10, Z_PIE - 6], polo: [-0.2, 0, 1] }, td: { punta: [-0.03, -0.12, 0.992], arriba: [0, 0.992, 0.12] } });
       return {
-        vista: [[100, 10], [150, 14]], rastro: 'tli', esfuerzo: [0, 1], clavos: ['ti'],
+        vista: [[100, 10], [150, 14]], rastro: 'tli', esfuerzo: [0, 1], clavos: ['ti'], enBola: T2,
         material: [ESCALON],
         posturas: { d: d, d1: d1, a: a, b: b, d2: refleja(d1), a2: refleja(a), b2: refleja(b) },
         inicio: 'a', encuadra: ['d'],
@@ -496,7 +498,7 @@
       var en = function (talon, extra) { var q = deTalon(talon); return sobre({ pel: [0, PIE + ALTO_E + q[1] - 0.4, Z_PIE + q[0]], p: enBorde(10, talon), bi: aLosLados(5), mi: NEUTRA }, extra); };
       var apoyada = { bd: enPared, md: M_PARED };
       return {
-        vista: [[104, 10], [152, 14]], rastro: 'tli', esfuerzo: [3], clavos: K, clavosEn: { s: ['ti', 'td'] },      /* en s la mano aún cuelga suelta */
+        vista: [[104, 10], [152, 14]], rastro: 'tli', esfuerzo: [3], clavos: K, clavosEn: { s: ['ti', 'td'] }, enBola: T2,      /* en s la mano aún cuelga suelta */
         material: [ESCALON, ['pared', { z: 37.5 + ALTO_MUN, normal: [0, 0, -1], ancho: 130 }], ['mancuernas', { lado: 'i' }]],
         posturas: { s: en(0, { bd: aLosLados(8), md: SUELTA }), n: en(0, apoyada), a: en(-9, apoyada), b: en(40, apoyada) },
         inicio: 'b', encuadra: ['s', 'a'],
@@ -531,7 +533,9 @@
        dentro de su borde y el talón queda en el aire; la rodilla, en ángulo recto. Lo que se lleva sobre los muslos (una barra, unas
        mancuernas, los codos) sube y baja con las rodillas: en cada postura se coloca sobre el muslo tal como queda */
     var BLOQUE = 10, Z_TOB = 40;                  /* el alto del bloque; y dónde cae el tobillo con la espinilla a plomo */
-    function bloque(madera, ancho) { return ['escalon', { med: [ancho || 70, BLOQUE, 24], en: [0, Z_TOB + 12 - 3 + 12], madera: madera }]; }
+    /* (nota 169) el canto del bloque, a 1 cm de la bola del pie (antes, a 3): con el talón 15° por debajo del bloque, la suela, que baja
+       desde la bola, se metía 0,8 cm en ese canto; con la bola casi en el canto, que es como se apoya, 0,3 */
+    function bloque(madera, ancho) { return ['escalon', { med: [ancho || 70, BLOQUE, 24], en: [0, Z_TOB + 12 - 1 + 12], madera: madera }]; }
     function pieEnBloque(x, talon) { return { suelo: [x, Z_TOB], abre: 4, alto: BLOQUE, talon: talon, polo: [0.1, 1, 0.4] }; }
     function pieEnSuelo(x, z, talon) { return { suelo: [x, z == null ? 30 : z], abre: 5, talon: talon || 0, polo: [0.1, 1, 0.4] }; }
     /* el pie que va del suelo al bloque (o vuelve), en el aire: por encima del borde y de plano (28-11-2026) */
@@ -556,7 +560,7 @@
          suelo al bloque de un tirón, y con ese pie suelto, la punta atravesaba la esquina del bloque (4 cm). Los tiempos, los de antes */
       var f0 = con2({ pi: PIE_AL_BLOQUE, ti: PIE_PASA, pd: reflejo(pieEnSuelo(12, 28)) }), f2 = con2({ pi: pieEnBloque(12, 0), pd: reflejo(PIE_AL_BLOQUE), td: reflejo(PIE_PASA) });
       return {
-        vista: [[70, 10], [26, 16]], rastro: 'tli', esfuerzo: [0, 1], clavos: T2,
+        vista: [[70, 10], [26, 16]], rastro: 'tli', esfuerzo: [0, 1], clavos: T2, enBola: T2,
         material: [BANCO_DETRAS, bloque(true), ['barra', { largo: 150, discos: 13 }]],
         posturas: { s: s, f0: f0, f1: f1, f2: f2, n: n, a: con2({ p: pieEnBloque(12, -15) }), b: con2({ p: pieEnBloque(12, 34) }) },
         inicio: 'a', encuadra: ['s'],
@@ -571,7 +575,7 @@
     COREO['elevacion-talones-sentado-mancuernas'] = (function () {
       var en = function (talon) { var P = sentadoEn(12, { p: pieEnBloque(12, talon), m: DE_PIE_EN_MANO }), c = puntoEnMuslo(P, 33, 7.2 + 13.2); return conAgarre(P, c, [1, -0.6, -0.8]); };
       return {
-        vista: [[66, 10], [24, 16]], rastro: 'tli', esfuerzo: [3], clavos: T2,
+        vista: [[66, 10], [24, 16]], rastro: 'tli', esfuerzo: [3], clavos: T2, enBola: T2,
         material: [BANCO_DETRAS, ['escalon', { med: [80, BLOQUE, 30], en: [0, Z_TOB + 12 - 3 + 15] }], ['mancuernas']],
         posturas: { s: sentadoEn(4, { p: pieEnBloque(12, 0), b: { e: 11, z: 90, g: 90, c: 5 }, m: NEUTRA }), a: en(0), b: en(34) },
         inicio: 'b', encuadra: ['s', 'a'],
@@ -595,7 +599,7 @@
          el centro), con los dos tobillos clavados a ese camino: de un tirón y suelto, la punta atravesaba la esquina del bloque (4 cm) */
       var sx = sobre(x, { pi: PIE_AL_BLOQUE, ti: PIE_PASA }), sx2 = sobre(x, { pd: reflejo(PIE_AL_BLOQUE), td: reflejo(PIE_PASA) });
       return {
-        vista: [[62, 10], [-30, 16]], rastro: 'tli', esfuerzo: [0, 1], clavos: T2,
+        vista: [[62, 10], [-30, 16]], rastro: 'tli', esfuerzo: [0, 1], clavos: T2, enBola: T2,
         material: [BANCO_DETRAS, bloque(true), ['mancuernas', { lado: 'i', otra: 'd', reposo: {}, reposoEn: ['x2', 'sx2', 's2', 'b2'] }]],
         posturas: { s: s, a: a, b: b, sx: sx, x: x, x2: x, sx2: sx2, s2: alReves(0), b2: alReves(34) },
         inicio: 'a', encuadra: ['s'],
@@ -1170,55 +1174,70 @@
       var libre = function (Q) { return conAgarre(sobre(Q, { md: enMuslo }), [q[0], q[1] + 10.6, q[2]], [-1, -0.2, -0.6], 'bd'); };
       var M = libre(sobre(EN_TABURETE, { bi: { a: MUN_M, polo: menos(COD_M, E.i.hom) } })), P = {}, n, yT = o.yT || 66;
       for (n in manos) { P[n] = sobre(M, { mi: manos[n] }); P[n + '2'] = rotada(refleja(P[n]), 180); }
-      /* de camino a la mesa y al dejarla: el antebrazo, 9 cm por encima de donde descansa (el brazo, algo más abierto): baja a ella y la deja
-         por arriba (de un tirón desde el regazo, el codo atravesaba el canto del tablero) */
-      P.nl = sobre(M, { bi: { a: [MUN_M[0] + 6.4, MUN_M[1] + 9.1, MUN_M[2]], polo: menos([COD_M[0] + 6.4, COD_M[1] + 9.1, COD_M[2]], E.i.hom) }, mi: manos.n }); P.nl2 = rotada(refleja(P.nl), 180);
-      /* y entre el regazo y eso, el codo pasa por delante y por fuera del tablero (nq): bajando derecho al costado, cruzaba su canto */
-      P.nq = sobre(M, { bi: { a: [12, yT + 8, 22], polo: [8, -16.5, 19.8] }, mi: manos.n }); P.nq2 = rotada(refleja(P.nq), 180);
       /* antes de apoyarlo: el peso, en la mano izquierda, sobre su muslo */
       P.s = conAgarre(libre(sobre(EN_TABURETE, { mi: AL_OTRO })), [-q[0] + 3, yT + 3, q[2] + 2], [0.25, -0.5, -1], 'bi');          /* (el codo, hacia atrás: hacia fuera se metía en la mesa) */
-      /* el cambio: las dos manos, juntas ante él; y la media vuelta, con los pies a 7 cm del suelo */
+      /* y entre el regazo y la mesa (nq). El codo no puede ir derecho de un sitio al otro: colgando, queda a la altura del tablero y a
+         2 cm de su canto, y abriendo el brazo sin más pasa por el canto mismo (el canto está a 28 cm del hombro y el brazo mide 27).
+         (nota 169) Así que son DOS GESTOS, cada uno en su tiempo («suave» y «suave»: se llega parado a la postura de paso, como haría
+         una persona: levanta el brazo y, después, lo apoya):
+           1. levanta el brazo por delante: el codo se adelanta pegado al costado (no sale hacia la mesa: 24,4 cm, lo que cabe junto
+              al canto) hasta quedar NQ_ALTO cm por encima del tablero, con el antebrazo apuntando hacia delante, arriba y adentro;
+           2. y desde ahí lo abre y lo deja caer en la mesa, por encima del canto.
+         Antes eran tres tramos seguidos («entra», «lineal», «sale») por dos posturas de paso (nq, con el codo ya abierto: a: [12,
+         yT + 8, 22], polo: [8, −16,5, 19,8]; y nl, el antebrazo 9 cm por encima de donde descansa): el codo salía hacia la mesa antes
+         de haber subido y rozaba el canto del tablero (el brazo, 2,3 cm dentro, y el antebrazo, 2,7; con la bolsa, 1,0 y 1,4); y en
+         cada postura de paso el brazo torcía de golpe (la muñeca cambiaba 106 cm/s en un cuadro, y 133 al volver) */
+      var NQ_ALTO = 11, NQ_X = 24.4, NQ_SUBE = 35, NQ_DENTRO = 30;
+      var nqY = MESA_ALTO + NQ_ALTO - E.i.hom[1], nqX = NQ_X - E.i.hom[0], nqC = [nqX, nqY, Math.sqrt(D.brazo * D.brazo - nqX * nqX - nqY * nqY)];
+      var nqA = [-Math.sin(NQ_DENTRO * RAD) * Math.cos(NQ_SUBE * RAD), Math.sin(NQ_SUBE * RAD), Math.cos(NQ_DENTRO * RAD) * Math.cos(NQ_SUBE * RAD)];
+      P.nq = sobre(M, { bi: { a: mas(mas(E.i.hom, nqC), por(nqA, D.antebrazo)), polo: nqC }, mi: manos.n }); P.nq2 = rotada(refleja(P.nq), 180);
+      /* el cambio: las dos manos, juntas ante él; y la media vuelta, con los pies a 7 cm del suelo.
+         (nota 169) La media vuelta ARRANCA Y FRENA: levanta los pies (tl), gira un cuarto de vuelta cada vez más deprisa (gm, «entra») y
+         el otro cuarto cada vez más despacio (tl2, «sale»), y los posa (t2). La cámara cambia de lado solo mientras gira, y a la vez
+         que él (dosLados, de tl a tl2: con dos tramos iguales, «entra» y «sale», su paso no da saltos). Antes eran tres tramos de 60°
+         a paso fijo: echaba a girar de golpe, a 150°/s, y paraba de golpe (la rodilla cambiaba 67 cm/s en un cuadro), y la cámara, que
+         iba repartida de t a t2, perdía la mitad de su paso al acabar de levantar los pies y lo doblaba al ir a posarlos */
       var T0 = sobre(EN_TABURETE, { m: AL_OTRO }), junta = function (Q) { return conAgarre(conAgarre(Q, [4.5, yT, 24], [0.35, -0.6, -1], 'bi'), [-4.5, yT, 24], [-0.35, -0.6, -1], 'bd'); };
       var L = junta(sobre(T0, { p: { a: [12, 15, 37], polo: [0.1, 1, 0.3] }, t: { punta: [0, -0.06, 0.998], arriba: [0, 0.998, 0.06] } }));
-      P.t = junta(T0); P.tl = L; P.g1 = rotada(L, -60); P.g2 = rotada(L, -120); P.tl2 = rotada(L, -180); P.t2 = rotada(P.t, 180);
-      return { P: P, sube: [['nq', 0.7, 'entra'], ['nl', 0.6, 'lineal'], ['n', 0.7, 'sale']],
-               cambio: [['n', 0.8, 'suave'], ['nl', 0.45, 'entra'], ['nq', 0.5, 'lineal'], ['t', 0.6, 'sale'], ['t', 0.3], ['tl', 0.3, 'entra', NADIE], ['g1', 0.4, 'lineal', NADIE], ['g2', 0.4, 'lineal', NADIE],
-                        ['tl2', 0.4, 'lineal', NADIE], ['t2', 0.3, 'sale', NADIE], ['nq2', 0.6, 'entra'], ['nl2', 0.5, 'lineal'], ['n2', 0.6, 'sale']],
-               material: [MESA, TABURETE, ['botellas', { forma: o.forma || 'pequena', bolsa: o.bolsa, lado: 'i', cambia: { d: ['t', 'tl', 'g1', 'g2', 'tl2', 't2', 'nq2', 'nl2'].concat(Object.keys(manos).map(function (k) { return k + '2'; })) } }]] };
+      P.t = junta(T0); P.tl = L; P.gm = rotada(L, -90); P.tl2 = rotada(L, -180); P.t2 = rotada(P.t, 180);
+      return { P: P, sube: [['nq', 0.9, 'suave'], ['n', 1.1, 'suave']],
+               cambio: [['n', 0.8, 'suave'], ['nq', 0.9, 'suave'], ['t', 0.7, 'suave'], ['t', 0.3], ['tl', 0.3, 'suave', NADIE], ['gm', 0.75, 'entra', NADIE],
+                        ['tl2', 0.75, 'sale', NADIE], ['t2', 0.3, 'suave', NADIE], ['nq2', 0.75, 'suave'], ['n2', 0.9, 'suave']],
+               material: [MESA, TABURETE, ['botellas', { forma: o.forma || 'pequena', bolsa: o.bolsa, lado: 'i', cambia: { d: ['t', 'tl', 'gm', 'tl2', 't2', 'nq2'].concat(Object.keys(manos).map(function (k) { return k + '2'; })) } }]] };
     }
     /* la cámara, del lado contrario a la mesa (la mesa queda detrás de él, y el antebrazo que trabaja se ve encima de ella): al girar en el
        taburete se aleja de la mesa, o sea que gira hacia la cámara y se le ve siempre de frente. Desde el lado de la mesa (como estuvo al
        principio), la media vuelta se veía de espaldas y con la mesa por delante: «de espaldas no se verá correctamente» (Jerome) */
     function enMesa(J, pasos, extra) {
-      return dosLados(une({ vista: [[-52, 20], [-18, 34]], rastro: 'mi', rastroB: 'md', clavos: T2, material: J.material, posturas: J.P, inicio: 's', encuadra: ['s', 'n'], pasos: pasos }, extra || {}), 't', 't2', { por: -90 });
+      return dosLados(une({ vista: [[-52, 20], [-18, 34]], rastro: 'mi', rastroB: 'md', clavos: T2, material: J.material, posturas: J.P, inicio: 's', encuadra: ['s', 'n'], pasos: pasos }, extra || {}), 'tl', 'tl2', { por: -90 });
     }
     /* el curl de muñeca: la palma hacia arriba y una botella pequeña en la mano; deja bajar la mano despacio hacia el suelo; y dobla la
        muñeca para subirla de nuevo, con el antebrazo quieto sobre la mesa */
     COREO['curl-muneca-botella-mesa'] = (function () {
       var m = function (mun) { return { tipo: 'puno', prono: -90, mun: mun }; }, J = juntoAMesa({ n: m(0), a: m(-46), b: m(52) });
       return enMesa(J, [{ sec: J.sube, desde: 's' }, { sec: [['a', 2.0, 'freno']], desde: 'n' },
-        { sec: [['b', 1.2, 'empuje'], ['b', 0.5]].concat(J.cambio, [['a2', 2.0, 'freno'], ['a2', 0.3], ['b2', 1.2, 'empuje'], ['b2', 0.5]]), desde: 'a', dura: 12.2 }], { aguanta: ['b', 'b2'] });
+        { sec: [['b', 1.2, 'empuje'], ['b', 0.5]].concat(J.cambio, [['a2', 2.0, 'freno'], ['a2', 0.3], ['b2', 1.2, 'empuje'], ['b2', 0.5]]), desde: 'a', dura: 12.5 }], { aguanta: ['b', 'b2'] });
     })();
     /* inverso, con una lata dentro de una bolsa: la palma hacia abajo y la bolsa colgando del puño por fuera del borde; deja que la muñeca
        se doble despacio hacia el suelo; y sube la mano estirándola, lenta y controlada */
     COREO['curl-muneca-inverso-lata-mesa'] = (function () {
       var m = function (mun) { return { tipo: 'puno', prono: 90, mun: mun }; }, J = juntoAMesa({ n: m(0), a: m(46), b: m(-46) }, { forma: 'lata', bolsa: true, yT: 88 });
       return enMesa(J, [{ sec: J.sube, desde: 's' }, { sec: [['a', 2.0, 'freno']], desde: 'n' },
-        { sec: [['b', 1.8, 'empuje'], ['b', 0.5]].concat(J.cambio, [['a2', 2.0, 'freno'], ['a2', 0.3], ['b2', 1.8, 'empuje'], ['b2', 0.5]]), desde: 'a', dura: 13.4 }], { aguanta: ['b', 'b2'] });
+        { sec: [['b', 1.8, 'empuje'], ['b', 0.5]].concat(J.cambio, [['a2', 2.0, 'freno'], ['a2', 0.3], ['b2', 1.8, 'empuje'], ['b2', 0.5]]), desde: 'a', dura: 13.7 }], { aguanta: ['b', 'b2'] });
     })();
     /* la desviación radial y cubital: el antebrazo, de lado en la mesa, con el pulgar hacia arriba; inclina la mano hacia el suelo y después
        hacia el techo, sin despegar el antebrazo */
     COREO['desviacion-radial-cubital-botella-mesa'] = (function () {
       var m = function (lat) { return { tipo: 'puno', prono: 0, lat: lat }; }, J = juntoAMesa({ n: m(0), a: m(-32), b: m(24) });
       return enMesa(J, [{ sec: J.sube, desde: 's' },
-        { sec: [['a', 1.8, 'freno'], ['a', 0.4], ['b', 1.6, 'empuje'], ['b', 0.5]].concat(J.cambio, [['a2', 1.8, 'freno'], ['a2', 0.4], ['b2', 1.6, 'empuje'], ['b2', 0.5]]), desde: 'n', dura: 15.2 }], { aguanta: ['b', 'b2'] });
+        { sec: [['a', 1.8, 'freno'], ['a', 0.4], ['b', 1.6, 'empuje'], ['b', 0.5]].concat(J.cambio, [['a2', 1.8, 'freno'], ['a2', 0.4], ['b2', 1.6, 'empuje'], ['b2', 0.5]]), desde: 'n', dura: 15.5 }], { aguanta: ['b', 'b2'] });
     })();
     /* la pronación y la supinación: el antebrazo, de lado en la mesa; lo gira despacio hasta que la palma mira hacia arriba, y una pausa; y
        después hasta que mira hacia abajo, con el antebrazo apoyado */
     COREO['pronacion-supinacion-botella-mesa'] = (function () {
       var m = function (prono) { return { tipo: 'puno', prono: prono }; }, J = juntoAMesa({ n: m(0), su: m(-85), pr: m(85) });
       return enMesa(J, [{ sec: J.sube, desde: 's' }, { sec: [['su', 2.4, 'suave']], desde: 'n' },
-        { sec: [['pr', 2.8, 'suave'], ['pr', 0.5]].concat(J.cambio, [['su2', 2.4, 'suave'], ['su2', 0.6], ['pr2', 2.8, 'suave']]), desde: 'su', dura: 15.9 }]);
+        { sec: [['pr', 2.8, 'suave'], ['pr', 0.5]].concat(J.cambio, [['su2', 2.4, 'suave'], ['su2', 0.6], ['pr2', 2.8, 'suave']]), desde: 'su', dura: 16.2 }]);
     })();
 
     /* ── el paseo del granjero con garrafas: coge una garrafa llena en cada mano (esperan en el suelo, a los lados) y deja los brazos a los
@@ -1300,7 +1319,7 @@
       var KI = ['ti', 'md'], KD = ['td', 'md'], K2 = ['ti', 'td', 'md'];
       return {
         /* (la estela, en la cadera, que sube y baja con el talón de cualquiera de los dos pies: en el talón izquierdo se quedaría quieta en el segundo) */
-        vista: [[96, 10], [150, 14]], rastro: 'pel', clavos: K2, clavosEn: { s: T2, a: KI, b: KI, a2: KD, b2: KD, a2f: KD },
+        vista: [[96, 10], [150, 14]], rastro: 'pel', clavos: K2, clavosEn: { s: T2, a: KI, b: KI, a2: KD, b2: KD, a2f: KD }, enBola: T2,
         material: [ESCALON, ['pared', { z: ZP, normal: [0, 0, -1], ancho: 130 }], ['botellas', { forma: 'garrafa', lado: 'i' }]],
         posturas: P, inicio: 's', encuadra: ['s', 'b'],
         pasos: ['s', { sec: [['n1', 0.7, 'entra', T2], ['n2', 0.55, 'lineal', T2], ['d', 0.4, 'sale', T2], ['d1', 0.55, 'entra', K2], ['a', 0.75, 'sale', K2]], desde: 's' },

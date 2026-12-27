@@ -508,7 +508,7 @@
     COREO['estiramiento-aductores-escalon'] = (function () {
       var H = 20, XA = 60.5, der = { suelo: [-10, 0], abre: 4 }, P = {};
       P.a0 = sobre(JUNTOS, CINT);
-      P.u = sobre(CINT, { pel: [-3, PIE - 0.6, 0], pd: der, pi: { a: [35, 38, 3], polo: [0.5, 0.1, 1] }, ti: { punta: [0.1, -0.1, 0.99], arriba: [0, 0.995, 0.1] } });
+      P.u = sobre(CINT, { pel: [-3, PIE - 0.6, 0], pd: der, pi: { a: [35, 41, 3], polo: [0.5, 0.1, 1] }, ti: { punta: [0.1, -0.1, 0.99], arriba: [0, 0.995, 0.1] } });
       P.a = sobre(CINT, { pel: [-1, 85.7, 0], pd: der, pi: { suelo: [XA, 0], alto: H, abre: 6, polo: [0.3, 0.2, 1] } });
       P.b = sobre(P.a, { col: [0, 27, 0], giro: [0, 0, 3] });
       ['a0', 'u', 'a', 'b'].forEach(function (q) { P[q + 'g'] = otroLado(P[q]); });
@@ -517,8 +517,12 @@
         vista: [[16, 12], [-62, 14]], isometrico: 'b', clavos: T2, zoom: 0.92,
         material: [['escalon', { med: [36, H, 60], en: [XA + 3, 0] }]],
         posturas: P, inicio: 'a0', encuadra: ['a0', 'b', 'bg'],
-        pasos: [{ sec: [['a0', 0.4, null, T2], ['u', 0.6, 'entra', KD], ['a', 0.6, 'sale', KD]], desde: 'a0' }, { sec: [['b', 2.1, 'suave']], desde: 'a' },
-                { sec: [['b', 0.6], ['a', 0.8, 'suave'], ['u', 0.5, 'entra', KD], ['a0', 0.45, 'sale', KD]].concat(vuelta, [['ug', 0.5, 'entra', KI], ['ag', 0.5, 'sale', KI], ['bg', 1.3, 'suave']]), desde: 'b', dura: 6.4 }]
+        /* (nota 169) el pie sube al escalón (y baja de él) en dos gestos («suave» y «suave»: lo levanta y, después, lo posa); con «entra»
+           y «sale» seguidos torcía de golpe arriba (el tobillo cambiaba 324 cm/s en un cuadro). Y lo levanta 3 cm más (41, no 38): al
+           posarse, la suela rozaba el canto del escalón (0,5 cm). Tres tramos duran una décima más (u, a0 y ug): «suave» frena más
+           seco que «sale», y la rodilla de apoyo llegaba a recta con más golpe (tt 16,6; con la décima, por debajo de lo de antes) */
+        pasos: [{ sec: [['a0', 0.4, null, T2], ['u', 0.7, 'suave', KD], ['a', 0.6, 'suave', KD]], desde: 'a0' }, { sec: [['b', 2.1, 'suave']], desde: 'a' },
+                { sec: [['b', 0.6], ['a', 0.8, 'suave'], ['u', 0.5, 'suave', KD], ['a0', 0.6, 'suave', KD]].concat(vuelta, [['ug', 0.6, 'suave', KI], ['ag', 0.5, 'suave', KI], ['bg', 1.3, 'suave']]), desde: 'b', dura: 6.6 }]
       };
     })();
 
@@ -529,7 +533,10 @@
     COREO['estiramiento-gemelo-escalon'] = (function () {
       var H = 20, FONDO = 34, ZB = 27, ZP = ZB + FONDO + 6, P = {};        /* el escalón, de z = ZB a ZB + FONDO; la pared, 6 cm más allá */
       var entero = function (x) { return { suelo: [x, ZB + 7], alto: H, abre: 3 }; };                                  /* el talón, a 1 cm del borde */
-      var borde = function (x, t) { return { suelo: [x, ZB + 3.5 - D.bola], alto: H, abre: 2, talon: t }; };          /* la bola, 3,5 cm dentro */
+      /* (nota 169) la bola, en el canto: medio centímetro dentro de la tira del escalón (antes, 3,5 dentro: con el talón 24° por debajo, la
+         suela, que baja desde la bola, se metía 0,8 cm en el canto todo el estiramiento). Y el pie gira sobre su bola (enBola): yendo el
+         tobillo por la recta, a media bajada la bola se hundía 1,1 cm */
+      var borde = function (x, t) { return { suelo: [x, ZB + 0.2 - D.bola], alto: H, abre: 2, talon: t }; };
       var alto = function (y, punta) { var c = punta || 0; return { punta: [0, -Math.sin(c * RAD), Math.cos(c * RAD)], arriba: [0, Math.cos(c * RAD), Math.sin(c * RAD)] }; };
       P.p0 = sobre(SUELTO, { pel: [0, PIE, ZB - 30], p: { suelo: [10, ZB - 30], abre: 4 } });
       /* (28-11-2026) el pie que sube queda, de paso, 7,5 cm más atrás (la punta, aún por delante del escalón) y va a ese punto con los
@@ -559,12 +566,12 @@
       ['e', 'y', 'f', 'c1'].forEach(function (q) { P[q + '2'] = espejo(P[q]); });
       var KI = ['ti'], KD = ['td'], M2 = ['mi', 'md'], K4 = T2.concat(M2);
       return {
-        vista: [[108, 10], [152, 14]], isometrico: 'f', clavos: K4, clavosEn: { p0: T2, e: T2 }, zoom: 0.9,
+        vista: [[108, 10], [152, 14]], isometrico: 'f', clavos: K4, clavosEn: { p0: T2, e: T2 }, enBola: T2, zoom: 0.9,
         material: [['escalon', { med: [70, H, FONDO], en: [0, ZB + FONDO / 2] }], ['pared', { z: ZP, normal: [0, 0, -1], ancho: 130 }]],
         posturas: P, inicio: 'p0', encuadra: ['p0', 'e', 'f'],
         pasos: [{ sec: [['p0', 0.5, null, T2], ['r1', 0.5, 'entra', T2], ['r2', 0.5, 'sale', T2], ['r2', 0.15, null, T2], ['l1', 0.6, 'entra', T2], ['e', 0.6, 'sale', T2]], desde: 'p0' },
                 { sec: [['m', 0.7, 'entra', T2], ['v', 0.6, 'lineal', T2], ['y', 0.4, 'sale', T2]], desde: 'e' },
-                { sec: [['f', 1.8, 'suave'], ['f', 1.3], ['y', 0.8, 'suave'], ['c1', 0.3, 'entra', KD.concat(M2)], ['c2', 0.3, 'sale', KD.concat(M2)], ['c12', 0.3, 'entra', KI.concat(M2)], ['y2', 0.3, 'sale', KI.concat(M2)], ['f2', 1.5, 'suave']], desde: 'y' }]
+                { sec: [['f', 1.8, 'suave'], ['f', 1.3], ['y', 0.8, 'suave'], ['c1', 0.35, 'entra', KD.concat(M2)], ['c2', 0.35, 'sale', KD.concat(M2)], ['c12', 0.35, 'entra', KI.concat(M2)], ['y2', 0.35, 'sale', KI.concat(M2)], ['f2', 1.5, 'suave']], desde: 'y' }]
       };
     })();
 

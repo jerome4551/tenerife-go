@@ -961,28 +961,32 @@
        dice cogerla «laterally»); inclina el tronco desde la cadera (58°, como los remos con barra, con garrafas y con bolsas), con el
        abdomen firme, la espalda recta y las rodillas un poco dobladas; tira de ella hacia el ombligo con los codos pegados a los
        costados (van hacia atrás: el brazo, a 3,5 cm del costado); y la baja con control hasta la altura de las espinillas.
-       La mochila va con las manos: abajo cuelga de canto, por delante de las rodillas (su centro, 4 cm por debajo de ellas, y su borde,
-       a media espinilla: con los brazos estirados no baja más sin tender más el tronco); arriba queda de plano sobre los muslos y
+       La mochila va con las manos: abajo cuelga de canto, por delante de las rodillas (su centro, 3 cm por debajo de ellas, y su borde,
+       a media espinilla: con los brazos casi estirados no baja más sin tender más el tronco); arriba queda de plano sobre los muslos y
        contra el vientre, a la altura del ombligo (su centro, 15,6 cm por encima de las caderas): más abajo no cabe entre el tronco y
-       los muslos (mide 28 × 14 cm de canto). Con el tronco más tendido bajaría más, pero arriba quedaría a la altura del pecho */
+       los muslos (mide 28 × 14 cm de canto). Con el tronco más tendido bajaría más, pero arriba quedaría a la altura del pecho.
+       (nota 169) LAS MANOS VAN CLAVADAS: suben y bajan por la recta que va de abajo a arriba, sin posturas de paso. En la nota 165 la
+       recta se hacía con una postura a seis décimas del camino («m»), y en ella se juntaban dos arcos del brazo: la mano hacía un
+       codo (su camino giraba 18° de un cuadro al siguiente, yendo a 45 cm/s; ahora, 0,9°: herramientas/camino_mano.js). Sueltas del
+       todo, las manos se arrimaban 4 cm a las piernas a media subida y la mochila se metía 2,2 cm en los muslos.
+       Clavada la mano, el codo sale de donde lo deje el brazo: abajo el brazo cuelga a 1 cm de estirarse del todo (el codo, doblado
+       23°) y con el codo ya hacia atrás, hacia donde se va a doblar. Estirado del todo (0,3 cm, como «colgando») el codo daba un
+       latigazo al llegar abajo (37 cm/s de un cuadro al siguiente; con 1 cm, 4); y con el codo de «colgando», que mira hacia fuera,
+       los codos se abrían a media bajada (6,4 cm de aire con el costado; ahora, lo más, 3,7, y eso al levantarla del suelo) */
     COREO['remo-inclinado-mochila'] = (function () {
       var pies = { suelo: [12, 0], abre: 7 }, GX = 19 + 2, PALMAS = { tipo: 'suelta', palma: [-1, 0, 0] }, OM = { a: 'manos', agarre: 'lados', conLasManos: true };
       var inc = inclinado(58, { p: pies, m: PALMAS }), arriba_ = sobre(inc, { hom: [-1.5, -2.4] });
       /* para cogerla del suelo: la cadera baja y va atrás y el tronco queda casi tendido (80°): la mochila, de canto en el suelo */
       var cogida = function (y) { return colgando({ pel: [0, y, -30], giro: [0, 80, 0], cab: [-40, 0, 0], p: sobre(pies, { polo: [0.25, 0.1, 1] }), m: PALMAS }, GX, 9); };
       var sue = cogida(busca(function (y) { return agarreDe(cogida(y))[1]; }, 15.9, 50, 80)), CODO_ATRAS = [0.06, 0.85, -0.53];
-      var a = colgando(sobre(inc, { hom: [0, 2.5] }), GX, 4), b = conAgarre(arriba_, anteTronco(arriba_, 17, 24.5, GX), CODO_ATRAS);
-      /* las manos suben en línea recta: a seis décimas del camino pasan por «m», que está en esa recta. Sin él, los brazos (que van por
-         arcos) llevaban las manos 4 cm más cerca de las piernas a media subida y la mochila se metía 2,2 cm en los muslos. Los tiempos
-         de cada trozo, en proporción a lo que recorre: así pasa por «m» sin cambiar de velocidad */
-      var K_M = 0.6, m = conAgarre(inc, mezcla(agarreDe(a), agarreDe(b), K_M), CODO_ATRAS), T_S = 1.3, T_B = 1.9;
-      var sube = [['m', T_S * K_M, 'entra'], ['b', T_S * (1 - K_M), 'sale']];
+      var a0_ = sobre(inc, { hom: [0, 2.5] }), ha_ = resolver(a0_).i.hom, a = estirado(a0_, [GX, ha_[1] - BRAZO, ha_[2] + 4], 'b', 1, CODO_ATRAS), b = conAgarre(arriba_, anteTronco(arriba_, 17, 24.5, GX), CODO_ATRAS);
+      var T_S = 1.3, T_B = 1.9;
       return {
-        vista: [-62, -124], rastro: 'manos', esfuerzo: [0], clavos: ['ti', 'td'], material: [['mochila', OM]],
-        posturas: { sue: sue, a: a, m: m, b: b },
+        vista: [-62, -124], rastro: 'manos', esfuerzo: [0], clavos: ['ti', 'td', 'mi', 'md'], material: [['mochila', OM]],
+        posturas: { sue: sue, a: a, b: b },
         inicio: 'a', encuadra: ['sue', 'a'],
-        rep: sube.concat([['b', 0.4], ['m', T_B * (1 - K_M), 'entra'], ['a', T_B * K_M, 'sale'], ['a', 0.45]]),
-        pasos: ['sue', { sec: [['a', 1.7, 'suave']], desde: 'sue' }, { sec: sube, desde: 'a' }, { rep: 1.7 }]
+        rep: [['b', T_S, 'empuje'], ['b', 0.4], ['a', T_B, 'freno'], ['a', 0.45]],
+        pasos: ['sue', { sec: [['a', 1.7, 'suave']], desde: 'sue' }, { sec: [['b', T_S, 'empuje']], desde: 'a' }, { rep: 1.7 }]
       };
     })();
 

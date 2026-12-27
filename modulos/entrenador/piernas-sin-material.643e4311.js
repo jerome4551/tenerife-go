@@ -12,7 +12,7 @@
     var ALTO_MUN = N.ALTO_MUN, ANCHO = N.ANCHO, C = N.C, COREO = N.COREO, D = N.D, Director = N.Director, EN_SUELO = N.EN_SUELO,
         MATERIAL = N.MATERIAL, PIE = N.PIE, PIES_PUNTA = N.PIES_PUNTA, RAD = N.RAD, SUELTA = N.SUELTA, V = N.V, aLosLados = N.aLosLados,
         aUnBrazo = N.aUnBrazo, abre = N.abre, activo = N.activo, aplicar = N.aplicar, apoyada = N.apoyada, arco = N.arco, bajaSube = N.bajaSube,
-        busca = N.busca, colgando = N.colgando, conAgarre = N.conAgarre, cruz = N.cruz, curva = N.curva, deTalon = N.deTalon, el = N.el,
+        busca = N.busca, colgando = N.colgando, conPuno = N.conPuno, cruz = N.cruz, curva = N.curva, deTalon = N.deTalon, el = N.el,
         enSusMuslos = N.enSusMuslos, entre = N.entre, estirado = N.estirado, flexion = N.flexion, idaYVuelta = N.idaYVuelta, inclinado = N.inclinado,
         largo = N.largo, lejos = N.lejos, manoHacia = N.manoHacia, mas = N.mas, menos = N.menos, mezcla = N.mezcla, plano = N.plano, pon = N.pon,
         por = N.por, punto = N.punto, quieto = N.quieto, refleja = N.refleja, reflejo = N.reflejo, resolver = N.resolver, sobre = N.sobre,
@@ -1131,7 +1131,7 @@
       var cambio = function (r, o) { return [['x' + r, 0.5, 'entra', T2], ['s', 0.42, 'sale', T2], ['x' + o, 0.45, 'entra', T2], ['e' + o, 0.5, 'sale', T2], ['e' + o, 0.5, null, T2]]; };
       var tS = 0.4 + 0.13 + 0.08 + 0.17 + 0.2 + 0.24 + 0.55 + 0.6;
       return {
-        vista: [[-66, 12], [-112, 12]], rastro: 'pel', esfuerzo: [0, 1, 2, 13, 14, 15], zoom: 0.92, clavos: T2,
+        vista: [[-66, 12], [-112, 12]], rastro: 'pel', esfuerzo: [0, 1, 2, 13, 14, 15], zoom: 0.92, clavos: T2, enBola: T2,
         material: [['escalon', { med: [86, H, 40], en: [0, 38] }]],
         posturas: P, inicio: 'e', encuadra: ['e', 'v', 's'],
         rep: salto('', ['td']).concat(cambio('', '2'), salto('2', ['ti']), cambio('2', '')),
@@ -1208,7 +1208,7 @@
       }
       /* y el pie que queda arriba baja al suelo, junto al otro */
       var y1 = { pel: [sg * 1.5, 80, fa - 12], lean: 3 }, y2 = { pel: [sg, 84.5, fa - 4], lean: 2 }, fin = { pel: [0, PIE - 0.5, fa] };
-      y1['p' + k] = { f: fa }; y1['p' + ot] = { a: [CO + 9, fs + 26], cae: 0.3 };
+      y1['p' + k] = { f: fa }; y1['p' + ot] = { a: [CO + 12, fs + 26], cae: 0.3 };      /* (nota 169: 12 y no 9; el pie pasaba a 1 cm del último peldaño y su suela rozaba el canto: 0,8) */
       y2['p' + k] = { f: fa }; y2['p' + ot] = { a: [15, fa - 9], cae: 0.15 };
       fin.pi = { f: fa }; fin.pd = { f: fa };
       pon('x', y1, 0.24, 'entra'); pon('y', y2, 0.26, 'lineal'); pon('fin', fin, 0.24, 'sale');
@@ -1237,12 +1237,17 @@
       var lados = { b: aLosLados(12), m: SUELTA };
       /* la mano «k» en la barandilla, «dz» por delante de la cadera (sin pasarse de donde acaba): el puño la abraza desde arriba */
       /* (la coge cerca del cuerpo, y con el codo detrás: el antebrazo tiene que cruzar la barandilla; si va a lo largo de ella, la mano
-         deja de saber cómo cogerla y gira de golpe: 10-esqueleto.js, la mano en una barra) */
-      var alRail = function (Q, k, dz) {
+         deja de saber cómo cogerla y gira de golpe: 10-esqueleto.js, la mano en una barra)
+         (nota 169) Y LA MUÑECA, FUERA DE LA BARANDILLA. La mano sigue al antebrazo, y el antebrazo iba casi a lo largo de la barandilla
+         (subiendo, con el codo muy abierto: a 4 cm de su línea): el puño la cogía «de punta» y la muñeca quedaba metida en el tubo
+         (a 2 cm de su eje en el codo de la barandilla y a 2,5 en toda la bajada: el antebrazo, 3,6 y 3,1 cm dentro). Ahora la mano
+         se ladea 30° hacia la barandilla (la muñeca, hacia el meñique: «lat»), que es como se coge un pasamanos que va al lado, y
+         al subir el codo va recogido junto al costado: la muñeca queda a más de 5 cm del eje del tubo (el antebrazo ya no lo toca:
+         0,1 y 0,3) y el puño sigue en él (conPuno: con la mano ladeada, el puño ya no está en la línea del antebrazo) */
+      var LADEA = 30, alRail = function (Q, k, dz) {
         var z = Math.max(Q.pel[2] + dz, Z0 - 4), d = (z - Z0) / HU, sl = PEN * entre((NT - 0.6 - d) / 0.8, 0, 1), m = {};
-        var R = conAgarre(sobre(Q, lados), [XR, yRail(z) + 0.4, z], k === 'd' ? [-0.6, -0.5, -0.7] : [-0.25, -0.2, 1], 'b' + k);
-        m['m' + k] = { tipo: 'puno', barra: [0, Math.sin(sl), Math.cos(sl)], palma: [0, -Math.cos(sl), Math.sin(sl)] }; m['m' + otro(k)] = SUELTA;
-        return sobre(R, m);
+        m['m' + k] = { tipo: 'puno', barra: [0, Math.sin(sl), Math.cos(sl)], palma: [0, -Math.cos(sl), Math.sin(sl)], lat: k === 'd' ? LADEA : -LADEA }; m['m' + otro(k)] = SUELTA;
+        return conPuno(sobre(sobre(Q, lados), m), [XR, yRail(z) + 0.4, z], k === 'd' ? [0, -0.6, -0.8] : [-0.25, -0.2, 1], 'b' + k);
       };
       var zA = tobSube(Z0, NT, 0), zT = tobSube(Z0, NT, NT), yT = NT * CO, pie0 = function (z, alto) { return { suelo: [9, z], abre: 4, alto: alto || 0 }; };
       var de = { pel: [0, PIE - 0.5, zA], p: pie0(zA) };
@@ -1261,7 +1266,7 @@
         [['dfin', 0.25, null, T2.concat(['mi'])], ['e0', 0.4, 'suave', T2]], giraAbajo, [['a', 0.5, 'suave', T2], ['a', 0.4, null, T2.concat(['md'])]]);
       var T = 0; rep.forEach(function (q) { T += q[1]; });
       return {
-        vista: [[-80, 9], [-136, 14]], sinCuenta: true, clavos: T2, zoom: 0.98,
+        vista: [[-80, 9], [-136, 14]], sinCuenta: true, clavos: T2, enBola: T2, zoom: 0.98,
         material: [escalera(Z0, NT, { ancho: ANCHO, baranda: -1, altoBaranda: AB, rellano: 62 })],
         posturas: P, inicio: 'a', encuadra: ['a', 'ufin', 'b0'],
         rep: rep,
@@ -1318,7 +1323,7 @@
       var s1 = [['a', 0.6, null, T2]].concat(sube, [['zfin', 0.5, null, T2]], giraArriba), s2 = [['b0', 0.4, null, T2]].concat(baja, [['dfin', 0.35, null, T2]], giraAbajo);
       var dur = function (s) { var t = 0; s.forEach(function (q) { t += q[1]; }); return Math.ceil(t * 10) / 10 + 0.3; };
       return {
-        vista: [[-80, 9], [-138, 14]], clavos: T2, zoom: 0.98,
+        vista: [[-80, 9], [-138, 14]], clavos: T2, enBola: T2, zoom: 0.98,
         material: [escalera(Z0, NT, { ancho: 130, rellano: 62 })],
         posturas: P, inicio: 'a', encuadra: ['a', 'zfin', 'zl3'],
         pasos: [{ sec: s1, desde: 'a', dura: dur(s1) }, { sec: s2, desde: 'b0', dura: dur(s2) }, 'nota']
@@ -1337,7 +1342,7 @@
       var sube = zancadasArriba(P, 'z', Z0, NT, 2), s2 = [[J.fin, 0.5, null, T2]].concat(sube);
       var dur = function (s) { var t = 0; s.forEach(function (q) { t += q[1]; }); return Math.ceil(t * 10) / 10 + 0.3; };
       return {
-        vista: [[-80, 9], [-138, 14]], clavos: T2, zoom: 0.98, sinDemora: true,
+        vista: [[-80, 9], [-138, 14]], clavos: T2, enBola: T2, zoom: 0.98, sinDemora: true,
         material: [escalera(Z0, NT, { ancho: 130, rellano: 62 })],
         posturas: P, inicio: J.ini, encuadra: [J.ini, 'zfin', 'zv2'],
         pasos: [{ sec: J.sec, desde: J.ini, dura: 6.3 }, { sec: s2, desde: J.fin, dura: dur(s2) }, 'nota']
@@ -1380,7 +1385,7 @@
       var salto = [['b', 0.7, 'suave', T2], ['b', 0.65, null, T2], ['m', 0.16, 'entra', T2], ['d', 0.1, 'lineal', T2], ['v', 0.24, 'sale', NADA], ['w', 0.2, 'lineal', NADA], ['c', 0.13, 'entra', NADA], ['l', 0.3, 'sale', T2], ['e', 0.8, 'suave', T2], ['e', 0.35, null, T2]];
       var vuelve = gira1.concat([['er', 0.2, null, T2], ['k1', 0.3, 'entra', T2], ['k2', 0.3, 'sale', T2], ['k3', 0.32, 'entra', T2], ['k4', 0.3, 'sale', T2], ['k5', 0.24, 'entra', T2], ['k6', 0.26, 'lineal', T2], ['es', 0.24, 'sale', T2], ['es', 0.15, null, T2]], gira2, [['a', 0.45, null, T2]]);
       return {
-        vista: [[-78, 10], [-36, 12]], rastro: 'pel', esfuerzo: [2, 3, 7], zoom: 0.96, clavos: T2,
+        vista: [[-78, 10], [-36, 12]], rastro: 'pel', esfuerzo: [2, 3, 7], zoom: 0.96, clavos: T2, enBola: T2,
         material: [['escalera', { en: [0, 0], sentido: -1, n: 3, huella: HU, contra: CO, ancho: 96, rellano: 44 }]],
         posturas: P, inicio: 'a', encuadra: ['a', 'e', 'v'],
         rep: salto.concat(vuelve),
@@ -1472,7 +1477,13 @@
     COREO['cangrejo-bajando-escaleras'] = (function () {
       var K4 = ['mi', 'md', 'ti', 'td'], ZP = 70, NT = 5, XM = 21, XF = 17, P = {}, PIE_AIRE = { punta: [0, -0.08, 0.997], arriba: [0, 0.997, 0.08] };
       var canto = function (j) { return ZP - HU * (j - 1); };                 /* el canto de delante del peldaño j */
-      var zMano = function (j) { return canto(j) - 18; }, zPie = function (j) { return j > 0 ? canto(j) - 20 : ZP + 8; };
+      /* (nota 169) LAS MANOS Y LOS PIES, CERCA DEL CANTO de su peldaño: la muñeca, a 11 cm de él (antes, a 18), y el tobillo, a 13 (antes,
+         a 20: el talón, a 2 cm de la contrahuella; ahora la bola del pie pisa el canto y la punta asoma 5 cm, que es como se baja una
+         escalera). Con el pie pegado a la contrahuella, la espinilla, que sube hacia atrás hasta la rodilla, cruzaba el canto del
+         peldaño de arriba (lo tenía 8 cm detrás del tobillo y 9 por encima): 1,6 cm dentro sentado, 1,3 en el cangrejo, y 6,0 la
+         pierna estirada que acaba de bajar (xb, yb), con el muslo 2,0; y, sentado, la espalda se metía 1,4 en el canto del rellano.
+         El cuerpo entero va esos 7 cm más adelante (z0 sale de zMano): brazos y piernas dan de sí lo mismo que antes */
+      var zMano = function (j) { return canto(j) - 11; }, zPie = function (j) { return j > 0 ? canto(j) - 13 : ZP + 15; };
       /* la cadera, en [y, z]; cada mano y cada pie, en su peldaño (m: { i, d }, p: { i, d }) o por el aire (aire: { mi: [z, y], td: [z, y]… }) */
       var con = function (y, z, m, p, aire, extra) {
         var Q = sobre({ pel: [0, y, z], giro: [0, -24, 0], cab: [18, 0, 0], hom: [-1.5, 0] }, extra || {});
@@ -1493,17 +1504,29 @@
       /* sentado en el peldaño H0 − 1: primero, con las manos en los muslos; después van atrás, al rellano (m: de camino, por el aire) */
       var sentado = { giro: [0, -13, 0], cab: [6, 0, 0], hom: [0, 0] }, YS = CO * (H0 - 1) + 11.5, ZS = z0(H0) - 4;
       P.s0 = enSusMuslos({ pel: [0, YS, ZS], giro: [0, -4, 0], col: [8, 0, 0], cab: [2, 0, 0], pi: { suelo: [XF, zPie(H0 - 3)], abre: 4, alto: CO * (H0 - 3), polo: [0.1, 1, 0.3] }, pd: { suelo: [-XF, zPie(H0 - 3)], abre: 4, alto: CO * (H0 - 3), polo: [-0.1, 1, 0.3] } });
-      P.sm = con(YS, ZS, dos(H0), dos(H0 - 3), { mi: [zMano(H0) + 6, CO * H0 + ALTO_MUN + 9], md: [zMano(H0) + 6, CO * H0 + ALTO_MUN + 9] }, { giro: [0, -9, 0], col: [4, 0, 0], cab: [4, 0, 0], hom: [0, 0] });
+      /* (nota 169) «sm» ya no es una postura de paso cerca del rellano: es LEVANTAR LAS MANOS de los muslos (a la altura del pecho y a
+         los lados, sin mover el tronco); desde ahí van atrás y bajan al rellano de un solo gesto, por encima de su canto (más bajas,
+         la muñeca lo rozaba al pasar: 2,0 cm). Antes iban derechas del muslo a un punto junto al rellano: la mano echaba a andar
+         hacia atrás a ras del muslo y la cadera, el Director la apartaba, y la muñeca daba un tirón al arrancar (78 cm/s en un cuadro) */
+      P.sm = con(YS, ZS, dos(H0), dos(H0 - 3), { mi: [ZS + 16, YS + 28], md: [ZS + 16, YS + 28] }, { giro: [0, -4, 0], col: [8, 0, 0], cab: [2, 0, 0], hom: [0, 0] });
       P.sen = con(YS, ZS, dos(H0), dos(H0 - 3), null, sentado);
       /* un peldaño: de las manos en H (los pies, en H − 3) a las manos en H − 1; n: cómo se llaman sus posturas */
       var sec = [], PAUSA = 0.28;
       var peldano = function (H, n) {
-        var F = H - 3, y = y0(H), z = z0(H), arriba_ = CO * H + ALTO_MUN + 6, pieAlto = CO * F + D.tobillo + 5.5;
-        P[n + 'a'] = con(y - 7, z + 9, dos(H), dos(F), { md: [zMano(H) + 20, arriba_], ti: [zPie(F) + 30, pieAlto] });
-        P[n + 'b'] = con(y - 16, z + 20, { i: H, d: H - 1 }, { i: F - 1, d: F });
-        P[n + 'c'] = con(y - 16.5, z + 24, { i: H, d: H - 1 }, { i: F - 1, d: F }, { mi: [zMano(H) + 20, arriba_], td: [zPie(F) + 30, pieAlto] });
+        /* (nota 169) la mano y el pie que van por el aire suben algo más antes de pasar el canto (la muñeca, 10 cm; el tobillo, 9; eran 6 y
+           5,5): al despegar, las puntas de los dedos rozaban el peldaño (1,0 cm; 1,6 con la mano más cerca del canto) y la suela, su canto (0,6) */
+        var F = H - 3, y = y0(H), z = z0(H), arriba_ = CO * H + ALTO_MUN + 10, pieAlto = CO * F + D.tobillo + 9;
+        /* (nota 169) la cadera, algo más adelante y más baja en «a» (−9, +12; era −7, +9: la pierna que se adelanta ya no va recta del
+           todo) y en «b» (−17, +23; era −16, +20): la pierna que acaba de bajar queda con la rodilla un poco doblada hacia arriba
+           (75 de sus 78 cm) y pasa por encima del canto en vez de ir tendida a través de él; y «c», a su altura (−17, +25,5) */
+        P[n + 'a'] = con(y - 9, z + 12, dos(H), dos(F), { md: [zMano(H) + 20, arriba_], ti: [zPie(F) + 30, pieAlto] });
+        P[n + 'b'] = con(y - 17, z + 23, { i: H, d: H - 1 }, { i: F - 1, d: F });
+        P[n + 'c'] = con(y - 17, z + 25.5, { i: H, d: H - 1 }, { i: F - 1, d: F }, { mi: [zMano(H) + 20, arriba_], td: [zPie(F) + 30, pieAlto] });
         P[n + 'd'] = con(y - 17, z + 28, dos(H - 1), dos(F - 1));
-        sec.push([n + 'a', 0.55, 'entra', ['mi', 'td']], [n + 'b', 0.6, 'sale', ['mi', 'td']], [n + 'b', PAUSA], [n + 'c', 0.55, 'entra', ['md', 'ti']], [n + 'd', 0.6, 'sale', ['md', 'ti']], [n + 'd', PAUSA]);
+        /* (nota 169) dos gestos, cada uno en su tiempo («suave» y «suave»): levanta la mano y el pie, y los posa. Eran «entra» y «sale»
+           seguidos, y arriba, donde el camino tuerce de subir a bajar, la mano y el pie torcían a toda velocidad (la muñeca cambiaba
+           146 cm/s en un cuadro) */
+        sec.push([n + 'a', 0.55, 'suave', ['mi', 'td']], [n + 'b', 0.6, 'suave', ['mi', 'td']], [n + 'b', PAUSA], [n + 'c', 0.55, 'suave', ['md', 'ti']], [n + 'd', 0.6, 'suave', ['md', 'ti']], [n + 'd', PAUSA]);
       };
       P.up = con(y0(H0), z0(H0), dos(H0), dos(H0 - 3));
       peldano(H0, 'x'); peldano(H0 - 1, 'y');
@@ -1511,7 +1534,9 @@
         vista: [[-62, 14], [-22, 22]], rastro: 'pel', clavos: K4, clavosEn: { s0: ['ti', 'td'] }, zoom: 0.8,
         material: [escalera(ZP, NT, { sentido: -1, rellano: 64, ancho: 104 })],
         posturas: P, inicio: 's0', encuadra: ['s0', 'up', 'yd'],
-        pasos: [{ sec: [['s0', 1.2, null, T2], ['sm', 0.9, 'entra', T2], ['sen', 0.7, 'sale', T2]], desde: 's0' },
+        /* (nota 169) las manos van atrás en dos gestos («suave» y «suave»: las levanta de los muslos y, después, las lleva al rellano);
+           con «entra» y «sale» seguidos torcían de golpe en la postura de paso (el codo cambiaba 102 cm/s en un cuadro) */
+        pasos: [{ sec: [['s0', 1.2, null, T2], ['sm', 0.55, 'suave', T2], ['sen', 1.05, 'suave', T2]], desde: 's0' },
                 { sec: [['up', 1.9, 'suave']], desde: 'sen' },
                 { sec: [['up', 0.6]].concat(sec), desde: 'up' },
                 'nota']

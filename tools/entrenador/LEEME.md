@@ -179,7 +179,10 @@ que caber), `isometrico: 'c'`, `reposo: ['a0']` (el material espera en su sitio)
 (posturas en las que ya se ha soltado), `clavosEn: { s: ['ti', 'td'] }` (lo que va clavado mientras se mantiene esa
 postura, si no es lo de `clavos`: una mano solo se clava donde agarra o apoya; la que cuelga suelta mientras espera, no:
 clavada en el aire, el cuerpo, que respira y se balancea, se le echa encima), `tensos: ['ti', 'td']` (de lo clavado, lo que
-llega a su sitio tan estirado como en las posturas: abajo, «Lo tenso»), `picado` (16 para los ejercicios de suelo), `zoom`, `corre: [dx, dy]` (el
+llega a su sitio tan estirado como en las posturas: abajo, «Lo tenso»), `enBola: ['ti', 'td']` (de los pies clavados, los que
+giran sobre su bola: de puntillas o con el talón bajo, el tobillo va por el arco y no por la recta) y
+`sobreCanto: { c: [z, y], s, r }` (el cuerpo gira sobre el canto de un banco en el que apoya la espalda; los dos, en «Lo que salió
+en la nota 169»), `picado` (16 para los ejercicios de suelo), `zoom`, `corre: [dx, dy]` (el
 encuadre, corrido eso en las dos vistas, en px de los 400 del dibujo: en un pino, la cabeza y las manos caen justo
 bajo los rótulos de los músculos, y con `corre: [50, 0]` quedan a su derecha), `sobreManos: true` (anda sobre las
 manos: el tronco no va un instante detrás de la cadera, que es lo que hace «la vida» en los demás; con los brazos
@@ -1673,6 +1676,146 @@ cuadro a cuadro, `herramientas/videos_iguales.js`).
 
   El banco del gimnasio (111 vídeos) está medido y sin leer: ahí casi todo es contacto debido. Su salida va también en `auditoria/`.
 
+### Lo que salió en la nota 169 (27 de diciembre de 2026)
+
+Ningún vídeo nuevo (siguen siendo 859 de 958). Son **35 vídeos de antes** (`herramientas/escritas_distinto.js` da la lista; los demás
+salen iguales cuadro a cuadro, `herramientas/videos_iguales.js`): los dos de la nota 165 que no habían quedado perfectos y los que la
+medida contra los muebles encontraba metidos en uno. Jerome, al leer la 165: «Arréglalo que yo quiero perfecto».
+
+- **El remo inclinado con mochila** (`72`): las manos van **clavadas** (`clavos: ['ti', 'td', 'mi', 'md']`), que entre dos posturas es
+  ir por la recta, y sin postura de paso. Con la mochila cogida por sus extremos, el codo se dobla a su aire y la mano hacía un codo
+  al subir (su camino torcía 18° de un cuadro al siguiente; ahora, 0,9°). Abajo los brazos cuelgan con 1 cm de holgura y el codo
+  mirando atrás (`estirado(…, 'b', 1, CODO_ATRAS)`).
+- **La sentadilla con curl alterno** (`78`): vuelve a un tramo por bajada y por subida (los tiempos de la nota 156). Los codos siguen
+  pegados: de pie, `pel: altoCon(7)` y el brazo que cuelga a 9° (`brazoCurl(de, 16, 4, 9)`: a 8° la mano rozaba el pantalón y el
+  Director la apartaba de golpe); abajo, el que cuelga se abre a 26°, que es lo que pide la rodilla. Sale mejor que lo publicado en
+  todas las medidas (la muñeca, t de 3,2 a 2,7 cm/s; ta, de 25,6 a 5,1). **Un fallo de la nota 165 que se arregla aquí**: con la
+  repetición partida en doce tramos, `esfuerzo: [2, 6]` (que cuenta tramos) caía en la pausa de abajo y en media bajada.
+- **La medida contra los muebles estaba mal en dos cosas** (`herramientas/cuerpo_mueble.js`), y lo que decía la nota 165 con ella
+  no vale tal cual:
+  - **El pie** se contaba como una fila recta del talón a la punta. De puntillas, esa punta «recta» se metía en el suelo aunque la
+    zapatilla dibujada se dobla por la bola: los «6,9 cm» de las elevaciones de talones eran eso. Ahora el pie se mide como se
+    dibuja (dos filas pegadas a la suela, doblado por la bola, más la puntera): apoyado da 0,0 y sale lo que la suela se hunde de
+    verdad (en esas elevaciones, de 0,5 a 1,0 cm; en el estiramiento del gemelo, 1,1).
+  - **Los dedos del puño** se contaban estirados (8 cm más allá del agarre). A quien deja colgar los puños junto a la cadera,
+    sentado en un banco ancho, le daba «la mano, 3,5 cm dentro del asiento»; y al que apoya el puño en el respaldo de la silla,
+    «3,2». Ahora los dedos cuentan lo que estén estirados. `remo-botella-rodilla-en-silla` no tenía nada (0,6: la mano apoyada).
+  - Y mide una cosa más: **la bolsa pequeña que cuelga del puño** (la lata dentro de la bolsa), contra los muebles.
+- **El motor: dos cosas nuevas, que solo cambian los vídeos que las piden** (`60-director.js`; la auditoría comprueba que estén
+  bien escritas):
+  - **`enBola: ['ti', 'td']`: el pie clavado gira sobre su bola.** Un pie clavado iba de una postura a otra con el tobillo por la
+    recta; cuando lo que cambia es el talón (de puntillas, o con el talón por debajo del escalón), el tobillo gira alrededor de la
+    bola, y por la recta la bola se hunde a medio camino (hasta 1,1 cm con 24° de talón). Con `enBola`, si la bola del pie no se
+    mueve de una postura a la otra (medio centímetro), el tobillo va por el arco; y la cadera lo acompaña lo que la pierna vaya de
+    recta (con la rodilla doblada más de 40°, nada: la pierna lo absorbe). También en el fundido de un paso al siguiente.
+  - **`sobreCanto: { c: [z, y], s, r }`: el cuerpo gira sobre un canto.** Para quien apoya la espalda en el canto de un banco
+    (el hip thrust): `c`, el canto; `s`, a cuánto de la cadera, tronco arriba, apoya; `r`, lo que hay del eje del tronco a la
+    espalda. Si las dos posturas del tramo tienen ese punto de la espalda en el canto, en medio también: la cadera va por donde
+    haga falta (`Director.enCanto`). Por la recta, la espalda se metía 8 o 9 cm en el banco a media subida.
+- **Las elevaciones de talones** (cuatro en el escalón, `70` y `77`; tres sentado con un taco bajo los pies, `77`) y **el
+  estiramiento del gemelo en el escalón** (`7g`): `enBola`, y el canto del escalón (o del taco) a 1 cm de la bola del pie (estaba a
+  3 o 4: con el talón bajo, la suela se metía en el canto). La suela queda a 0,1 cm o menos. En el estiramiento, los tramos del
+  cambio de pie duran 0,35 s (0,3): con el pie 3 cm más atrás iban más deprisa.
+- **Los seis hip thrust** (`70`, `79`: en el banco del gimnasio, con barra, con mancuernas y a una pierna; en el del parque, con
+  garrafa y con mochila): `sobreCanto`, con la espalda apoyada a 36 cm de la cadera (`S_HT`) y a 10,1 de su eje (`R_HT`).
+  **`R_HT` está medido en el dibujo**: con 10,1 el tronco toca el canto (0,0 cm en los seis); con 11,5, que es el semifondo de esa
+  sección (`SECC`) sin contar que su centro va adelantado, la espalda se quedaba a 1,4 cm, sin tocarlo. `enBanco(y)` da la postura
+  con la cadera a esa altura y la espalda en el canto. Arriba sube a 50,1 (`ARRIBA_HT`; antes, 49): es donde las rodillas, la
+  cadera y los hombros quedan en línea con la espalda así apoyada. Los pies van 5 cm más cerca del banco (z = 55), para seguir bajo
+  las rodillas. Antes de empujar hay una pausa corta donde el tramo anterior no acababa parado (con barra, 0,2 s; a una pierna,
+  0,25, y otra de 0,15 al acabar la bajada, antes de posar el pie). A una pierna, el pie libre sube más (iba a meterse en el
+  suelo). En el del banco sin peso, las manos esperan sueltas junto a la cadera (al suelo ya no llegan) y con el codo hacia fuera:
+  con el codo atrás, al llevarlas a la cintura daba un rodeo de 11 cm por detrás. Con barra, los codos van hacia fuera y apenas
+  hacia delante (pasan a 3,5 cm del canto), y **la barra rueda en dos gestos**, hasta las rodillas y hasta la cadera (t, de 77,4 a
+  14,3 cm/s; ta, de 73,2 a 22,3). Con garrafa, esta descansa 0,7 cm más fuera (a media bajada entraba 0,5 en el vientre: se vio al
+  volver a medir todas las botellas).
+- **Cuatro sentados más hundidos que los demás**: `elevacion-frontal-sentado-botellas` y `sentarse-levantarse-pie-adelantado` (la
+  silla, a 42; la cadera, a 52) y los dos que se apoyan en el respaldo del banco del parque (`press-hombros-sentado-…-botellas` y
+  `curl-sentado-botellas-banco-parque`: el asiento, a 41; la cadera, a 52). El muslo entraba de 4,1 a 5,0 cm en el asiento;
+  ahora, de 1,7 a 2,6, como los demás sentados (de 1,9 a 2,8). En `sentarse-levantarse-pie-adelantado`, además, **dos pausas de
+  0,1 s despegado del asiento**: al empezar a levantarse el cuerpo pasaba de 0 a 57 cm/s en un cuadro («empuje» detrás de «suave»
+  arranca lanzado: ver abajo, «Los empalmes lanzados»), y al sentarse «freno» llegaba lanzado. Sus tirones bajan de 56,6 a 9,9
+  cm/s (t) y de 57,1 a 7,4 (ta).
+- **Los cuatro de la mesa** (`juntoAMesa`, `77`): el codo, colgando, queda a la altura del tablero y a 2 cm de su canto, y abriendo
+  el brazo sin más pasa por el canto mismo (está a 28 cm del hombro y el brazo mide 27). Ahora **levanta el brazo por delante** (el
+  codo adelantado y pegado al costado, 11 cm por encima del tablero) **y después lo abre y lo apoya**: dos gestos, «suave» y
+  «suave». El brazo queda a 0,6 cm del tablero (entraba 2,3, y el antebrazo, 2,7). **La media vuelta en el taburete arranca y
+  frena**: un cuarto de vuelta «entra» y otro «sale» (antes, tres tramos de 60° a paso fijo: echaba a girar de golpe), y la cámara
+  cambia de lado solo mientras gira (`dosLados` de `tl` a `tl2`). El último paso dura 0,3 s más. Los tirones de las secuencias
+  bajan de 132,7 a 15,1 cm/s (t) y de 122,7 a 12,3 (ta).
+- **La barandilla** (`subir-bajar-escaleras`, `7h`): la mano sigue al antebrazo, y el antebrazo iba casi a lo largo de la
+  barandilla: el puño la cogía «de punta» y la muñeca quedaba dentro del tubo (el antebrazo, 3,6 cm al subir, en el codo de la
+  barandilla, y 3,1 en toda la bajada). Ahora la mano se ladea 30° hacia ella (`lat`; con `conPuno`, que deja el puño en su sitio
+  aunque no esté en la línea del antebrazo) y, al subir, el codo va recogido: 0,1 y 0,3. La mano da 4,3: es el agarre.
+- **El banco del parque** (`50-material.js`): `sinBrazos: true` lo pinta con respaldo y sin los dos brazos de hierro. Lo llevan las
+  **elevaciones laterales sentado** (`74`): los brazos van a 59 cm del centro y a 20 del asiento, y el brazo que sube en cruz pasa
+  por ahí con la mano (la mano entraba 2,7 cm en el hierro, y la botella, 4,7). En los **pájaros sentado**, las manos esperan 4 cm
+  más adelante (el culo de la botella entraba 2,3 en el listón de delante).
+- **El cangrejo bajando escaleras** (`7h`): las manos y los pies, cerca del canto de su peldaño (la muñeca, a 11 cm; el tobillo, a
+  13: la bola pisa el canto y la punta asoma, como se baja una escalera), y el cuerpo entero, esos 7 cm más adelante. Con el pie
+  pegado a la contrahuella, la espinilla cruzaba el canto del peldaño de arriba (1,6 cm sentado; 6,0 la pierna que acaba de
+  bajar, que además iba recta del todo). La cadera baja y avanza algo más al bajar cada pie, para que la rodilla quede doblada
+  hacia arriba. La mano y el pie que van por el aire suben algo más (10 y 9 cm) y lo hacen en dos gestos (levanta, posa). Y al
+  sentarse, las manos se levantan de los muslos antes de ir atrás. Queda solo la muñeca apoyada (0,8). Tirones: de 145,6 a 10,9.
+- **Los pies en el canto de un peldaño**: `enBola` en siete (`subir-bajar-escaleras`, `sprint-escaleras`,
+  `subir-escaleras-de-dos-en-dos`, `impulso-una-pierna-escalon`, `impulso-alterno-escalon`, `salto-desde-primer-escalon`,
+  `bajada-escalon`): al empujar o al ceder sobre la bola, la suela entraba de 0,4 a 0,8 cm en el canto durante unos cuadros; queda
+  en 0,2 o menos. En la bajada andando (`bajarAndando`), el pie que deja el último peldaño pasa 3 cm más alto. El **impulso
+  alterno** no decía `clavos` (solo sus tramos): mientras esperaba, los pies se mecían con el cuerpo medio centímetro, y `enBola`
+  no podía sujetar el fundido de entrada a la repetición; ahora los lleva (`clavos: T2`). Y el **estiramiento de aductores en el
+  escalón** (`7g`): el pie sube y baja en dos gestos y 3 cm más alto (t, de 324,5 a 36,3).
+
+- **La tabla `FINO` no cambia.** `tirones.js --elegir` con los 35 deja con el mismo ajuste a los cuatro que tenían uno
+  (`elevacion-talones-sentado-mancuernas`, `a`; `hip-thrust-banco`, `hip-thrust-mancuernas` y `salto-desde-primer-escalon`, `p`) y
+  sin ninguno a los demás. Ninguno queda peor que lo apuntado en ninguna medida.
+
+Lo que enseña, para las siguientes:
+
+- **Una esquina en una postura de paso se quita con dos gestos.** «entra» y «sale» seguidos por una postura de paso donde el
+  camino tuerce (subir y bajar, ir atrás y apoyar) dan el mayor tirón del vídeo; «suave» y «suave» (levanta y, después, posa) lo
+  dejan en nada, y se ve como lo haría una persona. Aquí: la mesa (132,7 → 15,1), el cangrejo (145,6 → 10,9) y los aductores
+  (324,5 → 36,3). «suave» frena más seco que «sale»: si una pierna clavada llega a recta al acabar, darle una décima más.
+- **Una medida tiene que medir lo que se dibuja.** La fila recta del pie y los dedos estirados del puño dieron cifras que no
+  eran: antes de arreglar un vídeo por una medida, mirar de qué es la cifra (`--traza`, y la lámina).
+- **Lo que comparte ayudante, se vuelve a medir entero.** Al mover los hip thrust, la garrafa de uno entró medio centímetro en el
+  vientre: lo vio la pasada de todas las botellas, no la del vídeo.
+
+Visto y sin tocar aquí (es lo siguiente; sus salidas, en `auditoria/medidas/`):
+
+- **El banco del gimnasio** (`cuerpo_mueble.js --muebles banco`, 111 vídeos de los primeros bloques). Los cuatro hip thrust van
+  arreglados aquí. Lo demás hay que leerlo uno a uno, porque lo debido (el muslo del sentado, el tronco del tumbado, el antebrazo
+  apoyado) da de 0,4 a 2,9: los tumbados boca abajo o apoyados de pecho, con los muslos a los lados del banco (`pajaros-tumbado-banco`,
+  `pajaro-tumbado-un-brazo`, `remo-pecho-apoyado-mancuernas`, `curl-arana-mancuernas`, `patada-triceps-banco-inclinado`); las tres
+  búlgaras (la espinilla de atrás, 6,3); la rodilla apoyada del remo a una mano (6,2); los dos curl concentrados y el curl en el
+  banco inclinado de pie (el antebrazo, de 3,6 a 7,2 al colocarse); `media-sentadilla-apoyo` (la mano, 5,6 de paso; un pie, 2,2 en
+  la pata del banco); `elevacion-piernas-banco` (la mano que agarra el canto, 4,8); `crunch-declinado` (la espinilla, 8,5) y seis
+  sentados algo más hundidos (de 3,3 a 4,0). **Dos de esos seis están entre los 35 de esta nota** (`elevacion-talones-sentado-barra`
+  y `elevacion-talon-sentado-una-pierna`: aquí se les arregló el taco bajo los pies; en el banco siguen como estaban, 3,9 y 4,0).
+  En el dibujo no se nota; la medida lo da.
+- **El paso al andar por los peldaños** (`subirAndando`, `bajarAndando`, `zancadasArriba`): el pie tuerce a toda velocidad en cada
+  postura de paso (en `subir-bajar-escaleras`, el tobillo cambia 325 cm/s en un cuadro). Ya era así; es de la cola del motor.
+- **Los empalmes lanzados** (`herramientas/arranques_sin_parada.js`): `paradasDe` solo redondea la curva de un «empuje», un
+  «lineal» o un «freno» detrás (o delante) de una pausa, al principio o al final de la lista, o en una media vuelta. Detrás de un
+  tramo que acaba parado sin ser una pausa («suave», «muySuave», «sale», «empuje»), arrancan lanzados: de cero a su velocidad en un
+  cuadro («empuje», a 2,4 veces la media del tramo). Y un «lineal» o un «freno» llegan lanzados a un «suave», un «muySuave» o un
+  «entra». Hay **212 empalmes así en 85 coreografías** (166 arrancan lanzados; 46 llegan). Aquí se ha quitado en
+  `sentarse-levantarse-pie-adelantado` y en dos hip thrust, con una pausa corta; lo que toca es que `paradasDe` lo cuente como
+  parada, y eso cambia 85 vídeos: va con su `--elegir` y su auditoría, en una nota del motor.
+- **Un tramo curvo** (pasar cerca de una postura sin parar en ella) quitaría la pausa de los dos gestos: pide tocar `clavar` (lo
+  tenso se mide sobre la mezcla recta). No se ha hecho.
+- **Los tirones, en el catálogo entero** (`tirones-apuntados.json`, «ahora»): 264 de los 859 vídeos tienen alguno de más de 100
+  cm/s en las puntas o en codos y rodillas (366, de más de 50). Los mayores, tras `estiramiento-flexor-cadera-rodillas` (1.660;
+  lo lleva la nota 170), son saltos, carreras y escaleras: una rodilla que sale de recta de golpe al caer
+  (`impulso-una-pierna-escalon`, 1.499 cm/s; `subir-escaleras-de-dos-en-dos`, 892) y pisadas. Otros son esquinas en posturas de
+  paso (el pie que cambia de sitio con «entra» y «sale») y empalmes lanzados. De los 35 de esta nota siguen por encima de 50 los
+  siete de escaleras y saltos (`impulso-una-pierna-escalon`, `impulso-alterno-escalon`, `sprint-escaleras`,
+  `subir-escaleras-de-dos-en-dos`, `subir-bajar-escaleras`, `salto-desde-primer-escalon`, `bajada-escalon`) y el cambio de pie o
+  la colocación de cinco (`estiramiento-gemelo-escalon`, las dos elevaciones de talón a una pierna en el escalón,
+  `elevacion-talones-sentado-barra` y `elevacion-talon-sentado-una-pierna`). Ninguno ha empeorado; no se han tocado aquí. En el
+  impulso a una pierna se probó a caer con la rodilla algo doblada y con los tiempos de una caída libre: la rodilla y el cuerpo
+  mejoran (tt, de 1.348 a 72; tc, de 165 a 89) y los pies empeoran (t, de 705 a 1.183). Un salto hay que rehacerlo entero (la
+  postura de caída, los tiempos y el camino de pies y manos a la vez): es trabajo de la cola del motor.
+
 ## El material (`50-material.js`)
 
 `barra` (con discos; `z: true`, la barra Z; `una: 'i'`, la lleva una mano por el centro; `almohadilla: true`, con un rulo de goma
@@ -1840,7 +1983,9 @@ El material del bloque 18:
   de x), fondo (46) }`. El tablero lleva su fondo en lo más lejano de él (lo que descansa encima se pinta después) y **las patas
   y el faldón van siempre antes que él** (la cámara mira desde arriba: si no, el faldón se veía a través del tablero).
 - `banco_parque` (bloque 22): listones de madera sobre dos pies de hierro. `{ en: [x, z] (el centro del asiento), rumbo, largo
-  (150), alto (44), fondo (40), respaldo: true }`. Quien se sienta mira a +Z. El asiento va detrás de quien se sienta; **el
+  (150), alto (44), fondo (40), respaldo: true, sinBrazos: true }`. Con respaldo lleva dos brazos de hierro (a 59 cm del centro y a
+  20 del asiento); `sinBrazos` los quita (nota 169: quien, sentado en medio, sube los brazos en cruz pasa la mano por ahí).
+  Quien se sienta mira a +Z. El asiento va detrás de quien se sienta; **el
   respaldo y los pies, con su fondo de verdad**: visto desde detrás, el respaldo tapa. `sentadoEnParque(apoyado, inc)` y
   `bancoParque(apoyado)` (`70-coreografias.js`) sientan a Jérôme en él, con la espalda en el respaldo o sin tocarlo. Sin
   respaldo es el banco ante el que se arrodilla (los antebrazos lo cruzan).

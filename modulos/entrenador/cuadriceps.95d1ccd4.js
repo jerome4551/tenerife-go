@@ -14,10 +14,10 @@
         PRONO = N.PRONO, PUNO = N.PUNO, RAD = N.RAD, SUELTA = N.SUELTA, SUPINO_SUELO = N.SUPINO_SUELO, aLosLados = N.aLosLados, abre = N.abre,
         aplicar = N.aplicar, apoyada = N.apoyada, arco = N.arco, bajaSube = N.bajaSube, bajoZapa = N.bajoZapa, baseEjes = N.baseEjes,
         brazoCurl = N.brazoCurl, busca = N.busca, colgando = N.colgando, conAgarre = N.conAgarre, cruzadosEnPecho = N.cruzadosEnPecho,
-        cuelga = N.cuelga, deTalon = N.deTalon, dosLados = N.dosLados, el = N.el, enPunta = N.enPunta, enSuMuslo = N.enSuMuslo,
+        cuelga = N.cuelga, curva = N.curva, deTalon = N.deTalon, dosLados = N.dosLados, el = N.el, enPunta = N.enPunta, enSuMuslo = N.enSuMuslo,
         enSusMuslos = N.enSusMuslos, entre = N.entre, estirado = N.estirado, idaYVuelta = N.idaYVuelta, inclinado = N.inclinado, largo = N.largo,
-        lejos = N.lejos, manoHacia = N.manoHacia, mas = N.mas, menos = N.menos, mezcla = N.mezcla, n1 = N.n1, n2 = N.n2, plano = N.plano,
-        por = N.por, porArco = N.porArco, punto = N.punto, puntoEnMuslo = N.puntoEnMuslo, refleja = N.refleja, reflejo = N.reflejo,
+        lejos = N.lejos, manoHacia = N.manoHacia, mas = N.mas, menos = N.menos, mezcla = N.mezcla, n1 = N.n1, n2 = N.n2, paradasDe = N.paradasDe,
+        plano = N.plano, por = N.por, porArco = N.porArco, punto = N.punto, puntoEnMuslo = N.puntoEnMuslo, refleja = N.refleja, reflejo = N.reflejo,
         resolver = N.resolver, sinParte = N.sinParte, sobre = N.sobre, unidad = N.unidad;
   /* ───────────────────────── las coreografías: CUÁDRICEPS (bloque 9) ─────────────────────────
      Las mismas reglas que en 70-coreografias.js: cada una sale de los pasos verificados de su ficha y no añade técnica
@@ -332,14 +332,21 @@
     COREO['sentarse-levantarse-pie-adelantado'] = (function () {
       var ZH = -11, ZS = ZH + 10.6, atras = { suelo: [-10, ZS + 33], abre: 4, polo: [-0.1, 0.6, 1] }, delante = { suelo: [10, ZS + 47], abre: 4, polo: [0.1, 0.6, 1] };
       var base = { pi: delante, pd: atras };
-      var s = cruzadosEnPecho(sobre(base, { pel: [0, 55, ZS], giro: [0, -1, 0], cab: [1, 0, 0] }));
-      var l = cruzadosEnPecho(sobre(base, { pel: [0, 58.5, ZS + 9], giro: [0, 38, 0], col: [3, 0, 0], cab: [-31, 0, 0] }));
+      /* (nota 169) el asiento, a 42 cm y no a 45, y sentado la cadera 3 cm más baja (52): sentado hasta el fondo, el asiento llega hasta
+         10 cm de las rodillas, y a 45 el muslo, que baja hacia ellas (más el de la pierna adelantada), se metía 4,9 cm en su canto.
+         Al despegarse (l), 2 cm más baja que antes (56,5).
+         Las dos pausas de 0,1 s en l (despegado del asiento): «suave» llega a l parado, y «empuje», detrás de un tramo que no es una
+         pausa, arranca lanzado (el Director solo le redondea la curva detrás de una pausa: paradasDe): al empezar a levantarse el
+         cuerpo pasaba de 0 a 57 cm/s en un cuadro. Con la pausa arranca de parado (t, de 56,6 a 9,9 cm/s). Y al sentarse, «freno»
+         llegaba lanzado a l (11,5): lo mismo */
+      var s = cruzadosEnPecho(sobre(base, { pel: [0, 52, ZS], giro: [0, -1, 0], cab: [1, 0, 0] }));
+      var l = cruzadosEnPecho(sobre(base, { pel: [0, 56.5, ZS + 9], giro: [0, 38, 0], col: [3, 0, 0], cab: [-31, 0, 0] }));
       var a = cruzadosEnPecho(sobre(base, { pel: [0, altoCon(8.5), ZS + 39] }));
       return {
         vista: [66, 24], rastro: 'pel', clavos: T2,
-        material: [['silla', { en: [0, ZH + 20], sesgo: -20 }], ['pared', { z: ZH - 3 - 1.9 - 0.1, normal: [0, 0, 1], ancho: 150 }]],
+        material: [['silla', { en: [0, ZH + 20], alto: 42, sesgo: -20 }], ['pared', { z: ZH - 3 - 1.9 - 0.1, normal: [0, 0, 1], ancho: 150 }]],
         posturas: { s: s, l: l, a: a }, inicio: 's', encuadra: ['a'],
-        pasos: ['s', { sec: [['l', 0.8, 'suave'], ['a', 1.7, 'empuje']], desde: 's' }, { sec: [['a', 0.35], ['l', 2.0, 'freno'], ['s', 1.2, 'suave']], desde: 'a' }]
+        pasos: ['s', { sec: [['l', 0.8, 'suave'], ['l', 0.1], ['a', 1.7, 'empuje']], desde: 's' }, { sec: [['a', 0.35], ['l', 2.0, 'freno'], ['l', 0.1], ['s', 1.2, 'suave']], desde: 'a' }]
       };
     })();
 
@@ -376,7 +383,7 @@
       var yb = Y_TALON + Math.sqrt(77.6 * 77.6 - (ZL - ZA + 5) * (ZL - ZA + 5));
       var b = sobre(brazos, { pel: [2.5, yb, ZA - 5], giro: [0, 6, 0], cab: [-4, 0, 0], pi: apoyo, pd: { a: [-10, Y_TALON, ZL], polo: [-0.1, 0.2, 1] }, td: TALON });
       return {
-        vista: [[64, 12], [112, 10]], rastro: 'pel', esfuerzo: [3], clavos: T2,
+        vista: [[64, 12], [112, 10]], rastro: 'pel', esfuerzo: [3], clavos: T2, enBola: T2,
         material: [['escalon', { med: [90, ALTO, 34], en: [0, -17] }]],
         posturas: { a0: a0, a: a, m: m, b: b }, inicio: 'a', encuadra: ['a0', 'b'],
         rep: [['m', 0.55, 'entra'], ['b', 1.7, 'sale'], ['b', 0.3], ['m', 1.4, 'empuje'], ['a', 0.5, 'sale'], ['a', 0.4]],
@@ -843,7 +850,7 @@
                 ['c' + o, 0.22, 'sale', T2], ['e' + o, 0.5, 'suave', T2], ['e' + o, 0.75, null, T2]];
       };
       return {
-        vista: [[-66, 12], [-112, 12]], rastro: 'pel', esfuerzo: [1, 7], zoom: 0.94,
+        vista: [[-66, 12], [-112, 12]], rastro: 'pel', esfuerzo: [1, 7], zoom: 0.94, clavos: T2, enBola: T2,
         material: [['escalon', { med: [86, H, 40], en: [0, 38] }]],
         posturas: P, inicio: 'e', encuadra: ['d', 'v'],
         rep: salto('', '2', ['td']).concat(salto('2', '', ['ti'])),
@@ -961,26 +968,26 @@
        al cuerpo (las palmas, hacia él: como cuelgan); hace una sentadilla llevando el glúteo hacia los talones, con la espalda recta
        (paso 2: una, sin doblar los codos); y en cada sentadilla acerca una botella al hombro, alternando los brazos, con los codos
        cerca del cuerpo y sin subir los hombros (la mano que sube gira la palma hacia el hombro, como en un curl; la otra sigue como
-       estaba, y su botella no se cruza con la pierna). Abajo los brazos cuelgan por fuera de las rodillas (con las piernas así de
-       abiertas, a plomo atravesarían los muslos): 22° abiertos, y el codo del que sube, en su sitio; de pie, 15° (con 7°, a media
-       subida la botella del brazo que cuelga pasaba 3,3 cm por dentro del muslo). Las palmas, dichas en el mundo */
+       estaba, y su botella no se cruza con la pierna). Las palmas, dichas en el mundo.
+       (nota 169) CADA BAJADA Y CADA SUBIDA, DE UN TIRÓN: de pie a agachado sin posturas de paso, con los tiempos de la nota 156. En la
+       nota 165 el brazo que cuelga se abría pronto con una postura a media bajada, y en ella se juntaban dos arcos: la mano hacía un
+       codo (su camino giraba 17° de un cuadro al siguiente). Lo que manda es la rodilla: a media bajada sale hasta 27 cm del centro
+       (abajo vuelve a 22), justo cuando la botella del brazo que cuelga pasa a su altura; para que pase por fuera yendo derecha,
+       ese brazo acaba abierto 26° (con 22°, la botella se metía 1,3 cm en la rodilla). El brazo que hace el curl, cerca del cuerpo
+       (10°). De pie, los codos pegados: el brazo, abierto 9° (3,4 cm de aire con el costado), y la mano un poco adelantada (el codo,
+       doblado 16°): con el brazo a 8° y el codo a 12° la mano rozaba la pernera al empezar a bajar, el motor la apartaba y, al
+       soltarla, daba un tirón (35 cm/s de un cuadro al siguiente).
+       Y de pie la cadera va a la altura a la que llegan las piernas con los pies así de separados (altoCon): sin decirla quedaba
+       medio centímetro por encima, las piernas no llegaban y las rodillas salían de rectas de golpe (29 cm/s; ahora, 5) */
     COREO['sentadilla-curl-alterno-botellas'] = (function () {
-      var AL_HOMBRO = { tipo: 'puno', palma: [0, 0, -1] }, de = { p: HOMBROS_P, m: DENTRO_B }, ag = agachado(HOMBROS_P, 40, -25, 33, { col: [4, 0, 0], m: DENTRO_B });
-      /* (nota 165) de pie, los codos pegados al cuerpo, como pide la ficha (abiertos 8° y no 15°: 3 cm de aire entre el brazo y el costado,
-         y no 6,4); y el brazo que hace el curl, cerca del cuerpo (10° y no 22°). El que cuelga sí se abre al agacharse (22°): su botella
-         pasa por fuera del muslo, y para eso se abre pronto, a medio bajar (m, mi, md), y se cierra tarde al subir: abriéndose a la vez
-         que baja, la botella se metía 1,7 cm en el muslo */
-      var pie = sobre(de, { b: brazoCurl(de, 12, 3, 8) }), bajo = sobre(ag, { b: brazoCurl(ag, 14, 5, 22) });
+      var AL_HOMBRO = { tipo: 'puno', palma: [0, 0, -1] }, de = { pel: [0, altoCon(7), 0], p: HOMBROS_P, m: DENTRO_B }, ag = agachado(HOMBROS_P, 40, -25, 33, { col: [4, 0, 0], m: DENTRO_B });
+      var pie = sobre(de, { b: brazoCurl(de, 16, 4, 9) }), bajo = sobre(ag, { b: brazoCurl(ag, 14, 5, 26) });
       var bi = sobre(bajo, { bi: brazoCurl(ag, 146, 9, 10), mi: AL_HOMBRO, md: reflejo(DENTRO_B) });
-      var med = agachado(HOMBROS_P, 67, -10.5, 14, { col: [1.7, 0, 0], m: DENTRO_B }), m = sobre(med, { b: brazoCurl(med, 13, 4, 16) });
-      var mi = sobre(m, { bi: brazoCurl(med, 72, 6, 10), mi: { tipo: 'puno', palma: [-0.75, 0, -0.66] }, md: reflejo(DENTRO_B) });
-      /* (los tiempos de cada mitad, en proporción a lo que baja la cadera en ella: 19 y 27 cm; así pasa por el medio sin cambiar de velocidad) */
-      var baja = function (n, w) { return [[w, 0.79, 'entra'], [n, 1.11, 'sale'], [n, 0.4], [w, 1.11, 'entra'], ['a', 0.79, 'sale'], ['a', 0.35]]; };
       return {
         vista: [42, 90], rastro: 'pel', esfuerzo: [2, 6], clavos: T2, material: [['botellas']],
-        posturas: { a: pie, b: bajo, bi: bi, bd: refleja(bi), m: m, mi: mi, md: refleja(mi) }, inicio: 'a',
-        rep: baja('bi', 'mi').concat(baja('bd', 'md')),
-        pasos: ['a', { sec: baja('b', 'm').slice(0, 5), desde: 'a' }, 'rep']
+        posturas: { a: pie, b: bajo, bi: bi, bd: refleja(bi) }, inicio: 'a',
+        rep: [['bi', 1.9, 'freno'], ['bi', 0.4], ['a', 1.6, 'empuje'], ['a', 0.35], ['bd', 1.9, 'freno'], ['bd', 0.4], ['a', 1.6, 'empuje'], ['a', 0.35]],
+        pasos: ['a', { sec: [['b', 1.9, 'freno'], ['b', 0.4], ['a', 1.6, 'empuje']], desde: 'a' }, 'rep']
       };
     })();
 

@@ -222,6 +222,10 @@ const huella = pasos => crypto.createHash('sha256').update(pasos.join('\n'), 'ut
     if (co.isometrico) usadas.add(co.isometrico);
     /* lo tenso (tensos: ['ti', 'td', 'mi', 'md']): de lo que la coreografía lleva clavado */
     if (co.tensos != null && (!Array.isArray(co.tensos) || co.tensos.some(q => !/^[mt][id]$/.test(q) || !clavos.some(c => String(c).slice(0, 2) === q)))) peros.push('tensos');
+    /* (nota 169) los pies que giran sobre su bola (enBola: ['ti', 'td']): pies, y de los que la coreografía lleva clavados */
+    if (co.enBola != null && (!Array.isArray(co.enBola) || !co.enBola.length || co.enBola.some(q => !/^t[id]$/.test(q) || !clavos.some(c => String(c).slice(0, 2) === q)))) peros.push('enBola');
+    /* (nota 169) el cuerpo que gira sobre un canto (sobreCanto: { c: [z, y], s, r }): el canto, y a cuánto queda de la cadera y del eje del tronco */
+    if (co.sobreCanto != null) { const q = co.sobreCanto; if (!q || !Array.isArray(q.c) || q.c.length !== 2 || !q.c.every(v => typeof v === 'number' && isFinite(v)) || !(q.s > 0) || !(q.r > 0)) peros.push('sobreCanto'); }
     usadas.forEach(n => { if (!hay(n)) peros.push('postura «' + n + '» no existe'); });
     if ((co.pasos || []).some(p => p === 'rep' || (p && p.rep != null)) && !(co.rep || []).length) peros.push('pasos con repetición, sin repetición');
     clavos.forEach(c => { const m = CLAVO.exec(c); if (!m) peros.push('clavo ' + c); else if (m[2] != null && !(co.material || [])[Number(m[2])]) peros.push('clavo ' + c + ': no hay ese material'); });

@@ -390,11 +390,15 @@
   /* ── (bloque 22) sentado en un banco del parque con respaldo (50-material.js, banco_parque: sus listones van echados 12° hacia atrás) ──
      apoyado: con la espalda en el respaldo (el tronco, echado como él y a 11,5 cm de sus listones, como en los demás bancos); si no,
      sin tocarlo, con el tronco a «inc» grados hacia delante. bancoParque(apoyado, o): el banco, donde le toca a cada uno */
+  /* (nota 169) APOYADO, EL ASIENTO VA 3 CM MÁS BAJO (41 y no 44) Y LA CADERA CON ÉL (52 y no 55). Con la espalda en el respaldo el asiento
+     llega hasta 8 cm de las rodillas, y los muslos de Jérôme bajan hacia ellas (la rodilla, a 46 cm del suelo con el pie plano): a
+     44, el muslo se metía 4,1 cm en el listón de delante (los que se sientan sin apoyarse, con el asiento hasta medio muslo, 2,4).
+     A 41 se apoya como ellos (2,0) */
   function sentadoEnParque(apoyado, inc, extra) {
-    return sobre(apoyado ? { pel: [0, 55, 0], giro: [0, -12, 0], cab: [6, 0, 0], p: { suelo: [13, 43], abre: 7 } }
+    return sobre(apoyado ? { pel: [0, 52, 0], giro: [0, -12, 0], cab: [6, 0, 0], p: { suelo: [13, 43], abre: 7 } }
       : { pel: [0, 55, 0], giro: [0, inc || 0, 0], cab: [-(inc || 0) * 0.5, 0, 0], p: { suelo: [13, 42], abre: 7 } }, extra || {});
   }
-  function bancoParque(apoyado, o) { return ['banco_parque', une({ en: [0, apoyado ? 11.6 : 4], respaldo: true }, o || {})]; }
+  function bancoParque(apoyado, o) { return ['banco_parque', une(apoyado ? { en: [0, 11.6], alto: 41, respaldo: true } : { en: [0, 4], respaldo: true }, o || {})]; }
   /* ── tumbado boca arriba en un banco (como en el bloque 2, que guarda las suyas; estas son para cualquier bloque) ──
      ang: 0, plano; 45, inclinado; −15, declinado (la cabeza más baja que la cadera). Inclinado o declinado, el banco va con rumbo 180:
      el respaldo sale del asiento hacia −Z, que es donde queda la cabeza. La espalda, a 11,5 cm del respaldo; la cadera, a 11 del asiento */
@@ -617,15 +621,22 @@
       rep: [['b', 1.2, 'empuje'], ['b', 0.6], ['a', 1.6, 'freno'], ['a', 0.5]],
       pasos: ['a', 'rep', 'rep']
     };
-    /* con la espalda en el banco: el tronco gira sobre el borde del banco */
-    var ph = { suelo: [17, 60], abre: 6, polo: [0.15, 1, 0.3] }, enCadera = { a: [16, 13, 6], en: 'pelvis', polo: [1, 0, -0.3] };       /* en la cintura, por encima del pliegue de la cadera */
+    /* con la espalda en el banco: el tronco gira sobre el borde del banco.
+       (nota 169) La espalda se apoya en el canto del banco y gira sobre él (79-gluteos.js, enBanco: el canto, a 36 cm de la cadera por
+       el tronco y a 10,1 de su eje). Las posturas son las de enBanco(22) y enBanco(50,1); antes eran [0, 22, 10,9] a −53,3° y
+       [0, 49, 19,5] a −90°, con los pies en z = 60, y la espalda quedaba 8,4 cm metida en el banco */
+    var ph = { suelo: [17, 55], abre: 6, polo: [0.15, 1, 0.3] }, enCadera = { a: [16, 13, 6], en: 'pelvis', polo: [1, 0, -0.3] };       /* en la cintura, por encima del pliegue de la cadera */
     COREO['hip-thrust-banco'] = {
-      vista: [72, 20], rastro: 'pel', esfuerzo: [0, 1], clavos: ['ti', 'td'],
+      vista: [72, 20], rastro: 'pel', esfuerzo: [0, 1], clavos: ['ti', 'td'], sobreCanto: { c: [-22, 44], s: 36, r: 10.1 },
       material: [['banco', { rumbo: 90, en: [0, -36], largo: 110 }]],
       posturas: {
-        a0: { pel: [0, 22, 10.9], giro: [0, -53.3, 0], cab: [12, 0, 0], p: ph, b: { a: [27, ALTO_MUN, -3], polo: [1, 0.2, -0.7] }, m: EN_SUELO },
-        a: { pel: [0, 22, 10.9], giro: [0, -53.3, 0], cab: [12, 0, 0], p: ph, b: enCadera, m: SUELTA },
-        b: { pel: [0, 49, 19.5], giro: [0, -90, 0], cab: [14, 0, 0], p: ph, b: enCadera, m: SUELTA }
+        /* (nota 169) las manos, sueltas junto a la cadera: con la espalda apoyada en el canto (y no dentro del banco) los hombros quedan a
+           56 cm del suelo y las palmas ya no llegan a apoyarse en él (antes: b: { a: [27, ALTO_MUN, −3] }, m: EN_SUELO). El codo, hacia
+           fuera y no hacia atrás (polo [1, 0,2, 0]): con el codo atrás, al llevar las manos a la cadera daba un rodeo por detrás, 11 cm,
+           y se metía en el canto del banco */
+        a0: { pel: [0, 22, 8.23], giro: [0, -38.29, 0], cab: [12, 0, 0], p: ph, b: { a: [26, 21, 3], polo: [1, 0.2, 0] }, m: SUELTA },
+        a: { pel: [0, 22, 8.23], giro: [0, -38.29, 0], cab: [12, 0, 0], p: ph, b: enCadera, m: SUELTA },
+        b: { pel: [0, 50.1, 14.89], giro: [0, -83.72, 0], cab: [14, 0, 0], p: ph, b: enCadera, m: SUELTA }
       },
       rep: [['b', 1.1, 'empuje'], ['b', 0.6], ['a', 1.5, 'freno'], ['a', 0.5]],
       pasos: ['a0', { sec: [['a', 0.9, 'suave']], desde: 'a0' }, 'rep']
@@ -722,14 +733,18 @@
       rep: [['b', 1.5, 'suave'], ['b', 0.5], ['a', 1.6, 'freno'], ['a', 0.4]],
       pasos: ['a', 'rep', 'rep']
     };
-    /* en el escalón: la parte delantera de los pies, apoyada; los talones, en el aire */
+    /* en el escalón: la parte delantera de los pies, apoyada; los talones, en el aire.
+       (nota 169) Los pies giran sobre su bola (enBola: 60-director.js): yendo el tobillo por la recta, a medio subir la bola se hundía
+       0,8 cm en el escalón. El canto del escalón, a 1 cm de la bola (antes, a 2,5: en [0, 19,5]): con el talón 9° por debajo, la suela
+       se metía 0,3 cm en él. Y abajo la cadera va 0,6 cm más baja (a 2,2 de PIE + alto, no a 1,6): las piernas no llegaban por 0,4 cm,
+       los pies quedaban esos 0,4 cm en el aire y las rodillas salían de rectas de golpe (el tirón junto al tope, de 7,6 a 1,4 cm/s) */
     var alto = 20;
     COREO['elevacion-talones-escalon'] = {
-      vista: [90, 40], rastro: 'tli', esfuerzo: [0, 1], clavos: ['ti', 'td'],
+      vista: [90, 40], rastro: 'tli', esfuerzo: [0, 1], clavos: ['ti', 'td'], enBola: ['ti', 'td'],
       /* (nota 81) «sujetándose a una barandilla o a la pared si lo necesita»: la barandilla, a su derecha y a mano (al otro lado de la cámara) */
-      material: [['escalon', { med: [86, alto, 40], en: [0, 19.5] }], ['barandilla', { de: [-50, -46], a: [-50, 76], alto: 106 }]],
+      material: [['escalon', { med: [86, alto, 40], en: [0, 21] }], ['barandilla', { de: [-50, -46], a: [-50, 76], alto: 106 }]],
       posturas: {
-        a: { pel: [0, PIE + alto - 1.6, -10.4], p: { suelo: [11, -10], abre: 3, alto: alto, talon: -9 } },
+        a: { pel: [0, PIE + alto - 2.2, -10.4], p: { suelo: [11, -10], abre: 3, alto: alto, talon: -9 } },
         b: { pel: [0, PIE + alto + 5.6, -2.4], p: { suelo: [11, -10], abre: 3, alto: alto, talon: 40 } }
       },
       rep: [['b', 1.4, 'suave'], ['b', 0.55], ['a', 1.7, 'freno'], ['a', 0.35]],

@@ -346,21 +346,71 @@
     }
     return c;
   }
+  /* (nota 169) EL CUERPO QUE GIRA SOBRE UN CANTO (sobreCanto: { c: [z, y], s, r }: el hip thrust, con la espalda contra el canto de un
+     banco atravesado). Las posturas lo dejan apoyado: el canto, a «s» cm de la cadera por el tronco y a «r» por detrás de su eje (la
+     espalda). Pero de una postura a otra la cadera iba por la recta, y girando 56° sobre el canto esa recta pasa hasta 4 cm por
+     dentro del arco: a media subida la espalda se metía 2,5 cm en el banco. Entre dos posturas que están apoyadas en el canto (a
+     menos de medio centímetro), la cadera va donde la deja el tronco tal como va girado en ese instante: el canto no se mueve de la
+     espalda. Si una de las dos no está apoyada (se echa hacia delante a coger la barra), va como siempre. Lo que va clavado se clava
+     después: los pies no se mueven. Solo cambia en las coreografías que lo piden */
+  Director.prototype.enCanto = function (E, A, B) {
+    var q = this.co && this.co.sobreCanto; if (!q || !A || !B) return E;
+    var apoya = function (P) { var w = mas(P.S.p, aplicar(P.Bp, [0, q.s, -q.r])); return Math.abs(w[1] - q.c[1]) < 0.5 && Math.abs(w[2] - q.c[0]) < 0.5; };
+    if (!apoya(A) || !apoya(B)) return E;
+    var w = aplicar(E.Bp, [0, q.s, -q.r]), p = [E.S.p[0], q.c[1] - w[1], q.c[0] - w[2]];
+    if (largo(menos(p, E.S.p)) < 0.002) return E;
+    return armar({ p: p, B: E.S.B, col: E.S.col, cab: E.S.cab, hom: E.S.hom, b: { i: E.S.b.i, d: E.S.b.d }, q: { i: E.S.q.i, d: E.S.q.d }, m: E.S.m, t: E.S.t });
+  };
   Director.prototype.clavar = function (E, A, B, e, clavos) {
     if (!clavos || !clavos.length) return E;
+    E = this.enCanto(E, A, B);
     var mats = this.esc.material, i, S, lista = [];
+    /* (nota 169) EL PIE QUE GIRA SOBRE SU BOLA (enBola: ['ti', 'td'], de lo que la coreografía lleva clavado). Un pie clavado va en línea
+       recta de un tobillo al otro; si entre las dos posturas gira sobre la bola (sube o baja el talón), el tobillo de verdad va por un
+       arco, y por la recta ataja: a medio camino queda más cerca de la bola de lo que mide el pie, y la bola se hunde en lo que pisa
+       (hasta 1,3 cm con 49° de giro: las elevaciones de talones en el escalón). Con enBola, el pie cuya bola está en el mismo sitio en
+       las dos posturas (a menos de medio centímetro: gira sobre ella) lleva la bola quieta, y el tobillo, donde lo deja el pie tal como
+       va girado en ese instante: a D.bola por detrás de ella y a D.tobillo por encima. Si la bola cambia de sitio (el pie da un paso,
+       o se levanta), va como siempre. Solo cambia en las coreografías que lo piden.
+       Y EL CUERPO VA CON EL TOBILLO: las posturas dejan la cadera donde la lleva el pie al girar (deTalon: «la pierna sigue como
+       estaba»), pero entre una y otra la cadera también iba por la recta. Si solo el tobillo fuera por el arco, a medio camino la
+       pierna tendría que medir hasta 1 cm más: no llega, el cuerpo se arrima, y la rodilla sale de recta de golpe (medido: el tirón
+       junto al tope, de 1,3 a 6,4 cm/s). Así que la cadera se aparta de su recta lo mismo que el tobillo de la suya (la media de los
+       pies clavados: el que no gira sobre su bola cuenta con cero): pie, pierna y cadera giran juntos sobre la bola, como una pieza.
+       Eso, con la pierna recta en las dos
+       posturas (del todo, hasta 25° de rodilla; nada, desde 40°: la misma cuenta que «lo tenso», más abajo): sentado, con la rodilla
+       doblada, el cuerpo no se mueve del asiento y es la rodilla la que sube y baja con el talón */
+    var enBola = A && B && this.co && this.co.enBola, bA, bB, dB = null, nB = 0, c, k, v;
+    if (enBola) {
+      for (i = 0; i < clavos.length; i++) {
+        c = clavos[i]; if (!c || c.que.charAt(0) !== 't') continue;
+        nB++; if (c.en || enBola.indexOf(c.que) < 0) continue;
+        k = c.que.charAt(1); bA = mas(A[k].suela, por(A[k].punta, D.bola)); bB = mas(B[k].suela, por(B[k].punta, D.bola));
+        if (largo(menos(bA, bB)) >= 0.5) continue;
+        v = menos(mas(mezcla(bA, bB, e), mas(por(E[k].arriba, D.tobillo), por(E[k].punta, -D.bola))), mezcla(A[k].tob, B[k].tob, e));
+        v = por(v, 1 - CURVA.suave(entre((Math.max(dobladoA(largo(menos(A[k].tob, A[k].cad)), false), dobladoA(largo(menos(B[k].tob, B[k].cad)), false)) - 25) / 15, 0, 1)));
+        dB = dB ? mas(dB, v) : v;
+      }
+      if (dB && largo(dB) > 0.002 * nB) E = armar({ p: mas(E.S.p, por(dB, 1 / nB)), B: E.S.B, col: E.S.col, cab: E.S.cab, hom: E.S.hom, b: { i: E.S.b.i, d: E.S.b.d }, q: { i: E.S.q.i, d: E.S.q.d }, m: E.S.m, t: E.S.t });
+    }
     for (i = 0; i < mats.length; i++) if (mats[i].antes) mats[i].colocar(E);
     /* a dónde va cada cosa */
     for (i = 0; i < clavos.length; i++) {
-      var c = clavos[i]; if (!c) continue;
-      var k = c.que.charAt(1), meta;
-      if (c.que.charAt(0) === 't') meta = c.en || mezcla(A[k].tob, B[k].tob, e);
+      c = clavos[i]; if (!c) continue;
+      k = c.que.charAt(1); var meta;
+      if (c.que.charAt(0) === 't') {
+        meta = c.en || mezcla(A[k].tob, B[k].tob, e);
+        if (!c.en && enBola && enBola.indexOf(c.que) >= 0) {
+          bA = mas(A[k].suela, por(A[k].punta, D.bola)); bB = mas(B[k].suela, por(B[k].punta, D.bola));
+          if (largo(menos(bA, bB)) < 0.5) meta = mas(mezcla(bA, bB, e), mas(por(E[k].arriba, D.tobillo), por(E[k].punta, -D.bola)));
+        }
+      }
       else if (c.mat != null && mats[c.mat] && mats[c.mat].agarre) meta = munecaPara(E, k, mats[c.mat].agarre(c.x));
       else meta = c.en || mezcla(A[k].mun, B[k].mun, e);
       lista.push([c.que, meta, c]);
     }
     if (!lista.length) return E;
-    var corr = [0, 0, 0], v, l, peor, falta, tope, vuelta, q, L, brazo;
+    var corr = [0, 0, 0], l, peor, falta, tope, vuelta, q, L, brazo;
     /* (21-11-2026) lo tenso. De una postura a otra la cadera va derecha, por la cuerda; si el cuerpo gira sobre los pies clavados (una
        flexión, un remo colgado de la cinta) o lleva las manos clavadas a lo que rueda, lo suyo es el arco: por la cuerda queda más
        cerca, y la rodilla o el codo, que en las dos posturas van rectos, se doblaban de paso (hasta 35° en el bloque 15). El brazo o
@@ -979,7 +1029,20 @@
     /* de donde estaba a donde va */
     if (this.w < 1 && this.Eprev) {
       this.w = Math.min(1, this.w + dt / this.durW);
-      E = mezclar(this.Eprev, E, CURVA.suave(this.w));
+      var Eahora = E, wf = CURVA.suave(this.w), enB = this.co && this.co.enBola, deBola = [], cb, kb;
+      E = mezclar(this.Eprev, E, wf);
+      /* (nota 169) el pie que gira sobre su bola (enBola), también en este fundido: de donde estaba (a media subida del talón, por
+         ejemplo) a donde va, si la bola no ha cambiado de sitio, el tobillo sigue a un pie de ella (clavar). Sin esto, al pasar de un
+         paso al siguiente la suela se hundía 0,8 cm en el bloque durante tres décimas (la elevación de talón sentado a una pierna) */
+      if (enB && clavos) for (i = 0; i < clavos.length; i++) {
+        cb = clavos[i]; if (!cb || cb.en || cb.que.charAt(0) !== 't' || enB.indexOf(cb.que) < 0) continue;
+        kb = cb.que.charAt(1);
+        if (largo(menos(mas(this.Eprev[kb].suela, por(this.Eprev[kb].punta, D.bola)), mas(Eahora[kb].suela, por(Eahora[kb].punta, D.bola)))) < 0.5) deBola.push(cb);
+      }
+      if (deBola.length) E = this.clavar(E, this.Eprev, Eahora, wf, deBola);
+      /* y el que gira sobre un canto (sobreCanto): si de donde estaba y a donde va está apoyado en él, sigue apoyado, y con los pies
+         clavados donde estaban (al mover la cadera se irían con ella) */
+      else if (this.co && this.co.sobreCanto && clavos && clavos.length && this.enCanto(E, this.Eprev, Eahora) !== E) E = this.clavar(E, this.Eprev, Eahora, wf, clavos);
     }
     /* (nota 142) para el peso de suave: a qué mano la van a clavar al acabar el tramo, y cuánto le queda */
     this.plazo = this.conPeso && tr && !this.busto ? this.finDe(tr, v) : null;

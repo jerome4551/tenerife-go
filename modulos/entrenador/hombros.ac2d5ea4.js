@@ -1006,7 +1006,10 @@
     var T2B = ['ti', 'td'], CADERA_B = { p: { suelo: [10.5, 0], abre: 7 } }, HOMBROS_B = { p: { suelo: [17, 0], abre: 8 } };      /* los pies, a la anchura de la cadera y a la de los hombros */
     var A_LOS_LADOS_B = { e: 6, z: 90, g: 90, c: 3 };                  /* los brazos a los lados, algo abiertos: la botella no roza el muslo (ni el asiento) */
     var SILLA_SIN_APOYO = ['silla', { en: [0, -2], sesgo: -20 }];       /* la silla de casa: sentado en su mitad de delante, sin tocar el respaldo */
-    var SILLA_APOYADO = ['silla', { en: [0, 10], sesgo: -20 }];         /* y con la espalda pegada a su respaldo (a 11,5 cm del eje del tronco) */
+    /* y con la espalda pegada a su respaldo (a 11,5 cm del eje del tronco). (nota 169) El asiento, a 42 cm y no a 45, y la cadera 3 cm más
+       baja (SENTADO_APOYADO): con la espalda en el respaldo el asiento llega hasta 10 cm de las rodillas, y a 45 el muslo, que baja
+       hacia ellas, se metía 5 cm en su canto (sentado al borde, con el asiento hasta medio muslo, 2,1). A 42 se apoya como al borde */
+    var SILLA_APOYADO = ['silla', { en: [0, 10], alto: 42, sesgo: -20 }], SENTADO_APOYADO = { pel: [0, 52, 0] };
     var PALMA_DENTRO = { tipo: 'puno', palma: [-1, 0, 0] };
     /* el brazo (los dos), dicho desde el hombro de la postura y en el mundo: dx hacia fuera, dy hacia arriba, dz hacia delante */
     function desdeSuHombro(Q, d, polo) { var q = resolver(Q).i.hom; return sobre(Q, { b: { a: [q[0] + d[0], q[1] + d[1], q[2] + d[2]], polo: polo } }); }
@@ -1054,7 +1057,9 @@
         /* (la segunda vista, de lado: por detrás lo taparía el respaldo del banco) */
         vista: [30, 100], picado: 10, rastro: 'mi', esfuerzo: [0], clavos: T2B, material: [bancoParque(false, { en: [0, -12] }), ['botellas']],
         posturas: {
-          s: estirado(sobre(sentado, { m: NEUTRA }), [38, hs[1] - 100, hs[2] + 24], 'b', 0.4, [1, 0.2, -0.6]),
+          /* (nota 169: sentado, las manos 4 cm más adelante (hs[2] + 32, no + 24): el culo de la botella, que va de delante atrás, se
+             metía 2,3 cm en el listón de delante del asiento) */
+          s: estirado(sobre(sentado, { m: NEUTRA }), [38, hs[1] - 100, hs[2] + 32], 'b', 0.4, [1, 0.2, -0.6]),
           /* (los brazos cuelgan por fuera de las piernas, a un palmo del suelo y algo abiertos: ni sentado, ni al inclinarse, ni abajo roza la
              botella el muslo o la espinilla) */
           /* (20-12-2026, nota 145) «deje los brazos estirados por debajo de las piernas»: abajo, estirados (0,4, como sentado: el codo, a
@@ -1089,7 +1094,7 @@
        arriba, hasta que quedan paralelos al suelo; y vuelve a bajarlos a los lados. El giro, repartido por la subida (m: a medio camino,
        la palma mira hacia dentro y hacia arriba) */
     COREO['elevacion-frontal-sentado-botellas'] = (function () {
-      var base = sentadoAlBorde(0);
+      var base = sentadoAlBorde(0, SENTADO_APOYADO);
       var P = function (b, palma) { return sobre(base, { b: b, m: { tipo: 'puno', palma: palma } }); };
       return {
         vista: [-44, 8], rastro: 'mi', esfuerzo: [0, 1], clavos: T2B, material: [SILLA_APOYADO, ['botellas']],
@@ -1131,11 +1136,14 @@
     COREO['elevacion-lateral-sentado-silla-botellas'] = lateralesBotellas({ base: sentadoAlBorde(0), material: [SILLA_SIN_APOYO, ['botellas']], vista: [-10, 52], sube: [50, 0.5, 3], pausa: 0.7 });
     /* en un banco del parque, con la espalda recta, los pies en el suelo y las rodillas en ángulo recto: el banco es ancho y los brazos no
        cuelgan por debajo del asiento; las botellas quedan a los lados de la cadera, justo por encima de él, con las palmas mirando al
-       cuerpo. Sube despacio hasta que los brazos quedan a la altura de los hombros y las baja con suavidad */
+       cuerpo. Sube despacio hasta que los brazos quedan a la altura de los hombros y las baja con suavidad.
+       (nota 169) El banco, SIN BRAZOS: los brazos de hierro van a 59 cm del centro y a 20 del asiento, y el brazo estirado que sube en
+       cruz pasa por ahí con la mano (el hierro queda a 53 cm del hombro: en la mano); la mano lo atravesaba (2,7 cm) y la botella
+       también (4,7), al subir y al bajar. Y abajo, las manos medio centímetro más altas (50,3): el culo de la botella rozaba el asiento (0,1); con un centímetro, la muñeca daba un tironcito al arrancar (5,4 cm/s; así sigue en 2,2) */
     COREO['elevaciones-laterales-sentado-banco-parque'] = (function () {
       var base = sentadoEnParque(false, 0), h = resolver(base).i.hom;
-      return lateralesBotellas({ base: base, material: [bancoParque(false), ['botellas']], vista: [-12, 50], sube: [50, 0.5, 3],
-        abajo: function (P) { return conAgarre(P, [27, 49.8, h[2] + 4], [1, 0.1, -0.8]); }, pasos: ['a', 'a', 'rep'] });
+      return lateralesBotellas({ base: base, material: [bancoParque(false, { sinBrazos: true }), ['botellas']], vista: [-12, 50], sube: [50, 0.5, 3],
+        abajo: function (P) { return conAgarre(P, [27, 50.3, h[2] + 4], [1, 0.1, -0.8]); }, pasos: ['a', 'a', 'rep'] });
     })();
 
     /* ── los press ── */
