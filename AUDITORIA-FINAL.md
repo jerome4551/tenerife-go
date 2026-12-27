@@ -15817,6 +15817,17 @@ largo y su dificultad, de Tenerife ON. De dónde sale cada dato, en `datos/verif
 
 **El que se queda fuera** es el del Canal Lávico, en la TF-38: el propio Parque avisa de que no tiene aparcamiento oficial ni un acceso claro y seguro desde la carretera.
 
+**Los otros 17 ya tenían ficha**, pero ocho no salían en «Miradores» ni con el nombre que les da el Parque: el Llano de Ucanca, Sámara y su cráter, el Alto de Guajara, el cráter
+del Teide, el de Pico Viejo, La Catedral (en los Roques de García) y el balcón de Cañada Blanca. Ahora sí. **El de Pico Viejo estaba a 858 m de su sitio**, y a 636 del sendero; va
+en el punto del Parque. La Ruleta sale también en «Accesible»: tiene un sendero adaptado de casi 1 km, con plazas para la tarjeta azul.
+
+**Y en «¿Qué estoy viendo?»**, donde se elige desde qué mirador mirar, esos ocho faltaban también, y el Museo Juan Évora: ni la cumbre del Teide salía. Ahora la lista es la misma
+del mapa (`esMirador`), y se busca también por los otros nombres de cada uno.
+
+**Hasta donde llega el coche.** «Cómo llegar en coche» al Teide, a La Rambleta, al Alto de Guajara o al cráter de Pico Viejo mandaba a la cumbre o al medio de la montaña. Ahora
+acaba donde se aparca, y lo dice (`COCHE_HASTA`): la base del Teleférico, Cañada Blanca y el Mirador de Las Narices del Teide. Y a La Rambleta, a donde se sube en el Teleférico,
+«Organice su día» no la cuenta ya como una parada de veinte minutos.
+
 **Dos cosas de la fuente que no cuadran, y la ficha no las dice:** el km 49,9 del segundo mirador de Ucanca (en su propio mapa está más cerca), y cuál de las dos paradas de La
 Tarta es la de los colores, que el mapa y la página numeran al revés.
 
@@ -19046,7 +19057,7 @@ no la secundaria**.
 | Lugares completos (id, nombre, categoría, coordenada, color, emoji) | **1169** |
 | Ids de lugar que cumplen `[a-z0-9-]` | **1169** |
 | Con calidad de agua, y su año | **46** · 46 |
-| Con alias de búsqueda, que los 3 filtros leen | **129** |
+| Con alias de búsqueda, que los 3 filtros leen | **136** |
 | Con aviso `warn`, y su tipo existe en `WARN_I18N` | **127** · 0 huérfanos |
 | De esos, `warn:"mar"` | **50** |
 | URLs de lugar sin cifrar | **0** de 45 |

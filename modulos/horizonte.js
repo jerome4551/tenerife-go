@@ -79,9 +79,10 @@
      ficha y la altitud oficial que dice la propia ficha («3.715 m»), como modulos/isla3d.js */
   var HITOS = [{ id: 'pico-teide-cumbre', clave: 'hzTeide', m: 3715 }];
   var MAYORES = ['Santa Cruz de Tenerife', 'San Cristóbal de La Laguna'];
-  /* Los miradores entre los que elegir: los de la categoria «mirador» y los que llevan «mirador-»
-     en su identificador (el del Teleferico, Cruz del Carmen, Pico del Ingles…) */
-  function esMirador(p) { return !!p && (p.category === 'mirador' || /^mirador-/.test(String(p.id || ''))) && isFinite(p.lat) && isFinite(p.lng); }
+  /* Los miradores entre los que elegir: los mismos que el mapa ensena en «Miradores», por su categoria o por otra de las suyas (cats).
+     Con la regla de antes de la nota 172 (la categoria, o «mirador-» en el identificador) faltaban nueve: la cumbre del Teide, el Alto
+     de Guajara, el Llano de Ucanca… */
+  function esMirador(p) { return !!p && (p.category === 'mirador' || (p.cats || []).indexOf('mirador') >= 0) && isFinite(p.lat) && isFinite(p.lng); }
 
   /* SIN-TRADUCIR: HZ_LOCALE codigos de idioma para Intl (numeros), no textos */
   var HZ_LOCALE = { es: 'es-ES', en: 'en-GB', fr: 'fr-FR', de: 'de-DE', it: 'it-IT', nl: 'nl-NL', zh: 'zh-CN', zht: 'zh-TW', bg: 'bg-BG', pl: 'pl-PL', ro: 'ro-RO' };
@@ -898,7 +899,7 @@
       if (!q) lista.appendChild(fila('📍 ' + t('hzMiPos'), '', VI.origen && VI.origen.tipo === 'pos', function () { cerrarHoja(); usarPosicion(); }));
       var n = 0;
       M.forEach(function (m) {
-        if (q && !casaNombre(m.n, q)) return;
+        if (q && !casaNombre(m.n + (m.p.alias ? ' · ' + m.p.alias : ''), q)) return;   // y por sus otros nombres: «Mirador del Cráter del Teide»
         n++;
         lista.appendChild(fila(m.n, m.d !== null ? t('hzA', { d: distTxt(m.d) }) : '', VI.origen && VI.origen.id === m.p.id, function () { cerrarHoja(); usarLugar(m.p); }));
       });

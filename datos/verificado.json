@@ -381,8 +381,8 @@
    "fuente": "Mapa del Parque Nacional del Teide (Gobierno de Canarias; capa «Puntos de información»: «Museo Etnográfico Juan Évora», 28.212361, -16.681649; su mirador, «Mirador de Juan Évora», 28.212893, -16.681289, a 69 m). El aparcamiento, en la ruta por los planetas y las estrellas de Turismo de Tenerife («Aparcamiento Museo Juan Évora», 28.2127991, -16.6812104). El horario y los días que cierra: la página «Centros y horarios» del Parque; el cierre del aparcamiento a las 15:45: MITECO (Teide, centros de visitantes) y Turismo de Tenerife, que dan también las 15:45 para el museo; la entrada gratuita: Turismo de Tenerife; el km 53,2 y las vistas: la página de miradores del Parque; el panel: Turismo de Tenerife, ruta autoguiada de los siete paneles. Leídas el 26-12-2026"
   },
   "mirador-la-ruleta": {
-   "fecha": "2026-12-26",
-   "fuente": "Página de miradores del Parque Nacional del Teide (Gobierno de Canarias), «La Ruleta»: p.k. 46.5 de la TF-21, la pared occidental de la Caldera, el llano de Ucanca, el edificio Teide-Pico Viejo, el sendero PNT 03 y «Es el mirador más visitado del parque». El punto de siempre: a 30 m del que da su mapa de miradores («Mirador de La Ruleta», 28.223104, -16.630996). Se junta aquí la ficha «mirador-ruleta-canadas», que estaba en el mismo punto y decía «el mirador más secreto… sin multitudes». Leída el 26-12-2026"
+   "fecha": "2026-12-27",
+   "fuente": "Página de miradores del Parque Nacional del Teide (Gobierno de Canarias), «La Ruleta»: p.k. 46.5 de la TF-21, la pared occidental de la Caldera, el llano de Ucanca, el edificio Teide-Pico Viejo, el sendero PNT 03 y «Es el mirador más visitado del parque». El punto de siempre: a 30 m del que da su mapa de miradores («Mirador de La Ruleta», 28.223104, -16.630996). Se junta aquí la ficha «mirador-ruleta-canadas», que estaba en el mismo punto y decía «el mirador más secreto… sin multitudes». Leída el 26-12-2026. El sendero adaptado y sus plazas, de la red de senderos accesibles del mismo mapa: «SA PMR 01», 180 m, del Mirador de La Ruleta a los tagorores de Los Roques de García, y «SA PMR 02», 771 m, de ahí a la rotonda de la colada pahoehoe, que pasa a 14 m del mirador de La Catedral. Leída el 27-12-2026"
   },
   "mirador-teide": {
    "fecha": "2026-12-26",
@@ -471,6 +471,34 @@
   "mir-boca-tauce": {
    "fecha": "2026-12-27",
    "fuente": "Punto: mapa de miradores del Parque Nacional del Teide (Gobierno de Canarias; capa «MIRADORES EN EL PARQUE NACIONAL DEL TEIDE 2025»: «Mirador de Boca Tauce»). Lo que se ve y el punto kilométrico: página de miradores del Parque, «Boca de Tauce» (TF-21, 53). El sendero PNT 40 empieza a 3 m, en la red de senderos del mismo mapa. Altitud: el relieve de la app (MDT05 del IGN). Aparcamiento: Plan Rector del Parque (BOC 240, 3-12-2025), anexo 9.9. Leídos el 27-12-2026"
+  },
+  "ruta-pico-viejo": {
+   "fecha": "2026-12-27",
+   "fuente": "Mapa de miradores del Parque Nacional del Teide (Gobierno de Canarias; capa «MIRADORES EN EL PARQUE NACIONAL DEL TEIDE 2025»: «Mirador del Cráter de Pico Viejo», 28.260321, -16.664307), en el borde este del cráter, a 41 m del sendero PNT 09 y al final de su ramal PNT 09.1 (59 m, dificultad baja), en la red de senderos del mismo mapa. Antes estaba en 28.2622, -16.6728, a 858 m de ahí y a 636 m del sendero, sin fuente. La reserva, en los dos sentidos: la ficha del PNT 09 en Tenerife ON. Leídos el 27-12-2026"
+  },
+  "llano-ucanca": {
+   "fecha": "2026-12-27",
+   "fuente": "El punto de siempre: a 22 m del que da el mapa de miradores del Parque Nacional del Teide (Gobierno de Canarias; capa «MIRADORES EN EL PARQUE NACIONAL DEL TEIDE 2025»: «Mirador del Llano de Ucanca 1», 28.2111, -16.635076). Leído el 27-12-2026"
+  },
+  "sendero-samara": {
+   "fecha": "2026-12-27",
+   "fuente": "El punto de siempre: a 27 m del que da el mapa de miradores del Parque Nacional del Teide (Gobierno de Canarias; capa «MIRADORES EN EL PARQUE NACIONAL DEL TEIDE 2025»: «Mirador de Sámara», 28.266727, -16.726275). El «Mirador al Cráter de Sámara» (28.268886, -16.727892), a 306 m, es la cumbre a la que sube el ramal PNT 13.1; lo que se ve desde él, de la página de miradores del Parque. Leídos el 27-12-2026"
+  },
+  "sendero-guajara": {
+   "fecha": "2026-12-27",
+   "fuente": "El punto de siempre: a 39 m del que da el mapa de miradores del Parque Nacional del Teide (Gobierno de Canarias; capa «MIRADORES EN EL PARQUE NACIONAL DEL TEIDE 2025»: «Mirador del Alto de Guajara», 28.216877, -16.612098), y a 24 m del sendero PNT 15, en la red de senderos del mismo mapa. Leídos el 27-12-2026"
+  },
+  "pico-teide-cumbre": {
+   "fecha": "2026-12-27",
+   "fuente": "El punto de siempre: a 22 m del que da el mapa de miradores del Parque Nacional del Teide (Gobierno de Canarias; capa «MIRADORES EN EL PARQUE NACIONAL DEL TEIDE 2025»: «Mirador del Cráter del Teide», 28.272683, -16.642278), y a 14 m del sendero PNT 10, en la red de senderos del mismo mapa. Leídos el 27-12-2026"
+  },
+  "mir-rambleta-teide": {
+   "fecha": "2026-12-27",
+   "fuente": "El punto de siempre: a 20 m del que da el mapa de miradores del Parque Nacional del Teide (Gobierno de Canarias; capa «MIRADORES EN EL PARQUE NACIONAL DEL TEIDE 2025»: «Mirador de La Rambleta», 28.270017, -16.638793). Leído el 27-12-2026"
+  },
+  "roques-garcia": {
+   "fecha": "2026-12-27",
+   "fuente": "El punto de siempre: a 41 m del sendero PNT 03, en la red de senderos del mapa del Parque, y a 136 m de su mirador en el mapa de miradores del Parque Nacional del Teide (Gobierno de Canarias; capa «MIRADORES EN EL PARQUE NACIONAL DEL TEIDE 2025»: «Mirador de Los Roques de García a La Catedral», 28.225675, -16.632542). Que ese mirador está «tras pasar el Roque Cinchado» y los 144 m de La Catedral, de la página de miradores del Parque. Leídos el 27-12-2026"
   },
   "mirador-pico-ingles": {
    "fecha": "2026-10-11",
