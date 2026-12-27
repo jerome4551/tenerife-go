@@ -2,8 +2,13 @@
  "fuente": "Gobierno de Canarias. Portal de Noticias, categoría «Alertas» (canal RSS).",
  "canal": "https://www3.gobiernodecanarias.org/noticias/category/alertas/feed/",
  "web": "https://www3.gobiernodecanarias.org/noticias/category/alertas/",
- "consultado": "2026-12-27T10:45:14Z",
+ "consultado": "2026-12-27T12:10:39Z",
  "alertas": [
+  {
+   "t": "2026-12-27T11:41:14Z",
+   "titulo": "El Gobierno de Canarias finaliza la prealerta por viento en el Archipiélago",
+   "enlace": "https://www3.gobiernodecanarias.org/noticias/el-gobierno-de-canarias-finaliza-la-prealerta-por-viento-en-el-archipielago-2/"
+  },
   {
    "t": "2026-12-26T14:40:07Z",
    "titulo": "El Gobierno activa el PLATECA en prealerta por posible episodio de contaminación marina en Lanzarote",
@@ -58,11 +63,6 @@
    "t": "2026-12-19T16:03:32Z",
    "titulo": "El Gobierno de Canarias declara la prealerta por riesgo de inundaciones costeras en el archipiélago",
    "enlace": "https://www3.gobiernodecanarias.org/noticias/el-gobierno-de-canarias-declara-la-prealerta-por-riesgo-de-inundaciones-costeras-en-el-archipielago/"
-  },
-  {
-   "t": "2026-12-19T15:42:30Z",
-   "titulo": "El Gobierno de Canarias declara la alerta por fenómenos costeros en Lanzarote, La Graciosa y Fuerteventura",
-   "enlace": "https://www3.gobiernodecanarias.org/noticias/el-gobierno-de-canarias-declara-la-alerta-por-fenomenos-costeros-en-lanzarote-la-graciosa-y-fuerteventura/"
   }
  ],
  "descartados": 0
