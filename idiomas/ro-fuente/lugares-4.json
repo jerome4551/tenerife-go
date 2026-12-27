@@ -923,9 +923,9 @@
   {
    "tabla": "places",
    "clave": "camping-madre-agua.desc",
-   "es": "Campamento oficial del Cabildo de Tenerife en Granadilla de Abona, en el Parque Natural de la Corona Forestal. Enclave remoto y tranquilo en el pinar del sur. Para campamentos de grupos (colegios, asociaciones) con autorización previa (se solicita en Tenerife ON).",
+   "es": "⚠️ Cerrado temporalmente por trabajos de reparación y mantenimiento, según Tenerife ON. Campamento oficial del Cabildo de Tenerife en Granadilla de Abona, en el Parque Natural de la Corona Forestal. Enclave remoto y tranquilo en el pinar del sur. Para campamentos de grupos (colegios, asociaciones) con autorización previa (se solicita en Tenerife ON).",
    "forma": "texto",
-   "ro": "Tabăra oficială a Cabildo de Tenerife (consiliul insular) din Granadilla de Abona, în Parcul Natural Corona Forestal. Un loc izolat și liniștit, în pădurea de pini din sud. Pentru tabere de grup (școli, asociații), cu autorizație prealabilă (se solicită pe Tenerife ON)."
+   "ro": "⚠️ Închisă temporar pentru lucrări de reparații și întreținere, potrivit Tenerife ON. Tabăra oficială a Cabildo de Tenerife (consiliul insular) din Granadilla de Abona, în Parcul Natural Corona Forestal. Un loc izolat și liniștit, în pădurea de pini din sud. Pentru tabere de grup (școli, asociații), cu autorizație prealabilă (se solicită pe Tenerife ON)."
   },
   {
    "tabla": "places",
@@ -965,9 +965,9 @@
   {
    "tabla": "places",
    "clave": "camping-la-caldera.desc",
-   "es": "Zona de acampada oficial del Cabildo de Tenerife en La Orotava. Está en el Parque Natural de la Corona Forestal. Punto de partida de varios senderos por el bosque. Junto a un área recreativa con baños, fogones y agua. Acampada gratuita con permiso previo (se reserva en Tenerife ON).",
+   "es": "⚠️ Cerrada temporalmente por trabajos forestales, según Tenerife ON. Zona de acampada oficial del Cabildo de Tenerife en La Orotava. Está en el Parque Natural de la Corona Forestal. Punto de partida de varios senderos por el bosque. Junto a un área recreativa con baños, fogones y agua. Acampada gratuita con permiso previo (se reserva en Tenerife ON).",
    "forma": "texto",
-   "ro": "Zona de campare oficială a Cabildo de Tenerife (consiliul insular) din La Orotava. Se află în Parcul Natural Corona Forestal. Punct de plecare pentru mai multe trasee prin pădure. Lângă o zonă de agrement cu toalete, grătare și apă. Campare gratuită, cu permis prealabil (se rezervă pe Tenerife ON)."
+   "ro": "⚠️ Închisă temporar pentru lucrări forestiere, potrivit Tenerife ON. Zona de campare oficială a Cabildo de Tenerife (consiliul insular) din La Orotava. Se află în Parcul Natural Corona Forestal. Punct de plecare pentru mai multe trasee prin pădure. Lângă o zonă de agrement cu toalete, grătare și apă. Campare gratuită, cu permis prealabil (se rezervă pe Tenerife ON)."
   },
   {
    "tabla": "places",
@@ -1070,9 +1070,9 @@
   {
    "tabla": "places",
    "clave": "camping-las-hayas.desc",
-   "es": "⚠️ Cerrada temporalmente por obras, según Tenerife ON. Zona de acampada oficial del Cabildo de Tenerife en Icod de los Vinos. Está en el Parque Natural de la Corona Forestal. Acceso por pista de tierra: mejor con 4x4. Junto a un área recreativa con baños, fogones y agua. Acampada gratuita con permiso previo (se reserva en Tenerife ON).",
+   "es": "Zona de acampada oficial del Cabildo de Tenerife en Icod de los Vinos. Está en el Parque Natural de la Corona Forestal. Acceso por pista de tierra: mejor con 4x4. Junto a un área recreativa con baños, fogones y agua. Acampada gratuita con permiso previo (se reserva en Tenerife ON).",
    "forma": "texto",
-   "ro": "⚠️ Închisă temporar pentru lucrări, potrivit Tenerife ON. Zona de campare oficială a Cabildo de Tenerife (consiliul insular) din Icod de los Vinos. Se află în Parcul Natural Corona Forestal. Acces pe un drum de pământ: mai bine cu un 4x4. Lângă o zonă de agrement cu toalete, grătare și apă. Campare gratuită, cu permis prealabil (se rezervă pe Tenerife ON)."
+   "ro": "Zona de campare oficială a Cabildo de Tenerife (consiliul insular) din Icod de los Vinos. Se află în Parcul Natural Corona Forestal. Acces pe un drum de pământ: mai bine cu un 4x4. Lângă o zonă de agrement cu toalete, grătare și apă. Campare gratuită, cu permis prealabil (se rezervă pe Tenerife ON)."
   },
   {
    "tabla": "places",
@@ -1378,9 +1378,9 @@
   {
    "tabla": "places",
    "clave": "teatro-guimera.desc",
-   "es": "⚠️ Cerrado por obras de rehabilitación desde 2025; está previsto que reabra en 2028. El teatro más antiguo e importante de Canarias, inaugurado en 1851. Arquitectura neoclásica. Declarado Bien de Interés Cultural.",
+   "es": "⚠️ Cerrado por obras de rehabilitación desde 2025; la reapertura, prevista para 2028, puede retrasarse. El teatro más antiguo e importante de Canarias, inaugurado en 1851. Arquitectura neoclásica. Declarado Bien de Interés Cultural.",
    "forma": "texto",
-   "ro": "⚠️ Închis pentru lucrări de reabilitare din 2025; redeschiderea este prevăzută pentru 2028. Cel mai vechi și mai important teatru din Insulele Canare, inaugurat în 1851. Arhitectură neoclasică. Declarat Bun de interes cultural."
+   "ro": "⚠️ Închis pentru lucrări de reabilitare din 2025; redeschiderea, prevăzută pentru 2028, ar putea întârzia. Cel mai vechi și mai important teatru din Insulele Canare, inaugurat în 1851. Arhitectură neoclasică. Declarat Bun de interes cultural."
   },
   {
    "tabla": "places",
@@ -1938,9 +1938,9 @@
   {
    "tabla": "places",
    "clave": "playa-barqueros-buenavista.desc",
-   "es": "Playa de arena negra volcánica en Buenavista del Norte, a 16 min a pie desde el centro del pueblo. Pequeña y recogida, con ambiente totalmente local y pocas masas. Rodeada de acantilados y palmeras. Sin servicios. Aguas a veces revueltas — nadar con precaución. Un rincón auténtico del noroeste de Tenerife.",
+   "es": "⚠️ Cerrada desde 2009 por peligro de derrumbe del acantilado: el acceso está prohibido, y en julio de 2026 seguía así. Playa pequeña de arena negra volcánica en Buenavista del Norte, al pie del acantilado. Sin servicios y con oleaje fuerte.",
    "forma": "texto",
-   "ro": "Plajă cu nisip negru vulcanic în Buenavista del Norte, la 16 min de mers pe jos din centrul localității. Mică și ferită, cu o atmosferă complet locală și puțină aglomerație. Înconjurată de faleze și palmieri. Fără servicii. Apele sunt uneori agitate — înotați cu prudență. Un colț autentic din nord-vestul insulei Tenerife."
+   "ro": "⚠️ Închisă din 2009 din cauza pericolului de prăbușire a falezei: accesul este interzis, iar în iulie 2026 era în continuare așa. Plajă mică cu nisip negru vulcanic în Buenavista del Norte, la poalele falezei. Fără servicii și cu valuri puternice."
   },
   {
    "tabla": "places",
@@ -3457,9 +3457,9 @@
   {
    "tabla": "places",
    "clave": "playa-tabaiba.desc",
-   "es": "Playa urbana de Tabaiba con una piscina de agua de mar al lado, buena para niños. Es punto de buceo desde tierra y hay varios centros en la zona. Aparcamiento escaso a mediodía.",
+   "es": "⚠️ La piscina de agua de mar, el charco de Tabaiba, está cerrada por obras desde principios de 2026, y no consta que haya reabierto (diciembre de 2026). Playa urbana de Tabaiba y punto de buceo desde tierra, con varios centros en la zona. Aparcamiento escaso a mediodía.",
    "forma": "texto",
-   "ro": "Plaja urbană din Tabaiba, cu o piscină cu apă de mare alături, bună pentru copii. Este un punct pentru scufundări de pe mal și în zonă există mai multe centre de scufundare. Parcare puțină la prânz."
+   "ro": "⚠️ Piscina cu apă de mare, Charco de Tabaiba, este închisă pentru lucrări de la începutul anului 2026 și nu există informații că s-ar fi redeschis (decembrie 2026). Plaja urbană din Tabaiba și punct pentru scufundări de pe mal, cu mai multe centre de scufundare în zonă. Parcare puțină la prânz."
   },
   {
    "tabla": "places",

@@ -15988,6 +15988,44 @@ veinte, vistas.
 titsa.com da un 404; no hay fuente que diga por qué. En las fechas del horario la app no la ofrece; quitarla del todo
 lo decide Jerome.
 
+## Los avisos de cierre, al día (nota 172, 27 de diciembre)
+
+La app seguía diciendo que siete senderos del Teide estaban restringidos por hielo y nieve «desde el 1 de noviembre… aún no hay fecha de fin», y no
+proponía ni Montaña Blanca, ni Pico Viejo, ni la cumbre. Tenerife ON ya no lo publica: la noticia que era su fuente da error 404, y la restricción no sale en las
+fichas de los senderos, ni en las alertas, ni en las incidencias. Nadie se enteró: ese sitio no deja entrar al robot de los estados. Mirados ese día, uno a uno, los
+avisos de la app que salen de Tenerife ON:
+
+| Lugar | La app decía | Tenerife ON, el 27 de diciembre |
+|---|---|---|
+| Pico del Teide, Montaña Blanca, Pico Viejo y La Rambleta | restringidos, sin fecha de fin | sin restricción |
+| Zona de acampada y área recreativa de Las Hayas | cerradas por obras | abiertas |
+| Área recreativa de Chío | cerrada entre semana | abierta |
+| Área recreativa de La Laguneta Chica | cerrada desde el incendio de 2023 | abierta |
+| Zona de acampada de La Caldera, en caseta | nada | cerrada desde enero de 2025, por trabajos forestales |
+| Campamento Madre del Agua | nada | cerrado desde el 23 de noviembre, por obras |
+| Áreas recreativas de Los Frailes y la Hoya del Abade | cerradas, pero sin su `estado`: se proponían igual | cerradas |
+
+También se proponían el Teatro Guimerá y el Palacio de Nava, que dicen en su texto que están cerrados; el Guimerá, además, puede no reabrir en 2028: las
+termitas han obligado a parar parte de las obras.
+
+Y dos playas que la app daba por buenas: **Los Barqueros** (Buenavista del Norte), con el acceso prohibido desde 2009 por peligro de derrumbe y sin una palabra en su ficha, que
+aconsejaba nadar con precaución; y la **piscina de agua de mar de Tabaiba**, «buena para niños», cerrada desde enero de 2026: el Ayuntamiento de El Rosario estaba
+acabando las obras en septiembre y no se ha encontrado que haya reabierto. Los avisos que no salen de Tenerife ON, comprobados ese mismo día, siguen igual: Benijo, Las Gaviotas y
+Los Patos, cerradas; el despegue de Izaña, cerrado; la Bodega Frontos, solo con reserva.
+
+Los siete cerrados que no llevaban `estado` (Los Frailes, la Hoya del Abade, La Caldera, Madre del Agua, el Guimerá, el Palacio de Nava y Los Barqueros) lo llevan ya, con su
+fuente y su fecha, y no se proponen. Y la cumbre del Teide, que sin la restricción volvía a
+«Organice su día» como una parada de una hora, no: se sube a pie desde La Rambleta y con autorización, y «Cómo llegar en coche» acaba ahora donde se aparca, en la base del
+Teleférico (`COCHE_HASTA`). Lo que está abierto y avisa de algo con una fecha (el PR-TF 2, tres tramos del GR-131 y la playa de Tabaiba) lleva `estado:"abierto"`, con su
+fuente: así lo mira también el robot.
+
+**Del hielo y la nieve queda la regla de siempre**, sin fecha, en las cuatro fichas del Teide y en tres respuestas del Asistente: con hielo o nieve el Cabildo puede cerrar
+esos siete senderos o dejarlos solo para personas expertas o con profesionales acreditados, y hay que mirar Tenerife ON el mismo día (resolución del Cabildo de octubre
+de 2026, apartado séptimo).
+
+**Que no vuelva a pasar.** `probar_estado.js` pide que la ficha que dice «Cerrada» al empezar, o que avisa con una fecha, lleve su estado: entonces sale en la incidencia
+semanal del robot en cuanto pasan catorce días sin comprobarla. Con la app de antes, ese control da once fichas en rojo.
+
 ## Notas 151 y 152: las guaguas de Navidad, Fiestas y ES-Alert (24 de diciembre)
 
 **De dónde sale.** Llegaron esa tarde en `notas-151-152-2026-12-24.zip`, con tres parches, hechos y medidos sobre
@@ -18969,7 +19007,7 @@ no la secundaria**.
 | Con alias de búsqueda, que los 3 filtros leen | **109** |
 | Con aviso `warn`, y su tipo existe en `WARN_I18N` | **119** · 0 huérfanos |
 | De esos, `warn:"mar"` | **50** |
-| URLs de lugar sin cifrar | **0** de 37 |
+| URLs de lugar sin cifrar | **0** de 44 |
 
 Cada cifra de esta tabla, y las dos del texto de abajo (los filtros del alias
 y las líneas con más de dos terminales), las coteja `auditar_datos.js`: si una

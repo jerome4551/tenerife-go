@@ -171,7 +171,7 @@
   "hours": "Otwarte przez cały rok"
  },
  "camping-madre-agua": {
-  "desc": "Oficjalne pole biwakowe Cabildo Teneryfy w Granadilla de Abona, w Parku Przyrody Corona Forestal. Odludne i spokojne miejsce w południowym borze sosnowym. Dla obozów grupowych (szkoły, stowarzyszenia) po uzyskaniu wcześniejszej zgody (wniosek przez Tenerife ON).",
+  "desc": "⚠️ Według Tenerife ON tymczasowo zamknięte z powodu prac naprawczych i konserwacyjnych. Oficjalne pole biwakowe Cabildo Teneryfy w Granadilla de Abona, w Parku Przyrody Corona Forestal. Odludne i spokojne miejsce w południowym borze sosnowym. Dla obozów grupowych (szkoły, stowarzyszenia) po uzyskaniu wcześniejszej zgody (wniosek przez Tenerife ON).",
   "cat": "Pole biwakowe · Granadilla de Abona · Cabildo",
   "hours": "Rezerwacja grupowa · Tenerife ON"
  },
@@ -181,7 +181,7 @@
   "hours": "Rezerwacja grupowa · Tenerife ON"
  },
  "camping-la-caldera": {
-  "desc": "Oficjalne pole namiotowe Cabildo Teneryfy w La Orotava. Leży w Parku Przyrody Corona Forestal. Punkt startowy kilku leśnych szlaków. Obok teren rekreacyjny z toaletami, paleniskami i wodą. Biwak bezpłatny za wcześniejszym zezwoleniem (rezerwacja przez Tenerife ON).",
+  "desc": "⚠️ Według Tenerife ON tymczasowo zamknięte z powodu prac leśnych. Oficjalne pole namiotowe Cabildo Teneryfy w La Orotava. Leży w Parku Przyrody Corona Forestal. Punkt startowy kilku leśnych szlaków. Obok teren rekreacyjny z toaletami, paleniskami i wodą. Biwak bezpłatny za wcześniejszym zezwoleniem (rezerwacja przez Tenerife ON).",
   "cat": "Pole namiotowe · La Orotava · Cabildo",
   "hours": "Wymagane wcześniejsze zezwolenie · rezerwacja przez Tenerife ON"
  },
@@ -206,7 +206,7 @@
   "hours": "Wymagane wcześniejsze zezwolenie · rezerwacja przez Tenerife ON"
  },
  "camping-las-hayas": {
-  "desc": "⚠️ Według Tenerife ON tymczasowo zamknięte z powodu prac. Oficjalne pole namiotowe Cabildo Teneryfy w Icod de los Vinos. Leży w Parku Przyrody Corona Forestal. Dojazd drogą gruntową: lepiej samochodem 4x4. Obok teren rekreacyjny z toaletami, paleniskami i wodą. Biwak bezpłatny za wcześniejszym zezwoleniem (rezerwacja przez Tenerife ON).",
+  "desc": "Oficjalne pole namiotowe Cabildo Teneryfy w Icod de los Vinos. Leży w Parku Przyrody Corona Forestal. Dojazd drogą gruntową: lepiej samochodem 4x4. Obok teren rekreacyjny z toaletami, paleniskami i wodą. Biwak bezpłatny za wcześniejszym zezwoleniem (rezerwacja przez Tenerife ON).",
   "cat": "Pole namiotowe · Icod de los Vinos · Cabildo",
   "hours": "Wymagane wcześniejsze zezwolenie · rezerwacja przez Tenerife ON"
  },
@@ -284,7 +284,7 @@
   "cat": "Kościół · La Orotava · Barok"
  },
  "teatro-guimera": {
-  "desc": "⚠️ Zamknięty z powodu remontu od 2025 roku; ponowne otwarcie zaplanowano na 2028 rok. Najstarszy i najważniejszy teatr Wysp Kanaryjskich, otwarty w 1851 roku. Architektura klasycystyczna. Uznany za dobro kultury.",
+  "desc": "⚠️ Zamknięty z powodu remontu od 2025 roku; ponowne otwarcie, planowane na 2028 rok, może się opóźnić. Najstarszy i najważniejszy teatr Wysp Kanaryjskich, otwarty w 1851 roku. Architektura klasycystyczna. Uznany za dobro kultury.",
   "cat": "Teatr · Santa Cruz · Zabytkowy"
  },
  "teatro-leal-laguna": {

@@ -9,8 +9,19 @@
  * baño. Se queda en el mapa, con aviso de cierre». La Bodega Frontos,
  * «solo_reserva»: fuera del planificador. Y desde el 16 de noviembre de 2026
  * (nota 48), «restringido»: los senderos del Teide con hielo y nieve, que el
- * Cabildo deja solo para personas expertas o con guía acreditado; no es
+ * Cabildo dejo solo para personas expertas o con guía acreditado; no es
  * «cerrado», pero tampoco se propone mientras dure.
+ *
+ * LO QUE SE QUEDA VIEJO (27 de diciembre de 2026, nota 172). Aquella
+ * restriccion ya no estaba en Tenerife ON y la app la seguia dando «sin fecha
+ * de fin»: el robot de los estados no puede leer ese sitio. Y seis lugares
+ * decian en su texto que estaban cerrados y no llevaban estado: se proponian
+ * igual y nadie los miraba. Y otros tres cerrados, o cuatro con la piscina
+ * de Tabaiba, ni lo decian. Por eso:
+ *   · quien dice «Cerrada» al empezar, o da un aviso con fecha, lleva estado,
+ *     fuente y fecha: sale en la incidencia semanal del robot en cuanto pasan
+ *     catorce dias sin comprobarlo;
+ *   · y las fichas del Teide cuentan la regla de siempre, sin fecha.
  *
  * QUE MIRA, con su propia regla y no con la de la app:
  *   · los datos: cada estado es «abierto», «cerrado», «solo_reserva» o
@@ -61,11 +72,13 @@ const IDIOMAS = ((html.match(/SUPPORTED_LANGS\s*=\s*\[([^\]]*)\]/) || [, ''])[1]
 /* los dos que verifico Jerome el 30 de octubre de 2026 */
 const DE_JEROME = { 'playa-los-patos': 'cerrado', 'bodega-frontos-granadilla': 'solo_reserva' };
 const ESTADOS = ['abierto', 'cerrado', 'solo_reserva', 'restringido'];
-/* El Teide con hielo y nieve (Cabildo, desde el 1-11-2026, sin fecha de fin; nota 48): tres fichas que se sugerían,
-   ahora «restringido» y con el aviso; y La Rambleta, con el aviso pero sugerible (es el mirador del teleférico, no un
-   sendero). QUITAR este bloque, con el aviso de las fichas y su estado, cuando el Cabildo levante la restricción. */
-const TEIDE_HIELO = ['montana-blanca', 'ruta-pico-viejo', 'pico-teide-cumbre'];
-const TEIDE_HIELO_SOLO_AVISO = ['mir-rambleta-teide'];
+/* El Teide con hielo y nieve. La restriccion del 1-11-2026 (nota 48) ya no estaba en Tenerife ON el 27-12-2026 (nota 172): ni en las
+   fichas de los siete senderos, ni en las alertas, ni en las incidencias. Lo que queda es la regla de siempre (resolucion del Cabildo de
+   octubre de 2026, apartado septimo): la misma frase, al final de estas fichas y de tres respuestas del Asistente (tools/probar_faq.js).
+   SI EL CABILDO RESTRINGE OTRA VEZ: a las tres primeras, estado:"restringido" con su fuente y su fecha, y el aviso, con ⚠️, delante. */
+const TEIDE_HIELO = ['montana-blanca', 'ruta-pico-viejo', 'pico-teide-cumbre', 'mir-rambleta-teide'];
+/* Un aviso con fecha: «Desde el 1 de noviembre de 2026», «(diciembre de 2026)». Con «hoy», «sigue», «cerrad»… en la misma frase */
+const MES = '(?:enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|octubre|noviembre|diciembre) de 20\\d\\d';
 
 let malos = 0, total = 0;
 const caso = (nombre, ok, detalle) => {
@@ -175,7 +188,7 @@ const EN_LA_PAGINA = async () => {
    delante la frase del cierre. Se buscan por la palabra propia de su nombre (sin «Playa», «Faro»…). Las de aqui la
    llevan por otra cosa, una por una: el macizo de Teno, que no esta cerrado, y el Observatorio de Izaña. */
 const PALABRAS_COMUNES = new Set(('playa los las del de la el san norte noroeste costa virgen kayak surf avanzado area recreativa zona acampada'
-  + ' faro parapente despegue punta icod vinos llanos jose').split(' '));
+  + ' faro parapente despegue punta icod vinos llanos jose campamento caldera orotava madre agua granadilla teatro palacio laguna santa cruz buenavista').split(' '));
 const NOMBRAN_OTRA_COSA = { 'mov-05': 'Teno', 'exc-01': 'Teno', 'exc-03': 'Teno', 'pra-08': 'Teno', 'app-25': 'Izaña' };
 const PALABRA = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 const faq = {};
@@ -190,11 +203,12 @@ const NOMBRADOS = {
   es: [['playa de benijo', 'benijo'], ['benijo', 'benijo'], ['¿está abierta la playa de benijo?', 'benijo'], ['¿dónde está la playa de benijo?', 'benijo'], ['como llegar a benijo', 'benijo'],
     ['playas cerca de benijo', 'benijo'], ['qué hacer en benijo', 'benijo'], ['bañarse en benijo', 'benijo'], ['surf en benijo', 'surf-benijo'], ['playa de las gaviotas', 'playa-las-gaviotas'],
     ['restaurantes cerca de playa de las gaviotas', 'playa-las-gaviotas'], ['playa de los patos', 'playa-los-patos'], ['faro de teno', 'faro-teno'], ['kayak en teno', 'kayak-punta-teno'],
-    ['camping las hayas', 'camping-las-hayas'], ['barbacoa las hayas', 'ar-las-hayas'], ['parapente izaña', 'pp-izana'], ['pr-tf 51', 'sendero-prtf-51-punta-teno']],
-  en: [['benijo beach', 'benijo'], ['is benijo beach open', 'benijo'], ['how to get to benijo beach', 'benijo'], ['las gaviotas beach', 'playa-las-gaviotas'], ['los patos beach', 'playa-los-patos'],
+    ['camping la caldera', 'camping-la-caldera'], ['barbacoa los frailes', 'ar-los-frailes'], ['teatro guimerá', 'teatro-guimera'],
+    ['playa de los barqueros', 'playa-barqueros-buenavista'], ['parapente izaña', 'pp-izana'], ['pr-tf 51', 'sendero-prtf-51-punta-teno']],
+  en: [['benijo beach', 'benijo'], ['is benijo beach open', 'benijo'], ['how to get to benijo beach', 'benijo'], ['las gaviotas beach', 'playa-las-gaviotas'], ['los patos beach', 'playa-los-patos'], ['los barqueros beach', 'playa-barqueros-buenavista'],
     ['teno lighthouse', 'faro-teno'], ['surf benijo', 'surf-benijo'], ['paragliding izaña', 'pp-izana']],
   fr: [['plage de benijo', 'benijo'], ['la plage de benijo est-elle ouverte ?', 'benijo'], ['où est la plage de benijo', 'benijo'], ['plage de las gaviotas', 'playa-las-gaviotas'], ['phare de teno', 'faro-teno']],
-  de: [['strand benijo', 'benijo'], ['ist der strand von benijo offen', 'benijo'], ['wo ist der strand benijo', 'benijo'], ['strand los patos', 'playa-los-patos'], ['campingplatz las hayas', 'camping-las-hayas']],
+  de: [['strand benijo', 'benijo'], ['ist der strand von benijo offen', 'benijo'], ['wo ist der strand benijo', 'benijo'], ['strand los patos', 'playa-los-patos'], ['campingplatz la caldera', 'camping-la-caldera']],
   it: [['spiaggia di benijo', 'benijo'], ['la spiaggia di benijo è aperta?', 'benijo'], ['dove si trova la spiaggia di benijo', 'benijo'], ['spiaggia las gaviotas', 'playa-las-gaviotas'], ['faro di teno', 'faro-teno']],
   nl: [['strand benijo', 'benijo'], ['is het strand van benijo open', 'benijo'], ['waar is het strand van benijo', 'benijo'], ['strand los patos', 'playa-los-patos'], ['vuurtoren teno', 'faro-teno']],
   pl: [['plaża benijo', 'benijo'], ['czy plaża benijo jest otwarta', 'benijo'], ['jak dojechać na plażę benijo', 'benijo'], ['plaza las gaviotas', 'playa-las-gaviotas'], ['latarnia teno', 'faro-teno']],
@@ -336,19 +350,28 @@ const A_MANO = async ({ idiomas, primera, preguntas, puesta, nombrados, noNombra
     d.datos.length > 0 && malDato.length === 0, JSON.stringify(malDato));
   const jerome = Object.entries(DE_JEROME).map(([id, e]) => { const x = d.datos.find(y => y.id === id); return [id, e, x && x.estado]; });
   caso(`los de Jerome: ${jerome.map(([id, e]) => id + ', ' + e).join('; ')}`, jerome.every(([, e, v]) => e === v), JSON.stringify(jerome));
-  const teide = TEIDE_HIELO.map(id => { const x = d.datos.find(y => y.id === id); return [id, x && x.estado]; });
-  caso(`el Teide con hielo y nieve: ${TEIDE_HIELO.join(', ')}, «restringido» y fuera de las sugerencias`,
-    teide.every(([id, e]) => e === 'restringido' && d.noSugeribles.includes(id)), JSON.stringify(teide));
-  const rambleta = TEIDE_HIELO_SOLO_AVISO.map(id => [id, (d.datos.find(y => y.id === id) || {}).estado, d.noSugeribles.includes(id)]);
-  caso(`${TEIDE_HIELO_SOLO_AVISO.join(', ')}: sin estado, se sigue sugiriendo`, rambleta.every(([, e, no]) => e === undefined && !no), JSON.stringify(rambleta));
-  const sinAvisoTeide = [];
-  for (const L of IDIOMAS) for (const id of TEIDE_HIELO.concat(TEIDE_HIELO_SOLO_AVISO)) {
-    const desc = L === 'es' ? ((html.split('id:"' + id + '"')[1] || '').match(/desc:\{ es:"([^"]*)"/) || [])[1]
-      : (JSON.parse(fs.readFileSync(path.join(RAIZ, 'idiomas', L + '.json'), 'utf8'))[id] || {}).desc;
-    if (!desc || !desc.startsWith('⚠️') || !desc.includes('PNT 07') || !desc.includes('Tenerife ON')) sinAvisoTeide.push(L + ' ' + id);
+  const enIdioma = (L, id) => L === 'es' ? ((html.split('id:"' + id + '"')[1] || '').match(/desc:\{ es:"([^"]*)"/) || [])[1]
+    : (JSON.parse(fs.readFileSync(path.join(RAIZ, 'idiomas', L + '.json'), 'utf8'))[id] || {}).desc;
+  const restringe = id => (d.datos.find(y => y.id === id) || {}).estado === 'restringido';
+  const malTeide = [];
+  for (const L of IDIOMAS) {
+    const t = TEIDE_HIELO.map(id => enIdioma(L, id) || '');
+    let n = 0; while (t.every(x => x.length > n && x[x.length - 1 - n] === t[0][t[0].length - 1 - n])) n++;
+    const regla = t[0].slice(t[0].length - n);   // lo que tienen las cuatro al final
+    if (!/PNT 07/.test(regla) || !/28/.test(regla) || (regla.match(/Tenerife ON/g) || []).length < 2 || /20[0-9][0-9]/.test(regla)) malTeide.push(L + ': no acaban con la regla del hielo: ' + regla.slice(0, 80));
+    TEIDE_HIELO.forEach((id, i) => { if (t[i].startsWith('⚠️') !== restringe(id)) malTeide.push(L + ' ' + id + (restringe(id) ? ': restringido y sin aviso' : ': aviso sin estar restringido')); });
   }
-  caso(`las ${TEIDE_HIELO.length + TEIDE_HIELO_SOLO_AVISO.length} fichas del Teide llevan delante el aviso del Cabildo (⚠️, PNT 07…, Tenerife ON) en los ${IDIOMAS.length} idiomas`,
-    sinAvisoTeide.length === 0, sinAvisoTeide.join(', '));
+  caso(`el Teide con hielo o nieve: ${TEIDE_HIELO.join(', ')} acaban con la misma regla, sin fecha, en los ${IDIOMAS.length} idiomas; y el aviso delante, solo si están «restringido» (hoy, ${TEIDE_HIELO.filter(restringe).length})`,
+    malTeide.length === 0, malTeide.join(' / '));
+  /* lo que dice que esta cerrado, o avisa con una fecha, lleva su estado: si no, se propone igual y el robot no lo mira */
+  const sinEstado = [];
+  const trozos = html.slice(html.indexOf('const places = ['), html.indexOf('\n];', html.indexOf('const places = ['))).split(/\n(?= {2}\{ id:")/).slice(1);
+  for (const b of trozos) {
+    const id = (b.match(/id:"([^"]+)"/) || [])[1], t = (b.match(/desc:\{ es:"([^"]*)"/) || [, ''])[1], est = (b.match(/\bestado:"([^"]*)"/) || [])[1];
+    if (/^⚠️ (?:Cerrad[oa]|Sin acceso)/.test(t) && est !== 'cerrado') sinEstado.push(id + ' dice que está cerrado y su estado es ' + (est || 'ninguno'));
+    for (const f of t.split(/(?<=[.!?]) /)) if (new RegExp('(?:[Dd]esde el \\d+ de |\\()' + MES).test(f) && /cerrad|cortad|restring|aviso|obras|prohíb|suspend/i.test(f) && !est) sinEstado.push(id + ' avisa con fecha y no tiene estado: ' + f.slice(0, 90));
+  }
+  caso(`de ${trozos.length} fichas, la que dice «Cerrada» o avisa con una fecha lleva su estado, su fuente y su fecha`, trozos.length > 1000 && sinEstado.length === 0, [...new Set(sinEstado)].join(' / '));
   const sinAviso = [];
   for (const L of IDIOMAS) for (const id of d.noSugeribles) {
     const desc = L === 'es' ? ((html.split('id:"' + id + '"')[1] || '').match(/desc:\{ es:"([^"]*)"/) || [])[1]
