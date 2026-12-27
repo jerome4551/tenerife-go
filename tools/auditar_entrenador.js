@@ -198,6 +198,42 @@ const huella = pasos => crypto.createHash('sha256').update(pasos.join('\n'), 'ut
   });
   ok(!sinPasos.length, 'cada coreografía tiene un tramo por cada paso de su ficha, en los once idiomas', sinPasos.slice(0, 6));
   ok(!otraFicha.length && Object.keys(E.huellas).length === ids.length, 'las fichas no han cambiado desde que se hicieron sus coreografías (la huella de los pasos en castellano)', otraFicha);
+  /* (nota 173) LO QUE SE MANTIENE. Los pasos que piden mantener 10 s o más llevan un cronómetro aparte (PRACTICA, en
+     80-reproductor.js). La tabla se coteja con los textos: cada paso suyo existe, sus segundos son los que dice su texto en los once
+     idiomas (las cifras; «un minuto» no lleva cifra) y sus posturas están en la secuencia de ese paso. Y al revés: no queda ningún
+     paso que pida mantener 10 s o más sin su cronómetro, ni ninguno con cronómetro que pida menos. «Si no aguanta 45 segundos sobre
+     una pierna…» es una condición, no algo que se mantenga ahí */
+  {
+    const PR = T.PRACTICA || {}, malPr = [], CONDICION = { 'cangrejo-bajando-escaleras': 1, 'salto-desde-primer-escalon': 1 };
+    const dice = (tx, n) => new RegExp('(^|[^0-9])' + n + '([^0-9]|$)').test(tx || '');
+    let nPr = 0, nVeces = 0;
+    Object.keys(PR).forEach(id => {
+      const co = T.COREO[id];
+      if (!co) { malPr.push(id + ': está en la tabla del cronómetro y no tiene vídeo'); return; }
+      PR[id].forEach(h => {
+        nPr++; nVeces += (h.en || [0]).length;
+        const es = (TX.es[id] || [0, []])[1][h.p - 1], a = (co.pasos || [])[h.p - 1], aqui = id + ', paso ' + h.p;
+        if (!es) { malPr.push(aqui + ': no existe'); return; }
+        if (!(Array.isArray(h.s) && h.s.length === 2 && h.s[0] >= 10 && h.s[0] <= h.s[1] && h.s[1] <= 120)) malPr.push(aqui + ': sus segundos (' + h.s + ')');
+        LANGS.forEach(l => {
+          const tx = (TX[l][id] || [0, []])[1][h.p - 1];
+          if (!dice(tx, h.s[0])) malPr.push(aqui + ' (' + l + '): su texto no dice ' + h.s[0]);
+          else if (h.s[1] !== h.s[0] && !dice(tx, h.s[1]) && !(h.s[1] === 60 && !dice(es, 60) && /minuto/.test(es))) malPr.push(aqui + ' (' + l + '): su texto no dice ' + h.s[1]);
+        });
+        if (h.en && !(a && a.sec)) malPr.push(aqui + ': dice en qué postura se mantiene y su paso no es una secuencia');
+        else if (h.en) h.en.forEach(nom => { if (nom !== (a.desde || co.inicio || 'a') && !a.sec.some(q => q[0] === nom)) malPr.push(aqui + ': la postura «' + nom + '» no está en su secuencia'); });
+        if (h.en && h.en.length > 2 || (h.otra && h.otra !== 'pos')) malPr.push(aqui + ': más de dos posturas, u «otra» que no es «pos»');
+      });
+    });
+    ids.forEach(id => ((TX.es[id] || [0, []])[1] || []).forEach((tx, k) => {
+      const m = /(\d+)(?:\s*(?:-|–|a|o|y)\s*\d+)?\s+segundos/.exec(tx);
+      if (!m || CONDICION[id]) return;
+      const pide = Number(m[1]), tiene = (PR[id] || []).some(h => h.p === k + 1);
+      if (pide >= 10 && !tiene) malPr.push(id + ', paso ' + (k + 1) + ': pide mantener ' + pide + ' s y no tiene cronómetro (PRACTICA, en 80-reproductor.js)');
+      if (pide < 10 && tiene) malPr.push(id + ', paso ' + (k + 1) + ': tiene cronómetro y pide ' + pide + ' s');
+    }));
+    ok(!malPr.length && nPr >= 50, 'lo que se mantiene (nota 173): la tabla del cronómetro (' + nPr + ' pasos de ' + Object.keys(PR).length + ' vídeos; ' + nVeces + ' veces, con sus dos lados) casa con las fichas: cada paso existe, sus segundos son los de su texto en los once idiomas y sus posturas están en su secuencia; y no queda ningún paso que pida mantener 10 s o más sin su cronómetro', malPr.slice(0, 8));
+  }
   ok(ids.every(id => E.tiene(id, TX.es[id][1].length)) && !E.tiene(ids[0], TX.es[ids[0]][1].length + 1) && !E.tiene('no-existe') && !E.tiene('toString') && !E.tiene('constructor'),
     'tiene(id, pasos): sí con los pasos de la ficha; no con otros, ni con un ejercicio sin coreografía');
   /* (15-11-2026) el índice con el que «Su cuerpo» pone 🎬 en las listas sin pedir este módulo: los mismos ejercicios, y con
@@ -749,6 +785,35 @@ const huella = pasos => crypto.createHash('sha256').update(pasos.join('\n'), 'ut
         if (r.mal.length) malM.push(idsVideo[i] + ' (' + l + '): ' + r.mal.slice(0, 2).join(' · '));
       }
       ok(!malM.length && nM === idsVideo.length, 'los mandos dicen lo que hacen (nota 170), en los ' + nM + ' vídeos y con sus botones: el de abajo, la zona del centro y el botón grande anuncian lo mismo que harían al pulsarlos (al montar, en marcha, en pausa, al acabar y al volver atrás desde el final), el botón grande solo se ve en la portada y al acabar (en pausa dentro de un paso no tapa el ejercicio) y la cámara lenta va a lo que pone su botón, la mitad', malM.slice(0, 8));
+    }
+    /* (nota 173) el cronómetro de lo que se mantiene, con sus botones de verdad, en cada vídeo (en los que no piden mantener nada, que no
+       sale; y en todos, que la tarjeta del paso no cambia de alto de un tramo a otro) */
+    {
+      const malC = []; let nC = 0, conC = 0; const tot = { veces: 0, segundos: 0, cambios: 0 };
+      for (let i = 0; i < idsVideo.length; i++) {
+        const l = i % 3 === 0 ? LANGS[1 + (i / 3) % (LANGS.length - 1)] : 'es';
+        if (!await pg.evaluate(a => window.montar(a[0], a[1], 'dia'), [idsVideo[i], l])) { malC.push(idsVideo[i] + ': no se monta'); continue; }
+        let r;
+        try { r = await pg.evaluate(() => window.practica()); } catch (e) { malC.push(idsVideo[i] + ' (' + l + '): ' + String(e).slice(0, 200)); continue; }
+        nC++; if (r.n.veces) conC++;
+        for (const k in tot) tot[k] += r.n[k];
+        if (r.mal.length) malC.push(idsVideo[i] + ' (' + l + '): ' + r.mal.slice(0, 2).join(' · '));
+      }
+      const deTabla = idsVideo.filter(id => (T.PRACTICA || {})[id]).length;
+      ok(!malC.length && nC === idsVideo.length && conC === deTabla && (PARCIAL || conC >= 50),
+        'el cronómetro de lo que se mantiene (nota 173), con sus botones, en los ' + nC + ' vídeos: su botón sale en los pasos que piden mantener y en el cierre de sus vídeos (' + conC + '), con sus segundos, y en los demás no sale; la tarjeta del paso no cambia de alto de un tramo a otro ni con él; desde el cierre se prepara, Jérôme está en la postura de la tabla, quieto y respirando, cuenta el tiempo de verdad (' + tot.veces + ' veces, ' + tot.segundos + ' s), la ficha se pone dorada al llegar al mínimo, al llegar al máximo pasa al otro lado (' + tot.cambios + ' cambios, con Jérôme haciéndolos) o acaba parado con «Repetir»; la pausa lo para y lo sigue, el botón de la tarjeta pasa a lo siguiente o termina, irse a otro paso lo deja y reproducir tras acabar vuelve al vídeo de siempre', malC.slice(0, 8));
+    }
+    /* (nota 173) la voz, con una de mentira (Chromium sin cabeza no tiene ninguna), en uno de cada doce vídeos */
+    {
+      const malV = []; let nV = 0;
+      for (let i = 0; i < idsVideo.length; i += 12) {
+        const l = i % 3 === 0 ? LANGS[1 + (i / 3) % (LANGS.length - 1)] : 'es';
+        if (!await pg.evaluate(a => window.montar(a[0], a[1], 'dia'), [idsVideo[i], l])) { malV.push(idsVideo[i] + ': no se monta'); continue; }
+        let v;
+        try { v = await pg.evaluate(() => window.vozParada()); } catch (e) { malV.push(idsVideo[i] + ' (' + l + '): ' + String(e).slice(0, 200)); continue; }
+        nV++; if (v.mal.length) malV.push(idsVideo[i] + ' (' + l + '): ' + v.mal.slice(0, 2).join(' · '));
+      }
+      ok(!malV.length && nV >= Math.min(idsVideo.length, 1), 'la voz no repite la frase que ya dijo entera (nota 173), con una voz de mentira y en ' + nV + ' vídeos: la que la pausa corta se vuelve a decir al seguir; la que ya se dijo entera, no; y al pasar de paso se dice la nueva', malV.slice(0, 8));
     }
     /* la cabeza: una sola, con volumen, vista desde todos los lados */
     await pg.evaluate(a => window.montar(a, 'es', 'dia'), ids[0]);

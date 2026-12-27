@@ -2382,7 +2382,82 @@ nota 168; los muebles, en la 169).
   castellano y rotando por los otros diez idiomas), y el cierre que no se lleva una repetición sin haberla enseñado entera, en
   los dos pases de cada vídeo.
 
+## El cronómetro de lo que se mantiene (nota 173, 27 de diciembre de 2026)
+
+La auditoría V13 marcó 41 pasos (la marca H) que piden mantener una postura mucho más de lo que dura su paso en el vídeo: «mantenga
+al menos 30 segundos», y el paso dura 4,4 s. No es un fallo (un vídeo enseña el gesto; el paso dura lo que se tarda en leerlo),
+pero quien quiere hacerlo de verdad se queda sin nadie que le cuente los segundos. La V13 proponía «un temporizador separado y
+acciones de pausa y cambio de lado». Jerome, el 27-12: «verifica que es la mejor solución y aplícala».
+
+**Por qué esta y no otra.** Alargar los pasos a lo que piden (hasta 60 s, y por dos lados) convertiría la demostración en dos
+minutos de Jérôme quieto para todo el mundo. Un rótulo que diga «es una muestra» no ayuda a hacerlo. Un temporizador en la ficha,
+fuera del vídeo, cuenta pero no enseña la postura (y `modulos/cuerpo.js` lo tiene otra nota entre manos). **Un cronómetro aparte
+dentro del propio vídeo** deja la demostración como está y, para practicar, pone a Jérôme en la postura y cuenta con él. Y
+casa con la posición del ACSM de 2011 (Garber et al., Med Sci Sports Exerc; la app ya la cita como fuente): un estiramiento
+estático se mantiene de 10 a 30 s (de 30 a 60 en personas mayores) y se repite de 2 a 4 veces. Lo que cuenta es el tiempo
+mantenido, que es justo lo que un vídeo de muestra no da. (Comprobado el 27-12-2026 contra el resumen de la Universidad de
+Nuevo México y la página del ACSM sobre sus pautas de flexibilidad.)
+
+**Qué pasos lo llevan**: los que piden mantener **10 s o más** (59 pasos de 56 vídeos; con sus dos lados, 89 veces). Los de
+menos («mantenga 5 segundos y baje») se cuentan como una repetición y el vídeo ya los enseña casi enteros. Van en una tabla,
+`PRACTICA`, en `80-reproductor.js` (no en cada coreografía: así no se tocan los ficheros `7x`), por ejercicio:
+
+    'estiramiento-cuello-botella': [{ p: 3, s: [30, 30], en: ['b', 'b2'] }],
+    'gato-vaca': [{ p: 2, s: [10, 15], en: ['g'] }, { p: 3, s: [10, 15], en: ['v'] }],
+    'letras-t-l-brazos': [{ p: 3, s: [20, 20], en: ['l', 't'], otra: 'pos' }],
+
+- `p`, el paso; `s`, el mínimo y el máximo que dice su texto («de 20 a 30 segundos»: `[20, 30]`).
+- `en`, en qué postura de la secuencia de ese paso se mantiene. Con dos, la segunda es el otro lado (con `otra: 'pos'`, la otra
+  posición), y **el paso de una a otra lo enseña la propia secuencia**: Jérôme hace el cambio. Sin `en` (un paso que es una
+  postura), donde se enseña el paso en pausa.
+- **Al hacer un vídeo nuevo**: si un paso pide mantener 10 s o más, se apunta aquí. Si no, `auditar_entrenador.js` lo dice (en
+  rojo): coteja la tabla con los textos de las fichas en los once idiomas, en los dos sentidos.
+
+**Cómo es** (`practicar`, `avanzarPract`):
+
+- El botón («Cronómetro · 20–30 s») sale en la tarjeta del paso, bajo el texto, **en el paso que pide mantener y en el cierre**
+  («¡Su turno!»: es el momento). En los demás vídeos no sale.
+- Al pulsarlo: unos segundos para colocarse (`PREPARA`, 5), con Jérôme ya en la postura; después cuenta **hacia arriba**, en una
+  ficha grande arriba a la derecha (se mira desde el suelo, a un par de metros), hasta el máximo que dice el paso. Al llegar al
+  mínimo («de 20 a 30»: a los 20) la ficha se pone dorada y el móvil vibra: ya vale, y se puede seguir hasta el máximo.
+- Jérôme se queda en la postura **quieto pero vivo**: el reloj de su secuencia no corre (`dir.vel = 0`) y sigue respirando.
+- Con otro lado u otra posición: «El otro lado», Jérôme hace el cambio (la secuencia del paso desde que deja la primera postura
+  hasta que llega a la segunda; entre dos pasos, los pasos que haya entre ellos), se dejan unos segundos para asentarse
+  (`ASIENTA`, 3) y vuelve a contar. Al acabar, «¡Hecho!», con el vídeo parado ahí y «Repetir».
+- **Pausa y cambio de lado**: el botón de reproducir y el toque en el dibujo paran y siguen (el cronómetro con ellos); el botón de
+  la tarjeta pasa ya al otro lado, o termina. Irse a otro paso lo deja, y reproducir tras «¡Hecho!» vuelve al vídeo de siempre.
+- Cuenta **el tiempo de verdad** (no el de los cuadros: el vídeo, si el móvil no puede, va más despacio; el cronómetro no). Lo que
+  se haya estado fuera (la pantalla apagada, otra app) no lo cuenta. Mientras cuenta, **la pantalla no se apaga** (donde el
+  navegador deja pedirlo: `navigator.wakeLock`, como en el cielo y en el mirador).
+- Para quien no mira: cada cambio (prepárese, los segundos que tocan, el mínimo, el otro lado, hecho) se le dice al lector de
+  pantalla (`pasoL`) y, con la voz puesta, lo dice Jérôme. El botón de la tarjeta no se lee solo al cambiar (`aria-live="off"`).
+- Ocho textos nuevos en `ENT_UI`, en los once idiomas, con el trato de cada uno (en italiano y en polaco los pasos van en
+  infinitivo: «Prepararsi», «Przygotować się»). **Sin revisión de un nativo.**
+
+**La tarjeta del paso ya no cambia de alto** (salió al medir lo anterior, y es de todos los vídeos). `medir` fija el alto de la
+tarjeta al del paso más largo para que los mandos no se muevan, pero medía el texto de un tirón y luego se escribe palabra a
+palabra: las líneas se parten de otra manera y un paso podía ocupar una línea más de la medida; y no medía ni la portada ni el
+cierre. A 320 px, la tarjeta cambiaba de alto de un tramo a otro (y los mandos subían y bajaban) en 113 de los 859 vídeos en
+castellano (hasta 28 px), en 56 en alemán (hasta 52) y en 499 en chino (hasta 41). Ahora se mide como se escribe (`enPalabras`),
+con la portada, el cierre y el botón del cronómetro donde sale: en ninguno.
+
+**Dos controles nuevos** en `auditar_entrenador.js` (96): la tabla contra las fichas, sin navegador (sección 1), y
+`window.practica` (sección 2): el botón donde debe y solo ahí, la tarjeta que no cambia de alto, y el cronómetro entero con sus
+botones de verdad, de la preparación a «¡Hecho!», con la pausa, el cambio de lado, la salida y la cámara lenta.
+
+**Encima de la pausa de la nota 168.** El cronómetro se hizo con otra pausa debajo (la de esta misma nota, retirada al llegar
+la 168) y se ha pasado a la suya: donde no hay postura dicha, mantiene donde la 168 enseña el paso parado (`vaDe`), que es el
+mismo instante en las 89 veces; y con el cronómetro puesto, en pausa no salen ni la lupa, ni la barra de mover a Jérôme (lo
+sacaría de la postura que se está manteniendo), ni el rótulo «En pausa» (lo que pasa lo dice su ficha).
+
 ## La voz
+
+**La frase que ya se dijo entera no se repite al seguir tras una pausa** (nota 173; la auditoría V13: «evitar la doble lectura
+de la frase»). `reproducir` volvía a decir la frase pendiente, y pendiente seguía aunque ya se hubiera dicho hasta el final.
+Ahora deja de estarlo cuando acaba (`onend`, en `decir`); la que la pausa corta se sigue volviendo a decir, porque `callar` la
+suelta antes de cortarla. Control: `window.vozParada`, con una voz de mentira (Chromium sin cabeza no tiene ninguna), en uno
+de cada doce vídeos. Sin el arreglo falla en todos los que se prueban.
+
 
 Es la del aparato (Web Speech), pero **elegida** (`vocesDe`, en `80-reproductor.js`): un iPhone enseña a las webs, lo
 primero de cada idioma, las voces «Eloquence» (Eddy, Flo, Grandma, Grandpa, Reed, Rocko, Sandy, Shelley), un

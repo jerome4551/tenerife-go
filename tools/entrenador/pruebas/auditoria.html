@@ -28,6 +28,151 @@ window.montar = function (id, lang, tema) {
   return window.R ? { pasos: t[1], nombre: t[0], dur: window.R.tramos.reduce(function (a, q) { return a + q.dur; }, 0),
     durs: window.R.tramos.filter(function (q) { return q.tipo === 'paso'; }).map(function (q) { return q.dur; }) } : null;
 };
+/* (nota 173) LA VOZ NO REPITE LA FRASE QUE YA DIJO ENTERA. Con una voz de mentira (aquí no hay ninguna): la frase que la pausa
+   corta se vuelve a decir al seguir; la que ya se dijo entera, no; y al pasar de paso se dice la nueva. */
+window.vozParada = function () {
+  var R = window.R, dichas = [], ultima = null, mal = [], antesS = Object.getOwnPropertyDescriptor(window, 'speechSynthesis'), antesU = window.SpeechSynthesisUtterance, N = R.tramos.length;
+  var falsa = { getVoices: function () { return [{ lang: (window.TG_VOZ && window.TG_VOZ.locale(R.idioma)) || { es: 'es-ES', en: 'en-GB', fr: 'fr-FR', de: 'de-DE', it: 'it-IT', nl: 'nl-NL', zh: 'zh-CN', zht: 'zh-TW', bg: 'bg-BG', pl: 'pl-PL', ro: 'ro-RO' }[R.idioma], name: 'Voz de la auditoría', voiceURI: 'auditoria', localService: true }]; },
+    speak: function (u) { dichas.push(u.text); ultima = u; if (u.onstart) u.onstart(); }, cancel: function () {}, addEventListener: function () {}, removeEventListener: function () {} };
+  Object.defineProperty(window, 'speechSynthesis', { value: falsa, configurable: true, writable: true });
+  window.SpeechSynthesisUtterance = function (t) { this.text = t; };
+  try {
+    R.voz(true);
+    if (!R.conVoz) return { mal: ['con una voz de mentira, la voz no se enciende'], dichas: 0 };
+    R.reproducir(); R.avanzar(1 / 30);
+    if (dichas.length !== 1) mal.push('al empezar se dicen ' + dichas.length + ' frases y no una');
+    R.irA(1); R.avanzar(1 / 30);
+    var n0 = dichas.length, frase = R.tramos[1].texto;
+    if (dichas[n0 - 1] !== frase) mal.push('al entrar en el paso 1 no se dice su frase');
+    R.pausar(); R.reproducir(); R.avanzar(1 / 30);
+    if (dichas.length !== n0 + 1 || dichas[n0] !== frase) mal.push('la frase que la pausa cortó no se vuelve a decir al seguir');
+    ultima.onend();
+    R.pausar(); R.reproducir(); R.avanzar(1 / 30);
+    if (dichas.length !== n0 + 1) mal.push('la frase que ya se dijo entera se vuelve a decir al seguir tras una pausa («' + dichas[dichas.length - 1].slice(0, 40) + '»)');
+    R.pausar(); R.irA(1); R.reproducir(); R.avanzar(1 / 30);
+    if (dichas.length !== n0 + 2 || dichas[n0 + 1] !== frase) mal.push('al volver a entrar en el paso, en pausa, y reproducir, no se dice su frase');
+    if (N > 3) { R.irA(2); R.avanzar(1 / 30); if (dichas[dichas.length - 1] !== R.tramos[2].texto) mal.push('al pasar al paso 2 no se dice su frase'); }
+    R.pausar();
+  } finally {
+    R.voz(false);
+    if (antesS) Object.defineProperty(window, 'speechSynthesis', antesS); else delete window.speechSynthesis;
+    window.SpeechSynthesisUtterance = antesU;
+  }
+  return { mal: mal, dichas: dichas.length };
+};
+/* (nota 173) EL CRONÓMETRO DE LO QUE SE MANTIENE. Con el vídeo recién montado y con sus botones de verdad:
+     1. el botón del cronómetro sale donde debe y solo ahí: en los pasos que piden mantener y en el cierre de esos vídeos, con sus
+        segundos; en los demás vídeos, nunca. Y la tarjeta del paso no cambia de alto por él;
+     2. desde el cierre, el cronómetro entero: se prepara (PREPARA s), Jérôme está en la postura de la tabla y quieto (el reloj de
+        su secuencia no corre) pero vivo (respira), cuenta hacia arriba el tiempo de verdad, la ficha se pone dorada al llegar al
+        mínimo, y al llegar al máximo pasa al otro lado (Jérôme hace el cambio y llega a su postura) o acaba; al acabar el vídeo
+        queda parado, con «Repetir», y reproducir vuelve al vídeo de siempre, a su velocidad;
+     3. la pausa lo para todo y al seguir sigue donde estaba; el botón de la tarjeta pasa ya al otro lado o termina; irse a
+        otro paso lo deja (y todo queda como estaba: la velocidad, la ficha, el botón); y a cámara lenta cuenta lo mismo.
+   Devuelve lo que no cuadra y cuánto ha mirado. */
+window.practica = function () {
+  var R = window.R, r = R.raiz, B = r.querySelectorAll('.tgv-btn'), play = B[1], sig = B[2], lento = B[3], b = R.bPract, d = R.dir, M = R.manten || [], N = R.tramos.length, mal = [], T = R.T, k, i, j, P, h;
+  var n = { veces: M.length, segundos: 0, cambios: 0 };
+  var seVe = function (e) { return !e.hidden && getComputedStyle(e).display !== 'none' && e.getBoundingClientRect().height > 0; };
+  var alto = function () { return Math.round(R.cajaPaso.getBoundingClientRect().height); };
+  if (!b) return { mal: ['no hay botón del cronómetro'], n: n };
+  /* 1. dónde sale */
+  R.gran.click(); R.avanzar(1 / 30); play.click();
+  var altos = {};
+  for (k = 0; k < N; k++) {
+    if (k) sig.click();
+    var t = R.tramos[k], debe = M.length > 0 && (t.tipo === 'cierre' || M.some(function (q) { return q.k === k; }));
+    if (seVe(b) !== debe) mal.push((t.tipo === 'paso' ? 'paso ' + (t.i + 1) : t.tipo) + ': el botón del cronómetro ' + (seVe(b) ? 'sale' : 'no sale'));
+    if (debe && b.textContent.indexOf(R.rango(M[R.mantenDe(k)].s)) < 0) mal.push((t.tipo === 'paso' ? 'paso ' + (t.i + 1) : t.tipo) + ': el botón no dice sus segundos («' + b.textContent + '»)');
+    if (debe && b.getBoundingClientRect().right > R.cajaPaso.getBoundingClientRect().right + 0.5) mal.push('el botón del cronómetro se sale de la tarjeta');
+    altos[alto()] = 1;
+  }
+  if (Object.keys(altos).length > 1) mal.push('la tarjeta del paso cambia de alto de un tramo a otro (' + Object.keys(altos).join(', ') + ' px)');
+  if (R.pract || !R.chipCrono.hidden) mal.push('hay cronómetro sin haberlo pedido');
+  if (!M.length || mal.length) return { mal: mal, n: n };
+  var alto0 = alto(), vel0 = d.vel;
+  /* avanza hasta que cambie la fase (o el lado); devuelve cuánto ha tardado */
+  var hasta = function (dt, tope) { var f = R.pract.fase, i0 = R.pract.i, s = 0; while (R.pract && R.suena && R.pract.fase === f && R.pract.i === i0 && s < tope) { R.avanzar(dt); s += dt; } return s; };
+  var enPostura = function (h, donde) {
+    var tau = R.dondeMantiene(h), a = R.tramos[h.k].accion;
+    if (R.n !== h.k) mal.push(donde + ': no está en el paso que se mantiene');
+    else if (tau != null && !(tau >= d.secT - 1e-6 ? d.modo === 'postura' || Math.abs(d.tau - tau) < 0.05 : d.modo === 'sec' && Math.abs(d.tau - tau) < 0.05)) mal.push(donde + ': Jérôme no está en la postura que se mantiene (' + d.modo + ', ' + d.tau.toFixed(2) + ' s y no ' + tau.toFixed(2) + ')');
+    else if (tau == null && d.modo !== 'postura' && d.modo !== 'rep') mal.push(donde + ': Jérôme no está en su postura');
+  };
+  /* 2. desde el cierre, entero */
+  b.click(); P = R.pract;
+  if (!P || P.fase !== 'prep' || !R.suena || P.i !== 0 || d.vel !== 0 || !seVe(R.chipCrono)) return { mal: ['desde el cierre, el cronómetro no arranca preparándose en lo primero que hay que mantener'], n: n };
+  if (R.chipPaso.textContent.indexOf(T('entCrono')) !== 0) mal.push('la ficha de arriba no dice que es el cronómetro');
+  if (R.pasoL.textContent.indexOf(T('entPrepare')) < 0) mal.push('al lector de pantalla no se le dice que se prepare');
+  for (i = 0; i < M.length && !mal.length; i++) {
+    h = M[i]; var donde = 'al mantener la ' + (i + 1) + '.ª vez';
+    var s = hasta(1 / 30, 30);
+    if (!R.pract || R.pract.fase !== 'mantiene' || R.pract.i !== i) { mal.push(donde + ': tras prepararse no se pone a contar'); break; }
+    if (Math.abs(s - (i ? R.constructor.PRACTICA.asienta : R.constructor.PRACTICA.prepara)) > 0.05 && !i) mal.push(donde + ': prepararse dura ' + s.toFixed(2) + ' s');
+    enPostura(h, donde);
+    if (alto() !== alto0) mal.push(donde + ': la tarjeta del paso cambia de alto con el cronómetro (' + alto() + ' y no ' + alto0 + ' px)');
+    if (R.pasoT.textContent.indexOf(R.rango(h.s)) !== 0) mal.push(donde + ': la tarjeta no dice cuánto («' + R.pasoT.textContent.slice(0, 30) + '»)');
+    /* quieto y vivo: dos segundos después la secuencia no ha corrido, la respiración sí, y la ficha cuenta dos */
+    var tau0 = d.tau, vida0 = d.vida.t, reloj0 = R.pract.t;
+    for (j = 0; j < 60; j++) R.avanzar(1 / 30);
+    if (d.tau !== tau0 || d.vel !== 0) mal.push(donde + ': Jérôme no se queda quieto (su secuencia avanza)');
+    if (!(d.vida.t > vida0 + 1.9)) mal.push(donde + ': Jérôme no respira');
+    if (Math.abs(R.pract.t - reloj0 - 2) > 1e-6 || R.chipCrono.textContent !== T('entSeg', { n: Math.floor(R.pract.t + 1e-6) })) mal.push(donde + ': a los dos segundos la ficha dice «' + R.chipCrono.textContent + '»');
+    /* la pausa: lo para todo, y al seguir sigue donde estaba */
+    play.click(); var enPausa = R.pract && !R.suena ? R.pract.t : -1;
+    if (enPausa < 0 || !seVe(b) || !seVe(R.chipCrono)) mal.push(donde + ': la pausa deja el cronómetro');
+    play.click(); R.avanzar(1 / 30);
+    if (!R.pract || !R.suena || Math.abs(R.pract.t - enPausa - 1 / 30) > 1e-6 || d.tau !== tau0) mal.push(donde + ': tras la pausa no sigue donde estaba');
+    /* hasta el mínimo: dorada; hasta el máximo: se acaba esta vez */
+    if (R.chipCrono.classList.contains('ya')) mal.push(donde + ': la ficha está dorada antes de llegar al mínimo');
+    if (h.s[0] < h.s[1]) {
+      while (R.pract.t < h.s[0] - 0.26) R.avanzar(0.25); for (j = 0; j < 10; j++) R.avanzar(1 / 30);
+      if (R.pract.fase !== 'mantiene' || R.pract.i !== i || !R.chipCrono.classList.contains('ya')) mal.push(donde + ': al llegar al mínimo (' + h.s[0] + ' s) la ficha no se pone dorada');
+    }
+    while (R.pract && R.pract.fase === 'mantiene' && R.pract.i === i && R.pract.t < h.s[1] - 0.26) R.avanzar(0.25);
+    s = R.pract.fase === 'mantiene' && R.pract.i === i ? R.pract.t + hasta(1 / 30, 2) : -1;
+    if (Math.abs(s - h.s[1]) > 0.04) mal.push(donde + ': mantener dura ' + s.toFixed(2) + ' s y no ' + h.s[1]);
+    n.segundos += h.s[1];
+    if (i < M.length - 1) {
+      P = R.pract;
+      if (!P || P.fase !== 'cambio' || P.i !== i + 1 || !R.suena) { mal.push(donde + ': al acabar no pasa a lo siguiente'); break; }
+      if (R.pasoT.textContent.indexOf(T(M[i + 1].otra)) !== 0) mal.push(donde + ': en el cambio la tarjeta no dice «' + T(M[i + 1].otra) + '»');
+      R.avanzar(1 / 30); if (d.vel !== 1 && P.cola.length && P.cola[0].espera == null) mal.push(donde + ': en el cambio Jérôme no se mueve');
+      s = hasta(1 / 30, 40); n.cambios++;
+      if (!R.pract || R.pract.fase !== 'prep') { mal.push(donde + ': el cambio no acaba (' + s.toFixed(1) + ' s)'); break; }
+      enPostura(M[i + 1], 'tras el cambio');
+      if (d.vel !== 0) mal.push('tras el cambio Jérôme no se queda quieto');
+    }
+  }
+  if (!mal.length) {
+    P = R.pract;
+    if (!P || P.fase !== 'hecho' || R.suena || R.chipCrono.textContent !== '\u2713' || b.textContent.indexOf(T('entRepetir')) < 0 || R.pasoT.textContent.indexOf(T('entHecho')) !== 0 || R.pasoL.textContent !== T('entHecho')) mal.push('al acabar no queda parado en «' + T('entHecho') + '» con «' + T('entRepetir') + '»');
+    if (alto() !== alto0) mal.push('al acabar, la tarjeta del paso cambia de alto');
+    play.click(); R.avanzar(1 / 30);
+    if (R.pract || !R.suena || d.vel !== vel0 || seVe(R.chipCrono) || R.n !== M[M.length - 1].k) mal.push('tras acabar, reproducir no vuelve al vídeo de siempre');
+    play.click();
+  }
+  /* 3. el botón de la tarjeta, irse a otro paso y la cámara lenta */
+  if (!mal.length) {
+    R.irA(M[0].k); b.click();
+    if (!R.pract || R.pract.i !== 0 || R.n !== M[0].k) mal.push('desde su paso, el cronómetro no arranca en él');
+    else {
+      hasta(1 / 30, 30); for (j = 0; j < 30; j++) R.avanzar(1 / 30);
+      b.click();
+      if (M.length > 1 ? !(R.pract && R.pract.fase === 'cambio' && R.pract.i === 1) : !(R.pract && R.pract.fase === 'hecho' && !R.suena)) mal.push('el botón de la tarjeta no ' + (M.length > 1 ? 'pasa a lo siguiente' : 'termina'));
+      if (R.pract && R.pract.fase === 'hecho') { b.click(); if (!R.pract || R.pract.fase !== 'prep' || !R.suena) mal.push('«' + T('entRepetir') + '» no vuelve a empezar'); }
+      lento.click(); R.avanzar(1 / 30);
+      var tp = R.pract ? R.pract.t : 0, fp = R.pract ? R.pract.fase + R.pract.i : ''; for (j = 0; j < 15; j++) R.avanzar(1 / 30);
+      if (R.pract && R.pract.fase + R.pract.i === fp && R.pract.fase !== 'cambio' && Math.abs(R.pract.t - tp - 0.5) > 1e-6) mal.push('a cámara lenta el cronómetro no cuenta el tiempo de verdad');
+      sig.click();
+      if (R.pract || seVe(R.chipCrono) || d.vel !== 0.5) mal.push('irse a otro paso no deja el cronómetro como estaba (velocidad ' + d.vel + ')');
+      lento.click();
+      if (d.vel !== 1) mal.push('tras el cronómetro, la cámara lenta no se quita');
+      if (R.suena) play.click();
+    }
+  }
+  return { mal: mal, n: n };
+};
 /* (nota 170) LOS MANDOS DICEN LO QUE HACEN, y el botón grande no tapa el ejercicio. Con el vídeo recién montado y con sus botones
    de verdad: lo que anuncian el botón de abajo, la zona del centro y el botón grande (a un lector de pantalla y en el rótulo) y
    si el grande se ve, al montar, en marcha, en pausa en la portada, en pausa en un paso, al acabar, al volver atrás desde el
