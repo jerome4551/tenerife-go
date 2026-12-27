@@ -95,6 +95,10 @@
  *   - y, desde el 21 de diciembre de 2026 (nota 148), lo que esa nota dejó sin tocar: la frase del asistente sobre las series
  *     anotadas desde una ficha (las de un estiramiento se anotan aparte), en los once idiomas, y las tres fichas de toalla
  *     que decían solo «Fuera» y salen en «En casa» (49).
+ *   - y, desde el 26 de diciembre de 2026 (nota 168), el buscador de todos los ejercicios, los filtros que dicen lo que dejan fuera (y los
+ *     que pone la app, solo para esa visita), el aviso de datos de «Evolución», la pista que no tapa la cabeza, el vídeo EN PAUSA (el paso
+ *     entero, su dibujo, «Girar», la barra, la lupa, el botón que no tapa la cara), los nombres larguísimos a 320 px y el paso del dibujo
+ *     al 3D sin un hueco (50).
  * Sin red de fuera, sin service worker, a 390 x 844.
  */
 const { chromium } = require(process.env.TGO_PLAYWRIGHT || '/opt/node22/lib/node_modules/playwright');
@@ -227,7 +231,7 @@ async function ejemplo(pg, mas) {
      para la travesía («Cuentan para su travesía», «A pie» y «siempre», para el lector), 146; desde el 8 (bloque 8), con
      «Su compañero de travesía» (el título, «A pie», «En bici» y la ayuda) y «Senderos de la isla» (el título), 151; y 2 placeholders (el
      del buscador de ejercicios y el de la pregunta) */
-  prueba('textos fijos puestos (172 elementos, con la línea de la IA, desde el 10-11-2026 la pestaña «Evolución» y, desde el 12-11-2026, «Repeticiones» y «Peso (kg)» de la ficha, «En casa» de sus filtros y los cinco de «¿Qué entreno hoy?» y el título de «Su fuerza»; desde la nota 34, los cinco de las rutinas: «¿A qué nivel entrena?», «Su sesión de hoy», «¿Sin mancuernas, disco o banco?», «sin banda» y «cómo calentar» (166); desde la nota 40, los cuatro de los estiramientos: «¿Qué quiere hacer hoy?», «Sus estiramientos», «¿Tengo que estirar antes o después de entrenar?» y «Después: estire lo que ha trabajado» (170); desde el 15-11-2026, «Solo con vídeo» de los filtros y «Ver el vídeo» de la ficha (172); y 2 placeholders)', r2.n === 172 && r2.ph === 2, r2.n + '/' + r2.ph);
+  prueba('textos fijos puestos (175 elementos, con la línea de la IA, desde el 10-11-2026 la pestaña «Evolución» y, desde el 12-11-2026, «Repeticiones» y «Peso (kg)» de la ficha, «En casa» de sus filtros y los cinco de «¿Qué entreno hoy?» y el título de «Su fuerza»; desde la nota 34, los cinco de las rutinas: «¿A qué nivel entrena?», «Su sesión de hoy», «¿Sin mancuernas, disco o banco?», «sin banda» y «cómo calentar» (166); desde la nota 40, los cuatro de los estiramientos: «¿Qué quiere hacer hoy?», «Sus estiramientos», «¿Tengo que estirar antes o después de entrenar?» y «Después: estire lo que ha trabajado» (170); desde el 15-11-2026, «Solo con vídeo» de los filtros y «Ver el vídeo» de la ficha (172); desde la nota 168, el buscador de todos los ejercicios, su atajo junto a la figura y «Quitar los filtros» (175); y 3 placeholders)', r2.n === 175 && r2.ph === 3, r2.n + '/' + r2.ph);
   prueba('todas las claves fijas existen', r2.malos.length === 0, r2.malos.join(', '));
   const r2b = await pg.evaluate(() => {
     const L = ['es', 'en', 'fr', 'de', 'it', 'nl', 'zh', 'zht', 'bg', 'pl', 'ro'], huecos = [];
@@ -2504,10 +2508,10 @@ async function ejemplo(pg, mas) {
     await p25b.click('#tgc-fiesta-botones button'); await p25b.waitForTimeout(400);
     await p25b.evaluate(() => { const r = document.getElementById('tgc-postal'); document.getElementById('cuerpo-panel').scrollTop = r.offsetTop - 72; }); await p25b.waitForTimeout(200);
     const p320 = await p25b.evaluate(() => { const b = document.getElementById('tgc-postal-btn').getBoundingClientRect(), m = document.getElementById('tgc-postal-mini'), s = document.getElementById('tgc-sellos-lista'), p = document.getElementById('cuerpo-panel');
-      return { btnDentro: b.left >= 0 && b.right <= 320, btnAlto: Math.round(b.height), mini: m.offsetWidth + 'x' + m.offsetHeight, sellosDeslizan: s.scrollWidth > s.clientWidth, desborde: p.scrollWidth > p.clientWidth }; });
+      return { btnDentro: b.left >= 0 && b.right <= 320, btnAlto: Math.round(b.height), mini: m.offsetWidth + 'x' + m.offsetHeight, sellosDeslizan: s.scrollWidth > s.clientWidth, primero: Math.round(s.firstElementChild.getBoundingClientRect().left - document.getElementById('tgc-sellos-tit').getBoundingClientRect().left), desborde: p.scrollWidth > p.clientWidth }; });
     await p25b.click('#tgc-postal-btn'); await esperarPostal(p25b); await p25b.waitForTimeout(300);
     const pp320 = await postal25(p25b);
-    prueba('a 320: «Crear mi postal» cabe (44 px de alto o más), la vista previa a 80 × 100, los sellos se deslizan en su tira sin ensanchar la página, y la tarjeta de la postal cabe entera', p320.btnDentro && p320.btnAlto >= 44 && p320.mini === '80x100' && p320.sellosDeslizan && !p320.desborde && pp320 && pp320.nat === '1080x1350' && pp320.rect.l >= 16 && pp320.rect.r <= 304 && pp320.rect.t >= 0 && pp320.rect.b <= 568, JSON.stringify([p320, pp320 && pp320.rect]));
+    prueba('a 320: «Crear mi postal» cabe (44 px de alto o más), la vista previa a 80 × 100, los sellos se deslizan en su tira sin ensanchar la página, el primero empieza debajo de su título, y la tarjeta de la postal cabe entera', p320.btnDentro && p320.btnAlto >= 44 && p320.mini === '80x100' && p320.sellosDeslizan && Math.abs(p320.primero) < 2 && !p320.desborde && pp320 && pp320.nat === '1080x1350' && pp320.rect.l >= 16 && pp320.rect.r <= 304 && pp320.rect.t >= 0 && pp320.rect.b <= 568, JSON.stringify([p320, pp320 && pp320.rect]));
     prueba('a 320: sin errores de página', e25b.length === 0, e25b.join(' | '));
     await c25b.close();
 
@@ -4409,7 +4413,7 @@ async function ejemplo(pg, mas) {
       const bb = b && b.getBoundingClientRect(), cb = $('tgc-ej-chips').getBoundingClientRect(), vb = v.getBoundingClientRect(), g = v.querySelector('.tgv-gran');
       return { visto: !!b && !b.hidden && b.offsetParent !== null, txt: b ? $('tgc-ej-vervideo-txt').textContent : null, ico: b ? b.querySelector('.tgc-vid-ico').textContent : null,
         oro: !!b && b.classList.contains('gold'), entre: !!b && !b.hidden && bb.top >= cb.bottom - 1 && bb.bottom <= vb.top + 1,
-        video: !v.hidden && !!v.querySelector('.tgv'), suena: !!g && g.hidden }; });
+        video: !v.hidden && !!v.querySelector('.tgv'), suena: !!g && v.querySelector('.tgv').getAttribute('data-estado') === 'marcha' }; });
 
     const c43 = await contexto(b), p43 = await c43.newPage(), e43 = []; vigilar(p43, e43);
     await abrirApp(p43); await abrirPerfilCuerpo(p43); await suCuerpo(p43); await vacio(p43);
@@ -4446,7 +4450,7 @@ async function ejemplo(pg, mas) {
     const fuera = await p43.evaluate(() => { const h = document.getElementById('tgc-hoja').getBoundingClientRect(), v = document.getElementById('tgc-ej-video').getBoundingClientRect(); return v.bottom <= h.top + 1 || v.top >= h.bottom - 1; });
     await p43.evaluate(() => { const x = document.getElementById('tgc-ej-vervideo'); if (x) x.click(); }); await p43.waitForTimeout(1200);
     const k2 = await p43.evaluate(() => { const h = document.getElementById('tgc-hoja').getBoundingClientRect(), v = document.getElementById('tgc-ej-video'), r = v.getBoundingClientRect();
-      return { arriba: Math.round(r.top - h.top), suena: !!v.querySelector('.tgv-gran') && v.querySelector('.tgv-gran').hidden }; });
+      return { arriba: Math.round(r.top - h.top), suena: !!v.querySelector('.tgv[data-estado="marcha"]') }; });
     prueba('43: con la ficha bajada (el vídeo fuera de la vista), «Ver el vídeo» sube hasta él y lo pone en marcha',
       fuera && k2.arriba >= 0 && k2.arriba <= 40 && k2.suena, JSON.stringify([fuera, k2]));
     // sus variantes, con su 🎬; y en la variante, «Variante de …» con el suyo
@@ -5528,6 +5532,158 @@ async function ejemplo(pg, mas) {
     prueba('49: y en «Preguntar», «¿Qué cuenta como una serie en la app?» lo dice en su tercer punto', resp49.length === 4 && resp49[2] === p2.es && EST49.es.test(resp49[2]), JSON.stringify(resp49).slice(0, 400));
     prueba('49: sin errores de página', e49.length === 0, e49.join(' | '));
     await c49.close();
+  }
+
+  // 50. (26-12-2026, nota 168; Jerome: «Aqui el modo cuerpo , mira los errores […] Y mira los errores en las vídeos») BUSCAR EN TODOS los
+  //     ejercicios, desde los grupos: por el nombre, el músculo o el material, sin acentos; el atajo junto a la figura. LOS FILTROS dicen lo que
+  //     dejan fuera, y se quitan de un toque. EL AVISO DE DATOS de «Evolución» no se contradice con el de su tarjeta. LA PISTA no tapa la cabeza.
+  //     Y EL VÍDEO EN PAUSA: el paso se lee entero, el dibujo es el suyo, «Girar» gira, la barra lleva a Jérôme por el movimiento con el dedo y
+  //     con el teclado, la lupa acerca, al reanudar empieza el paso; se para al bloquear el móvil; y el botón grande no tapa la cara ni el nombre.
+  {
+    const c50 = await contexto(b, { contexto: { hasTouch: true, isMobile: true } }), p50 = await c50.newPage(), e50 = []; vigilar(p50, e50);
+    const dedo50 = await c50.newCDPSession(p50), toca50 = (tipo, x, y) => dedo50.send('Input.dispatchTouchEvent', { type: tipo, touchPoints: tipo === 'touchEnd' ? [] : [{ x, y, id: 1 }] });
+    await abrirApp(p50); await abrirPerfilCuerpo(p50); await suCuerpo(p50); await vacio(p50);
+    const TOD50 = require('../datos/cuerpo/ejercicios.json').ejercicios, ES50 = require('../datos/cuerpo/ejercicios-es.json'), nom50 = id => ES50[id][0], sin50 = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+    const busca50 = async q => { await p50.fill('#tgc-todo-buscar', q); await p50.waitForFunction(() => !/…$/.test(document.getElementById('tgc-todo-estado').textContent) || !document.getElementById('tgc-todo-buscar').value, null, { timeout: 15000 }); await p50.waitForTimeout(80);
+      return p50.evaluate(() => ({ est: document.getElementById('tgc-todo-estado').textContent, ids: [...document.querySelectorAll('#tgc-todo-lista .tgc-ej-fila')].map(x => x.dataset.id), mas: (document.querySelector('#tgc-todo-lista > li.tgc-ayuda') || {}).textContent || '', grupos: !document.getElementById('tgc-lista').hidden, gs: document.getElementById('tgc-lista').hidden ? '' : [...document.querySelectorAll('#tgc-lista li:not([hidden]) [data-g]')].map(x => x.dataset.g).join(), total: (/\d+/.exec(document.getElementById('tgc-todo-estado').textContent) || [0])[0], meta: (document.querySelector('#tgc-todo-lista .tgc-ej-grupo') || {}).textContent })); };
+
+    /* el atajo junto a la figura: los grupos, con su título debajo de la cabecera, no tapado */
+    await p50.click('#tgc-ir-grupos'); await p50.waitForTimeout(1500);
+    const at = await p50.evaluate(() => { const t = document.getElementById('tgc-grupos-tit').getBoundingClientRect(), c = document.getElementById('tgc-top').getBoundingClientRect(), q = document.getElementById('tgc-todo-buscar').getBoundingClientRect(); return { hueco: Math.round(t.top - c.bottom), ve: q.bottom < innerHeight, foco: document.activeElement.id }; });
+    prueba('50: «Buscar un ejercicio o elegir un grupo», junto a la figura, baja a los grupos: su título y el buscador, a la vista debajo de la cabecera', at.hueco >= 4 && at.hueco <= 28 && at.ve && at.foco === 'tgc-grupos-tit', JSON.stringify(at));
+    const b1 = await busca50('FLEXION diam'), b2 = await busca50('banda pecho'), b3 = await busca50('zzz'), b4 = await busca50('mancuernas'), b5 = await busca50('');
+    const mat50 = await p50.evaluate(ms => ms.map(m => [m, tx('cuerpoMat_' + m)]), [...new Set([].concat(...TOD50.map(x => x.m)))]), gr50 = await p50.evaluate(() => Object.fromEntries([...document.querySelectorAll('#tgc-lista [data-g]')].map(e => [e.dataset.g, tx('cuerpoG_' + e.dataset.g)]))), M50 = Object.fromEntries(mat50);
+    /* la cuenta, hecha aquí con los datos: todas las palabras, en el nombre, en sus grupos o en su material */
+    const cuenta50 = q => TOD50.filter(x => { const t = sin50([nom50(x.id)].concat(x.g.map(g => gr50[g]), x.m.map(m => M50[m])).join(' ')); return sin50(q).split(/\s+/).every(w => t.includes(w)); }).map(x => x.id);
+    prueba('50: busca en los ' + TOD50.length + ' a la vez, sin acentos ni mayúsculas, por el nombre, el músculo y el material: «FLEXION diam», ' + b1.ids.length + '; «banda pecho», ' + b2.ids.length + ' (los de la cuenta hecha con los datos), con su músculo a la vista',
+      b1.ids.join() === 'flexion-diamante' && b1.est === '1 ejercicio' && b1.meta === 'Tríceps' && !b1.grupos && b2.ids.length > 1 && JSON.stringify(b2.ids.slice().sort()) === JSON.stringify(cuenta50('banda pecho').sort()), JSON.stringify([b1, b2.ids, cuenta50('banda pecho')]).slice(0, 400));
+    prueba('50: sin resultados lo dice y propone cómo seguir; con muchos, los 30 primeros y cuántos quedan; y sin nada escrito, los 12 grupos',
+      !b3.ids.length && /^No hay ningún ejercicio con esas palabras\./.test(b3.est) && b4.ids.length === 30 && b4.mas === 'Y ' + (cuenta50('mancuerna').length - 30) + ' más. Siga escribiendo para encontrar el suyo.' && b5.grupos && !b5.ids.length, JSON.stringify([b3.est, b4.ids.length, b4.mas, b5]).slice(0, 300));
+    /* el orden: los que empiezan por lo escrito, los que lo llevan en el nombre y los demás; en cada parte, los básicos delante de sus variantes, y por orden de letras */
+    const or50 = async q => { const r = (await busca50(q)).ids, w = sin50(q).split(' '), P = id => { const n = sin50(nom50(id)), en = w.every(k => n.includes(k)); return [en && n.startsWith(w[0]) ? 0 : en && (' ' + n).includes(' ' + w[0]) ? 1 : en ? 2 : 3, TOD50.find(x => x.id === id).v ? 1 : 0, n]; }, L = r.map(P); return { r, mal: L.slice(1).filter((x, i) => { const y = L[i]; return y[0] > x[0] || (y[0] === x[0] && (y[1] > x[1] || (y[1] === x[1] && y[2] > x[2]))); }).length }; };
+    const o1 = await or50('flexion'), o2 = await or50('press banca'), o3 = await or50('dominada');
+    prueba('50: primero lo que se busca: los que empiezan por lo escrito, y de ellos los básicos delante de sus variantes («flexión», la de brazos; «press banca», el de barra; «dominada», las dominadas)',
+      o1.r[0] === 'flexion' && o2.r[0] === 'press-banca-barra' && o3.r[0] === 'dominadas' && !o1.mal && !o2.mal && !o3.mal, JSON.stringify([o1.r.slice(0, 3), o2.r.slice(0, 3), o3.r.slice(0, 3), o1.mal, o2.mal, o3.mal]));
+    /* como lo escribe la gente: en plural, con su nombre de la calle, con una errata, sin el guion; y con las partes del cuerpo, las tarjetas de sus grupos encima y sus ejercicios los primeros */
+    const PIERNAS50 = 'gluteos,cuadriceps,isquios,pantorrilla', calle50 = [], prim50 = ids => ids.slice(0, 10).map(id => TOD50.find(x => x.id === id).g[0]);
+    for (const [l, q, primero, gs] of [['es', 'flexiones', 'flexion', ''], ['es', 'flecion', 'flexion', ''], ['es', 'Dominadas', 'dominadas', ''], ['es', 'pesas rusas', '', ''], ['es', 'piernas', '', PIERNAS50], ['es', 'gemelos', '', 'pantorrilla'], ['es', 'pec', '', 'pecho'], ['es', 'abdominales', '', 'core'],
+      ['en', 'push ups', 'flexion', ''], ['en', 'pushups', 'flexion', ''], ['en', 'pull-ups', 'dominadas', ''], ['en', 'legs', '', PIERNAS50], ['fr', 'pompes', 'flexion', ''], ['fr', 'gainage', '', ''], ['fr', 'jambes', '', PIERNAS50], ['de', 'Liegestutze', 'flexion', ''], ['de', 'Klimmzüge', 'dominadas', ''], ['de', 'gesass', '', 'gluteos'], ['de', 'Beine', '', PIERNAS50],
+      ['it', 'flessioni', '', ''], ['it', 'stacchi', '', ''], ['it', 'gambe', '', PIERNAS50], ['nl', 'push-ups', 'flexion', ''], ['nl', 'benen', '', PIERNAS50], ['zh', '俯卧撑', 'flexion', ''], ['zh', '腿', '', PIERNAS50], ['zht', '伏地挺身', 'flexion', ''], ['zht', '腹肌', '', 'core'], ['bg', 'клекове', '', ''], ['bg', 'крака', '', PIERNAS50], ['pl', 'pompki', 'flexion', ''], ['pl', 'lydki', '', 'pantorrilla'], ['pl', 'nogi', '', PIERNAS50], ['ro', 'flotari', 'flexion', ''], ['ro', 'picioare', '', PIERNAS50],
+      ['de', 'Armen', '', 'biceps,triceps,antebrazo'], ['ro', 'pieptul', '', 'pecho'], ['bg', 'краката', '', PIERNAS50], ['bg', 'коремът', '', 'core']]) {
+      if (await p50.evaluate(() => currentLang) !== l) { await p50.evaluate(l => setLang(l), l); await p50.waitForTimeout(500); }
+      const r = await busca50(q); if (!r.ids.length || (primero && r.ids[0] !== primero) || r.gs !== gs || (gs && !prim50(r.ids).every(g => gs.split(',').includes(g)))) calle50.push([l, q, r.ids.length, r.ids[0], r.gs]);
+    }
+    const ital50 = await (async () => { await p50.evaluate(() => setLang('it')); await p50.waitForTimeout(500); return (await busca50('flessioni sulle braccia')).ids; })();
+    await p50.evaluate(() => setLang('es')); await p50.waitForTimeout(500); const nada50 = await busca50('yoga'), fl50 = await busca50('flexiones'), si50 = await busca50('flexión');
+    prueba('50: como lo escribe la gente, en los once idiomas: el plural («flexiones»), el artículo pegado del rumano y del búlgaro («pieptul», «краката»), el otro nombre («push-ups», «flessioni», «gainage»), sin tildes ni guion, con una errata («flecion») y las partes del cuerpo («piernas»: sus cuatro grupos encima, y sus ejercicios los primeros)',
+      !calle50.length && ital50[0] === 'flexion' && fl50.total === si50.total && +fl50.total > 30 && !nada50.ids.length, JSON.stringify([calle50, ital50.slice(0, 2), fl50.total, si50.total, nada50.ids.length]));
+    await busca50('diamante'); await p50.click('#tgc-todo-lista [data-id="flexion-diamante"]'); await p50.waitForTimeout(500);
+    const ab = await p50.evaluate(() => [document.getElementById('tgc-ej-nom').textContent, document.getElementById('tgc-hoja').hidden]); await p50.click('#tgc-ej-volver'); await p50.waitForTimeout(400);
+    const vu = await p50.evaluate(() => [document.getElementById('tgc-hoja-tit').textContent, document.querySelectorAll('#tgc-ej-lista .tgc-ej-fila').length]);
+    prueba('50: tocar uno abre su ficha, y al volver, su grupo entero', ab[0] === nom50('flexion-diamante') && ab[1] === false && vu[0] === 'Tríceps' && vu[1] === TOD50.filter(x => x.g.includes('triceps')).length, JSON.stringify([ab, vu]));
+
+    /* los filtros: lo que dejan fuera */
+    await p50.click('#tgc-ej-niv [data-v="1"]'); await p50.fill('#tgc-ej-buscar', 'diamante'); await p50.waitForTimeout(150);
+    const lee50 = () => p50.evaluate(() => { const $ = id => document.getElementById(id); return { est: $('tgc-ej-estado').textContent, ocu: $('tgc-ej-ocultos').hidden ? '' : $('tgc-ej-ocultos').textContent, boton: !$('tgc-ej-quitar').hidden && $('tgc-ej-quitar').textContent.trim(), n: document.querySelectorAll('#tgc-ej-lista .tgc-ej-fila').length, q: $('tgc-ej-buscar').value, niv: $('tgc-ej-niv').querySelector('[aria-pressed="true"]').dataset.v }; });
+    const f1 = await lee50(); await p50.click('#tgc-ej-quitar'); await p50.waitForTimeout(150); const f2 = await lee50();
+    prueba('50: en la hoja de un grupo se busca igual: «flexiones», las que se llaman «flexión»', await p50.evaluate(async () => { const q = document.getElementById('tgc-ej-buscar'), v = q.value; q.value = 'flexiones'; q.dispatchEvent(new Event('input', { bubbles: true })); const a = document.querySelectorAll('#tgc-ej-lista .tgc-ej-fila').length; q.value = 'flexion'; q.dispatchEvent(new Event('input', { bubbles: true })); const b = document.querySelectorAll('#tgc-ej-lista .tgc-ej-fila').length; q.value = v; q.dispatchEvent(new Event('input', { bubbles: true })); return a > 0 && a === b; }));
+    prueba('50: con «Inicial» puesto y «diamante» escrito: no hay ninguno, pero dice que el filtro deja fuera 1 más, cuál es, y «Quitar los filtros» lo enseña sin borrar lo escrito',
+      f1.n === 0 && f1.ocu === 'Estos filtros dejan fuera 1 más: Inicial.' && f1.boton === 'Quitar los filtros' && f2.n === 1 && !f2.ocu && !f2.boton && f2.q === 'diamante' && f2.niv === '0', JSON.stringify([f1, f2]));
+    await p50.click('#tgc-hoja-cerrar'); await p50.waitForTimeout(400); await p50.evaluate(() => { document.getElementById('cuerpo-panel').scrollTop = 0; document.getElementById('tgc-plan-btn').click(); }); await p50.waitForTimeout(500);
+    await p50.evaluate(() => document.querySelector('#tgc-plan-lista button[data-g="pecho"], #tgc-plan-lista [data-g="pecho"]').click()); await p50.waitForTimeout(600); const f3 = await lee50();
+    prueba('50: desde «¿Qué entreno hoy?» sin nada anotado se llega con «Inicial» puesto, y la lista dice cuántos más hay de los otros niveles', f3.niv === '1' && f3.n === TOD50.filter(x => x.g.includes('pecho') && x.n === 1).length && f3.ocu === 'Estos filtros dejan fuera ' + TOD50.filter(x => x.g.includes('pecho') && x.n !== 1).length + ' más: Inicial.', JSON.stringify(f3));
+    await p50.click('#tgc-hoja-cerrar'); await p50.waitForTimeout(400);
+    /* los que pone la app, solo para esa visita; los que toca la persona, suyos: ni el plan ni el buscador se los quitan */
+    const pecho50 = async () => { await p50.evaluate(() => document.querySelector('#tgc-lista button[data-g="pecho"]').click()); await p50.waitForTimeout(400); return lee50(); }, cierra50 = async () => { await p50.click('#tgc-hoja-cerrar'); await p50.waitForTimeout(400); };
+    const g1 = await pecho50(); await p50.click('#tgc-ej-niv [data-v="2"]'); await p50.waitForTimeout(100); await cierra50();
+    await busca50('diamante'); await p50.click('#tgc-todo-lista [data-id="flexion-diamante"]'); await p50.waitForTimeout(400); await p50.click('#tgc-ej-volver'); await p50.waitForTimeout(300); const g2 = await lee50(); await cierra50(); await busca50('');
+    await p50.evaluate(() => { document.getElementById('tgc-plan-btn').click(); }); await p50.waitForTimeout(400); await p50.evaluate(() => document.querySelector('#tgc-plan-lista [data-g="pecho"]').click()); await p50.waitForTimeout(500); const g3 = await lee50(); await cierra50();
+    const g4 = await pecho50(); await p50.click('#tgc-ej-quitar'); await cierra50(); const g5 = await pecho50(); await cierra50();
+    const nP50 = n => TOD50.filter(x => x.g.includes('pecho') && (!n || x.n === n)).length;
+    prueba('50: el «Inicial» que pone el plan no se queda puesto para los demás grupos; y el nivel que elige la persona sigue puesto después de pasar por el buscador (que enseña el grupo entero) y por el plan',
+      g1.niv === '0' && g1.n === nP50(0) && !g1.ocu && g2.niv === '0' && g3.niv === '1' && g3.n === nP50(1) && g4.niv === '2' && g4.n === nP50(2) && g5.niv === '0' && g5.n === nP50(0), JSON.stringify([g1, g2, g3, g4, g5].map(x => [x.niv, x.n, x.ocu])));
+
+    /* el aviso de datos, por pestaña; y en los once idiomas, los dos textos */
+    const av = {}; for (const m of ['m', 'e', 'c', 'p', 'a']) { await p50.evaluate(m => document.getElementById('tgc-modo-' + m).click(), m); await p50.waitForTimeout(250); av[m] = await p50.evaluate(() => document.getElementById('tgc-privacidad').textContent); }
+    const tx50 = await p50.evaluate(() => ['cuerpoPrivacidadEvo', 'cuerpoBuscarTodo', 'cuerpoBuscarTodoPh', 'cuerpoBuscarNada', 'cuerpoBuscarMas', 'cuerpoIrGrupos', 'cuerpoEjOcultos', 'cuerpoEjQuitar'].map(k => [k, Object.keys(UI_TX[k] || {}).length, new Set(Object.values(UI_TX[k] || {})).size]));
+    prueba('50: el aviso del pie: en «Evolución» dice que el peso y los datos del perfil van a la cuenta si se activa, como su tarjeta; en las demás, que todo se queda en el dispositivo; y los textos nuevos, en los once idiomas',
+      /^Sus series, su movimiento y sus comidas se guardan solo en este dispositivo\. .*también en su cuenta si usted lo activa/.test(av.e) && ['m', 'c', 'p', 'a'].every(k => av[k] === 'Todo se guarda solo en este dispositivo. No se sube a ninguna parte.') && tx50.every(t => t[1] === 11 && t[2] >= 9), JSON.stringify([av, tx50]).slice(0, 400));
+
+    /* la pista de encima de la figura: en una línea o dos, y sin tapar la cabeza */
+    await p50.evaluate(() => document.getElementById('tgc-modo-m').click()); await p50.waitForTimeout(200); const pi = [];
+    for (const w of [320, 390]) { await p50.setViewportSize({ width: w, height: 780 }); for (const l of ['es', 'de', 'bg', 'fr']) { await idioma(p50, l); await p50.waitForTimeout(250);
+      pi.push(await p50.evaluate(([w, l]) => { const p = document.getElementById('tgc-pista').getBoundingClientRect(); let a = 1e9; document.querySelectorAll('#tgc-cara svg path, #tgc-cara svg ellipse').forEach(e => { const q = e.getBoundingClientRect(); if (q.width > 2 && q.height > 2) a = Math.min(a, q.top); }); return { w, l, alto: Math.round(p.height), hueco: Math.round(a - p.bottom), dentro: p.left >= 11 && p.right <= innerWidth - 11 }; }, [w, l])); } }
+    prueba('50: la pista «Toque su cuerpo…», en una línea o dos y por encima de la cabeza, a 320 y a 390 px, en cuatro idiomas', pi.every(x => x.alto < 58 && x.hueco >= 0 && x.dentro), JSON.stringify(pi.filter(x => x.alto >= 58 || x.hueco < 0 || !x.dentro)));
+    await idioma(p50, 'es');
+
+    /* ── el vídeo en pausa ── */
+    const abre50 = async id => { await p50.evaluate(() => { document.getElementById('tgc-todo-buscar').value = ''; document.querySelector('#tgc-lista button[data-g="pecho"]').click(); }); await p50.waitForSelector('#tgc-ej-lista [data-id="' + id + '"]', { timeout: 15000 }); await p50.evaluate(id => document.querySelector('#tgc-ej-lista [data-id="' + id + '"]').click(), id); await p50.waitForSelector('.tgv-escena svg', { timeout: 15000 }); await p50.waitForTimeout(400); await p50.evaluate(() => document.querySelector('.tgv-escena').scrollIntoView({ block: 'start' })); await p50.waitForTimeout(300); };
+    const V50 = () => p50.evaluate(() => { const q = s => document.querySelector('#tgc-ej-video ' + s), v = e => !!e && !e.hidden && e.getClientRects().length > 0, R = e => { const r = e.getBoundingClientRect(); return [r.left, r.top, r.width, r.height]; }, d = q('.tgv-desliza'), ps = [...document.querySelectorAll('.tgv-paso-t .tgv-pal')];
+      let h = 0; const x = [...document.querySelectorAll('.tgv-escena svg path')].map(e => e.getAttribute('d')).join(); for (let i = 0; i < x.length; i += 7) h = (h * 31 + x.charCodeAt(i)) | 0;
+      return { est: q('.tgv').getAttribute('data-estado'), n: q('.tgv-paso-n').textContent, texto: q('.tgv-paso-t').textContent, pal: ps.length, ven: ps.filter(e => getComputedStyle(e).opacity === '1' || e.classList.contains('ve')).length, barra: v(d), p: +(d.style.getPropertyValue('--p') || -1), caja: R(d), gran: v(q('.tgv-gran')), g: R(q('.tgv-gran')), lupa: v(q('.tgv-lupa')), dib: h, pausa: [...document.querySelectorAll('.tgv-cab .tgv-chip')].filter(v).map(e => e.textContent.trim()).join('|'), girar: !document.querySelectorAll('.tgv-mandos .tgv-btn')[4].disabled, y: document.getElementById('tgc-hoja').scrollTop, foco: document.activeElement.className }; });
+    const boton50 = n => p50.evaluate(n => document.querySelectorAll('.tgv-mandos .tgv-btn')[n - 1].click(), n);
+    await p50.setViewportSize({ width: 390, height: 844 }); await abre50('flexion'); const N50 = (await p50.evaluate(() => document.querySelectorAll('#tgc-ej-pasos li').length));
+    const v0 = await V50(), pasos50 = []; for (let i = 0; i < N50; i++) { await boton50(3); await p50.waitForTimeout(450); pasos50.push(await V50()); }
+    const FI50 = ES50.flexion[1];
+    prueba('50: el vídeo, sin tocar: su botón en el centro y nada de la pausa', v0.est === 'inicio' && v0.gran && !v0.barra && !v0.lupa && !/pausa/.test(v0.pausa), JSON.stringify(v0));
+    prueba('50: parado, con «Paso siguiente», los ' + N50 + ' pasos se leen enteros, dicen «En pausa», y no hay ningún botón encima del dibujo', pasos50.length === N50 && pasos50.every((x, i) => x.pal > 0 && x.ven === x.pal && x.texto.replace(/^Consejo de Jérôme/, '').trim().endsWith(FI50[i].slice(-30)) && x.est === 'pausa' && /En pausa/.test(x.pausa) && !x.gran), JSON.stringify(pasos50.map(x => [x.n, x.pal, x.ven, x.est, x.pausa, x.gran])));
+    /* el paso del movimiento */
+    while (!(await V50()).barra && +(await V50()).n !== 1) { await boton50(1); await p50.waitForTimeout(300); } await p50.waitForTimeout(700);
+    /* la cámara tarda lo que tarde el ordenador en pintarla: se mira cuando el dibujo lleva un rato quieto, y no a un plazo fijo */
+    const quieta50 = async () => { let v = await V50(), n = 0; for (let i = 0; i < 80 && n < 4; i++) { await p50.waitForTimeout(120); const w = await V50(); n = w.dib === v.dib ? n + 1 : 0; v = w; } return v; };
+    const m0 = await quieta50(); await boton50(5); const m1 = await quieta50(); await boton50(5); const m2 = await quieta50();
+    prueba('50: «Girar», parado, lo enseña desde el otro lado, y otra vez, vuelve; sin reanudar', m0.barra && m0.girar && m1.dib !== m0.dib && m1.est === 'pausa' && m1.p === m0.p && m2.dib === m0.dib, JSON.stringify([m0.dib, m1.dib, m2.dib, m1.est, m0.p, m1.p]));
+    const y50 = m0.caja[1] + m0.caja[3] / 2, x50 = u => m0.caja[0] + 20 + (m0.caja[2] - 40) * u;
+    await toca50('touchStart', x50(.5), y50); for (const u of [.6, .7, .8, .9]) { await toca50('touchMove', x50(u), y50); await p50.waitForTimeout(50); } const d1 = await V50(); await toca50('touchMove', x50(.1), y50); await p50.waitForTimeout(80); await toca50('touchEnd'); await p50.waitForTimeout(80); const d2 = await V50();
+    prueba('50: la barra, con el dedo: lleva a Jérôme al 90 % del movimiento y de vuelta al 10 %, con el mismo texto y en pausa', Math.abs(d1.p - .9) < .02 && Math.abs(d2.p - .1) < .02 && d1.dib !== m2.dib && d2.dib !== d1.dib && d2.texto === m0.texto && d2.est === 'pausa' && d2.y === m0.y, JSON.stringify([d1.p, d2.p, d2.est, d2.y, m0.y]));
+    await toca50('touchStart', x50(.8), y50); for (let i = 1; i <= 8; i++) { await toca50('touchMove', x50(.8), y50 - i * 14); await p50.waitForTimeout(16); } await toca50('touchEnd'); await p50.waitForTimeout(500); const d3 = await V50(); await p50.evaluate(() => document.querySelector('.tgv-escena').scrollIntoView({ block: 'start' })); await p50.waitForTimeout(250);
+    prueba('50: bajar por la ficha con el dedo encima de la barra baja la ficha, y no mueve a Jérôme', Math.abs(d3.p - d2.p) < .01 && d3.y > m0.y + 40, JSON.stringify([d2.p, d3.p, d3.y - m0.y]));
+    await p50.focus('.tgv-desliza input'); await p50.keyboard.press('Home'); await p50.waitForTimeout(60); const t1 = (await V50()).p; await p50.keyboard.press('End'); await p50.waitForTimeout(60); const t2 = (await V50()).p; await p50.keyboard.press('ArrowLeft'); await p50.waitForTimeout(60); const t3 = (await V50()).p;
+    prueba('50: y con el teclado: Inicio, Fin y las flechas', t1 === 0 && t2 > .995 && t3 > .97 && t3 < .996, JSON.stringify([t1, t2, t3]));
+    const l0 = await quieta50(); await p50.evaluate(() => document.querySelector('.tgv-lupa').click()); const l1 = await quieta50(), lp = await p50.evaluate(() => document.querySelector('.tgv-lupa').getAttribute('aria-pressed')); await p50.evaluate(() => document.querySelector('.tgv-lupa').click()); const l2 = await quieta50();
+    prueba('50: la lupa acerca lo que nombra el paso, y al tocarla otra vez, se aleja', l0.lupa && l1.dib !== l0.dib && lp === 'true' && l2.dib === l0.dib && l1.est === 'pausa', JSON.stringify([l0.dib, l1.dib, l2.dib, lp]));
+    await boton50(2); await p50.waitForTimeout(500); const r1 = await V50(); await p50.evaluate(() => { Object.defineProperty(document, 'hidden', { configurable: true, get: () => true }); document.dispatchEvent(new Event('visibilitychange')); }); await p50.waitForTimeout(60); const r2 = await V50(); await p50.evaluate(() => { delete document.hidden; });
+    prueba('50: al reanudar se va la barra y sigue; y al bloquear el móvil, se para', r1.est === 'marcha' && !r1.barra && !r1.lupa && r2.est === 'pausa' && r2.pal === r2.ven, JSON.stringify([r1.est, r1.barra, r2.est]));
+
+    /* el botón grande: ni la cara ni el nombre */
+    const tapa50 = () => p50.evaluate(() => { const g = document.querySelector('.tgv-gran').getBoundingClientRect(), e = document.querySelector('.tgv-escena').getBoundingClientRect(), pisa = r => Math.min(r.right, g.right) - Math.max(r.left, g.left) > .5 && Math.min(r.bottom, g.bottom) - Math.max(r.top, g.top) > 1.5; let n = 0;
+      document.querySelectorAll('.tgv-kicker, .tgv-nombre, .tgv-etiquetas span').forEach(x => { if (getComputedStyle(x).display === 'none') return; const c = x.getBoundingClientRect(), k = document.createRange(); k.selectNodeContents(x); [...k.getClientRects()].forEach(r => { if (r.width > 1 && r.top + r.height / 2 < c.bottom && pisa(r)) n++; }); });
+      return { est: document.querySelector('.tgv').getAttribute('data-estado'), letras: n, x: (g.left + g.width / 2 - e.left) / e.width, y: (g.top + g.height / 2 - e.top) / e.height, d: g.width, tit: (document.querySelector('.tgv-titulo').getBoundingClientRect().top - e.top) / e.height }; });
+    const gr = []; await p50.click('#tgc-ej-cerrar'); await p50.waitForTimeout(400);
+    for (const [w, l, id] of [[390, 'es', 'flexion'], [320, 'de', 'press-inclinado-mancuernas-agarre-neutro'], [320, 'bg', 'press-inclinado-mancuernas-agarre-neutro']]) { await p50.setViewportSize({ width: w, height: 780 }); await idioma(p50, l); await p50.waitForTimeout(500); await abre50(id); const a = await tapa50(); for (let i = 0; i < 12; i++) await p50.evaluate(() => { const b = document.querySelectorAll('.tgv-mandos .tgv-btn')[2]; if (!b.disabled) b.click(); }); await p50.waitForTimeout(500); gr.push([w, l, a, await tapa50()]); await p50.click('#tgc-ej-cerrar'); await p50.waitForTimeout(400); }
+    prueba('50: el botón grande no pisa el nombre ni al empezar ni al acabar; al acabar va abajo a la derecha, lejos de la cara, y el nombre queda por debajo de la barbilla (también a 320 px con un nombre largo)',
+      gr.every(x => x[2].est === 'inicio' && x[2].letras === 0 && x[2].d >= 44 && x[2].tit > .55 && x[3].est === 'fin' && x[3].letras === 0 && x[3].x > .75 && x[3].y > .75 && x[3].tit > .55), JSON.stringify(gr));
+
+    /* un nombre con una palabra muy larga ensanchaba la ficha y dejaba la ✕ fuera del móvil; y a 320 px, las pestañas se partían y la sesión se salía */
+    await p50.setViewportSize({ width: 320, height: 700 }); const an50 = [];
+    for (const [l, id] of [['de', 'press-inclinado-mancuernas-agarre-neutro'], ['de', 'movilidad-tobillo-semi-rodillas'], ['nl', 'protraccion-escapular-tumbado'], ['bg', 'press-inclinado-mancuernas-agarre-neutro'], ['es', 'flexion']]) {
+      await idioma(p50, l); await p50.waitForTimeout(400); const g = TOD50.find(x => x.id === id).g[0];
+      await p50.evaluate(g => document.querySelector('#tgc-lista button[data-g="' + g + '"]').click(), g); await p50.waitForSelector('#tgc-ej-lista [data-id="' + id + '"]', { state: 'attached', timeout: 15000 }); await p50.evaluate(id => document.querySelector('#tgc-ej-lista [data-id="' + id + '"]').click(), id); await p50.waitForTimeout(500);
+      an50.push(await p50.evaluate(id => { const h = document.getElementById('tgc-hoja'), t = document.getElementById('tgc-ej-nom'), x = document.getElementById('tgc-ej-cerrar').getBoundingClientRect(), v = document.getElementById('tgc-ej-volver').getBoundingClientRect(), r = document.createRange(), partidas = []; const n = t.firstChild, re = /[\p{L}\p{N}]{4,}/gu; let m; while ((m = re.exec(n.data))) { r.setStart(n, m.index); r.setEnd(n, m.index + m[0].length); if (new Set([...r.getClientRects()].map(k => Math.round(k.top))).size > 1) partidas.push(m[0]); }
+        return { id, ancho: h.scrollWidth - h.clientWidth, x: x.right <= innerWidth - 10 && x.width >= 43, letra: parseFloat(getComputedStyle(t).fontSize), partidas, junto: x.left - v.right > 0 }; }, id));
+      await p50.click('#tgc-ej-cerrar'); await p50.waitForTimeout(350);
+    }
+    prueba('50: a 320 px, la ficha con el nombre más largo no ensancha la hoja: la ✕ a la vista, ninguna palabra partida, y la letra, la de siempre si cabe', an50.every(x => x.ancho <= 0 && x.x && !x.partidas.length && x.letra >= 20) && an50[4].letra === 30, JSON.stringify(an50));
+    const tb50 = []; for (const l of ['es', 'en', 'fr', 'de', 'it', 'nl', 'zh', 'zht', 'bg', 'pl', 'ro']) { await idioma(p50, l); await p50.waitForTimeout(250); const r = await p50.evaluate(() => [...document.querySelectorAll('#tgc-modos button .txt')].filter(t => { const n = t.firstChild, r = document.createRange(); return n.data.split(/\s+/).some(w => { const i = n.data.indexOf(w); r.setStart(n, i); r.setEnd(n, i + w.length); return new Set([...r.getClientRects()].map(k => Math.round(k.top))).size > 1; }); }).map(t => t.textContent)); if (r.length) tb50.push(l + ': ' + r.join()); }
+    prueba('50: a 320 px, las cinco pestañas sin partir en los once idiomas', !tb50.length, tb50.join(' | '));
+    await idioma(p50, 'de'); await p50.evaluate(async () => { const e = ms => new Promise(f => setTimeout(f, ms)), b = document.getElementById('tgc-plan-btn'); if (b.getAttribute('aria-expanded') !== 'true') b.click(); await e(300); document.querySelector('#tgc-plan-sitios button:nth-child(2)').click(); await e(400); const n = document.querySelector('#tgc-plan-niveles button'); if (n) n.click(); await e(500); document.querySelectorAll('.tgc-ses-alt').forEach(d => { d.open = true; }); });
+    const se50 = await p50.evaluate(() => { const l = [...document.querySelectorAll('#tgc-ses-lista .tgc-ver')].filter(e => e.getClientRects().length); return { n: l.length, fuera: l.filter(e => e.getBoundingClientRect().right > innerWidth).map(e => e.textContent), ancho: document.getElementById('cuerpo-panel').scrollWidth }; });
+    prueba('50: a 320 px, en alemán, las otras opciones de la sesión bajan de línea y no se salen de la pantalla', se50.n > 3 && !se50.fuera.length && se50.ancho <= 320, JSON.stringify(se50));
+    /* lo que dicen los buscadores vacíos, entero: a 320 px se cortaba en inglés, francés, alemán, italiano, búlgaro, polaco y rumano */
+    const ph50 = []; for (const w of [320, 360, 390]) { await p50.setViewportSize({ width: w, height: 700 }); for (const l of ['es', 'en', 'fr', 'de', 'it', 'nl', 'zh', 'zht', 'bg', 'pl', 'ro']) { await idioma(p50, l); await p50.waitForTimeout(120); for (const m of ['musculos', 'preguntar']) { await p50.evaluate(m => TG_CUERPO.abrir({ modo: m }), m); await p50.waitForTimeout(120); if (m === 'musculos') { await p50.evaluate(() => document.querySelector('#tgc-lista button[data-g="pecho"]').click()); await p50.waitForTimeout(160); }
+      ph50.push(...(await p50.evaluate(() => ['tgc-todo-buscar', 'tgc-ej-buscar', 'tgc-preg'].map(i => document.getElementById(i)).filter(e => e && e.getClientRects().length && !e.value).map(e => { const s = getComputedStyle(e), z = getComputedStyle(e, '::placeholder'), g = document.createElement('canvas').getContext('2d'); g.font = z.fontWeight + ' ' + z.fontSize + ' ' + z.fontFamily; return [e.id, Math.round(g.measureText(e.placeholder).width), Math.floor(e.getBoundingClientRect().width - ['paddingLeft', 'paddingRight', 'borderLeftWidth', 'borderRightWidth'].reduce((t, k) => t + (parseFloat(s[k]) || 0), 0))]; }))).map(x => [w, l, ...x])); if (m === 'musculos') { await p50.evaluate(() => document.getElementById('tgc-hoja-cerrar').click()); await p50.waitForTimeout(120); } } } }
+    prueba('50: lo que dicen los tres buscadores vacíos cabe entero a 320, 360 y 390 px, en los once idiomas (' + ph50.length + ' medidas)', ph50.length === 99 && ph50.every(x => x[3] <= x[4]), JSON.stringify(ph50.filter(x => x[3] > x[4])));
+    prueba('50: sin errores de página', e50.length === 0, e50.join(' | '));
+    await c50.close();
+
+    /* el personaje en 3D: el dibujo no se va hasta que el lienzo ya está en la pantalla (se veía un momento la caja vacía) */
+    const c50b = await contexto(b, { tresD: true, contexto: { hasTouch: true, isMobile: true } }), p50b = await c50b.newPage(), e50b = []; vigilar(p50b, e50b); await abrirApp(p50b);
+    const cu50 = await p50b.evaluate(async () => { const f = []; await abrirCuerpo({ modo: 'musculos' }); const t0 = performance.now(); let fin = 0;
+      while (performance.now() - t0 < 60000 && !(fin && performance.now() - fin > 900)) { await new Promise(q => requestAnimationFrame(q)); const l = document.getElementById('tgc-lienzo'), g = document.getElementById('tgc-giro'), c = document.getElementById('tgc-cara'); if (!g) continue; const lista = !!l && l.classList.contains('lista'); if (lista && !fin) fin = performance.now(); f.push([lista, +getComputedStyle(g).opacity, !!c.querySelector('svg'), l && lista ? +getComputedStyle(l).opacity : 0]); }
+      return { n: f.length, vacios: f.filter(x => !x[0] && (x[1] < 1 || !x[2])).length, pronto: f.filter(x => x[0] && x[3] < .3 && x[1] < .95).length, acaba: f.length && f[f.length - 1], es3d: TG_CUERPO.tresD().estado }; });
+    prueba('50: del dibujo al 3D, siempre hay un cuerpo a la vista: el dibujo está entero hasta que el lienzo tiene su primer cuadro', cu50.es3d === 'activo' && cu50.n > 10 && cu50.vacios === 0 && cu50.pronto === 0 && cu50.acaba[0] && cu50.acaba[1] === 0 && !cu50.acaba[2], JSON.stringify(cu50));
+    prueba('50: sin errores de página, con el 3D', e50b.length === 0, e50b.join(' | '));
+    await c50b.close();
   }
 
   prueba('ningún error en toda la prueba', errores.length === 0, errores.join(' | '));

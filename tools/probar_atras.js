@@ -23,6 +23,7 @@
  *     300 ms: un solo «atras». Hasta ese dia, el segundo toque pedia otro y sacaba de la app;
  *   · y dentro de una guia del SOS, tres toques seguidos, o un «atras» que llega al segundo (con otra guia abierta
  *     entretanto, o cerrando el SOS): la app sigue, la guia abierta no se cierra sola y no queda ninguna entrada muerta;
+ *   · la pagina, recargada con algo abierto (27 de diciembre de 2026, nota 168): al abrirlo otra vez, un «atras» lo cierra;
  *   · cero errores de pagina.
  *
  *     node tools/probar_atras.js PUERTO      (con la app servida en ese puerto, como en tools/auditar.sh) */
@@ -212,6 +213,17 @@ const PANELES = [
       'en el SOS, un aviso de la AEMET deja a la vista el panel de los avisos; un «atras» lo cierra y el siguiente sale de la app', { a0, a1, url: p.url() });
     await p.unroute('**/datos/avisos-aemet.json');
   } catch (e) { ok(false, 'el SOS y los avisos: la prueba no pudo', e.message.split('\n')[0]); }
+  try {
+    /* la pagina, recargada con algo abierto (Safari lo hace solo cuando le falta memoria; 27 de diciembre de 2026, nota 168): el historial vuelve
+       con la marca de antes, y lo que se abria encima no se cerraba con «atras»: hacia falta otro */
+    const R = [], ve = x => p.evaluate(id => { const e = document.getElementById(id); return !!e && !e.hidden && e.getClientRects().length > 0; }, x), lista = () => p.waitForFunction(() => typeof setLang === 'function' && typeof places !== 'undefined' && places.length > 0, null, { timeout: 60000 });
+    for (const [n, id, abre] of [['el pase', 'pase-panel', () => { abrirPase(); }], ['el perfil', 'perfil-panel', () => { abrirPerfil(); }], ['«Su cuerpo»', 'cuerpo-panel', () => { abrirCuerpo(); }]]) {
+      const abrir = async () => { await p.evaluate(abre); await p.waitForFunction(id => { const e = document.getElementById(id); return !!e && !e.hidden; }, id, { timeout: 20000 }); await p.waitForTimeout(600); };
+      await entrar(); await abrir(); await p.reload({ waitUntil: 'load', timeout: 90000 }); await lista(); if (await p.locator('#v19-welcome:not(.hidden)').count()) { await p.tap('#v19-welcome-start').catch(() => {}); await p.waitForTimeout(800); }
+      const r0 = await ve(id); await abrir(); const r1 = await ve(id); await atras(); R.push([n, r0, r1, enApp() ? await ve(id) : 'fuera de la app']);
+    }
+    ok(R.every(x => !x[1] && x[2] === true && x[3] === false), 'recargada la pagina con algo abierto (el pase, el perfil, «Su cuerpo») y abierto otra vez: un «atras» lo cierra', R);
+  } catch (e) { ok(false, 'recargar con algo abierto: la prueba no pudo', e.message.split('\n')[0]); }
 
   console.log('\n── el navegador, lento: el «atras» que pide la app llega tarde, o no llega ──');
   const lento = {

@@ -400,6 +400,7 @@
     "cuerpoPielAyuda": {"es": "Del más claro (1) al más oscuro (10).", "en": "From lightest (1) to darkest (10).", "fr": "De la plus claire (1) à la plus foncée (10).", "de": "Vom hellsten (1) bis zum dunkelsten (10).", "it": "Dal più chiaro (1) al più scuro (10).", "nl": "Van de lichtste (1) tot de donkerste (10).", "zh": "从最浅（1）到最深（10）。", "zht": "從最淺（1）到最深（10）。", "bg": "От най-светлия (1) до най-тъмния (10).", "pl": "Od najjaśniejszego (1) do najciemniejszego (10).", "ro": "De la cea mai deschisă (1) la cea mai închisă (10)."},
     "cuerpoAlAzar": {"es": "Al azar", "en": "Random", "fr": "Au hasard", "de": "Zufällig", "it": "A caso", "nl": "Willekeurig", "zh": "随机", "zht": "隨機", "bg": "Случайно", "pl": "Losowo", "ro": "La întâmplare"},
     "cuerpoListo": {"es": "Listo", "en": "Done", "fr": "Terminé", "de": "Fertig", "it": "Fatto", "nl": "Klaar", "zh": "完成", "zht": "完成", "bg": "Готово", "pl": "Gotowe", "ro": "Gata"},
+    "cuerpoPrivacidadEvo": {"es": "Sus series, su movimiento y sus comidas se guardan solo en este dispositivo. El peso y los datos del perfil, también en su cuenta si usted lo activa en «Cuenta».", "en": "Your sets, movement and meals are stored on this device only. Your weight and profile details are also saved to your account if you turn that on under «Account».", "fr": "Vos séries, votre activité et vos repas sont enregistrés uniquement sur cet appareil. Votre poids et les données du profil le sont aussi dans votre compte si vous l’activez dans «Compte».", "de": "Ihre Sätze, Ihre Bewegung und Ihre Mahlzeiten werden nur auf diesem Gerät gespeichert. Das Gewicht und die Profildaten auch in Ihrem Konto, wenn Sie das unter «Konto» einschalten.", "it": "Le serie, il movimento e i pasti sono salvati solo su questo dispositivo. Il peso e i dati del profilo anche nell’account, se Lei lo attiva in «Account».", "nl": "Uw sets, beweging en maaltijden worden alleen op dit apparaat opgeslagen. Uw gewicht en profielgegevens ook in uw account, als u dat onder «Account» aanzet.", "zh": "您的训练组数、运动和饮食只保存在本设备上。体重和个人资料在您于「账户」中开启后，也会保存到您的账户。", "zht": "您的訓練組數、運動和飲食只儲存在此裝置上。體重和個人資料在您於「帳戶」中開啟後，也會儲存到您的帳戶。", "bg": "Сериите, движението и храненията ви се пазят само на това устройство. Теглото и данните от профила се пазят и в акаунта ви, ако включите това в «Акаунт».", "pl": "Serie, ruch i posiłki są zapisywane tylko na tym urządzeniu. Waga i dane profilu także na koncie, jeśli włączy się to w sekcji «Konto».", "ro": "Seriile, mișcarea și mesele se salvează doar pe acest dispozitiv. Greutatea și datele profilului se salvează și în contul dumneavoastră, dacă activați opțiunea din «Cont»."},
     "cuerpoPrivacidad": {"es": "Todo se guarda solo en este dispositivo. No se sube a ninguna parte.", "en": "Everything is saved on this device only. Nothing is uploaded.", "fr": "Tout est enregistré uniquement sur cet appareil. Rien n’est envoyé.", "de": "Alles wird nur auf diesem Gerät gespeichert. Nichts wird hochgeladen.", "it": "Tutto viene salvato solo su questo dispositivo. Non viene caricato nulla.", "nl": "Alles wordt alleen op dit apparaat opgeslagen. Er wordt niets geüpload.", "zh": "所有内容只保存在本设备上，不会上传。", "zht": "所有內容只儲存在此裝置上，不會上傳。", "bg": "Всичко се пази само на това устройство. Нищо не се качва.", "pl": "Wszystko jest zapisywane tylko na tym urządzeniu. Nic nie jest wysyłane.", "ro": "Totul se salvează doar pe acest dispozitiv. Nu se încarcă nicăieri."},
     "cuerpoAviso": {"es": "Información general para personas sanas. No sustituye el consejo de un profesional sanitario.", "en": "General information for healthy people. It does not replace advice from a health professional.", "fr": "Informations générales destinées aux personnes en bonne santé. Elles ne remplacent pas l’avis d’un professionnel de santé.", "de": "Allgemeine Informationen für gesunde Menschen. Sie ersetzen nicht den Rat medizinischer Fachleute.", "it": "Informazioni generali per persone in buona salute. Non sostituiscono il parere di un professionista sanitario.", "nl": "Algemene informatie voor gezonde mensen. Dit vervangt niet het advies van een zorgprofessional.", "zh": "面向健康人群的一般信息，不能替代医疗专业人员的建议。", "zht": "提供給健康人士的一般資訊，不能取代醫療專業人員的建議。", "bg": "Обща информация за здрави хора. Не замества съвета на медицински специалист.", "pl": "Ogólne informacje dla osób zdrowych. Nie zastępują porady pracownika ochrony zdrowia.", "ro": "Informații generale pentru persoane sănătoase. Nu înlocuiesc sfatul unui profesionist din domeniul sănătății."},
     "cuerpoBorrar": {"es": "Borrar los datos de «Su cuerpo»", "en": "Delete «Your body» data", "fr": "Effacer les données de «Votre corps»", "de": "Daten von «Ihr Körper» löschen", "it": "Elimina i dati di «Corpo»", "nl": "Gegevens van «Uw lichaam» wissen", "zh": "删除「我的身体」数据", "zht": "刪除「我的身體」資料", "bg": "Изтрий данните от «Вашето тяло»", "pl": "Usuń dane z sekcji «Ciało»", "ro": "Ștergeți datele din „Corp”"},
@@ -414,6 +415,11 @@
     "cuerpoEnt_gimnasio": {"es": "Gimnasio", "en": "Gym", "fr": "Salle de sport", "de": "Fitnessstudio", "it": "Palestra", "nl": "Sportschool", "zh": "健身房", "zht": "健身房", "bg": "Фитнес зала", "pl": "Siłownia", "ro": "Sală de sport"},
     "cuerpoEnt_fuera": {"es": "Fuera", "en": "Outdoors", "fr": "Dehors", "de": "Draußen", "it": "All’aperto", "nl": "Buiten", "zh": "户外", "zht": "戶外", "bg": "Навън", "pl": "Na zewnątrz", "ro": "În aer liber"},
     "cuerpoEnt_calistenia": {"es": "Calistenia", "en": "Calisthenics", "fr": "Callisthénie", "de": "Calisthenics", "it": "Calisthenics", "nl": "Calisthenics", "zh": "自重训练", "zht": "自重訓練", "bg": "Калистеника", "pl": "Kalistenika", "ro": "Calistenie"},
+    "cuerpoBuscarTodo": {"es": "Buscar en todos los ejercicios", "en": "Search all exercises", "fr": "Rechercher dans tous les exercices", "de": "Alle Übungen durchsuchen", "it": "Cercare in tutti gli esercizi", "nl": "Zoeken in alle oefeningen", "zh": "搜索所有动作", "zht": "搜尋所有動作", "bg": "Търсене във всички упражнения", "pl": "Wyszukiwanie we wszystkich ćwiczeniach", "ro": "Căutați în toate exercițiile"},
+    "cuerpoBuscarTodoPh": {"es": "Ejercicio, músculo o material…", "en": "Exercise, muscle or equipment…", "fr": "Exercice, muscle ou matériel…", "de": "Übung, Muskel oder Gerät…", "it": "Esercizio, muscolo o attrezzo…", "nl": "Oefening, spier of materiaal…", "zh": "动作、肌肉或器材…", "zht": "動作、肌肉或器材…", "bg": "Упражнение, мускул или уред…", "pl": "Ćwiczenie, mięsień lub sprzęt…", "ro": "Exercițiu, mușchi sau echipament…"},
+    "cuerpoBuscarNada": {"es": "No hay ningún ejercicio con esas palabras. Pruebe con menos letras, con un músculo o con un material.", "en": "No exercise matches those words. Try fewer letters, a muscle or a piece of equipment.", "fr": "Aucun exercice ne correspond à ces mots. Essayez avec moins de lettres, un muscle ou un matériel.", "de": "Keine Übung passt zu diesen Wörtern. Versuchen Sie es mit weniger Buchstaben, einem Muskel oder einem Gerät.", "it": "Nessun esercizio con queste parole. Provi con meno lettere, con un muscolo o con un attrezzo.", "nl": "Geen oefening met deze woorden. Probeer minder letters, een spier of een materiaal.", "zh": "没有包含这些词的动作。请少输几个字，或输入肌肉、器材名称。", "zht": "沒有包含這些詞的動作。請少輸入幾個字，或輸入肌肉、器材名稱。", "bg": "Няма упражнение с тези думи. Опитайте с по-малко букви, с мускул или с уред.", "pl": "Żadne ćwiczenie nie pasuje do tych słów. Proszę wpisać mniej liter, nazwę mięśnia lub sprzętu.", "ro": "Niciun exercițiu nu conține aceste cuvinte. Încercați cu mai puține litere, cu un mușchi sau cu un echipament."},
+    "cuerpoBuscarMas": {"es": "Y {n} más. Siga escribiendo para encontrar el suyo.", "en": "And {n} more. Keep typing to find yours.", "fr": "Et {n} de plus. Continuez à écrire pour trouver le vôtre.", "de": "Und {n} weitere. Schreiben Sie weiter, um Ihre zu finden.", "it": "E altri {n}. Continui a scrivere per trovare il Suo.", "nl": "En nog {n}. Typ verder om de uwe te vinden.", "zh": "还有 {n} 个。继续输入以缩小范围。", "zht": "還有 {n} 個。繼續輸入以縮小範圍。", "bg": "И още {n}. Продължете да пишете, за да откриете своето.", "pl": "I jeszcze {n}. Proszę pisać dalej, aby zawęzić wyniki.", "ro": "Și încă {n}. Continuați să scrieți ca să îl găsiți."},
+    "cuerpoIrGrupos": {"es": "Buscar un ejercicio o elegir un grupo", "en": "Search for an exercise or pick a group", "fr": "Chercher un exercice ou choisir un groupe", "de": "Übung suchen oder Gruppe wählen", "it": "Cercare un esercizio o scegliere un gruppo", "nl": "Een oefening zoeken of een groep kiezen", "zh": "搜索动作或选择肌群", "zht": "搜尋動作或選擇肌群", "bg": "Търсене на упражнение или избор на група", "pl": "Wyszukiwanie ćwiczenia lub wybór grupy", "ro": "Căutați un exercițiu sau alegeți o grupă"},
     "cuerpoBuscarEj": {"es": "Buscar en los ejercicios de este grupo", "en": "Search this group’s exercises", "fr": "Rechercher dans les exercices de ce groupe", "de": "Übungen dieser Gruppe durchsuchen", "it": "Cerca tra gli esercizi di questo gruppo", "nl": "Zoeken in de oefeningen van deze groep", "zh": "搜索本组动作", "zht": "搜尋本組動作", "bg": "Търсете в упражненията от тази група", "pl": "Szukaj w ćwiczeniach tej grupy", "ro": "Căutați în exercițiile acestei grupe"},
     "cuerpoBuscarEjPh": {"es": "Buscar un ejercicio…", "en": "Search exercises…", "fr": "Rechercher un exercice…", "de": "Übung suchen…", "it": "Cerca un esercizio…", "nl": "Zoek een oefening…", "zh": "搜索动作…", "zht": "搜尋動作…", "bg": "Търсете упражнение…", "pl": "Szukaj ćwiczenia…", "ro": "Căutați un exercițiu…"},
     "cuerpoNivelFiltro": {"es": "Nivel", "en": "Level", "fr": "Niveau", "de": "Niveau", "it": "Livello", "nl": "Niveau", "zh": "难度", "zht": "難度", "bg": "Ниво", "pl": "Poziom", "ro": "Nivel"},
@@ -589,6 +595,8 @@
     "cuerpoCargandoEj": {"es": "Cargando los ejercicios…", "en": "Loading the exercises…", "fr": "Chargement des exercices…", "de": "Die Übungen werden geladen…", "it": "Caricamento degli esercizi…", "nl": "De oefeningen worden geladen…", "zh": "正在载入动作…", "zht": "正在載入動作…", "bg": "Упражненията се зареждат…", "pl": "Wczytywanie ćwiczeń…", "ro": "Se încarcă exercițiile…"},
     "cuerpoErrorEj": {"es": "No se han podido cargar los ejercicios.", "en": "The exercises could not be loaded.", "fr": "Impossible de charger les exercices.", "de": "Die Übungen konnten nicht geladen werden.", "it": "Impossibile caricare gli esercizi.", "nl": "De oefeningen konden niet worden geladen.", "zh": "无法载入动作。", "zht": "無法載入動作。", "bg": "Упражненията не можаха да се заредят.", "pl": "Nie udało się wczytać ćwiczeń.", "ro": "Exercițiile nu au putut fi încărcate."},
     "cuerpoReintentar": {"es": "Reintentar", "en": "Try again", "fr": "Réessayer", "de": "Erneut versuchen", "it": "Riprova", "nl": "Opnieuw proberen", "zh": "重试", "zht": "重試", "bg": "Опитай отново", "pl": "Spróbuj ponownie", "ro": "Încercați din nou"},
+    "cuerpoEjOcultos": {"es": "Estos filtros dejan fuera {n} más: {filtros}.", "en": "These filters leave out {n} more: {filtros}.", "fr": "Ces filtres en masquent encore {n} : {filtros}.", "de": "Diese Filter blenden {n} weitere aus: {filtros}.", "it": "Questi filtri ne nascondono ancora {n}: {filtros}.", "nl": "Deze filters verbergen er nog {n}: {filtros}.", "zh": "这些筛选条件还隐藏了 {n} 个动作：{filtros}。", "zht": "這些篩選條件還隱藏了 {n} 個動作：{filtros}。", "bg": "Тези филтри скриват още {n}: {filtros}.", "pl": "Te filtry ukrywają jeszcze {n}: {filtros}.", "ro": "Aceste filtre mai ascund {n}: {filtros}."},
+    "cuerpoEjQuitar": {"es": "Quitar los filtros", "en": "Clear the filters", "fr": "Retirer les filtres", "de": "Filter entfernen", "it": "Togliere i filtri", "nl": "Filters wissen", "zh": "清除筛选", "zht": "清除篩選", "bg": "Без филтри", "pl": "Bez filtrów", "ro": "Eliminați filtrele"},
     "cuerpoSinEjFiltro": {"es": "Ningún ejercicio con estos filtros.", "en": "No exercises match these filters.", "fr": "Aucun exercice ne correspond à ces filtres.", "de": "Keine Übung passt zu diesen Filtern.", "it": "Nessun esercizio con questi filtri.", "nl": "Geen oefeningen met deze filters.", "zh": "没有符合筛选条件的动作。", "zht": "沒有符合篩選條件的動作。", "bg": "Няма упражнения с тези филтри.", "pl": "Brak ćwiczeń dla tych filtrów.", "ro": "Niciun exercițiu cu aceste filtre."},
     "cuerpoVarianteDe": {"es": "Variante de {nombre}", "en": "Variation of {nombre}", "fr": "Variante de {nombre}", "de": "Variante von {nombre}", "it": "Variante di {nombre}", "nl": "Variant van {nombre}", "zh": "{nombre}的变体", "zht": "{nombre}的變化式", "bg": "Вариант на {nombre}", "pl": "Wariant: {nombre}", "ro": "Variantă a exercițiului {nombre}"},
     "cuerpoVariantes": {"es": "Variantes", "en": "Variations", "fr": "Variantes", "de": "Varianten", "it": "Varianti", "nl": "Varianten", "zh": "变体", "zht": "變化式", "bg": "Варианти", "pl": "Warianty", "ro": "Variante"},
@@ -687,7 +695,7 @@
     "cuerpoModoComida": {"es": "Comida", "en": "Food", "fr": "Repas", "de": "Essen", "it": "Cibo", "nl": "Eten", "zh": "饮食", "zht": "飲食", "bg": "Храна", "pl": "Jedzenie", "ro": "Mâncare"},
     "cuerpoModoEvolucion": {"es": "Evolución", "en": "Progress", "fr": "Évolution", "de": "Verlauf", "it": "Progressi", "nl": "Voortgang", "zh": "进展", "zht": "進展", "bg": "Напредък", "pl": "Postępy", "ro": "Evoluție"},
     "cuerpoComTitulo": {"es": "Su comida", "en": "Your food", "fr": "Votre alimentation", "de": "Ihre Ernährung", "it": "Alimentazione", "nl": "Uw eten", "zh": "我的饮食", "zht": "我的飲食", "bg": "Вашето хранене", "pl": "Jedzenie", "ro": "Mâncarea dumneavoastră"},
-    "cuerpoComLema": {"es": "Anote lo que come por raciones, como las cuenta la Agencia Española de Seguridad Alimentaria y Nutrición (AESAN). No cuenta calorías ni le pone objetivos: le enseña su semana al lado de la guía.", "en": "Log what you eat in servings, the way the Spanish Agency for Food Safety and Nutrition (AESAN) counts them. It does not count calories or set targets: it shows your week next to the guide.", "fr": "Notez ce que vous mangez en portions, comme les compte l’Agence espagnole de sécurité alimentaire et de nutrition (AESAN). Pas de calories ni d’objectifs : votre semaine, à côté du guide.", "de": "Notieren Sie, was Sie essen, in Portionen, so wie die spanische Agentur für Lebensmittelsicherheit und Ernährung (AESAN) sie zählt. Keine Kalorien, keine Ziele: nur Ihre Woche neben dem Leitfaden.", "it": "Annoti ciò che mangia in porzioni, come le conta l’Agenzia spagnola per la sicurezza alimentare e la nutrizione (AESAN). Niente calorie né obiettivi: la sua settimana accanto alla guida.", "nl": "Noteer wat u eet in porties, zoals het Spaanse agentschap voor voedselveiligheid en voeding (AESAN) ze telt. Geen calorieën en geen doelen: alleen uw week naast de richtlijn.", "zh": "按份记录您吃的食物，计份方式与西班牙食品安全与营养局（AESAN）相同。这里不计算热量，也不设目标：只把您的一周和指南放在一起看。", "zht": "按份記錄您吃的食物，計份方式與西班牙食品安全與營養局（AESAN）相同。這裡不計算熱量，也不設目標：只把您的一週和指南放在一起看。", "bg": "Записвайте какво ядете в порции, както ги брои Испанската агенция по безопасност на храните и храненето (AESAN). Без калории и без цели: само вашата седмица до насоките.", "pl": "Proszę zapisywać posiłki w porcjach, tak jak liczy je Hiszpańska Agencja Bezpieczeństwa Żywności i Żywienia (AESAN). Bez kalorii i bez celów: tylko tydzień obok wytycznych.", "ro": "Notați ce mâncați pe porții, așa cum le numără Agenția Spaniolă pentru Siguranța Alimentară și Nutriție (AESAN). Nu numără calorii și nu vă impune obiective: vă arată săptămâna dumneavoastră alături de ghid."},
+    "cuerpoComLema": {"es": "Anote lo que come por raciones, como las cuenta la Agencia Española de Seguridad Alimentaria y Nutrición (AESAN). No cuenta calorías ni le pone objetivos: le enseña su semana al lado de la guía.", "en": "Log what you eat in servings, the way the Spanish Agency for Food Safety and Nutrition (AESAN) counts them. It does not count calories or set targets: it shows your week next to the guide.", "fr": "Notez ce que vous mangez en portions, comme les compte l’Agence espagnole de sécurité alimentaire et de nutrition (AESAN). Pas de calories ni d’objectifs : votre semaine, à côté du guide.", "de": "Notieren Sie, was Sie essen, in Portionen, so wie die spanische Agentur für Lebensmittel\u00adsicherheit und Ernährung (AESAN) sie zählt. Keine Kalorien, keine Ziele: nur Ihre Woche neben dem Leitfaden.", "it": "Annoti ciò che mangia in porzioni, come le conta l’Agenzia spagnola per la sicurezza alimentare e la nutrizione (AESAN). Niente calorie né obiettivi: la sua settimana accanto alla guida.", "nl": "Noteer wat u eet in porties, zoals het Spaanse agentschap voor voedselveiligheid en voeding (AESAN) ze telt. Geen calorieën en geen doelen: alleen uw week naast de richtlijn.", "zh": "按份记录您吃的食物，计份方式与西班牙食品安全与营养局（AESAN）相同。这里不计算热量，也不设目标：只把您的一周和指南放在一起看。", "zht": "按份記錄您吃的食物，計份方式與西班牙食品安全與營養局（AESAN）相同。這裡不計算熱量，也不設目標：只把您的一週和指南放在一起看。", "bg": "Записвайте какво ядете в порции, както ги брои Испанската агенция по безопасност на храните и храненето (AESAN). Без калории и без цели: само вашата седмица до насоките.", "pl": "Proszę zapisywać posiłki w porcjach, tak jak liczy je Hiszpańska Agencja Bezpieczeństwa Żywności i Żywienia (AESAN). Bez kalorii i bez celów: tylko tydzień obok wytycznych.", "ro": "Notați ce mâncați pe porții, așa cum le numără Agenția Spaniolă pentru Siguranța Alimentară și Nutriție (AESAN). Nu numără calorii și nu vă impune obiective: vă arată săptămâna dumneavoastră alături de ghid."},
     "cuerpoComEmpezar": {"es": "Empezar a anotar", "en": "Start logging", "fr": "Commencer", "de": "Mit dem Notieren beginnen", "it": "Inizia ad annotare", "nl": "Beginnen met noteren", "zh": "开始记录", "zht": "開始記錄", "bg": "Започнете да записвате", "pl": "Zacznij zapisywać", "ro": "Începeți să notați"},
     "cuerpoComPrivado": {"es": "Lo que anote se guarda solo en este dispositivo.", "en": "What you log is stored only on this device.", "fr": "Vos notes restent uniquement sur cet appareil.", "de": "Ihre Einträge bleiben nur auf diesem Gerät.", "it": "Ciò che annota resta solo su questo dispositivo.", "nl": "Wat u noteert, blijft alleen op dit apparaat.", "zh": "您记录的内容只保存在这台设备上。", "zht": "您記錄的內容只保存在這台裝置上。", "bg": "Записаното остава само на това устройство.", "pl": "Zapisy zostają tylko na tym urządzeniu.", "ro": "Ce notați se salvează doar pe acest dispozitiv."},
     "cuerpoComDia": {"es": "Cada día", "en": "Every day", "fr": "Chaque jour", "de": "Jeden Tag", "it": "Ogni giorno", "nl": "Elke dag", "zh": "每天", "zht": "每天", "bg": "Всеки ден", "pl": "Codziennie", "ro": "Zilnic"},
@@ -2537,13 +2545,78 @@
   var ejEntorno = 'todos', ejNivel = 0, ejBuscar = '', ejAbierto = null, ejHistoria = false, antesDeEj = null;
   /* (15-11-2026, Jérôme: que los vídeos se encuentren) «Solo con vídeo» en la lista del grupo */
   var ejVideo = false;
+  /* (nota 168) los filtros que pone la app al llegar a un grupo desde otro sitio («Inicial» el primer día y el sitio del plan; ninguno,
+     desde el buscador) valen para esa visita: se guardan los de la persona y vuelven al cerrar la hoja. Los que ella toque son suyos */
+  var ejSuyos = null;
+  function ponFiltros(sitio, nivel) {
+    if (!ejSuyos) ejSuyos = [ejEntorno, ejNivel, ejVideo];
+    ejEntorno = sitio || 'todos'; ejNivel = nivel || 0; ejVideo = false;
+  }
   /* (#120) de qué ejercicio son las repeticiones y el peso escritos en la ficha: al abrir otro, se rellenan con los
      de su última vez (para seguir donde lo dejó); al guardar, se quedan para la serie siguiente */
   var ejCargaDe = null;
   /* (13-11-2026) de qué ejercicio son las fuentes abiertas: cada ficha se abre con ellas plegadas */
   var ejFuentesDe = null;
   /* para buscar: minúsculas y sin tildes («sentadilla bulgara» encuentra «Sentadilla búlgara») */
-  function plano(s) { return String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''); }
+  /* sin tildes, sin signos y en minúsculas, como el buscador de las respuestas (también la ł y la ß, que no se descomponen) */
+  function plano(s) { return window.TG_BUSCADOR.normaliza(s); }
+
+  /* ── (nota 168) LO QUE SE ESCRIBE PARA BUSCAR UN EJERCICIO ── La gente escribe «flexiones», «sentadillas», «gemelos» o «piernas», y las fichas se llaman
+     «Flexión de brazos», «Sentadilla goblet» y «Pantorrillas y espinillas». Por eso:
+     · cada palabra va sin su plural, ni el artículo que el rumano y el búlgaro pegan detrás: «pieptul», «краката» (PLURAL: del final se le quita
+       lo más largo que le deje cuatro letras; el chino no lleva);
+     · cada grupo se busca también por como se dice en la calle (DICHO), y un ejercicio, por su otro nombre corriente (TAMBIEN: «push-up» es el «Press-up» de
+       la ficha, y «flessioni», los «Piegamenti»); ni uno ni otro se enseñan;
+     · una palabra que no está en ningún sitio se cambia por la que se le parece: una letra de más, de menos o cambiada, y la última, la misma;
+     · las de tres letras o menos, solo al principio de una palabra («up» no está en «supino»).
+     SIN-TRADUCIR: PLURAL terminaciones, no son textos
+     SIN-TRADUCIR: DICHO palabras para buscar, no se enseñan en ninguna pantalla
+     SIN-TRADUCIR: TAMBIEN palabras para buscar, no se enseñan en ninguna pantalla */
+  var PLURAL = { es: 'es|s', en: 'es|s', fr: 'aux|es|s|x', de: 'en|er|e|n|s', it: 'a|e|i|o', nl: 'en|s|n', pl: 'ow|y|i|e|a', ro: 'urile|ului|uri|ile|ele|ul|ii|le|i|e|a',
+    bg: 'овете|ията|ове|ета|ата|ята|ите|та|то|те|ът|ия|и|а|я|е' };
+  var DICHO = {
+    es: { pecho: 'pectorales', dorsal: 'espalda', hombros: 'deltoides', biceps: 'brazos', triceps: 'brazos', antebrazo: 'brazos muñecas', core: 'abdominales tripa', gluteos: 'culo piernas', cuadriceps: 'piernas muslos', isquios: 'piernas muslos femorales', pantorrilla: 'piernas gemelos sóleo' },
+    en: { pecho: 'pecs', dorsal: 'back', hombros: 'delts', biceps: 'arms', triceps: 'arms', antebrazo: 'arms wrists', core: 'abdominals core stomach', gluteos: 'butt legs', cuadriceps: 'legs thighs quads', isquios: 'legs thighs', pantorrilla: 'legs' },
+    fr: { pecho: 'poitrine', dorsal: 'dos', hombros: 'deltoïdes', biceps: 'bras', triceps: 'bras', antebrazo: 'poignets', core: 'abdominaux ventre', gluteos: 'fesses jambes', cuadriceps: 'jambes cuisses', isquios: 'jambes cuisses', pantorrilla: 'jambes' },
+    de: { pecho: 'Brustmuskel', dorsal: 'Rücken Latissimus', hombros: 'Deltamuskel', biceps: 'Arme', triceps: 'Arme', antebrazo: 'Arme Handgelenke', core: 'Bauchmuskeln Rumpf', gluteos: 'Po Beine', cuadriceps: 'Beine Oberschenkel', isquios: 'Beine Oberschenkel', pantorrilla: 'Beine' },
+    it: { pecho: 'pettorali', dorsal: 'schiena', hombros: 'deltoidi', biceps: 'braccia', triceps: 'braccia', antebrazo: 'braccia polsi', core: 'addominali', gluteos: 'sedere gambe', cuadriceps: 'gambe cosce', isquios: 'gambe cosce', pantorrilla: 'gambe' },
+    nl: { pecho: 'borstspieren', dorsal: 'rug', hombros: 'deltaspieren', biceps: 'armen', triceps: 'armen', antebrazo: 'armen polsen', core: 'buikspieren', gluteos: 'billen benen', cuadriceps: 'benen dijen', isquios: 'benen dijen', pantorrilla: 'benen' },
+    pl: { pecho: 'klata piersi', dorsal: 'plecy', hombros: 'ramiona', biceps: 'ręce ramiona', triceps: 'ręce ramiona', antebrazo: 'ręce nadgarstki', core: 'mięśnie brzucha', gluteos: 'tyłek nogi', cuadriceps: 'nogi', isquios: 'nogi', pantorrilla: 'nogi' },
+    ro: { pecho: 'pectorali', dorsal: 'spate', hombros: 'deltoizi', biceps: 'brațe', triceps: 'brațe', antebrazo: 'brațe încheieturi', core: 'abdominali burtă', gluteos: 'fund picioare', cuadriceps: 'picioare coapse', isquios: 'picioare coapse', pantorrilla: 'picioare' },
+    bg: { pecho: 'гръдни мускули', dorsal: 'гръб', hombros: 'делтовидни', biceps: 'ръце', triceps: 'ръце', antebrazo: 'ръце китки', core: 'коремни мускули', gluteos: 'дупе крака', cuadriceps: 'крака бедра', isquios: 'крака', pantorrilla: 'крака' },
+    zh: { pecho: '胸肌', dorsal: '背部', hombros: '肩膀 三角肌', biceps: '手臂', triceps: '手臂', antebrazo: '手臂 手腕', core: '腹肌 核心', gluteos: '屁股 腿部', cuadriceps: '腿部 大腿', isquios: '腿部 大腿', pantorrilla: '腿部' },
+    zht: { pecho: '胸肌', dorsal: '背部', hombros: '肩膀 三角肌', biceps: '手臂', triceps: '手臂', antebrazo: '手臂 手腕', core: '腹肌 核心', gluteos: '屁股 腿部', cuadriceps: '腿部 大腿', isquios: '腿部 大腿', pantorrilla: '腿部' }
+  };
+  var TAMBIEN = {
+    es: [[/kettlebell/i, 'pesa rusa'], [/zancada/i, 'estocada']], en: [[/press-up/i, 'push-up']], fr: [[/planche/i, 'gainage']], it: [[/piegament[oi]/i, 'flessioni'], [/stacco/i, 'stacchi']],
+    nl: [[/opdrukken/i, 'push-up'], [/optrekken/i, 'pull-up'], [/squat/i, 'kniebuiging']], pl: [[/deska/i, 'plank']], ro: [[/planșă/i, 'plank'], [/planșă/i, 'scândură']]
+  };
+  function dicho(g) { return (DICHO[lengua()] || {})[g] || ''; }
+  /* un nombre, para buscar en él: el suyo y los otros, con un espacio delante de cada palabra; si lleva guion, también junto («push-up», «push up» y «pushup») */
+  function paraBuscar(n) {
+    var r = [n], o = [];
+    (TAMBIEN[lengua()] || []).forEach(function (x) { if (x[0].test(n)) r.push(n.replace(x[0], x[1])); });
+    r.forEach(function (m) { var j = m.replace(/-/g, ''); o.push(' ' + plano(m)); if (j !== m) o.push(' ' + plano(j)); });
+    return o;
+  }
+  /* de lo escrito, qué hay que encontrar en esos textos: cada palabra, sin las vacías («de», «con», «para»…) */
+  function queBuscar(escrito, textos) {
+    var l = lengua(), re = PLURAL[l] && new RegExp('^(.{4,}?)(?:' + PLURAL[l] + ')$'), t = plano(escrito), ps = window.TG_BUSCADOR.piezas(t, l), voc = null;
+    if (!ps.length) ps = t.split(' ').filter(Boolean);
+    return ps.map(function (w) {
+      if (/[\u3400-\u9fff]/.test(w)) return w;
+      var r = w.length > 4 ? (re ? w.replace(re, '$1') : w) : w === 'ups' || (l === 'en' && /[^s]s$/.test(w) && w !== 'abs') ? w.slice(0, -1) : w;
+      if (r.length < 4) return ' ' + r;
+      if (r.length < 5 || textos.some(function (x) { return x.indexOf(r) >= 0; })) return r;
+      if (!voc) { voc = {}; textos.forEach(function (x) { x.split(' ').forEach(function (v) { if (v.length > 4) voc[v] = 1; }); }); voc = Object.keys(voc); }
+      for (var i = 0; i < voc.length; i++) for (var k = r.length + 1; k >= r.length - 1; k--) {
+        var v = voc[i].slice(0, k);
+        if (v.length === k && v[0] === r[0] && v[k - 1] === r[r.length - 1] && window.TG_BUSCADOR.cerca(r, v)) return v;
+      }
+      return r;
+    });
+  }
+  function esta(texto, q) { return q.every(function (w) { return texto.indexOf(w) >= 0; }); }
 
   /* ── los ejercicios (parte 3) ──
      Datos aparte, que se piden la primera vez que se abre la hoja de un grupo: datos/ejercicios.json
@@ -2840,14 +2913,26 @@
         if (!M3.preparado()) { fallo3d(); return; }
         estado3d = 'activo';
         $('tgc-fig').classList.add('es-3d'); $('tgc').classList.add('es-3d');
-        lienzo3d.classList.add('lista');
-        /* el dibujo se queda debajo hasta que el lienzo ha aparecido del todo */
-        clearTimeout(reloj3d); reloj3d = setTimeout(function () { if (en3d()) $('tgc-cara').textContent = ''; }, 500);
+        aparece3d(lienzo3d);
         renderFigura();
         vivo3d();
         if (abierto) renderPostalMini(resumen());   /* (bloque 6) la vista previa de la postal pasa del dibujo a la foto del motor */
       });
     }).catch(function () { if (estado3d === 'cargando') fallo3d(); });
+  }
+  /* el lienzo sale cuando su primer cuadro ya está en la pantalla, y el dibujo se queda debajo hasta que ha aparecido del todo (nota 168: el
+     dibujo se quitaba a los 500 ms, hubiera pintado el lienzo o no, y en un móvil lento se veía un momento la caja vacía) */
+  function aparece3d(l) {
+    clearTimeout(reloj3d);
+    requestAnimationFrame(function () {
+      if (!M3 || l !== lienzo3d) return;
+      M3.dibuja();
+      requestAnimationFrame(function () {
+        if (!M3 || l !== lienzo3d) return;
+        l.classList.add('lista');
+        reloj3d = setTimeout(function () { if (en3d()) $('tgc-cara').textContent = ''; }, 500);
+      });
+    });
   }
   function crear3d(D) {
     try {
@@ -2857,7 +2942,7 @@
         if (reintentos3d++ < 3) setTimeout(function () {
           if (!lienzo3d || !lienzo3d.parentNode) { fallo3d(); return; }
           var nuevo = lienzoNuevo(); lienzo3d.parentNode.replaceChild(nuevo, lienzo3d); lienzo3d = nuevo;
-          if (crear3d(C3.datos())) { estado3d = 'activo'; lienzo3d.classList.add('lista'); $('tgc-cara').textContent = ''; renderFigura(); vivo3d(); if (abierto) renderPostalMini(resumen()); }
+          if (crear3d(C3.datos())) { estado3d = 'activo'; aparece3d(lienzo3d); renderFigura(); vivo3d(); if (abierto) renderPostalMini(resumen()); }
           else fallo3d(true);
         }, 400);
         else fallo3d(true);
@@ -3890,6 +3975,7 @@
       b.appendChild(el('span', 'tgc-fila-cuando', cuando(R.ultima[g])));
       li.appendChild(b); ul.appendChild(li);
     });
+    if (todoBuscar) filtrarGrupos();
   }
 
   /* ── modo «Aspecto»: el editor ── */
@@ -3974,11 +4060,22 @@
     st.series.forEach(function (x) { if (x.g === g && x.d === d && !x.est) n += x.n; });      /* (nota 146) los estiramientos, no */
     return n;
   }
+  /* (nota 168) el título de una hoja, entero: una palabra muy larga («Sprunggelenkmobilisation») ensanchaba la hoja y dejaba la ✕ fuera del
+     móvil (a 320 px, con 674 de los 10.538 nombres de ejercicio; a 390, con 25). Baja de letra; si ni así cabe entre los dos botones, pasa a
+     su propia fila, debajo de ellos; y solo si tampoco cabe ahí se parte, por la sílaba */
+  function encajarTitulo() {
+    var h = $('tgc-hoja').querySelector('.tgc-pag:not([hidden]) .tgc-hoja-cab h2'); if (!h || !h.clientWidth) return;
+    var cab = h.parentNode, sobra = function () { return h.scrollWidth > h.clientWidth + 1; };
+    var baja = function (l) { h.style.fontSize = ''; var px = parseFloat(getComputedStyle(h).fontSize); l.forEach(function (f) { if (sobra()) h.style.fontSize = (px * f).toFixed(1) + 'px'; }); };
+    cab.classList.remove('dos', 'parte'); baja([.9, .8]);
+    if (sobra()) { cab.classList.add('dos'); baja([.9, .8, .7]); }
+    if (sobra()) cab.classList.add('parte');
+  }
   function renderHoja() {
     var g = grupoAbierto; if (!g) return;
     var R = resumen(), n = R.series[g];
     $('tgc-hoja-nivel').className = 'tgc-nivel n' + R.niveles[g];
-    $('tgc-hoja-tit').textContent = nombre(g);
+    $('tgc-hoja-tit').textContent = nombre(g); encajarTitulo();
     $('tgc-hoja-desc').textContent = tx('cuerpoD_' + g);
     $('tgc-hoja-latin').textContent = LATIN[g];
     /* el marcador: las series de 7 días, el nombre de su nivel y diez puntos (la referencia del ACSM) */
@@ -4587,7 +4684,7 @@
       ul.textContent = '';
       if (ejError) { estado.textContent = tx('cuerpoErrorEj'); $('tgc-ej-reintentar').hidden = false; }
       else estado.textContent = tx('cuerpoCargandoEj');
-      $('tgc-ej-vid-fila').hidden = true;
+      $('tgc-ej-vid-fila').hidden = true; $('tgc-ej-ocultos').hidden = $('tgc-ej-quitar').hidden = true;
       cargarEjercicios().then(function () { if (grupoAbierto === g) renderHoja(); }, function () { if (grupoAbierto === g) renderEjLista(); });
       return;
     }
@@ -4600,33 +4697,93 @@
     var casaAy = $('tgc-ej-casa-ayuda');
     casaAy.hidden = ejEntorno !== 'casa';
     casaAy.textContent = casaAy.hidden ? '' : tx('cuerpoEjCasaAyuda', { seccion: tx('cuerpoPlanBtn') });
-    var palabras = plano(ejBuscar).split(/\s+/).filter(Boolean);
-    var vis = todos.filter(function (x) {
-      if (!((ejEntorno === 'todos' || ejDeSitio(x, ejEntorno)) && (!ejNivel || x.n === ejNivel))) return false;
-      if (soloVid && !conVideo(x.id)) return false;
-      var n = palabras.length ? plano(nombreEj(x.id)) : '';
-      return palabras.every(function (w) { return n.indexOf(w) >= 0; });
-    });
+    var nombres = ejBuscar.trim() ? todos.map(function (x) { return paraBuscar(nombreEj(x.id)).join(''); }) : [], palabras = queBuscar(ejBuscar, nombres);
+    var seLlama = todos.filter(function (x, i) { return !nombres.length || esta(nombres[i], palabras); });
+    var vis = seLlama.filter(function (x) { return (ejEntorno === 'todos' || ejDeSitio(x, ejEntorno)) && (!ejNivel || x.n === ejNivel) && (!soloVid || conVideo(x.id)); });
     estado.textContent = vis.length ? tx('cuerpoNEjercicios', { n: vis.length }) : tx('cuerpoSinEjFiltro');
+    /* (nota 168) y lo que no se ve: cuántos dejan fuera los filtros, cuáles son y un botón para quitarlos. Quien llegaba desde «¿Qué entreno
+       hoy?» sin nada anotado llevaba puesto «Inicial» sin saberlo, y buscaba un ejercicio que está y le decía que no hay ninguno */
+    var fuera = seLlama.length - vis.length, puestos = [];
+    if (ejEntorno !== 'todos') puestos.push($('tgc-ej-ent').querySelector('[data-v="' + ejEntorno + '"]').textContent);
+    if (ejNivel) puestos.push(tx('cuerpoNivel_' + ejNivel));
+    if (soloVid) puestos.push(tx('cuerpoEjSoloVideo'));
+    $('tgc-ej-ocultos').hidden = $('tgc-ej-quitar').hidden = !fuera;
+    $('tgc-ej-ocultos').textContent = fuera ? tx('cuerpoEjOcultos', { n: fuera, filtros: lista(puestos) }) : '';
     var ult = ultimasEj();
     ul.textContent = '';
-    vis.forEach(function (x) {
-      var li = el('li'), b = el('button', 'tgc-ej-fila'); b.type = 'button'; b.dataset.id = x.id;
-      var t = el('span', 'tgc-ej-txt');
-      t.appendChild(nomConVideo('tgc-ej-nombre', x.id));
-      /* el material y el nivel, separados por el espacio (sin puntos medios) */
-      var meta = el('span', 'tgc-ej-meta');
-      x.m.slice(0, 2).forEach(function (m) { meta.appendChild(el('span', '', tx('cuerpoMat_' + m))); meta.appendChild(document.createTextNode(' ')); });
-      meta.appendChild(el('span', 'tgc-ej-niv', tx('cuerpoNivel_' + x.n)));
-      t.appendChild(document.createTextNode(' '));
-      t.appendChild(meta);
-      b.appendChild(t);
-      var d = el('span', 'tgc-ej-lado');
-      d.appendChild(puntos(x.n));
-      if (ult[x.id]) d.appendChild(el('span', 'tgc-ej-ult', cuando(ult[x.id])));
-      b.appendChild(d);
-      li.appendChild(b); ul.appendChild(li);
+    vis.forEach(function (x) { ul.appendChild(filaEj(x, ult)); });
+  }
+  /* la fila de un ejercicio: su nombre (y 🎬), su material y su nivel; conGrupo, además, de qué músculo es (en el buscador, donde salen de todos) */
+  function filaEj(x, ult, conGrupo) {
+    var li = el('li'), b = el('button', 'tgc-ej-fila'); b.type = 'button'; b.dataset.id = x.id;
+    var t = el('span', 'tgc-ej-txt');
+    t.appendChild(nomConVideo('tgc-ej-nombre', x.id));
+    /* el material y el nivel, separados por el espacio (sin puntos medios) */
+    var meta = el('span', 'tgc-ej-meta');
+    if (conGrupo) { meta.appendChild(el('span', 'tgc-ej-grupo', nombre(x.g[0]))); meta.appendChild(document.createTextNode(' ')); }
+    x.m.slice(0, conGrupo ? 1 : 2).forEach(function (m) { meta.appendChild(el('span', '', tx('cuerpoMat_' + m))); meta.appendChild(document.createTextNode(' ')); });
+    meta.appendChild(el('span', 'tgc-ej-niv', tx('cuerpoNivel_' + x.n)));
+    t.appendChild(document.createTextNode(' '));
+    t.appendChild(meta);
+    b.appendChild(t);
+    var d = el('span', 'tgc-ej-lado');
+    d.appendChild(puntos(x.n));
+    if (ult[x.id]) d.appendChild(el('span', 'tgc-ej-ult', cuando(ult[x.id])));
+    b.appendChild(d);
+    li.appendChild(b); return li;
+  }
+
+  /* ── (nota 168) BUSCAR EN TODOS: por el nombre, por el músculo o por el material (queBuscar). Hasta aquí había que saber de qué grupo es cada
+     ejercicio, abrirlo y buscar dentro. Salen primero los que empiezan por lo escrito; después, los que lo llevan en el nombre; y al final, los que
+     son de ese músculo o de ese material. Dentro de cada parte, los básicos delante de sus variantes (x.v): con «flexión», la primera es la de
+     brazos, y no la arquero. Y si lo escrito es un grupo («pecho») o una parte del cuerpo («piernas»), sus tarjetas se quedan encima, a un toque, y
+     sus ejercicios van los primeros ── */
+  var todoBuscar = '', MAX_TODO = 30, indice = null, indiceDe = '';
+  function indiceTodo() {
+    var l = lengua();
+    if (indice && indiceDe === l) return indice;
+    indice = EJ.lista.map(function (x) {
+      var n = paraBuscar(nombreEj(x.id));
+      return { x: x, n: n, todo: n.join('') + ' ' + plano(x.g.map(function (g) { return nombre(g) + ' ' + dicho(g); }).join(' ')) + x.m.map(function (m) { return paraBuscar(tx('cuerpoMat_' + m)).join(''); }).join('') };
     });
+    indiceDe = l; return indice;
+  }
+  /* los grupos que se llaman como lo escrito (desde tres letras: «pec», «pier») */
+  function gruposDe(escrito) {
+    var T = GRUPOS.map(function (g) { return ' ' + plano(nombre(g) + ' ' + dicho(g)); }), han = /[\u3400-\u9fff]/.test(escrito), q = queBuscar(escrito, T);
+    if (!q.length || (!han && q.some(function (w) { return w.trim().length < 3; }))) return [];
+    if (!han) q = q.map(function (w) { return ' ' + w.trim(); });
+    return GRUPOS.filter(function (g, i) { return esta(T[i], q); });
+  }
+  /* las tarjetas de los grupos: las doce o, con algo escrito, las que se llaman así */
+  function filtrarGrupos() {
+    var hay = !!plano(todoBuscar), gs = hay ? gruposDe(todoBuscar) : GRUPOS;
+    $('tgc-lista').querySelectorAll('.tgc-fila').forEach(function (b) { b.parentNode.hidden = gs.indexOf(b.dataset.g) < 0; });
+    $('tgc-lista').hidden = !gs.length; $('tgc-lista').classList.toggle('filtrada', hay); $('tgc-grupos-ayuda').hidden = hay;
+    return hay ? gs : [];
+  }
+  function renderBuscar() {
+    var hay = !!plano(todoBuscar), gs = filtrarGrupos(), ul = $('tgc-todo-lista'), est = $('tgc-todo-estado');
+    ul.hidden = est.hidden = !hay;
+    ul.textContent = '';
+    if (!hay) { est.textContent = ''; return; }
+    if (!EJ || !EJ_TX[lengua()]) {
+      est.textContent = tx('cuerpoCargandoEj');
+      cargarEjercicios().then(renderBuscar, function () { if (todoBuscar) est.textContent = tx('cuerpoErrorEj'); });
+      return;
+    }
+    var I = indiceTodo(), q = queBuscar(todoBuscar, I.map(function (y) { return y.todo; })), q0 = ' ' + q[0].trim(), r = [];
+    I.forEach(function (y) {
+      if (!esta(y.todo, q)) return;
+      var k = gs.indexOf(y.x.g[0]) >= 0 ? 0 : 4;
+      y.n.forEach(function (n) { if (esta(n, q)) k = Math.min(k, n.indexOf(q0) === 0 ? 1 : n.indexOf(q0) > 0 ? 2 : 3); });
+      r.push([k, y]);
+    });
+    r.sort(function (a, b) { return a[0] - b[0] || !!a[1].x.v - !!b[1].x.v || (a[1].n[0] < b[1].n[0] ? -1 : a[1].n[0] > b[1].n[0] ? 1 : 0); });
+    var ult = ultimasEj(), sobran = r.length - MAX_TODO;
+    est.textContent = !r.length ? tx('cuerpoBuscarNada') : tx('cuerpoNEjercicios', { n: r.length });
+    r.slice(0, MAX_TODO).forEach(function (y) { ul.appendChild(filaEj(y[1].x, ult, true)); });
+    if (sobran > 0) ul.appendChild(el('li', 'tgc-ayuda', tx('cuerpoBuscarMas', { n: sobran })));
   }
   /* el nivel en tres puntos (●●○): solo a la vista; el nivel va también en texto */
   function puntos(n) {
@@ -4808,7 +4965,7 @@
   function renderEj() {
     var x = EJ && EJ.porId[ejAbierto]; if (!x) return;
     var t = txEj(x.id) || { nombre: x.id, pasos: [] };
-    $('tgc-ej-nom').textContent = t.nombre;
+    $('tgc-ej-nom').textContent = t.nombre; encajarTitulo();
     $('tgc-ej-volver').setAttribute('aria-label', tx('cuerpoVolverGrupo', { grupo: nombre(grupoAbierto) }));
     /* de qué ejercicio es variante (enlace a él) y cuáles son sus variantes */
     var vb = $('tgc-ej-variante');
@@ -4922,6 +5079,7 @@
     /* con la ficha de un ejercicio abierta hay dos entradas del historial: se quitan las dos de una vez */
     var pasos = (hojaHistoria ? 1 : 0) + (ejHistoria ? 1 : 0);
     grupoAbierto = null; ejAbierto = null; ejCargaDe = null; ejFuentesDe = null;
+    if (ejSuyos) { ejEntorno = ejSuyos[0]; ejNivel = ejSuyos[1]; ejVideo = ejSuyos[2]; ejSuyos = null; }
     quitarVideoEj();
     $('tgc-velo').hidden = true; $('tgc-hoja').hidden = true;
     $('tgc-pag-ej').hidden = true; $('tgc-pag-grupo').hidden = false;
@@ -4955,6 +5113,7 @@
         cifrasHistoria = true;
       } catch (e) {}
     }
+    encajarTitulo();
     try { $('tgc-cifras-tit').focus({ preventScroll: true }); } catch (e) {}
   }
   function cerrarCifras(sinHistoria) {
@@ -4993,7 +5152,7 @@
     $('tgc-velo').hidden = false; $('tgc-hoja').hidden = false; $('tgc-hoja').scrollTop = 0;
     debajoInerte(true); panel.classList.add('con-hoja');
     if (conHistoria && !movHistoria) { try { history.pushState({ tgPerfil: 1, tgCuerpo: 1, tgCuerpoHoja: 1, tgCuerpoMov: 1 }, ''); movHistoria = true; } catch (e) {} }
-    renderMov();
+    renderMov(); encajarTitulo();
     try { $('tgc-mov-tit').focus({ preventScroll: true }); } catch (e) {}
   }
   function cerrarMov(sinHistoria) {
@@ -5445,7 +5604,15 @@
     $('tgc-escena').hidden = q || c || e;
     panel.classList.toggle('sin-escena', q || c || e);
     pegada();
+    pintarPrivacidad();
     if (e) { prestarPerfil(); renderFuerza(); }
+  }
+  /* (nota 168) el aviso del pie, según lo que se vea. En «Evolución» están el peso y los datos del perfil, que van a la cuenta si se activa
+     (lo dice su propia tarjeta), y el pie decía debajo «no se sube a ninguna parte» */
+  function pintarPrivacidad() {
+    var k = modo === 'evolucion' ? 'cuerpoPrivacidadEvo' : 'cuerpoPrivacidad', p = $('tgc-privacidad');
+    if (p.getAttribute('data-tx') !== k) p.setAttribute('data-tx', k);
+    p.textContent = tx(k);
   }
   /* ── «Evolución» (#99, 10-11-2026; Jerome: «Que todo sea juntos»): «Sus datos» y «Su evolución» del perfil,
      aquí dentro. No se rehacen: el perfil (modulos/perfil.js, TG_PERFIL.prestar) mueve sus dos tarjetas a
@@ -5464,7 +5631,7 @@
     prestado = false;
     try { window.TG_PERFIL.devolver(); } catch (x) {}
   }
-  function renderTodo() { aplicarTextos(); ponerTema(tema); renderModo(); renderMusculos(); renderDeporte(); renderEditor(); renderComida(); if (grupoAbierto) renderHoja(); if (modo === 'preguntar') renderAsistente(); if (movAbierto) renderMov(); }
+  function renderTodo() { aplicarTextos(); ponerTema(tema); renderModo(); renderMusculos(); renderBuscar(); renderDeporte(); renderEditor(); renderComida(); if (grupoAbierto) renderHoja(); if (modo === 'preguntar') renderAsistente(); if (movAbierto) renderMov(); }
   /* (nota 146, 20-12-2026) las dos confirmaciones de borrado («Borrar lo anotado» de «Comida» y «Borrar los datos», al
      pie) no sobreviven a un cambio de pestaña ni a cerrar la pantalla: al volver hay que pedir el borrado otra vez.
      Antes «Sí, borrar» seguía a la vista sin haberlo pedido de nuevo. No toca nada de lo anotado */
@@ -5526,6 +5693,8 @@
     fig.addEventListener('pointerleave', function () { marcarHover(null); });
     /* si la escena cambia de tamaño (al girar el móvil), el dibujo del cielo se rehace a su medida */
     if (typeof window.ResizeObserver === 'function') { try { new ResizeObserver(function () { if (abierto && !$('tgc-escena').hidden) pintarEscena(); }).observe($('tgc-cielo')); } catch (e) {} }
+    window.addEventListener('resize', function () { if (abierto) encajarTitulo(); });
+    try { document.fonts.addEventListener('loadingdone', function () { if (abierto) encajarTitulo(); }); } catch (e) {}
     $('tgc-lista').addEventListener('click', function (e) { var b = e.target.closest('.tgc-fila'); if (b) { abrirHoja(b.dataset.g, true); panel.scrollTop = 0; } });
     /* la semana: tocar un día enseña sus series y sus grupos debajo */
     $('tgc-dias7').addEventListener('click', function (e) {
@@ -5589,7 +5758,7 @@
     $('tgc-ayer').addEventListener('click', function () { anotarDia = 'ayer'; renderHoja(); });
     $('tgc-hist').addEventListener('click', function (e) { var b = e.target.closest('.tgc-hist-x'); if (b) borrarEntrada(Number(b.dataset.i)); });
     /* los ejercicios */
-    $('tgc-ej-ent').addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; ejEntorno = b.dataset.v; renderEjLista(); });
+    $('tgc-ej-ent').addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; ejEntorno = b.dataset.v; if (ejSuyos) ejSuyos[0] = ejEntorno; renderEjLista(); });
     /* (#120) «¿Qué entreno hoy?»: abrir y cerrar; el sitio y el material se guardan al tocarlos; un grupo abre su hoja
        con el filtro del sitio (y, el primer día, el nivel inicial); «¿Por qué?», las dos respuestas con sus fuentes */
     $('tgc-plan-btn').addEventListener('click', function () {
@@ -5621,7 +5790,7 @@
     });
     $('tgc-plan-lista').addEventListener('click', function (e) {
       var b = e.target.closest('button'); if (!b || GRUPOS.indexOf(b.dataset.g) < 0) return;
-      ejEntorno = st.sitio || 'todos'; ejNivel = planUltimo && planUltimo.caso === 'nada' ? 1 : 0; ejVideo = false;
+      ponFiltros(st.sitio, planUltimo && planUltimo.caso === 'nada' ? 1 : 0);
       abrirHoja(b.dataset.g, true);
     });
     $('tgc-plan-porque').addEventListener('click', function () { preguntaIdPendiente = ['frecuencia-musculo', 'dias-descanso']; setModo('preguntar'); });
@@ -5665,7 +5834,7 @@
     $('tgc-est-lista').addEventListener('click', function (e) {
       var b = e.target.closest('button[data-id]'), x = b && EJ && EJ.porId[b.dataset.id];
       if (!x) return;
-      ejEntorno = st.sitio || 'todos'; ejNivel = 0; ejVideo = false;
+      ponFiltros(st.sitio, 0);
       abrirHoja(x.g[0], true); abrirEj(x.id);
     });
     $('tgc-ses-banda').addEventListener('click', function () {
@@ -5677,14 +5846,29 @@
     $('tgc-ses-lista').addEventListener('click', function (e) {
       var b = e.target.closest('button[data-id]'), x = b && EJ && EJ.porId[b.dataset.id];
       if (!x) return;
-      ejEntorno = st.sitio || 'todos'; ejNivel = 0; ejVideo = false;
+      ponFiltros(st.sitio, 0);
       abrirHoja(x.g[0], true); abrirEj(x.id);
     });
-    $('tgc-ej-niv').addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; ejNivel = Number(b.dataset.v) || 0; renderEjLista(); });
-    $('tgc-ej-vid').addEventListener('click', function () { ejVideo = !ejVideo; renderEjLista(); });
+    $('tgc-ej-niv').addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; ejNivel = Number(b.dataset.v) || 0; if (ejSuyos) ejSuyos[1] = ejNivel; renderEjLista(); });
+    $('tgc-ej-vid').addEventListener('click', function () { ejVideo = !ejVideo; if (ejSuyos) ejSuyos[2] = ejVideo; renderEjLista(); });
     $('tgc-ej-vervideo').addEventListener('click', verVideo);
     $('tgc-ej-buscar').addEventListener('input', function () { ejBuscar = this.value; renderEjLista(); });
     $('tgc-ej-reintentar').addEventListener('click', function () { ejError = false; renderEjLista(); });
+    /* (nota 168) quitar los filtros (lo escrito se queda), el buscador de todos y su atajo junto a la figura */
+    $('tgc-ej-quitar').addEventListener('click', function () { ejEntorno = 'todos'; ejNivel = 0; ejVideo = false; ejSuyos = null; renderEjLista(); try { $('tgc-ej-tit').focus({ preventScroll: true }); } catch (e) {} });
+    /* con la primera letra, los grupos suben al principio: el teclado del móvil tapa media pantalla y los resultados salían debajo de él */
+    $('tgc-todo-buscar').addEventListener('input', function () { var nueva = !todoBuscar && !!this.value; todoBuscar = this.value; renderBuscar(); if (nueva) $('tgc-grupos').scrollIntoView({ block: 'start' }); });
+    $('tgc-todo-lista').addEventListener('click', function (e) {
+      var b = e.target.closest('.tgc-ej-fila'), x = b && EJ && EJ.porId[b.dataset.id];
+      if (!x) return;
+      ponFiltros('', 0);
+      abrirHoja(x.g[0], true); abrirEj(x.id);
+    });
+    $('tgc-ir-grupos').addEventListener('click', function () {
+      var t = $('tgc-grupos-tit');
+      try { $('tgc-grupos').scrollIntoView({ block: 'start', behavior: reducido ? 'auto' : 'smooth' }); } catch (e) { $('tgc-grupos').scrollIntoView(); }
+      try { t.focus({ preventScroll: true }); } catch (e) {}
+    });
     $('tgc-ej-lista').addEventListener('click', function (e) { var b = e.target.closest('.tgc-ej-fila'); if (b) abrirEj(b.dataset.id); });
     $('tgc-ej-volver').addEventListener('click', function () { volverGrupo(); });
     /* de una ficha a otra (la base o una variante): misma página, sin entrada nueva en el historial */
@@ -5785,18 +5969,22 @@
   function cerrar(sinHistoria) {
     if (!abierto) return;
     cerrarConfirmaciones();               /* (nota 146) al volver a abrir, el borrado hay que pedirlo otra vez */
+    /* (nota 168) las entradas del historial que hay encima de la suya se quitan con ella, de una vez: la de la hoja abierta (y la de su
+       ficha). Se quedaban, y el «atrás» siguiente no hacía nada */
+    var pasos = (movHistoria ? 1 : 0) + (cifrasHistoria ? 1 : 0) + (hojaHistoria ? 1 : 0) + (ejHistoria ? 1 : 0);
     if (movAbierto) cerrarMov(true);
     if (cifrasAbiertas) cerrarCifras(true);
     if (grupoAbierto) cerrarHoja(true);
     abierto = false;
     cerrarFiesta();                       /* la celebración que hubiera, fuera (lo que esperaba sigue esperando) */
+    if (todoBuscar) { todoBuscar = ''; $('tgc-todo-buscar').value = ''; renderBuscar(); }      /* (nota 168) lo buscado no espera a la próxima vez */
     devolverPerfil();                     /* (#99) «Sus datos» y «Su evolución», de vuelta al perfil */
     panel.hidden = true;
     vivo3d();
     $('tgc-toast').classList.remove('show');
     vaciarCharla();
     perfilDebajo(false);
-    if (historia && !sinHistoria) { try { atrasPendiente = true; history.back(); } catch (x) { atrasPendiente = false; } }
+    if (historia && !sinHistoria) { try { atrasPendiente = true; if (pasos) history.go(-1 - pasos); else history.back(); } catch (x) { atrasPendiente = false; } }
     historia = false;
     /* el foco, a lo que lo tenía; (#99) si ya no se ve (el botón «Anotar movimiento» de «Su evolución», cuando se veía
        en el perfil, se va con las tarjetas, que al volver quedan ocultas), a «Abrir» de la tarjeta de «Su cuerpo» */
@@ -6136,7 +6324,7 @@
       var b = e.target.closest('button, a'); if (!b) return;
       if (b.classList.contains('tgc-chip-preg')) { preguntarId(b.dataset.id); return; }
       if (b.dataset.g) {
-        if (b.dataset.plan) { ejEntorno = st.sitio || 'todos'; ejNivel = b.dataset.plan === 'nada' ? 1 : 0; ejVideo = false; }
+        if (b.dataset.plan) ponFiltros(st.sitio, b.dataset.plan === 'nada' ? 1 : 0);
         setModo('musculos'); abrirHoja(b.dataset.g); return;
       }
       if (b.dataset.ej) {
@@ -6653,8 +6841,8 @@
 .tgc-cielo .tgc-rayo { transition: opacity var(--t-slower) var(--ease-out); }
 /* sin nada anotado en 7 días, la escena dice qué hacer */
 .tgc-pista {
-  position: absolute; z-index: 4; top: calc(var(--cab) + var(--arriba) + 6px); left: 50%; transform: translateX(-50%); margin: 0; max-width: calc(100% - 24px);
-  display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 999px; font-size: 14px; font-weight: 600; line-height: 1.3;
+  position: absolute; z-index: 4; top: calc(var(--cab) + var(--arriba) + 6px); left: 12px; right: 12px; margin: 0 auto; width: -webkit-fit-content; width: fit-content; max-width: calc(100% - 24px); box-sizing: border-box;
+  display: flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 999px; font-size: 14px; font-weight: 600; line-height: 1.3;
   background: var(--cristal); border: 1px solid var(--cristal-borde); color: var(--sobre-cielo); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
 }
 .tgc-pista svg { flex: none; }
@@ -6680,7 +6868,7 @@
 .tgc-lienzo:active { cursor: grabbing; }
 .tgc-fig.es-3d .tgc-lienzo { display: block; opacity: 0; transition: opacity 450ms ease; }
 .tgc-fig.es-3d .tgc-lienzo.lista { opacity: 1; }
-.tgc-fig.es-3d .tgc-giro { opacity: 0; pointer-events: none; transition: opacity 450ms ease; }
+.tgc-fig.es-3d .tgc-giro { pointer-events: none; transition: opacity 250ms ease 200ms; } .tgc-lienzo.lista ~ .tgc-giro { opacity: 0; }   /* el dibujo se va cuando el 3D ya está (nota 168) */
 .tgc-fig.es-3d::before { content: ""; position: absolute; left: -28%; right: -28%; top: 4%; bottom: 10%; border-radius: 50%; background: radial-gradient(closest-side, var(--halo3d), transparent 72%); z-index: 0; pointer-events: none; }
 .tgc-fig.es-3d::after { content: ""; position: absolute; left: 12%; right: 12%; bottom: 1.2%; height: 5.6%; border-radius: 50%; background: radial-gradient(closest-side, var(--sombra3d), transparent); z-index: 1; pointer-events: none; }
 .tgc.is-aspecto .tgc-lienzo { cursor: default; }
@@ -6691,7 +6879,7 @@
   background: var(--cristal); border: 1px solid var(--cristal-borde); color: var(--sobre-cielo); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
 }
 .tgc-girar:hover { border-color: var(--oro-vivo); }
-.tgc-girar-mini { position: absolute; top: 6px; left: 50%; width: 34px; height: 80px; transform: translateX(-50%); }
+.tgc-girar-mini { position: absolute; top: 5px; left: 50%; width: 30px; height: 70px; transform: translateX(-50%); }   /* (nota 168) eran 80 px, y los pies pisaban la palabra */
 .tgc-girar-mini svg { display: block; width: 100%; height: 100%; overflow: visible; }
 .tgc-girar-lbl { display: flex; align-items: center; gap: 4px; font-size: 12px; font-weight: 700; white-space: nowrap; }
 /* en 3D, «Girar» va sin la vista pequeña: un botón bajo, con la flecha y la palabra */
@@ -6914,7 +7102,7 @@
 .tgc-sellos-cab h2 { margin: 0; font: 600 28px/1.1 var(--font-display); color: var(--tinta); letter-spacing: .1px; text-wrap: balance; }
 .tgc-sellos-cab .tgc-sub { margin: 2px 0 0; font-size: 14px; color: var(--tinta-2); line-height: 1.4; }
 .tgc-sellos-n { position: static; flex: none; margin-top: 4px; border-style: solid; background: var(--fondo); font-variant-numeric: tabular-nums; }
-.tgc-sellos-lista { list-style: none; margin: 14px 0 0; padding: 6px var(--gr) 10px var(--gl); display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+.tgc-sellos-lista { list-style: none; margin: 14px 0 0; padding: 6px var(--gr) 10px var(--gl); scroll-padding: 0 var(--gr) 0 var(--gl); display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
 .tgc-sellos-lista::-webkit-scrollbar { display: none; }
 .tgc-sello { position: relative; flex: none; width: 92px; display: flex; flex-direction: column; align-items: center; gap: 6px; scroll-snap-align: start; text-align: center; color: var(--tinta); }   /* relative: su .tgc-sr (absoluto) se queda dentro de la tira, no ensancha la sección */
 .tgc-sello svg { width: 86px; height: 86px; display: block; }
@@ -7036,6 +7224,8 @@ img.tgc-postal-img { width: 100%; height: auto; border-radius: 14px; display: bl
   transition: transform var(--t-fast) var(--ease-out), background var(--t-fast) var(--ease-out), border-color var(--t-fast) var(--ease-out);
 }
 .tgc-btn:hover { border-color: var(--tinta-2); }
+/* con la letra más grande, elegida en «Accesibilidad» (nota 163), el nombre de un botón puede ir en dos líneas (nota 168) */
+html[data-letra] .tgc-btn { white-space: normal; padding-top: 8px; padding-bottom: 8px; line-height: 1.25; }
 .tgc-btn:active { transform: scale(.97); }
 .tgc-btn:disabled { opacity: .45; cursor: default; transform: none; }
 .tgc-btn.gold { background: var(--oro-vivo); color: var(--boton-tinta); border-color: var(--oro-vivo); }
@@ -7116,6 +7306,8 @@ img.tgc-postal-img { width: 100%; height: auto; border-radius: 14px; display: bl
 .tgc-asa { justify-self: center; width: 44px; height: 5px; border-radius: 5px; background: var(--linea); }
 .tgc-hoja-cab { display: flex; align-items: flex-start; gap: 12px; }
 .tgc-hoja-cab h2 { flex: 1; min-width: 0; margin: 0; padding-top: 6px; font: 600 30px/1.05 var(--font-display); color: var(--tinta); outline: none; text-wrap: balance; }
+.tgc-hoja-cab.dos { flex-wrap: wrap; } .tgc-hoja-cab.dos h2 { order: 3; flex: 1 0 100%; padding-top: 0; } .tgc-hoja-cab.dos .tgc-icon-btn:last-child { margin-left: auto; }
+.tgc-hoja-cab.parte h2 { overflow-wrap: anywhere; -webkit-hyphens: auto; hyphens: auto; }
 .tgc-hoja-cab h2:focus-visible { outline: 3px solid var(--zonas); outline-offset: 2px; border-radius: 6px; }
 .tgc-hoja .tgc-icon-btn { width: 44px; height: 44px; background: var(--fondo); border-color: transparent; color: var(--tinta); -webkit-backdrop-filter: none; backdrop-filter: none; }
 .tgc-hoja p { margin: 0; }
@@ -7228,6 +7420,7 @@ img.tgc-postal-img { width: 100%; height: auto; border-radius: 14px; display: bl
 .tgc-ses-alt > summary::-webkit-details-marker { display: none; }
 .tgc-ses-alt > summary::before { content: "›"; display: inline-block; color: var(--oro); font-weight: 700; transition: transform var(--t-fast) var(--ease-out); }
 .tgc-ses-alt[open] > summary::before { transform: rotate(90deg); }
+.tgc-ses-alt .tgc-ver { flex: 0 1 auto; min-width: 0; max-width: 100%; }   /* (nota 168) un nombre largo baja de línea: a 320 px se salía de la pantalla */
 .tgc-ses-alt > summary:focus-visible { outline: 2px solid var(--oro); outline-offset: 2px; border-radius: 8px; }
 .tgc-ses-alts { display: flex; flex-wrap: wrap; gap: 2px 16px; }
 .tgc-ej-casa { margin: 0; }
@@ -7281,7 +7474,7 @@ img.tgc-postal-img { width: 100%; height: auto; border-radius: 14px; display: bl
 .tgc-gr-op[aria-pressed="true"] .tgc-gr-ico { display: none; }
 
 /* ── los ejercicios: la lista del grupo y la ficha de cada uno ── */
-.tgc-pag { display: grid; gap: 14px; min-width: 0; }
+.tgc-pag { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; min-width: 0; }
 .tgc-filtros { display: grid; gap: 8px; min-width: 0; }
 .tgc-seg { display: flex; flex-wrap: wrap; gap: 6px; }
 .tgc-seg button {
@@ -7298,9 +7491,19 @@ img.tgc-postal-img { width: 100%; height: auto; border-radius: 14px; display: bl
   font-size: 16px; /* 16px: Safari en iPhone no hace zoom al escribir */
 }
 .tgc-buscar::placeholder { color: var(--tinta-2); opacity: 1; }
+/* (nota 168) lo que dice un buscador vacío, que quepa entero también a 320 px (lo que se escribe va como siempre). Con la letra más grande, si no
+   cabe, con puntos y no con una letra a medias */
+#cuerpo-panel input:placeholder-shown { text-overflow: ellipsis; }
+@media (max-width: 359px) { .tgc-buscar::placeholder, #tgc-preg::placeholder { font-size: .88em; } }
 .tgc-buscar:focus { border-color: var(--tinta); outline: none; }
 .tgc-buscar:focus-visible { outline: 3px solid var(--zonas); outline-offset: 2px; }
 .tgc-ej-lista { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.tgc-ej-lista[hidden], .tgc-lista[hidden], .tgc-lista li[hidden] { display: none; } .tgc-lista.filtrada { grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); }
+.tgc-ej-grupo { font-weight: 600; color: var(--tinta); }
+.tgc-ver.tgc-ir-grupos { flex: 1 1 100%; min-height: 44px; }
+/* al ir a los grupos (o al escribir), el título queda justo debajo de la cabecera pegada, no tapado por ella */
+#tgc-grupos, #tgc-todo-buscar { scroll-margin-top: calc(var(--cab) + var(--arriba) + 14px); }
+#tgc-grupos-tit:focus, #tgc-ej-tit:focus { outline: none; }
 .tgc-ej-fila {
   width: 100%; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 12px; min-height: 58px; padding: 9px 14px;
   border-radius: 14px; border: 1px solid var(--linea); background: var(--fondo); text-align: start;
@@ -7481,8 +7684,8 @@ img.tgc-postal-img { width: 100%; height: auto; border-radius: 14px; display: bl
 /* ── su comida (parte 5): el diario por raciones de AESAN, sin calorías ni objetivos ── */
 .tgc-com { gap: 14px; }
 .tgc-com h3 { margin: 8px 0 0; font: 600 20px/1.2 var(--font-display); color: var(--tinta); }
-.tgc-com-intro { display: grid; gap: 8px; }
-.tgc-com-diario { display: grid; gap: 10px; }
+.tgc-com-intro { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
+.tgc-com-diario { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
 .tgc-com-lista { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
 .tgc-com-fila {
   display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "txt paso" "barra paso" "cuenta paso";
@@ -7504,7 +7707,7 @@ img.tgc-postal-img { width: 100%; height: auto; border-radius: 14px; display: bl
 .tgc-com-notas { margin: 2px 0 0; padding-left: 18px; display: grid; gap: 6px; font-size: 13px; line-height: 1.45; }
 .tgc-com-notas li::marker { color: var(--oro); }
 .tgc-com-fuentes a, .tgc-com a#tgc-com-fuente-a { color: var(--zonas); text-decoration: underline; text-underline-offset: 3px; }
-.tgc-com-ayuda { display: grid; gap: 10px; justify-items: start; padding: 12px 14px; border-radius: 14px; background: var(--fondo); border: 1px solid var(--linea); font-size: 13px; line-height: 1.45; }
+.tgc-com-ayuda { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; justify-items: start; padding: 12px 14px; border-radius: 14px; background: var(--fondo); border: 1px solid var(--linea); font-size: 13px; line-height: 1.45; }
 .tgc-com-ayuda .tgc-btn { text-decoration: none; }
 .tgc-com-pie { display: flex; flex-wrap: wrap; gap: 4px 18px; justify-content: center; }
 .tgc-com-pausado { padding: 10px 12px; border-radius: 12px; border: 1px dashed var(--tinta-2); }
@@ -7527,7 +7730,11 @@ img.tgc-postal-img { width: 100%; height: auto; border-radius: 14px; display: bl
   .tgc-meta-n.muy-larga { font-size: 25px; }
   .tgc-isla-cifra { font-size: 44px; }
   .tgc-top h1 { font-size: 26px; }
+  /* (nota 168) las cinco pestañas, sin partir ninguna: «Preguntar», «Apparence», «Aussehen» y «Напредък» no cabían */
+  .tgc-modos { padding-left: max(4px, env(safe-area-inset-left, 0px)); padding-right: max(4px, env(safe-area-inset-right, 0px)); }
+  .tgc-modos button { padding-inline: 0; font-size: 11.5px; }
   .tgc-postal-caja { grid-template-columns: 80px minmax(0, 1fr); gap: 12px; padding: 14px; }
+  html[data-letra] .tgc-postal-caja { grid-template-columns: minmax(0, 1fr); }      /* con la letra más grande, la foto encima del texto (nota 168) */
   .tgc-postal-mini { width: 80px; }
   .tgc-postal-txt .tgc-btn { white-space: normal; text-align: left; min-height: 44px; padding: 8px 14px; max-width: 100%; }
 }
@@ -7583,6 +7790,7 @@ img.tgc-postal-img { width: 100%; height: auto; border-radius: 14px; display: bl
         <li><i class="tgc-nivel n3" aria-hidden="true"></i><span id="tgc-ley-3">10 o más</span></li>
         <li id="tgc-ley-prio-li" hidden><i class="tgc-prio-mues" aria-hidden="true"></i><span id="tgc-ley-prio">Prioridad de su deporte</span></li>
       </ul>
+      <button type="button" class="tgc-ver tgc-ir-grupos" id="tgc-ir-grupos">Buscar un ejercicio o elegir un grupo</button>
     </div>
     <section class="tgc-card tgc-plan" id="tgc-plan">
       <button type="button" class="tgc-btn gold wide tgc-plan-btn" id="tgc-plan-btn" aria-expanded="false" aria-controls="tgc-plan-cuerpo">
@@ -7740,9 +7948,12 @@ img.tgc-postal-img { width: 100%; height: auto; border-radius: 14px; display: bl
       <div class="tgc-send-lista" id="tgc-send-lista"></div>
     </section>
     <section class="tgc-grupos" id="tgc-grupos">
-      <h2 id="tgc-grupos-tit">Los 12 grupos musculares</h2>
+      <h2 id="tgc-grupos-tit" tabindex="-1">Los 12 grupos musculares</h2>
+      <input type="search" class="tgc-buscar" id="tgc-todo-buscar" autocomplete="off" spellcheck="false" enterkeyhint="search" maxlength="60">
       <p class="tgc-ayuda" id="tgc-grupos-ayuda"></p>
       <ul class="tgc-lista" id="tgc-lista"></ul>
+      <p class="tgc-ayuda" id="tgc-todo-estado" role="status" hidden></p>
+      <ul class="tgc-ej-lista" id="tgc-todo-lista" hidden></ul>
     </section>
     <section class="tgc-sellos" id="tgc-sellos" aria-labelledby="tgc-sellos-tit">
       <div class="tgc-sellos-cab">
@@ -7910,7 +8121,7 @@ img.tgc-postal-img { width: 100%; height: auto; border-radius: 14px; display: bl
   <h3 id="tgc-hist-tit">Lo último anotado</h3>
   <ul class="tgc-hist" id="tgc-hist"></ul>
   <p class="tgc-ayuda" id="tgc-hist-nada"></p>
-  <h3 id="tgc-ej-tit">Ejercicios</h3>
+  <h3 id="tgc-ej-tit" tabindex="-1">Ejercicios</h3>
   <div class="tgc-filtros">
     <div class="tgc-seg" role="group" id="tgc-ej-ent">
       <button type="button" data-v="todos" aria-pressed="true">Todos</button>
@@ -7932,6 +8143,8 @@ img.tgc-postal-img { width: 100%; height: auto; border-radius: 14px; display: bl
   </div>
   <p class="tgc-ayuda tgc-ej-casa" id="tgc-ej-casa-ayuda" hidden></p>
   <p class="tgc-ayuda" id="tgc-ej-estado" role="status"></p>
+  <p class="tgc-ayuda" id="tgc-ej-ocultos" hidden></p>
+  <button type="button" class="tgc-btn sm ghost" id="tgc-ej-quitar" hidden><span>Quitar los filtros</span></button>
   <button type="button" class="tgc-btn sm ghost" id="tgc-ej-reintentar" hidden><span>Reintentar</span></button>
   <ul class="tgc-ej-lista" id="tgc-ej-lista"></ul>
   <p class="tgc-fuentes" id="tgc-ej-propias"></p>
@@ -8245,6 +8458,10 @@ img.tgc-postal-img { width: 100%; height: auto; border-radius: 14px; display: bl
     ['#tgc-ej-niv [data-v="2"]', 'tx', 'cuerpoNivel_2'],
     ['#tgc-ej-niv [data-v="3"]', 'tx', 'cuerpoNivel_3'],
     ['#tgc-ej-vid-txt', 'tx', 'cuerpoEjSoloVideo'],
+    ['#tgc-ej-quitar span', 'tx', 'cuerpoEjQuitar'],
+    ['#tgc-ir-grupos', 'tx', 'cuerpoIrGrupos'],
+    ['#tgc-todo-buscar', 'aria', 'cuerpoBuscarTodo'],
+    ['#tgc-todo-buscar', 'ph', 'cuerpoBuscarTodoPh'],
     ['#tgc-ej-buscar', 'aria', 'cuerpoBuscarEj'],
     ['#tgc-ej-buscar', 'ph', 'cuerpoBuscarEjPh'],
     ['#tgc-ej-reintentar span', 'tx', 'cuerpoReintentar'],

@@ -38949,8 +38949,9 @@ function closePrivacyPanel() {
   }
   history.back = function () { ajeno(); return volver.apply(history, arguments); };
   history.go = function (n) { if (n) ajeno(); return ir.apply(history, arguments); };
-  /* una entrada de un panel de una carga anterior de la página (se recargó con un panel abierto): sin marca */
-  if (dePanel(actual) && actual.tgI !== INSTANCIA) { try { history.replaceState(null, ''); } catch (e) {} }
+  /* una entrada de una carga anterior de la página (se recargó con algo abierto): sin marcas, ni de un panel ni de un módulo (tgPase,
+     tgCuerpo…). Al cargar no hay nada abierto; con una marca de antes, lo que se abriera encima no se cerraba con «atrás» (nota 168) */
+  if (actual) { try { history.replaceState(null, ''); } catch (e) {} }
   function atras() {
     atrasNuestros = 1; esperando = true; quitada = actual; encima = [];
     clearTimeout(reloj);

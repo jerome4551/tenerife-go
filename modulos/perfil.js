@@ -2763,6 +2763,7 @@ svg.tg-avatar { display: block; width: 100%; height: auto; }
     ['#tgp-ranges [data-r="365"]', 'tx', 'perfilRangoAnio'],
     ['#tgp-peso-fecha', 'aria', 'perfilFecha'],
     ['#tgp-peso-nuevo', 'ph', 'perfilPeso'],
+    ['#tgp-peso-nuevo', 'aria', 'perfilPeso'],      /* (nota 168) solo lo decía el texto de ejemplo, que se va al escribir */
     ['#tgp-add-peso button span', 'tx', 'perfilAnadir'],
     ['label[for="tgp-objetivo"]', 'tx', 'perfilObjetivo'],
     ['#tgp-objetivo', 'ph', 'perfilObjetivoPlaceholder'],
