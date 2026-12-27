@@ -1514,6 +1514,15 @@ otra que sale). Lo que enseñan, para las siguientes:
   donde dice el clavo: al pasar de una cosa a otra en una postura quieta salta lo que las separe (en la plancha con rotación, 1 cm
   la muñeca y 1,8 el codo en un cuadro). Por eso la mano que llega a una pared llega ya clavada (va en línea recta: el equilibrio a
   una pierna), y por eso la plancha con rotación sigue con ese salto al soltar y al posar la mano: es del motor, y está en la cola.
+- **Lo que midió en pantalla la auditoría V13 de los vídeos** (nota 170, 27 de diciembre de 2026): ocho tirones, repetidos aquí
+  con sus mismas cifras (el vídeo entero a 60 por segundo: `herramientas/tirones_pantalla.js` de la nota). Uno era de su
+  coreografía y está arreglado: **el estiramiento del flexor de la cadera de rodillas** tenía el mayor tirón apuntado de las 826
+  (1.660 cm/s; ahora, 131), y su vuelta del primer lado va en dos gestos, como la del segundo (la explicación, en
+  `78-cuadriceps.js`). Los otros siete caen en el primer cuadro o en el último de un tramo en el que cambia lo clavado: son esto
+  mismo, clavar y soltar, y siguen en la cola del motor, ahora con dónde mirar: `impulso-una-pierna-escalon` (la rodilla, 19,2 cm
+  en un cuadro al empezar `k → c` y `k2 → c2`, en cada vuelta), `subir-escaleras-de-dos-en-dos` (5,2 y 7,9, al empezar
+  `zv1 → zl1`), `flexion-en-t-ocho-tiempos` (7,5, al empezar la espera en `a`), `muscle-up` (el codo, 8,1, al acabar la espera en
+  `a2`), `gusano` (6,5, al empezar `p2 → q2`), `subida-banco-parque-garrafas` (el tobillo, 3,8) y `plancha-alta-rotacion` (1,0).
 - **La mano clavada va en línea recta; la suelta, por arcos.** Para un brazo tendido que barre (la plancha con rotación), suelta.
   Para llegar a algo fijo sin atravesarlo (la pared), clavada.
 - **Medir una sola coreografía**: `TG_SOLO=id node tools/entrenador/pruebas/tirones.js id` (sin `TG_SOLO` mide las 859 en sus

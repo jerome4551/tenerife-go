@@ -525,12 +525,19 @@
          manos en el muslo de un tirón (0,46 s), con la mano que cruza ya reflejada de verdad (su muñeca se ladeaba al revés: reflejo,
          en 10-esqueleto.js), el codo daba la vuelta al muslo por detrás y saltaba 26 cm en un cuadro. El paso dura lo que su secuencia */
       var posturas = { a0: a0, a: a, b: b, r: r, rb: rb, k: k, r2: refleja(r), rb2: refleja(rb), a02: refleja(a0), a2: refleja(a), b2: refleja(b) };
-      var echa = porArco(posturas, 'ab', a, b, 'b', 1, 2.2, K_ROD), vuelve = porArco(posturas, 'ba', b, a0, 'a0', 1, 0.7, K_ROD), echa2 = porArco(posturas, 'ab2', posturas.a2, posturas.b2, 'b2', 1, 1.25, K_ROD);
+      /* (nota 170) LA VUELTA DEL PRIMER LADO, EN DOS GESTOS, como la ida: se endereza con las manos aún en el muslo (b → a, por el
+         arco) y después las suelta (a → a0). Iba de un tirón, del cuerpo echado con las manos en el muslo a erguido con los brazos
+         sueltos (0,7 s): la postura de en medio (ba1) tenía la mano que cruza dentro del muslo, el Director la apartaba y, al acabar
+         ese tramo, la muñeca izquierda hacía 12,6 y 16,2 cm en dos cuadros seguidos, cambiando de rumbo, con el codo asomando por
+         detrás de la cintura (1.660 cm/s: el mayor tirón apuntado de todas las coreografías; lo señaló la auditoría V13 de los
+         vídeos, 26-12-2026). Ahora, 131. Es el mismo arreglo que ya llevaba el segundo lado (a02 y a2, abajo). La secuencia dura
+         1,1 s más, y su paso con ella */
+      var echa = porArco(posturas, 'ab', a, b, 'b', 1, 2.2, K_ROD), vuelve = porArco(posturas, 'ba', b, a, 'a', 1, 0.7, K_ROD).concat([['a0', 1.1, 'suave']]), echa2 = porArco(posturas, 'ab2', posturas.a2, posturas.b2, 'b2', 1, 1.25, K_ROD);
       return {
         vista: [[-72, 12], [-24, 16]], isometrico: 'b', clavos: T2, material: [ESTERILLA],
         posturas: posturas, inicio: 'a0', encuadra: ['b'],
         pasos: ['a0', { sec: [['a', 1.4, 'suave']], desde: 'a0' }, { sec: echa, desde: 'a' },
-                { sec: [['b', 0.35]].concat(vuelve, [['r', 0.34, 'entra'], ['rb', 0.3, 'lineal'], ['k', 0.3, 'sale'], ['rb2', 0.3, 'entra'], ['r2', 0.3, 'lineal'], ['a02', 0.36, 'sale'], ['a2', 1.0, 'suave']], echa2), desde: 'b', dura: 5.5 }]      /* 5,20 s de secuencia */
+                { sec: [['b', 0.35]].concat(vuelve, [['r', 0.34, 'entra'], ['rb', 0.3, 'lineal'], ['k', 0.3, 'sale'], ['rb2', 0.3, 'entra'], ['r2', 0.3, 'lineal'], ['a02', 0.36, 'sale'], ['a2', 1.0, 'suave']], echa2), desde: 'b', dura: 6.6 }]      /* 6,30 s de secuencia */
       };
     })();
 
