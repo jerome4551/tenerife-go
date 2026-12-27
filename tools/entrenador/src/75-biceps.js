@@ -620,8 +620,15 @@
         material: [barraD({ ancho: 64 })],
         posturas: { a: miraBarra(cuelga(G), -4, -10), a2: miraBarra(activo(G), -5, -14), p: p, t: t_, s: s },
         encuadra: ['p', 't', 's'],
-        pasos: [{ sec: [['a', 0.9], ['a2', 0.45, 'suave'], ['p', 0.5, 'sale'], ['p', 0.25], ['a2', 1.2, 'freno'], ['a2', 0.35], ['p', 0.5, 'sale']], desde: 'a' },
-                { sec: [['p', 0.5], ['t', 0.6, 'sale']], desde: 'p' },
+        /* (nota 173) La dominada explosiva y el paso por encima de la barra iban con «sale», que es la curva de los saltos: arranca ya
+           lanzada. Desde parado, el codo pasaba de 0 a 8,1 cm de un cuadro al siguiente (486 cm/s: el tirón de la ficha 461 de la
+           auditoría V13), y nadie arranca así colgado de una barra. Van con «empuje», la curva de las subidas medidas a personas
+           (nota 143): arranca sin golpe, llega a su punta antes de la mitad (1,7 veces la media) y frena largo. Sigue siendo
+           «más rápida de lo normal»: medio segundo, por 1,25 de la dominada de siempre. Y antes de la primera se queda un instante
+           con los hombros activos (a2, 0,2 s, que se quitan de la espera colgado): sin esa parada el motor no sabe que arranca de
+           parado (paradasDe) y «empuje» salía lanzada igual */
+        pasos: [{ sec: [['a', 0.7], ['a2', 0.45, 'suave'], ['a2', 0.2], ['p', 0.5, 'empuje'], ['p', 0.25], ['a2', 1.2, 'freno'], ['a2', 0.35], ['p', 0.5, 'empuje']], desde: 'a' },
+                { sec: [['p', 0.5], ['t', 0.6, 'empuje']], desde: 'p' },
                 { sec: [['t', 0.4], ['s', 1.3, 'empuje']], desde: 't' }]
       };
     })();

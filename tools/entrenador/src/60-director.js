@@ -1281,7 +1281,7 @@
     'elevacion-talon-una-pierna-escalon': { 3: 'a' }, 'puente-gluteos-una-pierna': { 3: 'b2' }, 'hip-thrust-una-pierna': { 3: 'b' }, 'escalador': { 2: 'b' },
     'marcha-con-alcance-al-pie': { 3: 'a1' }, 'saltos-diagonales-adelante-atras': { 2: 'h2' }, 'zancada-salto': { 2: 's', 3: 'x', 4: 'b2' }, 'salto-cajon': { 3: 'l' },
     'salto-horizontal': { 2: 'v', 3: 'l' }, 'salto-rodillas-pecho': { 3: 'l' }, 'salto-desde-primer-escalon': { 2: 'v', 3: 'l' }, 'salto-lateral-un-pie': { 2: 'v' },
-    'impulso-una-pierna-escalon': { 3: 'c' }, 'giro-ruso': { 3: 'g2' }, 'remo-inclinado-mancuernas': { 3: 'b' }, 'remo-meadows': { 4: 'b' }, 'elevaciones-laterales-mancuernas': { 4: 'b' },
+    'impulso-una-pierna-escalon': { 3: 'q' } /* (nota 173) el fondo del aterrizaje tiene ahora su postura: «c» es solo la flexión de antes de saltar */, 'giro-ruso': { 3: 'g2' }, 'remo-inclinado-mancuernas': { 3: 'b' }, 'remo-meadows': { 4: 'b' }, 'elevaciones-laterales-mancuernas': { 4: 'b' },
     'peso-muerto-una-pierna': { 4: 'a' },
     /* «repita con la otra pierna», «en otras direcciones»: haciéndolo, y no quieto donde empieza y acaba */
     'zancada-botellas': { 4: 'baja2' }, 'zancada-curl-botellas': { 4: 'baja2' }, 'alcances-una-pierna-reloj': { 3: 'r2' }, 'equilibrio-estrella': { 3: 't' }

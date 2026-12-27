@@ -1532,11 +1532,10 @@ otra que sale). Lo que enseñan, para las siguientes:
   con sus mismas cifras (el vídeo entero a 60 por segundo: `herramientas/tirones_pantalla.js` de la nota). Uno era de su
   coreografía y está arreglado: **el estiramiento del flexor de la cadera de rodillas** tenía el mayor tirón apuntado de las 826
   (1.660 cm/s; ahora, 131), y su vuelta del primer lado va en dos gestos, como la del segundo (la explicación, en
-  `78-cuadriceps.js`). Los otros siete caen en el primer cuadro o en el último de un tramo en el que cambia lo clavado: son esto
-  mismo, clavar y soltar, y siguen en la cola del motor, ahora con dónde mirar: `impulso-una-pierna-escalon` (la rodilla, 19,2 cm
-  en un cuadro al empezar `k → c` y `k2 → c2`, en cada vuelta), `subir-escaleras-de-dos-en-dos` (5,2 y 7,9, al empezar
-  `zv1 → zl1`), `flexion-en-t-ocho-tiempos` (7,5, al empezar la espera en `a`), `muscle-up` (el codo, 8,1, al acabar la espera en
-  `a2`), `gusano` (6,5, al empezar `p2 → q2`), `subida-banco-parque-garrafas` (el tobillo, 3,8) y `plancha-alta-rotacion` (1,0).
+  `78-cuadriceps.js`). De los otros siete, la nota 170 dijo que eran esto mismo (clavar y soltar) porque caen en el primer
+  cuadro o en el último de un tramo en el que cambia lo clavado. **No era eso** (nota 173): mirados uno a uno, seis eran de su
+  coreografía (una esquina, dos tramos que no casan o un «sale» que arranca lanzado) y están arreglados; el séptimo, la plancha
+  con rotación, no es un tirón que destaque (59 cm/s). Están en «Un gesto con esquina se da muestreado», más abajo.
 - **La mano clavada va en línea recta; la suelta, por arcos.** Para un brazo tendido que barre (la plancha con rotación), suelta.
   Para llegar a algo fijo sin atravesarlo (la pared), clavada.
 - **Medir una sola coreografía**: `TG_SOLO=id node tools/entrenador/pruebas/tirones.js id` (sin `TG_SOLO` mide las 859 en sus
@@ -2132,6 +2131,67 @@ piernas y brazos rectos y clavados que se doblaban de paso (66) y tramos que no 
 | `cabeza-barra`, `cabeza-barra-vida` | lo que una barra, un tubo o un cable se meten en la cabeza (antes, 2,5 y 3,5) | 1,5 cm |
 | `antebrazo-pasa` (bloque 21) | las veces que, con los dos antebrazos cruzados en X, uno pasa al otro lado del otro de un cuadro al siguiente | ninguna |
 | `antebrazos-dentro` (bloque 21) | cruzados en X, lo que un antebrazo se mete en el otro (los ejes de los dos y el radio de la sección que se dibuja: `anteEnAnte`, en `20-figura.js`) | 2,5 cm |
+
+## Un gesto con esquina se da muestreado: los tirones de la auditoría V13 (nota 173, 27 de diciembre de 2026)
+
+La auditoría V13 de los vídeos localizó en pantalla ocho tirones (el vídeo entero en el reproductor, a 60 cuadros por segundo: lo
+que cambia la velocidad de un punto de un cuadro al siguiente). El mayor lo arregló la nota 170. Estos son los otros siete, con
+lo que eran. Las cifras «en pantalla» son las de `tirones_pantalla.js` (va con la nota), en cm/s; las de «dentro», las de
+`pruebas/tirones.js`, la mayor de la repetición y las secuencias (`t`, lo más que cambia la velocidad de una mano, un pie o la
+cabeza; `ta`, la de un codo o una rodilla; `tt`, junto al tope de un miembro clavado). Todas las medidas de dentro están en
+`pruebas/tirones-apuntados.json`: ninguna de las 859 coreografías queda peor que antes en ninguna, y siete quedan mejor.
+
+| Vídeo | Qué era | Qué se ha hecho | En pantalla | Dentro (`t` · `ta` · `tt`) |
+|---|---|---|---|---|
+| `impulso-una-pierna-escalon` (424) | El salto iba de postura en postura con «sale» y «entra»: en cada empalme, dos velocidades (la rodilla, 19 cm en un cuadro al aterrizar) | El salto entero con una sola velocidad en cada empalme: las posturas de paso se calculan de las de los extremos y los tiempos se reparten como los recorridos. Aterriza primero el pie del escalón y el de abajo se posa cuando la cadera para | 1.499 → 142 | 705 · 1.499 · 1.348 → 160 · 168 · 0 |
+| `subir-escaleras-de-dos-en-dos` (783) | La zancada era la del sprint con el doble de peldaño: al pasar del vuelo a la caída, la rodilla cambiaba de rumbo de golpe (5 y 8 cm en dos cuadros seguidos, casi en sentidos opuestos) | Zancada propia (`zancadasDeDos`), muestreada: la cadera hace el vuelo de un cuerpo que salta y el pie va por una curva. El sprint (`zancadasArriba`) no se toca | 746 → 267 en los escalones | 316 · 892 · 789 → 235 · 395 · 0 |
+| `flexion-en-t-ocho-tiempos` (369) | Los pies salían atrás por una postura de paso con esquina, llegaban a toda velocidad y paraban en seco (la rodilla, 7,5 cm en un cuadro y nada en el siguiente) | El lanzamiento de piernas y la recogida, en diez posturas seguidas que arrancan y llegan sin golpe. Con `sobreManos` y `columnaSinDemora`: sin ellas el tronco, con su demora, dejaba los hombros hasta 4 cm fuera del alcance de las manos | 448 → 118 | 352 · 669 · 705 → 77 · 164 · 166 |
+| `muscle-up` (461) | Las dos dominadas explosivas y el paso por encima de la barra iban con «sale»: arrancaban a toda velocidad desde colgado | «empuje», y una espera de 0,2 s antes de la primera para que arranque de parado | 486 → 89 | 214 · 485 · 418 → 30 · 90 · 79 |
+| `gusano` (413) | Cada paso de mano o de pie era un solo tramo: el pie iba derecho de un sitio al otro y la rodilla, casi recta, se doblaba y se estiraba de golpe (6,5 cm en un cuadro y 0,7 en el siguiente) | Cada paso, en seis posturas, con lo que se aparta la rodilla (o el codo) repartido a lo largo del paso y la mano o el pie que avanza, sueltos | 356 → 129 en los pasos | 170 · 356 · 390 → 170 · 175 · 50 |
+| `subida-banco-parque-garrafas` (779) y su gemelo `subida-banco-parque-mochila` | Cinco esquinas: el pie que sube y el que baja, ante el canto (257 y 261); el pie de atrás, dos veces (126 y 122); y el empuje, que arrancaba lanzado (la rodilla de atrás, 222) | `subidaBancoLisa` (`78-cuadriceps.js`): la subida entera como cuatro gestos seguidos, muestreados. El pie tarda 1,2 s en subir y 1,1 en bajar (0,9 y 0,95): la ficha dice «suba despacio un pie al asiento». En el de la mochila, los brazos 3° más abiertos (la mano rozaba el muslo) | 261 → 47 | 261 · 222 · 165 → 52 · 47 · 39 |
+| `plancha-alta-rotacion` (528) | 59 cm/s: la rodilla, al pasar por la postura de en medio. No destaca (de las 859, 261 tienen dentro más de 100) | Nada. El salto de la mano al soltarla y al posarla es el de «clavar y soltar no sale gratis» (nota 160): del motor | 59 | sin cambio |
+
+**Lo que queda en esos mismos vídeos, que ya estaba y no se ha tocado:** en el del escalón, el cambio de pie andando (142); en
+el de las escaleras, el trote con el que llega, en el paso 1 (331 en cada pisada: es ahora lo mayor del vídeo); en el gusano, el
+primer paso, de pie a las manos en el suelo (175: la postura de en medio, `h`, tiene la cadera en su punto más atrasado y el
+tronco a toda velocidad; se arregla como los demás, muestreándolo).
+
+**Y lo que no es de esta lista.** La V13 localizó ocho; el propio paquete dice que no son «ocho errores», sino ocho medidas. Con
+la medida de dentro, después de esta nota **quedan 98 coreografías de las 859 con más de 250 cm/s y 29 con más de 500** (antes,
+104 y 32). Las mayores son saltos y carreras (`skipping-lateral-cruzado`, 938; `salto-rodillas-pecho`, 861), donde el golpe del
+pie es parte de lo que se enseña, pero no todas: `extension-triceps-polea-baja-un-brazo` (772), `suspension-barra` (731). La
+lista entera sale de `pruebas/tirones-apuntados.json`.
+
+Lo que ha enseñado, para la siguiente:
+
+- **Detrás del mayor hay más.** El banco tenía apuntado 261; al mirar la lista entera (`tirones_pantalla.js <puerto> <id> 30`)
+  eran cinco esquinas de más de 120. Arreglar la mayor habría dejado el vídeo en 222.
+- **Una esquina no se arregla con tiempos.** Si el punto cambia de rumbo en la postura de paso (el pie que sube a plomo y
+  después va hacia delante), o se para en ella o tuerce de golpe. El gesto se escribe como una función del tiempo y se da ya
+  muestreado: una postura cada 0,06 s, en tramos «lineal». Entre dos posturas el motor solo sabe ir derecho.
+- **Cada 0,06 s y no cada 0,05.** A 60 cuadros por segundo, 0,05 s son tres cuadros justos y el pequeño escalón de cada postura
+  cae entero en un cuadro; con 0,06 se reparte entre dos. Medido en el banco: 47 con 0,06 y 50 con 0,05.
+- **La pierna (o el brazo) que sale de estar recta, o llega a estarlo.** Lo que se aparta la rodilla va con la raíz de lo que se
+  acorta la pierna: si el tobillo va a paso constante, la rodilla arranca de golpe. Tres cosas, las tres en `subidaBancoLisa`:
+  el tobillo arranca con la cuarta potencia del tiempo (`s7`); el pie que se mueve va **suelto** (fuera de los clavos del
+  tramo), y entonces la pierna va de un ángulo al otro y la rodilla, a paso constante; y el primer tramo se da con «entra» (y el
+  último con «sale»), que con el pie suelto es una rodilla con aceleración constante.
+- **El pie suelto y la demora del tronco no se llevan.** Las piernas se guardan respecto al tronco, y el tronco va 0,04 s por
+  detrás de la cadera: mientras el tronco se inclina, el pie suelto queda hasta 0,7 cm fuera de su sitio y vuelve de golpe al
+  clavarse. La coreografía que suelta un pie dice `sinDemora: true` (la columna y la cabeza siguen con la suya).
+- **«empuje» solo arranca de parado detrás de una espera.** `paradasDe` no ve una parada al final de un tramo «suave» o «sale»,
+  aunque acabe a velocidad cero: el «empuje» que le sigue sale lanzado (2,4 veces su velocidad media en el primer cuadro). O una
+  espera corta delante, o el gesto entero muestreado con su propia ley (en el banco, 1 − (1 − t²)^2,8, la de la nota 143).
+- **Lo que apoya y no se mueve, clavado.** El pie de atrás del banco va clavado mientras sigue en el suelo y suelto en el aire.
+- **La mano que cuelga junto al muslo.** A 5° del cuerpo (`aLosLados`) queda a menos de 5 cm del muslo y el rodeo la mueve cada
+  vez que el muslo pasa a su lado (el codo iba y venía 1 cm en cinco cuadros). Donde una pierna sube y baja, 8° o más.
+- **Si cambia la postura a la que lleva un paso, su línea en `ENSENA`** (nota 168: lo que cada paso enseña parado). En el salto
+  del escalón el fondo del aterrizaje tiene ahora su postura («q»; «c» es solo la flexión de antes de saltar) y el paso 3
+  («aterrice suave…») enseñaba, parado, la de antes del salto: `ENSENA` dice ahora «q». Los otros cinco vídeos rehechos
+  enseñan, parados, lo mismo que antes, paso a paso (`hoja_pausa.js`).
+- **Cuánto cuesta.** El banco pasa de 20 tramos a 166 (158 posturas) y de 10,3 a 11,2 s la vuelta: montar cada uno de los dos
+  vídeos, de unos 13 ms a unos 26–35 en el equipo de pruebas; preparar el trozo de cuádriceps, unos 3 ms más (un 7 %); pintar
+  cada cuadro, lo mismo que antes.
 
 ## Las manos y los muslos (`60-director.js`, `20-figura.js`)
 

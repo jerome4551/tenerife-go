@@ -563,19 +563,38 @@
         P.f = { pel: [0, PIE, ZF], p: { suelo: [6, ZF], abre: 4 }, b: { e: 8, z: 90, g: 0, c: 6 }, mi: { tipo: 'suelta', palma: [-1, 0, 0] }, md: { tipo: 'suelta', palma: [1, 0, 0] } };        /* (los brazos, 3° más abiertos que colgando: con la palma de cara al muslo, al mecerse lo rozaba) */
         /* en cuclillas, con las manos en el suelo: el tronco se inclina lo que piden los brazos */
         P.c = aUnBrazo(function (x) { return { pel: [0, 37, ZF - 17], giro: [0, x, 0], col: [16, 0, 0], cab: [-22, 0, 0], p: { suelo: [9, ZF], abre: 9, talon: 24, polo: [0.35, 0.2, 1] }, b: { a: WS, polo: [0.8, 0.2, -0.6] }, m: EN_SUELO }; }, WS, 30, 88);
-        /* por el aire, de las cuclillas a la plancha (y al revés): las manos, en su sitio; los pies, a medio camino y sin tocar el suelo */
-        P.v = aUnBrazo(function (x) { return { pel: [0, 47, -40], giro: [0, x, 0], col: [8, 0, 0], cab: [-22, 0, 0], p: { a: [9, 35, -72], polo: [0, 0.3, 1] }, t: { tob: 10 }, b: { a: WS, polo: [0.8, 0.2, -0.6] }, m: EN_SUELO }; }, WS, 40, 89);
         /* a medio bajar (y a medio subir): las manos van por delante de las rodillas, no a través de los muslos */
         P.c0 = { pel: [0, 62, ZF - 13], giro: [0, 40, 0], col: [8, 0, 0], cab: [-12, 0, 0], p: { suelo: [9, ZF], abre: 9, polo: [0.35, 0.2, 1] }, b: { a: [21, 36, ZF + 34], polo: [0.8, 0, -0.6] }, m: { tipo: 'suelta', palma: [0, -0.3, -1] } };        /* la palma, hacia atrás (de través al antebrazo, que apunta al suelo): dicha hacia abajo, a lo largo de él, giraba 55° en un cuadro */
         P.a = tablaAlta(WS, POLO); P.s = enSuelo(); P.u = enAire(); P.t = enT();
         var T = function (n, d, k, c) { return c ? [n, d, k || null, c] : [n, d, k || null]; };
-        var baja = [T('c0', 0.6, 'suave', PIES), T('c', 0.6, 'suave', PIES), T('c', 0.15), T('v', 0.3, 'sale', K4), T('a', 0.32, 'entra', K4), T('a', 0.3)];        /* los tobillos, clavados a su camino: van en línea recta por el aire */
+        /* (nota 173) LANZAR LAS PIERNAS ATRÁS (Y RECOGERLAS), DE UNA PIEZA. Eran dos tramos por una postura a medio camino (v): salía
+           de golpe («sale», desde parado: el tobillo, de 0 a 5,9 cm en un cuadro), se paraba en el aire con las rodillas a 10 cm del
+           suelo y cruzadas por dentro, y llegaba a la plancha a toda velocidad («entra»: la rodilla, 7,5 cm en el último cuadro, y a
+           cero: 448 cm/s, el tirón de la ficha 369 de la auditoría V13). Ahora es un solo gesto, con una postura cada 6 centésimas:
+           arranca y llega sin golpe, la cadera sube al saltar (para que las rodillas pasen por encima del suelo) y baja al llegar, los
+           pies van a ras de suelo (el tobillo, 9 cm más alto a medio camino) con la punta cada vez más hacia abajo, y las piernas se
+           estiran según se van atrás. «w» va de 0 (en cuclillas, c) a 1 (en plancha, a) */
+        var CA = resolver(P.c).i.tob, AA = resolver(P.a).i.tob, N_L = 10, T_L = 0.62, k, lerp = function (a, b, u) { return a + (b - a) * u; };
+        var lanza = function (w) {
+          var sw = w * w * (3 - 2 * w), wz = 0.25 * w + 0.75 * sw, bulto = Math.sin(Math.PI * w), ang = (24 + 46 * w) * RAD;
+          var polo = [lerp(0.35, 0.08, w), lerp(0.2, -1, w), lerp(1, 0.25, w)], cab = P.c.cab[0] + (P.a.cab[0] - P.c.cab[0]) * w;
+          return aUnBrazo(function (x) {
+            return { pel: [0, lerp(P.c.pel[1], P.a.pel[1], w) + 17 * bulto, lerp(P.c.pel[2], P.a.pel[2], wz)], giro: [0, x, 0], col: [16 * (1 - w), 0, 0], cab: [cab, 0, 0],
+              p: { a: [lerp(CA[0], AA[0], w), lerp(CA[1], AA[1], w) + 9 * bulto, lerp(CA[2], AA[2], wz)], polo: polo },
+              t: { punta: [0, -Math.sin(ang), Math.cos(ang)], arriba: [0, Math.cos(ang), Math.sin(ang)], flex: 24 + 46 * w },
+              b: { a: WS, polo: [lerp(0.8, POLO[0], w), lerp(0.2, POLO[1], w), lerp(-0.6, POLO[2], w)] }, m: EN_SUELO };
+          }, WS, 30, 89);
+        };
+        var atras = [], adelante = [];
+        for (k = 1; k < N_L; k++) P['l' + k] = lanza(CURVA.suave(k / N_L));
+        for (k = 1; k <= N_L; k++) { atras.push(T(k < N_L ? 'l' + k : 'a', T_L / N_L, 'lineal', K4)); adelante.push(T(k < N_L ? 'l' + (N_L - k) : 'c', T_L / N_L, 'lineal', K4)); }
+        var baja = [T('c0', 0.6, 'suave', PIES), T('c', 0.6, 'suave', PIES), T('c', 0.15)].concat(atras, [T('a', 0.3)]);        /* los tobillos, clavados a su camino */
         var alSuelo = [T('s', 1.4, 'freno'), T('s', 0.2), T('u', 0.35, 'suave', PIES), T('t', 0.7, 'suave', PIES), T('t', 0.45, null, PIES)];
         var sube = [T('u', 0.7, 'suave', PIES), T('s', 0.35, 'suave', PIES), T('s', 0.15), T('a', 1.2, 'empuje'), T('a', 0.3)];
-        var recoge = [T('v', 0.3, 'sale', K4), T('c', 0.32, 'entra', K4), T('c', 0.2), T('c0', 0.55, 'suave', PIES), T('f', 0.65, 'suave', PIES), T('f', 0.5, null, PIES)];
+        var recoge = adelante.concat([T('c', 0.2), T('c0', 0.55, 'suave', PIES), T('f', 0.65, 'suave', PIES), T('f', 0.5, null, PIES)]);
         var dura = function (q) { return q.reduce(function (x, y) { return x + y[1]; }, 0); };
         return {
-          vista: [[72, 16], [28, 30]], rastro: 'pecho', esfuerzo: [14], clavos: K4, clavosEn: { f: PIES, c: K4 },
+          vista: [[72, 16], [28, 30]], rastro: 'pecho', esfuerzo: [baja.length + alSuelo.length + 3], clavos: K4, clavosEn: { f: PIES, c: K4 }, sobreManos: true, columnaSinDemora: true,        /* (nota 173) se sostiene en las manos: el tronco y la columna no van detrás de la cadera (al lanzar las piernas, los hombros quedaban hasta 4 cm fuera de alcance de las manos y el codo daba un salto) */
           posturas: P, inicio: 'f',
           rep: baja.concat(alSuelo, sube, recoge),
           pasos: [{ sec: [T('f', 0.6)].concat(baja), desde: 'f' }, { sec: alSuelo, desde: 'a' }, { sec: sube, desde: 't' }, { rep: dura(baja) + dura(alSuelo) + dura(sube) }]

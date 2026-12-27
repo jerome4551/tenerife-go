@@ -402,6 +402,90 @@
       if (o && o.otraBaja) return { P: P, sube: sube, baja: otro(baja), rep: sube.concat(otro(baja), otro(sube), baja), tBaja: dSube, tArriba: dSube - sube[4][1], H: H, ZB: ZB };
       return { P: P, sube: sube, baja: baja, rep: sube.concat(baja, otro(sube), otro(baja)), tBaja: dSube, tArriba: dSube - sube[4][1], H: H, ZB: ZB };
     }
+    /* (nota 173) LA SUBIDA AL BANCO, SIN ESQUINAS. La de arriba (subidaBanco) va de postura en postura: el pie que sube llega a plomo
+       hasta pasar del canto y ahí tuerce de golpe hacia el asiento, a su mayor velocidad (el tobillo cambia 257 cm/s de un cuadro al
+       siguiente; al bajar, 261: el tirón de la ficha 779 de la auditoría V13); la rodilla de atrás salta al arrancar el empuje, que
+       sale lanzado (222); y el pie de atrás tuerce otras dos veces ante el canto, al subir y al bajar (126 y 122). Aquí cada gesto
+       es un camino seguido, y se da ya muestreado (una postura cada DT s, en tramos «lineal»), porque entre dos posturas el pie
+       solo sabe ir derecho:
+         · alza(w): el pie sube al asiento (y, al revés, baja de él). Arranca y llega sin golpe; sube casi a plomo, dobla poco a poco
+           por encima del canto y se posa bajando. La pierna sale de estar recta: el tobillo arranca con la cuarta potencia del
+           tiempo (s7), que es lo que deja a la rodilla empezar a moverse despacio (lo que se aparta una rodilla casi recta va con
+           la raíz de lo que se acorta la pierna);
+         · sube(l): el cuerpo se sube sobre la pierna del asiento y el otro pie llega a su lado (y, al revés, baja). La cadera va por
+           la misma recta de antes, de p a arr; el pie de atrás se lleva por lo que se ACORTA su pierna y no por su altura, para que
+           al salir del suelo y al llegar arriba, con la pierna recta, la rodilla tampoco dé un tirón. l va de 0 (p) a 1 (arr), y
+           la cadera lleva andado l·(2 − l): cerca de arriba todo va con el cuadrado de lo que falta.
+       Los tiempos de cada gesto:
+         · subir el cuerpo: la cadera hace el «empuje» de parado de la nota 143, 1 − (1 − t²)^2,8 (el de las subidas medidas), de
+           principio a fin: lleva el 79 % a los 0,85 s, como antes (36 de 45 cm);
+         · bajarlo: sale despacio de estar recto, va a paso constante y frena para posar el pie (baja);
+         · el pie que sube al asiento tarda 1,2 s (antes 0,9) y el que baja, 1,1 (0,95): la ficha dice «suba despacio un pie al
+           asiento, apoyándolo entero y con firmeza».
+       Devuelve lo mismo que subidaBanco y además sec (el paso que enseña a subir) y esf (los tramos del empuje). o.otraBaja, igual */
+    function subidaBancoLisa(carga, K, o) {
+      var W = subidaBanco(carga, K, o), B = W.P, T = W.sube[0][3], P = { a: B.a, p: B.p, p2: B.p2, arr: B.arr };
+      var DT = 0.06, T_PIE = 1.2, T_SUBE = W.sube[2][1] + W.sube[3][1], T_ARR = W.sube[4][1], T_BAJA = W.baja[0][1] + W.baja[1][1], T_PIE_B = 1.1, T_ABA = W.baja[4][1];
+      var Ea = resolver(B.a), Ep = resolver(B.p), Er = resolver(B.arr), A0 = Ea.i.tob, A1 = Ep.i.tob, PA = Ea.pel, PP = Ep.pel, PR = Er.pel;
+      var LARGO = D.muslo + D.pierna, ABRE = B.a.p.abre, GP = B.p.giro[1], XU = B.u.pel[0], XV = B.v.pel[0], PASA = B.u.pi.a[1] - A1[1] + 1, PASA_B = 4;
+      var cadD = function (pel) { return [pel[0] + Ea.d.cad[0] - PA[0], pel[1] + Ea.d.cad[1] - PA[1], pel[2] + Ea.d.cad[2] - PA[2]]; };
+      var lejos = function (a, b) { return Math.sqrt((a[0] - b[0]) * (a[0] - b[0]) + (a[1] - b[1]) * (a[1] - b[1]) + (a[2] - b[2]) * (a[2] - b[2])); };
+      var D0 = LARGO - lejos(cadD(PP), Ep.d.tob), D1 = Math.max(0, LARGO - lejos(cadD(PR), Er.d.tob)), DOBLA = 11.4;
+      var s = function (x) { return CURVA.suave(entre(x, 0, 1)); };
+      var s7 = function (x) { x = entre(x, 0, 1); return x * x * x * x * (35 + x * (-84 + x * (70 - 20 * x))); };
+      var loma = function (l) { var q = Math.sin(Math.PI * Math.pow(entre(l, 0, 1), 1.16)); return q * q; };
+      /* w: de 0 (de pie ante el banco) a 1 (el pie izquierdo en el asiento: p). pasa: lo que el tobillo sube de más para pasar el canto */
+      var alza = function (w, pasa) {
+        var b = s((w - 0.55) / 0.45), q = Math.sin(Math.PI * w);
+        return sobre(carga, { pel: [XU * s(w / 0.55) * (1 - b), PA[1] + (PP[1] - PA[1]) * s(w) * s(w), PA[2] + (PP[2] - PA[2]) * s(Math.pow(w, 2.19))], giro: [0, GP * b, 0],
+          pi: { a: [A0[0], A0[1] + (A1[1] + pasa - A0[1]) * s7(w / 0.6) - pasa * b, A0[2] + (A1[2] - A0[2]) * s((w - 0.45) / 0.55)], polo: [0.05, 0.2, 1] }, ti: alAire(ABRE, 0.1 * q * q), pd: reflejo(B.a.p) });
+      };
+      /* l: de 0 (p: un pie en el asiento y el otro en el suelo) a 1 (arr: de pie en el asiento) */
+      var sube = function (l) {
+        var w = l * (2 - l), pel = [PP[0] + XV * loma(l), PP[1] + (PR[1] - PP[1]) * w, PP[2] + (PR[2] - PP[2]) * w], c = cadD(pel);
+        var largo = LARGO - (D0 * (1 - s(l)) + D1 * s(l) + DOBLA * loma(l)), z = A0[2] + (A1[2] - A0[2]) * s((l - 0.35) / 0.65), dz = z - c[2], dx = -A0[0] - c[0];
+        return sobre(carga, { pel: pel, giro: [0, GP * (1 - s(l * l)), 0], pi: B.p.pi, pd: { a: [-A0[0], c[1] - Math.sqrt(largo * largo - dz * dz - dx * dx), z], polo: [-0.05, 0.2, 1] }, td: alAire(-ABRE, 0.1 * loma(l)) });
+      };
+      /* bajar el cuerpo: lo que lleva bajado (de 0 a 1). Sale con la cuarta potencia, va a paso constante del 30 al 65 % y frena */
+      var baja = function (t) {
+        var t1 = 0.3, t2 = 0.65, x, total = 0.4 * t1 + (t2 - t1) + 0.5 * (1 - t2);
+        if (t <= t1) { x = t / t1; return t1 * x * x * x * x * (1 - 0.6 * x) / total; }
+        if (t <= t2) return (0.4 * t1 + t - t1) / total;
+        x = (t - t2) / (1 - t2); return (0.4 * t1 + t2 - t1 + (1 - t2) * (x - x * x * x + x * x * x * x / 2)) / total;
+      };
+      var NA = Math.round(T_PIE / DT), NB = Math.round(T_SUBE / DT), NC = Math.round(T_BAJA / DT), ND = Math.round(T_PIE_B / DT), INI = 2, k, t;
+      for (k = INI; k < NA; k++) P['sa' + k] = alza(k / NA, PASA);
+      for (k = 1; k < NB; k++) { t = k / NB; P['sb' + k] = sube(1 - Math.pow(1 - t * t, 1.4)); }
+      for (k = 1; k < NC; k++) P['bc' + k] = sube(1 - Math.sqrt(baja(k / NC)));
+      for (k = 1; k <= ND - INI; k++) P['bd' + k] = alza(1 - k / ND, PASA_B);
+      Object.keys(P).forEach(function (n) { if (/^(sa|sb|bc|bd)\d+$/.test(n)) P[n + '_2'] = refleja(P[n]); });
+      /* una lista de tramos: pre + 1 … pre + (n − 1) y la postura en que acaba. r: '' o '_2' (el otro lado). EL PIE QUE SE MUEVE VA
+         SUELTO (no se clava): entre dos posturas la pierna va entonces de un ángulo al otro, y la rodilla sale de estar recta (o
+         llega a estarlo) a paso constante; clavado, el tobillo iría derecho de un punto al otro y la rodilla, con la raíz de lo
+         que se acorta la pierna, daría un tirón en cada postura (63 cm/s al levantar el pie y 56 al posarlo). Por lo mismo van
+         sueltos los dos pies en los tres primeros tramos de la bajada, que sale con las dos piernas rectas: en ellos el pie
+         que apoya se mueve menos de 1 mm. El pie de atrás sí va clavado mientras aún no se ha movido del suelo (los dos primeros
+         tramos de la subida y los dos últimos de la bajada): lo que apoya y no se mueve va clavado, y ahí su pierna no está recta
+         del todo (le faltan 2 mm), así que la rodilla no salta */
+      var sin = function (c1, c2) { return T.filter(function (x) { return x !== c1 && x !== c2; }); }, T_I = sin('ti'), T_D = sin('td'), T_0 = sin('ti', 'td');
+      /* ini y ult: los primeros «ini» tramos se dan en uno solo, con «entra», y los últimos «ult», en uno con «sale»: la pierna que
+         sale de estar recta (o llega a estarlo) lleva así la rodilla con una aceleración constante, sin escalones */
+      var tira = function (pre, n, dura, fin, r, cl, ini, ult) {
+        var l = [], j; ini = ini || 1; ult = ult || 1;
+        l.push([pre + ini + r, ini * dura / n, ini > 1 ? 'entra' : 'lineal', cl(1)]);
+        for (j = ini + 1; j <= n - ult; j++) l.push([pre + j + r, dura / n, 'lineal', cl(j)]);
+        l.push([fin, ult * dura / n, ult > 1 ? 'sale' : 'lineal', cl(n)]);
+        return l;
+      };
+      var lado = function (r, rb) {      /* r: el lado del pie que sube primero; rb: el de la pierna sobre la que baja */
+        var p = r ? 'p2' : 'p', pb = rb ? 'p2' : 'p', suyo = r ? T_D : T_I, otro = r ? T_I : T_D, suyoB = rb ? T_D : T_I, otroB = rb ? T_I : T_D;
+        return tira('sa', NA, T_PIE, p, r, function () { return suyo; }, INI).concat(tira('sb', NB, T_SUBE, 'arr', r, function (j) { return j <= 2 ? T : otro; }), [['arr', T_ARR, null, T]],
+          tira('bc', NC, T_BAJA, pb, rb, function (j) { return j <= 3 ? T_0 : j >= NC - 1 ? T : otroB; }), tira('bd', ND, T_PIE_B, 'a', rb, function () { return suyoB; }, 1, INI), [['a', T_ABA, null, T]]);
+      };
+      var otra = !!(o && o.otraBaja), uno = lado('', otra ? '' : '_2'), dos = lado('_2', otra ? '_2' : ''), esf = [];
+      for (k = 0; k < NB; k++) if ((k + 0.5) / NB < 0.7) esf.push(NA - INI + 1 + k, uno.length + NA - INI + 1 + k);
+      return { P: P, rep: uno.concat(dos), sec: uno.slice(0, NA - INI + 1 + NB), esf: esf, tArriba: Math.round((T_PIE + T_SUBE) * 1e6) / 1e6, tBaja: Math.round((T_PIE + T_SUBE + T_ARR) * 1e6) / 1e6, H: W.H, ZB: W.ZB };
+    }
     var BANCO_SUBIR = ['banco', { rumbo: 90, en: [0, 40], largo: 110 }];
 
     /* con mancuernas: una en cada mano, colgando a los lados; apoya la pierna izquierda en el banco, sube y lleva la derecha a su lado; baja
@@ -975,14 +1059,16 @@
        abiertos para que no rocen las piernas); sube despacio un pie al asiento, apoyándolo entero, y se sube con el tronco erguido; para
        bajar carga el peso en la pierna de delante, lleva hacia atrás la otra hasta el suelo y después baja la primera (al revés que sus
        gemelos del gimnasio: otraBaja); y la siguiente empieza con la otra pierna. El asiento, de z = 27 a z = 67: el pie cabe entero.
-       De lado (a 76°): desde más adelante el respaldo le taparía las piernas */
+       De lado (a 76°): desde más adelante el respaldo le taparía las piernas.
+       (nota 173) Con subidaBancoLisa, sin esquinas (la ficha 779 de la auditoría V13). sinDemora: el pie que se mueve va suelto, y
+       con el tronco un instante detrás de la cadera quedaba hasta 0,7 cm fuera de su sitio y volvía de golpe al clavarse */
     COREO['subida-banco-parque-garrafas'] = (function () {
-      var W = subidaBanco({ b: { e: 12.5, z: 90, g: 90, c: 5 }, m: { tipo: 'puno', prono: 0 } }, null, { otraBaja: true });
+      var W = subidaBancoLisa({ b: { e: 12.5, z: 90, g: 90, c: 5 }, m: { tipo: 'puno', prono: 0 } }, null, { otraBaja: true });
       return {
-        vista: [[76, 12], [108, 10]], rastro: 'pel', esfuerzo: [2, 12], material: [['banco_parque', { en: [0, 47], rumbo: 180, respaldo: true }], ['botellas', { forma: 'garrafa' }]],
+        vista: [[76, 12], [108, 10]], rastro: 'pel', sinDemora: true, esfuerzo: W.esf, material: [['banco_parque', { en: [0, 47], rumbo: 180, respaldo: true }], ['botellas', { forma: 'garrafa' }]],
         posturas: W.P, encuadra: ['arr'],
         rep: W.rep,
-        pasos: ['a', { sec: W.sube.slice(0, 4), desde: 'a' }, { rep: W.tArriba }]
+        pasos: ['a', { sec: W.sec, desde: 'a' }, { rep: W.tArriba }]
       };
     })();
 
@@ -1060,14 +1146,18 @@
 
     /* la subida al banco del parque (44 cm), con la mochila a la espalda: frente al banco, con los pies paralelos a la anchura de la
        cadera; sube despacio un pie al asiento, apoyándolo entero, y se sube con el tronco erguido; para bajar, carga el peso en la pierna
-       de delante, lleva hacia atrás la otra hasta el suelo y después baja la primera (otraBaja, como con las garrafas del bloque 24) */
+       de delante, lleva hacia atrás la otra hasta el suelo y después baja la primera (otraBaja, como con las garrafas del bloque 24).
+       (nota 173) Las piernas, las de las garrafas: subidaBancoLisa, sin esquinas (este vídeo tenía sus mismos tirones, al decimal).
+       Y los brazos, 3° más abiertos que aLosLados (8° en vez de 5°): a 5° la mano queda a menos de 5 cm del muslo, y cada vez que
+       el muslo pasaba a su lado, al subir o al bajar el pie, el rodeo la apartaba y la devolvía (el codo iba y venía 1 cm en
+       cinco cuadros: 40 cm/s de un cuadro al siguiente antes, y 60 con la pierna nueva). A 8° no la roza */
     COREO['subida-banco-parque-mochila'] = (function () {
-      var W = subidaBanco({ b: aLosLados(11), m: SUELTA }, null, { otraBaja: true });
+      var W = subidaBancoLisa({ b: { e: 8, z: 90, g: 90, c: 11 }, m: SUELTA }, null, { otraBaja: true });
       return {
-        vista: [[76, 12], [108, 10]], rastro: 'pel', esfuerzo: [2, 12], material: [['banco_parque', { en: [0, 47], rumbo: 180, respaldo: true }], MOCHILA],
+        vista: [[76, 12], [108, 10]], rastro: 'pel', sinDemora: true, esfuerzo: W.esf, material: [['banco_parque', { en: [0, 47], rumbo: 180, respaldo: true }], MOCHILA],
         posturas: W.P, encuadra: ['arr'],
         rep: W.rep,
-        pasos: ['a', { sec: W.sube.slice(0, 4), desde: 'a' }, { rep: W.tArriba }]
+        pasos: ['a', { sec: W.sec, desde: 'a' }, { rep: W.tArriba }]
       };
     })();
 
