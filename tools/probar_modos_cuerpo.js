@@ -11,7 +11,7 @@
  *   6. lo anotado no se toca al pasear; anotar una serie se ve en la portada; el modo y el idioma cambian con la pantalla abierta; el tema
  *      de dia o de noche que se eligio sigue guardado, y sin modos es el que manda;
  *   7. anchos, idiomas y modos: nada se sale, nada se corta, ninguna palabra se parte, y lo que se toca mide 44 px;
- *   8. el contraste (WCAG AA), en las paginas, en las hojas y en el video;
+ *   8. el contraste (WCAG AA), en las paginas, en las hojas, en el video y en el aviso de abajo;
  *   9. los textos, en los once idiomas; un titulo por pagina y todos los botones con nombre.
  *
  *     node tools/probar_modos_cuerpo.js PUERTO [rapido]      (con la app servida en ese puerto, como en tools/auditar.sh)
@@ -213,7 +213,13 @@ const ANOTADO = () => {
         const r = await p.evaluate(sacar => { const cv = document.createElement('canvas').getContext('2d', { willReadFrequently: true }), col = s => { const m = /rgba?\(([\d.]+), ([\d.]+), ([\d.]+)(?:, ([\d.]+))?\)/.exec(s); return m ? [+m[1], +m[2], +m[3], m[4] === undefined ? 1 : +m[4]] : [0, 0, 0, 0]; }, lin = x => { x /= 255; return x <= .03928 ? x / 12.92 : Math.pow((x + .055) / 1.055, 2.4); }, lum = c => .2126 * lin(c[0]) + .7152 * lin(c[1]) + .0722 * lin(c[2]), sobre = (a, b) => [0, 1, 2].map(i => a[i] * a[3] + b[i] * (1 - a[3])), out = []; let n = 0; void cv;
           const c = eval('(' + sacar + ')')(), w = document.createTreeWalker(c, NodeFilter.SHOW_TEXT); let t; while ((t = w.nextNode())) { const s = t.nodeValue.trim(), e = t.parentElement; if (!s || !e.getClientRects().length || getComputedStyle(e).visibility === 'hidden' || e.closest('svg, .mo-int:not(.liso), .mo-int-f, [disabled], :disabled, .tgc-sr, .tgv-solo-lector, .tgc-escena, .tgv-escena, .tgc-mapa, option, .tgv-oculto') || /^[\p{Extended_Pictographic}\uFE0F]+$/u.test(s) || (c.id === 'cuerpo-panel' && e.closest('.tgc-hoja'))) continue; let op = 1; const pila = []; for (let x = e; x; x = x.parentElement) { const cs = getComputedStyle(x); op *= +cs.opacity; const g = col(cs.backgroundColor); if (/gradient/.test(cs.backgroundImage)) { const k = col(/rgba?\([^)]+\)(?![\s\S]*rgba?\()/.exec(cs.backgroundImage)[0]); if (k[3] === 1) { pila.push(k); break; } pila.push(k); } if (g[3] > 0) pila.push(g); if (g[3] === 1) break; } let f = [13, 25, 52]; pila.reverse().forEach(g => { f = sobre(g, f); }); const cs = getComputedStyle(e), k0 = col(cs.color); k0[3] *= op; const k = sobre(k0, f), a = lum(k), z = lum(f), q = (Math.max(a, z) + .05) / (Math.min(a, z) + .05), g = parseFloat(cs.fontSize) >= 24 || (parseFloat(cs.fontSize) >= 18.6 && +cs.fontWeight >= 700); n++; if (q < (g ? 3 : 4.5) - .01) out.push([(e.id ? '#' + e.id : (e.closest('[class]') || e).className) + ' «' + s.slice(0, 24) + '»', q.toFixed(2)]); } return { n, out }; }, caja.toString());
         n += r.n; r.out.forEach(([k, q]) => { if (!bajos.has(k)) bajos.set(k, g + ' ' + q); }); }
-      ok(!bajos.size, m + ': ' + n + ' textos, todos con contraste AA', bajos.size + ' · ' + [...bajos].slice(0, process.env.TODO ? 200 : 9).map(x => x.join(' ')).join(' | ')); await ctx.close(); }
+      ok(!bajos.size, m + ': ' + n + ' textos, todos con contraste AA', bajos.size + ' · ' + [...bajos].slice(0, process.env.TODO ? 200 : 9).map(x => x.join(' ')).join(' | '));
+      /* y el aviso de abajo, que no es una pagina ni una hoja: lo que dice y su «Deshacer» (27-12-2026: el boton iba en el color vivo del modo, sobre el
+         fondo del aviso, que es el de la letra: 1,15 en Aventura, 1,44 en Oro y 1,81 en Jérôme) */
+      await pon(p, 'h-grupo'); await p.evaluate(() => document.querySelector('#tgc-hist .tgc-hist-x').click()); await espera(p, 120); await quieta(p);
+      const av = await p.evaluate(() => { const $ = i => document.getElementById(i), lin = x => { x /= 255; return x <= .03928 ? x / 12.92 : Math.pow((x + .055) / 1.055, 2.4); }, lum = s => { const c = s.match(/[\d.]+/g).map(Number); return c.length > 3 && c[3] < 1 ? NaN : .2126 * lin(c[0]) + .7152 * lin(c[1]) + .0722 * lin(c[2]); };
+        const t = $('tgc-toast'), f = lum(getComputedStyle(t).backgroundColor), q = i => { const a = lum(getComputedStyle($(i)).color); return +((Math.max(a, f) + .05) / (Math.min(a, f) + .05)).toFixed(2); }; return { ve: t.classList.contains('show') && getComputedStyle(t).opacity === '1', dice: $('tgc-toast-txt').textContent, boton: $('tgc-toast-btn').hidden ? '' : $('tgc-toast-btn').textContent, q: [q('tgc-toast-txt'), q('tgc-toast-btn')] }; });
+      ok(av.ve && av.dice && av.boton === 'Deshacer' && av.q.every(x => x >= 4.5), m + ': el aviso de abajo y su «Deshacer» tambien se leen', av); await ctx.close(); }
   }
 
   if (toca1(9)) {

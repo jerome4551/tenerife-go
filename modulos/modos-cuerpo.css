@@ -17,7 +17,9 @@ html[data-modo] #cuerpo-panel {
   --fuerza: #FF95A5; --fuerza-f: rgb(255 149 165 / .17); --mov: #63DDE6; --mov-f: rgb(99 221 230 / .15);
   --verde: #7FE0A8; --verde-f: rgb(127 224 168 / .16); --rojo: #FFB4B4; --rojo-f: rgb(239 68 68 / .2);
   --suave: rgb(var(--m-velo) / .08); --suave-2: rgb(var(--m-velo) / .18); --suave-3: rgb(var(--m-velo) / .5);
-  --sombra: none; --hoja: rgb(var(--m-f1)); --velo: rgb(4 9 20 / .62); --aviso-btn: rgb(var(--m-ac));
+  --sombra: none; --hoja: rgb(var(--m-f1)); --velo: rgb(4 9 20 / .62);
+  /* el aviso de abajo va al reves (fondo, el de la letra): su boton, del color de su texto y subrayado, como en el de los modos (.mo-aviso) */
+  --aviso-btn: rgb(var(--m-f0));
 }
 html[data-modo="jerome"] #cuerpo-panel {
   color-scheme: light;
