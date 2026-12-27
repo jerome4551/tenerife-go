@@ -16091,8 +16091,9 @@ que a «¿puedo llevar a mi perro al Teide?» contestaba con los senderos y la n
 mezclaba: «playas para perros» daba todas las playas y «senderos con perro» empezaba por los Roques de García, que están en el Parque. Ahora, si se pide algo con perro, la lista
 sale solo de «Con mascotas»; y lo entiende en los once idiomas, no en tres.
 
-**La entrada de Cañada Blanca.** La ficha del centro de visitantes decía «Entrada gratuita». Tenerife ON pide entrada: 3 €, 2 € con bonificación, 1 € residentes en Canarias y
-gratis residentes en Tenerife y menores de 8 años; el último pase, a las 15:30. Fuera también la sala de cine y la cafetería, que esa página no da. El Portillo sigue siendo gratis.
+**La entrada de Cañada Blanca.** La ficha del centro de visitantes decía «Entrada gratuita». Tenerife ON pide entrada: gratis para
+residentes en Tenerife y menores de 8 años, y de pago para los demás, con descuento para residentes en Canarias, estudiantes, mayores de 65 años y familias numerosas; el último
+pase, a las 15:30. Los importes no van en la ficha: son datos que cambian, y la app no los da; se ven al comprarla. Fuera también la sala de cine y la cafetería, que esa página no da. El Portillo sigue siendo gratis.
 
 ## El Asistente: lo accesible, los sitios del Teide y los otros nombres (nota 172, 27 de diciembre)
 
