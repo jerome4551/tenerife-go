@@ -16582,6 +16582,15 @@ lo de la cuenta. Ahora apunta en el dispositivo qué tenía la cuenta la última
 (`tenerife.favoritos.cuenta`), y con eso lo sabe. Todo lo que habla con la cuenta va en fila (`enFila`): lo que se toca
 mientras se lee no se pierde. No poder leer la cuenta no es que esté vacía. Lo prueba `probar_favoritos_nube.js`.
 
+**La app abierta dos veces en el mismo móvil (27 de diciembre).** Se vio al revisar la nota, antes de subirla. La
+app instalada y una pestaña del navegador guardan la lista en el mismo sitio, y cada una la leía una sola vez, al
+abrirse. Con la regla de arriba, un favorito puesto en una parecía quitado en la otra, y al tocar cualquier estrella
+en ella se borraba también de la cuenta: se perdía en todas partes. Antes de la nota, la cuenta lo guardaba y
+volvía. Ahora manda lo guardado en el dispositivo (`favoritosAlDia`, en `index.html`): se vuelve a leer cuando la
+otra lo cambia, al volver a la app y antes de cambiar o de comparar nada. Y si la lista guardada no está o está
+rota, no se ha quitado nada: se juntan todos, como la primera vez. Son los apartados 13 y 14 de
+`probar_favoritos_nube.js`; siete averías a propósito, vistas.
+
 **Regla: lo que falta hasta la próxima parada se mide por la carretera.** Salía en línea recta («a 18 km») justo después
 de que la voz dijera los kilómetros de verdad («a 35 km»). A más de 600 m del camino no se sabe por dónde se viene: ahí
 sale en línea recta, y en los modos se dice.
