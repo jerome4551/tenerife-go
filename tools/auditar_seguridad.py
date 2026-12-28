@@ -346,7 +346,13 @@ if _lic.count('Permission is hereby granted, free of charge') != 2 or 'three.js 
     _mal_isla.append('en isla/LICENCIAS.txt falta el aviso de three.js o el de fflate')
 elif _vj and ('three    0.%s.' % _vj.group(1)) not in _lic:
     _mal_isla.append('isla.js lleva three.js r%s y isla/LICENCIAS.txt dice otra version' % _vj.group(1))
-print('  su CSP, nada de fuera, y sus licencias    : %s' % ('en rojo' if _mal_isla else 'bien'))
+# (?<=...) y (?<!...): Safari no las entiende hasta iOS 16.4, y no falla esa linea, no se lee el fichero entero. isla.js llego con una, y en esos iPhone
+# la portada se quedaba en «0 %», sin decir nada. No lo ve ninguna prueba: el Chromium que las pasa si las entiende.
+for _c, _, _fs in os.walk(os.path.join(RAIZ, 'isla')):
+    for _f in sorted(_fs):
+        if _f.endswith(('.js', '.html')) and re.search(r'\(\?<[=!]', io.open(os.path.join(_c, _f), encoding='utf8').read()):
+            _mal_isla.append('%s lleva una expresion (?<...): en un iPhone de antes de iOS 16.4 no se lee el fichero entero' % os.path.relpath(os.path.join(_c, _f), RAIZ))
+print('  su CSP, nada de fuera, sus licencias, y que lo lea un iPhone de antes de iOS 16.4: %s' % ('en rojo' if _mal_isla else 'bien'))
 for _x in _mal_isla:
     print('    <--  ' + _x)
 if _mal_isla:

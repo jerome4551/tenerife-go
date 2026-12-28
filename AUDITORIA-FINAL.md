@@ -16996,7 +16996,7 @@ solo en castellano, de tú: el botón lo dice en los once idiomas. Lleva `noinde
 **El nombre.** Llegó como «La isla a través del tiempo». Jérôme, el mismo día: así «no representa nuestra marca». Se cambia en el botón, en los
 once idiomas, y en el título y la portada del juego; su dirección sigue siendo `isla/`.
 
-**Lo que se corrigió de lo que llegó.** Seis cosas:
+**Lo que se corrigió de lo que llegó.** Siete cosas:
 
 - La tarjeta tenía el mismo identificador que «Su isla», `tgp-isla`. Ahora es `tgp-juego`, y `probar_perfil.js` mira que no se repita ninguno.
 - Sin conexión, el botón sacaba de la app a la página de error del sistema, que en la app instalada del iPhone no tiene flecha atrás. Ahora no
@@ -17006,11 +17006,14 @@ once idiomas, y en el título y la portada del juego; su dirección sigue siendo
 - `isla.js` lleva dentro three.js y fflate, de licencia MIT, que pide su aviso en cada copia. El de fflate no estaba y el de three.js iba recortado.
   Están los dos, enteros, en `isla/LICENCIAS.txt`.
 - La página no decía su icono, y el navegador pedía uno que no hay. Ahora es el de la app.
+- En un iPhone de antes de iOS 16.4 no arrancaba: la portada se quedaba en «0 %», sin decir nada. Una línea buscaba el final de una frase con
+  `(?<=…)`, que Safari no entiende hasta esa versión, y entonces no se lee el fichero entero. Se cambió en su fuente (`src/app.js`) por otra que da
+  lo mismo, con los 12.199 textos del juego comparados, y se volvió a compilar: de `isla.js` cambia esa línea y nada más.
 
 **Regla: `isla/isla.js` no se edita a mano.** Su fuente está en los zip de la otra sesión. La página se monta allí (`para_la_app.py`): si un día
-llega sin su CSP, con otra más abierta, con algo de fuera o sin las licencias, `auditar_seguridad.py` sale en rojo.
+llega sin su CSP, con otra más abierta, con algo de fuera, sin las licencias o con una expresión `(?<…)`, `auditar_seguridad.py` sale en rojo.
 
-**Lo que se miró antes de ponerlo.** `isla.js`, vuelto a compilar desde su fuente, sale igual, byte a byte. No pide nada a otros servidores ni envía
+**Lo que se miró antes de ponerlo.** `isla.js`, vuelto a compilar desde su fuente, salía igual, byte a byte. No pide nada a otros servidores ni envía
 nada. Guarda la partida en el móvil (`isla-…`), sin chocar con lo de la app. Las fuentes y las licencias de sus datos están dentro, en
 «Archivo». Son 418 ficheros y 103 MB; se bajan unos 20 MB al abrir y unos 30 al pasar a «Hoy», y el resto, según se anda. El service worker no guarda
 nada de eso.
@@ -26006,7 +26009,7 @@ Y cada bloque por separado, si hace falta:
 | `tools/cargar.js` | cargador comun: devuelve la red **ya hidratada** |
 | `tools/verificar_red.js` | los controles de la red |
 | `tools/auditar_datos.js` | catálogo, líneas (y sus notas, en todos los idiomas), trazado y lugares |
-| `tools/auditar_seguridad.py` | inyección, CSP, codificación (un guion blando, un espacio de ancho cero o una marca BOM dentro de un texto, en rojo), textos fijos y tipografía china; y la CSP del juego de `isla/`, solo lo suyo |
+| `tools/auditar_seguridad.py` | inyección, CSP, codificación (un guion blando, un espacio de ancho cero o una marca BOM dentro de un texto, en rojo), textos fijos y tipografía china; y del juego de `isla/`, la CSP, solo lo suyo, las licencias y que lo lea un iPhone de antes de iOS 16.4 |
 | `tools/auditar_xss.js` | regresión con datos hostiles, en navegador |
 | `tools/auditar_web.js` | idiomas, arranque y rendimiento, en navegador; que el mapa no se rehaga de más |
 | `tools/extract_js.py` | extrae los `<script>` para `node --check` |
