@@ -19019,7 +19019,7 @@ queda quieto al repintarse el panel o que adelanta ya con el cuadro de partida; 
 paso, o parada al tocar «N», «E», «S» u «O»; «Antes de subir al Teide» que se queda en «Comprobando lo guardado…»; y los grados de «Apunte al
 cielo» quietos con el móvil en marcha.
 
-## Idiomas · 70 tablas, 5322 filas (y 7.867 filas, dentro y fuera del fuente)
+## Idiomas · 70 tablas, 5324 filas (y 7.869 filas, dentro y fuera del fuente)
 
 *(Cifras del 12 de octubre: 34 filas nuevas de `UI_TX` para los avisos de
 AEMET, 3 del asistente para «socorro», 6 para ordenar los favoritos y 2 para
