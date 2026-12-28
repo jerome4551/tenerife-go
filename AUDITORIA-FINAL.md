@@ -18963,6 +18963,23 @@ entradas del bloque del Teide.
 `idiomas/`, ni en el menú. Las respuestas están; la app todavía no sabe
 enseñarlas.
 
+## La prueba del globo, sin depender de la prisa (28 de diciembre)
+
+**El rojo.** En la auditoría del juego, `probar_globo_borde.js` dio uno que no había dado nunca: el globo de Loro Parque, en un portátil, 12 px más
+abajo con «El globo que no cabe» que sin él. En las cuatro auditorías anteriores salían iguales, y la tanda no toca `index.html` ni Leaflet.
+
+**De dónde salía.** Se miró el globo cuadro a cuadro. Nace con el hueco de la foto, 524 px, y así no cabe por 4 px: el arreglo baja el mapa
+12, para que quede entero y con su margen. Si la foto no existe, encoge a 385. La prueba corta internet, y la foto fallaba antes de que el mapa se
+parara; con la máquina muy cargada fallaba después, y entonces se veía al arreglo hacer su trabajo. La app hacía lo que debe en los dos casos: era la
+prueba la que miraba uno u otro según la prisa. Con el procesador ocho veces más lento, sale siempre.
+
+**El cambio**, solo en la prueba. Cada caso se pide por su nombre: el 8, con un globo que la app ya sabe sin foto, igual con el arreglo y sin
+él; y el 8b, nuevo, con la foto aún por llegar: sin el arreglo queda cortado por arriba, y con él, entero. Ese caso, que es el de cualquiera con una
+conexión lenta, no lo miraba nadie a propósito.
+
+**Los ve.** Con dos averías hechas a propósito: si el arreglo mueve el mapa de más, el caso 8 sale en rojo en sus cuatro globos; si deja de corregir lo
+que es poco (15 px o menos), sale en rojo el 8b.
+
 ## Idiomas · 70 tablas, 5322 filas (y 7.867 filas, dentro y fuera del fuente)
 
 *(Cifras del 12 de octubre: 34 filas nuevas de `UI_TX` para los avisos de

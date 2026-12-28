@@ -82,6 +82,13 @@
  * cabe entero, también sin el arreglo (7b). Pero un globo puede seguir abriéndose con el mapa en marcha: un toque en un
  * marcador mientras el mapa aún se desliza. Por eso el 4, el 7 (el del norte) y el 9 lo abren así, a propósito, como lo
  * abría antes el enlace: el arreglo y la falta de keepInView se siguen probando donde hacen falta.
+ *
+ * LA FOTO DEL GLOBO (28 de diciembre de 2026). El 8 salió en rojo una vez, con la máquina muy cargada: loro-parque en el
+ * portátil, 12 px más abajo con el arreglo que sin él. Era la prueba: el globo nace con el hueco de la foto (524 px), que
+ * ahí no cabe por 4, y encoge a 385 cuando Wikipedia dice que no la hay. Sin internet, eso era antes de que el mapa se
+ * parara; con el procesador lento, después, y entonces el arreglo lo bajaba, como debe. Ahora cada caso se pide:
+ *   8. un globo que se sabe sin foto (lo que guarda la app en wikiPhotoCache) y que cabe: igual con el arreglo y sin él;
+ *  8b. con la foto aún por llegar (Wikipedia no contesta): sin el arreglo, el globo queda cortado por arriba; con él, entero.
  * Sale con 1 si algo falla.
  */
 'use strict';
@@ -145,10 +152,11 @@ const BASE = 'http://127.0.0.1:' + PUERTO + '/index.html';
 const VISTAS = [{ nombre: 'escritorio', width: 1280, height: 900, movil: false }, { nombre: 'móvil', width: 390, height: 844, movil: true }];
 
 /* enMovimiento: el globo, abierto mientras el mapa se mueve hacia el lugar, como un toque en su marcador con el mapa aún
-   deslizándose, o como lo abría el enlace antes de abrirGlobo() (nota 149) */
-async function abrir(b, vista, id, conKeepInView, sinArreglo, enMovimiento) {
+   deslizándose, o como lo abría el enlace antes de abrirGlobo() (nota 149).
+   foto: 'no hay', la app ya sabe que el lugar no tiene; 'en camino', Wikipedia no contesta y el globo guarda su hueco */
+async function abrir(b, vista, id, conKeepInView, sinArreglo, enMovimiento, foto) {
   const ctx = await b.newContext({ viewport: { width: vista.width, height: vista.height }, isMobile: vista.movil, hasTouch: vista.movil, serviceWorkers: 'block' });
-  await ctx.route('**/*', r => { let h = ''; try { h = new URL(r.request().url()).host; } catch (e) {} return h === '127.0.0.1:' + PUERTO ? r.continue() : r.abort(); });
+  await ctx.route('**/*', r => { let h = ''; try { h = new URL(r.request().url()).host; } catch (e) {} if (foto === 'en camino' && /\.wikipedia\.org$/.test(h)) return; return h === '127.0.0.1:' + PUERTO ? r.continue() : r.abort(); });
   await ctx.addInitScript(() => { try { localStorage.setItem('tenerife.tour.seen', '99'); localStorage.setItem('tgo_consent', JSON.stringify({ v: 'denied', t: Date.now() })); localStorage.setItem('tg_lang', 'es'); } catch (e) {} });
   const p = await ctx.newPage(), err = [];
   p.on('pageerror', e => err.push(String(e && e.message || e).slice(0, 80)));
@@ -159,6 +167,7 @@ async function abrir(b, vista, id, conKeepInView, sinArreglo, enMovimiento) {
     await p.goto(BASE + '?v=' + Date.now(), { waitUntil: 'load', timeout: 90000 });
     await p.waitForFunction(() => typeof markerMap === 'object' && Object.keys(markerMap).length > 100, null, { timeout: 60000 });
     await p.waitForTimeout(1500);
+    if (foto === 'no hay') await p.evaluate(id => { wikiPhotoCache[id + '|es'] = null; }, id);
     await p.evaluate(([id, apagado, mov]) => {
       if (typeof TG_GLOBO !== 'undefined') TG_GLOBO.activo = !apagado;
       if (!mov) { location.hash = 'lugar=' + id; return; }
@@ -189,7 +198,7 @@ async function abrir(b, vista, id, conKeepInView, sinArreglo, enMovimiento) {
     const o = { globo: g ? g.getAttribute('data-place-id') : null, movs: window.__tgMovs };
     if (!g) return o;
     const caja = map.getContainer().getBoundingClientRect(), rg = pop.getBoundingClientRect();
-    const m = markerMap[o.globo];
+    const m = markerMap[o.globo], fo = g.querySelector('.popup-photo'); o.foto = fo ? fo.offsetHeight : 0;
     o.arriba = Math.round(rg.top - caja.top);   // del borde de arriba del mapa al del globo: si es negativo, cortado
     o.abajo = m ? Math.round(caja.bottom - caja.top - map.latLngToContainerPoint(m.getLatLng()).y) : null;   // del pie del marcador al borde de abajo
     const x = pop.querySelector('.leaflet-popup-close-button'), rx = x && x.getBoundingClientRect();
@@ -285,10 +294,15 @@ const cuenta = r => 'arriba ' + r.arriba + ' px, abajo ' + r.abajo + ' px' + (r.
 
   console.log('\n=== 8. un globo que cabe no cambia: con el arreglo y sin él ===');
   for (const [vista, id] of [[VISTAS[0], 'almaciga'], [VISTAS[0], 'faro-rasca'], [VISTAS[1], 'faro-teno'], [PORTATIL, 'loro-parque']]) {
-    const con = await abrir(b, vista, id, false, false), sin = await abrir(b, vista, id, false, true);
-    ok(entero(sin) && !con.recortado && Math.abs(con.top - sin.top) <= 1 && Math.abs(con.alto - sin.alto) <= 1 && con.zoom === sin.zoom &&
+    const con = await abrir(b, vista, id, false, false, false, 'no hay'), sin = await abrir(b, vista, id, false, true, false, 'no hay');
+    ok(entero(sin) && !con.foto && !sin.foto && !con.recortado && Math.abs(con.top - sin.top) <= 1 && Math.abs(con.alto - sin.alto) <= 1 && con.zoom === sin.zoom &&
        Math.abs(con.centro[0] - sin.centro[0]) < 2e-5 && Math.abs(con.centro[1] - sin.centro[1]) < 2e-5,
       vista.nombre + ', ' + id + ': igual con el arreglo y sin él (arriba ' + con.top + ' px, alto ' + con.alto + ' px)', { con, sin });
+  }
+  {
+    const con = await abrir(b, PORTATIL, 'loro-parque', false, false, false, 'en camino'), sin = await abrir(b, PORTATIL, 'loro-parque', false, true, false, 'en camino');
+    ok(con.foto > 0 && sin.foto === con.foto && sin.arriba < 0 && con.arriba >= 0 && entero(con) && !con.recortado && con.err.length === 0,
+      '8b. portátil, loro-parque con la foto aún por llegar (alto ' + con.alto + ' px): sin el arreglo queda cortado por arriba (' + sin.arriba + ' px); con él, entero (' + cuenta(con) + ')', { con, sin });
   }
 
   console.log('\n=== 9. un globo acortado se lee entero, con la rueda ===');
