@@ -18980,6 +18980,37 @@ conexión lenta, no lo miraba nadie a propósito.
 **Los ve.** Con dos averías hechas a propósito: si el arreglo mueve el mapa de más, el caso 8 sale en rojo en sus cuatro globos; si deja de corregir lo
 que es poco (15 px o menos), sale en rojo el 8b.
 
+## La prueba del cielo, sin depender de la prisa (28 de diciembre)
+
+**El rojo.** En la misma auditoría, `auditar_cielo.js` dio otro: tras «+ 1 mes» y «▶», la fecha seguía en el 28 de febrero. En las seis
+auditorías anteriores salió bien, y la tanda no toca `modulos/cielo.js`.
+
+**De dónde salía.** «▶» adelanta la fecha un mes por segundo, con la hora que el navegador le da a cada cuadro que pinta; el primero es el
+de partida. La prueba lo pulsaba, esperaba 0,4 segundos de reloj y lo paraba. Se contaron los cuadros. Con el procesador normal caben de 2 a 23,
+y la fecha llega a los primeros días de marzo; seis veces más lento, a veces uno o ninguno, y la fecha no se mueve. No puede: la app hace lo que debe.
+
+**El cambio**, solo en la prueba. No se espera más: los cuadros los da ella, uno cada décima de segundo. Cinco son 0,4 segundos, es decir, 12
+días justos, y tiene que salir siempre «12 mar 2027». Así mira más que antes: que anda, a un mes por segundo y sin cambiar la hora del día, y que el
+«+ 1 mes» de después parte del día 12 («12 abr 2027») y no del 31 del principio. Eso último lo decía el nombre de la comprobación, pero no lo miraba.
+En la tarjeta entera, lo mismo con 15 días, y además con los cuadros del navegador: anda, y con «⏸» se para. Donde solo hace falta que la fecha haya
+andado, se espera a que ande, con 15 segundos de margen.
+
+**Tres más, de la misma clase.** Se frenó el procesador veinte veces, para ver qué otras comprobaciones dependían de la prisa. Salieron tres, y
+en las tres la app hacía lo que debe:
+
+- «Antes de subir al Teide» dice «Comprobando lo guardado…» hasta que la app lo sabe, y la prueba lo leía a los 0,8 segundos. Ahora espera a que
+  lo sepa.
+- La carta con «▶», «al mismo paso», 20 minutos de cielo por segundo. La app cuenta lo que tarda cada cuadro, y 0,1 segundos como mucho: en un
+  móvil lento el cielo va más despacio, pero no a saltos. La prueba lo medía con el reloj, y para no fallar daba por bueno de 4 a 26: con la carta a
+  la mitad de paso salía en verde. Ahora se mide con los cuadros, y tienen que ser 20 justos.
+- «Apunte al cielo» con el móvil en marcha: los grados que faltan tienen que cambiar sin parar, veinte números distintos, y la prueba daba 10
+  segundos; en ese tiempo salieron nueve. Ahora da un minuto, y acaba en cuanto salen los veinte.
+
+**Los ve.** Con diez averías hechas a propósito, de una en una y todas en rojo: «▶» que no anda, que va a la mitad, que no se para con «⏸», que se
+queda quieto al repintarse el panel o que adelanta ya con el cuadro de partida; «+ 1 mes» contando desde el día de antes de «▶»; la carta a la mitad de
+paso, o parada al tocar «N», «E», «S» u «O»; «Antes de subir al Teide» que se queda en «Comprobando lo guardado…»; y los grados de «Apunte al
+cielo» quietos con el móvil en marcha.
+
 ## Idiomas · 70 tablas, 5322 filas (y 7.867 filas, dentro y fuera del fuente)
 
 *(Cifras del 12 de octubre: 34 filas nuevas de `UI_TX` para los avisos de

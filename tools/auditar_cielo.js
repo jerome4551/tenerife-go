@@ -1279,6 +1279,24 @@ async function octavoBloque(b) {
   await ctx.close();
 }
 
+/* «▶», en el sistema solar, anda un mes por segundo, con la hora que el navegador le da a cada cuadro. Esperar un rato de
+   reloj no vale: el 28 de diciembre de 2026, con la maquina muy cargada, en cuatro decimas no cupo mas que el cuadro de
+   partida, la fecha no se movio (28 feb → 28 feb) y la auditoria salio en rojo sin que la app tuviera nada. Aqui los
+   cuadros los da la prueba, uno cada decima de segundo: «▶», n cuadros y «⏸». El primero es el de partida, y cada uno de
+   los otros son 3 dias justos. Lo que pida otro sigue con el reloj de siempre. */
+const CUADROS = () => {
+  window.__cuadros = (boton, n) => new Promise(listo => {
+    const raf = window.requestAnimationFrame, caf = window.cancelAnimationFrame, de = Math.round(performance.now()); let paso = null, i = 0;
+    const deja = () => { window.requestAnimationFrame = raf; window.cancelAnimationFrame = caf; };
+    window.requestAnimationFrame = f => {
+      if (!paso) paso = f; if (f !== paso) return raf(f);
+      if (i < n) return setTimeout(() => f(de + 100 * i++), 0);
+      setTimeout(() => { deja(); boton().click(); listo(true); }, 0); return 0;
+    };
+    boton().click(); if (!paso) { deja(); listo(false); }
+  });
+};
+
 /* La app abierta y el panel cargado. La bienvenida se pasa como lo hace
    barrido_pantallas.js; las nubes (Open-Meteo) no se piden: sin red de
    fuera, la tarjeta no sale, que es lo que tiene que pasar. */
@@ -1293,6 +1311,7 @@ async function abrirApp(b, ancho, alto, puerto, sw, opc, init) {
   const err = [];
   p.on('pageerror', e => err.push(e.message));
   await p.addInitScript(() => { try { localStorage.setItem('tenerife.tour.seen', '99'); localStorage.setItem('tgo_consent', JSON.stringify({ v: 'denied', t: Date.now() })); } catch (e) {} });
+  await p.addInitScript(CUADROS);
   if (init) await p.addInitScript(init);          // lo que la pagina tiene que encontrar ya puesto (la voz falsa de la parte 15)
   if (!sw) await p.route(/^https?:\/\/(?!127\.0\.0\.1)/, r => r.abort());
   await p.goto('http://127.0.0.1:' + (puerto || PUERTO) + '/index.html', { waitUntil: 'load', timeout: 60000 });
@@ -2919,9 +2938,11 @@ async function tercerBloque(b) {
     /* un mes mas, y el tiempo corriendo */
     const antes = S.sis.t; [...t.querySelectorAll('.cielo-sis-chips .cielo-chip')].find(x => /\+ 1/.test(x.textContent)).click(); await espera(150);
     out.unMes = [antes, S.sis.t].map(ms => new Intl.DateTimeFormat('en-CA', { timeZone: 'Atlantic/Canary' }).format(new Date(ms))); out.fechaTxt = t.querySelector('.cielo-sis-fecha').textContent;
-    const bplay = [...t.querySelectorAll('.cielo-sis-chips .cielo-chip')].find(x => x.textContent === '▶' || x.textContent === '⏸');
-    const t1 = S.sis.t; bplay.click(); await espera(600); const t2 = S.sis.t; bplay.click(); await espera(200); const t3 = S.sis.t; await espera(300);
-    out.corrio = (t2 - t1) / 864e5; out.paro = S.sis.t === t3 && !S.sis.corre;
+    const bplay = () => [...t.querySelectorAll('.cielo-sis-chips .cielo-chip')].find(x => x.textContent === '▶' || x.textContent === '⏸');
+    const t1 = S.sis.t; await window.__cuadros(bplay, 6); out.corrio = (S.sis.t - t1) / 864e5;
+    /* y con los cuadros del navegador, que llegan cuando pueden: anda, y con «⏸» se para */
+    const t2 = S.sis.t; bplay().click(); for (let i = 0; i < 300 && S.sis.t === t2; i++) await espera(50); out.anda = S.sis.t > t2;
+    bplay().click(); const t3 = S.sis.t; for (let i = 0; i < 3; i++) await new Promise(r => requestAnimationFrame(r)); await espera(300); out.paro = S.sis.t === t3 && !S.sis.corre;
     const dExt = JSON.stringify(S.sis.dianas.map(q => [Math.round(q.x), Math.round(q.y)]));
     out.vistasDistintas = dInt !== dExt;
     [...t.querySelectorAll('.cielo-sis-chips .cielo-chip')].find(x => /Hoy/.test(x.textContent)).click(); await espera(150);
@@ -2935,8 +2956,8 @@ async function tercerBloque(b) {
      'el lienzo esta pintado (' + lienzo.claros + ' pixeles claros, 8 planetas tocables); Jupiter tocado: a ' + lienzo.distSol.toFixed(2) + ' UA del Sol, ' + lienzo.distTierra.toFixed(2) + ' de la Tierra (' + lienzo.minLuz + ' min de luz), a ' + lienzo.elong.toFixed(0) + '° del Sol, lo mismo que sale aparte', (lienzo.hoja || '').slice(0, 160));
   /* el mismo dia del mes siguiente, o su ultimo dia (nota 147: hasta entonces, 30 dias) */
   const mesMas = f => { const [y, m, d] = f.split('-').map(Number); return new Date(Date.UTC(y, m, Math.min(d, new Date(Date.UTC(y, m + 1, 0)).getUTCDate()))).toISOString().slice(0, 10); };
-  ok(lienzo.unMes && lienzo.unMes[1] === mesMas(lienzo.unMes[0]) && /20[2-9]\d/.test(lienzo.fechaTxt) && lienzo.corrio > 5 && lienzo.corrio < 60 && lienzo.paro && lienzo.vistasDistintas && lienzo.hoy,
-     '«+ 1 mes» va del ' + lienzo.unMes.join(' al ') + ', ▶ hace correr el tiempo (' + lienzo.corrio.toFixed(0) + ' dias en 0,6 s) y para, «Hasta Neptuno» cambia la escala, «Hoy» vuelve', JSON.stringify({ unMes: lienzo.unMes, corrio: lienzo.corrio, paro: lienzo.paro, vistas: lienzo.vistasDistintas, hoy: lienzo.hoy }));
+  ok(lienzo.unMes && lienzo.unMes[1] === mesMas(lienzo.unMes[0]) && /20[2-9]\d/.test(lienzo.fechaTxt) && Math.abs(lienzo.corrio - 15) < 1e-6 && lienzo.anda && lienzo.paro && lienzo.vistasDistintas && lienzo.hoy,
+     '«+ 1 mes» va del ' + lienzo.unMes.join(' al ') + ', ▶ hace correr el tiempo (' + lienzo.corrio.toFixed(0) + ' dias en 0,5 s: un mes por segundo) y para, «Hasta Neptuno» cambia la escala, «Hoy» vuelve', JSON.stringify({ unMes: lienzo.unMes, corrio: lienzo.corrio, anda: lienzo.anda, paro: lienzo.paro, vistas: lienzo.vistasDistintas, hoy: lienzo.hoy }));
   /* los nombres del sistema solar no se pisan (21-10-2026: en la vista exterior
      «Júpiter» caia encima de «Tierra» y «Saturno» de «Neptuno», y asi salia en las
      capturas de la App Store): once idiomas, dos anchos, 24 meses, las dos vistas;
@@ -3006,8 +3027,9 @@ async function tercerBloque(b) {
     const espera = ms => new Promise(r => setTimeout(r, ms));
     await espera(300); await TG_CIELO.ver('noche'); await espera(300);
     const chip = document.querySelector('#cielo-cuerpo .cielo-sinred');
-    await TG_CIELO.ver('donde'); await espera(800);
-    const off = document.querySelector('#cielo-cuerpo .cielo-offline');
+    /* la app dice «Comprobando lo guardado…» hasta que lo sabe: se espera a que lo sepa (28 de diciembre: con la maquina muy cargada, 0,8 s no bastaban) */
+    await TG_CIELO.ver('donde'); let off = null;
+    for (let i = 0; i < 150; i++) { await espera(100); off = document.querySelector('#cielo-cuerpo .cielo-offline'); if (off && !/Comprobando/.test(off.innerText)) break; }
     return { onLine: navigator.onLine, chip: chip ? chip.innerText : null, offline: off ? off.innerText : null, offlineNo: !!(off && off.classList.contains('cielo-offline-no')), listo: await TG_CIELO.cacheListo() };
   });
   await ctx.setOffline(false);
@@ -3930,7 +3952,13 @@ async function nota147(b) {
   /* 2. la carta con «▶» */
   await p.clock.setFixedTime(new Date('2026-12-20T21:00:00Z'));
   const carta = async () => { await p.evaluate(async () => { const S = TG_CIELO.estado, M = S.mapa; if (S.pestana === 'mapa') await TG_CIELO.ver('noche'); Object.assign(M, { cenital: false, az: 180, alt: 40, fov: 105, lineas: true, nombres: true, profundo: true, sel: null, rastro: null, desfase: 0 }); await TG_CIELO.ver('mapa', '2026-12-25'); }); await p.waitForTimeout(150); };
-  const estadoC = () => p.evaluate(() => { const M = TG_CIELO.estado.mapa; return { d: M.desfase, corre: M.corre, boton: M.botonPlay.isConnected ? M.botonPlay.textContent + M.botonPlay.getAttribute('aria-pressed') : '', t: performance.now() }; });
+  /* El paso se mide con los cuadros que pinta el navegador, como lo cuenta la app: cada uno vale lo que ha tardado, y 0,1 s como mucho (asi, en un movil
+     lento, el cielo va mas despacio, pero no a saltos). Tienen que salir 20 minutos por segundo justos, vaya la maquina como vaya. Hasta el 28 de diciembre
+     de 2026 se media con el reloj: se daba por bueno de 4 a 26, y con la maquina muy frenada salia rojo sin que la app fallara. */
+  await p.evaluate(() => { const raf = window.requestAnimationFrame, c = window.__cuadro = { n: 0, s: 0, ant: null };
+    window.requestAnimationFrame = f => raf(t => { if (t !== c.ant) { if (c.ant !== null) c.s += Math.min(0.1, (t - c.ant) / 1000); c.ant = t; c.n++; } f(t); }); });
+  const estadoC = () => p.evaluate(() => { const M = TG_CIELO.estado.mapa, c = window.__cuadro; return { d: M.desfase, corre: M.corre, boton: M.botonPlay.isConnected ? M.botonPlay.textContent + M.botonPlay.getAttribute('aria-pressed') : '', n: c.n, s: c.s }; });
+  const cuadros = async n => { const de = await p.evaluate(() => window.__cuadro.n); await p.waitForFunction(x => window.__cuadro.n >= x, de + n, { timeout: 8000 }).catch(() => {}); };   // si no corre, no los hay: lo dice la comprobacion
   const play = () => p.locator('.cielo-mapa-ctl button', { hasText: /^(▶|❚❚)$/ }).first().click();
   const fila3 = i => () => p.locator('.cielo-mapa-ctl').nth(2).locator('button').nth(i).click(), rumbo_ = az => () => p.locator('.cielo-mapa-ctl button[data-az="' + az + '"]').click(), hud = t => () => p.locator('.cielo-hud-btn', { hasText: t }).first().click();
   const pestana = i => () => p.locator('#cielo-pestanas button').nth(i).click();
@@ -3939,20 +3967,20 @@ async function nota147(b) {
   const malC = [], pasos_ = [];
   for (const [n, f, antes] of SIGUE) {
     await carta(); if (antes) await antes();
-    await play(); await p.waitForTimeout(250);
-    const a = await estadoC(); await f(); await p.waitForTimeout(250);
-    const x = await estadoC(); await p.waitForTimeout(500); const y = await estadoC(), paso = (y.d - x.d) / (y.t - x.t) * 1000;
+    await play(); await cuadros(3);
+    const a = await estadoC(); await f(); await cuadros(3);
+    const x = await estadoC(); await cuadros(5); const y = await estadoC(), paso = (y.d - x.d) / (y.s - x.s);
     pasos_.push(paso);
-    if (!(a.corre && y.corre && y.boton === '❚❚true' && x.d >= a.d && paso > 4 && paso < 26)) malC.push(n + ': ' + (y.corre ? 'corre' : 'parada') + ' ' + y.boton + ', ' + paso.toFixed(1) + ' min/s');
+    if (!(a.corre && y.corre && y.boton === '❚❚true' && x.d >= a.d && Math.abs(paso - 20) < 0.1)) malC.push(n + ': ' + (y.corre ? 'corre' : 'parada') + ' ' + y.boton + ', ' + paso.toFixed(1) + ' min/s');
     if (n === 'el idioma') await p.evaluate(() => setLang('es'));
   }
-  ok(!malC.length, 'la carta con «▶»: ' + SIGUE.map(x => x[0]).join(', ') + ': sigue corriendo, con «❚❚» y al mismo paso (20 minutos de cielo por segundo; aqui, de ' + Math.min(...pasos_).toFixed(0) + ' a ' + Math.max(...pasos_).toFixed(0) + ')', malC.join(' · '));
+  ok(!malC.length, 'la carta con «▶»: ' + SIGUE.map(x => x[0]).join(', ') + ': sigue corriendo, con «❚❚» y al mismo paso (20 minutos de cielo por segundo; aqui, de ' + Math.min(...pasos_).toFixed(2) + ' a ' + Math.max(...pasos_).toFixed(2) + ')', malC.join(' · '));
   const PARA = [['❚❚', play], ['la barra de la hora', () => p.evaluate(() => { const r = TG_CIELO.estado.mapa.rango; r.value = 60; r.dispatchEvent(new Event('input')); })], ['«Ahora»', () => p.locator('.cielo-mapa-ctl').nth(0).locator('button').last().click()],
                 ['otra noche (›)', () => p.locator('.cielo-fecha button').nth(1).click()], ['salir de la pestana y volver', async () => { await pestana(0)(); await pestana(3)(); }], ['cerrar el panel y abrirlo', () => p.evaluate(async () => { TG_CIELO.cerrar(); await TG_CIELO.ver('mapa'); })]];
   const malP = [];
   for (const [n, f] of PARA) {
     await carta(); await play(); await p.waitForTimeout(200); const a = await estadoC(); await f(); await p.waitForTimeout(250);
-    const x = await estadoC(); await p.waitForTimeout(300); const y = await estadoC();
+    const x = await estadoC(); await p.evaluate(() => new Promise(r => { let n = 0; const f = () => (++n > 5 ? r() : requestAnimationFrame(f)); f(); })); const y = await estadoC();   // cinco cuadros mas, y quieta
     if (!(a.corre && !y.corre && y.boton === '▶false' && Math.abs(y.d - x.d) < 0.01)) malP.push(n + ': ' + (y.corre ? 'corre' : 'parada') + ' ' + y.boton + ' ' + (y.d - x.d).toFixed(1));
   }
   ok(!malP.length, 'y la paran ' + PARA.map(x => x[0]).join(', '), malP.join(' · '));
@@ -4139,13 +4167,15 @@ async function nota147Foco(b) {
   ok(tras.en === 'Hoy' && tras.seVe && tras2.en === 'Elegir otra fecha' && tras2.fecha === '2027-07-04', 'del 📅, Tab va a «Hoy» (antes, cuatro paradas en un campo de 1 px); y al elegir una fecha, el foco sigue en el 📅', di(tras) + ' ' + di(tras2));
   /* 8. lo que cambia en cada cuadro se puede pulsar, con un clic de 90 ms */
   const aprieta = async (s, txt) => { const c = await p.evaluate(([s, txt]) => { const e = [...document.querySelectorAll(s)].find(x => !txt || x.textContent.includes(txt)); e.scrollIntoView({ block: 'center' }); const r = e.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; }, [s, txt]); await p.mouse.move(...c); await p.mouse.down(); await p.waitForTimeout(90); await p.mouse.up(); await p.waitForTimeout(120); };
-  const corre = async () => { await p.evaluate(async () => { TG_CIELO.cerrarVista(); const S = TG_CIELO.estado; S.sis.sel = 'Mars'; S.sis.corre = false; await TG_CIELO.ver('noche', '2026-12-25'); await window.__f.espera(40); [...document.querySelectorAll('.cielo-sis-chips button')].find(x => x.textContent === '▶').click(); }); await p.waitForTimeout(150); };
-  await corre(); const t0 = await p.evaluate(() => [TG_CIELO.estado.sis.t, document.querySelector('.cielo-sis-hoja').innerText]); await p.waitForTimeout(250); const t1 = await p.evaluate(() => [TG_CIELO.estado.sis.t, document.querySelector('.cielo-sis-hoja').innerText]);
+  /* hasta que haya andado esos dias, con 15 s de margen: con la maquina cargada, en un cuarto de segundo no siempre cabe un cuadro (28/12/2026) */
+  const anda_ = dias => p.evaluate(async d => { const S = TG_CIELO.estado, t = S.sis.t; for (let i = 0; i < 300 && S.sis.corre && S.sis.t < t + d * 864e5; i++) await window.__f.espera(50); }, dias);
+  const corre = async () => { await p.evaluate(async () => { TG_CIELO.cerrarVista(); const S = TG_CIELO.estado; S.sis.sel = 'Mars'; S.sis.corre = false; await TG_CIELO.ver('noche', '2026-12-25'); await window.__f.espera(40); [...document.querySelectorAll('.cielo-sis-chips button')].find(x => x.textContent === '▶').click(); }); await anda_(1); };
+  await corre(); const t0 = await p.evaluate(() => [TG_CIELO.estado.sis.t, document.querySelector('.cielo-sis-hoja').innerText]); await anda_(7); const t1 = await p.evaluate(() => [TG_CIELO.estado.sis.t, document.querySelector('.cielo-sis-hoja').innerText]);
   const curio = () => p.evaluate(() => document.querySelector('.cielo-sis-hoja [aria-expanded]').getAttribute('aria-expanded')), antes_ = await curio();
   await aprieta('.cielo-sis-hoja button', 'Sabía que'); const pliega = antes_ + ' → ' + await curio(); const tc = await p.evaluate(() => TG_CIELO.estado.sis.t);
   await aprieta('.cielo-sis-hoja button', 'Ver en el mapa'); const alMapa = await p.evaluate(() => ({ pestana: TG_CIELO.estado.pestana, t: TG_CIELO.estado.mapa.t && TG_CIELO.estado.mapa.t.getTime(), sel: JSON.stringify(TG_CIELO.estado.mapa.sel) }));
-  await corre(); const r0 = await p.evaluate(() => { window.dispatchEvent(new Event('online')); return TG_CIELO.estado.sis.t; }); await p.waitForTimeout(250); const r1 = await p.evaluate(() => [TG_CIELO.estado.sis.corre, TG_CIELO.estado.sis.t, [...document.querySelectorAll('.cielo-sis-chips button')].pop().textContent]);
-  ok(r1[0] && r1[1] > r0 + 864e5 && r1[1] < r0 + 40 * 864e5 && r1[2] === '⏸', 'y si el panel se repinta solo mientras corre, sigue corriendo', JSON.stringify([r0, r1]));
+  await corre(); const r0 = await p.evaluate(() => { window.dispatchEvent(new Event('online')); return [TG_CIELO.estado.sis.t, performance.now()]; }); await anda_(2); const r1 = await p.evaluate(() => [TG_CIELO.estado.sis.corre, TG_CIELO.estado.sis.t, [...document.querySelectorAll('.cielo-sis-chips button')].pop().textContent, performance.now()]);
+  ok(r1[0] && r1[1] > r0[0] + 864e5 && r1[1] < r0[0] + (40 + 30 * (r1[3] - r0[1]) / 1000) * 864e5 && r1[2] === '⏸', 'y si el panel se repinta solo mientras corre, sigue corriendo', JSON.stringify([r0, r1]));
   ok(t1[0] > t0[0] && t1[1] !== t0[1] && /^(true → false|false → true)$/.test(pliega) && alMapa.pestana === 'mapa' && alMapa.sel === '{"planeta":"Mars"}' && alMapa.t >= tc, 'el sistema solar con «▶»: las cifras de la hoja corren, «¿Sabía que…?» se abre o se cierra y «Ver en el mapa» lleva a la carta, en la fecha por la que iba', JSON.stringify({ pliega, alMapa }));
   /* El movil da la vuelta entera, parando cada 5 grados, y en cada parada lo que se lee es lo que falta de verdad hasta Venus, calculado aqui
      aparte; al tenerla delante, «¡Ahí está!». (A la hora fijada arriba, Venus esta a 17 grados de alto: de lo que esta bajo el horizonte no se dicen
@@ -4154,7 +4184,9 @@ async function nota147Foco(b) {
      deja pulsar (nota 147). En marcha no se comparan con los de verdad: con el reloj fijado, el giro puede caer entre el pintado y la lectura.
      Hasta el 27-12-2026 se leia dos veces, con 0,2 s entre las dos, y bastaba con que no saliera lo mismo. Pero al girar los grados suben hasta el
      lado contrario y vuelven a bajar: con la maquina cargada, las dos lecturas cayeron una a cada lado, «a 141°» y «a 141°», y salio en rojo sin
-     haber nada mal. Un numero equivocado, si cambiaba, pasaba por bueno; y una ✕ que no se dejara pulsar, a veces tambien. */
+     haber nada mal. Un numero equivocado, si cambiaba, pasaba por bueno; y una ✕ que no se dejara pulsar, a veces tambien. En marcha se acaba al
+     salir 20 numeros distintos; el minuto de margen es para una maquina muy cargada (28/12/2026: con el procesador 20 veces mas lento, en los 10
+     segundos de antes salieron 9). */
   const gira = await p.evaluate(async () => { const A = Astronomy, o = new A.Observer(28.3009, -16.5106, 2390), R = Math.PI / 180, cuadros = async n => { while (n--) await new Promise(r => requestAnimationFrame(r)); };
     const lee = () => document.querySelector('.cv-objetivo').textContent, num = x => +(/a (\d+)°: siga la flecha/.exec(x) || [0, NaN])[1], out = { mal: [], numeros: new Set(), ahi: 0, andando: new Set() };
     const V = TG_CIELO.vista({ sinGuia: true, objetivo: { planeta: 'Venus' } }); for (let i = 0; i < 80 && !V.sinSensor; i++) await window.__f.espera(50);
@@ -4163,7 +4195,7 @@ async function nota147Foco(b) {
       if (!(d < 3 ? ahi : Math.abs(num(x) - d) <= 1 || (d < 5 && ahi))) out.mal.push([Math.round(V.V.az), +d.toFixed(1), x]); return [x, ahi]; };
     for (let az = 0; az < 360; az += 5) { V.V.az = az; await cuadros(2); const [x, ahi] = mira(); if (ahi) out.ahi++; else out.numeros.add(num(x)); }
     const az0 = venus().azimuth + 30; let g = 0; window.__m = setInterval(() => { g = (g + 2) % 120; V.V.az = (az0 + g) % 360; }, 16);
-    for (const fin = performance.now() + 1e4; out.andando.size < 20 && performance.now() < fin;) { await cuadros(1); out.andando.add(lee()); }
+    for (const fin = performance.now() + 6e4; out.andando.size < 20 && performance.now() < fin;) { await cuadros(1); out.andando.add(lee()); }
     return { mal: out.mal.length, cuales: out.mal.slice(0, 4), numeros: out.numeros.size, ahi: out.ahi, andando: out.andando.size }; });
   await aprieta('.cv-objetivo .cv-btn'); const quitado = await p.evaluate(() => { clearInterval(window.__m); return document.querySelector('.cv-objetivo').hidden; });
   ok(!gira.mal && gira.numeros >= 30 && gira.ahi >= 1 && gira.andando >= 20 && quitado, '«Apunte al cielo» con el movil en movimiento: en toda la vuelta, los grados que faltan son los de verdad; no dejan de cambiar, y la ✕ del objetivo se deja pulsar', JSON.stringify([gira, quitado]));
@@ -4279,14 +4311,14 @@ async function nota147Foco(b) {
   const meses = await p.evaluate(async () => {
     setLang('es'); const S = TG_CIELO.estado, hora = () => new Intl.DateTimeFormat('es-ES', { timeZone: 'Atlantic/Canary', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).format(new Date(S.sis.t)), out = {};
     const b = re => [...document.querySelectorAll('.cielo-sis-chips button')].find(x => re.test(x.textContent)), dice = () => document.querySelector('.cielo-sis-fecha').textContent;
-    const anda = async (f, pasos) => { S.sis.t = null; S.sis.mes = null; await TG_CIELO.ver('noche', f); const L = [dice()], H = [hora()]; for (const x of pasos) { b(x === '+' ? /^\+ 1/ : x === '-' ? /^− 1/ : x === 'h' ? /^Hoy$/ : /^▶$/).click(); if (x === 'p') { await window.__f.espera(400); b(/^⏸$/).click(); } L.push(dice()); H.push(hora()); } return { L: L.join(' → '), H: [...new Set(H)].join(), t: S.sis.t }; };
+    const anda = async (f, pasos) => { S.sis.t = null; S.sis.mes = null; await TG_CIELO.ver('noche', f); const L = [dice()], H = [hora()]; for (const x of pasos) { if (x === 'p') await window.__cuadros(() => b(/^(▶|⏸)$/), 5); else b(x === '+' ? /^\+ 1/ : x === '-' ? /^− 1/ : /^Hoy$/).click(); L.push(dice()); H.push(hora()); } return { L: L.join(' → '), H: [...new Set(H)].join(), t: S.sis.t }; };
     out.ene = await anda('2027-01-31', '++++----'); out.mar = await anda('2027-03-31', '---+++'); out.bis = await anda('2028-01-31', '+'); out.dic = await anda('2027-12-31', '+++'); out.ver = await anda('2027-06-21', '+-');
-    out.ago = await anda('2027-08-31', '+-'); out.suelto = await anda('2027-01-31', '+h++'); out.corre = await anda('2027-01-31', '+p'); return out;
+    out.ago = await anda('2027-08-31', '+-'); out.suelto = await anda('2027-01-31', '+h++'); out.corre = await anda('2027-01-31', '+p+'); return out;
   });
   ok(meses.ene.L === '31 ene 2027 → 28 feb 2027 → 31 mar 2027 → 30 abr 2027 → 31 may 2027 → 30 abr 2027 → 31 mar 2027 → 28 feb 2027 → 31 ene 2027' && meses.mar.L === '31 mar 2027 → 28 feb 2027 → 31 ene 2027 → 31 dic 2026 → 31 ene 2027 → 28 feb 2027 → 31 mar 2027' &&
      meses.bis.L === '31 ene 2028 → 29 feb 2028' && meses.dic.L === '31 dic 2027 → 31 ene 2028 → 29 feb 2028 → 31 mar 2028' && meses.ver.L === '21 jun 2027 → 21 jul 2027 → 21 jun 2027' && meses.ago.L === '31 ago 2027 → 30 sept 2027 → 31 ago 2027',
      '«+ 1 mes» y «− 1 mes», meses del calendario: ' + meses.ene.L + '; desde el 31 de marzo hacia atras, 28 de febrero; en 2028, el 29; y siempre se vuelve al de partida', JSON.stringify(Object.fromEntries(Object.entries(meses).map(([k, v]) => [k, v.L]))).slice(0, 420));
-  ok([meses.ene, meses.mar, meses.dic, meses.ver].every(x => x.H.split(',').length === 1) && /→ 28 feb 2027 → 20 dic 2026 → 20 ene 2027 → 20 feb 2027$/.test(meses.suelto.L) && /→ 28 feb 2027 → \d+ mar 2027$/.test(meses.corre.L),
+  ok([meses.ene, meses.mar, meses.dic, meses.ver, meses.corre].every(x => x.H.split(',').length === 1) && /→ 28 feb 2027 → 20 dic 2026 → 20 ene 2027 → 20 feb 2027$/.test(meses.suelto.L) && /→ 28 feb 2027 → 12 mar 2027 → 12 abr 2027$/.test(meses.corre.L),
      'a la misma hora de Canarias, tambien al cruzar el cambio de hora (' + meses.ene.H + ', ' + meses.mar.H + '); y al tocar «Hoy» o «▶» el dia de partida es el nuevo', JSON.stringify([meses.ene.H, meses.mar.H, meses.suelto.L, meses.corre.L]));
   await p.clock.setSystemTime(new Date());
   /* y «📍 Ver en el mapa», en «Dónde ir», que cierra el panel */
