@@ -16974,6 +16974,36 @@ compilan sin nada que un iPhone de antes de iOS 16.4 no entienda (uno que no com
 pusieron a propósito. De las 40.497 preguntas y palabras que ya tenía el asistente cambian de respuesta 29, todas la palabra
 «desfibrilador» o «DEA» sola (y el texto de cuatro patrones, que nadie escribe).
 
+## «La isla a través del tiempo»: el juego, y su botón en «Cuenta» (28 de diciembre)
+
+**Lo que es.** El juego en tres dimensiones de Jérôme: la Tenerife de hoy y la de los siglos II a IV, a pie, volando o como un animal. Está en
+`isla/`, una página aparte que abre el primer botón de «Cuenta», para que Jérôme lo pruebe; el sitio definitivo se verá después. Va en pruebas y
+solo en castellano, de tú: el botón lo dice en los once idiomas. Lleva `noindex`, para que los buscadores no lo enseñen.
+
+**Lo que se corrigió de lo que llegó.** El parche del botón traía cuatro cosas que no estaban bien:
+
+- La tarjeta tenía el mismo identificador que «Su isla», `tgp-isla`. Ahora es `tgp-juego`, y `probar_perfil.js` mira que no se repita ninguno.
+- Sin conexión, el botón sacaba de la app a la página de error del sistema, que en la app instalada del iPhone no tiene flecha atrás. Ahora no
+  sale de la app y lo dice. Y si se abre `isla/` sin red de otra manera, `sw.js` lleva a la app.
+- En la app de las tiendas, `isla/` no viaja dentro (`tools/app_preparar.js`) y el enlace no llevaba a ningún sitio. Ahí la tarjeta no sale.
+- La página no tenía CSP. Comparte origen con la app, así que lo que corra en ella puede leer lo que la app guarda. Ahora la tiene: solo lo suyo.
+
+**Regla: `isla/isla.js` no se edita a mano.** Su fuente está en los zip de la otra sesión. La página se monta allí (`para_la_app.py`): si un día
+llega sin su CSP, con otra más abierta o con algo de fuera, `auditar_seguridad.py` sale en rojo.
+
+**Lo que se miró antes de ponerlo.** `isla.js`, vuelto a compilar desde su fuente, sale igual, byte a byte. No pide nada a otros servidores ni envía
+nada. Guarda la partida en el móvil (`isla-…`), sin chocar con lo de la app. Las fuentes y las licencias de sus datos están dentro, en
+«Archivo». Son 417 ficheros y 103 MB; se bajan unos 20 MB al abrir y unos 30 al pasar a «Hoy», y el resto, según se anda. El service worker no guarda
+nada de eso.
+
+**Comprobado.** `probar_perfil.js`, seis controles más (sección 1f); `auditar_sw.js`, cinco (9j); y el de la CSP en `auditar_seguridad.py`. Con
+averías a propósito, cada uno sale en rojo. Con un service worker de verdad y el servidor apagado, `isla/` vuelve a la app; con el parche de
+antes, daba la página de error. Y el juego, abierto con su CSP y tocado su menú entero, sin nada cortado y sin un error.
+
+**Lo que no se ha probado.** Un iPhone de verdad: esto ha pasado por Chromium, con el dibujo hecho por programa. Las pruebas del juego son las de
+su sesión, y dice cuáles no ha repetido desde los últimos cambios: el viaje largo, la finca, los concursos, el reparto y el taxi, y la velocidad de
+carga de la ciudad. En los tres modos, apagados, el botón no está: «Cuenta» tiene ahí sus propias páginas.
+
 ## Jérôme, el entrenador: el bloque 24 y seis arreglos de animación (notas 156 y 160, 25 y 26 de diciembre)
 
 **La nota 156: 27 vídeos más.** Los ejercicios «con botellas o garrafas» de piernas, glúteos y abdomen. De 799 a 826
@@ -25957,14 +25987,14 @@ Y cada bloque por separado, si hace falta:
 | `tools/cargar.js` | cargador comun: devuelve la red **ya hidratada** |
 | `tools/verificar_red.js` | los controles de la red |
 | `tools/auditar_datos.js` | catálogo, líneas (y sus notas, en todos los idiomas), trazado y lugares |
-| `tools/auditar_seguridad.py` | inyección, CSP, codificación (un guion blando, un espacio de ancho cero o una marca BOM dentro de un texto, en rojo), textos fijos y tipografía china |
+| `tools/auditar_seguridad.py` | inyección, CSP, codificación (un guion blando, un espacio de ancho cero o una marca BOM dentro de un texto, en rojo), textos fijos y tipografía china; y la CSP del juego de `isla/`, solo lo suyo |
 | `tools/auditar_xss.js` | regresión con datos hostiles, en navegador |
 | `tools/auditar_web.js` | idiomas, arranque y rendimiento, en navegador; que el mapa no se rehaga de más |
 | `tools/extract_js.py` | extrae los `<script>` para `node --check` |
 | `tools/fuente.js` · `tools/fuente.py` | el fuente entero para barrerlo: `index.html` y los ficheros propios que carga (`datos/titsa.js`) |
 | `tools/gtfs_red.py` | regenera la red desde un GTFS completo |
 | `tools/orientacion.py` | deduce orientación de playa desde la costa · **suspendido por su propio control** |
-| `tools/auditar_sw.js` | el service worker en un ámbito falso: mapa sin conexión, tope y actualizaciones; y las notificaciones: cada una con su tag, y al tocarla, su guía, también con la app abierta |
+| `tools/auditar_sw.js` | el service worker en un ámbito falso: mapa sin conexión, tope y actualizaciones; y las notificaciones: cada una con su tag, y al tocarla, su guía, también con la app abierta; y nada del juego de `isla/` en las cachés, y sin red, de vuelta a la app |
 | `tools/auditar_mapa.js` | el mapa sin conexión, bloque a bloque; el pellizco con un gesto de verdad en un móvil emulado (bloque 6): todo pintado al soltar, sin saltos, y el fondo de la isla con sus 16 teselas; y al soltarlo (bloque 7): el punto que estaba entre los dedos, quieto, ninguna tesela pedida a mitad del gesto y la primera enseguida, con la Leaflet de `vendor/` que se sustituye |
 | `tools/mapa_base.py` | genera `mapa/tenerife-base.pmtiles` desde los datos del propio repositorio: desde el 31 de octubre de 2026, un recorte del mapa detallado (`--comprobar` lo coteja) |
 | `tools/mapa_prueba_osm.py` | banco de pruebas con el esquema de Protomaps, para poder probar el bloque 4 |
@@ -26019,7 +26049,7 @@ Y cada bloque por separado, si hace falta:
 | `tools/app_store_metadata.js` | la ficha y las capturas en el formato de `fastlane deliver` (`app/fastlane/metadata/`, `…/screenshots/`); con `--comprobar`, las diez localizaciones, los límites y los tamaños |
 | `tools/cielo_uai.js` | los nombres de la UAI de la carta del cielo en chino, chino tradicional y búlgaro (`CIELO_UAI`, en `modulos/cielo.js`), de las traducciones de Stellarium que baja `cielo_fuentes.sh`; los coteja con la cultura celeste china y entre sí; con `--comprobar`, para si lo escrito no es lo que sale de las fuentes (lo pasa `auditar_cielo.js`) |
 | `tools/auditar_perfil.js` | el perfil sin navegador: el catálogo de los 235 avatares en 47 sets y sus 49 de oro (SVG sin nada que se ejecute, solo con etiquetas de dibujo y 2.200 bytes como mucho, «class» solo en las piezas que se mueven y nunca con `transform`, ids con la forma que pide `perfil.sql`, los 36 países de Europa ni uno más ni uno menos, la bandera de cada set, cada avatar con una de las nueve animaciones; los de oro, uno por set y tres en Tenerife, detrás de los cinco, con la regla de su fiesta y una ventana cada año de 2026 a 2045), las 468 filas de `PERFIL_UI` en los diez idiomas, lo que la pantalla nunca hace, sus enganches con la app, que cada animación tenga su regla y nada se mueva con «reducir movimiento», que «Sorpréndeme» nunca dé uno de oro y que la lista de los de oro conseguidos no suba a la nube, que la tendencia del peso dé lo mismo que la cuenta de siempre y lea cada fecha una vez (con tres años de pesos abría en segundos), y `perfil.sql` contra el módulo (RLS, policies, permisos, cascadas, columnas, rangos, fechas de 1900 a 2100 y el tope de 2.000 pesos y 2.000 caminatas, la misma cifra que la app); y que el martes de Carnaval del botón de fiestas sea el último día del avatar de oro del Carnaval, cada año de 2026 a 2045 |
-| `tools/probar_perfil.js` | el perfil usado de verdad, en Chromium y con la app entera: las regresiones, la nube con permiso contra `tools/perfil_nube_de_prueba.js` (una nube de mentira que se porta como `perfil.sql`, con sus fechas y su tope de 2.000, y, como Supabase, da como mucho 1.000 filas por consulta), la nube con más filas de las que caben en una consulta, el tope lleno, las visitas comprobadas en el mapa, el selector de los 47 sets (el país del navegador primero, «Todos los países» y su buscador), los de oro con la fecha cambiada en el reloj del navegador (fuera de su día, en su fiesta, después, «De oro», «Sorpréndeme» y la descarga) y el movimiento al tocar, nada con «reducir movimiento», los 284 avatares y sus nombres sin cortar, y los diez idiomas a 360, 390 y 430 px, también los de oro en cinco estados (150 pantallas) |
+| `tools/probar_perfil.js` | el perfil usado de verdad, en Chromium y con la app entera: las regresiones, la nube con permiso contra `tools/perfil_nube_de_prueba.js` (una nube de mentira que se porta como `perfil.sql`, con sus fechas y su tope de 2.000, y, como Supabase, da como mucho 1.000 filas por consulta), la nube con más filas de las que caben en una consulta, el tope lleno, las visitas comprobadas en el mapa, el selector de los 47 sets (el país del navegador primero, «Todos los países» y su buscador), los de oro con la fecha cambiada en el reloj del navegador (fuera de su día, en su fiesta, después, «De oro», «Sorpréndeme» y la descarga) y el movimiento al tocar, nada con «reducir movimiento», los 284 avatares y sus nombres sin cortar, y los diez idiomas a 360, 390 y 430 px, también los de oro en cinco estados (150 pantallas); y el botón del juego: con red, sin red y en la app de las tiendas |
 | `tools/probar_fechas_oro.js` | las fechas de los de oro, sin navegador: el motor de `modulos/avatares.js` con una regla de ejemplo de cada tipo (la Pascua y la ortodoxa, un día fijo que se adelanta si cae en domingo, un día de la semana entre dos fechas, el enésimo día de la semana de un mes y el último, una tabla de fechas, una fiesta de dos días que cruza el año, el Carnaval de sábado a martes y una excepción, como la de Santa Cruz en 2027): 51 casos, con sus Pascuas y sus días de la semana comprobados aparte |
 | `tools/auditar_emergencias.js` | el panel de emergencias (SOS) en Node: cada fila en los diez idiomas y pedida por el código, las ocho del armazón en `UI_TX`, las fuentes de cada guía, los grupos y los «Vea también», las banderas y los teléfonos, los enlaces (https y de los dominios oficiales), el armazón con el 112 y el rótulo «SOS», el service worker (en `CORE`, con su rama y fuera de «red primero»), el atajo del manifiesto, que cada fichero de `window.SOS_DATOS` tenga su robot encendido, y ninguno encendido sin él, y que lo que escriben los robots vaya en «red primero» |
 | `tools/probar_emergencias.js` | el panel de emergencias en un navegador: la barra de abajo con el SOS a 320 y 360 px y el panel a 360, 390 y 430 en los diez idiomas, las veinticinco guías con sus fuentes y «atrás», los teléfonos de la tarjeta del 112, las coordenadas, el cambio de idioma, los hospitales, los avisos de AEMET y la franja del resumen, lo que enseña con los datos de los robots (frescos, viejos y rotos), el módulo que no llega, `#sos` y sin conexión |

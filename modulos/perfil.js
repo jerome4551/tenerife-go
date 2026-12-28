@@ -1845,6 +1845,15 @@
       aviso.hidden = true;
       if (typeof window.abrirPase === 'function') window.abrirPase(); else aviso.hidden = false;
     });
+    /* «La isla a través del tiempo» (28 de diciembre de 2026): el juego es otra página, isla/, que pesa demasiado para
+       guardarla. Sin conexión no se sale de la app, y se dice. En la app de las tiendas la tarjeta no sale: isla/ no viaja
+       dentro (tools/app_preparar.js) y el enlace no llevaría a ningún sitio. */
+    $('tgp-juego').hidden = !!window.TGO_NATIVO;
+    $('tgp-juego-abrir').addEventListener('click', function (e) {
+      var sinRed = navigator.onLine === false;
+      $('tgp-juego-error').hidden = !sinRed;
+      if (sinRed) e.preventDefault();
+    });
     $('tgp-tabs').addEventListener('click', function (e) { var b = e.target.closest('.tgp-tab'); if (b) irAPestana(b.dataset.pestana, false); });
     $('tgp-tabs').addEventListener('keydown', function (e) {
       var i = PESTANAS.indexOf(st.pestana), n = PESTANAS.length, j = null;
@@ -2682,9 +2691,10 @@ a.tgp-btn { text-decoration: none; }
   </div>
 
   <div class="tgp-pestana" role="tabpanel" id="tgp-p-cuenta" aria-labelledby="tgp-tab-cuenta" hidden>
-  <section class="tgp-card" id="tgp-isla">
+  <section class="tgp-card" id="tgp-juego">
     <p class="tgp-note">Juego en tres dimensiones, en pruebas. De momento, solo en castellano.</p>
-    <a class="tgp-btn gold wide" id="tgp-isla-abrir" href="./isla/"><span>La isla a través del tiempo</span></a>
+    <a class="tgp-btn gold wide" id="tgp-juego-abrir" href="./isla/"><span>La isla a través del tiempo</span></a>
+    <p class="tgp-cuerpo-error" id="tgp-juego-error" role="alert" hidden>No se pudo abrir. Compruebe la conexión e inténtelo de nuevo.</p>
   </section>
   <section class="tgp-card tgp-account" id="tgp-cuenta">
     <div class="tgp-card-head"><h2>Cuenta</h2></div>
@@ -2778,8 +2788,9 @@ a.tgp-btn { text-decoration: none; }
     ['#tgp-km-anotar-error', 'tx', 'perfilCuerpoError'],
     ['#tgp-isla h2', 'tx', 'perfilIsla'],
     ['#tgp-isla .tgp-sellos-titulo', 'tx', 'perfilSellos'],
-    ['#tgp-isla .tgp-note', 'tx', 'perfilJuegoIslaNota'],
-    ['#tgp-isla-abrir span', 'tx', 'perfilJuegoIsla'],
+    ['#tgp-juego .tgp-note', 'tx', 'perfilJuegoIslaNota'],
+    ['#tgp-juego-abrir span', 'tx', 'perfilJuegoIsla'],
+    ['#tgp-juego-error', 'tx', 'perfilCuerpoError'],
     ['#tgp-cuenta h2', 'tx', 'perfilCuenta'],
     ['#tgp-nube-confirm p', 'tx', 'perfilNubeConsentimiento'],
     ['#tgp-nube-si span', 'tx', 'perfilNubeAcepto'],

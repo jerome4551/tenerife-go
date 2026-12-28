@@ -36,6 +36,10 @@
  *      modulo, dice que no se pudo abrir. El prestamo a «Su cuerpo» lo prueba
  *      tools/probar_cuerpo.js. Por eso, las partes que tocan esas dos tarjetas (1, 2,
  *      2b, 2c y 4) corren sin modulos/cuerpo.js (sinCuerpo), que es cuando se ven aqui;
+ *   1f. «La isla a través del tiempo» (28 de diciembre de 2026): el boton del juego, en
+ *      «Cuenta», lleva a isla/ y la pagina esta; sin conexion no se sale de la app, y se
+ *      dice; en la app de las tiendas no sale; y ningun id repetido en la pagina (la tarjeta
+ *      llego con el id de «Su isla»);
  *   2. la nube con permiso (pruebas/nube.py, 33), contra una nube de mentira que
  *      se porta como supabase/perfil.sql (RLS, 23503, cascade, check, columnas):
  *      tools/perfil_nube_de_prueba.js, la demo-nube.js del encargo, que solo en
@@ -1330,6 +1334,38 @@ async function barridoOro(b) {
     Object.fromEntries(malos.map(([k, v]) => [k, [...new Set(v)].slice(0, 6)])));
 }
 
+/* ── 1f. el juego, «La isla a través del tiempo» ─────────────────────── */
+async function juego(b) {
+  console.log('\n=== 1f. el boton del juego, en «Cuenta» ===');
+  const ctx = await contexto(b), pg = await ctx.newPage(), errs = errores(pg), pedidos = [];
+  /* del juego, aqui solo hace falta su pagina: su programa y sus datos (decenas de megas) no se bajan */
+  await ctx.route(/\/isla\/(isla\.js|datos\/|letras\/)/, r => { pedidos.push(r.request().url()); return r.abort(); });
+  await abrirApp(pg, 'es'); await abrirPerfilYa(pg); await pg.click('#tgp-tab-cuenta'); await pg.waitForTimeout(150);
+  const mira = () => pg.evaluate(() => { const $ = i => document.getElementById(i), a = $('tgp-juego-abrir'), e = $('tgp-juego-error'), r = a ? a.getBoundingClientRect() : { height: 0 }, n = {};
+    document.querySelectorAll('[id]').forEach(x => { n[x.id] = (n[x.id] || 0) + 1; });
+    return { en: $('tgp-juego') && $('tgp-juego').parentNode.id, ve: !!a && a.getClientRects().length > 0, alto: Math.round(r.height), otro: $('tgp-entrar') ? Math.round($('tgp-entrar').getBoundingClientRect().height) : 0, txt: a && a.textContent.trim(), href: a && a.href, error: e && e.getClientRects().length ? e.textContent.trim() : '', aqui: location.pathname, repetidos: Object.keys(n).filter(k => n[k] > 1) }; });
+  const j0 = await mira(), pagina = j0.href ? await ctx.request.get(j0.href) : null, cuerpo = pagina ? await pagina.text() : '';
+  ok(j0.en === 'tgp-p-cuenta' && j0.ve && j0.alto >= 42 && j0.alto === j0.otro && j0.txt === 'La isla a través del tiempo' && j0.href === new global.URL('isla/', URL).href && !j0.error && pagina && pagina.status() === 200 && /<title>La isla a través del tiempo<\/title>/.test(cuerpo),
+    'j1 en «Cuenta», el boton del juego: a la vista, del alto de los demas, y su direccion es la de isla/, que esta', [j0, pagina && pagina.status()]);
+  ok(!j0.repetidos.length, 'j2 con el perfil abierto, ningun id repetido en la pagina', j0.repetidos);
+  await ctx.setOffline(true); await pg.waitForTimeout(100); await pg.click('#tgp-juego-abrir'); await pg.waitForTimeout(500);
+  const j1 = await mira();
+  ok(j1.aqui === j0.aqui && j1.ve && j1.error === 'No se pudo abrir. Compruebe la conexión e inténtelo de nuevo.', 'j3 sin conexion, tocarlo no saca de la app, y se dice', [j1.aqui, j1.error]);
+  await ctx.setOffline(false); await pg.waitForTimeout(100); await Promise.all([pg.waitForURL(/\/isla\/$/, { timeout: 15000 }), pg.click('#tgp-juego-abrir')]);
+  const enJuego = await pg.title(), volver = await pg.locator('#salir').getAttribute('onclick');
+  await pg.goBack({ waitUntil: 'load' }); await pg.waitForFunction(() => typeof abrirPerfil === 'function' && typeof places !== 'undefined' && places.length > 100, null, { timeout: 30000 });
+  const vuelta = await pg.evaluate(() => location.pathname);
+  ok(enJuego === 'La isla a través del tiempo' && volver === "location.href='../'" && vuelta === j0.aqui, 'j4 con conexion, abre el juego; su boton «Volver a la app» lleva a la app, y «atras» tambien', [enJuego, volver, vuelta]);
+  ok(!errs.length, 'j5 sin errores en la consola', errs);
+  await ctx.close();
+  /* en la app de las tiendas, isla/ no viaja dentro: la tarjeta no sale */
+  const cn = await contexto(b); await cn.addInitScript(() => { window.TGO_NATIVO = true; }); const pn = await cn.newPage();
+  await abrirApp(pn, 'es'); await abrirPerfilYa(pn); await pn.click('#tgp-tab-cuenta'); await pn.waitForTimeout(150);
+  const n0 = await pn.evaluate(() => ({ nativo: window.TGO_NATIVO, tarjeta: document.getElementById('tgp-juego').getClientRects().length, cuenta: document.getElementById('tgp-cuenta').getClientRects().length }));
+  ok(n0.nativo === true && n0.tarjeta === 0 && n0.cuenta > 0, 'j6 en la app de las tiendas, la tarjeta del juego no sale (alli no hay isla/)', n0);
+  await cn.close();
+}
+
 (async () => {
   const b = await chromium.launch({ executablePath: process.env.TGO_CHROMIUM || '/opt/pw-browsers/chromium', args: ['--no-proxy-server'] });
   try {
@@ -1337,6 +1373,7 @@ async function barridoOro(b) {
     await selector(b);
     await oro(b);
     await pestanas(b);
+    await juego(b);
     await sinSuCuerpo(b);
     await nube(b);
     await volumen(b);

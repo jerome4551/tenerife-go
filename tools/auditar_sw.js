@@ -50,7 +50,7 @@ function cargarSW(fetchFalso, Peticion = Request, fuente) {
   const self_ = {
     addEventListener: (t, f) => { (manejadores[t] = manejadores[t] || []).push(f); },
     skipWaiting: () => {}, clients: { claim: async () => {}, matchAll: async () => [] },
-    registration: { showNotification: async () => {} }
+    registration: { showNotification: async () => {}, scope: 'https://tenerifego.app/' }
   };
   const src = fuente || fs.readFileSync(path.join(RAIZ, 'sw.js'), 'utf8');
   new Function('self', 'caches', 'fetch', 'Request', 'Response', 'URL', src)(
@@ -703,6 +703,26 @@ function opaca() {
     const rS = await pedir(sw, SITIO + 'datos/servicios.json').catch(() => undefined); await espera();
     ok(rS === null, 'datos/servicios.json no pasa por el service worker: solo red');
     ok(!(await sw.cachesFalso.match(new Request(SITIO + 'datos/servicios.json'))), 'y no queda guardado en ninguna cache');
+  }
+
+  /* ── 9j. «La isla a traves del tiempo» (isla/, 28 de diciembre de 2026) ──
+     El juego pesa casi 100 MB y se queda fuera de las caches de la app. Lo unico que se mira es que su pagina llegue:
+     sin red, en la app instalada del iPhone el error del sistema no tiene flecha atras, y hay que volver a la app. */
+  {
+    const src = fs.readFileSync(path.join(RAIZ, 'sw.js'), 'utf8'), SITIO = 'https://tenerifego.app/';
+    ok(!/['"]\.?\/?isla\//.test((src.match(/const CORE = \[([\s\S]*?)\];/) || [, ''])[1]), 'nada de isla/ esta en el precache (CORE)');
+    let hayRed = true;
+    const sw = cargarSW(async () => { if (!hayRed) throw new Error('sin red'); return new Response('juego', { status: 200 }); });
+    /* una navegacion: el Request de Node no deja crear una (mode «navigate»), asi que se imita lo que mira sw.js */
+    const navega = async u => { let r = null; const e = { request: { url: u, method: 'GET', mode: 'navigate' }, respondWith: p => { r = p; }, waitUntil: () => {} }; for (const f of sw.manejadores.fetch) f(e); return r === null ? null : r; };
+    const dato = await pedir(sw, SITIO + 'isla/datos/epoca.json'), prog = await pedir(sw, SITIO + 'isla/isla.js');
+    ok(dato === null && prog === null, 'isla/: su programa y sus datos no pasan por el service worker', [dato, prog]);
+    const con = await navega(SITIO + 'isla/');
+    ok(con && await con.text() === 'juego', 'isla/ con red: la pagina del juego, la que llega');
+    hayRed = false;
+    const sin = await navega(SITIO + 'isla/').catch(x => x);
+    ok(sin && sin.status === 302 && sin.headers.get('location') === SITIO, 'isla/ sin red: se vuelve a la app, no al error del sistema (en el iPhone no hay flecha atras)', sin && (sin.status || String(sin)));
+    ok(!(await sw.cachesFalso.keys()).length, 'y nada de isla/ queda guardado en ninguna cache', await sw.cachesFalso.keys());
   }
 
   /* ── 10. la unica suposicion que el ambito falso no puede comprobar ──

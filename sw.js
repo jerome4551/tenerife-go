@@ -310,9 +310,14 @@ self.addEventListener('fetch', e => {
   if (url.pathname.endsWith('/mapa/tenerife-osm.pmtiles')) return;
 
   /* «La isla a traves del tiempo» (28 de diciembre de 2026): el juego va aparte, en isla/, y pide unos
-     97 MB de datos a trozos, segun se anda. No se guarda nada suyo en la cache de la app: lo lleva el
-     navegador. */
-  if (/\/isla\//.test(url.pathname)) return;
+     100 MB de datos a trozos, segun se anda. No se guarda nada suyo en la cache de la app: lo lleva el
+     navegador. Solo se mira que su pagina llegue: sin red, la app instalada enseñaria el error del sistema, y en
+     el iPhone ahi no hay flecha atras. En vez de eso se vuelve a la app, que abre con lo guardado y dice que no
+     hay conexion. */
+  if (/\/isla\//.test(url.pathname)) {
+    if (req.mode === 'navigate') e.respondWith(fetch(req).catch(() => Response.redirect(self.registration.scope)));
+    return;
+  }
 
   // Las teselas de OpenStreetMap: solo red, sin pasar por aqui (esTeselaOSM).
   if (esTeselaOSM(url)) return;

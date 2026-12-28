@@ -61,9 +61,9 @@ class _Repetidos(HTMLParser):
             vistos.add(k)
     handle_starttag = handle_startendtag = _mira
 repetidos = []
-for _f in sorted(glob.glob(os.path.join(RAIZ, '*.html'))):
+for _f in sorted(glob.glob(os.path.join(RAIZ, '*.html')) + [os.path.join(RAIZ, 'isla', 'index.html')]):   # y la del juego (28-12-2026)
     _p = _Repetidos(); _p.feed(io.open(_f, encoding='utf8').read()); _p.close()
-    repetidos += ['%s, linea %d: <%s> lleva «%s» dos veces' % (os.path.basename(_f), _l, _t, _k) for _l, _t, _k in _p.hallados]
+    repetidos += ['%s, linea %d: <%s> lleva «%s» dos veces' % (os.path.relpath(_f, RAIZ), _l, _t, _k) for _l, _t, _k in _p.hallados]
 print('  atributo repetido en una etiqueta: %d%s' % (len(repetidos), '   <-- en rojo' if repetidos else ''))
 for _x in repetidos[:10]:
     print('    <--  ' + _x)
@@ -311,6 +311,38 @@ else:
     for falta in ('frame-ancestors', 'form-action', 'base-uri', 'object-src'):
         print('    %-16s %s' % (falta, 'presente' if falta in m.group(1) else 'AUSENTE'))
 
+
+print('\n=== isla/, el juego ===')
+# «La isla a través del tiempo» (28 de diciembre de 2026) es otra pagina del mismo origen que la app: lo que corra alli puede leer lo que la app
+# guarda en el dispositivo, la sesion de la cuenta incluida. No pide nada a otros servidores, y su CSP lo deja dicho: solo lo suyo. Su pagina se
+# monta en otra sesion (herramientas/para_la_app.py): si un dia llega sin su CSP, con otra mas abierta o con algo de fuera, sale en rojo.
+_isla = io.open(os.path.join(RAIZ, 'isla', 'index.html'), encoding='utf8').read()
+_mal_isla = []
+_mc = re.search(r'<meta http-equiv="Content-Security-Policy" content="([^"]+)">', _isla)
+if not _mc:
+    _mal_isla.append('no hay meta CSP')
+else:
+    if re.search(r'<(script|style|link|img|iframe)\b', _isla[:_mc.start()], re.I):
+        _mal_isla.append('la CSP va despues de algo que ya carga: solo vale para lo que tiene debajo')
+    _dir = {}
+    for _d in [x.split() for x in _mc.group(1).split(';') if x.strip()]:
+        _dir[_d[0]] = _d[1:]
+    _deben = {"default-src": ["'self'"], "connect-src": ["'self'"], "object-src": ["'none'"], "frame-src": ["'none'"], "base-uri": ["'self'"], "form-action": ["'none'"]}
+    for _k, _v in _deben.items():
+        if _dir.get(_k) != _v:
+            _mal_isla.append('%s es «%s» y debe ser «%s»' % (_k, ' '.join(_dir.get(_k, ['(no esta)'])), ' '.join(_v)))
+    for _k, _v in _dir.items():
+        _caben = {"'self'", "'none'"} | ({"'unsafe-inline'"} if _k in ('script-src', 'style-src') else set()) | ({'data:', 'blob:'} if _k == 'img-src' else set())
+        _sobran = [x for x in _v if x not in _caben]
+        if _sobran:
+            _mal_isla.append('%s deja entrar «%s»' % (_k, ' '.join(_sobran)))
+for _m in re.finditer(r'<(?:script|link|img|iframe|source|audio|video)\b[^>]*?\b(?:src|href)=["\']((?:https?:)?//[^"\']+)', _isla, re.I):
+    _mal_isla.append('carga algo de fuera: %s' % _m.group(1)[:80])
+print('  su CSP, solo lo suyo, y nada de fuera     : %s' % ('en rojo' if _mal_isla else 'bien'))
+for _x in _mal_isla:
+    print('    <--  ' + _x)
+if _mal_isla:
+    CON_FALLO = True
 
 print('\n=== supabase/ ===')
 # Dos avisos del linter de Supabase que se arreglaron el 4 de noviembre de 2026
