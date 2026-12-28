@@ -309,6 +309,11 @@ self.addEventListener('fetch', e => {
      copias de decenas de megas. */
   if (url.pathname.endsWith('/mapa/tenerife-osm.pmtiles')) return;
 
+  /* «La isla a traves del tiempo» (28 de diciembre de 2026): el juego va aparte, en isla/, y pide unos
+     97 MB de datos a trozos, segun se anda. No se guarda nada suyo en la cache de la app: lo lleva el
+     navegador. */
+  if (/\/isla\//.test(url.pathname)) return;
+
   // Las teselas de OpenStreetMap: solo red, sin pasar por aqui (esTeselaOSM).
   if (esTeselaOSM(url)) return;
 

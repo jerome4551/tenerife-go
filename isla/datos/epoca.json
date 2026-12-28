@@ -1,0 +1,71 @@
+{
+ "cambios": [
+  {
+   "id": "piton",
+   "que": "Se quita el Pitón y se pone el cráter de La Rambleta",
+   "celdas": 102,
+   "fuente": "igme",
+   "certeza": "R",
+   "nota": "El borde y el eje mayor son de la ficha del IGME; la profundidad del cráter es una estimación."
+  },
+  {
+   "id": "reventada",
+   "que": "Se quita el cono de Montaña Reventada",
+   "celdas": 91,
+   "fuente": "gvp",
+   "certeza": "R",
+   "nota": "El suelo de debajo no se conoce: se rellena con el terreno de alrededor."
+  },
+  {
+   "id": "garachico1706",
+   "que": "Se quita el cono de la erupción de 1706",
+   "celdas": 69,
+   "fuente": "gvp",
+   "certeza": "R",
+   "nota": "El suelo de debajo no se conoce: se rellena con el terreno de alrededor."
+  },
+  {
+   "id": "chinyero",
+   "que": "Se quita el cono del Chinyero, de 1909",
+   "celdas": 65,
+   "fuente": "gvp",
+   "certeza": "R",
+   "nota": "El suelo de debajo no se conoce: se rellena con el terreno de alrededor."
+  },
+  {
+   "id": "diques",
+   "que": "Se quitan diques y muelles de los puertos",
+   "celdas": 282,
+   "fuente": "ign",
+   "certeza": "R",
+   "nota": "Solo las piezas bajas y estrechas. Los rellenos pegados a la costa siguen ahí."
+  },
+  {
+   "id": "garachico",
+   "que": "Se abre la bahía que rellenó la lava de 1706",
+   "celdas": 34,
+   "fuente": "gvp",
+   "certeza": "R",
+   "nota": "Forma y tamaño estimados."
+  },
+  {
+   "id": "lago",
+   "que": "Se pone el lago de La Laguna",
+   "celdas": 74,
+   "fuente": "nogue",
+   "certeza": "R",
+   "nota": "La superficie (27 ha) y la altura son de la fuente; la orilla es una reconstrucción.",
+   "nivel": 550.2,
+   "centro": [
+    1034.0,
+    221.0
+   ]
+  }
+ ],
+ "lago": {
+  "nivel": 550.2,
+  "c": 1034.3243243243244,
+  "r": 220.51351351351352,
+  "ha": 26.64
+ }
+}
