@@ -36,7 +36,7 @@
  *      modulo, dice que no se pudo abrir. El prestamo a «Su cuerpo» lo prueba
  *      tools/probar_cuerpo.js. Por eso, las partes que tocan esas dos tarjetas (1, 2,
  *      2b, 2c y 4) corren sin modulos/cuerpo.js (sinCuerpo), que es cuando se ven aqui;
- *   1f. «La isla a través del tiempo» (28 de diciembre de 2026): el boton del juego, en
+ *   1f. «Tenerife Go a través del tiempo» (28 de diciembre de 2026): el boton del juego, en
  *      «Cuenta», lleva a isla/ y la pagina esta; sin conexion no se sale de la app, y se
  *      dice; en la app de las tiendas no sale; y ningun id repetido en la pagina (la tarjeta
  *      llego con el id de «Su isla»);
@@ -1334,7 +1334,7 @@ async function barridoOro(b) {
     Object.fromEntries(malos.map(([k, v]) => [k, [...new Set(v)].slice(0, 6)])));
 }
 
-/* ── 1f. el juego, «La isla a través del tiempo» ─────────────────────── */
+/* ── 1f. el juego, «Tenerife Go a través del tiempo» ─────────────────────── */
 async function juego(b) {
   console.log('\n=== 1f. el boton del juego, en «Cuenta» ===');
   const ctx = await contexto(b), pg = await ctx.newPage(), errs = errores(pg), pedidos = [];
@@ -1345,7 +1345,7 @@ async function juego(b) {
     document.querySelectorAll('[id]').forEach(x => { n[x.id] = (n[x.id] || 0) + 1; });
     return { en: $('tgp-juego') && $('tgp-juego').parentNode.id, ve: !!a && a.getClientRects().length > 0, alto: Math.round(r.height), otro: $('tgp-entrar') ? Math.round($('tgp-entrar').getBoundingClientRect().height) : 0, txt: a && a.textContent.trim(), href: a && a.href, error: e && e.getClientRects().length ? e.textContent.trim() : '', aqui: location.pathname, repetidos: Object.keys(n).filter(k => n[k] > 1) }; });
   const j0 = await mira(), pagina = j0.href ? await ctx.request.get(j0.href) : null, cuerpo = pagina ? await pagina.text() : '';
-  ok(j0.en === 'tgp-p-cuenta' && j0.ve && j0.alto >= 42 && j0.alto === j0.otro && j0.txt === 'La isla a través del tiempo' && j0.href === new global.URL('isla/', URL).href && !j0.error && pagina && pagina.status() === 200 && /<title>La isla a través del tiempo<\/title>/.test(cuerpo),
+  ok(j0.en === 'tgp-p-cuenta' && j0.ve && j0.alto >= 42 && j0.alto === j0.otro && j0.txt === 'Tenerife Go a través del tiempo' && j0.href === new global.URL('isla/', URL).href && !j0.error && pagina && pagina.status() === 200 && /<title>Tenerife Go a través del tiempo<\/title>/.test(cuerpo),
     'j1 en «Cuenta», el boton del juego: a la vista, del alto de los demas, y su direccion es la de isla/, que esta', [j0, pagina && pagina.status()]);
   ok(!j0.repetidos.length, 'j2 con el perfil abierto, ningun id repetido en la pagina', j0.repetidos);
   await ctx.setOffline(true); await pg.waitForTimeout(100); await pg.click('#tgp-juego-abrir'); await pg.waitForTimeout(500);
@@ -1355,7 +1355,7 @@ async function juego(b) {
   const enJuego = await pg.title(), volver = await pg.locator('#salir').getAttribute('onclick');
   await pg.goBack({ waitUntil: 'load' }); await pg.waitForFunction(() => typeof abrirPerfil === 'function' && typeof places !== 'undefined' && places.length > 100, null, { timeout: 30000 });
   const vuelta = await pg.evaluate(() => location.pathname);
-  ok(enJuego === 'La isla a través del tiempo' && volver === "location.href='../'" && vuelta === j0.aqui, 'j4 con conexion, abre el juego; su boton «Volver a la app» lleva a la app, y «atras» tambien', [enJuego, volver, vuelta]);
+  ok(enJuego === 'Tenerife Go a través del tiempo' && volver === "location.href='../'" && vuelta === j0.aqui, 'j4 con conexion, abre el juego; su boton «Volver a la app» lleva a la app, y «atras» tambien', [enJuego, volver, vuelta]);
   ok(!errs.length, 'j5 sin errores en la consola', errs);
   await ctx.close();
   /* en la app de las tiendas, isla/ no viaja dentro: la tarjeta no sale */

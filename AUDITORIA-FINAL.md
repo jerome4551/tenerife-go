@@ -16987,11 +16987,14 @@ qué otro músculo: «Anotación borrada, también en: Tríceps», en los once i
 día, lo anotado antes de guardar la hora, el dispositivo que no deja guardar y el aviso en los once idiomas a 320 px. Ve las ocho averías que
 se le pusieron a propósito.
 
-## «La isla a través del tiempo»: el juego, y su botón en «Cuenta» (28 de diciembre)
+## «Tenerife Go a través del tiempo»: el juego, y su botón en «Cuenta» (28 de diciembre)
 
 **Lo que es.** El juego en tres dimensiones de Jérôme: la Tenerife de hoy y la de los siglos II a IV, a pie, volando o como un animal. Está en
 `isla/`, una página aparte que abre el primer botón de «Cuenta», para que Jérôme lo pruebe; el sitio definitivo se verá después. Va en pruebas y
 solo en castellano, de tú: el botón lo dice en los once idiomas. Lleva `noindex`, para que los buscadores no lo enseñen.
+
+**El nombre.** Llegó como «La isla a través del tiempo». Jérôme, el mismo día: así «no representa nuestra marca». Se cambia en el botón, en los
+once idiomas, y en el título y la portada del juego; su dirección sigue siendo `isla/`.
 
 **Lo que se corrigió de lo que llegó.** El parche del botón traía cuatro cosas que no estaban bien:
 

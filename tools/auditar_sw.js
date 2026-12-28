@@ -705,7 +705,7 @@ function opaca() {
     ok(!(await sw.cachesFalso.match(new Request(SITIO + 'datos/servicios.json'))), 'y no queda guardado en ninguna cache');
   }
 
-  /* ── 9j. «La isla a traves del tiempo» (isla/, 28 de diciembre de 2026) ──
+  /* ── 9j. «Tenerife Go a traves del tiempo» (isla/, 28 de diciembre de 2026) ──
      El juego pesa casi 100 MB y se queda fuera de las caches de la app. Lo unico que se mira es que su pagina llegue:
      sin red, en la app instalada del iPhone el error del sistema no tiene flecha atras, y hay que volver a la app. */
   {

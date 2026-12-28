@@ -309,7 +309,7 @@ self.addEventListener('fetch', e => {
      copias de decenas de megas. */
   if (url.pathname.endsWith('/mapa/tenerife-osm.pmtiles')) return;
 
-  /* «La isla a traves del tiempo» (28 de diciembre de 2026): el juego va aparte, en isla/, y pide unos
+  /* «Tenerife Go a traves del tiempo» (28 de diciembre de 2026): el juego va aparte, en isla/, y pide unos
      100 MB de datos a trozos, segun se anda. No se guarda nada suyo en la cache de la app: lo lleva el
      navegador. Solo se mira que su pagina llegue: sin red, la app instalada enseñaria el error del sistema, y en
      el iPhone ahi no hay flecha atras. En vez de eso se vuelve a la app, que abre con lo guardado y dice que no

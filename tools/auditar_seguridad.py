@@ -313,7 +313,7 @@ else:
 
 
 print('\n=== isla/, el juego ===')
-# «La isla a través del tiempo» (28 de diciembre de 2026) es otra pagina del mismo origen que la app: lo que corra alli puede leer lo que la app
+# «Tenerife Go a través del tiempo» (28 de diciembre de 2026) es otra pagina del mismo origen que la app: lo que corra alli puede leer lo que la app
 # guarda en el dispositivo, la sesion de la cuenta incluida. No pide nada a otros servidores, y su CSP lo deja dicho: solo lo suyo. Su pagina se
 # monta en otra sesion (herramientas/para_la_app.py): si un dia llega sin su CSP, con otra mas abierta o con algo de fuera, sale en rojo.
 _isla = io.open(os.path.join(RAIZ, 'isla', 'index.html'), encoding='utf8').read()
