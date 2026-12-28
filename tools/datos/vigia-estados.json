@@ -2,14 +2,15 @@
  "incidencias": {},
  "paginas": {
   "https://www.caminobarrancodemasca.com/en/masca-today/": {
-   "cambiado": "2026-12-21",
+   "cambiado": "2026-12-28",
    "clase": "frases",
    "fallos": 0,
-   "huella": "37847736f9441881",
+   "huella": "0d28cfda0ae5069b",
    "ids": [
     "ruta-masca-playa"
    ],
    "señal": [
+    "Los Pedregales Visitors' Centre Closed",
     "Camino del barranco de Masca y puntos de control Closed",
     "Masca jetty Closed",
     "Is the gorge trail closed at the time of your booking?",
@@ -21,7 +22,10 @@
    "ids": [
     "sendero-la-orotava",
     "gr131-tramo1-esperanza-caldera",
-    "gr131-etapa2-caldera-portillo"
+    "gr131-etapa2-caldera-portillo",
+    "gr131-tramo5-vilaflor-arona",
+    "gr131-tramo2-portillo-guajara",
+    "gr131-tramo3-guajara-vilaflor"
    ]
   },
   "https://www.tenerifeon.es/en/routes/hiking/pr-tf-06-2-roque-de-las-bodegas-beach-el-draguillo": {
@@ -30,21 +34,42 @@
     "sendero-roque-bodegas"
    ]
   },
-  "https://www.tenerifeon.es/en/updates-and-news/restricted-access-to-the-trails-of-the-teide-stratovolcano-due-to-ice-and-snow": {
+  "https://www.tenerifeon.es/equipamientos/area-recreativa/hoya-del-abade": {
    "error": "el sitio no deja entrar a los robots: hasta su robots.txt contesta 401 o 403",
    "ids": [
-    "montana-blanca",
-    "ruta-pico-viejo",
-    "pico-teide-cumbre"
+    "ar-hoya-abade"
    ]
   },
-  "https://www.tenerifeon.es/equipamientos/zona-de-acampada/las-hayas": {
+  "https://www.tenerifeon.es/equipamientos/area-recreativa/los-frailes": {
    "error": "el sitio no deja entrar a los robots: hasta su robots.txt contesta 401 o 403",
    "ids": [
-    "ar-las-hayas",
-    "camping-las-hayas"
+    "ar-los-frailes"
+   ]
+  },
+  "https://www.tenerifeon.es/equipamientos/campamento/madre-del-agua": {
+   "error": "el sitio no deja entrar a los robots: hasta su robots.txt contesta 401 o 403",
+   "ids": [
+    "camping-madre-agua"
+   ]
+  },
+  "https://www.tenerifeon.es/equipamientos/zona-de-acampada/la-caldera": {
+   "error": "el sitio no deja entrar a los robots: hasta su robots.txt contesta 401 o 403",
+   "ids": [
+    "camping-la-caldera"
+   ]
+  },
+  "https://www.tenerifeon.es/itinerarios/sendero/pr-tf-02-taborno-valleseco": {
+   "error": "el sitio no deja entrar a los robots: hasta su robots.txt contesta 401 o 403",
+   "ids": [
+    "prtf-2-taborno-pico-ingles"
+   ]
+  },
+  "https://www.tenerifeon.es/itinerarios/sendero/pr-tf-58-camino-del-risco": {
+   "error": "el sitio no deja entrar a los robots: hasta su robots.txt contesta 401 o 403",
+   "ids": [
+    "sendero-prtf-58-camino-risco"
    ]
   }
  },
- "vuelta": "2026-12-21T16:01:45Z"
+ "vuelta": "2026-12-28T17:10:08Z"
 }
