@@ -6,9 +6,9 @@
   "La app no ensena estos precios si «fecha» tiene mas de 2 dias."
  ],
  "fuente": "Ministerio para la Transicion Ecologica y el Reto Demografico, Geoportal de Gasolineras",
- "fecha": "2026-12-27T15:27:36Z",
- "fecha_ministerio": "27/12/2026 16:27:36",
- "franja": "2026-12-27 15:00",
+ "fecha": "2026-12-28T08:16:22Z",
+ "fecha_ministerio": "28/12/2026 9:16:22",
+ "franja": "2026-12-28 07:00",
  "municipios": {
   "Adeje": {
    "gasolineras": 14,
@@ -375,26 +375,36 @@
    "cuantas": 2,
    "g95": [
     {
+     "id": "gas-10970-los-realejos",
+     "ideess": "10970",
+     "precio": 1.188
+    },
+    {
      "id": "gas-14769-los-realejos",
      "ideess": "14769",
-     "precio": 1.169
+     "precio": 1.189
     },
     {
      "id": "gas-15044-los-realejos",
      "ideess": "15044",
-     "precio": 1.169
+     "precio": 1.189
     }
    ],
    "diesel": [
     {
+     "id": "gas-10970-los-realejos",
+     "ideess": "10970",
+     "precio": 1.388
+    },
+    {
      "id": "gas-14769-los-realejos",
      "ideess": "14769",
-     "precio": 1.369
+     "precio": 1.389
     },
     {
      "id": "gas-15044-los-realejos",
      "ideess": "15044",
-     "precio": 1.369
+     "precio": 1.389
     }
    ]
   },
@@ -458,11 +468,6 @@
    "gasolineras": 10,
    "cuantas": 2,
    "g95": [
-    {
-     "id": "gas-13201-san-miguel-de-abona",
-     "ideess": "13201",
-     "precio": 1.297
-    },
     {
      "id": "gas-13292-san-miguel-de-abona",
      "ideess": "13292",
@@ -628,7 +633,7 @@
   },
   "gas-10633-san-miguel-de-abona": {
    "g95": 1.439,
-   "diesel": 1.619
+   "diesel": 1.629
   },
   "gas-10635-arafo": {
    "g95": 1.399,
@@ -671,7 +676,7 @@
    "diesel": 1.669
   },
   "gas-11394-santa-cruz-de-tenerife": {
-   "g95": 1.459,
+   "g95": 1.449,
    "diesel": 1.659
   },
   "gas-11525-adeje": {
@@ -707,7 +712,7 @@
    "diesel": 1.599
   },
   "gas-12412-santa-cruz-de-tenerife": {
-   "diesel": 1.593
+   "diesel": 1.553
   },
   "gas-12479-guimar": {
    "g95": 1.289,
@@ -719,7 +724,7 @@
   },
   "gas-12630-arafo": {
    "g95": 1.389,
-   "diesel": 1.579
+   "diesel": 1.589
   },
   "gas-12776-adeje": {
    "g95": 1.435,
@@ -730,8 +735,8 @@
    "diesel": 1.628
   },
   "gas-13201-san-miguel-de-abona": {
-   "g95": 1.297,
-   "diesel": 1.497
+   "g95": 1.438,
+   "diesel": 1.608
   },
   "gas-13228-adeje": {
    "g95": 1.435,
@@ -782,8 +787,8 @@
    "diesel": 1.609
   },
   "gas-14769-los-realejos": {
-   "g95": 1.169,
-   "diesel": 1.369
+   "g95": 1.189,
+   "diesel": 1.389
   },
   "gas-14868-santa-cruz-de-tenerife": {
    "g95": 1.299,
@@ -794,8 +799,8 @@
    "diesel": 1.589
   },
   "gas-15044-los-realejos": {
-   "g95": 1.169,
-   "diesel": 1.369
+   "g95": 1.189,
+   "diesel": 1.389
   },
   "gas-15101-tegueste": {
    "g95": 1.399,
@@ -963,7 +968,7 @@
   },
   "gas-7713-santa-cruz-de-tenerife": {
    "g95": 1.349,
-   "diesel": 1.569
+   "diesel": 1.579
   },
   "gas-7718-fasnia": {
    "g95": 1.389,
@@ -1054,7 +1059,7 @@
    "diesel": 1.569
   },
   "gas-7770-tacoronte": {
-   "g95": 1.409,
+   "g95": 1.419,
    "diesel": 1.589
   },
   "gas-7776-adeje": {
@@ -1154,8 +1159,8 @@
    "diesel": 1.609
   },
   "gas-7855-los-realejos": {
-   "g95": 1.188,
-   "diesel": 1.388
+   "g95": 1.239,
+   "diesel": 1.439
   },
   "gas-7856-la-orotava": {
    "g95": 1.409,
@@ -1302,8 +1307,8 @@
    "diesel": 1.549
   },
   "gas-8772-arona": {
-   "g95": 1.449,
-   "diesel": 1.629
+   "g95": 1.439,
+   "diesel": 1.619
   },
   "gas-8776-la-orotava": {
    "g95": 1.409,
@@ -1314,8 +1319,8 @@
    "diesel": 1.559
   },
   "gas-8977-guia-de-isora": {
-   "g95": 1.499,
-   "diesel": 1.659
+   "g95": 1.448,
+   "diesel": 1.599
   },
   "gas-9290-san-cristobal-de-la-laguna": {
    "g95": 1.268,
@@ -1403,7 +1408,7 @@
   },
   "gas-tf5-lalaguna": {
    "g95": 1.375,
-   "diesel": 1.559
+   "diesel": 1.569
   },
   "gas-tf5-los-realejos": {
    "g95": 1.448,
@@ -1422,8 +1427,8 @@
    "diesel": 1.639
   },
   "gas-tf82-guia-isora": {
-   "g95": 1.499,
-   "diesel": 1.659
+   "g95": 1.448,
+   "diesel": 1.599
   }
  }
 }
