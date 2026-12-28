@@ -16871,7 +16871,7 @@ francés, en italiano y en neerlandés, preguntan por corregir «un error» y va
 variantes y palabras de las otras 178 contesta lo mismo que antes, menos a 23: palabras sueltas como «anotación» o «corregir».
 
 **Lo que no cambia.** Un movimiento (un paseo, un nado) se corrige como siempre, borrándolo y anotándolo otra vez, y la respuesta lo
-dice. Y la «×» borra la línea solo del grupo que se está viendo, como hasta ahora.
+dice. Y la «×» borraba la línea solo del grupo que se está viendo: desde el 28 de diciembre, en los dos (más abajo).
 
 **De paso, el aviso de abajo con los tres modos.** Su «Deshacer» iba en el color vivo del modo sobre un fondo del color de la letra:
 contraste 1,15 en Aventura, 1,44 en Oro y 1,81 en Jérôme, cuando hace falta 4,5. Ahora va del color de su texto y subrayado. No lo
@@ -16973,6 +16973,19 @@ después de entrenar. «Compresiones en el pecho» sigue dando la urgencia del p
 compilan sin nada que un iPhone de antes de iOS 16.4 no entienda (uno que no compila se cae sin decirlo). Ve las 51 averías que se le
 pusieron a propósito. De las 40.497 preguntas y palabras que ya tenía el asistente cambian de respuesta 29, todas la palabra
 «desfibrilador» o «DEA» sola (y el texto de cuatro patrones, que nadie escribe).
+
+## «Su cuerpo»: la «×» borra la serie en los dos músculos (28 de diciembre)
+
+**De dónde sale.** Al preparar el lápiz (27 de diciembre) se vio que la «×» de «Lo último anotado» borraba la serie solo en el músculo que se
+estaba mirando. Con un ejercicio de dos músculos principales, en el otro seguía contando. A si se cambiaba, Jérôme: «Si cambia la x».
+
+**El cambio** (`borrarEntrada()`, en `modulos/cuerpo.js`). Se borran las dos filas, con la misma `filasDe()` que usa el lápiz, y el aviso dice en
+qué otro músculo: «Anotación borrada, también en: Tríceps», en los once idiomas. «Deshacer» las devuelve las dos, cada una a su sitio. Con
+«−» se sigue quitando una serie de un solo músculo. Lo guardado no cambia de forma.
+
+**Comprobado.** La sección 51 de `probar_cuerpo.js`, seis controles más: desde los dos músculos, deshacer, dos veces el mismo ejercicio el mismo
+día, lo anotado antes de guardar la hora, el dispositivo que no deja guardar y el aviso en los once idiomas a 320 px. Ve las ocho averías que
+se le pusieron a propósito.
 
 ## «La isla a través del tiempo»: el juego, y su botón en «Cuenta» (28 de diciembre)
 

@@ -115,6 +115,7 @@
     "cuerpoSinHistorial": {"es": "Aún no hay nada anotado en este grupo.", "en": "Nothing logged for this group yet.", "fr": "Rien n’est encore noté pour ce groupe.", "de": "Für diese Gruppe ist noch nichts eingetragen.", "it": "Ancora nessuna annotazione per questo gruppo.", "nl": "Voor deze groep is nog niets genoteerd.", "zh": "这个肌群还没有任何记录。", "zht": "這個肌群還沒有任何紀錄。", "bg": "Все още няма записи за тази група.", "pl": "W tej grupie nie ma jeszcze wpisów.", "ro": "Încă nu este nimic notat la această grupă."},
     "cuerpoBorrarEntrada": {"es": "Borrar: {series}, {fecha}", "en": "Delete: {series}, {fecha}", "fr": "Supprimer : {series}, {fecha}", "de": "Löschen: {series}, {fecha}", "it": "Elimina: {series}, {fecha}", "nl": "Verwijderen: {series}, {fecha}", "zh": "删除：{series}，{fecha}", "zht": "刪除：{series}，{fecha}", "bg": "Изтрий: {series}, {fecha}", "pl": "Usuń: {series}, {fecha}", "ro": "Ștergeți: {series}, {fecha}"},
     "cuerpoEntradaBorrada": {"es": "Anotación borrada", "en": "Entry deleted", "fr": "Note supprimée", "de": "Eintrag gelöscht", "it": "Annotazione eliminata", "nl": "Notitie verwijderd", "zh": "记录已删除", "zht": "紀錄已刪除", "bg": "Записът е изтрит", "pl": "Wpis usunięty", "ro": "Înregistrarea a fost ștearsă"},
+    "cuerpoBorradaVarios": {"es": "Anotación borrada, también en: {lista}", "en": "Entry deleted, also in: {lista}", "fr": "Note supprimée, également dans : {lista}", "de": "Eintrag gelöscht, auch bei: {lista}", "it": "Annotazione eliminata, anche in: {lista}", "nl": "Notitie verwijderd, ook bij: {lista}", "zh": "记录已删除，以下肌群中的也已删除：{lista}", "zht": "紀錄已刪除，以下肌群中的也已刪除：{lista}", "bg": "Записът е изтрит, също и в: {lista}", "pl": "Wpis usunięty, także tutaj: {lista}", "ro": "Înregistrarea a fost ștearsă, inclusiv la: {lista}"},
     "cuerpoDeshacer": {"es": "Deshacer", "en": "Undo", "fr": "Annuler", "de": "Rückgängig", "it": "Annulla", "nl": "Ongedaan maken", "zh": "撤销", "zht": "復原", "bg": "Отмени", "pl": "Cofnij", "ro": "Anulați"},
     "cuerpoCorregir": {"es": "Corregir", "en": "Edit", "fr": "Corriger", "de": "Korrigieren", "it": "Correggi", "nl": "Corrigeren", "zh": "修改", "zht": "修改", "bg": "Поправи", "pl": "Popraw", "ro": "Corectați"},
     "cuerpoCorregirEntrada": {"es": "Corregir: {series}, {fecha}", "en": "Edit: {series}, {fecha}", "fr": "Corriger : {series}, {fecha}", "de": "Korrigieren: {series}, {fecha}", "it": "Correggi: {series}, {fecha}", "nl": "Corrigeren: {series}, {fecha}", "zh": "修改：{series}，{fecha}", "zht": "修改：{series}，{fecha}", "bg": "Поправи: {series}, {fecha}", "pl": "Popraw: {series}, {fecha}", "ro": "Corectați: {series}, {fecha}"},
@@ -5797,15 +5798,22 @@
       guardar(); renderMusculos(); renderHoja();
     });
   }
+  /* la «×» de una línea de «Lo último anotado». (28-12-2026; sí de Jérôme) Lo anotado con un ejercicio de dos grupos principales son dos filas:
+     se borran las dos, como el lápiz las corrige las dos, y el aviso dice en qué otro grupo. Antes se borraba solo la del grupo a la vista, y en
+     el otro la serie seguía contando. «Deshacer» las devuelve todas, cada una a su sitio */
   function borrarEntrada(i) {
     var x = st.series[i]; if (!x) return;
-    st.series.splice(i, 1);
-    if (!guardar()) { st.series.splice(i, 0, x); return; }
+    var antes = st.series, filas = filasDe(x), quitadas = [], quedan = [];
+    antes.forEach(function (y, k) { if (filas.indexOf(y) >= 0) quitadas.push({ x: y, i: k }); else quedan.push(y); });
+    var otros = filas.filter(function (y) { return y !== x; }).map(function (y) { return nombre(y.g); });
+    st.series = quedan;
+    if (!guardar()) { st.series = antes; return; }
     renderMusculos(); renderHoja();
-    deshacer = { x: x, i: i };
-    toast(tx('cuerpoEntradaBorrada'), tx('cuerpoDeshacer'), function () {
-      if (!deshacer) return;
-      st.series.splice(Math.min(deshacer.i, st.series.length), 0, deshacer.x); deshacer = null;
+    deshacer = { quitadas: quitadas };
+    toast(otros.length ? tx('cuerpoBorradaVarios', { lista: lista(otros) }) : tx('cuerpoEntradaBorrada'), tx('cuerpoDeshacer'), function () {
+      if (!deshacer || !deshacer.quitadas) return;
+      deshacer.quitadas.forEach(function (v) { st.series.splice(Math.min(v.i, st.series.length), 0, v.x); });
+      deshacer = null;
       guardar(); renderMusculos(); renderHoja();
     });
   }
