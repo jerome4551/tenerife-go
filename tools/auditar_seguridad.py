@@ -352,7 +352,11 @@ for _c, _, _fs in os.walk(os.path.join(RAIZ, 'isla')):
     for _f in sorted(_fs):
         if _f.endswith(('.js', '.html')) and re.search(r'\(\?<[=!]', io.open(os.path.join(_c, _f), encoding='utf8').read()):
             _mal_isla.append('%s lleva una expresion (?<...): en un iPhone de antes de iOS 16.4 no se lee el fichero entero' % os.path.relpath(os.path.join(_c, _f), RAIZ))
-print('  su CSP, nada de fuera, sus licencias, y que lo lea un iPhone de antes de iOS 16.4: %s' % ('en rojo' if _mal_isla else 'bien'))
+# El aviso del autor, a la vista en la portada (Jerome, 28 de diciembre de 2026: «Si ponlo en la portada»). La pagina llega montada de otra sesion: si un dia
+# viene sin el, en rojo.
+if not re.search(r'<div id="inicio">(?:(?!</div>).)*?<small id="derechos">© 2026 Jérôme B\. Todos los derechos reservados\.</small>', _isla, re.S):
+    _mal_isla.append('la portada no lleva «© 2026 Jérôme B. Todos los derechos reservados.»')
+print('  su CSP, nada de fuera, sus licencias, el aviso del autor, y que lo lea un iPhone de antes de iOS 16.4: %s' % ('en rojo' if _mal_isla else 'bien'))
 for _x in _mal_isla:
     print('    <--  ' + _x)
 if _mal_isla:
