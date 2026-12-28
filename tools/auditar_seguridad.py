@@ -338,7 +338,15 @@ else:
             _mal_isla.append('%s deja entrar «%s»' % (_k, ' '.join(_sobran)))
 for _m in re.finditer(r'<(?:script|link|img|iframe|source|audio|video)\b[^>]*?\b(?:src|href)=["\']((?:https?:)?//[^"\']+)', _isla, re.I):
     _mal_isla.append('carga algo de fuera: %s' % _m.group(1)[:80])
-print('  su CSP, solo lo suyo, y nada de fuera     : %s' % ('en rojo' if _mal_isla else 'bien'))
+# Y lleva dentro three.js y fflate, de licencia MIT: su aviso va con ellas, en isla/LICENCIAS.txt.
+_rl = os.path.join(RAIZ, 'isla', 'LICENCIAS.txt')
+_lic = io.open(_rl, encoding='utf8').read() if os.path.exists(_rl) else ''
+_vj = re.search(r'three\.js r\$\{"(\d+)"\}', io.open(os.path.join(RAIZ, 'isla', 'isla.js'), encoding='utf8').read())
+if _lic.count('Permission is hereby granted, free of charge') != 2 or 'three.js authors' not in _lic or 'Arjun Barrett' not in _lic:
+    _mal_isla.append('en isla/LICENCIAS.txt falta el aviso de three.js o el de fflate')
+elif _vj and ('three    0.%s.' % _vj.group(1)) not in _lic:
+    _mal_isla.append('isla.js lleva three.js r%s y isla/LICENCIAS.txt dice otra version' % _vj.group(1))
+print('  su CSP, nada de fuera, y sus licencias    : %s' % ('en rojo' if _mal_isla else 'bien'))
 for _x in _mal_isla:
     print('    <--  ' + _x)
 if _mal_isla:

@@ -16996,20 +16996,23 @@ solo en castellano, de tú: el botón lo dice en los once idiomas. Lleva `noinde
 **El nombre.** Llegó como «La isla a través del tiempo». Jérôme, el mismo día: así «no representa nuestra marca». Se cambia en el botón, en los
 once idiomas, y en el título y la portada del juego; su dirección sigue siendo `isla/`.
 
-**Lo que se corrigió de lo que llegó.** El parche del botón traía cuatro cosas que no estaban bien:
+**Lo que se corrigió de lo que llegó.** Seis cosas:
 
 - La tarjeta tenía el mismo identificador que «Su isla», `tgp-isla`. Ahora es `tgp-juego`, y `probar_perfil.js` mira que no se repita ninguno.
 - Sin conexión, el botón sacaba de la app a la página de error del sistema, que en la app instalada del iPhone no tiene flecha atrás. Ahora no
   sale de la app y lo dice. Y si se abre `isla/` sin red de otra manera, `sw.js` lleva a la app.
 - En la app de las tiendas, `isla/` no viaja dentro (`tools/app_preparar.js`) y el enlace no llevaba a ningún sitio. Ahí la tarjeta no sale.
 - La página no tenía CSP. Comparte origen con la app, así que lo que corra en ella puede leer lo que la app guarda. Ahora la tiene: solo lo suyo.
+- `isla.js` lleva dentro three.js y fflate, de licencia MIT, que pide su aviso en cada copia. El de fflate no estaba y el de three.js iba recortado.
+  Están los dos, enteros, en `isla/LICENCIAS.txt`.
+- La página no decía su icono, y el navegador pedía uno que no hay. Ahora es el de la app.
 
 **Regla: `isla/isla.js` no se edita a mano.** Su fuente está en los zip de la otra sesión. La página se monta allí (`para_la_app.py`): si un día
-llega sin su CSP, con otra más abierta o con algo de fuera, `auditar_seguridad.py` sale en rojo.
+llega sin su CSP, con otra más abierta, con algo de fuera o sin las licencias, `auditar_seguridad.py` sale en rojo.
 
 **Lo que se miró antes de ponerlo.** `isla.js`, vuelto a compilar desde su fuente, sale igual, byte a byte. No pide nada a otros servidores ni envía
 nada. Guarda la partida en el móvil (`isla-…`), sin chocar con lo de la app. Las fuentes y las licencias de sus datos están dentro, en
-«Archivo». Son 417 ficheros y 103 MB; se bajan unos 20 MB al abrir y unos 30 al pasar a «Hoy», y el resto, según se anda. El service worker no guarda
+«Archivo». Son 418 ficheros y 103 MB; se bajan unos 20 MB al abrir y unos 30 al pasar a «Hoy», y el resto, según se anda. El service worker no guarda
 nada de eso.
 
 **Comprobado.** `probar_perfil.js`, seis controles más (sección 1f); `auditar_sw.js`, cinco (9j); y el de la CSP en `auditar_seguridad.py`. Con
