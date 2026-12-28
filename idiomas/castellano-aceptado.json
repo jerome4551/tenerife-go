@@ -134,6 +134,9 @@
   "atlas: en frances es la misma palabra (Reticulum: «dans son atlas de 1835»)": {
    "fr": ["atlas@es:en su atlas de 1835"]
   },
+  "privacidad, el juego (28 de diciembre de 2026): en frances, «cartes postales», las postales; se escribe igual que en castellano": {
+   "fr": ["postales@es:las postales que hace"]
+  },
   "finca: el aleman y el neerlandes la usan para la casa de campo española (Duden, Van Dale)": {
    "de": ["finca"],
    "nl": ["finca"]
