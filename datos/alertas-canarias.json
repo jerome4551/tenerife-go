@@ -2,8 +2,13 @@
  "fuente": "Gobierno de Canarias. Portal de Noticias, categoría «Alertas» (canal RSS).",
  "canal": "https://www3.gobiernodecanarias.org/noticias/category/alertas/feed/",
  "web": "https://www3.gobiernodecanarias.org/noticias/category/alertas/",
- "consultado": "2026-12-30T14:45:10Z",
+ "consultado": "2026-12-30T18:08:11Z",
  "alertas": [
+  {
+   "t": "2026-12-30T17:30:18Z",
+   "titulo": "El Gobierno finaliza el PLATECA en prealerta por posible episodio de contaminación marina en Lanzarote",
+   "enlace": "https://www3.gobiernodecanarias.org/noticias/el-gobierno-finaliza-la-situacion-de-prealerta-del-plateca-por-episodio-de-contaminacion-marina-en-lanzarote/"
+  },
   {
    "t": "2026-12-28T08:09:37Z",
    "titulo": "El Gobierno de Canarias finaliza la situación de prealerta por calima en el archipiélago",
@@ -58,11 +63,6 @@
    "t": "2026-12-22T11:14:42Z",
    "titulo": "El Gobierno de Canarias actualiza la situación y pasa a prealerta por fenómenos costeros en el archipiélago",
    "enlace": "https://www3.gobiernodecanarias.org/noticias/el-gobierno-de-canarias-actualiza-la-situacion-y-pasa-a-prealerta-por-fenomenos-costeros-en-el-archipielago-2/"
-  },
-  {
-   "t": "2026-12-22T11:06:36Z",
-   "titulo": "El Gobierno da por finalizada la prealerta por inundaciones costeras en el archipiélago",
-   "enlace": "https://www3.gobiernodecanarias.org/noticias/el-gobierno-da-por-finalizada-la-prealerta-por-inundaciones-costeras-en-el-archipielago-2/"
   }
  ],
  "descartados": 0
