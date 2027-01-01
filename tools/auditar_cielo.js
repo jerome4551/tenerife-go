@@ -1757,7 +1757,7 @@ async function apunta(b) {
     return { bet: txt({ k: 'est', rec: bet, v: bet.v }), sir: txt({ k: 'est', rec: sir, v: sir.v }), luna: txt({ planeta: 'Moon' }), sol: txt({ planeta: 'Sun' }),
              jup: fichaJ.innerText, jupCirculos: fichaJ.querySelectorAll('svg.cielo-lunas-j circle').length, m42: txt({ k: 'obj', rec: m42, v: m42.v }), ori: txt({ con: 'Ori' }),
              betK: TG_CIELO.kelvinBV(bet.bv), betClase: TG_CIELO.claseMK(bet.sp), lj: lj.lunas.map(l => [l.k, l.e, l.n, l.atras]), dLuna, dJup,
-             carta7: txt({ est: D.est.find(e => e[6] === '7 Cet') }), anio: new Date().getFullYear() };
+             carta7: txt({ est: D.est.find(e => e[6] === '7 Cet') }) };
   });
   const bet = D.estrellas.find(e => e.n === 'Betelgeuse'), sir = D.estrellas.find(e => e.n === 'Sirius');
   const kelvin = bv => 4600 * (1 / (0.92 * bv + 1.7) + 1 / (0.92 * bv + 0.62));       // Ballesteros 2012
@@ -1774,7 +1774,10 @@ async function apunta(b) {
   pide('Betelgeuse', f.bet, 'Altura máxima desde Tenerife: ' + num(bet.alt, 0) + '°', mal);
   // «a la» vale para «a las 21:10» y para la una, «a la 01:10» (12-11-2026)
   pide('Betelgeuse', f.bet, 'Esta noche', mal); pide('Betelgeuse', f.bet, 'sale a la', mal); pide('Betelgeuse', f.bet, 'se pone a la', mal);
-  pide('Sirio', f.sir, 'Está a ' + num(sir.al, 1) + ' años luz: la luz que ve salió de ella en ' + (f.anio - Math.round(sir.al)), mal);
+  /* el año en que salio la luz: la fecha de la ficha menos 8,6 años de 365,25 dias. Hasta el 1-1-2027 se pedia el año de HOY menos 9: la
+     ficha es de una fecha fija, asi que fallaba sola con el año nuevo, y daba por bueno un año de menos (ver la comprobacion de abajo) */
+  const anioLuz = (t, al) => +new Intl.DateTimeFormat('en-GB', { timeZone: 'Atlantic/Canary', year: 'numeric' }).format(new Date(t - al * 365.25 * 864e5));
+  pide('Sirio', f.sir, 'Está a ' + num(sir.al, 1) + ' años luz: la luz que ve salió de ella en ' + anioLuz(Date.parse('2026-12-13T22:00:00Z'), sir.al), mal);
   pide('Sirio', f.sir, 'Brilla como unos ' + num(dos(sir.lum), 0) + ' soles', mal);
   pide('Sirio', f.sir, 'Clase: enana, como el Sol', mal);
   pide('Sirio', f.sir, 'Es la estrella más brillante de Can Mayor', mal);
@@ -1796,6 +1799,24 @@ async function apunta(b) {
   const roto = [f.bet, f.sir, f.luna, f.sol, f.jup, f.m42, f.ori, f.carta7].join('\n').match(/undefined|NaN|\[object|\{[a-z]+\}/g);
   if (roto) mal.push('texto roto: ' + roto.join(', '));
   ok(!mal.length, 'la ficha dice lo que dan el catalogo y el motor: Betelgeuse, Sirio, la Luna, el Sol, Jupiter y sus lunas, M42, Orion y una estrella de la carta (7 Cet)', mal.slice(0, 6).join(' · '));
+  /* y en las 19 estrellas con nombre a menos de 100 años luz, en ocho dias del año: en la ficha y en la noche guiada (1-1-2027) */
+  const DIAS = ['2026-03-01', '2026-06-15', '2026-09-15', '2026-12-13', '2026-12-31', '2027-01-01', '2027-03-01', '2027-09-15'];
+  const luz = await p.evaluate(dias => {
+    const D = TG_CIELO.estado.datos, out = [], anio = x => { const m = String(x).match(/salió de ella en (\d{4})/); return m ? +m[1] : null; };
+    for (const d of dias) {
+      const t = new Date(d + 'T22:00:00Z');
+      for (const e of D.estrellas) if (e.al && e.al < 100) out.push(['ficha', e.n, e.al, d, anio(TG_CIELO.ficha({ k: 'est', rec: e, v: e.v }, t).innerText)]);
+      for (const x of TG_CIELO.guia(d)) if (x.clave === 'estrella' && x.sel.rec.al && x.sel.rec.al < 100) out.push(['guia', x.sel.rec.n, x.sel.rec.al, d, anio(x.que)]);
+    }
+    return out;
+  }, DIAS);
+  /* la ficha es de las 22:00 en punto. La noche guiada elige su hora, de ese dia o de la madrugada: si la luz salio en Nochevieja
+     (Vega, a 25 años luz justos, el 31 de diciembre) valen los dos años, el de un dia antes y el de un dia despues */
+  const deLuz = luz.map(([q, n, al, d, y]) => { const t = Date.parse(d + 'T22:00:00Z'), m = q === 'ficha' ? 0 : 864e5; return { q, n, al, d, y, a: anioLuz(t - m, al), b: anioLuz(t + m, al) }; });
+  const malLuz = deLuz.filter(x => x.y !== x.a && x.y !== x.b), deLa = q => deLuz.filter(x => x.q === q).length;
+  ok(!malLuz.length && deLa('ficha') === 19 * DIAS.length && deLa('guia') >= DIAS.length,
+     'el año en que salió la luz, contado con su fracción: ' + deLa('ficha') + ' fichas (19 estrellas a menos de 100 años luz, en ' + DIAS.length + ' días) y ' + deLa('guia') + ' paradas de la noche guiada',
+     malLuz.slice(0, 6).map(x => x.q + ' de ' + x.n + ' (' + x.al + ') el ' + x.d + ': dice ' + x.y + ', salió en ' + x.a).join(' · '));
   /* La una (12-11-2026): en castellano y en italiano, con la una el artículo va en singular («Sale a la 01:10»,
      «Sorge all’01:10»; tx, txLaUna). Todas las filas de UI_TX, ya con las del cielo, con la una en cada marca de hora
      (y un 2 en {n}, que elige el plural): ninguna deja «las 01:10» ni «alle», «dalle» o «le 01:10»; y las demás

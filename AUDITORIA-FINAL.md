@@ -19052,6 +19052,24 @@ aviso de siempre.
 **Visto y sin tocar.** El visor da ahora horario en otras ocho zonas de baño de la isla. Seis tienen su ficha en la app, sin horario: San Marcos, El
 Bollullo, La Tejita y El Médano, que ya dicen «Servicio de socorristas», y La Enramada y Punta Larga, que no dicen nada. Lo decide Jerome.
 
+## El cielo: el año en que salió la luz de una estrella, contado con su fracción (1 de enero de 2027)
+
+**Cómo apareció.** El primer día del año, `tools/auditar_cielo.js` salió en rojo sin que nadie hubiera tocado el cielo: «Sirio: falta «Está a 8,6 años luz: la
+luz que ve salió de ella en 2018»». El control pedía la ficha del 13 de diciembre de 2026 y le restaba los años luz al año de hoy, que ya era 2027. Era un
+fallo del control, y detrás había uno de la app.
+
+**Lo que pasaba en la app.** La ficha de la estrella y «Su noche guiada» restaban los años luz al número del año y redondeaban («2026 − 8,6», 2017), sin
+mirar en qué mes se estaba. De las 19 estrellas con nombre a menos de 100 años luz, el año estaba mal en 5 el 1 de enero de 2027, en 13 el 31 de diciembre
+y en 8 a mediados de septiembre: Sirio, el 13 de diciembre de 2026, decía 2017, y su luz salió en mayo de 2018.
+
+**El arreglo** (`modulos/cielo.js`, `anioDeLaLuz`): a la fecha se le restan los años luz con su fracción, cada uno de 365,25 días (el año juliano, con el que
+la Unión Astronómica Internacional define el año luz: Wikipedia en inglés, «Light-year», leída el 1 de enero de 2027; la página de la propia UAI no se
+pudo leer ese día), y se dice el año de ese día en hora canaria. Lo usan los dos sitios. Cambia el número; la frase es la de siempre en los once idiomas.
+
+**El control** (`tools/auditar_cielo.js`, parte 9). Sirio se compara con la misma fecha de su ficha, no con la de hoy. Y uno nuevo: las 19 estrellas en ocho
+días del año, con el 31 de diciembre y el 1 de enero, 152 fichas, y las estrellas que salen esas noches en la noche guiada. Con la cuenta de antes en la
+ficha, en la noche guiada, y con años de 360 días: las tres averías, en rojo.
+
 ## Idiomas · 70 tablas, 5324 filas (y 7.869 filas, dentro y fuera del fuente)
 
 *(Cifras del 12 de octubre: 34 filas nuevas de `UI_TX` para los avisos de

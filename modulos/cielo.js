@@ -4992,6 +4992,10 @@
     return { letra: l, lum: lum };
   }
   function anioLocal(d) { return partes(d).year; }
+  /* el año en que salió la luz que se ve: la fecha menos los años luz, cada uno de 365,25 días (la definición de la UAI).
+     Restar solo el número del año («2026 − 8,6», redondeado) se iba un año según el mes: el 31 de diciembre de 2026 lo decía
+     mal en 13 de las 19 estrellas con nombre a menos de 100 años luz, y el 1 de enero de 2027, en cinco. */
+  function anioDeLaLuz(fecha, al) { return String(anioLocal(new Date(fecha.getTime() - al * 365.25 * 864e5))); }
   function datosEstrella(c, fecha, L) {
     var mk = claseMK(c.sp);
     if (c.sp) L.push(T('Espectro', { s: c.sp }));
@@ -5005,7 +5009,7 @@
     if (c.al) {
       /* la distancia y lo que tarda su luz son lo mismo: un año luz es lo que
          la luz recorre en un año */
-      if (c.al < 100) L.push(T('FichaLuzAnio', { n: distancia(c.al), y: String(Math.round(anioLocal(fecha) - c.al)) }));
+      if (c.al < 100) L.push(T('FichaLuzAnio', { n: distancia(c.al), y: anioDeLaLuz(fecha, c.al) }));
       else L.push(T('FichaLuzUnos', { n: distancia(c.al) }));
       /* en soles: la de HYG si esta; si no, de la magnitud y la distancia, con
          la misma magnitud absoluta del Sol que usa HYG (4,85) */
@@ -6231,7 +6235,7 @@
     D.estrellas.forEach(function (e) { var h = donde({ k: 'est', rec: e }); if (h && h.alt >= 15 && pinta({ k: 'est', rec: e })) es.push({ e: e, h: h }); });
     es.sort(function (a, b) { return a.e.m - b.e.m; });
     es.slice(0, 3).forEach(function (x) {
-      var e = x.e, luz = e.al ? (e.al < 100 ? T('FichaLuzAnio', { n: distancia(e.al), y: String(Math.round(anioLocal(tg) - e.al)) }) : T('FichaLuzUnos', { n: distancia(e.al) })) : '';
+      var e = x.e, luz = e.al ? (e.al < 100 ? T('FichaLuzAnio', { n: distancia(e.al), y: anioDeLaLuz(tg, e.al) }) : T('FichaLuzUnos', { n: distancia(e.al) })) : '';
       out.push({ clave: 'estrella', sel: { k: 'est', rec: e }, ico: '⭐', nombre: nombreEstrella(e.h) || e.n, des: e.b || '',
                  sub: T('TipoEstrella') + ' · ' + T('EnCon', { c: nombreCon(e.c) }), que: luz, h: x.h });
     });
