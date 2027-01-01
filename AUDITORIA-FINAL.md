@@ -19026,6 +19026,32 @@ queda quieto al repintarse el panel o que adelanta ya con el cuadro de partida; 
 paso, o parada al tocar «N», «E», «S» u «O»; «Antes de subir al Teide» que se queda en «Comprobando lo guardado…»; y los grados de «Apunte al
 cielo» quietos con el móvil en marcha.
 
+## Torviscas: los socorristas, con el periodo de 2027 del visor oficial (1 de enero de 2027)
+
+**Lo que pasaba.** Las siete fichas renovadas en noviembre dejaron de dar horario el 1 de enero, como estaba previsto: el periodo del visor acababa
+el 31 de diciembre. Volvieron solas al aviso de siempre, «Servicio de socorristas», con el enlace al visor.
+
+**La fuente.** El mismo Visor de Playas y Zonas de Baño Marítimas del Gobierno de Canarias, leído el 1 de enero de 2027 a las 16:37 en la lista que
+carga él mismo (`www3.gobiernodecanarias.org/aplicaciones/infoplayas/socorrismo/api/beach`, 763 zonas de baño) y con las cuentas de su ficha, en hora
+canaria. Torviscas (Adeje): del 01/01/2027 al 14/05/2027, de lunes a domingo, de 10:00 a 18:00. Sin ningún periodo: Las Vistas, El Camisón y la Playa
+Honda, donde está la ficha de «Playa de las Américas» (Arona), y El Duque, Fañabé y Ajabo, la de Callao Salvaje (Adeje). El aviso llegó de otro
+asistente de Jerome, y se comprobó antes de tocar nada.
+
+**Lo que cambia** (`index.html`, tabla `SOCORRISTAS`): la fila de Torviscas. Las otras seis se quedan como estaban y no dicen ningún horario. Ningún
+texto nuevo: son las frases de siempre, en los once idiomas.
+
+**Hasta cuándo.** La app lo dirá hasta el 11 de abril. A los 100 días de leerlo calla si nadie ha vuelto a mirar el visor (`SOC_VIDA_DIAS`), aunque su
+periodo llegue al 14 de mayo.
+
+**El control** (`tools/probar_socorristas.js`, de 52 a 61). Torviscas sale de las renovadas en noviembre y lleva lo suyo: la fila entera; nada el 31 de
+diciembre; el 1 de enero, el horario a las 9:59, «ahora» a las 10:00 y a las 17:59, y el horario a las 18:00; lo mismo con la hora de verano; nada el 12
+de abril sin volver a leer el visor y, vuelto a leer, hasta el 14 de mayo y no el 15. Y ninguna otra playa con un periodo de 2027. Con nueve averías
+hechas a propósito, las nueve en rojo. En un navegador, la ficha de Torviscas en los once idiomas, a las 12:00 y a las 20:00, y las otras seis, con el
+aviso de siempre.
+
+**Visto y sin tocar.** El visor da ahora horario en otras ocho zonas de baño de la isla. Seis tienen su ficha en la app, sin horario: San Marcos, El
+Bollullo, La Tejita y El Médano, que ya dicen «Servicio de socorristas», y La Enramada y Punta Larga, que no dicen nada. Lo decide Jerome.
+
 ## Idiomas · 70 tablas, 5324 filas (y 7.869 filas, dentro y fuera del fuente)
 
 *(Cifras del 12 de octubre: 34 filas nuevas de `UI_TX` para los avisos de
