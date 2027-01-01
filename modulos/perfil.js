@@ -136,8 +136,6 @@
     "perfilSiguienteLogro": {"es": "{n} lugar más para «{logro}»|{n} lugares más para «{logro}»", "en": "{n} more place to unlock “{logro}”|{n} more places to unlock “{logro}”", "fr": "Encore {n} lieu pour « {logro} »|Encore {n} lieux pour « {logro} »", "de": "Noch {n} Ort bis „{logro}“|Noch {n} Orte bis „{logro}“", "it": "Ancora {n} luogo per «{logro}»|Ancora {n} luoghi per «{logro}»", "nl": "Nog {n} plek voor “{logro}”|Nog {n} plekken voor “{logro}”", "zh": "再访问{n}个地点即可获得“{logro}”", "zht": "再造訪{n}個地點即可獲得「{logro}」", "bg": "Още {n} място до „{logro}“|Още {n} места до „{logro}“", "pl": "Jeszcze {n} miejsce do osiągnięcia „{logro}”|Jeszcze {n} miejsca do osiągnięcia „{logro}”|Jeszcze {n} miejsc do osiągnięcia „{logro}”", "ro": "Încă {n} loc pentru „{logro}”|Încă {n} locuri pentru „{logro}”|Încă {n} de locuri pentru „{logro}”"},
     "perfilLugares": {"es": "{n} lugar|{n} lugares", "en": "{n} place|{n} places", "fr": "{n} lieu|{n} lieux", "de": "{n} Ort|{n} Orte", "it": "{n} luogo|{n} luoghi", "nl": "{n} plek|{n} plekken", "zh": "{n}个地点", "zht": "{n}個地點", "bg": "{n} място|{n} места", "pl": "{n} miejsce|{n} miejsca|{n} miejsc", "ro": "{n} loc|{n} locuri|{n} de locuri"},
     "perfilCuenta": {"es": "Cuenta", "en": "Account", "fr": "Compte", "de": "Konto", "it": "Account", "nl": "Account", "zh": "账户", "zht": "帳戶", "bg": "Акаунт", "pl": "Konto", "ro": "Cont"},
-    "perfilJuegoIsla": {"es": "Tenerife Go a través del tiempo", "en": "Tenerife Go through time", "fr": "Tenerife Go à travers le temps", "de": "Tenerife Go im Lauf der Zeit", "it": "Tenerife Go attraverso il tempo", "nl": "Tenerife Go door de tijd", "zh": "Tenerife Go 穿越时空", "zht": "Tenerife Go 穿越時空", "bg": "Tenerife Go през времето", "pl": "Tenerife Go na przestrzeni dziejów", "ro": "Tenerife Go de-a lungul timpului"},
-    "perfilJuegoIslaNota": {"es": "Juego en tres dimensiones, en pruebas. De momento, solo en castellano.", "en": "A three-dimensional game, still being tested. Only in Spanish for now.", "fr": "Jeu en trois dimensions, en cours de test. Pour l’instant, uniquement en espagnol.", "de": "Dreidimensionales Spiel, noch in der Testphase. Vorerst nur auf Spanisch.", "it": "Gioco in tre dimensioni, in fase di prova. Per ora, solo in spagnolo.", "nl": "Driedimensionaal spel, nog in de testfase. Voorlopig alleen in het Spaans.", "zh": "三维游戏，仍在测试中。目前仅有西班牙语版本。", "zht": "三維遊戲，仍在測試中。目前只有西班牙文版。", "bg": "Триизмерна игра, все още в тестов период. Засега само на испански.", "pl": "Gra w trzech wymiarach, wciąż w fazie testów. Na razie tylko po hiszpańsku.", "ro": "Joc în trei dimensiuni, încă în teste. Deocamdată, doar în spaniolă."},
     "perfilPestanaViaje": {"es": "Viaje", "en": "Travel", "fr": "Voyage", "de": "Reise", "it": "Viaggio", "nl": "Reis", "zh": "旅行", "zht": "旅行", "bg": "Пътуване", "pl": "Podróż", "ro": "Călătorie"},
     "perfilPestanaCuerpo": {"es": "Cuerpo", "en": "Body", "fr": "Corps", "de": "Körper", "it": "Corpo", "nl": "Lichaam", "zh": "身体", "zht": "身體", "bg": "Тяло", "pl": "Ciało", "ro": "Corp"},
     "perfilCuerpoTitulo": {"es": "Su cuerpo", "en": "Your body", "fr": "Votre corps", "de": "Ihr Körper", "it": "Corpo", "nl": "Uw lichaam", "zh": "我的身体", "zht": "我的身體", "bg": "Вашето тяло", "pl": "Ciało", "ro": "Corp"},
@@ -1845,15 +1843,9 @@
       aviso.hidden = true;
       if (typeof window.abrirPase === 'function') window.abrirPase(); else aviso.hidden = false;
     });
-    /* «Tenerife Go a través del tiempo» (28 de diciembre de 2026): el juego es otra página, isla/, que pesa demasiado para
-       guardarla. Sin conexión no se sale de la app, y se dice. En la app de las tiendas la tarjeta no sale: isla/ no viaja
-       dentro (tools/app_preparar.js) y el enlace no llevaría a ningún sitio. */
-    $('tgp-juego').hidden = !!window.TGO_NATIVO;
-    $('tgp-juego-abrir').addEventListener('click', function (e) {
-      var sinRed = navigator.onLine === false;
-      $('tgp-juego-error').hidden = !sinRed;
-      if (sinRed) e.preventDefault();
-    });
+    /* El botón de «Tenerife Go a través del tiempo» estuvo aquí, el primero de «Cuenta», del 28 de diciembre de 2026 al
+       1 de enero de 2027 (nota 175). Jerome: «ahí en la cuenta no pinta nada». Ahora su tarjeta va en la bienvenida
+       (index.html, tgoJuego) y en el Inicio de los tres modos (modulos/modos.js). */
     $('tgp-tabs').addEventListener('click', function (e) { var b = e.target.closest('.tgp-tab'); if (b) irAPestana(b.dataset.pestana, false); });
     $('tgp-tabs').addEventListener('keydown', function (e) {
       var i = PESTANAS.indexOf(st.pestana), n = PESTANAS.length, j = null;
@@ -2691,11 +2683,6 @@ a.tgp-btn { text-decoration: none; }
   </div>
 
   <div class="tgp-pestana" role="tabpanel" id="tgp-p-cuenta" aria-labelledby="tgp-tab-cuenta" hidden>
-  <section class="tgp-card" id="tgp-juego">
-    <p class="tgp-note">Juego en tres dimensiones, en pruebas. De momento, solo en castellano.</p>
-    <a class="tgp-btn gold wide" id="tgp-juego-abrir" href="./isla/"><span>Tenerife Go a través del tiempo</span></a>
-    <p class="tgp-cuerpo-error" id="tgp-juego-error" role="alert" hidden>No se pudo abrir. Compruebe la conexión e inténtelo de nuevo.</p>
-  </section>
   <section class="tgp-card tgp-account" id="tgp-cuenta">
     <div class="tgp-card-head"><h2>Cuenta</h2></div>
     <div id="tgp-cuenta-who"></div>
@@ -2788,9 +2775,6 @@ a.tgp-btn { text-decoration: none; }
     ['#tgp-km-anotar-error', 'tx', 'perfilCuerpoError'],
     ['#tgp-isla h2', 'tx', 'perfilIsla'],
     ['#tgp-isla .tgp-sellos-titulo', 'tx', 'perfilSellos'],
-    ['#tgp-juego .tgp-note', 'tx', 'perfilJuegoIslaNota'],
-    ['#tgp-juego-abrir span', 'tx', 'perfilJuegoIsla'],
-    ['#tgp-juego-error', 'tx', 'perfilCuerpoError'],
     ['#tgp-cuenta h2', 'tx', 'perfilCuenta'],
     ['#tgp-nube-confirm p', 'tx', 'perfilNubeConsentimiento'],
     ['#tgp-nube-si span', 'tx', 'perfilNubeAcepto'],

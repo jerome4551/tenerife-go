@@ -17041,6 +17041,96 @@ antes, daba la página de error. Y el juego, abierto con su CSP y tocado su men�
 su sesión, y dice cuáles no ha repetido desde los últimos cambios: el viaje largo, la finca, los concursos, el reparto y el taxi, y la velocidad de
 carga de la ciudad. En los tres modos, apagados, el botón no está: «Cuenta» tiene ahí sus propias páginas.
 
+## «Tenerife Go a través del tiempo», a la vista: la bienvenida, el Inicio de los tres modos y «Más» (nota 175, 1 de enero de 2027)
+
+**Lo que pidió Jérôme.** «¿Dónde poner el juego en la aplicación? Recuerda que vamos a tener 3 modos diferentes […] que sea visible y que la
+gente tenga acceso un poco mejor, porque ahí en la cuenta no pinta nada.» Y: «Dibuja una buena portada de juego también». Vio la propuesta
+puesta sobre la app de verdad y la portada, pidió rehacer la portada («El jerome no me gusta como sale parece un dibujo mal hecho») y, con la
+segunda, dijo: «Si prepáralo».
+
+**Lo que había, y ningún control veía.** El botón estaba en «Cuenta», la tercera pestaña del perfil. Con un modo puesto, en el móvil, «Cuenta»
+ya no se abre (`abrirPerfil` lleva a «Mi viaje», y «Mi cuenta» y «Ajustes» son páginas de los modos): el juego no se podía abrir desde ningún
+sitio. La sección de arriba lo dejaba dicho en «Lo que no se ha probado»; `probar_perfil.js` lo miraba sin modo, y salía en verde. El día que
+los modos se encendieran para todos, el juego desaparecía del móvil.
+
+**Dónde está ahora.** Tres puertas, y una sola función que lo abre (`tgoJuego`, en el bloque de la bienvenida de `index.html`):
+
+- **La bienvenida**: una tarjeta pequeña, con una miniatura de la portada, entre «Comenzar» y «Iniciar sesión o crear cuenta». Es la puerta de
+  la app de siempre y la de las pantallas anchas. En la propuesta iba debajo de la entrada a la cuenta; se ha puesto encima porque esa entrada
+  no se enseña a quien ya ha iniciado sesión, y su hueco (que se reserva para que la pantalla no salte) quedaba en medio. La miniatura va
+  dentro de la página, como el emblema (8,9 kB en base64): no pide nada y sale sin conexión.
+- **El Inicio de los tres modos**, justo debajo de «Hoy en la isla» (`modulos/modos.js`, `juego()`): grande, con la portada, en «Modo aventura»
+  y en «Oro volcánico»; pequeña en «Jérôme le guía», que es el modo sencillo.
+- **«Más» › «Descubrir»**: el cuadro «Juego 3D», detrás de «Isla en 3D».
+- **Fuera de «Cuenta»**: la tarjeta, su código y sus dos filas de texto salen de `modulos/perfil.js`.
+
+Sin conexión no se sale de la app, y se dice (la fila `cocheErrorCarga`, que ya estaba): en la bienvenida, debajo de la tarjeta; en los modos,
+con su aviso de abajo.
+
+**Sin conexión, pero con el juego descargado.** Mientras se hacía esta nota, la conversación del juego preparaba su versión 45 (nota 176):
+se puede bajar entero y abre sin red, con su propio trabajador de servicio, que solo manda en `isla/`. Y avisó: el botón de «Cuenta» paraba
+a todo el que no tuviera red, también a quien lo tuviera descargado, y así nadie habría podido jugar sin conexión. Las puertas nuevas lo
+tienen en cuenta: el juego deja dicho en `localStorage` que está descargado (`tgo-isla-lista`, con su versión; lo pone `src/sinred.js`
+cuando la descarga está entera y lo quita si no, leído en el programa de la v45) y `tgoJuego.abrir()` lo mira. Sin red solo se para a quien
+no lo tiene. Sin la 176 la marca no existe y todo va como antes.
+
+**El orden con la 176.** La versión 45 cambia también «Volver a la app», en la página del juego: deja de ser un botón con su `onclick` y pasa
+a ser un enlace (su página ya no lleva guiones sueltos). `probar_juego.js` admite los dos, y se ha pasado con la página de hoy y con la de
+la v45. Pero la sección 1f de `probar_perfil.js` que hay en `main` lee ese `onclick` (j4): con la 176 puesta y la 175 sin poner, sale en
+rojo. Esta nota quita esa sección, así que lo suyo es poner la 175 antes que la 176, o las dos a la vez.
+
+**La app de las tiendas: sin juego, por ahora.** Jérôme preguntó si el juego no iba dentro. No: `isla/` pesa 98 MB, cambia a menudo y va en
+pruebas, y el paquete de la app son 53,3 MB (305 ficheros, medidos hoy con `app_preparar.js`; el documento del lanzamiento todavía dice los
+26,0 MB de octubre). La directriz 2.2 de Apple dice que las demos, las betas y las versiones de prueba no van en la App Store (leída el 1 de
+enero de 2027 en developer.apple.com/app-store/review/guidelines). Se le propuso dejarlo fuera mientras ponga «en pruebas», y lo aceptó. Con
+la marca `TGO_NATIVO` no sale ninguna de las tres puertas, y la portada no viaja en el paquete (`app_preparar.js` la deja fuera y lo coteja).
+
+**La bienvenida, en las pantallas bajas.** Con la tarjeta, la bienvenida pide unos 84 px más. En 320 × 568, o en un iPhone SE con las barras
+de Safari (375 × 553), ya iba justa, y con un modo puesto (la fila de estilos) la entrada a la cuenta se salía 6 px por abajo. Como va
+centrada, lo que sobra se corta por los dos lados. Ahora el contenido no pasa del alto de la pantalla y quien cede es el emblema, que se
+encoge entero (`object-fit: contain`), nunca por debajo de 112 px. Donde todo cabía, nada cambia.
+
+**Los textos.** Nueve filas nuevas en `UI_TX` (`juegoTitulo`, que es la fila que tenía el botón, tal cual; `juegoEtiqueta`, `juegoCorto`,
+`juegoJugar`, `juegoInvita`, `juegoSub`, `juegoTiempo`, `juegoNuevo` y `juegoIdioma`) y dos menos en `PERFIL_UI` (467): 70 tablas, 5331 filas
+y 7.876. «En pruebas» y «solo en castellano» salen de la nota que llevaba el botón, con sus mismas palabras en cada idioma. «Solo en
+castellano» se enseña en los otros diez idiomas, y no en castellano. Sin revisor nativo.
+
+**La portada.** Hecha en código, sin fotos: un mismo Teide y dos tiempos, la isla de los siglos II a IV de noche y la de hoy de día, con
+Jérôme volando entre las dos. Jérôme es el de cuerpo entero de «Su cuerpo», dibujado por su propio motor (`modulos/entrenador.js`) en una
+postura de vuelo. En el lado de los siglos II a IV solo sale lo que el juego ya tiene: la cueva con el fuego, cabras, drago, cardón, palmera
+canaria y el guirre. En la app va su versión ancha (`modulos/modos/juego-portada.webp`, 1056 × 480, 47 kB) y una miniatura.
+
+**Comprobado.** `tools/probar_juego.js`, nuevo, 50 controles: los textos; la tarjeta de la bienvenida en once idiomas y ocho
+pantallas (de 320 × 568 a 1280 × 800), con la app de siempre y con un modo puesto; tocarla sin conexión, con ella y con el juego descargado;
+la tarjeta del Inicio y el cuadro de «Más» en los tres modos, once idiomas y tres anchos; los modos apagados; la app de las tiendas; y
+«Cuenta». Con diecisiete averías a propósito, sale en rojo en todas (pasadas antes del último retoque de la prueba, el que admite el enlace de la v45). `probar_perfil.js` cambia su sección 1f (en «Cuenta» ya no queda nada
+del juego), `auditar_perfil.js` cuenta 467 filas y `app_preparar.js --comprobar` gana un control.
+
+Sobre el árbol final, en verde, los controles que tocan lo que cambia: `probar_juego.js` (50), `probar_modos.js` (82), `probar_modos_hoy.js`
+(125), `probar_cuenta.js` (239), `auditar_sw.js` (158), `app_preparar.js --comprobar`, `probar_app.js`,
+`probar_instalar.js` (79 de 79), `probar_csp.js` (80), `probar_errores_callados.js`, `auditar_arranque.js`, `auditar_desborde.js`,
+`auditar_sin_traducir.js`, `auditar_escrituras.js`, `auditar_xss.js`, `auditar_idiomas_fuera.js`, `auditar_registro.js`, `auditar_idioma.js` en los once
+idiomas (0 hallazgos), `auditar_fuente_ro.py`, `auditar_fuente_pl.js`, `auditar_cirilico.py`, `auditar_claves_tx.js`, `auditar_perfil.js`,
+`auditar_seguridad.py`, `auditar_app_store.js`, `auditar_manifiesto.js`, `auditar_web.js`, `auditar_readme.js` y `barrido_idiomas.js`.
+
+Seis pruebas largas, que entre todas pasan de dos horas, pasaron antes del último cambio y no se han repetido: `probar_modos_cuenta.js`
+(149), `probar_modos_viaje.js` (158), `probar_modos_sos.js` (142), `probar_modos_dia.js` (133), `probar_modos_cuerpo.js` (76) y
+`probar_perfil.js` (158; esta, antes también de mover el dibujo `play`: al ir a repetirla se puso a esperar a que pasara la
+medianoche, como tiene mandado). El último cambio son las líneas de `tgoJuego.abrir()` que dejan pasar a quien tiene el juego descargado;
+ninguna de las seis las toca. Ese cambio puso en rojo, y con razón, el control de `app_preparar.js` que mira la función por su texto:
+está al día (mira que lo primero de `abrir()` sea la marca de la app de las tiendas).
+
+`probar_modos_cuenta.js` salió en rojo la primera vez, y con razón: el dibujo `play` (el triángulo de «Jugar») estaba ya en
+`modulos/modos-sos.js`, y dos trozos no pueden declarar el mismo. Ahora está una sola vez, en `modulos/modos.js`, que es donde se pinta
+primero. Y una de las averías (sin conexión, la tarjeta saca de la app) paraba `probar_juego.js` con un error en vez de ponerlo en rojo:
+corregido, ahora lo dice.
+
+**Lo que no se ha probado.** Un iPhone ni un Android de verdad: todo ha pasado por Chromium. Los textos nuevos, sin revisor nativo en los
+otros diez idiomas. La auditoría entera (`tools/auditar.sh`) no se ha pasado: solo los controles de arriba. Abrir el juego de verdad sin red,
+ya descargado, desde una tarjeta: la versión 45 no estaba en `main`, y aquí se ha mirado lo que decide la app (con la marca pasa, sin ella
+no), no el juego sin red, que tiene sus propias pruebas. Y la nota 174 (el cielo en los tres modos), que toca también `modulos/modos.js`,
+no estaba entregada: la que llegue después entra con `git am -3`.
+
 ## Jérôme, el entrenador: el bloque 24 y seis arreglos de animación (notas 156 y 160, 25 y 26 de diciembre)
 
 **La nota 156: 27 vídeos más.** Los ejercicios «con botellas o garrafas» de piernas, glúteos y abdomen. De 799 a 826

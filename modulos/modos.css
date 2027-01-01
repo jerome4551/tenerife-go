@@ -137,6 +137,24 @@ html.mo-movil[data-vista="inicio"] #mo-inicio, html.mo-movil[data-vista="mas"] #
 .mo-ch.amarillo { border-color: rgb(250 204 21 / .7); } .mo-ch.naranja { border-color: rgb(251 146 60 / .85); } .mo-ch.rojo { border-color: rgb(239 68 68 / .95); }
 .mo-ch.amarillo .mo-ic { color: rgb(var(--m-av-t, 253 224 71)); } .mo-ch.naranja .mo-ic { color: rgb(var(--m-av-t, 251 146 60)); } .mo-ch.rojo .mo-ic { color: rgb(var(--m-pe-t, 248 113 113)); }
 
+/* El juego «Tenerife Go a través del tiempo» (nota 175), debajo de «Hoy en la isla»: la tarjeta con su portada. Las letras
+   van sobre un velo oscuro fijo, que no cambia con el modo: la portada es siempre la misma. La pequeña (.ch), para «Jérôme le guía» */
+.mo-capa .mo-jg { position: relative; display: block; width: calc(100% - 40px); margin: 16px 20px 0; min-height: 150px; aspect-ratio: 350 / 150; border-radius: var(--mo-r); overflow: hidden; background: #10183a; color: #fff; text-align: left; }
+.mo-jg > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 24%; }
+.mo-jg .eti { position: absolute; left: 10px; top: 10px; max-width: calc(100% - 20px); padding: 4px 10px 5px; border-radius: 13px; background: rgb(6 10 28 / .8); font-size: .72rem; font-weight: 700; letter-spacing: .02em; line-height: 1.25; }
+.mo-jg .tx { position: absolute; inset: auto 0 0 0; display: flex; align-items: flex-end; justify-content: space-between; gap: 10px; padding: 40px 14px 12px; background: linear-gradient(180deg, rgb(6 10 28 / 0), rgb(6 10 28 / .78) 46%, rgb(6 10 28 / .92)); }
+.mo-jg .t { min-width: 0; }
+.mo-jg b { display: block; font-family: var(--mo-tit); font-weight: var(--mo-peso); font-size: 1.16rem; line-height: 1.14; text-shadow: 0 1px 3px rgb(0 0 0 / .55); }
+.mo-jg small { display: block; margin-top: 3px; font-size: .78rem; font-weight: 400; line-height: 1.25; }
+.mo-jg .ir { flex: none; display: inline-flex; align-items: center; gap: 6px; min-height: 38px; padding: 0 15px; border-radius: 999px; background: rgb(var(--m-ac)); color: rgb(var(--m-sac)); font-weight: 700; font-size: .94rem; }
+.mo-jg .ir .mo-ic { width: 14px; height: 14px; fill: currentColor; }
+.mo-capa .mo-jg.ch { display: flex; align-items: stretch; min-height: 88px; aspect-ratio: auto; background: rgb(var(--m-f1)); color: rgb(var(--m-tx)); box-shadow: 0 1px 2px rgb(var(--m-tx) / .1), 0 0 0 1px rgb(var(--m-tx) / .07); }
+.mo-jg.ch > img { position: static; flex: none; width: clamp(96px, 34%, 132px); height: auto; min-height: 88px; object-position: 86% 34%; }
+.mo-jg.ch .t { flex: 1 1 auto; display: flex; flex-direction: column; justify-content: center; padding: 12px 4px 12px 14px; }
+.mo-jg.ch b { font-size: 1.05rem; line-height: 1.2; text-shadow: none; }
+.mo-jg.ch small { font-size: .84rem; color: rgb(var(--m-tx2)); }
+.mo-jg.ch .mo-ir { flex: none; align-self: center; width: 20px; height: 20px; margin-right: 12px; color: rgb(var(--m-tx2)); }
+
 /* ── INICIO · AVENTURA ── */
 .mo-av-cielo { position: absolute; inset: 0 0 auto 0; height: calc(var(--mo-arriba) + 306px); background: #303391; overflow: hidden; }
 .mo-av-cielo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 70% 100%; }

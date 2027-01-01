@@ -282,6 +282,12 @@ control probar_favoritos_nube.js node tools/probar_favoritos_nube.js "$PUERTO"
 # nota 168 (26 de diciembre de 2026): «Su cuerpo» en los tres modos. La portada y las nueve páginas, por dentro la pantalla de siempre; el
 # botón «atrás», la abra quien la abra; las series y las comidas, las mismas; cinco anchos en once idiomas y el contraste
 control probar_modos_cuerpo.js node tools/probar_modos_cuerpo.js "$PUERTO"
+echo; echo "════════ el juego «Tenerife Go a través del tiempo»: la tarjeta de la bienvenida, la del Inicio de los tres modos y el cuadro de «Más» ════════"
+# Desde el 1 de enero de 2027 (nota 175). El boton del juego estaba en «Cuenta», y con un modo puesto, en el movil, no
+# salia en ningun sitio: «Cuenta» ya no se abre alli, y ningun control lo veia (el de probar_perfil.js lo miraba sin modo).
+# Sus tres puertas, en los once idiomas y de 320 x 568 a 1280 x 800: que caben, que abren el juego, que sin conexion no
+# sacan de la app y lo dicen, y que en la app de las tiendas no sale ninguna
+control probar_juego.js node tools/probar_juego.js "$PUERTO"
 echo; echo "════════ lo que queda encima de cada panel del mapa, en un iPhone y en un Android ════════"
 # Desde el 20 de noviembre de 2026 (prueba de los dos moviles, bloque 3): la Leyenda, el 🏆, la ⓘ y los enlaces de
 # abajo se pintaban encima del panel de guaguas, y en el iPhone el panel subia por debajo de la barra de arriba, con

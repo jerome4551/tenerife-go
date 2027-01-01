@@ -189,6 +189,10 @@
     'info': '<circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/>',
     'trophy': '<path d="M10 14.66V17a1 1 0 0 1-1 1 2 2 0 0 0-2 2v2"/><path d="M14 14.66V17a1 1 0 0 0 1 1 2 2 0 0 1 2 2v2"/><path d="M17.916 10H19.5A2.5 2.5 0 0 0 22 7.5V5a1 1 0 0 0-1-1h-3"/><path d="M4 22h16"/><path d="M6 9a6 6 0 0 0 12 0V3a1 1 0 0 0-1-1H7a1 1 0 0 0-1 1z"/><path d="M6.084 10H4.5A2.5 2.5 0 0 1 2 7.5V5a1 1 0 0 1 1-1h3"/>',
     'dices': '<rect width="12" height="12" x="2" y="10" rx="2" ry="2"/><path d="m17.92 14 3.5-3.5a2.24 2.24 0 0 0 0-3l-5-4.92a2.24 2.24 0 0 0-3 0L10 6"/><path d="M6 18h.01"/><path d="M10 14h.01"/><path d="M15 6h.01"/><path d="M18 9h.01"/>',
+    /* el juego (nota 175): el mando, para su cuadro de «Más», y el triangulo de «Jugar». «play» estaba en modulos/modos-sos.js (lo usan
+       tambien el SOS y el pase): vive aqui desde que la tarjeta del Inicio lo pinta antes de que lleguen los trozos */
+    'gamepad-2': '<line x1="6" x2="10" y1="11" y2="11"/><line x1="8" x2="8" y1="9" y2="13"/><line x1="15" x2="15.01" y1="12" y2="12"/><line x1="18" x2="18.01" y1="10" y2="10"/><path d="M17.32 5H6.68a4 4 0 0 0-3.978 3.59l-.017.152C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258q-.01-.075-.017-.151A4 4 0 0 0 17.32 5"/>',
+    'play': '<path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"/>',
     'ticket': '<path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/><path d="M13 5v2"/><path d="M13 17v2"/><path d="M13 11v2"/>',
     'binoculars': '<path d="M10 10h4"/><path d="M19 7V4a1 1 0 0 0-1-1h-2a1 1 0 0 0-1 1v3"/><path d="M20 21a2 2 0 0 0 2-2v-3.851c0-1.39-2-2.962-2-4.829V8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v11a2 2 0 0 0 2 2z"/><path d="M22 16H2"/><path d="M4 21a2 2 0 0 1-2-2v-3.851c0-1.39 2-2.962 2-4.829V8a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v11a2 2 0 0 1-2 2z"/><path d="M9 7V4a1 1 0 0 0-1-1H6a1 1 0 0 0-1 1v3"/>',
     'footprints': '<path d="M4 16v-2.38C4 11.5 2.97 10.5 3 8c.03-2.72 1.49-6 4.5-6C9.37 2 10 3.8 10 5.5c0 3.11-2 5.66-2 8.68V16a2 2 0 1 1-4 0"/><path d="M20 20v-2.38c0-2.12 1.03-3.12 1-5.62-.03-2.72-1.49-6-4.5-6C14.63 6 14 7.8 14 9.5c0 3.11 2 5.66 2 8.68V20a2 2 0 1 0 4 0"/><path d="M16 17h4"/><path d="M4 13h4"/>',
@@ -314,6 +318,7 @@
     cuerpo: function () { window.abrirCuerpo().catch(function () { aviso(tx('cocheErrorCarga')); }); },   // si no llega, se dice
     pase: function () { window.abrirPase(); },
     isla3d: function () { toca('isla3d-btn'); },
+    juego: function () { if (!hayJuego() || !window.tgoJuego.abrir()) aviso(tx('cocheErrorCarga')); },   // sin conexion no se sale de la app, y se dice
     logros: function () { var b = D.querySelector('.tg-trophy-fab'); if (b) b.click(); },
     /* los tres llevan a sus paginas cuando llegan modos-viaje.js y modos-cuenta.js; hasta entonces, a lo de siempre */
     viaje: function () { window.abrirPerfil(); },
@@ -405,6 +410,21 @@
     return out;
   }
   function franja() { return h('div', { cls: 'mo-hoy' }, [h('h2', { txt: T('modoHoy') }), h('div', { cls: 'mo-fila' }, hoy())]); }
+  /* ── EL JUEGO ── «Tenerife Go a través del tiempo» (nota 175, 1 de enero de 2027). Jerome: «que sea visible y que la
+     gente tenga acceso un poco mejor, porque ahí en la cuenta no pinta nada». Su tarjeta va en el Inicio de los tres modos,
+     justo debajo de «Hoy en la isla»: grande, con la portada, en «Modo aventura» y en «Oro volcánico»; pequeña en «Jérôme
+     le guía», que es el modo sencillo. Y un cuadro en «Más». El juego es otra pagina (isla/): la abre tgoJuego, de
+     index.html, que tambien atiende la tarjeta de la bienvenida. En la app de las tiendas no hay juego (isla/ no viaja
+     dentro) y aqui no sale nada. Va en pruebas y solo en castellano: en los otros diez idiomas, la tarjeta lo dice. */
+  function hayJuego() { try { return !!window.tgoJuego && window.tgoJuego.hay(); } catch (e) { return false; } }
+  function juego(chica) {
+    if (!hayJuego()) return null;
+    var img = h('img', { src: DIR + 'juego-portada.webp', alt: '', width: 1056, height: 480 });
+    var otro = idioma() === 'es' ? null : h('small', { txt: T('juegoIdioma') });
+    if (chica) return bt({ cls: 'mo-jg ch', toque: abre('juego') }, [img, h('span', { cls: 't' }, [h('b', { txt: T('juegoInvita') }), h('small', { txt: T('juegoSub') }), otro]), ic('chevron-right', 'mo-ir')]);
+    return bt({ cls: 'mo-jg', toque: abre('juego') }, [img, h('span', { cls: 'eti', txt: T('juegoEtiqueta') }), h('span', { cls: 'tx' }, [h('span', { cls: 't' }, [h('b', { txt: T('juegoTitulo') }), otro]), h('span', { cls: 'ir' }, [ic('play'), T('juegoJugar')])])]);
+  }
+  function ponerJuego(c, chica) { var j = juego(chica); if (j) c.appendChild(j); }
   function refrescarHoy() {
     var f = D.querySelector('#mo-inicio .mo-fila'); if (!f) return;
     var x = f.scrollLeft; f.textContent = ''; hoy().forEach(function (c) { f.appendChild(c); }); f.scrollLeft = x;
@@ -494,6 +514,7 @@
       h('div', { cls: 'mo-sub' }, [h('span', { txt: T('modoDescubra') }), bt({ cls: 'mo-chat', 'aria-label': T('modoPreguntarJ'), toque: abre('chat') }, ic('message-square-text'))]),
       bt({ cls: 'mo-gordo', toque: abre('organiza') }, [h('span', { txt: T('modoPreparar') }), ic('route')]),
       franja(),
+      juego(),
       h('div', { cls: 'mo-rej' }, [
         tarjeta('map', 'mo-c1', 'modoExplorar', T('modoLugares', { n: cuantos() }), function () { ir('mapa'); }),
         tarjeta('star', 'mo-c2', 'modoRetos', logros() || T('modoRetosTxt'), abre('logros')),
@@ -523,6 +544,7 @@
       circulo('bus', 'modoGuaguas', abre('guaguas')), circulo('moon', 'modoCielo', abre('cielo'))
     ]));
     c.appendChild(franja());
+    ponerJuego(c);
     c.appendChild(h('div', { cls: 'mo-cabez' }, [h('h2', { txt: T('modoParaDescubrir') }), bt({ cls: 'mo-lnk', toque: abre('categorias'), txt: T('modoVerTodo') })]));
     /* lo que se propone mira si el lugar esta abierto, tambien aqui (lugarSugerible, la regla de toda la app); el Teide, de reserva (nota 155) */
     c.appendChild(h('div', { cls: 'mo-fotos' }, ['teresitas', 'ciudad-laguna', 'roques-garcia', 'el-medano', 'teide'].filter(function (id) { return lugarSugerible(lugar(id)); }).slice(0, 4).map(foto)));
@@ -538,6 +560,7 @@
       h('img', { src: DIR + 'jero-guia.webp', alt: '', width: 476, height: 594 })
     ]));
     c.appendChild(franja());
+    ponerJuego(c, true);
     c.appendChild(h('div', { cls: 'mo-lis' }, [
       fila('compass', 'modoDescubrir', T('modoDescubrirTxt'), abre('categorias')), fila('route', 'modoPrepararDia', T('modoPrepararDiaTxt'), abre('organiza')),
       fila('bus', 'modoMoverme', T('modoMovermeTxt'), abre('guaguas')), fila('dumbbell', 'modoEntrenarJ', T('modoEntrenarTxt'), abre('cuerpo'))
@@ -561,7 +584,7 @@
     c.appendChild(h('section', { cls: 'mo-tria' }, [azul('user', T('modoMiCuenta'), 'cuenta'), azul('backpack', T('modoMiViaje'), 'viaje'), azul('dumbbell', T('modoEntrenar'), 'cuerpo')]));
     c.appendChild(grupo('modoGrMoverse', [azul('bus', T('modoGuaguas'), 'guaguas'), azul('route', T('modoAB'), 'ab'), azul('fuel', T('modoGasolina'), 'gasolina'), azul('car', T('modoCoche'), 'coche'), azul('clipboard-check', T('antesTitulo'), 'antes'), azul('life-buoy', T('modoSos'), 'sos', 'mo-pel')]));
     c.appendChild(grupo('modoHoy', [azul('thermometer-sun', T('modoTiempo'), 'tiempo'), azul('waves', T('modoMar'), 'mar'), azul('triangle-alert', T('modoAvisos'), 'avisos'), azul('party-popper', T('modoFiestas'), 'fiestas'), azul('telescope', T('modoCielo'), 'cielo')]));
-    c.appendChild(grupo('modoGrDescubrir', [azul('compass', T('modoDescubrir'), 'categorias'), azul('dices', T('modoSorpresa'), 'sorpresa'), b3 && !b3.hidden ? azul('mountain', T('modo3D'), 'isla3d') : null, azul('ticket', T('paseTitulo'), 'pase'), azul('trophy', T('ariaLogros'), 'logros'), azul('list', T('modoLeyenda'), 'leyenda')]));
+    c.appendChild(grupo('modoGrDescubrir', [azul('compass', T('modoDescubrir'), 'categorias'), azul('dices', T('modoSorpresa'), 'sorpresa'), b3 && !b3.hidden ? azul('mountain', T('modo3D'), 'isla3d') : null, hayJuego() ? azul('gamepad-2', T('juegoCorto'), 'juego') : null, azul('ticket', T('paseTitulo'), 'pase'), azul('trophy', T('ariaLogros'), 'logros'), azul('list', T('modoLeyenda'), 'leyenda')]));
     c.appendChild(grupo('modoGrJerome', [azul('message-square-text', T('modoPreguntar'), 'chat'), azul('map-pin', T('modoVisita'), 'visita')]));
     c.appendChild(grupo('modoGrCuenta', [azul('palette', T('modoApariencia'), 'apariencia'), azul('settings', T('modoAjustes'), 'ajustes'), azul('languages', T('modoIdioma'), 'idioma'), D.querySelector('.pwa-fab') ? azul('info', T('modoInfo'), 'info') : null]));
     /* lo legal, que en la app de siempre va encima del mapa: la politica, su pagina web, borrar la cuenta y las fotos */

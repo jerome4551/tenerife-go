@@ -126,7 +126,9 @@ const CARPETAS = [
   /* y los tres modos (24 de diciembre de 2026, nota 154): su hoja, sus dibujos y sus letras. Van aunque esten apagados
      (MODOS_PUBLICO, en index.html): asi se pueden probar tambien en la app antes de encenderlos */
   ['modulos', f => /^modos(-[a-z]+)?\.css$/.test(f)],
-  ['modulos/modos', f => /\.(webp|svg)$/.test(f)],
+  /* menos la portada del juego (1 de enero de 2027, nota 175): «Tenerife Go a través del tiempo» no va en la app de las
+     tiendas (isla/ no viaja dentro, y con la marca ninguna de sus tarjetas sale), asi que su portada tampoco */
+  ['modulos/modos', f => /\.(webp|svg)$/.test(f) && !/^juego-/.test(f)],
   ['vendor/fuentes-modos', f => /\.woff2$/.test(f)],
   /* y los trozos del video de los ejercicios (16 de noviembre de 2026): las coreografias van por grupos en
      modulos/entrenador/<grupo>.<huella>.js y el motor (modulos/entrenador.js) las pide al abrir una ficha.
@@ -362,7 +364,8 @@ function comprobar(montado) {
      service worker, los controles, los robots, las carpetas de trabajo y
      las fuentes de los idiomas, los documentos, los registros, las tablas
      de Supabase, las claves de nadie) */
-  const NUNCA = /^(sw\.js|tools\/|\.github\/|supabase\/|registro\/|chk\/|app\/|capturas-app-store\/|capturas-google-play\/|datos\/(osm-geofabrik|auditoria-osm|entregas|gasolineras\/|verificado\.json|app-store|google-play)|idiomas\/(pl-fuente|pl-lugares|ro-fuente|glosario-cat|paginas|privacidad|borrar-cuenta|castellano-aceptado|pantalla-aceptado|etiquetas-sin-traducir)|faq\/(fuente|indice\.json)|frases\.json|enviar-notificacion\.js|consulta-overpass|og-image|.*\.(md|py|sh|sql|overpassql|env|pem|key)$)/;
+  /* (nota 175) ni el juego: ni isla/ ni su portada (modulos/modos/juego-portada.webp) */
+  const NUNCA = /^(sw\.js|tools\/|\.github\/|supabase\/|registro\/|chk\/|app\/|isla\/|modulos\/modos\/juego-|capturas-app-store\/|capturas-google-play\/|datos\/(osm-geofabrik|auditoria-osm|entregas|gasolineras\/|verificado\.json|app-store|google-play)|idiomas\/(pl-fuente|pl-lugares|ro-fuente|glosario-cat|paginas|privacidad|borrar-cuenta|castellano-aceptado|pantalla-aceptado|etiquetas-sin-traducir)|faq\/(fuente|indice\.json)|frases\.json|enviar-notificacion\.js|consulta-overpass|og-image|.*\.(md|py|sh|sql|overpassql|env|pem|key)$)/;
   const sobran = montado.copiados.filter(f => NUNCA.test(f));
   ok(sobran.length === 0 && montado.copiados.length >= 80 && !fs.existsSync(path.join(WWW, 'sw.js')) && !fs.existsSync(path.join(WWW, 'tools')),
      'y nada mas: ni sw.js, ni controles, ni robots, ni carpetas de trabajo, ni documentos, ni claves (' + montado.copiados.length + ' ficheros cotejados contra la lista de lo que nunca viaja)', sobran.join(', '));
@@ -386,6 +389,15 @@ function comprobar(montado) {
   ok(/if \(window\.TGO_NATIVO\) return fetch\(DETALLE_URL\)/.test(index) && /if \(window\.TGO_NATIVO\) return Promise\.resolve\(null\);/.test(index),
      'el mapa detallado: con la marca viaja dentro (nada que descargar ni borrar)');
   ok(/emailRedirectTo: window\.TGO_NATIVO \? TGO_BASE_VIVA :/.test(index), 'el correo de confirmacion de la cuenta vuelve a la web viva, no a capacitor://');
+  /* (1 de enero de 2027, nota 175) el juego «Tenerife Go a través del tiempo» no va en la app de las tiendas: con la marca
+     no sale ninguna de sus tarjetas (la de la bienvenida y las de los tres modos preguntan a tgoJuego.hay) ni se abre nada, y
+     ni isla/ ni su portada viajan. Que de verdad no salen lo mira tools/probar_juego.js, en un navegador. De abrir() se mira
+     que lo primero sea la marca: lo que venga detras (sin conexion, el juego descargado) no cuenta en la app de las tiendas */
+  ok(/hay: function \(\) \{ return !window\.TGO_NATIVO; \},/.test(index) && /abrir: function \(\) \{\s+if \(window\.TGO_NATIVO \|\| [^\n]*\) return false;/.test(index)
+     && /if \(j && !window\.tgoJuego\.hay\(\)\) j\.hidden = true;/.test(index)
+     && /function hayJuego\(\) \{ try \{ return !!window\.tgoJuego && window\.tgoJuego\.hay\(\); \}/.test(lee('modulos/modos.js'))
+     && existe('modulos/modos/juego-portada.webp') && !enWww('modulos/modos/juego-portada.webp') && !fs.existsSync(path.join(WWW, 'isla')),
+     'el juego no va en la app: con la marca no salen sus tarjetas ni se abre nada, y ni isla/ ni su portada viajan');
   for (const ruta of ['datos/precios-gasolineras.json', 'datos/gasolineras-municipio.json', 'datos/titsa-horarios.json']) {
     ok(new RegExp("tgoFetchDatos\\('" + ruta.replace(/[./]/g, '\\$&') + "'").test(index), ruta + ' se pide con tgoFetchDatos');
   }

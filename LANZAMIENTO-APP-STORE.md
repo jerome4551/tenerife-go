@@ -31,6 +31,7 @@ pone al principio de `index.html`: `window.TGO_NATIVO = true`. Con ella:
 | La CSP | `connect-src 'self' …` | `connect-src` lleva además `https://tenerifego.app`, para esos datos. |
 | El asistente | Sus respuestas | En cuatro, la suya (`faq/fuente/nativo/respuestas.json`, once idiomas): «¿Funciona sin conexión?» (desde la primera vez; «Satélite» y «Topo» con red), «¿Cómo instalo la app?» (ya está instalada: nada de navegador ni de otras plataformas, directriz 2.3.10), «¿Qué datos guarda la app?» (sin las notificaciones, que en la app no hay) y «¿Puedo recibir una frase cada mañana?» (no manda notificaciones). |
 | Sin permiso para la cámara o los sensores | «Se puede dar en los ajustes del navegador» | Sin esa frase (`cieloCamaraPermisoApp`, `cieloSensoresPermisoApp`): dónde se vuelve a dar en iOS se mira en el iPhone (§7, 1). |
+| El juego «Tenerife Go a través del tiempo» (`isla/`) | Lo abren la tarjeta de la bienvenida y, en los tres modos, la del Inicio y el cuadro «Juego 3D» de «Más» | No hay juego (1 de enero de 2027, nota 175; Jérôme: la de la tienda, «sin juego por ahora»): `isla/` pesa 98 MB, cambia a menudo y va en pruebas, y no viaja dentro. Con la marca no sale ninguna de sus tarjetas (`tgoJuego.hay()`), y su portada tampoco viaja. Lo miran `app_preparar.js --comprobar` y `tools/probar_juego.js`. |
 
 Todo lo demás (el mapa, las 191 líneas, los 1169 lugares, el cielo entero
 con «Apunta al cielo», los satélites, la noche guiada, el sistema solar, la

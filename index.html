@@ -4953,6 +4953,13 @@ var MODOS_PUBLICO = false;
     -webkit-user-drag: none;
     user-select: none;
   }
+  /* Pantallas bajas (1 de enero de 2027, nota 175). Con la tarjeta del juego la bienvenida pide unos 84 px más de
+     alto, y en un teléfono bajo (320 × 568, o un iPhone SE con las barras de Safari: 375 × 553) ya iba justa: como va
+     centrada, lo que sobra se corta por arriba y por abajo. Ahora el contenido no pasa del alto de la pantalla y quien
+     cede es el emblema, que se encoge lo justo, entero (object-fit), y nunca por debajo de 112 px. Si ni así cabe, lo
+     que se corta es el emblema por arriba, no los botones (flex-end). Donde todo cabía, nada cambia. */
+  .v19-welcome-inner { max-height: calc(100% - 2 * max(6px, env(safe-area-inset-top, 0px))); justify-content: flex-end; }
+  .v19-emblem { flex: 0 1 auto; min-height: 112px; object-fit: contain; }
   /* Punto 8: al cerrar, el logo se encoge hacia el mapa (crossfade) */
   .v19-welcome.hidden .v19-emblem { transform: scale(0.86); }
   .v19-welcome.hidden .v19-w-btn,
@@ -5076,6 +5083,30 @@ var MODOS_PUBLICO = false;
   }
   .v19-w-cuenta.lista { visibility: visible; animation: v19RiseIn 0.7s ease 1.6s backwards; }
   .v19-welcome.hidden .v19-w-cuenta { transform: translateY(10px); }
+
+  /* El juego «Tenerife Go a través del tiempo» (1 de enero de 2027, nota 175; Jerome: «que sea visible y que la
+     gente tenga acceso un poco mejor, porque ahí en la cuenta no pinta nada»). Una tarjeta pequeña entre «Comenzar» y
+     la entrada a la cuenta: así no deja un hueco a quien ya ha iniciado sesión, que no ve esa entrada. Es la puerta
+     del juego en la app de siempre y en las pantallas anchas; en los tres modos, además, va en su Inicio
+     (modulos/modos.js). En la app de las tiendas no sale: allí no hay juego (isla/ no viaja dentro). La tercera línea,
+     «Solo en castellano», es para los otros diez idiomas: el juego va en pruebas y todavía no está traducido. */
+  .v19-w-juego {
+    flex: none; display: flex; align-items: stretch; width: min(100%, 332px); margin-top: 14px; padding: 0; overflow: hidden;
+    border: 1px solid rgba(212,175,55,0.42); border-radius: 16px; background: rgba(255,255,255,0.05); color: #f0ece4;
+    font-family: 'DM Sans', sans-serif; text-align: left; cursor: pointer; transition: transform 0.45s ease;
+    -webkit-tap-highlight-color: transparent; animation: v19RiseIn 0.7s ease 1.5s backwards;
+  }
+  .v19-w-juego[hidden] { display: none; }
+  .v19-w-juego img { flex: none; width: clamp(88px, 29vw, 112px); height: auto; min-height: 68px; object-fit: cover; object-position: 38% 30%; }
+  .v19-w-juego-t { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; justify-content: center; padding: 9px 6px 10px 13px; }
+  .v19-w-juego em { font-style: normal; font-size: 0.66rem; font-weight: 700; line-height: 1.3; letter-spacing: 0.13em; text-transform: uppercase; color: #F5C76B; }
+  .v19-w-juego b { margin-top: 2px; font-family: 'Cormorant Garamond', serif; font-size: clamp(1.04rem, 4.7vw, 1.16rem); font-weight: 700; line-height: 1.1; }
+  .v19-w-juego small { display: none; margin-top: 3px; font-size: 0.74rem; line-height: 1.25; color: #d6d0c2; }
+  html:not([lang="es"]) .v19-w-juego small { display: block; }
+  .v19-w-juego svg { flex: none; align-self: center; width: 18px; height: 18px; margin-right: 11px; color: #F5C76B; }
+  .v19-welcome.hidden .v19-w-juego { transform: translateY(10px); }
+  .v19-w-juego-error { width: min(100%, 332px); margin-top: 8px; font-family: 'DM Sans', sans-serif; font-size: 0.8rem; line-height: 1.3; color: #ffb9ad; }
+  @media (prefers-reduced-motion: reduce) { .v19-w-juego { animation: none; } }
 
   /* Firma del autor en la pantalla de bienvenida */
   .v19-signature {
@@ -10087,6 +10118,22 @@ Object.assign(UI_TX, {
   "authLema": {"es": "Guarde sus favoritos y téngalos en todos sus dispositivos.", "en": "Save your favourites and have them on all your devices.", "fr": "Enregistrez vos favoris et retrouvez-les sur tous vos appareils.", "de": "Speichern Sie Ihre Favoriten und nutzen Sie sie auf allen Ihren Geräten.", "it": "Salvi i Suoi preferiti per averli su tutti i Suoi dispositivi.", "nl": "Bewaar uw favorieten en gebruik ze op al uw apparaten.", "zh": "保存您的收藏，并在您的所有设备上使用。", "zht": "儲存您的收藏，並在您的所有裝置上使用。", "bg": "Запазете любимите си и ги ползвайте на всичките си устройства.", "pl": "Ulubione można zapisać i mieć na wszystkich swoich urządzeniach.", "ro": "Salvați-vă favoritele și le veți avea pe toate dispozitivele dumneavoastră."},
   "bienvenidaCuenta": {"es": "Iniciar sesión o crear cuenta", "en": "Log in or sign up", "fr": "Se connecter ou créer un compte", "de": "Anmelden oder registrieren", "it": "Accedi o registrati", "nl": "Inloggen of registreren", "zh": "登录或注册", "zht": "登入或註冊", "bg": "Вход или регистрация", "pl": "Zaloguj się lub załóż konto", "ro": "Conectare sau creare cont"},
   "authVerContrasena": {"es": "Mostrar la contraseña", "en": "Show password", "fr": "Afficher le mot de passe", "de": "Passwort anzeigen", "it": "Mostra la password", "nl": "Wachtwoord tonen", "zh": "显示密码", "zht": "顯示密碼", "bg": "Показване на паролата", "pl": "Pokaż hasło", "ro": "Afișați parola"}
+});
+/* El juego «Tenerife Go a través del tiempo» (1 de enero de 2027, nota 175): sale de la pestaña «Cuenta» y se pone a
+   la vista. Son los textos de su tarjeta en la bienvenida (juegoNuevo, juegoTiempo) y en el Inicio de los tres modos
+   (modulos/modos.js: juegoEtiqueta, juegoTitulo y juegoJugar en la grande; juegoInvita y juegoSub en la pequeña), y
+   el de su cuadro de «Más» (juegoCorto). juegoTitulo es la fila que tenía el botón de «Cuenta», tal cual. El juego va
+   en pruebas y solo en castellano: juegoIdioma lo dice en los otros diez idiomas (en castellano no se enseña). */
+Object.assign(UI_TX, {
+  "juegoTitulo": {"es": "Tenerife Go a través del tiempo", "en": "Tenerife Go through time", "fr": "Tenerife Go à travers le temps", "de": "Tenerife Go im Lauf der Zeit", "it": "Tenerife Go attraverso il tempo", "nl": "Tenerife Go door de tijd", "zh": "Tenerife Go 穿越时空", "zht": "Tenerife Go 穿越時空", "bg": "Tenerife Go през времето", "pl": "Tenerife Go na przestrzeni dziejów", "ro": "Tenerife Go de-a lungul timpului"},
+  "juegoEtiqueta": {"es": "Juego 3D · en pruebas", "en": "3D game · in testing", "fr": "Jeu 3D · en cours de test", "de": "3D-Spiel · in der Testphase", "it": "Gioco 3D · in fase di prova", "nl": "3D-spel · in de testfase", "zh": "3D 游戏 · 测试中", "zht": "3D 遊戲 · 測試中", "bg": "3D игра · в тестов период", "pl": "Gra 3D · w fazie testów", "ro": "Joc 3D · în teste"},
+  "juegoCorto": {"es": "Juego 3D", "en": "3D game", "fr": "Jeu 3D", "de": "3D-Spiel", "it": "Gioco 3D", "nl": "3D-spel", "zh": "3D 游戏", "zht": "3D 遊戲", "bg": "3D игра", "pl": "Gra 3D", "ro": "Joc 3D"},
+  "juegoJugar": {"es": "Jugar", "en": "Play", "fr": "Jouer", "de": "Spielen", "it": "Giocare", "nl": "Spelen", "zh": "开始游戏", "zht": "開始遊戲", "bg": "Играйте", "pl": "Zagraj", "ro": "Jucați"},
+  "juegoInvita": {"es": "Jugar en la isla en 3D", "en": "Play on the island in 3D", "fr": "Jouer sur l’île en 3D", "de": "Auf der Insel in 3D spielen", "it": "Giocare sull’isola in 3D", "nl": "Spelen op het eiland in 3D", "zh": "畅玩 3D 岛屿", "zht": "暢玩 3D 島嶼", "bg": "Играйте на острова в 3D", "pl": "Zagraj na wyspie w 3D", "ro": "Jucați pe insulă în 3D"},
+  "juegoSub": {"es": "A través del tiempo · en pruebas", "en": "Through time · in testing", "fr": "À travers le temps · en cours de test", "de": "Im Lauf der Zeit · in der Testphase", "it": "Attraverso il tempo · in fase di prova", "nl": "Door de tijd · in de testfase", "zh": "穿越时空 · 测试中", "zht": "穿越時空 · 測試中", "bg": "През времето · в тестов период", "pl": "Na przestrzeni dziejów · w fazie testów", "ro": "De-a lungul timpului · în teste"},
+  "juegoTiempo": {"es": "A través del tiempo", "en": "Through time", "fr": "À travers le temps", "de": "Im Lauf der Zeit", "it": "Attraverso il tempo", "nl": "Door de tijd", "zh": "穿越时空", "zht": "穿越時空", "bg": "През времето", "pl": "Na przestrzeni dziejów", "ro": "De-a lungul timpului"},
+  "juegoNuevo": {"es": "Nuevo · Juego 3D", "en": "New · 3D game", "fr": "Nouveau · Jeu 3D", "de": "Neu · 3D-Spiel", "it": "Novità · Gioco 3D", "nl": "Nieuw · 3D-spel", "zh": "全新 · 3D 游戏", "zht": "全新 · 3D 遊戲", "bg": "Ново · 3D игра", "pl": "Nowość · Gra 3D", "ro": "Nou · Joc 3D"},
+  "juegoIdioma": {"es": "Solo en castellano", "en": "Only in Spanish", "fr": "Uniquement en espagnol", "de": "Nur auf Spanisch", "it": "Solo in spagnolo", "nl": "Alleen in het Spaans", "zh": "仅有西班牙语版本", "zht": "只有西班牙文版", "bg": "Само на испански", "pl": "Tylko po hiszpańsku", "ro": "Doar în spaniolă"}
 });
 /* Borrar la cuenta desde la app (Google Play lo exige: LANZAMIENTO-PLAY.md
    1.2, 16 de octubre de 2026). cuentaBorrarBtn y cuentaBorrarPagina los
@@ -28744,6 +28791,11 @@ window.addEventListener('hashchange', () => {
       <button type="button" class="v19-w-lang" data-lang="ro" onclick="setLang('ro')" data-sin-traducir="codigo de idioma">RO</button>
     </div>
     <button type="button" class="v19-w-btn" id="v19-welcome-start">Comenzar</button>
+    <!-- El juego «Tenerife Go a través del tiempo» (1 de enero de 2027, nota 175). Lo atiende el bloque de la
+         bienvenida (tgoJuego, abajo), que lo esconde en la app de las tiendas. La miniatura va dentro, como el
+         emblema: 0 peticiones, y sale sin conexión. -->
+    <button type="button" class="v19-w-juego" id="v19-welcome-juego"><img src="data:image/webp;base64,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" alt="" width="264" height="161"><span class="v19-w-juego-t"><em data-tx="juegoNuevo">Nuevo · Juego 3D</em><b data-tx="juegoTiempo">A través del tiempo</b><small data-tx="juegoIdioma">Solo en castellano</small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
+    <p class="v19-w-juego-error" id="v19-welcome-juego-error" role="alert" data-tx="cocheErrorCarga" hidden>No se pudo abrir esta sección. Compruebe la conexión e inténtelo de nuevo.</p>
     <!-- La entrada a la cuenta (5 de diciembre de 2026, nota 105). La enseña y la atiende el módulo de la
          cuenta: pintarEntrada y bindForms -->
     <button type="button" class="v19-w-cuenta" id="v19-welcome-cuenta" data-tx="bienvenidaCuenta">Iniciar sesión o crear cuenta</button>
@@ -28882,6 +28934,34 @@ window.addEventListener('hashchange', () => {
   }
   window.v19ShowWelcome = showWelcome;
 
+  /* ── EL JUEGO «Tenerife Go a través del tiempo» (1 de enero de 2027, nota 175) ──────────────
+     Es otra página, isla/, que la app no guarda (unos 100 MB, que pide a trozos). Aquí está la única
+     función que lo abre, para la tarjeta de la bienvenida y para las de los tres modos (modulos/modos.js):
+       · en la app de las tiendas no hay juego (isla/ no viaja dentro: tools/app_preparar.js) y ninguna tarjeta sale;
+       · sin conexión no se sale de la app: abrir() devuelve false y quien llama lo dice. Salvo que el juego esté
+         descargado: desde su versión 45 (nota 176) se baja entero y abre sin red, con su propio trabajador de
+         servicio, que solo manda en isla/. Su página lo deja dicho en localStorage (JUEGO_BAJADO: la versión
+         descargada, o nada), y entonces se pasa.
+     La tarjeta se esconde aquí mismo, al leerse la página y no al terminar de cargarla, para que en la app de las
+     tiendas no llegue a ocupar su sitio. */
+  var JUEGO_DIR = './isla/', JUEGO_BAJADO = 'tgo-isla-lista';
+  function juegoBajado() { try { return !!localStorage.getItem(JUEGO_BAJADO); } catch (e) { return false; } }
+  window.tgoJuego = {
+    hay: function () { return !window.TGO_NATIVO; },
+    abrir: function () {
+      if (window.TGO_NATIVO || (navigator.onLine === false && !juegoBajado())) return false;
+      window.location.href = JUEGO_DIR;
+      return true;
+    }
+  };
+  (function () { var j = document.getElementById('v19-welcome-juego'); if (j && !window.tgoJuego.hay()) j.hidden = true; })();
+  function bindJuego() {
+    var j = document.getElementById('v19-welcome-juego'), mal = document.getElementById('v19-welcome-juego-error');
+    if (!j || !mal) return;
+    j.addEventListener('click', function (e) { e.stopPropagation(); mal.hidden = window.tgoJuego.abrir(); });
+    window.addEventListener('online', function () { mal.hidden = true; });
+  }
+
   function bindWelcome() {
     var el = document.getElementById('v19-welcome');
     if (!el) return;
@@ -28973,6 +29053,7 @@ window.addEventListener('hashchange', () => {
 
   function init() {
     bindWelcome();
+    bindJuego();
     bindNav();
     updateFavBadge();
     // Suscripción al evento que emite saveFavorites(): el badge se actualiza
