@@ -39,6 +39,7 @@ Publicada en GitHub Pages, en su dominio: <https://tenerifego.app/> (desde el
 | `modulos/modos-viaje.js`, `modulos/modos-viaje.css` | De los tres modos: el pase, las rutas, el tesoro, los miradores y «Mi viaje» |
 | `modulos/modos-cuenta.js`, `modulos/modos-cuenta.css` | De los tres modos: la cuenta y los ajustes |
 | `modulos/modos-cuerpo.js`, `modulos/modos-cuerpo.css` | De los tres modos: «Su cuerpo» |
+| `modulos/modos-cielo.js`, `modulos/modos-cielo.css` | De los tres modos: el cielo, en treinta páginas |
 | `mapa/tenerife-relieve*.png` y `.json` | El relieve de «La isla en 3D»: una celda de 60 m del MDT05 del IGN (el terreno de los vuelos LiDAR, 5 m) o, si ese no sale, del Copernicus DEM GLO-30 (ESA / Unión Europea), con la costa del mapa detallado. Lo hace `tools/relieve_construir.py` desde el workflow «Generar relieve 3D»; mientras no exista, el botón no sale. El de ahora sale del MDT05 del IGN, con lo bajado el 17 de noviembre de 2026 (`fuente` en `mapa/tenerife-relieve.json`); el primero, del 1 de noviembre, salía del Copernicus DEM (`AUDITORIA-FINAL.md`). Qué es cada fichero, la licencia y cómo se rehace: `mapa/RELIEVE.md`. |
 | `datos/cielo.json` | El catálogo del cielo: estrellas, constelaciones, cielo profundo, dobles, variables y lluvias de estrellas, solo números y designaciones. Lo hace `tools/cielo_construir.js`. |
 | `datos/satelites.json` | Los elementos orbitales (TLE) de la Estación Espacial Internacional, de Tiangong y del Hubble, de CelesTrak, con su época. Los renueva el robot `tools/satelites_traer.py` dos veces al día; el panel calcula con ellos los pasos visibles. |
@@ -583,6 +584,12 @@ idiomas, llevan a su apartado, a su filtro o a su ficha (`BUSCA_CIELO`, en
 `index.html`, y `TG_CIELO.ir`). Los nombres de esa tabla son los del panel, letra
 a letra; si aquí cambia uno, allí también. `tools/probar_cielo_encontrar.js` los
 escribe y toca todo como un dedo, a 320 y a 390 píxeles.
+
+**Con uno de los tres modos puesto** (nota 174; apagados), en el móvil este panel
+no sale: lo mismo se ve en las páginas de `modulos/modos-cielo.js`. Los cálculos,
+la carta, la voz, los avisos y los textos son los de aquí (`TG_CIELO.piezas`);
+`TG_CIELO.otro()` le dice al módulo que hay una página delante. Si aquí se añade
+un apartado, hace falta su página, y su línea en `DESTINO`.
 
 **La carta** pinta el cielo como se ve: el color del crepúsculo hacia donde
 se puso el Sol, la Vía Láctea, cada estrella con el color de su temperatura

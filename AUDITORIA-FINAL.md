@@ -16849,6 +16849,77 @@ los modos, la figura lleva siempre el cielo del amanecer: ahí es donde se disti
 de Safari. Los textos nuevos, en once idiomas, no los ha mirado un hablante nativo. Y las posturas las ha mirado Claude contra
 el texto de cada ficha, no un fisioterapeuta.
 
+## Los tres modos: el cielo; y para todos, las lunas de Júpiter y tres arreglos más (nota 174, 1 de enero de 2027)
+
+**De dónde sale.** Del diseño V9 de los tres modos, que pasó Jérôme el 24 de diciembre de 2026: las vistas 14.1 a 14.6
+(«Observar el cielo») y 15.1 a 15.6 («Astros y calendario»). Era lo que faltaba del cuarto bloque. Va apagado, como los otros.
+
+**Para todos**, con los modos apagados. Salió al mirarlo:
+
+| Qué pasaba | Qué hace ahora |
+|---|---|
+| En la ficha de Júpiter, el dibujo de sus cuatro lunas medía siempre lo mismo de alto. El eje de Júpiter se ve inclinado, y las lunas de fuera caían por encima o por debajo: salía su nombre y no la luna. En las 365 noches de 2027 faltaba al menos una | El dibujo es tan alto como haga falta, y cada nombre va junto a su luna |
+| En búlgaro, una fecha con su año acaba en «г.», y la frase ponía otro punto: «29.01.2027 г..» | `tx()` no deja dos puntos seguidos, en ningún texto |
+| En la ficha de un astro, la frase de «Esta noche» empezaba en minúscula | Empieza por mayúscula |
+| Dos pruebas se rompían solas. `auditar_cielo.js`, al cambiar de año: comparaba una ficha de 2026 con el año de hoy. `auditar_tour.js`, con la máquina cargada: paraba el reloj 200 ms por delante y a veces no llegaba | El año es el de la fecha de la ficha. Y si no llega, lo intenta otra vez con más margen |
+
+**En los tres modos, treinta páginas** (`modulos/modos-cielo.js` y su hoja):
+
+- **La noche**: «Esta noche»; elegir otra, en un mes con la Luna de cada día; las nubes; el sol y la oscuridad; dónde observar, los
+  miradores y el acceso de noche; los consejos y las fuentes.
+- **Mirar**: la noche guiada, «Apunte al cielo», la carta y guardarla como imagen.
+- **Los astros**: el catálogo, el buscador, la ficha de cada uno, la Luna, los planetas, el sistema solar, las 88 figuras, lo mejor de
+  la noche, la Vía Láctea y Teide 1.
+- **El calendario**: lluvias, eclipses, planetas, estaciones y fases; los satélites; recordarlo, y los avisos puestos.
+
+**Regla: el cielo es uno, `modulos/cielo.js`.** La noche elegida, la carta, los cálculos, los avisos, la voz y los textos son los
+suyos (`TG_CIELO.piezas`); las páginas los enseñan de otra manera. Con `TG_CIELO.otro(o)` le dicen que hay una página a la vista
+(`OTRO`), y entonces pinta en ella y no en su panel. Sin modo, y en pantallas anchas, `OTRO` no está y todo es como siempre. Quien
+abre el cielo desde fuera llama a lo de siempre (`TG_CIELO_IR`, `TG_CIELO.ir`, `openSkyPanel`), y sale lo que toque.
+
+**Lo que se dibuja, se calcula** (Astronomy Engine, desde Izaña): cada eclipse en cinco momentos, tal como se verá desde la isla; el
+camino del Sol en los equinoccios y los solsticios; las noches de alrededor de una lluvia, con sus horas buenas; y los meses en que
+se ve mejor cada figura. En una lluvia, el cielo, la hora y el punto del que salen los trazos son los de verdad; los trazos son un
+dibujo, y la página lo dice.
+
+**Regla: una página no desmiente a otra.** La hora a la que un astro está más alto es la misma en su cielo, en su ficha y en la
+lista; y el índice, la noche cerrada y la puesta de sol, los mismos en todas.
+
+**Regla: al Sol no se manda a nadie a mirar.** En su ficha, el botón principal es «Sol y oscuridad»; en un eclipse de Sol,
+«Recordarlo», con el aviso de los filtros encima.
+
+**Regla: la cámara y los sensores se piden al tocar su botón**, no al abrir la página. Y nada se añade al calendario del móvil sin
+enseñar antes lo que se va a añadir. La imagen de la carta lleva el lugar solo si se marca.
+
+**Regla: lo que no se puede ver desde aquí se dice.** Las figuras que no salen nunca, como el Octante, no llevan dibujo del cielo ni
+«Buscar en el cielo». Con los satélites de hace más días de la cuenta no se da ningún paso.
+
+**Regla: a un módulo lo pueden esperar varios.** `guia.js` lleva la visita de la app y la del cielo, y a cada una la adapta un trozo:
+`modos.js` y `modos-cielo.js`. Quien espera a que llegue un módulo usa `alLlegar` (`modos-hoy.js`), que avisa también al que esperaba
+antes. Un `Object.defineProperty(window, …)` a secas lo deja sin aviso, y su visita no se mueve.
+
+**Un paso de satélite va debajo del día en que pasa.** Uno de la noche del martes puede ser ya el miércoles, a las siete: en las
+páginas sale el miércoles, y si es de esta noche, lo dice.
+
+**Jérôme, por las páginas.** La visita del cielo (`TOURS.cielo`, trece pasos) lleva en los modos a la página de cada paso, con sus
+palabras (`VISITA`, en `modos-cielo.js`). `modulos/guia.js` no cambia.
+
+**«Apunte al cielo»** es la pantalla de siempre, con los colores de cada modo y los dibujos de los modos en lugar de los emojis
+(`OTRO.viste` y `OTRO.letrero`).
+
+**Lo que no es como en el diseño, a propósito.** En «Apunte al cielo», el botón principal es «Apuntar ahora», con la brújula; moverlo
+con el dedo es una de las tres opciones. En la V9 era al revés, y lo que tiene de bueno esa página es levantar el móvil.
+
+**Comprobado.** `probar_modos_cielo.js`, nuevo, en `auditar.sh`: 169 controles y 10.692 pantallas (54 páginas y hojas, en los tres
+modos, en once idiomas y a cuatro anchos; y a dos, con la letra al 130 %). También en verde, las del cielo de siempre (de ellas
+solo cambia `auditar_cielo.js`: lo del año, la mayúscula, las listas de enlaces, que están en otro sitio, y dos controles más):
+`auditar_cielo.js`, `probar_cielo_encontrar.js`, `probar_cielo_mapa.js`, `probar_cielo_pintura.js`, `probar_cielo_sitios.js`,
+`probar_brujula.js`, `probar_teide1.js` y `auditar_tour.js`. En el motor de Safari, 20 pantallas en los tres modos en castellano,
+y siete de ellas en otros cinco idiomas: 0 errores. Y se han metido 32 averías a propósito, y las ve todas.
+
+**Lo que no se ha probado.** Un iPhone y un Android de verdad: ni la brújula, ni la cámara, ni guardar la imagen en las fotos, ni
+añadir nada a un calendario. Los textos nuevos, en los once idiomas, no los ha mirado un hablante nativo.
+
 ## «Su cuerpo»: corregir lo ya anotado (27 de diciembre)
 
 **De dónde sale.** Es una de las ideas del paquete «Cuerpo V12». A «¿Quieres que preparemos esas dos funciones?» (esta y la sesión
@@ -26295,6 +26366,7 @@ Y cada bloque por separado, si hace falta:
 | `tools/probar_dos_transbordos.js` | A→B con dos transbordos, guagua a guagua, contra el horario de TITSA |
 | `tools/probar_modos.js` | los tres modos: cambiar, «atrás», anchos, idiomas, contraste y la hora del sol |
 | `tools/probar_modos_viaje.js` | los tres modos: el pase y «Mi viaje»; los kilómetros, los rumbos y los sellos, contra la cuenta hecha aparte |
+| `tools/probar_modos_cielo.js` | los tres modos: el cielo; lo que se dibuja, contra el motor y contra la fórmula; los permisos, al tocar; y cuatro anchos en once idiomas |
 | `tools/probar_modos_cuerpo.js` | los tres modos: «Su cuerpo»; por dentro, la pantalla de siempre; «atrás», la abra quien la abra, y los anchos en once idiomas |
 | `tools/probar_modos_cuenta.js` | los tres modos: la cuenta y los ajustes, contra un Supabase de mentira; nada sube sin «Acepto» |
 | `tools/probar_favoritos_nube.js` | un favorito quitado no vuelve, y los avisos se apagan desde la app |
