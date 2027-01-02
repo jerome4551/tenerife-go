@@ -5088,26 +5088,39 @@
       return { k: x[1], e: de_ / dist * 206264.806, n: dn / dist * 206264.806, atras: atras };
     }) };
   }
+  /* Hasta la nota 174 media siempre 64 de alto: el eje de Jupiter se ve inclinado (hasta unos 25 grados), y las lunas de fuera caian por encima o
+     por debajo, con solo su nombre a la vista. Ahora es tan alto como haga falta, y cada nombre va junto a su luna sin pisar a nadie */
   function dibujoLunasJupiter(lj) {
-    var NS = 'http://www.w3.org/2000/svg', W = 300, Hh = 64;
+    var NS = 'http://www.w3.org/2000/svg', W = 300, LETRA = 9.5;
+    var mx = Math.max(lj.rj * 6, Math.max.apply(null, lj.lunas.map(function (l) { return Math.abs(l.e); })));
+    var k = (W / 2 - 16) / mx, cx = W / 2, rx = Math.max(3.5, lj.rj * k), ry = Math.max(3.3, lj.rj * k * 0.935);
+    var ys = lj.lunas.map(function (l) { return -l.n * k; }), cy = 21 - Math.min(-ry, Math.min.apply(null, ys)), Hh = Math.ceil(cy + Math.max(ry, Math.max.apply(null, ys)) + 21);
     var svg = document.createElementNS(NS, 'svg');
     svg.setAttribute('viewBox', '0 0 ' + W + ' ' + Hh); svg.setAttribute('class', 'cielo-lunas-j');
     svg.setAttribute('role', 'img'); svg.setAttribute('aria-label', T('FichaLunasJ'));
-    var mx = Math.max(lj.rj * 6, Math.max.apply(null, lj.lunas.map(function (l) { return Math.abs(l.e); })));
-    var k = (W / 2 - 16) / mx, cx = W / 2, cy = 24;
     var j = document.createElementNS(NS, 'ellipse');
-    j.setAttribute('cx', cx); j.setAttribute('cy', cy); j.setAttribute('rx', Math.max(3.5, lj.rj * k)); j.setAttribute('ry', Math.max(3.3, lj.rj * k * 0.935));
+    j.setAttribute('cx', cx); j.setAttribute('cy', cy.toFixed(1)); j.setAttribute('rx', rx); j.setAttribute('ry', ry);
     j.setAttribute('fill', '#ffe6c2'); svg.appendChild(j);
-    lj.lunas.forEach(function (l, i) {
-      var x = cx - l.e * k, y = cy - l.n * k;
+    var P = lj.lunas.map(function (l, i) { return { l: l, x: cx - l.e * k, y: cy + ys[i] }; });
+    var fijos = [{ a: cx - rx, b: cx + rx, t: cy - ry, d: cy + ry }].concat(P.map(function (p) { return { a: p.x - 3.5, b: p.x + 3.5, t: p.y - 3.5, d: p.y + 3.5 }; }));
+    var cruce = function (p, q) { return Math.max(0, Math.min(p.b, q.b) - Math.max(p.a, q.a)) * Math.max(0, Math.min(p.d, q.d) - Math.max(p.t, q.t)); };
+    P.forEach(function (p) {
       var c = document.createElementNS(NS, 'circle');
-      c.setAttribute('cx', x.toFixed(1)); c.setAttribute('cy', y.toFixed(1)); c.setAttribute('r', 2.2);
-      c.setAttribute('fill', l.atras ? 'none' : '#f4f1ea'); c.setAttribute('stroke', l.atras ? 'rgba(255,255,255,0.4)' : 'none');
+      c.setAttribute('cx', p.x.toFixed(1)); c.setAttribute('cy', p.y.toFixed(1)); c.setAttribute('r', 2.2);
+      c.setAttribute('fill', p.l.atras ? 'none' : '#f4f1ea'); c.setAttribute('stroke', p.l.atras ? 'rgba(255,255,255,0.4)' : 'none');
       svg.appendChild(c);
+      /* su nombre: debajo, encima o a un lado; el primer sitio libre y, si no hay ninguno, el que menos pise */
+      var txt = nom(CIELO_CUERPO, p.l.k), w = txt.split('').reduce(function (s, x) { return s + (x > '\u2e80' ? 1 : 0.58); }, 0) * LETRA, mejor = null;
+      [[0, 15], [0, -6], [w / 2 + 6, 3.4], [-w / 2 - 6, 3.4], [w / 2 + 2, 13], [-w / 2 - 2, 13], [w / 2 + 2, -5], [-w / 2 - 2, -5]].forEach(function (o) {
+        var x = Math.max(w / 2 + 2, Math.min(W - w / 2 - 2, p.x + o[0])), y = p.y + o[1], b = { a: x - w / 2, b: x + w / 2, t: y - LETRA * 0.8, d: y + 2.2 }, pisa = Math.max(0, -b.t) * 99 + Math.max(0, b.d - Hh) * 99;
+        fijos.forEach(function (f) { pisa += cruce(b, f); });
+        if (!mejor || pisa < mejor.pisa) mejor = { x: x, y: y, b: b, pisa: pisa };
+      });
+      fijos.push(mejor.b);
       var tx_ = document.createElementNS(NS, 'text');
-      tx_.setAttribute('x', x.toFixed(1)); tx_.setAttribute('y', (cy + 16 + (i % 2) * 11).toFixed(1));
-      tx_.setAttribute('text-anchor', 'middle'); tx_.setAttribute('fill', 'rgba(255,255,255,0.7)'); tx_.setAttribute('font-size', '9.5');
-      tx_.textContent = nom(CIELO_CUERPO, l.k);
+      tx_.setAttribute('x', mejor.x.toFixed(1)); tx_.setAttribute('y', mejor.y.toFixed(1));
+      tx_.setAttribute('text-anchor', 'middle'); tx_.setAttribute('fill', 'rgba(255,255,255,0.78)'); tx_.setAttribute('font-size', String(LETRA));
+      tx_.textContent = txt;
       svg.appendChild(tx_);
     });
     return svg;
@@ -5224,7 +5237,7 @@
         if (rt) {
           var bl = el('div', 'cielo-ficha-noche');
           bl.appendChild(el('span', 'cielo-ficha-sub', T('FichaEstaNoche')));
-          bl.appendChild(el('span', null, rt.siempre ? T('FichaNuncaSePone') : (rt.nunca ? T('FichaNoSale') : rt.ev.map(function (x) { return x.txt; }).join(' · '))));
+          bl.appendChild(el('span', null, rt.siempre ? T('FichaNuncaSePone') : (rt.nunca ? T('FichaNoSale') : rt.ev.map(function (x) { return x.txt; }).join(' · ').replace(/^./, function (x) { return x.toUpperCase(); }))));
           f.appendChild(bl);
         }
       } catch (err2) { try { console.warn('cielo ritmo:', err2); } catch (_) {} }

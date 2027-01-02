@@ -10354,6 +10354,8 @@ function tx(clave, vars) {
   }
   if (vars) for (var k in vars) {
     if (typeof vars[k] === 'string' && /^0?1:\d\d/.test(vars[k])) s = txLaUna(s, '{' + k + '}');
+    /* una abreviatura al final de la frase no lleva dos puntos: en bulgaro, «29.01.2027 г.» y no «г..» (nota 174) */
+    if (/[^.]\.$/.test(vars[k])) s = s.replace(new RegExp('\\{' + k + '\\}\\.(?!\\.)', 'g'), '{' + k + '}');
     s = s.split('{' + k + '}').join(vars[k]);
   }
   return s;

@@ -1776,7 +1776,7 @@ async function apunta(b) {
   pide('Betelgeuse', f.bet, 'Su brillo varía entre mag. ' + num(bet.vr[1], 1) + ' y ' + num(bet.vr[2], 1), mal);
   pide('Betelgeuse', f.bet, 'Altura máxima desde Tenerife: ' + num(bet.alt, 0) + '°', mal);
   // «a la» vale para «a las 21:10» y para la una, «a la 01:10» (12-11-2026)
-  pide('Betelgeuse', f.bet, 'Esta noche', mal); pide('Betelgeuse', f.bet, 'sale a la', mal); pide('Betelgeuse', f.bet, 'se pone a la', mal);
+  pide('Betelgeuse', f.bet, 'Esta noche', mal); pide('Betelgeuse', f.bet, 'Sale a la', mal); pide('Betelgeuse', f.bet, 'se pone a la', mal);
   /* el año en que salio la luz: la fecha de la ficha menos 8,6 años de 365,25 dias. Hasta el 1-1-2027 se pedia el año de HOY menos 9: la
      ficha es de una fecha fija, asi que fallaba sola con el año nuevo, y daba por bueno un año de menos (ver la comprobacion de abajo) */
   const anioLuz = (t, al) => +new Intl.DateTimeFormat('en-GB', { timeZone: 'Atlantic/Canary', year: 'numeric' }).format(new Date(t - al * 365.25 * 864e5));
@@ -1795,6 +1795,13 @@ async function apunta(b) {
      eje de las lunas se ve inclinado respecto al ecuador celeste hasta unos
      23 grados (la eclíptica), asi que el norte-sur llega a un tercio del
      este-oeste */
+  /* y las cuatro, con su nombre, dentro del dibujo: el eje de Jupiter se ve inclinado, y las de fuera caian por encima o por debajo (nota 174) */
+  const jupFuera = await p.evaluate(() => { const mal = []; for (let i = 0; i < 120; i++) { const t = new Date(Date.parse('2027-01-01T23:00:00Z') + i * 864e5 * 3.1), s = TG_CIELO.ficha({ planeta: 'Jupiter' }, t).querySelector('svg.cielo-lunas-j'), [, , W, H] = s.getAttribute('viewBox').split(' ').map(Number);
+    const n = [...s.querySelectorAll('circle, text')].filter(e => { const x = +(e.getAttribute('cx') || e.getAttribute('x')), y = +(e.getAttribute('cy') || e.getAttribute('y')); return !(x > 1 && x < W - 1 && y > 1 && y < H + .5); }).length; if (n) mal.push(t.toISOString().slice(0, 10) + ': ' + n); } return mal; });
+  if (jupFuera.length) mal.push('lunas de Jupiter fuera del dibujo en ' + jupFuera.length + ' noches de 120: ' + jupFuera.slice(0, 4));
+  /* una fecha que acaba en abreviatura y la frase con su punto: uno solo (en bulgaro salia «2027 г..») */
+  const puntos = await p.evaluate(() => { const l = currentLang; currentLang = 'bg'; const r = [tx('cieloViaLacteaVuelve', { f: '29.01.2027 г.' }), tx('cieloViaLacteaVuelve', { f: '29.01.2027' })]; currentLang = l; return r; });
+  if (!/2027 г\.$/.test(puntos[0]) || !/2027\.$/.test(puntos[1])) mal.push('el punto final despues de «г.»: ' + JSON.stringify(puntos));
   if (f.jupCirculos !== 4 || f.lj.length !== 4 || f.lj.some(l => !isFinite(l[1]) || !isFinite(l[2]) || Math.abs(l[1]) > 700 || Math.abs(l[2]) > 0.45 * Math.abs(l[1]) + 40)) mal.push('lunas de Jupiter: ' + JSON.stringify(f.lj) + ' / ' + f.jupCirculos + ' circulos');
   pide('M42', f.m42, 'mag. ' + num(D.objetos.find(o => o.id === 'M42').m, 1), mal); pide('M42', f.m42, 'Tamaño aparente: ', mal); pide('M42', f.m42, 'Nebulosa', mal);
   pide('Orión', f.ori, 'Estrellas a simple vista (hasta mag. 6) que salen sobre el horizonte: ' + D.con.Ori.n6v, mal);

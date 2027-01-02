@@ -1180,7 +1180,8 @@ async function samsung(b) {
       const sale = await p.waitForSelector('.v19t-prompt .tgg-jero', { timeout: 8000 }).then(() => true, () => false);
       if (!sale) { fallos.push(modo + ': no sale la pregunta con Jérôme'); await ctx.close(); continue; }
       await p.waitForTimeout(1200);
-      await p.clock.pauseAt(await p.evaluate(() => Date.now() + 200));
+      /* el reloj se para un poco por delante de la hora de la pagina; con la maquina cargada, 200 ms se quedaban cortos y la prueba no seguia (nota 174) */
+      for (let ms = 200; ; ms *= 3) { try { await p.clock.pauseAt(await p.evaluate(m => Date.now() + m, ms)); break; } catch (e) { if (ms > 5000) throw e; } }
       const r = await p.evaluate(() => {
         const j = document.querySelector('.v19t-prompt .tgg-jero'), svg = j.querySelector('svg.tgg-svg'), cv = j.querySelector('canvas.tgg-lienzo');
         svg.getAnimations({ subtree: true }).forEach(a => a.pause());     // las estrellas, el halo: quietos en las dos capturas
