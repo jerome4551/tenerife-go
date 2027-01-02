@@ -3,7 +3,7 @@
 """Barrido de seguridad y codificacion. Solo lee.
     python3 tools/auditar_seguridad.py
 Marca con <-- lo que hay que mirar a mano: no todo lo marcado es un fallo."""
-import io, re, os, sys, unicodedata, collections, glob
+import io, re, os, sys, json, hashlib, unicodedata, collections, glob
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 # index.html Y los ficheros de datos que carga (datos/titsa.js, desde el 9 de
@@ -332,7 +332,8 @@ else:
         if _dir.get(_k) != _v:
             _mal_isla.append('%s es «%s» y debe ser «%s»' % (_k, ' '.join(_dir.get(_k, ['(no esta)'])), ' '.join(_v)))
     for _k, _v in _dir.items():
-        _caben = {"'self'", "'none'"} | ({"'unsafe-inline'"} if _k in ('script-src', 'style-src') else set()) | ({'data:', 'blob:'} if _k == 'img-src' else set())
+        # los guiones, solo de sus ficheros: desde la version 45 (nota 176) su pagina no lleva ninguno suelto, y «'unsafe-inline'» ya no entra
+        _caben = {"'self'", "'none'"} | ({"'unsafe-inline'"} if _k == 'style-src' else set()) | ({'data:', 'blob:'} if _k == 'img-src' else set())
         _sobran = [x for x in _v if x not in _caben]
         if _sobran:
             _mal_isla.append('%s deja entrar «%s»' % (_k, ' '.join(_sobran)))
@@ -356,7 +357,28 @@ for _c, _, _fs in os.walk(os.path.join(RAIZ, 'isla')):
 # viene sin el, en rojo.
 if not re.search(r'<div id="inicio">(?:(?!</div>).)*?<small id="derechos">© 2026 Jérôme B\. Todos los derechos reservados\.</small>', _isla, re.S):
     _mal_isla.append('la portada no lleva «© 2026 Jérôme B. Todos los derechos reservados.»')
-print('  su CSP, nada de fuera, sus licencias, el aviso del autor, y que lo lea un iPhone de antes de iOS 16.4: %s' % ('en rojo' if _mal_isla else 'bien'))
+# «Sin conexion» (version 45, nota 176): isla/lista.json lleva el tamaño y la huella (sha256, 16 cifras) de cada fichero del juego. Si uno se cambia a mano
+# o llega a medias, el juego va igual, pero la descarga no acaba nunca, y no lo ve ninguna otra prueba. Y una sola version, la de la lista y la que pide
+# la pagina (isla.js?48): sw.js solo sirve lo descargado si coinciden.
+_dir_isla = os.path.join(RAIZ, 'isla')
+try:
+    _lista = json.load(io.open(os.path.join(_dir_isla, 'lista.json'), encoding='utf8'))
+    _hay = {os.path.relpath(os.path.join(_c, _f), _dir_isla).replace(os.sep, '/') for _c, _, _fs in os.walk(_dir_isla) for _f in _fs}
+    _fuera = {'LICENCIAS.txt', 'baja.js', 'lista.json', 'sw.js'}            # no se descargan: los avisos, y lo que hace la descarga
+    for _f in sorted(set(_lista['f']) - _hay):
+        _mal_isla.append('lista.json nombra %s, que no esta' % _f)
+    for _f in sorted(_hay - set(_lista['f']) - _fuera):
+        _mal_isla.append('%s no esta en lista.json: sin conexion faltaria' % _f)
+    for _f in sorted(set(_lista['f']) & _hay):
+        _b = open(os.path.join(_dir_isla, _f), 'rb').read()
+        if [len(_b), hashlib.sha256(_b).hexdigest()[:16]] != _lista['f'][_f]:
+            _mal_isla.append('%s no es el de lista.json (tamaño o huella): la descarga «Sin conexion» no acabaria' % _f)
+    _vp = re.findall(r'<script src="isla\.js\?(\d+)"></script>', _isla)
+    if _vp != [str(_lista['ver'])]:
+        _mal_isla.append('la pagina pide isla.js?%s y lista.json es de la version %s' % ('/'.join(_vp) or '(nada)', _lista['ver']))
+except (OSError, ValueError, KeyError, TypeError) as _e:
+    _mal_isla.append('isla/lista.json no se puede leer: %r' % _e)
+print('  su CSP, nada de fuera, sus licencias, el aviso del autor, que lo lea un iPhone de antes de iOS 16.4, y su lista para jugar sin conexion: %s' % ('en rojo' if _mal_isla else 'bien'))
 for _x in _mal_isla:
     print('    <--  ' + _x)
 if _mal_isla:

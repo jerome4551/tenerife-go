@@ -17202,6 +17202,34 @@ ya descargado, desde una tarjeta: la versión 45 no estaba en `main`, y aquí se
 no), no el juego sin red, que tiene sus propias pruebas. Y la nota 174 (el cielo en los tres modos), que toca también `modulos/modos.js`,
 no estaba entregada: la que llegue después entra con `git am -3`.
 
+
+## «Tenerife Go a través del tiempo», versión 48: sin conexión, y la costa en su sitio (nota 176, 2 de enero de 2027)
+
+El juego lo hace otra conversación y aquí llega montado: esta vez, la carpeta `isla/` con la versión 48. En `main` estaba la 43, y esta lleva también lo de
+la 44 a la 47, que no llegó a subirse. 53 ficheros nuevos y 68 cambiados; ninguno borrado, y nada fuera de `isla/`.
+
+**Lo que trae**, según su nota: más suave (44); patines con obstáculos, el botón de misiones, las hamacas y los socorristas, y jugar sin conexión (45); los
+edificios con su altura (46), y los que bajan en escalones, cada parte con la suya (48); Los Cristianos, mirado en la calle (47), con su puerto (48); y la costa de
+toda la isla, con sus muelles y sus escolleras (48). Según esa nota, están medidos la línea de la costa, los muelles, los diques y la altura de cada edificio;
+van a ojo el bloque de cada escollera y algunas alturas del puerto, y son del juego los barcos y los coches, sin nombres.
+
+**Sin conexión.** Con el botón «Sin conexión», el juego se baja entero (467 ficheros, 101,3 MB) y abre sin red. Lo hacen tres ficheros suyos: `baja.js` pide cada
+fichero por su huella y lo comprueba; lo bajado va en IndexedDB (`tgo-isla`), fuera de las cachés de la app, y se puede borrar desde el juego; y `sw.js`, un
+trabajador de servicio aparte con alcance `/isla/`, lo sirve si es de la misma versión que la página. El de la app no cambia, y la isla no va en su lista. Cuando la
+descarga está entera, el juego lo deja dicho en `localStorage` (`tgo-isla-lista`), y entonces las puertas de la nota 175 dejan pasar sin red.
+
+**Regla: ningún fichero de `isla/` se toca a mano**, tampoco `index.html`. `isla/lista.json` lleva el tamaño y la huella de cada uno: si uno cambia, el juego va
+igual, pero la descarga no acaba nunca, sin que nada lo diga. Lo mira ahora `tools/auditar_seguridad.py`: cada fichero con el suyo, que no falte ni sobre ninguno, y
+una sola versión en la lista y en la página. Seis averías a propósito, las seis en rojo: un dato cambiado, la página tocada, un fichero con otro nombre, la página que
+pide otra versión, los guiones sueltos permitidos y la lista rota.
+
+**Más cerrada.** La página ya no lleva guiones sueltos, y su CSP no los deja (`script-src 'self'`, sin `'unsafe-inline'`). El control no lo deja volver.
+
+**La privacidad.** La frase de la política sigue valiendo entera: lo que se baja son los ficheros del propio juego, a petición de quien juega, y no se envía nada.
+
+**Sin probar**: ningún iPhone ni Android de verdad. Recorrido entero, o bajado, el juego gasta unos 100 MB del alojamiento por persona; GitHub Pages pone un límite
+orientativo de 100 GB al mes.
+
 ## Jérôme, el entrenador: el bloque 24 y seis arreglos de animación (notas 156 y 160, 25 y 26 de diciembre)
 
 **La nota 156: 27 vídeos más.** Los ejercicios «con botellas o garrafas» de piernas, glúteos y abdomen. De 799 a 826
@@ -26291,7 +26319,7 @@ Y cada bloque por separado, si hace falta:
 | `tools/cargar.js` | cargador comun: devuelve la red **ya hidratada** |
 | `tools/verificar_red.js` | los controles de la red |
 | `tools/auditar_datos.js` | catálogo, líneas (y sus notas, en todos los idiomas), trazado y lugares |
-| `tools/auditar_seguridad.py` | inyección, CSP, codificación (un guion blando, un espacio de ancho cero o una marca BOM dentro de un texto, en rojo), textos fijos y tipografía china; y del juego de `isla/`, la CSP, solo lo suyo, las licencias, el aviso del autor y que lo lea un iPhone de antes de iOS 16.4 |
+| `tools/auditar_seguridad.py` | inyección, CSP, codificación (un guion blando, un espacio de ancho cero o una marca BOM dentro de un texto, en rojo), textos fijos y tipografía china; y del juego de `isla/`, la CSP, solo lo suyo, las licencias, el aviso del autor, que lo lea un iPhone de antes de iOS 16.4 y que cada fichero sea el de su lista, para que se pueda bajar entero |
 | `tools/auditar_xss.js` | regresión con datos hostiles, en navegador |
 | `tools/auditar_web.js` | idiomas, arranque y rendimiento, en navegador; que el mapa no se rehaga de más |
 | `tools/extract_js.py` | extrae los `<script>` para `node --check` |
