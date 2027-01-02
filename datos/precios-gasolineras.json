@@ -6,9 +6,9 @@
   "La app no ensena estos precios si «fecha» tiene mas de 2 dias."
  ],
  "fuente": "Ministerio para la Transicion Ecologica y el Reto Demografico, Geoportal de Gasolineras",
- "fecha": "2027-01-01T15:07:19Z",
- "fecha_ministerio": "01/01/2027 16:07:19",
- "franja": "2027-01-01 15:00",
+ "fecha": "2027-01-02T07:48:45Z",
+ "fecha_ministerio": "02/01/2027 8:48:45",
+ "franja": "2027-01-02 07:00",
  "municipios": {
   "Adeje": {
    "gasolineras": 14,
@@ -79,26 +79,31 @@
    "cuantas": 2,
    "g95": [
     {
-     "id": "gas-8280-arona",
-     "ideess": "8280",
-     "precio": 1.319
-    },
-    {
      "id": "gas-12370-arona",
      "ideess": "12370",
      "precio": 1.385
+    },
+    {
+     "id": "gas-10543-arona",
+     "ideess": "10543",
+     "precio": 1.399
+    },
+    {
+     "id": "gas-8280-arona",
+     "ideess": "8280",
+     "precio": 1.399
     }
    ],
    "diesel": [
     {
-     "id": "gas-8280-arona",
-     "ideess": "8280",
-     "precio": 1.499
-    },
-    {
      "id": "gas-7780-arona",
      "ideess": "7780",
      "precio": 1.54
+    },
+    {
+     "id": "gas-12370-arona",
+     "ideess": "12370",
+     "precio": 1.565
     }
    ]
   },
@@ -355,14 +360,9 @@
      "precio": 1.189
     },
     {
-     "id": "gas-10970-los-realejos",
-     "ideess": "10970",
-     "precio": 1.219
-    },
-    {
-     "id": "gas-15044-los-realejos",
-     "ideess": "15044",
-     "precio": 1.219
+     "id": "gas-7855-los-realejos",
+     "ideess": "7855",
+     "precio": 1.209
     }
    ],
    "diesel": [
@@ -372,9 +372,9 @@
      "precio": 1.389
     },
     {
-     "id": "gas-15044-los-realejos",
-     "ideess": "15044",
-     "precio": 1.409
+     "id": "gas-7855-los-realejos",
+     "ideess": "7855",
+     "precio": 1.389
     }
    ]
   },
@@ -612,7 +612,7 @@
    "diesel": 1.599
   },
   "gas-10633-san-miguel-de-abona": {
-   "g95": 1.439,
+   "g95": 1.429,
    "diesel": 1.595
   },
   "gas-10635-arafo": {
@@ -1139,8 +1139,8 @@
    "diesel": 1.595
   },
   "gas-7855-los-realejos": {
-   "g95": 1.239,
-   "diesel": 1.419
+   "g95": 1.209,
+   "diesel": 1.389
   },
   "gas-7856-la-orotava": {
    "g95": 1.379,
@@ -1231,8 +1231,8 @@
    "diesel": 1.6
   },
   "gas-8280-arona": {
-   "g95": 1.319,
-   "diesel": 1.499
+   "g95": 1.399,
+   "diesel": 1.579
   },
   "gas-8326-arafo": {
    "g95": 1.389,
@@ -1291,8 +1291,8 @@
    "diesel": 1.499
   },
   "gas-8772-arona": {
-   "g95": 1.439,
-   "diesel": 1.605
+   "g95": 1.429,
+   "diesel": 1.595
   },
   "gas-8776-la-orotava": {
    "g95": 1.389,
@@ -1312,7 +1312,7 @@
   },
   "gas-9483-arona": {
    "g95": 1.439,
-   "diesel": 1.564
+   "diesel": 1.577
   },
   "gas-9490-granadilla-de-abona": {
    "g95": 1.435,
