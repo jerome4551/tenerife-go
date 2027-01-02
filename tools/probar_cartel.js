@@ -41,7 +41,8 @@ const PANTALLAS = {
   pase: ['abrirPase()', '[id*="pase"]', '#mo-hoy.open .v-pase'],
   /* la barra de la ruta en marcha, encima de la de abajo: en el Teide no hay cobertura (nota 163) */
   marcha: ["TG_PASE_CARGAR().then(() => { TG_PASE.motor.empezar(TG_PASE.motor.ruta('teide'), 1); TG_MODOS.hoy.abrir('marcha'); })", null, '#mo-hoy.open .v-marcha'],
-  cielo: ["document.getElementById('cielo-btn').click()", '#cielo-panel'],
+  cielo: ["document.getElementById('cielo-btn').click()", '#cielo-panel', '#mo-hoy.open .v-cielo'],
+  cielo_carta: ["TG_MODOS.cielo.abrir('cicarta')", null, '#mo-hoy.open .v-cicarta .mn-car'],      // arriba no hay cobertura: es donde mas se ve (nota 174)
   /* con un modo puesto, «Su cuerpo» se abre por su portada, y dentro es la pantalla de siempre con la cabecera del modo (nota 168) */
   cuerpo: ['abrirCuerpo()', '[id*="cuerpo"]', '#mo-hoy.open .v-cuerpo'],
   cuerpo_dentro: ["TG_MODOS.cuerpo.ira('grupos')", null, '#cuerpo-panel #mb-cab'],
@@ -70,7 +71,7 @@ const TAPADOS = () => {
   const abrir = async (ctx, modo) => {
     const p = await ctx.newPage(); p.on('pageerror', e => errores.push((modo || 'sin modo') + ': ' + String(e && e.stack || e).slice(0, 200)));
     await p.addInitScript(m => { localStorage.clear(); localStorage.setItem('tenerife.tour.seen', '99'); localStorage.setItem('tg_lang', 'es'); localStorage.setItem('tgo_cielo_guia', '1'); if (m) { localStorage.setItem('tenerife.modos', '1'); localStorage.setItem('tenerife.modo', JSON.stringify({ v: 1, m })); } }, modo);
-    await p.goto(APP, { waitUntil: 'load' }); if (modo) { await p.waitForFunction(() => window.TG_MODOS && TG_MODOS.modo(), null, { timeout: 30000 }); await p.waitForFunction(() => TG_MODOS.dia && TG_MODOS.hoy && TG_MODOS.sos && TG_MODOS.viaje && TG_MODOS.cuenta && TG_MODOS.cuerpo, null, { timeout: 12000 }).catch(() => {}); }
+    await p.goto(APP, { waitUntil: 'load' }); if (modo) { await p.waitForFunction(() => window.TG_MODOS && TG_MODOS.modo(), null, { timeout: 30000 }); await p.waitForFunction(() => TG_MODOS.dia && TG_MODOS.hoy && TG_MODOS.sos && TG_MODOS.viaje && TG_MODOS.cuenta && TG_MODOS.cuerpo && TG_MODOS.cielo, null, { timeout: 12000 }).catch(() => {}); }
     await p.waitForTimeout(500); await p.evaluate(() => { const x = document.getElementById('v19-welcome-start'); if (x) x.click(); }); await p.waitForTimeout(900); return p;
   };
 
@@ -82,7 +83,7 @@ const TAPADOS = () => {
       while (cola.length) {
         const id = cola.shift(), [hace, deSiempre, conModo] = PANTALLAS[id], ve = modo && conModo || deSiempre, p = await abrir(ctx, modo); await p.evaluate(SIN_RED); await p.waitForTimeout(350);
         try { if (hace) await p.evaluate(hace); } catch (e) { mal.push(id + ': no se abre (' + String(e).slice(0, 80) + ')'); }
-        await p.waitForTimeout(id.startsWith('cuerpo') || id === 'cielo' || id === 'perfil' ? 3600 : 1700);
+        await p.waitForTimeout(id.startsWith('cuerpo') || id.startsWith('cielo') || id === 'perfil' ? 3600 : 1700);
         if (!await p.evaluate(q => [...document.querySelectorAll(q)].some(e => e.getClientRects().length > 0), ve)) mal.push(id + ': no esta a la vista');
         const r = await p.evaluate(TAPADOS); n += r.n; alto = Math.max(alto, r.cartel); r.mal.forEach(x => mal.push(id + ': ' + x)); await p.close();
       }

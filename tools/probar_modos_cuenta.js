@@ -65,7 +65,7 @@ const AVISOS = e => { const mira = setInterval(() => { if (!window.TG_PUSH) retu
 
   if (toca1(1)) {
     console.log('\n1. El trozo');
-    const trozos = ['modos.js', 'modos-dia.js', 'modos-hoy.js', 'modos-sos.js', 'modos-viaje.js', 'modos-cuenta.js'].map(f => fs.readFileSync(path.join(RAIZ, 'modulos', f), 'utf8'));
+    const trozos = ['modos.js', 'modos-dia.js', 'modos-hoy.js', 'modos-sos.js', 'modos-viaje.js', 'modos-cuenta.js', 'modos-cielo.js'].map(f => fs.readFileSync(path.join(RAIZ, 'modulos', f), 'utf8'));
     const choca = (re, de) => { const v = {}, r = []; trozos.slice(de).forEach(s => [...s.matchAll(re)].map(m => m[1]).forEach(k => { if (v[k]) r.push(k); v[k] = 1; })); return Object.keys(v).length > 20 ? r : ['no se leen']; };
     const chocan = [choca(/\bPINTA\.([a-z]+) *=(?!=)/g, 2), choca(/^\s*'?([a-z][a-z0-9-]*)'?: '<(?:path|circle|rect|line|poly|ellipse)/gm), choca(/^\s*"([A-Za-z0-9_]+)": \{"es":/gm)];
     ok(!chocan.some(x => x.length), 'ninguna pagina, ningun dibujo y ningun texto le quita el nombre a otro de los seis trozos', chocan);
@@ -167,7 +167,7 @@ const AVISOS = e => { const mira = setInterval(() => { if (!window.TG_PUSH) retu
     console.log('\n9. Los avisos');
     const ctx = await contexto(), p = await abrir(ctx, 'oro'); await ve(p, 'notis'); const si = () => p.evaluate(() => { const b = document.querySelector('#mo-hoy [data-op="frase"]'); return [b.getAttribute('role'), b.getAttribute('aria-checked'), b.disabled]; }); ok((await si()).join() === 'switch,false,false' && await p.evaluate(() => __av.pide === 0), 'apagada, y sin pedir nada'); await toca(p, op('frase')); await espera(p, 250); ok((await si())[1] === 'true' && await p.evaluate(() => __av.pide === 1 && __av.gesto), 'al tocarla se enciende, y el permiso se pide dentro del toque', await si());
     await toca(p, op('frase')); await espera(p, 200); ok((await si())[1] === 'false' && await p.evaluate(() => __av.e) === 'apagado', 'y se apaga aqui mismo'); await p.evaluate(() => { __av.falla = true; }); await toca(p, op('frase')); await espera(p, 250); ok((await si())[1] === 'false' && /No se ha podido cambiar/.test(await aviso(p)), 'si no se puede, se dice'); for (const [e, t1] of [['negado', /bloqueados en los ajustes/], ['no', /no admite notificaciones/]]) { await p.evaluate(e => { __av.e = e; }, e); await ve(p, 'notis'); await espera(p, 200); ok((await si())[2] === true && t1.test(await txt(p, '#mo-hoy .mo-nota')), e + ': no se puede tocar, y se explica', await txt(p, '#mo-hoy .mo-nota')); }
-    await p.evaluate(() => { __av.e = 'apagado'; }); await ve(p, 'notis'); await toca(p, op('cielo')); await p.waitForFunction(() => window.TG_CIELO && TG_CIELO.estado.pestana === 'calendario', null, { timeout: 15000 }).catch(() => {}); ok(await p.evaluate(() => TG_CIELO.estado.pestana) === 'calendario', 'los del cielo, en su calendario'); await ctx.close();
+    await p.evaluate(() => { __av.e = 'apagado'; }); await ve(p, 'notis'); await toca(p, op('cielo')); await p.waitForFunction(() => /cicalendario$/.test(TG_MODOS.hoy.paginas().join('>')) && document.querySelector('#mo-hoy .mo-lst'), null, { timeout: 15000 }).catch(() => {}); ok(/^notis>cicalendario$/.test(await p.evaluate(() => TG_MODOS.hoy.paginas().join('>'))), 'los del cielo, en su calendario, y «atras» vuelve a los avisos', await p.evaluate(() => TG_MODOS.hoy.paginas().join('>'))); await ctx.close();
   }
 
   if (toca1(10)) {

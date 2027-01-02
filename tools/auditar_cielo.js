@@ -1056,9 +1056,11 @@ titulo('16a. «Donde ir» contra sus fuentes, las normas del Parque Nacional, la
      && /enlaces\(\[\['EnlacePrug', URL_PRUG\]\]\)/.test(donde) && /enlaces\(\[\['EnlaceAemetTeide', URL_AEMET_TEIDE\]\]\)/.test(donde)
      && /T\('BrilloCielo'\)/.test(donde) && /T\('RutaPaneles'\)/.test(donde),
      '«Donde ir» pinta la tarjeta de las normas (con el BOC), el enlace a la prediccion de AEMET bajo los consejos, el brillo del cielo y la ruta de los paneles');
-  ok(donde.includes("['EnlaceBrillo', 'https://iac.es/en/observatorios-de-canarias/sky-quality/sky-quality-parameters/night-sky-background']")
-     && donde.includes("['EnlaceEclipsesIgn', 'https://astronomia.ign.es/eclipses-de-sol-y-luna']") && donde.includes("['CreditoHyg', 'https://codeberg.org/astronexus/hyg']")
-     && !/github\.com\/astronexus|web\/guest\/eclipses/.test(donde),
+  /* desde la nota 174, las dos listas de enlaces estan aparte: las paginas de los modos pintan las mismas */
+  const listas = ['OFICIALES', 'CREDITOS'].map(k => donde.includes('enlaces(ENLACES_' + k + ')') ? (modulo.match(new RegExp('  var ENLACES_' + k + ' = \\[[\\s\\S]*?\\n  \\];')) || [''])[0] : '').join('\n');
+  ok(listas.includes("['EnlaceBrillo', 'https://iac.es/en/observatorios-de-canarias/sky-quality/sky-quality-parameters/night-sky-background']")
+     && listas.includes("['EnlaceEclipsesIgn', 'https://astronomia.ign.es/eclipses-de-sol-y-luna']") && listas.includes("['CreditoHyg', 'https://codeberg.org/astronexus/hyg']")
+     && !/github\.com\/astronexus|web\/guest\/eclipses/.test(listas + donde),
      'los enlaces: el brillo del cielo del IAC, los eclipses del IGN en su direccion de ahora y HYG en Codeberg (el GitHub esta archivado)');
   /* las seis fichas del Teide (index.html y los otros diez idiomas), sin lo que la revision vio mal */
   const FT = ['pico-teide-cumbre', 'montana-blanca', 'mir-rambleta-teide', 'ruta-pico-viejo', 'sendero-pico-viejo', 'observatorio'];

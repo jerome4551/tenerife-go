@@ -43,7 +43,7 @@ const contraste = p => p.evaluate(AHI => {
 
 const suelto = p => p.evaluate(AHI => {
   const c = eval(AHI), r = []; if (!c) return ['no hay pagina'];
-  const x = ((c.innerText + ' ' + [...c.querySelectorAll('[aria-label], [placeholder], [aria-valuetext]')].map(e => [e.getAttribute('aria-label'), e.getAttribute('placeholder'), e.getAttribute('aria-valuetext')].join(' ')).join(' ')).match(/\{\w\}|undefined|NaN|\[object|null\b|\b(mv|mk|mh|md|ms|modo|pase|perfil|hz|auth)[A-Z]\w+/g) || []).join(); if (x) r.push(x);
+  const x = ((c.innerText + ' ' + [...c.querySelectorAll('[aria-label], [placeholder], [aria-valuetext]')].map(e => [e.getAttribute('aria-label'), e.getAttribute('placeholder'), e.getAttribute('aria-valuetext')].join(' ')).join(' ')).match(/\{\w\}|undefined|NaN|\[object|null\b|\b(mv|mk|mh|md|ms|mn|cielo|guiaCi|modo|pase|perfil|hz|auth)[A-Z]\w+/g) || []).join(); if (x) r.push(x);
   if ([...c.querySelectorAll('svg.mo-ic')].some(x => !x.childNodes.length)) r.push('un dibujo vacio'); if (!c.matches('.mo-hoj') && c.querySelectorAll('h1').length !== 1) r.push('titulos: ' + c.querySelectorAll('h1').length);
   /* el nombre que oye un lector de pantalla: sin lo que esta marcado como decorado. Y nada que se toque, dentro de una imagen o de un decorado */
   const oye = e => { const w = document.createTreeWalker(e, NodeFilter.SHOW_TEXT); let t, s = e.getAttribute('aria-label') || [...(e.labels || [])].map(l => l.textContent).join(' '); while ((t = w.nextNode())) if (!t.parentElement.closest('[aria-hidden="true"]')) s += t.data; return s; };
@@ -57,7 +57,7 @@ async function barrido(o) {
   const M = { fuera: new Map(), chicos: new Map(), cortados: new Map(), partidas: new Map(), sinSos: new Map() }, pon2 = (m, k, id) => { if (!m.has(k)) m.set(k, []); m.get(k).push(id); }; let n = 0;
   await Promise.all(o.anchos.map(async w => { const p = await o.abre(w, w < 350 ? 568 : 844); if (o.letra) await p.evaluate(x => { document.documentElement.style.webkitTextSizeAdjust = x; document.documentElement.style.textSizeAdjust = x; }, o.letra);
     for (const lg of o.lgs) { if (o.quita) await o.quita(p); await p.evaluate(l => setLang(l), lg); await p.waitForTimeout(160);
-      for (const g of o.paginas) { await o.pon(p, g); for (const m of MODOS) { await p.evaluate(x => TG_MODOS.aplicar(x, true), m); if (/^h-/.test(g)) await o.pon(p, g); await p.waitForTimeout(45); n++;
+      for (const g of o.paginas) { await o.pon(p, g); for (const m of MODOS) { await p.evaluate(x => TG_MODOS.aplicar(x, true), m); if (/^h-/.test(g)) await o.pon(p, g); await p.waitForTimeout(45); await p.evaluate(() => document.fonts.ready.then(() => new Promise(r => requestAnimationFrame(() => r())))); n++;   // la letra de cada modo llega despues de pintar: se mide con la suya
         const r = await mirar(p, { grande: !!o.letra }), id = w + '/' + lg + '/' + m + '/' + g; r.f.forEach(x => pon2(M.fuera, x.replace(/ -?\d+\.\.\d+$/, ''), id)); r.c.forEach(x => pon2(M.chicos, x, id)); r.t.forEach(x => pon2(M.cortados, x, id)); r.p.forEach(x => pon2(M.partidas, x, id)); r.u.forEach(x => pon2(M.sinSos, x, id)); } } }
     await p.context().close(); }));
   const di = m => m.size + ' · ' + [...m].slice(0, process.env.TODO ? 400 : 5).map(([k, v]) => k + ' [' + v.length + ': ' + v[0] + ']').join(process.env.TODO ? '\n        ' : ' | '), dice = (m, t) => { o.ok(!m.size, t, di(m)); if (process.env.TODO && m.size) console.log(di(m)); }, y = o.letra ? '…' : '';

@@ -12,6 +12,8 @@ var H = 3600;
 function dia0(t) { return Math.floor(t / 86400) * 86400; }
 function tiempo(url, ahora, sin) {
   const q = new URL(url).searchParams, la = q.get('latitude').split(','), lo = q.get('longitude').split(','), t0 = dia0(ahora), iso = t => new Date(t * 1000).toISOString().slice(0, 16), uni = q.get('timeformat') === 'unixtime';
+  /* las nubes del cielo de noche (modulos/cielo.js, nota 174): mar de nubes abajo, y arriba pocas y que se van */
+  if (/cloud_cover_low/.test(url)) { const h = [...Array(72).keys()], n = (b, v, p) => h.map(k => Math.max(0, Math.round(b + v * Math.sin(k / p)))); return { hourly: { time: h.map(k => iso(t0 + k * H)), cloud_cover_low: n(46, 30, 3), cloud_cover_mid: n(9, 16, 2.2), cloud_cover_high: n(7, 14, 3.1) } }; }
   const r = la.map((a, i) => {
     const lat = +a, lng = +lo[i], norte = lat > 28.36, alto = Math.abs(lat - 28.27) < .06 && Math.abs(lng + 16.64) < .06, base = alto ? 5 : norte ? 18 : 23 + (lat < 28.1 ? 1 : 0), nub = alto ? 5 : norte ? 88 : 30, h = [...Array(48).keys()];
     const c = k => 4 * Math.sin((k % 24 - 8) / 24 * 2 * Math.PI), cod = k => (norte && !alto ? (k >= 32 && k < 36 && lng > -16.34 ? 61 : 3) : nub < 20 ? 0 : 1), k0 = Math.floor((ahora - t0) / H), v = alto ? 38 : norte ? 17 : 24;

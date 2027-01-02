@@ -298,6 +298,8 @@
   function sinAviso() { if (AV) { clearTimeout(relojAv); AV.classList.remove('ab'); } }
 
   /* ── ABRIR LAS COSAS DE LA APP ── */
+  function alSol() { sinAviso(); if (window.TG_CIELO_IR) window.TG_CIELO_IR('sol'); else ABRE.cielo(); }   // «Amanecer a las…» y «Atardecer a las…»: a las horas del sol de esta noche
+  alSol.f = 'cielo';                                // de que parte de la app es, como abre() con la nota 159
   function toca(id) { var b = $(id); if (b) b.click(); }
   function panelDisplay(id, boton) { return function () { var p = $(id); if (!p || p.style.display !== 'block') toca(boton); }; }
   var ABRE = {
@@ -391,11 +393,12 @@
     try { if (wxEstado === 'ok') v = wxVigentes(); } catch (e) {}
     if (v && v.length) out.push(chip('triangle-alert', T('wxNivel_' + v[0].nivel) + (v.length > 1 ? ' · +' + (v.length - 1) : ''), [cuando(v[0].inicio), wxNombreFen(v[0])].filter(Boolean).join(' · '), v[0].nivel, abre('avisos')));
     aMedias(out);
+    try { var c = S.cieloSuyo && S.cieloSuyo(); if (c) out.push(chip('bell-ring', c.t, c.s, 'mio', c.f)); } catch (e) {}   // un aviso del cielo de los dos dias que vienen (modos-cielo.js)
     if (v && !v.length) out.push(chip('shield', T('modoSinAvisos'), null, '', abre('avisos')));
     var s = sol(ahora);
-    if (ahora < s.sale) out.push(chip('sunrise', T('modoAmanecer', { h: hora(s.sale) }), null, '', abre('cielo')));
-    else if (ahora < s.pone) out.push(chip('sunset', T('modoAtardecer', { h: hora(s.pone) }), null, '', abre('cielo')));
-    else out.push(chip('sunrise', T('modoAmanecer', { h: hora(sol(ahora + 864e5).sale) }), null, '', abre('cielo')));
+    if (ahora < s.sale) out.push(chip('sunrise', T('modoAmanecer', { h: hora(s.sale) }), null, '', alSol));
+    else if (ahora < s.pone) out.push(chip('sunset', T('modoAtardecer', { h: hora(s.pone) }), null, '', alSol));
+    else out.push(chip('sunrise', T('modoAmanecer', { h: hora(sol(ahora + 864e5).sale) }), null, '', alSol));
     try {
       var f = (S.fiestaSuya && S.fiestaSuya()) || (window.TGO_FIESTAS && window.TGO_FIESTAS.proxima());   // la que sigue, si esta cerca (modos-hoy.js)
       if (f) out.push(chip('party-popper', f.nombre, f.fecha, '', abre('fiesta')));
@@ -563,7 +566,7 @@
     ponerJuego(c, true);
     c.appendChild(h('div', { cls: 'mo-lis' }, [
       fila('compass', 'modoDescubrir', T('modoDescubrirTxt'), abre('categorias')), fila('route', 'modoPrepararDia', T('modoPrepararDiaTxt'), abre('organiza')),
-      fila('bus', 'modoMoverme', T('modoMovermeTxt'), abre('guaguas')), fila('dumbbell', 'modoEntrenarJ', T('modoEntrenarTxt'), abre('cuerpo'))
+      fila('bus', 'modoMoverme', T('modoMovermeTxt'), abre('guaguas')), fila('dumbbell', 'modoEntrenarJ', T('modoEntrenarTxt'), abre('cuerpo')), fila('telescope', 'modoCielo', T('modoCieloTxt'), abre('cielo'))
     ]));
   }
   function pintarInicio() {
@@ -950,6 +953,7 @@
      CARGA-PEREZOSA: modulos/modos-viaje.js  (el pase y «Mi viaje»; nota 163)
      CARGA-PEREZOSA: modulos/modos-cuenta.js  (la cuenta y los ajustes; nota 163)
      CARGA-PEREZOSA: modulos/modos-cuerpo.js  («Su cuerpo»; nota 168)
+     CARGA-PEREZOSA: modulos/modos-cielo.js  (el cielo: esta noche, la carta, los astros, el calendario y los satelites; nota 174)
      Estas lineas las lee tools/fuente.js: sin la suya, los controles de idioma no miran los textos de ese fichero */
   var TROZOS = {}, oyentes = [];
   function avisarTrozos(que) { oyentes.forEach(function (f) { try { f(que); } catch (e) { console.warn('[modos] ' + que, e); } }); }
@@ -963,7 +967,7 @@
     });
   }
   /* uno detras de otro: cada uno usa las piezas del de antes */
-  function pedirTrozos() { ['dia', 'hoy', 'sos', 'viaje', 'cuenta', 'cuerpo'].reduce(function (p, n) { return p.then(function () { return trozo(n); }); }, Promise.resolve()).catch(function () { setTimeout(pedirTrozos, 20000); }); }
+  function pedirTrozos() { ['dia', 'hoy', 'sos', 'viaje', 'cuenta', 'cuerpo', 'cielo'].reduce(function (p, n) { return p.then(function () { return trozo(n); }); }, Promise.resolve()).catch(function () { setTimeout(pedirTrozos, 20000); }); }
   function quitar() {
     H.removeAttribute('data-modo'); H.removeAttribute('data-vista'); H.classList.remove('mo-movil', 'mo-hay-ficha'); S.modo = null; S.puesto = null;
     try { localStorage.removeItem(CLAVE); localStorage.removeItem('tenerife.modos'); } catch (e) {}
@@ -1007,7 +1011,7 @@
     version: VERSION, clave: CLAVE, modos: ORDEN.slice(), filas: MODOS_UI,
     /* lo que usan los otros trozos (modulos/modos-dia.js, modos-hoy.js, modos-sos.js, modos-viaje.js y modos-cuenta.js) */
     util: { S: S, ICO: ICO, ABRE: ABRE, UI: MODOS_UI, LOCALE: MODOS_LOCALE, FOTOS: FOTOS, DIR: DIR, h: h, bt: bt, ic: ic, T: T, idioma: idioma, movil: movil, quieto: quieto, lugar: lugar, abrirLugar: abrirLugar, ir: ir, abre: abre,
-      aviso: aviso, pildoras: pildoras, encajar: encajar, creditos: creditos, cerrarPaneles: cerrarPaneles, pintarBarra: pintarBarra, ordenar: ordenar, hora: hora, oir: function (f) { oyentes.push(f); } },
+      aviso: aviso, sinAviso: sinAviso, pildoras: pildoras, encajar: encajar, creditos: creditos, cerrarPaneles: cerrarPaneles, pintarBarra: pintarBarra, ordenar: ordenar, hora: hora, oir: function (f) { oyentes.push(f); } },
     modo: function () { return S.modo; }, puesto: function () { return S.puesto; }, vista: function () { return S.vista; },
     aplicar: aplicar, elegir: elegir, ir: ir, abrirLugar: abrirLugar, quitar: quitar, sol: sol,
     /* para tools/probar_modos.js */

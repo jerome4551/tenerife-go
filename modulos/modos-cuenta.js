@@ -417,7 +417,7 @@
   function avisosNombre() { return AV.e === 'si' ? T('mvCopiaSi') : AV.e === 'negado' ? T('mkPNo') : AV.e === 'no' ? T('mkPNoHay') : T('mvCopiaNo'); }
   /* los del cielo que siguen en pie: los apunta modulos/cielo.js en este movil, y viven hasta 36 horas despues */
   function delCielo() { try { var l = JSON.parse(localStorage.getItem('tgo_cielo_avisos_v1')); return Array.isArray(l) ? l.filter(function (a) { return a && a.t > Date.now() - 36 * 3600000; }).length : 0; } catch (e) { return 0; } }
-  function alCielo() { U.abre('cielo')(); try { window.TG_CIELO_CARGAR().then(function () { window.TG_CIELO.ver('calendario'); }, function () {}); } catch (e) {} }
+  function alCielo() { if (M.cielo && activo()) { M.hoy.ver('cicalendario', {}); return; } U.abre('cielo')(); try { window.TG_CIELO_CARGAR().then(function () { window.TG_CIELO.ver('calendario'); }, function () {}); } catch (e) {} }
   /* lo que trae, con las palabras de la tarjeta que pide el permiso (index.html: PUSH_TX) */
   function fraseX() { try { return window.TG_PUSH.textos.texto[U.idioma()] || window.TG_PUSH.textos.texto.es; } catch (e) { return ''; } }
   PINTA.notis = function (c) {

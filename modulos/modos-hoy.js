@@ -454,7 +454,7 @@
   /* debajo puede haber un modulo de los que ocupan la pantalla entera (el pase, el SOS): entonces va encima de el */
   function alto() { return ['sos-panel', 'pase-panel', 'perfil-panel', 'cuerpo-panel'].some(function (id) { var e = $(id); return !!e && !e.hidden && e.getClientRects().length > 0; }); }
   /* …y el SOS se puede abrir encima de cualquier cosa (la bienvenida, el asistente, el 3D): si algo tapa la pagina, sube */
-  function tapada() { var e = D.elementFromPoint(innerWidth / 2, innerHeight / 3); return !!e && !P.contains(e) && !e.closest('.mo-velo, .mo-elegir, .mo-aviso'); }
+  function tapada() { var e = D.elementFromPoint(innerWidth / 2, innerHeight / 3); return !!e && !P.contains(e) && !e.closest('.mo-velo, .mo-elegir, .mo-aviso, #v19-tour'); }   // la visita guiada tapa a proposito: abre la pagina para enseñarla
   /* tambien con las paginas ya abiertas por debajo: «Su cuerpo» se abre encima de «Sus datos», y una respuesta suya lleva a una guia del
      SOS. Desde esa pagina va todo arriba, y al volver «atras» a las de antes, baja y vuelve a verse lo que habia (x.al: esa pagina va arriba) */
   function subir(mira) {
@@ -510,6 +510,7 @@
   }
   var ENCAJAN = [];   // las rejillas de otros trozos: [cual, que palabras, que pasos]
   window.addEventListener('tg-lectura', function () { encajar(); });
+  try { D.fonts.addEventListener('loadingdone', function () { encajar(); }); } catch (e) {}   // al cambiar de modo, su letra llega despues: con la de repuesto, mas estrecha, cabia (nota 174)
   function encajar() {
     if (!abierto() || !P.clientWidth) return; G.encajar(P);
     /* en una fila de botones que se desliza, el elegido, a la vista */
@@ -685,8 +686,13 @@
         try { var g = {}; Object.keys(CL.z).forEach(function (k) { if (k !== 'yo') g[k] = CL.z[k]; }); localStorage.setItem(CL_CLAVE, JSON.stringify({ v: 1, z: g })); } catch (e) {}
         return true;
       }).catch(function () { CL.mal = Date.now(); return false; })
-      .then(function (ok) { clearTimeout(reloj); CL.pide = null; repintar('tiempo', 'horas', 'sol', 'zona', 'antes'); return ok; });
+      .then(function (ok) { clearTimeout(reloj); CL.pide = null; repintar('tiempo', 'horas', 'sol', 'zona', 'antes', 'cinubes'); return ok; });
     return CL.pide;
+  }
+  /* El Teide por horas, para las paginas del cielo: lo que haya de Open-Meteo, y se pide si no esta al dia (al llegar, se repinta quien lo mira) */
+  function cumbre() {
+    var z = las6().find(function (q) { return /teide/.test(q.id); }); if (!z) return null; pedirClima([z]);
+    var d = CL.z[z.id]; return d ? { z: z, viento: kmh, horas: d.temp.map(function (t, i) { return { t: d.h0 + i * HORA, temp: t, wind: d.wind[i], code: d.code[i] }; }) } : null;
   }
   function enHora(d, ms) { var i = Math.floor((ms - d.h0) / HORA); return i < 0 || i >= d.temp.length ? null : { t: d.h0 + i * HORA, temp: d.temp[i], code: d.code[i], cloud: d.cloud[i], wind: d.wind[i], pp: d.pp[i], uv: d.uv[i] }; }
   /* lo de ahora: lo que dijo Open-Meteo, si es de hace poco; si no, la hora que toca de aquella prevision */
@@ -1582,19 +1588,21 @@
 
   /* ══ ARRANQUE ══════════════════════════════════════════════════════════════════════════════════════════════════════ */
   function dentroDe(l, v, d) { abrir(l[0]); if (!abierto()) return; l.slice(1).forEach(function (x) { PILA.push({ v: x, d: {}, y: 0 }); }); ver(v, d); }
-  /* un modulo que llega cuando se le pide: al llegar, su «abrir» lleva aqui si hay un modo puesto */
+  /* un modulo que llega cuando se le pide: al llegar, su «abrir» lleva aqui si hay un modo puesto. Lo pueden esperar varios (guia.js: modos.js, por
+     los pasos de la visita de la app, y modos-cielo.js, por los de la del cielo): cada uno avisa al que esperaba antes (nota 174) */
   function alLlegar(n, hacer) {
     if (window[n]) { hacer(window[n]); return; }
-    var v; try { Object.defineProperty(window, n, { configurable: true, enumerable: true, get: function () { return v; }, set: function (x) { v = x; if (x) hacer(x); } }); } catch (e) {}
+    var v, d = Object.getOwnPropertyDescriptor(window, n), antes = d && d.set;
+    try { Object.defineProperty(window, n, { configurable: true, enumerable: true, get: function () { return v; }, set: function (x) { v = x; if (antes) antes.call(window, x); if (x) hacer(x); } }); } catch (e) {}
   }
   function enSuLugar(id, clase, pagina) { return function (q) { var base = q.abrir; q.abrir = function (o) { if (!activo()) return base.apply(this, arguments); var p = $(id); if (p) p.hidden = true; H.classList.remove(clase); pagina(o); }; }; }
   /* al girar el movil (o en una pantalla grande) estan los paneles de siempre. Una guia de emergencia no se pierde por eso: sigue en el
      suyo. Con el ritmo o la señal en marcha, a pantalla entera, no se toca nada hasta que se quiten */
   /* GIRAN: los trozos que no quieren perder lo suyo (una guia del SOS, una ruta en marcha, la cuenta a medio escribir). Cada uno
      mira si la pagina de arriba es suya, la pasa a su panel de siempre y devuelve true */
-  var GIRAN = [];
+  var GIRAN = [], OCUPAN = [];   // OCUPAN: lo que se abre a pantalla entera desde una pagina («Apunte al cielo»): mientras este, no se toca lo de debajo
   function girado() {
-    if (activo()) { encajar(); return; } if (M.sos && M.sos.ocupado()) return;
+    if (activo()) { encajar(); return; } if ((M.sos && M.sos.ocupado()) || OCUPAN.some(function (f) { return f(); })) return;
     var a = arriba(), l = PILA.slice(); apuntarY(); quitarCapa(); if (abierto()) { cerrar(true); if (a && !GIRAN.some(function (f) { return f(a, l); }) && M.sos) M.sos.girar(a, l); }
   }
   function pagAntes(o) { if (o && o.pest === 'reservas') dentroDe(['antes'], 'reservas'); else abrir('antes'); }
@@ -1638,7 +1646,7 @@
   M.hoy = { abrir: abrir, ver: ver, volver: volver, cerrar: cerrar, repintar: repintar, paginas: function () { return PILA.map(function (x) { return x.v; }); }, datos: function () { var a = arriba(); return a && a.d; }, vistas: Object.keys(PINTA), recuerdo: R, zonas: ZONAS, municipios: municipios, clima: CL,
     capa: function () { return CAPA; }, volverDeCapa: volverDeCapa, quitarCapa: quitarCapa, avisosDe: avisosDe, nivelDe: nivelDe, muniDe: muniDe, semana: semana, abreAhora: abreAhora, comparadas: comparadas, ahorro: ahorro, revisa: revisa, tramo: tramo, cielo: cielo, delMes: delMes, donde: function (q) { if (!q) { YO = null; return; } ponerYo(q).puesta = !!q.puesta; }, filas: MODOS_HOY_UI,
     /* lo que usan los trozos de despues (modos-sos.js, modos-viaje.js y modos-cuenta.js): sus paginas van en este panel y con esta pila */
-    piezas: { SECCION: SECCION, GIRAN: GIRAN, pila: function () { return PILA.map(function (x) { return x.v; }); }, encajar: encajar, falta: falta, dentroDe: dentroDe, mandarIcs: mandarIcs, traer: traer, devolver: devolver, PINTA: PINTA, TITULO: TITULO, DESOS: DESOS, ENCAJAN: ENCAJAN, MAL: MAL, panel: function () { return P; }, abierto: abierto, arriba: arriba, viendo: viendo, activo: activo, poner: poner, girado: girado, pintar: pintar, alLlegar: alLlegar, enSuLugar: enSuLugar, tocaPedir: tocaPedir, unaVez: unaVez,
+    piezas: { SECCION: SECCION, GIRAN: GIRAN, OCUPAN: OCUPAN, puestaDeSol: puestaDeSol, cumbre: cumbre, pila: function () { return PILA.map(function (x) { return x.v; }); }, encajar: encajar, falta: falta, dentroDe: dentroDe, mandarIcs: mandarIcs, traer: traer, devolver: devolver, PINTA: PINTA, TITULO: TITULO, DESOS: DESOS, ENCAJAN: ENCAJAN, MAL: MAL, panel: function () { return P; }, abierto: abierto, arriba: arriba, viendo: viendo, activo: activo, poner: poner, girado: girado, pintar: pintar, alLlegar: alLlegar, enSuLugar: enSuLugar, tocaPedir: tocaPedir, unaVez: unaVez,
       conSos: conSos, conCoche: conCoche, vivo: vivo, alertasDe: alertasDe, avisosDe: avisosDe, nivelDe: nivelDe, fila: fila, lista: lista, estado: estado, h2: h2, ayuda: ayuda, espera: espera, punto1: punto1, islaCon: islaCon, alMapa: alMapa, mandarPunto: mandarPunto, copiar: copiar, junto: junto, dominio: dominio } };
   iniciar();
 })();

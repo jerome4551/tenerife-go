@@ -15,7 +15,7 @@ Con la app servida en PUERTO (python3 -m http.server PUERTO):
     GDK_SCALE=2 LIBGL_ALWAYS_SOFTWARE=1 xvfb-run -a -s "-screen 0 1200x2000x24" \\
         /usr/bin/python3.12 tools/en_webkit.py PUERTO [--modo aventura|oro|jerome|no] [--idioma es] [--pantallas a,b]
         [--ancho 390] [--alto 844] [--salida CARPETA] [--espera 2] [--sin-red]
-Las que empiezan por hoy_, sos_, viaje_, cuenta_ o cuerpo_ solo existen con un modo puesto. El tiempo y el mar son de mentira (tools/tiempo_prueba.js), y lo que
+Las que empiezan por hoy_, sos_, viaje_, cuenta_, cuerpo_ o cielo_ solo existen con un modo puesto. El tiempo y el mar son de mentira (tools/tiempo_prueba.js), y lo que
 traen los robots (avisos, precios…) sale con la hora de ahora; con --sin-red, ni lo uno ni lo otro.
 Con la maquina cargada, --espera 2 o 3: si no, la captura coge las pantallas a medio abrir.
 """
@@ -146,6 +146,27 @@ PANTALLAS = {
     'cuerpo_comida': ("CUERPO('comida')", 4200),
     'cuerpo_evolucion': ("CUERPO('evolucion')", 4600),
     'cuerpo_preguntar': ("CUERPO('preguntar')", 4200),
+    # el cielo en los modos (nota 174): sus páginas; las fichas, con lo que se mira
+    'cielo_noche': ("CIELO('cielo')", 5200),
+    'cielo_fecha': ("CIELO('cinoche')", 5200),
+    'cielo_nubes': ("CIELO('cinubes')", 5200),
+    'cielo_sol': ("CIELO('cisol')", 5200),
+    'cielo_donde': ("CIELO('cidonde')", 5200),
+    'cielo_guia': ("CIELO('ciguia')", 5600),
+    'cielo_apunta': ("CIELO('ciapunta')", 5200),
+    'cielo_carta': ("CIELO('cicarta')", 5600),
+    'cielo_guardar': ("CIELO('ciguardar')", 5600),
+    'cielo_catalogo': ("CIELO('cicatalogo')", 5200),
+    'cielo_luna': ("CIELO('ciluna')", 5600),
+    'cielo_figura': ("CIELO('cifigura', { ab: 'Ori' })", 5600),
+    'cielo_saturno': ("CIELO('cicosa', { sel: { planeta: 'Saturn' } })", 5600),
+    'cielo_calendario': ("CIELO('cicalendario')", 5600),
+    'cielo_satelites': ("CIELO('cisat')", 5600),
+    'cielo_jupiter': ("CIELO('cicosa', { sel: { planeta: 'Jupiter' } })", 5600),
+    'cielo_eclipse': ("SUCESO('cievento', 'eclipseSol')", 5800),
+    'cielo_solsticio': ("SUCESO('cievento', 'estacion')", 5800),
+    'cielo_lluvia': ("SUCESO('cilluvia', 'lluvia')", 5800),
+    'cielo_recordar': ("SUCESO('cirecordar', 'lluvia')", 5800),
     # y el vídeo de un ejercicio, con modo y sin él: al abrir la ficha, parado en un paso con movimiento (la barra y la lupa), girado, y al acabar
     'video_inicio': ("VIDEO([])", 5200),
     'video_pausa': ("VIDEO([3, 3, 3])", 6800),
@@ -182,7 +203,7 @@ o = a.parse_args()
 base = 'http://127.0.0.1:%s/' % o.puerto
 piden = [x for x in o.pantallas.split(',') if x] or list(PANTALLAS)
 if o.modo == 'no':
-    piden = [x for x in piden if not any(y in PANTALLAS[x][0] for y in ('MODOS.', 'HOY(', 'CUERPO('))]
+    piden = [x for x in piden if not any(y in PANTALLAS[x][0] for y in ('MODOS.', 'HOY(', 'CUERPO(', 'CIELO(', 'SUCESO('))]
 if o.salida:
     os.makedirs(o.salida, exist_ok=True)
 
@@ -257,7 +278,9 @@ VIDEO = """(function (toca) {
 def pantalla():
     n = piden[E['i']]
     hace, ms = PANTALLAS[n]
-    hace = (hace.replace('CUERPO(', '(function (q) { abrirCuerpo().then(function () { TG_MODOS.cuerpo.ira(q); }); })(').replace('VIDEO(', VIDEO).replace('PASE ', 'TG_PASE_CARGAR().then(function () { ').replace(' FIN', ' })').replace('HOY(', 'MODOS.hoy.abrir(').replace('YO;', "MODOS.hoy.donde({ id: 'yo', n: '', lat: 28.0905, lng: -16.7365, puesta: false });")
+    hace = (hace.replace('CIELO(', 'TG_MODOS.cielo.abrir(')
+                .replace('SUCESO(', "(function (v, t) { TG_MODOS.cielo.abrir('cielo'); (function q() { var K = TG_MODOS.cielo.piezas(), e = K && K.S.datos && K.eventos().filter(function (x) { return x.tipo === t; })[0]; if (!e) { setTimeout(q, 120); return; } TG_MODOS.hoy.ver(v, { id: K.idEvento(e) }); })(); })(")
+                .replace('CUERPO(', '(function (q) { abrirCuerpo().then(function () { TG_MODOS.cuerpo.ira(q); }); })(').replace('VIDEO(', VIDEO).replace('PASE ', 'TG_PASE_CARGAR().then(function () { ').replace(' FIN', ' })').replace('HOY(', 'MODOS.hoy.abrir(').replace('YO;', "MODOS.hoy.donde({ id: 'yo', n: '', lat: 28.0905, lng: -16.7365, puesta: false });")
                 .replace('GPS;', "(function (q) { Object.defineProperty(navigator, 'geolocation', { configurable: true, value: { watchPosition: function (f) { setTimeout(function () { f(q()); }, 60); return 1; }, getCurrentPosition: function (f) { f(q()); }, clearWatch: function () {} } }); })(function () { return { coords: { latitude: 28.0905, longitude: -16.7365, accuracy: 9, altitude: null }, timestamp: Date.now() }; });")
                 .replace('COCHE;', "localStorage.setItem('tenerife.coche', JSON.stringify({ v: 1, lat: 28.0786, lng: -16.7372, acc: 80, t: new Date(Date.now() - 7200000).toISOString(), nota: 'Planta 2 · Zona azul' }));")
                 .replace('MAPA', "(window.TG_MODOS && TG_MODOS.modo() && TG_MODOS.ir('mapa'))").replace('MODOS.', 'TG_MODOS.')
@@ -276,10 +299,10 @@ def pantalla():
         js(hace, lambda ha: GLib.timeout_add(int(ms * o.espera), lambda: errores(ha) and False))
         return False
 
-    # Los trozos de los modos se piden solos, uno detras de otro, y el ultimo es modos-cuerpo.js: hasta que no esta, no se toca nada
+    # Los trozos de los modos se piden solos, uno detras de otro, y el ultimo es modos-cielo.js: hasta que no esta, no se toca nada
     # (20 s como mucho). Con un tiempo fijo, la maquina cargada daba un error que no era de la app (25-12-2026)
     def listo(q=0):
-        js('return !!(window.TG_MODOS && TG_MODOS.hoy && TG_MODOS.sos && TG_MODOS.cuerpo);', lambda r: toca() if r == 'true' or q >= 100 else GLib.timeout_add(200, lambda: listo(q + 1)))
+        js('return !!(window.TG_MODOS && TG_MODOS.hoy && TG_MODOS.sos && TG_MODOS.cuerpo && TG_MODOS.cielo);', lambda r: toca() if r == 'true' or q >= 100 else GLib.timeout_add(200, lambda: listo(q + 1)))
         return False
 
     def dentro(_):

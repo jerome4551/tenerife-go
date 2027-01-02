@@ -216,7 +216,7 @@ function sacarHoras(txt, esCampoHoras) {
 
   /* 3. SUELTAS CON MERIDIANO: "1pm", "11:30am" */
   t = t.replace(/(\d{1,2})(?:[:.](\d{2}))?\s*(am|pm)\b/gi,
-    (m, h, mm, mer) => { mete(h, mm, mer.toLowerCase()); return ' '; });
+    (m, h, mm, mer) => { if (Number(h) > 12) return m; mete(h, mm, mer.toLowerCase()); return ' '; });   // «Alle 88 am Himmel» no es una hora (nota 174)
 
   /* 3b. EN EL CAMPO `hours`, UN RANGO PELADO ES UN HORARIO.
         "Mon-Fri 8-19" no lleva sufijo ninguno, pero en un campo que solo
@@ -473,8 +473,8 @@ const IGUAL_UI = {
   fr: ['Pack Tenerife Go', 'Carnaval de Santa Cruz', 'Kaus Australis'],
   de: ['🏪 Tenerife Go Shop', 'Kaus Australis'],
   /* y la ficha (20 de octubre): «supergigante» es la palabra italiana */
-  /* y la ficha del planeta (22 de octubre): «Temperatura media» se escribe igual en italiano */
-  it: ['Pack Tenerife Go', 'Alfa Centauri', 'Nebulosa planetaria', 'Nebulosa oscura', 'supergigante', 'Temperatura media: {t} °C'],
+  /* y la ficha del planeta (22 de octubre): «Temperatura media» se escribe igual en italiano. Y dos titulos del cielo de los modos (nota 174) */
+  it: ['Pack Tenerife Go', 'Alfa Centauri', 'Nebulosa planetaria', 'Nebulosa oscura', 'supergigante', 'Temperatura media: {t} °C', 'Carta celeste', 'Calendario del cielo'],
   nl: ['Kaus Australis'],
   zh: [], zht: [], bg: [],
   pl: ['🏪 Tenerife Go Shop', 'Alfa Centauri', 'Kaus Australis'],

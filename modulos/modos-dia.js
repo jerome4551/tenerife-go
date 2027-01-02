@@ -334,7 +334,7 @@
   /* ── PIEZAS ── las mismas para los tres modos: modos-dia.css las coloca en cada uno a su manera */
   function intro(o) {
     var m = S.modo, c = h('div', { cls: 'mo-int' + (o.liso ? ' liso' : '') });
-    if (m !== 'jerome' && !o.liso) c.appendChild(h('div', { cls: 'mo-int-f', 'aria-hidden': 'true' }, h('img', { src: m === 'aventura' ? U.DIR + 'aventura.svg' : foto(o.foto || 'teide'), alt: '' })));
+    if (m !== 'jerome' && !o.liso) c.appendChild(h('div', { cls: 'mo-int-f', 'aria-hidden': 'true' }, o.fondo || h('img', { src: m === 'aventura' ? U.DIR + 'aventura.svg' : foto(o.foto || 'teide'), alt: '' })));   // o.fondo: el suyo (el cielo de noche, modos-cielo.js)
     if (o.paso) c.appendChild(h('div', { cls: 'mo-pasos', role: 'img', 'aria-label': T('mdPaso', { n: o.paso, m: 4 }) }, [1, 2, 3, 4].map(function (n) { return h('i', { cls: n <= o.paso ? 'ya' : '' }); })));
     c.appendChild(h('h1', { tabindex: '-1' }, h('span', { txt: o.t })));
     if (m === 'aventura' && !o.liso) c.appendChild(cara(o.j));
