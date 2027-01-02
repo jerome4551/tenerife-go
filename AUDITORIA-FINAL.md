@@ -19273,7 +19273,7 @@ justo el final de la noche, al milisegundo. `pasosSat` busca los pasos hasta el 
 de que haya un paso así en los elementos del día. Y el del robot con elementos de tres días antes, que también salió en rojo, era un fallo del propio control:
 le restaba tres al día del año con un tope de 1, y con elementos del 1 de enero salían los mismos. Ahora pasa al año anterior (27001 menos tres, 26363).
 
-## Idiomas · 70 tablas, 5324 filas (y 7.869 filas, dentro y fuera del fuente)
+## Idiomas · 71 tablas, 5556 filas (y 8.101 filas, dentro y fuera del fuente)
 
 *(Cifras del 12 de octubre: 34 filas nuevas de `UI_TX` para los avisos de
 AEMET, 3 del asistente para «socorro», 6 para ordenar los favoritos y 2 para

@@ -1,6 +1,6 @@
 # Revisión de los 1169 lugares
 
-**27 de diciembre de 2026.** Generado con `node tools/informe_lugares.js`.
+**2 de enero de 2027.** Generado con `node tools/informe_lugares.js`.
 Barre los 1169, no una muestra. Lo que no se puede comprobar desde aquí sale
 contado y listado, no callado.
 
