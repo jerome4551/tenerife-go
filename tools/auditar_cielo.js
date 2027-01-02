@@ -555,7 +555,7 @@ titulo('4. la carga perezosa y lo que pide el navegador');
   /* hasta el 7-12-2026 el corte era a las 7 en punto; ahora acaba con la ventana de la noche (la de los pasos), y
      en el navegador lo mira la parte 11 («Esta noche» acaba cuando acaba su ventana) */
   ok(/function finNoche\(fecha\) \{[^}]*var v = ventanaNoche\(fecha\); _finNoche\[fecha\] = v \? v\[1\] : null;/.test(modulo) &&
-     /fin = finNoche\(ayer\);\s*if \(fin === null\) return partes\(ahora\)\.hour < 7 \? ayer : hoy;\s*return ahora\.getTime\(\) < fin \? ayer : hoy;/.test(modulo) &&
+     /fin = finNoche\(ayer\);\s*if \(fin === null\) return partes\(ahora\)\.hour < 7 \? ayer : hoy;\s*return ahora\.getTime\(\) <= fin \? ayer : hoy;/.test(modulo) &&
      /cargar\(\)\.then\(function \(\) \{ seguirReloj\(\);/.test(modulo),
      '«esta noche» cambia a la noche que viene cuando acaba su ventana (el Sol a −6° por la manana, la de los pasos), no a las 7 ni a mediodia; sin el motor, a las 7, y al cargarlo se vuelve a mirar');
   ok(/t0 = A\.MakeTime\(instanteLocal\(n\.fecha, 12, 0\)\)/.test(modulo) && /SearchAltitude\(S_, o, -1, t0, 1, 6\)/.test(modulo) && /SearchAltitude\(S_, o, -1, t0, 1, -4\)/.test(modulo),
@@ -649,7 +649,10 @@ titulo('11a. la Estacion Espacial y los satelites: el motor SGP4, los elementos 
     fs.writeFileSync(tle, mala);
     const antes = fs.readFileSync(out, 'utf8'), r3 = corre(['--tle', tle, '--ahora', ahora, '--salida', out]);
     ok(r3.rc !== 0 && /suma de control/.test(r3.txt) && fs.readFileSync(out, 'utf8') === antes, 'con una cifra cambiada en una linea (la suma de control ya no cuadra) sale con error y no toca el fichero', r3.txt.slice(-200));
-    const vieja = texto.replace(SATJSON.sat[1].l1, SATJSON.sat[1].l1.slice(0, 20) + String(Math.max(1, parseInt(SATJSON.sat[1].l1.slice(20, 23), 10) - 3)).padStart(3, '0') + SATJSON.sat[1].l1.slice(23));
+    /* tres dias antes, tambien en los primeros dias del año: la epoca va en año y dia del año, y el 27001 menos tres es el 26363. Hasta el
+       2-1-2027 se le restaba solo al dia, con un tope de 1: con elementos del dia 1 salian los mismos, y el robot decia, con razon, que no habia nuevos */
+    const l1v = SATJSON.sat[1].l1, atras = new Date(Date.UTC(2000 + +l1v.slice(18, 20), 0, +l1v.slice(20, 23) - 3)), anioV = atras.getUTCFullYear(), diaV = (atras - Date.UTC(anioV, 0, 1)) / 864e5 + 1;
+    const vieja = texto.replace(l1v, l1v.slice(0, 18) + String(anioV % 100).padStart(2, '0') + String(diaV).padStart(3, '0') + l1v.slice(23));
     const arregla = l => { let t = 0; for (const ch of l.slice(0, 68)) { if (/\d/.test(ch)) t += +ch; else if (ch === '-') t += 1; } return l.slice(0, 68) + (t % 10); };
     const viejaOk = vieja.split('\n').map(l => l.startsWith('1 ') || l.startsWith('2 ') ? arregla(l) : l).join('\n');
     fs.writeFileSync(tle, viejaOk);
@@ -2682,25 +2685,26 @@ async function satelites(b) {
      del 8 de diciembre a las 7:08 (de la noche del 7, que acaba a las 7:20) ya no salia ni en «Esta noche» ni en la
      lista de pasos. Los finales, con el motor de la app, aqui en Node: la noche del 7 de diciembre de 2026 acaba
      despues de las 7 y la del 21 de junio, antes. Un minuto antes y uno despues de cada final, con las dos reglas
-     solo da bien la nueva. Y la primera vez que se abre el panel, sin el motor: la regla de las 7 hasta cargarlo, y
+     solo da bien la nueva. Y el instante del final es todavia de esa noche (2-1-2027): ahi tiene su punto mas alto el
+     satelite que sigue subiendo cuando amanece, y la carta lo ponia en la noche siguiente. Y la primera vez que se abre el panel, sin el motor: la regla de las 7 hasta cargarlo, y
      al cargarlo, la buena; una noche pedida con ver() se respeta, y si es la de hoy, vuelve a seguir al reloj. */
   const AN = require(path.join(RAIZ, 'vendor', 'astronomy.browser.min.js')), oN = new AN.Observer(D.obs.lat, D.obs.lon, D.obs.h);
-  const finDe = f => { const t = AN.SearchAltitude(AN.Body.Sun, oN, -1, AN.MakeTime(new Date(f + 'T12:00:00Z')), 1, -6), m = t && AN.SearchAltitude(AN.Body.Sun, oN, +1, t, 1, -6); return m ? m.date.getTime() : null; };
+  const finDe = f => { const t = AN.SearchAltitude(AN.Body.Sun, oN, -1, AN.MakeTime(new Date(f + (f === '2026-06-21' ? 'T12:00:00+01:00' : 'T12:00:00Z'))), 1, -6), m = t && AN.SearchAltitude(AN.Body.Sun, oN, +1, t, 1, -6); return m ? m.date.getTime() : null; };   // desde el mediodia de Canarias, como la app: el mismo final, al milisegundo
   const horaC = ms => new Intl.DateTimeFormat('es-ES', { timeZone: 'Atlantic/Canary', day: 'numeric', month: 'numeric', hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23' }).format(new Date(ms));
   const corte = {};
   for (const f of ['2026-12-07', '2026-06-21']) {
     const fin = finDe(f), luego = fl(new Date(Date.parse(f + 'T12:00:00Z') + 864e5));
     corte[f] = { fin: fin && horaC(fin) };
     if (!fin) continue;
-    for (const [k, t, debe] of [['antes', fin - 60000, f], ['despues', fin + 60000, luego]]) {
+    for (const [k, t, debe] of [['antes', fin - 60000, f], ['justo', fin, f], ['despues', fin + 60000, luego]]) {
       await p.clock.setFixedTime(new Date(t));
       const v = await p.evaluate(async () => { const S = TG_CIELO.estado; TG_CIELO.cerrar(); S.fecha = null; S.fechaElegida = false; await TG_CIELO.ver('noche'); return S.fecha; });
       corte[f][k] = { hora: horaC(t), fecha: v, debe };
     }
   }
-  const malCorte = Object.keys(corte).filter(f => !corte[f].fin || ['antes', 'despues'].some(k => !corte[f][k] || corte[f][k].fecha !== corte[f][k].debe));
+  const malCorte = Object.keys(corte).filter(f => !corte[f].fin || ['antes', 'justo', 'despues'].some(k => !corte[f][k] || corte[f][k].fecha !== corte[f][k].debe));
   ok(!malCorte.length, '«Esta noche» acaba cuando acaba su ventana (el Sol a −6° por la manana): la del 7 de diciembre de 2026 a las ' + (corte['2026-12-07'].fin || '?') +
-     ' y la del 21 de junio a las ' + (corte['2026-06-21'].fin || '?') + ', un minuto antes todavia es esa noche y un minuto despues ya la siguiente', JSON.stringify(corte));
+     ' y la del 21 de junio a las ' + (corte['2026-06-21'].fin || '?') + ', un minuto antes y en ese mismo instante todavia es esa noche, y un minuto despues ya la siguiente', JSON.stringify(corte));
   ok(!err.filter(e => !/Failed to fetch|NetworkError|ERR_/i.test(e)).length, 'sin errores de pagina', err.slice(0, 3).join(' · '));
   await ctx.close();
   /* la primera vez, sin el motor, a las 7:15 del 8 de diciembre (despues de las 7 y antes del final, las 7:20) */

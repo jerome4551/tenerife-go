@@ -19070,6 +19070,20 @@ pudo leer ese día), y se dice el año de ese día en hora canaria. Lo usan los 
 días del año, con el 31 de diciembre y el 1 de enero, 152 fichas, y las estrellas que salen esas noches en la noche guiada. Con la cuenta de antes en la
 ficha, en la noche guiada, y con años de 360 días: las tres averías, en rojo.
 
+## El cielo: el último instante de una noche es de esa noche (2 de enero de 2027)
+
+**Cómo apareció.** Con los elementos orbitales que trajo el robot el 2 de enero, `tools/auditar_cielo.js` salió en rojo en un paso: la Tiangong del 8 de enero
+a las 7:33. En la lista de «Satélites» iba debajo de «Noche del jue, 7 ene»; abierta en la carta, el selector decía «Noche del vie, 8 ene».
+
+**Lo que pasaba.** Una noche acaba cuando el Sol vuelve a −6° por la mañana. Ese satélite sigue subiendo cuando amanece, así que su punto más alto a la vista es
+justo el final de la noche, al milisegundo. `pasosSat` busca los pasos hasta el final incluido; `nocheDe` daba ese mismo instante a la noche siguiente.
+
+**El arreglo** (`modulos/cielo.js`, `nocheDe`): el final es todavía de la noche que acaba (`<=` y no `<`). Vale para la carta, la ficha y «Esta noche».
+
+**Los controles** (`tools/auditar_cielo.js`). El del final de la noche mira ahora también ese instante, el 7 de diciembre y el 21 de junio de 2026: no depende
+de que haya un paso así en los elementos del día. Y el del robot con elementos de tres días antes, que también salió en rojo, era un fallo del propio control:
+le restaba tres al día del año con un tope de 1, y con elementos del 1 de enero salían los mismos. Ahora pasa al año anterior (27001 menos tres, 26363).
+
 ## Idiomas · 70 tablas, 5324 filas (y 7.869 filas, dentro y fuera del fuente)
 
 *(Cifras del 12 de octubre: 34 filas nuevas de `UI_TX` para los avisos de

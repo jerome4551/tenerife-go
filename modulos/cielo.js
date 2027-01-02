@@ -1678,7 +1678,11 @@
      diciembre a las 7:08, ya no salia en «Esta noche» ni en la lista de pasos
      mientras cruzaba el cielo. Sin el motor (antes de cargarlo la primera vez)
      vale la regla de las 7, y al cargarlo abrir() lo vuelve a mirar
-     (seguirReloj). */
+     (seguirReloj).
+     Su ultimo instante es todavia suyo, como para los pasos (pasosSat los busca
+     hasta el final incluido): un satelite que sigue subiendo cuando amanece tiene
+     ahi su punto mas alto. El de la Tiangong del 8 de enero de 2027, a las 7:33,
+     salia en la lista en la noche del 7 y en la carta en la del 8. */
   var _finNoche = {};
   function finNoche(fecha) {
     if (!window.Astronomy) return null;
@@ -1690,7 +1694,7 @@
   function nocheDe(ahora) {
     var hoy = fechaLocal(ahora), ayer = sumarDias(hoy, -1), fin = finNoche(ayer);
     if (fin === null) return partes(ahora).hour < 7 ? ayer : hoy;
-    return ahora.getTime() < fin ? ayer : hoy;
+    return ahora.getTime() <= fin ? ayer : hoy;
   }
   function nocheDeHoy() { return nocheDe(new Date()); }
   var _fmt = {};
